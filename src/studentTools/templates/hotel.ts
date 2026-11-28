@@ -1,6 +1,6 @@
-// DG15 «نماذج جاهزة» (docs/enterprise-diagram-editor-design.md §28) — a hotel: all nine kinds.
+// DG15 «نماذج جاهزة» (docs/enterprise-diagram-editor-design.md §28) — a hotel: all nine kinds (DG16: and the flowchart and the floor plan).
 
-import { build } from "../diagramExamples";
+import { build, type N } from "../diagramExamples";
 import { layoutNode } from "../diagramLayout";
 import { treeLayout } from "../orgChart";
 import { T, type DiagramTemplate } from "./kit";
@@ -88,5 +88,59 @@ export const HOTEL: readonly DiagramTemplate[] = [
     const ortho = { ...d, edges: d.edges.map(e => ({ ...e, route: "ortho" as const })) };
     const sizes = new Map(ortho.nodes.map(n => { const b = layoutNode(ortho, n)!; return [n.id, { w: b.w, h: b.h }]; }));
     return treeLayout(ortho, sizes).doc;
+  }),
+  // DG16 — the guest's bill at check-out: the night's price by the room's type, a discount for a long stay, the tax; one main column,
+  // each «نعم» to the side and back into the column; drawn with right angles, as flowcharts are
+  T("flowchart", "hotel", () => {
+    const d = build("flowchart", [
+      ["start", 350, 30], ["io", 270, 110, { name: "أدخل nights, type" }, 260], ["decision", 278, 200, { name: "هل الغرفة جناح؟" }, 245, 80],
+      ["process", 600, 217, { name: "price = 120" }, 160], ["decision", 264, 330, { name: "هل الغرفة مزدوجة؟" }, 273, 80],
+      ["process", 60, 347, { name: "price = 80" }, 160], ["process", 320, 460, { name: "price = 50" }, 160],
+      ["process", 290, 550, { name: "total = nights × price" }, 220], ["decision", 242, 640, { name: "هل الإقامة أكثر من 7 ليالٍ؟" }, 316, 90],
+      ["process", 620, 662, { name: "total = total × 0.9" }, 188], ["process", 290, 780, { name: "total = total × 1.16" }, 220],
+      ["io", 290, 870, { name: "اطبع الفاتورة total" }, 220], ["end", 350, 960]
+    ], [[1, 2, "flow"], [2, 3, "flow"], [3, 4, "flow", "نعم"], [3, 5, "flow", "لا"], [5, 6, "flow", "نعم"], [5, 7, "flow", "لا"],
+      [4, 8, "flow"], [6, 8, "flow"], [7, 8, "flow"], [8, 9, "flow"], [9, 10, "flow", "نعم"], [9, 11, "flow", "لا"], [10, 11, "flow"],
+      [11, 12, "flow"], [12, 13, "flow"]]);
+    return { ...d, edges: d.edges.map(e => ({ ...e, route: "ortho" as const })) };
+  }),
+  // DG16 — the hotel's ground floor: three guest rooms (each with its bathroom) and the manager's office along the top, the restaurant
+  // at the bottom left, the lobby with the reception opposite the main entrance, the lift and the stairs; the building first, then
+  // its rooms (drawn under the furniture), then everything else
+  T("floorPlan", "hotel", () => {
+    const rooms: [string, number, number, number, number, string][] = [
+      // name, x, y, w, h, the wall its door is in (the door opens into the room)
+      ["غرفة 101", 60, 90, 270, 230, "bottom"], ["غرفة 102", 330, 90, 270, 230, "bottom"], ["غرفة 103", 600, 90, 270, 230, "bottom"],
+      ["مكتب المدير", 870, 90, 290, 230, "bottom"], ["المطعم", 60, 520, 400, 270, "top"]
+    ];
+    // the restaurant's door at the right of its top wall, clear of its name
+    const door = ([, x, y, w, h, side]: (typeof rooms)[number]): N => side === "top" ? ["door", x + w - 90, y, { turn: "0" }]
+      : ["door", x + w / 2 - 25, y + h - 50, { turn: "180" }];
+    // a guest room: its bed, a small table, and its bathroom in the bottom left corner — two interior walls, a door into it in its
+    // right wall, a sink and a toilet
+    const guest = (x: number): N[] => [
+      ["sofa", x + 145, 130, { name: "سرير" }, 110, 80], ["coffee", x + 40, 140, {}, 60, 34],
+      ["wall", x + 4, 206, {}, 93, 8], ["wall", x + 80, 214, { turn: "90" }, 8, 48],
+      ["door", x + 47, 264, { turn: "90" }], ["sink", x + 6, 218], ["toilet", x + 8, 262]
+    ];
+    const nodes: N[] = [
+      ["building", 60, 90, {}, 1100, 700],
+      ...rooms.map(([name, x, y, w, h]): N => ["room", x, y, { name }, w, h]),
+      ...rooms.map(door),
+      ["entrance", 625, 740], ["plant", 575, 735], ["plant", 765, 735], ["reception", 620, 400],
+      ...guest(60), ...guest(330), ...guest(600),
+      ["desk", 960, 130], ["cabinet", 1100, 110], ["plant", 890, 110],
+      ["meeting", 90, 590, {}, 100, 70], ["meeting", 215, 590, {}, 100, 70], ["meeting", 340, 590, {}, 100, 70],
+      ["meeting", 90, 690, {}, 100, 70], ["meeting", 215, 690, {}, 100, 70], ["meeting", 340, 690, {}, 100, 70],
+      ["waiting", 490, 540, {}, 110, 44], ["coffee", 515, 592, {}, 60, 34], ["waiting", 490, 634, {}, 110, 44],
+      ["sofa", 820, 600], ["coffee", 840, 660], ["sofa", 820, 710, { turn: "180" }],
+      ["elevator", 1070, 530], ["stairs", 1060, 650], ["plant", 480, 340], ["plant", 1110, 340],
+      ["windowH", 90, 89], ["windowH", 360, 89], ["windowH", 630, 89], ["windowH", 980, 89], ["windowH", 120, 781], ["windowH", 280, 781],
+      ["windowV", 59, 110], ["windowV", 59, 600], ["windowV", 1151, 150], ["windowV", 1151, 420],
+      ["hedge", 80, 802], ["hedge", 210, 802], ["hedge", 340, 802], ["hedge", 820, 802], ["hedge", 950, 802],
+      ["text", 840, 370, { name: "بهو الفندق", size: "l" }], ["text", 420, 30, { name: "المخطط الأرضي للفندق", size: "xl" }]
+    ];
+    const at = (type: string) => nodes.findIndex(n => n[0] === type) + 1;
+    return build("floorPlan", nodes, [[at("entrance"), at("reception"), "walk"], [at("reception"), at("elevator"), "walk"]]);
   }),
 ];

@@ -1,34 +1,50 @@
 // DG10 «مكتبة الأيقونات» (docs/enterprise-diagram-editor-design.md §22) — the drawings of the icons listed in diagramIconSet.ts: original,
 // flat and coloured, each in a 64 × 64 circle (the people as faceless busts, in the style of the books' organisation charts; women in
 // hijab). Plain shapes only (no text, no clip paths, no ids), so a picture saved as PNG or SVG draws them exactly, offline.
+// DG16 added the doctor, nurse, pharmacist, librarian, guest, chef, guard and parent (white coats, a stethoscope, a chef's hat, a guard's
+// cap, something held) and the education, health and services group.
 
 import type { ReactNode } from "react";
 import { iconOf, type IconGroup } from "./diagramIconSet";
 
 const INK = "#1f2937";
 /** The circle behind each group's icons. */
-const ICON_BACKDROP: Readonly<Record<IconGroup, string>> = { "أشخاص": "#dbeafe", "المبيعات والمنتجات": "#fef3c7", "الإدارة": "#dcfce7", "التقنية": "#ede9fe" };
+const ICON_BACKDROP: Readonly<Record<IconGroup, string>> = { "أشخاص": "#dbeafe", "المبيعات والمنتجات": "#fef3c7", "الإدارة": "#dcfce7", "التقنية": "#ede9fe",
+  "التعليم والصحة والخدمات": "#fce7f3" };
 
 const SKIN = "#f2c9a0", SKIN2 = "#e0b088", DARK = "#3f2a1d", BROWN = "#6b4423", GREY = "#9ca3af";
 type Person = {
-  hair: "short" | "side" | "hijab" | "cap" | "helmet" | "bald"; hairColor?: string; scarf?: string;
-  top: string; collar?: "tie" | "shirt" | "round" | "hood" | "vest"; tie?: string; inner?: string;
+  hair: "short" | "side" | "hijab" | "cap" | "helmet" | "bald" | "chef" | "guardCap"; hairColor?: string; scarf?: string;
+  top: string; collar?: "tie" | "shirt" | "round" | "hood" | "vest" | "coat" | "chef"; tie?: string; inner?: string;
   glasses?: true; headset?: true; beard?: true; badge?: true;
+  /** DG16: a thin edge for white clothes; a cross on the chest; a nurse's cap; a stethoscope; a guard's shield; something held. */
+  outline?: string; cross?: string; nurseCap?: true; stethoscope?: true; shield?: true; holds?: "books" | "suitcase";
 };
+const WHITE = "#ffffff", EDGE = "#94a3b8";
 /** A bust inside the circle: the shoulders follow the circle's bottom (r 30 around 32, 32). */
 function Bust({ p, at = [0, 0], scale = 1 }: { p: Person; at?: [number, number]; scale?: number }) {
   const hc = p.hairColor ?? DARK;
   const body = "M11.6,54 C13,44.5 20,40 32,40 C44,40 51,44.5 52.4,54 A30,30 0 0 1 11.6,54 Z";
   return (
     <g transform={`translate(${at[0]},${at[1]}) scale(${scale})`}>
-      {p.hair === "hijab" && <path d="M19.5,30 C19,16 25,10.5 32,10.5 C39,10.5 45,16 44.5,30 C44.5,36 42,40 38,42 L26,42 C22,40 19.5,36 19.5,30 Z" fill={p.scarf} />}
-      <path d={body} fill={p.top} />
+      {p.hair === "hijab" && <path d="M19.5,30 C19,16 25,10.5 32,10.5 C39,10.5 45,16 44.5,30 C44.5,36 42,40 38,42 L26,42 C22,40 19.5,36 19.5,30 Z" fill={p.scarf} stroke={p.outline} strokeWidth={p.outline ? 1.1 : undefined} />}
+      <path d={body} fill={p.top} stroke={p.outline} strokeWidth={p.outline ? 1.1 : undefined} />
       {p.collar === "tie" && <><path d="M26,40 L32,50 L38,40 Z" fill="#fff" /><path d="M30.6,42 L33.4,42 L34.4,51 L32,54 L29.6,51 Z" fill={p.tie ?? "#dc2626"} /></>}
       {p.collar === "shirt" && <path d="M26,40 L32,48 L38,40 Z" fill={p.inner ?? "#fff"} />}
       {p.collar === "round" && <path d="M27,40.3 Q32,44 37,40.3 Z" fill={SKIN2} />}
       {p.collar === "hood" && <path d="M21,43 Q32,49 43,43 Q40,40.5 32,40 Q24,40.5 21,43 Z" fill="#00000022" />}
       {p.collar === "vest" && <><path d="M26,40 L32,47 L38,40 Z" fill={p.inner ?? "#fff"} /><path d="M24,41 L28,58 M40,41 L36,58" stroke="#facc15" strokeWidth={2.4} /></>}
-      {p.hair === "hijab" && <path d="M24,39 Q32,46 40,39 L38,44 Q32,48 26,44 Z" fill={p.scarf} />}
+      {p.collar === "coat" && <>
+        <path d="M26.4,40.2 L32,49 L37.6,40.2 Z" fill={p.inner ?? "#bfdbfe"} />
+        <path d="M25.2,40.6 L32,50.5 L28.6,52 L22.8,42 Z M38.8,40.6 L32,50.5 L35.4,52 L41.2,42 Z" fill="#e2e8f0" stroke={EDGE} strokeWidth={0.9} strokeLinejoin="round" />
+        <path d="M32,50.5 V61" stroke={EDGE} strokeWidth={0.9} /><rect x={36.6} y={53} width={6.4} height={4.4} rx={0.8} fill="none" stroke={EDGE} strokeWidth={0.9} />
+        <rect x={38} y={51} width={1.3} height={3.6} rx={0.6} fill="#2563eb" />
+      </>}
+      {p.collar === "chef" && <>
+        <path d="M26,40.2 L32,47.5 L38,40.2 Z" fill="#dc2626" /><path d="M30.4,45 L33.6,45 L35,50 L32,48.6 L29,50 Z" fill="#b91c1c" />
+        {[26, 38].flatMap(x => [50, 55].map(y => <circle key={x + "-" + y} cx={x} cy={y} r={1.2} fill={EDGE} />))}
+      </>}
+      {p.hair === "hijab" && <path d="M24,39 Q32,46 40,39 L38,44 Q32,48 26,44 Z" fill={p.scarf} stroke={p.outline} strokeWidth={p.outline ? 1.1 : undefined} />}
       {p.hair !== "hijab" && <rect x={28.5} y={33} width={7} height={8} rx={2} fill={SKIN2} />}
       {p.hair === "hijab"
         ? <ellipse cx={32} cy={26.5} rx={8.2} ry={9.6} fill={SKIN} />
@@ -43,6 +59,31 @@ function Bust({ p, at = [0, 0], scale = 1 }: { p: Person; at?: [number, number];
       {p.headset && <><path d="M21.4,26 C21.4,13.5 42.6,13.5 42.6,26" fill="none" stroke={INK} strokeWidth={2} /><rect x={19.6} y={23.5} width={4} height={7} rx={2} fill={INK} />
         <rect x={40.4} y={23.5} width={4} height={7} rx={2} fill={INK} /><path d="M22,30 Q23,35.5 29,35" fill="none" stroke={INK} strokeWidth={1.4} /></>}
       {p.badge && <rect x={39.5} y={46} width={6} height={4} rx={1} fill="#fff" />}
+      {p.hair === "chef" && <>
+        <path d="M23.2,15.5 C19.4,14.5 19.4,8.4 24.8,8.8 C26.4,4.8 37.6,4.8 39.2,8.8 C44.6,8.4 44.6,14.5 40.8,15.5 Z" fill={WHITE} stroke={EDGE} strokeWidth={1} strokeLinejoin="round" />
+        <rect x={22.8} y={14} width={18.4} height={5.6} rx={1.4} fill={WHITE} stroke={EDGE} strokeWidth={1} /><path d="M28,11 V14 M36,11 V14" stroke="#e2e8f0" strokeWidth={1} />
+      </>}
+      {p.hair === "guardCap" && <>
+        <path d="M20.6,19.5 C20,12.5 25.5,9.6 32,9.6 C38.5,9.6 44,12.5 43.4,19.5 Z" fill="#1e3a8a" /><rect x={22} y={18} width={20} height={3.6} fill="#0f172a" />
+        <path d="M22,21.4 H42 Q41,25.6 32,25.6 Q23,25.6 22,21.4 Z" fill="#0f172a" /><circle cx={32} cy={14.6} r={2.4} fill="#facc15" />
+      </>}
+      {p.nurseCap && <><path d="M25.6,13.2 L27,7.6 H37 L38.4,13.2 Q32,11.6 25.6,13.2 Z" fill={WHITE} stroke={EDGE} strokeWidth={1} strokeLinejoin="round" />
+        <path d="M32,8.4 V12 M30.2,10.2 H33.8" stroke="#dc2626" strokeWidth={1.4} strokeLinecap="butt" /></>}
+      {p.cross && <path d="M23.5,47 V52.6 M20.7,49.8 H26.3" stroke={p.cross} strokeWidth={2} strokeLinecap="butt" />}
+      {p.stethoscope && <g fill="none" stroke="#334155" strokeWidth={1.5}>
+        <path d="M26.2,40.6 Q22.6,48 26.8,52.6 Q29.4,55 31,52" /><path d="M37.8,40.6 Q40.8,46 38.4,49.6" />
+        <circle cx={37.6} cy={51.8} r={2.4} fill="#cbd5e1" />
+      </g>}
+      {p.shield && <path d="M38.6,45.6 H44.6 V49 Q44.6,51.6 41.6,53 Q38.6,51.6 38.6,49 Z" fill="#facc15" stroke="#ca8a04" strokeWidth={0.8} />}
+      {p.holds === "books" && <>
+        <rect x={21.6} y={45.2} width={20.8} height={4.4} rx={0.8} fill="#dc2626" /><rect x={23.4} y={49.6} width={18.4} height={4.4} rx={0.8} fill="#2563eb" />
+        <rect x={22.2} y={54} width={20.4} height={3.8} rx={0.8} fill="#16a34a" />
+        {[47.4, 51.8, 55.9].map(y => <path key={y} d={`M24.6,${y} H39.6`} stroke="#fff" strokeWidth={0.8} opacity={0.75} />)}
+      </>}
+      {p.holds === "suitcase" && <>
+        <path d="M44.2,39.6 V36 H49.8 V39.6" fill="none" stroke={INK} strokeWidth={1.6} strokeLinejoin="round" />
+        <rect x={41} y={39} width={12} height={14} rx={2} fill="#f97316" /><path d="M44.4,40 V52 M49.6,40 V52" stroke="#c2410c" strokeWidth={1.4} />
+      </>}
     </g>
   );
 }
@@ -62,6 +103,13 @@ const PEOPLE: Readonly<Record<string, Person>> = {
   supplier: { hair: "short", hairColor: BROWN, top: "#92400e", collar: "shirt", inner: "#fde68a" },
   student: { hair: "short", top: "#0ea5e9", collar: "round" },
   teacher: { hair: "hijab", scarf: "#92400e", top: "#334155", collar: "shirt", glasses: true },
+  doctor: { hair: "side", top: WHITE, outline: EDGE, collar: "coat", inner: "#93c5fd", stethoscope: true },
+  nurse: { hair: "hijab", scarf: WHITE, outline: EDGE, top: WHITE, nurseCap: true, cross: "#dc2626" },
+  pharmacist: { hair: "short", top: WHITE, outline: EDGE, collar: "coat", inner: "#86efac", glasses: true, cross: "#16a34a" },
+  librarian: { hair: "short", hairColor: GREY, beard: true, glasses: true, top: "#a16207", collar: "shirt", inner: "#fef3c7", holds: "books" },
+  guest: { hair: "short", hairColor: BROWN, top: "#0d9488", collar: "shirt", inner: "#99f6e4", holds: "suitcase" },
+  chef: { hair: "chef", top: WHITE, outline: EDGE, collar: "chef" },
+  guard: { hair: "guardCap", top: "#1e3a8a", collar: "tie", tie: "#0f172a", shield: true },
 };
 
 /** The other icons, drawn in the same box. */
@@ -70,6 +118,10 @@ const THINGS: Readonly<Record<string, ReactNode>> = {
     <Bust p={{ hair: "hijab", scarf: "#0f766e", top: "#60a5fa", collar: "round" }} at={[-0.5, 6]} scale={0.72} />
     <Bust p={{ hair: "short", hairColor: BROWN, top: "#16a34a", collar: "round" }} at={[18.5, 6]} scale={0.72} />
     <Bust p={{ hair: "side", top: "#1e293b", collar: "tie" }} at={[6.4, 4]} scale={0.8} />
+  </>,
+  parent: <>
+    <Bust p={{ hair: "short", hairColor: DARK, beard: true, top: "#475569", collar: "shirt", inner: "#e2e8f0" }} at={[-3, 3]} scale={0.86} />
+    <Bust p={{ hair: "short", hairColor: BROWN, top: "#facc15", collar: "round" }} at={[21.5, 22]} scale={0.56} />
   </>,
   product: <>
     <path d="M32,14 L50,22 L32,30 L14,22 Z" fill="#fcd34d" /><path d="M14,22 L32,30 V50 L14,42 Z" fill="#f59e0b" /><path d="M50,22 L32,30 V50 L50,42 Z" fill="#d97706" />
@@ -201,6 +253,94 @@ const THINGS: Readonly<Record<string, ReactNode>> = {
   settings: <>
     {Array.from({ length: 8 }, (_, i) => <rect key={i} x={29} y={11} width={6} height={10} rx={1.2} fill="#64748b" transform={`rotate(${i * 45} 32 32)`} />)}
     <circle cx={32} cy={32} r={14} fill="#64748b" /><circle cx={32} cy={32} r={6} fill="#ede9fe" />
+  </>,
+  book: <>
+    <path d="M9,21 V50 Q20,46 32,50.5 Q44,46 55,50 V21 Z" fill="#1d4ed8" />
+    <path d="M12,18 Q22,15 31,19 V47.5 Q22,43.5 12,46.5 Z" fill="#fff" stroke={EDGE} strokeWidth={0.9} strokeLinejoin="round" />
+    <path d="M52,18 Q42,15 33,19 V47.5 Q42,43.5 52,46.5 Z" fill="#fff" stroke={EDGE} strokeWidth={0.9} strokeLinejoin="round" />
+    {[24, 29, 34, 39].map(y => <g key={y} fill="none" stroke={GREY} strokeWidth={1.4}><path d={`M15.5,${y - 1} Q22,${y - 3} 28,${y - 0.6}`} /><path d={`M48.5,${y - 1} Q42,${y - 3} 36,${y - 0.6}`} /></g>)}
+    <path d="M38,19.6 V29 L40,27.4 L42,29 V18.4" fill="#ef4444" />
+  </>,
+  school: <>
+    <rect x={11} y={31} width={42} height={20} fill="#fdba74" /><rect x={23} y={23} width={18} height={28} fill="#fb923c" />
+    <path d="M20.5,24 L32,14.5 L43.5,24 Z" fill="#b91c1c" /><path d="M9,32 L23,25 V29 L12.4,34 Z M55,32 L41,25 V29 L51.6,34 Z" fill="#b91c1c" />
+    <path d="M32,14.5 V6.5" stroke={INK} strokeWidth={1.3} /><path d="M32,6.5 L39,8.6 L32,10.8 Z" fill="#16a34a" />
+    <circle cx={32} cy={29} r={3.4} fill="#fff" stroke={INK} strokeWidth={0.9} /><path d="M32,27 V29 H33.6" fill="none" stroke={INK} strokeWidth={0.9} />
+    <path d="M28.5,51 V43 Q32,39.5 35.5,43 V51 Z" fill="#7c2d12" />
+    {[14.5, 45].flatMap(x => [37, 44].map(y => <rect key={x + "-" + y} x={x} y={y} width={4.5} height={4} fill="#bfdbfe" />))}
+    <rect x={9} y={50.4} width={46} height={2} fill="#9a3412" />
+  </>,
+  certificate: <>
+    <rect x={9} y={14} width={46} height={31} rx={1.5} fill="#fffbeb" stroke={INK} strokeWidth={1.4} />
+    <rect x={12.5} y={17.5} width={39} height={24} fill="none" stroke="#d97706" strokeWidth={1.2} />
+    <rect x={21} y={21.5} width={22} height={3} rx={1.5} fill="#b45309" />
+    {[28, 32.5].map(y => <rect key={y} x={17} y={y} width={y === 28 ? 30 : 18} height={2} rx={1} fill={GREY} />)}
+    <path d="M38.5,40 L36,53 L39.6,50.6 L41.5,54 L43,41 Z M45.5,40 L48,53 L44.4,50.6 L42.5,54 L41,41 Z" fill="#dc2626" />
+    <circle cx={42} cy={38} r={6} fill="#facc15" stroke="#ca8a04" strokeWidth={1.2} /><circle cx={42} cy={38} r={3} fill="none" stroke="#ca8a04" strokeWidth={1} />
+  </>,
+  board: <>
+    <path d="M18,44 L13,55 M46,44 L51,55" stroke="#78350f" strokeWidth={2.6} />
+    <rect x={9} y={12} width={46} height={33} rx={2} fill="#92400e" /><rect x={12} y={15} width={40} height={27} fill="#166534" />
+    <path d="M16,31 L22,21 L28,31 Z" fill="none" stroke="#f0fdf4" strokeWidth={1.4} strokeLinejoin="round" />
+    <circle cx={39} cy={25} r={4.6} fill="none" stroke="#f0fdf4" strokeWidth={1.4} />
+    <path d="M17,37 Q21,34.6 25,37 T33,37 M36,36 H48" fill="none" stroke="#bbf7d0" strokeWidth={1.3} />
+    <rect x={14} y={42} width={36} height={2.6} rx={1} fill="#b45309" /><rect x={40} y={40.6} width={6} height={1.8} rx={0.9} fill="#fff" />
+  </>,
+  hospital: <>
+    <rect x={20} y={18} width={24} height={34} fill="#fff" stroke={INK} strokeWidth={1.4} /><rect x={10} y={30} width={10} height={22} fill="#e2e8f0" stroke={INK} strokeWidth={1.4} />
+    <rect x={44} y={30} width={10} height={22} fill="#e2e8f0" stroke={INK} strokeWidth={1.4} />
+    <rect x={26} y={7.5} width={12} height={12} rx={2} fill="#dc2626" /><path d="M32,9.8 V17.2 M28.3,13.5 H35.7" stroke="#fff" strokeWidth={2.6} strokeLinecap="butt" />
+    {[24, 31].flatMap(y => [23.5, 35.5].map(x => <rect key={x + "-" + y} x={x} y={y} width={5} height={4} fill="#7dd3fc" />))}
+    {[34, 41].flatMap(y => [12.5, 46.5].map(x => <rect key={x + "-" + y} x={x} y={y} width={5} height={3.6} fill="#7dd3fc" />))}
+    <rect x={27.5} y={40} width={9} height={12} fill="#38bdf8" /><path d="M32,40 V52" stroke="#fff" strokeWidth={1} />
+  </>,
+  medicine: <>
+    <rect x={13} y={15} width={20} height={6} rx={1.5} fill="#f8fafc" stroke={INK} strokeWidth={1.2} />
+    <path d="M14.5,21 H31.5 V49 Q31.5,52 28.5,52 H17.5 Q14.5,52 14.5,49 Z" fill="#f97316" />
+    <rect x={14.5} y={28} width={17} height={14} fill="#fff" /><path d="M23,30.5 V39.5 M18.5,35 H27.5" stroke="#16a34a" strokeWidth={2.6} strokeLinecap="butt" />
+    <g transform="rotate(-40 44 38)"><rect x={36} y={33.5} width={16} height={9} rx={4.5} fill="#fff" stroke={INK} strokeWidth={1.1} />
+      <path d="M44,33.5 H47.5 A4.5,4.5 0 0 1 47.5,42.5 H44 Z" fill="#ef4444" stroke={INK} strokeWidth={1.1} /></g>
+    <circle cx={42} cy={20} r={4} fill="#60a5fa" /><path d="M39.4,22.6 L44.6,17.4" stroke="#fff" strokeWidth={1} />
+  </>,
+  stethoscope: <>
+    <g fill="none" stroke="#0f766e" strokeWidth={2.6} strokeLinecap="round">
+      <path d="M20,13 Q17,28 27,33 Q37,28 34,13" /><path d="M27,33 V40 Q27,51 37,51 Q46,51 46,43 V40.6" />
+    </g>
+    <path d="M19,13.5 L21.6,11 M35,13.5 L32.4,11" stroke={INK} strokeWidth={2.8} strokeLinecap="round" />
+    <circle cx={46} cy={36} r={6.2} fill="#94a3b8" stroke={INK} strokeWidth={1.2} /><circle cx={46} cy={36} r={3.2} fill="#e2e8f0" />
+  </>,
+  appointment: <>
+    <rect x={11} y={16} width={36} height={33} rx={3} fill="#fff" stroke={INK} strokeWidth={1.6} /><path d="M11,19 Q11,16 14,16 H44 Q47,16 47,19 V25 H11 Z" fill="#0d9488" />
+    <rect x={18} y={11} width={3} height={9} rx={1.5} fill={INK} /><rect x={37} y={11} width={3} height={9} rx={1.5} fill={INK} />
+    <path d="M24,30 V44 M17,37 H31" stroke="#dc2626" strokeWidth={4.4} strokeLinecap="butt" />
+    <circle cx={44} cy={44} r={9} fill="#fff" stroke={INK} strokeWidth={1.6} /><path d="M44,38.6 V44 L48,46.4" fill="none" stroke="#0d9488" strokeWidth={1.8} strokeLinejoin="round" />
+  </>,
+  bed: <>
+    <rect x={9} y={21} width={5} height={30} rx={1.5} fill="#92400e" /><rect x={50} y={33} width={5} height={18} rx={1.5} fill="#92400e" />
+    <rect x={12} y={40} width={41} height={6} fill="#b45309" /><rect x={14} y={34} width={37} height={7} rx={2} fill="#fff" stroke={EDGE} strokeWidth={0.9} />
+    <ellipse cx={20.5} cy={31.4} rx={6} ry={3.6} fill="#fff" stroke={EDGE} strokeWidth={0.9} />
+    <path d="M27,30.5 H48 Q51.5,30.5 51.5,34 V42 H27 Q25,36 27,30.5 Z" fill="#6366f1" /><path d="M27,34.5 H51.5" stroke="#a5b4fc" strokeWidth={1.4} />
+  </>,
+  roomKey: <>
+    <path d="M21,17 Q17,27 18.5,32" fill="none" stroke={INK} strokeWidth={1.1} />
+    <path d="M12.5,33 L19,27 L25.5,33 L25.5,49 Q25.5,51 23.5,51 H14.5 Q12.5,51 12.5,49 Z" fill="#dc2626" />
+    <circle cx={19} cy={32.6} r={1.6} fill="#fff" /><rect x={15.5} y={38} width={7} height={8} rx={1.2} fill="#fecaca" />
+    <circle cx={26} cy={18} r={7.4} fill="none" stroke="#eab308" strokeWidth={4} />
+    <path d="M31.4,23.4 L50,42" stroke="#eab308" strokeWidth={4.4} strokeLinecap="round" /><path d="M43,35 L39.6,38.4 M47.2,39.2 L43,43.4" stroke="#eab308" strokeWidth={3.6} strokeLinecap="butt" />
+  </>,
+  suitcase: <>
+    <path d="M26,17 V11 H38 V17" fill="none" stroke={INK} strokeWidth={2.4} strokeLinejoin="round" />
+    <rect x={17} y={17} width={30} height={32} rx={4} fill="#0ea5e9" />
+    {[24, 32, 40].map(x => <rect key={x} x={x - 1.2} y={17} width={2.4} height={32} fill="#0369a1" />)}
+    <rect x={35} y={22} width={8.6} height={6} rx={1.4} fill="#fde047" transform="rotate(12 39 25)" />
+    <circle cx={22} cy={51.5} r={2.6} fill={INK} /><circle cx={42} cy={51.5} r={2.6} fill={INK} />
+  </>,
+  restaurant: <>
+    <circle cx={32} cy={32} r={12.5} fill="#fff" stroke={EDGE} strokeWidth={1.4} /><circle cx={32} cy={32} r={8.4} fill="none" stroke="#e2e8f0" strokeWidth={1.6} />
+    <path d="M13.4,15 V22.4 Q13.4,25.6 16,25.6 Q18.6,25.6 18.6,22.4 V15 M16,15 V22.4" fill="none" stroke="#64748b" strokeWidth={1.6} />
+    <rect x={14.6} y={24.6} width={2.8} height={24} rx={1.4} fill="#64748b" />
+    <path d="M49.6,14.6 Q45,20 45.4,31 H49.6 Z" fill="#94a3b8" stroke="#64748b" strokeWidth={1} strokeLinejoin="round" />
+    <rect x={46.2} y={30} width={3} height={19} rx={1.5} fill="#64748b" />
   </>,
 };
 

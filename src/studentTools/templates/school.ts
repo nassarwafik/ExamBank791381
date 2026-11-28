@@ -1,7 +1,7 @@
-// DG15 «نماذج جاهزة» (docs/enterprise-diagram-editor-design.md §28) — a school: all nine kinds.
+// DG15 «نماذج جاهزة» (docs/enterprise-diagram-editor-design.md §28) — a school: all nine kinds (DG16: and a flowchart and a floor plan).
 // One system throughout: students enrolled in classes, teachers entering marks, the administration issuing report cards.
 
-import { build } from "../diagramExamples";
+import { build, type N } from "../diagramExamples";
 import { layoutNode } from "../diagramLayout";
 import { treeLayout } from "../orgChart";
 import { T, type DiagramTemplate } from "./kit";
@@ -53,7 +53,7 @@ export const SCHOOL: readonly DiagramTemplate[] = [
   T("sequence", "school", () => build("sequence", [
     ["actorLifeline", 60, 0, { name: "المعلّم" }], ["lifeline", 230, 0, { name: ":MarksPage" }], ["lifeline", 430, 0, { name: ":MarkService" }],
     ["lifeline", 640, 0, { name: ":Student" }], ["lifeline", 840, 0, { name: ":Database" }],
-    ["fragment", 200, 330, { name: "loop", guard: "[لكل طالب في الصف]" }, 780, 290]
+    ["fragment", 20, 330, { name: "loop", guard: "[لكل طالب في الصف]" }, 960, 290]
   ], [[1, 2, "sync", "openClass(classId)"], [2, 3, "sync", "getStudents(classId)"], [3, 5, "sync", "SELECT students"], [5, 3, "return", "قائمة الطلاب"],
     [3, 2, "return", "الطلاب"], [1, 2, "sync", "enterMark(studentId, mark)"], [2, 3, "sync", "save(studentId, mark)"], [3, 4, "sync", "addMark(mark)"],
     [3, 5, "sync", "INSERT mark"], [5, 3, "return", "تم"], [3, 2, "return", "true"], [2, 1, "return", "تم الحفظ"]])),
@@ -90,5 +90,56 @@ export const SCHOOL: readonly DiagramTemplate[] = [
     const ortho = { ...d, edges: d.edges.map(e => ({ ...e, route: "ortho" as const })) };
     const sizes = new Map(ortho.nodes.map(n => { const b = layoutNode(ortho, n)!; return [n.id, { w: b.w, h: b.h }]; }));
     return treeLayout(ortho, sizes).doc;
+  }),
+  // a student's result, for every student of the class: three marks, the average, passed or failed, and «ممتاز» from 90; one main
+  // column (centred on x = 380), the branches to its right (staggered, so no line crosses another), the loop back round the left;
+  // drawn with right angles, as flowcharts are
+  T("flowchart", "school", () => {
+    const d = build("flowchart", [
+      ["start", 330, 30], ["io", 278, 110, { name: "أدخل عدد الطلاب n" }, 204], ["process", 300, 190, { name: "i = 1" }, 160],
+      ["decision", 293, 270, { name: "هل i ≤ n ؟" }, 174, 76], ["end", 600, 286],
+      ["io", 260, 390, { name: "أدخل العلامات a, b, c" }, 240], ["process", 280, 470, { name: "المجموع = a + b + c" }, 200],
+      ["process", 280, 550, { name: "المعدل = المجموع ÷ 3" }, 200],
+      ["decision", 250, 630, { name: "هل المعدل ≥ 50 ؟" }, 260, 84], ["io", 760, 980, { name: "اطبع «راسب»" }, 170],
+      ["decision", 250, 760, { name: "هل المعدل ≥ 90 ؟" }, 260, 84], ["io", 570, 779, { name: "اطبع «ممتاز»" }, 170],
+      ["io", 295, 890, { name: "اطبع «ناجح»" }, 170], ["process", 300, 980, { name: "i = i + 1" }, 160]
+    ], [[1, 2, "flow"], [2, 3, "flow"], [3, 4, "flow"], [4, 6, "flow", "نعم"], [4, 5, "flow", "لا"], [6, 7, "flow"], [7, 8, "flow"], [8, 9, "flow"],
+      [9, 11, "flow", "نعم"], [9, 10, "flow", "لا"], [11, 12, "flow", "نعم"], [11, 13, "flow", "لا"], [12, 14, "flow"], [13, 14, "flow"], [10, 14, "flow"],
+      [14, 4, "flow"]]);
+    return { ...d, edges: d.edges.map(e => ({ ...e, route: "ortho" as const })) };
+  }),
+  // one floor of the school: three classrooms and the computer lab along the top, the corridor, then the teachers' room, the principal's
+  // office, the entrance hall with the reception, the toilets and the stairs; the building first and its rooms next (drawn under the furniture)
+  T("floorPlan", "school", () => {
+    const rooms: [string, number, number, number, number, "top" | "bottom" | "left" | "right", number][] = [
+      // name, x, y, w, h, the wall its door is in (the door opens into the room), the door's place along that wall
+      ["الصف السابع", 60, 90, 280, 260, "bottom", 210], ["الصف الثامن", 340, 90, 280, 260, "bottom", 210],
+      ["الصف التاسع", 620, 90, 280, 260, "bottom", 210], ["مختبر الحاسوب", 900, 90, 320, 260, "bottom", 20],
+      ["غرفة المعلّمين", 60, 490, 300, 240, "top", 220], ["مكتب المدير", 360, 490, 260, 240, "right", 20],
+      ["دورات المياه", 840, 490, 180, 240, "left", 20]
+    ];
+    const door = ([, x, y, w, h, side, at]: (typeof rooms)[number]): N => side === "bottom" ? ["door", x + at, y + h - 50, { turn: "180" }]
+      : side === "top" ? ["door", x + at, y] : side === "right" ? ["door", x + w - 50, y + at, { turn: "90" }] : ["door", x, y + at, { turn: "270" }];
+    // a classroom: the teacher's desk at the front, two tables of students behind it
+    const classroom = (x: number): N[] => [["desk", x + 85, 130], ["meeting", x + 30, 222, {}, 110, 70], ["meeting", x + 150, 222, {}, 110, 70]];
+    return build("floorPlan", [
+      ["building", 60, 90, {}, 1160, 640],
+      ...rooms.map(([name, x, y, w, h]): N => ["room", x, y, { name }, w, h]),
+      ...rooms.map(door),
+      ...classroom(60), ...classroom(340), ...classroom(620),
+      ["desk", 920, 130, {}, 90, 70], ["desk", 1015, 130, {}, 90, 70], ["desk", 1110, 130, {}, 90, 70],
+      ["desk", 920, 220, {}, 90, 70], ["desk", 1015, 220, {}, 90, 70], ["desk", 1110, 220, {}, 90, 70],
+      ["meeting", 100, 570, {}, 190, 90], ["cabinet", 305, 620],
+      ["desk", 385, 545], ["sofa", 385, 660], ["cabinet", 560, 630], ["plant", 515, 676],
+      // 37–40: the main entrance between two plants, the reception opposite it
+      ["entrance", 665, 680], ["plant", 625, 670], ["plant", 802, 670], ["reception", 660, 520],
+      ["sink", 900, 540], ["sink", 960, 540], ["wall", 920, 620, { turn: "90" }, 8, 110], ["toilet", 855, 665], ["toilet", 960, 665],
+      ["stairs", 1110, 570], ["plant", 1040, 680], ["waiting", 120, 400], ["plant", 75, 375],
+      ["windowH", 100, 89], ["windowH", 380, 89], ["windowH", 660, 89], ["windowH", 960, 89], ["windowH", 1100, 89],
+      ["windowV", 59, 150], ["windowV", 59, 560], ["windowV", 1211, 150], ["windowV", 1211, 560], ["windowH", 150, 721], ["windowH", 430, 721],
+      ["hedge", 70, 742], ["hedge", 190, 742], ["hedge", 310, 742], ["hedge", 430, 742], ["hedge", 850, 742], ["hedge", 970, 742], ["hedge", 1090, 742],
+      ["text", 500, 30, { name: "مخطط طابق في المدرسة", size: "xl" }]
+      // «مسار الحركة»: from the main entrance to the reception, then to the principal's door (14)
+    ], [[37, 40, "walk"], [40, 14, "walk"]]);
   }),
 ];

@@ -33,10 +33,10 @@ const box = (kind: DiagramDoc["kind"], n: DNode) => layoutNode({ kind, nodes: [n
 const markup = (kind: DiagramDoc["kind"], n: DNode) => renderToStaticMarkup(<svg><NodeShape b={box(kind, n)} /></svg>);
 
 describe("the library", () => {
-  it("44 icons in four groups, each with a unique id, an Arabic name and search words", () => {
-    expect(ICONS).toHaveLength(44);
-    expect(new Set(ICONS.map(i => i.id)).size).toBe(44);
-    expect(ICON_GROUPS.map(g => ICONS.filter(i => i.group === g).length)).toEqual([16, 11, 8, 9]);
+  it("64 icons in five groups, each with a unique id, an Arabic name and search words", () => {
+    expect(ICONS).toHaveLength(64);   // DG16 added twenty icons (eight people, a fifth group of twelve) at the owner's request
+    expect(new Set(ICONS.map(i => i.id)).size).toBe(64);
+    expect(ICON_GROUPS.map(g => ICONS.filter(i => i.group === g).length)).toEqual([24, 11, 8, 9, 12]);
     for (const i of ICONS) { expect(i.label, i.id).toMatch(/[؀-ۿ]/); expect(i.words.length, i.id).toBeGreaterThan(1); }
     expect(["manager", "customerF", "invoice", "database"].every(isIconId)).toBe(true);
     expect([undefined, "", "boss", "__proto__", 3].some(isIconId)).toBe(false);
@@ -60,7 +60,7 @@ describe("the library", () => {
     expect(findIcons("اداره").map(i => i.id)).toContain("company");
     expect(findIcons("زبون").map(i => i.id)).toEqual(["customer", "customerF"]);
     expect(findIcons("Truck").map(i => i.id)).toEqual(["truck"]);
-    expect(findIcons("  ")).toHaveLength(44);
+    expect(findIcons("  ")).toHaveLength(64);
     expect(findIcons("قطار")).toEqual([]);
   });
 });
@@ -157,9 +157,9 @@ describe("the editor", () => {
     await tick();
     await click(screen.getByTestId("diagram-add-icon"));
     const picker = screen.getByTestId("diagram-icon-picker");
-    expect(within(picker).getAllByRole("button")).toHaveLength(44);
+    expect(within(picker).getAllByRole("button")).toHaveLength(64);
     expect(screen.getByTestId("diagram-icon-employee").getAttribute("aria-pressed")).toBe("true");
-    expect(within(picker).getAllByRole("group").map(g => g.getAttribute("aria-label"))).toEqual(["أشخاص", "المبيعات والمنتجات", "الإدارة", "التقنية"]);
+    expect(within(picker).getAllByRole("group").map(g => g.getAttribute("aria-label"))).toEqual(["أشخاص", "المبيعات والمنتجات", "الإدارة", "التقنية", "التعليم والصحة والخدمات"]);
     fireEvent.change(screen.getByTestId("diagram-icon-search"), { target: { value: "فاتوره" } });
     await tick();
     expect(within(picker).getAllByRole("button").map(b => b.getAttribute("aria-label"))).toEqual(["فاتورة"]);
@@ -186,7 +186,7 @@ describe("the editor", () => {
     fireEvent.change(screen.getByTestId("diagram-icon-search"), { target: { value: "عميل" } });
     await click(screen.getByTestId("diagram-add-icon"));
     expect((screen.getByTestId("diagram-icon-search") as HTMLInputElement).value).toBe("");
-    expect(within(screen.getByTestId("diagram-icon-picker")).getAllByRole("button")).toHaveLength(44);
+    expect(within(screen.getByTestId("diagram-icon-picker")).getAllByRole("button")).toHaveLength(64);
   });
   it("a text: its words, its size from four, its colour; drawn on the sheet that way", async () => {
     localStorage.clear();
