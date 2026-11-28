@@ -1,6 +1,6 @@
 # Tadris+ TU — نمط التعليم الفردي: الحصة، والمهام، والإرجاع للتعديل
 
-**الحالة:** وثيقة تصميم بانتظار موافقة المالك. لم يُكتب أي كود بعد.
+**الحالة:** وافق المالك على التصميم (2026-11-28: «نعم، ابدأ المرحلة الأولى»). **TU1 منفَّذة** على الفرع `claude/nice-curie-5782lu` (§7)، بانتظار المراجعة المستقلة ودمج المالك. TU2–TU4 لم تبدأ.
 
 **خط الأساس:** `origin/main` = `c27c1b15` (دمج PR #776).
 
@@ -168,3 +168,63 @@ allowedAttempts: max(الحالي, عدد المحاولات + 1)
 
 رفع الملفات، والدفع، وحجز المواعيد من الطالب، والفيديو، وتحويل صف عادي فيه عدة طلاب إلى صفوف فردية دفعة واحدة، وأي ترحيل
 للبيانات القديمة. لا قاعدة بيانات ولا خدمة جديدة: وثائق JSON في التخزين نفسه (`AGENTS.md` §10).
+
+## 7. سجل تنفيذ TU1
+
+**النطاق المنفَّذ:** نوع الصف (§3.1) والحصة (§3.2). الإرجاع للتعديل (TU2–TU3) ومساحة التعليم الفردي (TU4) لم تبدأ.
+
+### 7.1 قرارات تنفيذ
+
+| # | القرار | السبب |
+|---|---|---|
+| I1 | **لا صلاحية جديدة.** قراءة الحصص `classes.class.view`، وكل تغيير `classes.class.manage`، وتغيير نوع الصف `classes.class.manage` | الحصص تنظيم للصف. صلاحية جديدة كانت ستمنع الحصص عن كل معلم حتى يمنحها المالك يدويًا في وضع الفرض |
+| I2 | الصف العادي **لا يحمل الحقل** `classType` إطلاقًا، حتى عند اختيار «صف عادي» صراحةً | وثيقة الصف العادي تبقى بشكلها قبل TU1 حرفيًا، فلا يتغيّر سلوك أي كود يقرأها |
+| I3 | لوحة المعلم تقرأ الواجبات بـ `GET /api/assignments?classId=` الموجود | لا مسار جديد لما هو موجود |
+| I4 | لوحة الدخول للطالب تضيف `tutoring:true` على صف التعليم الفردي فقط في `classes[]`، والبوابة لا تطلب «حصصي» إلا عندها | طالب الصفوف العادية لا يرسل أي طلب جديد (اختبارات عدد الطلبات في UX-7a باقية دون تعديل) |
+| I5 | لوحة الحصص في جزء كود مستقل (`tutoring-lessons`) كما سجل العلامات | لا يكبر جزء صفحة المعلم الأساسي؛ حارس حجم الحزمة نجح |
+
+### 7.2 الملفات
+
+- **الخادم:** `api/src/lib/class-type.js`، `api/src/lib/tutoring-lessons.js`، `api/src/functions/manage-tutoring-lessons.js`،
+  `api/src/functions/student-tutoring-lessons.js`؛ تعديل `manage-classrooms.js` (create، `setClassType`، القائمة)، `owner-classes.js`
+  (create)، `student-dashboard.js` (`tutoring:true`)، `access/route-capabilities.js`.
+- **الواجهة:** `src/tutoring/*` (العميل، الغلاف الكسول، اللوحة، نافذة الحصة، الوقت، الأنماط)، `src/student/StudentLessons.tsx`؛ تعديل
+  `StudentForms.tsx` (اختيار النوع)، `ClassesPane.tsx` (الشارة وعنصر التحويل)، `TeacherPlatform.tsx`، `StudentPortal.tsx`، `page-parts.css`.
+- **سجلات الحوكمة:** `api/tests/tenancy-registry-21g0.test.js` (المسار الجديد «classScoped»)،
+  `src/deploymentRecovery.inventory.11d.test.ts` (مفتاح الاسترداد `tutoring-lessons`). المسح السلوكي P9-B1 يشمل المسار تلقائيًا.
+
+### 7.3 الأدلة
+
+- **Fail-first:** لا ينطبق. TU1 ميزة جديدة، لا إصلاح خلل؛ الاختبارات الجديدة **تثبيت** لسلوك جديد.
+- **الاختبارات الجديدة:** `class-type-tu1` (13)، `tutoring-lessons-tu1` (20)، `TutoringLessonsPanel.tu1` (9)، `classType.tu1` (5)،
+  `StudentLessons.tu1` (4)، `StudentPortal.lessons.tu1` (3).
+- **التحقق الكامل محليًا:** `npm test` 1720 ملفًا / 20968 اختبارًا ناجحة؛ `npm run lint` بلا تحذير في الملفات الجديدة أو المعدّلة؛
+  `npx tsc -b` نظيف؛ `npm run build` ناجح (حارس الحزمة، CSP، الأصول المحمية)؛ `git diff --check` نظيف.
+- **الطفرات (12، كلها KILLED، الملفات أُعيدت بتحقق sha256، `git status` نظيف بعدها):**
+
+| id | الخلل المزروع | النتيجة | قتله |
+|---|---|---|---|
+| M1 | إزالة رفض الصف العادي في مسار المعلم | KILLED | a regular class has no lessons… |
+| M2 | إزالة فحص ملكية المعلم للصف | KILLED | another teacher's tutoring class answers exactly like a missing one |
+| M3 | تسريب `teacherNote` إلى عرض الطالب | KILLED | never the teacher's note, never another student's note… |
+| M4 | إظهار ملاحظات الطلاب الآخرين | KILLED | never the teacher's note, never another student's note… |
+| M5 | إظهار الملخص قبل انتهاء الحصة | KILLED | never the teacher's note, never another student's note… |
+| M6 | إدراج واجب مسودة أو من صف آخر للطالب | KILLED | lists a linked assignment only when it is published in that class |
+| M7 | قبول ملاحظة لطالب خارج الصف | KILLED | a student note is accepted for a student of this class… |
+| M8 | إزالة فحص رقم النسخة (الجهاز القديم) | KILLED | update asserts the revision it was composed from… |
+| M9 | قراءة الطالب لحصص صف عادي | KILLED | a class turned regular keeps its lessons stored but unreachable… |
+| M10 | قراءة أي قيمة مخزَّنة كـ «تعليم فردي» | KILLED | only the exact stored value «tutoring» is a tutoring class… |
+| M11 | ربط واجب من صف آخر | KILLED | links only an assignment of the same class… |
+| M12 | تغيير نوع صف مؤرشف | KILLED | an archived class is read-only (403) |
+
+### 7.4 ما لم يُنفَّذ أو لم يُشغَّل
+
+- **CI على الرأس النهائي:** لم يُشغَّل؛ لا طلب دمج بعد (لم يطلبه المالك). لذلك لا معاينة Azure ولا أي نشر (المستوى 1 فقط، `AGENTS.md` §11).
+- **فحص مرئي في متصفح حقيقي** (الهاتف، التكبير 200%، الوضع الداكن): لم يُجرَ. التصميم بالرموز الموجودة ويعمل بأعمدة مرنة، والاختبارات
+  تغطي السلوك لا الشكل.
+- **إشعار الطالب** عند إنشاء حصة أو انتهائها: غير موجود في TU1.
+
+### 7.5 ملاحظة سابقة لهذه المرحلة (لم تُصلَح هنا)
+
+`StudentPortal.tsx` يحفظ استجابة لوحة الطالب دون الحقل `classes`، فيبقى `multiClass` (P11-A: اسم الصف على بطاقة المهمة لطالب في
+أكثر من صف) غير صحيح دائمًا. خارج نطاق TU1؛ يحتاج مرحلة إصلاح منفصلة بقرار المالك. TU1 لا تعتمد عليه (I4).
