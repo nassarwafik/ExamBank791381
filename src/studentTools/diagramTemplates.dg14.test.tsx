@@ -25,7 +25,7 @@ describe("the set", () => {
     expect(Object.keys(TEMPLATE_PROJECTS).slice(0, 3)).toEqual(["library", "store", "clinic"]);
     expect(TEMPLATES.slice(0, 15).map(t => t.id)).toEqual(["library", "store", "clinic"].flatMap(p => KINDS.map(k => p + "." + k)));
     for (const k of KINDS) expect(templatesOf(k).map(t => t.project).slice(0, 3), k).toEqual(["library", "store", "clinic"]);
-    expect(templatesOf("topology")).toEqual([]);
+    // (DG17 gave every kind templates: the whole set is pinned in diagramTemplates.dg15.test.tsx)
   });
   it("each project's diagrams are about that project, and none is the worked example", () => {
     for (const t of TEMPLATES) {
