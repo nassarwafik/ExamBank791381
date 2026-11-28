@@ -8,7 +8,7 @@ import type { FindingLevel } from "./diagramChecks";
 //   • press a component and drag: it moves (a container moves with what it holds), snapped to a 10 px grid;
 //   • a selected component shows blue dots on its sides: drag from one to another component to draw the chosen arrow (to the same
 //     component: an arrow to itself);
-//   • a resizable component (a system boundary, a lane, a frame …) shows a square in its corner: drag it to resize;
+//   • a resizable component (a system boundary, a lane, a frame … — DG13: a piece of furniture) shows a square in its corner: drag it to resize;
 //   • press an arrow to select it; press the empty paper to select nothing; double-click a component to type its text;
 //   • DG5 — several at once: Shift / Ctrl + press adds or removes a component or an arrow; a rectangle dragged on the empty paper takes
 //     what lies wholly inside it (and the arrows between those); «تحديد عدّة» (`multi`) makes every press add or remove, for a finger.
@@ -235,7 +235,7 @@ export default function DiagramCanvas({ doc, boxes, paths, zoom, selection, pref
             <circle cx={p.x} cy={p.y} r={HANDLE} fill="#2563eb" stroke="#fff" strokeWidth={2} />
           </g>
         ))}
-        {sel.spec.resizable && <g data-handle="resize" style={{ cursor: "nwse-resize", touchAction: "none" }}>
+        {(sel.spec.resizable || sel.spec.stretch) && <g data-handle="resize" style={{ cursor: "nwse-resize", touchAction: "none" }}>
           <rect x={sel.x + sel.w - 9} y={sel.y + sel.h - 9} width={18} height={18} fill="transparent" />
           <rect x={sel.x + sel.w - 6} y={sel.y + sel.h - 6} width={12} height={12} rx={2} fill="#fff" stroke="#2563eb" strokeWidth={2} />
         </g>}
