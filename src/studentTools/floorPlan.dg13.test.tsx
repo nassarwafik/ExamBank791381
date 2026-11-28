@@ -35,7 +35,7 @@ describe("the catalog", () => {
   });
   it("a resizable piece starts at its usual size and may be made smaller, to its smallest; the door, the chair, the printer and the bathroom's keep theirs", () => {
     const stretch = kindSpec("floorPlan").nodes.filter(n => n.stretch).map(n => n.type);
-    expect(stretch).toEqual(["wall", "entrance", "windowH", "windowV", "desk", "reception", "meeting", "waiting", "sofa", "coffee", "cabinet", "shelves", "stairs", "elevator", "plant", "hedge"]);
+    expect(stretch).toEqual(["wall", "entrance", "windowH", "windowV", "desk", "reception", "meeting", "waiting", "sofa", "coffee", "cabinet", "shelves", "stairs", "elevator", "bed", "plant", "hedge"]);   // DG17: the bed
     for (const t of stretch) {
       const s = spec(t);
       expect(s.resizable, t).toBeUndefined();

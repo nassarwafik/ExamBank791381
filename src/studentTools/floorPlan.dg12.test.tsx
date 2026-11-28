@@ -35,7 +35,7 @@ describe("the kind and its example", () => {
     expect(DIAGRAM_CATALOG.filter(c => c.group === "تحليل النظم").map(c => c.kind)).toEqual(["dfd", "orgChart", "floorPlan"]);
     // DG13 added the interior wall, the sofa, the printer, the stairs, the lift, the toilet and the sink, at the owner's request
     expect(k.nodes.map(n => n.type)).toEqual(["building", "room", "wall", "door", "entrance", "windowH", "windowV", "desk", "chair", "reception", "meeting", "waiting",
-      "sofa", "coffee", "cabinet", "shelves", "printer", "stairs", "elevator", "toilet", "sink", "plant", "hedge", "note", "icon", "text"]);
+      "sofa", "coffee", "cabinet", "shelves", "printer", "stairs", "elevator", "toilet", "sink", "bed", "plant", "hedge", "note", "icon", "text"]);   // DG17: the bed
     expect(k.nodes.filter(n => n.resizable).map(n => n.type)).toEqual(["building", "room"]);
     for (const n of k.nodes.filter(n => n.form === "furniture")) expect(n.piece, n.type).toBe(n.type);
     // DG13: every piece turns but the windows (one each way), the lift and the plant

@@ -148,6 +148,17 @@ function pieceArt(p: FurniturePiece, w: number, h: number): ReactNode {
       </>;
     }
     case "plant": { const k = Math.min(w / 36, h / 44); return <Plant x={(w - 36 * k) / 2} y={h - 44 * k} s={k} />; }
+    // ── DG17 ──
+    case "bed": {   // seen from above, its head at the top: the frame, the mattress, a pillow each 50 px or so, the blanket over the rest
+      const pillows = w >= 100 ? 2 : 1, pw = (w - 14 - (pillows - 1) * 6) / pillows;
+      return <>
+        <rect x={1} y={1} width={w - 2} height={h - 2} rx={4} fill={WOOD} stroke={WOOD_DARK} strokeWidth={1.4} />
+        <rect x={5} y={5} width={w - 10} height={h - 10} rx={3} fill="#ffffff" stroke="#94a3b8" strokeWidth={1} />
+        {Array.from({ length: pillows }, (_, i) => <rect key={i} x={7 + i * (pw + 6)} y={8} width={pw} height={Math.min(22, h * 0.2)} rx={6} fill="#f1f5f9" stroke="#94a3b8" strokeWidth={1} />)}
+        <path d={`M5,${h * 0.36} H${w - 5} V${h - 5} H5 Z`} fill="#818cf8" stroke="#4f46e5" strokeWidth={1.1} />
+        <path d={`M5,${h * 0.36 + 9} H${w - 5}`} stroke="#c7d2fe" strokeWidth={3} />
+      </>;
+    }
     // ── DG13 ──
     case "wall": return <rect x={0} y={0} width={w} height={h} fill={INK} />;
     case "sofa": return <>   {/* a sofa seen from the front: its back, two seat cushions, its arms */}

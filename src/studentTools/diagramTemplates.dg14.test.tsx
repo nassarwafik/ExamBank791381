@@ -83,8 +83,15 @@ describe("the editor", () => {
     const before = canvas.querySelectorAll("[data-node]").length;
     await click(screen.getByTestId("diagram-templates"));
     const panel = screen.getByTestId("diagram-templates-panel");
-    expect(within(panel).getAllByRole("button").map(b => b.textContent)).toEqual([
-      "إغلاق", ...templatesOf("dsd").map(t => TEMPLATE_PROJECTS[t.project].label + TEMPLATE_PROJECTS[t.project].about)]);
+    // DG17: each card holds its picture too; its name and description are its text
+    expect([...panel.querySelectorAll(".dgm-tpl-card")].map(b => b.querySelector(".dgm-tpl-name")!.textContent + b.querySelector(".dgm-tpl-about")!.textContent)).toEqual(
+      templatesOf("dsd").map(t => TEMPLATE_PROJECTS[t.project].label + TEMPLATE_PROJECTS[t.project].about));
+    // DG17: each card shows its template drawn, small (the whole diagram: every component), hidden from screen readers
+    for (const t of templatesOf("dsd")) {
+      const thumb = within(panel).getByTestId("diagram-template-thumb-" + t.id);
+      expect(thumb.getAttribute("aria-hidden")).toBe("true");
+      expect(thumb.querySelectorAll("[data-node]")).toHaveLength(t.build().nodes.length);
+    }
     await click(screen.getByTestId("diagram-template-store.dsd"));
     expect(screen.queryByTestId("diagram-templates-panel")).toBeNull();
     expect(canvas.querySelectorAll("[data-node]")).toHaveLength(TEMPLATES.find(t => t.id === "store.dsd")!.build().nodes.length);

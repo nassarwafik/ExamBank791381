@@ -142,4 +142,50 @@ export const SCHOOL: readonly DiagramTemplate[] = [
       // «مسار الحركة»: from the main entrance to the reception, then to the principal's door (14)
     ], [[37, 40, "walk"], [40, 14, "walk"]]);
   }),
+  // a snapshot of the class diagram: class 7 (grade 10) with two of its students, their marks in mathematics, its teacher and a report card
+  T("object", "school", () => build("object", [
+    ["object", 40, 300, { name: "c7 : ClassRoom", values: "classId = 7\ngrade = 10\nsection = \"A\"" }],
+    ["object", 330, 160, { name: "s1 : Student", values: "studentId = 1021\nname = \"Sara\"\nbirthDate = 2011-03-14" }],
+    ["object", 330, 460, { name: "s2 : Student", values: "studentId = 1022\nname = \"Omar\"\nbirthDate = 2011-09-02" }],
+    ["object", 660, 168, { name: "m1 : Mark", values: "value = 92.5\nterm = 1" }],
+    ["object", 660, 468, { name: "m2 : Mark", values: "value = 78\nterm = 1" }],
+    ["object", 960, 310, { name: "math : Subject", values: "code = \"MATH10\"\ntitle = \"Mathematics\"\nhours = 5" }],
+    ["object", 976, 40, { name: "t1 : Teacher", values: "teacherId = 31\nname = \"Wael\"" }],
+    ["object", 334, 0, { name: "r1 : ReportCard", values: "year = \"2026/2027\"\nissuedOn = 2027-01-20" }]
+  ], [[1, 2, "link", "يضم"], [1, 3, "link", "يضم"], [2, 4, "link", "يحصل على"], [3, 5, "link", "يحصل على"], [4, 6, "link"], [5, 6, "link"],
+    [7, 6, "link", "يدرّس"], [2, 8, "link"], [8, 4, "link"]])),
+  // where the school's system runs: the teachers' laptops and the students' and parents' app reach the portal on the web server, its
+  // services read and write the school database, which is copied to the backup server every night
+  T("deployment", "school", () => build("deployment", [
+    ["node", 40, 60, { name: "حاسوب المعلّم" }, 240, 150], ["node", 40, 330, { name: "هاتف الطالب / وليّ الأمر" }, 240, 150],
+    ["node", 380, 40, { name: "خادم الويب للمدرسة" }, 440, 440], ["node", 920, 60, { name: "خادم قاعدة البيانات" }, 260, 180],
+    ["node", 920, 330, { name: "خادم النسخ الاحتياطي" }, 260, 170],
+    ["component", 75, 130, { name: "المتصفح" }], ["component", 75, 400, { name: "SchoolApp" }],
+    ["component", 410, 230, { name: "SchoolPortal" }], ["component", 640, 110, { name: "MarksService" }], ["component", 640, 360, { name: "TimetableService" }],
+    ["database", 990, 130, { name: "SchoolDB" }], ["artifact", 980, 410, { name: "school-backup.bak" }]
+  ], [[6, 8, "path", "HTTPS"], [7, 8, "path", "HTTPS"], [8, 9, "dependency"], [8, 10, "dependency"], [9, 11, "path", "SQL"], [10, 11, "path", "SQL"],
+    [4, 5, "path", "نسخ ليلي (SFTP)"]])),
+  // the school's network: the router and the firewall at the edge, the core switch under them, the computer lab (VLAN 10) and the
+  // administration (VLAN 20) each behind its own switch; between two switches a crossover cable, a straight one to every other device
+  T("topology", "school", () => build("topology", [
+    // the two zones first (drawn under the devices); each switch's cables leave it in different directions, so its port names stay apart
+    ["zone", 20, 450, { name: "VLAN 10 مختبر الحاسوب 192.168.10.0/24" }, 720, 600],
+    ["zone", 910, 450, { name: "VLAN 20 الإدارة 192.168.20.0/24" }, 700, 600],
+    ["cloud", 785, 10, { name: "Internet" }], ["router", 742, 170, { name: "R1", details: "S0/0/0: 203.0.113.2/30\nG0/1: 10.0.0.1/30" }],
+    ["firewall", 780, 360, { name: "FW1", details: "10.0.0.2/30" }], ["switch", 790, 560, { name: "CoreSW" }],
+    // 7–13: the computer lab
+    ["switch", 470, 560, { name: "LabSW" }], ["pc", 80, 551, { name: "Lab-PC1", details: "192.168.10.11/24" }],
+    ["pc", 443, 740, { name: "Lab-PC2", details: "192.168.10.12/24" }], ["pc", 178, 790, { name: "Lab-PC3", details: "192.168.10.13/24" }],
+    ["ap", 591, 720, { name: "AP1", details: "192.168.10.2/24" }], ["laptop", 465, 920, { name: "Laptop1", details: "192.168.10.51/24" }],
+    ["laptop", 605, 920, { name: "Laptop2", details: "192.168.10.52/24" }],
+    // 14–20: the administration
+    ["switch", 1180, 560, { name: "AdminSW" }], ["pc", 1153, 760, { name: "Admin-PC1", details: "192.168.20.11/24" }],
+    ["pc", 978, 727, { name: "Admin-PC2", details: "192.168.20.12/24" }], ["printer", 1328, 727, { name: "Printer1", details: "192.168.20.50/24" }],
+    ["server", 1420, 551, { name: "Server1", details: "192.168.20.100/24" }], ["ap", 946, 900, { name: "AP2", details: "192.168.20.2/24" }],
+    ["laptop", 1130, 950, { name: "Laptop3", details: "192.168.20.53/24" }]
+  ], [[3, 4, "serial", "", "", "S0/0/0"], [4, 5, "copper", "", "G0/1", "Eth1"], [5, 6, "copper", "", "Eth2", "G0/1"], [6, 7, "cross", "", "G0/2", "G0/1"],
+    [7, 8, "copper", "", "Fa0/1", ""], [7, 9, "copper", "", "Fa0/2", ""], [7, 10, "copper", "", "Fa0/3", ""], [7, 11, "copper", "", "Fa0/4", ""],
+    [11, 12, "wireless"], [11, 13, "wireless"],
+    [6, 14, "cross", "", "G0/3", "G0/1"], [14, 15, "copper", "", "Fa0/1", ""], [14, 16, "copper", "", "Fa0/2", ""], [14, 17, "copper", "", "Fa0/3", ""],
+    [14, 18, "copper", "", "G0/2", ""], [6, 19, "copper", "", "Fa0/1", ""], [19, 20, "wireless"]])),
 ];
