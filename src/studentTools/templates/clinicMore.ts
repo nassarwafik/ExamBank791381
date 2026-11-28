@@ -81,7 +81,7 @@ export const CLINIC_MORE: readonly DiagramTemplate[] = [
       ["الصيدلية", 760, 90, 220, 220], ["دورات المياه", 980, 90, 280, 220], ["صالة الانتظار", 60, 310, 980, 380], ["الاستقبال", 1040, 310, 220, 380]
     ];
     // a doctor's room: the examination bed along the left, the desk (with its chairs) on the right; both clear of the room's name
-    const doctor = (x: number): N[] => [["sofa", x + 26, 130, { name: "سرير الفحص", turn: "90" }, 46, 100], ["desk", x + 128, 135]];
+    const doctor = (x: number): N[] => [["bed", x + 26, 130, { name: "سرير الفحص" }, 50, 100], ["desk", x + 128, 135]];
     return build("floorPlan", [
       ["building", 60, 90, {}, 1200, 600],
       ...rooms.map(([name, x, y, w, h]): N => ["room", x, y, { name }, w, h]),
@@ -92,7 +92,7 @@ export const CLINIC_MORE: readonly DiagramTemplate[] = [
       ["entrance", 1100, 640], ["plant", 1040, 700], ["plant", 1240, 700],
       ["reception", 1080, 420, { name: "مكتب الاستقبال" }], ["plant", 1210, 320],
       ...doctor(60), ...doctor(300),
-      ["sofa", 566, 130, { name: "سرير الفحص", turn: "90" }, 46, 100], ["desk", 668, 135, {}, 90, 80],
+      ["bed", 566, 130, { name: "سرير الفحص" }, 50, 100], ["desk", 668, 135, {}, 90, 80],
       // the pharmacy: a shelf unit along the left wall, the counter, a cabinet by the door
       ["shelves", 775, 130, { turn: "90" }, 60, 120], ["desk", 845, 135, {}, 90, 70], ["cabinet", 890, 210, { turn: "90" }, 80, 44],
       // the toilets: two cubicles with a partition between them, two sinks by the door
