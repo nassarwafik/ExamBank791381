@@ -7,11 +7,11 @@ import { layoutNode } from "./diagramLayout";
 import { treeLayout } from "./orgChart";
 
 /** [type, x, y, text, w?, h?] */
-type N = [string, number, number, Record<string, string>?, number?, number?];
+export type N = [string, number, number, Record<string, string>?, number?, number?];
 /** [from (1-based), to, type, label?, fromLabel?, toLabel?] */
-type E = [number, number, string, string?, string?, string?];
+export type E = [number, number, string, string?, string?, string?];
 
-function build(kind: DiagramKind, ns: N[], es: E[]): DiagramDoc {
+export function build(kind: DiagramKind, ns: N[], es: E[]): DiagramDoc {
   const nodes: DNode[] = ns.map(([type, x, y, text, w, h], i) => {
     const spec = nodeSpec(kind, type);
     if (!spec) throw new Error("example: unknown component " + type);

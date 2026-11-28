@@ -20,6 +20,7 @@ import type { NetLab } from "./networkLab";
 import { findIcons, iconOf, ICON_GROUPS } from "./diagramIconSet";
 import { IconGlyph } from "./diagramIcons";
 import { addAssistant, addReport, MEMBERS, REPORT_TYPES, REPORTS, REPORTS_DOTTED, reportStyle, treeLayout } from "./orgChart";
+import { TEMPLATE_PROJECTS, templatesOf, type DiagramTemplate } from "./diagramTemplates";
 import "./diagramEditor.css";
 
 // «محرّر المخططات» (docs/enterprise-diagram-editor-design.md) — the learner draws a diagram for the project book by choosing components,
@@ -124,6 +125,29 @@ function counted(n: number, one: string, two: string, few: string, many: string)
 }
 
 /** DG2 — «افحص المخطط»: the findings, each a button that selects what it is about. Notes for the learner: no mark, nothing sent. */
+/** DG14 — «نماذج جاهزة»: the templates of this kind, by project; one opens in place of the drawing (one «تراجع» takes it back). */
+function TemplatesPanel({ kind, onOpen, onClose }: { kind: DiagramKind; onOpen: (t: DiagramTemplate) => void; onClose: () => void }) {
+  const list = templatesOf(kind);
+  return (
+    <section className="dgm-check" aria-label="نماذج جاهزة" data-testid="diagram-templates-panel">
+      <div className="dgm-check-head">
+        <p className="dgm-check-sum">نماذج جاهزة: {kindSpec(kind).label}</p>
+        <button type="button" className="stt-btn" onClick={onClose}>إغلاق</button>
+      </div>
+      <ul className="dgm-check-list">
+        {list.map(t => (
+          <li key={t.id}>
+            <button type="button" className="dgm-finding" onClick={() => onOpen(t)} data-testid={"diagram-template-" + t.id}>
+              <span className="dgm-finding-tag">{TEMPLATE_PROJECTS[t.project].label}</span><span>{TEMPLATE_PROJECTS[t.project].about}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p className="stt-hint">يفتح النموذج مكان مخططك (للعودة: «تراجع»). غيّر الأسماء والتفاصيل ليصير نظام مشروعك.</p>
+    </section>
+  );
+}
+
 function CheckPanel({ findings, onPick, onClose }: { findings: readonly Finding[]; onPick: (f: Finding) => void; onClose: () => void }) {
   const errors = findings.filter(f => f.level === "error").length, warnings = findings.length - errors;
   return (
@@ -418,6 +442,7 @@ export default function DiagramEditorTool({ draftKey, labDraftKey, incomingLab, 
   const [activeRoute, setActiveRoute] = useState<Partial<Record<DiagramKind, EdgeRoute>>>({});
   const [genOpen, setGenOpen] = useState(false);
   const [labOpen, setLabOpen] = useState(false);
+  const [tplOpen, setTplOpen] = useState(false);
   const [scriptOpen, setScriptOpen] = useState(false);
   /** DG4 — the diagram as it was when a stretch of typing began: the positions the learner set come from it. */
   const scriptBase = useRef<DiagramDoc | undefined>(undefined);
@@ -609,6 +634,13 @@ export default function DiagramEditorTool({ draftKey, labDraftKey, incomingLab, 
     setSelection({ kind: "node", id: r.id });
     setSaid(r.fits ? "أُضيف تابع تحت المختار ورُتّب الهيكل. اكتب اسمه ومنصبه في «الخصائص»." : "أُضيف التابع، لكن الهيكل صار أعرض من الورقة.");
   };
+  const openTemplate = (t: DiagramTemplate) => {
+    editKey.current = "";
+    change(t.build());
+    setSelection(null);
+    setTplOpen(false);
+    setSaid("فُتح نموذج «" + TEMPLATE_PROJECTS[t.project].label + "». غيّر الأسماء والتفاصيل ليصير مشروعك (للعودة: «تراجع»).");
+  };
   const loadExample = () => { change(exampleDoc(kind)); setSelection(null); setSaid("فُتح المثال. عدّل عليه أو امسحه وابدأ مخططك (للعودة: «تراجع»)."); };
   const clear = () => { if (!doc.nodes.length) return; change(emptyDoc(kind)); setSelection(null); setSaid("مُسح المخطط. للعودة إليه اضغط «تراجع»."); };
   const doUndo = () => { editKey.current = ""; setHist(undo); setSelection(null); };
@@ -743,6 +775,8 @@ export default function DiagramEditorTool({ draftKey, labDraftKey, incomingLab, 
         </span>
         <span className="dgm-group">
           <button type="button" className="stt-btn" onClick={loadExample} data-testid="diagram-example">مثال</button>
+          {templatesOf(kind).length > 0 && <button type="button" className={"stt-btn" + (tplOpen ? " is-primary" : "")} aria-pressed={tplOpen} onClick={() => setTplOpen(v => !v)}
+            data-testid="diagram-templates">نماذج جاهزة</button>}
           <button type="button" className="stt-btn" onClick={clear} disabled={!doc.nodes.length}>مسح</button>
           <button type="button" className={"stt-btn" + (checkOpen ? " is-primary" : "")} aria-pressed={checkOpen} onClick={() => setCheckOpen(v => !v)} data-testid="diagram-check">افحص المخطط</button>
           {FROM_CODE[kind] && <button type="button" className={"stt-btn" + (genOpen ? " is-primary" : "")} aria-pressed={genOpen} onClick={() => setGenOpen(v => !v)} data-testid="diagram-generate">ولّد من الكود</button>}
@@ -774,6 +808,7 @@ export default function DiagramEditorTool({ draftKey, labDraftKey, incomingLab, 
       </div>
 
       {scriptOpen && isScriptKind(kind) && <ScriptPanel kind={kind} doc={doc} onClose={() => setScriptOpen(false)} onApply={applyScript} />}
+      {tplOpen && templatesOf(kind).length > 0 && <TemplatesPanel kind={kind} onOpen={openTemplate} onClose={() => setTplOpen(false)} />}
       {checkOpen && <CheckPanel findings={findings} onClose={() => setCheckOpen(false)}
         onPick={f => setSelection(f.nodes.length ? { kind: "node", id: f.nodes[0] } : f.edges.length ? { kind: "edge", id: f.edges[0] } : null)} />}
       {labOpen && kind === "topology" && <LabPanel labDraftKey={labDraftKey} onClose={() => setLabOpen(false)} onDraw={drawTopology} />}
@@ -833,6 +868,7 @@ export default function DiagramEditorTool({ draftKey, labDraftKey, incomingLab, 
                 <li>احفظ المخطط صورةً لكتابك بـ «حفظ صورة PNG» أو «نسخ كصورة».</li>
               </ol>
               <button type="button" className="stt-btn" onClick={loadExample}>افتح مثالًا جاهزًا</button>
+              {templatesOf(kind).length > 0 && <button type="button" className="stt-btn" onClick={() => setTplOpen(true)}>ابدأ من نموذج مشروع</button>}
             </div>
           )}
         </div>
