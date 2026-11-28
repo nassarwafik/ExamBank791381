@@ -22,7 +22,7 @@ import DiagramEditorTool from "./DiagramEditorTool";
 afterEach(cleanup);
 const node = (id: string, type: string, x: number, y: number, text: Record<string, string> = {}, w?: number, h?: number): DNode => {
   const spec = kindSpec("floorPlan").nodes.find(n => n.type === type)!;
-  return { id, type, x, y, w: w ?? spec.minW, h: h ?? spec.minH, text: { ...spec.defaults, ...text }, color: "none" };
+  return { id, type, x, y, w: w ?? spec.startW ?? spec.minW, h: h ?? spec.startH ?? spec.minH, text: { ...spec.defaults, ...text }, color: "none" };
 };
 const plan = (...nodes: DNode[]): DiagramDoc => ({ kind: "floorPlan", nodes, edges: [] });
 const rules = (d: DiagramDoc) => checkDiagram(d).map(f => f.level + ":" + f.rule);
@@ -33,11 +33,13 @@ describe("the kind and its example", () => {
     const k = kindSpec("floorPlan");
     expect(k.label).toBe("مخطط مبنى إداري");
     expect(DIAGRAM_CATALOG.filter(c => c.group === "تحليل النظم").map(c => c.kind)).toEqual(["dfd", "orgChart", "floorPlan"]);
-    expect(k.nodes.map(n => n.type)).toEqual(["building", "room", "door", "entrance", "windowH", "windowV", "desk", "chair", "reception", "meeting", "waiting",
-      "coffee", "cabinet", "shelves", "plant", "hedge", "note", "icon", "text"]);
+    // DG13 added the interior wall, the sofa, the printer, the stairs, the lift, the toilet and the sink, at the owner's request
+    expect(k.nodes.map(n => n.type)).toEqual(["building", "room", "wall", "door", "entrance", "windowH", "windowV", "desk", "chair", "reception", "meeting", "waiting",
+      "sofa", "coffee", "cabinet", "shelves", "printer", "stairs", "elevator", "toilet", "sink", "plant", "hedge", "note", "icon", "text"]);
     expect(k.nodes.filter(n => n.resizable).map(n => n.type)).toEqual(["building", "room"]);
     for (const n of k.nodes.filter(n => n.form === "furniture")) expect(n.piece, n.type).toBe(n.type);
-    expect(k.nodes.filter(n => n.fields.some(f => f.choose === "turn")).map(n => n.type)).toEqual(["door", "chair"]);
+    // DG13: every piece turns but the windows (one each way), the lift and the plant
+    expect(k.nodes.filter(n => n.form === "furniture" && !n.fields.some(f => f.choose === "turn")).map(n => n.type)).toEqual(["windowH", "windowV", "elevator", "plant"]);
     expect(k.edges.map(e => [e.type, e.label, e.start, e.end])).toEqual([["walk", "مسار الحركة", "none", "arrow"]]);
   });
   it("the example: valid, read back the same, no finding; the building first, its rooms next; every room named, with a door", () => {

@@ -28,7 +28,9 @@ export type FieldSpec = { key: string; label: string; lines?: true; hint?: strin
 /** DG12 — the pieces of a building's plan (diagramPlan.tsx draws them). */
 export type FurniturePiece =
   | "desk" | "chair" | "reception" | "meeting" | "waiting" | "coffee" | "cabinet" | "shelves" | "plant" | "hedge" | "door" | "entrance"
-  | "windowH" | "windowV";
+  | "windowH" | "windowV"
+  // DG13: an interior wall, and more of an office building
+  | "wall" | "sofa" | "printer" | "stairs" | "elevator" | "toilet" | "sink";
 
 export type DeviceIcon = "router" | "switch" | "hub" | "pc" | "laptop" | "server" | "ap" | "printer" | "firewall" | "cloud" | "phone";
 
@@ -51,6 +53,11 @@ export type NodeSpec = {
   piece?: FurniturePiece;
   /** Can be resized by the learner (containers, frames, lanes). */
   resizable?: true;
+  /** DG13: resized by the learner like a container, but not one (drawn where it was added, holds nothing): a piece of furniture. */
+  stretch?: true;
+  /** DG13: the size a new one starts with, when it may be made smaller than that (`minW` × `minH` otherwise). */
+  startW?: number;
+  startH?: number;
   /** A lane is tall and narrow by default. */
   vertical?: true;
 };
@@ -126,9 +133,11 @@ const device = (icon: DeviceIcon, label: string, name: string): NodeSpec => ({
 /** DG12 — a piece of a building's plan: its own drawing, and an optional label under it («الاستقبال», «المدخل الرئيسي»). */
 const LABEL: FieldSpec = { key: "name", label: "تسمية تظهر تحته (اختيارية)" };
 const TURN: FieldSpec = { key: "turn", label: "الاتجاه", choose: "turn" };
-const piece = (p: FurniturePiece, label: string, w: number, h: number, name = "", turn = false): NodeSpec => ({
-  type: p, label, form: "furniture", piece: p, minW: w, minH: h,
-  fields: turn ? [LABEL, TURN] : [LABEL], defaults: { ...(name ? { name } : {}), ...(turn ? { turn: "0" } : {}) }
+/** A piece: its size (`w` × `h`, as it starts); `turn`: it can face four ways; `stretch`: the learner resizes it, down to that size. */
+const piece = (p: FurniturePiece, label: string, w: number, h: number, o: { name?: string; turn?: true; stretch?: [number, number] } = {}): NodeSpec => ({
+  type: p, label, form: "furniture", piece: p,
+  ...(o.stretch ? { minW: o.stretch[0], minH: o.stretch[1], startW: w, startH: h, stretch: true as const } : { minW: w, minH: h }),
+  fields: o.turn ? [LABEL, TURN] : [LABEL], defaults: { ...(o.name ? { name: o.name } : {}), ...(o.turn ? { turn: "0" } : {}) }
 });
 
 export const DIAGRAM_CATALOG: readonly KindSpec[] = Object.freeze([
@@ -348,11 +357,19 @@ export const DIAGRAM_CATALOG: readonly KindSpec[] = Object.freeze([
       { type: "building", label: "المبنى", form: "room", fields: [{ ...NAME, label: "اسم المبنى (اختياري)" }], defaults: {}, minW: 300, minH: 220, resizable: true },
       { type: "room", label: "غرفة / مكتب", form: "room", fields: [{ ...NAME, label: "اسم الغرفة", hint: "مثل: مكتب المدير، المحاسبة، الأرشيف" }],
         defaults: { name: "مكتب" }, minW: 120, minH: 100, resizable: true },
-      piece("door", "باب", 50, 50, "", true), piece("entrance", "المدخل الرئيسي", 100, 56, "المدخل الرئيسي"),
-      piece("windowH", "نافذة أفقية", 80, 10), piece("windowV", "نافذة عمودية", 10, 80),
-      piece("desk", "مكتب وحاسوب", 110, 80), piece("chair", "كرسي", 30, 30, "", true), piece("reception", "مكتب استقبال", 140, 70, "الاستقبال"),
-      piece("meeting", "طاولة اجتماعات", 150, 90), piece("waiting", "مقاعد انتظار", 110, 44), piece("coffee", "طاولة صغيرة", 60, 34),
-      piece("cabinet", "خزانة ملفات", 44, 80), piece("shelves", "رفوف الأرشيف", 120, 80), piece("plant", "نبتة", 36, 44), piece("hedge", "شجيرات", 120, 34),
+      // DG13: every piece but the door, the chair, the printer and the bathroom's can be resized; every piece but the windows (one
+      // each way), the lift and the plant can be turned
+      piece("wall", "جدار داخلي", 120, 8, { turn: true, stretch: [30, 8] }),
+      piece("door", "باب", 50, 50, { turn: true }), piece("entrance", "المدخل الرئيسي", 100, 56, { name: "المدخل الرئيسي", turn: true, stretch: [70, 40] }),
+      piece("windowH", "نافذة أفقية", 80, 10, { stretch: [30, 10] }), piece("windowV", "نافذة عمودية", 10, 80, { stretch: [10, 30] }),
+      piece("desk", "مكتب وحاسوب", 110, 80, { turn: true, stretch: [90, 70] }), piece("chair", "كرسي", 30, 30, { turn: true }),
+      piece("reception", "مكتب استقبال", 140, 70, { name: "الاستقبال", turn: true, stretch: [100, 60] }),
+      piece("meeting", "طاولة اجتماعات", 150, 90, { turn: true, stretch: [90, 70] }), piece("waiting", "مقاعد انتظار", 110, 44, { turn: true, stretch: [40, 40] }),
+      piece("sofa", "كنبة", 100, 46, { turn: true, stretch: [60, 40] }), piece("coffee", "طاولة صغيرة", 60, 34, { turn: true, stretch: [40, 24] }),
+      piece("cabinet", "خزانة ملفات", 44, 80, { turn: true, stretch: [34, 50] }), piece("shelves", "رفوف الأرشيف", 120, 80, { turn: true, stretch: [60, 60] }),
+      piece("printer", "طابعة", 46, 40, { turn: true }), piece("stairs", "درج", 80, 120, { turn: true, stretch: [50, 60] }),
+      piece("elevator", "مصعد", 70, 70, { stretch: [50, 50] }), piece("toilet", "مرحاض", 36, 48, { turn: true }), piece("sink", "مغسلة", 50, 36, { turn: true }),
+      piece("plant", "نبتة", 36, 44, { stretch: [24, 30] }), piece("hedge", "شجيرات", 120, 34, { turn: true, stretch: [40, 24] }),
       note,
       icon,
       text

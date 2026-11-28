@@ -2,7 +2,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState, type ChangeEv
 import { DIAGRAM_CATALOG, DIAGRAM_COLORS, DIAGRAM_COLOR_IDS, edgeSpec, kindSpec, nodeSpec, TEXT_INK, TEXT_SIZES, TURNS, type DiagramKind, type Turn, type EdgeSpec, type NodeSpec, type TextSize } from "./diagramCatalog";
 import {
   DIAGRAM_LIMITS, addNode, alignNodes, commit, connect, diagramFileName, duplicateMany, duplicateNode, emptyDoc, moveMessage, moveNodesBy, parseDiagram,
-  parseDraft, preview, redo, removeEdge, removeMany, removeNode, reverseEdge, routeApplies, routeOf, serializeDiagram, serializeDraft, setColor, setEdge,
+  parseDraft, preview, redo, removeEdge, removeMany, removeNode, reverseEdge, routeApplies, routeOf, serializeDiagram, serializeDraft, setColor, setEdge, turnNode,
   setRoute, setText, startHistory, undo, type AlignHow, type DiagramDoc, type EdgeRoute, type History,
 } from "./diagramDoc";
 import { contentBounds, edgePath, layoutNode, type EdgePath, type NodeBox } from "./diagramLayout";
@@ -881,7 +881,7 @@ export default function DiagramEditorTool({ draftKey, labDraftKey, incomingLab, 
                     <div className="dgm-sizes" role="radiogroup" aria-label={f.label} data-testid="diagram-turn">
                       {(Object.keys(TURNS) as Turn[]).map(t => (
                         <button key={t} type="button" role="radio" aria-checked={(value || "0") === t} className={"dgm-arrow-btn" + ((value || "0") === t ? " is-on" : "")}
-                          onClick={() => { editKey.current = ""; change(setText(doc, selNode.id, f.key, t)); }} data-testid={"diagram-turn-" + t}>
+                          onClick={() => { editKey.current = ""; change(turnNode(doc, selNode.id, t)); }} data-testid={"diagram-turn-" + t}>
                           <span>{TURNS[t]}</span>
                         </button>
                       ))}

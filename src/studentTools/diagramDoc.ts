@@ -48,7 +48,7 @@ export function addNode(doc: DiagramDoc, type: string, at: { x: number; y: numbe
   const spec = nodeSpec(doc.kind, type);
   if (!spec) return { ok: false, error: "هذا المكوّن ليس من مكوّنات هذا المخطط." };
   if (doc.nodes.length >= DIAGRAM_LIMITS.nodes) return { ok: false, error: `وصلت إلى الحد: ${DIAGRAM_LIMITS.nodes} مكوّنًا في المخطط.` };
-  const w = spec.minW, h = spec.minH;
+  const w = spec.startW ?? spec.minW, h = spec.startH ?? spec.minH;
   const lifeline = spec.form === "lifeline";
   let x = snap(at.x - w / 2), y = lifeline ? SEQ_TOP : snap(at.y - h / 2);
   // a free spot: step right and down until nothing (but a container) is under the new component
@@ -104,10 +104,28 @@ export function insideOf(doc: DiagramDoc, id: string): string[] {
 export function resizeNode(doc: DiagramDoc, id: string, w: number, h: number): DiagramDoc {
   const n = doc.nodes.find(v => v.id === id);
   const spec = n && nodeSpec(doc.kind, n.type);
-  if (!n || !spec?.resizable) return doc;
-  const nw = clamp(snap(w), spec.minW, DIAGRAM_LIMITS.canvasW - n.x), nh = clamp(snap(h), spec.minH, DIAGRAM_LIMITS.canvasH - n.y);
+  if (!n || !(spec?.resizable || spec?.stretch)) return doc;
+  // DG13: a piece turned a quarter has its smallest size turned too; near its smallest size it takes that size, off the grid (a wall
+  // or a window keeps its thickness)
+  const [mw, mh] = sideways(n.text.turn) ? [spec.minH, spec.minW] : [spec.minW, spec.minH];
+  const fit = (v: number, lo: number, hi: number) => clamp(Math.abs(v - lo) < GRID / 2 ? lo : snap(v), lo, hi);
+  const nw = fit(w, mw, DIAGRAM_LIMITS.canvasW - n.x), nh = fit(h, mh, DIAGRAM_LIMITS.canvasH - n.y);
   if (nw === n.w && nh === n.h) return doc;
   return { ...doc, nodes: doc.nodes.map(v => (v.id === id ? { ...v, w: nw, h: nh } : v)) };
+}
+
+/** DG13 — a quarter turn one way or the other: the piece lies across (its width and height swapped). */
+const sideways = (turn: string | undefined) => turn === "90" || turn === "270";
+
+/** DG13 — a piece turned to face another way: a quarter turn swaps its width and height (it keeps its shape), held on the page. */
+export function turnNode(doc: DiagramDoc, id: string, turn: string): DiagramDoc {
+  const n = doc.nodes.find(v => v.id === id);
+  if (!n || !isTurn(turn) || !nodeSpec(doc.kind, n.type)?.fields.some(f => f.choose === "turn") || n.text.turn === turn) return doc;
+  const swap = sideways(n.text.turn ?? "0") !== sideways(turn);
+  const w = swap ? n.h : n.w, h = swap ? n.w : n.h;
+  // turned round its centre, then held on the page
+  const x = clamp(Math.round(n.x + (n.w - w) / 2), 0, DIAGRAM_LIMITS.canvasW - w), y = clamp(Math.round(n.y + (n.h - h) / 2), 0, DIAGRAM_LIMITS.canvasH - h);
+  return { ...doc, nodes: doc.nodes.map(v => (v.id === id ? { ...v, x, y, w, h, text: { ...v.text, turn } } : v)) };
 }
 
 /** The bounded, clean form of a text the learner typed into a field. */
@@ -357,7 +375,10 @@ export function readDiagramBody(kind: DiagramKind, nodesRaw: unknown, edgesRaw: 
     if (!isPlain(raw) || !closed(raw, ["id", "type", "x", "y", "w", "h", "text", "color"])) return { ok: false, error: BAD_FILE };
     const spec = k.nodes.find(n => n.type === raw.type);
     if (!spec || typeof raw.id !== "string" || !ID.test(raw.id) || ids.has(raw.id)) return { ok: false, error: BAD_FILE };
-    if (!isInt(raw.w, spec.minW, DIAGRAM_LIMITS.canvasW) || !isInt(raw.h, spec.minH, DIAGRAM_LIMITS.canvasH)) return { ok: false, error: BAD_FILE };
+    // DG13: a piece turned a quarter is at least its smallest size turned
+    const across = isPlain(raw.text) && sideways(typeof raw.text.turn === "string" ? raw.text.turn : undefined) && spec.fields.some(f => f.choose === "turn");
+    const [minW, minH] = across ? [spec.minH, spec.minW] : [spec.minW, spec.minH];
+    if (!isInt(raw.w, minW, DIAGRAM_LIMITS.canvasW) || !isInt(raw.h, minH, DIAGRAM_LIMITS.canvasH)) return { ok: false, error: BAD_FILE };
     if (!isInt(raw.x, 0, DIAGRAM_LIMITS.canvasW - raw.w) || !isInt(raw.y, 0, DIAGRAM_LIMITS.canvasH - raw.h)) return { ok: false, error: BAD_FILE };
     if (typeof raw.color !== "string" || !DIAGRAM_COLOR_IDS.includes(raw.color as DiagramColor) || !isPlain(raw.text)) return { ok: false, error: BAD_FILE };
     const text: Record<string, string> = {};

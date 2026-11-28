@@ -181,10 +181,10 @@ export function layoutNode(doc: DiagramDoc, node: DNode): NodeBox | null {
       w = Math.max(w, title.length ? measureText(title[0], SMALL, true) + 40 : 0);
       break;
     }
-    case "furniture": {   // DG12: the piece's own drawing, and its label (if any) under it
+    case "furniture": {   // DG12: the piece's own drawing (DG13: its stored size, which the learner may change), and its label under it
       title = (t.name ?? "").trim() ? wrapText(t.name!.trim(), WRAP_AT, SMALL, true) : [];
-      w = Math.max(w, spec.minW, widest(title, SMALL, true) + 26);
-      h = Math.max(h, spec.minH + (title.length ? PLAN_LABEL_GAP + title.length * SMALL_LINE + 8 : 0));
+      w = Math.max(w, widest(title, SMALL, true) + 26);
+      h += title.length ? PLAN_LABEL_GAP + title.length * SMALL_LINE + 8 : 0;
       break;
     }
     case "container": case "node3d": {
