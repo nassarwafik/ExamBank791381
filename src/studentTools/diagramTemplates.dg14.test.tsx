@@ -71,10 +71,11 @@ describe("the editor", () => {
   const tick = (ms = 10) => act(async () => { await new Promise(r => setTimeout(r, ms)); });
   const click = async (el: HTMLElement) => { fireEvent.click(el); await tick(); };
   const kindTo = async (k: string) => { fireEvent.change(screen.getByTestId("diagram-kind"), { target: { value: k } }); await tick(); };
-  it("«نماذج جاهزة» for the five kinds only; a template opens in place of the drawing; one «تراجع» takes it back", async () => {
+  it("«نماذج جاهزة» only for a kind with templates; a template opens in place of the drawing; one «تراجع» takes it back", async () => {
     localStorage.clear();
     render(<DiagramEditorTool />);
-    await kindTo("sequence");
+    // DG15 gave the sequence diagram templates too: a kind with none is the network topology
+    await kindTo("topology");
     expect(screen.queryByTestId("diagram-templates")).toBeNull();
     await kindTo("dsd");
     await click(screen.getByTestId("diagram-example"));

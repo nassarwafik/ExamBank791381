@@ -53,7 +53,7 @@ export const SCHOOL: readonly DiagramTemplate[] = [
   T("sequence", "school", () => build("sequence", [
     ["actorLifeline", 60, 0, { name: "المعلّم" }], ["lifeline", 230, 0, { name: ":MarksPage" }], ["lifeline", 430, 0, { name: ":MarkService" }],
     ["lifeline", 640, 0, { name: ":Student" }], ["lifeline", 840, 0, { name: ":Database" }],
-    ["fragment", 200, 350, { name: "loop", guard: "[لكل طالب في الصف]" }, 780, 270]
+    ["fragment", 200, 330, { name: "loop", guard: "[لكل طالب في الصف]" }, 780, 290]
   ], [[1, 2, "sync", "openClass(classId)"], [2, 3, "sync", "getStudents(classId)"], [3, 5, "sync", "SELECT students"], [5, 3, "return", "قائمة الطلاب"],
     [3, 2, "return", "الطلاب"], [1, 2, "sync", "enterMark(studentId, mark)"], [2, 3, "sync", "save(studentId, mark)"], [3, 4, "sync", "addMark(mark)"],
     [3, 5, "sync", "INSERT mark"], [5, 3, "return", "تم"], [3, 2, "return", "true"], [2, 1, "return", "تم الحفظ"]])),

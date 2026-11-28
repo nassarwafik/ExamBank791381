@@ -9,7 +9,7 @@ export const CLINIC_MORE: readonly DiagramTemplate[] = [
   // booking an appointment: the free times first, then the booking itself inside «alt [الموعد متاح]»
   T("sequence", "clinic", () => build("sequence", [
     ["actorLifeline", 60, 0, { name: "المريض" }], ["lifeline", 260, 0, { name: ":صفحة الحجز" }, 130], ["lifeline", 500, 0, { name: ":خدمة المواعيد" }, 140],
-    ["lifeline", 750, 0, { name: ":قاعدة البيانات" }, 140], ["fragment", 230, 440, { name: "alt", guard: "[الموعد متاح]" }, 690, 240]
+    ["lifeline", 750, 0, { name: ":قاعدة البيانات" }, 140], ["fragment", 230, 420, { name: "alt", guard: "[الموعد متاح]" }, 690, 260]
   ], [[1, 2, "sync", "openBooking(doctor, date)"], [2, 3, "sync", "freeTimes(doctor, date)"], [3, 4, "sync", "SELECT المواعيد"],
     [4, 3, "return", "الأوقات المحجوزة"], [3, 2, "return", "الأوقات المتاحة"], [2, 1, "return", "قائمة الأوقات"],
     [1, 2, "sync", "book(time)"], [2, 3, "sync", "book(patient, time)"], [3, 4, "sync", "INSERT الموعد"],
