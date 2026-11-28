@@ -74,9 +74,9 @@ describe("the editor", () => {
   it("«نماذج جاهزة» only for a kind with templates; a template opens in place of the drawing; one «تراجع» takes it back", async () => {
     localStorage.clear();
     render(<DiagramEditorTool />);
-    // DG15 gave the sequence diagram templates too: a kind with none is the network topology
+    // DG17: every kind has templates now (the network topology the last), so every kind shows the button
     await kindTo("topology");
-    expect(screen.queryByTestId("diagram-templates")).toBeNull();
+    expect(screen.queryByTestId("diagram-templates")).not.toBeNull();
     await kindTo("dsd");
     await click(screen.getByTestId("diagram-example"));
     const canvas = screen.getByTestId("diagram-canvas") as unknown as SVGSVGElement;
