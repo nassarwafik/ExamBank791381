@@ -1,6 +1,7 @@
-// DG15 «نماذج جاهزة» (docs/enterprise-diagram-editor-design.md §28) — the online store: sequence, activity, state, organisation chart.
+// DG15 «نماذج جاهزة» (docs/enterprise-diagram-editor-design.md §28) — the online store: sequence, activity, state, organisation chart;
+// DG16: the flowchart of an order's total and the plan of the store's building.
 
-import { build } from "../diagramExamples";
+import { build, type N } from "../diagramExamples";
 import { layoutNode } from "../diagramLayout";
 import { treeLayout } from "../orgChart";
 import { T, type DiagramTemplate } from "./kit";
@@ -54,5 +55,51 @@ export const STORE_MORE: readonly DiagramTemplate[] = [
     const ortho = { ...d, edges: d.edges.map(e => ({ ...e, route: "ortho" as const })) };
     const sizes = new Map(ortho.nodes.map(n => { const b = layoutNode(ortho, n)!; return [n.id, { w: b.w, h: b.h }]; }));
     return treeLayout(ortho, sizes).doc;
+  }),
+  // DG16 — an order's total: a loop over the order's items adds quantity × price; a total over 100 gets a 10% discount. One main
+  // column (the loop), its «لا» to the right column; the loop goes back up round the left
+  T("flowchart", "store", () => {
+    const d = build("flowchart", [
+      ["start", 350, 30], ["io", 290, 104, { name: "أدخل عدد المنتجات n" }, 220], ["process", 290, 184, { name: "total = 0 ، i = 1" }, 220],
+      ["decision", 295, 264, { name: "هل بقي منتج؟" }, 210, 76], ["io", 290, 390, { name: "أدخل qty, price" }, 220],
+      ["process", 250, 470, { name: "total = total + qty × price" }, 300, 60], ["process", 290, 550, { name: "i = i + 1" }, 220],
+      ["decision", 580, 390, { name: "هل المجموع أكبر من 100؟" }, 360, 84], ["process", 980, 520, { name: "total = total × 0.9" }, 200],
+      ["io", 650, 620, { name: "اطبع total" }, 220], ["end", 710, 710]
+    ], [[1, 2, "flow"], [2, 3, "flow"], [3, 4, "flow"], [4, 5, "flow", "نعم"], [5, 6, "flow"], [6, 7, "flow"], [7, 4, "flow"],
+      [4, 8, "flow", "لا"], [8, 9, "flow", "نعم"], [8, 10, "flow", "لا"], [9, 10, "flow"], [10, 11, "flow"]]);
+    return { ...d, edges: d.edges.map(e => ({ ...e, route: "ortho" as const })) };
+  }),
+
+  // DG16 — the store company's building: the warehouse, packing and shipping and the manager's office above a corridor; customer
+  // service, the lobby (the reception opposite the main entrance), the servers and the toilets below. The building first, its rooms next
+  T("floorPlan", "store", () => {
+    const rooms: [string, number, number, number, number, "top" | "bottom"][] = [
+      // name, x, y, w, h, the wall its door is in (the door opens into the room, off the name over its middle)
+      ["المستودع", 60, 90, 400, 240, "bottom"], ["مكتب المدير", 460, 90, 300, 240, "bottom"], ["غرفة التغليف والشحن", 760, 90, 400, 240, "bottom"],
+      ["خدمة العملاء", 60, 470, 320, 260, "top"], ["غرفة الخوادم", 640, 470, 260, 260, "top"], ["دورات المياه", 900, 470, 260, 260, "top"]
+    ];
+    const door = ([, x, y, w, h, side]: (typeof rooms)[number]): N => side === "bottom" ? ["door", x + w / 2 - 25, y + h - 50, { turn: "180" }]
+      : ["door", x + 25, y, { turn: "0" }];
+    const d = build("floorPlan", [
+      ["building", 60, 90, {}, 1100, 640],
+      ...rooms.map(([name, x, y, w, h]): N => ["room", x, y, { name }, w, h]),
+      ...rooms.map(door),
+      // the lobby between customer service and the servers: the main entrance, the reception opposite it; waiting seats in the corridor
+      ["entrance", 460, 680], ["reception", 440, 500], ["plant", 400, 670], ["plant", 600, 670], ["plant", 600, 485], ["waiting", 150, 400, {}, 110, 44],
+      // the warehouse's long shelves; the manager's desk, sofa and small table; the packing table, a desk, parcel shelves, a cabinet
+      ["shelves", 90, 120, {}, 340, 60], ["shelves", 90, 196, {}, 340, 60],
+      ["desk", 630, 140], ["sofa", 480, 150], ["coffee", 500, 210], ["plant", 710, 270],
+      ["meeting", 820, 140, {}, 180, 70], ["desk", 1030, 130], ["shelves", 1010, 240, {}, 130, 60], ["cabinet", 790, 230],
+      // customer service: two desks, a cabinet; the servers: two racks, a desk and a printer
+      ["desk", 90, 560], ["desk", 240, 560], ["cabinet", 320, 640], ["plant", 90, 676],
+      ["cabinet", 790, 530], ["cabinet", 840, 530], ["desk", 670, 620], ["printer", 830, 650],
+      // the toilets: a wall between two stalls, a toilet in each, the sinks by the door
+      ["wall", 1030, 600, { turn: "90" }, 8, 130], ["toilet", 960, 672], ["toilet", 1090, 672], ["sink", 1050, 520], ["sink", 1102, 520],
+      ["windowH", 200, 89], ["windowH", 570, 89], ["windowH", 920, 89], ["windowV", 59, 180], ["windowV", 59, 560], ["windowV", 1151, 180], ["windowV", 1151, 560],
+      ["hedge", 80, 742], ["hedge", 200, 742], ["hedge", 320, 742], ["hedge", 620, 742], ["hedge", 740, 742], ["hedge", 860, 742], ["hedge", 980, 742],
+      ["text", 440, 30, { name: "مخطط مبنى المتجر الإلكتروني", size: "xl" }]
+    ], [[14, 15, "walk"], [15, 9, "walk"]]);
+    // the way in, then across the corridor to the manager's door: in right angles, clear of the walls
+    return { ...d, edges: d.edges.map(e => ({ ...e, route: "ortho" as const })) };
   }),
 ];
