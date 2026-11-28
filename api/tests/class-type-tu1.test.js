@@ -97,7 +97,7 @@ describe("TU1 — changing the type later (setClassType)", () => {
     expect(up.jsonBody.classType).toBe("tutoring");
     const mid = ctx.mem.getJson(CLASS("c1"));
     expect(mid.classType).toBe("tutoring");
-    const { classType, updatedAt, ...rest } = mid;
+    const { classType: _t, updatedAt: _a, ...rest } = mid;
     const { updatedAt: _u, ...restBefore } = before;
     expect(rest).toEqual(restBefore);
     const down = await set(ctx, "c1", "regular");

@@ -71,7 +71,7 @@ describe("TU1 — the teacher plans lessons in a tutoring class", () => {
 
   it("keeps line breaks in a note and removes the bidi overrides that could disguise text", async () => {
     const ctx = setup();
-    const r = await create(ctx, { teacherNote: "سطر أول\r\nسطر ثانٍ‮ مخفي\n\n\n\nبعد" });
+    const r = await create(ctx, { teacherNote: "سطر أول\r\nسطر ثانٍ\u202E مخفي\n\n\n\nبعد" });
     expect(r.jsonBody.lesson.teacherNote).toBe("سطر أول\nسطر ثانٍ مخفي\n\nبعد");
   });
 });
@@ -246,5 +246,25 @@ describe("TU1 — «حصصي»: what a student sees", () => {
     ctx.mem.setJson("platform/tutoring-lessons/t1/les-bad.json", { lessonId: "les-bad", classId: "t1", teacherNote: SECRET });
     expect((await ctx.get("t1")).jsonBody.lessons).toEqual([]);
     expect(JSON.stringify((await ctx.asStudent("s1")).jsonBody)).not.toContain(SECRET);
+  });
+});
+
+describe("TU1 — the dashboard flags a tutoring class (so «حصصي» is asked for only when there is one)", () => {
+  const dashboardOf = async (ctx, id) => {
+    const { handler: dashboard } = await import("../src/functions/student-dashboard.js");
+    return dashboard({ method: "GET", url: "https://x/api/student-dashboard", headers: { get: () => null } }, { container: ctx.mem.container, getContainer: () => ctx.mem.container, requireStudentAuth: () => ({ ok: true, user: { sub: id, sv: 1, role: "student" } }), recordGlobalRankMilestone: async () => {}, aggregateRecognition: async () => new Map(), recordAchievementIfEligible: async () => {} }, { logInfo() {}, logWarn() {}, logError() {} });
+  };
+
+  it("a tutoring class carries tutoring:true (home or shared); a regular class entry has no such field", async () => {
+    const ctx = setup();
+    const home = await dashboardOf(ctx, "s1");
+    expect(home.status).toBe(200);
+    expect(home.jsonBody.classes).toEqual([expect.objectContaining({ classId: "t1", shared: false, tutoring: true })]);
+    const shared = (await dashboardOf(ctx, "s3")).jsonBody.classes;
+    expect(shared.find(c => c.classId === "r1")).not.toHaveProperty("tutoring");
+    expect(shared.find(c => c.classId === "t1")).toMatchObject({ shared: true, tutoring: true });
+    const regular = (await dashboardOf(ctx, "s4")).jsonBody.classes;
+    expect(regular).toHaveLength(1);
+    expect(regular[0]).not.toHaveProperty("tutoring");
   });
 });

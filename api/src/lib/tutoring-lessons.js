@@ -30,12 +30,16 @@ function invalid(message, code = "LESSON_INVALID") {
 // Multi-line text a person typed (a note, a summary): NFC; line breaks kept (CRLF → LF, at most two blank lines in a row); other
 // control characters and the bidi overrides / isolates removed (they can disguise text); ZWNJ / ZWJ kept (Arabic and Persian need
 // them); trimmed; bounded. A value that is not a string is refused rather than coerced.
+// Control characters other than tab / line feed, zero-width space, LRM / RLM, the bidi embeddings / overrides / isolates, word joiner, BOM.
+function removedChar(code) {
+  return (code < 0x20 && code !== 0x09 && code !== 0x0A) || code === 0x7F || code === 0x200B || code === 0x200E || code === 0x200F
+    || (code >= 0x202A && code <= 0x202E) || code === 0x2060 || (code >= 0x2066 && code <= 0x2069) || code === 0xFEFF;
+}
+
 function cleanNote(value, max, label) {
   if (value === undefined || value === null) return "";
   if (typeof value !== "string") throw invalid(label + " غير صالحة.");
-  const text = value.normalize("NFC")
-    .replace(/\r\n?/g, "\n")
-    .replace(/[\u0000-\u0008\u000B-\u001F\u007F​‎‏‪-‮⁠⁦-⁩﻿]/g, "")
+  const text = Array.from(value.normalize("NFC").replace(/\r\n?/g, "\n")).filter(ch => !removedChar(ch.codePointAt(0))).join("")
     .replace(/[ \t]+\n/g, "\n")
     .replace(/\n{3,}/g, "\n\n")
     .trim();

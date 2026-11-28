@@ -159,6 +159,12 @@
 .eb-class-name{ color:var(--eb-text-heading); font-size:var(--eb-fs-14); font-weight:var(--eb-fw-semibold); overflow-wrap:anywhere; }
 .eb-class-meta{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-1); color:var(--eb-muted); font-size:var(--eb-fs-12); }
 .eb-class-chips{ display:flex; flex-wrap:wrap; gap:4px; }
+/* Tadris+ TU1 — the «تعليم فردي» chip on a class card, and the class type choice in «إنشاء صف جديد». */
+.eb-chip.is-tutoring{ background:var(--eb-info-bg); color:var(--eb-info-tx); }
+.eb-class-type-field{ display:flex; flex-direction:column; gap:var(--eb-space-2); border:1px solid var(--eb-line); border-radius:var(--eb-r); padding:var(--eb-space-3); margin:0; grid-column:1 / -1; }
+.eb-class-type-field .eb-radio-option{ display:flex; align-items:flex-start; gap:var(--eb-space-2); cursor:pointer; }
+.eb-class-type-field .eb-radio-option span{ display:flex; flex-direction:column; gap:2px; }
+.eb-class-type-field small{ color:var(--eb-muted); font-size:var(--eb-fs-12); }
 .eb-chip{ display:inline-flex; align-items:center; min-height:20px; padding:0 var(--eb-space-2); border-radius:var(--eb-pill); background:var(--eb-info-bg); color:var(--eb-info-tx); font-size:var(--eb-fs-12); font-weight:var(--eb-fw-medium); }
 .eb-chip.is-muted{ background:var(--eb-surface-2); color:var(--eb-muted); } /* UX-8b — real text: muted, not faint */
 .eb-class-menu{ flex:0 0 auto; }

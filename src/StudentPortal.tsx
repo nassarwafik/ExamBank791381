@@ -20,6 +20,7 @@ import "./student/student-portal-v2.css";
 import NowSection from "./student/NowSection";
 import StudentProgressSection from "./student/StudentProgressSection";
 import StudentGradebook from "./student/StudentGradebook";
+import StudentLessons from "./student/StudentLessons";   // Tadris+ TU1 — «حصصي» (tutoring classes only)
 import StudentLearningMaterials, { type StudentLearningCourse } from "./student/StudentLearningMaterials";
 import StudentAssignmentCard from "./student/StudentAssignmentCard";
 import AchievementFeed from "./student/AchievementFeed";
@@ -142,7 +143,7 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
       if (seq < dashApplied.current) return;                                         // an older response: a newer one is shown
       if (!r.ok || !j.student || !j.stats) throw new Error(userFacingMessage(j.error, r.status, "تعذر تحميل صفحة الطالب."));
       dashApplied.current = seq;
-      setData({ student: j.student, classroom: j.classroom || null, assignments: j.assignments || [], stats: j.stats, strength: normalizeStrength(j.strength), recognition: normalizeRecognition(j.recognition), study: j.study && typeof j.study === "object" ? { lastActivity: j.study.lastActivity || null } : undefined });
+      setData({ student: j.student, classroom: j.classroom || null, assignments: j.assignments || [], stats: j.stats, strength: normalizeStrength(j.strength), recognition: normalizeRecognition(j.recognition), study: j.study && typeof j.study === "object" ? { lastActivity: j.study.lastActivity || null } : undefined, hasTutoringClass: Array.isArray(j.classes) && j.classes.some((c: { tutoring?: unknown }) => c && c.tutoring === true) });
       if (silent) setError("");   // a successful background refresh clears any stale error banner
     } catch (e) { if (!silent && seq >= dashApplied.current) setError(errorText(e, NETWORK_ERROR_TEXT)); }   // silent failure: keep last-good data, no flicker; a superseded load's failure is not reported over newer data
     finally { if (!silent) setLoading(false); }
@@ -528,6 +529,7 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
               <StudentLearningMaterials token={token} onCoursesChange={setCourses} onOpen={(course, moduleId) => { setReaderInitialPageId(undefined); setReaderInitialModuleId(moduleId); setReaderCourse(course); window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" }); }} />
             </div>
             <div {...viewProps("tasks")}>
+              {data.hasTutoringClass && <StudentLessons token={token} onOpenAssignment={id => { const item = data.assignments.find(a => a.assignmentId === id); if (item) void open(item); }} />}
               <section className="eb-sp-panel eb-sp-tasks-panel" aria-labelledby="eb-sp-tasks-title">
                 <SectionHeader level={2} id="eb-sp-tasks-title" title="المهام والواجبات" count={visible.length} description="كل واجباتك ونتائجك؛ ما يحتاج إجراءً يظهر أولًا." />
                 <div className="eb-sp-filters" role="group" aria-label="تصفية المهام">

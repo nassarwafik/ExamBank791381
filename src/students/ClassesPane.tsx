@@ -31,6 +31,8 @@ export type ClassesPaneProps = {
   onCreate: () => void;
   /** Edit the class details (name / grade / school year). Omitted → no edit item (older hosts). */
   onEdit?: (classroom: Classroom) => void;
+  /** Tadris+ TU1 — regular ↔ tutoring. Omitted → no item (older hosts). */
+  onSetType?: (classroom: Classroom, classType: "regular" | "tutoring") => void;
   onRefresh: () => void;
   loading: boolean;
   /** Phase S.0 — the classes read failed: an error with «إعادة المحاولة», never «no classes yet». */
@@ -104,6 +106,7 @@ export default function ClassesPane(p: ClassesPaneProps) {
                 <span className="eb-class-name">{classroom.name}</span>
                 <span className="eb-class-meta">{classroom.grade || "—"} · {arabicCount(classroom.studentCount, STUDENTS)}{classroom.schoolYear ? <> · <bdi dir="ltr">{classroom.schoolYear}</bdi></> : ""}</span>
                 <span className="eb-class-chips">
+                  {classroom.classType === "tutoring" && <span className="eb-chip is-tutoring">تعليم فردي</span>}
                   {codes.length ? codes.map(code => <span key={code} className="eb-chip">{p.projectTitle(code)}</span>) : <span className="eb-chip is-muted">بدون مشروع</span>}
                 </span>
                 {!active && (() => {
@@ -123,6 +126,7 @@ export default function ClassesPane(p: ClassesPaneProps) {
                   </div>
                 )}
                 {active && p.onEdit && can("classes.class.manage") && <button type="button" className="eb-menu-item" onClick={() => p.onEdit?.(classroom)} disabled={p.busy}><IconEdit size={16} />تعديل بيانات الصف</button>}
+                {active && p.onSetType && can("classes.class.manage") && <button type="button" className="eb-menu-item" onClick={() => p.onSetType?.(classroom, classroom.classType === "tutoring" ? "regular" : "tutoring")} disabled={p.busy}>{classroom.classType === "tutoring" ? "تحويل إلى صف عادي" : "تحويل إلى تعليم فردي"}</button>}
                 {active && p.isGraduationEligible(classroom) && can("classes.class.manage") && <button type="button" className="eb-menu-item" onClick={() => p.onGraduate(classroom)} disabled={p.busy}><IconGraduation size={16} />تخريج وأرشفة الصف</button>}
                 {can("classes.class.manage") && <button type="button" className="eb-menu-item" onClick={() => p.onToggleArchive(classroom)} disabled={p.busy}>{active ? <><IconArchive size={16} />أرشفة الصف</> : <><IconRestore size={16} />استعادة الصف</>}</button>}
               </ActionMenu>
