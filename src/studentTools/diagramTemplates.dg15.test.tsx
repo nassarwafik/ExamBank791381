@@ -60,6 +60,11 @@ describe("each template", () => {
     }
     const boxes = boxesOf(d);
     for (const e of d.edges) expect(edgePath(d, e, boxes), e.id).not.toBeNull();
+    // DG16: a sequence diagram's frame (alt / loop / opt) opens between two messages, never on one: its label row (22 px under its top)
+    // holds no message, so the label never sits on a message's text
+    for (const f of d.nodes.filter(n => n.type === "fragment")) {
+      for (const e of d.edges) expect(e.y > f.y && e.y < f.y + 22, f.id + " / " + e.id).toBe(false);
+    }
     // an organisation chart as «رتّب الشجرة» leaves it (arranging it again changes nothing)
     if (t.kind === "orgChart") expect(treeLayout(d, sizesOf(d)).doc).toEqual(d);
   });
