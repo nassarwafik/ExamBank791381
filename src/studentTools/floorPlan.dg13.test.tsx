@@ -156,3 +156,16 @@ describe("the editor", () => {
     expect(canvas.querySelector('[data-handle="resize"]')).toBeNull();
   });
 });
+
+describe("the worked example (DG15 fix)", () => {
+  it("a piece the example gives no size is drawn at its usual size, not its smallest (bushes, windows, desks, cabinets)", async () => {
+    const { exampleDoc } = await import("./diagramExamples");
+    const d = exampleDoc("floorPlan");
+    const of = (type: string) => d.nodes.filter(n => n.type === type);
+    for (const n of of("hedge")) expect([n.w, n.h], n.id).toEqual([120, 34]);
+    for (const n of of("windowH")) expect([n.w, n.h], n.id).toEqual([80, 10]);
+    for (const n of of("windowV")) expect([n.w, n.h], n.id).toEqual([10, 80]);
+    for (const n of of("desk")) expect([n.w, n.h], n.id).toEqual([110, 80]);
+    for (const n of of("cabinet")) expect([n.w, n.h], n.id).toEqual([44, 80]);
+  });
+});

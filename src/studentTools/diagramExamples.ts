@@ -15,7 +15,7 @@ export function build(kind: DiagramKind, ns: N[], es: E[]): DiagramDoc {
   const nodes: DNode[] = ns.map(([type, x, y, text, w, h], i) => {
     const spec = nodeSpec(kind, type);
     if (!spec) throw new Error("example: unknown component " + type);
-    return { id: "n" + (i + 1), type, x, y: spec.form === "lifeline" ? SEQ_TOP : y, w: w ?? spec.minW, h: h ?? spec.minH, text: { ...spec.defaults, ...text }, color: "none" };
+    return { id: "n" + (i + 1), type, x, y: spec.form === "lifeline" ? SEQ_TOP : y, w: w ?? spec.startW ?? spec.minW, h: h ?? spec.startH ?? spec.minH, text: { ...spec.defaults, ...text }, color: "none" };
   });
   const edges: DEdge[] = es.map(([a, b, type, label, fromLabel, toLabel], i) => {
     const spec = edgeSpec(kind, type);
@@ -96,7 +96,7 @@ const EXAMPLES: Record<DiagramKind, () => DiagramDoc> = {
     ["external", 40, 160, { name: "الطالب" }], ["process", 280, 130, { number: "1.0", name: "تسجيل طالب" }], ["store", 520, 60, { number: "D1", name: "ملف الطلاب" }],
     ["process", 520, 220, { number: "2.0", name: "إصدار كشف العلامات" }], ["external", 780, 250, { name: "المعلّم" }]
   ], [[1, 2, "flow", "بيانات الطالب"], [2, 3, "flow", "سجل جديد"], [3, 4, "flow", "العلامات"], [4, 5, "flow", "كشف العلامات"], [4, 1, "flow", "الشهادة"]]),
-  // DG12 — an administrative building in the shape of the owner's sample: six rooms round a corridor, the reception opposite the main
+  // DG12 — an administrative building in the shape of the owner's sample (DG15: with DG13's pieces): six rooms round a corridor, the reception opposite the main
   // entrance, waiting seats in the corridor, bushes outside; the building first and its rooms next (drawn under the furniture)
   floorPlan: () => {
     const rooms: [string, number, number, number, number, string][] = [
@@ -112,12 +112,14 @@ const EXAMPLES: Record<DiagramKind, () => DiagramDoc> = {
       ...rooms.map(([name, x, y, w, h]): N => ["room", x, y, { name }, w, h]),
       ...rooms.map(door),
       ["entrance", 510, 640], ["plant", 460, 630], ["plant", 620, 630],
-      ["reception", 490, 130], ["plant", 640, 110], ["waiting", 600, 400], ["coffee", 625, 460],
+      ["reception", 490, 130], ["plant", 640, 110], ["waiting", 600, 400, {}, 120, 44], ["coffee", 625, 460],
       ["desk", 150, 150], ["cabinet", 80, 120], ["desk", 860, 150], ["cabinet", 1000, 120], ["plant", 790, 260],
-      ["desk", 170, 380], ["plant", 90, 460], ["meeting", 840, 380], ["plant", 1010, 450],
-      ["shelves", 80, 580], ["shelves", 220, 580], ["desk", 820, 580], ["cabinet", 990, 590],
+      ["desk", 170, 380], ["plant", 90, 460], ["meeting", 810, 380, {}, 190, 90], ["plant", 1010, 450],
+      // DG13: one long shelf unit (resized), a longer table and row of seats; stairs and a lift in the corridor, a sofa, a printer
+      ["shelves", 80, 580, {}, 260, 90], ["desk", 820, 580], ["cabinet", 990, 590],
       ["windowH", 150, 89], ["windowH", 520, 89], ["windowH", 870, 89], ["windowV", 59, 180], ["windowV", 59, 380], ["windowV", 1051, 180], ["windowV", 1051, 380],
       ["hedge", 70, 702], ["hedge", 190, 702], ["hedge", 310, 702], ["hedge", 690, 702], ["hedge", 810, 702], ["hedge", 930, 702],
+      ["stairs", 395, 330, {}, 70, 120], ["elevator", 480, 330, {}, 60, 60], ["sofa", 880, 250], ["printer", 740, 600],
       ["text", 450, 30, { name: "مخطط مبنى إداري", size: "xl" }]
     ], [[16, 19, "walk"]]);
   },
