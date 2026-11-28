@@ -1,4 +1,5 @@
 const { app } = require("@azure/functions");
+const { classTypeOf, parseClassType } = require("../lib/class-type");   // Tadris+ TU1
 const { withObservability } = require("../lib/observability");
 const { recordOwnerAuditEvent, recordOwnerAuditEventStrict, recordOwnerChange, recordOwnerChangeAtWrite } = require("../lib/audit-log");   // Tadris+ P10-L
 const { requireOwnerSession, stepUpDenial, NO_STORE } = require("../lib/identity/owner-session");
@@ -84,7 +85,7 @@ function ownerClassView(c) {
   return {
     classId: String(c.classId), name: String(c.name || ""), grade: String(c.grade || ""), schoolYear: String(c.schoolYear || ""),
     status: normalizeClassStatus(c), studentCount: Array.isArray(c.studentIds) ? c.studentIds.length : 0,
-    programCodes: getClassProgramCodes(c), createdAt: String(c.createdAt || ""), archivedAt: String(c.archivedAt || "")
+    programCodes: getClassProgramCodes(c), classType: classTypeOf(c), createdAt: String(c.createdAt || ""), archivedAt: String(c.archivedAt || "")
   };
 }
 
@@ -231,15 +232,17 @@ async function handler(request, deps = {}, obs = null) {
       if (!teacher) return TEACHER_NOT_FOUND();
       const fields = normalizeClassFields(body);
       if (!fields.ok) return bad("CLASS_FIELDS_INVALID", fields.error);
+      const type = parseClassType(body.classType);   // Tadris+ TU1: omitted = regular; an unknown value is refused
+      if (!type.ok) return bad("CLASS_TYPE_INVALID", type.error);
       if (body.requestKey !== undefined && body.requestKey !== null && !classIdForRequestKey(body.requestKey, accountId)) return bad("REQUEST_KEY_INVALID", "مفتاح الطلب غير صالح.");
       const keyedId = classIdForRequestKey(body.requestKey, accountId);
       const iso = new Date(nowMs).toISOString();
-      const classroom = buildNewClassroomDocument({ ...fields.value, programCode: "" }, iso, accountId, keyedId);
+      const classroom = buildNewClassroomDocument({ ...fields.value, programCode: "", classType: type.value }, iso, accountId, keyedId);
       if (keyedId) {   // the same submission, repeated: answered before any record (nothing changes)
         const existing = await dl(container, CLASS_PREFIX + classroom.classId + ".json");
         if (existing && existing.ownerId === accountId) return reply(200, { ok: true, duplicate: true, classroom: ownerClassView(existing) });
       }
-      return await change({ actor, action: "owner.class.created", targetType: "class", targetId: classroom.classId, targetLabel: classroom.name, details: { accountId, grade: classroom.grade, schoolYear: classroom.schoolYear } }, async () => {
+      return await change({ actor, action: "owner.class.created", targetType: "class", targetId: classroom.classId, targetLabel: classroom.name, details: { accountId, grade: classroom.grade, schoolYear: classroom.schoolYear, ...(type.value === "tutoring" ? { classType: "tutoring" } : {}) } }, async () => {
         try {
           await (deps.uploadJsonConditional || uploadJsonConditional)(container, CLASS_PREFIX + classroom.classId + ".json", classroom, null);
         } catch (e) {

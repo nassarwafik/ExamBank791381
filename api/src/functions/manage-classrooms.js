@@ -28,6 +28,7 @@ const { isSafeId, cleanText, LIMITS } = require("../lib/roster-input");
 const { createPendingGradingReader, pendingForClassMembers, pendingClassMessage } = require("../lib/pending-grading");
 const { loadDocs } = require("../lib/classes-students-read-cache");
 const { teacherCourseDecision, courseRefusal } = require("../lib/access/course-access");   // Tadris+ P5-A
+const { classTypeOf, parseClassType, applyClassType } = require("../lib/class-type");   // Tadris+ TU1
 
 /**
  * Validates + normalizes the teacher-typed class labels (NFC, invisible/bidi characters removed, whitespace
@@ -110,6 +111,7 @@ async function listClasses(container, dl, tenant = null) {
       schoolYear: String(document.schoolYear || ""),
       programCode: String(document.programCode || ""),
       programCodes: getClassProgramCodes(document),
+      classType: classTypeOf(document),   // Tadris+ TU1: "regular" | "tutoring"
       active: document.active !== false,
       status: normalizeClassStatus(document),
       archivedAt: document.archivedAt || "",
@@ -150,7 +152,7 @@ function classIdForRequestKey(requestKey, tenant) {
   return "cls-" + crypto.createHash("sha256").update(String(tenant || "") + "\u0000" + requestKey.trim()).digest("hex").slice(0, 32);
 }
 
-function buildNewClassroomDocument({ name, grade, schoolYear, programCode }, now, tenant = null, classId = null) {
+function buildNewClassroomDocument({ name, grade, schoolYear, programCode, classType }, now, tenant = null, classId = null) {
   const doc = {
     schemaVersion: 1,
     classId: classId || crypto.randomUUID(),
@@ -166,6 +168,8 @@ function buildNewClassroomDocument({ name, grade, schoolYear, programCode }, now
   // class-programs.getClassProgramCodes for historical classrooms only (no migration).
   const code = String(programCode || "").trim();
   doc.programCodes = code ? [code] : [];
+  // Tadris+ TU1 — only a tutoring class stores its type; a regular class keeps the exact pre-TU1 document shape.
+  applyClassType(doc, classType === "tutoring" ? "tutoring" : "regular");
   return doc;
 }
 
@@ -315,13 +319,15 @@ async function handler(request, deps = {}, obs = null) {
       const { name, grade, schoolYear } = fields.value;
       const programCode = String(body?.programCode || "").trim();
       if (!programCodeAccepted(programCode)) return { status: 400, jsonBody: { ok: false, error: "مشروع غير مدعوم." } };
+      const type = parseClassType(body?.classType);   // Tadris+ TU1: omitted = regular; an unknown value is refused
+      if (!type.ok) return { status: 400, jsonBody: { ok: false, code: "CLASS_TYPE_INVALID", error: type.error } };
 
       if (body?.requestKey !== undefined && body?.requestKey !== null && !classIdForRequestKey(body.requestKey, tenant)) {
         return { status: 400, jsonBody: { ok: false, error: "مفتاح الطلب غير صالح." } };
       }
       const keyedId = classIdForRequestKey(body?.requestKey, tenant);
       const now = new Date().toISOString();
-      const classroom = buildNewClassroomDocument({ name, grade, schoolYear, programCode }, now, tenant, keyedId);
+      const classroom = buildNewClassroomDocument({ name, grade, schoolYear, programCode, classType: type.value }, now, tenant, keyedId);
       const classId = classroom.classId;
       if (keyedId) {
         try { await (deps.uploadJsonConditional || uploadJsonConditional)(container, CLASS_PREFIX + classId + ".json", classroom, null); }
@@ -333,18 +339,18 @@ async function handler(request, deps = {}, obs = null) {
           const codes = getClassProgramCodes(existing);
           return {
             status: 200,
-            jsonBody: { ok: true, duplicate: true, classroom: { classId, name: existing.name, grade: existing.grade, schoolYear: existing.schoolYear, programCodes: codes, programCode: codes[0] || "", active: existing.active !== false, studentCount: Array.isArray(existing.studentIds) ? existing.studentIds.length : 0, createdAt: existing.createdAt } }
+            jsonBody: { ok: true, duplicate: true, classroom: { classId, name: existing.name, grade: existing.grade, schoolYear: existing.schoolYear, programCodes: codes, programCode: codes[0] || "", classType: classTypeOf(existing), active: existing.active !== false, studentCount: Array.isArray(existing.studentIds) ? existing.studentIds.length : 0, createdAt: existing.createdAt } }
           };
         }
       }
       else await up(container, CLASS_PREFIX + classId + ".json", classroom);
       // Roadmap #19: audit the class creation (high-value lifecycle mutation).
       const programCodes = getClassProgramCodes(classroom);
-      await rec(container, { actor: auth.user?.sub, action: "class.create", targetType: "class", targetId: classId, targetLabel: name, details: { grade, schoolYear, ...(programCodes.length ? { programCodes } : {}) } });
+      await rec(container, { actor: auth.user?.sub, action: "class.create", targetType: "class", targetId: classId, targetLabel: name, details: { grade, schoolYear, ...(programCodes.length ? { programCodes } : {}), ...(type.value === "tutoring" ? { classType: "tutoring" } : {}) } });
       return {
         status: 200,
         // programCodes is canonical; programCode is kept (first code or "") only for older clients of this response.
-        jsonBody: { ok: true, classroom: { classId, name, grade, schoolYear, programCodes, programCode: programCodes[0] || "", active: true, studentCount: 0, createdAt: now } }
+        jsonBody: { ok: true, classroom: { classId, name, grade, schoolYear, programCodes, programCode: programCodes[0] || "", classType: type.value, active: true, studentCount: 0, createdAt: now } }
       };
     }
 
@@ -355,6 +361,36 @@ async function handler(request, deps = {}, obs = null) {
       const classId = String(body?.classId || "").trim();
       if (!classId) return { status: 400, jsonBody: { ok: false, error: "classId is required." } };
       return await updateClassLabels(container, classId, body, { mut, record: ev => rec(container, { actor: auth.user?.sub, ...ev }) });
+    }
+
+    // Tadris+ TU1 — setClassType {classId, classType}: «صف عادي» ↔ «تعليم فردي», in both directions. CAS-protected; touches ONLY
+    // classType + updatedAt (roster, lifecycle, projects, materials untouched). Nothing else is deleted: a tutoring class turned regular
+    // keeps its lessons in storage (unreachable until it is turned back). An archived class is read-only (403). Idempotent: the
+    // current type writes and audits nothing. A missing or unknown type is refused (400), never defaulted.
+    if (action === "setclasstype") {
+      const classId = String(body?.classId || "").trim();
+      if (!classId) return { status: 400, jsonBody: { ok: false, error: "classId is required." } };
+      const type = parseClassType(body?.classType, { allowMissing: false });
+      if (!type.ok) return { status: 400, jsonBody: { ok: false, code: "CLASS_TYPE_INVALID", error: type.error } };
+      let changed = false, before = "regular";
+      try {
+        const updated = await mut(container, CLASS_PREFIX + classId + ".json", current => {
+          if (!current) { const notFound = new Error("الصف غير موجود."); notFound.httpStatus = 404; throw notFound; }
+          if (normalizeClassStatus(current) === "archived") { const blocked = new Error("الصف مؤرشف — لا يمكن تغيير نوعه."); blocked.httpStatus = 403; throw blocked; }
+          before = classTypeOf(current); changed = before !== type.value;
+          if (!changed) throw new NoChange(current);
+          applyClassType(current, type.value);
+          current.updatedAt = new Date().toISOString();
+          return current;
+        });
+        await rec(container, { actor: auth.user?.sub, action: "class.setType", targetType: "class", targetId: classId, targetLabel: String(updated.name || ""), details: { from: before, to: type.value } });
+        return { status: 200, jsonBody: { ok: true, classType: classTypeOf(updated) } };
+      } catch (mutateError) {
+        if (mutateError instanceof NoChange) return { status: 200, jsonBody: { ok: true, classType: classTypeOf(mutateError.document), unchanged: true } };
+        if (mutateError instanceof StorageConflictError) return { status: 503, jsonBody: { ok: false, error: CONFLICT_MESSAGE } };
+        if (mutateError?.httpStatus) return { status: mutateError.httpStatus, jsonBody: { ok: false, error: mutateError.message } };
+        throw mutateError;
+      }
     }
 
     // Modern multi-project action, and the legacy single-project setProgram kept as a thin wrapper
