@@ -4,20 +4,17 @@
 // worked examples (diagramExamples.ts); a test reads every template back through the strict reader and checks it with «افحص المخطط».
 
 import type { DiagramKind } from "./diagramCatalog";
-import type { DiagramDoc } from "./diagramDoc";
 import { build } from "./diagramExamples";
+import { T, type DiagramTemplate } from "./templates/kit";
+import { LIBRARY_MORE } from "./templates/libraryMore";
+import { STORE_MORE } from "./templates/storeMore";
+import { CLINIC_MORE } from "./templates/clinicMore";
+import { SCHOOL } from "./templates/school";
+import { HOTEL } from "./templates/hotel";
+export { TEMPLATE_PROJECTS, type DiagramTemplate, type TemplateProject } from "./templates/kit";
 
-export type TemplateProject = "library" | "store" | "clinic";
-export const TEMPLATE_PROJECTS: Readonly<Record<TemplateProject, { label: string; about: string }>> = Object.freeze({
-  library: { label: "نظام مكتبة", about: "أعضاء يستعيرون الكتب ويعيدونها، وأمين مكتبة يدير الكتب" },
-  store: { label: "متجر إلكتروني", about: "زبائن يطلبون المنتجات ويدفعون، ومدير يدير المنتجات، وشركة شحن توصل الطلبات" },
-  clinic: { label: "عيادة طبية", about: "مرضى يحجزون مواعيد، وأطباء يفحصون ويكتبون الوصفات، وموظف استقبال" },
-});
-export type DiagramTemplate = { id: string; kind: DiagramKind; project: TemplateProject; build: () => DiagramDoc };
-
-const T = (kind: DiagramKind, project: TemplateProject, make: () => DiagramDoc): DiagramTemplate => ({ id: project + "." + kind, kind, project, build: make });
-
-export const TEMPLATES: readonly DiagramTemplate[] = Object.freeze([
+/** DG14: the library, the store and the clinic in the five notations of a project document. */
+const BASE: readonly DiagramTemplate[] = [
   // ── a library ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   T("useCase", "library", () => build("useCase", [
     ["system", 240, 40, { name: "نظام المكتبة" }, 500, 460],
@@ -121,7 +118,11 @@ export const TEMPLATES: readonly DiagramTemplate[] = Object.freeze([
     ["store", 580, 50, { number: "D1", name: "المواعيد" }], ["store", 580, 300, { number: "D2", name: "الملفات الطبية" }], ["external", 840, 170, { name: "الطبيب" }]
   ], [[1, 2, "flow", "طلب موعد"], [2, 4, "flow", "موعد جديد"], [2, 1, "flow", "تأكيد الموعد"], [4, 3, "flow", "موعد اليوم"], [6, 3, "flow", "التشخيص"],
     [3, 5, "flow", "الوصفة"], [5, 3, "flow", "التاريخ المرضي"], [3, 1, "flow", "الوصفة"]])),
-]);
+];
+
+/** Every template, project by project (DG15: the three projects' other kinds, then a school and a hotel in every kind); `templatesOf`
+ *  keeps this order, so each kind lists its projects in the projects' order. */
+export const TEMPLATES: readonly DiagramTemplate[] = Object.freeze([...BASE, ...LIBRARY_MORE, ...STORE_MORE, ...CLINIC_MORE, ...SCHOOL, ...HOTEL]);
 
 /** The templates of a kind, in the projects' order (none: an empty list). */
 export const templatesOf = (kind: DiagramKind): DiagramTemplate[] => TEMPLATES.filter(t => t.kind === kind);

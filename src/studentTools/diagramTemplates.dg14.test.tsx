@@ -7,7 +7,6 @@
 //     empty sheet offers them too.
 import { describe, it, expect, afterEach } from "vitest";
 import { render, cleanup, fireEvent, screen, act, within } from "@testing-library/react";
-import { DIAGRAM_KINDS } from "./diagramCatalog";
 import { DIAGRAM_LIMITS, parseDiagram, serializeDiagram, type DiagramDoc } from "./diagramDoc";
 import { edgePath, layoutNode, type NodeBox } from "./diagramLayout";
 import { checkDiagram } from "./diagramChecks";
@@ -21,12 +20,12 @@ const boxesOf = (d: DiagramDoc) => new Map(d.nodes.map(n => [n.id, layoutNode(d,
 const names = (d: DiagramDoc) => d.nodes.map(n => n.text.name ?? "").filter(Boolean).sort();
 
 describe("the set", () => {
-  it("fifteen: each of the three projects in each of the five kinds, in the projects' order", () => {
-    expect(Object.keys(TEMPLATE_PROJECTS)).toEqual(["library", "store", "clinic"]);
-    expect(TEMPLATES).toHaveLength(15);
-    expect(new Set(TEMPLATES.map(t => t.id)).size).toBe(15);
-    for (const k of KINDS) expect(templatesOf(k).map(t => t.project), k).toEqual(["library", "store", "clinic"]);
-    for (const k of DIAGRAM_KINDS.filter(k => !(KINDS as readonly string[]).includes(k))) expect(templatesOf(k), k).toEqual([]);
+  // DG15 added kinds and projects (diagramTemplates.dg15.test.tsx pins the whole set): DG14's fifteen are the first, unchanged
+  it("fifteen: each of the three projects in each of the five kinds, first, in the projects' order", () => {
+    expect(Object.keys(TEMPLATE_PROJECTS).slice(0, 3)).toEqual(["library", "store", "clinic"]);
+    expect(TEMPLATES.slice(0, 15).map(t => t.id)).toEqual(["library", "store", "clinic"].flatMap(p => KINDS.map(k => p + "." + k)));
+    for (const k of KINDS) expect(templatesOf(k).map(t => t.project).slice(0, 3), k).toEqual(["library", "store", "clinic"]);
+    expect(templatesOf("topology")).toEqual([]);
   });
   it("each project's diagrams are about that project, and none is the worked example", () => {
     for (const t of TEMPLATES) {
@@ -84,7 +83,7 @@ describe("the editor", () => {
     await click(screen.getByTestId("diagram-templates"));
     const panel = screen.getByTestId("diagram-templates-panel");
     expect(within(panel).getAllByRole("button").map(b => b.textContent)).toEqual([
-      "إغلاق", ...["library", "store", "clinic"].map(p => TEMPLATE_PROJECTS[p as "library"].label + TEMPLATE_PROJECTS[p as "library"].about)]);
+      "إغلاق", ...templatesOf("dsd").map(t => TEMPLATE_PROJECTS[t.project].label + TEMPLATE_PROJECTS[t.project].about)]);
     await click(screen.getByTestId("diagram-template-store.dsd"));
     expect(screen.queryByTestId("diagram-templates-panel")).toBeNull();
     expect(canvas.querySelectorAll("[data-node]")).toHaveLength(TEMPLATES.find(t => t.id === "store.dsd")!.build().nodes.length);
