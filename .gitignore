@@ -132,3 +132,5 @@ python-lab-report/
 .harness-dg18/
 # Tadris+ TU5 — the tutoring screens real-browser gate output (scripts/check-tutoring-browser-tu5.mjs), evidence produced per run
 .harness-tu5/
+# DG21 — the book editor attach browser check (local runs)
+.harness-dg21/

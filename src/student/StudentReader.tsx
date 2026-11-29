@@ -107,6 +107,7 @@ export default function StudentReader({ courseId, bookTools, allowedModuleIds, t
       onTrainingSubmitted={onTrainingSubmitted}
       study={study}
       codeRun={codeRun}
+      formAttachToken={token}
       onStudyPointsEarned={onStudyPointsEarned}
       initialPageId={initialPageId ?? resume.pageId}
       initialModuleId={initialModuleId}
