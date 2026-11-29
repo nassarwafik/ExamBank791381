@@ -9,7 +9,7 @@ export function RevisionBanner({ revision, numbers }: { revision: RevisionView; 
   return (
     <section className="iex-revision-banner" role="note" aria-labelledby="iex-revision-title" data-testid="revision-banner">
       <h2 id="iex-revision-title">أعاد معلمك هذه المهمة للتعديل{revision.round > 1 ? " (الجولة " + revision.round + ")" : ""}</h2>
-      <p>عدّل {numbers.length === 1 ? "السؤال " + numbers[0] : "الأسئلة " + numbers.join("، ")} فقط. إجاباتك على باقي الأسئلة محفوظة ومقبولة كما هي.</p>
+      <p>عدّل {numbers.length === 1 ? "السؤال " + numbers[0] : numbers.length > 1 ? "الأسئلة " + numbers.join("، ") : revision.questionIds.length === 1 ? "السؤال الذي أعاده معلمك" : "الأسئلة التي أعادها معلمك"} فقط. إجاباتك على باقي الأسئلة محفوظة ومقبولة كما هي.</p>
       {revision.feedback && <p className="iex-revision-feedback"><strong>ملاحظة المعلم: </strong>{revision.feedback}</p>}
       {revision.dueAt && <p>موعد التعديل: {new Date(revision.dueAt).toLocaleString("ar")}</p>}
     </section>

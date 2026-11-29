@@ -81,7 +81,7 @@ describe("TU2 — the full cycle: return → revise only the returned question �
     expect(doc.attempts[0]).toEqual(a1);
 
     const before = await ctx.stateOf("a1", "s1");
-    expect(before.revision).toEqual({ round: 1, fromAttempt: 1, questionIds: ["q2"], comments: { q2: "راجع قاعدة الاختيار" }, feedback: "عمل جيد، صحّح السؤال الثاني", started: false });
+    expect(before.revision).toEqual({ round: 1, fromAttempt: 1, questionIds: ["q2"], questionNumbers: [2], comments: { q2: "راجع قاعدة الاختيار" }, feedback: "عمل جيد، صحّح السؤال الثاني", started: false });
     expect(before.canStartAttempt).toBe(true);
 
     const started = (await ctx.act("a1", "s1", { action: "startAttempt" })).jsonBody.state;
