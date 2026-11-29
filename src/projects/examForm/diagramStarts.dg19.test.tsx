@@ -141,13 +141,13 @@ describe("the student: «ارسم في محرّر المخططات»", () => {
     const onDraw = vi.fn();
     render(<StudentExamForm token="st" projectCode={CODE} onClose={() => {}} saveDelayMs={5} onDrawDiagram={onDraw} />);
     const box = await goTo(ERD_Q);
-    const draw = within(box).getByTestId("exam-form-draw-" + ERD_Q.questionId);
+    const draw = within(box).getByTestId("exam-form-draw-" + ERD_Q.questionId + "-store.erd");
     expect(box.textContent).toContain("متجر إلكتروني — الكيانات والعلاقات (ERD)");
     // another image question with no start: no button
     const other = await goTo(IMAGES.find(q => q !== ERD_Q && sectionOf(q) !== sectionOf(ERD_Q))!);
     expect(within(other).queryByTestId("exam-form-draw-diagram")).toBeNull();
     const back = await goTo(ERD_Q);
-    fireEvent.click(within(back).getByTestId("exam-form-draw-" + ERD_Q.questionId));
+    fireEvent.click(within(back).getByTestId("exam-form-draw-" + ERD_Q.questionId + "-store.erd"));
     await waitFor(() => expect(onDraw).toHaveBeenCalledWith(ERD_Q.questionId, "store.erd"));
     expect(draw).toBeTruthy();
   });
@@ -163,7 +163,7 @@ describe("the student: «ارسم في محرّر المخططات»", () => {
     const field = document.querySelector('[data-question="' + TEXT_Q.questionId + '"]')!.querySelector("textarea, input") as HTMLInputElement;
     fireEvent.change(field, { target: { value: "جدول الطلاب يرتبط بجدول الصفوف" } });
     const before = s.posts.length;
-    fireEvent.click(within(box).getByTestId("exam-form-draw-" + ERD_Q.questionId));
+    fireEvent.click(within(box).getByTestId("exam-form-draw-" + ERD_Q.questionId + "-store.erd"));
     await waitFor(() => expect(onDraw).toHaveBeenCalled());
     const saves = s.posts.slice(before).filter(p => p.action === "saveDraft");
     expect(saves).toHaveLength(1);
