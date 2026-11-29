@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import StatusBadge from "../ui/StatusBadge";
 import { TASK_STATE, type TaskState } from "./taskState";
 import { teacherFetchJson } from "../teacherFetch";
@@ -24,14 +24,16 @@ export default function StudentTimeline({ token, classId, students, refreshKey, 
   const [studentId, setStudentId] = useState(people[0]?.userId || "");
   const current = people.some(s => s.userId === studentId) ? studentId : people[0]?.userId || "";
   const [load, setLoad] = useState<Load>({ status: "loading" });
-  const fetchTimeline = useCallback((id: string) => {
+  const [retry, setRetry] = useState(0);
+  // Reads the selected student's timeline; an answer for a student (or class) no longer shown is ignored.
+  useEffect(() => {
+    if (!current) return;
     let live = true;
-    teacherFetchJson<{ ok: true; lessons: TimelineLesson[] }>(token, "/api/tutoring-timeline?classId=" + encodeURIComponent(classId) + "&studentId=" + encodeURIComponent(id), {}, "تعذّر تحميل متابعة الطالب.")
+    teacherFetchJson<{ ok: true; lessons: TimelineLesson[] }>(token, "/api/tutoring-timeline?classId=" + encodeURIComponent(classId) + "&studentId=" + encodeURIComponent(current), {}, "تعذّر تحميل متابعة الطالب.")
       .then(r => { if (live) setLoad({ status: "ready", lessons: r.lessons }); })
       .catch(e => { if (live) setLoad({ status: "error", error: e instanceof Error ? e.message : "تعذّر تحميل متابعة الطالب." }); });
     return () => { live = false; };
-  }, [token, classId]);
-  useEffect(() => (current ? fetchTimeline(current) : undefined), [current, fetchTimeline, refreshKey]);
+  }, [token, classId, current, refreshKey, retry]);
   if (!people.length) return null;
   const pick = (id: string) => { if (id === current) return; setLoad({ status: "loading" }); setStudentId(id); };
   return (
@@ -41,7 +43,7 @@ export default function StudentTimeline({ token, classId, students, refreshKey, 
         {people.map(s => <button key={s.userId} type="button" aria-pressed={s.userId === current} onClick={() => pick(s.userId)}>{s.displayName}</button>)}
       </div>}
       {load.status === "loading" && <p className="eb-muted" role="status">جارٍ تحميل متابعة الطالب...</p>}
-      {load.status === "error" && <div className="platform-error" role="alert">{load.error} <button type="button" className="eb-button is-quiet is-small" onClick={() => { setLoad({ status: "loading" }); fetchTimeline(current); }}>إعادة المحاولة</button></div>}
+      {load.status === "error" && <div className="platform-error" role="alert">{load.error} <button type="button" className="eb-button is-quiet is-small" onClick={() => { setLoad({ status: "loading" }); setRetry(n => n + 1); }}>إعادة المحاولة</button></div>}
       {load.status === "ready" && !load.lessons.length && <p className="eb-muted">لا توجد حصص بعد.</p>}
       {load.status === "ready" && load.lessons.length > 0 && <ol className="eb-tu-timeline-list">
         {load.lessons.map(l => (
