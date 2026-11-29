@@ -31,6 +31,10 @@ export type EditorEngineHandle = {
   /** CE3 (docs/enterprise-csharp-editor-review-ce.md §12) — the course book's C# editor only (created with `onToggleLine`): the
    *  breakpoints (a dot in the margin) and the line the visual run's player shows (lit, kept in sight). Presentation only. */
   setLineMarks?(breakpoints: readonly number[], current: number | null): void;
+  /** CE2 (docs/enterprise-csharp-editor-review-ce.md §13) — the course book's C# editor only, AFTER a run: where the compiler found
+   *  errors (1-based line / column), marked in the text (a wavy line under the word there) and on the line number. [] clears them.
+   *  Presentation only. An exam's editor is never given any. */
+  setErrors?(errors: readonly { line: number; column: number }[]): void;
   dispose(): void;
 };
 export type EditorEngineCreateOptions = {

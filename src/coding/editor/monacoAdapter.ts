@@ -2,6 +2,7 @@ import type { EditorEngine, EditorEngineCreateOptions, EditorEngineHandle } from
 import { MONACO_ENGINE_KIND } from "./editorEngine";
 import { EDITOR_LINE_MARKS_OPTIONS, SMARTASSESS_EDITOR_THEME, SMARTASSESS_EDITOR_THEME_DARK, editorCreateOptions, editorPreferenceOptions } from "./editorOptions";
 import { isDarkScheme } from "../../ui/themeColor";
+import { markEnd } from "../compilerMessages";
 
 // Phase 17F-C1 — the Monaco ADAPTER: turns the Monaco API into the small EditorEngine handle that CodingEditor drives. It is a
 // factory over a structural `MonacoLike` type so the unit tests prove it against a fake API (no worker, no layout); the engine
@@ -178,7 +179,9 @@ export function createMonacoEngine(monaco: MonacoLike): EditorEngine {
           subscriptions.push(created.addAction({ id: mine + "run", label: "تشغيل", keybindings: [keys.CtrlCmd | code.Enter], run: () => onRun("run") }));
           subscriptions.push(created.addAction({ id: mine + "trace", label: "تشغيل مرئي", keybindings: [keys.CtrlCmd | keys.Shift | code.Enter], run: () => onRun("trace") }));
         }
-        let marks: ReturnType<NonNullable<MonacoEditorLike["createDecorationsCollection"]>> | null = null;
+        type Marks = ReturnType<NonNullable<MonacoEditorLike["createDecorationsCollection"]>>;
+        let marks: Marks | null = null;
+        let errorMarks: Marks | null = null;   // CE2
         if (o.onToggleLine) {
           const toggle = o.onToggleLine;
           update({ ...EDITOR_LINE_MARKS_OPTIONS });
@@ -209,6 +212,17 @@ export function createMonacoEngine(monaco: MonacoLike): EditorEngine {
           layout() { created.layout(); },
           // Phase 18B — presentation only (font size / line height, wrap, minimap, line numbers): never the model, never accept().
           setPreferences(preferences) { if (!disposed) update(editorPreferenceOptions(preferences)); },
+          // CE2 — the compiler's errors after a run (the book's editor only): a wavy line under the word at each one, the line number
+          // red. Their own collection, made the first time (an exam's editor never calls this, so never has one).
+          setErrors(errors) {
+            if (disposed) return;
+            if (!errorMarks) { if (!errors.length) return; errorMarks = created.createDecorationsCollection?.() ?? null; if (!errorMarks) return; }
+            const lines = model.getValue().split("\n");
+            errorMarks.set(errors.filter(e => e.line >= 1 && e.line <= lines.length).map(e => {
+              const { start, end } = markEnd(lines[e.line - 1], e.column);
+              return { range: { startLineNumber: e.line, startColumn: start, endLineNumber: e.line, endColumn: end }, options: { inlineClassName: "cx-error-mark", lineNumberClassName: "cx-error-line", stickiness: 1 } };
+            }));
+          },
           // CE3 — a dot in the margin for each breakpoint; the player's line lit across the whole line, and brought into sight
           setLineMarks(breakpoints, current) {
             if (disposed || !marks) return;

@@ -1,5 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type RefObject } from "react";
 import { codingLanguage, utf8ByteLength } from "../codingQuestion";
+import { offsetOf } from "./compilerMessages";
 import { getEditorEngineLoader, type EditorEngine, type EditorEngineHandle } from "./editor/editorEngine";
 import { editorLanguageMode } from "./editor/editorOptions";
 import { DEFAULT_EDITOR_PREFERENCES, lineHeightFor, type EditorPreferences } from "./workspace/editorPreferences";
@@ -31,9 +32,12 @@ import "./coding.css";
 //   • `onRun` — Ctrl+Enter runs, Ctrl+Shift+Enter runs visually (⌘ on a Mac);
 //   • `lineMarks` — the breakpoints (a dot beside the line number) and the line the visual run's player shows (lit); a click on the
 //     margin / a line number, or F9 on the cursor's line, toggles a breakpoint. Presentation and a callback only: no text changes.
+// CE2 (§13), the same book editor only: `errors` — where the compiler found errors after a run (a wavy line under the word, the line
+// number red); `reveal` — put the cursor at a place (a message «go to the error»), focused and in sight. Never the text.
 export type LineMarks = { breakpoints: ReadonlySet<number>; current: number | null; onToggle: (line: number) => void };
+export type EditorPlace = { line: number; column: number };
 type Props = { value: string; onChange: (next: string) => void; language: string; label: string; readOnly?: boolean; maxBytes?: number; minRows?: number; preferences?: EditorPreferences; layout?: "auto" | "fill";
-  onRun?: (kind: "run" | "trace") => void; lineMarks?: LineMarks };
+  onRun?: (kind: "run" | "trace") => void; lineMarks?: LineMarks; errors?: readonly EditorPlace[]; reveal?: EditorPlace & { id: number } };
 const OPENERS = /[:{([]\s*$/;
 const MAX_ROWS = 30, RICH_PADDING = 20;
 /** The loading row appears only when the engine chunk is genuinely slow (a cached chunk resolves long before this). */
@@ -110,7 +114,7 @@ function EditorMeta({ hintId, hint, bytes, maxBytes, refused, engineStatus }: { 
 
 // ——— the professional editor: React owns the value, the engine handle owns the DOM ———————————————————————————————————————
 type RichProps = Props & { engine: EditorEngine; handover: Handover; onCreateFailure: (error: unknown, handover: Handover) => void; onRuntimeFailure: (error: unknown, restore: Handover, cleanupErrors: unknown[]) => void };
-function RichCodingEditor({ engine, handover, onCreateFailure, onRuntimeFailure, value, onChange, language, label, readOnly = false, maxBytes, minRows = 8, preferences = DEFAULT_EDITOR_PREFERENCES, layout = "auto", onRun, lineMarks }: RichProps) {
+function RichCodingEditor({ engine, handover, onCreateFailure, onRuntimeFailure, value, onChange, language, label, readOnly = false, maxBytes, minRows = 8, preferences = DEFAULT_EDITOR_PREFERENCES, layout = "auto", onRun, lineMarks, errors, reveal }: RichProps) {
   const host = useRef<HTMLDivElement>(null), handle = useRef<EditorEngineHandle | null>(null);
   const synced = useRef(value);                                                      // the last text both sides agree on
   const latest = useRef({ onChange, maxBytes, readOnly, onRuntimeFailure, onRun, lineMarks });
@@ -120,7 +124,7 @@ function RichCodingEditor({ engine, handover, onCreateFailure, onRuntimeFailure,
   const unit = codingLanguage(language)?.indentUnit ?? "    ";
   const lines = useMemo(() => countLines(value), [value]);
   const bytes = useMemo(() => utf8ByteLength(value), [value]);
-  const initial = useRef({ language, label, readOnly, unit, handover, onCreateFailure, preferences, runs: !!onRun, marks: lineMarks });
+  const initial = useRef({ language, label, readOnly, unit, handover, onCreateFailure, preferences, runs: !!onRun, marks: lineMarks, errors });
 
   // Phase 18B — every post-creation engine call goes through here: a throw releases the engine (best effort, every error collected)
   // and hands the native editor the caret if the user was typing. One report, no rethrow, no second attempt in this mount.
@@ -166,6 +170,7 @@ function RichCodingEditor({ engine, handover, onCreateFailure, onRuntimeFailure,
     handle.current = h;
     guard(x => x.setPreferences?.(start.preferences));
     if (start.marks) guard(x => x.setLineMarks?.(sortedLines(start.marks!.breakpoints), start.marks!.current));
+    if (start.errors?.length) guard(x => x.setErrors?.(start.errors!));
     if (start.handover) guard(x => { x.focus(); x.setCursorOffset(start.handover!.offset); });
     return () => {
       const live = handle.current;
@@ -182,6 +187,9 @@ function RichCodingEditor({ engine, handover, onCreateFailure, onRuntimeFailure,
   useSync(preferences, p => guard(h => h.setPreferences?.(p)));
   const markKey = lineMarks ? sortedLines(lineMarks.breakpoints).join(",") + "|" + lineMarks.current : "";
   useSync(markKey, () => { if (lineMarks) guard(h => h.setLineMarks?.(sortedLines(lineMarks.breakpoints), lineMarks.current)); });
+  const errorKey = errors ? errors.map(e => e.line + ":" + e.column).join(",") : "";
+  useSync(errorKey, () => { if (errors) guard(h => h.setErrors?.(errors)); });   // CE2
+  useSync(reveal?.id, () => { if (reveal) guard(h => { h.focus(); h.setCursorOffset(offsetOf(synced.current, reveal.line, reveal.column)); }); });
 
   const rows = Math.max(minRows, Math.min(lines + 1, MAX_ROWS));
   const style = layout === "fill" ? undefined : { height: rows * lineHeightFor(preferences.fontSize) + RICH_PADDING };
@@ -200,12 +208,21 @@ function useSync<T>(dep: T, apply: (next: T) => void) {
 
 // ——— the native editor (Phase 17A, unchanged contract) ——————————————————————————————————————————————————————————————————
 type NativeProps = Props & { inputRef: RefObject<HTMLTextAreaElement | null>; restore?: Handover; fallback?: EngineFallbackReason; engineStatus?: string };
-function NativeCodingEditor({ value, onChange, language, label, readOnly = false, maxBytes, minRows = 8, preferences = DEFAULT_EDITOR_PREFERENCES, layout = "auto", inputRef, restore = null, fallback, engineStatus, onRun, lineMarks }: NativeProps) {
+function NativeCodingEditor({ value, onChange, language, label, readOnly = false, maxBytes, minRows = 8, preferences = DEFAULT_EDITOR_PREFERENCES, layout = "auto", inputRef, restore = null, fallback, engineStatus, onRun, lineMarks, errors, reveal }: NativeProps) {
   const ta = inputRef, gutter = useRef<HTMLPreElement>(null);
   useEffect(() => {                                                                  // Review Fix 1: focus + caret back after a failed hand-over
     const el = ta.current;
     if (restore && el) { el.focus(); el.setSelectionRange(restore.offset, restore.offset); }
   }, [restore, ta]);
+  useEffect(() => {                                                                  // CE2: «go to the error» — the caret there, focused
+    const el = ta.current;
+    if (!reveal || !el) return;
+    const at = offsetOf(el.value, reveal.line, reveal.column);
+    el.focus();
+    el.setSelectionRange(at, at);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reveal?.id]);
+  const errorLines = useMemo(() => new Set((errors ?? []).map(e => e.line)), [errors]);
   const pendingSelection = useRef<[number, number] | null>(null), tabReleased = useRef(false);
   const [refused, setRefused] = useState(false);
   const hintId = useId();
@@ -278,10 +295,10 @@ function NativeCodingEditor({ value, onChange, language, label, readOnly = false
   return (
     <div className="cx-code-editor" dir="ltr" data-editor-engine="native" data-engine-fallback={fallback} data-editor-layout={layout}>
       <div className="cx-code-frame" style={frameStyle}>
-        {showGutter && <pre ref={gutter} className={"cx-code-gutter" + (lineMarks ? " has-marks" : "")} data-testid="code-gutter" aria-hidden="true">{lineMarks
-          ? Array.from({ length: lines }, (_, i) => (   // CE3: each number a toggle (by pointer; F9 for the keyboard), its breakpoint / current line marked
-            <span key={i} className={"cx-gutter-line" + (lineMarks.breakpoints.has(i + 1) ? " is-breakpoint" : "") + (lineMarks.current === i + 1 ? " is-current" : "")} data-line={i + 1}
-              onClick={() => lineMarks.onToggle(i + 1)}>{i + 1}{i + 1 < lines ? "\n" : ""}</span>))
+        {showGutter && <pre ref={gutter} className={"cx-code-gutter" + (lineMarks ? " has-marks" : "")} data-testid="code-gutter" aria-hidden="true">{lineMarks || errorLines.size
+          ? Array.from({ length: lines }, (_, i) => (   // CE3: each number a toggle (by pointer; F9 for the keyboard), its breakpoint / current line marked; CE2: an error's line red
+            <span key={i} className={"cx-gutter-line" + (lineMarks?.breakpoints.has(i + 1) ? " is-breakpoint" : "") + (lineMarks?.current === i + 1 ? " is-current" : "") + (errorLines.has(i + 1) ? " is-error" : "")} data-line={i + 1}
+              onClick={lineMarks ? () => lineMarks.onToggle(i + 1) : undefined}>{i + 1}{i + 1 < lines ? "\n" : ""}</span>))
           : numbers}</pre>}
         <textarea
           ref={ta}

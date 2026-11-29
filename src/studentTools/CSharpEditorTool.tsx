@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useId, useMemo, useReducer, useRef, useState } from "react";
-import CodingEditor, { type LineMarks } from "../coding/CodingEditor";
+import CodingEditor, { type EditorPlace, type LineMarks } from "../coding/CodingEditor";
+import { compilerMessagesOf } from "../coding/compilerMessages";
 import type { CodeExecutionResult } from "../codingContract";
 import { CSharpToolRunError, type CSharpToolRunner } from "./csharpToolRun";
 import type { LabTraceResult } from "./labTrace";
@@ -27,6 +28,9 @@ const LabTraceView = lazy(() => import("./LabTraceView"));
 // on a line number, or F9 on the cursor's line) even before a visual run, or on the player's lines; the line the player shows is lit
 // in the program (not when the program changed since it was recorded: its lines may have moved). Ctrl+Enter runs, Ctrl+Shift+Enter
 // runs visually — in this editor only, and only where running is allowed (never in an exam: no runner there).
+// CE2 (§13): after a run that did not compile, each compiler message about the learner's program is a button that puts the cursor at
+// its place (opening the folded program), and those places are marked in the program — a wavy line under the word, the line number
+// red — until the program is changed (its lines may have moved). Read from the text both runners return (compilerMessages.ts).
 
 const STARTER = "using System;\n\npublic class Program\n{\n    public static void Main()\n    {\n        Console.WriteLine(\"مرحبا\");\n    }\n}\n";
 const SOURCE_MAX_BYTES = 16 * 1024;
@@ -69,6 +73,8 @@ export default function CSharpEditorTool({ runner, full = false }: Props) {
   const [editorOpen, setEditorOpen] = useState(true);
   const [breakpoints, setBreakpoints] = useState<ReadonlySet<number>>(new Set());   // CE3: the program's and the player's
   const [shownLine, setShownLine] = useState<number | null>(null);                 // CE3: the line the player shows
+  const [ranSource, setRanSource] = useState<string | null>(null);                 // CE2: the program the last run was given
+  const [reveal, setReveal] = useState<(EditorPlace & { id: number }) | null>(null);
   const programId = useId();
   const [dock, setDock] = useState<HTMLDivElement | null>(null);
   const ctrl = useRef<AbortController | null>(null);
@@ -96,6 +102,7 @@ export default function CSharpEditorTool({ runner, full = false }: Props) {
     const c = new AbortController();
     ctrl.current = c;
     const id = ++runs.current;
+    setRanSource(source);
     dispatch({ type: "start", id, what });
     return { id, signal: c.signal };
   };
@@ -139,6 +146,27 @@ export default function CSharpEditorTool({ runner, full = false }: Props) {
   const current = showing && !stale ? shownLine : null;
   const lineMarks = useMemo<LineMarks | undefined>(() => (canTrace ? { breakpoints, current, onToggle: toggleLine } : undefined), [canTrace, breakpoints, current, toggleLine]);
   const ready = availability === "up" && state.kind !== "running" && !!source.trim();
+  // CE2 — the compiler's messages about this program, placed; marked in it only while it is the program that was run
+  const notCompiled = state.kind === "done" && state.result.status === "compile-error" ? state.result.stderr
+    : traced?.result.status === "compile-error" ? traced.result.stderr : "";
+  const messages = useMemo(() => compilerMessagesOf(notCompiled), [notCompiled]);
+  const sameProgram = ranSource === source;
+  const errors = useMemo<EditorPlace[]>(() => (sameProgram ? messages.map(m => ({ line: m.line, column: m.column })) : []), [sameProgram, messages]);
+  const goTo = (m: EditorPlace) => { setEditorOpen(true); setReveal(r => ({ line: m.line, column: m.column, id: (r?.id ?? 0) + 1 })); };
+  const messageList = messages.length > 0 && (
+    <div className="stt-cs-diags" data-testid="csharp-diagnostics">
+      <p className="stt-hint">{sameProgram ? "اضغط رسالة لتنتقل إلى مكانها في الكود:" : "عدّلتَ البرنامج بعد التشغيل، فقد تكون الأماكن تحرّكت. اضغط رسالة لتنتقل إلى مكانها:"}</p>
+      <ol className="stt-cs-diag-list">
+        {messages.map((m, i) => (
+          <li key={i}>
+            <button type="button" className="stt-cs-diag" onClick={() => goTo(m)}>
+              <span className="stt-cs-diag-at">السطر {m.line}، العمود {m.column}</span> <bdi dir="ltr" className="stt-cs-diag-msg">{m.message}</bdi> <code dir="ltr">{m.code}</code>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
   const onRunKey = canRun ? (kind: "run" | "trace") => { if (!ready) return; if (kind === "run") void run(); else if (canTrace) void traceRun(); } : undefined;
 
   const result = state.kind === "done" ? state.result : null;
@@ -160,7 +188,7 @@ export default function CSharpEditorTool({ runner, full = false }: Props) {
       )}
       <div id={programId} className="stt-cs-program" hidden={showing && !editorOpen} data-testid="csharp-editor-program">
         <CodingEditor value={source} onChange={v => { setSource(v); setCopied(""); }} language="csharp" label="كود C#" maxBytes={SOURCE_MAX_BYTES} minRows={full ? 24 : 10}
-          onRun={onRunKey} lineMarks={lineMarks} />
+          onRun={onRunKey} lineMarks={lineMarks} errors={canRun ? errors : undefined} reveal={reveal ?? undefined} />
       </div>
       <div className="stt-row stt-cs-actions">
         <button type="button" className="stt-btn" onClick={copy} disabled={!source.trim()}>نسخ الكود</button>
@@ -211,6 +239,7 @@ export default function CSharpEditorTool({ runner, full = false }: Props) {
               )}
               {traced.result.stderr && (traced.result.status === "compile-error" || traced.result.status === "runtime-error" || traced.result.status === "trace-unsupported") && <>
                 <p className="stt-cs-label">{traced.result.status === "compile-error" ? "رسالة المترجم" : "رسالة الخطأ"}</p>
+                {traced.result.status === "compile-error" && messageList}
                 <pre className="stt-cs-out is-error" dir="ltr" tabIndex={0} role="region" aria-label="رسالة الخطأ" data-testid="csharp-errors">{traced.result.stderr}</pre>
               </>}
             </div>
@@ -223,6 +252,7 @@ export default function CSharpEditorTool({ runner, full = false }: Props) {
                 : <p className="stt-hint">لم يطبع البرنامج شيئًا.</p>}
               {result.stderr && <>
                 <p className="stt-cs-label">{errLabel}</p>
+                {result.status === "compile-error" && messageList}
                 <pre className="stt-cs-out is-error" dir="ltr" tabIndex={0} role="region" aria-label={errLabel} data-testid="csharp-errors">{result.stderr}</pre>
               </>}
             </div>

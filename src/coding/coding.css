@@ -23,13 +23,17 @@
    a red dot beside its line number (the same red as the player's), the line the visual run's player shows is lit. Rich editor: Monaco
    decorations (cx-breakpoint in the glyph margin, cx-trace-line across the line, cx-trace-pc in the line-decorations column);
    native editor: its gutter's numbers. */
-.cx-gutter-line { cursor: pointer; position: relative; }
+.cx-gutter-line { position: relative; }
+.cx-code-gutter.has-marks .cx-gutter-line { cursor: pointer; }
 .cx-gutter-line.is-breakpoint { color: var(--eb-danger-tx); font-weight: 700; }
 .cx-gutter-line.is-breakpoint::before { content: "●"; position: absolute; inset-inline-start: -0.9em; color: var(--eb-danger); }
 .cx-gutter-line.is-current { background: var(--eb-code-line); color: var(--eb-text); }
 .cx-breakpoint { background: var(--eb-danger); border-radius: 50%; width: 10px !important; height: 10px !important; margin-inline-start: 5px; margin-block-start: 6px; }
 .cx-trace-line { background: color-mix(in srgb, var(--eb-primary) 14%, transparent); }
 .cx-trace-pc { background: var(--eb-primary); width: 4px !important; margin-inline-start: 3px; }
+/* CE2 (§13) — the compiler's errors after a run, the course book's C# editor only: a wavy line under the word there, the line number red */
+.cx-error-mark { text-decoration: underline wavy var(--eb-danger); text-decoration-skip-ink: none; text-underline-offset: 3px; }
+.cx-error-line, .cx-gutter-line.is-error { color: var(--eb-danger-tx) !important; font-weight: 700; }
 .cx-code-input[wrap="soft"] { white-space: pre-wrap; overflow-wrap: anywhere; }
 .cx-engine-status { margin: 0; font-size: 12px; color: var(--eb-muted, var(--eb-content-muted)); direction: rtl; }
 .cx-code-editor--fill .cx-code-input { max-height: none; }
