@@ -130,3 +130,5 @@ tools/python-lab/wwwroot/pyodide/
 python-lab-report/
 # DG18 — the diagram editor browser gate writes its screenshots and downloaded files here
 .harness-dg18/
+# Tadris+ TU5 — the tutoring screens real-browser gate output (scripts/check-tutoring-browser-tu5.mjs), evidence produced per run
+.harness-tu5/
