@@ -1,0 +1,52 @@
+name: Phase DG18 Diagram Editor Real Chromium Gate
+# docs/enterprise-diagram-editor-design.md §31 — «محرّر المخططات» in a real Chromium, on the production build, inside the book reader next to
+# the real API in process: every kind's templates (open, «افحص المخطط» clean, one «تراجع» back), the building plan's bed, the topology's
+# tablet, the templates' search, and «المخططات كلها» written as a real PDF and a real ZIP. A new gate: it adds a check, it relaxes none.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "src/studentTools/**"
+      - "src/learning/**"
+      - "src/design-tokens.css"
+      - "browser-harness/learning-l8-api.cjs"
+      - "scripts/check-diagram-editor-browser.mjs"
+      - "docs/enterprise-diagram-editor-design.md"
+      - ".github/workflows/diagram-editor-browser-dg18.yml"
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    name: DG18 diagram editor in real Chromium (1280 and 390 touch)
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Prepare production assets, the API and the browser driver
+        run: |
+          npm ci
+          npm ci --prefix api
+          npm run build
+          npm install --prefix /tmp/pw --no-save playwright-core@1.55.0
+          command -v google-chrome
+          mkdir -p .harness-dg18
+      - name: Certify the diagram editor in real Chromium
+        env:
+          PLAYWRIGHT_CORE_DIR: /tmp/pw
+          CHROMIUM_PATH: /usr/bin/google-chrome
+          SHOT_DIR: .harness-dg18
+          # the downloaded files keep their Arabic names only under a UTF-8 locale (Chromium on Linux otherwise names them «download»)
+          LANG: C.UTF-8
+          LC_ALL: C.UTF-8
+        run: node scripts/check-diagram-editor-browser.mjs
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: diagram-editor-dg18-browser
+          path: .harness-dg18/
+          include-hidden-files: true
+          retention-days: 7

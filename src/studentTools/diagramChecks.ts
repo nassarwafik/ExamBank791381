@@ -63,20 +63,20 @@ const NAMED: Readonly<Partial<Record<DiagramKind, readonly string[]>>> = {
   activity: ["action", "lane"], state: ["state", "composite"], object: ["object"], deployment: ["node", "component", "artifact", "database"],
   erd: ["entity", "weakEntity", "attribute", "keyAttribute", "multiAttribute", "derivedAttribute", "relationship", "identifyingRel"],
   dsd: ["table"], dfd: ["process", "processGS", "external", "store"], orgChart: ["person", "unit"], floorPlan: ["room"],
-  topology: ["router", "switch", "hub", "pc", "laptop", "server", "ap", "printer", "phone", "firewall", "cloud"],
+  topology: ["router", "switch", "hub", "pc", "laptop", "server", "ap", "printer", "phone", "tablet", "firewall", "cloud"],
   flowchart: ["io", "process", "decision", "subroutine", "connector"],
 };
 /** Components whose names must not repeat (two classes «Student», two tables «Students»). */
 const UNIQUE: Readonly<Partial<Record<DiagramKind, readonly string[]>>> = {
   useCase: ["actor", "usecase"], class: ["class", "abstract", "interface", "enum"], sequence: ["actorLifeline", "lifeline"],
   state: ["state"], object: ["object"], erd: ["entity", "weakEntity", "relationship", "identifyingRel"], dsd: ["table"],
-  topology: ["router", "switch", "hub", "pc", "laptop", "server", "ap", "printer", "phone", "firewall"],
+  topology: ["router", "switch", "hub", "pc", "laptop", "server", "ap", "printer", "phone", "tablet", "firewall"],
 };
 /** Components that are expected to be joined to something (a lone one is most likely unfinished). */
 const CONNECTED: Readonly<Partial<Record<DiagramKind, readonly string[]>>> = {
   useCase: ["actor", "usecase"], sequence: ["actorLifeline", "lifeline"], activity: ["action", "decision", "fork"],
   state: ["state", "choice"], erd: ["entity", "weakEntity", "attribute", "keyAttribute", "multiAttribute", "derivedAttribute", "relationship", "identifyingRel"],
-  dfd: ["process", "processGS", "external", "store"], orgChart: ["person", "unit"], topology: ["router", "switch", "hub", "pc", "laptop", "server", "ap", "printer", "phone", "firewall", "cloud"],
+  dfd: ["process", "processGS", "external", "store"], orgChart: ["person", "unit"], topology: ["router", "switch", "hub", "pc", "laptop", "server", "ap", "printer", "phone", "tablet", "firewall", "cloud"],
   flowchart: ["io", "process", "decision", "subroutine", "connector"],
 };
 

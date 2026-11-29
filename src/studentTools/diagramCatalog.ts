@@ -34,7 +34,7 @@ export type FurniturePiece =
   // DG17: a bed (a single bed; wider, a double bed with two pillows)
   | "bed";
 
-export type DeviceIcon = "router" | "switch" | "hub" | "pc" | "laptop" | "server" | "ap" | "printer" | "firewall" | "cloud" | "phone";
+export type DeviceIcon = "router" | "switch" | "hub" | "pc" | "laptop" | "server" | "ap" | "printer" | "firewall" | "cloud" | "phone" | "tablet";
 
 export type NodeSpec = {
   type: string;
@@ -388,7 +388,7 @@ export const DIAGRAM_CATALOG: readonly KindSpec[] = Object.freeze([
     nodes: [
       device("router", "راوتر", "R1"), device("switch", "سويتش", "SW1"), device("hub", "Hub", "Hub1"), device("pc", "حاسوب", "PC1"),
       device("laptop", "لابتوب", "Laptop1"), device("server", "سيرفر", "Server1"), device("ap", "نقطة وصول", "AP1"), device("printer", "طابعة", "Printer1"),
-      device("phone", "هاتف", "Phone1"), device("firewall", "جدار ناري", "FW1"), device("cloud", "الإنترنت", "Internet"),
+      device("phone", "هاتف", "Phone1"), device("tablet", "جهاز لوحي", "Tablet1"), device("firewall", "جدار ناري", "FW1"), device("cloud", "الإنترنت", "Internet"),
       { type: "zone", label: "منطقة (LAN / VLAN)", form: "container", fields: [NAME], defaults: { name: "VLAN 10" }, minW: 280, minH: 200, resizable: true },
       note,
       icon,
