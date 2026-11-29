@@ -144,6 +144,15 @@
 .stt-cs-status { margin: 0; min-block-size: 1.4em; font-size: var(--eb-fs-13); font-weight: var(--eb-fw-semibold); }
 .stt-cs-status.is-success { color: var(--eb-success-tx); }
 .stt-cs-status.is-stopped { color: var(--eb-text-secondary); }
+/* CE5: «الملفات والمسودّة» — the program on this device (a book only) */
+.stt-cs-files { border: 1px solid var(--eb-border); border-radius: var(--eb-r); padding: var(--eb-space-2) var(--eb-space-3); background: var(--eb-surface); }
+.stt-cs-files > summary { cursor: pointer; font-weight: var(--eb-fw-semibold); }
+.stt-cs-files[open] > summary { margin-block-end: var(--eb-space-2); }
+.stt-cs-name { flex: 1 1 14rem; }
+.stt-cs-name input { min-block-size: 36px; }
+.stt-cs-examples { list-style: none; margin: 0 0 var(--eb-space-2); padding: 0; display: grid; gap: var(--eb-space-1); }
+.stt-cs-examples li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--eb-space-2); }
+.stt-cs-example-name { flex: 1 1 auto; font-weight: var(--eb-fw-semibold); }
 /* CE2: the compiler's messages, each a button to its place in the code */
 .stt-cs-diag-list { margin: 0 0 var(--eb-space-2); padding-inline-start: var(--eb-space-4); display: grid; gap: var(--eb-space-1); }
 .stt-cs-diag { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: var(--eb-space-2); padding: var(--eb-space-1) var(--eb-space-2); border: 1px solid var(--eb-border); border-radius: var(--eb-r); background: var(--eb-surface); color: var(--eb-text); font: inherit; text-align: start; cursor: pointer; }

@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useId, useMemo, useReducer, useRef, useState } from "react";
 import CodingEditor, { type EditorPlace, type LineMarks } from "../coding/CodingEditor";
 import { compilerMessagesOf } from "../coding/compilerMessages";
+import { clearDraft, csFileName, deleteExample, downloadCs, readCsFile, readDraft, readExamples, saveExample, writeDraft, writeExamples, EXAMPLE_NAME_MAX, EXAMPLES_MAX, type CSharpExample, type CSharpProgram } from "./csharpDrafts";
 import type { CodeExecutionResult } from "../codingContract";
 import { CSharpToolRunError, type CSharpToolRunner } from "./csharpToolRun";
 import type { LabTraceResult } from "./labTrace";
@@ -31,6 +32,10 @@ const LabTraceView = lazy(() => import("./LabTraceView"));
 // CE2 (§13): after a run that did not compile, each compiler message about the learner's program is a button that puts the cursor at
 // its place (opening the folded program), and those places are marked in the program — a wavy line under the word, the line number
 // red — until the program is changed (its lines may have moved). Read from the text both runners return (compilerMessages.ts).
+// CE5 (§14; owner decision §6-2): with a `draftKey` — given by the BOOK's dock (and the offline lab page) only, never in an exam or an
+// assignment — the program and its input are kept ON THIS DEVICE as they are typed and come back when the editor opens again;
+// «الملفات والمسودّة» offers a .cs file to save («حفظ ملف ‎.cs») or open (read here, never uploaded), «أمثلتي» (up to 10 named programs) and
+// «مسح المسودّة». Opening or clearing can be undone once («تراجع»). Nothing of it is sent, stored by the platform or graded.
 
 const STARTER = "using System;\n\npublic class Program\n{\n    public static void Main()\n    {\n        Console.WriteLine(\"مرحبا\");\n    }\n}\n";
 const SOURCE_MAX_BYTES = 16 * 1024;
@@ -63,11 +68,30 @@ type Props = {
   runner?: CSharpToolRunner;
   /** Phase E1 — the panel fills the screen («ملء الشاشة»): the editor is taller (the state — code, input, output, steps — is the same). */
   full?: boolean;
+  /** CE5 — the device draft's key: the book's dock (and the offline lab page) only. Absent (an exam, an assignment): nothing is kept. */
+  draftKey?: string;
 };
 
-export default function CSharpEditorTool({ runner, full = false }: Props) {
-  const [source, setSource] = useState(STARTER);
-  const [stdin, setStdin] = useState("");
+export default function CSharpEditorTool({ runner, full = false, draftKey }: Props) {
+  // CE5 — the draft kept on this device (a book only), read once when the editor opens
+  const [restored] = useState(() => (draftKey ? readDraft(draftKey) : null));
+  const [source, setSource] = useState(restored?.source ?? STARTER);
+  const [stdin, setStdin] = useState(restored?.stdin ?? "");
+  const [examples, setExamples] = useState<CSharpExample[]>(() => (draftKey ? readExamples(draftKey) : []));
+  const [exampleName, setExampleName] = useState("");
+  const [filesNote, setFilesNote] = useState(restored ? "استُعيدت مسودّتك من آخر مرة على هذا الجهاز." : "");
+  const [undo, setUndo] = useState<(CSharpProgram & { what: string }) | null>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const latest = useRef<CSharpProgram>({ source, stdin });
+  useEffect(() => {                                                       // saved as it is typed (a short pause first)…
+    latest.current = { source, stdin };
+    if (!draftKey) return;
+    const t = setTimeout(() => writeDraft(draftKey, { source, stdin }, source === STARTER && !stdin), 400);
+    return () => clearTimeout(t);
+  }, [draftKey, source, stdin]);
+  useEffect(() => () => {                                                 // …and once more when the editor closes (nothing typed is lost)
+    if (draftKey) writeDraft(draftKey, latest.current, latest.current.source === STARTER && !latest.current.stdin);
+  }, [draftKey]);
   const [state, dispatch] = useReducer(runReducer, RUN_IDLE);
   const runs = useRef(0);
   const [editorOpen, setEditorOpen] = useState(true);
@@ -140,6 +164,65 @@ export default function CSharpEditorTool({ runner, full = false }: Props) {
   const showing = !!traced?.result.trace;
   const stale = !!traced && (traced.source !== source || traced.stdin !== stdin);
   const lineCount = source.split("\n").length;
+  // CE5 — the program replaced (a file, an example, a cleared draft): undoable once
+  const replaceProgram = (p: CSharpProgram, what: string, note: string) => {
+    setUndo({ source, stdin, what });
+    setSource(p.source); setStdin(p.stdin); setCopied(""); setFilesNote(note);
+  };
+  const openFile = async (file: File | undefined) => {
+    if (!file) return;
+    const opened = await readCsFile(file);
+    if (opened.ok) replaceProgram({ source: opened.text, stdin }, "فتح الملف", "فُتح الملف " + file.name + ".");
+    else setFilesNote(opened.reason === "type" ? "اختر ملف C# (‎.cs) أو ملفًا نصيًا (‎.txt)." : opened.reason === "size" ? "الملف أكبر مما يتسع له المحرر (16 كيلوبايت)." : "تعذّرت قراءة الملف نصًا.");
+  };
+  const keepExample = () => {
+    if (!draftKey) return;
+    const saved = saveExample(examples, exampleName, { source, stdin }, Date.now());
+    if (!saved.ok) { setFilesNote(saved.reason === "full" ? "«أمثلتي» ممتلئة (" + EXAMPLES_MAX + " برامج): احذف واحدًا أولًا." : saved.reason === "name" ? "اكتب اسمًا للبرنامج (حتى " + EXAMPLE_NAME_MAX + " حرفًا)." : "البرنامج أكبر مما يُحفظ."); return; }
+    if (!writeExamples(draftKey, saved.list)) { setFilesNote("تعذّر الحفظ على هذا الجهاز (المساحة ممتلئة أو التخزين مغلق)."); return; }
+    setExamples(saved.list); setExampleName("");
+    setFilesNote((saved.replaced ? "استُبدل البرنامج «" : "حُفظ البرنامج «") + saved.list[0].name + "» في «أمثلتي» على هذا الجهاز.");
+  };
+  const dropExample = (name: string) => {
+    if (!draftKey) return;
+    const list = deleteExample(examples, name);
+    writeExamples(draftKey, list); setExamples(list); setFilesNote("حُذف «" + name + "» من «أمثلتي».");
+  };
+  const files = draftKey && (
+    <details className="stt-cs-files" data-testid="csharp-files">
+      <summary>الملفات والمسودّة <small>(على هذا الجهاز فقط)</small></summary>
+      <p className="stt-hint">يُحفظ البرنامج ومدخلاته على هذا الجهاز تلقائيًا أثناء الكتابة، ولا يُرسل إلى أي مكان. على جهاز مشترك امسح المسودّة قبل أن تغادر.</p>
+      <div className="stt-row stt-cs-actions">
+        <button type="button" className="stt-btn" onClick={() => { downloadCs(source, csFileName()); setFilesNote("حُفظ البرنامج ملفًا باسم Program.cs (في مجلد التنزيلات عادةً)."); }} disabled={!source.trim()}>حفظ ملف ‎.cs</button>
+        <button type="button" className="stt-btn" onClick={() => fileInput.current?.click()}>فتح ملف ‎.cs</button>
+        <input ref={fileInput} type="file" accept=".cs,.txt,text/plain" hidden data-testid="csharp-file-input"
+          onChange={e => { void openFile(e.target.files?.[0]); e.target.value = ""; }} />
+        <button type="button" className="stt-btn" onClick={() => { clearDraft(draftKey); replaceProgram({ source: STARTER, stdin: "" }, "مسح المسودّة", "مُسحت المسودّة من هذا الجهاز."); }}
+          disabled={source === STARTER && !stdin}>مسح المسودّة</button>
+        {undo && <button type="button" className="stt-btn" onClick={() => { setSource(undo.source); setStdin(undo.stdin); setFilesNote("تراجعتَ عن " + undo.what + "."); setUndo(null); }}>تراجع عن {undo.what}</button>}
+      </div>
+      <div className="stt-row stt-cs-actions">
+        <label className="stt-cs-field stt-cs-name">
+          <span>اسم البرنامج</span>
+          <input type="text" value={exampleName} maxLength={EXAMPLE_NAME_MAX} onChange={e => setExampleName(e.target.value)} onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); keepExample(); } }} />
+        </label>
+        <button type="button" className="stt-btn" onClick={keepExample} disabled={!exampleName.trim()}>احفظ في «أمثلتي»</button>
+      </div>
+      <p className="stt-cs-label">أمثلتي <small>({examples.length} من {EXAMPLES_MAX})</small></p>
+      {examples.length ? (
+        <ul className="stt-cs-examples" data-testid="csharp-examples">
+          {examples.map(e => (
+            <li key={e.name}>
+              <bdi className="stt-cs-example-name">{e.name}</bdi>
+              <button type="button" className="stt-btn" onClick={() => replaceProgram({ source: e.source, stdin: e.stdin }, "فتح «" + e.name + "»", "فُتح «" + e.name + "».")}>افتح</button>
+              <button type="button" className="stt-btn" onClick={() => dropExample(e.name)} aria-label={"احذف «" + e.name + "»"}>احذف</button>
+            </li>
+          ))}
+        </ul>
+      ) : <p className="stt-hint">لا برامج محفوظة بعد.</p>}
+      <p className="stt-hint" role="status" data-testid="csharp-files-note">{filesNote}</p>
+    </details>
+  );
   // CE3 — the program's margin (only where a visual run exists) and its keys (only where running is allowed)
   const canTrace = !!runner?.trace;
   const toggleLine = useCallback((line: number) => setBreakpoints(b => { const n = new Set(b); if (n.has(line)) n.delete(line); else n.add(line); return n; }), []);
@@ -179,7 +262,9 @@ export default function CSharpEditorTool({ runner, full = false }: Props) {
 
   return (
     <div className="stt-cs" data-testid="csharp-editor-tool">
-      <p className="stt-hint">مسودة برمجية للتجربة: لا تُحفظ ولا تُصحّح، وليست إجابتك. انسخ ما تحتاجه إلى مكان الإجابة.</p>
+      <p className="stt-hint" data-testid="csharp-editor-hint">{draftKey   // CE5: in a book the draft IS kept — on this device only — and the hint says so
+        ? "مسودة برمجية للتجربة: تُحفظ على هذا الجهاز فقط، ولا تُرسل ولا تُصحّح، وليست إجابتك."
+        : "مسودة برمجية للتجربة: لا تُحفظ ولا تُصحّح، وليست إجابتك. انسخ ما تحتاجه إلى مكان الإجابة."}</p>
       {showing && (
         <button type="button" className="stt-cs-fold" aria-expanded={editorOpen} aria-controls={programId} onClick={() => setEditorOpen(o => !o)} data-testid="csharp-editor-fold">
           <span className="stt-cs-fold-icon" aria-hidden="true">{editorOpen ? "▾" : "◂"}</span>
@@ -194,6 +279,7 @@ export default function CSharpEditorTool({ runner, full = false }: Props) {
         <button type="button" className="stt-btn" onClick={copy} disabled={!source.trim()}>نسخ الكود</button>
         <span className="stt-hint" role="status" data-testid="csharp-copy-status">{copied === "ok" ? "نُسخ الكود. الصقه في مكان الإجابة (Ctrl+V)." : copied === "failed" ? "تعذّر النسخ تلقائيًا؛ حدّد الكود وانسخه بـ Ctrl+C." : ""}</span>
       </div>
+      {files}
       {canRun && availability === "down" ? (
         <div className="stt-row stt-cs-actions">
           <p className="stt-hint" role="note" data-testid="csharp-runner-down">تشغيل الكود متوقف حاليًا؛ يمكنك الكتابة في المحرر فقط.</p>

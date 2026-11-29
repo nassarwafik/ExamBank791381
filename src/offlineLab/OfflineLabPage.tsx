@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { isDesktopViewport, plainDeviceRunner } from "../studentTools/deviceCSharpLab";
+import { CSHARP_DRAFT_PREFIX } from "../studentTools/csharpDrafts";
 import { packChannel, readPackInfo, type PackInfo, type PackReply } from "./offlinePack";
 
 const CSharpEditorTool = lazy(() => import("../studentTools/CSharpEditorTool"));
@@ -67,7 +68,7 @@ export default function OfflineLabPage() {
       {desktop ? (
         <section className="olab-editor" aria-label="المحرر">
           <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل المحرر…</p>}>
-            <CSharpEditorTool runner={runner} full />
+            <CSharpEditorTool runner={runner} full draftKey={CSHARP_DRAFT_PREFIX + "offline-lab"} />   {/* CE5: the learner's own programs, kept on this device */}
           </Suspense>
         </section>
       ) : (
