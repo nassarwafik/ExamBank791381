@@ -4,7 +4,7 @@ import Dialog from "../ui/Dialog";
 import StudentPhotoField from "./StudentPhotoField";
 import StatusBadge from "../ui/StatusBadge";
 import { IconPlus, IconUpload, IconDownload, IconEye } from "../icons";
-import type { Classroom, ImportPreviewRow, Student, ProfilePhotoMeta } from "./types";
+import type { Classroom, ClassType, ImportPreviewRow, Student, ProfilePhotoMeta } from "./types";
 import { IDENTITY_ERROR, validIdentity } from "./identity";
 import { SAVE_LABELS } from "../teacher/saveLabels";
 
@@ -61,8 +61,23 @@ function ClassFields({ formId, name, grade, schoolYear, onName, onGrade, onSchoo
   </>;
 }
 
-export function CreateClassDialog({ open, onClose, name, grade, schoolYear, onName, onGrade, onSchoolYear, onSubmit, busy, error }: {
+/** Tadris+ TU1 — the class type, chosen when the class is created («صف عادي» is the default). */
+export function ClassTypeField({ value, onChange, name }: { value: ClassType; onChange: (v: ClassType) => void; name: string }) {
+  return (
+    <fieldset className="eb-class-type-field">
+      <legend>نوع الصف</legend>
+      <label className="eb-radio-option"><input type="radio" name={name} value="regular" checked={value === "regular"} onChange={() => onChange("regular")} />
+        <span><strong>صف عادي</strong><small>صف مدرسي: طلاب وواجبات وعلامات كما هي.</small></span></label>
+      <label className="eb-radio-option"><input type="radio" name={name} value="tutoring" checked={value === "tutoring"} onChange={() => onChange("tutoring")} />
+        <span><strong>تعليم فردي</strong><small>كل ما في الصف العادي، ومعه الحصص: موعد ومهام وملخّص بعد كل حصة.</small></span></label>
+    </fieldset>
+  );
+}
+
+export function CreateClassDialog({ open, onClose, name, grade, schoolYear, onName, onGrade, onSchoolYear, onSubmit, busy, error, classType, onClassType }: {
   open: boolean; onClose: () => void; onSubmit: () => void; busy: boolean; error?: string;
+  /** Tadris+ TU1 — omitted by an older host → no type choice (the class is regular). */
+  classType?: ClassType; onClassType?: (v: ClassType) => void;
 } & ClassFieldsProps) {
   const formId = "eb-create-class-form";
   return (
@@ -71,6 +86,7 @@ export function CreateClassDialog({ open, onClose, name, grade, schoolYear, onNa
       <FormError error={error} />
       <form id={formId} className="eb-form-grid" onSubmit={submitHandler(onSubmit)}>
         <ClassFields formId={formId} name={name} grade={grade} schoolYear={schoolYear} onName={onName} onGrade={onGrade} onSchoolYear={onSchoolYear} />
+        {classType && onClassType && <ClassTypeField value={classType} onChange={onClassType} name={formId + "-type"} />}
       </form>
     </Dialog>
   );

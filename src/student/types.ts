@@ -56,7 +56,7 @@ export type StudentRecognition = {
 };
 /** Phase 9A — the server's most recent study completion (Today Hub «تابع القراءة» fallback across devices). */
 export type StudyLastActivity = { courseId: string; moduleId: string; pageId: string; completedAt: string };
-export type Dashboard = { student: StudentInfo; classroom: Classroom | null; /** Tadris+ P11-A — every open class of the student (home first); `shared`: added from another teacher. */ classes?: Array<Classroom & { shared: boolean }>; assignments: Summary[]; stats: Stats; strength: StudentStrength | null; recognition: StudentRecognition | null; study?: { lastActivity: StudyLastActivity | null } };
+export type Dashboard = { student: StudentInfo; classroom: Classroom | null; /** Tadris+ P11-A — every open class of the student (home first); `shared`: added from another teacher. */ classes?: Array<Classroom & { shared: boolean; /** Tadris+ TU1 — present only on a tutoring class. */ tutoring?: true }>; assignments: Summary[]; stats: Stats; strength: StudentStrength | null; recognition: StudentRecognition | null; study?: { lastActivity: StudyLastActivity | null } };
 export type Detail = {
   assignmentId: string; title: string; instructions: string; openAt: string; dueAt: string; effectiveDueAt?: string; maxAttempts: number; questionCount: number; totalMarks: number; durationMinutes?: number; requiresStart?: boolean; timed?: boolean;
   marksDistribution?: { rows: { title: string; marks: number }[]; total: number };

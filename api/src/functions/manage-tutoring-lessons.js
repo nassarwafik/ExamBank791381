@@ -1,0 +1,194 @@
+const { app } = require("@azure/functions");
+const { withObservability } = require("../lib/observability");
+const { requireTeacherSession } = require("../lib/teacher-session");
+const { requireCapability } = require("../lib/access/require-capability");
+const { getContainer, downloadJsonOrNull, mutateJsonWithRetry, uploadJsonConditional, isConcurrencyConflict, listBlobNames, StorageConflictError } = require("../lib/platform-storage");
+const { tenantOf, canAccessDocument } = require("../lib/teacher-tenancy");
+const { normalizeClassStatus } = require("../lib/class-lifecycle");
+const { normalizeAssignmentStatus } = require("../lib/assignment-lifecycle");
+const { isStudentInClass } = require("../lib/class-membership");
+const { recordAuditEvent } = require("../lib/audit-log");
+const { isTutoringClass, notTutoringResponse } = require("../lib/class-type");
+const L = require("../lib/tutoring-lessons");
+
+// Tadris+ TU1 — the lessons («الحصص») of a tutoring class, for its teacher. docs/enterprise-individual-tutoring-tu-plan.md §3.2.
+//
+//   GET  /api/tutoring-lessons?classId=…                         → { ok, lessons: [teacher view] } newest first
+//   POST /api/tutoring-lessons { action, classId, … }
+//        create            { title, scheduledAt?, durationMinutes?, teacherNote?, requestKey? }
+//        update            { lessonId, expectedRevision, title? scheduledAt? durationMinutes? teacherNote? studentSummary? studentNotes? }
+//        setStatus         { lessonId, status: planned | done | cancelled }
+//        linkAssignment    { lessonId, assignmentId }       an assignment of the SAME class, by id
+//        unlinkAssignment  { lessonId, assignmentId }
+//
+// Rules, every one decided here on the server:
+//   - the class is the teacher's own (21G.0: another teacher's class answers exactly like a missing one) and of type «تعليم فردي»
+//     (a regular class: 409 NOT_TUTORING_CLASS, reads included, so a class turned regular keeps its lessons stored but unreachable);
+//   - an archived class is read-only (403); nothing is ever deleted (a lesson is cancelled);
+//   - every write is an ETag compare-and-set; `update` also asserts the revision it was composed from (409 LESSON_STALE otherwise),
+//     so a second device never silently replaces newer text;
+//   - a note for a student is accepted only for a student of this class; the audit trail records ids and field names, never the text.
+const CLASS_PREFIX = "platform/classes/";
+const ASSIGNMENT_PREFIX = "platform/assignments/";
+const USER_PREFIX = "platform/users/";
+const NO_STORE = { "Cache-Control": "no-store" };
+const CONFLICT_MESSAGE = "حدث تعارض مؤقت أثناء حفظ البيانات. حاول مرة أخرى.";
+const reply = (status, body) => ({ status, headers: NO_STORE, jsonBody: body });
+const CLASS_NOT_FOUND = () => reply(404, { ok: false, code: "CLASS_NOT_FOUND", error: "الصف غير موجود." });
+const LESSON_NOT_FOUND = () => reply(404, { ok: false, code: "LESSON_NOT_FOUND", error: "الحصة غير موجودة." });
+const ACTIONS = ["create", "update", "setstatus", "linkassignment", "unlinkassignment"];
+
+class Refusal extends Error { constructor(status, body) { super(body.error); this.status = status; this.body = body; } }
+class NoChange extends Error { constructor(doc) { super("no-change"); this.doc = doc; } }
+
+async function resolveAssignments(container, dl, lesson) {
+  const out = [];
+  for (const id of L.assignmentIdsOf(lesson)) {
+    const a = await dl(container, ASSIGNMENT_PREFIX + id + ".json");
+    if (!a || String(a.classId || "") !== String(lesson.classId)) { out.push({ assignmentId: id, missing: true }); continue; }
+    out.push({ assignmentId: id, title: String(a.title || ""), status: normalizeAssignmentStatus(a), dueAt: String(a.dueAt || "") });
+  }
+  return out;
+}
+
+async function handler(request, deps = {}, obs = null) {
+  const dl = deps.downloadJsonOrNull || downloadJsonOrNull;
+  const mut = deps.mutateJsonWithRetry || mutateJsonWithRetry;
+  const rawRec = deps.recordAuditEvent || recordAuditEvent;
+  const rec = async (c, ev) => { try { await rawRec(c, ev); } catch { /* audit is secondary */ } };
+  try {
+    const auth = await requireTeacherSession(request, deps);
+    if (!auth.ok) return auth.response;
+    let body = {}, action = "GET";
+    if (request.method !== "GET") {
+      try { const b = await request.json(); body = b && typeof b === "object" && !Array.isArray(b) ? b : {}; } catch { body = {}; }
+      action = String(body.action || "").trim().toLowerCase();
+    }
+    const capabilityDenial = await requireCapability(auth, "manage-tutoring-lessons.js", action, deps, obs);
+    if (capabilityDenial) return capabilityDenial;
+    if (request.method !== "GET" && !ACTIONS.includes(action)) return reply(400, { ok: false, code: "ACTION_UNKNOWN", error: "إجراء غير مدعوم." });
+
+    const container = deps.container || (deps.getContainer || getContainer)();
+    const tenant = tenantOf(auth.user);
+    const classId = String((request.method === "GET" ? (request.query?.get?.("classId") ?? new URL(request.url).searchParams.get("classId")) : body.classId) || "").trim();
+    if (!L.SAFE_ID.test(classId)) return CLASS_NOT_FOUND();
+    const classroom = await dl(container, CLASS_PREFIX + classId + ".json");
+    if (!classroom || String(classroom.classId || classId) !== classId || !canAccessDocument(classroom, tenant)) return CLASS_NOT_FOUND();
+    if (!isTutoringClass(classroom)) return { ...notTutoringResponse(), headers: NO_STORE };
+    const cls = { ...classroom, classId };
+
+    if (request.method === "GET") {
+      const names = await listBlobNames(container, L.classLessonsPrefix(classId));
+      const lessons = [];
+      for (const name of names) {
+        const doc = await dl(container, name);
+        if (!L.isLessonDocument(doc, classId)) { obs?.logWarn?.("tutoring.lesson.withheld", { classId }); continue; }
+        lessons.push(doc);
+      }
+      lessons.sort(L.compareLessons);
+      const views = [];
+      for (const lesson of lessons) views.push(L.teacherLessonView(lesson, await resolveAssignments(container, dl, lesson)));
+      return reply(200, { ok: true, classId, lessons: views });
+    }
+
+    if (normalizeClassStatus(classroom) === "archived") return reply(403, { ok: false, code: "CLASS_ARCHIVED", error: "الصف مؤرشف — لا يمكن تعديل حصصه." });
+    const actor = String(auth.user?.sub || "teacher");
+    const now = new Date(typeof deps.nowMs === "number" ? deps.nowMs : Date.now()).toISOString();
+    const audit = (event, lessonId, label, details) => rec(container, { actor, action: event, targetType: "tutoringLesson", targetId: lessonId, targetLabel: label, details: { classId, ...details } });
+
+    // Student notes name students of THIS class only (home or shared), never an archived or unknown account.
+    const checkStudentNotes = async notes => {
+      for (const id of Object.keys(notes || {})) {
+        const st = await dl(container, USER_PREFIX + id + ".json");
+        if (!st || st.archived === true || !isStudentInClass(st, classId)) throw new Refusal(400, { ok: false, code: "STUDENT_NOT_IN_CLASS", error: "ملاحظة لطالب ليس في هذا الصف." });
+      }
+    };
+
+    try {
+      if (action === "create") {
+        const fields = L.lessonFieldsFrom(body, { requireTitle: true });
+        delete fields.studentSummary; delete fields.studentNotes;   // written after the lesson, through update
+        const id = L.lessonIdFor(body.requestKey, tenant, classId);
+        if (!id.ok) return reply(400, { ok: false, code: "REQUEST_KEY_INVALID", error: "مفتاح الطلب غير صالح." });
+        const name = L.lessonBlobName(classId, id.value);
+        const existingNames = await listBlobNames(container, L.classLessonsPrefix(classId));
+        if (existingNames.length >= L.LIMITS.lessonsPerClass && !existingNames.includes(name)) return reply(409, { ok: false, code: "LESSON_LIMIT", error: "بلغ الصف الحد الأقصى لعدد الحصص." });
+        const lesson = L.buildLesson({ lessonId: id.value, classroom: cls, fields, actor, now });
+        try { await (deps.uploadJsonConditional || uploadJsonConditional)(container, name, lesson, null); }
+        catch (e) {
+          if (!isConcurrencyConflict(e)) throw e;
+          const existing = id.keyed ? await dl(container, name) : null;   // the same submission, repeated: answer with it, write nothing
+          if (!L.isLessonDocument(existing, classId)) throw e;
+          return reply(200, { ok: true, duplicate: true, lesson: L.teacherLessonView(existing, await resolveAssignments(container, dl, existing)) });
+        }
+        await audit("tutoring.lesson.create", lesson.lessonId, lesson.title, { fields: Object.keys(fields) });
+        return reply(200, { ok: true, lesson: L.teacherLessonView(lesson, []) });
+      }
+
+      const lessonId = String(body.lessonId || "").trim();
+      if (!L.SAFE_ID.test(lessonId)) return LESSON_NOT_FOUND();
+      const name = L.lessonBlobName(classId, lessonId);
+      let detail = {};
+      let prepared = null;
+      if (action === "update") {
+        const fields = L.lessonFieldsFrom(body, { requireTitle: false });
+        if (!Object.keys(fields).length) return reply(400, { ok: false, code: "LESSON_INVALID", error: "لا يوجد ما يُحفظ." });
+        const expected = body.expectedRevision;
+        if (typeof expected !== "number" || !Number.isInteger(expected) || expected < 1) return reply(400, { ok: false, code: "LESSON_INVALID", error: "رقم نسخة الحصة مطلوب." });
+        if (fields.studentNotes) await checkStudentNotes(fields.studentNotes);
+        prepared = { fields, expected };
+        detail = { fields: Object.keys(fields) };
+      } else if (action === "setstatus") {
+        prepared = { status: L.parseStatus(body.status) };
+        detail = { status: prepared.status };
+      } else {
+        const assignmentId = String(body.assignmentId || "").trim();
+        if (!L.SAFE_ID.test(assignmentId)) return reply(404, { ok: false, code: "ASSIGNMENT_NOT_FOUND", error: "الواجب غير موجود." });
+        if (action === "linkassignment") {
+          const a = await dl(container, ASSIGNMENT_PREFIX + assignmentId + ".json");
+          if (!a || String(a.classId || "") !== classId) return reply(404, { ok: false, code: "ASSIGNMENT_NOT_FOUND", error: "الواجب غير موجود في هذا الصف." });
+        }
+        prepared = { assignmentId };
+        detail = { assignmentId };
+      }
+
+      const updated = await mut(container, name, current => {
+        if (!L.isLessonDocument(current, classId)) throw new Refusal(404, { ok: false, code: "LESSON_NOT_FOUND", error: "الحصة غير موجودة." });
+        const next = { ...current, studentNotes: { ...L.notesOf(current) }, assignmentIds: L.assignmentIdsOf(current) };
+        if (action === "update") {
+          if (L.revisionOf(current) !== prepared.expected) throw new Refusal(409, { ok: false, code: "LESSON_STALE", revision: L.revisionOf(current), error: "حُفظت نسخة أحدث من هذه الحصة من جهاز أو نافذة أخرى. حدّث الصفحة قبل المتابعة." });
+          Object.assign(next, prepared.fields);
+        } else if (action === "setstatus") {
+          if (current.status === prepared.status) throw new NoChange(current);
+          next.status = prepared.status;
+          next.completedAt = prepared.status === "done" ? now : "";
+        } else if (action === "linkassignment") {
+          if (next.assignmentIds.includes(prepared.assignmentId)) throw new NoChange(current);
+          if (next.assignmentIds.length >= L.LIMITS.assignments) throw new Refusal(409, { ok: false, code: "LESSON_ASSIGNMENT_LIMIT", error: "بلغت الحصة الحد الأقصى لعدد المهام." });
+          next.assignmentIds.push(prepared.assignmentId);
+        } else {
+          if (!next.assignmentIds.includes(prepared.assignmentId)) throw new NoChange(current);
+          next.assignmentIds = next.assignmentIds.filter(id => id !== prepared.assignmentId);
+        }
+        next.revision = L.revisionOf(current) + 1;
+        next.updatedAt = now;
+        return next;
+      });
+      const eventName = { update: "tutoring.lesson.update", setstatus: "tutoring.lesson.setStatus", linkassignment: "tutoring.lesson.linkAssignment", unlinkassignment: "tutoring.lesson.unlinkAssignment" }[action];
+      await audit(eventName, lessonId, updated.title, detail);
+      return reply(200, { ok: true, lesson: L.teacherLessonView(updated, await resolveAssignments(container, dl, updated)) });
+    } catch (e) {
+      if (e instanceof NoChange) return reply(200, { ok: true, unchanged: true, lesson: L.teacherLessonView(e.doc, await resolveAssignments(container, dl, e.doc)) });
+      if (e instanceof Refusal) return reply(e.status, e.body);
+      if (e instanceof StorageConflictError) return reply(503, { ok: false, error: CONFLICT_MESSAGE });
+      if (e && e.httpStatus === 400) return reply(400, { ok: false, code: e.code || "LESSON_INVALID", error: e.message });
+      throw e;
+    }
+  } catch (e) {
+    obs?.logError?.("tutoring.lessons.error", e);
+    return reply(500, { ok: false, error: "تعذّر تحميل الحصص أو حفظها الآن. أعد المحاولة بعد قليل." });
+  }
+}
+
+app.http("manageTutoringLessons", { methods: ["GET", "POST"], authLevel: "anonymous", route: "tutoring-lessons", handler: withObservability("tutoring-lessons", handler) });
+module.exports = { handler };

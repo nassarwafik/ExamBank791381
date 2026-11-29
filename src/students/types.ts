@@ -13,7 +13,9 @@ export type ClassLearningMaterial = { courseId: string; visibleModuleIds: string
 export type LearningCatalogModule = { moduleId: string; title: string; order: number };
 /** One publishable course from GET /api/learning-materials-catalog (production-approved modules only, no bodies). */
 export type LearningCatalogCourse = { courseId: string; title: string; subject: string; modules: LearningCatalogModule[] };
-export type Classroom = { classId: string; name: string; grade: string; schoolYear: string; programCode?: string; programCodes?: string[]; active: boolean; status?: string; archivedAt?: string; archivedBy?: string; archiveReason?: string; graduationYear?: string; studentCount: number; createdAt: string; learningMaterials?: ClassLearningMaterial[] };
+/** Tadris+ TU1 — «صف عادي» / «تعليم فردي». Omitted by an older API → regular. */
+export type ClassType = "regular" | "tutoring";
+export type Classroom = { classId: string; name: string; grade: string; schoolYear: string; classType?: ClassType; programCode?: string; programCodes?: string[]; active: boolean; status?: string; archivedAt?: string; archivedBy?: string; archiveReason?: string; graduationYear?: string; studentCount: number; createdAt: string; learningMaterials?: ClassLearningMaterial[] };
 export type ProjectOption = { projectCode: string; title: string };
 /** Photo METADATA only (the bytes are served by /api/student-profile-photo on demand); null = no photo. */
 export type ProfilePhotoMeta = { version: number; updatedAt: string };

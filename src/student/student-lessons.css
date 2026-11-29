@@ -1,0 +1,13 @@
+/* Tadris+ TU1 — «حصصي» on the student's tasks view. Design tokens only; works at phone width. */
+.eb-sp-lessons{ display:flex; flex-direction:column; gap:var(--eb-space-3); min-width:0; }
+.eb-sp-lessons-class{ display:flex; flex-direction:column; gap:var(--eb-space-2); }
+.eb-sp-lessons-class-title{ margin:0; font-size:var(--eb-fs-16); }
+.eb-sp-lessons-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:var(--eb-space-2); }
+.eb-sp-lesson{ display:flex; flex-direction:column; gap:var(--eb-space-2); padding:var(--eb-space-3); border:1px solid var(--eb-line); border-radius:var(--eb-r); background:var(--eb-surface-2); min-width:0; }
+.eb-sp-lesson.is-cancelled{ opacity:.75; }
+.eb-sp-lesson-head{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--eb-space-2); }
+.eb-sp-lesson-head strong{ overflow-wrap:anywhere; }
+.eb-sp-lesson-when{ margin:0; color:var(--eb-muted); }
+.eb-sp-lesson-tasks{ list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:var(--eb-space-2); }
+.eb-sp-lesson-text{ margin:0; white-space:pre-line; overflow-wrap:anywhere; }
+.eb-sp-lesson-mine{ padding:var(--eb-space-2) var(--eb-space-3); border-radius:var(--eb-r); background:var(--eb-info-bg); color:var(--eb-info-tx); }

@@ -25,7 +25,9 @@ const REGISTRY = {
     "class-gradebook.js": TENANT,
     // GB10 — the AI proposal reads the class through canAccessDocument(classroom, tenantOf(auth.user)) before any source or provider call.
     "gradebook-scheme-ai.js": /canAccessDocument\(classroom, tenantOf\(auth\.user\)\)/,
-    "learning-class-progress.js": /canAccessDocument\(classroom, tenantOf\(auth\.user\)\)/
+    "learning-class-progress.js": /canAccessDocument\(classroom, tenantOf\(auth\.user\)\)/,
+    // Tadris+ TU1 — the lessons of a tutoring class: the class decides, read once per request before any lesson is read or written.
+    "manage-tutoring-lessons.js": /canAccessDocument\(classroom, tenant\)/
   },
   teacherOwned: {
     "manage-saved-exams.js": /examOwnerOf\(/, "save-exam-artifact.js": /examOwnerOf\([\s\S]*tenantOf\(|tenantOf\([\s\S]*examOwnerOf\(/,

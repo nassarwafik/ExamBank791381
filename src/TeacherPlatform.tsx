@@ -24,13 +24,14 @@ import ClassesPane from "./students/ClassesPane";
 import RosterPane from "./students/RosterPane";
 import ClassLearningMaterialsPanel from "./students/ClassLearningMaterialsPanel";
 import LazyClassGradebook from "./gradebook/LazyClassGradebook";
+import LazyTutoringLessons from "./tutoring/LazyTutoringLessons";   // Tadris+ TU1 — its own lazy chunk
 import { classReleasedModuleIds } from "./students/classSolutionsRelease";
 import {classLearningMaterials} from "./students/classLearningMaterials";
 import StudentDialog from "./students/StudentDialog";
 import {CreateClassDialog,EditClassDialog,AddStudentDialog,ImportStudentsDialog,EditStudentDialog} from "./students/StudentForms";
 import {identityDigits,matchesSearch,isTwelfthGrade,defaultSchoolYear,safeFileName} from "./students/rosterText";
 import {buildCredentialsCsv,buildCredentialCardsHtml,printHtmlDocument} from "./students/credentialSheets";
-import type {ClassArchiveView,Classroom,ClassLearningMaterial,LearningCatalogCourse,ProjectOption,Student,Credential,BulkStudent,BulkError,ImportPreviewRow,SubmittedAssignment,StudentProfile,SortKey,StatusFilter,ProfileSection} from "./students/types";
+import type {ClassArchiveView,ClassType,Classroom,ClassLearningMaterial,LearningCatalogCourse,ProjectOption,Student,Credential,BulkStudent,BulkError,ImportPreviewRow,SubmittedAssignment,StudentProfile,SortKey,StatusFilter,ProfileSection} from "./students/types";
 import {type CredentialBatch,openCredentialBatch,toggleCredentialBatchCollapsed,credentialBatchVisible,buildCredentialsDownload,markCredentialBatchSaved,credentialBatchUnsaved} from "./credentialBatch";
 import {appendStudentRow,mergeStudentRow,removeStudentRow,pruneSelectedIds,needsAuthoritativeReload} from "./rosterPatch";
 // Phase 11A — the ONE trusted CSV cell encoder (quotes + formula-injection guard), shared with the Reports Center.
@@ -406,6 +407,7 @@ function TeacherPlatform(props:TeacherPlatformProps){
  // Batch-4 fix (D3): one request key per «إنشاء الصف» submission (kept for a retry after a failure, renewed after a
  // success), and a synchronous in-flight guard: a double click or a retry never creates the class twice.
  const createKeyRef=useRef("");
+ const [newClassType,setNewClassType]=useState<ClassType>("regular");   // Tadris+ TU1
  const createInFlightRef=useRef(false);
  async function createClass(){
   if(!newClassName.trim()||actionBusy||createInFlightRef.current)return;
@@ -413,9 +415,9 @@ function TeacherPlatform(props:TeacherPlatformProps){
   if(!createKeyRef.current)createKeyRef.current=newRequestKey();
   setActionBusy(true);setError("");setNotice("");
   try{
-   const result=await teacherApi<{ok:true;classroom:Classroom}>("/api/classrooms",{method:"POST",body:JSON.stringify({action:"create",name:newClassName.trim(),grade:newClassGrade.trim(),schoolYear:newSchoolYear.trim(),requestKey:createKeyRef.current})});
+   const result=await teacherApi<{ok:true;classroom:Classroom}>("/api/classrooms",{method:"POST",body:JSON.stringify({action:"create",name:newClassName.trim(),grade:newClassGrade.trim(),schoolYear:newSchoolYear.trim(),...(newClassType==="tutoring"?{classType:"tutoring"}:{}),requestKey:createKeyRef.current})});
    createKeyRef.current="";
-   setNewClassName("");setNewClassGrade("");setDialog("none");
+   setNewClassName("");setNewClassGrade("");setNewClassType("regular");setDialog("none");
    await loadClasses(false);
    setSelectedClassId(result.classroom.classId);
    setNotice("✓ تم إنشاء الصف.");
@@ -541,6 +543,22 @@ function TeacherPlatform(props:TeacherPlatformProps){
    commitLearningMaterials(classroom.classId,Array.isArray(result.learningMaterials)?result.learningMaterials:[]);
    setNotice("✓ أُزيلت «"+learningCourseTitle(courseId)+"» من الصف (محتوى الكتاب محفوظ).");
   }catch(e){setError(e instanceof Error?e.message:"تعذر إزالة المادة التعليمية من الصف.")}
+  finally{setActionBusy(false)}
+ }
+
+ // Tadris+ TU1 — «تحويل إلى تعليم فردي» / «تحويل إلى صف عادي». Nothing is deleted either way (the server keeps the lessons).
+ async function setClassType(classroom:Classroom,classType:ClassType){
+  if(actionBusy)return;
+  const message=classType==="tutoring"
+   ?"تحويل الصف "+classroom.name+" إلى صف تعليم فردي؟\n\nيبقى كل ما في الصف كما هو، ويُضاف إليه تبويب «الحصص»."
+   :"تحويل الصف "+classroom.name+" إلى صف عادي؟\n\nتُخفى الحصص من الصف ولا تُحذف: تعود كما هي إن أعدته صف تعليم فردي.";
+  if(!(await confirm({message,confirmLabel:"تحويل"})))return;
+  setActionBusy(true);setError("");setNotice("");
+  try{
+   await teacherApi("/api/classrooms",{method:"POST",body:JSON.stringify({action:"setClassType",classId:classroom.classId,classType})});
+   await loadClasses();
+   setNotice(classType==="tutoring"?"✓ أصبح الصف صف تعليم فردي.":"✓ أصبح الصف صفًا عاديًا.");
+  }catch(e){setError(e instanceof Error?e.message:"تعذر تغيير نوع الصف.")}
   finally{setActionBusy(false)}
  }
 
@@ -1018,7 +1036,7 @@ function TeacherPlatform(props:TeacherPlatformProps){
     projects={projects} projectTitle={projectTitle} isGraduationEligible={isGraduationEligible}
     onToggleProject={(classroom,code,enable)=>void toggleClassProject(classroom,code,enable)}
     onToggleArchive={classroom=>void toggleClassArchive(classroom)} onGraduate={classroom=>void graduateAndArchiveClass(classroom)}
-    onCreate={()=>{setError("");setDialog("createClass")}} onEdit={openEditClass} onRefresh={()=>void reloadAuthoritative(selectedClassId)}
+    onCreate={()=>{setError("");setDialog("createClass")}} onEdit={openEditClass} onSetType={(classroom,type)=>void setClassType(classroom,type)} onRefresh={()=>void reloadAuthoritative(selectedClassId)}
     loading={classesLoad.busy} loadError={classesLoad.status==="error"&&!classesLoad.busy?classesLoad.error:""} onRetry={()=>void loadClasses(false)}
     busy={actionBusy} fmtDate={fmtDay}/>
 
@@ -1056,10 +1074,12 @@ function TeacherPlatform(props:TeacherPlatformProps){
    onRemoveCourse={(classroom,courseId)=>void removeLearningCourse(classroom,courseId)}
    onSetTools={(classroom,courseId,spec)=>void setLearningCourseTools(classroom,courseId,spec)}/>
 
+  <LazyTutoringLessons token={token} classroom={selectedClass} classActive={classActive} students={rosterStudents}/>
+
   <LazyClassGradebook token={token} classroom={selectedClass} classActive={classActive} onOpenAssignment={props.onOpenAssignmentTarget}/>   {/* Class gradebook GB3 — its own lazy chunk */}
 
   <CreateClassDialog open={dialog==="createClass"} onClose={closeDialog} name={newClassName} grade={newClassGrade} schoolYear={newSchoolYear}
-   onName={setNewClassName} onGrade={setNewClassGrade} onSchoolYear={setNewSchoolYear} onSubmit={()=>void createClass()} busy={actionBusy} error={dialog==="createClass"?dialogError:""}/>
+   onName={setNewClassName} onGrade={setNewClassGrade} onSchoolYear={setNewSchoolYear} classType={newClassType} onClassType={setNewClassType} onSubmit={()=>void createClass()} busy={actionBusy} error={dialog==="createClass"?dialogError:""}/>
   <EditClassDialog open={dialog==="editClass"&&editClass!==null} onClose={closeDialog} name={editClass?.name||""} grade={editClass?.grade||""} schoolYear={editClass?.schoolYear||""}
    onName={v=>setEditClass(c=>c?{...c,name:v}:c)} onGrade={v=>setEditClass(c=>c?{...c,grade:v}:c)} onSchoolYear={v=>setEditClass(c=>c?{...c,schoolYear:v}:c)}
    onSubmit={()=>void saveClassEdit()} busy={actionBusy} canSubmit={canSaveClassEdit} error={dialog==="editClass"?dialogError:""}/>

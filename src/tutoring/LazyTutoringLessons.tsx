@@ -1,0 +1,13 @@
+import { lazy, Suspense } from "react";
+import { lazyWithRetry } from "../lazyWithRetry";
+
+// Tadris+ TU1 — the lessons panel is its own lazy chunk, fetched only when the selected class is a tutoring class. This wrapper is the
+// only part in the Teacher Platform chunk (the same pattern as the class gradebook, GB3).
+const TutoringLessonsPanel = lazy(lazyWithRetry(() => import("./TutoringLessonsPanel"), "tutoring-lessons"));
+
+export type LessonRosterStudent = { userId: string; displayName: string; archived?: boolean };
+
+export default function LazyTutoringLessons(props: { token: string; classroom: { classId: string; name: string; classType?: string } | null; classActive: boolean; students: LessonRosterStudent[] }) {
+  if (!props.classroom || props.classroom.classType !== "tutoring") return null;
+  return <Suspense fallback={null}><TutoringLessonsPanel key={props.classroom.classId} token={props.token} classroom={props.classroom} classActive={props.classActive} students={props.students} /></Suspense>;
+}

@@ -1,0 +1,38 @@
+// Tadris+ TU1 — the teacher UI's calls to /api/tutoring-lessons. Errors are TeacherHttpError (status + server code); the caller decides
+// what a 409 LESSON_STALE means (another device saved first: reload, never overwrite).
+import { teacherFetchJson } from "../teacherFetch";
+
+export type LessonStatus = "planned" | "done" | "cancelled";
+export type LessonAssignment = { assignmentId: string; title?: string; status?: "draft" | "published" | "archived"; dueAt?: string; missing?: true };
+export type TeacherLesson = {
+  lessonId: string; classId: string; title: string; scheduledAt: string; durationMinutes: number; status: LessonStatus;
+  assignments: LessonAssignment[]; teacherNote: string; studentSummary: string; studentNotes: Record<string, string>;
+  revision: number; createdAt: string; updatedAt: string; completedAt: string;
+};
+export type LessonFields = { title?: string; scheduledAt?: string; durationMinutes?: number; teacherNote?: string; studentSummary?: string; studentNotes?: Record<string, string> };
+export type ClassAssignmentOption = { assignmentId: string; title: string; status: string; dueAt: string };
+
+const URL_BASE = "/api/tutoring-lessons";
+type LessonReply = { ok: true; lesson: TeacherLesson; unchanged?: true; duplicate?: true };
+const post = (token: string, body: Record<string, unknown>, fallback: string) =>
+  teacherFetchJson<LessonReply>(token, URL_BASE, { method: "POST", body: JSON.stringify(body) }, fallback);
+
+export function loadLessons(token: string, classId: string): Promise<{ ok: true; lessons: TeacherLesson[] }> {
+  return teacherFetchJson(token, URL_BASE + "?classId=" + encodeURIComponent(classId), {}, "تعذر تحميل الحصص.");
+}
+export function createLesson(token: string, classId: string, fields: LessonFields, requestKey: string) {
+  return post(token, { action: "create", classId, ...fields, requestKey }, "تعذر إنشاء الحصة.");
+}
+export function updateLesson(token: string, classId: string, lessonId: string, expectedRevision: number, fields: LessonFields) {
+  return post(token, { action: "update", classId, lessonId, expectedRevision, ...fields }, "تعذر حفظ الحصة.");
+}
+export function setLessonStatus(token: string, classId: string, lessonId: string, status: LessonStatus) {
+  return post(token, { action: "setStatus", classId, lessonId, status }, "تعذر تغيير حالة الحصة.");
+}
+export function linkAssignment(token: string, classId: string, lessonId: string, assignmentId: string, link: boolean) {
+  return post(token, { action: link ? "linkAssignment" : "unlinkAssignment", classId, lessonId, assignmentId }, link ? "تعذر إضافة المهمة." : "تعذرت إزالة المهمة.");
+}
+export async function loadClassAssignments(token: string, classId: string): Promise<ClassAssignmentOption[]> {
+  const r = await teacherFetchJson<{ ok: true; assignments: ClassAssignmentOption[] }>(token, "/api/assignments?classId=" + encodeURIComponent(classId), {}, "تعذر تحميل واجبات الصف.");
+  return (r.assignments || []).filter(a => a.status !== "archived");
+}

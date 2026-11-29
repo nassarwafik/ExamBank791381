@@ -18,7 +18,9 @@ const ROUTE_CAPABILITIES = Object.freeze({
     unarchive: "classes.class.manage", graduateandarchive: "classes.class.manage",
     // Tadris+ P10-J (O10, owner decision §19.47) — enrolling a class in a project is the PROJECTS capability, not course assignment.
     setprograms: "projects.tracker.manage", setprogram: "projects.tracker.manage", setlearningcoursemodules: "learning.module.release", setlearningcoursereleases: "learning.module.release", setlearningcoursetools: "learning.module.release", removelearningcourse: "learning.course.assign",
-    reconcileroster: "students.student.edit", "*": "classes.class.manage"
+    reconcileroster: "students.student.edit",
+    setclasstype: "classes.class.manage",   // Tadris+ TU1: regular ↔ tutoring is managing the class (no new capability)
+    "*": "classes.class.manage"
   },
   "manage-students.js": {
     GET: "students.student.view", create: "students.student.create", previewimport: "students.student.import", bulkimport: "students.student.import",
@@ -29,6 +31,10 @@ const ROUTE_CAPABILITIES = Object.freeze({
     "bulk:unarchive": "students.student.restore", "bulk:move": "students.student.move", "bulk:resetpasswords": "students.credential.reset",
     "bulk:delete": "students.student.delete", "*": "students.student.edit"
   },
+  // Tadris+ TU1 — the lessons of a tutoring class are class organisation: reading them is viewing the class, every change is managing
+  // it (no new capability, so no teacher loses or gains anything by this phase).
+  "manage-tutoring-lessons.js": { GET: "classes.class.view", create: "classes.class.manage", update: "classes.class.manage", setstatus: "classes.class.manage",
+    linkassignment: "classes.class.manage", unlinkassignment: "classes.class.manage", "*": "classes.class.manage" },
   "student-profile-photo.js": { GET: "students.student.view", "*": "students.student.edit" },
   "teacher-achievement-feed.js": { GET: "students.student.view", "*": "students.student.edit" },
   "teacher-today.js": { "*": "classes.class.view" },

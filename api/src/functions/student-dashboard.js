@@ -1,5 +1,9 @@
 
 const {app}=require("@azure/functions");
+// Tadris+ TU1 — a tutoring class is flagged (`tutoring:true`) so the portal asks for «حصصي» only when there is one; a regular class
+// entry is unchanged.
+const {isTutoringClass}=require("../lib/class-type");
+const tutoringFlag=doc=>isTutoringClass(doc)?{tutoring:true}:{};
 const {withObservability}=require("../lib/observability");
 const {requireActiveStudentSession}=require("../lib/student-auth");
 const {downloadJsonOrNull,listJson,mapConcurrent,getReadConcurrency}=require("../lib/platform-storage");
@@ -60,7 +64,7 @@ async function handler(request,deps={},obs=null){
   if(homeArchived&&!sharedOpen.length)return {status:403,jsonBody:{ok:false,error:"هذا الصف مؤرشف وانتهت السنة الدراسية."}};
   const openClassIds=[...(homeId&&!homeArchived?[homeId]:[]),...sharedOpen.map(x=>x.classId)];
   const classNameOf=new Map([[homeId,String(classroom&&classroom.name||"")],...sharedOpen.map(x=>[x.classId,String(x.doc.name||"")])]);
-  const classes=[...(classroom&&!homeArchived?[{classId:homeId,name:String(classroom.name||""),grade:String(classroom.grade||""),schoolYear:String(classroom.schoolYear||""),shared:false}]:[]),...sharedOpen.map(x=>({classId:x.classId,name:String(x.doc.name||""),grade:String(x.doc.grade||""),schoolYear:String(x.doc.schoolYear||""),shared:true}))];
+  const classes=[...(classroom&&!homeArchived?[{classId:homeId,name:String(classroom.name||""),grade:String(classroom.grade||""),schoolYear:String(classroom.schoolYear||""),shared:false,...tutoringFlag(classroom)}]:[]),...sharedOpen.map(x=>({classId:x.classId,name:String(x.doc.name||""),grade:String(x.doc.grade||""),schoolYear:String(x.doc.schoolYear||""),shared:true,...tutoringFlag(x.doc)}))];
   // Phase 12E-B — the class's PUBLISHED assignments through the per-class index (no global assignment listing in steady
   // state; a not-yet-bootstrapped class is served by ONE legacy scan that also bootstraps the index). Every document is
   // re-validated (published, this class) by the loader and again by `selected` below.
