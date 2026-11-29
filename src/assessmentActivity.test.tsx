@@ -8,6 +8,7 @@ import {
 import { AssessmentActivityRegistryProvider, AssessmentActivityContext } from "./AssessmentActivityContext";
 import { StructuredSectionQuestion } from "./StructuredExamSection";
 import { productionActivityRegistry } from "./learning/activities/engine";
+import { ASSESSMENT_ACTIVITY_POLICY } from "./assessmentActivityPolicy";
 import { builtinActivityRegistry } from "./learning/activities/builtins";
 import { assessmentDemoRegistry, statefulDescriptor, plainDescriptor, unknownDescriptor, unsupportedVersionDescriptor, throwingDescriptor } from "./assessmentActivityFixtures";
 
@@ -49,10 +50,23 @@ describe("F6 — descriptor contract and code-owned assessment-safe allowlist", 
     expect(validateActivityDescriptor({ ...statefulDescriptor, config: { start: 0, labels: ["أ", "ب"], speed: 2 } })).toEqual([]);
     expect(isJsonData({ a: [1, "x", { b: null }] })).toBe(true); expect(isJsonData({ a: () => 1 })).toBe(false); expect(isJsonData(new Date())).toBe(false);
   });
-  it("M12 — trust is code-owned: production ships ZERO assessment-safe renderers; learning renderers and built-ins are NOT exam-safe; a stored assessmentSafe flag has no authority", () => {
-    expect(ASSESSMENT_SAFE_ACTIVITIES.length).toBe(0);
-    expect(assessmentActivityRegistry.list()).toEqual([]);
-    const learning = productionActivityRegistry.list()[0];
+  it("M12 — trust is code-owned: production ships EXACTLY the SIM-1 approved renderers; other learning renderers and built-ins are NOT exam-safe; a stored assessmentSafe flag has no authority", () => {
+    // SIM-1 (owner-approved plan): exactly these identities, each with its code-owned class — nothing more, nothing less.
+    const approved = [
+      "simulation/ds-trace@1:replay", "interactive-diagram/ds-figure@1:replay", "simulation/csharp-trace@1:replay",
+      "simulation/message-delivery@1:replay", "simulation/hub-switch-router-flow@1:replay",
+      "interactive-diagram/osi-layers@1:explainer", "interactive-diagram/tcp-handshake@1:replay",
+      "simulation/automaton-trace@1:sandbox"
+    ];
+    expect(ASSESSMENT_ACTIVITY_POLICY.map(e => e.kind + "/" + e.key + "@" + e.versions.join(",") + ":" + e.use)).toEqual(approved);
+    expect(ASSESSMENT_SAFE_ACTIVITIES.map(a => a.kind + "/" + a.key + "@" + a.versions.join(","))).toEqual(approved.map(x => x.split(":")[0]));
+    expect(assessmentActivityRegistry.list().map(a => a.kind + "/" + a.key)).toEqual(ASSESSMENT_SAFE_ACTIVITIES.map(a => a.kind + "/" + a.key));
+    // the solution window of the data-structures course is never exam-safe (it exists for LEARNING only)
+    expect(productionActivityRegistry.list().some(a => a.key === "ds-solution")).toBe(true);
+    expect(isAssessmentSafe({ id: "s1", kind: "guided" as never, key: "ds-solution", version: 1 })).toBe(false);
+    expect(isAssessmentSafe({ id: "s2", kind: "simulation", key: "ds-solution", version: 1 })).toBe(false);
+    const approvedKeys = new Set(ASSESSMENT_ACTIVITY_POLICY.map(e => e.kind + "/" + e.key));
+    const learning = productionActivityRegistry.list().find(a => !approvedKeys.has(a.kind + "/" + a.key))!;
     expect(learning).toBeTruthy();
     expect(isAssessmentSafe({ id: "l1", kind: learning.kind as never, key: learning.key, version: learning.versions[0] })).toBe(false);
     expect(isAssessmentSafe({ id: "g1", kind: "guided" as never, key: "reveal", version: 1 })).toBe(false);

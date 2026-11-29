@@ -11,6 +11,7 @@
 import type { BuilderQuestion, BuilderSection, QuestionBody, StructuredExam, BuilderPartType, BuilderQuestionType } from "./examTypes";
 import { validateQuestionTypeNode } from "./questionTypeValidation";
 import { codeStimulusIssues } from "./codeStimulus";
+import { assessmentActivityConfigReadable } from "./assessmentActivityConfig";
 import { scenarioSectionIssues } from "./scenarioSource";
 import { questionTypeDefinition } from "./questionTypeCatalog";
 import { cliPlaceholders, partMarksInfo } from "./examBuilderState";
@@ -184,6 +185,9 @@ function validateQuestion(q: BuilderQuestion, sectionLabel: string, section: Bui
   // Phase 19F — the optional read-only code stimulus (any top-level type, compound included) is strict: a malformed one blocks
   // finalization (the student projection would withhold it, so the question would silently lose its code).
   for (const i of codeStimulusIssues(q)) add("error", i.code, "سؤال " + disp + " في «" + sectionLabel + "»: " + i.message, where);
+  // Phase SIM-1 — an APPROVED activity whose config its own strict reader refuses would only show the static fallback: say so
+  // (a warning — the question stays fully answerable without it).
+  if (assessmentActivityConfigReadable((q as unknown as Record<string, unknown>).activity) === false) add("warning", "ACTIVITY_CONFIG_UNREADABLE", "سؤال " + disp + " في «" + sectionLabel + "»: إعدادات النشاط التفاعلي لا تُقرأ — سيرى الطالب بديلًا ثابتًا بدل المحاكاة.", where);
   // Phase 20F — an AI composer image request is a teacher TODO: it blocks finalization until the teacher resolves (removes) it.
   if (q.assetRequest !== undefined) add("error", "AI_ASSET_REQUEST_UNRESOLVED", "سؤال " + disp + " في «" + sectionLabel + "» يحتاج إلى صورة لم تُرفق بعد" + (q.assetRequest && typeof q.assetRequest.description === "string" ? ": " + q.assetRequest.description.slice(0, 300) : "") + ". أرفق الصورة ثم أزل طلب الصورة.", where);
   if (q.presentationType === "compound") {

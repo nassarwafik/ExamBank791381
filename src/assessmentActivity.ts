@@ -90,11 +90,23 @@ export function toActivityBlock(descriptor: AssessmentActivityDescriptor | unkno
 
 // ── the assessment-safe registry (REPO CODE is the only authority) ────────────────────────────────────────────────
 /**
- * Renderers explicitly approved for EXAM context. 13C-A ships ZERO: no existing production learning renderer has been
- * proven free of hints / keys / scaffolding, and inventing a demo simulation for production is out of scope. Adding an
- * entry here (a literal `load: () => import("./…")`) is the ONLY way an identity becomes exam-safe.
+ * Renderers explicitly approved for EXAM context. 13C-A shipped ZERO. Phase SIM-1 (owner-approved plan,
+ * docs/enterprise-learn-then-solve-simulations-sim.md) approves exactly the identities of ASSESSMENT_ACTIVITY_POLICY
+ * (./assessmentActivityPolicy), each audited: it draws only its own config, holds no answer / hint / solution, and uses no
+ * network, storage or code execution. Same lazy chunks and capabilities as the learning registry (pinned by a test). Adding an
+ * entry here (a literal `load: () => import("./…")`) is still the ONLY way an identity becomes exam-safe, and it must also be in
+ * the policy table, which decides WHERE it may run (the server withholds a disallowed activity's config).
  */
-export const ASSESSMENT_SAFE_ACTIVITIES: readonly RegisteredActivity[] = [];
+export const ASSESSMENT_SAFE_ACTIVITIES: readonly RegisteredActivity[] = [
+  { kind: "simulation", key: "ds-trace", versions: [1], load: () => import("./learning/activities/DsTraceActivity"), capabilities: { fullscreen: true, reset: true, interactive: true } },
+  { kind: "interactive-diagram", key: "ds-figure", versions: [1], load: () => import("./learning/activities/DsFigureActivity"), capabilities: { fullscreen: true } },
+  { kind: "simulation", key: "csharp-trace", versions: [1], load: () => import("./learning/activities/CSharpTraceActivity"), capabilities: { fullscreen: true, reset: true, interactive: true } },
+  { kind: "simulation", key: "message-delivery", versions: [1], load: () => import("./learning/activities/MessageDeliverySimulation"), capabilities: { fullscreen: true, reset: true, replay: true, animated: true, interactive: true } },
+  { kind: "simulation", key: "hub-switch-router-flow", versions: [1], load: () => import("./learning/activities/HubSwitchRouterFlow"), capabilities: { fullscreen: true, reset: true, replay: true, animated: true, interactive: true } },
+  { kind: "interactive-diagram", key: "osi-layers", versions: [1], load: () => import("./learning/activities/OsiLayersExplorer"), capabilities: { fullscreen: true, reset: true, interactive: true } },
+  { kind: "interactive-diagram", key: "tcp-handshake", versions: [1], load: () => import("./learning/activities/TcpHandshakeStepper"), capabilities: { fullscreen: true, reset: true, interactive: true } },
+  { kind: "simulation", key: "automaton-trace", versions: [1], load: () => import("./learning/activities/AutomatonTraceActivity"), capabilities: { fullscreen: true, reset: true, interactive: true } }
+];
 export const assessmentActivityRegistry: LearningActivityRegistry = createActivityRegistry(ASSESSMENT_SAFE_ACTIVITIES);
 /** An empty registry: passed as `builtins` to the host so learning-only built-in presenters are never consulted in an exam. */
 export const emptyActivityRegistry: LearningActivityRegistry = createActivityRegistry([]);
