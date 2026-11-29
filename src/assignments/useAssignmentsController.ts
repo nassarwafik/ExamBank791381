@@ -22,6 +22,7 @@ import { reviewNav, type ReviewTarget } from "./reviewNav";
 import { normalizeResultsRelease, type ResultsRelease } from "./resultsRelease";
 import { normalizeLatePolicy, type LatePolicy } from "./latePolicy";
 import type { AssignmentDrill } from "./drillTarget";
+import { copyForLesson, lessonClassDropped, lessonLinkedNotice, lessonLinkFailed, type LessonCompose, type LessonComposeTarget } from "../tutoring/lessonCompose";
 import type { AssignmentProgress, CodingEvidenceTotals, CodingGradingStatus, Classroom, Item, Impact, Exam, StudentResult, MovedStudentResult, LifecycleSnap, Stats, GradebookFilter, GradebookSort, ItemAnalysis, AnalysisSort, WorkspaceMode } from "./types";
 
 const GRADEBOOK_SORTS = oneOf<GradebookSort>(["name", "pendingFirst", "highest", "lowest"]);
@@ -33,6 +34,9 @@ export type AssignmentsControllerProps = {
   onCopyLibraryExamToBuilder?: (examSnapshot: Exam, title: string) => void;
   drill?: AssignmentDrill | null;
   onDrillConsumed?: (seq: number) => void;
+  /** Tadris+ TU6 — «مهمة جديدة لهذه الحصة»: open the wizard on the lesson's class; the created task joins the lesson. */
+  lessonCompose?: LessonCompose | null;
+  onLessonComposeConsumed?: (seq: number) => void;
 };
 
 /** The DOM anchors the controller moves focus to. The view owns them (it renders the elements) and hands them in, so the controller's
@@ -43,7 +47,7 @@ export type AssignmentsWorkspaceRefs = {
   detailHeadingRef: RefObject<HTMLHeadingElement | null>;
 };
 
-export function useAssignmentsController({ token, classes, currentExam, onCopyLibraryExamToBuilder, drill = null, onDrillConsumed }: AssignmentsControllerProps, { toolbarRef, composerHeadingRef, detailHeadingRef }: AssignmentsWorkspaceRefs) {
+export function useAssignmentsController({ token, classes, currentExam, onCopyLibraryExamToBuilder, drill = null, onDrillConsumed, lessonCompose = null, onLessonComposeConsumed }: AssignmentsControllerProps, { toolbarRef, composerHeadingRef, detailHeadingRef }: AssignmentsWorkspaceRefs) {
   const current = currentExam && typeof currentExam === "object" ? currentExam as Exam : null;
   const api = assignmentsApi(token);
   const [items, setItems] = useState<Item[]>([]), [busy, setBusy] = useState(false), [loading, setLoading] = useState(false), [error, setError] = useState(""), [notice, setNotice] = useState("");
@@ -91,6 +95,9 @@ export function useAssignmentsController({ token, classes, currentExam, onCopyLi
   // state owned by an unrelated mutation).
   const resultsBusy = useRef(false);
   const [drillFocus, setDrillFocus] = useState<{ assignmentId: string; studentId: string } | null>(null);
+  // Tadris+ TU6 — the lesson the open wizard creates a task for (null: an ordinary wizard). appliedLessonSeq: never applied twice.
+  const [lessonTarget, setLessonTarget] = useState<LessonComposeTarget | null>(null);
+  const appliedLessonSeq = useRef(0);
   const { confirm, cancelPending, confirmDialog } = useConfirm();
   // Roadmap #34: a class is offered as an assignment target only through the canonical lifecycle helper (status "archived" OR
   // active:false ⇒ archived), never the raw compatibility `active` flag.
@@ -123,7 +130,28 @@ export function useAssignmentsController({ token, classes, currentExam, onCopyLi
   }
   function closeComposer() {
     // The opener is disabled while the composer is open, so focus is returned after the mode flips (effect below).
-    focusComposerOpenerPending.current = true; setMode("list");
+    focusComposerOpenerPending.current = true; setMode("list"); setLessonTarget(null);
+  }
+  // Tadris+ TU6 — a lesson's «مهمة جديدة لهذه الحصة»: consumed ONCE; the wizard opens with the lesson's class as its only class. A class
+  // that is not an active class of this teacher is never chosen behind the teacher's back: the wizard opens as usual, without the lesson.
+  useEffect(() => {
+    if (!lessonCompose || lessonCompose.seq <= appliedLessonSeq.current || !classes.length) return;   // judged against the loaded classes only
+    appliedLessonSeq.current = lessonCompose.seq;
+    const t = lessonCompose;
+    onLessonComposeConsumed?.(t.seq);
+    const known = active.some(c => c.classId === t.classId);
+    setError(""); setNotice(""); setMode("composer");
+    if (known) { composer.fields.setClassIds([t.classId]); setLessonTarget({ classId: t.classId, lessonId: t.lessonId, lessonTitle: t.lessonTitle }); }
+    else { setLessonTarget(null); setError("تعذّر فتح الحصة المطلوبة: صفها غير متاح الآن. يمكنك إنشاء الواجب كالمعتاد ثم إضافته من لوحة «الحصص»."); }
+  }, [lessonCompose, active]);// eslint-disable-line react-hooks/exhaustive-deps
+  /** After a create: the copy made in the lesson's class joins the lesson (the existing linkAssignment action). Returns the message to show. */
+  async function linkToLesson(target: LessonComposeTarget, created: Item[]): Promise<{ ok: boolean; message: string }> {
+    const copy = copyForLesson(created, target);
+    if (!copy) return { ok: false, message: lessonClassDropped(target) };
+    try {
+      await api("/api/tutoring-lessons", { method: "POST", body: JSON.stringify({ action: "linkAssignment", classId: target.classId, lessonId: target.lessonId, assignmentId: copy.assignmentId }) });
+      return { ok: true, message: lessonLinkedNotice(target) };
+    } catch (e) { return { ok: false, message: lessonLinkFailed(target, e instanceof Error ? e.message : "") }; }
   }
   useEffect(() => {
     if (mode === "composer") { composerHeadingRef.current?.focus(); return; }
@@ -155,6 +183,15 @@ export function useAssignmentsController({ token, classes, currentExam, onCopyLi
       }
     } finally { setBusy(false); }
     if (created.length) void loadProgress();
+    // Tadris+ TU6 — the task joins the lesson the wizard was opened for (never a lost task: a failed link says so and keeps the task).
+    const lessonResult = created.length && lessonTarget ? await linkToLesson(lessonTarget, created) : null;
+    if (lessonResult) {
+      if (lessonResult.ok) setNotice(lessonResult.message);
+      const problems = [lessonResult.ok ? "" : lessonResult.message, failed.length ? "تعذر إنشاء الواجب لـ " + failed.map(x => nameOf(x.id) + " (" + x.error + ")").join("، ") + "." : ""].filter(Boolean);
+      if (problems.length) setError(problems.join(" "));
+      if (!failed.length) closeComposer();
+      return;
+    }
     if (created.length) {
       const one = created[0];
       setNotice(ids.length === 1
@@ -502,7 +539,7 @@ export function useAssignmentsController({ token, classes, currentExam, onCopyLi
     toolbar: { active, effectiveFilter, showArchived, search, archivedCount, changeScope, openComposer, refresh, timeFilter, timeCounts: timeFilterCounts(scoped, now) },
     home: { kpis: homeKpis(scoped, progress, now), progress, now },
     list: { visible, hasAnyInScope: scoped.length > 0, selectedId: mode === "list" && resultsFor ? resultsFor.assignmentId : "", open: (item: Item, trigger: HTMLElement | null) => void loadResults(item, trigger), publish: (item: Item) => void action(item, { action: "setStatus", status: "published" }), unpublish: (item: Item) => void action(item, { action: "setStatus", status: "draft" }), editAttempts: setAttemptsFor, editTiming: setTimingFor, editDetails: setDetailsFor, archive: (item: Item) => void archiveItem(item), restore: (item: Item) => void restoreItem(item), purge: (item: Item) => void openPurge(item), setLatePolicy: (item: Item, value: LatePolicy | null) => void setLatePolicy(item, value), setResultsRelease: (item: Item, mode: ResultsRelease) => void setResultsRelease(item, mode), releaseResults: (item: Item, released: boolean) => void releaseResults(item, released) },
-    composer: { ...composer, close: closeComposer, create: () => void create(), canCreate },
+    composer: { ...composer, close: closeComposer, create: () => void create(), canCreate, lessonTarget },
     detail: { item: resultsFor, stats, close: closeDetail, analysis, analysisBusy, analysisSort, setAnalysisSort, tab: pageTab, selectTab: selectPageTab, sortedQuestions, analysisSummary, reload: () => void loadResults(resultsFor) },
     gradebook: { rows: visibleResults, results, moved: movedStudents, focusStudentId: drillFocus && resultsFor && drillFocus.assignmentId === resultsFor.assignmentId ? drillFocus.studentId : undefined, search: gbSearch, setSearch: (v: string) => { setGbSearch(v); clearSelection(); }, filter: gbFilter, setFilter: (v: GradebookFilter) => { setGbFilter(v); clearSelection(); }, sort: gbSort, setSort: setGbSort, codingSummary, codingTotals, bulkCodingRetry: () => void bulkCodingRetry(), deviceGradeAll: () => void deviceGrade(null), deviceGradeStudent: (s: StudentResult) => void deviceGrade(s), review: openReview, grant: (s: StudentResult) => void grantAttempt(s), reopen: openReopen, extend: openExtend, deadline: openDeadline, endAttempt: (s: StudentResult) => void endAttempt(s), lateWaiver: (s: StudentResult, waived: boolean) => void lateWaiver(s, waived),
       selected, toggleSelected: (id: string) => setSelected(x => { const n = new Set(x); if (n.has(id)) n.delete(id); else n.add(id); return n; }),

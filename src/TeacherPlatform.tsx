@@ -24,7 +24,8 @@ import ClassesPane from "./students/ClassesPane";
 import RosterPane from "./students/RosterPane";
 import ClassLearningMaterialsPanel from "./students/ClassLearningMaterialsPanel";
 import LazyClassGradebook from "./gradebook/LazyClassGradebook";
-import LazyTutoringLessons from "./tutoring/LazyTutoringLessons";   // Tadris+ TU1 — its own lazy chunk
+import LazyTutoringLessons from "./tutoring/LazyTutoringLessons";
+import type { LessonCompose, LessonComposeTarget } from "./tutoring/lessonCompose";   // Tadris+ TU1 — its own lazy chunk
 import { classReleasedModuleIds } from "./students/classSolutionsRelease";
 import {classLearningMaterials} from "./students/classLearningMaterials";
 import StudentDialog from "./students/StudentDialog";
@@ -64,6 +65,11 @@ type TeacherPlatformProps={token:string;currentExam:unknown|null;workspaceTab:Wo
  onOpenAssignmentTarget?:(target:AssignmentDrillTarget)=>void;
  assignmentDrill?:AssignmentDrill|null;
  onAssignmentDrillConsumed?:(seq:number)=>void;
+ /** Tadris+ TU6 — «مهمة جديدة لهذه الحصة»: the lesson card hands App a target; App opens the assignments workspace, whose wizard opens on
+  * the lesson's class and adds the created task to the lesson. */
+ onComposeForLesson?:(target:LessonComposeTarget)=>void;
+ lessonCompose?:LessonCompose|null;
+ onLessonComposeConsumed?:(seq:number)=>void;
  /** The shell's logout: an authoritative 401 from this workspace's API ends the teacher session (like App's apiRequest). */
  onSessionExpired?:()=>void;
  /** Phase S.3 — reports whether a generated credential batch is open and was never downloaded or printed: App asks before a
@@ -1010,7 +1016,7 @@ function TeacherPlatform(props:TeacherPlatformProps){
   return <section className="teacher-platform" dir="rtl"><div className="teacher-platform-inner"><TodaySlot.Provider value={hub}><Suspense fallback={<p className="eb-muted" role="status">جارٍ تحميل لوحة المتابعة...</p>}><TeacherDashboard token={token}/></Suspense></TodaySlot.Provider></div></section>;
  }
  if(workspaceTab==="audit")return <AuditHistoryPanel token={token}/>;
- if(workspaceTab==="assignments")return <section className="teacher-platform" dir="rtl"><div className="teacher-platform-inner"><AssignmentsPanel token={token} classes={classes} currentExam={currentExam} onCopyLibraryExamToBuilder={onCopyLibraryExamToBuilder} drill={props.assignmentDrill??null} onDrillConsumed={props.onAssignmentDrillConsumed}/></div></section>;
+ if(workspaceTab==="assignments")return <section className="teacher-platform" dir="rtl"><div className="teacher-platform-inner"><AssignmentsPanel token={token} classes={classes} currentExam={currentExam} onCopyLibraryExamToBuilder={onCopyLibraryExamToBuilder} drill={props.assignmentDrill??null} onDrillConsumed={props.onAssignmentDrillConsumed} lessonCompose={props.lessonCompose??null} onLessonComposeConsumed={props.onLessonComposeConsumed}/></div></section>;
 
  const classActive=selectedClass?isActiveClass(selectedClass):false;
  const canCreateStudent=Boolean(newFirstName.trim()&&newFamilyName.trim()&&validIdentity(newIdentityNumber));
@@ -1074,7 +1080,7 @@ function TeacherPlatform(props:TeacherPlatformProps){
    onRemoveCourse={(classroom,courseId)=>void removeLearningCourse(classroom,courseId)}
    onSetTools={(classroom,courseId,spec)=>void setLearningCourseTools(classroom,courseId,spec)}/>
 
-  <LazyTutoringLessons token={token} classroom={selectedClass} classActive={classActive} students={rosterStudents} reviewRefreshKey={reviewTarget?1:0} onOpenReview={(assignmentId,studentId,attemptNumber)=>setReviewTarget({assignmentId,studentId,attemptNumber})}/>
+  <LazyTutoringLessons token={token} classroom={selectedClass} classActive={classActive} students={rosterStudents} reviewRefreshKey={reviewTarget?1:0} onOpenReview={(assignmentId,studentId,attemptNumber)=>setReviewTarget({assignmentId,studentId,attemptNumber})} onComposeForLesson={props.onComposeForLesson}/>
 
   <LazyClassGradebook token={token} classroom={selectedClass} classActive={classActive} onOpenAssignment={props.onOpenAssignmentTarget}/>   {/* Class gradebook GB3 — its own lazy chunk */}
 

@@ -52,6 +52,8 @@ export type AssignmentComposerProps = {
   /** Phase 21G.0 — the opening time / deadline issues, shown at their field. */
   windowIssues?: readonly WindowIssue[];
   canCreate: boolean; onCreate: () => void;
+  /** Tadris+ TU6 — the lesson this task will join once created (the wizard opened from «مهمة جديدة لهذه الحصة»). */
+  lessonNote?: string;
 };
 
 /** NON-MODAL composer: lives in the detail area so the library's ExamPreview overlay keeps its own, unchanged layering. */
@@ -77,7 +79,7 @@ export default function AssignmentComposer({ headingRef, ...p }: AssignmentCompo
   return (
     <section className="eb-assign-composer" aria-labelledby="eb-composer-title">
       <div className="eb-assign-detail-head">
-        <div className="eb-assign-detail-text"><h2 id="eb-composer-title" ref={headingRef} tabIndex={-1} className="eb-assign-detail-title">إنشاء واجب جديد</h2><p className="eb-dialog-lead">اختر محتوى الواجب ثم حدّد الصف والمواعيد.</p></div>
+        <div className="eb-assign-detail-text"><h2 id="eb-composer-title" ref={headingRef} tabIndex={-1} className="eb-assign-detail-title">إنشاء واجب جديد</h2><p className="eb-dialog-lead">اختر محتوى الواجب ثم حدّد الصف والمواعيد.</p>{p.lessonNote && <p className="platform-notice eb-composer-lesson" role="note" data-testid="composer-lesson-note">{p.lessonNote}</p>}</div>
         <div className="eb-assign-detail-actions"><IconButton label="إغلاق الإنشاء" icon={<IconClose size={18} />} onClick={p.onClose} /></div>
       </div>
 
