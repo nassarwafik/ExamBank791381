@@ -41,7 +41,7 @@ function fakeClient(seed: Partial<ReaderAnnotations> = {}, over: Partial<Annotat
   };
   return c;
 }
-const mount = (annotations: AnnotationsClient | null) => render(<LearningReader courseId="791381" onExit={vi.fn()} api={makeImmediateApi()} annotations={annotations} />);
+const mount = (annotations: AnnotationsClient | null, api = makeImmediateApi()) => render(<LearningReader courseId="791381" onExit={vi.fn()} api={api} annotations={annotations} />);
 const page = (name: string) => screen.findByRole("heading", { level: 2, name });
 const notesButton = () => screen.getByRole("button", { name: "ملاحظاتي" });
 const dialog = () => screen.getByRole("dialog", { name: "ملاحظاتي" });
@@ -171,6 +171,9 @@ describe("L.5 — highlighting a selected passage", () => {
     sel.removeAllRanges(); sel.addRange(range);
     act(() => { document.dispatchEvent(new Event("selectionchange")); });
   }
+  // The page's heading comes from the manifest and its body from a SEPARATE, later load: on a busy machine the body can arrive after
+  // the heading. This api holds every body back a little, so that order is the same on every run.
+  const slowBodiesApi = () => { const base = makeImmediateApi(); return makeImmediateApi({ loadModule: (c, m) => new Promise((resolve, reject) => { setTimeout(() => { base.loadModule(c, m).then(resolve, reject); }, 50); }) }); };
   const textNode = (needle: string) => {
     const walker = document.createTreeWalker(document.querySelector(".learning-reader-page")!, 4);
     for (let n = walker.nextNode(); n; n = walker.nextNode()) if ((n as Text).data.includes(needle)) return n as Text;
@@ -179,10 +182,10 @@ describe("L.5 — highlighting a selected passage", () => {
 
   it("a selection inside the page offers «تظليل», which sends the collapsed quote for the current page", async () => {
     const client = fakeClient();
-    mount(client);
+    mount(client, slowBodiesApi());
     await page("صفحة غنية");
     await waitFor(() => expect(client.get).toHaveBeenCalled());
-    const node = textNode("يربط جهازًا واحدًا");
+    const node = await waitFor(() => textNode("يربط جهازًا واحدًا"));   // the body may arrive after the heading: wait for it, never assume it
     const at = node.data.indexOf("يربط");
     selectIn(node, at, at + "يربط جهازًا واحدًا".length);
     fireEvent.click(await screen.findByRole("button", { name: "تظليل" }));
