@@ -8,6 +8,7 @@ import { isStaleEdit } from "../teacherFetch";
 import { newRequestKey } from "../bank/bankQuestionModel";
 import { IconPlus, IconEdit } from "../icons";
 import LessonDialog, { type LessonDialogMode } from "./LessonDialog";
+import StudentTimeline from "./StudentTimeline";   // Tadris+ TU4
 import type { LessonRosterStudent } from "./LazyTutoringLessons";
 import { type ClassAssignmentOption, type LessonFields, type LessonStatus, type TeacherLesson, createLesson, linkAssignment, loadClassAssignments, loadLessons, setLessonStatus, updateLesson } from "./tutoringApi";
 import { durationText, lessonWhen } from "./lessonTime";
@@ -24,8 +25,10 @@ const STALE_TEXT = "حُفظت نسخة أحدث من هذه الحصة من ج�
 type Load = { status: "loading" } | { status: "error"; error: string } | { status: "ready"; lessons: TeacherLesson[] };
 type Editing = { mode: LessonDialogMode; lesson: TeacherLesson | null } | null;
 
-export default function TutoringLessonsPanel({ token, classroom, classActive, students }: {
+export default function TutoringLessonsPanel({ token, classroom, classActive, students, reviewRefreshKey, onOpenReview }: {
   token: string; classroom: { classId: string; name: string }; classActive: boolean; students: LessonRosterStudent[];
+  /** Tadris+ TU4 — changes when the grading page closes, so the timeline reloads; and the opener of an attempt's grading page. */
+  reviewRefreshKey?: number; onOpenReview?: (assignmentId: string, studentId: string, attemptNumber: number) => void;
 }) {
   const classId = classroom.classId;
   const can = useCan();
@@ -162,6 +165,7 @@ export default function TutoringLessonsPanel({ token, classroom, classActive, st
           );
         })}
       </ol>}
+      {load.status === "ready" && lessons.length > 0 && can("assignments.assignment.view") && <StudentTimeline token={token} classId={classId} students={students} refreshKey={reviewRefreshKey} onOpenReview={onOpenReview} />}
       {editing && <LessonDialog key={(editing.lesson?.lessonId || "new") + editing.mode} mode={editing.mode} lesson={editing.lesson} students={students} busy={busy} error={dialogError}
         onClose={() => { setEditing(null); setDialogError(""); }} onSubmit={fields => void submitDialog(fields)} />}
       {confirmDialog}

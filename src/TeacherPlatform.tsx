@@ -1074,7 +1074,7 @@ function TeacherPlatform(props:TeacherPlatformProps){
    onRemoveCourse={(classroom,courseId)=>void removeLearningCourse(classroom,courseId)}
    onSetTools={(classroom,courseId,spec)=>void setLearningCourseTools(classroom,courseId,spec)}/>
 
-  <LazyTutoringLessons token={token} classroom={selectedClass} classActive={classActive} students={rosterStudents}/>
+  <LazyTutoringLessons token={token} classroom={selectedClass} classActive={classActive} students={rosterStudents} reviewRefreshKey={reviewTarget?1:0} onOpenReview={(assignmentId,studentId,attemptNumber)=>setReviewTarget({assignmentId,studentId,attemptNumber})}/>
 
   <LazyClassGradebook token={token} classroom={selectedClass} classActive={classActive} onOpenAssignment={props.onOpenAssignmentTarget}/>   {/* Class gradebook GB3 — its own lazy chunk */}
 

@@ -6,6 +6,7 @@ const { studentClassIds } = require("../lib/class-membership");
 const { normalizeClassStatus } = require("../lib/class-lifecycle");
 const { isTutoringClass } = require("../lib/class-type");
 const L = require("../lib/tutoring-lessons");
+const { studentTaskState } = require("../lib/tutoring-timeline");   // Tadris+ TU4 — each task's state for this student (never a mark)
 
 // Tadris+ TU1 — «حصصي»: the lessons of the student's tutoring classes. docs/enterprise-individual-tutoring-tu-plan.md §3.2.
 //
@@ -30,6 +31,9 @@ async function handler(request, deps = {}, obs = null) {
     const dl = deps.downloadJsonOrNull || storage.downloadJsonOrNull;
     const ls = deps.listBlobNames || storage.listBlobNames;
     const studentId = String(student.userId || "");
+    const nowMs = typeof deps.nowMs === "number" ? deps.nowMs : Date.now();
+    const submissions = new Map();   // one read per task, however many lessons link it
+    const submissionOf = async id => { if (!submissions.has(id)) submissions.set(id, await dl(c, "platform/submissions/" + id + "/" + studentId + ".json")); return submissions.get(id); };
     const classes = [];
     for (const classId of studentClassIds(student).slice(0, MAX_CLASSES)) {
       if (!L.SAFE_ID.test(classId)) continue;
@@ -46,7 +50,7 @@ async function handler(request, deps = {}, obs = null) {
         const assignments = [];
         for (const id of L.assignmentIdsOf(lesson)) {
           const a = await dl(c, "platform/assignments/" + id + ".json");
-          if (a && a.status === "published" && String(a.classId || "") === classId) assignments.push({ assignmentId: id, title: String(a.title || ""), dueAt: String(a.dueAt || "") });
+          if (a && a.status === "published" && String(a.classId || "") === classId) assignments.push({ assignmentId: id, title: String(a.title || ""), dueAt: String(a.dueAt || ""), ...studentTaskState(a, await submissionOf(id), nowMs) });
         }
         views.push(L.studentLessonView(lesson, studentId, assignments));
       }
