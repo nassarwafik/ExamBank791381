@@ -448,4 +448,8 @@ export function parseDraft(text: string | null): DiagramDraft | null {
   return { current: raw.current, docs };
 }
 
-export const diagramFileName = (kind: DiagramKind): string => "مخطط-" + kindSpec(kind).label.replace(/\s*\(.*\)\s*/g, "").replace(/\s+/g, "-");
+/** «مخطط-الكيانات-والعلاقات»; DG18: a kind whose name already says «مخطط» («مخطط مبنى إداري») is not named «مخطط-مخطط-…». */
+export const diagramFileName = (kind: DiagramKind): string => {
+  const name = kindSpec(kind).label.replace(/\s*\(.*\)\s*/g, "").trim().replace(/\s+/g, "-");
+  return name.startsWith("مخطط") ? name : "مخطط-" + name;
+};

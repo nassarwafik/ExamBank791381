@@ -99,33 +99,57 @@ function drawText(pen: CanvasRenderingContext2D, t: TextRun) {
   }
 }
 
-/** The drawing as PNG, `scale` times its size (at most 8000 px a side): the shapes from the SVG, the texts in the page's own font. */
-export async function diagramPng(svg: SVGSVGElement, area: Area, scale = 2): Promise<Blob> {
+/** The drawing on a canvas, `scale` times its size (at most 8000 px a side): the shapes from the SVG, the texts in the page's own font.
+ *  DG18: `heading` draws a title above the drawing (a band of 64 units), for a page of the PDF of every diagram. */
+async function diagramCanvas(svg: SVGSVGElement, area: Area, scale: number, heading = ""): Promise<HTMLCanvasElement> {
   const doc = new DOMParser().parseFromString(diagramSvgMarkup(svg, area), "image/svg+xml");
   const texts = takeTexts(doc.documentElement);
   const markup = new XMLSerializer().serializeToString(doc.documentElement);
-  if (texts.length) await fontsReady(texts[0].family);
+  const family = texts[0]?.family ?? '"IBM Plex Sans Arabic", sans-serif';
+  if (texts.length || heading) await fontsReady(family);
+  const band = heading ? 64 : 0;
   const url = URL.createObjectURL(new Blob([markup], { type: "image/svg+xml;charset=utf-8" }));
   try {
     const img = new Image();
     img.src = url;
     await img.decode();
-    const k = Math.max(1, Math.min(scale, MAX_SIDE / Math.max(area.w, area.h)));
+    const w = Math.max(area.w, heading ? 360 : 0), h = area.h + band;
+    const k = Math.max(heading ? 0.25 : 1, Math.min(scale, MAX_SIDE / Math.max(w, h)));
     const canvas = document.createElement("canvas");
-    canvas.width = Math.round(area.w * k);
-    canvas.height = Math.round(area.h * k);
+    canvas.width = Math.round(w * k);
+    canvas.height = Math.round(h * k);
     const pen = canvas.getContext("2d");
     if (!pen) throw new Error("no canvas");
     pen.fillStyle = "#ffffff";
     pen.fillRect(0, 0, canvas.width, canvas.height);
     pen.scale(k, k);
+    if (heading) {
+      drawText(pen, { x: w / 2, y: 30, text: heading, size: 26, weight: "600", fill: "#111827", anchor: "middle", dir: "rtl", underline: false, family });
+      pen.fillStyle = "#d1d5db";
+      pen.fillRect(16, band - 8, w - 32, 1.5);
+    }
+    pen.translate((w - area.w) / 2, band);
     pen.drawImage(img, 0, 0, area.w, area.h);
     pen.translate(-area.x, -area.y);
     for (const t of texts) drawText(pen, t);
-    const png = await new Promise<Blob | null>(res => canvas.toBlob(res, "image/png"));
-    if (!png) throw new Error("no picture");
-    return png;
+    return canvas;
   } finally { URL.revokeObjectURL(url); }
+}
+
+const blobOf = (canvas: HTMLCanvasElement, type: string, quality?: number) =>
+  new Promise<Blob>((res, rej) => canvas.toBlob(b => (b ? res(b) : rej(new Error("no picture"))), type, quality));
+
+/** The drawing as PNG, `scale` times its size (at most 8000 px a side). */
+export async function diagramPng(svg: SVGSVGElement, area: Area, scale = 2): Promise<Blob> {
+  return blobOf(await diagramCanvas(svg, area, scale), "image/png");
+}
+
+/** DG18 — one page of the PDF of every diagram: the drawing under its title, as a JPEG (about 2400 px on its long side). */
+export async function diagramPage(svg: SVGSVGElement, area: Area, title: string): Promise<{ jpeg: Uint8Array; width: number; height: number; pxPerPt: number }> {
+  const canvas = await diagramCanvas(svg, area, Math.min(2, 2400 / Math.max(area.w, area.h + 64)), title);
+  const jpeg = new Uint8Array(await (await blobOf(canvas, "image/jpeg", 0.92)).arrayBuffer());
+  // the picture's pixels per drawing unit: the PDF shows a small diagram at its own size (a unit a point), not blown up to the page
+  return { jpeg, width: canvas.width, height: canvas.height, pxPerPt: canvas.width / Math.max(area.w, 360) };
 }
 
 export function downloadBlob(blob: Blob, name: string) {
