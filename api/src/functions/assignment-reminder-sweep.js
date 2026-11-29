@@ -8,7 +8,8 @@ const { app } = require("@azure/functions");
 const { withObservability } = require("../lib/observability");
 const { getContainer } = require("../lib/platform-storage");
 const { resolveReminderKey, verifyReminderRequest, REMINDER_HEADERS } = require("../lib/reminder-sweep-protocol");
-const { runReminderSweep } = require("../lib/assignment-reminder-sweep");
+const { runReminderSweep, MAX_REMINDERS_PER_RUN } = require("../lib/assignment-reminder-sweep");
+const { runLessonReminderSweep } = require("../lib/tutoring-lesson-reminder");   // Tadris+ TU7 — the lesson reminder rides the same sweep
 
 const MAX_BYTES = 1024;
 const NO_STORE = { "Cache-Control": "no-store" };
@@ -30,9 +31,15 @@ async function handler(request, _azureContext, obs, deps = {}) {
   if (!body || typeof body !== "object" || Array.isArray(body) || Object.keys(body).length !== 1 || body.version !== 1) return reply(400, { ok: false, error: "Body must be {\"version\":1}." });
   try {
     const container = (deps.getContainer || getContainer)();
-    const result = await (deps.runReminderSweep || runReminderSweep)(container, { nowMs: deps.now ? deps.now() : Date.now(), deps, obs });
+    const nowMs = deps.now ? deps.now() : Date.now();
+    const result = await (deps.runReminderSweep || runReminderSweep)(container, { nowMs, deps, obs });
     obs?.logInfo?.("reminders.sweep.completed", { count: result.reminded, outcome: result.truncated ? "truncated" : "complete", attempts: result.considered });
-    return reply(200, { ok: true, ...result });
+    // Tadris+ TU7 — then the lessons, within what is left of the run's budget (the assignment reminders already sent are kept by their
+    // markers: if the lessons' listing fails, the route answers 503 and the next run sends only what is still due).
+    const budget = Math.max(0, MAX_REMINDERS_PER_RUN - Number(result.reminded || 0));
+    const lessons = await (deps.runLessonReminderSweep || runLessonReminderSweep)(container, { nowMs, deps, obs, maxReminders: budget });
+    obs?.logInfo?.("reminders.lessons.completed", { count: lessons.reminded, outcome: lessons.truncated ? "truncated" : "complete", attempts: lessons.considered });
+    return reply(200, { ok: true, ...result, lessons });
   } catch (e) {
     obs?.logError?.("reminders.sweep.failed", e);
     return reply(503, { ok: false, code: "REMINDERS_UNAVAILABLE", error: "Reminder sweep failed; the next run retries." });

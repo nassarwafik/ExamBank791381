@@ -142,7 +142,7 @@ export const CLINIC_MORE: readonly DiagramTemplate[] = [
     ["pc", 200, 500, { name: "Reception-PC", details: "192.168.10.11" }], ["pc", 265, 630, { name: "Doctor-PC1", details: "192.168.10.12" }],
     ["pc", 430, 710, { name: "Doctor-PC2", details: "192.168.10.13" }], ["printer", 640, 710, { name: "Printer1", details: "192.168.10.50" }],
     ["server", 800, 630, { name: "Clinic-Server", details: "192.168.10.100" }], ["ap", 880, 500, { name: "AP1", details: "192.168.10.5" }],
-    ["phone", 1040, 500, { name: "Tablet1", details: "192.168.10.30" }],
+    ["tablet", 1040, 500, { name: "Tablet1", details: "192.168.10.30" }],
     ["note", 80, 770, { name: "القناع: 255.255.255.0\nالبوابة: 192.168.10.1 (R1)" }, 220]
   ], [[2, 3, "serial", "", "", "S0/0/0"], [3, 4, "copper", "", "G0/0", "Gi1/1"], [4, 5, "copper", "", "Gi1/2", "G0/1"],
     [5, 6, "copper", "", "Fa0/1", ""], [5, 7, "copper", "", "Fa0/2", ""], [5, 8, "copper", "", "Fa0/3", ""], [5, 9, "copper", "", "Fa0/4", ""],

@@ -15,6 +15,9 @@ const { pushConfig, notifyStudentOfAssignmentEvent, ASSIGNMENT_NOTIFICATIONS } =
 const { normalizeAssignmentStatus } = require("./assignment-lifecycle");
 const { isStudentInClass } = require("./class-membership");   // Tadris+ P11-B: a student the owner added to the class is a recipient too
 const { resultsReleased } = require("./results-release");
+const { isTutoringClass } = require("./class-type");
+const { normalizeClassStatus } = require("./class-lifecycle");
+const { isLessonDocument, lessonBlobName } = require("./tutoring-lessons");
 
 const AP = "platform/assignments/", UP = "platform/users/", SP = "platform/submissions/";
 const SEND_CONCURRENCY = 8;
@@ -39,6 +42,15 @@ async function pushForEvent(container, event, deps = {}, log = null) {
     if (!event || !PUSH_EVENT_TYPES.includes(event.type)) return { status: "skipped" };
     if (!(deps.pushConfig || pushConfig)().available) return { status: "unconfigured" };
     const dl = deps.downloadJsonOrNull || downloadJsonOrNull;
+    // Tadris+ TU7 — a lesson reminder: the lesson must still be planned in a tutoring class that is not archived, and the student
+    // still a member of that class (the same re-check as the bell's).
+    if (event.type === "lesson_reminder") {
+      const classId = String((event.data && event.data.classId) || ""), lessonId = String((event.data && event.data.lessonId) || "");
+      if (event.scope !== "student" || !classId || !lessonId) return { status: "hidden" };
+      const [lesson, classroom, u] = await Promise.all([dl(container, lessonBlobName(classId, lessonId)), dl(container, "platform/classes/" + classId + ".json"), dl(container, UP + String(event.studentId || "") + ".json")]);
+      if (!isLessonDocument(lesson, classId) || lesson.status !== "planned" || !classroom || !isTutoringClass(classroom) || normalizeClassStatus(classroom) === "archived") return { status: "hidden" };
+      return recipientOk(u, classId) ? await sendAll(container, [String(u.userId)], event.type, deps, log) : { status: "sent", recipients: 0, delivered: 0 };
+    }
     const assignmentId = String((event.data && event.data.assignmentId) || "");
     const a = assignmentId ? await dl(container, AP + assignmentId + ".json") : null;
     if (!a || normalizeAssignmentStatus(a) !== "published") return { status: "hidden" };

@@ -108,7 +108,10 @@ function OneProject({ project, contribution, onBack, token, onChanged, readOnly 
   const [track, setTrack] = useState<string>(project.tracks[0]?.trackId || "");
   const [formOpen, setFormOpen] = useState(false);                               // Phase F2-UI: the exam form replaces the project view while open
   const [diagramsOpen, setDiagramsOpen] = useState(false);
-  const [attach, setAttach] = useState<{ picture: Blob; title: string; seq: number } | null>(null);   // DG8: the picture on its way to the form                       // DG1: the diagram editor replaces the project view while open
+  const [attach, setAttach] = useState<{ picture: Blob; title: string; seq: number } | null>(null);
+  // DG19 — from an image question of the form to the editor, on the template its teacher chose; the attach panel then offers that
+  // question first. `seq` changes on each hand-over so the editor opens it once each time.
+  const [drawFor, setDrawFor] = useState<{ questionId: string; templateId: string; seq: number } | null>(null);   // DG8: the picture on its way to the form                       // DG1: the diagram editor replaces the project view while open
   const groups = useMemo(() => project.groups.filter(g => g.track === track).sort((a, b) => a.order - b.order), [project, track]);
   const byGroup = useMemo(() => stagesByGroup(project.stages.filter(s => s.active !== false), track), [project, track]);
   const perf = normalizeProjectPerformance(project.performance);
@@ -169,15 +172,20 @@ function OneProject({ project, contribution, onBack, token, onChanged, readOnly 
   );
 
   // Phase F2-UI — the project's exam form, opened from its card below. Closing it reloads the project (the card's counts).
-  if (formOpen && project.examForm) return <StudentExamForm token={token} projectCode={project.projectCode} onClose={() => { setFormOpen(false); onChanged(); }} />;
+  if (formOpen && project.examForm) return <StudentExamForm token={token} projectCode={project.projectCode} onClose={() => { setFormOpen(false); onChanged(); }}
+    onDrawDiagram={readOnly ? undefined : (questionId, templateId) => {
+      setDrawFor(d => ({ questionId, templateId, seq: (d?.seq ?? 0) + 1 }));
+      setFormOpen(false); setAttach(null); setDiagramsOpen(true);
+    }} />;
   if (diagramsOpen) return (
     <div className="eb-sp-project eb-sp-diagrams" data-testid="project-diagrams">
-      <button type="button" className="eb-button is-quiet is-small eb-sp-project-back" onClick={() => setDiagramsOpen(false)}><IconChevronBack size={18} className="eb-flip-rtl" aria-hidden="true" />العودة إلى المشروع</button>
+      <button type="button" className="eb-button is-quiet is-small eb-sp-project-back" onClick={() => { setDiagramsOpen(false); setDrawFor(null); }}><IconChevronBack size={18} className="eb-flip-rtl" aria-hidden="true" />العودة إلى المشروع</button>
       <h2 className="eb-sp-diagrams-title">مخططات المشروع</h2>
       {attach && <DiagramAttachPanel key={attach.seq} token={token} projectCode={project.projectCode} picture={attach.picture} title={attach.title}
-        onClose={() => setAttach(null)} onAttached={onChanged} />}
+        preferQuestionId={drawFor?.questionId} onClose={() => setAttach(null)} onAttached={onChanged} />}
       <ToolDockBoundary>
         <Suspense fallback={<p className="eb-muted" role="status">جارٍ تحميل محرّر المخططات…</p>}><DiagramEditorTool draftKey={DIAGRAM_DRAFT_KEY} labDraftKey={NETWORK_LAB_DRAFT_KEY}
+          startTemplate={drawFor ? { id: drawFor.templateId, seq: drawFor.seq } : null}
           onAttachPicture={project.examForm && !readOnly ? (picture, title) => setAttach(a => ({ picture, title, seq: (a?.seq ?? 0) + 1 })) : undefined} /></Suspense>
       </ToolDockBoundary>
     </div>

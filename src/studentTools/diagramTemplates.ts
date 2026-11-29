@@ -5,7 +5,8 @@
 
 import type { DiagramKind } from "./diagramCatalog";
 import { build } from "./diagramExamples";
-import { T, type DiagramTemplate } from "./templates/kit";
+import { plainArabic } from "./diagramIconSet";
+import { T, TEMPLATE_PROJECTS, type DiagramTemplate } from "./templates/kit";
 import { LIBRARY_MORE } from "./templates/libraryMore";
 import { STORE_MORE } from "./templates/storeMore";
 import { CLINIC_MORE } from "./templates/clinicMore";
@@ -126,3 +127,16 @@ export const TEMPLATES: readonly DiagramTemplate[] = Object.freeze([...BASE, ...
 
 /** The templates of a kind, in the projects' order (none: an empty list). */
 export const templatesOf = (kind: DiagramKind): DiagramTemplate[] => TEMPLATES.filter(t => t.kind === kind);
+
+/** DG18 — the templates of a kind a search finds (all of them for an empty search), in their order: by the project's name or description,
+ *  or by any word written in the diagram (a component's name or details: «Customer», «الحجز», «VLAN»). Arabic as typed (plainArabic). */
+export function findTemplates(kind: DiagramKind, query: string): DiagramTemplate[] {
+  const q = plainArabic(query);
+  const list = templatesOf(kind);
+  if (!q) return list;
+  return list.filter(t => {
+    const p = TEMPLATE_PROJECTS[t.project];
+    const words = [p.label, p.about, ...t.build().nodes.flatMap(n => Object.values(n.text))];
+    return words.some(w => plainArabic(w).includes(q));
+  });
+}

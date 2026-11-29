@@ -49,6 +49,11 @@ export function presentNotification(item: NotificationItem): NotificationPresent
     }
     case "attempt_time_extended":
       return { title: "تم تمديد وقت محاولتك", preview: quoted(item.assignmentTitle), icon: "deadline" };
+    case "lesson_reminder": {
+      // Tadris+ TU7 — about an hour before the lesson; the time is the lesson's current one.
+      const at = formatDue(item.scheduledAt);
+      return { title: "تذكير بحصة", preview: (quoted(item.lessonTitle) || "حصتك") + " تبدأ قريبًا" + (at ? " · " + at : ""), icon: "deadline" };
+    }
     case "learning_module_published":
       return { title: "مادة تعليمية جديدة", preview: item.moduleTitle + (item.courseTitle ? " — " + item.courseTitle : ""), icon: "material" };
     case "assignment_reviewed": {

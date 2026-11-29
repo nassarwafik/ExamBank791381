@@ -106,6 +106,11 @@ export function DeviceGlyph({ icon, x, y }: { icon: DeviceIcon; x: number; y: nu
     case "phone": return g(<>
       <rect x={16} y={2} width={16} height={34} rx={3} fill={light} stroke={INK} strokeWidth={1.6} /><circle cx={24} cy={31} r={1.8} fill={INK} />
     </>);
+    // DG18 — a tablet: wider than the phone, its screen lit, the home button on its short side
+    case "tablet": return g(<>
+      <rect x={9} y={4} width={30} height={32} rx={3} fill={light} stroke={INK} strokeWidth={1.6} /><rect x={13} y={8} width={22} height={22} rx={1} fill="#bfdbfe" />
+      <circle cx={24} cy={33} r={1.6} fill={INK} />
+    </>);
     case "firewall": return g(<>
       <rect x={4} y={6} width={40} height={28} fill="#fecaca" stroke="#b91c1c" strokeWidth={1.6} />
       <path d="M4,15 H44 M4,25 H44 M16,6 V15 M32,6 V15 M10,15 V25 M24,15 V25 M38,15 V25 M16,25 V34 M32,25 V34" stroke="#b91c1c" strokeWidth={1.2} />

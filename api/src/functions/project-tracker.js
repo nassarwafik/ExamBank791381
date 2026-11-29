@@ -431,6 +431,26 @@ async function handler(request, deps = {}, obs = null) {
         }
       }
 
+      // Phase DG19 — the teacher's «نقطة البداية في محرّر المخططات»: for each image question of the class's form, the ready-made
+      // template the student's diagram editor opens with. `starts` replaces the whole choice. Audited (a class setting).
+      if (action === "examform.diagramstarts") {
+        try {
+          const r = await examForms.setDiagramStarts(container, projectCode, classId, { actor: auth.user?.sub, now, starts: body.starts });
+          if (r.changed) {
+            await rec(container, {
+              actor: auth.user?.sub, action: "project.exam_form.diagram_starts",
+              targetType: "project-tracker", targetId: projectCode + "/" + classId, targetLabel: classroom.name || "",
+              details: { projectCode, classId, starts: r.starts }
+            });
+          }
+          return { status: 200, jsonBody: { ok: true, projectCode, classId, changed: r.changed, examForm: await examForms.classFormState(container, projectCode, classId) } };
+        } catch (e) {
+          if (e instanceof StorageConflictError) return { status: 503, jsonBody: { ok: false, error: "حدث تعارض مؤقت أثناء الحفظ. حاول مرة أخرى." } };
+          if (e && e.httpStatus) return { status: e.httpStatus, jsonBody: { ok: false, error: e.message, ...(e.code ? { code: e.code } : {}) } };
+          throw e;
+        }
+      }
+
       // Phase F3 — the teacher's review of one student's form: rate sections, return it for correction, approve it (the mark
       // is computed then) or take an approval back. Return / approve / unapprove are audited; saving ratings is not (it is
       // the teacher's working draft until the approval).

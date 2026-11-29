@@ -144,6 +144,7 @@ textarea.dgm-input { font-family: var(--eb-font-mono); font-size: var(--eb-fs-13
 .dgm-sizes .dgm-arrow-btn { display: grid; justify-items: center; gap: 0; min-height: 52px; }
 
 /* DG17 — «نماذج جاهزة»: a card per template, its picture on top */
+.dgm-tpl-search { margin: 0 0 8px; }
 .dgm-tpl-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; max-height: 360px; overflow: auto; }
 .dgm-tpl-card { display: grid; gap: 4px; width: 100%; padding: 6px; border: 1px solid var(--eb-border); border-radius: var(--eb-r); background: var(--eb-surface);
   color: inherit; font: inherit; text-align: start; cursor: pointer; }
