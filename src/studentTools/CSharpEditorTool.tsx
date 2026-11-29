@@ -1,8 +1,9 @@
-import { lazy, Suspense, useCallback, useEffect, useId, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useId, useReducer, useRef, useState } from "react";
 import CodingEditor from "../coding/CodingEditor";
 import type { CodeExecutionResult } from "../codingContract";
 import { CSharpToolRunError, type CSharpToolRunner } from "./csharpToolRun";
 import type { LabTraceResult } from "./labTrace";
+import { RUN_IDLE, runReducer, type RunWhat } from "./csharpRunState";
 
 // Visual lab V3: the recorded run is drawn by the course's trace view, in its own lazy chunk (only when «تشغيل مرئي» is used).
 const LabTraceView = lazy(() => import("./LabTraceView"));
@@ -18,6 +19,10 @@ const LabTraceView = lazy(() => import("./LabTraceView"));
 // V15 (plan §25): «تشغيل مرئي» folds the program away (one line «▸ البرنامج» opens it again — the editor stays mounted, its text and
 // undo kept), and the run buttons with the player's navigation become ONE sticky strip: the steps scroll under it. A program changed
 // after it was recorded is said in the strip, with «أعد التشغيل المرئي».
+// CE1 (docs/enterprise-csharp-editor-review-ce.md §11): «إيقاف» while a run or a visual run is going — on this device the lab stops the
+// program at once (deviceCSharpLab.ts sends it a cancel), so the next run never waits behind an endless one; on the server's Runner the
+// page stops waiting (the Runner ends that job by its own time limit). The runs' state is ONE pure machine (csharpRunState.ts): an
+// answer is shown only if it belongs to the run going now.
 
 const STARTER = "using System;\n\npublic class Program\n{\n    public static void Main()\n    {\n        Console.WriteLine(\"مرحبا\");\n    }\n}\n";
 const SOURCE_MAX_BYTES = 16 * 1024;
@@ -33,8 +38,6 @@ const READS_INPUT = /Console\s*\.\s*Read(Line)?\s*\(/;
 /** Whether the runner is up (asked once when the editor opens; a run answered «unavailable» turns it down; «التحقق مرة أخرى» asks again). */
 type Availability = "checking" | "up" | "down";
 const DOWN_CODES = new Set(["EXECUTION_UNAVAILABLE", "LANGUAGE_UNAVAILABLE"]);
-type State = { kind: "idle" } | { kind: "running" } | { kind: "done"; result: CodeExecutionResult } | { kind: "error"; message: string }
-  | { kind: "traced"; result: LabTraceResult; epoch: number; source: string; stdin: string };
 /** What a visual run ended as (the steps say the rest). */
 const TRACED: Record<LabTraceResult["status"], string> = {
   success: "سُجّل التنفيذ خطوة خطوة. تنقّل بين الخطوات لترى المباني والمتغيّرات تتغيّر.",
@@ -57,7 +60,8 @@ type Props = {
 export default function CSharpEditorTool({ runner, full = false }: Props) {
   const [source, setSource] = useState(STARTER);
   const [stdin, setStdin] = useState("");
-  const [state, setState] = useState<State>({ kind: "idle" });
+  const [state, dispatch] = useReducer(runReducer, RUN_IDLE);
+  const runs = useRef(0);
   const [editorOpen, setEditorOpen] = useState(true);
   const programId = useId();
   const [dock, setDock] = useState<HTMLDivElement | null>(null);
@@ -79,41 +83,46 @@ export default function CSharpEditorTool({ runner, full = false }: Props) {
   }, [runner]);
   useEffect(() => { if (canRun) check(); }, [canRun, check]);
 
-  const run = async () => {
-    if (!runner) return;
+  /** A new run (or visual run): the one before is given up (its controller aborted — the lab is told), and only this one's answer
+   *  can show (csharpRunState.ts). */
+  const begin = (what: RunWhat) => {
     ctrl.current?.abort();
     const c = new AbortController();
     ctrl.current = c;
-    setState({ kind: "running" });
+    const id = ++runs.current;
+    dispatch({ type: "start", id, what });
+    return { id, signal: c.signal };
+  };
+  const run = async () => {
+    if (!runner) return;
+    const { id, signal } = begin("run");
     try {
-      const result = await runner.run(source, stdin, c.signal);
-      if (!c.signal.aborted) setState({ kind: "done", result });
+      dispatch({ type: "done", id, result: await runner.run(source, stdin, signal) });
     } catch (e) {
-      if (c.signal.aborted) return;
-      if (e instanceof CSharpToolRunError && DOWN_CODES.has(e.code)) { setAvailability("down"); setState({ kind: "idle" }); return; }
+      if (signal.aborted) return;
+      if (e instanceof CSharpToolRunError && DOWN_CODES.has(e.code)) { setAvailability("down"); dispatch({ type: "down", id }); return; }
       const message = e instanceof CSharpToolRunError
         ? e.message + (e.code === "RATE_LIMITED" && e.retryAfterSeconds ? " (بعد " + e.retryAfterSeconds + " ثانية تقريبًا)" : "")
         : "تعذّر تشغيل الكود الآن. حاول مرة أخرى.";
-      setState({ kind: "error", message });
+      dispatch({ type: "failed", id, message });
     }
   };
 
   const traceRun = async () => {
     if (!runner?.trace) return;
-    ctrl.current?.abort();
-    const c = new AbortController();
-    ctrl.current = c;
-    setState({ kind: "running" });
+    const { id, signal } = begin("trace");
     try {
-      const traced = await runner.trace(source, stdin, c.signal);
-      if (c.signal.aborted) return;
-      setState(s => ({ kind: "traced", result: traced, epoch: (s.kind === "traced" ? s.epoch : 0) + 1, source, stdin }));
+      const traced = await runner.trace(source, stdin, signal);
+      if (signal.aborted) return;
+      dispatch({ type: "traced", id, result: traced, source, stdin });
       if (traced.trace) setEditorOpen(false);   // the steps take the room; a run with no steps (a compile error) keeps the program open
     } catch (e) {
-      if (c.signal.aborted) return;
-      setState({ kind: "error", message: e instanceof CSharpToolRunError && e.message ? e.message : "تعذّر التسجيل الآن. حاول مرة أخرى." });
+      if (signal.aborted) return;
+      dispatch({ type: "failed", id, message: e instanceof CSharpToolRunError && e.message ? e.message : "تعذّر التسجيل الآن. حاول مرة أخرى." });
     }
   };
+  /** «إيقاف»: give up the run going now — the lab stops the program at once. */
+  const stop = () => { ctrl.current?.abort(); dispatch({ type: "stop" }); };
   const traced = state.kind === "traced" ? state : null;
   const showing = !!traced?.result.trace;
   const stale = !!traced && (traced.source !== source || traced.stdin !== stdin);
@@ -123,7 +132,8 @@ export default function CSharpEditorTool({ runner, full = false }: Props) {
   const needsInput = !!result && result.status === "runtime-error" && !stdin.trim() && READS_INPUT.test(source);
   const onDevice = runner?.where === "device";
   const tracedText = traced ? (traced.result.trace || traced.result.status !== "success" ? TRACED[traced.result.status] : "تعذّر عرض الخطوات. جرّب «تشغيل» العادي.") : "";
-  const status = availability === "checking" ? "جارٍ التحقق من المشغّل…" : state.kind === "running" ? (onDevice ? "جارٍ التشغيل على جهازك… (أول تشغيل يحمّل المترجم مرة واحدة)" : "جارٍ التشغيل…") : state.kind === "error" ? state.message : traced ? tracedText : result ? VERDICT[result.status] : "";
+  const status = availability === "checking" ? "جارٍ التحقق من المشغّل…" : state.kind === "running" ? (onDevice ? "جارٍ التشغيل على جهازك… (أول تشغيل يحمّل المترجم مرة واحدة)" : "جارٍ التشغيل…") : state.kind === "error" ? state.message
+    : state.kind === "stopped" ? (state.what === "trace" ? "أوقفتَ التشغيل المرئي قبل أن يكتمل." : "أوقفتَ التشغيل قبل أن ينتهي البرنامج.") : traced ? tracedText : result ? VERDICT[result.status] : "";
   const errLabel = result?.status === "compile-error" ? "رسالة المترجم" : "رسالة الخطأ";
 
   return (
@@ -165,12 +175,15 @@ export default function CSharpEditorTool({ runner, full = false }: Props) {
               <button type="button" className="stt-btn" onClick={traceRun} disabled={availability !== "up" || state.kind === "running" || !source.trim()}
                 title="يشغّل البرنامج خطوة خطوة ويرسم المباني والمتغيّرات">تشغيل مرئي</button>
             )}
-            <button type="button" className="stt-btn" onClick={() => { ctrl.current?.abort(); setState({ kind: "idle" }); }} disabled={state.kind === "idle"}>مسح الناتج</button>
+            {state.kind === "running" && (
+              <button type="button" className="stt-btn is-stop" onClick={stop} data-testid="csharp-stop" title="يوقف البرنامج الآن، مثل حلقة لا تنتهي">إيقاف</button>
+            )}
+            <button type="button" className="stt-btn" onClick={() => { ctrl.current?.abort(); dispatch({ type: "clear" }); }} disabled={state.kind === "idle"}>مسح الناتج</button>
             <button type="button" className="stt-btn" onClick={() => { setSource(STARTER); }} disabled={source === STARTER}>إعادة القالب</button>
           </div>
           {showing && <div ref={setDock} className="stt-cs-dock" />}
           </div>
-          <p className={"stt-cs-status" + (result ? " is-" + result.status : traced ? " is-" + traced.result.status : state.kind === "error" ? " is-error" : "")} role="status">{status}</p>
+          <p className={"stt-cs-status" + (result ? " is-" + result.status : traced ? " is-" + traced.result.status : state.kind === "error" ? " is-error" : state.kind === "stopped" ? " is-stopped" : "")} role="status">{status}</p>
           {needsInput && <p className="stt-cs-hint">البرنامج يقرأ مدخلات (<bdi dir="ltr">Console.ReadLine</bdi>) ولم تكتب شيئًا في مربع المدخلات.</p>}
           {traced && (
             <div className="stt-cs-result">

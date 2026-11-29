@@ -137,13 +137,23 @@ export async function deviceCSharpRun(source: string, stdin: string, library: st
   return normalizeExecutionResult(raw && typeof raw.runMs === "number" && raw.durationMs === undefined ? { ...raw, durationMs: raw.runMs } : result, OUTPUT_BYTES);
 }
 
-/** One message to the lab and its raw answer (time-out → unavailable; abort → ABORTED). */
+/** One message to the lab and its raw answer (time-out → unavailable; abort → ABORTED).
+ *  CE1 (docs/enterprise-csharp-editor-review-ce.md §11): an abort also TELLS the lab ({ type: "cancel", id }) — a running program is
+ *  stopped there at once and a queued one never runs, so the next run does not wait behind it (before CE1 the lab kept running it
+ *  up to its 10-second limit). Once the run is answered (or given up) the abort is no longer listened to: an old controller aborted
+ *  later sends nothing. */
 function post(l: Lab, message: Record<string, unknown>, signal?: AbortSignal): Promise<unknown> {
   const id = "run-" + (++seq);
   return new Promise<unknown>((resolve, reject) => {
-    const timer = setTimeout(() => { l.pending.delete(id); reject(unavailable()); }, RUN_TIMEOUT_MS);
-    l.pending.set(id, { resolve, timer });
-    signal?.addEventListener("abort", () => { clearTimeout(timer); l.pending.delete(id); reject(new CSharpToolRunError("ABORTED", "")); }, { once: true });
+    const done = () => { clearTimeout(timer); l.pending.delete(id); signal?.removeEventListener("abort", onAbort); };
+    const onAbort = () => {
+      done();
+      l.frame.contentWindow?.postMessage({ type: "cancel", id }, "*");
+      reject(new CSharpToolRunError("ABORTED", ""));
+    };
+    const timer = setTimeout(() => { done(); reject(unavailable()); }, RUN_TIMEOUT_MS);
+    l.pending.set(id, { resolve: raw => { done(); resolve(raw); }, timer });
+    signal?.addEventListener("abort", onAbort, { once: true });
     l.frame.contentWindow?.postMessage({ ...message, id }, "*");
   });
 }

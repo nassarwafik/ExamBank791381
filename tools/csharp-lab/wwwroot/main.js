@@ -2,6 +2,10 @@
 // Runs inside the sandboxed iframe (opaque origin). Protocol with the parent (window.postMessage):
 //   ← { type: "run", id, source, stdin, library, fresh? } → { type: "result", id, result: { status, stdout, stderr, compileMs, runMs } }
 //   ← { type: "trace", id, source, stdin, library, options, fresh? }  → { type: "result", id, result: { …, steps } }   (phase V2: Tracer.cs)
+//   ← { type: "cancel", id }  (CE1, docs/enterprise-csharp-editor-review-ce.md §11) the asker gave up on that run: if it is running, its
+//     runtime is terminated at once (the next run starts a fresh one) — if it is still waiting for the runtime to start, the program
+//     is simply never given to it; if it is queued, it leaves the queue; any other id (a run already answered) changes nothing.
+//     A cancelled run is never answered.
 //   → { type: "lab-ready" } once, when this page has loaded (the runtime itself starts on the first run).
 //   → { type: "fetch", id, name }  ← { type: "fetched", id, buffer } | { type: "fetched", id, error: true }
 //     The runtime's heavy files (_framework/<name>: the .NET runtime and assemblies, ~11 MB) are fetched BY THE PARENT: an
@@ -48,6 +52,7 @@ async function inlineModules() {
 }
 let worker = null, workerReady = null, onResult = null;
 const queue = [];
+let current = null;                // CE1: the run being done now — { id, cancelled, stop } (stop: once its program is in the runtime)
 let busy = false;
 let fetchSeq = 0;
 const fetches = new Map();         // parent fetch id → the worker that asked (and its own request id)
@@ -83,6 +88,7 @@ function startWorker() {
 
 function runOnce(m) {
   return new Promise(async resolve => {
+    const me = (current = { id: m.id, cancelled: false, stop: null });
     // `fresh`: a new runtime for this run (teacher-device grading starts each student's answer in its own runtime, so one student's
     // program can never leave anything behind — a static, a hooked global — that another student's run would meet).
     if (m.fresh && worker) { onResult = null; worker.terminate(); worker = null; }
@@ -91,9 +97,11 @@ function runOnce(m) {
       await workerReady;
     } catch (e) {
       worker = null;
+      if (me.cancelled) { resolve(null); return; }
       resolve({ status: "internal-error", stdout: "", stderr: "تعذّر تشغيل المترجم على هذا الجهاز: " + (e && e.message || e), compileMs: 0, runMs: 0 });
       return;
     }
+    if (me.cancelled) { resolve(null); return; }   // cancelled while the runtime started: it is kept, the program is never run
     const timer = setTimeout(() => {
       onResult = null;
       worker.terminate();
@@ -107,8 +115,21 @@ function runOnce(m) {
       if (fatal) { worker.terminate(); worker = null; }
       resolve(result);
     };
+    me.stop = () => {                               // CE1: cancelled while running — the runtime goes, as on a time-out
+      clearTimeout(timer);
+      onResult = null;
+      worker.terminate();
+      worker = null;
+      resolve(null);
+    };
     worker.postMessage({ type: m.kind, source: m.source, stdin: m.stdin, library: m.library, options: m.options });
   });
+}
+
+function cancel(id) {
+  if (current && current.id === id) { current.cancelled = true; if (current.stop) current.stop(); return; }
+  const queued = queue.findIndex(q => q.id === id);
+  if (queued >= 0) queue.splice(queued, 1);
 }
 
 async function pump() {
@@ -117,7 +138,8 @@ async function pump() {
   while (queue.length) {
     const m = queue.shift();
     const result = await runOnce(m);
-    window.parent.postMessage({ type: "result", id: m.id, result }, "*");
+    current = null;
+    if (result !== null) window.parent.postMessage({ type: "result", id: m.id, result }, "*");   // a cancelled run: no answer
   }
   busy = false;
 }
@@ -138,6 +160,7 @@ window.addEventListener("message", event => {
     else w.postMessage({ type: "fetched", id: workerId, error: true });
     return;
   }
+  if (m.type === "cancel") { if (typeof m.id === "string") cancel(m.id); return; }
   if ((m.type !== "run" && m.type !== "trace") || typeof m.id !== "string" || typeof m.source !== "string") return;
   queue.push({ kind: m.type, id: m.id, source: m.source, stdin: typeof m.stdin === "string" ? m.stdin : "", library: typeof m.library === "string" ? m.library : "",
     options: m.type === "trace" && typeof m.options === "string" ? m.options : "", fresh: m.fresh === true });
