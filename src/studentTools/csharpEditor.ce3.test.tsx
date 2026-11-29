@@ -44,6 +44,20 @@ describe("CE3 — the program and the player", () => {
     expect(gutterLine(7).classList.contains("is-breakpoint")).toBe(false);
   });
 
+  it("the breakpoints are the program's: one set in the player stays for the next visual run (until it is removed)", async () => {
+    // before CE3 every recording started with none; the real-site check (scripts/check-csharp-lab-browser.mjs) relies on this too
+    render(<CSharpEditorTool runner={runner()} />);
+    await ready();
+    fireEvent.click(screen.getByRole("button", { name: "تشغيل مرئي" }));
+    fireEvent.click(await screen.findByRole("button", { name: "نقطة توقّف على السطر 5" }));
+    fireEvent.change(input(), { target: { value: input().value + "// another program\n" } });
+    fireEvent.click(screen.getByRole("button", { name: "تشغيل مرئي" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "نقطة توقّف على السطر 5" }).getAttribute("aria-pressed")).toBe("true"));
+    fireEvent.click(screen.getByRole("button", { name: "نقطة توقّف على السطر 5" }));
+    expect(screen.getByRole("button", { name: "نقطة توقّف على السطر 5" }).getAttribute("aria-pressed")).toBe("false");
+    expect(gutterLine(5).classList.contains("is-breakpoint")).toBe(false);
+  });
+
   it("the line the player shows is lit in the program; not once the program changed since it was recorded", async () => {
     render(<CSharpEditorTool runner={runner()} />);
     await ready();

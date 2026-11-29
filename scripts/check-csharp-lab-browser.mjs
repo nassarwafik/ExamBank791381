@@ -209,6 +209,12 @@ console.log("1. teacher, desktop: the book's C# editor runs on this computer");
   // Visual lab V4 part 2 — Viz.Show / Viz.Pause in the program, «اكشف الداخل» (the book's Stack<T> as its Node<T> chain), «توقّع قبل أن ترى»
   await visual(panel, page, "static void Main()\n{\n    Stack<int> s = new Stack<int>();\n    s.Push(1); s.Push(2);\n    Viz.Show(\"بعد الإدخال\");\n    Viz.Pause(\"قبل الطباعة\");\n    Console.WriteLine(s);\n}");
   const pv = panel.getByTestId("csharp-trace");
+  // CE3 (docs/enterprise-csharp-editor-review-ce.md §12): the breakpoints are the PROGRAM's — the one set on line 5 above stays for this
+  // next visual run (before CE3 each recording started with none). Proven here, then removed: this scenario stops at Viz.Pause (line 6).
+  const bp5 = pv.getByRole("button", { name: "نقطة توقّف على السطر 5" });
+  check(await bp5.getAttribute("aria-pressed") === "true", "CE3: the breakpoint set before stays for the next visual run (the program's own)");
+  await bp5.click();
+  check(await bp5.getAttribute("aria-pressed") === "false", "CE3: … and a click removes it");
   await nav(panel).getByRole("button", { name: "من البداية" }).click();
   await nav(panel).getByLabel("السرعة").selectOption("fast");
   await nav(panel).getByRole("button", { name: "▶ تشغيل تلقائي" }).click();
