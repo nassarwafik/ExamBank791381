@@ -27,4 +27,3 @@ export default function DocPicture({ doc, className, testId, svgRef }: { doc: Di
     </svg>
   );
 }
-
