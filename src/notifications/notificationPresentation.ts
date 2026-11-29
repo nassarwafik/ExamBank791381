@@ -38,6 +38,8 @@ export function presentNotification(item: NotificationItem): NotificationPresent
     }
     case "assignment_reopened":
       return { title: "تمت إعادة فتح الواجب", preview: "أعاد المعلم فتح " + (quoted(item.assignmentTitle) || "الواجب") + " لك", icon: "assignment" };
+    case "assignment_returned":   // Tadris+ TU3
+      return { title: "مهمة للتعديل", preview: "أعاد المعلم " + (quoted(item.assignmentTitle) || "المهمة") + " لك للتعديل", icon: "assignment" };
     case "assignment_retry_granted":
       return { title: "محاولة إضافية", preview: "منحك المعلم محاولة إضافية في " + (quoted(item.assignmentTitle) || "الواجب"), icon: "assignment" };
     case "assignment_reminder": {

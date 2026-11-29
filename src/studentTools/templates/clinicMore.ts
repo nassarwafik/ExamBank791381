@@ -1,5 +1,5 @@
 // DG15 «نماذج جاهزة» (docs/enterprise-diagram-editor-design.md §28) — the clinic: sequence, activity, state, organisation chart;
-// DG16: the flowchart and the floor plan.
+// DG16: the flowchart and the floor plan; DG17: the object, deployment and topology diagrams.
 
 import { build, type N } from "../diagramExamples";
 import { layoutNode } from "../diagramLayout";
@@ -81,7 +81,7 @@ export const CLINIC_MORE: readonly DiagramTemplate[] = [
       ["الصيدلية", 760, 90, 220, 220], ["دورات المياه", 980, 90, 280, 220], ["صالة الانتظار", 60, 310, 980, 380], ["الاستقبال", 1040, 310, 220, 380]
     ];
     // a doctor's room: the examination bed along the left, the desk (with its chairs) on the right; both clear of the room's name
-    const doctor = (x: number): N[] => [["sofa", x + 26, 130, { name: "سرير الفحص", turn: "90" }, 46, 100], ["desk", x + 128, 135]];
+    const doctor = (x: number): N[] => [["bed", x + 26, 130, { name: "سرير الفحص" }, 50, 100], ["desk", x + 128, 135]];
     return build("floorPlan", [
       ["building", 60, 90, {}, 1200, 600],
       ...rooms.map(([name, x, y, w, h]): N => ["room", x, y, { name }, w, h]),
@@ -92,7 +92,7 @@ export const CLINIC_MORE: readonly DiagramTemplate[] = [
       ["entrance", 1100, 640], ["plant", 1040, 700], ["plant", 1240, 700],
       ["reception", 1080, 420, { name: "مكتب الاستقبال" }], ["plant", 1210, 320],
       ...doctor(60), ...doctor(300),
-      ["sofa", 566, 130, { name: "سرير الفحص", turn: "90" }, 46, 100], ["desk", 668, 135, {}, 90, 80],
+      ["bed", 566, 130, { name: "سرير الفحص" }, 50, 100], ["desk", 668, 135, {}, 90, 80],
       // the pharmacy: a shelf unit along the left wall, the counter, a cabinet by the door
       ["shelves", 775, 130, { turn: "90" }, 60, 120], ["desk", 845, 135, {}, 90, 70], ["cabinet", 890, 210, { turn: "90" }, 80, 44],
       // the toilets: two cubicles with a partition between them, two sinks by the door
@@ -109,4 +109,42 @@ export const CLINIC_MORE: readonly DiagramTemplate[] = [
     // the patient's way: from the main entrance to the reception, then through the door into the waiting hall
     ], [[15, 18, "walk"], [18, 14, "walk"]]);
   }),
+
+  // DG17 — one patient's two appointments with the same doctor, the first with its prescription (the class diagram's links:
+  // Patient 1 — * Appointment, Doctor 1 — * Appointment, Appointment ◆ 0..1 Prescription)
+  T("object", "clinic", () => build("object", [
+    ["object", 400, 40, { name: "rx1 : Prescription", values: "medicine = \"Amoxicillin\"\ndose = \"500mg × 3\"" }],
+    ["object", 400, 240, { name: "a1 : Appointment", values: "time = 2026-12-01 09:30\nnotes = \"التهاب في الحلق\"" }],
+    ["object", 400, 440, { name: "a2 : Appointment", values: "time = 2026-12-08 10:00\nnotes = \"مراجعة\"" }],
+    ["object", 40, 330, { name: "p1 : Patient", values: "id = 101\nname = \"ليلى صالح\"\nphone = \"0791234567\"\nbloodType = \"A+\"" }],
+    ["object", 780, 330, { name: "d1 : Doctor", values: "id = 7\nname = \"د. عمر حداد\"\nspecialty = \"باطنية\"" }]
+  ], [[4, 2, "link", "يحجز"], [4, 3, "link", "يحجز"], [5, 2, "link"], [5, 3, "link"], [2, 1, "link"]])),
+
+  // DG17 — where each part runs: the reception's PC, the doctor's tablet and the patients' phones reach the application server
+  // over HTTPS; the server's services reach the medical records over SQL; the reminder component sends the patient an SMS
+  T("deployment", "clinic", () => build("deployment", [
+    ["node", 40, 40, { name: "حاسوب الاستقبال" }, 240, 150], ["node", 40, 240, { name: "جهاز الطبيب اللوحي" }, 240, 150],
+    ["node", 40, 440, { name: "هاتف المريض" }, 240, 150],
+    ["node", 380, 40, { name: "خادم التطبيقات" }, 300, 550], ["node", 790, 210, { name: "خادم قاعدة البيانات" }, 250, 200],
+    ["component", 75, 110, { name: "المتصفح" }, 170], ["component", 75, 310, { name: "تطبيق الطبيب" }, 170], ["component", 75, 510, { name: "تطبيق المريض" }, 170],
+    ["component", 405, 110, { name: "نظام العيادة" }, 250], ["component", 405, 310, { name: "خدمة المواعيد" }, 250],
+    ["component", 405, 510, { name: "التذكير بالرسائل (SMS)" }, 250],
+    ["database", 865, 280, { name: "MedicalRecords" }]
+  ], [[6, 9, "path", "HTTPS"], [7, 9, "path", "HTTPS"], [8, 10, "path", "HTTPS"], [9, 10, "dependency"], [11, 10, "dependency"],
+    [9, 12, "path", "SQL"], [10, 12, "path", "SQL"], [11, 8, "path", "SMS"]])),
+
+  // DG17 — the clinic's network: one subnet, 192.168.10.0/24, its gateway the router (192.168.10.1); the firewall between them in
+  // transparent mode; straight-through cables from the switch to every device, each on its own port; the tablet over Wi-Fi
+  T("topology", "clinic", () => build("topology", [
+    ["zone", 60, 450, { name: "LAN 192.168.10.0/24" }, 1110, 400],
+    ["cloud", 550, 10, { name: "Internet" }], ["router", 550, 150, { name: "R1", details: "G0/0: 192.168.10.1" }],
+    ["firewall", 550, 330, { name: "FW1", details: "Transparent" }], ["switch", 550, 500, { name: "SW1" }],
+    ["pc", 200, 500, { name: "Reception-PC", details: "192.168.10.11" }], ["pc", 265, 630, { name: "Doctor-PC1", details: "192.168.10.12" }],
+    ["pc", 430, 710, { name: "Doctor-PC2", details: "192.168.10.13" }], ["printer", 640, 710, { name: "Printer1", details: "192.168.10.50" }],
+    ["server", 800, 630, { name: "Clinic-Server", details: "192.168.10.100" }], ["ap", 880, 500, { name: "AP1", details: "192.168.10.5" }],
+    ["phone", 1040, 500, { name: "Tablet1", details: "192.168.10.30" }],
+    ["note", 80, 770, { name: "القناع: 255.255.255.0\nالبوابة: 192.168.10.1 (R1)" }, 220]
+  ], [[2, 3, "serial", "", "", "S0/0/0"], [3, 4, "copper", "", "G0/0", "Gi1/1"], [4, 5, "copper", "", "Gi1/2", "G0/1"],
+    [5, 6, "copper", "", "Fa0/1", ""], [5, 7, "copper", "", "Fa0/2", ""], [5, 8, "copper", "", "Fa0/3", ""], [5, 9, "copper", "", "Fa0/4", ""],
+    [5, 10, "copper", "", "G0/2", ""], [5, 11, "copper", "", "Fa0/5", ""], [11, 12, "wireless"]])),
 ];

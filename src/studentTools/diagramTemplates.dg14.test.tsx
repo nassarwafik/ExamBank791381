@@ -25,7 +25,7 @@ describe("the set", () => {
     expect(Object.keys(TEMPLATE_PROJECTS).slice(0, 3)).toEqual(["library", "store", "clinic"]);
     expect(TEMPLATES.slice(0, 15).map(t => t.id)).toEqual(["library", "store", "clinic"].flatMap(p => KINDS.map(k => p + "." + k)));
     for (const k of KINDS) expect(templatesOf(k).map(t => t.project).slice(0, 3), k).toEqual(["library", "store", "clinic"]);
-    expect(templatesOf("topology")).toEqual([]);
+    // (DG17 gave every kind templates: the whole set is pinned in diagramTemplates.dg15.test.tsx)
   });
   it("each project's diagrams are about that project, and none is the worked example", () => {
     for (const t of TEMPLATES) {
@@ -74,17 +74,24 @@ describe("the editor", () => {
   it("«نماذج جاهزة» only for a kind with templates; a template opens in place of the drawing; one «تراجع» takes it back", async () => {
     localStorage.clear();
     render(<DiagramEditorTool />);
-    // DG15 gave the sequence diagram templates too: a kind with none is the network topology
+    // DG17: every kind has templates now (the network topology the last), so every kind shows the button
     await kindTo("topology");
-    expect(screen.queryByTestId("diagram-templates")).toBeNull();
+    expect(screen.queryByTestId("diagram-templates")).not.toBeNull();
     await kindTo("dsd");
     await click(screen.getByTestId("diagram-example"));
     const canvas = screen.getByTestId("diagram-canvas") as unknown as SVGSVGElement;
     const before = canvas.querySelectorAll("[data-node]").length;
     await click(screen.getByTestId("diagram-templates"));
     const panel = screen.getByTestId("diagram-templates-panel");
-    expect(within(panel).getAllByRole("button").map(b => b.textContent)).toEqual([
-      "إغلاق", ...templatesOf("dsd").map(t => TEMPLATE_PROJECTS[t.project].label + TEMPLATE_PROJECTS[t.project].about)]);
+    // DG17: each card holds its picture too; its name and description are its text
+    expect([...panel.querySelectorAll(".dgm-tpl-card")].map(b => b.querySelector(".dgm-tpl-name")!.textContent + b.querySelector(".dgm-tpl-about")!.textContent)).toEqual(
+      templatesOf("dsd").map(t => TEMPLATE_PROJECTS[t.project].label + TEMPLATE_PROJECTS[t.project].about));
+    // DG17: each card shows its template drawn, small (the whole diagram: every component), hidden from screen readers
+    for (const t of templatesOf("dsd")) {
+      const thumb = within(panel).getByTestId("diagram-template-thumb-" + t.id);
+      expect(thumb.getAttribute("aria-hidden")).toBe("true");
+      expect(thumb.querySelectorAll("[data-node]")).toHaveLength(t.build().nodes.length);
+    }
     await click(screen.getByTestId("diagram-template-store.dsd"));
     expect(screen.queryByTestId("diagram-templates-panel")).toBeNull();
     expect(canvas.querySelectorAll("[data-node]")).toHaveLength(TEMPLATES.find(t => t.id === "store.dsd")!.build().nodes.length);

@@ -102,5 +102,42 @@ export const LIBRARY_MORE: readonly DiagramTemplate[] = [
       ["hedge", 70, 742], ["hedge", 190, 742], ["hedge", 310, 742], ["hedge", 690, 742, {}, 110], ["hedge", 806, 742, {}, 110], ["hedge", 922, 742, {}, 110], ["hedge", 1038, 742, {}, 110],
       ["text", 470, 30, { name: "مخطط مكتبة المدرسة", size: "xl" }]
     ], [[14, 15, "walk"], [15, 8, "walk"]]);
-  })
+  }),
+
+  // one moment of the library: member 1024 has two loans, one still out and one returned, each joined to its own book (as in the class
+  // diagram: a member's loans, each loan's book)
+  T("object", "library", () => build("object", [
+    ["object", 60, 220, { name: "m1 : Member", values: "memberId = 1024\nname = \"سارة أحمد\"\nphone = \"0791234567\"" }, 230],
+    ["object", 400, 60, { name: "l1 : Loan", values: "loanDate = 2026-11-02\ndueDate = 2026-11-16\nreturned = false" }, 230],
+    ["object", 400, 380, { name: "l2 : Loan", values: "loanDate = 2026-10-05\ndueDate = 2026-10-19\nreturned = true" }, 230],
+    ["object", 740, 60, { name: "b1 : Book", values: "isbn = \"9789957001234\"\ntitle = \"البؤساء\"\nauthor = \"فيكتور هوغو\"" }, 230],
+    ["object", 740, 380, { name: "b2 : Book", values: "isbn = \"9789957005678\"\ntitle = \"الأيام\"\nauthor = \"طه حسين\"" }, 230]
+  ], [[1, 2, "link", "يستعير"], [1, 3, "link", "يستعير"], [2, 4, "link"], [3, 5, "link"]])),
+
+  // where the library system runs: the member's browser and the librarian's loan program reach the web server over HTTPS, the loan
+  // service keeps the loans in the library database over SQL, the barcode reader is plugged into the librarian's computer
+  T("deployment", "library", () => build("deployment", [
+    ["node", 40, 60, { name: "هاتف العضو أو حاسوبه" }, 240, 160], ["node", 380, 40, { name: "خادم الويب" }, 280, 280],
+    ["node", 780, 70, { name: "خادم قاعدة البيانات" }, 240, 180], ["node", 740, 420, { name: "حاسوب أمين المكتبة" }, 300, 160],
+    ["node", 1120, 420,{ name: "قارئ الباركود" }, 220, 160],
+    ["component", 95, 130, { name: "المتصفح" }], ["component", 435, 110, { name: "LibraryWebApp" }, 170],
+    ["component", 435, 220, { name: "LoanService" }, 170], ["database", 850, 140, { name: "LibraryDB" }],
+    ["component", 805, 490,{ name: "برنامج الإعارة" }, 170]
+  ], [[6, 7, "path", "HTTPS"], [7, 8, "dependency"], [8, 9, "path", "SQL"], [10, 8, "path", "HTTPS"], [5, 10, "path", "USB"]])),
+
+  // the library's network: one LAN, 192.168.10.0/24, behind the firewall; the router (192.168.10.1) is every device's gateway; straight
+  // cables from the switch to the router and the devices, the laptop on Wi-Fi through the access point
+  T("topology", "library", () => build("topology", [
+    ["zone", 60, 430, { name: "LAN 192.168.10.0/24" }, 1180, 480],
+    // one column from the Internet down to the switch; the devices round the switch, so its cables leave it in different directions
+    ["cloud", 645, 10, { name: "Internet" }], ["firewall", 650, 150, { name: "FW1" }],
+    ["router", 606, 290, { name: "R1", details: "G0/1: 192.168.10.1/24" }], ["switch", 650, 620, { name: "SW1" }],
+    ["pc", 163, 612, { name: "LibrarianPC", details: "192.168.10.10" }], ["pc", 383, 787, { name: "ReadingPC1", details: "192.168.10.11" }],
+    ["pc", 569, 787, { name: "ReadingPC2", details: "192.168.10.12" }], ["printer", 697, 787, { name: "Printer1", details: "192.168.10.20" }],
+    ["server", 880, 787, { name: "Server1", details: "192.168.10.100" }], ["ap", 1002, 582, { name: "AP1", details: "192.168.10.5" }],
+    ["laptop", 1108, 757, { name: "Laptop1", details: "192.168.10.30" }],
+    ["text", 90, 460, { name: "البوابة الافتراضية لكل الأجهزة: 192.168.10.1 (R1)", size: "s" }]
+  ], [[2, 3, "serial", "", "", "Outside"], [3, 4, "copper", "", "Inside", "G0/0"], [4, 5, "copper", "", "G0/1", "G0/1"],
+    [5, 6, "copper", "", "Fa0/1", ""], [5, 7, "copper", "", "Fa0/2", ""], [5, 8, "copper", "", "Fa0/3", ""], [5, 9, "copper", "", "Fa0/4", ""],
+    [5, 10, "copper", "", "G0/2", ""], [5, 11, "copper", "", "Fa0/5", ""], [11, 12, "wireless"]]))
 ];
