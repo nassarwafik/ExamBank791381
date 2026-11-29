@@ -1,5 +1,5 @@
 // Tadris+ TU3 — the student's revision state (server `state.revision`) and the pure helpers the exam page and its notes share.
-export type RevisionView = { round: number; fromAttempt: number; questionIds: string[]; comments: Record<string, string>; feedback: string; dueAt?: string; started: boolean };
+export type RevisionView = { round: number; fromAttempt: number; questionIds: string[]; questionNumbers?: number[]; comments: Record<string, string>; feedback: string; dueAt?: string; started: boolean };
 
 const PART = "::part::";
 /** The teacher's comments that belong to one returned question: the question's own, then its composite parts' (in stored order). */

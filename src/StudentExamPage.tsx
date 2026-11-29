@@ -725,7 +725,9 @@ export default function StudentExamPage({token,assignment,studentName,className,
  const pages=useMemo(()=>buildQuestionPages(norm,exam.questions||[]),[norm,exam.questions]);
  // Tadris+ TU3 — the open revision (server state) and the display numbers of its returned questions, in exam order.
  const returned=state?.revision||null;
- const returnedNumbers=returned?pages.map((p,i)=>({id:p.id,n:p.question.displayNumber??(i+1)})).filter(x=>returned.questionIds.includes(x.id)).map(x=>x.n):[];
+ const returnedFromPages=returned?pages.map((p,i)=>({id:p.id,n:p.question.displayNumber??(i+1)})).filter(x=>returned.questionIds.includes(x.id)).map(x=>x.n):[];
+ // TU5 — before the attempt starts the questions are not loaded: the server's numbers of the returned questions name them on the result page.
+ const returnedNumbers:(number|string)[]=returnedFromPages.length?returnedFromPages:(returned?.questionNumbers||[]);
  const currentIndex=clampPageIndex(pageIndex,pages.length); // derived every render — the stored index is never trusted as-is
  const currentPage=pages[currentIndex];
  const answeredPages=useMemo(()=>countAnsweredPages(pages,answers),[pages,answers]);

@@ -1,0 +1,380 @@
+#!/usr/bin/env node
+// Tadris+ TU5 — the tutoring screens of TU1–TU4 in a REAL Chromium on the production build (certification only; nothing is deployed).
+// docs/enterprise-individual-tutoring-tu-plan.md §11.
+//
+// The build in DIST (default ./dist) is served next to the REAL API, in process (browser-harness/learning-l8-api.cjs: every Azure
+// Functions handler on the in-memory storage of the API tests, real signed sessions). The data is made through the API itself, the
+// way a teacher and a student make it: one teacher, one «تعليم فردي» class with one student, two published tasks (the first answered
+// by the student and graded by the teacher, the second not started), one lesson that links both. Then, in the browser:
+//
+// Teacher, «الصفوف والطلاب» → the tutoring class:
+//   1. the «الحصص» panel shows the lesson and its two tasks; «متابعة الطلاب» shows the student's chain «المحاولة 1: …»;
+//   2. the attempt opens the grading page; its «إرجاع للتعديل» section is there with one checkbox per question, the question short of
+//      full marks ticked, the one at full marks not, and the rounds left «5»;
+//   3. (once, at 1280 px) «إرجاع للتعديل» → confirm → the section shows the open request (round 1, awaiting the student); closing the
+//      grading page reloads the timeline, which now says «أُرجعت للتعديل».
+// Student, «الواجبات»:
+//   4. the returned task's card says «أُعيدت للتعديل» and its action is «ابدأ التعديل»;
+//   5. «حصصي» lists «مطلوب الآن» with the returned task FIRST and the untouched one after it, each once;
+//   6. opening the returned task shows the banner «أعاد معلمك هذه المهمة للتعديل» with the question to revise and the teacher's note;
+//   7. (once, at 1280 px) «ابدأ التعديل» → inside the revision attempt the returned question shows the teacher's comment and stays
+//      editable, the other shows «إجابتك على هذا السؤال مقبولة» and its inputs are disabled.
+// At every screen and width (390 and 834 px with touch, 1280 px, 1280 px at 200 % zoom, 1280 px dark):
+//   8. no horizontal overflow of the page and no page error;
+//   9. axe-core (WCAG 2.1 A/AA): no serious or critical violation inside the tutoring parts;
+//  10. at 390 and 834 px (touch): every visible control of the tutoring parts is at least 44 × 44 px (WCAG 2.5.8 / the L.8 rule);
+//  11. dark: the tutoring parts have no light background left (each background's luminance is below the page text's).
+//
+// Tools are measuring instruments, not project dependencies: PLAYWRIGHT_CORE_DIR and AXE_CORE_DIR each name a directory whose
+// node_modules holds playwright-core / axe-core; CHROMIUM_PATH the browser. Output: HARNESS_OUT/<LABEL>/record.json (+ screenshots).
+// Exit 1 when any check fails, 2 when a tool or the build is missing.
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const dist = path.resolve(process.env.DIST || path.join(root, "dist"));
+const label = process.env.LABEL || "head";
+const out = path.resolve(process.env.HARNESS_OUT || path.join(root, ".harness-tu5"), label);
+const require = createRequire(import.meta.url);
+let chromium, axeSource;
+try { ({ chromium } = createRequire(path.join(process.env.PLAYWRIGHT_CORE_DIR || root, "package.json"))("playwright-core")); }
+catch { console.error("playwright-core unavailable (set PLAYWRIGHT_CORE_DIR)"); process.exit(2); }
+try { axeSource = fs.readFileSync(createRequire(path.join(process.env.AXE_CORE_DIR || root, "package.json")).resolve("axe-core/axe.min.js"), "utf8"); }
+catch { console.error("axe-core unavailable (set AXE_CORE_DIR)"); process.exit(2); }
+if (!fs.existsSync(path.join(dist, "index.html"))) { console.error("no production build at " + dist); process.exit(2); }
+fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
+
+// ── the real API, in process ────────────────────────────────────────────────────────────────────────────────────────────────
+const { withObservability, setSink } = require(path.join(root, "api/src/lib/observability.js"));
+setSink(() => {});
+const { createLearningApi } = require(path.join(root, "browser-harness/learning-l8-api.cjs"));
+const api = createLearningApi({ apiRoot: path.join(root, "api"), seed: {} });
+{
+  // The class and student routes take their container from their own module (as in the U.1 gate): bind them to the same storage.
+  const classrooms = require(path.join(root, "api/src/functions/manage-classrooms.js"));
+  const students = require(path.join(root, "api/src/functions/manage-students.js"));
+  for (const r of api.routes) {
+    if (r.name === "manageClassrooms") r.handler = withObservability("classrooms", (req, ctx, obs) => classrooms.handler(req, { container: api.mem.container }, obs));
+    if (r.name === "manageStudents") r.handler = withObservability("students", (req, ctx, obs) => students.handler(req, { container: api.mem.container }, obs));
+  }
+}
+const failedModules = api.routes.filter(r => r.failed);
+if (failedModules.length) { console.error("API modules failed to load: " + failedModules.map(r => r.name + " (" + r.failed + ")").join("; ")); process.exit(2); }
+const teacherToken = api.teacherToken();
+const callAs = token => async (method, url, body) => {
+  const r = await api.handle(method, url, { authorization: "Bearer " + token, "x-builder-token": token }, body ? JSON.stringify(body) : "");
+  return { status: r.status, json: r.body ? JSON.parse(r.body) : null };
+};
+const teacher = callAs(teacherToken);
+const must = (what, r) => { if (r.status !== 200) throw new Error("seed " + what + ": " + r.status + " " + JSON.stringify(r.json)); return r.json; };
+
+// The tutoring class and its student, through the routes a teacher uses.
+const classId = must("class", await teacher("POST", "/api/classrooms", { action: "create", name: "تعليم فردي — سارة", grade: "الحادي عشر", schoolYear: "2026-2027", classType: "tutoring" })).classroom.classId;
+const created = must("student", await teacher("POST", "/api/students", { action: "create", classId, firstName: "سارة", familyName: "الخطيب", identityNumber: "318000001" }));
+const studentId = String(created.student?.userId || created.userId || "");
+if (!studentId) throw new Error("seed student: no userId in " + JSON.stringify(created));
+const classDoc = api.mem.getJson("platform/classes/" + classId + ".json");
+const studentDoc = api.mem.getJson("platform/users/" + studentId + ".json");
+const studentToken = api.studentToken(studentDoc);
+const student = callAs(studentToken);
+
+// Two published tasks of that class (the exam builder's own output shape, as the API tests seed it).
+const iso = d => new Date(Date.now() + d * 86400000).toISOString();
+const EXAM = { questions: [
+  { examQuestionId: "q1", presentationType: "multipleChoice", marks: 2, text: "ما ناتج 3 × 4؟", options: [{ text: "7" }, { text: "12" }], answer: { correctOptionIndex: 1 } },
+  { examQuestionId: "q2", presentationType: "multipleChoice", marks: 3, text: "أيّ الأعداد التالية أوليّ؟", options: [{ text: "9" }, { text: "7" }], answer: { correctOptionIndex: 1 } }
+] };
+const assignment = (assignmentId, title) => ({
+  schemaVersion: 2, attemptModelVersion: 2, attemptPolicy: "continuous", assignmentId, classId, ownerId: classDoc.ownerId, title, status: "published",
+  openAt: "", dueAt: iso(7), maxAttempts: 1, durationMinutes: 0, questionCount: 2, totalMarks: 5, examSnapshot: EXAM, createdAt: iso(-3), updatedAt: iso(-3),
+});
+const A1 = "tu5-returned", A2 = "tu5-todo";
+api.mem.setJson("platform/assignments/" + A1 + ".json", assignment(A1, "تمارين الضرب والأعداد الأولية"));
+api.mem.setJson("platform/assignments/" + A2 + ".json", assignment(A2, "تمارين القسمة"));
+
+// The lesson that links both tasks.
+const lesson = must("lesson", await teacher("POST", "/api/tutoring-lessons", { action: "create", classId, title: "الحصة الأولى: الضرب والقسمة", scheduledAt: iso(2), durationMinutes: 60, teacherNote: "ملاحظة المعلم الخاصة" })).lesson;
+for (const id of [A1, A2]) must("link " + id, await teacher("POST", "/api/tutoring-lessons", { action: "linkAssignment", classId, lessonId: lesson.lessonId, assignmentId: id }));
+
+// The student's first attempt on A1 (q1 right, q2 wrong), then the teacher's saved review with a comment on q2.
+const started = must("start", await student("POST", "/api/student-submission/" + A1, { action: "startAttempt" })).state;
+must("submit", await student("POST", "/api/student-submission/" + A1, { action: "submit", answers: { q1: { kind: "choice", index: 1 }, q2: { kind: "choice", index: 0 } }, expectedAttemptNumber: started.activeAttempt.attemptNumber, expectedStartedAt: started.activeAttempt.startedAt }));
+must("review", await teacher("POST", "/api/assignment-review", { action: "saveReview", assignmentId: A1, studentId, attemptNumber: 1, expectedReviewRevision: 0, overrides: { q2: { comment: "راجع تعريف العدد الأولي" } }, teacherFeedback: "عمل جيد، صحّح السؤال الثاني" }));
+
+// ── the static build + the API on one origin ──────────────────────────────────────────────────────────────────────────────────
+const MIME = { ".js": "text/javascript", ".html": "text/html; charset=utf-8", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".png": "image/png", ".webp": "image/webp", ".json": "application/json", ".webmanifest": "application/manifest+json", ".ico": "image/x-icon" };
+const server = http.createServer((req, res) => {
+  const u = new URL(req.url, "http://localhost");
+  if (u.pathname.startsWith("/api/")) {
+    let body = ""; req.on("data", c => { body += c; });
+    req.on("end", async () => { const r = await api.handle(req.method, req.url, req.headers, body); res.writeHead(r.status, r.headers); res.end(r.body); });
+    return;
+  }
+  let full = path.resolve(dist, "." + decodeURIComponent(u.pathname));
+  if (!full.startsWith(dist + path.sep) || !fs.existsSync(full) || !fs.statSync(full).isFile()) full = path.join(dist, "index.html");
+  res.writeHead(200, { "content-type": MIME[path.extname(full)] || "application/octet-stream", "cache-control": "no-store" });
+  fs.createReadStream(full).pipe(res);
+});
+await new Promise(r => server.listen(0, "127.0.0.1", r));
+const origin = "http://127.0.0.1:" + server.address().port;
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, headless: true, args: ["--no-sandbox"] });
+
+const record = { label, dist, screens: [], failures: [] };
+const fail = (where, what) => { record.failures.push(where + ": " + what); console.log("  ✗ " + where + ": " + what); };
+const pass = (where, what) => console.log("  ✓ " + where + ": " + what);
+const check = (where, ok, what) => (ok ? pass(where, what) : fail(where, what));
+// A full-page screenshot switches the page's touch emulation off (afterwards `(pointer: coarse)` no longer matches, measured on 834 px):
+// on a touch screen only the viewport is captured, so every later touch measure still sees the finger.
+let currentTouch = false;
+const shot = (page, name) => page.screenshot({ path: path.join(out, name + ".png"), fullPage: !currentTouch });
+
+// 200 % zoom of a 1280 px window is a 640 px wide layout drawn at twice the density (what the browser's zoom does to CSS pixels).
+const VIEWPORTS = [
+  { key: "390", width: 390, height: 844, touch: true },
+  { key: "834", width: 834, height: 1112, touch: true },
+  { key: "1280", width: 1280, height: 900, touch: false },
+  { key: "zoom200", width: 640, height: 450, scale: 2, touch: false },
+  { key: "dark", width: 1280, height: 900, touch: false, dark: true },
+];
+
+const ONLY = (process.env.ONLY || "").split(",").filter(Boolean);   // a debugging aid: ONLY=dark,390 runs those viewports alone
+if (ONLY.length) VIEWPORTS.splice(0, VIEWPORTS.length, ...VIEWPORTS.filter(v => ONLY.includes(v.key)));
+
+async function open(vp, role) {
+  const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: vp.scale || 1, hasTouch: vp.touch, isMobile: vp.touch, serviceWorkers: "block", locale: "ar", colorScheme: vp.dark ? "dark" : "light" });
+  await ctx.addInitScript(({ t, role, dark }) => {
+    sessionStorage.setItem("examBankBuilderToken", t); sessionStorage.setItem("examBankSessionRole", role); sessionStorage.setItem("examBankSessionDisplayName", role === "teacher" ? "المعلم" : "سارة");
+    if (dark) { try { localStorage.setItem("examBankTheme", "dark"); } catch { /* storage may be blocked */ } }
+  }, { t: role === "teacher" ? teacherToken : studentToken, role, dark: !!vp.dark });
+  const page = await ctx.newPage();
+  currentTouch = !!vp.touch;
+  page.on("pageerror", e => fail("page error @" + vp.key, e.message));
+  return { ctx, page };
+}
+
+async function openClass(vp) {
+  // A teacher's theme is an account preference, applied when the page opens (src/teacher/teacherAppearance.ts): set it the way the
+  // «المظهر» settings do, through the API, for the dark screen (and back to light for the others).
+  must("appearance", await teacher("POST", "/api/teacher-profile", { action: "setAppearance", appearance: { theme: vp.dark ? "dark" : "light" } }));
+  const { ctx, page } = await open(vp, "teacher");
+  await page.goto(origin + "/");
+  if (vp.width < 1024) {
+    const menu = page.locator("button.eb-drawer-toggle");
+    await menu.waitFor({ state: "visible", timeout: 15000 });
+    await menu.click();
+    await page.locator(".eb-shell.is-drawer-open #eb-sidebar button.eb-drawer-close").waitFor({ state: "visible", timeout: 15000 });
+    await page.waitForTimeout(350);
+    await page.locator("#eb-sidebar").getByRole("button", { name: "الصفوف والطلاب" }).first().click({ timeout: 15000 });
+  } else {
+    await page.getByRole("button", { name: "الصفوف والطلاب" }).first().click({ timeout: 15000 });
+  }
+  await page.locator(".eb-tu-panel").waitFor({ timeout: 20000 });
+  await page.locator(".eb-tu-lesson").first().waitFor({ timeout: 20000 });
+  await page.locator(".eb-tu-timeline").waitFor({ timeout: 20000 });
+  await page.waitForTimeout(400);
+  return { ctx, page };
+}
+
+async function openTasks(vp) {
+  const { ctx, page } = await open(vp, "student");
+  await page.goto(origin + "/#/s/tasks", { waitUntil: "networkidle" });
+  await page.locator(".eb-sp-lessons").waitFor({ timeout: 20000 });
+  await page.waitForTimeout(400);
+  return { ctx, page };
+}
+
+// ── shared measures ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+const overflowOf = page => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+
+async function axe(page, include, where) {
+  await page.evaluate(axeSource + "\n;0");   // evaluated, not an inline <script>: the production CSP stays in force
+  const result = await page.evaluate(async sel => {
+    const ctx = { include: [...document.querySelectorAll(sel)].map(el => el) };
+    if (!ctx.include.length) return { missing: true, violations: [] };
+    const r = await window.axe.run(ctx, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] }, resultTypes: ["violations"] });
+    return { violations: r.violations.map(v => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, targets: v.nodes.slice(0, 3).map(n => n.target.join(" ")) })) };
+  }, include);
+  if (result.missing) { fail(where, "axe: nothing matches " + include); return []; }
+  const blocking = result.violations.filter(v => v.impact === "serious" || v.impact === "critical");
+  check(where, blocking.length === 0, blocking.length ? "axe: " + blocking.map(v => v.id + " ×" + v.nodes + " (" + v.targets.join(", ") + ")").join("; ") : "axe: no serious / critical violation" + (result.violations.length ? " (" + result.violations.map(v => v.id + ":" + v.impact).join(", ") + ")" : ""));
+  return result.violations;
+}
+
+// Every visible control under SEL smaller than 44 × 44 px; a control inside a <label> counts with its label (its tap area).
+const SMALL_TARGETS = sel => {
+  const found = [];
+  for (const host of document.querySelectorAll(sel)) for (const el of host.querySelectorAll("button, a[href], [role=button], select, input:not([type=hidden]), textarea, summary")) {
+    const target = el.matches("input") && el.closest("label") ? el.closest("label") : el;
+    const r = target.getBoundingClientRect(), cs = getComputedStyle(el);
+    if (!r.width || !r.height || cs.visibility === "hidden" || el.closest("[aria-hidden=true], [inert]")) continue;
+    if (r.width < 44 || r.height < 44) found.push(((el.getAttribute("aria-label") || el.textContent || el.tagName).trim().replace(/\s+/g, " ").slice(0, 32)) + " " + Math.round(r.width) + "×" + Math.round(r.height));
+  }
+  return [...new Set(found)];
+};
+async function touch(page, sel, where, vp) {
+  if (!vp.touch) return;
+  const small = await page.evaluate(SMALL_TARGETS, sel);
+  const coarse = await page.evaluate(() => matchMedia("(pointer: coarse)").matches);
+  check(where, coarse, "the page sees a touch pointer (pointer: coarse)");
+  check(where, small.length === 0, small.length ? small.length + " control(s) under 44 px: " + small.slice(0, 6).join(" · ") : "every control ≥ 44 × 44 px");
+}
+
+// Dark: no background inside SEL is lighter than the page's own text colour (a light card left in the dark theme).
+const LIGHT_BACKGROUNDS = sel => {
+  const lum = c => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return null; const [r, g, b, a = 1] = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); if (a === 0) return null; const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+  const text = lum(getComputedStyle(document.body).color);
+  const light = [];
+  for (const host of document.querySelectorAll(sel)) for (const el of [host, ...host.querySelectorAll("*")]) {
+    const r = el.getBoundingClientRect(); if (!r.width || !r.height) continue;
+    const l = lum(getComputedStyle(el).backgroundColor);
+    if (l !== null && text !== null && l > text) light.push((el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/).join(".") : el.tagName) + " " + getComputedStyle(el).backgroundColor);
+  }
+  return { text, theme: document.documentElement.getAttribute("data-theme"), light: [...new Set(light)] };
+};
+async function darkCheck(page, sel, where, vp) {
+  if (!vp.dark) return;
+  const d = await page.evaluate(LIGHT_BACKGROUNDS, sel);
+  check(where, d.theme === "dark", "the page is in the dark theme (<html data-theme=\"" + d.theme + "\">)");
+  check(where, d.light.length === 0, d.light.length ? "light background(s) in the dark theme: " + d.light.slice(0, 5).join(" · ") : "no light background in the dark theme");
+}
+
+// The student's exam paper stays light in «داكن» on purpose (docs/enterprise-ux-r0-redesign-foundation.md, «What stays light»): the
+// revision banner and notes on it are not dark-checked.
+const EXAM_PAPER = [".iex-revision-banner", ".iex-revision-q"];
+async function screen(page, vp, where, sel) {
+  const ov = await overflowOf(page);
+  check(where, ov <= 0, ov > 0 ? "horizontal overflow " + ov + " px" : "no horizontal overflow");
+  const violations = await axe(page, sel, where);
+  await touch(page, sel, where, vp);
+  if (!EXAM_PAPER.includes(sel)) await darkCheck(page, sel, where, vp);
+  record.screens.push({ where, overflow: ov, violations });
+}
+
+// ── teacher ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+// The return happens once, at 1280 px (or at the last screen when a subset runs); the screens after it see the open request.
+const RETURN_PANEL = ".rv-revision";
+const actOn = key => key === "1280" || (!VIEWPORTS.some(v => v.key === "1280") && key === VIEWPORTS[VIEWPORTS.length - 1].key);
+let returned = false;
+for (const vp of VIEWPORTS) {
+  const at = "@" + vp.key;
+  console.log("teacher «الحصص» " + at);
+  const { ctx, page } = await openClass(vp);
+  await page.locator(".eb-tu-panel").scrollIntoViewIfNeeded();
+  await shot(page, "teacher-lessons-" + vp.key);
+  const lessonText = await page.locator(".eb-tu-lesson").first().innerText();
+  check("lessons " + at, lessonText.includes("الحصة الأولى: الضرب والقسمة") && lessonText.includes("تمارين الضرب والأعداد الأولية") && lessonText.includes("تمارين القسمة"), "the lesson and its two tasks are listed");
+  const chain = (await page.locator(".eb-tu-timeline").innerText()).replace(/\s+/g, " ");
+  check("timeline " + at, /المحاولة 1/.test(chain) && (!returned || /أُرجعت للتعديل/.test(chain)), "«متابعة الطلاب» shows «المحاولة 1»" + (returned ? " and «أُرجعت للتعديل»" : "") + " (" + chain.slice(0, 110) + ")");
+  await screen(page, vp, "lessons panel " + at, ".eb-tu-panel");
+
+  // the attempt opens the grading page
+  await page.locator(".eb-tu-tl-chain .eb-chip-button").first().click();
+  const panel = page.locator(RETURN_PANEL);
+  await panel.waitFor({ timeout: 20000 });
+  await panel.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(400);
+  await shot(page, "teacher-return-" + vp.key);
+  if (!returned) {
+    const boxes = await panel.evaluate(el => [...el.querySelectorAll("input[type=checkbox]")].map(b => ({ checked: b.checked, label: (b.closest("label")?.textContent || "").trim().replace(/\s+/g, " ") })));
+    check("return panel " + at, boxes.length === 2 && !boxes[0].checked && boxes[1].checked, "one checkbox per question, the one short of full marks ticked (" + boxes.map(b => (b.checked ? "☑ " : "☐ ") + b.label.slice(0, 24)).join(" | ") + ")");
+    check("return panel " + at, /5/.test(await panel.innerText()), "the rounds left are shown (5)");
+  } else {
+    const openText = (await panel.innerText()).replace(/\s+/g, " ");
+    check("return panel " + at, /الجولة 1/.test(openText) && !(await panel.locator("input[type=checkbox]").count()), "the open request is shown, round 1 («" + openText.slice(0, 80) + "»)");
+  }
+  await screen(page, vp, "return panel " + at, RETURN_PANEL);
+
+  if (!returned && actOn(vp.key)) {
+    // 3. the real return, once
+    await panel.getByRole("button", { name: /^إرجاع الأسئلة المحددة للتعديل/ }).click();
+    await page.getByRole("dialog", { name: /إرجاع للتعديل؟/ }).getByRole("button", { name: "إرجاع للتعديل" }).click();
+    await page.waitForFunction(sel => /الجولة 1/.test(document.querySelector(sel)?.textContent || ""), RETURN_PANEL, { timeout: 15000 }).catch(() => {});
+    const openText = (await panel.innerText()).replace(/\s+/g, " ");
+    check("return " + at, /الجولة 1/.test(openText) && !(await panel.locator("input[type=checkbox]").count()), "after «إرجاع للتعديل» the section shows the open request, round 1 («" + openText.slice(0, 80) + "»)");
+    await shot(page, "teacher-returned-" + vp.key);
+    await page.locator(".review-top").getByRole("button", { name: "إغلاق" }).click();
+    await page.locator(".review-overlay").waitFor({ state: "detached", timeout: 10000 });
+    await page.waitForFunction(() => /أُرجعت للتعديل/.test(document.querySelector(".eb-tu-timeline")?.textContent || ""), null, { timeout: 15000 }).catch(() => {});
+    check("return " + at, /أُرجعت للتعديل/.test(await page.locator(".eb-tu-timeline").innerText()), "closing the grading page reloads the timeline: «أُرجعت للتعديل»");
+    returned = true;
+  }
+  await ctx.close();
+}
+if (!returned) fail("return", "the return never happened");
+
+// ── student ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+// The revision starts once, at the same screen; the screens after it open straight into the running revision attempt.
+const TITLE = "تمارين الضرب والأعداد الأولية";
+let revising = false;
+async function revisionAttempt(page, vp, at) {
+  await page.locator(".iex-revision-q").first().waitFor({ timeout: 20000 });
+  await page.waitForTimeout(500);
+  await shot(page, "student-revising-q1-" + vp.key);
+  const state = () => page.evaluate(() => {
+    const note = document.querySelector(".iex-revision-q");
+    const card = document.querySelector(".iex-page") || document;
+    const controls = [...card.querySelectorAll("input:not([type=hidden]), select, textarea")].filter(el => el.closest(".iex-revision-q") === null);
+    return { cls: note?.className || "", text: (note?.textContent || "").trim().replace(/\s+/g, " "), disabled: controls.map(el => !!(el.disabled || el.getAttribute("aria-disabled") === "true")), what: controls.map(el => el.tagName + "." + String(el.className).split(" ")[0] + (el.type ? "[" + el.type + "]" : "") + (el.disabled ? ":disabled" : "")) };
+  });
+  const q1 = await state();
+  check("revision attempt " + at, /is-locked/.test(q1.cls) && /إجابتك على هذا السؤال مقبولة/.test(q1.text), "question 1 says «إجابتك على هذا السؤال مقبولة»");
+  check("revision attempt " + at, q1.disabled.length > 0 && q1.disabled.every(Boolean), "question 1's choices are disabled (" + q1.what.join(" ") + ")");
+  await screen(page, vp, "revision attempt q1 " + at, ".iex-revision-q");
+  await page.getByRole("button", { name: /^التالي/ }).first().click();
+  await page.waitForFunction(() => /is-returned/.test(document.querySelector(".iex-revision-q")?.className || ""), null, { timeout: 10000 }).catch(() => {});
+  await page.waitForTimeout(300);
+  await shot(page, "student-revising-q2-" + vp.key);
+  const q2 = await state();
+  check("revision attempt " + at, /is-returned/.test(q2.cls) && /راجع تعريف العدد الأولي/.test(q2.text), "question 2 shows the teacher's comment («" + q2.text.slice(0, 60) + "»)");
+  check("revision attempt " + at, q2.disabled.length > 0 && q2.disabled.every(d => !d), "question 2's choices stay editable (" + q2.disabled.map(d => (d ? "×" : "✓")).join("") + ")");
+  await screen(page, vp, "revision attempt q2 " + at, ".iex-revision-q");
+}
+for (const vp of VIEWPORTS) {
+  const at = "@" + vp.key;
+  console.log("student «الواجبات» " + at);
+  const { ctx, page } = await openTasks(vp);
+  await shot(page, "student-tasks-" + vp.key);
+  const now = (await page.locator(".eb-sp-lessons-now").innerText().catch(() => "")).replace(/\s+/g, " ");
+  const iReturned = now.indexOf(TITLE), iTodo = now.indexOf("تمارين القسمة");
+  check("مطلوب الآن " + at, iReturned >= 0 && iTodo > iReturned && now.split("تمارين القسمة").length === 2 && now.split(TITLE).length === 2, "the returned task first, the untouched one after it, each once («" + now.slice(0, 110) + "»)");
+  const card = page.locator(".eb-sp-task", { hasText: TITLE }).first();
+  const cardText = (await card.innerText()).replace(/\s+/g, " ");
+  const action = card.locator(".eb-sp-task-action");
+  if (!revising) {
+    check("task card " + at, /أُعيدت للتعديل/.test(cardText), "the returned task's card says «أُعيدت للتعديل»");
+    check("task card " + at, (await action.innerText()).trim() === "ابدأ التعديل", "its action is «ابدأ التعديل»");
+  } else {
+    check("مطلوب الآن " + at, /تعدّلها الآن/.test(now), "a running revision reads «تعدّلها الآن»");
+  }
+  await screen(page, vp, "حصصي " + at, ".eb-sp-lessons");
+  await screen(page, vp, "task card " + at, ".eb-sp-task");
+
+  await action.click();
+  if (!revising) {
+    const banner = page.locator(".iex-revision-banner");
+    await banner.waitFor({ timeout: 20000 });
+    await page.waitForTimeout(400);
+    await shot(page, "student-banner-" + vp.key);
+    const bannerText = (await banner.innerText()).replace(/\s+/g, " ");
+    check("banner " + at, /أعاد معلمك هذه المهمة للتعديل/.test(bannerText) && /عدّل السؤال 2 فقط/.test(bannerText) && /صحّح السؤال الثاني/.test(bannerText), "the banner names the question and the teacher's note («" + bannerText.slice(0, 110) + "»)");
+    await screen(page, vp, "banner " + at, ".iex-revision-banner");
+    if (actOn(vp.key)) {
+      await page.locator(".iex-result-actions").getByRole("button", { name: "ابدأ التعديل" }).click();
+      revising = true;
+      await revisionAttempt(page, vp, at);
+    }
+  } else {
+    await revisionAttempt(page, vp, at);
+  }
+  await ctx.close();
+}
+if (!revising) fail("revision", "the revision attempt never started");
+
+await browser.close();
+server.close();
+fs.writeFileSync(path.join(out, "record.json"), JSON.stringify(record, null, 2));
+console.log("\n" + (record.failures.length ? "TU5 GATE FAILED: " + record.failures.length + " check(s)" : "TU5 gate passed") + " — record: " + path.join(out, "record.json"));
+process.exit(record.failures.length ? 1 : 0);

@@ -247,7 +247,11 @@ function studentRevisionView(doc) {
     if (owner && returned.has(owner) && text) comments[key] = text;
   }
   const active = doc.activeAttempt && doc.activeAttempt.revisionOf === r.fromAttempt;
-  return { round: r.round, fromAttempt: r.fromAttempt, questionIds: [...r.questionIds], comments, feedback: String(prev.teacherFeedback || "").trim(), ...(r.dueAt ? { dueAt: r.dueAt } : {}), started: !!active };
+  // TU5 — the display numbers of the returned questions, from the graded attempt itself: the result page shows the banner before the
+  // exam's questions are loaded, so it cannot number them on its own. A question the attempt does not number is left out (never guessed).
+  const numberOf = new Map((Array.isArray(prev.questionGrades) ? prev.questionGrades : []).filter(isObj).map(g => [String(g.questionId || ""), Number(g.questionNumber)]));
+  const questionNumbers = r.questionIds.map(id => numberOf.get(id)).filter(n => Number.isInteger(n) && n > 0);
+  return { round: r.round, fromAttempt: r.fromAttempt, questionIds: [...r.questionIds], questionNumbers, comments, feedback: String(prev.teacherFeedback || "").trim(), ...(r.dueAt ? { dueAt: r.dueAt } : {}), started: !!active };
 }
 
 /** The teacher's view of a submission's revision state (for the review page). */

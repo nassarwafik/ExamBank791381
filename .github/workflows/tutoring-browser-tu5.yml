@@ -1,0 +1,66 @@
+name: Tadris+ TU5 Tutoring Screens Real Chromium Gate
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "src/tutoring/**"
+      - "src/review/ReturnForRevisionPanel.tsx"
+      - "src/review/return-for-revision.css"
+      - "src/AssignmentReview.tsx"
+      - "src/student/StudentLessons.tsx"
+      - "src/student/student-lessons.css"
+      - "src/student/StudentAssignmentCard.tsx"
+      - "src/student/exam/RevisionNotes.tsx"
+      - "src/student/exam/revisionView.ts"
+      - "src/student/exam/revision-notes.css"
+      - "src/StudentExamPage.tsx"
+      - "src/StudentPortal.tsx"
+      - "src/TeacherPlatform.tsx"
+      - "src/ui/**"
+      - "src/design-tokens.css"
+      - "api/src/lib/tutoring-*.js"
+      - "api/src/lib/class-type.js"
+      - "api/src/functions/manage-tutoring-lessons.js"
+      - "api/src/functions/student-tutoring-lessons.js"
+      - "api/src/functions/tutoring-timeline.js"
+      - "api/src/functions/assignment-review.js"
+      - "api/src/functions/student-submission.js"
+      - "api/src/functions/student-dashboard.js"
+      - "browser-harness/learning-l8-api.cjs"
+      - "scripts/check-tutoring-browser-tu5.mjs"
+      - "docs/enterprise-individual-tutoring-tu-plan.md"
+      - ".github/workflows/tutoring-browser-tu5.yml"
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    name: TU5 tutoring screens, touch targets, dark and axe
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Prepare production assets, the API and the measuring tools
+        run: |
+          npm ci
+          npm ci --prefix api
+          npm run build
+          npm install --prefix /tmp/pw --no-save playwright-core@1.55.0 axe-core@4.10.2
+          command -v google-chrome
+      - name: Certify the tutoring screens in real Chromium
+        env:
+          PLAYWRIGHT_CORE_DIR: /tmp/pw
+          AXE_CORE_DIR: /tmp/pw
+          CHROMIUM_PATH: /usr/bin/google-chrome
+          HARNESS_OUT: .harness-tu5
+        run: node scripts/check-tutoring-browser-tu5.mjs
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: tutoring-tu5-browser
+          path: .harness-tu5/
+          include-hidden-files: true
+          retention-days: 7
