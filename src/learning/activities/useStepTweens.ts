@@ -25,7 +25,10 @@ export function playTweens(root: Element, tweens: Tween[], ms: number): Animatio
   for (const t of tweens) {
     const el = parts.get(t.k);
     if (!el || typeof (el as Element & { animate?: unknown }).animate !== "function") continue;
-    out.push(el.animate([{ transform: `translate(${t.dx}px, ${t.dy}px)` }, { transform: "translate(0px, 0px)" }], { duration: ms, easing: TWEEN_EASING }));
+    const a = el.animate([{ transform: `translate(${t.dx}px, ${t.dy}px)` }, { transform: "translate(0px, 0px)" }], { duration: ms, easing: TWEEN_EASING });
+    // cancelling (the next move, leaving) rejects `finished` with an AbortError by the standard: an expected end, never an error
+    a.finished?.catch(() => {});
+    out.push(a);
   }
   return out;
 }

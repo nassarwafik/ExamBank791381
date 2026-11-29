@@ -122,6 +122,22 @@ describe("CE4a — the player slides what moved", () => {
   });
 });
 
+describe("CE4a — a cancelled slide is quiet", () => {
+  it("with the DOM's own Element.animate: moving on cancels the running slide and leaves no unhandled rejection", async () => {
+    vi.restoreAllMocks();                                                                   // the real animate (its `finished` rejects on cancel)
+    const seen: unknown[] = [];
+    const onRejection = (e: unknown) => { seen.push(e); };
+    process.on("unhandledRejection", onRejection);
+    try {
+      render(<LabTraceView trace={TRACE} epoch={1} />);
+      next(); next(); next();                                                               // each move cancels the slides of the one before
+      cleanup();                                                                            // leaving cancels the last ones
+      await new Promise(r => setTimeout(r, 20));
+    } finally { process.off("unhandledRejection", onRejection); }
+    expect(seen).toEqual([]);
+  });
+});
+
 describe("CE4a — playTweens", () => {
   it("animates only a key found exactly once, and nothing without Element.animate or with no time", () => {
     const root = document.createElement("div");
