@@ -30,7 +30,9 @@ export type FurniturePiece =
   | "desk" | "chair" | "reception" | "meeting" | "waiting" | "coffee" | "cabinet" | "shelves" | "plant" | "hedge" | "door" | "entrance"
   | "windowH" | "windowV"
   // DG13: an interior wall, and more of an office building
-  | "wall" | "sofa" | "printer" | "stairs" | "elevator" | "toilet" | "sink";
+  | "wall" | "sofa" | "printer" | "stairs" | "elevator" | "toilet" | "sink"
+  // DG17: a bed (a single bed; wider, a double bed with two pillows)
+  | "bed";
 
 export type DeviceIcon = "router" | "switch" | "hub" | "pc" | "laptop" | "server" | "ap" | "printer" | "firewall" | "cloud" | "phone";
 
@@ -369,6 +371,8 @@ export const DIAGRAM_CATALOG: readonly KindSpec[] = Object.freeze([
       piece("cabinet", "خزانة ملفات", 44, 80, { turn: true, stretch: [34, 50] }), piece("shelves", "رفوف الأرشيف", 120, 80, { turn: true, stretch: [60, 60] }),
       piece("printer", "طابعة", 46, 40, { turn: true }), piece("stairs", "درج", 80, 120, { turn: true, stretch: [50, 60] }),
       piece("elevator", "مصعد", 70, 70, { stretch: [50, 50] }), piece("toilet", "مرحاض", 36, 48, { turn: true }), piece("sink", "مغسلة", 50, 36, { turn: true }),
+      // DG17: a bed seen from above, its head against the wall (wider than 100 px: two pillows, a double bed)
+      piece("bed", "سرير", 70, 110, { turn: true, stretch: [50, 80] }),
       piece("plant", "نبتة", 36, 44, { stretch: [24, 30] }), piece("hedge", "شجيرات", 120, 34, { turn: true, stretch: [40, 24] }),
       note,
       icon,

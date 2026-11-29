@@ -7,7 +7,7 @@ import {
 } from "./diagramDoc";
 import { contentBounds, edgePath, layoutNode, type EdgePath, type NodeBox } from "./diagramLayout";
 import { exampleDoc } from "./diagramExamples";
-import { EdgeShape, Lifeline, Markers, NodeShape } from "./diagramShapes";
+import { DiagramDrawing, EdgeShape, Lifeline, Markers, NodeShape } from "./diagramShapes";
 import { canCopyImage, copyPngToClipboard, diagramPng, diagramSvgMarkup, downloadBlob, embeddedFontCss } from "./diagramExport";
 import DiagramCanvas, { makeSelection, selectedEdges, type Selection } from "./DiagramCanvas";
 import { checkDiagram, type Finding, type FindingLevel } from "./diagramChecks";
@@ -125,7 +125,32 @@ function counted(n: number, one: string, two: string, few: string, many: string)
 }
 
 /** DG2 — «افحص المخطط»: the findings, each a button that selects what it is about. Notes for the learner: no mark, nothing sent. */
-/** DG14 — «نماذج جاهزة»: the templates of this kind, by project; one opens in place of the drawing (one «تراجع» takes it back). */
+/** DG17 — a template's picture, small, to choose by: the whole diagram drawn on paper, fitted to the card (aria-hidden: the card's text
+ *  names it). It keeps the SVG default fit and sets no `preserveAspectRatio`: the bundle guard counts that prop as a learning visual. */
+function TemplateThumb({ t }: { t: DiagramTemplate }) {
+  const prefix = useId().replace(/[^a-zA-Z0-9_-]/g, "") + "-t-";
+  const view = useMemo(() => {
+    const doc = t.build();
+    const boxes = new Map<string, NodeBox>();
+    for (const n of doc.nodes) { const b = layoutNode(doc, n); if (b) boxes.set(n.id, b); }
+    const paths = new Map<string, EdgePath>();
+    for (const e of doc.edges) { const p = edgePath(doc, e, boxes); if (p) paths.set(e.id, p); }
+    return { doc, boxes, paths, bounds: contentBounds(doc, boxes, 16) };
+  }, [t]);
+  if (!view.bounds) return null;
+  const { x, y, w, h } = view.bounds;
+  return (
+    <svg className="dgm-tpl-thumb eb-light-island" viewBox={`${x} ${y} ${w} ${h}`} aria-hidden="true" focusable="false"
+      data-testid={"diagram-template-thumb-" + t.id}>
+      <rect x={x} y={y} width={w} height={h} fill="#ffffff" />
+      <Markers prefix={prefix} />
+      <DiagramDrawing doc={view.doc} boxes={view.boxes} paths={view.paths} prefix={prefix} />
+    </svg>
+  );
+}
+
+/** DG14 — «نماذج جاهزة»: the templates of this kind, by project; one opens in place of the drawing (one «تراجع» takes it back). DG17: each
+ *  with its picture, to choose by. */
 function TemplatesPanel({ kind, onOpen, onClose }: { kind: DiagramKind; onOpen: (t: DiagramTemplate) => void; onClose: () => void }) {
   const list = templatesOf(kind);
   return (
@@ -134,11 +159,13 @@ function TemplatesPanel({ kind, onOpen, onClose }: { kind: DiagramKind; onOpen: 
         <p className="dgm-check-sum">نماذج جاهزة: {kindSpec(kind).label}</p>
         <button type="button" className="stt-btn" onClick={onClose}>إغلاق</button>
       </div>
-      <ul className="dgm-check-list">
+      <ul className="dgm-tpl-list">
         {list.map(t => (
           <li key={t.id}>
-            <button type="button" className="dgm-finding" onClick={() => onOpen(t)} data-testid={"diagram-template-" + t.id}>
-              <span className="dgm-finding-tag">{TEMPLATE_PROJECTS[t.project].label}</span><span>{TEMPLATE_PROJECTS[t.project].about}</span>
+            <button type="button" className="dgm-tpl-card" onClick={() => onOpen(t)} data-testid={"diagram-template-" + t.id}>
+              <TemplateThumb t={t} />
+              <span className="dgm-tpl-name">{TEMPLATE_PROJECTS[t.project].label}</span>
+              <span className="dgm-tpl-about">{TEMPLATE_PROJECTS[t.project].about}</span>
             </button>
           </li>
         ))}

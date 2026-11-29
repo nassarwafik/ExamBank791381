@@ -301,7 +301,9 @@ function orgChart(c: Ctx) {
 /** The furniture that stands inside a room or the building (not the plants and bushes outside, the doors or the windows). */
 const INDOOR = ["desk", "chair", "reception", "meeting", "waiting", "coffee", "cabinet", "shelves",
   // DG13
-  "sofa", "printer", "stairs", "elevator", "toilet", "sink"];
+  "sofa", "printer", "stairs", "elevator", "toilet", "sink",
+  // DG17
+  "bed"];
 type Rect = { x: number; y: number; w: number; h: number };
 /** How far two boxes cover each other, across and down (0 when they do not meet). */
 const cover = (a: Rect, b: Rect) => ({

@@ -1,5 +1,6 @@
 // DG15 «نماذج جاهزة» (docs/enterprise-diagram-editor-design.md §28) — the online store: sequence, activity, state, organisation chart;
 // DG16: the flowchart of an order's total and the plan of the store's building.
+// DG17: the objects of one order, where the store runs (deployment) and the store company's network (topology).
 
 import { build, type N } from "../diagramExamples";
 import { layoutNode } from "../diagramLayout";
@@ -102,4 +103,45 @@ export const STORE_MORE: readonly DiagramTemplate[] = [
     // the way in, then across the corridor to the manager's door: in right angles, clear of the walls
     return { ...d, edges: d.edges.map(e => ({ ...e, route: "ortho" as const })) };
   }),
+
+  // DG17 — one moment of the store: Sara's order 1001 with its two items, each of a product; the links follow the class diagram
+  // (a customer places orders, an order is made of items, each item is of one product)
+  T("object", "store", () => build("object", [
+    ["object", 60, 60, { name: "c1 : Customer", values: "customerId = 7\nname = \"Sara\"\nemail = \"sara@mail.com\"" }],
+    ["object", 440, 60, { name: "o1 : Order", values: "orderId = 1001\ndate = 2026-11-20\nstatus = Paid" }],
+    ["object", 260, 300, { name: "i1 : OrderItem", values: "quantity = 2\nunitPrice = 15.5" }],
+    ["object", 620, 300, { name: "i2 : OrderItem", values: "quantity = 1\nunitPrice = 40" }],
+    ["object", 260, 520, { name: "p1 : Product", values: "productId = 3\nname = \"Mouse\"\nprice = 15.5\nstock = 50" }],
+    ["object", 620, 520, { name: "p2 : Product", values: "productId = 8\nname = \"Keyboard\"\nprice = 40\nstock = 12" }]
+  ], [[1, 2, "link", "يطلب"], [2, 3, "link"], [2, 4, "link"], [3, 5, "link"], [4, 6, "link"]])),
+
+  // DG17 — where the store runs: the customer's browser and phone app, the web server (the web app and the orders service), the
+  // payment gateway outside the store, and the database server
+  T("deployment", "store", () => build("deployment", [
+    ["node", 40, 60, { name: "حاسوب الزبون" }, 240, 150], ["node", 40, 330, { name: "هاتف الزبون" }, 240, 150],
+    ["node", 380, 140, { name: "خادم الويب" }, 280, 260], ["node", 780, 40, { name: "بوابة الدفع (خارجية)" }, 260, 150],
+    ["node", 780, 300, { name: "خادم قاعدة البيانات" }, 260, 180],
+    ["component", 85, 130, { name: "المتصفح" }], ["component", 75, 400, { name: "تطبيق المتجر" }],
+    ["component", 425, 210, { name: "StoreWebApp" }], ["component", 425, 320, { name: "OrdersService" }],
+    ["component", 840, 110, { name: "PaymentAPI" }], ["database", 860, 370, { name: "StoreDB" }]
+  ], [[6, 8, "path", "HTTPS"], [7, 9, "path", "REST / HTTPS"], [8, 9, "dependency"], [9, 10, "path", "HTTPS (REST)"], [9, 11, "path", "SQL"]])),
+
+  // DG17 — the store company's network: the Internet, the router, the firewall with three legs (the outside, the DMZ with the web
+  // server, the inside trunk to the core switch, whose VLANs it routes); the servers' VLAN and the office VLAN with its Wi-Fi
+  T("topology", "store", () => build("topology", [
+    ["zone", 820, 300, { name: "DMZ 172.16.10.0/24" }, 300, 220],
+    ["zone", 40, 430, { name: "VLAN 20 Servers 192.168.20.0/24" }, 320, 220],
+    ["zone", 40, 700, { name: "VLAN 10 Office 192.168.10.0/24" }, 1200, 300],
+    ["cloud", 520, 20, { name: "Internet" }],
+    ["router", 520, 160, { name: "R1", details: "S0/0/0: 203.0.113.2/30\nG0/0: 10.0.0.1/30" }],
+    ["firewall", 520, 330, { name: "FW1", details: "G1/0: 10.0.0.2/30\nG1/1.10: 192.168.10.1\nG1/1.20: 192.168.20.1\nG1/2: 172.16.10.1" }],
+    ["server", 920, 380, { name: "WebServer", details: "172.16.10.10\nHTTPS 443" }],
+    ["switch", 520, 560, { name: "SW-Core", details: "VLAN 10, 20" }],
+    ["server", 150, 550, { name: "DBServer", details: "192.168.20.10\nSQL 1433" }],
+    ["pc", 135, 765, { name: "PC1", details: "192.168.10.11" }], ["pc", 385, 825, { name: "PC2", details: "192.168.10.12" }],
+    ["printer", 645, 825, { name: "Printer1", details: "192.168.10.50" }], ["ap", 890, 765, { name: "AP1", details: "SSID: Store-WiFi\n192.168.10.5" }],
+    ["laptop", 1080, 730, { name: "Laptop1", details: "192.168.10.21" }], ["phone", 1080, 880, { name: "Phone1", details: "192.168.10.22" }]
+  ], [[4, 5, "serial", "", "", "S0/0/0"], [5, 6, "copper", "", "G0/0", "G1/0"], [6, 7, "copper", "", "G1/2", "NIC"], [6, 8, "copper", "", "G1/1", "G0/1"],
+    [8, 9, "fiber", "", "G0/2", ""], [8, 10, "copper", "", "Fa0/1", ""], [8, 11, "copper", "", "Fa0/2", ""], [8, 12, "copper", "", "Fa0/3", ""],
+    [8, 13, "copper", "", "Fa0/4", ""], [13, 14, "wireless"], [13, 15, "wireless"]])),
 ];

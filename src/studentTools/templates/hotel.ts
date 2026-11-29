@@ -1,4 +1,4 @@
-// DG15 «نماذج جاهزة» (docs/enterprise-diagram-editor-design.md §28) — a hotel: all nine kinds (DG16: and the flowchart and the floor plan).
+// DG15 «نماذج جاهزة» (docs/enterprise-diagram-editor-design.md §28) — a hotel: all nine kinds (DG16: and the flowchart and the floor plan; DG17: the object, deployment and topology diagrams).
 
 import { build, type N } from "../diagramExamples";
 import { layoutNode } from "../diagramLayout";
@@ -119,7 +119,7 @@ export const HOTEL: readonly DiagramTemplate[] = [
     // a guest room: its bed, a small table, and its bathroom in the bottom left corner — two interior walls, a door into it in its
     // right wall, a sink and a toilet
     const guest = (x: number): N[] => [
-      ["sofa", x + 145, 130, { name: "سرير" }, 110, 80], ["coffee", x + 40, 140, {}, 60, 34],
+      ["bed", x + 145, 130, { name: "سرير" }, 110, 80], ["coffee", x + 40, 140, {}, 60, 34],
       ["wall", x + 4, 206, {}, 93, 8], ["wall", x + 80, 214, { turn: "90" }, 8, 48],
       ["door", x + 47, 264, { turn: "90" }], ["sink", x + 6, 218], ["toilet", x + 8, 262]
     ];
@@ -143,4 +143,54 @@ export const HOTEL: readonly DiagramTemplate[] = [
     const at = (type: string) => nodes.findIndex(n => n[0] === type) + 1;
     return build("floorPlan", nodes, [[at("entrance"), at("reception"), "walk"], [at("reception"), at("elevator"), "walk"]]);
   }),
+  // DG17 — one guest's two bookings at a moment in time: the first room paid for, the second's invoice still open; the bookings in the
+  // middle column, the guest on their left, their rooms on their right, each invoice under its booking
+  T("object", "hotel", () => build("object", [
+    ["object", 60, 240, { name: "g1 : Guest", values: "guestId = 7\nname = \"Sara\"\nphone = \"0791234567\"" }],
+    ["object", 420, 40, { name: "b1 : Booking", values: "bookingId = 1001\ncheckIn = 2026-12-01\ncheckOut = 2026-12-04" }],
+    ["object", 800, 40, { name: "r101 : Room", values: "number = 101\ntype = Double\npricePerNight = 80.0" }],
+    ["object", 420, 240, { name: "inv1 : Invoice", values: "invoiceId = 501\ntotal = 278.4\npaid = true" }],
+    ["object", 800, 240, { name: "pay1 : Payment", values: "amount = 278.4\ndate = 2026-12-04\nmethod = \"Card\"" }],
+    ["object", 420, 440, { name: "b2 : Booking", values: "bookingId = 1002\ncheckIn = 2026-12-01\ncheckOut = 2026-12-02" }],
+    ["object", 800, 440, { name: "r102 : Room", values: "number = 102\ntype = Single\npricePerNight = 50.0" }],
+    ["object", 420, 640, { name: "inv2 : Invoice", values: "invoiceId = 502\ntotal = 58.0\npaid = false" }]
+  ], [[1, 2, "link", "يحجز"], [1, 6, "link", "يحجز"], [2, 3, "link"], [2, 4, "link"], [4, 5, "link"], [6, 7, "link"], [6, 8, "link"]])),
+  // DG17 — where the booking system runs: the guests' devices and the reception's PC on the left, the web server in the middle, the
+  // payment gateway and the database on the right, the key-card controller beside the reception
+  T("deployment", "hotel", () => build("deployment", [
+    ["node", 40, 40, { name: "حاسوب النزيل" }, 240, 150], ["node", 40, 240, { name: "هاتف النزيل" }, 240, 150],
+    ["node", 40, 440, { name: "حاسوب الاستقبال" }, 240, 150], ["node", 380, 40, { name: "خادم الويب" }, 300, 440],
+    ["node", 800, 60, { name: "بوابة الدفع" }, 260, 150], ["node", 800, 300, { name: "خادم قاعدة البيانات" }, 260, 180],
+    ["node", 380, 540, { name: "وحدة التحكم بالأقفال" }, 300, 150],
+    ["component", 75, 110, { name: "المتصفح" }], ["component", 75, 310, { name: "تطبيق الفندق" }], ["component", 75, 510, { name: "برنامج الاستقبال" }],
+    ["component", 430, 110, { name: "HotelWebSite" }, 200], ["component", 430, 380, { name: "BookingService" }, 200],
+    ["component", 850, 130, { name: "PaymentAPI" }, 160], ["database", 880, 370, { name: "HotelDB" }],
+    ["component", 430, 610, { name: "KeyCardController" }, 200]
+  ], [[8, 11, "path", "HTTPS"], [9, 12, "path", "HTTPS"], [10, 12, "path", "HTTPS"], [11, 12, "dependency"], [12, 13, "path", "HTTPS"],
+    [12, 14, "path", "SQL"], [10, 15, "path", "TCP"]])),
+  // DG17 — the hotel's network: the Internet, the router, the firewall and a layer-3 core switch in one column; on each side of the
+  // core switch a zone with its own switch: the staff LAN (VLAN 10) with the reception, the back office, the printer and the server
+  // round its switch, and the guests' Wi-Fi (VLAN 20) with three access points and the guests' laptops and phones
+  T("topology", "hotel", () => build("topology", [
+    ["zone", 30, 560, { name: "شبكة الموظفين VLAN 10: 192.168.10.0/24" }, 670, 480],
+    ["zone", 900, 540, { name: "Wi-Fi النزلاء VLAN 20: 192.168.20.0/24" }, 720, 600],
+    ["cloud", 765, 75, { name: "Internet" }], ["router", 725, 279, { name: "R1", details: "S0/0/0: 203.0.113.2/30\nG0/0: 10.0.0.1/30" }],
+    ["firewall", 730, 499, { name: "FW1", details: "outside: 10.0.0.2/30\ninside: 10.0.1.1/30" }],
+    ["switch", 760, 717, { name: "CoreSW", details: "10.0.1.2/30" }],
+    ["switch", 430, 726, { name: "SW-Staff" }],
+    ["pc", 228, 607, { name: "RecPC1", details: "192.168.10.11" }], ["pc", 198, 717, { name: "RecPC2", details: "192.168.10.12" }],
+    ["pc", 263, 872, { name: "OfficePC", details: "192.168.10.20" }], ["printer", 475, 929, { name: "Printer1", details: "192.168.10.30" }],
+    ["server", 588, 817, { name: "Server1", details: "192.168.10.100" }],
+    ["switch", 1024, 726, { name: "SW-Guest" }],
+    ["ap", 982, 877, { name: "AP1", details: "192.168.20.2" }], ["ap", 1242, 877, { name: "AP2", details: "192.168.20.3" }],
+    ["ap", 1422, 680, { name: "AP3", details: "192.168.20.4" }],
+    ["laptop", 910, 1027, { name: "Laptop1", details: "192.168.20.101" }], ["phone", 1040, 1027, { name: "Phone1", details: "192.168.20.102" }],
+    ["laptop", 1170, 1027, { name: "Laptop2", details: "192.168.20.103" }], ["phone", 1300, 1027, { name: "Phone2", details: "192.168.20.104" }],
+    ["laptop", 1380, 877, { name: "Laptop3", details: "192.168.20.105" }], ["phone", 1500, 877, { name: "Phone3", details: "192.168.20.106" }]
+  ], [[3, 4, "serial", "", "", "S0/0/0"], [4, 5, "copper", "", "G0/0", "G1/1"], [5, 6, "copper", "", "G1/2", "G0/1"],
+    [6, 7, "cross", "", "G0/2", "G0/1"], [6, 13, "fiber", "", "G0/3", "G0/1"],
+    [7, 8, "copper", "", "Fa0/1", ""], [7, 9, "copper", "", "Fa0/2", ""], [7, 10, "copper", "", "Fa0/3", ""], [7, 11, "copper", "", "Fa0/4", ""],
+    [7, 12, "copper", "", "Fa0/5", ""],
+    [13, 14, "copper", "", "Fa0/1", ""], [13, 15, "copper", "", "Fa0/2", ""], [13, 16, "copper", "", "Fa0/3", ""],
+    [14, 17, "wireless"], [14, 18, "wireless"], [15, 19, "wireless"], [15, 20, "wireless"], [16, 21, "wireless"], [16, 22, "wireless"]])),
 ];

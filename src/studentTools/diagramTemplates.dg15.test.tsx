@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 // DG15 — more «نماذج جاهزة» (docs/enterprise-diagram-editor-design.md §28): the library, the store and the clinic in four more kinds
 // (sequence, activity, state, organisation chart), and two new projects — a school and a hotel — in all nine kinds.
-//   • the set: nine kinds, five projects, every project in every kind, in the projects' order; none for the other kinds;
+//   • the set: (DG17) all fourteen kinds, five projects, every project in every kind, in the projects' order;
 //   • the same system across the notations: each project's own actor in its use case, class, ERD, DSD, DFD and sequence diagrams;
 //   • each template (all of them, DG14's too): a valid diagram, read back the same, no «افحص المخطط» finding, nothing overlapping,
 //     on the page, every arrow drawn; an organisation chart arranged as «رتّب الشجرة» leaves it.
@@ -15,7 +15,8 @@ import { treeLayout } from "./orgChart";
 import { TEMPLATE_PROJECTS, TEMPLATES, templatesOf } from "./diagramTemplates";
 
 // DG16 added the flowchart and the building plan, at the owner's request
-const KINDS: readonly DiagramKind[] = ["useCase", "class", "erd", "dsd", "dfd", "sequence", "activity", "state", "orgChart", "flowchart", "floorPlan"];
+// DG17 added the object, deployment and topology diagrams: every kind has templates
+const KINDS: readonly DiagramKind[] = ["useCase", "class", "erd", "dsd", "dfd", "sequence", "activity", "state", "orgChart", "flowchart", "floorPlan", "object", "deployment", "topology"];
 const PROJECTS = ["library", "store", "clinic", "school", "hotel"] as const;
 const ACTOR: Readonly<Record<(typeof PROJECTS)[number], RegExp>> = {
   library: /العضو|Member/, store: /الزبون|Customer/, clinic: /المريض|Patient/, school: /الطالب|Student/, hotel: /النزيل|Guest/
@@ -25,7 +26,7 @@ const sizesOf = (d: DiagramDoc) => new Map([...boxesOf(d)].map(([id, b]) => [id,
 const names = (d: DiagramDoc) => d.nodes.map(n => n.text.name ?? "").filter(Boolean).sort();
 
 describe("the set", () => {
-  it("five projects, eleven kinds, every project in every kind, in the projects' order; none for the other kinds", () => {
+  it("five projects, all fourteen kinds, every project in every kind, in the projects' order", () => {
     expect(Object.keys(TEMPLATE_PROJECTS)).toEqual([...PROJECTS]);
     expect(TEMPLATES).toHaveLength(PROJECTS.length * KINDS.length);
     expect(new Set(TEMPLATES.map(t => t.id)).size).toBe(TEMPLATES.length);
