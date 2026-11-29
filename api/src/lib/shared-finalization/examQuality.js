@@ -7,6 +7,7 @@ exports.compositeTargetKeyIssues = compositeTargetKeyIssues;
 exports.compositeEffectiveIdIssues = compositeEffectiveIdIssues;
 const questionTypeValidation_1 = require("./questionTypeValidation");
 const codeStimulus_1 = require("./codeStimulus");
+const assessmentActivityConfig_1 = require("./assessmentActivityConfig");
 const scenarioSource_1 = require("./scenarioSource");
 const questionTypeCatalog_1 = require("./questionTypeCatalog");
 const examBuilderState_1 = require("./examBuilderState");
@@ -148,6 +149,8 @@ function validateQuestion(q, sectionLabel, section, add) {
     }
     for (const i of (0, codeStimulus_1.codeStimulusIssues)(q))
         add("error", i.code, "سؤال " + disp + " في «" + sectionLabel + "»: " + i.message, where);
+    if ((0, assessmentActivityConfig_1.assessmentActivityConfigReadable)(q.activity) === false)
+        add("warning", "ACTIVITY_CONFIG_UNREADABLE", "سؤال " + disp + " في «" + sectionLabel + "»: إعدادات النشاط التفاعلي لا تُقرأ — سيرى الطالب بديلًا ثابتًا بدل المحاكاة.", where);
     if (q.assetRequest !== undefined)
         add("error", "AI_ASSET_REQUEST_UNRESOLVED", "سؤال " + disp + " في «" + sectionLabel + "» يحتاج إلى صورة لم تُرفق بعد" + (q.assetRequest && typeof q.assetRequest.description === "string" ? ": " + q.assetRequest.description.slice(0, 300) : "") + ". أرفق الصورة ثم أزل طلب الصورة.", where);
     if (q.presentationType === "compound") {

@@ -106,7 +106,7 @@ function studentItemView(itemId, item, ctx) {
   const questions = questionsOf(item);
   return {
     item: { itemId, label: item.label, moduleId: item.moduleId, questionCount: questions.length, totalMarks: questions.reduce((n, q) => n + Number(q.marks || 0), 0) },
-    exam: sanitizeExamForStudent(item.examSnapshot, ctx),
+    exam: sanitizeExamForStudent(item.examSnapshot, { ...(ctx || {}), activityContext: "training" }),   // SIM-1: a unit's self-study practice
   };
 }
 

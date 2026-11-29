@@ -11,7 +11,8 @@ import { verifySignedAssetParams } from "../src/lib/builder-auth.js";
 
 process.env.BUILDER_SESSION_SECRET = process.env.BUILDER_SESSION_SECRET || "test-signing-secret-13b";
 const blueprint = { schemaVersion: 1, subject: { id: "physics", label: "الفيزياء" }, topics: [{ id: "MOTION", label: "الحركة" }], objectives: [{ id: "o1", label: "يحسب", topicId: "MOTION" }], constraints: [{ id: "c1", dimension: "topic", ref: "MOTION", metric: "marks", unit: "percent", target: 40 }], targets: { totalMarks: 50 } };
-const activity = { id: "act-1", kind: "simulation", key: "projectile", version: 1, title: "محاكاة المقذوف", description: "غيّر الزاوية", config: { angle: 45, speed: 20, labels: ["أ", "ب"] } };
+// SIM-1: an APPROVED identity (its config is forwarded live), so secret stripping is proven on a config a student really receives.
+const activity = { id: "act-1", kind: "simulation", key: "ds-trace", version: 1, title: "محاكاة المقذوف", description: "غيّر الزاوية", config: { angle: 45, speed: 20, labels: ["أ", "ب"] } };
 const hostileActivity = { ...activity, assessmentSafe: true, trusted: true, component: "Evil", module: "../x", load: "import('x')", src: "http://e", html: "<script>", config: { angle: 45, answer: "SECRET-ANS", correctOptionIndex: 2, nested: { solution: "S", ok: 1 }, hint: "H" } };
 const exam = () => ({
   examId: "e1", title: "t", schemaVersion: 2, blueprint,
@@ -46,7 +47,7 @@ describe("F5 — teacher planning data never reaches the student", () => {
   });
   it("an activity descriptor reaches the student as data only: allowlisted fields, trust claims and executable fields dropped, secret-looking config keys stripped recursively (question, part and stimulus scope)", () => {
     const s = sanitizeExamForStudent(exam());
-    const expected = { id: "act-1", kind: "simulation", key: "projectile", version: 1, title: "محاكاة المقذوف", description: "غيّر الزاوية", config: { angle: 45, nested: { ok: 1 } } };
+    const expected = { id: "act-1", kind: "simulation", key: "ds-trace", version: 1, title: "محاكاة المقذوف", description: "غيّر الزاوية", config: { angle: 45, nested: { ok: 1 } } };
     expect(s.sections[0].questions[0].activity).toEqual(expected);
     expect(s.sections[0].stimuli.g1.activity).toEqual(expected);
     expect(s.sections[0].questions[1].parts[0].activity).toEqual(activity);

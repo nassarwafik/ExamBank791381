@@ -91,7 +91,7 @@ async function handler(request,deps={},obs=null){
    if(target&&!(await classAccessible(n=>dl(c,n),target.classId,tenant)))return {status:404,jsonBody:{ok:false,error:"الواجب غير موجود."}};
   }
   if(action==="create"){
-   const classId=String(b.classId||"").trim(),title=String(b.title||"").trim(),instructions=String(b.instructions||"").trim();let exam=cleanExam(b.examSnapshot),source=null;
+   const classId=String(b.classId||"").trim(),title=String(b.title||"").trim(),instructions=String(b.instructions||"").trim();let exam=cleanExam(b.examSnapshot),source=null,activityContext="";
    if(!classId||!title)return {status:400,jsonBody:{ok:false,error:"الصف وعنوان الواجب مطلوبان."}};
    // Tadris+ P6-C — `libraryRef: { itemId }` (owner decision D8): the snapshot is the SERVER's frozen library item, answer keys
    // included, so a teacher never needs (or sees) the keys to assign it and grading is exactly what it was. Any examSnapshot the
@@ -108,6 +108,10 @@ async function handler(request,deps={},obs=null){
     // Tadris+ P6-E — an imported exam follows its audience for every session (also where the bundled library is not narrowed).
     if(!bank&&IMPORTED_ID.test(itemId)){let seen;try{seen=await importedLibraryFilter(c,auth.user,{...deps,container:c})}catch{return libraryAccessUnavailable()}if(!seen(itemId))return {status:404,jsonBody:{ok:false,code:"LIBRARY_ITEM_NOT_FOUND",error:"العنصر غير موجود في المكتبة."}}}
     exam=cleanExam(entry.value.examSnapshot);source={kind:"library",itemId,etag:String(entry.etag||"")};
+    // Phase SIM-1 — a library item published as «تدريب» is delivered in the TRAINING activity context, one published as «امتحان»
+    // in the EXAM context (src/assessmentActivityPolicy.ts). Stamped once, server-side, from the library's own record; the browser
+    // cannot claim it. A bundled item without the field leaves it to the exam's own cover.
+    if(entry.value.activityType==="training"||entry.value.activityType==="exam")activityContext=entry.value.activityType;
    }else if(auth.user&&auth.user.am==="managed"){   // like requireCapability: only a managed session is evaluated
     const own=await authorize(auth.user,"assignments.assignment.create",{...deps,container:c},obs);
     if(!own.allowed&&own.decision!=="unavailable")return {status:403,headers:{"Cache-Control":"no-store"},jsonBody:{ok:false,code:"READY_ASSIGNMENTS_ONLY",error:"حسابك يسمح بإسناد الواجبات الجاهزة من المكتبة فقط."}};
@@ -166,7 +170,7 @@ async function handler(request,deps={},obs=null){
    // Phase 7A: strict / pausable attempts need the per-attempt epoch → attemptModelVersion 3. A continuous assignment
    // stays on model 2, i.e. EXACTLY the pre-7A lifecycle. The policy is persisted on the document and never changed
    // afterwards (there is no edit action — historical assignments keep theirs).
-   const a={schemaVersion:2,attemptModelVersion:attemptPolicy==="continuous"?2:3,attemptPolicy,resultsRelease,...(late.value?{latePolicy:late.value}:{}),assignmentId,classId,className:String(classroom.name||""),title,instructions,status:b.publish===true?"published":"draft",...(b.publish===true?{publishedAt:now}:{}),openAt,dueAt,maxAttempts,durationMinutes:dur.value,sourceExamId:String(exam.examId||""),sourceExamTitle:String(exam.title||title),questionCount:stats.questionCount,totalMarks:stats.totalMarks,examSnapshot:exam,...(source?{source}:{}),createdBy:String(auth.user?.sub||"teacher"),createdAt:now,updatedAt:now};
+   const a={schemaVersion:2,attemptModelVersion:attemptPolicy==="continuous"?2:3,attemptPolicy,resultsRelease,...(activityContext?{activityContext}:{}),...(late.value?{latePolicy:late.value}:{}),assignmentId,classId,className:String(classroom.name||""),title,instructions,status:b.publish===true?"published":"draft",...(b.publish===true?{publishedAt:now}:{}),openAt,dueAt,maxAttempts,durationMinutes:dur.value,sourceExamId:String(exam.examId||""),sourceExamTitle:String(exam.title||title),questionCount:stats.questionCount,totalMarks:stats.totalMarks,examSnapshot:exam,...(source?{source}:{}),createdBy:String(auth.user?.sub||"teacher"),createdAt:now,updatedAt:now};
    // Phase 12E-B — STRICT: the published pointer exists BEFORE the published document does. If the index cannot be
    // updated the assignment is NOT created (retryable); a later failure of the upload below only leaves a harmless
    // stale pointer (readers ignore a missing document). A draft is never indexed.

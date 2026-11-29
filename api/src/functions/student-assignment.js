@@ -17,7 +17,9 @@ const PREFIX="platform/assignments/",SUB_PREFIX="platform/submissions/";
 // Bank image URLs are signed at DELIVERY time (never the authoring-time credential persisted with the snapshot); the
 // sanitizer runs LAST so hidden media / answer keys can never be reintroduced by hydration.
 // Phase 19B — `generation` = the server-owned parametric identity of the attempt being delivered (see deliveryGeneration below).
-function studentExam(v,generation){return sanitizeExamForStudent(hydrateBankAssets(v),generation)}
+// Phase SIM-1 — the activity context: the assignment's own server-stamped "training" / "exam" (from the library item it was made
+// from), else the sanitizer reads the exam's cover (src/assessmentActivityPolicy.ts examActivityContext).
+function studentExam(v,generation,a){const ac=a&&(a.activityContext==="training"||a.activityContext==="exam")?a.activityContext:undefined;return sanitizeExamForStudent(hydrateBankAssets(v),{...(generation||{}),...(ac?{activityContext:ac}:{})})}
 // Phase 19B — the attempt a delivery belongs to: the ACTIVE attempt's number (live, draft or expired — the same number the grader
 // will use), else the next attempt (completed attempts + 1, exactly what a legacy untimed lazy save / submit stamps). The student id
 // is the authenticated session's; the assignment id is the storage path. Same attempt ⇒ same instance across refresh / pause / resume.
@@ -80,7 +82,7 @@ async function handler(request,deps={},obs=null){
   // (requiresStart false) keeps its historical behavior and receives the full exam immediately.
   if(ts.requiresStart&&(!ts.activeAttempt||ts.activeAttempt.status==="paused")){return {status:200,jsonBody:{ok:true,assignment:preStartAssignment(a,ts.timed,ts.attemptPolicy)}}}
   const effectiveDueAt=av.effectiveDueAt;
-  return {status:200,jsonBody:{ok:true,assignment:{assignmentId:a.assignmentId,title:a.title,instructions:a.instructions,openAt:a.openAt||"",dueAt:a.dueAt||"",effectiveDueAt,maxAttempts:Math.max(1,Number(a.maxAttempts||1)),durationMinutes:Number(a.durationMinutes||0),sourceExamTitle:a.sourceExamTitle||"",questionCount:Number(a.questionCount||0),totalMarks:Number(a.totalMarks||0),attemptPolicy:ts.attemptPolicy,exam:studentExam(a.examSnapshot,deliveryGeneration(id,student.userId,s,ts))}}};
+  return {status:200,jsonBody:{ok:true,assignment:{assignmentId:a.assignmentId,title:a.title,instructions:a.instructions,openAt:a.openAt||"",dueAt:a.dueAt||"",effectiveDueAt,maxAttempts:Math.max(1,Number(a.maxAttempts||1)),durationMinutes:Number(a.durationMinutes||0),sourceExamTitle:a.sourceExamTitle||"",questionCount:Number(a.questionCount||0),totalMarks:Number(a.totalMarks||0),attemptPolicy:ts.attemptPolicy,exam:studentExam(a.examSnapshot,deliveryGeneration(id,student.userId,s,ts),a)}}};
  }catch(e){obs?.logError("student.assignment.error",e);return {status:500,jsonBody:{ok:false,error:"تعذر فتح الواجب حاليًا."}}}
 }
 app.http("studentAssignment",{methods:["GET"],authLevel:"anonymous",route:"student-assignment/{assignmentId}",handler:withObservability("student-assignment",handler)});

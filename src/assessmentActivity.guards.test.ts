@@ -6,7 +6,7 @@ const read = (f: string) => readFileSync(f, "utf8");
 const code = (src: string) => src.split("\n").filter(l => { const t = l.trim(); return !(t.startsWith("//") || t.startsWith("/*") || t.startsWith("*")); }).join("\n");
 
 describe("no arbitrary code execution in the assessment activity modules", () => {
-  const files = ["src/assessmentActivity.ts", "src/AssessmentActivityContext.tsx", "src/AssessmentActivityHost.tsx", "src/assessmentBlueprint.ts", "src/assessmentTypes.ts"];
+  const files = ["src/assessmentActivity.ts", "src/AssessmentActivityContext.tsx", "src/AssessmentActivityHost.tsx", "src/assessmentBlueprint.ts", "src/assessmentTypes.ts", "src/assessmentActivityPolicy.ts", "src/assessmentActivityConfig.ts"];
   it("never uses eval / new Function / script injection / content-driven dynamic import", () => {
     for (const f of files) {
       const src = code(read(f));
