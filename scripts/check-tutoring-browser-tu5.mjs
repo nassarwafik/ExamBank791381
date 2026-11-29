@@ -24,6 +24,14 @@
 //   9. axe-core (WCAG 2.1 A/AA): no serious or critical violation inside the tutoring parts;
 //  10. at 390 and 834 px (touch): every visible control of the tutoring parts is at least 44 × 44 px (WCAG 2.5.8 / the L.8 rule);
 //  11. dark: the tutoring parts have no light background left (each background's luminance is below the page text's).
+// TU8 (docs/enterprise-individual-tutoring-tu-plan.md §14), once each at 1280 px after the screens above:
+//  12. the student submits the revision through the exam page (graded 5/5: the accepted question keeps its mark);
+//  13. the teacher's timeline chains «المحاولة 1: 2/5 ← تعديل الجولة 1: 5/5»; a SECOND round is returned from the revision attempt
+//      (4 rounds left); the student's card, «مطلوب الآن» and banner name «الجولة 2» and the right question;
+//  14. the teacher finishes the lesson with a summary and a note for the student; the student reads «تمّت», the summary and her own
+//      note in «حصصي», never the teacher's private note;
+//  15. a composite question: returned from the review page; inside the revision attempt it shows the teacher's comment on its PART,
+//      and the other question is accepted with its choices disabled.
 //
 // Tools are measuring instruments, not project dependencies: PLAYWRIGHT_CORE_DIR and AXE_CORE_DIR each name a directory whose
 // node_modules holds playwright-core / axe-core; CHROMIUM_PATH the browser. Output: HARNESS_OUT/<LABEL>/record.json (+ screenshots).
@@ -288,7 +296,7 @@ for (const vp of VIEWPORTS) {
   if (!returned) {
     const boxes = await panel.evaluate(el => [...el.querySelectorAll("input[type=checkbox]")].map(b => ({ checked: b.checked, label: (b.closest("label")?.textContent || "").trim().replace(/\s+/g, " ") })));
     check("return panel " + at, boxes.length === 2 && !boxes[0].checked && boxes[1].checked, "one checkbox per question, the one short of full marks ticked (" + boxes.map(b => (b.checked ? "☑ " : "☐ ") + b.label.slice(0, 24)).join(" | ") + ")");
-    check("return panel " + at, /5/.test(await panel.innerText()), "the rounds left are shown (5)");
+    check("return panel " + at, /المتبقي: 5 من 5 جولات/.test(await panel.innerText()), "the rounds left read «المتبقي: 5 من 5 جولات»");
   } else {
     const openText = (await panel.innerText()).replace(/\s+/g, " ");
     check("return panel " + at, /الجولة 1/.test(openText) && !(await panel.locator("input[type=checkbox]").count()), "the open request is shown, round 1 («" + openText.slice(0, 80) + "»)");
@@ -411,6 +419,153 @@ for (const vp of VIEWPORTS) {
   await ctx.close();
 }
 if (!revising) fail("revision", "the revision attempt never started");
+
+// ── TU8: deeper journeys, once each at 1280 px (or the last screen of a subset) ────────────────────────────────────────────────
+// They run after every screen above, so nothing they change is seen by an earlier check.
+const deepVp = VIEWPORTS.find(v => actOn(v.key));
+const flushLocal = page => page.waitForTimeout(400);
+
+// D1 — the student submits the running revision (answers question 2 right), through the real exam page.
+{
+  const at = "@" + deepVp.key + " (TU8 submit)";
+  console.log("student submits the revision " + at);
+  const { ctx, page } = await openTasks(deepVp);
+  await page.locator(".eb-sp-task", { hasText: TITLE }).first().locator(".eb-sp-task-action").click();
+  await page.locator(".iex-revision-q").first().waitFor({ timeout: 20000 });
+  await page.getByRole("button", { name: /^التالي/ }).first().click();
+  await page.waitForFunction(() => /is-returned/.test(document.querySelector(".iex-revision-q")?.className || ""), null, { timeout: 10000 });
+  await page.locator(".iex-option", { hasText: /^\s*7\s*$/ }).first().click();
+  await page.getByRole("button", { name: /مراجعة الإجابات/ }).first().click();
+  await page.locator(".iex-submit").click();
+  await page.getByRole("button", { name: "تسليم الآن" }).click();
+  const result = page.locator(".iex-result-card");
+  await result.waitFor({ timeout: 20000 });
+  const resultText = (await result.innerText()).replace(/\s+/g, " ");
+  check("revision submitted " + at, /تم تسليم المحاولة 2/.test(resultText) && /5\s*\/\s*5/.test(resultText), "the revision attempt is submitted and graded 5/5 (the accepted question kept its mark) («" + resultText.slice(0, 70) + "»)");
+  check("revision submitted " + at, !(await page.locator(".iex-revision-banner").count()), "no revision banner once the round is closed");
+  await shot(page, "student-revision-done-" + deepVp.key);
+  await ctx.close();
+}
+
+// D2 — the teacher's timeline shows the chain, and a SECOND round is returned from the revision attempt.
+{
+  const at = "@" + deepVp.key + " (TU8 round 2)";
+  console.log("teacher returns a second round " + at);
+  const { ctx, page } = await openClass(deepVp);
+  const chain = (await page.locator(".eb-tu-timeline").innerText()).replace(/\s+/g, " ");
+  check("round 2 " + at, /المحاولة 1: 2\/5/.test(chain) && /تعديل الجولة 1: 5\/5/.test(chain), "the timeline chains «المحاولة 1: 2/5 ← تعديل الجولة 1: 5/5» («" + chain.slice(0, 140) + "»)");
+  const chips = page.locator(".eb-tu-tl-chain .eb-chip-button", { hasText: "تعديل الجولة 1" });
+  await chips.first().click();
+  const panel = page.locator(RETURN_PANEL);
+  await panel.waitFor({ timeout: 20000 });
+  const panelText = (await panel.innerText()).replace(/\s+/g, " ");
+  check("round 2 " + at, /المتبقي: 4 من 5 جولات/.test(panelText) && (await panel.locator("input[type=checkbox]").count()) === 2, "the revision attempt can be returned again, 4 rounds left («" + panelText.slice(0, 90) + "»)");
+  const boxes = panel.locator("input[type=checkbox]");
+  if (!(await boxes.nth(0).isChecked())) await boxes.nth(0).check();       // the full-mark questions are not pre-ticked: choose question 1
+  if (await boxes.nth(1).isChecked()) await boxes.nth(1).uncheck();
+  await panel.getByRole("button", { name: /^إرجاع الأسئلة المحددة للتعديل/ }).click();
+  await page.getByRole("dialog", { name: /إرجاع للتعديل؟/ }).getByRole("button", { name: "إرجاع للتعديل" }).click();
+  await page.waitForFunction(sel => /الجولة 2/.test(document.querySelector(sel)?.textContent || ""), RETURN_PANEL, { timeout: 15000 }).catch(() => {});
+  check("round 2 " + at, /أُرجعت للتعديل · الجولة 2 من 5/.test(await panel.innerText()), "the open request reads «أُرجعت للتعديل · الجولة 2 من 5»");
+  await shot(page, "teacher-round2-" + deepVp.key);
+  await page.locator(".review-top").getByRole("button", { name: "إغلاق" }).click();
+  await page.locator(".review-overlay").waitFor({ state: "detached", timeout: 10000 });
+  await page.waitForFunction(() => /الجولة 2/.test(document.querySelector(".eb-tu-timeline")?.textContent || ""), null, { timeout: 15000 }).catch(() => {});
+  check("round 2 " + at, /أُرجعت للتعديل \(الجولة 2\)/.test(await page.locator(".eb-tu-timeline").innerText()), "the timeline says «أُرجعت للتعديل (الجولة 2)»");
+  await ctx.close();
+}
+
+// D3 — the student sees round 2: the card, «مطلوب الآن» and the banner name it, and question 1 is the one to revise.
+{
+  const at = "@" + deepVp.key + " (TU8 round 2)";
+  console.log("student sees round 2 " + at);
+  const { ctx, page } = await openTasks(deepVp);
+  const now = (await page.locator(".eb-sp-lessons-now").innerText()).replace(/\s+/g, " ");
+  check("round 2 " + at, /الجولة 2/.test(now), "«مطلوب الآن» names round 2 («" + now.slice(0, 90) + "»)");
+  const card = page.locator(".eb-sp-task", { hasText: TITLE }).first();
+  check("round 2 " + at, /أُعيدت للتعديل/.test(await card.innerText()) && (await card.locator(".eb-sp-task-action").innerText()).trim() === "ابدأ التعديل", "the card is returned again with «ابدأ التعديل»");
+  await card.locator(".eb-sp-task-action").click();
+  const banner = page.locator(".iex-revision-banner");
+  await banner.waitFor({ timeout: 20000 });
+  const text = (await banner.innerText()).replace(/\s+/g, " ");
+  check("round 2 " + at, /\(الجولة 2\)/.test(text) && /عدّل السؤال 1 فقط/.test(text), "the banner reads round 2 and question 1 («" + text.slice(0, 90) + "»)");
+  await screen(page, deepVp, "round 2 banner " + at, ".iex-revision-banner");
+  await ctx.close();
+}
+
+// D4 — the teacher finishes the lesson with a summary and a note for the student; the student reads both in «حصصي».
+{
+  const at = "@" + deepVp.key + " (TU8 finish)";
+  console.log("teacher finishes the lesson " + at);
+  const { ctx, page } = await openClass(deepVp);
+  await page.locator(".eb-tu-lesson").first().getByRole("button", { name: "إنهاء الحصة" }).click();
+  const dialog = page.getByRole("dialog", { name: /إنهاء الحصة/ });
+  await dialog.waitFor({ timeout: 10000 });
+  await dialog.getByLabel("ملخص الحصة للطلاب").fill("راجعنا جدول الضرب والأعداد الأولية.");
+  await dialog.getByLabel("سارة الخطيب").fill("أحسنتِ في السؤال الثاني.");
+  await screen(page, deepVp, "finish dialog " + at, ".eb-lesson-form");
+  await dialog.getByRole("button", { name: "حفظ وإنهاء الحصة" }).click();
+  await dialog.waitFor({ state: "detached", timeout: 15000 });
+  const lessonNow = (await page.locator(".eb-tu-lesson").first().innerText()).replace(/\s+/g, " ");
+  check("finish " + at, /تمّت/.test(lessonNow) && /راجعنا جدول الضرب/.test(lessonNow), "the lesson reads «تمّت» with its summary («" + lessonNow.slice(0, 80) + "»)");
+  await ctx.close();
+  const st = await openTasks(deepVp);
+  const lessonCard = st.page.locator(".eb-sp-lesson").first();
+  const sText = (await lessonCard.innerText()).replace(/\s+/g, " ");
+  check("finish " + at, /تمّت/.test(sText) && /راجعنا جدول الضرب والأعداد الأولية/.test(sText) && /أحسنتِ في السؤال الثاني/.test(sText), "the student reads «تمّت», the summary and her own note in «حصصي»");
+  check("finish " + at, !/ملاحظة المعلم الخاصة/.test(await st.page.locator(".eb-sp-lessons").innerText()), "never the teacher's private note");
+  await screen(st.page, deepVp, "finished lesson " + at, ".eb-sp-lessons");
+  await shot(st.page, "student-finished-lesson-" + deepVp.key);
+  await st.ctx.close();
+}
+
+// D5 — a composite question: the teacher returns it; the student's revision shows the comment on its part and keeps the other question.
+{
+  const at = "@" + deepVp.key + " (TU8 composite)";
+  console.log("composite question " + at);
+  const A3 = "tu8-composite", TITLE3 = "مهمة مركّبة: الكسور";
+  const COMPOSITE_EXAM = { schemaVersion: 1, examId: "tu8", title: TITLE3, metadata: {}, sections: [{ id: "s1", title: "القسم الأول", gradingPolicy: "all", questions: [
+    { examQuestionId: "c1", presentationType: "composite", questionTypeVersion: 1, marks: 4, text: "أجب عن البندين.", composite: { v: 1, contexts: [], groups: [{ id: "g", gradingPolicy: "all", requiredAnswers: null, maxMarks: null, parts: [
+      { id: "pA", label: "أ", type: "multipleChoice", questionTypeVersion: 1, text: "أيّهما أكبر: 1/2 أم 1/4؟", marks: 2, options: [{ text: "1/2" }, { text: "1/4" }], answer: { correctOptionIndex: 0 } },
+      { id: "pB", label: "ب", type: "multipleChoice", questionTypeVersion: 1, text: "كم يساوي 1/2 + 1/4؟", marks: 2, options: [{ text: "3/4" }, { text: "2/6" }], answer: { correctOptionIndex: 0 } }] }] } },
+    { examQuestionId: "c2", presentationType: "multipleChoice", marks: 1, text: "هل 2/4 = 1/2؟", options: [{ text: "نعم" }, { text: "لا" }], answer: { correctOptionIndex: 0 } }
+  ] }] };
+  api.mem.setJson("platform/assignments/" + A3 + ".json", { ...assignment(A3, TITLE3), examSnapshot: COMPOSITE_EXAM, questionCount: 2, totalMarks: 5 });
+  must("link " + A3, await teacher("POST", "/api/tutoring-lessons", { action: "linkAssignment", classId, lessonId: lesson.lessonId, assignmentId: A3 }));
+  const st3 = must("start " + A3, await student("POST", "/api/student-submission/" + A3, { action: "startAttempt" })).state;
+  must("submit " + A3, await student("POST", "/api/student-submission/" + A3, { action: "submit", answers: { c1: { kind: "composite", parts: { pA: { kind: "choice", index: 0 }, pB: { kind: "choice", index: 1 } }, contexts: {} }, c2: { kind: "choice", index: 0 } }, expectedAttemptNumber: st3.activeAttempt.attemptNumber, expectedStartedAt: st3.activeAttempt.startedAt }));
+  must("review " + A3, await teacher("POST", "/api/assignment-review", { action: "saveReview", assignmentId: A3, studentId, attemptNumber: 1, expectedReviewRevision: 0, overrides: { "c1::part::pB": { comment: "اجمع بعد توحيد المقامات" } }, teacherFeedback: "" }));
+
+  const { ctx, page } = await openClass(deepVp);
+  await page.locator(".eb-tu-tl-task", { hasText: TITLE3 }).locator(".eb-chip-button").first().click();
+  const panel = page.locator(RETURN_PANEL);
+  await panel.waitFor({ timeout: 20000 });
+  const boxes = await panel.evaluate(el => [...el.querySelectorAll("input[type=checkbox]")].map(b => ({ checked: b.checked, label: (b.closest("label")?.textContent || "").trim().replace(/\s+/g, " ") })));
+  check("composite " + at, boxes.length === 2 && boxes[0].checked && !boxes[1].checked, "the composite question (short of full marks) is ticked, the full-mark one is not (" + boxes.map(b => (b.checked ? "☑ " : "☐ ") + b.label.slice(0, 22)).join(" | ") + ")");
+  await panel.getByRole("button", { name: /^إرجاع الأسئلة المحددة للتعديل/ }).click();
+  await page.getByRole("dialog", { name: /إرجاع للتعديل؟/ }).getByRole("button", { name: "إرجاع للتعديل" }).click();
+  await page.waitForFunction(sel => /الجولة 1/.test(document.querySelector(sel)?.textContent || ""), RETURN_PANEL, { timeout: 15000 }).catch(() => {});
+  check("composite " + at, /الجولة 1/.test(await panel.innerText()), "the composite question is returned (round 1)");
+  await ctx.close();
+
+  const s = await openTasks(deepVp);
+  await s.page.locator(".eb-sp-task", { hasText: TITLE3 }).first().locator(".eb-sp-task-action").click();
+  await s.page.locator(".iex-revision-banner").waitFor({ timeout: 20000 });
+  check("composite " + at, /عدّل السؤال 1 فقط/.test(await s.page.locator(".iex-revision-banner").innerText()), "the banner names question 1");
+  await s.page.locator(".iex-result-actions").getByRole("button", { name: "ابدأ التعديل" }).click();
+  await s.page.locator(".iex-revision-q").first().waitFor({ timeout: 20000 });
+  await flushLocal(s.page);
+  const note = (await s.page.locator(".iex-revision-q").first().innerText()).replace(/\s+/g, " ");
+  const cls = await s.page.locator(".iex-revision-q").first().getAttribute("class");
+  check("composite " + at, /is-returned/.test(cls || "") && /اجمع بعد توحيد المقامات/.test(note), "the returned composite question shows the teacher's comment on its part («" + note.slice(0, 70) + "»)");
+  await screen(s.page, deepVp, "composite revision " + at, ".iex-revision-q");
+  await shot(s.page, "student-composite-revision-" + deepVp.key);
+  await s.page.getByRole("button", { name: /^التالي/ }).first().click();
+  await s.page.waitForFunction(() => /is-locked/.test(document.querySelector(".iex-revision-q")?.className || ""), null, { timeout: 10000 }).catch(() => {});
+  const locked = await s.page.evaluate(() => ({ cls: document.querySelector(".iex-revision-q")?.className || "", disabled: [...(document.querySelector(".iex-page") || document).querySelectorAll("input:not([type=hidden])")].filter(el => !el.closest(".iex-revision-q")).map(el => el.disabled) }));
+  check("composite " + at, /is-locked/.test(locked.cls) && locked.disabled.length > 0 && locked.disabled.every(Boolean), "the other question is accepted and its choices are disabled");
+  await s.ctx.close();
+}
 
 await browser.close();
 server.close();
