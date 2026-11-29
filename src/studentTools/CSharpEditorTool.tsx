@@ -39,6 +39,7 @@ const LabTraceView = lazy(() => import("./LabTraceView"));
 // CE6 (§15): on this device, while a run downloads the lab's runtime (the first run: the compiler, ~10 MB), a progress bar and how much
 // has come (not announced at every chunk: the status line stays the one sentence); after a run, how long it took from «تشغيل» to the
 // answer (compiling and transport included) and — when the runner says — how long the program itself ran.
+// CE6d (§16): on this device, how the program used its input — lines read of those given, a line asked for that was not given.
 
 const STARTER = "using System;\n\npublic class Program\n{\n    public static void Main()\n    {\n        Console.WriteLine(\"مرحبا\");\n    }\n}\n";
 const SOURCE_MAX_BYTES = 16 * 1024;
@@ -267,7 +268,14 @@ export default function CSharpEditorTool({ runner, full = false, draftKey }: Pro
   const onRunKey = canRun ? (kind: "run" | "trace") => { if (!ready) return; if (kind === "run") void run(); else if (canTrace) void traceRun(); } : undefined;
 
   const result = state.kind === "done" ? state.result : null;
-  const needsInput = !!result && result.status === "runtime-error" && !stdin.trim() && READS_INPUT.test(source);
+  // CE6d (§16): on this device the lab COUNTS how the program used its input — said plainly; elsewhere (the server's Runner) the old
+  // guess from the text stays (a run-time error, no input written, a Console.Read in the code)
+  const use = result?.input;
+  const inputNote = !use || use.chars ? null
+    : use.missed > 0 ? { warn: true, text: "طلب البرنامج سطر مدخلات لم يُكتب: قرأ " + use.read + " من " + use.lines + "، ثم طلب سطرًا آخر." }
+      : use.lines > use.read ? { warn: false, text: "قرأ البرنامج " + use.read + " من " + use.lines + " أسطر المدخلات؛ الباقي لم يُستعمل." }
+        : use.lines > 0 ? { warn: false, text: "قرأ البرنامج أسطر المدخلات كلها (" + use.lines + ")." } : null;
+  const needsInput = !use && !!result && result.status === "runtime-error" && !stdin.trim() && READS_INPUT.test(source);
   const onDevice = runner?.where === "device";
   const tracedText = traced ? (traced.result.trace || traced.result.status !== "success" ? TRACED[traced.result.status] : "تعذّر عرض الخطوات. جرّب «تشغيل» العادي.") : "";
   const status = availability === "checking" ? "جارٍ التحقق من المشغّل…" : state.kind === "running" ? (onDevice ? "جارٍ التشغيل على جهازك… (أول تشغيل يحمّل المترجم مرة واحدة)" : "جارٍ التشغيل…") : state.kind === "error" ? state.message
@@ -338,6 +346,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey }: Pro
               {state.kind === "done" && state.result.status !== "compile-error" && state.result.durationMs !== undefined ? "، وعمل البرنامج نفسه " + took(state.result.durationMs) : ""}.
             </p>
           )}
+          {inputNote && <p className={inputNote.warn ? "stt-cs-hint" : "stt-hint"} data-testid="csharp-input-use">{inputNote.text}</p>}
           {needsInput && <p className="stt-cs-hint">البرنامج يقرأ مدخلات (<bdi dir="ltr">Console.ReadLine</bdi>) ولم تكتب شيئًا في مربع المدخلات.</p>}
           {traced && (
             <div className="stt-cs-result">
