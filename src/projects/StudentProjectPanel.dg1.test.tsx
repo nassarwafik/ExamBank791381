@@ -3,7 +3,7 @@
 // cards opens «محرّر المخططات» in place of the project view (its own lazy chunk), and «العودة إلى المشروع» brings the project back.
 // Opening it sends nothing: the only request is the page's own project read.
 import { describe, it, expect, afterEach, vi } from "vitest";
-import { render, cleanup, screen, fireEvent } from "@testing-library/react";
+import { render, cleanup, screen, fireEvent, within, waitFor } from "@testing-library/react";
 import StudentProjectPanel from "./StudentProjectPanel";
 
 afterEach(() => { cleanup(); vi.restoreAllMocks(); localStorage.clear(); });
@@ -57,5 +57,58 @@ describe("DG8 — «أرفق بالاستمارة» in the project's editor", ()
     cleanup();
     await openEditor({ ...PROJECT, examForm: FORM }, true);
     expect(screen.queryByTestId("diagram-attach")).toBeNull();
+  });
+});
+
+// DG19 (docs/enterprise-diagram-editor-design.md §32) — from an image question of the form whose teacher chose a template, to the
+// editor opened on it, to the attach panel offering that question first. The form is served by the REAL handler (in-memory).
+describe("DG19 — «ارسم في محرّر المخططات»: the form, the editor on the teacher's template, back to the same question", () => {
+  it("the editor opens on the template; «أرفق بالاستمارة» offers the question the student came from first", async () => {
+    const { createRequire } = await import("node:module");
+    const nodeRequire = createRequire(import.meta.url);
+    const { handler: studentForm } = nodeRequire("../../api/src/functions/student-project-exam-form.js");
+    const { handler: tracker } = nodeRequire("../../api/src/functions/project-tracker.js");
+    const { getExamFormTemplate } = nodeRequire("../../api/src/lib/project-tracker/registry.js");
+    const { createMemoryContainer } = nodeRequire("../../api/tests/fixtures/memory-container.js");
+    const { TEMPLATES } = await import("../studentTools/diagramTemplates");
+    const NOW = "2026-11-29T00:00:00.000Z";
+    const FORM = { title: "استمارة المشروع", state: "open", status: "draft", started: false, answered: 0, total: 5 };
+    const ctx = createMemoryContainer({
+      "platform/classes/c1.json": { classId: "c1", name: "صف c1", active: true, status: "active", studentIds: [], programCodes: ["899373"], schoolYear: "2026", updatedAt: NOW, createdAt: NOW },
+      "platform/users/s1.json": { userId: "s1", role: "student", active: true, archived: false, authVersion: 1, classId: "c1", displayName: "طالب s1", code: "Cs1" }
+    });
+    const common = { container: ctx.container, getContainer: () => ctx.container, recordAuditEvent: async () => {}, recordProjectMilestones: async () => {} };
+    const studentDeps = { ...common, requireActiveStudentSession: async () => ({ ok: true, container: ctx.container, user: { sub: "s1", sv: 1 }, student: ctx.getJson("platform/users/s1.json") }) };
+    const teacherDeps = { ...common, requireBuilderAuth: () => ({ ok: true, user: { sub: "teacher-1" } }) };
+    const teacher = (body: object) => tracker({ method: "POST", url: "https://x/api/project-tracker", json: async () => ({ projectCode: "899373", classId: "c1", ...body }) }, teacherDeps);
+    // 899373: «أرفق صورة مخطط ERD وصورة مخطط DFD من كتابك»
+    const sections = (getExamFormTemplate("899373") as { sections: { title: string; questions: { questionId: string; kind: string; prompt: string }[] }[] }).sections;
+    const section = sections.find(s => s.questions.some(q => q.kind === "image" && /ERD/.test(q.prompt)))!;
+    const q = section.questions.find(x => x.kind === "image" && /ERD/.test(x.prompt))!;
+    await teacher({ action: "examForm.open", imageAnswers: true });
+    await teacher({ action: "examForm.diagramStarts", starts: { [q.questionId]: "school.erd" } });
+    globalThis.fetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      if (url.includes("/api/student-project-exam-form")) {
+        const r = await studentForm({ method: init?.method || "GET", url: "https://x" + url, json: async () => (init?.body ? JSON.parse(String(init.body)) : {}) }, studentDeps) as { status: number; jsonBody: object };
+        return { ok: r.status < 400, status: r.status, json: async () => r.jsonBody } as unknown as Response;
+      }
+      return { ok: true, status: 200, json: async () => ({ ok: true, enrolled: true, className: "الصف", projects: [{ ...PROJECT, examForm: FORM }] }) } as unknown as Response;
+    }) as unknown as typeof fetch;
+    render(<StudentProjectPanel token="t" contributions={[]} />);
+    fireEvent.click(within(await screen.findByTestId("exam-form-card")).getByRole("button"));
+    await screen.findByRole("navigation", { name: "أقسام الاستمارة" });
+    fireEvent.click(within(screen.getByRole("navigation", { name: "أقسام الاستمارة" })).getByRole("button", { name: new RegExp(section.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) }));
+    fireEvent.click(await screen.findByTestId("exam-form-draw-" + q.questionId));
+    // the editor, on the school's ERD (the teacher's choice), on the ERD sheet
+    await screen.findByTestId("diagram-editor", {}, { timeout: 4000 });
+    await waitFor(() => expect((screen.getByTestId("diagram-kind") as HTMLSelectElement).value).toBe("erd"));
+    expect(screen.getByTestId("diagram-canvas").querySelectorAll("[data-node]")).toHaveLength(TEMPLATES.find(t => t.id === "school.erd")!.build().nodes.length);
+    // «أرفق بالاستمارة» (the picture is a stand-in: happy-dom has no canvas) — the question it came from, first and marked
+    vi.spyOn(await import("../studentTools/diagramExport"), "diagramPng").mockResolvedValue(new Blob(["x"], { type: "image/png" }));
+    fireEvent.click(screen.getByTestId("diagram-attach"));
+    const list = await screen.findByTestId("diagram-attach-questions", {}, { timeout: 4000 });
+    expect(list.querySelector("button")!.getAttribute("data-testid")).toBe("diagram-attach-to-" + q.questionId);
+    expect(within(list).getByTestId("diagram-attach-from")).toBeTruthy();
   });
 });

@@ -19,7 +19,9 @@ export type RecognitionNotification =
   | (Common & { type: "teacher_reaction"; postId: string; reaction: ReactionId })
   | (Common & { type: "teacher_note"; postId: string; notePreview: string });
 
-export type NotificationItem = MessageNotification | AssignmentNotification | LearningMaterialNotification | ReviewNotification | RecognitionNotification;
+/** Tadris+ TU7 — about an hour before a planned lesson of a tutoring class: the lesson's CURRENT title and time (the server re-reads it). */
+export type LessonReminderNotification = Common & { type: "lesson_reminder"; lessonId: string; lessonTitle: string; scheduledAt: string };
+export type NotificationItem = MessageNotification | AssignmentNotification | LearningMaterialNotification | ReviewNotification | RecognitionNotification | LessonReminderNotification;
 export type EventNotification = Exclude<NotificationItem, MessageNotification>;
 
 /** Tadris+ P7-B1 — `services.messages: false`: the student's teacher offers no messaging (the portal hides the entry). Absent on an
@@ -60,6 +62,7 @@ export function notificationItemOf(v: unknown): NotificationItem | null {
   }
   if (type === "teacher_reaction") return str(o.postId) && REACTIONS.has(str(o.reaction)) ? { ...common, type, postId: str(o.postId), reaction: str(o.reaction) as ReactionId } : null;
   if (type === "teacher_note") return str(o.postId) ? { ...common, type, postId: str(o.postId), notePreview: str(o.notePreview) } : null;
+  if (type === "lesson_reminder") return str(o.lessonId) ? { ...common, type, lessonId: str(o.lessonId), lessonTitle: str(o.lessonTitle), scheduledAt: str(o.scheduledAt) } : null;
   return null;
 }
 

@@ -22,6 +22,9 @@ type Props = {
   onClose: () => void;
   /** The pause after the last edit before a save is sent. Tests shorten it. */
   saveDelayMs?: number;
+  /** DG19 — «ارسم في محرّر المخططات» on an image question whose teacher chose a template: the project page opens the editor on it
+   *  (after the form's edits are saved). Absent: the button is not offered. */
+  onDrawDiagram?: (questionId: string, templateId: string) => void;
 };
 
 const share = (answered: number, total: number) => (total > 0 ? (answered * 100) / total : 0);
@@ -50,7 +53,7 @@ function resumeIndex(sections: ExamFormSection[], missing: Set<string>): number 
   return index < 0 ? 0 : index;
 }
 
-export default function StudentExamForm({ token, projectCode, onClose, saveDelayMs }: Props) {
+export default function StudentExamForm({ token, projectCode, onClose, saveDelayMs, onDrawDiagram }: Props) {
   const draft = useExamFormDraft(token, projectCode, saveDelayMs);
   const { confirm, confirmDialog } = useConfirm();
   const { view } = draft;
@@ -120,7 +123,12 @@ export default function StudentExamForm({ token, projectCode, onClose, saveDelay
   // Image questions take images only where the server says the class has them on; otherwise they stay a notice.
   const imageTools: ExamFormImageTools | undefined = draft.imagesOn
     ? { read: draft.readImage, add: draft.addImage, remove: draft.removeImage,
-      confirmRemove: () => confirm({ title: "حذف الصورة", message: "ستُحذف هذه الصورة من إجابتك. يمكنك إرفاق صورة أخرى بعدها.", confirmLabel: "حذف الصورة", tone: "danger" }) }
+      confirmRemove: () => confirm({ title: "حذف الصورة", message: "ستُحذف هذه الصورة من إجابتك. يمكنك إرفاق صورة أخرى بعدها.", confirmLabel: "حذف الصورة", tone: "danger" }),
+      // DG19 — the teacher's starting template; the form's edits are saved before the editor opens
+      ...(onDrawDiagram ? {
+        diagramStartOf: (questionId: string) => view.diagramStarts?.[questionId],
+        drawDiagram: (questionId: string, templateId: string) => { void draft.saveNow().finally(() => onDrawDiagram(questionId, templateId)); }
+      } : {}) }
     : undefined;
   // What a class with image answers off is told depends on whether its form has file questions at all (899373 has none).
   const hasFileQuestions = sections.some(s => s.questions.some(q => q.kind === "file"));
