@@ -6,8 +6,15 @@ import type { LabTraceOptions, LabTraceResult } from "./labTrace";
 // writing aid only. The browser sends only the code, the input and the book. Who may run, the wrapper, the language and the limits are the server's. Nothing is stored or graded.
 // Light on purpose (no React): the hosts import it in their first-load graph.
 
+/** CE6d (docs/enterprise-csharp-editor-review-ce.md §16) — how the program used its input, as the on-device lab counted it: the lines
+ *  given, the lines read, the reads past the last line, and whether it read characters (then «lines read» says nothing exact). */
+export type InputUse = { lines: number; read: number; missed: number; chars: boolean };
+/** A run's result as the tool bar's editor gets it: the shared result, plus — from this device's lab only — how the input was used.
+ *  Never part of the shared contract (CodeExecutionResult), which grading uses. */
+export type ToolRunResult = CodeExecutionResult & { input?: InputUse };
+
 export type CSharpToolRunner = {
-  run(source: string, stdin: string, signal?: AbortSignal): Promise<CodeExecutionResult>;
+  run(source: string, stdin: string, signal?: AbortSignal): Promise<ToolRunResult>;
   /** Whether the runner can run C# right now (GET on the same path). Presentation only: true when the answer cannot be read, so
    *  the server — which checks every run — has the last word. */
   available(): Promise<boolean>;

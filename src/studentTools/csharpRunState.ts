@@ -1,4 +1,4 @@
-import type { CodeExecutionResult } from "../codingContract";
+import type { ToolRunResult } from "./csharpToolRun";
 import type { LabTraceResult } from "./labTrace";
 
 // CE1 (docs/enterprise-csharp-editor-review-ce.md §11) — the state of the tool bar's C# editor runs (CSharpEditorTool.tsx), as ONE pure
@@ -14,7 +14,7 @@ export type RunState =
   | { kind: "idle"; lastEpoch: number }
   | { kind: "running"; id: number; what: RunWhat; lastEpoch: number }
   /** CE6: `ms` — the time from «تشغيل» to the answer, as the editor measured it (compiling and transport included). */
-  | { kind: "done"; result: CodeExecutionResult; lastEpoch: number; ms?: number }
+  | { kind: "done"; result: ToolRunResult; lastEpoch: number; ms?: number }
   | { kind: "error"; message: string; lastEpoch: number }
   | { kind: "stopped"; what: RunWhat; lastEpoch: number }
   /** `epoch`: a new number for every recorded run (the trace view starts again from its first step). */
@@ -22,7 +22,7 @@ export type RunState =
 
 export type RunEvent =
   | { type: "start"; id: number; what: RunWhat }
-  | { type: "done"; id: number; result: CodeExecutionResult; ms?: number }
+  | { type: "done"; id: number; result: ToolRunResult; ms?: number }
   | { type: "traced"; id: number; result: LabTraceResult; source: string; stdin: string; ms?: number }
   | { type: "failed"; id: number; message: string }
   | { type: "down"; id: number }
