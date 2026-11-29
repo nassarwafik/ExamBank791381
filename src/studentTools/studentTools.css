@@ -144,6 +144,9 @@
 .stt-cs-status { margin: 0; min-block-size: 1.4em; font-size: var(--eb-fs-13); font-weight: var(--eb-fw-semibold); }
 .stt-cs-status.is-success { color: var(--eb-success-tx); }
 .stt-cs-status.is-stopped { color: var(--eb-text-secondary); }
+/* CE6: the lab's first download (an indeterminate bar: its total is not known in advance) */
+.stt-cs-download { display: flex; flex-wrap: wrap; align-items: center; gap: var(--eb-space-2); margin: 0; color: var(--eb-text-secondary); font-size: var(--eb-fs-13); }
+.stt-cs-download progress { inline-size: 10rem; }
 /* CE5: «الملفات والمسودّة» — the program on this device (a book only) */
 .stt-cs-files { border: 1px solid var(--eb-border); border-radius: var(--eb-r); padding: var(--eb-space-2) var(--eb-space-3); background: var(--eb-surface); }
 .stt-cs-files > summary { cursor: pointer; font-weight: var(--eb-fw-semibold); }

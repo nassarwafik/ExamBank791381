@@ -3,7 +3,7 @@ import CodingEditor, { type EditorPlace, type LineMarks } from "../coding/Coding
 import { compilerMessagesOf } from "../coding/compilerMessages";
 import { clearDraft, csFileName, deleteExample, downloadCs, readCsFile, readDraft, readExamples, saveExample, writeDraft, writeExamples, EXAMPLE_NAME_MAX, EXAMPLES_MAX, type CSharpExample, type CSharpProgram } from "./csharpDrafts";
 import type { CodeExecutionResult } from "../codingContract";
-import { CSharpToolRunError, type CSharpToolRunner } from "./csharpToolRun";
+import { CSharpToolRunError, type CSharpToolRunner, type LabDownload } from "./csharpToolRun";
 import type { LabTraceResult } from "./labTrace";
 import { RUN_IDLE, runReducer, type RunWhat } from "./csharpRunState";
 
@@ -36,6 +36,9 @@ const LabTraceView = lazy(() => import("./LabTraceView"));
 // assignment — the program and its input are kept ON THIS DEVICE as they are typed and come back when the editor opens again;
 // «الملفات والمسودّة» offers a .cs file to save («حفظ ملف ‎.cs») or open (read here, never uploaded), «أمثلتي» (up to 10 named programs) and
 // «مسح المسودّة». Opening or clearing can be undone once («تراجع»). Nothing of it is sent, stored by the platform or graded.
+// CE6 (§15): on this device, while a run downloads the lab's runtime (the first run: the compiler, ~10 MB), a progress bar and how much
+// has come (not announced at every chunk: the status line stays the one sentence); after a run, how long it took from «تشغيل» to the
+// answer (compiling and transport included) and — when the runner says — how long the program itself ran.
 
 const STARTER = "using System;\n\npublic class Program\n{\n    public static void Main()\n    {\n        Console.WriteLine(\"مرحبا\");\n    }\n}\n";
 const SOURCE_MAX_BYTES = 16 * 1024;
@@ -48,6 +51,9 @@ const VERDICT: Record<CodeExecutionResult["status"], string> = {
   "internal-error": "تعذّر التشغيل لسبب في المشغّل. حاول مرة أخرى.",
 };
 const READS_INPUT = /Console\s*\.\s*Read(Line)?\s*\(/;
+/** CE6: a duration as the editor says it (milliseconds under a second, then seconds with one decimal). */
+const took = (ms: number) => (ms < 1000 ? Math.round(ms) + " ملّي ثانية" : (ms / 1000).toFixed(1) + " ثانية");
+const mb = (bytes: number) => (bytes / (1024 * 1024)).toFixed(1);
 /** Whether the runner is up (asked once when the editor opens; a run answered «unavailable» turns it down; «التحقق مرة أخرى» asks again). */
 type Availability = "checking" | "up" | "down";
 const DOWN_CODES = new Set(["EXECUTION_UNAVAILABLE", "LANGUAGE_UNAVAILABLE"]);
@@ -100,6 +106,11 @@ export default function CSharpEditorTool({ runner, full = false, draftKey }: Pro
   const [ranSource, setRanSource] = useState<string | null>(null);                 // CE2: the program the last run was given
   const [reveal, setReveal] = useState<(EditorPlace & { id: number }) | null>(null);
   const programId = useId();
+  // CE6 — the lab's download on this device (runner.progress), and where it stood when the run began
+  const [fetched, setFetched] = useState<LabDownload | null>(null);
+  const [fetchedAtStart, setFetchedAtStart] = useState(0);
+  useEffect(() => runner?.progress?.(d => setFetched(d)), [runner]);
+  const started = useRef(0);
   const [dock, setDock] = useState<HTMLDivElement | null>(null);
   const ctrl = useRef<AbortController | null>(null);
   useEffect(() => () => ctrl.current?.abort(), []);
@@ -127,6 +138,8 @@ export default function CSharpEditorTool({ runner, full = false, draftKey }: Pro
     ctrl.current = c;
     const id = ++runs.current;
     setRanSource(source);
+    started.current = performance.now();
+    setFetchedAtStart(fetched?.bytes ?? 0);
     dispatch({ type: "start", id, what });
     return { id, signal: c.signal };
   };
@@ -134,7 +147,8 @@ export default function CSharpEditorTool({ runner, full = false, draftKey }: Pro
     if (!runner) return;
     const { id, signal } = begin("run");
     try {
-      dispatch({ type: "done", id, result: await runner.run(source, stdin, signal) });
+      const result = await runner.run(source, stdin, signal);
+      dispatch({ type: "done", id, result, ms: Math.round(performance.now() - started.current) });
     } catch (e) {
       if (signal.aborted) return;
       if (e instanceof CSharpToolRunError && DOWN_CODES.has(e.code)) { setAvailability("down"); dispatch({ type: "down", id }); return; }
@@ -151,7 +165,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey }: Pro
     try {
       const traced = await runner.trace(source, stdin, signal);
       if (signal.aborted) return;
-      dispatch({ type: "traced", id, result: traced, source, stdin });
+      dispatch({ type: "traced", id, result: traced, source, stdin, ms: Math.round(performance.now() - started.current) });
       if (traced.trace) setEditorOpen(false);   // the steps take the room; a run with no steps (a compile error) keeps the program open
     } catch (e) {
       if (signal.aborted) return;
@@ -312,6 +326,18 @@ export default function CSharpEditorTool({ runner, full = false, draftKey }: Pro
           {showing && <div ref={setDock} className="stt-cs-dock" />}
           </div>
           <p className={"stt-cs-status" + (result ? " is-" + result.status : traced ? " is-" + traced.result.status : state.kind === "error" ? " is-error" : state.kind === "stopped" ? " is-stopped" : "")} role="status">{status}</p>
+          {state.kind === "running" && onDevice && fetched && (fetched.active > 0 || fetched.bytes > fetchedAtStart) && (   // CE6: not a live region
+            <p className="stt-cs-download" data-testid="csharp-download">
+              <progress aria-label="تحميل المترجم" />
+              <span>حُمّل {mb(fetched.bytes - fetchedAtStart)} ميغابايت (نحو 10 ميغابايت في أول تشغيل، ثم يبقى محفوظًا في المتصفح)</span>
+            </p>
+          )}
+          {(state.kind === "done" || state.kind === "traced") && state.ms !== undefined && (
+            <p className="stt-hint" data-testid="csharp-timing">
+              استغرق {took(state.ms)} من الضغط إلى النتيجة{onDevice ? " (مع الترجمة على جهازك)" : " (مع الترجمة والانتقال إلى المشغّل)"}
+              {state.kind === "done" && state.result.status !== "compile-error" && state.result.durationMs !== undefined ? "، وعمل البرنامج نفسه " + took(state.result.durationMs) : ""}.
+            </p>
+          )}
           {needsInput && <p className="stt-cs-hint">البرنامج يقرأ مدخلات (<bdi dir="ltr">Console.ReadLine</bdi>) ولم تكتب شيئًا في مربع المدخلات.</p>}
           {traced && (
             <div className="stt-cs-result">

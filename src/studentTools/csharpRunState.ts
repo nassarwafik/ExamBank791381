@@ -13,16 +13,17 @@ export type RunWhat = "run" | "trace";
 export type RunState =
   | { kind: "idle"; lastEpoch: number }
   | { kind: "running"; id: number; what: RunWhat; lastEpoch: number }
-  | { kind: "done"; result: CodeExecutionResult; lastEpoch: number }
+  /** CE6: `ms` — the time from «تشغيل» to the answer, as the editor measured it (compiling and transport included). */
+  | { kind: "done"; result: CodeExecutionResult; lastEpoch: number; ms?: number }
   | { kind: "error"; message: string; lastEpoch: number }
   | { kind: "stopped"; what: RunWhat; lastEpoch: number }
   /** `epoch`: a new number for every recorded run (the trace view starts again from its first step). */
-  | { kind: "traced"; result: LabTraceResult; epoch: number; source: string; stdin: string; lastEpoch: number };
+  | { kind: "traced"; result: LabTraceResult; epoch: number; source: string; stdin: string; lastEpoch: number; ms?: number };
 
 export type RunEvent =
   | { type: "start"; id: number; what: RunWhat }
-  | { type: "done"; id: number; result: CodeExecutionResult }
-  | { type: "traced"; id: number; result: LabTraceResult; source: string; stdin: string }
+  | { type: "done"; id: number; result: CodeExecutionResult; ms?: number }
+  | { type: "traced"; id: number; result: LabTraceResult; source: string; stdin: string; ms?: number }
   | { type: "failed"; id: number; message: string }
   | { type: "down"; id: number }
   | { type: "stop" }
@@ -36,8 +37,8 @@ export function runReducer(s: RunState, e: RunEvent): RunState {
   const lastEpoch = s.kind === "traced" ? s.epoch : s.lastEpoch;
   switch (e.type) {
     case "start": return { kind: "running", id: e.id, what: e.what, lastEpoch };
-    case "done": return mine(s, e.id) ? { kind: "done", result: e.result, lastEpoch } : s;
-    case "traced": return mine(s, e.id) ? { kind: "traced", result: e.result, epoch: lastEpoch + 1, source: e.source, stdin: e.stdin, lastEpoch: lastEpoch + 1 } : s;
+    case "done": return mine(s, e.id) ? { kind: "done", result: e.result, lastEpoch, ...(e.ms !== undefined ? { ms: e.ms } : {}) } : s;
+    case "traced": return mine(s, e.id) ? { kind: "traced", result: e.result, epoch: lastEpoch + 1, source: e.source, stdin: e.stdin, lastEpoch: lastEpoch + 1, ...(e.ms !== undefined ? { ms: e.ms } : {}) } : s;
     case "failed": return mine(s, e.id) ? { kind: "error", message: e.message, lastEpoch } : s;
     case "down": return mine(s, e.id) ? { kind: "idle", lastEpoch } : s;
     case "stop": return s.kind === "running" ? { kind: "stopped", what: s.what, lastEpoch } : s;
