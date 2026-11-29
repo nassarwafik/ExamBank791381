@@ -56,7 +56,9 @@ const api = createLearningApi({ apiRoot: path.join(root, "api"), seed: {} });
   // The class and student routes take their container from their own module (as in the U.1 gate): bind them to the same storage.
   const classrooms = require(path.join(root, "api/src/functions/manage-classrooms.js"));
   const students = require(path.join(root, "api/src/functions/manage-students.js"));
+  const savedExams = require(path.join(root, "api/src/functions/manage-saved-exams.js"));   // TU6: its own container too
   for (const r of api.routes) {
+    if (r.name === "manageSavedExams") r.handler = withObservability("saved-exams", (req) => savedExams.handler(req, { getContainer: () => api.mem.container }));
     if (r.name === "manageClassrooms") r.handler = withObservability("classrooms", (req, ctx, obs) => classrooms.handler(req, { container: api.mem.container }, obs));
     if (r.name === "manageStudents") r.handler = withObservability("students", (req, ctx, obs) => students.handler(req, { container: api.mem.container }, obs));
   }
@@ -94,6 +96,12 @@ const assignment = (assignmentId, title) => ({
 const A1 = "tu5-returned", A2 = "tu5-todo";
 api.mem.setJson("platform/assignments/" + A1 + ".json", assignment(A1, "تمارين الضرب والأعداد الأولية"));
 api.mem.setJson("platform/assignments/" + A2 + ".json", assignment(A2, "تمارين القسمة"));
+
+// TU6 — one saved exam of the teacher, the content the lesson's «مهمة جديدة لهذه الحصة» wizard assigns (the saved-exam document shape).
+api.mem.setJson("exams/tu6-fractions.json", { savedAt: iso(-1), exam: { examId: "tu6", title: "تمارين الكسور", totalMarks: 4, questions: [
+  { examQuestionId: "f1", presentationType: "multipleChoice", marks: 2, text: "أيّهما أكبر: 1/2 أم 1/3؟", options: [{ text: "1/2" }, { text: "1/3" }], answer: { correctOptionIndex: 0 } },
+  { examQuestionId: "f2", presentationType: "multipleChoice", marks: 2, text: "كم يساوي 2/4؟", options: [{ text: "1/2" }, { text: "1/4" }], answer: { correctOptionIndex: 0 } }
+] } });
 
 // The lesson that links both tasks.
 const lesson = must("lesson", await teacher("POST", "/api/tutoring-lessons", { action: "create", classId, title: "الحصة الأولى: الضرب والقسمة", scheduledAt: iso(2), durationMinutes: 60, teacherNote: "ملاحظة المعلم الخاصة" })).lesson;
@@ -304,6 +312,37 @@ for (const vp of VIEWPORTS) {
   await ctx.close();
 }
 if (!returned) fail("return", "the return never happened");
+
+// ── TU6: «مهمة جديدة لهذه الحصة», once, at 1280 px ────────────────────────────────────────────────────────────────────────────
+// The lesson card opens the assignments workspace's wizard on the lesson's class, with a line naming the lesson; the task is created
+// there (as a draft: the students' screens below are unchanged) and appears under the lesson when the teacher goes back to the class.
+{
+  const vp = VIEWPORTS.find(v => actOn(v.key));
+  const at = "@" + vp.key + " (TU6)";
+  console.log("teacher «مهمة جديدة لهذه الحصة» " + at);
+  const { ctx, page } = await openClass(vp);
+  await page.locator(".eb-tu-lesson").first().getByRole("button", { name: "مهمة جديدة لهذه الحصة" }).click();
+  const wizard = page.getByRole("region", { name: "إنشاء واجب جديد" });
+  await wizard.waitFor({ timeout: 20000 });
+  const note = (await wizard.getByTestId("composer-lesson-note").innerText().catch(() => "")).trim();
+  check("new task " + at, note === "ستُضاف هذه المهمة إلى الحصة «الحصة الأولى: الضرب والقسمة» بعد إنشائها.", "the wizard names the lesson («" + note + "»)");
+  await screen(page, vp, "wizard " + at, ".eb-assign-composer");
+  await wizard.getByLabel("اختيار الامتحان").selectOption("exams/tu6-fractions.json");
+  await wizard.getByText("2 سؤال · 4 علامة").first().waitFor({ timeout: 15000 });
+  await wizard.getByRole("button", { name: "التالي" }).click();
+  const chosen = await wizard.getByRole("checkbox", { name: /تعليم فردي — سارة/ }).isChecked();
+  check("new task " + at, chosen, "the lesson's class is the chosen class");
+  await wizard.getByRole("button", { name: /المراجعة/ }).click();
+  await wizard.getByRole("button", { name: /^إنشاء الواجب/ }).click();
+  const done = page.getByText("✓ أُنشئت المهمة وأُضيفت إلى الحصة «الحصة الأولى: الضرب والقسمة».");
+  check("new task " + at, await done.waitFor({ timeout: 15000 }).then(() => true, () => false), "after «إنشاء الواجب»: «✓ أُنشئت المهمة وأُضيفت إلى الحصة …»");
+  await shot(page, "teacher-new-task-" + vp.key);
+  await page.getByRole("button", { name: "الصفوف والطلاب" }).first().click();
+  await page.locator(".eb-tu-lesson").first().waitFor({ timeout: 20000 });
+  const lessonNow = (await page.locator(".eb-tu-lesson").first().innerText()).replace(/\s+/g, " ");
+  check("new task " + at, /تمارين الكسور/.test(lessonNow) && /مسودة/.test(lessonNow), "back in the class, the lesson lists «تمارين الكسور» (a draft: students do not see it yet)");
+  await ctx.close();
+}
 
 // ── student ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 // The revision starts once, at the same screen; the screens after it open straight into the running revision attempt.

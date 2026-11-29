@@ -12,6 +12,8 @@ import StudentTimeline from "./StudentTimeline";   // Tadris+ TU4
 import type { LessonRosterStudent } from "./LazyTutoringLessons";
 import { type ClassAssignmentOption, type LessonFields, type LessonStatus, type TeacherLesson, createLesson, linkAssignment, loadClassAssignments, loadLessons, setLessonStatus, updateLesson } from "./tutoringApi";
 import { durationText, lessonWhen } from "./lessonTime";
+import type { LessonComposeTarget } from "./lessonCompose";
+import { ASSIGNMENT_CREATE_CAPS } from "../assignments/assignmentCaps";
 import "./tutoring.css";
 
 // Tadris+ TU1 — «الحصص» of a tutoring class, for its teacher (docs/enterprise-individual-tutoring-tu-plan.md §3.2): plan a lesson, add
@@ -25,10 +27,12 @@ const STALE_TEXT = "حُفظت نسخة أحدث من هذه الحصة من ج�
 type Load = { status: "loading" } | { status: "error"; error: string } | { status: "ready"; lessons: TeacherLesson[] };
 type Editing = { mode: LessonDialogMode; lesson: TeacherLesson | null } | null;
 
-export default function TutoringLessonsPanel({ token, classroom, classActive, students, reviewRefreshKey, onOpenReview }: {
+export default function TutoringLessonsPanel({ token, classroom, classActive, students, reviewRefreshKey, onOpenReview, onComposeForLesson }: {
   token: string; classroom: { classId: string; name: string }; classActive: boolean; students: LessonRosterStudent[];
   /** Tadris+ TU4 — changes when the grading page closes, so the timeline reloads; and the opener of an attempt's grading page. */
   reviewRefreshKey?: number; onOpenReview?: (assignmentId: string, studentId: string, attemptNumber: number) => void;
+  /** Tadris+ TU6 — «مهمة جديدة لهذه الحصة»: opens the assignment wizard on this class; the created task joins this lesson. */
+  onComposeForLesson?: (target: LessonComposeTarget) => void;
 }) {
   const classId = classroom.classId;
   const can = useCan();
@@ -41,6 +45,9 @@ export default function TutoringLessonsPanel({ token, classroom, classActive, st
   const [notice, setNotice] = useState("");
   const createKey = useRef("");
   const manage = classActive && can("classes.class.manage");
+  // TU6 — the shortcut needs both: changing the lesson (the link) and creating an assignment (the wizard). Presentation only; the server
+  // decides each request.
+  const compose = manage && !!onComposeForLesson && ASSIGNMENT_CREATE_CAPS.some(c => can(c));
 
   // Reads the class's lessons; an answer that arrives after the panel is gone is ignored (the panel is keyed by class).
   const fetchLessons = useCallback(() => {
@@ -137,6 +144,7 @@ export default function TutoringLessonsPanel({ token, classroom, classActive, st
                     </li>
                   ))}
                 </ul>
+                {editable && compose && <button type="button" className="eb-button is-small eb-tu-new-task" onClick={() => onComposeForLesson?.({ classId, lessonId: lesson.lessonId, lessonTitle: lesson.title })} disabled={busy}><IconPlus size={16} />مهمة جديدة لهذه الحصة</button>}
                 {editable && addable.length > 0 && <label className="eb-tu-add-task">
                   <span className="eb-visually-hidden">إضافة مهمة إلى {lesson.title}</span>
                   <select value="" onChange={e => { if (e.target.value) void toggleTask(lesson, e.target.value, true); }} disabled={busy}>
