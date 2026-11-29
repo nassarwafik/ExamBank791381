@@ -1980,6 +1980,21 @@
       "page": "learning-search",
       "viewport": "all",
       "reason": "«ابنِ الشبكة: التوجيه والأمان» in the summary booklet (docs/enterprise-network-build-exercises.md §5d) — the search for «الشبكة» also lists the pages of the booklet's new practice module 791381s-m38 (one more module group of results); the result list is taller, nothing else on the page moves."
+    },
+    {
+      "page": "games-conversion",
+      "viewport": "phone",
+      "reason": "Hotfix: the shared chip button's phone touch target (src/ui/ui.css; the UX-8a phone rule sat before the base rule, so 34 px won). On a phone the assistance-level chips («موجّه»، «تدريب»، «تحدٍّ») are now 44 px tall (were 34): the page is 10 px taller below them, nothing else changes."
+    },
+    {
+      "page": "project-students",
+      "viewport": "phone",
+      "reason": "Hotfix: the shared chip button's phone touch target (src/ui/ui.css; the UX-8a phone rule sat before the base rule, so 34 px won). On a phone the two rows of filter chips («الكل»، «جاهزون للفحص»… and «لم يبدأوا»، «مكتملون»، «بلا تحديث») are now 44 px tall (were 34): the page is 20 px taller below them, nothing else changes."
+    },
+    {
+      "page": "reports",
+      "viewport": "phone",
+      "reason": "Hotfix: the shared chip button's phone touch target (src/ui/ui.css; the UX-8a phone rule sat before the base rule, so 34 px won). On a phone the report categories («الكل»، «الطلاب»، «التقييمات والواجبات»، «المشاريع») are now 44 px tall (were 34): the page is 10 px taller below them, nothing else changes."
     }
   ]
 }
