@@ -167,6 +167,8 @@ async function returnForRevision(b,{c,auth,dl,mut,rec,obs}){
  }
  if(!unchanged){
   const req=out.revisionRequest;
+  // Tadris+ TU3 — «أُرجعت مهمتك للتعديل»: one personal event per round (the dedupe key binds the round, so a retried write never notifies twice).
+  await recordEventSafely(c,{scope:"student",studentId,type:"assignment_returned",dedupeKey:"revision:"+assignmentId+":"+req.round,data:{assignmentId,assignmentTitle:String(assignment.title||"")}});
   try{await rec(c,{actor:auth.user?.sub,action:"assignment.returnForRevision",targetType:"student",targetId:studentId,targetLabel:String(student.displayName||student.code||""),details:{assignmentId,attemptNumber,round:req.round,questionIds:req.questionIds.slice(0,100),...(req.dueAt?{dueAt:req.dueAt}:{})}})}catch{/* audit is secondary */}
  }
  obs?.logInfo?.("assignment.revision.returned",{assignmentId,unchanged});

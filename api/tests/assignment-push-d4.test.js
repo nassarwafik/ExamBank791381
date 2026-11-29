@@ -28,7 +28,8 @@ const recorder = () => { const calls = []; return { calls, notify: async (_c, id
 
 describe("what is sent", () => {
   it("each pushable type has a fixed, generic Arabic text — never a title, a mark or a name", () => {
-    expect([...PUSH_EVENT_TYPES].sort()).toEqual(["assignment_deadline_extended", "assignment_published", "assignment_reminder", "assignment_reopened", "assignment_retry_granted", "assignment_reviewed"]);
+    // Tadris+ TU3 adds «assignment_returned» (a returned task in a tutoring class); the generic-text rules below apply to it as to every type.
+    expect([...PUSH_EVENT_TYPES].sort()).toEqual(["assignment_deadline_extended", "assignment_published", "assignment_reminder", "assignment_reopened", "assignment_retry_granted", "assignment_returned", "assignment_reviewed"]);
     for (const n of Object.values(ASSIGNMENT_NOTIFICATIONS)) {
       expect(Object.keys(n).sort()).toEqual(["body", "tag", "title", "type", "url"]);
       expect(n.url).toBe("./");
