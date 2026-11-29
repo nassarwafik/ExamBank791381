@@ -238,3 +238,22 @@ describe("P6-E the index is the authority, and what cannot be understood fails c
     expect(actions).toEqual([["owner.library.item-imported", "IMP-001"], ["owner.library.item-imported", "IMP-002"], ["owner.library.item-imported.not-applied", "IMP-002"], ["owner.library.item-imported", "IMP-003"]]);
   });
 });
+
+// Phase SIM-1 — the delivery context of an activity is stamped ONCE, server-side, from the library's own record: an exam the owner
+// published as «تدريب» becomes a TRAINING assignment, one published as «امتحان» an EXAM assignment.
+describe("SIM-1 an assignment from a library item carries the activity context of the library's own record", () => {
+  const stored = ctx => ctx.mem.names("platform/assignments/").map(n => ctx.mem.getJson(n)).filter(x => x && x.assignmentId);
+  it("training item ⇒ activityContext \"training\"; exam item ⇒ \"exam\"", async () => {
+    const ctx = setup();
+    await owner(ctx, "import", importBody());                                                     // IMP-001 «امتحان»
+    await owner(ctx, "import", importBody({ exam: exam(e => { e.sections[0].questions[0].text = "سؤال آخر"; return e; }), title: "تدريب", activityType: "training" }));   // IMP-002
+    for (const id of ["IMP-001", "IMP-002"]) expect((await owner(ctx, "set-audience", { itemId: id, audience: "selected", teachers: [SARA] })).status).toBe(200);
+    expect((await assign(ctx, ctx.sara, "cA", "IMP-001")).status).toBe(200);
+    expect((await assign(ctx, ctx.sara, "cA", "IMP-002")).status).toBe(200);
+    const docs = stored(ctx);
+    const ofItem = id => docs.find(d => d.source && d.source.itemId === id);
+    expect(ofItem("IMP-001")).toBeTruthy();
+    expect(ofItem("IMP-001").activityContext).toBe("exam");
+    expect(ofItem("IMP-002").activityContext).toBe("training");
+  });
+});

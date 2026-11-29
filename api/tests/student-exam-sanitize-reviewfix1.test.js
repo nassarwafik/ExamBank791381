@@ -5,7 +5,8 @@ import { sanitizeExamForStudent } from "../src/lib/student-exam-sanitize.js";
 // spelling (case, separators, semantic variants), at any nesting depth, in objects or arrays. Safe keys stay intact.
 const variants = { correct_answer: "LEAK-1", CorrectAnswer: "LEAK-2", teacherAnswer: "LEAK-3", answer_key: "LEAK-4", ExpectedAnswer: "LEAK-5", "Is_Correct": true, "model answer": "LEAK-6", teacher_note: "LEAK-7", "Solution Steps": ["LEAK-8"], hint_text: "LEAK-9", grading_key: "LEAK-10", ScoringRubric: "LEAK-11", secretSeed: "LEAK-12", api_key: "LEAK-13", Expected: "LEAK-14", rationale_text: "LEAK-15" };
 const safe = { start: 0, labels: ["أ", "ب"], speed: 2, angle: 45, initialState: { x: 1 }, steps: [{ title: "1" }], mode: "free", seed: 7, range: { min: 0, max: 10 }, unit: "m/s", showGrid: true, keyframes: [0, 1] };
-const activity = { id: "act-1", kind: "simulation", key: "projectile", version: 1, title: "محاكاة", config: { ...safe, ...variants, nested: { ok: 1, deeper: { ...variants } }, list: [{ ok: 2, ...variants }, "plain", 3] } };
+// SIM-1: an APPROVED identity (its config is forwarded live), so secret stripping is proven on a config a student really receives.
+const activity = { id: "act-1", kind: "simulation", key: "ds-trace", version: 1, title: "محاكاة", config: { ...safe, ...variants, nested: { ok: 1, deeper: { ...variants } }, list: [{ ok: 2, ...variants }, "plain", 3] } };
 const exam = () => ({ examId: "e1", title: "t", schemaVersion: 2, sections: [{ id: "s1", title: "S", gradingPolicy: "all", stimuli: { g1: { title: "مشترك", activity } },
   questions: [{ examQuestionId: "q1", presentationType: "shortAnswer", text: "س1", marks: 1, groupId: "g1", answer: { text: "SECRET-Q" }, activity,
     parts: undefined }, { examQuestionId: "q2", presentationType: "compound", text: "م", marks: 2, parts: [{ id: "p1", type: "shortAnswer", text: "أ", marks: 2, answer: { text: "SECRET-P" }, activity }] }] }] });
