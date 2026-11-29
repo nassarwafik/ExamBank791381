@@ -28,6 +28,8 @@ const { downloadJsonOrNull } = require("./platform-storage");
 const { listStreamIds, combineCounts, UNREAD_DISPLAY_CAP } = require("./message-read-state");
 const { classCanSeeLearningModule } = require("./class-learning-materials");
 const { offersCourse } = require("./student-classes");
+const { isTutoringClass } = require("./class-type");
+const { isLessonDocument, lessonBlobName } = require("./tutoring-lessons");
 const registry = require("./learning-materials-registry");
 const { normalizeClassStatus } = require("./class-lifecycle");
 const { recentNotifications, studentStreams, loadStreamMarkers, unreadSummary } = require("./student-notifications");
@@ -123,6 +125,16 @@ async function projectEvent(container, ctx, stream, ev, unread, deps) {
       if (!course || !mod) return null;
       return { ...base, courseId: ev.courseId, courseTitle: String(course.title || ""), moduleId: ev.moduleId, moduleTitle: String(mod.title || "") };
     }
+  }
+  // Tadris+ TU7 — a lesson reminder is shown only while its lesson is still PLANNED in one of the student's OPEN tutoring classes (home or
+  // shared); the title and the time shown are the lesson's CURRENT ones (a lesson moved after the reminder shows its new time).
+  if (ev.type === "lesson_reminder") {
+    if (stream.scope !== "student") return null;
+    const open = ctx.openClasses.find(c => c.classId === ev.classId);
+    if (!open || !isTutoringClass(open.classroom)) return null;
+    const lesson = await (deps.downloadJsonOrNull || downloadJsonOrNull)(container, lessonBlobName(ev.classId, ev.lessonId)).catch(() => null);
+    if (!isLessonDocument(lesson, ev.classId) || lesson.status !== "planned") return null;
+    return { ...base, lessonId: ev.lessonId, lessonTitle: String(lesson.title || ""), scheduledAt: String(lesson.scheduledAt || "") };
   }
   // Recognition events belong to the post's owner (their personal stream); they are not assignment events.
   if (ev.type === "teacher_reaction") return { ...base, postId: ev.postId, reaction: ev.reaction };
