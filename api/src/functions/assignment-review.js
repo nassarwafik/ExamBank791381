@@ -28,7 +28,13 @@ const {toolUsageForTeacher}=require("../lib/student-tool-usage");   // Phase T8 
 const renderFailureOf=(attempt,id)=>{const r=attempt&&attempt.renderFailures&&typeof attempt.renderFailures==="object"&&!Array.isArray(attempt.renderFailures)?attempt.renderFailures:null;const v=r&&Object.prototype.hasOwnProperty.call(r,id)?r[id]:null;return v&&typeof v==="object"?{renderFailure:{code:String(v.code||""),held:v.held===true,reportedAt:String(v.reportedAt||"")}}:{}};
 const {recordEventSafely}=require("../lib/notification-events");
 // Phase 17E-D — the ONE teacher-safe coding evidence projection (published snapshot + stored attempt; never internal identifiers).
-const {teacherCodingEvidence,legacyAutoGradingWithhold}=require("../lib/coding/official-grading");
+const {teacherCodingEvidence,legacyAutoGradingWithhold,isTerminalState,overrideScoreOf}=require("../lib/coding/official-grading");
+// Tadris+ TU2 — «إرجاع للتعديل» (tutoring classes only): returnForRevision opens one revision request on the student's latest completed attempt
+// (lib/tutoring-revision.js). The class decides (tenancy, type, archive) and the submission CAS decides the rest; nothing is graded here.
+const {applyReturn,teacherRevisionView}=require("../lib/tutoring-revision");
+const {isTutoringClass,notTutoringResponse}=require("../lib/class-type");
+const {normalizeClassStatus}=require("../lib/class-lifecycle");
+const {attemptState}=require("../lib/assignment-availability");
 const crypto=require("crypto");
 // Phase 19F — a coding@3 (locked template) answer is shown to the teacher as the program the SERVER reconstructs from the PUBLISHED
 // template and the stored gap values (the same shared binding the official grading dispatches); a refusal is reported, never guessed.
@@ -125,6 +131,48 @@ function historicalSubmissionProvesOwnership(submission,assignmentId,studentId,a
  if(submission.classId!==undefined&&String(submission.classId)!==String(assignmentClassId))return false;
  return true;
 }
+// Tadris+ TU2 — POST { action:"returnForRevision", assignmentId, studentId, attemptNumber, questionIds[], expectedReviewRevision, dueAt? }.
+// Refused (nothing written) unless: the class is the teacher's own, of type «تعليم فردي» and not archived; the assignment is published
+// and supports revision; the attempt is the student's latest completed one, reviewed at the revision the teacher saw, with its coding
+// grading settled; no request is open and fewer than 5 rounds were used; the student can start the revision attempt (open window,
+// or a later personal deadline `dueAt`). The same request repeated is answered unchanged. Audited (ids only, never answers).
+async function returnForRevision(b,{c,auth,dl,mut,rec,obs}){
+ const assignmentId=String(b.assignmentId||""),studentId=String(b.studentId||""),attemptNumber=b.attemptNumber===undefined||b.attemptNumber===null||b.attemptNumber===""?null:attemptNumberOf(b.attemptNumber);   // explicit: never defaulted to 1
+ if(!safeId(assignmentId)||!safeId(studentId)||attemptNumber===null)return {status:400,jsonBody:{ok:false,error:"بيانات الطلب غير صالحة."}};
+ const assignment=await dl(c,AP+assignmentId+".json");
+ if(!assignment||!(await classAccessible(n=>dl(c,n),assignment.classId,tenantOf(auth.user))))return {status:404,jsonBody:{ok:false,error:"الواجب غير موجود."}};
+ const classroom=await dl(c,"platform/classes/"+String(assignment.classId||"")+".json");
+ if(!classroom)return {status:404,jsonBody:{ok:false,error:"الواجب غير موجود."}};
+ if(!isTutoringClass(classroom))return notTutoringResponse();
+ if(normalizeClassStatus(classroom)==="archived")return {status:403,jsonBody:{ok:false,code:"CLASS_ARCHIVED",error:"الصف مؤرشف."}};
+ if(assignment.status!=="published")return {status:409,jsonBody:{ok:false,code:"ASSIGNMENT_NOT_PUBLISHED",error:"الواجب غير منشور."}};
+ const student=await dl(c,UP+studentId+".json");
+ if(!student||student.archived===true||!(String(student.classId||"")===String(assignment.classId||"")||isStudentInClass(student,assignment.classId)))return {status:404,jsonBody:{ok:false,error:"الطالب غير موجود في هذا الصف."}};
+ const questionIds=Array.isArray(b.questionIds)?b.questionIds.filter(x=>typeof x==="string"):b.questionIds;
+ if(!Array.isArray(questionIds)||questionIds.length!==b.questionIds.length||questionIds.length>500)return {status:400,jsonBody:{ok:false,code:"REVISION_QUESTIONS_INVALID",error:"قائمة الأسئلة غير صالحة."}};
+ const dueAt=b.dueAt===undefined||b.dueAt===null||b.dueAt===""?"":typeof b.dueAt==="string"&&b.dueAt.length<=40?b.dueAt:null;
+ if(dueAt===null)return {status:400,jsonBody:{ok:false,code:"REVISION_DEADLINE_INVALID",error:"موعد التعديل غير صالح."}};
+ const name=SP+assignmentId+"/"+studentId+".json";
+ let out=null,unchanged=false;
+ try{
+  await mut(c,name,current=>{
+   const nowMs=Date.now();
+   const r=applyReturn({assignment,doc:current,attemptNumber,questionIds,expectedReviewRevision:b.expectedReviewRevision,dueAt,actor:auth.user?.sub,nowMs,availability:doc=>attemptState(assignment,doc,nowMs),coding:{isTerminalState,overrideScoreOf}});
+   unchanged=r.unchanged;out=r.doc;return r.doc;
+  });
+ }catch(e){
+  if(e instanceof StorageConflictError)return {status:503,jsonBody:{ok:false,error:CONFLICT_MESSAGE}};
+  if(e&&e.httpStatus){obs?.logInfo?.("assignment.revision.refused",{assignmentId,code:e.code||""});return {status:e.httpStatus,jsonBody:{ok:false,code:e.code,error:e.message}}}
+  throw e;
+ }
+ if(!unchanged){
+  const req=out.revisionRequest;
+  try{await rec(c,{actor:auth.user?.sub,action:"assignment.returnForRevision",targetType:"student",targetId:studentId,targetLabel:String(student.displayName||student.code||""),details:{assignmentId,attemptNumber,round:req.round,questionIds:req.questionIds.slice(0,100),...(req.dueAt?{dueAt:req.dueAt}:{})}})}catch{/* audit is secondary */}
+ }
+ obs?.logInfo?.("assignment.revision.returned",{assignmentId,unchanged});
+ return {status:200,jsonBody:{ok:true,...(unchanged?{unchanged:true}:{}),revision:teacherRevisionView(out)}};
+}
+
 // `deps` is an optional dependency-injection seam for unit tests (production passes nothing, so the real
 // implementations are used). It does not change runtime behavior or the grading logic.
 async function handler(request,deps={},obs=null){
@@ -144,9 +192,12 @@ async function handler(request,deps={},obs=null){
    const flat=flattenQuestions(assignment.examSnapshot),gradeMap=new Map((attempt.questionGrades||[]).map(x=>[String(x.questionId),x]));
    const scenarios=scenarioReviewContext(assignment.examSnapshot),scenarioIdOf=qid=>{const s=scenarios.find(x=>x.questionIds.includes(qid));return s?{scenarioId:s.id}:{}};
    const questions=flat.map(({question:q,questionId:id,sectionId,displayNumber})=>{const grade=gradeMap.get(id)||null,o=attempt.manualOverrides?.[id]??null;return {questionId:id,questionNumber:displayNumber,sectionId,...scenarioIdOf(id),text:String(q.text||""),textHtml:String(q.textHtml||""),marks:Number(q.marks||q.points||0),type:String(q.presentationType||q.type||""),options:Array.isArray(q.options)?q.options:[],fields:Array.isArray(q.fields)?q.fields:[],wordBank:Array.isArray(q.wordBank)?q.wordBank:[],parts:Array.isArray(q.parts)?q.parts:null,...(q.networkCli!==undefined?{networkCli:q.networkCli}:{}),...(q.inlineCloze!==undefined?{inlineCloze:q.inlineCloze}:{}),...visualReviewFields(q),...chartReviewFields(q),...(q.openResponse!==undefined?{openResponse:q.openResponse}:{}),...(q.codeStimulus!==undefined?{codeStimulus:q.codeStimulus}:{}),...(q.smartSim!==undefined?{smartSim:q.smartSim}:{}),...(isSmartSimQuestion(q)?{smartSimReview:smartSimReviewOf(q,attempt.answers?.[id])}:{}),...(isOpenResponseQuestion(q)?{rubricReview:o?.rubric??null,questionTypeVersion:q.questionTypeVersion??null}:{}),...(isParametricQuestion(q)?{parametricInstance:parametricReviewInstance(q,{assignmentId,studentId,attemptNumber:Number(attempt.attemptNumber),questionKey:id})}:{}),studentAnswer:attempt.answers?.[id]??null,...templateReview(q,attempt.answers?.[id]),expectedAnswer:q.answer??null,autoGrade:grade,...renderFailureOf(attempt,id),manualScore:o?.score??null,teacherComment:String(o?.comment||""),...(()=>{const v=teacherCodingEvidence({questionId:id,node:q},attempt);return v?{codingEvidence:v}:{}})(),...(q&&q.presentationType==="composite"?{composite:q.composite,compositeReview:compositeReviewOf(q,id,attempt,{assignmentId,studentId})}:{})}});
-   return {status:200,jsonBody:{ok:true,scenarios,assignment:{assignmentId:assignment.assignmentId,title:assignment.title,totalMarks:assignment.totalMarks},student:{studentId:student.userId,studentName:student.displayName,studentCode:student.code},attempt:{attemptNumber:attempt.attemptNumber,submittedAt:attempt.submittedAt,score:attempt.score,totalMarks:attempt.totalMarks,percentage:attempt.percentage,manualReviewMarks:attempt.manualReviewMarks,finalized:attempt.finalized,gradingStatus:deriveGradingStatus(attempt),teacherFeedback:String(attempt.teacherFeedback||""),reviewRevision:reviewRevisionOf(attempt),...attemptAudit(attempt),...technicalHoldsField(attempt),...(toolUsageForTeacher(attempt).length?{toolUsage:toolUsageForTeacher(attempt)}:{})},attempts:attempts.map(x=>({attemptNumber:x.attemptNumber,submittedAt:x.submittedAt,score:x.score,totalMarks:x.totalMarks,percentage:x.percentage,manualReviewMarks:x.manualReviewMarks,finalized:x.finalized,gradingStatus:deriveGradingStatus(x),...attemptAudit(x)})),questions}};
+   const reviewClass=await dl(c,"platform/classes/"+String(assignment.classId||"")+".json"),tutoring=isTutoringClass(reviewClass);   // TU2
+   return {status:200,jsonBody:{ok:true,tutoring,...(tutoring?{revision:teacherRevisionView(submission)}:{}),scenarios,assignment:{assignmentId:assignment.assignmentId,title:assignment.title,totalMarks:assignment.totalMarks},student:{studentId:student.userId,studentName:student.displayName,studentCode:student.code},attempt:{attemptNumber:attempt.attemptNumber,submittedAt:attempt.submittedAt,score:attempt.score,totalMarks:attempt.totalMarks,percentage:attempt.percentage,manualReviewMarks:attempt.manualReviewMarks,finalized:attempt.finalized,gradingStatus:deriveGradingStatus(attempt),teacherFeedback:String(attempt.teacherFeedback||""),reviewRevision:reviewRevisionOf(attempt),...attemptAudit(attempt),...technicalHoldsField(attempt),...(toolUsageForTeacher(attempt).length?{toolUsage:toolUsageForTeacher(attempt)}:{})},attempts:attempts.map(x=>({attemptNumber:x.attemptNumber,submittedAt:x.submittedAt,score:x.score,totalMarks:x.totalMarks,percentage:x.percentage,manualReviewMarks:x.manualReviewMarks,finalized:x.finalized,gradingStatus:deriveGradingStatus(x),...attemptAudit(x)})),questions}};
   }
-  let b={};try{b=await request.json()}catch{}if(String(b.action)!=="saveReview")return {status:400,jsonBody:{ok:false,error:"Unsupported review action."}};
+  let b={};try{b=await request.json()}catch{}
+  if(String(b.action)==="returnForRevision")return await returnForRevision(b,{c,auth,dl,mut,rec,obs});   // Tadris+ TU2
+  if(String(b.action)!=="saveReview")return {status:400,jsonBody:{ok:false,error:"Unsupported review action."}};
   const assignmentId=String(b.assignmentId||""),studentId=String(b.studentId||""),attemptNumber=attemptNumberOf(b.attemptNumber);if(!assignmentId||!studentId)return {status:400,jsonBody:{ok:false,error:"assignmentId and studentId are required."}};
   if(!safeId(assignmentId)||!safeId(studentId)||attemptNumber===null)return {status:400,jsonBody:{ok:false,error:"بيانات الطلب غير صالحة."}};
   const reviewAssignment=await dl(c,AP+assignmentId+".json");if(!reviewAssignment||!(await classAccessible(n=>dl(c,n),reviewAssignment.classId,tenantOf(auth.user))))return {status:404,jsonBody:{ok:false,error:"الواجب غير موجود."}};

@@ -1,5 +1,6 @@
 
 const {app}=require("@azure/functions");
+const {lockAnswers,finishRevisionAttempt,closeRequest}=require("../lib/tutoring-revision");   // Tadris+ TU2 — the teacher ends a revision attempt
 const {withObservability}=require("../lib/observability");
 const { requireTeacherSession } = require("../lib/teacher-session");
 const { requireCapability } = require("../lib/access/require-capability");   // Tadris+ P3-B
@@ -357,13 +358,14 @@ async function handler(request,deps={},obs=null){
      if(live.attemptEpoch!==undefined&&attemptEpochOf(active)!==live.attemptEpoch)throw httpError(409,"تغيّرت حالة محاولة الطالب (حفظ مؤقت أو استئناف). حدّث القائمة ثم حاول مرة أخرى.");
      const nowMs=Date.now(),now=new Date(nowMs).toISOString(),ts=timerState(fa,doc,nowMs);
      const previousStatus=ts.activeAttempt?ts.activeAttempt.status:"started",timedOut=!!ts.attemptExpired;
-     const serverAnswers=doc.draftAnswers&&typeof doc.draftAnswers==="object"?doc.draftAnswers:{};
+     const serverAnswers=lockAnswers(doc,active,doc.draftAnswers&&typeof doc.draftAnswers==="object"?doc.draftAnswers:{});   // TU2: a revision attempt's locked answers
      const g=gradeFn(fa.examSnapshot,serverAnswers,parametricGenerationContext(a.assignmentId,student.userId,active.attemptNumber)),endReason=timedOut?"timedOut":"teacherEnded",endedAt=timedOut?(ts.effectiveAttemptEndsAt||now):now;
      const holds=applyRenderFailureHolds(g,normalizeRenderFailures(doc.draftRenderFailures,fa.examSnapshot||null),serverAnswers,fa.examSnapshot,now);   // 21E.3 — the record saved with the draft
      const attempt={attemptNumber:active.attemptNumber,submittedAt:now,score:g.score,totalMarks:g.totalMarks,percentage:g.percentage,manualReviewMarks:g.manualReviewMarks,finalized:g.finalized,questionGrades:g.questions,sections:g.sections,answers:serverAnswers,manualOverrides:{},teacherFeedback:"",timedOut,startedAt:active.startedAt,endsAt:active.endsAt||"",extendedEndsAt:active.extendedEndsAt?String(active.extendedEndsAt):"",endedAt,endReason,...(attemptModelVersion(fa)>=3?{pauseCount:Math.max(0,Number(active.pauseCount)||0)}:{}),...(holds?{renderFailures:holds}:{}),...(()=>{const u=attemptToolUsage(doc,undefined,fa.examSnapshot||null,now);return u?{toolUsage:u}:{}})()};   // T8 — the draft's tool record, as saved
+     finishRevisionAttempt(doc,active,attempt);                                      // TU2: carry the teacher's decisions on the locked questions
      stampLateAttempt(attempt,fa,ts.dueMs,Date.parse(endedAt));                  // D5 (item 10) — a late attempt keeps its deduction
      codingPlan=planCodingGrading(fa.examSnapshot,attempt,{assignmentId:a.assignmentId,studentId:student.userId,now});endedAttemptNumber=attempt.attemptNumber;   // Phase 17C — atomic with the attempt
-     doc.attempts=Array.isArray(doc.attempts)?doc.attempts:[];doc.attempts.push(attempt);
+     doc.attempts=Array.isArray(doc.attempts)?doc.attempts:[];doc.attempts.push(attempt);closeRequest(doc,attempt,now);
      doc.draftAnswers={};doc.draftSavedAt="";doc.activeAttempt=null;doc.updatedAt=now;delete doc.draftRenderFailures;delete doc.draftToolUsage;{const r=Number(doc.draftRevision);doc.draftRevision=(Number.isInteger(r)&&r>=0?r:0)+1}   // QA2-11: a device still holding the cleared draft's revision is stale
      snap={...lifecycle(fa,doc),...resultFields(doc)};
      // Audit: identity + timing + policy only — NEVER answers, grades of questions, tokens or exam content.

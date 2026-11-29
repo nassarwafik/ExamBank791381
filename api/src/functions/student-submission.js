@@ -26,6 +26,11 @@ const {normalizeRenderFailures,draftRenderFailuresPatch,applyRenderFailureHolds,
 // teacher's information only (never grading, never the student's result projection). See lib/student-tool-usage.js.
 const {draftToolUsagePatch,attemptToolUsage,draftToolUsageCounts}=require("../lib/student-tool-usage");
 const toolUsageField=u=>u?{toolUsage:u}:{};
+// Tadris+ TU2 — «إرجاع للتعديل»: the revision attempt starts with every previous answer, only the RETURNED questions can change (the
+// server writes the others back on every save and every completion), and the teacher's decisions on the others are carried after normal
+// grading (lib/tutoring-revision.js). An ordinary attempt passes through every helper unchanged.
+const {startRevisionAttempt,lockAnswers,finishRevisionAttempt,closeRequest,studentRevisionView}=require("../lib/tutoring-revision");
+const revisionField=doc=>{const v=studentRevisionView(doc);return v?{revision:v}:{}};
 const AP="platform/assignments/",SP="platform/submissions/";
 const CONFLICT_MESSAGE="حدث تعارض مؤقت أثناء حفظ البيانات. حاول مرة أخرى.";
 // QA-8 — the same attempt open on two devices (or two tabs). Every write of the server draft (saveDraft, pause with answers)
@@ -59,7 +64,7 @@ function state(a,s,nowMs=Date.now()){
  const ts=timerState(a,s,nowMs),attempts=Array.isArray(s?.attempts)?s.attempts:[],latest=attempts.length?attempts[attempts.length-1]:null;
  return {attemptsUsed:ts.attemptsUsed,allowedAttempts:ts.allowedAttempts,canAttempt:ts.canAttempt,dueClosed:ts.isClosed,availability:ts.availability,...(ts.inLateWindow||(latePolicyOf(a)&&!ts.isClosed)?{lateWindow:{active:!!ts.inLateWindow,until:ts.lateUntil,deductionPercent:latePolicyOf(a).deductionPercent}}:{}),openAt:ts.openAt,effectiveDueAt:ts.effectiveDueAt,
   durationMinutes:ts.durationMinutes,timed:ts.timed,attemptModelVersion:ts.attemptModelVersion,attemptPolicy:ts.attemptPolicy,requiresStart:ts.requiresStart,attemptStatus:ts.attemptStatus,serverNow:new Date(nowMs).toISOString(),activeAttempt:ts.activeAttempt,effectiveAttemptEndsAt:ts.effectiveAttemptEndsAt,attemptExpired:ts.attemptExpired,canStartAttempt:ts.canStartAttempt,canWrite:ts.canWrite,
-  draftAnswers:s?.draftAnswers||{},draftSavedAt:s?.draftSavedAt||"",draftRevision:draftRevisionOf(s),...(Object.keys(draftToolUsageCounts(s)).length?{draftToolUsage:draftToolUsageCounts(s)}:{}),latestResult:latest?pub(latest,a,nowMs):null,attempts:attempts.map(x=>pub(x,a,nowMs))}}
+  draftAnswers:s?.draftAnswers||{},draftSavedAt:s?.draftSavedAt||"",draftRevision:draftRevisionOf(s),...(Object.keys(draftToolUsageCounts(s)).length?{draftToolUsage:draftToolUsageCounts(s)}:{}),latestResult:latest?pub(latest,a,nowMs):null,attempts:attempts.map(x=>pub(x,a,nowMs)),...revisionField(s)}}
 function defaultSubmission(id,student){return {schemaVersion:1,assignmentId:id,studentId:student.userId,classId:student.classId,studentCode:student.code,studentName:student.displayName,allowedAttempts:null,draftAnswers:{},attempts:[],activeAttempt:null,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()}}
 // Roadmap #10/#11 stale-attempt guard. For a MODERN attempt (timed OR attemptModelVersion>=2) a write MUST
 // carry the identity (attemptNumber + startedAt) of the attempt it was composed under — this FAILS CLOSED:
@@ -174,6 +179,7 @@ async function handler(request,deps={},obs=null){
      created={attemptNumber,startedAt:doc.activeAttempt.startedAt};
      // Phase 7A: a model-3 attempt starts at epoch 1 (pause/resume advance it) with no pauses yet.
      if(attemptModelVersion(a)>=3){doc.activeAttempt.attemptEpoch=1;doc.activeAttempt.pauseCount=0}
+     if(startRevisionAttempt(doc,doc.activeAttempt))doc.draftRevision=draftRevisionOf(doc)+1;   // TU2: the revision attempt opens on the previous answers
      delete doc.draftToolUsage;                                                       // T8: a new attempt starts with no tool record
      doc.updatedAt=new Date(startMs).toISOString();
      resultState=state(a,doc,startMs);
@@ -214,7 +220,7 @@ async function handler(request,deps={},obs=null){
      if(!ts.canWrite){const err=new Error(ts.activeAttempt&&ts.activeAttempt.status==="paused"?"المحاولة محفوظة مؤقتًا. تابع المحاولة أولًا.":ts.timed?(ts.attemptExpired?"انتهى وقت المحاولة.":"ابدأ المحاولة أولاً."):(ts.attemptModelVersion>=2&&!ts.activeAttempt?"ابدأ المحاولة أولاً.":"لا توجد محاولة متاحة للحفظ."));err.httpStatus=409;throw err}
      if(draftStale(doc,b))throw draftStaleError();                                   // QA-8: another device saved since this snapshot's base
      savedAt=new Date().toISOString();
-     doc.draftAnswers=answers;doc.draftSavedAt=savedAt;doc.updatedAt=savedAt;doc.draftRevision=draftRevisionOf(doc)+1;savedRevision=doc.draftRevision;
+     doc.draftAnswers=lockAnswers(doc,doc.activeAttempt,answers);doc.draftSavedAt=savedAt;doc.updatedAt=savedAt;doc.draftRevision=draftRevisionOf(doc)+1;savedRevision=doc.draftRevision;   // TU2: only the returned questions change
      if(renderFailures!==undefined)draftRenderFailuresPatch(doc,renderFailures);
      draftToolUsagePatch(doc,b.toolUsage,a.examSnapshot||null,savedAt);              // T8 — absent: the stored record is left alone
      // Lifecycle (B2A #10): a timed or untimed-v2 active attempt is marked "draft" and stamped with a
@@ -269,14 +275,16 @@ async function handler(request,deps={},obs=null){
      // Grade ONLY after the published/identity/canWrite guards pass, so a stale or missing-identity submit
      // (409 above) never calls gradeExam or mutates anything.
      const active=activeAttemptOf(doc),attemptNumber=active?active.attemptNumber:(doc.attempts?.length||0)+1;
-     const g=gradeFn(a.examSnapshot,answers,parametricGenerationContext(id,student.userId,attemptNumber));   // Phase 19B — server-owned identity
-     const holds=applyRenderFailureHolds(g,submitFailures||normalizeRenderFailures(doc.draftRenderFailures,a.examSnapshot||null),answers,a.examSnapshot,now);   // 21E.3 — verified technical holds, never a zero
+     const graded=lockAnswers(doc,active,answers);                                    // TU2: a revision attempt's locked answers are the stored ones
+     const g=gradeFn(a.examSnapshot,graded,parametricGenerationContext(id,student.userId,attemptNumber));   // Phase 19B — server-owned identity
+     const holds=applyRenderFailureHolds(g,submitFailures||normalizeRenderFailures(doc.draftRenderFailures,a.examSnapshot||null),graded,a.examSnapshot,now);   // 21E.3 — verified technical holds, never a zero
      // Audit (B2A #12 / B2B #16): a normal submit records endReason "submitted", endedAt = server
      // submission time, and preserves any teacher timer extension (extendedEndsAt) on the completed attempt.
-     const attempt={attemptNumber,submittedAt:now,score:g.score,totalMarks:g.totalMarks,percentage:g.percentage,manualReviewMarks:g.manualReviewMarks,finalized:g.finalized,questionGrades:g.questions,sections:g.sections,answers,manualOverrides:{},teacherFeedback:"",timedOut:false,startedAt:active?active.startedAt:"",endsAt:active?active.endsAt||"":"",extendedEndsAt:active&&active.extendedEndsAt?String(active.extendedEndsAt):"",endedAt:now,endReason:"submitted",...modelThreeAudit(a,active),...(holds?{renderFailures:holds}:{}),...toolUsageField(attemptToolUsage(doc,b.toolUsage,a.examSnapshot||null,now)),...(submitKey?{submitKey}:{})};
+     const attempt={attemptNumber,submittedAt:now,score:g.score,totalMarks:g.totalMarks,percentage:g.percentage,manualReviewMarks:g.manualReviewMarks,finalized:g.finalized,questionGrades:g.questions,sections:g.sections,answers:graded,manualOverrides:{},teacherFeedback:"",timedOut:false,startedAt:active?active.startedAt:"",endsAt:active?active.endsAt||"":"",extendedEndsAt:active&&active.extendedEndsAt?String(active.extendedEndsAt):"",endedAt:now,endReason:"submitted",...modelThreeAudit(a,active),...(holds?{renderFailures:holds}:{}),...toolUsageField(attemptToolUsage(doc,b.toolUsage,a.examSnapshot||null,now)),...(submitKey?{submitKey}:{})};
+     finishRevisionAttempt(doc,active,attempt);                                      // TU2: carry the teacher's decisions on the locked questions
      stampLateAttempt(attempt,a,ts.dueMs,Date.parse(now));                       // D5 — submit time vs the effective due date
      codingPlan=planCodingGrading(a.examSnapshot,attempt,{assignmentId:id,studentId:student.userId,now});   // Phase 17C — atomic with the attempt
-     doc.attempts=Array.isArray(doc.attempts)?doc.attempts:[];doc.attempts.push(attempt);
+     doc.attempts=Array.isArray(doc.attempts)?doc.attempts:[];doc.attempts.push(attempt);closeRequest(doc,attempt,now);
      doc.draftAnswers={};doc.draftSavedAt="";doc.activeAttempt=null;doc.updatedAt=now;delete doc.draftRenderFailures;delete doc.draftToolUsage;doc.draftRevision=draftRevisionOf(doc)+1;   // QA2-11
      resultAttempt=attempt;finalState=state(a,doc,Date.now());
      return doc;
@@ -313,7 +321,7 @@ async function handler(request,deps={},obs=null){
      if(!active){already=true;finalState=state(a,doc,Date.now());return doc} // already finalized — no-op
      const ts=timerState(a,doc,Date.now());
      if(!ts.attemptExpired){const err=new Error("لم تنتهِ مدة المحاولة بعد.");err.httpStatus=409;throw err}
-     const serverAnswers=doc.draftAnswers&&typeof doc.draftAnswers==="object"?doc.draftAnswers:{};
+     const serverAnswers=lockAnswers(doc,active,doc.draftAnswers&&typeof doc.draftAnswers==="object"?doc.draftAnswers:{});   // TU2
      const g=gradeFn(a.examSnapshot,serverAnswers,parametricGenerationContext(id,student.userId,active.attemptNumber)),now=new Date().toISOString();
      const holds=applyRenderFailureHolds(g,normalizeRenderFailures(b.renderFailures!==undefined?b.renderFailures:doc.draftRenderFailures,a.examSnapshot||null),serverAnswers,a.examSnapshot,now);   // 21E.3 — the record saved with the draft; Review Fix 4 (P1): the finalizing client's own report wins (a report the autosave could not persist offline), verified the same way — toward the teacher only, never an answer
      // Audit (B2A #12 / B2B #17): endReason "timedOut"; endedAt = the AUTHORITATIVE effective deadline
@@ -322,9 +330,10 @@ async function handler(request,deps={},obs=null){
      // finalization timestamp. The teacher extension is preserved on the completed attempt (extendedEndsAt).
      const endedAt=ts.effectiveAttemptEndsAt||active.endsAt||now;
      const attempt={attemptNumber:active.attemptNumber,submittedAt:now,score:g.score,totalMarks:g.totalMarks,percentage:g.percentage,manualReviewMarks:g.manualReviewMarks,finalized:g.finalized,questionGrades:g.questions,sections:g.sections,answers:serverAnswers,manualOverrides:{},teacherFeedback:"",timedOut:true,startedAt:active.startedAt,endsAt:active.endsAt,extendedEndsAt:active.extendedEndsAt?String(active.extendedEndsAt):"",endedAt,endReason:"timedOut",...modelThreeAudit(a,active),...(holds?{renderFailures:holds}:{}),...toolUsageField(attemptToolUsage(doc,b.toolUsage,a.examSnapshot||null,now))};
+     finishRevisionAttempt(doc,active,attempt);                                      // TU2
      stampLateAttempt(attempt,a,ts.dueMs,Date.parse(endedAt));                   // D5 — the authoritative end, not this finalization moment
      codingPlan=planCodingGrading(a.examSnapshot,attempt,{assignmentId:id,studentId:student.userId,now});   // Phase 17C — atomic with the attempt
-     doc.attempts=Array.isArray(doc.attempts)?doc.attempts:[];doc.attempts.push(attempt);
+     doc.attempts=Array.isArray(doc.attempts)?doc.attempts:[];doc.attempts.push(attempt);closeRequest(doc,attempt,now);
      doc.draftAnswers={};doc.draftSavedAt="";doc.activeAttempt=null;doc.updatedAt=now;delete doc.draftRenderFailures;delete doc.draftToolUsage;doc.draftRevision=draftRevisionOf(doc)+1;   // QA2-11
      resultAttempt=attempt;finalState=state(a,doc,Date.now());
      return doc;
@@ -380,7 +389,7 @@ async function handler(request,deps={},obs=null){
      if(rj){const err=new Error(rj.error);err.httpStatus=rj.status;throw err}
      const ts=timerState(a,doc,nowMs),nowIso=new Date(nowMs).toISOString();
      if(answers&&draftStale(doc,b))throw draftStaleError();                          // QA-8: the pause's answers replace the draft too
-     if(answers){doc.draftAnswers=answers;doc.draftSavedAt=nowIso;act.lastSavedAt=nowIso;doc.draftRevision=draftRevisionOf(doc)+1;if(b.renderFailures!==undefined)draftRenderFailuresPatch(doc,normalizeRenderFailures(b.renderFailures,a.examSnapshot||null))}   // 21E.3 — the report travels with the saved answers
+     if(answers){doc.draftAnswers=lockAnswers(doc,act,answers);doc.draftSavedAt=nowIso;act.lastSavedAt=nowIso;doc.draftRevision=draftRevisionOf(doc)+1;if(b.renderFailures!==undefined)draftRenderFailuresPatch(doc,normalizeRenderFailures(b.renderFailures,a.examSnapshot||null))}   // 21E.3 — the report travels with the saved answers
      draftToolUsagePatch(doc,b.toolUsage,a.examSnapshot||null,nowIso);               // T8 — kept with the paused draft
      if(ts.timed)act.pausedRemainingMs=Math.max(0,toMs(ts.attemptDurationEndsAt)-nowMs);   // server budget, unclipped by due
      act.status="paused";act.pausedAt=nowIso;act.attemptEpoch=ep+1;act.pauseCount=Math.max(0,Number(act.pauseCount)||0)+1;
@@ -444,13 +453,14 @@ async function handler(request,deps={},obs=null){
      if(!active){already=true;finalState=state(a,doc,Date.now());return doc}
      if(!attemptIdentityOk(doc,b)||!attemptEpochOk(a,doc,b))throw stale();
      const nowMs=Date.now(),ts=timerState(a,doc,nowMs),now=new Date(nowMs).toISOString();
-     const serverAnswers=doc.draftAnswers&&typeof doc.draftAnswers==="object"?doc.draftAnswers:{};
+     const serverAnswers=lockAnswers(doc,active,doc.draftAnswers&&typeof doc.draftAnswers==="object"?doc.draftAnswers:{});   // TU2
      const g=gradeFn(a.examSnapshot,serverAnswers,parametricGenerationContext(id,student.userId,active.attemptNumber)),timedOut=!!ts.attemptExpired;
      const holds=applyRenderFailureHolds(g,normalizeRenderFailures(b.renderFailures!==undefined?b.renderFailures:doc.draftRenderFailures,a.examSnapshot||null),serverAnswers,a.examSnapshot,now);   // 21E.3 — the record saved with the draft; Review Fix 4 (P1): the finalizing client's own report wins (a report the autosave could not persist offline), verified the same way — toward the teacher only, never an answer
      const attempt={attemptNumber:active.attemptNumber,submittedAt:now,score:g.score,totalMarks:g.totalMarks,percentage:g.percentage,manualReviewMarks:g.manualReviewMarks,finalized:g.finalized,questionGrades:g.questions,sections:g.sections,answers:serverAnswers,manualOverrides:{},teacherFeedback:"",timedOut,startedAt:active.startedAt,endsAt:active.endsAt||"",extendedEndsAt:active.extendedEndsAt?String(active.extendedEndsAt):"",endedAt:timedOut?(ts.effectiveAttemptEndsAt||now):now,endReason:timedOut?"timedOut":"integrityExit",...modelThreeAudit(a,active),...(holds?{renderFailures:holds}:{}),...toolUsageField(attemptToolUsage(doc,b.toolUsage,a.examSnapshot||null,now))};
+     finishRevisionAttempt(doc,active,attempt);                                      // TU2
      stampLateAttempt(attempt,a,ts.dueMs,Date.parse(attempt.endedAt));          // D5
      codingPlan=planCodingGrading(a.examSnapshot,attempt,{assignmentId:id,studentId:student.userId,now});   // Phase 17C — atomic with the attempt
-     doc.attempts=Array.isArray(doc.attempts)?doc.attempts:[];doc.attempts.push(attempt);
+     doc.attempts=Array.isArray(doc.attempts)?doc.attempts:[];doc.attempts.push(attempt);closeRequest(doc,attempt,now);
      doc.draftAnswers={};doc.draftSavedAt="";doc.activeAttempt=null;doc.updatedAt=now;delete doc.draftRenderFailures;delete doc.draftToolUsage;doc.draftRevision=draftRevisionOf(doc)+1;   // QA2-11
      resultAttempt=attempt;finalState=state(a,doc,nowMs);
      return doc;
