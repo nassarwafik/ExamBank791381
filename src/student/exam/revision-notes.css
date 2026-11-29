@@ -1,0 +1,8 @@
+/* Tadris+ TU3 — a task returned for revision: the banner and the note above each question. Design tokens only. */
+.iex-revision-banner{ display:flex; flex-direction:column; gap:var(--eb-space-1); margin:var(--eb-space-3) 0; padding:var(--eb-space-3); border:1px solid var(--eb-info); border-radius:var(--eb-r); background:var(--eb-info-bg); color:var(--eb-info-tx); text-align:start; }
+.iex-revision-banner h2{ margin:0; font-size:var(--eb-fs-16); }
+.iex-revision-banner p{ margin:0; overflow-wrap:anywhere; white-space:pre-line; }
+.iex-revision-q{ display:flex; flex-direction:column; gap:var(--eb-space-1); margin:0 0 var(--eb-space-3); padding:var(--eb-space-2) var(--eb-space-3); border-radius:var(--eb-r); text-align:start; }
+.iex-revision-q p{ margin:0; white-space:pre-line; overflow-wrap:anywhere; }
+.iex-revision-q.is-returned{ border:1px solid var(--eb-warn); background:var(--eb-warn-bg); color:var(--eb-warn-tx); }
+.iex-revision-q.is-locked{ border:1px solid var(--eb-line); background:var(--eb-surface-2); color:var(--eb-muted); }

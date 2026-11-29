@@ -1,3 +1,4 @@
+import "./return-for-revision.css";
 import { useState } from "react";
 
 // Tadris+ TU3 — «إرجاع للتعديل» in the review of a TUTORING class (docs/enterprise-individual-tutoring-tu-plan.md §3.4, §9). The teacher picks

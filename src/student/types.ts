@@ -14,6 +14,8 @@ export type Summary = {
   attemptStatus?: string; hasActiveAttempt?: boolean; latestScore: number | null; latestPercentage: number | null; latestResult?: LatestResult | null; createdAt: string;
   /** Tadris+ P11-A — the class the assignment belongs to (a student may be in more than one class, with different teachers). */
   classId?: string; className?: string;
+  /** Tadris+ TU3 — the teacher returned this task for revision (an open request). */
+  revision?: { round: number };
 };
 export type Stats = { assigned: number; completed: number; average: number | null; submitted?: number; inProgress?: number; pendingReview?: number; finalized?: number; scheduled?: number; available?: number; closedUnsubmitted?: number; averageFinalized?: number | null };
 export type StudentInfo = { userId: string; code: string; displayName: string; classId: string; avatarId?: string; shareAchievements?: boolean; profilePhoto?: { version: number; updatedAt: string } | null };

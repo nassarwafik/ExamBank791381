@@ -1,0 +1,11 @@
+/* Tadris+ TU3 — «إرجاع للتعديل» (tutoring classes only). Design tokens only; works at phone width. */
+.rv-revision{ display:flex; flex-direction:column; gap:var(--eb-space-2); margin:var(--eb-space-3) 0; padding:var(--eb-space-3); border:1px solid var(--eb-line); border-radius:var(--eb-r); background:var(--eb-surface-2); }
+.rv-revision.is-open{ border-color:var(--eb-info); background:var(--eb-info-bg); color:var(--eb-info-tx); }
+.rv-revision h3{ margin:0; font-size:var(--eb-fs-16); }
+.rv-revision p{ margin:0; }
+.rv-revision-questions{ display:flex; flex-wrap:wrap; gap:var(--eb-space-2) var(--eb-space-3); border:0; margin:0; padding:0; }
+.rv-revision-questions legend{ font-weight:var(--eb-fw-medium); margin-bottom:var(--eb-space-1); }
+.rv-revision-questions label{ display:inline-flex; align-items:center; gap:var(--eb-space-1); min-height:32px; }
+.rv-revision-due{ display:flex; flex-direction:column; gap:var(--eb-space-1); max-width:100%; }
+.rv-revision-due input{ max-width:100%; }
+.rv-revision-hint{ color:var(--eb-warn-tx); }

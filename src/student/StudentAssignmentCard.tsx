@@ -29,6 +29,7 @@ export default function StudentAssignmentCard({ item, busy, onOpen, now, showCla
         <li className={"eb-sp-task-due" + (due.soon ? " is-soon" : "") + (due.past ? " is-past" : "")} title={dueFull} data-testid="card-due">{due.soon && <IconHistory size={14} aria-hidden="true" />}{due.text}</li>
         {item.inLateWindow && item.lateUntil && <li className="eb-sp-task-late" data-testid="card-late-window">تسليم متأخر حتى {formatWhen(item.lateUntil)}{item.lateDeductionPercent ? " · خصم " + item.lateDeductionPercent + "٪" : ""}</li>}
         <li>المحاولات: {item.attemptsUsed}/{item.allowedAttempts}</li>
+        {item.revision && <li className="eb-sp-task-revision" data-testid="card-revision">أُعيدت للتعديل{item.revision.round > 1 ? " · الجولة " + item.revision.round : ""}</li>}
       </ul>
       {lr && lrGs && (
         <p className={"eb-sp-task-result is-" + gradingClass(lrGs)}>
@@ -39,7 +40,7 @@ export default function StudentAssignmentCard({ item, busy, onOpen, now, showCla
       {lr && isCodingGradingOpen(codingGradingStatusOf(lr)) && <p className="eb-sp-task-coding" data-testid="card-coding-grading">{CODING_GRADING_CARD_OPEN}</p>}
       {lr && isCodingReviewRequired(codingGradingStatusOf(lr)) && <p className="eb-sp-task-coding" data-testid="card-coding-grading">{CODING_GRADING_CARD_REVIEW}</p>}
       {lr && lr.teacherFeedback && <p className="eb-sp-task-feedback">ملاحظة المعلم: {lr.teacherFeedback}</p>}
-      <button type="button" className="eb-button is-primary eb-sp-task-action" onClick={() => onOpen(item)} disabled={busy || item.availability === "scheduled"}>{actionLabel(item)}</button>
+      <button type="button" className="eb-button is-primary eb-sp-task-action" onClick={() => onOpen(item)} disabled={busy || item.availability === "scheduled"}>{item.revision && !item.hasActiveAttempt ? "ابدأ التعديل" : actionLabel(item)}</button>
     </article>
   );
 }
