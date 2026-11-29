@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import SectionHeader from "../ui/SectionHeader";
 import StatusBadge, { type BadgeTone } from "../ui/StatusBadge";
 import { durationText, lessonWhen } from "../tutoring/lessonTime";
+import { NEEDS_NOW, STUDENT_TASK_STATE, type TaskState } from "../tutoring/taskState";   // Tadris+ TU4
 import "./student-lessons.css";
 
 /**
@@ -14,7 +15,7 @@ import "./student-lessons.css";
  */
 type StudentLesson = {
   lessonId: string; classId: string; title: string; scheduledAt: string; durationMinutes: number; status: "planned" | "done" | "cancelled";
-  assignments: { assignmentId: string; title: string; dueAt: string }[]; completedAt?: string; studentSummary?: string; myNote?: string;
+  assignments: { assignmentId: string; title: string; dueAt: string; state?: TaskState; round?: number }[]; completedAt?: string; studentSummary?: string; myNote?: string;
 };
 type LessonClass = { classId: string; className: string; lessons: StudentLesson[] };
 type Load = { token: string; classes: LessonClass[] | null };
@@ -22,6 +23,18 @@ type Load = { token: string; classes: LessonClass[] | null };
 const STATUS: Record<StudentLesson["status"], { label: string; tone: BadgeTone }> = {
   planned: { label: "قادمة", tone: "info" }, done: { label: "تمّت", tone: "success" }, cancelled: { label: "أُلغيت", tone: "neutral" }
 };
+
+/** Tadris+ TU4 — «مطلوب الآن»: every task the student still has to act on, once (a task may be linked to several lessons), a returned
+ *  task first. The state is the server's; a task without one (an older API) is not listed here, only under its lesson. */
+function needsNow(classes: LessonClass[]) {
+  const seen = new Set<string>(), out: { assignmentId: string; title: string; state: TaskState; round?: number; className: string }[] = [];
+  for (const c of classes) for (const l of c.lessons) for (const a of l.assignments) {
+    if (!a.state || !NEEDS_NOW.includes(a.state) || seen.has(a.assignmentId)) continue;
+    seen.add(a.assignmentId);
+    out.push({ assignmentId: a.assignmentId, title: a.title, state: a.state, round: a.round, className: c.className });
+  }
+  return out.sort((x, y) => NEEDS_NOW.indexOf(x.state) - NEEDS_NOW.indexOf(y.state));
+}
 
 /** Planned lessons first, soonest first; then the others, most recent first. */
 function ordered(lessons: StudentLesson[]): StudentLesson[] {
@@ -48,9 +61,22 @@ export default function StudentLessons({ token, onOpenAssignment }: { token: str
   const classes = (load && load.token === token ? load.classes : null)?.filter(c => c.lessons.length) || [];
   if (!classes.length) return null;
   const many = classes.length > 1;
+  const now = needsNow(classes);
   return (
     <section className="eb-sp-panel eb-sp-lessons" aria-labelledby="eb-sp-lessons-title">
       <SectionHeader level={2} id="eb-sp-lessons-title" title="حصصي" description="الحصة القادمة ومهامها، وملخّص كل حصة بعد انتهائها." />
+      {now.length > 0 && <div className="eb-sp-lessons-now">
+        <h3 id="eb-sp-lessons-now-title">مطلوب الآن</h3>
+        <ul aria-labelledby="eb-sp-lessons-now-title">
+          {now.map(t => (
+            <li key={t.assignmentId} className={"is-" + t.state}>
+              <button type="button" className="eb-chip-button" onClick={() => onOpenAssignment(t.assignmentId)}>{t.title}</button>
+              <StatusBadge tone={STUDENT_TASK_STATE[t.state].tone}>{STUDENT_TASK_STATE[t.state].label}{t.round && t.round > 1 ? " · الجولة " + t.round : ""}</StatusBadge>
+              {many && <span className="eb-muted">{t.className}</span>}
+            </li>
+          ))}
+        </ul>
+      </div>}
       {classes.map(c => (
         <div key={c.classId} className="eb-sp-lessons-class">
           {many && <h3 className="eb-sp-lessons-class-title">{c.className}</h3>}
@@ -63,7 +89,7 @@ export default function StudentLessons({ token, onOpenAssignment }: { token: str
                 </div>
                 <p className="eb-sp-lesson-when">{lessonWhen(l.scheduledAt)}{l.durationMinutes ? " · " + durationText(l.durationMinutes) : ""}</p>
                 {l.assignments.length > 0 && <ul className="eb-sp-lesson-tasks" aria-label={"مهام " + l.title}>
-                  {l.assignments.map(a => <li key={a.assignmentId}><button type="button" className="eb-chip-button" onClick={() => onOpenAssignment(a.assignmentId)}>{a.title}</button></li>)}
+                  {l.assignments.map(a => <li key={a.assignmentId}><button type="button" className="eb-chip-button" onClick={() => onOpenAssignment(a.assignmentId)}>{a.title}{a.state ? " · " + STUDENT_TASK_STATE[a.state].label : ""}</button></li>)}
                 </ul>}
                 {l.status === "done" && l.studentSummary && <p className="eb-sp-lesson-text"><strong>ملخص الحصة: </strong>{l.studentSummary}</p>}
                 {l.status === "done" && l.myNote && <p className="eb-sp-lesson-text eb-sp-lesson-mine"><strong>ملاحظة معلّمك لك: </strong>{l.myNote}</p>}

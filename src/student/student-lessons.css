@@ -11,3 +11,8 @@
 .eb-sp-lesson-tasks{ list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:var(--eb-space-2); }
 .eb-sp-lesson-text{ margin:0; white-space:pre-line; overflow-wrap:anywhere; }
 .eb-sp-lesson-mine{ padding:var(--eb-space-2) var(--eb-space-3); border-radius:var(--eb-r); background:var(--eb-info-bg); color:var(--eb-info-tx); }
+/* Tadris+ TU4 — «مطلوب الآن»: the tasks still to act on, a returned task first. */
+.eb-sp-lessons-now{ display:flex; flex-direction:column; gap:var(--eb-space-2); padding:var(--eb-space-3); border:1px solid var(--eb-line); border-radius:var(--eb-r); background:var(--eb-surface-2); }
+.eb-sp-lessons-now h3{ margin:0; font-size:var(--eb-fs-16); }
+.eb-sp-lessons-now ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:var(--eb-space-2); }
+.eb-sp-lessons-now li{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-2); }

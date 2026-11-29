@@ -7,7 +7,7 @@ const TutoringLessonsPanel = lazy(lazyWithRetry(() => import("./TutoringLessonsP
 
 export type LessonRosterStudent = { userId: string; displayName: string; archived?: boolean };
 
-export default function LazyTutoringLessons(props: { token: string; classroom: { classId: string; name: string; classType?: string } | null; classActive: boolean; students: LessonRosterStudent[] }) {
+export default function LazyTutoringLessons(props: { token: string; classroom: { classId: string; name: string; classType?: string } | null; classActive: boolean; students: LessonRosterStudent[]; reviewRefreshKey?: number; onOpenReview?: (assignmentId: string, studentId: string, attemptNumber: number) => void }) {
   if (!props.classroom || props.classroom.classType !== "tutoring") return null;
-  return <Suspense fallback={null}><TutoringLessonsPanel key={props.classroom.classId} token={props.token} classroom={props.classroom} classActive={props.classActive} students={props.students} /></Suspense>;
+  return <Suspense fallback={null}><TutoringLessonsPanel key={props.classroom.classId} token={props.token} classroom={props.classroom} classActive={props.classActive} students={props.students} reviewRefreshKey={props.reviewRefreshKey} onOpenReview={props.onOpenReview} /></Suspense>;
 }
