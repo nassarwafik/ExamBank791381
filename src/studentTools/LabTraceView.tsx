@@ -8,9 +8,9 @@ import { objectGraphOf } from "./objectGraph";
 import { callTreeOf, CALL_TREE_MAX } from "./callTree";
 import "../learning/activities/activities.css";
 import "./labTrace.css";
-import DsTraceView, { type FlowDiagram, type HeapDiagram } from "../learning/activities/DsTraceView";
+import DsTraceView, { type DsWalk, type FlowDiagram, type HeapDiagram } from "../learning/activities/DsTraceView";
 import type { DsTrace } from "../learning/activities/ds";
-import { changesStructures, isStop, nextBreak, PLAY_SPEEDS as SPEEDS, structureSteps } from "../learning/activities/dsMotion";
+import { changesStructures, isStop, nextBreak, PLAY_SPEEDS as SPEEDS, structureSteps, walkMs } from "../learning/activities/dsMotion";
 import type { LabTraceOptions, LabTraceResult } from "./labTrace";
 import Dialog from "../ui/Dialog";
 import { usePrefersReducedMotion } from "../ui/usePrefersReducedMotion";
@@ -44,6 +44,10 @@ import { runtimeErrorOf, traceKey, traceMethods, traceTable, traceTableText, TRA
 //   • `stale`: the program was changed after it was recorded — the drawing is of the old program, said in the bar, with «أعد».
 // V16 (§26): «جدول التتبّع» of any method the run calls — a picker «العملية»; every call numbered (a recursion's too), its depth, and
 // the value it returns.
+// CE4a (docs/enterprise-csharp-editor-review-ce.md §4): a move of the WALK (the next / previous step, by button, key or auto-play) slides
+// the parts that moved — an index arrow to its new cell, a queue's items to the head, a name to the next chain cell (DsTraceView
+// `walk`); a JUMP (the slider, Home / End, a breakpoint, a change of the walk, «توسيع») slides nothing. The slide lasts WALK_MS, and
+// in auto-play at most 60% of a step's time (dsMotion.ts walkMs), so it always ends before the next step. None with prefers-reduced-motion.
 // Its own lazy chunk (with its CSS): the editor and the reader carry none of it until a visual run is asked for.
 type Speed = keyof typeof SPEEDS;
 const SPEED_NAMES: Record<Speed, string> = { slow: "بطيء", normal: "عادي", fast: "سريع" };
@@ -77,6 +81,8 @@ function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = 
   const [showTable, setShowTable] = useState(false);
   const [tableCopied, setTableCopied] = useState<"" | "ok" | "failed">("");
   const [tableMethod, setTableMethod] = useState("");   // V16: "" = the method the run starts in
+  const [walk, setWalk] = useState<DsWalk | null>(null);   // CE4a: the last move of the walk (null after a jump)
+  const moves = useRef(0);
   const rootRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const reduced = usePrefersReducedMotion();
@@ -109,6 +115,7 @@ function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = 
     const next = pool.find(p => p > at);
     if (next === undefined) return;
     const t = setTimeout(() => {
+      setWalk({ from: at, id: ++moves.current, ms: walkMs(true, SPEEDS[speed]) });
       setAt(next);
       const step = trace.steps[next];
       if (isStop(step, breakpoints)) { setPlaying(false); setNote(stopNote(step.line, breakpoints.has(step.line))); }
@@ -118,7 +125,8 @@ function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = 
     return () => clearTimeout(t);
   }, [playing, at, speed, pool, breakpoints, trace, predict, revealed]);
 
-  const move = (to: number | null) => { if (to !== null) { setAt(to); setNote(""); } };
+  const move = (to: number | null) => { if (to !== null) { setWalk(null); setAt(to); setNote(""); } };   // a jump: nothing slides
+  const walkTo = (to: number | null) => { if (to !== null) { setWalk({ from: at, id: ++moves.current, ms: walkMs(false, 0) }); setAt(to); setNote(""); } };
   const toggle = (line: number) => setBreakpoints(b => { const n = new Set(b); if (n.has(line)) n.delete(line); else n.add(line); return n; });
   const toBreak = () => {
     const i = nextBreak(trace, at, breakpoints, pool);
@@ -154,6 +162,7 @@ function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = 
     setOpsOnly(on);
     // the step shown stays a step of the walk: the nearest structure step at or before it
     const kept = (i: number) => ops.includes(i) || trace.steps[i].pause === true;
+    setWalk(null);
     if (on && !kept(at)) setAt(trace.steps.map((_, i) => i).filter(i => i <= at && kept(i)).pop() ?? 0);
   };
   const isLast = after(at) === null, isFirst = before(at) === null;
@@ -172,9 +181,9 @@ function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = 
   // another tool), with no modifier
   const keys = useRef<(k: ReturnType<typeof traceKey>) => void>(() => {});
   const onKeyAction = (k: ReturnType<typeof traceKey>) => {
-    if (k === "next") move(after(at));
-    else if (k === "prev") move(before(at));
-    else if (k === "first") { setAt(pool[0] ?? 0); setPlaying(false); setNote(""); }
+    if (k === "next") walkTo(after(at));
+    else if (k === "prev") walkTo(before(at));
+    else if (k === "first") { setWalk(null); setAt(pool[0] ?? 0); setPlaying(false); setNote(""); }
     else if (k === "last") { setPlaying(false); move(pool.at(-1) ?? null); }
     else if (k === "play" && (playing || !isLast)) { setNote(""); setPlaying(p => !p); }
   };
@@ -198,8 +207,8 @@ function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = 
     <div ref={barRef} className={"lab-trace-bar is-nav" + (stale ? " is-stale" : "")} role="toolbar" aria-label="التحكم بالتشغيل المرئي" data-testid="lab-trace-nav">
       <div className="lab-trace-row">
         <button type="button" className="learning-trace-btn" onClick={() => onKeyAction("first")} disabled={at === (pool[0] ?? 0)} aria-keyshortcuts="Home">من البداية</button>
-        <button type="button" className="learning-trace-btn" onClick={() => move(before(at))} disabled={isFirst} aria-keyshortcuts="ArrowRight">الخطوة السابقة</button>
-        <button type="button" className="learning-trace-btn is-next" onClick={() => move(after(at))} disabled={isLast} aria-keyshortcuts="ArrowLeft">الخطوة التالية</button>
+        <button type="button" className="learning-trace-btn" onClick={() => walkTo(before(at))} disabled={isFirst} aria-keyshortcuts="ArrowRight">الخطوة السابقة</button>
+        <button type="button" className="learning-trace-btn is-next" onClick={() => walkTo(after(at))} disabled={isLast} aria-keyshortcuts="ArrowLeft">الخطوة التالية</button>
         <button type="button" className="learning-trace-btn is-play" aria-pressed={playing} onClick={() => { setNote(""); setPlaying(p => !p); }} disabled={!playing && isLast} aria-keyshortcuts="Space">
           {playing ? "⏸ إيقاف" : "▶ تشغيل تلقائي"}
         </button>
@@ -212,7 +221,7 @@ function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = 
         <span className="learning-trace-counter">الخطوة <span dir="ltr">{at + 1} / {total}</span></span>
         {total > 12 && (
           <input type="range" className="learning-trace-slider" dir="ltr" min={1} max={total} value={at + 1} aria-label="انتقل إلى الخطوة"
-            aria-valuetext={"الخطوة " + (at + 1) + " من " + total} onChange={e => { setAt(Number(e.target.value) - 1); setNote(""); }} />
+            aria-valuetext={"الخطوة " + (at + 1) + " من " + total} onChange={e => { setWalk(null); setAt(Number(e.target.value) - 1); setNote(""); }} />
         )}
       </div>
       {stale && (
@@ -239,11 +248,11 @@ function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = 
         <label className="lab-trace-check"><input type="checkbox" checked={predict} onChange={e => setGuess(e.target.checked)} /> توقّع قبل أن ترى</label>
         {hasCalls && <label className="lab-trace-check"><input type="checkbox" checked={showCalls} onChange={e => setShowCalls(e.target.checked)} /> شجرة الاستدعاءات</label>}
         <label className="lab-trace-check"><input type="checkbox" checked={showTable} onChange={e => { setShowTable(e.target.checked); setTableCopied(""); }} /> جدول التتبّع</label>
-        {!expanded && <button type="button" className="learning-trace-btn" onClick={() => setExpanded(true)}>توسيع</button>}
+        {!expanded && <button type="button" className="learning-trace-btn" onClick={() => { setWalk(null); setExpanded(true); }}>توسيع</button>}
         <span className="lab-trace-keys" data-testid="lab-trace-keys">لوحة المفاتيح: <kbd>←</kbd> التالية · <kbd>→</kbd> السابقة · <kbd>Home</kbd> البداية · <kbd>End</kbd> النهاية · <kbd>مسافة</kbd> تشغيل / إيقاف</span>
       </div>
       <DsTraceView cfg={trace} epoch={epoch} at={at} controls={false} breakpoints={breakpoints} onToggleBreakpoint={toggle} motion={!reduced}
-        hidden={isHidden(at)} onReveal={reveal} heap={heap} flow={flow} explain errorText={errorText} />
+        hidden={isHidden(at)} onReveal={reveal} heap={heap} flow={flow} explain errorText={errorText} walk={walk} />
       {table && !isHidden(at) && (
         <section className="lab-trace-table" aria-label="جدول التتبّع" data-testid="lab-trace-table">
           <div className="lab-trace-table-head">
@@ -296,7 +305,7 @@ function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = 
   return (
     <>
       {expanded ? <p className="stt-hint" role="note">التشغيل المرئي معروض في نافذة موسّعة.</p> : body}
-      <Dialog open={expanded} title="التشغيل المرئي" onClose={() => setExpanded(false)} size="lg" className="lab-trace-dialog">{expanded && body}</Dialog>
+      <Dialog open={expanded} title="التشغيل المرئي" onClose={() => { setWalk(null); setExpanded(false); }} size="lg" className="lab-trace-dialog">{expanded && body}</Dialog>
     </>
   );
 }

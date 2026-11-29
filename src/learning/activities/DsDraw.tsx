@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { RichText } from "../content/types";
+import { chainLabelKey, chainLayout, queueLayout, rowArrowKey, rowLayout, stackLayout, textW, type RowMark } from "./dsLayout";
 
 /**
  * DS-A1 (docs/enterprise-data-structures-course.md) — the SVG drawings of the course's structures, shared by the trace, the lab
@@ -8,11 +9,14 @@ import type { RichText } from "../content/types";
  * the drawing never shrinks below 72% of its size (its box scrolls instead). No timers, no state.
  * Visual lab V4 (docs/enterprise-csharp-visual-lab-plan.md §12): an OPTIONAL `motion` / `fresh` marks what just entered or left, as
  * classes (is-enter / is-leave) that only the lab's player animates (src/studentTools/labTrace.css). The course never passes them.
+ * CE4a (docs/enterprise-csharp-editor-review-ce.md §4): the geometry of the stack, the queue, the row and the chain is computed by
+ * PURE layout functions (dsLayout.ts) that the drawings draw from — the same numbers as before, so the same markup — and that
+ * dsTransitions.ts reads to know where a part WAS one step before. An OPTIONAL `tag` writes a
+ * `data-tween` key on each part that can move (a stack / queue item, an index arrow and its names, a name under a chain cell); the
+ * player (useStepTweens.ts) slides those parts from where they were. The course never passes `tag`: its markup is unchanged.
  */
 export type DrawMotion = { enter?: boolean; leaving?: string };
-const MONO = 8.2;                     // the width of one monospace character at the drawings' 14px
 const MIN_SCALE = 0.72;
-const textW = (s: string) => [...s].length * MONO;
 export type DrawLabel = { name: string; top?: boolean };
 
 function Canvas({ w, h, label, children }: { w: number; h: number; label: string; children: ReactNode }) {
@@ -38,18 +42,16 @@ function Arrow({ x1, y1, x2, y2, className }: { x1: number; y1: number; x2: numb
 const names = (labels: DrawLabel[] | undefined) => (labels ?? []).map(l => l.name).join(", ");
 
 /** A stack: cells from the head (top) down, in an open-topped box. */
-export function StackDrawing({ items, labels, changed, motion }: { items: string[]; labels?: DrawLabel[]; changed?: boolean; motion?: DrawMotion }) {
-  const cw = Math.max(64, ...items.map(v => textW(v) + 24)), ch = 30, pad = 6;
-  const rows = Math.max(items.length, 1);
-  const w = cw + 2 * pad + 78, top = 26, h = top + rows * ch + pad + 26;
-  const x = 8, name = names(labels);
+export function StackDrawing({ items, labels, changed, motion, tag }: { items: string[]; labels?: DrawLabel[]; changed?: boolean; motion?: DrawMotion; tag?: string }) {
+  const { cw, ch, pad, rows, w, top, h, x } = stackLayout(items);
+  const name = names(labels);
   const say = (name ? "الراصّة " + name + ": " : "راصّة: ") + (items.length ? "من الرأس إلى القاع: " + items.join("، ") : "فارغة");
   return (
     <Canvas w={w} h={h} label={say}>
       <path className={"learning-ds-box" + (changed ? " is-changed" : "")} d={`M${x} ${top - 12} V${top + rows * ch + pad} H${x + cw + 2 * pad} V${top - 12}`} />
       {items.length === 0 && <text className="learning-ds-muted" x={x + pad + cw / 2} y={top + ch / 2 + 5} textAnchor="middle">فارغة</text>}
       {items.map((v, i) => (
-        <g key={i} className={i === 0 && motion?.enter ? "is-enter is-from-top" : undefined}>
+        <g key={i} className={i === 0 && motion?.enter ? "is-enter is-from-top" : undefined} data-tween={tag ? tag + ":i" + i : undefined}>
           <rect className={"learning-ds-cell" + (i === 0 ? " is-head" : "")} x={x + pad} y={top + i * ch} width={cw} height={ch - 3} rx="4" />
           <text className="learning-ds-value" x={x + pad + cw / 2} y={top + i * ch + ch / 2 + 3} textAnchor="middle">{v}</text>
         </g>
@@ -72,13 +74,10 @@ export function StackDrawing({ items, labels, changed, motion }: { items: string
 }
 
 /** A queue: cells from the head (left) to the tail (right); values leave on the left and enter on the right. */
-export function QueueDrawing({ items, labels, changed, motion }: { items: string[]; labels?: DrawLabel[]; changed?: boolean; motion?: DrawMotion }) {
-  const ws = items.map(v => Math.max(42, textW(v) + 20));
-  const inner = items.length ? ws.reduce((a, b) => a + b, 0) : 96;
-  const x0 = 44, top = 24, ch = 34, w = x0 + inner + 12 + 44, h = top + ch + 44;
+export function QueueDrawing({ items, labels, changed, motion, tag }: { items: string[]; labels?: DrawLabel[]; changed?: boolean; motion?: DrawMotion; tag?: string }) {
+  const { ws, inner, x0, top, ch, w, h, xs } = queueLayout(items);
   const name = names(labels);
   const say = (name ? "الدور " + name + ": " : "دور: ") + (items.length ? "من الرأس إلى النهاية: " + items.join("، ") : "فارغ");
-  const xs = ws.map((_, i) => x0 + 6 + ws.slice(0, i).reduce((a, b) => a + b, 0));
   return (
     <Canvas w={w} h={h} label={say}>
       <path className={"learning-ds-box" + (changed ? " is-changed" : "")} d={`M${x0 - 4} ${top - 5} H${x0 + inner + 16} M${x0 - 4} ${top + ch + 2} H${x0 + inner + 16}`} />
@@ -88,7 +87,7 @@ export function QueueDrawing({ items, labels, changed, motion }: { items: string
       <text className="learning-ds-tag" x={w - 4} y={top - 8} textAnchor="end">دخول</text>
       {items.length === 0 && <text className="learning-ds-muted" x={x0 + 6 + inner / 2} y={top + ch / 2 + 4} textAnchor="middle">فارغ</text>}
       {items.map((v, i) => (
-        <g key={i} className={i === items.length - 1 && motion?.enter ? "is-enter is-from-end" : undefined}>
+        <g key={i} className={i === items.length - 1 && motion?.enter ? "is-enter is-from-end" : undefined} data-tween={tag ? tag + ":i" + i : undefined}>
           <rect className={"learning-ds-cell" + (i === 0 ? " is-head" : "")} x={xs[i] + 1.5} y={top} width={ws[i] - 3} height={ch - 3} rx="4" />
           <text className="learning-ds-value" x={xs[i] + ws[i] / 2} y={top + ch / 2 + 3} textAnchor="middle">{v}</text>
         </g>
@@ -110,22 +109,13 @@ export function QueueDrawing({ items, labels, changed, motion }: { items: string
  * Visual lab V5 — an array / List<T> (`indexed`: each cell's index under it, and the index variables that point at a cell — i, mid … —
  * as arrows above it) or a set (braces, no order to number). Only the teacher's visual run draws it; the course never has one.
  */
-export function RowDrawing({ kind, type, items, labels, indexed, marks }: {
-  kind: "array" | "set" | "string"; type: string; items: string[]; labels?: DrawLabel[]; indexed: boolean; marks?: { name: string; at: number; top?: boolean }[];
+export function RowDrawing({ kind, type, items, labels, indexed, marks, tag }: {
+  kind: "array" | "set" | "string"; type: string; items: string[]; labels?: DrawLabel[]; indexed: boolean; marks?: RowMark[]; tag?: string;
 }) {
-  const ws = items.map(v => Math.max(40, textW(v) + 18));
-  const cellW = (i: number) => ws[i] ?? 40;
-  const x0 = 12 + (kind === "set" ? 12 : 0);
-  const xs = ws.map((_, i) => x0 + ws.slice(0, i).reduce((a, b) => a + b, 0));
-  const inner = items.length ? ws.reduce((a, b) => a + b, 0) : 70;
-  const byCell = new Map<number, { name: string; top?: boolean }[]>();
-  for (const m of marks ?? []) byCell.set(m.at, [...(byCell.get(m.at) ?? []), m]);
-  const maxMarks = Math.max(0, ...[...byCell.values()].map(l => l.length));
-  const top = 22 + (maxMarks ? 22 + maxMarks * 15 : 0), ch = 32;
+  const { cellW, x0, xs, inner, byCell, top, ch, mx } = rowLayout(kind, items, marks);
   const name = names(labels);
   const w = Math.max(x0 + inner + (kind === "set" ? 24 : 12) + (byCell.has(items.length) ? 40 : 0), textW(type) + 20, 90);
   const h = top + ch + (indexed ? 18 : 4) + (name ? 20 : 6);
-  const mx = (at: number) => (at < items.length ? xs[at] + cellW(at) / 2 : x0 + inner + 18);
   const say = (kind === "set" ? "المجموعة " : kind === "string" ? "النص " : "المصفوفة ") + (name ? name + " " : "") + "(" + type + "): "
     + (items.length ? items.map((v, i) => (indexed ? i + ": " : "") + v).join("، ") : "فارغة")
     + [...(marks ?? [])].map(m => "، " + m.name + " = " + m.at).join("");
@@ -145,10 +135,10 @@ export function RowDrawing({ kind, type, items, labels, indexed, marks }: {
         </g>
       ))}
       {[...byCell.entries()].map(([at, list]) => (
-        <g key={"m" + at}>
+        <g key={"m" + at} data-tween={tag ? tag + ":a:" + rowArrowKey(list) : undefined}>
           <Arrow className="learning-ds-pointer" x1={mx(at)} y1={top - 18} x2={mx(at)} y2={top - 3} />
           {list.map((m, k) => (
-            <text key={m.name} className={"learning-ds-name" + (m.top === false ? " is-dim" : "")} x={mx(at)} y={top - 22 - k * 15} textAnchor="middle">{m.name}</text>
+            <text key={m.name} className={"learning-ds-name" + (m.top === false ? " is-dim" : "")} x={mx(at)} y={top - 22 - k * 15} textAnchor="middle" data-tween={tag ? tag + ":n:" + m.name : undefined}>{m.name}</text>
           ))}
         </g>
       ))}
@@ -240,11 +230,8 @@ export function MapDrawing({ type, keys, items, labels }: { type: string; keys: 
 
 export type ChainCell = { key: number | string; v: string; labels?: DrawLabel[]; hi?: boolean; fresh?: boolean };
 /** A chain of cells: [value | •] → [value | •] → null, with the names that point at each cell under it. */
-export function ChainDrawing({ cells, end = "null", join, onPick, picked }: { cells: ChainCell[]; end?: "null" | "join" | "cycle"; join?: string; onPick?: (i: number) => void; picked?: number | null }) {
-  const ws = cells.map(c => Math.max(40, textW(c.v) + 18));
-  const NEXT = 20, GAP = 30, top = 12, ch = 34;
-  const xs = ws.map((_, i) => 10 + ws.slice(0, i).reduce((a, b) => a + b + NEXT + GAP, 0));
-  const x = 10 + ws.reduce((a, b) => a + b + NEXT + GAP, 0);
+export function ChainDrawing({ cells, end = "null", join, onPick, picked, tag }: { cells: ChainCell[]; end?: "null" | "join" | "cycle"; join?: string; onPick?: (i: number) => void; picked?: number | null; tag?: string }) {
+  const { ws, NEXT, GAP, top, ch, xs, x } = chainLayout(cells.map(c => c.v));
   const endText = end === "null" ? "null" : (end === "cycle" ? "↺ " : "→ ") + (join ?? "");
   const maxLabels = Math.max(0, ...cells.map(c => c.labels?.length ?? 0));
   const w = x + textW(endText) + 12, h = top + ch + 10 + (maxLabels ? 20 + maxLabels * 16 : 0);
@@ -264,7 +251,7 @@ export function ChainDrawing({ cells, end = "null", join, onPick, picked }: { ce
             <circle className="learning-ds-dot" cx={xs[i] + cw + NEXT / 2} cy={mid} r="3" />
             <Arrow className="learning-ds-link" x1={xs[i] + cw + NEXT / 2} y1={mid} x2={xs[i] + cw + NEXT + GAP - 3} y2={mid} />
             {(c.labels ?? []).map((l, k) => (
-              <g key={l.name}>
+              <g key={l.name} data-tween={tag ? tag + ":l:" + chainLabelKey(l) : undefined}>
                 {k === 0 && <Arrow className="learning-ds-pointer" x1={xs[i] + cw / 2} y1={top + ch + 22} x2={xs[i] + cw / 2} y2={top + ch + 5} />}
                 <text className={"learning-ds-name" + (l.top === false ? " is-dim" : "")} x={xs[i] + cw / 2} y={top + ch + 36 + k * 16} textAnchor="middle">{l.name}</text>
               </g>

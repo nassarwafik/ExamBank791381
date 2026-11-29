@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { extrasOf, recText, sceneOf, type DsFrame, type DsMark, type DsObj, type DsStep, type DsTrace, type DsVal } from "./ds";
+import { recText, type DsMark, type DsObj, type DsStep, type DsTrace, type DsVal } from "./ds";
 import { ChainDrawing, GridDrawing, MapDrawing, Marked, PlaceValueDrawing, QueueDrawing, RowDrawing, StackDrawing, TreeDrawing } from "./DsDraw";
 import { freshOf, motionOf } from "./dsMotion";
+import { stepScene, tweenTag, tweensOf } from "./dsTransitions";
+import { useStepTweens } from "./useStepTweens";
 import { conditionOf } from "../../studentTools/traceInsights";
 
 /**
@@ -29,7 +31,12 @@ export type HeapDiagram = (step: DsStep, prev: DsStep | undefined, marks: Readon
  *  course passes none. `text` writes a value as this view writes it. */
 export type FlowDiagram = (step: DsStep, prev: DsStep | undefined, cfg: DsTrace, text: (v: DsVal) => string) => ReactNode | null;
 
-export default function DsTraceView({ cfg, epoch, onStep, at: atProp, controls = true, breakpoints, onToggleBreakpoint, motion = false, hidden, onReveal, heap, flow, explain = false, errorText }: {
+/** CE4a (docs/enterprise-csharp-editor-review-ce.md §4), the player only: the step the player came from by ONE move of its walk
+ *  (next / previous / auto-play; `id` new with each move) and the motion's length. With `motion`, the parts that moved slide from
+ *  where they were (dsTransitions.ts). A jump (the slider, Home, End, a breakpoint) passes none: nothing slides. */
+export type DsWalk = { from: number; id: number; ms: number };
+
+export default function DsTraceView({ cfg, epoch, onStep, at: atProp, controls = true, breakpoints, onToggleBreakpoint, motion = false, hidden, onReveal, heap, flow, explain = false, errorText, walk }: {
   cfg: DsTrace; epoch: number; onStep?: (step: number, of: number) => void;
   at?: number; controls?: boolean; breakpoints?: ReadonlySet<number>; onToggleBreakpoint?: (line: number) => void; motion?: boolean;
   /** V4 part 2, «توقّع قبل أن ترى»: the structures, variables and objects of this step are covered until `onReveal` (a variable
@@ -41,6 +48,7 @@ export default function DsTraceView({ cfg, epoch, onStep, at: atProp, controls =
    *  with the step's values and its result, a changed variable's value before («كانت»), what this step printed marked, the current
    *  line kept in sight; `errorText` = the run's error in Arabic, on the error step. */
   explain?: boolean; errorText?: string | null;
+  walk?: DsWalk | null;
 }) {
   const [state, setState] = useState({ at: 0, epoch: 0 });
   const total = cfg.steps.length;
@@ -62,11 +70,14 @@ export default function DsTraceView({ cfg, epoch, onStep, at: atProp, controls =
     setState({ at: next, epoch });
     onStep?.(next + 1, total);
   };
-  // V11: a static field that refers to a structure names it too («Program.items»), as a variable of a method below the running one
-  const sceneFrames: DsFrame[] = step.statics?.length
-    ? [{ name: "static", vars: step.statics.flatMap(t => t.vars.map(([n, v]): [string, DsVal] => [t.name + "." + n, v])) }, ...step.frames] : step.frames;
-  const scene = sceneOf(sceneFrames, step.objs, cfg.pointers);
-  const extra = extrasOf(step, cfg.pointers, cfg.digits);   // V9 (rich traces only: a course trace has none of it)
+  // V11: a static field that refers to a structure names it too («Program.items»), as a variable of a method below the running one;
+  // V9: the extras (grids, texts, place values) of rich traces only (a course trace has none of it)
+  const { scene, extra } = stepScene(step, cfg);
+  // CE4a: one move of the player's walk → the parts that moved slide (never while the step is covered: it slides when revealed)
+  const rootRef = useRef<HTMLDivElement>(null);
+  const from = walk && motion && !hidden && walk.from !== at && walk.from >= 0 && walk.from < total ? walk.from : null;
+  useStepTweens(rootRef, from === null || !walk ? null : { id: walk.id + ":" + from + ">" + at, ms: walk.ms, of: () => tweensOf(cfg.steps[from], step, cfg) });
+  const tag = (t: string) => (motion ? t : undefined);   // the parts' keys: the player only (the course's markup is unchanged)
   const diagram = heap && !hidden ? heap(step, prev, new Map(scene.rows.map(r => [r.id, r.marks]))) : null;   // V10
   const rows = diagram ? scene.rows.filter(r => !diagram.drawn.has(r.id)) : scene.rows;
   const maps = diagram ? scene.maps.filter(m => !diagram.drawn.has(m.id)) : scene.maps;
@@ -130,7 +141,7 @@ export default function DsTraceView({ cfg, epoch, onStep, at: atProp, controls =
     + extra.grids.length + extra.texts.length + extra.places.length;
 
   return (
-    <div className="learning-trace learning-ds">
+    <div ref={rootRef} className="learning-trace learning-ds">
       {cfg.given && <p className="learning-ds-given"><span className="learning-trace-label">المعطى:</span> <Marked text={cfg.given} /></p>}
       {controls && <div className="learning-trace-controls">
         <button type="button" className="learning-trace-btn" onClick={() => go(at - 1)} disabled={at === 0}>الخطوة السابقة</button>
@@ -191,23 +202,23 @@ export default function DsTraceView({ cfg, epoch, onStep, at: atProp, controls =
             <section className="learning-ds-structures" aria-label="مباني المعطيات">
               <h4 className="learning-trace-heading">مباني المعطيات الآن</h4>
               <div className="learning-ds-row">
-                {scene.stacks.map(s => <StackDrawing key={motion ? s.id + ":" + at : s.id} items={s.items} labels={s.labels} changed={changed(s.id)} motion={moves?.get(s.id)} />)}
-                {scene.queues.map(q => <QueueDrawing key={motion ? q.id + ":" + at : q.id} items={q.items} labels={q.labels} changed={changed(q.id)} motion={moves?.get(q.id)} />)}
+                {scene.stacks.map(s => <StackDrawing key={motion ? s.id + ":" + at : s.id} items={s.items} labels={s.labels} changed={changed(s.id)} motion={moves?.get(s.id)} tag={tag(tweenTag.stack(s.id))} />)}
+                {scene.queues.map(q => <QueueDrawing key={motion ? q.id + ":" + at : q.id} items={q.items} labels={q.labels} changed={changed(q.id)} motion={moves?.get(q.id)} tag={tag(tweenTag.queue(q.id))} />)}
               </div>
               {(extra.places.length > 0 || extra.texts.length > 0 || extra.grids.length > 0) && (
                 <div className="learning-ds-row">
                   {extra.places.map(p => <PlaceValueDrawing key={p.name + p.base} name={p.name} base={p.base} value={p.value} digits={p.digits} hot={p.hot} />)}
-                  {extra.texts.map(t => <RowDrawing key={"s" + t.name} kind="string" type="string" items={t.chars} labels={[{ name: t.name }]} indexed marks={t.marks} />)}
+                  {extra.texts.map(t => <RowDrawing key={"s" + t.name} kind="string" type="string" items={t.chars} labels={[{ name: t.name }]} indexed marks={t.marks} tag={tag(tweenTag.text(t.name))} />)}
                   {extra.grids.map(g => <GridDrawing key={g.id} type={g.type} rows={g.rows} labels={g.labels} mark={g.mark} />)}
                 </div>
               )}
               {(rows.length > 0 || maps.length > 0) && (
                 <div className="learning-ds-row">
-                  {rows.map(r => <RowDrawing key={r.id} kind={r.k} type={r.type} items={r.items} labels={r.labels} indexed={r.indexed} marks={r.marks} />)}
+                  {rows.map(r => <RowDrawing key={r.id} kind={r.k} type={r.type} items={r.items} labels={r.labels} indexed={r.indexed} marks={r.marks} tag={tag(tweenTag.row(r.id))} />)}
                   {maps.map(m => <MapDrawing key={m.id} type={m.type} keys={m.keys} items={m.items} labels={m.labels} />)}
                 </div>
               )}
-              {scene.chains.map((c, i) => <ChainDrawing key={"c" + i} cells={c.nodes.map(n => ({ key: n.id, v: n.v, labels: n.labels, hi: changed(n.id), fresh: fresh?.has(n.id) }))} end={c.end} join={c.join} />)}
+              {scene.chains.map((c, i) => <ChainDrawing key={"c" + i} cells={c.nodes.map(n => ({ key: n.id, v: n.v, labels: n.labels, hi: changed(n.id), fresh: fresh?.has(n.id) }))} end={c.end} join={c.join} tag={tag(tweenTag.chain(i))} />)}
               {scene.trees.map((t, i) => <TreeDrawing key={"t" + i} cells={t.nodes.map(n => ({ key: n.id, v: n.v, x: n.x, depth: n.depth, parent: n.parent, labels: n.labels, hi: changed(n.id), fresh: fresh?.has(n.id) }))} />)}
             </section>
           )}

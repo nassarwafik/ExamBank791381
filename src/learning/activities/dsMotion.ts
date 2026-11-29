@@ -12,6 +12,11 @@ import type { DrawMotion } from "./DsDraw";
 /** The player's auto-play speeds: milliseconds per step. */
 export const PLAY_SPEEDS = { slow: 1400, normal: 800, fast: 350 } as const;
 
+/** CE4a (docs/enterprise-csharp-editor-review-ce.md §4.5): how long one slide of the walk lasts — a manual move WALK_MS; in auto-play
+ *  at most 60% of a step's time, so the slide ends before the next step (slow 1400 → 450, normal 800 → 450, fast 350 → 210). */
+export const WALK_MS = 450;
+export const walkMs = (auto: boolean, stepMs: number) => (auto ? Math.min(WALK_MS, Math.round(stepMs * 0.6)) : WALK_MS);
+
 const same = (a: string[], b: string[]) => a.length === b.length && a.every((x, i) => x === b[i]);
 
 /** Per stack / queue id: what entered or left from `prev` to `cur` (only ONE push / pop / insert / remove is animated). */
