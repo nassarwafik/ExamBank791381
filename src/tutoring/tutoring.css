@@ -41,3 +41,5 @@
   .eb-tu-panel .eb-chip-button{ min-height:44px; }
   .eb-tu-chip-remove{ min-width:44px; min-height:44px; }
 }
+/* TU6 — «مهمة جديدة لهذه الحصة» sits with the lesson's tasks. */
+.eb-tu-new-task{ align-self:flex-start; }
