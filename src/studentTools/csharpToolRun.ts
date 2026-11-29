@@ -15,7 +15,13 @@ export type CSharpToolRunner = {
   where?: "device";
   /** Visual lab V3: the program RECORDED step by step on this device (the teacher's book reader only). Absent: no «تشغيل مرئي». */
   trace?(source: string, stdin: string, signal?: AbortSignal, options?: LabTraceOptions): Promise<LabTraceResult>;
+  /** CE6 (docs/enterprise-csharp-editor-review-ce.md §15) — on this device only: how much of the lab's runtime this page has fetched
+   *  (the first run downloads the compiler, ~10 MB; later runs, the browser's cache). Told at once, then on every change; returns
+   *  the way to stop listening. Presentation only. */
+  progress?(listener: (d: LabDownload) => void): () => void;
 };
+/** CE6 — the lab's runtime files fetched by this page so far: bytes received, files done, files still coming. */
+export type LabDownload = { bytes: number; files: number; active: number };
 
 /** A refused or failed run: the server's Arabic message (or a fixed one), its code, and the wait it asks for. */
 export class CSharpToolRunError extends Error {

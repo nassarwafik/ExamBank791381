@@ -41,6 +41,8 @@
 .stt-row .stt-input { flex: 1 1 auto; min-width: 0; }
 .stt-btn { min-height: 44px; padding: 0 var(--eb-space-4); border: 1px solid var(--eb-border-strong); border-radius: var(--eb-r); background: var(--eb-surface-2); color: var(--eb-text); font: inherit; cursor: pointer; white-space: nowrap; }
 .stt-btn.is-primary { background: var(--eb-primary); border-color: var(--eb-primary-strong); color: var(--eb-surface); font-weight: var(--eb-fw-semibold); }
+/* CE1: «إيقاف» while a C# run is going — a stop, so it reads as one */
+.stt-btn.is-stop { border-color: var(--eb-danger); color: var(--eb-danger-tx); font-weight: var(--eb-fw-semibold); }
 .stt-hint { margin: var(--eb-space-1) 0; font-size: var(--eb-fs-12); color: var(--eb-muted); }
 .stt-error { margin: var(--eb-space-2) 0; padding: var(--eb-space-2) var(--eb-space-3); border-radius: var(--eb-r); background: var(--eb-danger-bg); color: var(--eb-danger-tx); font-size: var(--eb-fs-13); }
 .stt-ltr { font-family: var(--eb-font-mono); unicode-bidi: isolate; }
@@ -141,6 +143,26 @@
 .stt-cs-actions { flex-wrap: wrap; }
 .stt-cs-status { margin: 0; min-block-size: 1.4em; font-size: var(--eb-fs-13); font-weight: var(--eb-fw-semibold); }
 .stt-cs-status.is-success { color: var(--eb-success-tx); }
+.stt-cs-status.is-stopped { color: var(--eb-text-secondary); }
+/* CE6: the lab's first download (an indeterminate bar: its total is not known in advance) */
+.stt-cs-download { display: flex; flex-wrap: wrap; align-items: center; gap: var(--eb-space-2); margin: 0; color: var(--eb-text-secondary); font-size: var(--eb-fs-13); }
+.stt-cs-download progress { inline-size: 10rem; }
+/* CE5: «الملفات والمسودّة» — the program on this device (a book only) */
+.stt-cs-files { border: 1px solid var(--eb-border); border-radius: var(--eb-r); padding: var(--eb-space-2) var(--eb-space-3); background: var(--eb-surface); }
+.stt-cs-files > summary { cursor: pointer; font-weight: var(--eb-fw-semibold); }
+.stt-cs-files[open] > summary { margin-block-end: var(--eb-space-2); }
+.stt-cs-name { flex: 1 1 14rem; }
+.stt-cs-name input { min-block-size: 36px; }
+.stt-cs-examples { list-style: none; margin: 0 0 var(--eb-space-2); padding: 0; display: grid; gap: var(--eb-space-1); }
+.stt-cs-examples li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--eb-space-2); }
+.stt-cs-example-name { flex: 1 1 auto; font-weight: var(--eb-fw-semibold); }
+/* CE2: the compiler's messages, each a button to its place in the code */
+.stt-cs-diag-list { margin: 0 0 var(--eb-space-2); padding-inline-start: var(--eb-space-4); display: grid; gap: var(--eb-space-1); }
+.stt-cs-diag { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: var(--eb-space-2); padding: var(--eb-space-1) var(--eb-space-2); border: 1px solid var(--eb-border); border-radius: var(--eb-r); background: var(--eb-surface); color: var(--eb-text); font: inherit; text-align: start; cursor: pointer; }
+.stt-cs-diag:hover { border-color: var(--eb-danger); }
+.stt-cs-diag:focus-visible { outline: 2px solid var(--eb-primary); outline-offset: 2px; }
+.stt-cs-diag-at { color: var(--eb-danger-tx); font-weight: var(--eb-fw-semibold); }
+.stt-cs-diag-msg { font-family: var(--eb-font-mono); }
 .stt-cs-status.is-compile-error, .stt-cs-status.is-runtime-error, .stt-cs-status.is-timeout, .stt-cs-status.is-error { color: var(--eb-danger-tx); }
 .stt-cs-hint { margin: 0; font-size: var(--eb-fs-13); font-weight: var(--eb-fw-semibold); }
 .stt-cs-result { display: grid; gap: var(--eb-space-1); }

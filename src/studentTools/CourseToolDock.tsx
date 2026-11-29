@@ -4,6 +4,7 @@ import { bookCSharpRunner } from "./csharpToolRun";
 import { bookDeviceRunner, isDesktopViewport } from "./deviceCSharpLab";
 import { courseStudentTools } from "./courseTools";
 import { csharpVisualAllowedInBook, validateBookStudentTools } from "./studentToolsSpec";
+import { CSHARP_DRAFT_PREFIX } from "./csharpDrafts";
 
 // Phase T7 — the course book's tool bar: the course's fixed set (courseTools.ts) in the exam's StudentToolDock. One lazy chunk for
 // the reader, so neither the course table nor the dock adds to the reader's first load; a course without a set renders nothing.
@@ -23,5 +24,6 @@ export default function CourseToolDock({ courseId, bookTools, runHeaders, visual
   const tools = chosen === undefined ? courseStudentTools(courseId) : chosen.ok && chosen.value.tools.length ? chosen.value : undefined;
   const visual = visualRun || csharpVisualAllowedInBook(tools);
   const runner = useMemo(() => (runHeaders ? (isDesktopViewport() ? bookDeviceRunner(courseId, runHeaders, { visual }) : bookCSharpRunner(runHeaders, courseId)) : undefined), [runHeaders, courseId, visual]);
-  return tools ? <StudentToolDock studentTools={tools} csharpRunner={runner} labHandoff /> : null;
+  // CE5: the C# editor's draft on this device, one per book
+  return tools ? <StudentToolDock studentTools={tools} csharpRunner={runner} labHandoff csharpDraftKey={CSHARP_DRAFT_PREFIX + courseId} /> : null;
 }
