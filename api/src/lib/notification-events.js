@@ -43,7 +43,8 @@ const EVENT_TYPES = Object.freeze([
   "assignment_published", "assignment_deadline_extended", "assignment_reopened", "assignment_retry_granted",
   "attempt_time_extended", "learning_module_published", "assignment_reviewed", "teacher_reaction", "teacher_note",
   "assignment_reminder",   // Phase 21G.7 — the teacher's «تذكير» to a student who has not submitted yet (personal)
-  "assignment_returned"    // Tadris+ TU3 — «أُرجعت مهمتك للتعديل» (tutoring class, personal)
+  "assignment_returned",   // Tadris+ TU3 — «أُرجعت مهمتك للتعديل» (tutoring class, personal)
+  "lesson_reminder"        // Tadris+ TU7 — «حصتك بعد قليل», about an hour before a planned lesson (tutoring class, personal)
 ]);
 // Which scope each type may be stored in (a class-wide deadline extension is class scope; a per-student one is personal).
 const TYPE_SCOPES = Object.freeze({
@@ -57,7 +58,8 @@ const TYPE_SCOPES = Object.freeze({
   teacher_reaction: ["student"],
   teacher_note: ["student"],
   assignment_reminder: ["student"],
-  assignment_returned: ["student"]
+  assignment_returned: ["student"],
+  lesson_reminder: ["student"]
 });
 const REACTION_IDS = Object.freeze(["heart", "clap", "cheer", "fire"]);
 const DEDUPE_WINDOW = 20;
@@ -135,6 +137,11 @@ function eventFields(type, src) {
     case "teacher_note": {
       const postId = String(s.postId || ""), notePreview = cleanText(s.notePreview, NOTE_PREVIEW_LENGTH);
       return isSafeId(postId) && notePreview ? { postId, notePreview } : null;
+    }
+    case "lesson_reminder": {
+      // Tadris+ TU7 — identifiers and the time it was sent for; the bell shows the CURRENT lesson (title, time), re-read at projection.
+      const classId = String(s.classId || ""), lessonId = String(s.lessonId || "");
+      return isSafeId(classId) && isSafeId(lessonId) ? { classId, lessonId, scheduledAt: cleanIso(s.scheduledAt) } : null;
     }
     default:
       return null;
