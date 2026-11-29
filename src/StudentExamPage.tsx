@@ -1,6 +1,7 @@
 
 import {useEffect,useMemo,useRef,useState,useCallback,Suspense,lazy,type ReactNode} from "react";
-import {RevisionBanner,RevisionQuestionNote,isLockedInRevision,type RevisionView} from "./student/exam/RevisionNotes";   // Tadris+ TU3 — a task returned for revision
+import {RevisionBanner,RevisionQuestionNote} from "./student/exam/RevisionNotes";
+import {isLockedInRevision,type RevisionView} from "./student/exam/revisionView";   // Tadris+ TU3 — a task returned for revision
 import ToolDockBoundary from "./studentTools/ToolDockBoundary";
 import {IconCheck,IconMenu} from "./icons";
 import {useConfirm} from "./ui/useConfirm";
