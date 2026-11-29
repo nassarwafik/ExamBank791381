@@ -233,7 +233,9 @@ export function MapDrawing({ type, keys, items, labels }: { type: string; keys: 
 
 export type ChainCell = { key: number | string; v: string; labels?: DrawLabel[]; hi?: boolean; fresh?: boolean };
 /** A chain of cells: [value | •] → [value | •] → null, with the names that point at each cell under it. */
-export function ChainDrawing({ cells, end = "null", join, onPick, picked, tag }: { cells: ChainCell[]; end?: "null" | "join" | "cycle"; join?: string; onPick?: (i: number) => void; picked?: number | null; tag?: string }) {
+export function ChainDrawing({ cells, end = "null", join, onPick, picked, tag, gone }: { cells: ChainCell[]; end?: "null" | "join" | "cycle"; join?: string; onPick?: (i: number) => void; picked?: number | null; tag?: string;
+  /** CE4c M8, the player only: cells just taken out of this chain, drawn where they were, falling away (aria-hidden). */
+  gone?: { key: number; v: string; x: number; end: number }[] }) {
   const { ws, NEXT, GAP, top, ch, xs, x } = chainLayout(cells.map(c => c.v));
   const endText = end === "null" ? "null" : (end === "cycle" ? "↺ " : "→ ") + (join ?? "");
   const maxLabels = Math.max(0, ...cells.map(c => c.labels?.length ?? 0));
@@ -242,7 +244,17 @@ export function ChainDrawing({ cells, end = "null", join, onPick, picked, tag }:
     ? "سلسلة خلايا: " + cells.map(c => c.v + (c.labels?.length ? " (يشير إليها " + names(c.labels) + ")" : "")).join(" ثم ") + (end === "null" ? " ثم null" : end === "cycle" ? " ثم تعود إلى " + join : " ثم الخلية " + join)
     : "سلسلة فارغة: null";
   return (
-    <Canvas w={Math.max(w, 70)} h={h} label={say}>
+    // a removed cell's falling copy, and the end sliding back past it, stay inside the drawing while they move
+    <Canvas w={Math.max(w, 70, ...(gone ?? []).map(g => g.end + textW(endText) + 12))} h={h} label={say}>
+      {gone?.map(g => {
+        const gw = Math.max(40, textW(g.v) + 18);
+        return (
+          <g key={"gone" + g.key} className="is-leave is-drop" aria-hidden="true">
+            <rect className="learning-ds-cell" x={g.x} y={top} width={gw + NEXT} height={ch} rx="5" />
+            <text className="learning-ds-value" x={g.x + gw / 2} y={top + ch / 2 + 5} textAnchor="middle">{g.v}</text>
+          </g>
+        );
+      })}
       {cells.map((c, i) => {
         const cw = ws[i], mid = top + ch / 2;
         const active = picked === i;

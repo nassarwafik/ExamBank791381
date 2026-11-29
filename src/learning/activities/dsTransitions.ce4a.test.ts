@@ -28,20 +28,24 @@ const n = (id: number, next: number | null): DsObj => ({ id, k: "node", v: "n" +
 const CHAIN = [n(1, 2), n(2, 3), n(3, null)];
 const chainStep = (p: number, objs: DsObj[] = CHAIN) => at([frame([["head", { t: "ref", id: 1 }], ["p", { t: "ref", id: p }]])], objs);
 
+// CE4c: a move also lets the variables whose value changed rise into their boxes (M14, "f<frame>:x:<name>"); these tests are about the
+// structures' parts, so they compare those only (the value motion has its own tests in dsTransitions.ce4c.test.ts)
+const parts = (t: ReturnType<typeof tweensOf>) => t.filter(x => !/^f\d+:x:/.test(x.k));
+
 describe("CE4a — M2: index arrows", () => {
   it("an arrow that keeps its names slides whole to its new cell (and back)", () => {
     const a = arrStep({ i: "0" }), b = arrStep({ i: "1" }), c = cfg([a, b], [["a", "i"]]);
     const l = rowLayout("array", ["5", "2", "9"], [{ name: "i", at: 0 }]);
     const dx = rowArrowAt(l, 0).x - rowArrowAt(l, 1).x;
-    expect(tweensOf(a, b, c)).toEqual([{ k: "r7:a:i", dx, dy: 0 }]);
-    expect(tweensOf(b, a, c)).toEqual([{ k: "r7:a:i", dx: -dx, dy: 0 }]);
+    expect(parts(tweensOf(a, b, c))).toEqual([{ k: "r7:a:i", dx, dy: 0 }]);
+    expect(parts(tweensOf(b, a, c))).toEqual([{ k: "r7:a:i", dx: -dx, dy: 0 }]);
     expect(dx).toBeLessThan(0);                                                    // it came from the left
   });
   it("names that part ways go each alone (the arrow they shared is gone): j to the next cell, i up into the free place", () => {
     const a = arrStep({ i: "0", j: "0" }), b = arrStep({ i: "0", j: "1" }), c = cfg([a, b], [["a", "i"], ["a", "j"]]);
     const la = rowLayout("array", ["5", "2", "9"], [{ name: "i", at: 0 }, { name: "j", at: 0 }]);
     const lb = rowLayout("array", ["5", "2", "9"], [{ name: "i", at: 0 }, { name: "j", at: 1 }]);
-    const t = tweensOf(a, b, c);
+    const t = parts(tweensOf(a, b, c));
     expect(t).toContainEqual({ k: "r7:n:j", dx: rowNameAt(la, 0, 1).x - rowNameAt(lb, 1, 0).x, dy: rowNameAt(la, 0, 1).y - rowNameAt(lb, 1, 0).y });
     expect(t).toContainEqual({ k: "r7:n:i", dx: 0, dy: rowNameAt(la, 0, 0).y - rowNameAt(lb, 0, 0).y });
     expect(t.map(x => x.k).sort()).toEqual(["r7:n:i", "r7:n:j"]);                  // no whole arrow: neither arrow existed before
@@ -49,7 +53,7 @@ describe("CE4a — M2: index arrows", () => {
   it("an arrow that did not move, a new arrow, a gone arrow: nothing", () => {
     const c = cfg([], [["a", "i"]]);
     expect(tweensOf(arrStep({ i: "1" }), arrStep({ i: "1" }), c)).toEqual([]);
-    expect(tweensOf(arrStep({}), arrStep({ i: "1" }), c)).toEqual([]);
+    expect(parts(tweensOf(arrStep({}), arrStep({ i: "1" }), c))).toEqual([]);              // (i itself, just appeared, rises: CE4c M14)
     expect(tweensOf(arrStep({ i: "1" }), arrStep({}), c)).toEqual([]);
   });
 });
@@ -85,13 +89,13 @@ describe("CE4a — M7: a name goes to the next chain cell", () => {
   it("p = p.GetNext(): p (its arrow with it) slides from cell n1 to cell n2", () => {
     const a = chainStep(1), b = chainStep(2), l = chainLayout(["n1", "n2", "n3"]);
     // under n1: head (k 0) and p (k 1); under n2: p alone (k 0)
-    expect(tweensOf(a, b, cfg([a, b]))).toEqual([{ k: "c0:l:p", dx: chainLabelAt(l, 0, 1).x - chainLabelAt(l, 1, 0).x, dy: chainLabelAt(l, 0, 1).y - chainLabelAt(l, 1, 0).y }]);
+    expect(parts(tweensOf(a, b, cfg([a, b])))).toEqual([{ k: "c0:l:p", dx: chainLabelAt(l, 0, 1).x - chainLabelAt(l, 1, 0).x, dy: chainLabelAt(l, 0, 1).y - chainLabelAt(l, 1, 0).y }]);
   });
   it("a name drawn twice in one step (two callers' p) is ambiguous; a new chain drawing: nothing moves", () => {
     const twice = (p: number) => at([frame([["p", { t: "ref", id: 1 }]], "Main"), frame([["p", { t: "ref", id: p }]], "F"), frame([], "G")], CHAIN);
-    expect(tweensOf(twice(1), twice(2), cfg([]))).toEqual([]);
+    expect(parts(tweensOf(twice(1), twice(2), cfg([])))).toEqual([]);
     const withOther = at([frame([["head", { t: "ref", id: 1 }], ["p", { t: "ref", id: 2 }], ["o", { t: "ref", id: 9 }]])], [...CHAIN, n(9, null)]);
-    expect(tweensOf(chainStep(1), withOther, cfg([]))).toEqual([]);
+    expect(parts(tweensOf(chainStep(1), withOther, cfg([])))).toEqual([]);
   });
 });
 

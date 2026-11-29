@@ -93,8 +93,9 @@ function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = 
   const motion = !reduced && motionPref === "on";
   const heap = useCallback<HeapDiagram>((step, prev, marks) => {
     const graph = objectGraphOf(step, prev, marks);
-    return graph ? { node: <ObjectDiagram key={at} graph={graph} motion={motion} fileName={"objects-step-" + (at + 1)} />, drawn: new Set(graph.nodes.map(n => n.id)) } : null;
-  }, [motion, at]);
+    // CE4c M16: the diagram's «changed» is against the step before, so it moves only when the walk came from there
+    return graph ? { node: <ObjectDiagram key={at} graph={graph} motion={motion} walking={motion && walk?.from === at - 1} fileName={"objects-step-" + (at + 1)} />, drawn: new Set(graph.nodes.map(n => n.id)) } : null;
+  }, [motion, at, walk]);
   const flow = useCallback<FlowDiagram>((step, prev, cfg, text) => {   // V12: the running methods, while one called another
     const f = callFlowOf(step, prev, cfg, text);
     return f ? <CallFlowDrawing key={at} flow={f} names={i => step.frames[i]?.name ?? ""} fileName={"calls-step-" + (at + 1)} /> : null;

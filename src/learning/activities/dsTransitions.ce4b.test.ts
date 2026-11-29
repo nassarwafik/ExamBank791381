@@ -76,7 +76,10 @@ describe("CE4b — M9 / M12: a tree cell, a method", () => {
     const b = treeStep([bin(1, "10", 2), bin(2, "5")]);
     const l = treeLayout(["10", "5"], [{ x: 1, depth: 0 }, { x: 0, depth: 1 }]);
     const p = l.at({ x: 1, depth: 0 }), c = l.at({ x: 0, depth: 1 });
+    // CE4c M10: the root itself moves one column right to make room (its own slide); the new cell comes out of it
+    const la = treeLayout(["10"], [{ x: 0, depth: 0 }]);
     expect(tweensOf(treeStep([bin(1, "10")]), b, cfg())).toEqual([
+      { k: "b0:n1", dx: la.at({ x: 0, depth: 0 }).cx - p.cx, dy: 0 },
       { k: "b0:n2", dx: p.cx - c.cx, dy: p.cy - c.cy, kind: "enter" },
       { k: "b0:e2", dx: 0, dy: 0, kind: "fade" },
     ]);

@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { recText, type DsMark, type DsObj, type DsStep, type DsTrace, type DsVal } from "./ds";
 import { ChainDrawing, GridDrawing, MapDrawing, Marked, PlaceValueDrawing, QueueDrawing, RowDrawing, StackDrawing, TreeDrawing } from "./DsDraw";
 import { freshOf, motionOf } from "./dsMotion";
-import { frameLeft, motionSentences, stepScene, tweenTag, tweensOf } from "./dsTransitions";
-import { useStepTweens } from "./useStepTweens";
+import { chainGone, frameLeft, motionSentences, stepScene, tweenTag, tweensOf } from "./dsTransitions";
+import { glideLine, useStepTweens } from "./useStepTweens";
 import { conditionOf } from "../../studentTools/traceInsights";
 
 /**
@@ -59,7 +59,6 @@ export default function DsTraceView({ cfg, epoch, onStep, at: atProp, controls =
   const test = explain && !hidden ? conditionOf(step, cfg, at) : null;
   const printed = explain && prev && step.out.length > prev.out.length ? step.out.slice(prev.out.length) : "";
   // V15: the line that ran stays in sight inside the program (the player's bar is sticky: each line keeps a margin under it)
-  const codeRef = useRef<HTMLOListElement>(null);
   useEffect(() => {
     if (!explain) return;
     const li = codeRef.current?.querySelector<HTMLElement>(".learning-trace-line.is-current");
@@ -81,6 +80,15 @@ export default function DsTraceView({ cfg, epoch, onStep, at: atProp, controls =
   // CE4b: what moved, in words (with or without motion); a method that returned leaves as a fading frame (motion only)
   const said = useMemo(() => (walked === null ? [] : motionSentences(cfg.steps[walked], step, cfg)), [walked, step, cfg]);
   const left = from === null ? null : frameLeft(cfg.steps[from], step);
+  const gone = useMemo(() => (from === null ? null : chainGone(cfg.steps[from], step, cfg)), [from, step, cfg]);   // CE4c M8
+  const codeRef = useRef<HTMLOListElement>(null);
+  const glideId = from === null || !walk ? null : walk.id + ":" + from + ">" + at;
+  useLayoutEffect(() => {   // CE4c M15: the program counter glides from the line that ran before
+    if (from === null || !walk) return;
+    const a = glideLine(codeRef.current, cfg.steps[from].line, walk.ms);
+    return () => a?.cancel();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [glideId]);
   const tag = (t: string) => (motion ? t : undefined);   // the parts' keys: the player only (the course's markup is unchanged)
   const diagram = heap && !hidden ? heap(step, prev, new Map(scene.rows.map(r => [r.id, r.marks]))) : null;   // V10
   const rows = diagram ? scene.rows.filter(r => !diagram.drawn.has(r.id)) : scene.rows;
@@ -125,14 +133,14 @@ export default function DsTraceView({ cfg, epoch, onStep, at: atProp, controls =
     );
   };
   /** One variable (or static field): its type (V9), name, value, and «تغيّر» when this step changed it. */
-  const varRow = (name: string, v: DsVal, old: DsVal | undefined, type?: string | null) => {
+  const varRow = (name: string, v: DsVal, old: DsVal | undefined, type?: string | null, key?: string) => {
     const moved = !!prev && !same(old, v);
     return (
       <li key={name} className={"learning-trace-var" + (moved ? " is-changed" : "")}>
         {type && <span className="lab-var-type" dir="ltr">{type}</span>}
         <span className="learning-trace-name" dir="ltr">{name}</span>
-        {v.t === "rec" ? <span className="learning-trace-box is-rec">{recBox(v, old)}</span>
-          : <span className={"learning-trace-box" + (v.t === "ref" ? " is-ref" : "")} dir={v.t === "ref" ? undefined : "ltr"}>{v.t === "ref" ? "→ " + told(v) : told(v)}</span>}
+        {v.t === "rec" ? <span className="learning-trace-box is-rec" data-tween={key}>{recBox(v, old)}</span>
+          : <span className={"learning-trace-box" + (v.t === "ref" ? " is-ref" : "")} dir={v.t === "ref" ? undefined : "ltr"} data-tween={key}>{v.t === "ref" ? "→ " + told(v) : told(v)}</span>}
         {moved && <span className="learning-trace-tag">تغيّر</span>}
         {moved && explain && old && (old.t === "v" || old.t === "null") && (v.t === "v" || v.t === "null") && (
           <span className="lab-var-was" data-testid="lab-var-was">كانت <bdi dir="ltr">{told(old)}</bdi></span>
@@ -192,6 +200,7 @@ export default function DsTraceView({ cfg, epoch, onStep, at: atProp, controls =
                     aria-label={"نقطة توقّف على السطر " + (i + 1)} onClick={() => onToggleBreakpoint(i + 1)}>{i + 1}</button>
                 ) : <span className="learning-trace-lineno" aria-hidden="true">{i + 1}</span>}
                 <code className="learning-trace-linecode">{l || " "}</code>
+                {current && motion && <span className="lab-pc" aria-hidden="true" />}
                 {current && <span className="learning-trace-sr">(السطر الذي نُفّذ الآن)</span>}
               </li>
             );
@@ -227,7 +236,7 @@ export default function DsTraceView({ cfg, epoch, onStep, at: atProp, controls =
                   {maps.map(m => <MapDrawing key={m.id} type={m.type} keys={m.keys} items={m.items} labels={m.labels} />)}
                 </div>
               )}
-              {scene.chains.map((c, i) => <ChainDrawing key={"c" + i} cells={c.nodes.map(n => ({ key: n.id, v: n.v, labels: n.labels, hi: changed(n.id), fresh: fresh?.has(n.id) }))} end={c.end} join={c.join} tag={tag(tweenTag.chain(i))} />)}
+              {scene.chains.map((c, i) => <ChainDrawing key={"c" + i} cells={c.nodes.map(n => ({ key: n.id, v: n.v, labels: n.labels, hi: changed(n.id), fresh: fresh?.has(n.id) }))} end={c.end} join={c.join} tag={tag(tweenTag.chain(i))} gone={gone?.get(i)} />)}
               {scene.trees.map((t, i) => <TreeDrawing key={"t" + i} cells={t.nodes.map(n => ({ key: n.id, v: n.v, x: n.x, depth: n.depth, parent: n.parent, labels: n.labels, hi: changed(n.id), fresh: fresh?.has(n.id) }))} tag={tag(tweenTag.tree(i))} />)}
             </section>
           )}
@@ -243,7 +252,7 @@ export default function DsTraceView({ cfg, epoch, onStep, at: atProp, controls =
                 <p className="learning-trace-framename"><span dir="ltr">{f.name}</span>{step.frames.length > 1 && i === step.frames.length - 1 ? " — تعمل الآن" : ""}</p>
                 {f.vars.length === 0 ? <p className="learning-trace-none">لا متغيرات</p> : (
                   <ul className="learning-trace-vars">
-                    {f.vars.map(([name, v], j) => varRow(name, v, was(i, name), f.types?.[j]))}
+                    {f.vars.map(([name, v], j) => varRow(name, v, was(i, name), f.types?.[j], tag(tweenTag.value(i, name))))}
                   </ul>
                 )}
               </div>
@@ -278,7 +287,7 @@ export default function DsTraceView({ cfg, epoch, onStep, at: atProp, controls =
           <section className="learning-trace-output" aria-label="الناتج">
             <h4 className="learning-trace-heading">الناتج</h4>
             <pre className="learning-trace-out" dir="ltr" tabIndex={0} role="region" aria-label="الناتج حتى الآن">{printed
-              ? <>{step.out.slice(0, step.out.length - printed.length)}<mark className="lab-out-new" data-testid="lab-trace-printed">{printed}</mark></>
+              ? <>{step.out.slice(0, step.out.length - printed.length)}<mark key={at} className={"lab-out-new" + (from === at - 1 ? " is-fresh" : "")} data-testid="lab-trace-printed">{printed}</mark></>
               : step.out || " "}</pre>
             {printed && <p className="lab-out-note">المظلَّل طُبع في هذه الخطوة.</p>}
           </section>

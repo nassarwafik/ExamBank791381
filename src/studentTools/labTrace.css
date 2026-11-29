@@ -38,9 +38,23 @@
   to{ opacity:0; transform:translateY(-10px); max-block-size:0; padding-block:0; margin-block:0; border-width:0; }
 }
 .lab-trace-moved{ margin-block:var(--eb-space-1); color:var(--eb-text-secondary); }
+/* CE4c (§10): M8 a cell taken out of a chain falls away; M15 the program counter — a bar at the start of the line that ran, which
+   glides from the line before (useStepTweens.ts glideLine); M16 the object diagram's changed arrow drawn again and a changed value
+   rising (walks only: .lab-og-walk); M17 what this step printed glows for a moment (walks only: .is-fresh) */
+.lab-trace.has-motion .is-leave.is-drop{ animation:lab-drop 560ms ease-in forwards; }
+@keyframes lab-drop{ to{ transform:translateY(34px) rotate(6deg); opacity:0; } }
+.lab-trace .learning-trace-code, .lab-trace .learning-trace-line{ position:relative; }
+.lab-pc{ position:absolute; inset-block:0; inset-inline-start:0; inline-size:4px; border-radius:2px; background:var(--eb-primary); pointer-events:none; }
+.lab-trace.has-motion .lab-og-walk .lab-og-draw{ stroke-dasharray:100; animation:lab-draw 600ms ease-out both; }
+@keyframes lab-draw{ from{ stroke-dashoffset:100; } to{ stroke-dashoffset:0; } }
+.lab-trace.has-motion .lab-og-walk .lab-og-hot{ transform-box:fill-box; animation:lab-rise 450ms ease-out both; }
+@keyframes lab-rise{ from{ transform:translateY(8px); opacity:0; } }
+.lab-trace.has-motion .lab-out-new.is-fresh{ animation:lab-glow 900ms ease-out; }
+@keyframes lab-glow{ from{ background:var(--eb-primary); color:var(--eb-surface); } }
 @media (prefers-reduced-motion: reduce){
   .lab-trace .is-enter, .lab-trace .is-leave{ animation:none !important; }
   .lab-trace .is-leave, .lab-trace .lab-frame-leaving{ display:none; }
+  .lab-trace .lab-og-draw, .lab-trace .lab-og-hot, .lab-trace .lab-out-new{ animation:none !important; }
 }
 
 /* «توسيع»: the same player in a wide window */
