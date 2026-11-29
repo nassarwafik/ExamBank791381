@@ -128,3 +128,5 @@ csharp-lab-report/
 # Python lab spike: the Pyodide release is fetched (integrity-checked) by tools/python-lab/fetch-pyodide.mjs, never committed
 tools/python-lab/wwwroot/pyodide/
 python-lab-report/
+# Tadris+ TU5 — the tutoring screens real-browser gate output (scripts/check-tutoring-browser-tu5.mjs), evidence produced per run
+.harness-tu5/

@@ -34,3 +34,10 @@
 .eb-tu-tl-chain{ list-style:none; margin:var(--eb-space-1) 0 0; padding:0; display:flex; flex-wrap:wrap; gap:var(--eb-space-1); align-items:center; }
 .eb-tu-tl-chain > li + li::before{ content:"←"; margin-inline-end:var(--eb-space-1); color:var(--eb-muted); }
 .eb-tu-tl-open{ color:var(--eb-warn-tx); }
+/* TU5 — touch: the attempt chips of «متابعة الطلاب» and the «×» that removes a task from a lesson are at least 44 × 44 px on a phone or any
+   coarse pointer (a touch tablet is wider than 767 px); measured by scripts/check-tutoring-browser-tu5.mjs. The shared .eb-chip-button
+   keeps its density elsewhere. */
+@media (max-width:767px), (pointer:coarse){
+  .eb-tu-panel .eb-chip-button{ min-height:44px; }
+  .eb-tu-chip-remove{ min-width:44px; min-height:44px; }
+}
