@@ -5,6 +5,7 @@
 import { useEffect, useRef, useState } from "react";
 import { IconTrash, IconUpload } from "../../icons";
 import { IMAGE_ACCEPT, prepareImageFile } from "./imageFile";
+import { diagramStartLabel } from "./diagramStarts";
 import type { ExamFormImageRef, ExamFormQuestion } from "./types";
 
 /** Reads the bytes of one image by its id: the student's own read, or the teacher's read of one student's image. */
@@ -18,6 +19,9 @@ export type ExamFormImageTools = {
   remove: (questionId: string, imageId: string) => Promise<void>;
   /** Asks the student before an image is removed; false keeps it. */
   confirmRemove: () => Promise<boolean>;
+  /** DG19 — the template the teacher chose for this question («library.erd»), if any, and how to open the diagram editor on it. */
+  diagramStartOf?: (questionId: string) => string | undefined;
+  drawDiagram?: (questionId: string, templateId: string) => void;
 };
 
 type Props = { question: ExamFormQuestion; images: ExamFormImageRef[]; disabled: boolean; tools: ExamFormImageTools };
@@ -146,6 +150,18 @@ export default function ExamFormImages({ question, images, disabled, tools }: Pr
           <span className="eb-muted eb-sp-form-images-hint">JPEG أو PNG أو WebP.</span>
         </div>
       )}
+      {(() => {
+        // DG19 — the teacher chose a ready-made diagram for this question: draw it in the editor, from that template
+        const start = !disabled && room > 0 && tools.drawDiagram ? tools.diagramStartOf?.(question.questionId) : undefined;
+        const label = start ? diagramStartLabel(start) : "";
+        return start && label ? (
+          <div className="eb-sp-form-images-add" data-testid="exam-form-draw-diagram">
+            <button type="button" className="eb-button is-small" disabled={!!busy} onClick={() => tools.drawDiagram!(question.questionId, start)}
+              data-testid={"exam-form-draw-" + question.questionId}>ارسم في محرّر المخططات</button>
+            <span className="eb-muted eb-sp-form-images-hint">يبدأ من نموذج اختاره معلمك: {label}. ثم «أرفق بالاستمارة».</span>
+          </div>
+        ) : null;
+      })()}
       {busy && <p className="eb-muted eb-sp-form-images-state" role="status">{busy}</p>}
       {note && !busy && <p className="eb-muted eb-sp-form-images-state" role="status">{note}</p>}
       {error && <p className="eb-sp-form-missing-mark" role="alert">{error}</p>}

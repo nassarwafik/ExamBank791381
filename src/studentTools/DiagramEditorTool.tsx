@@ -21,7 +21,7 @@ import type { NetLab } from "./networkLab";
 import { findIcons, iconOf, ICON_GROUPS } from "./diagramIconSet";
 import { IconGlyph } from "./diagramIcons";
 import { addAssistant, addReport, MEMBERS, REPORT_TYPES, REPORTS, REPORTS_DOTTED, reportStyle, treeLayout } from "./orgChart";
-import { findTemplates, TEMPLATE_PROJECTS, templatesOf, type DiagramTemplate } from "./diagramTemplates";
+import { findTemplates, TEMPLATE_PROJECTS, TEMPLATES, templatesOf, type DiagramTemplate } from "./diagramTemplates";
 import "./diagramEditor.css";
 
 // «محرّر المخططات» (docs/enterprise-diagram-editor-design.md) — the learner draws a diagram for the project book by choosing components,
@@ -456,7 +456,7 @@ const nodeName = (doc: DiagramDoc, id: string) => {
   return (spec?.label ?? "") + (t ? ": " + t : "");
 };
 
-export default function DiagramEditorTool({ draftKey, labDraftKey, incomingLab, onAttachPicture }: {
+export default function DiagramEditorTool({ draftKey, labDraftKey, incomingLab, onAttachPicture, startTemplate }: {
   draftKey?: string;
   /** DG8 — the project page offers «أرفق بالاستمارة»: the editor makes the picture and hands it over with what was drawn. */
   onAttachPicture?: (picture: Blob, title: string) => void;
@@ -464,6 +464,10 @@ export default function DiagramEditorTool({ draftKey, labDraftKey, incomingLab, 
   labDraftKey?: string;
   /** DG7 — a network the lab handed over («ارسمها في محرّر المخططات»): drawn as the topology, one «تراجع» back. */
   incomingLab?: { lab: NetLab; seq: number } | null;
+  /** DG19 — the template the teacher chose for an image question of the project's form («ارسم في محرّر المخططات»), with a new
+   *  number each time the student comes from the form: opened on a sheet of its kind that is still empty; a drawing already there
+   *  is never replaced (a draft keeps no «تراجع» across visits), its templates are offered instead. */
+  startTemplate?: { id: string; seq: number } | null;
 }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const prefix = "dgm" + uid + "-";
@@ -634,6 +638,28 @@ export default function DiagramEditorTool({ draftKey, labDraftKey, incomingLab, 
       .catch(() => { if (live) setSaid("تعذّر رسم الشبكة الآن. حدّث الصفحة وجرّب مرة أخرى."); });
     return () => { live = false; };
   }, [incomingLab, drawTopology]);
+  // DG19 — the teacher's starting template, once per hand-over
+  const lastStart = useRef(0);
+  useEffect(() => {
+    if (!startTemplate || startTemplate.seq === lastStart.current) return;
+    lastStart.current = startTemplate.seq;
+    const t = TEMPLATES.find(x => x.id === startTemplate.id);
+    if (!t) { setSaid("النموذج الذي اختاره معلمك غير متاح في هذا الإصدار من المحرّر. ابدأ من «نماذج جاهزة»."); return; }
+    editKey.current = "";
+    setSelection(null);
+    const name = TEMPLATE_PROJECTS[t.project].label;
+    setStore(s => {
+      const h = s.hist[t.kind];
+      if (h && h.present.nodes.length) return { ...s, kind: t.kind };
+      return { kind: t.kind, hist: { ...s.hist, [t.kind]: commit(h ?? startHistory(emptyDoc(t.kind)), t.build()) } };
+    });
+    const drawn = (store.hist[t.kind]?.present.nodes.length ?? 0) > 0;
+    setTplOpen(drawn);
+    setSaid(drawn
+      ? "لديك مخطط من هذا النوع، فبقي كما هو. نموذج معلمك «" + name + "» في «نماذج جاهزة» إن أردت أن تبدأ منه."
+      : "فُتح نموذج «" + name + "» الذي اختاره معلمك لهذا السؤال. غيّر الأسماء والتفاصيل ليصير مشروعك، ثم «أرفق بالاستمارة».");
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per hand-over (its number), on the drafts as they are then
+  }, [startTemplate]);
   const switchKind = (k: DiagramKind) => { editKey.current = ""; setStore(s => ({ ...s, kind: k })); setSelection(null); setSaid(""); };
   /** DG11 — each component's size as drawn (the tree is arranged by what the learner sees). */
   const drawnSizes = (d: DiagramDoc) => new Map(d.nodes.map(n => { const b = layoutNode(d, n); return [n.id, { w: b?.w ?? n.w, h: b?.h ?? n.h }]; }));

@@ -34,7 +34,7 @@ export function attachBlockedReason(view: ExamFormView | null): string | null {
   return null;
 }
 
-export default function DiagramAttachPanel({ token, projectCode, picture, title, onClose, onAttached }: {
+export default function DiagramAttachPanel({ token, projectCode, picture, title, onClose, onAttached, preferQuestionId }: {
   token: string; projectCode: string;
   /** The picture of the diagram, as the editor made it. */
   picture: Blob;
@@ -43,6 +43,8 @@ export default function DiagramAttachPanel({ token, projectCode, picture, title,
   onClose: () => void;
   /** After an image is attached (the project's card counts may change). */
   onAttached?: () => void;
+  /** DG19 — the question the student came from («ارسم في محرّر المخططات»): offered first, marked as such. */
+  preferQuestionId?: string;
 }) {
   const [view, setView] = useState<ExamFormView | null>(null);
   const [loading, setLoading] = useState(true);
@@ -66,7 +68,8 @@ export default function DiagramAttachPanel({ token, projectCode, picture, title,
   useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
 
   const blocked = loading || error ? null : attachBlockedReason(view);
-  const questions = view && !blocked ? imageQuestionsOf(view) : [];
+  const all = view && !blocked ? imageQuestionsOf(view) : [];
+  const questions = preferQuestionId ? [...all.filter(q => q.question.questionId === preferQuestionId), ...all.filter(q => q.question.questionId !== preferQuestionId)] : all;
 
   const attach = async (q: ImageQuestion) => {
     if (busy) return;
@@ -107,6 +110,7 @@ export default function DiagramAttachPanel({ token, projectCode, picture, title,
                     <span className="eb-sp-attach-q">
                       <span className="eb-muted">{q.section}</span>
                       <strong>{q.question.prompt}</strong>
+                      {q.question.questionId === preferQuestionId && <span className="eb-muted" data-testid="diagram-attach-from">السؤال الذي جئت منه</span>}
                       <span className="eb-muted" dir="rtl">{q.count} من {q.max} {q.max === 1 ? "صورة" : "صور"}{full ? " — اكتمل العدد؛ احذف صورة من الاستمارة أولًا" : ""}</span>
                     </span>
                     <button type="button" className="eb-button is-small" disabled={full || !!busy} onClick={() => void attach(q)}

@@ -18,6 +18,7 @@ const { getStorageNamespace, getExamFormTemplate } = require("./registry");
 const { validateExamFormTemplate, toStudentView, summarizeExamForm } = require("./exam-form");
 const { applyDraft, applySubmit, formProgress, deferredKindsOf } = require("./exam-form-answers");
 const { studentReviewView } = require("./exam-form-review");   // Phase F3
+const { normalizeDiagramStarts, diagramStartsOf, sameStarts } = require("./diagram-starts");   // Phase DG19
 const svc = require("./service");
 
 function fail(message, httpStatus, code) {
@@ -52,11 +53,14 @@ async function classFormState(container, projectCode, classId) {
   if (!bundled) return { hasForm: false, state: "none" };
   const stored = await loadClassForm(container, projectCode, classId);
   if (!stored) return { hasForm: true, state: "none", summary: summarizeExamForm(bundled) };
+  const template = trustedTemplate(stored, projectCode);
+  const starts = diagramStartsOf(stored, template);
   return {
     hasForm: true, state: stored.state === "open" ? "open" : "closed", formVersion: stored.formVersion,
-    openedAt: stored.openedAt || "", closedAt: stored.closedAt || "", summary: summarizeExamForm(trustedTemplate(stored, projectCode)),
+    openedAt: stored.openedAt || "", closedAt: stored.closedAt || "", summary: summarizeExamForm(template),
     hiddenQuestionIds: Array.isArray(stored.hiddenQuestionIds) ? stored.hiddenQuestionIds : [],
-    ...(stored.imageAnswers === true ? { imageAnswers: true } : {})                 // Phase F4 (absent while off)
+    ...(stored.imageAnswers === true ? { imageAnswers: true } : {}),                // Phase F4 (absent while off)
+    ...(Object.keys(starts).length ? { diagramStarts: starts } : {})                // Phase DG19 (absent while none)
   };
 }
 
@@ -136,6 +140,26 @@ async function openClassForm(container, projectCode, classId, { actor, now, hidd
   return { doc, first, changed, imagesSwitchedOn };
 }
 
+/**
+ * Phase DG19 — the teacher's «نقطة البداية في محرّر المخططات» for the image questions of a class's form: `starts` replaces the
+ * whole choice ({ questionId: templateId }, `{}` clears it). Only on a form already opened once (its questions are frozen then),
+ * open or closed: a start changes what the student's editor opens with, never a question, an answer or a mark.
+ */
+async function setDiagramStarts(container, projectCode, classId, { actor, now, starts }) {
+  let changed = false, value = {};
+  const doc = await mutateJsonWithRetry(container, getStorageNamespace(projectCode).examFormClassName(classId), current => {
+    if (!current) fail("افتح الاستمارة للصف أولًا، ثم اختر نماذج المخططات لأسئلة الصور.", 404, "FORM_NOT_OPENED");
+    const template = trustedTemplate(current, projectCode);
+    value = normalizeDiagramStarts(starts, template);
+    changed = !sameStarts(value, diagramStartsOf(current, template));
+    if (!changed) return current;
+    const next = { ...current, updatedAt: now, diagramStartsAt: now, diagramStartsBy: actor || "" };
+    if (Object.keys(value).length) next.diagramStarts = value; else delete next.diagramStarts;
+    return next;
+  });
+  return { doc, changed, starts: value };
+}
+
 // Closes the form: students keep reading what they wrote and can no longer save or submit. Nothing is deleted.
 async function closeClassForm(container, projectCode, classId, { actor, now }) {
   let changed = false;
@@ -160,6 +184,8 @@ function studentBody(classForm, template, doc) {
     updatedAt: (doc && doc.updatedAt) || "",
     progress: formProgress(template, answers, rulesOf(classForm)),
     deferredKinds: [...deferredKindsOf(rulesOf(classForm))],
+    // Phase DG19 — where the diagram editor starts for an image question (a template id; absent when the teacher chose none)
+    ...(() => { const starts = diagramStartsOf(classForm, template); return Object.keys(starts).length ? { diagramStarts: starts } : {}; })(),
     // Phase F3 — the note of a returned form; after the approval, the mark and the teacher's ratings (never an answer key).
     ...studentReviewView(template, doc)
   };
@@ -279,4 +305,5 @@ async function readStudentImage(container, projectCode, classId, studentId, imag
   return blob ? { buffer: blob.buffer, contentType: "image/webp" } : null;
 }
 
-module.exports = { trustedTemplate, rulesOf, loadClassForm, classFormState, classFormQuestions, openClassForm, closeClassForm, readStudentForm, studentFormSummary, saveStudentDraft, submitStudentForm, addStudentImage, removeStudentImage, readStudentImage };
+module.exports = {
+  setDiagramStarts, trustedTemplate, rulesOf, loadClassForm, classFormState, classFormQuestions, openClassForm, closeClassForm, readStudentForm, studentFormSummary, saveStudentDraft, submitStudentForm, addStudentImage, removeStudentImage, readStudentImage };
