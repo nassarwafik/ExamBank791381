@@ -1,5 +1,5 @@
 import { normalizeExecutionResult, type CodeExecutionResult } from "../codingContract";
-import { bookCSharpRunner, CSharpToolRunError, type CSharpToolRunner, type LabDownload } from "./csharpToolRun";
+import { bookCSharpRunner, CSharpToolRunError, type CSharpToolRunner, type InputUse, type LabDownload, type ToolRunResult } from "./csharpToolRun";
 import { readLabTrace, type LabTraceOptions, type LabTraceResult } from "./labTrace";
 
 // On-device C# lab (docs/enterprise-teacher-csharp-lab-spike.md; AGENTS.md §1 «On-device C# lab») — PRACTICE runs of C# on the user's
@@ -158,15 +158,39 @@ function libraryLoader(courseId: string, headers: Record<string, string>): () =>
 }
 
 /** ONE run on this device (the lab is created on the first call). `library`: the book's classes, or "". `fresh`: start a new runtime
- *  for this run (teacher-device grading: each student's answer in its own runtime). */
+ *  for this run (teacher-device grading: each student's answer in its own runtime). The shared result only — exactly as before CE6d:
+ *  exam practice and teacher-device grading use this, and never see how the input was used. */
 export async function deviceCSharpRun(source: string, stdin: string, library: string, signal?: AbortSignal, opts: { fresh?: boolean } = {}): Promise<CodeExecutionResult> {
+  return (await deviceCSharpRunWithInput(source, stdin, library, signal, opts)).result;
+}
+
+/** CE6d — the same run, with how the program used its input (the lab's `input`, read strictly; anything else → none). For the tool
+ *  bar's editor only (bookDeviceRunner / plainDeviceRunner). */
+export async function deviceCSharpRunWithInput(source: string, stdin: string, library: string, signal?: AbortSignal, opts: { fresh?: boolean } = {}): Promise<{ result: CodeExecutionResult; input?: InputUse }> {
   const l = ensureLab();
   try { await l.ready; } catch { throw unavailable(); }
   if (signal?.aborted) throw new CSharpToolRunError("ABORTED", "");
-  const result = await post(l, { type: "run", source, stdin, library, ...(opts.fresh ? { fresh: true } : {}) }, signal);
+  const answer = await post(l, { type: "run", source, stdin, library, ...(opts.fresh ? { fresh: true } : {}) }, signal);
   // the lab reports the program's own run time as runMs (compile excluded): it is the case's duration
-  const raw = result && typeof result === "object" && !Array.isArray(result) ? (result as Record<string, unknown>) : null;
-  return normalizeExecutionResult(raw && typeof raw.runMs === "number" && raw.durationMs === undefined ? { ...raw, durationMs: raw.runMs } : result, OUTPUT_BYTES);
+  const raw = answer && typeof answer === "object" && !Array.isArray(answer) ? (answer as Record<string, unknown>) : null;
+  const result = normalizeExecutionResult(raw && typeof raw.runMs === "number" && raw.durationMs === undefined ? { ...raw, durationMs: raw.runMs } : answer, OUTPUT_BYTES);
+  const input = readInputUse(raw?.input);
+  return input ? { result, input } : { result };
+}
+
+const count = (v: unknown): v is number => typeof v === "number" && Number.isInteger(v) && v >= 0 && v <= 1_000_000;
+/** CE6d: the lab's `input` report, or undefined when it is not exactly { lines, read, missed, chars } with sane counts. */
+export function readInputUse(v: unknown): InputUse | undefined {
+  if (!v || typeof v !== "object" || Array.isArray(v)) return undefined;
+  const o = v as Record<string, unknown>;
+  return count(o.lines) && count(o.read) && count(o.missed) && typeof o.chars === "boolean" && o.read <= o.lines
+    ? { lines: o.lines, read: o.read, missed: o.missed, chars: o.chars } : undefined;
+}
+/** A device run's result for the editor: the shared result, and the input report when the lab itself answered. */
+async function toolRun(source: string, stdin: string, library: string, signal: AbortSignal | undefined, server?: () => Promise<CodeExecutionResult>): Promise<ToolRunResult> {
+  const { result, input } = await deviceCSharpRunWithInput(source, stdin, library, signal);
+  const final = server ? await viaRunner(result, server, signal) : result;
+  return final === result && input ? { ...result, input } : final;   // the Runner (LAB0001) does not count input
 }
 
 /** One message to the lab and its raw answer (time-out → unavailable; abort → ABORTED).
@@ -213,8 +237,7 @@ export function bookDeviceRunner(courseId: string, headers: Record<string, strin
     available: async () => true,
     progress: onLabDownload,
     async run(source, stdin, signal) {
-      const result = await deviceCSharpRun(source, stdin, await lib(), signal);
-      return viaRunner(result, () => bookCSharpRunner(headers, courseId).run(source, stdin, signal), signal);   // V6: LAB0001 → the Runner
+      return toolRun(source, stdin, await lib(), signal, () => bookCSharpRunner(headers, courseId).run(source, stdin, signal));   // V6: LAB0001 → the Runner
     },
     // Visual lab V3: the TEACHER's reader only (`visual`, set by the dock from the reader's actor) — the plan keeps students for V7.
     ...(opts.visual ? { async trace(source: string, stdin: string, signal?: AbortSignal, options?: LabTraceOptions) { return deviceCSharpTrace(source, stdin, await lib(), signal, options); } } : {}),
@@ -243,7 +266,7 @@ export function plainDeviceRunner(): CSharpToolRunner {
     where: "device",
     available: async () => true,
     progress: onLabDownload,
-    run: (source, stdin, signal) => deviceCSharpRun(source, stdin, "", signal),
+    run: (source, stdin, signal) => toolRun(source, stdin, "", signal),
     trace: (source, stdin, signal, options) => deviceCSharpTrace(source, stdin, "", signal, options),
   };
 }

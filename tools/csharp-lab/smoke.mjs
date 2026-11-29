@@ -123,11 +123,24 @@ expect(warm.transferredBytes < 2 * 1024 * 1024, "warm visit must not re-download
 expect((await page.evaluate(() => window.labOrigins)).every(o => o === "null"), "the lab must answer from an OPAQUE origin (sandboxed)");
 
 // ── 3. behaviour ──
+const HELLO_INPUTLESS = "class P { static void Main() { Console.WriteLine(1); } }";
 const PROGRAMS = [
   { name: "hello", source: 'using System;\npublic class Program\n{\n    public static void Main()\n    {\n        Console.WriteLine("مرحبا");\n    }\n}\n', stdin: "",
     check: r => r.status === "success" && r.stdout === "مرحبا\n" },
   { name: "input (Console.ReadLine)", source: "class P { static void Main() { int a = int.Parse(Console.ReadLine()!); int b = int.Parse(Console.ReadLine()!); Console.WriteLine(a + b); } }", stdin: "2\n3\n",
     check: r => r.status === "success" && r.stdout.trim() === "5" },
+  // CE6d (docs/enterprise-csharp-editor-review-ce.md §16): the lab says how the program used its input — lines given, lines read,
+  // reads past the last line, and whether it read characters (Console.Read: then lines say nothing). Never part of a mark.
+  { name: "input counted: 2 of 3 lines read", source: "class P { static void Main() { var a = Console.ReadLine(); var b = Console.ReadLine(); Console.WriteLine(a + b); } }", stdin: "5\n7\n9\n",
+    check: r => r.status === "success" && r.stdout === "57\n" && JSON.stringify(r.input) === JSON.stringify({ lines: 3, read: 2, missed: 0, chars: false }) },
+  { name: "input counted: a line asked for that was not given", source: "class P { static void Main() { for (int i = 0; i < 3; i++) Console.WriteLine(int.Parse(Console.ReadLine()!)); } }", stdin: "1\n2",
+    check: r => r.status === "runtime-error" && JSON.stringify(r.input) === JSON.stringify({ lines: 2, read: 2, missed: 1, chars: false }) },
+  { name: "input counted: Console.In and characters (Console.Read)", source: "class P { static void Main() { var a = Console.In.ReadLine(); int c = Console.Read(); Console.WriteLine(a + (char)c); } }", stdin: "x\ny\n",
+    check: r => r.status === "success" && r.stdout === "xy\n" && r.input?.read === 1 && r.input?.chars === true },
+  { name: "input counted: none given, none asked", source: HELLO_INPUTLESS, stdin: "",
+    check: r => r.status === "success" && JSON.stringify(r.input) === JSON.stringify({ lines: 0, read: 0, missed: 0, chars: false }) },
+  { name: "input counted: not for a compile error", source: "class P { static void Main() { int x = 1 } }", stdin: "1\n",
+    check: r => r.status === "compile-error" && r.input === undefined },
   { name: "input via Console.In and `using static System.Console`", source: "using static System.Console;\nclass P { static void Main() { var a = Console.In.ReadLine(); var b = ReadLine(); WriteLine(a + \"|\" + b + \"|\" + (Console.ReadLine() == null)); } }", stdin: "x\ny\n",
     check: r => r.status === "success" && r.stdout === "x|y|True\n" },
   { name: "compile error keeps the writer's line", source: "class P\n{\n    static void Main()\n    {\n        int x = 1\n    }\n}\n", stdin: "",
