@@ -26,7 +26,7 @@
 .cx-gutter-line { cursor: pointer; position: relative; }
 .cx-gutter-line.is-breakpoint { color: var(--eb-danger-tx); font-weight: 700; }
 .cx-gutter-line.is-breakpoint::before { content: "●"; position: absolute; inset-inline-start: -0.9em; color: var(--eb-danger); }
-.cx-gutter-line.is-current { background: var(--eb-code-line, var(--eb-surface-3)); color: var(--eb-text); }
+.cx-gutter-line.is-current { background: var(--eb-code-line); color: var(--eb-text); }
 .cx-breakpoint { background: var(--eb-danger); border-radius: 50%; width: 10px !important; height: 10px !important; margin-inline-start: 5px; margin-block-start: 6px; }
 .cx-trace-line { background: color-mix(in srgb, var(--eb-primary) 14%, transparent); }
 .cx-trace-pc { background: var(--eb-primary); width: 4px !important; margin-inline-start: 3px; }
