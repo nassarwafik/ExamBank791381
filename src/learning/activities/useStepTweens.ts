@@ -13,6 +13,17 @@ export type TweenPlan = { id: string; ms: number; of: () => Tween[] };
 
 export const TWEEN_EASING = "cubic-bezier(.2,.7,.2,1)";
 
+const at = (dx: number, dy: number) => `translate(${dx}px, ${dy}px)`;
+const HOME = "translate(0px, 0px)";
+/** CE4b: the keyframes of one tween — every kind ENDS at the part's own place, whole and opaque (the still drawing). */
+export function keyframesOf(t: Tween): Keyframe[] {
+  if (t.kind === "grow") return [{ transform: "scaleX(0)", transformOrigin: "0% 50%" }, { transform: "scaleX(1)", transformOrigin: "0% 50%" }];
+  if (t.kind === "fade") return [{ opacity: 0 }, { opacity: 1 }];
+  if (t.kind === "enter") return [{ transform: at(t.dx, t.dy) + " scale(0.4)", opacity: 0 }, { transform: HOME + " scale(1)", opacity: 1 }];
+  if (t.arc) return [{ transform: at(t.dx, t.dy) }, { transform: at(t.dx / 2, t.dy / 2 - t.arc), offset: 0.5 }, { transform: HOME }];   // arc > 0: over the top
+  return [{ transform: at(t.dx, t.dy) }, { transform: HOME }];
+}
+
 /** Starts the tweens inside `root`; returns the animations started (to cancel them). */
 export function playTweens(root: Element, tweens: Tween[], ms: number): Animation[] {
   if (!tweens.length || !(ms > 0)) return [];
@@ -25,7 +36,7 @@ export function playTweens(root: Element, tweens: Tween[], ms: number): Animatio
   for (const t of tweens) {
     const el = parts.get(t.k);
     if (!el || typeof (el as Element & { animate?: unknown }).animate !== "function") continue;
-    const a = el.animate([{ transform: `translate(${t.dx}px, ${t.dy}px)` }, { transform: "translate(0px, 0px)" }], { duration: ms, easing: TWEEN_EASING });
+    const a = el.animate(keyframesOf(t), { duration: ms, easing: TWEEN_EASING });
     // cancelling (the next move, leaving) rejects `finished` with an AbortError by the standard: an expected end, never an error
     a.finished?.catch(() => {});
     out.push(a);

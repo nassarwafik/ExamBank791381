@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { RichText } from "../content/types";
-import { chainLabelKey, chainLayout, queueLayout, rowArrowKey, rowLayout, stackLayout, textW, type RowMark } from "./dsLayout";
+import { chainLabelKey, chainLayout, queueLayout, rowArrowKey, rowLayout, stackLayout, textW, treeLayout, type RowMark } from "./dsLayout";
 
 /**
  * DS-A1 (docs/enterprise-data-structures-course.md) — the SVG drawings of the course's structures, shared by the trace, the lab
@@ -130,10 +130,13 @@ export function RowDrawing({ kind, type, items, labels, indexed, marks, tag }: {
       {items.map((v, i) => (
         <g key={i}>
           <rect className={"learning-ds-cell" + (byCell.has(i) ? " is-head" : "")} x={xs[i] + 1} y={top} width={cellW(i) - 2} height={ch} rx={kind === "set" ? 10 : 2} />
-          <text className="learning-ds-value" x={xs[i] + cellW(i) / 2} y={top + ch / 2 + 5} textAnchor="middle">{v}</text>
+          {!tag && <text className="learning-ds-value" x={xs[i] + cellW(i) / 2} y={top + ch / 2 + 5} textAnchor="middle">{v}</text>}
           {indexed && <text className="learning-ds-tag" x={xs[i] + cellW(i) / 2} y={top + ch + 14} textAnchor="middle">{i}</text>}
         </g>
       ))}
+      {/* CE4b: in the player the values are one layer above every cell, so a value crossing to another cell (a swap) is never hidden
+          under the cells it passes (SVG paints in document order); the course draws each value inside its cell, as before */}
+      {tag && items.map((v, i) => <text key={"v" + i} className="learning-ds-value" x={xs[i] + cellW(i) / 2} y={top + ch / 2 + 5} textAnchor="middle" data-tween={tag + ":v" + i}>{v}</text>)}
       {[...byCell.entries()].map(([at, list]) => (
         <g key={"m" + at} data-tween={tag ? tag + ":a:" + rowArrowKey(list) : undefined}>
           <Arrow className="learning-ds-pointer" x1={mx(at)} y1={top - 18} x2={mx(at)} y2={top - 3} />
@@ -244,12 +247,14 @@ export function ChainDrawing({ cells, end = "null", join, onPick, picked, tag }:
         const cw = ws[i], mid = top + ch / 2;
         const active = picked === i;
         return (
-          <g key={c.key} className={[onPick ? "learning-ds-pick" : "", c.fresh ? "is-enter is-pop" : ""].filter(Boolean).join(" ") || undefined} onClick={onPick ? () => onPick(i) : undefined}>
+          <g key={c.key} className={[onPick ? "learning-ds-pick" : "", c.fresh ? "is-enter is-pop" : ""].filter(Boolean).join(" ") || undefined} onClick={onPick ? () => onPick(i) : undefined} data-tween={tag ? tag + ":n" + c.key : undefined}>
             <rect className={"learning-ds-cell" + (c.hi || active ? " is-head" : "")} x={xs[i]} y={top} width={cw + NEXT} height={ch} rx="5" />
             <line className="learning-ds-split" x1={xs[i] + cw} y1={top} x2={xs[i] + cw} y2={top + ch} />
             <text className="learning-ds-value" x={xs[i] + cw / 2} y={mid + 5} textAnchor="middle">{c.v}</text>
             <circle className="learning-ds-dot" cx={xs[i] + cw + NEXT / 2} cy={mid} r="3" />
-            <Arrow className="learning-ds-link" x1={xs[i] + cw + NEXT / 2} y1={mid} x2={xs[i] + cw + NEXT + GAP - 3} y2={mid} />
+            {tag
+              ? <g data-tween={tag + ":e" + c.key}><Arrow className="learning-ds-link" x1={xs[i] + cw + NEXT / 2} y1={mid} x2={xs[i] + cw + NEXT + GAP - 3} y2={mid} /></g>
+              : <Arrow className="learning-ds-link" x1={xs[i] + cw + NEXT / 2} y1={mid} x2={xs[i] + cw + NEXT + GAP - 3} y2={mid} />}
             {(c.labels ?? []).map((l, k) => (
               <g key={l.name} data-tween={tag ? tag + ":l:" + chainLabelKey(l) : undefined}>
                 {k === 0 && <Arrow className="learning-ds-pointer" x1={xs[i] + cw / 2} y1={top + ch + 22} x2={xs[i] + cw / 2} y2={top + ch + 5} />}
@@ -259,19 +264,15 @@ export function ChainDrawing({ cells, end = "null", join, onPick, picked, tag }:
           </g>
         );
       })}
-      <text className="learning-ds-null" x={x} y={top + ch / 2 + 5}>{endText}</text>
+      <text className="learning-ds-null" x={x} y={top + ch / 2 + 5} data-tween={tag ? tag + ":end" : undefined}>{endText}</text>
     </Canvas>
   );
 }
 
 export type TreeCell = { key: number; v: string; x: number; depth: number; parent: number | null; labels?: DrawLabel[]; hi?: boolean; order?: number; fresh?: boolean };
 /** A binary tree: in-order columns, one row per level; `order` writes a small visiting number beside the cell. */
-export function TreeDrawing({ cells, onPick, picked, levels }: { cells: TreeCell[]; onPick?: (key: number) => void; picked?: number | null; levels?: boolean }) {
-  const widest = Math.max(22, ...cells.map(c => textW(c.v) + 14));
-  const R = Math.max(19, widest / 2), DX = Math.max(46, R * 2 + 10), DY = 62, left = (levels ? 74 : 16) + R, top = 26 + R;
-  const cols = Math.max(1, ...cells.map(c => c.x + 1)), rows = Math.max(1, ...cells.map(c => c.depth + 1));
-  const w = left + (cols - 1) * DX + R + 18, h = top + (rows - 1) * DY + R + 28;
-  const at = (c: TreeCell) => ({ cx: left + c.x * DX, cy: top + c.depth * DY });
+export function TreeDrawing({ cells, onPick, picked, levels, tag }: { cells: TreeCell[]; onPick?: (key: number) => void; picked?: number | null; levels?: boolean; tag?: string }) {
+  const { R, DY, top, rows, w, h, at } = treeLayout(cells.map(c => c.v), cells, levels);
   const byKey = new Map(cells.map(c => [c.key, c]));
   const root = cells.find(c => c.parent === null);
   const kids = (c: TreeCell) => cells.filter(k => k.parent === c.key).sort((a, b) => a.x - b.x);
@@ -287,12 +288,12 @@ export function TreeDrawing({ cells, onPick, picked, levels }: { cells: TreeCell
         const p = c.parent === null ? undefined : byKey.get(c.parent);
         if (!p) return null;
         const a = at(p), b = at(c);
-        return <line key={"e" + c.key} className="learning-ds-link" x1={a.cx} y1={a.cy} x2={b.cx} y2={b.cy} />;
+        return <line key={"e" + c.key} className="learning-ds-link" x1={a.cx} y1={a.cy} x2={b.cx} y2={b.cy} data-tween={tag ? tag + ":e" + c.key : undefined} />;
       })}
       {cells.map(c => {
         const { cx, cy } = at(c);
         return (
-          <g key={c.key} className={[onPick ? "learning-ds-pick" : "", c.fresh ? "is-enter is-pop" : ""].filter(Boolean).join(" ") || undefined} onClick={onPick ? () => onPick(c.key) : undefined}>
+          <g key={c.key} className={[onPick ? "learning-ds-pick" : "", c.fresh ? "is-enter is-pop" : ""].filter(Boolean).join(" ") || undefined} onClick={onPick ? () => onPick(c.key) : undefined} data-tween={tag ? tag + ":n" + c.key : undefined}>
             <circle className={"learning-ds-cell is-round" + (c.hi || picked === c.key ? " is-head" : "")} cx={cx} cy={cy} r={R} />
             <text className="learning-ds-value" x={cx} y={cy + 5} textAnchor="middle">{c.v}</text>
             {c.order !== undefined && <text className="learning-ds-order" x={cx + R + 2} y={cy - R + 6}>{c.order}</text>}

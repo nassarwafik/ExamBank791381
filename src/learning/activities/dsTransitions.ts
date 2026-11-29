@@ -1,5 +1,5 @@
-import { extrasOf, sceneOf, type DsFrame, type DsStep, type DsTrace, type DsVal } from "./ds";
-import { chainLabelAt, chainLabelKey, chainLayout, queueItemAt, queueLayout, rowArrowAt, rowArrowKey, rowLayout, rowNameAt, stackItemAt, stackLayout, type RowMark } from "./dsLayout";
+import { extrasOf, sceneOf, type DsFrame, type DsObj, type DsStep, type DsTrace, type DsVal } from "./ds";
+import { chainCellAt, chainEndAt, chainLabelAt, chainLabelKey, chainLayout, queueItemAt, queueLayout, rowArrowAt, rowArrowKey, rowLayout, rowNameAt, rowValueAt, stackItemAt, stackLayout, treeLayout, type RowMark } from "./dsLayout";
 
 // CE4a (docs/enterprise-csharp-editor-review-ce.md §4) — «FLIP by data»: WHERE a part of a drawing was one step before, for the
 // player's motion. Pure: no React, no DOM, no timers. The drawings' own layout functions (DsDraw.tsx) give each part's place in BOTH
@@ -11,11 +11,26 @@ import { chainLabelAt, chainLabelKey, chainLayout, queueItemAt, queueLayout, row
 //   • M4  — a queue's head leaves: the items behind it slide to the head (the leaving head is the existing animation); a stack's
 //           push / pop: the items under the top slide down / up. Both ways: a step back over a leaving head slides them back;
 //   • M7  — a name under a chain cell (p = p.GetNext()) goes to its new cell.
+// CE4b (§9) adds:
+//   • M1  — two cells of an array that exchanged their values (a sorting swap): each value goes to the other cell, one over the
+//           top and one under, so they cross;
+//   • M5  — the cells of a chain that stayed slide to their new place (a cell put in the middle pushes the rest on; a cell taken
+//           out lets them close up), the chain's end with them; a name under a cell moves only by what its own cell did not;
+//   • M6  — a cell whose Next now refers to another cell: its arrow is drawn out again;
+//   • M9  — a new cell of a binary tree comes out of its parent, its edge with it;
+//   • M12 — a method called: its frame comes in on top of the call stack (a method that returns leaves as a fading frame,
+//           drawn by DsTraceView from frameLeft below).
+// And every move has its sentence (motionSentences): what moved, in words — read by a screen reader, shown by the player, and
+// there even when nothing slides (reduced motion, the motion switched off).
 // Nothing is guessed: a part is followed only when it is surely the same part (the same object id; the same names on an arrow; a
 // stack / queue item only when its value is the one it was); a name drawn twice in one step is ambiguous and does not move; a
 // change of the number of chains (each chain is its own drawing) moves no name; more than TWEEN_MAX parts → nothing moves.
 
-export type Tween = { k: string; dx: number; dy: number };
+/** One part's motion: `move` (the default) slides it from (dx, dy) to its place — over an `arc` when given (its middle `arc` px
+ *  higher; a negative arc passes under); `grow` draws an arrow out from its start; `enter` brings a new part in from (dx, dy), small and
+ *  transparent; `fade` brings a new line in. Every kind ends at the part's own place, whole and opaque: the still drawing. */
+export type TweenKind = "move" | "grow" | "enter" | "fade";
+export type Tween = { k: string; dx: number; dy: number; kind?: Exclude<TweenKind, "move">; arc?: number };
 export const TWEEN_MAX = 60;
 const EPS = 0.5;
 
@@ -33,6 +48,9 @@ export const tweenTag = {
   row: (id: number) => "r" + id,
   text: (name: string) => "t" + name,
   chain: (index: number) => "c" + index,
+  tree: (index: number) => "b" + index,
+  /** a frame of the call stack (V2: frames[0] is the method the run started in) */
+  frame: (index: number) => "f" + index,
 };
 
 type Places = Map<string, { x: number; y: number } | null>;   // null: the key appears twice — ambiguous
@@ -56,15 +74,19 @@ function markPlaces(step: DsStep, cfg: DsTrace): { arrows: Places; names: Places
   return { arrows, names, arrowNames };
 }
 
-/** The names under the cells of every chain a step draws. */
-function chainPlaces(step: DsStep, cfg: DsTrace): { count: number; names: Places } {
+/** The cells, their names (with the cell each is under) and the end of every chain a step draws. */
+function chainPlaces(step: DsStep, cfg: DsTrace) {
   const { scene } = stepScene(step, cfg);
-  const names: Places = new Map();
+  const names: Places = new Map(), cells: Places = new Map(), ends: Places = new Map(), under = new Map<string, string>();
   scene.chains.forEach((c, ci) => {
-    const l = chainLayout(c.nodes.map(n => n.v));
-    c.nodes.forEach((n, i) => n.labels.forEach((lab, k) => put(names, tweenTag.chain(ci) + ":l:" + chainLabelKey(lab), chainLabelAt(l, i, k))));
+    const tag = tweenTag.chain(ci), l = chainLayout(c.nodes.map(n => n.v));
+    put(ends, tag + ":end:" + c.end, chainEndAt(l));
+    c.nodes.forEach((n, i) => {
+      put(cells, tag + ":n" + n.id, chainCellAt(l, i));
+      n.labels.forEach((lab, k) => { const key = tag + ":l:" + chainLabelKey(lab); put(names, key, chainLabelAt(l, i, k)); under.set(key, tag + ":n" + n.id); });
+    });
   });
-  return { count: scene.chains.length, names };
+  return { count: scene.chains.length, names, cells, ends, under };
 }
 
 /** The item now at i was at i + shift: ONE item removed at the head (a pop, a queue's leaving head) → +1; ONE added at the head (a
@@ -116,14 +138,135 @@ export function tweensOf(a: DsStep, b: DsStep, cfg: DsTrace): Tween[] {
     }
   }
 
-  // M7 — names under chain cells (only while the chains are the same drawings)
+  // M1 — a sorting swap: exactly two cells of the same array exchanged their values; each value crosses to the other cell
+  for (const r of sb.rows) {
+    const was = sa.rows.find(x => x.id === r.id);
+    const sw = was ? swapOf(was.items, r.items) : null;
+    if (!was || !sw) continue;
+    const la = rowLayout(was.k, was.items, was.marks), lb = rowLayout(r.k, r.items, r.marks), tag = tweenTag.row(r.id);
+    const [p, q] = sw;
+    const tp = moved(rowValueAt(la, q), rowValueAt(lb, p), tag + ":v" + p), tq = moved(rowValueAt(la, p), rowValueAt(lb, q), tag + ":v" + q);
+    if (tp) push({ ...tp, arc: SWAP_ARC });          // the value going left passes over the top…
+    if (tq) push({ ...tq, arc: -SWAP_ARC });         // …the one going right under the bottom
+  }
+
+  // M5 / M7 — chains (only while the chains are the same drawings): the cells that stayed slide, the end with them; a name moves
+  // by what its own cell did not (it is drawn inside the cell it is under)
   const ca = chainPlaces(a, cfg), cb = chainPlaces(b, cfg);
   if (ca.count === cb.count) {
+    const cellMoves = new Map<string, Tween>();
+    for (const [k, to] of cb.cells) {
+      const from = ca.cells.get(k), t = to && from ? moved(from, to, k) : null;
+      if (t) { cellMoves.set(k, t); push(t); }
+    }
+    for (const [k, to] of cb.ends) { const from = ca.ends.get(k); if (to && from) push(moved(from, to, k.replace(/:end:.*$/, ":end"))); }
     for (const [k, to] of cb.names) {
       const from = ca.names.get(k);
-      if (to && from) push(moved(from, to, k));
+      if (!to || !from) continue;
+      const cell = cellMoves.get(cb.under.get(k) ?? "");
+      push(moved({ x: from.x - (cell?.dx ?? 0), y: from.y - (cell?.dy ?? 0) }, to, k));
     }
   }
 
+  // M6 — a cell whose Next changed: its arrow (in the chain it is drawn in now) is drawn out again
+  const nodesA = new Map(a.objs.filter(o => o.k === "node").map(o => [o.id, o as Extract<DsObj, { k: "node" }>]));
+  sb.chains.forEach((c, ci) => c.nodes.forEach(n => {
+    const now = b.objs.find(o => o.id === n.id), before = nodesA.get(n.id);
+    if (now?.k === "node" && before && before.next !== now.next) push({ k: tweenTag.chain(ci) + ":e" + n.id, dx: 0, dy: 0, kind: "grow" });
+  }));
+
+  // M9 — a new tree cell comes out of its parent (where the parent is drawn now), its edge fading in
+  const hadBin = new Set(a.objs.filter(o => o.k === "bin").map(o => o.id));
+  sb.trees.forEach((t, ti) => {
+    const l = treeLayout(t.nodes.map(n => n.v), t.nodes), byId = new Map(t.nodes.map(n => [n.id, n]));
+    for (const n of t.nodes) {
+      const parent = n.parent === null ? undefined : byId.get(n.parent);
+      if (hadBin.has(n.id) || !parent || !hadBin.has(parent.id)) continue;
+      const from = l.at(parent), to = l.at(n);
+      push({ k: tweenTag.tree(ti) + ":n" + n.id, dx: from.cx - to.cx, dy: from.cy - to.cy, kind: "enter" });
+      push({ k: tweenTag.tree(ti) + ":e" + n.id, dx: 0, dy: 0, kind: "fade" });
+    }
+  });
+
+  // M12 — a method called: its frame comes in on top
+  if (calledFrom(a, b)) push({ k: tweenTag.frame(b.frames.length - 1), dx: 0, dy: -FRAME_DROP, kind: "enter" });
+
   return out.length > TWEEN_MAX ? [] : out;
+}
+
+const SWAP_ARC = 22, FRAME_DROP = 14;
+
+/** M1: the two cells (p < q) of one array that exchanged their values — and nothing else changed; otherwise null. */
+function swapOf(a: string[], b: string[]): [number, number] | null {
+  if (a.length !== b.length) return null;
+  const diff: number[] = [];
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) { diff.push(i); if (diff.length > 2) return null; }
+  if (diff.length !== 2) return null;
+  const [p, q] = diff;
+  return a[p] === b[q] && a[q] === b[p] ? [p, q] : null;
+}
+
+/** b is a: the same frames, and one method more on top (a call). */
+const calledFrom = (a: DsStep, b: DsStep) => b.frames.length === a.frames.length + 1 && a.frames.every((f, i) => b.frames[i].name === f.name);
+
+/** M12: the method that returned from a to b (b is a with its top frame gone), with the value it returned (recorded on a). */
+export function frameLeft(a: DsStep, b: DsStep): { name: string; ret?: string } | null {
+  if (!calledFrom(b, a)) return null;
+  const top = a.frames[a.frames.length - 1];
+  return { name: top.name, ...(a.ret !== undefined ? { ret: a.ret } : {}) };
+}
+
+/** What moved from a to b, in words (one sentence each): the same changes the motion shows, said — so a screen reader, and anyone
+ *  who switched the motion off, gets them too. Only what is certain; the order is the drawings' order. */
+export function motionSentences(a: DsStep, b: DsStep, cfg: DsTrace): string[] {
+  const out: string[] = [];
+  const sa = stepScene(a, cfg).scene, sb = stepScene(b, cfg).scene;
+  const called = (labels: { name: string }[], what: string) => (labels.length ? what + " " + labels.map(l => l.name).join("، ") : what);
+
+  for (const [kind, list, before] of [["stack", sb.stacks, sa.stacks], ["queue", sb.queues, sa.queues]] as const) {
+    for (const box of list) {
+      const was = before.find(x => x.id === box.id);
+      if (!was) continue;
+      const name = called(box.labels, kind === "stack" ? "الراصّة" : "الدور"), shift = headShift(was.items, box.items);
+      if (kind === "stack" && shift === -1) out.push("دُفع " + box.items[0] + " إلى قمة " + name + ".");
+      else if (kind === "stack" && shift === 1) out.push("رُفع " + was.items[0] + " عن قمة " + name + ".");
+      else if (shift === 1) out.push("خرج " + was.items[0] + " من رأس " + name + "، فتقدّم ما بعده.");
+      else if (shift === -1) out.push("عاد " + box.items[0] + " إلى رأس " + name + ".");
+      else if (box.items.length === was.items.length + 1 && same(box.items.slice(0, -1), was.items)) out.push("دخل " + box.items[box.items.length - 1] + " نهاية " + name + ".");
+    }
+  }
+  for (const r of sb.rows) {
+    const was = sa.rows.find(x => x.id === r.id);
+    if (!was) continue;
+    const name = r.labels.length ? r.labels.map(l => l.name).join("، ") : r.type;
+    const sw = swapOf(was.items, r.items);
+    if (sw) out.push("تبادلت الخانتان " + sw[0] + " و" + sw[1] + " في " + name + " قيمتيهما: " + was.items[sw[0]] + " ↔ " + was.items[sw[1]] + ".");
+    const at = new Map(was.marks.map(m => [m.name, m.at]));
+    for (const m of r.marks) if (at.has(m.name) && at.get(m.name) !== m.at) out.push(m.name + " انتقل إلى الخانة " + m.at + " في " + name + ".");
+  }
+  const value = (s: { objs: DsObj[] }, id: number | null) => { const o = id === null ? undefined : s.objs.find(x => x.id === id); return o && (o.k === "node" || o.k === "bin") ? o.v : "null"; };
+  const nodesA = new Map(a.objs.filter(o => o.k === "node").map(o => [o.id, o as Extract<DsObj, { k: "node" }>]));
+  for (const o of b.objs) {
+    if (o.k !== "node") continue;
+    const before = nodesA.get(o.id);
+    if (!before) out.push("أُنشئت خلية جديدة قيمتها " + o.v + ".");
+    else if (before.next !== o.next) out.push("تحوّل سهم Next في الخلية " + o.v + " إلى " + (o.next === null ? "null" : "الخلية " + value(b, o.next)) + ".");
+  }
+  const cellOf = (scene: typeof sb) => {
+    const m = new Map<string, string>();
+    for (const c of scene.chains) for (const n of c.nodes) for (const l of n.labels) if (l.top !== false && !l.name.startsWith("#")) m.set(l.name, String(n.id));
+    return m;
+  };
+  const was = cellOf(sa), now = cellOf(sb);
+  for (const [name, id] of now) if (was.has(name) && was.get(name) !== id) out.push(name + " انتقل إلى الخلية " + value(b, Number(id)) + ".");
+  const hadBin = new Set(a.objs.filter(o => o.k === "bin").map(o => o.id));
+  for (const o of b.objs) {
+    if (o.k !== "bin" || hadBin.has(o.id)) continue;
+    const parent = b.objs.find(p => p.k === "bin" && (p.l === o.id || p.r === o.id)) as Extract<DsObj, { k: "bin" }> | undefined;
+    out.push(parent && hadBin.has(parent.id) ? "أُضيفت " + o.v + " إلى الشجرة " + (parent.l === o.id ? "ابنًا أيسر" : "ابنًا أيمن") + " لـ " + parent.v + "." : "أُنشئت خلية شجرة جديدة قيمتها " + o.v + ".");
+  }
+  if (calledFrom(a, b)) out.push("استُدعيت " + b.frames[b.frames.length - 1].name + ".");
+  const left = frameLeft(a, b);
+  if (left) out.push("انتهت " + left.name + (left.ret !== undefined ? " وأعادت " + left.ret : "") + ".");
+  return out;
 }

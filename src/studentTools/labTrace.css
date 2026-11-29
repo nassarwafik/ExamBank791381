@@ -26,9 +26,21 @@
 @keyframes lab-pop{ from{ transform:scale(.55); opacity:0; } }
 @keyframes lab-to-top{ to{ transform:translateY(-28px); opacity:0; } }
 @keyframes lab-to-start{ to{ transform:translateX(-34px); opacity:0; } }
+/* CE4b (docs/enterprise-csharp-editor-review-ce.md §9): the parts the player slides (data-tween, useStepTweens.ts) scale and grow
+   around their own box; a method that returned fades upward above the frame it returned to, then gives its place back (the frame
+   below slides up into it) — what is left is an empty, hidden element: the still layout */
+.lab-trace.has-motion .learning-ds-svg [data-tween]{ transform-box:fill-box; transform-origin:center; }
+.lab-frame-leaving{ overflow:hidden; pointer-events:none; animation:lab-frame-leave 450ms ease-in forwards; }
+.lab-trace:not(.has-motion) .lab-frame-leaving{ display:none; }
+@keyframes lab-frame-leave{
+  from{ max-block-size:8rem; }
+  55%{ opacity:0; transform:translateY(-10px); max-block-size:8rem; }
+  to{ opacity:0; transform:translateY(-10px); max-block-size:0; padding-block:0; margin-block:0; border-width:0; }
+}
+.lab-trace-moved{ margin-block:var(--eb-space-1); color:var(--eb-text-secondary); }
 @media (prefers-reduced-motion: reduce){
   .lab-trace .is-enter, .lab-trace .is-leave{ animation:none !important; }
-  .lab-trace .is-leave{ display:none; }
+  .lab-trace .is-leave, .lab-trace .lab-frame-leaving{ display:none; }
 }
 
 /* «توسيع»: the same player in a wide window */

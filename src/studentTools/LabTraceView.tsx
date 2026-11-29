@@ -14,6 +14,7 @@ import { changesStructures, isStop, nextBreak, PLAY_SPEEDS as SPEEDS, structureS
 import type { LabTraceOptions, LabTraceResult } from "./labTrace";
 import Dialog from "../ui/Dialog";
 import { usePrefersReducedMotion } from "../ui/usePrefersReducedMotion";
+import { oneOf, useDevicePref } from "../ui/devicePrefs";
 import { runtimeErrorOf, traceKey, traceMethods, traceTable, traceTableText, TRACE_TABLE_MAX } from "./traceInsights";
 
 // Visual lab V3–V4 (docs/enterprise-csharp-visual-lab-plan.md §11, §12) — the teacher's «تشغيل مرئي»: the recorded run in the COURSE'S
@@ -48,9 +49,11 @@ import { runtimeErrorOf, traceKey, traceMethods, traceTable, traceTableText, TRA
 // the parts that moved — an index arrow to its new cell, a queue's items to the head, a name to the next chain cell (DsTraceView
 // `walk`); a JUMP (the slider, Home / End, a breakpoint, a change of the walk, «توسيع») slides nothing. The slide lasts WALK_MS, and
 // in auto-play at most 60% of a step's time (dsMotion.ts walkMs), so it always ends before the next step. None with prefers-reduced-motion.
+// CE4b (§9): «الحركة» switches every motion of the player off (and on) on this device — remembered there, never sent; with
+// prefers-reduced-motion it stays off. «عرض للصف» is a fourth, slowest speed (2.5 s a step, 0.9 s a slide, by hand too).
 // Its own lazy chunk (with its CSS): the editor and the reader carry none of it until a visual run is asked for.
 type Speed = keyof typeof SPEEDS;
-const SPEED_NAMES: Record<Speed, string> = { slow: "بطيء", normal: "عادي", fast: "سريع" };
+const SPEED_NAMES: Record<Speed, string> = { show: "عرض للصف", slow: "بطيء", normal: "عادي", fast: "سريع" };
 
 type Retrace = (options: LabTraceOptions, signal: AbortSignal) => Promise<LabTraceResult>;
 
@@ -86,10 +89,12 @@ function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = 
   const rootRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const reduced = usePrefersReducedMotion();
+  const [motionPref, setMotionPref] = useDevicePref<"on" | "off">("labTraceMotion", "on", oneOf(["on", "off"] as const));
+  const motion = !reduced && motionPref === "on";
   const heap = useCallback<HeapDiagram>((step, prev, marks) => {
     const graph = objectGraphOf(step, prev, marks);
-    return graph ? { node: <ObjectDiagram key={at} graph={graph} motion={!reduced} fileName={"objects-step-" + (at + 1)} />, drawn: new Set(graph.nodes.map(n => n.id)) } : null;
-  }, [reduced, at]);
+    return graph ? { node: <ObjectDiagram key={at} graph={graph} motion={motion} fileName={"objects-step-" + (at + 1)} />, drawn: new Set(graph.nodes.map(n => n.id)) } : null;
+  }, [motion, at]);
   const flow = useCallback<FlowDiagram>((step, prev, cfg, text) => {   // V12: the running methods, while one called another
     const f = callFlowOf(step, prev, cfg, text);
     return f ? <CallFlowDrawing key={at} flow={f} names={i => step.frames[i]?.name ?? ""} fileName={"calls-step-" + (at + 1)} /> : null;
@@ -126,7 +131,7 @@ function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = 
   }, [playing, at, speed, pool, breakpoints, trace, predict, revealed]);
 
   const move = (to: number | null) => { if (to !== null) { setWalk(null); setAt(to); setNote(""); } };   // a jump: nothing slides
-  const walkTo = (to: number | null) => { if (to !== null) { setWalk({ from: at, id: ++moves.current, ms: walkMs(false, 0) }); setAt(to); setNote(""); } };
+  const walkTo = (to: number | null) => { if (to !== null) { setWalk({ from: at, id: ++moves.current, ms: walkMs(false, SPEEDS[speed]) }); setAt(to); setNote(""); } };
   const toggle = (line: number) => setBreakpoints(b => { const n = new Set(b); if (n.has(line)) n.delete(line); else n.add(line); return n; });
   const toBreak = () => {
     const i = nextBreak(trace, at, breakpoints, pool);
@@ -236,7 +241,7 @@ function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = 
   const docked = !expanded && !!dock;
 
   const body = (
-    <div ref={rootRef} className={"lab-trace" + (reduced ? "" : " has-motion")} data-testid={expanded ? "csharp-trace-wide" : "csharp-trace"}>
+    <div ref={rootRef} className={"lab-trace" + (motion ? " has-motion" : "")} data-testid={expanded ? "csharp-trace-wide" : "csharp-trace"}>
       {docked ? createPortal(bar, dock) : bar}
       <div className="lab-trace-bar lab-trace-options" aria-label="خيارات التشغيل المرئي" role="group">
         <label className="lab-trace-check"><input type="checkbox" checked={opsOnly} onChange={e => setOps(e.target.checked)} /> عمليات المباني فقط</label>
@@ -245,13 +250,16 @@ function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = 
             <input type="checkbox" checked={inside} disabled={recording} onChange={e => void lookInside(e.target.checked)} /> اكشف الداخل
           </label>
         )}
+        <label className="lab-trace-check" title={reduced ? "نظامك يطلب تقليل الحركة، فالرسم ساكن." : "انزلاق ما تحرّك بين خطوة وأخرى"}>
+          <input type="checkbox" checked={motion} disabled={reduced} onChange={e => setMotionPref(e.target.checked ? "on" : "off")} /> الحركة
+        </label>
         <label className="lab-trace-check"><input type="checkbox" checked={predict} onChange={e => setGuess(e.target.checked)} /> توقّع قبل أن ترى</label>
         {hasCalls && <label className="lab-trace-check"><input type="checkbox" checked={showCalls} onChange={e => setShowCalls(e.target.checked)} /> شجرة الاستدعاءات</label>}
         <label className="lab-trace-check"><input type="checkbox" checked={showTable} onChange={e => { setShowTable(e.target.checked); setTableCopied(""); }} /> جدول التتبّع</label>
         {!expanded && <button type="button" className="learning-trace-btn" onClick={() => { setWalk(null); setExpanded(true); }}>توسيع</button>}
         <span className="lab-trace-keys" data-testid="lab-trace-keys">لوحة المفاتيح: <kbd>←</kbd> التالية · <kbd>→</kbd> السابقة · <kbd>Home</kbd> البداية · <kbd>End</kbd> النهاية · <kbd>مسافة</kbd> تشغيل / إيقاف</span>
       </div>
-      <DsTraceView cfg={trace} epoch={epoch} at={at} controls={false} breakpoints={breakpoints} onToggleBreakpoint={toggle} motion={!reduced}
+      <DsTraceView cfg={trace} epoch={epoch} at={at} controls={false} breakpoints={breakpoints} onToggleBreakpoint={toggle} motion={motion}
         hidden={isHidden(at)} onReveal={reveal} heap={heap} flow={flow} explain errorText={errorText} walk={walk} />
       {table && !isHidden(at) && (
         <section className="lab-trace-table" aria-label="جدول التتبّع" data-testid="lab-trace-table">

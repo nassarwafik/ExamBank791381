@@ -45,6 +45,8 @@ export const rowArrowKey = (list: RowMark[]) => list.map(m => m.name).join(",");
 /** Where an index arrow (over cell `at`) and its k-th name are drawn. */
 export const rowArrowAt = (l: ReturnType<typeof rowLayout>, at: number) => ({ x: l.mx(at), y: l.top });
 export const rowNameAt = (l: ReturnType<typeof rowLayout>, at: number, k: number) => ({ x: l.mx(at), y: l.top - 22 - k * 15 });
+/** CE4b: where the value of cell `i` is drawn (its text's anchor: the middle of the cell). */
+export const rowValueAt = (l: ReturnType<typeof rowLayout>, i: number) => ({ x: l.xs[i] + l.cellW(i) / 2, y: l.top + l.ch / 2 + 5 });
 
 export function chainLayout(values: string[]) {
   const ws = values.map(v => Math.max(40, textW(v) + 18));
@@ -55,5 +57,19 @@ export function chainLayout(values: string[]) {
 }
 /** The key of a name under a chain cell (a name of a method below the running one — `top: false` — is another name). */
 export const chainLabelKey = (l: Label) => l.name + (l.top === false ? "~" : "");
+/** CE4b: where cell `i` of a chain is drawn (the left of its box), and the chain's end («null», «→ x», «↺ x»). */
+export const chainCellAt = (l: ReturnType<typeof chainLayout>, i: number) => ({ x: l.xs[i], y: l.top });
+export const chainEndAt = (l: ReturnType<typeof chainLayout>) => ({ x: l.x, y: l.top + l.ch / 2 + 5 });
 /** Where the k-th name under cell `i` is drawn (its pointer arrow, for the first name, sits just above it). */
 export const chainLabelAt = (l: ReturnType<typeof chainLayout>, i: number, k: number) => ({ x: l.xs[i] + l.ws[i] / 2, y: l.top + l.ch + 36 + k * 16 });
+
+/** CE4b: a binary tree — in-order columns (`x`), one row per level (`depth`); `levels` leaves room for the level names. */
+export type TreePlace = { x: number; depth: number };
+export function treeLayout(values: string[], places: TreePlace[], levels?: boolean) {
+  const widest = Math.max(22, ...values.map(v => textW(v) + 14));
+  const R = Math.max(19, widest / 2), DX = Math.max(46, R * 2 + 10), DY = 62, left = (levels ? 74 : 16) + R, top = 26 + R;
+  const cols = Math.max(1, ...places.map(c => c.x + 1)), rows = Math.max(1, ...places.map(c => c.depth + 1));
+  const w = left + (cols - 1) * DX + R + 18, h = top + (rows - 1) * DY + R + 28;
+  const at = (c: TreePlace) => ({ cx: left + c.x * DX, cy: top + c.depth * DY });
+  return { R, DX, DY, left, top, cols, rows, w, h, at };
+}

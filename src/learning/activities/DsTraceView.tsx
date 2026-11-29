@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { recText, type DsMark, type DsObj, type DsStep, type DsTrace, type DsVal } from "./ds";
 import { ChainDrawing, GridDrawing, MapDrawing, Marked, PlaceValueDrawing, QueueDrawing, RowDrawing, StackDrawing, TreeDrawing } from "./DsDraw";
 import { freshOf, motionOf } from "./dsMotion";
-import { stepScene, tweenTag, tweensOf } from "./dsTransitions";
+import { frameLeft, motionSentences, stepScene, tweenTag, tweensOf } from "./dsTransitions";
 import { useStepTweens } from "./useStepTweens";
 import { conditionOf } from "../../studentTools/traceInsights";
 
@@ -75,8 +75,12 @@ export default function DsTraceView({ cfg, epoch, onStep, at: atProp, controls =
   const { scene, extra } = stepScene(step, cfg);
   // CE4a: one move of the player's walk → the parts that moved slide (never while the step is covered: it slides when revealed)
   const rootRef = useRef<HTMLDivElement>(null);
-  const from = walk && motion && !hidden && walk.from !== at && walk.from >= 0 && walk.from < total ? walk.from : null;
+  const walked = walk && !hidden && walk.from !== at && walk.from >= 0 && walk.from < total ? walk.from : null;
+  const from = motion ? walked : null;
   useStepTweens(rootRef, from === null || !walk ? null : { id: walk.id + ":" + from + ">" + at, ms: walk.ms, of: () => tweensOf(cfg.steps[from], step, cfg) });
+  // CE4b: what moved, in words (with or without motion); a method that returned leaves as a fading frame (motion only)
+  const said = useMemo(() => (walked === null ? [] : motionSentences(cfg.steps[walked], step, cfg)), [walked, step, cfg]);
+  const left = from === null ? null : frameLeft(cfg.steps[from], step);
   const tag = (t: string) => (motion ? t : undefined);   // the parts' keys: the player only (the course's markup is unchanged)
   const diagram = heap && !hidden ? heap(step, prev, new Map(scene.rows.map(r => [r.id, r.marks]))) : null;   // V10
   const rows = diagram ? scene.rows.filter(r => !diagram.drawn.has(r.id)) : scene.rows;
@@ -156,6 +160,11 @@ export default function DsTraceView({ cfg, epoch, onStep, at: atProp, controls =
         {step.line > 0 && <span className="learning-trace-noteline">السطر <span dir="ltr">{step.line}</span>: </span>}
         <Marked text={step.note || "ننفّذ السطر."} />
       </p>
+      {said.length > 0 && (
+        <p className="lab-trace-moved" role="status" aria-live="polite" data-testid="lab-trace-moved">
+          <span className="learning-trace-label">ما تغيّر:</span> {said.join(" ")}
+        </p>
+      )}
       {test && (
         <p className={"lab-test " + (test.value ? "is-true" : "is-false")} data-testid="lab-trace-test">
           <span className="learning-trace-label">الشرط:</span> <code dir="ltr">{test.text}</code>
@@ -219,13 +228,18 @@ export default function DsTraceView({ cfg, epoch, onStep, at: atProp, controls =
                 </div>
               )}
               {scene.chains.map((c, i) => <ChainDrawing key={"c" + i} cells={c.nodes.map(n => ({ key: n.id, v: n.v, labels: n.labels, hi: changed(n.id), fresh: fresh?.has(n.id) }))} end={c.end} join={c.join} tag={tag(tweenTag.chain(i))} />)}
-              {scene.trees.map((t, i) => <TreeDrawing key={"t" + i} cells={t.nodes.map(n => ({ key: n.id, v: n.v, x: n.x, depth: n.depth, parent: n.parent, labels: n.labels, hi: changed(n.id), fresh: fresh?.has(n.id) }))} />)}
+              {scene.trees.map((t, i) => <TreeDrawing key={"t" + i} cells={t.nodes.map(n => ({ key: n.id, v: n.v, x: n.x, depth: n.depth, parent: n.parent, labels: n.labels, hi: changed(n.id), fresh: fresh?.has(n.id) }))} tag={tag(tweenTag.tree(i))} />)}
             </section>
           )}
           {!hidden && <section className="learning-trace-memory" aria-label="المتغيّرات">
             <h4 className="learning-trace-heading">{step.frames.length > 1 ? "مكدّس الاستدعاءات والمتغيّرات" : "المتغيّرات"}</h4>
+            {left && walk && (   // CE4b M12: the method that just returned, fading out above the frame it returned to
+              <div key={"left:" + walk.id} className="learning-trace-frame lab-frame-leaving" style={{ animationDuration: walk.ms + "ms" }} aria-hidden="true" data-testid="lab-frame-leaving">
+                <p className="learning-trace-framename"><span dir="ltr">{left.name}</span>{left.ret !== undefined && <> ↩ <bdi dir="ltr">{left.ret}</bdi></>}</p>
+              </div>
+            )}
             {frames.map(({ f, i }) => (
-              <div key={i} className={"learning-trace-frame" + (i === step.frames.length - 1 ? " is-top" : "")}>
+              <div key={i} className={"learning-trace-frame" + (i === step.frames.length - 1 ? " is-top" : "")} data-tween={tag(tweenTag.frame(i))}>
                 <p className="learning-trace-framename"><span dir="ltr">{f.name}</span>{step.frames.length > 1 && i === step.frames.length - 1 ? " — تعمل الآن" : ""}</p>
                 {f.vars.length === 0 ? <p className="learning-trace-none">لا متغيرات</p> : (
                   <ul className="learning-trace-vars">
