@@ -8,7 +8,8 @@ import {
 import { contentBounds, edgePath, layoutNode, type EdgePath, type NodeBox } from "./diagramLayout";
 import { exampleDoc } from "./diagramExamples";
 import { DiagramDrawing, EdgeShape, Lifeline, Markers, NodeShape } from "./diagramShapes";
-import { canCopyImage, copyPngToClipboard, diagramPng, diagramSvgMarkup, downloadBlob, embeddedFontCss } from "./diagramExport";
+import { canCopyImage, copyPngToClipboard, diagramPage, diagramPng, diagramSvgMarkup, downloadBlob, embeddedFontCss } from "./diagramExport";
+import { pdfOfPages, zipFiles } from "./diagramPack";
 import DiagramCanvas, { makeSelection, selectedEdges, type Selection } from "./DiagramCanvas";
 import { checkDiagram, type Finding, type FindingLevel } from "./diagramChecks";
 import { readSqlTables, sqlToDsd, SQL_LIMITS } from "./sqlToDsd";
@@ -20,7 +21,7 @@ import type { NetLab } from "./networkLab";
 import { findIcons, iconOf, ICON_GROUPS } from "./diagramIconSet";
 import { IconGlyph } from "./diagramIcons";
 import { addAssistant, addReport, MEMBERS, REPORT_TYPES, REPORTS, REPORTS_DOTTED, reportStyle, treeLayout } from "./orgChart";
-import { TEMPLATE_PROJECTS, templatesOf, type DiagramTemplate } from "./diagramTemplates";
+import { findTemplates, TEMPLATE_PROJECTS, templatesOf, type DiagramTemplate } from "./diagramTemplates";
 import "./diagramEditor.css";
 
 // «محرّر المخططات» (docs/enterprise-diagram-editor-design.md) — the learner draws a diagram for the project book by choosing components,
@@ -128,23 +129,27 @@ function counted(n: number, one: string, two: string, few: string, many: string)
 /** DG17 — a template's picture, small, to choose by: the whole diagram drawn on paper, fitted to the card (aria-hidden: the card's text
  *  names it). It keeps the SVG default fit and sets no `preserveAspectRatio`: the bundle guard counts that prop as a learning visual. */
 function TemplateThumb({ t }: { t: DiagramTemplate }) {
+  const doc = useMemo(() => t.build(), [t]);
+  return <DocPicture doc={doc} className="dgm-tpl-thumb eb-light-island" testId={"diagram-template-thumb-" + t.id} />;
+}
+
+/** A diagram drawn on its own (no editor marks), cut to its components: a template's card (DG17), a page of «المخططات كلها» (DG18). */
+function DocPicture({ doc, className, testId, svgRef }: { doc: DiagramDoc; className?: string; testId?: string; svgRef?: (el: SVGSVGElement | null) => void }) {
   const prefix = useId().replace(/[^a-zA-Z0-9_-]/g, "") + "-t-";
   const view = useMemo(() => {
-    const doc = t.build();
     const boxes = new Map<string, NodeBox>();
     for (const n of doc.nodes) { const b = layoutNode(doc, n); if (b) boxes.set(n.id, b); }
     const paths = new Map<string, EdgePath>();
     for (const e of doc.edges) { const p = edgePath(doc, e, boxes); if (p) paths.set(e.id, p); }
-    return { doc, boxes, paths, bounds: contentBounds(doc, boxes, 16) };
-  }, [t]);
+    return { boxes, paths, bounds: contentBounds(doc, boxes, 16) };
+  }, [doc]);
   if (!view.bounds) return null;
   const { x, y, w, h } = view.bounds;
   return (
-    <svg className="dgm-tpl-thumb eb-light-island" viewBox={`${x} ${y} ${w} ${h}`} aria-hidden="true" focusable="false"
-      data-testid={"diagram-template-thumb-" + t.id}>
+    <svg ref={svgRef} className={className} viewBox={`${x} ${y} ${w} ${h}`} aria-hidden="true" focusable="false" data-testid={testId}>
       <rect x={x} y={y} width={w} height={h} fill="#ffffff" />
       <Markers prefix={prefix} />
-      <DiagramDrawing doc={view.doc} boxes={view.boxes} paths={view.paths} prefix={prefix} />
+      <DiagramDrawing doc={doc} boxes={view.boxes} paths={view.paths} prefix={prefix} />
     </svg>
   );
 }
@@ -152,13 +157,18 @@ function TemplateThumb({ t }: { t: DiagramTemplate }) {
 /** DG14 — «نماذج جاهزة»: the templates of this kind, by project; one opens in place of the drawing (one «تراجع» takes it back). DG17: each
  *  with its picture, to choose by. */
 function TemplatesPanel({ kind, onOpen, onClose }: { kind: DiagramKind; onOpen: (t: DiagramTemplate) => void; onClose: () => void }) {
-  const list = templatesOf(kind);
+  // DG18: a search narrows the cards (by the project, or any word in its diagram)
+  const [query, setQuery] = useState("");
+  const list = useMemo(() => findTemplates(kind, query), [kind, query]);
   return (
     <section className="dgm-check" aria-label="نماذج جاهزة" data-testid="diagram-templates-panel">
       <div className="dgm-check-head">
         <p className="dgm-check-sum">نماذج جاهزة: {kindSpec(kind).label}</p>
         <button type="button" className="stt-btn" onClick={onClose}>إغلاق</button>
       </div>
+      <input type="search" className="dgm-input dgm-tpl-search" value={query} onChange={e => setQuery(e.target.value)} placeholder="ابحث: مكتبة، فندق، Customer، الحجز…"
+        aria-label="ابحث في النماذج" data-testid="diagram-template-search" />
+      {!list.length && <p className="stt-hint" role="status" data-testid="diagram-template-none">لا نموذج بهذه الكلمة. جرّب اسم المشروع، مثل: مدرسة، متجر.</p>}
       <ul className="dgm-tpl-list">
         {list.map(t => (
           <li key={t.id}>
@@ -739,6 +749,49 @@ export default function DiagramEditorTool({ draftKey, labDraftKey, incomingLab, 
     downloadBlob(new Blob([serializeDiagram(doc)], { type: "application/json" }), diagramFileName(kind) + ".diagram.json");
     setSaid(SAID.file);
   };
+  // ── DG18: every diagram of the project in one file ──
+  /** The learner's diagrams, one per kind that has components, in the list's order (the one on the screen included). */
+  const allDocs = DIAGRAM_CATALOG.map(c => store.hist[c.kind]?.present).filter((d): d is DiagramDoc => !!d && d.nodes.length > 0);
+  const [pack, setPack] = useState<null | "pdf" | "zip">(null);
+  const sheetRefs = useRef(new Map<DiagramKind, SVGSVGElement>());
+  const packAll = (how: "pdf" | "zip") => {
+    if (!allDocs.length) { setSaid(SAID.empty); return; }
+    setBusy(true);
+    setPack(how);   // the diagrams are drawn (hidden), then written: see the effect below
+  };
+  useEffect(() => {
+    if (!pack) return;
+    let gone = false;
+    void (async () => {
+      try {
+        const sheets = allDocs.map(d => {
+          const svg = sheetRefs.current.get(d.kind);
+          const boxes = new Map<string, NodeBox>();
+          for (const n of d.nodes) { const b = layoutNode(d, n); if (b) boxes.set(n.id, b); }
+          const a = contentBounds(d, boxes, 24);
+          if (!svg || !a) throw new Error("no drawing");
+          return { kind: d.kind, svg, a, title: kindSpec(d.kind).label };
+        });
+        const n = sheets.length;
+        if (pack === "pdf") {
+          const pages = [];
+          for (const s of sheets) pages.push(await diagramPage(s.svg, s.a, s.title));
+          if (!gone) downloadBlob(new Blob([pdfOfPages(pages, "مخططات المشروع")], { type: "application/pdf" }), "مخططات-المشروع.pdf");
+          if (!gone) setSaid("حُفظ ملف PDF فيه " + counted(n, "مخطط واحد", "مخططان", "مخططات", "مخططًا") + "، كل مخطط في صفحة مع عنوانه.");
+        } else {
+          const files = [];
+          for (const [i, s] of sheets.entries()) {
+            files.push({ name: String(i + 1).padStart(2, "0") + "-" + diagramFileName(s.kind) + ".png", bytes: new Uint8Array(await (await diagramPng(s.svg, s.a, 2)).arrayBuffer()) });
+          }
+          if (!gone) downloadBlob(new Blob([zipFiles(files)], { type: "application/zip" }), "مخططات-المشروع.zip");
+          if (!gone) setSaid("حُفظ ملف ZIP فيه " + counted(n, "صورة واحدة", "صورتان", "صور", "صورةً") + " (PNG)، صورة لكل مخطط.");
+        }
+      } catch { if (!gone) setSaid(SAID.failed); }
+      finally { if (!gone) { setPack(null); setBusy(false); } }
+    })();
+    return () => { gone = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once per «المخططات كلها» click, on the diagrams drawn for it
+  }, [pack]);
   const openFile = async (e: ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
     e.target.value = "";
@@ -826,6 +879,10 @@ export default function DiagramEditorTool({ draftKey, labDraftKey, incomingLab, 
             <div className="dgm-menu">
               <button type="button" className="stt-btn" onClick={() => savePng(3)} disabled={busy}>صورة PNG بدقة الطباعة</button>
               <button type="button" className="stt-btn" onClick={saveSvg} data-testid="diagram-svg">حفظ صورة SVG</button>
+              <button type="button" className="stt-btn" onClick={() => packAll("pdf")} disabled={busy} data-testid="diagram-pack-pdf"
+                title="كل مخطط رسمته (من كل نوع) في صفحة مع عنوانه">المخططات كلها: ملف PDF</button>
+              <button type="button" className="stt-btn" onClick={() => packAll("zip")} disabled={busy} data-testid="diagram-pack-zip"
+                title="صورة PNG لكل مخطط رسمته، في ملف مضغوط واحد">المخططات كلها: صور ZIP</button>
               <button type="button" className="stt-btn" onClick={saveFile} data-testid="diagram-save-file">احفظ المخطط في ملف</button>
               <button type="button" className="stt-btn" onClick={() => fileRef.current?.click()}>افتح ملفًا</button>
             </div>
@@ -834,6 +891,9 @@ export default function DiagramEditorTool({ draftKey, labDraftKey, incomingLab, 
         </span>
       </div>
 
+      {pack && <div hidden data-testid="diagram-pack-sheets">
+        {allDocs.map(d => <DocPicture key={d.kind} doc={d} svgRef={el => { if (el) sheetRefs.current.set(d.kind, el); else sheetRefs.current.delete(d.kind); }} />)}
+      </div>}
       {scriptOpen && isScriptKind(kind) && <ScriptPanel kind={kind} doc={doc} onClose={() => setScriptOpen(false)} onApply={applyScript} />}
       {tplOpen && templatesOf(kind).length > 0 && <TemplatesPanel kind={kind} onOpen={openTemplate} onClose={() => setTplOpen(false)} />}
       {checkOpen && <CheckPanel findings={findings} onClose={() => setCheckOpen(false)}

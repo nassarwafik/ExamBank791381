@@ -5,6 +5,8 @@
 //   • «نماذج جاهزة» lists a card per project, each with its picture drawn; a template opens in place of the drawing, «افحص المخطط»
 //     finds nothing in it, and one «تراجع» takes it back — for every kind the editor offers;
 //   • the building plan's palette offers the bed, which is added, turned and resized from the keyboard-free buttons;
+//   • DG18 (§31): the topology's palette offers «جهاز لوحي»; «نماذج جاهزة» narrows to what its search finds; «المخططات كلها» writes a
+//     real PDF (a page per diagram drawn, each a JPEG picture) and a real ZIP (a PNG per diagram, its CRC right), downloaded by the browser;
 //   • no page error, no horizontal scroll of the page.
 //
 // Tools are measuring instruments, not project dependencies: PLAYWRIGHT_CORE_DIR (or the global `playwright`), CHROMIUM_PATH.
@@ -105,6 +107,50 @@ for (const [label, viewport, touch] of [["1280", { width: 1280, height: 900 }, f
   await ed.getByTestId("diagram-turn-90").click();
   check(await ed.getByTestId("diagram-turn-90").getAttribute("aria-checked") === "true", "the bed turns");
   check(await ed.getByTestId("diagram-canvas").locator('[data-handle="resize"]').count() === 1, "the bed shows its resize corner");
+  // DG18 — the tablet, the templates' search, and every diagram in one file
+  await ed.getByTestId("diagram-kind").selectOption("topology");
+  const beforeTablet = await nodesOnSheet();
+  await ed.getByTestId("diagram-add-tablet").click();
+  check(await nodesOnSheet() === beforeTablet + 1 && (await ed.getByTestId("diagram-canvas").textContent()).includes("Tablet1"), "the tablet is added from the topology's palette");
+  await ed.getByTestId("diagram-templates").click();
+  await ed.getByTestId("diagram-template-search").fill("فندق");
+  const found = await ed.getByTestId("diagram-templates-panel").locator(".dgm-tpl-card").evaluateAll(cs => cs.map(c => c.getAttribute("data-testid")));
+  check(found.length === 1 && found[0] === "diagram-template-hotel.topology", "the templates' search finds the hotel's (" + found.join(", ") + ")");
+  await ed.getByTestId("diagram-templates").click();
+  await ed.getByTestId("diagram-kind").selectOption("erd");
+  await ed.getByTestId("diagram-templates").click();
+  await ed.getByTestId("diagram-template-library.erd").click();
+  const drawn = 3;   // the building plan (its bed), the topology (its tablet), the library's ERD
+  const fetchDownload = async testId => {
+    await ed.locator("details.dgm-more > summary").click();
+    const [dl] = await Promise.all([page.waitForEvent("download", { timeout: 30000 }), ed.getByTestId(testId).click()]);
+    const file = await dl.path();
+    const bytes = fs.readFileSync(file);
+    if (process.env.SHOT_DIR) fs.copyFileSync(file, path.join(process.env.SHOT_DIR, "dg18-" + label + "-" + dl.suggestedFilename()));
+    if (await ed.locator("details.dgm-more[open]").count()) await ed.locator("details.dgm-more > summary").click();
+    return { bytes, name: dl.suggestedFilename() };
+  };
+  const pdf = await fetchDownload("diagram-pack-pdf");
+  const pdfText = pdf.bytes.toString("latin1");
+  const jpegs = [...pdfText.matchAll(/\/Width (\d+) \/Height (\d+) [^>]*\/DCTDecode \/Length (\d+) >>\nstream\n/g)];
+  check(pdf.name === "مخططات-المشروع.pdf" && pdfText.startsWith("%PDF-1.4") && new RegExp("/Count " + drawn + " ").test(pdfText) && jpegs.length === drawn
+    && jpegs.every(m => { const at = m.index + m[0].length; return pdf.bytes[at] === 0xff && pdf.bytes[at + 1] === 0xd8 && +m[1] > 300 && +m[2] > 200; }),
+    "«المخططات كلها: ملف PDF»: " + drawn + " pages, each a real JPEG picture (" + jpegs.map(m => m[1] + "×" + m[2]).join(", ") + ")");
+  const zip = await fetchDownload("diagram-pack-zip");
+  const z = zip.bytes, end = z.length - 22, count = z.readUInt16LE(end + 10);
+  let at = z.readUInt32LE(end + 16), pngs = 0;
+  const crcT = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
+  const crc = b => { let c = 0xffffffff; for (const x of b) c = crcT[(c ^ x) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+  const names = [];
+  for (let i = 0; i < count; i++) {
+    const size = z.readUInt32LE(at + 20), nameLen = z.readUInt16LE(at + 28), local = z.readUInt32LE(at + 42);
+    names.push(z.subarray(at + 46, at + 46 + nameLen).toString("utf8"));
+    const data = z.subarray(local + 30 + z.readUInt16LE(local + 26), local + 30 + z.readUInt16LE(local + 26) + size);
+    if (data.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) && crc(data) === z.readUInt32LE(at + 16)) pngs++;
+    at += 46 + nameLen;
+  }
+  check(zip.name === "مخططات-المشروع.zip" && z.readUInt32LE(0) === 0x04034b50 && count === drawn && pngs === drawn,
+    "«المخططات كلها: صور ZIP»: " + drawn + " real PNGs, CRC right (" + names.join(", ") + ")");
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   check(overflow <= 1, "no horizontal scroll (" + overflow + "px)");
   await shot(page, "dg17-bed-" + label);
