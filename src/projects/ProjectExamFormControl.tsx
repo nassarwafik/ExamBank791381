@@ -5,6 +5,8 @@
 // Phase F4-UI — image answers. A class opened for the first time from here has them on (the owner's decision); a class
 // opened before keeps them off until its teacher switches them on with «تفعيل أسئلة الصور». The switch never goes back
 // off (the server refuses it), and it is offered only on an open form: the same action would reopen a closed one.
+// Phase DG19 — «نماذج المخططات»: once the form was opened, the teacher may pick for each image question a ready-made template of
+// the diagram editor, where the student starts drawing (docs/enterprise-diagram-editor-design.md §32).
 import { useEffect, useRef, useState } from "react";
 import { trackerGet, trackerPost } from "./api";
 import StatusBadge from "../ui/StatusBadge";
@@ -12,8 +14,9 @@ import { useConfirm } from "../ui/useConfirm";
 import ExamFormHidePicker from "./examForm/ExamFormHidePicker";
 import TeacherExamFormList from "./examForm/TeacherExamFormList";
 import TeacherExamFormReview from "./examForm/TeacherExamFormReview";
+import ExamFormDiagramStarts from "./examForm/ExamFormDiagramStarts";
 
-type ExamFormState = { hasForm?: boolean; state?: "none" | "open" | "closed"; imageAnswers?: boolean; summary?: { sections?: number; questions?: number }; hiddenQuestionIds?: string[] };
+type ExamFormState = { hasForm?: boolean; state?: "none" | "open" | "closed"; imageAnswers?: boolean; summary?: { sections?: number; questions?: number }; hiddenQuestionIds?: string[]; diagramStarts?: Record<string, string> };
 type Props = {
   token: string; projectCode: string; classId: string;
   /** An archived class, or a teacher without the manage capability: the state is shown, the action is not. */
@@ -37,6 +40,7 @@ export default function ProjectExamFormControl({ token, projectCode, classId, re
   const [picking, setPicking] = useState(false);
   const [hidden, setHidden] = useState<string[]>([]);
   const [panel, setPanel] = useState<null | "list" | { studentId: string }>(null);
+  const [startsOpen, setStartsOpen] = useState(false);   // DG19
   // Only the latest read may populate the control (a slower answer for a previously selected class is dropped).
   const seq = useRef(0);
 
@@ -51,7 +55,7 @@ export default function ProjectExamFormControl({ token, projectCode, classId, re
     }
   }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => { setForm(null); setNotice(""); setError(""); setPicking(false); setHidden([]); setPanel(null); void load(); }, [classId, projectCode]);
+  useEffect(() => { setForm(null); setNotice(""); setError(""); setPicking(false); setHidden([]); setPanel(null); setStartsOpen(false); void load(); }, [classId, projectCode]);
 
   if (!form) return null;
   const state = form.state === "open" || form.state === "closed" ? form.state : "none";
@@ -59,6 +63,8 @@ export default function ProjectExamFormControl({ token, projectCode, classId, re
   const opening = state !== "open";
   const imagesOn = form.imageAnswers === true;
   const hiddenStored = Array.isArray(form.hiddenQuestionIds) ? form.hiddenQuestionIds.length : 0;
+  const starts = form.diagramStarts && typeof form.diagramStarts === "object" ? form.diagramStarts : {};
+  const startsCount = Object.keys(starts).length;
 
   async function toggle() {
     const ok = await confirm(opening
@@ -128,6 +134,11 @@ export default function ProjectExamFormControl({ token, projectCode, classId, re
             {picking ? "إخفاء قائمة الأسئلة" : "اختيار الأسئلة" + (hidden.length ? " (المخفية: " + hidden.length + ")" : "")}
           </button>
         )}
+        {!readOnly && state !== "none" && (
+          <button type="button" className="eb-button" aria-expanded={startsOpen} disabled={busy} onClick={() => setStartsOpen(o => !o)} data-testid="exam-form-diagram-starts-toggle">
+            {startsOpen ? "إخفاء نماذج المخططات" : "نماذج المخططات" + (startsCount ? " (" + startsCount + ")" : "")}
+          </button>
+        )}
         {!readOnly && state === "open" && !imagesOn && (
           <button type="button" className="eb-button" disabled={busy} onClick={() => void enableImages()}>تفعيل أسئلة الصور</button>
         )}
@@ -142,6 +153,12 @@ export default function ProjectExamFormControl({ token, projectCode, classId, re
       {!readOnly && state === "none" && picking && (
         <div className="eb-project-exam-form-panel">
           <ExamFormHidePicker token={token} projectCode={projectCode} classId={classId} hidden={hidden} onChange={setHidden} disabled={busy} />
+        </div>
+      )}
+      {!readOnly && state !== "none" && startsOpen && (
+        <div className="eb-project-exam-form-panel">
+          <ExamFormDiagramStarts token={token} projectCode={projectCode} classId={classId} starts={starts} hiddenQuestionIds={form.hiddenQuestionIds ?? []} disabled={busy}
+            onSaved={f => { const next = f as ExamFormState; if (next && next.hasForm === true) setForm(next); }} />
         </div>
       )}
       {state !== "none" && panel !== null && (
