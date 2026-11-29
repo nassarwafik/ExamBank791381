@@ -204,7 +204,7 @@ h3.eb-section-title { font-size: var(--eb-fs-16); }
 @media (max-width: 767px) {
   .eb-icon-button { min-width: 44px; min-height: 44px; }
   .eb-button.is-small { min-height: 44px; }
-  .eb-chip-button { min-height: 44px; }
+  /* .eb-chip-button: its phone size follows its base rule below (a rule here was undone by that later base rule). */
   /* 21E.1 — the dialog's decision buttons are the one tap a phone user must land on; 44 px on touch widths. */
   .eb-dialog-foot .eb-button { min-height: 44px; }
 }
@@ -284,6 +284,8 @@ h3.eb-section-title { font-size: var(--eb-fs-16); }
 .eb-disclosure-chevron { flex: 0 0 auto; transition: transform var(--eb-dur) var(--eb-ease); transform: rotate(-90deg); }
 [dir="rtl"] .eb-disclosure-chevron { transform: rotate(90deg); }
 .eb-disclosure-chevron.is-open, [dir="rtl"] .eb-disclosure-chevron.is-open { transform: rotate(0deg); }
+/* UX-8a, fixed — the chip button's phone touch target (≥ 44 px) AFTER its base rule, so it applies (src/ui/touchTargets.cascade.test.ts). */
+@media (max-width: 767px) { .eb-chip-button { min-height: 44px; } }
 @media (prefers-reduced-motion: reduce) { .eb-chip-button, .eb-disclosure-chevron { transition: none; } }
 /* Print: a chart's tabular equivalent is the printed form of the figure. */
 @media print {
