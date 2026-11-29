@@ -27,7 +27,9 @@ const REGISTRY = {
     "gradebook-scheme-ai.js": /canAccessDocument\(classroom, tenantOf\(auth\.user\)\)/,
     "learning-class-progress.js": /canAccessDocument\(classroom, tenantOf\(auth\.user\)\)/,
     // Tadris+ TU1 — the lessons of a tutoring class: the class decides, read once per request before any lesson is read or written.
-    "manage-tutoring-lessons.js": /canAccessDocument\(classroom, tenant\)/
+    "manage-tutoring-lessons.js": /canAccessDocument\(classroom, tenant\)/,
+    // Tadris+ TU4 — the timeline: the class decides (read before any lesson, assignment or submission), then the student must be of that class.
+    "tutoring-timeline.js": /canAccessDocument\(classroom, tenantOf\(auth\.user\)\)/
   },
   teacherOwned: {
     "manage-saved-exams.js": /examOwnerOf\(/, "save-exam-artifact.js": /examOwnerOf\([\s\S]*tenantOf\(|tenantOf\([\s\S]*examOwnerOf\(/,
