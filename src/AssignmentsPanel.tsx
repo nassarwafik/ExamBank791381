@@ -11,6 +11,7 @@ import {useDevicePref,oneOf,LIST_VIEWS,type ListView} from "./ui/devicePrefs";  
 import ListViewSwitch from "./ui/ListViewSwitch";
 import AssignmentDetail from "./assignments/AssignmentDetail";
 import AssignmentComposer from "./assignments/AssignmentComposer";
+import { lessonComposeNote } from "./tutoring/lessonCompose";
 import Gradebook from "./assignments/Gradebook";
 import MovedStudents from "./assignments/MovedStudents";   // Tadris+ P5-B3b
 import {DeadlineDialog,ReopenDialog,ExtendDialog,PurgeDialog,BulkDeadlineDialog} from "./assignments/GradebookRowEditors";
@@ -72,7 +73,7 @@ export default function AssignmentsPanel(props:Props){
    <AssignmentList hidden={pageOpen} items={l.visible} showArchived={t.showArchived} hasAnyInScope={l.hasAnyInScope} selectedId={l.selectedId} busy={c.busy} loading={c.loading}
     onOpen={l.open} onPublish={l.publish} onUnpublish={l.unpublish}
     onEditAttempts={l.editAttempts} onEditTiming={l.editTiming} onEditDetails={l.editDetails} onArchive={l.archive} onRestore={l.restore} onPurge={l.purge} onCreate={t.openComposer} fmt={fmt} progress={c.home.progress} now={c.home.now} view={listView}/>
-   {c.mode==="composer"&&<AssignmentComposer headingRef={composerHeadingRef} onClose={k.close} busy={c.busy} examLoading={k.source.examLoading}
+   {c.mode==="composer"&&<AssignmentComposer headingRef={composerHeadingRef} onClose={k.close} lessonNote={k.lessonTarget?lessonComposeNote(k.lessonTarget):undefined} busy={c.busy} examLoading={k.source.examLoading}
     sourceMode={k.source.sourceMode} sources={k.source.sources} onSourceMode={m=>void k.source.switchSourceMode(m)} sourceExam={k.source.sourceExam} sourceCount={k.source.sourceCount} currentExam={k.source.current} hasCurrent={k.source.hasCurrent}
     savedExams={k.source.savedExams} examSource={k.source.examSource} onChooseExam={v=>void k.source.chooseExam(v)}
     libraryLoading={k.library.libraryLoading} libraryItems={k.library.libraryFiltered} libraryCategories={k.library.libraryCats} librarySearch={k.library.librarySearch} onLibrarySearch={k.library.setLibrarySearch} libraryCategory={k.library.libraryCategory} onLibraryCategory={k.library.setLibraryCategory}

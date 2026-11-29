@@ -79,6 +79,7 @@ import { type TeacherNavId } from "./shell/teacherNav";
 import { NO_PROJECT_ATTENTION, projectAttentionOf, type ProjectAttention, type ProjectsSummaryResponse } from "./projects/projectAttention";
 import { queueItemKey, queueNeighbour, queueView, type ProjectDrillTarget, type ProjectEvaluationQueue, type ProjectEvaluationQueueItem, type ProjectStudentRef } from "./projects/drillTarget";
 import type { AssignmentDrill, AssignmentDrillTarget } from "./assignments/drillTarget";
+import type { LessonCompose, LessonComposeTarget } from "./tutoring/lessonCompose";
 import { QuestionTextBlock, parseTable } from "./questionContent";
 import { normalizeExamTheme, EXAM_THEMES, THEME_LABELS } from "./examTheme";
 import type { ExamTheme } from "./examTheme";
@@ -655,11 +656,16 @@ function App() {
   // so a consumed or abandoned target can never replay. Nothing is persisted.
   const [assignmentDrill, setAssignmentDrill] = useState<AssignmentDrill | null>(null);
   const assignmentDrillSeq = useRef(0);
+  // Tadris+ TU6 — «مهمة جديدة لهذه الحصة»: the same discipline as the drill (a sequenced, transient target; ordinary navigation, logout
+  // and the panel's own consumption clear it; nothing persisted).
+  const [lessonCompose, setLessonCompose] = useState<LessonCompose | null>(null);
+  const lessonComposeSeq = useRef(0);
 
   function goToWorkspace(tab: "dashboard" | "students" | "assignments" | "audit") {
     setTeacherView("platform");
     setWorkspaceTab(tab);
     setAssignmentDrill(null);
+    setLessonCompose(null);
   }
   /** A Today Hub row → the assignments workspace, scoped to that exact assignment (newest click always wins: fresh seq). */
   function openAssignmentTarget(target: AssignmentDrillTarget) {
@@ -669,6 +675,14 @@ function App() {
   /** The panel applied (or safely declined) this target: forget it, unless a newer one is already waiting. */
   function consumeAssignmentDrill(seq: number) {
     setAssignmentDrill(d => (d && d.seq === seq ? null : d));
+  }
+  /** Tadris+ TU6 — a lesson's «مهمة جديدة لهذه الحصة» → the assignments workspace, its wizard on the lesson's class. */
+  function openLessonCompose(target: LessonComposeTarget) {
+    goToWorkspace("assignments");
+    setLessonCompose({ ...target, seq: ++lessonComposeSeq.current });
+  }
+  function consumeLessonCompose(seq: number) {
+    setLessonCompose(d => (d && d.seq === seq ? null : d));
   }
 
   // Projects navigation. projectCode "" => the projects hub; a specific code => that project's tracker
@@ -781,6 +795,7 @@ function App() {
   function navigateTeacherNow(id: TeacherNavId) {
     setEvaluationQueue(null);                                                   // 9F: any shell navigation ends the evaluation session
     setAssignmentDrill(null);                                                   // 12B: … and forgets any unconsumed assignment drill
+    setLessonCompose(null);                                                     // TU6: nor a lesson's «مهمة جديدة»
     if (id === "dashboard" || id === "students" || id === "assignments" || id === "audit") { goToWorkspace(id); return; }
     if (id === "home") { setTeacherView("home"); return; }                // the welcome page («الرئيسية»)
     if (id === "learning") { setTeacherView("learning"); return; }
@@ -1360,6 +1375,7 @@ function App() {
     setSessionValidated(false);
     setTeacherView("home");
     setAssignmentDrill(null);                                                   // 12B: a session never inherits a drill
+    setLessonCompose(null);                                                     // TU6: nor a lesson's «مهمة جديدة»
     setUserCode("");
     setPassword("");
     setExamPrompt("");
@@ -6027,6 +6043,9 @@ function App() {
             onOpenAssignmentTarget={openAssignmentTarget}
             assignmentDrill={assignmentDrill}
             onAssignmentDrillConsumed={consumeAssignmentDrill}
+            onComposeForLesson={openLessonCompose}
+            lessonCompose={lessonCompose}
+            onLessonComposeConsumed={consumeLessonCompose}
             onSessionExpired={handleLogout}
             onCredentialsPendingChange={reportCredentialsPending}
           />
