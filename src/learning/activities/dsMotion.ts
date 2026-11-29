@@ -10,7 +10,16 @@ import type { DrawMotion } from "./DsDraw";
 // Anything else (several changes at once, a stack rebuilt) moves nothing: the drawing simply shows the new state.
 
 /** The player's auto-play speeds: milliseconds per step. */
-export const PLAY_SPEEDS = { slow: 1400, normal: 800, fast: 350 } as const;
+export const PLAY_SPEEDS = { show: 2500, slow: 1400, normal: 800, fast: 350 } as const;   // CE4b: «عرض» — for explaining to a class
+
+/** CE4a (docs/enterprise-csharp-editor-review-ce.md §4.5): how long one slide of the walk lasts — a manual move WALK_MS; in auto-play
+ *  at most 60% of a step's time, so the slide ends before the next step (slow 1400 → 450, normal 800 → 450, fast 350 → 210).
+ *  CE4b (§9): at the «عرض» speed every slide — by hand too — lasts SHOW_WALK_MS (900), slow enough to follow while explaining. */
+export const WALK_MS = 450, SHOW_WALK_MS = 900;
+export const walkMs = (auto: boolean, stepMs: number) => {
+  const cap = stepMs >= PLAY_SPEEDS.show ? SHOW_WALK_MS : WALK_MS;
+  return auto ? Math.min(cap, Math.round(stepMs * 0.6)) : cap;
+};
 
 const same = (a: string[], b: string[]) => a.length === b.length && a.every((x, i) => x === b[i]);
 

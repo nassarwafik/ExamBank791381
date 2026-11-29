@@ -52,9 +52,11 @@ const NETWORK_LAB_DRAFT_KEY = "eb.networkLab.draft.v1";
  *  the editor is a writing aid only); absent → write only. */
 /** `labHandoff` (AUTO-A7): the BOOK reader's tool bar lets the book's «صمّم الآلة» activities open a copy of the learner's machine in its
  *  automata lab (automataLabHandoff.ts). An exam page never passes it. */
-type Props = { studentTools: unknown; sectionId?: string; onToolOpen?: (id: StudentToolId) => void; csharpRunner?: CSharpToolRunner; labHandoff?: boolean };
+/** `csharpDraftKey` (CE5, docs/enterprise-csharp-editor-review-ce.md §14): the BOOK reader's key for the C# editor's draft on this device
+ *  (one per book). Used only together with `labHandoff` (the book's bar); an exam page never passes either, so nothing is kept there. */
+type Props = { studentTools: unknown; sectionId?: string; onToolOpen?: (id: StudentToolId) => void; csharpRunner?: CSharpToolRunner; labHandoff?: boolean; csharpDraftKey?: string };
 type Incoming = { draft: LabDraft; seq: number };
-type CSharpRun = { runner?: CSharpToolRunner };
+type CSharpRun = { runner?: CSharpToolRunner; draftKey?: string };
 const XWIDE_TOOLS: ReadonlySet<StudentToolId> = new Set(["csharpEditor", "automataLab", "networkLab", "diagramEditor"]);
 /** Phase E1 (owner request) — the tools whose panel can fill the screen («ملء الشاشة»), as the course's «وضع العرض» does. */
 const FULLSCREEN_TOOLS: ReadonlySet<StudentToolId> = new Set(["csharpEditor", "automataLab", "networkLab", "diagramEditor"]);
@@ -89,7 +91,7 @@ function ToolBody({ tool, csharp, full = false, incoming, book = false, toDiagra
     case "hexBinaryTable": return <HexBinaryTableTool config={tool} />;
     case "periodicTable": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل الجدول الدوري…</p>}><PeriodicTableTool config={tool} /></Suspense>;
     case "graphPlotter": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل راسم الدوال…</p>}><GraphPlotterTool config={tool} /></Suspense>;
-    case "csharpEditor": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل محرر C#…</p>}><CSharpEditorTool runner={csharp.runner} full={full} /></Suspense>;
+    case "csharpEditor": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل محرر C#…</p>}><CSharpEditorTool runner={csharp.runner} full={full} draftKey={book ? csharp.draftKey : undefined} /></Suspense>;
     case "automataLab": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل مختبر الآلات…</p>}><AutomataLabTool config={tool} incoming={incoming ?? undefined} /></Suspense>;
     case "networkLab": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل مختبر الشبكات…</p>}><NetworkLabTool draftKey={book ? NETWORK_LAB_DRAFT_KEY : undefined} onDiagram={toDiagram} /></Suspense>;
     case "diagramEditor": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل محرّر المخططات…</p>}><DiagramEditorTool draftKey={book ? DIAGRAM_DRAFT_KEY : undefined} labDraftKey={book ? NETWORK_LAB_DRAFT_KEY : undefined} incomingLab={labDiagram} /></Suspense>;
@@ -100,11 +102,12 @@ function ToolBody({ tool, csharp, full = false, incoming, book = false, toDiagra
 const toolTitle = (t: StudentToolConfigV1): string =>
   t.id === "calculator" ? (t.variant === "basic" ? "آلة حاسبة" : "آلة حاسبة علمية") : t.id === "formulaSheet" ? t.title : studentToolCatalogEntry(t.id).label;
 
-export default function StudentToolDock({ studentTools, sectionId, onToolOpen, csharpRunner, labHandoff = false }: Props) {
+export default function StudentToolDock({ studentTools, sectionId, onToolOpen, csharpRunner, labHandoff = false, csharpDraftKey }: Props) {
   const baseId = useId();
   const spec = useMemo(() => projectStudentToolsForStudent(studentTools), [studentTools]);
   // T14 — running from the C# editor: books only, by the same rule the server applies (it checks again on every run).
-  const csharp = useMemo<CSharpRun>(() => (csharpRunner && csharpRunAllowedInBook(spec) ? { runner: csharpRunner } : {}), [csharpRunner, spec]);
+  const csharp = useMemo<CSharpRun>(() => ({ ...(csharpRunner && csharpRunAllowedInBook(spec) ? { runner: csharpRunner } : {}), ...(labHandoff && csharpDraftKey ? { draftKey: csharpDraftKey } : {}) }),
+    [csharpRunner, spec, labHandoff, csharpDraftKey]);
   const all = useMemo(() => (spec ? spec.tools.filter(t => studentToolHasUi(t.id)) : []), [spec]);
   const enabled = useMemo(() => enabledToolsForSection(spec, sectionId).filter(t => studentToolHasUi(t.id)), [spec, sectionId]);
   const [menuOpen, setMenuOpen] = useState(false);

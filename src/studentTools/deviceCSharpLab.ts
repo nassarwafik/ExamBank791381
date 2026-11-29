@@ -1,5 +1,5 @@
 import { normalizeExecutionResult, type CodeExecutionResult } from "../codingContract";
-import { bookCSharpRunner, CSharpToolRunError, type CSharpToolRunner } from "./csharpToolRun";
+import { bookCSharpRunner, CSharpToolRunError, type CSharpToolRunner, type LabDownload } from "./csharpToolRun";
 import { readLabTrace, type LabTraceOptions, type LabTraceResult } from "./labTrace";
 
 // On-device C# lab (docs/enterprise-teacher-csharp-lab-spike.md; AGENTS.md §1 «On-device C# lab») — PRACTICE runs of C# on the user's
@@ -48,17 +48,49 @@ export function inlineLabFrame(script: string): void {
   inlineScript = script;
 }
 
+// CE6 (docs/enterprise-csharp-editor-review-ce.md §15) — what this page has fetched of the lab's runtime, counted as it streams in, for
+// the editor's progress (the first run downloads the compiler, ~10 MB). Presentation only: it changes nothing that is fetched.
+let download: LabDownload = { bytes: 0, files: 0, active: 0 };
+const downloadListeners = new Set<(d: LabDownload) => void>();
+const tellDownload = (next: LabDownload) => { download = next; for (const l of downloadListeners) l(download); };
+export function onLabDownload(listener: (d: LabDownload) => void): () => void {
+  downloadListeners.add(listener);
+  listener(download);
+  return () => { downloadListeners.delete(listener); };
+}
+/** The body of `res`, counted chunk by chunk as it arrives (one count at the end where a body cannot be streamed). */
+async function counted(res: Response): Promise<ArrayBuffer> {
+  const reader = res.body && typeof res.body.getReader === "function" ? res.body.getReader() : null;
+  if (!reader) { const whole = await res.arrayBuffer(); tellDownload({ ...download, bytes: download.bytes + whole.byteLength }); return whole; }
+  const chunks: Uint8Array[] = [];
+  let length = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(value);
+    length += value.byteLength;
+    tellDownload({ ...download, bytes: download.bytes + value.byteLength });
+  }
+  const whole = new Uint8Array(length);
+  let at = 0;
+  for (const c of chunks) { whole.set(c, at); at += c.byteLength; }
+  return whole.buffer;
+}
+
 /** A runtime file the lab asked for, from this page's cache; anything else (or any failure) is a refusal the lab falls back from. */
 async function answerFetch(frame: HTMLIFrameElement, id: string, name: unknown): Promise<void> {
   const reply = (msg: Record<string, unknown>, transfer?: Transferable[]) => frame.contentWindow?.postMessage(msg, "*", transfer);
   if (typeof name !== "string" || !FILE_NAME.test(name) || name.startsWith(".")) { reply({ type: "fetched", id, error: true }); return; }
+  tellDownload({ ...download, active: download.active + 1 });
   try {
     const res = await fetch(inlineScript !== null && name === "worker.js" ? "/csharp-lab/worker.js" : LAB_FILES + name);
     if (!res.ok) throw new Error(String(res.status));
-    const buffer = await res.arrayBuffer();
+    const buffer = await counted(res);
     reply({ type: "fetched", id, buffer }, [buffer]);
   } catch {
     reply({ type: "fetched", id, error: true });
+  } finally {
+    tellDownload({ ...download, active: download.active - 1, files: download.files + 1 });
   }
 }
 
@@ -137,13 +169,23 @@ export async function deviceCSharpRun(source: string, stdin: string, library: st
   return normalizeExecutionResult(raw && typeof raw.runMs === "number" && raw.durationMs === undefined ? { ...raw, durationMs: raw.runMs } : result, OUTPUT_BYTES);
 }
 
-/** One message to the lab and its raw answer (time-out → unavailable; abort → ABORTED). */
+/** One message to the lab and its raw answer (time-out → unavailable; abort → ABORTED).
+ *  CE1 (docs/enterprise-csharp-editor-review-ce.md §11): an abort also TELLS the lab ({ type: "cancel", id }) — a running program is
+ *  stopped there at once and a queued one never runs, so the next run does not wait behind it (before CE1 the lab kept running it
+ *  up to its 10-second limit). Once the run is answered (or given up) the abort is no longer listened to: an old controller aborted
+ *  later sends nothing. */
 function post(l: Lab, message: Record<string, unknown>, signal?: AbortSignal): Promise<unknown> {
   const id = "run-" + (++seq);
   return new Promise<unknown>((resolve, reject) => {
-    const timer = setTimeout(() => { l.pending.delete(id); reject(unavailable()); }, RUN_TIMEOUT_MS);
-    l.pending.set(id, { resolve, timer });
-    signal?.addEventListener("abort", () => { clearTimeout(timer); l.pending.delete(id); reject(new CSharpToolRunError("ABORTED", "")); }, { once: true });
+    const done = () => { clearTimeout(timer); l.pending.delete(id); signal?.removeEventListener("abort", onAbort); };
+    const onAbort = () => {
+      done();
+      l.frame.contentWindow?.postMessage({ type: "cancel", id }, "*");
+      reject(new CSharpToolRunError("ABORTED", ""));
+    };
+    const timer = setTimeout(() => { done(); reject(unavailable()); }, RUN_TIMEOUT_MS);
+    l.pending.set(id, { resolve: raw => { done(); resolve(raw); }, timer });
+    signal?.addEventListener("abort", onAbort, { once: true });
     l.frame.contentWindow?.postMessage({ ...message, id }, "*");
   });
 }
@@ -169,6 +211,7 @@ export function bookDeviceRunner(courseId: string, headers: Record<string, strin
   return {
     where: "device",
     available: async () => true,
+    progress: onLabDownload,
     async run(source, stdin, signal) {
       const result = await deviceCSharpRun(source, stdin, await lib(), signal);
       return viaRunner(result, () => bookCSharpRunner(headers, courseId).run(source, stdin, signal), signal);   // V6: LAB0001 → the Runner
@@ -199,6 +242,7 @@ export function plainDeviceRunner(): CSharpToolRunner {
   return {
     where: "device",
     available: async () => true,
+    progress: onLabDownload,
     run: (source, stdin, signal) => deviceCSharpRun(source, stdin, "", signal),
     trace: (source, stdin, signal, options) => deviceCSharpTrace(source, stdin, "", signal, options),
   };
@@ -209,4 +253,6 @@ export function resetDeviceLabForTests(): void {
   lab?.frame.remove();
   lab = null;
   inlineScript = null;
+  download = { bytes: 0, files: 0, active: 0 };
+  downloadListeners.clear();
 }

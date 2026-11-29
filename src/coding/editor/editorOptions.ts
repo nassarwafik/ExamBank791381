@@ -119,6 +119,10 @@ export const EDITOR_BASE_OPTIONS = deepFreeze({
   readOnlyMessage: { value: "المحرر للقراءة فقط." }
 });
 
+/** CE3 (docs/enterprise-csharp-editor-review-ce.md §12) — the ONE option the course book's C# editor changes when it shows
+ *  breakpoints: the glyph margin they sit in. Nothing of assistance; never applied in an exam (no `onToggleLine` there). */
+export const EDITOR_LINE_MARKS_OPTIONS = deepFreeze({ glyphMargin: true });
+
 /** The SmartAssess light syntax theme: `vs` base, the application's own ink / blue / green palette, no VS Code branding. */
 export const SMARTASSESS_EDITOR_THEME = deepFreeze({
   name: "smartassess-light",
