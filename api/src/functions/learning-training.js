@@ -61,11 +61,13 @@ async function resolveActor(request, deps) {
 // frozen) instead of being cloned and sanitized on every request. A snapshot WITH bank images is hydrated and sanitized on every
 // request as before, because its image URLs are short-lived signed credentials minted at delivery time.
 const STUDENT_EXAMS = new WeakMap();
+// Phase SIM-1 — book self-study practice is the TRAINING activity context (a sandbox activity may run live; see assessmentActivityPolicy).
+const TRAINING = Object.freeze({ activityContext: "training" });
 function studentExam(snapshot) {
   const hydrated = hydrateBankAssets(snapshot);
-  if (hydrated !== snapshot) return sanitizeExamForStudent(hydrated);
+  if (hydrated !== snapshot) return sanitizeExamForStudent(hydrated, TRAINING);
   let exam = STUDENT_EXAMS.get(snapshot);
-  if (!exam) { exam = deepFreeze(sanitizeExamForStudent(snapshot)); STUDENT_EXAMS.set(snapshot, exam); }
+  if (!exam) { exam = deepFreeze(sanitizeExamForStudent(snapshot, TRAINING)); STUDENT_EXAMS.set(snapshot, exam); }
   return exam;
 }
 
@@ -248,4 +250,4 @@ async function handler(request, deps = {}, obs = null) {
 
 app.http("learningTraining", { methods: ["GET", "POST"], authLevel: "anonymous", route: "learning-training/{trainingId?}/{action?}", handler: withObservability("learning-training", handler) });
 
-module.exports = { handler };
+module.exports = { handler, studentExam };   // studentExam: the self-study projection (pinned by the SIM-1 tests)

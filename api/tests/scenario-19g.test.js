@@ -103,10 +103,10 @@ describe("19G-S1 — the student sanitizer rebuilds scenarios through the strict
 
 describe("19G-S10 — the legacy stimulus passthrough is narrowed to its allow-list (narrowest safe fix, existing pins kept)", () => {
   it("S10 section.stimuli[g].answer / solution / hiddenTests never reach the student; title / text / image.dataUrl / activity still do", () => {
-    const stim = { title: "طوبولوجيا", text: "ثلاثة موجّهات", image: { dataUrl: "data:image/png;base64,AAA", prompt: "P", externalUrl: "https://x" }, activity: { id: "a1", kind: "simulation", key: "k", version: 1, config: { start: 0, correct_answer: "LEAK-A" } }, answer: "LEAK-1", solution: "LEAK-2", hiddenTests: ["LEAK-3"], teacherNotes: "LEAK-4" };
+    const stim = { title: "طوبولوجيا", text: "ثلاثة موجّهات", image: { dataUrl: "data:image/png;base64,AAA", prompt: "P", externalUrl: "https://x" }, activity: { id: "a1", kind: "simulation", key: "ds-trace", version: 1, config: { start: 0, correct_answer: "LEAK-A" } }, answer: "LEAK-1", solution: "LEAK-2", hiddenTests: ["LEAK-3"], teacherNotes: "LEAK-4" };
     const out = sanitizeExamForStudent(exam([section([mcq("q1", { groupId: "g1" })], undefined, { stimuli: { g1: stim } })]));
     const s = out.sections[0].stimuli.g1;
-    expect(s).toEqual({ title: "طوبولوجيا", text: "ثلاثة موجّهات", image: { dataUrl: "data:image/png;base64,AAA" }, activity: { id: "a1", kind: "simulation", key: "k", version: 1, config: { start: 0 } } });
+    expect(s).toEqual({ title: "طوبولوجيا", text: "ثلاثة موجّهات", image: { dataUrl: "data:image/png;base64,AAA" }, activity: { id: "a1", kind: "simulation", key: "ds-trace", version: 1, config: { start: 0 } } });
     expect(JSON.stringify(out)).not.toContain("LEAK-");
   });
   it("S11 a non-string title / text and a non-object image are dropped, never forwarded", () => {

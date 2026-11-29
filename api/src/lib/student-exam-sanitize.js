@@ -58,20 +58,28 @@ function stripSecretsDeep(value, depth = 0) {
   }
   return value;
 }
+// Phase SIM-1 — the ONE shared policy of which approved activity may run LIVE in which delivery context (training / assessment).
+const { assessmentActivityAllowed, normalizeActivityContext, examActivityContext } = require("./shared-finalization/assessmentActivityPolicy");
 // Student copy of an interactive-context descriptor (see ACTIVITY_FIELDS). Returns undefined for anything that is not a
-// plain object, so a malformed value is dropped rather than forwarded.
-function sanitizeActivityForStudent(activity) {
+// plain object, so a malformed value is dropped rather than forwarded. Phase SIM-1: the config (what the activity draws) is
+// forwarded ONLY when the shared policy allows the descriptor's exact identity in this delivery context; otherwise it is
+// withheld, marked `withheld: true` (set by the server only — the allowlist drops any stored value), and the student sees the
+// descriptor's static title / description. `context` absent or unknown ⇒ "exam" (the strictest).
+function sanitizeActivityForStudent(activity, context) {
   if (!activity || typeof activity !== "object" || Array.isArray(activity)) return undefined;
   const out = {};
   for (const k of ACTIVITY_FIELDS) if (k in activity && activity[k] !== undefined) out[k] = activity[k];
-  if (out.config && typeof out.config === "object") out.config = stripSecretsDeep(out.config);
+  if (!assessmentActivityAllowed(activity, normalizeActivityContext(context))) { delete out.config; out.withheld = true; }
+  else if (out.config && typeof out.config === "object") out.config = stripSecretsDeep(out.config);
   return out;
 }
-function applyActivityForStudent(node) {
+function applyActivityForStudent(node, context) {
   if (!("activity" in node)) return;
-  const clean = sanitizeActivityForStudent(node.activity);
+  const clean = sanitizeActivityForStudent(node.activity, context);
   if (clean) node.activity = clean; else delete node.activity;
 }
+/** The delivery context carried by a sanitizer ctx object (null / absent ⇒ "exam"). */
+const ctxActivityContext = ctx => normalizeActivityContext(ctx && typeof ctx === "object" ? ctx.activityContext : undefined);
 
 // Optional cover/start page: keep ONLY known, safe display fields for the student, and only a banner
 // that is a safe embedded raster data URL (no external URL / SVG / HTML). The cover never contains
@@ -279,18 +287,18 @@ function applyScenariosForStudent(out, section) {
 // is rebuilt through its allow-list — exactly what StructuredExamSection.StimulusBlock renders: title / text (strings only), image →
 // { dataUrl } (string only), activity → the canonical activity projection. Any other key (an answer or solution stored next to the
 // passage) never reaches the student. Narrowest safe fix: nothing a student could see before is lost; the legacy model is not reinterpreted.
-function sanitizeStimulusForStudent(stim) {
+function sanitizeStimulusForStudent(stim, context) {
   if (!stim || typeof stim !== "object" || Array.isArray(stim)) return undefined;
   const out = {};
   if (typeof stim.title === "string") out.title = stim.title;
   if (typeof stim.text === "string") out.text = stim.text;
   if (stim.image && typeof stim.image === "object" && !Array.isArray(stim.image) && typeof stim.image.dataUrl === "string") out.image = { dataUrl: stim.image.dataUrl };
-  if ("activity" in stim) { const a = sanitizeActivityForStudent(stim.activity); if (a) out.activity = a; }
+  if ("activity" in stim) { const a = sanitizeActivityForStudent(stim.activity, context); if (a) out.activity = a; }
   return out;
 }
-function applyStimulusForStudent(node) {
+function applyStimulusForStudent(node, context) {
   if (!("stimulus" in node)) return;
-  const clean = sanitizeStimulusForStudent(node.stimulus);
+  const clean = sanitizeStimulusForStudent(node.stimulus, context);
   if (clean) node.stimulus = clean; else delete node.stimulus;
 }
 // Phase 20A — the trusted SmartSim envelope is REBUILT through the ONE strict authority shared with the renderer and the grader: exactly
@@ -351,7 +359,7 @@ function applyCompositeProjection(out, source, ctx) {
   const generation = ctx && typeof ctx === "object" && ctx.generation && typeof ctx.generation === "object" ? ctx.generation : null;
   const child = p => {
     if (p.linkedSmartSim) { const rich = projectRichContentForStudent(p.raw.richContent); return { id: p.id, ...(typeof p.raw.label === "string" ? { label: p.raw.label } : {}), type: p.type, ...(p.raw.questionTypeVersion !== undefined ? { questionTypeVersion: p.raw.questionTypeVersion } : {}), ...(typeof p.raw.text === "string" ? { text: p.raw.text } : {}), ...(rich ? { richContent: rich } : {}), marks: p.marks, contextId: p.contextId }; }
-    const s = sanitizeQuestionForStudent(compositeChildNode(p.raw), generation && qkey ? { generation, questionKey: compositeChildKey(qkey, p.id) } : null);
+    const s = sanitizeQuestionForStudent(compositeChildNode(p.raw), { ...(generation && qkey ? { generation, questionKey: compositeChildKey(qkey, p.id) } : {}), activityContext: ctxActivityContext(ctx) });
     const o = { ...s };
     stripKeys(o, COMPOSITE_CHILD_DROP_KEYS);
     for (const k of Object.keys(o)) if (o[k] === undefined) delete o[k];
@@ -376,15 +384,16 @@ function applyTypeConfigForStudent(node) {
   }
 }
 
-function sanitizePartForStudent(part) {
+function sanitizePartForStudent(part, context) {
   if (!part || typeof part !== "object") return part;
+  const activityContext = normalizeActivityContext(context);               // SIM-1: a map index (not a string) ⇒ "exam"
   const out = { ...part }; // keeps id / label / text / textHtml / marks / type / questionTypeVersion / wordBank / cli / tableHeaders / tableRows / image(s) / groupId
   delete out.answer; // remove part.answer (grading key)
   delete out.richContent; delete out.presentation;                          // 20D.1: compound@1 parts never carry presentation fields
   applyVisualProjection(out);          // 19D: strict projection of the RAW config first (a smuggled field withholds it)
   applyOpenResponseProjection(out, part);                                       // 19E: never compound-capable; defense in depth
   applyCodeStimulusProjection(out, true);                                       // 19F: a part never carries a stimulus
-  applyStimulusForStudent(out);                                                 // 19G: the legacy stimulus fallback is allow-listed
+  applyStimulusForStudent(out, activityContext);                                // 19G: the legacy stimulus fallback is allow-listed
   applySmartSimProjection(out, true);                                           // 20A: never compound-capable; defense in depth
   applyTypeConfigForStudent(out);
   applyCodingProjection(out);
@@ -393,13 +402,13 @@ function sanitizePartForStudent(part) {
   applyParametricProjection(out, part, null);                                  // never compound-capable: no identity ⇒ unavailable
   stripKeys(out, NODE_SECRET_KEYS);
   stripKeys(out, PLANNING_KEYS);
-  applyActivityForStudent(out);
+  applyActivityForStudent(out, activityContext);
   if (out.image) out.image = sanitizeImageForStudent(out.image);
   if (Array.isArray(out.images)) out.images = out.images.map(sanitizeImageAssetForStudent);
   applyStudentMediaVisibility(out);
   if (Array.isArray(out.options)) out.options = out.options.map(sanitizeOptionForStudent);
   if (Array.isArray(out.fields)) out.fields = out.fields.map(sanitizeFieldForStudent);
-  if (Array.isArray(out.parts)) out.parts = out.parts.map(sanitizePartForStudent); // defensive: nested parts
+  if (Array.isArray(out.parts)) out.parts = out.parts.map(p => sanitizePartForStudent(p, activityContext)); // defensive: nested parts
   return out;
 }
 
@@ -408,12 +417,13 @@ function sanitizeQuestionForStudent(question, ctx) {
   // Legacy-identical blanking (answer:{}, hint:"", …) so existing behaviour/tests are unchanged,
   // then strip any additional secret flags and recurse into the new structured children.
   const out = { ...question, answer: {}, hint: "", teacherNote: "", aiInstruction: "", history: [], redoStack: [] };
+  const activityContext = ctxActivityContext(ctx);                              // SIM-1: absent ⇒ "exam" (fail closed)
   delete out.assetRequest;                                                      // 20F: a teacher-only AI composer image request
   const presentationFields = takePresentationFields(out);                    // 20D.1: projected below, never deep-stripped / spread
   applyVisualProjection(out);          // 19D: strict projection of the RAW config first (a smuggled field withholds it)
   applyOpenResponseProjection(out, question);                                   // 19E: the public rubric is derived from the ORIGINAL private key
   applyCodeStimulusProjection(out, false);                                      // 19F: strict read-only code stimulus
-  applyStimulusForStudent(out);                                                 // 19G: the legacy stimulus fallback is allow-listed
+  applyStimulusForStudent(out, activityContext);                                // 19G: the legacy stimulus fallback is allow-listed
   applySmartSimProjection(out, false);                                          // 20A: strict trusted-plugin envelope
   applyTypeConfigForStudent(out);
   applyCodingProjection(out);
@@ -423,13 +433,13 @@ function sanitizeQuestionForStudent(question, ctx) {
   applyCompositeProjection(out, question, ctx);                                 // 20D: strict composite rebuild (after the generic deep strip)
   stripKeys(out, ["explanation", "rationale", ...FLAG_SECRET_KEYS, ...GRADING_SECRET_KEYS]);
   stripKeys(out, PLANNING_KEYS);
-  applyActivityForStudent(out);
+  applyActivityForStudent(out, activityContext);
   if (out.image) out.image = sanitizeImageForStudent(out.image);
   if (Array.isArray(out.images)) out.images = out.images.map(sanitizeImageAssetForStudent);
   applyStudentMediaVisibility(out);
   if (Array.isArray(out.options)) out.options = out.options.map(sanitizeOptionForStudent);
   if (Array.isArray(out.fields)) out.fields = out.fields.map(sanitizeFieldForStudent);
-  if (Array.isArray(out.parts)) out.parts = out.parts.map(sanitizePartForStudent);
+  if (Array.isArray(out.parts)) out.parts = out.parts.map(p => sanitizePartForStudent(p, activityContext));
   applyPresentationFields(out, presentationFields, question);
   return out;
 }
@@ -438,11 +448,12 @@ function sanitizeSectionForStudent(section, ctx) {
   if (!section || typeof section !== "object") return section;
   const out = { ...section }; // keeps id / title / instructions / gradingPolicy / maxMarks / requiredAnswers / answerUnit / stimuli
   const gen = ctx && typeof ctx === "object" && !Array.isArray(ctx) ? ctx.generation : null, sid = ctx && typeof ctx === "object" && typeof ctx.sectionId === "string" ? ctx.sectionId : String(section.id ?? "");
-  if (Array.isArray(out.questions)) out.questions = out.questions.map((q, i) => sanitizeQuestionForStudent(q, gen ? { generation: gen, questionKey: sectionQuestionId({ id: sid }, q, i) } : null));
+  const activityContext = ctxActivityContext(ctx);                              // SIM-1
+  if (Array.isArray(out.questions)) out.questions = out.questions.map((q, i) => sanitizeQuestionForStudent(q, { ...(gen ? { generation: gen, questionKey: sectionQuestionId({ id: sid }, q, i) } : {}), activityContext }));
   if (out.stimuli && typeof out.stimuli === "object" && !Array.isArray(out.stimuli)) {
     const stimuli = {};
     for (const [key, stim] of Object.entries(out.stimuli)) {
-      const clean = sanitizeStimulusForStudent(stim);                           // 19G: allow-list rebuild (title / text / image.dataUrl / activity)
+      const clean = sanitizeStimulusForStudent(stim, activityContext);          // 19G: allow-list rebuild (title / text / image.dataUrl / activity)
       if (clean) stimuli[key] = clean;
     }
     out.stimuli = stimuli;
@@ -460,9 +471,12 @@ function sanitizeSectionForStudent(section, ctx) {
 // pass through unchanged (Phase 20D.1: the versioned `presentation` object is a strict canonical projection) EXCEPT teacher/import-only provenance (metadata.import), which is removed so
 // import details (source file name, original examId, …) never reach a student.
 // Phase 19B — `options.parametric` = the server-owned { assignmentId, studentId, attemptNumber } of the attempt being delivered.
+// Phase SIM-1 — `options.activityContext` = the server-decided delivery context ("training" for self-study practice, "exam" for a
+// library item published as «امتحان»); otherwise the exam's own cover decides (src/assessmentActivityPolicy.ts examActivityContext).
 function sanitizeExamForStudent(exam, options) {
   const x = JSON.parse(JSON.stringify(exam || {}));
   const generation = options && typeof options === "object" && options.parametric && typeof options.parametric === "object" ? options.parametric : null;
+  const activityContext = examActivityContext(x, options && typeof options === "object" ? options.activityContext : undefined);
   const structured = Array.isArray(x.sections) && x.sections.length > 0;          // exactly normalizeExamStructure's choice
   x.revisionHistory = [];
   if (x.metadata && typeof x.metadata === "object" && "import" in x.metadata) delete x.metadata.import;
@@ -472,8 +486,8 @@ function sanitizeExamForStudent(exam, options) {
   if ("coverPage" in x) x.coverPage = sanitizeCoverForStudent(x.coverPage);
   if ("presentation" in x) { const p = projectPresentationForStudent(x.presentation); if (p) x.presentation = p; else delete x.presentation; }   // 20D.1: canonical or nothing
   if ("studentTools" in x) { const t = projectStudentToolsForStudent(x.studentTools); if (t) x.studentTools = t; else delete x.studentTools; }   // T1: canonical or nothing
-  if (Array.isArray(x.questions)) x.questions = x.questions.map((q, i) => sanitizeQuestionForStudent(q, generation && !structured ? { generation, questionKey: sectionQuestionId({ id: "__default__" }, q, i) } : null));
-  if (Array.isArray(x.sections)) x.sections = x.sections.map((s, si) => sanitizeSectionForStudent(s, { generation, sectionId: String(s?.id ?? "section-" + (si + 1)) }));
+  if (Array.isArray(x.questions)) x.questions = x.questions.map((q, i) => sanitizeQuestionForStudent(q, { ...(generation && !structured ? { generation, questionKey: sectionQuestionId({ id: "__default__" }, q, i) } : {}), activityContext }));
+  if (Array.isArray(x.sections)) x.sections = x.sections.map((s, si) => sanitizeSectionForStudent(s, { generation, sectionId: String(s?.id ?? "section-" + (si + 1)), activityContext }));
   return x;
 }
 
