@@ -3,6 +3,7 @@ import { IconChevronBack, IconCheck, IconClose } from "../../icons";
 import StudentQuestionCard, { qid, answered, optionsFor, type Answer, type FieldValue, type Question } from "../../StudentQuestionCard";
 import type { TrainingClient, TrainingLoadResponse, TrainingSubmitResponse } from "./types";
 import "./training.css";
+import { SolutionReplay } from "../../SolutionReplayList";
 
 type Phase =
   | { kind: "loading" }
@@ -220,6 +221,7 @@ export default function LearningTrainingRunner({ trainingId, actor, client, onEx
                     {!right && key && <p className="learning-training-review-line"><span className="learning-training-tag">الإجابة الصحيحة</span>{key}</p>}
                     {manual && <p className="learning-training-review-line learning-training-review-manual">سؤال مقالي لا يُصحَّح تلقائيًا؛ علامته غير مُحتسبة في النتيجة التلقائية لهذا التدريب.</p>}
                     {row?.hint && <p className="learning-training-review-hint"><span className="learning-training-tag">تلميح</span>{row.hint}</p>}
+                    {row?.solutionReplay ? <SolutionReplay replay={row.solutionReplay} /> : null}
                   </li>
                 );
               })}

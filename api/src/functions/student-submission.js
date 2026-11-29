@@ -15,6 +15,8 @@ const {withAssignmentLock,AssignmentLockBusyError}=require("../lib/assignment-lo
 // is reached only AFTER the commit (dispatchPlannedGrading never fails the submission; an outage is never a zero).
 const {planCodingGrading,dispatchPlannedGrading,legacyAutoGradingWithhold,studentCodingGradingStatus}=require("../lib/coding/official-grading");
 const {questionBreakdown}=require("../lib/student-question-breakdown");   // D4 (item 7)
+// Phase SIM-2 — «شاهد الحل يتحرك»: only when the teacher turned it on, the results are released and the assignment is closed.
+const {solutionReplaysField}=require("../lib/solution-replays");
 // D5 (item 10) — a late attempt (ended after the student's effective due date, inside the teacher's late window) is stamped with the
 // policy in force and loses its fixed deduction; the stamp is applied before the attempt is stored or planned for coding grading.
 const {stampLateAttempt,lateInfo,lateMarks,latePolicyOf}=require("../lib/late-policy");
@@ -64,7 +66,7 @@ function state(a,s,nowMs=Date.now()){
  const ts=timerState(a,s,nowMs),attempts=Array.isArray(s?.attempts)?s.attempts:[],latest=attempts.length?attempts[attempts.length-1]:null;
  return {attemptsUsed:ts.attemptsUsed,allowedAttempts:ts.allowedAttempts,canAttempt:ts.canAttempt,dueClosed:ts.isClosed,availability:ts.availability,...(ts.inLateWindow||(latePolicyOf(a)&&!ts.isClosed)?{lateWindow:{active:!!ts.inLateWindow,until:ts.lateUntil,deductionPercent:latePolicyOf(a).deductionPercent}}:{}),openAt:ts.openAt,effectiveDueAt:ts.effectiveDueAt,
   durationMinutes:ts.durationMinutes,timed:ts.timed,attemptModelVersion:ts.attemptModelVersion,attemptPolicy:ts.attemptPolicy,requiresStart:ts.requiresStart,attemptStatus:ts.attemptStatus,serverNow:new Date(nowMs).toISOString(),activeAttempt:ts.activeAttempt,effectiveAttemptEndsAt:ts.effectiveAttemptEndsAt,attemptExpired:ts.attemptExpired,canStartAttempt:ts.canStartAttempt,canWrite:ts.canWrite,
-  draftAnswers:s?.draftAnswers||{},draftSavedAt:s?.draftSavedAt||"",draftRevision:draftRevisionOf(s),...(Object.keys(draftToolUsageCounts(s)).length?{draftToolUsage:draftToolUsageCounts(s)}:{}),latestResult:latest?pub(latest,a,nowMs):null,attempts:attempts.map(x=>pub(x,a,nowMs)),...revisionField(s)}}
+  draftAnswers:s?.draftAnswers||{},draftSavedAt:s?.draftSavedAt||"",draftRevision:draftRevisionOf(s),...(Object.keys(draftToolUsageCounts(s)).length?{draftToolUsage:draftToolUsageCounts(s)}:{}),latestResult:latest?pub(latest,a,nowMs):null,attempts:attempts.map(x=>pub(x,a,nowMs)),...revisionField(s),...solutionReplaysField(a,s,nowMs)}}
 function defaultSubmission(id,student){return {schemaVersion:1,assignmentId:id,studentId:student.userId,classId:student.classId,studentCode:student.code,studentName:student.displayName,allowedAttempts:null,draftAnswers:{},attempts:[],activeAttempt:null,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()}}
 // Roadmap #10/#11 stale-attempt guard. For a MODERN attempt (timed OR attemptModelVersion>=2) a write MUST
 // carry the identity (attemptNumber + startedAt) of the attempt it was composed under — this FAILS CLOSED:

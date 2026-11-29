@@ -60,6 +60,9 @@ async function resolveActor(request, deps) {
 // then the sanitized exam depends on nothing but that snapshot: it is kept beside it (a WeakMap keyed by the snapshot itself,
 // frozen) instead of being cloned and sanitized on every request. A snapshot WITH bank images is hydrated and sanitized on every
 // request as before, because its image URLs are short-lived signed credentials minted at delivery time.
+const { projectSolutionReplay } = require("../lib/shared-finalization/solutionReplay");
+/** Phase SIM-2 — the review row's moving solution (the shared strict projection; an invalid stored value adds nothing). */
+const solutionReplayRow = (q, questionId) => { const r = q && q.solutionReplay !== undefined ? projectSolutionReplay(q.solutionReplay, questionId) : null; return r ? { solutionReplay: r } : {}; };
 const STUDENT_EXAMS = new WeakMap();
 // Phase SIM-1 — book self-study practice is the TRAINING activity context (a sandbox activity may run live; see assessmentActivityPolicy).
 const TRAINING = Object.freeze({ activityContext: "training" });
@@ -216,7 +219,9 @@ async function handler(request, deps = {}, obs = null) {
           correctOptionIndex,
           // Non-choice keys (matching / table pairs) are revealed as the item's own answer text — after submit only.
           correctText: correctOptionIndex === null && typeof q.answer?.text === "string" ? q.answer.text : "",
-          hint: String(q.hint || "")
+          hint: String(q.hint || ""),
+          // Phase SIM-2 — «شاهد الحل يتحرك»: the question's moving solution, after submit only and withheld with the review (O5).
+          ...solutionReplayRow(q, g.questionId)
         };
       });
       const percentage = Math.round(Number(graded.percentage) || 0);

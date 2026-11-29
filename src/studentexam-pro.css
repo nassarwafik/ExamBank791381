@@ -434,6 +434,13 @@
   .iex-cli-input{ min-height:44px; }   /* review fix 1: the 90px minimum width stays */
 }
 
+/* Phase SIM-2 — «شاهد الحل يتحرك» on the result page and in the training review (the replay itself is the activity's own UI). */
+.iex-solution-replays{ display:flex; flex-direction:column; gap:var(--eb-space-3); margin-block-start:var(--eb-space-4); }
+.iex-solution-replays-title{ margin:0; font-size:var(--eb-fs-20); color:var(--eb-text-heading); }
+.iex-solution-replays-hint{ margin:0; color:var(--eb-text-secondary); }
+.iex-solution-replay{ display:flex; flex-direction:column; gap:var(--eb-space-2); }
+.iex-solution-replay-label{ margin:0; font-weight:600; color:var(--eb-text-heading); }
+
 /* ============================================================
    UX-R15 — the student exam in the reference look (docs/enterprise-ux-r0-redesign-foundation.md R15). Presentation only:
    answers, autosave, timers, attempt policy, navigation order and grading are untouched. The exam frame (position and save
