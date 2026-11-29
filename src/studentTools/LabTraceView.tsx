@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import { createPortal } from "react-dom";
 import CallTreeView from "./CallTreeView";
 import ObjectDiagram from "./ObjectDiagram";
@@ -57,7 +57,10 @@ const SPEED_NAMES: Record<Speed, string> = { show: "عرض للصف", slow: "ب�
 
 type Retrace = (options: LabTraceOptions, signal: AbortSignal) => Promise<LabTraceResult>;
 
-type Extra = { dock?: HTMLElement | null; stale?: boolean; onRerun?: () => void; stderr?: string };
+// CE3 (docs/enterprise-csharp-editor-review-ce.md §12): the editor around it may own the breakpoints (`breakpoints` / `onBreakpoints`:
+// one set for the program's margin and this player) and hears which line the step shown ran (`onLine`, to light it in the program).
+type Extra = { dock?: HTMLElement | null; stale?: boolean; onRerun?: () => void; stderr?: string;
+  breakpoints?: ReadonlySet<number>; onBreakpoints?: Dispatch<SetStateAction<ReadonlySet<number>>>; onLine?: (line: number | null) => void };
 
 export default function LabTraceView({ trace, epoch, retrace, ...extra }: { trace: DsTrace; epoch: number; retrace?: Retrace } & Extra) {
   return <Player key={epoch} first={trace} epoch={epoch} retrace={retrace} {...extra} />;
@@ -65,7 +68,7 @@ export default function LabTraceView({ trace, epoch, retrace, ...extra }: { trac
 
 const stopNote = (line: number, isBreak: boolean) => (isBreak ? "توقف عند نقطة التوقف على السطر " + line + "." : "توقف عند Viz.Pause على السطر " + line + ".");
 
-function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = "" }: { first: DsTrace; epoch: number; retrace?: Retrace } & Extra) {
+function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = "", breakpoints: shared, onBreakpoints, onLine }: { first: DsTrace; epoch: number; retrace?: Retrace } & Extra) {
   const [trace, setTrace] = useState(first);
   const total = trace.steps.length;
   const [atRaw, setAt] = useState(0);
@@ -73,7 +76,8 @@ function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = 
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState<Speed>("normal");
   const [opsOnly, setOpsOnly] = useState(false);
-  const [breakpoints, setBreakpoints] = useState<ReadonlySet<number>>(new Set());
+  const [own, setOwn] = useState<ReadonlySet<number>>(new Set());
+  const breakpoints = shared ?? own, setBreakpoints = onBreakpoints ?? setOwn;   // CE3: the editor's set when it gives one
   const [expanded, setExpanded] = useState(false);
   const [note, setNote] = useState("");
   const [inside, setInside] = useState(false);
@@ -133,6 +137,9 @@ function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = 
 
   const move = (to: number | null) => { if (to !== null) { setWalk(null); setAt(to); setNote(""); } };   // a jump: nothing slides
   const walkTo = (to: number | null) => { if (to !== null) { setWalk({ from: at, id: ++moves.current, ms: walkMs(false, SPEEDS[speed]) }); setAt(to); setNote(""); } };
+  const shownLine = trace.steps[at]?.line ?? null;
+  useEffect(() => { onLine?.(shownLine); }, [onLine, shownLine]);   // CE3: the program lights the line shown
+  useEffect(() => () => onLine?.(null), [onLine]);
   const toggle = (line: number) => setBreakpoints(b => { const n = new Set(b); if (n.has(line)) n.delete(line); else n.add(line); return n; });
   const toBreak = () => {
     const i = nextBreak(trace, at, breakpoints, pool);

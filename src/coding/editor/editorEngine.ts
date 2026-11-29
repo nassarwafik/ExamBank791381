@@ -28,6 +28,9 @@ export type EditorEngineHandle = {
   /** Phase 18B — device-level UI preferences (font size, wrap, minimap, line numbers): presentation only, never the text.
    *  Optional so an engine (or a test fake) that has no presentation knobs is still a valid engine. */
   setPreferences?(preferences: EditorPreferences): void;
+  /** CE3 (docs/enterprise-csharp-editor-review-ce.md §12) — the course book's C# editor only (created with `onToggleLine`): the
+   *  breakpoints (a dot in the margin) and the line the visual run's player shows (lit, kept in sight). Presentation only. */
+  setLineMarks?(breakpoints: readonly number[], current: number | null): void;
   dispose(): void;
 };
 export type EditorEngineCreateOptions = {
@@ -40,6 +43,12 @@ export type EditorEngineCreateOptions = {
   indentUnit: string;
   /** Called with the FULL source after every user edit. Return false to refuse it: the engine reverts to the last accepted text. */
   accept: (next: string) => boolean;
+  /** CE3 — the course book's C# editor only, NEVER an exam: Ctrl+Enter runs, Ctrl+Shift+Enter runs visually. Absent: no key is
+   *  taken (Ctrl+Enter keeps the editor's own meaning). */
+  onRun?: (kind: "run" | "trace") => void;
+  /** CE3 — the course book's C# editor only: a margin for breakpoints; a click on it (or on a line number) and F9 (the cursor's
+   *  line) toggle one. Absent: no margin, nothing taken. */
+  onToggleLine?: (line: number) => void;
 };
 export type EditorEngine = { kind: string; create(host: HTMLElement, options: EditorEngineCreateOptions): EditorEngineHandle };
 export type EditorEngineLoader = () => Promise<EditorEngine>;

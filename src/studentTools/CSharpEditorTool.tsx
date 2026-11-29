@@ -1,5 +1,5 @@
-import { lazy, Suspense, useCallback, useEffect, useId, useReducer, useRef, useState } from "react";
-import CodingEditor from "../coding/CodingEditor";
+import { lazy, Suspense, useCallback, useEffect, useId, useMemo, useReducer, useRef, useState } from "react";
+import CodingEditor, { type LineMarks } from "../coding/CodingEditor";
 import type { CodeExecutionResult } from "../codingContract";
 import { CSharpToolRunError, type CSharpToolRunner } from "./csharpToolRun";
 import type { LabTraceResult } from "./labTrace";
@@ -23,6 +23,10 @@ const LabTraceView = lazy(() => import("./LabTraceView"));
 // program at once (deviceCSharpLab.ts sends it a cancel), so the next run never waits behind an endless one; on the server's Runner the
 // page stops waiting (the Runner ends that job by its own time limit). The runs' state is ONE pure machine (csharpRunState.ts): an
 // answer is shown only if it belongs to the run going now.
+// CE3 (§12): the program and the visual run's player share ONE set of breakpoints, kept here — set in the program's margin (a click
+// on a line number, or F9 on the cursor's line) even before a visual run, or on the player's lines; the line the player shows is lit
+// in the program (not when the program changed since it was recorded: its lines may have moved). Ctrl+Enter runs, Ctrl+Shift+Enter
+// runs visually — in this editor only, and only where running is allowed (never in an exam: no runner there).
 
 const STARTER = "using System;\n\npublic class Program\n{\n    public static void Main()\n    {\n        Console.WriteLine(\"مرحبا\");\n    }\n}\n";
 const SOURCE_MAX_BYTES = 16 * 1024;
@@ -63,6 +67,8 @@ export default function CSharpEditorTool({ runner, full = false }: Props) {
   const [state, dispatch] = useReducer(runReducer, RUN_IDLE);
   const runs = useRef(0);
   const [editorOpen, setEditorOpen] = useState(true);
+  const [breakpoints, setBreakpoints] = useState<ReadonlySet<number>>(new Set());   // CE3: the program's and the player's
+  const [shownLine, setShownLine] = useState<number | null>(null);                 // CE3: the line the player shows
   const programId = useId();
   const [dock, setDock] = useState<HTMLDivElement | null>(null);
   const ctrl = useRef<AbortController | null>(null);
@@ -127,6 +133,13 @@ export default function CSharpEditorTool({ runner, full = false }: Props) {
   const showing = !!traced?.result.trace;
   const stale = !!traced && (traced.source !== source || traced.stdin !== stdin);
   const lineCount = source.split("\n").length;
+  // CE3 — the program's margin (only where a visual run exists) and its keys (only where running is allowed)
+  const canTrace = !!runner?.trace;
+  const toggleLine = useCallback((line: number) => setBreakpoints(b => { const n = new Set(b); if (n.has(line)) n.delete(line); else n.add(line); return n; }), []);
+  const current = showing && !stale ? shownLine : null;
+  const lineMarks = useMemo<LineMarks | undefined>(() => (canTrace ? { breakpoints, current, onToggle: toggleLine } : undefined), [canTrace, breakpoints, current, toggleLine]);
+  const ready = availability === "up" && state.kind !== "running" && !!source.trim();
+  const onRunKey = canRun ? (kind: "run" | "trace") => { if (!ready) return; if (kind === "run") void run(); else if (canTrace) void traceRun(); } : undefined;
 
   const result = state.kind === "done" ? state.result : null;
   const needsInput = !!result && result.status === "runtime-error" && !stdin.trim() && READS_INPUT.test(source);
@@ -146,7 +159,8 @@ export default function CSharpEditorTool({ runner, full = false }: Props) {
         </button>
       )}
       <div id={programId} className="stt-cs-program" hidden={showing && !editorOpen} data-testid="csharp-editor-program">
-        <CodingEditor value={source} onChange={v => { setSource(v); setCopied(""); }} language="csharp" label="كود C#" maxBytes={SOURCE_MAX_BYTES} minRows={full ? 24 : 10} />
+        <CodingEditor value={source} onChange={v => { setSource(v); setCopied(""); }} language="csharp" label="كود C#" maxBytes={SOURCE_MAX_BYTES} minRows={full ? 24 : 10}
+          onRun={onRunKey} lineMarks={lineMarks} />
       </div>
       <div className="stt-row stt-cs-actions">
         <button type="button" className="stt-btn" onClick={copy} disabled={!source.trim()}>نسخ الكود</button>
@@ -191,6 +205,7 @@ export default function CSharpEditorTool({ runner, full = false }: Props) {
               {traced.result.trace && (
                 <Suspense fallback={<p className="stt-hint" role="status">جارٍ تجهيز العرض…</p>}>
                   <LabTraceView trace={traced.result.trace} epoch={traced.epoch} dock={dock} stale={stale} onRerun={traceRun} stderr={traced.result.stderr}
+                    breakpoints={breakpoints} onBreakpoints={setBreakpoints} onLine={setShownLine}
                     retrace={(options, signal) => runner!.trace!(traced.source, traced.stdin, signal, options)} />
                 </Suspense>
               )}

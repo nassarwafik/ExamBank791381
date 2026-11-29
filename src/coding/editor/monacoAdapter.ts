@@ -1,6 +1,6 @@
 import type { EditorEngine, EditorEngineCreateOptions, EditorEngineHandle } from "./editorEngine";
 import { MONACO_ENGINE_KIND } from "./editorEngine";
-import { SMARTASSESS_EDITOR_THEME, SMARTASSESS_EDITOR_THEME_DARK, editorCreateOptions, editorPreferenceOptions } from "./editorOptions";
+import { EDITOR_LINE_MARKS_OPTIONS, SMARTASSESS_EDITOR_THEME, SMARTASSESS_EDITOR_THEME_DARK, editorCreateOptions, editorPreferenceOptions } from "./editorOptions";
 import { isDarkScheme } from "../../ui/themeColor";
 
 // Phase 17F-C1 — the Monaco ADAPTER: turns the Monaco API into the small EditorEngine handle that CodingEditor drives. It is a
@@ -32,6 +32,11 @@ export type MonacoEditorLike = {
   revealPositionInCenterIfOutsideViewport(position: Position): void;
   layout(): void;
   dispose(): void;
+  // CE3 — used only by the course book's C# editor (onRun / onToggleLine); optional so every other use and test fake stays valid
+  addAction?(action: { id: string; label: string; keybindings: number[]; run: () => void }): Disposable;
+  onMouseDown?(listener: (e: { target: { type: number; position: Position | null } }) => void): Disposable;
+  createDecorationsCollection?(): { set(decorations: { range: { startLineNumber: number; startColumn: number; endLineNumber: number; endColumn: number }; options: Record<string, unknown> }[]): void; clear(): void };
+  revealLineInCenterIfOutsideViewport?(line: number): void;
 };
 export type MonacoLike = {
   editor: {
@@ -41,9 +46,12 @@ export type MonacoLike = {
     setModelLanguage(model: MonacoModelLike, languageId: string): void;
     create(host: HTMLElement, options: Record<string, unknown>): MonacoEditorLike;
     EndOfLineSequence?: { LF: number };
+    MouseTargetType?: { GUTTER_GLYPH_MARGIN: number; GUTTER_LINE_NUMBERS: number };
   };
-  KeyCode: { Escape: number; Tab: number };
+  KeyCode: { Escape: number; Tab: number; Enter?: number; F9?: number };
+  KeyMod?: { CtrlCmd: number; Shift: number };
 };
+let editors = 0;   // CE3: each editor's actions get their own ids
 
 const INPUT_SELECTOR = "textarea.inputarea, .native-edit-context";
 /** Review Fix 1 (RF2) — the browser-level anti-assist contract of the native textarea, enforced on Monaco's own input too and
@@ -161,6 +169,27 @@ export function createMonacoEngine(monaco: MonacoLike): EditorEngine {
         }));
         subscriptions.push(created.onDidBlurEditorWidget(() => { if (armed) disarm(); }));
 
+        // CE3 (docs/enterprise-csharp-editor-review-ce.md §12) — the course book's C# editor only (an exam passes neither): its own
+        // keys as this editor's actions (ids of their own, never in a menu), the breakpoint margin, a click on it or on a line number.
+        const mine = "smartassess.ce3." + (++editors) + ".";
+        const keys = monaco.KeyMod, code = monaco.KeyCode;
+        if (o.onRun && created.addAction && keys && code.Enter !== undefined) {
+          const onRun = o.onRun;
+          subscriptions.push(created.addAction({ id: mine + "run", label: "تشغيل", keybindings: [keys.CtrlCmd | code.Enter], run: () => onRun("run") }));
+          subscriptions.push(created.addAction({ id: mine + "trace", label: "تشغيل مرئي", keybindings: [keys.CtrlCmd | keys.Shift | code.Enter], run: () => onRun("trace") }));
+        }
+        let marks: ReturnType<NonNullable<MonacoEditorLike["createDecorationsCollection"]>> | null = null;
+        if (o.onToggleLine) {
+          const toggle = o.onToggleLine;
+          update({ ...EDITOR_LINE_MARKS_OPTIONS });
+          const gutter = monaco.editor.MouseTargetType ?? { GUTTER_GLYPH_MARGIN: 2, GUTTER_LINE_NUMBERS: 3 };
+          if (created.onMouseDown) subscriptions.push(created.onMouseDown(e => {
+            if ((e.target.type === gutter.GUTTER_GLYPH_MARGIN || e.target.type === gutter.GUTTER_LINE_NUMBERS) && e.target.position) toggle(e.target.position.lineNumber);
+          }));
+          if (created.addAction && code.F9 !== undefined) subscriptions.push(created.addAction({ id: mine + "breakpoint", label: "نقطة توقّف", keybindings: [code.F9], run: () => toggle(created.getPosition()?.lineNumber ?? 1) }));
+          marks = created.createDecorationsCollection?.() ?? null;
+        }
+
         return {
           getValue: () => model.getValue(),
           setValue(next) {
@@ -180,6 +209,18 @@ export function createMonacoEngine(monaco: MonacoLike): EditorEngine {
           layout() { created.layout(); },
           // Phase 18B — presentation only (font size / line height, wrap, minimap, line numbers): never the model, never accept().
           setPreferences(preferences) { if (!disposed) update(editorPreferenceOptions(preferences)); },
+          // CE3 — a dot in the margin for each breakpoint; the player's line lit across the whole line, and brought into sight
+          setLineMarks(breakpoints, current) {
+            if (disposed || !marks) return;
+            const last = model.getValue().split("\n").length, at = (line: number) => ({ startLineNumber: line, startColumn: 1, endLineNumber: line, endColumn: 1 });
+            const lines = breakpoints.filter(l => l >= 1 && l <= last);
+            const now = current !== null && current >= 1 && current <= last ? current : null;
+            marks.set([
+              ...lines.map(l => ({ range: at(l), options: { glyphMarginClassName: "cx-breakpoint", stickiness: 1 } })),
+              ...(now !== null ? [{ range: at(now), options: { isWholeLine: true, className: "cx-trace-line", linesDecorationsClassName: "cx-trace-pc" } }] : []),
+            ]);
+            if (now !== null) created.revealLineInCenterIfOutsideViewport?.(now);
+          },
           dispose() {
             if (disposed) return;
             disposed = true;
