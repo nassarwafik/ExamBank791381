@@ -12,6 +12,9 @@
 // unanswered first-N, or an ignored composite) is refused (400 COMPOSITE_PART_IGNORED) — an override can never resurrect it; an
 // open-response child is graded ONLY through its published rubric (rubricAwards bound to THAT child's rubric, score computed here; a
 // client score never counts). Nothing is written when any entry is refused.
+const { seedAttemptOf } = require("./assignment-grading");
+// TU9 — the review regenerates a parametric part with the SAME seed attempt as its delivery and grading (NaN ⇒ the instance is withheld).
+const seedAttemptNumber = attempt => { const n = seedAttemptOf(attempt); return n === null ? NaN : n; };
 const { flattenQuestions, effectiveMaxMarks } = require("./exam-structure");
 const { compositeStructure, compositeChildNode, compositeChildKey, parseCompositeChildKey, isCompositeQuestionNode } = require("./shared-finalization/compositeQuestion");
 const { prepareSmartSimEvaluation, evaluatePreparedSmartSimChecks, describePreparedSmartSim, evaluateSmartSim, smartSimQuestionVersion } = require("./shared-finalization/trustedSimPlugins");
@@ -59,7 +62,7 @@ function compositeReviewOf(q, questionId, attempt, { assignmentId, studentId }) 
       else entry.smartSimReview = { valid: false, manualReview: true, checks: [] };
     }
     if (isOpenResponseQuestion(child)) entry.rubricReview = isObj(o) && o.rubric ? o.rubric : null;
-    if (p.type === "parametricNumeric") entry.parametricInstance = parametricReviewInstance(child, { assignmentId: String(assignmentId), studentId: String(studentId), attemptNumber: Number(attempt.attemptNumber), questionKey: childKey });
+    if (p.type === "parametricNumeric") entry.parametricInstance = parametricReviewInstance(child, { assignmentId: String(assignmentId), studentId: String(studentId), attemptNumber: seedAttemptNumber(attempt), questionKey: childKey });
     if (isObj(studentAnswer) && studentAnswer.kind === "codeTemplate") { const b = bindCodingTemplateAnswerToQuestion(studentAnswer, child); entry.codeTemplateReview = b.ok ? { ok: true, language: b.answer.language, source: b.source } : { ok: false, code: b.code }; }
     if (p.type === "coding") { const v = teacherCodingEvidence({ questionId: childKey, node: child, grade: pg, rawAnswer: studentAnswer ?? undefined }, attempt); if (v) entry.codingEvidence = v; }
     parts.push(entry);
