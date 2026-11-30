@@ -36,7 +36,25 @@ export default defineConfig({
       // Content hashes in emitted file names use base-36 (0-9a-z, 8 characters ≈ 41 bits) instead of base-64. The initial bundle's
       // lazy-import tables carry ~250 hashed names; base-64 ones are near-random bytes that gzip cannot shrink and that re-roll whenever
       // a lazy chunk changes, which moved the measured initial graph by ±15 bytes around a budget it met by 8. Code is unchanged.
-      output: { hashCharacters: 'base36' },
+      output: {
+        hashCharacters: 'base36',
+        // BG-V84 — two chunks of the static student shell keep their own name, because the in-place chunk recovery refuses to
+        // remap them by NAME (NEVER_REMAP in src/recoverableLazy.ts; the bundle guard checks each name is a chunk of the build).
+        // Up to Vite 8.3 (Rolldown 1.2) the automatic splitting emitted them as `rolldown-runtime` and `react`. Rolldown 1.3
+        // (Vite 8.4) adds a chunk optimization on by default (`experimental.chunkOptimization.avoidRedundantChunkLoads`) that
+        // moved React and the module runtime into `registerServiceWorker`, a chunk the deny-list does not name. These groups
+        // name exactly the modules those two chunks held on Vite 8.3, and nothing else: on Vite 8.3 the build is byte-for-byte
+        // unchanged, on Vite 8.4 every chunk keeps its Vite 8.3 name and content. (Measured on Rolldown 1.3.4: that optimization
+        // is skipped once any group is declared, so either group alone already restores both chunks; turning the optimization
+        // off instead reshapes other chunks of the student shell.) The bundle guard stays the end-to-end check; the config's
+        // shape is pinned by scripts/vite-chunk-groups.bgv84.test.ts. Never add a group whose name is not on NEVER_REMAP.
+        codeSplitting: {
+          groups: [
+            { name: 'rolldown-runtime', test: /^\0rolldown[\\/]runtime\.js$/, priority: 2 },
+            { name: 'react', test: /[\\/]node_modules[\\/]react[\\/](index\.js|cjs[\\/]react\.production\.js)$/, priority: 1 },
+          ],
+        },
+      },
     },
   },
 })
