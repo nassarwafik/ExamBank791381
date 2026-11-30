@@ -48,3 +48,36 @@
 .eb-lesson-repeat-toggle{ display:flex; align-items:center; gap:var(--eb-space-2); min-height:44px; }
 .eb-lesson-repeat-toggle input{ width:20px; height:20px; margin:0; }
 .eb-lesson-repeat p{ margin:0; }
+/* Tadris+ TU12 — «تقرير التقدّم»: the button beside «متابعة الطلاب», the report in its dialog, and the print view (the report alone). */
+.eb-tu-timeline-head{ display:flex; align-items:center; justify-content:space-between; gap:var(--eb-space-2); flex-wrap:wrap; }
+.eb-pr-controls{ display:flex; flex-wrap:wrap; align-items:flex-end; gap:var(--eb-space-2); }
+.eb-pr-controls label{ display:flex; flex-direction:column; gap:var(--eb-space-1); }
+.eb-pr-private{ margin:var(--eb-space-2) 0; }
+.eb-pr{ display:flex; flex-direction:column; gap:var(--eb-space-3); }
+.eb-pr-head h3{ margin:0; font-size:var(--eb-fs-18, 1.125rem); }
+.eb-pr-head p{ margin:var(--eb-space-1) 0 0; color:var(--eb-text-muted); }
+.eb-pr-summary{ display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:var(--eb-space-2); margin:0; }
+.eb-pr-summary > div{ border:1px solid var(--eb-line); border-radius:var(--eb-r); padding:var(--eb-space-2); }
+.eb-pr-summary dt{ font-size:var(--eb-fs-13, .8125rem); color:var(--eb-text-muted); }
+.eb-pr-summary dd{ margin:var(--eb-space-1) 0 0; font-weight:600; }
+.eb-pr-lessons{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:var(--eb-space-3); }
+.eb-pr-lesson h4{ margin:0 0 var(--eb-space-1); font-size:var(--eb-fs-16); }
+.eb-pr-note{ margin:0 0 var(--eb-space-1); }
+.eb-pr-table{ width:100%; border-collapse:collapse; font-size:var(--eb-fs-14, .875rem); }
+.eb-pr-table th, .eb-pr-table td{ border:1px solid var(--eb-line); padding:var(--eb-space-1) var(--eb-space-2); text-align:start; vertical-align:top; }
+.eb-pr-table thead th{ background:var(--eb-surface-2, transparent); }
+.eb-pr-table tbody th{ font-weight:500; }
+@media (max-width: 767px){ .eb-pr-table{ display:block; overflow-x:auto; } }
+@media print{
+  html.eb-printing-report body > :not(.eb-dialog-root){ display:none !important; }
+  html.eb-printing-report .eb-dialog-backdrop,
+  html.eb-printing-report .eb-dialog-head,
+  html.eb-printing-report .eb-dialog-foot,
+  html.eb-printing-report .eb-pr-controls,
+  html.eb-printing-report .eb-pr-private{ display:none !important; }
+  html.eb-printing-report .eb-dialog-root,
+  html.eb-printing-report .eb-progress-report-dialog,
+  html.eb-printing-report .eb-progress-report-dialog .eb-dialog-body{ position:static !important; inset:auto !important; transform:none !important; max-height:none !important; max-width:none !important; width:auto !important; overflow:visible !important; box-shadow:none !important; border:0 !important; background:#fff !important; color:#000 !important; }
+  html.eb-printing-report .eb-pr-lesson{ break-inside:avoid; }
+  html.eb-printing-report .eb-pr-table{ display:table; }
+}

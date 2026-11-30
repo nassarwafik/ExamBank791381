@@ -4,20 +4,21 @@ import { TASK_STATE, type TaskState } from "./taskState";
 import { teacherFetchJson } from "../teacherFetch";
 import type { LessonRosterStudent } from "./LazyTutoringLessons";
 import { lessonWhen } from "./lessonTime";
+import ProgressReportDialog from "./ProgressReportDialog";   // Tadris+ TU12
 
 // Tadris+ TU4 — «متابعة الطلاب»: one student's path through the lessons of a tutoring class (GET /api/tutoring-timeline), for the teacher
 // (docs/enterprise-individual-tutoring-tu-plan.md §3.5, §10). A tab per student; each lesson with its tasks; each task with the chain of
 // that student's attempts (mark, grading status, the round it revised) and the open «إرجاع للتعديل». An attempt opens in the grading page.
 // Everything shown is the server's answer; nothing here computes a mark.
-type ChainAttempt = { attemptNumber: number; submittedAt: string; score: number; totalMarks: number; percentage: number; gradingStatus: "final" | "pendingReview" | "notSubmitted"; revisionOf?: number; revisionRound?: number };
-type Task = { assignmentId: string; missing?: true; title?: string; status?: string; state?: TaskState; round?: number; attempts?: ChainAttempt[]; openRevision?: { round: number; fromAttempt: number; questionCount: number } };
-type TimelineLesson = { lessonId: string; title: string; scheduledAt: string; status: "planned" | "done" | "cancelled"; tasks: Task[]; studentNote?: string };
+export type ChainAttempt = { attemptNumber: number; submittedAt: string; score: number; totalMarks: number; percentage: number; gradingStatus: "final" | "pendingReview" | "notSubmitted"; revisionOf?: number; revisionRound?: number };
+export type Task = { assignmentId: string; missing?: true; title?: string; status?: string; state?: TaskState; round?: number; attempts?: ChainAttempt[]; openRevision?: { round: number; fromAttempt: number; questionCount: number } };
+export type TimelineLesson = { lessonId: string; title: string; scheduledAt: string; status: "planned" | "done" | "cancelled"; tasks: Task[]; studentNote?: string };
 type Load = { status: "loading" } | { status: "error"; error: string } | { status: "ready"; lessons: TimelineLesson[] };
 
 const fmtMark = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/0$/, ""));
 
-export default function StudentTimeline({ token, classId, students, refreshKey, onOpenReview }: {
-  token: string; classId: string; students: LessonRosterStudent[]; refreshKey?: number;
+export default function StudentTimeline({ token, classId, className = "", students, refreshKey, onOpenReview }: {
+  token: string; classId: string; className?: string; students: LessonRosterStudent[]; refreshKey?: number;
   onOpenReview?: (assignmentId: string, studentId: string, attemptNumber: number) => void;
 }) {
   const people = students.filter(s => !s.archived);
@@ -25,6 +26,7 @@ export default function StudentTimeline({ token, classId, students, refreshKey, 
   const current = people.some(s => s.userId === studentId) ? studentId : people[0]?.userId || "";
   const [load, setLoad] = useState<Load>({ status: "loading" });
   const [retry, setRetry] = useState(0);
+  const [reporting, setReporting] = useState(false);
   // Reads the selected student's timeline; an answer for a student (or class) no longer shown is ignored.
   useEffect(() => {
     if (!current) return;
@@ -38,7 +40,10 @@ export default function StudentTimeline({ token, classId, students, refreshKey, 
   const pick = (id: string) => { if (id === current) return; setLoad({ status: "loading" }); setStudentId(id); };
   return (
     <section className="eb-tu-timeline" aria-labelledby="eb-tu-timeline-title">
-      <h3 id="eb-tu-timeline-title">متابعة الطلاب</h3>
+      <div className="eb-tu-timeline-head">
+        <h3 id="eb-tu-timeline-title">متابعة الطلاب</h3>
+        {load.status === "ready" && load.lessons.length > 0 && <button type="button" className="eb-button is-small" onClick={() => setReporting(true)}>تقرير التقدّم</button>}
+      </div>
       {people.length > 1 && <div className="eb-segmented eb-tu-students" role="group" aria-label="اختر الطالب">
         {people.map(s => <button key={s.userId} type="button" aria-pressed={s.userId === current} onClick={() => pick(s.userId)}>{s.displayName}</button>)}
       </div>}
@@ -74,6 +79,7 @@ export default function StudentTimeline({ token, classId, students, refreshKey, 
           </li>
         ))}
       </ol>}
+      {reporting && load.status === "ready" && <ProgressReportDialog studentName={people.find(s => s.userId === current)?.displayName || ""} className={className} lessons={load.lessons} onClose={() => setReporting(false)} />}
     </section>
   );
 }

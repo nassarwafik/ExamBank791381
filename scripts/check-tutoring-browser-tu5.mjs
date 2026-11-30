@@ -35,7 +35,9 @@
 //  16. TU9: a task with a parametric question is returned; the teacher reads «سيعدّل الطالب على الأرقام نفسها»; inside the revision the
 //      accepted parametric question shows the ORIGINAL attempt's numbers;
 //  17. TU10: «تتكرر أسبوعيًا» — the teacher creates a weekly series of 3 lessons from the dialog (its hint, axe, touch targets and dark
-//      checked); the panel lists «الحصة n من 3», the server stores 3 lessons a week apart, and the student sees them in «حصصي».
+//      checked); the panel lists «الحصة n من 3», the server stores 3 lessons a week apart, and the student sees them in «حصصي»;
+//  19. TU12: «تقرير التقدّم» opens from «متابعة الطلاب» (desktop and phone: no overflow, axe, touch targets), sums the student's work, and
+//      in the print view the report is ALL that shows (the app around it is hidden).
 //
 // Tools are measuring instruments, not project dependencies: PLAYWRIGHT_CORE_DIR and AXE_CORE_DIR each name a directory whose
 // node_modules holds playwright-core / axe-core; CHROMIUM_PATH the browser. Output: HARNESS_OUT/<LABEL>/record.json (+ screenshots).
@@ -641,6 +643,34 @@ const flushLocal = page => page.waitForTimeout(400);
   const seen = await s.page.locator(".eb-sp-lesson", { hasText: TITLE7 }).count();
   check("series " + at, seen === 3, "the student sees the three lessons in «حصصي» (" + seen + ")");
   await s.ctx.close();
+}
+
+// D9 — TU12: «تقرير التقدّم», for the teacher, on the desktop and the phone; the print view shows the report alone.
+for (const vp of [deepVp, VIEWPORTS.find(v => v.key === "390")].filter(Boolean)) {
+  const at = "@" + vp.key + " (TU12 report)";
+  console.log("progress report " + at);
+  const { ctx, page } = await openClass(vp);
+  await page.locator(".eb-tu-timeline").getByRole("button", { name: "تقرير التقدّم" }).click();
+  const dialog = page.getByRole("dialog", { name: /^تقرير التقدّم: / });
+  await dialog.waitFor({ timeout: 15000 });
+  const summary = (await dialog.getByTestId("pr-summary").innerText()).replace(/\s+/g, " ");
+  check("report " + at, /الحصص/.test(summary) && /المهام \d+ · سلّم منها \d+/.test(summary) && /جولات التعديل \d+/.test(summary), "the summary counts lessons, tasks and revision rounds («" + summary.slice(0, 90) + "»)");
+  check("report " + at, await dialog.locator(".eb-pr-table").count() > 0, "the lessons' tasks are listed in tables");
+  await shot(page, "teacher-report-" + vp.key);
+  await screen(page, vp, "report dialog " + at, ".eb-dialog");
+  if (vp === deepVp) {
+    await page.evaluate(() => document.documentElement.classList.add("eb-printing-report"));
+    await page.emulateMedia({ media: "print" });
+    const shown = await page.evaluate(() => {
+      const visible = el => !!el && getComputedStyle(el).display !== "none" && el.getBoundingClientRect().height > 0;
+      const others = [...document.body.children].filter(el => !el.classList.contains("eb-dialog-root"));
+      return { report: visible(document.querySelector(".eb-pr")), others: others.filter(visible).length, controls: visible(document.querySelector(".eb-pr-controls")), foot: visible(document.querySelector(".eb-dialog-foot")) };
+    });
+    check("report print " + at, shown.report && !shown.others && !shown.controls && !shown.foot, "in the print view only the report shows (" + JSON.stringify(shown) + ")");
+    await shot(page, "teacher-report-print-" + vp.key);
+    await page.emulateMedia({ media: "screen" });
+  }
+  await ctx.close();
 }
 
 await browser.close();
