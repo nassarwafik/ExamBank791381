@@ -68,9 +68,10 @@ function normalizeNet2Action(raw, config) {
         case "switch.command":
         case "router.command": {
             const want = raw.type === "host.command" ? (0, net2Model_1.isHostKind)(d.kind) : raw.type === "switch.command" ? d.kind === "switch" : d.kind === "router";
-            if (!exact(raw, ["type", "deviceId", "command"]) || !want || typeof raw.command !== "string" || raw.command.length > net2Model_1.NET2_LIMITS.commandChars)
+            const g2 = raw.type === "switch.command" && exact(raw, ["type", "deviceId", "command", "grammar"]) && raw.grammar === 2;
+            if (!(g2 || exact(raw, ["type", "deviceId", "command"])) || !want || typeof raw.command !== "string" || raw.command.length > net2Model_1.NET2_LIMITS.commandChars)
                 return bad;
-            return { ok: true, action: { type: raw.type, deviceId: id, command: raw.command } };
+            return { ok: true, action: g2 ? { type: "switch.command", deviceId: id, command: raw.command, grammar: 2 } : { type: raw.type, deviceId: id, command: raw.command } };
         }
         case "host.wifiConnect":
             if (!exact(raw, ["type", "deviceId", "ssid", "passphrase"]) || !adapters.includes("wlan0") || !(0, net2Model_1.isSsid)(raw.ssid) || !(raw.passphrase === "" || (0, net2Model_1.isWpaPassphrase)(raw.passphrase)))
@@ -146,7 +147,12 @@ function createNet2Runtime(config) {
     const rt = { devices, switches, routers, ops: (0, net2Network_1.emptyOps)(), transcripts };
     return { ...rt, ops: (0, net2Network_1.reconcile)(config, runtimeDevices(rt), rt.ops) };
 }
-const entry = (input, prompt, r) => ({ input, prompt, result: r.hint === undefined ? { status: r.status, output: r.output } : { status: r.status, output: r.output, hint: r.hint } });
+const entry = (input, prompt, r) => {
+    const result = r.hint === undefined ? { status: r.status, output: r.output } : { status: r.status, output: r.output, hint: r.hint };
+    if ("suggestion" in r && r.suggestion !== undefined)
+        result.suggestion = r.suggestion;
+    return { input, prompt, result };
+};
 const pushT = (rt, id, e) => ({ ...rt.transcripts, [id]: [...(rt.transcripts[id] ?? []), e] });
 const settle = (rt, config) => ({ ...rt, ops: (0, net2Network_1.reconcile)(config, runtimeDevices(rt), rt.ops) });
 const afterTraffic = (rt, ops, config) => (JSON.stringify(ops.portSecurity) === JSON.stringify(rt.ops.portSecurity) ? { ...rt, ops: (0, net2Network_1.canonicalOps)(ops) } : settle({ ...rt, ops }, config));
@@ -161,7 +167,7 @@ function applyNet2Action(rt, a, config) {
             const s = rt.switches[a.deviceId];
             if (!s)
                 return rt;
-            const prompt = (0, net2SwitchCli_1.switchPrompt)(s), r = (0, net2SwitchCli_1.executeSwitchCommand)(s, a.command, (0, net2Network_1.switchContext)(net(), a.deviceId));
+            const prompt = (0, net2SwitchCli_1.switchPrompt)(s), r = (0, net2SwitchCli_1.executeSwitchCommand)(s, a.command, (0, net2Network_1.switchContext)(net(), a.deviceId), a.grammar ?? 1);
             const switches = { ...rt.switches, [a.deviceId]: r.session };
             if (r.result.changed && (0, net2Model_1.securePortCount)(Object.values(switches).map(x => x.state)) > net2Model_1.NET2_LIMITS.securePorts)
                 return { ...rt, transcripts: pushT(rt, a.deviceId, entry(a.command, prompt, { status: "invalid", output: ["% Port Security limit reached in this simulator (" + net2Model_1.NET2_LIMITS.securePorts + " secure ports per topology)."], hint: "تجاوزت الحد الأقصى لعدد منافذ Port Security في هذا المخطط." })) };
@@ -231,7 +237,7 @@ function net2Prompts(rt) {
 function net2Modes(rt) {
     const out = {};
     for (const id of Object.keys(rt.switches).sort())
-        out[id] = rt.switches[id].mode;
+        out[id] = rt.switches[id].selectedRange ? net2SwitchCli_1.SWITCH2_RANGE_MODE : rt.switches[id].mode;
     for (const id of Object.keys(rt.routers).sort())
         out[id] = rt.routers[id].mode;
     return out;
