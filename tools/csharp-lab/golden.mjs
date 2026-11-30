@@ -136,6 +136,7 @@ const V11_SOURCE = "struct Point { public int X; public int Y; public Point(int 
 // V12: methods and functions — by value, ref, out (declared in the call), a recursion
 const V12_SOURCE = "class Program\n{\n    static int Max(int x, int y)\n    {\n        if (x > y) return x;\n        return y;\n    }\n    static void Swap(ref int a, ref int b)\n    {\n        int t = a;\n        a = b;\n        b = t;\n    }\n    static void Split(int n, out int tens, out int ones)\n    {\n        tens = n / 10;\n        ones = n % 10;\n    }\n    static int Fact(int n)\n    {\n        if (n <= 1) return 1;\n        return n * Fact(n - 1);\n    }\n    static void Main()\n    {\n        int a = 3, b = 7;\n        int m = Max(a, 5);\n        Swap(ref a, ref b);\n        Split(42, out int t, out var o);\n        int f = Fact(3);\n        Console.WriteLine(m + \" \" + a + \" \" + b + \" \" + t + o + \" \" + f);\n    }\n}";
 const CE7_SOURCE = "static void Main()\n{\n    int[] a = { 3, 1, 2 };\n    for (int j = 0; j < 2; j++)\n        if (a[j] > a[j + 1]) { int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t; }\n    int i = 1;\n    Console.Write(a[i - 1] + \"\" + a[1 + i] + a[i * 2] + a[i + i] + a[0]);\n    int[,] g = new int[2, 2];\n    int c = 1;\n    i = 0;\n    g[i + 1, c] = 4;\n    Console.WriteLine(\" \" + g[1, 1]);\n}";
+const CE8A_SOURCE = "static int F(int x) { return x; }\nstatic void Main()\n{\n    int[] a = { 5, 3, 8, 1, 9 };\n    int n = a.Length, i = 1, j = 2, lo = 0, hi = 4;\n    int[] أرقام = { 7, 6 };\n    Console.Write(a[i + j] + \" \" + a[n - i - 1] + \" \" + a[(lo + hi) / 2] + \" \" + a[a.Length - 1] + \" \" + a[i * 2] + \" \" + a[F(i)] + \" \" + a[0] + \" \" + أرقام[i] + \" \" + a[j + 1]);\n    Console.WriteLine();\n}";
 const BEYOND = [
   { name: "foreach, List<T>, LINQ, string interpolation", stdin: "",
     source: "static void Main()\n{\n    var list = new List<int> { 4, 1, 3 };\n    int sum = 0;\n    foreach (var x in list) sum += x;\n    Console.WriteLine($\"{sum} {list.Where(v => v > 1).Count()} {string.Join(\",\", list.OrderBy(v => v))}\");\n}",
@@ -300,6 +301,26 @@ const BEYOND = [
   { name: "CE7 without offsets (an older page): the same program gives the plain names only", stdin: "", options: { rich: true },
     source: CE7_SOURCE,
     check: (t) => t.status === "success" && t.stdout === "13331 4\n" && JSON.stringify(t.pointers) === JSON.stringify([["a", "j"]]) },
+  // CE8a (docs/enterprise-csharp-editor-review-ce.md §18): with `exprs`, a wider index as written — a[i + j] «i+j», a[n - i - 1]
+  // «n-i-1», a[(lo + hi) / 2] «(lo+hi)/2», a[a.Length - 1] «a.Length-1», a[i * 2] «i*2»; not a[F(i)], a[0]. And a name the page cannot
+  // read (أرقام) is never written — before CE8a it was, and the page refused the whole trace
+  { name: "CE8a exprs: i+j, n-i-1, (lo+hi)/2, a.Length-1, i*2, j+1; not F(i), a[0], nor the array أرقام", stdin: "", options: { rich: true, offsets: true, exprs: true },
+    source: CE8A_SOURCE,
+    check: (t) => t.status === "success" && t.stdout === "1 1 8 9 8 3 5 6 1\n"
+      && JSON.stringify(t.pointers) === JSON.stringify([["a", "i+j"], ["a", "n-i-1"], ["a", "(lo+hi)/2"], ["a", "a.Length-1"], ["a", "i*2"], ["a", "j+1"]]) },
+  { name: "CE8a without exprs (a CE7 page): «j+1» only; the array أرقام never written", stdin: "", options: { rich: true, offsets: true },
+    source: CE8A_SOURCE,
+    check: (t) => t.status === "success" && JSON.stringify(t.pointers) === JSON.stringify([["a", "j+1"]]) },
+  { name: "CE8a rich only (an older page): a plain name a page cannot read (أرقام[i]) is not written either", stdin: "", options: { rich: true },
+    source: CE8A_SOURCE,
+    check: (t) => t.status === "success" && (t.pointers || []).every(p => p.every(x => /^[A-Za-z_][A-Za-z0-9_]*$/.test(x))) },
+  // CE8d (§18): the visual run counts its input as «تشغيل» does (CE6d)
+  { name: "CE8d the visual run says how the program used its input: 2 of 3 lines", stdin: "5\n7\n9\n", options: { rich: true },
+    source: "static void Main()\n{\n    int a = int.Parse(Console.ReadLine());\n    int b = int.Parse(Console.ReadLine());\n    Console.WriteLine(a + b);\n}",
+    check: (t) => t.status === "success" && t.stdout === "12\n" && JSON.stringify(t.input) === JSON.stringify({ lines: 3, read: 2, missed: 0, chars: false }) },
+  { name: "CE8d a line asked for that was not given is counted; a compile error has no count", stdin: "1\n", options: { rich: true },
+    source: "static void Main()\n{\n    string x = Console.ReadLine();\n    string y = Console.ReadLine();\n    Console.WriteLine(x + (y == null ? \"-\" : y));\n}",
+    check: (t) => t.status === "success" && t.stdout === "1-\n" && JSON.stringify(t.input) === JSON.stringify({ lines: 1, read: 1, missed: 1, chars: false }) },
   { name: "V9 without rich: no evals, no types, no digits, and a 2D array stays a value", stdin: "",
     source: "static void Main()\n{\n    int n = 12;\n    int[,] g = new int[1, 2];\n    if (n % 10 > 1) g[0, 1] = n / 10;\n    Console.WriteLine(g[0, 1]);\n}",
     check: (t, steps) => t.status === "success" && t.stdout === "1\n" && !("digits" in t) && !("pointers" in t)

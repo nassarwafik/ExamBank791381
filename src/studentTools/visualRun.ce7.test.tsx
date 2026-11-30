@@ -23,9 +23,12 @@ describe("CE7 — the reader", () => {
     const pointers = [["a", "j"], ["a", "j+1"], ["a", "i-1"], ["g", "i+1", "j"], ["a", "k+99"]];
     expect(readDsTrace(trace(pointers), undefined, true)!.pointers).toEqual(pointers);
   });
-  it("anything else is unreadable: spaces, 0, 100, «1+i», j*2, two names, an array that is not a plain name; and never without rich", () => {
-    for (const bad of [["a", "j + 1"], ["a", "j+0"], ["a", "j+100"], ["a", "1+j"], ["a", "j*2"], ["a", "i+j"], ["a+1", "i"], ["a", "j+01"], ["a", "+1"], ["a", "j+-1"]])
+  it("anything else is unreadable: spaces, a leading zero, a sign alone, an array that is not a plain name; and never without rich", () => {
+    // CE8a (§18) widened the index on purpose: «j+0», «j+100», «1+j», «j*2», «i+j» are read now (visualRun.ce8a.test.tsx)
+    for (const bad of [["a", "j + 1"], ["a+1", "i"], ["a", "j+01"], ["a", "+1"], ["a", "j+-1"], ["أ", "i"]])
       expect(readDsTrace(trace([bad]), undefined, true)).toBeNull();
+    for (const wider of [["a", "j+0"], ["a", "j+100"], ["a", "1+j"], ["a", "j*2"], ["a", "i+j"]])
+      expect(readDsTrace(trace([wider]), undefined, true)!.pointers).toEqual([wider]);
     expect(readDsTrace(trace([["a", "j+1"]]))).toBeNull();
   });
 });

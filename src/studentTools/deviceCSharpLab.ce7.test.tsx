@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, waitFor } from "@testing-library/react";
 import { deviceCSharpTrace, DESKTOP_QUERY, resetDeviceLabForTests } from "./deviceCSharpLab";
 
-// CE7 (docs/enterprise-csharp-editor-review-ce.md §17) — the page asks the lab's recorder for the indexes «j+1» / «i-1» (`offsets`),
+// CE7 / CE8a (§17, §18) — the page asks the lab's recorder for the indexes «j+1» / «i-1» (`offsets`) and «i+j» (`exprs`),
 // because it reads them; the lab writes them only when asked, so an older page (which would refuse them) never gets one. And what
 // the lab answers reaches the trace.
 
@@ -33,7 +33,7 @@ describe("CE7 — the visual run asks for offsets", () => {
       await waitFor(() => expect(labWindow().postMessage).toHaveBeenCalled());
       const sent = labWindow().postMessage.mock.calls[0][0] as { id: string; type: string; options: string };
       expect(sent.type).toBe("trace");
-      expect(JSON.parse(sent.options)).toEqual({ rich: true, offsets: true, ...(inside ? { inside: true } : {}) });
+      expect(JSON.parse(sent.options)).toEqual({ rich: true, offsets: true, exprs: true, ...(inside ? { inside: true } : {}) });
       fromLab({ type: "result", id: sent.id, result: { status: "success", stdout: "", stderr: "", pointers: [["a", "j"], ["a", "j+1"]],
         steps: [{ line: 1, note: "", frames: [{ name: "Main", vars: [] }], objs: [], out: "" }] } });
       expect((await pending).trace!.pointers).toEqual([["a", "j"], ["a", "j+1"]]);

@@ -1,4 +1,5 @@
 import { DS_LIMITS, readDsTrace, type DsTrace } from "../learning/activities/ds";
+import type { InputUse } from "./csharpToolRun";
 
 // Visual lab V3 (docs/enterprise-csharp-visual-lab-plan.md §11) — the teacher's «تشغيل مرئي»: what the on-device lab's trace recorder
 // (tools/csharp-lab/Tracer.cs, phase V2) returns, read STRICTLY into the very shape the course's «تتبّع البرنامج على مبنى المعطيات»
@@ -16,7 +17,9 @@ export const LAB_TRACE_LIMITS = { steps: 5000, lines: 1000 } as const;
 export type LabTraceStatus = "success" | "compile-error" | "runtime-error" | "output-limit" | "step-limit" | "timeout" | "trace-unsupported" | "internal-error";
 /** Visual lab V4: `inside` = «اكشف الداخل» (the book's Stack<T> / Queue<T> recorded as objects with their Node<T> chain). */
 export type LabTraceOptions = { inside?: boolean };
-export type LabTraceResult = { status: LabTraceStatus; stdout: string; stderr: string; trace: DsTrace | null; clipped: boolean };
+/** CE8c / CE8d (§18), from the lab on this device only: `input` — how the recorded program used its input; `compileMs` / `runMs` — how
+ *  long compiling took, and running with every step recorded. */
+export type LabTraceResult = { status: LabTraceStatus; stdout: string; stderr: string; trace: DsTrace | null; clipped: boolean; input?: InputUse; compileMs?: number; runMs?: number };
 
 const STATUSES: ReadonlySet<string> = new Set(["success", "compile-error", "runtime-error", "output-limit", "step-limit", "timeout", "trace-unsupported", "internal-error"]);
 const ELLIPSIS = "…";

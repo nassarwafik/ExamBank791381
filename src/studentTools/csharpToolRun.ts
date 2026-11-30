@@ -11,7 +11,8 @@ import type { LabTraceOptions, LabTraceResult } from "./labTrace";
 export type InputUse = { lines: number; read: number; missed: number; chars: boolean };
 /** A run's result as the tool bar's editor gets it: the shared result, plus — from this device's lab only — how the input was used.
  *  Never part of the shared contract (CodeExecutionResult), which grading uses. */
-export type ToolRunResult = CodeExecutionResult & { input?: InputUse };
+/** CE8c (§18): `compileMs` — how long this device's lab took to compile the program (the shared `durationMs` is the program's own run). */
+export type ToolRunResult = CodeExecutionResult & { input?: InputUse; compileMs?: number };
 
 export type CSharpToolRunner = {
   run(source: string, stdin: string, signal?: AbortSignal): Promise<ToolRunResult>;
