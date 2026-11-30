@@ -135,6 +135,7 @@ for (const c of cases) {
 const V11_SOURCE = "struct Point { public int X; public int Y; public Point(int x, int y) { X = x; Y = y; } }\nstruct Seg { public Point A; public Point B; }\nclass Shape { public string Name = \"box\"; public Point Pos; public Point[] Corners = new Point[2]; }\nclass Counter\n{\n    public static int Made;\n    public static List<Shape> All = new List<Shape>();\n    static Counter() { Console.WriteLine(\"init\"); }\n    public static void Add(Shape s) { Made++; All.Add(s); }\n}\nclass Program\n{\n    static int total = 5;\n    static int[] marks = new int[3];\n    static void Main()\n    {\n        Console.WriteLine(\"start\");\n        Point p = new Point(1, 2);\n        Point q = p;\n        q.X = 9;\n        Seg seg = new Seg { A = p, B = q };\n        Shape s = new Shape();\n        s.Pos = q;\n        s.Corners[1] = new Point(3, 4);\n        Counter.Add(s);\n        total = total + Counter.Made;\n        marks[0] = 7;\n        Console.WriteLine(p.X + \" \" + q.X + \" \" + total);\n    }\n}";
 // V12: methods and functions — by value, ref, out (declared in the call), a recursion
 const V12_SOURCE = "class Program\n{\n    static int Max(int x, int y)\n    {\n        if (x > y) return x;\n        return y;\n    }\n    static void Swap(ref int a, ref int b)\n    {\n        int t = a;\n        a = b;\n        b = t;\n    }\n    static void Split(int n, out int tens, out int ones)\n    {\n        tens = n / 10;\n        ones = n % 10;\n    }\n    static int Fact(int n)\n    {\n        if (n <= 1) return 1;\n        return n * Fact(n - 1);\n    }\n    static void Main()\n    {\n        int a = 3, b = 7;\n        int m = Max(a, 5);\n        Swap(ref a, ref b);\n        Split(42, out int t, out var o);\n        int f = Fact(3);\n        Console.WriteLine(m + \" \" + a + \" \" + b + \" \" + t + o + \" \" + f);\n    }\n}";
+const CE7_SOURCE = "static void Main()\n{\n    int[] a = { 3, 1, 2 };\n    for (int j = 0; j < 2; j++)\n        if (a[j] > a[j + 1]) { int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t; }\n    int i = 1;\n    Console.Write(a[i - 1] + \"\" + a[1 + i] + a[i * 2] + a[i + i] + a[0]);\n    int[,] g = new int[2, 2];\n    int c = 1;\n    i = 0;\n    g[i + 1, c] = 4;\n    Console.WriteLine(\" \" + g[1, 1]);\n}";
 const BEYOND = [
   { name: "foreach, List<T>, LINQ, string interpolation", stdin: "",
     source: "static void Main()\n{\n    var list = new List<int> { 4, 1, 3 };\n    int sum = 0;\n    foreach (var x in list) sum += x;\n    Console.WriteLine($\"{sum} {list.Where(v => v > 1).Count()} {string.Join(\",\", list.OrderBy(v => v))}\");\n}",
@@ -289,6 +290,16 @@ const BEYOND = [
     source: "static void Main()\n{\n    string s = \"abc\";\n    for (int i = 0; i < s.Length; i++) Console.Write(s[i]);\n}",
     check: (t, steps) => t.status === "success" && t.stdout === "abc" && JSON.stringify(t.pointers) === JSON.stringify([["s", "i"]])
       && steps.some(s => s.frames[0].types?.join(",") === "string,int") },
+  // CE7 (docs/enterprise-csharp-editor-review-ce.md §17): with `offsets`, an index a name and a whole number 1..99 is a pointer too —
+  // a[j + 1] «j+1», a[i - 1] «i-1», a[1 + i] «i+1» (one form), g[i + 1, c]; i * 2, i + i and a[0] are not; without `offsets`, as before
+  { name: "CE7 offsets: a[j] and a[j + 1] (a swap), a[i - 1], a[1 + i], g[i + 1, c]; not i * 2, i + i, a[0]", stdin: "", options: { rich: true, offsets: true },
+    source: CE7_SOURCE,
+    check: (t, steps) => t.status === "success" && t.stdout === "13331 4\n"
+      && JSON.stringify(t.pointers) === JSON.stringify([["a", "j"], ["a", "j+1"], ["a", "i-1"], ["a", "i+1"], ["g", "i+1", "c"]])
+      && steps.some(s => s.objs.find(o => o.k === "array")?.items.join(",") === "1,3,2") },
+  { name: "CE7 without offsets (an older page): the same program gives the plain names only", stdin: "", options: { rich: true },
+    source: CE7_SOURCE,
+    check: (t) => t.status === "success" && t.stdout === "13331 4\n" && JSON.stringify(t.pointers) === JSON.stringify([["a", "j"]]) },
   { name: "V9 without rich: no evals, no types, no digits, and a 2D array stays a value", stdin: "",
     source: "static void Main()\n{\n    int n = 12;\n    int[,] g = new int[1, 2];\n    if (n % 10 > 1) g[0, 1] = n / 10;\n    Console.WriteLine(g[0, 1]);\n}",
     check: (t, steps) => t.status === "success" && t.stdout === "1\n" && !("digits" in t) && !("pointers" in t)
