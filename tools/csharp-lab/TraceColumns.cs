@@ -7,7 +7,7 @@
 //     which may hold one), or is a reference to an object (shown «null» when it holds none: a chain's end) — the columns the
 //     automatic table shows;
 //   • the cells a[i] of the same pointers the recorder reports (Tracer.cs, rich + offsets + exprs) over one of its arrays or List<T>;
-//   • offered switched off: the number of items (`arr.Length`, `list.Count`), a plain field of the writer's class or struct
+//   • offered switched off: an array or a collection variable (its column shows only a null), the number of items (`arr.Length`, `list.Count`), a plain field of the writer's class or struct
 //     (`p.Age`, `this.Balance`), a static field of the writer's types (`Counter.Made`).
 // The page merges this with what the user chose, and, after a run, with what the recording proposes (specFor): a proposal here only
 // SAYS what may be shown, it never decides a value. Display only: nothing here reaches grading.
@@ -26,7 +26,7 @@ public static partial class Lab
 
     /// <summary>
     /// V23: the proposed columns of every traced method. `optionsJson`: { "entry"?: the method the run starts in (default: Main) }.
-    /// → { status: "ok", methods: [{ name, line, columns: [{ text, kind: param | var | cell | len | field | static, type, on }] }] }
+    /// → { status: "ok", methods: [{ name, line, columns: [{ text, kind: param | var | coll | cell | len | field | static, type, on }] }] }
     ///   | { status: "compile-error", stderr }   (the program as written does not compile: nothing is proposed)
     /// </summary>
     [JSExport]
@@ -82,6 +82,8 @@ public static partial class Lab
             // a plain value — and a reference to an object, which the automatic table shows when it is null (a chain's end:
             // `Node<int> pos` … `pos = null`, golden.mjs V23); an array or a collection is drawn, never null in a column of its own
             foreach (var (n, t, k) in variables) if (Plain(t) || MayShowNull(t)) Add(n, k, t, true);
+            // an array or a collection is drawn: its column shows only a null (`int[] left = null;` in a recursion) — offered off
+            foreach (var (n, t, _) in variables) if (!Plain(t) && !MayShowNull(t) && t.IsReferenceType) Add(n, "coll", t, false);
             foreach (var p in pointers)
             {
                 var v = variables.FirstOrDefault(x => x.Name == p[0]);

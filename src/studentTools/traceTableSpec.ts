@@ -34,10 +34,10 @@ export function mergeSpec(method: string, proposed: readonly TraceColumn[], save
 
 // ── V23: the columns the lab proposes BEFORE the run (tools/csharp-lab/TraceColumns.cs) — read strictly: anything malformed is no
 //    proposal at all (the panel says so; the table after a run proposes its own) ──
-export type LabColumnKind = "param" | "var" | "cell" | "len" | "field" | "static";
+export type LabColumnKind = "param" | "var" | "coll" | "cell" | "len" | "field" | "static";
 export type LabColumnsMethod = { name: string; line: number; columns: (TraceColumn & { kind: LabColumnKind; type: string })[] };
 export type LabColumnsResult = { status: "ok"; methods: LabColumnsMethod[] } | { status: "compile-error"; stderr: string } | { status: "unreadable" };
-const KINDS: readonly LabColumnKind[] = ["param", "var", "cell", "len", "field", "static"];
+const KINDS: readonly LabColumnKind[] = ["param", "var", "coll", "cell", "len", "field", "static"];
 export function readLabColumns(raw: unknown): LabColumnsResult {
   if (!isRec(raw)) return { status: "unreadable" };
   if (raw.status === "compile-error") return typeof raw.stderr === "string" ? { status: "compile-error", stderr: raw.stderr.slice(0, 20_000) } : { status: "unreadable" };
