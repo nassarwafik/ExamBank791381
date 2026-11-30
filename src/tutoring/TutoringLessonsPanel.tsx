@@ -214,7 +214,7 @@ export default function TutoringLessonsPanel({ token, classroom, classActive, st
           );
         })}
       </ol>}
-      {load.status === "ready" && lessons.length > 0 && can("assignments.assignment.view") && <StudentTimeline token={token} classId={classId} students={students} refreshKey={reviewRefreshKey} onOpenReview={onOpenReview} />}
+      {load.status === "ready" && lessons.length > 0 && can("assignments.assignment.view") && <StudentTimeline token={token} classId={classId} className={classroom.name} students={students} refreshKey={reviewRefreshKey} onOpenReview={onOpenReview} />}
       {editing && <LessonDialog key={(editing.lesson?.lessonId || "new") + editing.mode} mode={editing.mode} lesson={editing.lesson} students={students} busy={busy} error={dialogError}
         onClose={() => { setEditing(null); setDialogError(""); }} onSubmit={fields => void submitDialog(fields)} />}
       {shifting && <SeriesShiftDialog lesson={shifting} following={laterPlannedInSeries(lessons, shifting).length} busy={busy} error={dialogError}
