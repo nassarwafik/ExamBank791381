@@ -21,7 +21,9 @@ export type RecognitionNotification =
 
 /** Tadris+ TU7 — about an hour before a planned lesson of a tutoring class: the lesson's CURRENT title and time (the server re-reads it). */
 export type LessonReminderNotification = Common & { type: "lesson_reminder"; lessonId: string; lessonTitle: string; scheduledAt: string };
-export type NotificationItem = MessageNotification | AssignmentNotification | LearningMaterialNotification | ReviewNotification | RecognitionNotification | LessonReminderNotification;
+/** Tadris+ TU11 — a lesson cancelled or moved (`count` later lessons of its series with it); the lesson's CURRENT title and time. */
+export type LessonChangedNotification = Common & { type: "lesson_changed"; lessonId: string; lessonTitle: string; scheduledAt: string; change: "cancelled" | "moved"; count: number };
+export type NotificationItem = MessageNotification | AssignmentNotification | LearningMaterialNotification | ReviewNotification | RecognitionNotification | LessonReminderNotification | LessonChangedNotification;
 export type EventNotification = Exclude<NotificationItem, MessageNotification>;
 
 /** Tadris+ P7-B1 — `services.messages: false`: the student's teacher offers no messaging (the portal hides the entry). Absent on an
@@ -63,6 +65,11 @@ export function notificationItemOf(v: unknown): NotificationItem | null {
   if (type === "teacher_reaction") return str(o.postId) && REACTIONS.has(str(o.reaction)) ? { ...common, type, postId: str(o.postId), reaction: str(o.reaction) as ReactionId } : null;
   if (type === "teacher_note") return str(o.postId) ? { ...common, type, postId: str(o.postId), notePreview: str(o.notePreview) } : null;
   if (type === "lesson_reminder") return str(o.lessonId) ? { ...common, type, lessonId: str(o.lessonId), lessonTitle: str(o.lessonTitle), scheduledAt: str(o.scheduledAt) } : null;
+  if (type === "lesson_changed") {
+    const change = o.change === "cancelled" || o.change === "moved" ? o.change : null;
+    const count = typeof o.count === "number" && Number.isInteger(o.count) && o.count >= 0 && o.count <= 15 ? o.count : 0;
+    return str(o.lessonId) && change ? { ...common, type, lessonId: str(o.lessonId), lessonTitle: str(o.lessonTitle), scheduledAt: str(o.scheduledAt), change, count } : null;
+  }
   return null;
 }
 

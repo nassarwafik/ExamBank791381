@@ -21,13 +21,13 @@ export function localInputToIso(value: string): string {
  * Tadris+ TU10 — «تتكرر أسبوعيًا»: `count` ISO instants, one a week from a datetime-local value, on THIS device's calendar, so the lesson
  * keeps its local day and hour across a daylight-saving change. [] for an empty or unreadable value. The server checks the spacing.
  */
-export function weeklyTimes(value: string, count: number): string[] {
+export function weeklyTimes(value: string, count: number, everyWeeks: 1 | 2 = 1): string[] {
   if (!value) return [];
   const first = new Date(value);
   if (Number.isNaN(first.getTime())) return [];
   const out: string[] = [];
   for (let i = 0; i < count; i++) {
-    const d = new Date(first.getFullYear(), first.getMonth(), first.getDate() + 7 * i, first.getHours(), first.getMinutes());
+    const d = new Date(first.getFullYear(), first.getMonth(), first.getDate() + 7 * everyWeeks * i, first.getHours(), first.getMinutes());
     out.push(d.toISOString());
   }
   return out;

@@ -34,7 +34,7 @@ const ROUTE_CAPABILITIES = Object.freeze({
   // Tadris+ TU1 — the lessons of a tutoring class are class organisation: reading them is viewing the class, every change is managing
   // it (no new capability, so no teacher loses or gains anything by this phase).
   "manage-tutoring-lessons.js": { GET: "classes.class.view", create: "classes.class.manage", update: "classes.class.manage", setstatus: "classes.class.manage",
-    linkassignment: "classes.class.manage", unlinkassignment: "classes.class.manage", "*": "classes.class.manage" },
+    linkassignment: "classes.class.manage", unlinkassignment: "classes.class.manage", cancelseriesfrom: "classes.class.manage", shiftseriesfrom: "classes.class.manage", "*": "classes.class.manage" },
   // Tadris+ TU4 — one student's path through the lessons, with the marks of each attempt: seeing assignments (read only).
   "tutoring-timeline.js": { GET: "assignments.assignment.view", "*": "assignments.assignment.view" },
   "student-profile-photo.js": { GET: "students.student.view", "*": "students.student.edit" },

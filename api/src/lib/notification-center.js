@@ -29,7 +29,7 @@ const { listStreamIds, combineCounts, UNREAD_DISPLAY_CAP } = require("./message-
 const { classCanSeeLearningModule } = require("./class-learning-materials");
 const { offersCourse } = require("./student-classes");
 const { isTutoringClass } = require("./class-type");
-const { isLessonDocument, lessonBlobName } = require("./tutoring-lessons");
+const { isLessonDocument, lessonBlobName, lessonChangeStillTrue } = require("./tutoring-lessons");
 const registry = require("./learning-materials-registry");
 const { normalizeClassStatus } = require("./class-lifecycle");
 const { recentNotifications, studentStreams, loadStreamMarkers, unreadSummary } = require("./student-notifications");
@@ -135,6 +135,17 @@ async function projectEvent(container, ctx, stream, ev, unread, deps) {
     const lesson = await (deps.downloadJsonOrNull || downloadJsonOrNull)(container, lessonBlobName(ev.classId, ev.lessonId)).catch(() => null);
     if (!isLessonDocument(lesson, ev.classId) || lesson.status !== "planned") return null;
     return { ...base, lessonId: ev.lessonId, lessonTitle: String(lesson.title || ""), scheduledAt: String(lesson.scheduledAt || "") };
+  }
+  // Tadris+ TU11 — a lesson change is shown only while the lesson (the first of the change) is still in one of the student's OPEN tutoring
+  // classes AND still in the state the event announced: cancelled, or planned at the very time it was moved to (a lesson restored, or
+  // moved again, no longer shows the older event: the newer one says what is true now).
+  if (ev.type === "lesson_changed") {
+    if (stream.scope !== "student") return null;
+    const open = ctx.openClasses.find(c => c.classId === ev.classId);
+    if (!open || !isTutoringClass(open.classroom)) return null;
+    const lesson = await (deps.downloadJsonOrNull || downloadJsonOrNull)(container, lessonBlobName(ev.classId, ev.lessonId)).catch(() => null);
+    if (!isLessonDocument(lesson, ev.classId) || !lessonChangeStillTrue(lesson, ev)) return null;
+    return { ...base, lessonId: ev.lessonId, lessonTitle: String(lesson.title || ""), scheduledAt: String(lesson.scheduledAt || ""), change: ev.change, count: ev.count };
   }
   // Recognition events belong to the post's owner (their personal stream); they are not assignment events.
   if (ev.type === "teacher_reaction") return { ...base, postId: ev.postId, reaction: ev.reaction };

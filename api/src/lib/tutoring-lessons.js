@@ -16,6 +16,11 @@
 // at 17:00 across a daylight-saving change) and checked here: 2 to LIMITS.seriesCount times, in order, each 7 days (± 1 hour) after the
 // one before.
 //
+// TU11 — a series can also be «كل أسبوعين» (series.everyWeeks: 2; absent means weekly). And two actions act on «this lesson and the ones
+// after it» of a series — the PLANNED ones whose time is still ahead (owner decision 2026-11-30): cancel them, or move them all by the
+// same amount. Each lesson stays an ordinary lesson; `seriesOp` records the last series request applied to it, so a repeated move
+// never moves a lesson twice.
+//
 // Every function here is pure; the routes (manage-tutoring-lessons.js, student-tutoring-lessons.js) own auth, storage and audit.
 const crypto = require("crypto");
 const { cleanText } = require("./roster-input");
@@ -124,15 +129,44 @@ function lessonIdFor(requestKey, tenant, classId) {
  * TU10 — the weekly times of a series request: an array of 2..LIMITS.seriesCount real date-times, each 7 days (± 1 hour, a
  * daylight-saving change) after the one before. Anything else is refused; nothing is guessed or reordered.
  */
-function cleanWeeklyTimes(value) {
+function cleanWeeklyTimes(value, everyWeeks = 1) {
   if (!Array.isArray(value) || value.length < 2 || value.length > LIMITS.seriesCount) throw invalid("عدد حصص التكرار يجب أن يكون من 2 إلى " + LIMITS.seriesCount + ".", "LESSON_SERIES_INVALID");
   const out = value.map(v => { try { return cleanScheduledAt(v); } catch { throw invalid("موعد في التكرار غير صالح.", "LESSON_SERIES_INVALID"); } });
   if (out.some(v => !v)) throw invalid("كل حصة في التكرار تحتاج موعدًا.", "LESSON_SERIES_INVALID");
   for (let i = 1; i < out.length; i++) {
     const gap = Date.parse(out[i]) - Date.parse(out[i - 1]);
-    if (!(Math.abs(gap - WEEK_MS) <= DST_SLACK_MS)) throw invalid("مواعيد التكرار يجب أن تكون أسبوعية، في اليوم والساعة نفسيهما.", "LESSON_SERIES_INVALID");
+    if (!(Math.abs(gap - WEEK_MS * everyWeeks) <= DST_SLACK_MS)) throw invalid(everyWeeks === 2 ? "مواعيد التكرار يجب أن تكون كل أسبوعين، في اليوم والساعة نفسيهما." : "مواعيد التكرار يجب أن تكون أسبوعية، في اليوم والساعة نفسيهما.", "LESSON_SERIES_INVALID");
   }
   return out;
+}
+
+/** TU11 — «كل أسبوع» (1, also when absent) or «كل أسبوعين» (2); anything else is refused. */
+function cleanEveryWeeks(value) {
+  if (value === undefined || value === null) return 1;
+  if (value === 1 || value === 2) return value;
+  throw invalid("التكرار يكون كل أسبوع أو كل أسبوعين.", "LESSON_SERIES_INVALID");
+}
+
+/**
+ * TU11 — the lessons a series action changes, given the lesson it starts from: the same series, the same or a later place in it, still
+ * PLANNED, and with a time still ahead. Pure; `lessons` are validated lesson documents of the class. Sorted by place in the series.
+ */
+function followingPlanned(lessons, anchor, nowMs) {
+  const a = seriesOf(anchor);
+  if (!a) return [];
+  return lessons.filter(l => {
+    const s = seriesOf(l);
+    const at = Date.parse(String(l.scheduledAt || ""));
+    return s && s.seriesId === a.seriesId && s.index >= a.index && l.status === "planned" && Number.isFinite(at) && at > nowMs;
+  }).sort((x, y) => seriesOf(x).index - seriesOf(y).index);
+}
+
+/** TU11 — a lesson-change event is still what the lesson says now: cancelled, or planned at the time it was moved to. */
+function lessonChangeStillTrue(lesson, ev) {
+  if (!lesson || !ev) return false;
+  if (ev.change === "cancelled") return lesson.status === "cancelled";
+  if (ev.change === "moved") return lesson.status === "planned" && !!ev.scheduledAt && String(lesson.scheduledAt || "") === String(ev.scheduledAt);
+  return false;
 }
 
 /** TU10 — the ids of a series: derived from (teacher, class, requestKey) like a single lesson, so a repeated submission writes nothing new. */
@@ -151,7 +185,9 @@ function seriesOf(lesson) {
   if (!s || typeof s !== "object" || typeof s.seriesId !== "string" || !SAFE_ID.test(s.seriesId)) return null;
   const index = s.index, count = s.count; // integers as written, never coerced
   if (!Number.isInteger(count) || count < 2 || count > LIMITS.seriesCount || !Number.isInteger(index) || index < 1 || index > count) return null;
-  return { seriesId: s.seriesId, index, count };
+  const everyWeeks = s.everyWeeks === undefined ? 1 : s.everyWeeks;                   // TU11
+  if (everyWeeks !== 1 && everyWeeks !== 2) return null;
+  return { seriesId: s.seriesId, index, count, ...(everyWeeks === 2 ? { everyWeeks } : {}) };
 }
 
 function buildLesson({ lessonId, classroom, fields, actor, now, series }) {
@@ -160,10 +196,15 @@ function buildLesson({ lessonId, classroom, fields, actor, now, series }) {
     ...(classroom.ownerId ? { ownerId: String(classroom.ownerId) } : {}),
     title: fields.title, scheduledAt: fields.scheduledAt || "", durationMinutes: fields.durationMinutes || 0, status: "planned",
     assignmentIds: [], teacherNote: fields.teacherNote || "", studentSummary: fields.studentSummary || "", studentNotes: fields.studentNotes || {},
-    ...(series ? { series: { seriesId: series.seriesId, index: series.index, count: series.count } } : {}),
+    ...(series ? { series: { seriesId: series.seriesId, index: series.index, count: series.count, ...(series.everyWeeks === 2 ? { everyWeeks: 2 } : {}) } } : {}),
     revision: 1, createdAt: now, createdBy: String(actor || ""), updatedAt: now, completedAt: ""
   };
 }
+
+/** TU11 — a request key, as the create action accepts it. */
+const isRequestKey = value => typeof value === "string" && REQUEST_KEY.test(value);
+/** TU11 — a time a series action names: "" when absent or unreadable (the route refuses it), else its canonical ISO string. */
+function cleanScheduledAtValue(value) { try { return cleanScheduledAt(value); } catch { return ""; } }
 
 const revisionOf = lesson => { const n = Number(lesson && lesson.revision); return Number.isInteger(n) && n >= 1 ? n : 1; };
 
@@ -209,7 +250,7 @@ function compareLessons(a, b) {
 }
 
 module.exports = {
-  cleanWeeklyTimes, seriesIdsFor, seriesOf,
+  cleanWeeklyTimes, seriesIdsFor, seriesOf, cleanEveryWeeks, followingPlanned, lessonChangeStillTrue, isRequestKey, cleanScheduledAtValue,
   LESSON_PREFIX, LESSON_STATUSES, LIMITS, lessonBlobName, classLessonsPrefix, lessonFieldsFrom, lessonIdFor, buildLesson, parseStatus,
   revisionOf, isLessonDocument, assignmentIdsOf, notesOf, teacherLessonView, studentLessonView, compareLessons, cleanNote, SAFE_ID
 };
