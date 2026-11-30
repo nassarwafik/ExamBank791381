@@ -109,12 +109,12 @@ describe("CLI-R1 — the switch terminal", () => {
     expect(within(cli).queryByRole("button", { name: "استخدمها" })).toBeNull();
     expect(within(cli).queryByRole("button", { name: /إكمال/ })).toBeNull();
   });
-  it("the router terminal keeps its behaviour: no typing help, lines stored without `grammar`", async () => {
+  it("CLI-R2: the router terminal now has the same typing help and stores its lines with grammar 2 (its own tests: networkTopology2RouterCli.cliR2)", async () => {
     render(<StudentHarness q={studentQ("roas")} />);
     const cli = within(await open(await ws(), /^R1/)).getByTestId("net2-cli");
-    expect(within(cli).queryByRole("button", { name: /إكمال/ })).toBeNull();
+    expect(within(cli).getByRole("button", { name: /إكمال/ })).toBeTruthy();
     await runCli(cli, "enable");
-    expect(answerOut()!.actions).toEqual([{ type: "router.command", deviceId: "r1", command: "enable" }]);
+    expect(answerOut()!.actions).toEqual([{ type: "router.command", deviceId: "r1", command: "enable", grammar: 2 }]);
   });
 });
 

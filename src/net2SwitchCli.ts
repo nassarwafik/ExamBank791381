@@ -21,6 +21,7 @@
 import {
   SWITCH_PORTS, displayInterfaceName, isPhysicalPort, isSviName, isValidHostname, isValidVlanName, normalizeInterfaceName, parseVlanId, shortInterfaceName, sortInterfaceNames
 } from "./networkCliEngine";
+import { commandVocabulary, formatPortRange, parsePortRange, suggestCommand, type PortNaming } from "./net2CliCommon";
 import {
   FORBIDDEN_KEYS, PASSWORD_MAX, canonicalPasswords, compressVlans, hasOwn, isIpv4, isObj, isPassword, isSubnetMask, isToken, isUsableHostAddress, normalizePasswords, ownKeys, pad, parseMac,
   passwordConfigLines, type Net2Passwords
@@ -167,44 +168,12 @@ export function parseVlanList(raw: string): number[] | null {
   return [...out].sort(sortNum);
 }
 
-export const INTERFACE_RANGE_LIMITS = Object.freeze({ parts: 5 });
-/**
- * The ports of an `interface range` argument (the tokens after `range`), in inventory order without repeats: up to five comma-separated
- * parts, each a physical port ("f0/1", "FastEthernet 0/1") optionally followed by `-<last port number>` on the same slot ("f0/1-4",
- * "fa0/1 - 4"). Null for anything else: an SVI, a port outside the inventory, a reversed range, an empty part, leading zeros.
- */
-export function parseInterfaceRange(rest: readonly string[]): string[] | null {
-  const text = rest.join(" ");
-  if (!text.trim()) return null;
-  const parts = text.split(",");
-  if (parts.length > INTERFACE_RANGE_LIMITS.parts) return null;
-  const out = new Set<string>();
-  for (const raw of parts) {
-    const part = raw.replace(/\s+/g, "");
-    const m = /^(.*\/)(\d{1,3})(?:-(\d{1,3}))?$/.exec(part);
-    if (!m) return null;
-    const first = normalizeInterfaceName(m[1] + m[2]);
-    if (!first || !isPhysicalPort(first)) return null;
-    const from = Number(m[2]), to = m[3] === undefined ? from : Number(m[3]);
-    if ((m[3] !== undefined && /^0\d/.test(m[3])) || to < from) return null;
-    const slot = first.slice(0, first.lastIndexOf("/") + 1);
-    for (let n = from; n <= to; n++) { const name = slot + n; if (!isPhysicalPort(name)) return null; out.add(name); }
-  }
-  return sortInterfaceNames([...out]);
-}
-/** "f0/1-2, f0/5, g0/1" — the short display of a range (consecutive ports of one slot joined with `-`). */
-export function formatInterfaceRange(names: readonly string[]): string {
-  const parts: string[] = [];
-  let i = 0;
-  while (i < names.length) {
-    const slot = names[i].slice(0, names[i].lastIndexOf("/") + 1);
-    let j = i;
-    while (j + 1 < names.length && names[j + 1] === slot + (Number(names[j].slice(slot.length)) + 1)) j++;
-    parts.push(j > i ? names[i] + "-" + names[j].slice(slot.length) : names[i]);
-    i = j + 1;
-  }
-  return parts.join(", ");
-}
+export { INTERFACE_RANGE_LIMITS } from "./net2CliCommon";
+const SWITCH_PORT_NAMING: PortNaming = { normalize: normalizeInterfaceName, isPort: isPhysicalPort, sort: sortInterfaceNames };
+/** The ports of an `interface range` argument on this switch (net2CliCommon.parsePortRange on the switch's inventory). */
+export const parseInterfaceRange = (rest: readonly string[]): string[] | null => parsePortRange(rest, SWITCH_PORT_NAMING);
+/** "f0/1-2, f0/5, g0/1" — the short display of a range. */
+export const formatInterfaceRange = formatPortRange;
 
 // ── the closed command grammar ─────────────────────────────────────────────────────────────────────────────────────────────────────
 type Show = "running-config" | "vlan-brief" | "interfaces-trunk" | "ip-interface-brief" | "interfaces-switchport" | "mac-address-table" | "port-security" | "port-security-interface" | "vtp-status";
@@ -539,67 +508,16 @@ function helpLines(mode: SwitchMode2, grammar: SwitchGrammar = 1): string[] {
   return out;
 }
 
-// ── «هل تقصد…؟» (grammar 2) ───────────────────────────────────────────────────────────────────────────────────────────────────────────
-// A failed line is repaired word by word (a unique abbreviation, or a typo one or two letters away from a keyword of the grammar) and its
-// interface argument is repaired (a duplicated type word, a range written without `range`); the repair is offered only when it PARSES and
-// would RUN in the session's mode. Values (numbers, names, passwords) are never touched. Nothing here runs anything.
-const IF_TYPE_WORDS: ReadonlySet<string> = new Set(["fastethernet", "fast", "fa", "f", "gigabitethernet", "gigabit", "gig", "gi", "g", "ethernet", "eth"]);
+// ── «هل تقصد…؟» (grammar 2; the repair itself is net2CliCommon.suggestCommand) ───────────────────────────────────────────────────────
 let vocabulary: readonly string[] | undefined;
-function vocab(): readonly string[] {
-  if (vocabulary) return vocabulary;
-  const words = new Set<string>(["do"]);
-  for (const spec of SWITCH2_COMMANDS) {
-    for (const seq of spec.kw) for (const w of seq) if (/^[a-z][a-z-]*$/.test(w)) words.add(w);
-    for (const w of spec.syntax.split(/[\s|[\]]+/)) if (/^[a-z][a-z-]*$/.test(w)) words.add(w);
-  }
-  return (vocabulary = [...words]);
-}
-function editDistance(a: string, b: string): number {
-  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array<number>(b.length).fill(0)]);
-  for (let j = 1; j <= b.length; j++) d[0][j] = j;
-  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
-    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-    if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
-  }
-  return d[a.length][b.length];
-}
-function repairWord(token: string): string {
-  const t = token.toLowerCase(), words = vocab();
-  if (t.length < 2 || /[^a-z-]/.test(t) || IF_TYPE_WORDS.has(t) || words.includes(t)) return token;
-  const prefixed = words.filter(w => w.startsWith(t));
-  if (prefixed.length === 1) return prefixed[0];
-  const limit = t.length >= 6 ? 2 : 1;
-  let best: string[] = [], bestD = limit + 1;
-  for (const w of words) { const dist = editDistance(t, w); if (dist < bestD) { best = [w]; bestD = dist; } else if (dist === bestD) best.push(w); }
-  return best.length === 1 ? best[0] : token;
-}
-function repairInterface(tokens: string[]): string | undefined {
-  const head = tokens[0]?.toLowerCase();
-  if (head !== "interface" && head !== "int") return undefined;
-  const isRange = tokens[1]?.toLowerCase() === "range";
-  let rest = tokens.slice(isRange ? 2 : 1);
-  if (rest.length >= 2 && IF_TYPE_WORDS.has(rest[0].toLowerCase()) && /^[a-z]+\s*\d/i.test(rest[1])) rest = rest.slice(1);
-  if (!rest.length) return undefined;
-  const range = parseInterfaceRange(rest);
-  if (range && (isRange || /[-,]/.test(rest.join("")))) return range.length === 1 && !isRange ? "interface " + range[0] : "interface range " + formatInterfaceRange(range);
-  const one = isRange ? null : normalizeInterfaceName(rest.join(""));
-  return one ? "interface " + one : undefined;
-}
 const runsIn = (spec: Spec, mode: SwitchMode2, viaDo: boolean): boolean =>
   viaDo ? CONFIG.includes(mode) && spec.id === "show" : spec.modes.includes(mode) || (CONFIG.includes(mode) && spec.modes.includes("global"));
 /** The corrected command for a failed grammar-2 line, or undefined when no repair parses and runs in the session's mode. */
 export function suggestSwitchCommand(raw: string, session: Pick<Switch2Session, "mode">): string | undefined {
-  const tokens = tokenize(raw);
-  if (!tokens.length || tokens.length > NET2_SWITCH_LIMITS.tokens) return undefined;
-  const words = tokens.map(repairWord);
-  const candidates = [repairInterface(words), words.join(" ")];
-  const same = (a: string) => tokenize(a).join(" ").toLowerCase() === tokens.join(" ").toLowerCase();
-  for (const c of candidates) {
-    if (!c || c.length > NET2_SWITCH_LIMITS.inputChars || same(c)) continue;
-    const p = parseSwitchCommand(c, SWITCH_GRAMMAR_LATEST);
-    if (p.kind === "ok" && runsIn(p.spec, session.mode, p.viaDo)) return c;
-  }
-  return undefined;
+  return suggestCommand(raw, {
+    words: (vocabulary ??= commandVocabulary(SWITCH2_COMMANDS)), naming: SWITCH_PORT_NAMING, limits: NET2_SWITCH_LIMITS,
+    runs: c => { const p = parseSwitchCommand(c, SWITCH_GRAMMAR_LATEST); return p.kind === "ok" && runsIn(p.spec, session.mode, p.viaDo); }
+  });
 }
 
 // ── show commands (canonical state + read-only operational context) ────────────────────────────────────────────────────────────────

@@ -7,8 +7,8 @@ import {
   type Net2AdapterName, type Net2ApState, type Net2Config, type Net2Device, type Net2HostState
 } from "../net2Model";
 import { NET2_SWITCH_LIMITS, SWITCH2_MODE_LABEL, SWITCH2_RANGE_MODE, SWITCH2_RANGE_MODE_LABEL, SWITCH_GRAMMAR_LATEST, parseSwitchCommand, type SwitchMode2 } from "../net2SwitchCli";
-import { completeSwitchLine, switchContextHelp } from "./switchCliAssist";
-import { NET2_ROUTER_LIMITS, ROUTER2_MODE_LABEL, parseRouterCommand, type RouterMode2 } from "../net2RouterCli";
+import { labRouterAssist, routerAssist, switchAssist } from "./cliAssist";
+import { NET2_ROUTER_LIMITS, ROUTER2_MODE_LABEL, ROUTER2_RANGE_MODE, ROUTER2_RANGE_MODE_LABEL, ROUTER_GRAMMAR_LATEST, parseRouterCommand, type RouterMode2 } from "../net2RouterCli";
 import { HOST_PROMPT, NET2_HOST_LIMITS, parseHostCommand } from "../net2Host";
 import { BROWSER_PROMPT, NET2_AP_FIELDS, type Net2ApField, type Net2Replay } from "../net2Plugin";
 import "./net2.css";
@@ -20,10 +20,11 @@ import "./net2.css";
 export type Net2View = Extract<Net2Replay, { ok: true }>;
 export type Net2Emit = (actions: Record<string, unknown>[]) => void;
 
-export type PanelProps = { cfg: Net2Config; view: Net2View; device: Net2Device; base: readonly unknown[]; emit: Net2Emit; disabled?: boolean; label: string; remainingTotal: number; name: (id: string) => string };
+/** `labCommands`: the network lab's router (its own routing / ACL / NAT / IPv6 commands next to the exam's) — typing help only. */
+export type PanelProps = { cfg: Net2Config; view: Net2View; device: Net2Device; base: readonly unknown[]; emit: Net2Emit; disabled?: boolean; label: string; remainingTotal: number; name: (id: string) => string; labCommands?: boolean };
 
 // ── switch / router CLI ────────────────────────────────────────────────────────────────────────────────────────────────────────────
-export function CliPanel({ view, device, base, emit, disabled, label, remainingTotal, name }: PanelProps) {
+export function CliPanel({ view, device, base, emit, disabled, label, remainingTotal, name, labCommands }: PanelProps) {
   const [notice, setNotice] = useState("");
   const kind = device.kind as "switch" | "router";
   const remaining = Math.min(remainingTotal, Math.max(0, NET2_LIMITS.commandsPerDevice - countOf(base, device.id, ["switch.command", "router.command"])));
@@ -33,17 +34,20 @@ export function CliPanel({ view, device, base, emit, disabled, label, remainingT
     if (p.kind === "empty") return;
     if (p.kind === "refused") { setNotice("السطر أطول من الحد المسموح ولم يُنفَّذ."); return; }
     setNotice("");
-    // CLI-R1: a switch line typed here uses the switch CLI's current grammar (interface range, «هل تقصد…؟»); stored lines keep theirs
-    emit([kind === "switch" ? { type: "switch.command", deviceId: device.id, command: line, grammar: SWITCH_GRAMMAR_LATEST } : { type: "router.command", deviceId: device.id, command: line }]);
+    // CLI-R1 / CLI-R2: a line typed here uses its CLI's current grammar (interface range, «هل تقصد…؟»); stored lines keep theirs
+    emit([{ type: kind + ".command", deviceId: device.id, command: line, grammar: kind === "switch" ? SWITCH_GRAMMAR_LATEST : ROUTER_GRAMMAR_LATEST }]);
   };
   const mode = view.modes[device.id] ?? "user";
-  const modeLabel = kind === "switch" ? (mode === SWITCH2_RANGE_MODE ? SWITCH2_RANGE_MODE_LABEL : SWITCH2_MODE_LABEL[mode as SwitchMode2]) : ROUTER2_MODE_LABEL[mode as RouterMode2];
-  const assist = useMemo<Net2CliAssist | undefined>(() => (kind === "switch" ? { complete: line => completeSwitchLine(line, mode), help: line => switchContextHelp(line, mode) } : undefined), [kind, mode]);
+  const prompt = view.prompts[device.id] ?? "";
+  const modeLabel = kind === "switch" ? (mode === SWITCH2_RANGE_MODE ? SWITCH2_RANGE_MODE_LABEL : SWITCH2_MODE_LABEL[mode as SwitchMode2]) : mode === ROUTER2_RANGE_MODE ? ROUTER2_RANGE_MODE_LABEL : ROUTER2_MODE_LABEL[mode as RouterMode2];
+  // the lab's routing-protocol mode is the session's global mode with a (config-router)# prompt: its help is the "router" mode's
+  const helpMode = labCommands && prompt.endsWith("(config-router)#") ? "router" : mode;
+  const assist = useMemo<Net2CliAssist>(() => { const a = kind === "switch" ? switchAssist : labCommands ? labRouterAssist : routerAssist; return { complete: line => a.complete(line, helpMode), help: line => a.help(line, helpMode) }; }, [kind, labCommands, helpMode]);
   return (
-    <Net2CliTerminal prompt={view.prompts[device.id] ?? ""} modeLabel={modeLabel ?? mode} deviceName={name(device.id)} entries={view.transcripts[device.id] ?? []} onSubmit={submit} disabled={disabled}
+    <Net2CliTerminal prompt={prompt} modeLabel={modeLabel ?? mode} deviceName={name(device.id)} entries={view.transcripts[device.id] ?? []} onSubmit={submit} disabled={disabled}
       label={label + " — " + name(device.id)} remaining={remaining} maxCommands={NET2_LIMITS.commandsPerDevice} inputChars={kind === "switch" ? NET2_SWITCH_LIMITS.inputChars : NET2_ROUTER_LIMITS.inputChars}
       notice={notice || undefined} testId="net2-cli" assist={assist}
-      footnote={kind === "switch" ? <>سويتش المنهاج (v2): VLAN و Trunk و VTP و Port Security وكلمات المرور و <code>interface range</code>؛ <code>Tab</code> يكمل الأمر و <code>?</code> يعرض الخيارات.</> : <>راوتر المنهاج (v2): واجهات فرعية dot1Q و DHCP وكلمات المرور؛ اكتب <code>?</code> لعرض الأوامر.</>} />
+      footnote={kind === "switch" ? <>سويتش المنهاج (v2): VLAN و Trunk و VTP و Port Security وكلمات المرور و <code>interface range</code>؛ <code>Tab</code> يكمل الأمر و <code>?</code> يعرض الخيارات.</> : <>راوتر المنهاج (v2): واجهات فرعية dot1Q و DHCP وكلمات المرور و <code>interface range</code>؛ <code>Tab</code> يكمل الأمر و <code>?</code> يعرض الخيارات.</>} />
   );
 }
 

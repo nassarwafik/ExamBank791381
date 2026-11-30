@@ -104,7 +104,7 @@ function applyLabAction(rt, a, config) {
         if (!session)
             return rt;
         const sub = rt.subs[a.deviceId] ?? null;
-        const r = (0, netLabCli_1.labRouterCommand)({ session, lab: rt.data.routers[a.deviceId], sub, line: a.command, view: () => viewOf(rt, config), id: a.deviceId });
+        const r = (0, netLabCli_1.labRouterCommand)({ session, lab: rt.data.routers[a.deviceId], sub, line: a.command, view: () => viewOf(rt, config), id: a.deviceId, grammar: a.grammar ?? 1 });
         if (r.kind === "handled") {
             const prompt = (0, netLabCli_1.labPrompt)(session, sub);
             const routers = { ...rt.data.routers, [a.deviceId]: r.lab };
