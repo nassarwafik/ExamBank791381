@@ -182,3 +182,12 @@
 .lab-call .lab-call-same{ fill:var(--eb-danger-tx); font-weight:700; font-size:11px; }
 /* V24 «أضف عمودًا»: an expression column of C# */
 .lab-tt-add{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-2); }
+/* V26 «املأ الجدول بنفسك»: the next row written by the learner, then checked */
+.lab-tt-practice{ display:grid; gap:var(--eb-space-2); padding:var(--eb-space-2); border:1px dashed var(--eb-primary); border-radius:var(--eb-r-sm); }
+.lab-tt-practice-cells{ display:flex; flex-wrap:wrap; gap:var(--eb-space-2); }
+.lab-tt-practice-cell{ display:grid; gap:2px; min-inline-size:6rem; }
+.lab-tt-practice-cell input{ font:inherit; font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; inline-size:8rem; max-inline-size:100%; }
+.lab-tt-practice-cell.is-right input{ border-color:var(--eb-success-tx); }
+.lab-tt-practice-cell.is-wrong input{ border-color:var(--eb-danger-tx); }
+.lab-tt-practice-mark{ font-weight:700; }
+.lab-tt-practice-actions{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-2); }

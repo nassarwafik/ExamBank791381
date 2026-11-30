@@ -647,6 +647,26 @@ export function traceTableText(t: TraceTable): string {
   return [head, ...body].join("\n");
 }
 
+/**
+ * V26 «املأ الجدول بنفسك»: whether what the learner typed for a cell is the value the recording shows — practice only, never a mark.
+ * Read the way a learner writes it: spaces around ignored; a string or a char with or without its quotes; true / True alike; the same
+ * number however written (3 = 3.0); an empty answer for an empty cell. Anything else must be written as the cell shows it.
+ */
+export function sameAnswer(expected: string | null, typed: string): boolean {
+  const t = typed.trim();
+  if (expected === null) return t === "";
+  const norm = (x: string) => {
+    let v = x.trim();
+    if (/^"[^"]*"$/.test(v) || /^'[^']'$/.test(v)) v = v.slice(1, -1);
+    if (/^(true|false)$/i.test(v)) return v.toLowerCase();
+    return v;
+  };
+  const a = norm(expected), b = norm(t);
+  if (a === b) return true;
+  const num = /^-?\d+(\.\d+)?$/;
+  return num.test(a) && num.test(b) && Number(a) === Number(b);
+}
+
 export type TraceKey = "next" | "prev" | "first" | "last" | "play";
 /** The player's key, or null (a key with a modifier, or one an input / a button / the code list needs, is never taken). */
 export function traceKey(e: { key: string; ctrlKey: boolean; metaKey: boolean; altKey: boolean; shiftKey?: boolean }, target: EventTarget | null): TraceKey | null {
