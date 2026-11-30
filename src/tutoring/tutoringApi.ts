@@ -8,12 +8,16 @@ export type TeacherLesson = {
   lessonId: string; classId: string; title: string; scheduledAt: string; durationMinutes: number; status: LessonStatus;
   assignments: LessonAssignment[]; teacherNote: string; studentSummary: string; studentNotes: Record<string, string>;
   revision: number; createdAt: string; updatedAt: string; completedAt: string;
+  /** Tadris+ TU10 — present when the lesson was created as one of a weekly series. */
+  series?: { seriesId: string; index: number; count: number };
 };
-export type LessonFields = { title?: string; scheduledAt?: string; durationMinutes?: number; teacherNote?: string; studentSummary?: string; studentNotes?: Record<string, string> };
+export type LessonFields = { title?: string; scheduledAt?: string; durationMinutes?: number; teacherNote?: string; studentSummary?: string; studentNotes?: Record<string, string>;
+  /** Tadris+ TU10 — create only: the weekly times of a series (replaces scheduledAt). */
+  weeklyScheduledAts?: string[] };
 export type ClassAssignmentOption = { assignmentId: string; title: string; status: string; dueAt: string };
 
 const URL_BASE = "/api/tutoring-lessons";
-type LessonReply = { ok: true; lesson: TeacherLesson; unchanged?: true; duplicate?: true };
+type LessonReply = { ok: true; lesson: TeacherLesson; unchanged?: true; duplicate?: true; lessons?: TeacherLesson[]; created?: number };
 const post = (token: string, body: Record<string, unknown>, fallback: string) =>
   teacherFetchJson<LessonReply>(token, URL_BASE, { method: "POST", body: JSON.stringify(body) }, fallback);
 
