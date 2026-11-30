@@ -41,6 +41,18 @@
 .netlab-pop-title { margin: 0; font-weight: 700; }
 .netlab-pop-cable { margin: 0; font-size: 0.88rem; font-weight: 600; display: flex; align-items: center; flex-basis: 100%; }
 .netlab-hint { margin: 0; }
+/* N4 — the picked cable (diagram and list) and the keyboard way to connect. */
+.netlab-link-pick { flex: 1; min-height: 44px; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; text-align: start; border: 1px solid transparent; border-radius: 8px; background: none; color: inherit; font: inherit; cursor: pointer; padding: 2px 6px; }
+.netlab-link-pick:hover { border-color: var(--eb-content-grid); }
+.netlab-links li.is-picked { outline: 2px solid var(--eb-primary); outline-offset: -2px; }
+.netlab-linkinfo h4 { margin: 0; font-size: 1rem; overflow-wrap: anywhere; }
+.netlab-linkinfo-rows { display: grid; gap: 4px; margin: 0; }
+.netlab-linkinfo-rows > div { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 8px; }
+.netlab-linkinfo-rows dt { font-weight: 700; }
+.netlab-linkinfo-rows dd { margin: 0; overflow-wrap: anywhere; }
+.netlab-linkinfo-rows dd[data-up="false"] { color: var(--eb-danger-tx); }
+.netlab-connect-with { display: grid; gap: 3px; font-size: 0.9rem; max-width: 16rem; }
+.netlab-connect-with select { min-height: 40px; }
 @media (min-width: 1100px) {
   .stt-panel.is-fullscreen .netlab { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
   .stt-panel.is-fullscreen .netlab > * { grid-column: 1; }
