@@ -5,7 +5,9 @@ import { useState } from "react";
 // the questions to return (the ones short of full marks are suggested), optionally a new personal deadline, and confirms; the SERVER decides
 // everything (tutoring class, latest attempt, the review revision the teacher saw, coding settled, rounds) — this panel only mirrors it.
 // While a request is open it shows its state instead. Unsaved grading edits must be saved first: the student sees the SAVED comments.
-export type RevisionState = { open: { round: number; fromAttempt: number; questionIds: string[]; requestedAt: string; dueAt?: string } | null; roundsUsed: number; maxRounds: number };
+export type RevisionState = { open: { round: number; fromAttempt: number; questionIds: string[]; requestedAt: string; dueAt?: string } | null; roundsUsed: number; maxRounds: number;
+  /** Tadris+ TU9 — the assignment has parametric questions: the revision keeps the numbers the student answered on. */
+  parametric?: boolean };
 export type RevisionQuestion = { questionId: string; questionNumber: number; full: boolean };
 
 export default function ReturnForRevisionPanel({ revision, questions, attemptNumber, latestAttempt, dirty, busy, onReturn }: {
@@ -35,6 +37,7 @@ export default function ReturnForRevisionPanel({ revision, questions, attemptNum
       <h3 id="rv-revision-title">إرجاع للتعديل</h3>
       {left <= 0 ? <p>استُخدمت جولات التعديل كلها ({revision.maxRounds}) لهذه المهمة.</p> : <>
         <p className="rv-revision-lead">اختر الأسئلة التي يعدّلها الطالب. تبقى إجاباته وعلاماتك وملاحظاتك على الأسئلة الأخرى كما هي، ويرى ملاحظاتك على الأسئلة المُرجَعة فورًا. المتبقي: {left} من {revision.maxRounds} جولات.</p>
+        {revision.parametric && <p className="rv-revision-param" role="note" data-testid="rv-revision-param">في هذا الواجب أسئلة بأرقام متغيّرة: سيعدّل الطالب على الأرقام نفسها التي أجاب عليها، ولن تتغيّر أرقام الأسئلة المقبولة.</p>}
         <fieldset className="rv-revision-questions">
           <legend>الأسئلة المُرجَعة</legend>
           {questions.map(q => (

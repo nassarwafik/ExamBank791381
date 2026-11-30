@@ -161,7 +161,10 @@ global using global::System.Threading.Tasks;
         var stdout = new CappedWriter(OutputCapChars);
         var stderr = new CappedWriter(OutputCapChars);
         var (oldOut, oldErr) = (Console.Out, Console.Error);
-        assembly.GetType("__LabStdin")?.GetField("In", BindingFlags.Public | BindingFlags.Static)?.SetValue(null, new StringReader(stdin ?? ""));
+        // CE6d (docs/enterprise-csharp-editor-review-ce.md §16): the program's input through a reader that COUNTS how it is used (the
+        // program sees an ordinary TextReader; nothing about the run changes) — reported as "input", never part of a mark
+        var input = new CountingReader(stdin ?? "");
+        assembly.GetType("__LabStdin")?.GetField("In", BindingFlags.Public | BindingFlags.Static)?.SetValue(null, input);
         Console.SetOut(stdout);
         Console.SetError(stderr);
         var status = "success";
@@ -187,7 +190,32 @@ global using global::System.Threading.Tasks;
             Console.SetError(oldErr);
         }
         // the marker goes FIRST, so no cap on the error text can cut it off
-        return Result(status, stdout.ToString(), (leftOut == null ? "" : leftOut + "\n") + stderr.ToString(), compileMs, run.ElapsedMilliseconds);
+        return Result(status, stdout.ToString(), (leftOut == null ? "" : leftOut + "\n") + stderr.ToString(), compileMs, run.ElapsedMilliseconds, input.Report());
+    }
+
+    /// <summary>
+    /// CE6d — the program's input, counted as the program reads it: the lines given (as ReadLine would split them), the lines it read,
+    /// the times it asked for a line past the last one (ReadLine gave null), and whether it read characters (Read / ReadToEnd / a
+    /// block: then «lines read» says nothing exact). Presentation only: the API never sees it (the app's result normaliser drops it).
+    /// </summary>
+    internal sealed class CountingReader : TextReader
+    {
+        readonly StringReader inner;
+        readonly int given;
+        int linesRead, linesMissed;
+        bool chars;
+        public CountingReader(string text)
+        {
+            inner = new StringReader(text);
+            using var count = new StringReader(text);
+            while (count.ReadLine() != null) given++;
+        }
+        public override string? ReadLine() { var line = inner.ReadLine(); if (line == null) linesMissed++; else linesRead++; return line; }
+        public override int Read() { chars = true; return inner.Read(); }
+        public override int Read(char[] buffer, int index, int count) { chars = true; return inner.Read(buffer, index, count); }
+        public override string ReadToEnd() { chars = true; return inner.ReadToEnd(); }
+        public override int Peek() => inner.Peek();
+        public JsonObject Report() => new JsonObject { ["lines"] = given, ["read"] = linesRead, ["missed"] = linesMissed, ["chars"] = chars };
     }
 
     /// <summary>
@@ -217,6 +245,10 @@ global using global::System.Threading.Tasks;
         public override void Write(char[] buffer, int index, int count) { Room(count); base.Write(buffer, index, count); }
     }
 
-    static string Result(string status, string stdout, string stderr, long compileMs, long runMs) =>
-        new JsonObject { ["status"] = status, ["stdout"] = stdout, ["stderr"] = stderr, ["compileMs"] = compileMs, ["runMs"] = runMs }.ToJsonString();
+    static string Result(string status, string stdout, string stderr, long compileMs, long runMs, JsonObject? input = null)
+    {
+        var result = new JsonObject { ["status"] = status, ["stdout"] = stdout, ["stderr"] = stderr, ["compileMs"] = compileMs, ["runMs"] = runMs };
+        if (input != null) result["input"] = input;   // CE6d: only for a program that ran
+        return result.ToJsonString();
+    }
 }

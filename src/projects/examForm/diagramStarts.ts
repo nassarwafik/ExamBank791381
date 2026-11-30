@@ -24,3 +24,10 @@ export function diagramStartLabel(id: string): string {
   const k = START_KINDS.find(x => x.kind === kind);
   return p && k && START_IDS.includes(id) ? p.label + " — " + k.label : "";
 }
+
+/** DG20 — up to three templates for one question (a question may ask for an ERD and a DFD), as the server allows. */
+export const MAX_STARTS_PER_QUESTION = 3;
+/** DG20 — a start as the server sends it (one id, or a list of ids) as a list. */
+export function startIds(value: string | readonly string[] | undefined): string[] {
+  return Array.isArray(value) ? [...value] : typeof value === "string" ? [value] : [];
+}

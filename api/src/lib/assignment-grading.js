@@ -445,4 +445,20 @@ function gradeExam(exam,answers,context){
 // path, the attempt number the server stamped); nothing in a request body can name it. Validated downstream (malformed ⇒ the
 // parametric question fails closed to manual review).
 function parametricGenerationContext(assignmentId,studentId,attemptNumber){return {parametric:{assignmentId:String(assignmentId||""),studentId:String(studentId||""),attemptNumber:Number(attemptNumber)}}}
-module.exports={gradeExam,gradeQuestion,gradeFields,gradeCompound,matchField,parametricGenerationContext,legacyTableMode};
+// Tadris+ TU9 (docs/enterprise-tutoring-parametric-revision.md, owner option A) — the attempt whose numbers an attempt uses: a revision
+// attempt (TU2) carries `parametricSeedAttempt`, the ORIGINAL attempt it revises (inherited across rounds), so its parametric questions
+// show and are graded on the same numbers as the work the teacher returned; every other attempt uses its own number, exactly as before.
+// A seed attempt that is present but not a whole number from 1 to the attempt's own number is untrustworthy → null (fail closed).
+function seedAttemptOf(attempt){
+ const own=Number(attempt&&attempt.attemptNumber);
+ if(!attempt||typeof attempt!=="object"||!("parametricSeedAttempt" in attempt))return own;
+ const s=attempt.parametricSeedAttempt;
+ return Number.isInteger(s)&&s>=1&&Number.isInteger(own)&&s<=own?s:null;
+}
+/** The ONE builder of an attempt's parametric generation context: every delivery, grading and review place goes through it (TU9). An
+ *  untrustworthy seed returns {} — the parametric questions then fail closed to manual review (no identity, Phase 19B). */
+function attemptGenerationContext(assignmentId,studentId,attempt){
+ const n=seedAttemptOf(attempt);
+ return n===null?{}:parametricGenerationContext(assignmentId,studentId,n);
+}
+module.exports={gradeExam,gradeQuestion,gradeFields,gradeCompound,matchField,parametricGenerationContext,attemptGenerationContext,seedAttemptOf,legacyTableMode};

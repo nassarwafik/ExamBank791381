@@ -9,7 +9,7 @@ const {projectStudentToolsForPreStart}=require("../lib/shared-finalization/stude
 const {hydrateBankAssets}=require("../lib/bank-asset-hydrate");
 const {getAssignmentAvailability,timerState}=require("../lib/assignment-availability");
 const {normalizeExamStructure,sectionOfficialMaxMarks}=require("../lib/exam-structure");
-const {parametricGenerationContext}=require("../lib/assignment-grading");
+const {parametricGenerationContext,attemptGenerationContext}=require("../lib/assignment-grading");
 const PREFIX="platform/assignments/",SUB_PREFIX="platform/submissions/";
 // Delegates to the single recursive student-safe sanitizer so BOTH legacy exam.questions and
 // structured exam.sections[].questions (with compound parts and generalized fields) have every
@@ -24,6 +24,9 @@ function studentExam(v,generation,a){const ac=a&&(a.activityContext==="training"
 // will use), else the next attempt (completed attempts + 1, exactly what a legacy untimed lazy save / submit stamps). The student id
 // is the authenticated session's; the assignment id is the storage path. Same attempt ⇒ same instance across refresh / pause / resume.
 function deliveryGeneration(assignmentId,studentId,submission,ts){
+ // TU9 — the STORED active attempt (it carries a revision's parametricSeedAttempt): the same numbers the grader will use.
+ const active=submission&&submission.activeAttempt&&ts&&ts.activeAttempt&&Number(submission.activeAttempt.attemptNumber)===Number(ts.activeAttempt.attemptNumber)?submission.activeAttempt:null;
+ if(active)return attemptGenerationContext(assignmentId,studentId,active);
  const attemptNumber=ts&&ts.activeAttempt?ts.activeAttempt.attemptNumber:(Array.isArray(submission&&submission.attempts)?submission.attempts.length:0)+1;
  return parametricGenerationContext(assignmentId,studentId,attemptNumber);
 }
