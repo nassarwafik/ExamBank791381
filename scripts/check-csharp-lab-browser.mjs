@@ -209,15 +209,13 @@ console.log("1. teacher, desktop: the book's C# editor runs on this computer");
   // Visual lab V4 part 2 — Viz.Show / Viz.Pause in the program, «اكشف الداخل» (the book's Stack<T> as its Node<T> chain), «توقّع قبل أن ترى»
   await visual(panel, page, "static void Main()\n{\n    Stack<int> s = new Stack<int>();\n    s.Push(1); s.Push(2);\n    Viz.Show(\"بعد الإدخال\");\n    Viz.Pause(\"قبل الطباعة\");\n    Console.WriteLine(s);\n}");
   const pv = panel.getByTestId("csharp-trace");
-  // CE3 (docs/enterprise-csharp-editor-review-ce.md §12): the breakpoints are the PROGRAM's — the one set above stays for this next
-  // visual run (before CE3 each recording started with none). CE8b (§18): it belongs to its LINE — Console.WriteLine(s), line 5 of the
-  // program before, line 7 of this one (two lines added above it) — so it is on line 7 now. Proven here, then removed: this scenario
-  // stops at Viz.Pause (line 6).
-  const bp7 = pv.getByRole("button", { name: "نقطة توقّف على السطر 7" });
-  check(await bp7.getAttribute("aria-pressed") === "true" && await pv.getByRole("button", { name: "نقطة توقّف على السطر 5" }).getAttribute("aria-pressed") === "false",
-    "CE3 / CE8b: the breakpoint set before stays for the next visual run, on its own line (Console.WriteLine, now line 7)");
-  await bp7.click();
-  check(await bp7.getAttribute("aria-pressed") === "false", "CE3: … and a click removes it");
+  // CE3 (docs/enterprise-csharp-editor-review-ce.md §12) made the breakpoints the PROGRAM's; CE8b (§18) ties each to its LINE OF CODE.
+  // This check writes each program by deleting the whole program and typing the next (scripts/monaco-set-code.mjs): the lines the
+  // breakpoint belonged to were deleted, so it went with them — none is left on line 5 (its old number) or on line 7 (where
+  // Console.WriteLine is now). A breakpoint FOLLOWING an edited line is proven by csharpEditor.ce8b / ce3 (the same editor code).
+  check(await pv.getByRole("button", { name: "نقطة توقّف على السطر 5" }).getAttribute("aria-pressed") === "false"
+    && await pv.getByRole("button", { name: "نقطة توقّف على السطر 7" }).getAttribute("aria-pressed") === "false",
+    "CE8b: the program deleted and another typed: the breakpoints went with their lines (none on line 5 or 7)");
   await nav(panel).getByRole("button", { name: "من البداية" }).click();
   await nav(panel).getByLabel("السرعة").selectOption("fast");
   await nav(panel).getByRole("button", { name: "▶ تشغيل تلقائي" }).click();
