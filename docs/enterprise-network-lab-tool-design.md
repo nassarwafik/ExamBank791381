@@ -229,3 +229,33 @@ value was saved and used: ping worked and the server judged it right.
 
 A CSS pin (`src/networkTopology2/net2FieldsFit.test.ts`) keeps the rules. The same panel serves exam smartSim questions, which get the
 same fix.
+
+## 13. N3 — drag-to-connect, the cable type and the cable style (owner request 2026-11-29)
+
+**Request.** Connecting with the «توصيل كابل» form was slow: the owner asked for a handle on a device, dragged onto another device, that
+opens the two devices' port lists and connects them with the right cable; and for cable styles (straight, right-angled, curved) that
+follow a dragged device.
+
+**What the learner sees** (`src/studentTools/NetworkLabTool.tsx`, `src/networkTopology2/Net2Diagram.tsx`):
+- a **(+) handle** on each device that still has a free port (shown on hover and on the selected device; always visible on touch);
+- dragging it draws a line that **snaps** to the device under the pointer; dropping there opens a **port chooser** next to the drop, with
+  the first matching free ports already chosen (`proposePorts`) and the **cable type** written under them; «صِل» connects, «إلغاء» or
+  Escape closes it; a drop on empty space does nothing;
+- choosing a serial port on one side keeps only serial ports on the other (`matchingPorts`), in the chooser and in the old form;
+- **cable styles**: «مستقيمة», «بزوايا قائمة», «منحنية». Right-angled cables leaving the same side of a device are fanned out along it;
+  parallel cables between the same two devices are spread apart; port labels sit just outside each device, with a halo;
+- the **cable type** is drawn by colour (a legend above the diagram) and named in the cable list and in each cable's tooltip.
+
+**The cable rule** (`src/studentTools/netLabCable.ts`, the textbook rule): two serial ports → serial (DCE/DTE); unlike devices
+(switch / hub / AP ↔ router / PC / laptop / server) → straight-through; like devices → crossover.
+
+**Boundaries.**
+- The cable type is **presentation only**: never stored, never sent, and it changes nothing the simulator does. The validator still
+  decides which cables exist (`validateLabConfig`).
+- The cable style is a preference of this browser (`eb.networkLab.linkStyle.v1`), never in the network, its file or its draft.
+- The exam and authoring diagrams pass none of the new props and draw exactly as before: no handle, straight lines. One shared change:
+  a click on a device in an editable diagram no longer saves an unchanged position.
+- The «توصيل كابل» form stays: it is the keyboard path.
+
+**Tests.** `src/studentTools/networkLab.n3.connect.test.tsx`: the cable rule, the port proposal, the three paths and their labels,
+drag → chooser → connect, the serial restriction, Escape and an empty drop, the style preference, and the unchanged exam diagram.

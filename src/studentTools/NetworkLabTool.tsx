@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { NET2_LIMITS, deviceAdapters, isHostKind, adapterNames, type Net2AdapterKind, type Net2Config, type Net2Device, type Net2Link } from "../net2Model";
 import { linkUp, makeNet } from "../net2Network";
 import { traceHostCommandFlow, type Net2Flow } from "../net2Flow";
-import Net2Diagram from "../networkTopology2/Net2Diagram";
+import Net2Diagram, { type Net2DropPoint } from "../networkTopology2/Net2Diagram";
+import { NET2_LINK_STYLES, type Net2LinkStyle } from "../networkTopology2/net2LinkGeometry";
 import { DevicePanel, type Net2View } from "../networkTopology2/Net2Panels";
 import { KIND_LABEL } from "../networkTopology2/net2Labels";
 import { NET2_TEMPLATES } from "../networkTopology2/net2Templates";
@@ -11,6 +12,7 @@ import {
   renameDevice, serializeLab, setAdapters, type LabDeviceKind, type NetLab, type NetLabResult,
 } from "./networkLab";
 import { isSerialPort, labDevicePorts } from "./netLabModel";
+import { CABLE_TEXT, LAB_CABLE_KINDS, cableKind, matchingPorts, proposePorts, type LabCableKind } from "./netLabCable";
 import { replayLab, type LabReplay, type LabReplayCache } from "./netLabReplay";
 import { replayNet2Cached, type Net2ReplayCache } from "../net2Plugin";
 import "../networkTopology2/net2.css";
@@ -70,6 +72,21 @@ function readDraft(key?: string, kinds?: readonly string[], plain = true): NetLa
     return !kinds || !plain || plainLab(r.lab, kinds) ? r.lab : EMPTY_LAB;
   } catch { return EMPTY_LAB; }
 }
+// N3 — how cables are drawn: a preference of this browser only (never in the network, its file or its draft)
+const STYLE_KEY = "eb.networkLab.linkStyle.v1";
+const STYLE_TEXT: Readonly<Record<Net2LinkStyle, string>> = { straight: "مستقيمة", elbow: "بزوايا قائمة", curve: "منحنية" };
+const STYLE_ICON: Readonly<Record<Net2LinkStyle, string>> = { straight: "M3 17L21 5", elbow: "M3 17H12V5H21", curve: "M3 17C12 17 12 5 21 5" };
+function readStyle(): Net2LinkStyle {
+  try { const v = localStorage.getItem(STYLE_KEY); return (NET2_LINK_STYLES as readonly string[]).includes(v ?? "") ? v as Net2LinkStyle : "straight"; } catch { return "straight"; }
+}
+type PendingCable = { a: string; ap: string; b: string; bp: string; at: Net2DropPoint | null };
+/** The port chooser opens next to where the connection was dropped, inside the diagram's box (below the pointer, or above it near the bottom). */
+function popoverStyle(at: Net2DropPoint | null): CSSProperties {
+  if (!at) return { insetInlineStart: 8, top: 8 };
+  const width = Math.max(220, Math.min(300, at.width - 16));
+  const left = Math.max(8, Math.min(at.x - width / 2, at.width - width - 8));
+  return at.y > at.height * 0.55 ? { left, width, bottom: Math.max(8, at.height - at.y + 30) } : { left, width, top: at.y + 30 };
+}
 const isHostCommand = (a: unknown): a is { type: "host.command"; deviceId: string; command: unknown } =>
   !!a && typeof a === "object" && (a as { type?: unknown }).type === "host.command" && typeof (a as { deviceId?: unknown }).deviceId === "string";
 
@@ -104,6 +121,11 @@ export default function NetworkLabTool({ draftKey, exercise, onLabChange, fresh,
   const [confirm, setConfirm] = useState<"new" | "clear" | "remove" | null>(null);
   const [flow, setFlow] = useState<ShownFlow | null>(null);
   const [cable, setCable] = useState({ a: "", ap: "", b: "", bp: "" });
+  const [pending, setPending] = useState<PendingCable | null>(null);
+  const [linkStyle, setLinkStyleState] = useState<Net2LinkStyle>(readStyle);
+  const setLinkStyle = (v: Net2LinkStyle) => { setLinkStyleState(v); try { localStorage.setItem(STYLE_KEY, v); } catch { /* a blocked storage keeps the choice for this visit only */ } };
+  const pendingFirst = useRef<HTMLSelectElement>(null);
+  useEffect(() => { if (pending) pendingFirst.current?.focus(); }, [pending?.a, pending?.b]);   // eslint-disable-line react-hooks/exhaustive-deps -- focus when a NEW connection opens
   const flowSeq = useRef(0);
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -116,7 +138,7 @@ export default function NetworkLabTool({ draftKey, exercise, onLabChange, fresh,
     setLab(r.lab); setNotice(ok ? { text: ok, error: false } : null); setFlow(null);
     return true;
   };
-  const replace = (next: NetLab, message: string) => { setLab(next); setSelected(null); setConfirm(null); setFlow(null); setCable({ a: "", ap: "", b: "", bp: "" }); setNotice({ text: message, error: false }); };
+  const replace = (next: NetLab, message: string) => { setLab(next); setSelected(null); setConfirm(null); setFlow(null); setCable({ a: "", ap: "", b: "", bp: "" }); setPending(null); setNotice({ text: message, error: false }); };
 
   if (!replay.ok) {
     // cannot happen through the operations (they keep the lab valid); a defensive way out instead of a broken tool
@@ -156,10 +178,21 @@ export default function NetworkLabTool({ draftKey, exercise, onLabChange, fresh,
     if (apply(r) && r.ok) { const fresh = r.lab.config.devices.find(d => !before.has(d.id)); if (fresh) setSelected(fresh.id); }
   };
   const portsOf = (id: string) => freePorts(cfg, id).filter(p => !plain || !isSerialPort(p));
-  const portsA = cable.a ? portsOf(cable.a) : [], portsB = cable.b ? portsOf(cable.b) : [];
-  const connect = () => {
-    if (apply(addLink(lab, { deviceId: cable.a, port: cable.ap }, { deviceId: cable.b, port: cable.bp }), "وُصل الكابل بين " + label(cable.a) + " (" + cable.ap + ") و" + label(cable.b) + " (" + cable.bp + ").")) setCable({ a: cable.a, ap: "", b: "", bp: "" });
+  const portsA = cable.a ? portsOf(cable.a) : [], portsB = cable.b ? matchingPorts(cable.ap, portsOf(cable.b)) : [];
+  const kindOf = (id: string) => cfg.devices.find(d => d.id === id)?.kind ?? "";
+  const cableOf = (a: string, ap: string, b: string, bp: string): LabCableKind => cableKind(kindOf(a), ap, kindOf(b), bp);
+  const linkCable = (l: Net2Link) => cableOf(l.a.deviceId, l.a.port, l.b.deviceId, l.b.port);
+  const linked = (a: string, ap: string, b: string, bp: string) =>
+    apply(addLink(lab, { deviceId: a, port: ap }, { deviceId: b, port: bp }), "وُصل " + label(a) + " (" + ap + ") و" + label(b) + " (" + bp + ") ب" + CABLE_TEXT[cableOf(a, ap, b, bp)] + ".");
+  const connect = () => { if (linked(cable.a, cable.ap, cable.b, cable.bp)) setCable({ a: cable.a, ap: "", b: "", bp: "" }); };
+  // N3 — a connection dragged on the diagram: propose the first matching free ports, the learner confirms or changes them
+  const canConnect = (id: string) => cfg.links.length < NET2_LIMITS.links && portsOf(id).length > 0;
+  const startConnect = (a: string, b: string, at: Net2DropPoint | null) => {
+    const p = proposePorts(portsOf(a), portsOf(b));
+    if (!p) { setPending(null); setNotice({ text: "لا يوجد منفذان حرّان متوافقان بين " + label(a) + " و" + label(b) + ".", error: true }); return; }
+    setPending({ a, b, ...p, at }); setNotice(null);
   };
+  const confirmPending = () => { if (pending && linked(pending.a, pending.ap, pending.b, pending.bp)) setPending(null); };
   const save = () => {
     try {
       const blob = new Blob([serializeLab(lab)], { type: "application/json" });
@@ -210,9 +243,53 @@ export default function NetworkLabTool({ draftKey, exercise, onLabChange, fresh,
 
       {cfg.devices.length === 0
         ? <p className="netlab-empty">{inExercise ? "ابدأ بإضافة الأجهزة من الأزرار في الأعلى، ثم صِلها بالكوابل وبرمجها." : "ابدأ بإضافة الأجهزة من الأزرار في الأعلى، ثم صِلها بالكوابل — أو افتح مثالًا جاهزًا."}</p>
-        : <Net2Diagram config={cfg} title={"شبكتي: " + cfg.devices.length + " أجهزة و" + cfg.links.length + " كوابل"} selectedId={selected} onSelect={pick} linkDown={linkDown}
-            wireless={wireless} editable onMove={(id, x, y) => apply(moveDevice(lab, id, x, y))} testId="network-lab-diagram"
-            flow={shown ? { id: shown.id, ok: shown.flow.ok, hops: shown.flow.hops } : null} />}
+        : <>
+          <div className="netlab-view" role="group" aria-label="شكل الكوابل في الرسم">
+            <span className="netlab-view-label">الكوابل:</span>
+            {NET2_LINK_STYLES.map(v => (
+              <button key={v} type="button" className="netlab-style" aria-pressed={linkStyle === v} onClick={() => setLinkStyle(v)} data-testid={"network-lab-style-" + v} title={"كوابل " + STYLE_TEXT[v]}>
+                <svg viewBox="0 0 24 22" aria-hidden="true"><path d={STYLE_ICON[v]} /></svg>{STYLE_TEXT[v]}
+              </button>
+            ))}
+            {cfg.links.length > 0 && <span className="netlab-legend" data-testid="network-lab-legend">
+              {LAB_CABLE_KINDS.filter(k => !plain || k !== "serial").map(k => <span key={k} className="netlab-legend-item"><span className="netlab-swatch" data-cable={k} aria-hidden="true" />{CABLE_TEXT[k]}</span>)}
+            </span>}
+          </div>
+          <div className="netlab-canvas">
+            <Net2Diagram config={cfg} title={"شبكتي: " + cfg.devices.length + " أجهزة و" + cfg.links.length + " كوابل"} selectedId={selected} onSelect={pick} linkDown={linkDown}
+              wireless={wireless} editable onMove={(id, x, y) => apply(moveDevice(lab, id, x, y))} testId="network-lab-diagram"
+              flow={shown ? { id: shown.id, ok: shown.flow.ok, hops: shown.flow.hops } : null}
+              linkStyle={linkStyle} linkKind={linkCable} canConnect={canConnect} onConnect={startConnect}
+              linkTitle={l => label(l.a.deviceId) + " " + l.a.port + " ↔ " + label(l.b.deviceId) + " " + l.b.port + " — " + CABLE_TEXT[linkCable(l)] + (linkDown(l) ? " — مقطوع" : "")} />
+            {pending && kindOf(pending.a) && kindOf(pending.b) && (() => {
+              const pa = portsOf(pending.a), pb = matchingPorts(pending.ap, portsOf(pending.b)), kind = cableOf(pending.a, pending.ap, pending.b, pending.bp);
+              return (
+                <div className="netlab-pop" role="dialog" aria-label={"توصيل كابل بين " + label(pending.a) + " و" + label(pending.b)} data-testid="network-lab-connect"
+                  style={popoverStyle(pending.at)} onKeyDown={e => { if (e.key === "Escape") { e.stopPropagation(); setPending(null); } }}>
+                  <p className="netlab-pop-title"><bdi>{label(pending.a)}</bdi> ↔ <bdi>{label(pending.b)}</bdi></p>
+                  <label>{"منفذ " + label(pending.a)}
+                    <select ref={pendingFirst} aria-label={"منفذ " + label(pending.a)} value={pending.ap} dir="ltr"
+                      onChange={e => { const ap = e.target.value, fit = matchingPorts(ap, portsOf(pending.b)); setPending({ ...pending, ap, bp: fit.includes(pending.bp) ? pending.bp : fit[0] ?? "" }); }}>
+                      {pa.map(p => <option key={p} value={p}>{p}</option>)}
+                    </select>
+                  </label>
+                  <label>{"منفذ " + label(pending.b)}
+                    <select aria-label={"منفذ " + label(pending.b)} value={pending.bp} dir="ltr" onChange={e => setPending({ ...pending, bp: e.target.value })}>
+                      {!pb.length && <option value="">—</option>}
+                      {pb.map(p => <option key={p} value={p}>{p}</option>)}
+                    </select>
+                  </label>
+                  <p className="netlab-pop-cable" data-testid="network-lab-connect-cable" data-cable={kind}><span className="netlab-swatch" data-cable={kind} aria-hidden="true" />{CABLE_TEXT[kind]}</p>
+                  <div className="net2-actions">
+                    <button type="button" onClick={confirmPending} disabled={!pending.ap || !pending.bp}>صِل</button>
+                    <button type="button" className="is-secondary" onClick={() => setPending(null)}>إلغاء</button>
+                  </div>
+                </div>
+              );
+            })()}
+          </div>
+          {cfg.devices.length > 1 && <p className="net2-note netlab-hint">لتوصيل كابل: اسحب الدائرة <span aria-hidden="true">(+)</span> من جهاز وأفلتها فوق جهاز آخر، ثم اختر المنفذين — يُختار نوع الكابل الصحيح تلقائيًا.</p>}
+        </>}
       <p className="net2-flow-status" role="status" data-testid="network-lab-flow" data-ok={shown ? String(shown.flow.ok) : undefined}>{flowStatus}</p>
       {notice && <p className={notice.error ? "net2-error" : "net2-note netlab-ok"} role="status" data-testid="network-lab-notice">{notice.text}</p>}
 
@@ -227,16 +304,17 @@ export default function NetworkLabTool({ draftKey, exercise, onLabChange, fresh,
           <legend>توصيل كابل</legend>
           <div className="netlab-cable">
             <label>من الجهاز<select aria-label="من الجهاز" value={cable.a} onChange={e => setCable({ ...cable, a: e.target.value, ap: "" })}><option value="">اختر…</option>{cfg.devices.filter(d => portsOf(d.id).length).map(d => <option key={d.id} value={d.id}>{d.label}</option>)}</select></label>
-            <label>المنفذ<select aria-label="منفذ الجهاز الأول" value={cable.ap} onChange={e => setCable({ ...cable, ap: e.target.value })} disabled={!cable.a} dir="ltr"><option value="">…</option>{portsA.map(p => <option key={p} value={p}>{p}</option>)}</select></label>
+            <label>المنفذ<select aria-label="منفذ الجهاز الأول" value={cable.ap} onChange={e => { const ap = e.target.value; setCable({ ...cable, ap, bp: cable.bp && !matchingPorts(ap, [cable.bp]).length ? "" : cable.bp }); }} disabled={!cable.a} dir="ltr"><option value="">…</option>{portsA.map(p => <option key={p} value={p}>{p}</option>)}</select></label>
             <label>إلى الجهاز<select aria-label="إلى الجهاز" value={cable.b} onChange={e => setCable({ ...cable, b: e.target.value, bp: "" })}><option value="">اختر…</option>{cfg.devices.filter(d => d.id !== cable.a && portsOf(d.id).length).map(d => <option key={d.id} value={d.id}>{d.label}</option>)}</select></label>
             <label>المنفذ<select aria-label="منفذ الجهاز الثاني" value={cable.bp} onChange={e => setCable({ ...cable, bp: e.target.value })} disabled={!cable.b} dir="ltr"><option value="">…</option>{portsB.map(p => <option key={p} value={p}>{p}</option>)}</select></label>
             <div className="net2-actions"><button type="button" onClick={connect} disabled={!cable.a || !cable.ap || !cable.b || !cable.bp}>صِل</button></div>
+            {cable.ap && cable.bp && <p className="netlab-pop-cable" data-testid="network-lab-cable-kind" data-cable={cableOf(cable.a, cable.ap, cable.b, cable.bp)}><span className="netlab-swatch" data-cable={cableOf(cable.a, cable.ap, cable.b, cable.bp)} aria-hidden="true" />{CABLE_TEXT[cableOf(cable.a, cable.ap, cable.b, cable.bp)]}</p>}
           </div>
           {cfg.links.length > 0 && (
             <ul className="netlab-links" aria-label="الكوابل" data-testid="network-lab-links">
               {cfg.links.map(l => (
                 <li key={l.id}>
-                  <span><span dir="ltr" className="netlab-cable-text"><bdi>{label(l.a.deviceId)}</bdi> {l.a.port} ↔ <bdi>{label(l.b.deviceId)}</bdi> {l.b.port}</span>{linkDown(l) ? " — مقطوع" : ""}</span>
+                  <span><span className="netlab-swatch" data-cable={linkCable(l)} aria-hidden="true" /><span dir="ltr" className="netlab-cable-text"><bdi>{label(l.a.deviceId)}</bdi> {l.a.port} ↔ <bdi>{label(l.b.deviceId)}</bdi> {l.b.port}</span>{" — " + CABLE_TEXT[linkCable(l)]}{linkDown(l) ? " — مقطوع" : ""}</span>
                   <button type="button" className="netlab-x" aria-label={"احذف الكابل بين " + label(l.a.deviceId) + " و" + label(l.b.deviceId)} onClick={() => apply(removeLink(lab, l.id), "حُذف الكابل.")}>✕</button>
                 </li>
               ))}
