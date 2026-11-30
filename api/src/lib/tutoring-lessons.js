@@ -8,7 +8,13 @@
 //     teacherNote,       the teacher's own note: NEVER leaves a teacher route
 //     studentSummary,    for every student of the class, shown only once the lesson is «done»
 //     studentNotes{},    { studentId: note } for one student only, shown to that student only once the lesson is «done»
+//     series?,           TU10: { seriesId, index, count } when the lesson was created as one of a weekly series («تتكرر أسبوعيًا»)
 //     revision, createdAt, createdBy, updatedAt, completedAt }
+//
+// TU10 — a weekly series is only a way to CREATE lessons: each lesson of it is an ordinary lesson afterwards (edited, finished, cancelled
+// and reminded on its own). The weekly times are computed on the teacher's device in the teacher's time zone (so a lesson at 17:00 stays
+// at 17:00 across a daylight-saving change) and checked here: 2 to LIMITS.seriesCount times, in order, each 7 days (± 1 hour) after the
+// one before.
 //
 // Every function here is pure; the routes (manage-tutoring-lessons.js, student-tutoring-lessons.js) own auth, storage and audit.
 const crypto = require("crypto");
@@ -16,7 +22,8 @@ const { cleanText } = require("./roster-input");
 
 const LESSON_PREFIX = "platform/tutoring-lessons/";
 const LESSON_STATUSES = Object.freeze(["planned", "done", "cancelled"]);
-const LIMITS = Object.freeze({ title: 120, note: 4000, studentNote: 2000, studentNotes: 60, assignments: 30, lessonsPerClass: 1000, durationMinutes: 600 });
+const LIMITS = Object.freeze({ title: 120, note: 4000, studentNote: 2000, studentNotes: 60, assignments: 30, lessonsPerClass: 1000, durationMinutes: 600, seriesCount: 16 });
+const WEEK_MS = 7 * 24 * 60 * 60 * 1000, DST_SLACK_MS = 60 * 60 * 1000;
 const SAFE_ID = /^[A-Za-z0-9_-]{1,128}$/;
 const REQUEST_KEY = /^[A-Za-z0-9][A-Za-z0-9_-]{7,63}$/;
 
@@ -113,12 +120,47 @@ function lessonIdFor(requestKey, tenant, classId) {
   return { ok: true, keyed: true, value: "les-" + crypto.createHash("sha256").update(String(tenant || "") + "\u0000" + classId + "\u0000" + requestKey).digest("hex").slice(0, 32) };
 }
 
-function buildLesson({ lessonId, classroom, fields, actor, now }) {
+/**
+ * TU10 — the weekly times of a series request: an array of 2..LIMITS.seriesCount real date-times, each 7 days (± 1 hour, a
+ * daylight-saving change) after the one before. Anything else is refused; nothing is guessed or reordered.
+ */
+function cleanWeeklyTimes(value) {
+  if (!Array.isArray(value) || value.length < 2 || value.length > LIMITS.seriesCount) throw invalid("عدد حصص التكرار يجب أن يكون من 2 إلى " + LIMITS.seriesCount + ".", "LESSON_SERIES_INVALID");
+  const out = value.map(v => { try { return cleanScheduledAt(v); } catch { throw invalid("موعد في التكرار غير صالح.", "LESSON_SERIES_INVALID"); } });
+  if (out.some(v => !v)) throw invalid("كل حصة في التكرار تحتاج موعدًا.", "LESSON_SERIES_INVALID");
+  for (let i = 1; i < out.length; i++) {
+    const gap = Date.parse(out[i]) - Date.parse(out[i - 1]);
+    if (!(Math.abs(gap - WEEK_MS) <= DST_SLACK_MS)) throw invalid("مواعيد التكرار يجب أن تكون أسبوعية، في اليوم والساعة نفسيهما.", "LESSON_SERIES_INVALID");
+  }
+  return out;
+}
+
+/** TU10 — the ids of a series: derived from (teacher, class, requestKey) like a single lesson, so a repeated submission writes nothing new. */
+function seriesIdsFor(requestKey, tenant, classId, count) {
+  if (typeof requestKey !== "string" || !REQUEST_KEY.test(requestKey)) return { ok: false };
+  const h = tail => crypto.createHash("sha256").update(String(tenant || "") + "\u0000" + classId + "\u0000" + requestKey + tail).digest("hex").slice(0, 32);
+  const lessonIds = [];
+  // Never the id a single lesson of the same key would get: a key first sent for one lesson and then for a series is two requests.
+  for (let i = 0; i < count; i++) lessonIds.push("les-" + h("\u0000week\u0000" + i));
+  return { ok: true, seriesId: "ser-" + h("\u0000series"), lessonIds };
+}
+
+/** TU10 — the series of a stored lesson, or null when absent or not the shape this module writes. */
+function seriesOf(lesson) {
+  const s = lesson && lesson.series;
+  if (!s || typeof s !== "object" || typeof s.seriesId !== "string" || !SAFE_ID.test(s.seriesId)) return null;
+  const index = s.index, count = s.count; // integers as written, never coerced
+  if (!Number.isInteger(count) || count < 2 || count > LIMITS.seriesCount || !Number.isInteger(index) || index < 1 || index > count) return null;
+  return { seriesId: s.seriesId, index, count };
+}
+
+function buildLesson({ lessonId, classroom, fields, actor, now, series }) {
   return {
     schemaVersion: 1, lessonId, classId: String(classroom.classId),
     ...(classroom.ownerId ? { ownerId: String(classroom.ownerId) } : {}),
     title: fields.title, scheduledAt: fields.scheduledAt || "", durationMinutes: fields.durationMinutes || 0, status: "planned",
     assignmentIds: [], teacherNote: fields.teacherNote || "", studentSummary: fields.studentSummary || "", studentNotes: fields.studentNotes || {},
+    ...(series ? { series: { seriesId: series.seriesId, index: series.index, count: series.count } } : {}),
     revision: 1, createdAt: now, createdBy: String(actor || ""), updatedAt: now, completedAt: ""
   };
 }
@@ -136,7 +178,9 @@ const notesOf = lesson => (lesson.studentNotes && typeof lesson.studentNotes ===
 
 /** The teacher's view: everything, with the linked assignments resolved by the route (`assignments`). */
 function teacherLessonView(lesson, assignments) {
+  const series = seriesOf(lesson);
   return {
+    ...(series ? { series } : {}),
     lessonId: lesson.lessonId, classId: lesson.classId, title: lesson.title, scheduledAt: String(lesson.scheduledAt || ""),
     durationMinutes: Number(lesson.durationMinutes || 0), status: lesson.status, assignments,
     teacherNote: String(lesson.teacherNote || ""), studentSummary: String(lesson.studentSummary || ""), studentNotes: { ...notesOf(lesson) },
@@ -165,6 +209,7 @@ function compareLessons(a, b) {
 }
 
 module.exports = {
+  cleanWeeklyTimes, seriesIdsFor, seriesOf,
   LESSON_PREFIX, LESSON_STATUSES, LIMITS, lessonBlobName, classLessonsPrefix, lessonFieldsFrom, lessonIdFor, buildLesson, parseStatus,
   revisionOf, isLessonDocument, assignmentIdsOf, notesOf, teacherLessonView, studentLessonView, compareLessons, cleanNote, SAFE_ID
 };

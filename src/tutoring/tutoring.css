@@ -43,3 +43,8 @@
 }
 /* TU6 — «مهمة جديدة لهذه الحصة» sits with the lesson's tasks. */
 .eb-tu-new-task{ align-self:flex-start; }
+/* Tadris+ TU10 — «تتكرر أسبوعيًا» in the new-lesson dialog. */
+.eb-lesson-repeat{ display:flex; flex-direction:column; gap:var(--eb-space-2); border:0; padding:0; margin:0; }
+.eb-lesson-repeat-toggle{ display:flex; align-items:center; gap:var(--eb-space-2); min-height:44px; }
+.eb-lesson-repeat-toggle input{ width:20px; height:20px; margin:0; }
+.eb-lesson-repeat p{ margin:0; }
