@@ -166,7 +166,7 @@ export async function deviceCSharpRun(source: string, stdin: string, library: st
 
 /** CE6d — the same run, with how the program used its input (the lab's `input`, read strictly; anything else → none). For the tool
  *  bar's editor only (bookDeviceRunner / plainDeviceRunner). */
-export async function deviceCSharpRunWithInput(source: string, stdin: string, library: string, signal?: AbortSignal, opts: { fresh?: boolean } = {}): Promise<{ result: CodeExecutionResult; input?: InputUse }> {
+export async function deviceCSharpRunWithInput(source: string, stdin: string, library: string, signal?: AbortSignal, opts: { fresh?: boolean } = {}): Promise<{ result: CodeExecutionResult; input?: InputUse; compileMs?: number }> {
   const l = ensureLab();
   try { await l.ready; } catch { throw unavailable(); }
   if (signal?.aborted) throw new CSharpToolRunError("ABORTED", "");
@@ -174,8 +174,13 @@ export async function deviceCSharpRunWithInput(source: string, stdin: string, li
   // the lab reports the program's own run time as runMs (compile excluded): it is the case's duration
   const raw = answer && typeof answer === "object" && !Array.isArray(answer) ? (answer as Record<string, unknown>) : null;
   const result = normalizeExecutionResult(raw && typeof raw.runMs === "number" && raw.durationMs === undefined ? { ...raw, durationMs: raw.runMs } : answer, OUTPUT_BYTES);
-  const input = readInputUse(raw?.input);
-  return input ? { result, input } : { result };
+  const input = readInputUse(raw?.input), compileMs = readMs(raw?.compileMs);
+  return { result, ...(input ? { input } : {}), ...(compileMs !== undefined ? { compileMs } : {}) };
+}
+
+/** CE8c: a time the lab reports (compileMs, runMs): a whole number of milliseconds up to 10 minutes, or undefined. */
+export function readMs(v: unknown): number | undefined {
+  return typeof v === "number" && Number.isInteger(v) && v >= 0 && v <= 600_000 ? v : undefined;
 }
 
 const count = (v: unknown): v is number => typeof v === "number" && Number.isInteger(v) && v >= 0 && v <= 1_000_000;
@@ -188,9 +193,10 @@ export function readInputUse(v: unknown): InputUse | undefined {
 }
 /** A device run's result for the editor: the shared result, and the input report when the lab itself answered. */
 async function toolRun(source: string, stdin: string, library: string, signal: AbortSignal | undefined, server?: () => Promise<CodeExecutionResult>): Promise<ToolRunResult> {
-  const { result, input } = await deviceCSharpRunWithInput(source, stdin, library, signal);
+  const { result, input, compileMs } = await deviceCSharpRunWithInput(source, stdin, library, signal);
   const final = server ? await viaRunner(result, server, signal) : result;
-  return final === result && input ? { ...result, input } : final;   // the Runner (LAB0001) does not count input
+  // the Runner (LAB0001) neither counts input nor says how long compiling took
+  return final === result ? { ...result, ...(input ? { input } : {}), ...(compileMs !== undefined ? { compileMs } : {}) } : final;
 }
 
 /** One message to the lab and its raw answer (time-out → unavailable; abort → ABORTED).
@@ -220,8 +226,13 @@ export async function deviceCSharpTrace(source: string, stdin: string, library: 
   const l = ensureLab();
   try { await l.ready; } catch { throw unavailable(); }
   if (signal?.aborted) throw new CSharpToolRunError("ABORTED", "");
-  const result = await post(l, { type: "trace", source, stdin, library, options: JSON.stringify({ rich: true, ...(options.inside ? { inside: true } : {}) }) }, signal);
-  return readLabTrace(result, source, stdin);
+  // CE7 / CE8a: `offsets` and `exprs` — this page reads an index «j+1» and a wider one «i+j», «n-i-1»; the lab writes them only when
+  // asked (an older page would refuse them)
+  const result = await post(l, { type: "trace", source, stdin, library, options: JSON.stringify({ rich: true, offsets: true, exprs: true, ...(options.inside ? { inside: true } : {}) }) }, signal);
+  // CE8c / CE8d: how long compiling and the recorded run took, and how the program used its input — read strictly, or left out
+  const raw = result && typeof result === "object" && !Array.isArray(result) ? (result as Record<string, unknown>) : {};
+  const input = readInputUse(raw.input), compileMs = readMs(raw.compileMs), runMs = readMs(raw.runMs);
+  return { ...readLabTrace(result, source, stdin), ...(input ? { input } : {}), ...(compileMs !== undefined ? { compileMs } : {}), ...(runMs !== undefined ? { runMs } : {}) };
 }
 
 /** The book editor's on-device runner (teacher and students): `headers` are the reader's session headers, used ONLY to read the

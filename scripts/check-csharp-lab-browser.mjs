@@ -209,12 +209,13 @@ console.log("1. teacher, desktop: the book's C# editor runs on this computer");
   // Visual lab V4 part 2 — Viz.Show / Viz.Pause in the program, «اكشف الداخل» (the book's Stack<T> as its Node<T> chain), «توقّع قبل أن ترى»
   await visual(panel, page, "static void Main()\n{\n    Stack<int> s = new Stack<int>();\n    s.Push(1); s.Push(2);\n    Viz.Show(\"بعد الإدخال\");\n    Viz.Pause(\"قبل الطباعة\");\n    Console.WriteLine(s);\n}");
   const pv = panel.getByTestId("csharp-trace");
-  // CE3 (docs/enterprise-csharp-editor-review-ce.md §12): the breakpoints are the PROGRAM's — the one set on line 5 above stays for this
-  // next visual run (before CE3 each recording started with none). Proven here, then removed: this scenario stops at Viz.Pause (line 6).
-  const bp5 = pv.getByRole("button", { name: "نقطة توقّف على السطر 5" });
-  check(await bp5.getAttribute("aria-pressed") === "true", "CE3: the breakpoint set before stays for the next visual run (the program's own)");
-  await bp5.click();
-  check(await bp5.getAttribute("aria-pressed") === "false", "CE3: … and a click removes it");
+  // CE3 (docs/enterprise-csharp-editor-review-ce.md §12) made the breakpoints the PROGRAM's; CE8b (§18) ties each to its LINE OF CODE.
+  // This check writes each program by deleting the whole program and typing the next (scripts/monaco-set-code.mjs): the lines the
+  // breakpoint belonged to were deleted, so it went with them — none is left on line 5 (its old number) or on line 7 (where
+  // Console.WriteLine is now). A breakpoint FOLLOWING an edited line is proven by csharpEditor.ce8b / ce3 (the same editor code).
+  check(await pv.getByRole("button", { name: "نقطة توقّف على السطر 5" }).getAttribute("aria-pressed") === "false"
+    && await pv.getByRole("button", { name: "نقطة توقّف على السطر 7" }).getAttribute("aria-pressed") === "false",
+    "CE8b: the program deleted and another typed: the breakpoints went with their lines (none on line 5 or 7)");
   await nav(panel).getByRole("button", { name: "من البداية" }).click();
   await nav(panel).getByLabel("السرعة").selectOption("fast");
   await nav(panel).getByRole("button", { name: "▶ تشغيل تلقائي" }).click();
@@ -263,6 +264,42 @@ console.log("1. teacher, desktop: the book's C# editor runs on this computer");
     "V5: Stack<Queue<int>>: the item «[1] →#id» refers to its queue, drawn and named #id (" + imgs5.filter(Boolean).map(l => l.slice(0, 40)).join(" | ") + ")");
   check(imgs5.some(l => /^المصفوفة a \(int\[\]\): 0: 10، 1: 6، 2: 16/.test(l || "")), "V5: at the end the array is 10 6 16 (changed in place)");
   await shotOf(rv, "lab-teacher-visual-rich-1440");
+  // CE7 (docs/enterprise-csharp-editor-review-ce.md §17) — a[j] and a[j + 1]: a swap draws two arrows, «j» and «j+1» on the next cell
+  await visual(panel, page, "static void Main()\n{\n    int[] a = { 3, 1, 2 };\n    for (int j = 0; j < 2; j++)\n        if (a[j] > a[j + 1]) { int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t; }\n    Console.WriteLine(a[0]);\n}");
+  const ov7 = panel.getByTestId("csharp-trace");
+  await nav(panel).getByRole("button", { name: "من البداية" }).click();
+  let sawNext = "";
+  for (let k = 0; k < 12 && !sawNext; k++) {
+    const labels = await ov7.locator(".learning-ds-structures [role=img]").evaluateAll(els => els.map(e => e.getAttribute("aria-label") || ""));
+    sawNext = labels.find(l => /^المصفوفة a \(int\[\]\): .*، j = 1، j\+1 = 2$/.test(l)) || "";
+    if (!sawNext) await nav(panel).getByRole("button", { name: "الخطوة التالية" }).click();
+  }
+  const arrowTexts = sawNext ? await ov7.locator(".learning-ds-structures svg text").evaluateAll(els => els.map(e => (e.textContent || "").trim())) : [];   // SVG text has no innerText
+  check(!!sawNext && arrowTexts.includes("j") && arrowTexts.includes("j+1"), "CE7: a[j] and a[j + 1] draw two arrows, «j» and «j+1» on the next cell (" + sawNext.slice(0, 80) + ")");
+  if (sawNext) await shotOf(ov7, "lab-teacher-visual-offset-1440");
+  // CE8a (§18) — a wider index: reversing an array, a[n - i - 1] is an arrow «n-i-1» on the cell it computes; CE8c: the compile time
+  await visual(panel, page, "static void Main()\n{\n    int[] a = { 1, 2, 3, 4 };\n    int n = a.Length;\n    for (int i = 0; i < n / 2; i++) { int t = a[i]; a[i] = a[n - i - 1]; a[n - i - 1] = t; }\n    Console.WriteLine(a[0]);\n}");
+  const ov8 = panel.getByTestId("csharp-trace");
+  await nav(panel).getByRole("button", { name: "من البداية" }).click();
+  let sawWide = "";
+  for (let k = 0; k < 14 && !sawWide; k++) {
+    const labels = await ov8.locator(".learning-ds-structures [role=img]").evaluateAll(els => els.map(e => e.getAttribute("aria-label") || ""));
+    sawWide = labels.find(l => /^المصفوفة a \(int\[\]\): .*، i = 0، n-i-1 = 3$/.test(l)) || "";
+    if (!sawWide) await nav(panel).getByRole("button", { name: "الخطوة التالية" }).click();
+  }
+  check(!!sawWide, "CE8a: a[n - i - 1] draws the arrow «n-i-1» on the cell it computes (" + sawWide.slice(0, 80) + ")");
+  const timing8 = (await panel.getByTestId("csharp-timing").innerText().catch(() => "")).replace(/\s+/g, " ");
+  check(/منها الترجمة .+، والتشغيل مع تسجيل الخطوات /.test(timing8), "CE8c: the visual run says its compile time apart (" + timing8.slice(0, 120) + ")");
+  // CE8d (§18) — the visual run says how the program used its input: 1 of 2 lines
+  const stdinBox = panel.getByRole("textbox", { name: /المدخلات/ });
+  await setCode(panel, page, "static void Main()\n{\n    string s = Console.ReadLine();\n    Console.WriteLine(s);\n}");
+  await stdinBox.fill("7\n8");
+  await panel.getByRole("button", { name: "تشغيل مرئي", exact: true }).click();
+  await panel.getByTestId("csharp-input-use").waitFor({ timeout: 60000 }).catch(() => {});
+  const inputNote8 = await panel.getByTestId("csharp-input-use").innerText().catch(() => "");
+  check(inputNote8 === "قرأ البرنامج 1 من 2 أسطر المدخلات؛ الباقي لم يُستعمل.", "CE8d: the visual run says how the input was used (" + inputNote8 + ")");
+  if (await panel.getByTestId("csharp-editor-fold").getAttribute("aria-expanded") === "false") await panel.getByTestId("csharp-editor-fold").click();
+  await stdinBox.fill("");
   // Visual lab V8 — «شجرة الاستدعاءات»: a recursion (Fib(4)) drawn as its whole call tree, each finished call with what it returned
   await visual(panel, page, "static int Fib(int n)\n{\n    if (n < 2) return n;\n    return Fib(n - 1) + Fib(n - 2);\n}\nstatic void Main()\n{\n    Console.WriteLine(Fib(4));\n}");
   const ct = panel.getByTestId("csharp-trace");

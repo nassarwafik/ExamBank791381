@@ -19,11 +19,12 @@ import { CSHARP_DRAFT_PREFIX } from "./csharpDrafts";
 /** Visual lab V7 (owner decision 2026-11-23) — a STUDENT gets «تشغيل مرئي» too when the class's teacher turned it on for this book
  *  (`allowVisual` of the book's C# editor, which needs running): on the student's own device, desktop only, never in an exam. */
 /** AUTO-A7 — `labHandoff`: the book's «صمّم الآلة» activities can open a copy of the learner's machine in this bar's automata lab. */
-export default function CourseToolDock({ courseId, bookTools, runHeaders, visualRun = false }: { courseId: string; bookTools?: unknown; runHeaders?: Record<string, string>; visualRun?: boolean }) {
+/** DG21 — `formAttachToken`: the STUDENT reader's session, so the book's diagram editor offers «أرفق بالاستمارة» (StudentToolDock). */
+export default function CourseToolDock({ courseId, bookTools, runHeaders, visualRun = false, formAttachToken }: { courseId: string; bookTools?: unknown; runHeaders?: Record<string, string>; visualRun?: boolean; formAttachToken?: string }) {
   const chosen = bookTools === undefined ? undefined : validateBookStudentTools(bookTools);
   const tools = chosen === undefined ? courseStudentTools(courseId) : chosen.ok && chosen.value.tools.length ? chosen.value : undefined;
   const visual = visualRun || csharpVisualAllowedInBook(tools);
   const runner = useMemo(() => (runHeaders ? (isDesktopViewport() ? bookDeviceRunner(courseId, runHeaders, { visual }) : bookCSharpRunner(runHeaders, courseId)) : undefined), [runHeaders, courseId, visual]);
   // CE5: the C# editor's draft on this device, one per book
-  return tools ? <StudentToolDock studentTools={tools} csharpRunner={runner} labHandoff csharpDraftKey={CSHARP_DRAFT_PREFIX + courseId} /> : null;
+  return tools ? <StudentToolDock studentTools={tools} csharpRunner={runner} labHandoff csharpDraftKey={CSHARP_DRAFT_PREFIX + courseId} formAttachToken={formAttachToken} /> : null;
 }

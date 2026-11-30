@@ -9,7 +9,7 @@ const {getContainer,downloadJsonOrNull,listJson,mutateJsonWithRetry,StorageConfl
 const {tenantOf,classAccessible}=require("../lib/teacher-tenancy");
 const {recordAuditEvent}=require("../lib/audit-log");
 const {timerState,normalizeEndReason,extendRejection,activeAttemptOf,toMs,attemptPolicyOf,attemptModelVersion,attemptEpochOf}=require("../lib/assignment-availability");
-const {gradeExam,parametricGenerationContext}=require("../lib/assignment-grading");
+const {gradeExam,attemptGenerationContext}=require("../lib/assignment-grading");
 const {recordEventSafely}=require("../lib/notification-events");
 const {normalizeAssignmentStatus}=require("../lib/assignment-lifecycle");
 const {deriveGradingStatus}=require("../lib/grading-status");
@@ -359,7 +359,7 @@ async function handler(request,deps={},obs=null){
      const nowMs=Date.now(),now=new Date(nowMs).toISOString(),ts=timerState(fa,doc,nowMs);
      const previousStatus=ts.activeAttempt?ts.activeAttempt.status:"started",timedOut=!!ts.attemptExpired;
      const serverAnswers=lockAnswers(doc,active,doc.draftAnswers&&typeof doc.draftAnswers==="object"?doc.draftAnswers:{});   // TU2: a revision attempt's locked answers
-     const g=gradeFn(fa.examSnapshot,serverAnswers,parametricGenerationContext(a.assignmentId,student.userId,active.attemptNumber)),endReason=timedOut?"timedOut":"teacherEnded",endedAt=timedOut?(ts.effectiveAttemptEndsAt||now):now;
+     const g=gradeFn(fa.examSnapshot,serverAnswers,attemptGenerationContext(a.assignmentId,student.userId,active)),endReason=timedOut?"timedOut":"teacherEnded",endedAt=timedOut?(ts.effectiveAttemptEndsAt||now):now;
      const holds=applyRenderFailureHolds(g,normalizeRenderFailures(doc.draftRenderFailures,fa.examSnapshot||null),serverAnswers,fa.examSnapshot,now);   // 21E.3 — the record saved with the draft
      const attempt={attemptNumber:active.attemptNumber,submittedAt:now,score:g.score,totalMarks:g.totalMarks,percentage:g.percentage,manualReviewMarks:g.manualReviewMarks,finalized:g.finalized,questionGrades:g.questions,sections:g.sections,answers:serverAnswers,manualOverrides:{},teacherFeedback:"",timedOut,startedAt:active.startedAt,endsAt:active.endsAt||"",extendedEndsAt:active.extendedEndsAt?String(active.extendedEndsAt):"",endedAt,endReason,...(attemptModelVersion(fa)>=3?{pauseCount:Math.max(0,Number(active.pauseCount)||0)}:{}),...(holds?{renderFailures:holds}:{}),...(()=>{const u=attemptToolUsage(doc,undefined,fa.examSnapshot||null,now);return u?{toolUsage:u}:{}})()};   // T8 — the draft's tool record, as saved
      finishRevisionAttempt(doc,active,attempt);                                      // TU2: carry the teacher's decisions on the locked questions

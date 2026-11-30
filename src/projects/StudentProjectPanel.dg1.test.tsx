@@ -99,7 +99,7 @@ describe("DG19 — «ارسم في محرّر المخططات»: the form, the 
     fireEvent.click(within(await screen.findByTestId("exam-form-card")).getByRole("button"));
     await screen.findByRole("navigation", { name: "أقسام الاستمارة" });
     fireEvent.click(within(screen.getByRole("navigation", { name: "أقسام الاستمارة" })).getByRole("button", { name: new RegExp(section.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) }));
-    fireEvent.click(await screen.findByTestId("exam-form-draw-" + q.questionId));
+    fireEvent.click(await screen.findByTestId("exam-form-draw-" + q.questionId + "-school.erd"));
     // the editor, on the school's ERD (the teacher's choice), on the ERD sheet
     await screen.findByTestId("diagram-editor", {}, { timeout: 4000 });
     await waitFor(() => expect((screen.getByTestId("diagram-kind") as HTMLSelectElement).value).toBe("erd"));

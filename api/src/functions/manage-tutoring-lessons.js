@@ -16,6 +16,9 @@ const L = require("../lib/tutoring-lessons");
 //   GET  /api/tutoring-lessons?classId=…                         → { ok, lessons: [teacher view] } newest first
 //   POST /api/tutoring-lessons { action, classId, … }
 //        create            { title, scheduledAt?, durationMinutes?, teacherNote?, requestKey? }
+//                          TU10 «تتكرر أسبوعيًا»: { title, weeklyScheduledAts: [2..16 weekly times], durationMinutes?, teacherNote?, requestKey }
+//                          → one ordinary lesson per time, all written create-only; a retry with the same requestKey completes the
+//                          missing ones and writes nothing twice. The reply: { lesson: the first, lessons: all, series }
 //        update            { lessonId, expectedRevision, title? scheduledAt? durationMinutes? teacherNote? studentSummary? studentNotes? }
 //        setStatus         { lessonId, status: planned | done | cancelled }
 //        linkAssignment    { lessonId, assignmentId }       an assignment of the SAME class, by id
@@ -104,7 +107,45 @@ async function handler(request, deps = {}, obs = null) {
       }
     };
 
+    // TU10 — a weekly series: every lesson create-only under an id derived from the request key (required here), so a retry after a
+    // partial failure writes only the missing lessons. The class's lesson limit counts every lesson the series would add.
+    async function createSeries() {
+      if (Object.prototype.hasOwnProperty.call(body, "scheduledAt")) return reply(400, { ok: false, code: "LESSON_SERIES_INVALID", error: "أرسل مواعيد التكرار فقط، دون موعد منفرد." });
+      const fields = L.lessonFieldsFrom(body, { requireTitle: true });
+      delete fields.studentSummary; delete fields.studentNotes;
+      const times = L.cleanWeeklyTimes(body.weeklyScheduledAts);
+      const ids = L.seriesIdsFor(body.requestKey, tenant, classId, times.length);
+      if (!ids.ok) return reply(400, { ok: false, code: "REQUEST_KEY_INVALID", error: "مفتاح الطلب غير صالح." });
+      const names = ids.lessonIds.map(id => L.lessonBlobName(classId, id));
+      const existingNames = await listBlobNames(container, L.classLessonsPrefix(classId));
+      const adding = names.filter(n => !existingNames.includes(n)).length;
+      if (adding && existingNames.length + adding > L.LIMITS.lessonsPerClass) return reply(409, { ok: false, code: "LESSON_LIMIT", error: "بلغ الصف الحد الأقصى لعدد الحصص." });
+      const upload = deps.uploadJsonConditional || uploadJsonConditional;
+      const out = [];
+      let created = 0;
+      for (let i = 0; i < times.length; i++) {
+        const series = { seriesId: ids.seriesId, index: i + 1, count: times.length };
+        const lesson = L.buildLesson({ lessonId: ids.lessonIds[i], classroom: cls, fields: { ...fields, scheduledAt: times[i] }, actor, now, series });
+        try { await upload(container, names[i], lesson, null); }
+        catch (e) {
+          if (!isConcurrencyConflict(e)) throw e;
+          const existing = await dl(container, names[i]);             // this series, written by an earlier try: keep it, write nothing
+          const s = L.isLessonDocument(existing, classId) ? L.seriesOf(existing) : null;
+          if (!s || s.seriesId !== ids.seriesId || s.index !== i + 1) throw e;
+          out.push(existing);
+          continue;
+        }
+        created++;
+        out.push(lesson);
+        await audit("tutoring.lesson.create", lesson.lessonId, lesson.title, { fields: Object.keys(fields).concat("scheduledAt"), seriesId: ids.seriesId, seriesIndex: i + 1, seriesCount: times.length });
+      }
+      const views = [];
+      for (const lesson of out) views.push(L.teacherLessonView(lesson, await resolveAssignments(container, dl, lesson)));
+      return reply(200, { ok: true, ...(created ? {} : { duplicate: true }), created, lesson: views[0], lessons: views, series: { seriesId: ids.seriesId, count: times.length } });
+    }
+
     try {
+      if (action === "create" && body.weeklyScheduledAts !== undefined) return await createSeries();
       if (action === "create") {
         const fields = L.lessonFieldsFrom(body, { requireTitle: true });
         delete fields.studentSummary; delete fields.studentNotes;   // written after the lesson, through update

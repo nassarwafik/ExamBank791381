@@ -72,8 +72,9 @@ export type ExamFormView = {
   returnNote?: string;
   /** Phase F3 — after the teacher's approval only: the mark and the ratings (never an answer key). */
   result?: ExamFormResult;
-  /** DG19 — for an image question: the diagram editor's template the teacher chose as its start («library.erd»). */
-  diagramStarts?: Record<string, string>;
+  /** DG19 — for an image question: the diagram editor's template the teacher chose as its start («library.erd»); DG20: or a list of up
+   *  to three, in the teacher's order. */
+  diagramStarts?: Record<string, string | string[]>;
 };
 
 /** draft → submitted → (returned → submitted)* → approved. The student may write a draft and a returned form. */

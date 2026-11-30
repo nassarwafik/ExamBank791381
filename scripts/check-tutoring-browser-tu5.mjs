@@ -31,7 +31,11 @@
 //  14. the teacher finishes the lesson with a summary and a note for the student; the student reads «تمّت», the summary and her own
 //      note in «حصصي», never the teacher's private note;
 //  15. a composite question: returned from the review page; inside the revision attempt it shows the teacher's comment on its PART,
-//      and the other question is accepted with its choices disabled.
+//      and the other question is accepted with its choices disabled;
+//  16. TU9: a task with a parametric question is returned; the teacher reads «سيعدّل الطالب على الأرقام نفسها»; inside the revision the
+//      accepted parametric question shows the ORIGINAL attempt's numbers;
+//  17. TU10: «تتكرر أسبوعيًا» — the teacher creates a weekly series of 3 lessons from the dialog (its hint, axe, touch targets and dark
+//      checked); the panel lists «الحصة n من 3», the server stores 3 lessons a week apart, and the student sees them in «حصصي».
 //
 // Tools are measuring instruments, not project dependencies: PLAYWRIGHT_CORE_DIR and AXE_CORE_DIR each name a directory whose
 // node_modules holds playwright-core / axe-core; CHROMIUM_PATH the browser. Output: HARNESS_OUT/<LABEL>/record.json (+ screenshots).
@@ -564,6 +568,78 @@ const flushLocal = page => page.waitForTimeout(400);
   await s.page.waitForFunction(() => /is-locked/.test(document.querySelector(".iex-revision-q")?.className || ""), null, { timeout: 10000 }).catch(() => {});
   const locked = await s.page.evaluate(() => ({ cls: document.querySelector(".iex-revision-q")?.className || "", disabled: [...(document.querySelector(".iex-page") || document).querySelectorAll("input:not([type=hidden])")].filter(el => !el.closest(".iex-revision-q")).map(el => el.disabled) }));
   check("composite " + at, /is-locked/.test(locked.cls) && locked.disabled.length > 0 && locked.disabled.every(Boolean), "the other question is accepted and its choices are disabled");
+  await s.ctx.close();
+}
+
+// D6 — TU9: a task with a parametric question is returned; the teacher reads the line; the student revises on the SAME numbers.
+{
+  const at = "@" + deepVp.key + " (TU9 parametric)";
+  console.log("parametric question " + at);
+  const A4 = "tu9-parametric", TITLE4 = "مهمة بأرقام متغيّرة";
+  const PARAM_Q = { examQuestionId: "p1", presentationType: "parametricNumeric", questionTypeVersion: 1, text: "احسب ناتج ضرب {{a}} في {{b}}.", marks: 4, parametric: { v: 1, generatorVersion: 1, variables: [{ id: "a", kind: "int", min: 2, max: 97, step: 1 }, { id: "b", kind: "int", min: 100, max: 997, step: 1 }], constraints: ["a < b"], response: { unit: "none" } }, answer: { expression: "a * b", mode: "tolerance", tolerance: 0 } };
+  const MC_Q = { examQuestionId: "m1", presentationType: "multipleChoice", marks: 1, text: "هل 2/4 = 1/2؟", options: [{ text: "نعم" }, { text: "لا" }], answer: { correctOptionIndex: 0 } };
+  api.mem.setJson("platform/assignments/" + A4 + ".json", { ...assignment(A4, TITLE4), examSnapshot: { schemaVersion: 1, examId: "tu9", title: TITLE4, metadata: {}, sections: [{ id: "s1", title: "القسم الأول", gradingPolicy: "all", questions: [PARAM_Q, MC_Q] }] }, questionCount: 2, totalMarks: 5 });
+  must("link " + A4, await teacher("POST", "/api/tutoring-lessons", { action: "linkAssignment", classId, lessonId: lesson.lessonId, assignmentId: A4 }));
+  const st4 = must("start " + A4, await student("POST", "/api/student-submission/" + A4, { action: "startAttempt" })).state;
+  const shown1 = must("open " + A4, await student("GET", "/api/student-assignment/" + A4)).assignment.exam.sections[0].questions[0].parametric.values;
+  must("submit " + A4, await student("POST", "/api/student-submission/" + A4, { action: "submit", answers: { p1: { kind: "numeric", value: String(shown1.a * shown1.b) }, m1: { kind: "choice", index: 1 } }, expectedAttemptNumber: st4.activeAttempt.attemptNumber, expectedStartedAt: st4.activeAttempt.startedAt }));
+
+  const { ctx, page } = await openClass(deepVp);
+  await page.locator(".eb-tu-tl-task", { hasText: TITLE4 }).locator(".eb-chip-button").first().click();
+  const panel = page.locator(RETURN_PANEL);
+  await panel.waitFor({ timeout: 20000 });
+  const line = (await panel.getByTestId("rv-revision-param").innerText().catch(() => "")).trim();
+  check("parametric " + at, /سيعدّل الطالب على الأرقام نفسها/.test(line), "the teacher reads that the student revises on the same numbers («" + line.slice(0, 60) + "»)");
+  await screen(page, deepVp, "parametric return panel " + at, RETURN_PANEL);
+  await panel.getByRole("button", { name: /^إرجاع الأسئلة المحددة للتعديل/ }).click();
+  await page.getByRole("dialog", { name: /إرجاع للتعديل؟/ }).getByRole("button", { name: "إرجاع للتعديل" }).click();
+  await page.waitForFunction(sel => /الجولة 1/.test(document.querySelector(sel)?.textContent || ""), RETURN_PANEL, { timeout: 15000 }).catch(() => {});
+  check("parametric " + at, /أُرجعت للتعديل · الجولة 1 من 5/.test(await panel.innerText()), "the task with a parametric question is returned (it was refused before TU9)");
+  await ctx.close();
+
+  const s = await openTasks(deepVp);
+  await s.page.locator(".eb-sp-task", { hasText: TITLE4 }).first().locator(".eb-sp-task-action").click();
+  await s.page.locator(".iex-result-actions").getByRole("button", { name: "ابدأ التعديل" }).click();
+  await s.page.locator(".iex-revision-q").first().waitFor({ timeout: 20000 });
+  await flushLocal(s.page);
+  const stem = (await s.page.locator(".iex-page").first().innerText()).replace(/\s+/g, " ");
+  const want = "احسب ناتج ضرب " + shown1.a + " في " + shown1.b;
+  check("parametric " + at, stem.includes(want) && /إجابتك على هذا السؤال مقبولة/.test(stem), "the accepted parametric question shows the ORIGINAL numbers («" + want + "») and is accepted");
+  await shot(s.page, "student-parametric-revision-" + deepVp.key);
+  await s.ctx.close();
+}
+
+// D7 — TU10: «تتكرر أسبوعيًا», a weekly series of three lessons created from the dialog.
+{
+  const at = "@" + deepVp.key + " (TU10 series)";
+  console.log("weekly series " + at);
+  const TITLE7 = "حصة أسبوعية: الكسور";
+  const { ctx, page } = await openClass(deepVp);
+  await page.locator(".eb-tu-panel").getByRole("button", { name: "حصة جديدة" }).click();
+  const dialog = page.getByRole("dialog", { name: "حصة جديدة" });
+  await dialog.waitFor({ timeout: 15000 });
+  await dialog.getByLabel("عنوان الحصة").fill(TITLE7);
+  await dialog.getByLabel("الموعد").fill("2026-12-10T17:00");
+  await dialog.getByLabel("تتكرر أسبوعيًا").check();
+  await dialog.getByLabel("عدد الحصص").fill("3");
+  const hint = (await dialog.getByTestId("lesson-repeat-hint").innerText()).trim();
+  check("series " + at, /^تُنشأ 3 حصص، كل أسبوع في اليوم والساعة نفسيهما، آخرها .+ديسمبر/.test(hint), "the dialog says how many lessons and the last one («" + hint.slice(0, 90) + "»)");
+  await shot(page, "teacher-series-dialog-" + deepVp.key);
+  await screen(page, deepVp, "series dialog " + at, ".eb-dialog");
+  await dialog.getByRole("button", { name: "إنشاء 3 حصص" }).click();
+  const done = page.getByText("✓ أُنشئت 3 حصص، واحدة كل أسبوع.");
+  check("series " + at, await done.waitFor({ timeout: 15000 }).then(() => true, () => false), "after «إنشاء 3 حصص»: «✓ أُنشئت 3 حصص، واحدة كل أسبوع.»");
+  const cards = page.locator(".eb-tu-lesson", { hasText: TITLE7 });
+  const marks = (await cards.locator(".eb-tu-when").allInnerTexts()).map(t => (t.match(/الحصة (\d+) من 3/) || [])[1]).sort();
+  check("series " + at, marks.join(",") === "1,2,3", "the panel lists the three lessons, «الحصة 1/2/3 من 3» (" + marks.join(",") + ")");
+  await shot(page, "teacher-series-" + deepVp.key);
+  await ctx.close();
+  const stored = must("list", await teacher("GET", "/api/tutoring-lessons?classId=" + classId)).lessons.filter(l => l.title === TITLE7).map(l => Date.parse(l.scheduledAt)).sort((a, b) => a - b);
+  const weekly = stored.length === 3 && stored.every((t, i) => !i || t - stored[i - 1] === 7 * 864e5);
+  check("series " + at, weekly, "the server stores three lessons, a week apart");
+  const s = await openTasks(deepVp);
+  const seen = await s.page.locator(".eb-sp-lesson", { hasText: TITLE7 }).count();
+  check("series " + at, seen === 3, "the student sees the three lessons in «حصصي» (" + seen + ")");
   await s.ctx.close();
 }
 

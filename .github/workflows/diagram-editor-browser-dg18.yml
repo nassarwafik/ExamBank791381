@@ -2,11 +2,18 @@ name: Phase DG18 Diagram Editor Real Chromium Gate
 # docs/enterprise-diagram-editor-design.md §31 — «محرّر المخططات» in a real Chromium, on the production build, inside the book reader next to
 # the real API in process: every kind's templates (open, «افحص المخطط» clean, one «تراجع» back), the building plan's bed, the topology's
 # tablet, the templates' search, and «المخططات كلها» written as a real PDF and a real ZIP. A new gate: it adds a check, it relaxes none.
+# DG21 (§34) adds a step: «أرفق بالاستمارة» from a STUDENT's book editor to the project form (the real picture stored by the server),
+# and none for the teacher reading the same book.
 on:
   pull_request:
     types: [opened, synchronize, reopened]
     paths:
       - "src/studentTools/**"
+      - "src/projects/examForm/**"
+      - "src/student/StudentReader.tsx"
+      - "api/src/functions/student-project-exam-form.js"
+      - "api/src/functions/student-project-tracker.js"
+      - "scripts/check-book-diagram-attach-browser-dg21.mjs"
       - "src/learning/**"
       - "src/design-tokens.css"
       - "browser-harness/learning-l8-api.cjs"
@@ -43,6 +50,15 @@ jobs:
           LANG: C.UTF-8
           LC_ALL: C.UTF-8
         run: node scripts/check-diagram-editor-browser.mjs
+      - name: DG21 — «أرفق بالاستمارة» from a student's book editor to the project form
+        if: ${{ !cancelled() }}
+        env:
+          PLAYWRIGHT_CORE_DIR: /tmp/pw
+          CHROMIUM_PATH: /usr/bin/google-chrome
+          HARNESS_OUT: .harness-dg18/dg21
+          LANG: C.UTF-8
+          LC_ALL: C.UTF-8
+        run: node scripts/check-book-diagram-attach-browser-dg21.mjs
       - uses: actions/upload-artifact@v7
         if: always()
         with:

@@ -101,7 +101,18 @@ function drawText(pen: CanvasRenderingContext2D, t: TextRun) {
 
 /** The drawing on a canvas, `scale` times its size (at most 8000 px a side): the shapes from the SVG, the texts in the page's own font.
  *  DG18: `heading` draws a title above the drawing (a band of 64 units), for a page of the PDF of every diagram. */
-async function diagramCanvas(svg: SVGSVGElement, area: Area, scale: number, heading = ""): Promise<HTMLCanvasElement> {
+/** DG22 — a text as drawn on the picture, in the picture's pixels: its left edge, its baseline, its size and its width (for the PDF's
+ *  invisible text layer, so the PDF can be searched and copied). */
+export type PictureText = { text: string; x: number; y: number; size: number; width: number };
+
+/** The left edge of a text drawn at `x` with `anchor` and `dir`, `w` wide (the canvas's own rule: start / end follow the direction). */
+export function leftOf(x: number, w: number, anchor: string, dir: "rtl" | "ltr"): number {
+  if (anchor === "middle") return x - w / 2;
+  const atStart = anchor !== "end";
+  return atStart === (dir === "ltr") ? x : x - w;
+}
+
+async function diagramCanvas(svg: SVGSVGElement, area: Area, scale: number, heading = ""): Promise<{ canvas: HTMLCanvasElement; texts: PictureText[] }> {
   const doc = new DOMParser().parseFromString(diagramSvgMarkup(svg, area), "image/svg+xml");
   const texts = takeTexts(doc.documentElement);
   const markup = new XMLSerializer().serializeToString(doc.documentElement);
@@ -123,16 +134,25 @@ async function diagramCanvas(svg: SVGSVGElement, area: Area, scale: number, head
     pen.fillStyle = "#ffffff";
     pen.fillRect(0, 0, canvas.width, canvas.height);
     pen.scale(k, k);
+    // DG22: where each text lands on the picture (pixels), measured as drawn; the baseline of a text drawn at its middle is ~0.35 em lower
+    const placed: PictureText[] = [];
+    const place = (t: TextRun, offX: number, offY: number) => {
+      const width = pen.measureText(t.text).width;
+      placed.push({ text: t.text, x: (leftOf(t.x, width, t.anchor, t.dir) + offX) * k, y: (t.y + t.size * 0.35 + offY) * k, size: t.size * k, width: width * k });
+    };
     if (heading) {
-      drawText(pen, { x: w / 2, y: 30, text: heading, size: 26, weight: "600", fill: "#111827", anchor: "middle", dir: "rtl", underline: false, family });
+      const title: TextRun = { x: w / 2, y: 30, text: heading, size: 26, weight: "600", fill: "#111827", anchor: "middle", dir: "rtl", underline: false, family };
+      drawText(pen, title);
+      place(title, 0, 0);
       pen.fillStyle = "#d1d5db";
       pen.fillRect(16, band - 8, w - 32, 1.5);
     }
-    pen.translate((w - area.w) / 2, band);
+    const offX = (w - area.w) / 2;
+    pen.translate(offX, band);
     pen.drawImage(img, 0, 0, area.w, area.h);
     pen.translate(-area.x, -area.y);
-    for (const t of texts) drawText(pen, t);
-    return canvas;
+    for (const t of texts) { drawText(pen, t); place(t, offX - area.x, band - area.y); }
+    return { canvas, texts: placed };
   } finally { URL.revokeObjectURL(url); }
 }
 
@@ -141,15 +161,16 @@ const blobOf = (canvas: HTMLCanvasElement, type: string, quality?: number) =>
 
 /** The drawing as PNG, `scale` times its size (at most 8000 px a side). */
 export async function diagramPng(svg: SVGSVGElement, area: Area, scale = 2): Promise<Blob> {
-  return blobOf(await diagramCanvas(svg, area, scale), "image/png");
+  return blobOf((await diagramCanvas(svg, area, scale)).canvas, "image/png");
 }
 
 /** DG18 — one page of the PDF of every diagram: the drawing under its title, as a JPEG (about 2400 px on its long side). */
-export async function diagramPage(svg: SVGSVGElement, area: Area, title: string): Promise<{ jpeg: Uint8Array; width: number; height: number; pxPerPt: number }> {
-  const canvas = await diagramCanvas(svg, area, Math.min(2, 2400 / Math.max(area.w, area.h + 64)), title);
+export async function diagramPage(svg: SVGSVGElement, area: Area, title: string): Promise<{ jpeg: Uint8Array; width: number; height: number; pxPerPt: number; texts: PictureText[] }> {
+  const { canvas, texts } = await diagramCanvas(svg, area, Math.min(2, 2400 / Math.max(area.w, area.h + 64)), title);
   const jpeg = new Uint8Array(await (await blobOf(canvas, "image/jpeg", 0.92)).arrayBuffer());
   // the picture's pixels per drawing unit: the PDF shows a small diagram at its own size (a unit a point), not blown up to the page
-  return { jpeg, width: canvas.width, height: canvas.height, pxPerPt: canvas.width / Math.max(area.w, 360) };
+  // DG22: and every text where it is drawn, for the PDF's invisible text layer
+  return { jpeg, width: canvas.width, height: canvas.height, pxPerPt: canvas.width / Math.max(area.w, 360), texts };
 }
 
 export function downloadBlob(blob: Blob, name: string) {

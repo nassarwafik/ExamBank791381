@@ -3,11 +3,14 @@ name: Projects Real Chromium Gate
 # production build next to the REAL API in process (browser-harness/learning-l8-api.cjs), one teacher and seeded classes,
 # at phone (touch), tablet and desktop widths, with axe-core. Every check runs even when an earlier one failed (each step
 # is `if: ${{ !cancelled() }}`), so one red step never hides another; any red step fails the job. Nothing is deployed.
+# DG20 adds one step (docs/enterprise-diagram-editor-design.md §33): the form's «نماذج المخططات», from the teacher's choice to the
+# student's picture attached to the question. The job keeps its name (a required check may name it).
 on:
   pull_request:
     types: [opened, synchronize, reopened]
     paths:
       - "src/projects/**"
+      - "src/studentTools/**"
       - "src/projects-pro.css"
       - "src/student/**"
       - "src/teacher/**"
@@ -91,6 +94,10 @@ jobs:
         if: ${{ !cancelled() }}
         env: { HARNESS_OUT: .harness-projects/g4 }
         run: node scripts/check-project-score-import-browser-g4.mjs
+      - name: DG20 — «نماذج المخططات» from the teacher to the student's attached picture
+        if: ${{ !cancelled() }}
+        env: { HARNESS_OUT: .harness-projects/dg20, LANG: C.UTF-8, LC_ALL: C.UTF-8 }
+        run: node scripts/check-project-diagram-starts-browser-dg20.mjs
       - uses: actions/upload-artifact@v7
         if: always()
         with:
