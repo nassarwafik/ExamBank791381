@@ -109,7 +109,7 @@ function applyLabAction(rt: LabRuntime, a: LabAction, config: Net2Config): LabRu
     const session = rt.base.routers[a.deviceId];
     if (!session) return rt;
     const sub = rt.subs[a.deviceId] ?? null;
-    const r = labRouterCommand({ session, lab: rt.data.routers[a.deviceId], sub, line: a.command, view: () => viewOf(rt, config), id: a.deviceId });
+    const r = labRouterCommand({ session, lab: rt.data.routers[a.deviceId], sub, line: a.command, view: () => viewOf(rt, config), id: a.deviceId, grammar: a.grammar ?? 1 });
     if (r.kind === "handled") {
       const prompt = labPrompt(session, sub);
       const routers = { ...rt.data.routers, [a.deviceId]: r.lab as LabRouter };

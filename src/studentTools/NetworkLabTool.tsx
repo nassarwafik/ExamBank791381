@@ -392,7 +392,7 @@ export default function NetworkLabTool({ draftKey, exercise, onLabChange, fresh,
           </div>
           {(device.kind as string) === "hub"
             ? <p className="net2-note" data-testid="network-lab-hub">الـ Hub لا يُبرمج: كل ما يصل إلى منفذ يخرج من كل المنافذ الأخرى (مجال تصادم واحد لكل الأجهزة الموصولة به).</p>
-            : <DevicePanel cfg={cfg} view={view} device={device} base={lab.actions} emit={emit} label={"مختبر الشبكات"} remainingTotal={remainingTotal} name={label} />}
+            : <DevicePanel cfg={cfg} view={view} device={device} base={lab.actions} emit={emit} label={"مختبر الشبكات"} remainingTotal={remainingTotal} name={label} labCommands={!plain} />}
           {!plain && isHostKind(device.kind) && <Ipv6Form key={device.id + "|" + JSON.stringify(replay.state.lab.hosts6[device.id] ?? null)} device={device} current={replay.state.lab.hosts6[device.id]} emit={emit} />}
           {!plain && device.kind === "router" && (
             <details className="netlab-extras" data-testid="network-lab-router-extras"><summary>أوامر إضافية في المختبر: WAN، التوجيه، ACL، NAT، IPv6</summary>

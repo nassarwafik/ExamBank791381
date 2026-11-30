@@ -12,7 +12,7 @@ const netLabModel_1 = require("./netLabModel");
 const netLabEngine_1 = require("./netLabEngine");
 const CONFIG = ["global", "interface", "subif", "dhcp", "line"];
 const PORT_NAMES = { www: 80, http: 80, domain: 53, ftp: 21, telnet: 23, smtp: 25, ssh: 22 };
-const labPrompt = (s, sub) => s.state.hostname + (sub && s.mode === "global" ? "(config-router)#" : net2RouterCli_1.ROUTER2_MODE_SUFFIX[s.mode]);
+const labPrompt = (s, sub) => (sub && s.mode === "global" ? s.state.hostname + "(config-router)#" : (0, net2RouterCli_1.routerPrompt2)(s));
 exports.labPrompt = labPrompt;
 const clone = (lr) => JSON.parse(JSON.stringify(lr));
 function normSerial(raw) {
@@ -39,6 +39,7 @@ const matchShow = (m) => ("any" in m ? "any" : m.wild === "0.0.0.0" ? "host " + 
 const entryText = (e, standard) => standard ? e.action + " " + matchText(e.src) : e.action + " " + e.proto + " " + matchText(e.src) + " " + matchText(e.dst ?? { any: true }) + (e.port !== undefined ? " eq " + e.port : "");
 function labRouterCommand(input) {
     const { session, id } = input;
+    const grammar = input.grammar ?? 1;
     let sub = input.sub;
     const lab0 = input.lab ?? (0, netLabModel_1.emptyLabRouter)();
     const raw = typeof input.line === "string" ? input.line : "";
@@ -106,9 +107,10 @@ function labRouterCommand(input) {
             return done(lab0, [], undefined, { state: session.state, mode: "privileged" }, null);
         sub = null;
     }
-    const sel = session.selectedInterface;
-    if ((mode === "interface" || mode === "subif") && sel) {
-        const lab = clone(lab0), no = l[0] === "no", w = no ? l.slice(1) : l, tw = no ? t.slice(1) : t;
+    const ifCommand = (sel, base) => {
+        const bad = (status, text, hint) => ({ kind: "handled", session, lab: base, sub, result: { status, output: ["% " + text], hint } });
+        const invalid = (text, syntax) => bad("invalid", text, "الصيغة: " + syntax);
+        const lab = clone(base), no = l[0] === "no", w = no ? l.slice(1) : l, tw = no ? t.slice(1) : t;
         if (w[0] === "ip" && w[1] === "access-group") {
             const dir = w[w.length - 1];
             if (dir !== "in" && dir !== "out")
@@ -149,7 +151,7 @@ function labRouterCommand(input) {
             return done(lab);
         }
         if (!no && w[0] === "ipv6" && w[1] === "enable" && w.length === 2)
-            return done(lab0);
+            return done(base);
         if ((0, netLabModel_1.isSerialPort)(sel)) {
             const s = { ...(lab.serial[sel] ?? {}) };
             if (w[0] === "ip" && (w[1] === "address" || w[1] === "addr")) {
@@ -161,7 +163,7 @@ function labRouterCommand(input) {
                 }
                 if (tw.length !== 4 || !(0, net2Common_1.isIpv4)(tw[2]) || !(0, net2Common_1.isSubnetMask)(tw[3]) || !(0, net2Common_1.isUsableHostAddress)(tw[2], tw[3]))
                     return invalid("bad address or mask", "ip address 10.0.0.1 255.255.255.252");
-                const clash = (0, netLabEngine_1.routerV4Addresses)(session.state, lab0).find(a => a.name !== sel && (0, routerCliEngine_1.networksOverlap)(tw[2], tw[3], a.ipAddress, a.subnetMask));
+                const clash = (0, netLabEngine_1.routerV4Addresses)(session.state, base).find(a => a.name !== sel && (0, routerCliEngine_1.networksOverlap)(tw[2], tw[3], a.ipAddress, a.subnetMask));
                 if (clash)
                     return bad("invalid", (0, net2Common_1.networkAddress)(tw[2], tw[3]) + " overlaps with " + (0, netLabEngine_1.labIfName)(clash.name), "كل واجهة في الراوتر في شبكة مختلفة.");
                 lab.serial[sel] = { ...s, ip: tw[2], mask: tw[3] };
@@ -196,10 +198,51 @@ function labRouterCommand(input) {
                 return done(lab);
             }
             if (!no && w[0] === "bandwidth" && /^\d{1,8}$/.test(w[1] ?? "") && w.length === 2)
-                return done(lab0, [], "مقبول؛ لا أثر له في هذا المحاكي.");
+                return done(base, [], "مقبول؛ لا أثر له في هذا المحاكي.");
             const p = (0, net2RouterCli_1.parseRouterCommand)(raw);
             if (p.kind === "ok" && !p.spec.modes.includes("global") && (p.spec.modes.includes("interface") || p.spec.modes.includes("subif")) && !["exit", "end", "help"].includes(p.cmd.id))
                 return bad("invalid", "this command is not supported on a serial interface", "أوامر الواجهة التسلسلية: ip address، no shutdown، encapsulation ppp، clock rate");
+        }
+        return undefined;
+    };
+    const sel = session.selectedInterface;
+    if ((mode === "interface" || mode === "subif") && sel) {
+        const range = grammar === 2 && mode === "interface" ? session.selectedRange : undefined;
+        if (!range) {
+            const r = ifCommand(sel, lab0);
+            if (r)
+                return r;
+        }
+        else {
+            let acc = lab0, isLab = true;
+            const output = [], hints = [], refused = [], refusedOut = [], refusedHints = [];
+            const add = (list, v) => { if (!list.includes(v))
+                list.push(v); };
+            for (const port of range) {
+                const r = ifCommand(port, acc);
+                if (!r || r.kind !== "handled") {
+                    isLab = false;
+                    break;
+                }
+                if (r.result.status === "ok") {
+                    acc = r.lab;
+                    r.result.output.forEach(x => add(output, x));
+                    if (r.result.hint)
+                        add(hints, r.result.hint);
+                }
+                else {
+                    refused.push((0, netLabEngine_1.labIfName)(port));
+                    r.result.output.forEach(x => add(refusedOut, x));
+                    if (r.result.hint)
+                        add(refusedHints, r.result.hint);
+                }
+            }
+            if (isLab) {
+                if (refused.length === range.length)
+                    return { kind: "handled", session, lab: lab0, sub, result: { status: "invalid", output: refusedOut, ...(refusedHints.length ? { hint: refusedHints.join(" ") } : {}) } };
+                const hint = refused.length ? "طُبّق الأمر على " + (range.length - refused.length) + " من " + range.length + " منافذ، ولم يُطبَّق على: " + refused.join(", ") + ". " + refusedHints.join(" ") : hints.join(" ");
+                return done(acc, [...output, ...refusedOut], hint || undefined);
+            }
         }
     }
     const no = l[0] === "no", w = no ? l.slice(1) : l, tw = no ? t.slice(1) : t;

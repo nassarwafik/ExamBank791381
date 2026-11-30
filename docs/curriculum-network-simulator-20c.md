@@ -257,8 +257,8 @@ check can compare it). Values are one token of 1–32 printable characters. Priv
 ## 17. Supported and unsupported commands
 
 Supported: see sections 8 and 9. Explicitly refused with an educational message (never executed): `router …` (OSPF / RIP / EIGRP / BGP),
-`ip route`, `ip nat …`, `access-list …`, `ip helper-address`, `spanning-tree …`, `channel-group …`, `interface range` (switch grammar 1
-only — CLI-R1 adds it as the switch CLI's grammar 2, `docs/enterprise-switch-cli-range-assist.md`), DTP `dynamic` modes,
+`ip route`, `ip nat …`, `access-list …`, `ip helper-address`, `spanning-tree …`, `channel-group …`, `interface range` (grammar 1
+only — CLI-R1 / CLI-R2 add it as the switch and router CLI's grammar 2, `docs/enterprise-switch-cli-range-assist.md`), DTP `dynamic` modes,
 VTP `transparent` / `off`, `write` / `copy` (the running configuration is what counts), `ping` / `traceroute` / `telnet` / `ssh` /
 `reload` / `debug` on network devices (test from a host's Command Prompt), and on hosts anything outside the CMD grammar.
 

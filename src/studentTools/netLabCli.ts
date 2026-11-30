@@ -11,7 +11,7 @@
 //   show        ip route (static, RIP, OSPF, EIGRP) · running-config · ip interface brief (with the serial ports) · access-lists ·
 //               ip nat translations · ip protocols · ip ospf neighbor · ip eigrp neighbors · ipv6 interface brief · ipv6 route
 // The lab router state is a separate object (netLabModel.LabRouter) next to the exam's router state, never inside it.
-import { executeRouterCommand2, normalizeRouter2Interface, parseRouterCommand, ROUTER2_MODE_SUFFIX, type Router2Session } from "../net2RouterCli";
+import { executeRouterCommand2, normalizeRouter2Interface, parseRouterCommand, routerPrompt2, type Router2Session, type RouterGrammar } from "../net2RouterCli";
 import { networksOverlap } from "../routerCliEngine";
 import { intToIpv4, ipv4ToInt, isIpv4, isSubnetMask, isUsableHostAddress, networkAddress, pad, prefixLength } from "../net2Common";
 import { linkUp, type Net } from "../net2Network";
@@ -27,7 +27,7 @@ export type LabCliOutcome =
 
 const CONFIG = ["global", "interface", "subif", "dhcp", "line"];
 const PORT_NAMES: Readonly<Record<string, number>> = { www: 80, http: 80, domain: 53, ftp: 21, telnet: 23, smtp: 25, ssh: 22 };
-export const labPrompt = (s: Router2Session, sub: LabSub): string => s.state.hostname + (sub && s.mode === "global" ? "(config-router)#" : ROUTER2_MODE_SUFFIX[s.mode]);
+export const labPrompt = (s: Router2Session, sub: LabSub): string => (sub && s.mode === "global" ? s.state.hostname + "(config-router)#" : routerPrompt2(s));
 const clone = (lr: LabRouter): LabRouter => JSON.parse(JSON.stringify(lr)) as LabRouter;
 /** "serial0/0/0", "se0/0/1", "s0/0/0" → "s0/0/0"; null otherwise. */
 export function normSerial(raw: string): string | null {
@@ -50,8 +50,9 @@ const matchText = (m: LabMatch) => ("any" in m ? "any" : m.wild === "0.0.0.0" ? 
 const matchShow = (m: LabMatch) => ("any" in m ? "any" : m.wild === "0.0.0.0" ? "host " + m.ip : m.ip + ", wildcard bits " + m.wild);
 const entryText = (e: LabAclEntry, standard: boolean) => standard ? e.action + " " + matchText(e.src) : e.action + " " + e.proto + " " + matchText(e.src) + " " + matchText(e.dst ?? { any: true }) + (e.port !== undefined ? " eq " + e.port : "");
 
-export function labRouterCommand(input: { session: Router2Session; lab: LabRouter | undefined; sub: LabSub; line: string; view: () => Net; id: string }): LabCliOutcome {
+export function labRouterCommand(input: { session: Router2Session; lab: LabRouter | undefined; sub: LabSub; line: string; view: () => Net; id: string; grammar?: RouterGrammar }): LabCliOutcome {
   const { session, id } = input;
+  const grammar: RouterGrammar = input.grammar ?? 1;
   let sub = input.sub;
   const lab0 = input.lab ?? emptyLabRouter();
   const raw = typeof input.line === "string" ? input.line : "";
@@ -108,10 +109,12 @@ export function labRouterCommand(input: { session: Router2Session; lab: LabRoute
     sub = null;   // any other line leaves the router mode (as in IOS, a global command runs in global configuration mode)
   }
 
-  // ── interface commands of the lab ─────────────────────────────────────────────────────────────────────────────────────────────
-  const sel = session.selectedInterface;
-  if ((mode === "interface" || mode === "subif") && sel) {
-    const lab = clone(lab0), no = l[0] === "no", w = no ? l.slice(1) : l, tw = no ? t.slice(1) : t;
+  // ── interface commands of the lab ──────────────────────────────────────────────────────────────────
+  // One port's lab interface command, on the lab state `base` (undefined: not a lab interface command — the exam CLI runs the line).
+  const ifCommand = (sel: string, base: LabRouter): LabCliOutcome | undefined => {
+    const bad = (status: LabCliResult["status"], text: string, hint: string): LabCliOutcome => ({ kind: "handled", session, lab: base, sub, result: { status, output: ["% " + text], hint } });
+    const invalid = (text: string, syntax: string) => bad("invalid", text, "الصيغة: " + syntax);
+    const lab = clone(base), no = l[0] === "no", w = no ? l.slice(1) : l, tw = no ? t.slice(1) : t;
     if (w[0] === "ip" && w[1] === "access-group") {
       const dir = w[w.length - 1];
       if (dir !== "in" && dir !== "out") return invalid("expected: ip access-group <1-199> in|out", "ip access-group 1 in");
@@ -135,13 +138,13 @@ export function labRouterCommand(input: { session: Router2Session; lab: LabRoute
       lab.v6.ifs[sel] = p;
       return done(lab);
     }
-    if (!no && w[0] === "ipv6" && w[1] === "enable" && w.length === 2) return done(lab0);
+    if (!no && w[0] === "ipv6" && w[1] === "enable" && w.length === 2) return done(base);
     if (isSerialPort(sel)) {
       const s = { ...(lab.serial[sel] ?? {}) };
       if (w[0] === "ip" && (w[1] === "address" || w[1] === "addr")) {
         if (no) { delete s.ip; delete s.mask; lab.serial[sel] = s; return done(lab); }
         if (tw.length !== 4 || !isIpv4(tw[2]) || !isSubnetMask(tw[3]) || !isUsableHostAddress(tw[2], tw[3])) return invalid("bad address or mask", "ip address 10.0.0.1 255.255.255.252");
-        const clash = routerV4Addresses(session.state, lab0).find(a => a.name !== sel && networksOverlap(tw[2], tw[3], a.ipAddress, a.subnetMask));
+        const clash = routerV4Addresses(session.state, base).find(a => a.name !== sel && networksOverlap(tw[2], tw[3], a.ipAddress, a.subnetMask));
         if (clash) return bad("invalid", networkAddress(tw[2], tw[3]) + " overlaps with " + labIfName(clash.name), "كل واجهة في الراوتر في شبكة مختلفة.");
         lab.serial[sel] = { ...s, ip: tw[2], mask: tw[3] };
         return done(lab);
@@ -161,11 +164,35 @@ export function labRouterCommand(input: { session: Router2Session; lab: LabRoute
         lab.serial[sel] = { ...s, clock: Number(w[2]) };
         return done(lab);
       }
-      if (!no && w[0] === "bandwidth" && /^\d{1,8}$/.test(w[1] ?? "") && w.length === 2) return done(lab0, [], "مقبول؛ لا أثر له في هذا المحاكي.");
+      if (!no && w[0] === "bandwidth" && /^\d{1,8}$/.test(w[1] ?? "") && w.length === 2) return done(base, [], "مقبول؛ لا أثر له في هذا المحاكي.");
       // any other interface-only command of the exam CLI does not apply to a serial port; global ones (exit, end, interface …) go on
       const p = parseRouterCommand(raw);
       if (p.kind === "ok" && !p.spec.modes.includes("global") && (p.spec.modes.includes("interface") || p.spec.modes.includes("subif")) && !["exit", "end", "help"].includes(p.cmd.id))
         return bad("invalid", "this command is not supported on a serial interface", "أوامر الواجهة التسلسلية: ip address، no shutdown، encapsulation ppp، clock rate");
+    }
+    return undefined;
+  };
+  const sel = session.selectedInterface;
+  if ((mode === "interface" || mode === "subif") && sel) {
+    // CLI-R2 (grammar 2): inside `interface range …` a lab interface command runs on each port in order, on the lab state the previous
+    // port left; a port that refuses keeps its state. Grammar 1 never has a range: one port, exactly as before.
+    const range = grammar === 2 && mode === "interface" ? session.selectedRange : undefined;
+    if (!range) { const r = ifCommand(sel, lab0); if (r) return r; }
+    else {
+      let acc = lab0, isLab = true;
+      const output: string[] = [], hints: string[] = [], refused: string[] = [], refusedOut: string[] = [], refusedHints: string[] = [];
+      const add = (list: string[], v: string) => { if (!list.includes(v)) list.push(v); };
+      for (const port of range) {
+        const r = ifCommand(port, acc);
+        if (!r || r.kind !== "handled") { isLab = false; break; }
+        if (r.result.status === "ok") { acc = r.lab; r.result.output.forEach(x => add(output, x)); if (r.result.hint) add(hints, r.result.hint); }
+        else { refused.push(labIfName(port)); r.result.output.forEach(x => add(refusedOut, x)); if (r.result.hint) add(refusedHints, r.result.hint); }
+      }
+      if (isLab) {
+        if (refused.length === range.length) return { kind: "handled", session, lab: lab0, sub, result: { status: "invalid", output: refusedOut, ...(refusedHints.length ? { hint: refusedHints.join(" ") } : {}) } };
+        const hint = refused.length ? "طُبّق الأمر على " + (range.length - refused.length) + " من " + range.length + " منافذ، ولم يُطبَّق على: " + refused.join(", ") + ". " + refusedHints.join(" ") : hints.join(" ");
+        return done(acc, [...output, ...refusedOut], hint || undefined);
+      }
     }
   }
 
