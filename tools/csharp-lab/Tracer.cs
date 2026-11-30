@@ -38,14 +38,49 @@ public static partial class Lab
 
     /// <summary>CE7: an index as the drawing reads it — a plain name ("i"), or with `offsets` a name and a whole number 1..99
     /// ("j+1" for j + 1 or 1 + j, "i-1" for i - 1); null for anything else (i * 2, i + j, a[0], this.i), which keeps its cell numbers only.</summary>
-    static string? IndexToken(ExpressionSyntax e, bool offsets)
+    /// CE8a (§18): with `exprs` as well, a wider index as the program wrote it, without spaces — names, whole numbers 0..9999, + - * / %,
+    /// parentheses, name.Length / name.Count (a[i + j] "i+j", a[n - i - 1] "n-i-1", a[(lo + hi) / 2] "(lo+hi)/2"): at most 40 characters,
+    /// 15 parts, at least one name. CE8a also: a name the page cannot read (not plain ASCII: «أرقام», @int) is never written, so it
+    /// can no longer make the whole trace unreadable; it keeps its cell numbers only.
+    static string? IndexToken(ExpressionSyntax e, bool offsets, bool exprs = false)
     {
-        if (e is IdentifierNameSyntax id) return id.Identifier.Text;
-        if (!offsets || e is not BinaryExpressionSyntax b || !(b.IsKind(SyntaxKind.AddExpression) || b.IsKind(SyntaxKind.SubtractExpression))) return null;
-        static int? Small(ExpressionSyntax x) => x is LiteralExpressionSyntax l && l.IsKind(SyntaxKind.NumericLiteralExpression) && l.Token.Value is int k && k >= 1 && k <= 99 ? k : null;
-        if (b.Left is IdentifierNameSyntax left && Small(b.Right) is int right) return left.Identifier.Text + (b.IsKind(SyntaxKind.AddExpression) ? "+" : "-") + right;
-        if (b.IsKind(SyntaxKind.AddExpression) && Small(b.Left) is int first && b.Right is IdentifierNameSyntax name) return name.Identifier.Text + "+" + first;
-        return null;
+        if (e is IdentifierNameSyntax id) return Readable(id.Identifier.Text) ? id.Identifier.Text : null;
+        if (offsets && e is BinaryExpressionSyntax b && (b.IsKind(SyntaxKind.AddExpression) || b.IsKind(SyntaxKind.SubtractExpression)))
+        {
+            static int? Small(ExpressionSyntax x) => x is LiteralExpressionSyntax l && l.IsKind(SyntaxKind.NumericLiteralExpression) && l.Token.Value is int k && k >= 1 && k <= 99 ? k : null;
+            if (b.Left is IdentifierNameSyntax left && Readable(left.Identifier.Text) && Small(b.Right) is int right) return left.Identifier.Text + (b.IsKind(SyntaxKind.AddExpression) ? "+" : "-") + right;
+            if (b.IsKind(SyntaxKind.AddExpression) && Small(b.Left) is int first && b.Right is IdentifierNameSyntax name && Readable(name.Identifier.Text)) return name.Identifier.Text + "+" + first;
+        }
+        return exprs ? IndexExpression(e) : null;
+    }
+
+    /// <summary>A name the page reads (ds.ts): plain ASCII letters, digits and _, not starting with a digit, at most 41 characters.</summary>
+    static bool Readable(string name) => name.Length >= 1 && name.Length <= 41 && (char.IsAsciiLetter(name[0]) || name[0] == '_') && name.All(c => char.IsAsciiLetterOrDigit(c) || c == '_');
+
+    static string? IndexExpression(ExpressionSyntax e)
+    {
+        int names = 0, parts = 0;
+        string? Walk(ExpressionSyntax x)
+        {
+            if (++parts > 15) return null;
+            switch (x)
+            {
+                case IdentifierNameSyntax id when Readable(id.Identifier.Text): names++; return id.Identifier.Text;
+                case LiteralExpressionSyntax l when l.IsKind(SyntaxKind.NumericLiteralExpression) && l.Token.Value is int k && k >= 0 && k <= 9999:
+                    return k.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                case ParenthesizedExpressionSyntax p: return Walk(p.Expression) is string inner ? "(" + inner + ")" : null;
+                case MemberAccessExpressionSyntax m when m.IsKind(SyntaxKind.SimpleMemberAccessExpression) && m.Expression is IdentifierNameSyntax o && Readable(o.Identifier.Text)
+                    && m.Name is IdentifierNameSyntax { Identifier.Text: "Length" or "Count" }:
+                    names++; return o.Identifier.Text + "." + m.Name.Identifier.Text;
+                case BinaryExpressionSyntax b:
+                    var op = b.Kind() switch { SyntaxKind.AddExpression => "+", SyntaxKind.SubtractExpression => "-", SyntaxKind.MultiplyExpression => "*",
+                        SyntaxKind.DivideExpression => "/", SyntaxKind.ModuloExpression => "%", _ => null };
+                    return op != null && Walk(b.Left) is string left && Walk(b.Right) is string right ? left + op + right : null;
+                default: return null;
+            }
+        }
+        var text = Walk(e);
+        return text != null && names > 0 && text.Length <= 40 ? text : null;
     }
 
     /// <summary>
@@ -79,15 +114,17 @@ public static partial class Lab
         // CE7 (docs/enterprise-csharp-editor-review-ce.md §17): only a page that reads "j+1" asks for it — an older page would refuse
         // the whole trace on an index that is not a plain name
         bool offsets = rich && options["offsets"] is JsonValue ov && ov.TryGetValue<bool>(out var ob) && ob;
+        // CE8a (§18): the same for the wider index («i+j», «n-i-1») — only a page that reads it asks
+        bool exprs = offsets && options["exprs"] is JsonValue xv && xv.TryGetValue<bool>(out var xb) && xb;
         var quiet = options["quiet"] is JsonArray qa ? qa.Select(q => q?.GetValue<string>()).Where(q => !string.IsNullOrEmpty(q)).Cast<string>().ToList() : new List<string>();
 
         var parsed = CSharpSyntaxTree.ParseText(Wrap(source), ParseOptions, "Program.cs");
         // V5: the array / index pairs the program writes (a[i], list[mid]): the drawing marks the cell an index variable points at
         var pointers = !rich ? null : parsed.GetRoot().DescendantNodes().OfType<ElementAccessExpressionSyntax>()
-            .Where(x => x.Expression is IdentifierNameSyntax && (x.ArgumentList.Arguments.Count == 1 || x.ArgumentList.Arguments.Count == 2)
-                && x.ArgumentList.Arguments.All(a => IndexToken(a.Expression, offsets) != null))
+            .Where(x => x.Expression is IdentifierNameSyntax arr && Readable(arr.Identifier.Text) && (x.ArgumentList.Arguments.Count == 1 || x.ArgumentList.Arguments.Count == 2)
+                && x.ArgumentList.Arguments.All(a => IndexToken(a.Expression, offsets, exprs) != null))
             .Select(x => string.Join("\u0001", new[] { ((IdentifierNameSyntax)x.Expression).Identifier.Text }
-                .Concat(x.ArgumentList.Arguments.Select(a => IndexToken(a.Expression, offsets)!))))
+                .Concat(x.ArgumentList.Arguments.Select(a => IndexToken(a.Expression, offsets, exprs)!))))
             .Distinct().Take(20).Select(p => p.Split('\u0001')).ToList();
         // V9: the number a program takes apart digit by digit (n % 10, n / 10; base 2 for binary, 8, 16)
         var digits = !rich ? null : parsed.GetRoot().DescendantNodes().OfType<BinaryExpressionSyntax>()
@@ -141,7 +178,9 @@ public static partial class Lab
         // V11: the types whose statics may be read from the first step (the others once their static constructor has started)
         if (rich) recorder.GetMethod("StaticsReady")!.Invoke(null, new object[] { TraceInstrumenter.StaticsFromStart(program, plain.GetSemanticModel(program), lib).ToArray() });
         var (oldOut, oldErr) = (Console.Out, Console.Error);
-        assembly.GetType("__LabStdin")?.GetField("In", BindingFlags.Public | BindingFlags.Static)?.SetValue(null, new StringReader(stdin ?? ""));
+        // CE8d (§18): the input through the same counting reader as «تشغيل» (CE6d, Lab.cs) — the result says how the program used it
+        var input = new CountingReader(stdin ?? "");
+        assembly.GetType("__LabStdin")?.GetField("In", BindingFlags.Public | BindingFlags.Static)?.SetValue(null, input);
         Console.SetOut(stdout);
         Console.SetError(stderr);
         var status = "success";
@@ -165,9 +204,9 @@ public static partial class Lab
             Console.SetError(oldErr);
         }
         var steps = (string)recorder.GetMethod("StepsJson")!.Invoke(null, null)!;
-        var result = TraceResult(status, stdout.ToString(), stderr.ToString(), compileMs, run.ElapsedMilliseconds, steps);
-        if (pointers == null) return result;
-        var withPointers = JsonNode.Parse(result)!.AsObject();
+        var withPointers = JsonNode.Parse(TraceResult(status, stdout.ToString(), stderr.ToString(), compileMs, run.ElapsedMilliseconds, steps))!.AsObject();
+        withPointers["input"] = input.Report();   // CE8d: a program that ran (a compile error has returned above, without it)
+        if (pointers == null) return withPointers.ToJsonString();
         withPointers["pointers"] = new JsonArray(pointers.Select(p => (JsonNode)new JsonArray(p.Select(x => (JsonNode?)JsonValue.Create(x)).ToArray())).ToArray());
         withPointers["digits"] = new JsonArray(digits!.Select(d => (JsonNode)new JsonArray(d.Item1, d.Item2)).ToArray());
         withPointers["calls"] = new JsonArray(TraceInstrumenter.CallSites(program, plain.GetSemanticModel(program)).ToArray());   // V12

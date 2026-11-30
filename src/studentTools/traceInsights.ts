@@ -469,9 +469,9 @@ export function traceTable(trace: DsTrace, upTo: number, method?: string): Trace
   const cols = [...names, ...cells];
   const cellOf = (c: string, s: DsStep): string | null => {
     const vars = new Map(topOf(s)!.vars);
-    const m = /^(\w+)\[(\w+(?:[+-]\d+)?)\]$/.exec(c);   // CE7: a[j+1] too
+    const m = /^(\w+)\[(.+)\]$/.exec(c);   // CE7 / CE8a: a[j+1], a[n-i-1] too
     if (!m) return plain(vars.get(c));
-    const items = arrayOf(vars.get(m[1]), s.objs), i = indexOf(m[2], vars);
+    const items = arrayOf(vars.get(m[1]), s.objs), i = indexOf(m[2], vars, s.objs);
     if (!items || i === null || i < 0) return null;
     return items[i] ?? null;
   };

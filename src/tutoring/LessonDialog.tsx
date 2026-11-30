@@ -3,7 +3,7 @@ import Dialog from "../ui/Dialog";
 import { SAVE_LABELS } from "../teacher/saveLabels";
 import type { LessonFields, TeacherLesson } from "./tutoringApi";
 import type { LessonRosterStudent } from "./LazyTutoringLessons";
-import { isoToLocalInput, localInputToIso } from "./lessonTime";
+import { isoToLocalInput, lessonsCount, lessonWhen, localInputToIso, weeklyTimes } from "./lessonTime";
 
 // Tadris+ TU1 — one dialog for a lesson, in three modes:
 //   create  the title, the time, the length and the teacher's private note;
@@ -12,6 +12,8 @@ import { isoToLocalInput, localInputToIso } from "./lessonTime";
 export type LessonDialogMode = "create" | "edit" | "finish";
 
 const TITLE_MAX = 120, NOTE_MAX = 4000, STUDENT_NOTE_MAX = 2000;
+// Tadris+ TU10 — «تتكرر أسبوعيًا» (create only): 2 to 16 lessons, the server's limit.
+export const SERIES_MIN = 2, SERIES_MAX = 16;
 
 export default function LessonDialog({ mode, lesson, students, busy, error, onClose, onSubmit }: {
   mode: LessonDialogMode; lesson: TeacherLesson | null; students: LessonRosterStudent[]; busy: boolean; error: string;
@@ -23,10 +25,16 @@ export default function LessonDialog({ mode, lesson, students, busy, error, onCl
   const [teacherNote, setTeacherNote] = useState(lesson?.teacherNote || "");
   const [summary, setSummary] = useState(lesson?.studentSummary || "");
   const [notes, setNotes] = useState<Record<string, string>>({ ...(lesson?.studentNotes || {}) });
+  const [repeat, setRepeat] = useState(false);
+  const [count, setCount] = useState("4");
+  const countNumber = Number(count);
+  const countOk = Number.isInteger(countNumber) && countNumber >= SERIES_MIN && countNumber <= SERIES_MAX;
+  const series = mode === "create" && repeat && when ? weeklyTimes(when, countOk ? countNumber : 0) : [];
   const formId = "eb-lesson-form";
   const durationNumber = duration.trim() === "" ? 0 : Number(duration);
   const durationOk = Number.isInteger(durationNumber) && durationNumber >= 0 && durationNumber <= 600;
-  const canSubmit = !busy && (mode === "finish" || (title.trim() !== "" && durationOk));
+  const seriesOk = !(mode === "create" && repeat) || (countOk && series.length === countNumber);
+  const canSubmit = !busy && (mode === "finish" || (title.trim() !== "" && durationOk && seriesOk));
   const people = students.filter(s => !s.archived);
 
   function fields(): LessonFields {
@@ -36,6 +44,7 @@ export default function LessonDialog({ mode, lesson, students, busy, error, onCl
       return { studentSummary: summary, studentNotes: clean };
     }
     const all: LessonFields = { title: title.trim(), scheduledAt: localInputToIso(when), durationMinutes: durationNumber, teacherNote };
+    if (mode === "create" && repeat) { const { scheduledAt: _first, ...rest } = all; void _first; return { ...rest, weeklyScheduledAts: series }; }
     if (mode === "create" || !lesson) return all;
     const changed: LessonFields = {};
     if (all.title !== lesson.title) changed.title = all.title;
@@ -46,7 +55,7 @@ export default function LessonDialog({ mode, lesson, students, busy, error, onCl
   }
 
   const title_ = mode === "create" ? "حصة جديدة" : mode === "edit" ? "تعديل الحصة" : "إنهاء الحصة: " + (lesson?.title || "");
-  const submitLabel = mode === "create" ? "إنشاء الحصة" : mode === "edit" ? SAVE_LABELS.saveChanges : "حفظ وإنهاء الحصة";
+  const submitLabel = mode === "create" ? (repeat && countOk ? "إنشاء " + lessonsCount(countNumber, true) : "إنشاء الحصة") : mode === "edit" ? SAVE_LABELS.saveChanges : "حفظ وإنهاء الحصة";
   return (
     <Dialog open title={title_} onClose={onClose} size="md"
       footer={<><button type="button" className="eb-button" onClick={onClose}>إلغاء</button><button type="submit" form={formId} className="eb-button is-primary" disabled={!canSubmit}>{submitLabel}</button></>}>
@@ -56,6 +65,15 @@ export default function LessonDialog({ mode, lesson, students, busy, error, onCl
           <label>عنوان الحصة<input value={title} onChange={e => setTitle(e.target.value)} maxLength={TITLE_MAX} placeholder="مثال: الحلقات التكرارية" autoComplete="off" /></label>
           <label>الموعد<input type="datetime-local" value={when} onChange={e => setWhen(e.target.value)} /></label>
           <label>المدة بالدقائق<input type="number" inputMode="numeric" min={0} max={600} step={5} value={duration} onChange={e => setDuration(e.target.value)} aria-invalid={!durationOk} /></label>
+          {mode === "create" && <fieldset className="eb-form-wide eb-lesson-repeat">
+            <legend className="eb-visually-hidden">تكرار الحصة</legend>
+            <label className="eb-lesson-repeat-toggle"><input type="checkbox" checked={repeat} onChange={e => setRepeat(e.target.checked)} />تتكرر أسبوعيًا</label>
+            {repeat && <>
+              <label>عدد الحصص<input type="number" inputMode="numeric" min={SERIES_MIN} max={SERIES_MAX} step={1} value={count} onChange={e => setCount(e.target.value)} aria-invalid={!countOk} /></label>
+              <p className="eb-muted" data-testid="lesson-repeat-hint" aria-live="polite">{!when ? "اختر موعد الحصة الأولى." : !countOk ? "عدد الحصص من " + SERIES_MIN + " إلى " + SERIES_MAX + "." :
+                "تُنشأ " + lessonsCount(countNumber) + "، كل أسبوع في اليوم والساعة نفسيهما، آخرها " + lessonWhen(series[series.length - 1]) + ". يمكنك بعدها تعديل أي حصة أو إلغاؤها وحدها."}</p>
+            </>}
+          </fieldset>}
           <label className="eb-form-wide">ملاحظتي (لا يراها الطلاب)
             <textarea value={teacherNote} onChange={e => setTeacherNote(e.target.value)} maxLength={NOTE_MAX} rows={4} placeholder="ما أريد التركيز عليه في هذه الحصة" />
           </label>

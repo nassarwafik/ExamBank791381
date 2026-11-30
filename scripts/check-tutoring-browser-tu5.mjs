@@ -33,7 +33,9 @@
 //  15. a composite question: returned from the review page; inside the revision attempt it shows the teacher's comment on its PART,
 //      and the other question is accepted with its choices disabled;
 //  16. TU9: a task with a parametric question is returned; the teacher reads «سيعدّل الطالب على الأرقام نفسها»; inside the revision the
-//      accepted parametric question shows the ORIGINAL attempt's numbers.
+//      accepted parametric question shows the ORIGINAL attempt's numbers;
+//  17. TU10: «تتكرر أسبوعيًا» — the teacher creates a weekly series of 3 lessons from the dialog (its hint, axe, touch targets and dark
+//      checked); the panel lists «الحصة n من 3», the server stores 3 lessons a week apart, and the student sees them in «حصصي».
 //
 // Tools are measuring instruments, not project dependencies: PLAYWRIGHT_CORE_DIR and AXE_CORE_DIR each name a directory whose
 // node_modules holds playwright-core / axe-core; CHROMIUM_PATH the browser. Output: HARNESS_OUT/<LABEL>/record.json (+ screenshots).
@@ -604,6 +606,40 @@ const flushLocal = page => page.waitForTimeout(400);
   const want = "احسب ناتج ضرب " + shown1.a + " في " + shown1.b;
   check("parametric " + at, stem.includes(want) && /إجابتك على هذا السؤال مقبولة/.test(stem), "the accepted parametric question shows the ORIGINAL numbers («" + want + "») and is accepted");
   await shot(s.page, "student-parametric-revision-" + deepVp.key);
+  await s.ctx.close();
+}
+
+// D7 — TU10: «تتكرر أسبوعيًا», a weekly series of three lessons created from the dialog.
+{
+  const at = "@" + deepVp.key + " (TU10 series)";
+  console.log("weekly series " + at);
+  const TITLE7 = "حصة أسبوعية: الكسور";
+  const { ctx, page } = await openClass(deepVp);
+  await page.locator(".eb-tu-panel").getByRole("button", { name: "حصة جديدة" }).click();
+  const dialog = page.getByRole("dialog", { name: "حصة جديدة" });
+  await dialog.waitFor({ timeout: 15000 });
+  await dialog.getByLabel("عنوان الحصة").fill(TITLE7);
+  await dialog.getByLabel("الموعد").fill("2026-12-10T17:00");
+  await dialog.getByLabel("تتكرر أسبوعيًا").check();
+  await dialog.getByLabel("عدد الحصص").fill("3");
+  const hint = (await dialog.getByTestId("lesson-repeat-hint").innerText()).trim();
+  check("series " + at, /^تُنشأ 3 حصص، كل أسبوع في اليوم والساعة نفسيهما، آخرها .+ديسمبر/.test(hint), "the dialog says how many lessons and the last one («" + hint.slice(0, 90) + "»)");
+  await shot(page, "teacher-series-dialog-" + deepVp.key);
+  await screen(page, deepVp, "series dialog " + at, ".eb-dialog");
+  await dialog.getByRole("button", { name: "إنشاء 3 حصص" }).click();
+  const done = page.getByText("✓ أُنشئت 3 حصص، واحدة كل أسبوع.");
+  check("series " + at, await done.waitFor({ timeout: 15000 }).then(() => true, () => false), "after «إنشاء 3 حصص»: «✓ أُنشئت 3 حصص، واحدة كل أسبوع.»");
+  const cards = page.locator(".eb-tu-lesson", { hasText: TITLE7 });
+  const marks = (await cards.locator(".eb-tu-when").allInnerTexts()).map(t => (t.match(/الحصة (\d+) من 3/) || [])[1]).sort();
+  check("series " + at, marks.join(",") === "1,2,3", "the panel lists the three lessons, «الحصة 1/2/3 من 3» (" + marks.join(",") + ")");
+  await shot(page, "teacher-series-" + deepVp.key);
+  await ctx.close();
+  const stored = must("list", await teacher("GET", "/api/tutoring-lessons?classId=" + classId)).lessons.filter(l => l.title === TITLE7).map(l => Date.parse(l.scheduledAt)).sort((a, b) => a - b);
+  const weekly = stored.length === 3 && stored.every((t, i) => !i || t - stored[i - 1] === 7 * 864e5);
+  check("series " + at, weekly, "the server stores three lessons, a week apart");
+  const s = await openTasks(deepVp);
+  const seen = await s.page.locator(".eb-sp-lesson", { hasText: TITLE7 }).count();
+  check("series " + at, seen === 3, "the student sees the three lessons in «حصصي» (" + seen + ")");
   await s.ctx.close();
 }
 

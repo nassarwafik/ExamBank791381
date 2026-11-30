@@ -11,7 +11,7 @@ import LessonDialog, { type LessonDialogMode } from "./LessonDialog";
 import StudentTimeline from "./StudentTimeline";   // Tadris+ TU4
 import type { LessonRosterStudent } from "./LazyTutoringLessons";
 import { type ClassAssignmentOption, type LessonFields, type LessonStatus, type TeacherLesson, createLesson, linkAssignment, loadClassAssignments, loadLessons, setLessonStatus, updateLesson } from "./tutoringApi";
-import { durationText, lessonWhen } from "./lessonTime";
+import { durationText, lessonsCount, lessonWhen } from "./lessonTime";
 import type { LessonComposeTarget } from "./lessonCompose";
 import { ASSIGNMENT_CREATE_CAPS } from "../assignments/assignmentCaps";
 import "./tutoring.css";
@@ -85,10 +85,10 @@ export default function TutoringLessonsPanel({ token, classroom, classActive, st
     try {
       if (mode === "create") {
         if (!createKey.current) createKey.current = newRequestKey();
-        await createLesson(token, classId, fields, createKey.current);
+        const r = await createLesson(token, classId, fields, createKey.current);
         createKey.current = "";
         await refresh();
-        setNotice("✓ أُنشئت الحصة.");
+        setNotice(r.lessons && r.lessons.length > 1 ? "✓ أُنشئت " + lessonsCount(r.lessons.length) + "، واحدة كل أسبوع." : "✓ أُنشئت الحصة.");
       } else if (lesson) {
         let current = lesson;
         if (Object.keys(fields).length) current = (await updateLesson(token, classId, lesson.lessonId, lesson.revision, fields)).lesson;
@@ -131,7 +131,7 @@ export default function TutoringLessonsPanel({ token, classroom, classActive, st
                 <h3>{lesson.title}</h3>
                 <StatusBadge tone={STATUS[lesson.status].tone}>{STATUS[lesson.status].label}</StatusBadge>
               </div>
-              <p className="eb-tu-when">{lessonWhen(lesson.scheduledAt)}{lesson.durationMinutes ? " · " + durationText(lesson.durationMinutes) : ""}</p>
+              <p className="eb-tu-when">{lessonWhen(lesson.scheduledAt)}{lesson.durationMinutes ? " · " + durationText(lesson.durationMinutes) : ""}{lesson.series ? " · الحصة " + lesson.series.index + " من " + lesson.series.count : ""}</p>
               {lesson.teacherNote && <p className="eb-tu-note"><strong>ملاحظتي: </strong>{lesson.teacherNote}</p>}
               <div className="eb-tu-tasks">
                 <span className="eb-tu-label">المهام</span>
