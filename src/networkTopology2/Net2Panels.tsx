@@ -1,11 +1,13 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import CliTerminalSurface from "../networkCli/CliTerminalSurface";
+import Net2CliTerminal, { type Net2CliAssist } from "./Net2CliTerminal";
 import { ADAPTER_LABEL, countOf } from "./net2Labels";
 import {
   NET2_LIMITS, adapterNames, deriveMac, isApPassphrase, isSsid, isWpaPassphrase, parseNet2Url, validDhcpServerPool, validDnsRecords, validHttpPage, validStaticFields,
   type Net2AdapterName, type Net2ApState, type Net2Config, type Net2Device, type Net2HostState
 } from "../net2Model";
-import { NET2_SWITCH_LIMITS, SWITCH2_MODE_LABEL, parseSwitchCommand, type SwitchMode2 } from "../net2SwitchCli";
+import { NET2_SWITCH_LIMITS, SWITCH2_MODE_LABEL, SWITCH2_RANGE_MODE, SWITCH2_RANGE_MODE_LABEL, SWITCH_GRAMMAR_LATEST, parseSwitchCommand, type SwitchMode2 } from "../net2SwitchCli";
+import { completeSwitchLine, switchContextHelp } from "./switchCliAssist";
 import { NET2_ROUTER_LIMITS, ROUTER2_MODE_LABEL, parseRouterCommand, type RouterMode2 } from "../net2RouterCli";
 import { HOST_PROMPT, NET2_HOST_LIMITS, parseHostCommand } from "../net2Host";
 import { BROWSER_PROMPT, NET2_AP_FIELDS, type Net2ApField, type Net2Replay } from "../net2Plugin";
@@ -31,15 +33,17 @@ export function CliPanel({ view, device, base, emit, disabled, label, remainingT
     if (p.kind === "empty") return;
     if (p.kind === "refused") { setNotice("السطر أطول من الحد المسموح ولم يُنفَّذ."); return; }
     setNotice("");
-    emit([{ type: kind + ".command", deviceId: device.id, command: line }]);
+    // CLI-R1: a switch line typed here uses the switch CLI's current grammar (interface range, «هل تقصد…؟»); stored lines keep theirs
+    emit([kind === "switch" ? { type: "switch.command", deviceId: device.id, command: line, grammar: SWITCH_GRAMMAR_LATEST } : { type: "router.command", deviceId: device.id, command: line }]);
   };
   const mode = view.modes[device.id] ?? "user";
-  const modeLabel = kind === "switch" ? SWITCH2_MODE_LABEL[mode as SwitchMode2] : ROUTER2_MODE_LABEL[mode as RouterMode2];
+  const modeLabel = kind === "switch" ? (mode === SWITCH2_RANGE_MODE ? SWITCH2_RANGE_MODE_LABEL : SWITCH2_MODE_LABEL[mode as SwitchMode2]) : ROUTER2_MODE_LABEL[mode as RouterMode2];
+  const assist = useMemo<Net2CliAssist | undefined>(() => (kind === "switch" ? { complete: line => completeSwitchLine(line, mode), help: line => switchContextHelp(line, mode) } : undefined), [kind, mode]);
   return (
-    <CliTerminalSurface prompt={view.prompts[device.id] ?? ""} modeLabel={modeLabel ?? mode} deviceName={name(device.id)} entries={view.transcripts[device.id] ?? []} onSubmit={submit} disabled={disabled}
+    <Net2CliTerminal prompt={view.prompts[device.id] ?? ""} modeLabel={modeLabel ?? mode} deviceName={name(device.id)} entries={view.transcripts[device.id] ?? []} onSubmit={submit} disabled={disabled}
       label={label + " — " + name(device.id)} remaining={remaining} maxCommands={NET2_LIMITS.commandsPerDevice} inputChars={kind === "switch" ? NET2_SWITCH_LIMITS.inputChars : NET2_ROUTER_LIMITS.inputChars}
-      notice={notice || undefined} testId="net2-cli"
-      footnote={kind === "switch" ? <>سويتش المنهاج (v2): VLAN و Trunk و VTP و Port Security وكلمات المرور؛ اكتب <code>?</code> لعرض الأوامر.</> : <>راوتر المنهاج (v2): واجهات فرعية dot1Q و DHCP وكلمات المرور؛ اكتب <code>?</code> لعرض الأوامر.</>} />
+      notice={notice || undefined} testId="net2-cli" assist={assist}
+      footnote={kind === "switch" ? <>سويتش المنهاج (v2): VLAN و Trunk و VTP و Port Security وكلمات المرور و <code>interface range</code>؛ <code>Tab</code> يكمل الأمر و <code>?</code> يعرض الخيارات.</> : <>راوتر المنهاج (v2): واجهات فرعية dot1Q و DHCP وكلمات المرور؛ اكتب <code>?</code> لعرض الأوامر.</>} />
   );
 }
 

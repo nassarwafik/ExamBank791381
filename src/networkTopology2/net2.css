@@ -122,3 +122,10 @@
 :where(:root[data-theme="dark"]) .net2-sandbox { background: var(--eb-surface); }
 :where(:root[data-theme="dark"]) .net2-flow-status[data-ok="true"] { background: var(--eb-success-bg); }
 :where(:root[data-theme="dark"]) .net2-flow-status[data-ok="false"] { background: var(--eb-danger-bg); }
+
+/* CLI-R1 — the switch terminal's typing help and «هل تقصد…؟» (layout only: the colours are the terminal's own ncli-* classes). */
+.net2-cli-suggest { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.net2-cli-suggest code, .net2-cli-assist kbd { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; direction: ltr; unicode-bidi: isolate; }
+.net2-cli-assist { direction: rtl; unicode-bidi: isolate; text-align: right; padding: 0 12px 8px; display: grid; gap: 4px; min-width: 0; }
+.net2-cli-assist-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+.net2-cli-help { direction: ltr; unicode-bidi: isolate; text-align: left; max-height: min(12rem, 35vh); overflow: auto; }

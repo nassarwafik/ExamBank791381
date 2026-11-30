@@ -12,6 +12,12 @@
 // (enable password / secret, service password-encryption, line console 0 / line vty 0 4 with password / login), `ip default-gateway`,
 // and the show family: running-config, vlan brief, interfaces trunk, ip interface brief, interfaces [<if>] switchport, mac address-table,
 // port-security [interface <if>], vtp status.
+//
+// CLI-R1 adds a SECOND GRAMMAR, chosen per stored action (`switch.command` with `grammar: 2`; an action without it is grammar 1, frozen
+// byte-for-byte by src/net2SwitchGrammar1Freeze.test.ts so every answer stored before CLI-R1 replays and grades exactly as it did):
+//   • `interface range f0/1-2`, `int range fa0/1 - 4, f0/10`, `interface range FastEthernet0/1 - 2, GigabitEthernet0/1 - 2` — the
+//     prompt becomes (config-if-range)# and every interface command that follows runs on each port of the range, in order;
+//   • a checked suggestion («هل تقصد…؟») on an unknown or invalid line: only a command that parses AND runs in the current mode is offered.
 import {
   SWITCH_PORTS, displayInterfaceName, isPhysicalPort, isSviName, isValidHostname, isValidVlanName, normalizeInterfaceName, parseVlanId, shortInterfaceName, sortInterfaceNames
 } from "./networkCliEngine";
@@ -30,7 +36,14 @@ export type Net2PortSecurity = { enabled: boolean; maximum: number; sticky: bool
 export type Net2SwitchIf = { mode?: "access" | "trunk"; accessVlan?: number; nativeVlan?: number; allowed?: number[]; shutdown?: boolean; ipAddress?: string; subnetMask?: string; portSecurity?: Net2PortSecurity };
 export type Net2Vtp = { mode: "server" | "client"; domain: string; password: string; version: 1 | 2; revision: number };
 export type Net2SwitchState = { v: 2; device: "switch"; hostname: string; vlans: Record<string, { name?: string }>; interfaces: Record<string, Net2SwitchIf>; vtp: Net2Vtp; security: Net2Passwords; defaultGateway?: string };
-export type Switch2Session = { state: Net2SwitchState; mode: SwitchMode2; selectedInterface?: string; selectedVlan?: number; selectedLine?: "con" | "vty" };
+/** The grammar of one stored `switch.command`: 1 (no `grammar` field — frozen) or 2 (CLI-R1: `interface range`, suggestions). */
+export type SwitchGrammar = 1 | 2;
+export const SWITCH_GRAMMAR_LATEST = 2 as const;
+/** A session inside `interface range …` is interface mode with a selected range (navigation only, rebuilt by replay). */
+export type Switch2Session = { state: Net2SwitchState; mode: SwitchMode2; selectedInterface?: string; selectedRange?: string[]; selectedVlan?: number; selectedLine?: "con" | "vty" };
+/** The mode name the terminal shows for a session inside `interface range …` (net2Modes); the session's mode stays "interface". */
+export const SWITCH2_RANGE_MODE = "interface-range";
+export const SWITCH2_RANGE_MODE_LABEL = "وضع إعداد مجموعة منافذ (Interface range configuration)";
 /** Read-only operational view supplied by the network engine (display only — never changes state). */
 export type Switch2Context = {
   linkUp?: (port: string) => boolean;
@@ -86,7 +99,7 @@ export function canonicalSwitchState(s: Net2SwitchState): Net2SwitchState {
 }
 export const createSwitchState = (hostname = "Switch"): Net2SwitchState => canonicalSwitchState({ v: 2, device: "switch", hostname, vlans: {}, interfaces: {}, vtp: { ...DEFAULT_VTP }, security: {} });
 export const createSwitchSession = (state: Net2SwitchState): Switch2Session => ({ state: canonicalSwitchState(state), mode: "user" });
-export const switchPrompt = (s: Pick<Switch2Session, "state" | "mode">): string => s.state.hostname + SWITCH2_MODE_SUFFIX[s.mode];
+export const switchPrompt = (s: Pick<Switch2Session, "state" | "mode" | "selectedRange">): string => s.state.hostname + (s.selectedRange ? "(config-if-range)#" : SWITCH2_MODE_SUFFIX[s.mode]);
 const vlanOk = (n: unknown, allowOne = true): n is number => typeof n === "number" && parseVlanId(String(n), { allowOne, allowReserved: false }) !== null;
 
 /** Strict ingest of an untrusted (teacher initial) switch state: exact keys and value rules everywhere; canonical result or undefined. */
@@ -154,11 +167,50 @@ export function parseVlanList(raw: string): number[] | null {
   return [...out].sort(sortNum);
 }
 
+export const INTERFACE_RANGE_LIMITS = Object.freeze({ parts: 5 });
+/**
+ * The ports of an `interface range` argument (the tokens after `range`), in inventory order without repeats: up to five comma-separated
+ * parts, each a physical port ("f0/1", "FastEthernet 0/1") optionally followed by `-<last port number>` on the same slot ("f0/1-4",
+ * "fa0/1 - 4"). Null for anything else: an SVI, a port outside the inventory, a reversed range, an empty part, leading zeros.
+ */
+export function parseInterfaceRange(rest: readonly string[]): string[] | null {
+  const text = rest.join(" ");
+  if (!text.trim()) return null;
+  const parts = text.split(",");
+  if (parts.length > INTERFACE_RANGE_LIMITS.parts) return null;
+  const out = new Set<string>();
+  for (const raw of parts) {
+    const part = raw.replace(/\s+/g, "");
+    const m = /^(.*\/)(\d{1,3})(?:-(\d{1,3}))?$/.exec(part);
+    if (!m) return null;
+    const first = normalizeInterfaceName(m[1] + m[2]);
+    if (!first || !isPhysicalPort(first)) return null;
+    const from = Number(m[2]), to = m[3] === undefined ? from : Number(m[3]);
+    if ((m[3] !== undefined && /^0\d/.test(m[3])) || to < from) return null;
+    const slot = first.slice(0, first.lastIndexOf("/") + 1);
+    for (let n = from; n <= to; n++) { const name = slot + n; if (!isPhysicalPort(name)) return null; out.add(name); }
+  }
+  return sortInterfaceNames([...out]);
+}
+/** "f0/1-2, f0/5, g0/1" — the short display of a range (consecutive ports of one slot joined with `-`). */
+export function formatInterfaceRange(names: readonly string[]): string {
+  const parts: string[] = [];
+  let i = 0;
+  while (i < names.length) {
+    const slot = names[i].slice(0, names[i].lastIndexOf("/") + 1);
+    let j = i;
+    while (j + 1 < names.length && names[j + 1] === slot + (Number(names[j].slice(slot.length)) + 1)) j++;
+    parts.push(j > i ? names[i] + "-" + names[j].slice(slot.length) : names[i]);
+    i = j + 1;
+  }
+  return parts.join(", ");
+}
+
 // ── the closed command grammar ─────────────────────────────────────────────────────────────────────────────────────────────────────
 type Show = "running-config" | "vlan-brief" | "interfaces-trunk" | "ip-interface-brief" | "interfaces-switchport" | "mac-address-table" | "port-security" | "port-security-interface" | "vtp-status";
 type Cmd =
   | { id: "help" } | { id: "enable" } | { id: "disable" } | { id: "configure-terminal" } | { id: "exit" } | { id: "end" }
-  | { id: "hostname"; name: string } | { id: "interface"; name: string } | { id: "vlan"; vlanId: number } | { id: "no-vlan"; vlanId: number } | { id: "name"; name: string }
+  | { id: "hostname"; name: string } | { id: "interface"; name: string } | { id: "interface-range"; names: string[] } | { id: "vlan"; vlanId: number } | { id: "no-vlan"; vlanId: number } | { id: "name"; name: string }
   | { id: "switchport-mode"; mode: "access" | "trunk" } | { id: "access-vlan"; vlanId: number } | { id: "native-vlan"; vlanId: number }
   | { id: "allowed"; op: "set" | "add" | "remove" | "all" | "none"; list: number[] }
   | { id: "ps-enable"; on: boolean } | { id: "ps-maximum"; n: number } | { id: "ps-sticky" } | { id: "ps-mac"; mac: string } | { id: "ps-violation"; v: PortSecurityViolation }
@@ -168,7 +220,8 @@ type Cmd =
   | { id: "line"; line: "con" | "vty" } | { id: "line-password"; value: string } | { id: "login"; on: boolean }
   | { id: "show"; what: Show; iface?: string };
 type Arg = Cmd | { incomplete: string } | { invalid: string };
-type Spec = { id: Cmd["id"]; kw: readonly (readonly string[])[]; modes: readonly SwitchMode2[]; syntax: string; args: (rest: string[]) => Arg };
+/** `grammar`: the first grammar that knows the command (absent = every grammar). */
+type Spec = { id: Cmd["id"]; kw: readonly (readonly string[])[]; modes: readonly SwitchMode2[]; syntax: string; args: (rest: string[]) => Arg; grammar?: SwitchGrammar };
 const CONFIG: readonly SwitchMode2[] = ["global", "interface", "vlan", "line"];
 const NOT_USER: readonly SwitchMode2[] = ["privileged", ...CONFIG];
 const ALL: readonly SwitchMode2[] = ["user", ...NOT_USER];
@@ -191,6 +244,10 @@ export const SWITCH2_COMMANDS: readonly Spec[] = Object.freeze([
   { id: "end", kw: [["end"]], modes: ALL, syntax: "end", args: none({ id: "end" }) },
   { id: "exit", kw: [["exit"]], modes: ALL, syntax: "exit", args: none({ id: "exit" }) },
   { id: "hostname", kw: [["hostname"]], modes: ["global"], syntax: "hostname <name>", args: one("a device name", t => (isValidHostname(t) ? { id: "hostname", name: t } : { invalid: "hostname contains one or more illegal characters" })) },
+  {
+    id: "interface-range", grammar: 2, kw: [["interface", "range"], ["int", "range"]], modes: ["global", "interface", "vlan", "line"], syntax: "interface range <FastEthernet0/1-24 | GigabitEthernet0/1-2> - <last> [, ...]",
+    args: rest => { if (!rest.length) return { incomplete: "a port range (e.g. f0/1-2) is required" }; const names = parseInterfaceRange(rest); return names ? { id: "interface-range", names } : { invalid: "invalid interface range: " + rest.join(" ") + " (physical ports of this device only, e.g. f0/1-4, f0/10)" }; }
+  },
   { id: "interface", kw: [["interface"], ["int"]], modes: ["global", "interface", "vlan", "line"], syntax: "interface <FastEthernet0/1-24 | GigabitEthernet0/1-2 | vlan <id>>", args: rest => { if (!rest.length) return { incomplete: "an interface name is required" }; const n = normalizeInterfaceName(rest.join("")); return n ? { id: "interface", name: n } : { invalid: "invalid interface: " + rest.join(" ") + " does not exist on this device" }; } },
   { id: "no-vlan", kw: [["no", "vlan"]], modes: ["global"], syntax: "no vlan <id>", args: vlanArg(v => ({ id: "no-vlan", vlanId: v })) },
   { id: "vlan", kw: [["vlan"]], modes: ["global", "vlan"], syntax: "vlan <id>", args: vlanArg(v => ({ id: "vlan", vlanId: v })) },
@@ -275,7 +332,8 @@ const NOT_SUPPORTED: readonly { match: (t: string[]) => boolean; text: string; h
 const tokenize = (raw: string) => raw.replace(/\s+/g, " ").trim().split(" ").filter(Boolean);
 const startsWith = (tokens: string[], seq: readonly string[]) => seq.length <= tokens.length && seq.every((k, i) => tokens[i].toLowerCase() === k);
 type Parse = { kind: "empty" } | { kind: "refused"; detail: string } | { kind: "unknown" } | { kind: "not-supported"; detail: string; hint: string } | { kind: "incomplete" | "invalid"; detail: string; syntax: string } | { kind: "ok"; cmd: Cmd; spec: Spec; viaDo: boolean };
-export function parseSwitchCommand(raw: unknown): Parse {
+const known = (spec: Spec, grammar: SwitchGrammar) => (spec.grammar ?? 1) <= grammar;
+export function parseSwitchCommand(raw: unknown, grammar: SwitchGrammar = 1): Parse {
   if (typeof raw !== "string") return { kind: "empty" };
   if (raw.length > NET2_SWITCH_LIMITS.inputChars) return { kind: "refused", detail: "line too long (max " + NET2_SWITCH_LIMITS.inputChars + " characters)" };
   let tokens = tokenize(raw);
@@ -285,7 +343,7 @@ export function parseSwitchCommand(raw: unknown): Parse {
   if (tokens[0].toLowerCase() === "do" && tokens.length > 1) { viaDo = true; tokens = tokens.slice(1); }
   const lower = tokens.map(t => t.toLowerCase());
   for (const spec of SWITCH2_COMMANDS) for (const seq of spec.kw) {
-    if (!startsWith(tokens, seq)) continue;
+    if (!known(spec, grammar) || !startsWith(tokens, seq)) continue;
     if (viaDo && spec.id !== "show") return { kind: "unknown" };
     const r = spec.args(tokens.slice(seq.length));
     if ("incomplete" in r) return { kind: "incomplete", detail: r.incomplete, syntax: spec.syntax };
@@ -293,13 +351,14 @@ export function parseSwitchCommand(raw: unknown): Parse {
     return { kind: "ok", cmd: r, spec, viaDo };
   }
   for (const ns of NOT_SUPPORTED) if (ns.match(lower)) return { kind: "not-supported", detail: ns.text, hint: ns.hint };
-  for (const spec of SWITCH2_COMMANDS) for (const seq of spec.kw) if (tokens.length < seq.length && lower.every((t, i) => t === seq[i])) return { kind: "incomplete", detail: "incomplete command", syntax: spec.syntax };
+  for (const spec of SWITCH2_COMMANDS) for (const seq of spec.kw) if (known(spec, grammar) && tokens.length < seq.length && lower.every((t, i) => t === seq[i])) return { kind: "incomplete", detail: "incomplete command", syntax: spec.syntax };
   return { kind: "unknown" };
 }
 
 // ── execution ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 export type Cli2Status = "empty" | "refused" | "unknown" | "not-supported" | "incomplete" | "invalid" | "wrong-mode" | "ok";
-export type Cli2Result = { status: Cli2Status; output: string[]; hint?: string; changed: boolean };
+/** `suggestion` (grammar 2 only): a corrected command that parses and runs in the current mode — offered, never run. */
+export type Cli2Result = { status: Cli2Status; output: string[]; hint?: string; suggestion?: string; changed: boolean };
 const res = (status: Cli2Status, output: string[], hint?: string, changed = false): Cli2Result => (hint === undefined ? { status, output, changed } : { status, output, hint, changed });
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 const EXIT_TO: Record<SwitchMode2, SwitchMode2> = { user: "user", privileged: "user", global: "privileged", interface: "global", vlan: "global", line: "global" };
@@ -311,8 +370,16 @@ const withIf = (s: Switch2Session, f: (c: Net2SwitchIf) => Net2SwitchIf): Switch
 const bump = (st: Net2SwitchState): Net2SwitchState => (st.vtp.mode === "server" ? { ...st, vtp: { ...st.vtp, revision: Math.min(100000, st.vtp.revision + 1) } } : st);
 const CLIENT_VLAN = "VTP VLAN configuration not allowed when device is in CLIENT mode.";
 
-export function executeSwitchCommand(session: Switch2Session, raw: unknown, ctx: Switch2Context = {}): { session: Switch2Session; result: Cli2Result } {
-  const p = parseSwitchCommand(raw);
+export function executeSwitchCommand(session: Switch2Session, raw: unknown, ctx: Switch2Context = {}, grammar: SwitchGrammar = 1): { session: Switch2Session; result: Cli2Result } {
+  const out = executeParsed(session, raw, ctx, grammar);
+  if (grammar < 2 || (out.result.status !== "unknown" && out.result.status !== "invalid") || typeof raw !== "string") return out;
+  const suggestion = suggestSwitchCommand(raw, session);
+  return suggestion ? { session: out.session, result: { ...out.result, suggestion } } : out;
+}
+/** Interface commands that run on EACH port of a selected range (navigation, show and global commands run once, as anywhere). */
+const PER_PORT: ReadonlySet<Cmd["id"]> = new Set<Cmd["id"]>(["switchport-mode", "access-vlan", "native-vlan", "allowed", "ps-enable", "ps-maximum", "ps-sticky", "ps-mac", "ps-violation", "ip-address", "no-ip-address", "shutdown", "no-shutdown"]);
+function executeParsed(session: Switch2Session, raw: unknown, ctx: Switch2Context, grammar: SwitchGrammar): { session: Switch2Session; result: Cli2Result } {
+  const p = parseSwitchCommand(raw, grammar);
   switch (p.kind) {
     case "empty": return { session, result: res("empty", []) };
     case "refused": return { session, result: res("refused", ["% " + cap(p.detail) + "."], "تجاوز السطر الحدود المسموحة ولم يُنفَّذ.") };
@@ -326,10 +393,30 @@ export function executeSwitchCommand(session: Switch2Session, raw: unknown, ctx:
   // IOS behaviour: a global-configuration command typed in a configuration sub-mode runs in global configuration mode (and leaves the sub-mode).
   if (!p.viaDo && session.mode !== "global" && CONFIG.includes(session.mode) && !p.spec.modes.includes(session.mode) && p.spec.modes.includes("global")) session = { state: session.state, mode: "global" };
   if (!p.viaDo && !p.spec.modes.includes(session.mode)) return { session, result: res("wrong-mode", ["% This command is not available in " + MODE_EN[session.mode] + "."], "هذا الأمر يعمل في " + p.spec.modes.map(m => SWITCH2_MODE_LABEL[m]).join(" أو ") + ". " + MODE_HOWTO[p.spec.modes[0]]) };
+  if (session.selectedRange && session.mode === "interface" && PER_PORT.has(p.cmd.id)) return runOnRange(session, p.cmd, ctx, grammar);
+  return runCommand(session, p.cmd, ctx, grammar);
+}
+/** IOS `interface range`: the command runs on each port in order, on the state the previous port left; a port that refuses keeps its state. */
+function runOnRange(session: Switch2Session, c: Cmd, ctx: Switch2Context, grammar: SwitchGrammar): { session: Switch2Session; result: Cli2Result } {
+  const range = session.selectedRange!;
+  let state = session.state;
+  const output: string[] = [], hints: string[] = [], refused: string[] = [], refusedOut: string[] = [], refusedHints: string[] = [];
+  const add = (list: string[], v: string) => { if (!list.includes(v)) list.push(v); };
+  for (const port of range) {
+    const r = runCommand({ state, mode: "interface", selectedInterface: port }, c, ctx, grammar);
+    if (r.result.status === "ok") { state = r.session.state; r.result.output.forEach(l => add(output, l)); if (r.result.hint) add(hints, r.result.hint); }
+    else { refused.push(shortInterfaceName(port)); r.result.output.forEach(l => add(refusedOut, l)); if (r.result.hint) add(refusedHints, r.result.hint); }
+  }
+  const next: Switch2Session = { state, mode: "interface", selectedInterface: session.selectedInterface, selectedRange: range };
+  const changed = JSON.stringify(state) !== JSON.stringify(session.state);
+  if (refused.length === range.length) return { session: next, result: res("invalid", refusedOut, refusedHints.join(" "), changed) };
+  const hint = refused.length ? "طُبّق الأمر على " + (range.length - refused.length) + " من " + range.length + " منافذ، ولم يُطبَّق على: " + refused.join(", ") + ". " + refusedHints.join(" ") : hints.join(" ");
+  return { session: next, result: res("ok", [...output, ...refusedOut], hint || undefined, changed) };
+}
+function runCommand(session: Switch2Session, c: Cmd, ctx: Switch2Context, grammar: SwitchGrammar): { session: Switch2Session; result: Cli2Result } {
   const s = session;
   const ok = (next: Switch2Session, output: string[] = [], hint?: string) => ({ session: next, result: res("ok", output, hint, JSON.stringify(next.state) !== JSON.stringify(s.state)) });
   const reject = (text: string, hint: string) => ({ session: s, result: res("invalid", ["% " + text], hint) });
-  const c = p.cmd;
   const sel = s.selectedInterface;
   const physOnly = () => (sel && isPhysicalPort(sel) ? undefined : reject("Command rejected: switchport commands apply to physical ports only.", "أوامر switchport تعمل على المنافذ الفعلية فقط (FastEthernet / GigabitEthernet)."));
   const accessOnly = () => {
@@ -339,7 +426,7 @@ export function executeSwitchCommand(session: Switch2Session, raw: unknown, ctx:
   };
   const ps = () => ({ ...DEFAULT_PS, ...(s.state.interfaces[sel!]?.portSecurity ?? {}) });
   switch (c.id) {
-    case "help": return ok(s, helpLines(s.mode));
+    case "help": return ok(s, helpLines(s.mode, grammar));
     case "enable": return ok(s.mode === "privileged" ? s : nav(s, "privileged"));
     case "disable": return ok(nav(s, "user"));
     case "configure-terminal": return ok(nav(s, "global"), ["Enter configuration commands, one per line.  End with CNTL/Z."]);
@@ -352,6 +439,7 @@ export function executeSwitchCommand(session: Switch2Session, raw: unknown, ctx:
       const interfaces = creating ? { ...s.state.interfaces, [c.name]: {} } : s.state.interfaces;
       return ok({ state: canonicalSwitchState({ ...s.state, interfaces }), mode: "interface", selectedInterface: c.name });
     }
+    case "interface-range": return ok({ state: s.state, mode: "interface", selectedInterface: c.names[0], selectedRange: c.names });
     case "vlan": {
       if (s.state.vtp.mode === "client") return reject(CLIENT_VLAN, "هذا السويتش عميل VTP: تُنشأ شبكات VLAN على خادم VTP وتصل إليه عبر الـ trunk.");
       if (c.vlanId === 1) return ok({ state: s.state, mode: "vlan", selectedVlan: 1 });
@@ -445,10 +533,73 @@ export function executeSwitchCommand(session: Switch2Session, raw: unknown, ctx:
     case "show": return ok(s, switchShow(s.state, c.what, ctx, c.iface));
   }
 }
-function helpLines(mode: SwitchMode2): string[] {
+function helpLines(mode: SwitchMode2, grammar: SwitchGrammar = 1): string[] {
   const seen = new Set<string>(), out: string[] = [];
-  for (const c of SWITCH2_COMMANDS) if (c.modes.includes(mode) && c.id !== "help" && !seen.has(c.syntax)) { seen.add(c.syntax); out.push("  " + c.syntax); }
+  for (const c of SWITCH2_COMMANDS) if (known(c, grammar) && c.modes.includes(mode) && c.id !== "help" && !seen.has(c.syntax)) { seen.add(c.syntax); out.push("  " + c.syntax); }
   return out;
+}
+
+// ── «هل تقصد…؟» (grammar 2) ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+// A failed line is repaired word by word (a unique abbreviation, or a typo one or two letters away from a keyword of the grammar) and its
+// interface argument is repaired (a duplicated type word, a range written without `range`); the repair is offered only when it PARSES and
+// would RUN in the session's mode. Values (numbers, names, passwords) are never touched. Nothing here runs anything.
+const IF_TYPE_WORDS: ReadonlySet<string> = new Set(["fastethernet", "fast", "fa", "f", "gigabitethernet", "gigabit", "gig", "gi", "g", "ethernet", "eth"]);
+let vocabulary: readonly string[] | undefined;
+function vocab(): readonly string[] {
+  if (vocabulary) return vocabulary;
+  const words = new Set<string>(["do"]);
+  for (const spec of SWITCH2_COMMANDS) {
+    for (const seq of spec.kw) for (const w of seq) if (/^[a-z][a-z-]*$/.test(w)) words.add(w);
+    for (const w of spec.syntax.split(/[\s|[\]]+/)) if (/^[a-z][a-z-]*$/.test(w)) words.add(w);
+  }
+  return (vocabulary = [...words]);
+}
+function editDistance(a: string, b: string): number {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array<number>(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+  }
+  return d[a.length][b.length];
+}
+function repairWord(token: string): string {
+  const t = token.toLowerCase(), words = vocab();
+  if (t.length < 2 || /[^a-z-]/.test(t) || IF_TYPE_WORDS.has(t) || words.includes(t)) return token;
+  const prefixed = words.filter(w => w.startsWith(t));
+  if (prefixed.length === 1) return prefixed[0];
+  const limit = t.length >= 6 ? 2 : 1;
+  let best: string[] = [], bestD = limit + 1;
+  for (const w of words) { const dist = editDistance(t, w); if (dist < bestD) { best = [w]; bestD = dist; } else if (dist === bestD) best.push(w); }
+  return best.length === 1 ? best[0] : token;
+}
+function repairInterface(tokens: string[]): string | undefined {
+  const head = tokens[0]?.toLowerCase();
+  if (head !== "interface" && head !== "int") return undefined;
+  const isRange = tokens[1]?.toLowerCase() === "range";
+  let rest = tokens.slice(isRange ? 2 : 1);
+  if (rest.length >= 2 && IF_TYPE_WORDS.has(rest[0].toLowerCase()) && /^[a-z]+\s*\d/i.test(rest[1])) rest = rest.slice(1);
+  if (!rest.length) return undefined;
+  const range = parseInterfaceRange(rest);
+  if (range && (isRange || /[-,]/.test(rest.join("")))) return range.length === 1 && !isRange ? "interface " + range[0] : "interface range " + formatInterfaceRange(range);
+  const one = isRange ? null : normalizeInterfaceName(rest.join(""));
+  return one ? "interface " + one : undefined;
+}
+const runsIn = (spec: Spec, mode: SwitchMode2, viaDo: boolean): boolean =>
+  viaDo ? CONFIG.includes(mode) && spec.id === "show" : spec.modes.includes(mode) || (CONFIG.includes(mode) && spec.modes.includes("global"));
+/** The corrected command for a failed grammar-2 line, or undefined when no repair parses and runs in the session's mode. */
+export function suggestSwitchCommand(raw: string, session: Pick<Switch2Session, "mode">): string | undefined {
+  const tokens = tokenize(raw);
+  if (!tokens.length || tokens.length > NET2_SWITCH_LIMITS.tokens) return undefined;
+  const words = tokens.map(repairWord);
+  const candidates = [repairInterface(words), words.join(" ")];
+  const same = (a: string) => tokenize(a).join(" ").toLowerCase() === tokens.join(" ").toLowerCase();
+  for (const c of candidates) {
+    if (!c || c.length > NET2_SWITCH_LIMITS.inputChars || same(c)) continue;
+    const p = parseSwitchCommand(c, SWITCH_GRAMMAR_LATEST);
+    if (p.kind === "ok" && runsIn(p.spec, session.mode, p.viaDo)) return c;
+  }
+  return undefined;
 }
 
 // ── show commands (canonical state + read-only operational context) ────────────────────────────────────────────────────────────────
@@ -591,4 +742,4 @@ function runningConfig(st: Net2SwitchState, ctx: Switch2Context): string[] {
   out.push(...passwordConfigLines(st.security, "lines"), "end");
   return out;
 }
-export const switch2SyntaxFor = (mode: SwitchMode2): string[] => helpLines(mode).map(l => l.trim());
+export const switch2SyntaxFor = (mode: SwitchMode2, grammar: SwitchGrammar = 1): string[] => helpLines(mode, grammar).map(l => l.trim());

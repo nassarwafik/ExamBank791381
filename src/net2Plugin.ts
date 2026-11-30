@@ -15,7 +15,7 @@ import {
   parseNet2Url, securePortCount, validDhcpServerPool, validDnsRecords, validHttpPage, validStaticFields, validateNet2Config, type Net2ApState, type Net2Config, type Net2DeviceKind, type Net2DeviceState,
   type Net2HostState, type Net2DhcpServerPool
 } from "./net2Model";
-import { createSwitchSession, effectiveSwitchIf, executeSwitchCommand, isVtpName, parseVlanList, switchPrompt, NET2_SWITCH_LIMITS, type Net2SwitchState, type Switch2Session } from "./net2SwitchCli";
+import { createSwitchSession, effectiveSwitchIf, executeSwitchCommand, isVtpName, parseVlanList, switchPrompt, NET2_SWITCH_LIMITS, SWITCH2_RANGE_MODE, type Net2SwitchState, type Switch2Session, type SwitchGrammar } from "./net2SwitchCli";
 import { createRouterSession2, executeRouterCommand2, isPoolName, isSubinterfaceName, normalizeRouter2Interface, routerPrompt2, type Net2RouterState, type Router2Session } from "./net2RouterCli";
 import { canonicalOps, emptyOps, httpGet, makeNet, reachDevices, reconcile, routerContext, switchContext, withTraffic, type Net2Ops, type Net2State } from "./net2Network";
 import { HOST_PROMPT, parseHostCommand, renderIpconfig, runHostCommand, type HostResult } from "./net2Host";
@@ -39,7 +39,7 @@ export type Net2Action =
   | { type: "host.wifiConnect"; deviceId: string; ssid: string; passphrase: string }
   | { type: "host.wifiDisconnect"; deviceId: string }
   | { type: "host.browse"; deviceId: string; url: string }
-  | { type: "switch.command" | "router.command"; deviceId: string; command: string }
+  | { type: "switch.command" | "router.command"; deviceId: string; command: string; grammar?: SwitchGrammar }
   | { type: "ap.set"; deviceId: string; field: Net2ApField; value: string | boolean }
   | { type: "server.setDhcp"; deviceId: string; enabled: boolean; pool: Net2DhcpServerPool }
   | { type: "server.setDns"; deviceId: string; enabled: boolean; records: { name: string; address: string }[] }
@@ -73,8 +73,10 @@ export function normalizeNet2Action(raw: unknown, config: Net2Config): { ok: tru
       return { ok: true, action: { type: raw.type, deviceId: id, adapter: raw.adapter as "eth0", address: raw.address as string, mask: raw.mask as string, gateway: raw.gateway as string, dns: raw.dns as string } };
     case "host.command": case "switch.command": case "router.command": {
       const want = raw.type === "host.command" ? isHostKind(d.kind) : raw.type === "switch.command" ? d.kind === "switch" : d.kind === "router";
-      if (!exact(raw, ["type", "deviceId", "command"]) || !want || typeof raw.command !== "string" || raw.command.length > NET2_LIMITS.commandChars) return bad;
-      return { ok: true, action: { type: raw.type, deviceId: id, command: raw.command } };
+      // CLI-R1: a switch line may name the switch CLI's second grammar (`grammar: 2`); without it the line keeps the frozen first grammar.
+      const g2 = raw.type === "switch.command" && exact(raw, ["type", "deviceId", "command", "grammar"]) && raw.grammar === 2;
+      if (!(g2 || exact(raw, ["type", "deviceId", "command"])) || !want || typeof raw.command !== "string" || raw.command.length > NET2_LIMITS.commandChars) return bad;
+      return { ok: true, action: g2 ? { type: "switch.command", deviceId: id, command: raw.command, grammar: 2 } : { type: raw.type, deviceId: id, command: raw.command } };
     }
     case "host.wifiConnect":
       if (!exact(raw, ["type", "deviceId", "ssid", "passphrase"]) || !adapters.includes("wlan0") || !isSsid(raw.ssid) || !(raw.passphrase === "" || isWpaPassphrase(raw.passphrase))) return bad;
@@ -114,7 +116,7 @@ export function validateNet2Actions(actions: readonly Net2Action[]): string | un
 }
 
 // ── runtime / replay ───────────────────────────────────────────────────────────────────────────────────────────────────────────────
-export type Net2TranscriptEntry = { input: string; prompt: string; result: { status: string; output: string[]; hint?: string } };
+export type Net2TranscriptEntry = { input: string; prompt: string; result: { status: string; output: string[]; hint?: string; suggestion?: string } };
 export type Net2Runtime = { devices: Record<string, Net2DeviceState>; switches: Record<string, Switch2Session>; routers: Record<string, Router2Session>; ops: Net2Ops; transcripts: Record<string, Net2TranscriptEntry[]> };
 export const BROWSER_PROMPT = "Web Browser";
 /** The academic device states of a runtime (switch / router states live in their CLI sessions), keyed in id order. */
@@ -134,7 +136,11 @@ export function createNet2Runtime(config: Net2Config): Net2Runtime {
   const rt: Net2Runtime = { devices, switches, routers, ops: emptyOps(), transcripts };
   return { ...rt, ops: reconcile(config, runtimeDevices(rt), rt.ops) };
 }
-const entry = (input: string, prompt: string, r: HostResult | { status: string; output: string[]; hint?: string }): Net2TranscriptEntry => ({ input, prompt, result: r.hint === undefined ? { status: r.status, output: r.output } : { status: r.status, output: r.output, hint: r.hint } });
+const entry = (input: string, prompt: string, r: HostResult | { status: string; output: string[]; hint?: string; suggestion?: string }): Net2TranscriptEntry => {
+  const result: Net2TranscriptEntry["result"] = r.hint === undefined ? { status: r.status, output: r.output } : { status: r.status, output: r.output, hint: r.hint };
+  if ("suggestion" in r && r.suggestion !== undefined) result.suggestion = r.suggestion;
+  return { input, prompt, result };
+};
 const pushT = (rt: Net2Runtime, id: string, e: Net2TranscriptEntry) => ({ ...rt.transcripts, [id]: [...(rt.transcripts[id] ?? []), e] });
 const settle = (rt: Net2Runtime, config: Net2Config): Net2Runtime => ({ ...rt, ops: reconcile(config, runtimeDevices(rt), rt.ops) });
 /** After student traffic: only a Port Security consequence (a sighting / violation) can change link or lease facts — then reconcile. */
@@ -150,7 +156,7 @@ export function applyNet2Action(rt: Net2Runtime, a: Net2Action, config: Net2Conf
     case "switch.command": {
       const s = rt.switches[a.deviceId];
       if (!s) return rt;
-      const prompt = switchPrompt(s), r = executeSwitchCommand(s, a.command, switchContext(net(), a.deviceId));
+      const prompt = switchPrompt(s), r = executeSwitchCommand(s, a.command, switchContext(net(), a.deviceId), a.grammar ?? 1);
       const switches = { ...rt.switches, [a.deviceId]: r.session };
       if (r.result.changed && securePortCount(Object.values(switches).map(x => x.state)) > NET2_LIMITS.securePorts)
         return { ...rt, transcripts: pushT(rt, a.deviceId, entry(a.command, prompt, { status: "invalid", output: ["% Port Security limit reached in this simulator (" + NET2_LIMITS.securePorts + " secure ports per topology)."], hint: "تجاوزت الحد الأقصى لعدد منافذ Port Security في هذا المخطط." })) };
@@ -216,7 +222,7 @@ export function net2Prompts(rt: Net2Runtime): Record<string, string> {
 /** The current CLI mode of every switch / router (navigation only; the terminal shows it as its mode label). */
 export function net2Modes(rt: Net2Runtime): Record<string, string> {
   const out: Record<string, string> = {};
-  for (const id of Object.keys(rt.switches).sort()) out[id] = rt.switches[id].mode;
+  for (const id of Object.keys(rt.switches).sort()) out[id] = rt.switches[id].selectedRange ? SWITCH2_RANGE_MODE : rt.switches[id].mode;
   for (const id of Object.keys(rt.routers).sort()) out[id] = rt.routers[id].mode;
   return out;
 }

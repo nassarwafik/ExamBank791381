@@ -58,7 +58,7 @@ describe("NetworkLabActivity", () => {
     const sent = check.mock.calls[0][0] as { kind: string; actions: unknown[] };
     expect(Object.keys(sent).sort()).toEqual(["actions", "kind"]);
     expect(sent.kind).toBe("network-lab");
-    expect(sent.actions).toEqual(["enable", "configure terminal", "interface g0/1", "switchport mode trunk", "end"].map(command => ({ type: "switch.command", deviceId: "sw1", command })));
+    expect(sent.actions).toEqual(["enable", "configure terminal", "interface g0/1", "switchport mode trunk", "end"].map(command => ({ type: "switch.command", deviceId: "sw1", command, grammar: 2 })));   // CLI-R1: typed switch lines use grammar 2
     const goals = [...container.querySelectorAll(".learning-lab-goal")];
     expect(goals[0].className).toContain("is-right");
     expect(goals[0].textContent).toContain("تحقّق");
@@ -113,7 +113,7 @@ describe("the page renderer wires the seam to the study host", () => {
     await runCli(cli, "enable");
     fireEvent.click(checkBtn());
     await screen.findByText("شرح الخادم");
-    expect(report).toHaveBeenCalledWith(page.id, "m19-l02-p01-lab-roas", { kind: "network-lab", actions: [{ type: "switch.command", deviceId: "sw1", command: "enable" }] });
+    expect(report).toHaveBeenCalledWith(page.id, "m19-l02-p01-lab-roas", { kind: "network-lab", actions: [{ type: "switch.command", deviceId: "sw1", command: "enable", grammar: 2 }] });
   }, 30000);
 
   it("an AUTHORED lab (not a served body: no serverCheck) never gets a seam, even inside a study host", async () => {
