@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import CliTerminalSurface, { type CliAssist } from "../networkCli/CliTerminalSurface";
+import CliTerminalSurface from "../networkCli/CliTerminalSurface";
+import Net2CliTerminal, { type Net2CliAssist } from "./Net2CliTerminal";
 import { ADAPTER_LABEL, countOf } from "./net2Labels";
 import {
   NET2_LIMITS, adapterNames, deriveMac, isApPassphrase, isSsid, isWpaPassphrase, parseNet2Url, validDhcpServerPool, validDnsRecords, validHttpPage, validStaticFields,
@@ -37,9 +38,9 @@ export function CliPanel({ view, device, base, emit, disabled, label, remainingT
   };
   const mode = view.modes[device.id] ?? "user";
   const modeLabel = kind === "switch" ? (mode === SWITCH2_RANGE_MODE ? SWITCH2_RANGE_MODE_LABEL : SWITCH2_MODE_LABEL[mode as SwitchMode2]) : ROUTER2_MODE_LABEL[mode as RouterMode2];
-  const assist = useMemo<CliAssist | undefined>(() => (kind === "switch" ? { complete: line => completeSwitchLine(line, mode), help: line => switchContextHelp(line, mode) } : undefined), [kind, mode]);
+  const assist = useMemo<Net2CliAssist | undefined>(() => (kind === "switch" ? { complete: line => completeSwitchLine(line, mode), help: line => switchContextHelp(line, mode) } : undefined), [kind, mode]);
   return (
-    <CliTerminalSurface prompt={view.prompts[device.id] ?? ""} modeLabel={modeLabel ?? mode} deviceName={name(device.id)} entries={view.transcripts[device.id] ?? []} onSubmit={submit} disabled={disabled}
+    <Net2CliTerminal prompt={view.prompts[device.id] ?? ""} modeLabel={modeLabel ?? mode} deviceName={name(device.id)} entries={view.transcripts[device.id] ?? []} onSubmit={submit} disabled={disabled}
       label={label + " — " + name(device.id)} remaining={remaining} maxCommands={NET2_LIMITS.commandsPerDevice} inputChars={kind === "switch" ? NET2_SWITCH_LIMITS.inputChars : NET2_ROUTER_LIMITS.inputChars}
       notice={notice || undefined} testId="net2-cli" assist={assist}
       footnote={kind === "switch" ? <>سويتش المنهاج (v2): VLAN و Trunk و VTP و Port Security وكلمات المرور و <code>interface range</code>؛ <code>Tab</code> يكمل الأمر و <code>?</code> يعرض الخيارات.</> : <>راوتر المنهاج (v2): واجهات فرعية dot1Q و DHCP وكلمات المرور؛ اكتب <code>?</code> لعرض الأوامر.</>} />

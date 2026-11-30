@@ -59,6 +59,11 @@ mode. Nothing is recorded, nothing reaches the server, and the 300-command budge
   are complete, or the mode's commands on an empty line. A phone keyboard that inserts `?` instead of sending a key event gets the same
   help.
 * Two buttons under the input, «إكمال Tab» and «الخيارات ?», do the same for touch screens (44 px targets).
+* The shared 18C / 20B terminal surface (`src/networkCli/CliTerminalSurface.tsx`) is frozen with networkCli@1 / networkTopology@1
+  (`src/networkTopologyV1Freeze.20c.test.ts` pins its bytes), so the v2 switch and router terminals render
+  `src/networkTopology2/Net2CliTerminal.tsx`: the same markup and classes, plus the optional help. Its styles are layout only
+  (`net2.css`); every colour is the terminal's own `ncli-*` class (no new colour literal, `scripts/ux-color-inventory.test.mjs`).
+  The host Command Prompt keeps the frozen surface.
 
 ## 5. Evidence
 
@@ -66,6 +71,7 @@ mode. Nothing is recorded, nothing reaches the server, and the 300-command budge
 |---|---|
 | `src/net2SwitchGrammar1Freeze.test.ts` | Grammar 1 replays byte-for-byte as on `0a0235e7` (four corpus sessions, SHA-256 of state, transcripts, prompts, modes). |
 | `src/net2SwitchRange.cliR1.test.ts` | Range spellings and refusals, per-port execution and partial refusal, leaving the range, forwarding, help, the action contract, the **server grade** of a range answer (and grammar 1 scoring 0 on the same lines), suggestions offered only when they run, never executed. |
+| `api/tests/learning-lab.test.js` (CLI-R1 case) | The book's server-judged network lab judges a grammar-2 range answer right, the same lines without the marker keep grammar 1, an unknown grammar is an invalid action. |
 | `src/questionTypes/networkTopology2Cli.cliR1.test.tsx` | The exam card: lines stored with `grammar: 2`, the range prompt and label, Tab (focus kept / released), «?» by key, phone keyboard and button, «استخدمها», read-only card, router terminal unchanged. |
 
 ## 6. Not in this phase

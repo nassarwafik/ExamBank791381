@@ -37,6 +37,13 @@ describe("evaluateNetworkLab — the simulator judges, the learner's actions onl
     expect(evaluateNetworkLab(KEY, lab(FULL))).toEqual({ status: "judged", correct: true, parts: { g1: true, g2: true } });
   });
 
+  it("CLI-R1: a learner's `interface range` (switch grammar 2) is judged on the server; the same lines without the marker keep grammar 1", () => {
+    const g2 = lines => lines.map(command => ({ type: "switch.command", deviceId: "sw1", command, grammar: 2 }));
+    const RANGE = ["enable", "configure terminal", "vlan 10", "interface range f0/1-2", "switchport mode access", "switchport access vlan 10", "end"];
+    expect(evaluateNetworkLab(KEY, lab(g2(RANGE)))).toEqual({ status: "judged", correct: true, parts: { g1: true, g2: true } });
+    expect(evaluateNetworkLab(KEY, lab(sw(RANGE)))).toEqual({ status: "judged", correct: false, parts: { g1: true, g2: false } });
+    expect(evaluateNetworkLab(KEY, lab(sw(["enable"]).map(a => ({ ...a, grammar: 3 }))))).toEqual({ status: "judged", correct: false, parts: {} });   // an unknown grammar is an invalid action
+  });
   it("a forged state, score or checks in the response are never read: no action ⇒ never right", () => {
     const forged = { kind: "network-lab", actions: [], state: { devices: { sw1: { vlans: { 10: {} } } } }, correct: true, score: 1, parts: { g1: true, g2: true }, checks: [] };
     expect(evaluateNetworkLab(KEY, forged)).toEqual({ status: "judged", correct: false, parts: { g1: false, g2: false } });
