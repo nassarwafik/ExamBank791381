@@ -410,6 +410,13 @@
 .eb-project-form-picker-section{ padding:var(--eb-space-2) var(--eb-space-3); border:1px solid var(--eb-line); border-radius:var(--eb-r); background:var(--eb-surface-2); }
 .eb-project-form-picker-section > summary{ min-height:44px; display:flex; align-items:center; gap:var(--eb-space-1); cursor:pointer; color:var(--eb-text-heading); font-size:var(--eb-fs-14); font-weight:var(--eb-fw-semibold); }
 .eb-project-form-picker-list{ margin:0; padding:0; list-style:none; display:flex; flex-direction:column; }
+/* DG20 — the teacher's starting templates of an image question: up to three choices, each with its template drawn small beside it. */
+.eb-project-form-starts{ display:flex; flex-direction:column; gap:var(--eb-space-2); min-width:0; flex:1 1 18rem; }
+.eb-project-form-start{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-2); min-width:0; }
+.eb-project-form-start .eb-project-class-field{ min-width:0; flex:1 1 14rem; }
+.eb-project-form-start select{ width:100%; min-width:0; max-width:100%; }
+.eb-project-form-start-preview{ display:block; flex:0 0 auto; width:132px; height:80px; border:1px solid var(--eb-line); border-radius:var(--eb-r); }
+.eb-project-form-start-preview.is-loading{ background:var(--eb-surface-2); }
 .eb-project-form-list{ display:flex; flex-direction:column; gap:var(--eb-space-2); min-width:0; }
 .eb-project-form-counts,.eb-project-form-facts{ margin:0; color:var(--eb-text-secondary); font-size:var(--eb-fs-13); line-height:var(--eb-lh-body); }
 .eb-project-form-rows{ margin:0; padding:0; list-style:none; display:flex; flex-direction:column; min-width:0; }

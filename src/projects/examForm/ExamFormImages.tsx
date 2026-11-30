@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState } from "react";
 import { IconTrash, IconUpload } from "../../icons";
 import { IMAGE_ACCEPT, prepareImageFile } from "./imageFile";
-import { diagramStartLabel } from "./diagramStarts";
+import { diagramStartLabel, startIds } from "./diagramStarts";
 import type { ExamFormImageRef, ExamFormQuestion } from "./types";
 
 /** Reads the bytes of one image by its id: the student's own read, or the teacher's read of one student's image. */
@@ -19,12 +19,16 @@ export type ExamFormImageTools = {
   remove: (questionId: string, imageId: string) => Promise<void>;
   /** Asks the student before an image is removed; false keeps it. */
   confirmRemove: () => Promise<boolean>;
-  /** DG19 — the template the teacher chose for this question («library.erd»), if any, and how to open the diagram editor on it. */
-  diagramStartOf?: (questionId: string) => string | undefined;
+  /** DG19 — the template the teacher chose for this question («library.erd»), if any, and how to open the diagram editor on it. DG20:
+   *  or several (a question asking for two diagrams), in the teacher's order. */
+  diagramStartOf?: (questionId: string) => string | readonly string[] | undefined;
   drawDiagram?: (questionId: string, templateId: string) => void;
 };
 
 type Props = { question: ExamFormQuestion; images: ExamFormImageRef[]; disabled: boolean; tools: ExamFormImageTools };
+
+/** «نظام مدرسة» of «school.erd» (the project part of a template's name). */
+const TEMPLATE_PROJECT_OF = (id: string) => diagramStartLabel(id).split(" — ")[0];
 
 const messageOf = (e: unknown, fallback: string) => (e instanceof Error && e.message ? e.message : fallback);
 
@@ -151,16 +155,23 @@ export default function ExamFormImages({ question, images, disabled, tools }: Pr
         </div>
       )}
       {(() => {
-        // DG19 — the teacher chose a ready-made diagram for this question: draw it in the editor, from that template
-        const start = !disabled && room > 0 && tools.drawDiagram ? tools.diagramStartOf?.(question.questionId) : undefined;
-        const label = start ? diagramStartLabel(start) : "";
-        return start && label ? (
+        // DG19 — the teacher chose a ready-made diagram for this question: draw it in the editor, from that template. DG20: one button
+        // per template when the question asks for several diagrams.
+        const starts = !disabled && room > 0 && tools.drawDiagram ? startIds(tools.diagramStartOf?.(question.questionId)).filter(id => diagramStartLabel(id)) : [];
+        if (!starts.length) return null;
+        const one = starts.length === 1;
+        return (
           <div className="eb-sp-form-images-add" data-testid="exam-form-draw-diagram">
-            <button type="button" className="eb-button is-small" disabled={!!busy} onClick={() => tools.drawDiagram!(question.questionId, start)}
-              data-testid={"exam-form-draw-" + question.questionId}>ارسم في محرّر المخططات</button>
-            <span className="eb-muted eb-sp-form-images-hint">يبدأ من نموذج اختاره معلمك: {label}. ثم «أرفق بالاستمارة».</span>
+            {starts.map(id => (
+              <button key={id} type="button" className="eb-button is-small" disabled={!!busy} onClick={() => tools.drawDiagram!(question.questionId, id)}
+                data-testid={"exam-form-draw-" + question.questionId + "-" + id}>{one ? "ارسم في محرّر المخططات" : "ارسم: " + diagramStartLabel(id).split(" — ")[1]}</button>
+            ))}
+            <span className="eb-muted eb-sp-form-images-hint">
+              {one ? <>يبدأ من نموذج اختاره معلمك: {diagramStartLabel(starts[0])}. ثم «أرفق بالاستمارة».</>
+                : <>يبدأ كل مخطط من نموذج اختاره معلمك{new Set(starts.map(TEMPLATE_PROJECT_OF)).size === 1 ? " (" + TEMPLATE_PROJECT_OF(starts[0]) + ")" : ""}. ارسم كل واحد، ثم «أرفق بالاستمارة».</>}
+            </span>
           </div>
-        ) : null;
+        );
       })()}
       {busy && <p className="eb-muted eb-sp-form-images-state" role="status">{busy}</p>}
       {note && !busy && <p className="eb-muted eb-sp-form-images-state" role="status">{note}</p>}

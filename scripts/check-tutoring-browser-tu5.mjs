@@ -31,7 +31,9 @@
 //  14. the teacher finishes the lesson with a summary and a note for the student; the student reads «تمّت», the summary and her own
 //      note in «حصصي», never the teacher's private note;
 //  15. a composite question: returned from the review page; inside the revision attempt it shows the teacher's comment on its PART,
-//      and the other question is accepted with its choices disabled.
+//      and the other question is accepted with its choices disabled;
+//  16. TU9: a task with a parametric question is returned; the teacher reads «سيعدّل الطالب على الأرقام نفسها»; inside the revision the
+//      accepted parametric question shows the ORIGINAL attempt's numbers.
 //
 // Tools are measuring instruments, not project dependencies: PLAYWRIGHT_CORE_DIR and AXE_CORE_DIR each name a directory whose
 // node_modules holds playwright-core / axe-core; CHROMIUM_PATH the browser. Output: HARNESS_OUT/<LABEL>/record.json (+ screenshots).
@@ -564,6 +566,44 @@ const flushLocal = page => page.waitForTimeout(400);
   await s.page.waitForFunction(() => /is-locked/.test(document.querySelector(".iex-revision-q")?.className || ""), null, { timeout: 10000 }).catch(() => {});
   const locked = await s.page.evaluate(() => ({ cls: document.querySelector(".iex-revision-q")?.className || "", disabled: [...(document.querySelector(".iex-page") || document).querySelectorAll("input:not([type=hidden])")].filter(el => !el.closest(".iex-revision-q")).map(el => el.disabled) }));
   check("composite " + at, /is-locked/.test(locked.cls) && locked.disabled.length > 0 && locked.disabled.every(Boolean), "the other question is accepted and its choices are disabled");
+  await s.ctx.close();
+}
+
+// D6 — TU9: a task with a parametric question is returned; the teacher reads the line; the student revises on the SAME numbers.
+{
+  const at = "@" + deepVp.key + " (TU9 parametric)";
+  console.log("parametric question " + at);
+  const A4 = "tu9-parametric", TITLE4 = "مهمة بأرقام متغيّرة";
+  const PARAM_Q = { examQuestionId: "p1", presentationType: "parametricNumeric", questionTypeVersion: 1, text: "احسب ناتج ضرب {{a}} في {{b}}.", marks: 4, parametric: { v: 1, generatorVersion: 1, variables: [{ id: "a", kind: "int", min: 2, max: 97, step: 1 }, { id: "b", kind: "int", min: 100, max: 997, step: 1 }], constraints: ["a < b"], response: { unit: "none" } }, answer: { expression: "a * b", mode: "tolerance", tolerance: 0 } };
+  const MC_Q = { examQuestionId: "m1", presentationType: "multipleChoice", marks: 1, text: "هل 2/4 = 1/2؟", options: [{ text: "نعم" }, { text: "لا" }], answer: { correctOptionIndex: 0 } };
+  api.mem.setJson("platform/assignments/" + A4 + ".json", { ...assignment(A4, TITLE4), examSnapshot: { schemaVersion: 1, examId: "tu9", title: TITLE4, metadata: {}, sections: [{ id: "s1", title: "القسم الأول", gradingPolicy: "all", questions: [PARAM_Q, MC_Q] }] }, questionCount: 2, totalMarks: 5 });
+  must("link " + A4, await teacher("POST", "/api/tutoring-lessons", { action: "linkAssignment", classId, lessonId: lesson.lessonId, assignmentId: A4 }));
+  const st4 = must("start " + A4, await student("POST", "/api/student-submission/" + A4, { action: "startAttempt" })).state;
+  const shown1 = must("open " + A4, await student("GET", "/api/student-assignment/" + A4)).assignment.exam.sections[0].questions[0].parametric.values;
+  must("submit " + A4, await student("POST", "/api/student-submission/" + A4, { action: "submit", answers: { p1: { kind: "numeric", value: String(shown1.a * shown1.b) }, m1: { kind: "choice", index: 1 } }, expectedAttemptNumber: st4.activeAttempt.attemptNumber, expectedStartedAt: st4.activeAttempt.startedAt }));
+
+  const { ctx, page } = await openClass(deepVp);
+  await page.locator(".eb-tu-tl-task", { hasText: TITLE4 }).locator(".eb-chip-button").first().click();
+  const panel = page.locator(RETURN_PANEL);
+  await panel.waitFor({ timeout: 20000 });
+  const line = (await panel.getByTestId("rv-revision-param").innerText().catch(() => "")).trim();
+  check("parametric " + at, /سيعدّل الطالب على الأرقام نفسها/.test(line), "the teacher reads that the student revises on the same numbers («" + line.slice(0, 60) + "»)");
+  await screen(page, deepVp, "parametric return panel " + at, RETURN_PANEL);
+  await panel.getByRole("button", { name: /^إرجاع الأسئلة المحددة للتعديل/ }).click();
+  await page.getByRole("dialog", { name: /إرجاع للتعديل؟/ }).getByRole("button", { name: "إرجاع للتعديل" }).click();
+  await page.waitForFunction(sel => /الجولة 1/.test(document.querySelector(sel)?.textContent || ""), RETURN_PANEL, { timeout: 15000 }).catch(() => {});
+  check("parametric " + at, /أُرجعت للتعديل · الجولة 1 من 5/.test(await panel.innerText()), "the task with a parametric question is returned (it was refused before TU9)");
+  await ctx.close();
+
+  const s = await openTasks(deepVp);
+  await s.page.locator(".eb-sp-task", { hasText: TITLE4 }).first().locator(".eb-sp-task-action").click();
+  await s.page.locator(".iex-result-actions").getByRole("button", { name: "ابدأ التعديل" }).click();
+  await s.page.locator(".iex-revision-q").first().waitFor({ timeout: 20000 });
+  await flushLocal(s.page);
+  const stem = (await s.page.locator(".iex-page").first().innerText()).replace(/\s+/g, " ");
+  const want = "احسب ناتج ضرب " + shown1.a + " في " + shown1.b;
+  check("parametric " + at, stem.includes(want) && /إجابتك على هذا السؤال مقبولة/.test(stem), "the accepted parametric question shows the ORIGINAL numbers («" + want + "») and is accepted");
+  await shot(s.page, "student-parametric-revision-" + deepVp.key);
   await s.ctx.close();
 }
 

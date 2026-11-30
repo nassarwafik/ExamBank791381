@@ -1,4 +1,4 @@
-// Phase DG19 — «نقطة البداية في محرّر المخططات» (docs/enterprise-diagram-editor-design.md §32): the teacher picks, for an image
+// Phase DG19 — «نقطة البداية في محرّر المخططات» (docs/enterprise-diagram-editor-design.md §32; DG20 §33: up to three per question): the teacher picks, for an image
 // question of a class's exam form, one of the editor's ready-made templates («نماذج جاهزة») as where the student starts drawing the
 // diagram the question asks for. The student's editor opens that template; the picture is then attached to the question through the
 // form's own image request (DG8 / F4), which this phase does not change.
@@ -11,6 +11,9 @@ const PROJECTS = Object.freeze(["library", "store", "clinic", "school", "hotel"]
 const KINDS = Object.freeze(["useCase", "class", "erd", "dsd", "dfd", "sequence", "activity", "state", "orgChart", "flowchart", "floorPlan", "object", "deployment", "topology"]);
 const TEMPLATE_IDS = Object.freeze(PROJECTS.flatMap(p => KINDS.map(k => p + "." + k)));
 const KNOWN = new Set(TEMPLATE_IDS);
+// DG20 — a question may ask for more than one diagram («أرفق صورة مخطط ERD وصورة مخطط DFD»): up to three templates, in the teacher's
+// order. One template is stored as its id (the DG19 shape, kept as is); two or three as a list.
+const MAX_PER_QUESTION = 3;
 
 function fail(message, httpStatus, code) {
   const err = new Error(message);
@@ -38,13 +41,20 @@ function normalizeDiagramStarts(starts, template) {
   if (keys.length > images.size) fail("طلب غير صحيح.", 400, "BAD_DIAGRAM_STARTS");
   const out = {};
   for (const questionId of keys.sort()) {
-    const id = starts[questionId];
+    const value = starts[questionId];
     if (!images.has(questionId)) fail("ليس سؤال صورة في استمارة هذا الصف: " + questionId, 400, "NOT_IMAGE_QUESTION");
-    if (typeof id !== "string" || !KNOWN.has(id)) fail("نموذج غير معروف في محرّر المخططات.", 400, "UNKNOWN_DIAGRAM_TEMPLATE");
-    out[questionId] = id;
+    // DG20: one id, or a list of one to three different ids
+    const ids = Array.isArray(value) ? value : [value];
+    if (!ids.length || ids.length > MAX_PER_QUESTION) fail("لكل سؤال من نموذج واحد إلى " + MAX_PER_QUESTION + " نماذج.", 400, "BAD_DIAGRAM_STARTS");
+    for (const id of ids) if (typeof id !== "string" || !KNOWN.has(id)) fail("نموذج غير معروف في محرّر المخططات.", 400, "UNKNOWN_DIAGRAM_TEMPLATE");
+    if (new Set(ids).size !== ids.length) fail("النموذج نفسه مكرّر في السؤال.", 400, "DUPLICATE_DIAGRAM_TEMPLATE");
+    out[questionId] = ids.length === 1 ? ids[0] : ids.slice();
   }
   return out;
 }
+
+/** DG20 — a stored or chosen start as a list of template ids (one id, or a list). */
+const startIds = value => (Array.isArray(value) ? value.slice() : typeof value === "string" ? [value] : []);
 
 /**
  * What a stored class form says, as the teacher and the student are shown it: only the starts of image questions still in its form,
@@ -56,12 +66,14 @@ function diagramStartsOf(classForm, template) {
   const images = imageQuestionIds(template);
   const out = {};
   for (const questionId of Object.keys(stored).sort()) {
-    const id = stored[questionId];
-    if (images.has(questionId) && typeof id === "string" && KNOWN.has(id)) out[questionId] = id;
+    if (!images.has(questionId)) continue;
+    // DG20: a list keeps its known ids in order, without repeats and at most three; one left is stored as one id
+    const ids = [...new Set(startIds(stored[questionId]).filter(id => typeof id === "string" && KNOWN.has(id)))].slice(0, MAX_PER_QUESTION);
+    if (ids.length) out[questionId] = ids.length === 1 ? ids[0] : ids;
   }
   return out;
 }
 
 const sameStarts = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
-module.exports = { PROJECTS, KINDS, TEMPLATE_IDS, normalizeDiagramStarts, diagramStartsOf, sameStarts };
+module.exports = { PROJECTS, KINDS, TEMPLATE_IDS, MAX_PER_QUESTION, normalizeDiagramStarts, diagramStartsOf, sameStarts, startIds };
