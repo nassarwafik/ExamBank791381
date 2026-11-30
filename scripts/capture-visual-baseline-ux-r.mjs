@@ -787,6 +787,11 @@ for (const [vpName, viewport, touch] of VIEWPORTS) {
     // shot starts from the top. A state-* scene keeps its scroll: it set up a focus, hover or open menu, and a scroll event closes it.
     if (!pg.id.startsWith("state-")) {
       await page.evaluate(() => { if (window.scrollY || window.scrollX) window.scrollTo(0, 0); });
+      // Hotfix (visual-gate-pointer) — the pointer stays where the scene last clicked, and the next page can lay a control out under
+      // it (report-class: «فتح التقرير تقرير الصف» leaves it on «PDF / طباعة»); whether Chromium had applied :hover before the shot was
+      // timing-dependent, a 290-pixel undeclared change on pull requests that never touched the reports. The pointer is parked outside
+      // the viewport, which hovers nothing, before the two settling frames. A state-* scene keeps its pointer: its hover is the shot.
+      await page.mouse.move(-1, -1);
       await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
     }
     // UX-R19b-fix2 — a Chromium full-page shot captures beyond the viewport without resizing it, and a position: fixed layer can

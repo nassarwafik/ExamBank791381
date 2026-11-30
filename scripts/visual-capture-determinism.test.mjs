@@ -16,6 +16,14 @@ describe("visual capture harness — deterministic rasterization", () => {
     expect(m).not.toBeNull();
     expect(JSON.parse(m[1])).toEqual(["--disable-partial-raster", "--num-raster-threads=1", "--disable-skia-runtime-opts", "--force-color-profile=srgb"]);
   });
+  // Hotfix (visual-gate-pointer) — a page shot never captures an accidental hover: the pointer is parked outside the viewport before
+  // every non-state shot, and only there (state-* scenes capture their hover on purpose).
+  it("parks the pointer outside the viewport before every non-state shot, and only there", () => {
+    const block = /if \(!pg\.id\.startsWith\("state-"\)\) \{([\s\S]*?)\n    \}/.exec(src);
+    expect(block).not.toBeNull();
+    expect(block[1]).toContain("await page.mouse.move(-1, -1);");
+    expect(src.match(/page\.mouse\.move\(-1, -1\)/g)).toHaveLength(1);
+  });
   it("every browser it launches uses them", () => {
     const launches = src.match(/chromium\.launch\(\{[^}]*\}\)/g) || [];
     expect(launches.length).toBeGreaterThan(0);
