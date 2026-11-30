@@ -17,7 +17,7 @@ const { isStudentInClass } = require("./class-membership");   // Tadris+ P11-B: 
 const { resultsReleased } = require("./results-release");
 const { isTutoringClass } = require("./class-type");
 const { normalizeClassStatus } = require("./class-lifecycle");
-const { isLessonDocument, lessonBlobName } = require("./tutoring-lessons");
+const { isLessonDocument, lessonBlobName, lessonChangeStillTrue } = require("./tutoring-lessons");
 
 const AP = "platform/assignments/", UP = "platform/users/", SP = "platform/submissions/";
 const SEND_CONCURRENCY = 8;
@@ -44,11 +44,13 @@ async function pushForEvent(container, event, deps = {}, log = null) {
     const dl = deps.downloadJsonOrNull || downloadJsonOrNull;
     // Tadris+ TU7 — a lesson reminder: the lesson must still be planned in a tutoring class that is not archived, and the student
     // still a member of that class (the same re-check as the bell's).
-    if (event.type === "lesson_reminder") {
+    // TU11 — a lesson change: the same re-check, and the lesson must still be in the state the change announced.
+    if (event.type === "lesson_reminder" || event.type === "lesson_changed") {
       const classId = String((event.data && event.data.classId) || ""), lessonId = String((event.data && event.data.lessonId) || "");
       if (event.scope !== "student" || !classId || !lessonId) return { status: "hidden" };
       const [lesson, classroom, u] = await Promise.all([dl(container, lessonBlobName(classId, lessonId)), dl(container, "platform/classes/" + classId + ".json"), dl(container, UP + String(event.studentId || "") + ".json")]);
-      if (!isLessonDocument(lesson, classId) || lesson.status !== "planned" || !classroom || !isTutoringClass(classroom) || normalizeClassStatus(classroom) === "archived") return { status: "hidden" };
+      const stillTrue = event.type === "lesson_changed" ? lessonChangeStillTrue(lesson, { change: event.data.change, scheduledAt: event.data.scheduledAt }) : lesson && lesson.status === "planned";
+      if (!isLessonDocument(lesson, classId) || !stillTrue || !classroom || !isTutoringClass(classroom) || normalizeClassStatus(classroom) === "archived") return { status: "hidden" };
       return recipientOk(u, classId) ? await sendAll(container, [String(u.userId)], event.type, deps, log) : { status: "sent", recipients: 0, delivered: 0 };
     }
     const assignmentId = String((event.data && event.data.assignmentId) || "");

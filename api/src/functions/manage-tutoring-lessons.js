@@ -10,6 +10,7 @@ const { isStudentInClass } = require("../lib/class-membership");
 const { recordAuditEvent } = require("../lib/audit-log");
 const { isTutoringClass, notTutoringResponse } = require("../lib/class-type");
 const L = require("../lib/tutoring-lessons");
+const { notifyLessonChange, changeConcernsStudents } = require("../lib/tutoring-lesson-changes");   // Tadris+ TU11
 
 // Tadris+ TU1 — the lessons («الحصص») of a tutoring class, for its teacher. docs/enterprise-individual-tutoring-tu-plan.md §3.2.
 //
@@ -23,6 +24,14 @@ const L = require("../lib/tutoring-lessons");
 //        setStatus         { lessonId, status: planned | done | cancelled }
 //        linkAssignment    { lessonId, assignmentId }       an assignment of the SAME class, by id
 //        unlinkAssignment  { lessonId, assignmentId }
+//        TU11, a lesson of a series, «this lesson and the ones after it» that are PLANNED with a time still ahead:
+//        cancelSeriesFrom  { lessonId, requestKey }                    cancel them
+//        shiftSeriesFrom   { lessonId, fromAt, toAt, requestKey }      move each by (toAt − fromAt); `fromAt` is the time the teacher saw
+//                          (409 LESSON_STALE otherwise); a lesson already moved by this requestKey is never moved again
+//        create            TU11 also takes everyWeeks: 1 | 2 with weeklyScheduledAts («كل أسبوعين»)
+//
+// TU11 — the students are told when a lesson whose time is still ahead is cancelled or moved: one «lesson_changed» event per student per
+// action (lib/tutoring-lesson-changes.js), AFTER the change is saved; a series action is one event, not one per lesson.
 //
 // Rules, every one decided here on the server:
 //   - the class is the teacher's own (21G.0: another teacher's class answers exactly like a missing one) and of type «تعليم فردي»
@@ -39,7 +48,8 @@ const CONFLICT_MESSAGE = "حدث تعارض مؤقت أثناء حفظ البي�
 const reply = (status, body) => ({ status, headers: NO_STORE, jsonBody: body });
 const CLASS_NOT_FOUND = () => reply(404, { ok: false, code: "CLASS_NOT_FOUND", error: "الصف غير موجود." });
 const LESSON_NOT_FOUND = () => reply(404, { ok: false, code: "LESSON_NOT_FOUND", error: "الحصة غير موجودة." });
-const ACTIONS = ["create", "update", "setstatus", "linkassignment", "unlinkassignment"];
+const ACTIONS = ["create", "update", "setstatus", "linkassignment", "unlinkassignment", "cancelseriesfrom", "shiftseriesfrom"];
+const SERIES_SHIFT_MAX_MS = 60 * 24 * 60 * 60 * 1000;   // TU11: a series is moved by at most 60 days either way
 
 class Refusal extends Error { constructor(status, body) { super(body.error); this.status = status; this.body = body; } }
 class NoChange extends Error { constructor(doc) { super("no-change"); this.doc = doc; } }
@@ -113,7 +123,8 @@ async function handler(request, deps = {}, obs = null) {
       if (Object.prototype.hasOwnProperty.call(body, "scheduledAt")) return reply(400, { ok: false, code: "LESSON_SERIES_INVALID", error: "أرسل مواعيد التكرار فقط، دون موعد منفرد." });
       const fields = L.lessonFieldsFrom(body, { requireTitle: true });
       delete fields.studentSummary; delete fields.studentNotes;
-      const times = L.cleanWeeklyTimes(body.weeklyScheduledAts);
+      const everyWeeks = L.cleanEveryWeeks(body.everyWeeks);                        // TU11: «كل أسبوعين»
+      const times = L.cleanWeeklyTimes(body.weeklyScheduledAts, everyWeeks);
       const ids = L.seriesIdsFor(body.requestKey, tenant, classId, times.length);
       if (!ids.ok) return reply(400, { ok: false, code: "REQUEST_KEY_INVALID", error: "مفتاح الطلب غير صالح." });
       const names = ids.lessonIds.map(id => L.lessonBlobName(classId, id));
@@ -124,7 +135,7 @@ async function handler(request, deps = {}, obs = null) {
       const out = [];
       let created = 0;
       for (let i = 0; i < times.length; i++) {
-        const series = { seriesId: ids.seriesId, index: i + 1, count: times.length };
+        const series = { seriesId: ids.seriesId, index: i + 1, count: times.length, everyWeeks };
         const lesson = L.buildLesson({ lessonId: ids.lessonIds[i], classroom: cls, fields: { ...fields, scheduledAt: times[i] }, actor, now, series });
         try { await upload(container, names[i], lesson, null); }
         catch (e) {
@@ -144,7 +155,66 @@ async function handler(request, deps = {}, obs = null) {
       return reply(200, { ok: true, ...(created ? {} : { duplicate: true }), created, lesson: views[0], lessons: views, series: { seriesId: ids.seriesId, count: times.length } });
     }
 
+    // TU11 — «this lesson and the ones after it» of a series. Every lesson is its own compare-and-set; the request key makes a repeat
+    // harmless (a cancelled lesson stays cancelled; a lesson moved by this key is never moved again), so a retry completes a partial run.
+    async function seriesFrom() {
+      const nowMs = Date.parse(now);
+      const lessonId = String(body.lessonId || "").trim();
+      if (!L.SAFE_ID.test(lessonId)) return LESSON_NOT_FOUND();
+      if (!L.isRequestKey(body.requestKey)) return reply(400, { ok: false, code: "REQUEST_KEY_INVALID", error: "مفتاح الطلب غير صالح." });
+      const key = body.requestKey;
+      const all = [];
+      for (const n of await listBlobNames(container, L.classLessonsPrefix(classId))) {
+        const doc = await dl(container, n);
+        if (L.isLessonDocument(doc, classId)) all.push(doc);
+      }
+      const anchor = all.find(l => l.lessonId === lessonId);
+      if (!anchor) return LESSON_NOT_FOUND();
+      const series = L.seriesOf(anchor);
+      if (!series) return reply(409, { ok: false, code: "LESSON_NOT_IN_SERIES", error: "هذه الحصة ليست من حصص متكررة." });
+      let delta = 0;
+      if (action === "shiftseriesfrom") {
+        const fromAt = L.cleanScheduledAtValue(body.fromAt), toAt = L.cleanScheduledAtValue(body.toAt);
+        if (!fromAt || !toAt) return reply(400, { ok: false, code: "LESSON_INVALID", error: "الموعد الجديد مطلوب." });
+        delta = Date.parse(toAt) - Date.parse(fromAt);
+        if (!delta || Math.abs(delta) > SERIES_SHIFT_MAX_MS) return reply(400, { ok: false, code: "LESSON_INVALID", error: "يمكن نقل الحصص حتى 60 يومًا، إلى موعد غير الموعد الحالي." });
+        if (Date.parse(toAt) <= nowMs) return reply(400, { ok: false, code: "LESSON_INVALID", error: "الموعد الجديد يجب أن يكون في المستقبل." });
+        if (anchor.seriesOp !== key && String(anchor.scheduledAt || "") !== fromAt) return reply(409, { ok: false, code: "LESSON_STALE", revision: L.revisionOf(anchor), error: "تغيّر موعد هذه الحصة من جهاز أو نافذة أخرى. حدّث الصفحة قبل المتابعة." });
+      }
+      // A repeat of this very request: the lessons it already changed are done; only the ones it has not reached yet remain.
+      const alreadyDone = l => l.seriesOp === key;
+      const targets = L.followingPlanned(all, anchor, nowMs).filter(l => !alreadyDone(l));
+      if (!targets.length) {
+        if (all.some(l => alreadyDone(l))) return reply(200, { ok: true, unchanged: true, changed: 0, lessons: [] });
+        return reply(409, { ok: false, code: "LESSON_SERIES_NOTHING", error: "لا توجد حصص مخطّطة مقبلة في هذه السلسلة من هنا." });
+      }
+      const changed = [];
+      for (const target of targets) {
+        let updated;
+        try {
+          updated = await mut(container, L.lessonBlobName(classId, target.lessonId), current => {
+            // re-checked on the stored lesson: changed meanwhile (finished, cancelled, already done by this key) → left alone, not written
+            if (!L.isLessonDocument(current, classId) || current.status !== "planned" || alreadyDone(current)) throw new NoChange(current);
+            const next = { ...current, seriesOp: key, revision: L.revisionOf(current) + 1, updatedAt: now };
+            if (action === "cancelseriesfrom") next.status = "cancelled";
+            else next.scheduledAt = new Date(Date.parse(current.scheduledAt) + delta).toISOString();
+            return next;
+          });
+        } catch (e) { if (e instanceof NoChange) continue; throw e; }
+        changed.push(updated);
+        await audit(action === "cancelseriesfrom" ? "tutoring.lesson.seriesCancel" : "tutoring.lesson.seriesShift", updated.lessonId, updated.title, { seriesId: series.seriesId, seriesIndex: (L.seriesOf(updated) || {}).index });
+      }
+      if (changed.length) {
+        const first = changed[0];
+        await notifyLessonChange(container, { classId, lesson: first, change: action === "cancelseriesfrom" ? "cancelled" : "moved", count: changed.length - 1, opKey: "series:" + key }, deps, obs);
+      }
+      const views = [];
+      for (const lesson of changed) views.push(L.teacherLessonView(lesson, await resolveAssignments(container, dl, lesson)));
+      return reply(200, { ok: true, changed: changed.length, lessons: views });
+    }
+
     try {
+      if (action === "cancelseriesfrom" || action === "shiftseriesfrom") return await seriesFrom();
       if (action === "create" && body.weeklyScheduledAts !== undefined) return await createSeries();
       if (action === "create") {
         const fields = L.lessonFieldsFrom(body, { requireTitle: true });
@@ -193,8 +263,10 @@ async function handler(request, deps = {}, obs = null) {
         detail = { assignmentId };
       }
 
+      let before = null;                                                       // TU11: what the students knew
       const updated = await mut(container, name, current => {
         if (!L.isLessonDocument(current, classId)) throw new Refusal(404, { ok: false, code: "LESSON_NOT_FOUND", error: "الحصة غير موجودة." });
+        before = { status: current.status, scheduledAt: String(current.scheduledAt || "") };
         const next = { ...current, studentNotes: { ...L.notesOf(current) }, assignmentIds: L.assignmentIdsOf(current) };
         if (action === "update") {
           if (L.revisionOf(current) !== prepared.expected) throw new Refusal(409, { ok: false, code: "LESSON_STALE", revision: L.revisionOf(current), error: "حُفظت نسخة أحدث من هذه الحصة من جهاز أو نافذة أخرى. حدّث الصفحة قبل المتابعة." });
@@ -217,6 +289,15 @@ async function handler(request, deps = {}, obs = null) {
       });
       const eventName = { update: "tutoring.lesson.update", setstatus: "tutoring.lesson.setStatus", linkassignment: "tutoring.lesson.linkAssignment", unlinkassignment: "tutoring.lesson.unlinkAssignment" }[action];
       await audit(eventName, lessonId, updated.title, detail);
+      // TU11 — a planned lesson cancelled, or moved to another time, while it still concerns the students: tell them (after the save).
+      const nowMs = Date.parse(now);
+      if (before && before.status === "planned") {
+        if (action === "setstatus" && updated.status === "cancelled" && changeConcernsStudents(before.scheduledAt, nowMs))
+          await notifyLessonChange(container, { classId, lesson: updated, change: "cancelled", opKey: "rev" + updated.revision }, deps, obs);
+        else if (action === "update" && updated.status === "planned" && updated.scheduledAt && updated.scheduledAt !== before.scheduledAt
+          && (changeConcernsStudents(before.scheduledAt, nowMs) || changeConcernsStudents(updated.scheduledAt, nowMs)))
+          await notifyLessonChange(container, { classId, lesson: updated, change: "moved", opKey: "rev" + updated.revision }, deps, obs);
+      }
       return reply(200, { ok: true, lesson: L.teacherLessonView(updated, await resolveAssignments(container, dl, updated)) });
     } catch (e) {
       if (e instanceof NoChange) return reply(200, { ok: true, unchanged: true, lesson: L.teacherLessonView(e.doc, await resolveAssignments(container, dl, e.doc)) });
