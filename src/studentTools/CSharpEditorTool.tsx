@@ -8,6 +8,7 @@ import type { LabTraceResult } from "./labTrace";
 import { RUN_IDLE, runReducer, type RunWhat } from "./csharpRunState";
 import { followLines } from "./breakpointLines";
 import { useTraceSpecs } from "./useTraceSpecs";
+import { watchOf } from "./traceTableSpec";
 
 // Visual lab V3: the recorded run is drawn by the course's trace view, in its own lazy chunk (only when «تشغيل مرئي» is used).
 const LabTraceView = lazy(() => import("./LabTraceView"));
@@ -175,7 +176,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey }: Pro
     if (!runner?.trace) return;
     const { id, signal } = begin("trace");
     try {
-      const traced = await runner.trace(source, stdin, signal);
+      const traced = await runner.trace(source, stdin, signal, { watch: watchOf(tableSpecs.specs) });   // V24: the expression columns
       if (signal.aborted) return;
       dispatch({ type: "traced", id, result: traced, source, stdin, ms: Math.round(performance.now() - started.current) });
       if (traced.trace) setEditorOpen(false);   // the steps take the room; a run with no steps (a compile error) keeps the program open
@@ -379,7 +380,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey }: Pro
                 <Suspense fallback={<p className="stt-hint" role="status">جارٍ تجهيز العرض…</p>}>
                   <LabTraceView trace={traced.result.trace} epoch={traced.epoch} dock={dock} stale={stale} onRerun={traceRun} stderr={traced.result.stderr}
                     breakpoints={breakpoints} onBreakpoints={setBreakpoints} onLine={setShownLine} tableSpecs={tableSpecs}
-                    retrace={(options, signal) => runner!.trace!(traced.source, traced.stdin, signal, options)} />
+                    retrace={(options, signal) => runner!.trace!(traced.source, traced.stdin, signal, { ...options, watch: watchOf(tableSpecs.specs) })} />
                 </Suspense>
               )}
               {traced.result.stderr && (traced.result.status === "compile-error" || traced.result.status === "runtime-error" || traced.result.status === "trace-unsupported") && <>

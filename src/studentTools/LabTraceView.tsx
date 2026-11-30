@@ -196,6 +196,12 @@ function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = 
   const method = methods.includes(tableMethod) ? tableMethod : methods[0];
   const tableSpec = useMemo(() => specFor(trace, method, specs[method]), [trace, method, specs]);
   const table = useMemo(() => (showTable ? traceTableWith(trace, at, tableSpec.spec) : null), [showTable, trace, at, tableSpec]);
+  // V24: an expression column — computed in this recording, refused by the lab (why), or asked after it (a new recording computes it)
+  const exprNote = (c: { method: string; text: string }) => {
+    const w = trace.watch?.find(x => x.method === c.method && x.text === c.text);
+    if (!w) return { ok: false, text: "يُحسب بعد «أعد التشغيل المرئي»." };
+    return w.ok ? { ok: true, text: "✓ يُحسب في كل خطوة." } : { ok: false, text: "لا يُحسب: " + (w.reason ?? "") };
+  };
   // V22: a change of the spec — a spec equal to the automatic one is forgotten (the automatic table is its absence)
   const setSpec = (next: TraceTableSpec) => {
     setTableCopied("");
@@ -303,7 +309,7 @@ function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = 
             <button type="button" className="learning-trace-btn" onClick={() => void copyTable()} disabled={!table.rows.length}>نسخ الجدول</button>
             <span className="stt-hint" role="status">{tableCopied === "ok" ? "نُسخ الجدول: الصقه في Word أو Excel." : tableCopied === "failed" ? "تعذّر النسخ تلقائيًا." : ""}</span>
           </div>
-          {editColumns && <TraceColumnsPanel spec={tableSpec.spec} missing={tableSpec.missing} called={table.called} onChange={setSpec} onReset={() => { setTableCopied(""); onSpec(trace.lines, method, null); }} />}
+          {editColumns && <TraceColumnsPanel exprNote={exprNote} onRerun={onRerun} spec={tableSpec.spec} missing={tableSpec.missing} called={table.called} onChange={setSpec} onReset={() => { setTableCopied(""); onSpec(trace.lines, method, null); }} />}
           {table.columns.length === 0 && !table.rows.length ? <p className="stt-hint">{tableSpec.spec.columns.some(c => c.on) ? "لا أسطر حتى هذه الخطوة." : table.called ? "لم تعمل العملية " + table.method + " حتى هذه الخطوة، أو لا متغيّرات بسيطة فيها." : "لا متغيّرات بسيطة في العملية الرئيسية لعرضها في جدول."}</p> : (
             <div className="lab-trace-table-wrap">
               <table className="lab-tt">

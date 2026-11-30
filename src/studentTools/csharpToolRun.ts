@@ -26,7 +26,7 @@ export type CSharpToolRunner = {
   trace?(source: string, stdin: string, signal?: AbortSignal, options?: LabTraceOptions): Promise<LabTraceResult>;
   /** Visual lab V23 (docs/enterprise-csharp-trace-table-columns.md §3.3) — on this device, where `trace` is: the trace table's columns
    *  proposed by the compiler BEFORE the run (the program is compiled and read, never run). Presentation only. */
-  columns?(source: string, signal?: AbortSignal): Promise<LabColumnsResult>;
+  columns?(source: string, signal?: AbortSignal, checks?: { method: string; text: string }[]): Promise<LabColumnsResult>;
   /** CE6 (docs/enterprise-csharp-editor-review-ce.md §15) — on this device only: how much of the lab's runtime this page has fetched
    *  (the first run downloads the compiler, ~10 MB; later runs, the browser's cache). Told at once, then on every change; returns
    *  the way to stop listening. Presentation only. */

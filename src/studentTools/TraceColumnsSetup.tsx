@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import TraceColumnsPanel from "./TraceColumnsPanel";
 import { CSharpToolRunError } from "./csharpToolRun";
-import { mergeSpec, type LabColumnsMethod, type LabColumnsResult, type TraceTableSpec } from "./traceTableSpec";
+import { mergeSpec, watchOf, type LabColumnCheck, type LabColumnsMethod, type LabColumnsResult, type TraceColumn, type TraceTableSpec } from "./traceTableSpec";
 import type { TraceSpecs } from "./useTraceSpecs";
 import "./labTrace.css";
 
@@ -13,22 +13,24 @@ import "./labTrace.css";
 
 type Props = {
   source: string;
-  columns: (source: string, signal?: AbortSignal) => Promise<LabColumnsResult>;
+  columns: (source: string, signal?: AbortSignal, checks?: { method: string; text: string }[]) => Promise<LabColumnsResult>;
   tableSpecs: TraceSpecs;
   onClose: () => void;
 };
 
 export default function TraceColumnsSetup({ source, columns, tableSpecs, onClose }: Props) {
   // one request at a time: opening asks for the program as it is; «حدّث الاقتراح» asks again. The answer arrives asynchronously only.
-  const [request, setRequest] = useState({ source, n: 0 });
+  // V24: each request also checks the expression columns written so far (the compiler says, before any run, whether each is accepted)
+  const [request, setRequest] = useState(() => ({ source, n: 0, checks: watchOf(tableSpecs.specs) }));
+  const [checked, setChecked] = useState<LabColumnCheck[]>([]);
   const [answered, setAnswered] = useState<{ n: number; note: string } | null>(null);
   const [proposal, setProposal] = useState<{ for: string; methods: LabColumnsMethod[] } | null>(null);
   const [method, setMethod] = useState("");
   useEffect(() => {
     const c = new AbortController();
-    columns(request.source, c.signal).then(r => {
+    columns(request.source, c.signal, request.checks).then(r => {
       if (c.signal.aborted) return;
-      if (r.status === "ok") setProposal({ for: request.source, methods: r.methods });
+      if (r.status === "ok") { setProposal({ for: request.source, methods: r.methods }); setChecked(r.checks ?? []); }
       setAnswered({ n: request.n, note: r.status === "ok" ? (r.methods.length ? "" : "لا عمليات في البرنامج يُبنى لها جدول.")
         : r.status === "compile-error" ? "خطأ ترجمة: صحّح الكود ثم «حدّث الاقتراح»." : "تعذّرت قراءة الاقتراح. حاول مرة أخرى." });
     }, e => {
@@ -39,7 +41,11 @@ export default function TraceColumnsSetup({ source, columns, tableSpecs, onClose
   }, [columns, request]);
   const asking = answered?.n !== request.n;
   const note = asking ? "" : answered.note;
-  const ask = () => setRequest(r => ({ source, n: r.n + 1 }));
+  const ask = (specs = tableSpecs.specs) => setRequest(r => ({ source, n: r.n + 1, checks: watchOf(specs) }));
+  const exprNote = (c: TraceColumn) => {
+    const got = checked.find(x => x.method === c.method && x.text === c.text);
+    return !got ? { ok: true, text: "يُفحص عند «حدّث الاقتراح»." } : got.ok ? { ok: true, text: "✓ يُقبل." } : { ok: false, text: "لا يُقبل: " + (got.reason ?? "") };
+  };
 
   const methods = proposal?.methods ?? [];
   const entry = methods.find(m => m.name === "Main")?.name ?? methods[0]?.name ?? "";
@@ -50,6 +56,8 @@ export default function TraceColumnsSetup({ source, columns, tableSpecs, onClose
     if (!shown) return;
     const automatic = mergeSpec(shown.name, shown.columns.map(({ method: m, text, on }) => ({ method: m, text, on })), null).spec;
     tableSpecs.onSpec(lines, shown.name, JSON.stringify(next) === JSON.stringify(automatic) ? null : next);
+    // V24: an expression column just written is checked at once
+    if (next.columns.some(c => c.expr && !checked.some(x => x.method === c.method && x.text === c.text))) ask({ ...tableSpecs.specs, [shown.name]: next });
   };
   const stale = !!proposal && proposal.for !== source;
 
@@ -64,7 +72,7 @@ export default function TraceColumnsSetup({ source, columns, tableSpecs, onClose
             </select>
           </label>
         )}
-        <button type="button" className="learning-trace-btn" onClick={ask} disabled={asking}>حدّث الاقتراح</button>
+        <button type="button" className="learning-trace-btn" onClick={() => ask()} disabled={asking}>حدّث الاقتراح</button>
         <button type="button" className="learning-trace-btn" onClick={onClose}>إغلاق</button>
       </div>
       <p className="stt-hint">يقترحها المترجم من الكود نفسه على جهازك، دون أن يشغّله. اختر ما تريد قبل «تشغيل مرئي»، فيمتلئ بها «جدول التتبّع» خطوة خطوة. يُحفظ اختيارك على هذا الجهاز فقط.</p>
@@ -75,7 +83,7 @@ export default function TraceColumnsSetup({ source, columns, tableSpecs, onClose
         <TraceColumnsPanel id="csharp-tt-columns" testId="csharp-tt-columns" spec={merged.spec} missing={merged.missing} called={shown.name !== entry}
           hint="الأعمدة المختارة تظهر في الجدول؛ الأعمدة غير المختارة مقترحة لمن يريدها."
           missingText="غير موجود في الكود الآن"
-          onChange={setSpec} onReset={() => tableSpecs.onSpec(lines, shown.name, null)} />
+          exprNote={exprNote} onChange={setSpec} onReset={() => tableSpecs.onSpec(lines, shown.name, null)} />
       )}
     </section>
   );

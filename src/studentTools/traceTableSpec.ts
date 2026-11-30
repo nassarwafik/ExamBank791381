@@ -13,12 +13,21 @@ export const TRACE_FIXED_NAMES: Record<TraceFixedId, string> = { step: "الخط
 export type TraceRowMode = "change" | "step" | "loop" | "descent";
 export const TRACE_ROW_MODES: readonly TraceRowMode[] = ["change", "step", "loop", "descent"];
 export const TRACE_ROW_NAMES: Record<TraceRowMode, string> = { change: "عند تغيّر قيمة", step: "كل خطوة", loop: "كل دورة", descent: "النزول والصعود (كل استدعاء)" };
-/** One column of values: `text` read in the frame of `method` (the table's own method, or one that called it). */
-export type TraceColumn = { method: string; text: string; title?: string; on: boolean };
+/** One column of values: `text` read in the frame of `method` (the table's own method, or one that called it). V24 — `expr`: an
+ *  expression the user wrote (`n % 10`), evaluated by the recorder in C# (tools/csharp-lab/Watch.cs); its values come from the steps. */
+export type TraceColumn = { method: string; text: string; title?: string; on: boolean; expr?: true };
 export type TraceTableSpec = { v: 1; method: string; columns: TraceColumn[]; hide: TraceFixedId[]; rows: TraceRowMode };
 export const TRACE_SPEC_LIMITS = { columns: 48, text: 120, title: 40, name: 80, methods: 12, programs: 20 } as const;
 
-export const sameColumn = (a: TraceColumn, b: TraceColumn) => a.method === b.method && a.text === b.text;
+export const sameColumn = (a: TraceColumn, b: TraceColumn) => a.method === b.method && a.text === b.text && !a.expr === !b.expr;
+/** V24: an expression column's text as the page keeps it: 1–120 characters, no control character (the lab parses and checks it). */
+// eslint-disable-next-line no-control-regex
+export const okExpr = (v: unknown): v is string => typeof v === "string" && v.trim().length >= 1 && v.length <= TRACE_SPEC_LIMITS.text && !/[\u0000-\u001f\u007f]/.test(v);
+export const EXPR_MAX = 12;
+/** V24: the expression columns to evaluate in the next recording — those switched on in the specs, at most 12. */
+export function watchOf(specs: Readonly<Record<string, TraceTableSpec>>): { method: string; text: string }[] {
+  return Object.values(specs).flatMap(s => s.columns.filter(c => c.expr && c.on).map(c => ({ method: c.method, text: c.text }))).slice(0, EXPR_MAX);
+}
 
 /**
  * The spec of `method` from what is proposed for it (`proposed`, in its order) and what the user chose (`saved`): the user's columns in
@@ -31,14 +40,16 @@ export function mergeSpec(method: string, proposed: readonly TraceColumn[], save
   if (!saved || saved.method !== method) return { spec: { v: 1, method, columns: [...own], hide: [], rows: "change" }, missing: [] };
   const fresh = own.filter(p => !saved.columns.some(c => sameColumn(c, p)));
   const columns = [...saved.columns, ...fresh].slice(0, TRACE_SPEC_LIMITS.columns);
-  return { spec: { ...saved, columns }, missing: columns.filter(c => !own.some(p => sameColumn(p, c))) };
+  return { spec: { ...saved, columns }, missing: columns.filter(c => !c.expr && !own.some(p => sameColumn(p, c))) };   // V24: an expression's note says
 }
 
 // ── V23: the columns the lab proposes BEFORE the run (tools/csharp-lab/TraceColumns.cs) — read strictly: anything malformed is no
 //    proposal at all (the panel says so; the table after a run proposes its own) ──
 export type LabColumnKind = "param" | "var" | "coll" | "cell" | "len" | "field" | "static";
 export type LabColumnsMethod = { name: string; line: number; columns: (TraceColumn & { kind: LabColumnKind; type: string })[] };
-export type LabColumnsResult = { status: "ok"; methods: LabColumnsMethod[] } | { status: "compile-error"; stderr: string } | { status: "unreadable" };
+/** V24: `checks` — the expression columns asked to be checked, each accepted or why not. */
+export type LabColumnCheck = { method: string; text: string; ok: boolean; reason: string | null };
+export type LabColumnsResult = { status: "ok"; methods: LabColumnsMethod[]; checks?: LabColumnCheck[] } | { status: "compile-error"; stderr: string } | { status: "unreadable" };
 const KINDS: readonly LabColumnKind[] = ["param", "var", "coll", "cell", "len", "field", "static"];
 export function readLabColumns(raw: unknown): LabColumnsResult {
   if (!isRec(raw)) return { status: "unreadable" };
@@ -57,7 +68,15 @@ export function readLabColumns(raw: unknown): LabColumnsResult {
     }
     methods.push({ name: m.name, line: m.line as number, columns });
   }
-  return { status: "ok", methods };
+  if (raw.checks === undefined) return { status: "ok", methods };
+  if (!Array.isArray(raw.checks) || raw.checks.length > EXPR_MAX) return { status: "unreadable" };
+  const checks: LabColumnCheck[] = [];
+  for (const c of raw.checks) {
+    if (!isRec(c) || !okName(c.method) && c.method !== "" || typeof c.text !== "string" || c.text.length > TRACE_SPEC_LIMITS.text || typeof c.ok !== "boolean") return { status: "unreadable" };
+    if (!(c.reason === null || c.reason === undefined || typeof c.reason === "string" && c.reason.length <= 300)) return { status: "unreadable" };
+    checks.push({ method: c.method as string, text: c.text, ok: c.ok, reason: typeof c.reason === "string" ? c.reason : null });
+  }
+  return { status: "ok", methods, checks };
 }
 
 // ── strict readers (a spec kept on this device is data: anything malformed is refused whole, and the automatic table returns) ──
@@ -84,12 +103,14 @@ export function readTraceTableSpec(raw: unknown): TraceTableSpec | null {
   const columns: TraceColumn[] = [];
   for (const c of raw.columns) {
     if (!isRec(c) || !okName(c.method) || typeof c.on !== "boolean") return null;
-    if (typeof c.text !== "string" || c.text.length > TRACE_SPEC_LIMITS.text || !COLUMN_TEXT.test(c.text)) return null;
+    if (c.expr !== undefined && c.expr !== true) return null;
+    if (c.expr ? !okExpr(c.text) : typeof c.text !== "string" || c.text.length > TRACE_SPEC_LIMITS.text || !COLUMN_TEXT.test(c.text)) return null;
     if (c.title !== undefined && !okTitle(c.title)) return null;
-    const col: TraceColumn = { method: c.method, text: c.text, on: c.on, ...(c.title !== undefined ? { title: c.title as string } : {}) };
+    const col: TraceColumn = { method: c.method, text: c.text as string, on: c.on, ...(c.title !== undefined ? { title: c.title as string } : {}), ...(c.expr ? { expr: true as const } : {}) };
     if (columns.some(x => sameColumn(x, col))) return null;
     columns.push(col);
   }
+  if (columns.filter(c => c.expr).length > EXPR_MAX) return null;
   return { v: 1, method: raw.method, columns, hide, rows: raw.rows as TraceRowMode };
 }
 

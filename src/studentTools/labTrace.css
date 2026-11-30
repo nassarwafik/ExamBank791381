@@ -180,3 +180,5 @@
 .lab-tt-phase.is-return{ color:var(--eb-success-tx); }
 .lab-call .lab-call-waits{ fill:var(--eb-text-secondary); font-size:11px; }
 .lab-call .lab-call-same{ fill:var(--eb-danger-tx); font-weight:700; font-size:11px; }
+/* V24 «أضف عمودًا»: an expression column of C# */
+.lab-tt-add{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-2); }

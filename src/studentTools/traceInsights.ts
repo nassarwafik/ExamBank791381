@@ -475,9 +475,13 @@ const NAME = /^[A-Za-z_]\w*$/;
  * `x` a plain variable; `a[i]` a cell (its index a name or an expression, read as the drawing reads it); `a.Length` / `list.Count`
  * the number of items (unknown when clipped); `p.Age` a plain field of an object, a struct or `this`; `Type.Field` a static field.
  */
-export function columnValue(col: TraceColumn, s: DsStep, own: string): string | null {
+export function columnValue(col: TraceColumn, s: DsStep, own: string, k?: number): string | null {
   const f = frameOf(s, col.method, own);
   if (!f) return null;
+  if (col.expr) {   // V24: the value the recorder computed in C# at this step (its number `k` in the trace's watch), «⚠ …» for an exception
+    const got = k === undefined ? undefined : f.w?.find(x => x.k === k);
+    return got ? (got.e ? "⚠ " + got.e : got.s) : null;
+  }
   const vars = new Map(f.vars);
   const t = col.text;
   if (NAME.test(t)) return plain(vars.get(t));
@@ -546,6 +550,13 @@ export function columnCandidates(trace: DsTrace, method: string): TraceColumn[] 
   return [...on, ...cells, ...off].filter(c => COLUMN_TEXT.test(c.text)).slice(0, TRACE_SPEC_LIMITS.columns);
 }
 
+/** V24: the expression columns the lab planted for `method` in this recording (its `watch`), switched on. */
+export function exprColumns(trace: DsTrace, method: string): TraceColumn[] {
+  return (trace.watch ?? []).filter(w => w.ok && w.method === method).map(w => ({ method, text: w.text, on: true, expr: true as const }));
+}
+/** V24: the number of an expression column in the recording's watch (planted), or undefined. */
+const watchIndex = (trace: DsTrace, c: TraceColumn) => { const k = (trace.watch ?? []).findIndex(w => w.ok && w.method === c.method && w.text === c.text); return k < 0 ? undefined : k; };
+
 /** V22: the spec of the automatic table of `method` — exactly the table before V22. */
 export function defaultSpec(trace: DsTrace, method: string): TraceTableSpec {
   return { v: 1, method, columns: columnCandidates(trace, method), hide: [], rows: "change" };
@@ -558,7 +569,7 @@ export function defaultSpec(trace: DsTrace, method: string): TraceTableSpec {
  * leaves it out). No `saved` (or another method's) → the automatic table.
  */
 export function specFor(trace: DsTrace, method: string, saved?: TraceTableSpec | null): { spec: TraceTableSpec; missing: TraceColumn[] } {
-  return mergeSpec(method, columnCandidates(trace, method), saved);
+  return mergeSpec(method, [...columnCandidates(trace, method), ...exprColumns(trace, method)], saved);
 }
 
 /** V22: the header of a column — its text, with its method's name before it when it is another method's (`Main.total`). */
@@ -584,8 +595,9 @@ export function traceTableWith(trace: DsTrace, upTo: number, spec: TraceTableSpe
   const entry = trace.steps[0]?.frames[0]?.name ?? "";
   const name = spec.method;
   const called = name !== entry;
-  const proposed = columnCandidates(trace, name);
+  const proposed = [...columnCandidates(trace, name), ...exprColumns(trace, name)];
   const cols = spec.columns.filter(c => c.on && proposed.some(p => sameColumn(p, c)));
+  const ks = cols.map(c => (c.expr ? watchIndex(trace, c) : undefined));
   const hidden = new Set(spec.hide);
   const show = Object.fromEntries(TRACE_FIXED.map(id => [id, !hidden.has(id) && (called || (id !== "call" && id !== "depth" && id !== "ret"))])) as Record<TraceFixedId, boolean>;
   const ordinal = new Map<number, number>();   // a call's number for the whole run → 1, 2, … for this method
@@ -599,7 +611,7 @@ export function traceTableWith(trace: DsTrace, upTo: number, spec: TraceTableSpe
     const begins = !ordinal.has(id);
     if (begins) ordinal.set(id, ordinal.size + 1);
     const last = lastOf.get(id) ?? null;
-    const row = cols.map(c => columnValue(c, s, name));
+    const row = cols.map((c, j) => columnValue(c, s, name, ks[j]));
     const printed = s.out.slice(k > 0 ? trace.steps[k - 1].out.length : 0);
     const test = conditionOf(s, trace, k);
     const ret = called && s.ret !== undefined ? s.ret : null;

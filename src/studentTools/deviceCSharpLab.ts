@@ -229,7 +229,8 @@ export async function deviceCSharpTrace(source: string, stdin: string, library: 
   if (signal?.aborted) throw new CSharpToolRunError("ABORTED", "");
   // CE7 / CE8a: `offsets` and `exprs` — this page reads an index «j+1» and a wider one «i+j», «n-i-1»; the lab writes them only when
   // asked (an older page would refuse them)
-  const result = await post(l, { type: "trace", source, stdin, library, options: JSON.stringify({ rich: true, offsets: true, exprs: true, ...(options.inside ? { inside: true } : {}) }) }, signal);
+  const result = await post(l, { type: "trace", source, stdin, library, options: JSON.stringify({ rich: true, offsets: true, exprs: true, ...(options.inside ? { inside: true } : {}),
+    ...(options.watch?.length ? { watch: options.watch.slice(0, 12) } : {}) }) }, signal);   // V24: the expression columns, evaluated in C#
   // CE8c / CE8d: how long compiling and the recorded run took, and how the program used its input — read strictly, or left out
   const raw = result && typeof result === "object" && !Array.isArray(result) ? (result as Record<string, unknown>) : {};
   const input = readInputUse(raw.input), compileMs = readMs(raw.compileMs), runMs = readMs(raw.runMs);
@@ -238,11 +239,12 @@ export async function deviceCSharpTrace(source: string, stdin: string, library: 
 
 /** Visual lab V23 (docs/enterprise-csharp-trace-table-columns.md §3.3) — the trace table's columns PROPOSED BEFORE THE RUN: the lab
  *  compiles the program and reads it (tools/csharp-lab/TraceColumns.cs) — it never runs it. Same lab, same isolation, read strictly. */
-export async function deviceCSharpColumns(source: string, library: string, signal?: AbortSignal): Promise<LabColumnsResult> {
+export async function deviceCSharpColumns(source: string, library: string, signal?: AbortSignal, checks?: { method: string; text: string }[]): Promise<LabColumnsResult> {
   const l = ensureLab();
   try { await l.ready; } catch { throw unavailable(); }
   if (signal?.aborted) throw new CSharpToolRunError("ABORTED", "");
-  return readLabColumns(await post(l, { type: "columns", source, stdin: "", library, options: "{}" }, signal));
+  // V24: `checks` — the expression columns written, checked by the compiler as the recorder will plant them
+  return readLabColumns(await post(l, { type: "columns", source, stdin: "", library, options: JSON.stringify(checks?.length ? { checks: checks.slice(0, 12) } : {}) }, signal));
 }
 
 /** The book editor's on-device runner (teacher and students): `headers` are the reader's session headers, used ONLY to read the
@@ -263,7 +265,7 @@ export function bookDeviceRunner(courseId: string, headers: Record<string, strin
     // Visual lab V3: the TEACHER's reader only (`visual`, set by the dock from the reader's actor) — the plan keeps students for V7.
     ...(opts.visual ? {
       async trace(source: string, stdin: string, signal?: AbortSignal, options?: LabTraceOptions) { return deviceCSharpTrace(source, stdin, await lib(), signal, options); },
-      async columns(source: string, signal?: AbortSignal) { return deviceCSharpColumns(source, await lib(), signal); },   // V23
+      async columns(source: string, signal?: AbortSignal, checks?: { method: string; text: string }[]) { return deviceCSharpColumns(source, await lib(), signal, checks); },   // V23, V24
     } : {}),
   };
 }
@@ -292,7 +294,7 @@ export function plainDeviceRunner(): CSharpToolRunner {
     progress: onLabDownload,
     run: (source, stdin, signal) => toolRun(source, stdin, "", signal),
     trace: (source, stdin, signal, options) => deviceCSharpTrace(source, stdin, "", signal, options),
-    columns: (source, signal) => deviceCSharpColumns(source, "", signal),   // V23
+    columns: (source, signal, checks) => deviceCSharpColumns(source, "", signal, checks),   // V23, V24
   };
 }
 

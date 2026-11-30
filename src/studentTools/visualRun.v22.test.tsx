@@ -222,7 +222,7 @@ describe("V22 — «الأعمدة…» in the player", () => {
     expect(heads()).toEqual(["الخطوة", "السطر", "total", "arr[i]", "الشرط", "الناتج"]);
     expect(within(panel).getByRole("checkbox", { name: "s" })).toHaveProperty("disabled", true);
     expect(within(panel).getByText("غير موجود في هذا التسجيل")).toBeTruthy();
-    fireEvent.click(within(panel).getByRole("button", { name: "احذف" }));
+    fireEvent.click(within(panel).getByRole("button", { name: "احذف العمود s" }));   // V24: each «احذف» names its column
     expect(within(panel).queryByRole("checkbox", { name: "s" })).toBeNull();
   });
 

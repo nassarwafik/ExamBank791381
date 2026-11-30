@@ -16,7 +16,8 @@ import type { InputUse } from "./csharpToolRun";
 export const LAB_TRACE_LIMITS = { steps: 5000, lines: 1000 } as const;
 export type LabTraceStatus = "success" | "compile-error" | "runtime-error" | "output-limit" | "step-limit" | "timeout" | "trace-unsupported" | "internal-error";
 /** Visual lab V4: `inside` = «اكشف الداخل» (the book's Stack<T> / Queue<T> recorded as objects with their Node<T> chain). */
-export type LabTraceOptions = { inside?: boolean };
+/** V24: `watch` — the expression columns to evaluate in C# while recording (at most 12, each its method and its text). */
+export type LabTraceOptions = { inside?: boolean; watch?: { method: string; text: string }[] };
 /** CE8c / CE8d (§18), from the lab on this device only: `input` — how the recorded program used its input; `compileMs` / `runMs` — how
  *  long compiling took, and running with every step recorded. */
 export type LabTraceResult = { status: LabTraceStatus; stdout: string; stderr: string; trace: DsTrace | null; clipped: boolean; input?: InputUse; compileMs?: number; runMs?: number };
@@ -83,7 +84,9 @@ export function readLabTrace(raw: unknown, source: string, stdin: string): LabTr
     const framesKept = framesRaw.length > DS_LIMITS.frames ? (clipped = true, framesRaw.slice(framesRaw.length - DS_LIMITS.frames)) : framesRaw;
     const frames = framesKept.map(f => { const fr = rec(f); return { name: clip(fr.name), vars: pairs(fr.vars, dropped), ...(fr.call !== undefined ? { call: fr.call } : {}), ...(fr.from !== undefined ? { from: fr.from } : {}),
       // V9: the types stay aligned with the (clipped) variables
-      ...(Array.isArray(fr.types) ? { types: fr.types.slice(0, DS_LIMITS.vars).map(t => (typeof t === "string" ? clip(t) : t)) } : {}) }; });
+      ...(Array.isArray(fr.types) ? { types: fr.types.slice(0, DS_LIMITS.vars).map(t => (typeof t === "string" ? clip(t) : t)) } : {}),
+      // V24: the expression columns' values, each clipped like any value
+      ...(fr.w !== undefined ? { w: Array.isArray(fr.w) ? fr.w.map(x => (Array.isArray(x) && rec(x[1]).t === "v" ? [x[0], { ...rec(x[1]), s: clip(rec(x[1]).s) }] : x)) : fr.w } : {}) }; });
     const objs = objsKept.map(o => {
       const x = rec(o);
       if (x.k === "stack" || x.k === "queue") return { ...x, items: clipList(x.items, DS_LIMITS.items), ...withRefs(x, dropped) };
@@ -113,6 +116,7 @@ export function readLabTrace(raw: unknown, source: string, stdin: string): LabTr
   // V12: the call sites — an argument's text clipped like any value; more than 300 are cut to 300 (said)
   const calls = Array.isArray(r.calls) ? (r.calls.length > 300 ? (clipped = true, r.calls.slice(0, 300)) : r.calls)
     .map(x => (Array.isArray(x) && Array.isArray(x[3]) ? [x[0], x[1], x[2], x[3].map(p => (Array.isArray(p) ? [p[0], p[1], clip(p[2]), p[3]] : p))] : x)) : undefined;
-  const trace = consistent ? readDsTrace({ code: source, ...(stdin ? { stdin } : {}), out, steps, ...(pointers ? { pointers } : {}), ...(digits ? { digits } : {}), ...(calls ? { calls } : {}) }, LAB_TRACE_LIMITS, true) : null;
+  const watch = Array.isArray(r.watch) ? r.watch : undefined;   // V24
+  const trace = consistent ? readDsTrace({ code: source, ...(stdin ? { stdin } : {}), out, steps, ...(pointers ? { pointers } : {}), ...(digits ? { digits } : {}), ...(calls ? { calls } : {}), ...(watch ? { watch } : {}) }, LAB_TRACE_LIMITS, true) : null;
   return { ...base, trace, clipped: clipped && !!trace };
 }
