@@ -1,5 +1,5 @@
 import { indexOf, type DsFrame, type DsObj, type DsStep, type DsTrace, type DsVal } from "../learning/activities/ds";
-import { COLUMN_TEXT, sameColumn, TRACE_FIXED, TRACE_FIXED_NAMES, TRACE_SPEC_LIMITS, type TraceColumn, type TraceFixedId, type TraceRowMode, type TraceTableSpec } from "./traceTableSpec";
+import { COLUMN_TEXT, mergeSpec, sameColumn, TRACE_FIXED, TRACE_FIXED_NAMES, TRACE_SPEC_LIMITS, type TraceColumn, type TraceFixedId, type TraceRowMode, type TraceTableSpec } from "./traceTableSpec";
 
 // Visual lab V15 — what the player explains BESIDE the recorded steps. Pure: it only READS a step the recorder already wrote (its note,
 // its frames, its objects, the run's error text) — nothing is executed, nothing is guessed: what cannot be read with certainty is left
@@ -556,11 +556,7 @@ export function defaultSpec(trace: DsTrace, method: string): TraceTableSpec {
  * leaves it out). No `saved` (or another method's) → the automatic table.
  */
 export function specFor(trace: DsTrace, method: string, saved?: TraceTableSpec | null): { spec: TraceTableSpec; missing: TraceColumn[] } {
-  const proposed = columnCandidates(trace, method);
-  if (!saved || saved.method !== method) return { spec: { v: 1, method, columns: proposed, hide: [], rows: "change" }, missing: [] };
-  const fresh = proposed.filter(p => !saved.columns.some(c => sameColumn(c, p)));
-  const columns = [...saved.columns, ...fresh].slice(0, TRACE_SPEC_LIMITS.columns);
-  return { spec: { ...saved, columns }, missing: columns.filter(c => !proposed.some(p => sameColumn(p, c))) };
+  return mergeSpec(method, columnCandidates(trace, method), saved);
 }
 
 /** V22: the header of a column — its text, with its method's name before it when it is another method's (`Main.total`). */

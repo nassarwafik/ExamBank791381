@@ -89,6 +89,7 @@ window.addEventListener("message", e => {
 });
 window.labRun = (source, stdin, library) => new Promise(res => { const id = "r" + (++n); pending.set(id, res); frame.contentWindow.postMessage({ type: "run", id, source, stdin, library }, "*"); });
 window.labTrace = (source, stdin, library, options) => new Promise(res => { const id = "t" + (++n); pending.set(id, res); frame.contentWindow.postMessage({ type: "trace", id, source, stdin, library, options }, "*"); });
+window.labColumns = (source, library, options) => new Promise(res => { const id = "c" + (++n); pending.set(id, res); frame.contentWindow.postMessage({ type: "columns", id, source, library, options }, "*"); });
 </script>`;
 const server = http.createServer((req, res) => {
   const pathname = decodeURIComponent(new URL(req.url, "http://x").pathname);
@@ -536,6 +537,69 @@ for (const cfg of FOUNDATIONS) {
   }
 }
 
+// ── Visual lab V23 (docs/enterprise-csharp-trace-table-columns.md §3.3): the trace table's columns PROPOSED BEFORE THE RUN, by the
+//    compiler alone. Proof: for every program here, every column the automatic table shows after the real visual run (rich) — each
+//    method's plain variables and its a[i] cells, as traceInsights.ts columnCandidates switches them on — is among the columns the
+//    lab proposed switched on for that method before the run. And «columns» never runs the program. ──
+/** The automatic table's columns of a recording, by method (traceInsights.ts columnCandidates, the switched-on ones). */
+function recordedColumns(r) {
+  const out = new Map();
+  const ptrs = (r.pointers || []).filter(p => p.length === 2);
+  for (const st of r.steps || []) {
+    const top = st.frames.at(-1);
+    if (!top) continue;
+    const set = out.get(top.name) || new Set();
+    out.set(top.name, set);
+    const vars = new Map(top.vars);
+    for (const [n, v] of top.vars) if (v.t === "v" || v.t === "null") set.add(n);
+    for (const [a, i] of ptrs) {
+      const v = vars.get(a);
+      if (v && (v.t === "arr" || v.t === "ref" && st.objs.some(o => o.id === v.id && o.k === "array"))) set.add(a + "[" + i + "]");
+    }
+  }
+  return out;
+}
+const columnProofs = [];
+async function proveColumns(where, source, stdin, library, extra) {
+  const options = JSON.stringify({ rich: true, offsets: true, exprs: true, maxSteps: 2000, ...extra });
+  const [cols, tr] = await page.evaluate(([s, i, l, o, c]) => Promise.all([window.labColumns(s, l, c), window.labTrace(s, i, l, o)]),
+    [source, stdin, library, options, JSON.stringify(extra.entry ? { entry: extra.entry } : {})]);
+  const proposed = new Map((cols.methods || []).map(m => [m.name, new Set(m.columns.filter(c => c.on).map(c => c.text))]));
+  const missing = [];
+  for (const [method, set] of recordedColumns(tr)) for (const c of set) if (!proposed.get(method)?.has(c)) missing.push(method + ":" + c);
+  const ok = cols.status === "ok" && (tr.status === "success" || tr.status === "runtime-error" || tr.status === "step-limit") && missing.length === 0;
+  columnProofs.push({ where, ok, status: cols.status + "/" + tr.status, missing });
+  if (!ok) console.log("✗ V23 columns " + where + ": " + cols.status + "/" + tr.status + (missing.length ? " — not proposed: " + missing.slice(0, 8).join(", ") : "") + (cols.stderr ? " " + String(cols.stderr).slice(0, 200) : ""));
+}
+for (const c of cases) {
+  const p = c.prog;
+  await proveColumns(c.where + " (" + p.id + ")", "public static class Prog { " + p.source + "\n}", p.stdin, BOOK, { shown: p.shownLines, entry: p.entry, quiet: p.quiet });
+}
+for (const [name, src] of [["V11", V11_SOURCE], ["V12", V12_SOURCE], ["CE7", CE7_SOURCE], ["CE8a", CE8A_SOURCE]]) await proveColumns(name, src, "", "", {});
+for (const cfg of FOUNDATIONS) {
+  const code = /\bclass\s+\w+/.test(cfg.code) || /\bstatic\s+\w+\s+Main\s*\(/.test(cfg.code) ? cfg.code : "static void Main() { " + cfg.code + "\n}";
+  await proveColumns("899371: " + cfg.code.split("\n")[0].slice(0, 50), code, cfg.stdin || "", "", {});
+}
+// what is proposed, exactly, for V12 (by value, ref, out, a recursion); offered: lengths, fields, statics; never run; a compile error
+const columnChecks = [];
+{
+  const v12 = await page.evaluate(s => window.labColumns(s, "", ""), V12_SOURCE);
+  const of = name => (v12.methods || []).find(m => m.name === name)?.columns.map(c => c.text + (c.on ? "" : "~")).join(",");
+  columnChecks.push({ what: "V12: Max(x, y), Swap(ref a, ref b) with t, Split's out parameters, Fact(n), Main's locals (no parameters)",
+    ok: v12.status === "ok" && of("Max") === "x,y" && of("Swap") === "a,b,t" && of("Split") === "n,tens,ones" && of("Fact") === "n" && of("Main") === "a,b,m,t,o,f" });
+  const rich = await page.evaluate(s => window.labColumns(s, "", ""),
+    "class P { public int Age; public string Name { get; set; } int Twice => Age * 2; }\nclass Program\n{\n    static int made;\n    static void Main()\n    {\n        int[] arr = { 1, 2 };\n        var list = new List<int>();\n        P p = new P();\n        for (int i = 0; i < arr.Length; i++) list.Add(arr[i]);\n        Console.WriteLine(p.Age + made);\n    }\n}");
+  const main = (rich.methods || []).find(m => m.name === "Main")?.columns.map(c => c.text + (c.on ? "" : "~") + ":" + c.kind).join(",");
+  columnChecks.push({ what: "plain locals on; a[i] on; arr.Length, list.Count, p.Age, p.Name (an auto-property), Program.made offered off; a computed property never",
+    ok: main === "i:var,arr[i]:cell,arr.Length~:len,list.Count~:len,p.Age~:field,p.Name~:field,Program.made~:static" });
+  const never = await page.evaluate(s => window.labColumns(s, "", ""), "static void Main()\n{\n    Console.WriteLine(\"ran\");\n    while (true) { }\n}");
+  columnChecks.push({ what: "never run: a program that prints and never ends is proposed at once, with no output", ok: never.status === "ok" && !("stdout" in never) });
+  const bad = await page.evaluate(s => window.labColumns(s, "", ""), "static void Main()\n{\n    int x = ;\n}");
+  columnChecks.push({ what: "a compile error: nothing proposed, the error said", ok: bad.status === "compile-error" && /CS1525/.test(bad.stderr) && !bad.methods });
+  for (const c of columnChecks) if (!c.ok) console.log("✗ V23 " + c.what + " — " + JSON.stringify(c.what.startsWith("V12") ? v12 : c.what.startsWith("plain") ? rich : c.what.startsWith("never") ? never : bad).slice(0, 600));
+}
+const columnsOk = columnProofs.every(c => c.ok) && columnChecks.every(c => c.ok);
+
 await browser.close();
 server.close();
 
@@ -545,7 +609,8 @@ const foundationsOk = foundations.filter(f => f.ok).length;
 const foundationsPass = FOUNDATIONS.length === 22 && foundationsOk === FOUNDATIONS.length && selfCheck.length === 5 && selfCheck.every(c => c.refused);
 const evalsCompared = foundations.reduce((n, f) => n + f.evalsCompared, 0), evalsAll = foundations.reduce((n, f) => n + f.evalsAll, 0);
 const report = { programs: results.length, passed, failed: results.length - passed, seconds: Math.round((Date.now() - started) / 1000), pageErrors, beyond, results,
-  foundations: { traces: FOUNDATIONS.length, ok: foundationsOk, evalsCompared, evalsAll, selfCheck, list: foundations } };
+  foundations: { traces: FOUNDATIONS.length, ok: foundationsOk, evalsCompared, evalsAll, selfCheck, list: foundations },
+  columns: { programs: columnProofs.length, ok: columnProofs.filter(c => c.ok).length, checks: columnChecks, list: columnProofs } };
 fs.writeFileSync(path.join(reportDir, "golden.json"), JSON.stringify(report, null, 2));
 const md = "## Trace recorder — golden proof\n\n" + passed + " / " + results.length + " traced programs of «مبنى المعطيات» recorded step for step as the course recorded them"
   + " (" + report.seconds + " s)." + (pageErrors.length ? "\n\nPage errors: " + pageErrors.join(" | ") : "") + "\n\n"
@@ -553,10 +618,14 @@ const md = "## Trace recorder — golden proof\n\n" + passed + " / " + results.l
   + foundationsOk + " / " + FOUNDATIONS.length + " C# traces of «أسس علم الحاسوب» found step by step, in order, in the lab's recording (every variable each step shows, its output, and "
   + evalsCompared + " of its " + evalsAll + " expression values — the others are calls, casts or «…» the lab does not record). "
   + "Self-check (a course trace with one thing changed must be refused): " + selfCheck.map(c => c.what + " " + (c.refused ? "refused" : "ACCEPTED")).join(", ") + ".\n\n"
-  + (passed === results.length && beyondOk && foundationsPass && !pageErrors.length ? "**GOLDEN PASS**" : "### Differences\n" + results.filter(r => !r.ok).map(r => "- " + r.where + " (" + r.id + "): " + r.status + (r.diff ? ", step " + r.diff.step : "")).join("\n") + beyond.filter(b => !b.ok).map(b => "\n- beyond: " + b.name).join("")
+  + "V23: " + columnProofs.filter(c => c.ok).length + " / " + columnProofs.length + " programs — every column of the automatic trace table after the visual run was proposed by the compiler before it. "
+  + columnChecks.map(c => (c.ok ? "✅ " : "❌ ") + c.what).join("; ") + ".\n\n"
+  + (passed === results.length && beyondOk && foundationsPass && columnsOk && !pageErrors.length ? "**GOLDEN PASS**" : "### Differences\n" + results.filter(r => !r.ok).map(r => "- " + r.where + " (" + r.id + "): " + r.status + (r.diff ? ", step " + r.diff.step : "")).join("\n") + beyond.filter(b => !b.ok).map(b => "\n- beyond: " + b.name).join("")
     + foundations.filter(f => !f.ok).map(f => "\n- أسس علم الحاسوب: " + f.code + (f.missing >= 0 ? ", course step " + (f.missing + 1) : "")).join("")
-    + (selfCheck.length !== 5 || !selfCheck.every(c => c.refused) ? "\n- self-check: " + JSON.stringify(selfCheck) : ""));
+    + (selfCheck.length !== 5 || !selfCheck.every(c => c.refused) ? "\n- self-check: " + JSON.stringify(selfCheck) : "")
+    + columnProofs.filter(c => !c.ok).map(c => "\n- V23 columns: " + c.where + " " + c.status + " " + c.missing.slice(0, 5).join(", ")).join("")
+    + columnChecks.filter(c => !c.ok).map(c => "\n- V23: " + c.what).join(""));
 fs.writeFileSync(path.join(reportDir, "golden.md"), md + "\n");
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + "\n");
 console.log(md);
-process.exit(passed === results.length && beyondOk && foundationsPass && !pageErrors.length ? 0 : 1);
+process.exit(passed === results.length && beyondOk && foundationsPass && columnsOk && !pageErrors.length ? 0 : 1);

@@ -2,6 +2,8 @@
 // Runs inside the sandboxed iframe (opaque origin). Protocol with the parent (window.postMessage):
 //   ← { type: "run", id, source, stdin, library, fresh? } → { type: "result", id, result: { status, stdout, stderr, compileMs, runMs } }
 //   ← { type: "trace", id, source, stdin, library, options, fresh? }  → { type: "result", id, result: { …, steps } }   (phase V2: Tracer.cs)
+//   ← { type: "columns", id, source, library, options }  → { type: "result", id, result: { status, methods } }   (V23: TraceColumns.cs —
+//     the trace table's columns proposed by the compiler; the program is compiled and read, never run)
 //   ← { type: "cancel", id }  (CE1, docs/enterprise-csharp-editor-review-ce.md §11) the asker gave up on that run: if it is running, its
 //     runtime is terminated at once (the next run starts a fresh one) — if it is still waiting for the runtime to start, the program
 //     is simply never given to it; if it is queued, it leaves the queue; any other id (a run already answered) changes nothing.
@@ -161,9 +163,9 @@ window.addEventListener("message", event => {
     return;
   }
   if (m.type === "cancel") { if (typeof m.id === "string") cancel(m.id); return; }
-  if ((m.type !== "run" && m.type !== "trace") || typeof m.id !== "string" || typeof m.source !== "string") return;
+  if ((m.type !== "run" && m.type !== "trace" && m.type !== "columns") || typeof m.id !== "string" || typeof m.source !== "string") return;
   queue.push({ kind: m.type, id: m.id, source: m.source, stdin: typeof m.stdin === "string" ? m.stdin : "", library: typeof m.library === "string" ? m.library : "",
-    options: m.type === "trace" && typeof m.options === "string" ? m.options : "", fresh: m.fresh === true });
+    options: (m.type === "trace" || m.type === "columns") && typeof m.options === "string" ? m.options : "", fresh: m.fresh === true });
   pump();
 });
 window.parent.postMessage({ type: "lab-ready" }, "*");

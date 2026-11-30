@@ -1,6 +1,7 @@
 import { normalizeExecutionResult, type CodeExecutionResult } from "../codingContract";
 import { bookCSharpRunner, CSharpToolRunError, type CSharpToolRunner, type InputUse, type LabDownload, type ToolRunResult } from "./csharpToolRun";
 import { readLabTrace, type LabTraceOptions, type LabTraceResult } from "./labTrace";
+import { readLabColumns, type LabColumnsResult } from "./traceTableSpec";
 
 // On-device C# lab (docs/enterprise-teacher-csharp-lab-spike.md; AGENTS.md §1 «On-device C# lab») — PRACTICE runs of C# on the user's
 // own computer, on a DESKTOP only (isDesktopViewport): Roslyn on .NET WebAssembly, served at /csharp-lab/. Owner decisions, the only
@@ -235,6 +236,15 @@ export async function deviceCSharpTrace(source: string, stdin: string, library: 
   return { ...readLabTrace(result, source, stdin), ...(input ? { input } : {}), ...(compileMs !== undefined ? { compileMs } : {}), ...(runMs !== undefined ? { runMs } : {}) };
 }
 
+/** Visual lab V23 (docs/enterprise-csharp-trace-table-columns.md §3.3) — the trace table's columns PROPOSED BEFORE THE RUN: the lab
+ *  compiles the program and reads it (tools/csharp-lab/TraceColumns.cs) — it never runs it. Same lab, same isolation, read strictly. */
+export async function deviceCSharpColumns(source: string, library: string, signal?: AbortSignal): Promise<LabColumnsResult> {
+  const l = ensureLab();
+  try { await l.ready; } catch { throw unavailable(); }
+  if (signal?.aborted) throw new CSharpToolRunError("ABORTED", "");
+  return readLabColumns(await post(l, { type: "columns", source, stdin: "", library, options: "{}" }, signal));
+}
+
 /** The book editor's on-device runner (teacher and students): `headers` are the reader's session headers, used ONLY to read the
  *  book's classes from the API, which checks the reader (a teacher entitled to the course; a student whose class offers the book
  *  with running allowed). */
@@ -251,7 +261,10 @@ export function bookDeviceRunner(courseId: string, headers: Record<string, strin
       return toolRun(source, stdin, await lib(), signal, () => bookCSharpRunner(headers, courseId).run(source, stdin, signal));   // V6: LAB0001 → the Runner
     },
     // Visual lab V3: the TEACHER's reader only (`visual`, set by the dock from the reader's actor) — the plan keeps students for V7.
-    ...(opts.visual ? { async trace(source: string, stdin: string, signal?: AbortSignal, options?: LabTraceOptions) { return deviceCSharpTrace(source, stdin, await lib(), signal, options); } } : {}),
+    ...(opts.visual ? {
+      async trace(source: string, stdin: string, signal?: AbortSignal, options?: LabTraceOptions) { return deviceCSharpTrace(source, stdin, await lib(), signal, options); },
+      async columns(source: string, signal?: AbortSignal) { return deviceCSharpColumns(source, await lib(), signal); },   // V23
+    } : {}),
   };
 }
 
@@ -279,6 +292,7 @@ export function plainDeviceRunner(): CSharpToolRunner {
     progress: onLabDownload,
     run: (source, stdin, signal) => toolRun(source, stdin, "", signal),
     trace: (source, stdin, signal, options) => deviceCSharpTrace(source, stdin, "", signal, options),
+    columns: (source, signal) => deviceCSharpColumns(source, "", signal),   // V23
   };
 }
 

@@ -18,6 +18,46 @@ export const TRACE_SPEC_LIMITS = { columns: 48, text: 120, title: 40, name: 80, 
 
 export const sameColumn = (a: TraceColumn, b: TraceColumn) => a.method === b.method && a.text === b.text;
 
+/**
+ * The spec of `method` from what is proposed for it (`proposed`, in its order) and what the user chose (`saved`): the user's columns in
+ * the user's order, switched on or off, with their titles, then what is proposed that the user has not seen yet (as proposed). A column
+ * of `saved` not proposed stays in the spec: `missing` names it (said in the panel, left out of the table). No `saved` (or another
+ * method's) → the proposal itself, with every fixed column and rows «عند تغيّر قيمة».
+ */
+export function mergeSpec(method: string, proposed: readonly TraceColumn[], saved?: TraceTableSpec | null): { spec: TraceTableSpec; missing: TraceColumn[] } {
+  const own = proposed.slice(0, TRACE_SPEC_LIMITS.columns);
+  if (!saved || saved.method !== method) return { spec: { v: 1, method, columns: [...own], hide: [], rows: "change" }, missing: [] };
+  const fresh = own.filter(p => !saved.columns.some(c => sameColumn(c, p)));
+  const columns = [...saved.columns, ...fresh].slice(0, TRACE_SPEC_LIMITS.columns);
+  return { spec: { ...saved, columns }, missing: columns.filter(c => !own.some(p => sameColumn(p, c))) };
+}
+
+// ── V23: the columns the lab proposes BEFORE the run (tools/csharp-lab/TraceColumns.cs) — read strictly: anything malformed is no
+//    proposal at all (the panel says so; the table after a run proposes its own) ──
+export type LabColumnKind = "param" | "var" | "cell" | "len" | "field" | "static";
+export type LabColumnsMethod = { name: string; line: number; columns: (TraceColumn & { kind: LabColumnKind; type: string })[] };
+export type LabColumnsResult = { status: "ok"; methods: LabColumnsMethod[] } | { status: "compile-error"; stderr: string } | { status: "unreadable" };
+const KINDS: readonly LabColumnKind[] = ["param", "var", "cell", "len", "field", "static"];
+export function readLabColumns(raw: unknown): LabColumnsResult {
+  if (!isRec(raw)) return { status: "unreadable" };
+  if (raw.status === "compile-error") return typeof raw.stderr === "string" ? { status: "compile-error", stderr: raw.stderr.slice(0, 20_000) } : { status: "unreadable" };
+  if (raw.status !== "ok" || !Array.isArray(raw.methods) || raw.methods.length > 40) return { status: "unreadable" };
+  const methods: LabColumnsMethod[] = [];
+  for (const m of raw.methods) {
+    if (!isRec(m) || !okName(m.name) || !Number.isInteger(m.line) || (m.line as number) < 1 || !Array.isArray(m.columns) || m.columns.length > TRACE_SPEC_LIMITS.columns) return { status: "unreadable" };
+    if (methods.some(x => x.name === m.name)) return { status: "unreadable" };
+    const columns: LabColumnsMethod["columns"] = [];
+    for (const c of m.columns) {
+      if (!isRec(c) || typeof c.text !== "string" || c.text.length > TRACE_SPEC_LIMITS.text || !COLUMN_TEXT.test(c.text) || typeof c.on !== "boolean") return { status: "unreadable" };
+      if (typeof c.kind !== "string" || !(KINDS as readonly string[]).includes(c.kind) || typeof c.type !== "string" || c.type.length > 60 || CONTROL.test(c.type)) return { status: "unreadable" };
+      if (columns.some(x => x.text === c.text)) return { status: "unreadable" };
+      columns.push({ method: m.name, text: c.text, on: c.on, kind: c.kind as LabColumnKind, type: c.type });
+    }
+    methods.push({ name: m.name, line: m.line as number, columns });
+  }
+  return { status: "ok", methods };
+}
+
 // ── strict readers (a spec kept on this device is data: anything malformed is refused whole, and the automatic table returns) ──
 
 const isRec = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);

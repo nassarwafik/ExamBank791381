@@ -172,3 +172,5 @@
 .lab-tt-title{ inline-size:10rem; max-inline-size:100%; font:inherit; padding:0 var(--eb-space-1); }
 .lab-tt-fixed{ display:flex; flex-wrap:wrap; gap:var(--eb-space-2); margin:0; border:1px solid var(--eb-line-2); border-radius:var(--eb-r-sm); }
 .lab-tt-src{ font-weight:400; color:var(--eb-text-secondary); font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+/* V23 «أعمدة الجدول…» — the trace table's columns before the visual run */
+.lab-tt-setup{ display:grid; gap:var(--eb-space-2); margin-block:var(--eb-space-2); padding:var(--eb-space-2); border:1px solid var(--eb-border-strong); border-radius:var(--eb-r); }
