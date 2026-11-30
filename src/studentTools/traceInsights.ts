@@ -1,4 +1,4 @@
-import type { DsFrame, DsObj, DsStep, DsTrace, DsVal } from "../learning/activities/ds";
+import { indexOf, type DsFrame, type DsObj, type DsStep, type DsTrace, type DsVal } from "../learning/activities/ds";
 
 // Visual lab V15 — what the player explains BESIDE the recorded steps. Pure: it only READS a step the recorder already wrote (its note,
 // its frames, its objects, the run's error text) — nothing is executed, nothing is guessed: what cannot be read with certainty is left
@@ -469,11 +469,11 @@ export function traceTable(trace: DsTrace, upTo: number, method?: string): Trace
   const cols = [...names, ...cells];
   const cellOf = (c: string, s: DsStep): string | null => {
     const vars = new Map(topOf(s)!.vars);
-    const m = /^(\w+)\[(\w+)\]$/.exec(c);
+    const m = /^(\w+)\[(\w+(?:[+-]\d+)?)\]$/.exec(c);   // CE7: a[j+1] too
     if (!m) return plain(vars.get(c));
-    const items = arrayOf(vars.get(m[1]), s.objs), i = plain(vars.get(m[2]));
-    if (!items || i === null || !/^\d+$/.test(i)) return null;
-    return items[Number(i)] ?? null;
+    const items = arrayOf(vars.get(m[1]), s.objs), i = indexOf(m[2], vars);
+    if (!items || i === null || i < 0) return null;
+    return items[i] ?? null;
   };
   const ordinal = new Map<number, number>();   // a call's number for the whole run → 1, 2, … for this method
   const lastOf = new Map<number, (string | null)[]>();   // each call's previous row

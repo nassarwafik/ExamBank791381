@@ -263,6 +263,19 @@ console.log("1. teacher, desktop: the book's C# editor runs on this computer");
     "V5: Stack<Queue<int>>: the item «[1] →#id» refers to its queue, drawn and named #id (" + imgs5.filter(Boolean).map(l => l.slice(0, 40)).join(" | ") + ")");
   check(imgs5.some(l => /^المصفوفة a \(int\[\]\): 0: 10، 1: 6، 2: 16/.test(l || "")), "V5: at the end the array is 10 6 16 (changed in place)");
   await shotOf(rv, "lab-teacher-visual-rich-1440");
+  // CE7 (docs/enterprise-csharp-editor-review-ce.md §17) — a[j] and a[j + 1]: a swap draws two arrows, «j» and «j+1» on the next cell
+  await visual(panel, page, "static void Main()\n{\n    int[] a = { 3, 1, 2 };\n    for (int j = 0; j < 2; j++)\n        if (a[j] > a[j + 1]) { int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t; }\n    Console.WriteLine(a[0]);\n}");
+  const ov7 = panel.getByTestId("csharp-trace");
+  await nav(panel).getByRole("button", { name: "من البداية" }).click();
+  let sawNext = "";
+  for (let k = 0; k < 12 && !sawNext; k++) {
+    const labels = await ov7.locator(".learning-ds-structures [role=img]").evaluateAll(els => els.map(e => e.getAttribute("aria-label") || ""));
+    sawNext = labels.find(l => /^المصفوفة a \(int\[\]\): .*، j = 1، j\+1 = 2$/.test(l)) || "";
+    if (!sawNext) await nav(panel).getByRole("button", { name: "الخطوة التالية" }).click();
+  }
+  const arrowTexts = sawNext ? await ov7.locator(".learning-ds-structures svg text").evaluateAll(els => els.map(e => (e.textContent || "").trim())) : [];   // SVG text has no innerText
+  check(!!sawNext && arrowTexts.includes("j") && arrowTexts.includes("j+1"), "CE7: a[j] and a[j + 1] draw two arrows, «j» and «j+1» on the next cell (" + sawNext.slice(0, 80) + ")");
+  if (sawNext) await shotOf(ov7, "lab-teacher-visual-offset-1440");
   // Visual lab V8 — «شجرة الاستدعاءات»: a recursion (Fib(4)) drawn as its whole call tree, each finished call with what it returned
   await visual(panel, page, "static int Fib(int n)\n{\n    if (n < 2) return n;\n    return Fib(n - 1) + Fib(n - 2);\n}\nstatic void Main()\n{\n    Console.WriteLine(Fib(4));\n}");
   const ct = panel.getByTestId("csharp-trace");

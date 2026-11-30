@@ -36,6 +36,18 @@ public static partial class Lab
     static readonly SyntaxTree VizTree = CSharpSyntaxTree.ParseText(TraceRuntime.VizSource, ParseOptions, "LabViz.cs");
     static readonly SyntaxTree TraceRuntimeTree = CSharpSyntaxTree.ParseText(TraceRuntime.Source, ParseOptions, "LabTrace.cs");
 
+    /// <summary>CE7: an index as the drawing reads it — a plain name ("i"), or with `offsets` a name and a whole number 1..99
+    /// ("j+1" for j + 1 or 1 + j, "i-1" for i - 1); null for anything else (i * 2, i + j, a[0], this.i), which keeps its cell numbers only.</summary>
+    static string? IndexToken(ExpressionSyntax e, bool offsets)
+    {
+        if (e is IdentifierNameSyntax id) return id.Identifier.Text;
+        if (!offsets || e is not BinaryExpressionSyntax b || !(b.IsKind(SyntaxKind.AddExpression) || b.IsKind(SyntaxKind.SubtractExpression))) return null;
+        static int? Small(ExpressionSyntax x) => x is LiteralExpressionSyntax l && l.IsKind(SyntaxKind.NumericLiteralExpression) && l.Token.Value is int k && k >= 1 && k <= 99 ? k : null;
+        if (b.Left is IdentifierNameSyntax left && Small(b.Right) is int right) return left.Identifier.Text + (b.IsKind(SyntaxKind.AddExpression) ? "+" : "-") + right;
+        if (b.IsKind(SyntaxKind.AddExpression) && Small(b.Left) is int first && b.Right is IdentifierNameSyntax name) return name.Identifier.Text + "+" + first;
+        return null;
+    }
+
     /// <summary>
     /// Records one program. `optionsJson`: { "shown"?: lines of the program the learner sees (later lines are a hidden driver whose
     /// steps fold into one closing step, as the course records them), "entry"?: the method to start from (default: Main),
@@ -45,7 +57,9 @@ public static partial class Lab
     /// (V11: the writer's structs as values with fields, and each step's "statics"; V12: each frame's "from", and the result's
     /// "calls": [[line, statementLine, method, [[parameter, value|ref|out|in, argument as written, the caller's variable or null]]]]);
     /// with it the result also carries "pointers": [[array, index]] — every a[i] the writer's program writes (plain names only;
-    /// V9: [array, row, column] for a[i, j]) — and "digits": [[variable, base]] — every `v % b` / `v / b` with b 2, 8, 10 or 16 (V9) }.
+    /// V9: [array, row, column] for a[i, j]; CE7, with "offsets": true as well: an index written a name and a whole number 1..99,
+    /// a[j + 1] / a[i - 1] / a[1 + i] → "j+1" / "i-1" / "i+1") — and "digits": [[variable, base]] — every `v % b` / `v / b` with b 2,
+    /// 8, 10 or 16 (V9) }.
     /// A step marked by Viz.Pause() carries "pause": true; Viz.Show(title) gives it the writer's title as its note.
     /// → { status, stdout, stderr, compileMs, runMs, steps: [{ line, note, frames, objs, out, error? }] }
     /// status: success | compile-error | runtime-error | output-limit | step-limit | trace-unsupported
@@ -62,15 +76,18 @@ public static partial class Lab
         int maxSteps = options["maxSteps"] is JsonValue mv && mv.TryGetValue<int>(out var m) && m > 0 ? Math.Min(m, TraceMaxSteps) : TraceMaxSteps;
         bool inside = options["inside"] is JsonValue iv && iv.TryGetValue<bool>(out var ib) && ib;
         bool rich = options["rich"] is JsonValue rv && rv.TryGetValue<bool>(out var rb) && rb;
+        // CE7 (docs/enterprise-csharp-editor-review-ce.md §17): only a page that reads "j+1" asks for it — an older page would refuse
+        // the whole trace on an index that is not a plain name
+        bool offsets = rich && options["offsets"] is JsonValue ov && ov.TryGetValue<bool>(out var ob) && ob;
         var quiet = options["quiet"] is JsonArray qa ? qa.Select(q => q?.GetValue<string>()).Where(q => !string.IsNullOrEmpty(q)).Cast<string>().ToList() : new List<string>();
 
         var parsed = CSharpSyntaxTree.ParseText(Wrap(source), ParseOptions, "Program.cs");
         // V5: the array / index pairs the program writes (a[i], list[mid]): the drawing marks the cell an index variable points at
         var pointers = !rich ? null : parsed.GetRoot().DescendantNodes().OfType<ElementAccessExpressionSyntax>()
             .Where(x => x.Expression is IdentifierNameSyntax && (x.ArgumentList.Arguments.Count == 1 || x.ArgumentList.Arguments.Count == 2)
-                && x.ArgumentList.Arguments.All(a => a.Expression is IdentifierNameSyntax))
+                && x.ArgumentList.Arguments.All(a => IndexToken(a.Expression, offsets) != null))
             .Select(x => string.Join("\u0001", new[] { ((IdentifierNameSyntax)x.Expression).Identifier.Text }
-                .Concat(x.ArgumentList.Arguments.Select(a => ((IdentifierNameSyntax)a.Expression).Identifier.Text))))
+                .Concat(x.ArgumentList.Arguments.Select(a => IndexToken(a.Expression, offsets)!))))
             .Distinct().Take(20).Select(p => p.Split('\u0001')).ToList();
         // V9: the number a program takes apart digit by digit (n % 10, n / 10; base 2 for binary, 8, 16)
         var digits = !rich ? null : parsed.GetRoot().DescendantNodes().OfType<BinaryExpressionSyntax>()
