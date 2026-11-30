@@ -34,7 +34,7 @@ const ROUTE_CAPABILITIES = Object.freeze({
   // Tadris+ TU1 — the lessons of a tutoring class are class organisation: reading them is viewing the class, every change is managing
   // it (no new capability, so no teacher loses or gains anything by this phase).
   "manage-tutoring-lessons.js": { GET: "classes.class.view", create: "classes.class.manage", update: "classes.class.manage", setstatus: "classes.class.manage",
-    linkassignment: "classes.class.manage", unlinkassignment: "classes.class.manage", "*": "classes.class.manage" },
+    linkassignment: "classes.class.manage", unlinkassignment: "classes.class.manage", cancelseriesfrom: "classes.class.manage", shiftseriesfrom: "classes.class.manage", "*": "classes.class.manage" },
   // Tadris+ TU4 — one student's path through the lessons, with the marks of each attempt: seeing assignments (read only).
   "tutoring-timeline.js": { GET: "assignments.assignment.view", "*": "assignments.assignment.view" },
   "student-profile-photo.js": { GET: "students.student.view", "*": "students.student.edit" },
@@ -99,7 +99,7 @@ const ROUTE_CAPABILITIES = Object.freeze({
   "manage-assignments.js": {
     GET: "assignments.assignment.view", create: ["assignments.assignment.create", "assignments.ready.assign"], deleteimpact: "assignments.assignment.view",
     setmaxattempts: "assignments.schedule.set", setstatus: "assignments.schedule.set", updatetiming: "assignments.schedule.set", setlatepolicy: "assignments.schedule.set",
-    updatedetails: "assignments.content.edit", setresultsrelease: "assignments.results.release", releaseresults: "assignments.results.release",
+    updatedetails: "assignments.content.edit", setresultsrelease: "assignments.results.release", releaseresults: "assignments.results.release", setsolutionreplays: "assignments.results.release",
     archive: "assignments.schedule.set", restore: "assignments.schedule.set", delete: "assignments.assignment.create", purge: "assignments.assignment.create",
     "*": "assignments.assignment.create"
   },

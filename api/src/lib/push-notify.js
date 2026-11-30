@@ -52,7 +52,9 @@ const ASSIGNMENT_NOTIFICATIONS = Object.freeze({
   // Tadris+ TU3 — the same generic rule: no title, no question, no comment on a lock screen
   assignment_returned: Object.freeze({ type: "assignment_returned", title: "مهمة للتعديل", body: "أعاد معلمك إحدى مهامك للتعديل.", url: "./", tag: "eb-assignment" }),
   // Tadris+ TU7 — about an hour before a planned lesson; the same rule: no lesson title, no time, no name on a lock screen
-  lesson_reminder: Object.freeze({ type: "lesson_reminder", title: "تذكير بحصة", body: "لديك حصة بعد قليل. افتح المنصة لمعرفة موعدها.", url: "./", tag: "eb-lesson" })
+  lesson_reminder: Object.freeze({ type: "lesson_reminder", title: "تذكير بحصة", body: "لديك حصة بعد قليل. افتح المنصة لمعرفة موعدها.", url: "./", tag: "eb-lesson" }),
+  // Tadris+ TU11 — a lesson cancelled or moved; the same rule: which lesson and its new time are in the bell, never on a lock screen
+  lesson_changed: Object.freeze({ type: "lesson_changed", title: "تغيير في حصة", body: "أُلغيت إحدى حصصك أو تغيّر موعدها. افتح المنصة لمعرفة التفاصيل.", url: "./", tag: "eb-lesson" })
 });
 
 function b64urlBytes(value) {

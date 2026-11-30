@@ -8,6 +8,8 @@ exports.compositeEffectiveIdIssues = compositeEffectiveIdIssues;
 const questionTypeValidation_1 = require("./questionTypeValidation");
 const codeStimulus_1 = require("./codeStimulus");
 const assessmentActivityConfig_1 = require("./assessmentActivityConfig");
+const assessmentActivityPolicy_1 = require("./assessmentActivityPolicy");
+const solutionReplay_1 = require("./solutionReplay");
 const scenarioSource_1 = require("./scenarioSource");
 const questionTypeCatalog_1 = require("./questionTypeCatalog");
 const examBuilderState_1 = require("./examBuilderState");
@@ -151,6 +153,16 @@ function validateQuestion(q, sectionLabel, section, add) {
         add("error", i.code, "سؤال " + disp + " في «" + sectionLabel + "»: " + i.message, where);
     if ((0, assessmentActivityConfig_1.assessmentActivityConfigReadable)(q.activity) === false)
         add("warning", "ACTIVITY_CONFIG_UNREADABLE", "سؤال " + disp + " في «" + sectionLabel + "»: إعدادات النشاط التفاعلي لا تُقرأ — سيرى الطالب بديلًا ثابتًا بدل المحاكاة.", where);
+    const raw = q;
+    if (raw.solutionReplay !== undefined) {
+        for (const i of (0, solutionReplay_1.solutionReplayIssues)(raw.solutionReplay))
+            add("error", i.code, "سؤال " + disp + " في «" + sectionLabel + "»: " + i.message, where);
+        if ((0, solutionReplay_1.practiceSameAsSolution)(raw.activity, raw.solutionReplay))
+            add("error", "PRACTICE_SAME_AS_SOLUTION", "سؤال " + disp + " في «" + sectionLabel + "»: نشاط «تدرّب أولًا» هو الحل المتحرك نفسه (البرنامج نفسه من الحالة نفسها). غيّر معطيات التدريب.", where);
+    }
+    else if ((0, assessmentActivityPolicy_1.assessmentActivityUse)(raw.activity) === "replay") {
+        add("warning", "PRACTICE_DATA_UNCHECKED", "سؤال " + disp + " في «" + sectionLabel + "»: تأكّد أن مثال «تدرّب أولًا» بمعطيات مختلفة عن معطيات السؤال (لا يوجد حل متحرك للمقارنة).", where);
+    }
     if (q.assetRequest !== undefined)
         add("error", "AI_ASSET_REQUEST_UNRESOLVED", "سؤال " + disp + " في «" + sectionLabel + "» يحتاج إلى صورة لم تُرفق بعد" + (q.assetRequest && typeof q.assetRequest.description === "string" ? ": " + q.assetRequest.description.slice(0, 300) : "") + ". أرفق الصورة ثم أزل طلب الصورة.", where);
     if (q.presentationType === "compound") {

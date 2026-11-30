@@ -326,7 +326,7 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
     if (item.unread) void acknowledgeEvent(item.id);
     if (item.type === "learning_module_published") { void routeMaterial(item.courseId, item.moduleId); return; }
     if (item.type === "teacher_reaction" || item.type === "teacher_note") { routeRecognition(item.postId); return; }
-    if (item.type === "lesson_reminder") { goView("tasks", null); return; }   // Tadris+ TU7 — «حصصي» lives in «الواجبات»
+    if (item.type === "lesson_reminder" || item.type === "lesson_changed") { goView("tasks", null); return; }   // TU11: a change, too   // Tadris+ TU7 — «حصصي» lives in «الواجبات»
     if (isAssignmentRoute(item)) routeAssignment(item.assignmentId);
   }
   // UX-S2 — the back / forward buttons (and a pasted link) move between views; another surface's hash is not ours.

@@ -44,7 +44,8 @@ const EVENT_TYPES = Object.freeze([
   "attempt_time_extended", "learning_module_published", "assignment_reviewed", "teacher_reaction", "teacher_note",
   "assignment_reminder",   // Phase 21G.7 — the teacher's «تذكير» to a student who has not submitted yet (personal)
   "assignment_returned",   // Tadris+ TU3 — «أُرجعت مهمتك للتعديل» (tutoring class, personal)
-  "lesson_reminder"        // Tadris+ TU7 — «حصتك بعد قليل», about an hour before a planned lesson (tutoring class, personal)
+  "lesson_reminder",       // Tadris+ TU7 — «حصتك بعد قليل», about an hour before a planned lesson (tutoring class, personal)
+  "lesson_changed"         // Tadris+ TU11 — «أُلغيت حصة» / «تغيّر موعد حصة» (and, for a series, «و n حصص بعدها»), personal
 ]);
 // Which scope each type may be stored in (a class-wide deadline extension is class scope; a per-student one is personal).
 const TYPE_SCOPES = Object.freeze({
@@ -59,7 +60,8 @@ const TYPE_SCOPES = Object.freeze({
   teacher_note: ["student"],
   assignment_reminder: ["student"],
   assignment_returned: ["student"],
-  lesson_reminder: ["student"]
+  lesson_reminder: ["student"],
+  lesson_changed: ["student"]
 });
 const REACTION_IDS = Object.freeze(["heart", "clap", "cheer", "fire"]);
 const DEDUPE_WINDOW = 20;
@@ -142,6 +144,13 @@ function eventFields(type, src) {
       // Tadris+ TU7 — identifiers and the time it was sent for; the bell shows the CURRENT lesson (title, time), re-read at projection.
       const classId = String(s.classId || ""), lessonId = String(s.lessonId || "");
       return isSafeId(classId) && isSafeId(lessonId) ? { classId, lessonId, scheduledAt: cleanIso(s.scheduledAt) } : null;
+    }
+    case "lesson_changed": {
+      // Tadris+ TU11 — what changed (cancelled | moved), the lesson (the first one for a series) and the NEW time for a move; `count` is
+      // how many later lessons of the series changed with it (0 for one lesson). The bell re-reads the lesson at projection.
+      const classId = String(s.classId || ""), lessonId = String(s.lessonId || ""), change = String(s.change || "");
+      const count = Number.isInteger(s.count) && s.count >= 0 && s.count <= 15 ? s.count : 0;
+      return isSafeId(classId) && isSafeId(lessonId) && (change === "cancelled" || change === "moved") ? { classId, lessonId, change, scheduledAt: cleanIso(s.scheduledAt), count } : null;
     }
     default:
       return null;

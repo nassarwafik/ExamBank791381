@@ -472,6 +472,10 @@
 .eb-assign-composer { border-color: var(--eb-line); border-radius: var(--eb-r); box-shadow: none; }
 .eb-assign-composer .eb-source-card, .eb-assign-composer .eb-policy-group, .eb-assign-composer .library-item { border-radius: var(--eb-r); }
 
+/* Phase SIM-2 — «إظهار الحل المتحرك» beside the results release. */
+.eb-solution-replays { display: flex; align-items: flex-start; gap: var(--eb-space-2); margin-block-start: var(--eb-space-3); }
+.eb-solution-replays small { display: block; margin-block-start: var(--eb-space-1); }
+
 /* UX-R6b — the assignment page (overview, gradebook, question analysis) in the reference look (docs/enterprise-ux-r0-redesign-
    foundation.md §3.2). Presentation only: no grading, status or release logic, markup, names or order changes; every pinned rule
    above is unchanged and these rules come last (they win by order at the same specificity). No stacking-context property, no

@@ -27,9 +27,10 @@ export default function LessonDialog({ mode, lesson, students, busy, error, onCl
   const [notes, setNotes] = useState<Record<string, string>>({ ...(lesson?.studentNotes || {}) });
   const [repeat, setRepeat] = useState(false);
   const [count, setCount] = useState("4");
+  const [everyWeeks, setEveryWeeks] = useState<1 | 2>(1);                       // Tadris+ TU11 — «كل أسبوعين»
   const countNumber = Number(count);
   const countOk = Number.isInteger(countNumber) && countNumber >= SERIES_MIN && countNumber <= SERIES_MAX;
-  const series = mode === "create" && repeat && when ? weeklyTimes(when, countOk ? countNumber : 0) : [];
+  const series = mode === "create" && repeat && when ? weeklyTimes(when, countOk ? countNumber : 0, everyWeeks) : [];
   const formId = "eb-lesson-form";
   const durationNumber = duration.trim() === "" ? 0 : Number(duration);
   const durationOk = Number.isInteger(durationNumber) && durationNumber >= 0 && durationNumber <= 600;
@@ -44,7 +45,7 @@ export default function LessonDialog({ mode, lesson, students, busy, error, onCl
       return { studentSummary: summary, studentNotes: clean };
     }
     const all: LessonFields = { title: title.trim(), scheduledAt: localInputToIso(when), durationMinutes: durationNumber, teacherNote };
-    if (mode === "create" && repeat) { const { scheduledAt: _first, ...rest } = all; void _first; return { ...rest, weeklyScheduledAts: series }; }
+    if (mode === "create" && repeat) { const { scheduledAt: _first, ...rest } = all; void _first; return { ...rest, weeklyScheduledAts: series, ...(everyWeeks === 2 ? { everyWeeks: 2 as const } : {}) }; }
     if (mode === "create" || !lesson) return all;
     const changed: LessonFields = {};
     if (all.title !== lesson.title) changed.title = all.title;
@@ -69,9 +70,10 @@ export default function LessonDialog({ mode, lesson, students, busy, error, onCl
             <legend className="eb-visually-hidden">تكرار الحصة</legend>
             <label className="eb-lesson-repeat-toggle"><input type="checkbox" checked={repeat} onChange={e => setRepeat(e.target.checked)} />تتكرر أسبوعيًا</label>
             {repeat && <>
+              <label>التكرار<select value={everyWeeks} onChange={e => setEveryWeeks(e.target.value === "2" ? 2 : 1)}><option value={1}>كل أسبوع</option><option value={2}>كل أسبوعين</option></select></label>
               <label>عدد الحصص<input type="number" inputMode="numeric" min={SERIES_MIN} max={SERIES_MAX} step={1} value={count} onChange={e => setCount(e.target.value)} aria-invalid={!countOk} /></label>
               <p className="eb-muted" data-testid="lesson-repeat-hint" aria-live="polite">{!when ? "اختر موعد الحصة الأولى." : !countOk ? "عدد الحصص من " + SERIES_MIN + " إلى " + SERIES_MAX + "." :
-                "تُنشأ " + lessonsCount(countNumber) + "، كل أسبوع في اليوم والساعة نفسيهما، آخرها " + lessonWhen(series[series.length - 1]) + ". يمكنك بعدها تعديل أي حصة أو إلغاؤها وحدها."}</p>
+                "تُنشأ " + lessonsCount(countNumber) + (everyWeeks === 2 ? "، كل أسبوعين" : "، كل أسبوع") + " في اليوم والساعة نفسيهما، آخرها " + lessonWhen(series[series.length - 1]) + ". يمكنك بعدها تعديل أي حصة أو إلغاؤها وحدها."}</p>
             </>}
           </fieldset>}
           <label className="eb-form-wide">ملاحظتي (لا يراها الطلاب)

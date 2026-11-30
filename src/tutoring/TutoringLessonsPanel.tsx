@@ -10,7 +10,8 @@ import { IconPlus, IconEdit } from "../icons";
 import LessonDialog, { type LessonDialogMode } from "./LessonDialog";
 import StudentTimeline from "./StudentTimeline";   // Tadris+ TU4
 import type { LessonRosterStudent } from "./LazyTutoringLessons";
-import { type ClassAssignmentOption, type LessonFields, type LessonStatus, type TeacherLesson, createLesson, linkAssignment, loadClassAssignments, loadLessons, setLessonStatus, updateLesson } from "./tutoringApi";
+import { type ClassAssignmentOption, type LessonFields, type LessonStatus, type TeacherLesson, cancelSeriesFrom, createLesson, linkAssignment, loadClassAssignments, loadLessons, setLessonStatus, shiftSeriesFrom, updateLesson } from "./tutoringApi";
+import SeriesShiftDialog from "./SeriesShiftDialog";   // Tadris+ TU11
 import { durationText, lessonsCount, lessonWhen } from "./lessonTime";
 import type { LessonComposeTarget } from "./lessonCompose";
 import { ASSIGNMENT_CREATE_CAPS } from "../assignments/assignmentCaps";
@@ -26,6 +27,13 @@ const STALE_TEXT = "حُفظت نسخة أحدث من هذه الحصة من ج�
 
 type Load = { status: "loading" } | { status: "error"; error: string } | { status: "ready"; lessons: TeacherLesson[] };
 type Editing = { mode: LessonDialogMode; lesson: TeacherLesson | null } | null;
+
+/** Tadris+ TU11 — the later lessons a series action on `lesson` would change: same series, later place, planned, time still ahead. */
+export function laterPlannedInSeries(lessons: TeacherLesson[], lesson: TeacherLesson, nowMs = Date.now()): TeacherLesson[] {
+  const s = lesson.series;
+  if (!s) return [];
+  return lessons.filter(l => l.lessonId !== lesson.lessonId && l.series?.seriesId === s.seriesId && l.series.index > s.index && l.status === "planned" && Date.parse(l.scheduledAt) > nowMs);
+}
 
 export default function TutoringLessonsPanel({ token, classroom, classActive, students, reviewRefreshKey, onOpenReview, onComposeForLesson }: {
   token: string; classroom: { classId: string; name: string }; classActive: boolean; students: LessonRosterStudent[];
@@ -44,6 +52,9 @@ export default function TutoringLessonsPanel({ token, classroom, classActive, st
   const [dialogError, setDialogError] = useState("");
   const [notice, setNotice] = useState("");
   const createKey = useRef("");
+  const seriesKey = useRef<{ op: string; key: string }>({ op: "", key: "" });   // TU11: one key per series action, kept for a retry
+  const [shifting, setShifting] = useState<TeacherLesson | null>(null);
+  const keyFor = (op: string) => { if (seriesKey.current.op !== op) seriesKey.current = { op, key: newRequestKey() }; return seriesKey.current.key; };
   const manage = classActive && can("classes.class.manage");
   // TU6 — the shortcut needs both: changing the lesson (the link) and creating an assignment (the wizard). Presentation only; the server
   // decides each request.
@@ -107,6 +118,32 @@ export default function TutoringLessonsPanel({ token, classroom, classActive, st
     if (status === "cancelled" && !(await confirm({ title: "إلغاء الحصة؟", message: "تبقى الحصة ومهامها محفوظة، ويراها الطلاب «أُلغيت». يمكنك إعادتها إلى «مخطّطة» لاحقًا.", confirmLabel: "إلغاء الحصة", cancelLabel: "رجوع" }))) return;
     await run(async () => { replace((await setLessonStatus(token, classId, lesson.lessonId, status)).lesson); return status === "cancelled" ? "✓ أُلغيت الحصة." : "✓ أُعيدت الحصة إلى «مخطّطة»."; });
   }
+  async function cancelFrom(lesson: TeacherLesson) {
+    const later = laterPlannedInSeries(lessons, lesson).length;
+    const total = later + 1;
+    if (!(await confirm({ title: "إلغاء هذه الحصة وما بعدها؟", message: "تُلغى " + (total === 2 ? "حصتان" : lessonsCount(total)) + " من هذه السلسلة: هذه الحصة والحصص المخطّطة بعدها. تبقى الحصص المنتهية كما هي، ويصل الطلاب إشعار. يمكنك إعادة أي حصة إلى «مخطّطة» لاحقًا.", confirmLabel: "إلغاء الحصص", cancelLabel: "رجوع" }))) return;
+    await run(async () => {
+      const r = await cancelSeriesFrom(token, classId, lesson.lessonId, keyFor("cancel:" + lesson.lessonId));
+      seriesKey.current = { op: "", key: "" };
+      await refresh();
+      return r.changed > 1 ? "✓ أُلغيت " + lessonsCount(r.changed) + "." : "✓ أُلغيت الحصة.";
+    });
+  }
+  async function shiftFrom(lesson: TeacherLesson, toAt: string) {
+    if (busy) return;
+    setBusy(true); setDialogError("");
+    try {
+      const r = await shiftSeriesFrom(token, classId, lesson.lessonId, lesson.scheduledAt, toAt, keyFor("shift:" + lesson.lessonId + ":" + toAt));
+      seriesKey.current = { op: "", key: "" };
+      await refresh();
+      setShifting(null);
+      setNotice(r.changed > 1 ? "✓ نُقلت " + lessonsCount(r.changed) + " إلى مواعيدها الجديدة." : "✓ نُقلت الحصة.");
+    } catch (e) {
+      if (isStaleEdit(e, "LESSON_STALE")) { await refresh(); setShifting(null); setNotice(STALE_TEXT); }
+      else setDialogError(e instanceof Error ? e.message : "تعذر النقل.");
+    } finally { setBusy(false); }
+  }
+
   const toggleTask = (lesson: TeacherLesson, assignmentId: string, link: boolean) =>
     run(async () => { replace((await linkAssignment(token, classId, lesson.lessonId, assignmentId, link)).lesson); return link ? "✓ أُضيفت المهمة إلى الحصة." : "✓ أُزيلت المهمة من الحصة."; });
 
@@ -131,7 +168,7 @@ export default function TutoringLessonsPanel({ token, classroom, classActive, st
                 <h3>{lesson.title}</h3>
                 <StatusBadge tone={STATUS[lesson.status].tone}>{STATUS[lesson.status].label}</StatusBadge>
               </div>
-              <p className="eb-tu-when">{lessonWhen(lesson.scheduledAt)}{lesson.durationMinutes ? " · " + durationText(lesson.durationMinutes) : ""}{lesson.series ? " · الحصة " + lesson.series.index + " من " + lesson.series.count : ""}</p>
+              <p className="eb-tu-when">{lessonWhen(lesson.scheduledAt)}{lesson.durationMinutes ? " · " + durationText(lesson.durationMinutes) : ""}{lesson.series ? " · الحصة " + lesson.series.index + " من " + lesson.series.count + (lesson.series.everyWeeks === 2 ? " (كل أسبوعين)" : "") : ""}</p>
               {lesson.teacherNote && <p className="eb-tu-note"><strong>ملاحظتي: </strong>{lesson.teacherNote}</p>}
               <div className="eb-tu-tasks">
                 <span className="eb-tu-label">المهام</span>
@@ -162,6 +199,10 @@ export default function TutoringLessonsPanel({ token, classroom, classActive, st
                   <button type="button" className="eb-button is-primary is-small" onClick={() => { setDialogError(""); setEditing({ mode: "finish", lesson }); }} disabled={busy}>إنهاء الحصة</button>
                   <button type="button" className="eb-button is-small" onClick={() => { setDialogError(""); setEditing({ mode: "edit", lesson }); }} disabled={busy}><IconEdit size={16} />تعديل</button>
                   <button type="button" className="eb-button is-quiet is-small" onClick={() => void changeStatus(lesson, "cancelled")} disabled={busy}>إلغاء الحصة</button>
+                  {lesson.series && Date.parse(lesson.scheduledAt) > Date.now() && <>
+                    <button type="button" className="eb-button is-quiet is-small" onClick={() => { setDialogError(""); setShifting(lesson); }} disabled={busy}>نقل هذه الحصة وما بعدها</button>
+                    {laterPlannedInSeries(lessons, lesson).length > 0 && <button type="button" className="eb-button is-quiet is-small" onClick={() => void cancelFrom(lesson)} disabled={busy}>إلغاء هذه الحصة وما بعدها</button>}
+                  </>}
                 </>}
                 {lesson.status === "done" && <>
                   <button type="button" className="eb-button is-small" onClick={() => { setDialogError(""); setEditing({ mode: "finish", lesson }); }} disabled={busy}><IconEdit size={16} />تعديل الملخص والملاحظات</button>
@@ -176,6 +217,8 @@ export default function TutoringLessonsPanel({ token, classroom, classActive, st
       {load.status === "ready" && lessons.length > 0 && can("assignments.assignment.view") && <StudentTimeline token={token} classId={classId} className={classroom.name} students={students} refreshKey={reviewRefreshKey} onOpenReview={onOpenReview} />}
       {editing && <LessonDialog key={(editing.lesson?.lessonId || "new") + editing.mode} mode={editing.mode} lesson={editing.lesson} students={students} busy={busy} error={dialogError}
         onClose={() => { setEditing(null); setDialogError(""); }} onSubmit={fields => void submitDialog(fields)} />}
+      {shifting && <SeriesShiftDialog lesson={shifting} following={laterPlannedInSeries(lessons, shifting).length} busy={busy} error={dialogError}
+        onClose={() => { setShifting(null); setDialogError(""); }} onSubmit={toAt => void shiftFrom(shifting, toAt)} />}
       {confirmDialog}
     </section>
   );

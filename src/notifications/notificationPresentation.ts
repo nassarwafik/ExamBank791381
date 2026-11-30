@@ -11,6 +11,13 @@ const REACTION_TEXT: Record<ReactionId, { emoji: string; label: string }> = {
   fire: { emoji: "🔥", label: "رائع" }
 };
 
+/** «حصة واحدة» · «حصتان» · «3 حصص» · «11 حصة» after «و…بعدها». */
+function laterLessons(n: number): string {
+  if (n === 1) return "حصة واحدة";
+  if (n === 2) return "حصتان";
+  return n <= 10 ? n + " حصص" : n + " حصة";
+}
+
 function formatDue(iso: string | undefined): string {
   if (!iso) return "";
   const d = new Date(iso);
@@ -53,6 +60,15 @@ export function presentNotification(item: NotificationItem): NotificationPresent
       // Tadris+ TU7 — about an hour before the lesson; the time is the lesson's current one.
       const at = formatDue(item.scheduledAt);
       return { title: "تذكير بحصة", preview: (quoted(item.lessonTitle) || "حصتك") + " تبدأ قريبًا" + (at ? " · " + at : ""), icon: "deadline" };
+    }
+    case "lesson_changed": {
+      // Tadris+ TU11 — «أُلغيت حصة …» / «تغيّر موعد حصة … إلى …», and for a series «و n حصص بعدها».
+      const at = formatDue(item.scheduledAt);
+      const lesson = quoted(item.lessonTitle) || "حصتك";
+      const more = item.count > 0 ? " و" + laterLessons(item.count) + " بعدها" : "";
+      return item.change === "cancelled"
+        ? { title: item.count > 0 ? "أُلغيت حصص" : "أُلغيت حصة", preview: lesson + (at ? " · " + at : "") + more, icon: "deadline" }
+        : { title: item.count > 0 ? "تغيّر موعد حصص" : "تغيّر موعد حصة", preview: lesson + more + (at ? " · الموعد الجديد " + at : ""), icon: "deadline" };
     }
     case "learning_module_published":
       return { title: "مادة تعليمية جديدة", preview: item.moduleTitle + (item.courseTitle ? " — " + item.courseTitle : ""), icon: "material" };

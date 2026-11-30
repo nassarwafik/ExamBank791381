@@ -36,6 +36,9 @@
 //      accepted parametric question shows the ORIGINAL attempt's numbers;
 //  17. TU10: «تتكرر أسبوعيًا» — the teacher creates a weekly series of 3 lessons from the dialog (its hint, axe, touch targets and dark
 //      checked); the panel lists «الحصة n من 3», the server stores 3 lessons a week apart, and the student sees them in «حصصي»;
+//  18. TU11: on that series, «نقل هذه الحصة وما بعدها» (the dialog checked) moves lessons 2 and 3 by a day; then «إلغاء هذه الحصة وما
+//      بعدها» on lesson 2 cancels 2 and 3 (the last lesson offers no such cancel); lesson 1 never changes; the student's bell shows what
+//      is true now — «أُلغيت حصص», the earlier move notice hidden since those lessons are cancelled;
 //  19. TU12: «تقرير التقدّم» opens from «متابعة الطلاب» (desktop and phone: no overflow, axe, touch targets), sums the student's work, and
 //      in the print view the report is ALL that shows (the app around it is hidden).
 //
@@ -643,6 +646,45 @@ const flushLocal = page => page.waitForTimeout(400);
   const seen = await s.page.locator(".eb-sp-lesson", { hasText: TITLE7 }).count();
   check("series " + at, seen === 3, "the student sees the three lessons in «حصصي» (" + seen + ")");
   await s.ctx.close();
+}
+
+// D8 — TU11: the series actions on the TU10 series, and the student's notices.
+{
+  const at = "@" + deepVp.key + " (TU11 series actions)";
+  console.log("series actions " + at);
+  const TITLE7 = "حصة أسبوعية: الكسور";
+  const before = must("list", await teacher("GET", "/api/tutoring-lessons?classId=" + classId)).lessons.filter(l => l.title === TITLE7).sort((a, b) => a.series.index - b.series.index);
+  const { ctx, page } = await openClass(deepVp);
+  const cardOf = n => page.locator(".eb-tu-lesson", { hasText: TITLE7 }).filter({ hasText: "الحصة " + n + " من 3" });
+  await cardOf(2).getByRole("button", { name: "نقل هذه الحصة وما بعدها" }).click();
+  const dialog = page.getByRole("dialog", { name: "نقل هذه الحصة وما بعدها" });
+  await dialog.waitFor({ timeout: 15000 });
+  const next = new Date(Date.parse(before[1].scheduledAt) + 864e5), pad = n => String(n).padStart(2, "0");
+  await dialog.getByLabel("الموعد الجديد لهذه الحصة").fill(next.getFullYear() + "-" + pad(next.getMonth() + 1) + "-" + pad(next.getDate()) + "T" + pad(next.getHours()) + ":" + pad(next.getMinutes()));
+  const hint = (await dialog.getByTestId("series-shift-hint").innerText()).trim();
+  check("series actions " + at, /^تنتقل هذه الحصة والحصة التي بعدها بالمقدار نفسه\./.test(hint), "the move dialog says what moves («" + hint.slice(0, 60) + "»)");
+  await screen(page, deepVp, "series move dialog " + at, ".eb-dialog");
+  await dialog.getByRole("button", { name: "نقل الحصتين" }).click();
+  check("series actions " + at, await page.getByText("✓ نُقلت حصتان إلى مواعيدها الجديدة.").waitFor({ timeout: 15000 }).then(() => true, () => false), "«✓ نُقلت حصتان إلى مواعيدها الجديدة.»");
+  await cardOf(3).getByRole("button", { name: "إلغاء الحصة" }).waitFor({ timeout: 15000 });
+  await ctx.close();
+  const moved = must("list", await teacher("GET", "/api/tutoring-lessons?classId=" + classId)).lessons.filter(l => l.title === TITLE7).sort((a, b) => a.series.index - b.series.index);
+  check("series actions " + at, moved[0].scheduledAt === before[0].scheduledAt && [1, 2].every(i => Date.parse(moved[i].scheduledAt) - Date.parse(before[i].scheduledAt) === 864e5), "lessons 2 and 3 moved by one day; lesson 1 did not");
+
+  const t2 = await openClass(deepVp);
+  const c3 = t2.page.locator(".eb-tu-lesson", { hasText: TITLE7 }).filter({ hasText: "الحصة 3 من 3" });
+  check("series actions " + at, !(await c3.getByRole("button", { name: "إلغاء هذه الحصة وما بعدها" }).count()), "the last lesson offers no «… وما بعدها» cancel (nothing after it)");
+  await t2.page.locator(".eb-tu-lesson", { hasText: TITLE7 }).filter({ hasText: "الحصة 2 من 3" }).getByRole("button", { name: "إلغاء هذه الحصة وما بعدها" }).click();
+  const confirmBox = t2.page.getByRole("dialog", { name: "إلغاء هذه الحصة وما بعدها؟" });
+  const says = (await confirmBox.innerText()).replace(/\s+/g, " ");
+  check("series actions " + at, /تُلغى حصتان من هذه السلسلة/.test(says), "the confirmation says how many («تُلغى حصتان …»)");
+  await confirmBox.getByRole("button", { name: "إلغاء الحصص" }).click();
+  check("series actions " + at, await t2.page.getByText("✓ أُلغيت حصتان.").waitFor({ timeout: 15000 }).then(() => true, () => false), "«✓ أُلغيت حصتان.»");
+  await t2.ctx.close();
+  const after = must("list", await teacher("GET", "/api/tutoring-lessons?classId=" + classId)).lessons.filter(l => l.title === TITLE7).sort((a, b) => a.series.index - b.series.index);
+  check("series actions " + at, after.map(l => l.status).join(",") === "planned,cancelled,cancelled", "the statuses read planned, cancelled, cancelled (" + after.map(l => l.status).join(",") + ")");
+  const bell = must("bell", await student("GET", "/api/student-notifications")).items.filter(i => i.type === "lesson_changed");
+  check("series actions " + at, bell.length === 1 && bell[0].change === "cancelled" && bell[0].count === 1, "the student's bell shows what is true now: «أُلغيت حصص» (the earlier move notice is hidden: those lessons are cancelled) (" + JSON.stringify(bell.map(i => [i.change, i.count])) + ")");
 }
 
 // D9 — TU12: «تقرير التقدّم», for the teacher, on the desktop and the phone; the print view shows the report alone.

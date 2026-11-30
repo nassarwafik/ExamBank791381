@@ -12,6 +12,8 @@ import type { BuilderQuestion, BuilderSection, QuestionBody, StructuredExam, Bui
 import { validateQuestionTypeNode } from "./questionTypeValidation";
 import { codeStimulusIssues } from "./codeStimulus";
 import { assessmentActivityConfigReadable } from "./assessmentActivityConfig";
+import { assessmentActivityUse } from "./assessmentActivityPolicy";
+import { solutionReplayIssues, practiceSameAsSolution } from "./solutionReplay";
 import { scenarioSectionIssues } from "./scenarioSource";
 import { questionTypeDefinition } from "./questionTypeCatalog";
 import { cliPlaceholders, partMarksInfo } from "./examBuilderState";
@@ -188,6 +190,16 @@ function validateQuestion(q: BuilderQuestion, sectionLabel: string, section: Bui
   // Phase SIM-1 — an APPROVED activity whose config its own strict reader refuses would only show the static fallback: say so
   // (a warning — the question stays fully answerable without it).
   if (assessmentActivityConfigReadable((q as unknown as Record<string, unknown>).activity) === false) add("warning", "ACTIVITY_CONFIG_UNREADABLE", "سؤال " + disp + " في «" + sectionLabel + "»: إعدادات النشاط التفاعلي لا تُقرأ — سيرى الطالب بديلًا ثابتًا بدل المحاكاة.", where);
+  // Phase SIM-2 — the PRIVATE moving solution («شاهد الحل يتحرك»): one that cannot be delivered blocks (it would silently vanish from
+  // the review), and a «تدرّب أولًا» activity that IS the moving solution blocks (the practice would hand out the answer). A replay
+  // practice without a moving solution to compare is only a reminder.
+  const raw = q as unknown as Record<string, unknown>;
+  if (raw.solutionReplay !== undefined) {
+    for (const i of solutionReplayIssues(raw.solutionReplay)) add("error", i.code, "سؤال " + disp + " في «" + sectionLabel + "»: " + i.message, where);
+    if (practiceSameAsSolution(raw.activity, raw.solutionReplay)) add("error", "PRACTICE_SAME_AS_SOLUTION", "سؤال " + disp + " في «" + sectionLabel + "»: نشاط «تدرّب أولًا» هو الحل المتحرك نفسه (البرنامج نفسه من الحالة نفسها). غيّر معطيات التدريب.", where);
+  } else if (assessmentActivityUse(raw.activity) === "replay") {
+    add("warning", "PRACTICE_DATA_UNCHECKED", "سؤال " + disp + " في «" + sectionLabel + "»: تأكّد أن مثال «تدرّب أولًا» بمعطيات مختلفة عن معطيات السؤال (لا يوجد حل متحرك للمقارنة).", where);
+  }
   // Phase 20F — an AI composer image request is a teacher TODO: it blocks finalization until the teacher resolves (removes) it.
   if (q.assetRequest !== undefined) add("error", "AI_ASSET_REQUEST_UNRESOLVED", "سؤال " + disp + " في «" + sectionLabel + "» يحتاج إلى صورة لم تُرفق بعد" + (q.assetRequest && typeof q.assetRequest.description === "string" ? ": " + q.assetRequest.description.slice(0, 300) : "") + ". أرفق الصورة ثم أزل طلب الصورة.", where);
   if (q.presentationType === "compound") {

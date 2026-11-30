@@ -13,7 +13,7 @@ import type { Item, StudentResult } from "./types";
  * apart), where the students stand, and the assignment's settings with their edit entry points. Every figure comes from the
  * gradebook rows the page already holds — no extra request. Charts are plain HTML bars inside ChartCard (a named figure + a table).
  */
-export default function AssignmentOverview({ item, results, fmt, onEditDetails, onEditTiming, onEditAttempts, now, onResultsRelease, onReleaseResults, onLatePolicy, busy }: {
+export default function AssignmentOverview({ item, results, fmt, onEditDetails, onEditTiming, onEditAttempts, now, onResultsRelease, onReleaseResults, onLatePolicy, onSolutionReplays, busy }: {
   item: Item;
   results: readonly StudentResult[];
   fmt: (value: string) => string;
@@ -26,6 +26,8 @@ export default function AssignmentOverview({ item, results, fmt, onEditDetails, 
   onReleaseResults?: (item: Item, released: boolean) => void;
   /** D5 (item 10) — the late policy editor (null = no late submissions). */
   onLatePolicy?: (item: Item, value: LatePolicy | null) => void;
+  /** Phase SIM-2 (D3) — «إظهار الحل المتحرك» (offered only when the assignment's questions carry a moving solution). */
+  onSolutionReplays?: (item: Item, on: boolean) => void;
   busy?: boolean;
 }) {
   const dist = scoreDistribution(results);
@@ -95,6 +97,13 @@ export default function AssignmentOverview({ item, results, fmt, onEditDetails, 
               ? <button type="button" className="eb-button is-small" onClick={() => onReleaseResults(item, false)} disabled={busy}><IconEyeOff size={16} />إخفاء النتائج عن الطلاب</button>
               : <button type="button" className="eb-button is-small is-primary" onClick={() => onReleaseResults(item, true)} disabled={busy}><IconEye size={16} />نشر النتائج للطلاب</button>)}
           </div>
+        )}
+        {!archived && canRelease && onSolutionReplays && (item.solutionReplayCount ?? 0) > 0 && (
+          <label className="eb-check-inline eb-solution-replays">
+            <input type="checkbox" checked={item.showSolutionReplays === true} onChange={e => onSolutionReplays(item, e.target.checked)} disabled={busy} />
+            <span>إظهار الحل المتحرك للطلاب ({item.solutionReplayCount} {item.solutionReplayCount === 1 ? "سؤال" : "أسئلة"})
+              <small className="eb-muted">يظهر بعد نشر النتائج وإغلاق الواجب (الموعد النهائي وفترة التأخير). الواجب بلا موعد نهائي لا يُظهره. انتبه لتمديدات المواعيد الفردية.</small></span>
+          </label>
         )}
         {!archived && schedule && onLatePolicy && <LatePolicyFields value={normalizeLatePolicy(item.latePolicy)} onChange={v => onLatePolicy(item, v)} disabled={busy || !item.dueAt} hint={item.dueAt ? "يسري على المحاولات التي تنتهي من الآن؛ المحاولات المتأخرة السابقة تحتفظ بخصمها." : "يحتاج التسليم المتأخر إلى موعد تسليم للواجب."} />}
         <div className="eb-assign-instructions">

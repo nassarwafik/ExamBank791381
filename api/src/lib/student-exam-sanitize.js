@@ -19,7 +19,8 @@ const FLAG_SECRET_KEYS = ["correct", "isCorrect", "correctText", "correctOptionI
 // Teacher-side / secret keys that may appear on a question or a compound part.
 // Phase 17C / 17E-A — official coding grading data (mode, scoring policy, hidden tests, reference solutions, grading intent / keys) is teacher / server
 // data; it lives under the private answer key, and should any path ever copy it onto a node it is removed here (defense in depth).
-const GRADING_SECRET_KEYS = ["gradingMode", "hiddenTests", "referenceSolutions", "codingGrading", "gradingKey", "answerHash", "questionFingerprint", "scoringPolicy", "compileErrorPolicy", "targetState", "modelAnswer", "rubric", "rubricAwards"];   // 19E: a rubric / model answer / awards live under `answer`; stripped here too if ever top-level (defense in depth)   // 17F-C2: the compile-error policy is teacher data too; 18C: the network CLI target state
+// SIM-2: `solutionReplay` = the private moving solution, delivered only by the server's review surfaces (api/src/lib/solution-replays.js).
+const GRADING_SECRET_KEYS = ["solutionReplay", "gradingMode", "hiddenTests", "referenceSolutions", "codingGrading", "gradingKey", "answerHash", "questionFingerprint", "scoringPolicy", "compileErrorPolicy", "targetState", "modelAnswer", "rubric", "rubricAwards"];   // 19E: a rubric / model answer / awards live under `answer`; stripped here too if ever top-level (defense in depth)   // 17F-C2: the compile-error policy is teacher data too; 18C: the network CLI target state
 const NODE_SECRET_KEYS = ["teacherNote", "aiInstruction", "hint", "history", "redoStack", "explanation", "rationale", ...FLAG_SECRET_KEYS, ...GRADING_SECRET_KEYS];
 // Phase 13C-A — TEACHER PLANNING DATA: the assessment blueprint (exam level) and a question's / part's pedagogical
 // classification are authoring data and never reach a student.
