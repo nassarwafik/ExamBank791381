@@ -134,3 +134,5 @@ python-lab-report/
 .harness-tu5/
 # DG20 — the form diagram-starts browser check (local runs; in CI it writes under .harness-projects/)
 .harness-dg20/
+# DG21 — the book editor attach browser check (local runs)
+.harness-dg21/
