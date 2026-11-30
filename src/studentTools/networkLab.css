@@ -23,6 +23,24 @@
 .netlab-extras dt { font-weight: 700; }
 .netlab-extras dd { margin: 0; overflow-wrap: anywhere; font-size: 0.85rem; }
 .netlab-device { border-top: 1px solid var(--eb-content-grid); padding-top: 10px; }
+/* N3 — drag-to-connect, the port chooser, the cable style and the cable types (colours match the diagram: net2.css). */
+.netlab-view { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.netlab-view-label { font-size: 0.9rem; font-weight: 600; }
+.netlab-style { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 4px 10px; border: 1px solid var(--eb-content-grid); border-radius: 8px; background: var(--eb-surface); color: var(--eb-content-ink); font: inherit; font-size: 0.9rem; cursor: pointer; }
+.netlab-style svg { width: 22px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.netlab-style[aria-pressed="true"] { border-color: var(--eb-primary); background: var(--eb-primary-050); color: var(--eb-primary-strong); font-weight: 700; }
+.netlab-legend { display: inline-flex; flex-wrap: wrap; gap: 4px 12px; margin-inline-start: auto; font-size: 0.82rem; color: var(--eb-content-text); }
+.netlab-legend-item { display: inline-flex; align-items: center; gap: 5px; }
+.netlab-swatch { display: inline-block; width: 22px; height: 0; border-top: 4px solid var(--eb-content-muted); border-radius: 2px; margin-inline-end: 6px; vertical-align: middle; }
+.netlab-swatch[data-cable="crossover"] { border-top-color: var(--eb-info); }
+.netlab-swatch[data-cable="serial"] { border-top-color: var(--eb-danger); }
+.netlab-canvas { position: relative; min-width: 0; }
+.netlab-pop { position: absolute; z-index: 5; display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--eb-primary); border-radius: 12px; background: var(--eb-surface); color: var(--eb-content-ink); box-shadow: var(--eb-chrome-shadow); max-width: calc(100% - 16px); }
+.netlab-pop label { display: grid; gap: 3px; font-size: 0.9rem; }
+.netlab-pop select { min-height: 40px; }
+.netlab-pop-title { margin: 0; font-weight: 700; }
+.netlab-pop-cable { margin: 0; font-size: 0.88rem; font-weight: 600; display: flex; align-items: center; flex-basis: 100%; }
+.netlab-hint { margin: 0; }
 @media (min-width: 1100px) {
   .stt-panel.is-fullscreen .netlab { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
   .stt-panel.is-fullscreen .netlab > * { grid-column: 1; }

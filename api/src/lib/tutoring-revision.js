@@ -28,6 +28,7 @@ const { flattenQuestions } = require("./exam-structure");
 const { rebuildAttemptGrades } = require("./attempt-grade-rebuild");
 const { COMPOSITE_CHILD_SEPARATOR } = require("./shared-finalization/compositeModel");
 const { attemptModelVersion } = require("./assignment-availability");
+const { seedAttemptOf } = require("./assignment-grading");
 
 const MAX_ROUNDS = 5;
 const SAFE_QID = /^[A-Za-z0-9._:-]{1,128}$/;
@@ -53,7 +54,6 @@ function hasParametric(exam) {
 /** Why this assignment cannot use «إرجاع للتعديل», or null. */
 function unsupportedReason(assignment) {
   if (attemptModelVersion(assignment) < 2) return refusal(409, "REVISION_UNSUPPORTED_ASSIGNMENT", "هذا الواجب من نموذج محاولات قديم ولا يدعم الإرجاع للتعديل. أنشئ واجبًا جديدًا.");
-  if (hasParametric(assignment && assignment.examSnapshot)) return refusal(409, "REVISION_UNSUPPORTED_PARAMETRIC", "يحتوي هذا الواجب على سؤال بأرقام متغيّرة، ولا يدعم الإرجاع للتعديل بعد. يمكنك منح الطالب محاولة إضافية بدلًا منه.");
   return null;
 }
 
@@ -161,6 +161,10 @@ function startRevisionAttempt(doc, activeAttempt) {
   activeAttempt.revisionOf = s.request.fromAttempt;
   activeAttempt.revisionRound = s.request.round;
   activeAttempt.revisionQuestionIds = [...s.request.questionIds];
+  // TU9 (owner option A) — the revision shows and is graded on the numbers of the ORIGINAL attempt (inherited across rounds). A previous
+  // attempt whose own seed is untrustworthy gives 0, which seedAttemptOf rejects: its parametric questions then fail closed to the teacher.
+  const seed = seedAttemptOf(s.prev);
+  activeAttempt.parametricSeedAttempt = seed === null ? 0 : seed;
   doc.draftAnswers = clone(isObj(s.prev.answers) ? s.prev.answers : {});
   doc.draftSavedAt = "";
   return true;
@@ -201,6 +205,7 @@ function finishRevisionAttempt(doc, active, attempt) {
   attempt.revisionOf = active.revisionOf;
   attempt.revisionRound = active.revisionRound;
   attempt.revisionQuestionIds = Array.isArray(active.revisionQuestionIds) ? [...active.revisionQuestionIds] : [];
+  if (hasOwn(active, "parametricSeedAttempt")) attempt.parametricSeedAttempt = active.parametricSeedAttempt;   // TU9 — the review regenerates the same numbers
   const ctx = revisionContextOf(doc, attempt);
   if (!ctx) return attempt;
   if (ctx.broken) { attempt.revisionIntegrity = "previousAttemptMissing"; return attempt; }   // graded as sent; nothing carried

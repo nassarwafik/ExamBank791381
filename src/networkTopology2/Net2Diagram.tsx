@@ -3,6 +3,7 @@ import type { Net2Config, Net2Device, Net2Link } from "../net2Model";
 import { useSimulationClock } from "../smartsim/dynamic/useSimulationClock";
 import { usePrefersReducedMotion } from "../smartsim/dynamic/usePrefersReducedMotion";
 import { clockProgress } from "../smartsim/dynamic/simulationClock";
+import { linkGeometry, parallelOffsets, elbowEnds, r1, type Net2LinkStyle } from "./net2LinkGeometry";
 import "./net2.css";
 
 // Phase 20C — the networkTopology@2 diagram (original ExamBank artwork: no third-party device icons or branding). A responsive inline SVG
@@ -64,6 +65,14 @@ function FlowOverlay({ ok, hops, points }: { ok: boolean; hops: readonly string[
   );
 }
 
+// N3 (docs/enterprise-network-lab-tool-design.md §13) — the network LAB's drawing options (opt-in; the exam and authoring diagrams pass none
+// of them and draw exactly as before): a cable style (straight, right-angled or curved, following a dragged device live), parallel cables
+// between the same two devices spread apart, port labels placed just outside each device with a halo, the cable's type as a class, and
+// a CONNECT handle on a device — dragged onto another device it asks the host to connect them (the host chooses the ports).
+/** Where a connection was dropped, relative to the diagram's box (px), so the host can open its port chooser there. */
+export type { Net2LinkStyle } from "./net2LinkGeometry";
+export type Net2DropPoint = { x: number; y: number; width: number; height: number };
+
 export type Net2DiagramProps = {
   config: Net2Config;
   title: string;
@@ -77,31 +86,85 @@ export type Net2DiagramProps = {
   testId?: string;
   /** The transient flow of the last ping / tracert (presentation only; never stored). */
   flow?: Net2DiagramFlow | null;
+  /** N3 — the lab's cable drawing (omitted: the original straight lines). */
+  linkStyle?: Net2LinkStyle;
+  /** N3 — a cable's type, drawn as a class (`is-<kind>`) and a `data-cable` attribute. */
+  linkKind?: (link: Net2Link) => string;
+  /** N3 — a cable's tooltip. */
+  linkTitle?: (link: Net2Link) => string;
+  /** N3 — a device offers the connect handle (it has a free port) and can receive a dropped connection. */
+  canConnect?: (id: string) => boolean;
+  /** N3 — a connection dragged from `from`'s handle and dropped on `to`. */
+  onConnect?: (from: string, to: string, at: Net2DropPoint | null) => void;
 };
 
-export default function Net2Diagram({ config, title, selectedId, onSelect, linkDown, wireless, editable, onMove, testId, flow }: Net2DiagramProps) {
+export default function Net2Diagram({ config, title, selectedId, onSelect, linkDown, wireless, editable, onMove, testId, flow, linkStyle, linkKind, linkTitle, canConnect, onConnect }: Net2DiagramProps) {
   const svgRef = useRef<SVGSVGElement>(null);
-  const [drag, setDrag] = useState<{ id: string; x: number; y: number } | null>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [drag, setDrag] = useState<{ id: string; x: number; y: number; moved: boolean } | null>(null);
+  // N3 — a connection being dragged from a device's handle: the pointer (diagram units) and the device under it
+  const [wire, setWire] = useState<{ from: string; x: number; y: number; over: string | null } | null>(null);
   const byId = new Map(config.devices.map(d => [d.id, d]));
   const pos = (d: Net2Device) => (drag && drag.id === d.id ? { x: drag.x, y: drag.y } : { x: d.x, y: d.y });
-  const toUnit = (e: ReactPointerEvent) => {
+  const toSvg = (e: ReactPointerEvent) => {
     const r = svgRef.current?.getBoundingClientRect();
     if (!r || !r.width || !r.height) return null;
-    const sx = ((e.clientX - r.left) / r.width) * W, sy = ((e.clientY - r.top) / r.height) * H;
-    return { x: clamp01((sx - PAD_X) / (W - 2 * PAD_X)), y: clamp01((sy - PAD_Y) / (H - 2 * PAD_Y - 60)) };
+    return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H };
   };
+  const toUnit = (e: ReactPointerEvent) => {
+    const s = toSvg(e);
+    return s ? { x: clamp01((s.x - PAD_X) / (W - 2 * PAD_X)), y: clamp01((s.y - PAD_Y) / (H - 2 * PAD_Y - 60)) } : null;
+  };
+  const connecting = !!(editable && onConnect);
+  /** The device a dropped connection lands on: the nearest other device (that can take a cable) within reach of the pointer. */
+  const targetAt = (p: { x: number; y: number }, from: string): string | null => {
+    let best: string | null = null, bestD = 86;
+    for (const d of config.devices) {
+      if (d.id === from || (canConnect && !canConnect(d.id))) continue;
+      const q = pos(d), dist = Math.hypot(px(q.x) - p.x, py(q.y) + 8 - p.y);
+      if (dist < bestD) { best = d.id; bestD = dist; }
+    }
+    return best;
+  };
+  const offsets = linkStyle ? parallelOffsets(config.links) : null;
+  const fan = linkStyle === "elbow" ? elbowEnds(config.links, id => { const d = byId.get(id); if (!d) return undefined; const q = pos(d); return { x: px(q.x), y: py(q.y) }; }) : null;
   return (
-    <div className="net2-diagram" data-testid={testId ?? "net2-diagram"}>
-      <svg ref={svgRef} viewBox={"0 0 " + W + " " + H} role="img" aria-label={title}
-        onPointerMove={editable ? e => { if (!drag) return; const u = toUnit(e); if (u) setDrag({ id: drag.id, ...u }); } : undefined}
-        onPointerUp={editable ? () => { if (drag && onMove) onMove(drag.id, drag.x, drag.y); setDrag(null); } : undefined}
-        onPointerLeave={editable ? () => setDrag(null) : undefined}>
+    <div className="net2-diagram" data-testid={testId ?? "net2-diagram"} ref={boxRef}>
+      <svg ref={svgRef} viewBox={"0 0 " + W + " " + H} role="img" aria-label={title} className={linkStyle ? "is-styled" : undefined} data-link-style={linkStyle}
+        onPointerMove={editable ? e => {
+          if (wire) { const s = toSvg(e); if (s) setWire({ from: wire.from, ...s, over: targetAt(s, wire.from) }); return; }
+          if (!drag) return; const u = toUnit(e); if (u) setDrag({ id: drag.id, ...u, moved: drag.moved || u.x !== drag.x || u.y !== drag.y });
+        } : undefined}
+        onPointerUp={editable ? e => {
+          if (wire) {
+            const s = toSvg(e), over = s ? targetAt(s, wire.from) : wire.over, r = boxRef.current?.getBoundingClientRect();
+            setWire(null);
+            if (over && onConnect) onConnect(wire.from, over, r && r.width ? { x: e.clientX - r.left, y: e.clientY - r.top, width: r.width, height: r.height } : null);
+            return;
+          }
+          // a click without a move is a selection, not a move (nothing to save)
+          if (drag && drag.moved && onMove) onMove(drag.id, drag.x, drag.y);
+          setDrag(null);
+        } : undefined}
+        onPointerLeave={editable ? () => { setDrag(null); setWire(null); } : undefined}>
         {config.links.map(l => {
           const a = byId.get(l.a.deviceId), b = byId.get(l.b.deviceId);
           if (!a || !b) return null;
           const pa = pos(a), pb = pos(b);
           const ax = px(pa.x), ay = py(pa.y), bx = px(pb.x), by = py(pb.y);
           const down = linkDown ? linkDown(l) : false;
+          const kind = linkKind?.(l);
+          if (linkStyle) {
+            const g = linkGeometry({ x: ax, y: ay }, { x: bx, y: by }, linkStyle, offsets?.get(l.id) ?? 0, fan?.get(l.id));
+            return (
+              <g key={l.id} data-link-id={l.id} data-down={down ? "true" : "false"} data-cable={kind}>
+                {linkTitle && <title>{linkTitle(l)}</title>}
+                <path className={"net2-link" + (kind ? " is-" + kind : "") + (down ? " is-down" : "")} d={g.d} fill="none" />
+                <text className="net2-port" x={r1(g.la.x)} y={r1(g.la.y + 5)} textAnchor="middle">{l.a.port}</text>
+                <text className="net2-port" x={r1(g.lb.x)} y={r1(g.lb.y + 5)} textAnchor="middle">{l.b.port}</text>
+              </g>
+            );
+          }
           const at = (t: number) => ({ x: ax + (bx - ax) * t, y: ay + (by - ay) * t });
           const la = at(0.24), lb = at(0.76);
           return (
@@ -119,16 +182,40 @@ export default function Net2Diagram({ config, title, selectedId, onSelect, linkD
         })}
         {config.devices.map(d => {
           const p = pos(d);
+          const handle = connecting && (!canConnect || canConnect(d.id));
           return (
-            <g key={d.id} className={"net2-node" + (selectedId === d.id ? " is-selected" : "") + (editable ? " is-movable" : "")} data-kind={d.kind} data-device-id={d.id}
+            <g key={d.id} className={"net2-node" + (selectedId === d.id ? " is-selected" : "") + (editable ? " is-movable" : "") + (wire?.over === d.id ? " is-target" : "") + (wire?.from === d.id ? " is-source" : "")}
+              data-kind={d.kind} data-device-id={d.id}
               transform={"translate(" + px(p.x) + " " + py(p.y) + ")"} onClick={() => onSelect?.(d.id)}
-              onPointerDown={editable ? e => { (e.currentTarget as Element).setPointerCapture?.(e.pointerId); setDrag({ id: d.id, x: d.x, y: d.y }); } : undefined}>
+              onPointerDown={editable ? e => { (e.currentTarget as Element).setPointerCapture?.(e.pointerId); setDrag({ id: d.id, x: d.x, y: d.y, moved: false }); } : undefined}>
               <rect className="net2-halo" x={-62} y={-52} width={124} height={122} rx={16} />
               <Glyph kind={d.kind} />
               <text y={62} textAnchor="middle">{d.label}</text>
+              {handle && (
+                <g className="net2-connect" data-handle="connect" data-testid={"net2-connect-" + d.id} transform="translate(54 -44)"
+                  onClick={e => e.stopPropagation()}
+                  onPointerDown={e => {
+                    e.stopPropagation();
+                    (e.currentTarget as Element).setPointerCapture?.(e.pointerId);
+                    const s = toSvg(e);
+                    setDrag(null);
+                    setWire({ from: d.id, x: s?.x ?? px(p.x), y: s?.y ?? py(p.y), over: null });
+                  }}>
+                  <title>اسحب إلى جهاز آخر لتوصيل كابل</title>
+                  <circle className="net2-connect-hit" r={24} />
+                  <circle className="net2-connect-dot" r={12} />
+                  <path className="net2-connect-plus" d="M-6 0h12M0-6v12" />
+                </g>
+              )}
             </g>
           );
         })}
+        {wire && (() => {
+          const f = byId.get(wire.from), t = wire.over ? byId.get(wire.over) : undefined;
+          if (!f) return null;
+          const end = t ? { x: px(pos(t).x), y: py(pos(t).y) } : { x: wire.x, y: wire.y };
+          return <line className={"net2-wire" + (t ? " is-snapped" : "")} data-testid="net2-wire" x1={px(pos(f).x)} y1={py(pos(f).y)} x2={end.x} y2={end.y} pointerEvents="none" />;
+        })()}
         {flow && <FlowOverlay key={flow.id} ok={flow.ok} hops={flow.hops} points={flow.hops.flatMap(id => { const d = byId.get(id); return d ? [{ x: px(pos(d).x), y: py(pos(d).y) }] : []; })} />}
       </svg>
     </div>

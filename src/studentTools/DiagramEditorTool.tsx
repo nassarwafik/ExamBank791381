@@ -7,7 +7,8 @@ import {
 } from "./diagramDoc";
 import { contentBounds, edgePath, layoutNode, type EdgePath, type NodeBox } from "./diagramLayout";
 import { exampleDoc } from "./diagramExamples";
-import { DiagramDrawing, EdgeShape, Lifeline, Markers, NodeShape } from "./diagramShapes";
+import { EdgeShape, Lifeline, Markers, NodeShape } from "./diagramShapes";
+import DocPicture from "./DiagramPicture";
 import { canCopyImage, copyPngToClipboard, diagramPage, diagramPng, diagramSvgMarkup, downloadBlob, embeddedFontCss } from "./diagramExport";
 import { pdfOfPages, zipFiles } from "./diagramPack";
 import DiagramCanvas, { makeSelection, selectedEdges, type Selection } from "./DiagramCanvas";
@@ -131,27 +132,6 @@ function counted(n: number, one: string, two: string, few: string, many: string)
 function TemplateThumb({ t }: { t: DiagramTemplate }) {
   const doc = useMemo(() => t.build(), [t]);
   return <DocPicture doc={doc} className="dgm-tpl-thumb eb-light-island" testId={"diagram-template-thumb-" + t.id} />;
-}
-
-/** A diagram drawn on its own (no editor marks), cut to its components: a template's card (DG17), a page of «المخططات كلها» (DG18). */
-function DocPicture({ doc, className, testId, svgRef }: { doc: DiagramDoc; className?: string; testId?: string; svgRef?: (el: SVGSVGElement | null) => void }) {
-  const prefix = useId().replace(/[^a-zA-Z0-9_-]/g, "") + "-t-";
-  const view = useMemo(() => {
-    const boxes = new Map<string, NodeBox>();
-    for (const n of doc.nodes) { const b = layoutNode(doc, n); if (b) boxes.set(n.id, b); }
-    const paths = new Map<string, EdgePath>();
-    for (const e of doc.edges) { const p = edgePath(doc, e, boxes); if (p) paths.set(e.id, p); }
-    return { boxes, paths, bounds: contentBounds(doc, boxes, 16) };
-  }, [doc]);
-  if (!view.bounds) return null;
-  const { x, y, w, h } = view.bounds;
-  return (
-    <svg ref={svgRef} className={className} viewBox={`${x} ${y} ${w} ${h}`} aria-hidden="true" focusable="false" data-testid={testId}>
-      <rect x={x} y={y} width={w} height={h} fill="#ffffff" />
-      <Markers prefix={prefix} />
-      <DiagramDrawing doc={doc} boxes={view.boxes} paths={view.paths} prefix={prefix} />
-    </svg>
-  );
 }
 
 /** DG14 — «نماذج جاهزة»: the templates of this kind, by project; one opens in place of the drawing (one «تراجع» takes it back). DG17: each

@@ -172,8 +172,10 @@ describe("19B — attempt lifecycle through the REAL handlers (same attempt ⇒ 
   it("every official grading call site passes the server generation identity (submit, timeout, integrity exit / finalize, teacher end)", () => {
     const sub = fs.readFileSync(new URL("../src/functions/student-submission.js", import.meta.url), "utf8");
     const res = fs.readFileSync(new URL("../src/functions/assignment-results.js", import.meta.url), "utf8");
-    expect((sub.match(/gradeFn\(a\.examSnapshot,[^)]*,parametricGenerationContext\(/g) || []).length).toBe(3);
-    expect((res.match(/gradeFn\(fa\.examSnapshot,serverAnswers,parametricGenerationContext\(/g) || []).length).toBe(1);
+    // TU9 — every official grading call builds the identity from the ATTEMPT through the one builder (a revision keeps its original
+    // numbers); the legacy lazy submit with no active attempt keeps the plain builder for the next attempt number.
+    expect((sub.match(/gradeFn\(a\.examSnapshot,[^\n]*attemptGenerationContext\(id,student\.userId,active\)/g) || []).length).toBe(3);
+    expect((res.match(/gradeFn\(fa\.examSnapshot,serverAnswers,attemptGenerationContext\(a\.assignmentId,student\.userId,active\)/g) || []).length).toBe(1);
     expect((sub.match(/gradeFn\(/g) || []).length).toBe(3);
   });
 });

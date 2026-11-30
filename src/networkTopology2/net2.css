@@ -78,6 +78,24 @@
 @media (prefers-reduced-motion: reduce) {
   .dyn-flow * { transition: none !important; animation: none !important; }
 }
+/* N3 — the network lab's drawing (opt-in: only an svg with .is-styled, and only diagrams that pass a connect handler show the handle).
+   Cable type by colour (straight / crossover / serial), a down cable dashed and faded, port labels with a halo so a cable never hides them. */
+.net2-diagram svg.is-styled .net2-link { stroke-linejoin: round; stroke-linecap: round; }
+.net2-diagram svg.is-styled .net2-link.is-crossover { stroke: var(--eb-info); }
+.net2-diagram svg.is-styled .net2-link.is-serial { stroke: var(--eb-danger); }
+.net2-diagram svg.is-styled .net2-link.is-down { stroke-opacity: 0.55; }
+.net2-diagram svg.is-styled .net2-port { paint-order: stroke; stroke: var(--eb-surface); stroke-width: 6px; stroke-linejoin: round; }
+.net2-connect { cursor: crosshair; touch-action: none; opacity: 0; transition: opacity 0.12s; }
+.net2-node:hover .net2-connect, .net2-node.is-selected .net2-connect, .net2-node.is-source .net2-connect, .net2-connect:focus-visible { opacity: 1; }
+@media (hover: none) { .net2-connect { opacity: 0.85; } }
+.net2-connect-hit { fill: transparent; }
+.net2-connect-dot { fill: var(--eb-primary); stroke: var(--eb-surface); stroke-width: 3; }
+.net2-connect-plus { stroke: var(--eb-surface); stroke-width: 3; stroke-linecap: round; fill: none; }
+.net2-wire { stroke: var(--eb-primary); stroke-width: 4; stroke-dasharray: 10 7; stroke-linecap: round; }
+.net2-wire.is-snapped { stroke-dasharray: none; }
+.net2-node.is-target .net2-halo { stroke: var(--eb-primary); stroke-dasharray: 8 6; fill: color-mix(in srgb, var(--eb-primary) 10%, transparent); }
+@media (prefers-reduced-motion: reduce) { .net2-connect { transition: none; } }
+
 @media print {
   .dyn-flow, .net2-flow-status { display: none !important; }
 }
