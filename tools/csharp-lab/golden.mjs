@@ -590,8 +590,8 @@ const columnChecks = [];
   const rich = await page.evaluate(s => window.labColumns(s, "", ""),
     "class P { public int Age; public string Name { get; set; } int Twice => Age * 2; }\nclass Program\n{\n    static int made;\n    static void Main()\n    {\n        int[] arr = { 1, 2 };\n        var list = new List<int>();\n        P p = new P();\n        for (int i = 0; i < arr.Length; i++) list.Add(arr[i]);\n        Console.WriteLine(p.Age + made);\n    }\n}");
   const main = (rich.methods || []).find(m => m.name === "Main")?.columns.map(c => c.text + (c.on ? "" : "~") + ":" + c.kind).join(",");
-  columnChecks.push({ what: "plain locals on; a[i] on; arr.Length, list.Count, p.Age, p.Name (an auto-property), Program.made offered off; a computed property never",
-    ok: main === "i:var,arr[i]:cell,arr.Length~:len,list.Count~:len,p.Age~:field,p.Name~:field,Program.made~:static" });
+  columnChecks.push({ what: "plain locals and an object's reference (its null) on, never an array or a List; a[i] on; arr.Length, list.Count, p.Age, p.Name (an auto-property), Program.made offered off; a computed property never",
+    ok: main === "p:var,i:var,arr[i]:cell,arr.Length~:len,list.Count~:len,p.Age~:field,p.Name~:field,Program.made~:static" });
   const never = await page.evaluate(s => window.labColumns(s, "", ""), "static void Main()\n{\n    Console.WriteLine(\"ran\");\n    while (true) { }\n}");
   columnChecks.push({ what: "never run: a program that prints and never ends is proposed at once, with no output", ok: never.status === "ok" && !("stdout" in never) });
   const bad = await page.evaluate(s => window.labColumns(s, "", ""), "static void Main()\n{\n    int x = ;\n}");

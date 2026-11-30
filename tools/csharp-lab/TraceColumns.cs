@@ -4,7 +4,8 @@
 // body; never lambdas or local functions), the columns its table may show, in the shape the page reads (traceTableSpec.ts):
 //   • its parameters (not those of the method the run starts in: Main shows none, as the recorder records it), then its locals by
 //     declaration — switched on when their type holds a plain value (a number, bool, char, string, enum; object or a type parameter,
-//     which may hold one) — the columns the automatic table shows;
+//     which may hold one), or is a reference to an object (shown «null» when it holds none: a chain's end) — the columns the
+//     automatic table shows;
 //   • the cells a[i] of the same pointers the recorder reports (Tracer.cs, rich + offsets + exprs) over one of its arrays or List<T>;
 //   • offered switched off: the number of items (`arr.Length`, `list.Count`), a plain field of the writer's class or struct
 //     (`p.Age`, `this.Balance`), a static field of the writer's types (`Counter.Made`).
@@ -78,7 +79,9 @@ public static partial class Lab
                     if (Readable(p.Name) && Recordable(p.Type)) variables.Add((p.Name, p.Type, "param"));
             foreach (var l in Locals(node.Body, model))
                 if (Readable(l.Name) && Recordable(l.Type) && !l.IsConst && !l.IsRef) variables.Add((l.Name, l.Type, "var"));
-            foreach (var (n, t, k) in variables) if (Plain(t)) Add(n, k, t, true);   // a reference shows no value of its own: no column
+            // a plain value — and a reference to an object, which the automatic table shows when it is null (a chain's end:
+            // `Node<int> pos` … `pos = null`, golden.mjs V23); an array or a collection is drawn, never null in a column of its own
+            foreach (var (n, t, k) in variables) if (Plain(t) || MayShowNull(t)) Add(n, k, t, true);
             foreach (var p in pointers)
             {
                 var v = variables.FirstOrDefault(x => x.Name == p[0]);
@@ -140,6 +143,12 @@ public static partial class Lab
             _ => false,
         };
     }
+
+    /// <summary>A reference to an object (the writer's class, the book's Node&lt;T&gt; / BinNode&lt;T&gt; / Stack&lt;T&gt; / Queue&lt;T&gt;): its column
+    /// shows «null» when it holds none. Not an array, not one of C#'s collections.</summary>
+    static bool MayShowNull(ITypeSymbol t) =>
+        t.IsReferenceType && t is not IArrayTypeSymbol && t.SpecialType == SpecialType.None
+        && !(t.ContainingNamespace?.ToDisplayString() ?? "").StartsWith("System", StringComparison.Ordinal);
 
     static bool IsGeneric(ITypeSymbol t, params string[] names) =>
         t is INamedTypeSymbol n && n.IsGenericType && names.Contains(n.Name) && n.ContainingNamespace?.ToDisplayString() == "System.Collections.Generic";
