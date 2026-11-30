@@ -20,11 +20,12 @@ function along(ps: readonly Pt[], d: number): Pt {
 }
 const lengthOf = (ps: readonly Pt[]) => ps.slice(1).reduce((n, p, i) => n + Math.hypot(p.x - ps[i].x, p.y - ps[i].y), 0);
 /** Where a port label goes: the first point along the cable outside its device's box (+ a margin), never past 42 % of the cable. */
-function labelPoint(ps: readonly Pt[], centre: Pt, extra = 0): Pt {
+/** N4 — the port's status light sits where the cable leaves its device's box; the label a little further out. */
+function endPoints(ps: readonly Pt[], centre: Pt, extra = 0): { light: Pt; label: Pt } {
   const total = lengthOf(ps), step = 6;
   let d = 0;
   while (d < total * 0.42 && !outside(along(ps, d), centre)) d += step;
-  return along(ps, Math.min(d + 16 + extra, total * 0.42));
+  return { light: along(ps, Math.min(d, total * 0.3)), label: along(ps, Math.min(d + 22 + extra, total * 0.42)) };
 }
 /** Where one end of a right-angled cable leaves its device: shifted along the device's edge, and how much further out its label goes. */
 export type Net2LinkEnd = { dx: number; dy: number; extra: number };
@@ -33,7 +34,7 @@ export const r1 = (n: number) => Math.round(n * 10) / 10;
  * A cable's path between two device centres (diagram units). `offset` spreads parallel cables apart (perpendicular to the chord).
  * Returns the SVG path, the polyline it follows (for the labels), and the two port-label points (a's end, b's end).
  */
-export function linkGeometry(a: Pt, b: Pt, style: Net2LinkStyle, offset = 0, ends?: { a: Net2LinkEnd; b: Net2LinkEnd }): { d: string; points: Pt[]; la: Pt; lb: Pt } {
+export function linkGeometry(a: Pt, b: Pt, style: Net2LinkStyle, offset = 0, ends?: { a: Net2LinkEnd; b: Net2LinkEnd }): { d: string; points: Pt[]; la: Pt; lb: Pt; ea: Pt; eb: Pt } {
   const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
   const n = ends ? { x: 0, y: 0 } : { x: (-dy / len) * offset, y: (dx / len) * offset };
   const A = { x: a.x + n.x + (ends?.a.dx ?? 0), y: a.y + n.y + (ends?.a.dy ?? 0) }, B = { x: b.x + n.x + (ends?.b.dx ?? 0), y: b.y + n.y + (ends?.b.dy ?? 0) };
@@ -55,7 +56,8 @@ export function linkGeometry(a: Pt, b: Pt, style: Net2LinkStyle, offset = 0, end
     points = [A, B];
     d = "M" + r1(A.x) + " " + r1(A.y) + " L" + r1(B.x) + " " + r1(B.y);
   }
-  return { d, points, la: labelPoint(points, a, ends?.a.extra), lb: labelPoint([...points].reverse(), b, ends?.b.extra) };
+  const A2 = endPoints(points, a, ends?.a.extra), B2 = endPoints([...points].reverse(), b, ends?.b.extra);
+  return { d, points, la: A2.label, lb: B2.label, ea: A2.light, eb: B2.light };
 }
 /** A right-angled cable leaves sideways when the other device is more to the side than above / below it. */
 const isWide = (a: Pt, b: Pt) => Math.abs(b.x - a.x) >= Math.abs(b.y - a.y);

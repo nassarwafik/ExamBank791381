@@ -96,9 +96,16 @@ export type Net2DiagramProps = {
   canConnect?: (id: string) => boolean;
   /** N3 — a connection dragged from `from`'s handle and dropped on `to`. */
   onConnect?: (from: string, to: string, at: Net2DropPoint | null) => void;
+  /** N4 — a cable can be picked on the diagram (a wide invisible hit line along it); the picked one is highlighted. */
+  selectedLinkId?: string | null;
+  onSelectLink?: (id: string) => void;
+  /** N4 — a click on the empty diagram (to drop a selection). */
+  onBackground?: () => void;
+  /** N4 — a status light at each end of every cable: green while the link is up, red while it is down (`linkDown`). */
+  portLights?: boolean;
 };
 
-export default function Net2Diagram({ config, title, selectedId, onSelect, linkDown, wireless, editable, onMove, testId, flow, linkStyle, linkKind, linkTitle, canConnect, onConnect }: Net2DiagramProps) {
+export default function Net2Diagram({ config, title, selectedId, onSelect, linkDown, wireless, editable, onMove, testId, flow, linkStyle, linkKind, linkTitle, canConnect, onConnect, selectedLinkId, onSelectLink, onBackground, portLights }: Net2DiagramProps) {
   const svgRef = useRef<SVGSVGElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const [drag, setDrag] = useState<{ id: string; x: number; y: number; moved: boolean } | null>(null);
@@ -146,7 +153,8 @@ export default function Net2Diagram({ config, title, selectedId, onSelect, linkD
           if (drag && drag.moved && onMove) onMove(drag.id, drag.x, drag.y);
           setDrag(null);
         } : undefined}
-        onPointerLeave={editable ? () => { setDrag(null); setWire(null); } : undefined}>
+        onPointerLeave={editable ? () => { setDrag(null); setWire(null); } : undefined}
+        onClick={onBackground ? e => { if (e.target === e.currentTarget) onBackground(); } : undefined}>
         {config.links.map(l => {
           const a = byId.get(l.a.deviceId), b = byId.get(l.b.deviceId);
           if (!a || !b) return null;
@@ -157,9 +165,14 @@ export default function Net2Diagram({ config, title, selectedId, onSelect, linkD
           if (linkStyle) {
             const g = linkGeometry({ x: ax, y: ay }, { x: bx, y: by }, linkStyle, offsets?.get(l.id) ?? 0, fan?.get(l.id));
             return (
-              <g key={l.id} data-link-id={l.id} data-down={down ? "true" : "false"} data-cable={kind}>
+              <g key={l.id} data-link-id={l.id} data-down={down ? "true" : "false"} data-cable={kind} className={selectedLinkId === l.id ? "is-picked" : undefined}>
                 {linkTitle && <title>{linkTitle(l)}</title>}
+                {selectedLinkId === l.id && <path className="net2-link-pick" d={g.d} fill="none" />}
                 <path className={"net2-link" + (kind ? " is-" + kind : "") + (down ? " is-down" : "")} d={g.d} fill="none" />
+                {onSelectLink && <path className="net2-link-hit" data-testid={"net2-link-hit-" + l.id} d={g.d} fill="none" onClick={e => { e.stopPropagation(); onSelectLink(l.id); }} />}
+                {portLights && ([["a", g.ea], ["b", g.eb]] as const).map(([side, p]) => (
+                  <circle key={side} className={"net2-light " + (down ? "is-down" : "is-up")} data-light={side} data-up={down ? "false" : "true"} cx={r1(p.x)} cy={r1(p.y)} r={7} pointerEvents="none" />
+                ))}
                 <text className="net2-port" x={r1(g.la.x)} y={r1(g.la.y + 5)} textAnchor="middle">{l.a.port}</text>
                 <text className="net2-port" x={r1(g.lb.x)} y={r1(g.lb.y + 5)} textAnchor="middle">{l.b.port}</text>
               </g>

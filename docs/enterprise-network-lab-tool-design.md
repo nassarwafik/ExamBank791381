@@ -259,3 +259,34 @@ follow a dragged device.
 
 **Tests.** `src/studentTools/networkLab.n3.connect.test.tsx`: the cable rule, the port proposal, the three paths and their labels,
 drag → chooser → connect, the serial restriction, Escape and an empty drop, the style preference, and the unchanged exam diagram.
+
+## 14. N4 — picking a cable, port status lights, connecting from the keyboard (owner request 2026-11-30)
+
+**Picking a cable.**
+- Each cable has a wide invisible hit line on the diagram. A click picks it: the cable is highlighted, and a panel shows its ends, its
+  type and its state.
+- When the cable is down, the panel names the usual cause: `shutdown`, or a port Port Security disabled. A serial cable also gets a
+  reminder of `clock rate`.
+- «احذف هذا الكابل» removes it. «إغلاق», Escape or a click on the empty diagram closes the panel.
+- The cable list offers the same panel from the keyboard: each cable is a toggle button.
+- A cable and a device are not shown together: picking one closes the other.
+
+**Port status lights.**
+- A light sits at each end of every cable, where it leaves the device: filled green while the link is up, hollow red while it is down.
+  Hollow red means the state does not rest on colour alone.
+- The state is networkTopology@2's own `linkUp` (through `linkDown`), so both ends turn red together, as in Packet Tracer.
+- `src/net2Network.ts` is part of the server's grading build and is **not** changed. The per-end administrative state is not exported,
+  so the lights do not say which end is shut; the panel's text names both possibilities.
+
+**Connecting from the keyboard.**
+- «صِل بجهاز» in a device's panel lists the devices that still have a free port.
+- Choosing one opens the same port chooser (at the top of the diagram), with focus on its first list.
+- «صِل», «إلغاء» or Escape gives focus back to «صِل بجهاز».
+
+**Boundaries.**
+- The exam and authoring diagrams pass none of the new props (`selectedLinkId`, `onSelectLink`, `onBackground`, `portLights`) and are
+  unchanged.
+- Nothing is stored and the lab file is unchanged.
+
+**Tests.** `src/studentTools/networkLab.n4.cables.test.tsx`: keyboard connect and focus return; picking in the diagram and in the list;
+delete, Escape and an empty-diagram click; lights through `shutdown` / `no shutdown`; and no lights or picking in the exam diagram.

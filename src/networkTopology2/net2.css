@@ -95,6 +95,13 @@
 .net2-wire.is-snapped { stroke-dasharray: none; }
 .net2-node.is-target .net2-halo { stroke: var(--eb-primary); stroke-dasharray: 8 6; fill: color-mix(in srgb, var(--eb-primary) 10%, transparent); }
 @media (prefers-reduced-motion: reduce) { .net2-connect { transition: none; } }
+/* N4 — picking a cable on the diagram, and each port's status light (green up, red down; the down light is also hollow, so the state
+   never rests on colour alone). */
+.net2-link-hit { stroke: transparent; stroke-width: 24; cursor: pointer; pointer-events: stroke; }
+.net2-link-pick { stroke: var(--eb-primary); stroke-opacity: 0.35; stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; }
+.net2-light { stroke: var(--eb-surface); stroke-width: 3; }
+.net2-light.is-up { fill: var(--eb-success); }
+.net2-light.is-down { fill: var(--eb-surface); stroke: var(--eb-danger); stroke-width: 4; }
 
 @media print {
   .dyn-flow, .net2-flow-status { display: none !important; }
