@@ -4,7 +4,7 @@ const {normalizeDraftAnswers}=require("../lib/draft-answers");
 const {withObservability}=require("../lib/observability");
 const {requireActiveStudentSession}=require("../lib/student-auth");
 const {getContainer,downloadJsonOrNull,mutateJsonWithRetry,StorageConflictError}=require("../lib/platform-storage");
-const {gradeExam,parametricGenerationContext}=require("../lib/assignment-grading");
+const {gradeExam,parametricGenerationContext,attemptGenerationContext}=require("../lib/assignment-grading");
 const {syncAssessmentMedal}=require("../lib/achievement-feed");
 const {normalizeClassStatus}=require("../lib/class-lifecycle");
 const {timerState,startRejection,writeRejection,normalizeDurationMinutes,attemptDurationMinutes,activeAttemptOf,normalizeEndReason,attemptModelVersion,attemptPolicyOf,attemptEpochOf,pauseRejection,resumeRejection,toMs}=require("../lib/assignment-availability");
@@ -276,7 +276,7 @@ async function handler(request,deps={},obs=null){
      // (409 above) never calls gradeExam or mutates anything.
      const active=activeAttemptOf(doc),attemptNumber=active?active.attemptNumber:(doc.attempts?.length||0)+1;
      const graded=lockAnswers(doc,active,answers);                                    // TU2: a revision attempt's locked answers are the stored ones
-     const g=gradeFn(a.examSnapshot,graded,parametricGenerationContext(id,student.userId,attemptNumber));   // Phase 19B — server-owned identity
+     const g=gradeFn(a.examSnapshot,graded,active?attemptGenerationContext(id,student.userId,active):parametricGenerationContext(id,student.userId,attemptNumber));   // Phase 19B — server-owned identity; TU9: a revision keeps its original numbers
      const holds=applyRenderFailureHolds(g,submitFailures||normalizeRenderFailures(doc.draftRenderFailures,a.examSnapshot||null),graded,a.examSnapshot,now);   // 21E.3 — verified technical holds, never a zero
      // Audit (B2A #12 / B2B #16): a normal submit records endReason "submitted", endedAt = server
      // submission time, and preserves any teacher timer extension (extendedEndsAt) on the completed attempt.
@@ -322,7 +322,7 @@ async function handler(request,deps={},obs=null){
      const ts=timerState(a,doc,Date.now());
      if(!ts.attemptExpired){const err=new Error("لم تنتهِ مدة المحاولة بعد.");err.httpStatus=409;throw err}
      const serverAnswers=lockAnswers(doc,active,doc.draftAnswers&&typeof doc.draftAnswers==="object"?doc.draftAnswers:{});   // TU2
-     const g=gradeFn(a.examSnapshot,serverAnswers,parametricGenerationContext(id,student.userId,active.attemptNumber)),now=new Date().toISOString();
+     const g=gradeFn(a.examSnapshot,serverAnswers,attemptGenerationContext(id,student.userId,active)),now=new Date().toISOString();
      const holds=applyRenderFailureHolds(g,normalizeRenderFailures(b.renderFailures!==undefined?b.renderFailures:doc.draftRenderFailures,a.examSnapshot||null),serverAnswers,a.examSnapshot,now);   // 21E.3 — the record saved with the draft; Review Fix 4 (P1): the finalizing client's own report wins (a report the autosave could not persist offline), verified the same way — toward the teacher only, never an answer
      // Audit (B2A #12 / B2B #17): endReason "timedOut"; endedAt = the AUTHORITATIVE effective deadline
      // (teacher-extended duration OR due-clipped — ts.effectiveAttemptEndsAt already accounts for
@@ -454,7 +454,7 @@ async function handler(request,deps={},obs=null){
      if(!attemptIdentityOk(doc,b)||!attemptEpochOk(a,doc,b))throw stale();
      const nowMs=Date.now(),ts=timerState(a,doc,nowMs),now=new Date(nowMs).toISOString();
      const serverAnswers=lockAnswers(doc,active,doc.draftAnswers&&typeof doc.draftAnswers==="object"?doc.draftAnswers:{});   // TU2
-     const g=gradeFn(a.examSnapshot,serverAnswers,parametricGenerationContext(id,student.userId,active.attemptNumber)),timedOut=!!ts.attemptExpired;
+     const g=gradeFn(a.examSnapshot,serverAnswers,attemptGenerationContext(id,student.userId,active)),timedOut=!!ts.attemptExpired;
      const holds=applyRenderFailureHolds(g,normalizeRenderFailures(b.renderFailures!==undefined?b.renderFailures:doc.draftRenderFailures,a.examSnapshot||null),serverAnswers,a.examSnapshot,now);   // 21E.3 — the record saved with the draft; Review Fix 4 (P1): the finalizing client's own report wins (a report the autosave could not persist offline), verified the same way — toward the teacher only, never an answer
      const attempt={attemptNumber:active.attemptNumber,submittedAt:now,score:g.score,totalMarks:g.totalMarks,percentage:g.percentage,manualReviewMarks:g.manualReviewMarks,finalized:g.finalized,questionGrades:g.questions,sections:g.sections,answers:serverAnswers,manualOverrides:{},teacherFeedback:"",timedOut,startedAt:active.startedAt,endsAt:active.endsAt||"",extendedEndsAt:active.extendedEndsAt?String(active.extendedEndsAt):"",endedAt:timedOut?(ts.effectiveAttemptEndsAt||now):now,endReason:timedOut?"timedOut":"integrityExit",...modelThreeAudit(a,active),...(holds?{renderFailures:holds}:{}),...toolUsageField(attemptToolUsage(doc,b.toolUsage,a.examSnapshot||null,now))};
      finishRevisionAttempt(doc,active,attempt);                                      // TU2

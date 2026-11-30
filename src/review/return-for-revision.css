@@ -11,3 +11,5 @@
 .rv-revision-hint{ color:var(--eb-warn-tx); }
 /* TU5 — touch: each question's checkbox row and the deadline field are at least 44 px tall on a phone or any coarse pointer. */
 @media (max-width:767px), (pointer:coarse){ .rv-revision-questions label, .rv-revision-due input{ min-height:44px; } }
+/* TU9 — the parametric note: the revision keeps the same numbers. */
+.rv-revision-param{ margin:0; color:var(--eb-info-tx); }

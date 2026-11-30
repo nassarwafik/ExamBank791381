@@ -217,13 +217,11 @@ describe("TU2 — every refusal writes nothing", () => {
     await unchanged(ctx, {}, 409, "ATTEMPT_ACTIVE");
   });
 
-  it("an exam with a parametric question, and a legacy attempt model: refused (TU2 scope, fail closed)", async () => {
+  // TU9 (owner decision 2026-11-29, option A): an exam with parametric questions IS returned now — its revision keeps the original
+  // numbers (api/tests/tutoring-revision-parametric-tu9.test.js). The TU2 refusal of such an exam (R1) is lifted; a legacy model stays refused.
+  it("a legacy attempt model: refused (fail closed)", async () => {
     const ctx = setup();
     await reviewedFirstAttempt(ctx);
-    ctx.mem.setJson(ASG("a1"), { ...ctx.mem.getJson(ASG("a1")), examSnapshot: { ...EXAM, questions: [...EXAM.questions, { examQuestionId: "q4", presentationType: "parametricNumeric", marks: 1 }] } });
-    await unchanged(ctx, {}, 409, "REVISION_UNSUPPORTED_PARAMETRIC");
-    ctx.mem.setJson(ASG("a1"), { ...ctx.mem.getJson(ASG("a1")), examSnapshot: { sections: [{ id: "s", questions: [{ examQuestionId: "c1", presentationType: "composite", parts: [{ id: "p", type: "parametricNumeric" }] }] }] } });
-    await unchanged(ctx, {}, 409, "REVISION_UNSUPPORTED_PARAMETRIC");
     ctx.mem.setJson(ASG("a1"), { ...asg("a1", "t1"), attemptModelVersion: 0 });
     await unchanged(ctx, {}, 409, "REVISION_UNSUPPORTED_ASSIGNMENT");
   });
@@ -337,7 +335,7 @@ describe("TU2 — the teacher's review page", () => {
     await ctx.returnFor();
     const r = await ctx.reviewGet("a1", "s1", 1);
     expect(r.jsonBody.tutoring).toBe(true);
-    expect(r.jsonBody.revision).toEqual({ open: expect.objectContaining({ round: 1, fromAttempt: 1, questionIds: ["q2"] }), roundsUsed: 1, maxRounds: 5 });
+    expect(r.jsonBody.revision).toEqual({ open: expect.objectContaining({ round: 1, fromAttempt: 1, questionIds: ["q2"] }), roundsUsed: 1, maxRounds: 5, parametric: false });   // TU9: + parametric
     const regular = setup();
     regular.mem.setJson(USER("s1"), stu("s1", "r1"));
     regular.mem.setJson(ASG("aR"), asg("aR", "r1"));
