@@ -47,6 +47,8 @@ export type TrainingReviewRow = {
   correctOptionIndex: number | null;
   /** Post-submit key of a non-choice question (matching / table pairs) as the item's own answer text. */
   correctText?: string;
+  /** Phase SIM-2 — the moving solution («شاهد الحل يتحرك»), after submit only and never with a withheld review. */
+  solutionReplay?: unknown;
   hint: string;
 };
 export type TrainingResult = {

@@ -99,7 +99,7 @@ const ROUTE_CAPABILITIES = Object.freeze({
   "manage-assignments.js": {
     GET: "assignments.assignment.view", create: ["assignments.assignment.create", "assignments.ready.assign"], deleteimpact: "assignments.assignment.view",
     setmaxattempts: "assignments.schedule.set", setstatus: "assignments.schedule.set", updatetiming: "assignments.schedule.set", setlatepolicy: "assignments.schedule.set",
-    updatedetails: "assignments.content.edit", setresultsrelease: "assignments.results.release", releaseresults: "assignments.results.release",
+    updatedetails: "assignments.content.edit", setresultsrelease: "assignments.results.release", releaseresults: "assignments.results.release", setsolutionreplays: "assignments.results.release",
     archive: "assignments.schedule.set", restore: "assignments.schedule.set", delete: "assignments.assignment.create", purge: "assignments.assignment.create",
     "*": "assignments.assignment.create"
   },

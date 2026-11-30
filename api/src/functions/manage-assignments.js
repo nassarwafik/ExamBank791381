@@ -39,7 +39,9 @@ const PREFIX="platform/assignments/",CLASS_PREFIX="platform/classes/",SUB_PREFIX
 const CONFLICT_MESSAGE="حدث تعارض مؤقت أثناء حفظ البيانات. حاول مرة أخرى.";
 const MAX_TITLE=200,MAX_INSTRUCTIONS=5000;
 // Phase 21G.2 — bump SUMMARY_VERSION whenever summary() changes shape: every cached summary is then recomputed once.
-const SUMMARY_VERSION=3;   // 2: + resultsRelease / resultsReleasedAt (21G.5); 3: + latePolicy (D5)
+const {solutionReplayCount}=require("../lib/solution-replays");   // SIM-2
+const {examActivityContext}=require("../lib/shared-finalization/assessmentActivityPolicy");   // SIM-2
+const SUMMARY_VERSION=4;   // 2: + resultsRelease / resultsReleasedAt (21G.5); 3: + latePolicy (D5); 4: + showSolutionReplays / solutionReplayCount (SIM-2)
 const {loadAssignmentSummaries}=require("../lib/assignment-summary-cache");
 // Read-only impact of deleting/archiving an assignment (Roadmap #7). submissionDocuments is the count of
 // stored submission blobs (authoritative for purge-blocking); the rest are derived from the parsed docs.
@@ -68,7 +70,7 @@ function parseDurationMinutes(v){
  if(n<1||n>1440)return {ok:false};
  return {ok:true,value:n};
 }
-function summary(a){return {assignmentId:a.assignmentId,classId:a.classId,className:a.className,title:a.title,instructions:a.instructions,status:a.status,openAt:a.openAt||"",dueAt:a.dueAt||"",sourceExamId:a.sourceExamId||"",sourceExamTitle:a.sourceExamTitle||"",questionCount:Number(a.questionCount||0),totalMarks:Number(a.totalMarks||0),maxAttempts:Math.max(1,Number(a.maxAttempts||1)),durationMinutes:Number(a.durationMinutes||0),attemptModelVersion:Number(a.attemptModelVersion||0),attemptPolicy:attemptPolicyOf(a),resultsRelease:releaseMode(a),resultsReleasedAt:String(a.resultsReleasedAt||""),latePolicy:latePolicyOf(a),...(a.source&&typeof a.source==="object"?{source:a.source}:{}),archivedAt:String(a.archivedAt||""),archivedBy:String(a.archivedBy||""),archivedFromStatus:String(a.archivedFromStatus||""),archiveReason:String(a.archiveReason||""),createdAt:a.createdAt||"",updatedAt:a.updatedAt||""}}
+function summary(a){return {assignmentId:a.assignmentId,classId:a.classId,className:a.className,title:a.title,instructions:a.instructions,status:a.status,openAt:a.openAt||"",dueAt:a.dueAt||"",sourceExamId:a.sourceExamId||"",sourceExamTitle:a.sourceExamTitle||"",questionCount:Number(a.questionCount||0),totalMarks:Number(a.totalMarks||0),maxAttempts:Math.max(1,Number(a.maxAttempts||1)),durationMinutes:Number(a.durationMinutes||0),attemptModelVersion:Number(a.attemptModelVersion||0),attemptPolicy:attemptPolicyOf(a),resultsRelease:releaseMode(a),resultsReleasedAt:String(a.resultsReleasedAt||""),latePolicy:latePolicyOf(a),showSolutionReplays:a.showSolutionReplays===true,solutionReplayCount:solutionReplayCount(a.examSnapshot),...(a.source&&typeof a.source==="object"?{source:a.source}:{}),archivedAt:String(a.archivedAt||""),archivedBy:String(a.archivedBy||""),archivedFromStatus:String(a.archivedFromStatus||""),archiveReason:String(a.archiveReason||""),createdAt:a.createdAt||"",updatedAt:a.updatedAt||""}}
 // `deps` is an optional dependency-injection seam for unit tests (production passes nothing, so the
 // real implementations are used). It does not change runtime behavior.
 async function handler(request,deps={},obs=null){
@@ -310,6 +312,34 @@ async function handler(request,deps={},obs=null){
    await rec(c,{actor:auth.user?.sub,action:action==="setresultsrelease"?"assignment.setResultsRelease":"assignment.releaseResults",targetType:"assignment",targetId:id,targetLabel:String(updated.title||""),details:{assignmentId:id,from:previous.mode,to:releaseMode(updated),released:!!updated.resultsReleasedAt}});
    // D4 (item 8) — results NEWLY released by hand: one «نتيجة جديدة» push to each student who submitted (bounded, never thrown).
    if(action==="releaseresults"&&b.released&&!previous.releasedAt)await notifyWithTimeout((deps.pushResultsReleased||pushResultsReleased)(c,updated,deps,obs));
+   return {status:200,jsonBody:{ok:true,assignment:summary(updated)}};
+  }
+  // Phase SIM-2 (D3) — setsolutionreplays {showSolutionReplays}: «إظهار الحل المتحرك» for this assignment (off by default). It only
+  // decides what students SEE once the results are released and the assignment is closed (api/src/lib/solution-replays.js), never a
+  // grade or an attempt. Refused when the exam has no valid moving solution, or is an official exam. Archived = read-only.
+  if(action==="setsolutionreplays"){
+   const id=String(b.assignmentId||"");if(!id)return {status:400,jsonBody:{ok:false,error:"assignmentId is required."}};
+   if(typeof b.showSolutionReplays!=="boolean")return {status:400,jsonBody:{ok:false,error:"showSolutionReplays must be true or false."}};
+   let previous=false,updated=null;
+   try{
+    updated=await mut(c,PREFIX+id+".json",current=>{
+     if(!current){const err=new Error("الواجب غير موجود.");err.httpStatus=404;throw err}
+     if(normalizeAssignmentStatus(current)==="archived"){const err=new Error("الواجب مؤرشف. استعده أولًا قبل تعديل إعداداته.");err.httpStatus=409;throw err}
+     previous=current.showSolutionReplays===true;
+     if(b.showSolutionReplays){
+      if(!solutionReplayCount(current.examSnapshot)){const err=new Error("لا يوجد في أسئلة هذا الواجب حل متحرك.");err.httpStatus=409;throw err}
+      if(examActivityContext(current.examSnapshot,current.activityContext)==="exam"){const err=new Error("لا يُعرض الحل المتحرك في امتحان رسمي.");err.httpStatus=409;throw err}
+      current.showSolutionReplays=true;
+     }else delete current.showSolutionReplays;
+     current.updatedAt=new Date().toISOString();
+     return current;
+    });
+   }catch(e){
+    if(e instanceof StorageConflictError)return {status:503,jsonBody:{ok:false,error:CONFLICT_MESSAGE}};
+    if(e?.httpStatus)return {status:e.httpStatus,jsonBody:{ok:false,error:e.message}};
+    throw e;
+   }
+   await rec(c,{actor:auth.user?.sub,action:"assignment.setSolutionReplays",targetType:"assignment",targetId:id,targetLabel:String(updated.title||""),details:{assignmentId:id,from:previous,to:updated.showSolutionReplays===true}});
    return {status:200,jsonBody:{ok:true,assignment:summary(updated)}};
   }
   // D5 (item 10) — setlatepolicy {latePolicy | null}: enable, change or remove the late window / deduction. It governs attempts that
