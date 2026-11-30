@@ -7,6 +7,7 @@
 //   • the building plan's palette offers the bed, which is added, turned and resized from the keyboard-free buttons;
 //   • DG18 (§31): the topology's palette offers «جهاز لوحي»; «نماذج جاهزة» narrows to what its search finds; «المخططات كلها» writes a
 //     real PDF (a page per diagram drawn, each a JPEG picture) and a real ZIP (a PNG per diagram, its CRC right), downloaded by the browser;
+//   • DG22 (§35): the PDF's pages carry their texts as an invisible layer (render mode 3) read back through its ToUnicode map;
 //   • no page error, no horizontal scroll of the page.
 //
 // Tools are measuring instruments, not project dependencies: PLAYWRIGHT_CORE_DIR (or the global `playwright`), CHROMIUM_PATH.
@@ -136,6 +137,12 @@ for (const [label, viewport, touch] of [["1280", { width: 1280, height: 900 }, f
   check(pdf.name === "مخططات-المشروع.pdf" && pdfText.startsWith("%PDF-1.4") && new RegExp("/Count " + drawn + " ").test(pdfText) && jpegs.length === drawn
     && jpegs.every(m => { const at = m.index + m[0].length; return pdf.bytes[at] === 0xff && pdf.bytes[at + 1] === 0xd8 && +m[1] > 300 && +m[2] > 200; }),
     "«المخططات كلها: ملف PDF»: " + drawn + " pages, each a real JPEG picture (" + jpegs.map(m => m[1] + "×" + m[2]).join(", ") + ")");
+  // DG22 — the PDF's invisible text layer: its characters through the font's ToUnicode map, each run put back in reading order
+  const cmap = new Map([...pdfText.matchAll(/<([0-9A-F]{4})> <([0-9A-F]+)>/g)].map(m => [m[1], String.fromCharCode(...m[2].match(/.{4}/g).map(h => parseInt(h, 16)))]));
+  const reading = t => /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/.test(t) ? (t.match(/[A-Za-z0-9](?:[A-Za-z0-9 .,:_\-\/+#@%]*[A-Za-z0-9])?|[\s\S]/gu) || []).reverse().join("") : t;
+  const layer = [...pdfText.matchAll(/Tm <([0-9A-F]*)> Tj/g)].map(m => reading((m[1].match(/.{4}/g) || []).map(c => cmap.get(c) || "?").join("")));
+  check(/BT 3 Tr/.test(pdfText) && pdfText.includes("/ToUnicode") && layer.includes("طوبولوجيا الشبكة") && layer.includes("Tablet1") && layer.includes("مخطط مبنى إداري"),
+    "DG22: the PDF carries its texts as an invisible, searchable layer (" + layer.length + " texts, e.g. «" + layer.slice(0, 3).join("»، «") + "»)");
   const zip = await fetchDownload("diagram-pack-zip");
   const z = zip.bytes, end = z.length - 22, count = z.readUInt16LE(end + 10);
   let at = z.readUInt32LE(end + 16), pngs = 0;
