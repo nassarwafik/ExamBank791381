@@ -8,9 +8,11 @@ export const TRACE_FIXED: readonly TraceFixedId[] = ["step", "line", "call", "de
 export const TRACE_FIXED_NAMES: Record<TraceFixedId, string> = { step: "الخطوة", line: "السطر", call: "الاستدعاء", depth: "العمق", cond: "الشرط", ret: "تُعيد", out: "الناتج" };
 /** change: a row when a shown column changed (in the same call), a condition was tested, something printed or a value returned;
  *  step: a row for every step of the method; loop: a row for every test of a loop's condition (while / for / do … while). */
-export type TraceRowMode = "change" | "step" | "loop";
-export const TRACE_ROW_MODES: readonly TraceRowMode[] = ["change", "step", "loop"];
-export const TRACE_ROW_NAMES: Record<TraceRowMode, string> = { change: "عند تغيّر قيمة", step: "كل خطوة", loop: "كل دورة" };
+/** V25 R1 — descent: a called method's calls as a recursion is traced on paper — a row when each call begins (its parameters) and a
+ *  row when it returns (its value), in the order they happen. */
+export type TraceRowMode = "change" | "step" | "loop" | "descent";
+export const TRACE_ROW_MODES: readonly TraceRowMode[] = ["change", "step", "loop", "descent"];
+export const TRACE_ROW_NAMES: Record<TraceRowMode, string> = { change: "عند تغيّر قيمة", step: "كل خطوة", loop: "كل دورة", descent: "النزول والصعود (كل استدعاء)" };
 /** One column of values: `text` read in the frame of `method` (the table's own method, or one that called it). */
 export type TraceColumn = { method: string; text: string; title?: string; on: boolean };
 export type TraceTableSpec = { v: 1; method: string; columns: TraceColumn[]; hide: TraceFixedId[]; rows: TraceRowMode };

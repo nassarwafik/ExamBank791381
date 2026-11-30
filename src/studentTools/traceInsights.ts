@@ -431,6 +431,8 @@ export type TraceRow = {
   /** V16, a called method only: which call of it this is (1, 2, … in the order the calls began), how deep the call stack is
    *  (0 = the method the run starts in), and the value it returns on the step it returns (null on any other step). */
   call: number; depth: number; ret: string | null;
+  /** V25 R1, rows «النزول والصعود» only: the call begins here (↓) or returns here (↑). */
+  phase?: "enter" | "return";
 };
 /** V22: `columns` the header of each shown column (`Main.total` for a column of another method), `titles` the user's title of each
  *  (or null), `show` the fixed columns shown (call, depth and «تُعيد» only for a called method), `rowMode` when a row is added. */
@@ -594,7 +596,8 @@ export function traceTableWith(trace: DsTrace, upTo: number, spec: TraceTableSpe
     const s = trace.steps[k];
     if (!runsIn(s, name)) continue;
     const id = topOf(s)!.call ?? -1;
-    if (!ordinal.has(id)) ordinal.set(id, ordinal.size + 1);
+    const begins = !ordinal.has(id);
+    if (begins) ordinal.set(id, ordinal.size + 1);
     const last = lastOf.get(id) ?? null;
     const row = cols.map(c => columnValue(c, s, name));
     const printed = s.out.slice(k > 0 ? trace.steps[k - 1].out.length : 0);
@@ -604,13 +607,15 @@ export function traceTableWith(trace: DsTrace, upTo: number, spec: TraceTableSpe
     let keep: boolean;
     if (spec.rows === "step") keep = true;
     else if (spec.rows === "loop") keep = !!test && LOOP_LINE.test(trace.lines[s.line - 1] ?? "");
+    else if (spec.rows === "descent") keep = begins || ret !== null;
     else {
       const nothing = last ? !changed.some(Boolean) : row.every(c => c === null);   // a first row with no value yet is no row
       keep = !nothing || !!test || !!printed || ret !== null;
     }
     if (!keep) continue;
     if (rows.length >= TRACE_TABLE_MAX) { clipped = true; break; }
-    rows.push({ step: k, line: s.line, cells: row, changed: last ? changed : row.map(c => c !== null), test, printed, call: ordinal.get(id)!, depth: s.frames.length - 1, ret });
+    rows.push({ step: k, line: s.line, cells: row, changed: last ? changed : row.map(c => c !== null), test, printed, call: ordinal.get(id)!, depth: s.frames.length - 1, ret,
+      ...(spec.rows === "descent" ? { phase: begins ? "enter" as const : "return" as const } : {}) });
     lastOf.set(id, row);
   }
   return { method: name, called, columns: cols.map(c => columnHeader(c, name)), titles: cols.map(c => c.title ?? null), show, rows, clipped, rowMode: spec.rows };

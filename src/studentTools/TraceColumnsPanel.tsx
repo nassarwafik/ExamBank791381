@@ -49,7 +49,7 @@ export default function TraceColumnsPanel({ spec, missing, called, onChange, onR
       </fieldset>
       <label className="lab-trace-speed">متى يُضاف سطر
         <select value={spec.rows} onChange={e => onChange({ ...spec, rows: e.target.value as TraceRowMode })} data-testid="lab-tt-rows">
-          {TRACE_ROW_MODES.map(m => <option key={m} value={m}>{TRACE_ROW_NAMES[m]}</option>)}
+          {TRACE_ROW_MODES.filter(m => m !== "descent" || called || spec.rows === "descent").map(m => <option key={m} value={m}>{TRACE_ROW_NAMES[m]}</option>)}
         </select>
       </label>
       <button type="button" className="learning-trace-btn" onClick={onReset}>استعد المقترح</button>

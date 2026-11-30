@@ -313,9 +313,10 @@ function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = 
                 <tbody>
                   {table.rows.map(r => (
                     <tr key={r.step} className={r.step === at ? "is-current" : undefined} aria-current={r.step === at ? "step" : undefined} onClick={() => move(r.step)}>
-                      {table.show.step && <td><button type="button" className="lab-tt-go" onClick={e => { e.stopPropagation(); move(r.step); }} aria-label={"انتقل إلى الخطوة " + (r.step + 1)}>{r.step + 1}</button></td>}
+                      {table.show.step && <td><button type="button" className="lab-tt-go" onClick={e => { e.stopPropagation(); move(r.step); }} aria-label={"انتقل إلى الخطوة " + (r.step + 1)}>{r.step + 1}</button>
+                        {r.phase && <span className={"lab-tt-phase is-" + r.phase} title={r.phase === "enter" ? "يبدأ الاستدعاء" : "يعود الاستدعاء"}>{r.phase === "enter" ? "↓" : "↑"}</span>}</td>}
                       {table.show.line && <td dir="ltr">{r.line}</td>}
-                      {table.show.call && <td dir="ltr" className="lab-tt-call">#{r.call}</td>}
+                      {table.show.call && <td dir="ltr" className="lab-tt-call" style={r.phase ? { paddingInlineStart: (0.5 + r.depth * 0.9) + "em" } : undefined}>#{r.call}</td>}
                       {table.show.depth && <td dir="ltr">{r.depth}</td>}
                       {r.cells.map((c, j) => <td key={j} dir="ltr" className={r.changed[j] && c !== null ? "is-changed" : undefined}>{c ?? ""}</td>)}
                       {table.show.cond && <td dir="ltr" className={r.test ? (r.test.value ? "is-true" : "is-false") : undefined}>{r.test ? (r.test.withValues ?? r.test.text) + " → " + (r.test.value ? "true" : "false") : ""}</td>}
