@@ -35,19 +35,64 @@ export type DsStatics = { name: string; vars: [string, DsVal][] };
 export type DsStep = { line: number; note: string; frames: DsFrame[]; objs: DsObj[]; out: string; error: boolean; pause?: boolean; ret?: string; evals?: [string, string][]; statics?: DsStatics[] };
 /** `pointers` (V5, rich only): the [array, index] pairs the program writes as a[i] — the drawing marks the cell i points at. */
 /** V9: a pointer may be [array, row, column] (a[i, j]); `digits` = [variable, base] — a number the program takes apart (n % 10, n / 10). */
-/** CE7: an index is a plain name «i» or a name and a whole number 1..99 — «j+1», «i-1» (a[j + 1], a[i - 1]; see `indexOf`). */
+/** CE7 / CE8a: an index is a name «i», or an expression «j+1», «n-i-1», «(lo+hi)/2» (see `parseIndex`, `indexOf`). */
 export type DsTrace = { lines: string[]; given?: string; stdin?: string; steps: DsStep[]; pointers?: string[][]; digits?: [string, number][]; calls?: DsCallSite[] };
 
-/** CE7 (docs/enterprise-csharp-editor-review-ce.md §17): the index of a pointer as the recorder writes it — «i», «j+1» or «i-1» (no
- *  spaces; the number 1..99, no leading zero). */
-export const INDEX_TOKEN = /^([A-Za-z_][A-Za-z0-9_]{0,40})(?:([+-])([1-9][0-9]?))?$/;
-/** The cell an index points at in this method: the variable's whole-number value, plus or minus the number; null when the variable
- *  is missing or not a whole number, or the token is not an index. */
-export function indexOf(token: string, vars: Map<string, DsVal>): number | null {
-  const m = INDEX_TOKEN.exec(token);
-  const v = m ? vars.get(m[1]) : undefined;
-  if (!m || v?.t !== "v" || !/^-?\d{1,15}$/.test(v.s)) return null;
-  return Number(v.s) + (m[2] === "+" ? Number(m[3]) : m[2] === "-" ? -Number(m[3]) : 0);
+/** CE7 / CE8a (docs/enterprise-csharp-editor-review-ce.md §17, §18): the index of a pointer as the recorder writes it, without spaces —
+ *  a name «i», «j+1» (CE7), or a wider expression «i+j», «n-i-1», «(lo+hi)/2», «a.Length-1» (CE8a): names, whole numbers 0..9999 (no
+ *  leading zero), + - * / %, parentheses and name.Length / name.Count; at most 40 characters, 15 parts, and at least one name. */
+export type IndexNode = { k: "n"; v: number } | { k: "v"; name: string; len: boolean } | { k: "op"; op: "+" | "-" | "*" | "/" | "%"; l: IndexNode; r: IndexNode };
+export function parseIndex(token: string): IndexNode | null {
+  if (typeof token !== "string" || token.length < 1 || token.length > 40) return null;
+  let p = 0, names = 0, parts = 0;
+  const factor = (): IndexNode | null => {
+    if (++parts > 15) return null;
+    if (token[p] === "(") { p++; const e = expr(); if (!e || token[p] !== ")") return null; p++; return e; }
+    const rest = token.slice(p);
+    let m = /^(?:0|[1-9][0-9]{0,3})(?![0-9A-Za-z_.])/.exec(rest);
+    if (m) { p += m[0].length; return { k: "n", v: Number(m[0]) }; }
+    m = /^([A-Za-z_][A-Za-z0-9_]{0,40})(\.(?:Length|Count))?(?![A-Za-z0-9_.(])/.exec(rest);
+    if (m) { p += m[0].length; names++; return { k: "v", name: m[1], len: m[2] !== undefined }; }
+    return null;
+  };
+  const level = (next: () => IndexNode | null, ops: string): IndexNode | null => {
+    let l = next();
+    while (l && p < token.length && ops.includes(token[p])) {
+      const op = token[p++] as "+" | "-" | "*" | "/" | "%";
+      const r = next();
+      if (!r) return null;
+      l = { k: "op", op, l, r };
+    }
+    return l;
+  };
+  const term = () => level(factor, "*/%");
+  const expr = (): IndexNode | null => level(term, "+-");
+  const e = expr();
+  return e && p === token.length && names > 0 ? e : null;
+}
+/** The cell an index points at in this method, computed as C# does (/ toward zero; % takes the left side's sign). `objs`: this step's
+ *  objects, for a.Length / list.Count — only an array or a set the drawing did not clip. null when anything is not known for sure:
+ *  the token is not an index, a variable is missing or not a whole number, ÷ 0, a value beyond ±10⁹. */
+export function indexOf(token: string, vars: Map<string, DsVal>, objs?: readonly DsObj[]): number | null {
+  const t = parseIndex(token);
+  if (!t) return null;
+  const ev = (n: IndexNode): number | null => {
+    if (n.k === "n") return n.v;
+    if (n.k === "v") {
+      const v = vars.get(n.name);
+      if (!n.len) return v?.t === "v" && /^-?\d{1,15}$/.test(v.s) ? Number(v.s) : null;
+      if (v?.t === "ref") {
+        const o = objs?.find(x => x.id === v.id);
+        return o && (o.k === "array" || o.k === "set") && o.items.length < DS_LIMITS.items ? o.items.length : null;
+      }
+      return v?.t === "v" && /^"[^"\\]*"$/.test(v.s) && v.s.length < DS_LIMITS.text ? [...v.s.slice(1, -1)].length : null;
+    }
+    const a = ev(n.l), b = ev(n.r);
+    if (a === null || b === null) return null;
+    const r = n.op === "+" ? a + b : n.op === "-" ? a - b : n.op === "*" ? a * b : b === 0 ? null : n.op === "/" ? Math.trunc(a / b) : a % b;
+    return r === null || !Number.isSafeInteger(r) || Math.abs(r) > 1e9 ? null : r === 0 ? 0 : r;
+  };
+  return ev(t);
 }
 
 export const DS_LIMITS = { lines: 120, steps: 260, objs: 80, items: 40, text: 80, frames: 40, vars: 30 } as const;
@@ -176,7 +221,7 @@ export function readDsTrace(config: unknown, limits: { steps: number; lines: num
   let pointers: string[][] | undefined;
   if (c.pointers !== undefined) {
     if (!rich || !Array.isArray(c.pointers) || c.pointers.length > 20 || !c.pointers.every(p => Array.isArray(p) && (p.length === 2 || p.length === 3)
-      && ident(p[0]) && p.slice(1).every(i => isStr(i) && INDEX_TOKEN.test(i)))) return null;
+      && ident(p[0]) && p.slice(1).every(i => isStr(i) && parseIndex(i) !== null))) return null;
     pointers = c.pointers as string[][];
   }
   let digits: [string, number][] | undefined;   // V9
@@ -274,7 +319,7 @@ export function sceneOf(frames: DsFrame[], objs: DsObj[], pointers?: string[][])
   frames.forEach((f, fi) => {
     const vars = new Map(f.vars);
     for (const [a, i] of (pointers ?? []).filter(p => p.length === 2)) {
-      const arr = vars.get(a), at = indexOf(i, vars);
+      const arr = vars.get(a), at = indexOf(i, vars, objs);
       if (arr?.t !== "ref" || at === null) continue;
       const target = byId.get(arr.id);
       if (target?.k !== "array") continue;
@@ -344,7 +389,7 @@ export function extrasOf(step: DsStep, pointers?: string[][], digits?: [string, 
     let mark: DsGrid["mark"] = null;
     for (const p of pointers ?? []) {
       if (p.length !== 3 || !labels.includes(p[0])) continue;
-      const r = indexOf(p[1], vars), c = indexOf(p[2], vars);
+      const r = indexOf(p[1], vars, step.objs), c = indexOf(p[2], vars, step.objs);
       if (r !== null && c !== null && r >= 0 && c >= 0 && r < o.rows.length && c < (o.rows[r]?.length ?? 0)) { mark = { r, c, names: p[1] + ", " + p[2] }; break; }
     }
     return { id: o.id, type: o.type, rows: o.rows, labels, mark };
@@ -356,7 +401,7 @@ export function extrasOf(step: DsStep, pointers?: string[][], digits?: [string, 
     if (v?.t !== "v" || v.s.length < 2 || v.s[0] !== '"' || v.s[v.s.length - 1] !== '"') continue;
     const chars = [...v.s.slice(1, -1)].slice(0, DS_LIMITS.items);
     const marks = (pointers ?? []).filter(q => q.length === 2 && q[0] === p[0]).flatMap(q => {
-      const at = indexOf(q[1], vars);
+      const at = indexOf(q[1], vars, step.objs);
       return at !== null && at >= 0 && at <= chars.length ? [{ name: q[1], at, top: true }] : [];
     });
     texts.push({ name: p[0], chars, marks });

@@ -6,6 +6,7 @@ import type { CodeExecutionResult } from "../codingContract";
 import { CSharpToolRunError, type CSharpToolRunner, type LabDownload } from "./csharpToolRun";
 import type { LabTraceResult } from "./labTrace";
 import { RUN_IDLE, runReducer, type RunWhat } from "./csharpRunState";
+import { followLines } from "./breakpointLines";
 
 // Visual lab V3: the recorded run is drawn by the course's trace view, in its own lazy chunk (only when «تشغيل مرئي» is used).
 const LabTraceView = lazy(() => import("./LabTraceView"));
@@ -104,6 +105,8 @@ export default function CSharpEditorTool({ runner, full = false, draftKey }: Pro
   const [editorOpen, setEditorOpen] = useState(true);
   const [breakpoints, setBreakpoints] = useState<ReadonlySet<number>>(new Set());   // CE3: the program's and the player's
   const [shownLine, setShownLine] = useState<number | null>(null);                 // CE3: the line the player shows
+  /** CE8b (§18): every change of the program goes here — each breakpoint follows its line of code (breakpointLines.ts). */
+  const changeSource = (next: string) => { setBreakpoints(b => followLines(source, next, b)); setSource(next); };
   const [ranSource, setRanSource] = useState<string | null>(null);                 // CE2: the program the last run was given
   const [reveal, setReveal] = useState<(EditorPlace & { id: number }) | null>(null);
   const programId = useId();
@@ -182,7 +185,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey }: Pro
   // CE5 — the program replaced (a file, an example, a cleared draft): undoable once
   const replaceProgram = (p: CSharpProgram, what: string, note: string) => {
     setUndo({ source, stdin, what });
-    setSource(p.source); setStdin(p.stdin); setCopied(""); setFilesNote(note);
+    changeSource(p.source); setStdin(p.stdin); setCopied(""); setFilesNote(note);
   };
   const openFile = async (file: File | undefined) => {
     if (!file) return;
@@ -214,7 +217,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey }: Pro
           onChange={e => { void openFile(e.target.files?.[0]); e.target.value = ""; }} />
         <button type="button" className="stt-btn" onClick={() => { clearDraft(draftKey); replaceProgram({ source: STARTER, stdin: "" }, "مسح المسودّة", "مُسحت المسودّة من هذا الجهاز."); }}
           disabled={source === STARTER && !stdin}>مسح المسودّة</button>
-        {undo && <button type="button" className="stt-btn" onClick={() => { setSource(undo.source); setStdin(undo.stdin); setFilesNote("تراجعتَ عن " + undo.what + "."); setUndo(null); }}>تراجع عن {undo.what}</button>}
+        {undo && <button type="button" className="stt-btn" onClick={() => { changeSource(undo.source); setStdin(undo.stdin); setFilesNote("تراجعتَ عن " + undo.what + "."); setUndo(null); }}>تراجع عن {undo.what}</button>}
       </div>
       <div className="stt-row stt-cs-actions">
         <label className="stt-cs-field stt-cs-name">
@@ -270,7 +273,8 @@ export default function CSharpEditorTool({ runner, full = false, draftKey }: Pro
   const result = state.kind === "done" ? state.result : null;
   // CE6d (§16): on this device the lab COUNTS how the program used its input — said plainly; elsewhere (the server's Runner) the old
   // guess from the text stays (a run-time error, no input written, a Console.Read in the code)
-  const use = result?.input;
+  // CE8d (§18): a visual run says it too, while the program and its input are the ones recorded
+  const use = result?.input ?? (traced && !stale ? traced.result.input : undefined);
   const inputNote = !use || use.chars ? null
     : use.missed > 0 ? { warn: true, text: "طلب البرنامج سطر مدخلات لم يُكتب: قرأ " + use.read + " من " + use.lines + "، ثم طلب سطرًا آخر." }
       : use.lines > use.read ? { warn: false, text: "قرأ البرنامج " + use.read + " من " + use.lines + " أسطر المدخلات؛ الباقي لم يُستعمل." }
@@ -294,7 +298,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey }: Pro
         </button>
       )}
       <div id={programId} className="stt-cs-program" hidden={showing && !editorOpen} data-testid="csharp-editor-program">
-        <CodingEditor value={source} onChange={v => { setSource(v); setCopied(""); }} language="csharp" label="كود C#" maxBytes={SOURCE_MAX_BYTES} minRows={full ? 24 : 10}
+        <CodingEditor value={source} onChange={v => { changeSource(v); setCopied(""); }} language="csharp" label="كود C#" maxBytes={SOURCE_MAX_BYTES} minRows={full ? 24 : 10}
           onRun={onRunKey} lineMarks={lineMarks} errors={canRun ? errors : undefined} reveal={reveal ?? undefined} />
       </div>
       <div className="stt-row stt-cs-actions">
@@ -329,7 +333,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey }: Pro
               <button type="button" className="stt-btn is-stop" onClick={stop} data-testid="csharp-stop" title="يوقف البرنامج الآن، مثل حلقة لا تنتهي">إيقاف</button>
             )}
             <button type="button" className="stt-btn" onClick={() => { ctrl.current?.abort(); dispatch({ type: "clear" }); }} disabled={state.kind === "idle"}>مسح الناتج</button>
-            <button type="button" className="stt-btn" onClick={() => { setSource(STARTER); }} disabled={source === STARTER}>إعادة القالب</button>
+            <button type="button" className="stt-btn" onClick={() => { changeSource(STARTER); }} disabled={source === STARTER}>إعادة القالب</button>
           </div>
           {showing && <div ref={setDock} className="stt-cs-dock" />}
           </div>
@@ -343,7 +347,10 @@ export default function CSharpEditorTool({ runner, full = false, draftKey }: Pro
           {(state.kind === "done" || state.kind === "traced") && state.ms !== undefined && (
             <p className="stt-hint" data-testid="csharp-timing">
               استغرق {took(state.ms)} من الضغط إلى النتيجة{onDevice ? " (مع الترجمة على جهازك)" : " (مع الترجمة والانتقال إلى المشغّل)"}
-              {state.kind === "done" && state.result.status !== "compile-error" && state.result.durationMs !== undefined ? "، وعمل البرنامج نفسه " + took(state.result.durationMs) : ""}.
+              {state.kind === "done" && state.result.compileMs !== undefined ? "، منها الترجمة " + took(state.result.compileMs) : ""}
+              {state.kind === "traced" && state.result.compileMs !== undefined ? "، منها الترجمة " + took(state.result.compileMs) : ""}
+              {state.kind === "done" && state.result.status !== "compile-error" && state.result.durationMs !== undefined ? "، وعمل البرنامج نفسه " + took(state.result.durationMs) : ""}
+              {state.kind === "traced" && state.result.status !== "compile-error" && state.result.runMs !== undefined ? "، والتشغيل مع تسجيل الخطوات " + took(state.result.runMs) : ""}.
             </p>
           )}
           {inputNote && <p className={inputNote.warn ? "stt-cs-hint" : "stt-hint"} data-testid="csharp-input-use">{inputNote.text}</p>}

@@ -173,7 +173,7 @@ describe("V3 — the transport and who gets it", () => {
     fromLab({ type: "lab-ready" });
     await waitFor(() => expect(post).toHaveBeenCalled());
     const [msg] = post.mock.calls[0] as unknown as [Record<string, unknown>];
-    expect(msg).toMatchObject({ type: "trace", source: SOURCE, stdin: "", library: "public class Stack<T> { }", options: "{\"rich\":true,\"offsets\":true}" });   // V5: every visual run is recorded rich (CE7: with offsets, a[j + 1])
+    expect(msg).toMatchObject({ type: "trace", source: SOURCE, stdin: "", library: "public class Stack<T> { }", options: "{\"rich\":true,\"offsets\":true,\"exprs\":true}" });   // V5: every visual run is recorded rich (CE7 / CE8a: offsets, exprs)
     expect(Object.keys(msg).sort()).toEqual(["id", "library", "options", "source", "stdin", "type"]);   // no session, no course id
     fromLab({ type: "result", id: msg.id, result: { ...LAB, stdout: "FORGED" } }, { origin: "https://evil.example" });   // not the lab
     fromLab({ type: "result", id: msg.id, result: LAB });
