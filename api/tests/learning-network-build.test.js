@@ -157,6 +157,16 @@ describe("POST /api/learning-study/791381/attempt — «ابنِ الشبكة: �
   const ospf = m30.lessons.flatMap(l => l.pages).flatMap(p => p.blocks).find(b => b.id === LACT).config.solution;
   const lSeed = () => createMemoryContainer({ [USR("u1")]: student("u1", "cA"), [CLS("cA")]: room("cA", ["791381-m30"]) });
   const lAttempt = (deps, response) => handler({ method: "POST", url: "https://x/api/learning-study", headers: { get: () => null }, params: { courseId: CID, action: "attempt" }, json: async () => ({ pageId: LPAGE, activityId: LACT, response }) }, deps);
+  it("CLI-R2: the server's lab judge replays router grammar 2 — `interface range` reaches the verdict; the same lines without the marker keep grammar 1", () => {
+    const g2 = acts => acts.map(x => (x.type === "router.command" ? { ...x, grammar: 2 } : x));
+    const shutRange = gram => ["configure terminal", "interface range g0/0-1", "shutdown", "end"].map(command => ({ type: "router.command", deviceId: "r1", command, ...(gram === 2 ? { grammar: 2 } : {}) }));
+    const judge = actions => evaluateNetworkBuild(lentry.key, { kind: "network-build", config: ospf.config, actions });
+    expect(judge(g2(ospf.actions))).toMatchObject({ status: "judged", correct: true });
+    // R1's g0/0 is PC1's link: shut through a grammar-2 range, the ping goal fails on the server
+    expect(judge([...g2(ospf.actions), ...shutRange(2)])).toMatchObject({ status: "judged", correct: false, parts: { ping: false } });
+    // the same lines in grammar 1: the range is refused and `shutdown` cannot run in global mode — the network still works
+    expect(judge([...ospf.actions, ...shutRange(1)])).toMatchObject({ status: "judged", correct: true });
+  });
   it("the key is a lab key; a network without OSPF on R2 is wrong goal by goal; the OSPF solution is completed once (m30 1/8 → 3 points)", async () => {
     expect(lentry.key.rules).toEqual({ kinds: ["router", "pc"], lab: true });
     expect(lentry.key.checks.map(c => c.kind)).toEqual(["build.link", "lab.route", "lab.route", "lab.reach"]);

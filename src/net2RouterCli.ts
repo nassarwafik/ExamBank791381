@@ -6,6 +6,13 @@
 // `ip dhcp pool` with network / default-router / dns-server), passwords and console / VTY lines, and the show family: running-config,
 // ip interface brief (incl. sub-interfaces), ip route (connected + local), ip dhcp pool, ip dhcp binding. Link status and DHCP bindings
 // are operational facts supplied read-only by the network engine. Routing protocols, static routes, NAT and ACLs are refused.
+//
+// CLI-R2 adds a SECOND GRAMMAR, chosen per stored action (`router.command` with `grammar: 2`; an action without it is grammar 1, frozen
+// byte-for-byte by src/net2RouterGrammar1Freeze.test.ts so every answer stored before CLI-R2 replays and grades exactly as it did):
+//   • `interface range g0/0-1`, `int range gi0/0 - 3`, `interface range GigabitEthernet0/0 - 1, g0/3` (physical ports only) — the prompt
+//     becomes (config-if-range)# and `ip address`, `no ip address`, `shutdown`, `no shutdown` run on each port of the range, in order;
+//   • a checked suggestion («هل تقصد…؟») on an unknown or invalid line (net2CliCommon.suggestCommand).
+import { commandVocabulary, parsePortRange, suggestCommand, type PortNaming } from "./net2CliCommon";
 import { ROUTER_PORTS, displayRouterInterface, networksOverlap, normalizeRouterInterfaceName } from "./routerCliEngine";
 import { isValidHostname } from "./networkCliEngine";
 import {
@@ -21,7 +28,14 @@ export type Net2RouterIf = { ipAddress?: string; subnetMask?: string; shutdown?:
 export type Net2SubIf = { vlan?: number; native?: boolean; ipAddress?: string; subnetMask?: string; shutdown?: boolean };
 export type Net2DhcpPool = { network?: string; mask?: string; defaultRouter?: string; dns?: string };
 export type Net2RouterState = { v: 2; device: "router"; hostname: string; interfaces: Record<string, Net2RouterIf>; subinterfaces: Record<string, Net2SubIf>; dhcp: { excluded: [string, string][]; pools: Record<string, Net2DhcpPool> }; security: Net2Passwords };
-export type Router2Session = { state: Net2RouterState; mode: RouterMode2; selectedInterface?: string; selectedPool?: string; selectedLine?: "con" | "vty" };
+/** The grammar of one stored `router.command`: 1 (no `grammar` field — frozen) or 2 (CLI-R2: `interface range`, suggestions). */
+export type RouterGrammar = 1 | 2;
+export const ROUTER_GRAMMAR_LATEST = 2 as const;
+/** A session inside `interface range …` is interface mode with a selected range (navigation only, rebuilt by replay). */
+export type Router2Session = { state: Net2RouterState; mode: RouterMode2; selectedInterface?: string; selectedRange?: string[]; selectedPool?: string; selectedLine?: "con" | "vty" };
+/** The mode name the terminal shows for a session inside `interface range …` (net2Modes); the session's mode stays "interface". */
+export const ROUTER2_RANGE_MODE = "interface-range";
+export const ROUTER2_RANGE_MODE_LABEL = "وضع إعداد مجموعة منافذ (Interface range configuration)";
 export type Router2Context = { linkUp?: (port: string) => boolean; bindings?: readonly { address: string; mac: string; pool: string }[] };
 
 export const isPoolName = (v: unknown): v is string => typeof v === "string" && v.length >= 1 && v.length <= NET2_ROUTER_LIMITS.poolNameChars && /^[A-Za-z0-9_-]+$/.test(v) && !FORBIDDEN_KEYS.has(v);
@@ -73,7 +87,10 @@ export function canonicalRouterState(s: Net2RouterState): Net2RouterState {
 }
 export const createRouterState2 = (hostname = "Router"): Net2RouterState => canonicalRouterState({ v: 2, device: "router", hostname, interfaces: {}, subinterfaces: {}, dhcp: { excluded: [], pools: {} }, security: {} });
 export const createRouterSession2 = (state: Net2RouterState): Router2Session => ({ state: canonicalRouterState(state), mode: "user" });
-export const routerPrompt2 = (s: Pick<Router2Session, "state" | "mode">): string => s.state.hostname + ROUTER2_MODE_SUFFIX[s.mode];
+export const routerPrompt2 = (s: Pick<Router2Session, "state" | "mode" | "selectedRange">): string => s.state.hostname + (s.selectedRange ? "(config-if-range)#" : ROUTER2_MODE_SUFFIX[s.mode]);
+const ROUTER_PORT_NAMING: PortNaming = { normalize: normalizeRouter2Interface, isPort: n => ROUTER_PORTS.includes(n), sort: names => [...names].sort((a, b) => ROUTER_PORTS.indexOf(a) - ROUTER_PORTS.indexOf(b)) };
+/** The physical ports of an `interface range` argument on this router (net2CliCommon.parsePortRange on g0/0–g0/3). */
+export const parseRouterInterfaceRange = (rest: readonly string[]): string[] | null => parsePortRange(rest, ROUTER_PORT_NAMING);
 /** Every addressed L3 interface (physical or sub-interface) with its network — for overlap checks, routing and DHCP. */
 export function routerAddresses(st: Net2RouterState): { name: string; ipAddress: string; subnetMask: string }[] {
   const out: { name: string; ipAddress: string; subnetMask: string }[] = [];
@@ -144,14 +161,15 @@ export function router2IfUp(st: Net2RouterState, name: string, linkUp: (port: st
 type Show = "running-config" | "ip-interface-brief" | "ip-route" | "dhcp-pool" | "dhcp-binding";
 type Cmd =
   | { id: "help" } | { id: "enable" } | { id: "disable" } | { id: "configure-terminal" } | { id: "exit" } | { id: "end" } | { id: "hostname"; name: string }
-  | { id: "interface"; name: string } | { id: "ip-address"; address: string; mask: string } | { id: "no-ip-address" } | { id: "shutdown" } | { id: "no-shutdown" }
+  | { id: "interface"; name: string } | { id: "interface-range"; names: string[] } | { id: "ip-address"; address: string; mask: string } | { id: "no-ip-address" } | { id: "shutdown" } | { id: "no-shutdown" }
   | { id: "encapsulation"; vlan: number; native: boolean }
   | { id: "excluded"; on: boolean; from: string; to: string } | { id: "pool"; on: boolean; name: string } | { id: "network"; network: string; mask: string } | { id: "default-router"; address: string } | { id: "dns-server"; address: string }
   | { id: "enable-password"; value: string } | { id: "enable-secret"; value: string } | { id: "no-enable-password" } | { id: "no-enable-secret" } | { id: "service-encryption"; on: boolean }
   | { id: "line"; line: "con" | "vty" } | { id: "line-password"; value: string } | { id: "login"; on: boolean }
   | { id: "show"; what: Show };
 type Arg = Cmd | { incomplete: string } | { invalid: string };
-type Spec = { id: Cmd["id"]; kw: readonly (readonly string[])[]; modes: readonly RouterMode2[]; syntax: string; args: (rest: string[]) => Arg };
+/** `grammar`: the first grammar that knows the command (absent = every grammar). */
+type Spec = { id: Cmd["id"]; kw: readonly (readonly string[])[]; modes: readonly RouterMode2[]; syntax: string; args: (rest: string[]) => Arg; grammar?: RouterGrammar };
 const CONFIG: readonly RouterMode2[] = ["global", "interface", "subif", "dhcp", "line"];
 const NOT_USER: readonly RouterMode2[] = ["privileged", ...CONFIG];
 const ALL: readonly RouterMode2[] = ["user", ...NOT_USER];
@@ -179,6 +197,10 @@ export const ROUTER2_COMMANDS: readonly Spec[] = Object.freeze([
   { id: "end", kw: [["end"]], modes: ALL, syntax: "end", args: none({ id: "end" }) },
   { id: "exit", kw: [["exit"]], modes: ALL, syntax: "exit", args: none({ id: "exit" }) },
   { id: "hostname", kw: [["hostname"]], modes: ["global"], syntax: "hostname <name>", args: one("a device name", t => (isValidHostname(t) ? { id: "hostname", name: t } : { invalid: "hostname contains one or more illegal characters" })) },
+  {
+    id: "interface-range", grammar: 2, kw: [["interface", "range"], ["int", "range"]], modes: ["global", ...IFMODES, "dhcp", "line"], syntax: "interface range GigabitEthernet0/0-0/3 - <last> [, ...]",
+    args: rest => { if (!rest.length) return { incomplete: "a port range (e.g. g0/0-1) is required" }; const names = parseRouterInterfaceRange(rest); return names ? { id: "interface-range", names } : { invalid: "invalid interface range: " + rest.join(" ") + " (physical ports of this router only, e.g. g0/0-1)" }; }
+  },
   { id: "interface", kw: [["interface"], ["int"]], modes: ["global", ...IFMODES, "dhcp", "line"], syntax: "interface GigabitEthernet0/0-0/3[.<1-4094>]", args: rest => { if (!rest.length) return { incomplete: "an interface name is required" }; const n = normalizeRouter2Interface(rest.join("")); return n ? { id: "interface", name: n } : { invalid: "invalid interface: " + rest.join(" ") + " does not exist on this router" }; } },
   {
     id: "encapsulation", kw: [["encapsulation"]], modes: ["subif"], syntax: "encapsulation dot1Q <vlan-id> [native]",
@@ -243,7 +265,8 @@ const NOT_SUPPORTED: readonly { match: (t: string[]) => boolean; text: string; h
 const tokenize = (raw: string) => raw.replace(/\s+/g, " ").trim().split(" ").filter(Boolean);
 const startsWith = (tokens: string[], seq: readonly string[]) => seq.length <= tokens.length && seq.every((k, i) => tokens[i].toLowerCase() === k);
 type Parse = { kind: "empty" } | { kind: "refused"; detail: string } | { kind: "unknown" } | { kind: "not-supported"; detail: string; hint: string } | { kind: "incomplete" | "invalid"; detail: string; syntax: string } | { kind: "ok"; cmd: Cmd; spec: Spec; viaDo: boolean };
-export function parseRouterCommand(raw: unknown): Parse {
+const known = (spec: Spec, grammar: RouterGrammar) => (spec.grammar ?? 1) <= grammar;
+export function parseRouterCommand(raw: unknown, grammar: RouterGrammar = 1): Parse {
   if (typeof raw !== "string") return { kind: "empty" };
   if (raw.length > NET2_ROUTER_LIMITS.inputChars) return { kind: "refused", detail: "line too long (max " + NET2_ROUTER_LIMITS.inputChars + " characters)" };
   let tokens = tokenize(raw);
@@ -254,20 +277,21 @@ export function parseRouterCommand(raw: unknown): Parse {
   const lower = tokens.map(t => t.toLowerCase());
   for (const ns of NOT_SUPPORTED) if (ns.match(lower)) return { kind: "not-supported", detail: ns.text, hint: ns.hint };
   for (const spec of ROUTER2_COMMANDS) for (const seq of spec.kw) {
-    if (!startsWith(tokens, seq)) continue;
+    if (!known(spec, grammar) || !startsWith(tokens, seq)) continue;
     if (viaDo && spec.id !== "show") return { kind: "unknown" };
     const r = spec.args(tokens.slice(seq.length));
     if ("incomplete" in r) return { kind: "incomplete", detail: r.incomplete, syntax: spec.syntax };
     if ("invalid" in r) return { kind: "invalid", detail: r.invalid, syntax: spec.syntax };
     return { kind: "ok", cmd: r, spec, viaDo };
   }
-  for (const spec of ROUTER2_COMMANDS) for (const seq of spec.kw) if (tokens.length < seq.length && lower.every((t, i) => t === seq[i])) return { kind: "incomplete", detail: "incomplete command", syntax: spec.syntax };
+  for (const spec of ROUTER2_COMMANDS) for (const seq of spec.kw) if (known(spec, grammar) && tokens.length < seq.length && lower.every((t, i) => t === seq[i])) return { kind: "incomplete", detail: "incomplete command", syntax: spec.syntax };
   return { kind: "unknown" };
 }
 
 // ── execution ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 export type Router2Status = "empty" | "refused" | "unknown" | "not-supported" | "incomplete" | "invalid" | "wrong-mode" | "ok";
-export type Router2Result = { status: Router2Status; output: string[]; hint?: string; changed: boolean };
+/** `suggestion` (grammar 2 only): a corrected command that parses and runs in the current mode — offered, never run. */
+export type Router2Result = { status: Router2Status; output: string[]; hint?: string; suggestion?: string; changed: boolean };
 const res = (status: Router2Status, output: string[], hint?: string, changed = false): Router2Result => (hint === undefined ? { status, output, changed } : { status, output, hint, changed });
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 const EXIT_TO: Record<RouterMode2, RouterMode2> = { user: "user", privileged: "user", global: "privileged", interface: "global", subif: "global", dhcp: "global", line: "global" };
@@ -276,8 +300,16 @@ const MODE_HOWTO: Record<RouterMode2, string> = { user: "اكتب disable للع
 const nav = (s: Router2Session, mode: RouterMode2, extra: Partial<Router2Session> = {}): Router2Session => ({ state: s.state, mode, ...extra });
 const setState = (s: Router2Session, state: Net2RouterState): Router2Session => ({ ...s, state: canonicalRouterState(state) });
 
-export function executeRouterCommand2(session: Router2Session, raw: unknown, ctx: Router2Context = {}): { session: Router2Session; result: Router2Result } {
-  const p = parseRouterCommand(raw);
+export function executeRouterCommand2(session: Router2Session, raw: unknown, ctx: Router2Context = {}, grammar: RouterGrammar = 1): { session: Router2Session; result: Router2Result } {
+  const out = executeParsed(session, raw, ctx, grammar);
+  if (grammar < 2 || (out.result.status !== "unknown" && out.result.status !== "invalid") || typeof raw !== "string") return out;
+  const suggestion = suggestRouterCommand(raw, session);
+  return suggestion ? { session: out.session, result: { ...out.result, suggestion } } : out;
+}
+/** Interface commands that run on EACH port of a selected range (navigation, show and global commands run once, as anywhere). */
+const PER_PORT: ReadonlySet<Cmd["id"]> = new Set<Cmd["id"]>(["ip-address", "no-ip-address", "shutdown", "no-shutdown"]);
+function executeParsed(session: Router2Session, raw: unknown, ctx: Router2Context, grammar: RouterGrammar): { session: Router2Session; result: Router2Result } {
+  const p = parseRouterCommand(raw, grammar);
   switch (p.kind) {
     case "empty": return { session, result: res("empty", []) };
     case "refused": return { session, result: res("refused", ["% " + cap(p.detail) + "."], "تجاوز السطر الحدود المسموحة ولم يُنفَّذ.") };
@@ -291,7 +323,28 @@ export function executeRouterCommand2(session: Router2Session, raw: unknown, ctx
   // IOS behaviour: a global-configuration command typed in a configuration sub-mode runs in global configuration mode (and leaves the sub-mode).
   if (!p.viaDo && session.mode !== "global" && CONFIG.includes(session.mode) && !p.spec.modes.includes(session.mode) && p.spec.modes.includes("global")) session = { state: session.state, mode: "global" };
   if (!p.viaDo && !p.spec.modes.includes(session.mode)) return { session, result: res("wrong-mode", ["% This command is not available in " + MODE_EN[session.mode] + "."], "هذا الأمر يعمل في " + p.spec.modes.map(m => ROUTER2_MODE_LABEL[m]).join(" أو ") + ". " + MODE_HOWTO[p.spec.modes[0]]) };
-  const s = session, c = p.cmd, sel = s.selectedInterface;
+  if (session.selectedRange && session.mode === "interface" && PER_PORT.has(p.cmd.id)) return runOnRange(session, p.cmd, ctx, grammar);
+  return runCommand(session, p.cmd, ctx, grammar);
+}
+/** IOS `interface range`: the command runs on each port in order, on the state the previous port left; a port that refuses keeps its state. */
+function runOnRange(session: Router2Session, c: Cmd, ctx: Router2Context, grammar: RouterGrammar): { session: Router2Session; result: Router2Result } {
+  const range = session.selectedRange!;
+  let state = session.state;
+  const output: string[] = [], hints: string[] = [], refused: string[] = [], refusedOut: string[] = [], refusedHints: string[] = [];
+  const add = (list: string[], v: string) => { if (!list.includes(v)) list.push(v); };
+  for (const port of range) {
+    const r = runCommand({ state, mode: "interface", selectedInterface: port }, c, ctx, grammar);
+    if (r.result.status === "ok") { state = r.session.state; r.result.output.forEach(l => add(output, l)); if (r.result.hint) add(hints, r.result.hint); }
+    else { refused.push(displayRouter2Interface(port)); r.result.output.forEach(l => add(refusedOut, l)); if (r.result.hint) add(refusedHints, r.result.hint); }
+  }
+  const next: Router2Session = { state, mode: "interface", selectedInterface: session.selectedInterface, selectedRange: range };
+  const changed = JSON.stringify(state) !== JSON.stringify(session.state);
+  if (refused.length === range.length) return { session: next, result: res("invalid", refusedOut, refusedHints.join(" "), changed) };
+  const hint = refused.length ? "طُبّق الأمر على " + (range.length - refused.length) + " من " + range.length + " منافذ، ولم يُطبَّق على: " + refused.join(", ") + ". " + refusedHints.join(" ") : hints.join(" ");
+  return { session: next, result: res("ok", [...output, ...refusedOut], hint || undefined, changed) };
+}
+function runCommand(session: Router2Session, c: Cmd, ctx: Router2Context, grammar: RouterGrammar): { session: Router2Session; result: Router2Result } {
+  const s = session, sel = s.selectedInterface;
   const ok = (next: Router2Session, output: string[] = [], hint?: string) => ({ session: next, result: res("ok", output, hint, JSON.stringify(next.state) !== JSON.stringify(s.state)) });
   const reject = (text: string, hint: string) => ({ session: s, result: res("invalid", ["% " + text], hint) });
   const isSub = !!sel && sel.includes(".");
@@ -299,7 +352,7 @@ export function executeRouterCommand2(session: Router2Session, raw: unknown, ctx
     ? setState(s, { ...s.state, subinterfaces: { ...s.state.subinterfaces, [sel!]: f({ ...(s.state.subinterfaces[sel!] ?? {}) }) } })
     : setState(s, { ...s.state, interfaces: { ...s.state.interfaces, [sel!]: f({ ...(s.state.interfaces[sel!] ?? {}) }) } }));
   switch (c.id) {
-    case "help": { const seen = new Set<string>(), out: string[] = []; for (const x of ROUTER2_COMMANDS) if (x.modes.includes(s.mode) && x.id !== "help" && !seen.has(x.syntax)) { seen.add(x.syntax); out.push("  " + x.syntax); } return ok(s, out); }
+    case "help": { const seen = new Set<string>(), out: string[] = []; for (const x of ROUTER2_COMMANDS) if (known(x, grammar) && x.modes.includes(s.mode) && x.id !== "help" && !seen.has(x.syntax)) { seen.add(x.syntax); out.push("  " + x.syntax); } return ok(s, out); }
     case "enable": return ok(s.mode === "privileged" ? s : nav(s, "privileged"));
     case "disable": return ok(nav(s, "user"));
     case "configure-terminal": return ok(nav(s, "global"), ["Enter configuration commands, one per line.  End with CNTL/Z."]);
@@ -312,6 +365,7 @@ export function executeRouterCommand2(session: Router2Session, raw: unknown, ctx
       const subinterfaces = hasOwn(s.state.subinterfaces, c.name) ? s.state.subinterfaces : { ...s.state.subinterfaces, [c.name]: {} };
       return ok({ state: canonicalRouterState({ ...s.state, subinterfaces }), mode: "subif", selectedInterface: c.name });
     }
+    case "interface-range": return ok(nav(s, "interface", { selectedInterface: c.names[0], selectedRange: c.names }));
     case "encapsulation": {
       const parent = parentOf(sel!);
       const clash = Object.entries(s.state.subinterfaces).find(([k, v]) => k !== sel && parentOf(k) === parent && v.vlan === c.vlan);
@@ -444,4 +498,16 @@ function excludedCount(st: Net2RouterState, network: string, mask: string): numb
   for (const [a, b] of ranges) { const from = Math.max(a, end + 1); if (b >= from) total += b - from + 1; end = Math.max(end, b); }
   return total;
 }
-export const router2SyntaxFor = (mode: RouterMode2): string[] => { const seen = new Set<string>(); return ROUTER2_COMMANDS.filter(c => c.modes.includes(mode) && c.id !== "help" && !seen.has(c.syntax) && (seen.add(c.syntax), true)).map(c => c.syntax); };
+export const router2SyntaxFor = (mode: RouterMode2, grammar: RouterGrammar = 1): string[] => { const seen = new Set<string>(); return ROUTER2_COMMANDS.filter(c => known(c, grammar) && c.modes.includes(mode) && c.id !== "help" && !seen.has(c.syntax) && (seen.add(c.syntax), true)).map(c => c.syntax); };
+
+// ── «هل تقصد…؟» (grammar 2; the repair itself is net2CliCommon.suggestCommand) ───────────────────────────────────────────────────────
+let vocabulary: readonly string[] | undefined;
+const runsIn = (spec: Spec, mode: RouterMode2, viaDo: boolean): boolean =>
+  viaDo ? CONFIG.includes(mode) && spec.id === "show" : spec.modes.includes(mode) || (CONFIG.includes(mode) && spec.modes.includes("global"));
+/** The corrected command for a failed grammar-2 line, or undefined when no repair parses and runs in the session's mode. */
+export function suggestRouterCommand(raw: string, session: Pick<Router2Session, "mode">): string | undefined {
+  return suggestCommand(raw, {
+    words: (vocabulary ??= commandVocabulary(ROUTER2_COMMANDS)), naming: ROUTER_PORT_NAMING, limits: NET2_ROUTER_LIMITS,
+    runs: c => { const p = parseRouterCommand(c, ROUTER_GRAMMAR_LATEST); return p.kind === "ok" && runsIn(p.spec, session.mode, p.viaDo); }
+  });
+}

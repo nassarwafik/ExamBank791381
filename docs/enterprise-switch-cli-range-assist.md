@@ -1,4 +1,4 @@
-# CLI-R1 — `interface range`, «هل تقصد…؟», Tab and «?» in the switch CLI (networkTopology@2)
+# CLI-R1 / CLI-R2 — `interface range`, «هل تقصد…؟», Tab and «?» in the switch and router CLI (networkTopology@2)
 
 Status: implemented on branch `claude/kind-bardeen-vyrqv3`, baseline `0a0235e7`. Owner request (2026-11-30): configuring two ports
 for VLAN 10 meant typing the same lines once per port, and the attempts `interface range fastethernet f0/1-2`,
@@ -74,7 +74,46 @@ mode. Nothing is recorded, nothing reaches the server, and the 300-command budge
 | `api/tests/learning-lab.test.js` (CLI-R1 case) | The book's server-judged network lab judges a grammar-2 range answer right, the same lines without the marker keep grammar 1, an unknown grammar is an invalid action. |
 | `src/questionTypes/networkTopology2Cli.cliR1.test.tsx` | The exam card: lines stored with `grammar: 2`, the range prompt and label, Tab (focus kept / released), «?» by key, phone keyboard and button, «استخدمها», read-only card, router terminal unchanged. |
 
-## 6. Not in this phase
+## 6. Not in CLI-R1
 
-The router CLI (and the network lab's router extensions) get no range, suggestion or Tab yet; `interface range vlan …` (SVI ranges)
-and `macro` are refused; the parser still accepts only the abbreviations it accepted before (Tab writes the full words instead).
+`interface range vlan …` (SVI ranges) and `macro` are refused; the parser still accepts only the abbreviations it accepted before (Tab
+writes the full words instead). The router followed in CLI-R2 (§7).
+
+## 7. CLI-R2 — the router (owner request 2026-11-30: «اضفها للراوتر»)
+
+Status: implemented on branch `claude/kind-bardeen-vyrqv3`, baseline `b59a61ff` (CLI-R1 merged as #808, the capture-harness hotfix as
+#809).
+
+**The same constraint, one more place.** A router line is replayed by the exam grader (`net2RouterCli`) and, in the network lab, first by
+the lab layer (`src/studentTools/netLabCli.ts`: serial WAN, static / RIP / OSPF / EIGRP routing, ACL, NAT / PAT, IPv6), which is also
+compiled into the API: «ابنِ الشبكة» in lab mode is judged on the server with the lab's replay. So the router gets its own **second
+grammar per stored action** (`{ type: "router.command", …, grammar: 2 }`), and the first grammar is frozen in **both** replays:
+`src/net2RouterGrammar1Freeze.test.ts` pins a SHA-256 of an exam corpus and of a lab corpus (serial, routing, ACL, NAT, IPv6, refused
+ranges, typos) captured on `b59a61ff` before any change. `normalizeNet2Action` accepts `grammar: 2` on switch and router lines only.
+
+**Grammar 2 on the router:**
+* `interface range g0/0-1`, `int range gi0/0 - 3`, `interface range GigabitEthernet0/0 - 1, g0/3` — physical ports g0/0–g0/3 only
+  (sub-interfaces, serial ports and other slots are refused). Prompt `Router(config-if-range)#`.
+* `ip address`, `no ip address`, `shutdown`, `no shutdown` run on each port in order; a port that refuses keeps its state and is named
+  (one address on two ports: the second overlaps and is refused, as on IOS).
+* In the lab, the lab's interface commands — `ip access-group`, `ip nat inside | outside`, `ipv6 address`, `ipv6 enable` — run on each
+  port of the range the same way (`labRouterCommand` takes the action's grammar; grammar 1 never has a range).
+* «هل تقصد…؟» from the exam router's table (typos, abbreviations, `interface GigabitEthernet0/0-1` → `interface range g0/0-1`),
+  offered only when it parses and runs in the current mode. The lab's own commands get no suggestion (the exam table cannot check them).
+
+**Shared code.** The range parser and the suggestion repair moved from the switch CLI to `src/net2CliCommon.ts` (shared build) and
+take each CLI's port naming and checks; the switch's behaviour is unchanged (its freeze and CLI-R1 tests are green).
+
+**Typing help.** `src/networkTopology2/cliAssist.ts` is the generic, view-only Tab / «?» engine with three instances: the switch, the
+exam router, and the lab router (the exam router's table plus `LAB_ROUTER_SPECS`: `ip route`, `router rip | ospf | eigrp`, `access-list`,
+`ip nat inside source`, `ipv6 unicast-routing | route`, `interface serial…`, the interface commands, the `(config-router)#` mode's
+`network` / `version` / `no auto-summary` / `default-information originate` / `router-id` / `passive-interface`, and the lab's show
+commands). The lab tool passes `labCommands` only outside an exercise's plain mode; the panel recognises `(config-router)#` from the
+prompt. The router footnote now reads «… و `interface range`؛ `Tab` يكمل الأمر و `?` يعرض الخيارات».
+
+| Test | What it proves |
+|---|---|
+| `src/net2RouterGrammar1Freeze.test.ts` | Router grammar 1 replays byte-for-byte as on `b59a61ff`, in the exam replay and in the lab replay. |
+| `src/net2RouterRange.cliR2.test.ts` | Router range spellings and refusals, overlap on a range, leaving the range, help, the **server grade** (and grammar 1 scoring 0), the action contract, suggestions; the lab: NAT / ACL / `no shutdown` on each port, an IPv6 overlap refused on one port, the lab's own lines unchanged, lab grammar 1 without a range. |
+| `api/tests/learning-network-build.test.js` (CLI-R2 case) | The server's lab-mode judge (m30) replays router grammar 2: a range `shutdown` breaks the ping goal; the same lines in grammar 1 do not. |
+| `src/questionTypes/networkTopology2RouterCli.cliR2.test.tsx` | Exam card and network lab: grammar 2 stored, range prompt and label, Tab, «?», suggestion with «استخدمها»; the lab's `router ospf`, `(config-router)#` help and a NAT range line. |

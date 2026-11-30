@@ -68,10 +68,10 @@ function normalizeNet2Action(raw, config) {
         case "switch.command":
         case "router.command": {
             const want = raw.type === "host.command" ? (0, net2Model_1.isHostKind)(d.kind) : raw.type === "switch.command" ? d.kind === "switch" : d.kind === "router";
-            const g2 = raw.type === "switch.command" && exact(raw, ["type", "deviceId", "command", "grammar"]) && raw.grammar === 2;
+            const g2 = raw.type !== "host.command" && exact(raw, ["type", "deviceId", "command", "grammar"]) && raw.grammar === 2;
             if (!(g2 || exact(raw, ["type", "deviceId", "command"])) || !want || typeof raw.command !== "string" || raw.command.length > net2Model_1.NET2_LIMITS.commandChars)
                 return bad;
-            return { ok: true, action: g2 ? { type: "switch.command", deviceId: id, command: raw.command, grammar: 2 } : { type: raw.type, deviceId: id, command: raw.command } };
+            return { ok: true, action: g2 ? { type: raw.type, deviceId: id, command: raw.command, grammar: 2 } : { type: raw.type, deviceId: id, command: raw.command } };
         }
         case "host.wifiConnect":
             if (!exact(raw, ["type", "deviceId", "ssid", "passphrase"]) || !adapters.includes("wlan0") || !(0, net2Model_1.isSsid)(raw.ssid) || !(raw.passphrase === "" || (0, net2Model_1.isWpaPassphrase)(raw.passphrase)))
@@ -178,7 +178,7 @@ function applyNet2Action(rt, a, config) {
             const s = rt.routers[a.deviceId];
             if (!s)
                 return rt;
-            const prompt = (0, net2RouterCli_1.routerPrompt2)(s), r = (0, net2RouterCli_1.executeRouterCommand2)(s, a.command, (0, net2Network_1.routerContext)(net(), a.deviceId));
+            const prompt = (0, net2RouterCli_1.routerPrompt2)(s), r = (0, net2RouterCli_1.executeRouterCommand2)(s, a.command, (0, net2Network_1.routerContext)(net(), a.deviceId), a.grammar ?? 1);
             const next = { ...rt, routers: { ...rt.routers, [a.deviceId]: r.session }, transcripts: pushT(rt, a.deviceId, entry(a.command, prompt, r.result)) };
             return r.result.changed ? settle(next, config) : next;
         }
@@ -239,7 +239,7 @@ function net2Modes(rt) {
     for (const id of Object.keys(rt.switches).sort())
         out[id] = rt.switches[id].selectedRange ? net2SwitchCli_1.SWITCH2_RANGE_MODE : rt.switches[id].mode;
     for (const id of Object.keys(rt.routers).sort())
-        out[id] = rt.routers[id].mode;
+        out[id] = rt.routers[id].selectedRange ? net2RouterCli_1.ROUTER2_RANGE_MODE : rt.routers[id].mode;
     return out;
 }
 function replayNet2(config, rawActions) {
