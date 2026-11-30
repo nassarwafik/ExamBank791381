@@ -603,7 +603,60 @@ const columnChecks = [];
   columnChecks.push({ what: "a compile error: nothing proposed, the error said", ok: bad.status === "compile-error" && /CS1525/.test(bad.stderr) && !bad.methods });
   for (const c of columnChecks) if (!c.ok) console.log("✗ V23 " + c.what + " — " + JSON.stringify(c.what.startsWith("V12") ? v12 : c.what.startsWith("plain") ? rich : c.what.startsWith("never") ? never : bad).slice(0, 600));
 }
-const columnsOk = columnProofs.every(c => c.ok) && columnChecks.every(c => c.ok);
+// ── Visual lab V24 (docs/enterprise-csharp-trace-table-columns.md §10): EXPRESSION COLUMNS evaluated by the recorder in C#. Proof: the
+//    values are C#'s; an exception is the column's «⚠» and the program goes on; an expression is planted only where it reads; anything
+//    that might change something is refused with its reason; and a recording WITH expression columns is the recording WITHOUT them, step
+//    for step, once their values (`w`) are taken out — they change nothing. ──
+const watchChecks = [];
+{
+  const RICH = { rich: true, offsets: true, exprs: true };
+  const DIGITS = "static int Twice(int v) { return v * 2; }\nstatic void Main()\n{\n    int n = 1234, sum = 0, count = 0;\n    while (n > 0) { sum += n % 10; n /= 10; count++; }\n    for (int i = 0; i < 2; i++) sum += Twice(i);\n    Console.WriteLine(sum + \" \" + sum / count);\n}";
+  const watch = [{ method: "Main", text: "n % 10" }, { method: "Main", text: "sum / count" }, { method: "Main", text: "i * 2" }, { method: "Twice", text: "v + 1" },
+    { method: "Main", text: "count++" }, { method: "Main", text: "Twice(n)" }, { method: "Main", text: "new int[3].Length" }, { method: "Main", text: "summ + 1" },
+    { method: "Main", text: "n; Console.WriteLine(1)" }, { method: "Main", text: "\"x\" + n" }, { method: "Main", text: "n > 0 ? \"yes\" : \"no\"" }, { method: "Main", text: "Math.Max(n, sum).ToString().Length" }];
+  const [plainT, watchedT, runT] = await page.evaluate(([s, o1, o2]) => Promise.all([window.labTrace(s, "", "", o1), window.labTrace(s, "", "", o2), window.labRun(s, "", "")]),
+    [DIGITS, JSON.stringify(RICH), JSON.stringify({ ...RICH, watch })]);
+  const strip = steps => JSON.stringify((steps || []).map(st => ({ ...st, frames: st.frames.map(({ w: _w, ...f }) => f) })));
+  const ws = (k, step) => step.frames.at(-1)?.w?.find(([i]) => i === k)?.[1];
+  const steps = watchedT.steps || [];
+  const echo = watchedT.watch || [];
+  watchChecks.push({ what: "changes nothing: the recording with 12 expression columns, their values taken out, IS the recording without them (steps, output, status)",
+    ok: watchedT.status === "success" && plainT.status === "success" && strip(watchedT.steps) === strip(plainT.steps) && watchedT.stdout === plainT.stdout && watchedT.stdout === runT.stdout && runT.stdout === "12 3\n"
+      && !JSON.stringify(plainT.steps).includes('"w":') });
+  watchChecks.push({ what: "C#'s values: n % 10 is 4, 3, 2, 1 as n is 1234, 123, 12, 1; sum / count is C#'s integer division",
+    ok: ["4", "3", "2", "1"].every(d => steps.some(st => ws(0, st)?.s === d && st.frames.at(-1).vars.some(([nm, v]) => nm === "n" && v.s === String(1234).slice(0, Number(d)))))
+      && steps.some(st => ws(1, st)?.s === "2" && st.frames.at(-1).vars.some(([nm, v]) => nm === "sum" && v.s === "10") && st.frames.at(-1).vars.some(([nm, v]) => nm === "count" && v.s === "4")) });
+  watchChecks.push({ what: "an exception is the column's «⚠» and the program goes on: sum / count while count is 0 → DivideByZeroException",
+    ok: steps.some(st => ws(1, st)?.e === "DivideByZeroException") && watchedT.stdout === "12 3\n" });
+  watchChecks.push({ what: "planted only where it reads: i * 2 inside the for loop only; v + 1 in Twice's frame (a called method)",
+    ok: steps.some(st => ws(2, st)?.s === "2") && steps.filter(st => ws(2, st) !== undefined).every(st => st.frames.at(-1).vars.some(([nm]) => nm === "i"))
+      && steps.some(st => st.frames.at(-1).name === "Twice" && ws(3, st)?.s === "2") && echo[2]?.ok === true && echo[3]?.ok === true });
+  const why = k => String(echo[k]?.reason || "");
+  watchChecks.push({ what: "refused with the reason: count++ (changes a value), Twice(n) (a writer's method), new int[3] (creates), summ (unknown name), two statements",
+    ok: echo.length === 12 && echo[4]?.ok === false && /يغيّر قيمة/.test(why(4)) && echo[5]?.ok === false && /يستدعي عملية قد تغيّر شيئًا: Twice/.test(why(5))
+      && echo[6]?.ok === false && /ينشئ كائنًا/.test(why(6)) && echo[7]?.ok === false && /اسم غير معروف هنا: summ/.test(why(7)) && echo[8]?.ok === false && /ليس تعبير C# واحدًا/.test(why(8)) });
+  watchChecks.push({ what: "plain values only, as C# writes them: \"x\" + n a string, a ?: of strings, Math.Max(n, sum).ToString().Length",
+    ok: echo[9]?.ok === true && echo[10]?.ok === true && echo[11]?.ok === true && steps.some(st => ws(9, st)?.s === '"x1234"') && steps.some(st => ws(10, st)?.s === '"yes"') && steps.some(st => ws(11, st)?.s === "4") });
+  // a ref parameter cannot be read by a closure: the step leaves the expression out (never a compile error of the recorder)
+  const SWAP = "static void Swap(ref int a, ref int b) { int t = a; a = b; b = t; }\nstatic void Main() { int x = 1, y = 2; Swap(ref x, ref y); Console.WriteLine(x + \" \" + y); }";
+  const swapT = await page.evaluate(([s, o]) => window.labTrace(s, "", "", o), [SWAP, JSON.stringify({ ...RICH, watch: [{ method: "Swap", text: "a + b" }, { method: "Swap", text: "t * 10" }] })]);
+  watchChecks.push({ what: "a ref parameter: a + b in Swap(ref a, ref b) is left out (not planted, said), t * 10 is planted; the program runs as written",
+    ok: swapT.status === "success" && swapT.stdout === "2 1\n" && swapT.watch?.[0]?.ok === false && swapT.watch?.[1]?.ok === true
+      && (swapT.steps || []).some(st => st.frames.at(-1).name === "Swap" && st.frames.at(-1).w?.some(([k, v]) => k === 1 && v.s === "10")) });
+  // an assignment, plain or compound, is refused — and the program is not changed by having been asked
+  const asgT = await page.evaluate(([s, o]) => window.labTrace(s, "", "", o), [DIGITS, JSON.stringify({ ...RICH, watch: [{ method: "Main", text: "sum = 5" }, { method: "Main", text: "sum += 1" }, { method: "Main", text: "Console.ReadLine()" }] })]);
+  watchChecks.push({ what: "refused: an assignment (sum = 5, sum += 1) and reading input (Console.ReadLine()); the output is the program's own",
+    ok: asgT.status === "success" && asgT.stdout === "12 3\n" && asgT.watch?.length === 3 && asgT.watch.every(w => w.ok === false)
+      && /يغيّر قيمة \(إسناد\)/.test(asgT.watch[0].reason || "") && /يغيّر قيمة \(إسناد\)/.test(asgT.watch[1].reason || "") && /يستدعي عملية/.test(asgT.watch[2].reason || "") });
+  // the pre-run check (TraceColumns "checks") says the same
+  const checked = await page.evaluate(([s, o]) => window.labColumns(s, "", o), [DIGITS, JSON.stringify({ checks: [{ method: "Main", text: "n % 10" }, { method: "Main", text: "count++" }, { method: "Main", text: "i * 2" }, { method: "Nope", text: "1" }] })]);
+  const c = checked.checks || [];
+  watchChecks.push({ what: "before the run (TraceColumns checks): n % 10 and i * 2 (inside the loop) accepted; count++ refused; an unknown method said",
+    ok: c[0]?.ok === true && c[1]?.ok === false && /يغيّر قيمة/.test(c[1]?.reason || "") && c[2]?.ok === true && c[3]?.ok === false });
+  for (const w of watchChecks) if (!w.ok) console.log("✗ V24 " + w.what + " — " + JSON.stringify({ echo: echo.map(e => [e.ok, e.reason]), plain: plainT.status, watched: watchedT.status, err: String(watchedT.stderr || "").slice(0, 300), swap: swapT.watch, checks: c }).slice(0, 1500));
+}
+const watchOk = watchChecks.every(w => w.ok);
+const columnsOk = columnProofs.every(c => c.ok) && columnChecks.every(c => c.ok) && watchOk;
 
 await browser.close();
 server.close();
@@ -615,7 +668,7 @@ const foundationsPass = FOUNDATIONS.length === 22 && foundationsOk === FOUNDATIO
 const evalsCompared = foundations.reduce((n, f) => n + f.evalsCompared, 0), evalsAll = foundations.reduce((n, f) => n + f.evalsAll, 0);
 const report = { programs: results.length, passed, failed: results.length - passed, seconds: Math.round((Date.now() - started) / 1000), pageErrors, beyond, results,
   foundations: { traces: FOUNDATIONS.length, ok: foundationsOk, evalsCompared, evalsAll, selfCheck, list: foundations },
-  columns: { programs: columnProofs.length, ok: columnProofs.filter(c => c.ok).length, checks: columnChecks, list: columnProofs } };
+  columns: { programs: columnProofs.length, ok: columnProofs.filter(c => c.ok).length, checks: columnChecks, list: columnProofs }, watch: watchChecks };
 fs.writeFileSync(path.join(reportDir, "golden.json"), JSON.stringify(report, null, 2));
 const md = "## Trace recorder — golden proof\n\n" + passed + " / " + results.length + " traced programs of «مبنى المعطيات» recorded step for step as the course recorded them"
   + " (" + report.seconds + " s)." + (pageErrors.length ? "\n\nPage errors: " + pageErrors.join(" | ") : "") + "\n\n"
@@ -625,11 +678,13 @@ const md = "## Trace recorder — golden proof\n\n" + passed + " / " + results.l
   + "Self-check (a course trace with one thing changed must be refused): " + selfCheck.map(c => c.what + " " + (c.refused ? "refused" : "ACCEPTED")).join(", ") + ".\n\n"
   + "V23: " + columnProofs.filter(c => c.ok).length + " / " + columnProofs.length + " programs — every column of the automatic trace table after the visual run was proposed by the compiler before it. "
   + columnChecks.map(c => (c.ok ? "✅ " : "❌ ") + c.what).join("; ") + ".\n\n"
+  + "V24 expression columns: " + watchChecks.map(c => (c.ok ? "✅ " : "❌ ") + c.what).join("; ") + ".\n\n"
   + (passed === results.length && beyondOk && foundationsPass && columnsOk && !pageErrors.length ? "**GOLDEN PASS**" : "### Differences\n" + results.filter(r => !r.ok).map(r => "- " + r.where + " (" + r.id + "): " + r.status + (r.diff ? ", step " + r.diff.step : "")).join("\n") + beyond.filter(b => !b.ok).map(b => "\n- beyond: " + b.name).join("")
     + foundations.filter(f => !f.ok).map(f => "\n- أسس علم الحاسوب: " + f.code + (f.missing >= 0 ? ", course step " + (f.missing + 1) : "")).join("")
     + (selfCheck.length !== 5 || !selfCheck.every(c => c.refused) ? "\n- self-check: " + JSON.stringify(selfCheck) : "")
     + columnProofs.filter(c => !c.ok).map(c => "\n- V23 columns: " + c.where + " " + c.status + " " + c.missing.slice(0, 5).join(", ")).join("")
-    + columnChecks.filter(c => !c.ok).map(c => "\n- V23: " + c.what).join(""));
+    + columnChecks.filter(c => !c.ok).map(c => "\n- V23: " + c.what).join("")
+    + watchChecks.filter(c => !c.ok).map(c => "\n- V24: " + c.what).join(""));
 fs.writeFileSync(path.join(reportDir, "golden.md"), md + "\n");
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + "\n");
 console.log(md);

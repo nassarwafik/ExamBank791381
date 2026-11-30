@@ -25,7 +25,8 @@ public static partial class Lab
     const int ColumnsPerMethod = 48, ColumnMethods = 40;
 
     /// <summary>
-    /// V23: the proposed columns of every traced method. `optionsJson`: { "entry"?: the method the run starts in (default: Main) }.
+    /// V23: the proposed columns of every traced method. `optionsJson`: { "entry"?: the method the run starts in (default: Main),
+    /// "checks"?: V24 — [{ method, text }] expression columns to check (→ "checks": [{ method, text, ok, reason }]) }.
     /// → { status: "ok", methods: [{ name, line, columns: [{ text, kind: param | var | coll | cell | len | field | static, type, on }] }] }
     ///   | { status: "compile-error", stderr }   (the program as written does not compile: nothing is proposed)
     /// </summary>
@@ -57,6 +58,7 @@ public static partial class Lab
 
         var methods = new JsonArray();
         var seen = new HashSet<string>();
+        var bodies = new Dictionary<string, BlockSyntax>();   // V24: each frame name's body, for checking expression columns
         foreach (var node in parsed.GetRoot().DescendantNodes().OfType<BaseMethodDeclarationSyntax>())
         {
             if (methods.Count >= ColumnMethods) break;
@@ -65,6 +67,7 @@ public static partial class Lab
             if (node is not (MethodDeclarationSyntax or ConstructorDeclarationSyntax)) continue;
             var name = symbol.MethodKind == MethodKind.Constructor ? symbol.ContainingType.Name : symbol.Name == "__Run" ? "Main" : symbol.Name;
             if (!seen.Add(name)) continue;   // overloads share one frame name, and one table: the first one's columns
+            bodies[name] = node.Body;
             var columns = new List<JsonObject>();
             var names = new HashSet<string>();
             void Add(string text, string kind, ITypeSymbol? type, bool on)
@@ -98,7 +101,33 @@ public static partial class Lab
             foreach (var (text, type) in statics) Add(text, "static", type, false);
             methods.Add((JsonNode)new JsonObject { ["name"] = name, ["line"] = LineOf(node), ["columns"] = new JsonArray(columns.Cast<JsonNode>().ToArray()) });
         }
-        return new JsonObject { ["status"] = "ok", ["methods"] = methods }.ToJsonString();
+        var result = new JsonObject { ["status"] = "ok", ["methods"] = methods };
+        // V24: the expression columns the user wrote, checked as the recorder will plant them (Watch.cs): one expression, proven to only
+        // read values, a plain value, and readable at one statement of its method at least
+        if (options["checks"] is JsonArray ca)
+        {
+            var checks = new JsonArray();
+            foreach (var c in ca.Take(WatchRules.Max))
+            {
+                string? cm = null, ct = null;
+                try { cm = c?["method"]?.GetValue<string>(); ct = c?["text"]?.GetValue<string>(); } catch { }
+                string? reason = null;
+                var expr = WatchRules.Parse(ct, out var refused);
+                bool ok = false;
+                if (expr == null) reason = refused;
+                else if (cm == null || !bodies.TryGetValue(cm, out var body)) reason = "لا عملية بهذا الاسم في البرنامج.";
+                else
+                    foreach (var st in body.DescendantNodes(x => x is not (LambdaExpressionSyntax or AnonymousMethodExpressionSyntax or LocalFunctionStatementSyntax)).OfType<StatementSyntax>().Take(300))
+                    {
+                        if (WatchRules.Bind(model, st.SpanStart, expr, out var why) != null) { ok = true; break; }
+                        reason ??= why;
+                        if (why != null && !why.StartsWith("اسم غير معروف") && !why.StartsWith("لا يُفهم") && !why.StartsWith("لا يُترجم")) break;   // the same everywhere
+                    }
+                checks.Add((JsonNode)new JsonObject { ["method"] = cm ?? "", ["text"] = ct ?? "", ["ok"] = ok, ["reason"] = ok ? null : reason ?? "لا مكان في العملية يُقرأ فيه التعبير." });
+            }
+            result["checks"] = checks;
+        }
+        return result.ToJsonString();
     }
 
     /// <summary>A method the recorder gives a frame (Tracer.cs Traceable): of a class, not async, no iterator / unsafe code.</summary>

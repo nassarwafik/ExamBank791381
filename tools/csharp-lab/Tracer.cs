@@ -117,6 +117,19 @@ public static partial class Lab
         // CE8a (§18): the same for the wider index («i+j», «n-i-1») — only a page that reads it asks
         bool exprs = offsets && options["exprs"] is JsonValue xv && xv.TryGetValue<bool>(out var xb) && xb;
         var quiet = options["quiet"] is JsonArray qa ? qa.Select(q => q?.GetValue<string>()).Where(q => !string.IsNullOrEmpty(q)).Cast<string>().ToList() : new List<string>();
+        // V24: the expression columns (rich only): at most 12 { method, text } — each parsed as ONE expression (or refused, with why)
+        TraceInstrumenter.Watching? watching = null;
+        if (rich && options["watch"] is JsonArray wa)
+        {
+            watching = new TraceInstrumenter.Watching();
+            foreach (var w in wa.Take(WatchRules.Max))
+            {
+                string? wm = null, wt = null;
+                try { wm = w?["method"]?.GetValue<string>(); wt = w?["text"]?.GetValue<string>(); } catch { }
+                var expr = WatchRules.Parse(wt, out var refused);
+                watching.List.Add((wm ?? "", wt ?? "", expr, string.IsNullOrEmpty(wm) ? "بلا عملية." : refused));
+            }
+        }
 
         var parsed = CSharpSyntaxTree.ParseText(Wrap(source), ParseOptions, "Program.cs");
         // V5: the array / index pairs the program writes (a[i], list[mid]): the drawing marks the cell an index variable points at
@@ -145,7 +158,7 @@ public static partial class Lab
         if (errors.Count > 0) return TraceResult("compile-error", "", string.Join("\n", errors.Select(d => d.ToString())), total.ElapsedMilliseconds, 0, null);
 
         SyntaxTree traced;
-        try { traced = TraceInstrumenter.Instrument(program, plain.GetSemanticModel(program), rich); }
+        try { traced = TraceInstrumenter.Instrument(program, plain.GetSemanticModel(program), rich, watching); }
         catch (Exception x) { return TraceResult("trace-unsupported", "", "The recorder could not prepare this program: " + x.Message, total.ElapsedMilliseconds, 0, null); }
         var trees = new List<SyntaxTree>(support) { traced };
         if (lib != null) trees.Add(lib);
@@ -210,6 +223,13 @@ public static partial class Lab
         withPointers["pointers"] = new JsonArray(pointers.Select(p => (JsonNode)new JsonArray(p.Select(x => (JsonNode?)JsonValue.Create(x)).ToArray())).ToArray());
         withPointers["digits"] = new JsonArray(digits!.Select(d => (JsonNode)new JsonArray(d.Item1, d.Item2)).ToArray());
         withPointers["calls"] = new JsonArray(TraceInstrumenter.CallSites(program, plain.GetSemanticModel(program)).ToArray());   // V12
+        // V24: each expression column asked, by its number: planted (its values are each step's frame "w"), or why not
+        if (watching != null)
+            withPointers["watch"] = new JsonArray(watching.List.Select((w, k) => (JsonNode)new JsonObject
+            {
+                ["method"] = w.Method, ["text"] = w.Text, ["ok"] = watching.Planted.Contains(k),
+                ["reason"] = watching.Planted.Contains(k) ? null : w.Refused ?? (watching.Why.TryGetValue(k, out var why) ? why : "لا تعمل العملية " + w.Method + " في البرنامج، أو لا مكان فيها يُقرأ فيه التعبير."),
+            }).ToArray());
         return withPointers.ToJsonString();
     }
 
@@ -225,11 +245,20 @@ public static partial class Lab
 /// contains a line break.</summary>
 static class TraceInstrumenter
 {
-    internal static SyntaxTree Instrument(SyntaxTree program, SemanticModel model, bool rich = false)
+    internal static SyntaxTree Instrument(SyntaxTree program, SemanticModel model, bool rich = false, Watching? watching = null)
     {
         var root = (CSharpSyntaxNode)program.GetRoot();
-        var rewritten = new Rewriter(model, rich).Visit(root);
+        var rewritten = new Rewriter(model, rich, watching).Visit(root);
         return program.WithRootAndOptions(rewritten, program.Options);
+    }
+
+    /// <summary>V24: the expression columns asked for — each its method (the frame's name) and its parsed expression, by its number — and,
+    /// filled while planting, where each was planted (or why it was not).</summary>
+    internal sealed class Watching
+    {
+        public readonly List<(string Method, string Text, ExpressionSyntax? Expr, string? Refused)> List = new();
+        public readonly HashSet<int> Planted = new();
+        public readonly Dictionary<int, string> Why = new();
     }
 
     const string R = "global::__LabTrace";
@@ -348,8 +377,10 @@ static class TraceInstrumenter
         readonly bool rich;             // V9: expression values and variable types (the visual run only)
         IMethodSymbol? method;          // the method being instrumented (null: outside one → nothing is planted)
         bool hasThis;
+        string? frame;                  // V24: its frame's name (the expression columns are asked by it)
+        readonly Watching? watching;    // V24: the expression columns (rich only)
 
-        public Rewriter(SemanticModel model, bool rich) { this.model = model; this.rich = rich; }
+        public Rewriter(SemanticModel model, bool rich, Watching? watching = null) { this.model = model; this.rich = rich; this.watching = rich ? watching : null; }
 
         // ── V9: the values of `/`, `%`, comparisons, `&&`, `||`, `!` — E returns its value unchanged (an operand of && / || is wrapped
         //    on its own, so short-circuit stays exactly as written); constants (case labels, const) are left alone ──
@@ -416,9 +447,10 @@ static class TraceInstrumenter
 
         BlockSyntax InstrumentBody(IMethodSymbol symbol, BlockSyntax body, string frameName, int declLine, bool fallsOffEnd)
         {
-            var (outerMethod, outerThis) = (method, hasThis);
+            var (outerMethod, outerThis, outerFrame) = (method, hasThis, frame);
             method = symbol;
             hasThis = !symbol.IsStatic;
+            frame = frameName;
             try
             {
                 var inner = new List<StatementSyntax>
@@ -433,7 +465,7 @@ static class TraceInstrumenter
                 var tryStatement = TryStatement(Block(inner), default, FinallyClause(Block(leave)));
                 return body.WithStatements(List(new StatementSyntax[] { enter, tryStatement }));
             }
-            finally { (method, hasThis) = (outerMethod, outerThis); }
+            finally { (method, hasThis, frame) = (outerMethod, outerThis, outerFrame); }
         }
 
         bool EndReachable(BlockSyntax body)
@@ -715,6 +747,29 @@ static class TraceInstrumenter
             foreach (var p in parms) { names.Add(Typed(p.Name, p.Type)); exprs.Add("@" + p.Name); }
             // «?a»: declared without a value and not definitely assigned here — shown once a step has written it
             foreach (var l in locals) { names.Add(assigned!.Contains(l) ? Typed(l.Name, l.Type) : "?" + Typed(l.Name, l.Type)); exprs.Add("@" + l.Name); }
+            // V24: the expression columns of this method valid HERE — bound at this statement, every local it reads in scope, declared
+            // and definitely assigned (the variables above), every parameter one of the step's; «=k» beside its value, read by the closure
+            // through __LabTrace.W (an exception becomes the column's «⚠», the program goes on). In a step read directly (a ref / out / in
+            // parameter, no closure) an expression that reads such a parameter is left out.
+            if (watching != null && frame != null)
+                for (int k = 0; k < watching.List.Count; k++)
+                {
+                    var (wm, _, we, refused) = watching.List[k];
+                    if (wm != frame || we == null || refused != null) continue;
+                    var op = WatchRules.Bind(model, scope, we, out var why);
+                    if (op == null) { watching.Why.TryAdd(k, why!); continue; }
+                    bool readsOk = op.DescendantsAndSelf().All(o => o switch
+                    {
+                        ILocalReferenceOperation l => locals.Any(x => SymbolEqualityComparer.Default.Equals(x, l.Local)),
+                        IParameterReferenceOperation p => parms.Any(x => SymbolEqualityComparer.Default.Equals(x, p.Parameter)),
+                        IInstanceReferenceOperation => hasThis,
+                        _ => true,
+                    });
+                    if (!readsOk || WatchRules.ReadsRefParameter(op)) continue;
+                    names.Add("=" + k);
+                    exprs.Add(R + ".W(() => (object?)(" + we.ToString() + "))");
+                    watching.Planted.Add(k);
+                }
             // «+a» (after the values): this step wrote `a`
             foreach (var w in (written ?? Array.Empty<ISymbol>()).OfType<ILocalSymbol>().Where(DeclaredUnset).Select(x => x.Name).Distinct()) names.Add("+" + w);
             var namesSrc = "new string[] { " + string.Join(", ", names.Select(Lit)) + " }";
