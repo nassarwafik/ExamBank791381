@@ -164,3 +164,11 @@
 /* V16 (§26) — «جدول التتبّع» of a called method: its call number and the value it returns */
 .lab-tt td.lab-tt-call{ color:var(--eb-text-secondary); }
 .lab-tt td.lab-tt-ret{ font-weight:700; color:var(--eb-primary-strong); }
+/* V22 «الأعمدة…» — the columns of «جدول التتبّع» chosen, ordered and titled */
+.lab-tt-columns{ display:grid; gap:var(--eb-space-2); padding:var(--eb-space-2); border:1px dashed var(--eb-line-2); border-radius:var(--eb-r-sm); }
+.lab-tt-col-list{ display:grid; gap:var(--eb-space-1); margin:0; padding-inline-start:var(--eb-space-4); max-block-size:16rem; overflow:auto; }
+.lab-tt-col-list li{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-2); }
+.lab-tt-col-list li.is-gone{ color:var(--eb-text-secondary); }
+.lab-tt-title{ inline-size:10rem; max-inline-size:100%; font:inherit; padding:0 var(--eb-space-1); }
+.lab-tt-fixed{ display:flex; flex-wrap:wrap; gap:var(--eb-space-2); margin:0; border:1px solid var(--eb-line-2); border-radius:var(--eb-r-sm); }
+.lab-tt-src{ font-weight:400; color:var(--eb-text-secondary); font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }

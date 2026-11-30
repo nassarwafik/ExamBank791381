@@ -1,4 +1,5 @@
 import { indexOf, type DsFrame, type DsObj, type DsStep, type DsTrace, type DsVal } from "../learning/activities/ds";
+import { COLUMN_TEXT, sameColumn, TRACE_FIXED, TRACE_FIXED_NAMES, TRACE_SPEC_LIMITS, type TraceColumn, type TraceFixedId, type TraceRowMode, type TraceTableSpec } from "./traceTableSpec";
 
 // Visual lab V15 — what the player explains BESIDE the recorded steps. Pure: it only READS a step the recorder already wrote (its note,
 // its frames, its objects, the run's error text) — nothing is executed, nothing is guessed: what cannot be read with certainty is left
@@ -9,6 +10,7 @@ import { indexOf, type DsFrame, type DsObj, type DsStep, type DsTrace, type DsVa
 //   • runtimeErrorOf: the run's error (stderr) in one Arabic sentence; an index outside an array says which index and which range;
 //   • traceTable: «جدول التتبّع» — one row per step that changed a value of the running method (or printed), up to the step shown;
 //     V16: of any method the run calls (traceMethods), each call numbered, with its depth and the value it returns;
+//   • V22: columnCandidates / specFor / traceTableWith — the columns chosen, ordered and titled by the user (traceTableSpec.ts);
 //   • traceKey: the player's keyboard (the page is RTL: ← is forward, as «الخطوة التالية» is left of «الخطوة السابقة»).
 
 const plain = (v: DsVal | undefined): string | null => (v?.t === "v" ? v.s : v?.t === "null" ? "null" : null);
@@ -430,10 +432,74 @@ export type TraceRow = {
    *  (0 = the method the run starts in), and the value it returns on the step it returns (null on any other step). */
   call: number; depth: number; ret: string | null;
 };
-export type TraceTable = { method: string; called: boolean; columns: string[]; rows: TraceRow[]; clipped: boolean };
+/** V22: `columns` the header of each shown column (`Main.total` for a column of another method), `titles` the user's title of each
+ *  (or null), `show` the fixed columns shown (call, depth and «تُعيد» only for a called method), `rowMode` when a row is added. */
+export type TraceTable = { method: string; called: boolean; columns: string[]; titles: (string | null)[]; show: Record<TraceFixedId, boolean>;
+  rows: TraceRow[]; clipped: boolean; rowMode: TraceRowMode };
 export const TRACE_TABLE_MAX = 400;
 
 const topOf = (s: DsStep): DsFrame | undefined => s.frames.at(-1);
+const runsIn = (s: DsStep, method: string) => topOf(s)?.name === method;
+const objOf = (v: DsVal | undefined, objs: readonly DsObj[]) => (v?.t === "ref" ? objs.find(x => x.id === v.id) : undefined);
+/** V22: which of `Length` / `Count` C# names the number of items of a value (an array: Length; a List, a set, a dictionary: Count). */
+const lengthProp = (v: DsVal | undefined, objs: readonly DsObj[]): "Length" | "Count" | null => {
+  if (v?.t === "arr") return "Length";
+  const o = objOf(v, objs);
+  if (!o || (o.k !== "array" && o.k !== "set" && o.k !== "map")) return null;
+  return o.k === "array" && /\[\]$/.test(o.type) ? "Length" : "Count";
+};
+/** …and that number — null when the items were clipped for space («…»): then it is not known. */
+const lengthOf = (v: DsVal | undefined, objs: readonly DsObj[]): number | null => {
+  const items = v?.t === "arr" ? v.items : (o => (o?.k === "map" ? o.keys : o?.k === "array" || o?.k === "set" ? o.items : null))(objOf(v, objs));
+  return !items || items.at(-1) === "…" ? null : items.length;
+};
+const fieldsOf = (v: DsVal | undefined, objs: readonly DsObj[]): [string, DsVal][] | null => {
+  if (v?.t === "rec") return v.fields;
+  const o = objOf(v, objs);
+  return o?.k === "obj" ? o.fields : null;
+};
+const isPlain = (v: DsVal) => v.t === "v" || v.t === "null";
+
+/** V22: the frame of `method` on a step of the table's method `own`: its own (the top), or the nearest one below it that called it. */
+function frameOf(s: DsStep, method: string, own: string): DsFrame | undefined {
+  if (method === own) return topOf(s);
+  for (let i = s.frames.length - 2; i >= 0; i--) if (s.frames[i].name === method) return s.frames[i];
+  return undefined;
+}
+
+const NAME = /^[A-Za-z_]\w*$/;
+/**
+ * V22: the value of a column on one step, as the recording says it (null: not there, or not read with certainty) —
+ * `x` a plain variable; `a[i]` a cell (its index a name or an expression, read as the drawing reads it); `a.Length` / `list.Count`
+ * the number of items (unknown when clipped); `p.Age` a plain field of an object, a struct or `this`; `Type.Field` a static field.
+ */
+export function columnValue(col: TraceColumn, s: DsStep, own: string): string | null {
+  const f = frameOf(s, col.method, own);
+  if (!f) return null;
+  const vars = new Map(f.vars);
+  const t = col.text;
+  if (NAME.test(t)) return plain(vars.get(t));
+  const cell = /^(\w+)\[(.+)\]$/.exec(t);   // CE7 / CE8a: a[j+1], a[n-i-1] too
+  if (cell) {
+    const items = arrayOf(vars.get(cell[1]), s.objs), i = indexOf(cell[2], vars, s.objs);
+    if (!items || i === null || i < 0) return null;
+    return items[i] ?? null;
+  }
+  const member = /^(\w+)\.(\w+)$/.exec(t);
+  if (!member) return null;
+  const [, owner, name] = member;
+  if (vars.has(owner)) {
+    const v = vars.get(owner);
+    const fields = fieldsOf(v, s.objs);
+    if (fields) return plain(fields.find(([n]) => n === name)?.[1]);
+    if (lengthProp(v, s.objs) !== name) return null;
+    const n = lengthOf(v, s.objs);
+    return n === null ? null : String(n);
+  }
+  if (col.method !== own) return null;
+  const type = (s.statics ?? []).find(x => x.name === owner);
+  return type ? plain(type.vars.find(([n]) => n === name)?.[1]) : null;
+}
 
 /** V16: the methods that run in the trace (each the running method on some step), the one the run starts in first. */
 export function traceMethods(trace: DsTrace): string[] {
@@ -445,65 +511,126 @@ export function traceMethods(trace: DsTrace): string[] {
 }
 
 /**
- * «جدول التتبّع» for one method (by default the one the run starts in): the columns are its plain variables (in the order they
- * appear) and, for each `a[i]` of the program over one of its arrays, that cell (`arr[i]`). A row for every step up to `upTo` WHILE
- * THAT METHOD IS THE ONE RUNNING where one of them changed, a condition was tested, something was printed or it returned a value.
- * V16: a called method is a table of its own — every call of it (a recursion's too) numbered, with its depth and what it returned;
- * a value is «changed» against the same call's previous row, never against another call's.
+ * V22: the columns a method's table may show, each in the order it first appears. Switched on — exactly the columns of the table
+ * before V22: the method's plain variables, then the cells a[i] the program writes over one of its arrays. Offered switched off: the
+ * number of items (`a.Length`, `list.Count`), a plain field (`p.Age`, `this.Balance`), a static field (`Counter.Made`), and a plain
+ * variable of a method below it on the call stack (`Main.total`).
  */
-export function traceTable(trace: DsTrace, upTo: number, method?: string): TraceTable {
-  const entry = trace.steps[0]?.frames[0]?.name ?? "";
-  const name = method ?? entry;
-  const called = name !== entry;
-  const runs = (s: DsStep) => topOf(s)?.name === name;
-  const names: string[] = [], cells: string[] = [];   // the variables first, then the cells a[i] (each in the order it appears)
+export function columnCandidates(trace: DsTrace, method: string): TraceColumn[] {
+  const on: TraceColumn[] = [], cells: TraceColumn[] = [], off: TraceColumn[] = [];
   const seen = new Set<string>();
-  const add = (list: string[], c: string) => { if (!seen.has(c)) { seen.add(c); list.push(c); } };
+  const add = (list: TraceColumn[], m: string, text: string, isOn: boolean) => {
+    const k = m + "\u0000" + text;
+    if (!seen.has(k)) { seen.add(k); list.push({ method: m, text, on: isOn }); }
+  };
   const ptrs = (trace.pointers ?? []).filter(p => p.length === 2);
   for (const s of trace.steps) {
-    if (!runs(s)) continue;
+    if (!runsIn(s, method)) continue;
     const f = topOf(s)!;
-    for (const [n, v] of f.vars) if (v.t === "v" || v.t === "null") add(names, n);
-    for (const [a, i] of ptrs) if (arrayOf(new Map(f.vars).get(a), s.objs)) add(cells, a + "[" + i + "]");
+    const vars = new Map(f.vars);
+    for (const [n, v] of f.vars) if (isPlain(v)) add(on, method, n, true);
+    for (const [a, i] of ptrs) if (arrayOf(vars.get(a), s.objs)) add(cells, method, a + "[" + i + "]", true);
+    for (const [n, v] of f.vars) {
+      const len = lengthProp(v, s.objs);
+      if (len) add(off, method, n + "." + len, false);
+      for (const [fn, fv] of fieldsOf(v, s.objs) ?? []) if (isPlain(fv) && NAME.test(fn)) add(off, method, n + "." + fn, false);
+    }
+    for (const t of s.statics ?? []) if (NAME.test(t.name)) for (const [n, v] of t.vars) if (isPlain(v) && NAME.test(n)) add(off, method, t.name + "." + n, false);
+    for (const below of s.frames.slice(0, -1)) {
+      if (below.name === method) continue;
+      for (const [n, v] of below.vars) if (isPlain(v) && NAME.test(n)) add(off, below.name, n, false);
+    }
   }
-  const cols = [...names, ...cells];
-  const cellOf = (c: string, s: DsStep): string | null => {
-    const vars = new Map(topOf(s)!.vars);
-    const m = /^(\w+)\[(.+)\]$/.exec(c);   // CE7 / CE8a: a[j+1], a[n-i-1] too
-    if (!m) return plain(vars.get(c));
-    const items = arrayOf(vars.get(m[1]), s.objs), i = indexOf(m[2], vars, s.objs);
-    if (!items || i === null || i < 0) return null;
-    return items[i] ?? null;
-  };
+  return [...on, ...cells, ...off].filter(c => COLUMN_TEXT.test(c.text)).slice(0, TRACE_SPEC_LIMITS.columns);
+}
+
+/** V22: the spec of the automatic table of `method` — exactly the table before V22. */
+export function defaultSpec(trace: DsTrace, method: string): TraceTableSpec {
+  return { v: 1, method, columns: columnCandidates(trace, method), hide: [], rows: "change" };
+}
+
+/**
+ * V22: the spec of `method` for this recording — what the user chose (`saved`: its columns in its order, switched on or off, with
+ * their titles; the fixed columns hidden; the row mode), followed by what this recording proposes that `saved` does not have yet (as
+ * proposed). A column of `saved` this recording does not have stays in the spec: `missing` names it (the panel says so; the table
+ * leaves it out). No `saved` (or another method's) → the automatic table.
+ */
+export function specFor(trace: DsTrace, method: string, saved?: TraceTableSpec | null): { spec: TraceTableSpec; missing: TraceColumn[] } {
+  const proposed = columnCandidates(trace, method);
+  if (!saved || saved.method !== method) return { spec: { v: 1, method, columns: proposed, hide: [], rows: "change" }, missing: [] };
+  const fresh = proposed.filter(p => !saved.columns.some(c => sameColumn(c, p)));
+  const columns = [...saved.columns, ...fresh].slice(0, TRACE_SPEC_LIMITS.columns);
+  return { spec: { ...saved, columns }, missing: columns.filter(c => !proposed.some(p => sameColumn(p, c))) };
+}
+
+/** V22: the header of a column — its text, with its method's name before it when it is another method's (`Main.total`). */
+export const columnHeader = (c: TraceColumn, own: string) => (c.method === own ? c.text : c.method + "." + c.text);
+/** A line whose condition is a loop's: `while (…)`, `for (…)`, and `} while (…);` of a do … while. */
+const LOOP_LINE = /^\s*(\}\s*)?(while|for)\s*\(/;
+
+/**
+ * «جدول التتبّع» for one method (by default the one the run starts in) — the automatic table: its plain variables and the a[i] cells
+ * of its arrays; a row whenever one of them changed, a condition was tested, something was printed or it returned a value (V15, V16).
+ */
+export function traceTable(trace: DsTrace, upTo: number, method?: string): TraceTable {
+  return traceTableWith(trace, upTo, defaultSpec(trace, method ?? trace.steps[0]?.frames[0]?.name ?? ""));
+}
+
+/**
+ * V22: «جدول التتبّع» of a spec — a row for every step up to `upTo` WHILE THE SPEC'S METHOD IS THE ONE RUNNING, as `spec.rows` says;
+ * the cells are its columns switched on (one this recording does not have is left out). V16: a called method's every call (a
+ * recursion's too) is numbered, with its depth and the value it returns; a value is «changed» against the same call's previous row,
+ * never against another call's.
+ */
+export function traceTableWith(trace: DsTrace, upTo: number, spec: TraceTableSpec): TraceTable {
+  const entry = trace.steps[0]?.frames[0]?.name ?? "";
+  const name = spec.method;
+  const called = name !== entry;
+  const proposed = columnCandidates(trace, name);
+  const cols = spec.columns.filter(c => c.on && proposed.some(p => sameColumn(p, c)));
+  const hidden = new Set(spec.hide);
+  const show = Object.fromEntries(TRACE_FIXED.map(id => [id, !hidden.has(id) && (called || (id !== "call" && id !== "depth" && id !== "ret"))])) as Record<TraceFixedId, boolean>;
   const ordinal = new Map<number, number>();   // a call's number for the whole run → 1, 2, … for this method
   const lastOf = new Map<number, (string | null)[]>();   // each call's previous row
   const rows: TraceRow[] = [];
   let clipped = false;
   for (let k = 0; k <= Math.min(upTo, trace.steps.length - 1); k++) {
     const s = trace.steps[k];
-    if (!runs(s)) continue;
+    if (!runsIn(s, name)) continue;
     const id = topOf(s)!.call ?? -1;
     if (!ordinal.has(id)) ordinal.set(id, ordinal.size + 1);
     const last = lastOf.get(id) ?? null;
-    const row = cols.map(c => cellOf(c, s));
+    const row = cols.map(c => columnValue(c, s, name));
     const printed = s.out.slice(k > 0 ? trace.steps[k - 1].out.length : 0);
     const test = conditionOf(s, trace, k);
     const ret = called && s.ret !== undefined ? s.ret : null;
     const changed = row.map((c, j) => !last || last[j] !== c);
-    const nothing = last ? !changed.some(Boolean) : row.every(c => c === null);   // a first row with no value yet is no row
-    if (nothing && !test && !printed && ret === null) continue;
+    let keep: boolean;
+    if (spec.rows === "step") keep = true;
+    else if (spec.rows === "loop") keep = !!test && LOOP_LINE.test(trace.lines[s.line - 1] ?? "");
+    else {
+      const nothing = last ? !changed.some(Boolean) : row.every(c => c === null);   // a first row with no value yet is no row
+      keep = !nothing || !!test || !!printed || ret !== null;
+    }
+    if (!keep) continue;
     if (rows.length >= TRACE_TABLE_MAX) { clipped = true; break; }
     rows.push({ step: k, line: s.line, cells: row, changed: last ? changed : row.map(c => c !== null), test, printed, call: ordinal.get(id)!, depth: s.frames.length - 1, ret });
     lastOf.set(id, row);
   }
-  return { method: name, called, columns: cols, rows, clipped };
+  return { method: name, called, columns: cols.map(c => columnHeader(c, name)), titles: cols.map(c => c.title ?? null), show, rows, clipped, rowMode: spec.rows };
 }
 
-/** The table as text with tabs (pasted into a spreadsheet or a document, it keeps its columns). */
+/** The table as text with tabs (pasted into a spreadsheet or a document, it keeps its columns); V22: only the columns shown, each
+ *  under its title when it has one. */
 export function traceTableText(t: TraceTable): string {
-  const head = ["الخطوة", "السطر", ...(t.called ? ["الاستدعاء", "العمق"] : []), ...t.columns, "الشرط", ...(t.called ? ["تُعيد"] : []), "الناتج"].join("\t");
-  const body = t.rows.map(r => [String(r.step + 1), String(r.line), ...(t.called ? [String(r.call), String(r.depth)] : []), ...r.cells.map(c => c ?? ""),
-    r.test ? r.test.text + " → " + (r.test.value ? "true" : "false") : "", ...(t.called ? [r.ret ?? ""] : []), r.printed.replace(/\s+/g, " ").trim()].join("\t"));
+  const lead: TraceFixedId[] = ["step", "line", "call", "depth"], tail: TraceFixedId[] = ["cond", "ret", "out"];
+  const fixed = (ids: TraceFixedId[]) => ids.filter(id => t.show[id]);
+  const head = [...fixed(lead).map(id => TRACE_FIXED_NAMES[id]), ...t.columns.map((c, j) => t.titles[j] ?? c), ...fixed(tail).map(id => TRACE_FIXED_NAMES[id])].join("\t");
+  const body = t.rows.map(r => {
+    const at: Record<TraceFixedId, string> = { step: String(r.step + 1), line: String(r.line), call: String(r.call), depth: String(r.depth),
+      cond: r.test ? r.test.text + " → " + (r.test.value ? "true" : "false") : "", ret: r.ret ?? "", out: r.printed.replace(/\s+/g, " ").trim() };
+    return [...fixed(lead).map(id => at[id]), ...r.cells.map(c => c ?? ""), ...fixed(tail).map(id => at[id])].join("\t");
+  });
   return [head, ...body].join("\n");
 }
 
