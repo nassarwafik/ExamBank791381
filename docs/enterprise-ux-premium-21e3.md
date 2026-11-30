@@ -1521,3 +1521,23 @@ refusals in the same tests are unchanged.
 **Evidence.** `api/tests/qa2-phase2-grading.test.js` (QA2-3, 4, 16, 5, 17 blocks) and `src/coding/codingNotRunnable.qa2.test.tsx`.
 Fail-first on `edffc7df` and mutations Q1–Q13, Q15, Q16: see the phase-2 pull request (all KILLED; Q6 — a comment-only note dropping the
 earlier part mark — first SURVIVED and was killed by asserting the teacher's mark stays recorded). Files restored byte-for-byte (sha256).
+
+## 20. BG-V84 — the deny-list's shell chunks under Vite 8.4 (Rolldown 1.3)
+
+**Defect.** The Dependabot update to Vite 8.4.0 (Rolldown 1.2.19 → 1.3.4) failed the bundle guard: `NEVER_REMAP name "react"` and
+`"rolldown-runtime" is not a chunk of this build`. Rolldown 1.3 adds a chunk optimization, on by default
+(`experimental.chunkOptimization.avoidRedundantChunkLoads`), that moved React's core and the module runtime into
+`registerServiceWorker`, a chunk not on `NEVER_REMAP`. The guard was right: the deny-list no longer named the chunk that held React.
+
+**Fix.** `vite.config.ts` declares two explicit chunk groups, `rolldown-runtime` (Rolldown's virtual runtime module only) and `react`
+(`react/index.js` and `react/cjs/react.production.js` only): exactly the modules those chunks held on Vite 8.3. The deny-list and the
+guard are unchanged. On Vite 8.3.8 the build is byte-for-byte identical to the baseline; on Vite 8.4.0 the 461 chunks keep their
+Vite 8.3 names and the two chunks their Vite 8.3 content.
+
+Rejected: removing the two names from `NEVER_REMAP` (React would sit in an unrefused chunk); turning the chunk optimization off
+(`chunkOptimization: false` reshaped the student shell's entry from 150 KB to 4 KB; `avoidRedundantChunkLoads: false` also moved
+modules between shell chunks). Measured on Rolldown 1.3.4: the optimization is skipped once any group is declared, so either group
+alone restores both chunks. The production build's guard remains the end-to-end check.
+
+**Evidence.** `scripts/vite-chunk-groups.bgv84.test.ts` pins the groups' shape (names on `NEVER_REMAP`, each pattern capturing only its
+modules as resolved from `node_modules`). The pull request records the fail-first build and the mutation table.
