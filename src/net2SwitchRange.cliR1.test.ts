@@ -147,6 +147,7 @@ describe("CLI-R1 — «هل تقصد…؟» (grammar 2)", () => {
     expect(suggest("swithcport mode access", ["enable"])).toBeUndefined();                  // privileged EXEC: switchport cannot run here
     expect(suggest("xyz abc")).toBeUndefined();
     expect(suggest("interface range f0/23-25")).toBeUndefined();
+    expect(suggest("interface range vlan 10")).toBeUndefined();                           // a range line is never «repaired» into one SVI
     expect(suggest("vlan 5000")).toBeUndefined();                                         // a value is never «repaired»
     expect(suggestSwitchCommand("show vlan brief", { mode: "privileged" })).toBeUndefined();  // a correct line needs no suggestion
   });

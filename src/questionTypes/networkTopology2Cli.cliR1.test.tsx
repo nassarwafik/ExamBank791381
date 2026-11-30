@@ -57,6 +57,9 @@ describe("CLI-R1 — the switch terminal", () => {
     expect(input(cli).value).toBe("interface range ");
     fireEvent.change(input(cli), { target: { value: "" } });
     expect(fireEvent.keyDown(input(cli), { key: "Tab" })).toBe(true);                      // empty line: the browser moves focus
+    fireEvent.change(input(cli), { target: { value: "hostname CORE" } });
+    expect(fireEvent.keyDown(input(cli), { key: "Tab" })).toBe(true);                      // nothing to complete: no keyboard trap either
+    expect(input(cli).value).toBe("hostname CORE");
     fireEvent.change(input(cli), { target: { value: "en" } });
     fireEvent.keyDown(input(cli), { key: "Tab" });
     expect(within(cli).getByTestId("ncli-assist-out").textContent).toMatch(/enable[\s\S]*end/);
