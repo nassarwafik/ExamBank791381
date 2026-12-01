@@ -21,6 +21,7 @@ exports.PREVIEW_SECRET_KEYS = [
 ];
 const examCover_1 = require("./examCover");
 const studentToolsSpec_1 = require("./studentTools/studentToolsSpec");
+const assessmentActivityPolicy_1 = require("./assessmentActivityPolicy");
 const SECRET = new Set(exports.PREVIEW_SECRET_KEYS);
 function scrub(node) {
     if (Array.isArray(node)) {
@@ -50,7 +51,7 @@ function toSafePreviewExam(exam) {
     if ("coverPage" in clone)
         clone.coverPage = (0, examCover_1.sanitizeCoverForStudent)(clone.coverPage);
     if ("studentTools" in clone) {
-        const tools = (0, studentToolsSpec_1.projectStudentToolsForStudent)(clone.studentTools);
+        const tools = (0, studentToolsSpec_1.studentToolsForContext)((0, studentToolsSpec_1.projectStudentToolsForStudent)(clone.studentTools), (0, assessmentActivityPolicy_1.examActivityContext)(clone));
         if (tools)
             clone.studentTools = tools;
         else

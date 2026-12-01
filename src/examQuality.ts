@@ -12,7 +12,7 @@ import type { BuilderQuestion, BuilderSection, QuestionBody, StructuredExam, Bui
 import { validateQuestionTypeNode } from "./questionTypeValidation";
 import { codeStimulusIssues } from "./codeStimulus";
 import { assessmentActivityConfigReadable } from "./assessmentActivityConfig";
-import { assessmentActivityUse } from "./assessmentActivityPolicy";
+import { assessmentActivityUse, examActivityContext } from "./assessmentActivityPolicy";
 import { solutionReplayIssues, practiceSameAsSolution } from "./solutionReplay";
 import { scenarioSectionIssues } from "./scenarioSource";
 import { questionTypeDefinition } from "./questionTypeCatalog";
@@ -20,7 +20,7 @@ import { cliPlaceholders, partMarksInfo } from "./examBuilderState";
 import { validateCompositeQuestion, compositeStructure, compositeChildNode, isSupportedCompositeChild, isCompositeQuestionId, COMPOSITE_CHILD_SEPARATOR } from "./compositeQuestion";
 import { validatePresentation, validateSectionPresentation, validateQuestionPresentation } from "./presentation/presentationModel";
 import { validateRichContent, richContentPlainText } from "./richContent/richContentModel";
-import { validateStudentTools, studentToolsUnknownSectionIssues } from "./studentTools/studentToolsSpec";
+import { validateStudentTools, studentToolsUnknownSectionIssues, isTrainingOnlyTool } from "./studentTools/studentToolsSpec";
 
 export type Severity = "error" | "warning";
 export type StructuredIssue = {
@@ -31,6 +31,10 @@ export type StructuredIssue = {
   sectionId?: string;
   questionId?: string;
 };
+
+// WL-X — the names of the training-only tools in the gate's message (this module is compiled into the server build, where the
+// display catalog is not: the three names are repeated here, and a test pins them equal to the catalog's labels).
+const TRAINING_ONLY_TOOL_LABELS: Record<string, string> = { sqlEditor: "محرّر SQL", xmlEditor: "محرّر XML", webEditor: "محرّر HTML و CSS" };
 
 type Add = (severity: Severity, code: string, message: string, extra?: { sectionId?: string; questionId?: string }) => void;
 type Where = { sectionId?: string; questionId?: string };
@@ -66,7 +70,14 @@ export function validateStructuredExam(exam: StructuredExam): StructuredIssue[] 
   if (exam.studentTools !== undefined && exam.studentTools !== null) {
     const tools = validateStudentTools(exam.studentTools);
     if (!tools.ok) for (const i of tools.issues) add("error", i.code, "أدوات الطالب: " + i.message);
-    else for (const i of studentToolsUnknownSectionIssues(tools.value, sections.map(s => String(s.id ?? "")))) add("error", i.code, "أدوات الطالب: " + i.message);
+    else {
+      for (const i of studentToolsUnknownSectionIssues(tools.value, sections.map(s => String(s.id ?? "")))) add("error", i.code, "أدوات الطالب: " + i.message);
+      // WL-X — a training-only tool switched on outside a training: the server withholds it from the students, so the teacher is told
+      // (a warning: nothing is wrong with the exam, the tool simply will not be there).
+      if (examActivityContext(exam) !== "training") for (const t of tools.value.tools) {
+        if (isTrainingOnlyTool(t.id)) add("warning", "STUDENT_TOOLS_TRAINING_ONLY", "أدوات الطالب: «" + TRAINING_ONLY_TOOL_LABELS[t.id] + "» للتدريبات فقط، ولن تظهر للطلاب هنا. لتظهر، اجعل نوع النشاط في الغلاف «تدريب».");
+      }
+    }
   }
 
   const seenQuestionIds = new Set<string>();

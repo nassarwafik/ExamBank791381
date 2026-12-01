@@ -17,6 +17,7 @@ const compositeQuestion_1 = require("./compositeQuestion");
 const presentationModel_1 = require("./presentation/presentationModel");
 const richContentModel_1 = require("./richContent/richContentModel");
 const studentToolsSpec_1 = require("./studentTools/studentToolsSpec");
+const TRAINING_ONLY_TOOL_LABELS = { sqlEditor: "محرّر SQL", xmlEditor: "محرّر XML", webEditor: "محرّر HTML و CSS" };
 const num = (v) => {
     const n = Number(v);
     return Number.isFinite(n) ? n : NaN;
@@ -45,9 +46,15 @@ function validateStructuredExam(exam) {
         if (!tools.ok)
             for (const i of tools.issues)
                 add("error", i.code, "أدوات الطالب: " + i.message);
-        else
+        else {
             for (const i of (0, studentToolsSpec_1.studentToolsUnknownSectionIssues)(tools.value, sections.map(s => String(s.id ?? ""))))
                 add("error", i.code, "أدوات الطالب: " + i.message);
+            if ((0, assessmentActivityPolicy_1.examActivityContext)(exam) !== "training")
+                for (const t of tools.value.tools) {
+                    if ((0, studentToolsSpec_1.isTrainingOnlyTool)(t.id))
+                        add("warning", "STUDENT_TOOLS_TRAINING_ONLY", "أدوات الطالب: «" + TRAINING_ONLY_TOOL_LABELS[t.id] + "» للتدريبات فقط، ولن تظهر للطلاب هنا. لتظهر، اجعل نوع النشاط في الغلاف «تدريب».");
+                }
+        }
     }
     const seenQuestionIds = new Set();
     const allQuestionIds = new Set();

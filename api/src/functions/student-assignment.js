@@ -5,7 +5,12 @@ const {requireActiveStudentSession}=require("../lib/student-auth");
 const {getContainer,downloadJsonOrNull}=require("../lib/platform-storage");
 const {sanitizeExamForStudent,sanitizeCoverForStudent}=require("../lib/student-exam-sanitize");
 const {projectPresentationForStudent}=require("../lib/shared-finalization/presentation/presentationModel");
-const {projectStudentToolsForPreStart}=require("../lib/shared-finalization/studentTools/studentToolsSpec");   // Phase T1 / T5 (sheet content withheld pre-start)
+const {projectStudentToolsForPreStart,studentToolsForContext}=require("../lib/shared-finalization/studentTools/studentToolsSpec");   // Phase T1 / T5 (sheet content withheld pre-start); WL-X (training-only tools)
+const {examActivityContext}=require("../lib/shared-finalization/assessmentActivityPolicy");
+// WL-X — the tools the start screen announces: the pre-start projection, through the SAME context rule as the started exam (the
+// assignment's server-stamped "training" / "exam" wins; otherwise the exam's own cover decides), so it never announces a tool the
+// started exam will not carry.
+function preStartStudentTools(a,snap){const ac=a&&(a.activityContext==="training"||a.activityContext==="exam")?a.activityContext:undefined;return studentToolsForContext(projectStudentToolsForPreStart(snap.studentTools),examActivityContext(snap,ac))}
 const {hydrateBankAssets}=require("../lib/bank-asset-hydrate");
 const {getAssignmentAvailability,timerState}=require("../lib/assignment-availability");
 const {normalizeExamStructure,sectionOfficialMaxMarks}=require("../lib/exam-structure");
@@ -56,7 +61,7 @@ function preStartAssignment(a,timed,attemptPolicy){
    ...(presentationForPreStart(snap.presentation)?{presentation:presentationForPreStart(snap.presentation)}:{}),
    // Phase T1 — the allowed student tools (configuration only, canonical or absent) so the start screen can announce them before the
    // attempt begins; the tools open only inside the started exam.
-   ...(projectStudentToolsForPreStart(snap.studentTools)?{studentTools:projectStudentToolsForPreStart(snap.studentTools)}:{})}};
+   ...(preStartStudentTools(a,snap)?{studentTools:preStartStudentTools(a,snap)}:{})}};
 }
 // Review fix 1 — bank-origin images in the cover's rich instructions are stored as durable identities; sign them for delivery (the same
 // hydration every exam read path applies) before the strict cover projection.

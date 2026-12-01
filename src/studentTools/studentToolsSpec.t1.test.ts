@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import {
+import { isTrainingOnlyTool,
   STUDENT_TOOL_IDS, STUDENT_TOOLS_VERSION, defaultStudentToolConfig, validateStudentTools, projectStudentToolsForStudent,
   enabledToolsForSection, studentToolsUnknownSectionIssues, type StudentToolsSpecV1
 } from "./studentToolsSpec";
@@ -162,7 +162,11 @@ describe("T1 — Builder quality gate and teacher preview", () => {
     expect(toolCodes(exam({}))).toEqual([]);
   });
   it("a valid spec has no tool issue", () => {
-    expect(toolCodes(exam({ studentTools: ALL }))).toEqual([]);
+    // WL-X: «every tool» now holds the three training-only editors, which are offered in a TRAINING — there, no issue at all
+    expect(toolCodes(exam({ studentTools: ALL, coverPage: { enabled: true, activityType: "training" } } as Partial<StructuredExam>))).toEqual([]);
+    // … and outside a training the spec is still valid: the only thing said is the warning about those three (never an error)
+    expect(toolCodes(exam({ studentTools: ALL })).map(i => [i.severity, i.code])).toEqual([["warning", "STUDENT_TOOLS_TRAINING_ONLY"], ["warning", "STUDENT_TOOLS_TRAINING_ONLY"], ["warning", "STUDENT_TOOLS_TRAINING_ONLY"]]);
+    expect(toolCodes(exam({ studentTools: { version: 1, tools: ALL.tools.filter(t => !isTrainingOnlyTool(t.id)) } }))).toEqual([]);
   });
   it("a malformed spec BLOCKS (error severity)", () => {
     const issues = toolCodes(exam({ studentTools: { version: 1, tools: [{ id: "chatbot" }] } as unknown as StudentToolsSpecV1 }));

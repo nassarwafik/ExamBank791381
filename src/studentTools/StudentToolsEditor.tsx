@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect, useId, useRef, useState } from "react";
 import {
-  STUDENT_TOOL_IDS, NUMBER_BASES, defaultStudentToolConfig, validateStudentTools,
+  STUDENT_TOOL_IDS, NUMBER_BASES, defaultStudentToolConfig, validateStudentTools, isTrainingOnlyTool,
   type StudentToolConfigV1, type StudentToolId, type StudentToolsSpecV1, type CalculatorToolV1, type Ipv4CalculatorToolV1, type BaseConverterToolV1, type GraphPlotterToolV1, type ScratchPadToolV1, type FormulaSheetToolV1, type NumberBase, GRAPH_MAX_FUNCTIONS_LIMIT, FORMULA_SHEET_TITLE_MAX, FORMULA_SHEET_MAX_IMAGES,
   type AsciiTableToolV1, type BitwiseCalculatorToolV1, type TruthTableToolV1, type UnitConverterToolV1, type PeriodicTableToolV1, type UnitCategoryId, type PlaceValueBoxesToolV1, type HexBinaryTableToolV1, type CSharpEditorToolV1, type AutomataLabToolV1, type AutomataLabKind, type AutomataLabLevel, AUTOMATA_LAB_KINDS, PLACE_VALUE_WIDTH_OPTIONS,
   BIT_WIDTH_OPTIONS, UNIT_CATEGORY_IDS, TRUTH_MAX_VARIABLES_RANGE
@@ -32,6 +32,10 @@ type Props = {
   excludeTools?: readonly StudentToolId[];
   /** Phase T14 — where the tools are offered. Only a "book" may let the C# editor run (owner decision); an exam's editor writes only. */
   place?: "exam" | "book";
+  /** WL-X — in an exam's panel: whether this exam is a TRAINING (its cover says «تدريب»). The training-only tools (the SQL, XML and
+   *  HTML + CSS editors) can be switched on only then; elsewhere they are shown, explained, and cannot be switched on. Presentation
+   *  only: the server withholds them from students outside a training whatever this panel shows. A book ignores it. */
+  training?: boolean;
   /** Phase T12 — the builder asks the panel to come into view (its «أدوات الطالب» menu item / summary buttons): the panel scrolls to
    *  its heading, moves focus there, then reports back so a later remount does not steal focus again. */
   focusRequest?: boolean;
@@ -53,7 +57,7 @@ function emit(tools: StudentToolConfigV1[], overrides: Record<string, StudentToo
   return v.issues[0]?.message ?? "تعذّر حفظ إعدادات الأدوات.";
 }
 
-export default function StudentToolsEditor({ value, sections, onChange, disabled, excludeTools = [], place = "exam", focusRequest, onFocusHandled }: Props) {
+export default function StudentToolsEditor({ value, sections, onChange, disabled, excludeTools = [], place = "exam", training = false, focusRequest, onFocusHandled }: Props) {
   const baseId = useId();
   const headingRef = useRef<HTMLElement>(null);
   const handled = useRef(onFocusHandled);
@@ -119,14 +123,23 @@ export default function StudentToolsEditor({ value, sections, onChange, disabled
             const tool = tools.find(t => t.id === id);
             const on = !!tool;
             const cid = baseId + "-" + id;
+            // WL-X — a training-only tool in an exam's panel that is not a training: it cannot be switched on (it can be switched off)
+            const trainingOnly = place === "exam" && !training && isTrainingOnlyTool(id);
             return (
               <li key={id} className={"sb-tool" + (on ? " is-on" : "")}>
                 <label className="sb-check">
-                  <input type="checkbox" checked={on} onChange={e => toggleTool(id, e.target.checked)} disabled={disabled || (!entry.available && !on)} aria-describedby={cid + "-desc"} />
+                  <input type="checkbox" checked={on} onChange={e => toggleTool(id, e.target.checked)} disabled={disabled || (!entry.available && !on) || (trainingOnly && !on)} aria-describedby={cid + "-desc" + (trainingOnly ? " " + cid + "-training" : "")} />
                   <span>{entry.label}</span>
+                  {place === "exam" && isTrainingOnlyTool(id) && <span className="sb-tool-soon">للتدريبات فقط</span>}
                   {!entry.available && <span className="sb-tool-soon">قريبًا</span>}
                 </label>
                 <p className="sb-hint" id={cid + "-desc"}>{entry.description}</p>
+                {trainingOnly && (
+                  <p className={on ? "sb-banner sb-tool-hits" : "sb-hint"} id={cid + "-training"} role={on ? "note" : undefined} data-testid={"tool-training-only-" + id}>
+                    {on ? "هذه الأداة مفعّلة، لكنها للتدريبات فقط: لن تظهر للطلاب في امتحان أو وظيفة. " : "هذه الأداة للتدريبات فقط، ولا تُفعَّل في امتحان أو وظيفة. "}
+                    لتستعملها، اجعل نوع النشاط في الغلاف «تدريب».
+                  </p>
+                )}
                 {on && !entry.available && <p className="sb-hint">هذه الأداة لن تظهر للطالب حتى تصدر واجهتها.</p>}
                 {on && entry.available && <p className="sb-hint sb-tool-risk"><strong>انتبه:</strong> {entry.answerRisk}</p>}
                 {on && risks.has(id) && (

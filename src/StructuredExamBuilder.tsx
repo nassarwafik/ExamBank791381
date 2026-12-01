@@ -18,6 +18,7 @@ import {
   cloneQuestionWithNewIds,
   type StructuredExamUpdater, genId } from "./examBuilderState";
 import { hasBlockingErrors, type StructuredIssue } from "./examQuality";
+import { examActivityContext } from "./assessmentActivityPolicy";
 import { evaluateExamFinalization } from "./examFinalization";
 import { withQualityPolicy } from "./assessmentQualityPolicy";
 import ExamSectionEditor from "./ExamSectionEditor";
@@ -1434,6 +1435,7 @@ export default function StructuredExamBuilder({ exam, onChange, onTypingEnd, lay
   // Phase T2 — «أدوات الطالب»: the same controlled panel in the Studio setup step and the classic workspace. `undefined` removes the key.
   const studentToolsEditor = (
     <StudentToolsEditor value={exam.studentTools} sections={(exam.sections || []).map(sec => ({ id: String(sec.id), title: sec.title, questions: sec.questions }))} disabled={!!saving}
+      training={examActivityContext(exam) === "training"}
       focusRequest={studentToolsFocus} onFocusHandled={() => setStudentToolsFocus(false)}
       onChange={next => update(prev => { const out = { ...prev }; if (next) out.studentTools = next; else delete out.studentTools; return out; })} />
   );
