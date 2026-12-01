@@ -478,4 +478,14 @@ export const productionActivityRegistry: LearningActivityRegistry = createActivi
     load: () => import("../webLab/WebEditorActivity"),
     capabilities: { fullscreen: true, reset: true, interactive: true },
   },
+  {
+    // WL-V (docs/enterprise-883589-web-languages-plan.md §17) — «محاكي Regex» of the course «883589W»: the learner writes a regular
+    // expression and sees at once which values it accepts. The pattern is read by the simulator's own closed grammar and matched with
+    // a step budget (never `new RegExp` on what was typed: no pattern can freeze the page). Never sent, stored or marked.
+    kind: "simulation",
+    key: "regex-tester",
+    versions: [1],
+    load: () => import("../webLab/RegexTesterActivity"),
+    capabilities: { fullscreen: true, reset: true, interactive: true },
+  },
 ]);

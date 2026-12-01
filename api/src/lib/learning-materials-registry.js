@@ -248,7 +248,8 @@ const COURSES = [
       { moduleId: "883589w-m20", title: "4.3 نموذج الصندوق", order: 20 },
       { moduleId: "883589w-m21", title: "4.4 ترتيب العناصر بـ Flexbox", order: 21 },
       { moduleId: "883589w-m22", title: "4.5 صفحة تناسب الهاتف", order: 22 },
-      { moduleId: "883589w-m23", title: "5.1 مشروع مصغّر: من الجدول إلى الصفحة", order: 23 }
+      { moduleId: "883589w-m23", title: "5.1 مشروع مصغّر: من الجدول إلى الصفحة", order: 23 },
+      { moduleId: "883589w-m24", title: "6.1 التحقق من صحة المعطيات", order: 24 }
     ]
   },
   // END 883589w

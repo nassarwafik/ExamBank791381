@@ -149,6 +149,20 @@ export const G = {
   clean: (label = "لا أخطاء في الكود") => ({ label, check: "clean" }),
 };
 
+/**
+ * «محاكي Regex» (WL-V): a pattern and values to try, the learner changes both. opts: ask, hints.
+ * REGEXTASK: the learner writes the pattern; o.accept = values it must accept, o.reject = values it must reject, o.answer = a solution.
+ */
+export const REGEX = (title, pattern, samples, opts = {}) => editor("regex-tester", title, { mode: "example", pattern, samples, ...frame(opts) },
+  "محاكي Regex تفاعلي. التعبير: " + pattern + " — القيم: " + samples.join("، "));
+export const REGEXTASK = (title, o) => editor("regex-tester", title, {
+  mode: "task", pattern: o.start ?? "", ...(o.samples ? { samples: o.samples } : {}), solution: o.answer,
+  goals: [
+    { label: plain(o.acceptLabel ?? "يقبل كل القيم الصحيحة (" + o.accept.length + ")"), check: "accepts", values: o.accept },
+    { label: plain(o.rejectLabel ?? "يرفض كل القيم الخاطئة (" + o.reject.length + ")"), check: "rejects", values: o.reject },
+  ], ...frame(o),
+}, "مهمة Regex تفاعلية: " + plain(o.ask ?? title));
+
 // ── self-check questions (the server holds the keys once served) ─────────────────────────────────────────────────────
 const fb = (explanation, hints) => ({ explanation: plain(explanation), ...(hints?.length ? { hints: hints.map(plain) } : {}) });
 const practice = question => enr({ type: "practice", reveal: true, question });

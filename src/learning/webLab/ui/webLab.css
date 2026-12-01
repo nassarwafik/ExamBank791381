@@ -136,3 +136,20 @@
 }
 .weblab-split{ display:flex; flex-direction:column; gap:var(--eb-space-3); min-width:0; direction:ltr; }
 .weblab-split > *{ min-width:0; direction:rtl; display:flex; flex-direction:column; gap:var(--eb-space-2); }
+
+/* ── «محاكي Regex» (WL-V): the pattern, the values to try, and a verdict per value ── */
+.weblab-regex-pattern, .weblab-regex-try{ display:flex; flex-direction:column; gap:4px; min-width:0; }
+.weblab-regex-input{ font-size:var(--eb-fs-16); }
+.weblab-regex-values{ min-height:auto; resize:vertical; line-height:1.55; }
+.weblab-regex-lines{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px; }
+.weblab-regex-line{ display:flex; flex-wrap:wrap; align-items:center; gap:2px var(--eb-space-2); padding:4px var(--eb-space-2); border:1px solid var(--eb-line); border-radius:var(--eb-r-sm);
+  background:var(--eb-surface); font-size:var(--eb-fs-14); overflow-wrap:anywhere; min-width:0; }
+.weblab-regex-mark{ flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:var(--eb-pill); font-weight:var(--eb-fw-bold);
+  background:var(--eb-danger-bg); color:var(--eb-danger-tx); }
+.weblab-regex-line[data-match="true"] .weblab-regex-mark{ background:var(--eb-success-bg); color:var(--eb-success-tx); }
+.weblab-regex-value{ font-family:var(--eb-font-mono); unicode-bidi:isolate; white-space:pre-wrap; min-width:0; }
+.weblab-regex-value mark{ background:var(--eb-warn-bg); color:var(--eb-warn-tx); border-bottom:2px solid var(--eb-warn); border-radius:2px; }
+.weblab-regex-empty{ color:var(--eb-text-secondary); font-family:var(--eb-font); }
+.weblab-regex-verdict{ margin-inline-start:auto; color:var(--eb-text-secondary); font-size:var(--eb-fs-12); }
+.weblab-regex-line[data-right="true"]{ border-color:var(--eb-success); }
+.weblab-regex-line[data-right="false"]{ border-color:var(--eb-danger); background:var(--eb-danger-bg); }

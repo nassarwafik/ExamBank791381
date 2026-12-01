@@ -194,6 +194,7 @@ export const COURSE_CONTENT_MODULE_IDS: Record<string, readonly string[]> = {
     "883589w-m21",
     "883589w-m22",
     "883589w-m23",
+    "883589w-m24",
   ],
   // END 883589w
 };

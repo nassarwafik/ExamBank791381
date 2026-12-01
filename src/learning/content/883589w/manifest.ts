@@ -2845,6 +2845,158 @@ const manifest: LearningCourseManifest = {
           ]
         }
       ]
+    },
+    {
+      "id": "883589w-m24",
+      "title": "6.1 التحقق من صحة المعطيات",
+      "shortTitle": "التحقق من المعطيات",
+      "order": 24,
+      "lessons": [
+        {
+          "id": "883589w-m24-l01",
+          "title": "ما هو التحقق من المعطيات؟",
+          "order": 1,
+          "pages": [
+            {
+              "id": "883589w-m24-l01-p01",
+              "title": "لماذا نتحقّق؟",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 133,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "Data Validation",
+                "التحقق",
+                "معطيات"
+              ]
+            },
+            {
+              "id": "883589w-m24-l01-p02",
+              "title": "أنواع الفحص، والأبواب الثلاثة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 134,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "required",
+                "مجال",
+                "شكل",
+                "Regex",
+                "CHECK"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m24-l02",
+          "title": "التعبير النمطي (Regex)",
+          "order": 2,
+          "pages": [
+            {
+              "id": "883589w-m24-l02-p01",
+              "title": "لغة صغيرة لوصف الشكل",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 135,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "Regex",
+                "تعبير نمطي",
+                "^",
+                "$",
+                "\\d"
+              ]
+            },
+            {
+              "id": "883589w-m24-l02-p02",
+              "title": "قوالب تحقق جاهزة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 136,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "قوالب",
+                "Regex",
+                "بريد إلكتروني",
+                "هاتف",
+                "رمز بريدي"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m24-l03",
+          "title": "التحقق في C# وفي SQL",
+          "order": 3,
+          "pages": [
+            {
+              "id": "883589w-m24-l03-p01",
+              "title": "في خدمة الويب: C#",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 137,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "C#",
+                "TryParse",
+                "Regex.IsMatch",
+                "IsNullOrWhiteSpace"
+              ]
+            },
+            {
+              "id": "883589w-m24-l03-p02",
+              "title": "في قاعدة البيانات: SQL",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 138,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "CHECK",
+                "LIKE",
+                "LEN",
+                "UNIQUE",
+                "NOT NULL"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m24-l04",
+          "title": "أسئلة الفصل",
+          "order": 4,
+          "pages": [
+            {
+              "id": "883589w-m24-l04-p01",
+              "title": "خمسة أسئلة للمراجعة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 139,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
   "batches": [
@@ -2905,6 +3057,13 @@ const manifest: LearningCourseManifest = {
       "label": "الفصل 5 · من الجدول إلى الصفحة",
       "moduleIds": [
         "883589w-m23"
+      ]
+    },
+    {
+      "id": "b5",
+      "label": "الفصل 6 · التحقق من صحة المعطيات",
+      "moduleIds": [
+        "883589w-m24"
       ]
     }
   ]

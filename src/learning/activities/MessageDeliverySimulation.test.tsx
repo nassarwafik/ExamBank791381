@@ -40,7 +40,7 @@ describe("registry identity", () => {
     expect(productionActivityRegistry.resolve(block)?.key).toBe("message-delivery");
     expect(productionActivityRegistry.resolve({ ...block, version: 2 })).toBeUndefined();
     expect(productionActivityRegistry.resolve({ ...block, simulationType: "packet-delivery" })).toBeUndefined();
-    expect(productionActivityRegistry.list().filter(e => e.kind === "simulation").map(e => e.key)).toEqual(["hub-switch-router-flow", "message-delivery", "cli-terminal", "ipv6-compress", "network-lab", "csharp-trace", "automaton-trace", "automaton-design", "machine-design", "network-build", "ds-trace", "ds-lab", "sql-editor", "xml-editor", "web-editor"]);   // «ابنِ الشبكة» added network-build; Batch 8 added the CLI teaching simulator; the Reader follow-up added the IPv6 compressor; 791381s 8B-2 the network lab; 899371 P6 the C# tracer
+    expect(productionActivityRegistry.list().filter(e => e.kind === "simulation").map(e => e.key)).toEqual(["hub-switch-router-flow", "message-delivery", "cli-terminal", "ipv6-compress", "network-lab", "csharp-trace", "automaton-trace", "automaton-design", "machine-design", "network-build", "ds-trace", "ds-lab", "sql-editor", "xml-editor", "web-editor", "regex-tester"]);   // «ابنِ الشبكة» added network-build; Batch 8 added the CLI teaching simulator; the Reader follow-up added the IPv6 compressor; 791381s 8B-2 the network lab; 899371 P6 the C# tracer
   });
 });
 
