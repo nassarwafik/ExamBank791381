@@ -49,6 +49,10 @@ exports.COURSE_STUDENT_TOOLS = Object.freeze({
     "791283": {
         version: 1,
         tools: [{ id: "unitConverter", categories: ["data"] }, { ...allBases, bases: [...allBases.bases] }, { ...calculator }, { ...scratchPad }, { id: "networkLab" }, { ...diagramEditor }]
+    },
+    "883589w": {
+        version: 1,
+        tools: [{ ...diagramEditor }, { ...scratchPad }, { ...calculator }]
     }
 });
 function courseStudentTools(courseId) {

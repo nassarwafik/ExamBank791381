@@ -65,6 +65,12 @@ export const COURSE_STUDENT_TOOLS: Readonly<Record<string, StudentToolsSpecV1>> 
   "791283": {
     version: 1,
     tools: [{ id: "unitConverter", categories: ["data"] }, { ...allBases, bases: [...allBases.bases] }, { ...calculator }, { ...scratchPad }, { id: "networkLab" }, { ...diagramEditor }]
+  },
+  // 883589W (WL) — the project's languages: the diagram editor for the book's ERD / DFD, a scratch pad and a calculator. The SQL,
+  // XML and HTML + CSS editors are in the pages themselves (learning activities), not in this bar.
+  "883589w": {
+    version: 1,
+    tools: [{ ...diagramEditor }, { ...scratchPad }, { ...calculator }]
   }
 });
 

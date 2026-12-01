@@ -453,4 +453,29 @@ export const productionActivityRegistry: LearningActivityRegistry = createActivi
     load: () => import("./HwPart3DActivity"),
     capabilities: { fullscreen: true, reset: true, interactive: true },
   },
+  {
+    // WL (docs/enterprise-883589-web-languages-plan.md) — the three learning editors of the course «883589W». The learner WRITES code
+    // and sees its result at once, on this device: SQL on the training database «ChequeDB» in the teaching engine, an XML document
+    // as a tree / a table, an HTML + CSS page in a sandboxed frame that runs no script. What is typed is read by closed grammars
+    // only (no eval), never sent, stored or marked. Each editor is its own lazy chunk.
+    kind: "simulation",
+    key: "sql-editor",
+    versions: [1],
+    load: () => import("../webLab/SqlEditorActivity"),
+    capabilities: { fullscreen: true, reset: true, interactive: true },
+  },
+  {
+    kind: "simulation",
+    key: "xml-editor",
+    versions: [1],
+    load: () => import("../webLab/XmlEditorActivity"),
+    capabilities: { fullscreen: true, reset: true, interactive: true },
+  },
+  {
+    kind: "simulation",
+    key: "web-editor",
+    versions: [1],
+    load: () => import("../webLab/WebEditorActivity"),
+    capabilities: { fullscreen: true, reset: true, interactive: true },
+  },
 ]);

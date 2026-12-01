@@ -39,7 +39,7 @@ afterEach(() => { cleanup(); localStorage.clear(); vi.restoreAllMocks(); });
 
 describe("the books and the tool bar", () => {
   it("the books whose projects draw diagrams list it; the tool bar opens it wide, with full screen", async () => {
-    for (const c of ["791381", "791381s", "791283", "899371", "899271d"]) expect(courseStudentTools(c)!.tools.some(t => t.id === "diagramEditor"), c).toBe(true);
+    for (const c of ["791381", "791381s", "791283", "899371", "899271d", "883589w"]) expect(courseStudentTools(c)!.tools.some(t => t.id === "diagramEditor"), c).toBe(true);
     render(<StudentToolDock studentTools={courseStudentTools("899371")} labHandoff />);
     await click(screen.getByTestId("student-tools-button"));
     await click(screen.getByRole("button", { name: "محرّر المخططات" }));
