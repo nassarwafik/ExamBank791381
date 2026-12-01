@@ -111,3 +111,43 @@
 - V22–V26 في طلب الدمج [#811](https://github.com/nassarwafik/ExamBank791381/pull/811)، الذي ينتظر المراجعة.
 - V27 يُبنى فوقه، **على فرع مستقل** (`feature/v27-book-trace-columns`)، وبطلب دمج مستقل بعد دمج #811، كما يشترط `AGENTS.md` §5 (مرحلة = فرع = طلب دمج). فلا يختلط بما تجري مراجعته.
 - **الترتيب:** V27a ← V27b ← V27c، وكل مرحلة إيداع مستقل.
+
+---
+
+## 8. التنفيذ: منجز (V27a، V27b، V27c)
+
+| المرحلة | ما أُنجز | الملفات |
+|---|---|---|
+| **V27a** | «افتح في محرر C#» في مثال C# بالكتاب، فقط حيث يقدّم صندوق أدوات الكتاب محرر C# بتشغيل. نسخة قابلة للتراجع، و«مثال من الكتاب» / «عدّلتَه» | `csharpEditorHandoff.ts` (على نمط `automataLabHandoff.ts`)، `CSharpCodePanel.tsx`، `CodeBlockView.tsx`، `LearningPageRenderer.tsx`، `StudentToolDock.tsx`، `CSharpEditorTool.tsx` |
+| **V27b — الخادم** | الإجراء `setLearningTraceColumns` في `POST /api/classrooms`، بالقدرة `learning.module.release`، معلنة | `manage-classrooms.js`، `route-capabilities.js` |
+| **V27b — التخزين** | `learningMaterials[].traceColumns`، بالقارئ الصارم المشترك (`traceTableSpec.ts` مولَّدًا للـ API) | `class-learning-materials.js`، `scripts/build-shared-finalization.mjs` |
+| **V27b — فهرس الأمثلة** | فهرس أمثلة C# من محتوى الكتاب نفسه | `learning-content.js` (`csharpExampleModule`) |
+| **V27b — صفحة المعلّم** | «أعمدة الجدول لطلاب صفّي…» في قارئ المعلّم | `bookTraceColumnsClient.ts`، `KeepColumnsPanel.tsx` (كسول) |
+| **V27c** | الكتالوج يحمل `traceColumns` لأمثلة الوحدات **المنشورة** فقط. الطالب يبدأ بأعمدة معلّمه إلا إن احتفظ جهازه بأعمدته هو، ومعه «استعد ما اختاره المعلّم» | `class-learning-materials.js` (`studentTraceColumns`)، `StudentPortal.tsx` ← `StudentReader.tsx` ← `LearningReaderWithTraining.tsx` ← `LearningReader.tsx` ← `CourseToolDock.tsx`، `useTraceSpecs.ts` (`seed`، `keptOnDevice`) |
+
+**الإثبات:**
+- **`api/tests/book-trace-columns-v27.test.js`** (10 اختبارات):
+  - المثال من محتوى الكتاب نفسه؛
+  - الحفظ والحذف، والحدّ 60، والقيمة المخزّنة غير الصالحة؛
+  - النشر والإخفاء والإزالة؛
+  - الطالب يرى المنشور فقط؛
+  - القدرة، والرفض بلا كتابة، والتدقيق بالمعرّفات والأعداد فقط، ونقطة الطالب.
+- **حرّاس المستودع:** `route-capabilities-p3b`، والمسح السلوكي `certification-route-sweep-p9b1`، واختبار الانحراف، واختبارات V7 والصفوف تنجح.
+- **طفرات** (`AGENTS.md` §9)، **6 / 6 KILLED**: أُزيل كل حارس على حدة، واستُعيد كل ملف بايتًا ببايت (sha256):
+
+| الطفرة | ما زُرع | قتلها |
+|---|---|---|
+| M1 | المثال لا يُفحص في محتوى الكتاب | رفض الكتلة النصية والمعرّف المخترع |
+| M2 | أمثلة الوحدة غير المنشورة تصل إلى الطالب | «الطالب يرى المنشور فقط» |
+| M3 | المواصفات لا تُقرأ بصرامة | رفض المواصفات المشوّهة |
+| M4 | قدرة الإجراء غير معلنة | `route-capabilities-p3b` والمسح السلوكي |
+| M5 | القيمة المخزّنة غير الصالحة تُقرأ كما هي | «تُقرأ غائبة» |
+| M6 | حدّ 60 مثالًا يسقط | «60 مثالًا في الكتاب للصف» |
+
+- **`src/studentTools/csharpEditor.v27a.test.tsx`** (4 اختبارات):
+  - الزرّ حيث يوجد المحرر الذي يشغّل فقط، لا في امتحان ولا في محرر للكتابة فقط؛
+  - النسخة والتراجع.
+- **`src/studentTools/csharpEditor.v27c.test.tsx`** (6 اختبارات):
+  - الطالب يبدأ بأعمدة معلّمه، واختياره يبقى، و«استعد»؛
+  - لوحة المعلّم: الصفوف، والحفظ، والرفض، والحذف؛
+  - العميل: القراءة الصارمة والطلب بجلسة القارئ.
