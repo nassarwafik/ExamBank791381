@@ -16,13 +16,14 @@ import "./ui/webLab.css";
  * `default-src 'none'` policy first). The notes under it name a beginner's mistakes in Arabic. Nothing is sent or marked; goals are
  * checked on the STRUCTURE of what was written, never on the drawn page.
  */
-export function WebEditorPanel({ config, title, fullscreen, onEvent, onText }: PanelProps<WebConfig, WebFiles>) {
+export function WebEditorPanel({ config, title, fullscreen, onEvent, onText, startFile = "html" }: PanelProps<WebConfig, WebFiles> & { startFile?: "html" | "css" }) {
   const hasCss = config.css !== undefined;
   const [html, setHtmlState] = useState(config.html);
   const [css, setCssState] = useState(config.css ?? "");
   const setHtml = (next: string) => { setHtmlState(next); onText?.({ html: next, css }); };
   const setCss = (next: string) => { setCssState(next); onText?.({ html, css: next }); };
-  const [file, setFile] = useState<"html" | "css">("html");
+  // the file shown first: the tool bar opens style.css after it loaded a ready theme (WL-T)
+  const [file, setFile] = useState<"html" | "css">(hasCss ? startFile : "html");
   const [width, setWidth] = useState<"desktop" | "phone">("desktop");
   const typedHtml = useDeferredValue(html), typedCss = useDeferredValue(css);
   const files = useMemo(() => ({ html: typedHtml, css: typedCss }), [typedHtml, typedCss]);
