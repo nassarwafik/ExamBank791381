@@ -24,6 +24,7 @@ const S = require("../../../api/src/lib/learning-solve.js");
 const { RUN_LIMITS } = require("../../../api/src/lib/learning-run.js");
 const { handler } = require("../../../api/src/functions/learning-solve.js");
 const { createMemoryContainer } = require("../../../api/tests/fixtures/memory-container.js");
+const { whyNotComplete } = require("./why-not-complete.js");
 
 const ROOT = path.join(__dirname, "..", "..", "..");
 const CID = "899371";
@@ -40,11 +41,12 @@ const answerOf = (s, a, which) => (s.version === 3 ? { values: which === "refere
 
 async function suite(sb, s, source) {
   const tests = [...s.node.publicTests.map(t => ({ input: t.input, expectedOutput: t.sampleOutput })), ...s.hidden.map(h => ({ input: h.input, expectedOutput: h.expected }))].map((t, i) => ({ id: "t" + i, weight: 1, ...t }));
+  const t0 = Date.now();
   const r = await sb.runOfficialSuite(resolveLanguage("csharp", 1), {
     jobId: jobId(), language: "csharp", languageVersion: 1, source,
     cases: tests.map((t, i) => ({ token: officialCaseToken(i), stdin: t.input })), limits: { ...RUN_LIMITS },
   }, { signal: new AbortController().signal });
-  return { r, evaluation: evaluateOfficialCodingRun({ tests, comparator: "normalizeWhitespace", run: { compile: r.compile, cases: r.cases } }), publicCount: s.node.publicTests.length };
+  return { r, wallMs: Date.now() - t0, evaluation: evaluateOfficialCodingRun({ tests, comparator: "normalizeWhitespace", run: { compile: r.compile, cases: r.cases } }), publicCount: s.node.publicTests.length };
 }
 
 test("preflight: Docker, the csharp worker image, and a solve index of the 80 writing questions", async () => {
@@ -69,11 +71,11 @@ for (const mod of [...new Set(ids.map(id => INDEX.questions[id].moduleId))].sort
       }
       const ref = await suite(sb, s, programOf(s, answerOf(s, a[id], "reference")));
       assert.equal(ref.r.compile.status, "compiled", id + " the reference compiles: " + (ref.r.compile.stderr || ""));
-      assert.equal(ref.evaluation.kind, "complete", id);
+      assert.equal(ref.evaluation.kind, "complete", id + whyNotComplete(ref.r, ref.evaluation, ref.wallMs));
       assert.equal(ref.evaluation.passedCount, ref.evaluation.testCount, id + " the reference passes every case: " + JSON.stringify(ref.evaluation.cases.filter(c => !c.passed)));
       const wrong = await suite(sb, s, programOf(s, answerOf(s, a[id], "wrong")));
       assert.equal(wrong.r.compile.status, "compiled", id + " the known-wrong program compiles (a logic slip, not a syntax error)");
-      assert.equal(wrong.evaluation.kind, "complete", id);
+      assert.equal(wrong.evaluation.kind, "complete", id + whyNotComplete(wrong.r, wrong.evaluation, wrong.wallMs));
       assert.ok(wrong.evaluation.cases.slice(wrong.publicCount).some(c => !c.passed), id + " the known-wrong program fails at least one hidden input");
     }
     assert.equal(orphans(), "", "no container left behind");

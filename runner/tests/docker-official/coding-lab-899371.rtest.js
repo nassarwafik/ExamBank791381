@@ -19,6 +19,7 @@ const { createDockerSandbox } = require("../../gateway/sandbox.js");
 const { resolveLanguage } = require("../../gateway/registry.js");
 const { evaluateOfficialCodingRun, officialCodingScoreFor, officialCaseToken } = require("../../../api/src/lib/shared-finalization/codingContract.js");
 const { reconstructTemplateSource } = require("../../../api/src/lib/shared-finalization/codingTemplate.js");
+const { whyNotComplete } = require("./why-not-complete.js");
 
 const ROOT = path.join(__dirname, "..", "..", "..");
 const ITEMS = path.join(ROOT, "api", "src", "data", "exam-library", "items");
@@ -36,13 +37,14 @@ function wrongProgram(item, index, node) {
   return node.questionTypeVersion === 3 ? reconstructTemplateSource(node.coding.template, q.wrongGaps) : q.wrong;
 }
 async function officialRun(sb, node, source) {
+  const t0 = Date.now();
   const r = await sb.runOfficialSuite(resolveLanguage("csharp", 1), {
     jobId: jobId(), language: "csharp", languageVersion: 1, source,
     cases: node.answer.hiddenTests.map((t, i) => ({ token: officialCaseToken(i), stdin: t.input })),
     limits: { timeMs: node.coding.limits.timeMs, memoryMb: node.coding.limits.memoryMb, outputBytes: node.coding.limits.outputBytes },
   }, { signal: new AbortController().signal });
   const evaluation = evaluateOfficialCodingRun({ tests: node.answer.hiddenTests, comparator: node.answer.comparator, run: { compile: r.compile, cases: r.cases } });
-  return { r, evaluation, score: evaluation.kind === "complete" ? officialCodingScoreFor(node.answer.scoringPolicy, node.marks, evaluation) : null };
+  return { r, wallMs: Date.now() - t0, evaluation, score: evaluation.kind === "complete" ? officialCodingScoreFor(node.answer.scoringPolicy, node.marks, evaluation) : null };
 }
 
 test("preflight: Docker and the csharp worker image (17C tag) exist; the 11 coding-lab items are there", () => {
@@ -61,12 +63,12 @@ for (const item of items) {
       const ref = await officialRun(sb, node, node.answer.referenceSolutions.csharp);
       assert.equal(ref.r.compile.status, "compiled", where + " the reference compiles: " + (ref.r.compile.stderr || ""));
       assert.deepEqual(ref.r.cases.map(c => c.status), node.answer.hiddenTests.map(() => "success"), where + " every reference case ends normally");
-      assert.equal(ref.evaluation.kind, "complete", where);
+      assert.equal(ref.evaluation.kind, "complete", where + whyNotComplete(ref.r, ref.evaluation, ref.wallMs));
       assert.equal(ref.evaluation.passedCount, node.answer.hiddenTests.length, where + " the reference passes every hidden test: " + JSON.stringify(ref.evaluation.cases.filter(c => !c.passed)));
       assert.equal(ref.score, node.marks, where + " full marks");
       const wrong = await officialRun(sb, node, wrongProgram(item, index, node));
       assert.equal(wrong.r.compile.status, "compiled", where + " the known-wrong program compiles (a logic slip, not a syntax error)");
-      assert.equal(wrong.evaluation.kind, "complete", where);
+      assert.equal(wrong.evaluation.kind, "complete", where + whyNotComplete(wrong.r, wrong.evaluation, wrong.wallMs));
       assert.ok(wrong.score < node.marks, where + " the known-wrong program earns less than full marks (" + wrong.score + ")");
     }
     assert.equal(orphans(), "", "no container left behind");
