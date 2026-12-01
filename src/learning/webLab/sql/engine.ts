@@ -717,7 +717,7 @@ function runCreate(s: Session, st: Extract<Statement, { k: "create" }>): Stateme
     if (k.kind === "primaryKey") setPk(k.columns.map(n => index(n, k.pos)), k.pos);
     else if (k.kind === "unique") t.uniques.push({ cols: k.columns.map(n => index(n, k.pos)), name: k.name ?? "UQ_" + t.name });
     else if (k.kind === "check") { bind(k.e, self); t.checks.push({ e: k.e, name: k.name ?? "CK_" + t.name }); }
-    else addFk(k.columns.map(n => index(n, k.pos)), k.table, k.refColumns, k.name, k.pos);
+    else if (k.kind === "foreignKey") addFk(k.columns.map(n => index(n, k.pos)), k.table, k.refColumns, k.name, k.pos);
   }
   s.db.tables.set(lc(t.name), t);
   return { kind: "done", text: st.text, message: "أُنشئ الجدول " + t.name + " (" + t.columns.length + " أعمدة)." };
