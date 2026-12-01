@@ -1,7 +1,9 @@
 /* WL — the three learning editors (SQL · XML · HTML+CSS): `simulation / sql-editor | xml-editor | web-editor / v1`.
    Namespaced `weblab-*`. The reader page stays RTL; the code box and the result grids are LTR islands. Mobile-first: nothing is
    wider than its container (min-width:0 / max-width:100%), long code and wide tables scroll INSIDE their own box, every control is
-   at least 44px. Colours and spacing come from the shared `--eb-*` design tokens; the code box is a dark panel in both themes. */
+   at least 44px. Colours and spacing come from the shared `--eb-*` design tokens ONLY (no colour literal): the code box wears the
+   Reader's code panel (`--eb-code-*`, a dark panel in every theme), and the page preview is a light page in every theme (the system
+   colour Canvas under color-scheme: light) — it is a web page, not a part of the app. */
 
 .weblab{ display:flex; flex-direction:column; gap:var(--eb-space-3); min-width:0; max-width:100%; }
 .weblab-empty{ margin:0; color:var(--eb-text-secondary); font-size:var(--eb-fs-14); }
@@ -10,29 +12,29 @@
 .weblab-label{ margin:0; color:var(--eb-text-secondary); font-size:var(--eb-fs-12); font-weight:var(--eb-fw-bold); }
 
 /* ── the code box ── */
-.weblab-code{ --weblab-lh:1.55em; display:flex; min-width:0; max-width:100%; direction:ltr; text-align:left; background:var(--eb-navy); color:#e6edf7; border-radius:var(--eb-r);
-  font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size:var(--eb-fs-14); line-height:var(--weblab-lh); overflow:hidden; }
+.weblab-code{ --weblab-lh:1.55em; display:flex; min-width:0; max-width:100%; direction:ltr; text-align:left; background:var(--eb-code-bg); color:var(--eb-code-fg); border-radius:var(--eb-r);
+  font-family:var(--eb-font-mono); font-size:var(--eb-fs-14); line-height:var(--weblab-lh); overflow:hidden; }
 .weblab-code:focus-within{ outline:2px solid var(--eb-primary); outline-offset:2px; }
-.weblab-code-gutter{ flex:0 0 auto; display:flex; flex-direction:column; padding:10px 6px 10px 10px; color:#7f8ca6; text-align:right; user-select:none; overflow:hidden;
-  height:calc(var(--weblab-rows) * var(--weblab-lh) + 20px); border-right:1px solid rgba(255,255,255,.12); min-width:2.2em; }
+.weblab-code-gutter{ flex:0 0 auto; display:flex; flex-direction:column; padding:10px 6px 10px 10px; color:var(--eb-code-gutter); text-align:right; user-select:none; overflow:hidden;
+  height:calc(var(--weblab-rows) * var(--weblab-lh) + 20px); border-right:1px solid var(--eb-code-line); min-width:2.2em; }
 .weblab-code-gutter span{ display:block; }
-.weblab-code-gutter span[data-error="true"]{ color:#ffffff; background:#b3261e; border-radius:3px; padding-inline:2px; }
+.weblab-code-gutter span[data-error="true"]{ color:var(--eb-code-fg); background:var(--eb-danger); border-radius:3px; padding-inline:2px; }
 .weblab-code-body{ position:relative; flex:1 1 auto; min-width:0; height:calc(var(--weblab-rows) * var(--weblab-lh) + 20px); }
 .weblab-code-back, .weblab-code-input{ position:absolute; inset:0; margin:0; padding:10px 12px; border:0; font:inherit; line-height:inherit; letter-spacing:0; tab-size:2;
   white-space:pre; overflow:auto; box-sizing:border-box; text-align:left; }
-.weblab-code-back{ pointer-events:none; overflow:hidden; color:#e6edf7; }
-.weblab-code-input{ background:transparent; color:transparent; caret-color:#ffffff; resize:none; outline:none; -webkit-text-fill-color:transparent; }
-.weblab-code-input::selection{ background:rgba(125,170,255,.35); }
-.weblab-t-kw{ color:#7fb4ff; font-weight:var(--eb-fw-semibold); }
-.weblab-t-typ{ color:#5fd0c5; }
-.weblab-t-fn{ color:#e2b86b; }
-.weblab-t-str, .weblab-t-val{ color:#a5d99a; }
-.weblab-t-num, .weblab-t-par{ color:#f0a8c0; }
-.weblab-t-com{ color:#8794ab; font-style:italic; }
-.weblab-t-tag{ color:#7fb4ff; }
-.weblab-t-attr, .weblab-t-prop{ color:#e2b86b; }
-.weblab-t-sel{ color:#5fd0c5; }
-.weblab-t-punc{ color:#9aa8c2; }
+.weblab-code-back{ pointer-events:none; overflow:hidden; color:var(--eb-code-fg); }
+.weblab-code-input{ background:transparent; color:transparent; caret-color:var(--eb-code-fg); resize:none; outline:none; -webkit-text-fill-color:transparent; }
+.weblab-code-input::selection{ background:color-mix(in srgb, var(--eb-code-keyword) 35%, transparent); }
+.weblab-t-kw{ color:var(--eb-code-keyword); font-weight:var(--eb-fw-semibold); }
+.weblab-t-typ{ color:var(--eb-code-type); }
+.weblab-t-fn{ color:var(--eb-code-number); }
+.weblab-t-str, .weblab-t-val{ color:var(--eb-code-string); }
+.weblab-t-num, .weblab-t-par{ color:var(--eb-code-number); }
+.weblab-t-com{ color:var(--eb-code-comment); font-style:italic; }
+.weblab-t-tag{ color:var(--eb-code-keyword); }
+.weblab-t-attr, .weblab-t-prop{ color:var(--eb-code-number); }
+.weblab-t-sel{ color:var(--eb-code-type); }
+.weblab-t-punc{ color:var(--eb-code-gutter); }
 
 /* ── tabs (files of the web editor, views of the XML editor) ── */
 .weblab-tabs{ display:flex; flex-wrap:wrap; gap:var(--eb-space-1); align-items:center; }
@@ -40,7 +42,7 @@
   font-size:var(--eb-fs-13); color:var(--eb-text-secondary); cursor:pointer; }
 .weblab-tab[aria-pressed="true"], .weblab-tab[aria-selected="true"]{ background:var(--eb-primary-050); border-color:var(--eb-primary); color:var(--eb-primary-strong); font-weight:var(--eb-fw-semibold); }
 .weblab-tab:focus-visible, .weblab-btn:focus-visible, .weblab-input:focus-visible{ outline:2px solid var(--eb-primary); outline-offset:2px; }
-.weblab-tab-file{ direction:ltr; font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+.weblab-tab-file{ direction:ltr; font-family:var(--eb-font-mono); }
 .weblab-spacer{ flex:1 1 auto; }
 
 /* ── messages ── */
@@ -52,7 +54,7 @@
 .weblab-ok{ margin:0; padding:var(--eb-space-1) var(--eb-space-3); border-inline-start:4px solid var(--eb-success); background:var(--eb-success-bg); color:var(--eb-success-tx);
   border-radius:var(--eb-r-sm); font-size:var(--eb-fs-14); line-height:var(--eb-lh-body); overflow-wrap:anywhere; }
 .weblab-notes{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px; }
-.weblab-code-inline{ direction:ltr; unicode-bidi:isolate; font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size:.95em; }
+.weblab-code-inline{ direction:ltr; unicode-bidi:isolate; font-family:var(--eb-font-mono); font-size:.95em; }
 
 /* ── results ── */
 .weblab-output{ display:flex; flex-direction:column; gap:var(--eb-space-2); min-width:0; }
@@ -63,7 +65,7 @@
 .weblab[data-fullscreen] .weblab-gridwrap{ max-height:50vh; }
 .weblab-grid{ border-collapse:collapse; direction:ltr; font-size:var(--eb-fs-13); min-width:100%; }
 .weblab-grid th, .weblab-grid td{ padding:4px 10px; border-bottom:1px solid var(--eb-line); border-right:1px solid var(--eb-line); white-space:nowrap; text-align:left; }
-.weblab-grid th{ position:sticky; top:0; background:var(--eb-surface-2); color:var(--eb-text-heading); font-weight:var(--eb-fw-bold); font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+.weblab-grid th{ position:sticky; top:0; background:var(--eb-surface-2); color:var(--eb-text-heading); font-weight:var(--eb-fw-bold); font-family:var(--eb-font-mono); }
 .weblab-grid td[data-num="true"]{ text-align:right; font-variant-numeric:tabular-nums; }
 .weblab-grid td[data-null="true"]{ color:var(--eb-text-secondary); font-style:italic; }
 .weblab-grid th.weblab-rownum, .weblab-grid td.weblab-rownum{ color:var(--eb-text-secondary); text-align:right; font-family:inherit; font-weight:normal; }
@@ -72,11 +74,12 @@
 .weblab-schema{ border:1px solid var(--eb-line); border-radius:var(--eb-r); background:var(--eb-surface); }
 .weblab-schema > summary{ min-height:44px; display:flex; align-items:center; padding:0 var(--eb-space-3); cursor:pointer; font-size:var(--eb-fs-13); font-weight:var(--eb-fw-semibold); color:var(--eb-text-heading); }
 .weblab-schema-tables{ display:flex; flex-wrap:wrap; gap:var(--eb-space-2); padding:0 var(--eb-space-3) var(--eb-space-3); direction:ltr; }
-.weblab-schema-table{ flex:1 1 150px; min-width:0; border:1px solid var(--eb-line); border-radius:var(--eb-r-sm); overflow:hidden; font-size:var(--eb-fs-12); }
-.weblab-schema-name{ margin:0; padding:4px 8px; background:var(--eb-surface-2); font-weight:var(--eb-fw-bold); color:var(--eb-text-heading); font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+.weblab-schema-table{ flex:1 1 240px; min-width:0; border:1px solid var(--eb-line); border-radius:var(--eb-r-sm); overflow:hidden; font-size:var(--eb-fs-12); }
+.weblab-schema-name{ margin:0; padding:4px 8px; background:var(--eb-surface-2); font-weight:var(--eb-fw-bold); color:var(--eb-text-heading); font-family:var(--eb-font-mono); }
 .weblab-schema-name small{ font-weight:normal; color:var(--eb-text-secondary); }
-.weblab-schema-cols{ list-style:none; margin:0; padding:4px 8px; display:flex; flex-direction:column; gap:2px; font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
-.weblab-schema-cols li{ display:flex; gap:6px; justify-content:space-between; overflow-wrap:anywhere; }
+.weblab-schema-cols{ list-style:none; margin:0; padding:4px 8px; display:flex; flex-direction:column; gap:2px; font-family:var(--eb-font-mono); }
+.weblab-schema-cols li{ display:flex; flex-wrap:wrap; gap:0 10px; justify-content:space-between; }
+.weblab-schema-col{ white-space:nowrap; }
 .weblab-schema-cols li[data-key="pk"] .weblab-schema-col{ font-weight:var(--eb-fw-bold); color:var(--eb-primary-strong); }
 .weblab-schema-type{ color:var(--eb-text-secondary); white-space:nowrap; }
 .weblab-schema-legend{ margin:0; padding:0 var(--eb-space-3) var(--eb-space-2); color:var(--eb-text-secondary); font-size:var(--eb-fs-12); }
@@ -84,11 +87,11 @@
 /* ── «حقن SQL»: the box the «user» types in ── */
 .weblab-inject{ display:flex; flex-direction:column; gap:4px; }
 .weblab-input{ min-height:44px; padding:var(--eb-space-1) var(--eb-space-2); border:1px solid var(--eb-line-2); border-radius:var(--eb-r-sm); background:var(--eb-surface); color:var(--eb-text);
-  font:inherit; direction:ltr; font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; min-width:0; max-width:100%; }
+  font:inherit; direction:ltr; font-family:var(--eb-font-mono); min-width:0; max-width:100%; }
 
 /* ── the XML tree ── */
 .weblab-tree{ direction:ltr; text-align:left; border:1px solid var(--eb-line); border-radius:var(--eb-r-sm); background:var(--eb-surface); padding:var(--eb-space-2) var(--eb-space-3); max-height:340px; overflow:auto;
-  font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size:var(--eb-fs-13); line-height:1.7; }
+  font-family:var(--eb-font-mono); font-size:var(--eb-fs-13); line-height:1.7; }
 .weblab-tree ul{ list-style:none; margin:0; padding-inline-start:18px; border-inline-start:1px dashed var(--eb-line-2); }
 .weblab-tree > ul{ padding:0; border:0; }
 .weblab-node-name{ color:var(--eb-primary-strong); font-weight:var(--eb-fw-bold); }
@@ -99,8 +102,8 @@
 
 /* ── the page preview ── */
 .weblab-preview{ display:flex; flex-direction:column; gap:4px; min-width:0; }
-.weblab-frame-wrap{ border:1px solid var(--eb-line-2); border-radius:var(--eb-r); overflow:auto; background:#ffffff; max-width:100%; }
-.weblab-frame{ display:block; width:100%; border:0; background:#ffffff; color-scheme:light; }
+.weblab-frame-wrap{ border:1px solid var(--eb-line-2); border-radius:var(--eb-r); overflow:auto; color-scheme:light; background:Canvas; max-width:100%; }
+.weblab-frame{ display:block; width:100%; border:0; color-scheme:light; }
 .weblab-frame-wrap[data-width="phone"]{ max-width:372px; margin-inline:auto; }
 .weblab-frame-wrap[data-width="phone"] .weblab-frame{ width:360px; }
 
@@ -122,8 +125,8 @@
 .weblab-hint{ margin:0; padding:var(--eb-space-1) var(--eb-space-2); border-inline-start:3px solid var(--eb-warn); background:var(--eb-warn-bg); color:var(--eb-warn-tx); border-radius:var(--eb-r-sm); font-size:var(--eb-fs-13); line-height:var(--eb-lh-body); }
 .weblab-solution{ display:flex; flex-direction:column; gap:4px; min-width:0; }
 .weblab-solution-title{ margin:0; font-size:var(--eb-fs-12); font-weight:var(--eb-fw-bold); color:var(--eb-text-secondary); }
-.weblab-solution-code{ margin:0; padding:10px 12px; direction:ltr; text-align:left; background:var(--eb-navy); color:#e6edf7; border-radius:var(--eb-r-sm); overflow:auto; max-width:100%;
-  font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size:var(--eb-fs-13); line-height:1.55; white-space:pre; }
+.weblab-solution-code{ margin:0; padding:10px 12px; direction:ltr; text-align:left; background:var(--eb-code-bg); color:var(--eb-code-fg); border-radius:var(--eb-r-sm); overflow:auto; max-width:100%;
+  font-family:var(--eb-font-mono); font-size:var(--eb-fs-13); line-height:1.55; white-space:pre; }
 
 /* wide screens and the fullscreen shell: the code and its result side by side */
 @media (min-width: 900px){
@@ -131,6 +134,3 @@
 }
 .weblab-split{ display:flex; flex-direction:column; gap:var(--eb-space-3); min-width:0; direction:ltr; }
 .weblab-split > *{ min-width:0; direction:rtl; display:flex; flex-direction:column; gap:var(--eb-space-2); }
-
-/* the dark theme: the code box stays a dark panel; the page preview stays a white page (it is a web page, not part of the app) */
-:where(:root[data-theme="dark"]) .weblab-code, :where(:root[data-theme="dark"]) .weblab-solution-code { background: var(--eb-scrim); }

@@ -114,6 +114,9 @@ export function buildPreview(files: WebFiles): { srcdoc: string; notes: WebNote[
 
   const html = (doc.childNodes ?? []).find(n => n.tagName === "html");
   const head = html?.childNodes?.find(n => n.tagName === "head");
+  // A PIECE of HTML (the learner wrote no <html>): the course is in Arabic, so the piece is drawn right-to-left. A whole page keeps
+  // exactly the direction its own <html> gives it — writing dir="rtl" is a lesson.
+  if (html && !html.sourceCodeLocation) html.attrs = [{ name: "lang", value: "ar" }, { name: "dir", value: "rtl" }];
   if (head) {
     const el = (tag: string, attrs: Record<string, string>): HtmlNode => ({ nodeName: tag, tagName: tag, attrs: Object.entries(attrs).map(([name, value]) => ({ name, value })), childNodes: [], namespaceURI: "http://www.w3.org/1999/xhtml" } as HtmlNode);
     head.childNodes = [

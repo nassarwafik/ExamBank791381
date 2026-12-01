@@ -4,7 +4,7 @@
 //
 //   • TEACHER, every page of the course at 1280 and at 390 (touch): the page opens, every editor mounts (its lazy chunk loads), no
 //     activity says «غير متوفر», no page error, no horizontal scroll of the page, and the code box's coloured copy lies exactly
-//     under what is typed (same font metrics, same size);
+//     under what is typed (same font metrics, same height, and it scrolls at least as far);
 //   • the SQL editor: a result is there before any click, follows the typing, and a mistake is said in Arabic with its line;
 //   • the XML editor: breaking a tag is said with the line, and repairing it brings the tree back;
 //   • the web editor — the SANDBOX, measured: the preview frame is sandbox="" written from text; a <script>, an inline handler, an
@@ -14,7 +14,8 @@
 //   • a question at the end of a sub-chapter is judged by the REAL server.
 //
 // Tools are measuring instruments, not project dependencies: PLAYWRIGHT_CORE_DIR (or the global `playwright`), CHROMIUM_PATH.
-// SHOT_DIR (optional) receives screenshots. Exit 1 when a check fails, 2 when a tool or the build is missing.
+// SHOT_DIR (optional) receives screenshots. ONLY=<part of a page id> narrows the sweep; SKIP_SWEEP=1 runs the editor checks alone.
+// Exit 1 when a check fails, 2 when a tool or the build is missing.
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
@@ -55,6 +56,7 @@ const origin = "http://127.0.0.1:" + server.address().port;
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, headless: true, args: ["--no-sandbox"] });
 
 const failures = [];
+let sandboxRefusals = 0;
 const check = (ok, what) => { if (!ok) { console.log("  ✗ " + what); failures.push(what); } return ok; };
 const shot = async (target, name) => { if (process.env.SHOT_DIR) await target.screenshot({ path: path.join(process.env.SHOT_DIR, name + ".png") }); };
 const index = JSON.parse(fs.readFileSync(path.join(root, "api/src/data/learning-pages", CID + ".json"), "utf8"));
@@ -64,10 +66,14 @@ const only = process.env.ONLY ? pageIds.filter(p => p.includes(process.env.ONLY)
 async function session(viewport, touch, scale = 1) {
   const ctx = await browser.newContext({ viewport, deviceScaleFactor: scale, hasTouch: touch, isMobile: touch, serviceWorkers: "block", locale: "ar" });
   await ctx.addInitScript(t => {
+    if (window.top !== window) return;   // the app's page only — never a frame
     sessionStorage.setItem("examBankBuilderToken", t); sessionStorage.setItem("examBankSessionRole", "teacher"); sessionStorage.setItem("examBankSessionDisplayName", "المعلم");
   }, teacherToken);
   const page = await ctx.newPage();
-  page.on("pageerror", e => failures.push("page error: " + e.message));
+  // The HARNESS itself injects scripts into every frame (its service-worker block, over the debugging protocol — no page can do
+  // that). Inside the preview frame they are refused storage and service workers: «… is sandboxed and lacks the 'allow-same-origin'
+  // flag». That refusal is the sandbox working, not a page error of the app; it is counted, and the sandbox section asks for it.
+  page.on("pageerror", e => { if (/sandboxed and lacks the 'allow-same-origin' flag/.test(e.message)) sandboxRefusals++; else failures.push("page error: " + e.message); });
   return { ctx, page };
 }
 async function open(page, pid) {
@@ -88,7 +94,7 @@ async function mountEditors(page) {
 const setCode = async (editor, text) => { const box = editor.locator("textarea.weblab-code-input"); await box.fill(text); await editor.page().waitForTimeout(250); };
 
 let pages = 0, editors = 0;
-for (const [label, viewport, touch] of [["1280", { width: 1280, height: 900 }, false], ["390", { width: 390, height: 844 }, true]]) {
+for (const [label, viewport, touch] of process.env.SKIP_SWEEP ? [] : [["1280", { width: 1280, height: 900 }, false], ["390", { width: 390, height: 844 }, true]]) {
   console.log("viewport " + label);
   const { ctx, page } = await session(viewport, touch);
   for (const pid of only) {
@@ -106,7 +112,9 @@ for (const [label, viewport, touch] of [["1280", { width: 1280, height: 900 }, f
       const back = body.querySelector(".weblab-code-back"), input = body.querySelector(".weblab-code-input");
       const a = getComputedStyle(back), b = getComputedStyle(input);
       const same = ["fontFamily", "fontSize", "lineHeight", "paddingLeft", "paddingTop", "letterSpacing", "whiteSpace", "tabSize", "direction"].every(k => a[k] === b[k]);
-      return same && Math.abs(back.scrollHeight - input.scrollHeight) <= 2 && Math.abs(back.scrollWidth - input.scrollWidth) <= 2 ? "" : "skew";
+      // the copy may scroll a little FARTHER than the text box (a <pre> counts its end padding, a <textarea> does not), never less
+      const wider = back.scrollWidth - input.scrollWidth;
+      return same && Math.abs(back.scrollHeight - input.scrollHeight) <= 2 && wider >= -1 && wider <= 16 ? "" : "skew";
     }).filter(Boolean).length);
     check(skew === 0, pid + " @" + label + ": the coloured code lies under the typed code (" + skew + " boxes differ)");
   }
@@ -149,7 +157,7 @@ console.log("the XML editor");
 {
   const { ctx, page } = await session({ width: 1280, height: 900 }, false);
   const pid = await firstWith('.weblab[data-editor="xml"] .weblab-tree')(page);
-  const ed = page.locator('.weblab[data-editor="xml"]').filter({ has: page.locator(".weblab-tree") }).first();
+  const ed = page.locator('.weblab[data-editor="xml"]').first();   // (the first XML editor of the course shows a tree)
   await ed.scrollIntoViewIfNeeded();
   check(await ed.locator(".weblab-node-name").count() > 1, "XML (" + pid + "): the tree is shown before any click");
   await setCode(ed, "<Banks>\n  <Bank><Name>بنك لئومي</name></Bank>\n</Banks>");
@@ -167,7 +175,8 @@ console.log("the web editor — the sandbox, measured");
 {
   const { ctx, page } = await session({ width: 1280, height: 900 }, false);
   const requests = [];
-  page.on("request", r => { if (r.url().includes("canary")) requests.push(r.url()); });
+  // a request the policy blocks is still «asked for» inside the browser; what matters is that none is ANSWERED and none reaches the server
+  page.on("response", r => { if (r.url().includes("canary")) requests.push(r.url()); });
   const pid = await firstWith('.weblab[data-editor="web"] .weblab-tab-file')(page);
   const ed = page.locator('.weblab[data-editor="web"]').filter({ has: page.locator(".weblab-tab-file") }).first();
   await ed.scrollIntoViewIfNeeded();
@@ -219,7 +228,8 @@ console.log("the web editor — the sandbox, measured");
   await page.waitForTimeout(800);
   check((await frame.locator("#t").textContent()) === "عنوان" && await frameEl.getAttribute("srcdoc") === before, "web: a link click and a form submit leave the preview where it is");
   check(page.url().includes("/#/learning/" + CID), "web: the app itself did not navigate");
-  check(requests.length === 0 && leaks.length === 0, "web: NOTHING was fetched from the preview (browser saw " + requests.length + ", server saw " + leaks.length + ": " + [...requests, ...leaks].slice(0, 3).join(" , ") + ")");
+  check(requests.length === 0 && leaks.length === 0, "web: NOTHING was fetched from the preview (browser got " + requests.length + " answers, server saw " + leaks.length + ": " + [...requests, ...leaks].slice(0, 3).join(" , ") + ")");
+  check(sandboxRefusals > 0, "web: the preview frame has no origin of its own — storage and service workers are refused there (" + sandboxRefusals + " refusals seen)");
   const notes = await ed.locator(".weblab-notes").textContent();
   check(/<script> لا يعمل/.test(notes), "web: the learner is told the script does not run");
   await shot(ed, "wl-web-hostile-1280");
@@ -259,5 +269,5 @@ console.log("a question judged by the real server");
 
 await browser.close();
 server.close();
-if (failures.length) { console.log("\n" + failures.length + " failure(s)"); process.exit(1); }
+if (failures.length) { console.log("\n" + failures.length + " failure(s):\n" + [...new Set(failures)].map(f => "  - " + f).join("\n")); process.exit(1); }
 console.log("\nall checks passed");

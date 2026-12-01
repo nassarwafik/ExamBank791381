@@ -67,6 +67,8 @@ describe("buildPreview — safe whatever is written", () => {
     const { srcdoc } = buildPreview({ html: "<h1>مرحبا</h1>", css: "" });
     expect(srcdoc).toContain(PREVIEW_POLICY);
     expect(srcdoc).toContain("<body><h1>مرحبا</h1></body>");
+    expect(srcdoc).toContain('<html lang="ar" dir="rtl">');   // a piece is drawn right-to-left: the course is in Arabic
+    expect(buildPreview({ html: "<!DOCTYPE html><html><head><title>x</title></head><body><p>x</p></body></html>", css: "" }).srcdoc).toContain("<html><head>");   // a whole page keeps its own direction
   });
   it("the policy allows nothing but inline styles and data: pictures", () => {
     expect(PREVIEW_POLICY).toBe("default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:");
