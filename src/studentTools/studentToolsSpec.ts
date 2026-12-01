@@ -439,31 +439,32 @@ export function projectStudentToolsForStudent(raw: unknown): StudentToolsSpecV1 
 }
 
 /**
- * WL-X (owner decision 2026-12-01: «امنع الأدوات الثلاث في الامتحانات ولكن اسمح بهم بالتدريبات») — tools for TRAINING only. The SQL,
- * XML and HTML + CSS editors COMPUTE for whatever the learner writes (they run a query, check a document, draw a page): in an exam
- * they would answer the question. So they reach a student only where the delivery context is "training" — an exam covered or
- * published as «تدريب», a unit's self-study practice — and in a course book (which has no delivery context and does not pass
- * through here). In an official exam, in an ordinary assignment, and whenever the context cannot be read, they are withheld.
+ * WL-X (owner decisions 2026-12-01: «امنع الأدوات الثلاث في الامتحانات ولكن اسمح بهم بالتدريبات», then «اسمح بالأدوات الثلاث في
+ * الوظيفة العادية أيضًا») — tools that are NOT for an official exam. The SQL, XML and HTML + CSS editors COMPUTE for whatever the
+ * learner writes (they run a query, check a document, draw a page): in an exam they would answer the question. So they reach a
+ * student where the delivery context is "training" (an exam covered or published as «تدريب», a unit's self-study practice) or
+ * "homework" (an ordinary assignment: its cover names no type) — and in a course book, which has no delivery context and does not
+ * pass through here. In an official exam, and whenever the context cannot be read, they are withheld.
  */
-export const TRAINING_ONLY_TOOL_IDS: readonly StudentToolId[] = Object.freeze(["sqlEditor", "xmlEditor", "webEditor"] as StudentToolId[]);
-export const isTrainingOnlyTool = (id: StudentToolId): boolean => TRAINING_ONLY_TOOL_IDS.includes(id);
+export const EXAM_EXCLUDED_TOOL_IDS: readonly StudentToolId[] = Object.freeze(["sqlEditor", "xmlEditor", "webEditor"] as StudentToolId[]);
+export const isExamExcludedTool = (id: StudentToolId): boolean => EXAM_EXCLUDED_TOOL_IDS.includes(id);
 
 /**
- * The tools of a canonical spec that the delivery `context` may offer: everything when the context is exactly "training";
- * otherwise (an exam, an ordinary assignment, anything else — fail closed) the spec without the training-only tools, a section's
+ * The tools of a canonical spec that the delivery `context` may offer: everything when the context is exactly "training" or
+ * "homework"; otherwise (an official exam, anything else — fail closed) the spec without the exam-excluded tools, a section's
  * «disabled» list without them too, and undefined when no tool is left. A new object: the spec it is given is never changed.
  * `context` is the SERVER's decision (assessmentActivityPolicy examActivityContext); this module stays a leaf and only reads it.
  */
 export function studentToolsForContext(spec: StudentToolsSpecV1 | undefined, context: unknown): StudentToolsSpecV1 | undefined {
   if (!spec) return undefined;
-  if (context === "training" || !spec.tools.some(t => isTrainingOnlyTool(t.id))) return spec;
-  const tools = spec.tools.filter(t => !isTrainingOnlyTool(t.id));
+  if (context === "training" || context === "homework" || !spec.tools.some(t => isExamExcludedTool(t.id))) return spec;
+  const tools = spec.tools.filter(t => !isExamExcludedTool(t.id));
   if (!tools.length) return undefined;
   const out: StudentToolsSpecV1 = { version: spec.version, tools };
   if (spec.sectionOverrides) {
     const overrides: Record<string, StudentToolsSectionOverrideV1> = {};
     for (const sid of Object.keys(spec.sectionOverrides)) {
-      const disabled = spec.sectionOverrides[sid].disabled.filter(id => !isTrainingOnlyTool(id));
+      const disabled = spec.sectionOverrides[sid].disabled.filter(id => !isExamExcludedTool(id));
       if (disabled.length) overrides[sid] = { disabled };
     }
     if (Object.keys(overrides).length) out.sectionOverrides = overrides;

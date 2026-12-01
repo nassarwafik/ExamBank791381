@@ -86,7 +86,7 @@ export function toSafePreviewExam<T extends PreviewExamInput>(exam: T): T {
   if ("coverPage" in clone) clone.coverPage = sanitizeCoverForStudent(clone.coverPage);
   // Phase T1 — student tools parity with the real student sanitizer: the canonical spec or nothing.
   if ("studentTools" in clone) {
-    // WL-X — and, like the sanitizer, the training-only tools only when this exam's own cover makes it a training
+    // WL-X — and, like the sanitizer, without the tools that are not for an exam when this exam's own cover makes it one
     const tools = studentToolsForContext(projectStudentToolsForStudent((clone as Record<string, unknown>).studentTools), examActivityContext(clone));
     if (tools) (clone as Record<string, unknown>).studentTools = tools; else delete (clone as Record<string, unknown>).studentTools;
   }

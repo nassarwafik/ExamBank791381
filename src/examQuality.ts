@@ -20,7 +20,7 @@ import { cliPlaceholders, partMarksInfo } from "./examBuilderState";
 import { validateCompositeQuestion, compositeStructure, compositeChildNode, isSupportedCompositeChild, isCompositeQuestionId, COMPOSITE_CHILD_SEPARATOR } from "./compositeQuestion";
 import { validatePresentation, validateSectionPresentation, validateQuestionPresentation } from "./presentation/presentationModel";
 import { validateRichContent, richContentPlainText } from "./richContent/richContentModel";
-import { validateStudentTools, studentToolsUnknownSectionIssues, isTrainingOnlyTool } from "./studentTools/studentToolsSpec";
+import { validateStudentTools, studentToolsUnknownSectionIssues, isExamExcludedTool } from "./studentTools/studentToolsSpec";
 
 export type Severity = "error" | "warning";
 export type StructuredIssue = {
@@ -32,9 +32,9 @@ export type StructuredIssue = {
   questionId?: string;
 };
 
-// WL-X — the names of the training-only tools in the gate's message (this module is compiled into the server build, where the
+// WL-X — the names of the tools that are not for an exam, in the gate's message (this module is compiled into the server build, where the
 // display catalog is not: the three names are repeated here, and a test pins them equal to the catalog's labels).
-const TRAINING_ONLY_TOOL_LABELS: Record<string, string> = { sqlEditor: "محرّر SQL", xmlEditor: "محرّر XML", webEditor: "محرّر HTML و CSS" };
+const EXAM_EXCLUDED_TOOL_LABELS: Record<string, string> = { sqlEditor: "محرّر SQL", xmlEditor: "محرّر XML", webEditor: "محرّر HTML و CSS" };
 
 type Add = (severity: Severity, code: string, message: string, extra?: { sectionId?: string; questionId?: string }) => void;
 type Where = { sectionId?: string; questionId?: string };
@@ -72,10 +72,10 @@ export function validateStructuredExam(exam: StructuredExam): StructuredIssue[] 
     if (!tools.ok) for (const i of tools.issues) add("error", i.code, "أدوات الطالب: " + i.message);
     else {
       for (const i of studentToolsUnknownSectionIssues(tools.value, sections.map(s => String(s.id ?? "")))) add("error", i.code, "أدوات الطالب: " + i.message);
-      // WL-X — a training-only tool switched on outside a training: the server withholds it from the students, so the teacher is told
-      // (a warning: nothing is wrong with the exam, the tool simply will not be there).
-      if (examActivityContext(exam) !== "training") for (const t of tools.value.tools) {
-        if (isTrainingOnlyTool(t.id)) add("warning", "STUDENT_TOOLS_TRAINING_ONLY", "أدوات الطالب: «" + TRAINING_ONLY_TOOL_LABELS[t.id] + "» للتدريبات فقط، ولن تظهر للطلاب هنا. لتظهر، اجعل نوع النشاط في الغلاف «تدريب».");
+      // WL-X — a tool that is not for an exam, switched on in an official exam: the server withholds it from the students, so the
+      // teacher is told (a warning: nothing is wrong with the exam, the tool simply will not be there).
+      if (examActivityContext(exam) === "exam") for (const t of tools.value.tools) {
+        if (isExamExcludedTool(t.id)) add("warning", "STUDENT_TOOLS_NOT_IN_EXAM", "أدوات الطالب: «" + EXAM_EXCLUDED_TOOL_LABELS[t.id] + "» ليست للامتحانات، ولن تظهر للطلاب في هذا الامتحان. تظهر في التدريب والوظيفة: غيّر نوع النشاط في الغلاف إلى «تدريب».");
       }
     }
   }

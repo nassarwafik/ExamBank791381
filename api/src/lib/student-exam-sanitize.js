@@ -486,8 +486,9 @@ function sanitizeExamForStudent(exam, options) {
   for (const k of TEACHER_ANALYTICS_KEYS) if (k in x) delete x[k];             // Phase 13C-B: live intelligence is never student data
   if ("coverPage" in x) x.coverPage = sanitizeCoverForStudent(x.coverPage);
   if ("presentation" in x) { const p = projectPresentationForStudent(x.presentation); if (p) x.presentation = p; else delete x.presentation; }   // 20D.1: canonical or nothing
-  // T1: canonical or nothing. WL-X: the training-only tools (the SQL, XML and HTML + CSS editors) only in a training — the same
-  // server-decided context that gates the activities beside the questions (an exam, an ordinary assignment, anything unreadable: withheld)
+  // T1: canonical or nothing. WL-X: the SQL, XML and HTML + CSS editors are not for an official exam — the same server-decided
+  // context that gates the activities beside the questions (a training or an ordinary assignment keeps them; an exam, and anything
+  // unreadable: withheld)
   if ("studentTools" in x) { const t = studentToolsForContext(projectStudentToolsForStudent(x.studentTools), activityContext); if (t) x.studentTools = t; else delete x.studentTools; }
   if (Array.isArray(x.questions)) x.questions = x.questions.map((q, i) => sanitizeQuestionForStudent(q, { ...(generation && !structured ? { generation, questionKey: sectionQuestionId({ id: "__default__" }, q, i) } : {}), activityContext }));
   if (Array.isArray(x.sections)) x.sections = x.sections.map((s, si) => sanitizeSectionForStudent(s, { generation, sectionId: String(s?.id ?? "section-" + (si + 1)), activityContext }));
