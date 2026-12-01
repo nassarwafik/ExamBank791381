@@ -15,7 +15,11 @@ import type { LabTraceOptions, LabTraceResult } from "./labTrace";
 import Dialog from "../ui/Dialog";
 import { usePrefersReducedMotion } from "../ui/usePrefersReducedMotion";
 import { oneOf, useDevicePref } from "../ui/devicePrefs";
-import { runtimeErrorOf, traceKey, traceMethods, traceTable, traceTableText, TRACE_TABLE_MAX } from "./traceInsights";
+import { defaultSpec, runtimeErrorOf, specFor, traceKey, traceMethods, traceTableText, traceTableWith, TRACE_TABLE_MAX } from "./traceInsights";
+import { TRACE_FIXED_NAMES, type TraceTableSpec } from "./traceTableSpec";
+import { useTraceSpecs, type TraceSpecs } from "./useTraceSpecs";
+import TraceColumnsPanel from "./TraceColumnsPanel";
+import TablePractice from "./TablePractice";
 
 // Visual lab V3–V4 (docs/enterprise-csharp-visual-lab-plan.md §11, §12) — the teacher's «تشغيل مرئي»: the recorded run in the COURSE'S
 // OWN trace view (DsTraceView), driven by a player:
@@ -45,6 +49,10 @@ import { runtimeErrorOf, traceKey, traceMethods, traceTable, traceTableText, TRA
 //   • `stale`: the program was changed after it was recorded — the drawing is of the old program, said in the bar, with «أعد».
 // V16 (§26): «جدول التتبّع» of any method the run calls — a picker «العملية»; every call numbered (a recursion's too), its depth, and
 // the value it returns.
+// V22 (docs/enterprise-csharp-trace-table-columns.md §3): «الأعمدة…» — the table's columns chosen, ordered and titled, more columns
+// offered (a length, a field, a static field, a variable of the method that called it), the fixed columns shown or hidden, and when a
+// row is added. Kept per method above the player (a re-recording or an edited program keeps them) and on this device under the
+// program's fingerprint (traceTableSpec.ts) — never sent anywhere; display only.
 // CE4a (docs/enterprise-csharp-editor-review-ce.md §4): a move of the WALK (the next / previous step, by button, key or auto-play) slides
 // the parts that moved — an index arrow to its new cell, a queue's items to the head, a name to the next chain cell (DsTraceView
 // `walk`); a JUMP (the slider, Home / End, a breakpoint, a change of the walk, «توسيع») slides nothing. The slide lasts WALK_MS, and
@@ -62,13 +70,17 @@ type Retrace = (options: LabTraceOptions, signal: AbortSignal) => Promise<LabTra
 type Extra = { dock?: HTMLElement | null; stale?: boolean; onRerun?: () => void; stderr?: string;
   breakpoints?: ReadonlySet<number>; onBreakpoints?: Dispatch<SetStateAction<ReadonlySet<number>>>; onLine?: (line: number | null) => void };
 
-export default function LabTraceView({ trace, epoch, retrace, ...extra }: { trace: DsTrace; epoch: number; retrace?: Retrace } & Extra) {
-  return <Player key={epoch} first={trace} epoch={epoch} retrace={retrace} {...extra} />;
+export default function LabTraceView({ trace, epoch, retrace, tableSpecs, ...extra }: { trace: DsTrace; epoch: number; retrace?: Retrace; tableSpecs?: TraceSpecs } & Extra) {
+  // V22: what the user chose outlives a re-recording (a new epoch); V23: the editor around it may hold it (`tableSpecs`), shared with
+  // the columns it proposes before the run
+  const own = useTraceSpecs(trace.lines);
+  const { specs, onSpec } = tableSpecs ?? own;
+  return <Player key={epoch} first={trace} epoch={epoch} retrace={retrace} specs={specs} onSpec={onSpec} {...extra} />;
 }
 
 const stopNote = (line: number, isBreak: boolean) => (isBreak ? "توقف عند نقطة التوقف على السطر " + line + "." : "توقف عند Viz.Pause على السطر " + line + ".");
 
-function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = "", breakpoints: shared, onBreakpoints, onLine }: { first: DsTrace; epoch: number; retrace?: Retrace } & Extra) {
+function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = "", breakpoints: shared, onBreakpoints, onLine, specs, onSpec }: { first: DsTrace; epoch: number; retrace?: Retrace } & Extra & TraceSpecs) {
   const [trace, setTrace] = useState(first);
   const total = trace.steps.length;
   const [atRaw, setAt] = useState(0);
@@ -88,6 +100,8 @@ function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = 
   const [showTable, setShowTable] = useState(false);
   const [tableCopied, setTableCopied] = useState<"" | "ok" | "failed">("");
   const [tableMethod, setTableMethod] = useState("");   // V16: "" = the method the run starts in
+  const [editColumns, setEditColumns] = useState(false);   // V22: the panel «الأعمدة…»
+  const [practice, setPractice] = useState(false);         // V26: «املأ الجدول بنفسك»
   const [walk, setWalk] = useState<DsWalk | null>(null);   // CE4a: the last move of the walk (null after a jump)
   const moves = useRef(0);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -182,7 +196,22 @@ function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = 
   // V16: the table of any method the run calls (a method no longer in a re-recorded trace falls back to the first)
   const methods = useMemo(() => traceMethods(trace), [trace]);
   const method = methods.includes(tableMethod) ? tableMethod : methods[0];
-  const table = useMemo(() => (showTable ? traceTable(trace, at, method) : null), [showTable, trace, at, method]);
+  const tableSpec = useMemo(() => specFor(trace, method, specs[method]), [trace, method, specs]);
+  const table = useMemo(() => (showTable ? traceTableWith(trace, at, tableSpec.spec) : null), [showTable, trace, at, tableSpec]);
+  // V26: the next row of the table (the first one after the step shown), for the learner to write before seeing it
+  const whole = useMemo(() => (showTable && practice ? traceTableWith(trace, trace.steps.length - 1, tableSpec.spec) : null), [showTable, practice, trace, tableSpec]);
+  const nextRow = whole?.rows.find(r => r.step > at) ?? null;
+  // V24: an expression column — computed in this recording, refused by the lab (why), or asked after it (a new recording computes it)
+  const exprNote = (c: { method: string; text: string }) => {
+    const w = trace.watch?.find(x => x.method === c.method && x.text === c.text);
+    if (!w) return { ok: false, text: "يُحسب بعد «أعد التشغيل المرئي»." };
+    return w.ok ? { ok: true, text: "✓ يُحسب في كل خطوة." } : { ok: false, text: "لا يُحسب: " + (w.reason ?? "") };
+  };
+  // V22: a change of the spec — a spec equal to the automatic one is forgotten (the automatic table is its absence)
+  const setSpec = (next: TraceTableSpec) => {
+    setTableCopied("");
+    onSpec(trace.lines, method, JSON.stringify(next) === JSON.stringify(defaultSpec(trace, method)) ? null : next);
+  };
   const errorText = useMemo(() => runtimeErrorOf(stderr, trace.steps[at], trace.lines), [stderr, trace, at]);
   const copyTable = async () => {
     if (!table) return;
@@ -281,24 +310,30 @@ function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = 
               </label>
             )}
             <span className="stt-hint">{table.called ? "خطوات العملية " + table.method + " وحدها، كل استدعاء برقمه. " : ""}يُبنى مع الخطوات حتى الخطوة المعروضة. انقر سطرًا للانتقال إلى خطوته.</span>
+            <button type="button" className="learning-trace-btn" aria-expanded={editColumns} aria-controls="lab-tt-columns" onClick={() => setEditColumns(o => !o)} data-testid="lab-tt-columns-toggle">الأعمدة…</button>
+            <label className="lab-trace-check" title="اكتب السطر التالي قبل أن تراه، ثم تحقّق"><input type="checkbox" checked={practice} onChange={e => setPractice(e.target.checked)} /> املأ الجدول بنفسك</label>
             <button type="button" className="learning-trace-btn" onClick={() => void copyTable()} disabled={!table.rows.length}>نسخ الجدول</button>
             <span className="stt-hint" role="status">{tableCopied === "ok" ? "نُسخ الجدول: الصقه في Word أو Excel." : tableCopied === "failed" ? "تعذّر النسخ تلقائيًا." : ""}</span>
           </div>
-          {table.columns.length === 0 && !table.rows.length ? <p className="stt-hint">{table.called ? "لم تعمل العملية " + table.method + " حتى هذه الخطوة، أو لا متغيّرات بسيطة فيها." : "لا متغيّرات بسيطة في العملية الرئيسية لعرضها في جدول."}</p> : (
+          {editColumns && <TraceColumnsPanel exprNote={exprNote} onRerun={onRerun} spec={tableSpec.spec} missing={tableSpec.missing} called={table.called} onChange={setSpec} onReset={() => { setTableCopied(""); onSpec(trace.lines, method, null); }} />}
+          {table.columns.length === 0 && !table.rows.length ? <p className="stt-hint">{tableSpec.spec.columns.some(c => c.on) ? "لا أسطر حتى هذه الخطوة." : table.called ? "لم تعمل العملية " + table.method + " حتى هذه الخطوة، أو لا متغيّرات بسيطة فيها." : "لا متغيّرات بسيطة في العملية الرئيسية لعرضها في جدول."}</p> : (
             <div className="lab-trace-table-wrap">
               <table className="lab-tt">
-                <thead><tr><th scope="col">الخطوة</th><th scope="col">السطر</th>{table.called && <><th scope="col">الاستدعاء</th><th scope="col">العمق</th></>}
-                  {table.columns.map(c => <th key={c} scope="col" dir="ltr">{c}</th>)}<th scope="col">الشرط</th>{table.called && <th scope="col">تُعيد</th>}<th scope="col">الناتج</th></tr></thead>
+                <thead><tr>{(["step", "line", "call", "depth"] as const).map(id => table.show[id] && <th key={id} scope="col">{TRACE_FIXED_NAMES[id]}</th>)}
+                  {table.columns.map((c, j) => table.titles[j] ? <th key={c} scope="col" title={c}>{table.titles[j]} <span className="lab-tt-src" dir="ltr">{c}</span></th> : <th key={c} scope="col" dir="ltr">{c}</th>)}
+                  {(["cond", "ret", "out"] as const).map(id => table.show[id] && <th key={id} scope="col">{TRACE_FIXED_NAMES[id]}</th>)}</tr></thead>
                 <tbody>
                   {table.rows.map(r => (
                     <tr key={r.step} className={r.step === at ? "is-current" : undefined} aria-current={r.step === at ? "step" : undefined} onClick={() => move(r.step)}>
-                      <td><button type="button" className="lab-tt-go" onClick={e => { e.stopPropagation(); move(r.step); }} aria-label={"انتقل إلى الخطوة " + (r.step + 1)}>{r.step + 1}</button></td>
-                      <td dir="ltr">{r.line}</td>
-                      {table.called && <><td dir="ltr" className="lab-tt-call">#{r.call}</td><td dir="ltr">{r.depth}</td></>}
+                      {table.show.step && <td><button type="button" className="lab-tt-go" onClick={e => { e.stopPropagation(); move(r.step); }} aria-label={"انتقل إلى الخطوة " + (r.step + 1)}>{r.step + 1}</button>
+                        {r.phase && <span className={"lab-tt-phase is-" + r.phase} title={r.phase === "enter" ? "يبدأ الاستدعاء" : "يعود الاستدعاء"}>{r.phase === "enter" ? "↓" : "↑"}</span>}</td>}
+                      {table.show.line && <td dir="ltr">{r.line}</td>}
+                      {table.show.call && <td dir="ltr" className="lab-tt-call" style={r.phase ? { paddingInlineStart: (0.5 + r.depth * 0.9) + "em" } : undefined}>#{r.call}</td>}
+                      {table.show.depth && <td dir="ltr">{r.depth}</td>}
                       {r.cells.map((c, j) => <td key={j} dir="ltr" className={r.changed[j] && c !== null ? "is-changed" : undefined}>{c ?? ""}</td>)}
-                      <td dir="ltr" className={r.test ? (r.test.value ? "is-true" : "is-false") : undefined}>{r.test ? (r.test.withValues ?? r.test.text) + " → " + (r.test.value ? "true" : "false") : ""}</td>
-                      {table.called && <td dir="ltr" className={r.ret !== null ? "lab-tt-ret" : undefined}>{r.ret ?? ""}</td>}
-                      <td dir="ltr" className="lab-tt-out">{r.printed.trimEnd()}</td>
+                      {table.show.cond && <td dir="ltr" className={r.test ? (r.test.value ? "is-true" : "is-false") : undefined}>{r.test ? (r.test.withValues ?? r.test.text) + " → " + (r.test.value ? "true" : "false") : ""}</td>}
+                      {table.show.ret && <td dir="ltr" className={r.ret !== null ? "lab-tt-ret" : undefined}>{r.ret ?? ""}</td>}
+                      {table.show.out && <td dir="ltr" className="lab-tt-out">{r.printed.trimEnd()}</td>}
                     </tr>
                   ))}
                 </tbody>
@@ -306,6 +341,7 @@ function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = 
             </div>
           )}
           {table.clipped && <p className="stt-hint" role="note">الجدول أطول من {TRACE_TABLE_MAX} سطرًا: عُرض أوّلها.</p>}
+          {practice && whole && <TablePractice table={whole} next={nextRow} onGo={step => { setPlaying(false); move(step); }} />}
         </section>
       )}
       {calls && !isHidden(at) && (

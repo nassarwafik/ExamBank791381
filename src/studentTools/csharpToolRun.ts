@@ -1,5 +1,6 @@
 import type { CodeExecutionResult } from "../codingContract";
 import type { LabTraceOptions, LabTraceResult } from "./labTrace";
+import type { LabColumnsResult } from "./traceTableSpec";
 
 // Phase T14 — the transport of the tool bar's «محرر C#»: ONE run of the learner's code through POST /api/student-tools/csharp-run.
 // BOOKS ONLY (owner decision): the book reader creates it with its session auth; an exam page never does, so in an exam the editor is a
@@ -23,6 +24,9 @@ export type CSharpToolRunner = {
   where?: "device";
   /** Visual lab V3: the program RECORDED step by step on this device (the teacher's book reader only). Absent: no «تشغيل مرئي». */
   trace?(source: string, stdin: string, signal?: AbortSignal, options?: LabTraceOptions): Promise<LabTraceResult>;
+  /** Visual lab V23 (docs/enterprise-csharp-trace-table-columns.md §3.3) — on this device, where `trace` is: the trace table's columns
+   *  proposed by the compiler BEFORE the run (the program is compiled and read, never run). Presentation only. */
+  columns?(source: string, signal?: AbortSignal, checks?: { method: string; text: string }[]): Promise<LabColumnsResult>;
   /** CE6 (docs/enterprise-csharp-editor-review-ce.md §15) — on this device only: how much of the lab's runtime this page has fetched
    *  (the first run downloads the compiler, ~10 MB; later runs, the browser's cache). Told at once, then on every change; returns
    *  the way to stop listening. Presentation only. */

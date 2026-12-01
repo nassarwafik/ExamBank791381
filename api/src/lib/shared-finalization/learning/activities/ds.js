@@ -141,7 +141,26 @@ function readFrames(raw, rich) {
             return null;
         if (o.from !== undefined && (!rich || !isInt(o.from) || o.from < 0))
             return null;
-        out.push({ name: o.name, vars, ...(isInt(o.call) ? { call: o.call } : {}), ...(Array.isArray(o.types) ? { types: o.types } : {}), ...(isInt(o.from) ? { from: o.from } : {}) });
+        let w;
+        if (o.w !== undefined) {
+            if (!rich || !Array.isArray(o.w) || o.w.length > 12)
+                return null;
+            w = [];
+            for (const x of o.w) {
+                if (!Array.isArray(x) || x.length !== 2 || !isInt(x[0]) || x[0] < 0 || x[0] > 11 || w.some(y => y.k === x[0]))
+                    return null;
+                const v = rec(x[1]);
+                if (v.t === "v" && short(v.s))
+                    w.push({ k: x[0], s: v.s });
+                else if (v.t === "null" && Object.keys(v).length === 1)
+                    w.push({ k: x[0], s: null });
+                else if (short(v.e) && /^[A-Za-z_]\w{0,60}$/.test(v.e) && Object.keys(v).length === 1)
+                    w.push({ k: x[0], s: null, e: v.e });
+                else
+                    return null;
+            }
+        }
+        out.push({ name: o.name, vars, ...(isInt(o.call) ? { call: o.call } : {}), ...(Array.isArray(o.types) ? { types: o.types } : {}), ...(isInt(o.from) ? { from: o.from } : {}), ...(w ? { w } : {}) });
     }
     return out;
 }
@@ -278,8 +297,20 @@ function readDsTrace(config, limits = exports.DS_LIMITS, rich = false) {
             calls.push({ line: x[0], stmt: x[1], name: x[2], params });
         }
     }
+    let watch;
+    if (c.watch !== undefined) {
+        if (!rich || !Array.isArray(c.watch) || c.watch.length > 12)
+            return null;
+        watch = [];
+        for (const x of c.watch) {
+            const o = rec(x);
+            if (!short(o.method) || !isStr(o.text) || o.text.length > 120 || typeof o.ok !== "boolean" || !(o.reason === null || o.reason === undefined || (isStr(o.reason) && o.reason.length <= 300)))
+                return null;
+            watch.push({ method: o.method, text: o.text, ok: o.ok, reason: isStr(o.reason) ? o.reason : null });
+        }
+    }
     return { lines, ...(short(c.given) || (isStr(c.given) && c.given.length <= 300) ? { given: c.given } : {}), ...(isStr(c.stdin) ? { stdin: c.stdin } : {}), steps,
-        ...(pointers && pointers.length ? { pointers } : {}), ...(digits && digits.length ? { digits } : {}), ...(calls && calls.length ? { calls } : {}) };
+        ...(pointers && pointers.length ? { pointers } : {}), ...(digits && digits.length ? { digits } : {}), ...(calls && calls.length ? { calls } : {}), ...(watch ? { watch } : {}) };
 }
 const recText = (v, inner) => v.type + " { " + v.fields.map(([n, x]) => n + " = " + inner(x)).join(", ") + " }";
 exports.recText = recText;

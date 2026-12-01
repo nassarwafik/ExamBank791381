@@ -164,3 +164,30 @@
 /* V16 (§26) — «جدول التتبّع» of a called method: its call number and the value it returns */
 .lab-tt td.lab-tt-call{ color:var(--eb-text-secondary); }
 .lab-tt td.lab-tt-ret{ font-weight:700; color:var(--eb-primary-strong); }
+/* V22 «الأعمدة…» — the columns of «جدول التتبّع» chosen, ordered and titled */
+.lab-tt-columns{ display:grid; gap:var(--eb-space-2); padding:var(--eb-space-2); border:1px dashed var(--eb-line-2); border-radius:var(--eb-r-sm); }
+.lab-tt-col-list{ display:grid; gap:var(--eb-space-1); margin:0; padding-inline-start:var(--eb-space-4); max-block-size:16rem; overflow:auto; }
+.lab-tt-col-list li{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-2); }
+.lab-tt-col-list li.is-gone{ color:var(--eb-text-secondary); }
+.lab-tt-title{ inline-size:10rem; max-inline-size:100%; font:inherit; padding:0 var(--eb-space-1); }
+.lab-tt-fixed{ display:flex; flex-wrap:wrap; gap:var(--eb-space-2); margin:0; border:1px solid var(--eb-line-2); border-radius:var(--eb-r-sm); }
+.lab-tt-src{ font-weight:400; color:var(--eb-text-secondary); font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+/* V23 «أعمدة الجدول…» — the trace table's columns before the visual run */
+.lab-tt-setup{ display:grid; gap:var(--eb-space-2); margin-block:var(--eb-space-2); padding:var(--eb-space-2); border:1px solid var(--eb-border-strong); border-radius:var(--eb-r); }
+/* V25 R1 «النزول والصعود»: ↓ a call begins, ↑ it returns; R2/R3 in the call tree: what a waiting call waits for, a repeated call */
+.lab-tt-phase{ margin-inline-start:var(--eb-space-1); font-weight:700; }
+.lab-tt-phase.is-enter{ color:var(--eb-primary-strong); }
+.lab-tt-phase.is-return{ color:var(--eb-success-tx); }
+.lab-call .lab-call-waits{ fill:var(--eb-text-secondary); font-size:11px; }
+.lab-call .lab-call-same{ fill:var(--eb-danger-tx); font-weight:700; font-size:11px; }
+/* V24 «أضف عمودًا»: an expression column of C# */
+.lab-tt-add{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-2); }
+/* V26 «املأ الجدول بنفسك»: the next row written by the learner, then checked */
+.lab-tt-practice{ display:grid; gap:var(--eb-space-2); padding:var(--eb-space-2); border:1px dashed var(--eb-primary); border-radius:var(--eb-r-sm); }
+.lab-tt-practice-cells{ display:flex; flex-wrap:wrap; gap:var(--eb-space-2); }
+.lab-tt-practice-cell{ display:grid; gap:2px; min-inline-size:6rem; }
+.lab-tt-practice-cell input{ font:inherit; font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; inline-size:8rem; max-inline-size:100%; }
+.lab-tt-practice-cell.is-right input{ border-color:var(--eb-success-tx); }
+.lab-tt-practice-cell.is-wrong input{ border-color:var(--eb-danger-tx); }
+.lab-tt-practice-mark{ font-weight:700; }
+.lab-tt-practice-actions{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-2); }

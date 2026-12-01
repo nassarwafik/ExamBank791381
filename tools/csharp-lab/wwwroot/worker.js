@@ -70,11 +70,13 @@ const exports = await runtime.getAssemblyExports(runtime.getConfig().mainAssembl
 seal();
 self.addEventListener("message", event => {
   const m = event.data || {};
-  if (m.type !== "run" && m.type !== "trace") return;
+  if (m.type !== "run" && m.type !== "trace" && m.type !== "columns") return;
   let result, fatal = false;
   try {
     result = JSON.parse(m.type === "trace"
       ? exports.Lab.Trace(String(m.source ?? ""), String(m.stdin ?? ""), String(m.library ?? ""), String(m.options ?? ""))
+      // V23: the trace table's columns, proposed by the compiler — the program is compiled and read, never run
+      : m.type === "columns" ? exports.Lab.TraceColumns(String(m.source ?? ""), String(m.library ?? ""), String(m.options ?? ""))
       : exports.Lab.Run(String(m.source ?? ""), String(m.stdin ?? ""), String(m.library ?? "")));
   }
   catch (e) {

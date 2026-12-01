@@ -424,6 +424,29 @@ console.log("1. teacher, desktop: the book's C# editor runs on this computer");
   const backBox = await panel.boundingBox();
   check(await panel.isVisible() && !!backBox && backBox.width < 1000 && await panel.getByTestId("csharp-trace").count() === 1,
     "E1: Escape leaves full screen — the panel is back in its place (" + Math.round(backBox?.width || 0) + " px wide), still open, its run kept");
+  // Visual lab V23 (docs/enterprise-csharp-trace-table-columns.md §8) — «أعمدة الجدول…» BEFORE the run: the lab proposes each method's
+  // columns from the program (compiled and read on this device, never run); one switched off is not in the visual run's table; the
+  // choice is kept on this device. Counted below with everything else: nothing is sent to a server for it.
+  const V23 = "static int Sum(int n)\n{\n    if (n == 0) return 0;\n    return n + Sum(n - 1);\n}\nstatic void Main()\n{\n    int total = 0, temp = 0;\n    for (int i = 1; i <= 2; i++) { temp = i * 2; total += temp; }\n    Console.WriteLine(total + Sum(2));\n}";
+  await setCode(panel, page, V23);
+  await panel.getByTestId("csharp-table-setup-toggle").click();
+  const setup = panel.getByTestId("csharp-tt-columns");
+  await setup.waitFor({ timeout: 60000 });
+  const proposedMain = await setup.locator("li").evaluateAll(els => els.map(li => li.querySelector("label")?.textContent?.trim() + (li.querySelector("input[type=checkbox]")?.checked ? "" : "~")));
+  await panel.getByTestId("csharp-table-setup-method").selectOption("Sum");
+  const proposedSum = await setup.locator("li label").allInnerTexts();
+  check(proposedMain.slice(0, 3).join(",") === "total,temp,i" && proposedSum.map(t => t.trim()).join(",") === "n",
+    "V23: before the run, the lab proposes Main's columns total, temp, i and Sum's n (" + JSON.stringify({ proposedMain, proposedSum }) + ")");
+  await panel.getByTestId("csharp-table-setup-method").selectOption("Main");
+  await setup.getByRole("checkbox", { name: "temp", exact: true }).uncheck();
+  await panel.getByRole("button", { name: "إغلاق", exact: true }).click();
+  await visual(panel, page, V23);
+  await panel.getByTestId("csharp-trace").getByRole("checkbox", { name: "جدول التتبّع" }).check();
+  const ttHeads = (await panel.getByTestId("lab-trace-table").getByRole("columnheader").allInnerTexts()).map(t => t.trim());
+  const keptV23 = await page.evaluate(() => localStorage.getItem("examBankViewPref:labTraceTables") || "");
+  check(ttHeads.includes("total") && ttHeads.includes("i") && !ttHeads.includes("temp") && /"text":"temp","on":false/.test(keptV23),
+    "V23: the column switched off before the run is not in the visual run's table, and the choice is kept on this device (" + ttHeads.join(" | ") + ")");
+  await shot(page, "lab-teacher-v23-columns");
   const runs = traffic.filter(t => t.path === "/api/student-tools/csharp-run" && t.method === "POST");
   const reads = traffic.filter(t => t.path === "/api/student-tools/csharp-run" && t.method === "GET");
   check(runs.length === 0, "no program was sent to a server (" + runs.length + " run requests)");

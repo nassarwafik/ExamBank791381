@@ -7,9 +7,13 @@ import { CSharpToolRunError, type CSharpToolRunner, type LabDownload } from "./c
 import type { LabTraceResult } from "./labTrace";
 import { RUN_IDLE, runReducer, type RunWhat } from "./csharpRunState";
 import { followLines } from "./breakpointLines";
+import { useTraceSpecs } from "./useTraceSpecs";
+import { watchOf } from "./traceTableSpec";
 
 // Visual lab V3: the recorded run is drawn by the course's trace view, in its own lazy chunk (only when «تشغيل مرئي» is used).
 const LabTraceView = lazy(() => import("./LabTraceView"));
+// Visual lab V23: the trace table's columns before the run, in its own lazy chunk (only when «أعمدة الجدول…» is opened)
+const TraceColumnsSetup = lazy(() => import("./TraceColumnsSetup"));
 
 // Phase T14 (docs/enterprise-student-tools-csharp-editor-design.md) — «محرر C#» in the student tool bar: a C# editor (the one reusable
 // CodingEditor: syntax colours, line numbers, brackets, no autocomplete) with «نسخ الكود» to paste into the answer.
@@ -41,6 +45,9 @@ const LabTraceView = lazy(() => import("./LabTraceView"));
 // has come (not announced at every chunk: the status line stays the one sentence); after a run, how long it took from «تشغيل» to the
 // answer (compiling and transport included) and — when the runner says — how long the program itself ran.
 // CE6d (§16): on this device, how the program used its input — lines read of those given, a line asked for that was not given.
+// Visual lab V23 (docs/enterprise-csharp-trace-table-columns.md §8): where the runner proposes columns (runner.columns — on this device,
+// where the visual run is), «أعمدة الجدول…» opens the trace table's columns BEFORE the run, proposed by the compiler from the program as
+// it is (never run); what is chosen is held here (useTraceSpecs, kept on this device) and shared with the player's «الأعمدة…».
 
 const STARTER = "using System;\n\npublic class Program\n{\n    public static void Main()\n    {\n        Console.WriteLine(\"مرحبا\");\n    }\n}\n";
 const SOURCE_MAX_BYTES = 16 * 1024;
@@ -105,6 +112,8 @@ export default function CSharpEditorTool({ runner, full = false, draftKey }: Pro
   const [editorOpen, setEditorOpen] = useState(true);
   const [breakpoints, setBreakpoints] = useState<ReadonlySet<number>>(new Set());   // CE3: the program's and the player's
   const [shownLine, setShownLine] = useState<number | null>(null);                 // CE3: the line the player shows
+  const tableSpecs = useTraceSpecs(useMemo(() => source.split("\n"), [source]));   // V23: the trace table's columns, before and after
+  const [setupOpen, setSetupOpen] = useState(false);
   /** CE8b (§18): every change of the program goes here — each breakpoint follows its line of code (breakpointLines.ts). */
   const changeSource = (next: string) => { setBreakpoints(b => followLines(source, next, b)); setSource(next); };
   const [ranSource, setRanSource] = useState<string | null>(null);                 // CE2: the program the last run was given
@@ -167,7 +176,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey }: Pro
     if (!runner?.trace) return;
     const { id, signal } = begin("trace");
     try {
-      const traced = await runner.trace(source, stdin, signal);
+      const traced = await runner.trace(source, stdin, signal, { watch: watchOf(tableSpecs.specs) });   // V24: the expression columns
       if (signal.aborted) return;
       dispatch({ type: "traced", id, result: traced, source, stdin, ms: Math.round(performance.now() - started.current) });
       if (traced.trace) setEditorOpen(false);   // the steps take the room; a run with no steps (a compile error) keeps the program open
@@ -329,6 +338,10 @@ export default function CSharpEditorTool({ runner, full = false, draftKey }: Pro
               <button type="button" className="stt-btn" onClick={traceRun} disabled={availability !== "up" || state.kind === "running" || !source.trim()}
                 title="يشغّل البرنامج خطوة خطوة ويرسم المباني والمتغيّرات">تشغيل مرئي</button>
             )}
+            {runner?.trace && runner.columns && (
+              <button type="button" className="stt-btn" onClick={() => setSetupOpen(o => !o)} aria-expanded={setupOpen} disabled={availability !== "up" || !source.trim()}
+                title="اختر أعمدة «جدول التتبّع» قبل التشغيل المرئي" data-testid="csharp-table-setup-toggle">أعمدة الجدول…</button>
+            )}
             {state.kind === "running" && (
               <button type="button" className="stt-btn is-stop" onClick={stop} data-testid="csharp-stop" title="يوقف البرنامج الآن، مثل حلقة لا تنتهي">إيقاف</button>
             )}
@@ -337,6 +350,11 @@ export default function CSharpEditorTool({ runner, full = false, draftKey }: Pro
           </div>
           {showing && <div ref={setDock} className="stt-cs-dock" />}
           </div>
+          {setupOpen && runner?.columns && (
+            <Suspense fallback={<p className="stt-hint" role="status">جارٍ التجهيز…</p>}>
+              <TraceColumnsSetup source={source} columns={runner.columns} tableSpecs={tableSpecs} onClose={() => setSetupOpen(false)} />
+            </Suspense>
+          )}
           <p className={"stt-cs-status" + (result ? " is-" + result.status : traced ? " is-" + traced.result.status : state.kind === "error" ? " is-error" : state.kind === "stopped" ? " is-stopped" : "")} role="status">{status}</p>
           {state.kind === "running" && onDevice && fetched && (fetched.active > 0 || fetched.bytes > fetchedAtStart) && (   // CE6: not a live region
             <p className="stt-cs-download" data-testid="csharp-download">
@@ -361,8 +379,8 @@ export default function CSharpEditorTool({ runner, full = false, draftKey }: Pro
               {traced.result.trace && (
                 <Suspense fallback={<p className="stt-hint" role="status">جارٍ تجهيز العرض…</p>}>
                   <LabTraceView trace={traced.result.trace} epoch={traced.epoch} dock={dock} stale={stale} onRerun={traceRun} stderr={traced.result.stderr}
-                    breakpoints={breakpoints} onBreakpoints={setBreakpoints} onLine={setShownLine}
-                    retrace={(options, signal) => runner!.trace!(traced.source, traced.stdin, signal, options)} />
+                    breakpoints={breakpoints} onBreakpoints={setBreakpoints} onLine={setShownLine} tableSpecs={tableSpecs}
+                    retrace={(options, signal) => runner!.trace!(traced.source, traced.stdin, signal, { ...options, watch: watchOf(tableSpecs.specs) })} />
                 </Suspense>
               )}
               {traced.result.stderr && (traced.result.status === "compile-error" || traced.result.status === "runtime-error" || traced.result.status === "trace-unsupported") && <>

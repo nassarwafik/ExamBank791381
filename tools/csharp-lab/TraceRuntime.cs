@@ -133,6 +133,14 @@ internal static class __LabTrace
         foreach (var n in names) { var t = typeof(__LabTrace).Assembly.GetType(n); if (t != null) Ready(t); }
     }
     public static void StepValue<T>(T value, int l, string[] names, global::System.Func<object?[]> values) => Record(l, names, values, """");
+    /// <summary>V24: an expression column's value, read when the step is recorded; an exception is the column's «⚠» (its type's name) and
+    /// the program goes on. The expression was proven to only read values (Watch.cs).</summary>
+    public sealed class WatchFail { public string Name = """"; }
+    public static object? W(global::System.Func<object?> f)
+    {
+        try { return f(); }
+        catch (global::System.Exception e) { return new WatchFail { Name = e.GetType().Name }; }
+    }
     public static void StepAfter(global::System.Action a, int l, string[] names, global::System.Func<object?[]> values) { a(); Record(l, names, values, """"); }
 
     // ── recording ──
@@ -196,9 +204,18 @@ internal static class __LabTrace
                 sb.Append("",\""vars\"":["");
                 bool firstVar = true;
                 var types = new global::System.Collections.Generic.List<string>();   // V9: «name|type» in rich mode
+                var watched = new global::System.Collections.Generic.List<string>();   // V24: «=k» → [k, value | { e: the exception }]
                 for (int j = 0; j < f.Names.Length && j < vals.Length; j++)
                 {
                     var name = f.Names[j];
+                    if (name.Length > 1 && name[0] == '=')
+                    {
+                        var wv = vals[j];
+                        var text = wv is WatchFail wf ? ""{\""e\"":"" + Json(wf.Name) + ""}""
+                            : wv == null || wv is string || wv is decimal || wv.GetType().IsPrimitive || wv.GetType().IsEnum ? Val(wv) : ""{\""e\"":\""value\""}"";
+                        watched.Add(""["" + name.Substring(1) + "","" + text + ""]"");
+                        continue;
+                    }
                     string? type = null;
                     int bar = name.IndexOf('|');
                     if (bar > 0) { type = name.Substring(bar + 1); name = name.Substring(0, bar); }
@@ -212,6 +229,7 @@ internal static class __LabTrace
                 }
                 sb.Append(']');
                 if (rich && types.Exists(t => t != ""null"")) sb.Append("",\""types\"":["").Append(string.Join("","", types)).Append(']');
+                if (watched.Count > 0) sb.Append("",\""w\"":["").Append(string.Join("","", watched)).Append(']');
                 sb.Append('}');
             }
             sb.Append(']');
