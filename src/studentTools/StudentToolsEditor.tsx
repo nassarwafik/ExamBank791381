@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect, useId, useRef, useState } from "react";
 import {
-  STUDENT_TOOL_IDS, NUMBER_BASES, defaultStudentToolConfig, validateStudentTools,
+  STUDENT_TOOL_IDS, NUMBER_BASES, defaultStudentToolConfig, validateStudentTools, isExamExcludedTool,
   type StudentToolConfigV1, type StudentToolId, type StudentToolsSpecV1, type CalculatorToolV1, type Ipv4CalculatorToolV1, type BaseConverterToolV1, type GraphPlotterToolV1, type ScratchPadToolV1, type FormulaSheetToolV1, type NumberBase, GRAPH_MAX_FUNCTIONS_LIMIT, FORMULA_SHEET_TITLE_MAX, FORMULA_SHEET_MAX_IMAGES,
   type AsciiTableToolV1, type BitwiseCalculatorToolV1, type TruthTableToolV1, type UnitConverterToolV1, type PeriodicTableToolV1, type UnitCategoryId, type PlaceValueBoxesToolV1, type HexBinaryTableToolV1, type CSharpEditorToolV1, type AutomataLabToolV1, type AutomataLabKind, type AutomataLabLevel, AUTOMATA_LAB_KINDS, PLACE_VALUE_WIDTH_OPTIONS,
   BIT_WIDTH_OPTIONS, UNIT_CATEGORY_IDS, TRUTH_MAX_VARIABLES_RANGE
@@ -32,6 +32,11 @@ type Props = {
   excludeTools?: readonly StudentToolId[];
   /** Phase T14 — where the tools are offered. Only a "book" may let the C# editor run (owner decision); an exam's editor writes only. */
   place?: "exam" | "book";
+  /** WL-X — in an exam's panel: whether this is an OFFICIAL EXAM (its cover says «امتحان», or cannot be read). The tools that are not
+   *  for an exam (the SQL, XML and HTML + CSS editors) are then shown, explained, and cannot be switched on; in a training and in an
+   *  ordinary assignment they are switched on like any tool. Presentation only: the server withholds them from the students of an
+   *  exam whatever this panel shows. A book ignores it. */
+  officialExam?: boolean;
   /** Phase T12 — the builder asks the panel to come into view (its «أدوات الطالب» menu item / summary buttons): the panel scrolls to
    *  its heading, moves focus there, then reports back so a later remount does not steal focus again. */
   focusRequest?: boolean;
@@ -53,7 +58,7 @@ function emit(tools: StudentToolConfigV1[], overrides: Record<string, StudentToo
   return v.issues[0]?.message ?? "تعذّر حفظ إعدادات الأدوات.";
 }
 
-export default function StudentToolsEditor({ value, sections, onChange, disabled, excludeTools = [], place = "exam", focusRequest, onFocusHandled }: Props) {
+export default function StudentToolsEditor({ value, sections, onChange, disabled, excludeTools = [], place = "exam", officialExam = false, focusRequest, onFocusHandled }: Props) {
   const baseId = useId();
   const headingRef = useRef<HTMLElement>(null);
   const handled = useRef(onFocusHandled);
@@ -119,14 +124,23 @@ export default function StudentToolsEditor({ value, sections, onChange, disabled
             const tool = tools.find(t => t.id === id);
             const on = !!tool;
             const cid = baseId + "-" + id;
+            // WL-X — a tool that is not for an exam, in the panel of an official exam: it cannot be switched on (it can be switched off)
+            const notInExam = place === "exam" && officialExam && isExamExcludedTool(id);
             return (
               <li key={id} className={"sb-tool" + (on ? " is-on" : "")}>
                 <label className="sb-check">
-                  <input type="checkbox" checked={on} onChange={e => toggleTool(id, e.target.checked)} disabled={disabled || (!entry.available && !on)} aria-describedby={cid + "-desc"} />
+                  <input type="checkbox" checked={on} onChange={e => toggleTool(id, e.target.checked)} disabled={disabled || (!entry.available && !on) || (notInExam && !on)} aria-describedby={cid + "-desc" + (notInExam ? " " + cid + "-not-in-exam" : "")} />
                   <span>{entry.label}</span>
+                  {place === "exam" && isExamExcludedTool(id) && <span className="sb-tool-soon">ليست للامتحانات</span>}
                   {!entry.available && <span className="sb-tool-soon">قريبًا</span>}
                 </label>
                 <p className="sb-hint" id={cid + "-desc"}>{entry.description}</p>
+                {notInExam && (
+                  <p className={on ? "sb-banner sb-tool-hits" : "sb-hint"} id={cid + "-not-in-exam"} role={on ? "note" : undefined} data-testid={"tool-not-in-exam-" + id}>
+                    {on ? "هذه الأداة مفعّلة، لكنها ليست للامتحانات: لن تظهر للطلاب في هذا الامتحان. " : "هذه الأداة ليست للامتحانات، ولا تُفعَّل في امتحان رسمي. "}
+                    تُستعمل في التدريب والوظيفة: غيّر نوع النشاط في الغلاف إلى «تدريب».
+                  </p>
+                )}
                 {on && !entry.available && <p className="sb-hint">هذه الأداة لن تظهر للطالب حتى تصدر واجهتها.</p>}
                 {on && entry.available && <p className="sb-hint sb-tool-risk"><strong>انتبه:</strong> {entry.answerRisk}</p>}
                 {on && risks.has(id) && (

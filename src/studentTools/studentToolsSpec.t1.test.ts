@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import {
+import { isExamExcludedTool,
   STUDENT_TOOL_IDS, STUDENT_TOOLS_VERSION, defaultStudentToolConfig, validateStudentTools, projectStudentToolsForStudent,
   enabledToolsForSection, studentToolsUnknownSectionIssues, type StudentToolsSpecV1
 } from "./studentToolsSpec";
@@ -163,6 +163,11 @@ describe("T1 — Builder quality gate and teacher preview", () => {
   });
   it("a valid spec has no tool issue", () => {
     expect(toolCodes(exam({ studentTools: ALL }))).toEqual([]);
+    // WL-X: «every tool» holds the three editors that are not for an exam. In an OFFICIAL exam the spec is still valid: the only thing
+    // said is the warning about those three (never an error); without them, nothing is said.
+    const official = { coverPage: { enabled: true, activityType: "exam" } } as Partial<StructuredExam>;
+    expect(toolCodes(exam({ studentTools: ALL, ...official })).map(i => [i.severity, i.code])).toEqual([["warning", "STUDENT_TOOLS_NOT_IN_EXAM"], ["warning", "STUDENT_TOOLS_NOT_IN_EXAM"], ["warning", "STUDENT_TOOLS_NOT_IN_EXAM"]]);
+    expect(toolCodes(exam({ studentTools: { version: 1, tools: ALL.tools.filter(t => !isExamExcludedTool(t.id)) }, ...official }))).toEqual([]);
   });
   it("a malformed spec BLOCKS (error severity)", () => {
     const issues = toolCodes(exam({ studentTools: { version: 1, tools: [{ id: "chatbot" }] } as unknown as StudentToolsSpecV1 }));

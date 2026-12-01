@@ -39,7 +39,8 @@ export const PREVIEW_SECRET_KEYS: readonly string[] = [
 ];
 
 import { sanitizeCoverForStudent } from "./examCover";
-import { projectStudentToolsForStudent } from "./studentTools/studentToolsSpec";
+import { projectStudentToolsForStudent, studentToolsForContext } from "./studentTools/studentToolsSpec";
+import { examActivityContext } from "./assessmentActivityPolicy";
 
 const SECRET = new Set(PREVIEW_SECRET_KEYS);
 
@@ -85,7 +86,8 @@ export function toSafePreviewExam<T extends PreviewExamInput>(exam: T): T {
   if ("coverPage" in clone) clone.coverPage = sanitizeCoverForStudent(clone.coverPage);
   // Phase T1 — student tools parity with the real student sanitizer: the canonical spec or nothing.
   if ("studentTools" in clone) {
-    const tools = projectStudentToolsForStudent((clone as Record<string, unknown>).studentTools);
+    // WL-X — and, like the sanitizer, without the tools that are not for an exam when this exam's own cover makes it one
+    const tools = studentToolsForContext(projectStudentToolsForStudent((clone as Record<string, unknown>).studentTools), examActivityContext(clone));
     if (tools) (clone as Record<string, unknown>).studentTools = tools; else delete (clone as Record<string, unknown>).studentTools;
   }
   // Media parity with the real student sanitizer (applyStudentMediaVisibility): hidden question/part media — and a
