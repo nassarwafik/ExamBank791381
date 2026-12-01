@@ -4,7 +4,8 @@ import { describeDatabase, tableSnapshot, type StatementResult } from "./sql/eng
 import { freshChequeDb } from "./sql/chequeDb.build";
 import { injectedSql, readSqlConfig, runSqlExercise, SQL_MAX, type SqlConfig, type SqlRun } from "./sql/sqlExercise";
 import CodeArea from "./ui/CodeArea";
-import ExercisePanel, { useDone } from "./ui/ExercisePanel";
+import ExercisePanel from "./ui/ExercisePanel";
+import { useDone } from "./ui/useDone";
 import ResultGrid from "./ui/ResultGrid";
 import "./ui/webLab.css";
 

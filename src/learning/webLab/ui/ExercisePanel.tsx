@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { IconCheck } from "../../../icons";
 
 /**
@@ -6,14 +6,6 @@ import { IconCheck } from "../../../icons";
  * (opened one by one, on request), the solution (never in the page before «أظهر الحل» is pressed) and «أحسنت» when every goal holds.
  * Practice only: nothing here is stored, sent or marked.
  */
-/** Says ONCE that the exercise is done (the first time every goal holds) — a status only, never what was typed. */
-export function useDone(done: boolean, report: () => void) {
-  const told = useRef(false);
-  const latest = useRef(report);
-  useEffect(() => { latest.current = report; });
-  useEffect(() => { if (done && !told.current) { told.current = true; latest.current(); } }, [done]);
-}
-
 type Props = {
   goals: { label: string }[]; met: boolean[]; hints: string[];
   /** The solution, drawn by the editor that owns it (code in its own language). Absent → no «أظهر الحل». */

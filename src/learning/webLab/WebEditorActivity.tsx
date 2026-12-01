@@ -3,7 +3,8 @@ import type { LearningActivityProps } from "../activities/engine";
 import { buildPreview } from "./web/webPreview";
 import { readWebConfig, runWebExercise, WEB_MAX, type WebConfig } from "./web/webExercise";
 import CodeArea from "./ui/CodeArea";
-import ExercisePanel, { useDone } from "./ui/ExercisePanel";
+import ExercisePanel from "./ui/ExercisePanel";
+import { useDone } from "./ui/useDone";
 import "./ui/webLab.css";
 
 /**

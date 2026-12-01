@@ -3,7 +3,8 @@ import type { LearningActivityProps } from "../activities/engine";
 import { childElements, ownText, xmlRecords, type XmlElement } from "./xml/xmlParse";
 import { readXmlConfig, runXmlExercise, XML_MAX, type XmlConfig } from "./xml/xmlExercise";
 import CodeArea from "./ui/CodeArea";
-import ExercisePanel, { useDone } from "./ui/ExercisePanel";
+import ExercisePanel from "./ui/ExercisePanel";
+import { useDone } from "./ui/useDone";
 import ResultGrid from "./ui/ResultGrid";
 import "./ui/webLab.css";
 

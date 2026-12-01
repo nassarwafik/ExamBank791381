@@ -1,0 +1,185 @@
+// WL — the AUTHORING helpers of the course «883589W» (docs/enterprise-883589-web-languages-plan.md).
+//
+// A unit is written once, compactly, in scripts/web-course/uNN.mjs with these helpers; scripts/build-web-course.mjs turns it into
+// the site's content files (manifest + one module per unit). Nothing here runs in the browser.
+//
+// The owner asked for this material to be WRITTEN for the project (there is no source book): every block is origin
+// "teacher-enrichment", and a page's source says so.
+//
+// Inline text: `…` = a left-to-right run (code, English terms: SELECT, <h1>) · **…** = bold · __…__ = a term.
+
+/** Inline mini-markup → safe spans. */
+export function spans(md) {
+  const out = [];
+  const re = /(`[^`]+`|\*\*[^*]+\*\*|__[^_]+__)/g;
+  let at = 0, m;
+  while ((m = re.exec(md))) {
+    if (m.index > at) out.push({ text: md.slice(at, m.index) });
+    const tok = m[0];
+    if (tok.startsWith("`")) out.push({ text: tok.slice(1, -1), dir: "ltr" });
+    else if (tok.startsWith("**")) out.push({ text: tok.slice(2, -2), style: "strong" });
+    else out.push({ text: tok.slice(2, -2), style: "term" });
+    at = m.index + tok.length;
+  }
+  if (at < md.length) out.push({ text: md.slice(at) });
+  return out;
+}
+/** Plain text of a markup string (prompts / options / table cells are plain strings in the content model). */
+export const plain = md => md.replace(/`([^`]+)`/g, "$1").replace(/\*\*([^*]+)\*\*/g, "$1").replace(/__([^_]+)__/g, "$1");
+
+const enr = b => ({ ...b, origin: "teacher-enrichment" });
+
+/** Removes the common indentation of a code literal, and its first / last empty lines. */
+export function dedent(text) {
+  const lines = text.replace(/\t/g, "  ").split("\n");
+  while (lines.length && !lines[0].trim()) lines.shift();
+  while (lines.length && !lines.at(-1).trim()) lines.pop();
+  if (!lines.length) return "";
+  const pad = Math.min(...lines.filter(l => l.trim()).map(l => l.match(/^ */)[0].length));
+  return lines.map(l => l.slice(pad).trimEnd()).join("\n");
+}
+
+// ── text blocks ───────────────────────────────────────────────────────────────────────────────────────────────────────
+export const P = md => enr({ type: "text", spans: spans(md) });
+export const H = (text, level = 3) => enr({ type: "heading", level, text });
+const callout = kind => (title, md) => enr(md === undefined ? { type: "callout", kind, spans: spans(title) } : { type: "callout", kind, title, spans: spans(md) });
+export const DEF = callout("important");
+export const NOTE = callout("warning");
+export const REM = callout("remember");
+export const SUM = callout("summary");
+export const TIP = callout("tip");
+export const LIST = (items, opts = {}) => enr({
+  type: "list", variant: opts.variant ?? "plain", ...(opts.title ? { title: opts.title } : {}),
+  items: items.map((it, i) => (Array.isArray(it) ? { id: "i" + (i + 1), term: it[0], text: spans(it[1]) } : { id: "i" + (i + 1), text: spans(it) })),
+});
+export const OL = (items, opts = {}) => LIST(items, { ...opts, variant: "ordered" });
+export const TABLE = (headers, rows, opts = {}) => enr({
+  type: "table", ...(opts.caption ? { caption: opts.caption } : {}), headers, rows,
+  ...(opts.ltr ? { columnDirs: headers.map((_, i) => (opts.ltr.includes(i) ? "ltr" : "rtl")) } : {}),
+});
+/** Code to READ (not to run): shown left-to-right, untouched. */
+export const CODE = code => enr({ type: "code", language: "text", dir: "ltr", code: dedent(code) });
+
+// ── the editors ───────────────────────────────────────────────────────────────────────────────────────────────────────
+const editor = (key, title, config, fallback, extra = {}) => enr({
+  type: "simulation", simulationType: key, version: 1, title,
+  capabilities: { fullscreen: true, reset: true, interactive: true },
+  config, fallback: { text: fallback }, ...extra,
+});
+const frame = o => ({ ...(o.ask ? { intro: plain(o.ask) } : {}), ...(o.hints?.length ? { hints: o.hints.map(plain) } : {}) });
+const oneLine = code => code.replace(/\s+/g, " ").trim().slice(0, 160);
+
+const USES = {
+  where: "استعملت WHERE", orderBy: "استعملت ORDER BY", groupBy: "استعملت GROUP BY", having: "استعملت HAVING", join: "استعملت JOIN", leftJoin: "استعملت LEFT JOIN",
+  distinct: "استعملت DISTINCT", top: "استعملت TOP", like: "استعملت LIKE", between: "استعملت BETWEEN", in: "استعملت IN", isNull: "استعملت IS NULL", and: "استعملت AND", or: "استعملت OR",
+  count: "استعملت COUNT", sum: "استعملت SUM", avg: "استعملت AVG", min: "استعملت MIN", max: "استعملت MAX", param: "استعملت متغيّرًا يبدأ بـ @", insert: "استعملت INSERT",
+  update: "استعملت UPDATE", delete: "استعملت DELETE", create: "استعملت CREATE TABLE", alias: "استعملت اسمًا مستعارًا (AS)",
+};
+
+/**
+ * «جرّب»: SQL that runs at once on ChequeDB; the learner changes it freely. opts: ask (a line above the editor), schema: false (hide
+ * the tables list), broken: true (the example shows a mistake on purpose — its message is the lesson).
+ */
+export const SQL = (title, sql, opts = {}) => editor("sql-editor", title,
+  { mode: "example", starter: dedent(sql), ...frame(opts), ...(opts.schema === false ? { schema: false } : {}) },
+  "محرّر SQL تفاعلي على قاعدة البيانات ChequeDB. المثال: " + oneLine(sql), opts.broken ? { _broken: true } : {});
+
+/**
+ * «مهمة»: the learner writes SQL until the goals hold. o: ask, start, answer (the authored solution), hints, and what is checked —
+ *   • default: the rows of the result equal the answer's (ordered: true → in the same order; goal: its label);
+ *   • table: "Persons" → the table after the script equals the table after the answer (INSERT / UPDATE / DELETE / CREATE tasks);
+ *   • refused: "CHECK" → the script must be refused by the database, with that word in the message;
+ *   • uses: ["orderBy", …] → the statement really uses that clause.
+ */
+export const SQLTASK = (title, o) => {
+  const goals = [];
+  if (o.refused) goals.push({ label: plain(o.goal ?? "قاعدة البيانات ترفض الأمر"), check: "refused", because: o.refused });
+  else if (o.table) goals.push({ label: plain(o.goal ?? "الجدول " + o.table + " كما هو مطلوب"), check: "table", table: o.table, expected: dedent(o.answer) });
+  else goals.push({ label: plain(o.goal ?? "النتيجة هي المطلوبة"), check: "result", expected: dedent(o.answer), ...(o.ordered ? { ordered: true } : {}) });
+  for (const g of o.also ?? []) goals.push({ ...g, label: plain(g.label), ...(g.expected ? { expected: dedent(g.expected) } : {}) });
+  for (const u of o.uses ?? []) { if (!USES[u]) throw new Error("SQLTASK: unknown «uses» " + u); goals.push({ label: USES[u], check: "uses", feature: u }); }
+  return editor("sql-editor", title,
+    { mode: "task", starter: dedent(o.start ?? ""), solution: dedent(o.answer), goals, ...frame(o), ...(o.schema === false ? { schema: false } : {}) },
+    "مهمة SQL تفاعلية على قاعدة البيانات ChequeDB: " + plain(o.ask ?? title));
+};
+/** «حقن SQL»: a box the «user» types in, and the query a careless program builds from it. */
+export const SQLINJECT = (title, o) => editor("sql-editor", title,
+  { mode: "example", starter: "", inject: { label: o.label, template: o.template, value: o.value }, ...frame(o), schema: false },
+  "محاكاة تفاعلية: نصّ يكتبه المستخدم يُلصق داخل استعلام SQL.");
+
+/** XML to read and change; the tree (and the table, for a list of records) follows at once. */
+export const XML = (title, xml, opts = {}) => editor("xml-editor", title, { mode: "example", starter: dedent(xml), ...frame(opts) },
+  "محرّر XML تفاعلي يعرض شجرة الوثيقة. المثال: " + oneLine(xml), opts.broken ? { _broken: true } : {});
+export const XMLTASK = (title, o) => editor("xml-editor", title,
+  { mode: "task", starter: dedent(o.start ?? ""), solution: dedent(o.answer), goals: o.goals, ...frame(o) }, "مهمة XML تفاعلية: " + plain(o.ask ?? title));
+export const X = {
+  well: (label = "الوثيقة سليمة (well-formed)") => ({ label, check: "wellFormed" }),
+  decl: (label = "السطر الأول <?xml … ?> موجود") => ({ label, check: "declaration" }),
+  root: (name, label) => ({ label: label ?? "العنصر الجذر اسمه " + name, check: "root", name }),
+  count: (path, label, o = {}) => ({ label, check: "count", path, ...o }),
+  attr: (path, name, label, value) => ({ label, check: "attribute", path, name, ...(value !== undefined ? { value } : {}) }),
+  text: (path, label, value) => ({ label, check: "text", path, ...(value !== undefined ? { value } : {}) }),
+  records: (label, o = {}) => ({ label, check: "records", ...o }),
+};
+
+/**
+ * HTML (and CSS when `css` is given — its own file style.css) drawn at once. opts: fragment: true (a piece of HTML, not a whole
+ * page: no «the page lacks <title>» notes), height, broken: true.
+ */
+export const WEB = (title, html, opts = {}) => editor("web-editor", title,
+  { mode: "example", html: dedent(html), ...(opts.css !== undefined ? { css: dedent(opts.css) } : {}), ...(opts.fragment ? { fragment: true } : {}), ...(opts.height ? { height: opts.height } : {}), ...frame(opts) },
+  "محرّر HTML تفاعلي مع معاينة الصفحة. المثال: " + oneLine(html), opts.broken ? { _broken: true } : {});
+export const WEBTASK = (title, o) => editor("web-editor", title, {
+  mode: "task", html: dedent(o.html ?? ""), ...(o.css !== undefined ? { css: dedent(o.css) } : {}), ...(o.fragment ? { fragment: true } : {}), ...(o.height ? { height: o.height } : {}),
+  solution: { html: dedent(o.answer.html), ...(o.answer.css !== undefined ? { css: dedent(o.answer.css) } : {}) }, goals: o.goals, ...frame(o),
+}, "مهمة HTML و CSS تفاعلية: " + plain(o.ask ?? title));
+export const G = {
+  el: (selector, label, o = {}) => ({ label, check: "element", selector, ...o }),
+  attr: (selector, name, label, value) => ({ label, check: "attribute", selector, name, ...(value !== undefined ? { value } : {}) }),
+  css: (selector, property, label, value) => ({ label, check: "css", selector, property, ...(value !== undefined ? { value } : {}) }),
+  media: (label = "في style.css قاعدة @media") => ({ label, check: "media" }),
+  linked: (label = "الصفحة تربط الملف style.css") => ({ label, check: "linked" }),
+  clean: (label = "لا أخطاء في الكود") => ({ label, check: "clean" }),
+};
+
+// ── self-check questions (the server holds the keys once served) ─────────────────────────────────────────────────────
+const fb = (explanation, hints) => ({ explanation: plain(explanation), ...(hints?.length ? { hints: hints.map(plain) } : {}) });
+const practice = question => enr({ type: "practice", reveal: true, question });
+/** Multiple choice: the correct option starts with "*". */
+export const MC = (prompt, options, explanation, extra = {}) => practice({
+  kind: "multipleChoice", prompt: plain(prompt),
+  options: options.map((o, i) => (o.startsWith("*") ? { id: "o" + (i + 1), text: plain(o.slice(1)), correct: true } : { id: "o" + (i + 1), text: plain(o) })),
+  feedback: fb(explanation, extra.hints),
+});
+export const TF = (prompt, answer, explanation, extra = {}) => practice({ kind: "trueFalse", prompt: plain(prompt), answer, feedback: fb(explanation, extra.hints) });
+/** Matching: pairs in the right order (shown with the right side in a fixed scrambled order). */
+export const MATCH = (prompt, pairs, explanation, extra = {}) => {
+  const left = pairs.map(([l], i) => ({ id: "l" + (i + 1), text: plain(l) }));
+  const right = pairs.map(([, r], i) => ({ id: "r" + (i + 1), text: plain(r) }));
+  const order = right.map((_, i) => i).sort((a, b) => ((a * 7 + 3) % right.length) - ((b * 7 + 3) % right.length));
+  return practice({ kind: "matching", prompt: plain(prompt), left, right: order.map(i => right[i]), pairs: Object.fromEntries(left.map((l, i) => [l.id, "r" + (i + 1)])), feedback: fb(explanation, extra.hints) });
+};
+/** Classify: groups = labels; items = [text, groupIndex]. */
+export const CLASSIFY = (prompt, groups, items, explanation, extra = {}) => practice({
+  kind: "classify", prompt: plain(prompt),
+  groups: groups.map((g, i) => ({ id: "g" + (i + 1), text: g })),
+  items: items.map(([t], i) => ({ id: "c" + (i + 1), text: plain(t) })),
+  assign: Object.fromEntries(items.map(([, g], i) => ["c" + (i + 1), "g" + (g + 1)])),
+  feedback: fb(explanation, extra.hints),
+});
+/** Ordering: items in the RIGHT order; shown in a fixed scrambled order. */
+export const ORDER = (prompt, inOrder, explanation, extra = {}) => {
+  const items = inOrder.map((t, i) => ({ id: "s" + (i + 1), text: plain(t) }));
+  const n = items.length;
+  const shown = items.map((_, i) => i).sort((a, b) => ((a * 5 + 2) % n) - ((b * 5 + 2) % n));
+  if (shown.every((v, i) => v === i)) shown.reverse();
+  return practice({ kind: "ordering", prompt: plain(prompt), items: shown.map(i => items[i]), order: items.map(i => i.id), feedback: fb(explanation, extra.hints) });
+};
+/** A question heading in «أسئلة الفصل»: «سؤال n». */
+export const QH = n => enr({ type: "heading", level: 3, text: "سؤال " + n });
+
+/** The last lesson of every unit: five numbered questions. `questions` = five practice blocks. */
+export function QUESTIONS(questions) {
+  if (questions.length !== 5) throw new Error("QUESTIONS: a unit ends with exactly five questions, got " + questions.length);
+  return { title: "أسئلة الفصل", pages: [{ title: "خمسة أسئلة للمراجعة", objective: "أن يتحقّق الطالب من فهمه لمادة هذا الفصل.", blocks: [H("أسئلة الفصل", 2), ...questions.flatMap((q, i) => [QH(i + 1), q])] }] };
+}

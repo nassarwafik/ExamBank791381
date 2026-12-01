@@ -54,7 +54,8 @@ export const textOf = (node: HtmlNode): string => { let out = ""; walkHtml(node,
 
 /** The name a style-sheet or image address points at: "./css/style.css" → "style.css". */
 const baseName = (address: string) => address.trim().replace(/[?#].*$/, "").replace(/^\.\//, "").split("/").pop()!.toLowerCase();
-const isDangerousUrl = (v: string) => /^[\s\u0000-\u001f]*(javascript|vbscript|data\s*:\s*text\/html)\s*:?/i.test(v.replace(/[\t\n\r]/g, ""));
+// a browser drops tabs, line breaks and other control characters inside an address before reading its scheme: so do we
+const isDangerousUrl = (v: string) => /^(javascript|vbscript|data:text\/html)/i.test([...v].filter(c => c.charCodeAt(0) > 32).join(""));
 
 /** The document the preview frame shows, and what was changed on the way (said to the learner, never silent). */
 export function buildPreview(files: WebFiles): { srcdoc: string; notes: WebNote[] } {
