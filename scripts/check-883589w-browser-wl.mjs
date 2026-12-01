@@ -295,6 +295,64 @@ console.log("the three editors in the book's tool bar");
   await ctx.close();
 }
 
+console.log("ready templates in the tool bar (WL-T, §16)");
+for (const [label, viewport, touch] of [["1280", { width: 1280, height: 900 }, false], ["390", { width: 390, height: 844 }, true]]) {
+  const { ctx, page } = await session(viewport, touch);
+  await open(page, pageIds[0]);
+  const openTool = async name => {
+    const bar = page.getByTestId("student-tools-button");
+    await bar.waitFor({ timeout: 20000 });
+    if (!(await page.getByRole("button", { name, exact: true }).count())) await bar.click();
+    await page.getByRole("button", { name, exact: true }).first().click();
+  };
+  const templates = async panel => { const d = panel.getByTestId("weblab-templates"); if (!(await d.evaluate(e => e.open))) await d.locator("summary").click(); return d; };
+  const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  await openTool("محرّر SQL");
+  const sql = page.getByTestId("tool-panel-sqlEditor");
+  await sql.locator(".weblab-grid tbody tr").first().waitFor({ timeout: 20000 });
+  await (await templates(sql)).locator('[data-template="sql:join-three"]').click();
+  await page.waitForTimeout(300);
+  check(await sql.locator(".weblab-grid tbody tr").count() === 36, "templates (" + label + "): «ثلاثة جداول معًا» runs at once (36 rows)");
+  check((await sql.getByRole("status").textContent()).includes("ثلاثة جداول معًا"), "templates (" + label + "): the SQL tool says which template it loaded");
+  check(await overflow() <= 1, "templates (" + label + "): no horizontal scroll with the SQL templates open");
+  await shot(sql, "wl-t-sql-" + label);
+  await sql.getByRole("button", { name: "تراجع" }).click();
+  await page.waitForTimeout(250);
+  check(await sql.locator(".weblab-grid tbody tr").count() === 10, "templates (" + label + "): «تراجع» brings back the first query");
+  await page.keyboard.press("Escape");
+  await openTool("محرّر XML");
+  const xml = page.getByTestId("tool-panel-xmlEditor");
+  await xml.locator(".weblab-tree").waitFor({ timeout: 20000 });
+  await (await templates(xml)).locator('[data-template="xml:school"]').click();
+  await page.waitForTimeout(300);
+  check((await xml.locator(".weblab-ok").first().textContent()).includes("الوثيقة سليمة"), "templates (" + label + "): an XML example is well-formed at once");
+  await (await templates(xml)).locator('[data-template="xml:broken"]').click();
+  await page.waitForTimeout(300);
+  check((await xml.getByRole("alert").textContent()).includes("السطر 4"), "templates (" + label + "): the XML document to fix says its first mistake");
+  await shot(xml, "wl-t-xml-" + label);
+  await page.keyboard.press("Escape");
+  await openTool("محرّر HTML و CSS");
+  const web = page.getByTestId("tool-panel-webEditor");
+  await web.locator("iframe.weblab-frame").waitFor({ timeout: 20000 });
+  const frame = web.frameLocator("iframe.weblab-frame");
+  await (await templates(web)).locator('[data-template="page:shop"]').click();
+  await page.waitForTimeout(400);
+  check(await frame.locator("section.product").count() === 3, "templates (" + label + "): a ready page is drawn (three products)");
+  check(await frame.locator("main").evaluate(m => getComputedStyle(m).display) === "block", "templates (" + label + "): the ready page has no styling");
+  await (await templates(web)).locator('[data-template="css:cards"]').click();
+  await page.waitForTimeout(400);
+  check(await frame.locator("main").evaluate(m => getComputedStyle(m).display) === "flex", "templates (" + label + "): the theme «بطاقات» styles the same page at once (main is flex)");
+  check(await frame.locator("section.product").count() === 3, "templates (" + label + "): the theme kept the page");
+  await (await templates(web)).locator('[data-template="css:dark"]').click();
+  await page.waitForTimeout(400);
+  check(await frame.locator("body").evaluate(b => getComputedStyle(b).backgroundColor) === "rgb(18, 24, 38)", "templates (" + label + "): «ليلي داكن» replaces it at once");
+  const seen = await web.locator("iframe.weblab-frame").evaluate(f => { const body = f.closest(".stt-panel-body") || f.closest(".stt-panel"); const a = f.getBoundingClientRect(), b = body.getBoundingClientRect(); return Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top); });
+  check(seen >= 150, "templates (" + label + "): after a press the styled page is in view in the tool's panel (" + Math.round(seen) + "px of it)");
+  check(await overflow() <= 1, "templates (" + label + "): no horizontal scroll with the web templates open");
+  await shot(web, "wl-t-web-" + label);
+  await ctx.close();
+}
+
 console.log("a question judged by the real server");
 {
   const { ctx, page } = await session({ width: 1280, height: 900 }, false);
