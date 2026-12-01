@@ -8,13 +8,17 @@ import type { LabTraceResult } from "./labTrace";
 import { RUN_IDLE, runReducer, type RunWhat } from "./csharpRunState";
 import { followLines } from "./breakpointLines";
 import { useTraceSpecs } from "./useTraceSpecs";
-import { watchOf } from "./traceTableSpec";
-import type { BookExample, BookProgram } from "./csharpEditorHandoff";
+import { watchOf, type BookTraceColumns } from "./traceTableSpec";
+import { exampleKey, type BookExample, type BookProgram } from "./csharpEditorHandoff";
+import type { ColumnsKeeper } from "./bookTraceColumnsClient";
+import { keptOnDevice } from "./useTraceSpecs";
 
 // Visual lab V3: the recorded run is drawn by the course's trace view, in its own lazy chunk (only when «تشغيل مرئي» is used).
 const LabTraceView = lazy(() => import("./LabTraceView"));
 // Visual lab V23: the trace table's columns before the run, in its own lazy chunk (only when «أعمدة الجدول…» is opened)
 const TraceColumnsSetup = lazy(() => import("./TraceColumnsSetup"));
+// Visual lab V27b: the teacher keeps an example's columns for a class — its own lazy chunk (only when opened)
+const KeepColumnsPanel = lazy(() => import("./KeepColumnsPanel"));
 
 // Phase T14 (docs/enterprise-student-tools-csharp-editor-design.md) — «محرر C#» in the student tool bar: a C# editor (the one reusable
 // CodingEditor: syntax colours, line numbers, brackets, no autocomplete) with «نسخ الكود» to paste into the answer.
@@ -89,9 +93,13 @@ type Props = {
   /** V27a — a book example handed to this editor («افتح في محرر C#»; a new `seq` each time): its program replaces the one here, once
    *  undoable. The book's dock only. */
   incoming?: BookProgram & { seq: number };
+  /** V27b — the teacher's book reader: keep the open example's trace columns for a class (the server decides). */
+  keeper?: ColumnsKeeper;
+  /** V27c — a student's book reader: the columns the class's teacher kept with the book's examples. */
+  bookColumns?: BookTraceColumns;
 };
 
-export default function CSharpEditorTool({ runner, full = false, draftKey, incoming }: Props) {
+export default function CSharpEditorTool({ runner, full = false, draftKey, incoming, keeper, bookColumns }: Props) {
   // CE5 — the draft kept on this device (a book only), read once when the editor opens
   const [restored] = useState(() => (draftKey ? readDraft(draftKey) : null));
   const [source, setSource] = useState(restored?.source ?? STARTER);
@@ -118,6 +126,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
   const [shownLine, setShownLine] = useState<number | null>(null);                 // CE3: the line the player shows
   const tableSpecs = useTraceSpecs(useMemo(() => source.split("\n"), [source]));   // V23: the trace table's columns, before and after
   const [setupOpen, setSetupOpen] = useState(false);
+  const [keepOpen, setKeepOpen] = useState(false);   // V27b
   /** CE8b (§18): every change of the program goes here — each breakpoint follows its line of code (breakpointLines.ts). */
   const changeSource = (next: string) => { setBreakpoints(b => followLines(source, next, b)); setSource(next); };
   const [ranSource, setRanSource] = useState<string | null>(null);                 // CE2: the program the last run was given
@@ -209,7 +218,11 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
     replaceProgram({ source: incoming.source, stdin: "" }, "فتح مثال الكتاب", "فُتح مثال الكتاب في المحرر: نسخة تعمل عليها، والكتاب لا يتغيّر.");
     setExample({ ...incoming.example, source: incoming.source });
     setEditorOpen(true);
+    // V27c — the columns the class's teacher kept with this example start the trace table, unless this device keeps the learner's own
+    const teacher = bookColumns?.[exampleKey(incoming.example)];
+    if (teacher && !keptOnDevice(incoming.source.split("\n"))) tableSpecs.seed?.(teacher);
   }
+  const teacherColumns = example ? bookColumns?.[exampleKey(example)] : undefined;
   const openFile = async (file: File | undefined) => {
     if (!file) return;
     const opened = await readCsFile(file);
@@ -369,6 +382,18 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
           </div>
           {showing && <div ref={setDock} className="stt-cs-dock" />}
           </div>
+          {example && (keeper || teacherColumns) && (
+            <div className="stt-row stt-cs-actions" data-testid="csharp-example-columns">
+              {keeper && <button type="button" className="stt-btn" aria-expanded={keepOpen} onClick={() => setKeepOpen(o => !o)}>أعمدة الجدول لطلاب صفّي…</button>}
+              {teacherColumns && <button type="button" className="stt-btn" onClick={() => { for (const s of teacherColumns) tableSpecs.onSpec(source.split("\n"), s.method, s); }}
+                title="يعيد أعمدة جدول التتبّع كما اختارها معلّمك لهذا المثال">استعد ما اختاره المعلّم</button>}
+            </div>
+          )}
+          {keepOpen && keeper && example && (
+            <Suspense fallback={<p className="stt-hint" role="status">جارٍ التجهيز…</p>}>
+              <KeepColumnsPanel keeper={keeper} example={exampleKey(example)} specs={Object.values(tableSpecs.specs)} onClose={() => setKeepOpen(false)} />
+            </Suspense>
+          )}
           {setupOpen && runner?.columns && (
             <Suspense fallback={<p className="stt-hint" role="status">جارٍ التجهيز…</p>}>
               <TraceColumnsSetup source={source} columns={runner.columns} tableSpecs={tableSpecs} onClose={() => setSetupOpen(false)} />

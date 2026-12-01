@@ -25,12 +25,14 @@ type View = { kind: "reader"; pageId?: string; presentation?: boolean } | { kind
  *
  * `client === null` → no session → the Reader renders with no training host (generic cards, zero requests).
  */
-export default function LearningReaderWithTraining({ courseId, bookTools, api, onExit, exitLabel, client, actor, onTrainingSubmitted, study = null, codeRun = null, onStudyPointsEarned, initialPageId, initialModuleId, onPageChange: onPageChangeProp, embedded = false, visitedScope, searchScope, onSearchOpen, searchProviderFactory, annotations = null, formAttachToken }: {
+export default function LearningReaderWithTraining({ courseId, bookTools, bookColumns, api, onExit, exitLabel, client, actor, onTrainingSubmitted, study = null, codeRun = null, onStudyPointsEarned, initialPageId, initialModuleId, onPageChange: onPageChangeProp, embedded = false, visitedScope, searchScope, onSearchOpen, searchProviderFactory, annotations = null, formAttachToken }: {
   courseId: string;
   /** DG21 — the STUDENT's session for the book's diagram editor «أرفق بالاستمارة» (passed to the reader's tool bar). */
   formAttachToken?: string;
   /** Phase T11 — the class's chosen book tools (passed to the reader's tool bar); absent ⇒ the book's built-in set. */
   bookTools?: unknown;
+  /** V27c — the trace columns the class's teacher kept with the book's C# examples (a student's reader). */
+  bookColumns?: unknown;
   api?: ReaderContentApi;
   onExit: () => void;
   exitLabel: string;
@@ -206,6 +208,7 @@ export default function LearningReaderWithTraining({ courseId, bookTools, api, o
     <LearningReader
       courseId={courseId}
       bookTools={bookTools}
+      bookColumns={bookColumns}
       api={api}
       onExit={onExit}
       exitLabel={exitLabel}

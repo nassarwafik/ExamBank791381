@@ -69,12 +69,14 @@ type ManifestState =
  */
 export default function LearningReader({
   courseId, onExit, api = registryContentApi, exitLabel = "العودة إلى نظرة الكتاب", training, examItems, study, codeRun, initialPageId, initialModuleId, onPageChange,
-  initialPresentation, onPresentationChange, embedded = false, visitedScope, searchScope, onSearchOpen, searchProviderFactory, annotations = null, bookTools,
+  initialPresentation, onPresentationChange, embedded = false, visitedScope, searchScope, onSearchOpen, searchProviderFactory, annotations = null, bookTools, bookColumns,
   visualRun = false, formAttachToken,
 }: {
   courseId: string;
   /** Phase T11 — the tools the class's teacher chose for this book (student sessions); absent ⇒ the book's built-in set. */
   bookTools?: unknown;
+  /** V27c — the trace columns the class's teacher kept with the book's C# examples (a student's reader), for the tool bar's C# editor. */
+  bookColumns?: unknown;
   onExit: () => void;
   api?: ReaderContentApi;
   /** Label of the back/exit control — the host decides where "back" leads (teacher library, student portal). */
@@ -781,7 +783,7 @@ export default function LearningReader({
       )}
       {/* Phase T7 — the book's student tools. Owner request: they stay available in presentation mode (full screen) too, and the dock
           stays MOUNTED across entering / leaving it (inside the overlay, so inside its focus trap), so an open tool keeps its state. */}
-      <ToolDockBoundary><Suspense fallback={null}><CourseToolDock courseId={courseId} bookTools={bookTools} runHeaders={codeRun?.headers} visualRun={visualRun} formAttachToken={formAttachToken} /></Suspense></ToolDockBoundary>
+      <ToolDockBoundary><Suspense fallback={null}><CourseToolDock courseId={courseId} bookTools={bookTools} runHeaders={codeRun?.headers} visualRun={visualRun} formAttachToken={formAttachToken} bookColumns={bookColumns} /></Suspense></ToolDockBoundary>
     </div>
   );
 }
