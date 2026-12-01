@@ -3,6 +3,7 @@ import { projectStudentToolsForStudent, enabledToolsForSection, csharpRunAllowed
 import type { LabDraft } from "./automataLab";
 import type { NetLab } from "./networkLab";
 import { provideLabOpener } from "./automataLabHandoff";
+import { provideCSharpOpener, type BookProgram } from "./csharpEditorHandoff";
 import type { CSharpToolRunner } from "./csharpToolRun";
 import { studentToolCatalogEntry, studentToolHasUi } from "./studentToolsCatalog";
 import CalculatorTool from "./CalculatorTool";
@@ -61,6 +62,8 @@ const NETWORK_LAB_DRAFT_KEY = "eb.networkLab.draft.v1";
  *  decides). Used only together with `labHandoff` (the book's bar); a teacher's reader and an exam page never pass it. */
 type Props = { studentTools: unknown; sectionId?: string; onToolOpen?: (id: StudentToolId) => void; csharpRunner?: CSharpToolRunner; labHandoff?: boolean; csharpDraftKey?: string; formAttachToken?: string };
 type Incoming = { draft: LabDraft; seq: number };
+/** V27a: a book example handed to the C# editor (a new number each time). */
+type CSharpIncoming = BookProgram & { seq: number };
 type CSharpRun = { runner?: CSharpToolRunner; draftKey?: string };
 const XWIDE_TOOLS: ReadonlySet<StudentToolId> = new Set(["csharpEditor", "automataLab", "networkLab", "diagramEditor"]);
 /** Phase E1 (owner request) — the tools whose panel can fill the screen («ملء الشاشة»), as the course's «وضع العرض» does. */
@@ -97,8 +100,8 @@ function BookDiagramTool({ book, labDiagram, formAttachToken }: { book: boolean;
   );
 }
 
-function ToolBody({ tool, csharp, full = false, incoming, book = false, toDiagram, labDiagram, formAttachToken }: {
-  tool: StudentToolConfigV1; csharp: CSharpRun; full?: boolean; incoming?: Incoming | null; book?: boolean;
+function ToolBody({ tool, csharp, full = false, incoming, csIncoming, book = false, toDiagram, labDiagram, formAttachToken }: {
+  tool: StudentToolConfigV1; csharp: CSharpRun; full?: boolean; incoming?: Incoming | null; csIncoming?: CSharpIncoming | null; book?: boolean;
   toDiagram?: (lab: NetLab) => void; labDiagram?: LabToDiagram | null; formAttachToken?: string;
 }) {
   switch (tool.id) {
@@ -115,7 +118,7 @@ function ToolBody({ tool, csharp, full = false, incoming, book = false, toDiagra
     case "hexBinaryTable": return <HexBinaryTableTool config={tool} />;
     case "periodicTable": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل الجدول الدوري…</p>}><PeriodicTableTool config={tool} /></Suspense>;
     case "graphPlotter": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل راسم الدوال…</p>}><GraphPlotterTool config={tool} /></Suspense>;
-    case "csharpEditor": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل محرر C#…</p>}><CSharpEditorTool runner={csharp.runner} full={full} draftKey={book ? csharp.draftKey : undefined} /></Suspense>;
+    case "csharpEditor": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل محرر C#…</p>}><CSharpEditorTool runner={csharp.runner} full={full} draftKey={book ? csharp.draftKey : undefined} incoming={book ? csIncoming ?? undefined : undefined} /></Suspense>;
     case "automataLab": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل مختبر الآلات…</p>}><AutomataLabTool config={tool} incoming={incoming ?? undefined} /></Suspense>;
     case "networkLab": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل مختبر الشبكات…</p>}><NetworkLabTool draftKey={book ? NETWORK_LAB_DRAFT_KEY : undefined} onDiagram={toDiagram} /></Suspense>;
     case "diagramEditor": return <BookDiagramTool book={book} labDiagram={labDiagram} formAttachToken={formAttachToken} />;
@@ -138,6 +141,7 @@ export default function StudentToolDock({ studentTools, sectionId, onToolOpen, c
   const [openTool, setOpenTool] = useState<StudentToolId | null>(null);
   const [mounted, setMounted] = useState<ReadonlySet<StudentToolId>>(() => new Set());
   const [incoming, setIncoming] = useState<Incoming | null>(null);
+  const [csIncoming, setCsIncoming] = useState<CSharpIncoming | null>(null);   // V27a
   const [labDiagram, setLabDiagram] = useState<LabToDiagram | null>(null);
   const fabRef = useRef<HTMLButtonElement>(null);
   // Phase T3 — the open panel can be dragged by its header on wide screens (on a phone it is a bottom sheet). One offset for the dock:
@@ -221,6 +225,13 @@ export default function StudentToolDock({ studentTools, sectionId, onToolOpen, c
     });
   }, [labKinds]);
 
+  // V27a — the book's C# examples may open a copy of their program in the C# editor, while this bar offers it WITH running
+  const csharpOpens = labHandoff && !!csharp.runner && enabled.some(t => t.id === "csharpEditor");
+  useEffect(() => {
+    if (!csharpOpens) return;
+    return provideCSharpOpener(program => { setCsIncoming(prev => ({ ...program, seq: (prev?.seq ?? 0) + 1 })); openRef.current("csharpEditor"); });
+  }, [csharpOpens]);
+
   // DG7 — the network lab hands its network to the diagram editor, when this bar offers both
   const toDiagram = enabled.some(t => t.id === "diagramEditor")
     ? (lab: NetLab) => { setLabDiagram(prev => ({ lab, seq: (prev?.seq ?? 0) + 1 })); openRef.current("diagramEditor"); }
@@ -258,7 +269,7 @@ export default function StudentToolDock({ studentTools, sectionId, onToolOpen, c
                 <button type="button" className="stt-close" onClick={close} aria-label={"إغلاق " + toolTitle(t)}>✕</button>
               </span>
             </header>
-            <div className="stt-panel-body"><ToolBoundary><ToolBody tool={t} csharp={csharp} full={isFull} incoming={t.id === "automataLab" ? incoming : null} book={labHandoff}
+            <div className="stt-panel-body"><ToolBoundary><ToolBody tool={t} csharp={csharp} full={isFull} incoming={t.id === "automataLab" ? incoming : null} csIncoming={t.id === "csharpEditor" ? csIncoming : null} book={labHandoff}
               toDiagram={toDiagram} labDiagram={t.id === "diagramEditor" ? labDiagram : null} formAttachToken={formAttachToken} /></ToolBoundary></div>
           </section>
         );

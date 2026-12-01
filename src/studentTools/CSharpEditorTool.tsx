@@ -9,6 +9,7 @@ import { RUN_IDLE, runReducer, type RunWhat } from "./csharpRunState";
 import { followLines } from "./breakpointLines";
 import { useTraceSpecs } from "./useTraceSpecs";
 import { watchOf } from "./traceTableSpec";
+import type { BookExample, BookProgram } from "./csharpEditorHandoff";
 
 // Visual lab V3: the recorded run is drawn by the course's trace view, in its own lazy chunk (only when «تشغيل مرئي» is used).
 const LabTraceView = lazy(() => import("./LabTraceView"));
@@ -85,9 +86,12 @@ type Props = {
   full?: boolean;
   /** CE5 — the device draft's key: the book's dock (and the offline lab page) only. Absent (an exam, an assignment): nothing is kept. */
   draftKey?: string;
+  /** V27a — a book example handed to this editor («افتح في محرر C#»; a new `seq` each time): its program replaces the one here, once
+   *  undoable. The book's dock only. */
+  incoming?: BookProgram & { seq: number };
 };
 
-export default function CSharpEditorTool({ runner, full = false, draftKey }: Props) {
+export default function CSharpEditorTool({ runner, full = false, draftKey, incoming }: Props) {
   // CE5 — the draft kept on this device (a book only), read once when the editor opens
   const [restored] = useState(() => (draftKey ? readDraft(draftKey) : null));
   const [source, setSource] = useState(restored?.source ?? STARTER);
@@ -196,6 +200,16 @@ export default function CSharpEditorTool({ runner, full = false, draftKey }: Pro
     setUndo({ source, stdin, what });
     changeSource(p.source); setStdin(p.stdin); setCopied(""); setFilesNote(note);
   };
+  // V27a — a book example handed here: a COPY of its program (the book does not change), once undoable; the editor knows which example
+  // it shows while it is the one opened (V27c starts the trace table's columns from it)
+  const [example, setExample] = useState<(BookExample & { source: string }) | null>(null);
+  const [seenSeq, setSeenSeq] = useState(0);
+  if (incoming && incoming.seq !== seenSeq) {
+    setSeenSeq(incoming.seq);
+    replaceProgram({ source: incoming.source, stdin: "" }, "فتح مثال الكتاب", "فُتح مثال الكتاب في المحرر: نسخة تعمل عليها، والكتاب لا يتغيّر.");
+    setExample({ ...incoming.example, source: incoming.source });
+    setEditorOpen(true);
+  }
   const openFile = async (file: File | undefined) => {
     if (!file) return;
     const opened = await readCsFile(file);
@@ -226,7 +240,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey }: Pro
           onChange={e => { void openFile(e.target.files?.[0]); e.target.value = ""; }} />
         <button type="button" className="stt-btn" onClick={() => { clearDraft(draftKey); replaceProgram({ source: STARTER, stdin: "" }, "مسح المسودّة", "مُسحت المسودّة من هذا الجهاز."); }}
           disabled={source === STARTER && !stdin}>مسح المسودّة</button>
-        {undo && <button type="button" className="stt-btn" onClick={() => { changeSource(undo.source); setStdin(undo.stdin); setFilesNote("تراجعتَ عن " + undo.what + "."); setUndo(null); }}>تراجع عن {undo.what}</button>}
+        {undo && <button type="button" className="stt-btn" onClick={() => { changeSource(undo.source); setStdin(undo.stdin); setFilesNote("تراجعتَ عن " + undo.what + "."); setUndo(null); if (undo.what === "فتح مثال الكتاب") setExample(null); }}>تراجع عن {undo.what}</button>}
       </div>
       <div className="stt-row stt-cs-actions">
         <label className="stt-cs-field stt-cs-name">
@@ -297,6 +311,11 @@ export default function CSharpEditorTool({ runner, full = false, draftKey }: Pro
 
   return (
     <div className="stt-cs" data-testid="csharp-editor-tool">
+      {example && (
+        <p className="stt-hint" role="note" data-testid="csharp-book-example">
+          {example.source === source ? "مثال من الكتاب: نسخة تعمل عليها، والكتاب لا يتغيّر." : "مثال من الكتاب، عدّلتَه: الكتاب لا يتغيّر."}
+        </p>
+      )}
       <p className="stt-hint" data-testid="csharp-editor-hint">{draftKey   // CE5: in a book the draft IS kept — on this device only — and the hint says so
         ? "مسودة برمجية للتجربة: تُحفظ على هذا الجهاز فقط، ولا تُرسل ولا تُصحّح، وليست إجابتك."
         : "مسودة برمجية للتجربة: لا تُحفظ ولا تُصحّح، وليست إجابتك. انسخ ما تحتاجه إلى مكان الإجابة."}</p>
