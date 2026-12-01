@@ -295,6 +295,28 @@ console.log("the three editors in the book's tool bar");
   await ctx.close();
 }
 
+console.log("code inside right-to-left text keeps its order (WL-B, §18)");
+{
+  const { ctx, page } = await session({ width: 1280, height: 900 }, false);
+  for (const [pid, code] of [["883589w-m18-l03-p01", ".paid"], ["883589w-m16-l03-p02", "[0-9]{9}"], ["883589w-m13-l01-p01", "</h1>"]]) {
+    await open(page, pid);
+    // the characters of the code, in the order they are DRAWN from left to right: an isolated run reads as written
+    const drawn = await page.evaluate(code => {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        const at = n.data.indexOf("\u2066" + code + "\u2069");
+        if (at < 0 || !n.parentElement || !n.parentElement.getClientRects().length) continue;
+        const chars = [];
+        for (let i = 0; i < code.length; i++) { const r = document.createRange(); r.setStart(n, at + 1 + i); r.setEnd(n, at + 2 + i); chars.push([r.getBoundingClientRect().left, code[i]]); }
+        return chars.sort((a, b) => a[0] - b[0]).map(c => c[1]).join("");
+      }
+      return null;
+    }, code);
+    check(drawn === code, "code in RTL text (" + pid + "): «" + code + "» is drawn as written (" + JSON.stringify(drawn) + ")");
+  }
+  await ctx.close();
+}
+
 console.log("ready templates in the tool bar (WL-T, §16)");
 for (const [label, viewport, touch] of [["1280", { width: 1280, height: 900 }, false], ["390", { width: 390, height: 844 }, true]]) {
   const { ctx, page } = await session(viewport, touch);

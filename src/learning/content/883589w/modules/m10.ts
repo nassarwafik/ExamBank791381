@@ -524,8 +524,8 @@ const m10: ContentModule = {
               "rows": [
                 [
                   "وسم الفتح (Opening Tag)",
-                  "<Name>",
-                  "اسم بين < و > : هنا تبدأ المعلومة"
+                  "⁦<Name>⁩",
+                  "اسم بين ⁦<⁩ و ⁦>⁩ : هنا تبدأ المعلومة"
                 ],
                 [
                   "المحتوى (Content)",
@@ -534,7 +534,7 @@ const m10: ContentModule = {
                 ],
                 [
                   "وسم الإغلاق (Closing Tag)",
-                  "</Name>",
+                  "⁦</Name>⁩",
                   "الاسم نفسه وقبله / : هنا تنتهي المعلومة"
                 ]
               ],
@@ -649,7 +649,7 @@ const m10: ContentModule = {
                 "solution": "<Bank>\n  <Code>10</Code>\n  <Name>بنك لئومي</Name>\n  <City>الناصرة</City>\n</Bank>",
                 "goals": [
                   {
-                    "label": "الوثيقة سليمة (well-formed)",
+                    "label": "الوثيقة سليمة (⁦well-formed⁩)",
                     "check": "wellFormed"
                   },
                   {
@@ -660,8 +660,8 @@ const m10: ContentModule = {
                 ],
                 "intro": "في العنصر Bank ينقص اسم المدينة. أضف عنصرًا اسمه City وفيه: الناصرة.",
                 "hints": [
-                  "العنصر الجديد يُكتب قبل </Bank>، مثل العنصرين اللذين فوقه.",
-                  "اكتب: <City>الناصرة</City>"
+                  "العنصر الجديد يُكتب قبل ⁦</Bank>⁩، مثل العنصرين اللذين فوقه.",
+                  "اكتب: ⁦<City>الناصرة</City>⁩"
                 ]
               },
               "fallback": {
@@ -825,7 +825,7 @@ const m10: ContentModule = {
                 "solution": "<Banks>\n  <Bank>\n    <Code>10</Code>\n    <Name>بنك لئومي</Name>\n  </Bank>\n  <Bank>\n    <Code>12</Code>\n    <Name>بنك هبوعليم</Name>\n  </Bank>\n  <Bank>\n    <Code>11</Code>\n    <Name>بنك ديسكونت</Name>\n  </Bank>\n</Banks>",
                 "goals": [
                   {
-                    "label": "الوثيقة سليمة (well-formed)",
+                    "label": "الوثيقة سليمة (⁦well-formed⁩)",
                     "check": "wellFormed"
                   },
                   {
@@ -849,7 +849,7 @@ const m10: ContentModule = {
                 ],
                 "intro": "أضف إلى القائمة بنكًا ثالثًا: رمزه 11 واسمه بنك ديسكونت.",
                 "hints": [
-                  "انسخ عنصر Bank كاملًا (من <Bank> حتى </Bank>) وألصقه قبل </Banks>.",
+                  "انسخ عنصر Bank كاملًا (من ⁦<Bank>⁩ حتى ⁦</Bank>⁩) وألصقه قبل ⁦</Banks>⁩.",
                   "ثم غيّر الرمز إلى 11 والاسم إلى بنك ديسكونت."
                 ]
               },
@@ -875,7 +875,7 @@ const m10: ContentModule = {
                 "solution": "<Person>\n  <FirstName>ماهر</FirstName>\n  <Village>عرابة</Village>\n</Person>",
                 "goals": [
                   {
-                    "label": "الوثيقة سليمة (well-formed)",
+                    "label": "الوثيقة سليمة (⁦well-formed⁩)",
                     "check": "wellFormed"
                   },
                   {
@@ -898,8 +898,8 @@ const m10: ContentModule = {
                 ],
                 "intro": "اكتب وثيقة جذرها Person، وفي داخله عنصران: FirstName وفيه ماهر، و Village وفيه عرابة.",
                 "hints": [
-                  "ابدأ بالجذر: <Person> وفي آخر الوثيقة </Person>.",
-                  "في داخل الجذر اكتب: <FirstName>ماهر</FirstName>",
+                  "ابدأ بالجذر: ⁦<Person>⁩ وفي آخر الوثيقة ⁦</Person>⁩.",
+                  "في داخل الجذر اكتب: ⁦<FirstName>ماهر</FirstName>⁩",
                   "انتبه للأحرف الكبيرة والصغيرة: FirstName وليس firstname."
                 ]
               },
@@ -988,7 +988,7 @@ const m10: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "matching",
-                "prompt": "صِل كل مصطلح بمثاله من: <Name>بنك لئومي</Name>",
+                "prompt": "صِل كل مصطلح بمثاله من: ⁦<Name>بنك لئومي</Name>⁩",
                 "left": [
                   {
                     "id": "l1",
@@ -1018,11 +1018,11 @@ const m10: ContentModule = {
                   },
                   {
                     "id": "r2",
-                    "text": "</Name>"
+                    "text": "⁦</Name>⁩"
                   },
                   {
                     "id": "r1",
-                    "text": "<Name>"
+                    "text": "⁦<Name>⁩"
                   }
                 ],
                 "pairs": {

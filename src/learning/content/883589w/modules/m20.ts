@@ -86,22 +86,22 @@ const m20: ContentModule = {
               ],
               "rows": [
                 [
-                  "content",
+                  "⁦content⁩",
                   "المحتوى",
                   "النص أو الصورة نفسها"
                 ],
                 [
-                  "padding",
+                  "⁦padding⁩",
                   "الحشوة",
                   "مسافة داخل الصندوق، بين المحتوى والحدّ. تأخذ لون الخلفية"
                 ],
                 [
-                  "border",
+                  "⁦border⁩",
                   "الحدّ",
                   "الخط حول الصندوق"
                 ],
                 [
-                  "margin",
+                  "⁦margin⁩",
                   "الهامش",
                   "مسافة خارج الصندوق، بينه وبين العناصر الأخرى. شفّافة دائمًا"
                 ]
@@ -305,34 +305,34 @@ const m20: ContentModule = {
               ],
               "rows": [
                 [
-                  "width",
+                  "⁦width⁩",
                   "عرض الصندوق",
-                  "width: 300px;"
+                  "⁦width: 300px;⁩"
                 ],
                 [
-                  "max-width",
+                  "⁦max-width⁩",
                   "أكبر عرض مسموح: الصندوق يصغر إن ضاقت الشاشة",
-                  "max-width: 100%;"
+                  "⁦max-width: 100%;⁩"
                 ],
                 [
-                  "height",
+                  "⁦height⁩",
                   "ارتفاع الصندوق (غالبًا نتركه: المحتوى يحدّده)",
-                  "height: 80px;"
+                  "⁦height: 80px;⁩"
                 ],
                 [
-                  "border-radius",
+                  "⁦border-radius⁩",
                   "تدوير الزوايا",
-                  "border-radius: 12px;"
+                  "⁦border-radius: 12px;⁩"
                 ],
                 [
-                  "margin: 0 auto",
+                  "⁦margin: 0 auto⁩",
                   "يضع الصندوق في وسط الصفحة أفقيًّا",
-                  "margin: 0 auto;"
+                  "⁦margin: 0 auto;⁩"
                 ],
                 [
-                  "box-sizing",
+                  "⁦box-sizing⁩",
                   "هل العرض يشمل الحشوة والحدّ؟",
-                  "box-sizing: border-box;"
+                  "⁦box-sizing: border-box;⁩"
                 ]
               ],
               "columnDirs": [
@@ -422,7 +422,7 @@ const m20: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": "، والحشوة والحدّ يُضافان فوقه، فيصير الصندوق أعرض مما كتبت. معها، 300 هو عرض الصندوق "
+                  "text": "، والحشوة والحدّ يُضافان إليه، فيصير الصندوق أعرض مما كتبت. معها، 300 هو عرض الصندوق "
                 },
                 {
                   "text": "كله",
@@ -489,8 +489,8 @@ const m20: ContentModule = {
                 ],
                 "intro": "نسّق البطاقة (الفئة card): حشوة 16px، حدّ 2px solid navy، زوايا مدوّرة، وضعها في وسط الصفحة بـ margin: 0 auto.",
                 "hints": [
-                  "كل الخصائص تُكتب داخل القاعدة .card نفسها.",
-                  "الحدّ: border: 2px solid navy; — والزوايا: border-radius: 10px;"
+                  "كل الخصائص تُكتب داخل القاعدة ⁦.card⁩ نفسها.",
+                  "الحدّ: ⁦border: 2px solid navy;⁩ — والزوايا: ⁦border-radius: 10px;⁩"
                 ]
               },
               "fallback": {
@@ -538,7 +538,7 @@ const m20: ContentModule = {
               "items": [
                 {
                   "id": "i1",
-                  "term": "عناصر block",
+                  "term": "عناصر ⁦block⁩",
                   "text": [
                     {
                       "text": "تبدأ في "
@@ -579,13 +579,6 @@ const m20: ContentModule = {
                       "text": " و "
                     },
                     {
-                      "text": "table",
-                      "dir": "ltr"
-                    },
-                    {
-                      "text": " و "
-                    },
-                    {
                       "text": "form",
                       "dir": "ltr"
                     },
@@ -596,7 +589,7 @@ const m20: ContentModule = {
                 },
                 {
                   "id": "i2",
-                  "term": "عناصر inline",
+                  "term": "عناصر ⁦inline⁩",
                   "text": [
                     {
                       "text": "تبقى "
@@ -759,7 +752,14 @@ const m20: ContentModule = {
                   "dir": "ltr"
                 },
                 {
-                  "text": ". إن أردت رابطًا بعرض محدّد أو بحشوة مرتّبة، اجعله "
+                  "text": " (الصورة "
+                },
+                {
+                  "text": "img",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " استثناء: نحدّد عرضها وارتفاعها). إن أردت رابطًا بعرض محدّد أو بحشوة مرتّبة، فاجعله "
                 },
                 {
                   "text": "display: block",
@@ -828,14 +828,14 @@ const m20: ContentModule = {
                     "check": "clean"
                   }
                 ],
-                "intro": "اجعل كل رابط داخل nav يأخذ سطرًا كاملًا (display: block)، وأعطه حشوة 8px.",
+                "intro": "اجعل كل رابط داخل nav يأخذ سطرًا كاملًا ⁦(display: block)⁩، وأعطه حشوة 8px.",
                 "hints": [
                   "المحدّد nav a يختار كل رابط a داخل nav.",
-                  "أضف داخل القاعدة: display: block; padding: 8px;"
+                  "أضف داخل القاعدة: ⁦display: block; padding: 8px;⁩"
                 ]
               },
               "fallback": {
-                "text": "مهمة HTML و CSS تفاعلية: اجعل كل رابط داخل nav يأخذ سطرًا كاملًا (display: block)، وأعطه حشوة 8px."
+                "text": "مهمة HTML و CSS تفاعلية: اجعل كل رابط داخل nav يأخذ سطرًا كاملًا ⁦(display: block)⁩، وأعطه حشوة 8px."
               },
               "origin": "teacher-enrichment"
             }
@@ -926,7 +926,7 @@ const m20: ContentModule = {
               "items": [
                 {
                   "id": "i1",
-                  "term": "border-collapse: collapse;",
+                  "term": "⁦border-collapse: collapse;⁩",
                   "text": [
                     {
                       "text": "تدمج حدّي الخليتين المتجاورتين في "
@@ -942,7 +942,7 @@ const m20: ContentModule = {
                 },
                 {
                   "id": "i2",
-                  "term": "th, td { border … padding … }",
+                  "term": "⁦th, td { border … padding … }⁩",
                   "text": [
                     {
                       "text": "حدّ حول كل خلية، وحشوة تبعد النص عن الحدّ."
@@ -951,7 +951,7 @@ const m20: ContentModule = {
                 },
                 {
                   "id": "i3",
-                  "term": "th { background-color … }",
+                  "term": "⁦th { background-color … }⁩",
                   "text": [
                     {
                       "text": "لون مختلف لصف العناوين."
@@ -1014,8 +1014,8 @@ const m20: ContentModule = {
                 ],
                 "intro": "أضف إلى style.css: دمج الحدود في table، وحدًّا وحشوة لكل خلية td و th، ولون خلفية لخلايا العناوين th.",
                 "hints": [
-                  "قاعدة واحدة للخليتين معًا: th, td { … }",
-                  "مثال: th, td { border: 1px solid gray; padding: 8px; }"
+                  "قاعدة واحدة للخليتين معًا: ⁦th, td { … }⁩",
+                  "مثال: ⁦th, td { border: 1px solid gray; padding: 8px; }⁩"
                 ]
               },
               "fallback": {
@@ -1122,7 +1122,7 @@ const m20: ContentModule = {
                   "dir": "ltr"
                 },
                 {
-                  "text": " ليملأ الحقل عرض النموذج بلا أن يخرج منه. و "
+                  "text": " ليملأ الحقل عرض النموذج دون أن يخرج منه. و "
                 },
                 {
                   "text": "max-width",
@@ -1288,7 +1288,7 @@ const m20: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "ماذا تفعل margin: 0 auto; لصندوق له عرض محدّد؟",
+                "prompt": "ماذا تفعل ⁦margin: 0 auto;⁩ لصندوق له عرض محدّد؟",
                 "options": [
                   {
                     "id": "o1",
@@ -1366,7 +1366,7 @@ const m20: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "في border: 2px solid red; القيمة solid هي لون الحدّ.",
+                "prompt": "في ⁦border: 2px solid red;⁩ القيمة solid هي لون الحدّ.",
                 "answer": false,
                 "feedback": {
                   "explanation": "solid شكل الخط (متّصل). اللون هو red، والسماكة 2px."

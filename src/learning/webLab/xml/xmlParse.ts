@@ -89,7 +89,7 @@ export function parseXml(source: string): XmlResult {
         return el;
       }
       if (text[i] === "<") stop("الوسم <" + tag + "> لم يُغلق بـ > قبل بداية وسم جديد.", start);
-      if (i === before) stop("بين اسم الوسم والخاصية مسافة: <" + tag + " خاصية=\"قيمة\">.");
+      if (i === before) stop("ضع مسافة بين اسم الوسم والخاصية: <" + tag + " خاصية=\"قيمة\">.");
       const attrAt = i;
       const attr = name("اسم الخاصية");
       skipSpace();

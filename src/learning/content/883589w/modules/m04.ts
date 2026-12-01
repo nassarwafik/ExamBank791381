@@ -95,7 +95,7 @@ const m04: ContentModule = {
               "config": {
                 "mode": "example",
                 "starter": "SELECT PersonFirstName, PersonAge\nFROM Persons\nWHERE PersonAge > 40",
-                "intro": "غيّر 40 إلى 30، ثم غيّر > إلى <.",
+                "intro": "غيّر 40 إلى 30، ثم غيّر ⁦>⁩ إلى ⁦<⁩.",
                 "schema": false
               },
               "fallback": {
@@ -114,34 +114,34 @@ const m04: ContentModule = {
               ],
               "rows": [
                 [
-                  "=",
+                  "⁦=⁩",
                   "يساوي",
-                  "PersonAge = 34"
+                  "⁦PersonAge = 34⁩"
                 ],
                 [
-                  "<>",
+                  "⁦<>⁩",
                   "لا يساوي",
-                  "bankCode <> 10"
+                  "⁦bankCode <> 10⁩"
                 ],
                 [
-                  ">",
+                  "⁦>⁩",
                   "أكبر من",
-                  "chequeAmount > 5000"
+                  "⁦chequeAmount > 5000⁩"
                 ],
                 [
-                  "<",
+                  "⁦<⁩",
                   "أصغر من",
-                  "PersonAge < 30"
+                  "⁦PersonAge < 30⁩"
                 ],
                 [
-                  ">=",
+                  "⁦>=⁩",
                   "أكبر من أو يساوي",
-                  "chequeAmount >= 1000"
+                  "⁦chequeAmount >= 1000⁩"
                 ],
                 [
-                  "<=",
+                  "⁦<=⁩",
                   "أصغر من أو يساوي",
-                  "PersonAge <= 26"
+                  "⁦PersonAge <= 26⁩"
                 ]
               ],
               "columnDirs": [
@@ -253,7 +253,7 @@ const m04: ContentModule = {
                 "intro": "اعرض رقم الشيك chequeCode والمبلغ chequeAmount للشيكات التي مبلغها 10000 أو أكثر.",
                 "hints": [
                   "«أو أكثر» تعني: أكبر من أو يساوي.",
-                  "WHERE chequeAmount >= 10000"
+                  "⁦WHERE chequeAmount >= 10000⁩"
                 ]
               },
               "fallback": {
@@ -301,27 +301,27 @@ const m04: ContentModule = {
                 [
                   "عدد",
                   "كما هي، بلا اقتباس",
-                  "PersonAge = 34"
+                  "⁦PersonAge = 34⁩"
                 ],
                 [
                   "نص إنجليزي أو أرقام",
                   "بين علامتَي اقتباس مفردتين",
-                  "chequeCode = '1333072'"
+                  "⁦chequeCode = '1333072'⁩"
                 ],
                 [
                   "نص عربي",
-                  "الحرف N ثم علامتا اقتباس مفردتان",
-                  "PersonVillage = N'عرابة'"
+                  "الحرف ⁦N⁩ ثم علامتا اقتباس مفردتان",
+                  "⁦PersonVillage = N'عرابة'⁩"
                 ],
                 [
                   "تاريخ",
                   "بين علامتَي اقتباس، بالشكل سنة-شهر-يوم",
-                  "chequeDate = '2025-03-15'"
+                  "⁦chequeDate = '2025-03-15'⁩"
                 ],
                 [
-                  "نعم/لا (BIT)",
-                  "1 = نعم، 0 = لا",
-                  "repay = 0"
+                  "نعم/لا (⁦BIT⁩)",
+                  "⁦1⁩ = نعم، ⁦0⁩ = لا",
+                  "⁦repay = 0⁩"
                 ]
               ],
               "columnDirs": [
@@ -501,7 +501,7 @@ const m04: ContentModule = {
                 "intro": "اعرض كل أعمدة الشيكات التي كتبها الشخص الذي رقم هويته 093396074.",
                 "hints": [
                   "رقم الهوية محفوظ نصًّا: اكتبه بين علامتَي اقتباس مفردتين.",
-                  "WHERE PersonID = '093396074'"
+                  "⁦WHERE PersonID = '093396074'⁩"
                 ]
               },
               "fallback": {
@@ -550,7 +550,7 @@ const m04: ContentModule = {
               "items": [
                 {
                   "id": "i1",
-                  "term": "AND (و)",
+                  "term": "⁦AND⁩ (و)",
                   "text": [
                     {
                       "text": "يجب أن يتحقّق الشرطان "
@@ -566,7 +566,7 @@ const m04: ContentModule = {
                 },
                 {
                   "id": "i2",
-                  "term": "OR (أو)",
+                  "term": "⁦OR⁩ (أو)",
                   "text": [
                     {
                       "text": "يكفي أن يتحقّق "
@@ -582,7 +582,7 @@ const m04: ContentModule = {
                 },
                 {
                   "id": "i3",
-                  "term": "NOT (ليس)",
+                  "term": "⁦NOT⁩ (ليس)",
                   "text": [
                     {
                       "text": "يعكس",
@@ -765,7 +765,7 @@ const m04: ContentModule = {
                 "intro": "اعرض الاسم الأول PersonFirstName والبلدة PersonVillage والعمر PersonAge للأشخاص الذين بلدتهم عرابة أو سخنين، وعمرهم أقل من 40.",
                 "hints": [
                   "شرط البلدة فيه OR: ضعه بين قوسين.",
-                  "(… OR …) AND PersonAge < 40"
+                  "⁦(… OR …) AND PersonAge < 40⁩"
                 ]
               },
               "fallback": {
@@ -1026,27 +1026,27 @@ const m04: ContentModule = {
               ],
               "rows": [
                 [
-                  "%",
+                  "⁦%⁩",
                   "أي عدد من الحروف (أو لا شيء)",
-                  "LIKE N'م%'",
+                  "⁦LIKE N'م%'⁩",
                   "ماهر، مريم"
                 ],
                 [
-                  "%",
+                  "⁦%⁩",
                   "",
-                  "LIKE N'%ي'",
+                  "⁦LIKE N'%ي'⁩",
                   "رامي، سامي"
                 ],
                 [
-                  "%",
+                  "⁦%⁩",
                   "",
-                  "LIKE N'%ا%'",
-                  "كل اسم فيه ألف"
+                  "⁦LIKE N'%ا%'⁩",
+                  "كل اسم فيه الحرف ا (بلا همزة)"
                 ],
                 [
-                  "_",
+                  "⁦_⁩",
                   "حرف واحد بالضبط",
-                  "LIKE N'_ا%'",
+                  "⁦LIKE N'_ا%'⁩",
                   "ماهر، رامي، باسل، سامي"
                 ]
               ],
@@ -1072,7 +1072,7 @@ const m04: ContentModule = {
               "config": {
                 "mode": "example",
                 "starter": "SELECT PersonFirstName, PersonLastName\nFROM Persons\nWHERE PersonFirstName LIKE N'م%'",
-                "intro": "جرّب: N'%ي' ثم N'%ا%' ثم N'_ا%'.",
+                "intro": "جرّب: ⁦N'%ي'⁩ ثم ⁦N'%ا%'⁩ ثم ⁦N'_ا%'⁩.",
                 "schema": false
               },
               "fallback": {
@@ -1207,7 +1207,7 @@ const m04: ContentModule = {
                 "intro": "اعرض رقم الهوية PersonID والاسم الأول PersonFirstName للأشخاص الذين رقم هويتهم يبدأ بالصفر.",
                 "hints": [
                   "يبدأ بصفر = صفر ثم أي حروف.",
-                  "LIKE '0%'"
+                  "⁦LIKE '0%'⁩"
                 ]
               },
               "fallback": {
@@ -1310,7 +1310,7 @@ const m04: ContentModule = {
                   },
                   {
                     "id": "o4",
-                    "text": "WHERE repay = 'لا'"
+                    "text": "⁦WHERE repay = 'لا'⁩"
                   }
                 ],
                 "feedback": {
@@ -1349,7 +1349,7 @@ const m04: ContentModule = {
                   },
                   {
                     "id": "o4",
-                    "text": "WHERE PersonAge = ''"
+                    "text": "⁦WHERE PersonAge = ''⁩"
                   }
                 ],
                 "feedback": {
@@ -1379,11 +1379,11 @@ const m04: ContentModule = {
                   },
                   {
                     "id": "l2",
-                    "text": "bankCode IN (10, 12)"
+                    "text": "⁦bankCode IN (10, 12)⁩"
                   },
                   {
                     "id": "l3",
-                    "text": "PersonFirstName LIKE N'س%'"
+                    "text": "⁦PersonFirstName LIKE N'س%'⁩"
                   },
                   {
                     "id": "l4",
@@ -1487,7 +1487,7 @@ const m04: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "الشرط LIKE N'%ي' يطابق كل اسم ينتهي بحرف الياء.",
+                "prompt": "الشرط ⁦LIKE N'%ي'⁩ يطابق كل اسم ينتهي بحرف الياء.",
                 "answer": true,
                 "feedback": {
                   "explanation": "% في البداية تعني أي حروف، ثم الياء في آخر النص."

@@ -6,6 +6,7 @@
 //   • every XML document is well-formed, except the one to fix, which has exactly the six mistakes it announces;
 //   • every page is plain HTML that links style.css, and every theme styles every page with no note from the preview or the CSS
 //     reader; nothing reaches outside the editor (no script, no url(), no @import);
+//   • every title, group and note keeps its code left-to-right (the course's own guard, scripts/web-course/dsl.mjs);
 //   • in the tools: a press loads the template and its result is there at once, folds the list and keeps the focus in the panel; a theme keeps the learner's page and opens
 //     style.css; a page empties style.css; «تراجع» brings back what was there; a BOOK keeps the loaded text as its draft.
 import { describe, it, expect, afterEach, beforeEach } from "vitest";
@@ -17,6 +18,8 @@ import { SQL_TEMPLATES } from "./webLabTemplates/sqlTemplates";
 import { XML_TEMPLATES } from "./webLabTemplates/xmlTemplates";
 import { CSS_THEMES, EMPTY_CSS, HTML_PAGES } from "./webLabTemplates/webTemplates";
 import type { EditorTemplate } from "./webLabTemplates/types";
+// the course generator's own guard (a plain .mjs script: loaded the way the course's proof test loads its units)
+const { codeOutsideIsolates } = Object.values(import.meta.glob("../../scripts/web-course/dsl.mjs", { eager: true }))[0] as { codeOutsideIsolates: (text: string) => string[] };
 import { freshChequeDb } from "../learning/webLab/sql/chequeDb.build";
 import { runScript } from "../learning/webLab/sql/engine";
 import { parseXml } from "../learning/webLab/xml/xmlParse";
@@ -43,6 +46,13 @@ describe("the template lists", () => {
       }
     }
     expect([SQL_TEMPLATES.length, XML_TEMPLATES.length, HTML_PAGES.length, CSS_THEMES.length]).toEqual([33, 10, 7, 8]);
+  });
+});
+
+describe("titles and notes are right-to-left lines: their code is kept left-to-right (WL-B, §18)", () => {
+  it("no title, group or note holds code outside an isolate", () => {
+    for (const t of [...SQL_TEMPLATES, ...XML_TEMPLATES, ...HTML_PAGES, ...CSS_THEMES]) for (const k of ["group", "title", "note"] as const) expect(codeOutsideIsolates(t[k]), t.id + "." + k).toEqual([]);
+    expect(SQL_TEMPLATES.find(t => t.id === "param-village")!.note).toBe("غيّر قيمة \u2066@village\u2069 وشاهد النتيجة تتغيّر.");
   });
 });
 
@@ -126,7 +136,7 @@ describe("HTML + CSS: plain pages, and themes that fit every page", () => {
 describe("in the tools", () => {
   it("SQL: a press loads the script and its result is there at once; «تراجع» brings back what was there", async () => {
     render(<SqlEditorTool />);
-    expect(screen.getByTestId("weblab-templates").querySelector("summary")!.textContent).toBe("قوالب جاهزة لعمليات على ChequeDB (33)");
+    expect(screen.getByTestId("weblab-templates").querySelector("summary")!.textContent).toBe("قوالب ChequeDB الجاهزة (33)");
     await act(async () => { fireEvent.change(textarea(), { target: { value: "SELECT bankName FROM Banks" } }); });
     const list = screen.getByTestId("weblab-templates") as HTMLDetailsElement, heading = list.querySelector("summary")!;
     list.open = true;
@@ -136,7 +146,7 @@ describe("in the tools", () => {
     expect(textarea().value).toBe(byTitle(SQL_TEMPLATES, "عدد السجلات التي تحقّق شرطًا").text);
     const cells = [...document.querySelectorAll(".weblab-grid tbody td")].map(td => td.textContent);
     expect(cells.at(-1)).toMatch(/^\d+$/);
-    expect(screen.getByRole("status").textContent).toContain("طُبّق القالب «عدد السجلات التي تحقّق شرطًا».");
+    expect(screen.getByRole("status").textContent).toContain("حُمّل «عدد السجلات التي تحقّق شرطًا» في المحرّر.");
     const undo = screen.getByRole("button", { name: "تراجع" });
     undo.focus();                                     // a keyboard user is on «تراجع» when pressing it
     await act(async () => { fireEvent.click(undo); });

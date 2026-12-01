@@ -49,7 +49,7 @@ const m19: ContentModule = {
               "items": [
                 {
                   "id": "i1",
-                  "term": "color",
+                  "term": "⁦color⁩",
                   "text": [
                     {
                       "text": "لون "
@@ -65,7 +65,7 @@ const m19: ContentModule = {
                 },
                 {
                   "id": "i2",
-                  "term": "background-color",
+                  "term": "⁦background-color⁩",
                   "text": [
                     {
                       "text": "لون "
@@ -133,39 +133,39 @@ const m19: ContentModule = {
               ],
               "rows": [
                 [
-                  "black",
+                  "⁦black⁩",
                   "أسود",
-                  "white",
+                  "⁦white⁩",
                   "أبيض"
                 ],
                 [
-                  "red",
+                  "⁦red⁩",
                   "أحمر",
-                  "green",
+                  "⁦green⁩",
                   "أخضر"
                 ],
                 [
-                  "blue",
+                  "⁦blue⁩",
                   "أزرق",
-                  "navy",
+                  "⁦navy⁩",
                   "أزرق غامق"
                 ],
                 [
-                  "gray",
+                  "⁦gray⁩",
                   "رمادي",
-                  "whitesmoke",
+                  "⁦whitesmoke⁩",
                   "أبيض مائل للرمادي"
                 ],
                 [
-                  "orange",
+                  "⁦orange⁩",
                   "برتقالي",
-                  "gold",
+                  "⁦gold⁩",
                   "ذهبي"
                 ],
                 [
-                  "darkgreen",
+                  "⁦darkgreen⁩",
                   "أخضر غامق",
-                  "lightblue",
+                  "⁦lightblue⁩",
                   "أزرق فاتح"
                 ]
               ],
@@ -182,7 +182,7 @@ const m19: ContentModule = {
               "type": "text",
               "spans": [
                 {
-                  "text": "إن كتبت اسمًا غير موجود، المتصفّح "
+                  "text": "إن كتبت اسمًا غير موجود، فالمتصفّح "
                 },
                 {
                   "text": "يتجاهل",
@@ -242,7 +242,7 @@ const m19: ContentModule = {
             "pdfPageStart": 105,
             "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
           },
-          "learningObjective": "أن يقرأ الطالب لونًا مكتوبًا بالشكل #rrggbb ويكتب به لونًا.",
+          "learningObjective": "أن يقرأ الطالب لونًا مكتوبًا بالشكل ⁦#rrggbb⁩ ويكتب به لونًا.",
           "keywords": [
             "#rrggbb",
             "hex",
@@ -255,7 +255,7 @@ const m19: ContentModule = {
               "id": "m19-l01-p02-b01",
               "type": "heading",
               "level": 2,
-              "text": "أي لون تريده: #rrggbb",
+              "text": "أي لون تريده: ⁦#rrggbb⁩",
               "origin": "teacher-enrichment"
             },
             {
@@ -431,52 +431,52 @@ const m19: ContentModule = {
               ],
               "rows": [
                 [
-                  "#ff0000",
-                  "ff",
-                  "00",
-                  "00",
+                  "⁦#ff0000⁩",
+                  "⁦ff⁩",
+                  "⁦00⁩",
+                  "⁦00⁩",
                   "أحمر"
                 ],
                 [
-                  "#00ff00",
-                  "00",
-                  "ff",
-                  "00",
+                  "⁦#00ff00⁩",
+                  "⁦00⁩",
+                  "⁦ff⁩",
+                  "⁦00⁩",
                   "أخضر فاقع"
                 ],
                 [
-                  "#0000ff",
-                  "00",
-                  "00",
-                  "ff",
+                  "⁦#0000ff⁩",
+                  "⁦00⁩",
+                  "⁦00⁩",
+                  "⁦ff⁩",
                   "أزرق"
                 ],
                 [
-                  "#000000",
-                  "00",
-                  "00",
-                  "00",
+                  "⁦#000000⁩",
+                  "⁦00⁩",
+                  "⁦00⁩",
+                  "⁦00⁩",
                   "أسود: لا ضوء"
                 ],
                 [
-                  "#ffffff",
-                  "ff",
-                  "ff",
-                  "ff",
+                  "⁦#ffffff⁩",
+                  "⁦ff⁩",
+                  "⁦ff⁩",
+                  "⁦ff⁩",
                   "أبيض: كل الأضواء"
                 ],
                 [
-                  "#808080",
-                  "80",
-                  "80",
-                  "80",
+                  "⁦#808080⁩",
+                  "⁦80⁩",
+                  "⁦80⁩",
+                  "⁦80⁩",
                   "رمادي: كميات متساوية"
                 ],
                 [
-                  "#ffa500",
-                  "ff",
-                  "a5",
-                  "00",
+                  "⁦#ffa500⁩",
+                  "⁦ff⁩",
+                  "⁦a5⁩",
+                  "⁦00⁩",
                   "برتقالي"
                 ]
               ],
@@ -581,7 +581,7 @@ const m19: ContentModule = {
                 "intro": "لوّن الصفحة: خلفية الصفحة (body) بلون whitesmoke، خلفية الرأس (header) بلون navy، ونص الرأس بلون white.",
                 "hints": [
                   "لون الخلفية: background-color. لون النص: color.",
-                  "مثال: header { background-color: navy; color: white; }"
+                  "مثال: ⁦header { background-color: navy; color: white; }⁩"
                 ]
               },
               "fallback": {
@@ -636,24 +636,24 @@ const m19: ContentModule = {
               ],
               "rows": [
                 [
-                  "font-family",
+                  "⁦font-family⁩",
                   "نوع الخط",
-                  "Tahoma, Arial, sans-serif"
+                  "⁦Tahoma, Arial, sans-serif⁩"
                 ],
                 [
-                  "font-size",
+                  "⁦font-size⁩",
                   "حجم الخط",
-                  "18px أو 1.5em"
+                  "⁦18px⁩ أو ⁦1.5em⁩"
                 ],
                 [
-                  "font-weight",
+                  "⁦font-weight⁩",
                   "سماكة الخط",
-                  "normal أو bold"
+                  "⁦normal⁩ أو ⁦bold⁩"
                 ],
                 [
-                  "font-style",
+                  "⁦font-style⁩",
                   "ميل الخط",
-                  "normal أو italic"
+                  "⁦normal⁩ أو ⁦italic⁩"
                 ]
               ],
               "columnDirs": [
@@ -757,7 +757,7 @@ const m19: ContentModule = {
                   "dir": "ltr"
                 },
                 {
-                  "text": " معناه ضعف حجم خط العنصر الذي نحن داخله. الحجم العادي للنص في المتصفّح "
+                  "text": " معناه ضعف حجم خط العنصر الأب الذي يحتويه. الحجم العادي للنص في المتصفّح "
                 },
                 {
                   "text": "16px",
@@ -885,19 +885,19 @@ const m19: ContentModule = {
               ],
               "rows": [
                 [
-                  "text-align",
+                  "⁦text-align⁩",
                   "محاذاة النص داخل العنصر",
-                  "right يمين · center وسط · left يسار"
+                  "⁦right⁩ يمين · ⁦center⁩ وسط · ⁦left⁩ يسار"
                 ],
                 [
-                  "text-decoration",
+                  "⁦text-decoration⁩",
                   "خط تحت النص",
-                  "underline بخط · none بلا خط"
+                  "⁦underline⁩ بخط · ⁦none⁩ بلا خط"
                 ],
                 [
-                  "line-height",
+                  "⁦line-height⁩",
                   "ارتفاع السطر: المسافة بين السطور",
-                  "1.6 أي مرة و 6 أعشار من حجم الخط"
+                  "⁦1.6⁩ أي مرة و 6 أعشار من حجم الخط"
                 ]
               ],
               "columnDirs": [
@@ -960,10 +960,10 @@ const m19: ContentModule = {
                   "dir": "ltr"
                 },
                 {
-                  "text": " هي الخاصية الوحيدة هنا التي نكتب قيمتها "
+                  "text": " هي الخاصية الوحيدة هنا التي نكتب لها "
                 },
                 {
-                  "text": "بلا وحدة",
+                  "text": "رقمًا بلا وحدة",
                   "style": "strong"
                 },
                 {
@@ -1049,7 +1049,7 @@ const m19: ContentModule = {
                 "intro": "نسّق الصفحة: خط الصفحة كلها (body) من نوع Tahoma، العنوان h1 في الوسط، الفقرات بارتفاع سطر 1.8، والرابط بلا خط تحته.",
                 "hints": [
                   "أربع قواعد: body و h1 و p و a.",
-                  "مثال: p { line-height: 1.8; } و a { text-decoration: none; }"
+                  "مثال: ⁦p { line-height: 1.8; }⁩ و ⁦a { text-decoration: none; }⁩"
                 ]
               },
               "fallback": {
@@ -1160,7 +1160,7 @@ const m19: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "أي لون هو #ff0000؟",
+                "prompt": "أي لون هو ⁦#ff0000⁩؟",
                 "options": [
                   {
                     "id": "o1",
@@ -1267,7 +1267,7 @@ const m19: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "كتب طالب: font-size: 20; ولم يتغيّر حجم الخط. لماذا؟",
+                "prompt": "كتب طالب: ⁦font-size: 20;⁩ ولم يتغيّر حجم الخط. لماذا؟",
                 "options": [
                   {
                     "id": "o1",

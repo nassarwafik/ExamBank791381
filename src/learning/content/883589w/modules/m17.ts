@@ -48,7 +48,7 @@ const m17: ContentModule = {
               "type": "text",
               "spans": [
                 {
-                  "text": "افتح أي موقع: فوق "
+                  "text": "افتح أي موقع: في الأعلى "
                 },
                 {
                   "text": "رأس",
@@ -62,14 +62,14 @@ const m17: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " التنقّل بين الصفحات، في الوسط "
+                  "text": " التنقّل بين الصفحات، وفي الوسط "
                 },
                 {
                   "text": "المحتوى",
                   "style": "strong"
                 },
                 {
-                  "text": "، وتحت "
+                  "text": "، وفي الأسفل "
                 },
                 {
                   "text": "ذيل",
@@ -99,24 +99,24 @@ const m17: ContentModule = {
               ],
               "rows": [
                 [
-                  "<header>",
+                  "⁦<header>⁩",
                   "رأس الصفحة",
                   "الشعار، اسم الموقع"
                 ],
                 [
-                  "<nav>",
+                  "⁦<nav>⁩",
                   "التنقّل (navigation)",
                   "روابط صفحات الموقع"
                 ],
                 [
-                  "<main>",
+                  "⁦<main>⁩",
                   "المحتوى الرئيسي",
                   "ما يخصّ هذه الصفحة. مرة واحدة في الصفحة"
                 ],
                 [
-                  "<footer>",
+                  "⁦<footer>⁩",
                   "ذيل الصفحة",
-                  "العنوان، الهاتف، حقوق النشر"
+                  "العنوان البريدي، الهاتف، حقوق النشر"
                 ]
               ],
               "origin": "teacher-enrichment"
@@ -142,7 +142,7 @@ const m17: ContentModule = {
               },
               "config": {
                 "mode": "example",
-                "html": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>بنك الجليل</title>\n</head>\n<body>\n  <header>\n    <h1>بنك الجليل</h1>\n  </header>\n  <nav>\n    <a href=\"index.html\">الرئيسية</a>\n    <a href=\"about.html\">من نحن</a>\n    <a href=\"contact.html\">تواصل معنا</a>\n  </nav>\n  <main>\n    <h2>أهلًا بكم</h2>\n    <p>اطلب دفتر شيكات جديدًا من بيتك.</p>\n  </main>\n  <footer>\n    <p>شارع الرئيسي 12، عرابة</p>\n  </footer>\n</body>\n</html>",
+                "html": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>بنك الجليل</title>\n</head>\n<body>\n  <header>\n    <h1>بنك الجليل</h1>\n  </header>\n  <nav>\n    <a href=\"index.html\">الرئيسية</a>\n    <a href=\"about.html\">من نحن</a>\n    <a href=\"contact.html\">تواصل معنا</a>\n  </nav>\n  <main>\n    <h2>أهلًا بكم</h2>\n    <p>اطلب دفتر شيكات جديدًا من بيتك.</p>\n  </main>\n  <footer>\n    <p>الشارع الرئيسي 12، عرابة</p>\n  </footer>\n</body>\n</html>",
                 "height": 300,
                 "intro": "أضف رابطًا رابعًا في nav: «الدخول» إلى login.html. وأضف رقم هاتف في footer."
               },
@@ -352,20 +352,20 @@ const m17: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "في <header>"
+                    "text": "في ⁦<header>⁩"
                   },
                   {
                     "id": "o2",
-                    "text": "في <nav>"
+                    "text": "في ⁦<nav>⁩"
                   },
                   {
                     "id": "o3",
-                    "text": "في <section> داخل <main>",
+                    "text": "في ⁦<section>⁩ داخل ⁦<main>⁩",
                     "correct": true
                   },
                   {
                     "id": "o4",
-                    "text": "في <footer>"
+                    "text": "في ⁦<footer>⁩"
                   }
                 ],
                 "feedback": {
@@ -434,12 +434,12 @@ const m17: ContentModule = {
               ],
               "rows": [
                 [
-                  "<div>",
+                  "⁦<div>⁩",
                   "صندوق يأخذ سطرًا كاملًا، ويجمع عناصر أخرى",
                   "بطاقة فيها عنوان وفقرة"
                 ],
                 [
-                  "<span>",
+                  "⁦<span>⁩",
                   "جزء داخل السطر",
                   "كلمة أو رقم داخل فقرة"
                 ]
@@ -487,7 +487,7 @@ const m17: ContentModule = {
                   "dir": "ltr"
                 },
                 {
-                  "text": " لا يغيّران الشكل. هما فقط "
+                  "text": " لا يضيفان لونًا ولا إطارًا. هما فقط "
                 },
                 {
                   "text": "يجمعان ويسمّيان",
@@ -617,8 +617,8 @@ const m17: ContentModule = {
                 ],
                 [
                   "مثال",
-                  "كل بطاقات الشيكات: class=\"card\"",
-                  "فقرة المجموع في أسفل الصفحة: id=\"total\""
+                  "كل بطاقات الشيكات: ⁦class=\"card\"⁩",
+                  "فقرة المجموع في أسفل الصفحة: ⁦id=\"total\"⁩"
                 ]
               ],
               "origin": "teacher-enrichment"
@@ -775,13 +775,13 @@ const m17: ContentModule = {
                 },
                 "goals": [
                   {
-                    "label": "للبطاقتين الاسم class=\"card\"",
+                    "label": "للبطاقتين الاسم ⁦class=\"card\"⁩",
                     "check": "element",
                     "selector": "div.card",
                     "min": 2
                   },
                   {
-                    "label": "لفقرة واحدة الاسم id=\"total\"",
+                    "label": "لفقرة واحدة الاسم ⁦id=\"total\"⁩",
                     "check": "element",
                     "selector": "p#total",
                     "max": 1
@@ -791,14 +791,14 @@ const m17: ContentModule = {
                     "check": "clean"
                   }
                 ],
-                "intro": "أعطِ كل بطاقة (كل div) الاسم class=\"card\"، وأعطِ فقرة المجموع الاسم id=\"total\".",
+                "intro": "أعطِ كل بطاقة (كل div) الاسم ⁦class=\"card\"⁩، وأعطِ فقرة المجموع الاسم ⁦id=\"total\"⁩.",
                 "hints": [
-                  "الخاصية تُكتب في وسم البداية: <div class=\"card\">.",
-                  "فقرة المجموع: <p id=\"total\">. تذكّر: id لا يتكرّر."
+                  "الخاصية تُكتب في وسم البداية: ⁦<div class=\"card\">⁩.",
+                  "فقرة المجموع: ⁦<p id=\"total\">⁩. تذكّر: id لا يتكرّر."
                 ]
               },
               "fallback": {
-                "text": "مهمة HTML و CSS تفاعلية: أعطِ كل بطاقة (كل div) الاسم class=\"card\"، وأعطِ فقرة المجموع الاسم id=\"total\"."
+                "text": "مهمة HTML و CSS تفاعلية: أعطِ كل بطاقة (كل div) الاسم ⁦class=\"card\"⁩، وأعطِ فقرة المجموع الاسم ⁦id=\"total\"⁩."
               },
               "origin": "teacher-enrichment"
             }
@@ -974,7 +974,7 @@ const m17: ContentModule = {
                 "html": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>بنك الجليل</title>\n</head>\n<body>\n  <!-- اكتب هنا: header ثم nav ثم main ثم footer -->\n</body>\n</html>",
                 "height": 400,
                 "solution": {
-                  "html": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>بنك الجليل</title>\n</head>\n<body>\n  <header>\n    <h1>بنك الجليل</h1>\n  </header>\n  <nav>\n    <a href=\"index.html\">الرئيسية</a>\n    <a href=\"about.html\">من نحن</a>\n    <a href=\"contact.html\">تواصل معنا</a>\n  </nav>\n  <main>\n    <section>\n      <h2>خدماتنا</h2>\n      <p>دفاتر شيكات وفتح حسابات.</p>\n    </section>\n    <section>\n      <h2>ساعات العمل</h2>\n      <p>من الأحد إلى الخميس، من 8:30 إلى 15:00.</p>\n    </section>\n  </main>\n  <footer>\n    <p>شارع الرئيسي 12، عرابة</p>\n  </footer>\n</body>\n</html>"
+                  "html": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>بنك الجليل</title>\n</head>\n<body>\n  <header>\n    <h1>بنك الجليل</h1>\n  </header>\n  <nav>\n    <a href=\"index.html\">الرئيسية</a>\n    <a href=\"about.html\">من نحن</a>\n    <a href=\"contact.html\">تواصل معنا</a>\n  </nav>\n  <main>\n    <section>\n      <h2>خدماتنا</h2>\n      <p>دفاتر شيكات وفتح حسابات.</p>\n    </section>\n    <section>\n      <h2>ساعات العمل</h2>\n      <p>من الأحد إلى الخميس، من 8:30 إلى 15:00.</p>\n    </section>\n  </main>\n  <footer>\n    <p>الشارع الرئيسي 12، عرابة</p>\n  </footer>\n</body>\n</html>"
                 },
                 "goals": [
                   {
@@ -1018,8 +1018,8 @@ const m17: ContentModule = {
                 ],
                 "intro": "اكتب داخل body الأقسام الأربعة بالترتيب: header ثم nav ثم main ثم footer، بحسب القائمة أعلاه.",
                 "hints": [
-                  "ابدأ بـ <header><h1>بنك الجليل</h1></header>، ثم <nav> وفيه الروابط.",
-                  "كل قسم: <section><h2>العنوان</h2><p>…</p></section>، والقسمان داخل <main>."
+                  "ابدأ بـ ⁦<header><h1>بنك الجليل</h1></header>⁩، ثم ⁦<nav>⁩ وفيه الروابط.",
+                  "كل قسم: ⁦<section><h2>العنوان</h2><p>…</p></section>⁩، والقسمان داخل ⁦<main>⁩."
                 ]
               },
               "fallback": {
@@ -1161,23 +1161,23 @@ const m17: ContentModule = {
                 "left": [
                   {
                     "id": "l1",
-                    "text": "<header>"
+                    "text": "⁦<header>⁩"
                   },
                   {
                     "id": "l2",
-                    "text": "<nav>"
+                    "text": "⁦<nav>⁩"
                   },
                   {
                     "id": "l3",
-                    "text": "<main>"
+                    "text": "⁦<main>⁩"
                   },
                   {
                     "id": "l4",
-                    "text": "<section>"
+                    "text": "⁦<section>⁩"
                   },
                   {
                     "id": "l5",
-                    "text": "<footer>"
+                    "text": "⁦<footer>⁩"
                   }
                 ],
                 "right": [
@@ -1187,7 +1187,7 @@ const m17: ContentModule = {
                   },
                   {
                     "id": "r5",
-                    "text": "ذيل الصفحة: العنوان والهاتف"
+                    "text": "ذيل الصفحة: العنوان البريدي والهاتف"
                   },
                   {
                     "id": "r3",
@@ -1262,7 +1262,7 @@ const m17: ContentModule = {
                   },
                   {
                     "id": "c6",
-                    "text": "المكان الذي يذهب إليه الرابط href=\"#contact\""
+                    "text": "المكان الذي يذهب إليه الرابط ⁦href=\"#contact\"⁩"
                   }
                 ],
                 "assign": {
@@ -1292,7 +1292,7 @@ const m17: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "كم مرة يمكن أن تظهر القيمة id=\"total\" في الصفحة الواحدة؟",
+                "prompt": "كم مرة يمكن أن تظهر القيمة ⁦id=\"total\"⁩ في الصفحة الواحدة؟",
                 "options": [
                   {
                     "id": "o1",
@@ -1331,7 +1331,7 @@ const m17: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "الوسم <header> يغيّر لون رأس الصفحة وحده، بلا CSS.",
+                "prompt": "الوسم ⁦<header>⁩ يغيّر لون رأس الصفحة وحده، بلا CSS.",
                 "answer": false,
                 "feedback": {
                   "explanation": "وسوم الأقسام تنظّم الصفحة وتسمّي أجزاءها فقط. الألوان والشكل من CSS."
@@ -1356,20 +1356,20 @@ const m17: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "<footer>"
+                    "text": "⁦<footer>⁩"
                   },
                   {
                     "id": "o2",
-                    "text": "<nav>",
+                    "text": "⁦<nav>⁩",
                     "correct": true
                   },
                   {
                     "id": "o3",
-                    "text": "<span>"
+                    "text": "⁦<span>⁩"
                   },
                   {
                     "id": "o4",
-                    "text": "<section>"
+                    "text": "⁦<section>⁩"
                   }
                 ],
                 "feedback": {

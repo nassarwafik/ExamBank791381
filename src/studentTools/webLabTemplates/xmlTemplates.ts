@@ -1,4 +1,4 @@
-import type { EditorTemplate } from "./types";
+import { iso, type EditorTemplate } from "./types";
 
 // WL-T (docs/enterprise-883589-web-languages-plan.md §16) — ready XML documents of different shapes: a list of records (shown as a
 // table too), attributes, deep nesting, comments, CDATA, the five entities — and one document with mistakes to fix. Every document
@@ -52,7 +52,7 @@ export const XML_TEMPLATES: readonly EditorTemplate[] = Object.freeze([
     <Village>المغار</Village>
   </Person>
 </Persons>` },
-  { id: "cheques-attributes", group: G.records, title: "شيكات بخصائص", note: "الرقم والحالة خصائص (attributes)، والباقي عناصر.", text: `<?xml version="1.0" encoding="utf-8"?>
+  { id: "cheques-attributes", group: G.records, title: "شيكات بخصائص", note: "الرقم والحالة والعملة خصائص (attributes)، والباقي عناصر.", text: `<?xml version="1.0" encoding="utf-8"?>
 <!-- الخاصية تُكتب داخل وسم الفتح: اسم="قيمة" -->
 <Cheques bank="10">
   <Cheque code="1333072" repaid="true">
@@ -107,7 +107,7 @@ export const XML_TEMPLATES: readonly EditorTemplate[] = Object.freeze([
     <Copies available="0">2</Copies>
   </Book>
 </Library>` },
-  { id: "school", group: G.shapes, title: "صفّ دراسي وعلامات", note: "تداخل أعمق: صفّ ← طلّاب ← مواضيع ← علامة.", text: `<?xml version="1.0" encoding="utf-8"?>
+  { id: "school", group: G.shapes, title: "صفّ دراسي وعلامات", note: "تداخل أعمق: صفّ ← طلّاب ← طالب ← علامات ← علامة.", text: `<?xml version="1.0" encoding="utf-8"?>
 <School name="ثانوية الأمل">
   <Class grade="11" section="2">
     <Teacher>أ. منى خليل</Teacher>
@@ -144,7 +144,7 @@ export const XML_TEMPLATES: readonly EditorTemplate[] = Object.freeze([
     <!-- لا بريد إلكتروني لباسل -->
   </Contact>
 </Contacts>` },
-  { id: "news", group: G.shapes, title: "أخبار مع CDATA", note: "CDATA تحفظ نصًّا فيه < و & كما هو.", text: `<?xml version="1.0" encoding="utf-8"?>
+  { id: "news", group: G.shapes, title: "أخبار مع CDATA", note: iso("CDATA تحفظ نصًّا فيه `<` و `&` كما هو."), text: `<?xml version="1.0" encoding="utf-8"?>
 <News>
   <Item date="2025-11-30">
     <Headline>افتتاح مختبر الحاسوب</Headline>
@@ -155,7 +155,7 @@ export const XML_TEMPLATES: readonly EditorTemplate[] = Object.freeze([
     <Body><![CDATA[سجّل قبل <الأحد> القادم.]]></Body>
   </Item>
 </News>` },
-  { id: "entities", group: G.shapes, title: "رموز خاصّة (entities)", note: "&lt; و &gt; و &amp; و &quot; و &apos; بدل الرموز نفسها.", text: `<?xml version="1.0" encoding="utf-8"?>
+  { id: "entities", group: G.shapes, title: "رموز خاصّة (entities)", note: iso("`&lt;` و `&gt;` و `&amp;` و `&quot;` و `&apos;` بدل الرموز نفسها."), text: `<?xml version="1.0" encoding="utf-8"?>
 <!-- داخل النص لا يُكتب < ولا & مباشرة: تُكتب &lt; و &amp; -->
 <Rules>
   <Rule>المبلغ &lt; 1000 يُدفع نقدًا</Rule>

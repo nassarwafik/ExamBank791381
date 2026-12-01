@@ -23,8 +23,8 @@ export default function SqlEditorTool({ full = false, draft = false }: { full?: 
   const load = (text: string) => { current.current = text; setStart(text); setRound(r => r + 1); if (draft) writeTextDraft(SQL_DRAFT_KEY, text, SQL_MAX); };
   return (
     <div className="stt-weblab">
-      <p className="stt-hint">اكتب أمر SQL وشاهد نتيجته فورًا، أو اختر قالبًا جاهزًا. القاعدة تبدأ من جديد مع كل تغيير في النص، فلا شيء ينكسر.{draft ? " ما تكتبه يُحفظ على هذا الجهاز فقط." : ""}</p>
-      <TemplatePicker lists={[{ kind: "sql", templates: SQL_TEMPLATES }]} label="قوالب جاهزة لعمليات على ChequeDB" onPick={(_, t) => { setApplied({ title: t.title, before: current.current }); load(t.text); }}
+      <p className="stt-hint">اكتب أمر SQL وشاهد نتيجته فورًا، أو اختر قالبًا جاهزًا. قاعدة البيانات تبدأ من جديد مع كل تغيير في النص، فلا شيء ينكسر.{draft ? " ما تكتبه يُحفظ على هذا الجهاز فقط." : ""}</p>
+      <TemplatePicker lists={[{ kind: "sql", templates: SQL_TEMPLATES }]} label="قوالب ChequeDB الجاهزة" onPick={(_, t) => { setApplied({ title: t.title, before: current.current }); load(t.text); }}
         applied={applied?.title ?? null} onUndo={() => { if (applied) { load(applied.before); setApplied(null); } }} />
       <SqlEditorPanel key={round} config={config} title="محرّر SQL" fullscreen={full} onEvent={() => {}}
         onText={text => { current.current = text; if (draft) writeTextDraft(SQL_DRAFT_KEY, text, SQL_MAX); }} />

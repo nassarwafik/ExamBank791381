@@ -10,7 +10,7 @@ const m09: ContentModule = {
   "id": "883589w-m09",
   "title": "1.8 البارامتر والأمان",
   "shortTitle": "البارامتر والأمان",
-  "description": "الاستعلام مع بارامتر (@Id): قيمة تأتي من خارج الاستعلام. ولماذا البارامتر هو الطريقة الآمنة: حقن SQL (SQL Injection) وكيف نمنعه، وحفظ كلمات المرور.",
+  "description": "الاستعلام مع بارامتر ⁦(@Id)⁩: قيمة تأتي من خارج الاستعلام. ولماذا البارامتر هو الطريقة الآمنة: حقن ⁦SQL (SQL Injection)⁩ وكيف نمنعه، وحفظ كلمات المرور.",
   "order": 9,
   "lessons": [
     {
@@ -125,7 +125,7 @@ const m09: ContentModule = {
               "config": {
                 "mode": "example",
                 "starter": "DECLARE @PersonID NVARCHAR(9) = '093396074';\n\nSELECT chequeCode, chequeDate, chequeAmount\nFROM cheque\nWHERE PersonID = @PersonID",
-                "intro": "غيّر القيمة في السطر الأول فقط إلى '066214454'. الاستعلام نفسه لا يتغيّر."
+                "intro": "غيّر القيمة في السطر الأول فقط إلى ⁦'066214454'⁩. الاستعلام نفسه لا يتغيّر."
               },
               "fallback": {
                 "text": "محرّر SQL تفاعلي على قاعدة البيانات ChequeDB. المثال: DECLARE @PersonID NVARCHAR(9) = '093396074'; SELECT chequeCode, chequeDate, chequeAmount FROM cheque WHERE PersonID = @PersonID"
@@ -139,7 +139,7 @@ const m09: ContentModule = {
               "items": [
                 {
                   "id": "i1",
-                  "term": "DECLARE @اسم النوع",
+                  "term": "⁦DECLARE @اسم النوع⁩",
                   "text": [
                     {
                       "text": "يعرّف المتغيّر ونوعه (مثل أنواع الحقول)."
@@ -148,7 +148,7 @@ const m09: ContentModule = {
                 },
                 {
                   "id": "i2",
-                  "term": "= قيمة",
+                  "term": "⁦= قيمة⁩",
                   "text": [
                     {
                       "text": "يعطيه قيمة أولى. نستطيع تغييرها لاحقًا بـ "
@@ -164,7 +164,7 @@ const m09: ContentModule = {
                 },
                 {
                   "id": "i3",
-                  "term": "@اسم في الاستعلام",
+                  "term": "⁦@اسم⁩ في الاستعلام",
                   "text": [
                     {
                       "text": "يُستعمل مكان أي قيمة: في "
@@ -248,14 +248,14 @@ const m09: ContentModule = {
                     "feature": "where"
                   }
                 ],
-                "intro": "عرّف بارامترًا @Village من النوع NVARCHAR(50) وقيمته سخنين، ثم اعرض الاسم الأول PersonFirstName واسم العائلة PersonLastName للأشخاص من هذه البلدة — باستعمال البارامتر في الشرط.",
+                "intro": "عرّف بارامترًا ⁦@Village⁩ من النوع ⁦NVARCHAR(50)⁩ وقيمته سخنين، ثم اعرض الاسم الأول PersonFirstName واسم العائلة PersonLastName للأشخاص من هذه البلدة — باستعمال البارامتر في الشرط.",
                 "hints": [
                   "في الشرط اكتب اسم البارامتر مكان القيمة.",
                   "WHERE PersonVillage = @Village"
                 ]
               },
               "fallback": {
-                "text": "مهمة SQL تفاعلية على قاعدة البيانات ChequeDB: عرّف بارامترًا @Village من النوع NVARCHAR(50) وقيمته سخنين، ثم اعرض الاسم الأول PersonFirstName واسم العائلة PersonLastName للأشخاص من هذه البلدة — باستعمال البارامتر في الشرط."
+                "text": "مهمة SQL تفاعلية على قاعدة البيانات ChequeDB: عرّف بارامترًا ⁦@Village⁩ من النوع ⁦NVARCHAR(50)⁩ وقيمته سخنين، ثم اعرض الاسم الأول PersonFirstName واسم العائلة PersonLastName للأشخاص من هذه البلدة — باستعمال البارامتر في الشرط."
               },
               "origin": "teacher-enrichment"
             }
@@ -416,7 +416,7 @@ const m09: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "في المشروع، مَن يعطي البارامتر @PersonID قيمته عند التنفيذ؟",
+                "prompt": "في المشروع، مَن يعطي البارامتر ⁦@PersonID⁩ قيمته عند التنفيذ؟",
                 "options": [
                   {
                     "id": "o1",
@@ -424,7 +424,7 @@ const m09: ContentModule = {
                   },
                   {
                     "id": "o2",
-                    "text": "كود C# في خدمة الويب، من القيمة التي أرسلتها الصفحة",
+                    "text": "كود ⁦C#⁩ في خدمة الويب، من القيمة التي أرسلتها الصفحة",
                     "correct": true
                   },
                   {
@@ -518,7 +518,7 @@ const m09: ContentModule = {
                   "template": "SELECT PersonFirstName, PersonLastName, PersonID\nFROM Persons\nWHERE PersonFirstName = N'{input}'",
                   "value": "أحمد"
                 },
-                "intro": "الآن امسح الاسم واكتب بالضبط:  x' OR 1 = 1 --  وانظر ماذا يظهر.",
+                "intro": "الآن امسح الاسم واكتب بالضبط:  ⁦x' OR 1 = 1 --⁩  وانظر ماذا يظهر.",
                 "schema": false
               },
               "fallback": {
@@ -550,7 +550,7 @@ const m09: ContentModule = {
               "items": [
                 {
                   "id": "i1",
-                  "term": "x'",
+                  "term": "⁦x'⁩",
                   "text": [
                     {
                       "text": "علامة الاقتباس "
@@ -566,7 +566,7 @@ const m09: ContentModule = {
                 },
                 {
                   "id": "i2",
-                  "term": "OR 1 = 1",
+                  "term": "⁦OR 1 = 1⁩",
                   "text": [
                     {
                       "text": "شرط "
@@ -582,7 +582,7 @@ const m09: ContentModule = {
                 },
                 {
                   "id": "i3",
-                  "term": "--",
+                  "term": "⁦--⁩",
                   "text": [
                     {
                       "text": "تعليق: يُلغي ما بقي من الاستعلام الأصلي."
@@ -596,7 +596,7 @@ const m09: ContentModule = {
               "id": "m09-l02-p01-b06",
               "type": "callout",
               "kind": "important",
-              "title": "حقن SQL (SQL Injection)",
+              "title": "حقن ⁦SQL (SQL Injection)⁩",
               "spans": [
                 {
                   "text": "هجوم يكتب فيه المستخدم "
@@ -613,7 +613,7 @@ const m09: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": ": يكشف معطيات سرّية، يدخل بلا كلمة مرور، أو حتى يحذف جداول."
+                  "text": "، فيستطيع المهاجم أن يكشف معطيات سرّية، أو يدخل بلا كلمة مرور، أو حتى يحذف جداول."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -716,7 +716,7 @@ const m09: ContentModule = {
               "config": {
                 "mode": "example",
                 "starter": "DECLARE @Name NVARCHAR(50) = N'x'' OR 1 = 1 --';\n\nSELECT PersonFirstName, PersonLastName, PersonID\nFROM Persons\nWHERE PersonFirstName = @Name",
-                "intro": "النتيجة: لا صفوف. لا يوجد شخص اسمه «x' OR 1 = 1 --».",
+                "intro": "النتيجة: لا صفوف. لا يوجد شخص اسمه «⁦x' OR 1 = 1 --⁩».",
                 "schema": false
               },
               "fallback": {
@@ -852,15 +852,15 @@ const m09: ContentModule = {
                     "feature": "param"
                   }
                 ],
-                "intro": "اكتب البحث عن شخص بالاسم الأول بطريقة آمنة: عرّف @Name من النوع NVARCHAR(50) وقيمته ماهر، واعرض PersonFirstName و PersonLastName و PersonVillage لمن اسمه الأول يساوي البارامتر.",
+                "intro": "اكتب البحث عن شخص بالاسم الأول بطريقة آمنة: عرّف ⁦@Name⁩ من النوع ⁦NVARCHAR(50)⁩ وقيمته ماهر، واعرض PersonFirstName و PersonLastName و PersonVillage لمن اسمه الأول يساوي البارامتر.",
                 "hints": [
-                  "السطر الأول: DECLARE @Name NVARCHAR(50) = N'ماهر';",
+                  "السطر الأول: ⁦DECLARE @Name NVARCHAR(50) = N'ماهر';⁩",
                   "في الشرط: PersonFirstName = @Name"
                 ],
                 "schema": false
               },
               "fallback": {
-                "text": "مهمة SQL تفاعلية على قاعدة البيانات ChequeDB: اكتب البحث عن شخص بالاسم الأول بطريقة آمنة: عرّف @Name من النوع NVARCHAR(50) وقيمته ماهر، واعرض PersonFirstName و PersonLastName و PersonVillage لمن اسمه الأول يساوي البارامتر."
+                "text": "مهمة SQL تفاعلية على قاعدة البيانات ChequeDB: اكتب البحث عن شخص بالاسم الأول بطريقة آمنة: عرّف ⁦@Name⁩ من النوع ⁦NVARCHAR(50)⁩ وقيمته ماهر، واعرض PersonFirstName و PersonLastName و PersonVillage لمن اسمه الأول يساوي البارامتر."
               },
               "origin": "teacher-enrichment"
             }
@@ -926,7 +926,7 @@ const m09: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "اسم المتغيّر أو البارامتر يبدأ بـ @، مثل @Id."
+                  "explanation": "اسم المتغيّر أو البارامتر يبدأ بـ @، مثل ⁦@Id⁩."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1022,7 +1022,7 @@ const m09: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "matching",
-                "prompt": "في الهجوم  x' OR 1 = 1 --  ، صِل كل جزء بعمله.",
+                "prompt": "في الهجوم  ⁦x' OR 1 = 1 --⁩  ، صِل كل جزء بعمله.",
                 "left": [
                   {
                     "id": "l1",

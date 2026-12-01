@@ -51,7 +51,7 @@ export function TemplatePicker({ lists, onPick, applied, onUndo, label = "قوا
       </details>
       {applied && (
         <p className="stt-tpl-status" role="status">
-          <span>طُبّق القالب «{applied}».</span>
+          <span>حُمّل «{applied}» في المحرّر.</span>
           <button type="button" className="stt-btn" onClick={() => { onUndo(); summary.current?.focus(); }}>تراجع</button>
         </p>
       )}

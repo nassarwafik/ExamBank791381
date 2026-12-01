@@ -146,7 +146,7 @@ const m06: ContentModule = {
               "items": [
                 {
                   "id": "i1",
-                  "term": "جدول.عمود",
+                  "term": "جدول ثم نقطة ثم عمود",
                   "text": [
                     {
                       "text": "عندما نعمل بجدولين نكتب اسم الجدول، نقطة، ثم اسم العمود: "
@@ -171,7 +171,7 @@ const m06: ContentModule = {
                 },
                 {
                   "id": "i3",
-                  "term": "INNER",
+                  "term": "⁦INNER⁩",
                   "text": [
                     {
                       "text": "اختيارية: "
@@ -970,7 +970,7 @@ const m06: ContentModule = {
                   "dir": "ltr"
                 },
                 {
-                  "text": " يعرض تسعة فقط: "
+                  "text": " يعرض شيكات تسعة أشخاص فقط: "
                 },
                 {
                   "text": "رنا",
@@ -1040,7 +1040,7 @@ const m06: ContentModule = {
               "id": "m06-l03-p01-b05",
               "type": "callout",
               "kind": "warning",
-              "title": "COUNT(*) أم COUNT(عمود)؟",
+              "title": "⁦COUNT(*)⁩ أم ⁦COUNT(عمود)⁩؟",
               "spans": [
                 {
                   "text": "هنا كتبنا "
@@ -1372,7 +1372,7 @@ const m06: ContentModule = {
                   "l4": "r4"
                 },
                 "feedback": {
-                  "explanation": "نتبع العلاقات: cheque ← Persons، cheque ← Banks، business ← WorkKinds، وللوصول من الشيك إلى نوع العمل نمرّ بـ business."
+                  "explanation": "نتبع العلاقات: cheque مع Persons، cheque مع Banks، business مع WorkKinds، وللوصول من الشيك إلى نوع العمل نمرّ بـ business."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1411,7 +1411,7 @@ const m06: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "LEFT JOIN يحفظ كل سجلّات الجدول الأول (Banks)."
+                  "explanation": "LEFT JOIN يُبقي كل سجلّات الجدول الأول (Banks)."
                 }
               },
               "origin": "teacher-enrichment"

@@ -63,12 +63,12 @@ const m14: ContentModule = {
               ],
               "rows": [
                 [
-                  "<strong>",
+                  "⁦<strong>⁩",
                   "نص مهم",
                   "بخط غامق"
                 ],
                 [
-                  "<em>",
+                  "⁦<em>⁩",
                   "نص نؤكّد عليه",
                   "بخط مائل"
                 ]
@@ -194,24 +194,24 @@ const m14: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "<p><strong>مهم</p></strong>"
+                    "text": "⁦<p><strong>مهم</p></strong>⁩"
                   },
                   {
                     "id": "o2",
-                    "text": "<p><strong>مهم</strong></p>",
+                    "text": "⁦<p><strong>مهم</strong></p>⁩",
                     "correct": true
                   },
                   {
                     "id": "o3",
-                    "text": "<strong><p>مهم</strong></p>"
+                    "text": "⁦<strong><p>مهم</strong></p>⁩"
                   },
                   {
                     "id": "o4",
-                    "text": "<p><strong>مهم<strong></p>"
+                    "text": "⁦<p><strong>مهم<strong></p>⁩"
                   }
                 ],
                 "feedback": {
-                  "explanation": "الوسم strong فُتح بعد p، فيُغلق قبله: أولًا </strong> ثم </p>."
+                  "explanation": "الوسم strong فُتح بعد p، فيُغلق قبله: أولًا ⁦</strong>⁩ ثم ⁦</p>⁩."
                 }
               },
               "origin": "teacher-enrichment"
@@ -270,15 +270,15 @@ const m14: ContentModule = {
               ],
               "rows": [
                 [
-                  "<ul>",
+                  "⁦<ul>⁩",
                   "قائمة نقطية (unordered list): الترتيب غير مهم"
                 ],
                 [
-                  "<ol>",
+                  "⁦<ol>⁩",
                   "قائمة مرقّمة (ordered list): الترتيب مهم، والمتصفّح يرقّمها وحده"
                 ],
                 [
-                  "<li>",
+                  "⁦<li>⁩",
                   "عنصر واحد في القائمة (list item)"
                 ]
               ],
@@ -399,7 +399,7 @@ const m14: ContentModule = {
                 "intro": "تحت العنوان الأول اكتب قائمة مرقّمة (ol) فيها ثلاث خطوات على الأقل. وتحت العنوان الثاني قائمة نقطية (ul) فيها فرعان على الأقل.",
                 "hints": [
                   "الخطوات لها ترتيب: ol. الفروع بلا ترتيب: ul.",
-                  "كل عنصر: <li>…</li>، وكلها بين <ol> و </ol> أو بين <ul> و </ul>."
+                  "كل عنصر: ⁦<li>…</li>⁩، وكلها بين ⁦<ol>⁩ و ⁦</ol>⁩ أو بين ⁦<ul>⁩ و ⁦</ul>⁩."
                 ]
               },
               "fallback": {
@@ -486,7 +486,7 @@ const m14: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " الذي نذهب إليه، والنص بين الوسمين هو "
+                  "text": " (URL) الذي نذهب إليه، والنص بين الوسمين هو "
                 },
                 {
                   "text": "ما يراه المستخدم",
@@ -511,17 +511,17 @@ const m14: ContentModule = {
                 [
                   "صفحة أخرى في موقعك",
                   "اسم ملف الصفحة",
-                  "href=\"about.html\""
+                  "⁦href=\"about.html\"⁩"
                 ],
                 [
                   "موقع آخر",
-                  "العنوان الكامل، ويبدأ بـ https://",
-                  "href=\"https://www.example.com\""
+                  "العنوان الكامل، ويبدأ بـ ⁦https://⁩",
+                  "⁦href=\"https://www.example.com\"⁩"
                 ],
                 [
                   "مكان في الصفحة نفسها",
-                  "العلامة # ثم قيمة id لذلك المكان",
-                  "href=\"#contact\""
+                  "العلامة ⁦#⁩ ثم قيمة ⁦id⁩ لذلك المكان",
+                  "⁦href=\"#contact\"⁩"
                 ]
               ],
               "origin": "teacher-enrichment"
@@ -621,7 +621,7 @@ const m14: ContentModule = {
                 "intro": "اكتب ثلاثة روابط: «الرئيسية» إلى index.html، «من نحن» إلى about.html، و«تواصل معنا» إلى contact.html.",
                 "hints": [
                   "الرابط الأول ينقصه href: إلى أين يذهب؟",
-                  "اكتب: <a href=\"about.html\">من نحن</a>"
+                  "اكتب: ⁦<a href=\"about.html\">من نحن</a>⁩"
                 ]
               },
               "fallback": {
@@ -707,19 +707,19 @@ const m14: ContentModule = {
               ],
               "rows": [
                 [
-                  "src",
+                  "⁦src⁩",
                   "عنوان ملف الصورة",
                   "بدونها لا يعرف المتصفّح أي صورة يعرض"
                 ],
                 [
-                  "alt",
+                  "⁦alt⁩",
                   "نص قصير يصف الصورة",
                   "يُقرأ لمن لا يرى الصورة، ويظهر إن لم تُحمَّل"
                 ],
                 [
-                  "width",
-                  "عرض الصورة بالنقاط (اختياري)",
-                  "لتصغير صورة كبيرة، مثل width=\"120\""
+                  "⁦width⁩",
+                  "عرض الصورة بالبكسل (اختياري)",
+                  "لتصغير صورة كبيرة، مثل ⁦width=\"120\"⁩"
                 ]
               ],
               "origin": "teacher-enrichment"
@@ -751,23 +751,23 @@ const m14: ContentModule = {
               ],
               "rows": [
                 [
-                  "images/logo.png",
+                  "⁦images/logo.png⁩",
                   "شعار"
                 ],
                 [
-                  "images/cheque.png",
+                  "⁦images/cheque.png⁩",
                   "شيك"
                 ],
                 [
-                  "images/bank.png",
+                  "⁦images/bank.png⁩",
                   "بنك"
                 ],
                 [
-                  "images/person.png",
+                  "⁦images/person.png⁩",
                   "شخص"
                 ],
                 [
-                  "images/shop.png",
+                  "⁦images/shop.png⁩",
                   "محلّ"
                 ]
               ],
@@ -917,7 +917,7 @@ const m14: ContentModule = {
                   "dir": "ltr"
                 },
                 {
-                  "text": " ترى هذا المبنى نفسه في "
+                  "text": " ترى هذا الهيكل نفسه في "
                 },
                 {
                   "text": "Solution Explorer",
@@ -970,19 +970,19 @@ const m14: ContentModule = {
               ],
               "rows": [
                 [
-                  "اسم الملف خطأ: logoo.png",
+                  "اسم الملف خاطئ: ⁦logoo.png⁩",
                   "الصورة لا تظهر",
                   "انسخ الاسم كما هو، حرفًا حرفًا"
                 ],
                 [
-                  "نسيان المجلّد: logo.png",
+                  "نسيان المجلّد: ⁦logo.png⁩",
                   "الصورة لا تظهر",
-                  "اكتب images/logo.png"
+                  "اكتب ⁦images/logo.png⁩"
                 ],
                 [
-                  "نسيان alt",
+                  "نسيان ⁦alt⁩",
                   "الصورة تظهر، لكن من لا يراها لا يعرف ما فيها",
-                  "اكتب alt لكل صورة"
+                  "اكتب ⁦alt⁩ لكل صورة"
                 ]
               ],
               "origin": "teacher-enrichment"
@@ -1036,8 +1036,8 @@ const m14: ContentModule = {
                 ],
                 "intro": "أكمل بطاقة المحلّ: تحت العنوان أضف صورة المحلّ images/shop.png مع نص بديل، ثم فقرة قصيرة، ثم رابطًا إلى contact.html.",
                 "hints": [
-                  "الصورة: <img src=\"images/shop.png\" alt=\"…\"> — بلا وسم نهاية.",
-                  "الرابط: <a href=\"contact.html\">تواصل معنا</a>"
+                  "الصورة: ⁦<img src=\"images/shop.png\" alt=\"…\">⁩ — بلا وسم نهاية.",
+                  "الرابط: ⁦<a href=\"contact.html\">تواصل معنا</a>⁩"
                 ]
               },
               "fallback": {
@@ -1090,23 +1090,23 @@ const m14: ContentModule = {
                 "left": [
                   {
                     "id": "l1",
-                    "text": "<ul>"
+                    "text": "⁦<ul>⁩"
                   },
                   {
                     "id": "l2",
-                    "text": "<ol>"
+                    "text": "⁦<ol>⁩"
                   },
                   {
                     "id": "l3",
-                    "text": "<li>"
+                    "text": "⁦<li>⁩"
                   },
                   {
                     "id": "l4",
-                    "text": "<a>"
+                    "text": "⁦<a>⁩"
                   },
                   {
                     "id": "l5",
-                    "text": "<img>"
+                    "text": "⁦<img>⁩"
                   }
                 ],
                 "right": [
@@ -1196,7 +1196,7 @@ const m14: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "الوسم <img> يحتاج وسم نهاية </img>.",
+                "prompt": "الوسم ⁦<img>⁩ يحتاج وسم نهاية ⁦</img>⁩.",
                 "answer": false,
                 "feedback": {
                   "explanation": "img وسم بلا محتوى وبلا وسم نهاية، مثل br: كل شيء في خصائصه."
@@ -1260,24 +1260,24 @@ const m14: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "<ul>"
+                    "text": "⁦<ul>⁩"
                   },
                   {
                     "id": "o2",
-                    "text": "<ol>",
+                    "text": "⁦<ol>⁩",
                     "correct": true
                   },
                   {
                     "id": "o3",
-                    "text": "<li> وحده"
+                    "text": "⁦<li>⁩ وحده"
                   },
                   {
                     "id": "o4",
-                    "text": "<p>"
+                    "text": "⁦<p>⁩"
                   }
                 ],
                 "feedback": {
-                  "explanation": "عندما الترتيب مهم نستعمل القائمة المرقّمة ol."
+                  "explanation": "عندما يكون الترتيب مهمًّا نستعمل القائمة المرقّمة ol."
                 }
               },
               "origin": "teacher-enrichment"

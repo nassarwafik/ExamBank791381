@@ -85,17 +85,17 @@ const m15: ContentModule = {
               ],
               "rows": [
                 [
-                  "<table>",
+                  "⁦<table>⁩",
                   "table",
                   "الجدول كله"
                 ],
                 [
-                  "<tr>",
+                  "⁦<tr>⁩",
                   "table row",
                   "صف واحد"
                 ],
                 [
-                  "<td>",
+                  "⁦<td>⁩",
                   "table data",
                   "خلية واحدة، فيها معلومة واحدة"
                 ]
@@ -175,7 +175,7 @@ const m15: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "جدول فيه 3 صفوف، وفي كل صف 4 خلايا. كم وسم <td> فيه؟",
+                "prompt": "جدول فيه 3 صفوف، وفي كل صف 4 خلايا. كم وسم ⁦<td>⁩ فيه؟",
                 "options": [
                   {
                     "id": "o1",
@@ -248,14 +248,14 @@ const m15: ContentModule = {
               ],
               "rows": [
                 [
-                  "<th>",
+                  "⁦<th>⁩",
                   "table header",
                   "خلية عنوان لعمود: تظهر غامقة وفي الوسط"
                 ],
                 [
-                  "<caption>",
+                  "⁦<caption>⁩",
                   "caption",
-                  "عنوان الجدول كله. يُكتب مباشرة بعد <table>"
+                  "عنوان الجدول كله. يُكتب مباشرة بعد ⁦<table>⁩"
                 ]
               ],
               "origin": "teacher-enrichment"
@@ -375,8 +375,8 @@ const m15: ContentModule = {
                 ],
                 "intro": "أضف إلى الجدول بنكًا ثالثًا: الرمز 12، الاسم «بنك هبوعليم»، البلدة «عرابة».",
                 "hints": [
-                  "الصف الجديد يُكتب بعد آخر </tr> وقبل </table>.",
-                  "الصف: <tr> ثم ثلاث خلايا <td>…</td> ثم </tr>."
+                  "الصف الجديد يُكتب بعد آخر ⁦</tr>⁩ وقبل ⁦</table>⁩.",
+                  "الصف: ⁦<tr>⁩ ثم ثلاث خلايا ⁦<td>…</td>⁩ ثم ⁦</tr>⁩."
                 ]
               },
               "fallback": {
@@ -460,19 +460,19 @@ const m15: ContentModule = {
               "rows": [
                 [
                   "الجدول كله",
-                  "<table>"
+                  "⁦<table>⁩"
                 ],
                 [
                   "اسم الحقل (العمود)",
-                  "<th>"
+                  "⁦<th>⁩"
                 ],
                 [
                   "سجلّ واحد (صف)",
-                  "<tr>"
+                  "⁦<tr>⁩"
                 ],
                 [
                   "قيمة واحدة",
-                  "<td>"
+                  "⁦<td>⁩"
                 ]
               ],
               "origin": "teacher-enrichment"
@@ -573,7 +573,7 @@ const m15: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "استعلام أعاد 5 سجلّات. كم وسم <tr> في جدول HTML الذي يعرضها مع صف عناوين؟",
+                "prompt": "استعلام أعاد 5 سجلّات. كم وسم ⁦<tr>⁩ في جدول HTML الذي يعرضها مع صف عناوين؟",
                 "options": [
                   {
                     "id": "o1",
@@ -731,8 +731,8 @@ const m15: ContentModule = {
                 ],
                 "intro": "اكتب جدولًا فيه: عنوان الجدول «الأشخاص» (caption)، صف عناوين من ثلاث خلايا th (الاسم، العمر، البلدة)، وثلاثة صفوف للسجلّات الثلاثة.",
                 "hints": [
-                  "ابدأ بـ <caption>الأشخاص</caption> مباشرة بعد <table>.",
-                  "صف العناوين: <tr> وفيه ثلاث خلايا <th>. ثم لكل سجلّ: <tr> وفيه ثلاث خلايا <td>."
+                  "ابدأ بـ ⁦<caption>الأشخاص</caption>⁩ مباشرة بعد ⁦<table>⁩.",
+                  "صف العناوين: ⁦<tr>⁩ وفيه ثلاث خلايا ⁦<th>⁩. ثم لكل سجلّ: ⁦<tr>⁩ وفيه ثلاث خلايا ⁦<td>⁩."
                 ]
               },
               "fallback": {
@@ -785,23 +785,23 @@ const m15: ContentModule = {
                 "left": [
                   {
                     "id": "l1",
-                    "text": "<table>"
+                    "text": "⁦<table>⁩"
                   },
                   {
                     "id": "l2",
-                    "text": "<tr>"
+                    "text": "⁦<tr>⁩"
                   },
                   {
                     "id": "l3",
-                    "text": "<td>"
+                    "text": "⁦<td>⁩"
                   },
                   {
                     "id": "l4",
-                    "text": "<th>"
+                    "text": "⁦<th>⁩"
                   },
                   {
                     "id": "l5",
-                    "text": "<caption>"
+                    "text": "⁦<caption>⁩"
                   }
                 ],
                 "right": [
@@ -856,20 +856,20 @@ const m15: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "<table> واحدًا"
+                    "text": "⁦<table>⁩ واحدًا"
                   },
                   {
                     "id": "o2",
-                    "text": "صفًّا واحدًا <tr>",
+                    "text": "صفًّا واحدًا ⁦<tr>⁩",
                     "correct": true
                   },
                   {
                     "id": "o3",
-                    "text": "خلية واحدة <td>"
+                    "text": "خلية واحدة ⁦<td>⁩"
                   },
                   {
                     "id": "o4",
-                    "text": "<caption> واحدًا"
+                    "text": "⁦<caption>⁩ واحدًا"
                   }
                 ],
                 "feedback": {
@@ -891,7 +891,7 @@ const m15: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "الخلية <td> تُكتب مباشرة داخل <table>، بلا <tr>.",
+                "prompt": "الخلية ⁦<td>⁩ تُكتب مباشرة داخل ⁦<table>⁩، بلا ⁦<tr>⁩.",
                 "answer": false,
                 "feedback": {
                   "explanation": "الخلية دائمًا داخل صف: table ثم tr ثم td."
@@ -916,20 +916,20 @@ const m15: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "في <caption>"
+                    "text": "في ⁦<caption>⁩"
                   },
                   {
                     "id": "o2",
-                    "text": "في <td> في آخر صف"
+                    "text": "في ⁦<td>⁩ في آخر صف"
                   },
                   {
                     "id": "o3",
-                    "text": "في خلايا <th> في أول صف",
+                    "text": "في خلايا ⁦<th>⁩ في أول صف",
                     "correct": true
                   },
                   {
                     "id": "o4",
-                    "text": "في <title>"
+                    "text": "في ⁦<title>⁩"
                   }
                 ],
                 "feedback": {
@@ -955,23 +955,23 @@ const m15: ContentModule = {
                 "items": [
                   {
                     "id": "s5",
-                    "text": "</table>"
+                    "text": "⁦</table>⁩"
                   },
                   {
                     "id": "s4",
-                    "text": "صفوف المعطيات: <tr> وفيها خلايا <td>"
+                    "text": "صفوف المعطيات: ⁦<tr>⁩ وفيها خلايا ⁦<td>⁩"
                   },
                   {
                     "id": "s3",
-                    "text": "صف العناوين: <tr> وفيه خلايا <th>"
+                    "text": "صف العناوين: ⁦<tr>⁩ وفيه خلايا ⁦<th>⁩"
                   },
                   {
                     "id": "s2",
-                    "text": "<caption> عنوان الجدول"
+                    "text": "⁦<caption>⁩ عنوان الجدول"
                   },
                   {
                     "id": "s1",
-                    "text": "<table>"
+                    "text": "⁦<table>⁩"
                   }
                 ],
                 "order": [

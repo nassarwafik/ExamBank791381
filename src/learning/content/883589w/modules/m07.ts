@@ -123,7 +123,7 @@ const m07: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": ". والمحرّر يبدأ من القاعدة الأصلية مع كل تغيير في النص، فلا تخف: السجلّ لا يُضاف مرتين، ولا شيء ينكسر."
+                  "text": ". والمحرّر يبدأ من قاعدة البيانات الأصلية مع كل تغيير في النص، فلا تخف: السجلّ لا يُضاف مرتين، ولا شيء ينكسر."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -247,7 +247,7 @@ const m07: ContentModule = {
                 "intro": "أضف إلى جدول Persons شخصًا: رقم الهوية 012345678، الاسم الأول نور، اسم العائلة منصور، العمر 19، البلدة طمرة.",
                 "hints": [
                   "رقم الهوية نص: بين علامتَي اقتباس. العمر عدد: بلا اقتباس.",
-                  "النص العربي يسبقه N: N'نور'"
+                  "النص العربي يسبقه ⁦N⁩: ⁦N'نور'⁩"
                 ]
               },
               "fallback": {
@@ -533,7 +533,7 @@ const m07: ContentModule = {
               "items": [
                 {
                   "id": "i1",
-                  "term": "UPDATE",
+                  "term": "⁦UPDATE⁩",
                   "text": [
                     {
                       "text": "اسم الجدول الذي نعدّل فيه."
@@ -542,7 +542,7 @@ const m07: ContentModule = {
                 },
                 {
                   "id": "i2",
-                  "term": "SET",
+                  "term": "⁦SET⁩",
                   "text": [
                     {
                       "text": "العمود وقيمته الجديدة. لأكثر من عمود: فاصلة بينها."
@@ -551,7 +551,7 @@ const m07: ContentModule = {
                 },
                 {
                   "id": "i3",
-                  "term": "WHERE",
+                  "term": "⁦WHERE⁩",
                   "text": [
                     {
                       "text": "أي سجلّ",
@@ -971,7 +971,7 @@ const m07: ContentModule = {
               "type": "simulation",
               "simulationType": "sql-editor",
               "version": 1,
-              "title": "مهمة: احذف شيكات لم تُصرف قديمة",
+              "title": "مهمة: احذف الشيكات القديمة التي لم تُصرف",
               "capabilities": {
                 "fullscreen": true,
                 "reset": true,
@@ -999,14 +999,14 @@ const m07: ContentModule = {
                     "feature": "where"
                   }
                 ],
-                "intro": "احذف من جدول cheque الشيكات التي لم تُصرف (repay = 0) وتاريخها قبل 2025-01-01.",
+                "intro": "احذف من جدول cheque الشيكات التي لم تُصرف ⁦(repay = 0)⁩ وتاريخها قبل 2025-01-01.",
                 "hints": [
                   "الأمر كما هو يحذف كل الشيكات!",
-                  "شرطان معًا: repay = 0 AND chequeDate < '2025-01-01'"
+                  "شرطان معًا: ⁦repay = 0 AND chequeDate < '2025-01-01'⁩"
                 ]
               },
               "fallback": {
-                "text": "مهمة SQL تفاعلية على قاعدة البيانات ChequeDB: احذف من جدول cheque الشيكات التي لم تُصرف (repay = 0) وتاريخها قبل 2025-01-01."
+                "text": "مهمة SQL تفاعلية على قاعدة البيانات ChequeDB: احذف من جدول cheque الشيكات التي لم تُصرف ⁦(repay = 0)⁩ وتاريخها قبل 2025-01-01."
               },
               "origin": "teacher-enrichment"
             }
@@ -1152,7 +1152,7 @@ const m07: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "ordering",
-                "prompt": "نريد إضافة بنك جديد، وشخص جديد، ثم شيك كتبه هذا الشخص من هذا البنك. رتّب الأوامر.",
+                "prompt": "نريد إضافة بنك جديد، ثم شخص جديد، ثم شيك كتبه هذا الشخص من هذا البنك. رتّب الأوامر.",
                 "items": [
                   {
                     "id": "s3",
@@ -1212,7 +1212,7 @@ const m07: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "المفتاح الأجنبي يحمي الترابط: لا شيك بلا بنكه."
+                  "explanation": "المفتاح الأجنبي يحمي الترابط: لا شيك يشير إلى بنك غير موجود."
                 }
               },
               "origin": "teacher-enrichment"

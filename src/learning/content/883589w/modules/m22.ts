@@ -10,7 +10,7 @@ const m22: ContentModule = {
   "id": "883589w-m22",
   "title": "4.5 صفحة تناسب الهاتف",
   "shortTitle": "صفحة للهاتف",
-  "description": "كيف نجعل الصفحة نفسها تناسب شاشة الحاسوب وشاشة الهاتف: السطر viewport، العرض المرن بالنسبة المئوية و max-width، صور لا تخرج من الشاشة، وقاعدة @media واحدة تحوّل الصف إلى عمود.",
+  "description": "كيف نجعل الصفحة نفسها تناسب شاشة الحاسوب وشاشة الهاتف: السطر viewport، العرض المرن بالنسبة المئوية و max-width، صور لا تخرج من الشاشة، وقاعدة ⁦@media⁩ واحدة تحوّل الصف إلى عمود.",
   "order": 22,
   "lessons": [
     {
@@ -161,7 +161,7 @@ const m22: ContentModule = {
               "items": [
                 {
                   "id": "i1",
-                  "term": "width=device-width",
+                  "term": "⁦width=device-width⁩",
                   "text": [
                     {
                       "text": "عرض الصفحة = عرض شاشة الجهاز."
@@ -170,7 +170,7 @@ const m22: ContentModule = {
                 },
                 {
                   "id": "i2",
-                  "term": "initial-scale=1",
+                  "term": "⁦initial-scale=1⁩",
                   "text": [
                     {
                       "text": "بلا تكبير ولا تصغير عند فتح الصفحة."
@@ -237,13 +237,13 @@ const m22: ContentModule = {
               ],
               "rows": [
                 [
-                  "width: 700px;",
-                  "width: 90%; مع max-width: 700px;",
+                  "⁦width: 700px;⁩",
+                  "⁦width: 90%;⁩ مع ⁦max-width: 700px;⁩",
                   "الصندوق يأخذ 90% من الشاشة مهما كان عرضها، ولا يزيد عن 700 بكسل على الشاشة الواسعة"
                 ],
                 [
                   "صورة بعرضها الأصلي",
-                  "img { max-width: 100%; height: auto; }",
+                  "⁦img { max-width: 100%; height: auto; }⁩",
                   "الصورة لا تصير أعرض من الصندوق الذي هي فيه، وارتفاعها يتبع عرضها"
                 ]
               ],
@@ -350,8 +350,8 @@ const m22: ContentModule = {
                 ],
                 "intro": "الصفحة مكتوبة بعرض ثابت. أضف السطر viewport في head، واجعل عرض الصندوق 90% مع أكبر عرض 600px، وامنع الصورة من الخروج من الصندوق.",
                 "hints": [
-                  "السطر في index.html داخل <head>: <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
-                  "في style.css: غيّر width إلى 90% وأضف max-width: 600px; ثم قاعدة جديدة: img { max-width: 100%; height: auto; }"
+                  "السطر في index.html داخل ⁦<head>: <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">⁩",
+                  "في style.css: غيّر width إلى 90% وأضف ⁦max-width: 600px;⁩ ثم قاعدة جديدة: ⁦img { max-width: 100%; height: auto; }⁩"
                 ]
               },
               "fallback": {
@@ -365,7 +365,7 @@ const m22: ContentModule = {
     },
     {
       "id": "883589w-m22-l02",
-      "title": "قاعدة للشاشات الصغيرة: @media",
+      "title": "قاعدة للشاشات الصغيرة: ⁦@media⁩",
       "order": 2,
       "pages": [
         {
@@ -378,7 +378,7 @@ const m22: ContentModule = {
             "pdfPageStart": 124,
             "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
           },
-          "learningObjective": "أن يكتب الطالب قاعدة @media تغيّر التنسيق حين يضيق عرض الشاشة.",
+          "learningObjective": "أن يكتب الطالب قاعدة ⁦@media⁩ تغيّر التنسيق حين يضيق عرض الشاشة.",
           "keywords": [
             "@media",
             "max-width",
@@ -420,7 +420,7 @@ const m22: ContentModule = {
               "id": "m22-l02-p01-b03",
               "type": "callout",
               "kind": "important",
-              "title": "@media",
+              "title": "⁦@media⁩",
               "spans": [
                 {
                   "text": "نكتب بعدها "
@@ -430,7 +430,14 @@ const m22: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " على عرض الشاشة، ثم بين قوسين قواعد "
+                  "text": " على عرض الشاشة، ثم بين القوسين "
+                },
+                {
+                  "text": "{ }",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " قواعد "
                 },
                 {
                   "text": "CSS",
@@ -462,14 +469,21 @@ const m22: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": ": اجعل البطاقات في عمود». لاحظ القوسين: قوسان للقاعدة "
+                  "text": ": اجعل البطاقات في عمود». لاحظ الأقواس "
+                },
+                {
+                  "text": "{ }",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ": زوج للقاعدة "
                 },
                 {
                   "text": "@media",
                   "dir": "ltr"
                 },
                 {
-                  "text": "، وداخلهما قوسان للقاعدة "
+                  "text": "، وداخله زوج للقاعدة "
                 },
                 {
                   "text": ".cards",
@@ -621,11 +635,11 @@ const m22: ContentModule = {
                 },
                 "goals": [
                   {
-                    "label": "في style.css قاعدة @media فيها تنسيق",
+                    "label": "في style.css قاعدة ⁦@media⁩ فيها تنسيق",
                     "check": "media"
                   },
                   {
-                    "label": "داخلها: header يصير عمودًا (flex-direction: column)",
+                    "label": "داخلها: header يصير عمودًا ⁦(flex-direction: column)⁩",
                     "check": "css",
                     "selector": "header",
                     "property": "flex-direction",
@@ -636,14 +650,14 @@ const m22: ContentModule = {
                     "check": "clean"
                   }
                 ],
-                "intro": "أضف في آخر style.css قاعدة @media (max-width: 600px) تجعل header عمودًا (flex-direction: column). ثم اضغط «هاتف» وتأكّد.",
+                "intro": "أضف في آخر style.css قاعدة ⁦@media (max-width: 600px)⁩ تجعل header عمودًا ⁦(flex-direction: column)⁩. ثم اضغط «هاتف» وتأكّد.",
                 "hints": [
-                  "ابدأ بـ @media (max-width: 600px) { ثم اكتب داخلها قاعدة header، وأغلق القوسين.",
-                  "@media (max-width: 600px) { header { flex-direction: column; } }"
+                  "ابدأ بـ ⁦@media (max-width: 600px) {⁩ ثم اكتب داخلها قاعدة header، وأغلق القوسين.",
+                  "⁦@media (max-width: 600px) { header { flex-direction: column; } }⁩"
                 ]
               },
               "fallback": {
-                "text": "مهمة HTML و CSS تفاعلية: أضف في آخر style.css قاعدة @media (max-width: 600px) تجعل header عمودًا (flex-direction: column). ثم اضغط «هاتف» وتأكّد."
+                "text": "مهمة HTML و CSS تفاعلية: أضف في آخر style.css قاعدة ⁦@media (max-width: 600px)⁩ تجعل header عمودًا ⁦(flex-direction: column)⁩. ثم اضغط «هاتف» وتأكّد."
               },
               "origin": "teacher-enrichment"
             },
@@ -927,16 +941,16 @@ const m22: ContentModule = {
                   },
                   {
                     "id": "o2",
-                    "text": "داخل <head> في كل صفحة",
+                    "text": "داخل ⁦<head>⁩ في كل صفحة",
                     "correct": true
                   },
                   {
                     "id": "o3",
-                    "text": "داخل <body>"
+                    "text": "داخل ⁦<body>⁩"
                   },
                   {
                     "id": "o4",
-                    "text": "في قاعدة @media"
+                    "text": "في قاعدة ⁦@media⁩"
                   }
                 ],
                 "feedback": {
@@ -962,20 +976,20 @@ const m22: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "width: 800px;"
+                    "text": "⁦width: 800px;⁩"
                   },
                   {
                     "id": "o2",
-                    "text": "width: 90%; max-width: 800px;",
+                    "text": "⁦width: 90%; max-width: 800px;⁩",
                     "correct": true
                   },
                   {
                     "id": "o3",
-                    "text": "height: 800px;"
+                    "text": "⁦height: 800px;⁩"
                   },
                   {
                     "id": "o4",
-                    "text": "max-width: 90%; width: 800px;"
+                    "text": "⁦max-width: 90%; width: 800px;⁩"
                   }
                 ],
                 "feedback": {
@@ -1001,11 +1015,11 @@ const m22: ContentModule = {
                 "left": [
                   {
                     "id": "l1",
-                    "text": "img { max-width: 100%; }"
+                    "text": "⁦img { max-width: 100%; }⁩"
                   },
                   {
                     "id": "l2",
-                    "text": "@media (max-width: 600px)"
+                    "text": "⁦@media (max-width: 600px)⁩"
                   },
                   {
                     "id": "l3",
@@ -1059,7 +1073,7 @@ const m22: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "متى تعمل القواعد المكتوبة داخل @media (max-width: 600px) { … }؟",
+                "prompt": "متى تعمل القواعد المكتوبة داخل ⁦@media (max-width: 600px) { … }⁩؟",
                 "options": [
                   {
                     "id": "o1",

@@ -226,7 +226,7 @@ export const HTML_PAGES: readonly EditorTemplate[] = Object.freeze([
   <main>
     <article>
       <h2>البيانات في جداول</h2>
-      <p>قاعدة البيانات العلائقية تحفظ المعلومات في <strong>جداول</strong>. لكل جدول أعمدة، ولكل سجلّ صفّ.</p>
+      <p>قاعدة البيانات العلائقية تحفظ المعلومات في <strong>جداول</strong>. لكل جدول أعمدة، وكل سجلّ صفّ.</p>
       <figure>
         <img src="images/cheque.png" alt="شيك">
         <figcaption>كل شيك سجلّ في الجدول cheque.</figcaption>

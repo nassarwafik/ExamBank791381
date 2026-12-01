@@ -12,6 +12,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { COURSE, UNITS } from "./web-course/index.mjs";
+import { plain } from "./web-course/dsl.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pad = n => String(n).padStart(2, "0");
@@ -36,7 +37,7 @@ export function buildCourse() {
     const lessons = u.lessons.map((l, li) => {
       const lid = mid + "-l" + pad(li + 1);
       return {
-        id: COURSE.id + "-" + lid, title: l.title, order: li + 1,
+        id: COURSE.id + "-" + lid, title: plain(l.title), order: li + 1,
         pages: l.pages.map((p, pi) => {
           const pid = lid + "-p" + pad(pi + 1);
           pageNo++;
@@ -47,14 +48,14 @@ export function buildCourse() {
           });
           return {
             // the material is written for the project (no source book): the «page» of the source is this page's own number
-            id: COURSE.id + "-" + pid, title: p.title, order: pi + 1, source: { kind: "book", sourceId: COURSE.id, pdfPageStart: pageNo, sourceNote: COURSE.sourceNote },
-            ...(p.layout ? { layout: p.layout } : {}), ...(p.objective ? { learningObjective: p.objective } : {}),
+            id: COURSE.id + "-" + pid, title: plain(p.title), order: pi + 1, source: { kind: "book", sourceId: COURSE.id, pdfPageStart: pageNo, sourceNote: COURSE.sourceNote },
+            ...(p.layout ? { layout: p.layout } : {}), ...(p.objective ? { learningObjective: plain(p.objective) } : {}),
             ...(p.keywords ? { keywords: p.keywords } : {}), blocks,
           };
         }),
       };
     });
-    modules.push({ id: COURSE.id + "-" + mid, title: u.title, ...(u.short ? { shortTitle: u.short } : {}), ...(u.description ? { description: u.description } : {}), order: ui + 1, lessons });
+    modules.push({ id: COURSE.id + "-" + mid, title: plain(u.title), ...(u.short ? { shortTitle: plain(u.short) } : {}), ...(u.description ? { description: plain(u.description) } : {}), order: ui + 1, lessons });
   });
   return { modules, raw };
 }
