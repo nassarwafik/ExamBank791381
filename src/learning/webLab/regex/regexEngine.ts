@@ -11,13 +11,16 @@
 
 export type RegexError = { message: string; at: number };
 type CharTest = (c: string) => boolean;
-type Node =
+/** A piece of the pattern. `src` = its own text in the pattern (for «شرح التعبير»). */
+export type RegexNode = Node;
+type Node = (
   | { t: "char"; test: CharTest }
   | { t: "seq"; items: Node[] }
   | { t: "alt"; options: Node[] }
   | { t: "group"; body: Node }
   | { t: "repeat"; body: Node; min: number; max: number; lazy: boolean }
-  | { t: "start" } | { t: "end" } | { t: "boundary"; not: boolean };
+  | { t: "start" } | { t: "end" } | { t: "boundary"; not: boolean }
+) & { src?: string };
 
 export const REGEX_PATTERN_MAX = 200;
 export const REGEX_VALUE_MAX = 120;
@@ -92,7 +95,15 @@ export function parseRegex(source: string): { ok: true; node: Node } | { ok: fal
     return { t: "char", test: negate ? ch => !any(ch) : any };
   }
 
+  const mark = <N extends Node>(n: N, start: number): N => { n.src = source.slice(start, i); return n; };
+
   function readAtom(): Node | null {
+    const start = i;
+    const n = readAtomRaw();
+    return n && mark(n, start);
+  }
+
+  function readAtomRaw(): Node | null {
     const c = peek();
     if (c === undefined) return null;   // the end of the pattern
     switch (c) {
@@ -147,23 +158,26 @@ export function parseRegex(source: string): { ok: true; node: Node } | { ok: fal
       }
     }
     if (min < 0) return atom;
+    const repeatStart = at;
     if (atom.t === "start" || atom.t === "end" || atom.t === "boundary") fail("لا معنى لتكرار ^ أو $ أو \\b.", at);
     let lazy = false;
     if (peek() === "?") { lazy = true; i++; }
     if (peek() === "*" || peek() === "+" || (peek() === "?" && lazy) || (peek() === "{" && /^\{\d+(,\d*)?\}/.test(source.slice(i)))) fail("تكراران متتاليان. ضع التكرار مرة واحدة بعد الشيء الذي يُكرَّر.");
-    return { t: "repeat", body: atom, min, max, lazy };
+    return mark({ t: "repeat", body: atom, min, max, lazy }, repeatStart);
   }
 
   function readSeq(): Node {
+    const start = i;
     const items: Node[] = [];
     for (;;) { const n = readQuantified(); if (!n) break; items.push(n); }
-    return items.length === 1 ? items[0] : { t: "seq", items };
+    return items.length === 1 ? items[0] : mark({ t: "seq", items }, start);
   }
 
   function readAlt(): Node {
+    const start = i;
     const options = [readSeq()];
     while (peek() === "|") { i++; options.push(readSeq()); }
-    return options.length === 1 ? options[0] : { t: "alt", options };
+    return options.length === 1 ? options[0] : mark({ t: "alt", options }, start);
   }
 
   try {

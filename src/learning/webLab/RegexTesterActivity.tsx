@@ -66,7 +66,7 @@ function withCode(text: string): ReactNode {
 }
 
 /** Each value with its verdict. `want` (a task's goal): whether it should be accepted — the row says if the pattern got it right. */
-function Lines({ lines, want }: { lines: RegexLine[]; want?: boolean }) {
+export function Lines({ lines, want }: { lines: RegexLine[]; want?: boolean }) {
   return (
     <ul className="weblab-regex-lines">
       {lines.map((l, i) => {

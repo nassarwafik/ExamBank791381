@@ -13,6 +13,9 @@
 //     follows the typing (a form lesson relies on it);
 //   • the book's tool bar: the three editors open as free editors, the result follows the typing, the text is kept as a draft on
 //     this device and read back after a reload; the web tool draws in the same sandboxed frame;
+//   • «محرّر Regex» (WL-R, §18) at 1280 and 390 (touch): its first example passes every test, a weaker pattern fails one, a template
+//     loads a pattern with its tests, quick insert writes at the caret, the explanation and the C# / HTML forms are there, a
+//     runaway pattern is stopped (the page stays responsive), the work is kept after a reload, and nothing scrolls sideways;
 //   • a question at the end of a sub-chapter is judged by the REAL server.
 //
 // Tools are measuring instruments, not project dependencies: PLAYWRIGHT_CORE_DIR (or the global `playwright`), CHROMIUM_PATH.
@@ -350,6 +353,51 @@ for (const [label, viewport, touch] of [["1280", { width: 1280, height: 900 }, f
   check(seen >= 150, "templates (" + label + "): after a press the styled page is in view in the tool's panel (" + Math.round(seen) + "px of it)");
   check(await overflow() <= 1, "templates (" + label + "): no horizontal scroll with the web templates open");
   await shot(web, "wl-t-web-" + label);
+  await ctx.close();
+}
+
+console.log("«محرّر Regex» in the tool bar (WL-R, §18)");
+for (const [label, viewport, touch] of [["1280", { width: 1280, height: 900 }, false], ["390", { width: 390, height: 844 }, true]]) {
+  const { ctx, page } = await session(viewport, touch);
+  await open(page, pageIds[0]);
+  const bar = page.getByTestId("student-tools-button");
+  await bar.waitFor({ timeout: 20000 });
+  const openRegex = async () => { if (!(await page.getByRole("button", { name: "محرّر Regex", exact: true }).count())) await bar.click(); await page.getByRole("button", { name: "محرّر Regex", exact: true }).first().click(); };
+  await openRegex();
+  const rx = page.getByTestId("tool-panel-regexEditor");
+  const scoreOf = () => rx.getByTestId("regex-score").textContent();
+  await rx.getByTestId("regex-score").waitFor({ timeout: 20000 });
+  check((await scoreOf()) === "✓ التعبير اجتاز كل الاختبارات: 5 من 5.", "regex (" + label + "): the first example passes every test");
+  const input = rx.locator("input.weblab-regex-input");
+  await input.fill("05\\d{7}");
+  await page.waitForTimeout(200);
+  check((await scoreOf()).startsWith("اجتاز التعبير 4 من 5"), "regex (" + label + "): a weaker pattern fails one test");
+  const d = rx.getByTestId("weblab-templates");
+  await d.locator("summary").click();
+  await d.locator('[data-template="regex:date"]').click();
+  await page.waitForTimeout(200);
+  check((await input.inputValue()) === "^(0[1-9]|[12]\\d|3[01])/(0[1-9]|1[0-2])/\\d{4}$" && (await scoreOf()) === "✓ التعبير اجتاز كل الاختبارات: 5 من 5.", "regex (" + label + "): a template loads a pattern with its tests, all passing");
+  check(await rx.locator(".stt-regex-explain-code").count() >= 4, "regex (" + label + "): the pattern is explained piece by piece");
+  check((await rx.locator(".stt-regex-code pre").first().textContent()).startsWith("Regex.IsMatch(value, @\""), "regex (" + label + "): the C# form is there");
+  await input.fill("^$");
+  await input.evaluate(el => el.setSelectionRange(1, 1));
+  await rx.getByRole("button", { name: "أدرج \\d: رقم" }).click();
+  check((await input.inputValue()) === "^\\d$", "regex (" + label + "): quick insert writes at the caret");
+  const t0 = Date.now();
+  await input.fill("(a+)+$");
+  await rx.locator("textarea.weblab-regex-values").first().fill("a".repeat(30) + "b");
+  await page.waitForTimeout(300);
+  check((await rx.locator(".weblab-regex-verdict").first().textContent()).includes("بلا نهاية") && Date.now() - t0 < 5000, "regex (" + label + "): a runaway pattern is stopped and the page answers (" + (Date.now() - t0) + "ms)");
+  await input.fill("^\\d{7}$");
+  await page.waitForTimeout(200);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  check(overflow <= 1, "regex (" + label + "): no horizontal scroll (" + overflow + "px)");
+  await shot(rx, "wl-r-regex-" + label);
+  await page.reload();
+  await bar.waitFor({ timeout: 20000 });
+  await openRegex();
+  await rx.locator("input.weblab-regex-input").waitFor({ timeout: 20000 });
+  check((await rx.locator("input.weblab-regex-input").inputValue()) === "^\\d{7}$", "regex (" + label + "): the work is kept on this device after a reload");
   await ctx.close();
 }
 

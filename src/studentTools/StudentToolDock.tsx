@@ -39,6 +39,7 @@ const DiagramEditorTool = lazy(() => import("./DiagramEditorTool"));
 const SqlEditorTool = lazy(() => import("./SqlEditorTool"));
 const XmlEditorTool = lazy(() => import("./XmlEditorTool"));
 const WebEditorTool = lazy(() => import("./WebEditorTool"));
+const RegexEditorTool = lazy(() => import("./RegexEditorTool"));
 // DG21 — «أرفق بالاستمارة» from the book's diagram editor (a student's book only): its own chunk, fetched on the first attach.
 const BookDiagramAttach = lazy(() => import("../projects/examForm/BookDiagramAttach"));
 /** DG1 — the diagram editor keeps a draft (the last diagram of each kind) in a BOOK only. */
@@ -74,10 +75,10 @@ type Incoming = { draft: LabDraft; seq: number };
 /** V27a: a book example handed to the C# editor (a new number each time). */
 type CSharpIncoming = BookProgram & { seq: number };
 type CSharpRun = { runner?: CSharpToolRunner; draftKey?: string; keeper?: ColumnsKeeper; bookColumns?: BookTraceColumns };
-const XWIDE_TOOLS: ReadonlySet<StudentToolId> = new Set(["csharpEditor", "automataLab", "networkLab", "diagramEditor", "sqlEditor", "xmlEditor", "webEditor"]);
+const XWIDE_TOOLS: ReadonlySet<StudentToolId> = new Set(["csharpEditor", "automataLab", "networkLab", "diagramEditor", "sqlEditor", "xmlEditor", "webEditor", "regexEditor"]);
 /** Phase E1 (owner request) — the tools whose panel can fill the screen («ملء الشاشة»), as the course's «وضع العرض» does. */
-const FULLSCREEN_TOOLS: ReadonlySet<StudentToolId> = new Set(["csharpEditor", "automataLab", "networkLab", "diagramEditor", "sqlEditor", "xmlEditor", "webEditor"]);
-const WIDE_TOOLS: ReadonlySet<StudentToolId> = new Set(["graphPlotter", "scratchPad", "formulaSheet", "asciiTable", "truthTable", "periodicTable", "csharpEditor", "automataLab", "networkLab", "diagramEditor", "sqlEditor", "xmlEditor", "webEditor"]);
+const FULLSCREEN_TOOLS: ReadonlySet<StudentToolId> = new Set(["csharpEditor", "automataLab", "networkLab", "diagramEditor", "sqlEditor", "xmlEditor", "webEditor", "regexEditor"]);
+const WIDE_TOOLS: ReadonlySet<StudentToolId> = new Set(["graphPlotter", "scratchPad", "formulaSheet", "asciiTable", "truthTable", "periodicTable", "csharpEditor", "automataLab", "networkLab", "diagramEditor", "sqlEditor", "xmlEditor", "webEditor", "regexEditor"]);
 
 class ToolBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
@@ -136,6 +137,7 @@ function ToolBody({ tool, csharp, full = false, incoming, csIncoming, book = fal
     case "sqlEditor": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل محرّر SQL…</p>}><SqlEditorTool full={full} draft={book} /></Suspense>;
     case "xmlEditor": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل محرّر XML…</p>}><XmlEditorTool full={full} draft={book} /></Suspense>;
     case "webEditor": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل محرّر HTML و CSS…</p>}><WebEditorTool full={full} draft={book} /></Suspense>;
+    case "regexEditor": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل محرّر Regex…</p>}><RegexEditorTool full={full} draft={book} /></Suspense>;
     default: return null;
   }
 }

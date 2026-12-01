@@ -27,9 +27,10 @@ export const STUDENT_TOOLS_VERSION = 1 as const;
 // DG1 — the diagram editor «محرّر المخططات» (docs/enterprise-diagram-editor-design.md), added additively in the same way.
 // WL — the SQL, XML and HTML + CSS editors of the course «883589W» (docs/enterprise-883589-web-languages-plan.md §14), added additively
 // in the same way.
+// WL-R — «محرّر Regex» of the same course (§18), added additively in the same way.
 export const STUDENT_TOOL_IDS = ["calculator", "baseConverter", "graphPlotter", "ipv4Calculator", "formulaSheet", "scratchPad",
   "asciiTable", "bitwiseCalculator", "truthTable", "unitConverter", "periodicTable", "placeValueBoxes", "hexBinaryTable", "csharpEditor",
-  "automataLab", "networkLab", "diagramEditor", "sqlEditor", "xmlEditor", "webEditor"] as const;
+  "automataLab", "networkLab", "diagramEditor", "sqlEditor", "xmlEditor", "webEditor", "regexEditor"] as const;
 export type StudentToolId = (typeof STUDENT_TOOL_IDS)[number];
 
 export const NUMBER_BASES = [2, 8, 10, 16] as const;
@@ -110,9 +111,13 @@ export type DiagramEditorToolV1 = { id: "diagramEditor" };
 export type SqlEditorToolV1 = { id: "sqlEditor" };
 export type XmlEditorToolV1 = { id: "xmlEditor" };
 export type WebEditorToolV1 = { id: "webEditor" };
+/** WL-R — «محرّر Regex»: the learner writes a validation pattern and tests it on values to accept and values to reject; the pattern is read
+ *  and matched by the simulator's own engine with a step budget (never compiled by the browser). Nothing executed as code, sent, stored
+ *  on the server or graded. No options in v1. */
+export type RegexEditorToolV1 = { id: "regexEditor" };
 export type StudentToolConfigV1 = CalculatorToolV1 | BaseConverterToolV1 | GraphPlotterToolV1 | Ipv4CalculatorToolV1 | FormulaSheetToolV1 | ScratchPadToolV1
   | AsciiTableToolV1 | BitwiseCalculatorToolV1 | TruthTableToolV1 | UnitConverterToolV1 | PeriodicTableToolV1 | PlaceValueBoxesToolV1 | HexBinaryTableToolV1
-  | CSharpEditorToolV1 | AutomataLabToolV1 | NetworkLabToolV1 | DiagramEditorToolV1 | SqlEditorToolV1 | XmlEditorToolV1 | WebEditorToolV1;
+  | CSharpEditorToolV1 | AutomataLabToolV1 | NetworkLabToolV1 | DiagramEditorToolV1 | SqlEditorToolV1 | XmlEditorToolV1 | WebEditorToolV1 | RegexEditorToolV1;
 
 export type StudentToolsSectionOverrideV1 = { disabled: StudentToolId[] };
 export type StudentToolsSpecV1 = {
@@ -154,7 +159,7 @@ export function defaultStudentToolConfig(id: StudentToolId): StudentToolConfigV1
     case "hexBinaryTable": return { id, showDecimal: true };
     case "csharpEditor": return { id, allowRun: false };   // exams: always write only; a book's teacher may switch running on
     case "automataLab": return { id, kinds: [...AUTOMATA_LAB_KINDS] };
-    case "networkLab": case "diagramEditor": case "sqlEditor": case "xmlEditor": case "webEditor": return { id };   // no options
+    case "networkLab": case "diagramEditor": case "sqlEditor": case "xmlEditor": case "webEditor": case "regexEditor": return { id };   // no options
   }
 }
 
@@ -180,7 +185,8 @@ const TOOL_KEYS: Record<StudentToolId, readonly string[]> = {
   diagramEditor: ID_ONLY,
   sqlEditor: ID_ONLY,
   xmlEditor: ID_ONLY,
-  webEditor: ID_ONLY
+  webEditor: ID_ONLY,
+  regexEditor: ID_ONLY
 };
 
 const hasControlOrBidi = (s: string): boolean => hasControlChar(s) || /[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/.test(s);
@@ -358,6 +364,7 @@ function readTool(raw: unknown, path: string, add: Add, issues: readonly Student
     case "sqlEditor":
     case "xmlEditor":
     case "webEditor":
+    case "regexEditor":
       value = { id };
       break;
   }
@@ -445,8 +452,10 @@ export function projectStudentToolsForStudent(raw: unknown): StudentToolsSpecV1 
  * student where the delivery context is "training" (an exam covered or published as «تدريب», a unit's self-study practice) or
  * "homework" (an ordinary assignment: its cover names no type) — and in a course book, which has no delivery context and does not
  * pass through here. In an official exam, and whenever the context cannot be read, they are withheld.
+ * WL-R — «محرّر Regex» joins them (owner request 2026-12-01: «اجعله تدريبي»): it tells whether a value fits a pattern, so in an exam
+ * it would check the answer to «اكتب تعبيرًا نمطيًا لـ …».
  */
-export const EXAM_EXCLUDED_TOOL_IDS: readonly StudentToolId[] = Object.freeze(["sqlEditor", "xmlEditor", "webEditor"] as StudentToolId[]);
+export const EXAM_EXCLUDED_TOOL_IDS: readonly StudentToolId[] = Object.freeze(["sqlEditor", "xmlEditor", "webEditor", "regexEditor"] as StudentToolId[]);
 export const isExamExcludedTool = (id: StudentToolId): boolean => EXAM_EXCLUDED_TOOL_IDS.includes(id);
 
 /**

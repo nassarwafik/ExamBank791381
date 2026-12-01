@@ -8,6 +8,7 @@
 export const SQL_DRAFT_KEY = "eb.sqlEditor.draft.v1";
 export const XML_DRAFT_KEY = "eb.xmlEditor.draft.v1";
 export const WEB_DRAFT_KEY = "eb.webEditor.draft.v1";
+export const REGEX_DRAFT_KEY = "eb.regexEditor.draft.v1";
 
 const storage = (): Storage | null => { try { return typeof localStorage === "undefined" ? null : localStorage; } catch { return null; } };
 
@@ -37,3 +38,19 @@ export function writeFilesDraft(key: string, files: { html: string; css: string 
   try { if (files.html.length <= max && files.css.length <= max) storage()?.setItem(key, JSON.stringify({ html: files.html, css: files.css })); } catch { /* as above */ }
 }
 export function clearDraft(key: string): void { try { storage()?.removeItem(key); } catch { /* as above */ } }
+
+/** WL-R — the Regex editor's work: the pattern and its two test lists (one value per line). Each no longer than `max`, or null. */
+export type RegexDraft = { pattern: string; accept: string; reject: string };
+export function readRegexDraft(key: string, max: number): RegexDraft | null {
+  try {
+    const raw = storage()?.getItem(key);
+    if (typeof raw !== "string") return null;
+    const v = JSON.parse(raw) as Record<string, unknown> | null;
+    if (!v || typeof v !== "object" || Array.isArray(v) || Object.keys(v).some(k => k !== "pattern" && k !== "accept" && k !== "reject")) return null;
+    const ok = (x: unknown): x is string => typeof x === "string" && x.length <= max;
+    return ok(v.pattern) && ok(v.accept) && ok(v.reject) ? { pattern: v.pattern, accept: v.accept, reject: v.reject } : null;
+  } catch { return null; }
+}
+export function writeRegexDraft(key: string, d: RegexDraft, max: number): void {
+  try { if ([d.pattern, d.accept, d.reject].every(x => x.length <= max)) storage()?.setItem(key, JSON.stringify({ pattern: d.pattern, accept: d.accept, reject: d.reject })); } catch { /* as above */ }
+}

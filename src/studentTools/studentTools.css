@@ -212,3 +212,25 @@
 .stt-tpl-note { font-size: var(--eb-fs-12); color: var(--eb-text-secondary); }
 .stt-tpl-flag { font-weight: var(--eb-fw-semibold); color: var(--eb-danger-tx); }
 .stt-tpl-status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--eb-space-2); margin: 0; font-size: var(--eb-fs-13); }
+
+/* WL-R — «محرّر Regex»: quick-insert pieces, the two test lists side by side on a wide panel, the explanation and the code */
+.stt-regex-pieces { display: flex; flex-wrap: wrap; gap: var(--eb-space-1); }
+.stt-regex-piece { display: inline-flex; align-items: center; gap: 6px; min-block-size: 44px; padding: 2px var(--eb-space-2); font: inherit; font-size: var(--eb-fs-12); color: var(--eb-text);
+  background: var(--eb-surface-2); border: 1px solid var(--eb-border); border-radius: var(--eb-pill); cursor: pointer; }
+.stt-regex-piece:hover { border-color: var(--eb-primary); }
+.stt-regex-piece:focus-visible { outline: 2px solid var(--eb-primary); outline-offset: 2px; }
+.stt-regex-piece-code { font-family: var(--eb-font-mono); font-size: var(--eb-fs-14); font-weight: var(--eb-fw-bold); color: var(--eb-primary-strong); }
+.stt-regex-piece-label { color: var(--eb-text-secondary); }
+.stt-regex-tests { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--eb-space-3); min-width: 0; }
+@container (min-width: 640px) { .stt-regex-tests { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.stt-regex { container-type: inline-size; }
+.stt-regex-max { font-weight: normal; color: var(--eb-text-secondary); }
+.stt-regex-pieces-list { margin: 0; padding-inline-start: 18px; display: flex; flex-direction: column; gap: 4px; font-size: var(--eb-fs-14); line-height: var(--eb-lh-body); }
+.stt-regex-pieces-list .stt-regex-pieces-list { margin-block-start: 4px; border-inline-start: 1px dashed var(--eb-border); }
+.stt-regex-explain-code { display: inline-block; min-inline-size: 2.2em; margin-inline-end: var(--eb-space-2); padding: 0 6px; border-radius: 4px; background: var(--eb-surface-2); color: var(--eb-primary-strong); font-weight: var(--eb-fw-bold); }
+.stt-regex-code-title { margin: var(--eb-space-2) 0 4px; font-size: var(--eb-fs-13); color: var(--eb-text-secondary); }
+.stt-regex-code-row { display: flex; gap: var(--eb-space-2); align-items: flex-start; min-width: 0; }
+.stt-regex-code-row pre { flex: 1 1 auto; min-width: 0; }
+/* a narrow panel (a phone): the quick-insert pieces in one row that scrolls inside its own box, so the tests stay near */
+@container (max-width: 520px) { .stt-regex-pieces { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; padding-block-end: 4px; }
+  .stt-regex-piece { flex: 0 0 auto; } }

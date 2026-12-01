@@ -13,7 +13,7 @@ const { studentToolsForContext, EXAM_EXCLUDED_TOOL_IDS } = require_("../src/lib/
 // "homework" (an ordinary assignment: its cover names no type, or it has no cover). In an official exam, and whenever the context
 // cannot be read, they are withheld; every other tool is untouched.
 
-const EDITORS = [{ id: "sqlEditor" }, { id: "xmlEditor" }, { id: "webEditor" }];
+const EDITORS = [{ id: "sqlEditor" }, { id: "xmlEditor" }, { id: "webEditor" }, { id: "regexEditor" }];   // WL-R added «محرّر Regex»
 const CALC = { id: "calculator", variant: "scientific", angleUnit: "deg" };
 const spec = (tools, extra = {}) => ({ version: 1, tools, ...extra });
 const exam = (cover, studentTools) => ({
@@ -26,21 +26,21 @@ const TRAINING = { enabled: true, activityType: "training" }, EXAM = { enabled: 
 const ids = out => (out.studentTools ? out.studentTools.tools.map(t => t.id) : null);
 const a = (examSnapshot, extra = {}) => ({ assignmentId: "A1", title: "واجب", instructions: "", examSnapshot, ...extra });
 
-describe("the three editors are named, and nothing else", () => {
-  it("EXAM_EXCLUDED_TOOL_IDS", () => { expect([...EXAM_EXCLUDED_TOOL_IDS]).toEqual(["sqlEditor", "xmlEditor", "webEditor"]); });
+describe("the editors are named (the three, and «محرّر Regex» since WL-R), and nothing else", () => {
+  it("EXAM_EXCLUDED_TOOL_IDS", () => { expect([...EXAM_EXCLUDED_TOOL_IDS]).toEqual(["sqlEditor", "xmlEditor", "webEditor", "regexEditor"]); });
 });
 
 describe("the student copy of the started exam", () => {
   it("a training keeps the three editors", () => {
-    expect(ids(sanitizeExamForStudent(exam(TRAINING, spec([...EDITORS, CALC]))))).toEqual(["sqlEditor", "xmlEditor", "webEditor", "calculator"]);
+    expect(ids(sanitizeExamForStudent(exam(TRAINING, spec([...EDITORS, CALC]))))).toEqual(["sqlEditor", "xmlEditor", "webEditor", "regexEditor", "calculator"]);
   });
   it("an official exam loses them and keeps every other tool", () => {
     expect(ids(sanitizeExamForStudent(exam(EXAM, spec([...EDITORS, CALC]))))).toEqual(["calculator"]);
   });
   it("an ordinary assignment (the cover names no type, or there is no cover) keeps them", () => {
-    expect(ids(sanitizeExamForStudent(exam(PLAIN, spec([...EDITORS, CALC]))))).toEqual(["sqlEditor", "xmlEditor", "webEditor", "calculator"]);
-    expect(ids(sanitizeExamForStudent(exam(undefined, spec([...EDITORS, CALC]))))).toEqual(["sqlEditor", "xmlEditor", "webEditor", "calculator"]);
-    expect(ids(sanitizeExamForStudent(exam(null, spec(EDITORS))))).toEqual(["sqlEditor", "xmlEditor", "webEditor"]);
+    expect(ids(sanitizeExamForStudent(exam(PLAIN, spec([...EDITORS, CALC]))))).toEqual(["sqlEditor", "xmlEditor", "webEditor", "regexEditor", "calculator"]);
+    expect(ids(sanitizeExamForStudent(exam(undefined, spec([...EDITORS, CALC]))))).toEqual(["sqlEditor", "xmlEditor", "webEditor", "regexEditor", "calculator"]);
+    expect(ids(sanitizeExamForStudent(exam(null, spec(EDITORS))))).toEqual(["sqlEditor", "xmlEditor", "webEditor", "regexEditor"]);
   });
   it("a cover that cannot be read is the strictest: withheld", () => {
     for (const cover of ["training", "homework", 5, [], { enabled: true, activityType: "Training" }, { enabled: true, activityType: "practice" }, { enabled: true, activityType: "homework" }, { enabled: true, activityType: null }]) {
@@ -62,8 +62,8 @@ describe("the student copy of the started exam", () => {
     // a library item published as «امتحان» whose cover says «تدريب»: an exam
     expect(ids(sanitizeExamForStudent(exam(TRAINING, spec([...EDITORS, CALC])), { activityContext: "exam" }))).toEqual(["calculator"]);
     // self-study practice of a unit: a training, whatever the cover says
-    expect(ids(sanitizeExamForStudent(exam(EXAM, spec(EDITORS)), { activityContext: "training" }))).toEqual(["sqlEditor", "xmlEditor", "webEditor"]);
-    expect(ids(studentExam(exam(PLAIN, spec(EDITORS)), null, { activityContext: "training" }))).toEqual(["sqlEditor", "xmlEditor", "webEditor"]);
+    expect(ids(sanitizeExamForStudent(exam(EXAM, spec(EDITORS)), { activityContext: "training" }))).toEqual(["sqlEditor", "xmlEditor", "webEditor", "regexEditor"]);
+    expect(ids(studentExam(exam(PLAIN, spec(EDITORS)), null, { activityContext: "training" }))).toEqual(["sqlEditor", "xmlEditor", "webEditor", "regexEditor"]);
     expect(ids(studentExam(exam(TRAINING, spec([...EDITORS, CALC])), null, { activityContext: "exam" }))).toEqual(["calculator"]);
     // an ordinary assignment made from a library item published as «امتحان»: an exam
     expect(ids(studentExam(exam(PLAIN, spec([...EDITORS, CALC])), null, { activityContext: "exam" }))).toEqual(["calculator"]);
@@ -74,13 +74,13 @@ describe("the student copy of the started exam", () => {
 
 describe("the start screen (before the attempt begins) announces the same tools", () => {
   it("training and ordinary assignment: the three editors; exam: without them", () => {
-    expect(ids(preStartAssignment(a(exam(TRAINING, spec([...EDITORS, CALC]))), true, "continuous").exam)).toEqual(["sqlEditor", "xmlEditor", "webEditor", "calculator"]);
+    expect(ids(preStartAssignment(a(exam(TRAINING, spec([...EDITORS, CALC]))), true, "continuous").exam)).toEqual(["sqlEditor", "xmlEditor", "webEditor", "regexEditor", "calculator"]);
     expect(ids(preStartAssignment(a(exam(EXAM, spec([...EDITORS, CALC]))), true, "continuous").exam)).toEqual(["calculator"]);
-    expect(ids(preStartAssignment(a(exam(PLAIN, spec([...EDITORS, CALC]))), false, "continuous").exam)).toEqual(["sqlEditor", "xmlEditor", "webEditor", "calculator"]);
+    expect(ids(preStartAssignment(a(exam(PLAIN, spec([...EDITORS, CALC]))), false, "continuous").exam)).toEqual(["sqlEditor", "xmlEditor", "webEditor", "regexEditor", "calculator"]);
     expect("studentTools" in preStartAssignment(a(exam(EXAM, spec(EDITORS))), true, "continuous").exam).toBe(false);
   });
   it("the assignment's server-stamped context wins there too", () => {
-    expect(ids(preStartAssignment(a(exam(EXAM, spec(EDITORS)), { activityContext: "training" }), true, "continuous").exam)).toEqual(["sqlEditor", "xmlEditor", "webEditor"]);
+    expect(ids(preStartAssignment(a(exam(EXAM, spec(EDITORS)), { activityContext: "training" }), true, "continuous").exam)).toEqual(["sqlEditor", "xmlEditor", "webEditor", "regexEditor"]);
     expect("studentTools" in preStartAssignment(a(exam(TRAINING, spec(EDITORS)), { activityContext: "exam" }), true, "continuous").exam).toBe(false);
     expect("studentTools" in preStartAssignment(a(exam(PLAIN, spec(EDITORS)), { activityContext: "exam" }), true, "continuous").exam).toBe(false);
   });
@@ -110,7 +110,10 @@ describe("the finalization gate tells the teacher — a warning, never a block",
     expect(w.map(i => i.severity)).toEqual(["warning"]);
     expect(w[0].message).toContain("محرّر SQL");
     expect(w[0].message).toContain("ليست للامتحانات");
-    expect(messages(exam(EXAM, spec(EDITORS))).length).toBe(3);
+    expect(messages(exam(EXAM, spec(EDITORS))).length).toBe(4);
+    const rx = messages(exam(EXAM, spec([{ id: "regexEditor" }, CALC])));
+    expect(rx.length).toBe(1);
+    expect(rx[0].message).toContain("محرّر Regex");
   });
   it("a training and an ordinary assignment are not warned, and neither is an exam without these tools", () => {
     expect(messages(exam(TRAINING, spec(EDITORS)))).toEqual([]);

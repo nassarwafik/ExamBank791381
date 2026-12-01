@@ -68,10 +68,10 @@ export const COURSE_STUDENT_TOOLS: Readonly<Record<string, StudentToolsSpecV1>> 
   },
   // 883589W (WL) — the project's languages: the course's three editors as FREE editors (owner request 2026-12-01: the SQL, XML and
   // HTML + CSS editors in the book's tool bar too, not only inside the lessons), then the diagram editor for the book's ERD / DFD, a
-  // scratch pad and a calculator.
+  // scratch pad and a calculator. WL-R (owner request 2026-12-01) — «محرّر Regex» after the three editors (chapter 6.1, validation).
   "883589w": {
     version: 1,
-    tools: [{ id: "sqlEditor" }, { id: "xmlEditor" }, { id: "webEditor" }, { ...diagramEditor }, { ...scratchPad }, { ...calculator }]
+    tools: [{ id: "sqlEditor" }, { id: "xmlEditor" }, { id: "webEditor" }, { id: "regexEditor" }, { ...diagramEditor }, { ...scratchPad }, { ...calculator }]
   }
 });
 

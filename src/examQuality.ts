@@ -34,7 +34,7 @@ export type StructuredIssue = {
 
 // WL-X — the names of the tools that are not for an exam, in the gate's message (this module is compiled into the server build, where the
 // display catalog is not: the three names are repeated here, and a test pins them equal to the catalog's labels).
-const EXAM_EXCLUDED_TOOL_LABELS: Record<string, string> = { sqlEditor: "محرّر SQL", xmlEditor: "محرّر XML", webEditor: "محرّر HTML و CSS" };
+const EXAM_EXCLUDED_TOOL_LABELS: Record<string, string> = { sqlEditor: "محرّر SQL", xmlEditor: "محرّر XML", webEditor: "محرّر HTML و CSS", regexEditor: "محرّر Regex" };
 
 type Add = (severity: Severity, code: string, message: string, extra?: { sectionId?: string; questionId?: string }) => void;
 type Where = { sectionId?: string; questionId?: string };

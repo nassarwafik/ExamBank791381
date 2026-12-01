@@ -29,8 +29,8 @@ const code = (root: HTMLElement) => (root.querySelector("textarea.weblab-code-in
 
 describe("the contract", () => {
   it("adds the three editors to version 1 additively, with no options", () => {
-    expect(STUDENT_TOOL_IDS.slice(-3)).toEqual([...IDS]);
-    expect(STUDENT_TOOL_IDS.length).toBe(20);
+    expect(STUDENT_TOOL_IDS.slice(-4, -1)).toEqual([...IDS]);
+    expect(STUDENT_TOOL_IDS.length).toBe(21);   // + «محرّر Regex» after them (WL-R, regexTool.wl.test.tsx)
     for (const id of IDS) {
       expect(defaultStudentToolConfig(id)).toEqual({ id });
       expect(validateStudentTools({ version: 1, tools: [{ id }] })).toEqual({ ok: true, value: { version: 1, tools: [{ id }] }, issues: [] });
@@ -48,7 +48,7 @@ describe("the contract", () => {
 
 describe("the book «883589W» offers them", () => {
   it("first in its bar, before the diagram editor, the scratch pad and the calculator", () => {
-    expect(courseStudentTools("883589w")!.tools.map(t => t.id)).toEqual(["sqlEditor", "xmlEditor", "webEditor", "diagramEditor", "scratchPad", "calculator"]);
+    expect(courseStudentTools("883589w")!.tools.map(t => t.id)).toEqual(["sqlEditor", "xmlEditor", "webEditor", "regexEditor", "diagramEditor", "scratchPad", "calculator"]);
     expect(validateStudentTools(courseStudentTools("883589w")).ok).toBe(true);
     for (const c of ["791381", "899371", "899271", "899271d", "791283"]) expect(courseStudentTools(c)!.tools.some(t => (IDS as readonly string[]).includes(t.id)), c).toBe(false);
   });
