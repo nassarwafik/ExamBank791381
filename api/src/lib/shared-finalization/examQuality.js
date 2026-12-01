@@ -17,7 +17,7 @@ const compositeQuestion_1 = require("./compositeQuestion");
 const presentationModel_1 = require("./presentation/presentationModel");
 const richContentModel_1 = require("./richContent/richContentModel");
 const studentToolsSpec_1 = require("./studentTools/studentToolsSpec");
-const EXAM_EXCLUDED_TOOL_LABELS = { sqlEditor: "محرّر SQL", xmlEditor: "محرّر XML", webEditor: "محرّر HTML و CSS" };
+const EXAM_EXCLUDED_TOOL_LABELS = { sqlEditor: "محرّر SQL", xmlEditor: "محرّر XML", webEditor: "محرّر HTML و CSS", regexEditor: "محرّر Regex" };
 const num = (v) => {
     const n = Number(v);
     return Number.isFinite(n) ? n : NaN;

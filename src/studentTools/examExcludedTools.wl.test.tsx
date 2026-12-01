@@ -23,8 +23,8 @@ import { validateStructuredExam } from "../examQuality";
 import { toSafePreviewExam } from "../examPreviewModel";
 
 afterEach(cleanup);
-const NAMES = ["محرّر SQL", "محرّر XML", "محرّر HTML و CSS"];
-const EDITORS: StudentToolsSpecV1 = { version: 1, tools: [{ id: "sqlEditor" }, { id: "xmlEditor" }, { id: "webEditor" }] };
+const NAMES = ["محرّر SQL", "محرّر XML", "محرّر HTML و CSS", "محرّر Regex"];
+const EDITORS: StudentToolsSpecV1 = { version: 1, tools: [{ id: "sqlEditor" }, { id: "xmlEditor" }, { id: "webEditor" }, { id: "regexEditor" }] };
 const box = (name: string) => screen.getByRole("checkbox", { name: new RegExp("^" + name) }) as HTMLInputElement;
 const mount = (value: unknown, props: { officialExam?: boolean; place?: "exam" | "book" } = {}) => {
   const onChange = vi.fn<(next: StudentToolsSpecV1 | undefined) => void>();
@@ -38,9 +38,9 @@ const exam = (activityType: string | undefined, studentTools: unknown) => ({
 });
 
 describe("the rule", () => {
-  it("names exactly the three editors", () => {
-    expect([...EXAM_EXCLUDED_TOOL_IDS]).toEqual(["sqlEditor", "xmlEditor", "webEditor"]);
-    expect(STUDENT_TOOL_IDS.filter(isExamExcludedTool)).toEqual(["sqlEditor", "xmlEditor", "webEditor"]);
+  it("names exactly the three editors and «محرّر Regex» (WL-R)", () => {
+    expect([...EXAM_EXCLUDED_TOOL_IDS]).toEqual(["sqlEditor", "xmlEditor", "webEditor", "regexEditor"]);
+    expect(STUDENT_TOOL_IDS.filter(isExamExcludedTool)).toEqual(["sqlEditor", "xmlEditor", "webEditor", "regexEditor"]);
   });
   it("keeps them in a training and in an ordinary assignment, and withholds them anywhere else", () => {
     const spec: StudentToolsSpecV1 = { version: 1, tools: [{ id: "sqlEditor" }, { id: "scratchPad", drawing: true }] };
@@ -60,7 +60,7 @@ describe("the Builder's «أدوات الطالب» panel", () => {
     for (const name of NAMES) expect(box(name).disabled, name).toBe(true);
     expect(box("آلة حاسبة").disabled).toBe(false);
     expect(screen.getByTestId("tool-not-in-exam-sqlEditor").textContent).toBe("هذه الأداة ليست للامتحانات، ولا تُفعَّل في امتحان رسمي. تُستعمل في التدريب والوظيفة: غيّر نوع النشاط في الغلاف إلى «تدريب».");
-    expect(screen.getAllByText("ليست للامتحانات").length).toBe(3);
+    expect(screen.getAllByText("ليست للامتحانات").length).toBe(4);
     fireEvent.click(box("محرّر SQL"));
     expect(m.onChange).not.toHaveBeenCalled();
   });
@@ -68,7 +68,7 @@ describe("the Builder's «أدوات الطالب» panel", () => {
     const m = mount(undefined);
     for (const name of NAMES) expect(box(name).disabled, name).toBe(false);
     expect(screen.queryByTestId("tool-not-in-exam-sqlEditor")).toBeNull();
-    expect(screen.getAllByText("ليست للامتحانات").length).toBe(3);   // the badge is always there in an exam's panel: the teacher knows before changing the type
+    expect(screen.getAllByText("ليست للامتحانات").length).toBe(4);   // the badge is always there in an exam's panel: the teacher knows before changing the type
     fireEvent.click(box("محرّر SQL"));
     expect(m.last()).toEqual({ version: 1, tools: [{ id: "sqlEditor" }] });
   });
@@ -126,7 +126,7 @@ describe("the quality gate and the teacher's preview", () => {
   const warnings = (e: unknown) => validateStructuredExam(e as never).filter(i => i.code === "STUDENT_TOOLS_NOT_IN_EXAM");
   it("warns — never blocks — in an official exam, with the tool's own name", () => {
     const w = warnings(exam("exam", EDITORS));
-    expect(w.map(i => i.severity)).toEqual(["warning", "warning", "warning"]);
+    expect(w.map(i => i.severity)).toEqual(["warning", "warning", "warning", "warning"]);
     NAMES.forEach((name, i) => expect(w[i].message).toBe("أدوات الطالب: «" + name + "» ليست للامتحانات، ولن تظهر للطلاب في هذا الامتحان. تظهر في التدريب والوظيفة: غيّر نوع النشاط في الغلاف إلى «تدريب»."));
     expect(warnings(exam(undefined, EDITORS))).toEqual([]);    // an ordinary assignment: its cover names no type
     expect(warnings(exam("none", EDITORS))).toEqual([]);       // … or it has no cover

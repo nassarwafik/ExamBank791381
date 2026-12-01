@@ -59,6 +59,7 @@ function questionType(q: Record<string, unknown>): string {
 // (the SQL words are matched in CAPITALS only: «where» and «update» are ordinary English words)
 const SQL_TERMS = /\b(SELECT|INSERT\s+INTO|DELETE\s+FROM|CREATE\s+TABLE|GROUP\s+BY|ORDER\s+BY|(?:INNER|LEFT)\s+JOIN)\b|\bSQL\b|استعلام/;
 const XML_TERMS = /\bXML\b|<\?xml|<\/[A-Za-z][\w.-]*>/i;
+const REGEX_TERMS = /\b(Regex|RegExp|IsMatch)\b|تعبير(?:ًا)? نمطي|pattern=|\\d\{/i;
 const WEB_TERMS = /\b(HTML|CSS)\b|<\/?(html|head|body|h[1-6]|p|div|span|table|tr|td|th|ul|ol|li|a|img|form|input|label|header|nav|main|section|footer|style)\b/i;
 
 export function questionRiskFor(tool: StudentToolId, q: unknown): boolean {
@@ -85,6 +86,7 @@ export function questionRiskFor(tool: StudentToolId, q: unknown): boolean {
     case "sqlEditor": return SQL_TERMS.test(text);
     case "xmlEditor": return XML_TERMS.test(text);
     case "webEditor": return WEB_TERMS.test(text);
+    case "regexEditor": return REGEX_TERMS.test(text);
   }
 }
 

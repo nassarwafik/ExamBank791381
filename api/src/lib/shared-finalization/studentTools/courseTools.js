@@ -52,7 +52,7 @@ exports.COURSE_STUDENT_TOOLS = Object.freeze({
     },
     "883589w": {
         version: 1,
-        tools: [{ id: "sqlEditor" }, { id: "xmlEditor" }, { id: "webEditor" }, { ...diagramEditor }, { ...scratchPad }, { ...calculator }]
+        tools: [{ id: "sqlEditor" }, { id: "xmlEditor" }, { id: "webEditor" }, { id: "regexEditor" }, { ...diagramEditor }, { ...scratchPad }, { ...calculator }]
     }
 });
 function courseStudentTools(courseId) {

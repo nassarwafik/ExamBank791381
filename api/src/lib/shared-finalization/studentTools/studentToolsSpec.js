@@ -16,7 +16,7 @@ const richContentModel_1 = require("../richContent/richContentModel");
 exports.STUDENT_TOOLS_VERSION = 1;
 exports.STUDENT_TOOL_IDS = ["calculator", "baseConverter", "graphPlotter", "ipv4Calculator", "formulaSheet", "scratchPad",
     "asciiTable", "bitwiseCalculator", "truthTable", "unitConverter", "periodicTable", "placeValueBoxes", "hexBinaryTable", "csharpEditor",
-    "automataLab", "networkLab", "diagramEditor", "sqlEditor", "xmlEditor", "webEditor"];
+    "automataLab", "networkLab", "diagramEditor", "sqlEditor", "xmlEditor", "webEditor", "regexEditor"];
 exports.NUMBER_BASES = [2, 8, 10, 16];
 exports.GRAPH_MAX_FUNCTIONS_LIMIT = 3;
 exports.BIT_WIDTH_OPTIONS = [8, 16, 32];
@@ -70,7 +70,8 @@ function defaultStudentToolConfig(id) {
         case "diagramEditor":
         case "sqlEditor":
         case "xmlEditor":
-        case "webEditor": return { id };
+        case "webEditor":
+        case "regexEditor": return { id };
     }
 }
 const ID_ONLY = ["id"];
@@ -94,7 +95,8 @@ const TOOL_KEYS = {
     diagramEditor: ID_ONLY,
     sqlEditor: ID_ONLY,
     xmlEditor: ID_ONLY,
-    webEditor: ID_ONLY
+    webEditor: ID_ONLY,
+    regexEditor: ID_ONLY
 };
 const hasControlOrBidi = (s) => hasControlChar(s) || /[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/.test(s);
 function utf8Length(s) {
@@ -346,6 +348,7 @@ function readTool(raw, path, add, issues) {
         case "sqlEditor":
         case "xmlEditor":
         case "webEditor":
+        case "regexEditor":
             value = { id };
             break;
     }
@@ -446,7 +449,7 @@ function projectStudentToolsForStudent(raw) {
         return undefined;
     return v.value;
 }
-exports.EXAM_EXCLUDED_TOOL_IDS = Object.freeze(["sqlEditor", "xmlEditor", "webEditor"]);
+exports.EXAM_EXCLUDED_TOOL_IDS = Object.freeze(["sqlEditor", "xmlEditor", "webEditor", "regexEditor"]);
 const isExamExcludedTool = (id) => exports.EXAM_EXCLUDED_TOOL_IDS.includes(id);
 exports.isExamExcludedTool = isExamExcludedTool;
 function studentToolsForContext(spec, context) {
