@@ -126,8 +126,11 @@ describe("production registry is an exact allowlist", () => {
       { kind: "interactive-diagram", key: "ds-figure", versions: [1] }, // DS-A1 — a drawing of the structures written as data
       { kind: "guided", key: "ds-solution", versions: [1] },            // DS-A3 — the «الحل» button and its solution window
       { kind: "interactive-diagram", key: "hw-part-3d", versions: [1] }, // HW-A1 — a computer part as a 3D model to explore (791283)
+      { kind: "simulation", key: "sql-editor", versions: [1] },         // WL — the SQL editor on the training database (883589W)
+      { kind: "simulation", key: "xml-editor", versions: [1] },         // WL — the XML editor: well-formedness, tree, table
+      { kind: "simulation", key: "web-editor", versions: [1] },         // WL — the HTML + CSS editor with a sandboxed preview
     ]);
-    expect(productionActivityRegistry.size).toBe(27);   // 27 since «ابنِ الشبكة» (network-build)
+    expect(productionActivityRegistry.size).toBe(30);   // 30 since the three learning editors (WL)
     expect(productionActivityRegistry.list().filter(e => /cli/i.test(e.key)).map(e => e.key)).toEqual(["cli-terminal"]);
     expect(productionActivityRegistry.list().some(e => /vlan|subnet-calc/i.test(e.key))).toBe(false);
   });
@@ -142,6 +145,9 @@ describe("production registry is an exact allowlist", () => {
   });
   it("the Reader follow-up IPv6 compressor is reached only through a static string-literal import thunk (its own chunk)", () => {
     expect(engine).toContain('import("./Ipv6CompressSimulator")');
+  });
+  it("the three learning editors (WL) are reached only through static string-literal import thunks (a chunk each)", () => {
+    for (const name of ["SqlEditorActivity", "XmlEditorActivity", "WebEditorActivity"]) expect(engine).toContain(`import("../webLab/${name}")`);
   });
 });
 
