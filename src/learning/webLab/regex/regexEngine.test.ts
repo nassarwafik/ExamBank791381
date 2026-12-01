@@ -81,6 +81,9 @@ describe("regex exercise — strict config, goals", () => {
     expect(runRegexExercise(c, "^05\\d{8}$", []).goals).toEqual([true, true]);
     expect(runRegexExercise(c, "05\\d{8}", []).goals).toEqual([true, false]);
     expect(runRegexExercise(c, "05", []).done).toBe(false);
+    // a value the pattern could not finish («slow») is never a met goal — not even a «reject» one
+    const slow = readRegexConfig({ ...task, goals: [{ label: "يرفض", check: "rejects", values: ["a".repeat(30) + "b"] }] })!;
+    expect(runRegexExercise(slow, "(a+)+$", []).goals).toEqual([false]);
     const broken = runRegexExercise(c, "(05", []);
     expect(broken.error).toBeDefined();
     expect(broken.goals).toEqual([false, false]);
