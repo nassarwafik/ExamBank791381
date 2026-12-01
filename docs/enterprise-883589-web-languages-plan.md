@@ -441,6 +441,47 @@ DTD / XSD، برمجة DOM. في HTML/CSS — JavaScript، `grid`، الحركا
 `scripts/web-course/web-course.proof.test.ts` يثبت كل وحدة كما كُتبت: كل مثال «جرّب» يعمل فعلًا (أو هو معلَّم «خطأ مقصود» ويُظهر
 خطأ فعلًا)، **حلّ كل مهمة يحقّق كل أهدافها ونصّ البداية لا يحقّقها**، والنص العربي في SQL مكتوب دائمًا `N'…'`.
 
+### الإثبات
+
+**اختبارات جديدة (Vitest):** محرّك SQL 136 · تمارين SQL (القارئ الصارم والأهداف) 10 · XML 65 · HTML/CSS 47 · المحرّرات عبر المضيف
+الحقيقي 18 · إثبات الوحدات الـ23 كما كُتبت 139 · تسجيل المادة 10.
+
+**طفرات (22، كل واحدة وحدها على مجموعات المحرّرات، والملف يُعاد بايتًا ببايت بتحقق SHA-256):** 22 مقتولة، 0 ناجية، 0 مهلة. الطفرة M19
+**نجت في التشغيل الأول** (لم يكن على قارئ إعدادات SQL اختبار يثبت رفضه لمفتاح مجهول في إعداد صالح)؛ أُضيف
+`sqlExercise.test.ts` فقُتلت.
+
+| # | الطفرة | النتيجة | قتلها (أول اختبار) |
+|---|---|---|---|
+| M1 | المعاينة تُبقي `<script>` | مقتولة | removes every way to run a script or to leave the frame |
+| M2 | خصائص `on…` تبقى | مقتولة | الاختبار نفسه |
+| M3 | السياسة تسمح بصور من أي مكان | مقتولة | the policy allows nothing but inline styles and data: pictures |
+| M4 | وسم السياسة لا يُكتب في `<head>` | مقتولة | writes the policy first … |
+| M5 | بلا `<base target="_blank">` | مقتولة | writes the policy first … |
+| M6 | عناوين `javascript:` تبقى | مقتولة | removes every way to run a script … |
+| M7 | `meta http-equiv` (refresh) يبقى | مقتولة | removes every way to run a script … |
+| M8 | عنوان صورة خارجي يبقى | مقتولة | writes the policy first … |
+| M9 | خاصية `target` من الطالب تبقى | مقتولة | removes every way to run a script … |
+| M10 | إطار المعاينة `sandbox="allow-scripts"` | مقتولة | draws the page in a fully sandboxed frame written from text … |
+| M11 | المحرّرات تتشارك قاعدة بيانات واحدة | مقتولة | every editor gets its own copy |
+| M12 | المفتاح الأجنبي لا يُفحص | مقتولة | FOREIGN KEY: the parent first … |
+| M13 | `WHERE` تُبقي الصفوف «غير المعروفة» (NULL) | مقتولة | 17 استعلامًا في المقارنة مع SQLite |
+| M14 | الأمر المرفوض يترك تغييراته | مقتولة | types are strict … |
+| M15 | أب له أبناء يُحذف | مقتولة | FOREIGN KEY: the parent first … |
+| M16 | مقارنة النص تفرّق حالة الأحرف | مقتولة | text is compared without regard to letter case … |
+| M17 | `<!DOCTYPE` يُتخطّى بدل أن يُرفض | مقتولة | حالتا DOCTYPE في xmlParse.test |
+| M18 | كيان مجهول يمرّ | مقتولة | `<a>&nbsp;</a>` → غير معروف في XML |
+| M19 | قارئ إعدادات SQL يقبل مفاتيح مجهولة | **نجت ← مقتولة بعد تقوية الاختبار** | refuses anything it does not expect |
+| M20 | هدف «النتيجة» يتجاهل الصفوف | مقتولة | ticks an exercise's goals as they come true … |
+| M21 | قارئ إعدادات XML يقبل مفاتيح مجهولة | مقتولة | reads its config strictly |
+| M22 | قارئ إعدادات الويب يقبل مفاتيح مجهولة | مقتولة | reads its config strictly |
+
+**متصفّح حقيقي** (`scripts/check-883589w-browser-wl.mjs`: Chromium على البناء الإنتاجي والـ API الحقيقي في العملية، معلّم): كل صفحة
+على 1280 و 390px (لمس) — تُفتح، كل محرّر يُحمَّل، لا «غير متوفر»، لا خطأ صفحة، لا تمرير أفقي، وطبقة التلوين تحت النص تمامًا؛ محرّر
+SQL و XML: النتيجة قبل أي ضغطة وتتبع الكتابة، والخطأ بالعربية بسطره؛ محرّر الويب: الإطار `sandbox=""` من نص، و**صفحة عدائية**
+(سكربت، معالج حدث، صورة / ورقة تنسيق / خط خارجية، `meta refresh`، ضغط رابط، إرسال نموذج، `iframe`، `object`): لا شيء يعمل، **الخادم
+لم يستلم أي طلب**، والمعاينة لا تنتقل؛ `:invalid` / `:valid` يتبعان الكتابة؛ وسؤال نهاية فصل يحكم عليه الخادم الحقيقي.
+النتيجة في تقرير التسليم.
+
 ### ما يختلف عن المقترح
 
 | المقترح | المنفَّذ | السبب |
