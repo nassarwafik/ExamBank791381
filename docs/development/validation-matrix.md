@@ -122,6 +122,20 @@ the second one because a mutant that removed the `submittingRef` check from the 
 Mutants: the disarm removed; the disarm moved before the request; the disarm moved to `finally`; the `submittingRef` check
 removed — 4 KILLED.
 
+`src/learning/lab/networkBuild.contract.test.ts`, «book 791381 has the seven exercises of m29 …», timed out once on `main` in the
+Quality Gate after #815 (2026-12-01, `b4dd9060`, attempt 1: `TestTimeoutError: Test timed out in 5000ms`, the case at 5013 ms), with
+a tree byte-identical to the PR head `4667be00` where it had passed (3449 ms for the file). Root cause — the TEST's own work, not
+the product: every case called `allBuilds()`, which awaited the 129 module bodies of every registered course ONE AFTER ANOTHER
+(`await import()` in a loop), and the first case paid the whole load inside its own 5 s. That load grew with the runner's load
+(file 2.8–4.6 s on recent green runs) until it crossed the limit. Reproduced locally under CPU contention (24 busy processes on 4
+cores): the unchanged test's first case took 3426–4922 ms in 7 runs and failed once (5038 ms, the same timeout). Fix: the module
+bodies are loaded ONCE per file, in parallel (`Promise.all`, which keeps the registry's order the first case pins), in a
+`beforeAll` that runs under the default hook timeout (unchanged); every case reads the same list. Under the same contention the
+first case takes 3–39 ms and the whole file 0.85–1.44 s (9 runs, all 17 pass). No assertion and no timeout changed. Mutants on
+the new loader: only the first course read; the modules returned in another order; the filter keeping no exercise — 3 KILLED; a
+module skipped (the last of the list) — SURVIVED, equivalent for today's content (that module holds no «ابنِ الشبكة» exercise,
+and the old loop could not see it either).
+
 ### 4.1 Known capture flake — `studio-home`, the «الموديل» select (visual gate)
 
 The visual gate (`ux-visual-regression-r19b.yml`, `scripts/ux-visual-gate.mjs`) occasionally reports an **undeclared**

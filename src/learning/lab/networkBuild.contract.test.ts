@@ -5,7 +5,7 @@
 //   • the served body keeps ONLY the task (+ serverCheck) — never a check, a feedback text or the solution;
 //   • the judge reads only the network the learner sent: kinds the task does not offer, an invalid network or actions that do not replay
 //     are wrong (with the reason), a missing device fails only its own goals, and the verdict holds booleans only.
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeAll } from "vitest";
 import { validateLearningCourseContent } from "../content/validation";
 import { cloneCourse } from "../content/content.fixtures";
 import type { ContentBlock, ContentModule, NetworkBuildConfig, SimulationBlock } from "../content/types";
@@ -16,14 +16,21 @@ import { COURSE_CONTENT_MODULE_IDS, registeredCourseIds } from "../content/regis
 import { loadBundledModuleContent } from "../content/bundledModules";
 import { readNetworkBuildView } from "./labConfig";
 
-async function allBuilds(): Promise<SimulationBlock[]> {
-  const out: SimulationBlock[] = [];
-  for (const course of registeredCourseIds()) for (const id of COURSE_CONTENT_MODULE_IDS[course] ?? []) {
-    const m: ContentModule = await loadBundledModuleContent(course, id);
-    for (const p of m.lessons.flatMap(l => l.pages)) for (const b of p.blocks) if (b.type === "simulation" && b.simulationType === "network-build") out.push(b);
-  }
-  return out;
+// Every module of every registered course is read, so a new exercise anywhere is caught. Loading them is the slow part of this file
+// (one dynamic import per module, 129 today): it took most of the first case's 5 s on a busy CI runner, and that case timed out once
+// (main b4dd9060). So the modules are loaded ONCE per file, in parallel, before the cases (beforeAll), and every case reads the same
+// list. Promise.all keeps the registry's order, which the first case pins.
+let builds: Promise<SimulationBlock[]> | undefined;
+function allBuilds(): Promise<SimulationBlock[]> {
+  builds ??= (async () => {
+    const ids = registeredCourseIds().flatMap(course => (COURSE_CONTENT_MODULE_IDS[course] ?? []).map(id => [course, id] as const));
+    const modules: ContentModule[] = await Promise.all(ids.map(([course, id]) => loadBundledModuleContent(course, id)));
+    return modules.flatMap(m => m.lessons.flatMap(l => l.pages)).flatMap(p => p.blocks)
+      .filter((b): b is SimulationBlock => b.type === "simulation" && b.simulationType === "network-build");
+  })();
+  return builds;
 }
+beforeAll(async () => { await allBuilds(); });
 const cfg = (b: SimulationBlock) => b.config as unknown as NetworkBuildConfig;
 const keyOf = (b: SimulationBlock) => networkBuildKey(b) as Extract<StudyActivityKey, { kind: "network-build" }>;
 const answer = (config: unknown, actions: unknown[] = []) => ({ kind: "network-build", config, actions });
