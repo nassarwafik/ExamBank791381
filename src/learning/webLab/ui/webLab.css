@@ -32,7 +32,9 @@
 .weblab-t-fn{ color:var(--eb-code-number); }
 .weblab-t-str, .weblab-t-val{ color:var(--eb-code-string); }
 .weblab-t-num, .weblab-t-par{ color:var(--eb-code-number); }
-.weblab-t-com{ color:var(--eb-code-comment); font-style:italic; }
+/* WL-B: a comment is told apart by its colour only — an italic Arabic comment is drawn at another width than the typed text, and the
+   coloured copy would drift from it (measured: 7 px on one line at 390 px) */
+.weblab-t-com{ color:var(--eb-code-comment); }
 .weblab-t-tag{ color:var(--eb-code-keyword); }
 .weblab-t-attr, .weblab-t-prop{ color:var(--eb-code-number); }
 .weblab-t-sel{ color:var(--eb-code-type); }
