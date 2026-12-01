@@ -20,6 +20,9 @@ const { getClassProgramCodes, normalizeProgramCodes, validateProgramCodes } = re
 const { getClassLearningMaterials, setClassLearningCourseModules, removeClassLearningCourse, getVisibleLearningModuleIds, setClassLearningCourseReleases, getReleasedLearningModuleIds } = require("../lib/class-learning-materials");
 const { setClassLearningCourseTools, getClassLearningCourseTools } = require("../lib/class-learning-materials");   // Phase T11
 const { validateBookStudentTools } = require("../lib/shared-finalization/studentTools/studentToolsSpec");   // Phase T11
+const { setClassLearningTraceColumns, getClassLearningTraceColumns } = require("../lib/class-learning-materials");   // Visual lab V27
+const { readExampleSpecs, okExampleKey } = require("../lib/shared-finalization/studentTools/traceTableSpec");   // Visual lab V27
+const { csharpExampleModule } = require("../lib/learning-content");   // Visual lab V27
 const { recordEventSafely } = require("../lib/notification-events");
 const { validateLearningModuleIds, findLearningCourse, courseHasSolutionRelease } = require("../lib/learning-materials-registry");
 // Classes & Students hardening — the classId is a blob-name segment: only the safe-id alphabet is accepted (a value such
@@ -522,6 +525,55 @@ async function handler(request, deps = {}, obs = null) {
         const learningMaterials = getClassLearningMaterials(updated);
         await rec(container, { actor: auth.user?.sub, action: "class.learningMaterials.setReleases", targetType: "class", targetId: classId, targetLabel: String(updated.name || ""),
           details: { courseId, moduleIds: after, opened: after.filter(id => !before.includes(id)), closed: before.filter(id => !after.includes(id)) } });
+        return { status: 200, jsonBody: { ok: true, classId, learningMaterials } };
+      } catch (mutateError) {
+        if (mutateError instanceof StorageConflictError) return { status: 503, jsonBody: { ok: false, error: CONFLICT_MESSAGE } };
+        if (mutateError?.httpStatus) return { status: mutateError.httpStatus, jsonBody: { ok: false, error: mutateError.message } };
+        throw mutateError;
+      }
+    }
+
+    // Visual lab V27 — setLearningTraceColumns: the trace-table columns the class's teacher keeps with ONE C# example of the book
+    // (docs/enterprise-csharp-book-trace-columns.md §2): `example` = "<pageId>/<blockId>", which must be a C# code block of this course's
+    // content; `specs` read by the SAME strict reader as the page (readExampleSpecs), or null to drop them. Only for an ATTACHED course the
+    // teacher may use (P5-A). CAS-protected; archived class → 403; at most 60 examples per book per class. Audited with ids and counts only
+    // (never an expression's text). Same capability as the book's tools (learning.module.release). Nothing about any student is stored.
+    if (action === "setlearningtracecolumns") {
+      const classId = String(body?.classId || "").trim();
+      const courseId = String(body?.courseId || "").trim();
+      const example = body ? body.example : undefined;
+      if (!classId) return { status: 400, jsonBody: { ok: false, error: "classId is required." } };
+      if (!courseId) return { status: 400, jsonBody: { ok: false, error: "courseId is required." } };
+      if (!okExampleKey(example)) return { status: 400, jsonBody: { ok: false, code: "EXAMPLE_INVALID", error: "example is required: \"<pageId>/<blockId>\"." } };
+      const raw = body ? body.specs : undefined;
+      if (raw === undefined) return { status: 400, jsonBody: { ok: false, error: "specs is required (null drops the example's columns)." } };
+      let specs = null;
+      if (raw !== null) {
+        specs = readExampleSpecs(raw);
+        if (!specs) return { status: 400, jsonBody: { ok: false, code: "TRACE_COLUMNS_INVALID", error: "أعمدة جدول التتبّع غير صالحة." } };
+      }
+      const courseDecision = await teacherCourseDecision(container, auth.user, courseId, deps);
+      if (!courseDecision.ok) return courseRefusal(courseDecision, { teacher: true });
+      const course = findLearningCourse(courseId);
+      if (!course || csharpExampleModule(courseId, course.modules.map(m => m.moduleId), example) === null)
+        return { status: 400, jsonBody: { ok: false, code: "EXAMPLE_NOT_FOUND", error: "ليس هذا مثال C# في هذا الكتاب." } };
+      try {
+        let before, after;
+        const updated = await mut(container, CLASS_PREFIX + classId + ".json", current => {
+          if (!current) { const notFound = new Error("الصف غير موجود."); notFound.httpStatus = 404; throw notFound; }
+          if (!learningMaterialsChangeAllowed(current)) { const blocked = new Error("الصف مؤرشف — لا يمكن تعديل مواده التعليمية."); blocked.httpStatus = 403; throw blocked; }
+          if (!getClassLearningMaterials(current).some(e => e.courseId === courseId)) { const unattached = new Error("أضف المادة إلى الصف أولًا."); unattached.httpStatus = 400; throw unattached; }
+          before = getClassLearningTraceColumns(current, courseId)?.[example];
+          let next;
+          try { next = setClassLearningTraceColumns(current, courseId, example, specs); }
+          catch { const full = new Error("بلغت أعمدة الجدول المحفوظة حدّها في هذا الكتاب (60 مثالًا)."); full.httpStatus = 400; throw full; }
+          after = getClassLearningTraceColumns(next, courseId)?.[example];
+          next.updatedAt = new Date().toISOString();
+          return next;
+        });
+        const learningMaterials = getClassLearningMaterials(updated);
+        await rec(container, { actor: auth.user?.sub, action: "class.learningMaterials.setTraceColumns", targetType: "class", targetId: classId, targetLabel: String(updated.name || ""),
+          details: { courseId, example, before: before ? before.length : 0, after: after ? after.length : 0 } });
         return { status: 200, jsonBody: { ok: true, classId, learningMaterials } };
       } catch (mutateError) {
         if (mutateError instanceof StorageConflictError) return { status: 503, jsonBody: { ok: false, error: CONFLICT_MESSAGE } };

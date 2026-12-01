@@ -427,7 +427,7 @@ function renderBlock(block: ContentBlock, ctx: ActivityRenderContext): ReactNode
         </div>
       );
     case "code":
-      return <CodeBlockView block={block} run={ctx.codeRun && ctx.pageId ? { access: ctx.codeRun, courseId: ctx.courseId, pageId: ctx.pageId } : undefined} />;
+      return <CodeBlockView block={block} run={ctx.codeRun && ctx.pageId ? { access: ctx.codeRun, courseId: ctx.courseId, pageId: ctx.pageId } : undefined} pageId={ctx.pageId} />;
     case "diagram":
       return block.src
         ? (

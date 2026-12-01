@@ -433,6 +433,7 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
         <StudentReader
           courseId={readerCourse.courseId}
           bookTools={readerCourse.studentTools}
+          bookColumns={readerCourse.traceColumns}
           allowedModuleIds={readerCourse.modules.map(m => m.moduleId)}
           token={token}
           initialPageId={readerInitialPageId}

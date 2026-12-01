@@ -27,4 +27,37 @@ function loadModuleBody(courseId, moduleId) {
   return entry;
 }
 
-module.exports = { loadModuleBody };
+const EXAMPLES = new Map();   // courseId -> Map("<pageId>/<blockId>" -> moduleId) of its C# code blocks
+/**
+ * Visual lab V27 — the module that holds a C# example of a course (`key` = "<pageId>/<blockId>", ids of the generated content), or null:
+ * the course's module bodies (`moduleIds`, the registry's) are read once, and every `code` block in `csharp` on a page is indexed. A key
+ * that is not such a block — another language, another course, an invented id — is null.
+ */
+function csharpExampleModule(courseId, moduleIds, key) {
+  const c = String(courseId || "").trim();
+  if (!ID.test(c) || typeof key !== "string") return null;
+  if (!EXAMPLES.has(c)) {
+    const index = new Map();
+    for (const m of moduleIds || []) {
+      const body = loadModuleBody(c, m);
+      if (!body) continue;
+      for (const lesson of body.module.lessons) {
+        for (const page of (lesson && Array.isArray(lesson.pages) ? lesson.pages : [])) {
+          const pageId = page && typeof page.id === "string" ? page.id : null;
+          if (!pageId) continue;
+          const walk = node => {
+            if (Array.isArray(node)) { node.forEach(walk); return; }
+            if (!node || typeof node !== "object") return;
+            if (node.type === "code" && node.language === "csharp" && typeof node.id === "string") index.set(pageId + "/" + node.id, m);
+            for (const v of Object.values(node)) if (v && typeof v === "object") walk(v);
+          };
+          walk(page.blocks);
+        }
+      }
+    }
+    EXAMPLES.set(c, index);
+  }
+  return EXAMPLES.get(c).get(key) ?? null;
+}
+
+module.exports = { loadModuleBody, csharpExampleModule };

@@ -11,7 +11,11 @@ export type TraceSpecs = {
   specs: Readonly<Record<string, TraceTableSpec>>;
   /** `lines`: the program the spec is for (its fingerprint keys it on the device); null → the automatic table again. */
   onSpec: (lines: readonly string[], method: string, spec: TraceTableSpec | null) => void;
+  /** V27c: specs held for the program now, NOT kept on the device (the teacher's columns of a book example, as a start). */
+  seed?: (specs: readonly TraceTableSpec[]) => void;
 };
+/** V27c: whether this device keeps specs of the learner's own for this program. */
+export const keptOnDevice = (lines: readonly string[]) => Object.keys(storedFor(programKey(lines))).length > 0;
 const STORE = "labTraceTables";
 const storedFor = (key: string): Record<string, TraceTableSpec> => {
   const found = readDevicePref(STORE, readTraceTableStore)?.programs.find(p => p.key === key);
@@ -34,5 +38,8 @@ export function useTraceSpecs(lines: readonly string[]): TraceSpecs {
       return { key: h.key, specs: next };
     });
   }, []);
-  return { specs, onSpec };
+  const seed = useCallback((list: readonly TraceTableSpec[]) => {
+    setHeld(h => ({ key: h.key, specs: Object.fromEntries(list.map(s => [s.method, s])) }));
+  }, []);
+  return { specs, onSpec, seed };
 }

@@ -5,6 +5,8 @@ import { bookDeviceRunner, isDesktopViewport } from "./deviceCSharpLab";
 import { courseStudentTools } from "./courseTools";
 import { csharpVisualAllowedInBook, validateBookStudentTools } from "./studentToolsSpec";
 import { CSHARP_DRAFT_PREFIX } from "./csharpDrafts";
+import { bookColumnsKeeper } from "./bookTraceColumnsClient";
+import { readBookTraceColumns } from "./traceTableSpec";
 
 // Phase T7 — the course book's tool bar: the course's fixed set (courseTools.ts) in the exam's StudentToolDock. One lazy chunk for
 // the reader, so neither the course table nor the dock adds to the reader's first load; a course without a set renders nothing.
@@ -20,11 +22,17 @@ import { CSHARP_DRAFT_PREFIX } from "./csharpDrafts";
  *  (`allowVisual` of the book's C# editor, which needs running): on the student's own device, desktop only, never in an exam. */
 /** AUTO-A7 — `labHandoff`: the book's «صمّم الآلة» activities can open a copy of the learner's machine in this bar's automata lab. */
 /** DG21 — `formAttachToken`: the STUDENT reader's session, so the book's diagram editor offers «أرفق بالاستمارة» (StudentToolDock). */
-export default function CourseToolDock({ courseId, bookTools, runHeaders, visualRun = false, formAttachToken }: { courseId: string; bookTools?: unknown; runHeaders?: Record<string, string>; visualRun?: boolean; formAttachToken?: string }) {
+/** V27 (docs/enterprise-csharp-book-trace-columns.md) — `bookColumns`: the trace-table columns the class's teacher kept with the book's C#
+ *  examples (the student endpoint delivers them; read strictly, anything malformed is none). In the TEACHER's reader (`visualRun`, set
+ *  there only) the editor offers to keep them for a class instead — the server checks the teacher and decides. */
+export default function CourseToolDock({ courseId, bookTools, runHeaders, visualRun = false, formAttachToken, bookColumns }: { courseId: string; bookTools?: unknown; runHeaders?: Record<string, string>; visualRun?: boolean; formAttachToken?: string; bookColumns?: unknown }) {
   const chosen = bookTools === undefined ? undefined : validateBookStudentTools(bookTools);
   const tools = chosen === undefined ? courseStudentTools(courseId) : chosen.ok && chosen.value.tools.length ? chosen.value : undefined;
   const visual = visualRun || csharpVisualAllowedInBook(tools);
   const runner = useMemo(() => (runHeaders ? (isDesktopViewport() ? bookDeviceRunner(courseId, runHeaders, { visual }) : bookCSharpRunner(runHeaders, courseId)) : undefined), [runHeaders, courseId, visual]);
+  const keeper = useMemo(() => (visualRun && runHeaders ? bookColumnsKeeper(courseId, runHeaders) : undefined), [visualRun, runHeaders, courseId]);   // V27b
+  const columns = useMemo(() => (bookColumns === undefined || visualRun ? undefined : readBookTraceColumns(bookColumns) ?? undefined), [bookColumns, visualRun]);   // V27c
   // CE5: the C# editor's draft on this device, one per book
-  return tools ? <StudentToolDock studentTools={tools} csharpRunner={runner} labHandoff csharpDraftKey={CSHARP_DRAFT_PREFIX + courseId} formAttachToken={formAttachToken} /> : null;
+  return tools ? <StudentToolDock studentTools={tools} csharpRunner={runner} labHandoff csharpDraftKey={CSHARP_DRAFT_PREFIX + courseId} formAttachToken={formAttachToken}
+    csharpKeeper={keeper} csharpBookColumns={columns} /> : null;
 }

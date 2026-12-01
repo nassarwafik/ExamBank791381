@@ -5,6 +5,7 @@ import type { CodeRunAccess } from "../run/runClient";
 import { runnableList } from "../run/runAccess";
 import { traceList, traceSteps, type TraceState } from "../run/traceClient";
 import { solveList, solveRun, solveCheck, solveSolution, type SolveView } from "../run/solveClient";
+import { useCSharpOpener, type BookExample } from "../../studentTools/csharpEditorHandoff";
 
 // 899371 P1 (docs/enterprise-899371-learning-plan.md §13) — the C# program panel of the Reader's `code` block, loaded LAZILY by
 // CodeBlockView only when a page has a C# block (it keeps the tokenizer out of the Reader's first-load graph, budget 40 KB):
@@ -71,7 +72,10 @@ const LINES: ArabicCountForms = { zero: "بلا أسطر", one: "سطر واحد
 const COPIED = "تم نسخ الكود";
 const COPY_FAILED = "تعذّر النسخ، حدّد الكود وانسخه يدويًا";
 
-export default function CSharpCodePanel({ code, run }: { code: string; run?: CodeRunTarget }) {
+/** `place` (V27a): the example's page and block — «افتح في محرر C#» hands a copy of its program to the tool bar's C# editor, while the
+ *  page's tool bar offers one that runs (csharpEditorHandoff.ts). */
+export default function CSharpCodePanel({ code, run, place }: { code: string; run?: CodeRunTarget; place?: BookExample }) {
+  const openInEditor = useCSharpOpener();
   const [status, setStatus] = useState("");
   const runnable = useRunnable(run);
   const [trying, setTrying] = useState(false);
@@ -102,6 +106,8 @@ export default function CSharpCodePanel({ code, run }: { code: string; run?: Cod
         {runnable && run && <button type="button" className="learning-reader-code-copy learning-reader-code-try" aria-expanded={trying} aria-controls={trying ? panelId : undefined} onClick={() => setTrying(t => !t)}>{trying ? "إغلاق التجربة" : "جرّب الكود"}</button>}
         {solve && run && <button type="button" className="learning-reader-code-copy learning-reader-code-solve" aria-expanded={solving} aria-controls={solving ? solvePanelId : undefined} onClick={() => setSolving(v => !v)}>{solving ? "إغلاق المحرر" : "حلّ وافحص"}</button>}
         {traceState && run && <button type="button" className="learning-reader-code-copy learning-reader-code-trace" aria-expanded={watching} aria-controls={watching ? tracePanelId : undefined} title={traceState === "answer-first" ? "بعد أن تجيب عن التمرين" : undefined} onClick={() => setWatching(w => !w)}>{watching ? "إغلاق التنفيذ" : "شاهد التنفيذ خطوة بخطوة"}</button>}
+        {openInEditor && place && <button type="button" className="learning-reader-code-copy learning-reader-code-editor" onClick={() => openInEditor({ source: code, example: place })}
+          title="يفتح نسخة من هذا المثال في محرر C# بصندوق الأدوات، حيث «تشغيل مرئي» وجدول التتبّع">افتح في محرر C#</button>}
         <button type="button" className="learning-reader-code-copy" onClick={copy}>نسخ الكود</button>
       </div>
       <pre className="learning-reader-code" dir="ltr" tabIndex={0} aria-label={"كود C#، " + arabicCount(lineCount, LINES)}>

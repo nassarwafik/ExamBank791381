@@ -3,6 +3,9 @@ import { projectStudentToolsForStudent, enabledToolsForSection, csharpRunAllowed
 import type { LabDraft } from "./automataLab";
 import type { NetLab } from "./networkLab";
 import { provideLabOpener } from "./automataLabHandoff";
+import { provideCSharpOpener, type BookProgram } from "./csharpEditorHandoff";
+import type { ColumnsKeeper } from "./bookTraceColumnsClient";
+import type { BookTraceColumns } from "./traceTableSpec";
 import type { CSharpToolRunner } from "./csharpToolRun";
 import { studentToolCatalogEntry, studentToolHasUi } from "./studentToolsCatalog";
 import CalculatorTool from "./CalculatorTool";
@@ -59,9 +62,14 @@ const NETWORK_LAB_DRAFT_KEY = "eb.networkLab.draft.v1";
 /** `formAttachToken` (DG21, docs/enterprise-diagram-editor-design.md §34): a STUDENT's book reader passes the student's session, so the
  *  book's diagram editor offers «أرفق بالاستمارة» (the picture to an image question of one of the student's project forms; the server
  *  decides). Used only together with `labHandoff` (the book's bar); a teacher's reader and an exam page never pass it. */
-type Props = { studentTools: unknown; sectionId?: string; onToolOpen?: (id: StudentToolId) => void; csharpRunner?: CSharpToolRunner; labHandoff?: boolean; csharpDraftKey?: string; formAttachToken?: string };
+/** V27 — `csharpKeeper` (the teacher's book reader): keep a book example's trace columns for a class; `csharpBookColumns` (a student's book
+ *  reader): the columns the class's teacher kept with the book's examples. Both only with `labHandoff` (the book's bar). */
+type Props = { studentTools: unknown; sectionId?: string; onToolOpen?: (id: StudentToolId) => void; csharpRunner?: CSharpToolRunner; labHandoff?: boolean; csharpDraftKey?: string; formAttachToken?: string;
+  csharpKeeper?: ColumnsKeeper; csharpBookColumns?: BookTraceColumns };
 type Incoming = { draft: LabDraft; seq: number };
-type CSharpRun = { runner?: CSharpToolRunner; draftKey?: string };
+/** V27a: a book example handed to the C# editor (a new number each time). */
+type CSharpIncoming = BookProgram & { seq: number };
+type CSharpRun = { runner?: CSharpToolRunner; draftKey?: string; keeper?: ColumnsKeeper; bookColumns?: BookTraceColumns };
 const XWIDE_TOOLS: ReadonlySet<StudentToolId> = new Set(["csharpEditor", "automataLab", "networkLab", "diagramEditor"]);
 /** Phase E1 (owner request) — the tools whose panel can fill the screen («ملء الشاشة»), as the course's «وضع العرض» does. */
 const FULLSCREEN_TOOLS: ReadonlySet<StudentToolId> = new Set(["csharpEditor", "automataLab", "networkLab", "diagramEditor"]);
@@ -97,8 +105,8 @@ function BookDiagramTool({ book, labDiagram, formAttachToken }: { book: boolean;
   );
 }
 
-function ToolBody({ tool, csharp, full = false, incoming, book = false, toDiagram, labDiagram, formAttachToken }: {
-  tool: StudentToolConfigV1; csharp: CSharpRun; full?: boolean; incoming?: Incoming | null; book?: boolean;
+function ToolBody({ tool, csharp, full = false, incoming, csIncoming, book = false, toDiagram, labDiagram, formAttachToken }: {
+  tool: StudentToolConfigV1; csharp: CSharpRun; full?: boolean; incoming?: Incoming | null; csIncoming?: CSharpIncoming | null; book?: boolean;
   toDiagram?: (lab: NetLab) => void; labDiagram?: LabToDiagram | null; formAttachToken?: string;
 }) {
   switch (tool.id) {
@@ -115,7 +123,8 @@ function ToolBody({ tool, csharp, full = false, incoming, book = false, toDiagra
     case "hexBinaryTable": return <HexBinaryTableTool config={tool} />;
     case "periodicTable": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل الجدول الدوري…</p>}><PeriodicTableTool config={tool} /></Suspense>;
     case "graphPlotter": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل راسم الدوال…</p>}><GraphPlotterTool config={tool} /></Suspense>;
-    case "csharpEditor": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل محرر C#…</p>}><CSharpEditorTool runner={csharp.runner} full={full} draftKey={book ? csharp.draftKey : undefined} /></Suspense>;
+    case "csharpEditor": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل محرر C#…</p>}><CSharpEditorTool runner={csharp.runner} full={full} draftKey={book ? csharp.draftKey : undefined} incoming={book ? csIncoming ?? undefined : undefined}
+      keeper={book ? csharp.keeper : undefined} bookColumns={book ? csharp.bookColumns : undefined} /></Suspense>;
     case "automataLab": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل مختبر الآلات…</p>}><AutomataLabTool config={tool} incoming={incoming ?? undefined} /></Suspense>;
     case "networkLab": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل مختبر الشبكات…</p>}><NetworkLabTool draftKey={book ? NETWORK_LAB_DRAFT_KEY : undefined} onDiagram={toDiagram} /></Suspense>;
     case "diagramEditor": return <BookDiagramTool book={book} labDiagram={labDiagram} formAttachToken={formAttachToken} />;
@@ -126,18 +135,20 @@ function ToolBody({ tool, csharp, full = false, incoming, book = false, toDiagra
 const toolTitle = (t: StudentToolConfigV1): string =>
   t.id === "calculator" ? (t.variant === "basic" ? "آلة حاسبة" : "آلة حاسبة علمية") : t.id === "formulaSheet" ? t.title : studentToolCatalogEntry(t.id).label;
 
-export default function StudentToolDock({ studentTools, sectionId, onToolOpen, csharpRunner, labHandoff = false, csharpDraftKey, formAttachToken }: Props) {
+export default function StudentToolDock({ studentTools, sectionId, onToolOpen, csharpRunner, labHandoff = false, csharpDraftKey, formAttachToken, csharpKeeper, csharpBookColumns }: Props) {
   const baseId = useId();
   const spec = useMemo(() => projectStudentToolsForStudent(studentTools), [studentTools]);
   // T14 — running from the C# editor: books only, by the same rule the server applies (it checks again on every run).
-  const csharp = useMemo<CSharpRun>(() => ({ ...(csharpRunner && csharpRunAllowedInBook(spec) ? { runner: csharpRunner } : {}), ...(labHandoff && csharpDraftKey ? { draftKey: csharpDraftKey } : {}) }),
-    [csharpRunner, spec, labHandoff, csharpDraftKey]);
+  const csharp = useMemo<CSharpRun>(() => ({ ...(csharpRunner && csharpRunAllowedInBook(spec) ? { runner: csharpRunner } : {}), ...(labHandoff && csharpDraftKey ? { draftKey: csharpDraftKey } : {}),
+    ...(labHandoff && csharpKeeper ? { keeper: csharpKeeper } : {}), ...(labHandoff && csharpBookColumns ? { bookColumns: csharpBookColumns } : {}) }),
+    [csharpRunner, spec, labHandoff, csharpDraftKey, csharpKeeper, csharpBookColumns]);
   const all = useMemo(() => (spec ? spec.tools.filter(t => studentToolHasUi(t.id)) : []), [spec]);
   const enabled = useMemo(() => enabledToolsForSection(spec, sectionId).filter(t => studentToolHasUi(t.id)), [spec, sectionId]);
   const [menuOpen, setMenuOpen] = useState(false);
   const [openTool, setOpenTool] = useState<StudentToolId | null>(null);
   const [mounted, setMounted] = useState<ReadonlySet<StudentToolId>>(() => new Set());
   const [incoming, setIncoming] = useState<Incoming | null>(null);
+  const [csIncoming, setCsIncoming] = useState<CSharpIncoming | null>(null);   // V27a
   const [labDiagram, setLabDiagram] = useState<LabToDiagram | null>(null);
   const fabRef = useRef<HTMLButtonElement>(null);
   // Phase T3 — the open panel can be dragged by its header on wide screens (on a phone it is a bottom sheet). One offset for the dock:
@@ -221,6 +232,13 @@ export default function StudentToolDock({ studentTools, sectionId, onToolOpen, c
     });
   }, [labKinds]);
 
+  // V27a — the book's C# examples may open a copy of their program in the C# editor, while this bar offers it WITH running
+  const csharpOpens = labHandoff && !!csharp.runner && enabled.some(t => t.id === "csharpEditor");
+  useEffect(() => {
+    if (!csharpOpens) return;
+    return provideCSharpOpener(program => { setCsIncoming(prev => ({ ...program, seq: (prev?.seq ?? 0) + 1 })); openRef.current("csharpEditor"); });
+  }, [csharpOpens]);
+
   // DG7 — the network lab hands its network to the diagram editor, when this bar offers both
   const toDiagram = enabled.some(t => t.id === "diagramEditor")
     ? (lab: NetLab) => { setLabDiagram(prev => ({ lab, seq: (prev?.seq ?? 0) + 1 })); openRef.current("diagramEditor"); }
@@ -258,7 +276,7 @@ export default function StudentToolDock({ studentTools, sectionId, onToolOpen, c
                 <button type="button" className="stt-close" onClick={close} aria-label={"إغلاق " + toolTitle(t)}>✕</button>
               </span>
             </header>
-            <div className="stt-panel-body"><ToolBoundary><ToolBody tool={t} csharp={csharp} full={isFull} incoming={t.id === "automataLab" ? incoming : null} book={labHandoff}
+            <div className="stt-panel-body"><ToolBoundary><ToolBody tool={t} csharp={csharp} full={isFull} incoming={t.id === "automataLab" ? incoming : null} csIncoming={t.id === "csharpEditor" ? csIncoming : null} book={labHandoff}
               toDiagram={toDiagram} labDiagram={t.id === "diagramEditor" ? labDiagram : null} formAttachToken={formAttachToken} /></ToolBoundary></div>
           </section>
         );

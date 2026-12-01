@@ -7,7 +7,8 @@ import type { CodeRunTarget } from "./CSharpCodePanel";
 // loaded lazily; until it arrives the same code is shown as plain text, so the book's code is never missing from the page.
 const CSharpCodePanel = lazy(() => import("./CSharpCodePanel"));
 
-export default function CodeBlockView({ block, run }: { block: CodeBlock; run?: Omit<CodeRunTarget, "blockId"> }) {
+/** `pageId` (V27a): the page the block is on — with the block's id, the example's place for «افتح في محرر C#». */
+export default function CodeBlockView({ block, run, pageId }: { block: CodeBlock; run?: Omit<CodeRunTarget, "blockId">; pageId?: string }) {
   if (block.language !== "csharp") {
     return (
       <div className="learning-reader-codewrap">
@@ -15,7 +16,7 @@ export default function CodeBlockView({ block, run }: { block: CodeBlock; run?: 
       </div>
     );
   }
-  return <Suspense fallback={<PlainCSharpCode code={block.code} />}><CSharpCodePanel code={block.code} run={run ? { ...run, blockId: block.id } : undefined} /></Suspense>;
+  return <Suspense fallback={<PlainCSharpCode code={block.code} />}><CSharpCodePanel code={block.code} run={run ? { ...run, blockId: block.id } : undefined} place={pageId ? { pageId, blockId: block.id } : undefined} /></Suspense>;
 }
 
 /** The C# code as plain text, shown until the panel arrives. Like the panel, it scrolls sideways on a phone, so it is focusable and
