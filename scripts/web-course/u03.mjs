@@ -51,13 +51,13 @@ export default {
             P("بعد `SELECT` نستطيع أن نكتب **حسابًا**، لا اسم عمود فقط: `+` جمع، `-` طرح، `*` ضرب، `/` قسمة. والعلامة `+` بين نصّين **تلصقهما**."),
             SQL("العمر بعد سنة، والاسم الكامل", "SELECT PersonFirstName + N' ' + PersonLastName AS FullName,\n       PersonAge + 1 AS AgeNextYear\nFROM Persons", { schema: false }),
             REM("عمود الحساب بلا اسم", "العمود الذي فيه حساب لا اسم له في النتيجة. لذلك نعطيه دائمًا اسمًا بـ `AS`."),
-            SQLTASK("مهمة: المبلغ مع الضريبة", {
+            SQLTASK("مهمة: نصف المبلغ", {
               ask: "اعرض من جدول cheque: رقم الشيك chequeCode، والمبلغ chequeAmount، وعمودًا ثالثًا اسمه Half فيه نصف المبلغ (المبلغ مقسومًا على 2).",
               start: "SELECT chequeCode, chequeAmount\nFROM cheque",
               answer: "SELECT chequeCode, chequeAmount, chequeAmount / 2 AS Half\nFROM cheque",
               goal: "ثلاثة أعمدة: الرقم، المبلغ، ونصف المبلغ",
               uses: ["alias"],
-              hints: ["القسمة تُكتب /", "أضف: , chequeAmount / 2 AS Half"],
+              hints: ["القسمة تُكتب /", "أضف: `, chequeAmount / 2 AS Half`"],
             }),
           ],
         },
@@ -74,8 +74,8 @@ export default {
             H("ORDER BY: رتّب بحسب…", 2),
             P("بلا ترتيب، السجلّات تظهر كما هي محفوظة. بالكلمتين `ORDER BY` في **آخر** الاستعلام نرتّب النتيجة بحسب عمود."),
             TABLE(["نكتب", "المعنى", "مثال"], [
-              ["`ORDER BY PersonAge`", "من الأصغر إلى الأكبر (تصاعدي). هذا هو الترتيب العادي", "26, 29, 32 …"],
-              ["`ORDER BY PersonAge ASC`", "الشيء نفسه: `ASC` = تصاعدي", "26, 29, 32 …"],
+              ["`ORDER BY PersonAge`", "من الأصغر إلى الأكبر (تصاعدي). هذا هو الترتيب العادي", "NULL, 26, 29 …"],
+              ["`ORDER BY PersonAge ASC`", "الشيء نفسه: `ASC` = تصاعدي", "NULL, 26, 29 …"],
               ["`ORDER BY PersonAge DESC`", "من الأكبر إلى الأصغر (تنازلي)", "61, 57, 41 …"],
             ], { caption: "اتجاه الترتيب", ltr: [0, 2] }),
             SQL("الأشخاص بحسب العمر", "SELECT PersonFirstName, PersonAge\nFROM Persons\nORDER BY PersonAge", { ask: "أضف DESC في آخر السطر الأخير وانظر كيف ينعكس الترتيب.", schema: false }),

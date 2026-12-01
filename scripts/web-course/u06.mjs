@@ -25,7 +25,7 @@ export default {
             `),
             SQL("كل شيك مع اسم صاحبه", "SELECT cheque.chequeCode, cheque.chequeAmount, Persons.PersonFirstName, Persons.PersonLastName\nFROM cheque\nINNER JOIN Persons ON cheque.PersonID = Persons.PersonID"),
             LIST([
-              ["`جدول.عمود`", "عندما نعمل بجدولين نكتب اسم الجدول، نقطة، ثم اسم العمود: `Persons.PersonFirstName`."],
+              ["جدول ثم نقطة ثم عمود", "عندما نعمل بجدولين نكتب اسم الجدول، نقطة، ثم اسم العمود: `Persons.PersonFirstName`."],
               ["شرط الربط", "دائمًا: المفتاح الأجنبي في جدول = المفتاح الأساسي في الجدول الآخر."],
               ["`INNER`", "اختيارية: `JOIN` وحدها تعني `INNER JOIN`."],
             ]),
@@ -120,10 +120,10 @@ export default {
           keywords: ["LEFT JOIN", "NULL"],
           blocks: [
             H("مَن اختفى من النتيجة؟", 2),
-            P("في `Persons` عشرة أشخاص. لكن `INNER JOIN` مع `cheque` يعرض تسعة فقط: `رنا` لم تكتب أي شيك، فليس لها سجلّ مقابل، فتختفي."),
+            P("في `Persons` عشرة أشخاص. لكن `INNER JOIN` مع `cheque` يعرض شيكات تسعة أشخاص فقط: `رنا` لم تكتب أي شيك، فليس لها سجلّ مقابل، فتختفي."),
             DEF("LEFT JOIN", "يعرض **كل** سجلّات الجدول الأول (الذي على اليسار، بعد `FROM`)، حتى التي ليس لها مقابل في الجدول الثاني. أعمدة الجدول الثاني تكون عندها `NULL`."),
             SQL("كل الأشخاص، وعدد شيكات كل واحد", "SELECT p.PersonFirstName, COUNT(c.chequeCode) AS HowMany\nFROM Persons p\nLEFT JOIN cheque c ON c.PersonID = p.PersonID\nGROUP BY p.PersonID, p.PersonFirstName\nORDER BY HowMany", { ask: "غيّر LEFT JOIN إلى INNER JOIN: يختفي السجلّ الذي عدده 0." }),
-            NOTE("COUNT(*) أم COUNT(عمود)؟", "هنا كتبنا `COUNT(c.chequeCode)` لا `COUNT(*)`. سجلّ `رنا` موجود في النتيجة لكن أعمدة الشيك فيه `NULL`؛ `COUNT(عمود)` لا تعدّ الفارغ فتعطي 0، أمّا `COUNT(*)` فكانت ستعطي 1."),
+            NOTE("`COUNT(*)` أم `COUNT(عمود)`؟", "هنا كتبنا `COUNT(c.chequeCode)` لا `COUNT(*)`. سجلّ `رنا` موجود في النتيجة لكن أعمدة الشيك فيه `NULL`؛ `COUNT(عمود)` لا تعدّ الفارغ فتعطي 0، أمّا `COUNT(*)` فكانت ستعطي 1."),
             H("إيجاد مَن ليس له مقابل"),
             P("`LEFT JOIN` مع الشرط `IS NULL` يعطينا السجلّات التي **ليس لها مقابل** فقط: بنوك بلا شيكات، مصالح لم تستلم شيكًا."),
             SQL("البنك الذي لم يُكتب منه أي شيك", "SELECT k.bankCode, k.bankName\nFROM Banks k\nLEFT JOIN cheque c ON c.bankCode = k.bankCode\nWHERE c.chequeCode IS NULL"),
@@ -148,8 +148,8 @@ export default {
         ["رقم الشيك مع اسم البنك", "cheque و Banks"],
         ["اسم صاحب المصلحة مع نوع عمله", "business و WorkKinds"],
         ["رقم الشيك مع نوع عمل المصلحة", "cheque و business و WorkKinds"],
-      ], "نتبع العلاقات: cheque ← Persons، cheque ← Banks، business ← WorkKinds، وللوصول من الشيك إلى نوع العمل نمرّ بـ business."),
-      MC("نريد كل البنوك، حتى التي لم يُكتب منها أي شيك. ماذا نكتب؟", ["FROM Banks INNER JOIN cheque …", "*FROM Banks LEFT JOIN cheque …", "FROM cheque INNER JOIN Banks …", "FROM Banks WHERE cheque IS NULL"], "LEFT JOIN يحفظ كل سجلّات الجدول الأول (Banks)."),
+      ], "نتبع العلاقات: cheque مع Persons، cheque مع Banks، business مع WorkKinds، وللوصول من الشيك إلى نوع العمل نمرّ بـ business."),
+      MC("نريد كل البنوك، حتى التي لم يُكتب منها أي شيك. ماذا نكتب؟", ["FROM Banks INNER JOIN cheque …", "*FROM Banks LEFT JOIN cheque …", "FROM cheque INNER JOIN Banks …", "FROM Banks WHERE cheque IS NULL"], "LEFT JOIN يُبقي كل سجلّات الجدول الأول (Banks)."),
     ]),
   ],
 };

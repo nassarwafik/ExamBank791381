@@ -22,7 +22,7 @@ export default {
               FROM الجدول
               WHERE الشرط
             `),
-            SQL("الأشخاص فوق الأربعين", "SELECT PersonFirstName, PersonAge\nFROM Persons\nWHERE PersonAge > 40", { ask: "غيّر 40 إلى 30، ثم غيّر > إلى <.", schema: false }),
+            SQL("الأشخاص فوق الأربعين", "SELECT PersonFirstName, PersonAge\nFROM Persons\nWHERE PersonAge > 40", { ask: "غيّر 40 إلى 30، ثم غيّر `>` إلى `<`.", schema: false }),
             TABLE(["العلامة", "المعنى", "مثال"], [
               ["`=`", "يساوي", "`PersonAge = 34`"],
               ["`<>`", "لا يساوي", "`bankCode <> 10`"],
@@ -38,7 +38,7 @@ export default {
               answer: "SELECT chequeCode, chequeAmount\nFROM cheque\nWHERE chequeAmount >= 10000",
               goal: "فقط الشيكات التي مبلغها 10000 أو أكثر",
               uses: ["where"],
-              hints: ["«أو أكثر» تعني: أكبر من أو يساوي.", "WHERE chequeAmount >= 10000"],
+              hints: ["«أو أكثر» تعني: أكبر من أو يساوي.", "`WHERE chequeAmount >= 10000`"],
             }),
           ],
         },
@@ -66,7 +66,7 @@ export default {
               answer: "SELECT *\nFROM cheque\nWHERE PersonID = '093396074'",
               goal: "شيكات هذا الشخص فقط",
               uses: ["where"],
-              hints: ["رقم الهوية محفوظ نصًّا: اكتبه بين علامتَي اقتباس مفردتين.", "WHERE PersonID = '093396074'"],
+              hints: ["رقم الهوية محفوظ نصًّا: اكتبه بين علامتَي اقتباس مفردتين.", "`WHERE PersonID = '093396074'`"],
             }),
           ],
         },
@@ -97,7 +97,7 @@ export default {
               answer: "SELECT PersonFirstName, PersonVillage, PersonAge\nFROM Persons\nWHERE (PersonVillage = N'عرابة' OR PersonVillage = N'سخنين') AND PersonAge < 40",
               goal: "من عرابة أو سخنين، وتحت الأربعين",
               uses: ["and", "or"],
-              hints: ["شرط البلدة فيه OR: ضعه بين قوسين.", "(… OR …) AND PersonAge < 40"],
+              hints: ["شرط البلدة فيه OR: ضعه بين قوسين.", "`(… OR …) AND PersonAge < 40`"],
             }),
           ],
         },
@@ -138,10 +138,10 @@ export default {
             TABLE(["العلامة", "المعنى", "مثال", "يطابق"], [
               ["`%`", "أي عدد من الحروف (أو لا شيء)", "`LIKE N'م%'`", "ماهر، مريم"],
               ["`%`", "", "`LIKE N'%ي'`", "رامي، سامي"],
-              ["`%`", "", "`LIKE N'%ا%'`", "كل اسم فيه ألف"],
+              ["`%`", "", "`LIKE N'%ا%'`", "كل اسم فيه الحرف ا (بلا همزة)"],
               ["`_`", "حرف واحد بالضبط", "`LIKE N'_ا%'`", "ماهر، رامي، باسل، سامي"],
             ], { caption: "علامتا LIKE", ltr: [0, 2] }),
-            SQL("أسماء تبدأ بالميم", "SELECT PersonFirstName, PersonLastName\nFROM Persons\nWHERE PersonFirstName LIKE N'م%'", { ask: "جرّب: N'%ي' ثم N'%ا%' ثم N'_ا%'.", schema: false }),
+            SQL("أسماء تبدأ بالميم", "SELECT PersonFirstName, PersonLastName\nFROM Persons\nWHERE PersonFirstName LIKE N'م%'", { ask: "جرّب: `N'%ي'` ثم `N'%ا%'` ثم `N'_ا%'`.", schema: false }),
             H("NULL: لا قيمة"),
             DEF("NULL", "`NULL` تعني أن الحقل **فارغ: لا قيمة فيه**. ليست صفرًا وليست نصًّا فارغًا. `سامي` بلا عمر: عمره `NULL`، أي «غير معروف»."),
             NOTE("NULL لا تُقارَن بـ =", "لا نكتب `= NULL`. نكتب `IS NULL` (فارغ) أو `IS NOT NULL` (ليس فارغًا). السبب: «غير معروف» لا يساوي شيئًا، حتى نفسه."),
@@ -152,7 +152,7 @@ export default {
               answer: "SELECT PersonID, PersonFirstName\nFROM Persons\nWHERE PersonID LIKE '0%'",
               goal: "الأشخاص الذين رقم هويتهم يبدأ بـ 0",
               uses: ["like"],
-              hints: ["يبدأ بصفر = صفر ثم أي حروف.", "LIKE '0%'"],
+              hints: ["يبدأ بصفر = صفر ثم أي حروف.", "`LIKE '0%'`"],
             }),
             SQLTASK("مهمة: مَن عمره معروف؟", {
               ask: "اعرض الاسم الأول PersonFirstName والعمر PersonAge للأشخاص الذين عمرهم مسجَّل (ليس فارغًا).",
@@ -167,18 +167,18 @@ export default {
       ],
     },
     QUESTIONS([
-      MC("أي شرط يعرض الشيكات التي لم تُصرف بعد؟", ["WHERE repay = 1", "*WHERE repay = 0", "WHERE repay IS NULL", "WHERE repay = 'لا'"], "repay حقل BIT: 0 = لم يُصرف، 1 = صُرف."),
-      MC("أي شرط صحيح لإيجاد الأشخاص الذين عمرهم فارغ؟", ["WHERE PersonAge = NULL", "WHERE PersonAge = 0", "*WHERE PersonAge IS NULL", "WHERE PersonAge = ''"], "NULL لا تُقارَن بـ = . نكتب IS NULL."),
+      MC("أي شرط يعرض الشيكات التي لم تُصرف بعد؟", ["WHERE repay = 1", "*WHERE repay = 0", "WHERE repay IS NULL", "`WHERE repay = 'لا'`"], "repay حقل BIT: 0 = لم يُصرف، 1 = صُرف."),
+      MC("أي شرط صحيح لإيجاد الأشخاص الذين عمرهم فارغ؟", ["WHERE PersonAge = NULL", "WHERE PersonAge = 0", "*WHERE PersonAge IS NULL", "`WHERE PersonAge = ''`"], "NULL لا تُقارَن بـ = . نكتب IS NULL."),
       MATCH("صِل كل شرط بمعناه.", [
         ["PersonAge BETWEEN 20 AND 30", "العمر من 20 إلى 30"],
-        ["bankCode IN (10, 12)", "رمز البنك 10 أو 12"],
-        ["PersonFirstName LIKE N'س%'", "الاسم يبدأ بحرف السين"],
+        ["`bankCode IN (10, 12)`", "رمز البنك 10 أو 12"],
+        ["`PersonFirstName LIKE N'س%'`", "الاسم يبدأ بحرف السين"],
         ["bankCode IS NULL", "رمز البنك فارغ"],
       ], "BETWEEN للمجال، IN للقائمة، LIKE لجزء من النص، IS NULL للفارغ."),
       CLASSIFY("أي كلمة تربط الشرطين؟", ["AND", "OR"], [
         ["المبلغ أكبر من 1000، والشيك لم يُصرف", 0], ["البلدة عرابة أو سخنين", 1], ["العمر فوق 30 وتحت 40", 0], ["البنك 10 أو البنك 12", 1],
       ], "«و» = AND (الشرطان معًا). «أو» = OR (واحد يكفي)."),
-      TF("الشرط LIKE N'%ي' يطابق كل اسم ينتهي بحرف الياء.", true, "% في البداية تعني أي حروف، ثم الياء في آخر النص."),
+      TF("الشرط `LIKE N'%ي'` يطابق كل اسم ينتهي بحرف الياء.", true, "% في البداية تعني أي حروف، ثم الياء في آخر النص."),
     ]),
   ],
 };

@@ -31,7 +31,7 @@ export default function XmlEditorTool({ full = false, draft = false }: { full?: 
   const load = (text: string) => { current.current = text; setStart(text); setRound(r => r + 1); if (draft) writeTextDraft(XML_DRAFT_KEY, text, XML_MAX); };
   return (
     <div className="stt-weblab">
-      <p className="stt-hint">اكتب وثيقة XML وشاهد فورًا هل هي سليمة، وشجرتها، أو اختر مثالًا جاهزًا.{draft ? " ما تكتبه يُحفظ على هذا الجهاز فقط." : ""}</p>
+      <p className="stt-hint">اكتب وثيقة XML وشاهد فورًا هل هي سليمة، وما شجرتها، أو اختر مثالًا جاهزًا.{draft ? " ما تكتبه يُحفظ على هذا الجهاز فقط." : ""}</p>
       <TemplatePicker lists={[{ kind: "xml", templates: XML_TEMPLATES }]} label="أمثلة جاهزة" onPick={(_, t) => { setApplied({ title: t.title, before: current.current }); load(t.text); }}
         applied={applied?.title ?? null} onUndo={() => { if (applied) { load(applied.before); setApplied(null); } }} />
       <XmlEditorPanel key={round} config={config} title="محرّر XML" fullscreen={full} onEvent={() => {}}

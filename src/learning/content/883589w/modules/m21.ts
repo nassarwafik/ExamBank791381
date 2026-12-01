@@ -10,7 +10,7 @@ const m21: ContentModule = {
   "id": "883589w-m21",
   "title": "4.4 ترتيب العناصر بـ Flexbox",
   "shortTitle": "Flexbox",
-  "description": "ترتيب العناصر بجانب بعضها بـ display: flex: الاتجاه، توزيع العناصر على السطر، المحاذاة، المسافة بينها — ثم بناء شريط تنقّل وصفّ بطاقات كما في موقع المشروع.",
+  "description": "ترتيب العناصر بجانب بعضها بـ display: flex. نتعلّم: الاتجاه، توزيع العناصر على السطر، المحاذاة، المسافة بينها — ثم بناء شريط تنقّل وصفّ بطاقات كما في موقع المشروع.",
   "order": 21,
   "lessons": [
     {
@@ -181,7 +181,7 @@ const m21: ContentModule = {
               "items": [
                 {
                   "id": "i1",
-                  "term": "display: flex;",
+                  "term": "⁦display: flex;⁩",
                   "text": [
                     {
                       "text": "تُكتب في الأب "
@@ -204,7 +204,7 @@ const m21: ContentModule = {
                 },
                 {
                   "id": "i2",
-                  "term": "gap: 12px;",
+                  "term": "⁦gap: 12px;⁩",
                   "text": [
                     {
                       "text": "المسافة "
@@ -253,15 +253,15 @@ const m21: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "نريد ثلاث بطاقات .card بجانب بعضها داخل .cards. أين نكتب display: flex؟",
+                "prompt": "نريد ثلاث بطاقات ⁦.card⁩ بجانب بعضها داخل ⁦.cards⁩. أين نكتب display: flex؟",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "في .card"
+                    "text": "في ⁦.card⁩"
                   },
                   {
                     "id": "o2",
-                    "text": "في .cards",
+                    "text": "في ⁦.cards⁩",
                     "correct": true
                   },
                   {
@@ -274,7 +274,7 @@ const m21: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "تُكتب في الأب .cards، فيصفّ أبناءه في صف."
+                  "explanation": "تُكتب في الأب ⁦.cards⁩، فيصفّ أبناءه في صف."
                 }
               },
               "origin": "teacher-enrichment"
@@ -312,7 +312,7 @@ const m21: ContentModule = {
               "items": [
                 {
                   "id": "i1",
-                  "term": "flex-direction: row;",
+                  "term": "⁦flex-direction: row;⁩",
                   "text": [
                     {
                       "text": "العناصر في "
@@ -328,7 +328,7 @@ const m21: ContentModule = {
                 },
                 {
                   "id": "i2",
-                  "term": "flex-direction: column;",
+                  "term": "⁦flex-direction: column;⁩",
                   "text": [
                     {
                       "text": "العناصر في "
@@ -413,14 +413,14 @@ const m21: ContentModule = {
                   "dir": "ltr"
                 },
                 {
-                  "text": " والعناصر تظهر تحت بعضها أصلًا؟ لأن معها تعمل "
+                  "text": " والعناصر تظهر تحت بعضها أصلًا؟ لأن "
                 },
                 {
                   "text": "gap",
                   "dir": "ltr"
                 },
                 {
-                  "text": " وباقي خصائص الترتيب. وسنستعملها في الفصل 4.5 لنجعل الصف "
+                  "text": " وباقي خصائص الترتيب تعمل معها. وسنستعملها في الفصل 4.5 لنجعل الصف "
                 },
                 {
                   "text": "عمودًا على الهاتف",
@@ -477,7 +477,7 @@ const m21: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": "، الخاصية "
+                  "text": "، فالخاصية "
                 },
                 {
                   "text": "justify-content",
@@ -499,23 +499,23 @@ const m21: ContentModule = {
               ],
               "rows": [
                 [
-                  "flex-start",
+                  "⁦flex-start⁩",
                   "العناصر في بداية السطر (في صفحة عربية: اليمين). هذا هو العادي"
                 ],
                 [
-                  "center",
+                  "⁦center⁩",
                   "العناصر في الوسط"
                 ],
                 [
-                  "flex-end",
+                  "⁦flex-end⁩",
                   "العناصر في نهاية السطر"
                 ],
                 [
-                  "space-between",
+                  "⁦space-between⁩",
                   "الأول في البداية والأخير في النهاية، والفراغ بينها بالتساوي"
                 ],
                 [
-                  "space-around",
+                  "⁦space-around⁩",
                   "فراغ متساوٍ حول كل عنصر"
                 ]
               ],
@@ -601,17 +601,17 @@ const m21: ContentModule = {
               ],
               "rows": [
                 [
-                  "align-items: center;",
+                  "⁦align-items: center;⁩",
                   "في الأب",
                   "تحاذي العناصر في وسط الصف عموديًّا، حين تختلف ارتفاعاتها"
                 ],
                 [
-                  "flex-wrap: wrap;",
+                  "⁦flex-wrap: wrap;⁩",
                   "في الأب",
                   "إن لم يكفِ السطر، تنزل العناصر الزائدة إلى سطر جديد بدل أن تنضغط"
                 ],
                 [
-                  "flex: 1;",
+                  "⁦flex: 1;⁩",
                   "في الأبناء",
                   "كل ابن يأخذ حصّة متساوية من عرض الصف، فتملأ العناصر الصف كله"
                 ]
@@ -628,7 +628,7 @@ const m21: ContentModule = {
               "type": "text",
               "spans": [
                 {
-                  "text": "في المثال الأول الشعار أعلى من النص. "
+                  "text": "في المثال الأول ارتفاع الشعار أكبر من ارتفاع النص. "
                 },
                 {
                   "text": "align-items: center",
@@ -937,7 +937,7 @@ const m21: ContentModule = {
                 "intro": "رتّب رأس الصفحة: اجعل header حاوية flex، الشعار في طرف والقائمة في الطرف الآخر (space-between)، وكلاهما في الوسط عموديًّا. ثم اجعل روابط nav في صف مع مسافة gap بينها.",
                 "hints": [
                   "ثلاث خصائص تُضاف إلى قاعدة header، وقاعدة جديدة لـ nav.",
-                  "nav { display: flex; gap: 16px; }"
+                  "⁦nav { display: flex; gap: 16px; }⁩"
                 ]
               },
               "fallback": {
@@ -1010,7 +1010,7 @@ const m21: ContentModule = {
                 },
                 "goals": [
                   {
-                    "label": "الأب .cards حاوية flex",
+                    "label": "الأب ⁦.cards⁩ حاوية flex",
                     "check": "css",
                     "selector": ".cards",
                     "property": "display",
@@ -1035,14 +1035,14 @@ const m21: ContentModule = {
                     "check": "clean"
                   }
                 ],
-                "intro": "اجعل البطاقات الثلاث في صف واحد، بينها مسافة 16px، وكل بطاقة تأخذ حصّة متساوية من العرض (flex: 1).",
+                "intro": "اجعل البطاقات الثلاث في صف واحد، بينها مسافة 16px، وكل بطاقة تأخذ حصّة متساوية من العرض ⁦(flex: 1)⁩.",
                 "hints": [
-                  "قاعدة جديدة للأب: .cards { display: flex; gap: 16px; }",
-                  "أضف flex: 1; داخل قاعدة .card الموجودة."
+                  "قاعدة جديدة للأب: ⁦.cards { display: flex; gap: 16px; }⁩",
+                  "أضف ⁦flex: 1;⁩ داخل قاعدة ⁦.card⁩ الموجودة."
                 ]
               },
               "fallback": {
-                "text": "مهمة HTML و CSS تفاعلية: اجعل البطاقات الثلاث في صف واحد، بينها مسافة 16px، وكل بطاقة تأخذ حصّة متساوية من العرض (flex: 1)."
+                "text": "مهمة HTML و CSS تفاعلية: اجعل البطاقات الثلاث في صف واحد، بينها مسافة 16px، وكل بطاقة تأخذ حصّة متساوية من العرض ⁦(flex: 1)⁩."
               },
               "origin": "teacher-enrichment"
             },

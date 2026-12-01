@@ -2668,7 +2668,7 @@ const manifest: LearningCourseManifest = {
         },
         {
           "id": "883589w-m22-l02",
-          "title": "قاعدة للشاشات الصغيرة: @media",
+          "title": "قاعدة للشاشات الصغيرة: ⁦@media⁩",
           "order": 2,
           "pages": [
             {

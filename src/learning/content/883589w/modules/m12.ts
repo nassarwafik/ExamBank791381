@@ -195,7 +195,7 @@ const m12: ContentModule = {
                 "solution": "<Person>\n  <PersonID>066214454</PersonID>\n  <PersonFirstName>ماهر</PersonFirstName>\n  <PersonLastName>زعبي</PersonLastName>\n  <PersonAge>34</PersonAge>\n  <PersonVillage>عرابة</PersonVillage>\n</Person>",
                 "goals": [
                   {
-                    "label": "الوثيقة سليمة (well-formed)",
+                    "label": "الوثيقة سليمة (⁦well-formed⁩)",
                     "check": "wellFormed"
                   },
                   {
@@ -231,8 +231,8 @@ const m12: ContentModule = {
                 ],
                 "intro": "هذا سجلّ من الجدول Persons: PersonID = 066214454، PersonFirstName = ماهر، PersonLastName = زعبي، PersonAge = 34، PersonVillage = عرابة. أكمل الوثيقة: عنصر لكل حقل.",
                 "hints": [
-                  "كل حقل سطر واحد، مثل السطر الموجود: <PersonID>066214454</PersonID>",
-                  "السطر التالي: <PersonFirstName>ماهر</PersonFirstName>",
+                  "كل حقل سطر واحد، مثل السطر الموجود: ⁦<PersonID>066214454</PersonID>⁩",
+                  "السطر التالي: ⁦<PersonFirstName>ماهر</PersonFirstName>⁩",
                   "انسخ أسماء الحقول من نص المهمة حتى لا تخطئ في حرف."
                 ]
               },
@@ -333,7 +333,7 @@ const m12: ContentModule = {
                   "dir": "ltr"
                 },
                 {
-                  "text": "، أو لا نكتب العنصر أبدًا."
+                  "text": "، أو لا نكتب العنصر أصلًا."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -355,7 +355,7 @@ const m12: ContentModule = {
                 "solution": "<WorkKinds>\n  <WorkKind>\n    <kindCode>1</kindCode>\n    <kindName>مواد بناء</kindName>\n  </WorkKind>\n  <WorkKind>\n    <kindCode>2</kindCode>\n    <kindName>تصليح سيارات</kindName>\n  </WorkKind>\n  <WorkKind>\n    <kindCode>3</kindCode>\n    <kindName>محاماة</kindName>\n  </WorkKind>\n</WorkKinds>",
                 "goals": [
                   {
-                    "label": "الوثيقة سليمة (well-formed)",
+                    "label": "الوثيقة سليمة (⁦well-formed⁩)",
                     "check": "wellFormed"
                   },
                   {
@@ -382,7 +382,7 @@ const m12: ContentModule = {
                 ],
                 "intro": "هذه قائمة أنواع العمل من الجدول WorkKinds. أضف سجلًّا ثالثًا: kindCode = 3 و kindName = محاماة. ثم اضغط «جدول» وتأكّد.",
                 "hints": [
-                  "انسخ عنصر WorkKind كاملًا وألصقه قبل </WorkKinds>.",
+                  "انسخ عنصر WorkKind كاملًا وألصقه قبل ⁦</WorkKinds>⁩.",
                   "غيّر الرمز إلى 3 والاسم إلى محاماة."
                 ]
               },
@@ -532,7 +532,7 @@ const m12: ContentModule = {
                 "solution": "<Banks>\n  <Bank code=\"10\">\n    <bankName>بنك لئومي</bankName>\n  </Bank>\n  <Bank code=\"12\">\n    <bankName>بنك هبوعليم</bankName>\n  </Bank>\n</Banks>",
                 "goals": [
                   {
-                    "label": "الوثيقة سليمة (well-formed)",
+                    "label": "الوثيقة سليمة (⁦well-formed⁩)",
                     "check": "wellFormed"
                   },
                   {
@@ -555,15 +555,15 @@ const m12: ContentModule = {
                     "min": 2
                   }
                 ],
-                "intro": "في هذه القائمة رمز البنك مكتوب عنصرًا (bankCode). اجعله خاصية اسمها code في وسم الفتح <Bank>، واحذف العنصر bankCode. الاسم bankName يبقى عنصرًا.",
+                "intro": "في هذه القائمة رمز البنك مكتوب عنصرًا (bankCode). اجعله خاصية اسمها code في وسم الفتح ⁦<Bank>⁩، واحذف العنصر bankCode. الاسم bankName يبقى عنصرًا.",
                 "hints": [
-                  "البنك الأول يصير: <Bank code=\"10\">",
+                  "البنك الأول يصير: ⁦<Bank code=\"10\">⁩",
                   "لا تنسَ علامتَي الاقتباس حول القيمة.",
-                  "احذف السطرين اللذين فيهما <bankCode>."
+                  "احذف السطرين اللذين فيهما ⁦<bankCode>⁩."
                 ]
               },
               "fallback": {
-                "text": "مهمة XML تفاعلية: في هذه القائمة رمز البنك مكتوب عنصرًا (bankCode). اجعله خاصية اسمها code في وسم الفتح <Bank>، واحذف العنصر bankCode. الاسم bankName يبقى عنصرًا."
+                "text": "مهمة XML تفاعلية: في هذه القائمة رمز البنك مكتوب عنصرًا (bankCode). اجعله خاصية اسمها code في وسم الفتح ⁦<Bank>⁩، واحذف العنصر bankCode. الاسم bankName يبقى عنصرًا."
               },
               "origin": "teacher-enrichment"
             },
@@ -816,7 +816,7 @@ const m12: ContentModule = {
               "id": "m12-l03-p01-b06",
               "type": "callout",
               "kind": "remember",
-              "title": "الكلمة soap: قبل الاسم",
+              "title": "البادئة soap قبل اسم الوسم",
               "spans": [
                 {
                   "text": "الجزء "
@@ -857,7 +857,7 @@ const m12: ContentModule = {
                   },
                   {
                     "id": "o3",
-                    "text": "في السطر <?xml … ?>"
+                    "text": "في السطر ⁦<?xml … ?>⁩"
                   },
                   {
                     "id": "o4",
@@ -957,7 +957,7 @@ const m12: ContentModule = {
               "config": {
                 "mode": "example",
                 "starter": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<configuration>\n  <connectionStrings>\n    <add name=\"ChequeDB\" connectionString=\"Data Source=(LocalDB)\\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\\ChequeDB.mdf;Integrated Security=True\" />\n  </connectionStrings>\n</configuration>",
-                "intro": "هنا المعلومات مكتوبة خصائص: name هو اسم سلسلة الاتصال، و connectionString يقول أين ملف قاعدة البيانات (ChequeDB.mdf)."
+                "intro": "هنا المعلومات مكتوبة خصائص: name هو اسم سلسلة الاتصال، و connectionString يقول أين ملف قاعدة البيانات ⁦(ChequeDB.mdf)⁩."
               },
               "fallback": {
                 "text": "محرّر XML تفاعلي يعرض شجرة الوثيقة. المثال: <?xml version=\"1.0\" encoding=\"utf-8\"?> <configuration> <connectionStrings> <add name=\"ChequeDB\" connectionString=\"Data Source=(LocalDB)\\MSSQLLocalDB;AttachDbFil"
@@ -998,7 +998,7 @@ const m12: ContentModule = {
               "id": "m12-l03-p02-b05",
               "type": "heading",
               "level": 2,
-              "text": "المخطّط (Schema / XSD)",
+              "text": "المخطّط ⁦(Schema / XSD)⁩",
               "origin": "teacher-enrichment"
             },
             {
@@ -1258,7 +1258,7 @@ const m12: ContentModule = {
                   },
                   {
                     "id": "o4",
-                    "text": "سطر <?xml … ?>"
+                    "text": "سطر ⁦<?xml … ?>⁩"
                   }
                 ],
                 "feedback": {

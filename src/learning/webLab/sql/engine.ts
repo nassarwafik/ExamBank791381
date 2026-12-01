@@ -174,7 +174,7 @@ function coerce(v: V, type: ColType, where: string, pos?: Pos): Raw {
   }
   const text = showValue(v);
   const max = type.length ?? 1;
-  if ([...text].length > max) fail("النص '" + (text.length > 30 ? text.slice(0, 30) + "…" : text) + "' أطول من " + max + " (" + where + " من النوع " + T + "): SQL Server يرفضه لأن النص سيُقطع.", pos);
+  if ([...text].length > max) fail("النص '" + (text.length > 30 ? text.slice(0, 30) + "…" : text) + "' عدد حروفه أكثر من " + max + " (" + where + " من النوع " + T + "): SQL Server يرفضه لأن النص سيُقطع.", pos);
   return text;
 }
 
@@ -261,7 +261,7 @@ function evalV(e: Expr, c: Ctx): V {
       const int = (l.k === "int" || l.k === "bit") && (r.k === "int" || r.k === "bit");
       if (l.v === null || r.v === null) return { v: null, k: int ? "int" : "num" };
       const a = toNumber(l, "عملية " + e.op, e.pos), b = toNumber(r, "عملية " + e.op, e.pos);
-      if ((e.op === "/" || e.op === "%") && b === 0) fail("قسمة على صفر.", e.pos);
+      if ((e.op === "/" || e.op === "%") && b === 0) fail("لا يمكن القسمة على صفر: تأكّد أن المقسوم عليه ليس 0.", e.pos);
       const n = e.op === "+" ? a + b : e.op === "-" ? a - b : e.op === "*" ? a * b : e.op === "/" ? a / b : a % b;
       if (int) return { v: Math.trunc(n), k: "int" };
       const ls = l.k === "num" ? l.s : 0, rs = r.k === "num" ? r.s : 0;
@@ -426,7 +426,7 @@ function runSelect(s: Session, st: Extract<Statement, { k: "select" }>): Stateme
   const order = st.orderBy.map(o => {
     if (o.e.k === "lit" && o.e.kind === "int") {
       const n = o.e.v as number;
-      if (n < 1 || n > items.length) fail("ORDER BY " + n + ": في النتيجة " + items.length + " أعمدة فقط.", o.e.pos);
+      if (n < 1 || n > items.length) fail("ORDER BY " + n + ": عدد أعمدة النتيجة " + items.length + " فقط.", o.e.pos);
       return { item: n - 1, desc: o.desc };
     }
     if (o.e.k === "col" && !o.e.table) {
@@ -538,7 +538,7 @@ function runSelect(s: Session, st: Extract<Statement, { k: "select" }>): Stateme
 }
 
 function warnArabic(s: Session) {
-  const w = "نصّ عربي بلا N قبله: في SQL Server اكتبه N'…' (مثل N'عرابة')، وإلا قد يُحفظ علامات استفهام ؟؟؟.";
+  const w = "نصّ عربي بلا N قبله: في SQL Server اكتبه N'…' (مثل N'عرابة')، وإلا قد تُحفظ مكانه علامات استفهام ؟؟؟.";
   if (!s.warnings.includes(w)) s.warnings.push(w);
 }
 function noteArabicLiterals(s: Session, exprs: Expr[]) {
@@ -655,7 +655,7 @@ function runUpdate(s: Session, st: Extract<Statement, { k: "update" }>): Stateme
   validate(s, t, changed, st.pos);
   if (keyChanged) validateIncoming(s, t, "تعديل مفتاح", st.pos);
   noteArabicLiterals(s, statementExprs(st));
-  return { kind: "changed", text: st.text, verb: "update", table: t.name, count: changed.length, ...(st.where ? {} : { warning: "UPDATE بلا WHERE: تغيّرت كل صفوف الجدول " + t.name + " (" + changed.length + " صف)." }) };
+  return { kind: "changed", text: st.text, verb: "update", table: t.name, count: changed.length, ...(st.where ? {} : { warning: "UPDATE بلا WHERE: تغيّرت كل صفوف الجدول " + t.name + " (عدد الصفوف: " + changed.length + ")." }) };
 }
 
 function runDelete(s: Session, st: Extract<Statement, { k: "delete" }>): StatementResult {
@@ -668,7 +668,7 @@ function runDelete(s: Session, st: Extract<Statement, { k: "delete" }>): Stateme
   t.rows = t.rows.filter(row => { c.row = [row]; return !(st.where ? truth(st.where, c) === true : true); });
   validateIncoming(s, t, "حذف", st.pos);
   noteArabicLiterals(s, statementExprs(st));
-  return { kind: "changed", text: st.text, verb: "delete", table: t.name, count: before - t.rows.length, ...(st.where ? {} : { warning: "DELETE بلا WHERE: حُذفت كل صفوف الجدول " + t.name + " (" + before + " صف)." }) };
+  return { kind: "changed", text: st.text, verb: "delete", table: t.name, count: before - t.rows.length, ...(st.where ? {} : { warning: "DELETE بلا WHERE: حُذفت كل صفوف الجدول " + t.name + " (عدد الصفوف: " + before + ")." }) };
 }
 
 function runCreate(s: Session, st: Extract<Statement, { k: "create" }>): StatementResult {
@@ -680,14 +680,14 @@ function runCreate(s: Session, st: Extract<Statement, { k: "create" }>): Stateme
   const index = (n: string, pos: Pos) => { const ci = t.columns.findIndex(c => lc(c.name) === lc(n)); if (ci < 0) fail("العمود «" + n + "» في القيد غير موجود بين أعمدة الجدول " + t.name + ".", pos); return ci; };
   const typeCheck = (col: ColumnDef) => {
     const ty = col.type;
-    if (ty.base === "decimal" && ((ty.precision ?? 0) < 1 || (ty.precision ?? 0) > 38 || (ty.scale ?? 0) > (ty.precision ?? 0))) fail("DECIMAL(" + ty.precision + "," + ty.scale + ") غير صحيح: العدد الأول كل الخانات (1–38)، والثاني الخانات بعد الفاصلة ولا يزيد عن الأول.", col.pos);
+    if (ty.base === "decimal" && ((ty.precision ?? 0) < 1 || (ty.precision ?? 0) > 38 || (ty.scale ?? 0) > (ty.precision ?? 0))) fail("DECIMAL(" + ty.precision + "," + ty.scale + ") غير صحيح: العدد الأول كل الخانات (1–38)، والثاني الخانات بعد الفاصلة ولا يزيد على الأول.", col.pos);
     if (ty.length !== undefined && (ty.length < 1 || ty.length > 4000)) fail("طول النص بين 1 و 4000 (العمود " + col.name + ").", col.pos);
   };
   for (const col of st.columns) {
     if (t.columns.some(c => lc(c.name) === lc(col.name))) fail("العمود «" + col.name + "» مكتوب مرتين في الجدول.", col.pos);
     typeCheck(col);
     if (col.identity && kindOf(col.type) !== "int") fail("IDENTITY يكون لعمود عدد صحيح (INT)، والعمود " + col.name + " من النوع " + typeText(col.type) + ".", col.pos);
-    if (col.identity && t.columns.some(c => c.identity)) fail("جدول واحد فيه عمود IDENTITY واحد فقط.", col.pos);
+    if (col.identity && t.columns.some(c => c.identity)) fail("في الجدول الواحد عمود IDENTITY واحد فقط.", col.pos);
     t.columns.push({ name: col.name, type: col.type, kind: kindOf(col.type), notNull: !!col.notNull || !!col.primaryKey || !!col.identity, identity: col.identity, default: col.default });
     if (col.identity) t.nextIdentity = col.identity.seed;
   }
@@ -720,7 +720,7 @@ function runCreate(s: Session, st: Extract<Statement, { k: "create" }>): Stateme
     else if (k.kind === "foreignKey") addFk(k.columns.map(n => index(n, k.pos)), k.table, k.refColumns, k.name, k.pos);
   }
   s.db.tables.set(lc(t.name), t);
-  return { kind: "done", text: st.text, message: "أُنشئ الجدول " + t.name + " (" + t.columns.length + " أعمدة)." };
+  return { kind: "done", text: st.text, message: "أُنشئ الجدول " + t.name + " (عدد الأعمدة: " + t.columns.length + ")." };
 }
 
 function runOne(s: Session, st: Statement): StatementResult {

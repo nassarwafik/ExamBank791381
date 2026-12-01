@@ -228,7 +228,7 @@ const m23: ContentModule = {
                 ],
                 "intro": "صفحة أخرى في الموقع تعرض لكل بنك: اسمه bankName، وعدد الشيكات التي كُتبت منه، ومجموع مبالغها. اكتب الاستعلام، ورتّب من الأكبر مجموعًا.",
                 "hints": [
-                  "ثلاثة أعمدة: k.bankName, COUNT(*) AS HowMany, SUM(c.chequeAmount) AS Total",
+                  "ثلاثة أعمدة: ⁦k.bankName, COUNT(*) AS HowMany, SUM(c.chequeAmount) AS Total⁩",
                   "GROUP BY k.bankName ثم ORDER BY Total DESC"
                 ]
               },
@@ -357,7 +357,7 @@ const m23: ContentModule = {
                 "solution": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<Cheques>\n  <Cheque>\n    <chequeCode>1337160</chequeCode>\n    <PersonFirstName>لينا</PersonFirstName>\n    <bankName>بنك ديسكونت</bankName>\n    <chequeAmount>15000.00</chequeAmount>\n  </Cheque>\n  <Cheque>\n    <chequeCode>1337138</chequeCode>\n    <PersonFirstName>لينا</PersonFirstName>\n    <bankName>بنك ديسكونت</bankName>\n    <chequeAmount>10000.00</chequeAmount>\n  </Cheque>\n  <Cheque>\n    <chequeCode>1357861</chequeCode>\n    <PersonFirstName>سامي</PersonFirstName>\n    <bankName>بنك ديسكونت</bankName>\n    <chequeAmount>10000.00</chequeAmount>\n  </Cheque>\n</Cheques>",
                 "goals": [
                   {
-                    "label": "الوثيقة سليمة (well-formed)",
+                    "label": "الوثيقة سليمة (⁦well-formed⁩)",
                     "check": "wellFormed"
                   },
                   {
@@ -393,7 +393,7 @@ const m23: ContentModule = {
                 ],
                 "intro": "أضف إلى الوثيقة سجلًّا ثالثًا: الشيك 1357861، كتبه سامي، من بنك ديسكونت، بمبلغ 10000.00.",
                 "hints": [
-                  "انسخ عنصر Cheque كاملًا والصقه قبل </Cheques>، ثم غيّر القيم.",
+                  "انسخ عنصر Cheque كاملًا والصقه قبل ⁦</Cheques>⁩، ثم غيّر القيم.",
                   "كل وسم تفتحه أغلقه، وبالأحرف نفسها."
                 ]
               },
@@ -455,7 +455,7 @@ const m23: ContentModule = {
                   "dir": "ltr"
                 },
                 {
-                  "text": "، وكل حقل يصير خانة "
+                  "text": "، وكل حقل يصير خلية "
                 },
                 {
                   "text": "td",
@@ -469,7 +469,7 @@ const m23: ContentModule = {
                   "dir": "ltr"
                 },
                 {
-                  "text": " ينسّق الترويسة وشريط التنقّل والجدول. اضغط "
+                  "text": " ينسّق رأس الصفحة وشريط التنقّل والجدول. اضغط "
                 },
                 {
                   "text": "«هاتف»",
@@ -532,13 +532,13 @@ const m23: ContentModule = {
                     "max": 4
                   },
                   {
-                    "label": "خانة فيها رقم الشيك 1357861",
+                    "label": "خلية فيها رقم الشيك 1357861",
                     "check": "element",
                     "selector": "td",
                     "text": "1357861"
                   },
                   {
-                    "label": "خلفية الترويسة header لونها teal",
+                    "label": "خلفية رأس الصفحة header لونها teal",
                     "check": "css",
                     "selector": "header",
                     "property": "background-color",
@@ -556,15 +556,15 @@ const m23: ContentModule = {
                     "check": "clean"
                   }
                 ],
-                "intro": "أكمل الصفحة: (1) أضف إلى الجدول صفًّا ثالثًا للشيك 1357861 (سامي، بنك ديسكونت، 10000.00). (2) في style.css اجعل لون خلفية الترويسة header هو teal. (3) أضف في style.css قاعدة لـ h2 تجعل لونه navy.",
+                "intro": "أكمل الصفحة: (1) أضف إلى الجدول صفًّا ثالثًا للشيك 1357861 (سامي، بنك ديسكونت، 10000.00)، و(2) في style.css اجعل لون خلفية رأس الصفحة header هو teal، و(3) أضف في style.css قاعدة لـ h2 تجعل لونه navy.",
                 "hints": [
-                  "انسخ صفًّا كاملًا من <tr> إلى </tr> والصقه قبل </table>.",
+                  "انسخ صفًّا كاملًا من ⁦<tr>⁩ إلى ⁦</tr>⁩ والصقه قبل ⁦</table>⁩.",
                   "في style.css: غيّر navy إلى teal داخل قاعدة header.",
-                  "قاعدة جديدة في آخر الملف: h2 { color: navy; }"
+                  "قاعدة جديدة في آخر الملف: ⁦h2 { color: navy; }⁩"
                 ]
               },
               "fallback": {
-                "text": "مهمة HTML و CSS تفاعلية: أكمل الصفحة: (1) أضف إلى الجدول صفًّا ثالثًا للشيك 1357861 (سامي، بنك ديسكونت، 10000.00). (2) في style.css اجعل لون خلفية الترويسة header هو teal. (3) أضف في style.css قاعدة لـ h2 تجعل لونه navy."
+                "text": "مهمة HTML و CSS تفاعلية: أكمل الصفحة: (1) أضف إلى الجدول صفًّا ثالثًا للشيك 1357861 (سامي، بنك ديسكونت، 10000.00)، و(2) في style.css اجعل لون خلفية رأس الصفحة header هو teal، و(3) أضف في style.css قاعدة لـ h2 تجعل لونه navy."
               },
               "origin": "teacher-enrichment"
             }
@@ -677,7 +677,7 @@ const m23: ContentModule = {
                 ],
                 [
                   "التنسيق",
-                  "ملف CSS واحد لكل الصفحات؛ الصفحة تناسب الهاتف (viewport و @media)",
+                  "ملف CSS واحد لكل الصفحات؛ الصفحة تناسب الهاتف (viewport و ⁦@media⁩)",
                   "الفصل 4"
                 ]
               ],
@@ -711,7 +711,7 @@ const m23: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": ". كود فيه قوس ناقص أو فاصلة زائدة يظهر فورًا عند التنفيذ، ولا يظهر في الكتاب."
+                  "text": ". كود فيه قوس ناقص أو فاصلة زائدة يظهر خطؤه فورًا عند التنفيذ، ولا يظهر في الكتاب."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -857,15 +857,15 @@ const m23: ContentModule = {
                   },
                   {
                     "id": "c2",
-                    "text": "<bankName>بنك لئومي</bankName>"
+                    "text": "⁦<bankName>بنك لئومي</bankName>⁩"
                   },
                   {
                     "id": "c3",
-                    "text": "<td>بنك لئومي</td>"
+                    "text": "⁦<td>بنك لئومي</td>⁩"
                   },
                   {
                     "id": "c4",
-                    "text": "td { padding: 8px; }"
+                    "text": "⁦td { padding: 8px; }⁩"
                   },
                   {
                     "id": "c5",
@@ -873,7 +873,7 @@ const m23: ContentModule = {
                   },
                   {
                     "id": "c6",
-                    "text": "color: navy;"
+                    "text": "⁦color: navy;⁩"
                   }
                 ],
                 "assign": {
@@ -885,7 +885,7 @@ const m23: ContentModule = {
                   "c6": "g4"
                 },
                 "feedback": {
-                  "explanation": "SELECT و WHERE من SQL. وسم باسم نختاره نحن (bankName) من XML. الوسم td من HTML. محدّد وأقواس { } وخاصية: قيمة من CSS."
+                  "explanation": "SELECT و WHERE من SQL. وسم باسم نختاره نحن (bankName) من XML. الوسم td من HTML. محدّد وأقواس ⁦{ }⁩ وخاصية: قيمة من CSS."
                 }
               },
               "origin": "teacher-enrichment"
@@ -924,7 +924,7 @@ const m23: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "كل سجلّ صف tr، وكل حقل فيه خانة td."
+                  "explanation": "كل سجلّ صف tr، وكل حقل فيه خلية td."
                 }
               },
               "origin": "teacher-enrichment"
@@ -964,11 +964,11 @@ const m23: ContentModule = {
                 "right": [
                   {
                     "id": "r4",
-                    "text": "viewport و @media"
+                    "text": "viewport و ⁦@media⁩"
                   },
                   {
                     "id": "r3",
-                    "text": "قيد CHECK (amount > 0)"
+                    "text": "قيد ⁦CHECK (amount > 0)⁩"
                   },
                   {
                     "id": "r2",
@@ -986,7 +986,7 @@ const m23: ContentModule = {
                   "l4": "r4"
                 },
                 "feedback": {
-                  "explanation": "المفتاح الأجنبي يحمي الترابط، البارامتر يمنع الحقن، CHECK يفرض الشرط، و @media يكيّف الصفحة."
+                  "explanation": "المفتاح الأجنبي يحمي الترابط، البارامتر يمنع الحقن، CHECK يفرض الشرط، و ⁦@media⁩ يكيّف الصفحة."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1046,7 +1046,7 @@ const m23: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "بلا <link rel=\"stylesheet\" href=\"style.css\"> الملف لا يصل إلى الصفحة."
+                  "explanation": "بلا ⁦<link rel=\"stylesheet\" href=\"style.css\">⁩ الملف لا يصل إلى الصفحة."
                 }
               },
               "origin": "teacher-enrichment"

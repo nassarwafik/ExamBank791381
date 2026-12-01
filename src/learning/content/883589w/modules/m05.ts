@@ -82,27 +82,27 @@ const m05: ContentModule = {
               ],
               "rows": [
                 [
-                  "COUNT(*)",
+                  "⁦COUNT(*)⁩",
                   "عدد السجلّات",
                   "كم شيكًا في الجدول؟"
                 ],
                 [
-                  "SUM(عمود)",
+                  "⁦SUM(عمود)⁩",
                   "مجموع القيم",
                   "ما مجموع مبالغ الشيكات؟"
                 ],
                 [
-                  "AVG(عمود)",
+                  "⁦AVG(عمود)⁩",
                   "المعدّل (الوسط الحسابي)",
                   "ما معدّل مبلغ الشيك؟"
                 ],
                 [
-                  "MIN(عمود)",
+                  "⁦MIN(عمود)⁩",
                   "أصغر قيمة",
                   "ما أصغر مبلغ؟"
                 ],
                 [
-                  "MAX(عمود)",
+                  "⁦MAX(عمود)⁩",
                   "أكبر قيمة",
                   "ما أكبر مبلغ؟"
                 ]
@@ -172,7 +172,7 @@ const m05: ContentModule = {
               "config": {
                 "mode": "example",
                 "starter": "SELECT COUNT(*) AS HowMany, SUM(chequeAmount) AS Total\nFROM cheque\nWHERE repay = 0",
-                "intro": "غيّر الشرط: شيكات البنك 10 فقط (bankCode = 10)."
+                "intro": "غيّر الشرط: شيكات البنك 10 فقط ⁦(bankCode = 10)⁩."
               },
               "fallback": {
                 "text": "محرّر SQL تفاعلي على قاعدة البيانات ChequeDB. المثال: SELECT COUNT(*) AS HowMany, SUM(chequeAmount) AS Total FROM cheque WHERE repay = 0"
@@ -237,8 +237,8 @@ const m05: ContentModule = {
                 ],
                 "intro": "احسب عدد الشيكات ومجموع مبالغها في سنة 2024 (من 2024-01-01 إلى 2024-12-31). عمودان: العدد ثم المجموع.",
                 "hints": [
-                  "أضف SUM(chequeAmount) بعد COUNT(*).",
-                  "الشرط: chequeDate BETWEEN '2024-01-01' AND '2024-12-31'"
+                  "أضف ⁦SUM(chequeAmount)⁩ بعد ⁦COUNT(*)⁩.",
+                  "الشرط: ⁦chequeDate BETWEEN '2024-01-01' AND '2024-12-31'⁩"
                 ]
               },
               "fallback": {
@@ -258,7 +258,7 @@ const m05: ContentModule = {
             "pdfPageStart": 23,
             "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
           },
-          "learningObjective": "أن يميّز الطالب بين COUNT(*) و COUNT(عمود) و COUNT(DISTINCT عمود).",
+          "learningObjective": "أن يميّز الطالب بين ⁦COUNT(*)⁩ و ⁦COUNT(عمود)⁩ و ⁦COUNT(DISTINCT عمود)⁩.",
           "keywords": [
             "COUNT",
             "NULL",
@@ -282,15 +282,15 @@ const m05: ContentModule = {
               ],
               "rows": [
                 [
-                  "COUNT(*)",
+                  "⁦COUNT(*)⁩",
                   "كل السجلّات"
                 ],
                 [
-                  "COUNT(PersonAge)",
-                  "السجلّات التي فيها قيمة في هذا العمود (الفارغ NULL لا يُعدّ)"
+                  "⁦COUNT(PersonAge)⁩",
+                  "السجلّات التي فيها قيمة في هذا العمود (الفارغ ⁦NULL⁩ لا يُعدّ)"
                 ],
                 [
-                  "COUNT(DISTINCT PersonVillage)",
+                  "⁦COUNT(DISTINCT PersonVillage)⁩",
                   "القيم المختلفة في هذا العمود"
                 ]
               ],
@@ -407,14 +407,21 @@ const m05: ContentModule = {
                   "dir": "ltr"
                 },
                 {
-                  "text": " يعيد عددًا صحيحًا (يحذف الكسر). "
+                  "text": " يعيد عددًا صحيحًا (يحذف الكسر). معدّل العددين "
                 },
                 {
-                  "text": "AVG(PersonAge)",
+                  "text": "39",
                   "dir": "ltr"
                 },
                 {
-                  "text": " يعيد مثلًا "
+                  "text": " و "
+                },
+                {
+                  "text": "40",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " مثلًا يظهر "
                 },
                 {
                   "text": "39",
@@ -424,7 +431,7 @@ const m05: ContentModule = {
                   "text": " لا "
                 },
                 {
-                  "text": "39.8",
+                  "text": "39.5",
                   "dir": "ltr"
                 },
                 {
@@ -476,7 +483,7 @@ const m05: ContentModule = {
                 ],
                 "intro": "احسب عدد البنوك المختلفة التي كُتبت منها شيكات (عدد القيم المختلفة في العمود bankCode في جدول cheque). عمود واحد.",
                 "hints": [
-                  "COUNT(DISTINCT عمود) تعدّ القيم المختلفة."
+                  "⁦COUNT(DISTINCT عمود)⁩ تعدّ القيم المختلفة."
                 ]
               },
               "fallback": {
@@ -929,8 +936,8 @@ const m05: ContentModule = {
               "caption": "الفرق بين WHERE و HAVING",
               "headers": [
                 "",
-                "WHERE",
-                "HAVING"
+                "⁦WHERE⁩",
+                "⁦HAVING⁩"
               ],
               "rows": [
                 [
@@ -940,8 +947,8 @@ const m05: ContentModule = {
                 ],
                 [
                   "مكانها",
-                  "قبل GROUP BY",
-                  "بعد GROUP BY"
+                  "قبل ⁦GROUP BY⁩",
+                  "بعد ⁦GROUP BY⁩"
                 ],
                 [
                   "دوالّ التجميع فيها",
@@ -950,8 +957,8 @@ const m05: ContentModule = {
                 ],
                 [
                   "مثال",
-                  "WHERE repay = 0",
-                  "HAVING SUM(chequeAmount) > 50000"
+                  "⁦WHERE repay = 0⁩",
+                  "⁦HAVING SUM(chequeAmount) > 50000⁩"
                 ]
               ],
               "origin": "teacher-enrichment"
@@ -1045,7 +1052,7 @@ const m05: ContentModule = {
                 "intro": "اعرض المصالح التي مجموع شيكاتها أكثر من 40000. عمودان: businessCode ثم المجموع.",
                 "hints": [
                   "الشرط على المجموع: HAVING لا WHERE.",
-                  "HAVING SUM(chequeAmount) > 40000"
+                  "⁦HAVING SUM(chequeAmount) > 40000⁩"
                 ]
               },
               "fallback": {
@@ -1098,7 +1105,7 @@ const m05: ContentModule = {
                 "left": [
                   {
                     "id": "l1",
-                    "text": "COUNT(*)"
+                    "text": "⁦COUNT(*)⁩"
                   },
                   {
                     "id": "l2",
@@ -1156,7 +1163,7 @@ const m05: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "في جدول Persons عشرة أشخاص، وواحد منهم عمره فارغ (NULL). ماذا يعيد COUNT(PersonAge)؟",
+                "prompt": "في جدول Persons عشرة أشخاص، وواحد منهم عمره فارغ (NULL). ماذا يعيد ⁦COUNT(PersonAge)⁩؟",
                 "options": [
                   {
                     "id": "o1",
@@ -1177,7 +1184,7 @@ const m05: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "COUNT(عمود) لا تعدّ القيم الفارغة."
+                  "explanation": "⁦COUNT(عمود)⁩ لا تعدّ القيم الفارغة."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1234,7 +1241,7 @@ const m05: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "شرط مثل COUNT(*) > 20 يُكتب بعد WHERE.",
+                "prompt": "شرط مثل ⁦COUNT(*) > 20⁩ يُكتب بعد WHERE.",
                 "answer": false,
                 "feedback": {
                   "explanation": "دوالّ التجميع ممنوعة في WHERE. الشرط على المجموعات يُكتب في HAVING."
@@ -1291,7 +1298,7 @@ const m05: ContentModule = {
                   "s6"
                 ],
                 "feedback": {
-                  "explanation": "SELECT ← FROM ← WHERE ← GROUP BY ← HAVING ← ORDER BY."
+                  "explanation": "SELECT ثم FROM ثم WHERE ثم GROUP BY ثم HAVING ثم ORDER BY."
                 }
               },
               "origin": "teacher-enrichment"

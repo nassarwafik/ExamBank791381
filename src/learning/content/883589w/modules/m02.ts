@@ -180,7 +180,7 @@ const m02: ContentModule = {
               "title": "مثال من الحياة",
               "spans": [
                 {
-                  "text": "دفتر العلامات في الصف: الدفتر كله "
+                  "text": "دفتر علامات الطلاب: الدفتر كله "
                 },
                 {
                   "text": "جدول",
@@ -194,7 +194,7 @@ const m02: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": "، وكل موضوع (اسم، علامة، ملاحظة) في "
+                  "text": "، وكل نوع من المعلومات (اسم، علامة، ملاحظة) في "
                 },
                 {
                   "text": "عمود",
@@ -370,22 +370,22 @@ const m02: ContentModule = {
               "rows": [
                 [
                   "نعم",
-                  "PersonID رقم الهوية",
+                  "⁦PersonID⁩ رقم الهوية",
                   "لكل شخص رقم واحد لا يتكرّر"
                 ],
                 [
                   "لا",
-                  "PersonFirstName الاسم",
+                  "⁦PersonFirstName⁩ الاسم",
                   "أشخاص كثيرون بالاسم نفسه"
                 ],
                 [
                   "لا",
-                  "PersonAge العمر",
+                  "⁦PersonAge⁩ العمر",
                   "أشخاص كثيرون بالعمر نفسه"
                 ],
                 [
                   "لا",
-                  "PersonVillage البلدة",
+                  "⁦PersonVillage⁩ البلدة",
                   "أشخاص كثيرون من البلدة نفسها"
                 ]
               ],
@@ -524,33 +524,33 @@ const m02: ContentModule = {
               ],
               "rows": [
                 [
-                  "Persons",
+                  "⁦Persons⁩",
                   "الأشخاص الذين يكتبون الشيكات",
-                  "PersonID",
+                  "⁦PersonID⁩",
                   "10"
                 ],
                 [
-                  "Banks",
+                  "⁦Banks⁩",
                   "البنوك",
-                  "bankCode",
+                  "⁦bankCode⁩",
                   "6"
                 ],
                 [
-                  "WorkKinds",
+                  "⁦WorkKinds⁩",
                   "أنواع العمل (مطعم، كهرباء، محاماة …)",
-                  "kindCode",
+                  "⁦kindCode⁩",
                   "9"
                 ],
                 [
-                  "business",
+                  "⁦business⁩",
                   "المصالح التي تستلم الشيكات",
-                  "businessCode",
+                  "⁦businessCode⁩",
                   "30"
                 ],
                 [
-                  "cheque",
+                  "⁦cheque⁩",
                   "الشيكات: التاريخ، المبلغ، مَن كتب، لمَن، من أي بنك",
-                  "chequeCode",
+                  "⁦chequeCode⁩",
                   "220"
                 ]
               ],
@@ -698,7 +698,14 @@ const m02: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": ". هكذا يرتبط الشيك بصاحبه وببنكه."
+                  "text": " (و"
+                },
+                {
+                  "text": "رمز المصلحة",
+                  "style": "strong"
+                },
+                {
+                  "text": "). هكذا يرتبط الشيك بصاحبه وببنكه."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -782,23 +789,23 @@ const m02: ContentModule = {
               ],
               "rows": [
                 [
-                  "cheque.PersonID",
-                  "Persons.PersonID",
+                  "⁦cheque.PersonID⁩",
+                  "⁦Persons.PersonID⁩",
                   "مَن كتب الشيك"
                 ],
                 [
-                  "cheque.businessCode",
-                  "business.businessCode",
+                  "⁦cheque.businessCode⁩",
+                  "⁦business.businessCode⁩",
                   "لأي مصلحة الشيك"
                 ],
                 [
-                  "cheque.bankCode",
-                  "Banks.bankCode",
+                  "⁦cheque.bankCode⁩",
+                  "⁦Banks.bankCode⁩",
                   "من أي بنك"
                 ],
                 [
-                  "business.kindCode",
-                  "WorkKinds.kindCode",
+                  "⁦business.kindCode⁩",
+                  "⁦WorkKinds.kindCode⁩",
                   "ما نوع عمل المصلحة"
                 ]
               ],
@@ -813,7 +820,7 @@ const m02: ContentModule = {
               "id": "m02-l02-p02-b06",
               "type": "callout",
               "kind": "important",
-              "title": "علاقة واحد-لكثير (1:N)",
+              "title": "علاقة واحد-لكثير ⁦(1:N)⁩",
               "spans": [
                 {
                   "text": "شخص واحد",
@@ -991,34 +998,34 @@ const m02: ContentModule = {
               ],
               "rows": [
                 [
-                  "INT",
+                  "⁦INT⁩",
                   "عدد صحيح",
-                  "PersonAge، bankCode",
-                  "34"
+                  "⁦PersonAge⁩، ⁦bankCode⁩",
+                  "⁦34⁩"
                 ],
                 [
-                  "DECIMAL(10,2)",
+                  "⁦DECIMAL(10,2)⁩",
                   "عدد مع كسر: 10 خانات، 2 منها بعد الفاصلة",
-                  "chequeAmount",
-                  "1500.00"
+                  "⁦chequeAmount⁩",
+                  "⁦1500.00⁩"
                 ],
                 [
-                  "NVARCHAR(50)",
+                  "⁦NVARCHAR(50)⁩",
                   "نص حتى 50 حرفًا، بأي لغة (عربي، عبري، إنجليزي)",
-                  "PersonFirstName",
-                  "N'ماهر'"
+                  "⁦PersonFirstName⁩",
+                  "⁦N'ماهر'⁩"
                 ],
                 [
-                  "DATE",
+                  "⁦DATE⁩",
                   "تاريخ: سنة-شهر-يوم",
-                  "chequeDate",
-                  "'2025-03-15'"
+                  "⁦chequeDate⁩",
+                  "⁦'2025-03-15'⁩"
                 ],
                 [
-                  "BIT",
-                  "نعم أو لا: 1 أو 0",
-                  "repay (هل صُرف الشيك؟)",
-                  "1"
+                  "⁦BIT⁩",
+                  "نعم أو لا: ⁦1⁩ أو ⁦0⁩",
+                  "⁦repay⁩ (هل صُرف الشيك؟)",
+                  "⁦1⁩"
                 ]
               ],
               "columnDirs": [
@@ -1323,7 +1330,7 @@ const m02: ContentModule = {
                   },
                   {
                     "id": "o2",
-                    "text": "الصف"
+                    "text": "الصفّ الدراسي"
                   },
                   {
                     "id": "o3",
@@ -1354,7 +1361,7 @@ const m02: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "لماذا نحفظ رقم الهاتف في حقل نص (NVARCHAR) وليس عدد (INT)؟",
+                "prompt": "لماذا نحفظ رقم الهاتف في حقل نص (NVARCHAR) وليس في حقل عدد (INT)؟",
                 "options": [
                   {
                     "id": "o1",
@@ -1422,7 +1429,7 @@ const m02: ContentModule = {
                   },
                   {
                     "id": "o2",
-                    "text": "DECIMAL(10,2)",
+                    "text": "⁦DECIMAL(10,2)⁩",
                     "correct": true
                   },
                   {

@@ -205,7 +205,7 @@ const m18: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": ": البيت نفسه، لكن بمظهر آخر. نغيّر الدهان بلا أن نهدم جدارًا."
+                  "text": ": البيت نفسه، لكن بمظهر آخر. نغيّر الدهان دون أن نهدم جدارًا."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -329,32 +329,32 @@ const m18: ContentModule = {
               ],
               "rows": [
                 [
-                  "h1",
+                  "⁦h1⁩",
                   "المحدّد (Selector)",
-                  "يختار أي عناصر ننسّق: هنا كل عناوين h1"
+                  "يختار أي عناصر ننسّق: هنا كل عناوين ⁦h1⁩"
                 ],
                 [
-                  "{ }",
+                  "⁦{ }⁩",
                   "القوسان",
                   "بينهما كل تنسيقات هذا المحدّد"
                 ],
                 [
-                  "color",
+                  "⁦color⁩",
                   "الخاصية (Property)",
                   "ماذا نغيّر: هنا لون النص"
                 ],
                 [
-                  "darkblue",
+                  "⁦darkblue⁩",
                   "القيمة (Value)",
                   "إلى ماذا نغيّره: هنا أزرق غامق"
                 ],
                 [
-                  ":",
+                  "⁦:⁩",
                   "النقطتان",
                   "تفصلان بين الخاصية وقيمتها"
                 ],
                 [
-                  ";",
+                  "⁦;⁩",
                   "الفاصلة المنقوطة",
                   "تُكتب في نهاية كل خاصية"
                 ]
@@ -399,7 +399,7 @@ const m18: ContentModule = {
                 "html": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>شيكاتي</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <h1>شيكاتي</h1>\n  <p>أهلًا بكم في موقع متابعة الشيكات.</p>\n  <p>هنا ترون كل شيك: تاريخه، مبلغه، وهل صُرف.</p>\n</body>\n</html>",
                 "css": "h1 {\n  color: darkblue;\n  font-size: 32px;\n}\n\np {\n  font-size: 18px;\n}",
                 "height": 200,
-                "intro": "أضف داخل قاعدة p خاصية ثانية: color: gray;"
+                "intro": "أضف داخل قاعدة p خاصية ثانية: ⁦color: gray;⁩"
               },
               "fallback": {
                 "text": "محرّر HTML تفاعلي مع معاينة الصفحة. المثال: <!DOCTYPE html> <html lang=\"ar\" dir=\"rtl\"> <head> <meta charset=\"utf-8\"> <title>شيكاتي</title> <link rel=\"stylesheet\" href=\"style.css\"> </head> <body> <h1>شيكات"
@@ -427,7 +427,7 @@ const m18: ContentModule = {
                   "dir": "ltr"
                 },
                 {
-                  "text": " في نهاية القاعدة. عندها لا تعمل الخاصية أو القاعدة التي بعدها. المحرّر يكتب لك الخطأ ورقم السطر تحت المعاينة."
+                  "text": " في نهاية القاعدة. عندها لا تعمل الخاصية نفسها ولا الخاصية التي بعدها، أو لا تعمل القاعدة التي بعدها. المحرّر يكتب لك الخطأ ورقم السطر تحت المعاينة."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -604,8 +604,8 @@ const m18: ContentModule = {
                 ],
                 "intro": "قاعدة العنوان h1 لم تُغلق. أضف القوس الناقص في مكانه.",
                 "hints": [
-                  "كل قاعدة تبدأ بـ { وتنتهي بـ }.",
-                  "أضف } في سطر جديد بعد color: navy;"
+                  "كل قاعدة تبدأ بـ ⁦{⁩ وتنتهي بـ ⁦}⁩.",
+                  "أضف ⁦}⁩ في سطر جديد بعد ⁦color: navy;⁩"
                 ]
               },
               "fallback": {
@@ -658,17 +658,17 @@ const m18: ContentModule = {
               "rows": [
                 [
                   "1. داخل الوسم",
-                  "الخاصية style في الوسم نفسه",
+                  "الخاصية ⁦style⁩ في الوسم نفسه",
                   "لتجربة سريعة على عنصر واحد"
                 ],
                 [
                   "2. داخل الصفحة",
-                  "الوسم <style> داخل <head>",
+                  "الوسم ⁦<style>⁩ داخل ⁦<head>⁩",
                   "لتنسيق صفحة واحدة فقط"
                 ],
                 [
                   "3. في ملف منفصل",
-                  "الملف style.css، تربطه الصفحة بالوسم <link>",
+                  "الملف ⁦style.css⁩، تربطه الصفحة بالوسم ⁦<link>⁩",
                   "دائمًا في المشروع: ملف واحد ينسّق كل الصفحات"
                 ]
               ],
@@ -778,7 +778,7 @@ const m18: ContentModule = {
               "title": "لماذا لا نكتفي بهاتين الطريقتين؟",
               "spans": [
                 {
-                  "text": "لو في موقعك عشر صفحات، تكتب التنسيق عشر مرات. وإن أردت تغيير لون العناوين، تغيّره في عشرة أماكن. الحلّ في الصفحة التالية."
+                  "text": "لو كان في موقعك عشر صفحات، لكتبت التنسيق عشر مرات. وإن أردت تغيير لون العناوين، تغيّره في عشرة أماكن. الحلّ في الصفحة التالية."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -856,7 +856,7 @@ const m18: ContentModule = {
               "items": [
                 {
                   "id": "i1",
-                  "term": "link",
+                  "term": "⁦link⁩",
                   "text": [
                     {
                       "text": "وسم يربط الصفحة بملف آخر. يُكتب داخل "
@@ -872,7 +872,7 @@ const m18: ContentModule = {
                 },
                 {
                   "id": "i2",
-                  "term": "rel=\"stylesheet\"",
+                  "term": "⁦rel=\"stylesheet\"⁩",
                   "text": [
                     {
                       "text": "يقول للمتصفّح: الملف المربوط هو ملف تنسيق."
@@ -881,10 +881,10 @@ const m18: ContentModule = {
                 },
                 {
                   "id": "i3",
-                  "term": "href=\"style.css\"",
+                  "term": "⁦href=\"style.css\"⁩",
                   "text": [
                     {
-                      "text": "اسم الملف (وعنوانه إن كان في مجلّد آخر)."
+                      "text": "اسم الملف (ومساره إن كان في مجلّد آخر)."
                     }
                   ]
                 }
@@ -1010,8 +1010,8 @@ const m18: ContentModule = {
                 ],
                 "intro": "القواعد جاهزة في style.css. أضف في index.html السطر الذي يربط الصفحة بالملف.",
                 "hints": [
-                  "السطر يُكتب داخل <head>، بعد <title>.",
-                  "اكتب: <link rel=\"stylesheet\" href=\"style.css\">"
+                  "السطر يُكتب داخل ⁦<head>⁩، بعد سطر ⁦<title>⁩.",
+                  "اكتب: ⁦<link rel=\"stylesheet\" href=\"style.css\">⁩"
                 ]
               },
               "fallback": {
@@ -1085,19 +1085,19 @@ const m18: ContentModule = {
                   "محدّد الوسم",
                   "اسم الوسم",
                   "كل العناصر من هذا الوسم",
-                  "p"
+                  "⁦p⁩"
                 ],
                 [
                   "محدّد الفئة",
                   "نقطة ثم اسم الفئة",
-                  "كل عنصر كتبنا فيه class بهذا الاسم",
-                  ".paid"
+                  "كل عنصر كتبنا فيه ⁦class⁩ بهذا الاسم",
+                  "⁦.paid⁩"
                 ],
                 [
                   "محدّد المعرّف",
-                  "الرمز # ثم المعرّف",
-                  "العنصر الوحيد الذي له هذا الـ id",
-                  "#total"
+                  "الرمز ⁦#⁩ ثم المعرّف",
+                  "العنصر الوحيد الذي له هذا الـ ⁦id⁩",
+                  "⁦#total⁩"
                 ]
               ],
               "columnDirs": [
@@ -1152,7 +1152,7 @@ const m18: ContentModule = {
               },
               "config": {
                 "mode": "example",
-                "html": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>شيكات هذا الشهر</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <h1>شيكات هذا الشهر</h1>\n  <p class=\"paid\">شيك 1333072 — صُرف</p>\n  <p class=\"unpaid\">شيك 1333084 — لم يُصرف</p>\n  <p class=\"paid\">شيك 1337147 — صُرف</p>\n  <p id=\"total\">المجموع: 4300 شيكل</p>\n</body>\n</html>",
+                "html": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>شيكات هذا الشهر</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <h1>شيكات هذا الشهر</h1>\n  <p class=\"paid\">شيك 1333072 — صُرف</p>\n  <p class=\"unpaid\">شيك 1333084 — لم يُصرف</p>\n  <p class=\"paid\">شيك 1337147 — صُرف</p>\n  <p id=\"total\">المجموع: 4500 شيكل</p>\n</body>\n</html>",
                 "css": "p {\n  font-size: 18px;\n}\n\n.paid {\n  color: green;\n}\n\n.unpaid {\n  color: red;\n}\n\n#total {\n  font-weight: bold;\n}",
                 "height": 240
               },
@@ -1207,7 +1207,7 @@ const m18: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "في الصفحة: <p class=\"paid\">. أي محدّد يختار هذه الفقرة حسب فئتها؟",
+                "prompt": "في الصفحة: ⁦<p class=\"paid\">⁩. أي محدّد يختار هذه الفقرة حسب فئتها؟",
                 "options": [
                   {
                     "id": "o1",
@@ -1215,11 +1215,11 @@ const m18: ContentModule = {
                   },
                   {
                     "id": "o2",
-                    "text": "#paid"
+                    "text": "⁦#paid⁩"
                   },
                   {
                     "id": "o3",
-                    "text": ".paid",
+                    "text": "⁦.paid⁩",
                     "correct": true
                   },
                   {
@@ -1335,7 +1335,7 @@ const m18: ContentModule = {
               },
               "config": {
                 "mode": "example",
-                "html": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>شيكاتي</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <h1>شيكاتي</h1>\n  <h2>شيكات هذا الشهر</h2>\n  <p>ثلاثة شيكات، مجموعها 4300 شيكل.</p>\n  <h2>شيكات الشهر الماضي</h2>\n  <p>خمسة شيكات، مجموعها 7200 شيكل.</p>\n</body>\n</html>",
+                "html": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>شيكاتي</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <h1>شيكاتي</h1>\n  <h2>شيكات هذا الشهر</h2>\n  <p>ثلاثة شيكات، مجموعها 4500 شيكل.</p>\n  <h2>شيكات الشهر الماضي</h2>\n  <p>خمسة شيكات، مجموعها 7200 شيكل.</p>\n</body>\n</html>",
                 "css": "/* العناوين كلها بلون واحد */\nh1, h2 {\n  color: darkblue;\n}\n\n/* الفقرات */\np {\n  color: gray;\n}",
                 "height": 260
               },
@@ -1391,14 +1391,14 @@ const m18: ContentModule = {
                     "check": "clean"
                   }
                 ],
-                "intro": "اكتب في style.css ثلاث قواعد: البنوك المفتوحة (الفئة open) بالأخضر، والمغلقة (الفئة closed) بالرمادي gray، والملاحظة (المعرّف note) بالأزرق الغامق navy.",
+                "intro": "اكتب في style.css ثلاث قواعد: البنوك المفتوحة (الفئة open) بالأخضر green، والمغلقة (الفئة closed) بالرمادي gray، والملاحظة (المعرّف note) بالأزرق الغامق navy.",
                 "hints": [
-                  "محدّد الفئة يبدأ بنقطة: .open — ومحدّد المعرّف يبدأ بـ #: #note",
-                  "مثال: .open { color: green; }"
+                  "محدّد الفئة يبدأ بنقطة: ⁦.open⁩ — ومحدّد المعرّف يبدأ بـ ⁦#: #note⁩",
+                  "مثال: ⁦.open { color: green; }⁩"
                 ]
               },
               "fallback": {
-                "text": "مهمة HTML و CSS تفاعلية: اكتب في style.css ثلاث قواعد: البنوك المفتوحة (الفئة open) بالأخضر، والمغلقة (الفئة closed) بالرمادي gray، والملاحظة (المعرّف note) بالأزرق الغامق navy."
+                "text": "مهمة HTML و CSS تفاعلية: اكتب في style.css ثلاث قواعد: البنوك المفتوحة (الفئة open) بالأخضر green، والمغلقة (الفئة closed) بالرمادي gray، والملاحظة (المعرّف note) بالأزرق الغامق navy."
               },
               "origin": "teacher-enrichment"
             }
@@ -1443,7 +1443,7 @@ const m18: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "matching",
-                "prompt": "في القاعدة h1 { color: red; } — صِل كل جزء باسمه.",
+                "prompt": "في القاعدة ⁦h1 { color: red; }⁩ — صِل كل جزء باسمه.",
                 "left": [
                   {
                     "id": "l1",
@@ -1509,24 +1509,24 @@ const m18: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "h1 { color = red; }"
+                    "text": "⁦h1 { color = red; }⁩"
                   },
                   {
                     "id": "o2",
-                    "text": "h1 { color: red; }",
+                    "text": "⁦h1 { color: red; }⁩",
                     "correct": true
                   },
                   {
                     "id": "o3",
-                    "text": "h1 ( color: red; )"
+                    "text": "⁦h1 ( color: red; )⁩"
                   },
                   {
                     "id": "o4",
-                    "text": "h1 : color { red }"
+                    "text": "⁦h1 : color { red }⁩"
                   }
                 ],
                 "feedback": {
-                  "explanation": "المحدّد، ثم { }، وبينهما خاصية: قيمة;"
+                  "explanation": "المحدّد، ثم ⁦{ }⁩، وبينهما خاصية: قيمة;"
                 }
               },
               "origin": "teacher-enrichment"
@@ -1544,7 +1544,7 @@ const m18: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "في مشروع فيه صفحات كثيرة، أين الأفضل أن نكتب CSS؟",
+                "prompt": "في مشروع فيه صفحات كثيرة، أين من الأفضل أن نكتب CSS؟",
                 "options": [
                   {
                     "id": "o1",
@@ -1552,7 +1552,7 @@ const m18: ContentModule = {
                   },
                   {
                     "id": "o2",
-                    "text": "في وسم <style> في كل صفحة"
+                    "text": "في وسم ⁦<style>⁩ في كل صفحة"
                   },
                   {
                     "id": "o3",
@@ -1583,15 +1583,15 @@ const m18: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "أي محدّد يختار العنصر <p id=\"total\">؟",
+                "prompt": "أي محدّد يختار العنصر ⁦<p id=\"total\">⁩؟",
                 "options": [
                   {
                     "id": "o1",
-                    "text": ".total"
+                    "text": "⁦.total⁩"
                   },
                   {
                     "id": "o2",
-                    "text": "#total",
+                    "text": "⁦#total⁩",
                     "correct": true
                   },
                   {

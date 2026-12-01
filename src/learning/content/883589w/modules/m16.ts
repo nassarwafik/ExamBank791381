@@ -78,19 +78,19 @@ const m16: ContentModule = {
               ],
               "rows": [
                 [
-                  "<form>",
+                  "⁦<form>⁩",
                   "النموذج: يحوي كل الحقول والزرّ"
                 ],
                 [
-                  "<label>",
+                  "⁦<label>⁩",
                   "عنوان الحقل: يقول للمستخدم ماذا يكتب"
                 ],
                 [
-                  "<input>",
+                  "⁦<input>⁩",
                   "حقل إدخال. وسم بلا وسم نهاية"
                 ],
                 [
-                  "<button>",
+                  "⁦<button>⁩",
                   "زرّ"
                 ]
               ],
@@ -270,27 +270,27 @@ const m16: ContentModule = {
               ],
               "rows": [
                 [
-                  "text",
+                  "⁦text⁩",
                   "نصًّا قصيرًا",
                   "الاسم، رقم الشيك"
                 ],
                 [
-                  "password",
+                  "⁦password⁩",
                   "كلمة مرور: الأحرف تظهر نقاطًا",
                   "كلمة المرور"
                 ],
                 [
-                  "email",
-                  "بريدًا إلكترونيًّا: يجب أن يكون فيه @",
+                  "⁦email⁩",
+                  "بريدًا إلكترونيًّا: يجب أن يكون فيه ⁦@⁩",
                   "بريد الزبون"
                 ],
                 [
-                  "number",
+                  "⁦number⁩",
                   "عددًا فقط",
                   "المبلغ، العمر"
                 ],
                 [
-                  "date",
+                  "⁦date⁩",
                   "تاريخًا: يفتح رزنامة",
                   "تاريخ الشيك"
                 ]
@@ -345,14 +345,21 @@ const m16: ContentModule = {
                   "dir": "ltr"
                 },
                 {
-                  "text": " أو "
+                  "text": " (وللكسور مثل "
                 },
                 {
                   "text": "DECIMAL",
                   "dir": "ltr"
                 },
                 {
-                  "text": "، و "
+                  "text": " نضيف "
+                },
+                {
+                  "text": "step=\"0.01\"",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ")، و "
                 },
                 {
                   "text": "date",
@@ -461,15 +468,15 @@ const m16: ContentModule = {
               ],
               "rows": [
                 [
-                  "<select>",
+                  "⁦<select>⁩",
                   "قائمة اختيار: المستخدم يختار قيمة واحدة ولا يكتب"
                 ],
                 [
-                  "<option>",
+                  "⁦<option>⁩",
                   "خيار واحد داخل القائمة"
                 ],
                 [
-                  "<textarea>",
+                  "⁦<textarea>⁩",
                   "حقل نص طويل من عدة أسطر. له وسم نهاية"
                 ]
               ],
@@ -544,7 +551,7 @@ const m16: ContentModule = {
               "title": "متى نستعمل select؟",
               "spans": [
                 {
-                  "text": "عندما القيم "
+                  "text": "عندما تكون القيم "
                 },
                 {
                   "text": "معروفة مسبقًا",
@@ -614,8 +621,8 @@ const m16: ContentModule = {
                 ],
                 "intro": "ابنِ داخل form: حقلًا للاسم (text)، حقلًا للبريد (email)، قائمة اختيار «الموضوع» فيها ثلاثة خيارات، حقل نص طويل للرسالة، وزرّ إرسال. لكل حقل عنوان label.",
                 "hints": [
-                  "كل حقل: <label for=\"name\">الاسم</label> ثم <input type=\"text\" id=\"name\">.",
-                  "القائمة: <select id=\"topic\"> وفيها ثلاثة <option>…</option>، ثم </select>. و textarea يُغلق بـ </textarea>."
+                  "كل حقل: ⁦<label for=\"name\">الاسم</label>⁩ ثم ⁦<input type=\"text\" id=\"name\">⁩.",
+                  "القائمة: ⁦<select id=\"topic\">⁩ وفيها ثلاثة ⁦<option>…</option>⁩، ثم ⁦</select>⁩. و textarea يُغلق بـ ⁦</textarea>⁩."
                 ]
               },
               "fallback": {
@@ -687,24 +694,24 @@ const m16: ContentModule = {
               ],
               "rows": [
                 [
-                  "required",
+                  "⁦required⁩",
                   "الحقل مطلوب: لا يبقى فارغًا",
-                  "<input type=\"text\" required>"
+                  "⁦<input type=\"text\" required>⁩"
                 ],
                 [
-                  "maxlength",
+                  "⁦maxlength⁩",
                   "أكبر عدد من الأحرف",
-                  "maxlength=\"20\""
+                  "⁦maxlength=\"20\"⁩"
                 ],
                 [
-                  "min و max",
+                  "⁦min⁩ و ⁦max⁩",
                   "أصغر قيمة وأكبر قيمة لعدد أو لتاريخ",
-                  "min=\"18\" max=\"120\""
+                  "⁦min=\"18\" max=\"120\"⁩"
                 ],
                 [
-                  "placeholder",
+                  "⁦placeholder⁩",
                   "مثال رمادي يظهر في الحقل الفارغ. لا يفحص شيئًا",
-                  "placeholder=\"05XXXXXXXX\""
+                  "⁦placeholder=\"05XXXXXXXX\"⁩"
                 ]
               ],
               "origin": "teacher-enrichment"
@@ -714,7 +721,7 @@ const m16: ContentModule = {
               "type": "text",
               "spans": [
                 {
-                  "text": "عند الإرسال، المتصفّح يرفض النموذج ويعرض رسالة عند الحقل الخطأ. لكن "
+                  "text": "عند الإرسال، المتصفّح يرفض النموذج ويعرض رسالة عند الحقل الخاطئ. لكن "
                 },
                 {
                   "text": "في هذا المحرّر النموذج لا يُرسَل",
@@ -770,7 +777,7 @@ const m16: ContentModule = {
                 "mode": "example",
                 "html": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>زبون جديد</title>\n  <style>\n    input:invalid { border: 2px solid red; }\n    input:valid { border: 2px solid green; }\n  </style>\n</head>\n<body>\n  <form>\n    <p>\n      <label for=\"name\">الاسم (مطلوب، حتى 20 حرفًا)</label>\n      <input type=\"text\" id=\"name\" required maxlength=\"20\">\n    </p>\n    <p>\n      <label for=\"age\">العمر (من 18 إلى 120)</label>\n      <input type=\"number\" id=\"age\" required min=\"18\" max=\"120\">\n    </p>\n    <p>\n      <label for=\"mail\">البريد الإلكتروني</label>\n      <input type=\"email\" id=\"mail\" required placeholder=\"name@example.com\">\n    </p>\n  </form>\n</body>\n</html>",
                 "height": 300,
-                "intro": "اكتب في كل حقل وراقب لون الإطار: اكتب العمر 15 ثم 25. واكتب بريدًا بلا @ ثم أضفها."
+                "intro": "اكتب في كل حقل وراقب لون الإطار: اكتب العمر 15 ثم 25. واكتب بريدًا بلا @ ثم أضف @."
               },
               "fallback": {
                 "text": "محرّر HTML تفاعلي مع معاينة الصفحة. المثال: <!DOCTYPE html> <html lang=\"ar\" dir=\"rtl\"> <head> <meta charset=\"utf-8\"> <title>زبون جديد</title> <style> input:invalid { border: 2px solid red; } input:valid {"
@@ -905,23 +912,23 @@ const m16: ContentModule = {
               ],
               "rows": [
                 [
-                  "[0-9]",
+                  "⁦[0-9]⁩",
                   "رقم واحد، من 0 إلى 9"
                 ],
                 [
-                  "{9}",
+                  "⁦{9}⁩",
                   "ما قبله يتكرّر 9 مرات بالضبط"
                 ],
                 [
-                  "05",
+                  "⁦05⁩",
                   "الرقمان 0 ثم 5 كما هما"
                 ],
                 [
-                  "[0-9]{9}",
+                  "⁦[0-9]{9}⁩",
                   "تسعة أرقام بالضبط: رقم هوية"
                 ],
                 [
-                  "05[0-9]{8}",
+                  "⁦05[0-9]{8}⁩",
                   "05 ثم ثمانية أرقام: هاتف من عشرة أرقام يبدأ بـ 05"
                 ]
               ],
@@ -1060,8 +1067,8 @@ const m16: ContentModule = {
                 ],
                 "intro": "أكمل خصائص الحقول (اكتب pattern كما في الجدول أعلاه): رقم الهوية مطلوب وتسعة أرقام بالضبط؛ الهاتف 05 ثم ثمانية أرقام؛ العمر من النوع number، بين 18 و 120.",
                 "hints": [
-                  "الخصائص تُكتب داخل وسم <input>، بينها مسافات: required pattern=\"…\".",
-                  "رقم الهوية: pattern=\"[0-9]{9}\". الهاتف: pattern=\"05[0-9]{8}\". العمر: type=\"number\" min=\"18\" max=\"120\"."
+                  "الخصائص تُكتب داخل وسم ⁦<input>⁩، بينها مسافات: ⁦required pattern=\"…\"⁩.",
+                  "رقم الهوية: ⁦pattern=\"[0-9]{9}\"⁩. الهاتف: ⁦pattern=\"05[0-9]{8}\"⁩. العمر: ⁦type=\"number\" min=\"18\" max=\"120\"⁩."
                 ]
               },
               "fallback": {
@@ -1185,24 +1192,24 @@ const m16: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "[0-9]"
+                    "text": "⁦[0-9]⁩"
                   },
                   {
                     "id": "o2",
-                    "text": "{9}[0-9]"
+                    "text": "⁦{9}[0-9]⁩"
                   },
                   {
                     "id": "o3",
-                    "text": "[0-9]{9}",
+                    "text": "⁦[0-9]{9}⁩",
                     "correct": true
                   },
                   {
                     "id": "o4",
-                    "text": "9[0-9]"
+                    "text": "⁦9[0-9]⁩"
                   }
                 ],
                 "feedback": {
-                  "explanation": "[0-9] رقم واحد، و {9} بعده يكرّره تسع مرات بالضبط."
+                  "explanation": "⁦[0-9]⁩ رقم واحد، و ⁦{9}⁩ بعده يكرّره تسع مرات بالضبط."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1220,7 +1227,7 @@ const m16: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "أيّ رقم هاتف يقبله pattern=\"05[0-9]{8}\"؟",
+                "prompt": "أيّ رقم هاتف يقبله ⁦pattern=\"05[0-9]{8}\"⁩؟",
                 "options": [
                   {
                     "id": "o1",
@@ -1280,7 +1287,7 @@ const m16: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "ما وظيفة الوسم <label>؟",
+                "prompt": "ما وظيفة الوسم ⁦<label>⁩؟",
                 "options": [
                   {
                     "id": "o1",

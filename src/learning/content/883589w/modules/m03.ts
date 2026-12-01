@@ -88,7 +88,7 @@ const m03: ContentModule = {
               "items": [
                 {
                   "id": "i1",
-                  "term": "SELECT",
+                  "term": "⁦SELECT⁩",
                   "text": [
                     {
                       "text": "اختر",
@@ -108,7 +108,7 @@ const m03: ContentModule = {
                 },
                 {
                   "id": "i2",
-                  "term": "FROM",
+                  "term": "⁦FROM⁩",
                   "text": [
                     {
                       "text": "من",
@@ -121,7 +121,7 @@ const m03: ContentModule = {
                 },
                 {
                   "id": "i3",
-                  "term": "*",
+                  "term": "⁦*⁩",
                   "text": [
                     {
                       "text": "النجمة بعد "
@@ -479,7 +479,7 @@ const m03: ContentModule = {
               "type": "simulation",
               "simulationType": "sql-editor",
               "version": 1,
-              "title": "مهمة: المبلغ مع الضريبة",
+              "title": "مهمة: نصف المبلغ",
               "capabilities": {
                 "fullscreen": true,
                 "reset": true,
@@ -504,7 +504,7 @@ const m03: ContentModule = {
                 "intro": "اعرض من جدول cheque: رقم الشيك chequeCode، والمبلغ chequeAmount، وعمودًا ثالثًا اسمه Half فيه نصف المبلغ (المبلغ مقسومًا على 2).",
                 "hints": [
                   "القسمة تُكتب /",
-                  "أضف: , chequeAmount / 2 AS Half"
+                  "أضف: ⁦, chequeAmount / 2 AS Half⁩"
                 ]
               },
               "fallback": {
@@ -581,17 +581,17 @@ const m03: ContentModule = {
               ],
               "rows": [
                 [
-                  "ORDER BY PersonAge",
+                  "⁦ORDER BY PersonAge⁩",
                   "من الأصغر إلى الأكبر (تصاعدي). هذا هو الترتيب العادي",
-                  "26, 29, 32 …"
+                  "NULL, 26, 29 …"
                 ],
                 [
-                  "ORDER BY PersonAge ASC",
-                  "الشيء نفسه: ASC = تصاعدي",
-                  "26, 29, 32 …"
+                  "⁦ORDER BY PersonAge ASC⁩",
+                  "الشيء نفسه: ⁦ASC⁩ = تصاعدي",
+                  "NULL, 26, 29 …"
                 ],
                 [
-                  "ORDER BY PersonAge DESC",
+                  "⁦ORDER BY PersonAge DESC⁩",
                   "من الأكبر إلى الأصغر (تنازلي)",
                   "61, 57, 41 …"
                 ]

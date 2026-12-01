@@ -102,7 +102,7 @@ const m08: ContentModule = {
               "config": {
                 "mode": "example",
                 "starter": "CREATE TABLE Villages (\n  villageCode INT PRIMARY KEY,\n  villageName NVARCHAR(50) NOT NULL,\n  residents INT\n);\n\nINSERT INTO Villages (villageCode, villageName, residents)\nVALUES (1, N'عرابة', 27000),\n       (2, N'سخنين', 33000);\n\nSELECT * FROM Villages",
-                "intro": "أضف حقلًا رابعًا للجدول: فاصلة بعد residents INT ثم سطر جديد: district NVARCHAR(30)"
+                "intro": "أضف حقلًا رابعًا للجدول: فاصلة بعد residents INT ثم سطر جديد: ⁦district NVARCHAR(30)⁩"
               },
               "fallback": {
                 "text": "محرّر SQL تفاعلي على قاعدة البيانات ChequeDB. المثال: CREATE TABLE Villages ( villageCode INT PRIMARY KEY, villageName NVARCHAR(50) NOT NULL, residents INT ); INSERT INTO Villages (villageCode, villageName, residen"
@@ -203,29 +203,29 @@ const m08: ContentModule = {
               ],
               "rows": [
                 [
-                  "INT",
+                  "⁦INT⁩",
                   "عدد صحيح: رمز، عمر، كمية",
-                  "residents INT"
+                  "⁦residents INT⁩"
                 ],
                 [
-                  "DECIMAL(10,2)",
+                  "⁦DECIMAL(10,2)⁩",
                   "مبلغ أو قياس فيه كسر",
-                  "price DECIMAL(10,2)"
+                  "⁦price DECIMAL(10,2)⁩"
                 ],
                 [
-                  "NVARCHAR(n)",
+                  "⁦NVARCHAR(n)⁩",
                   "نص، وأيضًا «أرقام لا نحسب بها»: هوية، هاتف",
-                  "phone NVARCHAR(10)"
+                  "⁦phone NVARCHAR(10)⁩"
                 ],
                 [
-                  "DATE",
+                  "⁦DATE⁩",
                   "تاريخ",
-                  "birthDate DATE"
+                  "⁦birthDate DATE⁩"
                 ],
                 [
-                  "BIT",
+                  "⁦BIT⁩",
                   "نعم / لا",
-                  "isActive BIT"
+                  "⁦isActive BIT⁩"
                 ]
               ],
               "columnDirs": [
@@ -271,7 +271,7 @@ const m08: ContentModule = {
                 "intro": "ابنِ جدولًا اسمه Branches فيه ثلاثة حقول: branchCode عدد صحيح وهو المفتاح الأساسي، branchName نص حتى 40 حرفًا، openDate تاريخ. ثم أضف إليه فرعًا: الرمز 1، الاسم «فرع عرابة»، التاريخ 2020-09-01.",
                 "hints": [
                   "بعد كل حقل فاصلة، إلا الأخير.",
-                  "بعد القوس الأخير ) اكتب ; ثم أمر INSERT INTO Branches …"
+                  "بعد قوس الإغلاق الأخير اكتب فاصلة منقوطة ⁦;⁩ ثم أمر INSERT INTO Branches …"
                 ]
               },
               "fallback": {
@@ -355,29 +355,29 @@ const m08: ContentModule = {
               ],
               "rows": [
                 [
-                  "PRIMARY KEY",
+                  "⁦PRIMARY KEY⁩",
                   "القيمة لا تتكرّر ولا تكون فارغة",
-                  "clientID INT PRIMARY KEY"
+                  "⁦clientID INT PRIMARY KEY⁩"
                 ],
                 [
-                  "NOT NULL",
+                  "⁦NOT NULL⁩",
                   "الحقل لا يُترك فارغًا",
-                  "fullName NVARCHAR(50) NOT NULL"
+                  "⁦fullName NVARCHAR(50) NOT NULL⁩"
                 ],
                 [
-                  "UNIQUE",
+                  "⁦UNIQUE⁩",
                   "القيمة لا تتكرّر (والحقل ليس المفتاح الأساسي)",
-                  "email VARCHAR(60) UNIQUE"
+                  "⁦email VARCHAR(60) UNIQUE⁩"
                 ],
                 [
-                  "DEFAULT",
+                  "⁦DEFAULT⁩",
                   "قيمة تُكتب وحدها إذا لم نعطِ قيمة",
-                  "isActive BIT DEFAULT 1"
+                  "⁦isActive BIT DEFAULT 1⁩"
                 ],
                 [
-                  "CHECK",
+                  "⁦CHECK⁩",
                   "شرط يجب أن يتحقّق في كل سجلّ",
-                  "CHECK (age >= 18)"
+                  "⁦CHECK (age >= 18)⁩"
                 ]
               ],
               "columnDirs": [
@@ -472,7 +472,7 @@ const m08: ContentModule = {
                 ],
                 "intro": "الجدول Clients مبنيّ في المحرّر. اكتب تحته أمر INSERT يحاول إضافة زبون رقمه 5 بلا اسم (اكتب NULL مكان الاسم). يجب أن ترفضه قاعدة البيانات بسبب NOT NULL.",
                 "hints": [
-                  "INSERT INTO Clients (clientID, fullName) VALUES (…, …)",
+                  "⁦INSERT INTO Clients (clientID, fullName) VALUES (…, …)⁩",
                   "مكان الاسم اكتب NULL بلا اقتباس."
                 ],
                 "schema": false
@@ -494,7 +494,7 @@ const m08: ContentModule = {
             "pdfPageStart": 40,
             "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
           },
-          "learningObjective": "أن يكتب الطالب شرط CHECK، ويستعمل IDENTITY(1,1) لترقيم السجلّات تلقائيًّا.",
+          "learningObjective": "أن يكتب الطالب شرط CHECK، ويستعمل ⁦IDENTITY(1,1)⁩ لترقيم السجلّات تلقائيًّا.",
           "keywords": [
             "CHECK",
             "IDENTITY",
@@ -546,7 +546,7 @@ const m08: ContentModule = {
               "config": {
                 "mode": "example",
                 "starter": "CREATE TABLE Payments (\n  paymentID INT PRIMARY KEY,\n  amount DECIMAL(10,2) NOT NULL CHECK (amount > 0),\n  method NVARCHAR(10) CHECK (method IN (N'نقدًا', N'شيك', N'بطاقة'))\n);\n\nINSERT INTO Payments VALUES (1, 250, N'شيك');\n\nSELECT * FROM Payments",
-                "intro": "غيّر 250 إلى -5، أو «شيك» إلى «دَين»، وانظر الرفض.",
+                "intro": "غيّر 250 إلى ⁦-5⁩، أو «شيك» إلى «دَين»، وانظر الرفض.",
                 "schema": false
               },
               "fallback": {
@@ -565,7 +565,7 @@ const m08: ContentModule = {
               "id": "m08-l02-p02-b05",
               "type": "callout",
               "kind": "important",
-              "title": "IDENTITY(1,1)",
+              "title": "⁦IDENTITY(1,1)⁩",
               "spans": [
                 {
                   "text": "قاعدة البيانات "
@@ -683,15 +683,15 @@ const m08: ContentModule = {
                     "feature": "create"
                   }
                 ],
-                "intro": "ابنِ جدولًا Products: productID عدد صحيح تلقائي IDENTITY(1,1) وهو المفتاح الأساسي؛ productName نص حتى 40 حرفًا ولا يكون فارغًا؛ price من النوع DECIMAL(8,2) مع شرط أن يكون أكبر من 0. ثم أضف منتجين: «دفتر» بسعر 12.50 و«قلم» بسعر 4.",
+                "intro": "ابنِ جدولًا Products: productID عدد صحيح تلقائي ⁦IDENTITY(1,1)⁩ وهو المفتاح الأساسي؛ productName نص حتى 40 حرفًا ولا يكون فارغًا؛ price من النوع ⁦DECIMAL(8,2)⁩ مع شرط أن يكون أكبر من 0. ثم أضف منتجين: «دفتر» بسعر 12.50 و«قلم» بسعر 4.",
                 "hints": [
                   "في INSERT لا تكتب productID: قاعدة البيانات تعطيه.",
-                  "INSERT INTO Products (productName, price) VALUES (N'دفتر', 12.50)"
+                  "⁦INSERT INTO Products (productName, price) VALUES (N'دفتر', 12.50)⁩"
                 ],
                 "schema": false
               },
               "fallback": {
-                "text": "مهمة SQL تفاعلية على قاعدة البيانات ChequeDB: ابنِ جدولًا Products: productID عدد صحيح تلقائي IDENTITY(1,1) وهو المفتاح الأساسي؛ productName نص حتى 40 حرفًا ولا يكون فارغًا؛ price من النوع DECIMAL(8,2) مع شرط أن يكون أكبر من 0. ثم أضف منتجين: «دفتر» بسعر 12.50 و«قلم» بسعر 4."
+                "text": "مهمة SQL تفاعلية على قاعدة البيانات ChequeDB: ابنِ جدولًا Products: productID عدد صحيح تلقائي ⁦IDENTITY(1,1)⁩ وهو المفتاح الأساسي؛ productName نص حتى 40 حرفًا ولا يكون فارغًا؛ price من النوع ⁦DECIMAL(8,2)⁩ مع شرط أن يكون أكبر من 0. ثم أضف منتجين: «دفتر» بسعر 12.50 و«قلم» بسعر 4."
               },
               "origin": "teacher-enrichment"
             }
@@ -817,7 +817,14 @@ const m08: ContentModule = {
                       "dir": "ltr"
                     },
                     {
-                      "text": " نص من 9 في الجدولين."
+                      "text": " من النوع "
+                    },
+                    {
+                      "text": "NVARCHAR(9)",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": " في الجدولين."
                     }
                   ]
                 },
@@ -1059,14 +1066,14 @@ const m08: ContentModule = {
                     "feature": "insert"
                   }
                 ],
-                "intro": "ابنِ جدولًا Phones: phoneNumber نص من 10 وهو المفتاح الأساسي؛ PersonID نص من 9، لا يكون فارغًا، وهو مفتاح أجنبي يشير إلى Persons(PersonID). ثم أضف الهاتف 0501234567 للشخص 066214454.",
+                "intro": "ابنِ جدولًا Phones: phoneNumber نص حتى 10 أحرف وهو المفتاح الأساسي؛ PersonID نص حتى 9 أحرف، لا يكون فارغًا، وهو مفتاح أجنبي يشير إلى ⁦Persons(PersonID)⁩. ثم أضف الهاتف 0501234567 للشخص 066214454.",
                 "hints": [
-                  "بعد النوع: NOT NULL FOREIGN KEY REFERENCES Persons(PersonID)",
+                  "بعد النوع: ⁦NOT NULL FOREIGN KEY REFERENCES Persons(PersonID)⁩",
                   "رقم الهاتف نص: بين علامتَي اقتباس، حتى لا يضيع الصفر."
                 ]
               },
               "fallback": {
-                "text": "مهمة SQL تفاعلية على قاعدة البيانات ChequeDB: ابنِ جدولًا Phones: phoneNumber نص من 10 وهو المفتاح الأساسي؛ PersonID نص من 9، لا يكون فارغًا، وهو مفتاح أجنبي يشير إلى Persons(PersonID). ثم أضف الهاتف 0501234567 للشخص 066214454."
+                "text": "مهمة SQL تفاعلية على قاعدة البيانات ChequeDB: ابنِ جدولًا Phones: phoneNumber نص حتى 10 أحرف وهو المفتاح الأساسي؛ PersonID نص حتى 9 أحرف، لا يكون فارغًا، وهو مفتاح أجنبي يشير إلى ⁦Persons(PersonID)⁩. ثم أضف الهاتف 0501234567 للشخص 066214454."
               },
               "origin": "teacher-enrichment"
             }
@@ -1173,7 +1180,7 @@ const m08: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "ماذا يعني IDENTITY(1,1) في تعريف حقل؟",
+                "prompt": "ماذا يعني ⁦IDENTITY(1,1)⁩ في تعريف حقل؟",
                 "options": [
                   {
                     "id": "o1",
@@ -1259,7 +1266,7 @@ const m08: ContentModule = {
                   },
                   {
                     "id": "o2",
-                    "text": "CHECK (age >= 18)",
+                    "text": "⁦CHECK (age >= 18)⁩",
                     "correct": true
                   },
                   {

@@ -107,7 +107,7 @@ const m13: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " مثل "
+                  "text": " (وسم فتح) مثل "
                 },
                 {
                   "text": "<h1>",
@@ -121,7 +121,7 @@ const m13: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " مثله مع الشرطة "
+                  "text": " (وسم إغلاق) مثله مع الشرطة "
                 },
                 {
                   "text": "/",
@@ -200,7 +200,7 @@ const m13: ContentModule = {
               ],
               "rows": [
                 [
-                  "<h1>",
+                  "⁦<h1>⁩",
                   "وسم البداية",
                   "هنا يبدأ عنوان"
                 ],
@@ -210,7 +210,7 @@ const m13: ContentModule = {
                   "النص الذي يراه المستخدم"
                 ],
                 [
-                  "</h1>",
+                  "⁦</h1>⁩",
                   "وسم النهاية",
                   "هنا ينتهي العنوان"
                 ]
@@ -269,24 +269,24 @@ const m13: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "<p>أهلًا بكم"
+                    "text": "⁦<p>أهلًا بكم⁩"
                   },
                   {
                     "id": "o2",
-                    "text": "<p>أهلًا بكم</p>",
+                    "text": "⁦<p>أهلًا بكم</p>⁩",
                     "correct": true
                   },
                   {
                     "id": "o3",
-                    "text": "<p>أهلًا بكم<p>"
+                    "text": "⁦<p>أهلًا بكم<p>⁩"
                   },
                   {
                     "id": "o4",
-                    "text": "p>أهلًا بكم</p"
+                    "text": "⁦p>أهلًا بكم</p⁩"
                   }
                 ],
                 "feedback": {
-                  "explanation": "العنصر: وسم بداية <p>، ثم المحتوى، ثم وسم نهاية </p> وفيه الشرطة المائلة."
+                  "explanation": "العنصر: وسم بداية ⁦<p>⁩، ثم المحتوى، ثم وسم نهاية ⁦</p>⁩ وفيه الشرطة المائلة."
                 }
               },
               "origin": "teacher-enrichment"
@@ -514,7 +514,7 @@ const m13: ContentModule = {
                 "intro": "رقم الشيك مكتوب بالإنجليزية. أضف إلى الفقرة الخاصية dir بالقيمة ltr.",
                 "hints": [
                   "الخاصية تُكتب داخل وسم البداية، بعد اسم الوسم ومسافة.",
-                  "اكتب: <p dir=\"ltr\">"
+                  "اكتب: ⁦<p dir=\"ltr\">⁩"
                 ]
               },
               "fallback": {
@@ -600,27 +600,27 @@ const m13: ContentModule = {
               ],
               "rows": [
                 [
-                  "<!DOCTYPE html>",
-                  "أول سطر دائمًا. يقول للمتصفّح: هذه صفحة HTML حديثة"
+                  "⁦<!DOCTYPE html>⁩",
+                  "أول سطر دائمًا. يقول للمتصفّح: هذه صفحة ⁦HTML⁩ حديثة"
                 ],
                 [
-                  "<html>",
+                  "⁦<html>⁩",
                   "يحوي كل الصفحة: الرأس والجسم"
                 ],
                 [
-                  "<head>",
+                  "⁦<head>⁩",
                   "معلومات عن الصفحة. لا تظهر داخل الصفحة"
                 ],
                 [
-                  "<meta charset=\"utf-8\">",
+                  "⁦<meta charset=\"utf-8\">⁩",
                   "ترميز الأحرف. بدونه قد تظهر العربية رموزًا غريبة"
                 ],
                 [
-                  "<title>",
-                  "عنوان الصفحة في لسان المتصفّح"
+                  "⁦<title>⁩",
+                  "عنوان الصفحة في علامة التبويب (tab) في المتصفّح"
                 ],
                 [
-                  "<body>",
+                  "⁦<body>⁩",
                   "كل ما يراه المستخدم: عناوين، فقرات، صور، جداول"
                 ]
               ],
@@ -702,11 +702,11 @@ const m13: ContentModule = {
                   "text": " لا يظهر داخل الصفحة. يظهر في "
                 },
                 {
-                  "text": "لسان المتصفّح",
+                  "text": "علامة التبويب",
                   "style": "strong"
                 },
                 {
-                  "text": " فوق، وفي نتائج البحث. في المعاينة هنا لا يوجد لسان، فلا تراه."
+                  "text": " في المتصفّح في الأعلى، وفي نتائج البحث. في المعاينة هنا لا يوجد لسان، فلا تراه."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -721,23 +721,23 @@ const m13: ContentModule = {
                 "items": [
                   {
                     "id": "s5",
-                    "text": "</html>"
+                    "text": "⁦</html>⁩"
                   },
                   {
                     "id": "s4",
-                    "text": "<body> وفيه محتوى الصفحة"
+                    "text": "⁦<body>⁩ وفيه محتوى الصفحة"
                   },
                   {
                     "id": "s3",
-                    "text": "<head> وفيه <title>"
+                    "text": "⁦<head>⁩ وفيه ⁦<title>⁩"
                   },
                   {
                     "id": "s2",
-                    "text": "<html>"
+                    "text": "⁦<html>⁩"
                   },
                   {
                     "id": "s1",
-                    "text": "<!DOCTYPE html>"
+                    "text": "⁦<!DOCTYPE html>⁩"
                   }
                 ],
                 "order": [
@@ -748,7 +748,7 @@ const m13: ContentModule = {
                   "s5"
                 ],
                 "feedback": {
-                  "explanation": "أولًا <!DOCTYPE html>، ثم <html> يفتح، وفيه <head> ثم <body>، وفي النهاية </html> يغلق."
+                  "explanation": "أولًا ⁦<!DOCTYPE html>⁩، ثم ⁦<html>⁩ يفتح، وفيه ⁦<head>⁩ ثم ⁦<body>⁩، وفي النهاية ⁦</html>⁩ يغلق."
                 }
               },
               "origin": "teacher-enrichment"
@@ -814,11 +814,11 @@ const m13: ContentModule = {
               ],
               "rows": [
                 [
-                  "lang=\"ar\"",
+                  "⁦lang=\"ar\"⁩",
                   "لغة الصفحة: العربية. يفيد محرّكات البحث وقارئ الشاشة"
                 ],
                 [
-                  "dir=\"rtl\"",
+                  "⁦dir=\"rtl\"⁩",
                   "اتجاه الصفحة كلها من اليمين إلى اليسار (right to left)"
                 ]
               ],
@@ -839,7 +839,7 @@ const m13: ContentModule = {
                 "mode": "example",
                 "html": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>بنك الجليل</title>\n</head>\n<body>\n  <h1>بنك الجليل</h1>\n  <p>أهلًا بكم في موقعنا.</p>\n</body>\n</html>",
                 "height": 170,
-                "intro": "احذف dir=\"rtl\" وانظر ماذا يحدث للنص، ثم أعده."
+                "intro": "احذف ⁦dir=\"rtl\"⁩ وانظر ماذا يحدث للنص، ثم أعده."
               },
               "fallback": {
                 "text": "محرّر HTML تفاعلي مع معاينة الصفحة. المثال: <!DOCTYPE html> <html lang=\"ar\" dir=\"rtl\"> <head> <meta charset=\"utf-8\"> <title>بنك الجليل</title> </head> <body> <h1>بنك الجليل</h1> <p>أهلًا بكم في موقعنا.</p"
@@ -884,7 +884,7 @@ const m13: ContentModule = {
               "type": "simulation",
               "simulationType": "web-editor",
               "version": 1,
-              "title": "مهمة: أصلح المبنى",
+              "title": "مهمة: أصلح الهيكل",
               "capabilities": {
                 "fullscreen": true,
                 "reset": true,
@@ -924,8 +924,8 @@ const m13: ContentModule = {
                 ],
                 "intro": "في هذه الصفحة أربعة نواقص: لغة الصفحة، اتجاهها، عنوانها title، ووسم لم يُغلق. أصلحها كلها.",
                 "hints": [
-                  "الخاصيتان lang و dir تُكتبان في وسم البداية <html>.",
-                  "العنوان يُكتب داخل head: <title>بنك الجليل</title>. والفقرة تنتهي بـ </p>."
+                  "الخاصيتان lang و dir تُكتبان في وسم البداية ⁦<html>⁩.",
+                  "العنوان يُكتب داخل ⁦head: <title>بنك الجليل</title>⁩. والفقرة تنتهي بـ ⁦</p>⁩."
                 ]
               },
               "fallback": {
@@ -1053,7 +1053,7 @@ const m13: ContentModule = {
                   "id": "i2",
                   "text": [
                     {
-                      "text": "لا نقفز عن مستوى: تحت "
+                      "text": "لا نتخطّى مستوى: تحت "
                     },
                     {
                       "text": "<h1>",
@@ -1284,12 +1284,12 @@ const m13: ContentModule = {
               },
               "config": {
                 "mode": "example",
-                "html": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>عنواننا</title>\n</head>\n<body>\n  <!-- عنوان البنك: ثلاثة أسطر في فقرة واحدة -->\n  <p>بنك الجليل<br>شارع الرئيسي 12<br>عرابة</p>\n  <p>هذه      فقرة\n  مكتوبة على     عدة أسطر في الكود.</p>\n</body>\n</html>",
+                "html": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>عنواننا</title>\n</head>\n<body>\n  <!-- العنوان البريدي للبنك: ثلاثة أسطر في فقرة واحدة -->\n  <p>بنك الجليل<br>الشارع الرئيسي 12<br>عرابة</p>\n  <p>هذه      فقرة\n  مكتوبة على     عدة أسطر في الكود.</p>\n</body>\n</html>",
                 "height": 200,
                 "intro": "احذف وسمَي br وانظر. ثم أضف br في وسط الفقرة الثانية."
               },
               "fallback": {
-                "text": "محرّر HTML تفاعلي مع معاينة الصفحة. المثال: <!DOCTYPE html> <html lang=\"ar\" dir=\"rtl\"> <head> <meta charset=\"utf-8\"> <title>عنواننا</title> </head> <body> <!-- عنوان البنك: ثلاثة أسطر في فقرة واحدة --> <p"
+                "text": "محرّر HTML تفاعلي مع معاينة الصفحة. المثال: <!DOCTYPE html> <html lang=\"ar\" dir=\"rtl\"> <head> <meta charset=\"utf-8\"> <title>عنواننا</title> </head> <body> <!-- العنوان البريدي للبنك: ثلاثة أسطر في فقرة وا"
               },
               "origin": "teacher-enrichment"
             },
@@ -1309,7 +1309,7 @@ const m13: ContentModule = {
                 "html": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>من نحن</title>\n</head>\n<body>\n\n</body>\n</html>",
                 "height": 260,
                 "solution": {
-                  "html": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>من نحن</title>\n</head>\n<body>\n  <!-- صفحة من نحن -->\n  <h1>من نحن</h1>\n  <p>بنك الجليل يخدم أهل المنطقة منذ عام 1990.</p>\n  <h2>عنواننا</h2>\n  <p>شارع الرئيسي 12<br>عرابة</p>\n</body>\n</html>"
+                  "html": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>من نحن</title>\n</head>\n<body>\n  <!-- صفحة من نحن -->\n  <h1>من نحن</h1>\n  <p>بنك الجليل يخدم أهل المنطقة منذ عام 1990.</p>\n  <h2>عنواننا</h2>\n  <p>الشارع الرئيسي 12<br>عرابة</p>\n</body>\n</html>"
                 },
                 "goals": [
                   {
@@ -1341,8 +1341,8 @@ const m13: ContentModule = {
                 ],
                 "intro": "اكتب داخل body: عنوانًا رئيسيًّا h1، ثم فقرة، ثم عنوانًا فرعيًّا h2، ثم فقرة فيها سطران يفصل بينهما br.",
                 "hints": [
-                  "اكتب العناصر بين <body> و </body>.",
-                  "السطر الجديد: <p>شارع الرئيسي 12<br>عرابة</p>"
+                  "اكتب العناصر بين ⁦<body>⁩ و ⁦</body>⁩.",
+                  "السطر الجديد: ⁦<p>الشارع الرئيسي 12<br>عرابة</p>⁩"
                 ]
               },
               "fallback": {
@@ -1395,23 +1395,23 @@ const m13: ContentModule = {
                 "left": [
                   {
                     "id": "l1",
-                    "text": "<title>"
+                    "text": "⁦<title>⁩"
                   },
                   {
                     "id": "l2",
-                    "text": "<h1>"
+                    "text": "⁦<h1>⁩"
                   },
                   {
                     "id": "l3",
-                    "text": "<p>"
+                    "text": "⁦<p>⁩"
                   },
                   {
                     "id": "l4",
-                    "text": "<br>"
+                    "text": "⁦<br>⁩"
                   },
                   {
                     "id": "l5",
-                    "text": "<body>"
+                    "text": "⁦<body>⁩"
                   }
                 ],
                 "right": [
@@ -1429,7 +1429,7 @@ const m13: ContentModule = {
                   },
                   {
                     "id": "r1",
-                    "text": "عنوان الصفحة في لسان المتصفّح"
+                    "text": "عنوان الصفحة في علامة التبويب (tab) في المتصفّح"
                   },
                   {
                     "id": "r4",
@@ -1462,28 +1462,28 @@ const m13: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "أين نكتب dir=\"rtl\" لتصير الصفحة كلها من اليمين إلى اليسار؟",
+                "prompt": "أين نكتب ⁦dir=\"rtl\"⁩ لتصير الصفحة كلها من اليمين إلى اليسار؟",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "في الوسم <title>"
+                    "text": "في الوسم ⁦<title>⁩"
                   },
                   {
                     "id": "o2",
-                    "text": "في الوسم <html>",
+                    "text": "في الوسم ⁦<html>⁩",
                     "correct": true
                   },
                   {
                     "id": "o3",
-                    "text": "في الوسم </html>"
+                    "text": "في الوسم ⁦</html>⁩"
                   },
                   {
                     "id": "o4",
-                    "text": "في السطر <!DOCTYPE html>"
+                    "text": "في السطر ⁦<!DOCTYPE html>⁩"
                   }
                 ],
                 "feedback": {
-                  "explanation": "الخاصية تُكتب في وسم البداية <html>، فتسري على كل الصفحة."
+                  "explanation": "الخاصية تُكتب في وسم البداية ⁦<html>⁩، فتسري على كل الصفحة."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1501,7 +1501,7 @@ const m13: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "trueFalse",
-                "prompt": "ما نكتبه داخل <head> يظهر للمستخدم داخل الصفحة.",
+                "prompt": "ما نكتبه داخل ⁦<head>⁩ يظهر للمستخدم داخل الصفحة.",
                 "answer": false,
                 "feedback": {
                   "explanation": "head فيه معلومات عن الصفحة (العنوان، الترميز). ما يظهر على الشاشة يُكتب في body."
@@ -1526,20 +1526,20 @@ const m13: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "<p> dir=\"ltr\""
+                    "text": "⁦<p> dir=\"ltr\"⁩"
                   },
                   {
                     "id": "o2",
-                    "text": "</p dir=\"ltr\">"
+                    "text": "⁦</p dir=\"ltr\">⁩"
                   },
                   {
                     "id": "o3",
-                    "text": "<p dir=\"ltr\">",
+                    "text": "⁦<p dir=\"ltr\">⁩",
                     "correct": true
                   },
                   {
                     "id": "o4",
-                    "text": "<pdir=\"ltr\">"
+                    "text": "⁦<pdir=\"ltr\">⁩"
                   }
                 ],
                 "feedback": {
@@ -1565,24 +1565,24 @@ const m13: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "<p>أهلًا</p>"
+                    "text": "⁦<p>أهلًا</p>⁩"
                   },
                   {
                     "id": "o2",
-                    "text": "<!-- أهلًا -->",
+                    "text": "⁦<!--⁩ أهلًا ⁦-->⁩",
                     "correct": true
                   },
                   {
                     "id": "o3",
-                    "text": "<h2>أهلًا</h2>"
+                    "text": "⁦<h2>أهلًا</h2>⁩"
                   },
                   {
                     "id": "o4",
-                    "text": "أهلًا<br>"
+                    "text": "⁦أهلًا<br>⁩"
                   }
                 ],
                 "feedback": {
-                  "explanation": "ما بين <!-- و --> تعليق: يبقى في الكود ولا يظهر في الصفحة."
+                  "explanation": "ما بين ⁦<!--⁩ و ⁦-->⁩ تعليق: يبقى في الكود ولا يظهر في الصفحة."
                 }
               },
               "origin": "teacher-enrichment"
