@@ -35,6 +35,10 @@ const AutomataLabTool = lazy(() => import("./AutomataLabTool"));
 const NetworkLabTool = lazy(() => import("./NetworkLabTool"));
 // DG1 — the diagram editor carries its shapes and its picture export: its own chunk.
 const DiagramEditorTool = lazy(() => import("./DiagramEditorTool"));
+// WL — the SQL, XML and HTML + CSS editors of the course «883589W» carry their engines (and the training database): a chunk each.
+const SqlEditorTool = lazy(() => import("./SqlEditorTool"));
+const XmlEditorTool = lazy(() => import("./XmlEditorTool"));
+const WebEditorTool = lazy(() => import("./WebEditorTool"));
 // DG21 — «أرفق بالاستمارة» from the book's diagram editor (a student's book only): its own chunk, fetched on the first attach.
 const BookDiagramAttach = lazy(() => import("../projects/examForm/BookDiagramAttach"));
 /** DG1 — the diagram editor keeps a draft (the last diagram of each kind) in a BOOK only. */
@@ -70,10 +74,10 @@ type Incoming = { draft: LabDraft; seq: number };
 /** V27a: a book example handed to the C# editor (a new number each time). */
 type CSharpIncoming = BookProgram & { seq: number };
 type CSharpRun = { runner?: CSharpToolRunner; draftKey?: string; keeper?: ColumnsKeeper; bookColumns?: BookTraceColumns };
-const XWIDE_TOOLS: ReadonlySet<StudentToolId> = new Set(["csharpEditor", "automataLab", "networkLab", "diagramEditor"]);
+const XWIDE_TOOLS: ReadonlySet<StudentToolId> = new Set(["csharpEditor", "automataLab", "networkLab", "diagramEditor", "sqlEditor", "xmlEditor", "webEditor"]);
 /** Phase E1 (owner request) — the tools whose panel can fill the screen («ملء الشاشة»), as the course's «وضع العرض» does. */
-const FULLSCREEN_TOOLS: ReadonlySet<StudentToolId> = new Set(["csharpEditor", "automataLab", "networkLab", "diagramEditor"]);
-const WIDE_TOOLS: ReadonlySet<StudentToolId> = new Set(["graphPlotter", "scratchPad", "formulaSheet", "asciiTable", "truthTable", "periodicTable", "csharpEditor", "automataLab", "networkLab", "diagramEditor"]);
+const FULLSCREEN_TOOLS: ReadonlySet<StudentToolId> = new Set(["csharpEditor", "automataLab", "networkLab", "diagramEditor", "sqlEditor", "xmlEditor", "webEditor"]);
+const WIDE_TOOLS: ReadonlySet<StudentToolId> = new Set(["graphPlotter", "scratchPad", "formulaSheet", "asciiTable", "truthTable", "periodicTable", "csharpEditor", "automataLab", "networkLab", "diagramEditor", "sqlEditor", "xmlEditor", "webEditor"]);
 
 class ToolBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
@@ -128,6 +132,10 @@ function ToolBody({ tool, csharp, full = false, incoming, csIncoming, book = fal
     case "automataLab": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل مختبر الآلات…</p>}><AutomataLabTool config={tool} incoming={incoming ?? undefined} /></Suspense>;
     case "networkLab": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل مختبر الشبكات…</p>}><NetworkLabTool draftKey={book ? NETWORK_LAB_DRAFT_KEY : undefined} onDiagram={toDiagram} /></Suspense>;
     case "diagramEditor": return <BookDiagramTool book={book} labDiagram={labDiagram} formAttachToken={formAttachToken} />;
+    // WL — the three editors keep a draft on this device in a BOOK only (an exam page never keeps one)
+    case "sqlEditor": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل محرّر SQL…</p>}><SqlEditorTool full={full} draft={book} /></Suspense>;
+    case "xmlEditor": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل محرّر XML…</p>}><XmlEditorTool full={full} draft={book} /></Suspense>;
+    case "webEditor": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل محرّر HTML و CSS…</p>}><WebEditorTool full={full} draft={book} /></Suspense>;
     default: return null;
   }
 }

@@ -190,3 +190,8 @@
 .stt-cs-strip.is-sticky { position: sticky; inset-block-start: 0; z-index: var(--eb-z-sticky, 10); padding-block: var(--eb-space-2); background: var(--eb-surface); border-block-end: 1px solid var(--eb-border-strong); box-shadow: var(--eb-sh-sm); }
 .stt-cs-strip.is-sticky .stt-cs-actions { gap: var(--eb-space-2); }
 .stt-cs-dock:empty { display: none; }
+
+/* WL — the SQL, XML and HTML + CSS editors of the course «883589W» in the tool bar: the editor panel itself is styled by the
+   editors' own sheet (learning/webLab/ui/webLab.css); here only its place in the tool's panel. Tokens only. */
+.stt-weblab { display: flex; flex-direction: column; gap: var(--eb-space-2); min-width: 0; }
+.stt-weblab-reset { align-self: flex-start; }

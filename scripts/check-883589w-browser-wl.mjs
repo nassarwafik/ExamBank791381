@@ -11,6 +11,8 @@
 //     external image / style sheet / font, a meta refresh, a link click and a form submit written by the «learner» run nothing,
 //     fetch nothing (the server counts the requests) and navigate nowhere; the learner's CSS is applied; a field's :invalid state
 //     follows the typing (a form lesson relies on it);
+//   • the book's tool bar: the three editors open as free editors, the result follows the typing, the text is kept as a draft on
+//     this device and read back after a reload; the web tool draws in the same sandboxed frame;
 //   • a question at the end of a sub-chapter is judged by the REAL server.
 //
 // Tools are measuring instruments, not project dependencies: PLAYWRIGHT_CORE_DIR (or the global `playwright`), CHROMIUM_PATH.
@@ -249,6 +251,47 @@ console.log("the web editor at phone width");
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   check(overflow <= 1, "web: no horizontal scroll of the page at 390 (" + overflow + "px)");
   await shot(ed, "wl-web-390");
+  await ctx.close();
+}
+
+console.log("the three editors in the book's tool bar");
+{
+  const { ctx, page } = await session({ width: 1280, height: 900 }, false);
+  await open(page, pageIds[0]);
+  const openTool = async name => {
+    const bar = page.getByTestId("student-tools-button");
+    await bar.waitFor({ timeout: 20000 });
+    if (!(await page.getByRole("button", { name, exact: true }).count())) await bar.click();
+    await page.getByRole("button", { name, exact: true }).first().click();
+  };
+  await openTool("محرّر SQL");
+  const sql = page.getByTestId("tool-panel-sqlEditor");
+  await sql.locator(".weblab-grid tbody tr").first().waitFor({ timeout: 20000 });
+  check(await sql.locator(".weblab-grid tbody tr").count() === 10, "tool bar: «محرّر SQL» opens with a result (the ten persons)");
+  await setCode(sql, "SELECT COUNT(*) AS n FROM cheque WHERE repay = 0");
+  check((await sql.locator(".weblab-grid tbody tr td").nth(1).textContent()) === "21", "tool bar: the SQL result follows the typing");
+  const kept = await page.evaluate(() => localStorage.getItem("eb.sqlEditor.draft.v1"));
+  check(kept === JSON.stringify("SELECT COUNT(*) AS n FROM cheque WHERE repay = 0"), "tool bar: in a book the text is kept as a draft on this device");
+  await shot(sql, "wl-tool-sql-1280");
+  await page.keyboard.press("Escape");
+  await openTool("محرّر XML");
+  const xml = page.getByTestId("tool-panel-xmlEditor");
+  await xml.locator(".weblab-tree").waitFor({ timeout: 20000 });
+  check(await xml.locator(".weblab-node-name").count() === 7, "tool bar: «محرّر XML» opens with its tree");
+  await page.keyboard.press("Escape");
+  await openTool("محرّر HTML و CSS");
+  const web = page.getByTestId("tool-panel-webEditor");
+  const f = web.locator("iframe.weblab-frame");
+  await f.waitFor({ timeout: 20000 });
+  check(await f.getAttribute("sandbox") === "" && await f.getAttribute("src") === null, "tool bar: «محرّر HTML و CSS» draws in the same sandboxed frame");
+  check((await web.frameLocator("iframe.weblab-frame").locator("h1").textContent()) === "مرحبًا", "tool bar: the page is drawn");
+  await shot(web, "wl-tool-web-1280");
+  // the draft comes back after a reload
+  await page.reload();
+  await page.locator(".learning-reader-blocks").first().waitFor({ timeout: 20000 });
+  await openTool("محرّر SQL");
+  await page.getByTestId("tool-panel-sqlEditor").locator(".weblab-grid tbody tr").first().waitFor({ timeout: 20000 });
+  check(await page.getByTestId("tool-panel-sqlEditor").locator("textarea.weblab-code-input").inputValue() === "SELECT COUNT(*) AS n FROM cheque WHERE repay = 0", "tool bar: the draft is read back after a reload");
   await ctx.close();
 }
 
