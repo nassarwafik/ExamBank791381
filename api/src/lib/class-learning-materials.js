@@ -26,6 +26,13 @@ const defaultRegistry = require("./learning-materials-registry");
 // as a partial spec. The tools grade, store and send nothing, so this is a convenience, never a protection.
 const { validateBookStudentTools } = require("./shared-finalization/studentTools/studentToolsSpec");
 const bookTools = raw => { if (raw === undefined) return undefined; let r; try { r = validateBookStudentTools(raw); } catch { return undefined; } return r.ok ? r.value : undefined; };
+// Visual lab V27 (docs/enterprise-csharp-book-trace-columns.md §2) — the trace-table columns the class's teacher kept with the book's C#
+// examples (entry.traceColumns: { "<pageId>/<blockId>": TraceTableSpec[] }), read by the SAME strict reader as the page. Stored only when
+// the teacher kept some; a stored value that is no longer valid reads as absent (no columns kept), never as a part. Display only: the
+// visual run grades, stores and sends nothing, so this is a convenience, never a protection.
+const { readBookTraceColumns, readExampleSpecs, okExampleKey } = require("./shared-finalization/studentTools/traceTableSpec");
+const { csharpExampleModule } = require("./learning-content");
+const traceColumns = raw => { if (raw === undefined) return undefined; try { return readBookTraceColumns(raw) || undefined; } catch { return undefined; } };
 
 const FIELD = "learningMaterials";
 const cleanId = value => String(value || "").trim();
@@ -46,6 +53,7 @@ function getClassLearningMaterials(classroom, registry = defaultRegistry) {
   const merged = new Map();   // courseId -> Set(rawModuleIds)
   const released = new Map();   // courseId -> Set(rawModuleIds) — the solutions release (P13 D1)
   const tools = new Map();      // courseId -> canonical book tools (T11): the first valid stored value wins
+  const columns = new Map();    // courseId -> the trace columns kept with its examples (V27): the first valid stored value wins
   for (const entry of rawEntries(classroom)) {
     if (!entry || typeof entry !== "object") continue;
     const courseId = cleanId(entry.courseId);
@@ -56,13 +64,15 @@ function getClassLearningMaterials(classroom, registry = defaultRegistry) {
     const rel = Array.isArray(entry.releasedModuleIds) ? entry.releasedModuleIds : [];
     for (const id of rel) { const clean = cleanId(id); if (clean) released.get(courseId).add(clean); }
     if (!tools.has(courseId)) { const t = bookTools(entry.studentTools); if (t) tools.set(courseId, t); }
+    if (!columns.has(courseId)) { const c = traceColumns(entry.traceColumns); if (c) columns.set(courseId, c); }
   }
   const out = [];
   for (const course of registry.listLearningCourses()) {
     if (!merged.has(course.courseId)) continue;
     // a release counts only for a course that has one; an unknown / stale id never surfaces
     const rel = releasesSolutions(registry, course.courseId) ? registry.canonicalizeLearningModuleIds(course.courseId, [...released.get(course.courseId)]) : [];
-    out.push({ courseId: course.courseId, visibleModuleIds: registry.canonicalizeLearningModuleIds(course.courseId, [...merged.get(course.courseId)]), ...(rel.length ? { releasedModuleIds: rel } : {}), ...(tools.has(course.courseId) ? { studentTools: tools.get(course.courseId) } : {}) });
+    out.push({ courseId: course.courseId, visibleModuleIds: registry.canonicalizeLearningModuleIds(course.courseId, [...merged.get(course.courseId)]), ...(rel.length ? { releasedModuleIds: rel } : {}), ...(tools.has(course.courseId) ? { studentTools: tools.get(course.courseId) } : {}),
+      ...(columns.has(course.courseId) ? { traceColumns: columns.get(course.courseId) } : {}) });   // V27
   }
   return out;
 }
@@ -117,7 +127,7 @@ function setClassLearningCourseModules(classroom, courseId, canonicalModuleIds, 
   const others = all.filter(e => e.courseId !== id);
   const prev = all.find(e => e.courseId === id) || {};
   const released = prev.releasedModuleIds;   // publication never drops a release (P13)
-  const next = [...others, { courseId: id, visibleModuleIds: registry.canonicalizeLearningModuleIds(id, canonicalModuleIds), ...(released && released.length ? { releasedModuleIds: released } : {}), ...(prev.studentTools ? { studentTools: prev.studentTools } : {}) }];   // …nor the book's tools (T11)
+  const next = [...others, { courseId: id, visibleModuleIds: registry.canonicalizeLearningModuleIds(id, canonicalModuleIds), ...(released && released.length ? { releasedModuleIds: released } : {}), ...(prev.studentTools ? { studentTools: prev.studentTools } : {}), ...(prev.traceColumns ? { traceColumns: prev.traceColumns } : {}) }];   // …nor the book's tools (T11), nor its examples' columns (V27)
   // keep registry course order in storage too (deterministic documents)
   const rank = new Map(registry.listLearningCourses().map((c, i) => [c.courseId, i]));
   next.sort((a, b) => (rank.get(a.courseId) ?? 1e9) - (rank.get(b.courseId) ?? 1e9));
@@ -161,6 +171,35 @@ function setClassLearningCourseTools(classroom, courseId, spec, registry = defau
   });
   return { ...classroom, [FIELD]: next };
 }
+/**
+ * V27 — pure mutation: keep (`specs`, already read by readExampleSpecs) or drop (`null`) the trace columns of ONE example of an ATTACHED
+ * course. Returns a NEW classroom; every other example, field and course entry is untouched; the last example dropped drops the field.
+ * Throws when the course is not attached, the key or the specs are not valid, or the limit of examples would be passed (callers check).
+ */
+function setClassLearningTraceColumns(classroom, courseId, exampleKey, specs, registry = defaultRegistry) {
+  const id = cleanId(courseId);
+  const all = getClassLearningMaterials(classroom, registry);
+  if (!all.some(e => e.courseId === id)) throw new Error("course " + id + " is not attached to the class");
+  if (!okExampleKey(exampleKey)) throw new Error("invalid example");
+  const canonical = specs === null ? null : readExampleSpecs(specs);
+  if (specs !== null && !canonical) throw new Error("invalid trace columns");
+  const next = all.map(e => {
+    if (e.courseId !== id) return e;
+    const { traceColumns: prev, ...rest } = e;
+    const kept = { ...(prev || {}) };
+    if (canonical) kept[exampleKey] = canonical; else delete kept[exampleKey];
+    const read = Object.keys(kept).length ? readBookTraceColumns(kept) : null;
+    if (Object.keys(kept).length && !read) throw new Error("too many examples");
+    return read ? { ...rest, traceColumns: read } : rest;
+  });
+  return { ...classroom, [FIELD]: next };
+}
+/** V27 — the trace columns the class's teacher kept with a course's examples, or undefined (none). */
+function getClassLearningTraceColumns(classroom, courseId, registry = defaultRegistry) {
+  const e = getClassLearningMaterials(classroom, registry).find(x => x.courseId === cleanId(courseId));
+  return e ? e.traceColumns : undefined;
+}
+
 /** The book tools the class's teacher chose for a course (canonical), or undefined (the built-in set). */
 function getClassLearningCourseTools(classroom, courseId, registry = defaultRegistry) {
   const e = getClassLearningMaterials(classroom, registry).find(x => x.courseId === cleanId(courseId));
@@ -180,6 +219,15 @@ function removeClassLearningCourse(classroom, courseId, registry = defaultRegist
   return { classroom: { ...classroom, [FIELD]: next }, changed: hadAny };
 }
 
+/** V27 — the kept trace columns a student may receive: only those of examples in a PUBLISHED module (an unpublished module's page and
+ *  block ids never reach a student), as { traceColumns } or nothing. */
+function studentTraceColumns(entry, course, visible) {
+  if (!entry.traceColumns) return {};
+  const all = course.modules.map(m => m.moduleId);
+  const shown = Object.entries(entry.traceColumns).filter(([key]) => { const m = csharpExampleModule(course.courseId, all, key); return m !== null && visible.has(m); });
+  return shown.length ? { traceColumns: Object.fromEntries(shown) } : {};
+}
+
 /**
  * The SAFE student catalog for a class: only attached courses with at least one published module, each carrying
  * ONLY its published modules (id, title, order) in canonical order. Hidden modules, their titles, their count and
@@ -192,7 +240,8 @@ function buildStudentLearningMaterials(classroom, registry = defaultRegistry) {
     const course = registry.findLearningCourse(entry.courseId);
     if (!course) continue;
     const visible = new Set(entry.visibleModuleIds);
-    out.push({ courseId: course.courseId, title: course.title, modules: course.modules.filter(m => visible.has(m.moduleId)).map(m => ({ moduleId: m.moduleId, title: m.title, order: m.order })), ...(entry.studentTools ? { studentTools: entry.studentTools } : {}) });   // T11
+    out.push({ courseId: course.courseId, title: course.title, modules: course.modules.filter(m => visible.has(m.moduleId)).map(m => ({ moduleId: m.moduleId, title: m.title, order: m.order })), ...(entry.studentTools ? { studentTools: entry.studentTools } : {}),   // T11
+      ...studentTraceColumns(entry, course, visible) });   // V27
   }
   return out;
 }
@@ -202,5 +251,6 @@ module.exports = {
   getClassLearningMaterials, getClassLearningCourse, classHasLearningCourse, getVisibleLearningModuleIds, classCanSeeLearningModule,
   getReleasedLearningModuleIds, classSolutionsReleased, setClassLearningCourseReleases,
   setClassLearningCourseModules, removeClassLearningCourse, buildStudentLearningMaterials,
-  setClassLearningCourseTools, getClassLearningCourseTools
+  setClassLearningCourseTools, getClassLearningCourseTools,
+  setClassLearningTraceColumns, getClassLearningTraceColumns   // V27
 };

@@ -148,3 +148,41 @@ export function storeWith(store: TraceTableStore | null, key: string, specs: Tra
   const programs = specs.length ? [{ key, specs: specs.slice(0, TRACE_SPEC_LIMITS.methods) }, ...rest] : rest;
   return { v: 1, programs: programs.slice(0, TRACE_SPEC_LIMITS.programs) };
 }
+
+// ── V27 (docs/enterprise-csharp-book-trace-columns.md §2, §3): the columns a class's teacher kept with a book's C# example, per class —
+//    { "<pageId>/<blockId>": the specs of its methods }. Read strictly, the SAME rules in the page and in the API (this file is also
+//    generated for the API by scripts/build-shared-finalization.mjs): anything malformed is refused whole. ──
+export const BOOK_COLUMN_LIMITS = { examples: 60, specs: 12 } as const;
+const BLOCK_ID = /^[A-Za-z0-9_-]{1,64}$/;
+/** An example's key: its page and its block (ids of the generated content). */
+export const okExampleKey = (k: unknown): k is string => {
+  if (typeof k !== "string") return false;
+  const parts = k.split("/");
+  return parts.length === 2 && BLOCK_ID.test(parts[0]) && BLOCK_ID.test(parts[1]);
+};
+/** One example's specs: 1–12, each read by readTraceTableSpec, each method once. */
+export function readExampleSpecs(raw: unknown): TraceTableSpec[] | null {
+  if (!Array.isArray(raw) || raw.length < 1 || raw.length > BOOK_COLUMN_LIMITS.specs) return null;
+  const out: TraceTableSpec[] = [];
+  for (const s of raw) {
+    const spec = readTraceTableSpec(s);
+    if (!spec || out.some(x => x.method === spec.method)) return null;
+    out.push(spec);
+  }
+  return out;
+}
+export type BookTraceColumns = Record<string, TraceTableSpec[]>;
+/** A class's kept columns for one book: 1–60 examples, each key an example's place, each value its specs. */
+export function readBookTraceColumns(raw: unknown): BookTraceColumns | null {
+  if (!isRec(raw)) return null;
+  const keys = Object.keys(raw);
+  if (keys.length < 1 || keys.length > BOOK_COLUMN_LIMITS.examples) return null;
+  const out: BookTraceColumns = {};
+  for (const k of keys.sort()) {
+    if (!okExampleKey(k)) return null;
+    const specs = readExampleSpecs(raw[k]);
+    if (!specs) return null;
+    out[k] = specs;
+  }
+  return out;
+}
