@@ -2668,7 +2668,7 @@ const manifest: LearningCourseManifest = {
         },
         {
           "id": "883589w-m22-l02",
-          "title": "قاعدة للشاشات الصغيرة: @media",
+          "title": "قاعدة للشاشات الصغيرة: ⁦@media⁩",
           "order": 2,
           "pages": [
             {
@@ -2938,12 +2938,12 @@ const manifest: LearningCourseManifest = {
         },
         {
           "id": "883589w-m24-l03",
-          "title": "التحقق في C# وفي SQL",
+          "title": "التحقق في ⁦C#⁩ وفي SQL",
           "order": 3,
           "pages": [
             {
               "id": "883589w-m24-l03-p01",
-              "title": "في خدمة الويب: C#",
+              "title": "في خدمة الويب: ⁦C#⁩",
               "order": 1,
               "source": {
                 "kind": "book",

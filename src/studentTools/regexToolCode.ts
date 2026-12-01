@@ -1,4 +1,4 @@
-// WL-R (docs/enterprise-883589-web-languages-plan.md §18) — «محرّر Regex»: the helpers its panel uses (kept apart from the component).
+// WL-R (docs/enterprise-883589-web-languages-plan.md §19) — «محرّر Regex»: the helpers its panel uses (kept apart from the component).
 
 /** At most this many values in each test list (each value is matched on every keystroke). */
 export const REGEX_TOOL_VALUES_MAX = 15;

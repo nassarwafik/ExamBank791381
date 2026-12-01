@@ -8,7 +8,7 @@ import { REGEX_TEMPLATES } from "./webLabTemplates/regexTemplates";
 import { patternForCode, REGEX_TOOL_VALUES_MAX } from "./regexToolCode";
 import "../learning/webLab/ui/webLab.css";
 
-// WL-R (docs/enterprise-883589-web-languages-plan.md §18) — «محرّر Regex» in the tool bar of the book 883589W: the learner writes a
+// WL-R (docs/enterprise-883589-web-languages-plan.md §19) — «محرّر Regex» in the tool bar of the book 883589W: the learner writes a
 // validation pattern and TESTS it the way a programmer does — values that must be accepted, values that must be rejected — and sees
 // at once every verdict, the matched part, a score, the pattern explained piece by piece in Arabic, and the same pattern ready for C#
 // (Regex.IsMatch) and for an HTML `pattern`. Ready templates (ID, phone, email, dates …) load a pattern with its tests.

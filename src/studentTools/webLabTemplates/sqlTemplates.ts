@@ -1,4 +1,4 @@
-import type { EditorTemplate } from "./types";
+import { iso, type EditorTemplate } from "./types";
 
 // WL-T (docs/enterprise-883589-web-languages-plan.md §16) — ready SQL scripts on the training database «ChequeDB» (WorkKinds, Banks,
 // Persons, business, cheque). Each runs at once in the teaching engine on a FRESH copy of the database, so an INSERT, UPDATE or
@@ -16,18 +16,18 @@ const G = {
 
 export const SQL_TEMPLATES: readonly EditorTemplate[] = Object.freeze([
   // ── استعلام وعرض ──
-  { id: "all-persons", group: G.query, title: "كل الأشخاص", note: "SELECT * يعرض كل الأعمدة وكل الصفوف.", text: `-- كل الأعمدة (*) وكل الصفوف من الجدول Persons
+  { id: "all-persons", group: G.query, title: "كل الأشخاص", note: iso("`SELECT *` يعرض كل الأعمدة وكل الصفوف."), text: `-- كل الأعمدة (*) وكل الصفوف من الجدول Persons
 SELECT *
 FROM Persons;` },
   { id: "columns-order", group: G.query, title: "أعمدة مختارة ومرتّبة", note: "اختيار أعمدة، أسماء عربية للأعمدة (AS)، وترتيب حسب العمر.", text: `-- أعمدة مختارة فقط، بأسماء عربية، مرتّبة من الأكبر سنًّا
 SELECT PersonFirstName AS [الاسم], PersonLastName AS [العائلة], PersonAge AS [العمر]
 FROM Persons
 ORDER BY PersonAge DESC;` },
-  { id: "where", group: G.query, title: "شرط بسيط (WHERE)", note: "الأشخاص من بلد معيّن فقط.", text: `-- WHERE تُبقي الصفوف التي يتحقّق فيها الشرط
+  { id: "where", group: G.query, title: "شرط بسيط (WHERE)", note: "الأشخاص من بلدة معيّنة فقط.", text: `-- WHERE تُبقي الصفوف التي يتحقّق فيها الشرط
 SELECT PersonFirstName, PersonLastName, PersonVillage
 FROM Persons
 WHERE PersonVillage = N'عرابة';` },
-  { id: "and-or", group: G.query, title: "شرطان معًا (AND / OR)", note: "شيكات كبيرة لم تُسدَّد بعد.", text: `-- AND: يجب أن يتحقّق الشرطان معًا
+  { id: "and-or", group: G.query, title: "شرطان معًا (AND)", note: "شيكات كبيرة لم تُسدَّد بعد.", text: `-- AND: يجب أن يتحقّق الشرطان معًا
 SELECT chequeCode, chequeDate, chequeAmount, repay
 FROM cheque
 WHERE chequeAmount >= 10000 AND repay = 0
@@ -41,7 +41,7 @@ SELECT chequeCode, chequeAmount, chequeDate
 FROM cheque
 WHERE chequeAmount BETWEEN 1000 AND 5000
 ORDER BY chequeAmount;` },
-  { id: "in-list", group: G.query, title: "قائمة قيم (IN)", note: "الأشخاص من سخنين أو طمرة.", text: `-- IN بدل كتابة OR مرّتين
+  { id: "in-list", group: G.query, title: "قائمة قيم (IN)", note: "الأشخاص من سخنين أو طمرة.", text: `-- IN: بدل كتابة شرطين بينهما «أو»
 SELECT PersonFirstName, PersonLastName, PersonVillage
 FROM Persons
 WHERE PersonVillage IN (N'سخنين', N'طمرة');` },
@@ -58,9 +58,10 @@ FROM Persons
 WHERE PersonAge IS NULL;` },
 
   // ── حساب وعدّ ──
-  { id: "count-all", group: G.compute, title: "عدد كل الشيكات", note: "COUNT(*) يعدّ الصفوف.", text: `SELECT COUNT(*) AS [عدد الشيكات]
+  { id: "count-all", group: G.compute, title: "عدد كل الشيكات", note: iso("`COUNT(*)` يعدّ الصفوف."), text: `SELECT COUNT(*) AS [عدد الشيكات]
 FROM cheque;` },
-  { id: "count-where", group: G.compute, title: "عدد السجلات التي تحقّق شرطًا", note: "كم شيكًا لم يُسدَّد؟", text: `-- WHERE أوّلًا تختار الصفوف، ثم COUNT تعدّها
+  { id: "count-where", group: G.compute, title: "عدد السجلات التي تحقّق شرطًا", note: "كم شيكًا لم يُسدَّد؟", text: `-- WHERE: تختار الصفوف أوّلًا
+-- COUNT: تعدّ الصفوف المختارة
 SELECT COUNT(*) AS [شيكات لم تُسدَّد]
 FROM cheque
 WHERE repay = 0;` },
@@ -69,7 +70,7 @@ WHERE repay = 0;` },
        MAX(chequeAmount) AS [الأكبر],
        MIN(chequeAmount) AS [الأصغر]
 FROM cheque;` },
-  { id: "computed", group: G.compute, title: "عمود محسوب", note: "المبلغ مع ضريبة 17%، مقرّبًا لخانتين.", text: `-- عمود جديد يُحسب لكل صف، ولا يُخزَّن في الجدول
+  { id: "computed", group: G.compute, title: "عمود محسوب", note: "المبلغ مع ضريبة 17%، مقرّبًا لخانتين، للشيكات فوق 15000.", text: `-- عمود جديد يُحسب لكل صف، ولا يُخزَّن في الجدول
 SELECT chequeCode, chequeAmount,
        ROUND(chequeAmount * 1.17, 2) AS [مع الضريبة]
 FROM cheque
@@ -79,7 +80,8 @@ SELECT PersonVillage AS [البلدة], COUNT(*) AS [العدد], AVG(PersonAge)
 FROM Persons
 GROUP BY PersonVillage
 ORDER BY COUNT(*) DESC;` },
-  { id: "having", group: G.compute, title: "شرط على المجموعة (HAVING)", note: "الأشخاص الذين مجموع شيكاتهم أكثر من 50000.", text: `-- WHERE تفحص الصفوف، HAVING تفحص المجموعات بعد التجميع
+  { id: "having", group: G.compute, title: "شرط على المجموعة (HAVING)", note: "الأشخاص الذين مجموع شيكاتهم أكثر من 50000.", text: `-- WHERE: تفحص الصفوف قبل التجميع
+-- HAVING: تفحص المجموعات بعد التجميع
 SELECT PersonID, COUNT(*) AS [عدد الشيكات], SUM(chequeAmount) AS [المجموع]
 FROM cheque
 GROUP BY PersonID
@@ -96,7 +98,7 @@ SELECT c.chequeCode, c.chequeAmount, b.bankName, b.bankCity
 FROM cheque AS c
 INNER JOIN Banks AS b ON c.bankCode = b.bankCode
 WHERE c.chequeAmount > 10000;` },
-  { id: "join-three", group: G.join, title: "ثلاثة جداول معًا", note: "صاحب الشيك، البنك، والمصلحة التي كُتب لها.", text: `SELECT p.PersonFirstName + N' ' + p.PersonLastName AS [صاحب الشيك],
+  { id: "join-three", group: G.join, title: "ثلاثة جداول معًا", note: "صاحب الشيك، البنك، والمصلحة التي كُتب لها، للشيكات منذ 2025-06-01.", text: `SELECT p.PersonFirstName + N' ' + p.PersonLastName AS [صاحب الشيك],
        b.bankName AS [البنك], bs.nameOwner AS [المصلحة], c.chequeAmount AS [المبلغ]
 FROM cheque AS c
 INNER JOIN Persons AS p ON c.PersonID = p.PersonID
@@ -109,7 +111,7 @@ FROM cheque AS c
 INNER JOIN Banks AS b ON c.bankCode = b.bankCode
 GROUP BY b.bankName
 ORDER BY SUM(c.chequeAmount) DESC;` },
-  { id: "left-join", group: G.join, title: "كل أنواع العمل، حتى بلا مصالح (LEFT JOIN)", note: "LEFT JOIN يُبقي صفوف الجدول الأيمن كلها.", text: `-- نوع عمل بلا مصلحة يظهر بعدد 0
+  { id: "left-join", group: G.join, title: "كل أنواع العمل، حتى بلا مصالح (LEFT JOIN)", note: "LEFT JOIN يُبقي كل صفوف الجدول المكتوب أوّلًا (WorkKinds).", text: `-- نوع عمل بلا مصلحة يظهر بعدد 0
 SELECT w.kindName AS [نوع العمل], COUNT(bs.businessCode) AS [عدد المصالح]
 FROM WorkKinds AS w
 LEFT JOIN business AS bs ON bs.kindCode = w.kindCode
@@ -117,18 +119,18 @@ GROUP BY w.kindName
 ORDER BY COUNT(bs.businessCode) DESC;` },
 
   // ── مع بارامتر ──
-  { id: "param-village", group: G.param, title: "أشخاص بلدة يختارها المتغيّر", note: "غيّر قيمة @village وشاهد النتيجة تتغيّر.", text: `-- DECLARE يعرّف متغيّرًا. غيّر القيمة بين علامتي الاقتباس
+  { id: "param-village", group: G.param, title: "أشخاص بلدة يختارها المتغيّر", note: iso("غيّر قيمة `@village` وشاهد النتيجة تتغيّر."), text: `-- DECLARE يعرّف متغيّرًا. غيّر القيمة بين علامتي الاقتباس
 DECLARE @village NVARCHAR(50) = N'سخنين';
 
 SELECT PersonFirstName, PersonLastName, PersonAge
 FROM Persons
 WHERE PersonVillage = @village;` },
-  { id: "param-min", group: G.param, title: "عدد ومجموع شيكات فوق حدّ", note: "متغيّر رقمي @min في الشرط.", text: `DECLARE @min DECIMAL(10,2) = 5000;
+  { id: "param-min", group: G.param, title: "عدد ومجموع شيكات فوق حدّ", note: iso("متغيّر رقمي `@min` في الشرط."), text: `DECLARE @min DECIMAL(10,2) = 5000;
 
 SELECT COUNT(*) AS [العدد], SUM(chequeAmount) AS [المجموع]
 FROM cheque
 WHERE chequeAmount > @min;` },
-  { id: "param-person", group: G.param, title: "شيكات شخص واحد", note: "رقم الشخص في المتغيّر @id.", text: `DECLARE @id NVARCHAR(9) = '066214454';
+  { id: "param-person", group: G.param, title: "شيكات شخص واحد", note: iso("رقم الشخص في المتغيّر `@id`."), text: `DECLARE @id NVARCHAR(9) = '066214454';
 
 SELECT chequeCode, chequeDate, chequeAmount, repay
 FROM cheque
@@ -138,21 +140,21 @@ ORDER BY chequeDate;
 SELECT COUNT(*) AS [عدد الشيكات], SUM(chequeAmount) AS [المجموع]
 FROM cheque
 WHERE PersonID = @id;` },
-  { id: "param-year", group: G.param, title: "كل شهر في سنة يختارها المتغيّر", note: "YEAR و MONTH مع @year.", text: `DECLARE @year INT = 2024;
+  { id: "param-year", group: G.param, title: "كل شهر في سنة يختارها المتغيّر", note: iso("YEAR و MONTH مع `@year`."), text: `DECLARE @year INT = 2024;
 
 SELECT MONTH(chequeDate) AS [الشهر], COUNT(*) AS [العدد], SUM(chequeAmount) AS [المجموع]
 FROM cheque
 WHERE YEAR(chequeDate) = @year
 GROUP BY MONTH(chequeDate)
 ORDER BY MONTH(chequeDate);` },
-  { id: "param-print", group: G.param, title: "حساب في متغيّر وطباعته (SET و PRINT)", note: "SET يغيّر قيمة المتغيّر، PRINT يكتب رسالة.", text: `DECLARE @rate DECIMAL(5,2) = 0.17;
+  { id: "param-print", group: G.param, title: "حساب في متغيّر وعرضه (SET و PRINT)", note: "SET يغيّر قيمة المتغيّر، PRINT يكتب رسالة.", text: `DECLARE @rate DECIMAL(5,2) = 0.17;
 DECLARE @amount DECIMAL(10,2) = 2500;
 SET @amount = @amount + @amount * @rate;
 PRINT N'المبلغ مع الضريبة:';
 SELECT @amount AS [المبلغ مع الضريبة];` },
 
   // ── إضافة وتعديل وحذف ──
-  { id: "insert-bank", group: G.change, title: "إضافة بنك (INSERT)", note: "يُضاف صف، ثم يظهر الجدول بعد التنفيذ.", text: `-- القاعدة تبدأ من جديد مع كل تغيير، فجرّب بلا خوف
+  { id: "insert-bank", group: G.change, title: "إضافة بنك (INSERT)", note: "يُضاف صف، ثم يظهر الجدول بعد التنفيذ.", text: `-- قاعدة البيانات تبدأ من جديد مع كل تغيير، فجرّب بلا خوف
 INSERT INTO Banks (bankCode, bankName, bankCity)
 VALUES (31, N'البنك الدولي', N'كفر كنا');
 
@@ -172,7 +174,7 @@ WHERE repay = 0 AND chequeAmount < 1000;
 SELECT COUNT(*) AS [ما زالت غير مسدَّدة]
 FROM cheque
 WHERE repay = 0;` },
-  { id: "update-param", group: G.change, title: "رفع المبالغ بنسبة (UPDATE مع متغيّر)", note: "زيادة مبالغ شيكات بنك واحد بنسبة @pct.", text: `DECLARE @pct DECIMAL(5,2) = 10;
+  { id: "update-param", group: G.change, title: "رفع المبالغ بنسبة (UPDATE مع متغيّر)", note: iso("زيادة مبالغ شيكات بنك واحد بنسبة `@pct`."), text: `DECLARE @pct DECIMAL(5,2) = 10;
 DECLARE @bank INT = 46;
 
 UPDATE cheque

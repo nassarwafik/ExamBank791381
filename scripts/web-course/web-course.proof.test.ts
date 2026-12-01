@@ -18,6 +18,7 @@ type Block = { type: string; simulationType?: string; title?: string; config?: R
 type Unit = { n: number; title: string; short?: string; description?: string; lessons: { title: string; pages: { title: string; objective?: string; keywords?: string[]; blocks: Block[] }[] }[] };
 
 const files = import.meta.glob("./u*.mjs", { eager: true }) as Record<string, { default: Unit }>;
+const { codeOutsideIsolates } = Object.values(import.meta.glob("./dsl.mjs", { eager: true }))[0] as { codeOutsideIsolates: (text: string) => string[] };
 const units = Object.entries(files).map(([file, m]) => ({ file: file.slice(2), unit: m.default })).sort((a, b) => a.unit.n - b.unit.n);
 
 describe("the units", () => {
@@ -56,6 +57,12 @@ describe.each(units)("$file", ({ unit }) => {
       for (const s of b.spans ?? []) { expect(s.text, where).not.toMatch(/`|\*\*|__/); expect(s.text.length, where).toBeGreaterThan(0); }
       const plainText = JSON.stringify({ ...b, config: undefined, code: undefined, spans: undefined });   // everything the Reader prints as it is
       expect(plainText, where).not.toMatch(/`|\*\*/);
+      // WL-B (§18): an editor's intro, hints and goal labels are plain strings too — no mark left, no code outside an isolate
+      const config = (b as { config?: { intro?: string; hints?: string[]; goals?: { label?: string }[] } }).config;
+      for (const text of [config?.intro, ...(config?.hints ?? []), ...(config?.goals ?? []).map(g => g.label)].filter((t): t is string => typeof t === "string")) {
+        expect(text, where).not.toMatch(/`|\*\*/);
+        expect(codeOutsideIsolates(text), where + ": «" + text + "»").toEqual([]);
+      }
     }
   });
 

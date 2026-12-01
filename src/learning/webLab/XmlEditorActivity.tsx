@@ -5,6 +5,7 @@ import { readXmlConfig, runXmlExercise, XML_MAX, type XmlConfig } from "./xml/xm
 import CodeArea from "./ui/CodeArea";
 import ExercisePanel from "./ui/ExercisePanel";
 import ResultGrid from "./ui/ResultGrid";
+import { countWord, ELEMENTS } from "./ui/countWord";
 import { useDone } from "./ui/useDone";
 import type { PanelProps } from "./ui/panelProps";
 import "./ui/webLab.css";
@@ -37,7 +38,7 @@ export function XmlEditorPanel({ config, title, fullscreen, onEvent, onText }: P
           {!result.ok && <p className="weblab-error" role="alert"><strong>السطر {result.error.line}:</strong> {result.error.message}</p>}
           {result.ok && (
             <>
-              <p className="weblab-ok">✓ الوثيقة سليمة (well-formed): {result.elements === 1 ? "عنصر واحد" : result.elements + " عناصر"}، والجذر <span className="weblab-code-inline">&lt;{result.root.name}&gt;</span>.</p>
+              <p className="weblab-ok">✓ الوثيقة سليمة (well-formed)، فيها {countWord(result.elements, ELEMENTS)}، والجذر <span className="weblab-code-inline">&lt;{result.root.name}&gt;</span>.</p>
               {records && (
                 <div className="weblab-tabs" role="group" aria-label="طريقة العرض">
                   <button type="button" className="weblab-tab" aria-pressed={!showTable} onClick={() => setView("tree")}>شجرة</button>

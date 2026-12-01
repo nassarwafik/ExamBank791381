@@ -216,7 +216,7 @@ export function parseScript(sql: string): Statement[] {
       else {
         if (a.t !== "num") fail("بين القوسين بعد النوع يأتي عدد، مثل NVARCHAR(50).");
         p++;
-        if (base === "decimal") { out.precision = Number(a.v); out.scale = 0; if (eatOp(",")) { const b = peek(); if (b.t !== "num") fail("بعد الفاصلة يأتي عدد الخانات بعد الفاصلة العشرية، مثل DECIMAL(10,2)."); p++; out.scale = Number(b.v); } }
+        if (base === "decimal") { out.precision = Number(a.v); out.scale = 0; if (eatOp(",")) { const b = peek(); if (b.t !== "num") fail("بعد الفاصلة بين العددين يأتي عدد الخانات العشرية، مثل DECIMAL(10,2)."); p++; out.scale = Number(b.v); } }
         else out.length = Number(a.v);
       }
       needOp(")");
@@ -561,7 +561,7 @@ export function parseScript(sql: string): Statement[] {
     if (w === "USE") { p++; return { k: "use", name: name("اسم قاعدة البيانات"), pos: posOf(t), text: "" }; }
     if (UNSUPPORTED_START[w]) fail("الأمر " + UNSUPPORTED_START[w] + " غير مدعوم في هذا المحرّر التعليمي.");
     if (w === "FROM" || w === "WHERE" || w === "ORDER" || w === "GROUP" || w === "VALUES" || w === "AND" || w === "OR") fail("الأمر لا يبدأ بـ " + w + ". هل نسيت SELECT في البداية، أو وضعت ; قبل نهاية الأمر؟");
-    return fail("«" + t.v + "» ليس أمرًا معروفًا. الأوامر: SELECT, INSERT, UPDATE, DELETE, CREATE TABLE, DROP TABLE, DECLARE.");
+    return fail("«" + t.v + "» ليس أمرًا معروفًا. الأوامر: SELECT, INSERT, UPDATE, DELETE, CREATE TABLE, DROP TABLE, DECLARE, SET, PRINT.");
   }
 
   const out: Statement[] = [];

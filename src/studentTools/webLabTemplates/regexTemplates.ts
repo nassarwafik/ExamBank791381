@@ -1,6 +1,6 @@
 import type { EditorTemplate } from "./types";
 
-// WL-R (docs/enterprise-883589-web-languages-plan.md §18) — «قوالب جاهزة» of the tool bar's «محرّر Regex»: validation patterns the
+// WL-R (docs/enterprise-883589-web-languages-plan.md §19) — «قوالب جاهزة» of the tool bar's «محرّر Regex»: validation patterns the
 // project needs, each with values it must ACCEPT and values it must REJECT (loaded into the two test lists). `text` is the pattern.
 // Every template is proven (regexTemplates.wl.test.ts): the simulator reads it, it accepts every «accept» and rejects every «reject»,
 // JavaScript's RegExp agrees, and its HTML form (without ^ $) is a valid `pattern` (the browser compiles it with the «v» flag).

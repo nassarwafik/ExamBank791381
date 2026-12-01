@@ -30,8 +30,57 @@ export function spans(md) {
   if (at < md.length) out.push({ text: md.slice(at) });
   return out;
 }
-/** Plain text of a markup string (prompts / options / table cells are plain strings in the content model). */
-export const plain = md => md.replace(/\*\*([^*]+)\*\*/g, "$1").replace(/__([^_]+)__/g, "$1").replace(/`([^`]+)`/g, "$1");
+/**
+ * Plain text of a markup string (prompts, options, explanations, hints, goals, table cells, titles are PLAIN strings in the content
+ * model, shown right-to-left with no markup). Code inside such a string would be reordered on screen — «</Bank>» drawn as «<Bank/>»,
+ * «[0-9]{9}» as «{9}[0-9]», «.paid» as «paid.» — so every `…` run is kept left-to-right with the Unicode isolates U+2066 … U+2069
+ * (invisible; the sibling course scripts/ds-course does the same). And code written WITHOUT `…` is refused here, when the course
+ * is built: `codeOutsideIsolates` names it (WL-B, docs/enterprise-883589-web-languages-plan.md §18).
+ */
+export const LRI = "\u2066", PDI = "\u2069";
+const ARABIC = "\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF";
+export const RUN = new RegExp("[^\\s«»—–" + ARABIC + LRI + PDI + "]+(?:[ \\u00A0]+[^\\s«»—–" + ARABIC + LRI + PDI + "]+)*", "g");
+/**
+ * The runs of a plain string, outside its isolates, that a right-to-left line draws in the wrong order. A run of Latin words is
+ * drawn right when its two ends are letters or digits and it holds no bracket: «style.css», «display: flex», «2025-06-01», «(body)».
+ * It is drawn WRONG when it holds a mirrored bracket < > { } [ ] ( ) or a quote, or starts or ends with a mark: «COUNT(*)», «.paid»,
+ * «id="total"», «-5», «x' OR 1 = 1 --». A lone < > { } [ ] named in a sentence is drawn mirrored.
+ */
+export function codeOutsideIsolates(text) {
+  const out = [];
+  for (const piece of text.split(new RegExp(LRI + "[^" + PDI + "]*" + PDI))) for (const m of piece.matchAll(RUN)) { const r = riskyRun(m[0]); if (r) out.push(r.text); }
+  return out;
+}
+/** One run, without the sentence's own marks at its ends: its text and offsets when it is drawn wrong, else null. */
+export function riskyRun(raw) {
+  let start = 0, end = raw.length;
+  const lead = raw.match(/^(?:[:،؛,;!?؟]+\s*|\.\s+)/); if (lead) start += lead[0].length;
+  const trail = raw.slice(start).match(/[\s.,!?؟،:]+$/); if (trail) end -= trail[0].length;
+  for (;;) {                                                                       // a bracket of the Arabic sentence around the run
+    const run = raw.slice(start, end), opens = (run.match(/\(/g) ?? []).length, closes = (run.match(/\)/g) ?? []).length;
+    if (closes > opens && run.endsWith(")")) end--; else if (closes > opens && run.startsWith(")")) start++;
+    else if (opens > closes && run.startsWith("(")) start++; else if (opens > closes && run.endsWith("(")) end--;
+    else break;
+    while (start < end && /\s/.test(raw[start])) start++;
+    while (end > start && /\s/.test(raw[end - 1])) end--;
+  }
+  const run = raw.slice(start, end);
+  if (!run) return null;
+  const risky = /[A-Za-z0-9]/.test(run)
+    ? !/^\([A-Za-z0-9 \-]+\)$/.test(run) && (/[<>{}[\]()"']/.test(run) || /^[^A-Za-z0-9(=…]/.test(run) || /[^A-Za-z0-9)=…%.]$/.test(run))
+    : /[<>{}[\]]/.test(run);
+  return risky ? { text: run, start, end } : null;
+}
+const COLLECT = process.env.WL_PLAIN_COLLECT;
+export const plain = md => {
+  const text = md.replace(/\*\*([^*]+)\*\*/g, "$1").replace(/__([^_]+)__/g, "$1").replace(/`([^`]+)`/g, LRI + "$1" + PDI);
+  const runs = codeOutsideIsolates(text);
+  if (runs.length) {
+    if (COLLECT) { globalThis.__wlPlain ??= []; globalThis.__wlPlain.push({ md, runs }); }
+    else throw new Error("WL: code in a plain string must be written between `…` (a right-to-left line reorders it): «" + runs.join("», «") + "» in «" + md + "»");
+  }
+  return text;
+};
 
 const enr = b => ({ ...b, origin: "teacher-enrichment" });
 
@@ -47,7 +96,7 @@ export function dedent(text) {
 
 // ── text blocks ───────────────────────────────────────────────────────────────────────────────────────────────────────
 export const P = md => enr({ type: "text", spans: spans(md) });
-export const H = (text, level = 3) => enr({ type: "heading", level, text });
+export const H = (text, level = 3) => enr({ type: "heading", level, text: plain(text) });
 // (the Reader prints a callout's title, a list item's term and a table cell as PLAIN text: the marks are taken out of them here)
 const callout = kind => (title, md) => enr(md === undefined ? { type: "callout", kind, spans: spans(title) } : { type: "callout", kind, title: plain(title), spans: spans(md) });
 export const DEF = callout("important");
@@ -56,7 +105,7 @@ export const REM = callout("remember");
 export const SUM = callout("summary");
 export const TIP = callout("tip");
 export const LIST = (items, opts = {}) => enr({
-  type: "list", variant: opts.variant ?? "plain", ...(opts.title ? { title: opts.title } : {}),
+  type: "list", variant: opts.variant ?? "plain", ...(opts.title ? { title: plain(opts.title) } : {}),
   items: items.map((it, i) => (Array.isArray(it) ? { id: "i" + (i + 1), term: plain(it[0]), text: spans(it[1]) } : { id: "i" + (i + 1), text: spans(it) })),
 });
 export const OL = (items, opts = {}) => LIST(items, { ...opts, variant: "ordered" });
@@ -69,7 +118,7 @@ export const CODE = code => enr({ type: "code", language: "text", dir: "ltr", co
 
 // ── the editors ───────────────────────────────────────────────────────────────────────────────────────────────────────
 const editor = (key, title, config, fallback, extra = {}) => enr({
-  type: "simulation", simulationType: key, version: 1, title,
+  type: "simulation", simulationType: key, version: 1, title: plain(title),
   capabilities: { fullscreen: true, reset: true, interactive: true },
   config, fallback: { text: fallback }, ...extra,
 });
@@ -104,7 +153,7 @@ export const SQLTASK = (title, o) => {
   else if (o.table) goals.push({ label: plain(o.goal ?? "الجدول " + o.table + " كما هو مطلوب"), check: "table", table: o.table, expected: dedent(o.answer) });
   else goals.push({ label: plain(o.goal ?? "النتيجة هي المطلوبة"), check: "result", expected: dedent(o.answer), ...(o.ordered ? { ordered: true } : {}) });
   for (const g of o.also ?? []) goals.push({ ...g, label: plain(g.label), ...(g.expected ? { expected: dedent(g.expected) } : {}) });
-  for (const u of o.uses ?? []) { if (!USES[u]) throw new Error("SQLTASK: unknown «uses» " + u); goals.push({ label: USES[u], check: "uses", feature: u }); }
+  for (const u of o.uses ?? []) { if (!USES[u]) throw new Error("SQLTASK: unknown «uses» " + u); goals.push({ label: plain(USES[u]), check: "uses", feature: u }); }
   return editor("sql-editor", title,
     { mode: "task", starter: dedent(o.start ?? ""), solution: dedent(o.answer), goals, ...frame(o), ...(o.schema === false ? { schema: false } : {}) },
     "مهمة SQL تفاعلية على قاعدة البيانات ChequeDB: " + plain(o.ask ?? title));
@@ -120,13 +169,13 @@ export const XML = (title, xml, opts = {}) => editor("xml-editor", title, { mode
 export const XMLTASK = (title, o) => editor("xml-editor", title,
   { mode: "task", starter: dedent(o.start ?? ""), solution: dedent(o.answer), goals: o.goals, ...frame(o) }, "مهمة XML تفاعلية: " + plain(o.ask ?? title));
 export const X = {
-  well: (label = "الوثيقة سليمة (well-formed)") => ({ label, check: "wellFormed" }),
-  decl: (label = "السطر الأول <?xml … ?> موجود") => ({ label, check: "declaration" }),
-  root: (name, label) => ({ label: label ?? "العنصر الجذر اسمه " + name, check: "root", name }),
-  count: (path, label, o = {}) => ({ label, check: "count", path, ...o }),
-  attr: (path, name, label, value) => ({ label, check: "attribute", path, name, ...(value !== undefined ? { value } : {}) }),
-  text: (path, label, value) => ({ label, check: "text", path, ...(value !== undefined ? { value } : {}) }),
-  records: (label, o = {}) => ({ label, check: "records", ...o }),
+  well: (label = "الوثيقة سليمة (`well-formed`)") => ({ label: plain(label), check: "wellFormed" }),
+  decl: (label = "السطر الأول `<?xml … ?>` موجود") => ({ label: plain(label), check: "declaration" }),
+  root: (name, label) => ({ label: plain(label ?? "العنصر الجذر اسمه " + name), check: "root", name }),
+  count: (path, label, o = {}) => ({ label: plain(label), check: "count", path, ...o }),
+  attr: (path, name, label, value) => ({ label: plain(label), check: "attribute", path, name, ...(value !== undefined ? { value } : {}) }),
+  text: (path, label, value) => ({ label: plain(label), check: "text", path, ...(value !== undefined ? { value } : {}) }),
+  records: (label, o = {}) => ({ label: plain(label), check: "records", ...o }),
 };
 
 /**
@@ -141,12 +190,12 @@ export const WEBTASK = (title, o) => editor("web-editor", title, {
   solution: { html: dedent(o.answer.html), ...(o.answer.css !== undefined ? { css: dedent(o.answer.css) } : {}) }, goals: o.goals, ...frame(o),
 }, "مهمة HTML و CSS تفاعلية: " + plain(o.ask ?? title));
 export const G = {
-  el: (selector, label, o = {}) => ({ label, check: "element", selector, ...o }),
-  attr: (selector, name, label, value) => ({ label, check: "attribute", selector, name, ...(value !== undefined ? { value } : {}) }),
-  css: (selector, property, label, value) => ({ label, check: "css", selector, property, ...(value !== undefined ? { value } : {}) }),
-  media: (label = "في style.css قاعدة @media") => ({ label, check: "media" }),
-  linked: (label = "الصفحة تربط الملف style.css") => ({ label, check: "linked" }),
-  clean: (label = "لا أخطاء في الكود") => ({ label, check: "clean" }),
+  el: (selector, label, o = {}) => ({ label: plain(label), check: "element", selector, ...o }),
+  attr: (selector, name, label, value) => ({ label: plain(label), check: "attribute", selector, name, ...(value !== undefined ? { value } : {}) }),
+  css: (selector, property, label, value) => ({ label: plain(label), check: "css", selector, property, ...(value !== undefined ? { value } : {}) }),
+  media: (label = "في `style.css` قاعدة `@media`") => ({ label: plain(label), check: "media" }),
+  linked: (label = "الصفحة تربط الملف `style.css`") => ({ label: plain(label), check: "linked" }),
+  clean: (label = "لا أخطاء في الكود") => ({ label: plain(label), check: "clean" }),
 };
 
 /**

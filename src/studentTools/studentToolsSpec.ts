@@ -27,7 +27,7 @@ export const STUDENT_TOOLS_VERSION = 1 as const;
 // DG1 — the diagram editor «محرّر المخططات» (docs/enterprise-diagram-editor-design.md), added additively in the same way.
 // WL — the SQL, XML and HTML + CSS editors of the course «883589W» (docs/enterprise-883589-web-languages-plan.md §14), added additively
 // in the same way.
-// WL-R — «محرّر Regex» of the same course (§18), added additively in the same way.
+// WL-R — «محرّر Regex» of the same course (§19), added additively in the same way.
 export const STUDENT_TOOL_IDS = ["calculator", "baseConverter", "graphPlotter", "ipv4Calculator", "formulaSheet", "scratchPad",
   "asciiTable", "bitwiseCalculator", "truthTable", "unitConverter", "periodicTable", "placeValueBoxes", "hexBinaryTable", "csharpEditor",
   "automataLab", "networkLab", "diagramEditor", "sqlEditor", "xmlEditor", "webEditor", "regexEditor"] as const;

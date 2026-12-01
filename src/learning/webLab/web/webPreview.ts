@@ -138,7 +138,7 @@ const PARSE_MESSAGES: Record<string, [WebNote["level"], string]> = {
   "missing-end-tag-name": ["error", "«</>» وسم إغلاق بلا اسم."],
   "invalid-first-character-of-tag-name": ["error", "بعد < يأتي اسم الوسم مباشرة (حرف)، بلا مسافة."],
   "missing-attribute-value": ["error", "خاصية كُتب بعدها = بلا قيمة."],
-  "missing-whitespace-between-attributes": ["warn", "بين الخاصية والخاصية التي بعدها مسافة."],
+  "missing-whitespace-between-attributes": ["warn", "ضع مسافة بين الخاصية والخاصية التي بعدها."],
   "unexpected-character-in-unquoted-attribute-value": ["warn", "قيمة الخاصية تُكتب بين علامتَي اقتباس: خاصية=\"قيمة\"."],
   "unexpected-character-in-attribute-name": ["warn", "حرف غير متوقّع في اسم خاصية. هل نسيت علامة اقتباس تغلق القيمة السابقة؟"],
   "end-tag-with-attributes": ["warn", "وسم الإغلاق لا يحمل خصائص."],
@@ -155,7 +155,7 @@ export function lintHtml(source: string, options: { fragment?: boolean } = {}): 
     onParseError: e => {
       const known = PARSE_MESSAGES[e.code];
       if (known) add(known[0], known[1].replace("{src}", source.slice(e.startOffset, e.endOffset) || "الوسم"), e.startLine);
-      else if (e.code === "missing-doctype" && !options.fragment) add("warn", "أول سطر في صفحة HTML: <!DOCTYPE html>", 1);
+      else if (e.code === "missing-doctype" && !options.fragment) add("warn", "أضف في أول سطر من صفحة HTML: <!DOCTYPE html>", 1);
     },
   }) as unknown as HtmlNode;
   for (const n of tagBalance(source)) add(n.level, n.message, n.line);
@@ -188,7 +188,7 @@ export function lintHtml(source: string, options: { fragment?: boolean } = {}): 
     else {
       if (!present("head")) add("warn", "الصفحة ينقصها <head> (فيه العنوان <title> ومعلومات الصفحة).", 1);
       if (!present("body")) add("warn", "الصفحة ينقصها <body> (فيه كل ما يظهر على الشاشة).", 1);
-      if (present("head") && !title) add("warn", "الصفحة ينقصها <title> داخل <head>: العنوان الذي يظهر في لسان المتصفّح.", 1);
+      if (present("head") && !title) add("warn", "الصفحة ينقصها <title> داخل <head>: العنوان الذي يظهر في علامة التبويب في المتصفّح.", 1);
     }
   }
   return notes.sort((a, b) => a.line - b.line);

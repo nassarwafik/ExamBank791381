@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// WL-R (docs/enterprise-883589-web-languages-plan.md §18) — «محرّر Regex» in the tool bar of the book 883589W:
+// WL-R (docs/enterprise-883589-web-languages-plan.md §19) — «محرّر Regex» in the tool bar of the book 883589W:
 //   • the contract: one id added to version 1 additively, no options, closed keys; NOT for an official exam; the book offers it after
 //     the three editors; the catalog names it and states its risk; the risk note names a question about a regular expression;
 //   • every ready template is proven: the simulator reads it, it accepts its «accept» values and rejects its «reject» values,

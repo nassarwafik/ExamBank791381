@@ -144,7 +144,7 @@ const m11: ContentModule = {
               "config": {
                 "mode": "example",
                 "starter": "<Bank>\n  <Code>10</Code>\n  <Name>بنك لئومي\n</Bank>",
-                "intro": "اقرأ الرسالة، ثم أصلح الخطأ: أضف </Name> بعد اسم البنك. عندما تصير الوثيقة سليمة تظهر الشجرة."
+                "intro": "اقرأ الرسالة، ثم أصلح الخطأ: أضف ⁦</Name>⁩ بعد اسم البنك. عندما تصير الوثيقة سليمة تظهر الشجرة."
               },
               "fallback": {
                 "text": "محرّر XML تفاعلي يعرض شجرة الوثيقة. المثال: <Bank> <Code>10</Code> <Name>بنك لئومي </Bank>"
@@ -261,7 +261,7 @@ const m11: ContentModule = {
                   "id": "i7",
                   "text": [
                     {
-                      "text": "الرموز "
+                      "text": "الرمزان "
                     },
                     {
                       "text": "<",
@@ -275,7 +275,7 @@ const m11: ContentModule = {
                       "dir": "ltr"
                     },
                     {
-                      "text": " لا تُكتب في النص كما هي، ولها بدائل."
+                      "text": " لا يُكتبان في النص كما هما، ولهما بديلان."
                     }
                   ]
                 }
@@ -364,11 +364,11 @@ const m11: ContentModule = {
               ],
               "rows": [
                 [
-                  "version=\"1.0\"",
+                  "⁦version=\"1.0\"⁩",
                   "رقم نسخة XML. نكتب دائمًا 1.0"
                 ],
                 [
-                  "encoding=\"utf-8\"",
+                  "⁦encoding=\"utf-8\"⁩",
                   "طريقة حفظ الحروف. utf-8 تحفظ العربية والعبرية والإنجليزية"
                 ]
               ],
@@ -419,11 +419,11 @@ const m11: ContentModule = {
                 "solution": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!-- قائمة البنوك -->\n<Banks>\n  <Bank>بنك لئومي</Bank>\n</Banks>",
                 "goals": [
                   {
-                    "label": "الوثيقة سليمة (well-formed)",
+                    "label": "الوثيقة سليمة (⁦well-formed⁩)",
                     "check": "wellFormed"
                   },
                   {
-                    "label": "السطر <?xml … ?> هو أول سطر",
+                    "label": "السطر ⁦<?xml … ?>⁩ هو أول سطر",
                     "check": "declaration"
                   },
                   {
@@ -432,14 +432,14 @@ const m11: ContentModule = {
                     "path": "Banks/Bank"
                   }
                 ],
-                "intro": "السطر <?xml … ?> مكتوب بعد التعليق. انقله ليكون أول سطر في الوثيقة.",
+                "intro": "السطر ⁦<?xml … ?>⁩ مكتوب بعد التعليق. انقله ليكون أول سطر في الوثيقة.",
                 "hints": [
                   "قصّ السطر الثاني وألصقه فوق التعليق.",
                   "لا تترك سطرًا فارغًا قبله."
                 ]
               },
               "fallback": {
-                "text": "مهمة XML تفاعلية: السطر <?xml … ?> مكتوب بعد التعليق. انقله ليكون أول سطر في الوثيقة."
+                "text": "مهمة XML تفاعلية: السطر ⁦<?xml … ?>⁩ مكتوب بعد التعليق. انقله ليكون أول سطر في الوثيقة."
               },
               "origin": "teacher-enrichment"
             },
@@ -484,7 +484,7 @@ const m11: ContentModule = {
                 "solution": "<Banks>\n  <Bank>بنك لئومي</Bank>\n  <Bank>بنك هبوعليم</Bank>\n</Banks>",
                 "goals": [
                   {
-                    "label": "الوثيقة سليمة (well-formed)",
+                    "label": "الوثيقة سليمة (⁦well-formed⁩)",
                     "check": "wellFormed"
                   },
                   {
@@ -501,8 +501,8 @@ const m11: ContentModule = {
                 ],
                 "intro": "في الوثيقة عنصران في المستوى الأول. ضعهما داخل عنصر جذر واحد اسمه Banks.",
                 "hints": [
-                  "اكتب <Banks> في أول سطر.",
-                  "واكتب </Banks> في آخر سطر."
+                  "اكتب ⁦<Banks>⁩ في أول سطر.",
+                  "واكتب ⁦</Banks>⁩ في آخر سطر."
                 ]
               },
               "fallback": {
@@ -562,7 +562,7 @@ const m11: ContentModule = {
                   "dir": "ltr"
                 },
                 {
-                  "text": ". لا استثناء."
+                  "text": ". والعنصر الفارغ أيضًا يُغلق، كما في التعريف التالي."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -614,7 +614,7 @@ const m11: ContentModule = {
               "config": {
                 "mode": "example",
                 "starter": "<cheque>\n  <Code>1333072</Code>\n  <Amount>1500</Amount>\n  <Bank/>\n</cheque>",
-                "intro": "انظر في الشجرة: العنصر Bank موجود لكنه فارغ. جرّب أن تكتب <Bank></Bank> بدل <Bank/>: النتيجة نفسها."
+                "intro": "انظر في الشجرة: العنصر Bank موجود لكنه فارغ. جرّب أن تكتب ⁦<Bank></Bank>⁩ بدل ⁦<Bank/>⁩: النتيجة نفسها."
               },
               "fallback": {
                 "text": "محرّر XML تفاعلي يعرض شجرة الوثيقة. المثال: <cheque> <Code>1333072</Code> <Amount>1500</Amount> <Bank/> </cheque>"
@@ -638,7 +638,7 @@ const m11: ContentModule = {
                 "solution": "<Person>\n  <FirstName>لينا</FirstName>\n  <Village>سخنين</Village>\n</Person>",
                 "goals": [
                   {
-                    "label": "الوثيقة سليمة (well-formed)",
+                    "label": "الوثيقة سليمة (⁦well-formed⁩)",
                     "check": "wellFormed"
                   },
                   {
@@ -657,7 +657,7 @@ const m11: ContentModule = {
                 "intro": "أحد الوسوم فُتح ولم يُغلق. اقرأ رسالة المحرّر وأغلقه.",
                 "hints": [
                   "الرسالة تسمّي الوسم المفتوح وسطره.",
-                  "أضف </FirstName> بعد لينا مباشرة."
+                  "أضف ⁦</FirstName>⁩ بعد لينا مباشرة."
                 ]
               },
               "fallback": {
@@ -754,7 +754,7 @@ const m11: ContentModule = {
                 "solution": "<cheque>\n  <Person><FirstName>ماهر</FirstName></Person>\n  <Amount>1500</Amount>\n</cheque>",
                 "goals": [
                   {
-                    "label": "الوثيقة سليمة (well-formed)",
+                    "label": "الوثيقة سليمة (⁦well-formed⁩)",
                     "check": "wellFormed"
                   },
                   {
@@ -772,7 +772,7 @@ const m11: ContentModule = {
                 "intro": "في السطر الثاني وسمان أُغلقا بترتيب خاطئ. بدّل بين وسمَي الإغلاق.",
                 "hints": [
                   "FirstName فُتح بعد Person، فيُغلق قبله.",
-                  "اكتب: </FirstName></Person>"
+                  "اكتب: ⁦</FirstName></Person>⁩"
                 ]
               },
               "fallback": {
@@ -976,7 +976,7 @@ const m11: ContentModule = {
                 "solution": "<Bank>\n  <Code>10</Code>\n  <BankName>بنك لئومي</BankName>\n  <City>الناصرة</City>\n</Bank>",
                 "goals": [
                   {
-                    "label": "الوثيقة سليمة (well-formed)",
+                    "label": "الوثيقة سليمة (⁦well-formed⁩)",
                     "check": "wellFormed"
                   },
                   {
@@ -1002,7 +1002,7 @@ const m11: ContentModule = {
                 "hints": [
                   "الخطأ الأول: الاسم يبدأ برقم. احذف الرقم 1 من الوسمَين.",
                   "الخطأ الثاني: مسافة في الاسم. اكتب BankName كلمة واحدة في الوسمَين.",
-                  "الخطأ الثالث: city بحرف صغير. اكتب </City>."
+                  "الخطأ الثالث: city بحرف صغير. اكتب ⁦</City>⁩."
                 ]
               },
               "fallback": {
@@ -1145,7 +1145,7 @@ const m11: ContentModule = {
                   "id": "i2",
                   "text": [
                     {
-                      "text": "كل خاصية لها قيمة: لا تُكتب خاصية وحدها."
+                      "text": "كل خاصية لها قيمة: لا تُكتب خاصية بلا قيمة."
                     }
                   ]
                 },
@@ -1205,7 +1205,7 @@ const m11: ContentModule = {
                 "solution": "<Banks>\n  <Bank code=\"10\">بنك لئومي</Bank>\n  <Bank code=\"12\">بنك هبوعليم</Bank>\n</Banks>",
                 "goals": [
                   {
-                    "label": "الوثيقة سليمة (well-formed)",
+                    "label": "الوثيقة سليمة (⁦well-formed⁩)",
                     "check": "wellFormed"
                   },
                   {
@@ -1245,7 +1245,7 @@ const m11: ContentModule = {
             "pdfPageStart": 58,
             "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
           },
-          "learningObjective": "أن يكتب الطالب الرموز < و & في النص ببدائلها، ويكتب تعليقًا صحيحًا.",
+          "learningObjective": "أن يكتب الطالب الرمزين ⁦<⁩ و ⁦&⁩ في النص ببديليهما، ويكتب تعليقًا صحيحًا.",
           "keywords": [
             "&lt;",
             "&amp;",
@@ -1313,28 +1313,28 @@ const m11: ContentModule = {
               ],
               "rows": [
                 [
-                  "<",
-                  "&lt;",
+                  "⁦<⁩",
+                  "⁦&lt;⁩",
                   "إجباري في النص"
                 ],
                 [
                   "&",
-                  "&amp;",
+                  "⁦&amp;⁩",
                   "إجباري في النص"
                 ],
                 [
-                  ">",
-                  "&gt;",
+                  "⁦>⁩",
+                  "⁦&gt;⁩",
                   "اختياري، ويُفضَّل"
                 ],
                 [
                   "\"",
-                  "&quot;",
+                  "⁦&quot;⁩",
                   "داخل قيمة خاصية بين \" \""
                 ],
                 [
                   "'",
-                  "&apos;",
+                  "⁦&apos;⁩",
                   "داخل قيمة خاصية بين ' '"
                 ]
               ],
@@ -1359,7 +1359,7 @@ const m11: ContentModule = {
               "config": {
                 "mode": "example",
                 "starter": "<business>\n  <nameOwner>حداد & خوري</nameOwner>\n</business>",
-                "intro": "اقرأ الرسالة، ثم اكتب &amp; بدل &. انظر في الشجرة: يظهر الرمز & كما أردناه."
+                "intro": "اقرأ الرسالة، ثم اكتب ⁦&amp;⁩ بدل &. انظر في الشجرة: يظهر الرمز & كما أردناه."
               },
               "fallback": {
                 "text": "محرّر XML تفاعلي يعرض شجرة الوثيقة. المثال: <business> <nameOwner>حداد & خوري</nameOwner> </business>"
@@ -1383,7 +1383,7 @@ const m11: ContentModule = {
                 "solution": "<business>\n  <nameOwner>حداد &amp; خوري</nameOwner>\n  <note>المبلغ &lt; 500</note>\n</business>",
                 "goals": [
                   {
-                    "label": "الوثيقة سليمة (well-formed)",
+                    "label": "الوثيقة سليمة (⁦well-formed⁩)",
                     "check": "wellFormed"
                   },
                   {
@@ -1393,20 +1393,20 @@ const m11: ContentModule = {
                     "value": "حداد & خوري"
                   },
                   {
-                    "label": "الملاحظة: المبلغ < 500",
+                    "label": "الملاحظة: المبلغ ⁦< 500⁩",
                     "check": "text",
                     "path": "business/note",
                     "value": "المبلغ < 500"
                   }
                 ],
-                "intro": "في النص رمزان لا يُكتبان كما هما: & و <. اكتب بديل كل واحد.",
+                "intro": "في النص رمزان لا يُكتبان كما هما: & و ⁦<⁩. اكتب بديل كل واحد.",
                 "hints": [
-                  "بدل & اكتب &amp;",
-                  "عندما يرى المحرّر < في النص يظنّ أن وسمًا جديدًا يبدأ. اكتب &lt; بدلًا منه."
+                  "بدل & اكتب ⁦&amp;⁩",
+                  "عندما يرى المحرّر ⁦<⁩ في النص يظنّ أن وسمًا جديدًا يبدأ. اكتب ⁦&lt;⁩ بدلًا منه."
                 ]
               },
               "fallback": {
-                "text": "مهمة XML تفاعلية: في النص رمزان لا يُكتبان كما هما: & و <. اكتب بديل كل واحد."
+                "text": "مهمة XML تفاعلية: في النص رمزان لا يُكتبان كما هما: & و ⁦<⁩. اكتب بديل كل واحد."
               },
               "origin": "teacher-enrichment"
             },
@@ -1568,24 +1568,24 @@ const m11: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "<Name>بنك لئومي</name>"
+                    "text": "⁦<Name>بنك لئومي</name>⁩"
                   },
                   {
                     "id": "o2",
-                    "text": "<Name>بنك لئومي"
+                    "text": "⁦<Name>بنك لئومي⁩"
                   },
                   {
                     "id": "o3",
-                    "text": "<Name>بنك لئومي</Name>",
+                    "text": "⁦<Name>بنك لئومي</Name>⁩",
                     "correct": true
                   },
                   {
                     "id": "o4",
-                    "text": "<Name>بنك لئومي<Name>"
+                    "text": "⁦<Name>بنك لئومي<Name>⁩"
                   }
                 ],
                 "feedback": {
-                  "explanation": "وسم الإغلاق يُكتب تمامًا مثل وسم الفتح وقبله /، والأحرف الكبيرة والصغيرة مختلفة."
+                  "explanation": "وسم الإغلاق يُكتب تمامًا مثل وسم الفتح مع / قبل الاسم، والأحرف الكبيرة والصغيرة مختلفة."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1607,20 +1607,20 @@ const m11: ContentModule = {
                 "options": [
                   {
                     "id": "o1",
-                    "text": "<Bank code=10>"
+                    "text": "⁦<Bank code=10>⁩"
                   },
                   {
                     "id": "o2",
-                    "text": "<Bank code>"
+                    "text": "⁦<Bank code>⁩"
                   },
                   {
                     "id": "o3",
-                    "text": "<Bank code=\"10\">",
+                    "text": "⁦<Bank code=\"10\">⁩",
                     "correct": true
                   },
                   {
                     "id": "o4",
-                    "text": "<Bank \"code\"=10>"
+                    "text": "⁦<Bank \"code\"=10>⁩"
                   }
                 ],
                 "feedback": {
@@ -1646,7 +1646,7 @@ const m11: ContentModule = {
                 "left": [
                   {
                     "id": "l1",
-                    "text": "<"
+                    "text": "⁦<⁩"
                   },
                   {
                     "id": "l2",
@@ -1654,7 +1654,7 @@ const m11: ContentModule = {
                   },
                   {
                     "id": "l3",
-                    "text": ">"
+                    "text": "⁦>⁩"
                   },
                   {
                     "id": "l4",
@@ -1664,19 +1664,19 @@ const m11: ContentModule = {
                 "right": [
                   {
                     "id": "r4",
-                    "text": "&quot;"
+                    "text": "⁦&quot;⁩"
                   },
                   {
                     "id": "r3",
-                    "text": "&gt;"
+                    "text": "⁦&gt;⁩"
                   },
                   {
                     "id": "r2",
-                    "text": "&amp;"
+                    "text": "⁦&amp;⁩"
                   },
                   {
                     "id": "r1",
-                    "text": "&lt;"
+                    "text": "⁦&lt;⁩"
                   }
                 ],
                 "pairs": {
@@ -1729,19 +1729,19 @@ const m11: ContentModule = {
                 "items": [
                   {
                     "id": "s3",
-                    "text": "<Bank code=\"10\">بنك لئومي</Bank>"
+                    "text": "⁦<Bank code=\"10\">بنك لئومي</Bank>⁩"
                   },
                   {
                     "id": "s4",
-                    "text": "</Banks>"
+                    "text": "⁦</Banks>⁩"
                   },
                   {
                     "id": "s1",
-                    "text": "<?xml version=\"1.0\" encoding=\"utf-8\"?>"
+                    "text": "⁦<?xml version=\"1.0\" encoding=\"utf-8\"?>⁩"
                   },
                   {
                     "id": "s2",
-                    "text": "<Banks>"
+                    "text": "⁦<Banks>⁩"
                   }
                 ],
                 "order": [
@@ -1751,7 +1751,7 @@ const m11: ContentModule = {
                   "s4"
                 ],
                 "feedback": {
-                  "explanation": "السطر <?xml … ?> أولًا، ثم يُفتح الجذر، ثم العناصر في داخله، ثم يُغلق الجذر."
+                  "explanation": "السطر ⁦<?xml … ?>⁩ أولًا، ثم يُفتح الجذر، ثم العناصر في داخله، ثم يُغلق الجذر."
                 }
               },
               "origin": "teacher-enrichment"

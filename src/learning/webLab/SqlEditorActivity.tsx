@@ -6,6 +6,7 @@ import { readSqlConfig, injectedSql, runSqlExercise, SQL_MAX, type SqlConfig, ty
 import CodeArea from "./ui/CodeArea";
 import ExercisePanel from "./ui/ExercisePanel";
 import ResultGrid from "./ui/ResultGrid";
+import { countWord, ROWS } from "./ui/countWord";
 import { useDone } from "./ui/useDone";
 import type { PanelProps } from "./ui/panelProps";
 import "./ui/webLab.css";
@@ -19,8 +20,7 @@ import "./ui/webLab.css";
  * `onText` (the tool bar in a book) is told the text so it can keep a draft on this device; the activity passes none.
  */
 
-const VERB: Record<"insert" | "update" | "delete", [string, string]> = { insert: ["INSERT", "أُضيف"], update: ["UPDATE", "تغيّر"], delete: ["DELETE", "حُذف"] };
-const rowsWord = (n: number) => (n === 0 ? "لا صفوف" : n === 1 ? "صف واحد" : n === 2 ? "صفّان" : n + (n <= 10 ? " صفوف" : " صفًّا"));
+const VERB: Record<"insert" | "update" | "delete", [string, string, string]> = { insert: ["INSERT", "أُضيف", "لم يُضف أيّ صف"], update: ["UPDATE", "تغيّر", "لم يتغيّر أيّ صف"], delete: ["DELETE", "حُذف", "لم يُحذف أيّ صف"] };
 const nowText = () => { const d = new Date(); const p = (n: number) => String(n).padStart(2, "0"); return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes()) + ":00"; };
 
 export function SqlEditorPanel({ config, title, fullscreen, onEvent, onText }: PanelProps<SqlConfig, string>) {
@@ -44,7 +44,7 @@ export function SqlEditorPanel({ config, title, fullscreen, onEvent, onText }: P
       {config.intro && <p className="weblab-intro">{config.intro}</p>}
       {config.schema && (
         <details className="weblab-schema">
-          <summary>جداول قاعدة البيانات ChequeDB ({schema.length})</summary>
+          <summary>جداول قاعدة البيانات ChequeDB (عددها {schema.length})</summary>
           <div className="weblab-schema-tables">
             {schema.map(t => (
               <div className="weblab-schema-table" key={t.name}>
@@ -107,7 +107,7 @@ function Result({ r, n }: { r: StatementResult; n: number }) {
   if (r.kind === "changed") {
     return (
       <>
-        <p className="weblab-ok">{which}<span className="weblab-code-inline">{VERB[r.verb][0]}</span> — {VERB[r.verb][1]} {rowsWord(r.count)} في الجدول <span className="weblab-code-inline">{r.table}</span>.</p>
+        <p className="weblab-ok">{which}<span className="weblab-code-inline">{VERB[r.verb][0]}</span> — {r.count === 0 ? VERB[r.verb][2] : VERB[r.verb][1] + " " + countWord(r.count, ROWS)} في الجدول <span className="weblab-code-inline">{r.table}</span>.</p>
         {r.warning && <p className="weblab-warn">⚠ {r.warning}</p>}
       </>
     );

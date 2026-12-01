@@ -179,7 +179,7 @@ describe("golden — what SQL Server does (and SQLite does not)", () => {
     const db = createDatabase();
     runScript(db, "CREATE TABLE t (id INT PRIMARY KEY, name NVARCHAR(5) NOT NULL, born DATE, price DECIMAL(5,2), ok BIT)");
     expect(err("INSERT INTO t VALUES ('abc', N'علي', NULL, NULL, NULL)", db)).toContain("عدد صحيح");
-    expect(err("INSERT INTO t VALUES (1, N'عبد الرحمن', NULL, NULL, NULL)", db)).toContain("أطول من 5");
+    expect(err("INSERT INTO t VALUES (1, N'عبد الرحمن', NULL, NULL, NULL)", db)).toContain("عدد حروفه أكثر من 5");
     expect(err("INSERT INTO t VALUES (1, N'علي', '2025-02-30', NULL, NULL)", db)).toContain("ليس تاريخًا صحيحًا");
     expect(err("INSERT INTO t VALUES (1, N'علي', '15/03/2025', NULL, NULL)", db)).toContain("YYYY-MM-DD");
     expect(err("INSERT INTO t VALUES (1, N'علي', NULL, 1234.5, NULL)", db)).toContain("DECIMAL(5,2)");

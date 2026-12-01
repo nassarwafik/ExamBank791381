@@ -1,4 +1,4 @@
-// WL-R (docs/enterprise-883589-web-languages-plan.md §18) — «شرح التعبير»: a pattern the simulator has read, explained piece by piece
+// WL-R (docs/enterprise-883589-web-languages-plan.md §19) — «شرح التعبير»: a pattern the simulator has read, explained piece by piece
 // in Arabic (what each piece accepts, and how many times). Presentation only: it reads the parsed pieces and their own text; what a
 // value matches is decided by regexEngine.ts alone.
 import type { RegexNode } from "./regexEngine";
