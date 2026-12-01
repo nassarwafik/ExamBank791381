@@ -22,7 +22,9 @@
 .weblab-code-body{ position:relative; flex:1 1 auto; min-width:0; height:calc(var(--weblab-rows) * var(--weblab-lh) + 20px); }
 .weblab-code-back, .weblab-code-input{ position:absolute; inset:0; margin:0; padding:10px 12px; border:0; font:inherit; line-height:inherit; letter-spacing:0; tab-size:2;
   white-space:pre; overflow:auto; box-sizing:border-box; text-align:left; }
-.weblab-code-back{ pointer-events:none; overflow:hidden; color:var(--eb-code-fg); }
+/* the copy has room to spare at its end: a <pre> and a <textarea> do not count their end padding the same way, and the copy must
+   always be able to scroll as far as the text box it follows */
+.weblab-code-back{ pointer-events:none; overflow:hidden; color:var(--eb-code-fg); padding-right:60px; }
 .weblab-code-input{ background:transparent; color:transparent; caret-color:var(--eb-code-fg); resize:none; outline:none; -webkit-text-fill-color:transparent; }
 .weblab-code-input::selection{ background:color-mix(in srgb, var(--eb-code-keyword) 35%, transparent); }
 .weblab-t-kw{ color:var(--eb-code-keyword); font-weight:var(--eb-fw-semibold); }

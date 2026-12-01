@@ -112,9 +112,10 @@ for (const [label, viewport, touch] of process.env.SKIP_SWEEP ? [] : [["1280", {
       const back = body.querySelector(".weblab-code-back"), input = body.querySelector(".weblab-code-input");
       const a = getComputedStyle(back), b = getComputedStyle(input);
       const same = ["fontFamily", "fontSize", "lineHeight", "paddingLeft", "paddingTop", "letterSpacing", "whiteSpace", "tabSize", "direction"].every(k => a[k] === b[k]);
-      // the copy may scroll a little FARTHER than the text box (a <pre> counts its end padding, a <textarea> does not), never less
+      // the copy can always scroll at least as FAR as the text box it follows (it keeps spare room at its end: a <pre> and a
+      // <textarea> do not count their end padding the same way); the text itself starts at the same point in both
       const wider = back.scrollWidth - input.scrollWidth;
-      return same && Math.abs(back.scrollHeight - input.scrollHeight) <= 2 && wider >= -1 && wider <= 16 ? "" : "skew";
+      return same && Math.abs(back.scrollHeight - input.scrollHeight) <= 2 && wider >= 0 && wider <= 80 ? "" : "skew";
     }).filter(Boolean).length);
     check(skew === 0, pid + " @" + label + ": the coloured code lies under the typed code (" + skew + " boxes differ)");
   }
