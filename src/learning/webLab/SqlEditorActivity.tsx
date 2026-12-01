@@ -2,32 +2,30 @@ import { useDeferredValue, useMemo, useState } from "react";
 import type { LearningActivityProps } from "../activities/engine";
 import { describeDatabase, tableSnapshot, type StatementResult } from "./sql/engine";
 import { freshChequeDb } from "./sql/chequeDb.build";
-import { injectedSql, readSqlConfig, runSqlExercise, SQL_MAX, type SqlConfig, type SqlRun } from "./sql/sqlExercise";
+import { readSqlConfig, injectedSql, runSqlExercise, SQL_MAX, type SqlConfig, type SqlRun } from "./sql/sqlExercise";
 import CodeArea from "./ui/CodeArea";
 import ExercisePanel from "./ui/ExercisePanel";
-import { useDone } from "./ui/useDone";
 import ResultGrid from "./ui/ResultGrid";
+import { useDone } from "./ui/useDone";
+import type { PanelProps } from "./ui/panelProps";
 import "./ui/webLab.css";
 
 /**
- * WL (docs/enterprise-883589-web-languages-plan.md) — `simulation / sql-editor / v1`: the learner writes SQL and sees the result AT
- * ONCE, on the training database «ChequeDB» (five tables). Every change of the text runs the whole script again on a FRESH copy of
- * the database in the teaching engine (sql/engine.ts) — in this page, on this device: nothing is sent, stored or marked, and what
- * is typed is only ever read by the engine's closed grammar (no eval). A mistake is said in Arabic with its line; the last good
- * result stays under it, dimmed. An exercise's goals are ticked as they come true. The shell's reset brings the first text back.
+ * WL — the SQL editor itself, used by the learning activity (`simulation / sql-editor / v1`) and by the tool «محرّر SQL» of the tool
+ * bar. The learner writes SQL and sees the result AT ONCE, on the training database «ChequeDB» (five tables). Every change of the
+ * text runs the whole script again on a FRESH copy of the database in the teaching engine (sql/engine.ts) — in this page, on this
+ * device: nothing is sent or marked, and what is typed is only ever read by the engine's closed grammar (no eval). A mistake is said
+ * in Arabic with its line; the last good result stays under it, dimmed. An exercise's goals are ticked as they come true.
+ * `onText` (the tool bar in a book) is told the text so it can keep a draft on this device; the activity passes none.
  */
-export default function SqlEditorActivity(props: LearningActivityProps) {
-  const config = useMemo(() => readSqlConfig(props.block.config), [props.block.config]);
-  if (!config) return <p className="weblab-empty" role="note">هذا النشاط التفاعلي غير متوفر حاليًا.</p>;
-  return <SqlEditor key={props.commands.reset} {...props} config={config} />;
-}
 
 const VERB: Record<"insert" | "update" | "delete", [string, string]> = { insert: ["INSERT", "أُضيف"], update: ["UPDATE", "تغيّر"], delete: ["DELETE", "حُذف"] };
 const rowsWord = (n: number) => (n === 0 ? "لا صفوف" : n === 1 ? "صف واحد" : n === 2 ? "صفّان" : n + (n <= 10 ? " صفوف" : " صفًّا"));
 const nowText = () => { const d = new Date(); const p = (n: number) => String(n).padStart(2, "0"); return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes()) + ":00"; };
 
-function SqlEditor({ block, emit, fullscreen, config }: LearningActivityProps & { config: SqlConfig }) {
-  const [text, setText] = useState(config.inject ? config.inject.value : config.starter);
+export function SqlEditorPanel({ config, title, fullscreen, onEvent, onText }: PanelProps<SqlConfig, string>) {
+  const [text, setTextState] = useState(config.inject ? config.inject.value : config.starter);
+  const setText = (next: string) => { setTextState(next); onText?.(next); };
   const [now] = useState(nowText);
   const typed = useDeferredValue(text);
   const sql = config.inject ? injectedSql(config.inject, typed) : typed;
@@ -36,7 +34,7 @@ function SqlEditor({ block, emit, fullscreen, config }: LearningActivityProps & 
   const [good, setGood] = useState<SqlRun | null>(null);
   if (!run.result.error && good !== run) setGood(run);
   const shown = run.result.error ? good : run;
-  useDone(run.done, () => emit({ type: "interaction", activityId: block.id, name: "weblab-done", detail: { editor: "sql" } }));
+  useDone(run.done, () => onEvent("weblab-done", { editor: "sql" }));
   const schema = useMemo(() => describeDatabase(freshChequeDb()), []);
   const empty = !sql.trim();
   const error = run.result.error;
@@ -77,7 +75,7 @@ function SqlEditor({ block, emit, fullscreen, config }: LearningActivityProps & 
               <CodeArea value={sql} onChange={() => {}} language="sql" label="الاستعلام المبني" rows={3} maxLength={SQL_MAX} readOnly />
             </>
           ) : (
-            <CodeArea value={text} onChange={setText} language="sql" label={"محرّر SQL: " + block.title} errorLine={error?.line} rows={Math.min(12, Math.max(4, config.starter.split("\n").length + 1))} maxLength={SQL_MAX} />
+            <CodeArea value={text} onChange={setText} language="sql" label={"محرّر SQL: " + title} errorLine={error?.line} rows={Math.min(12, Math.max(4, config.starter.split("\n").length + 1))} maxLength={SQL_MAX} />
           )}
         </div>
         <div aria-live="polite">
@@ -98,7 +96,7 @@ function SqlEditor({ block, emit, fullscreen, config }: LearningActivityProps & 
       </div>
       <ExercisePanel goals={config.goals} met={run.goals} hints={config.hints}
         solution={config.solution ? <pre className="weblab-solution-code">{config.solution}</pre> : undefined}
-        onEvent={(name, detail) => emit({ type: "interaction", activityId: block.id, name, detail })} />
+        onEvent={onEvent} />
     </div>
   );
 }
@@ -115,4 +113,15 @@ function Result({ r, n }: { r: StatementResult; n: number }) {
     );
   }
   return <p className="weblab-ok">{which}{r.message}</p>;
+}
+
+/**
+ * WL (docs/enterprise-883589-web-languages-plan.md) — `simulation / sql-editor / v1`: one SQL editor block of a lesson. The block's
+ * config is read strictly (anything unexpected → «غير متوفر»); the editor itself is SqlEditorPanel. Nothing is stored; the events
+ * it emits carry a status only, never what was typed. The shell's reset brings the first text back (a new panel).
+ */
+export default function SqlEditorActivity({ block, commands, emit, fullscreen }: LearningActivityProps) {
+  const config = useMemo(() => readSqlConfig(block.config), [block.config]);
+  if (!config) return <p className="weblab-empty" role="note">هذا النشاط التفاعلي غير متوفر حاليًا.</p>;
+  return <SqlEditorPanel key={commands.reset} config={config} title={block.title} fullscreen={fullscreen} onEvent={(name, detail) => emit({ type: "interaction", activityId: block.id, name, detail })} />;
 }

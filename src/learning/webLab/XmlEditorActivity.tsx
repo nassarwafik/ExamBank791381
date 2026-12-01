@@ -4,28 +4,24 @@ import { childElements, ownText, xmlRecords, type XmlElement } from "./xml/xmlPa
 import { readXmlConfig, runXmlExercise, XML_MAX, type XmlConfig } from "./xml/xmlExercise";
 import CodeArea from "./ui/CodeArea";
 import ExercisePanel from "./ui/ExercisePanel";
-import { useDone } from "./ui/useDone";
 import ResultGrid from "./ui/ResultGrid";
+import { useDone } from "./ui/useDone";
+import type { PanelProps } from "./ui/panelProps";
 import "./ui/webLab.css";
 
 /**
- * WL (docs/enterprise-883589-web-languages-plan.md) — `simulation / xml-editor / v1`: the learner writes an XML document and sees AT
- * ONCE whether it is well-formed — if not, why and on which line (in Arabic) — and, when it is, its TREE; a document that is a list
- * of records is also shown as a TABLE (the bridge to a database table). The text is only ever read by the editor's own parser
- * (xml/xmlParse.ts: no DTD, no entity expansion, no eval); nothing is sent, stored or marked.
+ * WL — the XML editor itself, used by the learning activity (`simulation / xml-editor / v1`) and by the tool «محرّر XML» of the tool
+ * bar. The learner writes an XML document and sees AT ONCE whether it is well-formed — if not, why and on which line (in Arabic) —
+ * and, when it is, its TREE; a document that is a list of records is also shown as a TABLE. The text is only ever read by the
+ * editor's own parser (xml/xmlParse.ts: no DTD, no entity expansion, no eval); nothing is sent or marked.
  */
-export default function XmlEditorActivity(props: LearningActivityProps) {
-  const config = useMemo(() => readXmlConfig(props.block.config), [props.block.config]);
-  if (!config) return <p className="weblab-empty" role="note">هذا النشاط التفاعلي غير متوفر حاليًا.</p>;
-  return <XmlEditor key={props.commands.reset} {...props} config={config} />;
-}
-
-function XmlEditor({ block, emit, fullscreen, config }: LearningActivityProps & { config: XmlConfig }) {
-  const [text, setText] = useState(config.starter);
+export function XmlEditorPanel({ config, title, fullscreen, onEvent, onText }: PanelProps<XmlConfig, string>) {
+  const [text, setTextState] = useState(config.starter);
+  const setText = (next: string) => { setTextState(next); onText?.(next); };
   const [view, setView] = useState<"tree" | "table">("tree");
   const typed = useDeferredValue(text);
   const run = useMemo(() => runXmlExercise(config, typed), [config, typed]);
-  useDone(run.done, () => emit({ type: "interaction", activityId: block.id, name: "weblab-done", detail: { editor: "xml" } }));
+  useDone(run.done, () => onEvent("weblab-done", { editor: "xml" }));
   const result = run.result;
   const records = useMemo(() => (result.ok ? xmlRecords(result.root) : null), [result]);
   const showTable = view === "table" && !!records;
@@ -35,7 +31,7 @@ function XmlEditor({ block, emit, fullscreen, config }: LearningActivityProps & 
       {config.intro && <p className="weblab-intro">{config.intro}</p>}
       <div className="weblab-split">
         <div>
-          <CodeArea value={text} onChange={setText} language="xml" label={"محرّر XML: " + block.title} errorLine={result.ok ? undefined : result.error.line} rows={Math.min(14, Math.max(5, config.starter.split("\n").length + 1))} maxLength={XML_MAX} />
+          <CodeArea value={text} onChange={setText} language="xml" label={"محرّر XML: " + title} errorLine={result.ok ? undefined : result.error.line} rows={Math.min(14, Math.max(5, config.starter.split("\n").length + 1))} maxLength={XML_MAX} />
         </div>
         <div aria-live="polite">
           {!result.ok && <p className="weblab-error" role="alert"><strong>السطر {result.error.line}:</strong> {result.error.message}</p>}
@@ -57,7 +53,7 @@ function XmlEditor({ block, emit, fullscreen, config }: LearningActivityProps & 
       </div>
       <ExercisePanel goals={config.goals} met={run.goals} hints={config.hints}
         solution={config.solution ? <pre className="weblab-solution-code">{config.solution}</pre> : undefined}
-        onEvent={(name, detail) => emit({ type: "interaction", activityId: block.id, name, detail })} />
+        onEvent={onEvent} />
     </div>
   );
 }
@@ -74,4 +70,14 @@ function Node({ el }: { el: XmlElement }) {
       {kids.length > 0 && <ul>{kids.map((k, i) => <Node el={k} key={i} />)}</ul>}
     </li>
   );
+}
+
+/**
+ * WL (docs/enterprise-883589-web-languages-plan.md) — `simulation / xml-editor / v1`: one XML editor block of a lesson. The block's
+ * config is read strictly (anything unexpected → «غير متوفر»); the editor itself is XmlEditorPanel.
+ */
+export default function XmlEditorActivity({ block, commands, emit, fullscreen }: LearningActivityProps) {
+  const config = useMemo(() => readXmlConfig(block.config), [block.config]);
+  if (!config) return <p className="weblab-empty" role="note">هذا النشاط التفاعلي غير متوفر حاليًا.</p>;
+  return <XmlEditorPanel key={commands.reset} config={config} title={block.title} fullscreen={fullscreen} onEvent={(name, detail) => emit({ type: "interaction", activityId: block.id, name, detail })} />;
 }

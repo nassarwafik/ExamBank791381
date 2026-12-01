@@ -55,6 +55,12 @@ function questionType(q: Record<string, unknown>): string {
   return String(q.type ?? q.presentationType ?? "");
 }
 
+// WL — a question that shows SQL, XML or HTML / CSS: the matching editor runs / checks / draws exactly that text.
+// (the SQL words are matched in CAPITALS only: «where» and «update» are ordinary English words)
+const SQL_TERMS = /\b(SELECT|INSERT\s+INTO|DELETE\s+FROM|CREATE\s+TABLE|GROUP\s+BY|ORDER\s+BY|(?:INNER|LEFT)\s+JOIN)\b|\bSQL\b|استعلام/;
+const XML_TERMS = /\bXML\b|<\?xml|<\/[A-Za-z][\w.-]*>/i;
+const WEB_TERMS = /\b(HTML|CSS)\b|<\/?(html|head|body|h[1-6]|p|div|span|table|tr|td|th|ul|ol|li|a|img|form|input|label|header|nav|main|section|footer|style)\b/i;
+
 export function questionRiskFor(tool: StudentToolId, q: unknown): boolean {
   if (!q || typeof q !== "object") return false;
   const text = questionDisplayText(q);
@@ -76,6 +82,9 @@ export function questionRiskFor(tool: StudentToolId, q: unknown): boolean {
     case "automataLab": return AUTOMATA_TERMS.test(text);
     case "networkLab": return NETWORK_TERMS.test(text) || IPV4_LITERAL.test(text);
     case "diagramEditor": return DIAGRAM_TERMS.test(text);
+    case "sqlEditor": return SQL_TERMS.test(text);
+    case "xmlEditor": return XML_TERMS.test(text);
+    case "webEditor": return WEB_TERMS.test(text);
   }
 }
 

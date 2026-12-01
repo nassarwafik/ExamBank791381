@@ -25,9 +25,11 @@ export const STUDENT_TOOLS_VERSION = 1 as const;
 // AUTO-A4 — the automata lab «مختبر الآلات» (docs/enterprise-automata-lab-a4.md), added additively in the same way.
 // N1 — the network lab «مختبر الشبكات» (docs/enterprise-network-lab-tool-design.md), added additively in the same way.
 // DG1 — the diagram editor «محرّر المخططات» (docs/enterprise-diagram-editor-design.md), added additively in the same way.
+// WL — the SQL, XML and HTML + CSS editors of the course «883589W» (docs/enterprise-883589-web-languages-plan.md §14), added additively
+// in the same way.
 export const STUDENT_TOOL_IDS = ["calculator", "baseConverter", "graphPlotter", "ipv4Calculator", "formulaSheet", "scratchPad",
   "asciiTable", "bitwiseCalculator", "truthTable", "unitConverter", "periodicTable", "placeValueBoxes", "hexBinaryTable", "csharpEditor",
-  "automataLab", "networkLab", "diagramEditor"] as const;
+  "automataLab", "networkLab", "diagramEditor", "sqlEditor", "xmlEditor", "webEditor"] as const;
 export type StudentToolId = (typeof STUDENT_TOOL_IDS)[number];
 
 export const NUMBER_BASES = [2, 8, 10, 16] as const;
@@ -101,9 +103,16 @@ export type NetworkLabToolV1 = { id: "networkLab" };
  *  DSD, DFD or network-topology diagram from the kind's components and arrows, and saves it as a picture for the project book (PNG / SVG,
  *  or copied) and as a file. Data only: nothing executed, sent, stored on the server or graded. No options in v1. */
 export type DiagramEditorToolV1 = { id: "diagramEditor" };
+/** WL — «محرّر SQL»: the learner writes SQL and sees its result at once on the training database «ChequeDB», in the teaching engine, on
+ *  this device (a fresh copy of the database on every change). «محرّر XML»: a document's well-formedness, its tree and its table.
+ *  «محرّر HTML و CSS»: a page drawn in a sandboxed frame that runs no script and fetches nothing. All three read what is typed with
+ *  closed grammars only (no eval): nothing executed as code, nothing sent, nothing stored on the server, nothing graded. No options in v1. */
+export type SqlEditorToolV1 = { id: "sqlEditor" };
+export type XmlEditorToolV1 = { id: "xmlEditor" };
+export type WebEditorToolV1 = { id: "webEditor" };
 export type StudentToolConfigV1 = CalculatorToolV1 | BaseConverterToolV1 | GraphPlotterToolV1 | Ipv4CalculatorToolV1 | FormulaSheetToolV1 | ScratchPadToolV1
   | AsciiTableToolV1 | BitwiseCalculatorToolV1 | TruthTableToolV1 | UnitConverterToolV1 | PeriodicTableToolV1 | PlaceValueBoxesToolV1 | HexBinaryTableToolV1
-  | CSharpEditorToolV1 | AutomataLabToolV1 | NetworkLabToolV1 | DiagramEditorToolV1;
+  | CSharpEditorToolV1 | AutomataLabToolV1 | NetworkLabToolV1 | DiagramEditorToolV1 | SqlEditorToolV1 | XmlEditorToolV1 | WebEditorToolV1;
 
 export type StudentToolsSectionOverrideV1 = { disabled: StudentToolId[] };
 export type StudentToolsSpecV1 = {
@@ -145,12 +154,12 @@ export function defaultStudentToolConfig(id: StudentToolId): StudentToolConfigV1
     case "hexBinaryTable": return { id, showDecimal: true };
     case "csharpEditor": return { id, allowRun: false };   // exams: always write only; a book's teacher may switch running on
     case "automataLab": return { id, kinds: [...AUTOMATA_LAB_KINDS] };
-    case "networkLab": return { id };
-    case "diagramEditor": return { id };
+    case "networkLab": case "diagramEditor": case "sqlEditor": case "xmlEditor": case "webEditor": return { id };   // no options
   }
 }
 
 // Per-tool closed key sets (id included).
+const ID_ONLY: readonly string[] = ["id"];   // a tool with no options
 const TOOL_KEYS: Record<StudentToolId, readonly string[]> = {
   calculator: ["id", "variant", "angleUnit"],
   baseConverter: ["id", "bases", "showSteps"],
@@ -167,8 +176,11 @@ const TOOL_KEYS: Record<StudentToolId, readonly string[]> = {
   hexBinaryTable: ["id", "showDecimal"],
   csharpEditor: ["id", "allowRun", "allowVisual"],
   automataLab: ["id", "kinds", "level"],
-  networkLab: ["id"],
-  diagramEditor: ["id"]
+  networkLab: ID_ONLY,
+  diagramEditor: ID_ONLY,
+  sqlEditor: ID_ONLY,
+  xmlEditor: ID_ONLY,
+  webEditor: ID_ONLY
 };
 
 const hasControlOrBidi = (s: string): boolean => hasControlChar(s) || /[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/.test(s);
@@ -343,6 +355,9 @@ function readTool(raw: unknown, path: string, add: Add, issues: readonly Student
     }
     case "networkLab":
     case "diagramEditor":
+    case "sqlEditor":
+    case "xmlEditor":
+    case "webEditor":
       value = { id };
       break;
   }

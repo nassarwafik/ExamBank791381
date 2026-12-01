@@ -1,36 +1,34 @@
 import { useDeferredValue, useMemo, useState } from "react";
 import type { LearningActivityProps } from "../activities/engine";
-import { buildPreview } from "./web/webPreview";
+import { buildPreview, type WebFiles } from "./web/webPreview";
 import { readWebConfig, runWebExercise, WEB_MAX, type WebConfig } from "./web/webExercise";
 import CodeArea from "./ui/CodeArea";
 import ExercisePanel from "./ui/ExercisePanel";
 import { useDone } from "./ui/useDone";
+import type { PanelProps } from "./ui/panelProps";
 import "./ui/webLab.css";
 
 /**
- * WL (docs/enterprise-883589-web-languages-plan.md §5) — `simulation / web-editor / v1`: the learner writes HTML (and CSS, in its own
- * file style.css) and sees the page AT ONCE. The page is drawn by the browser inside an <iframe sandbox=""> written from text: no
- * script runs in it, it has no origin, sends no form, opens no window and fetches nothing (web/webPreview.ts cleans the document and
- * writes a `default-src 'none'` policy first). The notes under it name a beginner's mistakes in Arabic. Nothing is sent, stored or
- * marked; goals are checked on the STRUCTURE of what was written, never on the drawn page.
+ * WL (docs/enterprise-883589-web-languages-plan.md §5) — the HTML + CSS editor itself, used by the learning activity (`simulation /
+ * web-editor / v1`) and by the tool «محرّر HTML و CSS» of the tool bar. The learner writes HTML (and CSS, in its own file style.css)
+ * and sees the page AT ONCE. The page is drawn by the browser inside an <iframe sandbox=""> written from text: no script runs in it,
+ * it has no origin, sends no form, opens no window and fetches nothing (web/webPreview.ts cleans the document and writes a
+ * `default-src 'none'` policy first). The notes under it name a beginner's mistakes in Arabic. Nothing is sent or marked; goals are
+ * checked on the STRUCTURE of what was written, never on the drawn page.
  */
-export default function WebEditorActivity(props: LearningActivityProps) {
-  const config = useMemo(() => readWebConfig(props.block.config), [props.block.config]);
-  if (!config) return <p className="weblab-empty" role="note">هذا النشاط التفاعلي غير متوفر حاليًا.</p>;
-  return <WebEditor key={props.commands.reset} {...props} config={config} />;
-}
-
-function WebEditor({ block, emit, fullscreen, config }: LearningActivityProps & { config: WebConfig }) {
+export function WebEditorPanel({ config, title, fullscreen, onEvent, onText }: PanelProps<WebConfig, WebFiles>) {
   const hasCss = config.css !== undefined;
-  const [html, setHtml] = useState(config.html);
-  const [css, setCss] = useState(config.css ?? "");
+  const [html, setHtmlState] = useState(config.html);
+  const [css, setCssState] = useState(config.css ?? "");
+  const setHtml = (next: string) => { setHtmlState(next); onText?.({ html: next, css }); };
+  const setCss = (next: string) => { setCssState(next); onText?.({ html, css: next }); };
   const [file, setFile] = useState<"html" | "css">("html");
   const [width, setWidth] = useState<"desktop" | "phone">("desktop");
   const typedHtml = useDeferredValue(html), typedCss = useDeferredValue(css);
   const files = useMemo(() => ({ html: typedHtml, css: typedCss }), [typedHtml, typedCss]);
   const preview = useMemo(() => buildPreview(files), [files]);
   const run = useMemo(() => runWebExercise(config, files), [config, files]);
-  useDone(run.done, () => emit({ type: "interaction", activityId: block.id, name: "weblab-done", detail: { editor: "web" } }));
+  useDone(run.done, () => onEvent("weblab-done", { editor: "web" }));
   const notes = [...run.notes, ...preview.notes];
   const errorLine = (which: "html" | "css") => notes.find(n => n.level === "error" && n.line > 0 && n.message.startsWith("style.css") === (which === "css"))?.line;
   const rows = Math.min(16, Math.max(6, (file === "html" ? config.html : config.css ?? "").split("\n").length + 1));
@@ -47,8 +45,8 @@ function WebEditor({ block, emit, fullscreen, config }: LearningActivityProps & 
             </div>
           )}
           {file === "html" || !hasCss
-            ? <CodeArea key="html" value={html} onChange={setHtml} language="html" label={"محرّر HTML: " + block.title} errorLine={errorLine("html")} rows={rows} maxLength={WEB_MAX} />
-            : <CodeArea key="css" value={css} onChange={setCss} language="css" label={"محرّر CSS: " + block.title} errorLine={errorLine("css")} rows={rows} maxLength={WEB_MAX} />}
+            ? <CodeArea key="html" value={html} onChange={setHtml} language="html" label={"محرّر HTML: " + title} errorLine={errorLine("html")} rows={rows} maxLength={WEB_MAX} />
+            : <CodeArea key="css" value={css} onChange={setCss} language="css" label={"محرّر CSS: " + title} errorLine={errorLine("css")} rows={rows} maxLength={WEB_MAX} />}
         </div>
         <div>
           <div className="weblab-preview">
@@ -63,7 +61,7 @@ function WebEditor({ block, emit, fullscreen, config }: LearningActivityProps & 
               )}
             </div>
             <div className="weblab-frame-wrap" data-width={width}>
-              <iframe className="weblab-frame" title={"معاينة الصفحة: " + block.title} sandbox="" referrerPolicy="no-referrer" srcDoc={preview.srcdoc} style={{ height: fullscreen ? Math.max(config.height, 420) : config.height }} />
+              <iframe className="weblab-frame" title={"معاينة الصفحة: " + title} sandbox="" referrerPolicy="no-referrer" srcDoc={preview.srcdoc} style={{ height: fullscreen ? Math.max(config.height, 420) : config.height }} />
             </div>
           </div>
           {notes.length > 0 && (
@@ -80,7 +78,17 @@ function WebEditor({ block, emit, fullscreen, config }: LearningActivityProps & 
             {config.solution.css.trim() && <><p className="weblab-solution-title weblab-tab-file">style.css</p><pre className="weblab-solution-code">{config.solution.css}</pre></>}
           </>
         ) : undefined}
-        onEvent={(name, detail) => emit({ type: "interaction", activityId: block.id, name, detail })} />
+        onEvent={onEvent} />
     </div>
   );
+}
+
+/**
+ * WL (docs/enterprise-883589-web-languages-plan.md) — `simulation / web-editor / v1`: one HTML + CSS editor block of a lesson. The
+ * block's config is read strictly (anything unexpected → «غير متوفر»); the editor itself is WebEditorPanel.
+ */
+export default function WebEditorActivity({ block, commands, emit, fullscreen }: LearningActivityProps) {
+  const config = useMemo(() => readWebConfig(block.config), [block.config]);
+  if (!config) return <p className="weblab-empty" role="note">هذا النشاط التفاعلي غير متوفر حاليًا.</p>;
+  return <WebEditorPanel key={commands.reset} config={config} title={block.title} fullscreen={fullscreen} onEvent={(name, detail) => emit({ type: "interaction", activityId: block.id, name, detail })} />;
 }
