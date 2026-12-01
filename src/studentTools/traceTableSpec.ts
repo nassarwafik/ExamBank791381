@@ -21,8 +21,7 @@ export const TRACE_SPEC_LIMITS = { columns: 48, text: 120, title: 40, name: 80, 
 
 export const sameColumn = (a: TraceColumn, b: TraceColumn) => a.method === b.method && a.text === b.text && !a.expr === !b.expr;
 /** V24: an expression column's text as the page keeps it: 1–120 characters, no control character (the lab parses and checks it). */
-// eslint-disable-next-line no-control-regex
-export const okExpr = (v: unknown): v is string => typeof v === "string" && v.trim().length >= 1 && v.length <= TRACE_SPEC_LIMITS.text && !/[\u0000-\u001f\u007f]/.test(v);
+export const okExpr = (v: unknown): v is string => typeof v === "string" && v.trim().length >= 1 && v.length <= TRACE_SPEC_LIMITS.text && !hasControl(v, false);
 export const EXPR_MAX = 12;
 /** V24: the expression columns to evaluate in the next recording — those switched on in the specs, at most 12. */
 export function watchOf(specs: Readonly<Record<string, TraceTableSpec>>): { method: string; text: string }[] {
@@ -82,8 +81,12 @@ export function readLabColumns(raw: unknown): LabColumnsResult {
 // ── strict readers (a spec kept on this device is data: anything malformed is refused whole, and the automatic table returns) ──
 
 const isRec = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
-// eslint-disable-next-line no-control-regex
-const CONTROL = /[\u0000-\u001f\u007f<>]/;
+/** A control character (U+0000–U+001F, U+007F), and with `brackets` an angle bracket too — checked by code point (no regex). */
+function hasControl(v: string, brackets: boolean): boolean {
+  for (let i = 0; i < v.length; i++) { const c = v.charCodeAt(i); if (c < 0x20 || c === 0x7f || (brackets && (c === 0x3c || c === 0x3e))) return true; }
+  return false;
+}
+const CONTROL = { test: (v: string) => hasControl(v, true) };
 /** A column as the table reads it: `x`, `a[index]`, `x.Member` (columnValue in traceInsights.ts). */
 export const COLUMN_TEXT = /^[A-Za-z_]\w*(\[[A-Za-z0-9_+\-*/%().]{1,40}\]|\.[A-Za-z_]\w*)?$/;
 const okName = (v: unknown): v is string => typeof v === "string" && v.length >= 1 && v.length <= TRACE_SPEC_LIMITS.name && !CONTROL.test(v);

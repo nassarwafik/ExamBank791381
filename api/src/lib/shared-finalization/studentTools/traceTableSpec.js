@@ -18,7 +18,7 @@ exports.TRACE_ROW_NAMES = { change: "عند تغيّر قيمة", step: "كل خ
 exports.TRACE_SPEC_LIMITS = { columns: 48, text: 120, title: 40, name: 80, methods: 12, programs: 20 };
 const sameColumn = (a, b) => a.method === b.method && a.text === b.text && !a.expr === !b.expr;
 exports.sameColumn = sameColumn;
-const okExpr = (v) => typeof v === "string" && v.trim().length >= 1 && v.length <= exports.TRACE_SPEC_LIMITS.text && !/[\u0000-\u001f\u007f]/.test(v);
+const okExpr = (v) => typeof v === "string" && v.trim().length >= 1 && v.length <= exports.TRACE_SPEC_LIMITS.text && !hasControl(v, false);
 exports.okExpr = okExpr;
 exports.EXPR_MAX = 12;
 function watchOf(specs) {
@@ -73,7 +73,15 @@ function readLabColumns(raw) {
     return { status: "ok", methods, checks };
 }
 const isRec = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
-const CONTROL = /[\u0000-\u001f\u007f<>]/;
+function hasControl(v, brackets) {
+    for (let i = 0; i < v.length; i++) {
+        const c = v.charCodeAt(i);
+        if (c < 0x20 || c === 0x7f || (brackets && (c === 0x3c || c === 0x3e)))
+            return true;
+    }
+    return false;
+}
+const CONTROL = { test: (v) => hasControl(v, true) };
 exports.COLUMN_TEXT = /^[A-Za-z_]\w*(\[[A-Za-z0-9_+\-*/%().]{1,40}\]|\.[A-Za-z_]\w*)?$/;
 const okName = (v) => typeof v === "string" && v.length >= 1 && v.length <= exports.TRACE_SPEC_LIMITS.name && !CONTROL.test(v);
 const okTitle = (v) => typeof v === "string" && v.trim().length >= 1 && v.length <= exports.TRACE_SPEC_LIMITS.title && !CONTROL.test(v);
