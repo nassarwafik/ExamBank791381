@@ -10,10 +10,12 @@ type Props = {
   goals: { label: string }[]; met: boolean[]; hints: string[];
   /** The solution, drawn by the editor that owns it (code in its own language). Absent → no «أظهر الحل». */
   solution?: ReactNode;
+  /** How a hint is drawn (default: as plain text). The Regex simulator isolates the code pieces of its hints left-to-right. */
+  hintText?: (hint: string) => ReactNode;
   onEvent: (name: string, detail?: Record<string, unknown>) => void;
 };
 
-export default function ExercisePanel({ goals, met, hints, solution, onEvent }: Props) {
+export default function ExercisePanel({ goals, met, hints, solution, hintText, onEvent }: Props) {
   const [hintsOpen, setHintsOpen] = useState(0);
   const [solved, setSolved] = useState(false);
   const count = met.filter(Boolean).length;
@@ -45,7 +47,7 @@ export default function ExercisePanel({ goals, met, hints, solution, onEvent }: 
           {solution && !solved && <button type="button" className="weblab-btn is-quiet" onClick={() => { setSolved(true); onEvent("weblab-solution"); }}>أظهر الحل</button>}
         </div>
       )}
-      {hints.slice(0, hintsOpen).map((h, i) => <p key={i} className="weblab-hint" role="note">{h}</p>)}
+      {hints.slice(0, hintsOpen).map((h, i) => <p key={i} className="weblab-hint" role="note">{hintText ? hintText(h) : h}</p>)}
       {solved && solution && <div className="weblab-solution"><p className="weblab-solution-title">حلّ ممكن</p>{solution}</div>}
     </div>
   );

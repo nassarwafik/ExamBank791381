@@ -1,4 +1,4 @@
-// WL-B (docs/enterprise-883589-web-languages-plan.md §17) — the course generator's guard for code inside PLAIN strings (prompts,
+// WL-B (docs/enterprise-883589-web-languages-plan.md §18) — the course generator's guard for code inside PLAIN strings (prompts,
 // options, hints, goals, headings, table cells): the Reader draws them right to left, so code there must be kept left to right.
 //   • plain() turns every `…` run into an isolate (U+2066 … U+2069) and refuses code left outside one, naming it;
 //   • codeOutsideIsolates names exactly the runs a right-to-left line draws wrong, and leaves alone what it draws right.

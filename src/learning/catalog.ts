@@ -229,6 +229,7 @@ export const LEARNING_COURSES: LearningCourse[] = [
       { id: "b3", label: "الفصل 3 · HTML" },
       { id: "b4", label: "الفصل 4 · CSS" },
       { id: "summary", label: "الفصل 5 · من الجدول إلى الصفحة" },
+      { id: "b5", label: "الفصل 6 · التحقق من صحة المعطيات" },
       // END 883589w
     ],
   },

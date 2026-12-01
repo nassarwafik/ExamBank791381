@@ -295,7 +295,7 @@ console.log("the three editors in the book's tool bar");
   await ctx.close();
 }
 
-console.log("code inside right-to-left text keeps its order (WL-B, §17)");
+console.log("code inside right-to-left text keeps its order (WL-B, §18)");
 {
   const { ctx, page } = await session({ width: 1280, height: 900 }, false);
   for (const [pid, code] of [["883589w-m18-l03-p01", ".paid"], ["883589w-m16-l03-p02", "[0-9]{9}"], ["883589w-m13-l01-p01", "</h1>"]]) {

@@ -1,4 +1,4 @@
-// WL-B (docs/enterprise-883589-web-languages-plan.md §17) — a count written in Arabic with its noun in the right form: «صف واحد»,
+// WL-B (docs/enterprise-883589-web-languages-plan.md §18) — a count written in Arabic with its noun in the right form: «صف واحد»,
 // «صفّان», «3 صفوف», «11 صفًّا», «100 صفّ», «103 صفوف». Pure. (Zero is said by the caller: «لا صفوف», «لم يتغيّر أيّ صف».)
 export type CountForms = Readonly<{ one: string; two: string; few: string; many: string; hundred: string }>;
 

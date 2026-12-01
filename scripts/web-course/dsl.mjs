@@ -35,7 +35,7 @@ export function spans(md) {
  * model, shown right-to-left with no markup). Code inside such a string would be reordered on screen — «</Bank>» drawn as «<Bank/>»,
  * «[0-9]{9}» as «{9}[0-9]», «.paid» as «paid.» — so every `…` run is kept left-to-right with the Unicode isolates U+2066 … U+2069
  * (invisible; the sibling course scripts/ds-course does the same). And code written WITHOUT `…` is refused here, when the course
- * is built: `codeOutsideIsolates` names it (WL-B, docs/enterprise-883589-web-languages-plan.md §17).
+ * is built: `codeOutsideIsolates` names it (WL-B, docs/enterprise-883589-web-languages-plan.md §18).
  */
 export const LRI = "\u2066", PDI = "\u2069";
 const ARABIC = "\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF";
@@ -197,6 +197,20 @@ export const G = {
   linked: (label = "الصفحة تربط الملف `style.css`") => ({ label: plain(label), check: "linked" }),
   clean: (label = "لا أخطاء في الكود") => ({ label: plain(label), check: "clean" }),
 };
+
+/**
+ * «محاكي Regex» (WL-V): a pattern and values to try, the learner changes both. opts: ask, hints.
+ * REGEXTASK: the learner writes the pattern; o.accept = values it must accept, o.reject = values it must reject, o.answer = a solution.
+ */
+export const REGEX = (title, pattern, samples, opts = {}) => editor("regex-tester", title, { mode: "example", pattern, samples, ...frame(opts) },
+  "محاكي Regex تفاعلي. التعبير: " + pattern + " — القيم: " + samples.join("، "));
+export const REGEXTASK = (title, o) => editor("regex-tester", title, {
+  mode: "task", pattern: o.start ?? "", ...(o.samples ? { samples: o.samples } : {}), solution: o.answer,
+  goals: [
+    { label: plain(o.acceptLabel ?? "يقبل كل القيم الصحيحة (" + o.accept.length + ")"), check: "accepts", values: o.accept },
+    { label: plain(o.rejectLabel ?? "يرفض كل القيم الخاطئة (" + o.reject.length + ")"), check: "rejects", values: o.reject },
+  ], ...frame(o),
+}, "مهمة Regex تفاعلية: " + plain(o.ask ?? title));
 
 // ── self-check questions (the server holds the keys once served) ─────────────────────────────────────────────────────
 const fb = (explanation, hints) => ({ explanation: plain(explanation), ...(hints?.length ? { hints: hints.map(plain) } : {}) });

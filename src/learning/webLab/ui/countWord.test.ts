@@ -1,4 +1,4 @@
-// WL-B (docs/enterprise-883589-web-languages-plan.md §17) — counts in the editors' messages, with the noun in the right Arabic form.
+// WL-B (docs/enterprise-883589-web-languages-plan.md §18) — counts in the editors' messages, with the noun in the right Arabic form.
 import { describe, it, expect } from "vitest";
 import { countWord, ELEMENTS, ROWS } from "./countWord";
 

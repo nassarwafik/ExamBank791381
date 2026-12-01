@@ -49,7 +49,7 @@ describe("the template lists", () => {
   });
 });
 
-describe("titles and notes are right-to-left lines: their code is kept left-to-right (WL-B, §17)", () => {
+describe("titles and notes are right-to-left lines: their code is kept left-to-right (WL-B, §18)", () => {
   it("no title, group or note holds code outside an isolate", () => {
     for (const t of [...SQL_TEMPLATES, ...XML_TEMPLATES, ...HTML_PAGES, ...CSS_THEMES]) for (const k of ["group", "title", "note"] as const) expect(codeOutsideIsolates(t[k]), t.id + "." + k).toEqual([]);
     expect(SQL_TEMPLATES.find(t => t.id === "param-village")!.note).toBe("غيّر قيمة \u2066@village\u2069 وشاهد النتيجة تتغيّر.");
