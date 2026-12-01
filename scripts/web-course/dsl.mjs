@@ -11,21 +11,27 @@
 /** Inline mini-markup → safe spans. */
 export function spans(md) {
   const out = [];
-  const re = /(`[^`]+`|\*\*[^*]+\*\*|__[^_]+__)/g;
+  const re = /(\*\*[^*]+\*\*|__[^_]+__|`[^`]+`)/g;
   let at = 0, m;
   while ((m = re.exec(md))) {
     if (m.index > at) out.push({ text: md.slice(at, m.index) });
     const tok = m[0];
     if (tok.startsWith("`")) out.push({ text: tok.slice(1, -1), dir: "ltr" });
-    else if (tok.startsWith("**")) out.push({ text: tok.slice(2, -2), style: "strong" });
-    else out.push({ text: tok.slice(2, -2), style: "term" });
+    else {
+      // bold / term text may hold code: **بلا `WHERE`** → a bold piece and a bold left-to-right piece
+      const style = tok.startsWith("**") ? "strong" : "term";
+      for (const part of tok.slice(2, -2).split(/(`[^`]+`)/)) {
+        if (!part) continue;
+        out.push(part.startsWith("`") ? { text: part.slice(1, -1), dir: "ltr", style } : { text: part, style });
+      }
+    }
     at = m.index + tok.length;
   }
   if (at < md.length) out.push({ text: md.slice(at) });
   return out;
 }
 /** Plain text of a markup string (prompts / options / table cells are plain strings in the content model). */
-export const plain = md => md.replace(/`([^`]+)`/g, "$1").replace(/\*\*([^*]+)\*\*/g, "$1").replace(/__([^_]+)__/g, "$1");
+export const plain = md => md.replace(/\*\*([^*]+)\*\*/g, "$1").replace(/__([^_]+)__/g, "$1").replace(/`([^`]+)`/g, "$1");
 
 const enr = b => ({ ...b, origin: "teacher-enrichment" });
 
@@ -42,7 +48,8 @@ export function dedent(text) {
 // ── text blocks ───────────────────────────────────────────────────────────────────────────────────────────────────────
 export const P = md => enr({ type: "text", spans: spans(md) });
 export const H = (text, level = 3) => enr({ type: "heading", level, text });
-const callout = kind => (title, md) => enr(md === undefined ? { type: "callout", kind, spans: spans(title) } : { type: "callout", kind, title, spans: spans(md) });
+// (the Reader prints a callout's title, a list item's term and a table cell as PLAIN text: the marks are taken out of them here)
+const callout = kind => (title, md) => enr(md === undefined ? { type: "callout", kind, spans: spans(title) } : { type: "callout", kind, title: plain(title), spans: spans(md) });
 export const DEF = callout("important");
 export const NOTE = callout("warning");
 export const REM = callout("remember");
@@ -50,11 +57,11 @@ export const SUM = callout("summary");
 export const TIP = callout("tip");
 export const LIST = (items, opts = {}) => enr({
   type: "list", variant: opts.variant ?? "plain", ...(opts.title ? { title: opts.title } : {}),
-  items: items.map((it, i) => (Array.isArray(it) ? { id: "i" + (i + 1), term: it[0], text: spans(it[1]) } : { id: "i" + (i + 1), text: spans(it) })),
+  items: items.map((it, i) => (Array.isArray(it) ? { id: "i" + (i + 1), term: plain(it[0]), text: spans(it[1]) } : { id: "i" + (i + 1), text: spans(it) })),
 });
 export const OL = (items, opts = {}) => LIST(items, { ...opts, variant: "ordered" });
 export const TABLE = (headers, rows, opts = {}) => enr({
-  type: "table", ...(opts.caption ? { caption: opts.caption } : {}), headers, rows,
+  type: "table", ...(opts.caption ? { caption: plain(opts.caption) } : {}), headers: headers.map(plain), rows: rows.map(r => r.map(plain)),
   ...(opts.ltr ? { columnDirs: headers.map((_, i) => (opts.ltr.includes(i) ? "ltr" : "rtl")) } : {}),
 });
 /** Code to READ (not to run): shown left-to-right, untouched. */
@@ -162,7 +169,7 @@ export const MATCH = (prompt, pairs, explanation, extra = {}) => {
 /** Classify: groups = labels; items = [text, groupIndex]. */
 export const CLASSIFY = (prompt, groups, items, explanation, extra = {}) => practice({
   kind: "classify", prompt: plain(prompt),
-  groups: groups.map((g, i) => ({ id: "g" + (i + 1), text: g })),
+  groups: groups.map((g, i) => ({ id: "g" + (i + 1), text: plain(g) })),
   items: items.map(([t], i) => ({ id: "c" + (i + 1), text: plain(t) })),
   assign: Object.fromEntries(items.map(([, g], i) => ["c" + (i + 1), "g" + (g + 1)])),
   feedback: fb(explanation, extra.hints),

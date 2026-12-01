@@ -128,7 +128,7 @@ export function runSqlExercise(config: Pick<SqlConfig, "goals">, sql: string, no
       case "table": {
         if (result.error) return false;
         const a = tableSnapshot(db, g.table, 100000), b = tableSnapshot(expectedOf(g.expected, now).db, g.table, 100000);
-        return !!a && !!b && a.columns.length === b.columns.length && sameRows(a.rows, b.rows, false);
+        return !!a && !!b && a.columns.length === b.columns.length && a.columns.every((c, i) => c.toLowerCase() === b.columns[i].toLowerCase()) && sameRows(a.rows, b.rows, false);
       }
     }
   });

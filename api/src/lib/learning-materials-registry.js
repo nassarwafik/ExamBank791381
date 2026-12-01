@@ -227,7 +227,28 @@ const COURSES = [
     subject: "مشروع 883589",
     modules: [
       { moduleId: "883589w-m01", title: "كيف يعمل موقع المشروع؟", order: 1 },
-      { moduleId: "883589w-m02", title: "1.1 الجداول وقاعدة البيانات", order: 2 }
+      { moduleId: "883589w-m02", title: "1.1 الجداول وقاعدة البيانات", order: 2 },
+      { moduleId: "883589w-m03", title: "1.2 الاستعلام SELECT", order: 3 },
+      { moduleId: "883589w-m04", title: "1.3 الشرط WHERE", order: 4 },
+      { moduleId: "883589w-m05", title: "1.4 الحساب والتجميع", order: 5 },
+      { moduleId: "883589w-m06", title: "1.5 ربط الجداول JOIN", order: 6 },
+      { moduleId: "883589w-m07", title: "1.6 تغيير المعطيات", order: 7 },
+      { moduleId: "883589w-m08", title: "1.7 بناء الجداول CREATE TABLE", order: 8 },
+      { moduleId: "883589w-m09", title: "1.8 البارامتر والأمان", order: 9 },
+      { moduleId: "883589w-m10", title: "2.1 ما هو XML؟", order: 10 },
+      { moduleId: "883589w-m11", title: "2.2 قواعد الكتابة الصحيحة", order: 11 },
+      { moduleId: "883589w-m12", title: "2.3 XML للمعطيات", order: 12 },
+      { moduleId: "883589w-m13", title: "3.1 أول صفحة HTML", order: 13 },
+      { moduleId: "883589w-m14", title: "3.2 النصوص والقوائم والروابط والصور", order: 14 },
+      { moduleId: "883589w-m15", title: "3.3 الجداول", order: 15 },
+      { moduleId: "883589w-m16", title: "3.4 النماذج", order: 16 },
+      { moduleId: "883589w-m17", title: "3.5 مبنى الصفحة", order: 17 },
+      { moduleId: "883589w-m18", title: "4.1 أساسيات CSS", order: 18 },
+      { moduleId: "883589w-m19", title: "4.2 الألوان والخطوط", order: 19 },
+      { moduleId: "883589w-m20", title: "4.3 نموذج الصندوق", order: 20 },
+      { moduleId: "883589w-m21", title: "4.4 ترتيب العناصر بـ Flexbox", order: 21 },
+      { moduleId: "883589w-m22", title: "4.5 صفحة تناسب الهاتف", order: 22 },
+      { moduleId: "883589w-m23", title: "5.1 مشروع مصغّر: من الجدول إلى الصفحة", order: 23 }
     ]
   },
   // END 883589w

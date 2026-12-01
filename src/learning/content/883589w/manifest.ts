@@ -231,6 +231,2620 @@ const manifest: LearningCourseManifest = {
           ]
         }
       ]
+    },
+    {
+      "id": "883589w-m03",
+      "title": "1.2 الاستعلام SELECT",
+      "shortTitle": "SELECT",
+      "order": 3,
+      "lessons": [
+        {
+          "id": "883589w-m03-l01",
+          "title": "اختيار الأعمدة",
+          "order": 1,
+          "pages": [
+            {
+              "id": "883589w-m03-l01-p01",
+              "title": "SELECT و FROM",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 11,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "SELECT",
+                "FROM",
+                "استعلام",
+                "Query"
+              ]
+            },
+            {
+              "id": "883589w-m03-l01-p02",
+              "title": "اسم مستعار للعمود، وحساب بسيط",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 12,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "AS",
+                "Alias",
+                "اسم مستعار"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m03-l02",
+          "title": "ترتيب النتيجة",
+          "order": 2,
+          "pages": [
+            {
+              "id": "883589w-m03-l02-p01",
+              "title": "ORDER BY",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 13,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "ORDER BY",
+                "ASC",
+                "DESC",
+                "ترتيب"
+              ]
+            },
+            {
+              "id": "883589w-m03-l02-p02",
+              "title": "TOP و DISTINCT",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 14,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "TOP",
+                "DISTINCT",
+                "تكرار"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m03-l03",
+          "title": "أسئلة الفصل",
+          "order": 3,
+          "pages": [
+            {
+              "id": "883589w-m03-l03-p01",
+              "title": "خمسة أسئلة للمراجعة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 15,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "883589w-m04",
+      "title": "1.3 الشرط WHERE",
+      "shortTitle": "WHERE",
+      "order": 4,
+      "lessons": [
+        {
+          "id": "883589w-m04-l01",
+          "title": "شرط واحد",
+          "order": 1,
+          "pages": [
+            {
+              "id": "883589w-m04-l01-p01",
+              "title": "WHERE والمقارنة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 16,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "WHERE",
+                "شرط",
+                "مقارنة"
+              ]
+            },
+            {
+              "id": "883589w-m04-l01-p02",
+              "title": "نص وتاريخ ونعم/لا في الشرط",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 17,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "نص",
+                "تاريخ",
+                "BIT",
+                "اقتباس"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m04-l02",
+          "title": "أكثر من شرط",
+          "order": 2,
+          "pages": [
+            {
+              "id": "883589w-m04-l02-p01",
+              "title": "AND و OR و NOT",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 18,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "AND",
+                "OR",
+                "NOT",
+                "أقواس"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m04-l03",
+          "title": "شروط جاهزة",
+          "order": 3,
+          "pages": [
+            {
+              "id": "883589w-m04-l03-p01",
+              "title": "BETWEEN و IN",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 19,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "BETWEEN",
+                "IN"
+              ]
+            },
+            {
+              "id": "883589w-m04-l03-p02",
+              "title": "LIKE و IS NULL",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 20,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "LIKE",
+                "%",
+                "_",
+                "IS NULL",
+                "NULL"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m04-l04",
+          "title": "أسئلة الفصل",
+          "order": 4,
+          "pages": [
+            {
+              "id": "883589w-m04-l04-p01",
+              "title": "خمسة أسئلة للمراجعة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 21,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "883589w-m05",
+      "title": "1.4 الحساب والتجميع",
+      "shortTitle": "التجميع",
+      "order": 5,
+      "lessons": [
+        {
+          "id": "883589w-m05-l01",
+          "title": "دوالّ التجميع",
+          "order": 1,
+          "pages": [
+            {
+              "id": "883589w-m05-l01-p01",
+              "title": "COUNT و SUM و AVG و MIN و MAX",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 22,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "COUNT",
+                "SUM",
+                "AVG",
+                "MIN",
+                "MAX",
+                "دالّة تجميع"
+              ]
+            },
+            {
+              "id": "883589w-m05-l01-p02",
+              "title": "COUNT والقيم الفارغة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 23,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "COUNT",
+                "NULL",
+                "DISTINCT"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m05-l02",
+          "title": "التجميع في مجموعات",
+          "order": 2,
+          "pages": [
+            {
+              "id": "883589w-m05-l02-p01",
+              "title": "GROUP BY",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 24,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "GROUP BY",
+                "مجموعات"
+              ]
+            },
+            {
+              "id": "883589w-m05-l02-p02",
+              "title": "HAVING: شرط على المجموعات",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 25,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "HAVING",
+                "WHERE"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m05-l03",
+          "title": "أسئلة الفصل",
+          "order": 3,
+          "pages": [
+            {
+              "id": "883589w-m05-l03-p01",
+              "title": "خمسة أسئلة للمراجعة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 26,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "883589w-m06",
+      "title": "1.5 ربط الجداول JOIN",
+      "shortTitle": "JOIN",
+      "order": 6,
+      "lessons": [
+        {
+          "id": "883589w-m06-l01",
+          "title": "ربط جدولين",
+          "order": 1,
+          "pages": [
+            {
+              "id": "883589w-m06-l01-p01",
+              "title": "INNER JOIN و ON",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 27,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "JOIN",
+                "INNER JOIN",
+                "ON",
+                "ربط"
+              ]
+            },
+            {
+              "id": "883589w-m06-l01-p02",
+              "title": "أسماء مختصرة للجداول، وشرط إضافي",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 28,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "Alias",
+                "اسم مختصر",
+                "WHERE"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m06-l02",
+          "title": "أكثر من جدولين، والربط مع التجميع",
+          "order": 2,
+          "pages": [
+            {
+              "id": "883589w-m06-l02-p01",
+              "title": "ثلاثة جداول",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 29,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "JOIN",
+                "ثلاثة جداول"
+              ]
+            },
+            {
+              "id": "883589w-m06-l02-p02",
+              "title": "JOIN مع GROUP BY",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 30,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "JOIN",
+                "GROUP BY",
+                "SUM"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m06-l03",
+          "title": "LEFT JOIN",
+          "order": 3,
+          "pages": [
+            {
+              "id": "883589w-m06-l03-p01",
+              "title": "وأيضًا مَن ليس له مقابل",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 31,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "LEFT JOIN",
+                "NULL"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m06-l04",
+          "title": "أسئلة الفصل",
+          "order": 4,
+          "pages": [
+            {
+              "id": "883589w-m06-l04-p01",
+              "title": "خمسة أسئلة للمراجعة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 32,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "883589w-m07",
+      "title": "1.6 تغيير المعطيات",
+      "shortTitle": "INSERT / UPDATE / DELETE",
+      "order": 7,
+      "lessons": [
+        {
+          "id": "883589w-m07-l01",
+          "title": "INSERT: إضافة سجلّ",
+          "order": 1,
+          "pages": [
+            {
+              "id": "883589w-m07-l01-p01",
+              "title": "INSERT INTO … VALUES",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 33,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "INSERT",
+                "VALUES",
+                "إضافة"
+              ]
+            },
+            {
+              "id": "883589w-m07-l01-p02",
+              "title": "ما الذي ترفضه قاعدة البيانات؟",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 34,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "مفتاح أساسي",
+                "مفتاح أجنبي",
+                "خطأ"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m07-l02",
+          "title": "UPDATE: تعديل سجلّ",
+          "order": 2,
+          "pages": [
+            {
+              "id": "883589w-m07-l02-p01",
+              "title": "UPDATE … SET … WHERE",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 35,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "UPDATE",
+                "SET",
+                "WHERE",
+                "تعديل"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m07-l03",
+          "title": "DELETE: حذف سجلّ",
+          "order": 3,
+          "pages": [
+            {
+              "id": "883589w-m07-l03-p01",
+              "title": "DELETE FROM … WHERE",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 36,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "DELETE",
+                "WHERE",
+                "حذف"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m07-l04",
+          "title": "أسئلة الفصل",
+          "order": 4,
+          "pages": [
+            {
+              "id": "883589w-m07-l04-p01",
+              "title": "خمسة أسئلة للمراجعة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 37,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "883589w-m08",
+      "title": "1.7 بناء الجداول CREATE TABLE",
+      "shortTitle": "CREATE TABLE",
+      "order": 8,
+      "lessons": [
+        {
+          "id": "883589w-m08-l01",
+          "title": "جدول جديد",
+          "order": 1,
+          "pages": [
+            {
+              "id": "883589w-m08-l01-p01",
+              "title": "CREATE TABLE",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 38,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "CREATE TABLE",
+                "PRIMARY KEY",
+                "نوع البيانات"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m08-l02",
+          "title": "القيود",
+          "order": 2,
+          "pages": [
+            {
+              "id": "883589w-m08-l02-p01",
+              "title": "NOT NULL و UNIQUE و DEFAULT",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 39,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "NOT NULL",
+                "UNIQUE",
+                "DEFAULT",
+                "قيد",
+                "Constraint"
+              ]
+            },
+            {
+              "id": "883589w-m08-l02-p02",
+              "title": "CHECK و IDENTITY",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 40,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "CHECK",
+                "IDENTITY",
+                "ترقيم تلقائي"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m08-l03",
+          "title": "المفتاح الأجنبي",
+          "order": 3,
+          "pages": [
+            {
+              "id": "883589w-m08-l03-p01",
+              "title": "FOREIGN KEY وترتيب البناء",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 41,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "FOREIGN KEY",
+                "REFERENCES",
+                "DROP TABLE"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m08-l04",
+          "title": "أسئلة الفصل",
+          "order": 4,
+          "pages": [
+            {
+              "id": "883589w-m08-l04-p01",
+              "title": "خمسة أسئلة للمراجعة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 42,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "883589w-m09",
+      "title": "1.8 البارامتر والأمان",
+      "shortTitle": "البارامتر والأمان",
+      "order": 9,
+      "lessons": [
+        {
+          "id": "883589w-m09-l01",
+          "title": "استعلام مع بارامتر",
+          "order": 1,
+          "pages": [
+            {
+              "id": "883589w-m09-l01-p01",
+              "title": "DECLARE و @",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 43,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "DECLARE",
+                "@",
+                "بارامتر",
+                "Parameter"
+              ]
+            },
+            {
+              "id": "883589w-m09-l01-p02",
+              "title": "من أين تأتي قيمة البارامتر في المشروع؟",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 44,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "بارامتر",
+                "خدمة ويب",
+                "SqlParameter"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m09-l02",
+          "title": "حقن SQL",
+          "order": 2,
+          "pages": [
+            {
+              "id": "883589w-m09-l02-p01",
+              "title": "ماذا لو ألصقنا النص داخل الاستعلام؟",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 45,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "SQL Injection",
+                "حقن SQL",
+                "أمان"
+              ]
+            },
+            {
+              "id": "883589w-m09-l02-p02",
+              "title": "الحل: البارامتر",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 46,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "بارامتر",
+                "أمان",
+                "كلمة المرور",
+                "Hash"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m09-l03",
+          "title": "أسئلة الفصل",
+          "order": 3,
+          "pages": [
+            {
+              "id": "883589w-m09-l03-p01",
+              "title": "خمسة أسئلة للمراجعة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 47,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "883589w-m10",
+      "title": "2.1 ما هو XML؟",
+      "shortTitle": "ما هو XML؟",
+      "order": 10,
+      "lessons": [
+        {
+          "id": "883589w-m10-l01",
+          "title": "لغة لوصف المعطيات",
+          "order": 1,
+          "pages": [
+            {
+              "id": "883589w-m10-l01-p01",
+              "title": "ما هو XML ولماذا نحتاجه؟",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 48,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "XML",
+                "وسم",
+                "معطيات",
+                "SOAP",
+                "web.config"
+              ]
+            },
+            {
+              "id": "883589w-m10-l01-p02",
+              "title": "XML و HTML: ما الفرق؟",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 49,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "XML",
+                "HTML",
+                "فرق"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m10-l02",
+          "title": "أجزاء الوثيقة",
+          "order": 2,
+          "pages": [
+            {
+              "id": "883589w-m10-l02-p01",
+              "title": "وسم، عنصر، محتوى",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 50,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "وسم",
+                "عنصر",
+                "محتوى",
+                "Tag",
+                "Element"
+              ]
+            },
+            {
+              "id": "883589w-m10-l02-p02",
+              "title": "الوثيقة شجرة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 51,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "جذر",
+                "أب",
+                "ابن",
+                "شجرة",
+                "Root"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m10-l03",
+          "title": "أسئلة الفصل",
+          "order": 3,
+          "pages": [
+            {
+              "id": "883589w-m10-l03-p01",
+              "title": "خمسة أسئلة للمراجعة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 52,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "883589w-m11",
+      "title": "2.2 قواعد الكتابة الصحيحة",
+      "shortTitle": "قواعد الكتابة",
+      "order": 11,
+      "lessons": [
+        {
+          "id": "883589w-m11-l01",
+          "title": "الوثيقة السليمة",
+          "order": 1,
+          "pages": [
+            {
+              "id": "883589w-m11-l01-p01",
+              "title": "ما معنى وثيقة سليمة؟",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 53,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "well-formed",
+                "وثيقة سليمة",
+                "قواعد"
+              ]
+            },
+            {
+              "id": "883589w-m11-l01-p02",
+              "title": "القاعدتان 1 و 2: السطر الأول وجذر واحد",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 54,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "<?xml",
+                "version",
+                "encoding",
+                "utf-8",
+                "جذر"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m11-l02",
+          "title": "الوسوم والأسماء",
+          "order": 2,
+          "pages": [
+            {
+              "id": "883589w-m11-l02-p01",
+              "title": "القاعدتان 3 و 4: الإغلاق والتداخل",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 55,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "إغلاق",
+                "تداخل",
+                "عنصر فارغ"
+              ]
+            },
+            {
+              "id": "883589w-m11-l02-p02",
+              "title": "القاعدة 5: الأسماء",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 56,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "أسماء",
+                "أحرف كبيرة",
+                "أحرف صغيرة",
+                "case-sensitive"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m11-l03",
+          "title": "الخصائص والرموز الخاصة",
+          "order": 3,
+          "pages": [
+            {
+              "id": "883589w-m11-l03-p01",
+              "title": "القاعدة 6: الخصائص",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 57,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "خاصية",
+                "Attribute",
+                "علامتا اقتباس"
+              ]
+            },
+            {
+              "id": "883589w-m11-l03-p02",
+              "title": "القاعدة 7: الرموز الخاصة والتعليقات",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 58,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "&lt;",
+                "&amp;",
+                "تعليق",
+                "رموز خاصة"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m11-l04",
+          "title": "أسئلة الفصل",
+          "order": 4,
+          "pages": [
+            {
+              "id": "883589w-m11-l04-p01",
+              "title": "خمسة أسئلة للمراجعة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 59,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "883589w-m12",
+      "title": "2.3 XML للمعطيات",
+      "shortTitle": "XML للمعطيات",
+      "order": 12,
+      "lessons": [
+        {
+          "id": "883589w-m12-l01",
+          "title": "من الجدول إلى XML",
+          "order": 1,
+          "pages": [
+            {
+              "id": "883589w-m12-l01-p01",
+              "title": "سجلّ واحد بصيغة XML",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 60,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "سجلّ",
+                "حقل",
+                "عنصر",
+                "جدول"
+              ]
+            },
+            {
+              "id": "883589w-m12-l01-p02",
+              "title": "جدول كامل: قائمة سجلّات",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 61,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "قائمة سجلّات",
+                "جذر",
+                "جدول"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m12-l02",
+          "title": "عنصر أم خاصية؟",
+          "order": 2,
+          "pages": [
+            {
+              "id": "883589w-m12-l02-p01",
+              "title": "طريقتان لكتابة المعلومة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 62,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "عنصر",
+                "خاصية",
+                "Attribute",
+                "Element"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m12-l03",
+          "title": "XML في المشروع",
+          "order": 3,
+          "pages": [
+            {
+              "id": "883589w-m12-l03-p01",
+              "title": "رسالة SOAP",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 63,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "SOAP",
+                "Envelope",
+                "Body",
+                "خدمة ويب"
+              ]
+            },
+            {
+              "id": "883589w-m12-l03-p02",
+              "title": "الملف web.config والمخطّط XSD",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 64,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "web.config",
+                "connectionString",
+                "XSD",
+                "Schema",
+                "valid"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m12-l04",
+          "title": "أسئلة الفصل",
+          "order": 4,
+          "pages": [
+            {
+              "id": "883589w-m12-l04-p01",
+              "title": "خمسة أسئلة للمراجعة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 65,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "883589w-m13",
+      "title": "3.1 أول صفحة HTML",
+      "shortTitle": "أول صفحة",
+      "order": 13,
+      "lessons": [
+        {
+          "id": "883589w-m13-l01",
+          "title": "الوسم والعنصر والخاصية",
+          "order": 1,
+          "pages": [
+            {
+              "id": "883589w-m13-l01-p01",
+              "title": "الوسم والعنصر",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 66,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "HTML",
+                "وسم",
+                "عنصر",
+                "Tag",
+                "Element"
+              ]
+            },
+            {
+              "id": "883589w-m13-l01-p02",
+              "title": "الخاصية",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 67,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "خاصية",
+                "Attribute",
+                "dir"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m13-l02",
+          "title": "هيكل الصفحة",
+          "order": 2,
+          "pages": [
+            {
+              "id": "883589w-m13-l02-p01",
+              "title": "الهيكل الذي تبدأ به كل صفحة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 68,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "DOCTYPE",
+                "html",
+                "head",
+                "body",
+                "title",
+                "meta charset"
+              ]
+            },
+            {
+              "id": "883589w-m13-l02-p02",
+              "title": "صفحة بالعربية: lang و dir",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 69,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "lang",
+                "dir",
+                "rtl",
+                "العربية"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m13-l03",
+          "title": "العناوين والفقرات",
+          "order": 3,
+          "pages": [
+            {
+              "id": "883589w-m13-l03-p01",
+              "title": "العناوين: من h1 إلى h6",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 70,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "h1",
+                "h2",
+                "h3",
+                "عنوان",
+                "heading"
+              ]
+            },
+            {
+              "id": "883589w-m13-l03-p02",
+              "title": "الفقرة، السطر الجديد، والتعليق",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 71,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "p",
+                "br",
+                "تعليق",
+                "comment"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m13-l04",
+          "title": "أسئلة الفصل",
+          "order": 4,
+          "pages": [
+            {
+              "id": "883589w-m13-l04-p01",
+              "title": "خمسة أسئلة للمراجعة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 72,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "883589w-m14",
+      "title": "3.2 النصوص والقوائم والروابط والصور",
+      "shortTitle": "نصوص وروابط وصور",
+      "order": 14,
+      "lessons": [
+        {
+          "id": "883589w-m14-l01",
+          "title": "إبراز النص والقوائم",
+          "order": 1,
+          "pages": [
+            {
+              "id": "883589w-m14-l01-p01",
+              "title": "نص مهم ونص مؤكَّد",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 73,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "strong",
+                "em",
+                "تداخل الوسوم"
+              ]
+            },
+            {
+              "id": "883589w-m14-l01-p02",
+              "title": "القوائم",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 74,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "ul",
+                "ol",
+                "li",
+                "قائمة"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m14-l02",
+          "title": "الروابط",
+          "order": 2,
+          "pages": [
+            {
+              "id": "883589w-m14-l02-p01",
+              "title": "الرابط a والخاصية href",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 75,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "a",
+                "href",
+                "رابط",
+                "link"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m14-l03",
+          "title": "الصور",
+          "order": 3,
+          "pages": [
+            {
+              "id": "883589w-m14-l03-p01",
+              "title": "الصورة img",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 76,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "img",
+                "src",
+                "alt",
+                "صورة"
+              ]
+            },
+            {
+              "id": "883589w-m14-l03-p02",
+              "title": "أين ملف الصورة؟",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 77,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "مسار نسبي",
+                "images",
+                "مجلّد"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m14-l04",
+          "title": "أسئلة الفصل",
+          "order": 4,
+          "pages": [
+            {
+              "id": "883589w-m14-l04-p01",
+              "title": "خمسة أسئلة للمراجعة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 78,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "883589w-m15",
+      "title": "3.3 الجداول",
+      "shortTitle": "الجداول",
+      "order": 15,
+      "lessons": [
+        {
+          "id": "883589w-m15-l01",
+          "title": "بناء جدول",
+          "order": 1,
+          "pages": [
+            {
+              "id": "883589w-m15-l01-p01",
+              "title": "الجدول، الصف، الخلية",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 79,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "table",
+                "tr",
+                "td",
+                "جدول"
+              ]
+            },
+            {
+              "id": "883589w-m15-l01-p02",
+              "title": "عناوين الأعمدة وعنوان الجدول",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 80,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "th",
+                "caption",
+                "عنوان الجدول"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m15-l02",
+          "title": "من قاعدة البيانات إلى الصفحة",
+          "order": 2,
+          "pages": [
+            {
+              "id": "883589w-m15-l02-p01",
+              "title": "سجلّات كجدول HTML",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 81,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "سجلّ",
+                "tr",
+                "th",
+                "قاعدة البيانات"
+              ]
+            },
+            {
+              "id": "883589w-m15-l02-p02",
+              "title": "مهمة: اعرض السجلّات كجدول",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 82,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "table",
+                "caption",
+                "Persons"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m15-l03",
+          "title": "أسئلة الفصل",
+          "order": 3,
+          "pages": [
+            {
+              "id": "883589w-m15-l03-p01",
+              "title": "خمسة أسئلة للمراجعة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 83,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "883589w-m16",
+      "title": "3.4 النماذج",
+      "shortTitle": "النماذج",
+      "order": 16,
+      "lessons": [
+        {
+          "id": "883589w-m16-l01",
+          "title": "النموذج وحقول الإدخال",
+          "order": 1,
+          "pages": [
+            {
+              "id": "883589w-m16-l01-p01",
+              "title": "form و label و input",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 84,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "form",
+                "label",
+                "input",
+                "button",
+                "نموذج"
+              ]
+            },
+            {
+              "id": "883589w-m16-l01-p02",
+              "title": "أنواع الحقول",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 85,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "type",
+                "text",
+                "password",
+                "email",
+                "number",
+                "date"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m16-l02",
+          "title": "قائمة الاختيار والنص الطويل",
+          "order": 2,
+          "pages": [
+            {
+              "id": "883589w-m16-l02-p01",
+              "title": "select و textarea",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 86,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "select",
+                "option",
+                "textarea",
+                "value"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m16-l03",
+          "title": "التحقق من الإدخال",
+          "order": 3,
+          "pages": [
+            {
+              "id": "883589w-m16-l03-p01",
+              "title": "حقل مطلوب وحدود للقيمة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 87,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "required",
+                "maxlength",
+                "min",
+                "max",
+                "placeholder",
+                "تحقق"
+              ]
+            },
+            {
+              "id": "883589w-m16-l03-p02",
+              "title": "pattern: شكل القيمة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 88,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "pattern",
+                "Regex",
+                "تعبير نمطي",
+                "تحقق"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m16-l04",
+          "title": "أسئلة الفصل",
+          "order": 4,
+          "pages": [
+            {
+              "id": "883589w-m16-l04-p01",
+              "title": "خمسة أسئلة للمراجعة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 89,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "883589w-m17",
+      "title": "3.5 مبنى الصفحة",
+      "shortTitle": "مبنى الصفحة",
+      "order": 17,
+      "lessons": [
+        {
+          "id": "883589w-m17-l01",
+          "title": "أقسام الصفحة",
+          "order": 1,
+          "pages": [
+            {
+              "id": "883589w-m17-l01-p01",
+              "title": "الرأس، التنقّل، المحتوى، الذيل",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 90,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "header",
+                "nav",
+                "main",
+                "footer"
+              ]
+            },
+            {
+              "id": "883589w-m17-l01-p02",
+              "title": "section: أقسام داخل المحتوى",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 91,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "section",
+                "article",
+                "aside"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m17-l02",
+          "title": "صناديق وأسماء",
+          "order": 2,
+          "pages": [
+            {
+              "id": "883589w-m17-l02-p01",
+              "title": "div و span: صندوقان عامّان",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 92,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "div",
+                "span"
+              ]
+            },
+            {
+              "id": "883589w-m17-l02-p02",
+              "title": "class و id: أسماء للعناصر",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 93,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "class",
+                "id"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m17-l03",
+          "title": "هيكل الصفحة الرئيسية",
+          "order": 3,
+          "pages": [
+            {
+              "id": "883589w-m17-l03-p01",
+              "title": "مهمة: الصفحة الرئيسية لموقعك",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 94,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "الصفحة الرئيسية",
+                "هيكل",
+                "index.html"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m17-l04",
+          "title": "أسئلة الفصل",
+          "order": 4,
+          "pages": [
+            {
+              "id": "883589w-m17-l04-p01",
+              "title": "خمسة أسئلة للمراجعة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 95,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "883589w-m18",
+      "title": "4.1 أساسيات CSS",
+      "shortTitle": "أساسيات CSS",
+      "order": 18,
+      "lessons": [
+        {
+          "id": "883589w-m18-l01",
+          "title": "ما هو CSS؟",
+          "order": 1,
+          "pages": [
+            {
+              "id": "883589w-m18-l01-p01",
+              "title": "HTML للهيكل و CSS للمظهر",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 96,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "CSS",
+                "تنسيق",
+                "style.css"
+              ]
+            },
+            {
+              "id": "883589w-m18-l01-p02",
+              "title": "القاعدة: محدّد، خاصية، قيمة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 97,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "قاعدة",
+                "محدّد",
+                "خاصية",
+                "قيمة",
+                "Selector",
+                "Property",
+                "Value"
+              ]
+            },
+            {
+              "id": "883589w-m18-l01-p03",
+              "title": "أصلح الخطأ",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 98,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "خطأ",
+                "فاصلة منقوطة",
+                "قوس"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m18-l02",
+          "title": "أين نكتب CSS؟",
+          "order": 2,
+          "pages": [
+            {
+              "id": "883589w-m18-l02-p01",
+              "title": "داخل الوسم وداخل الصفحة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 99,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "style",
+                "<style>",
+                "inline"
+              ]
+            },
+            {
+              "id": "883589w-m18-l02-p02",
+              "title": "الملف style.css",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 100,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "style.css",
+                "link",
+                "rel",
+                "href"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m18-l03",
+          "title": "المحدّدات",
+          "order": 3,
+          "pages": [
+            {
+              "id": "883589w-m18-l03-p01",
+              "title": "الوسم، الفئة، المعرّف",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 101,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "محدّد",
+                "class",
+                "id",
+                "Selector"
+              ]
+            },
+            {
+              "id": "883589w-m18-l03-p02",
+              "title": "أكثر من محدّد، والتعليقات",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 102,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "فاصلة",
+                "تعليق",
+                "comment"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m18-l04",
+          "title": "أسئلة الفصل",
+          "order": 4,
+          "pages": [
+            {
+              "id": "883589w-m18-l04-p01",
+              "title": "خمسة أسئلة للمراجعة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 103,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "883589w-m19",
+      "title": "4.2 الألوان والخطوط",
+      "shortTitle": "الألوان والخطوط",
+      "order": 19,
+      "lessons": [
+        {
+          "id": "883589w-m19-l01",
+          "title": "الألوان",
+          "order": 1,
+          "pages": [
+            {
+              "id": "883589w-m19-l01-p01",
+              "title": "لون النص ولون الخلفية",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 104,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "color",
+                "background-color",
+                "لون"
+              ]
+            },
+            {
+              "id": "883589w-m19-l01-p02",
+              "title": "الألوان بالأرقام",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 105,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "#rrggbb",
+                "hex",
+                "أحمر",
+                "أخضر",
+                "أزرق"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m19-l02",
+          "title": "الخطوط",
+          "order": 2,
+          "pages": [
+            {
+              "id": "883589w-m19-l02-p01",
+              "title": "نوع الخط وحجمه وسماكته",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 106,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "font-family",
+                "font-size",
+                "font-weight",
+                "font-style",
+                "px",
+                "em"
+              ]
+            },
+            {
+              "id": "883589w-m19-l02-p02",
+              "title": "محاذاة النص وتزيينه",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 107,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "text-align",
+                "text-decoration",
+                "line-height"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m19-l03",
+          "title": "أسئلة الفصل",
+          "order": 3,
+          "pages": [
+            {
+              "id": "883589w-m19-l03-p01",
+              "title": "خمسة أسئلة للمراجعة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 108,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "883589w-m20",
+      "title": "4.3 نموذج الصندوق",
+      "shortTitle": "نموذج الصندوق",
+      "order": 20,
+      "lessons": [
+        {
+          "id": "883589w-m20-l01",
+          "title": "كل عنصر صندوق",
+          "order": 1,
+          "pages": [
+            {
+              "id": "883589w-m20-l01-p01",
+              "title": "المحتوى، الحشوة، الحدّ، الهامش",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 109,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "padding",
+                "border",
+                "margin",
+                "Box Model"
+              ]
+            },
+            {
+              "id": "883589w-m20-l01-p02",
+              "title": "العرض، الزوايا، والتوسيط",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 110,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "width",
+                "max-width",
+                "border-radius",
+                "box-sizing",
+                "margin: 0 auto"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m20-l02",
+          "title": "block و inline",
+          "order": 2,
+          "pages": [
+            {
+              "id": "883589w-m20-l02-p01",
+              "title": "عنصر يأخذ السطر كله، وعنصر داخل السطر",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 111,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "display",
+                "block",
+                "inline"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m20-l03",
+          "title": "جدول ونموذج بتنسيق مرتّب",
+          "order": 3,
+          "pages": [
+            {
+              "id": "883589w-m20-l03-p01",
+              "title": "تنسيق الجدول",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 112,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "border-collapse",
+                "table",
+                "th",
+                "td"
+              ]
+            },
+            {
+              "id": "883589w-m20-l03-p02",
+              "title": "تنسيق النموذج",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 113,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "form",
+                "input",
+                "button",
+                "label"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m20-l04",
+          "title": "أسئلة الفصل",
+          "order": 4,
+          "pages": [
+            {
+              "id": "883589w-m20-l04-p01",
+              "title": "خمسة أسئلة للمراجعة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 114,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "883589w-m21",
+      "title": "4.4 ترتيب العناصر بـ Flexbox",
+      "shortTitle": "Flexbox",
+      "order": 21,
+      "lessons": [
+        {
+          "id": "883589w-m21-l01",
+          "title": "display: flex",
+          "order": 1,
+          "pages": [
+            {
+              "id": "883589w-m21-l01-p01",
+              "title": "الأب يرتّب أبناءه",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 115,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "flex",
+                "display",
+                "Flexbox",
+                "gap"
+              ]
+            },
+            {
+              "id": "883589w-m21-l01-p02",
+              "title": "الاتجاه: صف أم عمود؟",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 116,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "flex-direction",
+                "row",
+                "column"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m21-l02",
+          "title": "توزيع العناصر ومحاذاتها",
+          "order": 2,
+          "pages": [
+            {
+              "id": "883589w-m21-l02-p01",
+              "title": "justify-content: التوزيع على السطر",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 117,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "justify-content",
+                "space-between",
+                "center"
+              ]
+            },
+            {
+              "id": "883589w-m21-l02-p02",
+              "title": "align-items و flex-wrap و flex: 1",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 118,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "align-items",
+                "flex-wrap",
+                "flex: 1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m21-l03",
+          "title": "نبني: شريط تنقّل وصفّ بطاقات",
+          "order": 3,
+          "pages": [
+            {
+              "id": "883589w-m21-l03-p01",
+              "title": "رأس الصفحة وشريط التنقّل",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 119,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "header",
+                "nav",
+                "شريط تنقّل"
+              ]
+            },
+            {
+              "id": "883589w-m21-l03-p02",
+              "title": "صفّ بطاقات",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 120,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "بطاقات",
+                "cards",
+                "flex: 1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m21-l04",
+          "title": "أسئلة الفصل",
+          "order": 4,
+          "pages": [
+            {
+              "id": "883589w-m21-l04-p01",
+              "title": "خمسة أسئلة للمراجعة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 121,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "883589w-m22",
+      "title": "4.5 صفحة تناسب الهاتف",
+      "shortTitle": "صفحة للهاتف",
+      "order": 22,
+      "lessons": [
+        {
+          "id": "883589w-m22-l01",
+          "title": "الصفحة على شاشة صغيرة",
+          "order": 1,
+          "pages": [
+            {
+              "id": "883589w-m22-l01-p01",
+              "title": "لماذا تنكسر الصفحة على الهاتف؟",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 122,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "viewport",
+                "هاتف",
+                "عرض ثابت"
+              ]
+            },
+            {
+              "id": "883589w-m22-l01-p02",
+              "title": "عرض مرن بدل العرض الثابت",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 123,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "%",
+                "max-width",
+                "عرض مرن",
+                "img"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m22-l02",
+          "title": "قاعدة للشاشات الصغيرة: @media",
+          "order": 2,
+          "pages": [
+            {
+              "id": "883589w-m22-l02-p01",
+              "title": "من صف إلى عمود",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 124,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "@media",
+                "max-width",
+                "استعلام الوسائط"
+              ]
+            },
+            {
+              "id": "883589w-m22-l02-p02",
+              "title": "رأس صفحة يناسب الهاتف",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 125,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "header",
+                "nav",
+                "@media"
+              ]
+            },
+            {
+              "id": "883589w-m22-l02-p03",
+              "title": "قائمة فحص لصفحات مشروعك",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 126,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "قائمة فحص",
+                "مشروع",
+                "Responsive"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m22-l03",
+          "title": "أسئلة الفصل",
+          "order": 3,
+          "pages": [
+            {
+              "id": "883589w-m22-l03-p01",
+              "title": "خمسة أسئلة للمراجعة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 127,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "883589w-m23",
+      "title": "5.1 مشروع مصغّر: من الجدول إلى الصفحة",
+      "shortTitle": "مشروع مصغّر",
+      "order": 23,
+      "lessons": [
+        {
+          "id": "883589w-m23-l01",
+          "title": "المسار كله",
+          "order": 1,
+          "pages": [
+            {
+              "id": "883589w-m23-l01-p01",
+              "title": "الخطوة 1: استعلام يجلب المعطيات",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 128,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "SQL",
+                "JOIN",
+                "مراجعة"
+              ]
+            },
+            {
+              "id": "883589w-m23-l01-p02",
+              "title": "الخطوة 2: المعطيات بصيغة XML",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 129,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "XML",
+                "سجلّات",
+                "مراجعة"
+              ]
+            },
+            {
+              "id": "883589w-m23-l01-p03",
+              "title": "الخطوتان 3 و 4: الصفحة وتنسيقها",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 130,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "HTML",
+                "CSS",
+                "جدول",
+                "مراجعة"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m23-l02",
+          "title": "قائمة فحص لمشروعك",
+          "order": 2,
+          "pages": [
+            {
+              "id": "883589w-m23-l02-p01",
+              "title": "قبل أن تسلّم المشروع",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 131,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              },
+              "keywords": [
+                "مشروع 883589",
+                "قائمة فحص",
+                "مراجعة"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "883589w-m23-l03",
+          "title": "أسئلة الفصل",
+          "order": 3,
+          "pages": [
+            {
+              "id": "883589w-m23-l03-p01",
+              "title": "خمسة أسئلة للمراجعة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "883589w",
+                "pdfPageStart": 132,
+                "sourceNote": "مادة من إعداد المعلّم لمشروع 883589 (ليست من كتاب)"
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
   "batches": [
@@ -245,7 +2859,52 @@ const manifest: LearningCourseManifest = {
       "id": "b1",
       "label": "الفصل 1 · SQL — قواعد البيانات",
       "moduleIds": [
-        "883589w-m02"
+        "883589w-m02",
+        "883589w-m03",
+        "883589w-m04",
+        "883589w-m05",
+        "883589w-m06",
+        "883589w-m07",
+        "883589w-m08",
+        "883589w-m09"
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "الفصل 2 · XML",
+      "moduleIds": [
+        "883589w-m10",
+        "883589w-m11",
+        "883589w-m12"
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "الفصل 3 · HTML",
+      "moduleIds": [
+        "883589w-m13",
+        "883589w-m14",
+        "883589w-m15",
+        "883589w-m16",
+        "883589w-m17"
+      ]
+    },
+    {
+      "id": "b4",
+      "label": "الفصل 4 · CSS",
+      "moduleIds": [
+        "883589w-m18",
+        "883589w-m19",
+        "883589w-m20",
+        "883589w-m21",
+        "883589w-m22"
+      ]
+    },
+    {
+      "id": "summary",
+      "label": "الفصل 5 · من الجدول إلى الصفحة",
+      "moduleIds": [
+        "883589w-m23"
       ]
     }
   ]

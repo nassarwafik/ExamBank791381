@@ -49,8 +49,12 @@ describe.each(units)("$file", ({ unit }) => {
     expect(bs.filter(b => b.type === "heading" && /^سؤال \d+$/.test(b.text ?? "")).map(b => b.text)).toEqual(["سؤال 1", "سؤال 2", "سؤال 3", "سؤال 4", "سؤال 5"]);
     expect(bs.filter(b => b.type === "practice").length).toBe(5);
   });
-  it("no text block carries a stray code mark or an empty piece", () => {
-    for (const { b, where } of blocks) for (const s of b.spans ?? []) { expect(s.text, where).not.toMatch(/`|\*\*|__/); expect(s.text.length, where).toBeGreaterThan(0); }
+  it("no text block carries a stray code mark or an empty piece — in its pieces, its title, its cells or its terms", () => {
+    for (const { b, where } of blocks) {
+      for (const s of b.spans ?? []) { expect(s.text, where).not.toMatch(/`|\*\*|__/); expect(s.text.length, where).toBeGreaterThan(0); }
+      const plainText = JSON.stringify({ ...b, config: undefined, code: undefined, spans: undefined });   // everything the Reader prints as it is
+      expect(plainText, where).not.toMatch(/`|\*\*/);
+    }
   });
 
   it("SQL editors: examples run, tasks can be done", () => {
