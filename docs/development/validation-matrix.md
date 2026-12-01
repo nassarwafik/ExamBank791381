@@ -162,6 +162,32 @@ job's one re-run.
 - **Not done:** the gate's threshold and rules are unchanged (no tolerance for 1 px text shifts). A CSS change to the select
   was not made either, because it cannot be shown to help while the shift does not reproduce outside CI.
 
+### 4.2 Runner real-Docker content proofs — a «technical» outcome on a loaded CI runner (root cause; not fixed in code)
+
+`runner/tests/docker-official/learning-solve-899371.rtest.js` failed three times in the last 300 runs of «Coding Runner Security &
+Smoke Tests», each time on a REFERENCE program and only on attempt 1: `899371-m06` `c06-p-q5` (run 46662255099, PR #816, 2026-12-01),
+`899371-m06` `c06-p-q4` (run 46005598613) and `899371-m10` `c10-p-q4` (run 45642955160) — `expected 'complete'`, `actual 'technical'`.
+Its siblings in the same jobs failed the same way: a book program's compile ended in `timeout` (`learning-run-899371`, run
+45475347264), RF6 compiled to `timeout` (run 46303653581), RF7 saw `timeout` for a memory failure (run 45757871432).
+
+**Mechanism (code).** An official case runs in a new container whose hard wall clock starts at `docker run`: the program's time
+limit (2 s here) plus `STARTUP_SLACK_MS` = 10 s for the start-up (`runner/gateway/registry.js`). When the wall clock fires before the
+in-sandbox exec marker, `officialStatus` reports `internal-error` — «student code never started» — and `evaluateOfficialCodingRun`
+returns `technical / CASE_INTERNAL_ERROR`. Nothing about the program or the hidden tests is involved; the platform treats it as a
+technical outcome, never a zero (`AGENTS.md` §10).
+
+**Reproduction (real Docker, the worker images built as CI builds them, the c06-p-q5 reference through `runOfficialSuite`).**
+Start-up (from `docker run` to the program's first bytes): ~0.25 s unloaded; under CPU contention (16 and 48 busy processes on 4
+cores) at most 0.8 s — CPU is not the cause; under DISK write load (4 writers looping `dd … conv=fsync`) 6.1–7.7 s, and with 8
+writers **10.8 s: cases became `internal-error`** and the compile sandbox itself failed — the very pattern of the CI failures. Root
+cause: disk stalls on the shared runner delay container start-up past the 10 s allowance.
+
+**What was done.** The proofs' assertion message now names the cause (`runner/tests/docker-official/why-not-complete.js`: the
+evaluation's code, the compile status, each case's status and time, the suite's wall clock, and that an internal-error is an
+infrastructure outcome); before, it was only the question id (`c06-p-q5`). No timeout and no assertion changed; the allowance is
+the production Runner's own setting, and widening it is the owner's decision with a Runner deployment, not a way to get green.
+Policy unchanged: one re-run of the failed job; a second failure on the same head is investigated with the message above.
+
 ## 5. Phase G-CI2 — browser-gate artifacts
 
 **The defect.** Six browser gates uploaded their harness folder without `include-hidden-files: true`: L8, U1, 21a2, 21b, 21c and
