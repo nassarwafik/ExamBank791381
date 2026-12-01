@@ -43,13 +43,14 @@ describe("production activity registry is an EXACT allowlist (3B, 3E, Units 4–
       { kind: "simulation", key: "sql-editor", versions: [1] },         // WL — the SQL editor on the training database (883589W)
       { kind: "simulation", key: "xml-editor", versions: [1] },         // WL — the XML editor: well-formedness, tree, table
       { kind: "simulation", key: "web-editor", versions: [1] },         // WL — the HTML + CSS editor with a sandboxed preview
+      { kind: "simulation", key: "regex-tester", versions: [1] },       // WL-V — «محاكي Regex»
     ]);
-    expect(productionActivityRegistry.size).toBe(30);   // 30 since the three learning editors (WL)
+    expect(productionActivityRegistry.size).toBe(31);   // 31 since «محاكي Regex» (WL-V)
     expect(productionActivityRegistry.has("interactive-diagram", "network-scope")).toBe(true);
     expect(productionActivityRegistry.has("interactive-diagram", "ipv4-octets")).toBe(true);
   });
-  it("registers exactly FIFTEEN simulations (hub-switch-router-flow, message-delivery, cli-terminal, ipv6-compress, network-lab, csharp-trace, automaton-trace, automaton-design, machine-design, network-build, ds-trace, ds-lab, sql-editor, xml-editor, web-editor) and TWO animations (gateway-flow, csharp-scene); no VLAN/subnet renderer", () => {
-    expect(productionActivityRegistry.list().filter(e => e.kind === "simulation").map(e => e.key)).toEqual(["hub-switch-router-flow", "message-delivery", "cli-terminal", "ipv6-compress", "network-lab", "csharp-trace", "automaton-trace", "automaton-design", "machine-design", "network-build", "ds-trace", "ds-lab", "sql-editor", "xml-editor", "web-editor"]);
+  it("registers exactly SIXTEEN simulations (hub-switch-router-flow, message-delivery, cli-terminal, ipv6-compress, network-lab, csharp-trace, automaton-trace, automaton-design, machine-design, network-build, ds-trace, ds-lab, sql-editor, xml-editor, web-editor, regex-tester) and TWO animations (gateway-flow, csharp-scene); no VLAN/subnet renderer", () => {
+    expect(productionActivityRegistry.list().filter(e => e.kind === "simulation").map(e => e.key)).toEqual(["hub-switch-router-flow", "message-delivery", "cli-terminal", "ipv6-compress", "network-lab", "csharp-trace", "automaton-trace", "automaton-design", "machine-design", "network-build", "ds-trace", "ds-lab", "sql-editor", "xml-editor", "web-editor", "regex-tester"]);
     expect(productionActivityRegistry.list().filter(e => e.kind === "animation").map(e => e.key)).toEqual(["gateway-flow", "csharp-scene"]);
     expect(productionActivityRegistry.resolve(simBlock)).toBeUndefined();   // the synthetic "vlan" simulation has no renderer
     expect(productionActivityRegistry.has("simulation", "vlan")).toBe(false);

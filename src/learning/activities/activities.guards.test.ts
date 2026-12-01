@@ -129,8 +129,9 @@ describe("production registry is an exact allowlist", () => {
       { kind: "simulation", key: "sql-editor", versions: [1] },         // WL — the SQL editor on the training database (883589W)
       { kind: "simulation", key: "xml-editor", versions: [1] },         // WL — the XML editor: well-formedness, tree, table
       { kind: "simulation", key: "web-editor", versions: [1] },         // WL — the HTML + CSS editor with a sandboxed preview
+      { kind: "simulation", key: "regex-tester", versions: [1] },       // WL-V — «محاكي Regex» (own grammar, step budget, never RegExp on input)
     ]);
-    expect(productionActivityRegistry.size).toBe(30);   // 30 since the three learning editors (WL)
+    expect(productionActivityRegistry.size).toBe(31);   // 31 since «محاكي Regex» (WL-V)
     expect(productionActivityRegistry.list().filter(e => /cli/i.test(e.key)).map(e => e.key)).toEqual(["cli-terminal"]);
     expect(productionActivityRegistry.list().some(e => /vlan|subnet-calc/i.test(e.key))).toBe(false);
   });

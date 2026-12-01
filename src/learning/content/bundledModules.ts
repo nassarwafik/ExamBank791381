@@ -205,6 +205,7 @@ export const COURSE_MODULE_LOADERS: Record<string, Record<string, ModuleLoader>>
     "883589w-m21": () => import("./883589w/modules/m21"),
     "883589w-m22": () => import("./883589w/modules/m22"),
     "883589w-m23": () => import("./883589w/modules/m23"),
+    "883589w-m24": () => import("./883589w/modules/m24"),
   },
   // END 883589w
 };

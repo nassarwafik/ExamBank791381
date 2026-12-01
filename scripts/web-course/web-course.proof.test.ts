@@ -3,6 +3,7 @@
 //   • every editor block reads under its activity's STRICT reader (a block the reader refuses would show «غير متوفر»);
 //   • every «جرّب» example really works: the SQL runs, the XML is well-formed, the page has nothing to complain about — unless the
 //     example is marked `broken` on purpose, and then it really does show a mistake;
+//   • every «محاكي Regex» pattern is read by the simulator, and no value is «slow»;
 //   • every «مهمة» can be done: the authored solution meets every goal, and the starting text does not;
 //   • Arabic text in SQL is always written N'…' (what the lessons teach).
 // It reads the unit files themselves (scripts/web-course/uNN.mjs), so a unit is proven even before it is listed in index.mjs.
@@ -11,6 +12,7 @@ import { readSqlConfig, runSqlExercise } from "../../src/learning/webLab/sql/sql
 import { readXmlConfig, runXmlExercise } from "../../src/learning/webLab/xml/xmlExercise";
 import { readWebConfig, runWebExercise } from "../../src/learning/webLab/web/webExercise";
 import { buildPreview } from "../../src/learning/webLab/web/webPreview";
+import { readRegexConfig, runRegexExercise } from "../../src/learning/webLab/regex/regexExercise";
 
 type Block = { type: string; simulationType?: string; title?: string; config?: Record<string, unknown>; _broken?: boolean; question?: unknown; text?: string; origin?: string; spans?: { text: string }[] };
 type Unit = { n: number; title: string; short?: string; description?: string; lessons: { title: string; pages: { title: string; objective?: string; keywords?: string[]; blocks: Block[] }[] }[] };
@@ -93,6 +95,22 @@ describe.each(units)("$file", ({ unit }) => {
       } else {
         expect(runXmlExercise(config!, config!.solution!).goals, where + ": the solution does not meet its goals").toEqual(config!.goals.map(() => true));
         expect(runXmlExercise(config!, config!.starter).done, where + ": the starting text already meets the goals").toBe(false);
+      }
+    }
+  });
+  it("regex simulators: every pattern is read, no value runs out of steps, tasks can be done", () => {
+    for (const { b, where } of editors("regex-tester")) {
+      const config = readRegexConfig(b.config);
+      expect(config, where + ": the strict reader refuses this config").not.toBeNull();
+      if (config!.mode === "example") {
+        const run = runRegexExercise({ goals: [] }, config!.pattern, config!.samples);
+        expect(run.error?.message, where).toBeUndefined();
+        expect(run.lines.some(l => l.slow), where).toBe(false);
+      } else {
+        const solved = runRegexExercise(config!, config!.solution!, config!.samples);
+        expect(solved.error?.message, where).toBeUndefined();
+        expect(solved.goals, where + ": the solution does not meet its goals").toEqual(config!.goals.map(() => true));
+        expect(runRegexExercise(config!, config!.pattern, config!.samples).done, where + ": the starting pattern already meets the goals").toBe(false);
       }
     }
   });

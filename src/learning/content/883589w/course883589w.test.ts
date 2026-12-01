@@ -4,7 +4,7 @@
 //   • the committed files are exactly what scripts/build-web-course.mjs produces from the authored units (no hand edit);
 //   • the manifest is the one derived from the bodies; the whole course passes the content validator;
 //   • provenance — the material was written for the project: every block is the teacher's, and every page's source says so;
-//   • the owner's requests: main chapters holding sub-chapters, in the order SQL → XML → HTML → CSS; an editor with instant results
+//   • the owner's requests: main chapters holding sub-chapters, in the order SQL → XML → HTML → CSS (then data validation, 2026-12-01); an editor with instant results
 //     in every sub-chapter (and the registered renderer for each); every sub-chapter ends with five questions;
 //   • what the server is given: an editor block is served WITH its config (practice, checked in the page) and is not a server check.
 import { describe, it, expect } from "vitest";
@@ -22,6 +22,7 @@ import { productionActivityRegistry } from "../../activities/engine";
 import { readSqlConfig } from "../../webLab/sql/sqlExercise";
 import { readXmlConfig } from "../../webLab/xml/xmlExercise";
 import { readWebConfig } from "../../webLab/web/webExercise";
+import { readRegexConfig } from "../../webLab/regex/regexExercise";
 // @ts-expect-error — the server registry is an untyped CommonJS module; it is imported here on purpose to cross-check it.
 import * as apiRegistry from "../../../../api/src/lib/learning-materials-registry.js";
 // @ts-expect-error — plain ESM authoring tool; untyped on purpose.
@@ -36,7 +37,7 @@ async function loadAll(): Promise<ContentModule[]> {
   return out;
 }
 const pagesOf = (mods: ContentModule[]) => mods.flatMap(m => m.lessons.flatMap(l => l.pages));
-const EDITORS = ["sql-editor", "xml-editor", "web-editor"];
+const EDITORS = ["sql-editor", "xml-editor", "web-editor", "regex-tester"];
 type Editor = { id: string; type: string; simulationType: string; version: number; origin: string; config?: unknown };
 const editorsOf = (m: ContentModule) => pagesOf([m]).flatMap(p => p.blocks).filter(b => b.type === "simulation" && EDITORS.includes((b as unknown as Editor).simulationType)) as unknown as Editor[];
 
@@ -94,13 +95,15 @@ describe("883589w — the owner's requests", () => {
   it("main chapters with sub-chapters inside them, in the order SQL → XML → HTML → CSS", () => {
     expect(manifest.batches!.map(b => [b.label, b.moduleIds.length])).toEqual([
       ["المقدّمة", 1], ["الفصل 1 · SQL — قواعد البيانات", 8], ["الفصل 2 · XML", 3], ["الفصل 3 · HTML", 5], ["الفصل 4 · CSS", 5], ["الفصل 5 · من الجدول إلى الصفحة", 1],
+      ["الفصل 6 · التحقق من صحة المعطيات", 1],
     ]);
     const chapterOf = (m: { id: string }) => manifest.batches!.findIndex(b => b.moduleIds.includes(m.id));
     for (const m of manifest.modules) { const c = chapterOf(m); if (c >= 1) expect(m.title.startsWith(c + "."), m.title).toBe(true); }   // «1.3 الشرط WHERE» is in chapter 1
   });
   it("every sub-chapter has editors — the right one for its chapter — and each reads under its strict reader and has its renderer", async () => {
     const mods = await loadAll();
-    const wanted: Record<string, string[]> = { intro: EDITORS, b1: ["sql-editor"], b2: ["xml-editor"], b3: ["web-editor"], b4: ["web-editor"], summary: EDITORS };
+    const wanted: Record<string, string[]> = { intro: ["sql-editor", "xml-editor", "web-editor"], b1: ["sql-editor"], b2: ["xml-editor"], b3: ["web-editor"], b4: ["web-editor"], summary: ["sql-editor", "xml-editor", "web-editor"],
+      b5: ["regex-tester", "sql-editor", "web-editor"] };
     let total = 0, tasks = 0;
     for (const m of mods) {
       const batch = manifest.batches!.find(b => b.moduleIds.includes(m.id))!;
@@ -110,7 +113,8 @@ describe("883589w — the owner's requests", () => {
       for (const e of editors) {
         expect(e.version === 1 && e.origin === "teacher-enrichment", e.id).toBe(true);
         expect(productionActivityRegistry.resolve(e as never)?.key, e.id).toBe(e.simulationType);
-        const config = e.simulationType === "sql-editor" ? readSqlConfig(e.config) : e.simulationType === "xml-editor" ? readXmlConfig(e.config) : readWebConfig(e.config);
+        const config = e.simulationType === "sql-editor" ? readSqlConfig(e.config) : e.simulationType === "xml-editor" ? readXmlConfig(e.config)
+          : e.simulationType === "regex-tester" ? readRegexConfig(e.config) : readWebConfig(e.config);
         expect(config, e.id).not.toBeNull();
         total++;
         if (config!.mode === "task") tasks++;
@@ -142,6 +146,6 @@ describe("883589w — what the server is given", () => {
     }
     expect(editors).toBeGreaterThanOrEqual(150);
     const check = JSON.parse(readFileSync(root("api/src/data/learning-check/" + CID + ".json"), "utf8"));
-    expect(JSON.stringify(check)).not.toMatch(/sql-editor|xml-editor|web-editor/);   // the editors are practice in the page: the server judges none of them
+    expect(JSON.stringify(check)).not.toMatch(/sql-editor|xml-editor|web-editor|regex-tester/);   // the editors are practice in the page: the server judges none of them
   });
 });
