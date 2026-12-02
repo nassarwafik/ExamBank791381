@@ -3,10 +3,11 @@
 | المرحلة | الحالة | طلب الدمج |
 |---|---|---|
 | BGR0 — وثيقة التصميم | مدموجة في 2026-12-02 (`b7883d5a`) | nassarwafik/ExamBank791381#823 |
-| BGR1 — المحرّك والقواعد والملف الوهمي | منفَّذة، بانتظار المراجعة المستقلة (§15) | — |
-| BGR2 – BGR8 | لم تبدأ | — |
+| BGR1 — المحرّك والقواعد والملف الوهمي | مدموجة في 2026-12-02 (`682dbfd8`) (§15) | nassarwafik/ExamBank791381#824 |
+| BGR2 — النطاق والهوية | منفَّذة، بانتظار المراجعة المستقلة (§16) | — |
+| BGR3 – BGR8 | لم تبدأ | — |
 
-الجدول التالي رأس مرحلة BGR0 كما كُتب عندها. ما نفّذته BGR1 وما خالفت فيه هذه الخطة في §15.
+الجدول التالي رأس مرحلة BGR0 كما كُتب عندها. ما نفّذته كل مرحلة وما خالفت فيه هذه الخطة في قسمها (§15، §16).
 
 | البند | القيمة |
 |---|---|
@@ -710,3 +711,118 @@
 | M37 | the seed's History weights are not the owner's 35 / 35 / 30 | KILLED | engine › the seed rule set compiles; only what the brief leaves open is «unconf… |
 | M38 | the seed's pass mark is not 55 | KILLED | engine › the seed rule set compiles; only what the brief leaves open is «unconf… |
 | M39 | a seed weight of a subject outside the owner's decisions drifts (Mathematics 5 units) | KILLED | fixture › every subject of every student: state, final, pass, what is missing, t… |
+
+---
+
+## 16. BGR2 — النطاق والهوية (منفَّذة)
+
+| البند | القيمة |
+|---|---|
+| Baseline | `origin/main` = `682dbfd828dab24457c093b3c110eef7cecfd159` (دمج #824) |
+| الفرع | `claude/eager-cray-p9x43v`، بالاستثناء نفسه من تسمية `AGENTS.md` §5 |
+| النطاق | مستند الفوج، الصف التربوي، المركّزون، TOTP للمركّز، مسار المالك، وقراءة «ما نطاقي» مع قائمة الطلاب. **لا علامة ولا مسار علامات** |
+| تغيير في سلوك المنتج | ثلاثة مسارات API جديدة وقدرة جديدة. **لا شاشة بعد**، ولا يتغيّر شيء لأي معلّم أو طالب: بلا فوج ينشئه المالك، كل مسار في القسم يجيب `404` أو قائمة فارغة |
+
+### 16.1 ما أُضيف
+
+| الملف | الغرض |
+|---|---|
+| `api/src/lib/bagrut/cohorts.js` | مستند الفوج `platform/bagrut/cohorts/<bc_…>.json` ومؤشّر الصف التربوي، وفحص صحتهما |
+| `api/src/lib/bagrut/scope.js` | **قرار النطاق الواحد** `resolveBagrutScope`، وإسقاط الطالب الثابت، وقائمة طلاب النطاق |
+| `api/src/lib/identity/teacher-mfa.js` | العامل الثاني للمركّز: يعيد استعمال `totp.js` و`secret-box.js` (بغرض `teacher-totp`) و`recovery-codes.js` كما هي. ملفات المالك لم تُمسّ |
+| `api/src/functions/bagrut-scope.js` | `GET /api/bagrut-scope`: نقاط دخول المتصل، أو طلاب نطاق (`scope=layer` أو `scope=homeroom&classId=`) |
+| `api/src/functions/bagrut-mfa.js` | `/api/bagrut-mfa/{action?}`: الحالة، بدء التسجيل، تأكيده، الخطوة المرتفعة. الحساب دائمًا صاحب الجلسة |
+| `api/src/functions/owner-bagrut.js` | `/api/owner-bagrut/{action?}`: إنشاء فوج، إدراج صف وإزالته، إضافة مركّز وإزالته، إعادة ضبط العامل الثاني. جلسة مالك وخطوة مرتفعة وتدقيق صارم قبل الكتابة |
+| `capabilities.js`، `presets.js`، `route-capabilities.js` | القدرة `bagrut.grades.view`، استثناؤها من إعدادَي `full-teaching`، وإعلان المسارين |
+| حرّاس قائمون وُسِّعوا | سجل العزل (فئة جديدة `bagrutScoped`)، وقائمتا مسارات المالك في `owner-identity-p1a` و`strict-owner-audit-p10l`. إضافات لا تخفيف |
+| الاختبارات | `api/tests/bagrut-scope-bgr2.test.js` (23)، `api/tests/bagrut-tenancy-differential-bgr2.test.js` (3) |
+| `scripts/mutate-bgr2.mjs` | حملة الطفرات (§16.5) |
+
+### 16.2 القرار في كل طلب، كما نُفِّذ
+
+1. `requireTeacherSession` ثم `requireCapability` (فمن لا يملك القدرة في وضع `enforce` يأخذ `403` قبل أي قراءة).
+2. الحساب صادر من لوحة المالك (`t_` و16 خانة ست عشرية) وجلسته مُدارة، وإلا `403 BAGRUT_ACCOUNT_REQUIRED`.
+3. مستند الفوج موجود وصالح، وإلا `404`.
+4. `scope=layer`: الحساب ضمن `coordinators`، وإلا `404`؛ و**هذه الجلسة** مرّت بالعامل الثاني خلال 4 ساعات، وإلا
+   `403 BAGRUT_STEP_UP_REQUIRED`.
+5. `scope=homeroom`: الصف مدرَج في الفوج ومؤشّره يسمّي هذا الفوج، و`ownerId` المختوم على مستند الصف يساوي الحساب تمامًا،
+   وإلا `404`.
+6. خطأ تخزين في أي قراءة من هذه: `503`، لا بيانات.
+
+### 16.3 ما يثبته (خطة §4.1)
+
+| البند | أين |
+|---|---|
+| R1 — معلّم بكل القدرات وبلا نطاق: `404` في كل طلب، وقائمة فارغة، والتخزين لم يتغيّر، وجوابه مطابق لجواب فوج غير موجود | `bagrut-scope-bgr2` |
+| R2، R3 — مربّي صف لا يقرأ صفًا آخر من فوجه ولا الطبقة | `bagrut-scope-bgr2` |
+| R4 — مركّز فوج لا يقرأ فوجًا آخر | `bagrut-scope-bgr2` |
+| R5 — بلا خطوة، بخطوة منتهية، بخطوة جلسة أخرى للحساب نفسه: `403` | `bagrut-scope-bgr2` |
+| R6 — بلا القدرة في `enforce`: `403 CAPABILITY_DENIED`؛ ومعها يبقى النطاق هو الحكم | `bagrut-scope-bgr2`، والمسح السلوكي القائم `p9b1` (يشمل المسارين تلقائيًا) |
+| R7 — حساب غير صادر من لوحة المالك (`t_legacy`، وجلسة غير مُدارة): مرفوض | `bagrut-scope-bgr2` |
+| R10 — نقل الصف، إزالة المركّز، إزالة الصف، خروج طالب: يسري من الطلب التالي | `bagrut-scope-bgr2` |
+| R11 — مستند فوج غير صالح = غير موجود؛ خطأ تخزين = `503` (الفوج، المؤشّر، الصف، الطالب، العامل الثاني) | `bagrut-scope-bgr2` |
+| **R12 — المسح التفاضلي:** كل مسار معلّم قائم، بكل فعل، GET وPOST (أكثر من 250 نداءً)، يطلبه المركّز عن صف معلّمة أخرى وطالبها وواجبها في عالمين لا يختلفان إلا بمستندات القسم. **الجواب واحد في العالمين**، ولا يحمل بياناتها. ومعه ضابطان: مسار القسم نفسه يُريه طالبها فعلًا (النطاق حيّ)، والطلبات نفسها من مالكة الصف تحمل بياناتها (المقارنة ترى الفرق) | `bagrut-tenancy-differential-bgr2` |
+| R13 — لا ملف خارج القسم يستورده أو يسمّي بادئتَي تخزينه؛ ملفات العزل لا تعرفه؛ ودالة النطاق لا تستعمل دوال العزل؛ ومسارات القسم لا تصل عميل ذكاء اصطناعي ولا تجري طلبًا صادرًا | `bagrut-scope-bgr2` |
+| R14 — فئة `bagrutScoped` في سجل العزل | `tenancy-registry-21g0` |
+| الإسقاط | الطالب يظهر بثلاثة حقول (المعرّف، الاسم، الصف). لا رقم هوية ولا تجزئة كلمة مرور ولا صفوف أخرى (علامات كاشفة) |
+| القائمة | العضوية من مستند كل طالب: المؤرشف والدخيل في فهرس الصف والمعرّف غير الموجود لا يظهرون؛ والطالب المشترك يظهر |
+| العامل الثاني | لا تسجيل بلا رمز المالك؛ الرمز لا يُكتب في أي مستند أو سجل؛ رمز TOTP لا يُقبل مرتين؛ رمز الاسترداد مرة واحدة؛ خمس محاولات خاطئة تقفل ربع ساعة؛ سرّ جذر مختلف لا يمرّ؛ إعادة الضبط من المالك تزيل كل شيء |
+| مسار المالك | رمز معلّم يأخذ `401`؛ كل تغيير يشترط خطوة مرتفعة؛ فشل السجل يعني `503` وتخزين لم يتغيّر؛ صف بلا معلّم من اللوحة لا يُدرَج؛ صف في فوج آخر يُرفض؛ مستند الصف لا يتغيّر أبدًا |
+| R8، R9 | مع مسار الطالب في BGR6، كما في الخطة |
+
+### 16.4 ما خالفت فيه BGR2 هذه الخطة
+
+| # | الموضوع | ما نُفِّذ ولماذا |
+|---|---|---|
+| ن1 | الإعدادان الجاهزان (§4.3) | **أُجِّلا إلى BGR3.** في BGR2 قدرة واحدة فقط، والنسخة المنشورة من إعداد لا تتغيّر، فتعريف الإعدادين الآن يفرض نسخة ثانية لكلٍّ منهما في المرحلة التالية. حتى ذلك الحين يمنح المالك `bagrut.grades.view` كـ`grant` |
+| ن2 | «صف في فوجين يُرفض عند القراءة» (§4.1) | **مؤشّر يُنشأ مرة واحدة** `platform/bagrut/homerooms/<classId>.json`: الصف صف تربوي لفوج واحد بالبناء، مهما تسابق طلبان. والصف يُحتسب فقط إذا أدرجه الفوج **و**سمّى مؤشّرُه هذا الفوج. قراءة واحدة بدل سرد كل الأفواج في كل طلب |
+| ن3 | «الجلسات المُدارة» (§4.1) | أضيق: حسابات لوحة المالك فقط (`t_` و16 خانة). مساحة كلمة المرور المشتركة المستوردة (`t_legacy`) جلسة مُدارة لكنها لا تدخل القسم |
+| ن4 | أسماء المستندات (§4.5) | مستندات الأفواج وحدها تحت `platform/bagrut/cohorts/`. بيانات كل فوج (السجلات، التغييرات…) ستكون في BGR3 تحت بادئة أخرى، حتى يبقى سرد الأفواج رخيصًا (سرد بادئة في Blob Storage يشمل كل ما تحتها) |
+| ن5 | قائمة طلاب الصف | `studentIds` في مستند الصف قائمة مرشّحين فقط، ومستند كل طالب هو الحكم. طالب غائب عن الفهرس لا يظهر حتى يُصلَح الفهرس بآليته القائمة (`class-roster-index.js`) |
+| ن6 | رقم الهوية | لا يُقرأ ولا يُعرض في BGR2 إطلاقًا. يدخل مع بطاقة الطالب (ق4) |
+| ن7 | عدّ المحاولات (§4.4) | عدّاد داخل مستند العامل الثاني، في الكتابة المشروطة نفسها التي تتحقق من الرمز، لا `login-throttle.js`: فلا يسبق طلبان العدّ |
+| ن8 | أحداث العامل الثاني | تُكتب في سجل المعلّم «بأفضل جهد»، كأحداث دخول المالك. تغييرات المالك على القسم صارمة |
+| ن9 | لا شاشة للمالك | المسار موجود ومختبَر، وشاشته مع شاشات القسم في BGR5. حتى ذلك الحين لا يُنشأ فوج من الواجهة |
+| ن10 | فوج «مغلق» | الحالة الوحيدة الصالحة `active`. إغلاق فوج متخرّج يُصمَّم مع سياسة الاحتفاظ (ق9) |
+
+### 16.5 إثبات الطفرات
+
+`node scripts/mutate-bgr2.mjs`: كل طفرة تزرع خللًا واحدًا وتشغّل ملفَي اختبار المرحلة، ثم يُستعاد الملف بايتًا ببايت بتحقق
+SHA-256. **التشغيل الأول: 31 / 32، ونجت M15** (مستند فوج بمعرّف لا يطابق اسمه يُقبل). كان النقص في الاختبار: الخلل يُصدّ للمربّي
+بمؤشّر الصف، لكن المركّز كان سيأخذ `200` بطبقة فارغة. قُوّي اختبار R11 ليطلب الطبقة بمستند غير صالح، فقُتلت. **النتيجة
+النهائية: 32 / 32 KILLED**، ولا TIMEOUT.
+
+| # | الخلل المزروع | النتيجة | قتله |
+|---|---|---|---|
+| M1 | the layer opens for an account that is not a coordinator | KILLED | scope-bgr2 › R1 — a teacher with EVERY capability and no scope gets nothing: … |
+| M2 | any teacher with a stamped class passes as its homeroom teacher | KILLED | scope-bgr2 › R1 — a teacher with EVERY capability and no scope gets nothing: … |
+| M3 | the layer opens without the second factor | KILLED | scope-bgr2 › R5 — the coordinator reads the layer only in a session that pass… |
+| M4 | a step-up of one session opens every session of the account | KILLED | scope-bgr2 › a step-up belongs to ONE session, lasts 4 hours, and a code is n… |
+| M5 | the roster trusts the class's index instead of each student's own document | KILLED | scope-bgr2 › the homeroom teacher reads her own class: members by their own d… |
+| M6 | a session that is not a managed one enters the module | KILLED | scope-bgr2 › only a console-issued managed account has a factor (R7) |
+| M7 | the imported shared workspace (t_legacy) enters the module | KILLED | scope-bgr2 › only a console-issued managed account has a factor (R7) |
+| M8 | a storage error while reading the cohort is treated as «not found» | KILLED | scope-bgr2 › R11 — fail closed: an invalid cohort document is «not found», a … |
+| M9 | the homeroom pointer is ignored (a class may count in two cohorts) | KILLED | scope-bgr2 › a class without a stamped owner, or whose pointer names another … |
+| M10 | the homeroom scope accepts a class that is not a homeroom of the cohort | KILLED | scope-bgr2 › R2, R3 — a homeroom teacher reads neither another homeroom of he… |
+| M11 | an expired step-up still counts | KILLED | scope-bgr2 › a step-up belongs to ONE session, lasts 4 hours, and a code is n… |
+| M12 | the student projection carries the whole document | KILLED | scope-bgr2 › the homeroom teacher reads her own class: members by their own d… |
+| M13 | a cohort document naming a non-console coordinator is accepted | KILLED | scope-bgr2 › R11 — fail closed: an invalid cohort document is «not found», a … |
+| M14 | every cohort is listed to every account | KILLED | scope-bgr2 › R1 — a teacher with EVERY capability and no scope gets nothing: … |
+| M15 | a cohort document of another id is accepted | KILLED | scope-bgr2 › R11 — fail closed: an invalid cohort document is «not found», a … |
+| M16 | a TOTP code can be used twice | KILLED | scope-bgr2 › a step-up belongs to ONE session, lasts 4 hours, and a code is n… |
+| M17 | a recovery code can be used twice | KILLED | scope-bgr2 › a recovery code passes once; a rotated root secret never passes;… |
+| M18 | enrolment does not check the owner's one-time code | KILLED | scope-bgr2 › nobody enrols without the owner's one-time code; wrong codes are… |
+| M19 | a locked factor still accepts attempts | KILLED | scope-bgr2 › nobody enrols without the owner's one-time code; wrong codes are… |
+| M20 | wrong codes are not counted (no lock) | KILLED | scope-bgr2 › nobody enrols without the owner's one-time code; wrong codes are… |
+| M21 | an expired enrolment code is accepted | KILLED | scope-bgr2 › the owner's enrolment code expires after 72 hours |
+| M22 | an enrolled account can be enrolled again with an old code | KILLED | scope-bgr2 › enrolment: a secret to scan, a code confirms it, ten recovery co… |
+| M23 | the confirmation code is not verified | KILLED | scope-bgr2 › a wrong confirmation code does not enrol; a pending secret expir… |
+| M24 | a pending secret never expires | KILLED | scope-bgr2 › a wrong confirmation code does not enrol; a pending secret expir… |
+| M25 | the owner's reset keeps the enrolled factor | KILLED | scope-bgr2 › a recovery code passes once; a rotated root secret never passes;… |
+| M26 | a secret sealed under another root secret still passes | KILLED | scope-bgr2 › a recovery code passes once; a rotated root secret never passes;… |
+| M27 | an owner change needs no recent step-up | KILLED | scope-bgr2 › only an owner session, with a recent step-up for every change; a… |
+| M28 | a class without a console teacher becomes a homeroom | KILLED | scope-bgr2 › a homeroom is an existing class with a console teacher as its st… |
+| M29 | a class already a homeroom of another cohort is added anyway | KILLED | scope-bgr2 › a homeroom is an existing class with a console teacher as its st… |
+| M30 | the shared workspace account can be made a coordinator | KILLED | scope-bgr2 › a coordinator is a console teacher account; the enrolment code i… |
+| M31 | removing a homeroom leaves its pointer (the class stays bound) | KILLED | scope-bgr2 › a homeroom is an existing class with a console teacher as its st… |
+| M32 | the module's capability enters the teaching presets | KILLED | scope-bgr2 › R6 — in the enforce mode the capability is asked first; with it,… |

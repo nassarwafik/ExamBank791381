@@ -68,6 +68,10 @@ const REGISTRY = {
     "qr-login-approve.js": /approval: \{ role: "teacher", subject: String\(auth\.user\.sub\), sid: String\(auth\.user\.sid\)/,
     // Tadris+ QR-3 — «الأجهزة المرتبطة»: the account is the verified session subject (ownerOf); a body `id` only picks among its sessions.
     "session-devices.js": /role: "teacher", subject: String\(auth\.user\.sub\), currentHash: teacherSessionHash\(String\(auth\.user\.sid\)\)/ },
+  // BGR2 — «بجروتي+»: a scope of its own BESIDE tenancy (docs/enterprise-bagrut-bgr-plan.md §4.1). bagrut-scope reads students only
+  // through the module's ONE scope authority; bagrut-mfa touches only the caller's own second factor (the verified session subject).
+  bagrutScoped: { "bagrut-scope.js": /await resolveBagrutScope\(auth\.user,[\s\S]*if \(!scope\.ok\) return scope\.response;[\s\S]*readScopeRoster\(container, scope,/,
+    "bagrut-mfa.js": /const account = bagrutAccountOf\(auth\.user\);\s*if \(!account \|\| account !== String\(auth\.user\.sub\)\) return reply\(403/ },
   operator: ["assignment-index-control.js", "build-bank-2025.js", "classify-bank-batch.js", "classify-question-preview.js", "import-html-exam.js", "inspect-html.js", "storage-status.js"],
   noData: ["ai-exam-composer.js", "ai-question-author.js", "ai-scenario-author.js", "analyze-global-exam-instruction.js", "exam-quality-fix.js",
     "game-number-conversion-preview.js", "generate-question-image.js", "interpret-exam-request.js", "question-ai-action.js",
@@ -75,7 +79,7 @@ const REGISTRY = {
     // D3 — client error / CSP reports: a teacher or student session sends a content-free report that becomes one log line; nothing stored is read.
     "client-error-report.js"]
 };
-const classified = () => [...Object.keys(REGISTRY.classScoped), ...Object.keys(REGISTRY.teacherOwned), ...REGISTRY.sharedByDesign, ...Object.keys(REGISTRY.ownSession), ...REGISTRY.operator, ...REGISTRY.noData];
+const classified = () => [...Object.keys(REGISTRY.classScoped), ...Object.keys(REGISTRY.teacherOwned), ...REGISTRY.sharedByDesign, ...Object.keys(REGISTRY.ownSession), ...Object.keys(REGISTRY.bagrutScoped), ...REGISTRY.operator, ...REGISTRY.noData];
 const source = file => readFileSync(join(FUNCTIONS, file), "utf8");
 
 describe("21G.0 tenancy registry", () => {
@@ -86,7 +90,7 @@ describe("21G.0 tenancy registry", () => {
     expect([...all].sort()).toEqual(teacherEndpoints);
   });
   it("every class-scoped and teacher-owned endpoint carries its tenancy guard", () => {
-    for (const [file, evidence] of [...Object.entries(REGISTRY.classScoped), ...Object.entries(REGISTRY.teacherOwned), ...Object.entries(REGISTRY.ownSession)]) {
+    for (const [file, evidence] of [...Object.entries(REGISTRY.classScoped), ...Object.entries(REGISTRY.teacherOwned), ...Object.entries(REGISTRY.ownSession), ...Object.entries(REGISTRY.bagrutScoped)]) {
       expect({ file, guarded: evidence.test(source(file)) }).toEqual({ file, guarded: true });
     }
   });

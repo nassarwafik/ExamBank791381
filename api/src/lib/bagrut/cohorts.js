@@ -1,0 +1,81 @@
+const crypto = require("crypto");
+const storage = require("../platform-storage");
+const { isSafeId, cleanText } = require("../roster-input");
+const { ACCOUNT_ID_RE } = require("../identity/teacher-token");
+
+// BGR2 — «بجروتي+»: the COHORT, the one document the layer scope is read from (docs/enterprise-bagrut-bgr-plan.md §4.1, §4.2).
+//
+//   platform/bagrut/cohorts/<bc_16hex>.json
+//   { schemaVersion: 1, cohortId, label, graduationYear, schoolId (display only), ruleSetId: null,
+//     homerooms:    [{ classId, addedAt, addedBy }],      // the cohort's homeroom classes — ordinary classes, owned by their teacher
+//     coordinators: [{ accountId, addedAt, addedBy }],    // console teacher accounts that may read the whole layer
+//     status: "active", createdAt, createdBy, updatedAt }
+//   platform/bagrut/homerooms/<classId>.json   { schemaVersion: 1, classId, cohortId }
+//     CREATE-ONLY pointer: a class is the homeroom of at most ONE cohort by construction (two owners' requests cannot both win).
+//     A homeroom counts only when the cohort lists it AND its pointer names that cohort.
+//
+// ONLY THE OWNER writes these documents (functions/owner-bagrut.js: owner session, recent step-up, strict audit before the write).
+// They are read on every request, so removing a coordinator or a homeroom takes effect on the next request. Nothing about the scope
+// lives in a session token, in a teacher account or in a class document: the class and student documents keep their exact shape.
+//
+// A «layer» here is a COHORT (a graduation year): Bagrut grades accumulate over grades 10–12, so the cohort is the stable entity.
+// The school link is presentation only (P4-C): it grants nothing.
+
+const BAGRUT_PREFIX = "platform/bagrut/";
+const COHORT_PREFIX = BAGRUT_PREFIX + "cohorts/";
+const HOMEROOM_PREFIX = BAGRUT_PREFIX + "homerooms/";
+const COHORT_ID_RE = /^bc_[a-f0-9]{16}$/;
+const MAX_LABEL = 80, MAX_HOMEROOMS = 40, MAX_COORDINATORS = 10, MIN_YEAR = 2020, MAX_YEAR = 2100;
+
+const isCohortId = id => typeof id === "string" && COHORT_ID_RE.test(id);
+/** A coordinator is an account the Owner Console issued ("t_" + 16 hex): never the imported shared workspace, never a legacy id. */
+const isCoordinatorAccountId = id => typeof id === "string" && ACCOUNT_ID_RE.test(id);
+const cohortDocName = id => { if (!isCohortId(id)) throw new Error("Invalid cohort id."); return COHORT_PREFIX + id + ".json"; };
+const homeroomPointerName = classId => { if (!isSafeId(classId)) throw new Error("Invalid class id."); return HOMEROOM_PREFIX + classId + ".json"; };
+const newCohortId = () => "bc_" + crypto.randomBytes(8).toString("hex");
+const normalizeCohortLabel = v => cleanText(v).slice(0, MAX_LABEL);
+const validGraduationYear = v => (Number.isInteger(v) && v >= MIN_YEAR && v <= MAX_YEAR ? v : null);
+
+/** Whether a stored document is a cohort this code understands. Anything else is treated as absent by the readers (fail closed). */
+function validCohort(doc, id) {
+  if (!doc || typeof doc !== "object" || doc.schemaVersion !== 1 || doc.cohortId !== id || !isCohortId(id)) return false;
+  if (typeof doc.label !== "string" || !doc.label || validGraduationYear(doc.graduationYear) === null || doc.status !== "active") return false;
+  if (!Array.isArray(doc.homerooms) || !Array.isArray(doc.coordinators)) return false;
+  const classes = doc.homerooms.map(h => h && h.classId), accounts = doc.coordinators.map(c => c && c.accountId);
+  if (!classes.every(isSafeId) || new Set(classes).size !== classes.length) return false;
+  return accounts.every(isCoordinatorAccountId) && new Set(accounts).size === accounts.length;
+}
+
+/** The cohort, or null when it does not exist or is not valid. A storage error propagates (the caller answers 503, never data). */
+async function readCohort(container, id, deps = {}) {
+  if (!isCohortId(id)) return null;
+  const doc = await (deps.downloadJsonOrNull || storage.downloadJsonOrNull)(container, cohortDocName(id));
+  return validCohort(doc, id) ? doc : null;
+}
+
+/** Every valid cohort (there are few: one per graduation year of a school). */
+async function listCohorts(container, deps = {}) {
+  const docs = await (deps.listJson || storage.listJson)(container, COHORT_PREFIX);
+  return docs.filter(d => d && validCohort(d, d.cohortId)).sort((a, b) => a.graduationYear - b.graduationYear || a.cohortId.localeCompare(b.cohortId));
+}
+
+/** Whether `classId` is a homeroom of this cohort RIGHT NOW: listed by the cohort and pointed at by its create-only pointer. */
+async function isHomeroomOf(container, cohort, classId, deps = {}) {
+  if (!isSafeId(classId) || !cohort.homerooms.some(h => h.classId === classId)) return false;
+  const pointer = await (deps.downloadJsonOrNull || storage.downloadJsonOrNull)(container, homeroomPointerName(classId));
+  return Boolean(pointer && pointer.schemaVersion === 1 && pointer.classId === classId && pointer.cohortId === cohort.cohortId);
+}
+
+const isCoordinatorOf = (cohort, accountId) => isCoordinatorAccountId(accountId) && cohort.coordinators.some(c => c.accountId === accountId);
+
+function mutateCohort(container, id, mutate) {
+  return storage.mutateJsonWithRetry(container, cohortDocName(id), current => {
+    if (!validCohort(current, id)) { const e = new Error("COHORT_NOT_FOUND"); e.code = "COHORT_NOT_FOUND"; throw e; }
+    return mutate(current);
+  });
+}
+
+module.exports = {
+  BAGRUT_PREFIX, COHORT_PREFIX, HOMEROOM_PREFIX, COHORT_ID_RE, MAX_HOMEROOMS, MAX_COORDINATORS, isCohortId, isCoordinatorAccountId, cohortDocName,
+  homeroomPointerName, newCohortId, normalizeCohortLabel, validGraduationYear, validCohort, readCohort, listCohorts, isHomeroomOf, isCoordinatorOf, mutateCohort
+};

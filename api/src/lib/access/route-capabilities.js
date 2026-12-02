@@ -135,7 +135,12 @@ const ROUTE_CAPABILITIES = Object.freeze({
   "teacher-analytics.js": { "*": "reports.widget.view" },
   "teacher-analytics-ai.js": { "*": "reports.ai.use" },
   "project-tracker.js": { GET: "projects.tracker.view", "*": "projects.tracker.manage" },
-  "audit-history.js": { "*": "audit.self.view" }
+  "audit-history.js": { "*": "audit.self.view" },
+
+  // BGR2 — «بجروتي+»: what the caller may open, and the layer coordinator's own second factor. The capability is the coarse «is the
+  // module on for this account» layer; WHO may read WHICH students is the module's scope (lib/bagrut/scope.js), in every mode.
+  "bagrut-scope.js": { GET: "bagrut.grades.view", "*": "bagrut.grades.view" },
+  "bagrut-mfa.js": { GET: "bagrut.grades.view", "enrol-start": "bagrut.grades.view", "enrol-confirm": "bagrut.grades.view", stepup: "bagrut.grades.view", "*": "bagrut.grades.view" }
 });
 
 const EXEMPT = Object.freeze({
