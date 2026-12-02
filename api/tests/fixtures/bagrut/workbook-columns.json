@@ -1,0 +1,1099 @@
+{
+ "note": "What each column of the synthetic workbook is. Written by hand from the header texts; BGR4's importer must find the same mapping from the workbook alone.",
+ "sheets": [
+  {
+   "name": "יב 01",
+   "titleCell": "G1",
+   "titleText": "יב 01 מחנכת: מורה לדוגמה א",
+   "titleClass": "יב 01",
+   "weightsRow": 4,
+   "headerRow": 6,
+   "firstDataRow": 7,
+   "lastDataRow": 20,
+   "columns": [
+    {
+     "col": "A",
+     "header": "מס'",
+     "role": "number"
+    },
+    {
+     "col": "B",
+     "header": "ת.ז.",
+     "role": "identity"
+    },
+    {
+     "col": "C",
+     "header": "שם התלמיד",
+     "role": "name"
+    },
+    {
+     "col": "D",
+     "header": "מיפוי זכאות על סמך היכרות את התלמיד",
+     "role": "estimate"
+    },
+    {
+     "col": "E",
+     "header": "היסטוריה (הערכה חיצונית) 1",
+     "role": "q:history.ext1",
+     "weight": 0.35
+    },
+    {
+     "col": "F",
+     "header": "היסטוריה (הערכה חיצונית) 2",
+     "role": "q:history.ext2",
+     "weight": 0.35
+    },
+    {
+     "col": "G",
+     "header": "היסטוריה (הערכה חלופית) 23283",
+     "role": "q:history.alt",
+     "weight": 0.3
+    },
+    {
+     "col": "H",
+     "header": "הסטוריה ",
+     "role": "final:history",
+     "weight": "סופי "
+    },
+    {
+     "col": "I",
+     "header": "אזרחות (הערכה חיצונית)\n1",
+     "role": "q:civics.ext1",
+     "weight": 0.175
+    },
+    {
+     "col": "J",
+     "header": "אזרחות (הערכה חיצונית)\n2",
+     "role": "q:civics.ext2",
+     "weight": 0.175
+    },
+    {
+     "col": "K",
+     "header": "אזרחות (הערכה חיצונית)\n",
+     "role": "q:civics.ext",
+     "weight": 0.35
+    },
+    {
+     "col": "L",
+     "header": "אזרחות (הערכה חלופית) \n",
+     "role": "q:civics.alt",
+     "weight": 0.3
+    },
+    {
+     "col": "M",
+     "header": "אזרחות ",
+     "role": "final:civics",
+     "weight": "סופי"
+    },
+    {
+     "col": "N",
+     "header": "מורשת ",
+     "role": "enteredFinal:heritage",
+     "weight": "סופי "
+    },
+    {
+     "col": "O",
+     "header": "עברית (הערכה חיצונית) - לשון 14371/14377",
+     "role": "q:hebrew.language",
+     "weight": 0.5
+    },
+    {
+     "col": "P",
+     "header": "עברית (הערכה חיצונית) - בע\"פ מתוקשב 14386",
+     "role": "q:hebrew.oral",
+     "weight": 0.2
+    },
+    {
+     "col": "Q",
+     "header": "עברית  (הערכה חלופית) 14383",
+     "role": "q:hebrew.alt",
+     "weight": 0.3
+    },
+    {
+     "col": "R",
+     "header": "עברית ",
+     "role": "final:hebrew",
+     "weight": "סופי "
+    },
+    {
+     "col": "S",
+     "header": "ערבית דקדוק (הערכה חיצונית) 20381",
+     "role": "q:arabic.grammar",
+     "weight": 0.5
+    },
+    {
+     "col": "T",
+     "header": "ערבית ספרות (הערכה חיצונית) 20181",
+     "role": "q:arabic.literature",
+     "weight": 0.2
+    },
+    {
+     "col": "U",
+     "header": "ערבית  (הערכה חלופית) 20383",
+     "role": "q:arabic.alt",
+     "weight": 0.3
+    },
+    {
+     "col": "V",
+     "header": "عربي",
+     "role": "final:arabic3",
+     "weight": "סופי "
+    },
+    {
+     "col": "W",
+     "header": "אנגלית בחינה בעל פה 16385 - 3 יח\"ל",
+     "role": "q:english.oral3",
+     "weight": 0.2
+    },
+    {
+     "col": "X",
+     "header": "אנגלית A - 16381",
+     "role": "q:english.a",
+     "weight": 0.27
+    },
+    {
+     "col": "Y",
+     "header": "אנגלית (הערכה חלופית) B 16383",
+     "role": "q:english.b",
+     "weight": 0.26
+    },
+    {
+     "col": "Z",
+     "header": "אנגלית C - 16382",
+     "role": "q:english.c",
+     "weight": 0.27
+    },
+    {
+     "col": "AA",
+     "header": "אנגלית בחינה בעל פה - 16485/16487 4 יח\"ל",
+     "role": "q:english.oral4",
+     "weight": 0.2
+    },
+    {
+     "col": "AB",
+     "header": "אנגלית (הערכה חלופית) D - 16483",
+     "role": "q:english.d",
+     "weight": 0.26
+    },
+    {
+     "col": "AC",
+     "header": "אנגלית (הערכה חיצונית) E - 16471",
+     "role": "q:english.e",
+     "weight": 0.27
+    },
+    {
+     "col": "AD",
+     "header": "אנגלית (הערכה  חלופית) F - 16583",
+     "role": "q:english.f",
+     "weight": 0.26
+    },
+    {
+     "col": "AE",
+     "header": "אנגלית (הערכה חיצונית) G - 16582",
+     "role": "q:english.g",
+     "weight": 0.27
+    },
+    {
+     "col": "AF",
+     "header": "אנגלית בחינה בעל פה -16585/16587 5 יח\"ל",
+     "role": "q:english.oral5",
+     "weight": 0.2
+    },
+    {
+     "col": "AG",
+     "header": "ENG 3",
+     "role": "final:english3",
+     "weight": "סופי 3 "
+    },
+    {
+     "col": "AH",
+     "header": "ENG 4",
+     "role": "final:english4",
+     "weight": "סופי 4"
+    },
+    {
+     "col": "AI",
+     "header": "ENG 5",
+     "role": "final:english5",
+     "weight": "סופי 5"
+    },
+    {
+     "col": "AJ",
+     "header": "מתמטיקה 3 יח\"ל (הערכה חלופית) 35183",
+     "role": "q:math.35183",
+     "weight": 0.25
+    },
+    {
+     "col": "AK",
+     "header": "מתמטיקה 3 יח\"ל (הערכה חיצונית) 35381",
+     "role": "q:math.35381",
+     "weight": 0.35
+    },
+    {
+     "col": "AL",
+     "header": "מתמטיקה 3 יח\"ל (הערכה חיצונית) 35382",
+     "role": "q:math.35382",
+     "weight": 0.4
+    },
+    {
+     "col": "AM",
+     "header": "סופי 3 מתמטיקה ",
+     "role": "final:math3"
+    },
+    {
+     "col": "AN",
+     "header": "מתמטיקה 4 יח\"ל 35481",
+     "role": "q:math.35481",
+     "weight": 0.65
+    },
+    {
+     "col": "AO",
+     "header": "מתמטיקה 4 יח\"ל 35482",
+     "role": "q:math.35482",
+     "weight": 0.35
+    },
+    {
+     "col": "AP",
+     "header": "סופי 4 מתמטיקה",
+     "role": "final:math4"
+    },
+    {
+     "col": "AQ",
+     "header": "ציון נדרש מערכות תקשוב",
+     "role": "requiredGradeEmpty"
+    },
+    {
+     "col": "AR",
+     "header": "ציון  סופי מערכות תקשוב",
+     "role": "enteredFinal:ict"
+    },
+    {
+     "col": "AS",
+     "header": "מערכות תקשוב (הערכה חיצונית) (791381)",
+     "role": "q:ict.ext",
+     "weight": 0.7
+    },
+    {
+     "col": "AT",
+     "header": "מערכות תקשוב (הערכה חלופית) (791283)",
+     "role": "q:ict.alt",
+     "weight": 0.3
+    },
+    {
+     "col": "AU",
+     "header": "מע' תקשוב סופי ",
+     "role": "final:ict"
+    },
+    {
+     "col": "AV",
+     "header": "פרוייקט מערכות תקשוב - 5 יח\"ל",
+     "role": "q:ict.project",
+     "weight": 1
+    },
+    {
+     "col": "AW",
+     "header": "ציון נדרש מנהל וכלכלה",
+     "role": "requiredGradeEmpty"
+    },
+    {
+     "col": "AX",
+     "header": "ציון  סופימנהל וכלכלה",
+     "role": "enteredFinal:management"
+    },
+    {
+     "col": "AY",
+     "header": "מנהל וכלכלה (הערכה חיצונית) (839381)",
+     "role": "q:management.ext",
+     "weight": 0.7
+    },
+    {
+     "col": "AZ",
+     "header": "מנהל וכלכלה (הערכה חלופית) (839283)",
+     "role": "q:management.alt",
+     "weight": 0.3
+    },
+    {
+     "col": "BA",
+     "header": "מנ' וכלכלה סופי ",
+     "role": "final:management"
+    },
+    {
+     "col": "BB",
+     "header": "השכלה כללית א'",
+     "role": "q:general.a",
+     "weight": 1
+    },
+    {
+     "col": "BC",
+     "header": "השכלה כללית ב'",
+     "role": "q:general.b",
+     "weight": 1
+    },
+    {
+     "col": "BD",
+     "header": "מבוא למדעים",
+     "role": "q:sciences.intro",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "name": "יב 02",
+   "titleCell": "I2",
+   "titleText": "יב 02 מחנכת: מורה לדוגמה ב",
+   "titleClass": "יב 02",
+   "weightsRow": 5,
+   "headerRow": 7,
+   "firstDataRow": 8,
+   "lastDataRow": 21,
+   "columns": [
+    {
+     "col": "A",
+     "header": "מס' ",
+     "role": "number"
+    },
+    {
+     "col": "B",
+     "header": "שם התלמיד",
+     "role": "name"
+    },
+    {
+     "col": "C",
+     "header": "ת.ז.",
+     "role": "identity"
+    },
+    {
+     "col": "D",
+     "header": "מיפוי זכאות על סמך היכרות את התלמיד",
+     "role": "estimate"
+    },
+    {
+     "col": "E",
+     "header": "היסטוריה (הערכה חיצונית) 1",
+     "role": "q:history.ext1",
+     "weight": 0.35
+    },
+    {
+     "col": "F",
+     "header": "היסטוריה (הערכה חיצונית) 2",
+     "role": "q:history.ext2",
+     "weight": 0.35
+    },
+    {
+     "col": "G",
+     "header": "היסטוריה (הערכה חלופית) 23283",
+     "role": "q:history.alt",
+     "weight": 0.3
+    },
+    {
+     "col": "H",
+     "header": "הסטוריה ",
+     "role": "final:history",
+     "weight": "סופי"
+    },
+    {
+     "col": "I",
+     "header": "אזרחות (הערכה חיצונית)\n1",
+     "role": "q:civics.ext1",
+     "weight": 0.175
+    },
+    {
+     "col": "J",
+     "header": "אזרחות (הערכה חיצונית)\n2",
+     "role": "q:civics.ext2",
+     "weight": 0.175
+    },
+    {
+     "col": "K",
+     "header": "אזרחות (הערכה חיצונית)\n35",
+     "role": "q:civics.ext",
+     "weight": 0.35
+    },
+    {
+     "col": "L",
+     "header": "אזרחות (הערכה חלופית) \n",
+     "role": "q:civics.alt",
+     "weight": 0.3
+    },
+    {
+     "col": "M",
+     "header": "אזרחות",
+     "role": "final:civics",
+     "weight": "סופי"
+    },
+    {
+     "col": "N",
+     "header": "מורשת ודת ציון סופי",
+     "role": "enteredFinal:heritage"
+    },
+    {
+     "col": "O",
+     "header": "עברית (הערכה חיצונית) - לשון 14371/14377",
+     "role": "q:hebrew.language",
+     "weight": 0.5
+    },
+    {
+     "col": "P",
+     "header": "עברית (הערכה חיצונית) - בע\"פ מתוקשב 14386",
+     "role": "q:hebrew.oral",
+     "weight": 0.2
+    },
+    {
+     "col": "Q",
+     "header": "עברית  (הערכה חלופית) 14383",
+     "role": "q:hebrew.alt",
+     "weight": 0.3
+    },
+    {
+     "col": "R",
+     "header": "עברית ",
+     "role": "final:hebrew",
+     "weight": 0.6
+    },
+    {
+     "col": "S",
+     "header": "עברית הגבר",
+     "role": "unmapped:hebrew5-component",
+     "weight": 0.4
+    },
+    {
+     "col": "T",
+     "header": "עברית 5",
+     "role": "unmapped:hebrew5-final"
+    },
+    {
+     "col": "U",
+     "header": "ערבית דקדוק (הערכה חיצונית) 20381",
+     "role": "q:arabic.grammar",
+     "weight": 0.5
+    },
+    {
+     "col": "V",
+     "header": "ערבית ספרות (הערכה חיצונית) 20181",
+     "role": "q:arabic.literature",
+     "weight": 0.2
+    },
+    {
+     "col": "W",
+     "header": "ערבית  (הערכה חלופית) 20383",
+     "role": "q:arabic.alt",
+     "weight": 0.3
+    },
+    {
+     "col": "X",
+     "header": "عربي",
+     "role": "final:arabic3",
+     "weight": 0.6
+    },
+    {
+     "col": "Y",
+     "header": "عربي 20271",
+     "role": "q:arabic.20271",
+     "weight": 0.2
+    },
+    {
+     "col": "Z",
+     "header": "عربي 20273",
+     "role": "q:arabic.20273",
+     "weight": 0.2
+    },
+    {
+     "col": "AA",
+     "header": "عربي 5",
+     "role": "final:arabic5"
+    },
+    {
+     "col": "AB",
+     "header": "אנגלית בחינה בעל פה 16385 - 3 יח\"ל",
+     "role": "q:english.oral3",
+     "weight": 0.2
+    },
+    {
+     "col": "AC",
+     "header": "אנגלית A - 16381",
+     "role": "q:english.a",
+     "weight": 0.27
+    },
+    {
+     "col": "AD",
+     "header": "אנגלית (הערכה חלופית) B 16383",
+     "role": "q:english.b",
+     "weight": 0.26
+    },
+    {
+     "col": "AE",
+     "header": "אנגלית C - 16382",
+     "role": "q:english.c",
+     "weight": 0.27
+    },
+    {
+     "col": "AF",
+     "header": "אנגלית בחינה בעל פה - 16485/16487 4 יח\"ל",
+     "role": "q:english.oral4",
+     "weight": 0.2
+    },
+    {
+     "col": "AG",
+     "header": "אנגלית (הערכה חלופית) D - 16483",
+     "role": "q:english.d",
+     "weight": 0.26
+    },
+    {
+     "col": "AH",
+     "header": "אנגלית (הערכה חיצונית) E - 16471",
+     "role": "q:english.e",
+     "weight": 0.27
+    },
+    {
+     "col": "AI",
+     "header": "אנגלית (הערכה  חלופית) F - 16583",
+     "role": "q:english.f",
+     "weight": 0.26
+    },
+    {
+     "col": "AJ",
+     "header": "אנגלית (הערכה חיצונית) G - 16582",
+     "role": "q:english.g",
+     "weight": 0.27
+    },
+    {
+     "col": "AK",
+     "header": "אנגלית בחינה בעל פה -16585/16587 5 יח\"ל",
+     "role": "q:english.oral5",
+     "weight": 0.2
+    },
+    {
+     "col": "AL",
+     "header": "ENG 3",
+     "role": "final:english3"
+    },
+    {
+     "col": "AM",
+     "header": "ENG 4",
+     "role": "final:english4"
+    },
+    {
+     "col": "AN",
+     "header": "ENG 5",
+     "role": "final:english5"
+    },
+    {
+     "col": "AO",
+     "header": "מתמטיקה 3 יח\"ל (הערכה חלופית) 35183",
+     "role": "q:math.35183",
+     "weight": 0.25
+    },
+    {
+     "col": "AP",
+     "header": "מתמטיקה 3 יח\"ל (הערכה חיצונית) 35381",
+     "role": "q:math.35381",
+     "weight": 0.35
+    },
+    {
+     "col": "AQ",
+     "header": "מתמטיקה 3 יח\"ל (הערכה חיצונית) 35382",
+     "role": "q:math.35382",
+     "weight": 0.4
+    },
+    {
+     "col": "AR",
+     "header": "מתמטיקה 3",
+     "role": "final:math3"
+    },
+    {
+     "col": "AS",
+     "header": "מתמטיקה 4 יח\"ל 35481",
+     "role": "q:math.35481",
+     "weight": 0.65
+    },
+    {
+     "col": "AT",
+     "header": "מתמטיקה 4 יח\"ל 35482",
+     "role": "q:math.35482",
+     "weight": 0.35
+    },
+    {
+     "col": "AU",
+     "header": "מתמטיקה 4",
+     "role": "final:math4"
+    },
+    {
+     "col": "AV",
+     "header": "מתמטיקה 5 יח\"ל 35581",
+     "role": "q:math.35581",
+     "weight": 0.6
+    },
+    {
+     "col": "AW",
+     "header": "מתמטיקה 5 יח\"ל 35582",
+     "role": "q:math.35582",
+     "weight": 0.4
+    },
+    {
+     "col": "AX",
+     "header": "מתמטיקה 5",
+     "role": "final:math5"
+    },
+    {
+     "col": "AY",
+     "header": "פיזיקה מכניקה (הערכה חיצונית) (36361)",
+     "role": "q:physics.mechanics",
+     "weight": 0.3
+    },
+    {
+     "col": "AZ",
+     "header": "פיזיקה חשמל (הערכה חיצונית) (36371)",
+     "role": "q:physics.electricity",
+     "weight": 0.25
+    },
+    {
+     "col": "BA",
+     "header": "פיזיקה מעבדת חקר (הערכה חיצונית) (36386)",
+     "role": "q:physics.lab",
+     "weight": 0.15
+    },
+    {
+     "col": "BB",
+     "header": "פיזיקה (הערכה חלופית) (36283)",
+     "role": "q:physics.alt",
+     "weight": 0.3
+    },
+    {
+     "col": "BC",
+     "header": "פיזיקה",
+     "role": "final:physics"
+    },
+    {
+     "col": "BD",
+     "header": "ביולוגיה (הערכה חיצונית) (43381)",
+     "role": "q:biology.ext",
+     "weight": 0.55
+    },
+    {
+     "col": "BE",
+     "header": "ביולוגיה מעבדה (הערכה חיצונית) (43386)",
+     "role": "q:biology.lab",
+     "weight": 0.15
+    },
+    {
+     "col": "BF",
+     "header": "ביולוגיה (הערכה חלופית) (43283)",
+     "role": "q:biology.alt",
+     "weight": 0.3
+    },
+    {
+     "col": "BG",
+     "header": "ביולוגיה ",
+     "role": "final:biology"
+    },
+    {
+     "col": "BH",
+     "header": "מדעי המחשב (הערכה חיצונית) (899381)",
+     "role": "q:cs.ext",
+     "weight": 0.7
+    },
+    {
+     "col": "BI",
+     "header": "מדעי המחשב (הערכה חלופית) (899283)",
+     "role": "q:cs.alt",
+     "weight": 0.3
+    },
+    {
+     "col": "BJ",
+     "header": "מד' מחשב",
+     "role": "final:cs"
+    },
+    {
+     "col": "BK",
+     "header": "פרויקט מדעי המחשב -5 יח\"ל",
+     "role": "q:cs.project",
+     "weight": 1
+    },
+    {
+     "col": "BL",
+     "header": "מדעי בריאות (הערכה חיצונית) (802381)",
+     "role": "q:health.ext",
+     "weight": 0.7
+    },
+    {
+     "col": "BM",
+     "header": "מדעי בריאות (הערכה פנימית)",
+     "role": "q:health.internal",
+     "weight": 0.3
+    },
+    {
+     "col": "BN",
+     "header": "מד' בריאות ",
+     "role": "final:health"
+    },
+    {
+     "col": "BO",
+     "header": "מערכות רפואיות פרוייקט 5 יח\"ל",
+     "role": "q:health.project",
+     "weight": 1
+    },
+    {
+     "col": "BP",
+     "header": "חקלאות - עבודת גמר (הערכה חיצונית)",
+     "role": "q:agriculture.thesis",
+     "weight": "סופי"
+    },
+    {
+     "col": "BQ",
+     "header": "חקלאות תחום בע\"ח (הערכה חיצונית) (46381)",
+     "role": "q:agriculture.animals",
+     "weight": 0.6
+    },
+    {
+     "col": "BR",
+     "header": "חקלאות (הערכה חלופית)",
+     "role": "q:agriculture.alt",
+     "weight": 0.4
+    },
+    {
+     "col": "BS",
+     "header": "חקלאות",
+     "role": "final:agriculture"
+    },
+    {
+     "col": "BT",
+     "header": "השכלה כללית א'",
+     "role": "q:general.a",
+     "weight": 1
+    },
+    {
+     "col": "BU",
+     "header": "השכלה כללית ב'",
+     "role": "q:general.b",
+     "weight": 1
+    },
+    {
+     "col": "BV",
+     "header": "מבוא למדעים",
+     "role": "q:sciences.intro",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "name": "יב 03",
+   "titleCell": "M3",
+   "titleText": "יב 02 מחנך: מורה לדוגמה ג",
+   "titleClass": "יב 02",
+   "weightsRow": 6,
+   "headerRow": 8,
+   "firstDataRow": 9,
+   "lastDataRow": 19,
+   "columns": [
+    {
+     "col": "A",
+     "header": "מס'",
+     "role": "number"
+    },
+    {
+     "col": "B",
+     "header": "ת.ז.",
+     "role": "identity"
+    },
+    {
+     "col": "C",
+     "header": "שם התלמיד",
+     "role": "name"
+    },
+    {
+     "col": "D",
+     "header": "כיתה",
+     "role": "class"
+    },
+    {
+     "col": "E",
+     "header": "מיפוי זכאות על סמך היכרות את התלמיד",
+     "role": "estimate"
+    },
+    {
+     "col": "F",
+     "header": "היסטוריה (הערכה חיצונית) 1",
+     "role": "q:history.ext1",
+     "weight": "יא "
+    },
+    {
+     "col": "G",
+     "header": "היסטוריה (הערכה חיצונית) 2",
+     "role": "q:history.ext2",
+     "weight": 0.35
+    },
+    {
+     "col": "H",
+     "header": "היסטוריה (הערכה חלופית) ",
+     "role": "q:history.alt",
+     "weight": 0.3
+    },
+    {
+     "col": "I",
+     "header": "הסטוריה",
+     "role": "final:history",
+     "weight": "סופי"
+    },
+    {
+     "col": "J",
+     "header": "אזרחות (הערכה חיצונית)\n1",
+     "role": "q:civics.ext1",
+     "weight": 0.175
+    },
+    {
+     "col": "K",
+     "header": "אזרחות (הערכה חיצונית)\n2",
+     "role": "q:civics.ext2",
+     "weight": 0.175
+    },
+    {
+     "col": "L",
+     "header": "אזרחות (הערכה חיצונית)\n35",
+     "role": "q:civics.ext",
+     "weight": 0.35
+    },
+    {
+     "col": "M",
+     "header": "אזרחות (הערכה חלופית) \n",
+     "role": "q:civics.alt",
+     "weight": 0.3
+    },
+    {
+     "col": "N",
+     "header": "אזרחות ",
+     "role": "final:civics",
+     "weight": "סופי"
+    },
+    {
+     "col": "O",
+     "header": "מורשת ודת ציון נדרש",
+     "role": "requiredGradeEmpty"
+    },
+    {
+     "col": "P",
+     "header": "מורשת ודת ציון סופי",
+     "role": "enteredFinal:heritage"
+    },
+    {
+     "col": "Q",
+     "header": "מורשת ודת (הערכה חיצונית) 47181/47281",
+     "role": "q:heritage.ext",
+     "weight": 0.7
+    },
+    {
+     "col": "R",
+     "header": "מורשת ודת (הערכה חלופית) 47183/47283",
+     "role": "q:heritage.alt",
+     "weight": 0.3
+    },
+    {
+     "col": "S",
+     "header": "עברית (הערכה חיצונית) - לשון 14371/14377",
+     "role": "q:hebrew.language",
+     "weight": 0.5
+    },
+    {
+     "col": "T",
+     "header": "עברית (הערכה חיצונית) - בע\"פ מתוקשב 14386",
+     "role": "q:hebrew.oral",
+     "weight": 0.2
+    },
+    {
+     "col": "U",
+     "header": "עברית  (הערכה חלופית) 14383",
+     "role": "q:hebrew.alt",
+     "weight": 0.3
+    },
+    {
+     "col": "V",
+     "header": "עברית",
+     "role": "final:hebrew"
+    },
+    {
+     "col": "W",
+     "header": "ערבית דקדוק (הערכה חיצונית) 20381",
+     "role": "q:arabic.grammar",
+     "weight": 0.5
+    },
+    {
+     "col": "X",
+     "header": "ערבית ספרות (הערכה חיצונית) 20181",
+     "role": "q:arabic.literature",
+     "weight": 0.2
+    },
+    {
+     "col": "Y",
+     "header": "ערבית  (הערכה חלופית) 20383",
+     "role": "q:arabic.alt",
+     "weight": 0.3
+    },
+    {
+     "col": "Z",
+     "header": "عربي",
+     "role": "final:arabic3"
+    },
+    {
+     "col": "AA",
+     "header": "אנגלית בחינה בעל פה 16385 - 3 יח\"ל",
+     "role": "q:english.oral3",
+     "weight": 0.2
+    },
+    {
+     "col": "AB",
+     "header": "אנגלית A - 16381",
+     "role": "q:english.a",
+     "weight": 0.27
+    },
+    {
+     "col": "AC",
+     "header": "אנגלית (הערכה חלופית) B 16383",
+     "role": "q:english.b",
+     "weight": 0.26
+    },
+    {
+     "col": "AD",
+     "header": "אנגלית C - 16382",
+     "role": "q:english.c",
+     "weight": 0.27
+    },
+    {
+     "col": "AE",
+     "header": "אנגלית בחינה בעל פה - 16485/16487 4 יח\"ל",
+     "role": "q:english.oral4",
+     "weight": 0.2
+    },
+    {
+     "col": "AF",
+     "header": "אנגלית (הערכה חלופית) D - 16483",
+     "role": "q:english.d",
+     "weight": 0.26
+    },
+    {
+     "col": "AG",
+     "header": "אנגלית (הערכה חיצונית) E - 16471",
+     "role": "q:english.e",
+     "weight": 0.27
+    },
+    {
+     "col": "AH",
+     "header": "אנגלית (הערכה  חלופית) F - 16583",
+     "role": "q:english.f",
+     "weight": 0.26
+    },
+    {
+     "col": "AI",
+     "header": "אנגלית (הערכה חיצונית) G - 16582",
+     "role": "q:english.g",
+     "weight": 0.27
+    },
+    {
+     "col": "AJ",
+     "header": "אנגלית בחינה בעל פה -16585/16587 5 יח\"ל",
+     "role": "q:english.oral5",
+     "weight": 0.2
+    },
+    {
+     "col": "AK",
+     "header": "ENG 3",
+     "role": "final:english3"
+    },
+    {
+     "col": "AL",
+     "header": "ENG 4",
+     "role": "final:english4"
+    },
+    {
+     "col": "AM",
+     "header": "ENG 5",
+     "role": "final:english5"
+    },
+    {
+     "col": "AN",
+     "header": "מתמטיקה 3 יח\"ל (הערכה חלופית) 35183",
+     "role": "q:math.35183",
+     "weight": 0.25
+    },
+    {
+     "col": "AO",
+     "header": "מתמטיקה 3 יח\"ל (הערכה חיצונית) 35381",
+     "role": "q:math.35381",
+     "weight": 0.35
+    },
+    {
+     "col": "AP",
+     "header": "מתמטיקה 3 יח\"ל (הערכה חיצונית) 35382",
+     "role": "q:math.35382",
+     "weight": 0.4
+    },
+    {
+     "col": "AQ",
+     "header": "מתמטיקה 3",
+     "role": "final:math3"
+    },
+    {
+     "col": "AR",
+     "header": "מתמטיקה 4 יח\"ל 35481",
+     "role": "q:math.35481",
+     "weight": 0.65
+    },
+    {
+     "col": "AS",
+     "header": "מתמטיקה 4 יח\"ל 35482",
+     "role": "q:math.35482",
+     "weight": 0.35
+    },
+    {
+     "col": "AT",
+     "header": "מתמטיקה 4",
+     "role": "final:math4"
+    },
+    {
+     "col": "AU",
+     "header": "ציון  נדרש חקלאות",
+     "role": "requiredGradeEmpty"
+    },
+    {
+     "col": "AV",
+     "header": "ציון סופי חקלאות",
+     "role": "final:agriculture"
+    },
+    {
+     "col": "AW",
+     "header": "חקלאות תחום בע\"ח (הערכה חיצונית) (46381)",
+     "role": "q:agriculture.animals",
+     "weight": 0.6
+    },
+    {
+     "col": "AX",
+     "header": "חקלאות (הערכה חלופית)",
+     "role": "q:agriculture.alt",
+     "weight": 0.4
+    },
+    {
+     "col": "AY",
+     "header": "חקלאות עבודת גמר 5 יח\"ל (46589)",
+     "role": "q:agriculture.thesis",
+     "weight": 1
+    },
+    {
+     "col": "AZ",
+     "header": "השכלה כללית א'",
+     "role": "q:general.a",
+     "weight": 1
+    },
+    {
+     "col": "BA",
+     "header": "השכלה כללית ב'",
+     "role": "q:general.b",
+     "weight": 1
+    },
+    {
+     "col": "BB",
+     "header": "מבוא למדעים",
+     "role": "q:sciences.intro",
+     "weight": 1
+    }
+   ]
+  }
+ ]
+}
