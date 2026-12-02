@@ -4,10 +4,11 @@
 |---|---|---|
 | BGR0 — وثيقة التصميم | مدموجة في 2026-12-02 (`b7883d5a`) | nassarwafik/ExamBank791381#823 |
 | BGR1 — المحرّك والقواعد والملف الوهمي | مدموجة في 2026-12-02 (`682dbfd8`) (§15) | nassarwafik/ExamBank791381#824 |
-| BGR2 — النطاق والهوية | منفَّذة، بانتظار المراجعة المستقلة (§16) | — |
-| BGR3 – BGR8 | لم تبدأ | — |
+| BGR2 — النطاق والهوية | مدموجة في 2026-12-02 (`95cd596b`) (§16) | nassarwafik/ExamBank791381#825 |
+| BGR3 — السجلات والتدقيق والـAPI | منفَّذة، بانتظار المراجعة المستقلة (§17) | — |
+| BGR4 – BGR8 | لم تبدأ | — |
 
-الجدول التالي رأس مرحلة BGR0 كما كُتب عندها. ما نفّذته كل مرحلة وما خالفت فيه هذه الخطة في قسمها (§15، §16).
+الجدول التالي رأس مرحلة BGR0 كما كُتب عندها. ما نفّذته كل مرحلة وما خالفت فيه هذه الخطة في قسمها (§15، §16، §17).
 
 | البند | القيمة |
 |---|---|
@@ -826,3 +827,135 @@ SHA-256. **التشغيل الأول: 31 / 32، ونجت M15** (مستند فو�
 | M30 | the shared workspace account can be made a coordinator | KILLED | scope-bgr2 › a coordinator is a console teacher account; the enrolment code i… |
 | M31 | removing a homeroom leaves its pointer (the class stays bound) | KILLED | scope-bgr2 › a homeroom is an existing class with a console teacher as its st… |
 | M32 | the module's capability enters the teaching presets | KILLED | scope-bgr2 › R6 — in the enforce mode the capability is asked first; with it,… |
+
+---
+
+## 17. BGR3 — السجلات والتدقيق والـAPI (منفَّذة)
+
+| البند | القيمة |
+|---|---|
+| Baseline | `origin/main` = `95cd596b14339db7db6a5755bdaa3293a7b1cd9b` (دمج #825) |
+| الفرع | `claude/eager-cray-p9x43v`، بالاستثناء نفسه من تسمية `AGENTS.md` §5 |
+| النطاق | سجل الطالب، سجل التغييرات والتراجع، مجموعات القواعد والمواعيد، ثلاثة مسارات، خمس قدرات، والإعدادان الجاهزان. **لا استيراد، لا مسار للطالب، لا شاشة** |
+| تغيير في سلوك المنتج | ثلاثة مسارات API وخمس قدرات وإعدادان جاهزان. لا يتغيّر شيء لأي معلّم أو طالب: بلا فوج ومجموعة قواعد مفعَّلة، لا يُكتب شيء |
+
+### 17.1 ما أُضيف
+
+| الملف | الغرض |
+|---|---|
+| `api/src/lib/bagrut/rulesets.js` | مجموعات قواعد الفوج (مسودة ← منشورة مجمَّدة)، المجموعة المفعَّلة، ومواعيد الامتحانات. الفحص للمحرّك |
+| `api/src/lib/bagrut/records.js` | سجل الطالب، الكتابة المسجَّلة قبل وقوعها، سجل التغييرات، التراجع، ونتائج المحرّك |
+| `api/src/functions/bagrut-records.js` | قائمة النطاق، بطاقة الطالب، حفظ العلامات والتقدير والملاحظة والمسار، وحذف علامة |
+| `api/src/functions/bagrut-history.js` | سجل التغييرات والتراجع |
+| `api/src/functions/bagrut-rules.js` | قراءة القواعد، المسودة، النشر، التفعيل، المواعيد |
+| `api/src/lib/bagrut/scope.js` | أُضيف `readScopeStudent` وإسقاط بطاقة الطالب (فيه رقم الهوية، ق4) |
+| `capabilities.js`، `presets.js`، `route-capabilities.js` | خمس قدرات، الإعدادان `bagrut-layer-coordinator@1` و`bagrut-homeroom-teacher@1`، وإعلان المسارات |
+| حرّاس قائمون وُسِّعوا | سجل العزل (المسارات الثلاثة)، وحارس الاحتفاظ بالتدقيق (بادئة تغييرات القسم)، والمسح التفاضلي (§17.3) |
+| الاختبارات | `api/tests/bagrut-records-bgr3.test.js` (23)، وإضافة إلى `bagrut-tenancy-differential-bgr2.test.js` (صار 4) |
+| `scripts/mutate-bgr3.mjs` | حملة الطفرات (§17.5) |
+
+**المستندات** (كلها تحت `platform/bagrut/data/<cohortId>/`، كما قالت ن4):
+
+| المستند | الاسم | الكتابة |
+|---|---|---|
+| إعدادات الفوج | `settings.json` | المجموعة المفعَّلة والمواعيد؛ CAS مع `rev` |
+| مجموعة قواعد | `rulesets/<rs_…>.json` | المسودة بـCAS؛ المنشورة لا تُكتب ثانية أبدًا |
+| سجل الطالب | `students/<userId>.json` | CAS على الـETag، وحارس `expectedRev` من العميل |
+| حدث تغيير | `changes/<طابع معكوس>-<ch_…>.json` | إنشاء فقط، لا يُعدَّل ولا يُحذف |
+| علامة «لم يُطبَّق» | `void/<changeId>.json` | لتغيير سُجِّل ولم يقع |
+
+### 17.2 الكتابة: مسجَّلة قبل وقوعها
+
+لكل طالب في طلب الحفظ:
+
+1. قراءة السجل ومطابقة `expectedRev`. المختلف يُرفض (`BAGRUT_STALE`) ولا يُكتب فوقه.
+2. تطبيق العمليات على نسخة، والمحرّك يقرأ كل استمارة كما ستصير: ما لا يقرؤه بيقين يُرفض ولا يُخزَّن. عملية واحدة مرفوضة
+   ترفض حفظ الطالب كله.
+3. **كتابة أحداث التغيير** (إنشاء فقط)، ثم **حدث في سجل المنصة بلا أي قيمة**. فشل أيٍّ منهما: `503` والسجل لم يتغيّر.
+4. كتابة السجل بشرط الـETag. خسر السباق: `BAGRUT_STALE`، وتُعلَّم أحداثه «لم يُطبَّق»، ويُضاف `.not-applied` لسجل المنصة.
+
+التغيير مطبَّق إذا ذكره سجل الطالب. بطاقة الطالب تعرض تاريخه من قائمته، والقائمة العامة تعرض كل حدث مع علامة مطبَّق أو لا.
+
+### 17.3 ما يثبته
+
+| البند | النتيجة |
+|---|---|
+| قبول BGR5 على مستوى الـAPI | إدخال المربّية يظهر للمركّز فورًا باسمها ووقته، والمحرّك يجيب: مثال الموجز (42 مع 85 → 55 نجاح)، ومادة ناقصة `incomplete` بلا صفر |
+| «كل كتابة علامة تسجّل حدث تدقيق» | فشل حدث التغيير أو حدث المنصة: `503` والسجل لم يتغيّر. حدث المنصة يحمل معرّفات وأنواعًا فقط |
+| لا كتابة فوق تعديل أحدث | `expectedRev` قديم يُرفض؛ وكتابة تسبق في منتصف الطلب تُكشف بالـETag ولا يضيع تعديلها |
+| ما لا يقرؤه المحرّك لا يُخزَّن | 101، سالب، كسر، نص، حالة مجهولة، قيمة بجانب «חסם»، مجين بلا قاعدة: كلها مرفوضة والتخزين لم يتغيّر |
+| الحذف والتراجع | الحذف للمركّز وبعامل ثانٍ خلال 10 دقائق، والمحاولة تبقى في السجل. التراجع تغيير جديد، يُرفض إن عُدّلت القيمة بعده، ولا ينقص سجل التغييرات أبدًا |
+| القواعد | مجموعة فيها خطأ لا تُخزَّن؛ فيها «غير مؤكَّد» لا تُنشر؛ المنشورة لا تتغيّر بايتًا بعد تفعيل غيرها؛ النشر والتفعيل بعامل ثانٍ خلال 10 دقائق |
+| رفض لكل مسار ودور (§7) | المربّية على صف آخر أو على الطبقة، معلّمة بكل القدرات وبلا نطاق، مركّز بلا عامل ثانٍ في جلسته: مرفوضون، والتخزين لم يتغيّر. المربّون لا يحذفون ولا يتراجعون ولا يغيّرون القواعد |
+| وضع `enforce` | كل فعل يسأل قدرته: مركّز بالنطاق يحمل إعداد المربّي يُرفض بالقدرة في الحذف والتراجع والقواعد |
+| **§4.8 — لا قراءة من خارج القسم** | في المسح التفاضلي: **لا مسار قائم، ومنها مسارات الذكاء الاصطناعي، يقرأ أي مستند للقسم أو يسرد بادئة تحويه** (أكثر من 250 نداءً). وضابط: مسار القسم نفسه يقرؤها فعلًا، فالرصد يرى القراءة |
+| القاعدة 2 | لا مسار ولا مكتبة في القسم يقرّب أو يزن أو يقارن بعلامة نجاح: فحص ثابت. كل نتيجة من المحرّك المترجَم |
+| السجلات التشغيلية | كل مسار يسجّل حدث الخطأ واسم الفعل فقط: فحص ثابت |
+
+### 17.4 ما خالفت فيه BGR3 هذه الخطة
+
+| # | الموضوع | ما نُفِّذ ولماذا |
+|---|---|---|
+| س1 | ترتيب الكتابة (§4.6) | حدث سجل المنصة يُكتب **قبل** السجل، لا بعده. الخطة وضعته ثالثًا وقالت إن فشله يمنع التغيير، وهذا لا يستقيم إلا إذا سبق الكتابة |
+| س2 | المجموعة المفعَّلة والمواعيد (§4.5) | في مستند `settings.json` يكتبه المركّز، لا في مستند الفوج: مستند الفوج يكتبه المالك وحده ومنه يُقرأ النطاق. حقل `ruleSetId` في مستند الفوج غير مستعمل |
+| س3 | مربٍّ يطلب فعلًا للمركّز | `404` كأي متصل آخر، لا رمز خاص |
+| س4 | التراجع عن إدخال أول | يزيل المحاولة من السجل، وتبقى في سجل التغييرات. «كل المحاولات تبقى» قائمة للإعادات والحذف |
+| س5 | الإعدادان الجاهزان | أُضيفا الآن (كما وعدت ن1) بقدرات مسمّاة بالاسم. قدرتا الاستيراد والتقارير ستكونان نسخة 2 يوزّعها المالك |
+| س6 | قائمة «آخر التغييرات» | تقرأ أحدث 500 حدث وتصفّيها لطلاب النطاق، وتعيد 100. فهرس خاص يُبنى إن أثبت القياس الحاجة (BGR7) |
+| س7 | اختبار §4.8 السلوكي | بدل تبديل المزوّد بمسجِّل: رصد كل قراءة تخزين في مسح كل المسارات القائمة. ما لا يُقرأ لا يصل مزوّدًا |
+| س8 | نشر البذرة | البذرة لا تُنشر قبل أن يحدّد المركّز وحدات المواد التي تركها الموجز (ق-م9) |
+| س9 | رقم الهوية | في بطاقة الطالب فقط، للنطاقين (المربّي يراه أصلًا في إدارة طلابه). لا يظهر في أي قائمة |
+
+### 17.5 إثبات الطفرات
+
+`node scripts/mutate-bgr3.mjs`: كل طفرة تزرع خللًا واحدًا وتشغّل ملف اختبار المرحلة واختبار النطاق. **التشغيل الأول: 38 / 40.**
+
+- **M15** (إعادة حفظ القيمة نفسها تسجّل تغييرًا): نقص في الاختبار، فقد كان يعيد الحفظ في اللحظة نفسها وبالفاعل نفسه. قُوّي
+  ليعيده لاحقًا وبفاعل آخر.
+- **M16** (فحص أن التغيير للطالب المطلوب داخل المكتبة): فحص لا يصله أي مسار، لأن المسار يمرّر طالب التغيير نفسه. **حُذف الفحص
+  الزائد**، ووُضعت الطفرة على الفحص الحقيقي في المسار (طالب التغيير ما زال في النطاق) مع اختبار له.
+
+**النتيجة النهائية: 40 / 40 KILLED**، ولا TIMEOUT، وكل ملف استُعيد بايتًا ببايت.
+
+| # | الخلل المزروع | النتيجة | قتله |
+|---|---|---|---|
+| M1 | a grade is written with no change document | KILLED | records-bgr3 › the homeroom teacher's entry is applied at once, the engine answ… |
+| M2 | a grade is written with no platform audit event | KILLED | records-bgr3 › EVERY write is recorded before it happens, and the platform audi… |
+| M3 | a failed record of the change does not stop the write | KILLED | records-bgr3 › EVERY write is recorded before it happens, and the platform audi… |
+| M4 | a stale client revision is accepted | KILLED | records-bgr3 › a record that changed since the client read it is refused, never… |
+| M5 | the record is written unconditionally (a lost update) | KILLED | records-bgr3 › a record that changed since the client read it is refused, never… |
+| M6 | an entry the engine cannot read is stored | KILLED | records-bgr3 › what the engine cannot read is refused and never stored; a missi… |
+| M7 | deleting a grade removes the attempt from the record | KILLED | records-bgr3 › deleting a grade is the coordinator's, with a second factor of t… |
+| M8 | a revert overwrites a value edited after the change | KILLED | records-bgr3 › a value edited after the change is not reverted over (409); a ch… |
+| M9 | a change that never applied can be reverted | KILLED | records-bgr3 › a value edited after the change is not reverted over (409); a ch… |
+| M10 | a change that lost the write race is not marked void | KILLED | records-bgr3 › a record that changed since the client read it is refused, never… |
+| M11 | the platform audit event carries the grade values | KILLED | records-bgr3 › EVERY write is recorded before it happens, and the platform audi… |
+| M12 | the change document does not keep the value it replaced | KILLED | records-bgr3 › editing an attempt keeps the old value in the change; saving the… |
+| M13 | a questionnaire outside the cohort's rules is accepted | KILLED | records-bgr3 › what the engine cannot read is refused and never stored; a missi… |
+| M14 | a homeroom teacher's change log shows other classes | KILLED | records-bgr3 › the change log: a homeroom teacher sees her class only; revertin… |
+| M15 | saving the same value again records a change | KILLED | records-bgr3 › editing an attempt keeps the old value in the change; saving the… |
+| M16 | a change of a student who is no longer in the scope can be reverted | KILLED | records-bgr3 › a value edited after the change is not reverted over (409); a ch… |
+| M17 | a published rule set can be edited | KILLED | records-bgr3 › a PUBLISHED rule set is never written again: changing the rules … |
+| M18 | a rule set with unconfirmed facts is published | KILLED | records-bgr3 › a draft starts from the seed; a set with an error is never store… |
+| M19 | a rule set with an error is stored | KILLED | records-bgr3 › a draft starts from the seed; a set with an error is never store… |
+| M20 | a draft can be activated | KILLED | records-bgr3 › a draft starts from the seed; a set with an error is never store… |
+| M21 | a stale settings revision is accepted | KILLED | records-bgr3 › a PUBLISHED rule set is never written again: changing the rules … |
+| M22 | a stale draft revision is accepted | KILLED | records-bgr3 › a draft starts from the seed; a set with an error is never store… |
+| M23 | an exam date that is not a calendar day is accepted | KILLED | records-bgr3 › exam sessions: calendar days, questionnaires of the active rule … |
+| M24 | an exam of a questionnaire outside the active rules is accepted | KILLED | records-bgr3 › exam sessions: calendar days, questionnaires of the active rule … |
+| M25 | a save reaches a student outside the caller's scope | KILLED | records-bgr3 › records: each role reads and writes only its own students |
+| M26 | a homeroom teacher can delete a grade | KILLED | records-bgr3 › deleting a grade is the coordinator's, with a second factor of t… |
+| M27 | deleting a grade needs no recent second factor | KILLED | records-bgr3 › deleting a grade is the coordinator's, with a second factor of t… |
+| M28 | a save may carry a delete or a restore | KILLED | records-bgr3 › what the engine cannot read is refused and never stored; a missi… |
+| M29 | a homeroom teacher can revert a change | KILLED | records-bgr3 › the change log: a homeroom teacher sees her class only; revertin… |
+| M30 | reverting needs no recent second factor | KILLED | records-bgr3 › the change log: a homeroom teacher sees her class only; revertin… |
+| M31 | a homeroom teacher can change the rules | KILLED | records-bgr3 › both scopes read the rules; only the layer coordinator changes t… |
+| M32 | publishing and activating need no recent second factor | KILLED | records-bgr3 › publishing and activating need a second-factor check of the last… |
+| M33 | a rules change goes on when its audit record cannot be written | KILLED | records-bgr3 › every rules change is recorded BEFORE it happens: no record, no … |
+| M34 | a refused rules change is left in the log as if it happened | KILLED | records-bgr3 › every rules change is recorded BEFORE it happens: no record, no … |
+| M35 | the list of a layer carries the identity number | KILLED | records-bgr3 › records: each role reads and writes only its own students |
+| M36 | the card of a student outside the scope is served | KILLED | records-bgr3 › records: each role reads and writes only its own students |
+| M37 | the homeroom preset can delete grades | KILLED | records-bgr3 › in the enforce mode each action asks its own capability; the hom… |
+| M38 | deleting a grade asks only the edit capability | KILLED | records-bgr3 › in the enforce mode each action asks its own capability; the hom… |
+| M39 | reverting asks only the history-view capability | KILLED | records-bgr3 › in the enforce mode each action asks its own capability; the hom… |
+| M40 | publishing rules asks only the view capability | KILLED | records-bgr3 › in the enforce mode each action asks its own capability; the hom… |

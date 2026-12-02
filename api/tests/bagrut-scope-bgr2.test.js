@@ -257,7 +257,8 @@ describe("BGR2 — the scope decision (bagrut-scope), in every access mode", () 
     expect(names(r)).toEqual([["cA", ["s101", "s102", "s301"]]]);
     expect(r.jsonBody.homerooms[0].students[0]).toEqual({ userId: "s101", displayName: "طالب تجريبي 101", classId: "cA" });
     const text = JSON.stringify(r.jsonBody);
-    for (const canary of ["HASH-CANARY", "SALT-CANARY", "identityNumber", "000000", "passwordHash", "sharedClasses", "ownerId"]) expect([canary, text.includes(canary)]).toEqual([canary, false]);
+    for (const canary of ["HASH-CANARY", "SALT-CANARY", "identityNumber", "passwordHash", "sharedClasses", "ownerId"]) expect([canary, text.includes(canary)]).toEqual([canary, false]);
+    expect((text.match(/(?<!\d)000000\d{3}(?!\d)/) || [null])[0]).toBe(null);   // a whole identity number (never a bare run of zeros: ids are random hex)
     expect(Object.keys(bagrutStudentView({ userId: "u", displayName: "n", identityNumber: "000000001", passwordHash: "x" }, "c"))).toEqual(["userId", "displayName", "classId"]);
   });
   it("R1 — a teacher with EVERY capability and no scope gets nothing: 404 everywhere, an empty list, storage untouched", async () => {

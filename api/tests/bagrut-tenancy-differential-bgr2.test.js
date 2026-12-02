@@ -40,9 +40,20 @@ const { mfaDocName } = require("../src/lib/identity/teacher-mfa.js");
 
 const ALIA = "t_00000000000000a1", CARMEL = "t_00000000000000c1";
 const COHORT = "bc_00000000000000aa";
-const CANARIES = ["CANARY-CLASS-ALIA", "CANARY-STUDENT-ALIA", "CANARY-ASSIGNMENT-ALIA", "CANARY-EXAM-ALIA"];
+const CANARIES = ["CANARY-CLASS-ALIA", "CANARY-STUDENT-ALIA", "CANARY-ASSIGNMENT-ALIA", "CANARY-EXAM-ALIA", "CANARY-BAGRUT-NOTE"];
+// The module's storage: nothing outside the module may read a document under these, nor list a prefix that contains them.
+const MODULE_STORAGE = ["platform/bagrut/", "platform/accounts/teacher-mfa/"];
+const touchesModule = name => MODULE_STORAGE.some(prefix => name.startsWith(prefix) || prefix.startsWith(name));
+/** Records every blob name read or written and every prefix listed through the container, from now on. */
+function watchStorage(container) {
+  const seen = [];
+  for (const method of ["getBlobClient", "getBlockBlobClient"]) { const real = container[method].bind(container); container[method] = (name, ...rest) => { seen.push(String(name)); return real(name, ...rest); }; }
+  const list = container.listBlobsFlat.bind(container);
+  container.listBlobsFlat = (options, ...rest) => { seen.push(String((options && options.prefix) || "")); return list(options, ...rest); };
+  return seen;
+}
 const NOW = Date.UTC(2026, 11, 2, 9, 0, 0);
-const MODULE_FILES = new Set(["bagrut-scope.js", "bagrut-mfa.js"]);
+const MODULE_FILES = { has: file => /^bagrut-/.test(file) };   // the module's own routes are not «existing» routes
 // The same non-teacher registrations the P9-B1 sweep names (they read no teacher token).
 const NOT_A_TEACHER_ENDPOINT = new Set(["codingGradeCallback", "codingGradingSweep", "simulatorRuntime", "meshAssetRuntime"]);
 
@@ -86,6 +97,9 @@ function world(kind) {
   if (kind === "granted") {
     mem.setJson(cohortDocName(COHORT), { schemaVersion: 1, cohortId: COHORT, label: "طبقة تجريبية", graduationYear: 2027, schoolId: null, ruleSetId: null, homerooms: [{ classId: "cA", addedAt: "x", addedBy: "owner" }], coordinators: [{ accountId: CARMEL, addedAt: "x", addedBy: "owner" }], status: "active", createdAt: "x", createdBy: "owner", updatedAt: "x" });
     mem.setJson(homeroomPointerName("cA"), { schemaVersion: 1, classId: "cA", cohortId: COHORT });
+    // BGR3 — the cohort's data too: settings, a rule set and a student record with a staff note (docs/enterprise-bagrut-bgr-plan.md §4.8).
+    mem.setJson("platform/bagrut/data/" + COHORT + "/settings.json", { schemaVersion: 1, cohortId: COHORT, rev: 1, ruleSetId: null, sessions: [] });
+    mem.setJson("platform/bagrut/data/" + COHORT + "/students/sA1.json", { schemaVersion: 1, cohortId: COHORT, studentId: "sA1", rev: 1, plan: { trackId: null, subjects: [], schoolItemsDone: [] }, grades: { "ict.ext": [{ attemptId: "at_1", status: "graded", exam: 91 }] }, estimate: "chance", staffNote: "CANARY-BAGRUT-NOTE", changeKeys: [] });
     mem.setJson(mfaDocName(CARMEL), { schemaVersion: 1, accountId: CARMEL, enrolment: null, pending: null, totp: { sealed: { v: 1, iv: "x", tag: "x", ct: "x" }, lastUsedStep: 1, enrolledAt: "x" }, recoveryCodes: [], stepUps: [{ sidHash: teacherSessionHash(sid), atMs: NOW }], failures: { count: 0, lockedUntilMs: 0 } });
   }
   return token;
@@ -133,7 +147,7 @@ describe("BGR2 R12 — the layer scope changes the answer of no existing route",
   it("every existing teacher route, every action, GET and POST: the same answer with and without the scope, and never ALIA's data", async () => {
     const files = new Set(swept().map(r => r.file));
     expect(Object.keys(ROUTE_CAPABILITIES).filter(f => !MODULE_FILES.has(f) && !files.has(f))).toEqual([]);   // the whole inventory
-    const different = [], leaking = [];
+    const different = [], leaking = [], reading = [];
     let calls = 0;
     for (const reg of swept()) {
       for (const key of Object.keys(ROUTE_CAPABILITIES[reg.file])) {
@@ -141,9 +155,12 @@ describe("BGR2 R12 — the layer scope changes the answer of no existing route",
           const answers = {};
           for (const kind of ["plain", "granted"]) {
             const token = world(kind);
+            const seen = kind === "granted" ? watchStorage(mem.container) : [];
             let r;
             try { r = await reg.handler(request(method, reg.route, actionOf(key), token), { invocationId: "bgr2-differential" }); } catch (e) { r = { status: "threw: " + e.message }; }
             answers[kind] = shape(r);
+            const touched = seen.filter(touchesModule);
+            if (touched.length) reading.push(reg.file + " [" + reg.name + "] " + method + " " + key + " → " + [...new Set(touched)].join(", "));
           }
           const label = reg.file + " [" + reg.name + "] " + method + " " + key;
           if (answers.plain !== answers.granted) different.push(label + "\n    plain:   " + answers.plain.slice(0, 300) + "\n    granted: " + answers.granted.slice(0, 300));
@@ -154,8 +171,22 @@ describe("BGR2 R12 — the layer scope changes the answer of no existing route",
     }
     expect(different).toEqual([]);
     expect(leaking).toEqual([]);
+    // BGR3 (§4.8) — no existing route, the AI routes among them, reads or lists ANY document of the module: what is never read
+    // cannot reach a provider, a report or another teacher's page.
+    expect(reading).toEqual([]);
     expect(calls).toBeGreaterThan(250);
   }, 120000);
+
+  it("the storage watch can see a read: the module's own route does read the module's documents", async () => {
+    const token = world("granted");
+    const seen = watchStorage(mem.container);
+    const reg = registrations.find(r => r.name === "bagrutRecords");
+    const url = new URL("https://x.invalid/api/bagrut-records?cohortId=" + COHORT + "&scope=layer&studentId=sA1");
+    const r = await reg.handler({ method: "GET", url: url.href, query: url.searchParams, params: {}, headers: { get: k => ({ "x-builder-token": token })[String(k).toLowerCase()] ?? null }, json: async () => ({}) }, { invocationId: "bgr3" });
+    expect([r.status, JSON.stringify(r.jsonBody).includes("CANARY-BAGRUT-NOTE")]).toEqual([200, true]);
+    expect(seen.filter(touchesModule).length).toBeGreaterThan(2);
+    expect([touchesModule("platform/"), touchesModule("platform/users/sA1.json"), touchesModule("platform/bagrut/data/x/students/s.json"), touchesModule("platform/accounts/teachers/t.json")]).toEqual([true, false, true, false]);
+  });
 
   it("the sweep can see a difference: the SAME requests by the class's owner do carry her data", async () => {
     // A control for the comparison itself — if the requests reached nothing, «the same answer» would prove nothing.

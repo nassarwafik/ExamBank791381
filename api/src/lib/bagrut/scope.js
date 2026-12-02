@@ -88,6 +88,26 @@ function bagrutStudentView(student, classId) {
 }
 
 /**
+ * The student CARD's projection (BGR3, owner decision 4): the list's fields plus the identity number, shown on one student's card —
+ * never in a list of the layer. Built here and nowhere else.
+ */
+function bagrutStudentCardView(student, classId) {
+  return { ...bagrutStudentView(student, classId), identityNumber: String(student.identityNumber || "") };
+}
+
+/**
+ * ONE student of the scope → { student, classId } (the student's document and the scope class the student is in), or null when
+ * the student is not a member of any class of the scope — «not yours» and «does not exist» are the same answer.
+ */
+async function readScopeStudent(container, scope, studentId, deps = {}) {
+  if (!isSafeId(studentId)) return null;
+  const student = await (deps.downloadJsonOrNull || storage.downloadJsonOrNull)(container, USER_PREFIX + studentId + ".json");
+  if (!student || student.role !== "student" || String(student.userId || "") !== studentId) return null;
+  const classId = scope.classIds.find(id => isStudentInClass(student, id));
+  return classId ? { student, classId } : null;
+}
+
+/**
  * The students of the scope's classes. The class document's `studentIds` is only a list of CANDIDATES (it is an index, never an
  * authority — lib/class-roster-index.js): each candidate's own document decides, with the platform's one membership predicate.
  * → [{ classId, name, students: [view] }], classes in the scope's order, students by name.
@@ -136,4 +156,4 @@ async function listAccountScopes(user, { container, nowMs, deps = {} }) {
   return { ok: true, account, cohorts: out };
 }
 
-module.exports = { resolveBagrutScope, readScopeRoster, listAccountScopes, bagrutStudentView, bagrutAccountOf, ownsClassroom, NO_STORE };
+module.exports = { resolveBagrutScope, readScopeRoster, readScopeStudent, listAccountScopes, bagrutStudentView, bagrutStudentCardView, bagrutAccountOf, ownsClassroom, NO_STORE };
