@@ -34,7 +34,7 @@ const score = (root: HTMLElement) => root.querySelector('[data-testid="regex-sco
 
 describe("the contract", () => {
   it("adds «محرّر Regex» to version 1 additively, with no options and closed keys", () => {
-    expect(STUDENT_TOOL_IDS.at(-1)).toBe("regexEditor");
+    expect(STUDENT_TOOL_IDS.at(-2)).toBe("regexEditor");   // RT1 added «محرّر زمن التشغيل» after it, additively
     expect(defaultStudentToolConfig("regexEditor")).toEqual({ id: "regexEditor" });
     expect(validateStudentTools({ version: 1, tools: [{ id: "regexEditor" }] })).toEqual({ ok: true, value: { version: 1, tools: [{ id: "regexEditor" }] }, issues: [] });
     expect(validateStudentTools({ version: 1, tools: [{ id: "regexEditor", flags: "i" }] }).ok).toBe(false);

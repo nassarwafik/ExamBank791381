@@ -122,3 +122,19 @@ describe("the finalization gate tells the teacher — a warning, never a block",
     expect(messages(exam(EXAM, spec([CALC])))).toEqual([]);
   });
 });
+
+// RT1 (owner decision 2026-12-02: «اجعل المحرر متاحًا في الامتحانات أيضًا») — «محرّر زمن التشغيل» is NOT one of these editors: an
+// official exam that offers it delivers it to the student, and the quality gate says nothing about it.
+describe("«محرّر زمن التشغيل» is offered in an official exam too (RT1)", () => {
+  const RT = { id: "runtimeEditor" };
+  it("is not in the list", () => { expect(EXAM_EXCLUDED_TOOL_IDS.includes("runtimeEditor")).toBe(false); });
+  it("the student copy, the start screen and the context keep it in every kind of activity", () => {
+    for (const cover of [EXAM, TRAINING, PLAIN, undefined]) expect(ids(sanitizeExamForStudent(exam(cover, spec([RT, CALC])))), JSON.stringify(cover)).toEqual(["runtimeEditor", "calculator"]);
+    expect(ids(studentExam(exam(PLAIN, spec([RT])), null, { activityContext: "exam" }))).toEqual(["runtimeEditor"]);
+    expect(ids(preStartAssignment(a(exam(EXAM, spec([RT, CALC]))), true, "continuous").exam)).toEqual(["runtimeEditor", "calculator"]);
+    expect(studentToolsForContext(spec([RT]), "exam").tools.map(t => t.id)).toEqual(["runtimeEditor"]);
+  });
+  it("the quality gate does not warn", () => {
+    expect(validateStructuredExam(exam(EXAM, spec([RT]))).filter(i => i.code === "STUDENT_TOOLS_NOT_IN_EXAM")).toEqual([]);
+  });
+});

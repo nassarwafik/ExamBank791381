@@ -56,10 +56,10 @@ export const COURSE_STUDENT_TOOLS: Readonly<Record<string, StudentToolsSpecV1>> 
     version: 1,
     tools: [{ id: "automataLab", kinds: ["DFA", "NFA", "PDA", "TM"] }, { ...scratchPad }, { ...allBases, bases: [...allBases.bases] }, { ...calculator }]
   },
-  // مبنى المعطيات
+  // مبنى المعطيات — RT1 (owner request 2026-12-02): «محرّر زمن التشغيل» after the C# editor (the chapter «تحليل نجاعة الألغوريثمات»)
   "899271d": {
     version: 1,
-    tools: [{ ...calculator }, { ...allBases, bases: [...allBases.bases] }, { id: "bitwiseCalculator", width: 32 }, { ...scratchPad }, { ...csharpEditor }, { ...diagramEditor }]
+    tools: [{ ...calculator }, { ...allBases, bases: [...allBases.bases] }, { id: "bitwiseCalculator", width: 32 }, { ...scratchPad }, { ...csharpEditor }, { id: "runtimeEditor" }, { ...diagramEditor }]
   },
   // أنظمة محوسبة (HW-A2) — units of data (Bit / Byte / KB / MB) and the hexadecimal of a MAC address
   "791283": {
