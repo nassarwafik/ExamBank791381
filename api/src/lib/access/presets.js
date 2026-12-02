@@ -20,8 +20,12 @@ const STUDENT_CARE = ["students.student.view", "students.student.create", "stude
 const LEARNING = ["learning.course.view", "learning.course.assign", "learning.module.release", "learning.progress.view"];
 const APPEARANCE = ["appearance.theme.choose", "appearance.palette.choose", "appearance.density.choose", "appearance.layout.choose"];
 const BASE = ["classes.class.view", ...STUDENT_CARE, ...LEARNING, "reports.widget.view", ...APPEARANCE, "audit.self.view"];
-const NOT_IN_TEACHING = new Set(["classes.class.create", "classes.class.manage", "students.student.delete"]);
-const NOT_IN_TEACHING_V2 = new Set(["students.student.delete"]);
+// BGR2 — the «بجروتي+» capabilities are in NO teaching preset: full-teaching v1 and v2 are defined as «every teacher capability but
+// these», so without this exclusion a new bagrut.* capability would silently enter every teacher's access. A published preset
+// version never changes; the owner grants the module per teacher (or, from BGR3, through the module's own presets).
+const BAGRUT = TEACHER_CAPABILITIES.filter(c => c.startsWith("bagrut."));
+const NOT_IN_TEACHING = new Set(["classes.class.create", "classes.class.manage", "students.student.delete", ...BAGRUT]);
+const NOT_IN_TEACHING_V2 = new Set(["students.student.delete", ...BAGRUT]);
 
 const DEFINITIONS = [
   { id: "legacy-full", version: 1, label: "الوصول الحالي", description: "كل ما يستطيعه المعلم اليوم، كما هو. للحسابات التي سبقت لوحة المالك.", capabilities: [...TEACHER_CAPABILITIES] },

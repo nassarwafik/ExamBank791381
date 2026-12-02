@@ -14,7 +14,7 @@
 const MODULE_LABEL = Object.freeze({
   classes: "الصفوف", students: "الطلاب", learning: "التعلّم", examLibrary: "مكتبة الامتحانات", examBank: "بنك الأسئلة",
   examBuilder: "منشئ الامتحانات", examGovernance: "حوكمة الامتحانات", assignments: "الواجبات", games: "الألعاب", messages: "الرسائل",
-  reports: "التقارير", projects: "المشاريع", appearance: "المظهر", audit: "السجل", platform: "المنصة (للمالك)"
+  reports: "التقارير", projects: "المشاريع", bagrut: "بجروتي+", appearance: "المظهر", audit: "السجل", platform: "المنصة (للمالك)"
 });
 
 const LIST = [
@@ -73,6 +73,10 @@ const LIST = [
   ["reports.ai.use", "التقارير بالذكاء الاصطناعي"],
   ["projects.tracker.view", "رؤية متابعة المشاريع"],
   ["projects.tracker.manage", "إدارة متابعة المشاريع"],
+  // BGR2 — «بجروتي+» (docs/enterprise-bagrut-bgr-plan.md §4.3). A capability of this module is only the SECOND layer: what a teacher may
+  // read is decided, in every access mode, by the module's own scope (lib/bagrut/scope.js) — holding this grants no data by itself.
+  // Each further bagrut.* capability enters this list in the phase whose route asks for it (a capability no route asks is «reserved»).
+  ["bagrut.grades.view", "رؤية علامات البجروت"],
   ["appearance.theme.choose", "اختيار السمة"],
   ["appearance.palette.choose", "اختيار لوحة الألوان"],
   ["appearance.density.choose", "اختيار الكثافة"],
