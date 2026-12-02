@@ -44,9 +44,16 @@ function analyseText(text: string, choice: string | null | undefined, roleMap: R
   return { code: text, entry: p.entry, inputs, analysis, ms: Math.round(performance.now() - t0) };
 }
 
-export default function RuntimeEditorTool({ full = false, draft = false }: { full?: boolean; draft?: boolean }) {
-  const [code, setCode] = useState<string>(() => (draft ? readTextDraft(RUNTIME_DRAFT_KEY, RUNTIME_CODE_MAX) : null) ?? RUNTIME_FIRST);
-  const [applied, setApplied] = useState<{ title: string; before: string } | null>(null);
+/** RT2 — a C# example of the chapter handed to the editor («حلّل زمن التشغيل», runtimeEditorHandoff.ts): a new number each time. */
+export type RuntimeIncoming = { source: string; seq: number };
+const BOOK_EXAMPLE = "مثال الكتاب من هذه الصفحة";
+
+export default function RuntimeEditorTool({ full = false, draft = false, incoming }: { full?: boolean; draft?: boolean; incoming?: RuntimeIncoming }) {
+  const kept = () => (draft ? readTextDraft(RUNTIME_DRAFT_KEY, RUNTIME_CODE_MAX) : null) ?? RUNTIME_FIRST;
+  const [code, setCode] = useState<string>(() => incoming ? incoming.source : kept());
+  // a book example that opens the tool can be undone: «تراجع» brings back what was there
+  const [applied, setApplied] = useState<{ title: string; before: string } | null>(() => (incoming ? { title: BOOK_EXAMPLE, before: kept() } : null));
+  const [seenSeq, setSeenSeq] = useState(incoming?.seq ?? 0);
   const [entryChoice, setEntryChoice] = useState<string | null | undefined>(undefined);
   const [roles, setRoles] = useState<Record<string, IntRole>>({});
   const [shapes, setShapes] = useState<Record<string, TreeShape>>({});
@@ -63,6 +70,14 @@ export default function RuntimeEditorTool({ full = false, draft = false }: { ful
     setRan(analyseText(text, choice, roleMap, shapeMap));
     setView("worst");
   };
+  // RT2 — another example handed while the tool is open: loaded and analysed at once (the state is adjusted during render, as the C#
+  // editor does for its book example)
+  if (incoming && incoming.seq !== seenSeq) {
+    setSeenSeq(incoming.seq);
+    setApplied({ title: BOOK_EXAMPLE, before: code });
+    save(incoming.source); setEntryChoice(undefined); setRoles({}); setShapes({});
+    run(incoming.source, undefined, {}, {});
+  }
 
   const stale = !!ran && (ran.code !== code || ran.entry !== (prepared.ok ? prepared.entry : null) || JSON.stringify(ran.inputs) !== JSON.stringify(inputs));
   const lines = code.split("\n");
