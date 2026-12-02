@@ -34,14 +34,13 @@ describe("the contract", () => {
     expect(validateStudentTools({ version: 1, tools: [{ id: "runtimeEditor" }, { id: "runtimeEditor" }] }).ok).toBe(false);
     expect(studentToolHasUi("runtimeEditor")).toBe(true);
     expect(studentToolCatalogEntry("runtimeEditor").label).toBe("محرّر زمن التشغيل");
-    expect(studentToolCatalogEntry("runtimeEditor").answerRisk).toContain("ليس للامتحانات");
+    expect(studentToolCatalogEntry("runtimeEditor").answerRisk).toContain("ما درجة النجاعة؟");   // the Builder tells the teacher what it answers
   });
-  it("is training only: withheld from an official exam, kept in a training and an ordinary assignment", () => {
-    expect(isExamExcludedTool("runtimeEditor")).toBe(true);
+  it("is offered in an official exam too (owner decision 2026-12-02), as in a training and an ordinary assignment", () => {
+    expect(isExamExcludedTool("runtimeEditor")).toBe(false);
     const spec = { version: 1 as const, tools: [{ id: "runtimeEditor" as const }, { id: "scratchPad" as const, drawing: true }] };
-    expect(studentToolsForContext(spec, "exam")!.tools.map(t => t.id)).toEqual(["scratchPad"]);
-    expect(studentToolsForContext(spec, "training")!.tools.map(t => t.id)).toEqual(["runtimeEditor", "scratchPad"]);
-    expect(studentToolsForContext(spec, "homework")!.tools.map(t => t.id)).toEqual(["runtimeEditor", "scratchPad"]);
+    for (const ctx of ["exam", "training", "homework"] as const) expect(studentToolsForContext(spec, ctx)!.tools.map(t => t.id), ctx).toEqual(["runtimeEditor", "scratchPad"]);
+    expect(studentToolCatalogEntry("runtimeEditor").answerRisk).not.toContain("ليس للامتحانات");
   });
   it("is in the book «مبنى المعطيات» right after the C# editor, and in no other book", () => {
     const ids = courseStudentTools("899271d")!.tools.map(t => t.id);

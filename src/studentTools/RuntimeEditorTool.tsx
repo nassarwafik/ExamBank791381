@@ -16,7 +16,8 @@ import "./runtimeEditor.css";
 // recurrence of a recursive method, and the worst case against the best case. The counts are exact (an abstract run of the program
 // for n = 1, 2, 3 … 4096, with a step budget); the formula is accepted only when it predicts every count; otherwise the order is
 // ESTIMATED and said to be. Practice only: nothing is executed by the browser, sent, stored by the platform, graded or anyone's
-// answer; in a BOOK the code is kept on this device. Not for an official exam (EXAM_EXCLUDED_TOOL_IDS): it answers «ما درجة النجاعة؟».
+// answer; in a BOOK the code is kept on this device. Offered in an official exam too (owner decision 2026-12-02); the Builder marks the
+// questions it would answer («ما درجة النجاعة؟»).
 
 const PART_TEXT: Record<Part, string> = { init: "قيمة أولية", cond: "فحص الشرط", update: "تحديث العدّاد", body: "الأوامر" };
 const KIND_TEXT: Record<InputDef["kind"], (name: string) => string> = {

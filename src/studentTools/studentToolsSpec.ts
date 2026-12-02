@@ -462,9 +462,10 @@ export function projectStudentToolsForStudent(raw: unknown): StudentToolsSpecV1 
  * pass through here. In an official exam, and whenever the context cannot be read, they are withheld.
  * WL-R — «محرّر Regex» joins them (owner request 2026-12-01: «اجعله تدريبي»): it tells whether a value fits a pattern, so in an exam
  * it would check the answer to «اكتب تعبيرًا نمطيًا لـ …».
- * RT1 — «محرّر زمن التشغيل» joins them: it writes T(n) and O(…) of any code, so in an exam it would answer «ما درجة النجاعة؟».
+ * RT1 — «محرّر زمن التشغيل» is NOT in this list (owner decision 2026-12-02: «اجعل المحرر متاحًا في الامتحانات أيضًا»): an exam's teacher
+ * may offer it like any tool; the Builder still marks the questions it would answer (studentToolsRisk).
  */
-export const EXAM_EXCLUDED_TOOL_IDS: readonly StudentToolId[] = Object.freeze(["sqlEditor", "xmlEditor", "webEditor", "regexEditor", "runtimeEditor"] as StudentToolId[]);
+export const EXAM_EXCLUDED_TOOL_IDS: readonly StudentToolId[] = Object.freeze(["sqlEditor", "xmlEditor", "webEditor", "regexEditor"] as StudentToolId[]);
 export const isExamExcludedTool = (id: StudentToolId): boolean => EXAM_EXCLUDED_TOOL_IDS.includes(id);
 
 /**

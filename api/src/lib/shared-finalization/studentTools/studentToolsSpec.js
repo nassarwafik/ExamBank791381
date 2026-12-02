@@ -452,7 +452,7 @@ function projectStudentToolsForStudent(raw) {
         return undefined;
     return v.value;
 }
-exports.EXAM_EXCLUDED_TOOL_IDS = Object.freeze(["sqlEditor", "xmlEditor", "webEditor", "regexEditor", "runtimeEditor"]);
+exports.EXAM_EXCLUDED_TOOL_IDS = Object.freeze(["sqlEditor", "xmlEditor", "webEditor", "regexEditor"]);
 const isExamExcludedTool = (id) => exports.EXAM_EXCLUDED_TOOL_IDS.includes(id);
 exports.isExamExcludedTool = isExamExcludedTool;
 function studentToolsForContext(spec, context) {
