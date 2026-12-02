@@ -1,4 +1,12 @@
-# BGR — «بجروتي+»: متابعة استحقاق البجروت داخل تدريس+ (وثيقة التصميم، المرحلة BGR0)
+# BGR — «بجروتي+»: متابعة استحقاق البجروت داخل تدريس+ (وثيقة التصميم وسجل المراحل BGR0–BGR8)
+
+| المرحلة | الحالة | طلب الدمج |
+|---|---|---|
+| BGR0 — وثيقة التصميم | مدموجة في 2026-12-02 (`b7883d5a`) | nassarwafik/ExamBank791381#823 |
+| BGR1 — المحرّك والقواعد والملف الوهمي | منفَّذة، بانتظار المراجعة المستقلة (§15) | — |
+| BGR2 – BGR8 | لم تبدأ | — |
+
+الجدول التالي رأس مرحلة BGR0 كما كُتب عندها. ما نفّذته BGR1 وما خالفت فيه هذه الخطة في §15.
 
 | البند | القيمة |
 |---|---|
@@ -275,18 +283,24 @@
 | دفعة استيراد (§6) | `cohorts/<cohortId>/imports/<batchId>.json` | CAS؛ دفتر التطبيق |
 | ملخّص للتقارير | `cohorts/<cohortId>/summaries/<classId>.json` | مشتق وقابل لإعادة البناء؛ **يُبنى فقط إن أثبت القياس الحاجة** |
 
-**مجموعة القواعد** تجمع ما سمّاه الموجز قواعد المنهاج وخطط المسارات وقواعد الاستحقاق، لأنها تُثبَّت وتُنشر معًا:
+**مجموعة القواعد** تجمع ما سمّاه الموجز قواعد المنهاج وخطط المسارات وقواعد الاستحقاق، لأنها تُثبَّت وتُنشر معًا. الشكل
+التالي هو ما نفّذته BGR1 (`src/bagrut/engine/rules.ts`):
 
 ```
-{ schemaVersion: 1, ruleSetId, label, basedOn, state: "draft" | "published",
-  passMark: 55, rounding: "halfUp", retakePolicy: "highest",
-  subjects: [{ subjectId, labels, units,
-     components: [{ key, labels, codes: ["35581"], weightPermille: 600, kind, required: true,
-                    magen: { ratioPermille: 300, bySession: { "<sessionId>": 300 } } | null }] }],
-  tracks: [{ trackId, labels, requiredSubjects, major, scienceOptions, schoolItems }],
-  eligibility: { minUnits: 21, minFiveUnitSubjects: 1, schoolItems: [...] } }
+{ schemaVersion: 1, ruleSetId, label,
+  passMark: 55, rounding: "halfUp", retakePolicy: "highest" | "latest", questionnaireRounding: "none" | "halfUp",
+  defaultMagenRatioPermille: 300, exemptPolicy: "needsDecision",
+  questionnaires: [{ key, labels, codes: ["35581"], kind, magen: null | { ratioPermille?, bySession?: { "<sessionId>": 300 } } }],
+  subjects: [{ subjectId, labels, units | null,
+     components: [{ questionnaire: key, weightPermille: 600 } | { fromSubject: subjectId, weightPermille: 600 }] }],
+  tracks: [{ trackId, labels, slots: [{ slotId, labels, anyOf: [subjectId] }] }],
+  eligibility: { minUnits: 21, minFiveUnitSubjects: 1, schoolItems: [{ itemId, labels }], atRiskRequiredGrade: null | 0..100 } }
 ```
 
+- **الاستمارة كيان مستقل** عن المادة، لأن الاستمارة الواحدة تدخل مادتين (الإنجليزية C في 3 و4 وحدات، وE في 4 و5). علامات
+  الطالب تُخزَّن بمفتاح الاستمارة، لا بمفتاح المادة.
+- **مكوّن من مادة أخرى** (`fromSubject`): العربية 5 وحدات تأخذ نهائي العربية 3 وحدات.
+- حالة النشر (`draft` / `published`) من شأن التخزين في BGR3، لا المحرّك.
 - الأوزان أعداد صحيحة بالألف، ومجموع مكوّنات كل مادة 1000، ويُفحص عند النشر. جدول الأوزان في القسم 6 من الموجز يدخل ملف
   بذرة في المستودع (بيانات عامة بلا أشخاص)، والمركّز ينسخه إلى فوجه ويؤكده.
 - **سجل الطالب:** `trackId`، مستوى الوحدات لكل مادة، ولكل مكوّن قائمة محاولات
@@ -576,6 +590,7 @@
 | ق-م7 | علوم الحاسوب وأنظمة التقنية وعلوم الصحة والزراعة: كيف يتركّب المشروع أو الأطروحة (وزن 1.00) مع باقي المادة؟ |
 | ق-م8 | الحد الأدنى للوحدات (21) وبنود التقييم المدرسي، وتعريف «في خطر» |
 | ق-م9 | جدول الأوزان في القسم 6 من الموجز كله |
+| ق-م10 | (أضافته BGR1) أيّ حالات محسوبة تُعدّ متسقة مع كلٍّ من «זכאי» و«יש סיכוי» و«סיכוי קלוש»؟ (§15.3، ز9) |
 
 ---
 
@@ -585,3 +600,113 @@
 - لم يُقرأ وضع الوصول الفعلي في الإنتاج ولا أي بيانات إنتاج. التصميم لا يعتمد على الوضع (خ1).
 - لا إثبات فشل أولًا ولا طفرات: غير منطبقين على مرحلة توثيق. خطتهما في §4.1 و§5.
 - التحقق المنفَّذ على هذا الفرع ونتائجه في تقرير التسليم، لا هنا.
+
+---
+
+## 15. BGR1 — المحرّك والقواعد والملف الوهمي (منفَّذة)
+
+| البند | القيمة |
+|---|---|
+| Baseline | `origin/main` = `b7883d5a58fecb75a36ce02306c3f14036f942ba` (دمج #823) |
+| الفرع | `claude/eager-cray-p9x43v`، بالاستثناء نفسه من تسمية `AGENTS.md` §5 (الجلسة مقيّدة بهذا الفرع) |
+| النطاق | شيفرة نقية واختباراتها وملف الاختبار الوهمي. **لا مسار، لا تخزين، لا واجهة، لا قدرة** |
+| تغيير في سلوك المنتج | لا شيء: لا يستورد المحرّكَ أي ملف في التطبيق أو الـAPI بعد |
+
+### 15.1 ما أُضيف
+
+| الملف | الغرض |
+|---|---|
+| `src/bagrut/engine/rules.ts` | شكل مجموعة القواعد وفحصها. `compileRuleSet` يرفض (يرمي) أي مجموعة فيها خطأ، ودوال المحرّك لا تقبل إلا الناتج المفحوص |
+| `src/bagrut/engine/grades.ts` | علامة الاستمارة (5.1) وعلامة المادة (5.2) بأعداد صحيحة |
+| `src/bagrut/engine/required.ts` | الحد الأدنى المطلوب و«ماذا لو» (5.3)، بحثًا بدالة 5.2 نفسها |
+| `src/bagrut/engine/certificate.ts` | حالة الشهادة (5.4) والتقدير اليدوي |
+| `src/bagrut/seedRuleSet.ts` | بذرة الأوزان من جدول القسم 6 في الموجز |
+| `api/src/lib/shared-finalization/bagrut/**` | **مولَّد** بـ`node scripts/build-shared-finalization.mjs` (أُضيف مدخلان إلى `SHARED_ENTRIES`). لا يُعدَّل باليد، ويحرسه اختبار الانحراف القائم |
+| `scripts/build-bagrut-fixture.mjs` | يبني ملف xlsx الوهمي من نموذجه، بلا اعتماديات وبمخرج ثابت البايتات |
+| `api/tests/fixtures/bagrut/` | النموذج، الملفان، وصف الأعمدة، النتائج المتوقعة، و`README.md` |
+| `scripts/mutate-bgr1.mjs` | حملة الطفرات (§15.5) |
+| الاختبارات | `src/bagrut/engine/engine.bgr1.test.ts` (38)، `src/bagrut/engine/fixture.bgr1.test.ts` (9)، `api/tests/bagrut-fixture-bgr1.test.js` (10)، `api/tests/bagrut-engine-shared-bgr1.test.js` (5) |
+
+### 15.2 ما يثبته
+
+- **مثال الموجز:** 70% خارجي + 30% بديل 85: 41 تعطي 54 (رسوب)، و42 تعطي 55 (نجاح)، والمطلوب 42. في المصدر وفي النسخة
+  المترجمة التي سيستعملها الـAPI.
+- **الناقص ليس صفرًا:** مادة ينقصها مكوّن `incomplete` بلا علامة نهائية، مع النقاط الموزونة والناقص. وصفر مسجَّل علامة.
+- **حدّ النصف بأعداد صحيحة:** مجموع 54.5 بالضبط بأوزان 17.5% يعطي 55.
+- **5.3 تتفق دائمًا مع 5.2:** بحث شامل على شبكة (810 حالات): العلامة المطلوبة هي الأصغر التي تبلغ الهدف.
+- **الملف الوهمي:** 527 نتيجة مادة لـ39 طالبًا وهميًا تطابق نتائج حُسبت **باستقلال عن المحرّك** (كسور دقيقة، وأوزان مكتوبة
+  من جدول الموجز لا من ملف البذرة). ومن 488 خانة «نهائي» في المصنّف يخالف المحرّكُ 465، وكلٌّ منها معروف بسببه؛ ويوافق 23.
+- **الأخطاء السبعة مزروعة** حيث تقول النتائج المتوقعة، ومنها «الطالب نفسه في ورقتين» (ق10).
+- **النقاء:** مصادر المحرّك لا تستورد إلا بعضها، ولا ساعة ولا عشوائية ولا شبكة ولا تخزين فيها، والقسمتان الوحيدتان هما
+  قسمتا التقريب الصحيحتان.
+- **القاعدة 1:** كل نص في مجلد الملف الوهمي على قائمة مسموحة، ولا ملف جداول آخر في المستودع، والملفان مثبّتان بالتجزئة.
+
+### 15.3 ما خالفت فيه BGR1 هذه الخطة أو زادت عليه
+
+| # | الموضوع | ما نُفِّذ ولماذا |
+|---|---|---|
+| ز1 | «النتائج محسوبة يدويًا» (§11) | حُسبت بحاسب مستقل خارج المستودع (كسور دقيقة)، لا باليد: 527 نتيجة. الحالات المحسوبة يدويًا في اختبارات المحرّك. وصفه في `README.md` بالمجلد |
+| ز2 | ملف `expected.json` وحده (§11) | أُضيف `workbook-model.json` (المصدر الذي يُبنى منه xlsx، فلا ملف ثنائي معدَّل باليد) و`workbook-columns.json` (معنى كل عمود) |
+| ز3 | الملف الوهمي كما أرسله المالك | أُضيف طالبان وهميان مكتملا العلامات (138 و139)، لأن البيانات العشوائية شبه خالية من مادة مكتملة المكوّنات. فيهما مثال الموجز وحدّ النصف وصفّ يختلف فيه التاريخ بالأوزان وحدها (المصنّف 55، والصحيح 50) |
+| ز4 | النسخة «المحفوظة من Excel أو LibreOffice» | حُفظت بـLibreOffice 24.2. كشفت أمرًا يلزم BGR4: التطبيق يقسم نص الخانة إلى مقاطع حيث يتغيّر الاتجاه («תלמיד בדיקה » ثم «127») |
+| ز5 | أربع حالات للشهادة في الموجز | حالة خامسة `needs_decision`، وحالة مادة `invalid`: المحرّك لا يخمّن عند إعفاء، أو سجل لا يُقرأ بيقين، أو مادة أو مسار غير معروف، أو وحدات غير مذكورة |
+| ز6 | «وإلا فالقيمة المدخلة» (5.1) | امتحان بلا مجين: علامة الاستمارة هي الامتحان. **مجين بلا امتحان: الامتحان ما زال ناقصًا**، والمجين يدخل حساب العلامة المطلوبة في الامتحان. قراءة حرفية للموجز كانت ستجعل المجين وحده علامة نهائية (ق-م1) |
+| ز7 | سياسة الإعادة | «أعلى محاولة» كما قرّر المالك، و`latest` قيمة ثانية للإعداد |
+| ز8 | البذرة | الوحدات حيث ذكرها جدول الموجز فقط، وغيرها `null` ويُبلَّغ عنه «غير مؤكَّد». لا مسارات (الموجز يسمّي خمسة تخصصات بلا متطلباتها). لا «عبرية 5 وحدات». المجين مُطفأ في كل الاستمارات (المصنّف يحمل علامة واحدة لكل مكوّن). عتبة «في خطر» غير مضبوطة |
+| ز9 | التقدير اليدوي | جدول الاتساق بين التقدير والحالة المحسوبة من وضعي، لا من الموجز، ولا يغيّر علامة ولا حالة: يرفع علامة تنبيه فقط (ق-م10) |
+
+**أسئلة أُضيفت للمركّز:** ق-م10 — أيّ حالات محسوبة تُعدّ متسقة مع كلٍّ من «זכאי» و«יש סיכוי» و«סיכוי קלוש»؟
+وق-م1 يتّسع لسؤال ز6.
+
+### 15.4 ما لم يُفعل
+
+- القارئ الموسَّع لـxlsx وكشف الأخطاء من الملف نفسه: BGR4. اختبارات BGR1 تقرأ النموذج الذي يُبنى منه الملف.
+- لا شيء من القسم في حزمة التطبيق ولا في أي مسار.
+- النسخة المحفوظة بـLibreOffice غير قابلة لإعادة التوليد بايتًا ببايت، فهي مثبّتة بالتجزئة.
+
+### 15.5 إثبات الطفرات
+
+`node scripts/mutate-bgr1.mjs`: كل طفرة تزرع خللًا واحدًا في المصدر، تشغّل اختبارَي المحرّك (لا اختبار الانحراف)، ثم يُستعاد
+الملف بايتًا ببايت بتحقق SHA-256. النتيجة: **39 / 39 KILLED**، ولا TIMEOUT، و`git status` بعدها لا يحمل إلا ملفات المرحلة.
+
+| # | الخلل المزروع | النتيجة | قتله |
+|---|---|---|---|
+| M1 | a missing component counts as zero (the subject gets a final) | KILLED | engine › A MISSING COMPONENT IS NEVER ZERO: the subject is incomplete, with the… |
+| M2 | rounding truncates instead of half up | KILLED | engine › rounds half up with integer arithmetic |
+| M3 | the pass mark itself fails | KILLED | engine › the brief's worked example: 70 % external + 30 % alternative 85 — 41 f… |
+| M4 | the LOWEST attempt counts | KILLED | engine › «highest»: the highest attempt counts, every attempt stays; «latest»: … |
+| M5 | a deleted attempt is read | KILLED | engine › a deleted attempt is never read |
+| M6 | an exemption is treated as merely missing | KILLED | engine › an exemption is NOT decided by the engine: the subject needs a decisio… |
+| M7 | a grade above 100 is accepted | KILLED | engine › a record the engine cannot read with certainty is INVALID — never a gr… |
+| M8 | a magen without an exam counts as the grade | KILLED | engine › only the exam: the entered value; only the magen: the exam is still mi… |
+| M9 | the magen ratio is applied to the exam | KILLED | engine › both values present: (1 − m) × exam + m × magen, with the default rati… |
+| M10 | the per-session magen ratio is ignored | KILLED | engine › the ratio is a setting per questionnaire and per session |
+| M11 | questionnaire rounding is ignored | KILLED | engine › questionnaireRounding «halfUp» rounds the questionnaire grade before i… |
+| M12 | an assumed grade replaces a recorded one | KILLED | engine › several remaining: the smallest EQUAL grade; «what if» fixes some and … |
+| M13 | a built-on subject takes the UNROUNDED final | KILLED | engine › a subject built on another takes that subject's ROUNDED final, and wai… |
+| M14 | an unreadable attempt is silently skipped | KILLED | engine › a record the engine cannot read with certainty is INVALID — never a gr… |
+| M15 | the «latest» retake policy is ignored | KILLED | engine › «highest»: the highest attempt counts, every attempt stays; «latest»: … |
+| M16 | a value typed next to a non-graded status is accepted | KILLED | engine › a record the engine cannot read with certainty is INVALID — never a gr… |
+| M17 | with a recorded magen the assumed grade is not combined with it | KILLED | engine › with the magen recorded, the unknown is the EXAM grade |
+| M18 | the required-grade search skips 0 («guaranteed» is lost) | KILLED | engine › guaranteed, impossible and complete |
+| M19 | the required grade must EXCEED the target | KILLED | engine › the brief's worked example: the required external grade is 42 |
+| M20 | the required-grade search stops at 99 | KILLED | engine › ALWAYS agrees with the final-grade function: x is the smallest grade t… |
+| M21 | the default target is not the rule set's pass mark | KILLED | engine › the brief's worked example: the required external grade is 42 |
+| M22 | the unknown is reported as the grade although the magen is recorded | KILLED | engine › with the magen recorded, the unknown is the EXAM grade |
+| M23 | a finished subject reports the target as reached | KILLED | engine › guaranteed, impossible and complete |
+| M24 | weights that do not add up are accepted | KILLED | engine › a rule set that is not well formed cannot be compiled: nothing is comp… |
+| M25 | a rule set with errors still compiles | KILLED | engine › a rule set that is not well formed cannot be compiled: nothing is comp… |
+| M26 | a cycle between subjects is accepted | KILLED | engine › a rule set that is not well formed cannot be compiled: nothing is comp… |
+| M27 | an unknown questionnaire in a subject is accepted | KILLED | engine › a rule set that is not well formed cannot be compiled: nothing is comp… |
+| M28 | a failed requirement is not «impossible» | KILLED | engine › impossible: a requirement cannot be passed with the grades on record |
+| M29 | two levels of one requirement both count their units | KILLED | engine › units are counted once per requirement: two subjects of one slot count… |
+| M30 | the school-assessed items are not required | KILLED | engine › missing: lists exactly what is missing |
+| M31 | units the rule set does not state count as zero, silently | KILLED | engine › needs a decision: an exemption, an unreadable record, an unknown subje… |
+| M32 | a suspected component is not a risk | KILLED | engine › at risk: a needed component is blocked or suspected, or needs a grade … |
+| M33 | eligible although something is missing | KILLED | engine › missing: lists exactly what is missing |
+| M34 | an exemption or an unreadable record does not stop the status | KILLED | engine › needs a decision: an exemption, an unreadable record, an unknown subje… |
+| M35 | a requirement nobody took is not reported | KILLED | engine › missing: lists exactly what is missing |
+| M36 | a disagreeing manual estimate raises no flag | KILLED | engine › the teacher's manual estimate: read as written, and a disagreement onl… |
+| M37 | the seed's History weights are not the owner's 35 / 35 / 30 | KILLED | engine › the seed rule set compiles; only what the brief leaves open is «unconf… |
+| M38 | the seed's pass mark is not 55 | KILLED | engine › the seed rule set compiles; only what the brief leaves open is «unconf… |
+| M39 | a seed weight of a subject outside the owner's decisions drifts (Mathematics 5 units) | KILLED | fixture › every subject of every student: state, final, pass, what is missing, t… |
