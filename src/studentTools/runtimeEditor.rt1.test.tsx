@@ -158,6 +158,18 @@ describe("the templates", () => {
   });
 });
 
+describe("a loop condition on unknown data (RT-M5)", () => {
+  it("the worst case goes on until the known part stops it; the best case stops at once", () => {
+    const a = run("public static int Find(int[] A, int k)\n{\n    int i = 0;\n    while (i < A.Length && A[i] != k)\n        i++;\n    return i;\n}");
+    expect(a.worst.order).toBe("n");
+    expect(formulaText(a.worst.loops[0].iters!)).toBe("n");
+    expect(a.worst.decisions[0]).toMatchObject({ line: 4 });
+    expect(a.worst.decisions[0].text).toContain("في الحالة الأسوأ تستمرّ الحلقة");
+    expect(a.best!.order).toBe("1");
+    expect(formulaText(a.best!.loops[0].iters!)).toBe("0");
+  });
+});
+
 describe("the assumptions", () => {
   it("reads the input from the code: parameters, and names used without a declaration", () => {
     const p = prepare(tpl("merge-sort"));
