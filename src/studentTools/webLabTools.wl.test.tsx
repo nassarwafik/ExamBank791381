@@ -29,8 +29,8 @@ const code = (root: HTMLElement) => (root.querySelector("textarea.weblab-code-in
 
 describe("the contract", () => {
   it("adds the three editors to version 1 additively, with no options", () => {
-    expect(STUDENT_TOOL_IDS.slice(-4, -1)).toEqual([...IDS]);
-    expect(STUDENT_TOOL_IDS.length).toBe(21);   // + «محرّر Regex» after them (WL-R, regexTool.wl.test.tsx)
+    expect(STUDENT_TOOL_IDS.slice(-5, -2)).toEqual([...IDS]);   // WL-R and RT1 added one editor each after them, additively
+    expect(STUDENT_TOOL_IDS.length).toBe(22);   // + «محرّر Regex» after them (WL-R, regexTool.wl.test.tsx), + «محرّر زمن التشغيل» (RT1)
     for (const id of IDS) {
       expect(defaultStudentToolConfig(id)).toEqual({ id });
       expect(validateStudentTools({ version: 1, tools: [{ id }] })).toEqual({ ok: true, value: { version: 1, tools: [{ id }] }, issues: [] });

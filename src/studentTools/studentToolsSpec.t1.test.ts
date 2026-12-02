@@ -163,10 +163,10 @@ describe("T1 — Builder quality gate and teacher preview", () => {
   });
   it("a valid spec has no tool issue", () => {
     expect(toolCodes(exam({ studentTools: ALL }))).toEqual([]);
-    // WL-X: «every tool» holds the editors that are not for an exam (three, and «محرّر Regex» since WL-R). In an OFFICIAL exam the spec is still valid: the only thing
+    // WL-X: «every tool» holds the editors that are not for an exam (three, «محرّر Regex» since WL-R, «محرّر زمن التشغيل» since RT1). In an OFFICIAL exam the spec is still valid: the only thing
     // said is the warning about those three (never an error); without them, nothing is said.
     const official = { coverPage: { enabled: true, activityType: "exam" } } as Partial<StructuredExam>;
-    expect(toolCodes(exam({ studentTools: ALL, ...official })).map(i => [i.severity, i.code])).toEqual([["warning", "STUDENT_TOOLS_NOT_IN_EXAM"], ["warning", "STUDENT_TOOLS_NOT_IN_EXAM"], ["warning", "STUDENT_TOOLS_NOT_IN_EXAM"], ["warning", "STUDENT_TOOLS_NOT_IN_EXAM"]]);
+    expect(toolCodes(exam({ studentTools: ALL, ...official })).map(i => [i.severity, i.code])).toEqual([["warning", "STUDENT_TOOLS_NOT_IN_EXAM"], ["warning", "STUDENT_TOOLS_NOT_IN_EXAM"], ["warning", "STUDENT_TOOLS_NOT_IN_EXAM"], ["warning", "STUDENT_TOOLS_NOT_IN_EXAM"], ["warning", "STUDENT_TOOLS_NOT_IN_EXAM"]]);
     expect(toolCodes(exam({ studentTools: { version: 1, tools: ALL.tools.filter(t => !isExamExcludedTool(t.id)) }, ...official }))).toEqual([]);
   });
   it("a malformed spec BLOCKS (error severity)", () => {

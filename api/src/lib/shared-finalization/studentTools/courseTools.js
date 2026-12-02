@@ -44,7 +44,7 @@ exports.COURSE_STUDENT_TOOLS = Object.freeze({
     },
     "899271d": {
         version: 1,
-        tools: [{ ...calculator }, { ...allBases, bases: [...allBases.bases] }, { id: "bitwiseCalculator", width: 32 }, { ...scratchPad }, { ...csharpEditor }, { ...diagramEditor }]
+        tools: [{ ...calculator }, { ...allBases, bases: [...allBases.bases] }, { id: "bitwiseCalculator", width: 32 }, { ...scratchPad }, { ...csharpEditor }, { id: "runtimeEditor" }, { ...diagramEditor }]
     },
     "791283": {
         version: 1,

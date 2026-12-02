@@ -9,6 +9,8 @@ export const SQL_DRAFT_KEY = "eb.sqlEditor.draft.v1";
 export const XML_DRAFT_KEY = "eb.xmlEditor.draft.v1";
 export const WEB_DRAFT_KEY = "eb.webEditor.draft.v1";
 export const REGEX_DRAFT_KEY = "eb.regexEditor.draft.v1";
+/** RT1 — «محرّر زمن التشغيل» of the book 899271d keeps its code the same way (a text draft, in a book only). */
+export const RUNTIME_DRAFT_KEY = "eb.runtimeEditor.draft.v1";
 
 const storage = (): Storage | null => { try { return typeof localStorage === "undefined" ? null : localStorage; } catch { return null; } };
 

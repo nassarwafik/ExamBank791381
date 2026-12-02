@@ -59,6 +59,8 @@ function questionType(q: Record<string, unknown>): string {
 // (the SQL words are matched in CAPITALS only: «where» and «update» are ordinary English words)
 const SQL_TERMS = /\b(SELECT|INSERT\s+INTO|DELETE\s+FROM|CREATE\s+TABLE|GROUP\s+BY|ORDER\s+BY|(?:INNER|LEFT)\s+JOIN)\b|\bSQL\b|استعلام/;
 const XML_TERMS = /\bXML\b|<\?xml|<\/[A-Za-z][\w.-]*>/i;
+// RT1 — the running time: «O(n)», «T(n)», «نجاعة», «زمن التشغيل», «عدد العمليات الأساسية»
+const RUNTIME_TERMS = /\bO\s*\(|\bT\s*\(\s*n\s*\)|نجاعة|زمن التشغيل|العمليات الأساسية|عدد العمليات|Complexity/i;
 const REGEX_TERMS = /\b(Regex|RegExp|IsMatch)\b|تعبير(?:ًا)? نمطي|pattern=|\\d\{/i;
 const WEB_TERMS = /\b(HTML|CSS)\b|<\/?(html|head|body|h[1-6]|p|div|span|table|tr|td|th|ul|ol|li|a|img|form|input|label|header|nav|main|section|footer|style)\b/i;
 
@@ -87,6 +89,7 @@ export function questionRiskFor(tool: StudentToolId, q: unknown): boolean {
     case "xmlEditor": return XML_TERMS.test(text);
     case "webEditor": return WEB_TERMS.test(text);
     case "regexEditor": return REGEX_TERMS.test(text);
+    case "runtimeEditor": return RUNTIME_TERMS.test(text);
   }
 }
 

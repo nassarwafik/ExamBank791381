@@ -28,9 +28,10 @@ export const STUDENT_TOOLS_VERSION = 1 as const;
 // WL — the SQL, XML and HTML + CSS editors of the course «883589W» (docs/enterprise-883589-web-languages-plan.md §14), added additively
 // in the same way.
 // WL-R — «محرّر Regex» of the same course (§19), added additively in the same way.
+// RT1 — «محرّر زمن التشغيل» of the course «مبنى المعطيات» (docs/enterprise-data-structures-course.md §11), added additively in the same way.
 export const STUDENT_TOOL_IDS = ["calculator", "baseConverter", "graphPlotter", "ipv4Calculator", "formulaSheet", "scratchPad",
   "asciiTable", "bitwiseCalculator", "truthTable", "unitConverter", "periodicTable", "placeValueBoxes", "hexBinaryTable", "csharpEditor",
-  "automataLab", "networkLab", "diagramEditor", "sqlEditor", "xmlEditor", "webEditor", "regexEditor"] as const;
+  "automataLab", "networkLab", "diagramEditor", "sqlEditor", "xmlEditor", "webEditor", "regexEditor", "runtimeEditor"] as const;
 export type StudentToolId = (typeof STUDENT_TOOL_IDS)[number];
 
 export const NUMBER_BASES = [2, 8, 10, 16] as const;
@@ -115,9 +116,14 @@ export type WebEditorToolV1 = { id: "webEditor" };
  *  and matched by the simulator's own engine with a step budget (never compiled by the browser). Nothing executed as code, sent, stored
  *  on the server or graded. No options in v1. */
 export type RegexEditorToolV1 = { id: "regexEditor" };
+/** RT1 — «محرّر زمن التشغيل»: the learner writes a C# fragment or method and sees its basic operations counted line by line, its
+ *  running-time function T(n) and its order O(…), in the worst and the best case. The code is read and its operations counted by the
+ *  tool's own abstract counter with a step budget (never compiled or run by the browser). Nothing sent, stored on the server or graded.
+ *  No options in v1. */
+export type RuntimeEditorToolV1 = { id: "runtimeEditor" };
 export type StudentToolConfigV1 = CalculatorToolV1 | BaseConverterToolV1 | GraphPlotterToolV1 | Ipv4CalculatorToolV1 | FormulaSheetToolV1 | ScratchPadToolV1
   | AsciiTableToolV1 | BitwiseCalculatorToolV1 | TruthTableToolV1 | UnitConverterToolV1 | PeriodicTableToolV1 | PlaceValueBoxesToolV1 | HexBinaryTableToolV1
-  | CSharpEditorToolV1 | AutomataLabToolV1 | NetworkLabToolV1 | DiagramEditorToolV1 | SqlEditorToolV1 | XmlEditorToolV1 | WebEditorToolV1 | RegexEditorToolV1;
+  | CSharpEditorToolV1 | AutomataLabToolV1 | NetworkLabToolV1 | DiagramEditorToolV1 | SqlEditorToolV1 | XmlEditorToolV1 | WebEditorToolV1 | RegexEditorToolV1 | RuntimeEditorToolV1;
 
 export type StudentToolsSectionOverrideV1 = { disabled: StudentToolId[] };
 export type StudentToolsSpecV1 = {
@@ -159,7 +165,7 @@ export function defaultStudentToolConfig(id: StudentToolId): StudentToolConfigV1
     case "hexBinaryTable": return { id, showDecimal: true };
     case "csharpEditor": return { id, allowRun: false };   // exams: always write only; a book's teacher may switch running on
     case "automataLab": return { id, kinds: [...AUTOMATA_LAB_KINDS] };
-    case "networkLab": case "diagramEditor": case "sqlEditor": case "xmlEditor": case "webEditor": case "regexEditor": return { id };   // no options
+    case "networkLab": case "diagramEditor": case "sqlEditor": case "xmlEditor": case "webEditor": case "regexEditor": case "runtimeEditor": return { id };   // no options
   }
 }
 
@@ -186,7 +192,8 @@ const TOOL_KEYS: Record<StudentToolId, readonly string[]> = {
   sqlEditor: ID_ONLY,
   xmlEditor: ID_ONLY,
   webEditor: ID_ONLY,
-  regexEditor: ID_ONLY
+  regexEditor: ID_ONLY,
+  runtimeEditor: ID_ONLY
 };
 
 const hasControlOrBidi = (s: string): boolean => hasControlChar(s) || /[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/.test(s);
@@ -365,6 +372,7 @@ function readTool(raw: unknown, path: string, add: Add, issues: readonly Student
     case "xmlEditor":
     case "webEditor":
     case "regexEditor":
+    case "runtimeEditor":
       value = { id };
       break;
   }
@@ -454,8 +462,9 @@ export function projectStudentToolsForStudent(raw: unknown): StudentToolsSpecV1 
  * pass through here. In an official exam, and whenever the context cannot be read, they are withheld.
  * WL-R — «محرّر Regex» joins them (owner request 2026-12-01: «اجعله تدريبي»): it tells whether a value fits a pattern, so in an exam
  * it would check the answer to «اكتب تعبيرًا نمطيًا لـ …».
+ * RT1 — «محرّر زمن التشغيل» joins them: it writes T(n) and O(…) of any code, so in an exam it would answer «ما درجة النجاعة؟».
  */
-export const EXAM_EXCLUDED_TOOL_IDS: readonly StudentToolId[] = Object.freeze(["sqlEditor", "xmlEditor", "webEditor", "regexEditor"] as StudentToolId[]);
+export const EXAM_EXCLUDED_TOOL_IDS: readonly StudentToolId[] = Object.freeze(["sqlEditor", "xmlEditor", "webEditor", "regexEditor", "runtimeEditor"] as StudentToolId[]);
 export const isExamExcludedTool = (id: StudentToolId): boolean => EXAM_EXCLUDED_TOOL_IDS.includes(id);
 
 /**
