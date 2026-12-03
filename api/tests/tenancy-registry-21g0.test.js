@@ -75,6 +75,8 @@ const REGISTRY = {
     // BGR3 — every read and every write resolves the scope first, and a student is taken only through readScopeStudent / the scope's roster.
     "bagrut-records.js": /await resolveBagrutScope\(auth\.user,[\s\S]*if \(!scope\.ok\) return scope\.response;[\s\S]*readScopeStudent\(container, scope,[\s\S]*await resolveBagrutScope\(auth\.user,[\s\S]*if \(!scope\.ok\) return scope\.response;/,
     "bagrut-history.js": /await resolveBagrutScope\(auth\.user,[\s\S]*if \(!scope\.ok\) return scope\.response;[\s\S]*readScopeRoster\(container, scope,[\s\S]*scope: "layer" \}, \{ container, nowMs, deps, window: SENSITIVE_WINDOW_MS \}\);\s*if \(!scope\.ok\) return scope\.response;/,
+    // BGR4 — the import resolves the LAYER scope before it reads the workbook or a student.
+    "bagrut-import.js": /scope: "layer" \}, \{ container, nowMs, deps[\s\S]*if \(!scope\.ok\) return scope\.response;/,
     "bagrut-rules.js": /await resolveBagrutScope\(auth\.user,[\s\S]*if \(!scope\.ok\) return scope\.response;[\s\S]*scope: "layer" \}, \{ container, nowMs, deps,[\s\S]*if \(!scope\.ok\) return scope\.response;/ },
   operator: ["assignment-index-control.js", "build-bank-2025.js", "classify-bank-batch.js", "classify-question-preview.js", "import-html-exam.js", "inspect-html.js", "storage-status.js"],
   noData: ["ai-exam-composer.js", "ai-question-author.js", "ai-scenario-author.js", "analyze-global-exam-instruction.js", "exam-quality-fix.js",

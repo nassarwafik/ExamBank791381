@@ -5,10 +5,11 @@
 | BGR0 — وثيقة التصميم | مدموجة في 2026-12-02 (`b7883d5a`) | nassarwafik/ExamBank791381#823 |
 | BGR1 — المحرّك والقواعد والملف الوهمي | مدموجة في 2026-12-02 (`682dbfd8`) (§15) | nassarwafik/ExamBank791381#824 |
 | BGR2 — النطاق والهوية | مدموجة في 2026-12-02 (`95cd596b`) (§16) | nassarwafik/ExamBank791381#825 |
-| BGR3 — السجلات والتدقيق والـAPI | منفَّذة، بانتظار المراجعة المستقلة (§17) | — |
-| BGR4 – BGR8 | لم تبدأ | — |
+| BGR3 — السجلات والتدقيق والـAPI | مدموجة في 2026-12-03 (`7ddf6d22`) (§17) | nassarwafik/ExamBank791381#826 |
+| BGR4 — الاستيراد من Excel | منفَّذة، بانتظار المراجعة المستقلة (§18) | — |
+| BGR5 – BGR8 | لم تبدأ | — |
 
-الجدول التالي رأس مرحلة BGR0 كما كُتب عندها. ما نفّذته كل مرحلة وما خالفت فيه هذه الخطة في قسمها (§15، §16، §17).
+الجدول التالي رأس مرحلة BGR0 كما كُتب عندها. ما نفّذته كل مرحلة وما خالفت فيه هذه الخطة في قسمها (§15، §16، §17، §18).
 
 | البند | القيمة |
 |---|---|
@@ -959,3 +960,130 @@ SHA-256. **التشغيل الأول: 31 / 32، ونجت M15** (مستند فو�
 | M38 | deleting a grade asks only the edit capability | KILLED | records-bgr3 › in the enforce mode each action asks its own capability; the hom… |
 | M39 | reverting asks only the history-view capability | KILLED | records-bgr3 › in the enforce mode each action asks its own capability; the hom… |
 | M40 | publishing rules asks only the view capability | KILLED | records-bgr3 › in the enforce mode each action asks its own capability; the hom… |
+
+---
+
+## 18. BGR4 — الاستيراد من Excel (منفَّذة)
+
+| البند | القيمة |
+|---|---|
+| Baseline | `origin/main` = `7ddf6d2281e875ba6aa65535ad8cfe381e3b2dbe` (دمج #826) |
+| الفرع | `claude/eager-cray-p9x43v`، بالاستثناء نفسه من تسمية `AGENTS.md` §5 |
+| النطاق | قارئ المصنّف كاملًا، تحليله وتقريره، مسار الاستيراد (معاينة ثم تطبيق)، قدرة واحدة، ونسخة 2 من إعداد المركّز. **لا شاشة بعد** |
+| تغيير في سلوك المنتج | مسار API واحد، قدرة، ونسخة إعداد. قارئ الورقة الأولى القائم (`readXlsxRows`) لم يتغيّر. لا يتغيّر شيء لأي معلّم أو طالب |
+
+### 18.1 ما أُضيف
+
+| الملف | الغرض |
+|---|---|
+| `src/reports/xlsxRead.ts` | **إضافة** `readXlsxWorkbook`: كل الأوراق، نص الصيغة بجانب قيمتها المحفوظة أو خطئها، الخلايا المدموجة، وتوسيع الصيغ المشتركة. بلا اعتمادية جديدة، وفي المتصفح |
+| `src/bagrut/import/workbook.ts` | تحليل المصنّف: ما هو كل عمود، العلامات الخام لكل صف، وتقرير بكل ما لا يُستورد بصمت. نقي، ويدخل البناء المشترك |
+| `api/src/lib/bagrut/import.js` | المطابقة برقم الهوية، مستند الدفعة، والتطبيق القابل للاستئناف |
+| `api/src/functions/bagrut-import.js` | `/api/bagrut-import/{action?}`: قائمة الدفعات، المعاينة، التطبيق. لمركّز الطبقة فقط |
+| `api/src/lib/bagrut/records.js` | عملية داخلية `grade.import`: قيمة المصنّف لاستمارة محاولة واحدة بمعرّف ثابت |
+| `src/bagrut/engine/rules.ts`، `seedRuleSet.ts` | حقل اختياري `headers` للاستمارة: نصوص أخرى يكتبها مصنّف المدرسة لعمودها. عرض للمصنّف، لا جزء من علامة |
+| `capabilities.js`، `presets.js`، `route-capabilities.js` | القدرة `bagrut.import.use`، و`bagrut-layer-coordinator@2` (النسخة 1 باقية كما نُشرت) |
+| الاختبارات | `src/reports/xlsxReadWorkbook.bgr4.test.ts` (6)، `src/bagrut/import/workbook.bgr4.test.ts` (15)، `api/tests/bagrut-import-bgr4.test.js` (16) |
+| `scripts/mutate-bgr4.mjs` | حملة الطفرات (§18.5) |
+
+### 18.2 المسار كما نُفِّذ
+
+1. **في المتصفح:** القارئ يحوّل الملف إلى «شبكة» (أوراق، خلايا بقيمها ونصوص صيغها). الملف نفسه لا يُرفع ولا يُخزَّن.
+2. **المعاينة** (`preview`): الخادم يفحص الشبكة، يحلّلها بقواعد الفوج المفعَّلة، يطابق كل صف برقم هويته، ويحسب ما سيفعله كل صف
+   بسجل الطالب كما هو الآن. يخزّن **دفعة** ويعيد التقرير وبصمته. لا يُكتب شيء لأي طالب.
+3. **التطبيق** (`apply`): بالبصمة التي رآها المركّز، وبالقواعد نفسها، وبعامل ثانٍ خلال 10 دقائق. حدث تدقيق للدفعة قبل البدء، ثم
+   طالبًا طالبًا بالكتابة المسجَّلة نفسها التي للإدخال اليدوي (§17.2)، بمصدر `import:<batchId>`. الدفعة دفتر التطبيق.
+
+**أي ورقة لأي صف:** المركّز يحدّد (`sheetClasses`). اسم الصف في المنصة نص حر، فلا يُخمَّن من اسم الورقة. ورقة بلا تحديد لا تُستورد.
+
+**حالة كل صف في التقرير:**
+
+| الحالة | المعنى | يُستورد؟ |
+|---|---|---|
+| `ready` | يطابق طالبًا في الصف التربوي المحدَّد للورقة | نعم |
+| `otherClass` | يطابق طالبًا في صف تربوي آخر من الفوج | فقط بقبول المركّز لهذا الصف |
+| `noStudentInLayer` | لا يطابق أحدًا، **أو** يطابق طالبًا خارج الفوج (الجواب واحد) | لا |
+| `duplicateIdentity` | الرقم نفسه مرتين في الملف | لا، الصفّان معًا |
+| `identityInvalid` | رقم غير صالح | لا |
+| `sheetNotMapped` | ورقته بلا صف محدَّد | لا |
+
+### 18.3 ما يثبته
+
+| البند | النتيجة |
+|---|---|
+| قبول المرحلة: «صف كامل يُستورد من الملف الوهمي» | الملف يُقرأ من xlsx الحقيقي بقارئ المتصفح، ثم يُعاين ويُطبَّق عبر المسار: 34 طالبًا جاهزًا من 39 صفًّا، وعلامات كل منهم وحالاته تطابق النتائج المتوقعة، والمحرّك عبر الـAPI يعطي النهائيات المحسوبة باستقلال (التاريخ 50 حيث أظهر المصنّف 55) |
+| «التقرير يذكر كل خلل مزروع» | السبعة كلها، بمواضعها: صيغة تقرأ عمود مادة أخرى، مرجع مكسور، أوزان صيغة تخالف القواعد، 463 خانة فارغة حُسبت صفرًا، «חסם» و«חשד» كحالات، الطالب نفسه في ورقتين، وعنوان يسمّي صفًّا آخر |
+| الأعمدة من المصنّف وحده | دور كل عمود يطابق الوصف المكتوب باليد، بالرمز أو النص لا بالموضع. عمود غير معروف يُبلَّغ عنه ولا يُستورد |
+| الفروق | 465 خانة «نهائي» من 488 تخالف المحرّك، كل واحدة بسببها، مطابقة للقائمة المحسوبة باستقلال |
+| القارئ | الملف المبني والنسخة المحفوظة بـLibreOffice يعطيان التحليل نفسه؛ الصيغ المشتركة تُوسَّع كما يحرّكها Excel؛ قارئ الورقة الأولى لم يتغيّر |
+| ما ليس علامة | 101، سالب، كسر، نص مجهول، صيغة أو خطأ في خانة علامة: تُرفض خانةً خانة. الفارغة لا شيء، لا صفر |
+| «استيراد الملف نفسه مرتين لا يغيّر شيئًا» | إعادة تطبيق الدفعة، وإعادة استيراد الملف: لا حدث تغيير جديد. والتقرير يقول إنه طُبِّق. البصمة لمحتوى الشبكة لا لترتيب مفاتيحها |
+| الاستئناف بعد انقطاع | انقطاع بعد خمسة طلاب: الدفعة «قيد التطبيق» بخمسة في دفترها، والاستئناف يكمل. المجموع مطابق لتطبيق بلا انقطاع |
+| قيمة تغيّرت في المصنّف | تعدّل المحاولة الواحدة ولا تتراكم المحاولات، والقيمة القديمة في حدث التغيير |
+| الإدخال اليدوي لا يُكتب فوقه | قيمة مصنّف تخالف إدخالًا يدويًّا تعارض، لا تُستورد إلا بقبول؛ وبقبولها تُضاف بجانبه وهو يبقى |
+| الهوية (§4.9) | لا يُنشأ طالب ولا يُسجَّل؛ حساب خارج الفوج يُجاب كغير موجود؛ الدفعة والتقرير بلا رقم هوية ولا اسم |
+| التطبيق | تقرير غير الذي رآه المركّز يُرفض؛ قواعد تغيّرت بعد المعاينة تُرفض؛ فشل حدث التدقيق `503` ولا شيء يُكتب؛ طالب غادر بعد المعاينة يُتخطّى |
+| الأدوار | المربّون والمعلّمة بلا نطاق: `404`. المركّز بلا عامل ثانٍ: `403`. في `enforce`: نسخة 1 من إعداده تُرفض بالقدرة، ونسخة 2 تمرّ |
+
+### 18.4 ما خالفت فيه BGR4 هذه الخطة
+
+| # | الموضوع | ما نُفِّذ ولماذا |
+|---|---|---|
+| ص1 | «الطالب نفسه في ورقتين … حتى يختار المركّز» (§4.9) | الصفّان يُحجبان ويُبلَّغ عنهما، ولا خيار «اختر أحدهما» بعد: المركّز يصحّح الملف ويعيد الاستيراد |
+| ص2 | مطابقة الورقة بالصف | المركّز يحدّد صف كل ورقة. الخطة افترضت مطابقة باسم الورقة، واسم الصف في المنصة نص حر |
+| ص3 | نقل دالة البحث برقم الهوية إلى مكتبة مشتركة (§4.9) | لم تُنقل. مكتبة الاستيراد تستعمل الأوليّات نفسها (`normalizeIdentityNumber`، `studentCodeHash`، فهرس `platform/auth/`) دون مسّ `manage-students.js` |
+| ص4 | تحديد المادة التي يحسبها عمود «نهائي» | من أعمدة صيغته، لا من عنوانه: المادة التي تحوي أكثر ما تقرؤه الصيغة. هكذا تُكشف الصيغة التي تقرأ عمود مادة أخرى |
+| ص5 | حقل `headers` في مجموعة القواعد | إضافة اختيارية لشكل القواعد المدموج في BGR1، لعمودين في مصنّف المدرسة بلا رمز وبنص غير التسمية |
+| ص6 | فحص الهوية والتكرار في المتصفح | في الخادم فقط (يحتاج المنصة). التحليل المشترك يغطي بنية المصنّف وصيغه |
+| ص7 | التقدير اليدوي | يُستورد إن لم يكن في السجل تقدير، ويُعدّ تعارضًا إن خالف تقديرًا موجودًا |
+| ص8 | لا شاشة | القارئ والتحليل والمسار جاهزة ومختبَرة، وشاشة الاستيراد مع شاشات المركّز في BGR5 |
+
+### 18.5 إثبات الطفرات
+
+`node scripts/mutate-bgr4.mjs`: كل طفرة تزرع خللًا واحدًا وتشغّل ملفات اختبار المرحلة الثلاثة. طفرات مصدر التحليل تعيد بناء النسخة
+المترجمة قبل الاختبار وبعد الاستعادة. **التشغيل الأول: 34 / 36.**
+
+- **M33** (قيمة المصنّف محاولة جديدة في كل مرة): نقص في الاختبار، فلم يكن فيه استيراد ثانٍ بقيمة مختلفة. أُضيف.
+- **M14 الأولى** (قراءة وزن الصيغة بضرب عائم): **مكافئة**. لكل وزن من 0.001 إلى 0.999 بثلاث منازل، وقد فُحصت كلها، يعطي الضرب
+  العائم العدد نفسه. استُبدلت بطفرة حقيقية (وزن بأكثر من ثلاث منازل يُقصّ بصمت) تقتلها الاختبارات.
+
+**النتيجة النهائية: 36 / 36 KILLED**، ولا TIMEOUT، وكل ملف استُعيد بايتًا ببايت.
+
+| # | الخلل المزروع | النتيجة | قتله |
+|---|---|---|---|
+| M1 | a blank cell is imported as a zero | KILLED | import-bgr4 › lists every planted defect, and writes nothing of a student |
+| M2 | a grade above 100 is imported | KILLED | workbook.bgr4 › what is not a grade is refused cell by cell, and a blank is … |
+| M3 | a grade that is not an integer is imported | KILLED | workbook.bgr4 › what is not a grade is refused cell by cell, and a blank is … |
+| M4 | «חסם» is not a status (the cell is refused as unknown text) | KILLED | import-bgr4 › lists every planted defect, and writes nothing of a student |
+| M5 | a computed final column is imported as if it were a questionnaire | KILLED | import-bgr4 › lists every planted defect, and writes nothing of a student |
+| M6 | a column is matched by its position when its header is unknown | KILLED | import-bgr4 › lists every planted defect, and writes nothing of a student |
+| M7 | a final reading another subject's column is not reported | KILLED | import-bgr4 › lists every planted defect, and writes nothing of a student |
+| M8 | a broken reference is not reported | KILLED | import-bgr4 › lists every planted defect, and writes nothing of a student |
+| M9 | formula weights that are not the rules' are not reported | KILLED | import-bgr4 › lists every planted defect, and writes nothing of a student |
+| M10 | a blank treated as zero by a formula is not reported | KILLED | import-bgr4 › lists every planted defect, and writes nothing of a student |
+| M11 | a title naming another class is not reported | KILLED | import-bgr4 › lists every planted defect, and writes nothing of a student |
+| M12 | a final that differs from the engine's is not listed | KILLED | import-bgr4 › lists every planted defect, and writes nothing of a student |
+| M13 | the header row is assumed to be the first row | KILLED | import-bgr4 › lists every planted defect, and writes nothing of a student |
+| M14 | a formula weight with more than three decimals is silently cut | KILLED | workbook.bgr4 › a final's formula is understood only as ROUND(reference × we… |
+| M15 | a client's grid is not checked before it is read | KILLED | import-bgr4 › refuses a grid it cannot read, and a cohort without rules |
+| M16 | a shared formula is not moved for the cells that use it | KILLED | xlsxReadWorkbook.bgr4 › a SHARED formula is expanded for every cell that uses it, as… |
+| M17 | only the first sheet is read | KILLED | import-bgr4 › lists every planted defect, and writes nothing of a student |
+| M18 | an error cell is read as empty | KILLED | xlsxReadWorkbook.bgr4 › the built workbook: every sheet, cell, formula text, saved v… |
+| M19 | an account outside the cohort is matched (its existence is disclosed, and it would be written) | KILLED | import-bgr4 › lists every planted defect, and writes nothing of a student |
+| M20 | the same identity twice in the file is imported | KILLED | import-bgr4 › lists every planted defect, and writes nothing of a student |
+| M21 | a student of another homeroom than the sheet's is imported without acceptance | KILLED | import-bgr4 › lists every planted defect, and writes nothing of a student |
+| M22 | a sheet nobody mapped is imported into a class | KILLED | import-bgr4 › a sheet the coordinator did not map to a homeroom class is n… |
+| M23 | the batch stores the identity number | KILLED | import-bgr4 › the batch and the report carry no identity number and no nam… |
+| M24 | a preview writes the student's record | KILLED | import-bgr4 › lists every planted defect, and writes nothing of a student |
+| M25 | a report other than the one the coordinator saw is applied | KILLED | import-bgr4 › only the report the coordinator saw is applied, under the ru… |
+| M26 | a batch is applied under rules that changed after its preview | KILLED | import-bgr4 › only the report the coordinator saw is applied, under the ru… |
+| M27 | the application goes on when its audit record cannot be written | KILLED | import-bgr4 › only the report the coordinator saw is applied, under the ru… |
+| M28 | a manual entry is overwritten by a disagreeing workbook value | KILLED | import-bgr4 › a manual entry is never overwritten: a disagreeing workbook … |
+| M29 | a value already imported is imported again (a second change) | KILLED | import-bgr4 › importing the same file twice changes nothing |
+| M30 | a student already applied is applied again on resume | KILLED | import-bgr4 › importing the same file twice changes nothing |
+| M31 | the ledger is not written after each student (a resume starts over) | KILLED | import-bgr4 › importing the same file twice changes nothing |
+| M32 | a student who left the scope after the preview is still written | KILLED | import-bgr4 › a student of another homeroom is imported only when accepted… |
+| M33 | the workbook's value is a new attempt each time (no fixed id) | KILLED | import-bgr4 › a value the workbook changed since the last import EDITS the… |
+| M34 | the content hash depends on the order the keys arrived in | KILLED | import-bgr4 › importing the same file twice changes nothing |
+| M35 | applying needs no recent second factor | KILLED | import-bgr4 › only the report the coordinator saw is applied, under the ru… |
+| M36 | a homeroom teacher can import | KILLED | import-bgr4 › the import is the layer coordinator's: a homeroom teacher an… |

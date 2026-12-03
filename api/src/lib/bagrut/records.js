@@ -14,7 +14,7 @@ const engine = require("../shared-finalization/bagrut/engine/index.js");
 //       staffNote, changeKeys: [<change key> …], updatedAt }
 //   platform/bagrut/data/<cohortId>/changes/<inverted stamp>-<ch_16hex>.json     ONE IMMUTABLE DOCUMENT PER CHANGE (create-only)
 //     { schemaVersion: 1, changeId, key, cohortId, studentId, kind, questionnaire, attemptId, before, after, baseRev,
-//       actor, actorName, at, source: "manual" | "revert:<changeId>" }
+//       actor, actorName, at, source: "manual" | "revert:<changeId>" | "import:<batchId>" }
 //     The inverted stamp makes the storage listing newest-first. These are AUDIT RECORDS: never rewritten, never deleted by any code
 //     (400 days at least, owner decision D17), and the only place a replaced grade value is kept.
 //   platform/bagrut/data/<cohortId>/void/<changeId>.json     a change that was RECORDED but did not apply (a lost write race)
@@ -33,6 +33,7 @@ const INVERT_BASE = 9999999999999;
 const CHANGE_ID_RE = /^ch_[a-f0-9]{16}$/;
 const CHANGE_KEY_RE = /^\d{13}-ch_[a-f0-9]{16}$/;
 const ESTIMATES = ["eligible", "chance", "slim"];
+const WORKBOOK_ATTEMPT_ID = "wb";
 const MAX_NOTE = 500, MAX_SESSION = 40, MAX_OPS = 80, MAX_SUBJECTS = 40;
 
 class RecordError extends Error {
@@ -69,9 +70,25 @@ const gradeOrNull = v => (v === null || v === undefined || v === "" ? null : v);
  *   grade.delete  { questionnaire, attemptId }                                    the attempt stays in the record, marked deleted
  *   estimate.set  { estimate }      note.set { staffNote }      plan.set { trackId, subjects, schoolItemsDone }
  *   restore       (internal: a revert) puts back exactly what a change replaced
+ *   grade.import  (internal: the Excel import, BGR4) { questionnaire, status, exam } — the WORKBOOK's value of a questionnaire is ONE
+ *                 attempt with the fixed id "wb": importing the same value again changes nothing; manual attempts are never touched
  */
 function applyOp(record, op, compiled, ctx) {
   const kind = op && typeof op.kind === "string" ? op.kind : "";
+  if (kind === "grade.import") {
+    const key = String(op.questionnaire || "");
+    if (!compiled.questionnaire.has(key)) throw new RecordError(400, "BAGRUT_QUESTIONNAIRE_UNKNOWN");
+    const attempts = Array.isArray(record.grades[key]) ? record.grades[key].map(a => ({ ...a })) : [];
+    const index = attempts.findIndex(a => a.attemptId === WORKBOOK_ATTEMPT_ID);
+    const before = index >= 0 ? attempts[index] : null;
+    const fields = { status: op.status, exam: gradeOrNull(op.exam), magen: null, sessionId: null };
+    if (before && before.deleted !== true && same({ status: before.status, exam: before.exam, magen: before.magen ?? null, sessionId: before.sessionId ?? null }, fields)) return null;
+    const after = { attemptId: WORKBOOK_ATTEMPT_ID, ...fields, source: ctx.source, enteredAt: ctx.iso, enteredBy: ctx.actor };
+    if (index >= 0) attempts[index] = after; else attempts.push(after);
+    if (engine.readQuestionnaire(compiled, key, { [key]: attempts }).state === "invalid") throw new RecordError(400, "BAGRUT_GRADE_INVALID");
+    record.grades = { ...record.grades, [key]: attempts };
+    return { kind, questionnaire: key, attemptId: WORKBOOK_ATTEMPT_ID, before, after };
+  }
   if (kind === "grade.set" || kind === "grade.delete" || (kind === "restore" && op.target === "grade")) {
     const key = String(op.questionnaire || "");
     if (!compiled.questionnaire.has(key)) throw new RecordError(400, "BAGRUT_QUESTIONNAIRE_UNKNOWN");
@@ -247,6 +264,6 @@ function studentResults(compiled, record) {
 }
 
 module.exports = {
-  RecordError, CHANGE_KEY_RE, ESTIMATES, recordName, BAGRUT_CHANGES, changeName, voidName, emptyRecord, readRecord, saveStudent, readChange, revertChange,
+  RecordError, CHANGE_KEY_RE, ESTIMATES, WORKBOOK_ATTEMPT_ID, recordName, BAGRUT_CHANGES, changeName, voidName, emptyRecord, readRecord, saveStudent, readChange, revertChange,
   readFeed, readStudentHistory, studentResults
 };
