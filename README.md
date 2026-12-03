@@ -218,6 +218,9 @@ The frontend reads no runtime environment variables.
   waivable per attempt by the teacher; off by default (`docs/enterprise-print-late-d5.md` §2).
 - **Backups.** Blob soft delete, versioning and point-in-time restore are settings the owner turns on in Azure; the
   procedure, the restore steps and a drill are in `docs/operations-backup-restore.md`.
+- **Bagruti+ with real data.** Nothing exists in production until the owner creates the first layer. The gate before real data,
+  the restore drill for its documents, one class for two weeks without Excel, the stop criteria and the production measure of a
+  layer's report are in `docs/operations-bagrut-pilot.md` (owner, coordinator and homeroom teacher only; never an agent).
 
 ## Change workflow
 
