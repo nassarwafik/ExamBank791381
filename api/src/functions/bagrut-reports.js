@@ -8,7 +8,7 @@ const { resolveBagrutScope, readScopeRoster, NO_STORE } = require("../lib/bagrut
 const { SENSITIVE_WINDOW_MS } = require("../lib/identity/teacher-mfa");
 const { activeRules, readSettings, RulesError } = require("../lib/bagrut/rulesets");
 const { RecordError, readRosterRecords } = require("../lib/bagrut/records");
-const { scopeReport } = require("../lib/bagrut/report");
+const { scopeReport, logReportMeasure } = require("../lib/bagrut/report");
 
 // BGR7 — «بجروتي+»: the reports of a layer or of one homeroom class (docs/enterprise-bagrut-bgr-plan.md §7, §8, §21).
 // Route: /api/bagrut-reports/{action?}
@@ -26,6 +26,7 @@ const { scopeReport } = require("../lib/bagrut/report");
 // The server decides: capability, then the module's ONE scope authority — before a student is read. A homeroom teacher gets her class;
 // asking for the export, she is not a coordinator: the same 404 as anyone else. Read only: no record is written by this route.
 // Every number is the engine's (lib/bagrut/report.js); a cohort without an active rule set answers `report: null`.
+// BGR8: each report served leaves one operational line, `bagrut.report.measured` — counts and a duration, no id, name or grade.
 const reply = (status, body) => ({ status, headers: NO_STORE, jsonBody: body });
 const NOT_FOUND = () => reply(404, { ok: false, code: "BAGRUT_NOT_FOUND", error: "غير موجود." });
 
@@ -73,6 +74,7 @@ async function handler(request, deps = {}, obs = null) {
     const settings = await readSettings(container, cohortId, deps);
     const homerooms = await readRosterRecords(container, cohortId, await readScopeRoster(container, read, deps, { identity: exporting }));
     const report = scopeReport({ compiled: rules.compiled, settings, homerooms, today }, { identity: exporting, cards: cards && !exporting });
+    logReportMeasure(obs, { via: scope.via, exported: exporting, cards: cards && !exporting, classes: read.classIds.length, report });
     return reply(200, { ok: true, via: scope.via, ruleSetId: rules.ruleSetId, cohort, report });
   } catch (e) {
     if (!(e instanceof RecordError) && !(e instanceof RulesError)) obs?.logError?.("bagrut.reports.error", e, { action });

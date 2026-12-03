@@ -94,4 +94,21 @@ function scopeReport({ compiled: c, settings, homerooms, today }, options = {}) 
   };
 }
 
-module.exports = { scopeReport, STATUSES, STANDINGS };
+/**
+ * BGR8 — the production MEASURE of a report (docs/operations-bagrut-pilot.md §7, design record §22): one operational log line per report
+ * served, so the owner can read in Application Insights how long a whole layer takes on the real storage, by its size. Counts and a
+ * duration only: no cohort, class or student id, no name, no number, no grade (lib/observability.js redacts by key name besides).
+ * Logging never changes the answer: a missing or failing logger is ignored.
+ */
+function logReportMeasure(obs, { via, exported = false, cards = false, classes, report }) {
+  try {
+    if (!obs || typeof obs.logInfo !== "function" || !report) return;
+    obs.logInfo("bagrut.report.measured", {
+      via: String(via || ""), export: exported === true, cards: cards === true,
+      classes: Number(classes) || 0, students: Number(report.totals && report.totals.students) || 0, exams: Array.isArray(report.exams) ? report.exams.length : 0,
+      durationMs: typeof obs.durationMs === "function" ? obs.durationMs() : null
+    });
+  } catch { /* a log line never changes a report */ }
+}
+
+module.exports = { scopeReport, logReportMeasure, STATUSES, STANDINGS };

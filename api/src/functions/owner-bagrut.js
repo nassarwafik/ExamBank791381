@@ -14,7 +14,7 @@ const { readTeacherMfa, isEnrolled, issueEnrolment } = require("../lib/identity/
 const { readScopeRoster, ownerCohortClasses } = require("../lib/bagrut/scope");
 const { activeRules, readSettings } = require("../lib/bagrut/rulesets");
 const { readRosterRecords } = require("../lib/bagrut/records");
-const { scopeReport } = require("../lib/bagrut/report");
+const { scopeReport, logReportMeasure } = require("../lib/bagrut/report");
 
 // BGR2 — «بجروتي+»: the OWNER sets up the module (docs/enterprise-bagrut-bgr-plan.md §4.1, §4.2, §4.4). Route: /api/owner-bagrut/{action?}
 // (owner session only; a teacher or student token never reaches it). Nothing of the module exists until the owner creates a cohort.
@@ -90,7 +90,9 @@ async function handler(request, deps = {}, obs = null) {
       if (!rules) return reply(200, { ok: true, cohort: summary, ruleSetId: null, report: null });
       const settings = await readSettings(container, cohortId, deps);
       const homerooms = await readRosterRecords(container, cohortId, await readScopeRoster(container, await ownerCohortClasses(container, cohort, deps), deps));
-      return reply(200, { ok: true, cohort: summary, ruleSetId: rules.ruleSetId, report: scopeReport({ compiled: rules.compiled, settings, homerooms, today: iso.slice(0, 10) }) });
+      const report = scopeReport({ compiled: rules.compiled, settings, homerooms, today: iso.slice(0, 10) });
+      logReportMeasure(obs, { via: "owner", classes: homerooms.length, report });
+      return reply(200, { ok: true, cohort: summary, ruleSetId: rules.ruleSetId, report });
     }
     if (method !== "POST") return reply(404, { ok: false, code: "NOT_FOUND", error: "غير موجود." });
     const denial = stepUpDenial(session, nowMs);

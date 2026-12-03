@@ -9,10 +9,10 @@
 | BGR4 — الاستيراد من Excel | مدموجة في 2026-12-03 (`9411944f`) (§18) | nassarwafik/ExamBank791381#827 |
 | BGR5 — شاشات المركّز والمربّي | مدموجة في 2026-12-03 (`9411944f`) (§19) | nassarwafik/ExamBank791381#827 |
 | BGR6 — شاشة الطالب «بطاقتي في البجروت» | مدموجة في 2026-12-03 (`9411944f`) (§20) | nassarwafik/ExamBank791381#827 |
-| BGR7 — التقارير والطباعة والتصدير | منفَّذة، بانتظار المراجعة المستقلة (§21) | — |
-| BGR8 — التجربة والإطلاق | لم تبدأ (تحتاج موافقة المدرسة على البيانات الحقيقية: قرار المالك) | — |
+| BGR7 — التقارير والطباعة والتصدير | مدموجة في 2026-12-03 (`09acecd6`) (§21) | nassarwafik/ExamBank791381#828 |
+| BGR8 — التجربة والإطلاق | جزء المستودع منفَّذ، بانتظار المراجعة المستقلة (§22). التجربة نفسها فعل المالك والمدرسة (`docs/operations-bagrut-pilot.md`) | — |
 
-الجدول التالي رأس مرحلة BGR0 كما كُتب عندها. ما نفّذته كل مرحلة وما خالفت فيه هذه الخطة في قسمها (§15، §16، §17، §18، §19، §20، §21).
+الجدول التالي رأس مرحلة BGR0 كما كُتب عندها. ما نفّذته كل مرحلة وما خالفت فيه هذه الخطة في قسمها (§15، §16، §17، §18، §19، §20، §21، §22).
 
 | البند | القيمة |
 |---|---|
@@ -1714,3 +1714,119 @@ Functions (زمن البدء البارد، حدّ الاستجابة). القي
 | M46 | the owner's report is read before the owner asks | KILLED | owner › nothing is read before the owner asks; then the layer's report — no identity number, no st… (+2) |
 | M47 | the owner's second factor is not asked (the refusal is only an error) | KILLED | owner › after the short window the owner's second factor is asked, then the report is read |
 | M48 | a 401 does not sign the owner out | KILLED | owner › a 401 signs the owner out; a layer without active rules says so |
+
+---
+
+## 22. BGR8 — التجربة والإطلاق: جزء المستودع (منفَّذ)
+
+| البند | القيمة |
+|---|---|
+| Baseline | `origin/main` = `09acecd6f83b89c34d8ab5c6591fc826a1b4a06c` (دمج #828، BGR7) |
+| الفرع | `claude/eager-cray-p9x43v` (الاستثناء المسجَّل في رأس الوثيقة) |
+| النطاق | ما يحتاجه المالك والمدرسة لتشغيل آمن ببيانات حقيقية: **دليل التجربة** وقياس تقرير الطبقة **في الإنتاج**. التجربة نفسها (الموافقة، الإعداد، الاستيراد، الأسبوعان) فعل المالك والمركّز والمربّي من الواجهة ومن Azure، **لا فعل وكيل** (§10؛ `AGENTS.md` §11) |
+
+### 22.1 ما أُضيف
+
+| الملف | الغرض |
+|---|---|
+| `docs/operations-bagrut-pilot.md` | دليل التشغيل: البوابة قبل البيانات الحقيقية (ب1–ب10)، تمرين استعادة خاص بمستندات القسم، الإعداد، الاستيراد والمطابقة، الأسبوعان بلا Excel، معايير النجاح والتوقّف والرجوع، القياس والتنبيهات، الحوادث الصغيرة، الخصوصية، وسجل التجربة |
+| `api/src/lib/bagrut/report.js` ← `logReportMeasure` | سطر تشغيلي واحد لكل تقرير يُقدَّم: `bagrut.report.measured` |
+| `api/src/functions/bagrut-reports.js`، `api/src/functions/owner-bagrut.js` | يستدعيانه بعد بناء التقرير، وقبل الجواب |
+| `api/tests/bagrut-pilot-bgr8.test.js` (4) | الاختبارات: بالمعالجات الحقيقية وسياق الطلب الحقيقي من `lib/observability.js` |
+| `scripts/mutate-bgr8.mjs` | حملة الطفرات (§22.6) |
+| `README.md` | سطر يشير إلى الدليل في «Operations» |
+
+### 22.2 القياس كما نُفِّذ
+
+قياس BGR7 (§21.3) كان على نموذج تأخير محلي. الإنتاج يضيف ما لا يقيسه النموذج: زمن التخزين الحقيقي، والبدء البارد، والحمل. لذلك يترك كل
+تقرير يُقدَّم سطرًا واحدًا يقرؤه المالك في Application Insights (الدليل §7):
+
+| الحقل | القيمة |
+|---|---|
+| `via` | `layer` أو `homeroom` أو `owner` |
+| `export` | تصدير المركّز بأرقام الهوية أم لا |
+| `cards` | مع بطاقات الطلاب للطباعة أم لا |
+| `classes` | عدد الصفوف المقروءة (صف واحد مع `onlyClass`) |
+| `students` | عدد الطلاب في التقرير |
+| `exams` | عدد الامتحانات القادمة في التقرير |
+| `durationMs` | من بداية الطلب إلى بناء التقرير، بساعة رتيبة |
+
+**ما ليس فيه:** معرّف طبقة أو صف أو طالب، أو اسم، أو رقم هوية، أو علامة، أو عدد بحسب الحالة. الدالة تبني السطر حقلًا حقلًا من قائمة
+ثابتة، فلا يدخله شيء آخر مرّ إليها. و`lib/observability.js` يحذف بعد ذلك بحسب اسم المفتاح.
+
+**القياس لا يغيّر التقرير:** مسجّل غائب أو فاشل يُتجاهل. لا قياس بلا تقرير: الرفض، و`503`، وطبقة بلا قواعد مفعَّلة لا تترك سطرًا.
+
+**القرار الذي يخدمه:** إن بقي أبطأ تقرير لطبقة كاملة تحت الدقيقة، يبقى قرار BGR7 بلا فهرس مشتق. إن اقترب منها، فالفهرس مرحلة جديدة
+بقرار المالك (الدليل §7).
+
+### 22.3 دليل التجربة: ما يقرّره
+
+- **البوابة (ب1–ب10):** لا بيانات حقيقية قبل موافقة المدرسة المكتوبة، وحماية Azure المفعّلة، وتمرينَي الاستعادة، وApplication Insights،
+  وأجوبة المركّز عن ق-م1 إلى ق-م10، وقرار المالك في ق11 (أدناه).
+- **الاستعادة بأضيق نطاق:** التراجع من الواجهة أولًا، ثم نسخة سجل طالب، ثم نقطة زمنية على `students/` وحدها. **لا** تُعاد `changes/`
+  و`void/` إلى الوراء أبدًا: سجلات تدقيق. الاستعادة آمنة لأن التغيير «مطبَّق» فقط إن ذكره سجل الطالب (§4.6)، فما بعد نقطة الاستعادة
+  يظهر «غير مطبَّق» ولا يُحذف.
+- **المطابقة قبل العدّ:** كل سطر غير `ready`، وكل «يحتاج متابعة»، وكل «التقدير اليدوي يخالف المحسوب» يُفهم سببه قبل أن يبدأ
+  الأسبوعان.
+- **التوقّف:** وصول خارج النطاق، أو حساب يخالف القواعد، أو فقد علامة. الرجوع إلى Excel لا يحذف شيئًا: التصدير يحمل كل ما أُدخل.
+- **لا بيانات حقيقية خارج المنصة:** الخلل يُوصف بمثال وهمي، والإصلاح طلب دمج بإثبات فشل أولًا.
+
+**ق11 (قرار جديد للمالك، الدليل §10):** الطالب يرى بطاقته متى كان صفّه صفًّا تربويًّا في طبقة لها قواعد مفعَّلة (BGR6)، ولا مفتاح
+منفصل لإظهارها. التوصية للتجربة: قبول ذلك، وتنفيذ التفعيل والاستيراد والمطابقة في اليوم نفسه خارج الدوام. البديل مرحلة صغيرة لمفتاح
+«إظهار البطاقات للطلاب» لكل طبقة.
+
+### 22.4 ما يثبته
+
+| الاختبار | ما يثبته |
+|---|---|
+| «the coordinator's layer, one of its classes…» | كل تقرير يُقدَّم (طبقة، صف منها، مع البطاقات، التصدير، صف المربّي، المالك) يترك سطرًا واحدًا بالقيم الصحيحة، وحقوله هي القائمة الثابتة بالضبط |
+| «the line names no cohort, class or student…» | لا معرّف ولا اسم ولا رقم هوية ولا حالة في السطر، وكل قيمة عدد أو علامة منطقية أو مدة أو تسمية المسار |
+| «a refusal, a missing factor, a cohort without rules…» | لا سطر بلا تقرير: طبقة بلا قواعد (للمركّز والمالك والتصدير)، الرفض بكل أشكاله، و`503` |
+| «a logger that throws, or none at all…» | مسجّل يرمي خطأ أو غائب: الجواب مطابق لجواب بلا مسجّل |
+
+اختبارات BGR7 كلها تمرّ كما هي: القياس لم يغيّر جوابًا.
+
+### 22.5 ما خالفت فيه BGR8 هذه الخطة، وما لم يُفعل
+
+| # | الموضوع | ما نُفِّذ ولماذا |
+|---|---|---|
+| ت1 | «صف واحد أسبوعين بلا Excel» (§12) | **لم يحدث بعد:** يحتاج موافقة المدرسة وفعل المالك والمركّز. هذه المرحلة تسلّم الدليل الذي تسير عليه التجربة والقياس الذي يحكم على أدائها. نتيجة التجربة تُسجَّل في سجل التجربة عند المالك (الدليل §11)، لا في المستودع |
+| ت2 | «تمرين استعادة منجَز» (§12) | الدليل يكتب التمرين الخاص بالقسم (§2.2). تنفيذه في Azure فعل المالك (`AGENTS.md` §11) |
+| ت3 | ظهور البطاقة للطلاب | لم يُبنَ مفتاح: قرار للمالك (ق11، §22.3) |
+| ت4 | حملات طفرات سابقة | فحص قبل هذه الحملة وجد أن `scripts/mutate-bgr3.mjs` (M6، M13) و`scripts/mutate-bgr2.mjs` (M5) لم تعد تطابق نصّها: تغيّرت الشيفرة بعد دمج مراحلها (BGR4 كرّر سطرين في `records.js`، وBGR7 غيّر قراءة القائمة في `scope.js`). نتائجها مسجَّلة يوم دمج كل مرحلة (§16.5، §17.5). لم تُصلَح هنا: خارج نطاق BGR8، وتُذكر لمراجعة مستقلة لاحقة |
+
+### 22.6 إثبات الطفرات
+
+`node scripts/mutate-bgr8.mjs`: كل طفرة تزرع خللًا واحدًا وتشغّل `bagrut-pilot-bgr8` و`bagrut-reports-bgr7`، وتسجّل **كل** اختبار
+فشل معها.
+
+**التشغيل الأول: 13 / 16 KILLED، وثلاث طفرات نجت:**
+
+- **M10 «المسار يمرّر معرّفات الصفوف بجانب الأعداد».** مكافئة: السطر يُبنى حقلًا حقلًا من قائمة ثابتة، فلا تصله حجة زائدة. استُبدلت
+  بطفرة تغيّر ما يحمله حقل `classes` نفسه.
+- **M13 «طبقة بلا قواعد تُقاس تقريرًا فارغًا».** ثغرة في الاختبار: كان يتحقق من غياب القياس بعد أن يفرّغ قائمة الأسطر. أُضيف التحقق
+  قبل التفريغ، ومعه التصدير لطبقة بلا قواعد.
+- **M16 «حذف الحارس لمسجّل غائب».** مكافئة: الاستدعاء نفسه يرمي داخل `try` فيُبتلع. استُبدلت بطفرة «اسم آخر للحدث»: الاسم هو ما
+  يقرؤه استعلام الدليل وتنبيهه.
+
+**النتيجة النهائية: 16 / 16 KILLED**، ولا TIMEOUT، وكل ملف استُعيد بايتًا ببايت (sha256). `pilot` هو `bagrut-pilot-bgr8`،
+و`reports` هو `bagrut-reports-bgr7`. (+n) عدد الاختبارات الأخرى التي فشلت معه.
+
+| # | الخلل المزروع | النتيجة | قتله |
+|---|---|---|---|
+| M1 | the coordinator's and the homeroom teacher's reports are not measured | KILLED | pilot › the coordinator's layer, one of its classes, the cards, the export, the homeroom teacher's clas… (+1) |
+| M2 | the owner's reading is not measured | KILLED | pilot › the coordinator's layer, one of its classes, the cards, the export, the homeroom teacher's clas… (+1) |
+| M3 | the export is not told apart from a report | KILLED | pilot › the coordinator's layer, one of its classes, the cards, the export, the homeroom teacher's clas… |
+| M4 | a report with the cards is not told apart | KILLED | pilot › the coordinator's layer, one of its classes, the cards, the export, the homeroom teacher's clas… |
+| M5 | the classes measured are the scope's, not the classes read (`onlyClass`) | KILLED | pilot › the coordinator's layer, one of its classes, the cards, the export, the homeroom teacher's clas… |
+| M6 | the owner's reading is labelled as the coordinator's | KILLED | pilot › the coordinator's layer, one of its classes, the cards, the export, the homeroom teacher's clas… |
+| M7 | no duration is measured | KILLED | pilot › the coordinator's layer, one of its classes, the cards, the export, the homeroom teacher's clas… |
+| M8 | the measure is logged as a warning | KILLED | pilot › the coordinator's layer, one of its classes, the cards, the export, the homeroom teacher's clas… |
+| M9 | the line lists the students it counted | KILLED | pilot › the coordinator's layer, one of its classes, the cards, the export, the homeroom teacher's clas… (+1) |
+| M10 | the line names the classes read instead of counting them | KILLED | pilot › the coordinator's layer, one of its classes, the cards, the export, the homeroom teacher's clas… (+1) |
+| M11 | the line carries the counts by status | KILLED | pilot › the coordinator's layer, one of its classes, the cards, the export, the homeroom teacher's clas… (+1) |
+| M12 | the route passes the whole cohort to the line | KILLED | pilot › the coordinator's layer, one of its classes, the cards, the export, the homeroom teacher's clas… (+1) |
+| M13 | a cohort without rules is measured as an empty report | KILLED | pilot › a refusal, a missing factor, a cohort without rules and a storage error leave no measure |
+| M14 | a refused `onlyClass` is measured | KILLED | pilot › a refusal, a missing factor, a cohort without rules and a storage error leave no measure |
+| M15 | a failing logger breaks the report | KILLED | pilot › a logger that throws, or none at all, leaves the report exactly as it is |
+| M16 | the measure is logged under another name | KILLED | pilot › the coordinator's layer, one of its classes, the cards, the export, the homeroom teacher's clas… (+1) |
