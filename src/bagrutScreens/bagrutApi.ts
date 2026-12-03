@@ -5,6 +5,7 @@ import { teacherFetchJson, TeacherHttpError, announceTeacherSessionExpired, SESS
 import { NETWORK_ERROR_TEXT, UNEXPECTED_RESPONSE_TEXT, userFacingMessage } from "../userFacingErrors";
 import type { Attempt, CertificateReason, CertificateStatus, GradeStatus, ManualEstimate, RequiredGrade, RuleProblem, RuleSet, SubjectStanding } from "../bagrut/engine";
 import type { Finding, FinalDifference, WorkbookGrid } from "../bagrut/import/workbook";
+import type { SbCount, SbLabels, SbReason, SbRequired, StudentBagrutCard } from "../student/studentBagrutView";
 
 export type BagrutScopeKind = "layer" | "homeroom";
 /** What a request is asked for: a whole layer (its coordinator) or one homeroom class (its teacher). */
@@ -62,6 +63,29 @@ export type ImportPreview = { ok: true; batchId: string; contentHash: string; re
 export type ImportApplied = { ok: true; batchId: string; status: "previewed" | "applying" | "applied"; students: { applied: number; unchanged: number; skipped: number }; changes: number };
 export type ImportBatch = { batchId: string; status: "previewed" | "applying" | "applied"; createdAt: string; createdBy: string; appliedAt: string; contentHash: string; rows: number; applied: number };
 
+// BGR7 — the report of a scope (GET /api/bagrut-reports): every number is the server's engine, a student's row is built from the
+// student's own card. `identityNumber` only in the layer coordinator's export; `card` only when asked (`cards`) — the student's own.
+export type ReportGrade = { state: string; gradeMilli: number | null; missingReason: string | null };
+export type ReportStudent = {
+  studentId: string; displayName: string; classId: string; track: StudentBagrutCard["track"];
+  status: string; reasons: SbReason[]; units: SbCount; fiveUnitSubjects: SbCount; estimate: ManualEstimate | null; estimateDisagrees: boolean;
+  subjects: { subjectId: string; standing: string; final: number | null; required: SbRequired }[];
+  grades: Record<string, ReportGrade>; schoolItemsOpen: string[];
+  identityNumber?: string; card?: Omit<StudentBagrutCard, "cohort" | "className">;
+};
+export type ReportExam = { date: string; session: string; questionnaire: string; labels: SbLabels; codes: string[]; students: { studentId: string; magen: number | null; subjects: { subjectId: string; required: SbRequired }[] }[] };
+export type BagrutReport = {
+  passMark: number; today: string;
+  totals: { students: number; byStatus: Record<string, number> };
+  classes: { classId: string; name: string; students: number; byStatus: Record<string, number> }[];
+  students: ReportStudent[];
+  subjects: { subjectId: string; labels: SbLabels; units: number | null; taking: number; byStanding: Record<string, number> }[];
+  questionnaires: { key: string; labels: SbLabels; codes: string[] }[];
+  schoolItems: { itemId: string; labels: SbLabels }[];
+  exams: ReportExam[];
+};
+export type BagrutReportAnswer = { ok: true; via: BagrutScopeKind | "owner"; ruleSetId: string | null; cohort: { cohortId: string; label: string; graduationYear: number }; report: BagrutReport | null };
+
 const query = (ref: BagrutScopeRef, extra: Record<string, string> = {}) =>
   "?" + new URLSearchParams({ cohortId: ref.cohortId, scope: ref.scope, ...(ref.scope === "homeroom" && ref.classId ? { classId: ref.classId } : {}), ...extra }).toString();
 const post = (body: unknown): RequestInit => ({ method: "POST", body: JSON.stringify(body) });
@@ -117,6 +141,10 @@ export const bagrutApi = {
   enrolStart: (token: string, enrolmentCode: string) => mfaPost<{ ok: true; otpauthUri: string; secret: string }>(token, "enrol-start", { enrolmentCode }, "تعذّر بدء التسجيل."),
   enrolConfirm: (token: string, code: string) => mfaPost<MfaStatus & { ok: true; recoveryCodes: string[] }>(token, "enrol-confirm", { code }, "تعذّر تأكيد الرمز."),
   stepUp: (token: string, body: { code?: string; recoveryCode?: string }) => mfaPost<MfaStatus & { ok: true }>(token, "stepup", body, "تعذّر التحقق."),
+  report: (token: string, ref: BagrutScopeRef, extra: { onlyClass?: string; cards?: boolean } = {}) =>
+    teacherFetchJson<BagrutReportAnswer>(token, "/api/bagrut-reports" + query(ref, { ...(extra.onlyClass ? { onlyClass: extra.onlyClass } : {}), ...(extra.cards ? { cards: "1" } : {}) }), {}, "تعذّر تحميل التقرير."),
+  /** The layer coordinator's export with the identity numbers: a second factor of the last ten minutes, recorded by the server. */
+  exportReport: (token: string, cohortId: string) => teacherFetchJson<BagrutReportAnswer>(token, "/api/bagrut-reports/export", post({ cohortId }), "تعذّر تصدير التقرير."),
   importHome: (token: string, cohortId: string) =>
     teacherFetchJson<{ ok: true; batches: ImportBatch[]; homerooms: { classId: string; name: string; students: number }[] }>(token, "/api/bagrut-import?" + new URLSearchParams({ cohortId }).toString(), {}, "تعذّر تحميل الاستيراد."),
   importPreview: (token: string, cohortId: string, grid: WorkbookGrid, sheetClasses: Record<string, string>) =>

@@ -6,7 +6,7 @@ const { getContainer } = require("../lib/platform-storage");
 const { resolveBagrutScope, readScopeRoster, readScopeStudent, bagrutStudentCardView, NO_STORE } = require("../lib/bagrut/scope");
 const { SENSITIVE_WINDOW_MS } = require("../lib/identity/teacher-mfa");
 const { activeRules, RulesError } = require("../lib/bagrut/rulesets");
-const { RecordError, readRecord, saveStudent, readStudentHistory, studentResults } = require("../lib/bagrut/records");
+const { RecordError, readRecord, saveStudent, readStudentHistory, readRosterRecords, studentResults } = require("../lib/bagrut/records");
 
 // BGR3 — «بجروتي+»: the students' Bagrut records (docs/enterprise-bagrut-bgr-plan.md §7, §17). Route: /api/bagrut-records/{action?}
 //
@@ -64,10 +64,10 @@ async function handler(request, deps = {}, obs = null) {
         const { record } = await readRecord(container, cohortId, studentId);
         return reply(200, { ok: true, via: scope.via, ruleSetId: rules ? rules.ruleSetId : null, student: bagrutStudentCardView(found.student, found.classId), record: visibleRecord(record), results: studentResults(compiled, record), history: await readStudentHistory(container, record) });
       }
-      const homerooms = await readScopeRoster(container, scope, deps);
+      const homerooms = await readRosterRecords(container, cohortId, await readScopeRoster(container, scope, deps));   // BGR7: bounded parallel reads
       for (const room of homerooms) {
         for (const s of room.students) {
-          const { record } = await readRecord(container, cohortId, s.userId);
+          const record = s.record;
           s.record = visibleRecord(record);
           s.results = studentResults(compiled, record);
         }

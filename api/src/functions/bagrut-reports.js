@@ -1,0 +1,84 @@
+const { app } = require("@azure/functions");
+const { withObservability } = require("../lib/observability");
+const { requireTeacherSession } = require("../lib/teacher-session");
+const { requireCapability } = require("../lib/access/require-capability");
+const { getContainer } = require("../lib/platform-storage");
+const { recordAuditEventStrict } = require("../lib/audit-log");
+const { resolveBagrutScope, readScopeRoster, NO_STORE } = require("../lib/bagrut/scope");
+const { SENSITIVE_WINDOW_MS } = require("../lib/identity/teacher-mfa");
+const { activeRules, readSettings, RulesError } = require("../lib/bagrut/rulesets");
+const { RecordError, readRosterRecords } = require("../lib/bagrut/records");
+const { scopeReport } = require("../lib/bagrut/report");
+
+// BGR7 — «بجروتي+»: the reports of a layer or of one homeroom class (docs/enterprise-bagrut-bgr-plan.md §7, §8, §21).
+// Route: /api/bagrut-reports/{action?}
+//
+//   GET  ?cohortId=&scope=layer | scope=homeroom&classId=       → { report } — every student of the scope with the certificate status,
+//        [&onlyClass=<classId>] [&cards=1]                         its reasons and each subject's standing; counts by status, class and
+//                                                                  subject; the exams ahead. `onlyClass` narrows a layer to one of its
+//                                                                  classes; `cards` adds each student's own card (for printing — exactly
+//                                                                  what the student sees). No identity number.
+//   POST export { cohortId }                                    → the layer's report WITH the students' identity numbers (owner decision 4:
+//                                                                  the coordinator's export carries them). The LAYER COORDINATOR only,
+//                                                                  with a second-factor check of the last 10 minutes; recorded in the
+//                                                                  audit log BEFORE anything is read — it cannot be recorded → 503, no data.
+//
+// The server decides: capability, then the module's ONE scope authority — before a student is read. A homeroom teacher gets her class;
+// asking for the export, she is not a coordinator: the same 404 as anyone else. Read only: no record is written by this route.
+// Every number is the engine's (lib/bagrut/report.js); a cohort without an active rule set answers `report: null`.
+const reply = (status, body) => ({ status, headers: NO_STORE, jsonBody: body });
+const NOT_FOUND = () => reply(404, { ok: false, code: "BAGRUT_NOT_FOUND", error: "غير موجود." });
+
+async function handler(request, deps = {}, obs = null) {
+  const method = String(request.method || "GET").toUpperCase();
+  const action = String(request.params?.action || "").toLowerCase();
+  try {
+    const auth = await requireTeacherSession(request, deps);
+    if (!auth.ok) return auth.response;
+    const capabilityDenial = await requireCapability(auth, "bagrut-reports.js", method === "GET" ? "GET" : action, deps, obs);
+    if (capabilityDenial) return capabilityDenial;
+    const exporting = method === "POST" && action === "export";
+    if (!exporting && !(method === "GET" && !action)) return reply(404, { ok: false, code: "NOT_FOUND", error: "غير موجود." });
+    const container = deps.container || (deps.getContainer || getContainer)();
+    const nowMs = deps.now ? Number(deps.now()) : Date.now();
+    const today = new Date(nowMs).toISOString().slice(0, 10);
+
+    let cohortId, wanted, onlyClass = "", cards = false;
+    if (exporting) {
+      let body = {};
+      try { const b = await request.json(); body = b && typeof b === "object" ? b : {}; } catch { body = {}; }
+      cohortId = String(body.cohortId || "");
+      wanted = { cohortId, scope: "layer" };
+    } else {
+      const q = request.query && typeof request.query.get === "function" ? request.query : new URL(request.url).searchParams;
+      cohortId = String(q.get("cohortId") || "").trim();
+      wanted = { cohortId, scope: String(q.get("scope") || ""), classId: String(q.get("classId") || "").trim() };
+      onlyClass = String(q.get("onlyClass") || "").trim();
+      cards = q.get("cards") === "1";
+    }
+    const scope = await resolveBagrutScope(auth.user, wanted, { container, nowMs, deps, ...(exporting ? { window: SENSITIVE_WINDOW_MS } : {}) });
+    if (!scope.ok) return scope.response;
+    // A class to narrow to must be one of the scope's own: anything else is «does not exist».
+    if (onlyClass && !scope.classIds.includes(onlyClass)) return NOT_FOUND();
+    const read = onlyClass ? { ...scope, classIds: [onlyClass] } : scope;
+
+    const cohort = { cohortId, label: scope.cohort.label, graduationYear: scope.cohort.graduationYear };
+    const rules = await activeRules(container, cohortId, deps);
+    if (!rules) return reply(200, { ok: true, via: scope.via, ruleSetId: null, cohort, report: null });
+    if (exporting) {
+      // Recorded before a student is read: who took the layer's identity numbers out, and when. No value in the event.
+      try { await (deps.recordAuditEventStrict || recordAuditEventStrict)(container, { actor: scope.account, action: "bagrut.report.exported", targetType: "bagrut-cohort", targetId: cohortId, targetLabel: scope.cohort.label, details: { classes: scope.classIds.length, identity: true } }); }
+      catch { return { status: 503, headers: { ...NO_STORE, "Retry-After": "5" }, jsonBody: { ok: false, code: "AUDIT_UNAVAILABLE", error: "تعذّر تسجيل العملية، فلم تُنفَّذ. أعد المحاولة." } }; }
+    }
+    const settings = await readSettings(container, cohortId, deps);
+    const homerooms = await readRosterRecords(container, cohortId, await readScopeRoster(container, read, deps, { identity: exporting }));
+    const report = scopeReport({ compiled: rules.compiled, settings, homerooms, today }, { identity: exporting, cards: cards && !exporting });
+    return reply(200, { ok: true, via: scope.via, ruleSetId: rules.ruleSetId, cohort, report });
+  } catch (e) {
+    if (!(e instanceof RecordError) && !(e instanceof RulesError)) obs?.logError?.("bagrut.reports.error", e, { action });
+    return { status: 503, headers: { ...NO_STORE, "Retry-After": "5" }, jsonBody: { ok: false, code: "BAGRUT_UNAVAILABLE", error: "تعذّر تحميل التقرير الآن. أعد المحاولة بعد قليل." } };
+  }
+}
+
+app.http("bagrutReports", { methods: ["GET", "POST"], authLevel: "anonymous", route: "bagrut-reports/{action?}", handler: withObservability("bagrut-reports", handler) });
+module.exports = { handler };

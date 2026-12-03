@@ -8,6 +8,7 @@ import BagrutChanges from "./BagrutChanges";
 import BagrutClassTable from "./BagrutClassTable";
 import BagrutDashboard from "./BagrutDashboard";
 import BagrutImport from "./BagrutImport";
+import BagrutReports from "./BagrutReports";
 import BagrutRules from "./BagrutRules";
 import { SecondFactorGate } from "./BagrutSecondFactor";
 import BagrutStudentCard from "./BagrutStudentCard";
@@ -22,8 +23,9 @@ import "./bagrut.css";
  * after the second factor — and each homeroom class for the teacher who owns it. Nothing here grants anything: every request is
  * decided again on the server, and a refusal is shown as it is.
  *
- *   the coordinator        لوحة الطبقة · الصفوف والعلامات · آخر التغييرات · القواعد والمواعيد · الاستيراد من Excel
- *   the homeroom teacher   جدول الصف · متابعة الصف · آخر التغييرات · القواعد والمواعيد (قراءة)
+ *   the coordinator        لوحة الطبقة · الصفوف والعلامات · التقارير · آخر التغييرات · القواعد والمواعيد · الاستيراد من Excel
+ *   the homeroom teacher   جدول الصف · متابعة الصف · تقارير الصف · آخر التغييرات · القواعد والمواعيد (قراءة)
+ * (BGR7: «التقارير» — the report, its print and its Excel file, the students' own cards for print; BagrutReports.tsx.)
  *
  * The records are read once per scope and again after every save; results come from the server, and the tables compute what they
  * show with the SAME engine (src/bagrut/engine) from the cohort's active rule set.
@@ -112,11 +114,12 @@ export default function BagrutPage({ token }: { token: string }) {
   const table = <BagrutClassTable token={token} scopeRef={scopeRef} compiled={compiled} homerooms={roster.homerooms} drafts={drafts} onDrafts={setDrafts} onSaved={reload} onOpenStudent={openStudent} />;
   const dashboard = <BagrutDashboard compiled={compiled} homerooms={roster.homerooms} onOpenStudent={openStudent} />;
   const changes = <BagrutChanges token={token} scopeRef={scopeRef} compiled={compiled} homerooms={roster.homerooms} canRevert={layer} onChanged={reload} onOpenStudent={openStudent} />;
+  const reports = <BagrutReports token={token} scopeRef={scopeRef} scopeLabel={door.label} classes={roster.homerooms.map(h => ({ classId: h.classId, name: h.name }))} onOpenStudent={openStudent} />;
   const rulesTab = <BagrutRules token={token} scopeRef={scopeRef} view={rules} canManage={layer} onChanged={reload} />;
   const tabs: TabItem[] = layer
-    ? [{ id: "dashboard", label: "لوحة الطبقة", content: dashboard }, { id: "table", label: "الصفوف والعلامات", content: table }, { id: "changes", label: "آخر التغييرات", content: changes },
+    ? [{ id: "dashboard", label: "لوحة الطبقة", content: dashboard }, { id: "table", label: "الصفوف والعلامات", content: table }, { id: "reports", label: "التقارير", content: reports }, { id: "changes", label: "آخر التغييرات", content: changes },
        { id: "rules", label: "القواعد والمواعيد", content: rulesTab }, { id: "import", label: "الاستيراد من Excel", content: <BagrutImport token={token} cohortId={door.cohortId} compiled={compiled} onChanged={reload} /> }]
-    : [{ id: "table", label: "جدول الصف", content: table }, { id: "dashboard", label: "متابعة الصف", content: dashboard }, { id: "changes", label: "آخر التغييرات", content: changes }, { id: "rules", label: "القواعد والمواعيد", content: rulesTab }];
+    : [{ id: "table", label: "جدول الصف", content: table }, { id: "dashboard", label: "متابعة الصف", content: dashboard }, { id: "reports", label: "تقارير الصف", content: reports }, { id: "changes", label: "آخر التغييرات", content: changes }, { id: "rules", label: "القواعد والمواعيد", content: rulesTab }];
   const selected = tabs.some(t => t.id === tab) ? tab : tabs[0].id;
 
   return (

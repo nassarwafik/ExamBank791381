@@ -252,6 +252,18 @@ async function readStudentHistory(container, record, { limit = 100 } = {}) {
   return docs.filter(d => d && d.studentId === record.studentId).map(d => ({ ...d, applied: true }));
 }
 
+/**
+ * BGR7 — the records of every student of a roster ([{ classId, name, students: [{ userId, … }] }], as readScopeRoster answers), read with
+ * the platform's bounded read concurrency instead of one after another: a layer is a few hundred records. Each student gets its
+ * `record` (an empty one when nothing was entered). An unreadable record or a storage error rejects the whole read — never «empty».
+ */
+async function readRosterRecords(container, cohortId, homerooms) {
+  const students = homerooms.flatMap(room => room.students);
+  const read = await storage.mapConcurrent(students, storage.getReadConcurrency(), s => readRecord(container, cohortId, s.userId));
+  students.forEach((s, i) => { s.record = read[i].record; });
+  return homerooms;
+}
+
 /** What the engine says about a record under the cohort's active rules (null while the cohort has no rule set). */
 function studentResults(compiled, record) {
   if (!compiled) return null;
@@ -265,5 +277,5 @@ function studentResults(compiled, record) {
 
 module.exports = {
   RecordError, CHANGE_KEY_RE, ESTIMATES, WORKBOOK_ATTEMPT_ID, recordName, BAGRUT_CHANGES, changeName, voidName, emptyRecord, readRecord, saveStudent, readChange, revertChange,
-  readFeed, readStudentHistory, studentResults
+  readFeed, readStudentHistory, readRosterRecords, studentResults
 };

@@ -86,6 +86,9 @@ const LIST = [
   ["bagrut.rules.manage", "أوزان البجروت ومساراته ومواعيد امتحاناته", ["bagrut.grades.view"]],
   // BGR4 — the Excel import of a class workbook (the layer coordinator's; the scope decides that).
   ["bagrut.import.use", "استيراد علامات البجروت من Excel", ["bagrut.grades.edit"]],
+  // BGR7 — the reports of a layer or of a homeroom class: status lists, subjects, exams ahead, print and export. No separate export
+  // capability (design record §4.3): the export with identity numbers is the layer coordinator's, decided by the scope.
+  ["bagrut.reports.view", "تقارير البجروت والبحث", ["bagrut.grades.view"]],
   ["appearance.theme.choose", "اختيار السمة"],
   ["appearance.palette.choose", "اختيار لوحة الألوان"],
   ["appearance.density.choose", "اختيار الكثافة"],

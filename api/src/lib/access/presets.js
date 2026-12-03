@@ -48,7 +48,13 @@ const DEFINITIONS = [
   { id: "bagrut-layer-coordinator", version: 2, label: "مركّز طبقة (بجروتي+) مع الاستيراد", description: "متابعة استحقاق البجروت لطبقة كاملة: العلامات، الحذف والتراجع، الأوزان والمسارات ومواعيد الامتحانات، والاستيراد من Excel. يتطلب التحقق بخطوتين.",
     capabilities: [...BAGRUT_BASE, "bagrut.grades.view", "bagrut.grades.edit", "bagrut.grades.delete", "bagrut.history.view", "bagrut.history.revert", "bagrut.rules.manage", "bagrut.import.use"] },
   { id: "bagrut-homeroom-teacher", version: 1, label: "مربّي صف (بجروتي+)", description: "متابعة استحقاق البجروت لطلاب صفه التربوي: إدخال العلامات وتعديلها وسجل تغييراتها.",
-    capabilities: [...BAGRUT_BASE, "bagrut.grades.view", "bagrut.grades.edit", "bagrut.history.view"] }
+    capabilities: [...BAGRUT_BASE, "bagrut.grades.view", "bagrut.grades.edit", "bagrut.history.view"] },
+  // BGR7 — the reports. A published version never changes: version 3 of the coordinator's preset and version 2 of the homeroom
+  // teacher's add «bagrut.reports.view»; an account on an earlier version keeps it until the owner moves it.
+  { id: "bagrut-layer-coordinator", version: 3, label: "مركّز طبقة (بجروتي+) مع الاستيراد والتقارير", description: "متابعة استحقاق البجروت لطبقة كاملة: العلامات، الحذف والتراجع، الأوزان والمسارات ومواعيد الامتحانات، الاستيراد من Excel، والتقارير والطباعة والتصدير. يتطلب التحقق بخطوتين.",
+    capabilities: [...BAGRUT_BASE, "bagrut.grades.view", "bagrut.grades.edit", "bagrut.grades.delete", "bagrut.history.view", "bagrut.history.revert", "bagrut.rules.manage", "bagrut.import.use", "bagrut.reports.view"] },
+  { id: "bagrut-homeroom-teacher", version: 2, label: "مربّي صف (بجروتي+) مع التقارير", description: "متابعة استحقاق البجروت لطلاب صفه التربوي: إدخال العلامات وتعديلها وسجل تغييراتها، وتقارير الصف وطباعة بطاقات الطلاب.",
+    capabilities: [...BAGRUT_BASE, "bagrut.grades.view", "bagrut.grades.edit", "bagrut.history.view", "bagrut.reports.view"] }
 ];
 
 const PRESETS = Object.freeze(DEFINITIONS.map(p => Object.freeze({ ...p, capabilities: Object.freeze([...new Set(p.capabilities)]) })));
