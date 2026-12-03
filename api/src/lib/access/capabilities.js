@@ -77,6 +77,13 @@ const LIST = [
   // read is decided, in every access mode, by the module's own scope (lib/bagrut/scope.js) — holding this grants no data by itself.
   // Each further bagrut.* capability enters this list in the phase whose route asks for it (a capability no route asks is «reserved»).
   ["bagrut.grades.view", "رؤية علامات البجروت"],
+  // BGR3 — entering and correcting grades; deleting one and reverting a change are the layer coordinator's (the scope decides that,
+  // in every mode); the rules of a cohort (weights, track plans, exam dates).
+  ["bagrut.grades.edit", "إدخال علامة بجروت وتعديلها", ["bagrut.grades.view"]],
+  ["bagrut.grades.delete", "حذف علامة بجروت", ["bagrut.grades.edit"]],
+  ["bagrut.history.view", "سجل تغييرات البجروت", ["bagrut.grades.view"]],
+  ["bagrut.history.revert", "التراجع عن تغيير في البجروت", ["bagrut.history.view", "bagrut.grades.edit"]],
+  ["bagrut.rules.manage", "أوزان البجروت ومساراته ومواعيد امتحاناته", ["bagrut.grades.view"]],
   ["appearance.theme.choose", "اختيار السمة"],
   ["appearance.palette.choose", "اختيار لوحة الألوان"],
   ["appearance.density.choose", "اختيار الكثافة"],

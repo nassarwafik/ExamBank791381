@@ -71,7 +71,11 @@ const REGISTRY = {
   // BGR2 — «بجروتي+»: a scope of its own BESIDE tenancy (docs/enterprise-bagrut-bgr-plan.md §4.1). bagrut-scope reads students only
   // through the module's ONE scope authority; bagrut-mfa touches only the caller's own second factor (the verified session subject).
   bagrutScoped: { "bagrut-scope.js": /await resolveBagrutScope\(auth\.user,[\s\S]*if \(!scope\.ok\) return scope\.response;[\s\S]*readScopeRoster\(container, scope,/,
-    "bagrut-mfa.js": /const account = bagrutAccountOf\(auth\.user\);\s*if \(!account \|\| account !== String\(auth\.user\.sub\)\) return reply\(403/ },
+    "bagrut-mfa.js": /const account = bagrutAccountOf\(auth\.user\);\s*if \(!account \|\| account !== String\(auth\.user\.sub\)\) return reply\(403/,
+    // BGR3 — every read and every write resolves the scope first, and a student is taken only through readScopeStudent / the scope's roster.
+    "bagrut-records.js": /await resolveBagrutScope\(auth\.user,[\s\S]*if \(!scope\.ok\) return scope\.response;[\s\S]*readScopeStudent\(container, scope,[\s\S]*await resolveBagrutScope\(auth\.user,[\s\S]*if \(!scope\.ok\) return scope\.response;/,
+    "bagrut-history.js": /await resolveBagrutScope\(auth\.user,[\s\S]*if \(!scope\.ok\) return scope\.response;[\s\S]*readScopeRoster\(container, scope,[\s\S]*scope: "layer" \}, \{ container, nowMs, deps, window: SENSITIVE_WINDOW_MS \}\);\s*if \(!scope\.ok\) return scope\.response;/,
+    "bagrut-rules.js": /await resolveBagrutScope\(auth\.user,[\s\S]*if \(!scope\.ok\) return scope\.response;[\s\S]*scope: "layer" \}, \{ container, nowMs, deps,[\s\S]*if \(!scope\.ok\) return scope\.response;/ },
   operator: ["assignment-index-control.js", "build-bank-2025.js", "classify-bank-batch.js", "classify-question-preview.js", "import-html-exam.js", "inspect-html.js", "storage-status.js"],
   noData: ["ai-exam-composer.js", "ai-question-author.js", "ai-scenario-author.js", "analyze-global-exam-instruction.js", "exam-quality-fix.js",
     "game-number-conversion-preview.js", "generate-question-image.js", "interpret-exam-request.js", "question-ai-action.js",

@@ -140,7 +140,12 @@ const ROUTE_CAPABILITIES = Object.freeze({
   // BGR2 — «بجروتي+»: what the caller may open, and the layer coordinator's own second factor. The capability is the coarse «is the
   // module on for this account» layer; WHO may read WHICH students is the module's scope (lib/bagrut/scope.js), in every mode.
   "bagrut-scope.js": { GET: "bagrut.grades.view", "*": "bagrut.grades.view" },
-  "bagrut-mfa.js": { GET: "bagrut.grades.view", "enrol-start": "bagrut.grades.view", "enrol-confirm": "bagrut.grades.view", stepup: "bagrut.grades.view", "*": "bagrut.grades.view" }
+  "bagrut-mfa.js": { GET: "bagrut.grades.view", "enrol-start": "bagrut.grades.view", "enrol-confirm": "bagrut.grades.view", stepup: "bagrut.grades.view", "*": "bagrut.grades.view" },
+  // BGR3 — the records, the change log and the rules. Deleting a grade, reverting a change and every rules action are the layer
+  // coordinator's: the capability says the tool is on for the account, the scope (with a recent second factor) says it is his.
+  "bagrut-records.js": { GET: "bagrut.grades.view", save: "bagrut.grades.edit", "delete-grade": "bagrut.grades.delete", "*": "bagrut.grades.edit" },
+  "bagrut-history.js": { GET: "bagrut.history.view", revert: "bagrut.history.revert", "*": "bagrut.history.revert" },
+  "bagrut-rules.js": { GET: "bagrut.grades.view", "draft-create": "bagrut.rules.manage", "draft-save": "bagrut.rules.manage", publish: "bagrut.rules.manage", activate: "bagrut.rules.manage", "sessions-save": "bagrut.rules.manage", "*": "bagrut.rules.manage" }
 });
 
 const EXEMPT = Object.freeze({

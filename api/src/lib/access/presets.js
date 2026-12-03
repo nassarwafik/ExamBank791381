@@ -24,6 +24,7 @@ const BASE = ["classes.class.view", ...STUDENT_CARE, ...LEARNING, "reports.widge
 // these», so without this exclusion a new bagrut.* capability would silently enter every teacher's access. A published preset
 // version never changes; the owner grants the module per teacher (or, from BGR3, through the module's own presets).
 const BAGRUT = TEACHER_CAPABILITIES.filter(c => c.startsWith("bagrut."));
+const BAGRUT_BASE = ["classes.class.view", "students.student.view", ...APPEARANCE, "audit.self.view"];
 const NOT_IN_TEACHING = new Set(["classes.class.create", "classes.class.manage", "students.student.delete", ...BAGRUT]);
 const NOT_IN_TEACHING_V2 = new Set(["students.student.delete", ...BAGRUT]);
 
@@ -36,7 +37,14 @@ const DEFINITIONS = [
     capabilities: [...BASE, "examLibrary.item.view", "examLibrary.item.preview", "examBank.collection.view", "assignments.assignment.view", "assignments.ready.assign", "assignments.schedule.set", "assignments.grading.grade", "assignments.results.release",
       "messages.inbox.read", "messages.direct.send", "messages.announcement.send", "messages.history.view", "games.catalog.view", "games.session.run", "games.results.view"]
   },
-  { id: "learning-only", version: 1, label: "التعلّم فقط", description: "المقررات وتقدّم الطلاب وإدارة الطلاب. بلا امتحانات ولا واجبات ولا رسائل.", capabilities: [...BASE] }
+  { id: "learning-only", version: 1, label: "التعلّم فقط", description: "المقررات وتقدّم الطلاب وإدارة الطلاب. بلا امتحانات ولا واجبات ولا رسائل.", capabilities: [...BASE] },
+  // BGR3 — «بجروتي+» (docs/enterprise-bagrut-bgr-plan.md §4.3): for staff who do not teach on the platform. The capabilities are
+  // LISTED BY NAME, so a later bagrut.* capability never enters a published version: it will be a new version the owner rolls out.
+  // No AI capability (owner decision 8). What each account may actually read is the module's scope, not the preset.
+  { id: "bagrut-layer-coordinator", version: 1, label: "مركّز طبقة (بجروتي+)", description: "متابعة استحقاق البجروت لطبقة كاملة: العلامات، الحذف والتراجع، الأوزان والمسارات ومواعيد الامتحانات. يتطلب التحقق بخطوتين.",
+    capabilities: [...BAGRUT_BASE, "bagrut.grades.view", "bagrut.grades.edit", "bagrut.grades.delete", "bagrut.history.view", "bagrut.history.revert", "bagrut.rules.manage"] },
+  { id: "bagrut-homeroom-teacher", version: 1, label: "مربّي صف (بجروتي+)", description: "متابعة استحقاق البجروت لطلاب صفه التربوي: إدخال العلامات وتعديلها وسجل تغييراتها.",
+    capabilities: [...BAGRUT_BASE, "bagrut.grades.view", "bagrut.grades.edit", "bagrut.history.view"] }
 ];
 
 const PRESETS = Object.freeze(DEFINITIONS.map(p => Object.freeze({ ...p, capabilities: Object.freeze([...new Set(p.capabilities)]) })));
