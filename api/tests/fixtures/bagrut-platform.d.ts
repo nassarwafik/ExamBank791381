@@ -15,4 +15,4 @@ export const T0: number;
 export function platform(hooks?: Record<string, unknown>): BagrutPlatform;
 export function own(p: BagrutPlatform, action: string, body?: unknown): Promise<BagrutReply>;
 export function cohortWithCoordinator(p: BagrutPlatform): Promise<{ cohortId: string; secret: Uint8Array }>;
-export function activateSeedRules(p: BagrutPlatform, cohortId: string): Promise<string>;
+export function activateSeedRules(p: BagrutPlatform, cohortId: string, patch?: (rules: Record<string, unknown>) => Record<string, unknown>): Promise<string>;

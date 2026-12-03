@@ -27,19 +27,27 @@ const ROUTES: Record<string, Handler> = {
   "bagrut-history": (nodeRequire("../../../api/src/functions/bagrut-history.js") as Route).handler,
   "bagrut-rules": (nodeRequire("../../../api/src/functions/bagrut-rules.js") as Route).handler,
   "bagrut-import": (nodeRequire("../../../api/src/functions/bagrut-import.js") as Route).handler,
-  "owner-bagrut": (nodeRequire("../../../api/src/functions/owner-bagrut.js") as Route).handler
+  "owner-bagrut": (nodeRequire("../../../api/src/functions/owner-bagrut.js") as Route).handler,
+  // BGR6 — the student's own card: the one route of the module a STUDENT session reaches.
+  "student-bagrut": (nodeRequire("../../../api/src/functions/student-bagrut.js") as Route).handler
 };
+const { createStudentToken } = nodeRequire("../../../api/src/lib/student-auth.js") as { createStudentToken: (student: Json) => string };
+/** A student session's token, as the sign-in gives it (the fixture's students: s101, s102 in cA; s201 in cB). */
+export function studentToken(p: Platform, studentId: string): string {
+  const u = p.mem.getJson("platform/users/" + studentId + ".json") || {};
+  return createStudentToken({ userId: studentId, authVersion: u.authVersion, code: u.code, displayName: u.displayName, classId: u.classId });
+}
 
 export const MINUTE = 60e3;
 export type Call = { method: string; path: string; status: number; code: string; body: Json | null };
 
-/** One request to the real handler, as the browser would send it. `owner`: an owner session's token instead of a teacher's. */
-export async function request(p: Platform, token: string, path: string, body?: unknown, owner = false): Promise<Reply> {
+/** One request to the real handler, as the browser would send it. `owner`: an owner session's token instead of a teacher's; `"student"`: a student's. */
+export async function request(p: Platform, token: string, path: string, body?: unknown, owner: boolean | "student" = false): Promise<Reply> {
   const u = new URL(path, "https://x.invalid");
   const m = /^\/api\/([a-z-]+)(?:\/([a-z-]+))?$/.exec(u.pathname);
   const handler = m ? ROUTES[m[1]] : undefined;
   if (!m || !handler) return { status: 404, jsonBody: { ok: false, error: "no route " + u.pathname } };
-  const headers: Record<string, string> = owner ? { "x-owner-token": token } : { "x-builder-token": token, authorization: "Bearer " + token };
+  const headers: Record<string, string> = owner === "student" ? { "x-student-token": token, authorization: "Bearer " + token } : owner ? { "x-owner-token": token } : { "x-builder-token": token, authorization: "Bearer " + token };
   return handler({ method: body === undefined ? "GET" : "POST", url: u.href, params: { action: m[2] || "" }, query: u.searchParams, headers: { get: k => headers[String(k).toLowerCase()] ?? null }, json: async () => body ?? {} }, p.deps);
 }
 
@@ -50,8 +58,8 @@ export function routeFetch(current: () => Platform): Call[] {
     const sent = new Headers(init?.headers || {});
     const method = (init?.method || "GET").toUpperCase();
     const body = method === "POST" ? (JSON.parse(String(init?.body || "{}")) as Json) : null;
-    const ownerToken = sent.get("x-owner-token");
-    const r = await request(current(), ownerToken || sent.get("x-builder-token") || "", String(input), body === null ? undefined : body, Boolean(ownerToken));
+    const ownerToken = sent.get("x-owner-token"), studentSession = ownerToken ? null : sent.get("x-student-token");
+    const r = await request(current(), ownerToken || studentSession || sent.get("x-builder-token") || "", String(input), body === null ? undefined : body, studentSession ? "student" : Boolean(ownerToken));
     calls.push({ method, path: String(input).split("?")[0], status: r.status, code: String(r.jsonBody?.code || ""), body });
     return { status: r.status, ok: r.status >= 200 && r.status < 300, json: async () => JSON.parse(JSON.stringify(r.jsonBody)), headers: new Headers() } as unknown as Response;
   }) as unknown as typeof fetch;

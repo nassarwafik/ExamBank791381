@@ -8,9 +8,10 @@
 | BGR3 — السجلات والتدقيق والـAPI | مدموجة في 2026-12-03 (`7ddf6d22`) (§17) | nassarwafik/ExamBank791381#826 |
 | BGR4 — الاستيراد من Excel | منفَّذة، بانتظار المراجعة المستقلة (§18) | — |
 | BGR5 — شاشات المركّز والمربّي | منفَّذة، بانتظار المراجعة المستقلة (§19) | — |
-| BGR6 – BGR8 | لم تبدأ | — |
+| BGR6 — شاشة الطالب «بطاقتي في البجروت» | منفَّذة، بانتظار المراجعة المستقلة (§20) | — |
+| BGR7 – BGR8 | لم تبدأ | — |
 
-الجدول التالي رأس مرحلة BGR0 كما كُتب عندها. ما نفّذته كل مرحلة وما خالفت فيه هذه الخطة في قسمها (§15، §16، §17، §18، §19).
+الجدول التالي رأس مرحلة BGR0 كما كُتب عندها. ما نفّذته كل مرحلة وما خالفت فيه هذه الخطة في قسمها (§15، §16، §17، §18، §19، §20).
 
 | البند | القيمة |
 |---|---|
@@ -1309,3 +1310,194 @@ SHA-256. **التشغيل الأول: 31 / 32، ونجت M15** (مستند فو�
 | M38 | the card's next save is sent with the revision it was read at, not the one her last save answered | KILLED | screens › a second save right after the first is sent with the revision the firs… |
 | M39 | a saved cell shows its old grade and can be typed over before the class is read again | KILLED | acceptance › between her save and the table's next read, the cell never shows the o… (+1) |
 | M40 | a cell corrected while the class was being read again is dropped with the saved ones | KILLED | acceptance › a cell typed again while that re-read is on its way is not dropped whe… |
+
+---
+
+## 20. BGR6 — شاشة الطالب «بطاقتي في البجروت» (منفَّذة)
+
+| البند | القيمة |
+|---|---|
+| Baseline | `32afa8da00b1a92694aad71d3c55d339c6a66cef` — رأس BGR5 (#827) على فرع الجلسة، و`origin/main` وقتها `7ddf6d2281e875ba6aa65535ad8cfe381e3b2dbe` (دمج #826): BGR6 بُنيت فوق BGR4 وBGR5 قبل دمجهما (ش9) |
+| الفرع | `claude/eager-cray-p9x43v`، بالاستثناء نفسه من تسمية `AGENTS.md` §5 |
+| النطاق | مسار واحد جديد للقراءة `GET /api/student-bagrut`، وصفحة «بطاقتي في البجروت» في بوابة الطالب. **لا كتابة، ولا تغيير في مسار قائم** |
+| تغيير في سلوك المنتج | طالب صفه صف تربوي في طبقة لها قواعد مفعَّلة يرى مدخلًا جديدًا في «التقدم» وصفحة جديدة. طالب غيره لا يتغيّر له شيء على الشاشة، وبوابته ترسل طلب قراءة واحدًا إضافيًّا عند الفتح (ش3) |
+
+### 20.1 ما أُضيف
+
+| الملف | الغرض |
+|---|---|
+| `api/src/functions/student-bagrut.js` | المسار: الجلسة المشدَّدة للطالب (`requireActiveStudentSession`)، ثم طبقته، ثم قواعدها المفعَّلة، ثم سجله هو. لا يقرأ من الطلب إلا طريقته (`GET`) |
+| `api/src/lib/bagrut/scope.js` ← `resolveStudentBagrut` | أي طبقة للطالب: أول صف من صفوفه (الأصلي ثم المضافة) هو صف تربوي **الآن** |
+| `api/src/lib/bagrut/student-card.js` ← `studentCardView` | الإسقاط: قائمة حقول ثابتة تُبنى حقلًا حقلًا من جواب المحرّك. لا ينسخ سجلًّا ولا محاولة ولا خطة |
+| `src/student/studentBagrutView.ts` | أنواع الجواب وكلماته العربية (الحالات، الأسباب، المحاولة، المكوّن، العلامة المطلوبة). **بلا حساب** |
+| `src/student/useStudentBagrut.ts` | القراءة الواحدة: مرة عند فتح البوابة ومرة عند فتح الصفحة |
+| `src/student/StudentBagrut.tsx`، `student-bagrut.css` | المدخل في «التقدم» والصفحة. التنسيق بالرموز (tokens) فقط |
+| `src/StudentPortal.tsx` | ربط المدخل والصفحة: صفحة كاملة فوق البوابة، مثل صفحتي الألعاب والرسائل |
+| الاختبارات | `api/tests/student-bagrut-bgr6.test.js` (15)، `src/student/StudentBagrut.bgr6.test.tsx` (11)، `src/student/studentBagrutView.bgr6.test.ts` (10) |
+| `scripts/mutate-bgr6.mjs` | حملة الطفرات (§20.5) |
+
+**اختبارات قائمة وُسِّعت بالإضافة فقط، ولم يُرخَ منها شيء:**
+
+| الملف | ما تغيّر ولماذا |
+|---|---|
+| `api/tests/bagrut-scope-bgr2.test.js` (حارس R13) | قائمة مسارات القسم المسمّاة صارت تضمّ `student-bagrut` (المسار في مصفوفة §7 منذ BGR0). الحارس نفسه كما هو: أي مسار آخر يستورد `lib/bagrut/` يفشل |
+| `src/StudentPortal.ux7a.test.tsx`، `src/StudentPortal.learningMaterials.test.tsx` | قائمة طلبات الإقلاع المثبَّتة صارت تضمّ `/api/student-bagrut`، وعددها 7 بدل 6 (ش3) |
+| `src/AppBank.ux6c.test.tsx` | قراءة الجلسة `GET /api/bagrut-scope` (من BGR5) أُضيفت إلى قراءات الجلسة العامة التي يستثنيها عدّ طلبات صفحة البنك: إصلاح خلل توقيت (§20.3) |
+| `src/bagrutScreens/testing/bagrutServer.ts`، `api/tests/fixtures/bagrut-platform.d.ts` | خادم الاختبار يعرف مسار الطالب ورمز جلسته، و`activateSeedRules` تقبل تعديلًا على القواعد الوهمية |
+
+### 20.2 المسار والإسقاط والشاشة كما نُفِّذت
+
+**من هو الطالب.** الجلسة وحدها. المسار لا يقرأ معاملًا ولا جسمًا ولا ترويسة غير رمز الجلسة، ومعرّف الطالب هو `sub` الجلسة، ووثيقة
+الحساب المقروءة يجب أن تكون وثيقته هو. حساب مؤرشف أو معطَّل، أو جلسة أُبطلت (`authVersion`)، أو رمز معلّم أو مركّز أو مالك: `401`.
+أي طريقة غير `GET`: `405`. كل جواب `Cache-Control: no-store`.
+
+**من له بطاقة.** `resolveStudentBagrut` يمرّ على صفوف الطالب بترتيبها (الأصلي أولًا، ثم المضافة، 12 صفًّا على الأكثر) ويأخذ أول صف:
+الطالب عضو فيه بحكم دفتر الصف نفسه (`isStudentInClass`: المؤرشف خارج صفه الأصلي)، وله مؤشّر صف تربوي، والطبقة التي يشير إليها تعدّه
+من صفوفها (`isHomeroomOf`، وهو صاحب القرار؛ المؤشّر يقول أين يُبحث فقط)، ووثيقة الصف موجودة. إزالة الصف من الطبقة تُسقط البطاقة من
+الطلب التالي. بلا صف تربوي، أو بلا قواعد مفعَّلة: `{ ok: true, card: null }`. خطأ تخزين، أو وثيقة لا تُقرأ (سجل، إعدادات، قواعد):
+`503 BAGRUT_UNAVAILABLE` مع `Retry-After: 5`، لا «بلا بطاقة» ولا بطاقة فارغة.
+
+**ما في البطاقة.** `certificateStatus` من المحرّك مرة واحدة، ثم قائمة ثابتة:
+
+- `cohort` (الاسم وسنة التخرج)، `className`، `passMark`، `track`.
+- `certificate`: الحالة، أسبابها بأسماء المواد والمطالب، الوحدات ومواد 5 وحدات (المنجَز، الممكن، المطلوب).
+- `subjects` بترتيب القواعد: الوحدات، الموقف، النهائي، العلامة المطلوبة، والمكوّنات بأوزانها. المكوّن استمارة بمحاولات الطالب
+  (`status`، `exam`، `magen`، `session`، `counted` فقط)، أو مادة أخرى تُبنى عليها هذه المادة بمكوّناتها هي.
+- `others`: علامات مسجَّلة للطالب في استمارات خارج مواد خطته.
+- `schoolItems`: التقييمات المدرسية، أُنجز أو لم يُنجَز.
+- `exams`: المواعيد التي تاريخها اليوم أو بعده (يوم الخادم بتوقيت UTC) لاستمارة لا علامة محتسَبة فيها، مرتّبة بالتاريخ، ومع كل موعد
+  العلامة المطلوبة في مادته والمجين المسجَّل إن وُجد.
+
+**ما ليس فيها:** التقدير اليدوي، علامة «التقدير يخالف الحساب»، ملاحظة الطاقم، من أدخل العلامة ومتى ومن أين، المحاولات المحذوفة،
+رقم الهوية، رقم نسخة السجل، وأي حقل يُضاف إلى السجل لاحقًا (الإسقاط لا ينسخ، واختبار يثبّت قائمة المفاتيح كاملة).
+
+**الشاشة.** في «التقدم»، بجانب «علاماتي» لا داخلها، لوحة «بطاقتي في البجروت»: الحالة بكلمات، الامتحان القادم، وزر «افتح بطاقتي».
+اللوحة غير موجودة لمن لا بطاقة له. الصفحة كاملة فوق البوابة، و«العودة إلى لوحتي» ترجع: حالة الشهادة وما ينقص، «امتحاناتي القادمة»،
+«موادي» (المكوّن، الوزن، علامتي، ثم المحاولات إن كان فيها إعادة أو مجين أو دورة)، «علامات أخرى مسجَّلة»، «التقييمات المدرسية».
+المكوّن الناقص يُكتب بكلمات («لم تُمتحن بعد»، «محجوبة (חסם)»…)، ولا يُكتب صفرًا. الشاشة لا تحسب شيئًا ولا تستورد المحرّك.
+فتح الصفحة يقرأ البطاقة من جديد؛ إن فشلت القراءة تبقى آخر بطاقة قُرئت في الجلسة مع «تعذّر تحديث البطاقة الآن…»، وإن فشلت أول قراءة
+لا يظهر شيء. بطاقة جلسة سابقة لا تظهر في جلسة جديدة، ولا صفحتها المفتوحة.
+
+**في المتصفح.** الصفحة والمدخل فُحصا في Chromium ببطاقة وهمية على عرض 1280 و390 و320، بالوضعين الفاتح والداكن: لا تمرير أفقي.
+الفحص كشف ثلاثة عيوب عرض أُصلحت قبل الرفع: كلمة الحالة مكرَّرة تحت خانتها، اسم المطلب واسم المادة مكرَّران حين يتطابقان، وصف
+«علامات أخرى» غير محاذٍ للأعمدة.
+
+### 20.3 ما يثبته
+
+| المتطلب | الاختبار | ما يثبته |
+|---|---|---|
+| R8 | api › «the card is the session's own student…» | `studentId` و`userId` و`cohortId` و`classId` في العنوان، وجسم، وترويسات: الجواب بايتًا ببايت كما بدونها |
+| R8 | api › «a teacher's, a coordinator's or the owner's token…» | رمز المعلّم والمركّز والمالك ورمز مزوَّر: `401` تحت كل ترويسة. ورمز الطالب: `401` على كل مسار للمعلّم والمالك في القسم، ولا شيء يُكتب |
+| R8 | api › «the session is the hardened one…» | مؤرشف، معطَّل، `authVersion` قديم، حساب محذوف: `401`. `POST`/`PUT`/`PATCH`/`DELETE`: `405` |
+| R8 | api › «the route reads nothing of the request…» | فحص ساكن: المسار لا يقرأ من الطلب إلا `request.method`، ولا يكتب، ولا يصل إلى أي ميزة ذكاء اصطناعي |
+| R9 | api › «no manual estimate, no staff note…» | علامات كاشفة في السجل (ملاحظة، تقدير، مُدخِل، محاولة محذوفة، رقم هوية) لا تظهر في الجواب نصًّا ولا مفتاحًا |
+| R9 | api › «the answer is an exact list of fields…» | قائمة مفاتيح الجواب كاملة وبعمقها مثبَّتة، وحقل يُزرع في السجل والمحاولة والإعدادات لا يصل. الإسقاط بلا نسخ (`...`) لشيء مخزَّن |
+| R9 | screen › «nothing of the manual estimate…» | لا شيء منها في نص الصفحة ولا في HTML، ولا علامة طالب آخر |
+| القبول (§12) | api › «the required grades, finals and standings equal the coordinator's card — state after state» | بعد كل إدخال في سلسلة حالات، نهائي كل مادة وموقفها وعلامتها المطلوبة في جواب الطالب تساوي جواب بطاقة المركّز. السلسلة تمرّ على `required` و`guaranteed` و`impossible` و`needsDecision` و`complete` |
+| القبول (§12) | screen › «their grades, what is missing…» | الصفحة تعرض أرقام المركّز نفسها، والمطلوب في الامتحان القادم |
+| المواعيد | api › «the exams still ahead…» | موعد اليوم يظهر وموعد الأمس لا، بالترتيب، ولاستمارة بلا علامة محتسَبة فقط، ومنها استمارات المادة التي تُبنى عليها مادة أخرى |
+| من له بطاقة | api › «a student of no cohort…» و«the scope authority itself…» | بلا قواعد، بلا صف تربوي، مؤشّر وحده، مؤشّر مزوَّر، وثيقة صف مفقودة، إزالة الصف من المالك؛ المؤرشف، الصف المضاف، معرّف غير آمن، وحدّ 12 صفًّا |
+| الفشل المغلق | api › «a storage error or an unreadable document is a 503…» | فشل كل قراءة على حدة، وسجل وإعدادات وقواعد لا تُقرأ: `503`، لا `card: null` |
+| لا صفر مصطنع | wording و screen | مكوّن ناقص بكلمات لا «0»؛ الحالة لا تستعير رقمًا بجانبها؛ حالة غير معروفة «غير محدَّدة» لا «مستحقّ»؛ `gradeText` و`weightText` يطابقان شاشات المركّز على المدى كله |
+| الشاشة | screen (البوابة الحقيقية) | المدخل في «التقدم» خارج «علاماتي»، الأقسام الخمسة كما هي، الصفحة صفحة كاملة، قراءتان `[200, 200]`؛ الصف أُزيل فأُغلقت الصفحة والطالب باقٍ في جلسته؛ `503` لا يُخرجه؛ جلسة جديدة لا ترث صفحة مفتوحة؛ جواب متأخّر لا يستبدل أحدث منه |
+
+هذه مرحلة سلوك جديد لا إصلاح خلل، فلا fail-first فيها (`AGENTS.md` §8): الاختبارات تثبّت ما بُني، والحملة في §20.5 تثبت أنها تمسك.
+
+**خلل توقيت من BGR5 ظهر في التحقق الكامل لهذه المرحلة.** في تشغيل `npm test` الكامل على شجرة BGR6 فشل اختبار واحد من 22459:
+`src/AppBank.ux6c.test.tsx` («بنك الامتحانات is a real sidebar destination…») بـ`expected [ '/api/bagrut-scope', …(2) ] to deeply equal
+[ '/api/bank-questions', …(1) ]`. السبب في BGR5 لا في BGR6: الاختبار يعدّ الطلبات التي تلي النقر على «بنك الامتحانات» ويستثني قراءات الجلسة
+العامة (ملخّص المشاريع، ملف المعلّم، ملخّص الرسائل) لأنها قد تكون في الطريق منذ الدخول، وBGR5 أضافت قراءة جلسة رابعة
+(`GET /api/bagrut-scope`، §19.4 ش11) ولم تُضفها إلى ذلك الاستثناء. الطلب يُرسَل في effect بعد الرسم، فتحت الحِمل قد يقع بعد أن يظهر
+الشريط الجانبي ويبدأ العدّ. نجح الاختبار على `32afa8da` في التشغيل المحلي الكامل وفي CI، ففشله نادر لا ثابت.
+**الإثبات:** بتأخير الطلب 40 مللي ثانية عمدًا (تعديل مؤقت لم يُلتزم به، والملف استُعيد ببصمته) يفشل الاختبار بالرسالة نفسها في كل
+تشغيل، وبعد إضافة `/api/bagrut-scope` إلى الاستثناء ينجح مع التأخير نفسه. هذا إعادة إنتاج مُفتعلة للسباق، لا fail-first على baseline
+كما هو. التعديل إضافة إلى قائمة الاستثناء المكتوبة في الاختبار نفسه؛ ما يثبته الاختبار (تحميلان فقط لصفحة البنك) لم يتغيّر. ومسحٌ
+بالتأخير نفسه لكل اختبار يرسم التطبيق (36 ملفًّا) لم يجد اختبارًا آخر بهذه الحساسية: الفشل الوحيد فيه كان في `AppShell.test.tsx`،
+وسببه التأخير المُفتعل نفسه (طلب مؤجَّل من اختبار سابق لا يُلغى)، لا الشيفرة: الطلب الحقيقي يُرسَل مرة واحدة ويُلغى مع جلسته.
+
+### 20.4 ما خالفت فيه BGR6 هذه الخطة، وما لم يُفعل
+
+| # | الموضوع | ما نُفِّذ ولماذا |
+|---|---|---|
+| ش1 | مكان البطاقة في البوابة | صفحة كاملة تُفتح من «التقدم»، لا قسم سادس: أقسام البوابة الخمسة وشريط الهاتف مثبَّتة باختبارات قائمة، وتغييرها قرار منتج خارج هذه المرحلة |
+| ش2 | أي طبقة لطالب في أكثر من صف تربوي | أول صف بترتيب صفوفه (الأصلي ثم المضافة). لا يُعرض اختيار؛ الحالة غير متوقَّعة في مدرسة واحدة، والقاعدة ثابتة ومختبَرة |
+| ش3 | طلب إضافي عند الإقلاع | بوابة كل طالب ترسل `GET /api/student-bagrut` مرة عند الفتح لتعرف هل يُعرض المدخل. جوابه لمن لا طبقة له `card: null` بعد قراءة مؤشّر صفه، وفشله يُخفي المدخل فقط ولا يُخرج الطالب. البديل (مدخل للجميع) يعرض على كل طالب صفحة لا تخصّه |
+| ش4 | «اليوم» | يوم الخادم بتوقيت UTC. امتحان اليوم يبقى «قادمًا» حتى منتصف الليل UTC (الثانية أو الثالثة فجرًا في البلاد) |
+| ش5 | مواعيد الإعادة | الموعد يُعرض لاستمارة بلا علامة محتسَبة فقط. موعد إعادة لاستمارة فيها علامة لا يُعرض بعد: يحتاج «من سجّل للإعادة»، وليس في السجل |
+| ش6 | المطلوب في امتحان واحد | العلامة المطلوبة هي جواب المحرّك للمادة: أدنى علامة في **كل** مكوّن متبقٍّ. الشاشة تقول ذلك نصًّا، ولا تحسب «ماذا لو» لامتحان بعينه |
+| ش7 | التحديث | بلا قناة دفع ولا تحديث دوري: البطاقة تُقرأ عند فتح البوابة وعند فتح الصفحة. علامة تُدخل والصفحة مفتوحة تظهر عند فتحها من جديد |
+| ش8 | الطباعة والتقارير وقياس الأداء | في BGR7 كما في الخطة |
+| ش9 | ثلاث مراحل في طلب واحد | #827 لم يُدمج بعد، فصار يحمل BGR4 وBGR5 وBGR6، للسبب المسجَّل في §19.4 ش13. كل مرحلة بقسمها وحملة طفراتها، والـCI على الرأس الجامع |
+
+### 20.5 إثبات الطفرات
+
+`node scripts/mutate-bgr6.mjs`: كل طفرة تزرع خللًا واحدًا وتشغّل ملفات اختبار المرحلة الثلاثة، وتسجّل **كل** اختبار فشل معها. الطفرة
+الأولى هي M5 في خطة §4.1 («مسار الطالب يأخذ المعرّف من الطلب»).
+
+**التشغيل الأول: 52 / 54 KILLED، وطفرتان نجتا.** كلتاهما كشفت شرطًا مكرَّرًا لا يحرسه شيء، لا ثغرة:
+
+- **فحص الدور في `resolveStudentBagrut`.** حذفه لا يغيّر جوابًا: `isStudentInClass` يرفض كل وثيقة ليست لطالب في كل صف. الشرط المكرَّر
+  حُذف، والطفرة استُبدلت بحذف فحص معرّف الطالب الآمن.
+- **عدّاد «أحدث طلب» في `useStudentBagrut`.** كان مكرَّرًا مع إلغاء القراءة السابقة عند بدء قراءة جديدة، والسطر كله (الاثنان معًا) لم
+  يكن يحرسه اختبار. حُذف العدّاد، وكُتب اختبار «an answer that arrives late never replaces a newer one»: جواب أقدم يصل بعد جواب أحدث
+  ولا يستبدله. الطفرة الآن حذف الإلغاء نفسه.
+
+**النتيجة النهائية: 54 / 54 KILLED**، ولا TIMEOUT، وكل ملف استُعيد بايتًا ببايت (sha256). العمود الأخير يذكر أول اختبار قاتل،
+و(+n) عدد الاختبارات الأخرى التي فشلت معه. `api` و`screen` و`wording` هي ملفات الاختبار الثلاثة بترتيب §20.1.
+
+| # | الخلل المزروع | النتيجة | قتله |
+|---|---|---|---|
+| M1 | the student route takes the identifier from the request (plan M5) | KILLED | api › the card is the session's own student; every parameter, body and route parameter is i… (+2) |
+| M2 | a request parameter overrides the session's subject (the record of the named student is refused only by luck) | KILLED | api › the card is the session's own student; every parameter, body and route parameter is i… (+1) |
+| M3 | a session whose document is another student's is served | KILLED | api › a student of no cohort, of a cohort without active rules, or of a removed homeroom ha… |
+| M4 | the stateless token check replaces the hardened session (an archived account or a revoked session gets in) | KILLED | api › the session is the hardened one: an archived or disabled account, or a revoked sessio… (+1) |
+| M5 | a method other than GET is served | KILLED | api › the session is the hardened one: an archived or disabled account, or a revoked sessio… (+1) |
+| M6 | a storage error is answered as «no card» | KILLED | api › a storage error or an unreadable document is a 503 — never «no card», never an empty … (+3) |
+| M7 | the answer may be cached | KILLED | api › the card is the session's own student; every parameter, body and route parameter is i… (+2) |
+| M8 | a cohort without an active rule set answers with an error instead of «nothing yet» | KILLED | api › a student of no cohort, of a cohort without active rules, or of a removed homeroom ha… |
+| M9 | the identity number rides on the card | KILLED | api › no manual estimate, no staff note, no one who entered a grade — nowhere in the answer (+1) |
+| M10 | «ahead» is decided by a fixed day instead of the server's clock | KILLED | api › the exams still ahead: dated today or later, of a questionnaire with no countable gra… |
+| M11 | a pointer alone grants a card (the cohort need not list the class) | KILLED | api › a student of no cohort, of a cohort without active rules, or of a removed homeroom ha… |
+| M12 | a homeroom whose class document is gone still gives a card | KILLED | api › a student of no cohort, of a cohort without active rules, or of a removed homeroom ha… |
+| M13 | a document whose user id is not a safe identifier is given a card | KILLED | api › the scope authority itself: the roster's membership predicate, safe identifiers only,… |
+| M14 | a student archived out of the home class keeps that class's card | KILLED | api › a student of no cohort, of a cohort without active rules, or of a removed homeroom ha… (+1) |
+| M15 | an unsafe class identifier reaches a storage path | KILLED | api › the scope authority itself: the roster's membership predicate, safe identifiers only,… |
+| M16 | the walk over a student's classes is unbounded | KILLED | api › the scope authority itself: the roster's membership predicate, safe identifiers only,… |
+| M17 | the manual estimate rides on the card | KILLED | api › no manual estimate, no staff note, no one who entered a grade — nowhere in the answer (+1) |
+| M18 | the staff note rides on the card | KILLED | api › no manual estimate, no staff note, no one who entered a grade — nowhere in the answer (+1) |
+| M19 | the «estimate disagrees» flag of the staff's view rides on the certificate | KILLED | api › the answer is an exact list of fields: a field added to a record cannot reach a stude… |
+| M20 | who entered a grade rides on the attempt | KILLED | api › no manual estimate, no staff note, no one who entered a grade — nowhere in the answer (+2) |
+| M21 | a stored attempt is spread into the answer | KILLED | api › the card is the session's own student; every parameter, body and route parameter is i… (+3) |
+| M22 | a deleted attempt is shown | KILLED | api › no manual estimate, no staff note, no one who entered a grade — nowhere in the answer |
+| M23 | a stored exam session is spread into the answer | KILLED | api › the answer is an exact list of fields: a field added to a record cannot reach a stude… |
+| M24 | the stored plan rides on the card | KILLED | api › the answer is an exact list of fields: a field added to a record cannot reach a stude… |
+| M25 | a missing component is answered as a zero | KILLED | api › no manual estimate, no staff note, no one who entered a grade — nowhere in the answer (+1) |
+| M26 | the required grade is one less than the engine's | KILLED | api › the exams still ahead: dated today or later, of a questionnaire with no countable gra… (+2) |
+| M27 | «impossible» is answered as «guaranteed» | KILLED | api › the required grades, finals and standings equal the coordinator's card — state after … |
+| M28 | an undecided subject (an exemption) is answered as an unreadable one | KILLED | api › the required grades, finals and standings equal the coordinator's card — state after … |
+| M29 | every attempt is marked as the one that counts | KILLED | api › each planned subject with its components and the student's own attempts; a missing co… (+1) |
+| M30 | a grade outside the planned subjects is hidden from the student | KILLED | api › the card is the session's own student; every parameter, body and route parameter is i… (+3) |
+| M31 | an exam already behind is listed as ahead | KILLED | api › the exams still ahead: dated today or later, of a questionnaire with no countable gra… (+1) |
+| M32 | today's exam is not listed | KILLED | api › the exams still ahead: dated today or later, of a questionnaire with no countable gra… |
+| M33 | an exam of a questionnaire already graded is listed | KILLED | api › the exams still ahead: dated today or later, of a questionnaire with no countable gra… (+1) |
+| M34 | the questionnaires of the subject another subject is built on are not followed for exams | KILLED | api › the exams still ahead: dated today or later, of a questionnaire with no countable gra… |
+| M35 | the exams are listed in the order of the sessions, not by date | KILLED | api › the exams still ahead: dated today or later, of a questionnaire with no countable gra… (+1) |
+| M36 | the subjects are listed in the order of the plan, not of the rule set | KILLED | api › the answer is an exact list of fields: a field added to a record cannot reach a stude… (+1) |
+| M37 | a school item not done is answered as done | KILLED | api › each planned subject with its components and the student's own attempts; a missing co… (+1) |
+| M38 | a missing component is written «0» | KILLED | screen › their grades, what is missing, the lowest grade still needed and the dates — the coor… (+4) |
+| M39 | a status borrows the number beside it | KILLED | wording › an attempt in words: a grade, a grade with its magen, a status — and a magen waiting … |
+| M40 | a grade is rounded on the screen | KILLED | wording › a grade and a weight read exactly as on the coordinator's screens (+1) |
+| M41 | an unknown certificate status is shown as «eligible» | KILLED | wording › a status is always written: five certificate statuses, six standings — and an unknown… |
+| M42 | a subject whose final is missing is given a final line | KILLED | wording › a subject's line: its final when it has one — otherwise what is asked, never an inven… |
+| M43 | an answer that is not «ok» is taken for a card | KILLED | wording › the card, «no card», or not an answer at all |
+| M44 | another route's answer is taken for a card | KILLED | wording › the card, «no card», or not an answer at all |
+| M45 | a failed subject is said to have passed | KILLED | wording › a status is always written: five certificate statuses, six standings — and an unknown… |
+| M46 | the last session's card is shown in a new session | KILLED | screen › a first read that fails, an expired session or a student of no cohort: nothing at all… (+1) |
+| M47 | a failed re-read empties the card | KILLED | screen › a grade the staff enter afterwards shows on the next read; a re-read that fails keeps… |
+| M48 | a failed re-read is not said: the old card looks current | KILLED | screen › a grade the staff enter afterwards shows on the next read; a re-read that fails keeps… |
+| M49 | an answer that arrives late replaces a newer one | KILLED | screen › an answer that arrives late never replaces a newer one |
+| M50 | opening the page does not read the card again | KILLED | screen › the entry sits in «التقدم» beside «علاماتي», never inside it; it opens the page, and … (+2) |
+| M51 | a new session inherits the page the last one left open | KILLED | screen › a new session never inherits an open page: it starts on the portal, with its own card… |
+| M52 | the card is drawn inside «علاماتي»'s view without its own page (the entry opens nothing) | KILLED | screen › the entry sits in «التقدم» beside «علاماتي», never inside it; it opens the page, and … (+1) |
+| M53 | a retake's counted attempt is not marked | KILLED | screen › a retake lists every attempt and marks the one that counts; a lone status is said onc… |
+| M54 | the required grade of a coming exam is not shown | KILLED | screen › their grades, what is missing, the lowest grade still needed and the dates — the coor… |
