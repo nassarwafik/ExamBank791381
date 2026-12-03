@@ -27,6 +27,8 @@ const ROUTES: Record<string, Handler> = {
   "bagrut-history": (nodeRequire("../../../api/src/functions/bagrut-history.js") as Route).handler,
   "bagrut-rules": (nodeRequire("../../../api/src/functions/bagrut-rules.js") as Route).handler,
   "bagrut-import": (nodeRequire("../../../api/src/functions/bagrut-import.js") as Route).handler,
+  // BGR7 — the reports of a layer and of a class, and the coordinator's export.
+  "bagrut-reports": (nodeRequire("../../../api/src/functions/bagrut-reports.js") as Route).handler,
   "owner-bagrut": (nodeRequire("../../../api/src/functions/owner-bagrut.js") as Route).handler,
   // BGR6 — the student's own card: the one route of the module a STUDENT session reaches.
   "student-bagrut": (nodeRequire("../../../api/src/functions/student-bagrut.js") as Route).handler

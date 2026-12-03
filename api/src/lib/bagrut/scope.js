@@ -50,6 +50,14 @@ function ownsClassroom(classroom, classId, account) {
  * → { ok: true, via: "layer" | "homeroom", account, cohort, classIds } | { ok: false, response }.
  * `request` = { cohortId, scope, classId }; `nowMs` is the server clock; `window` the step-up window a layer request needs.
  */
+/** The cohort's homerooms that are homerooms RIGHT NOW (lib/bagrut/cohorts.js `isHomeroomOf`), in the cohort's order; the pointers
+ *  are read a bounded number at a time (BGR7). A storage error propagates: the caller answers 503, never a smaller layer. */
+async function currentHomerooms(container, cohort, deps = {}) {
+  const ids = cohort.homerooms.map(h => h.classId);
+  const current = await storage.mapConcurrent(ids, storage.getReadConcurrency(), classId => isHomeroomOf(container, cohort, classId, deps));
+  return ids.filter((_, i) => current[i] === true);
+}
+
 async function resolveBagrutScope(user, request, { container, nowMs, deps = {}, window = STEP_UP_WINDOW_MS }) {
   const account = bagrutAccountOf(user);
   if (!account) return accountRequired();
@@ -63,9 +71,7 @@ async function resolveBagrutScope(user, request, { container, nowMs, deps = {}, 
     if (!isCoordinatorOf(cohort, account)) return notFound();
     const mfa = await readTeacherMfa(container, account, deps);
     if (!hasStepUp(mfa, user.sid, nowMs, window)) return stepUpRequired();
-    const classIds = [];
-    for (const h of cohort.homerooms) if (await isHomeroomOf(container, cohort, h.classId, deps)) classIds.push(h.classId);
-    return { ok: true, via: "layer", account, cohort, classIds };
+    return { ok: true, via: "layer", account, cohort, classIds: await currentHomerooms(container, cohort, deps) };
   }
 
   if (request.scope === "homeroom") {
@@ -112,22 +118,40 @@ async function readScopeStudent(container, scope, studentId, deps = {}) {
  * authority — lib/class-roster-index.js): each candidate's own document decides, with the platform's one membership predicate.
  * → [{ classId, name, students: [view] }], classes in the scope's order, students by name.
  */
-async function readScopeRoster(container, scope, deps = {}) {
+async function readScopeRoster(container, scope, deps = {}, { identity = false } = {}) {
+  // BGR7 — `identity`: each student also carries the identity number (the card's projection). Only the layer coordinator's export
+  // asks for it, after its route allowed and recorded it; no list of a layer carries it otherwise (owner decision 4).
+  const view = identity === true ? bagrutStudentCardView : bagrutStudentView;
   const dl = deps.downloadJsonOrNull || storage.downloadJsonOrNull;
-  const out = [];
-  for (const classId of scope.classIds) {
-    const classroom = await dl(container, CLASS_PREFIX + classId + ".json");
-    if (!classroom || String(classroom.classId || "") !== classId) continue;      // a homeroom whose class is gone shows nothing
-    const candidates = [...new Set((Array.isArray(classroom.studentIds) ? classroom.studentIds : []).filter(isSafeId))];
-    const docs = await storage.mapConcurrent(candidates, storage.getReadConcurrency(), id => dl(container, USER_PREFIX + id + ".json"));
+  // BGR7 — a layer of up to 40 homerooms: the class documents, then every candidate of every class, are read a bounded number at a
+  // time (READ_CONCURRENCY), not one class after another (design record §21: the measure). The same documents, the same answer.
+  const rooms = await storage.mapConcurrent(scope.classIds, storage.getReadConcurrency(), classId => dl(container, CLASS_PREFIX + classId + ".json"));
+  const classes = [];
+  scope.classIds.forEach((classId, i) => {
+    const classroom = rooms[i];
+    if (!classroom || String(classroom.classId || "") !== classId) return;         // a homeroom whose class is gone shows nothing
+    classes.push({ classId, classroom, candidates: [...new Set((Array.isArray(classroom.studentIds) ? classroom.studentIds : []).filter(isSafeId))] });
+  });
+  const wanted = classes.flatMap(c => c.candidates.map(id => [c, id]));
+  const docs = await storage.mapConcurrent(wanted, storage.getReadConcurrency(), ([, id]) => dl(container, USER_PREFIX + id + ".json"));
+  return classes.map(c => {
     const students = [];
-    docs.forEach((student, i) => {
-      if (student && student.role === "student" && String(student.userId || "") === candidates[i] && isStudentInClass(student, classId)) students.push(bagrutStudentView(student, classId));
+    wanted.forEach(([room, id], i) => {
+      const student = docs[i];
+      if (room === c && student && student.role === "student" && String(student.userId || "") === id && isStudentInClass(student, c.classId)) students.push(view(student, c.classId));
     });
     students.sort((a, b) => a.displayName.localeCompare(b.displayName, "ar") || a.userId.localeCompare(b.userId));
-    out.push({ classId, name: String(classroom.name || ""), students });
-  }
-  return out;
+    return { classId: c.classId, name: String(c.classroom.name || ""), students };
+  });
+}
+
+/**
+ * BGR7 — the OWNER's reading of a cohort (owner decision 3: the owner reads a layer's report through an owner route). Not a teacher
+ * scope: the caller is functions/owner-bagrut.js, behind the owner session and a recent step-up. → the cohort's homeroom classes
+ * that are homerooms right now (the same predicate as the coordinator's layer), in the shape readScopeRoster reads.
+ */
+async function ownerCohortClasses(container, cohort, deps = {}) {
+  return { via: "owner", cohort, classIds: await currentHomerooms(container, cohort, deps) };
 }
 
 /**
@@ -181,4 +205,4 @@ async function resolveStudentBagrut(student, { container, deps = {} }) {
   return null;
 }
 
-module.exports = { resolveBagrutScope, readScopeRoster, readScopeStudent, listAccountScopes, resolveStudentBagrut, bagrutStudentView, bagrutStudentCardView, bagrutAccountOf, ownsClassroom, NO_STORE };
+module.exports = { resolveBagrutScope, readScopeRoster, readScopeStudent, listAccountScopes, resolveStudentBagrut, ownerCohortClasses, bagrutStudentView, bagrutStudentCardView, bagrutAccountOf, ownsClassroom, NO_STORE };

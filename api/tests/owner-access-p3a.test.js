@@ -76,7 +76,8 @@ describe("P3-A owner access API", () => {
     expect(r.jsonBody.presets.map(p => p.id + "@" + p.version + (p.current ? "" : " (superseded)"))).toEqual(["legacy-full@1", "full-teaching@1 (superseded)", "full-teaching@2", "learning-ready-assignments@1", "learning-only@1",
       // BGR3 — the two «بجروتي+» presets the owner may give (docs/enterprise-bagrut-bgr-plan.md §17): added, nothing above changed.
       // BGR4 — version 2 of the coordinator's preset (with the Excel import); version 1 stays, superseded.
-      "bagrut-layer-coordinator@1 (superseded)", "bagrut-layer-coordinator@2", "bagrut-homeroom-teacher@1"]);
+      // BGR7 — the reports: version 3 of the coordinator's preset and version 2 of the homeroom teacher's; the earlier ones stay, superseded.
+      "bagrut-layer-coordinator@1 (superseded)", "bagrut-layer-coordinator@2 (superseded)", "bagrut-homeroom-teacher@1 (superseded)", "bagrut-layer-coordinator@3", "bagrut-homeroom-teacher@2"]);
   });
 
   it("assign needs a recent step-up", async () => {

@@ -11,6 +11,10 @@ const {
   validGraduationYear, readCohort, listCohorts, mutateCohort
 } = require("../lib/bagrut/cohorts");
 const { readTeacherMfa, isEnrolled, issueEnrolment } = require("../lib/identity/teacher-mfa");
+const { readScopeRoster, ownerCohortClasses } = require("../lib/bagrut/scope");
+const { activeRules, readSettings } = require("../lib/bagrut/rulesets");
+const { readRosterRecords } = require("../lib/bagrut/records");
+const { scopeReport } = require("../lib/bagrut/report");
 
 // BGR2 — «بجروتي+»: the OWNER sets up the module (docs/enterprise-bagrut-bgr-plan.md §4.1, §4.2, §4.4). Route: /api/owner-bagrut/{action?}
 // (owner session only; a teacher or student token never reaches it). Nothing of the module exists until the owner creates a cohort.
@@ -18,6 +22,8 @@ const { readTeacherMfa, isEnrolled, issueEnrolment } = require("../lib/identity/
 //   GET                                                   → { cohorts: [{ cohortId, label, graduationYear, schoolId, homerooms:
 //                                                             [{ classId, name, teacherId }], coordinators: [{ accountId, username,
 //                                                             displayName, enrolled }] }] }
+//   GET  report ?cohortId=                                → { cohort, report } — BGR7: the layer's report (statuses, subjects, exams
+//                                                             ahead), read only, with a recent second-factor check
 //   POST create             { label, graduationYear, schoolId? }   → 201 { cohort }
 //   POST rename             { cohortId, label }
 //   POST add-homeroom       { cohortId, classId }         the class becomes a homeroom of the cohort. It must exist and carry a
@@ -68,6 +74,23 @@ async function handler(request, deps = {}, obs = null) {
         out.push({ cohortId: cohort.cohortId, label: cohort.label, graduationYear: cohort.graduationYear, schoolId: cohort.schoolId || null, homerooms, coordinators });
       }
       return reply(200, { ok: true, cohorts: out });
+    }
+    if (method === "GET" && action === "report") {
+      // BGR7 — the owner READS a layer's report (owner decision 3). Read only; a recent second-factor check is asked as for a change,
+      // because it opens every student's grades of the layer. No identity number and no staff note in it (lib/bagrut/report.js).
+      const denial = stepUpDenial(session, nowMs);
+      if (denial) return denial;
+      const q = request.query && typeof request.query.get === "function" ? request.query : new URL(request.url).searchParams;
+      const cohortId = String(q.get("cohortId") || "").trim();
+      if (!isCohortId(cohortId)) return bad("BAGRUT_COHORT_INVALID", "معرّف الطبقة غير صالح.");
+      const cohort = await readCohort(container, cohortId, deps);
+      if (!cohort) return COHORT_NOT_FOUND();
+      const summary = { cohortId, label: cohort.label, graduationYear: cohort.graduationYear };
+      const rules = await activeRules(container, cohortId, deps);
+      if (!rules) return reply(200, { ok: true, cohort: summary, ruleSetId: null, report: null });
+      const settings = await readSettings(container, cohortId, deps);
+      const homerooms = await readRosterRecords(container, cohortId, await readScopeRoster(container, await ownerCohortClasses(container, cohort, deps), deps));
+      return reply(200, { ok: true, cohort: summary, ruleSetId: rules.ruleSetId, report: scopeReport({ compiled: rules.compiled, settings, homerooms, today: iso.slice(0, 10) }) });
     }
     if (method !== "POST") return reply(404, { ok: false, code: "NOT_FOUND", error: "غير موجود." });
     const denial = stepUpDenial(session, nowMs);

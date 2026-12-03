@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Suspense, lazy, useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { IconPlus, IconWarning } from "../icons";
 import {
@@ -6,10 +6,15 @@ import {
   type ApiResult, type BagrutCohort, type ManagedSchool, type ManagedTeacher, type OwnerClass
 } from "./ownerApi";
 import StepUpPrompt from "./StepUpPrompt";
+import { lazyWithRetry } from "../lazyWithRetry";
+
+// BGR7 — the layer's report is its own lazy chunk: the console downloads it only when the owner opens a report.
+const OwnerBagrutReport = lazy(lazyWithRetry(() => import("./OwnerBagrutReport"), "owner-bagrut-report"));
 
 /**
  * BGR5 — «بجروتي+» in the Owner Console (#/owner/bagrut; /api/owner-bagrut, design record §4.1, §4.2, §4.4, §19).
- * The owner SETS THE MODULE UP and reads no grade here:
+ * The owner SETS THE MODULE UP, and — BGR7, owner decision 3 — READS a layer's report on request («تقرير الطبقة», OwnerBagrutReport.tsx:
+ * read only, a recent second-factor check, no identity number); a grade is edited only by the coordinator and the homeroom teacher:
  *   - a layer (cohort): a name and a graduation year, optionally the school it belongs to (presentation only);
  *   - its homeroom classes: a class of a teacher who has a console account — that teacher becomes the homeroom teacher of its students;
  *   - its coordinators: a console account. Adding one answers a ONE-TIME enrolment code for the coordinator's second factor: it is shown
@@ -96,7 +101,7 @@ export default function OwnerBagrut({ token, onSignedOut }: { token: string; onS
         <h2 id="eb-owner-bagrut-title" className="eb-owner-h2">بجروتي+</h2>
         {!showCreate && <button type="button" className="eb-owner-secondary" onClick={() => setShowCreate(true)}><IconPlus size={16} aria-hidden="true" /> طبقة جديدة</button>}
       </div>
-      <p className="eb-owner-hint">متابعة استحقاق شهادة البجروت. أنشئ الطبقة، ثم أضف صفوفها التربوية ومركّزها. العلامات لا تظهر هنا: يراها المركّز بعد التحقق بخطوتين، ومربّي الصف لطلاب صفه فقط. صلاحيات «بجروتي+» تُمنح للمعلّم من قسم «الصلاحيات».</p>
+      <p className="eb-owner-hint">متابعة استحقاق شهادة البجروت. أنشئ الطبقة، ثم أضف صفوفها التربوية ومركّزها. العلامات لا تُحرَّر هنا: يحرّرها المركّز بعد التحقق بخطوتين، ومربّي الصف لطلاب صفه فقط. «تقرير الطبقة» يعرضها للقراءة عند طلبك. صلاحيات «بجروتي+» تُمنح للمعلّم من قسم «الصلاحيات».</p>
 
       {stepUp && <StepUpPrompt token={token} onSignedOut={onSignedOut} onCancel={() => setStepUp(null)} onConfirmed={() => stepUp.retry()} />}
       {error && <div className="auth-error" role="alert"><IconWarning size={16} aria-hidden="true" />{error}</div>}
@@ -168,6 +173,7 @@ function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSign
   onRename: (name: string) => void; onAddHomeroom: (classId: string) => void; onAddCoordinator: (accountId: string, name: string) => void; onAsk: (p: Pending) => void;
 }) {
   const [renaming, setRenaming] = useState(false);
+  const [reading, setReading] = useState(false);
   const [name, setName] = useState(cohort.label);
   const [homeroomTeacher, setHomeroomTeacher] = useState("");
   const [classes, setClasses] = useState<OwnerClass[] | null>(null);
@@ -206,7 +212,17 @@ function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSign
           <button type="submit" className="eb-owner-secondary" disabled={busy || !name.trim()}>حفظ الاسم</button>
           <button type="button" className="eb-owner-secondary" onClick={() => { setRenaming(false); setName(cohort.label); }}>إلغاء</button>
         </form>
-      ) : <div className="eb-owner-actions"><button type="button" className="eb-owner-secondary" disabled={busy} onClick={() => setRenaming(true)}>تعديل الاسم</button></div>}
+      ) : (
+        <div className="eb-owner-actions">
+          <button type="button" className="eb-owner-secondary" disabled={busy} onClick={() => setRenaming(true)}>تعديل الاسم</button>
+          {!reading && <button type="button" className="eb-owner-secondary" onClick={() => setReading(true)} aria-label={"تقرير الطبقة " + who}>تقرير الطبقة</button>}
+        </div>
+      )}
+      {reading && (
+        <Suspense fallback={<p className="eb-owner-hint" role="status">جارٍ تحميل التقرير…</p>}>
+          <OwnerBagrutReport token={token} cohortId={cohort.cohortId} onClose={() => setReading(false)} onSignedOut={onSignedOut} />
+        </Suspense>
+      )}
 
       <h3 className="eb-owner-h3">الصفوف التربوية</h3>
       {cohort.homerooms.length === 0 && <p className="eb-owner-hint">لا صفوف تربوية بعد.</p>}
