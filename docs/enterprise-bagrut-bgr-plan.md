@@ -7,9 +7,10 @@
 | BGR2 — النطاق والهوية | مدموجة في 2026-12-02 (`95cd596b`) (§16) | nassarwafik/ExamBank791381#825 |
 | BGR3 — السجلات والتدقيق والـAPI | مدموجة في 2026-12-03 (`7ddf6d22`) (§17) | nassarwafik/ExamBank791381#826 |
 | BGR4 — الاستيراد من Excel | منفَّذة، بانتظار المراجعة المستقلة (§18) | — |
-| BGR5 – BGR8 | لم تبدأ | — |
+| BGR5 — شاشات المركّز والمربّي | منفَّذة، بانتظار المراجعة المستقلة (§19) | — |
+| BGR6 – BGR8 | لم تبدأ | — |
 
-الجدول التالي رأس مرحلة BGR0 كما كُتب عندها. ما نفّذته كل مرحلة وما خالفت فيه هذه الخطة في قسمها (§15، §16، §17، §18).
+الجدول التالي رأس مرحلة BGR0 كما كُتب عندها. ما نفّذته كل مرحلة وما خالفت فيه هذه الخطة في قسمها (§15، §16، §17، §18، §19).
 
 | البند | القيمة |
 |---|---|
@@ -1087,3 +1088,224 @@ SHA-256. **التشغيل الأول: 31 / 32، ونجت M15** (مستند فو�
 | M34 | the content hash depends on the order the keys arrived in | KILLED | import-bgr4 › importing the same file twice changes nothing |
 | M35 | applying needs no recent second factor | KILLED | import-bgr4 › only the report the coordinator saw is applied, under the ru… |
 | M36 | a homeroom teacher can import | KILLED | import-bgr4 › the import is the layer coordinator's: a homeroom teacher an… |
+
+---
+
+## 19. BGR5 — شاشات المركّز والمربّي وإعداد المالك (منفَّذة)
+
+| البند | القيمة |
+|---|---|
+| Baseline | `91e3aec07bf1752bc79f6f34673437f942c9e466` — رأس BGR4 (#827) على فرع الجلسة، و`origin/main` وقتها `7ddf6d2281e875ba6aa65535ad8cfe381e3b2dbe` (دمج #826): BGR5 بُنيت فوق BGR4 قبل دمجها (ش13) |
+| الفرع | `claude/eager-cray-p9x43v`، بالاستثناء نفسه من تسمية `AGENTS.md` §5 |
+| النطاق | شاشات القسم للمعلّم (المركّز والمربّي)، دخوله من قائمة المعلّم، وقسم «بجروتي+» في لوحة المالك. **لا مسار API جديد ولا تغيير في مسار قائم** |
+| تغيير في سلوك المنتج | وجهة «بجروتي+» تظهر في قائمة المعلّم **لمن له نطاق في القسم فقط**، وقسم جديد في لوحة المالك. لا يتغيّر شيء لمعلّم بلا نطاق ولا لأي طالب |
+
+### 19.1 ما أُضيف
+
+| الملف | الغرض |
+|---|---|
+| `src/bagrutScreens/bagrutApi.ts` | عميل مسارات القسم وأنواع إجاباتها. طلبات العامل الثاني لها قراءة خاصة: `401` برمز `MFA_CODE_REJECTED` رمز خاطئ فقط، وأي `401` آخر انتهاء جلسة |
+| `src/bagrutScreens/bagrutText.ts` | كل نص عربي للقسم: الحالات، الأسباب، كلمات الحالة في الخانة، ملاحظات الاستيراد |
+| `src/bagrutScreens/bagrutView.ts` | ما تعنيه الخانة المكتوبة، وأعمدة الجدول، وصفوف اللوحة. **بلا حساب خاص**: كل نهائي وعلامة مطلوبة جواب المحرّك المشترك |
+| `src/bagrutScreens/BagrutPage.tsx` | الصفحة: النطاقات التي يفتحها الحساب، بوابة العامل الثاني، والتبويبات بحسب الدور |
+| `BagrutSecondFactor.tsx`، `useSecondFactorRetry.tsx` | تسجيل العامل الثاني (رمز المالك، ثم QR والسرّ، ثم رموز الاسترداد مرة واحدة)، رمز الجلسة، ورمز جديد قبل الإجراء الحسّاس |
+| `BagrutClassTable.tsx` | جدول الصف: نظرة عامة على المواد، وإدخال سريع لمادة بشريط حفظ واحد |
+| `BagrutStudentCard.tsx` | بطاقة الطالب: حالة الشهادة وأسبابها، المحاولات، المسار والمواد، التقدير اليدوي وملاحظة الطاقم، سجل تغييراته |
+| `BagrutDashboard.tsx` | لوحة الطبقة أو الصف: العدّ بحسب الحالة والصف، بحث فوري بالاسم، و«يحتاج متابعة» بالأخطر أولًا |
+| `BagrutChanges.tsx` | «آخر التغييرات»: من، متى، لمن، ماذا، قبل وبعد. تُقرأ من جديد كل نصف دقيقة. التراجع للمركّز |
+| `BagrutRules.tsx`، `BagrutRuleEditor.tsx` | القواعد المفعَّلة، المسودات وتعديلها، النشر والتفعيل، ومواعيد الامتحانات |
+| `BagrutImport.tsx` | الاستيراد من Excel: يُقرأ الملف في المتصفح، ثم تقرير الخادم، ثم التطبيق |
+| `src/bagrutScreens/bagrut.css` | تنسيق القسم، بالرموز (tokens) فقط |
+| `src/bagrutScreens/bagrutEntry.ts` | سؤال واحد صامت لكل جلسة معلّم: هل لهذا الحساب نطاق؟ عرض فقط |
+| `src/shell/teacherNav.ts`، `teacherAccess.ts`، `TeacherAppShell.tsx`، `src/App.tsx` | الوجهة `bagrut` في قسم خاص بها، والصفحة في حزمة مؤجَّلة `teacher-bagrut` |
+| `src/owner/OwnerBagrut.tsx`، `ownerApi.ts`، `ownerRoute.ts`، `OwnerApp.tsx`، `owner.css` | `#/owner/bagrut`: الطبقات، صفوفها التربوية، مركّزوها، ورمز التسجيل |
+| الاختبارات | `bagrutView.bgr5.test.ts` (19)، `bagrut.acceptance.bgr5.test.tsx` (13)، `bagrut.screens.bgr5.test.tsx` (9)، `TeacherAppShell.bgr5.test.tsx` (5)، `OwnerBagrut.bgr5.test.tsx` (6)، ومعها `testing/bagrutServer.ts` (خادم الاختبار: معالِجات الـAPI الحقيقية على مخزن في الذاكرة) |
+| `api/tests/fixtures/bagrut-platform.d.ts` | تعريف أنواع لمنصة اختبارات الـAPI، حتى تستوردها اختبارات الشاشات بمسار مكتوب حرفيًّا وبلا تعطيل لفحص الأنواع. لا شيفرة تشغيل فيه |
+| `scripts/mutate-bgr5.mjs` | حملة الطفرات (§19.5) |
+
+### 19.2 الشاشات كما نُفِّذت
+
+**الدخول.** «بجروتي+» وجهة في قائمة المعلّم، في قسم خاص بها. تظهر في القائمة وفي البحث السريع لمن أجاب الخادم أن له طبقة ينسّقها
+أو صفًّا تربويًّا (`GET /api/bagrut-scope`)، وفي وضع `enforce` لمن يحمل `bagrut.grades.view` أيضًا. الوجهة خارج الوجهات التي
+يرتّبها المعلّم وخارج شريط الهاتف السفلي، فلم يتغيّر عقد ترتيب القائمة مع الخادم. هذا كله عرض: الصفحة وكل مسار يقرّران من جديد.
+
+**النطاق.** الصفحة تعرض ما يفتحه الحساب: «الطبقة كلها» لمركّزها، و«صفي التربوي» لكل صف يملكه. من له أكثر من نطاق يختار.
+الانتقال وفي الجدول علامات غير محفوظة يسأل أولًا.
+
+| الدور | التبويبات |
+|---|---|
+| مركّز الطبقة | لوحة الطبقة · الصفوف والعلامات · آخر التغييرات · القواعد والمواعيد · الاستيراد من Excel |
+| مربّي الصف | جدول الصف · متابعة الصف · آخر التغييرات · القواعد والمواعيد (قراءة) |
+
+**العامل الثاني.** الطبقة لا تُطلب سجلاتها قبل أن يمرّ العامل الثاني في الجلسة. أول مرة: رمز التسجيل الذي أصدره المالك، ثم QR
+والسرّ، ثم رمز من التطبيق، ثم رموز الاسترداد معروضة مرة واحدة. بعدها رمز لكل جلسة (أربع ساعات). الإجراء الحسّاس (حذف علامة،
+تراجع، نشر قواعد، تفعيلها، تطبيق استيراد) إن رفضه الخادم لانقضاء عشر الدقائق يفتح حوارًا برمز جديد ثم يُرسَل الإجراء مرة واحدة.
+الرمز لا يُحفظ في أي مكان، وحقله يُفرَّغ بعد كل محاولة. الرمز الخاطئ لا يُخرج المعلّم من جلسته.
+
+**جدول الصف.** عرضان: نظرة عامة (نهائي كل مادة وحالة الشهادة)، وإدخال علامات مادة واحدة بأعمدة مكوّناتها وأوزانها.
+
+| ما يُكتب في الخانة | معناه |
+|---|---|
+| عدد صحيح من 0 إلى 100 (بأرقام لاتينية أو عربية) | علامة الامتحان: تعديل المحاولة الموجودة، أو محاولة جديدة إن لم توجد |
+| `חסם` / محجوب، `חשד` / اشتباه، غائب، معفى | تلك الحالة، بلا علامة بجانبها |
+| خانة أُفرغت | **لا تغيير**. العلامة لا تُحذف من الجدول ولا تصير صفرًا |
+| أي شيء آخر (82.5، 101، نص) | **غير صالح**: تُعلَّم الخانة ويتوقف الحفظ كله حتى تُصحَّح |
+| حقل المجين | يظهر فقط لاستمارة في قاعدتها مجين. بجانب علامة، أو وحده والامتحان لم يُقدَّم بعد |
+
+شريط حفظ واحد لكل ما كُتب في النطاق، بدفعات من 60 طالبًا، ومع كل طالب رقم نسخة سجله كما قُرئ. طالب رفضه الخادم (تغيّر سجله منذ
+فُتح الجدول مثلًا) تبقى خاناته المكتوبة وسبب الرفض بجانب اسمه، والباقون يُحفظون. استمارة فيها أكثر من محاولة تُعدَّل من البطاقة.
+بجانب النهائي المحفوظ يظهر «بعد الحفظ» محسوبًا بالمحرّك نفسه. بعد الحفظ يبقى الجدول مشغولًا حتى يُقرأ الصف من جديد، فلا تعرض
+خانة محفوظة علامتها القديمة ولا يُكتب فوق سجل لم يقرأه الجدول بعد.
+
+**بطاقة الطالب.** حالة الشهادة وأسبابها والوحدات، ثم كل مادة بمكوّناتها ومحاولاتها (إضافة، تعديل، وحذف للمركّز)، ثم المسار
+والمواد وبنود التقييم المدرسي، ثم التقدير اليدوي وملاحظة الطاقم (مكتوب عندهما أنهما لا يظهران للطالب)، ثم سجل تغييرات الطالب.
+لكل قسم زر حفظه. ما غُيّر في قسم ولم يُحفظ يبقى كما كُتب حين تُقرأ البطاقة من جديد بعد حفظ قسم آخر.
+
+**آخر التغييرات.** أحدث مئة تغيير في النطاق: الوقت، اسم من غيّر، الطالب، ماذا، القيمة قبل وبعد، المصدر. القائمة تُقرأ عند فتحها،
+وكل ثلاثين ثانية ما دامت الصفحة ظاهرة، وعند العودة إليها. «فورًا» في قبول المرحلة معناه هذا: التغيير في القائمة لحظة حفظه، ويراه
+من فتح القائمة بعدها مباشرة، ومن كانت مفتوحة عنده خلال نصف دقيقة بلا نقر.
+
+**القواعد والمواعيد.** المركّز ينشئ مسودة (من مجموعة قائمة أو من الأوزان الأساسية)، يعدّل فيها اسمها وعلامة النجاح وسياسة الإعادة
+والتقريب ونسبة المجين وشروط الاستحقاق، ووحدات كل مادة وأوزان مكوّناتها والمجين لكل استمارة، والمسارات ومتطلباتها وبنود التقييم
+المدرسي. الأخطاء تظهر أثناء الكتابة بالمدقّق نفسه الذي في الخادم. النشر نهائي ويسأل أولًا، ثم التفعيل. المربّي يقرأ فقط.
+
+**الاستيراد.** الملف يُقرأ في المتصفح ولا يُرفع. المركّز يحدّد صف كل ورقة، ثم «معاينة» تعرض تقرير الخادم: عدد الأسطر بحسب حالتها،
+النهائيات المخالفة، ملاحظات المصنّف، والأسطر التي تحتاج قرارًا. سطر من صف آخر وقيمة تخالف إدخالًا يدويًّا لا يُستوردان إلا بعلامة
+يضعها المركّز على كل واحد منها. اسم الطالب بجانب السطر من الملف على الشاشة فقط.
+
+**لوحة المالك.** `#/owner/bagrut`: إنشاء طبقة (اسم، سنة تخرّج، ومدرسة اختيارية)، تعديل اسمها، إضافة صف تربوي (يختار المالك المعلّم
+ثم صفًّا فعّالًا من صفوفه) وإزالته، إضافة مركّز وإزالته، وإعادة ضبط عامله الثاني. رمز التسجيل يُعرض مرة واحدة على الشاشة ولا
+يُحفظ في المتصفح. كل تغيير يطلب رمز المالك عند الحاجة ثم يُعاد، والإزالة تسأل أولًا. المالك لا يرى هنا أي علامة.
+
+### 19.3 ما يثبته
+
+الاختبارات تشغّل الشاشات الحقيقية مقابل **معالِجات الخادم الحقيقية** على مخزن في الذاكرة (منصة اختبارات الـAPI نفسها، بأسماء
+وهمية): `fetch` المتصفح يُوجَّه إلى المعالِج، فكل ما تعرضه الشاشة قرار الخادم لا إجابة مصطنعة.
+
+| البند | النتيجة |
+|---|---|
+| قبول المرحلة: «تعديل المربّي يظهر للمركّز فورًا باسمه ووقته» | المربّية تكتب علامة في جدول صفها وتحفظ. «آخر التغييرات» عند المركّز يعرض اسمها والوقت والطالب والاستمارة والعلامة. وقائمة مفتوحة عند المركّز تعرض تغييرًا جديدًا عند تحديثها الصامت التالي بلا نقر |
+| مكوّن ناقص ليس صفرًا | علامة واحدة من ثلاثة مكوّنات: النهائي «ناقص» لا رقم. خانة أُفرغت لا ترسل شيئًا. علامة حُذفت تعود «ناقصة» |
+| خانة لا تُقرأ | 82.5 و101 والنص: تُعلَّم، ويتعطّل الحفظ كله، ولا طلب كتابة يخرج. في البطاقة: لا يُرسَل شيء ويظهر السبب |
+| لا كتابة فوق تغيير أحدث | المركّز يغيّر سجل طالب بعد أن قرأت المربّية جدولها: حفظها لذلك الطالب يُرفض وتبقى خانتها وسببها، وعلامة المركّز باقية، والطالب الآخر في الحفظ نفسه يُحفظ |
+| المربّي: صفّه فقط وبلا أدوات المركّز | تبويباته الأربعة فقط. لا يرى طالب صف آخر. لا زر تراجع ولا حذف ولا استيراد ولا إدارة قواعد. **والخادم يرفضها برمزه مهما عرضت الشاشة**: ستة طلبات مباشرة كلها `404 BAGRUT_NOT_FOUND` |
+| العامل الثاني | جلسة جديدة للمركّز: لا تبويب ولا اسم طالب ولا طلب سجلات قبل الرمز. رمز خاطئ: رسالة، والجلسة باقية، والحقل فارغ. رمز صحيح: التبويبات الخمسة |
+| الإجراء الحسّاس | تراجع بعد عشرين دقيقة: الخادم يرفض، الحوار يطلب رمزًا، ثم يُطبَّق مرة واحدة ويُسجَّل باسم المركّز. إلغاء الحوار: لا طلب ثانٍ والعلامة باقية |
+| ما كُتب ولم يُحفظ | في البطاقة: مسار ومادة وتقدير وملاحظة غُيّرت ولم تُحفظ تبقى كما كُتبت بعد أن تُقرأ البطاقة من جديد إثر حفظ آخر، ولا يحفظها ذلك الحفظ. وحفظ ثانٍ يلي الأول مباشرة يُرسَل برقم النسخة الذي أجابه الأول، فلا يُرفض كأنه تعديل غيرها. في الجدول: بين الحفظ ووصول القراءة الجديدة الخانة تعرض ما حُفظ ولا تُكتب، وخانة صُحّحت في تلك اللحظة (بعد مغادرة الجدول والعودة إليه) لا تُسقَط مع المحفوظ |
+| البطاقة | المربّية تضيف محاولة ومسارًا وموادَّ وتقديرًا وملاحظة، وكلها في سجل الطالب باسمها. المركّز يحذف علامة بتأكيد، والحذف في السجل باسمه |
+| القواعد | مسودة تُعدَّل وتُحفظ؛ النشر والتفعيل يغيّران ما تُحسب به الطبقة؛ مجموعة فيها حقائق غير مثبتة لا تُنشر ويظهر رفض الخادم؛ المواعيد تُحفظ |
+| الاستيراد | الملف الوهمي (xlsx الحقيقي) يُختار في الشاشة: اختياره لا يرسل شيئًا، المعاينة لا تكتب شيئًا، والتطبيق بلا أي علامة قبول يرسل قائمتَي قبول فارغتين. علامات طالب منه تطابق النتائج المتوقعة، وطالب خارج الطبقة لا يُكتب |
+| حساب بلا نطاق | الصفحة تقول إن القسم غير مفعَّل له ولا تطلب سجلًّا. والوجهة لا تظهر له، ولا لرمز جلسة فاسد، ولا قبل جاهزية الجلسة، ولا ترث جلسةٌ جواب جلسة قبلها |
+| القائمة | بلا نطاق: لا عنصر ولا قسم ولا نتيجة بحث. بنطاق: قسم خاص وعنصر واحد. في `enforce` بلا القدرة: لا تظهر. الوصول غير متاح: لا تظهر. ليست من الوجهات المرتَّبة ولا في الشريط السفلي |
+| لوحة المالك | عنوان القسم له وحده؛ سنة خاطئة لا تُرسَل؛ الحساب المستورد لا يُعرض مركّزًا ولا مربّيًا؛ الصف المؤرشف لا يُعرض؛ رمز التسجيل يظهر مرة، وليس في تخزين المتصفح ولا في العنوان، ويختفي نهائيًّا بعد تسليمه؛ التغيير بعد انقضاء المهلة يطلب رمز المالك ثم يُعاد مرة؛ «إلغاء» لا يزيل؛ `401` يُخرج المالك؛ لا طلب خارج مسارات الإعداد ولا اسم طالب على الشاشة |
+
+خمسة اختبارات قائمة تثبّت قوائم كاملة، ووُسِّع كل منها بالعنصر الذي أضافته المرحلة، لا لمطابقة خلل. لم يُحذف من أيٍّ منها توقّع:
+
+| الاختبار | ما يثبّته | ما أُضيف |
+|---|---|---|
+| `src/shell/teacherNav.test.ts` | كل وجهة تظهر مرة واحدة | قسم «بجروتي+»، ومعه تأكيد أنه ليس من الوجهات المرتَّبة |
+| `src/phase8b.test.tsx` | خريطة كل وجهة إلى حالة الصفحة (النوع يشترط كل وجهة) | الوجهة `bagrut` |
+| `src/owner/OwnerConsole.p4a.test.tsx` | أسماء أقسام لوحة المالك | «بجروتي+» |
+| `src/AppShell.test.tsx` | طلبات الإقلاع لجلسة المعلّم، بالضبط | `/api/bagrut-scope`، **مرة واحدة** (ش11) |
+| `src/deploymentRecovery.inventory.11d.test.ts` | جرد مفاتيح الحزم المؤجَّلة | `teacher-bagrut` |
+
+وثلاثة حرّاس رفضت الصيغة الأولى من عمل المرحلة، فغُيّر العمل لا الحارس: حارسا «لا أداة تنفيذ في شيفرة الإنتاج»
+(`api/tests/coding-guards-17a.test.js` و`17b`) رفضا استيرادًا بمسار محسوب في خادم الاختبار، فكُتبت مساراته كلها حرفيًّا؛ وحارس نقاء
+المحرّك (`api/tests/bagrut-engine-shared-bgr1.test.js`) يشترط أن كل ما تحت `src/bagrut/` نقيّ، فوُضعت الشاشات في
+`src/bagrutScreens/` (ش12).
+
+**معاينة في المتصفح.** إضافةً إلى الاختبارات، شُغّلت الشاشات في Chromium مقابل المعالِجات نفسها ببيانات المنصة الوهمية (خادم
+معاينة مؤقت خارج المستودع): جدول الصف وإدخال العلامات، البطاقة، اللوحة، آخر التغييرات، القواعد، الاستيراد، بوابة العامل الثاني،
+قسم المالك، وعرض الهاتف (390px)، بلا خطأ في الـconsole. كشفت خللين في الشكل أُصلحا في `bagrut.css`: حقل `is-inline` داخل عمود كان
+يأخذ ارتفاع 240px، وحقول القسم وقوائمه كانت بمظهر المتصفح الخام. هذه معاينة يدوية لا اختبار آلي.
+
+### 19.4 ما خالفت فيه BGR5 هذه الخطة، وما لم يُفعل
+
+| # | الموضوع | ما نُفِّذ ولماذا |
+|---|---|---|
+| ش1 | «فورًا» في القبول | بلا قناة دفع: التغيير يُكتب لحظة حفظه، والقائمة المفتوحة تُحدَّث كل 30 ثانية وعند العودة إلى الصفحة. لا بنية جديدة (`AGENTS.md` §10) |
+| ش2 | الوجهة في القائمة | قسم خاص خارج الوجهات التي يرتّبها المعلّم، حتى لا يتغيّر عقد ترتيب القائمة مع الخادم (`NAV_LAYOUT_IDS`) في مرحلة شاشات |
+| ش3 | محرّر القواعد | يعدّل ما في المسودة (الأوزان، الوحدات، المجين، المسارات، البنود)، ولا يضيف مادة أو استمارة جديدة بعد. من يحتاجها اليوم يبدأ من مجموعة فيها المادة |
+| ش4 | حذف العلامة من الجدول | غير ممكن عمدًا: الخانة المفرَّغة لا تغيّر شيئًا. الحذف من البطاقة، للمركّز، بتأكيد وعامل ثانٍ |
+| ش5 | مادة بلا علامة وخارج الخطة | لا تظهر في البطاقة. بعد حذف علامتها الوحيدة تبقى في سجل التغييرات، وتعود بإضافتها إلى مواد الطالب |
+| ش6 | «ماذا لو» (§8) | لا شاشة لها. الجدول يعرض «بعد الحفظ» لما كُتب ولم يُحفظ، وهذا أقرب ما فيها |
+| ش7 | الاستيراد عند تبديل التبويب | الملف المختار وتقريره يُفقدان إن غادر المركّز التبويب قبل التطبيق: يختار الملف من جديد. لا شيء يُكتب قبل «تطبيق» |
+| ش8 | تقارير الصف، الطباعة، التصدير (§8) | في BGR7 كما في الخطة |
+| ش9 | المالك والعلامات | قسم المالك إعداد فقط. قراءة المالك للعلامات مع التقارير في BGR7 |
+| ش10 | الصلاحيات | تُمنح من قسم «الصلاحيات» القائم (إعدادا `bagrut-layer-coordinator` و`bagrut-homeroom-teacher`). قسم «بجروتي+» يذكّر بذلك ولا يكرّره |
+| ش11 | طلب إضافي عند الإقلاع | كل جلسة معلّم ترسل طلبًا واحدًا صامتًا (`GET /api/bagrut-scope`) لتعرف هل تُعرض الوجهة. جوابه لمن لا نطاق له قائمة فارغة، وفشله يُخفي الوجهة فقط. البديل (عرضها للجميع) يعرض على كل معلّم قسمًا لا يخصّه |
+| ش12 | مكان الشاشات | `src/bagrutScreens/` لا `src/bagrut/ui/`: `src/bagrut/` يبقى للمحرّك المشترك النقيّ وحده، وحارسه كما هو |
+| ش13 | مرحلتان في طلب واحد | BGR5 رُفعت إلى فرع الجلسة وطلب BGR4 (#827) لم يُدمج بعد، فصار الطلب يحمل المرحلتين. خروج عن «مرحلة واحدة = فرع واحد = طلب واحد» (`AGENTS.md` §5) سببه أن الجلسة مربوطة بفرع واحد، وأن حاويتها مؤقتة يضيع فيها ما لم يُرفع. كل مرحلة بقسمها في هذه الوثيقة وبحملة طفراتها، والـCI على الرأس الجامع |
+
+### 19.5 إثبات الطفرات
+
+`node scripts/mutate-bgr5.mjs`: كل طفرة تزرع خللًا واحدًا في شيفرة الشاشات وتشغّل ملفات اختبار المرحلة الخمسة ومعها `teacherNav.test.ts`. قرار الخادم مُثبت
+بطفراته في §16.5 و§17.5 و§18.5؛ هذه الحملة لما تضيفه الشاشة: معنى الخانة، ما يُعرض لكل دور، العامل الثاني على الشاشة، وما يبقى
+في المتصفح.
+
+**التشغيل الأول: 35 / 35 KILLED، وكشف مع ذلك خللًا.** الطفرة M28 (في قائمة المعلّم) سُجّل قاتلها اختبارًا من بطاقة الطالب لا يمسّ
+القائمة: الحملة كانت تسجّل أول اختبار فاشل فقط، وذلك الاختبار فشل لسبب آخر. أُعيدت ملفات المرحلة 14 مرة ففشل مرة واحدة. السبب خللان
+في الشاشة لا في الاختبار:
+
+- **البطاقة تمسح ما لم يُحفظ.** كل حفظ في البطاقة يعيد قراءتها، والقراءة كانت تستبدل المسار والمواد والتقدير والملاحظة التي غيّرتها
+  المربّية ولم تحفظها.
+- **الحفظ الثاني السريع يُرفض.** كان يُرسَل برقم النسخة الذي قُرئت به البطاقة، فيرفضه الخادم (`BAGRUT_STALE`) كأن غيرها عدّل السجل،
+  وهو حفظها هي.
+
+والبحث عن الشيء نفسه في جدول الصف وجد فجوة ثالثة: بين الحفظ ووصول القراءة الجديدة كانت الخانة تعرض العلامة القديمة وتقبل الكتابة.
+لا تُفقد فيها علامة (الخادم يرفض النسخة القديمة)، لكنها تُري المربّية أن حفظها لم يقع.
+
+**الإصلاح.** ما كُتب ولم يُحفظ في البطاقة يُحفظ مستقلًّا عن السجل المقروء، ولا يسقط إلا بعد أن يُقبل حفظه هو وتُقرأ البطاقة من جديد؛
+الحفظ التالي يُرسَل بالرقم الذي أجابه الحفظ السابق؛ والجدول يبقى مشغولًا حتى تصل العلامات المحفوظة، ولا يُسقط من المكتوب إلا ما أرسله
+ذلك الحفظ. **الإثبات:** أربعة اختبارات. ثلاثة منها شُغّلت على الشيفرة قبل الإصلاح وفشلت بالسبب المقصود (`track: ''` بدل `'ict'`؛
+«حُفظ المسار والمواد.» لا تظهر؛ `{ value: '64', disabled: false }` بدل `{ value: '70', disabled: true }`)، والرابع (خانة صُحّحت أثناء
+القراءة) كُتب مع الإصلاح وتحرسه M40. بعد الإصلاح نجحت ملفات المرحلة 20 مرة متتالية. الخلل لم يصل إلى `main` قط، فهذا إثبات داخل
+المرحلة لا fail-first على baseline.
+
+**الحملة بعد ذلك:** خمس طفرات جديدة لهذه الثوابت (M36–M40)، وM12 أُعيدت كتابتها على الشيفرة الجديدة، والحملة صارت تسجّل **كل**
+اختبار فشل مع كل طفرة. **النتيجة النهائية: 40 / 40 KILLED**، ولا TIMEOUT، وكل طفرة قتلها اختبار من موضوعها، وكل ملف استُعيد
+بايتًا ببايت (الشجرة غير ملتزَمة وقتها، فقورنت بصمات sha256 لكل ملفاتها قبل الحملة وبعدها: متطابقة). العمود الأخير يذكر أخصّ
+اختبار قاتل، و(+n) عدد الاختبارات الأخرى التي فشلت معه.
+
+| # | الخلل المزروع | النتيجة | قتله |
+|---|---|---|---|
+| M1 | an empty cell is read as a zero | KILLED | bagrutView › typing what is already there, or emptying a cell, changes nothing (+4) |
+| M2 | a grade above 100 is accepted | KILLED | bagrutView › anything else is INVALID, never a grade and never a zero |
+| M3 | a text the screen cannot read becomes a zero | KILLED | bagrutView › an unreadable cell is invalid and sends NOTHING for that questionnaire (+3) |
+| M4 | a refused cell still sends its questionnaire | KILLED | bagrutView › the magen: only where the rule has one, only a number, and never besid… |
+| M5 | a questionnaire with several attempts is edited from the table | KILLED | bagrutView › a questionnaire with several attempts is not edited from the table |
+| M6 | a deleted attempt still counts as the questionnaire's attempt | KILLED | bagrutView › a deleted attempt is not an attempt: the cell is empty and editable |
+| M7 | a status word keeps the old grade beside it | KILLED | bagrutView › a status word replaces the grade with that status — no grade stays bes… |
+| M8 | a number over an existing attempt becomes a second attempt | KILLED | bagrutView › a number over an existing attempt edits THAT attempt, and keeps its se… (+3) |
+| M9 | a magen is accepted beside a blocking status | KILLED | bagrutView › the magen: only where the rule has one, only a number, and never besid… |
+| M10 | a magen is accepted where the rule has none | KILLED | bagrutView › the magen: only where the rule has one, only a number, and never besid… |
+| M11 | the table saves while a cell is unreadable | KILLED | acceptance › a cell the screen cannot read blocks the save: nothing is sent, nothin… |
+| M12 | a refused student's typed cells are dropped | KILLED | acceptance › the stale student is refused and keeps her typed cell; the other stude… (+1) |
+| M13 | a refused student is not named | KILLED | acceptance › the stale student is refused and keeps her typed cell; the other stude… |
+| M14 | a wrong code signs the teacher out | KILLED | acceptance › a new session opens the layer only after the code; a wrong code is onl… |
+| M15 | the server's «fresh factor needed» is treated as a plain failure | KILLED | screens › a draft is edited and saved; publishing and activating need the second… (+2) |
+| M16 | records are requested before the factor was passed | KILLED | acceptance › a new session opens the layer only after the code; a wrong code is onl… |
+| M17 | a cancelled second-factor dialog still sends the action again | KILLED | acceptance › sends the action no second time, changes nothing and shows no error |
+| M18 | a homeroom teacher gets the coordinator's tabs and tools | KILLED | acceptance › sees her own class and is offered no import, no layer dashboard, no re… (+6) |
+| M19 | the revert button is offered to everyone | KILLED | acceptance › sees her own class and is offered no import, no layer dashboard, no re… |
+| M20 | the delete button is offered to everyone | KILLED | screens › the homeroom teacher: adds an attempt, the plan, her estimate and a st… |
+| M21 | the open feed is never refreshed | KILLED | acceptance › an open feed shows a new change on its next silent refresh — no click,… |
+| M22 | the feed shows the account's id instead of the name | KILLED | acceptance › a revert after the short window asks for a fresh code, is applied once… (+2) |
+| M23 | the feed shows the time the page was read, not the change's | KILLED | acceptance › typed in the class table and saved → the coordinator's «آخر التغييرات»… (+1) |
+| M24 | an unreadable attempt grade is sent to the server | KILLED | screens › the homeroom teacher: adds an attempt, the plan, her estimate and a st… |
+| M25 | every line of another class is accepted without a tick | KILLED | screens › the synthetic workbook is read in the browser, reported by the server … |
+| M26 | every conflict with a manual entry is accepted without a tick | KILLED | screens › the synthetic workbook is read in the browser, reported by the server … |
+| M27 | «بجروتي+» is in the sidebar of an account without a scope | KILLED | TeacherAppShell › an account without a scope is offered nothing: no sidebar item, no sec… |
+| M28 | «بجروتي+» is in the quick search of an account without a scope | KILLED | TeacherAppShell › an account without a scope is offered nothing: no sidebar item, no sec… |
+| M29 | an account with no cohort is shown the destination | KILLED | acceptance › the shell's probe: shown for a homeroom teacher and a coordinator, not… |
+| M30 | another session inherits the previous answer | KILLED | acceptance › the shell's probe: shown for a homeroom teacher and a coordinator, not… |
+| M31 | the enrolment code stays on screen after it was handed over | KILLED | OwnerBagrut › a homeroom class is an active class of a console teacher; the coordina… |
+| M32 | «إلغاء» still removes | KILLED | OwnerBagrut › removing a coordinator or a class asks first; «إعادة ضبط» answers a ne… |
+| M33 | the owner's step-up refusal is shown as an error instead of asked | KILLED | OwnerBagrut › a change after the short window asks for the owner's second factor, th… |
+| M34 | the imported workspace account is offered as a coordinator | KILLED | OwnerBagrut › a homeroom class is an active class of a console teacher; the coordina… |
+| M35 | an archived class is offered as a homeroom | KILLED | OwnerBagrut › a homeroom class is an active class of a console teacher; the coordina… |
+| M36 | reading the card again replaces a plan she changed and did not save | KILLED | screens › what she changed and has not saved yet survives the card being read ag… |
+| M37 | reading the card again replaces a staff note she typed and did not save | KILLED | screens › what she changed and has not saved yet survives the card being read ag… |
+| M38 | the card's next save is sent with the revision it was read at, not the one her last save answered | KILLED | screens › a second save right after the first is sent with the revision the firs… |
+| M39 | a saved cell shows its old grade and can be typed over before the class is read again | KILLED | acceptance › between her save and the table's next read, the cell never shows the o… (+1) |
+| M40 | a cell corrected while the class was being read again is dropped with the saved ones | KILLED | acceptance › a cell typed again while that re-read is on its way is not dropped whe… |
