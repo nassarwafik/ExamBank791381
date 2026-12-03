@@ -84,6 +84,8 @@ const LIST = [
   ["bagrut.history.view", "سجل تغييرات البجروت", ["bagrut.grades.view"]],
   ["bagrut.history.revert", "التراجع عن تغيير في البجروت", ["bagrut.history.view", "bagrut.grades.edit"]],
   ["bagrut.rules.manage", "أوزان البجروت ومساراته ومواعيد امتحاناته", ["bagrut.grades.view"]],
+  // BGR4 — the Excel import of a class workbook (the layer coordinator's; the scope decides that).
+  ["bagrut.import.use", "استيراد علامات البجروت من Excel", ["bagrut.grades.edit"]],
   ["appearance.theme.choose", "اختيار السمة"],
   ["appearance.palette.choose", "اختيار لوحة الألوان"],
   ["appearance.density.choose", "اختيار الكثافة"],

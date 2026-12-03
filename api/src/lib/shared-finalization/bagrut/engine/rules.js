@@ -66,6 +66,8 @@ function validateRuleSet(input) {
                 err("CODES", p + ".codes");
             if (!exports.QUESTIONNAIRE_KINDS.includes(q.kind))
                 err("KIND", p + ".kind");
+            if (q.headers !== undefined && (!Array.isArray(q.headers) || q.headers.length > 12 || q.headers.some((h) => typeof h !== "string" || !h.trim() || h.length > 120) || new Set(q.headers).size !== q.headers.length))
+                err("HEADERS", p + ".headers");
             if (q.magen !== null) {
                 if (!isObject(q.magen))
                     err("MAGEN", p + ".magen");

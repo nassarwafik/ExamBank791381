@@ -43,6 +43,10 @@ const DEFINITIONS = [
   // No AI capability (owner decision 8). What each account may actually read is the module's scope, not the preset.
   { id: "bagrut-layer-coordinator", version: 1, label: "مركّز طبقة (بجروتي+)", description: "متابعة استحقاق البجروت لطبقة كاملة: العلامات، الحذف والتراجع، الأوزان والمسارات ومواعيد الامتحانات. يتطلب التحقق بخطوتين.",
     capabilities: [...BAGRUT_BASE, "bagrut.grades.view", "bagrut.grades.edit", "bagrut.grades.delete", "bagrut.history.view", "bagrut.history.revert", "bagrut.rules.manage"] },
+  // BGR4 — version 2 of the coordinator's preset adds the Excel import. Version 1 stays exactly as published: a coordinator on it
+  // keeps it until the owner moves the account (the same rule as full-teaching v1 → v2).
+  { id: "bagrut-layer-coordinator", version: 2, label: "مركّز طبقة (بجروتي+) مع الاستيراد", description: "متابعة استحقاق البجروت لطبقة كاملة: العلامات، الحذف والتراجع، الأوزان والمسارات ومواعيد الامتحانات، والاستيراد من Excel. يتطلب التحقق بخطوتين.",
+    capabilities: [...BAGRUT_BASE, "bagrut.grades.view", "bagrut.grades.edit", "bagrut.grades.delete", "bagrut.history.view", "bagrut.history.revert", "bagrut.rules.manage", "bagrut.import.use"] },
   { id: "bagrut-homeroom-teacher", version: 1, label: "مربّي صف (بجروتي+)", description: "متابعة استحقاق البجروت لطلاب صفه التربوي: إدخال العلامات وتعديلها وسجل تغييراتها.",
     capabilities: [...BAGRUT_BASE, "bagrut.grades.view", "bagrut.grades.edit", "bagrut.history.view"] }
 ];

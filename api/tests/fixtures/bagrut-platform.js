@@ -75,3 +75,18 @@ export async function cohortWithCoordinator(p) {
 /** A fresh second-factor check of CARMEL's current session at the clock's time (advance the clock by a minute or more between two). */
 export const stepUp = (p, secret) => mfa(p, CARMEL, "stepup", { code: totpAt(secret, p.clock.t) });
 export const snapshot = (mem, skip = []) => JSON.stringify([...mem.store.entries()].filter(([n]) => !skip.some(s => n.startsWith(s))).map(([n, e]) => [n, e.content.toString("base64")]).sort());
+
+// ── BGR4 — a cohort ready for entries: a published, active rule set (the seed with its open facts stated and one track) ───────────
+const { handler: bagrutRules } = await import("../../src/functions/bagrut-rules.js");
+export async function activateSeedRules(p, cohortId, patch = rules => rules) {
+  const call = (action, body) => bagrutRules(req({ method: "POST", action, body: { cohortId, ...body }, token: p.token[CARMEL] }), p.deps);
+  const created = (await call("draft-create", {})).jsonBody.ruleSet;
+  const stated = patch({ ...created.rules, subjects: created.rules.subjects.map(s => ({ ...s, units: s.units ?? (s.subjectId === "ict" ? 5 : 1) })), tracks: [{ trackId: "ict", labels: { he: "מערכות תקשוב" }, slots: [{ slotId: "major", labels: { he: "מגמה" }, anyOf: ["ict"] }] }] });
+  const saved = await call("draft-save", { ruleSetId: created.ruleSetId, expectedRev: created.rev, rules: stated });
+  const published = await call("publish", { ruleSetId: created.ruleSetId, expectedRev: saved.jsonBody.ruleSet.rev });
+  if (published.status !== 200) throw new Error("activateSeedRules: publish answered " + published.status + " " + JSON.stringify(published.jsonBody));
+  const settings = (await bagrutRules(req({ token: p.token[CARMEL], query: { cohortId, scope: "layer" } }), p.deps)).jsonBody.settings;
+  const activated = await call("activate", { ruleSetId: created.ruleSetId, expectedRev: settings.rev });
+  if (activated.status !== 200) throw new Error("activateSeedRules: activate answered " + activated.status);
+  return created.ruleSetId;
+}

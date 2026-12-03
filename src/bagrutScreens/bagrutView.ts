@@ -1,0 +1,170 @@
+// BGR5 — «بجروتي+»: what the screens show, derived from the server's records with the SHARED engine (src/bagrut/engine — the same
+// source the API computes with). Pure: no request, no state. Nothing here is arithmetic of its own: a final, a required grade and a
+// status are always the engine's answer; this file only decides which column a value sits in and what a typed cell means.
+import { GRADE_STATUSES, MILLI, isGrade, readQuestionnaire, requiredGrade, subjectResult, type CertificateStatus, type CompiledRules, type GradeStatus, type RequiredGrade, type StudentGrades, type SubjectResult } from "../bagrut/engine";
+import type { BagrutAttempt, BagrutHomeroom, BagrutRecord, BagrutStudent, GradeOp } from "./bagrutApi";
+import { CERTIFICATE_URGENCY, STATUS_SHORT, STATUS_WORDS } from "./bagrutText";
+
+/** 82000 → "82", 82500 → "82.5": a questionnaire grade (×1000 in the engine) as text. No rounding: the digits the engine holds. */
+export function milliText(milli: number): string {
+  const whole = Math.trunc(milli / MILLI), rest = milli % MILLI;
+  return rest ? whole + "." + String(rest).padStart(3, "0").replace(/0+$/, "") : String(whole);
+}
+/** 350 → "35%", 333 → "33.3%". */
+export const weightText = (permille: number): string => (permille % 10 ? (permille / 10).toFixed(1) : String(permille / 10)) + "%";
+
+// ── What a typed cell means ───────────────────────────────────────────────────────────────────────────────────────────────────────
+export type CellInput = { kind: "empty" } | { kind: "grade"; value: number } | { kind: "status"; status: GradeStatus } | { kind: "invalid" };
+const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩", PERSIAN_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+const asciiDigits = (text: string) => text.replace(/[٠-٩۰-۹]/g, d => String(ARABIC_DIGITS.indexOf(d) >= 0 ? ARABIC_DIGITS.indexOf(d) : PERSIAN_DIGITS.indexOf(d)));
+/** A whole number 0..100, one of the status words, or nothing. Anything else is INVALID — never read as a grade, never as a zero. */
+export function parseCell(text: string): CellInput {
+  const t = asciiDigits(String(text ?? "")).trim().replace(/\s+/g, " ");
+  if (!t) return { kind: "empty" };
+  if (/^\d{1,3}$/.test(t)) { const value = Number(t); return isGrade(value) ? { kind: "grade", value } : { kind: "invalid" }; }
+  return Object.prototype.hasOwnProperty.call(STATUS_WORDS, t) ? { kind: "status", status: STATUS_WORDS[t] } : { kind: "invalid" };
+}
+
+export const liveAttempts = (record: BagrutRecord, key: string): BagrutAttempt[] => (record.grades[key] || []).filter(a => a.deleted !== true);
+export type EntryCell = {
+  /** Fast entry edits a questionnaire that holds at most one attempt; several attempts are edited in the student's card. */
+  editable: boolean;
+  attempt: BagrutAttempt | null;
+  /** What the cell shows while nothing is typed. */
+  shown: string;
+  magenShown: string;
+  attempts: number;
+};
+export function entryCell(c: CompiledRules, record: BagrutRecord, key: string): EntryCell {
+  const live = liveAttempts(record, key);
+  if (live.length > 1) {
+    const read = readQuestionnaire(c, key, record.grades as StudentGrades);
+    return { editable: false, attempt: null, attempts: live.length, magenShown: "", shown: read.state === "counted" && read.gradeMilli !== null ? milliText(read.gradeMilli) : read.state === "missing" ? STATUS_SHORT[read.missingReason === "source_incomplete" || !read.missingReason ? "not_taken" : read.missingReason] : "؟" };
+  }
+  const attempt = live[0] || null;
+  if (!attempt) return { editable: true, attempt: null, attempts: 0, shown: "", magenShown: "" };
+  const graded = attempt.status === "graded" || attempt.status === "appeal";
+  return {
+    editable: true, attempt, attempts: 1,
+    shown: graded ? (typeof attempt.exam === "number" ? String(attempt.exam) : "") + (attempt.status === "appeal" ? " (استئناف)" : "") : attempt.status === "not_taken" ? "" : STATUS_SHORT[attempt.status],
+    magenShown: typeof attempt.magen === "number" ? String(attempt.magen) : ""
+  };
+}
+
+/** The unsaved text of a cell, by `draftKey`. */
+export type Drafts = Readonly<Record<string, string>>;
+export const draftKey = (studentId: string, questionnaire: string, field: "exam" | "magen" = "exam"): string => studentId + "|" + questionnaire + "|" + field;
+
+export type StudentDraft = {
+  /** The operations a save would send for this student (empty when nothing typed changes anything). */
+  ops: GradeOp[];
+  /** The draft keys whose text cannot be saved. */
+  invalid: string[];
+  /** The student's grades as they would stand after the save: what the «after saving» final is computed from. */
+  grades: StudentGrades;
+};
+/**
+ * What the typed cells of ONE student mean, for the questionnaires given.
+ *   a number          → that attempt's exam grade (a new attempt when the questionnaire holds none)
+ *   a status word     → that status, with no grade beside it
+ *   an emptied cell   → no change (a grade is removed in the student's card, by the coordinator)
+ *   the magen field   → the school's annual grade, only for a questionnaire whose rule has a magen
+ */
+export function studentDraft(c: CompiledRules, studentId: string, record: BagrutRecord, drafts: Drafts, questionnaires: readonly string[]): StudentDraft {
+  const ops: GradeOp[] = [], invalid: string[] = [];
+  const grades: Record<string, BagrutAttempt[]> = { ...record.grades };
+  for (const key of questionnaires) {
+    const examKey = draftKey(studentId, key), magenKey = draftKey(studentId, key, "magen");
+    const hasExam = Object.prototype.hasOwnProperty.call(drafts, examKey), hasMagen = Object.prototype.hasOwnProperty.call(drafts, magenKey);
+    if (!hasExam && !hasMagen) continue;
+    const rule = c.questionnaire.get(key);
+    const cell = rule ? entryCell(c, record, key) : null;
+    if (!rule || !cell || !cell.editable) { if (hasExam) invalid.push(examKey); if (hasMagen) invalid.push(magenKey); continue; }
+    const exam = hasExam ? parseCell(drafts[examKey]) : { kind: "empty" as const };
+    const magen = hasMagen ? parseCell(drafts[magenKey]) : { kind: "empty" as const };
+    if (exam.kind === "invalid") invalid.push(examKey);
+    if (magen.kind === "invalid" || magen.kind === "status" || (magen.kind === "grade" && !rule.magen)) invalid.push(magenKey);
+    if (invalid.includes(examKey) || invalid.includes(magenKey)) continue;
+    const now = cell.attempt;
+    const next = { status: (now ? now.status : "not_taken") as GradeStatus, exam: now && typeof now.exam === "number" ? now.exam : null, magen: now && typeof now.magen === "number" ? now.magen : null, sessionId: now && now.sessionId ? now.sessionId : null };
+    if (exam.kind === "grade") { next.status = next.status === "appeal" ? "appeal" : "graded"; next.exam = exam.value; }
+    else if (exam.kind === "status") { next.status = exam.status; next.exam = null; next.magen = null; }
+    if (magen.kind === "grade") {
+      // A magen stands beside a grade, or alone while the exam is still ahead; beside «blocked» / «absent» it would be ambiguous.
+      if (next.status !== "graded" && next.status !== "appeal" && next.status !== "not_taken") { invalid.push(magenKey); continue; }
+      next.magen = magen.value;
+    }
+    if (now && now.status === next.status && (now.exam ?? null) === next.exam && (now.magen ?? null) === next.magen) continue;   // typed what is already there
+    if (!now && next.status === "not_taken" && next.magen === null) continue;
+    ops.push({ kind: "grade.set", questionnaire: key, ...(now ? { attemptId: now.attemptId } : {}), ...next });
+    const attempt: BagrutAttempt = { attemptId: now ? now.attemptId : "draft", ...next };
+    grades[key] = now ? (record.grades[key] || []).map(a => (a.attemptId === now.attemptId ? attempt : a)) : [...(record.grades[key] || []), attempt];
+  }
+  return { ops, invalid, grades };
+}
+
+// ── Columns ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+export type EntryColumn = { kind: "questionnaire"; key: string; weightPermille: number; hasMagen: boolean } | { kind: "subject"; subjectId: string; weightPermille: number };
+/** The columns of one subject's entry table: its components in the rule set's order. */
+export function entryColumns(c: CompiledRules, subjectId: string): EntryColumn[] {
+  const subject = c.subject.get(subjectId);
+  if (!subject) return [];
+  return subject.components.map(part => ("questionnaire" in part
+    ? { kind: "questionnaire" as const, key: part.questionnaire, weightPermille: part.weightPermille, hasMagen: Boolean(c.questionnaire.get(part.questionnaire)?.magen) }
+    : { kind: "subject" as const, subjectId: part.fromSubject, weightPermille: part.weightPermille }));
+}
+/** Every questionnaire a subject's final waits for, through the subjects it is built on. */
+export function questionnairesOf(c: CompiledRules, subjectId: string, seen: Set<string> = new Set()): string[] {
+  const subject = c.subject.get(subjectId);
+  if (!subject || seen.has(subjectId)) return [];
+  seen.add(subjectId);
+  return subject.components.flatMap(part => ("questionnaire" in part ? [part.questionnaire] : questionnairesOf(c, part.fromSubject, seen)));
+}
+const hasAnyAttempt = (c: CompiledRules, record: BagrutRecord, subjectId: string) => questionnairesOf(c, subjectId).some(key => liveAttempts(record, key).length > 0);
+/** The subjects a table shows: those in a student's plan or holding a grade — in the rule set's order. None yet → every subject. */
+export function subjectsInUse(c: CompiledRules, students: readonly BagrutStudent[]): string[] {
+  const used = c.rules.subjects.filter(s => students.some(st => st.record.plan.subjects.includes(s.subjectId) || hasAnyAttempt(c, st.record, s.subjectId))).map(s => s.subjectId);
+  return used.length ? used : c.rules.subjects.map(s => s.subjectId);
+}
+/** Whether a subject concerns a student at all (in the plan, or a grade was entered for it). */
+export const studentTakes = (c: CompiledRules, record: BagrutRecord, subjectId: string): boolean => record.plan.subjects.includes(subjectId) || hasAnyAttempt(c, record, subjectId);
+
+export type SubjectCell = { result: SubjectResult; required: RequiredGrade; text: string; tone: "ok" | "fail" | "open" | "attention" };
+/** One subject of one student, as the engine sees it, with the short text of a table cell. */
+export function subjectCell(c: CompiledRules, grades: StudentGrades, subjectId: string): SubjectCell {
+  const result = subjectResult(c, subjectId, grades), required = requiredGrade(c, subjectId, grades);
+  if (result.state === "final" && result.final !== null) return { result, required, text: String(result.final), tone: result.passed ? "ok" : "fail" };
+  if (result.state === "incomplete") return { result, required, text: required.kind === "impossible" ? "لا يبلغ النجاح" : "ناقص", tone: required.kind === "impossible" ? "fail" : "open" };
+  return { result, required, text: result.state === "needsDecision" ? "قرار" : "خلل", tone: "attention" };
+}
+
+// ── The layer dashboard ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+export type DashboardRow = { student: BagrutStudent; className: string; status: CertificateStatus | null; highestRequired: number | null };
+export function dashboardRows(homerooms: readonly BagrutHomeroom[]): DashboardRow[] {
+  return homerooms.flatMap(room => room.students.map(student => {
+    const subjects = student.results ? Object.values(student.results.subjects) : [];
+    const needed = subjects.map(s => (s.required.kind === "required" ? s.required.grade : null)).filter((g): g is number => g !== null);
+    return { student, className: room.name, status: student.results ? student.results.certificate.status : null, highestRequired: needed.length ? Math.max(...needed) : null };
+  }));
+}
+export const STATUS_ORDER: CertificateStatus[] = ["eligible", "missing", "at_risk", "impossible", "needs_decision"];
+export function statusCounts(rows: readonly DashboardRow[]): Record<CertificateStatus, number> {
+  const counts: Record<CertificateStatus, number> = { eligible: 0, missing: 0, at_risk: 0, impossible: 0, needs_decision: 0 };
+  for (const r of rows) if (r.status) counts[r.status]++;
+  return counts;
+}
+/** «يحتاج متابعة»: everyone who is not eligible, the most urgent first; within a status, the one who needs the highest grade first. */
+export function followUp(rows: readonly DashboardRow[]): DashboardRow[] {
+  return rows.filter(r => r.status !== null && r.status !== "eligible").sort((a, b) =>
+    CERTIFICATE_URGENCY[a.status as CertificateStatus] - CERTIFICATE_URGENCY[b.status as CertificateStatus]
+    || (b.highestRequired ?? -1) - (a.highestRequired ?? -1)
+    || a.student.displayName.localeCompare(b.student.displayName, "ar"));
+}
+const fold = (text: string) => String(text || "").toLowerCase().replace(/[ً-ْـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, " ").trim();
+/** The instant search: every word typed is found in the student's name (Arabic written with or without hamza and marks). */
+export function matchesSearch(displayName: string, search: string): boolean {
+  const words = fold(search).split(" ").filter(Boolean), name = fold(displayName);
+  return words.every(w => name.includes(w));
+}
+
+export const isStatus = (v: unknown): v is GradeStatus => typeof v === "string" && (GRADE_STATUSES as readonly string[]).includes(v);

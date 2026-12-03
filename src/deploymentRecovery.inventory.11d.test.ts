@@ -20,6 +20,8 @@ const PROTECTED: [string, string, string, string][] = [
   ["./App.tsx", "ExamBankPage", "./bank/ExamBankPage", "teacher-exam-bank"],
   ["./App.tsx", "LearningMaterialsPage", "./learning/LearningMaterialsPage", "teacher-learning-materials"],
   ["./App.tsx", "TeacherGamesPage", "./games/TeacherGamesPage", "teacher-games"],
+  // BGR5 — «بجروتي+»: the screens of the Bagrut follow-up load only when a teacher with a layer or a homeroom class opens them.
+  ["./App.tsx", "BagrutPage", "./bagrutScreens/BagrutPage", "teacher-bagrut"],
   ["./App.tsx", "TeacherMessagesPage", "./messages/TeacherMessagesPage", "teacher-messages"],
   ["./App.tsx", "ReviewInboxPage", "./governance/ReviewInboxPage", "teacher-review-inbox"],
   ["./App.tsx", "StructuredExamBuilder", "./StructuredExamBuilder", "structured-exam-builder"],

@@ -26,7 +26,11 @@ export const QUESTIONNAIRE_KINDS: readonly QuestionnaireKind[] = Object.freeze([
 
 /** The share of the school's annual grade (magen) in a questionnaire grade; absent → the rule set's default; per session when it differs. */
 export type MagenRule = Readonly<{ ratioPermille?: number; bySession?: Readonly<Record<string, number>> }>;
-export type QuestionnaireRule = Readonly<{ key: string; labels: Labels; codes: readonly string[]; kind: QuestionnaireKind; magen: MagenRule | null }>;
+/**
+ * `headers` (BGR4, optional): other texts a school workbook uses for this questionnaire's column, for the Excel import to recognise a
+ * column that carries no Ministry code and is not written as the label. Presentation of a workbook, never part of a grade.
+ */
+export type QuestionnaireRule = Readonly<{ key: string; labels: Labels; codes: readonly string[]; kind: QuestionnaireKind; magen: MagenRule | null; headers?: readonly string[] }>;
 export type ComponentRule = Readonly<{ weightPermille: number; questionnaire: string } | { weightPermille: number; fromSubject: string }>;
 /** `units: null` — the brief does not state them; the coordinator confirms (reported as «unconfirmed», never guessed). */
 export type SubjectRule = Readonly<{ subjectId: string; labels: Labels; units: number | null; components: readonly ComponentRule[] }>;
@@ -105,6 +109,7 @@ export function validateRuleSet(input: unknown): RuleProblem[] {
     if (labelsProblem(q.labels)) err("LABELS", p + ".labels");
     if (!Array.isArray(q.codes) || q.codes.some((c: unknown) => typeof c !== "string" || !CODE_RE.test(c)) || new Set(q.codes).size !== q.codes.length) err("CODES", p + ".codes");
     if (!(QUESTIONNAIRE_KINDS as readonly unknown[]).includes(q.kind)) err("KIND", p + ".kind");
+    if (q.headers !== undefined && (!Array.isArray(q.headers) || q.headers.length > 12 || q.headers.some((h: unknown) => typeof h !== "string" || !h.trim() || h.length > 120) || new Set(q.headers).size !== q.headers.length)) err("HEADERS", p + ".headers");
     if (q.magen !== null) {
       if (!isObject(q.magen)) err("MAGEN", p + ".magen");
       else {

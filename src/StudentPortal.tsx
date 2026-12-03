@@ -20,6 +20,8 @@ import "./student/student-portal-v2.css";
 import NowSection from "./student/NowSection";
 import StudentProgressSection from "./student/StudentProgressSection";
 import StudentGradebook from "./student/StudentGradebook";
+import StudentBagrutPage, { StudentBagrutEntry } from "./student/StudentBagrut";   // BGR6 — «بطاقتي في البجروت»
+import { useStudentBagrut } from "./student/useStudentBagrut";
 import StudentLessons from "./student/StudentLessons";   // Tadris+ TU1 — «حصصي» (tutoring classes only)
 import StudentLearningMaterials, { type StudentLearningCourse } from "./student/StudentLearningMaterials";
 import StudentAssignmentCard from "./student/StudentAssignmentCard";
@@ -95,6 +97,10 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
   const projectDrillSeq = useRef(0);
   // The dedicated Educational Games destination (a full-view swap, like the Reader/exam) — opened from the shell.
   const [gamesOpen, setGamesOpen] = useState(false);
+  // BGR6 — «بطاقتي في البجروت»: the student's own Bagrut card (a page of its own, apart from «علاماتي»). Read once when the portal
+  // opens; a student of no Bagrut cohort has no card, so neither the entry nor the page exists for them.
+  const bagrut = useStudentBagrut(token);
+  const [bagrutOpen, setBagrutOpen] = useState(false);
   // Phase 5C — the dedicated «الرسائل» destination (same full-view swap); it owns its own small polling lifecycle.
   const [messagesOpen, setMessagesOpen] = useState(false);
   // Phase 5D — unread messages badge (AUXILIARY: its failure, including a 401, never logs out — the dashboard stays the
@@ -363,7 +369,7 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
   // owns its own state (the Reader `readerCourse`, an open exam/detail `detail`) or the avatar modal
   // (`avatarPickerOpen`), so a background swap never disturbs them; on returning to the main view it re-enables.
   // The lightweight, session-neutral achievement feed rides the same cycle (its 401 is already swallowed).
-  const autoRefreshEnabled = !readerCourse && !detail && !avatarPickerOpen && !gamesOpen && !messagesOpen;
+  const autoRefreshEnabled = !readerCourse && !detail && !avatarPickerOpen && !gamesOpen && !messagesOpen && !bagrutOpen;
   // Same cadence for the bell: while its panel is open the notification read (items + the same counts) replaces the
   // badge-only read — never both, and nothing extra while it is closed.
   useAutoRefresh(() => { void loadFeed({ silent: true }); void (notifOpen ? loadNotifications() : loadMessagesUnread()); return load({ silent: true }); }, { intervalMs: 15000, enabled: autoRefreshEnabled });
@@ -426,7 +432,9 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
   // Full-screen Reader over the portal (same swap pattern as the exam page); back returns to the portal.
   // Phase 12D — leaving the main view (Reader / exam / Messages / Games) drops any unconsumed project drill: it never
   // replays when the student comes back (the panel remounts with a fresh read).
-  if (projectDrill && ((readerCourse && data) || (detail && data) || messagesOpen || gamesOpen)) setProjectDrill(null);
+  if (projectDrill && ((readerCourse && data) || (detail && data) || messagesOpen || gamesOpen || bagrutOpen)) setProjectDrill(null);
+  // BGR6 — the Bagrut page exists only with a card: a re-read that finds none (the homeroom was removed) returns to the portal.
+  if (bagrutOpen && !bagrut.card) setBagrutOpen(false);
   if (readerCourse && data) {
     return (
       <Suspense fallback={<p className="eb-muted eb-sp-status" role="status">جارٍ فتح المادة التعليمية...</p>}>
@@ -461,6 +469,7 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
   // Phase 6C — the Messages view's counts (its own polls and mark responses) are fresher than anything the portal
   // started before: they take a new sequence number, so an older in-flight portal read can never overwrite them.
   if (messagesOpen) return <StudentMessagesPage token={token} initialTab={messagesTab} onUnreadChange={u => applyUnread(++unreadSeq.current, { total: u.totalUnread, capped: u.totalCapped })} onBack={() => { setMessagesOpen(false); invalidateNotifications(); void loadMessagesUnread(); window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" }); }} />;
+  if (bagrutOpen && bagrut.card) return <StudentBagrutPage card={bagrut.card} stale={bagrut.stale} onBack={() => { setBagrutOpen(false); window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" }); }} />;
   if (gamesOpen) return <StudentGamesPage token={token} openGames={openGames ?? undefined} onBack={() => { setGamesOpen(false); window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" }); }} />;
 
   const stats = data?.stats;
@@ -574,6 +583,7 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
               <StudentProgressSection medals={medals} strength={strength} recognition={data?.recognition ?? null} averageFinalized={averageFinalized}
                 nextStep={{ actionable: now_.actionable.length, onOpenTasks: () => goView("tasks"), onOpenLearning: () => goView("learning") }} />
               <StudentGradebook token={token} />
+              <StudentBagrutEntry card={bagrut.card} onOpen={() => { bagrut.reload(); setBagrutOpen(true); window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" }); }} />
               <AchievementFeed highlightPostId={highlightPostId} posts={feed} error={feedError} shareOn={data.student.shareAchievements !== false} shareSaving={shareSaving} now={now} onToggleShare={toggleShareAchievements} onReact={(postId, reaction) => void react(postId, reaction)} />
             </div>
             <div {...viewProps("projects")}>

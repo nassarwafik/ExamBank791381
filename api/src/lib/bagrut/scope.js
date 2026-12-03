@@ -1,7 +1,7 @@
 const storage = require("../platform-storage");
 const { isSafeId } = require("../roster-input");
-const { isStudentInClass } = require("../class-membership");
-const { readCohort, listCohorts, isHomeroomOf, isCoordinatorOf, isCoordinatorAccountId, isCohortId } = require("./cohorts");
+const { isStudentInClass, studentClassIds } = require("../class-membership");
+const { readCohort, listCohorts, isHomeroomOf, isCoordinatorOf, isCoordinatorAccountId, isCohortId, homeroomPointerName } = require("./cohorts");
 const { readTeacherMfa, hasStepUp, STEP_UP_WINDOW_MS } = require("../identity/teacher-mfa");
 
 // BGR2 — «بجروتي+»: THE scope decision of the module (docs/enterprise-bagrut-bgr-plan.md §4.1). Every teacher route of the module
@@ -156,4 +156,29 @@ async function listAccountScopes(user, { container, nowMs, deps = {} }) {
   return { ok: true, account, cohorts: out };
 }
 
-module.exports = { resolveBagrutScope, readScopeRoster, readScopeStudent, listAccountScopes, bagrutStudentView, bagrutStudentCardView, bagrutAccountOf, ownsClassroom, NO_STORE };
+/**
+ * BGR6 — the STUDENT's own place in the module (docs/enterprise-bagrut-bgr-plan.md §7, §20). A student names nothing: the session's
+ * own document lists the classes, and the first of them (the home class, then the classes the student was added to) that is a
+ * homeroom RIGHT NOW decides — its create-only pointer names a cohort, that cohort lists the class (isHomeroomOf, the same predicate
+ * the teachers' scope uses), and the class document exists (a homeroom whose class is gone shows nothing, as in the roster).
+ * → { cohort, classId, className } or null: the student has no card (not an error, and nothing about the module is disclosed).
+ * A storage error is thrown to the route, which answers 503 — never «no card».
+ */
+const MAX_STUDENT_CLASSES = 12;
+async function resolveStudentBagrut(student, { container, deps = {} }) {
+  if (!student || typeof student !== "object" || !isSafeId(String(student.userId || ""))) return null;
+  const dl = deps.downloadJsonOrNull || storage.downloadJsonOrNull;
+  for (const classId of studentClassIds(student).slice(0, MAX_STUDENT_CLASSES)) {
+    if (!isSafeId(classId) || !isStudentInClass(student, classId)) continue;
+    // The pointer only says WHERE to look (readCohort accepts nothing but a cohort id); isHomeroomOf decides.
+    const pointer = await dl(container, homeroomPointerName(classId));
+    const cohort = pointer && typeof pointer === "object" ? await readCohort(container, pointer.cohortId, deps) : null;
+    if (!cohort || !(await isHomeroomOf(container, cohort, classId, deps))) continue;
+    const classroom = await dl(container, CLASS_PREFIX + classId + ".json");
+    if (!classroom || String(classroom.classId || "") !== classId) continue;
+    return { cohort, classId, className: String(classroom.name || "") };
+  }
+  return null;
+}
+
+module.exports = { resolveBagrutScope, readScopeRoster, readScopeStudent, listAccountScopes, resolveStudentBagrut, bagrutStudentView, bagrutStudentCardView, bagrutAccountOf, ownsClassroom, NO_STORE };

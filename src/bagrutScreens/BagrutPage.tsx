@@ -1,0 +1,132 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { errorText } from "../userFacingErrors";
+import Tabs, { type TabItem } from "../ui/Tabs";
+import { useConfirm } from "../ui/useConfirm";
+import { compileRuleSet, type CompiledRules } from "../bagrut/engine";
+import { bagrutApi, needsSecondFactor, notInModule, type BagrutEntry, type BagrutRoster, type BagrutRulesView, type BagrutScopeRef } from "./bagrutApi";
+import BagrutChanges from "./BagrutChanges";
+import BagrutClassTable from "./BagrutClassTable";
+import BagrutDashboard from "./BagrutDashboard";
+import BagrutImport from "./BagrutImport";
+import BagrutRules from "./BagrutRules";
+import { SecondFactorGate } from "./BagrutSecondFactor";
+import BagrutStudentCard from "./BagrutStudentCard";
+import type { Drafts } from "./bagrutView";
+import "../ui/ui.css";
+import "../ui/kit.css";
+import "./bagrut.css";
+
+/**
+ * BGR5 — «بجروتي+»: the teacher's page of the module (design record §8, §19): the layer coordinator's layer and the homeroom teacher's
+ * class, on the same components. What the account may open is the server's answer (/api/bagrut-scope): a layer for its coordinator —
+ * after the second factor — and each homeroom class for the teacher who owns it. Nothing here grants anything: every request is
+ * decided again on the server, and a refusal is shown as it is.
+ *
+ *   the coordinator        لوحة الطبقة · الصفوف والعلامات · آخر التغييرات · القواعد والمواعيد · الاستيراد من Excel
+ *   the homeroom teacher   جدول الصف · متابعة الصف · آخر التغييرات · القواعد والمواعيد (قراءة)
+ *
+ * The records are read once per scope and again after every save; results come from the server, and the tables compute what they
+ * show with the SAME engine (src/bagrut/engine) from the cohort's active rule set.
+ */
+type Door = BagrutScopeRef & { id: string; label: string; needsFactor: boolean };
+const doorsOf = (entries: BagrutEntry[]): Door[] => entries.flatMap(e => [
+  ...(e.layer ? [{ id: e.cohortId + "|layer", cohortId: e.cohortId, scope: "layer" as const, label: e.label + " — الطبقة كلها", needsFactor: !e.layer.steppedUp }] : []),
+  ...e.homerooms.map(h => ({ id: e.cohortId + "|" + h.classId, cohortId: e.cohortId, scope: "homeroom" as const, classId: h.classId, label: h.name + " — صفي التربوي (" + e.label + ")", needsFactor: false }))
+]);
+
+export default function BagrutPage({ token }: { token: string }) {
+  const [entries, setEntries] = useState<BagrutEntry[] | null>(null);
+  const [unavailable, setUnavailable] = useState(false);
+  const [error, setError] = useState("");
+  const [entriesNonce, setEntriesNonce] = useState(0);
+  const [doorId, setDoorId] = useState("");
+  const [roster, setRoster] = useState<BagrutRoster | null>(null);
+  const [rules, setRules] = useState<BagrutRulesView | null>(null);
+  const [dataNonce, setDataNonce] = useState(0);
+  const [factorNeeded, setFactorNeeded] = useState(false);
+  const [tab, setTab] = useState("");
+  const [cardStudent, setCardStudent] = useState("");
+  const [drafts, setDrafts] = useState<Drafts>({});
+  const { confirm, confirmDialog } = useConfirm();
+
+  useEffect(() => {
+    let live = true;
+    bagrutApi.entries(token).then(r => { if (live) { setEntries(r.cohorts); setError(""); } }, e => { if (!live) return; if (notInModule(e)) setUnavailable(true); else setError(errorText(e, "تعذّر تحميل «بجروتي+».")); });
+    return () => { live = false; };
+  }, [token, entriesNonce]);
+
+  const doors = useMemo(() => doorsOf(entries || []), [entries]);
+  const door = doors.find(d => d.id === doorId) || doors[0] || null;
+  // The reference every request of this scope carries. Memoised by its values: the screens re-read only when the scope changes.
+  const cohortId = door ? door.cohortId : "", scope = door ? door.scope : "layer", classId = door && door.classId ? door.classId : "";
+  const scopeRef = useMemo<BagrutScopeRef>(() => ({ cohortId, scope, ...(classId ? { classId } : {}) }), [cohortId, scope, classId]);
+  const gated = Boolean(door && (door.needsFactor || factorNeeded));
+
+  // Who waits for the next reading of the scope (a table that has just saved): told when it arrived — or failed, or is not asked.
+  const waiting = useRef<Array<() => void>>([]);
+  useEffect(() => {
+    const arrived = () => { const told = waiting.current; waiting.current = []; told.forEach(tell => tell()); };
+    if (!cohortId || gated) { arrived(); return; }
+    let live = true;
+    Promise.all([bagrutApi.roster(token, scopeRef), bagrutApi.rules(token, scopeRef)]).then(([r, v]) => { if (live) { setRoster(r); setRules(v); setError(""); arrived(); } }, e => {
+      if (!live) return;
+      if (needsSecondFactor(e)) setFactorNeeded(true);   // the four hours ran out while the page was open
+      else setError(errorText(e, "تعذّر تحميل سجلات الطلاب."));
+      arrived();
+    });
+    return () => { live = false; };
+  }, [token, scopeRef, cohortId, gated, dataNonce]);
+
+  const compiled = useMemo<CompiledRules | null>(() => {
+    if (!rules || !rules.active) return null;
+    try { return compileRuleSet(rules.active.rules); } catch { return null; }
+  }, [rules]);
+  /** Reads the scope again; resolves when that reading arrived (or failed). A reading replaced by a newer one resolves with the newer. */
+  const reload = useCallback(() => new Promise<void>(resolve => { waiting.current.push(resolve); setDataNonce(n => n + 1); }), []);
+  const openStudent = useCallback((studentId: string) => setCardStudent(studentId), []);
+
+  async function chooseDoor(next: string) {
+    if (next === doorId) return;
+    if (Object.keys(drafts).length && !(await confirm({ title: "علامات غير محفوظة", message: "في الجدول علامات كتبتها ولم تحفظها. الانتقال يتجاهلها.", confirmLabel: "انتقال وتجاهلها", cancelLabel: "البقاء" }))) return;
+    setDrafts({}); setRoster(null); setRules(null); setCardStudent(""); setTab(""); setFactorNeeded(false); setDoorId(next);
+  }
+
+  if (unavailable || (entries && doors.length === 0)) {
+    return <div className="eb-bg-state" role="status"><h2>«بجروتي+» غير مفعَّل لحسابك</h2><p>يفتحه مالك المنصة لمركّز الطبقة ولمربّي الصف التربوي. إن كنت أحدهما فتواصل مع إدارة المنصة.</p></div>;
+  }
+  if (error && !roster) return <div className="eb-bg-state" role="alert"><p>{error}</p><button type="button" className="eb-button" onClick={() => { setError(""); setEntriesNonce(n => n + 1); void reload(); }}>إعادة المحاولة</button></div>;
+  if (!entries || !door) return <p className="eb-muted" role="status">جارٍ التحميل...</p>;
+
+  const picker = doors.length > 1 ? (
+    <label className="eb-bg-field is-inline eb-bg-door"><span>النطاق</span>
+      <select value={door.id} onChange={e => void chooseDoor(e.target.value)}>{doors.map(d => <option key={d.id} value={d.id}>{d.label}</option>)}</select>
+    </label>
+  ) : <p className="eb-bg-door"><strong><bdi>{door.label}</bdi></strong></p>;
+
+  if (gated) {
+    return <div className="eb-bg-page">{picker}<SecondFactorGate token={token} onPassed={() => { setFactorNeeded(false); setEntriesNonce(n => n + 1); void reload(); }} />{confirmDialog}</div>;
+  }
+  if (!roster || !rules) return <div className="eb-bg-page">{picker}<p className="eb-muted" role="status">جارٍ التحميل...</p>{confirmDialog}</div>;
+
+  const layer = door.scope === "layer";
+  const table = <BagrutClassTable token={token} scopeRef={scopeRef} compiled={compiled} homerooms={roster.homerooms} drafts={drafts} onDrafts={setDrafts} onSaved={reload} onOpenStudent={openStudent} />;
+  const dashboard = <BagrutDashboard compiled={compiled} homerooms={roster.homerooms} onOpenStudent={openStudent} />;
+  const changes = <BagrutChanges token={token} scopeRef={scopeRef} compiled={compiled} homerooms={roster.homerooms} canRevert={layer} onChanged={reload} onOpenStudent={openStudent} />;
+  const rulesTab = <BagrutRules token={token} scopeRef={scopeRef} view={rules} canManage={layer} onChanged={reload} />;
+  const tabs: TabItem[] = layer
+    ? [{ id: "dashboard", label: "لوحة الطبقة", content: dashboard }, { id: "table", label: "الصفوف والعلامات", content: table }, { id: "changes", label: "آخر التغييرات", content: changes },
+       { id: "rules", label: "القواعد والمواعيد", content: rulesTab }, { id: "import", label: "الاستيراد من Excel", content: <BagrutImport token={token} cohortId={door.cohortId} compiled={compiled} onChanged={reload} /> }]
+    : [{ id: "table", label: "جدول الصف", content: table }, { id: "dashboard", label: "متابعة الصف", content: dashboard }, { id: "changes", label: "آخر التغييرات", content: changes }, { id: "rules", label: "القواعد والمواعيد", content: rulesTab }];
+  const selected = tabs.some(t => t.id === tab) ? tab : tabs[0].id;
+
+  return (
+    <div className="eb-bg-page">
+      {picker}
+      {error && <p className="eb-bg-error" role="alert">{error}</p>}
+      {cardStudent
+        ? <BagrutStudentCard key={cardStudent} token={token} scopeRef={scopeRef} compiled={compiled} studentId={cardStudent} sessions={rules.settings.sessions} canDelete={layer} onBack={() => setCardStudent("")} onChanged={reload} />
+        : <Tabs label="أقسام بجروتي+" tabs={tabs} selectedId={selected} onSelect={setTab} />}
+      {confirmDialog}
+    </div>
+  );
+}

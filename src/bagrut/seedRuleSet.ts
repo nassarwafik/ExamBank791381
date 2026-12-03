@@ -7,7 +7,9 @@
 //   • no track plan (the brief names five majors but not their requirements) and no «Hebrew 5 units» (weights without a formula):
 //     both are open points for the coordinator (design record §13);
 //   • no questionnaire has a magen rule: the workbook holds one grade per component. The coordinator turns the magen on per
-//     questionnaire; the default ratio then applies.
+//     questionnaire; the default ratio then applies;
+//   • `headers` on two questionnaires: the column texts the school's workbook uses for them where it writes neither a code nor the
+//     label (BGR4, the Excel import).
 // Subject and questionnaire names are the workbook's own (Hebrew); they are data, shown as they are.
 import type { QuestionnaireKind, QuestionnaireRule, RuleSet, SubjectRule } from "./engine/rules";
 
@@ -34,7 +36,7 @@ export const SEED_RULE_SET: RuleSet = Object.freeze({
     q("history.alt", "היסטוריה (הערכה חלופית)", "alternative", "23283"),
     q("civics.ext1", "אזרחות (הערכה חיצונית) 1", "external"),
     q("civics.ext2", "אזרחות (הערכה חיצונית) 2", "external"),
-    q("civics.ext", "אזרחות (הערכה חיצונית)", "external"),
+    { ...q("civics.ext", "אזרחות (הערכה חיצונית)", "external"), headers: ["אזרחות (הערכה חיצונית) 35"] },
     q("civics.alt", "אזרחות (הערכה חלופית)", "alternative"),
     q("heritage.ext", "מורשת ודת (הערכה חיצונית)", "external", "47181", "47281"),
     q("heritage.alt", "מורשת ודת (הערכה חלופית)", "alternative", "47183", "47283"),
@@ -83,7 +85,7 @@ export const SEED_RULE_SET: RuleSet = Object.freeze({
     q("health.project", "מערכות רפואיות פרוייקט 5 יח\"ל", "project"),
     q("agriculture.animals", "חקלאות תחום בע\"ח (הערכה חיצונית)", "external", "46381"),
     q("agriculture.alt", "חקלאות (הערכה חלופית)", "alternative"),
-    q("agriculture.thesis", "חקלאות עבודת גמר 5 יח\"ל", "project", "46589"),
+    { ...q("agriculture.thesis", "חקלאות עבודת גמר 5 יח\"ל", "project", "46589"), headers: ["חקלאות - עבודת גמר (הערכה חיצונית)"] },
     q("general.a", "השכלה כללית א'", "school"),
     q("general.b", "השכלה כללית ב'", "school"),
     q("sciences.intro", "מבוא למדעים", "school")

@@ -190,3 +190,103 @@ export async function readXlsxRows(input: ArrayBuffer | Uint8Array): Promise<Xls
   }
   return rows;
 }
+
+// ── BGR4 — «بجروتي+»: the WHOLE workbook, with its formulas (docs/enterprise-bagrut-bgr-plan.md §6.1) ─────────────────────────────
+//
+// readXlsxRows above reads the first sheet's values for the teacher's imports and is unchanged. The Bagrut import needs more, to
+// REPORT a class workbook's defects instead of importing them silently: every sheet, each cell's formula TEXT beside the value
+// Excel saved for it (or the error it shows), the merged ranges (the title cell) and the sheet names. Still in the browser, from the
+// file the coordinator picked — the file itself is never uploaded or stored; only this grid is sent to the API.
+//
+//   { sheets: [{ name, merges: ["G1:P3"], cells: { "H7": { f: "ROUND(G7*0.3+F7*0.7,0)", v: 52 }, "X8": { f: "…#REF!…", e: "#REF!" }, "C7": { v: "…" } } }] }
+//
+// A number is the STORED number (0.35 stays 0.35 whatever its format shows); TRUE / FALSE stay text; a formula with no saved value
+// keeps its text and no `v` (the import reports it). A SHARED formula (Excel writes a filled-down column once, on its first cell)
+// is expanded for each cell that uses it, its relative references moved as Excel moves them. The same bounds and the same refusals
+// as above (encrypted entries, unknown compression, a part that is not there).
+export type XlsxGridCell = { v?: string | number; f?: string; e?: string };
+export type XlsxGridSheet = { name: string; merges: string[]; cells: Record<string, XlsxGridCell> };
+export type XlsxGrid = { sheets: XlsxGridSheet[] };
+
+const MAX_SHEETS = 40, MAX_GRID_CELLS = 200_000;
+const columnLetters = (index: number) => { let s = "", n = index + 1; while (n > 0) { const r = (n - 1) % 26; s = String.fromCharCode(65 + r) + s; n = (n - 1 - r) / 26; } return s; };
+
+/** A formula moved by (rows, columns): every RELATIVE part of an A1 reference moves, a part fixed with $ does not. Text in quotes is kept. */
+export function shiftFormula(formula: string, rows: number, columns: number): string {
+  return formula.split(/("(?:[^"]|"")*")/).map((part, i) => (i % 2 ? part : part.replace(/(\$?)([A-Z]{1,3})(\$?)(\d+)(?![\d(A-Za-z_])/g, (whole, fixedColumn: string, letters: string, fixedRow: string, digits: string, offset: number, text: string) => {
+    if (offset > 0 && /[A-Za-z0-9_.!]/.test(text[offset - 1])) return whole;   // part of a name or of another sheet's reference
+    const at = refIndex(letters + digits);
+    if (!at) return whole;
+    const row = fixedRow ? at[0] : at[0] + rows, column = fixedColumn ? at[1] : at[1] + columns;
+    if (row < 0 || column < 0) return "#REF!";
+    return fixedColumn + columnLetters(column) + fixedRow + String(row + 1);
+  }))).join("");
+}
+
+/** Every worksheet of the workbook, in the workbook's order: [{ name, path }]. */
+function sheetPaths(workbook: string | null, rels: string | null): { name: string; path: string }[] {
+  const targets = new Map<string, string>();
+  if (rels) for (const m of rels.matchAll(/<(?:\w+:)?Relationship\b([^>]*)\/?>/g)) {
+    const id = attr(m[1], "Id"), target = attr(m[1], "Target") || "";
+    if (id) targets.set(id, target.startsWith("/") ? target.slice(1) : "xl/" + target.replace(/^\.\//, ""));
+  }
+  const out: { name: string; path: string }[] = [];
+  if (workbook) for (const m of workbook.matchAll(/<(?:\w+:)?sheet\b([^>]*)\/?>/g)) {
+    const name = attr(m[1], "name"), id = attr(m[1], "id");
+    const path = id ? targets.get(id) : undefined;
+    if (name !== null && path) out.push({ name, path });
+  }
+  return out;
+}
+
+/** Every sheet of an .xlsx file as a grid of cells with values, formula texts and errors (see above). */
+export async function readXlsxWorkbook(input: ArrayBuffer | Uint8Array): Promise<XlsxGrid> {
+  const b = input instanceof Uint8Array ? input : new Uint8Array(input);
+  if (b.length > MAX_FILE_BYTES) throw new XlsxReadError("الملف أكبر من الحد المسموح (5 ميغابايت).");
+  if (b.length < 22 || u32(b, 0) !== 0x04034b50) throw new XlsxReadError(NOT_XLSX);
+  const entries = zipEntries(b);
+  const paths = sheetPaths(await readPart(b, entries, "xl/workbook.xml"), await readPart(b, entries, "xl/_rels/workbook.xml.rels"));
+  if (!paths.length) throw new XlsxReadError(NOT_XLSX);
+  if (paths.length > MAX_SHEETS) throw new XlsxReadError("في الملف أوراق أكثر من الحد المسموح (" + MAX_SHEETS + ").");
+  const sharedXml = await readPart(b, entries, "xl/sharedStrings.xml");
+  const shared: string[] = [];
+  if (sharedXml) for (const m of sharedXml.matchAll(/<(?:\w+:)?si\b[^>]*>([\s\S]*?)<\/(?:\w+:)?si>/g)) shared.push(textOf(m[1]));
+
+  let total = 0;
+  const sheets: XlsxGridSheet[] = [];
+  for (const { name, path } of paths) {
+    const xml = await readPart(b, entries, path);
+    if (xml === null) throw new XlsxReadError(NOT_XLSX);
+    const cells: Record<string, XlsxGridCell> = {};
+    const masters = new Map<string, { text: string; at: [number, number] }>();   // shared formulas, by their index
+    for (const m of xml.matchAll(/<(?:\w+:)?c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/(?:\w+:)?c>)/g)) {
+      const ref = attr(m[1], "r") || "", at = refIndex(ref);
+      if (!at) continue;
+      const type = attr(m[1], "t") || "n", inner = m[2] || "";
+      const v = inner.match(/<(?:\w+:)?v\b[^>]*>([\s\S]*?)<\/(?:\w+:)?v>/);
+      const raw = v ? decodeXml(v[1]) : null;
+      const cell: XlsxGridCell = {};
+      const f = inner.match(/<(?:\w+:)?f\b([^>]*?)(?:\/>|>([\s\S]*?)<\/(?:\w+:)?f>)/);
+      if (f) {
+        const text = decodeXml(f[2] || ""), index = attr(f[1], "si");
+        if (attr(f[1], "t") === "shared" && index !== null) {
+          if (text) { masters.set(index, { text, at }); cell.f = text; }
+          else { const master = masters.get(index); if (master) cell.f = shiftFormula(master.text, at[0] - master.at[0], at[1] - master.at[1]); }
+        } else if (text) cell.f = text;
+      }
+      if (type === "e") { if (raw) cell.e = raw; }
+      else if (type === "s") { const text = raw !== null ? shared[Number(raw)] : undefined; if (text) cell.v = text; }
+      else if (type === "inlineStr") { const text = textOf(inner.replace(/^[\s\S]*?<(?:\w+:)?is\b[^>]*>/, "").replace(/<\/(?:\w+:)?is>[\s\S]*$/, "")); if (text) cell.v = text; }
+      else if (type === "b") { if (raw === "1" || raw === "0") cell.v = raw === "1" ? "TRUE" : "FALSE"; }
+      else if (type === "str") { if (raw) cell.v = raw; }
+      else if (raw !== null && raw.trim() !== "") { const n = Number(raw); cell.v = Number.isFinite(n) ? n : raw; }
+      if (cell.v === undefined && cell.f === undefined && cell.e === undefined) continue;
+      if (at[0] >= MAX_ROWS || at[1] >= MAX_COLS || ++total > MAX_GRID_CELLS) throw new XlsxReadError(OUT_OF_BOUNDS);
+      cells[ref] = cell;
+    }
+    const merges: string[] = [];
+    for (const m of xml.matchAll(/<(?:\w+:)?mergeCell\b([^>]*)\/?>/g)) { const ref = attr(m[1], "ref"); if (ref && /^[A-Z]{1,3}\d+:[A-Z]{1,3}\d+$/.test(ref) && merges.length < 2000) merges.push(ref); }
+    sheets.push({ name, merges, cells });
+  }
+  return { sheets };
+}

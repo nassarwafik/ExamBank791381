@@ -5,10 +5,13 @@
 | BGR0 — وثيقة التصميم | مدموجة في 2026-12-02 (`b7883d5a`) | nassarwafik/ExamBank791381#823 |
 | BGR1 — المحرّك والقواعد والملف الوهمي | مدموجة في 2026-12-02 (`682dbfd8`) (§15) | nassarwafik/ExamBank791381#824 |
 | BGR2 — النطاق والهوية | مدموجة في 2026-12-02 (`95cd596b`) (§16) | nassarwafik/ExamBank791381#825 |
-| BGR3 — السجلات والتدقيق والـAPI | منفَّذة، بانتظار المراجعة المستقلة (§17) | — |
-| BGR4 – BGR8 | لم تبدأ | — |
+| BGR3 — السجلات والتدقيق والـAPI | مدموجة في 2026-12-03 (`7ddf6d22`) (§17) | nassarwafik/ExamBank791381#826 |
+| BGR4 — الاستيراد من Excel | منفَّذة، بانتظار المراجعة المستقلة (§18) | — |
+| BGR5 — شاشات المركّز والمربّي | منفَّذة، بانتظار المراجعة المستقلة (§19) | — |
+| BGR6 — شاشة الطالب «بطاقتي في البجروت» | منفَّذة، بانتظار المراجعة المستقلة (§20) | — |
+| BGR7 – BGR8 | لم تبدأ | — |
 
-الجدول التالي رأس مرحلة BGR0 كما كُتب عندها. ما نفّذته كل مرحلة وما خالفت فيه هذه الخطة في قسمها (§15، §16، §17).
+الجدول التالي رأس مرحلة BGR0 كما كُتب عندها. ما نفّذته كل مرحلة وما خالفت فيه هذه الخطة في قسمها (§15، §16، §17، §18، §19، §20).
 
 | البند | القيمة |
 |---|---|
@@ -959,3 +962,542 @@ SHA-256. **التشغيل الأول: 31 / 32، ونجت M15** (مستند فو�
 | M38 | deleting a grade asks only the edit capability | KILLED | records-bgr3 › in the enforce mode each action asks its own capability; the hom… |
 | M39 | reverting asks only the history-view capability | KILLED | records-bgr3 › in the enforce mode each action asks its own capability; the hom… |
 | M40 | publishing rules asks only the view capability | KILLED | records-bgr3 › in the enforce mode each action asks its own capability; the hom… |
+
+---
+
+## 18. BGR4 — الاستيراد من Excel (منفَّذة)
+
+| البند | القيمة |
+|---|---|
+| Baseline | `origin/main` = `7ddf6d2281e875ba6aa65535ad8cfe381e3b2dbe` (دمج #826) |
+| الفرع | `claude/eager-cray-p9x43v`، بالاستثناء نفسه من تسمية `AGENTS.md` §5 |
+| النطاق | قارئ المصنّف كاملًا، تحليله وتقريره، مسار الاستيراد (معاينة ثم تطبيق)، قدرة واحدة، ونسخة 2 من إعداد المركّز. **لا شاشة بعد** |
+| تغيير في سلوك المنتج | مسار API واحد، قدرة، ونسخة إعداد. قارئ الورقة الأولى القائم (`readXlsxRows`) لم يتغيّر. لا يتغيّر شيء لأي معلّم أو طالب |
+
+### 18.1 ما أُضيف
+
+| الملف | الغرض |
+|---|---|
+| `src/reports/xlsxRead.ts` | **إضافة** `readXlsxWorkbook`: كل الأوراق، نص الصيغة بجانب قيمتها المحفوظة أو خطئها، الخلايا المدموجة، وتوسيع الصيغ المشتركة. بلا اعتمادية جديدة، وفي المتصفح |
+| `src/bagrut/import/workbook.ts` | تحليل المصنّف: ما هو كل عمود، العلامات الخام لكل صف، وتقرير بكل ما لا يُستورد بصمت. نقي، ويدخل البناء المشترك |
+| `api/src/lib/bagrut/import.js` | المطابقة برقم الهوية، مستند الدفعة، والتطبيق القابل للاستئناف |
+| `api/src/functions/bagrut-import.js` | `/api/bagrut-import/{action?}`: قائمة الدفعات، المعاينة، التطبيق. لمركّز الطبقة فقط |
+| `api/src/lib/bagrut/records.js` | عملية داخلية `grade.import`: قيمة المصنّف لاستمارة محاولة واحدة بمعرّف ثابت |
+| `src/bagrut/engine/rules.ts`، `seedRuleSet.ts` | حقل اختياري `headers` للاستمارة: نصوص أخرى يكتبها مصنّف المدرسة لعمودها. عرض للمصنّف، لا جزء من علامة |
+| `capabilities.js`، `presets.js`، `route-capabilities.js` | القدرة `bagrut.import.use`، و`bagrut-layer-coordinator@2` (النسخة 1 باقية كما نُشرت) |
+| الاختبارات | `src/reports/xlsxReadWorkbook.bgr4.test.ts` (6)، `src/bagrut/import/workbook.bgr4.test.ts` (15)، `api/tests/bagrut-import-bgr4.test.js` (16) |
+| `scripts/mutate-bgr4.mjs` | حملة الطفرات (§18.5) |
+
+### 18.2 المسار كما نُفِّذ
+
+1. **في المتصفح:** القارئ يحوّل الملف إلى «شبكة» (أوراق، خلايا بقيمها ونصوص صيغها). الملف نفسه لا يُرفع ولا يُخزَّن.
+2. **المعاينة** (`preview`): الخادم يفحص الشبكة، يحلّلها بقواعد الفوج المفعَّلة، يطابق كل صف برقم هويته، ويحسب ما سيفعله كل صف
+   بسجل الطالب كما هو الآن. يخزّن **دفعة** ويعيد التقرير وبصمته. لا يُكتب شيء لأي طالب.
+3. **التطبيق** (`apply`): بالبصمة التي رآها المركّز، وبالقواعد نفسها، وبعامل ثانٍ خلال 10 دقائق. حدث تدقيق للدفعة قبل البدء، ثم
+   طالبًا طالبًا بالكتابة المسجَّلة نفسها التي للإدخال اليدوي (§17.2)، بمصدر `import:<batchId>`. الدفعة دفتر التطبيق.
+
+**أي ورقة لأي صف:** المركّز يحدّد (`sheetClasses`). اسم الصف في المنصة نص حر، فلا يُخمَّن من اسم الورقة. ورقة بلا تحديد لا تُستورد.
+
+**حالة كل صف في التقرير:**
+
+| الحالة | المعنى | يُستورد؟ |
+|---|---|---|
+| `ready` | يطابق طالبًا في الصف التربوي المحدَّد للورقة | نعم |
+| `otherClass` | يطابق طالبًا في صف تربوي آخر من الفوج | فقط بقبول المركّز لهذا الصف |
+| `noStudentInLayer` | لا يطابق أحدًا، **أو** يطابق طالبًا خارج الفوج (الجواب واحد) | لا |
+| `duplicateIdentity` | الرقم نفسه مرتين في الملف | لا، الصفّان معًا |
+| `identityInvalid` | رقم غير صالح | لا |
+| `sheetNotMapped` | ورقته بلا صف محدَّد | لا |
+
+### 18.3 ما يثبته
+
+| البند | النتيجة |
+|---|---|
+| قبول المرحلة: «صف كامل يُستورد من الملف الوهمي» | الملف يُقرأ من xlsx الحقيقي بقارئ المتصفح، ثم يُعاين ويُطبَّق عبر المسار: 34 طالبًا جاهزًا من 39 صفًّا، وعلامات كل منهم وحالاته تطابق النتائج المتوقعة، والمحرّك عبر الـAPI يعطي النهائيات المحسوبة باستقلال (التاريخ 50 حيث أظهر المصنّف 55) |
+| «التقرير يذكر كل خلل مزروع» | السبعة كلها، بمواضعها: صيغة تقرأ عمود مادة أخرى، مرجع مكسور، أوزان صيغة تخالف القواعد، 463 خانة فارغة حُسبت صفرًا، «חסם» و«חשד» كحالات، الطالب نفسه في ورقتين، وعنوان يسمّي صفًّا آخر |
+| الأعمدة من المصنّف وحده | دور كل عمود يطابق الوصف المكتوب باليد، بالرمز أو النص لا بالموضع. عمود غير معروف يُبلَّغ عنه ولا يُستورد |
+| الفروق | 465 خانة «نهائي» من 488 تخالف المحرّك، كل واحدة بسببها، مطابقة للقائمة المحسوبة باستقلال |
+| القارئ | الملف المبني والنسخة المحفوظة بـLibreOffice يعطيان التحليل نفسه؛ الصيغ المشتركة تُوسَّع كما يحرّكها Excel؛ قارئ الورقة الأولى لم يتغيّر |
+| ما ليس علامة | 101، سالب، كسر، نص مجهول، صيغة أو خطأ في خانة علامة: تُرفض خانةً خانة. الفارغة لا شيء، لا صفر |
+| «استيراد الملف نفسه مرتين لا يغيّر شيئًا» | إعادة تطبيق الدفعة، وإعادة استيراد الملف: لا حدث تغيير جديد. والتقرير يقول إنه طُبِّق. البصمة لمحتوى الشبكة لا لترتيب مفاتيحها |
+| الاستئناف بعد انقطاع | انقطاع بعد خمسة طلاب: الدفعة «قيد التطبيق» بخمسة في دفترها، والاستئناف يكمل. المجموع مطابق لتطبيق بلا انقطاع |
+| قيمة تغيّرت في المصنّف | تعدّل المحاولة الواحدة ولا تتراكم المحاولات، والقيمة القديمة في حدث التغيير |
+| الإدخال اليدوي لا يُكتب فوقه | قيمة مصنّف تخالف إدخالًا يدويًّا تعارض، لا تُستورد إلا بقبول؛ وبقبولها تُضاف بجانبه وهو يبقى |
+| الهوية (§4.9) | لا يُنشأ طالب ولا يُسجَّل؛ حساب خارج الفوج يُجاب كغير موجود؛ الدفعة والتقرير بلا رقم هوية ولا اسم |
+| التطبيق | تقرير غير الذي رآه المركّز يُرفض؛ قواعد تغيّرت بعد المعاينة تُرفض؛ فشل حدث التدقيق `503` ولا شيء يُكتب؛ طالب غادر بعد المعاينة يُتخطّى |
+| الأدوار | المربّون والمعلّمة بلا نطاق: `404`. المركّز بلا عامل ثانٍ: `403`. في `enforce`: نسخة 1 من إعداده تُرفض بالقدرة، ونسخة 2 تمرّ |
+
+### 18.4 ما خالفت فيه BGR4 هذه الخطة
+
+| # | الموضوع | ما نُفِّذ ولماذا |
+|---|---|---|
+| ص1 | «الطالب نفسه في ورقتين … حتى يختار المركّز» (§4.9) | الصفّان يُحجبان ويُبلَّغ عنهما، ولا خيار «اختر أحدهما» بعد: المركّز يصحّح الملف ويعيد الاستيراد |
+| ص2 | مطابقة الورقة بالصف | المركّز يحدّد صف كل ورقة. الخطة افترضت مطابقة باسم الورقة، واسم الصف في المنصة نص حر |
+| ص3 | نقل دالة البحث برقم الهوية إلى مكتبة مشتركة (§4.9) | لم تُنقل. مكتبة الاستيراد تستعمل الأوليّات نفسها (`normalizeIdentityNumber`، `studentCodeHash`، فهرس `platform/auth/`) دون مسّ `manage-students.js` |
+| ص4 | تحديد المادة التي يحسبها عمود «نهائي» | من أعمدة صيغته، لا من عنوانه: المادة التي تحوي أكثر ما تقرؤه الصيغة. هكذا تُكشف الصيغة التي تقرأ عمود مادة أخرى |
+| ص5 | حقل `headers` في مجموعة القواعد | إضافة اختيارية لشكل القواعد المدموج في BGR1، لعمودين في مصنّف المدرسة بلا رمز وبنص غير التسمية |
+| ص6 | فحص الهوية والتكرار في المتصفح | في الخادم فقط (يحتاج المنصة). التحليل المشترك يغطي بنية المصنّف وصيغه |
+| ص7 | التقدير اليدوي | يُستورد إن لم يكن في السجل تقدير، ويُعدّ تعارضًا إن خالف تقديرًا موجودًا |
+| ص8 | لا شاشة | القارئ والتحليل والمسار جاهزة ومختبَرة، وشاشة الاستيراد مع شاشات المركّز في BGR5 |
+
+### 18.5 إثبات الطفرات
+
+`node scripts/mutate-bgr4.mjs`: كل طفرة تزرع خللًا واحدًا وتشغّل ملفات اختبار المرحلة الثلاثة. طفرات مصدر التحليل تعيد بناء النسخة
+المترجمة قبل الاختبار وبعد الاستعادة. **التشغيل الأول: 34 / 36.**
+
+- **M33** (قيمة المصنّف محاولة جديدة في كل مرة): نقص في الاختبار، فلم يكن فيه استيراد ثانٍ بقيمة مختلفة. أُضيف.
+- **M14 الأولى** (قراءة وزن الصيغة بضرب عائم): **مكافئة**. لكل وزن من 0.001 إلى 0.999 بثلاث منازل، وقد فُحصت كلها، يعطي الضرب
+  العائم العدد نفسه. استُبدلت بطفرة حقيقية (وزن بأكثر من ثلاث منازل يُقصّ بصمت) تقتلها الاختبارات.
+
+**النتيجة النهائية: 36 / 36 KILLED**، ولا TIMEOUT، وكل ملف استُعيد بايتًا ببايت.
+
+| # | الخلل المزروع | النتيجة | قتله |
+|---|---|---|---|
+| M1 | a blank cell is imported as a zero | KILLED | import-bgr4 › lists every planted defect, and writes nothing of a student |
+| M2 | a grade above 100 is imported | KILLED | workbook.bgr4 › what is not a grade is refused cell by cell, and a blank is … |
+| M3 | a grade that is not an integer is imported | KILLED | workbook.bgr4 › what is not a grade is refused cell by cell, and a blank is … |
+| M4 | «חסם» is not a status (the cell is refused as unknown text) | KILLED | import-bgr4 › lists every planted defect, and writes nothing of a student |
+| M5 | a computed final column is imported as if it were a questionnaire | KILLED | import-bgr4 › lists every planted defect, and writes nothing of a student |
+| M6 | a column is matched by its position when its header is unknown | KILLED | import-bgr4 › lists every planted defect, and writes nothing of a student |
+| M7 | a final reading another subject's column is not reported | KILLED | import-bgr4 › lists every planted defect, and writes nothing of a student |
+| M8 | a broken reference is not reported | KILLED | import-bgr4 › lists every planted defect, and writes nothing of a student |
+| M9 | formula weights that are not the rules' are not reported | KILLED | import-bgr4 › lists every planted defect, and writes nothing of a student |
+| M10 | a blank treated as zero by a formula is not reported | KILLED | import-bgr4 › lists every planted defect, and writes nothing of a student |
+| M11 | a title naming another class is not reported | KILLED | import-bgr4 › lists every planted defect, and writes nothing of a student |
+| M12 | a final that differs from the engine's is not listed | KILLED | import-bgr4 › lists every planted defect, and writes nothing of a student |
+| M13 | the header row is assumed to be the first row | KILLED | import-bgr4 › lists every planted defect, and writes nothing of a student |
+| M14 | a formula weight with more than three decimals is silently cut | KILLED | workbook.bgr4 › a final's formula is understood only as ROUND(reference × we… |
+| M15 | a client's grid is not checked before it is read | KILLED | import-bgr4 › refuses a grid it cannot read, and a cohort without rules |
+| M16 | a shared formula is not moved for the cells that use it | KILLED | xlsxReadWorkbook.bgr4 › a SHARED formula is expanded for every cell that uses it, as… |
+| M17 | only the first sheet is read | KILLED | import-bgr4 › lists every planted defect, and writes nothing of a student |
+| M18 | an error cell is read as empty | KILLED | xlsxReadWorkbook.bgr4 › the built workbook: every sheet, cell, formula text, saved v… |
+| M19 | an account outside the cohort is matched (its existence is disclosed, and it would be written) | KILLED | import-bgr4 › lists every planted defect, and writes nothing of a student |
+| M20 | the same identity twice in the file is imported | KILLED | import-bgr4 › lists every planted defect, and writes nothing of a student |
+| M21 | a student of another homeroom than the sheet's is imported without acceptance | KILLED | import-bgr4 › lists every planted defect, and writes nothing of a student |
+| M22 | a sheet nobody mapped is imported into a class | KILLED | import-bgr4 › a sheet the coordinator did not map to a homeroom class is n… |
+| M23 | the batch stores the identity number | KILLED | import-bgr4 › the batch and the report carry no identity number and no nam… |
+| M24 | a preview writes the student's record | KILLED | import-bgr4 › lists every planted defect, and writes nothing of a student |
+| M25 | a report other than the one the coordinator saw is applied | KILLED | import-bgr4 › only the report the coordinator saw is applied, under the ru… |
+| M26 | a batch is applied under rules that changed after its preview | KILLED | import-bgr4 › only the report the coordinator saw is applied, under the ru… |
+| M27 | the application goes on when its audit record cannot be written | KILLED | import-bgr4 › only the report the coordinator saw is applied, under the ru… |
+| M28 | a manual entry is overwritten by a disagreeing workbook value | KILLED | import-bgr4 › a manual entry is never overwritten: a disagreeing workbook … |
+| M29 | a value already imported is imported again (a second change) | KILLED | import-bgr4 › importing the same file twice changes nothing |
+| M30 | a student already applied is applied again on resume | KILLED | import-bgr4 › importing the same file twice changes nothing |
+| M31 | the ledger is not written after each student (a resume starts over) | KILLED | import-bgr4 › importing the same file twice changes nothing |
+| M32 | a student who left the scope after the preview is still written | KILLED | import-bgr4 › a student of another homeroom is imported only when accepted… |
+| M33 | the workbook's value is a new attempt each time (no fixed id) | KILLED | import-bgr4 › a value the workbook changed since the last import EDITS the… |
+| M34 | the content hash depends on the order the keys arrived in | KILLED | import-bgr4 › importing the same file twice changes nothing |
+| M35 | applying needs no recent second factor | KILLED | import-bgr4 › only the report the coordinator saw is applied, under the ru… |
+| M36 | a homeroom teacher can import | KILLED | import-bgr4 › the import is the layer coordinator's: a homeroom teacher an… |
+
+---
+
+## 19. BGR5 — شاشات المركّز والمربّي وإعداد المالك (منفَّذة)
+
+| البند | القيمة |
+|---|---|
+| Baseline | `91e3aec07bf1752bc79f6f34673437f942c9e466` — رأس BGR4 (#827) على فرع الجلسة، و`origin/main` وقتها `7ddf6d2281e875ba6aa65535ad8cfe381e3b2dbe` (دمج #826): BGR5 بُنيت فوق BGR4 قبل دمجها (ش13) |
+| الفرع | `claude/eager-cray-p9x43v`، بالاستثناء نفسه من تسمية `AGENTS.md` §5 |
+| النطاق | شاشات القسم للمعلّم (المركّز والمربّي)، دخوله من قائمة المعلّم، وقسم «بجروتي+» في لوحة المالك. **لا مسار API جديد ولا تغيير في مسار قائم** |
+| تغيير في سلوك المنتج | وجهة «بجروتي+» تظهر في قائمة المعلّم **لمن له نطاق في القسم فقط**، وقسم جديد في لوحة المالك. لا يتغيّر شيء لمعلّم بلا نطاق ولا لأي طالب |
+
+### 19.1 ما أُضيف
+
+| الملف | الغرض |
+|---|---|
+| `src/bagrutScreens/bagrutApi.ts` | عميل مسارات القسم وأنواع إجاباتها. طلبات العامل الثاني لها قراءة خاصة: `401` برمز `MFA_CODE_REJECTED` رمز خاطئ فقط، وأي `401` آخر انتهاء جلسة |
+| `src/bagrutScreens/bagrutText.ts` | كل نص عربي للقسم: الحالات، الأسباب، كلمات الحالة في الخانة، ملاحظات الاستيراد |
+| `src/bagrutScreens/bagrutView.ts` | ما تعنيه الخانة المكتوبة، وأعمدة الجدول، وصفوف اللوحة. **بلا حساب خاص**: كل نهائي وعلامة مطلوبة جواب المحرّك المشترك |
+| `src/bagrutScreens/BagrutPage.tsx` | الصفحة: النطاقات التي يفتحها الحساب، بوابة العامل الثاني، والتبويبات بحسب الدور |
+| `BagrutSecondFactor.tsx`، `useSecondFactorRetry.tsx` | تسجيل العامل الثاني (رمز المالك، ثم QR والسرّ، ثم رموز الاسترداد مرة واحدة)، رمز الجلسة، ورمز جديد قبل الإجراء الحسّاس |
+| `BagrutClassTable.tsx` | جدول الصف: نظرة عامة على المواد، وإدخال سريع لمادة بشريط حفظ واحد |
+| `BagrutStudentCard.tsx` | بطاقة الطالب: حالة الشهادة وأسبابها، المحاولات، المسار والمواد، التقدير اليدوي وملاحظة الطاقم، سجل تغييراته |
+| `BagrutDashboard.tsx` | لوحة الطبقة أو الصف: العدّ بحسب الحالة والصف، بحث فوري بالاسم، و«يحتاج متابعة» بالأخطر أولًا |
+| `BagrutChanges.tsx` | «آخر التغييرات»: من، متى، لمن، ماذا، قبل وبعد. تُقرأ من جديد كل نصف دقيقة. التراجع للمركّز |
+| `BagrutRules.tsx`، `BagrutRuleEditor.tsx` | القواعد المفعَّلة، المسودات وتعديلها، النشر والتفعيل، ومواعيد الامتحانات |
+| `BagrutImport.tsx` | الاستيراد من Excel: يُقرأ الملف في المتصفح، ثم تقرير الخادم، ثم التطبيق |
+| `src/bagrutScreens/bagrut.css` | تنسيق القسم، بالرموز (tokens) فقط |
+| `src/bagrutScreens/bagrutEntry.ts` | سؤال واحد صامت لكل جلسة معلّم: هل لهذا الحساب نطاق؟ عرض فقط |
+| `src/shell/teacherNav.ts`، `teacherAccess.ts`، `TeacherAppShell.tsx`، `src/App.tsx` | الوجهة `bagrut` في قسم خاص بها، والصفحة في حزمة مؤجَّلة `teacher-bagrut` |
+| `src/owner/OwnerBagrut.tsx`، `ownerApi.ts`، `ownerRoute.ts`، `OwnerApp.tsx`، `owner.css` | `#/owner/bagrut`: الطبقات، صفوفها التربوية، مركّزوها، ورمز التسجيل |
+| الاختبارات | `bagrutView.bgr5.test.ts` (19)، `bagrut.acceptance.bgr5.test.tsx` (13)، `bagrut.screens.bgr5.test.tsx` (9)، `TeacherAppShell.bgr5.test.tsx` (5)، `OwnerBagrut.bgr5.test.tsx` (6)، ومعها `testing/bagrutServer.ts` (خادم الاختبار: معالِجات الـAPI الحقيقية على مخزن في الذاكرة) |
+| `api/tests/fixtures/bagrut-platform.d.ts` | تعريف أنواع لمنصة اختبارات الـAPI، حتى تستوردها اختبارات الشاشات بمسار مكتوب حرفيًّا وبلا تعطيل لفحص الأنواع. لا شيفرة تشغيل فيه |
+| `scripts/mutate-bgr5.mjs` | حملة الطفرات (§19.5) |
+
+### 19.2 الشاشات كما نُفِّذت
+
+**الدخول.** «بجروتي+» وجهة في قائمة المعلّم، في قسم خاص بها. تظهر في القائمة وفي البحث السريع لمن أجاب الخادم أن له طبقة ينسّقها
+أو صفًّا تربويًّا (`GET /api/bagrut-scope`)، وفي وضع `enforce` لمن يحمل `bagrut.grades.view` أيضًا. الوجهة خارج الوجهات التي
+يرتّبها المعلّم وخارج شريط الهاتف السفلي، فلم يتغيّر عقد ترتيب القائمة مع الخادم. هذا كله عرض: الصفحة وكل مسار يقرّران من جديد.
+
+**النطاق.** الصفحة تعرض ما يفتحه الحساب: «الطبقة كلها» لمركّزها، و«صفي التربوي» لكل صف يملكه. من له أكثر من نطاق يختار.
+الانتقال وفي الجدول علامات غير محفوظة يسأل أولًا.
+
+| الدور | التبويبات |
+|---|---|
+| مركّز الطبقة | لوحة الطبقة · الصفوف والعلامات · آخر التغييرات · القواعد والمواعيد · الاستيراد من Excel |
+| مربّي الصف | جدول الصف · متابعة الصف · آخر التغييرات · القواعد والمواعيد (قراءة) |
+
+**العامل الثاني.** الطبقة لا تُطلب سجلاتها قبل أن يمرّ العامل الثاني في الجلسة. أول مرة: رمز التسجيل الذي أصدره المالك، ثم QR
+والسرّ، ثم رمز من التطبيق، ثم رموز الاسترداد معروضة مرة واحدة. بعدها رمز لكل جلسة (أربع ساعات). الإجراء الحسّاس (حذف علامة،
+تراجع، نشر قواعد، تفعيلها، تطبيق استيراد) إن رفضه الخادم لانقضاء عشر الدقائق يفتح حوارًا برمز جديد ثم يُرسَل الإجراء مرة واحدة.
+الرمز لا يُحفظ في أي مكان، وحقله يُفرَّغ بعد كل محاولة. الرمز الخاطئ لا يُخرج المعلّم من جلسته.
+
+**جدول الصف.** عرضان: نظرة عامة (نهائي كل مادة وحالة الشهادة)، وإدخال علامات مادة واحدة بأعمدة مكوّناتها وأوزانها.
+
+| ما يُكتب في الخانة | معناه |
+|---|---|
+| عدد صحيح من 0 إلى 100 (بأرقام لاتينية أو عربية) | علامة الامتحان: تعديل المحاولة الموجودة، أو محاولة جديدة إن لم توجد |
+| `חסם` / محجوب، `חשד` / اشتباه، غائب، معفى | تلك الحالة، بلا علامة بجانبها |
+| خانة أُفرغت | **لا تغيير**. العلامة لا تُحذف من الجدول ولا تصير صفرًا |
+| أي شيء آخر (82.5، 101، نص) | **غير صالح**: تُعلَّم الخانة ويتوقف الحفظ كله حتى تُصحَّح |
+| حقل المجين | يظهر فقط لاستمارة في قاعدتها مجين. بجانب علامة، أو وحده والامتحان لم يُقدَّم بعد |
+
+شريط حفظ واحد لكل ما كُتب في النطاق، بدفعات من 60 طالبًا، ومع كل طالب رقم نسخة سجله كما قُرئ. طالب رفضه الخادم (تغيّر سجله منذ
+فُتح الجدول مثلًا) تبقى خاناته المكتوبة وسبب الرفض بجانب اسمه، والباقون يُحفظون. استمارة فيها أكثر من محاولة تُعدَّل من البطاقة.
+بجانب النهائي المحفوظ يظهر «بعد الحفظ» محسوبًا بالمحرّك نفسه. بعد الحفظ يبقى الجدول مشغولًا حتى يُقرأ الصف من جديد، فلا تعرض
+خانة محفوظة علامتها القديمة ولا يُكتب فوق سجل لم يقرأه الجدول بعد.
+
+**بطاقة الطالب.** حالة الشهادة وأسبابها والوحدات، ثم كل مادة بمكوّناتها ومحاولاتها (إضافة، تعديل، وحذف للمركّز)، ثم المسار
+والمواد وبنود التقييم المدرسي، ثم التقدير اليدوي وملاحظة الطاقم (مكتوب عندهما أنهما لا يظهران للطالب)، ثم سجل تغييرات الطالب.
+لكل قسم زر حفظه. ما غُيّر في قسم ولم يُحفظ يبقى كما كُتب حين تُقرأ البطاقة من جديد بعد حفظ قسم آخر.
+
+**آخر التغييرات.** أحدث مئة تغيير في النطاق: الوقت، اسم من غيّر، الطالب، ماذا، القيمة قبل وبعد، المصدر. القائمة تُقرأ عند فتحها،
+وكل ثلاثين ثانية ما دامت الصفحة ظاهرة، وعند العودة إليها. «فورًا» في قبول المرحلة معناه هذا: التغيير في القائمة لحظة حفظه، ويراه
+من فتح القائمة بعدها مباشرة، ومن كانت مفتوحة عنده خلال نصف دقيقة بلا نقر.
+
+**القواعد والمواعيد.** المركّز ينشئ مسودة (من مجموعة قائمة أو من الأوزان الأساسية)، يعدّل فيها اسمها وعلامة النجاح وسياسة الإعادة
+والتقريب ونسبة المجين وشروط الاستحقاق، ووحدات كل مادة وأوزان مكوّناتها والمجين لكل استمارة، والمسارات ومتطلباتها وبنود التقييم
+المدرسي. الأخطاء تظهر أثناء الكتابة بالمدقّق نفسه الذي في الخادم. النشر نهائي ويسأل أولًا، ثم التفعيل. المربّي يقرأ فقط.
+
+**الاستيراد.** الملف يُقرأ في المتصفح ولا يُرفع. المركّز يحدّد صف كل ورقة، ثم «معاينة» تعرض تقرير الخادم: عدد الأسطر بحسب حالتها،
+النهائيات المخالفة، ملاحظات المصنّف، والأسطر التي تحتاج قرارًا. سطر من صف آخر وقيمة تخالف إدخالًا يدويًّا لا يُستوردان إلا بعلامة
+يضعها المركّز على كل واحد منها. اسم الطالب بجانب السطر من الملف على الشاشة فقط.
+
+**لوحة المالك.** `#/owner/bagrut`: إنشاء طبقة (اسم، سنة تخرّج، ومدرسة اختيارية)، تعديل اسمها، إضافة صف تربوي (يختار المالك المعلّم
+ثم صفًّا فعّالًا من صفوفه) وإزالته، إضافة مركّز وإزالته، وإعادة ضبط عامله الثاني. رمز التسجيل يُعرض مرة واحدة على الشاشة ولا
+يُحفظ في المتصفح. كل تغيير يطلب رمز المالك عند الحاجة ثم يُعاد، والإزالة تسأل أولًا. المالك لا يرى هنا أي علامة.
+
+### 19.3 ما يثبته
+
+الاختبارات تشغّل الشاشات الحقيقية مقابل **معالِجات الخادم الحقيقية** على مخزن في الذاكرة (منصة اختبارات الـAPI نفسها، بأسماء
+وهمية): `fetch` المتصفح يُوجَّه إلى المعالِج، فكل ما تعرضه الشاشة قرار الخادم لا إجابة مصطنعة.
+
+| البند | النتيجة |
+|---|---|
+| قبول المرحلة: «تعديل المربّي يظهر للمركّز فورًا باسمه ووقته» | المربّية تكتب علامة في جدول صفها وتحفظ. «آخر التغييرات» عند المركّز يعرض اسمها والوقت والطالب والاستمارة والعلامة. وقائمة مفتوحة عند المركّز تعرض تغييرًا جديدًا عند تحديثها الصامت التالي بلا نقر |
+| مكوّن ناقص ليس صفرًا | علامة واحدة من ثلاثة مكوّنات: النهائي «ناقص» لا رقم. خانة أُفرغت لا ترسل شيئًا. علامة حُذفت تعود «ناقصة» |
+| خانة لا تُقرأ | 82.5 و101 والنص: تُعلَّم، ويتعطّل الحفظ كله، ولا طلب كتابة يخرج. في البطاقة: لا يُرسَل شيء ويظهر السبب |
+| لا كتابة فوق تغيير أحدث | المركّز يغيّر سجل طالب بعد أن قرأت المربّية جدولها: حفظها لذلك الطالب يُرفض وتبقى خانتها وسببها، وعلامة المركّز باقية، والطالب الآخر في الحفظ نفسه يُحفظ |
+| المربّي: صفّه فقط وبلا أدوات المركّز | تبويباته الأربعة فقط. لا يرى طالب صف آخر. لا زر تراجع ولا حذف ولا استيراد ولا إدارة قواعد. **والخادم يرفضها برمزه مهما عرضت الشاشة**: ستة طلبات مباشرة كلها `404 BAGRUT_NOT_FOUND` |
+| العامل الثاني | جلسة جديدة للمركّز: لا تبويب ولا اسم طالب ولا طلب سجلات قبل الرمز. رمز خاطئ: رسالة، والجلسة باقية، والحقل فارغ. رمز صحيح: التبويبات الخمسة |
+| الإجراء الحسّاس | تراجع بعد عشرين دقيقة: الخادم يرفض، الحوار يطلب رمزًا، ثم يُطبَّق مرة واحدة ويُسجَّل باسم المركّز. إلغاء الحوار: لا طلب ثانٍ والعلامة باقية |
+| ما كُتب ولم يُحفظ | في البطاقة: مسار ومادة وتقدير وملاحظة غُيّرت ولم تُحفظ تبقى كما كُتبت بعد أن تُقرأ البطاقة من جديد إثر حفظ آخر، ولا يحفظها ذلك الحفظ. وحفظ ثانٍ يلي الأول مباشرة يُرسَل برقم النسخة الذي أجابه الأول، فلا يُرفض كأنه تعديل غيرها. في الجدول: بين الحفظ ووصول القراءة الجديدة الخانة تعرض ما حُفظ ولا تُكتب، وخانة صُحّحت في تلك اللحظة (بعد مغادرة الجدول والعودة إليه) لا تُسقَط مع المحفوظ |
+| البطاقة | المربّية تضيف محاولة ومسارًا وموادَّ وتقديرًا وملاحظة، وكلها في سجل الطالب باسمها. المركّز يحذف علامة بتأكيد، والحذف في السجل باسمه |
+| القواعد | مسودة تُعدَّل وتُحفظ؛ النشر والتفعيل يغيّران ما تُحسب به الطبقة؛ مجموعة فيها حقائق غير مثبتة لا تُنشر ويظهر رفض الخادم؛ المواعيد تُحفظ |
+| الاستيراد | الملف الوهمي (xlsx الحقيقي) يُختار في الشاشة: اختياره لا يرسل شيئًا، المعاينة لا تكتب شيئًا، والتطبيق بلا أي علامة قبول يرسل قائمتَي قبول فارغتين. علامات طالب منه تطابق النتائج المتوقعة، وطالب خارج الطبقة لا يُكتب |
+| حساب بلا نطاق | الصفحة تقول إن القسم غير مفعَّل له ولا تطلب سجلًّا. والوجهة لا تظهر له، ولا لرمز جلسة فاسد، ولا قبل جاهزية الجلسة، ولا ترث جلسةٌ جواب جلسة قبلها |
+| القائمة | بلا نطاق: لا عنصر ولا قسم ولا نتيجة بحث. بنطاق: قسم خاص وعنصر واحد. في `enforce` بلا القدرة: لا تظهر. الوصول غير متاح: لا تظهر. ليست من الوجهات المرتَّبة ولا في الشريط السفلي |
+| لوحة المالك | عنوان القسم له وحده؛ سنة خاطئة لا تُرسَل؛ الحساب المستورد لا يُعرض مركّزًا ولا مربّيًا؛ الصف المؤرشف لا يُعرض؛ رمز التسجيل يظهر مرة، وليس في تخزين المتصفح ولا في العنوان، ويختفي نهائيًّا بعد تسليمه؛ التغيير بعد انقضاء المهلة يطلب رمز المالك ثم يُعاد مرة؛ «إلغاء» لا يزيل؛ `401` يُخرج المالك؛ لا طلب خارج مسارات الإعداد ولا اسم طالب على الشاشة |
+
+خمسة اختبارات قائمة تثبّت قوائم كاملة، ووُسِّع كل منها بالعنصر الذي أضافته المرحلة، لا لمطابقة خلل. لم يُحذف من أيٍّ منها توقّع:
+
+| الاختبار | ما يثبّته | ما أُضيف |
+|---|---|---|
+| `src/shell/teacherNav.test.ts` | كل وجهة تظهر مرة واحدة | قسم «بجروتي+»، ومعه تأكيد أنه ليس من الوجهات المرتَّبة |
+| `src/phase8b.test.tsx` | خريطة كل وجهة إلى حالة الصفحة (النوع يشترط كل وجهة) | الوجهة `bagrut` |
+| `src/owner/OwnerConsole.p4a.test.tsx` | أسماء أقسام لوحة المالك | «بجروتي+» |
+| `src/AppShell.test.tsx` | طلبات الإقلاع لجلسة المعلّم، بالضبط | `/api/bagrut-scope`، **مرة واحدة** (ش11) |
+| `src/deploymentRecovery.inventory.11d.test.ts` | جرد مفاتيح الحزم المؤجَّلة | `teacher-bagrut` |
+
+وثلاثة حرّاس رفضت الصيغة الأولى من عمل المرحلة، فغُيّر العمل لا الحارس: حارسا «لا أداة تنفيذ في شيفرة الإنتاج»
+(`api/tests/coding-guards-17a.test.js` و`17b`) رفضا استيرادًا بمسار محسوب في خادم الاختبار، فكُتبت مساراته كلها حرفيًّا؛ وحارس نقاء
+المحرّك (`api/tests/bagrut-engine-shared-bgr1.test.js`) يشترط أن كل ما تحت `src/bagrut/` نقيّ، فوُضعت الشاشات في
+`src/bagrutScreens/` (ش12).
+
+**معاينة في المتصفح.** إضافةً إلى الاختبارات، شُغّلت الشاشات في Chromium مقابل المعالِجات نفسها ببيانات المنصة الوهمية (خادم
+معاينة مؤقت خارج المستودع): جدول الصف وإدخال العلامات، البطاقة، اللوحة، آخر التغييرات، القواعد، الاستيراد، بوابة العامل الثاني،
+قسم المالك، وعرض الهاتف (390px)، بلا خطأ في الـconsole. كشفت خللين في الشكل أُصلحا في `bagrut.css`: حقل `is-inline` داخل عمود كان
+يأخذ ارتفاع 240px، وحقول القسم وقوائمه كانت بمظهر المتصفح الخام. هذه معاينة يدوية لا اختبار آلي.
+
+### 19.4 ما خالفت فيه BGR5 هذه الخطة، وما لم يُفعل
+
+| # | الموضوع | ما نُفِّذ ولماذا |
+|---|---|---|
+| ش1 | «فورًا» في القبول | بلا قناة دفع: التغيير يُكتب لحظة حفظه، والقائمة المفتوحة تُحدَّث كل 30 ثانية وعند العودة إلى الصفحة. لا بنية جديدة (`AGENTS.md` §10) |
+| ش2 | الوجهة في القائمة | قسم خاص خارج الوجهات التي يرتّبها المعلّم، حتى لا يتغيّر عقد ترتيب القائمة مع الخادم (`NAV_LAYOUT_IDS`) في مرحلة شاشات |
+| ش3 | محرّر القواعد | يعدّل ما في المسودة (الأوزان، الوحدات، المجين، المسارات، البنود)، ولا يضيف مادة أو استمارة جديدة بعد. من يحتاجها اليوم يبدأ من مجموعة فيها المادة |
+| ش4 | حذف العلامة من الجدول | غير ممكن عمدًا: الخانة المفرَّغة لا تغيّر شيئًا. الحذف من البطاقة، للمركّز، بتأكيد وعامل ثانٍ |
+| ش5 | مادة بلا علامة وخارج الخطة | لا تظهر في البطاقة. بعد حذف علامتها الوحيدة تبقى في سجل التغييرات، وتعود بإضافتها إلى مواد الطالب |
+| ش6 | «ماذا لو» (§8) | لا شاشة لها. الجدول يعرض «بعد الحفظ» لما كُتب ولم يُحفظ، وهذا أقرب ما فيها |
+| ش7 | الاستيراد عند تبديل التبويب | الملف المختار وتقريره يُفقدان إن غادر المركّز التبويب قبل التطبيق: يختار الملف من جديد. لا شيء يُكتب قبل «تطبيق» |
+| ش8 | تقارير الصف، الطباعة، التصدير (§8) | في BGR7 كما في الخطة |
+| ش9 | المالك والعلامات | قسم المالك إعداد فقط. قراءة المالك للعلامات مع التقارير في BGR7 |
+| ش10 | الصلاحيات | تُمنح من قسم «الصلاحيات» القائم (إعدادا `bagrut-layer-coordinator` و`bagrut-homeroom-teacher`). قسم «بجروتي+» يذكّر بذلك ولا يكرّره |
+| ش11 | طلب إضافي عند الإقلاع | كل جلسة معلّم ترسل طلبًا واحدًا صامتًا (`GET /api/bagrut-scope`) لتعرف هل تُعرض الوجهة. جوابه لمن لا نطاق له قائمة فارغة، وفشله يُخفي الوجهة فقط. البديل (عرضها للجميع) يعرض على كل معلّم قسمًا لا يخصّه |
+| ش12 | مكان الشاشات | `src/bagrutScreens/` لا `src/bagrut/ui/`: `src/bagrut/` يبقى للمحرّك المشترك النقيّ وحده، وحارسه كما هو |
+| ش13 | مرحلتان في طلب واحد | BGR5 رُفعت إلى فرع الجلسة وطلب BGR4 (#827) لم يُدمج بعد، فصار الطلب يحمل المرحلتين. خروج عن «مرحلة واحدة = فرع واحد = طلب واحد» (`AGENTS.md` §5) سببه أن الجلسة مربوطة بفرع واحد، وأن حاويتها مؤقتة يضيع فيها ما لم يُرفع. كل مرحلة بقسمها في هذه الوثيقة وبحملة طفراتها، والـCI على الرأس الجامع |
+
+### 19.5 إثبات الطفرات
+
+`node scripts/mutate-bgr5.mjs`: كل طفرة تزرع خللًا واحدًا في شيفرة الشاشات وتشغّل ملفات اختبار المرحلة الخمسة ومعها `teacherNav.test.ts`. قرار الخادم مُثبت
+بطفراته في §16.5 و§17.5 و§18.5؛ هذه الحملة لما تضيفه الشاشة: معنى الخانة، ما يُعرض لكل دور، العامل الثاني على الشاشة، وما يبقى
+في المتصفح.
+
+**التشغيل الأول: 35 / 35 KILLED، وكشف مع ذلك خللًا.** الطفرة M28 (في قائمة المعلّم) سُجّل قاتلها اختبارًا من بطاقة الطالب لا يمسّ
+القائمة: الحملة كانت تسجّل أول اختبار فاشل فقط، وذلك الاختبار فشل لسبب آخر. أُعيدت ملفات المرحلة 14 مرة ففشل مرة واحدة. السبب خللان
+في الشاشة لا في الاختبار:
+
+- **البطاقة تمسح ما لم يُحفظ.** كل حفظ في البطاقة يعيد قراءتها، والقراءة كانت تستبدل المسار والمواد والتقدير والملاحظة التي غيّرتها
+  المربّية ولم تحفظها.
+- **الحفظ الثاني السريع يُرفض.** كان يُرسَل برقم النسخة الذي قُرئت به البطاقة، فيرفضه الخادم (`BAGRUT_STALE`) كأن غيرها عدّل السجل،
+  وهو حفظها هي.
+
+والبحث عن الشيء نفسه في جدول الصف وجد فجوة ثالثة: بين الحفظ ووصول القراءة الجديدة كانت الخانة تعرض العلامة القديمة وتقبل الكتابة.
+لا تُفقد فيها علامة (الخادم يرفض النسخة القديمة)، لكنها تُري المربّية أن حفظها لم يقع.
+
+**الإصلاح.** ما كُتب ولم يُحفظ في البطاقة يُحفظ مستقلًّا عن السجل المقروء، ولا يسقط إلا بعد أن يُقبل حفظه هو وتُقرأ البطاقة من جديد؛
+الحفظ التالي يُرسَل بالرقم الذي أجابه الحفظ السابق؛ والجدول يبقى مشغولًا حتى تصل العلامات المحفوظة، ولا يُسقط من المكتوب إلا ما أرسله
+ذلك الحفظ. **الإثبات:** أربعة اختبارات. ثلاثة منها شُغّلت على الشيفرة قبل الإصلاح وفشلت بالسبب المقصود (`track: ''` بدل `'ict'`؛
+«حُفظ المسار والمواد.» لا تظهر؛ `{ value: '64', disabled: false }` بدل `{ value: '70', disabled: true }`)، والرابع (خانة صُحّحت أثناء
+القراءة) كُتب مع الإصلاح وتحرسه M40. بعد الإصلاح نجحت ملفات المرحلة 20 مرة متتالية. الخلل لم يصل إلى `main` قط، فهذا إثبات داخل
+المرحلة لا fail-first على baseline.
+
+**الحملة بعد ذلك:** خمس طفرات جديدة لهذه الثوابت (M36–M40)، وM12 أُعيدت كتابتها على الشيفرة الجديدة، والحملة صارت تسجّل **كل**
+اختبار فشل مع كل طفرة. **النتيجة النهائية: 40 / 40 KILLED**، ولا TIMEOUT، وكل طفرة قتلها اختبار من موضوعها، وكل ملف استُعيد
+بايتًا ببايت (الشجرة غير ملتزَمة وقتها، فقورنت بصمات sha256 لكل ملفاتها قبل الحملة وبعدها: متطابقة). العمود الأخير يذكر أخصّ
+اختبار قاتل، و(+n) عدد الاختبارات الأخرى التي فشلت معه.
+
+| # | الخلل المزروع | النتيجة | قتله |
+|---|---|---|---|
+| M1 | an empty cell is read as a zero | KILLED | bagrutView › typing what is already there, or emptying a cell, changes nothing (+4) |
+| M2 | a grade above 100 is accepted | KILLED | bagrutView › anything else is INVALID, never a grade and never a zero |
+| M3 | a text the screen cannot read becomes a zero | KILLED | bagrutView › an unreadable cell is invalid and sends NOTHING for that questionnaire (+3) |
+| M4 | a refused cell still sends its questionnaire | KILLED | bagrutView › the magen: only where the rule has one, only a number, and never besid… |
+| M5 | a questionnaire with several attempts is edited from the table | KILLED | bagrutView › a questionnaire with several attempts is not edited from the table |
+| M6 | a deleted attempt still counts as the questionnaire's attempt | KILLED | bagrutView › a deleted attempt is not an attempt: the cell is empty and editable |
+| M7 | a status word keeps the old grade beside it | KILLED | bagrutView › a status word replaces the grade with that status — no grade stays bes… |
+| M8 | a number over an existing attempt becomes a second attempt | KILLED | bagrutView › a number over an existing attempt edits THAT attempt, and keeps its se… (+3) |
+| M9 | a magen is accepted beside a blocking status | KILLED | bagrutView › the magen: only where the rule has one, only a number, and never besid… |
+| M10 | a magen is accepted where the rule has none | KILLED | bagrutView › the magen: only where the rule has one, only a number, and never besid… |
+| M11 | the table saves while a cell is unreadable | KILLED | acceptance › a cell the screen cannot read blocks the save: nothing is sent, nothin… |
+| M12 | a refused student's typed cells are dropped | KILLED | acceptance › the stale student is refused and keeps her typed cell; the other stude… (+1) |
+| M13 | a refused student is not named | KILLED | acceptance › the stale student is refused and keeps her typed cell; the other stude… |
+| M14 | a wrong code signs the teacher out | KILLED | acceptance › a new session opens the layer only after the code; a wrong code is onl… |
+| M15 | the server's «fresh factor needed» is treated as a plain failure | KILLED | screens › a draft is edited and saved; publishing and activating need the second… (+2) |
+| M16 | records are requested before the factor was passed | KILLED | acceptance › a new session opens the layer only after the code; a wrong code is onl… |
+| M17 | a cancelled second-factor dialog still sends the action again | KILLED | acceptance › sends the action no second time, changes nothing and shows no error |
+| M18 | a homeroom teacher gets the coordinator's tabs and tools | KILLED | acceptance › sees her own class and is offered no import, no layer dashboard, no re… (+6) |
+| M19 | the revert button is offered to everyone | KILLED | acceptance › sees her own class and is offered no import, no layer dashboard, no re… |
+| M20 | the delete button is offered to everyone | KILLED | screens › the homeroom teacher: adds an attempt, the plan, her estimate and a st… |
+| M21 | the open feed is never refreshed | KILLED | acceptance › an open feed shows a new change on its next silent refresh — no click,… |
+| M22 | the feed shows the account's id instead of the name | KILLED | acceptance › a revert after the short window asks for a fresh code, is applied once… (+2) |
+| M23 | the feed shows the time the page was read, not the change's | KILLED | acceptance › typed in the class table and saved → the coordinator's «آخر التغييرات»… (+1) |
+| M24 | an unreadable attempt grade is sent to the server | KILLED | screens › the homeroom teacher: adds an attempt, the plan, her estimate and a st… |
+| M25 | every line of another class is accepted without a tick | KILLED | screens › the synthetic workbook is read in the browser, reported by the server … |
+| M26 | every conflict with a manual entry is accepted without a tick | KILLED | screens › the synthetic workbook is read in the browser, reported by the server … |
+| M27 | «بجروتي+» is in the sidebar of an account without a scope | KILLED | TeacherAppShell › an account without a scope is offered nothing: no sidebar item, no sec… |
+| M28 | «بجروتي+» is in the quick search of an account without a scope | KILLED | TeacherAppShell › an account without a scope is offered nothing: no sidebar item, no sec… |
+| M29 | an account with no cohort is shown the destination | KILLED | acceptance › the shell's probe: shown for a homeroom teacher and a coordinator, not… |
+| M30 | another session inherits the previous answer | KILLED | acceptance › the shell's probe: shown for a homeroom teacher and a coordinator, not… |
+| M31 | the enrolment code stays on screen after it was handed over | KILLED | OwnerBagrut › a homeroom class is an active class of a console teacher; the coordina… |
+| M32 | «إلغاء» still removes | KILLED | OwnerBagrut › removing a coordinator or a class asks first; «إعادة ضبط» answers a ne… |
+| M33 | the owner's step-up refusal is shown as an error instead of asked | KILLED | OwnerBagrut › a change after the short window asks for the owner's second factor, th… |
+| M34 | the imported workspace account is offered as a coordinator | KILLED | OwnerBagrut › a homeroom class is an active class of a console teacher; the coordina… |
+| M35 | an archived class is offered as a homeroom | KILLED | OwnerBagrut › a homeroom class is an active class of a console teacher; the coordina… |
+| M36 | reading the card again replaces a plan she changed and did not save | KILLED | screens › what she changed and has not saved yet survives the card being read ag… |
+| M37 | reading the card again replaces a staff note she typed and did not save | KILLED | screens › what she changed and has not saved yet survives the card being read ag… |
+| M38 | the card's next save is sent with the revision it was read at, not the one her last save answered | KILLED | screens › a second save right after the first is sent with the revision the firs… |
+| M39 | a saved cell shows its old grade and can be typed over before the class is read again | KILLED | acceptance › between her save and the table's next read, the cell never shows the o… (+1) |
+| M40 | a cell corrected while the class was being read again is dropped with the saved ones | KILLED | acceptance › a cell typed again while that re-read is on its way is not dropped whe… |
+
+---
+
+## 20. BGR6 — شاشة الطالب «بطاقتي في البجروت» (منفَّذة)
+
+| البند | القيمة |
+|---|---|
+| Baseline | `32afa8da00b1a92694aad71d3c55d339c6a66cef` — رأس BGR5 (#827) على فرع الجلسة، و`origin/main` وقتها `7ddf6d2281e875ba6aa65535ad8cfe381e3b2dbe` (دمج #826): BGR6 بُنيت فوق BGR4 وBGR5 قبل دمجهما (ش9) |
+| الفرع | `claude/eager-cray-p9x43v`، بالاستثناء نفسه من تسمية `AGENTS.md` §5 |
+| النطاق | مسار واحد جديد للقراءة `GET /api/student-bagrut`، وصفحة «بطاقتي في البجروت» في بوابة الطالب. **لا كتابة، ولا تغيير في مسار قائم** |
+| تغيير في سلوك المنتج | طالب صفه صف تربوي في طبقة لها قواعد مفعَّلة يرى مدخلًا جديدًا في «التقدم» وصفحة جديدة. طالب غيره لا يتغيّر له شيء على الشاشة، وبوابته ترسل طلب قراءة واحدًا إضافيًّا عند الفتح (ش3) |
+
+### 20.1 ما أُضيف
+
+| الملف | الغرض |
+|---|---|
+| `api/src/functions/student-bagrut.js` | المسار: الجلسة المشدَّدة للطالب (`requireActiveStudentSession`)، ثم طبقته، ثم قواعدها المفعَّلة، ثم سجله هو. لا يقرأ من الطلب إلا طريقته (`GET`) |
+| `api/src/lib/bagrut/scope.js` ← `resolveStudentBagrut` | أي طبقة للطالب: أول صف من صفوفه (الأصلي ثم المضافة) هو صف تربوي **الآن** |
+| `api/src/lib/bagrut/student-card.js` ← `studentCardView` | الإسقاط: قائمة حقول ثابتة تُبنى حقلًا حقلًا من جواب المحرّك. لا ينسخ سجلًّا ولا محاولة ولا خطة |
+| `src/student/studentBagrutView.ts` | أنواع الجواب وكلماته العربية (الحالات، الأسباب، المحاولة، المكوّن، العلامة المطلوبة). **بلا حساب** |
+| `src/student/useStudentBagrut.ts` | القراءة الواحدة: مرة عند فتح البوابة ومرة عند فتح الصفحة |
+| `src/student/StudentBagrut.tsx`، `student-bagrut.css` | المدخل في «التقدم» والصفحة. التنسيق بالرموز (tokens) فقط |
+| `src/StudentPortal.tsx` | ربط المدخل والصفحة: صفحة كاملة فوق البوابة، مثل صفحتي الألعاب والرسائل |
+| الاختبارات | `api/tests/student-bagrut-bgr6.test.js` (15)، `src/student/StudentBagrut.bgr6.test.tsx` (11)، `src/student/studentBagrutView.bgr6.test.ts` (10) |
+| `scripts/mutate-bgr6.mjs` | حملة الطفرات (§20.5) |
+
+**اختبارات قائمة وُسِّعت بالإضافة فقط، ولم يُرخَ منها شيء:**
+
+| الملف | ما تغيّر ولماذا |
+|---|---|
+| `api/tests/bagrut-scope-bgr2.test.js` (حارس R13) | قائمة مسارات القسم المسمّاة صارت تضمّ `student-bagrut` (المسار في مصفوفة §7 منذ BGR0). الحارس نفسه كما هو: أي مسار آخر يستورد `lib/bagrut/` يفشل |
+| `src/StudentPortal.ux7a.test.tsx`، `src/StudentPortal.learningMaterials.test.tsx` | قائمة طلبات الإقلاع المثبَّتة صارت تضمّ `/api/student-bagrut`، وعددها 7 بدل 6 (ش3) |
+| `src/AppBank.ux6c.test.tsx` | قراءة الجلسة `GET /api/bagrut-scope` (من BGR5) أُضيفت إلى قراءات الجلسة العامة التي يستثنيها عدّ طلبات صفحة البنك: إصلاح خلل توقيت (§20.3) |
+| `src/bagrutScreens/testing/bagrutServer.ts`، `api/tests/fixtures/bagrut-platform.d.ts` | خادم الاختبار يعرف مسار الطالب ورمز جلسته، و`activateSeedRules` تقبل تعديلًا على القواعد الوهمية |
+
+### 20.2 المسار والإسقاط والشاشة كما نُفِّذت
+
+**من هو الطالب.** الجلسة وحدها. المسار لا يقرأ معاملًا ولا جسمًا ولا ترويسة غير رمز الجلسة، ومعرّف الطالب هو `sub` الجلسة، ووثيقة
+الحساب المقروءة يجب أن تكون وثيقته هو. حساب مؤرشف أو معطَّل، أو جلسة أُبطلت (`authVersion`)، أو رمز معلّم أو مركّز أو مالك: `401`.
+أي طريقة غير `GET`: `405`. كل جواب `Cache-Control: no-store`.
+
+**من له بطاقة.** `resolveStudentBagrut` يمرّ على صفوف الطالب بترتيبها (الأصلي أولًا، ثم المضافة، 12 صفًّا على الأكثر) ويأخذ أول صف:
+الطالب عضو فيه بحكم دفتر الصف نفسه (`isStudentInClass`: المؤرشف خارج صفه الأصلي)، وله مؤشّر صف تربوي، والطبقة التي يشير إليها تعدّه
+من صفوفها (`isHomeroomOf`، وهو صاحب القرار؛ المؤشّر يقول أين يُبحث فقط)، ووثيقة الصف موجودة. إزالة الصف من الطبقة تُسقط البطاقة من
+الطلب التالي. بلا صف تربوي، أو بلا قواعد مفعَّلة: `{ ok: true, card: null }`. خطأ تخزين، أو وثيقة لا تُقرأ (سجل، إعدادات، قواعد):
+`503 BAGRUT_UNAVAILABLE` مع `Retry-After: 5`، لا «بلا بطاقة» ولا بطاقة فارغة.
+
+**ما في البطاقة.** `certificateStatus` من المحرّك مرة واحدة، ثم قائمة ثابتة:
+
+- `cohort` (الاسم وسنة التخرج)، `className`، `passMark`، `track`.
+- `certificate`: الحالة، أسبابها بأسماء المواد والمطالب، الوحدات ومواد 5 وحدات (المنجَز، الممكن، المطلوب).
+- `subjects` بترتيب القواعد: الوحدات، الموقف، النهائي، العلامة المطلوبة، والمكوّنات بأوزانها. المكوّن استمارة بمحاولات الطالب
+  (`status`، `exam`، `magen`، `session`، `counted` فقط)، أو مادة أخرى تُبنى عليها هذه المادة بمكوّناتها هي.
+- `others`: علامات مسجَّلة للطالب في استمارات خارج مواد خطته.
+- `schoolItems`: التقييمات المدرسية، أُنجز أو لم يُنجَز.
+- `exams`: المواعيد التي تاريخها اليوم أو بعده (يوم الخادم بتوقيت UTC) لاستمارة لا علامة محتسَبة فيها، مرتّبة بالتاريخ، ومع كل موعد
+  العلامة المطلوبة في مادته والمجين المسجَّل إن وُجد.
+
+**ما ليس فيها:** التقدير اليدوي، علامة «التقدير يخالف الحساب»، ملاحظة الطاقم، من أدخل العلامة ومتى ومن أين، المحاولات المحذوفة،
+رقم الهوية، رقم نسخة السجل، وأي حقل يُضاف إلى السجل لاحقًا (الإسقاط لا ينسخ، واختبار يثبّت قائمة المفاتيح كاملة).
+
+**الشاشة.** في «التقدم»، بجانب «علاماتي» لا داخلها، لوحة «بطاقتي في البجروت»: الحالة بكلمات، الامتحان القادم، وزر «افتح بطاقتي».
+اللوحة غير موجودة لمن لا بطاقة له. الصفحة كاملة فوق البوابة، و«العودة إلى لوحتي» ترجع: حالة الشهادة وما ينقص، «امتحاناتي القادمة»،
+«موادي» (المكوّن، الوزن، علامتي، ثم المحاولات إن كان فيها إعادة أو مجين أو دورة)، «علامات أخرى مسجَّلة»، «التقييمات المدرسية».
+المكوّن الناقص يُكتب بكلمات («لم تُمتحن بعد»، «محجوبة (חסם)»…)، ولا يُكتب صفرًا. الشاشة لا تحسب شيئًا ولا تستورد المحرّك.
+فتح الصفحة يقرأ البطاقة من جديد؛ إن فشلت القراءة تبقى آخر بطاقة قُرئت في الجلسة مع «تعذّر تحديث البطاقة الآن…»، وإن فشلت أول قراءة
+لا يظهر شيء. بطاقة جلسة سابقة لا تظهر في جلسة جديدة، ولا صفحتها المفتوحة.
+
+**في المتصفح.** الصفحة والمدخل فُحصا في Chromium ببطاقة وهمية على عرض 1280 و390 و320، بالوضعين الفاتح والداكن: لا تمرير أفقي.
+الفحص كشف ثلاثة عيوب عرض أُصلحت قبل الرفع: كلمة الحالة مكرَّرة تحت خانتها، اسم المطلب واسم المادة مكرَّران حين يتطابقان، وصف
+«علامات أخرى» غير محاذٍ للأعمدة.
+
+### 20.3 ما يثبته
+
+| المتطلب | الاختبار | ما يثبته |
+|---|---|---|
+| R8 | api › «the card is the session's own student…» | `studentId` و`userId` و`cohortId` و`classId` في العنوان، وجسم، وترويسات: الجواب بايتًا ببايت كما بدونها |
+| R8 | api › «a teacher's, a coordinator's or the owner's token…» | رمز المعلّم والمركّز والمالك ورمز مزوَّر: `401` تحت كل ترويسة. ورمز الطالب: `401` على كل مسار للمعلّم والمالك في القسم، ولا شيء يُكتب |
+| R8 | api › «the session is the hardened one…» | مؤرشف، معطَّل، `authVersion` قديم، حساب محذوف: `401`. `POST`/`PUT`/`PATCH`/`DELETE`: `405` |
+| R8 | api › «the route reads nothing of the request…» | فحص ساكن: المسار لا يقرأ من الطلب إلا `request.method`، ولا يكتب، ولا يصل إلى أي ميزة ذكاء اصطناعي |
+| R9 | api › «no manual estimate, no staff note…» | علامات كاشفة في السجل (ملاحظة، تقدير، مُدخِل، محاولة محذوفة، رقم هوية) لا تظهر في الجواب نصًّا ولا مفتاحًا |
+| R9 | api › «the answer is an exact list of fields…» | قائمة مفاتيح الجواب كاملة وبعمقها مثبَّتة، وحقل يُزرع في السجل والمحاولة والإعدادات لا يصل. الإسقاط بلا نسخ (`...`) لشيء مخزَّن |
+| R9 | screen › «nothing of the manual estimate…» | لا شيء منها في نص الصفحة ولا في HTML، ولا علامة طالب آخر |
+| القبول (§12) | api › «the required grades, finals and standings equal the coordinator's card — state after state» | بعد كل إدخال في سلسلة حالات، نهائي كل مادة وموقفها وعلامتها المطلوبة في جواب الطالب تساوي جواب بطاقة المركّز. السلسلة تمرّ على `required` و`guaranteed` و`impossible` و`needsDecision` و`complete` |
+| القبول (§12) | screen › «their grades, what is missing…» | الصفحة تعرض أرقام المركّز نفسها، والمطلوب في الامتحان القادم |
+| المواعيد | api › «the exams still ahead…» | موعد اليوم يظهر وموعد الأمس لا، بالترتيب، ولاستمارة بلا علامة محتسَبة فقط، ومنها استمارات المادة التي تُبنى عليها مادة أخرى |
+| من له بطاقة | api › «a student of no cohort…» و«the scope authority itself…» | بلا قواعد، بلا صف تربوي، مؤشّر وحده، مؤشّر مزوَّر، وثيقة صف مفقودة، إزالة الصف من المالك؛ المؤرشف، الصف المضاف، معرّف غير آمن، وحدّ 12 صفًّا |
+| الفشل المغلق | api › «a storage error or an unreadable document is a 503…» | فشل كل قراءة على حدة، وسجل وإعدادات وقواعد لا تُقرأ: `503`، لا `card: null` |
+| لا صفر مصطنع | wording و screen | مكوّن ناقص بكلمات لا «0»؛ الحالة لا تستعير رقمًا بجانبها؛ حالة غير معروفة «غير محدَّدة» لا «مستحقّ»؛ `gradeText` و`weightText` يطابقان شاشات المركّز على المدى كله |
+| الشاشة | screen (البوابة الحقيقية) | المدخل في «التقدم» خارج «علاماتي»، الأقسام الخمسة كما هي، الصفحة صفحة كاملة، قراءتان `[200, 200]`؛ الصف أُزيل فأُغلقت الصفحة والطالب باقٍ في جلسته؛ `503` لا يُخرجه؛ جلسة جديدة لا ترث صفحة مفتوحة؛ جواب متأخّر لا يستبدل أحدث منه |
+
+هذه مرحلة سلوك جديد لا إصلاح خلل، فلا fail-first فيها (`AGENTS.md` §8): الاختبارات تثبّت ما بُني، والحملة في §20.5 تثبت أنها تمسك.
+
+**خلل توقيت من BGR5 ظهر في التحقق الكامل لهذه المرحلة.** في تشغيل `npm test` الكامل على شجرة BGR6 فشل اختبار واحد من 22459:
+`src/AppBank.ux6c.test.tsx` («بنك الامتحانات is a real sidebar destination…») بـ`expected [ '/api/bagrut-scope', …(2) ] to deeply equal
+[ '/api/bank-questions', …(1) ]`. السبب في BGR5 لا في BGR6: الاختبار يعدّ الطلبات التي تلي النقر على «بنك الامتحانات» ويستثني قراءات الجلسة
+العامة (ملخّص المشاريع، ملف المعلّم، ملخّص الرسائل) لأنها قد تكون في الطريق منذ الدخول، وBGR5 أضافت قراءة جلسة رابعة
+(`GET /api/bagrut-scope`، §19.4 ش11) ولم تُضفها إلى ذلك الاستثناء. الطلب يُرسَل في effect بعد الرسم، فتحت الحِمل قد يقع بعد أن يظهر
+الشريط الجانبي ويبدأ العدّ. نجح الاختبار على `32afa8da` في التشغيل المحلي الكامل وفي CI، ففشله نادر لا ثابت.
+**الإثبات:** بتأخير الطلب 40 مللي ثانية عمدًا (تعديل مؤقت لم يُلتزم به، والملف استُعيد ببصمته) يفشل الاختبار بالرسالة نفسها في كل
+تشغيل، وبعد إضافة `/api/bagrut-scope` إلى الاستثناء ينجح مع التأخير نفسه. هذا إعادة إنتاج مُفتعلة للسباق، لا fail-first على baseline
+كما هو. التعديل إضافة إلى قائمة الاستثناء المكتوبة في الاختبار نفسه؛ ما يثبته الاختبار (تحميلان فقط لصفحة البنك) لم يتغيّر. ومسحٌ
+بالتأخير نفسه لكل اختبار يرسم التطبيق (36 ملفًّا) لم يجد اختبارًا آخر بهذه الحساسية: الفشل الوحيد فيه كان في `AppShell.test.tsx`،
+وسببه التأخير المُفتعل نفسه (طلب مؤجَّل من اختبار سابق لا يُلغى)، لا الشيفرة: الطلب الحقيقي يُرسَل مرة واحدة ويُلغى مع جلسته.
+
+### 20.4 ما خالفت فيه BGR6 هذه الخطة، وما لم يُفعل
+
+| # | الموضوع | ما نُفِّذ ولماذا |
+|---|---|---|
+| ش1 | مكان البطاقة في البوابة | صفحة كاملة تُفتح من «التقدم»، لا قسم سادس: أقسام البوابة الخمسة وشريط الهاتف مثبَّتة باختبارات قائمة، وتغييرها قرار منتج خارج هذه المرحلة |
+| ش2 | أي طبقة لطالب في أكثر من صف تربوي | أول صف بترتيب صفوفه (الأصلي ثم المضافة). لا يُعرض اختيار؛ الحالة غير متوقَّعة في مدرسة واحدة، والقاعدة ثابتة ومختبَرة |
+| ش3 | طلب إضافي عند الإقلاع | بوابة كل طالب ترسل `GET /api/student-bagrut` مرة عند الفتح لتعرف هل يُعرض المدخل. جوابه لمن لا طبقة له `card: null` بعد قراءة مؤشّر صفه، وفشله يُخفي المدخل فقط ولا يُخرج الطالب. البديل (مدخل للجميع) يعرض على كل طالب صفحة لا تخصّه |
+| ش4 | «اليوم» | يوم الخادم بتوقيت UTC. امتحان اليوم يبقى «قادمًا» حتى منتصف الليل UTC (الثانية أو الثالثة فجرًا في البلاد) |
+| ش5 | مواعيد الإعادة | الموعد يُعرض لاستمارة بلا علامة محتسَبة فقط. موعد إعادة لاستمارة فيها علامة لا يُعرض بعد: يحتاج «من سجّل للإعادة»، وليس في السجل |
+| ش6 | المطلوب في امتحان واحد | العلامة المطلوبة هي جواب المحرّك للمادة: أدنى علامة في **كل** مكوّن متبقٍّ. الشاشة تقول ذلك نصًّا، ولا تحسب «ماذا لو» لامتحان بعينه |
+| ش7 | التحديث | بلا قناة دفع ولا تحديث دوري: البطاقة تُقرأ عند فتح البوابة وعند فتح الصفحة. علامة تُدخل والصفحة مفتوحة تظهر عند فتحها من جديد |
+| ش8 | الطباعة والتقارير وقياس الأداء | في BGR7 كما في الخطة |
+| ش9 | ثلاث مراحل في طلب واحد | #827 لم يُدمج بعد، فصار يحمل BGR4 وBGR5 وBGR6، للسبب المسجَّل في §19.4 ش13. كل مرحلة بقسمها وحملة طفراتها، والـCI على الرأس الجامع |
+
+### 20.5 إثبات الطفرات
+
+`node scripts/mutate-bgr6.mjs`: كل طفرة تزرع خللًا واحدًا وتشغّل ملفات اختبار المرحلة الثلاثة، وتسجّل **كل** اختبار فشل معها. الطفرة
+الأولى هي M5 في خطة §4.1 («مسار الطالب يأخذ المعرّف من الطلب»).
+
+**التشغيل الأول: 52 / 54 KILLED، وطفرتان نجتا.** كلتاهما كشفت شرطًا مكرَّرًا لا يحرسه شيء، لا ثغرة:
+
+- **فحص الدور في `resolveStudentBagrut`.** حذفه لا يغيّر جوابًا: `isStudentInClass` يرفض كل وثيقة ليست لطالب في كل صف. الشرط المكرَّر
+  حُذف، والطفرة استُبدلت بحذف فحص معرّف الطالب الآمن.
+- **عدّاد «أحدث طلب» في `useStudentBagrut`.** كان مكرَّرًا مع إلغاء القراءة السابقة عند بدء قراءة جديدة، والسطر كله (الاثنان معًا) لم
+  يكن يحرسه اختبار. حُذف العدّاد، وكُتب اختبار «an answer that arrives late never replaces a newer one»: جواب أقدم يصل بعد جواب أحدث
+  ولا يستبدله. الطفرة الآن حذف الإلغاء نفسه.
+
+**النتيجة النهائية: 54 / 54 KILLED**، ولا TIMEOUT، وكل ملف استُعيد بايتًا ببايت (sha256). العمود الأخير يذكر أول اختبار قاتل،
+و(+n) عدد الاختبارات الأخرى التي فشلت معه. `api` و`screen` و`wording` هي ملفات الاختبار الثلاثة بترتيب §20.1.
+
+| # | الخلل المزروع | النتيجة | قتله |
+|---|---|---|---|
+| M1 | the student route takes the identifier from the request (plan M5) | KILLED | api › the card is the session's own student; every parameter, body and route parameter is i… (+2) |
+| M2 | a request parameter overrides the session's subject (the record of the named student is refused only by luck) | KILLED | api › the card is the session's own student; every parameter, body and route parameter is i… (+1) |
+| M3 | a session whose document is another student's is served | KILLED | api › a student of no cohort, of a cohort without active rules, or of a removed homeroom ha… |
+| M4 | the stateless token check replaces the hardened session (an archived account or a revoked session gets in) | KILLED | api › the session is the hardened one: an archived or disabled account, or a revoked sessio… (+1) |
+| M5 | a method other than GET is served | KILLED | api › the session is the hardened one: an archived or disabled account, or a revoked sessio… (+1) |
+| M6 | a storage error is answered as «no card» | KILLED | api › a storage error or an unreadable document is a 503 — never «no card», never an empty … (+3) |
+| M7 | the answer may be cached | KILLED | api › the card is the session's own student; every parameter, body and route parameter is i… (+2) |
+| M8 | a cohort without an active rule set answers with an error instead of «nothing yet» | KILLED | api › a student of no cohort, of a cohort without active rules, or of a removed homeroom ha… |
+| M9 | the identity number rides on the card | KILLED | api › no manual estimate, no staff note, no one who entered a grade — nowhere in the answer (+1) |
+| M10 | «ahead» is decided by a fixed day instead of the server's clock | KILLED | api › the exams still ahead: dated today or later, of a questionnaire with no countable gra… |
+| M11 | a pointer alone grants a card (the cohort need not list the class) | KILLED | api › a student of no cohort, of a cohort without active rules, or of a removed homeroom ha… |
+| M12 | a homeroom whose class document is gone still gives a card | KILLED | api › a student of no cohort, of a cohort without active rules, or of a removed homeroom ha… |
+| M13 | a document whose user id is not a safe identifier is given a card | KILLED | api › the scope authority itself: the roster's membership predicate, safe identifiers only,… |
+| M14 | a student archived out of the home class keeps that class's card | KILLED | api › a student of no cohort, of a cohort without active rules, or of a removed homeroom ha… (+1) |
+| M15 | an unsafe class identifier reaches a storage path | KILLED | api › the scope authority itself: the roster's membership predicate, safe identifiers only,… |
+| M16 | the walk over a student's classes is unbounded | KILLED | api › the scope authority itself: the roster's membership predicate, safe identifiers only,… |
+| M17 | the manual estimate rides on the card | KILLED | api › no manual estimate, no staff note, no one who entered a grade — nowhere in the answer (+1) |
+| M18 | the staff note rides on the card | KILLED | api › no manual estimate, no staff note, no one who entered a grade — nowhere in the answer (+1) |
+| M19 | the «estimate disagrees» flag of the staff's view rides on the certificate | KILLED | api › the answer is an exact list of fields: a field added to a record cannot reach a stude… |
+| M20 | who entered a grade rides on the attempt | KILLED | api › no manual estimate, no staff note, no one who entered a grade — nowhere in the answer (+2) |
+| M21 | a stored attempt is spread into the answer | KILLED | api › the card is the session's own student; every parameter, body and route parameter is i… (+3) |
+| M22 | a deleted attempt is shown | KILLED | api › no manual estimate, no staff note, no one who entered a grade — nowhere in the answer |
+| M23 | a stored exam session is spread into the answer | KILLED | api › the answer is an exact list of fields: a field added to a record cannot reach a stude… |
+| M24 | the stored plan rides on the card | KILLED | api › the answer is an exact list of fields: a field added to a record cannot reach a stude… |
+| M25 | a missing component is answered as a zero | KILLED | api › no manual estimate, no staff note, no one who entered a grade — nowhere in the answer (+1) |
+| M26 | the required grade is one less than the engine's | KILLED | api › the exams still ahead: dated today or later, of a questionnaire with no countable gra… (+2) |
+| M27 | «impossible» is answered as «guaranteed» | KILLED | api › the required grades, finals and standings equal the coordinator's card — state after … |
+| M28 | an undecided subject (an exemption) is answered as an unreadable one | KILLED | api › the required grades, finals and standings equal the coordinator's card — state after … |
+| M29 | every attempt is marked as the one that counts | KILLED | api › each planned subject with its components and the student's own attempts; a missing co… (+1) |
+| M30 | a grade outside the planned subjects is hidden from the student | KILLED | api › the card is the session's own student; every parameter, body and route parameter is i… (+3) |
+| M31 | an exam already behind is listed as ahead | KILLED | api › the exams still ahead: dated today or later, of a questionnaire with no countable gra… (+1) |
+| M32 | today's exam is not listed | KILLED | api › the exams still ahead: dated today or later, of a questionnaire with no countable gra… |
+| M33 | an exam of a questionnaire already graded is listed | KILLED | api › the exams still ahead: dated today or later, of a questionnaire with no countable gra… (+1) |
+| M34 | the questionnaires of the subject another subject is built on are not followed for exams | KILLED | api › the exams still ahead: dated today or later, of a questionnaire with no countable gra… |
+| M35 | the exams are listed in the order of the sessions, not by date | KILLED | api › the exams still ahead: dated today or later, of a questionnaire with no countable gra… (+1) |
+| M36 | the subjects are listed in the order of the plan, not of the rule set | KILLED | api › the answer is an exact list of fields: a field added to a record cannot reach a stude… (+1) |
+| M37 | a school item not done is answered as done | KILLED | api › each planned subject with its components and the student's own attempts; a missing co… (+1) |
+| M38 | a missing component is written «0» | KILLED | screen › their grades, what is missing, the lowest grade still needed and the dates — the coor… (+4) |
+| M39 | a status borrows the number beside it | KILLED | wording › an attempt in words: a grade, a grade with its magen, a status — and a magen waiting … |
+| M40 | a grade is rounded on the screen | KILLED | wording › a grade and a weight read exactly as on the coordinator's screens (+1) |
+| M41 | an unknown certificate status is shown as «eligible» | KILLED | wording › a status is always written: five certificate statuses, six standings — and an unknown… |
+| M42 | a subject whose final is missing is given a final line | KILLED | wording › a subject's line: its final when it has one — otherwise what is asked, never an inven… |
+| M43 | an answer that is not «ok» is taken for a card | KILLED | wording › the card, «no card», or not an answer at all |
+| M44 | another route's answer is taken for a card | KILLED | wording › the card, «no card», or not an answer at all |
+| M45 | a failed subject is said to have passed | KILLED | wording › a status is always written: five certificate statuses, six standings — and an unknown… |
+| M46 | the last session's card is shown in a new session | KILLED | screen › a first read that fails, an expired session or a student of no cohort: nothing at all… (+1) |
+| M47 | a failed re-read empties the card | KILLED | screen › a grade the staff enter afterwards shows on the next read; a re-read that fails keeps… |
+| M48 | a failed re-read is not said: the old card looks current | KILLED | screen › a grade the staff enter afterwards shows on the next read; a re-read that fails keeps… |
+| M49 | an answer that arrives late replaces a newer one | KILLED | screen › an answer that arrives late never replaces a newer one |
+| M50 | opening the page does not read the card again | KILLED | screen › the entry sits in «التقدم» beside «علاماتي», never inside it; it opens the page, and … (+2) |
+| M51 | a new session inherits the page the last one left open | KILLED | screen › a new session never inherits an open page: it starts on the portal, with its own card… |
+| M52 | the card is drawn inside «علاماتي»'s view without its own page (the entry opens nothing) | KILLED | screen › the entry sits in «التقدم» beside «علاماتي», never inside it; it opens the page, and … (+1) |
+| M53 | a retake's counted attempt is not marked | KILLED | screen › a retake lists every attempt and marks the one that counts; a lone status is said onc… |
+| M54 | the required grade of a coming exam is not shown | KILLED | screen › their grades, what is missing, the lowest grade still needed and the dates — the coor… |

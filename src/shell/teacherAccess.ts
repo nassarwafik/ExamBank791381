@@ -27,7 +27,8 @@ export const NAV_CAPABILITIES: Record<TeacherNavId, string[]> = {
   builder: ["examBuilder.exam.edit", "examBuilder.exam.create"],
   import: ["examBank.import.use"],
   reviews: GOV_ANY,
-  audit: ["audit.self.view"]
+  audit: ["audit.self.view"],
+  bagrut: ["bagrut.grades.view"]             // BGR5 — shown only when the account also has a scope in the module (the shell's `bagrut`)
 };
 
 /** The session probe's `access` field → the view the UI uses (null when absent: an older API, or not a teacher). */

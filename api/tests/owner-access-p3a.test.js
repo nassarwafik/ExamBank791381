@@ -75,7 +75,8 @@ describe("P3-A owner access API", () => {
     // Tadris+ P5-B4 added full-teaching v2 (the teacher may also create / manage classes); v1 stays published, marked superseded
     expect(r.jsonBody.presets.map(p => p.id + "@" + p.version + (p.current ? "" : " (superseded)"))).toEqual(["legacy-full@1", "full-teaching@1 (superseded)", "full-teaching@2", "learning-ready-assignments@1", "learning-only@1",
       // BGR3 — the two «بجروتي+» presets the owner may give (docs/enterprise-bagrut-bgr-plan.md §17): added, nothing above changed.
-      "bagrut-layer-coordinator@1", "bagrut-homeroom-teacher@1"]);
+      // BGR4 — version 2 of the coordinator's preset (with the Excel import); version 1 stays, superseded.
+      "bagrut-layer-coordinator@1 (superseded)", "bagrut-layer-coordinator@2", "bagrut-homeroom-teacher@1"]);
   });
 
   it("assign needs a recent step-up", async () => {

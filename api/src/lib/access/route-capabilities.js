@@ -145,6 +145,8 @@ const ROUTE_CAPABILITIES = Object.freeze({
   // coordinator's: the capability says the tool is on for the account, the scope (with a recent second factor) says it is his.
   "bagrut-records.js": { GET: "bagrut.grades.view", save: "bagrut.grades.edit", "delete-grade": "bagrut.grades.delete", "*": "bagrut.grades.edit" },
   "bagrut-history.js": { GET: "bagrut.history.view", revert: "bagrut.history.revert", "*": "bagrut.history.revert" },
+  // BGR4 — the Excel import: the report of a workbook, then applying it.
+  "bagrut-import.js": { GET: "bagrut.import.use", preview: "bagrut.import.use", apply: "bagrut.import.use", "*": "bagrut.import.use" },
   "bagrut-rules.js": { GET: "bagrut.grades.view", "draft-create": "bagrut.rules.manage", "draft-save": "bagrut.rules.manage", publish: "bagrut.rules.manage", activate: "bagrut.rules.manage", "sessions-save": "bagrut.rules.manage", "*": "bagrut.rules.manage" }
 });
 

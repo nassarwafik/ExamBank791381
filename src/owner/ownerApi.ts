@@ -450,3 +450,20 @@ export const ownerDashboardApi = {
     return call<DashboardProgress>("/api/owner-teacher-dashboard?" + params.toString(), { token });
   }
 };
+
+// BGR5 — «بجروتي+» in the Owner Console (/api/owner-bagrut, BGR2): the layers (cohorts), their homeroom classes and their coordinators.
+// The owner sets the module up and never reads a grade here. An enrolment code is answered ONCE (null: the account is already enrolled).
+export type BagrutCohortHomeroom = { classId: string; name: string; teacherId: string; missing: boolean };
+export type BagrutCohortCoordinator = { accountId: string; username: string; displayName: string; enrolled: boolean };
+export type BagrutCohort = { cohortId: string; label: string; graduationYear: number; schoolId: string | null; homerooms: BagrutCohortHomeroom[]; coordinators: BagrutCohortCoordinator[] };
+const bagrutPost = <T>(token: string, action: string, body: unknown) => call<T>("/api/owner-bagrut/" + action, { method: "POST", token, body });
+export const ownerBagrutApi = {
+  list: (token: string) => call<{ ok: true; cohorts: BagrutCohort[] }>("/api/owner-bagrut", { token }),
+  create: (token: string, body: { label: string; graduationYear: number; schoolId?: string }) => bagrutPost<{ ok: true; cohort: BagrutCohort }>(token, "create", body),
+  rename: (token: string, cohortId: string, label: string) => bagrutPost<{ ok: true; cohortId: string; label: string }>(token, "rename", { cohortId, label }),
+  addHomeroom: (token: string, cohortId: string, classId: string) => bagrutPost<{ ok: true }>(token, "add-homeroom", { cohortId, classId }),
+  removeHomeroom: (token: string, cohortId: string, classId: string) => bagrutPost<{ ok: true }>(token, "remove-homeroom", { cohortId, classId }),
+  addCoordinator: (token: string, cohortId: string, accountId: string) => bagrutPost<{ ok: true; enrolmentCode: string | null }>(token, "add-coordinator", { cohortId, accountId }),
+  removeCoordinator: (token: string, cohortId: string, accountId: string) => bagrutPost<{ ok: true }>(token, "remove-coordinator", { cohortId, accountId }),
+  resetMfa: (token: string, accountId: string) => bagrutPost<{ ok: true; enrolmentCode: string }>(token, "reset-mfa", { accountId })
+};
