@@ -6,12 +6,13 @@
 | BGR1 — المحرّك والقواعد والملف الوهمي | مدموجة في 2026-12-02 (`682dbfd8`) (§15) | nassarwafik/ExamBank791381#824 |
 | BGR2 — النطاق والهوية | مدموجة في 2026-12-02 (`95cd596b`) (§16) | nassarwafik/ExamBank791381#825 |
 | BGR3 — السجلات والتدقيق والـAPI | مدموجة في 2026-12-03 (`7ddf6d22`) (§17) | nassarwafik/ExamBank791381#826 |
-| BGR4 — الاستيراد من Excel | منفَّذة، بانتظار المراجعة المستقلة (§18) | — |
-| BGR5 — شاشات المركّز والمربّي | منفَّذة، بانتظار المراجعة المستقلة (§19) | — |
-| BGR6 — شاشة الطالب «بطاقتي في البجروت» | منفَّذة، بانتظار المراجعة المستقلة (§20) | — |
-| BGR7 – BGR8 | لم تبدأ | — |
+| BGR4 — الاستيراد من Excel | مدموجة في 2026-12-03 (`9411944f`) (§18) | nassarwafik/ExamBank791381#827 |
+| BGR5 — شاشات المركّز والمربّي | مدموجة في 2026-12-03 (`9411944f`) (§19) | nassarwafik/ExamBank791381#827 |
+| BGR6 — شاشة الطالب «بطاقتي في البجروت» | مدموجة في 2026-12-03 (`9411944f`) (§20) | nassarwafik/ExamBank791381#827 |
+| BGR7 — التقارير والطباعة والتصدير | منفَّذة، بانتظار المراجعة المستقلة (§21) | — |
+| BGR8 — التجربة والإطلاق | لم تبدأ (تحتاج موافقة المدرسة على البيانات الحقيقية: قرار المالك) | — |
 
-الجدول التالي رأس مرحلة BGR0 كما كُتب عندها. ما نفّذته كل مرحلة وما خالفت فيه هذه الخطة في قسمها (§15، §16، §17، §18، §19، §20).
+الجدول التالي رأس مرحلة BGR0 كما كُتب عندها. ما نفّذته كل مرحلة وما خالفت فيه هذه الخطة في قسمها (§15، §16، §17، §18، §19، §20، §21).
 
 | البند | القيمة |
 |---|---|
@@ -1501,3 +1502,215 @@ SHA-256. **التشغيل الأول: 31 / 32، ونجت M15** (مستند فو�
 | M52 | the card is drawn inside «علاماتي»'s view without its own page (the entry opens nothing) | KILLED | screen › the entry sits in «التقدم» beside «علاماتي», never inside it; it opens the page, and … (+1) |
 | M53 | a retake's counted attempt is not marked | KILLED | screen › a retake lists every attempt and marks the one that counts; a lone status is said onc… |
 | M54 | the required grade of a coming exam is not shown | KILLED | screen › their grades, what is missing, the lowest grade still needed and the dates — the coor… |
+
+---
+
+## 21. BGR7 — التقارير والطباعة والتصدير (منفَّذة)
+
+| البند | القيمة |
+|---|---|
+| Baseline | `9411944fa9eff2fdb20814f7abbb63dde80bab9f` — `origin/main` بعد دمج #827 (BGR4 وBGR5 وBGR6). فرع الجلسة سُحب إليه سحبًا أماميًّا قبل أي تغيير |
+| الفرع | `claude/eager-cray-p9x43v`، بالاستثناء نفسه من تسمية `AGENTS.md` §5 (الجلسة مربوطة بفرع واحد) |
+| النطاق | مسار قراءة جديد `/api/bagrut-reports` (تقرير، وتصدير المركّز)، وقراءة جديدة للمالك `GET /api/owner-bagrut/report`، وقدرة جديدة `bagrut.reports.view` بنسختين جديدتين من مجموعتي الصلاحيات، وتبويب «التقارير» للمركّز و«تقارير الصف» للمربّي، و«تقرير الطبقة» في قسم المالك. **لا كتابة لسجل**: الكتابة الوحيدة الجديدة حدث تدقيق التصدير |
+| تغيير في سلوك المنتج | تبويب جديد في «بجروتي+» للمركّز والمربّي؛ زر «تقرير الطبقة» للمالك. وجدول الصف (BGR3) يقرأ سجلات الطلاب على دفعات متوازية محدودة بدل واحد بعد واحد، بالجواب نفسه |
+
+### 21.1 ما أُضيف
+
+| الملف | الغرض |
+|---|---|
+| `api/src/lib/bagrut/report.js` ← `scopeReport` | التقرير: لكل طالب الإسقاط نفسه الذي تُبنى منه بطاقته (`studentCardView`، BGR6) — الحالة وأسبابها والوحدات وموقف كل مادة ونهائيها والمطلوب فيها، والعلامة المحتسبة في كل استمارة. ثم **عدّ** الطلاب: بالحالة للنطاق ولكل صف، وبالموقف لكل مادة، والامتحانات القادمة ومن ينتظرها. لا حساب على علامة في هذا الملف: الأرقام الوحيدة التي يصنعها أعداد طلاب |
+| `api/src/functions/bagrut-reports.js` | المسار: الجلسة، ثم القدرة، ثم سلطة النطاق الواحدة (`resolveBagrutScope`) قبل قراءة أي طالب. `GET` للتقرير (`onlyClass` و`cards` اختياريان)، و`POST export` للمركّز |
+| `api/src/functions/owner-bagrut.js` ← `GET report` | قراءة المالك (ق3): جلسة مالك وتحقّق حديث، والتقرير نفسه بلا رقم هوية ولا بطاقات |
+| `api/src/lib/bagrut/records.js` ← `readRosterRecords` | سجلات طلاب القائمة على دفعات متوازية محدودة (`READ_CONCURRENCY` = 8)، كل سجل مرة. يستعملها جدول الصف والتقرير وقراءة المالك |
+| `api/src/lib/bagrut/scope.js` | `readScopeRoster` يقرأ وثائق الصفوف ثم كل الطلاب المرشَّحين على دفعات محدودة بدل صف بعد صف، و`currentHomerooms` يقرأ مؤشّرات الصفوف التربوية كذلك (للمركّز وللمالك)، والقرار هو نفسه (`isHomeroomOf`، `isStudentInClass`). `identity` يضيف رقم الهوية للتصدير وحده. `ownerCohortClasses` لقراءة المالك |
+| `api/src/lib/access/{capabilities,route-capabilities,presets}.js` | القدرة `bagrut.reports.view` (تعتمد على `bagrut.grades.view`)، وخريطة المسار، و`bagrut-layer-coordinator@3` و`bagrut-homeroom-teacher@2` (النسخ السابقة كما هي، لا تحمل القدرة) |
+| `src/bagrutScreens/bagrutReportView.ts` | الكلمات والجداول: «يحتاج متابعة» بترتيب الإلحاح، خانة العلامة، ملف Excel، الطباعة، وبطاقات الطلاب للطباعة. **بلا حساب**؛ الحالة غير المعروفة تُكتب «غير محدَّدة» ولا تُخفى |
+| `src/bagrutScreens/BagrutReportView.tsx` | التقرير على الشاشة، للقراءة فقط، مكوّن واحد للمركّز والمربّي والمالك |
+| `src/bagrutScreens/BagrutReports.tsx` | التبويب: طباعة التقرير، تنزيل Excel، «Excel مع أرقام الهوية» للمركّز، طباعة بطاقات الطلاب (صف واحد في كل مرة) |
+| `src/owner/OwnerBagrutReport.tsx` | «تقرير الطبقة» للمالك، حزمة كسولة خاصة لا تُنزَّل قبل فتحه |
+| `scripts/measure-bgr7.mjs` | القياس (§21.3) |
+| الاختبارات | `api/tests/bagrut-reports-bgr7.test.js` (18)، `src/bagrutScreens/bagrut.reports.bgr7.test.tsx` (6)، `src/bagrutScreens/bagrutReportView.bgr7.test.ts` (6)، `src/owner/OwnerBagrutReport.bgr7.test.tsx` (3) |
+| `scripts/mutate-bgr7.mjs` | حملة الطفرات (§21.6) |
+
+**اختبارات قائمة وُسِّعت بالإضافة فقط، ولم يُرخَ منها شيء:**
+
+| الملف | ما تغيّر ولماذا |
+|---|---|
+| `api/tests/tenancy-registry-21g0.test.js` | `bagrut-reports.js` في فئة `bagrutScoped` بدليله: سلطة النطاق، والرفض قبل قراءة القائمة |
+| `api/tests/owner-access-p3a.test.js` | قائمة المجموعات المثبَّتة تضمّ النسختين الجديدتين، والسابقتان «superseded» كما يجري عند كل نسخة جديدة |
+| `src/bagrutScreens/bagrut.acceptance.bgr5.test.tsx` | قائمتا التبويبات المثبَّتتان تضمّان «التقارير» و«تقارير الصف»: تغيير منتج تطلبه هذه المرحلة (§8) |
+| `src/deploymentRecovery.inventory.11d.test.ts` | الحزمة الكسولة الجديدة `owner-bagrut-report` في قائمة الحماية من الحزم القديمة |
+| `src/bagrutScreens/testing/bagrutServer.ts` | خادم الاختبار يعرف المسار الجديد |
+
+### 21.2 المسار والتقرير والشاشات كما نُفِّذت
+
+**من يقرأ ماذا.** السلطة هي سلطة الجدول نفسها: المركّز يقرأ طبقته بعد التحقق بخطوتين (4 ساعات)، والمربّي صفّه وحده. صفّ آخر، أو
+طبقة لمعلّم بلا نطاق، أو `onlyClass` خارج النطاق: `404 BAGRUT_NOT_FOUND` بلا تمييز. جلسة مركّز جديدة بلا تحقق: `403
+BAGRUT_STEP_UP_REQUIRED`. رمز طالب أو مالك أو بلا جلسة: `401`. في وضع الفرض (enforce) يُطلب `bagrut.reports.view`: النسخ السابقة من
+المجموعتين لا تحمله، فحسابها يبقى على ما كان له (الجدول) ولا يقرأ التقارير حتى يرقّيه المالك إلى النسخة الجديدة. القدرة لا تفتح نطاقًا:
+مربٍّ بالنسخة الجديدة ما زال يُرفض على صف غيره وعلى الطبقة وعلى التصدير.
+
+**التقرير.** صف كل طالب مبنيّ من إسقاط بطاقته هو، فالتقرير والبطاقة المطبوعة وشاشة الطالب لا تختلف: اختبار يقارن كل صف ببطاقة الطالب
+من `/api/student-bagrut` وببطاقة المركّز (`results`). وفوق البطاقة شيئان للطاقم فقط: التقدير اليدوي و«يخالف المحسوب». **ليس فيه:**
+ملاحظة الطاقم، من أدخل العلامة، المحاولات المحذوفة، رقم نسخة السجل، ورقم الهوية خارج التصدير. «اليوم» يوم الخادم (UTC، كما في BGR6
+ش4). طبقة بلا قواعد مفعَّلة: `report: null`. خطأ تخزين أو وثيقة لا تُقرأ: `503`، لا تقرير فارغ ولا طالب بلا علامات.
+
+**التصدير برقم الهوية (ق4).** `POST /api/bagrut-reports/export { cohortId }` للمركّز وحده، على طبقته كلها، وبتحقق من **آخر عشر دقائق**.
+يُسجَّل في سجل التدقيق `bagrut.report.exported` (من، أي طبقة، كم صفًّا؛ بلا رقم ولا اسم طالب) **قبل** قراءة أي طالب؛ إن تعذّر التسجيل:
+`503 AUDIT_UNAVAILABLE` ولا يُقرأ طالب. المربّي يطلبه فيُجاب `404` كأي أحد آخر. الجواب هو التقرير نفسه مع `identityNumber` في كل صف،
+بلا بطاقات وبلا `onlyClass`. الشاشات لا تعرض الرقم أبدًا: يذهب إلى ملف Excel فقط.
+
+**قراءة المالك (ق3).** `GET /api/owner-bagrut/report?cohortId=`: جلسة مالك وتحقق حديث (`STEP_UP_REQUIRED` بعد انتهائه). التقرير يساوي
+تقرير المركّز للطبقة نفسها، بلا رقم هوية ولا بطاقات، والصفوف هي الصفوف التربوية الحالية بالقاعدة نفسها (القائمة **و**المؤشّر). قراءة
+فقط؛ التحرير يبقى للمركّز والمربّي. على الشاشة لا يُطلب شيء قبل أن ينقر المالك «تقرير الطبقة».
+
+**الشاشات.** تبويب «التقارير» (المركّز) و«تقارير الصف» (المربّي): الأعداد بالحالة، وجدول الصفوف للطبقة، و«يحتاج متابعة» بترتيب الإلحاح
+(غير ممكن، في خطر، يحتاج قرارًا، ينقصه) مع أعلى علامة مطلوبة والتقدير والأسباب، والامتحانات القادمة ومن ينتظرها، والمواد بالموقف.
+
+| الزر | ما يصنعه |
+|---|---|
+| طباعة التقرير | الملخّص، «يحتاج متابعة»، الامتحانات القادمة، المواد — من iframe مخفيّ (`printReport`)، كل خانة مُهرَّبة. بلا رقم هوية |
+| تنزيل Excel | ستة أقسام: الملخّص، الطلاب مع كل مادة (النهائي رقمًا، وإلا الموقف بكلمات)، العلامات المحتسبة لكل استمارة (العلامة رقمًا، والناقصة بكلمات، والخانة الفارغة فارغة لا صفر)، «يحتاج متابعة»، الامتحانات، المواد. بلا رقم هوية |
+| Excel مع أرقام الهوية | للمركّز: المسار يطلب رمزًا جديدًا إن مرّت عشر دقائق، ثم يُرسل الطلب مرة واحدة. إلغاء الرمز لا يرسل شيئًا ولا يُسجَّل |
+| طباعة بطاقات الطلاب | `cards=1`: بطاقة كل طالب كما يراها هو (المواد، ما ينقص، امتحاناته)، لا التقدير ولا الملاحظة ولا الرقم. للمركّز صفّ واحد يختاره في كل مرة (`onlyClass`) |
+
+### 21.3 القياس، وقرار الفهرس المشتق
+
+**السؤال (§12):** «قائمة "في خطر" لطبقة كاملة في أقل من دقيقة، بقياس؛ والفهرس المشتق إن أثبته القياس».
+
+**الطريقة.** `node scripts/measure-bgr7.mjs` يبني طبقة **وهمية** في الحاوية التي في الذاكرة (أسماء وأرقام تجريبية): لكل طالب خطة من تسع
+مواد ونحو 24 علامة بسحب عشوائي ثابت البذرة، تُدخل كلها عبر مسار السجلات الحقيقي. ثم يطلب تقرير الطبقة من المسار الحقيقي بصفة المركّز،
+وكل قراءة من التخزين مؤخَّرة بزمن ثابت (نموذج زمن: قراءة Blob في المنطقة نفسها عشرات المللي ثواني)، ويعدّ القراءات وذروتها المتزامنة.
+تشغيلان لكل خانة، والجدول يذكر الأبطأ منهما. حجمان: طبقة نموذجية (8 صفوف × 35، مع صفّي الاختبار: 283 طالبًا) و**الحدّ الأقصى** الذي يسمح به
+النظام (40 صفًّا تربويًّا، `MAX_HOMEROOMS`، بـ40 طالبًا: 1523 طالبًا).
+
+| الطبقة | الطلاب | القراءات | زمن كل قراءة | 8 قراءات متزامنة (الحالي) | قراءة واحدة في كل مرة |
+|---|---|---|---|---|---|
+| نموذجية 8 × 35 | 283 | 592 | 0 | 0.14 ث | — |
+| | | | 20 مللي ث | 1.8 ث | 12.1 ث |
+| | | | 50 مللي ث | 4.3 ث | 30.0 ث |
+| | | | 100 مللي ث | 8.3 ث | 59.6 ث |
+| القصوى 40 × 40 | 1523 | 3132 | 0 | 0.44 ث | — |
+| | | | 20 مللي ث | 8.4 ث | 64.4 ث |
+| | | | 50 مللي ث | 20.4 ث | 158.4 ث |
+| | | | **100 مللي ث** | **40.4 ث** | 315.4 ث |
+
+الذروة المقيسة 8 في كل تشغيل متوازٍ و1 في كل تشغيل متتابع. البيانات الوهمية لم تُعطِ طالبًا مستحقًّا (266 «ينقصه» و17 «غير ممكن» للنموذجية؛
+1436 و87 للقصوى)، فقائمة «يحتاج متابعة» فيها كل الطلاب: أكبر قائمة ممكنة.
+
+**ما يُقرأ.** نحو قراءتين لكل طالب (وثيقته وسجله) وقليل ثابت (الطبقة، التحقق، المؤشّرات، الصفوف، القواعد، الإعدادات). الزمن يتبع عدد
+القراءات مقسومًا على 8، فهو خطّي في عدد الطلاب. الحساب نفسه (المحرّك لكل طالب والعدّ) أقل من نصف ثانية للطبقة القصوى.
+
+**قبل وبعد.** النسخة الأولى من هذه المرحلة قرأت مؤشّرات الصفوف ووثائقها صفًّا بعد صف، وطلاب كل صف دفعةً مستقلة. للطبقة النموذجية:
+2199 / 5325 / 10507 مللي ثانية عند 20 / 50 / 100. قراءة المؤشّرات والصفوف والطلاب كلّهم على دفعات محدودة (§21.1) أنزلتها إلى
+1763 / 4258 / 8300، بالجواب نفسه (اختبار يقارن الجواب بحدّ 8 وبحدّ 1).
+
+**القرار: لا فهرس مشتق.** أسوأ حالة يسمح بها النظام، بزمن قراءة متشائم (100 مللي ثانية لكل قراءة، أبطأ بكثير من المعتاد)، تبقى
+تحت الدقيقة، والطبقة النموذجية تحت عشر ثوانٍ. الفهرس المشتق (ملخّص لكل طالب يُكتب مع كل حفظ) يضيف كتابة ثانية لكل حفظ وطريقًا ثانيًا
+للحقيقة يجب أن يبقى مطابقًا للسجل، ويحتاج إعادة بناء عند تغيير القواعد؛ القياس لا يبرّره (§9 «لا بنية للمظهر»). يُعاد النظر فيه إن
+قيس في الإنتاج (BGR8) تقرير طبقة يقترب من الدقيقة. القراءة واحدًا بعد واحد هي ما كان سيعطي دقيقة كاملة للطبقة النموذجية عند 100
+مللي ثانية: الحدّ المتوازي هو ما يحمل القبول.
+
+**حدود القياس.** الزمن هنا نموذج: تأخير ثابت لكل قراءة في الذاكرة، لا شبكة Azure الحقيقية ولا تفاوت أزمانها، ولا يقيس حدود Azure
+Functions (زمن البدء البارد، حدّ الاستجابة). القياس الحقيقي على الإنتاج جزء من BGR8.
+
+### 21.4 ما يثبته
+
+| المتطلب | الاختبار | ما يثبته |
+|---|---|---|
+| التقرير = البطاقة | api › «each row is that student's card…» | كل صف يساوي بطاقة الطالب من `/api/student-bagrut` (الحالة، الأسباب، الوحدات، المواد) ونتائج بطاقة المركّز، والتقدير و«يخالف المحسوب» |
+| لا صفر مصطنع | api › «the grade that counts…»؛ view › «a grade cell…»؛ screen › «the Excel file and the print…» | الاستمارة الناقصة حالة بكلمات؛ لا `gradeMilli: 0` في التقرير؛ خانة Excel الفارغة فارغة |
+| العدّ | api › «the counts are counts of those rows…» | كل عدد يساوي عدّ الصفوف نفسها: بالحالة للطبقة ولكل صف، وبالموقف لكل مادة |
+| الامتحانات | api › «the exams ahead…» | من لا علامة محتسبة له فقط، اليوم وما بعده، بالمطلوب نفسه في بطاقة الطالب؛ في اليوم التالي يخرج موعد الأمس ولو حُذفت العلامة |
+| البطاقات المطبوعة | api › «with `cards`…»؛ screen › «the students' printed cards…» | بطاقة كل طالب في التقرير هي بطاقته من مساره بلا الطبقة واسم الصف، ولا شيء آخر؛ `cards` بقيمة غير `1` لا يضيفها |
+| ما لا يحمله | api › «a report never carries…» | علامات كاشفة (ملاحظة، حقل مزروع في السجل والمحاولة، محاولة محذوفة) لا تظهر في أي جواب؛ قائمة مفاتيح الصف ثابتة؛ لا نسخ (`...`) لشيء مخزَّن في `report.js` |
+| النطاق | api › «a coordinator reads the layer, a homeroom teacher her class only…»، «`onlyClass`…»، «without a session…» | الرفض لكل دور، و`onlyClass` خارج النطاق `404`، وطالب صف خارج الطبقة لا يظهر، وكل طريقة أو فعل آخر `404` |
+| القدرة | api › «in the enforce mode…» | النسخ السابقة `CAPABILITY_DENIED` (والجدول باقٍ لها)، والجديدة تقرأ، والقدرة لا تفتح نطاقًا |
+| التصدير | api › «the layer coordinator, with a second factor of the last 10 minutes…»، «a homeroom teacher…»، «an export that cannot be recorded…»؛ screen › «reads the whole layer; the export…»، «a cancelled code…» | الأرقام في التصدير وحده؛ التسجيل قبل القراءة وبلا قيمة؛ بعد العشر دقائق `403` ثم رمز ثم مرة واحدة؛ فشل التسجيل `503` بلا قراءة؛ الإلغاء لا يرسل ولا يسجّل |
+| المالك | api › «the owner's report is the coordinator's report…»، «a layer without active rules…»؛ owner › الثلاثة | يساوي تقرير المركّز؛ تحقق حديث؛ رموز المعلّم والطالب `401`؛ صف بلا مؤشّر أو أُزيل يخرج؛ لا طلب قبل النقر؛ `401` يُخرج المالك |
+| الفشل المغلق | api › «a storage error or an unreadable document is a 503…» | فشل كل قراءة، وسجل أو قواعد لا تُقرأ: `503` في التقرير وتقرير المربّي وقراءة المالك والجدول |
+| القراءة المتوازية | api › «a layer's records are read a bounded number at a time…» | 43 سجلًّا، كل واحد مرة، والذروة أكثر من 1 ولا تتجاوز 8؛ الجواب بحدّ 1 هو نفسه؛ جدول الصف بالجواب نفسه |
+| للقراءة فقط | api › «reading a report writes nothing…» | التخزين بعد كل القراءات والرفض كما قبلها بايتًا ببايت؛ فحص ساكن: لا كتابة في المسار ولا في `report.js`، وتدقيق واحد فقط، ولا وصول إلى ميزة ذكاء اصطناعي |
+
+هذه مرحلة سلوك جديد لا إصلاح خلل، فلا fail-first فيها (`AGENTS.md` §8). الحملة في §21.6 تثبت أن الاختبارات تمسك.
+
+### 21.5 ما خالفت فيه BGR7 هذه الخطة، وما لم يُفعل
+
+| # | الموضوع | ما نُفِّذ ولماذا |
+|---|---|---|
+| ص1 | «لا قدرة تصدير» (§4.3) | التصدير تحت `bagrut.reports.view` نفسها كما في الخطة. ما يحميه ليس قدرة بل: المركّز وحده، تحقق من عشر دقائق، وتسجيل قبل القراءة |
+| ص2 | القدرة في النسخ السابقة | لم تُضف إلى `@2`/`@1`: نسخة منشورة لا تتغيّر. حساب على نسخة سابقة لا يرى التقارير في وضع الفرض حتى يرقّيه المالك. في وضع المراقبة (observe) لا تُطبَّق القدرة، فيقرأ كلٌّ بحسب نطاقه |
+| ص3 | Excel للمربّي | ملف صفّه بلا أرقام هوية، من التقرير الذي قرأه. ليس تصديرًا للطبقة ولا يُسجَّل، لأنه لا يحمل شيئًا غير ما على شاشته |
+| ص4 | طباعة البطاقات للطبقة | صفّ واحد في كل مرة، لا 1500 بطاقة في طلب واحد |
+| ص5 | ما يقرأه المالك | التقرير فقط، لا بطاقة طالب ولا سجل تغييرات ولا تصدير. طلب المالك لشيء أكثر قرار جديد |
+| ص6 | الفهرس المشتق | لم يُبنَ: القياس لا يبرّره (§21.3) |
+| ص7 | «اليوم» | يوم الخادم بتوقيت UTC، كما في BGR6 ش4 |
+
+### 21.6 إثبات الطفرات
+
+`node scripts/mutate-bgr7.mjs`: كل طفرة تزرع خللًا واحدًا وتشغّل ستة ملفات اختبار (الأربعة الجديدة، و`bagrut-records-bgr3`
+و`bagrut-scope-bgr2` لأن القراءة المتوازية غيّرت `scope.js` و`records.js`)، وتسجّل **كل** اختبار فشل معها.
+
+**التشغيل الأول: 46 / 48 KILLED، وطفرتان نجتا:**
+
+- **«تقرير المالك يحمل أرقام الهوية» بتغيير القائمة وحدها.** مكافئة: القائمة تحمل الرقم داخليًّا، لكن `scopeReport` لا ينسخه إلى الصف إلا
+  حين يُطلب `identity`، فالجواب لا يتغيّر. الطفرة التي تغيّر الاثنين معًا (M33) تُقتل. استُبدلت بطفرة «تقرير طبقة غير موجودة لا يُرفض».
+- **«تقرير المالك يعدّ صفًّا بلا مؤشّره».** ثغرة في الاختبارات لا في الشيفرة: لم يختبر شيءٌ صفًّا تعدّه الطبقة ومؤشّره لا يسمّيها. أُضيف
+  ذلك إلى اختبار «a layer without active rules…»: الصف يخرج من تقرير المالك ومن تقرير المركّز، ويعود حين يعود المؤشّر.
+
+(التشغيل الأول بدأ عرضًا من فحص لملف الحملة، والقياس يعمل في الخلفية بوحدات حُمِّلت قبله. لذلك أُعيدت الحملة كاملة وحدها.)
+
+**النتيجة النهائية: 48 / 48 KILLED**، ولا TIMEOUT، وكل ملف استُعيد بايتًا ببايت (sha256)، و`git status` بعدها لا يذكر إلا هذه الوثيقة.
+العمود الأخير يذكر أول اختبار قاتل، و(+n) عدد الاختبارات الأخرى التي فشلت معه. `api` و`screen` و`view` و`owner` ملفات §21.1،
+و`records` و`scope` اختبارا BGR3 وBGR2.
+
+| # | الخلل المزروع | النتيجة | قتله |
+|---|---|---|---|
+| M1 | the reports ask no capability (the earlier presets read them in the enforce mode) | KILLED | api › in the enforce mode the reports ask their own capability: the earlier presets do not carry… |
+| M2 | the reports ask a capability every earlier preset holds | KILLED | api › in the enforce mode the reports ask their own capability: the earlier presets do not carry… |
+| M3 | `onlyClass` outside the scope is not refused | KILLED | api › `onlyClass` narrows a layer to one of its own classes — never to a class outside the scope |
+| M4 | `onlyClass` is ignored (the whole scope is read) | KILLED | api › `onlyClass` narrows a layer to one of its own classes — never to a class outside the scope (+1) |
+| M5 | a homeroom the cohort lists counts without its pointer | KILLED | api › a layer without active rules answers `report: null`; a homeroom removed by the owner leave… (+1) |
+| M6 | a student of another class is listed in each class of the scope | KILLED | scope › R5 — the coordinator reads the layer only in a session that passed the second factor |
+| M7 | the class's student list is believed without the student's own document | KILLED | scope › the homeroom teacher reads her own class: members by their own documents, as a fixed proje… (+3) |
+| M8 | the export takes the scope from the request (a homeroom teacher exports her class) | KILLED | api › the layer coordinator, with a second factor of the last 10 minutes; recorded before anythi… (+1) |
+| M9 | the export needs only the 4-hour factor, not one of the last ten minutes | KILLED | api › the layer coordinator, with a second factor of the last 10 minutes; recorded before anythi… (+2) |
+| M10 | an export that cannot be recorded happens anyway | KILLED | api › an export that cannot be recorded does not happen: 503, no student read, no number |
+| M11 | the export is not recorded | KILLED | api › the layer coordinator, with a second factor of the last 10 minutes; recorded before anythi… (+2) |
+| M12 | the export is recorded AFTER the students are read (an audit failure leaves the numbers read) | KILLED | api › an export that cannot be recorded does not happen: 503, no student read, no number |
+| M13 | every report carries the identity numbers | KILLED | api › a report never carries the staff note, who entered a grade, a deleted attempt, an identity… (+2) |
+| M14 | the export carries the students' cards | KILLED | api › the layer coordinator, with a second factor of the last 10 minutes; recorded before anythi… |
+| M15 | any value of `cards` adds the cards | KILLED | api › with `cards`, each student's card is exactly what the student's own screen is given — noth… |
+| M16 | a report row carries the staff note | KILLED | api › a report never carries the staff note, who entered a grade, a deleted attempt, an identity… (+2) |
+| M17 | a report row spreads the stored record | KILLED | api › a report never carries the staff note, who entered a grade, a deleted attempt, an identity… (+2) |
+| M18 | the roster view with the identity number is used for every list | KILLED | records › records: each role reads and writes only its own students (+2) |
+| M19 | the disagreement of the estimate is never raised | KILLED | api › each row is that student's card: status, reasons, units, standings, finals and required gr… |
+| M20 | the classes are not counted | KILLED | api › the counts are counts of those rows: by status for the layer and per class, and per subjec… |
+| M21 | a subject's students are not counted | KILLED | api › the counts are counts of those rows: by status for the layer and per class, and per subjec… |
+| M22 | a subject is counted under one standing whatever it is | KILLED | api › the counts are counts of those rows: by status for the layer and per class, and per subjec… |
+| M23 | a recorded grade outside the plan is left out of the grades sheet | KILLED | api › the grade that counts in each questionnaire: a number only when it counts — a missing one … (+1) |
+| M24 | the grades sheet lists every questionnaire of the rules | KILLED | api › the grade that counts in each questionnaire: a number only when it counts — a missing one … |
+| M25 | the magen of a coming exam is dropped | KILLED | api › the exams ahead: who still has no countable grade in each, dated today or later, with what… |
+| M26 | «today» is a fixed day, not the server's | KILLED | api › the exams ahead: who still has no countable grade in each, dated today or later, with what… |
+| M27 | the records of a roster are given to the wrong students | KILLED | api › each row is that student's card: status, reasons, units, standings, finals and required gr… (+5) |
+| M28 | a layer's records are read without a bound | KILLED | api › a layer's records are read a bounded number at a time, each once — and the class table's a… |
+| M29 | a storage error is answered as «no report» | KILLED | api › a storage error or an unreadable document is a 503 — never an empty report, never a studen… |
+| M30 | the answer may be cached | KILLED | api › a coordinator reads the layer, a homeroom teacher her class only; another class, a teacher… (+1) |
+| M31 | the owner's report needs no recent step-up | KILLED | api › the owner's report is the coordinator's report; it needs a recent step-up, and a teacher's… (+1) |
+| M32 | the owner's report of a cohort that does not exist is not refused | KILLED | api › the owner's report is the coordinator's report; it needs a recent step-up, and a teacher's… |
+| M33 | the owner's report carries the identity numbers on its rows | KILLED | api › the owner's report is the coordinator's report; it needs a recent step-up, and a teacher's… |
+| M34 | the owner's report carries the students' cards | KILLED | api › the owner's report is the coordinator's report; it needs a recent step-up, and a teacher's… |
+| M35 | the owner's report counts a homeroom without its pointer | KILLED | api › a layer without active rules answers `report: null`; a homeroom removed by the owner leave… |
+| M36 | the export is sent without the second-factor retry | KILLED | screen › reads the whole layer; the export after the ten minutes asks a fresh code, then the server… (+1) |
+| M37 | the export is offered to the homeroom teacher | KILLED | screen › shows her class only: the counts, «يحتاج متابعة» with the reasons, the subjects — and noth… |
+| M38 | the layer's printed cards are the whole layer, not the chosen class | KILLED | screen › the students' cards of the layer are printed one chosen class at a time |
+| M39 | «يحتاج متابعة» lists the eligible too | KILLED | view › «يحتاج متابعة»: not eligible, the most urgent first, then by class and the server's order;… |
+| M40 | an unknown status is hidden (no words) | KILLED | view › «يحتاج متابعة»: not eligible, the most urgent first, then by class and the server's order;… (+1) |
+| M41 | a missing grade is written as a zero | KILLED | view › a grade cell: the number that counts, or why there is none in words; nothing recorded is e… |
+| M42 | a questionnaire with nothing recorded is a zero | KILLED | view › a grade cell: the number that counts, or why there is none in words; nothing recorded is e… (+1) |
+| M43 | the identity column is added when the numbers came, asked or not | KILLED | view › the Excel file carries an identity column only when asked AND the server sent the numbers;… |
+| M44 | the print carries the identity numbers | KILLED | screen › the Excel file and the print are the server's report: the grade that counts, a missing one… (+1) |
+| M45 | a subject still open is written as its final | KILLED | view › a grade cell: the number that counts, or why there is none in words; nothing recorded is e… |
+| M46 | the owner's report is read before the owner asks | KILLED | owner › nothing is read before the owner asks; then the layer's report — no identity number, no st… (+2) |
+| M47 | the owner's second factor is not asked (the refusal is only an error) | KILLED | owner › after the short window the owner's second factor is asked, then the report is read |
+| M48 | a 401 does not sign the owner out | KILLED | owner › a 401 signs the owner out; a layer without active rules says so |
