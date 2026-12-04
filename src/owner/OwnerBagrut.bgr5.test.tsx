@@ -189,3 +189,77 @@ describe("BGR5 the owner's «بجروتي+» section", () => {
     await waitFor(() => expect(onSignedOut).toHaveBeenCalled());
   });
 });
+
+// BGR9 — «حذف الطبقة» (docs/enterprise-bagrut-bgr-plan.md §23): only an EMPTY layer, its name typed again, with the owner's second
+// factor; a deletion that did not finish is listed and finished from here. The server decides; the button only reflects it.
+const { markDeleting } = createRequire(import.meta.url)("../../api/src/lib/bagrut/cohort-delete.js") as { markDeleting: (container: unknown, id: string, ctx: { iso: string; actor: string }) => Promise<unknown> };
+describe("BGR9 the owner deletes an empty layer", () => {
+  const LABEL = "طبقة تجريبية 2027";
+  const deleteButton = (card: HTMLElement) => within(card).getByRole("button", { name: "حذف الطبقة «" + LABEL + "»" }) as HTMLButtonElement;
+
+  it("only an empty layer, its name typed again; the server deletes it and the list no longer shows it", async () => {
+    const cohortId = ((await fx.own(p, "create", { label: LABEL, graduationYear: 2027 })).jsonBody.cohort as Json).cohortId as string;
+    await fx.own(p, "add-homeroom", { cohortId, classId: "cA" });
+    mount();
+    let card = await screen.findByRole("listitem", { name: LABEL });
+    expect(deleteButton(card).disabled).toBe(true);                                           // a homeroom remains
+    expect(card.textContent).toContain("لحذف الطبقة أزل أولًا صفوفها التربوية ومركّزيها.");
+    await fx.own(p, "remove-homeroom", { cohortId, classId: "cA" });
+    cleanup();
+    mount();
+    card = await screen.findByRole("listitem", { name: LABEL });
+    expect(deleteButton(card).disabled).toBe(false);
+    fireEvent.click(deleteButton(card));
+    const form = screen.getByRole("form", { name: "تأكيد حذف «" + LABEL + "»" });
+    expect(form.textContent).toContain("يبقى سجلّ تغييرات العلامات وسجلّ التدقيق");
+    const confirm = within(form).getByRole("button", { name: "احذف الطبقة نهائيًّا" }) as HTMLButtonElement;
+    expect(confirm.disabled).toBe(true);
+    fireEvent.change(within(form).getByLabelText("اكتب اسم الطبقة للتأكيد"), { target: { value: "طبقة أخرى" } });
+    expect(confirm.disabled).toBe(true);
+    fireEvent.submit(form);                                                                    // Enter in the field: the name still decides
+    await Promise.resolve();
+    expect(posts("delete-cohort")).toEqual([]);
+    fireEvent.click(within(form).getByRole("button", { name: "إلغاء" }));
+    expect(posts("delete-cohort")).toEqual([]);                                                // cancelled: nothing sent
+    expect((await cohorts()).map(c => c.cohortId)).toEqual([cohortId]);
+
+    fireEvent.click(deleteButton(screen.getByRole("listitem", { name: LABEL })));
+    const again = screen.getByRole("form", { name: "تأكيد حذف «" + LABEL + "»" });
+    fireEvent.change(within(again).getByLabelText("اكتب اسم الطبقة للتأكيد"), { target: { value: LABEL + " " } });
+    fireEvent.click(within(again).getByRole("button", { name: "احذف الطبقة نهائيًّا" }));
+    expect(await screen.findByText("حُذفت الطبقة. سجلّ تغييرات علاماتها وسجلّ التدقيق محفوظان.")).toBeTruthy();
+    expect(posts("delete-cohort").map(c => [c.status, c.body])).toEqual([[200, { cohortId, confirmLabel: LABEL }]]);
+    expect(await cohorts()).toEqual([]);
+    await waitFor(() => expect(screen.queryByRole("listitem", { name: LABEL })).toBeNull());
+  });
+
+  it("after the short window the owner's second factor is asked, then the deletion is retried once", async () => {
+    await fx.own(p, "create", { label: LABEL, graduationYear: 2027 });
+    mount();
+    const card = await screen.findByRole("listitem", { name: LABEL });
+    p.clock.t += HOUR;
+    fireEvent.click(deleteButton(card));
+    const form = screen.getByRole("form", { name: "تأكيد حذف «" + LABEL + "»" });
+    fireEvent.change(within(form).getByLabelText("اكتب اسم الطبقة للتأكيد"), { target: { value: LABEL } });
+    fireEvent.click(within(form).getByRole("button", { name: "احذف الطبقة نهائيًّا" }));
+    const prompt = await screen.findByRole("form", { name: "التحقق بخطوتين" });
+    expect((await cohorts()).length).toBe(1);                                                  // nothing deleted before the code
+    fireEvent.change(within(prompt).getByRole("textbox"), { target: { value: "123456" } });
+    fireEvent.click(within(prompt).getByRole("button", { name: "تأكيد" }));
+    expect(await screen.findByText(/حُذفت الطبقة/)).toBeTruthy();
+    expect(posts("delete-cohort").map(c => [c.status, c.code])).toEqual([[403, "STEP_UP_REQUIRED"], [200, ""]]);
+    expect(await cohorts()).toEqual([]);
+  });
+
+  it("a deletion that did not finish is listed, and finished from here", async () => {
+    const cohortId = ((await fx.own(p, "create", { label: LABEL, graduationYear: 2027 })).jsonBody.cohort as Json).cohortId as string;
+    await markDeleting((p.mem as unknown as { container: unknown }).container, cohortId, { iso: new Date(p.clock.t).toISOString(), actor: "owner:test" });
+    mount();
+    const group = await screen.findByRole("group", { name: "طبقات لم يكتمل حذفها" });
+    expect(screen.queryByRole("listitem", { name: LABEL })).toBeNull();                        // hidden from the layers
+    fireEvent.click(within(group).getByRole("button", { name: "أكمل حذف «" + LABEL + "»" }));
+    expect(await screen.findByText(/حُذفت الطبقة/)).toBeTruthy();
+    expect(posts("delete-cohort").map(c => [c.status, c.body])).toEqual([[200, { cohortId, confirmLabel: LABEL }]]);
+    await waitFor(() => expect(screen.queryByRole("group", { name: "طبقات لم يكتمل حذفها" })).toBeNull());
+  });
+});

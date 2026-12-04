@@ -15,6 +15,7 @@ const { readScopeRoster, ownerCohortClasses } = require("../lib/bagrut/scope");
 const { activeRules, readSettings } = require("../lib/bagrut/rulesets");
 const { readRosterRecords } = require("../lib/bagrut/records");
 const { scopeReport, logReportMeasure } = require("../lib/bagrut/report");
+const { readCohortForDeletion, listUnfinishedDeletions, markDeleting, eraseCohort } = require("../lib/bagrut/cohort-delete");
 
 // BGR2 — «بجروتي+»: the OWNER sets up the module (docs/enterprise-bagrut-bgr-plan.md §4.1, §4.2, §4.4). Route: /api/owner-bagrut/{action?}
 // (owner session only; a teacher or student token never reaches it). Nothing of the module exists until the owner creates a cohort.
@@ -35,6 +36,11 @@ const { scopeReport, logReportMeasure } = require("../lib/bagrut/report");
 //   POST remove-coordinator { cohortId, accountId }
 //   POST reset-mfa          { accountId }                 → { enrolmentCode } — removes the account's factor, recovery codes and
 //                                                         step-ups and issues a new code (the recovery path)
+//   POST delete-cohort      { cohortId, confirmLabel }    BGR9 — deletes an EMPTY layer (no homeroom, no coordinator; 409 otherwise),
+//                                                         the layer's name typed again (400 otherwise): its student records, rule sets,
+//                                                         settings and import batches. Its change log and the owner audit are KEPT
+//                                                         (lib/bagrut/cohort-delete.js). A deletion that did not finish is listed by
+//                                                         GET under `unfinished`, and the same request finishes it.
 //
 // Every POST needs a recent second-factor check (step-up) and is recorded in the owner audit log BEFORE it happens (P10-L): if the
 // record cannot be written, nothing changes. A code is never written to the audit log. The module's documents are the only ones
@@ -44,6 +50,7 @@ const CLASS_PREFIX = "platform/classes/";
 const reply = (status, body, extra = {}) => ({ status, headers: { ...NO_STORE, ...extra }, jsonBody: body });
 const bad = (code, error) => reply(400, { ok: false, code, error });
 const COHORT_NOT_FOUND = () => reply(404, { ok: false, code: "BAGRUT_COHORT_NOT_FOUND", error: "الطبقة غير موجودة." });
+const NOT_EMPTY = () => reply(409, { ok: false, code: "BAGRUT_COHORT_NOT_EMPTY", error: "أزل الصفوف التربوية والمركّزين من الطبقة قبل حذفها." });
 
 async function handler(request, deps = {}, obs = null) {
   const nowMs = deps.now ? deps.now() : Date.now();
@@ -73,7 +80,7 @@ async function handler(request, deps = {}, obs = null) {
         }
         out.push({ cohortId: cohort.cohortId, label: cohort.label, graduationYear: cohort.graduationYear, schoolId: cohort.schoolId || null, homerooms, coordinators });
       }
-      return reply(200, { ok: true, cohorts: out });
+      return reply(200, { ok: true, cohorts: out, unfinished: await listUnfinishedDeletions(container) });
     }
     if (method === "GET" && action === "report") {
       // BGR7 — the owner READS a layer's report (owner decision 3). Read only; a recent second-factor check is asked as for a change,
@@ -122,6 +129,24 @@ async function handler(request, deps = {}, obs = null) {
       return await recordOwnerChange(container, { actor, action: "owner.bagrut.mfa-reset", targetType: "teacher-account", targetId: accountId, targetLabel: String(account.username || "") }, async () => {
         const { code } = await issueEnrolment(container, accountId, nowMs, { reset: true });
         return reply(200, { ok: true, accountId, enrolmentCode: code });
+      }, { write });
+    }
+
+    if (action === "delete-cohort") {
+      const cohortId = String(body.cohortId || "");
+      if (!isCohortId(cohortId)) return bad("BAGRUT_COHORT_INVALID", "معرّف الطبقة غير صالح.");
+      const found = await readCohortForDeletion(container, cohortId);
+      if (!found) return COHORT_NOT_FOUND();
+      const { cohort, deleting } = found;
+      if (!deleting && (cohort.homerooms.length || cohort.coordinators.length)) return NOT_EMPTY();
+      if (normalizeCohortLabel(body.confirmLabel) !== cohort.label) return bad("BAGRUT_CONFIRM_MISMATCH", "اكتب اسم الطبقة كما هو لتأكيد الحذف.");
+      return await recordOwnerChange(container, { actor, action: "owner.bagrut.cohort-deleted", targetType: "bagrut-cohort", targetId: cohortId, targetLabel: cohort.label, details: { graduationYear: cohort.graduationYear, resumed: deleting } }, async () => {
+        try { await markDeleting(container, cohortId, { iso, actor }); } catch (e) {
+          if (e && e.code === "BAGRUT_COHORT_NOT_EMPTY") return NOT_EMPTY();   // a homeroom or a coordinator came back meanwhile
+          throw e;
+        }
+        const erased = await eraseCohort(container, cohortId);
+        return reply(200, { ok: true, cohortId, erased });
       }, { write });
     }
 

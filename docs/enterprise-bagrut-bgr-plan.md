@@ -1,4 +1,4 @@
-# BGR — «بجروتي+»: متابعة استحقاق البجروت داخل تدريس+ (وثيقة التصميم وسجل المراحل BGR0–BGR8)
+# BGR — «بجروتي+»: متابعة استحقاق البجروت داخل تدريس+ (وثيقة التصميم وسجل المراحل BGR0–BGR9)
 
 | المرحلة | الحالة | طلب الدمج |
 |---|---|---|
@@ -11,8 +11,9 @@
 | BGR6 — شاشة الطالب «بطاقتي في البجروت» | مدموجة في 2026-12-03 (`9411944f`) (§20) | nassarwafik/ExamBank791381#827 |
 | BGR7 — التقارير والطباعة والتصدير | مدموجة في 2026-12-03 (`09acecd6`) (§21) | nassarwafik/ExamBank791381#828 |
 | BGR8 — التجربة والإطلاق | جزء المستودع مدموج في 2026-12-03 (`ae83cacd`) (§22). التجربة نفسها فعل المالك والمدرسة (`docs/operations-bagrut-pilot.md`) | nassarwafik/ExamBank791381#829 |
+| BGR9 — «حذف الطبقة» للمالك | قيد المراجعة (§23) | يُذكر في §23 |
 
-الجدول التالي رأس مرحلة BGR0 كما كُتب عندها. ما نفّذته كل مرحلة وما خالفت فيه هذه الخطة في قسمها (§15، §16، §17، §18، §19، §20، §21، §22).
+الجدول التالي رأس مرحلة BGR0 كما كُتب عندها. ما نفّذته كل مرحلة وما خالفت فيه هذه الخطة في قسمها (§15، §16، §17، §18، §19، §20، §21، §22، §23).
 
 | البند | القيمة |
 |---|---|
@@ -1847,3 +1848,103 @@ Functions (زمن البدء البارد، حدّ الاستجابة). القي
 لا TIMEOUT، وكل ملف استُعيد بايتًا ببايت (sha256)، و`git status` بعدهما لا يذكر إلا ملفَّي الحملتين. الطفرات الثلاث قتلها:
 BGR2-M5 «the scope decision (bagrut-scope), in every access mode»، وBGR3-M6 وBGR3-M13 اختبارات «entering grades (bagrut-records)».
 الحملات الأخرى (BGR1، BGR4–BGR8) تطابق نصوصها كلها.
+
+## 23. BGR9 — «حذف الطبقة» للمالك (قيد المراجعة)
+
+| البند | القيمة |
+|---|---|
+| Baseline | `origin/main` = `bf6059fd81a3126084487d35aff9a00b4ced15a8` (دمج #831، قرار ق11) |
+| الفرع | `claude/eager-cray-p9x43v` (الاستثناء المسجَّل في رأس الوثيقة) |
+| الطلب | المالك، 2026-12-04: يريد أن يجرّب القسم بطبقة ومربٍّ تجريبيين، ثم يحذف الطبقة التجريبية. اختار من الخيارات المعروضة: زرّ «حذف الطبقة» للمالك وحده، **لطبقة فارغة فقط** (لا صف تربوي ولا مركّز)، بكتابة اسم الطبقة ورمز التحقق بخطوتين؛ تُحذف الطبقة وقواعدها وإعداداتها وملفات الاستيراد وسجلات الطلاب، **ويبقى سجلّ التغييرات** (سجلات تدقيق، 400 يوم) |
+
+قبل هذه المرحلة لم يكن للقسم أي حذف لطبقة: الطبقة تُنشأ وتُعاد تسميتها، والصفوف والمركّزون يُضافون ويُزالون. هذا **حذف يدوي بقرار
+المالك لطبقة بعينها**، لا حذف آلي (ق9 و`AGENTS.md` §10 باقيان): لا يعمل إلا بطلب المالك، بعد خطوته الثانية، وبعد تسجيله في سجل
+تدقيق المالك. هذا القسم هو الخطة التي يطلبها `AGENTS.md` §10 لحذف بيانات.
+
+### 23.1 ما أُضيف
+
+| الملف | الغرض |
+|---|---|
+| `api/src/lib/bagrut/cohort-delete.js` (جديد) | الحذف بخطواته الثلاث (§23.2)، وقائمة الطبقات التي لم يكتمل حذفها |
+| `api/src/functions/owner-bagrut.js` | `POST delete-cohort { cohortId, confirmLabel }`؛ و`GET` يضيف `unfinished` |
+| `src/owner/ownerApi.ts`، `src/owner/OwnerBagrut.tsx` | زر «حذف الطبقة» في بطاقة الطبقة، ونموذج تأكيد باسم الطبقة، وقائمة «طبقات لم يكتمل حذفها» مع «أكمل الحذف» |
+| `api/tests/bagrut-cohort-delete-bgr9.test.js` (6) | المعالجات الحقيقية على حاوية في الذاكرة، بيانات تجريبية فقط |
+| `src/owner/OwnerBagrut.bgr5.test.tsx` (+3) | الواجهة أمام المسار الحقيقي |
+| `scripts/mutate-bgr9.mjs` | حملة الطفرات (§23.5) |
+| `docs/operations-bagrut-pilot.md` §9 | سطر عن حذف طبقة تجريبية |
+
+### 23.2 كيف يُحذف
+
+**الشروط، قبل أي كتابة:** جلسة مالك، وخطوة ثانية حديثة (كل `POST` في المسار)، ومعرّف طبقة صالح لطبقة موجودة (`404` غير ذلك)،
+و**لا صف تربوي ولا مركّز** فيها (`409 BAGRUT_COHORT_NOT_EMPTY`)، و`confirmLabel` يساوي اسم الطبقة بعد التنظيف نفسه الذي يُحفظ به
+الاسم (`400 BAGRUT_CONFIRM_MISMATCH`). ثم يُكتب حدث `owner.bagrut.cohort-deleted` في سجل تدقيق المالك **قبل** الحذف (P10-L): إن لم
+يُكتب، لا يتغيّر شيء (`503 AUDIT_UNAVAILABLE`).
+
+**ثلاث خطوات، كلٌّ منها آمن للتكرار:**
+
+1. **الوسم.** وثيقة الطبقة تصير `status: "deleting"` بكتابة مشروطة، تُرفض إن عاد إليها صف تربوي أو مركّز بين الفحص والكتابة (`409`).
+   كل قارئ في القسم يعدّ الطبقة غير `active` **غائبة** (`validCohort`)، فمن هذه اللحظة لا يقرؤها مسار ولا يكتب فيها، ولا يُضاف إليها شيء.
+2. **المحو.** مستندات الطبقة العاملة فقط: سجلات الطلاب (`students/`)، ومجموعات القواعد (`rulesets/`)، والإعدادات (`settings.json`)،
+   ودفعات الاستيراد (`imports/`)، وأي مؤشر صف تربوي ما زال يسمّيها. كل مجلد يُسرد، وكل اسم يُفحص أنه من المجلد نفسه قبل حذفه.
+   مؤشر يسمّي طبقة أخرى لا يُمسّ.
+3. **وثيقة الطبقة أخيرًا.** حتى ذلك الحين تظهر للمالك في «طبقات لم يكتمل حذفها»، والطلب نفسه (مع الاسم) يُكمل الحذف. يُسجَّل
+   في التدقيق مرة ثانية مع `resumed: true`.
+
+**ما يبقى، دائمًا:** سجلّ تغييرات العلامات (`changes/`) وعلامات «غير مطبَّق» (`void/`) — سجلات تدقيق (D17: 400 يوم، بلا حذف آلي) —
+وسجل تدقيق المالك. **ولا يُمسّ:** صف، أو طالب، أو حساب معلّم، أو عامله الثاني. الطلاب يبقون في صفوفهم، والمعلّمون في حساباتهم.
+
+**اختبار D17 لم يتغيّر.** `api/tests/audit-retention-p9b3.test.js` يمنع أي ملف يحذف من التخزين من أن يسمّي موقع تدقيق. الملف الجديد
+يحذف، فلا يسمّي مجلد بيانات القسم ولا مجلد التغييرات: يأخذ مسارات ما يحذفه من الوحدات التي تملكها (`dataPrefix`، `settingsName`،
+`importsPrefix`)، وليس فيه مساعد لمجلد التغييرات أصلًا. الاختبار يمرّ كما هو.
+
+### 23.3 الواجهة
+
+في بطاقة كل طبقة زر «حذف الطبقة». هو **معطّل** ما دام فيها صف تربوي أو مركّز، وتحته «لحذف الطبقة أزل أولًا صفوفها التربوية ومركّزيها».
+عند الضغط يظهر نموذج يشرح ما يُحذف وما يبقى، وحقل «اكتب اسم الطبقة للتأكيد». زر «احذف الطبقة نهائيًّا» معطّل حتى يطابق المكتوب
+الاسم. إن انتهت نافذة الخطوة الثانية، يُطلب رمز التحقق ثم يُعاد الطلب مرة واحدة، كبقية إجراءات القسم. هذا كله **عرض**: الخادم يفحص
+كل شرط من جديد (`AGENTS.md` §10).
+
+### 23.4 الاختبارات
+
+`api/tests/bagrut-cohort-delete-bgr9.test.js`:
+
+| الاختبار | يثبت |
+|---|---|
+| refused while a homeroom or a coordinator remains, with another name, without a step-up or an audit | كل رفض، ولا يتغيّر شيء في التخزين |
+| deletes the layer's working documents and nothing else | ما حُذف ⊆ المسموح، وسجل التغييرات و`void/` باقيان، والصفوف والطلاب والحسابات كما هي، وحدث التدقيق |
+| the classes can join another layer afterwards | لا مؤشر يبقى يمنع الصف من طبقة جديدة |
+| a deletion that stops half-way | تختفي الطبقة عن كل قارئ، وتُسرد غير مكتملة، والطلب نفسه يكملها |
+| a layer still in use is never erased | المحو يرفض طبقة غير موسومة، والوسم يرفض طبقة غير فارغة |
+| a homeroom added between the owner's check and the mark | السباق: `409`، ولا يُمحى شيء |
+
+والواجهة (`src/owner/OwnerBagrut.bgr5.test.tsx`، 3 اختبارات): الزر معطّل لطبقة مستعملة، والإلغاء لا يرسل شيئًا، والاسم الخطأ لا يرسل،
+والخطوة الثانية تُطلب ثم يُعاد الطلب، والحذف غير المكتمل يُكمَل من الشاشة.
+
+**Fail-first:** غير منطبق. هذه قدرة جديدة، لا إصلاح خلل.
+
+### 23.5 حملة الطفرات
+
+`node scripts/mutate-bgr9.mjs`: **18 / 18 KILLED**، لا TIMEOUT، وكل ملف استُعيد بايتًا ببايت (sha256). الجولة الأولى كانت 17 / 18:
+**M17** (الواجهة ترسل الحذف دون مطابقة الاسم) نجت، لأن الاختبار كان يضغط زرًّا معطّلًا فقط. أُضيف إرسال النموذج بـEnter باسم خطأ،
+فقُتلت، ثم أُعيدت الحملة كلها على الشيفرة النهائية.
+
+| الطفرة | الخلل المزروع | النتيجة | قتلها |
+|---|---|---|---|
+| M1 | the route deletes a layer that still has a homeroom or a coordinator | KILLED | api › refused while a homeroom or a coordinator remains, with another name, without a step-up or… |
+| M2 | the mark accepts a layer that still has a homeroom or a coordinator (the race) | KILLED | api › a layer still in use is never erased, and is not marked while a homeroom or a coordinator … (+1) |
+| M3 | the layer's name is not asked | KILLED | api › refused while a homeroom or a coordinator remains, with another name, without a step-up or… (+1) |
+| M4 | a coordinator still listed does not block the deletion | KILLED | api › refused while a homeroom or a coordinator remains, with another name, without a step-up or… |
+| M5 | the deletion is not recorded in the owner audit before it happens | KILLED | api › refused while a homeroom or a coordinator remains, with another name, without a step-up or… (+2) |
+| M6 | the layer is erased without being marked first | KILLED | api › deletes the layer's working documents and nothing else; the change log, the owner audit, c… (+5) |
+| M7 | the eraser does not check the mark | KILLED | api › a layer still in use is never erased, and is not marked while a homeroom or a coordinator … |
+| M8 | the mark leaves the layer active (readable) while it is erased | KILLED | api › deletes the layer's working documents and nothing else; the change log, the owner audit, c… (+5) |
+| M9 | the whole data folder of the layer is erased, its change log with it | KILLED | api › deletes the layer's working documents and nothing else; the change log, the owner audit, c… (+1) |
+| M10 | every homeroom pointer is removed, another layer's too | KILLED | api › deletes the layer's working documents and nothing else; the change log, the owner audit, c… |
+| M11 | the student records are not erased | KILLED | api › deletes the layer's working documents and nothing else; the change log, the owner audit, c… (+1) |
+| M12 | the settings are not erased | KILLED | api › deletes the layer's working documents and nothing else; the change log, the owner audit, c… |
+| M13 | a pointer naming the layer is left behind | KILLED | api › deletes the layer's working documents and nothing else; the change log, the owner audit, c… |
+| M14 | the cohort document is erased FIRST (an interrupted deletion leaves orphans no one lists) | KILLED | api › hides the layer from every reader, is listed as unfinished, and the same request finishes … |
+| M15 | an unfinished deletion is not listed to the owner | KILLED | api › hides the layer from every reader, is listed as unfinished, and the same request finishes … (+1) |
+| M16 | an unfinished deletion cannot be finished | KILLED | api › hides the layer from every reader, is listed as unfinished, and the same request finishes … (+1) |
+| M17 | the console sends the deletion without the typed name matching | KILLED | ui › only an empty layer, its name typed again; the server deletes it and the list no longer sh… |
+| M18 | the console offers the deletion of a layer in use | KILLED | ui › only an empty layer, its name typed again; the server deletes it and the list no longer sh… |
