@@ -3,7 +3,7 @@ import type { FormEvent } from "react";
 import { IconPlus, IconWarning } from "../icons";
 import {
   ownerBagrutApi, ownerClassesApi, ownerSchoolsApi, ownerTeachersApi,
-  type ApiResult, type BagrutCohort, type ManagedSchool, type ManagedTeacher, type OwnerClass
+  type ApiResult, type BagrutCohort, type BagrutUnfinishedDeletion, type ManagedSchool, type ManagedTeacher, type OwnerClass
 } from "./ownerApi";
 import StepUpPrompt from "./StepUpPrompt";
 import { lazyWithRetry } from "../lazyWithRetry";
@@ -19,6 +19,8 @@ const OwnerBagrutReport = lazy(lazyWithRetry(() => import("./OwnerBagrutReport")
  *   - its homeroom classes: a class of a teacher who has a console account — that teacher becomes the homeroom teacher of its students;
  *   - its coordinators: a console account. Adding one answers a ONE-TIME enrolment code for the coordinator's second factor: it is shown
  *     once, on this screen, and the owner hands it over in person. «إعادة ضبط التحقق بخطوتين» is the recovery path (a new code);
+ *   - BGR9 — «حذف الطبقة»: only an EMPTY layer (no homeroom, no coordinator), its name typed again. Its grades, rules, settings and
+ *     imports are deleted; its change log and the owner's audit log stay. A deletion that did not finish is listed and finished here;
  *   - every change needs a recent second-factor check (asked inline, then retried) and is recorded in the owner's audit log by the
  *     server BEFORE it happens. The server decides everything; a 401 signs the owner out.
  * The access a coordinator or a homeroom teacher needs (the «بجروتي+» presets) is assigned in «الصلاحيات», as for every teacher.
@@ -33,6 +35,7 @@ type Pending = { kind: "homeroom"; cohortId: string; classId: string; label: str
 
 export default function OwnerBagrut({ token, onSignedOut }: { token: string; onSignedOut: () => void }) {
   const [cohorts, setCohorts] = useState<BagrutCohort[] | null>(null);
+  const [unfinished, setUnfinished] = useState<BagrutUnfinishedDeletion[]>([]);
   const [teachers, setTeachers] = useState<ManagedTeacher[]>([]);
   const [schools, setSchools] = useState<ManagedSchool[]>([]);
   const [nonce, setNonce] = useState(0);
@@ -54,6 +57,7 @@ export default function OwnerBagrut({ token, onSignedOut }: { token: string; onS
       if ((!c.ok && c.status === 401) || (!t.ok && t.status === 401)) { onSignedOut(); return; }
       if (!c.ok) { setError(c.error); return; }
       setCohorts(c.data.cohorts);
+      setUnfinished(c.data.unfinished || []);
       if (t.ok) setTeachers(t.data.teachers.filter(x => CONSOLE_ACCOUNT.test(x.accountId)));
       if (s.ok) setSchools(s.data.schools);
     });
@@ -91,6 +95,11 @@ export default function OwnerBagrut({ token, onSignedOut }: { token: string; onS
     else if (p.kind === "coordinator") void send(() => ownerBagrutApi.removeCoordinator(token, p.cohortId, p.accountId), () => { setNotice("أُزيل المركّز من الطبقة."); reload(); });
     else void send(() => ownerBagrutApi.resetMfa(token, p.accountId), d => { setIssued({ name: p.label, code: d.enrolmentCode }); reload(); });
   }
+
+  const deleteCohort = (cohortId: string, confirmLabel: string) => send(() => ownerBagrutApi.deleteCohort(token, cohortId, confirmLabel), () => {
+    setNotice("حُذفت الطبقة. سجلّ تغييرات علاماتها وسجلّ التدقيق محفوظان.");
+    reload();
+  });
 
   const teacherName = (accountId: string) => { const t = teachers.find(x => x.accountId === accountId); return t ? t.displayName : ""; };
   const schoolName = (id: string | null) => { const s = schools.find(x => x.schoolId === id); return s ? s.name : ""; };
@@ -148,6 +157,20 @@ export default function OwnerBagrut({ token, onSignedOut }: { token: string; onS
         </form>
       )}
 
+      {unfinished.length > 0 && (
+        <div className="eb-owner-confirm" role="group" aria-label="طبقات لم يكتمل حذفها">
+          <p>لم يكتمل حذف هذه الطبقات (انقطع الطلب). لا يراها أحد الآن. أكمل الحذف:</p>
+          <ul className="eb-owner-bagrut-list">
+            {unfinished.map(u => (
+              <li key={u.cohortId}>
+                <span><bdi>{u.label}</bdi></span>
+                <button type="button" className="eb-owner-secondary eb-owner-danger" disabled={busy} onClick={() => void deleteCohort(u.cohortId, u.label)} aria-label={"أكمل حذف «" + u.label + "»"}>أكمل الحذف</button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       {cohorts === null && !error && <p className="eb-owner-hint" role="status">جارٍ تحميل الطبقات…</p>}
       {cohorts && cohorts.length === 0 && <p className="eb-owner-hint">لا توجد طبقات بعد. «بجروتي+» لا يظهر لأي معلّم قبل أن تنشئ طبقة وتضيف إليها صفًّا تربويًّا أو مركّزًا.</p>}
       {cohorts && cohorts.length > 0 && (
@@ -160,7 +183,7 @@ export default function OwnerBagrut({ token, onSignedOut }: { token: string; onS
                 if (d.enrolmentCode) setIssued({ name, code: d.enrolmentCode }); else setNotice("أُضيف المركّز. حسابه مسجَّل في التحقق بخطوتين من قبل.");
                 reload();
               })}
-              onAsk={setPending} />
+              onAsk={setPending} onDelete={confirmLabel => deleteCohort(c.cohortId, confirmLabel)} />
           ))}
         </ul>
       )}
@@ -168,10 +191,13 @@ export default function OwnerBagrut({ token, onSignedOut }: { token: string; onS
   );
 }
 
-function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSignedOut, onRename, onAddHomeroom, onAddCoordinator, onAsk }: {
+function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSignedOut, onRename, onAddHomeroom, onAddCoordinator, onAsk, onDelete }: {
   cohort: BagrutCohort; token: string; teachers: ManagedTeacher[]; busy: boolean; school: string; teacherName: (accountId: string) => string; onSignedOut: () => void;
   onRename: (name: string) => void; onAddHomeroom: (classId: string) => void; onAddCoordinator: (accountId: string, name: string) => void; onAsk: (p: Pending) => void;
+  onDelete: (confirmLabel: string) => void;
 }) {
+  const [deleting, setDeleting] = useState(false);
+  const [typed, setTyped] = useState("");
   const [renaming, setRenaming] = useState(false);
   const [reading, setReading] = useState(false);
   const [name, setName] = useState(cohort.label);
@@ -196,6 +222,7 @@ function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSign
   const free = (classes || []).filter(k => !taken.has(k.classId));
   const candidates = teachers.filter(t => !cohort.coordinators.some(c => c.accountId === t.accountId));
   const who = "«" + cohort.label + "»";
+  const empty = cohort.homerooms.length === 0 && cohort.coordinators.length === 0;
 
   return (
     <li className="eb-owner-teacher" aria-label={cohort.label}>
@@ -216,7 +243,21 @@ function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSign
         <div className="eb-owner-actions">
           <button type="button" className="eb-owner-secondary" disabled={busy} onClick={() => setRenaming(true)}>تعديل الاسم</button>
           {!reading && <button type="button" className="eb-owner-secondary" onClick={() => setReading(true)} aria-label={"تقرير الطبقة " + who}>تقرير الطبقة</button>}
+          {!deleting && <button type="button" className="eb-owner-secondary eb-owner-danger" disabled={busy || !empty} onClick={() => { setTyped(""); setDeleting(true); }} aria-label={"حذف الطبقة " + who}>حذف الطبقة</button>}
         </div>
+      )}
+      {!empty && !deleting && <p className="eb-owner-hint">لحذف الطبقة أزل أولًا صفوفها التربوية ومركّزيها.</p>}
+      {deleting && empty && (
+        <form className="eb-owner-confirm" aria-label={"تأكيد حذف " + who} onSubmit={e => { e.preventDefault(); if (!busy && typed.trim() === cohort.label) { onDelete(typed.trim()); setDeleting(false); } }}>
+          <p>حذف {who} نهائيًّا: تُحذف علامات طلابها في «بجروتي+» وقواعدها وإعداداتها وملفات الاستيراد، ولا يمكن التراجع. يبقى سجلّ تغييرات العلامات وسجلّ التدقيق. الطلاب والصفوف والمعلّمون لا يتأثرون.</p>
+          <label className="auth-field"><span>اكتب اسم الطبقة للتأكيد</span>
+            <div className="auth-input"><input type="text" value={typed} onChange={e => setTyped(e.target.value)} maxLength={80} autoComplete="off" /></div>
+          </label>
+          <div className="eb-owner-actions">
+            <button type="submit" className="eb-owner-secondary eb-owner-danger" disabled={busy || typed.trim() !== cohort.label}>احذف الطبقة نهائيًّا</button>
+            <button type="button" className="eb-owner-secondary" onClick={() => setDeleting(false)}>إلغاء</button>
+          </div>
+        </form>
       )}
       {reading && (
         <Suspense fallback={<p className="eb-owner-hint" role="status">جارٍ تحميل التقرير…</p>}>

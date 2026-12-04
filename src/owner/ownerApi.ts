@@ -458,10 +458,12 @@ export const ownerDashboardApi = {
 export type BagrutCohortHomeroom = { classId: string; name: string; teacherId: string; missing: boolean };
 export type BagrutCohortCoordinator = { accountId: string; username: string; displayName: string; enrolled: boolean };
 export type BagrutCohort = { cohortId: string; label: string; graduationYear: number; schoolId: string | null; homerooms: BagrutCohortHomeroom[]; coordinators: BagrutCohortCoordinator[] };
+/** BGR9 — a layer whose deletion started and did not finish: hidden from every reader until the owner finishes it. */
+export type BagrutUnfinishedDeletion = { cohortId: string; label: string; graduationYear: number };
 export type OwnerBagrutReport = { ok: true; cohort: { cohortId: string; label: string; graduationYear: number }; ruleSetId: string | null; report: BagrutReport | null };
 const bagrutPost = <T>(token: string, action: string, body: unknown) => call<T>("/api/owner-bagrut/" + action, { method: "POST", token, body });
 export const ownerBagrutApi = {
-  list: (token: string) => call<{ ok: true; cohorts: BagrutCohort[] }>("/api/owner-bagrut", { token }),
+  list: (token: string) => call<{ ok: true; cohorts: BagrutCohort[]; unfinished?: BagrutUnfinishedDeletion[] }>("/api/owner-bagrut", { token }),
   create: (token: string, body: { label: string; graduationYear: number; schoolId?: string }) => bagrutPost<{ ok: true; cohort: BagrutCohort }>(token, "create", body),
   rename: (token: string, cohortId: string, label: string) => bagrutPost<{ ok: true; cohortId: string; label: string }>(token, "rename", { cohortId, label }),
   addHomeroom: (token: string, cohortId: string, classId: string) => bagrutPost<{ ok: true }>(token, "add-homeroom", { cohortId, classId }),
@@ -469,6 +471,8 @@ export const ownerBagrutApi = {
   addCoordinator: (token: string, cohortId: string, accountId: string) => bagrutPost<{ ok: true; enrolmentCode: string | null }>(token, "add-coordinator", { cohortId, accountId }),
   removeCoordinator: (token: string, cohortId: string, accountId: string) => bagrutPost<{ ok: true }>(token, "remove-coordinator", { cohortId, accountId }),
   resetMfa: (token: string, accountId: string) => bagrutPost<{ ok: true; enrolmentCode: string }>(token, "reset-mfa", { accountId }),
+  // BGR9 — deletes an EMPTY layer (the server refuses one with a homeroom or a coordinator, and a name that is not the layer's).
+  deleteCohort: (token: string, cohortId: string, confirmLabel: string) => bagrutPost<{ ok: true; cohortId: string }>(token, "delete-cohort", { cohortId, confirmLabel }),
   /** BGR7 — the layer's report, read only (owner decision 3): a recent second-factor check; no identity number, no staff note. */
   report: (token: string, cohortId: string) => call<OwnerBagrutReport>("/api/owner-bagrut/report?" + new URLSearchParams({ cohortId }).toString(), { token })
 };
