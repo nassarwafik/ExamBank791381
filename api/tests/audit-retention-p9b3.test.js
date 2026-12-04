@@ -17,7 +17,8 @@ const walk = dir => !existsSync(dir) ? [] : readdirSync(dir, { withFileTypes: tr
 const DELETES = /\b(deleteBlob|deleteBlobConditional|deleteIfExists)\s*\(|\.delete\s*\(\s*\)|\bunlink(Sync)?\s*\(|\brmSync\s*\(/;
 // an audit LOCATION (the prefixes or their paths); importing the writer to record events is not one
 // Tadris+ O4 — the per-teacher pointers under platform/audit-index/ are audit records too (docs/enterprise-teacher-activity-log-o4.md).
-const AUDIT = /AUDIT_PREFIX|AUDIT_INDEX_PREFIX|platform\/audit\/|platform\/audit-index\/|platform\/owner-audit\//;
+// BGR3 — the «بجروتي+» change documents are audit records too (docs/enterprise-bagrut-bgr-plan.md §4.6): BAGRUT_CHANGES names their prefix.
+const AUDIT = /AUDIT_PREFIX|AUDIT_INDEX_PREFIX|platform\/audit\/|platform\/audit-index\/|platform\/owner-audit\/|BAGRUT_CHANGES|bagrut\/data/;
 // the platform's code and its operational scripts; certification tooling is not the platform (the `check-*` browser gates delete
 // their own output folder and read in-memory test audits, the `mutate-*` campaigns name the prefixes inside planted defects)
 const TOOLING = /[\\/]scripts[\\/](check-[^\\/]+|mutate-[^\\/]+)$/;

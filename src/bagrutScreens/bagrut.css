@@ -1,0 +1,123 @@
+/* BGR5 — «بجروتي+»: the coordinator's and the homeroom teacher's screens. Tokens only. Every state is written in words; colour only
+   repeats it. Tables scroll sideways inside their own region (the page never overflows) and keep the student column in view. */
+.eb-bg-page{ display:flex; flex-direction:column; gap:var(--eb-space-3); min-width:0; }
+.eb-bg-door{ margin:0; }
+.eb-bg-state{ display:flex; flex-direction:column; align-items:flex-start; gap:var(--eb-space-3); padding:var(--eb-space-4); border:1px solid var(--eb-line); border-radius:var(--eb-r); background:var(--eb-surface); }
+.eb-bg-state h2, .eb-bg-state p{ margin:0; }
+.eb-bg-section{ display:flex; flex-direction:column; gap:var(--eb-space-3); min-width:0; padding:var(--eb-space-4); border:1px solid var(--eb-line); border-radius:var(--eb-r); background:var(--eb-surface); }
+.eb-bg-section h3, .eb-bg-section h4, .eb-bg-section p{ margin:0; }
+.eb-bg-tools, .eb-bg-actions{ display:flex; flex-wrap:wrap; align-items:flex-end; gap:var(--eb-space-2) var(--eb-space-3); }
+.eb-bg-actions{ align-items:center; }
+.eb-bg-field{ display:flex; flex-direction:column; gap:var(--eb-space-1); min-width:0; }
+.eb-bg-field.is-inline{ flex:0 0 auto; inline-size:min(100%, 240px); }
+.eb-bg-field input, .eb-bg-field select, .eb-bg-field textarea{ min-height:40px; max-width:100%; }
+/* The fields of the module look like the kit's: its own border, radius and focus ring. A native <select> keeps its native list. */
+.eb-bg-field :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea), .eb-bg-input{
+  box-sizing:border-box; padding-block:var(--eb-space-1); padding-inline:var(--eb-space-3);
+  border:1px solid var(--eb-border-strong); border-radius:var(--eb-r-sm); background-color:var(--eb-surface); color:var(--eb-text);
+  font:inherit; font-size:var(--eb-fs-14); line-height:var(--eb-lh-tight);
+}
+.eb-bg-field :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea):hover, .eb-bg-input:hover{ border-color:var(--eb-primary); }
+.eb-bg-field :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea):focus-visible, .eb-bg-input:focus-visible{ outline:var(--eb-focus-ring); outline-offset:var(--eb-focus-offset); border-color:var(--eb-primary); }
+.eb-bg-field :is(input, select, textarea):disabled, .eb-bg-input:disabled{ cursor:not-allowed; opacity:.65; background-color:var(--eb-surface-2); }
+.eb-bg-field textarea{ min-height:5em; }
+.eb-bg-hint{ margin:0; font-size:var(--eb-fs-12); color:var(--eb-muted); }
+.eb-bg-error{ margin:0; color:var(--eb-danger-tx); }
+.eb-bg-warning{ margin:0; color:var(--eb-warn-tx); }
+.eb-bg-done{ margin:0; color:var(--eb-success-tx); font-weight:var(--eb-fw-bold); }
+.eb-bg-error ul, .eb-bg-warning ul{ margin:var(--eb-space-1) 0 0; padding-inline-start:var(--eb-space-4); }
+.eb-bg-link{ border:0; background:none; padding:var(--eb-space-1); color:inherit; text-decoration:underline; cursor:pointer; font:inherit; min-height:32px; }
+.eb-bg-link.is-danger{ color:var(--eb-danger-tx); }
+.eb-bg-check{ display:inline-flex; align-items:center; gap:var(--eb-space-1); min-height:32px; }
+.eb-bg-checks{ display:flex; flex-wrap:wrap; gap:var(--eb-space-1) var(--eb-space-4); margin:0; padding:var(--eb-space-2) var(--eb-space-3); border:1px solid var(--eb-line); border-radius:var(--eb-r); }
+.eb-bg-checks label{ display:inline-flex; align-items:center; gap:var(--eb-space-1); min-height:32px; }
+
+/* Tables */
+.eb-bg-table-wrap, .eb-bg-dashboard, .eb-bg-changes, .eb-bg-rules, .eb-bg-import, .eb-bg-editor{ display:flex; flex-direction:column; gap:var(--eb-space-3); min-width:0; }
+.eb-bg-scroll{ max-width:100%; overflow-x:auto; border:1px solid var(--eb-line); border-radius:var(--eb-r); }
+.eb-bg-table{ border-collapse:separate; border-spacing:0; min-width:100%; font-variant-numeric:tabular-nums; }
+.eb-bg-table th, .eb-bg-table td{ padding:var(--eb-space-2) var(--eb-space-3); border-block-end:1px solid var(--eb-line); border-inline-start:1px solid var(--eb-line); text-align:center; white-space:nowrap; background:var(--eb-surface); }
+.eb-bg-table thead th{ background:var(--eb-surface-2); font-weight:var(--eb-fw-bold); }
+.eb-bg-table.is-changes td, .eb-bg-table.is-rules td{ white-space:normal; text-align:start; }
+.eb-bg-table tr.is-void td{ color:var(--eb-muted); }
+.eb-bg-sticky{ position:sticky; inset-inline-start:0; z-index:1; text-align:start; }
+.eb-bg-weight{ display:block; font-size:var(--eb-fs-12); font-weight:var(--eb-fw-medium); color:var(--eb-muted); }
+.eb-bg-student{ border:0; background:none; padding:var(--eb-space-1) 0; color:inherit; font:inherit; font-weight:var(--eb-fw-medium); text-decoration:underline; cursor:pointer; text-align:start; min-height:32px; }
+.eb-bg-cell.is-ok{ color:var(--eb-success-tx); font-weight:var(--eb-fw-bold); }
+.eb-bg-cell.is-fail{ color:var(--eb-danger-tx); font-weight:var(--eb-fw-bold); }
+.eb-bg-cell.is-open, .eb-bg-cell.is-attention{ color:var(--eb-warn-tx); }
+.eb-bg-cell.is-final{ background:var(--eb-surface-2); }
+.eb-bg-cell.is-required{ white-space:normal; min-width:10em; }
+.eb-bg-cell.is-edit{ min-width:6.5em; }
+.eb-bg-cell.is-dirty{ box-shadow:inset 0 0 0 2px var(--eb-line-2); }
+.eb-bg-cell.is-invalid{ box-shadow:inset 0 0 0 2px var(--eb-danger-tx); }
+.eb-bg-cell-note{ display:block; font-size:var(--eb-fs-12); font-weight:var(--eb-fw-medium); color:var(--eb-muted); }
+.eb-bg-cell-note.is-error{ color:var(--eb-danger-tx); }
+.eb-bg-input{ inline-size:5em; min-height:36px; padding-inline:var(--eb-space-1); text-align:center; }
+.eb-bg-input.is-magen{ display:block; margin:var(--eb-space-1) auto 0; }
+.eb-bg-savebar{ position:sticky; inset-block-start:var(--eb-topbar-h, 0px); z-index:2; display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-2); padding:var(--eb-space-2) var(--eb-space-3); border:1px solid var(--eb-line-2); border-radius:var(--eb-r); background:var(--eb-surface-2); }
+.eb-bg-savebar p{ margin:0; flex:1 1 260px; }
+
+/* The dashboard */
+.eb-bg-counts{ list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:var(--eb-space-2); }
+.eb-bg-counts li{ display:flex; flex-direction:column; gap:var(--eb-space-1); min-width:8em; padding:var(--eb-space-2) var(--eb-space-3); border:1px solid var(--eb-line); border-radius:var(--eb-r); background:var(--eb-surface); }
+.eb-bg-counts strong{ font-size:var(--eb-fs-16); }
+.eb-bg-counts li.is-success strong{ color:var(--eb-success-tx); }
+.eb-bg-counts li.is-warn strong{ color:var(--eb-warn-tx); }
+.eb-bg-counts li.is-danger strong{ color:var(--eb-danger-tx); }
+.eb-bg-people, .eb-bg-sets, .eb-bg-components, .eb-bg-attempts, .eb-bg-history, .eb-bg-findings{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:var(--eb-space-1); }
+.eb-bg-people li, .eb-bg-sets li, .eb-bg-components li, .eb-bg-attempts li{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-2) var(--eb-space-3); padding:var(--eb-space-1) 0; border-block-end:1px solid var(--eb-line); }
+.eb-bg-people-reason{ flex:1 1 100%; font-size:var(--eb-fs-12); color:var(--eb-muted); }
+.eb-bg-findings li, .eb-bg-history li{ padding:var(--eb-space-1) 0; border-block-end:1px solid var(--eb-line); overflow-wrap:anywhere; }
+.eb-bg-history li{ display:flex; flex-direction:column; gap:2px; }
+.eb-bg-history-when{ font-size:var(--eb-fs-12); color:var(--eb-muted); }
+
+/* The student's card */
+.eb-bg-card{ display:flex; flex-direction:column; gap:var(--eb-space-3); min-width:0; }
+.eb-bg-card-head{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-2) var(--eb-space-3); }
+.eb-bg-card-head h2{ margin:0; font-size:var(--eb-fs-16); }
+.eb-bg-identity{ color:var(--eb-muted); }
+.eb-bg-reasons{ margin:0; padding-inline-start:var(--eb-space-4); }
+.eb-bg-subject{ display:flex; flex-direction:column; gap:var(--eb-space-2); padding-block:var(--eb-space-2); border-block-start:1px solid var(--eb-line); min-width:0; }
+.eb-bg-subject h4{ display:flex; flex-wrap:wrap; align-items:baseline; gap:var(--eb-space-2); }
+.eb-bg-subject h4 .eb-bg-weight{ display:inline; }
+.eb-bg-parts{ width:100%; border-collapse:collapse; }
+.eb-bg-parts th, .eb-bg-parts td{ padding:var(--eb-space-2); border-block-end:1px solid var(--eb-line); text-align:start; vertical-align:top; }
+.eb-bg-parts tbody th{ font-weight:var(--eb-fw-medium); overflow-wrap:anywhere; }
+.eb-bg-attempt-form{ display:flex; flex-wrap:wrap; align-items:flex-end; gap:var(--eb-space-2) var(--eb-space-3); padding:var(--eb-space-3); border:1px solid var(--eb-line-2); border-radius:var(--eb-r); background:var(--eb-surface-2); }
+.eb-bg-attempt-form strong{ flex:1 1 100%; }
+
+/* Rules */
+.eb-bg-part{ display:inline-block; margin-inline-end:var(--eb-space-3); }
+.eb-bg-track{ display:flex; flex-direction:column; gap:var(--eb-space-2); margin:0; padding:var(--eb-space-3); border:1px solid var(--eb-line); border-radius:var(--eb-r); min-width:0; }
+.eb-bg-slot{ display:flex; flex-wrap:wrap; align-items:flex-end; gap:var(--eb-space-2) var(--eb-space-3); padding-block:var(--eb-space-2); border-block-start:1px solid var(--eb-line); }
+.eb-bg-slot details{ flex:1 1 280px; }
+
+/* The second factor */
+.eb-bg-factor{ display:flex; flex-direction:column; gap:var(--eb-space-3); max-width:520px; padding:var(--eb-space-4); border:1px solid var(--eb-line); border-radius:var(--eb-r); background:var(--eb-surface); }
+.eb-bg-factor h2{ margin:0; font-size:var(--eb-fs-16); }
+.eb-bg-factor-form{ display:flex; flex-direction:column; gap:var(--eb-space-3); min-width:0; }
+.eb-bg-factor-intro{ margin:0; }
+.eb-bg-qr{ margin:0 auto; width:min(220px, 100%); padding:var(--eb-space-2); background:var(--eb-surface); border:1px solid var(--eb-line); border-radius:var(--eb-r); }
+.eb-bg-qr svg{ display:block; width:100%; height:auto; }
+.eb-bg-qr-ground{ fill:var(--eb-surface); }
+.eb-bg-qr-ink{ fill:var(--eb-ink); }
+.eb-bg-recovery{ margin:0; padding-inline-start:var(--eb-space-4); display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:var(--eb-space-1) var(--eb-space-4); }
+
+@media (max-width: 640px){
+  .eb-bg-section, .eb-bg-factor{ padding:var(--eb-space-3); }
+  .eb-bg-field.is-inline{ flex:1 1 auto; inline-size:100%; }
+  .eb-bg-recovery{ grid-template-columns:1fr; }
+  .eb-bg-parts thead{ display:none; }
+  .eb-bg-parts tr{ display:flex; flex-direction:column; gap:var(--eb-space-1); padding-block:var(--eb-space-2); border-block-end:1px solid var(--eb-line); }
+  .eb-bg-parts th, .eb-bg-parts td{ border:0; padding:0; }
+}
+@media (pointer: coarse){
+  .eb-bg-link, .eb-bg-student, .eb-bg-check, .eb-bg-checks label{ min-height:44px; }
+  .eb-bg-input{ min-height:44px; }
+}
+
+/* BGR7 — the reports tab: the actions above, the report below; the students waiting for an exam listed in their cell. */
+.eb-bg-reports, .eb-bg-report{ display:flex; flex-direction:column; gap:var(--eb-space-3); min-width:0; }
+.eb-bg-exam-students{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px; }
+.eb-bg-exam-students li{ overflow-wrap:anywhere; }

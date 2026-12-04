@@ -26,6 +26,8 @@ const TeacherGamesPage = lazy(lazyWithRetry(() => import("./games/TeacherGamesPa
 const TeacherMessagesPage = lazy(lazyWithRetry(() => import("./messages/TeacherMessagesPage"), "teacher-messages"));
 // Phase 14B — the Review Inbox («مراجعات النشر»): a global workflow page for the reviewer / approver / publisher, lazy like every teacher page.
 const ReviewInboxPage = lazy(lazyWithRetry(() => import("./governance/ReviewInboxPage"), "teacher-review-inbox"));
+// BGR5 — «بجروتي+» (the coordinator's and the homeroom teacher's screens) is its own lazy chunk; only the tiny scope probe is in this bundle.
+const BagrutPage = lazy(lazyWithRetry(() => import("./bagrutScreens/BagrutPage"), "teacher-bagrut"));
 // Structured Exam Builder (Phase 2) — code-split so it only loads when a teacher opens it.
 const StructuredExamBuilder = lazy(lazyWithRetry(() => import("./StructuredExamBuilder"), "structured-exam-builder"));
 const SmartStructuredExamImportWizard = lazy(lazyWithRetry(() => import("./SmartStructuredExamImportWizard"), "smart-structured-import"));
@@ -70,6 +72,7 @@ import { IconUser, IconLock, IconWarning, IconChevronDown, IconImage, IconSparkl
 import BrandMark from "./ui/BrandMark";
 import TeacherAppShell from "./shell/TeacherAppShell";
 import { parseTeacherAccess, type TeacherAccessView } from "./shell/teacherAccess";
+import { useBagrutEntry } from "./bagrutScreens/bagrutEntry";
 import { TeacherAccessContext } from "./shell/teacherAccessContext";   // Tadris+ P8-B1
 import { parseTeacherTrial, type TeacherTrialView } from "./shell/TrialNotice";
 import { parseSchoolIdentity, SCHOOL_LOGO_URL, type SchoolIdentity } from "./shell/schoolIdentity";
@@ -644,7 +647,8 @@ function App() {
       "learning" |
       "games" |
       "messages" |
-      "reviews"
+      "reviews" |
+      "bagrut"
     >(
       // Phase L.2 — a Learning Materials link (#/learning/…) opens that page; everything else starts on the welcome page (TeacherHome).
       () => (isLearningLocation() ? "learning" : "home")
@@ -802,6 +806,7 @@ function App() {
     if (id === "games") { setTeacherView("games"); return; }
     if (id === "messages") { setTeacherView("messages"); return; }
     if (id === "reviews") { setTeacherView("reviews"); return; }          // 14B — Review Inbox («مراجعات النشر»)
+    if (id === "bagrut") { setTeacherView("bagrut"); return; }            // BGR5 — «بجروتي+»
     if (id === "projects") { goToProjects(""); return; }
     if (id === "reports") { setTeacherView("reports"); return; }
     if (id === "import") { setTeacherView("import"); return; }
@@ -928,6 +933,8 @@ function App() {
   // A failed refresh keeps the last-good badge; a 401 follows the established teacher path (apiRequest → logout).
   const [messageUnread, setMessageUnread] = useState<{ total: number; capped: boolean }>({ total: 0, capped: false });
   const [messageUnreadNonce, setMessageUnreadNonce] = useState(0);
+  // BGR5 — whether this teacher has a scope in «بجروتي+» (one quiet request per session; presentation only).
+  const bagrutEntry = useBagrutEntry(token, sessionValidated && sessionRole === "teacher");
   const teacherSessionReady = sessionValidated && !!token && sessionRole === "teacher";
   // 21E.1 slice 2 — once a teacher session is validated, warm the confirmation dialog on idle (no initial-bundle growth; a failed
   // prefetch is silent and never reloads — see prefetchConfirmDialog).
@@ -6018,6 +6025,7 @@ function App() {
       onRetryAccess={() => setTeacherAccessNonce(n => n + 1)}
       trial={teacherTrial}
       school={schoolBadge}
+      bagrut={bagrutEntry}
     >
       {confirmDialog}
       <TeacherAccessContext.Provider value={teacherAccess}>{/* Tadris+ P8-B1 — the tools inside each page follow the teacher's access */}
@@ -6126,6 +6134,12 @@ function App() {
       {teacherView === "reviews" && (
         <Suspense fallback={<p className="eb-muted" role="status">جارٍ التحميل...</p>}>
           <ReviewInboxPage token={token} />
+        </Suspense>
+      )}
+
+      {teacherView === "bagrut" && (
+        <Suspense fallback={<p className="eb-muted" role="status">جارٍ التحميل...</p>}>
+          <BagrutPage token={token} />
         </Suspense>
       )}
 

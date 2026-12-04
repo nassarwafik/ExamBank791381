@@ -443,3 +443,7 @@
 /* Owner teacher dashboard — «لوحة البيانات» in each row of the teachers table (the page itself: ownerDashboard.css, lazy) */
 .eb-owner-teacher-dash { white-space: nowrap; }
 .eb-owner-dash-open { display: inline-flex; align-items: center; gap: var(--eb-space-2); white-space: nowrap; }
+
+/* BGR5 — «بجروتي+» (#/owner/bagrut): the homeroom classes and the coordinators of a layer */
+.eb-owner-bagrut-list { list-style: none; margin: 0; padding: 0; width: 100%; display: flex; flex-direction: column; }
+.eb-owner-bagrut-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--eb-space-2) var(--eb-space-3); padding: var(--eb-space-2) 0; border-block-end: 1px solid var(--eb-line); }

@@ -3,6 +3,8 @@
 // the browser side of the session). It is never mixed with the teacher / student token, and those are never sent here.
 // The server is the only authority: these helpers just carry the request and map the answer to a typed result.
 
+import type { BagrutReport } from "../bagrutScreens/bagrutApi";
+
 export const OWNER_TOKEN_KEY = "tadrisOwnerToken";
 
 export type OwnerProfile = { accountId: string; username: string; displayName: string };
@@ -449,4 +451,24 @@ export const ownerDashboardApi = {
     if (classId) params.set("classId", classId);
     return call<DashboardProgress>("/api/owner-teacher-dashboard?" + params.toString(), { token });
   }
+};
+
+// BGR5 — «بجروتي+» in the Owner Console (/api/owner-bagrut, BGR2): the layers (cohorts), their homeroom classes and their coordinators.
+// The owner sets the module up; BGR7: the owner READS a layer's report on request (owner decision 3), never edits. An enrolment code is answered ONCE (null: the account is already enrolled).
+export type BagrutCohortHomeroom = { classId: string; name: string; teacherId: string; missing: boolean };
+export type BagrutCohortCoordinator = { accountId: string; username: string; displayName: string; enrolled: boolean };
+export type BagrutCohort = { cohortId: string; label: string; graduationYear: number; schoolId: string | null; homerooms: BagrutCohortHomeroom[]; coordinators: BagrutCohortCoordinator[] };
+export type OwnerBagrutReport = { ok: true; cohort: { cohortId: string; label: string; graduationYear: number }; ruleSetId: string | null; report: BagrutReport | null };
+const bagrutPost = <T>(token: string, action: string, body: unknown) => call<T>("/api/owner-bagrut/" + action, { method: "POST", token, body });
+export const ownerBagrutApi = {
+  list: (token: string) => call<{ ok: true; cohorts: BagrutCohort[] }>("/api/owner-bagrut", { token }),
+  create: (token: string, body: { label: string; graduationYear: number; schoolId?: string }) => bagrutPost<{ ok: true; cohort: BagrutCohort }>(token, "create", body),
+  rename: (token: string, cohortId: string, label: string) => bagrutPost<{ ok: true; cohortId: string; label: string }>(token, "rename", { cohortId, label }),
+  addHomeroom: (token: string, cohortId: string, classId: string) => bagrutPost<{ ok: true }>(token, "add-homeroom", { cohortId, classId }),
+  removeHomeroom: (token: string, cohortId: string, classId: string) => bagrutPost<{ ok: true }>(token, "remove-homeroom", { cohortId, classId }),
+  addCoordinator: (token: string, cohortId: string, accountId: string) => bagrutPost<{ ok: true; enrolmentCode: string | null }>(token, "add-coordinator", { cohortId, accountId }),
+  removeCoordinator: (token: string, cohortId: string, accountId: string) => bagrutPost<{ ok: true }>(token, "remove-coordinator", { cohortId, accountId }),
+  resetMfa: (token: string, accountId: string) => bagrutPost<{ ok: true; enrolmentCode: string }>(token, "reset-mfa", { accountId }),
+  /** BGR7 — the layer's report, read only (owner decision 3): a recent second-factor check; no identity number, no staff note. */
+  report: (token: string, cohortId: string) => call<OwnerBagrutReport>("/api/owner-bagrut/report?" + new URLSearchParams({ cohortId }).toString(), { token })
 };

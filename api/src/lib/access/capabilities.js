@@ -14,7 +14,7 @@
 const MODULE_LABEL = Object.freeze({
   classes: "الصفوف", students: "الطلاب", learning: "التعلّم", examLibrary: "مكتبة الامتحانات", examBank: "بنك الأسئلة",
   examBuilder: "منشئ الامتحانات", examGovernance: "حوكمة الامتحانات", assignments: "الواجبات", games: "الألعاب", messages: "الرسائل",
-  reports: "التقارير", projects: "المشاريع", appearance: "المظهر", audit: "السجل", platform: "المنصة (للمالك)"
+  reports: "التقارير", projects: "المشاريع", bagrut: "بجروتي+", appearance: "المظهر", audit: "السجل", platform: "المنصة (للمالك)"
 });
 
 const LIST = [
@@ -73,6 +73,22 @@ const LIST = [
   ["reports.ai.use", "التقارير بالذكاء الاصطناعي"],
   ["projects.tracker.view", "رؤية متابعة المشاريع"],
   ["projects.tracker.manage", "إدارة متابعة المشاريع"],
+  // BGR2 — «بجروتي+» (docs/enterprise-bagrut-bgr-plan.md §4.3). A capability of this module is only the SECOND layer: what a teacher may
+  // read is decided, in every access mode, by the module's own scope (lib/bagrut/scope.js) — holding this grants no data by itself.
+  // Each further bagrut.* capability enters this list in the phase whose route asks for it (a capability no route asks is «reserved»).
+  ["bagrut.grades.view", "رؤية علامات البجروت"],
+  // BGR3 — entering and correcting grades; deleting one and reverting a change are the layer coordinator's (the scope decides that,
+  // in every mode); the rules of a cohort (weights, track plans, exam dates).
+  ["bagrut.grades.edit", "إدخال علامة بجروت وتعديلها", ["bagrut.grades.view"]],
+  ["bagrut.grades.delete", "حذف علامة بجروت", ["bagrut.grades.edit"]],
+  ["bagrut.history.view", "سجل تغييرات البجروت", ["bagrut.grades.view"]],
+  ["bagrut.history.revert", "التراجع عن تغيير في البجروت", ["bagrut.history.view", "bagrut.grades.edit"]],
+  ["bagrut.rules.manage", "أوزان البجروت ومساراته ومواعيد امتحاناته", ["bagrut.grades.view"]],
+  // BGR4 — the Excel import of a class workbook (the layer coordinator's; the scope decides that).
+  ["bagrut.import.use", "استيراد علامات البجروت من Excel", ["bagrut.grades.edit"]],
+  // BGR7 — the reports of a layer or of a homeroom class: status lists, subjects, exams ahead, print and export. No separate export
+  // capability (design record §4.3): the export with identity numbers is the layer coordinator's, decided by the scope.
+  ["bagrut.reports.view", "تقارير البجروت والبحث", ["bagrut.grades.view"]],
   ["appearance.theme.choose", "اختيار السمة"],
   ["appearance.palette.choose", "اختيار لوحة الألوان"],
   ["appearance.density.choose", "اختيار الكثافة"],

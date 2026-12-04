@@ -20,8 +20,13 @@ const STUDENT_CARE = ["students.student.view", "students.student.create", "stude
 const LEARNING = ["learning.course.view", "learning.course.assign", "learning.module.release", "learning.progress.view"];
 const APPEARANCE = ["appearance.theme.choose", "appearance.palette.choose", "appearance.density.choose", "appearance.layout.choose"];
 const BASE = ["classes.class.view", ...STUDENT_CARE, ...LEARNING, "reports.widget.view", ...APPEARANCE, "audit.self.view"];
-const NOT_IN_TEACHING = new Set(["classes.class.create", "classes.class.manage", "students.student.delete"]);
-const NOT_IN_TEACHING_V2 = new Set(["students.student.delete"]);
+// BGR2 — the «بجروتي+» capabilities are in NO teaching preset: full-teaching v1 and v2 are defined as «every teacher capability but
+// these», so without this exclusion a new bagrut.* capability would silently enter every teacher's access. A published preset
+// version never changes; the owner grants the module per teacher (or, from BGR3, through the module's own presets).
+const BAGRUT = TEACHER_CAPABILITIES.filter(c => c.startsWith("bagrut."));
+const BAGRUT_BASE = ["classes.class.view", "students.student.view", ...APPEARANCE, "audit.self.view"];
+const NOT_IN_TEACHING = new Set(["classes.class.create", "classes.class.manage", "students.student.delete", ...BAGRUT]);
+const NOT_IN_TEACHING_V2 = new Set(["students.student.delete", ...BAGRUT]);
 
 const DEFINITIONS = [
   { id: "legacy-full", version: 1, label: "الوصول الحالي", description: "كل ما يستطيعه المعلم اليوم، كما هو. للحسابات التي سبقت لوحة المالك.", capabilities: [...TEACHER_CAPABILITIES] },
@@ -32,7 +37,24 @@ const DEFINITIONS = [
     capabilities: [...BASE, "examLibrary.item.view", "examLibrary.item.preview", "examBank.collection.view", "assignments.assignment.view", "assignments.ready.assign", "assignments.schedule.set", "assignments.grading.grade", "assignments.results.release",
       "messages.inbox.read", "messages.direct.send", "messages.announcement.send", "messages.history.view", "games.catalog.view", "games.session.run", "games.results.view"]
   },
-  { id: "learning-only", version: 1, label: "التعلّم فقط", description: "المقررات وتقدّم الطلاب وإدارة الطلاب. بلا امتحانات ولا واجبات ولا رسائل.", capabilities: [...BASE] }
+  { id: "learning-only", version: 1, label: "التعلّم فقط", description: "المقررات وتقدّم الطلاب وإدارة الطلاب. بلا امتحانات ولا واجبات ولا رسائل.", capabilities: [...BASE] },
+  // BGR3 — «بجروتي+» (docs/enterprise-bagrut-bgr-plan.md §4.3): for staff who do not teach on the platform. The capabilities are
+  // LISTED BY NAME, so a later bagrut.* capability never enters a published version: it will be a new version the owner rolls out.
+  // No AI capability (owner decision 8). What each account may actually read is the module's scope, not the preset.
+  { id: "bagrut-layer-coordinator", version: 1, label: "مركّز طبقة (بجروتي+)", description: "متابعة استحقاق البجروت لطبقة كاملة: العلامات، الحذف والتراجع، الأوزان والمسارات ومواعيد الامتحانات. يتطلب التحقق بخطوتين.",
+    capabilities: [...BAGRUT_BASE, "bagrut.grades.view", "bagrut.grades.edit", "bagrut.grades.delete", "bagrut.history.view", "bagrut.history.revert", "bagrut.rules.manage"] },
+  // BGR4 — version 2 of the coordinator's preset adds the Excel import. Version 1 stays exactly as published: a coordinator on it
+  // keeps it until the owner moves the account (the same rule as full-teaching v1 → v2).
+  { id: "bagrut-layer-coordinator", version: 2, label: "مركّز طبقة (بجروتي+) مع الاستيراد", description: "متابعة استحقاق البجروت لطبقة كاملة: العلامات، الحذف والتراجع، الأوزان والمسارات ومواعيد الامتحانات، والاستيراد من Excel. يتطلب التحقق بخطوتين.",
+    capabilities: [...BAGRUT_BASE, "bagrut.grades.view", "bagrut.grades.edit", "bagrut.grades.delete", "bagrut.history.view", "bagrut.history.revert", "bagrut.rules.manage", "bagrut.import.use"] },
+  { id: "bagrut-homeroom-teacher", version: 1, label: "مربّي صف (بجروتي+)", description: "متابعة استحقاق البجروت لطلاب صفه التربوي: إدخال العلامات وتعديلها وسجل تغييراتها.",
+    capabilities: [...BAGRUT_BASE, "bagrut.grades.view", "bagrut.grades.edit", "bagrut.history.view"] },
+  // BGR7 — the reports. A published version never changes: version 3 of the coordinator's preset and version 2 of the homeroom
+  // teacher's add «bagrut.reports.view»; an account on an earlier version keeps it until the owner moves it.
+  { id: "bagrut-layer-coordinator", version: 3, label: "مركّز طبقة (بجروتي+) مع الاستيراد والتقارير", description: "متابعة استحقاق البجروت لطبقة كاملة: العلامات، الحذف والتراجع، الأوزان والمسارات ومواعيد الامتحانات، الاستيراد من Excel، والتقارير والطباعة والتصدير. يتطلب التحقق بخطوتين.",
+    capabilities: [...BAGRUT_BASE, "bagrut.grades.view", "bagrut.grades.edit", "bagrut.grades.delete", "bagrut.history.view", "bagrut.history.revert", "bagrut.rules.manage", "bagrut.import.use", "bagrut.reports.view"] },
+  { id: "bagrut-homeroom-teacher", version: 2, label: "مربّي صف (بجروتي+) مع التقارير", description: "متابعة استحقاق البجروت لطلاب صفه التربوي: إدخال العلامات وتعديلها وسجل تغييراتها، وتقارير الصف وطباعة بطاقات الطلاب.",
+    capabilities: [...BAGRUT_BASE, "bagrut.grades.view", "bagrut.grades.edit", "bagrut.history.view", "bagrut.reports.view"] }
 ];
 
 const PRESETS = Object.freeze(DEFINITIONS.map(p => Object.freeze({ ...p, capabilities: Object.freeze([...new Set(p.capabilities)]) })));

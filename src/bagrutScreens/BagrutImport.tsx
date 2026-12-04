@@ -1,0 +1,176 @@
+import { useEffect, useMemo, useState, type ChangeEvent } from "react";
+import { errorText } from "../userFacingErrors";
+import { MAX_FILE_BYTES, readXlsxWorkbook, type XlsxGrid } from "../reports/xlsxRead";
+import type { CompiledRules } from "../bagrut/engine";
+import { analyzeWorkbook, gridProblems, type WorkbookAnalysis } from "../bagrut/import/workbook";
+import { SecondFactorCancelled, bagrutApi, type ImportApplied, type ImportBatch, type ImportPreview, type ImportRowState } from "./bagrutApi";
+import { useSecondFactorRetry } from "./useSecondFactorRetry";
+import { IMPORT_STATE_LABEL, findingText, questionnaireName, subjectName, whenText } from "./bagrutText";
+
+/**
+ * BGR5 — «بجروتي+»: importing a class workbook from Excel (design record §6, §18, §19). The layer coordinator only.
+ *
+ *   1. the FILE is read here, in the browser: it is never uploaded or stored. What is sent is its grid of cells;
+ *   2. the coordinator says which homeroom class each sheet is (a class name is free text: nothing is guessed from it);
+ *   3. «معاينة»: the SERVER's report — every defect of the workbook, every final it shows that is not the engine's, and what each
+ *      line would do. Nothing of a student is written yet;
+ *   4. «تطبيق»: the report the coordinator saw, with a fresh second factor. A line of another homeroom class and a value that
+ *      contradicts a manual entry are imported only when ticked here. Applying the same file again changes nothing.
+ *
+ * The student's name beside a line comes from the file on this screen; the server's report and its batch hold neither a name nor an
+ * identity number.
+ */
+const STATE_ORDER: ImportRowState[] = ["ready", "otherClass", "noStudentInLayer", "duplicateIdentity", "identityInvalid", "sheetNotMapped"];
+const BATCH_STATUS: Record<ImportBatch["status"], string> = { previewed: "معاينة فقط", applying: "قيد التطبيق", applied: "طُبِّق" };
+
+export default function BagrutImport({ token, cohortId, compiled, onChanged }: { token: string; cohortId: string; compiled: CompiledRules | null; onChanged: () => void }) {
+  const [home, setHome] = useState<{ batches: ImportBatch[]; homerooms: { classId: string; name: string; students: number }[] } | null>(null);
+  const [nonce, setNonce] = useState(0);
+  const [file, setFile] = useState<{ name: string; grid: XlsxGrid; analysis: WorkbookAnalysis } | null>(null);
+  const [sheetClasses, setSheetClasses] = useState<Record<string, string>>({});
+  const [preview, setPreview] = useState<ImportPreview | null>(null);
+  const [acceptRows, setAcceptRows] = useState<string[]>([]);
+  const [acceptCells, setAcceptCells] = useState<string[]>([]);
+  const [applied, setApplied] = useState<ImportApplied | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const { run, prompt } = useSecondFactorRetry(token);
+
+  useEffect(() => {
+    let live = true;
+    bagrutApi.importHome(token, cohortId).then(h => { if (live) setHome(h); }, e => { if (live) setError(errorText(e, "تعذّر تحميل الاستيراد.")); });
+    return () => { live = false; };
+  }, [token, cohortId, nonce]);
+  const names = useMemo(() => new Map((file ? file.analysis.rows : []).map(r => [r.sheetIndex + ":" + r.row, r.name])), [file]);
+
+  async function pick(event: ChangeEvent<HTMLInputElement>) {
+    const chosen = event.target.files && event.target.files[0];
+    event.target.value = "";
+    if (!chosen || !compiled) return;
+    setError(""); setPreview(null); setApplied(null); setFile(null); setAcceptRows([]); setAcceptCells([]);
+    if (chosen.size > MAX_FILE_BYTES) { setError("الملف أكبر من الحد المسموح."); return; }
+    try {
+      const grid = await readXlsxWorkbook(await chosen.arrayBuffer());
+      if (gridProblems(grid).length) { setError("تعذّرت قراءة المصنّف: بنيته أكبر أو أعقد من المسموح."); return; }
+      setFile({ name: chosen.name, grid, analysis: analyzeWorkbook(grid, compiled) });
+      setSheetClasses({});
+    } catch { setError("تعذّرت قراءة الملف. اختر مصنّف Excel بصيغة xlsx."); }
+  }
+  async function doPreview() {
+    if (!file || busy) return;
+    setBusy(true); setError(""); setApplied(null);
+    try { setPreview(await bagrutApi.importPreview(token, cohortId, file.grid, sheetClasses)); setAcceptRows([]); setAcceptCells([]); }
+    catch (e) { setError(errorText(e, "تعذّرت معاينة المصنّف.")); }
+    finally { setBusy(false); }
+  }
+  async function apply() {
+    if (!preview || busy) return;
+    setBusy(true); setError("");
+    try {
+      const r = await run(() => bagrutApi.importApply(token, cohortId, { batchId: preview.batchId, reportDigest: preview.reportDigest, acceptOtherClass: acceptRows, acceptConflicts: acceptCells }));
+      setApplied(r); setNonce(n => n + 1); onChanged();
+    } catch (e) { if (!(e instanceof SecondFactorCancelled)) setError(errorText(e, "تعذّر تطبيق الاستيراد.")); }
+    finally { setBusy(false); }
+  }
+  const toggle = (list: string[], set: (next: string[]) => void, id: string) => set(list.includes(id) ? list.filter(x => x !== id) : [...list, id]);
+
+  if (!compiled) return <p className="eb-bg-warning" role="status">لم تُفعَّل قواعد لهذه الطبقة بعد. الاستيراد يحتاج قواعد مفعَّلة ليعرف أعمدة المصنّف.</p>;
+  const report = preview ? preview.report : null;
+  const attention = report ? report.rows.filter(r => r.state !== "ready" || r.conflicts.length > 0) : [];
+  const willImport = report ? report.rows.filter(r => r.state === "ready" || (r.state === "otherClass" && acceptRows.includes(r.key))).length : 0;
+  const findingGroups = report ? [...report.findings.reduce((m, f) => m.set(f.kind, [...(m.get(f.kind) || []), f]), new Map<string, typeof report.findings>())] : [];
+
+  return (
+    <div className="eb-bg-import">
+      {error && <p className="eb-bg-error" role="alert">{error}</p>}
+      <section className="eb-bg-section" aria-labelledby="eb-bg-import-file">
+        <h3 id="eb-bg-import-file">1. اختر مصنّف الصف</h3>
+        <p className="eb-bg-hint">يُقرأ الملف في متصفحك ولا يُرفع ولا يُخزَّن. تُرسَل خاناته فقط لتُعدّ المنصة تقريرًا قبل أي استيراد.</p>
+        <label className={"eb-button" + (busy ? " is-disabled" : "")}>اختيار ملف Excel
+          <input className="eb-visually-hidden" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" disabled={busy} onChange={e => void pick(e)} aria-label="اختيار ملف Excel" />
+        </label>
+        {file && <p role="status">الملف: <bdi>{file.name}</bdi> · {file.analysis.sheets.length} ورقة · {file.analysis.rows.length} سطر طالب</p>}
+      </section>
+
+      {file && home && (
+        <section className="eb-bg-section" aria-labelledby="eb-bg-import-sheets">
+          <h3 id="eb-bg-import-sheets">2. أيّ صف تربوي لكل ورقة؟</h3>
+          <ul className="eb-bg-components">
+            {file.analysis.sheets.map(sheet => (
+              <li key={sheet.name}>
+                <span><bdi>{sheet.name}</bdi>{sheet.titleText ? <> · <bdi>{sheet.titleText}</bdi></> : null}</span>
+                <select aria-label={"صف الورقة «" + sheet.name + "»"} value={sheetClasses[sheet.name] || ""} disabled={busy} onChange={e => { const next = { ...sheetClasses }; if (e.target.value) next[sheet.name] = e.target.value; else delete next[sheet.name]; setSheetClasses(next); setPreview(null); setApplied(null); }}>
+                  <option value="">لا تُستورد</option>
+                  {home.homerooms.map(h => <option key={h.classId} value={h.classId}>{h.name} ({h.students})</option>)}
+                </select>
+              </li>
+            ))}
+          </ul>
+          <div className="eb-bg-actions"><button type="button" className="eb-button is-primary" disabled={busy || Object.keys(sheetClasses).length === 0} onClick={() => void doPreview()}>معاينة</button></div>
+        </section>
+      )}
+
+      {report && preview && (
+        <section className="eb-bg-section" aria-labelledby="eb-bg-import-report">
+          <h3 id="eb-bg-import-report">3. التقرير قبل الاستيراد</h3>
+          {preview.alreadyApplied.length > 0 && <p className="eb-bg-warning" role="status">هذا الملف نفسه طُبِّق من قبل. تطبيقه ثانية لا يغيّر شيئًا.</p>}
+          <ul className="eb-bg-counts" aria-label="حالة أسطر المصنّف">
+            {STATE_ORDER.map(state => <li key={state}><strong>{report.counts[state] || 0}</strong><span>{IMPORT_STATE_LABEL[state]}</span></li>)}
+          </ul>
+          <p>أعمدة «نهائي» في المصنّف: {report.finals}، منها <strong>{report.differences.length}</strong> تخالف حساب المنصة. تُستورد العلامات الخام فقط، والنهائي يحسبه المحرّك.</p>
+          {report.differences.length > 0 && (
+            <details><summary>النهائيات المخالفة ({report.differences.length})</summary>
+              <ul className="eb-bg-findings">{report.differences.slice(0, 60).map((d, i) => <li key={i}><bdi dir="ltr">{d.sheet}!{d.cell}</bdi> · <bdi>{subjectName(compiled, d.subjectId)}</bdi>: في المصنّف {d.shown === null ? "فارغ" : String(d.shown)}، وبحساب المنصة {typeof d.engine === "number" ? d.engine : d.engine === "incomplete" ? "ناقص" : "يحتاج قرارًا"}</li>)}{report.differences.length > 60 && <li>و{report.differences.length - 60} أخرى</li>}</ul>
+            </details>
+          )}
+          {findingGroups.length > 0 && (
+            <details open><summary>ملاحظات على المصنّف ({report.findings.length})</summary>
+              <ul className="eb-bg-findings">
+                {findingGroups.map(([kind, list]) => {
+                  const cells = list.flatMap(f => f.cells.map(cell => (cell.includes("!") ? cell : f.sheet + "!" + cell)));
+                  return <li key={kind}><strong>{findingText(kind)}</strong> ({cells.length || list.length}): <bdi dir="ltr">{cells.slice(0, 8).join(", ")}</bdi>{cells.length > 8 ? " …" : ""}</li>;
+                })}
+              </ul>
+            </details>
+          )}
+          {attention.length > 0 && (
+            <div className="eb-bg-scroll" role="region" aria-label="أسطر تحتاج قرارك" tabIndex={0}>
+              <table className="eb-bg-table is-changes">
+                <caption className="eb-visually-hidden">أسطر لا تُستورد تلقائيًّا أو فيها تعارض</caption>
+                <thead><tr><th scope="col">السطر</th><th scope="col">الاسم في الملف</th><th scope="col">الحالة</th><th scope="col">قرارك</th></tr></thead>
+                <tbody>
+                  {attention.map(r => (
+                    <tr key={r.key}>
+                      <td><bdi dir="ltr">{r.sheet}!{r.row}</bdi></td>
+                      <td><bdi>{names.get(r.key) || "—"}</bdi></td>
+                      <td>{IMPORT_STATE_LABEL[r.state]}</td>
+                      <td>
+                        {r.state === "otherClass" && <label className="eb-bg-check"><input type="checkbox" checked={acceptRows.includes(r.key)} onChange={() => toggle(acceptRows, setAcceptRows, r.key)} /> استورد هذا السطر مع أنه في صف آخر</label>}
+                        {(r.state === "ready" || r.state === "otherClass") && r.conflicts.map(q => (
+                          <label key={q} className="eb-bg-check"><input type="checkbox" checked={acceptCells.includes(r.key + ":" + q)} onChange={() => toggle(acceptCells, setAcceptCells, r.key + ":" + q)} /> قيمة المصنّف تخالف إدخالًا يدويًّا في «<bdi>{q === "estimate" ? "التقدير اليدوي" : questionnaireName(compiled, q)}</bdi>»: أضِفها</label>
+                        ))}
+                        {r.state !== "ready" && r.state !== "otherClass" && <span className="eb-muted">لا يُستورد</span>}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          <div className="eb-bg-actions">
+            <button type="button" className="eb-button is-primary" disabled={busy || willImport === 0} onClick={() => void apply()}>تطبيق الاستيراد ({willImport} طالب)</button>
+          </div>
+          {applied && <p className="eb-bg-done" role="status">{applied.status === "applied" ? "طُبِّق الاستيراد" : "طُبِّق جزء من الاستيراد: أعد التطبيق لإكماله"}: {applied.students.applied} طالب تغيّرت علاماته ({applied.changes} تغيير)، {applied.students.unchanged} بلا تغيير، {applied.students.skipped} لم يُستورد.</p>}
+        </section>
+      )}
+
+      <section className="eb-bg-section" aria-labelledby="eb-bg-import-past">
+        <h3 id="eb-bg-import-past">الاستيرادات السابقة</h3>
+        {!home ? <p className="eb-muted" role="status">جارٍ التحميل...</p> : home.batches.length === 0 ? <p className="eb-muted">لا استيراد بعد.</p> : (
+          <ul className="eb-bg-sets">{home.batches.slice(0, 20).map(b => <li key={b.batchId}><bdi dir="ltr">{whenText(b.createdAt)}</bdi><span>{BATCH_STATUS[b.status]}</span><span>{b.applied} من {b.rows} سطر</span></li>)}</ul>
+        )}
+      </section>
+      {prompt}
+    </div>
+  );
+}

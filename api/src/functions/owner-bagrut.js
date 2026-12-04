@@ -1,0 +1,211 @@
+const { app } = require("@azure/functions");
+const { withObservability } = require("../lib/observability");
+const { recordOwnerAuditEventStrict, recordOwnerChange } = require("../lib/audit-log");
+const { requireOwnerSession, stepUpDenial, NO_STORE } = require("../lib/identity/owner-session");
+const { readTeacherAccount } = require("../lib/identity/teacher-accounts");
+const { downloadJsonOrNull, uploadJsonConditional, isConcurrencyConflict, deleteBlob } = require("../lib/platform-storage");
+const { isSafeId } = require("../lib/roster-input");
+const { isSchoolId, readSchool } = require("../lib/schools");
+const {
+  MAX_HOMEROOMS, MAX_COORDINATORS, isCohortId, isCoordinatorAccountId, cohortDocName, homeroomPointerName, newCohortId, normalizeCohortLabel,
+  validGraduationYear, readCohort, listCohorts, mutateCohort
+} = require("../lib/bagrut/cohorts");
+const { readTeacherMfa, isEnrolled, issueEnrolment } = require("../lib/identity/teacher-mfa");
+const { readScopeRoster, ownerCohortClasses } = require("../lib/bagrut/scope");
+const { activeRules, readSettings } = require("../lib/bagrut/rulesets");
+const { readRosterRecords } = require("../lib/bagrut/records");
+const { scopeReport, logReportMeasure } = require("../lib/bagrut/report");
+
+// BGR2 — «بجروتي+»: the OWNER sets up the module (docs/enterprise-bagrut-bgr-plan.md §4.1, §4.2, §4.4). Route: /api/owner-bagrut/{action?}
+// (owner session only; a teacher or student token never reaches it). Nothing of the module exists until the owner creates a cohort.
+//
+//   GET                                                   → { cohorts: [{ cohortId, label, graduationYear, schoolId, homerooms:
+//                                                             [{ classId, name, teacherId }], coordinators: [{ accountId, username,
+//                                                             displayName, enrolled }] }] }
+//   GET  report ?cohortId=                                → { cohort, report } — BGR7: the layer's report (statuses, subjects, exams
+//                                                             ahead), read only, with a recent second-factor check
+//   POST create             { label, graduationYear, schoolId? }   → 201 { cohort }
+//   POST rename             { cohortId, label }
+//   POST add-homeroom       { cohortId, classId }         the class becomes a homeroom of the cohort. It must exist and carry a
+//                                                         console teacher as its stamped owner (that teacher is the homeroom teacher);
+//                                                         a class is the homeroom of ONE cohort (a create-only pointer decides)
+//   POST remove-homeroom    { cohortId, classId }
+//   POST add-coordinator    { cohortId, accountId }       → { enrolmentCode | null } — the one-time code for the coordinator's second
+//                                                         factor, shown ONCE (null when that account is already enrolled)
+//   POST remove-coordinator { cohortId, accountId }
+//   POST reset-mfa          { accountId }                 → { enrolmentCode } — removes the account's factor, recovery codes and
+//                                                         step-ups and issues a new code (the recovery path)
+//
+// Every POST needs a recent second-factor check (step-up) and is recorded in the owner audit log BEFORE it happens (P10-L): if the
+// record cannot be written, nothing changes. A code is never written to the audit log. The module's documents are the only ones
+// written here: no class, student or teacher-account document changes shape. The school link is presentation only.
+
+const CLASS_PREFIX = "platform/classes/";
+const reply = (status, body, extra = {}) => ({ status, headers: { ...NO_STORE, ...extra }, jsonBody: body });
+const bad = (code, error) => reply(400, { ok: false, code, error });
+const COHORT_NOT_FOUND = () => reply(404, { ok: false, code: "BAGRUT_COHORT_NOT_FOUND", error: "الطبقة غير موجودة." });
+
+async function handler(request, deps = {}, obs = null) {
+  const nowMs = deps.now ? deps.now() : Date.now();
+  const iso = new Date(nowMs).toISOString();
+  const write = deps.recordOwnerAuditEvent || recordOwnerAuditEventStrict;   // every change is recorded BEFORE it happens
+  const method = String(request.method || "GET").toUpperCase();
+  const action = String(request.params?.action || "").toLowerCase();
+
+  const auth = await requireOwnerSession(request, deps);
+  if (!auth.ok) return auth.response;
+  const { owner, session, container } = auth;
+  const actor = "owner:" + owner.accountId;
+
+  try {
+    if (method === "GET" && !action) {
+      const out = [];
+      for (const cohort of await listCohorts(container)) {
+        const homerooms = [];
+        for (const h of cohort.homerooms) {
+          const classroom = await downloadJsonOrNull(container, CLASS_PREFIX + h.classId + ".json");
+          homerooms.push({ classId: h.classId, name: String((classroom && classroom.name) || ""), teacherId: classroom && typeof classroom.ownerId === "string" ? classroom.ownerId : "", missing: !classroom });
+        }
+        const coordinators = [];
+        for (const c of cohort.coordinators) {
+          const account = await readTeacherAccount(container, c.accountId);
+          coordinators.push({ accountId: c.accountId, username: String((account && account.username) || ""), displayName: String((account && account.displayName) || ""), enrolled: isEnrolled(await readTeacherMfa(container, c.accountId)) });
+        }
+        out.push({ cohortId: cohort.cohortId, label: cohort.label, graduationYear: cohort.graduationYear, schoolId: cohort.schoolId || null, homerooms, coordinators });
+      }
+      return reply(200, { ok: true, cohorts: out });
+    }
+    if (method === "GET" && action === "report") {
+      // BGR7 — the owner READS a layer's report (owner decision 3). Read only; a recent second-factor check is asked as for a change,
+      // because it opens every student's grades of the layer. No identity number and no staff note in it (lib/bagrut/report.js).
+      const denial = stepUpDenial(session, nowMs);
+      if (denial) return denial;
+      const q = request.query && typeof request.query.get === "function" ? request.query : new URL(request.url).searchParams;
+      const cohortId = String(q.get("cohortId") || "").trim();
+      if (!isCohortId(cohortId)) return bad("BAGRUT_COHORT_INVALID", "معرّف الطبقة غير صالح.");
+      const cohort = await readCohort(container, cohortId, deps);
+      if (!cohort) return COHORT_NOT_FOUND();
+      const summary = { cohortId, label: cohort.label, graduationYear: cohort.graduationYear };
+      const rules = await activeRules(container, cohortId, deps);
+      if (!rules) return reply(200, { ok: true, cohort: summary, ruleSetId: null, report: null });
+      const settings = await readSettings(container, cohortId, deps);
+      const homerooms = await readRosterRecords(container, cohortId, await readScopeRoster(container, await ownerCohortClasses(container, cohort, deps), deps));
+      const report = scopeReport({ compiled: rules.compiled, settings, homerooms, today: iso.slice(0, 10) });
+      logReportMeasure(obs, { via: "owner", classes: homerooms.length, report });
+      return reply(200, { ok: true, cohort: summary, ruleSetId: rules.ruleSetId, report });
+    }
+    if (method !== "POST") return reply(404, { ok: false, code: "NOT_FOUND", error: "غير موجود." });
+    const denial = stepUpDenial(session, nowMs);
+    if (denial) return denial;
+    let body = {};
+    try { const b = await request.json(); body = b && typeof b === "object" ? b : {}; } catch { body = {}; }
+
+    if (action === "create") {
+      const label = normalizeCohortLabel(body.label), graduationYear = validGraduationYear(body.graduationYear);
+      if (!label) return bad("BAGRUT_LABEL_INVALID", "اسم الطبقة مطلوب (حتى 80 حرفًا).");
+      if (graduationYear === null) return bad("BAGRUT_YEAR_INVALID", "سنة التخرّج غير صالحة.");
+      const schoolId = body.schoolId === undefined || body.schoolId === null || body.schoolId === "" ? null : String(body.schoolId);
+      if (schoolId !== null && (!isSchoolId(schoolId) || !(await readSchool(container, schoolId)))) return bad("BAGRUT_SCHOOL_INVALID", "المدرسة غير موجودة.");
+      const cohortId = newCohortId();
+      const cohort = { schemaVersion: 1, cohortId, label, graduationYear, schoolId, ruleSetId: null, homerooms: [], coordinators: [], status: "active", createdAt: iso, createdBy: actor, updatedAt: iso };
+      return await recordOwnerChange(container, { actor, action: "owner.bagrut.cohort-created", targetType: "bagrut-cohort", targetId: cohortId, targetLabel: label, details: { graduationYear } }, async () => {
+        await uploadJsonConditional(container, cohortDocName(cohortId), cohort, null);   // create-only: a random id never collides in practice
+        return reply(201, { ok: true, cohort: { cohortId, label, graduationYear, schoolId, homerooms: [], coordinators: [] } });
+      }, { write });
+    }
+
+    if (action === "reset-mfa") {
+      const accountId = String(body.accountId || "");
+      if (!isCoordinatorAccountId(accountId)) return bad("BAGRUT_ACCOUNT_INVALID", "معرّف الحساب غير صالح.");
+      const account = await readTeacherAccount(container, accountId);
+      if (!account) return reply(404, { ok: false, code: "TEACHER_NOT_FOUND", error: "حساب المعلم غير موجود." });
+      return await recordOwnerChange(container, { actor, action: "owner.bagrut.mfa-reset", targetType: "teacher-account", targetId: accountId, targetLabel: String(account.username || "") }, async () => {
+        const { code } = await issueEnrolment(container, accountId, nowMs, { reset: true });
+        return reply(200, { ok: true, accountId, enrolmentCode: code });
+      }, { write });
+    }
+
+    const cohortId = String(body.cohortId || "");
+    if (!isCohortId(cohortId)) return bad("BAGRUT_COHORT_INVALID", "معرّف الطبقة غير صالح.");
+    const cohort = await readCohort(container, cohortId);
+    if (!cohort) return COHORT_NOT_FOUND();
+    const event = (name, extra) => ({ actor, action: "owner.bagrut." + name, targetType: "bagrut-cohort", targetId: cohortId, targetLabel: cohort.label, ...extra });
+
+    if (action === "rename") {
+      const label = normalizeCohortLabel(body.label);
+      if (!label) return bad("BAGRUT_LABEL_INVALID", "اسم الطبقة مطلوب (حتى 80 حرفًا).");
+      return await recordOwnerChange(container, event("cohort-renamed", { details: { from: cohort.label, to: label } }), async () => {
+        await mutateCohort(container, cohortId, c => ({ ...c, label, updatedAt: iso }));
+        return reply(200, { ok: true, cohortId, label });
+      }, { write });
+    }
+
+    if (action === "add-homeroom" || action === "remove-homeroom") {
+      const classId = String(body.classId || "");
+      if (!isSafeId(classId)) return bad("BAGRUT_CLASS_INVALID", "معرّف الصف غير صالح.");
+      const pointerName = homeroomPointerName(classId);
+      if (action === "add-homeroom") {
+        const classroom = await downloadJsonOrNull(container, CLASS_PREFIX + classId + ".json");
+        if (!classroom || String(classroom.classId || "") !== classId) return reply(404, { ok: false, code: "CLASS_NOT_FOUND", error: "الصف غير موجود." });
+        if (!isCoordinatorAccountId(classroom.ownerId)) return reply(409, { ok: false, code: "BAGRUT_CLASS_HAS_NO_TEACHER", error: "الصف التربوي يجب أن يكون لمعلّم له حساب في لوحة المالك." });
+        if (!cohort.homerooms.some(h => h.classId === classId) && cohort.homerooms.length >= MAX_HOMEROOMS) return reply(409, { ok: false, code: "BAGRUT_TOO_MANY_HOMEROOMS", error: "بلغت الطبقة الحد الأقصى من الصفوف." });
+        return await recordOwnerChange(container, event("homeroom-added", { details: { classId, className: String(classroom.name || ""), teacherId: classroom.ownerId } }), async () => {
+          // The pointer first (create-only): it is what makes a class the homeroom of ONE cohort, whatever races.
+          try { await uploadJsonConditional(container, pointerName, { schemaVersion: 1, classId, cohortId }, null); } catch (e) {
+            if (!isConcurrencyConflict(e)) throw e;
+            const existing = await downloadJsonOrNull(container, pointerName);
+            if (!existing || existing.cohortId !== cohortId) return reply(409, { ok: false, code: "BAGRUT_CLASS_IN_ANOTHER_COHORT", error: "هذا الصف صف تربوي في طبقة أخرى." });
+          }
+          let added = false;
+          await mutateCohort(container, cohortId, c => {
+            added = !c.homerooms.some(h => h.classId === classId);
+            return added ? { ...c, homerooms: [...c.homerooms, { classId, addedAt: iso, addedBy: actor }], updatedAt: iso } : c;
+          });
+          return { ...reply(200, { ok: true, cohortId, classId }), ...(added ? {} : { notApplied: "already-a-homeroom" }) };
+        }, { write });
+      }
+      return await recordOwnerChange(container, event("homeroom-removed", { details: { classId } }), async () => {
+        let removed = false;
+        await mutateCohort(container, cohortId, c => {
+          removed = c.homerooms.some(h => h.classId === classId);
+          return removed ? { ...c, homerooms: c.homerooms.filter(h => h.classId !== classId), updatedAt: iso } : c;
+        });
+        const pointer = await downloadJsonOrNull(container, pointerName);
+        if (pointer && pointer.cohortId === cohortId) await deleteBlob(container, pointerName);
+        return { ...reply(200, { ok: true, cohortId, classId }), ...(removed ? {} : { notApplied: "not-a-homeroom" }) };
+      }, { write });
+    }
+
+    if (action === "add-coordinator" || action === "remove-coordinator") {
+      const accountId = String(body.accountId || "");
+      if (!isCoordinatorAccountId(accountId)) return bad("BAGRUT_ACCOUNT_INVALID", "معرّف الحساب غير صالح.");
+      const account = await readTeacherAccount(container, accountId);
+      if (action === "add-coordinator") {
+        if (!account) return reply(404, { ok: false, code: "TEACHER_NOT_FOUND", error: "حساب المعلم غير موجود." });
+        if (!cohort.coordinators.some(c => c.accountId === accountId) && cohort.coordinators.length >= MAX_COORDINATORS) return reply(409, { ok: false, code: "BAGRUT_TOO_MANY_COORDINATORS", error: "بلغت الطبقة الحد الأقصى من المركّزين." });
+        return await recordOwnerChange(container, event("coordinator-added", { details: { accountId, username: String(account.username || "") } }), async () => {
+          await mutateCohort(container, cohortId, c => (c.coordinators.some(x => x.accountId === accountId) ? c : { ...c, coordinators: [...c.coordinators, { accountId, addedAt: iso, addedBy: actor }], updatedAt: iso }));
+          const { code } = await issueEnrolment(container, accountId, nowMs);
+          return reply(200, { ok: true, cohortId, accountId, enrolmentCode: code });
+        }, { write });
+      }
+      return await recordOwnerChange(container, event("coordinator-removed", { details: { accountId, username: String((account && account.username) || "") } }), async () => {
+        let removed = false;
+        await mutateCohort(container, cohortId, c => {
+          removed = c.coordinators.some(x => x.accountId === accountId);
+          return removed ? { ...c, coordinators: c.coordinators.filter(x => x.accountId !== accountId), updatedAt: iso } : c;
+        });
+        return { ...reply(200, { ok: true, cohortId, accountId }), ...(removed ? {} : { notApplied: "not-a-coordinator" }) };
+      }, { write });
+    }
+
+    return reply(404, { ok: false, code: "NOT_FOUND", error: "غير موجود." });
+  } catch (e) {
+    if (e?.code === "COHORT_NOT_FOUND") return COHORT_NOT_FOUND();
+    obs?.logError?.("owner.bagrut.error", e, { action });
+    return reply(503, { ok: false, code: "OWNER_BAGRUT_UNAVAILABLE", error: "تعذر تنفيذ الطلب حاليًا. حاول مرة أخرى." }, { "Retry-After": "5" });
+  }
+}
+
+app.http("ownerBagrut", { methods: ["GET", "POST"], authLevel: "anonymous", route: "owner-bagrut/{action?}", handler: withObservability("owner-bagrut", handler) });
+module.exports = { handler };
