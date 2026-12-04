@@ -138,11 +138,13 @@ describe("dependency hygiene (item 6)", () => {
   });
   it("the advisories fixed in D2 stay fixed in the lockfiles (dompurify via override, sharp, sanitize-html, source-map-js)", () => {
     const pkg = JSON.parse(read("package.json"));
-    expect(pkg.overrides.dompurify).toBe("3.4.17");
+    // 3.4.17 (D2) → 3.5.0 (2026-12-04): GHSA-qm7q-q8h9-jg8q (high, < 3.4.18) and GHSA-hrxw-jjj6-2g2j (< 3.5.0), the SAFE_FOR_TEMPLATES
+    // bypasses that turned the scheduled `npm audit` gate red on main. monaco-editor 0.57.0 still pins an older release, so the override stays.
+    expect(pkg.overrides.dompurify).toBe("3.5.0");
     const atLeast = (v: string, min: string) => { const a = v.split(".").map(Number), b = min.split(".").map(Number); for (let i = 0; i < 3; i++) { if (a[i] !== b[i]) return a[i] > b[i]; } return true; };
     const root = JSON.parse(read("package-lock.json")).packages, api = JSON.parse(read("api/package-lock.json")).packages;
     const checks: Array<[Record<string, { version: string }>, string, string]> = [
-      [root, "node_modules/dompurify", "3.4.17"], [root, "node_modules/source-map-js", "1.2.2"], [root, "node_modules/vite", "8.3.5"],
+      [root, "node_modules/dompurify", "3.5.0"], [root, "node_modules/source-map-js", "1.2.2"], [root, "node_modules/vite", "8.3.5"],
       [api, "node_modules/sharp", "0.35.5"], [api, "node_modules/sanitize-html", "2.18.1"], [api, "node_modules/source-map-js", "1.2.2"]
     ];
     for (const [lock, name, min] of checks) expect(atLeast(lock[name].version, min), name + " " + lock[name].version).toBe(true);
