@@ -96,6 +96,11 @@ the simulator runtime's isolation never relies on the application's headers.
 | vite, vitest (+ rolldown, @vitest/*) | development | high / moderate | vite 8.2.2 → 8.3.5, vitest 4.1.11 → 4.1.12 |
 
 - **After the fix:** `npm audit --omit=dev` reports 0 for both packages, and `npm audit` for the API reports 0.
+- **2026-12-04 — dompurify 3.4.17 → 3.5.0 (override).** The audit gate turned red on `main` (`a16ff966`, run 47316867997) after two
+  new advisories were published against the version D2 had fixed: GHSA-qm7q-q8h9-jg8q (high, `< 3.4.18`) and GHSA-hrxw-jjj6-2g2j
+  (`< 3.5.0`), both `SAFE_FOR_TEMPLATES` bypasses. monaco-editor 0.57.0 still pins 3.4.15, so the override moves to 3.5.0, the first
+  release that fixes both (published 2026-11-22). Only the dompurify entry of `package-lock.json` changes; `npm ci` installs it and
+  `npm audit --omit=dev` reports 0 for both packages. The pin test (`scripts/security-headers.d2.test.ts`) now requires 3.5.0.
 - **Left open:** `happy-dom` (the test DOM, development only, high). Its fix is a major version (20 → 21) that could change how about
   1,000 UI test files behave, so it is left for its own Dependabot pull request.
 - **Tooling note:** npm 10.9 (bundled with Node 22) crashes on this tree (`Cannot read properties of null (reading 'edgesOut')`,
