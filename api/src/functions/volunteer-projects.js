@@ -4,7 +4,7 @@ const { requireTeacherSession } = require("../lib/teacher-session");
 const { requireCapability } = require("../lib/access/require-capability");
 const { getContainer, uploadJsonConditional } = require("../lib/platform-storage");
 const { recordAuditEvent } = require("../lib/audit-log");
-const { readTeacherAccount } = require("../lib/identity/teacher-accounts");
+const { readTeacherAccount, listTeacherAccounts } = require("../lib/identity/teacher-accounts");
 const { resolveVolunteerScope, readScopeStudent, readScopeRoster } = require("../lib/volunteer/scope");
 const { isOfficerAccountId } = require("../lib/volunteer/centers");
 const { MAX_MEMBERS, projectDocName, newProjectId, listProjects, normalizeProjectInput, mutateProject, readProject } = require("../lib/volunteer/projects");
@@ -12,14 +12,19 @@ const { reply, refused, unavailable, queryOf, bodyOf, answerRefusal, Refusal } =
 
 // TV7 — «تطوعي+»: group projects (docs/enterprise-volunteer-tv-plan.md §5.5.4). Route: /api/volunteer-projects/{action?}
 //
-//   GET  ?centerId=&scope=center                     → { projects } with their members' names (the officer)
+//   GET  ?centerId=&scope=center                     → { projects } with their members' names, and { supervisors }: the console
+//                                                       teachers of the center's school who may supervise a project (the officer)
 //   GET  ?centerId=&scope=project&projectId=         → { project } with its members (the project's supervisor)
 //   POST create         { centerId, title, description, supervisorId }
 //   POST update         { centerId, projectId, title, description, supervisorId }
 //   POST add-members    { centerId, projectId, studentIds }   students of the center's classes only
 //   POST remove-member  { centerId, projectId, studentId }    kept with removedAt (history is never deleted)
 //   POST close          { centerId, projectId }               a closed project keeps its sessions, accepts no new ones
-// The supervisor is a console teacher account and never an officer of the center (who attests is not who verifies).
+// The supervisor is an active console teacher account OF THE CENTER'S SCHOOL and never an officer of the center (who attests is not
+// who verifies).
+
+/** A console teacher account of the center's school, not suspended: who may supervise one of its projects. */
+const eligibleSupervisor = (account, center) => Boolean(account && isOfficerAccountId(String(account.accountId || "")) && account.schoolId === center.schoolId && account.status !== "suspended");
 
 async function handler(request, deps = {}, obs = null) {
   const method = String(request.method || "GET").toUpperCase();
@@ -49,7 +54,10 @@ async function handler(request, deps = {}, obs = null) {
       if (scope.via === "project") return reply(200, { ok: true, project: await view(scope.project) });
       const projects = [];
       for (const p of await listProjects(container, scope.center.centerId, deps)) projects.push(await view(p));
-      return reply(200, { ok: true, projects });
+      const officers = new Set(scope.center.officers.map(o => o.accountId));
+      const supervisors = (await listTeacherAccounts(container)).filter(a => eligibleSupervisor(a, scope.center) && !officers.has(a.accountId))
+        .map(a => ({ accountId: a.accountId, displayName: String(a.displayName || a.username || "") })).sort((a, b) => a.displayName.localeCompare(b.displayName, "ar"));
+      return reply(200, { ok: true, projects, supervisors });
     }
     if (method !== "POST") return refused(404, "NOT_FOUND");
     const body = await bodyOf(request);
@@ -58,7 +66,7 @@ async function handler(request, deps = {}, obs = null) {
     const centerId = scope.center.centerId, by = scope.account;
     const event = (name, projectId, details = {}) => audit(container, { actor: by, action: "volunteer.project." + name, targetType: "volunteer-project", targetId: projectId, details: { centerId, ...details } });
     const checkSupervisor = async id => {
-      if (!isOfficerAccountId(id) || scope.center.officers.some(o => o.accountId === id) || !(await readTeacherAccount(container, id))) throw new Refusal("VOLUNTEER_SUPERVISOR_INVALID", 400);
+      if (!isOfficerAccountId(id) || scope.center.officers.some(o => o.accountId === id) || !eligibleSupervisor(await readTeacherAccount(container, id), scope.center)) throw new Refusal("VOLUNTEER_SUPERVISOR_INVALID", 400);
     };
 
     if (action === "create" || action === "update") {

@@ -329,11 +329,35 @@ describe("TV5 — sessions, the signature on the student's phone and verificatio
     expect(list.map(x => x.kind)).toEqual(["project"]);
   });
 
+  it("a project's supervisor is an active teacher of the center's school who is not an officer — the list and the check agree", async () => {
+    const { teacherAccountName } = cjs("../src/lib/identity/teacher-accounts.js");
+    const listed = (await call(projectsRoute, p, OFFI, { query: { centerId, scope: "center" } })).jsonBody.supervisors.map(x => x.accountId);
+    expect(listed).toContain(EMAD);
+    expect(listed).not.toContain(OFFI);                                            // the officer verifies: never a supervisor
+    // Another school's teacher, and a suspended one: neither listed nor accepted.
+    const other = p.mem.getJson(teacherAccountName(DANA));
+    p.mem.setJson(teacherAccountName(DANA), { ...other, schoolId: "sch_00112233445566bb" });
+    p.mem.setJson(teacherAccountName(EMAD), { ...p.mem.getJson(teacherAccountName(EMAD)), status: "suspended" });
+    const after = (await call(projectsRoute, p, OFFI, { query: { centerId, scope: "center" } })).jsonBody.supervisors.map(x => x.accountId);
+    expect(after).not.toContain(DANA);
+    expect(after).not.toContain(EMAD);
+    for (const supervisorId of [DANA, EMAD]) expect((await officer(projectsRoute, "create", { centerId, title: "مشروع", supervisorId })).jsonBody.code).toBe("VOLUNTEER_SUPERVISOR_INVALID");
+  });
+
   it("the verifier never verifies an attestation of their own account (who attests is not who verifies)", async () => {
     const { stepSession } = cjs("../src/lib/volunteer/ledger.js");
     const ledger = { placements: [], sessions: [{ sessionId: "vs_000000000000", kind: "project", projectId: "vg_0000000000000000", status: "SupervisorAttested", version: 2, revisionNo: 1, attestations: [{ revisionNo: 1, method: "project", accountId: OFFI }], events: [], revisions: [] }] };
     expect(() => stepSession(ledger, { sessionId: "vs_000000000000", version: 2, step: "verify", actor: "officer", at: "x", by: OFFI })).toThrow("VOLUNTEER_VERIFIER_ATTESTED");
     expect(stepSession(ledger, { sessionId: "vs_000000000000", version: 2, step: "verify", actor: "officer", at: "x", by: ALIA }).result.status).toBe("Verified");
     expect(() => stepSession(ledger, { sessionId: "vs_000000000000", version: 2, step: "verify", actor: "student", at: "x", by: "s101" })).toThrow("VOLUNTEER_SESSION_STEP");
+  });
+
+  it("only an attestation of the CURRENT revision verifies: one of an earlier revision (or none) is refused, whatever the stored status says", async () => {
+    const { stepSession } = cjs("../src/lib/volunteer/ledger.js");
+    const ledgerWith = attestations => ({ placements: [], sessions: [{ sessionId: "vs_000000000000", kind: "project", projectId: "vg_0000000000000000", status: "SchoolUnderReview", version: 3, revisionNo: 2, attestations, events: [], revisions: [] }] });
+    const verify = ledger => () => stepSession(ledger, { sessionId: "vs_000000000000", version: 3, step: "verify", actor: "officer", at: "x", by: ALIA });
+    expect(verify(ledgerWith([{ revisionNo: 1, method: "project", accountId: EMAD }]))).toThrow("VOLUNTEER_NOT_ATTESTED");
+    expect(verify(ledgerWith([]))).toThrow("VOLUNTEER_NOT_ATTESTED");
+    expect(verify(ledgerWith([{ revisionNo: 1, method: "project", accountId: EMAD }, { revisionNo: 2, method: "project", accountId: EMAD }]))().result.status).toBe("Verified");
   });
 });
