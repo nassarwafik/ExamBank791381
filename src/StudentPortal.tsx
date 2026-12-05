@@ -5,7 +5,7 @@ import StudentShell from "./shell/StudentShell";
 import StudentMobileNav from "./shell/StudentMobileNav";
 import { scrollToStudentSection } from "./shell/studentQuickNav";
 import SubNav from "./ui/SubNav";
-import { STUDENT_VIEWS, viewFromHash, viewHash, viewHeading, isStudentViewHash, type StudentView } from "./student/portalViews";
+import { studentViews, viewFromHash, viewHash, viewHeading, isStudentViewHash, type StudentView } from "./student/portalViews";
 import type { StudentProjectDrill, StudentProjectDrillOutcome } from "./projects/studentProjectDrill";
 import StudentProjectPanel from "./projects/StudentProjectPanel";
 import type { ProjectEvaluationBrief } from "./projects/projectEvaluation";
@@ -22,6 +22,8 @@ import StudentProgressSection from "./student/StudentProgressSection";
 import StudentGradebook from "./student/StudentGradebook";
 import StudentBagrutPage, { StudentBagrutEntry } from "./student/StudentBagrut";   // BGR6 — «بطاقتي في البجروت»
 import { useStudentBagrut } from "./student/useStudentBagrut";
+import StudentVolunteerPanel, { StudentVolunteerTodayCard } from "./student/StudentVolunteer";   // TV6 — «تطوعي» (owner decision ق15)
+import { useStudentVolunteer } from "./student/useStudentVolunteer";
 import StudentLessons from "./student/StudentLessons";   // Tadris+ TU1 — «حصصي» (tutoring classes only)
 import StudentLearningMaterials, { type StudentLearningCourse } from "./student/StudentLearningMaterials";
 import StudentAssignmentCard from "./student/StudentAssignmentCard";
@@ -87,7 +89,7 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
   // (the hidden views keep their state and their own reads exactly as before); only the chosen view is shown. «المشاريع» is
   // offered once the project panel's own read says the student has a project (null = not answered yet).
   const [projectsAvailable, setProjectsAvailable] = useState<boolean | null>(null);
-  const [view, setView] = useState<StudentView>(() => (typeof window === "undefined" ? "today" : viewFromHash(window.location.hash, true)));
+  const [view, setView] = useState<StudentView>(() => (typeof window === "undefined" ? "today" : viewFromHash(window.location.hash, true, true)));
   // Phase 9B — the projects' evaluation brief for the Today Hub chip (from the project panel's own single read).
   const [projectEvaluation, setProjectEvaluation] = useState<ProjectEvaluationBrief[] | null>(null);
   // Phase 12D — the one-shot «open this exact project» intent for the project panel (identifiers only; the panel owns
@@ -101,6 +103,9 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
   // opens; a student of no Bagrut cohort has no card, so neither the entry nor the page exists for them.
   const bagrut = useStudentBagrut(token);
   const [bagrutOpen, setBagrutOpen] = useState(false);
+  // TV6 — «تطوعي» (owner decision ق15, docs/enterprise-volunteer-tv-plan.md §5.11): a sixth view after «المشاريع», offered only when
+  // the server says the student's home class is in a volunteer center (GET /api/student-volunteer). Read once when the portal opens.
+  const volunteer = useStudentVolunteer(token);
   // Phase 5C — the dedicated «الرسائل» destination (same full-view swap); it owns its own small polling lifecycle.
   const [messagesOpen, setMessagesOpen] = useState(false);
   // Phase 5D — unread messages badge (AUXILIARY: its failure, including a 401, never logs out — the dashboard stays the
@@ -339,7 +344,7 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
   useEffect(() => {
     function onPop() {
       if (!isStudentViewHash(window.location.hash) && window.location.hash) return;
-      const next = viewFromHash(window.location.hash, true);
+      const next = viewFromHash(window.location.hash, true, true);
       setView(next);
       window.setTimeout(() => {
         window.scrollTo({ top: 0, behavior: "auto" });
@@ -496,9 +501,11 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
   // points at are rendered, and never on the exam / Reader / Messages / Games views (they return above, without it).
   // It stays mounted but hidden under the avatar picker (a screen-takeover dialog), keeping its active item.
   // UX-S2 — the view shown: «المشاريع» without a project (the panel's read said so) falls back to «اليوم».
-  const shown: StudentView = view === "projects" && projectsAvailable === false ? "today" : view;
+  // TV6 — «تطوعي» without a center (the server's answer) falls back to «اليوم» too; until the answer, nothing is shown in its place.
+  const hasVolunteer = Boolean(volunteer.data);
+  const shown: StudentView = (view === "projects" && projectsAvailable === false) || (view === "volunteer" && volunteer.available === false) ? "today" : view;
   const unavailableViews: StudentView[] = projectsAvailable ? [] : ["projects"];
-  const quickNav = !loading && data && stats ? <StudentMobileNav active={shown} onSelect={v => goView(v)} unavailable={unavailableViews} hidden={avatarPickerOpen} /> : undefined;
+  const quickNav = !loading && data && stats ? <StudentMobileNav active={shown} onSelect={v => goView(v)} unavailable={unavailableViews} hidden={avatarPickerOpen} volunteer={hasVolunteer} /> : undefined;
   const viewProps = (v: StudentView) => ({ className: "eb-sp-view is-" + v, "data-view": v, hidden: shown !== v });
 
   return (
@@ -531,7 +538,7 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
           <>
             {/* UX-S2 — the views (≥ 768px: this bar; phones: the bottom bar). Every view stays mounted; the hidden ones are inert. */}
             <SubNav label="أقسام بوابة الطالب" className="eb-sp-viewnav" currentId={shown} onSelect={id => goView(id as StudentView)}
-              groups={[{ items: STUDENT_VIEWS.filter(v => v.key !== "projects" || projectsAvailable).map(v => ({ id: v.key, label: v.label, ...(v.key === "tasks" && now_.actionable.length ? { count: now_.actionable.length, countLabel: "تحتاج إجراءً" } : {}) })) }]} />
+              groups={[{ items: studentViews(hasVolunteer).filter(v => v.key !== "projects" || projectsAvailable).map(v => ({ id: v.key, label: v.label, ...(v.key === "tasks" && now_.actionable.length ? { count: now_.actionable.length, countLabel: "تحتاج إجراءً" } : {}) })) }]} />
             <AvatarPickerDialog open={avatarPickerOpen} current={data.student.avatarId} saving={avatarSaving} photoManaged={!!data.student.profilePhoto} onPick={pickAvatar} onClose={() => setAvatarPickerOpen(false)} />
             <div {...viewProps("today")}>
               <StudentIdentityCard student={data.student} classroom={data.classroom} displayName={displayName} stageGroup={stageGroup} token={token} onChangeAvatar={() => setAvatarPickerOpen(true)} />
@@ -541,6 +548,7 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
               />
               <StudentTodayHub continueItem={todayContinue} busy={busy} onContinue={continueToday} messagesUnread={messagesUnread} onOpenMessages={messagesService ? () => openMessages("direct") : undefined} progress={todayProgress} onOpenProgress={() => goView("progress")} onOpenTasks={() => goView("tasks")}
                 projectEvaluation={projectEvaluation} onOpenProjects={() => goView("projects")} />
+              <StudentVolunteerTodayCard data={volunteer.data} onOpen={() => goView("volunteer")} />
               <NowSection actionable={now_.actionable} upcoming={now_.upcoming} busy={busy} onOpen={open} />
               <InstallAppCard />
               <MessagePushCard token={token} />
@@ -589,6 +597,11 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
             <div {...viewProps("projects")}>
               <StudentProjectPanel token={token} contributions={strength?.projects ?? []} onEvaluationChange={setProjectEvaluation} drill={projectDrill} onDrillConsumed={projectDrillConsumed} onAvailableChange={setProjectsAvailable} />
             </div>
+            {hasVolunteer && (
+              <div {...viewProps("volunteer")}>
+                <StudentVolunteerPanel state={volunteer} />
+              </div>
+            )}
           </>
         )}
       </div>

@@ -1,0 +1,28 @@
+/* TV6 — «تطوعي»: the student's volunteering window and its «اليوم» card. Defined tokens only; logical properties (RTL first); a status
+   is always written in words, never colour alone. */
+.eb-svl{ display:flex; flex-direction:column; gap:var(--eb-space-4); min-width:0; }
+.eb-svl-today{ display:flex; flex-direction:column; gap:var(--eb-space-2); min-width:0; }
+.eb-svl-line{ margin:0; color:var(--eb-text-secondary); font-size:var(--eb-fs-14); }
+.eb-svl-next{ margin:0; padding:var(--eb-space-3); border-radius:var(--eb-r-sm); background:var(--eb-surface-2); border:1px solid var(--eb-line); overflow-wrap:anywhere; }
+.eb-svl-block{ display:flex; flex-direction:column; gap:var(--eb-space-2); min-width:0; }
+.eb-svl-h3{ margin:0; font-size:var(--eb-fs-16); color:var(--eb-text-heading); }
+.eb-svl-muted{ margin:0; color:var(--eb-text-secondary); font-size:var(--eb-fs-14); overflow-wrap:anywhere; }
+.eb-svl-warn{ margin:0; color:var(--eb-danger, var(--eb-text-heading)); font-size:var(--eb-fs-14); overflow-wrap:anywhere; }
+.eb-svl-banner{ margin:0; padding:var(--eb-space-2) var(--eb-space-3); border-radius:var(--eb-r-sm); border:1px solid var(--eb-line); }
+.eb-svl-banner.is-error{ border-color:var(--eb-danger, var(--eb-line)); }
+.eb-svl-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:var(--eb-space-2); }
+.eb-svl-item{ display:flex; flex-direction:column; gap:var(--eb-space-1); padding:var(--eb-space-3); border:1px solid var(--eb-line); border-radius:var(--eb-r-sm); background:var(--eb-surface); min-width:0; }
+.eb-svl-item-head{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--eb-space-2); min-width:0; overflow-wrap:anywhere; }
+.eb-svl-actions{ display:flex; flex-wrap:wrap; gap:var(--eb-space-2); }
+.eb-svl-table{ inline-size:100%; border-collapse:collapse; font-size:var(--eb-fs-14); font-variant-numeric:tabular-nums; }
+.eb-svl-table th, .eb-svl-table td{ padding:var(--eb-space-1) var(--eb-space-2); border-block-end:1px solid var(--eb-line); text-align:start; }
+.eb-svl-sr{ position:absolute; inline-size:1px; block-size:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.eb-svl-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(10em, 1fr)); gap:var(--eb-space-2); }
+.eb-svl-field{ display:flex; flex-direction:column; gap:var(--eb-space-1); min-width:0; }
+.eb-svl-code{ letter-spacing:0.4em; font-variant-numeric:tabular-nums; max-inline-size:8em; }
+.eb-svl-pad{ display:flex; flex-direction:column; gap:var(--eb-space-1); }
+.eb-svl-pad svg{ inline-size:100%; aspect-ratio:3 / 1; border:1px dashed var(--eb-line); border-radius:var(--eb-r-sm); background:var(--eb-surface-2); touch-action:none; color:var(--eb-text-heading); }
+.eb-svl-criterion{ border:1px solid var(--eb-line); border-radius:var(--eb-r-sm); padding:var(--eb-space-2) var(--eb-space-3); margin:0; display:flex; flex-direction:column; gap:var(--eb-space-2); min-width:0; }
+.eb-svl-criterion legend{ padding-inline:var(--eb-space-1); overflow-wrap:anywhere; }
+.eb-svl-scale{ display:flex; flex-wrap:wrap; gap:var(--eb-space-3); }
+@media print{ .eb-svl-actions, .eb-svl-pad button{ display:none; } }

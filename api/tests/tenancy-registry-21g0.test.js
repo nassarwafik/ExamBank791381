@@ -80,6 +80,21 @@ const REGISTRY = {
     // BGR7 — the reports: the scope before a student is read; the export is the layer's, with a fresh second factor.
     "bagrut-reports.js": /wanted = \{ cohortId, scope: "layer" \};[\s\S]*await resolveBagrutScope\(auth\.user, wanted, \{ container, nowMs, deps, \.\.\.\(exporting \? \{ window: SENSITIVE_WINDOW_MS \} : \{\}\) \}\);\s*if \(!scope\.ok\) return scope\.response;[\s\S]*readScopeRoster\(container, read,/,
     "bagrut-rules.js": /await resolveBagrutScope\(auth\.user,[\s\S]*if \(!scope\.ok\) return scope\.response;[\s\S]*scope: "layer" \}, \{ container, nowMs, deps,[\s\S]*if \(!scope\.ok\) return scope\.response;/ },
+  // TV1–TV8 — «تطوعي+»: a scope of its own BESIDE tenancy (docs/enterprise-volunteer-tv-plan.md §5.1). Every route resolves the
+  // module's ONE scope authority and returns its refusal before anything is read; students only through the scope (readScopeRoster,
+  // readScopeStudent, readRosterLedgers). volunteer-mfa touches only the caller's own second factor. The extra test below also asks
+  // that EVERY resolveVolunteerScope call is followed by its refusal.
+  volunteerScoped: {
+    "volunteer-scope.js": /await resolveVolunteerScope\(auth\.user,[\s\S]*if \(!scope\.ok\) return scope\.response;[\s\S]*readScopeRoster\(container, scope,/,
+    "volunteer-mfa.js": /const account = volunteerAccountOf\(auth\.user\);\s*if \(!account \|\| account !== String\(auth\.user\.sub\)\) return reply\(403/,
+    "volunteer-places.js": /await resolveVolunteerScope\(auth\.user,[\s\S]*if \(!scope\.ok\) return scope\.response;[\s\S]*scope: "center" \}, \{ container, nowMs, deps \}\);\s*if \(!scope\.ok\) return scope\.response;/,
+    "volunteer-applications.js": /scope: "center" \}, \{ container, nowMs, deps \}\);\s*if \(!scope\.ok\) return scope\.response;[\s\S]*readRosterLedgers\(container, scope,[\s\S]*readScopeStudent\(container, scope, studentId,/,
+    "volunteer-sessions.js": /await resolveVolunteerScope\(auth\.user,[\s\S]*if \(!scope\.ok\) return scope\.response;[\s\S]*readScopeStudent\(container, scope, studentId,[\s\S]*readRosterLedgers\(container, scope,/,
+    "volunteer-policy.js": /await resolveVolunteerScope\(auth\.user,[\s\S]*if \(!scope\.ok\) return scope\.response;[\s\S]*scope: "center" \}, \{ container, nowMs, deps,[\s\S]*if \(!scope\.ok\) return scope\.response;/,
+    "volunteer-projects.js": /await resolveVolunteerScope\(auth\.user,[\s\S]*if \(!scope\.ok\) return scope\.response;[\s\S]*scope: "center" \}, \{ container, nowMs, deps \}\);\s*if \(!scope\.ok\) return scope\.response;[\s\S]*readScopeStudent\(container, scope, id,/,
+    "volunteer-evaluations.js": /await resolveVolunteerScope\(auth\.user,[\s\S]*if \(!scope\.ok\) return scope\.response;[\s\S]*readRosterLedgers\(container, scope,[\s\S]*scope: "class", classId:[\s\S]*if \(!scope\.ok\) return scope\.response;[\s\S]*readScopeStudent\(container, scope, studentId,/,
+    "volunteer-reports.js": /wanted = \{ centerId: String\(body\.centerId \|\| ""\), scope: "center" \};[\s\S]*await resolveVolunteerScope\(auth\.user, wanted, \{ container, nowMs, deps, \.\.\.\(ministry \? \{ window: SENSITIVE_WINDOW_MS \} : \{\}\) \}\);\s*if \(!scope\.ok\) return scope\.response;[\s\S]*recordAuditEventStrict\)[\s\S]*readRosterLedgers\(container, scope, deps, \{ identity: ministry \}\)/
+  },
   operator: ["assignment-index-control.js", "build-bank-2025.js", "classify-bank-batch.js", "classify-question-preview.js", "import-html-exam.js", "inspect-html.js", "storage-status.js"],
   noData: ["ai-exam-composer.js", "ai-question-author.js", "ai-scenario-author.js", "analyze-global-exam-instruction.js", "exam-quality-fix.js",
     "game-number-conversion-preview.js", "generate-question-image.js", "interpret-exam-request.js", "question-ai-action.js",
@@ -87,7 +102,7 @@ const REGISTRY = {
     // D3 — client error / CSP reports: a teacher or student session sends a content-free report that becomes one log line; nothing stored is read.
     "client-error-report.js"]
 };
-const classified = () => [...Object.keys(REGISTRY.classScoped), ...Object.keys(REGISTRY.teacherOwned), ...REGISTRY.sharedByDesign, ...Object.keys(REGISTRY.ownSession), ...Object.keys(REGISTRY.bagrutScoped), ...REGISTRY.operator, ...REGISTRY.noData];
+const classified = () => [...Object.keys(REGISTRY.classScoped), ...Object.keys(REGISTRY.teacherOwned), ...REGISTRY.sharedByDesign, ...Object.keys(REGISTRY.ownSession), ...Object.keys(REGISTRY.bagrutScoped), ...Object.keys(REGISTRY.volunteerScoped), ...REGISTRY.operator, ...REGISTRY.noData];
 const source = file => readFileSync(join(FUNCTIONS, file), "utf8");
 
 describe("21G.0 tenancy registry", () => {
@@ -98,8 +113,16 @@ describe("21G.0 tenancy registry", () => {
     expect([...all].sort()).toEqual(teacherEndpoints);
   });
   it("every class-scoped and teacher-owned endpoint carries its tenancy guard", () => {
-    for (const [file, evidence] of [...Object.entries(REGISTRY.classScoped), ...Object.entries(REGISTRY.teacherOwned), ...Object.entries(REGISTRY.ownSession), ...Object.entries(REGISTRY.bagrutScoped)]) {
+    for (const [file, evidence] of [...Object.entries(REGISTRY.classScoped), ...Object.entries(REGISTRY.teacherOwned), ...Object.entries(REGISTRY.ownSession), ...Object.entries(REGISTRY.bagrutScoped), ...Object.entries(REGISTRY.volunteerScoped)]) {
       expect({ file, guarded: evidence.test(source(file)) }).toEqual({ file, guarded: true });
+    }
+  });
+  it("TV: every volunteer scope resolution is followed at once by its refusal", () => {
+    for (const file of Object.keys(REGISTRY.volunteerScoped).filter(f => f !== "volunteer-mfa.js")) {
+      const src = source(file);
+      const calls = (src.match(/await resolveVolunteerScope\(/g) || []).length;
+      const guarded = (src.match(/await resolveVolunteerScope\([^;]*\);\s*if \(!scope\.ok\) return scope\.response;/g) || []).length;
+      expect({ file, calls: calls > 0, guarded: guarded === calls }).toEqual({ file, calls: true, guarded: true });
     }
   });
   it("P1-B: every operator tool is gated by requireOperator, never by requireBuilderAuth directly; no other endpoint uses the gate", () => {
