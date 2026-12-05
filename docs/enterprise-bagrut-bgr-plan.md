@@ -12,7 +12,8 @@
 | BGR7 — التقارير والطباعة والتصدير | مدموجة في 2026-12-03 (`09acecd6`) (§21) | nassarwafik/ExamBank791381#828 |
 | BGR8 — التجربة والإطلاق | جزء المستودع مدموج في 2026-12-03 (`ae83cacd`) (§22). التجربة نفسها فعل المالك والمدرسة (`docs/operations-bagrut-pilot.md`) | nassarwafik/ExamBank791381#829 |
 | BGR9 — «حذف الطبقة» للمالك | مدموجة في 2026-12-05 (`a16ff966`) (§23) | nassarwafik/ExamBank791381#833 |
-| BGR10 — المواضيع بنهج جدول المدرسة ومواضيع الصف | قيد المراجعة (§24) | يُذكر في §24 |
+| BGR10 — المواضيع بنهج جدول المدرسة ومواضيع الصف | مدموجة في 2026-12-05 (`1724dbba`) (§24) | nassarwafik/ExamBank791381#835 |
+| BGR10.1 — رفض النشر يسمّي ما ينقص | قيد المراجعة (§24.8) | يُذكر في §24.8 |
 
 الجدول التالي رأس مرحلة BGR0 كما كُتب عندها. ما نفّذته كل مرحلة وما خالفت فيه هذه الخطة في قسمها (§15، §16، §17، §18، §19، §20، §21، §22، §23).
 
@@ -1951,7 +1952,7 @@ BGR2-M5 «the scope decision (bagrut-scope), in every access mode»، وBGR3-M6 
 | M17 | the console sends the deletion without the typed name matching | KILLED | ui › only an empty layer, its name typed again; the server deletes it and the list no longer sh… |
 | M18 | the console offers the deletion of a layer in use | KILLED | ui › only an empty layer, its name typed again; the server deletes it and the list no longer sh… |
 
-## 24. BGR10 — المواضيع بنهج جدول المدرسة، ومواضيع الصف (قيد المراجعة)
+## 24. BGR10 — المواضيع بنهج جدول المدرسة، ومواضيع الصف (منفَّذة)
 
 | البند | القيمة |
 |---|---|
@@ -2074,3 +2075,21 @@ BGR2-M5 «the scope decision (bagrut-scope), in every access mode»، وBGR3-M6 
 | M18 | the view offers every subject of the rules, not the class's | KILLED | ui › الإدخال والأرقام |
 | M19 | a stored change is not shown in another subject's table | KILLED | ui › النموذج المشترك |
 | M20 | the input being typed in is overwritten by the stored value | KILLED | ui › النموذج المشترك |
+
+### 24.8 BGR10.1 — رفض النشر يسمّي ما ينقص (قيد المراجعة)
+
+| البند | القيمة |
+|---|---|
+| Baseline | `origin/main` = `56c28560` (فيه دمج BGR10، #835، `1724dbba`) |
+| الطلب | المالك، 2026-12-05، بعد التجربة على طبقة تجريبية: ضغط «نشر» على مسودة القواعد الأساسية فظهر «لا تُنشر مجموعة قواعد فيها بيانات لم تُحدَّد بعد.»، ولم يعرف ما المقصود ولا ما يفعله المركّز |
+
+**السبب:** في القواعد الأساسية 16 موضوعًا عدد وحداتها غير محدَّد (لم يذكره جدول المدرسة)، والنشر يُرفض ما دام موضوع واحد بلا وحدات
+(`BAGRUT_RULES_UNCONFIRMED`، منذ BGR1). الرفض صحيح، لكن الشاشة لم تقل **أيّ** المواضيع، ولا تسرد ذلك إلا داخل المحرّر.
+
+**ما تغيّر (عرض فقط):** حين يرفض الخادم النشر لهذا السبب، تقرأ الشاشة المجموعة نفسها، ويسرد المحرّك ما لم يُحدَّد فيها، موضوعًا
+موضوعًا بالاسم («עברית»: عدد الوحدات غير محدَّد)، مع ما يفعله المركّز: «تعديل»، ثم عدد الوحدات لكل موضوع مذكور أو حذف الموضوع الذي لا
+يُتعلَّم، ثم الحفظ والنشر. القائمة تظهر ولو كانت مسودة مفتوحة. **الخادم ما زال صاحب القرار:** الرفض نفسه لم يتغيّر، ولا شيء يُنشر.
+
+**الاختبار:** `bagrut.subjects.bgr10.test.tsx` › «a refused publication says what is missing». **Fail-first:** شُغّل على شيفرة
+`56c28560` (بإرجاع `BagrutRules.tsx` إليها) ففشل: `Unable to find an element with the text: /معلومة لم تُحدَّد بعد\. افتح المسودة
+بـ«تعديل»/`، ونجح بعد التغيير. **الطفرات:** غير منطبقة، فهذا نص عرض لا يقرّر صلاحية ولا علامة، والرفض نفسه محميّ باختبارات BGR1 وBGR5.

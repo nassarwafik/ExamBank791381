@@ -133,6 +133,26 @@ describe("BGR10 the subjects in the school's layout", () => {
   });
 });
 
+describe("BGR10 a refused publication says what is missing", () => {
+  it("the units not stated are named subject by subject, with what to do; nothing is published", async () => {
+    render(<BagrutPage token={p.token[CARMEL]} />);
+    await openTab("القواعد والمواعيد");
+    fireEvent.click(await screen.findByRole("button", { name: "مسودة جديدة من الأوزان الأساسية" }));
+    expect(await screen.findByText("أُنشئت مسودة جديدة.")).toBeTruthy();
+    const publish = await screen.findByRole("button", { name: /^نشر «بذرة/ });
+    fireEvent.click(publish);
+    fireEvent.click(within(await screen.findByRole("dialog", { name: "نشر مجموعة القواعد" })).getByRole("button", { name: "نشر" }));
+    expect(await screen.findByRole("alert")).toBeTruthy();
+    const missing = await screen.findByText(/معلومة لم تُحدَّد بعد\. افتح المسودة بـ«تعديل»/);
+    const box = missing.closest("div") as HTMLElement;
+    const items = within(box).getAllByRole("listitem").map(li => li.textContent);
+    expect(items).toContain("«עברית»: عدد الوحدات غير محدَّد");
+    expect(items).toContain("«מדעי המחשב»: عدد الوحدات غير محدَّد");
+    expect(missing.textContent).toMatch(/^\d+ معلومة/);
+    expect(posts("/api/bagrut-rules/publish").map(c => [c.status, c.code])).toEqual([[409, "BAGRUT_RULES_UNCONFIRMED"]]);
+  });
+});
+
 describe("BGR10 the subjects of a class", () => {
   it("ticked → added to every student; unticked → removed from every student; untouched → each student's own; the track is kept", async () => {
     await setPlan("s101", 0, ["history", "civics"], "ict");
