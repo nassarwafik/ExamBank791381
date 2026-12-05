@@ -3,7 +3,7 @@ import { errorText } from "../userFacingErrors";
 import { TeacherHttpError } from "../teacherFetch";
 import StatusBadge from "../ui/StatusBadge";
 import { useConfirm } from "../ui/useConfirm";
-import type { RuleProblem, RuleSet } from "../bagrut/engine";
+import { validateRuleSet, type RuleProblem, type RuleSet } from "../bagrut/engine";
 import { SecondFactorCancelled, bagrutApi, type BagrutRulesView, type BagrutScopeRef, type BagrutSession, type RuleSetDoc, type RuleSetSummary } from "./bagrutApi";
 import BagrutRuleEditor from "./BagrutRuleEditor";
 import { useSecondFactorRetry } from "./useSecondFactorRetry";
@@ -23,6 +23,8 @@ export default function BagrutRules({ token, scopeRef, view, canManage, onChange
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [problems, setProblems] = useState<RuleProblem[]>([]);
+  // The rules the listed problems belong to, so each one names its subject («עברית»: عدد الوحدات غير محدَّد).
+  const [problemRules, setProblemRules] = useState<RuleSet | null>(null);
   const [notice, setNotice] = useState("");
   const { run, prompt } = useSecondFactorRetry(token);
   const { confirm, confirmDialog } = useConfirm();
@@ -31,7 +33,7 @@ export default function BagrutRules({ token, scopeRef, view, canManage, onChange
 
   async function act(action: () => Promise<void>, fallback: string) {
     if (busy) return;
-    setBusy(true); setError(""); setNotice(""); setProblems([]);
+    setBusy(true); setError(""); setNotice(""); setProblems([]); setProblemRules(null);
     try { await action(); } catch (e) {
       if (e instanceof SecondFactorCancelled) return;
       setError(e instanceof TeacherHttpError && e.code === "BAGRUT_STALE" ? "عُدّلت في نافذة أخرى. حُدّثت الصفحة: أعد المحاولة." : errorText(e, fallback));
@@ -47,7 +49,17 @@ export default function BagrutRules({ token, scopeRef, view, canManage, onChange
   }, "تعذّر حفظ المسودة.");
   const publish = (set: RuleSetSummary) => act(async () => {
     if (!(await confirm({ title: "نشر مجموعة القواعد", message: "بعد النشر لا تُعدَّل «" + set.label + "» أبدًا: أي تغيير لاحق مجموعة جديدة. هل تنشرها؟", confirmLabel: "نشر" }))) return;
-    await run(() => bagrutApi.publish(token, cohortId, set.ruleSetId, set.rev));
+    try {
+      await run(() => bagrutApi.publish(token, cohortId, set.ruleSetId, set.rev));
+    } catch (e) {
+      // BGR10 — the server refused because something is not stated yet (units): say WHAT, subject by subject. The list is the engine's
+      // reading of the same set; the server's refusal stays the decision.
+      if (e instanceof TeacherHttpError && e.code === "BAGRUT_RULES_UNCONFIRMED") {
+        const doc = (await bagrutApi.ruleSet(token, scopeRef, set.ruleSetId).catch(() => null))?.ruleSet;
+        if (doc) { setProblemRules(doc.rules); setProblems(validateRuleSet(doc.rules).filter(p => p.severity === "unconfirmed")); }
+      }
+      throw e;
+    }
     setDraft(null); setNotice("نُشرت المجموعة. فعّلها لتُحسب بها نتائج الطبقة."); onChanged();
   }, "تعذّر نشر مجموعة القواعد.");
   const activate = (set: RuleSetSummary) => act(async () => {
@@ -60,7 +72,12 @@ export default function BagrutRules({ token, scopeRef, view, canManage, onChange
     <div className="eb-bg-rules">
       {notice && <p className="eb-bg-done" role="status">{notice}</p>}
       {error && <p className="eb-bg-error" role="alert">{error}</p>}
-      {problems.length > 0 && !draft && <ul className="eb-bg-warning">{problems.slice(0, 8).map((p, i) => <li key={i}>{problemText(p, null)}</li>)}</ul>}
+      {problems.length > 0 && (!draft || problemRules !== null) && (
+        <div className="eb-bg-warning" role="status">
+          <p>{problems.length} معلومة لم تُحدَّد بعد. افتح المسودة بـ«تعديل»، واكتب عدد الوحدات لكل موضوع مذكور هنا، أو احذف الموضوع الذي لا يُتعلَّم في المدرسة، ثم احفظ المسودة وانشرها:</p>
+          <ul>{problems.slice(0, 20).map((p, i) => <li key={i}>{problemText(p, problemRules)}</li>)}{problems.length > 20 && <li>و{problems.length - 20} أخرى</li>}</ul>
+        </div>
+      )}
 
       <section className="eb-bg-section" aria-labelledby="eb-bg-rules-active">
         <h3 id="eb-bg-rules-active">القواعد المفعَّلة</h3>
