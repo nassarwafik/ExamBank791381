@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { activeNavId, breadcrumbFor, pageTitleFor, NAV_LABELS, HOME_NAV, PRIMARY_NAV, EXAM_BANK_HEAD, EXAM_BANK_NAV, FOOTER_NAV, BAGRUT_NAV, type TeacherNavState } from "./teacherNav";
+import { activeNavId, breadcrumbFor, pageTitleFor, NAV_LABELS, HOME_NAV, PRIMARY_NAV, EXAM_BANK_HEAD, EXAM_BANK_NAV, FOOTER_NAV, BAGRUT_NAV, VOLUNTEER_NAV, type TeacherNavState } from "./teacherNav";
 
 // UX-2 — presentation mapping derived from the EXISTING App.tsx state (teacherView / workspaceTab / projectCode).
 const base = (over: Partial<TeacherNavState>): TeacherNavState => ({ teacherView: "builder", workspaceTab: "dashboard", projectCode: "", projectList: [{ projectCode: "899373", title: "مشروع 899373" }], ...over });
@@ -37,12 +37,13 @@ describe("UX-2 teacherNav mapping", () => {
     expect(pageTitleFor(base({ teacherView: "bank" }))).toBe("بنك الامتحانات");
   });
   it("every destination has a label and appears exactly once across the sidebar groups", () => {
-    // HOME_NAV: the top bar's «الرئيسية», not a sidebar item. BAGRUT_NAV (BGR5): its own section, offered only to an account with a scope in the module.
-    const all = [HOME_NAV, ...PRIMARY_NAV, EXAM_BANK_HEAD, ...EXAM_BANK_NAV, ...FOOTER_NAV, BAGRUT_NAV];
+    // HOME_NAV: the top bar's «الرئيسية», not a sidebar item. BAGRUT_NAV (BGR5) and VOLUNTEER_NAV (TV9): each its own section, offered only to an account with a scope in the module.
+    const all = [HOME_NAV, ...PRIMARY_NAV, EXAM_BANK_HEAD, ...EXAM_BANK_NAV, ...FOOTER_NAV, BAGRUT_NAV, VOLUNTEER_NAV];
     expect(new Set(all).size).toBe(all.length);
     expect(all.sort()).toEqual(Object.keys(NAV_LABELS).sort());
     expect(FOOTER_NAV).toEqual(["audit"]);
     expect(PRIMARY_NAV).not.toContain(BAGRUT_NAV);                             // BGR5 — never arranged, never in the bottom bar
+    expect(PRIMARY_NAV).not.toContain(VOLUNTEER_NAV);                          // TV9 — the same rule for «التطوع»
     expect(EXAM_BANK_HEAD).toBe("bank");                                       // UX-6c — the group head is itself a destination
     expect(EXAM_BANK_NAV).toEqual(["builder", "import", "reviews"]);                // 14B — «مراجعات النشر» joins the Exam Bank group
   });

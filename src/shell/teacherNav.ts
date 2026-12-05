@@ -3,9 +3,9 @@
 // values to the active destination, the page title and the breadcrumb, and names the destinations the shell can
 // ask App to navigate to (App maps each id back onto its existing setters).
 
-export type TeacherView = "home" | "builder" | "platform" | "import" | "project" | "reports" | "bank" | "learning" | "games" | "messages" | "reviews" | "bagrut";
+export type TeacherView = "home" | "builder" | "platform" | "import" | "project" | "reports" | "bank" | "learning" | "games" | "messages" | "reviews" | "bagrut" | "volunteer";
 export type WorkspaceTab = "dashboard" | "students" | "assignments" | "audit";
-export type TeacherNavId = "home" | "dashboard" | "learning" | "students" | "assignments" | "messages" | "projects" | "reports" | "games" | "bank" | "builder" | "import" | "reviews" | "audit" | "bagrut";
+export type TeacherNavId = "home" | "dashboard" | "learning" | "students" | "assignments" | "messages" | "projects" | "reports" | "games" | "bank" | "builder" | "import" | "reviews" | "audit" | "bagrut" | "volunteer";
 
 export interface TeacherNavState {
   teacherView: TeacherView;
@@ -29,7 +29,8 @@ export const NAV_LABELS: Record<TeacherNavId, string> = {
   import: "استيراد من ملف",
   reviews: "مراجعات النشر",
   audit: "سجل النشاط",
-  bagrut: "بجروتي+"
+  bagrut: "بجروتي+",
+  volunteer: "تطوعي+"
 };
 export const EXAM_BANK_GROUP_LABEL = "بنك الامتحانات";
 /** The welcome page (TeacherHome): where a teacher lands after signing in, opened by the top bar's «الرئيسية» — not a sidebar item. */
@@ -46,6 +47,10 @@ export const FOOTER_NAV: TeacherNavId[] = ["audit"];
 // in it (the server's answer, shell/TeacherAppShell `bagrut`). Not one of PRIMARY_NAV: it is never arranged or put in the bottom bar.
 export const BAGRUT_NAV: TeacherNavId = "bagrut";
 export const BAGRUT_SECTION_LABEL = "البجروت";
+// TV9 — «تطوعي+» (the volunteering module): its own section, offered only to an account that is an officer of a center, the homeroom
+// teacher of a class in one, or a group project's supervisor (the server's answer, shell/TeacherAppShell `volunteer`). Never arranged.
+export const VOLUNTEER_NAV: TeacherNavId = "volunteer";
+export const VOLUNTEER_SECTION_LABEL = "التطوع";
 
 /** Phase 21E main navigation — the sidebar's visible sections. A pure PARTITION of PRIMARY_NAV (which stays the single order
  *  authority): teaching work, then follow-up activities; the Exam Bank group and the footer (activity log + account) follow.
@@ -71,6 +76,7 @@ export function activeNavId(state: TeacherNavState): TeacherNavId {
     case "bank": return "bank";
     case "reviews": return "reviews";
     case "bagrut": return "bagrut";
+    case "volunteer": return "volunteer";
     default: return "builder";
   }
 }

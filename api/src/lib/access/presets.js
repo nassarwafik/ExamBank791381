@@ -25,8 +25,12 @@ const BASE = ["classes.class.view", ...STUDENT_CARE, ...LEARNING, "reports.widge
 // version never changes; the owner grants the module per teacher (or, from BGR3, through the module's own presets).
 const BAGRUT = TEACHER_CAPABILITIES.filter(c => c.startsWith("bagrut."));
 const BAGRUT_BASE = ["classes.class.view", "students.student.view", ...APPEARANCE, "audit.self.view"];
-const NOT_IN_TEACHING = new Set(["classes.class.create", "classes.class.manage", "students.student.delete", ...BAGRUT]);
-const NOT_IN_TEACHING_V2 = new Set(["students.student.delete", ...BAGRUT]);
+// TV1 — the «تطوعي+» capabilities are excluded from every teaching preset for the same reason (docs/enterprise-volunteer-tv-plan.md
+// §5.2): full-teaching is «every teacher capability but these», so a new volunteer.* capability would otherwise enter every teacher's
+// access silently. The module has its own presets below, listed BY NAME.
+const VOLUNTEER = TEACHER_CAPABILITIES.filter(c => c.startsWith("volunteer."));
+const NOT_IN_TEACHING = new Set(["classes.class.create", "classes.class.manage", "students.student.delete", ...BAGRUT, ...VOLUNTEER]);
+const NOT_IN_TEACHING_V2 = new Set(["students.student.delete", ...BAGRUT, ...VOLUNTEER]);
 
 const DEFINITIONS = [
   { id: "legacy-full", version: 1, label: "الوصول الحالي", description: "كل ما يستطيعه المعلم اليوم، كما هو. للحسابات التي سبقت لوحة المالك.", capabilities: [...TEACHER_CAPABILITIES] },
@@ -54,7 +58,14 @@ const DEFINITIONS = [
   { id: "bagrut-layer-coordinator", version: 3, label: "مركّز طبقة (بجروتي+) مع الاستيراد والتقارير", description: "متابعة استحقاق البجروت لطبقة كاملة: العلامات، الحذف والتراجع، الأوزان والمسارات ومواعيد الامتحانات، الاستيراد من Excel، والتقارير والطباعة والتصدير. يتطلب التحقق بخطوتين.",
     capabilities: [...BAGRUT_BASE, "bagrut.grades.view", "bagrut.grades.edit", "bagrut.grades.delete", "bagrut.history.view", "bagrut.history.revert", "bagrut.rules.manage", "bagrut.import.use", "bagrut.reports.view"] },
   { id: "bagrut-homeroom-teacher", version: 2, label: "مربّي صف (بجروتي+) مع التقارير", description: "متابعة استحقاق البجروت لطلاب صفه التربوي: إدخال العلامات وتعديلها وسجل تغييراتها، وتقارير الصف وطباعة بطاقات الطلاب.",
-    capabilities: [...BAGRUT_BASE, "bagrut.grades.view", "bagrut.grades.edit", "bagrut.history.view", "bagrut.reports.view"] }
+    capabilities: [...BAGRUT_BASE, "bagrut.grades.view", "bagrut.grades.edit", "bagrut.history.view", "bagrut.reports.view"] },
+  // TV1 — «تطوعي+» (docs/enterprise-volunteer-tv-plan.md §5.2). Listed BY NAME, so a later volunteer.* capability never enters a
+  // published version. No AI capability (§5.12). What each account may actually read is the module's scope, not the preset: the
+  // officer's center (with the second factor), the homeroom teacher's class, the project supervisor's project.
+  { id: "volunteer-officer", version: 1, label: "مسؤول التطوع (تطوعي+)", description: "إدارة مركز التطوع في المدرسة: الأماكن ورموز المشرفين، طلبات الطلاب، اعتماد الساعات، سياسة الساعات والنماذج والمشاريع، التقارير وتقرير الوزارة. يتطلب التحقق بخطوتين.",
+    capabilities: [...BAGRUT_BASE, "volunteer.center.view", "volunteer.places.manage", "volunteer.applications.decide", "volunteer.sessions.verify", "volunteer.policy.manage", "volunteer.reports.view", "volunteer.reports.ministry"] },
+  { id: "volunteer-homeroom", version: 1, label: "مربّي صف (تطوعي+)", description: "متابعة تطوع طلاب صفه: ساعاتهم ولقاءاتهم وكشوفهم، وتقييم تأملاتهم، وإقرار لقاءات المشاريع التي يشرف عليها.",
+    capabilities: [...BAGRUT_BASE, "volunteer.center.view", "volunteer.reflections.evaluate", "volunteer.reports.view", "volunteer.sessions.attest"] }
 ];
 
 const PRESETS = Object.freeze(DEFINITIONS.map(p => Object.freeze({ ...p, capabilities: Object.freeze([...new Set(p.capabilities)]) })));

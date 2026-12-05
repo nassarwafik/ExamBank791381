@@ -7,9 +7,9 @@ import BrandMark from "../ui/BrandMark";
 import useFocusTrap from "../ui/useFocusTrap";
 import {
   IconHome, IconDashboard, IconStudents, IconAssignments, IconProjects, IconReports, IconBuilder, IconUpload, IconAudit,
-  IconBank, IconBook, IconSparkles, IconLogout, IconUser, IconMenu, IconClose, IconSidebar, IconMail, IconCheck, IconDownload, IconGraduation } from "../icons";
+  IconBank, IconBook, IconSparkles, IconLogout, IconUser, IconMenu, IconClose, IconSidebar, IconMail, IconCheck, IconDownload, IconGraduation, IconHeart } from "../icons";
 import {
-  NAV_LABELS, HOME_NAV, EXAM_BANK_GROUP_LABEL, EXAM_BANK_HEAD, EXAM_BANK_NAV, FOOTER_NAV, PRIMARY_NAV, PRIMARY_SECTIONS, EXAM_SECTION_LABEL, ACCOUNT_SECTION_LABEL, BAGRUT_NAV, BAGRUT_SECTION_LABEL,
+  NAV_LABELS, HOME_NAV, EXAM_BANK_GROUP_LABEL, EXAM_BANK_HEAD, EXAM_BANK_NAV, FOOTER_NAV, PRIMARY_NAV, PRIMARY_SECTIONS, EXAM_SECTION_LABEL, ACCOUNT_SECTION_LABEL, BAGRUT_NAV, BAGRUT_SECTION_LABEL, VOLUNTEER_NAV, VOLUNTEER_SECTION_LABEL,
   activeNavId, breadcrumbFor, pageTitleFor, type TeacherNavId, type TeacherNavState
 } from "./teacherNav";
 import TeacherIdentity from "../teacher/TeacherIdentity";
@@ -39,7 +39,7 @@ import "./bottom-bar.css";   // Tadris+ P8-B2a
 // field and the teacher identity; the sidebar below it is white with hairline-separated groups.
 const ICONS: Record<TeacherNavId, (p: { size?: number }) => ReactNode> = {
   home: IconHome, dashboard: IconDashboard, learning: IconBook, students: IconStudents, assignments: IconAssignments, messages: IconMail, projects: IconProjects,
-  reports: IconReports, games: IconSparkles, bank: IconBank, builder: IconBuilder, import: IconUpload, reviews: IconCheck, audit: IconAudit, bagrut: IconGraduation
+  reports: IconReports, games: IconSparkles, bank: IconBank, builder: IconBuilder, import: IconUpload, reviews: IconCheck, audit: IconAudit, bagrut: IconGraduation, volunteer: IconHeart
 };
 /** Phase 8B — every teacher page title carries its destination's sidebar icon (the ONE central ICONS mapping; the
  *  icon is decorative — PageHeader hides it from assistive technology, so the <h1> text stays the only name). */
@@ -72,10 +72,12 @@ type Props = {
   school?: SchoolBadgeView | null;
   /** BGR5 — the account has a layer or a homeroom class in «بجروتي+» (the server's answer). Absent / false: the destination is not offered. */
   bagrut?: boolean;
+  /** TV9 — the account is an officer, a homeroom teacher or a project supervisor in «تطوعي+» (the server's answer). Absent / false: not offered. */
+  volunteer?: boolean;
   children: ReactNode;
 };
 
-export default function TeacherAppShell({ nav, projectReadyTotal, projectSelfReportedTotal = 0, messageUnread, displayName, identity, onNavigate, onLogout, access = null, onRetryAccess, trial = null, school = null, bagrut = false, children }: Props) {
+export default function TeacherAppShell({ nav, projectReadyTotal, projectSelfReportedTotal = 0, messageUnread, displayName, identity, onNavigate, onLogout, access = null, onRetryAccess, trial = null, school = null, bagrut = false, volunteer = false, children }: Props) {
   const [compact, setCompact] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const asideRef = useRef<HTMLElement>(null);
@@ -185,7 +187,7 @@ export default function TeacherAppShell({ nav, projectReadyTotal, projectSelfRep
   // (an unavailable access offers no destination at all — navAllowed — so no bottom bar either)
   const bottomItems = bottomBarItems(navLayout, access);
   // BGR5 — «بجروتي+» is offered (sidebar and quick search) only to an account the server says has a scope in it.
-  const destinations = (Object.keys(ICONS) as TeacherNavId[]).filter(id => navAllowed(id, access) && (id !== BAGRUT_NAV || bagrut)).map(id => ({ id, label: NAV_LABELS[id] }));
+  const destinations = (Object.keys(ICONS) as TeacherNavId[]).filter(id => navAllowed(id, access) && (id !== BAGRUT_NAV || bagrut) && (id !== VOLUNTEER_NAV || volunteer)).map(id => ({ id, label: NAV_LABELS[id] }));
   const examItems = [EXAM_BANK_HEAD, ...EXAM_BANK_NAV].filter(id => navAllowed(id, access));
   const homeTarget = firstAllowed([...PRIMARY_NAV, EXAM_BANK_HEAD, ...EXAM_BANK_NAV, ...FOOTER_NAV], access);
   // P3-C — a destination reached by a deep link, a reload or a stale state is guarded too (the server refuses it anyway).
@@ -276,6 +278,7 @@ export default function TeacherAppShell({ nav, projectReadyTotal, projectSelfRep
             </div>
           ))}
           {bagrut && section("bagrut", BAGRUT_SECTION_LABEL, [navButton(BAGRUT_NAV)])}
+          {volunteer && section("volunteer", VOLUNTEER_SECTION_LABEL, [navButton(VOLUNTEER_NAV)])}
         </nav>
         <nav className="eb-nav eb-nav-footer" aria-label="إعدادات وحساب">
           {FOOTER_NAV.map(id => navButton(id))}

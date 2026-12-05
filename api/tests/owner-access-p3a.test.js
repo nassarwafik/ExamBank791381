@@ -77,7 +77,9 @@ describe("P3-A owner access API", () => {
       // BGR3 — the two «بجروتي+» presets the owner may give (docs/enterprise-bagrut-bgr-plan.md §17): added, nothing above changed.
       // BGR4 — version 2 of the coordinator's preset (with the Excel import); version 1 stays, superseded.
       // BGR7 — the reports: version 3 of the coordinator's preset and version 2 of the homeroom teacher's; the earlier ones stay, superseded.
-      "bagrut-layer-coordinator@1 (superseded)", "bagrut-layer-coordinator@2 (superseded)", "bagrut-homeroom-teacher@1 (superseded)", "bagrut-layer-coordinator@3", "bagrut-homeroom-teacher@2"]);
+      "bagrut-layer-coordinator@1 (superseded)", "bagrut-layer-coordinator@2 (superseded)", "bagrut-homeroom-teacher@1 (superseded)", "bagrut-layer-coordinator@3", "bagrut-homeroom-teacher@2",
+      // TV1 — the two «تطوعي+» presets (docs/enterprise-volunteer-tv-plan.md §5.2): added, nothing above changed.
+      "volunteer-officer@1", "volunteer-homeroom@1"]);
   });
 
   it("assign needs a recent step-up", async () => {

@@ -12,10 +12,11 @@
 // Tadris+ P9-A2 — `#/owner/legacy`: «البيانات القديمة», the owner's decision for every class without an owner.
 // Owner teacher dashboard (phase 2) — `#/owner/teachers/<accountId>/dashboard`: «لوحة البيانات» of one teacher, full screen.
 // BGR5 — `#/owner/bagrut`: «بجروتي+», the layers (cohorts), their homeroom classes and their coordinators.
-export type OwnerView = "home" | "setup" | "teachers" | "access" | "schools" | "courses" | "exams" | "legacy" | "bagrut";
-export type OwnerSection = "home" | "teachers" | "access" | "schools" | "courses" | "exams" | "legacy" | "bagrut";
+// TV1 — `#/owner/volunteer`: «تطوعي+», one volunteering center per school, its classes and its officers.
+export type OwnerView = "home" | "setup" | "teachers" | "access" | "schools" | "courses" | "exams" | "legacy" | "bagrut" | "volunteer";
+export type OwnerSection = "home" | "teachers" | "access" | "schools" | "courses" | "exams" | "legacy" | "bagrut" | "volunteer";
 
-const OWNER_HASH = /^#\/owner(?:\/(setup|access|schools|courses|exams|legacy|bagrut)|\/(teachers)(?:\/(t_[a-f0-9]{16}|t_legacy)(?:\/(dashboard))?)?)?\/?$/;
+const OWNER_HASH = /^#\/owner(?:\/(setup|access|schools|courses|exams|legacy|bagrut|volunteer)|\/(teachers)(?:\/(t_[a-f0-9]{16}|t_legacy)(?:\/(dashboard))?)?)?\/?$/;
 
 export function isOwnerLocation(hash: string = typeof window === "undefined" ? "" : window.location.hash): boolean {
   return OWNER_HASH.test(String(hash || ""));

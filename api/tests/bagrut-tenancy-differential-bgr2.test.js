@@ -53,7 +53,10 @@ function watchStorage(container) {
   return seen;
 }
 const NOW = Date.UTC(2026, 11, 2, 9, 0, 0);
-const MODULE_FILES = { has: file => /^bagrut-/.test(file) };   // the module's own routes are not «existing» routes
+// The module's own routes are not «existing» routes. TV1 — nor «تطوعي+»'s second-factor route: it shows and uses the SAME teacher
+// second factor (docs/enterprise-volunteer-tv-plan.md §5.3), so a coordinator's enrolment is by design the volunteer officer's too.
+// Every other «تطوعي+» route stays in the inventory and must answer the same with and without the layer scope.
+const MODULE_FILES = { has: file => /^bagrut-/.test(file) || file === "volunteer-mfa.js" };
 // The same non-teacher registrations the P9-B1 sweep names (they read no teacher token).
 const NOT_A_TEACHER_ENDPOINT = new Set(["codingGradeCallback", "codingGradingSweep", "simulatorRuntime", "meshAssetRuntime"]);
 

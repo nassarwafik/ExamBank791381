@@ -28,7 +28,8 @@ export const NAV_CAPABILITIES: Record<TeacherNavId, string[]> = {
   import: ["examBank.import.use"],
   reviews: GOV_ANY,
   audit: ["audit.self.view"],
-  bagrut: ["bagrut.grades.view"]             // BGR5 — shown only when the account also has a scope in the module (the shell's `bagrut`)
+  bagrut: ["bagrut.grades.view"],            // BGR5 — shown only when the account also has a scope in the module (the shell's `bagrut`)
+  volunteer: ["volunteer.center.view"]       // TV9 — shown only when the account also has a scope in the module (the shell's `volunteer`)
 };
 
 /** The session probe's `access` field → the view the UI uses (null when absent: an older API, or not a teacher). */

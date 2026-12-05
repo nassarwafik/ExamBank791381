@@ -97,7 +97,7 @@ describe("placement, card, empty state, degrade", () => {
     expect(await screen.findByRole("region", { name: "مشاريعي" })).toBeTruthy();
     await openStudentView("التقدم");
     expect(await screen.findByRole("region", { name: "إنجازات الصف" })).toBeTruthy();
-    await waitFor(() => expect(calls.filter(c => c.method === "GET").length).toBe(7));   // still 7: switching views reads nothing   // + the Phase 5D unread-messages summary GET + the GB6b approved-marks GET + the BGR6 Bagrut card GET (each read once on mount)
+    await waitFor(() => expect(calls.filter(c => c.method === "GET").length).toBe(8));   // still 8: switching views reads nothing   // + the Phase 5D unread-messages summary GET + the GB6b approved-marks GET + the BGR6 Bagrut card GET + the TV6 volunteer GET (each read once on mount)
     expect(materialGets()).toBe(1);
     expect(calls.filter(c => c.method === "POST")).toEqual([]);
   });

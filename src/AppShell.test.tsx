@@ -157,8 +157,10 @@ describe("UX-2 App + TeacherAppShell integration", () => {
     // Phase P6 — the ONE summary read now asks for the students' own marks too (`include=attention`); updated deliberately.
     // BGR5 — /api/bagrut-scope is App's ONE quiet question «has this account anything in بجروتي+?» (the sidebar shows the destination only
     // then). Once per teacher session, never per page; a refusal or a failure only means «not shown». Updated deliberately.
-    expect(set).toEqual(new Set(["/api/platform-login", "/api/project-tracker?resource=projects", "/api/project-tracker?resource=projects-summary&include=attention", "/api/teacher-profile", "/api/messages?kind=unread-summary", "/api/bagrut-scope"]));
+    // TV9 — /api/volunteer-scope is the same ONE quiet question for «تطوعي+» (the «التطوع» destination). Updated deliberately.
+    expect(set).toEqual(new Set(["/api/platform-login", "/api/project-tracker?resource=projects", "/api/project-tracker?resource=projects-summary&include=attention", "/api/teacher-profile", "/api/messages?kind=unread-summary", "/api/bagrut-scope", "/api/volunteer-scope"]));
     expect(calls.filter(u => pathOf(u) === "/api/bagrut-scope").length).toBe(1);
+    expect(calls.filter(u => pathOf(u) === "/api/volunteer-scope").length).toBe(1);
     expect(calls.filter(u => pathOf(u) === "/api/teacher-profile").length).toBe(1);
     expect(calls.filter(u => pathOf(u) === "/api/saved-exams").length).toBe(0);
   });

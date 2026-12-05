@@ -476,3 +476,25 @@ export const ownerBagrutApi = {
   /** BGR7 — the layer's report, read only (owner decision 3): a recent second-factor check; no identity number, no staff note. */
   report: (token: string, cohortId: string) => call<OwnerBagrutReport>("/api/owner-bagrut/report?" + new URLSearchParams({ cohortId }).toString(), { token })
 };
+
+// TV1 — «تطوعي+» in the Owner Console (/api/owner-volunteer): one volunteering center per school (owner decision ق2), its classes (each
+// with the grade it volunteers in) and its volunteering officers. Adding an officer answers a ONE-TIME enrolment code for the officer's
+// second factor (the same factor as «بجروتي+»'s coordinator). Every change needs the owner's recent second-factor check.
+export type VolunteerYear = { label: string; startsOn: string; endsOn: string };
+export type VolunteerCenterClass = { classId: string; name: string; teacherId: string; gradeLevel: number; missing: boolean };
+export type VolunteerCenterOfficer = { accountId: string; username: string; displayName: string; enrolled: boolean };
+export type VolunteerCenter = { centerId: string; label: string; schoolId: string; schoolName: string; year: VolunteerYear; classes: VolunteerCenterClass[]; officers: VolunteerCenterOfficer[] };
+export type VolunteerSchoolClass = { classId: string; name: string; grade: string; teacherId: string; teacherName: string; inCenter: boolean };
+const volunteerPost = <T>(token: string, action: string, body: unknown) => call<T>("/api/owner-volunteer/" + action, { method: "POST", token, body });
+export const ownerVolunteerApi = {
+  list: (token: string) => call<{ ok: true; centers: VolunteerCenter[] }>("/api/owner-volunteer", { token }),
+  schoolClasses: (token: string, centerId: string) => call<{ ok: true; centerId: string; classes: VolunteerSchoolClass[] }>("/api/owner-volunteer/school-classes?" + new URLSearchParams({ centerId }).toString(), { token }),
+  create: (token: string, body: { label: string; schoolId: string; year: VolunteerYear }) => volunteerPost<{ ok: true; center: VolunteerCenter }>(token, "create", body),
+  rename: (token: string, centerId: string, label: string) => volunteerPost<{ ok: true; centerId: string; label: string }>(token, "rename", { centerId, label }),
+  setYear: (token: string, centerId: string, year: VolunteerYear) => volunteerPost<{ ok: true; centerId: string; year: VolunteerYear }>(token, "set-year", { centerId, year }),
+  addClasses: (token: string, centerId: string, classes: Array<{ classId: string; gradeLevel: number }>) => volunteerPost<{ ok: true; centerId: string; added: string[]; refused: Array<{ classId: string; code: string }> }>(token, "add-classes", { centerId, classes }),
+  removeClass: (token: string, centerId: string, classId: string) => volunteerPost<{ ok: true }>(token, "remove-class", { centerId, classId }),
+  addOfficer: (token: string, centerId: string, accountId: string) => volunteerPost<{ ok: true; enrolmentCode: string | null }>(token, "add-officer", { centerId, accountId }),
+  removeOfficer: (token: string, centerId: string, accountId: string) => volunteerPost<{ ok: true }>(token, "remove-officer", { centerId, accountId }),
+  resetMfa: (token: string, accountId: string) => volunteerPost<{ ok: true; enrolmentCode: string }>(token, "reset-mfa", { accountId })
+};

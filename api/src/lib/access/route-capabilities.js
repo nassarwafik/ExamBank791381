@@ -149,7 +149,22 @@ const ROUTE_CAPABILITIES = Object.freeze({
   "bagrut-import.js": { GET: "bagrut.import.use", preview: "bagrut.import.use", apply: "bagrut.import.use", "*": "bagrut.import.use" },
   // BGR7 — the reports: reading one, and the layer coordinator's export with identity numbers (the scope and a fresh factor decide that).
   "bagrut-reports.js": { GET: "bagrut.reports.view", export: "bagrut.reports.view", "*": "bagrut.reports.view" },
-  "bagrut-rules.js": { GET: "bagrut.grades.view", "draft-create": "bagrut.rules.manage", "draft-save": "bagrut.rules.manage", publish: "bagrut.rules.manage", activate: "bagrut.rules.manage", "sessions-save": "bagrut.rules.manage", "*": "bagrut.rules.manage" }
+  "bagrut-rules.js": { GET: "bagrut.grades.view", "draft-create": "bagrut.rules.manage", "draft-save": "bagrut.rules.manage", publish: "bagrut.rules.manage", activate: "bagrut.rules.manage", "sessions-save": "bagrut.rules.manage", "*": "bagrut.rules.manage" },
+
+  // TV1–TV8 — «تطوعي+» (docs/enterprise-volunteer-tv-plan.md §5.2, §6). As for «بجروتي+», the capability is the coarse «is the tool on
+  // for this account» layer; WHICH center, class, project and student a teacher reaches is the module's scope (lib/volunteer/scope.js):
+  // the center's officer with a recent second factor, the homeroom teacher (owner of a listed class), or the project's supervisor.
+  "volunteer-scope.js": { GET: "volunteer.center.view", "*": "volunteer.center.view" },
+  "volunteer-mfa.js": { GET: "volunteer.center.view", "enrol-start": "volunteer.center.view", "enrol-confirm": "volunteer.center.view", stepup: "volunteer.center.view", "*": "volunteer.center.view" },
+  "volunteer-places.js": { GET: "volunteer.center.view", "save-org": "volunteer.places.manage", "save-place": "volunteer.places.manage", "place-step": "volunteer.places.manage",
+    check: "volunteer.places.manage", "issue-code": "volunteer.places.manage", settings: "volunteer.places.manage", requirement: "volunteer.places.manage", "*": "volunteer.places.manage" },
+  "volunteer-applications.js": { GET: "volunteer.applications.decide", decide: "volunteer.applications.decide", check: "volunteer.applications.decide", confirm: "volunteer.applications.decide", end: "volunteer.applications.decide", "*": "volunteer.applications.decide" },
+  "volunteer-sessions.js": { GET: "volunteer.center.view", step: "volunteer.sessions.verify", "bulk-verify": "volunteer.sessions.verify", attest: "volunteer.sessions.attest", "*": "volunteer.sessions.verify" },
+  "volunteer-policy.js": { GET: "volunteer.center.view", "draft-create": "volunteer.policy.manage", "draft-save": "volunteer.policy.manage", "draft-discard": "volunteer.policy.manage", publish: "volunteer.policy.manage", "*": "volunteer.policy.manage" },
+  "volunteer-projects.js": { GET: "volunteer.center.view", create: "volunteer.policy.manage", update: "volunteer.policy.manage", "add-members": "volunteer.policy.manage", "remove-member": "volunteer.policy.manage", close: "volunteer.policy.manage", "*": "volunteer.policy.manage" },
+  "volunteer-evaluations.js": { GET: "volunteer.center.view", "evaluate-reflection": "volunteer.reflections.evaluate", "*": "volunteer.reflections.evaluate" },
+  // The ministry report carries identity numbers: its own capability, the officer's scope with a fresh second factor, a strict audit first.
+  "volunteer-reports.js": { GET: "volunteer.reports.view", ministry: "volunteer.reports.ministry", "*": "volunteer.reports.view" }
 });
 
 const EXEMPT = Object.freeze({

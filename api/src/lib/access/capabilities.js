@@ -14,7 +14,7 @@
 const MODULE_LABEL = Object.freeze({
   classes: "الصفوف", students: "الطلاب", learning: "التعلّم", examLibrary: "مكتبة الامتحانات", examBank: "بنك الأسئلة",
   examBuilder: "منشئ الامتحانات", examGovernance: "حوكمة الامتحانات", assignments: "الواجبات", games: "الألعاب", messages: "الرسائل",
-  reports: "التقارير", projects: "المشاريع", bagrut: "بجروتي+", appearance: "المظهر", audit: "السجل", platform: "المنصة (للمالك)"
+  reports: "التقارير", projects: "المشاريع", bagrut: "بجروتي+", volunteer: "تطوعي+", appearance: "المظهر", audit: "السجل", platform: "المنصة (للمالك)"
 });
 
 const LIST = [
@@ -89,6 +89,18 @@ const LIST = [
   // BGR7 — the reports of a layer or of a homeroom class: status lists, subjects, exams ahead, print and export. No separate export
   // capability (design record §4.3): the export with identity numbers is the layer coordinator's, decided by the scope.
   ["bagrut.reports.view", "تقارير البجروت والبحث", ["bagrut.grades.view"]],
+  // TV1 — «تطوعي+» (docs/enterprise-volunteer-tv-plan.md §5.2). As for «بجروتي+», a capability of this module is only the SECOND layer:
+  // what a teacher may read and change is decided, in every access mode, by the module's own scope (lib/volunteer/scope.js): the
+  // officer's whole center (with a recent second factor), the homeroom teacher's own class, the project supervisor's own project.
+  ["volunteer.center.view", "رؤية مركز التطوع"],
+  ["volunteer.places.manage", "أماكن التطوع وجهاتها وشروطها ورموز المشرفين", ["volunteer.center.view"]],
+  ["volunteer.applications.decide", "البتّ في طلبات التطوع وتثبيت الطلاب", ["volunteer.center.view"]],
+  ["volunteer.sessions.verify", "اعتماد ساعات التطوع", ["volunteer.center.view"]],
+  ["volunteer.sessions.attest", "إقرار لقاءات المشروع الجماعي (مشرف المشروع)", ["volunteer.center.view"]],
+  ["volunteer.policy.manage", "سياسة الساعات ونماذج التقييم والمشاريع الجماعية", ["volunteer.center.view"]],
+  ["volunteer.reflections.evaluate", "تقييم تأملات طلاب الصف", ["volunteer.center.view"]],
+  ["volunteer.reports.view", "تقارير التطوع وكشوف الطباعة", ["volunteer.center.view"]],
+  ["volunteer.reports.ministry", "تقرير الوزارة بأرقام الهوية", ["volunteer.reports.view"]],
   ["appearance.theme.choose", "اختيار السمة"],
   ["appearance.palette.choose", "اختيار لوحة الألوان"],
   ["appearance.density.choose", "اختيار الكثافة"],

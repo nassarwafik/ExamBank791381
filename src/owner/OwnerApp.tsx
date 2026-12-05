@@ -18,6 +18,7 @@ import OwnerTeacherDetails from "./OwnerTeacherDetails";
 import OwnerAccessMode from "./OwnerAccessMode";
 import OwnerSchools from "./OwnerSchools";
 import OwnerBagrut from "./OwnerBagrut";
+import OwnerVolunteer from "./OwnerVolunteer";
 import OwnerCourses from "./OwnerCourses";
 import OwnerLibrary from "./OwnerLibrary";   // Tadris+ P6-D
 import OwnerLegacyClasses from "./OwnerLegacyClasses";   // Tadris+ P9-A2
@@ -95,7 +96,7 @@ export default function OwnerApp() {
     </section>
   );
   else if (boot.kind === "signed-in") {
-    const section: OwnerSection = route.view === "teachers" || route.view === "access" || route.view === "schools" || route.view === "courses" || route.view === "exams" || route.view === "legacy" || route.view === "bagrut" ? route.view : "home";   // P9-A2: legacy
+    const section: OwnerSection = route.view === "teachers" || route.view === "access" || route.view === "schools" || route.view === "courses" || route.view === "exams" || route.view === "legacy" || route.view === "bagrut" || route.view === "volunteer" ? route.view : "home";   // P9-A2: legacy
     const go = (h: string, view: OwnerView, teacherId: string | null = null, dashboard = false) => { if (window.location.hash !== h) window.location.hash = h; setRoute(view, teacherId, dashboard); };
     const signedOut = () => { clearOwnerToken(); load(); };
     account = <OwnerAccountMenu token={boot.token} view={boot.view} onAccount={() => go(ownerSectionHash("home"), "home")} onSignedOut={signedOut} />;
@@ -215,7 +216,8 @@ const SECTIONS: { id: OwnerSection; label: string }[] = [
   { id: "courses", label: "المقررات" },
   { id: "exams", label: "بنك الامتحانات" },
   { id: "legacy", label: "البيانات القديمة" },   // Tadris+ P9-A2
-  { id: "bagrut", label: "بجروتي+" }              // BGR5
+  { id: "bagrut", label: "بجروتي+" },             // BGR5
+  { id: "volunteer", label: "تطوعي+" }            // TV1
 ];
 
 /** Tadris+ P4-A — the console layout: the side menu (a named <nav>, the current section marked) and the section itself. */
@@ -249,6 +251,7 @@ function OwnerConsole({ token, view, section, teacherId, onSection, onTeacher, o
         {section === "exams" && <OwnerLibrary token={token} onSignedOut={onSignedOut} />}
         {section === "legacy" && <OwnerLegacyClasses token={token} onSignedOut={onSignedOut} />}
         {section === "bagrut" && <OwnerBagrut token={token} onSignedOut={onSignedOut} />}
+        {section === "volunteer" && <OwnerVolunteer token={token} onSignedOut={onSignedOut} />}
       </div>
     </div>
   );

@@ -119,7 +119,7 @@ describe("UX-7a StudentPortal — task-first home", () => {
     // The portal's independent mount effects issue the documented initial read set; on a loaded runner some of those
     // GETs start after the task list is already rendered. Settle the exact canonical set FIRST, so the baseline below
     // cannot mistake a late initial GET for a request caused by browsing the filters.
-    await waitFor(() => expect(gets(calls).sort()).toEqual(["/api/achievement-feed", "/api/student-bagrut", "/api/student-dashboard", "/api/student-gradebook", "/api/student-learning-materials", "/api/student-notifications", "/api/student-project-tracker"]));
+    await waitFor(() => expect(gets(calls).sort()).toEqual(["/api/achievement-feed", "/api/student-bagrut", "/api/student-dashboard", "/api/student-gradebook", "/api/student-learning-materials", "/api/student-notifications", "/api/student-project-tracker", "/api/student-volunteer"]));
     const before = calls.length;
     fireEvent.click(within(group).getByRole("button", { name: "مكتملة" }));
     expect(within(group).getByRole("button", { name: "مكتملة" }).getAttribute("aria-pressed")).toBe("true");
@@ -131,11 +131,11 @@ describe("UX-7a StudentPortal — task-first home", () => {
     expect(calls.length).toBe(before);
   });
 
-  it("issues exactly one dashboard GET, one feed GET, the project panel's GET, the learning-materials GET, (Phase 5D) the unread-messages summary GET (GB6b) the approved-marks GET and (BGR6) the Bagrut card GET on mount — and no POST", async () => {
+  it("issues exactly one dashboard GET, one feed GET, the project panel's GET, the learning-materials GET, (Phase 5D) the unread-messages summary GET (GB6b) the approved-marks GET and (BGR6) the Bagrut card GET and (TV6) the volunteer GET on mount — and no POST", async () => {
     const { calls, onLogout } = mount({ student, classroom, assignments: [], stats: baseStats });
     await screen.findByText(/مرحبًا أحمد/);
-    await waitFor(() => expect(gets(calls).length).toBe(7));
-    expect(gets(calls).sort()).toEqual(["/api/achievement-feed", "/api/student-bagrut", "/api/student-dashboard", "/api/student-gradebook", "/api/student-learning-materials", "/api/student-notifications", "/api/student-project-tracker"]);   // Phase 6D: the unified counts GET
+    await waitFor(() => expect(gets(calls).length).toBe(8));
+    expect(gets(calls).sort()).toEqual(["/api/achievement-feed", "/api/student-bagrut", "/api/student-dashboard", "/api/student-gradebook", "/api/student-learning-materials", "/api/student-notifications", "/api/student-project-tracker", "/api/student-volunteer"]);   // Phase 6D: the unified counts GET
     expect(posts(calls)).toEqual([]);
     expect(onLogout).not.toHaveBeenCalled();
     // the empty state keeps the list container (shell contract) and uses the shared EmptyState
@@ -211,7 +211,7 @@ describe("UX-7a StudentPortal — hierarchy and the primary section", () => {
     // would be one short and "+1" could never match (Quality Gate run 375: expected 4 to be 3). Settle the three
     // mount GETs pinned above ("issues exactly one dashboard GET, one feed GET, the project panel's GET and the
     // learning-materials GET") first.
-    await waitFor(() => expect(gets(calls).length).toBe(7));             // + the Phase 5D unread-messages summary GET + the GB6b approved-marks GET + the BGR6 Bagrut card GET
+    await waitFor(() => expect(gets(calls).length).toBe(8));             // + the Phase 5D unread-messages summary GET + the GB6b approved-marks GET + the BGR6 Bagrut card GET + the TV6 volunteer GET
     const before = calls.length;
     fireEvent.click((await list()).getByRole("button", { name: "النتيجة / محاولة جديدة" }));
     await waitFor(() => expect(calls.length).toBe(before + 1));
@@ -429,7 +429,7 @@ describe("UX-7a StudentPortal — identity, medals, average ring and the Strengt
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     expect(posts(calls)).toEqual([{ url: "/api/student-profile", method: "POST", body: { action: "setAvatar", avatarId: "a2" } }]);
     expect(screen.getByRole("button", { name: "تغيير الأيقونة (الحالية: قطة)" })).toBeTruthy();
-    expect(gets(calls).length).toBe(7);                                                // no re-read after the write (7 mount GETs incl. unread summary, Bagrut card and approved marks)
+    expect(gets(calls).length).toBe(8);                                                // no re-read after the write (8 mount GETs incl. unread summary, Bagrut card, approved marks and the TV6 volunteer read)
   });
 
   it("the share toggle is a real checkbox that posts setShareAchievements once per change", async () => {

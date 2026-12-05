@@ -1,0 +1,74 @@
+/* TV9 — «تطوعي+»: the officer's, the homeroom teacher's and the project supervisor's screens. Tokens only; logical properties (RTL first).
+   Every state is written in words; colour only repeats it. Tables scroll sideways inside their own region; the page never overflows. */
+.eb-vt-page{ display:flex; flex-direction:column; gap:var(--eb-space-3); min-width:0; }
+.eb-vt-door{ margin:0; }
+.eb-vt-state{ display:flex; flex-direction:column; align-items:flex-start; gap:var(--eb-space-3); padding:var(--eb-space-4); border:1px solid var(--eb-line); border-radius:var(--eb-r); background:var(--eb-surface); }
+.eb-vt-state h2, .eb-vt-state p{ margin:0; }
+.eb-vt-section{ display:flex; flex-direction:column; gap:var(--eb-space-3); min-width:0; padding:var(--eb-space-4); border:1px solid var(--eb-line); border-radius:var(--eb-r); background:var(--eb-surface); }
+.eb-vt-section h3, .eb-vt-section h4, .eb-vt-section p{ margin:0; }
+.eb-vt-tools, .eb-vt-actions{ display:flex; flex-wrap:wrap; align-items:flex-end; gap:var(--eb-space-2) var(--eb-space-3); }
+.eb-vt-actions{ align-items:center; }
+.eb-vt-field{ display:flex; flex-direction:column; gap:var(--eb-space-1); min-width:0; }
+.eb-vt-field.is-inline{ flex:0 0 auto; inline-size:min(100%, 240px); }
+.eb-vt-field input, .eb-vt-field select, .eb-vt-field textarea{ min-height:40px; max-width:100%; }
+/* The fields of the module look like the kit's: its own border, radius and focus ring. A native <select> keeps its native list. */
+.eb-vt-field :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea), .eb-vt-input{
+  box-sizing:border-box; padding-block:var(--eb-space-1); padding-inline:var(--eb-space-3);
+  border:1px solid var(--eb-border-strong); border-radius:var(--eb-r-sm); background-color:var(--eb-surface); color:var(--eb-text);
+  font:inherit; font-size:var(--eb-fs-14); line-height:var(--eb-lh-tight);
+}
+.eb-vt-field :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea):hover, .eb-vt-input:hover{ border-color:var(--eb-primary); }
+.eb-vt-field :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea):focus-visible, .eb-vt-input:focus-visible{ outline:var(--eb-focus-ring); outline-offset:var(--eb-focus-offset); border-color:var(--eb-primary); }
+.eb-vt-field :is(input, select, textarea):disabled, .eb-vt-input:disabled{ cursor:not-allowed; opacity:.65; background-color:var(--eb-surface-2); }
+.eb-vt-field textarea{ min-height:5em; }
+.eb-vt-hint{ margin:0; font-size:var(--eb-fs-12); color:var(--eb-muted); }
+.eb-vt-error{ margin:0; color:var(--eb-danger-tx); }
+.eb-vt-warning{ margin:0; color:var(--eb-warn-tx); }
+.eb-vt-done{ margin:0; color:var(--eb-success-tx); font-weight:var(--eb-fw-bold); }
+.eb-vt-error ul, .eb-vt-warning ul{ margin:var(--eb-space-1) 0 0; padding-inline-start:var(--eb-space-4); }
+.eb-vt-link{ border:0; background:none; padding:var(--eb-space-1); color:inherit; text-decoration:underline; cursor:pointer; font:inherit; min-height:32px; }
+.eb-vt-link.is-danger{ color:var(--eb-danger-tx); }
+.eb-vt-check{ display:inline-flex; align-items:center; gap:var(--eb-space-1); min-height:32px; }
+/* The second factor */
+.eb-vt-factor{ display:flex; flex-direction:column; gap:var(--eb-space-3); max-width:520px; padding:var(--eb-space-4); border:1px solid var(--eb-line); border-radius:var(--eb-r); background:var(--eb-surface); }
+.eb-vt-factor h2{ margin:0; font-size:var(--eb-fs-16); }
+.eb-vt-factor-form{ display:flex; flex-direction:column; gap:var(--eb-space-3); min-width:0; }
+.eb-vt-factor-intro{ margin:0; }
+.eb-vt-qr{ margin:0 auto; width:min(220px, 100%); padding:var(--eb-space-2); background:var(--eb-surface); border:1px solid var(--eb-line); border-radius:var(--eb-r); }
+.eb-vt-qr svg{ display:block; width:100%; height:auto; }
+.eb-vt-qr-ground{ fill:var(--eb-surface); }
+.eb-vt-qr-ink{ fill:var(--eb-ink); }
+.eb-vt-recovery{ margin:0; padding-inline-start:var(--eb-space-4); display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:var(--eb-space-1) var(--eb-space-4); }
+
+/* Lists, tables and the cards of the screens */
+.eb-vt-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:var(--eb-space-2); }
+.eb-vt-item{ display:flex; flex-direction:column; gap:var(--eb-space-2); padding:var(--eb-space-3); border:1px solid var(--eb-line); border-radius:var(--eb-r-sm); background:var(--eb-surface); min-width:0; overflow-wrap:anywhere; }
+.eb-vt-item-head{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--eb-space-2); min-width:0; }
+.eb-vt-badge{ display:inline-flex; align-items:center; padding:0 var(--eb-space-2); border-radius:999px; border:1px solid var(--eb-line); font-size:var(--eb-fs-12); background:var(--eb-surface-2); }
+.eb-vt-badge.is-good{ color:var(--eb-success-tx); border-color:currentColor; }
+.eb-vt-badge.is-warn{ color:var(--eb-warn-tx); border-color:currentColor; }
+.eb-vt-badge.is-bad{ color:var(--eb-danger-tx); border-color:currentColor; }
+.eb-vt-scroll{ overflow-x:auto; max-inline-size:100%; }
+.eb-vt-table{ inline-size:100%; border-collapse:collapse; font-size:var(--eb-fs-14); font-variant-numeric:tabular-nums; }
+.eb-vt-table th, .eb-vt-table td{ padding:var(--eb-space-1) var(--eb-space-2); border-block-end:1px solid var(--eb-line); text-align:start; vertical-align:top; }
+.eb-vt-table th{ white-space:nowrap; }
+.eb-vt-stats{ display:grid; grid-template-columns:repeat(auto-fit, minmax(9em, 1fr)); gap:var(--eb-space-2); margin:0; }
+.eb-vt-stats div{ padding:var(--eb-space-2) var(--eb-space-3); border:1px solid var(--eb-line); border-radius:var(--eb-r-sm); background:var(--eb-surface); }
+.eb-vt-stats dt{ font-size:var(--eb-fs-12); color:var(--eb-muted); }
+.eb-vt-stats dd{ margin:0; font-size:var(--eb-fs-16); font-weight:var(--eb-fw-bold); }
+.eb-vt-secret{ display:flex; flex-direction:column; gap:var(--eb-space-2); padding:var(--eb-space-3); border:2px dashed var(--eb-line); border-radius:var(--eb-r); background:var(--eb-surface-2); }
+.eb-vt-secret code{ font-size:var(--eb-fs-24, 1.5rem); letter-spacing:.4em; }
+.eb-vt-drawing{ inline-size:100%; max-inline-size:360px; aspect-ratio:3 / 1; border:1px solid var(--eb-line); border-radius:var(--eb-r-sm); background:var(--eb-surface); color:var(--eb-text); }
+.eb-vt-criterion{ border:1px solid var(--eb-line); border-radius:var(--eb-r-sm); padding:var(--eb-space-2) var(--eb-space-3); margin:0; display:flex; flex-direction:column; gap:var(--eb-space-2); min-width:0; }
+.eb-vt-criterion legend{ padding-inline:var(--eb-space-1); overflow-wrap:anywhere; }
+.eb-vt-scale{ display:flex; flex-wrap:wrap; gap:var(--eb-space-3); }
+.eb-vt-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(12em, 1fr)); gap:var(--eb-space-2) var(--eb-space-3); }
+
+@media (max-width: 640px){
+  .eb-vt-section, .eb-vt-factor{ padding:var(--eb-space-3); }
+  .eb-vt-field.is-inline{ flex:1 1 auto; inline-size:100%; }
+  .eb-vt-recovery{ grid-template-columns:1fr; }
+}
+@media print{ .eb-vt-actions, .eb-vt-tools, .eb-vt-door{ display:none; } }
+.eb-vt-sr{ position:absolute; inline-size:1px; block-size:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.eb-vt-hours{ inline-size:5em; }

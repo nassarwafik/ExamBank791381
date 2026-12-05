@@ -398,7 +398,10 @@ describe("BGR2 — R13: the module is reachable only from its own routes, and te
       const name = rel(f);
       if (MODULE(name)) continue;
       const src = readFileSync(f, "utf8");
-      if (/require\("[^"]*\/bagrut\/[^"]*"\)/.test(src) || /identity\/teacher-mfa|teacher-mfa"\)/.test(src)) offenders.push(name + ": requires the module");
+      // TV1 — «تطوعي+» shares the teacher's second factor (docs/enterprise-volunteer-tv-plan.md §5.3): ITS files may require
+      // teacher-mfa; nothing of lib/bagrut, and nothing outside the two modules.
+      const volunteer = /^lib\/volunteer\//.test(name) || /^functions\/(volunteer-[a-z-]+|owner-volunteer|student-volunteer)\.js$/.test(name);
+      if (/require\("[^"]*\/bagrut\/[^"]*"\)/.test(src) || (!volunteer && /identity\/teacher-mfa|teacher-mfa"\)/.test(src))) offenders.push(name + ": requires the module");
       if (src.includes("platform/bagrut") || src.includes("accounts/teacher-mfa")) offenders.push(name + ": names the module's storage");
     }
     expect(offenders).toEqual([]);
