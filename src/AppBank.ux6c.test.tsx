@@ -72,8 +72,9 @@ describe("UX-6c — Exam Bank navigation", () => {
     // exactly the two entry loads; App's pre-existing per-view effect also re-reads the project summary on any view change (unchanged),
     // and the ONE teacher self-profile read of the session (identity) may still be in flight from login.
     // (App's global badge reads — project-tracker summary, teacher-profile, Phase 5D unread-messages summary — are not bank loads.
-    // Nor is the ONE «بجروتي+» scope read of the session (BGR5), which, like the profile read, may still be on its way from login.)
-    await waitFor(() => expect(calls.slice(before).filter(u => !u.includes("/api/project-tracker") && !u.includes("/api/teacher-profile") && !u.includes("/api/messages?kind=unread-summary") && !u.includes("/api/bagrut-scope")).sort()).toEqual(["/api/bank-questions", "/api/saved-exams"]));
+    // Nor is the ONE «بجروتي+» scope read of the session (BGR5), which, like the profile read, may still be on its way from login; nor
+    // the ONE «تطوعي+» scope read (TV9).)
+    await waitFor(() => expect(calls.slice(before).filter(u => !u.includes("/api/project-tracker") && !u.includes("/api/teacher-profile") && !u.includes("/api/messages?kind=unread-summary") && !u.includes("/api/bagrut-scope") && !u.includes("/api/volunteer-scope")).sort()).toEqual(["/api/bank-questions", "/api/saved-exams"]));
     expect(within(sidebar()).getAllByRole("button").filter(b => b.getAttribute("aria-current") === "page")).toHaveLength(1);
     fireEvent.click(nav("باني الامتحان"));
     expect(h1()).toBe("باني الامتحان"); expect(document.querySelector(".builder-content")).toBeTruthy();
