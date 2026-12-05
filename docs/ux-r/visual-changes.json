@@ -2005,6 +2005,16 @@
       "page": "reports",
       "viewport": "phone",
       "reason": "Hotfix: the shared chip button's phone touch target (src/ui/ui.css; the UX-8a phone rule sat before the base rule, so 34 px won). On a phone the report categories («الكل»، «الطلاب»، «التقييمات والواجبات»، «المشاريع») are now 44 px tall (were 34): the page is 10 px taller below them, nothing else changes."
+    },
+    {
+      "page": "login",
+      "viewport": "all",
+      "reason": "Tadris+ HERO-2 (docs/enterprise-login-hero-tadris.md, requested by the owner 2026-12-05: the platform is no longer only exams and networks) — the login hero is redesigned for Tadris+ «التعليم المتكامل»: new kicker, headline «التعليم المتكامل في منصة واحدة», lead and four points (exams, books and coding labs, projects and reports, Bagruti+), the form's subtitle «منصة التعليم المتكامل للمعلم والطالب», and a new illustration (six module tiles joined by a dotted path) in place of the network constellation; on a phone the tiles are hidden behind the banner text. The form itself does not move."
+    },
+    {
+      "page": "login-error",
+      "viewport": "all",
+      "reason": "Tadris+ HERO-2 (docs/enterprise-login-hero-tadris.md, requested by the owner 2026-12-05: the platform is no longer only exams and networks) — the login hero is redesigned for Tadris+ «التعليم المتكامل»: new kicker, headline «التعليم المتكامل في منصة واحدة», lead and four points (exams, books and coding labs, projects and reports, Bagruti+), the form's subtitle «منصة التعليم المتكامل للمعلم والطالب», and a new illustration (six module tiles joined by a dotted path) in place of the network constellation; on a phone the tiles are hidden behind the banner text. The form itself does not move."
     }
   ]
 }

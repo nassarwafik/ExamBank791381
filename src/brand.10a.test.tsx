@@ -96,12 +96,17 @@ describe("login hero (Phase 10A)", () => {
     expect(net.querySelector("mask")).toBeTruthy();                                                    // the constellation fades out
     expect(net.querySelector("g[mask]")).toBeTruthy();
     expect(net.querySelectorAll("path").length).toBeGreaterThanOrEqual(5);
-    expect(within(hero).getByRole("heading", { level: 2, name: "منصة الامتحانات والتدريب الذكي لشبكات الاتصال" })).toBeTruthy();
-    expect(hero.querySelector(".auth-kicker")!.textContent).toContain("شبكات الاتصال");
-    expect(hero.querySelector(".auth-lead")!.textContent).toContain("في مساحة واحدة");
+    // Tadris+ HERO-2 — the platform is no longer an exam bank for networks: the hero names it as Tadris+ — التعليم المتكامل.
+    expect(within(hero).getByRole("heading", { level: 2, name: "التعليم المتكامل في منصة واحدة" })).toBeTruthy();
+    expect(hero.querySelector(".auth-kicker")!.textContent).toBe("تعليم · تقييم · متابعة — للمعلم والطالب والمدرسة");
+    expect(hero.querySelector(".auth-lead")!.textContent).toContain("حتى شهادة البجروت");
+    expect(hero.textContent).not.toContain("شبكات الاتصال");
+    expect(document.querySelector(".auth-sub")!.textContent!.trim()).toBe("منصة التعليم المتكامل للمعلم والطالب");
     const points = within(hero).getByRole("list", { name: "ما تقدّمه المنصة" });
-    expect(within(points).getAllByRole("listitem").length).toBe(3);
-    expect(points.querySelectorAll("svg[aria-hidden='true']").length).toBe(3);
+    expect(within(points).getAllByRole("listitem").map(li => li.textContent)).toEqual(["امتحانات وواجبات بتصحيح فوري", "كتب ودروس تفاعلية ومختبرات برمجة", "مشاريع صفية وتقارير تتابع تقدّم كل طالب", "بجروتي+: متابعة استحقاق شهادة البجروت"]);
+    expect(points.querySelectorAll("svg[aria-hidden='true']").length).toBe(4);
+    expect(net.querySelectorAll(".auth-net-halos rect").length).toBe(6);                                // the six module tiles
+    expect(net.querySelectorAll(".auth-net-glyphs path").length).toBe(6);                                 // book, code, task, report, cap, people
     const note = hero.querySelector(".login-role-note") as HTMLElement;
     expect(note.textContent?.replace(/\s+/g, " ").trim()).toBe("معلم طالب");                          // UX-8b contract kept
     expect(note.querySelectorAll('svg[aria-hidden="true"]').length).toBe(2);
@@ -118,6 +123,7 @@ describe("login hero (Phase 10A)", () => {
     expect(norm).toContain(".auth-brand.login-role-note.auth-feature{display:inline-flex;");
     expect(norm).toContain("@media(max-width:900px){.auth{grid-template-columns:1fr;}");
     expect(norm).toContain(".auth-kicker,.auth-points,.auth-brand.auth-features.login-role-note{display:none;}");
+    expect(norm).toContain("@media(max-width:900px){.auth-net.auth-net-halos,.auth-net.auth-net-glyphs{display:none;}}");   // HERO-2: no tiles behind the phone banner's text
     expect(css).not.toMatch(/(?:margin|padding)-(?:left|right)\s*:/);
     expect(css).not.toMatch(/\b(?:left|right)\s*:/);
     expect((css.match(/@keyframes/g) || []).length).toBe(1);                                            // only the pre-existing card fade-in
