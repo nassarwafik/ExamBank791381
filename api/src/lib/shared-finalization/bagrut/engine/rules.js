@@ -139,6 +139,20 @@ function validateRuleSet(input) {
             });
             if (sum !== exports.PERMILLE)
                 err("WEIGHTS_SUM", p + ".components");
+            if (s.mainCode !== undefined && !(typeof s.mainCode === "string" && CODE_RE.test(s.mainCode)))
+                err("MAIN_CODE", p + ".mainCode");
+            if (s.listed !== undefined) {
+                const counted = new Set(components.filter(isObject).filter(c => hasOwn(c, "questionnaire")).map(c => String(c.questionnaire)));
+                if (!Array.isArray(s.listed) || s.listed.length > 40 || new Set(s.listed).size !== s.listed.length)
+                    err("LISTED", p + ".listed");
+                else
+                    s.listed.forEach((key, j) => {
+                        if (typeof key !== "string" || !questionnaires.has(key))
+                            err("UNKNOWN_QUESTIONNAIRE", p + ".listed[" + j + "]");
+                        else if (counted.has(key))
+                            err("LISTED_AND_COUNTED", p + ".listed[" + j + "]");
+                    });
+            }
         });
     const sourcesOf = (id) => (subjects.get(id) || []).filter(isObject).filter(c => hasOwn(c, "fromSubject")).map(c => String(c.fromSubject));
     for (const [id] of subjects) {

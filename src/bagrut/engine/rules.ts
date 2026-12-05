@@ -32,8 +32,13 @@ export type MagenRule = Readonly<{ ratioPermille?: number; bySession?: Readonly<
  */
 export type QuestionnaireRule = Readonly<{ key: string; labels: Labels; codes: readonly string[]; kind: QuestionnaireKind; magen: MagenRule | null; headers?: readonly string[] }>;
 export type ComponentRule = Readonly<{ weightPermille: number; questionnaire: string } | { weightPermille: number; fromSubject: string }>;
-/** `units: null` — the brief does not state them; the coordinator confirms (reported as «unconfirmed», never guessed). */
-export type SubjectRule = Readonly<{ subjectId: string; labels: Labels; units: number | null; components: readonly ComponentRule[] }>;
+/**
+ * `units: null` — the brief does not state them; the coordinator confirms (reported as «unconfirmed», never guessed).
+ * BGR10 (optional, owner decision 2026-12-05): `mainCode` — the Ministry's MAIN questionnaire number of the subject (899580), shown
+ * next to it; `listed` — questionnaires the coordinator lists under the subject with an EMPTY share: «a field left empty does not enter
+ * the grade». They are shown, never weighed: the subject's final comes from `components` alone.
+ */
+export type SubjectRule = Readonly<{ subjectId: string; labels: Labels; units: number | null; components: readonly ComponentRule[]; mainCode?: string; listed?: readonly string[] }>;
 /** A requirement of a track: the student passes ONE of these subjects (English at 3, 4 or 5 units). */
 export type TrackSlot = Readonly<{ slotId: string; labels: Labels; anyOf: readonly string[] }>;
 export type TrackRule = Readonly<{ trackId: string; labels: Labels; slots: readonly TrackSlot[] }>;
@@ -148,6 +153,16 @@ export function validateRuleSet(input: unknown): RuleProblem[] {
       if (byQuestionnaire && !(typeof c.questionnaire === "string" && questionnaires.has(c.questionnaire))) err("UNKNOWN_QUESTIONNAIRE", cp + ".questionnaire");
     });
     if (sum !== PERMILLE) err("WEIGHTS_SUM", p + ".components");
+    // BGR10 — the main questionnaire number, and the questionnaires listed under the subject without a share (never weighed).
+    if (s.mainCode !== undefined && !(typeof s.mainCode === "string" && CODE_RE.test(s.mainCode))) err("MAIN_CODE", p + ".mainCode");
+    if (s.listed !== undefined) {
+      const counted = new Set(components.filter(isObject).filter(c => hasOwn(c, "questionnaire")).map(c => String(c.questionnaire)));
+      if (!Array.isArray(s.listed) || s.listed.length > 40 || new Set(s.listed).size !== s.listed.length) err("LISTED", p + ".listed");
+      else s.listed.forEach((key: unknown, j: number) => {
+        if (typeof key !== "string" || !questionnaires.has(key)) err("UNKNOWN_QUESTIONNAIRE", p + ".listed[" + j + "]");
+        else if (counted.has(key)) err("LISTED_AND_COUNTED", p + ".listed[" + j + "]");
+      });
+    }
   });
   // A component that is another subject's final: the subject exists, is not itself, and the references make no cycle.
   const sourcesOf = (id: string): string[] => (subjects.get(id) || []).filter(isObject).filter(c => hasOwn(c, "fromSubject")).map(c => String(c.fromSubject));

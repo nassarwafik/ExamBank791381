@@ -126,6 +126,14 @@ export function subjectsInUse(c: CompiledRules, students: readonly BagrutStudent
   const used = c.rules.subjects.filter(s => students.some(st => st.record.plan.subjects.includes(s.subjectId) || hasAnyAttempt(c, st.record, s.subjectId))).map(s => s.subjectId);
   return used.length ? used : c.rules.subjects.map(s => s.subjectId);
 }
+/**
+ * BGR10 — the plan subjects of one student after his class's choice («مواضيع الصف»): a TOUCHED subject is what the user decided for the
+ * whole class; every other subject stays as the student had it. Rule-set order; a subject the rules no longer know is not dropped here.
+ */
+export function classPlanSubjects(c: CompiledRules, current: readonly string[], touched: Readonly<Record<string, boolean>>): string[] {
+  return c.rules.subjects.map(s => s.subjectId).filter(id => (Object.prototype.hasOwnProperty.call(touched, id) ? touched[id] : current.includes(id)))
+    .concat(current.filter(id => !c.subject.has(id)));
+}
 /** Whether a subject concerns a student at all (in the plan, or a grade was entered for it). */
 export const studentTakes = (c: CompiledRules, record: BagrutRecord, subjectId: string): boolean => record.plan.subjects.includes(subjectId) || hasAnyAttempt(c, record, subjectId);
 
