@@ -2015,6 +2015,16 @@
       "page": "login-error",
       "viewport": "all",
       "reason": "Tadris+ HERO-2 (docs/enterprise-login-hero-tadris.md, requested by the owner 2026-12-05: the platform is no longer only exams and networks) — the login hero is redesigned for Tadris+ «التعليم المتكامل»: new kicker, headline «التعليم المتكامل في منصة واحدة», lead and four points (exams, books and coding labs, projects and reports, Bagruti+), the form's subtitle «منصة التعليم المتكامل للمعلم والطالب», and a new illustration (six module tiles joined by a dotted path) in place of the network constellation; on a phone the tiles are hidden behind the banner text. The form itself does not move."
+    },
+    {
+      "page": "login",
+      "viewport": "all",
+      "reason": "Tadris+ HERO-2.1 (docs/enterprise-login-hero-tadris.md §5, requested by the owner 2026-12-05: add «تطوعي+») — the login hero names «تطوعي+»: the lead now says «مشاريع صفية وتطوّع» and a fifth point «تطوعي+: ساعات التطوع وأماكنه ومشاريعه المجتمعية» (heart icon) sits before «بجروتي+»; the module tiles are rearranged (a column at the far edge and an arc along the top, the heart of «تطوعي+» in place of the people tile) and the drawing stops growing at 760px, so on a wide or short screen no tile is drawn over the kicker or the logo's caption. The form itself does not move."
+    },
+    {
+      "page": "login-error",
+      "viewport": "all",
+      "reason": "Tadris+ HERO-2.1 (docs/enterprise-login-hero-tadris.md §5, requested by the owner 2026-12-05: add «تطوعي+») — the login hero names «تطوعي+»: the lead now says «مشاريع صفية وتطوّع» and a fifth point «تطوعي+: ساعات التطوع وأماكنه ومشاريعه المجتمعية» (heart icon) sits before «بجروتي+»; the module tiles are rearranged (a column at the far edge and an arc along the top, the heart of «تطوعي+» in place of the people tile) and the drawing stops growing at 760px, so on a wide or short screen no tile is drawn over the kicker or the logo's caption. The form itself does not move."
     }
   ]
 }

@@ -34,8 +34,10 @@
     radial-gradient(620px 460px at -6% 104%, color-mix(in srgb, var(--eb-primary-strong) 40%, transparent), transparent 60%),
     linear-gradient(168deg,var(--eb-navy) 0%,var(--eb-primary) 52%,var(--eb-primary-strong) 100%);
 }
-/* full panel width at its intrinsic 640:800 aspect, anchored to the top and clipped by the panel (no preserveAspectRatio). */
-.auth-net{ position:absolute; inset-block-start:0; inset-inline:0; width:100%; height:auto; pointer-events:none; z-index:0; }
+/* full panel width at its intrinsic 640:800 aspect, anchored to the top and clipped by the panel (no preserveAspectRatio).
+   HERO-2.1: never wider than 760px (anchored at the inline start, the logo's side), so on a wide, short screen the module tiles
+   stay in the band above the kicker instead of growing over the headline. */
+.auth-net{ position:absolute; inset-block-start:0; inset-inline:0; width:100%; height:auto; pointer-events:none; z-index:0; max-width:760px; }
 .auth-brand > :not(.auth-net){ position:relative; z-index:1; }
 
 .auth-brand-top{ display:flex; align-items:center; gap:12px; }

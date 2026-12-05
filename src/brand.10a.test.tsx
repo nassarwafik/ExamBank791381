@@ -100,13 +100,22 @@ describe("login hero (Phase 10A)", () => {
     expect(within(hero).getByRole("heading", { level: 2, name: "التعليم المتكامل في منصة واحدة" })).toBeTruthy();
     expect(hero.querySelector(".auth-kicker")!.textContent).toBe("تعليم · تقييم · متابعة — للمعلم والطالب والمدرسة");
     expect(hero.querySelector(".auth-lead")!.textContent).toContain("حتى شهادة البجروت");
+    expect(hero.querySelector(".auth-lead")!.textContent).toContain("مشاريع صفية وتطوّع");                // HERO-2.1: «تطوعي+» is part of the platform
     expect(hero.textContent).not.toContain("شبكات الاتصال");
     expect(document.querySelector(".auth-sub")!.textContent!.trim()).toBe("منصة التعليم المتكامل للمعلم والطالب");
     const points = within(hero).getByRole("list", { name: "ما تقدّمه المنصة" });
-    expect(within(points).getAllByRole("listitem").map(li => li.textContent)).toEqual(["امتحانات وواجبات بتصحيح فوري", "كتب ودروس تفاعلية ومختبرات برمجة", "مشاريع صفية وتقارير تتابع تقدّم كل طالب", "بجروتي+: متابعة استحقاق شهادة البجروت"]);
-    expect(points.querySelectorAll("svg[aria-hidden='true']").length).toBe(4);
+    expect(within(points).getAllByRole("listitem").map(li => li.textContent)).toEqual(["امتحانات وواجبات بتصحيح فوري", "كتب ودروس تفاعلية ومختبرات برمجة", "مشاريع صفية وتقارير تتابع تقدّم كل طالب", "تطوعي+: ساعات التطوع وأماكنه ومشاريعه المجتمعية", "بجروتي+: متابعة استحقاق شهادة البجروت"]);
+    expect(points.querySelectorAll("svg[aria-hidden='true']").length).toBe(5);
     expect(net.querySelectorAll(".auth-net-halos rect").length).toBe(6);                                // the six module tiles
-    expect(net.querySelectorAll(".auth-net-glyphs path").length).toBe(6);                                 // book, code, task, report, cap, people
+    expect(net.querySelectorAll(".auth-net-glyphs path").length).toBe(6);                                 // report, book, code, task, the heart of «تطوعي+», the cap of «بجروتي+»
+    // HERO-2.1: the tiles stay out of the logo's side of the drawing (its caption is a fixed size, the drawing scales) and out of the
+    // band where the kicker and the headline start, so no desktop width draws a tile over the text.
+    for (const r of Array.from(net.querySelectorAll(".auth-net-halos rect"))) {
+      const [x, y, w, h] = ["x", "y", "width", "height"].map(a => Number(r.getAttribute(a)));
+      expect(x + w).toBeLessThanOrEqual(412);
+      expect(y + h).toBeLessThanOrEqual(308);
+      if (x + w > 80) expect(y + h).toBeLessThanOrEqual(128);                                           // only the far column goes lower
+    }
     const note = hero.querySelector(".login-role-note") as HTMLElement;
     expect(note.textContent?.replace(/\s+/g, " ").trim()).toBe("معلم طالب");                          // UX-8b contract kept
     expect(note.querySelectorAll('svg[aria-hidden="true"]').length).toBe(2);
@@ -116,7 +125,7 @@ describe("login hero (Phase 10A)", () => {
     const css = read("src/login-pro.css");
     const norm = css.replace(/\s+/g, "");
     expect(norm).toContain(".auth-brand{position:relative;overflow:hidden;");
-    expect(norm).toContain(".auth-net{position:absolute;inset-block-start:0;inset-inline:0;width:100%;height:auto;pointer-events:none;");
+    expect(norm).toContain(".auth-net{position:absolute;inset-block-start:0;inset-inline:0;width:100%;height:auto;pointer-events:none;z-index:0;max-width:760px;}");   // HERO-2.1: the drawing stops growing on a wide screen
     expect(read("src/App.tsx")).not.toContain("preserveAspectRatio=");                                  // the bundle guard's lazy-visual signature must stay out of the initial chunk
     expect(norm).toContain(".auth-brand>:not(.auth-net){position:relative;z-index:1;}");
     expect(norm).toContain(".auth-brand.auth-features.login-role-note{display:flex;flex-wrap:wrap;");            // pills, not bars
