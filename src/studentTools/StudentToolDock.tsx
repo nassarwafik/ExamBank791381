@@ -4,6 +4,8 @@ import type { LabDraft } from "./automataLab";
 import type { NetLab } from "./networkLab";
 import { provideLabOpener } from "./automataLabHandoff";
 import { provideCSharpOpener, type BookProgram } from "./csharpEditorHandoff";
+import { provideRuntimeOpener } from "./runtimeEditorHandoff";
+import type { RuntimeIncoming } from "./RuntimeEditorTool";
 import type { ColumnsKeeper } from "./bookTraceColumnsClient";
 import type { BookTraceColumns } from "./traceTableSpec";
 import type { CSharpToolRunner } from "./csharpToolRun";
@@ -111,8 +113,8 @@ function BookDiagramTool({ book, labDiagram, formAttachToken }: { book: boolean;
   );
 }
 
-function ToolBody({ tool, csharp, full = false, incoming, csIncoming, book = false, toDiagram, labDiagram, formAttachToken }: {
-  tool: StudentToolConfigV1; csharp: CSharpRun; full?: boolean; incoming?: Incoming | null; csIncoming?: CSharpIncoming | null; book?: boolean;
+function ToolBody({ tool, csharp, full = false, incoming, csIncoming, rtIncoming, book = false, toDiagram, labDiagram, formAttachToken }: {
+  tool: StudentToolConfigV1; csharp: CSharpRun; full?: boolean; incoming?: Incoming | null; csIncoming?: CSharpIncoming | null; rtIncoming?: RuntimeIncoming | null; book?: boolean;
   toDiagram?: (lab: NetLab) => void; labDiagram?: LabToDiagram | null; formAttachToken?: string;
 }) {
   switch (tool.id) {
@@ -140,7 +142,7 @@ function ToolBody({ tool, csharp, full = false, incoming, csIncoming, book = fal
     case "webEditor": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل محرّر HTML و CSS…</p>}><WebEditorTool full={full} draft={book} /></Suspense>;
     case "regexEditor": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل محرّر Regex…</p>}><RegexEditorTool full={full} draft={book} /></Suspense>;
     // RT1 — «محرّر زمن التشغيل» keeps its code on this device in a BOOK only, as the editors above
-    case "runtimeEditor": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل محرّر زمن التشغيل…</p>}><RuntimeEditorTool full={full} draft={book} /></Suspense>;
+    case "runtimeEditor": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل محرّر زمن التشغيل…</p>}><RuntimeEditorTool full={full} draft={book} incoming={book ? rtIncoming ?? undefined : undefined} /></Suspense>;
     default: return null;
   }
 }
@@ -162,6 +164,7 @@ export default function StudentToolDock({ studentTools, sectionId, onToolOpen, c
   const [mounted, setMounted] = useState<ReadonlySet<StudentToolId>>(() => new Set());
   const [incoming, setIncoming] = useState<Incoming | null>(null);
   const [csIncoming, setCsIncoming] = useState<CSharpIncoming | null>(null);   // V27a
+  const [rtIncoming, setRtIncoming] = useState<RuntimeIncoming | null>(null);   // RT2
   const [labDiagram, setLabDiagram] = useState<LabToDiagram | null>(null);
   const fabRef = useRef<HTMLButtonElement>(null);
   // Phase T3 — the open panel can be dragged by its header on wide screens (on a phone it is a bottom sheet). One offset for the dock:
@@ -252,6 +255,14 @@ export default function StudentToolDock({ studentTools, sectionId, onToolOpen, c
     return provideCSharpOpener(program => { setCsIncoming(prev => ({ ...program, seq: (prev?.seq ?? 0) + 1 })); openRef.current("csharpEditor"); });
   }, [csharpOpens]);
 
+  // RT2 — the C# examples of the chapter «تحليل نجاعة الألغوريثمات» may open a copy of their code in «محرّر زمن التشغيل», while this
+  // BOOK bar offers it (an exam's bar never provides the opener)
+  const runtimeOpens = labHandoff && enabled.some(t => t.id === "runtimeEditor");
+  useEffect(() => {
+    if (!runtimeOpens) return;
+    return provideRuntimeOpener(source => { setRtIncoming(prev => ({ source, seq: (prev?.seq ?? 0) + 1 })); openRef.current("runtimeEditor"); });
+  }, [runtimeOpens]);
+
   // DG7 — the network lab hands its network to the diagram editor, when this bar offers both
   const toDiagram = enabled.some(t => t.id === "diagramEditor")
     ? (lab: NetLab) => { setLabDiagram(prev => ({ lab, seq: (prev?.seq ?? 0) + 1 })); openRef.current("diagramEditor"); }
@@ -289,7 +300,7 @@ export default function StudentToolDock({ studentTools, sectionId, onToolOpen, c
                 <button type="button" className="stt-close" onClick={close} aria-label={"إغلاق " + toolTitle(t)}>✕</button>
               </span>
             </header>
-            <div className="stt-panel-body"><ToolBoundary><ToolBody tool={t} csharp={csharp} full={isFull} incoming={t.id === "automataLab" ? incoming : null} csIncoming={t.id === "csharpEditor" ? csIncoming : null} book={labHandoff}
+            <div className="stt-panel-body"><ToolBoundary><ToolBody tool={t} csharp={csharp} full={isFull} incoming={t.id === "automataLab" ? incoming : null} csIncoming={t.id === "csharpEditor" ? csIncoming : null} rtIncoming={t.id === "runtimeEditor" ? rtIncoming : null} book={labHandoff}
               toDiagram={toDiagram} labDiagram={t.id === "diagramEditor" ? labDiagram : null} formAttachToken={formAttachToken} /></ToolBoundary></div>
           </section>
         );
