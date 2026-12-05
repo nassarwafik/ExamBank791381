@@ -218,7 +218,7 @@ export default function BagrutStudentCard({ token, scopeRef, compiled, studentId
             </select>
           </label>
           <fieldset className="eb-bg-checks"><legend>مواد الطالب</legend>
-            {compiled.rules.subjects.map(s => <label key={s.subjectId}><input type="checkbox" checked={plan.subjects.includes(s.subjectId)} onChange={() => setPlan({ ...plan, subjects: toggle(plan.subjects, s.subjectId) })} /> <bdi>{labelOf(s.labels, s.subjectId)}</bdi></label>)}
+            {compiled.rules.subjects.map(s => <label key={s.subjectId}><input type="checkbox" checked={plan.subjects.includes(s.subjectId)} onChange={() => setPlan({ ...plan, subjects: toggle(plan.subjects, s.subjectId) })} /> <bdi>{labelOf(s.labels, s.subjectId)}</bdi>{s.mainCode && <span className="eb-bg-code" dir="ltr">{s.mainCode}</span>}</label>)}
           </fieldset>
           {compiled.rules.eligibility.schoolItems.length > 0 && (
             <fieldset className="eb-bg-checks"><legend>التقييم المدرسي المنجَز</legend>

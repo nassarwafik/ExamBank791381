@@ -88,6 +88,15 @@
 .eb-bg-attempt-form strong{ flex:1 1 100%; }
 
 /* Rules */
+.eb-bg-subject-rules{ display:flex; flex-direction:column; gap:var(--eb-space-2); min-width:0; }
+.eb-bg-subject-rule{ border:1px solid var(--eb-line); border-radius:var(--eb-r); padding:var(--eb-space-2) var(--eb-space-3); min-width:0; }
+.eb-bg-subject-rule > summary{ cursor:pointer; font-weight:var(--eb-fw-medium); min-height:32px; }
+.eb-bg-subject-rule tr.is-subject th, .eb-bg-subject-rule tr.is-subject td{ background:var(--eb-surface-2); font-weight:var(--eb-fw-bold); }
+.eb-bg-input.is-name{ inline-size:14em; max-inline-size:100%; text-align:start; }
+.eb-bg-code{ display:block; font-size:var(--eb-fs-12); font-weight:var(--eb-fw-medium); color:var(--eb-muted); }
+.eb-bg-checks label .eb-bg-code{ display:inline; margin-inline-start:var(--eb-space-1); }
+.eb-bg-checks.is-columns label{ min-inline-size:16em; }
+.eb-bg-checks label.is-dirty{ font-weight:var(--eb-fw-bold); }
 .eb-bg-part{ display:inline-block; margin-inline-end:var(--eb-space-3); }
 .eb-bg-track{ display:flex; flex-direction:column; gap:var(--eb-space-2); margin:0; padding:var(--eb-space-3); border:1px solid var(--eb-line); border-radius:var(--eb-r); min-width:0; }
 .eb-bg-slot{ display:flex; flex-wrap:wrap; align-items:flex-end; gap:var(--eb-space-2) var(--eb-space-3); padding-block:var(--eb-space-2); border-block-start:1px solid var(--eb-line); }

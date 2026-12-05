@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
-import { PERMILLE, validateRuleSet, type RuleSet, type SubjectRule, type TrackRule } from "../bagrut/engine";
+import { PERMILLE, validateRuleSet, type RuleSet, type TrackRule } from "../bagrut/engine";
 import { labelOf, problemText } from "./bagrutText";
-import { weightText } from "./bagrutView";
+import BagrutSubjectRules from "./BagrutSubjectRules";
 
 /**
  * BGR5 — «بجروتي+»: editing a DRAFT rule set (design record §4.5, §19). The coordinator confirms what the seed leaves open — the units
@@ -9,7 +9,8 @@ import { weightText } from "./bagrutView";
  * eligibility thresholds. The ENGINE validates the draft as it is typed (the same validation the server runs before storing it): a
  * draft with an error is not sent. Nothing here computes a grade.
  *
- * Not in this editor: adding a new subject or questionnaire that the seed does not hold (a later phase).
+ * BGR10 — the subjects are edited in the school's own table layout (BagrutSubjectRules.tsx): main and sub questionnaire numbers, the
+ * magen and the share of each questionnaire (an EMPTY field does not enter the grade), the units, and adding a subject or a questionnaire.
  */
 const nextId = (prefix: string, taken: readonly string[]) => { let n = taken.length + 1; while (taken.includes(prefix + n)) n++; return prefix + n; };
 /** "35" / "33.3" → per mille, or null. */
@@ -30,7 +31,6 @@ export default function BagrutRuleEditor({ rules: initial, busy, onSave, onClose
   const problems = useMemo(() => validateRuleSet(rules), [rules]);
   const errors = problems.filter(p => p.severity === "error"), unconfirmed = problems.filter(p => p.severity === "unconfirmed");
   const change = (next: RuleSet) => { setRules(next); setTouched(true); };
-  const setSubject = (index: number, patch: Partial<SubjectRule>) => change({ ...rules, subjects: rules.subjects.map((s, i) => (i === index ? { ...s, ...patch } : s)) });
   const setTrack = (index: number, patch: Partial<TrackRule>) => change({ ...rules, tracks: rules.tracks.map((t, i) => (i === index ? { ...t, ...patch } : t)) });
   const numberField = (label: string, value: number | null, apply: (n: number | null) => void, hint = "") => (
     <label className="eb-bg-field is-inline"><span>{label}</span>
@@ -58,42 +58,8 @@ export default function BagrutRuleEditor({ rules: initial, busy, onSave, onClose
         {numberField("عتبة «في خطر»", rules.eligibility.atRiskRequiredGrade, n => change({ ...rules, eligibility: { ...rules.eligibility, atRiskRequiredGrade: n } }), "فارغة = غير مستعملة")}
       </div>
 
-      <h4>المواد: الوحدات والأوزان</h4>
-      <div className="eb-bg-scroll" role="region" aria-label="المواد والأوزان" tabIndex={0}>
-        <table className="eb-bg-table is-rules">
-          <thead><tr><th scope="col" className="eb-bg-sticky">المادة</th><th scope="col">الوحدات</th><th scope="col">المكوّنات (الوزن %، وهل لها مجين)</th><th scope="col">المجموع</th></tr></thead>
-          <tbody>
-            {rules.subjects.map((s, i) => {
-              const sum = s.components.reduce((n, part) => n + part.weightPermille, 0);
-              const name = labelOf(s.labels, s.subjectId);
-              return (
-                <tr key={s.subjectId}>
-                  <th scope="row" className="eb-bg-sticky"><bdi>{name}</bdi></th>
-                  <td><input type="text" className="eb-bg-input" inputMode="numeric" dir="ltr" maxLength={2} aria-label={"وحدات «" + name + "»"} value={s.units === null ? "" : String(s.units)} onChange={e => { const n = intOf(e.target.value); if (e.target.value.trim() === "") setSubject(i, { units: null }); else if (n !== null) setSubject(i, { units: n }); }} /></td>
-                  <td>
-                    <ul className="eb-bg-components">
-                      {s.components.map((part, j) => {
-                        const key = "questionnaire" in part ? part.questionnaire : null;
-                        const q = key ? rules.questionnaires.find(x => x.key === key) : null;
-                        const partName = q ? labelOf(q.labels, q.key) : "نهائي " + labelOf(rules.subjects.find(x => "fromSubject" in part && x.subjectId === part.fromSubject)?.labels, "مادة أخرى");
-                        return (
-                          <li key={j}>
-                            <bdi>{partName}</bdi>
-                            <input type="text" className="eb-bg-input" inputMode="decimal" dir="ltr" maxLength={5} aria-label={"وزن «" + partName + "» في «" + name + "»"} defaultValue={percentOf(part.weightPermille)}
-                              onChange={e => { const p = permilleOf(e.target.value); if (p !== null && p > 0) setSubject(i, { components: s.components.map((c, k) => (k === j ? { ...c, weightPermille: p } : c)) }); }} />
-                            {q && <label className="eb-bg-check"><input type="checkbox" checked={q.magen !== null} onChange={e => change({ ...rules, questionnaires: rules.questionnaires.map(x => (x.key === q.key ? { ...x, magen: e.target.checked ? {} : null } : x)) })} aria-label={"مجين «" + partName + "»"} /> مجين</label>}
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </td>
-                  <td className={sum === PERMILLE ? "" : "eb-bg-cell is-fail"}>{weightText(sum)}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
+      <h4>المواضيع: النماذج والنسب والوحدات</h4>
+      <BagrutSubjectRules rules={rules} change={change} />
 
       <h4>المسارات ومتطلباتها</h4>
       {rules.tracks.length === 0 && <p className="eb-muted">لا مسار بعد. بلا مسار لا تُحسب حالة الشهادة لأي طالب.</p>}

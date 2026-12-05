@@ -7,6 +7,10 @@ import type { BagrutChange, ImportRowState } from "./bagrutApi";
 export const labelOf = (labels: Labels | undefined, fallback = ""): string => (labels && (labels.ar || labels.he)) || fallback;
 export const subjectName = (c: CompiledRules, subjectId: string): string => labelOf(c.subject.get(subjectId)?.labels, subjectId);
 export const questionnaireName = (c: CompiledRules, key: string): string => labelOf(c.questionnaire.get(key)?.labels, key);
+/** BGR10 — the subject's main questionnaire number, as the coordinator typed it ("" when none). */
+export const subjectCode = (c: CompiledRules, subjectId: string): string => c.subject.get(subjectId)?.mainCode || "";
+/** BGR10 — the questionnaire's own number (its first code, "" when none). */
+export const questionnaireCode = (c: CompiledRules, key: string): string => c.questionnaire.get(key)?.codes[0] || "";
 
 export const CERTIFICATE_LABEL: Record<CertificateStatus, string> = {
   eligible: "مستحق", missing: "ينقصه", at_risk: "في خطر", impossible: "غير ممكن بالعلامات الحالية", needs_decision: "يحتاج قرارًا"
@@ -125,7 +129,8 @@ const PROBLEM: Record<string, string> = {
   UNITS_NOT_SET: "عدد الوحدات غير محدَّد", WEIGHTS_SUM: "مجموع الأوزان ليس 100%", WEIGHT: "وزن غير صالح", UNITS: "عدد وحدات غير صالح", LABEL: "الاسم مطلوب",
   LABELS: "التسمية مطلوبة", ID: "معرّف غير صالح", DUPLICATE: "مكرَّر", PASS_MARK: "علامة النجاح غير صالحة", MAGEN_RATIO: "نسبة المجين غير صالحة",
   SLOT_SUBJECTS: "المطلب يحتاج مادة واحدة على الأقل", MIN_UNITS: "الحد الأدنى للوحدات غير صالح", MIN_FIVE_UNIT: "عدد مواد 5 وحدات غير صالح",
-  AT_RISK_GRADE: "عتبة «في خطر» غير صالحة", NO_COMPONENTS: "المادة بلا مكوّنات", UNKNOWN_QUESTIONNAIRE: "استمارة غير معروفة", UNKNOWN_SUBJECT: "مادة غير معروفة"
+  AT_RISK_GRADE: "عتبة «في خطر» غير صالحة", NO_COMPONENTS: "المادة بلا مكوّنات", UNKNOWN_QUESTIONNAIRE: "استمارة غير معروفة", UNKNOWN_SUBJECT: "مادة غير معروفة",
+  MAIN_CODE: "رقم النموذج الرئيسي غير صالح (3 إلى 8 أرقام)", LISTED: "قائمة النماذج غير صالحة", LISTED_AND_COUNTED: "نموذج بلا نسبة ومعدود في الوقت نفسه", CODES: "رقم النموذج غير صالح (3 إلى 8 أرقام)"
 };
 /** A rule-set problem with where it is, in words (the path's subject is named when it has one). */
 export function problemText(problem: RuleProblem, rules: { subjects?: readonly { labels: Labels; subjectId: string }[] } | null): string {
