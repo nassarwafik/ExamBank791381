@@ -69,7 +69,7 @@ const TeacherPlatform = lazy(lazyWithRetry(() => import("./TeacherPlatform"), "t
 const ImportQuestionsPanel = lazy(lazyWithRetry(() => import("./ImportQuestionsPanel"), "teacher-import-questions"));
 import { createEmptyImportSession } from "./importSession";
 import type { ImportSessionState } from "./ImportQuestionsPanel";
-import { IconUser, IconLock, IconWarning, IconChevronDown, IconImage, IconSparkles, IconGraduation, IconAssignments, IconProjects, IconBook } from "./icons";
+import { IconUser, IconLock, IconWarning, IconChevronDown, IconImage, IconSparkles, IconGraduation, IconAssignments, IconProjects, IconBook, IconHeart } from "./icons";
 import BrandMark from "./ui/BrandMark";
 import TeacherAppShell from "./shell/TeacherAppShell";
 import { parseTeacherAccess, type TeacherAccessView } from "./shell/teacherAccess";
@@ -5822,8 +5822,9 @@ function App() {
     return (
       <main className="auth" dir="rtl">
         <section className="auth-brand">
-          {/* Tadris+ HERO-2 — hero illustration: the platform's MODULES (a book, code, a checked task, a report, the Bagrut cap, the
-              people it serves) as soft tiles joined by one rising path, under the same glow and rings; it FADES OUT before the lower
+          {/* Tadris+ HERO-2 — hero illustration: the platform's MODULES (a report, a book, code, a checked task, the heart of
+              «تطوعي+», the cap of «بجروتي+») as soft tiles joined by one path: a column at the far edge and an arc along the top,
+              away from the logo's caption and above the kicker at every desktop width (HERO-2.1), under the same glow and rings; it FADES OUT before the lower
               third (mask), so nothing draws across the bottom of the panel; decorative only. Sized by CSS (width 100%, intrinsic
               aspect, clipped by the panel) — deliberately NO preserveAspectRatio: that attribute is the bundle guard's signature for
               lazy learning visuals and must never appear in the initial chunk. UX-R16: the colours come from login-pro.css (the
@@ -5844,26 +5845,26 @@ function App() {
                 <circle cx="520" cy="110" r="90" /><circle cx="520" cy="110" r="165" /><circle cx="520" cy="110" r="240" />
               </g>
               <g className="auth-net-links" fill="none" strokeOpacity=".38" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="2 7">
-                <path d="M72 312 Q102 252 72 192" />
-                <path d="M72 192 Q152 182 192 112" />
-                <path d="M192 112 Q247 177 332 172" />
-                <path d="M332 172 Q386 158 404 100" />
-                <path d="M404 100 Q426 178 502 206" />
+                <path d="M48 276 Q74 230 48 184" />
+                <path d="M48 184 Q22 138 48 92" />
+                <path d="M48 92 Q100 36 164 60" />
+                <path d="M164 60 Q222 110 272 96" />
+                <path d="M272 96 Q324 40 380 60" />
               </g>
               <g className="auth-net-halos" fillOpacity=".16">
-                <rect x="40" y="280" width="64" height="64" rx="18" /><rect x="40" y="160" width="64" height="64" rx="18" /><rect x="160" y="80" width="64" height="64" rx="18" />
-                <rect x="300" y="140" width="64" height="64" rx="18" /><rect x="372" y="68" width="64" height="64" rx="18" /><rect x="470" y="174" width="64" height="64" rx="18" />
+                <rect x="16" y="244" width="64" height="64" rx="18" /><rect x="16" y="152" width="64" height="64" rx="18" /><rect x="16" y="60" width="64" height="64" rx="18" />
+                <rect x="132" y="28" width="64" height="64" rx="18" /><rect x="240" y="64" width="64" height="64" rx="18" /><rect x="348" y="28" width="64" height="64" rx="18" />
               </g>
               <g className="auth-net-glyphs" fill="none" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M57 328 V316 M67 328 V304 M77 328 V310 M87 328 V296" />
-                <path d="M56 181 Q64 177 72 183 Q80 177 88 181 V205 Q80 201 72 207 Q64 201 56 205 Z M72 183 V207" />
-                <path d="M182 102 L172 112 L182 122 M202 102 L212 112 L202 122 M196 98 L188 126" />
-                <path d="M318 172 L328 182 L348 160" />
-                <path d="M392 118 Q404 102 416 118" /><circle cx="404" cy="94" r="6" />
-                <path d="M478 200 L502 188 L526 200 L502 212 Z M488 205 V218 Q502 226 516 218 V205" />
+                <path d="M33 292 V280 M43 292 V268 M53 292 V274 M63 292 V260" />
+                <path d="M32 173 Q40 169 48 175 Q56 169 64 173 V197 Q56 193 48 199 Q40 193 32 197 Z M48 175 V199" />
+                <path d="M38 82 L28 92 L38 102 M58 82 L68 92 L58 102 M52 78 L44 106" />
+                <path d="M151 61 L160 70 L177 51" />
+                <path d="M272 109 C260 101 255 93 258 86 C261 79 269 79 272 86 C275 79 283 79 286 86 C289 93 284 101 272 109 Z" />
+                <path d="M356 54 L380 42 L404 54 L380 66 Z M366 59 V72 Q380 80 394 72 V59" />
               </g>
-              <g className="auth-net-nodes"><circle cx="87" cy="252" r="4" /><circle cx="254" cy="160" r="4" /><circle cx="377" cy="147" r="4" /></g>
-              <g className="auth-net-hubs"><circle cx="142" cy="167" r="5.5" /><circle cx="440" cy="166" r="5.5" /></g>
+              <g className="auth-net-nodes"><circle cx="61" cy="230" r="4" /><circle cx="103" cy="56" r="4" /><circle cx="325" cy="59" r="4" /></g>
+              <g className="auth-net-hubs"><circle cx="35" cy="138" r="5.5" /><circle cx="220" cy="94" r="5.5" /></g>
             </g>
           </svg>
 
@@ -5878,11 +5879,12 @@ function App() {
           <div className="auth-hero">
             <p className="auth-kicker">تعليم · تقييم · متابعة — للمعلم والطالب والمدرسة</p>
             <h2>التعليم المتكامل في منصة واحدة</h2>
-            <p className="auth-lead">امتحانات وواجبات، كتب ودروس تفاعلية، مختبرات برمجة، مشاريع صفية، ومتابعة تقدّم كل طالب حتى شهادة البجروت.</p>
+            <p className="auth-lead">امتحانات وواجبات، كتب ودروس تفاعلية، مختبرات برمجة، مشاريع صفية وتطوّع، ومتابعة تقدّم كل طالب حتى شهادة البجروت.</p>
             <ul className="auth-points" aria-label="ما تقدّمه المنصة">
               <li><IconAssignments size={16} aria-hidden="true" /><span>امتحانات وواجبات بتصحيح فوري</span></li>
               <li><IconBook size={16} aria-hidden="true" /><span>كتب ودروس تفاعلية ومختبرات برمجة</span></li>
               <li><IconProjects size={16} aria-hidden="true" /><span>مشاريع صفية وتقارير تتابع تقدّم كل طالب</span></li>
+              <li><IconHeart size={16} aria-hidden="true" /><span>تطوعي+: ساعات التطوع وأماكنه ومشاريعه المجتمعية</span></li>
               <li><IconGraduation size={16} aria-hidden="true" /><span>بجروتي+: متابعة استحقاق شهادة البجروت</span></li>
             </ul>
             <div className="auth-features login-role-note">
