@@ -102,6 +102,35 @@ describe("BGR10 the subjects in the school's layout", () => {
     expect(without.final).toBe(withAlt.final);
     expect(without.missing).toEqual([]);
   });
+
+  it("a questionnaire shared by two subjects: its number, magen and name typed under one are shown at once under the other", async () => {
+    render(<BagrutPage token={p.token[CARMEL]} />);
+    await openTab("القواعد والمواعيد");
+    fireEvent.click(await screen.findByRole("button", { name: /^مسودة جديدة من «/ }));
+    const editor = await screen.findByRole("group", { name: "تعديل مسودة القواعد" });
+    const three = within(editor).getByRole("region", { name: "توزيع «אנגלית 3 יח\"ל»" });
+    const four = within(editor).getByRole("region", { name: "توزيع «אנגלית 4 יח\"ל»" });
+    const input = (table: HTMLElement, label: string) => within(table).getByLabelText(label) as HTMLInputElement;
+    expect(input(four, "رقم النموذج الفرعي «אנגלית C»").value).toBe("16382");
+    fireEvent.change(input(three, "رقم النموذج الفرعي «אנגלית C»"), { target: { value: "300301" } });
+    fireEvent.change(input(three, "مجين «אנגלית C»"), { target: { value: "30" } });
+    expect(input(four, "رقم النموذج الفرعي «אנגלית C»").value).toBe("300301");
+    expect(input(four, "مجين «אנגלית C»").value).toBe("30");
+    expect((input(four, "مجين «אנגלית C»").closest("tr") as HTMLElement).textContent).toContain("70%");
+    // what is being typed is never overwritten while it is typed: an unfinished number stays as typed
+    fireEvent.change(input(three, "رقم النموذج الفرعي «אנגלית C»"), { target: { value: "30" } });
+    expect(input(three, "رقم النموذج الفرعي «אנגלית C»").value).toBe("30");
+    expect(input(four, "رقم النموذج الفرعي «אנגלית C»").value).toBe("300301");                   // not a valid number yet: unchanged
+    fireEvent.change(input(three, "مجين «אנגלית C»"), { target: { value: "35.0" } });
+    expect(input(three, "مجين «אנגלית C»").value).toBe("35.0");                                  // as typed
+    expect(input(four, "مجين «אנגלית C»").value).toBe("35");                                     // the stored value
+    // emptied under one: no magen under both
+    fireEvent.change(input(four, "مجين «אנגלית C»"), { target: { value: "" } });
+    expect(input(three, "مجين «אנגלית C»").value).toBe("");
+    // the name, too
+    fireEvent.change(within(three).getAllByLabelText("اسم النموذج في «אנגלית 3 יח\"ל»")[3], { target: { value: "אנגלית C חדש" } });
+    expect(within(four).getAllByLabelText("اسم النموذج في «אנגלית 4 יח\"ל»").map(x => (x as HTMLInputElement).value)).toContain("אנגלית C חדש");
+  });
 });
 
 describe("BGR10 the subjects of a class", () => {

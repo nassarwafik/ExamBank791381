@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type InputHTMLAttributes } from "react";
 import { PERMILLE, type ComponentRule, type QuestionnaireRule, type RuleSet, type SubjectRule } from "../bagrut/engine";
 import { labelOf } from "./bagrutText";
 import { weightText } from "./bagrutView";
@@ -26,6 +26,24 @@ function permilleOrEmpty(text: string): number | null | undefined {
   const value = Math.round(Number(t) * 10);
   return value >= 0 && value <= PERMILLE ? value : undefined;
 }
+/** Empty and 0 are both «no magen». */
+const magenOf = (text: string) => { const v = permilleOrEmpty(text); return v === 0 ? null : v; };
+
+/**
+ * An input that FOLLOWS the stored value. A questionnaire can be in two subjects (English 3 and 4 share «C»): its number, magen and name
+ * are typed under one and must show at once under the other. When the stored value changes, the input takes it — unless what is typed
+ * in it already means that value (`same`), so the input being typed in is never overwritten while it is typed.
+ */
+function SyncedInput({ value, same, onText, ...rest }: { value: string; same: (typed: string, stored: string) => boolean; onText: (text: string) => void } & Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue" | "onChange">) {
+  const [text, setText] = useState(value);
+  const [seen, setSeen] = useState(value);
+  if (value !== seen) { setSeen(value); if (!same(text, value)) setText(value); }
+  return <input {...rest} value={text} onChange={e => { setText(e.target.value); onText(e.target.value); }} />;
+}
+const sameCode = (typed: string, stored: string) => typed.trim() === stored;
+const sameMagen = (typed: string, stored: string) => magenOf(typed) === magenOf(stored);
+const sameName = (typed: string, stored: string) => typed === stored || !typed.trim();
+
 const nextId = (prefix: string, taken: ReadonlySet<string>) => { let n = 1; while (taken.has(prefix + n)) n++; return prefix + n; };
 const ref = (c: ComponentRule) => ("questionnaire" in c ? "q:" + c.questionnaire : "s:" + c.fromSubject);
 
@@ -110,13 +128,13 @@ export default function BagrutSubjectRules({ rules, change }: Props) {
                       const magen = q.magen === null ? null : q.magen.ratioPermille ?? rules.defaultMagenRatioPermille;
                       return (
                         <tr key={key}>
-                          <th scope="row"><input type="text" className="eb-bg-input is-name" maxLength={120} aria-label={"اسم النموذج في «" + name + "»"} defaultValue={q.labels.he}
-                            onChange={e => { const he = e.target.value; if (he.trim()) setQuestionnaire(q.key, x => ({ ...x, labels: { ...x.labels, he } })); }} /></th>
+                          <th scope="row"><SyncedInput type="text" className="eb-bg-input is-name" maxLength={120} aria-label={"اسم النموذج في «" + name + "»"} value={q.labels.he} same={sameName}
+                            onText={he => { if (he.trim()) setQuestionnaire(q.key, x => ({ ...x, labels: { ...x.labels, he } })); }} /></th>
                           <td>—</td>
-                          <td><input type="text" className="eb-bg-input" inputMode="numeric" dir="ltr" maxLength={8} aria-label={"رقم النموذج الفرعي «" + qName + "»"} defaultValue={q.codes[0] || ""}
-                            onChange={e => { const v = e.target.value.trim(); if (!v) setQuestionnaire(q.key, x => ({ ...x, codes: x.codes.slice(1) })); else if (CODE_RE.test(v)) setQuestionnaire(q.key, x => ({ ...x, codes: [v, ...x.codes.slice(1).filter(c => c !== v)] })); }} /></td>
-                          <td><input type="text" className="eb-bg-input" inputMode="decimal" dir="ltr" maxLength={5} placeholder="لا يوجد" aria-label={"مجين «" + qName + "»"} defaultValue={magen === null ? "" : percentOf(magen)}
-                            onChange={e => { const v = permilleOrEmpty(e.target.value); if (v === undefined) return; setQuestionnaire(q.key, x => ({ ...x, magen: v === null || v === 0 ? null : { ...(x.magen || {}), ratioPermille: v } })); }} /></td>
+                          <td><SyncedInput type="text" className="eb-bg-input" inputMode="numeric" dir="ltr" maxLength={8} aria-label={"رقم النموذج الفرعي «" + qName + "»"} value={q.codes[0] || ""} same={sameCode}
+                            onText={text => { const v = text.trim(); if (!v) setQuestionnaire(q.key, x => ({ ...x, codes: x.codes.slice(1) })); else if (CODE_RE.test(v)) setQuestionnaire(q.key, x => ({ ...x, codes: [v, ...x.codes.slice(1).filter(c => c !== v)] })); }} /></td>
+                          <td><SyncedInput type="text" className="eb-bg-input" inputMode="decimal" dir="ltr" maxLength={5} placeholder="لا يوجد" aria-label={"مجين «" + qName + "»"} value={magen === null ? "" : percentOf(magen)} same={sameMagen}
+                            onText={text => { const v = permilleOrEmpty(text); if (v === undefined) return; setQuestionnaire(q.key, x => ({ ...x, magen: v === null || v === 0 ? null : { ...(x.magen || {}), ratioPermille: v } })); }} /></td>
                           <td>{magen === null ? "100%" : percentOf(PERMILLE - magen) + "%"}</td>
                           <td><input type="text" className="eb-bg-input" inputMode="decimal" dir="ltr" maxLength={5} placeholder="لا يُحتسب" aria-label={"نسبة «" + qName + "» من «" + name + "»"} defaultValue={component ? percentOf(component.weightPermille) : ""}
                             onChange={e => { const v = permilleOrEmpty(e.target.value); if (v !== undefined) setShare(s, q.key, v); }} /></td>

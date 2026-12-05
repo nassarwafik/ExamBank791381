@@ -4,7 +4,8 @@
 // is refused when unknown, repeated or also counted (in the browser's engine AND in the server's generated copy), that a main number is
 // checked; that an EMPTY share lists a questionnaire instead of losing it, an EMPTY magen is «no magen», and the typed numbers are
 // written; that a class choice changes only the subjects the user touched, keeps the track, and keeps a refused student's choice on the
-// screen; that a subject's entry lists the students who learn it and shows the numbers. Each mutant plants ONE defect and runs the phase's
+// screen; that a subject's entry lists the students who learn it and shows the numbers; that a questionnaire shared by two subjects
+// shows what is typed under one at once under the other, without overwriting what is being typed. Each mutant plants ONE defect and runs the phase's
 // test files. Same engine and rules as scripts/mutate-bgr9.mjs (byte-for-byte, hash-verified restore). The killing test reported for a
 // mutant is EVERY failed test of its run, not the first one.
 //
@@ -49,7 +50,10 @@ export const MUTANTS = [
   // The table follows each student's subjects and shows the numbers.
   one(16, "a subject's entry lists every student of the class", TABLE, "compiled && entry && !everyone ? students.filter(", "compiled && entry && false ? students.filter("),
   one(17, "the numbers are not shown beside the names", TABLE, "(code ? <span className=\"eb-bg-code\" dir=\"ltr\">{code}</span> : null)", "(null)"),
-  one(18, "the view offers every subject of the rules, not the class's", TABLE, "{compiled && subjects.map(id => <option key={id}", "{compiled && compiled.rules.subjects.map(x => x.subjectId).map(id => <option key={id}")
+  one(18, "the view offers every subject of the rules, not the class's", TABLE, "{compiled && subjects.map(id => <option key={id}", "{compiled && compiled.rules.subjects.map(x => x.subjectId).map(id => <option key={id}"),
+  // A questionnaire shared by two subjects shows the same number, magen and name under both; what is typed is never overwritten.
+  one(19, "a stored change is not shown in another subject's table", EDITOR, "  if (value !== seen) { setSeen(value); if (!same(text, value)) setText(value); }", "  void seen; void setSeen;"),
+  one(20, "the input being typed in is overwritten by the stored value", EDITOR, "if (!same(text, value)) setText(value); }", "setText(value); }")
 ];
 
 const originals = new Map();
