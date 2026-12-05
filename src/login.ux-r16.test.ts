@@ -68,7 +68,7 @@ describe("UX-R16 — the login illustration", () => {
     const colours = [...svg.matchAll(/(?:stroke|fill|stopColor)="(#[0-9a-fA-F]{3,6})"/g)].map(m => m[1]);
     expect(colours).toEqual(["#fff", "#fff", "#fff"]);                                     // the three mask-gradient stops
     expect(svg.match(/stopColor="#fff"/g)).toHaveLength(3);
-    for (const c of ["auth-net-glow", "auth-net-rings", "auth-net-links", "auth-net-halos", "auth-net-nodes", "auth-net-hubs"]) expect(svg).toContain('className="' + c + '"');
+    for (const c of ["auth-net-glow", "auth-net-rings", "auth-net-links", "auth-net-halos", "auth-net-glyphs", "auth-net-nodes", "auth-net-hubs"]) expect(svg).toContain('className="' + c + '"');
   });
 
   it("login-pro.css colours each part from the purple tokens", () => {
@@ -78,6 +78,7 @@ describe("UX-R16 — the login illustration", () => {
     expect(rule(login, ".auth-net .auth-net-halos")).toBe("fill:var(--eb-primary-200);");
     expect(rule(login, ".auth-net .auth-net-nodes")).toBe("fill:var(--eb-primary-050);");
     expect(rule(login, ".auth-net .auth-net-hubs")).toBe("fill:var(--eb-surface);");
+    expect(rule(login, ".auth-net .auth-net-glyphs")).toBe("stroke:var(--eb-primary-050); stroke-opacity:.72;");
   });
 });
 

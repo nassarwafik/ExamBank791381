@@ -69,7 +69,7 @@ const TeacherPlatform = lazy(lazyWithRetry(() => import("./TeacherPlatform"), "t
 const ImportQuestionsPanel = lazy(lazyWithRetry(() => import("./ImportQuestionsPanel"), "teacher-import-questions"));
 import { createEmptyImportSession } from "./importSession";
 import type { ImportSessionState } from "./ImportQuestionsPanel";
-import { IconUser, IconLock, IconWarning, IconChevronDown, IconImage, IconSparkles, IconGraduation, IconAssignments, IconProjects } from "./icons";
+import { IconUser, IconLock, IconWarning, IconChevronDown, IconImage, IconSparkles, IconGraduation, IconAssignments, IconProjects, IconBook } from "./icons";
 import BrandMark from "./ui/BrandMark";
 import TeacherAppShell from "./shell/TeacherAppShell";
 import { parseTeacherAccess, type TeacherAccessView } from "./shell/teacherAccess";
@@ -5822,11 +5822,12 @@ function App() {
     return (
       <main className="auth" dir="rtl">
         <section className="auth-brand">
-          {/* Phase 10A — hero illustration: a network constellation + signal rings that FADE OUT before the lower third
-              (mask), so nothing draws across the bottom of the panel; decorative only. Sized by CSS (width 100%, intrinsic
-              aspect, clipped by the panel) — deliberately NO preserveAspectRatio: that attribute is the bundle guard's
-              signature for lazy learning visuals and must never appear in the initial chunk. UX-R16: the colours come from
-              login-pro.css (the purple tokens), never from attributes; the mask's white is luminance, not a colour. */}
+          {/* Tadris+ HERO-2 — hero illustration: the platform's MODULES (a book, code, a checked task, a report, the Bagrut cap, the
+              people it serves) as soft tiles joined by one rising path, under the same glow and rings; it FADES OUT before the lower
+              third (mask), so nothing draws across the bottom of the panel; decorative only. Sized by CSS (width 100%, intrinsic
+              aspect, clipped by the panel) — deliberately NO preserveAspectRatio: that attribute is the bundle guard's signature for
+              lazy learning visuals and must never appear in the initial chunk. UX-R16: the colours come from login-pro.css (the
+              purple tokens), never from attributes; the mask's white is luminance, not a colour. */}
           <svg className="auth-net" viewBox="0 0 640 800" aria-hidden="true" focusable="false">
             <defs>
               <linearGradient id="auth-net-fade" x1="0" y1="0" x2="0" y2="1">
@@ -5842,22 +5843,27 @@ function App() {
               <g className="auth-net-rings" fill="none" strokeOpacity=".07" strokeWidth="1.25">
                 <circle cx="520" cy="110" r="90" /><circle cx="520" cy="110" r="165" /><circle cx="520" cy="110" r="240" />
               </g>
-              <g className="auth-net-links" fill="none" strokeOpacity=".38" strokeWidth="1.5" strokeLinecap="round">
-                <path d="M92 150 L212 218 L332 156 L452 236 L560 176" />
-                <path d="M212 218 L184 366 L322 424 L452 236" />
-                <path d="M332 156 L322 424" />
-                <path d="M92 150 L62 306 L184 366" />
-                <path d="M560 176 L598 336 L452 236" />
+              <g className="auth-net-links" fill="none" strokeOpacity=".38" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="2 7">
+                <path d="M72 312 Q102 252 72 192" />
+                <path d="M72 192 Q152 182 192 112" />
+                <path d="M192 112 Q247 177 332 172" />
+                <path d="M332 172 Q386 158 404 100" />
+                <path d="M404 100 Q426 178 502 206" />
               </g>
               <g className="auth-net-halos" fillOpacity=".16">
-                <circle cx="92" cy="150" r="16" /><circle cx="212" cy="218" r="20" /><circle cx="332" cy="156" r="16" /><circle cx="452" cy="236" r="20" />
-                <circle cx="560" cy="176" r="16" /><circle cx="184" cy="366" r="14" /><circle cx="322" cy="424" r="16" /><circle cx="62" cy="306" r="12" /><circle cx="598" cy="336" r="12" />
+                <rect x="40" y="280" width="64" height="64" rx="18" /><rect x="40" y="160" width="64" height="64" rx="18" /><rect x="160" y="80" width="64" height="64" rx="18" />
+                <rect x="300" y="140" width="64" height="64" rx="18" /><rect x="372" y="68" width="64" height="64" rx="18" /><rect x="470" y="174" width="64" height="64" rx="18" />
               </g>
-              <g className="auth-net-nodes">
-                <circle cx="92" cy="150" r="5" /><circle cx="332" cy="156" r="5" /><circle cx="560" cy="176" r="5" /><circle cx="184" cy="366" r="4.5" />
-                <circle cx="322" cy="424" r="5" /><circle cx="62" cy="306" r="4" /><circle cx="598" cy="336" r="4" />
+              <g className="auth-net-glyphs" fill="none" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M57 328 V316 M67 328 V304 M77 328 V310 M87 328 V296" />
+                <path d="M56 181 Q64 177 72 183 Q80 177 88 181 V205 Q80 201 72 207 Q64 201 56 205 Z M72 183 V207" />
+                <path d="M182 102 L172 112 L182 122 M202 102 L212 112 L202 122 M196 98 L188 126" />
+                <path d="M318 172 L328 182 L348 160" />
+                <path d="M392 118 Q404 102 416 118" /><circle cx="404" cy="94" r="6" />
+                <path d="M478 200 L502 188 L526 200 L502 212 Z M488 205 V218 Q502 226 516 218 V205" />
               </g>
-              <g className="auth-net-hubs"><circle cx="212" cy="218" r="6.5" /><circle cx="452" cy="236" r="6.5" /></g>
+              <g className="auth-net-nodes"><circle cx="87" cy="252" r="4" /><circle cx="254" cy="160" r="4" /><circle cx="377" cy="147" r="4" /></g>
+              <g className="auth-net-hubs"><circle cx="142" cy="167" r="5.5" /><circle cx="440" cy="166" r="5.5" /></g>
             </g>
           </svg>
 
@@ -5870,13 +5876,14 @@ function App() {
           </div>
 
           <div className="auth-hero">
-            <p className="auth-kicker">شبكات الاتصال · تعلّم رقمي · للمعلم والطالب</p>
-            <h2>منصة الامتحانات والتدريب الذكي لشبكات الاتصال</h2>
-            <p className="auth-lead">امتحانات وواجبات، مشاريع صفية ومتابعة، وتدريب تفاعلي يتابع تقدّم كل طالب — في مساحة واحدة.</p>
+            <p className="auth-kicker">تعليم · تقييم · متابعة — للمعلم والطالب والمدرسة</p>
+            <h2>التعليم المتكامل في منصة واحدة</h2>
+            <p className="auth-lead">امتحانات وواجبات، كتب ودروس تفاعلية، مختبرات برمجة، مشاريع صفية، ومتابعة تقدّم كل طالب حتى شهادة البجروت.</p>
             <ul className="auth-points" aria-label="ما تقدّمه المنصة">
               <li><IconAssignments size={16} aria-hidden="true" /><span>امتحانات وواجبات بتصحيح فوري</span></li>
-              <li><IconProjects size={16} aria-hidden="true" /><span>مشاريع صفية ومتابعة تقدّم الطلاب</span></li>
-              <li><IconSparkles size={16} aria-hidden="true" /><span>تدريب ذكي وتحديات مباشرة</span></li>
+              <li><IconBook size={16} aria-hidden="true" /><span>كتب ودروس تفاعلية ومختبرات برمجة</span></li>
+              <li><IconProjects size={16} aria-hidden="true" /><span>مشاريع صفية وتقارير تتابع تقدّم كل طالب</span></li>
+              <li><IconGraduation size={16} aria-hidden="true" /><span>بجروتي+: متابعة استحقاق شهادة البجروت</span></li>
             </ul>
             <div className="auth-features login-role-note">
               <span className="auth-feature">
@@ -5895,7 +5902,7 @@ function App() {
             <AccountTypeSwitch current="platform" />   {/* Tadris+ SIGN-IN-1 — one sign-in screen for every account */}
             <h1 className="auth-welcome"><bdi dir="ltr">{BRAND_NAME}</bdi></h1>
             <p className="auth-sub subtitle">
-              منصة الامتحانات والتدريب الذكي لشبكات الاتصال
+              منصة التعليم المتكامل للمعلم والطالب
             </p>
 
             <form className="auth-form" onSubmit={handleLogin}>

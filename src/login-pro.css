@@ -170,6 +170,10 @@
 .auth-net .auth-net-halos{ fill:var(--eb-primary-200); }
 .auth-net .auth-net-nodes{ fill:var(--eb-primary-050); }
 .auth-net .auth-net-hubs{ fill:var(--eb-surface); }
+/* Tadris+ HERO-2 — the glyphs of the platform's modules (book, code, task, report, cap, people) drawn on their tiles. */
+.auth-net .auth-net-glyphs{ stroke:var(--eb-primary-050); stroke-opacity:.72; }
+/* On a phone the hero is a compact banner behind the headline: the tiles would crowd the text, so only the faint path and dots stay. */
+@media (max-width:900px){ .auth-net .auth-net-halos, .auth-net .auth-net-glyphs{ display:none; } }
 /* The form card is the reference's flat 8 px hairline card with the heading colour (App.css's legacy .login-card gave it a 12 px
    radius, a large shadow and a slate #0f172a heading); scoped to the login root so the legacy rules elsewhere stay. */
 .auth .auth-card{ border-radius:var(--eb-r); box-shadow:none; }
