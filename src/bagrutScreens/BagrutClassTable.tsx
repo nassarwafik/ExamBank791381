@@ -3,7 +3,8 @@ import { errorText } from "../userFacingErrors";
 import StatusBadge from "../ui/StatusBadge";
 import type { CompiledRules, StudentGrades } from "../bagrut/engine";
 import { bagrutApi, type BagrutHomeroom, type BagrutScopeRef, type SaveItem, type SaveResult } from "./bagrutApi";
-import { CERTIFICATE_LABEL, CERTIFICATE_TONE, questionnaireName, requiredText, subjectName } from "./bagrutText";
+import { CERTIFICATE_LABEL, CERTIFICATE_TONE, questionnaireCode, questionnaireName, requiredText, subjectCode, subjectName } from "./bagrutText";
+import BagrutClassSubjects from "./BagrutClassSubjects";
 import { draftKey, entryCell, entryColumns, studentDraft, studentTakes, subjectCell, subjectsInUse, weightText, type Drafts } from "./bagrutView";
 
 /**
@@ -16,10 +17,16 @@ import { draftKey, entryCell, entryColumns, studentDraft, studentTakes, subjectC
  *                    each student with the revision the table was read at: a record changed elsewhere is refused for that student
  *                    alone and her cells stay on the screen. The final beside the cells is the ENGINE's, before and after the save.
  *
+ * BGR10 — «مواضيع الصف» chooses the class's subjects once for all its students (BagrutClassSubjects.tsx). The overview and the entry
+ * views follow each student's own subjects: a subject's entry lists only the students who learn it (or have a grade in it, or have
+ * no subject chosen yet), and «كل طلاب الصف» shows the others. The questionnaire numbers are shown beside the names.
+ *
  * A questionnaire that holds several attempts is not edited here: the cell says so and opens the student's card. An emptied cell
  * changes nothing (a grade is removed in the card, by the coordinator). Nothing here writes a zero for a missing grade.
  */
 const SAVE_CHUNK = 60;
+/** The view of the class's subjects (no subject id starts with "_": rules.ts ID_RE). */
+const CLASS_SUBJECTS = "_class-subjects";
 const REFUSAL: Record<string, string> = {
   BAGRUT_STALE: "تغيّر سجله منذ فتح الجدول", BAGRUT_GRADE_INVALID: "علامة أو حالة غير صالحة", BAGRUT_NOT_FOUND: "لم يعد في هذا الصف",
   BAGRUT_QUESTIONNAIRE_UNKNOWN: "استمارة غير معروفة في القواعد", BAGRUT_OPERATION_UNKNOWN: "عملية غير معروفة"
@@ -37,6 +44,7 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
   const [refused, setRefused] = useState<Record<string, string>>({});
+  const [everyone, setEveryone] = useState(false);
   const room = homerooms.find(h => h.classId === classId) || homerooms[0] || null;
   const students = useMemo(() => (room ? room.students : []), [room]);
   const subjects = useMemo(() => (compiled ? subjectsInUse(compiled, students) : []), [compiled, students]);
@@ -89,7 +97,11 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
     setBusy(false);
   }
 
-  const columns = compiled && view !== "overview" ? entryColumns(compiled, view) : [];
+  const entry = compiled !== null && view !== "overview" && view !== CLASS_SUBJECTS && compiled.subject.has(view);
+  const columns = compiled && entry ? entryColumns(compiled, view) : [];
+  // A subject's entry: the students who learn it, have a grade in it, or have no subject chosen yet; «كل طلاب الصف» shows all.
+  const rows = compiled && entry && !everyone ? students.filter(s => s.record.plan.subjects.length === 0 || studentTakes(compiled, s.record, view)) : students;
+  const codeOf = (code: string) => (code ? <span className="eb-bg-code" dir="ltr">{code}</span> : null);
   return (
     <div className="eb-bg-table-wrap">
       <div className="eb-bg-tools">
@@ -101,9 +113,13 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
         <label className="eb-bg-field is-inline"><span>العرض</span>
           <select value={view} onChange={e => setView(e.target.value)} disabled={!compiled}>
             <option value="overview">نظرة عامة على المواد</option>
-            {compiled && compiled.rules.subjects.map(s => <option key={s.subjectId} value={s.subjectId}>إدخال علامات: {subjectName(compiled, s.subjectId)}</option>)}
+            <option value={CLASS_SUBJECTS}>مواضيع الصف</option>
+            {compiled && subjects.map(id => <option key={id} value={id}>إدخال علامات: {subjectName(compiled, id)}{subjectCode(compiled, id) ? " (" + subjectCode(compiled, id) + ")" : ""}</option>)}
           </select>
         </label>
+        {entry && (
+          <label className="eb-bg-field is-inline"><input type="checkbox" checked={everyone} onChange={e => setEveryone(e.target.checked)} /> <span>كل طلاب الصف{!everyone && rows.length < students.length ? " (" + (students.length - rows.length) + " لا يتعلّمون هذا الموضوع)" : ""}</span></label>
+        )}
       </div>
       {!compiled && <p className="eb-bg-warning" role="status">لم تُفعَّل قواعد لهذه الطبقة بعد، فلا تُحسب نتائج ولا تُدخَل علامات. يفعّلها مركّز الطبقة من «القواعد والمواعيد».</p>}
 
@@ -117,14 +133,16 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
       {notice && <p className="eb-bg-done" role="status">{notice}</p>}
       {error && <p className="eb-bg-error" role="alert">{error}</p>}
 
-      {students.length === 0 ? <p className="eb-muted">لا يوجد طلاب في هذا الصف بعد.</p> : view === "overview" || !compiled ? (
+      {compiled && view === CLASS_SUBJECTS ? (
+        <BagrutClassSubjects token={token} scopeRef={scopeRef} compiled={compiled} room={room} busy={busy} onBusy={setBusy} onSaved={onSaved} />
+      ) : students.length === 0 ? <p className="eb-muted">لا يوجد طلاب في هذا الصف بعد.</p> : !entry || !compiled ? (
         <div className="eb-bg-scroll" role="region" aria-label={"نظرة عامة: " + room.name} tabIndex={0}>
           <table className="eb-bg-table">
             <caption className="eb-visually-hidden">نهائيات المواد وحالة الشهادة لطلاب {room.name}</caption>
             <thead><tr>
               <th scope="col" className="eb-bg-sticky">الطالب</th>
               <th scope="col">الشهادة</th>
-              {compiled && subjects.map(id => <th key={id} scope="col"><bdi>{subjectName(compiled, id)}</bdi></th>)}
+              {compiled && subjects.map(id => <th key={id} scope="col"><bdi>{subjectName(compiled, id)}</bdi>{codeOf(subjectCode(compiled, id))}</th>)}
             </tr></thead>
             <tbody>
               {students.map(s => (
@@ -150,6 +168,7 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
               {columns.map(col => (
                 <th key={col.kind === "questionnaire" ? col.key : "s:" + col.subjectId} scope="col">
                   <bdi>{col.kind === "questionnaire" ? questionnaireName(compiled, col.key) : "نهائي " + subjectName(compiled, col.subjectId)}</bdi>
+                  {codeOf(col.kind === "questionnaire" ? questionnaireCode(compiled, col.key) : subjectCode(compiled, col.subjectId))}
                   <span className="eb-bg-weight">{weightText(col.weightPermille)}</span>
                 </th>
               ))}
@@ -157,7 +176,7 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
               <th scope="col">المطلوب</th>
             </tr></thead>
             <tbody>
-              {students.map((s, rowIndex) => {
+              {rows.map((s, rowIndex) => {
                 const draft = studentDraft(compiled, s.userId, s.record, drafts, allQuestionnaires);
                 const saved = subjectCell(compiled, s.record.grades as StudentGrades, view);
                 const after = draft.ops.length ? subjectCell(compiled, draft.grades, view) : null;
@@ -195,7 +214,7 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
           </table>
         </div>
       )}
-      {compiled && view !== "overview" && <p className="eb-bg-hint">اكتب العلامة (0–100) أو كلمة الحالة: <bdi>חסם</bdi> / محجوب، <bdi>חשד</bdi> / اشتباه، غائب، معفى. مفتاح Enter ينتقل إلى الطالب التالي. الخانة الفارغة لا تُحسب صفرًا.</p>}
+      {entry && <p className="eb-bg-hint">اكتب العلامة (0–100) أو كلمة الحالة: <bdi>חסם</bdi> / محجوب، <bdi>חשד</bdi> / اشتباه، غائب، معفى. مفتاح Enter ينتقل إلى الطالب التالي. الخانة الفارغة لا تُحسب صفرًا.</p>}
     </div>
   );
 }
