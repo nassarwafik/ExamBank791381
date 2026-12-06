@@ -71,7 +71,7 @@ describe("BGR5 the student's card", () => {
 
     // the plan
     fireEvent.change(screen.getByLabelText("المسار"), { target: { value: "ict" } });
-    fireEvent.click(within(screen.getByRole("group", { name: "مواد الطالب" })).getByLabelText("היסטוריה"));
+    fireEvent.click(within(screen.getByRole("group", { name: "مواد الطالب" })).getByLabelText(/^היסטוריה/)   /* BGR11: the main number (23250) follows the name */);
     fireEvent.click(screen.getByRole("button", { name: "حفظ المسار والمواد" }));
     expect(await screen.findByText("حُفظ المسار والمواد.")).toBeTruthy();
     expect(record("s101").plan).toMatchObject({ trackId: "ict", subjects: ["history"] });
@@ -94,7 +94,7 @@ describe("BGR5 the student's card", () => {
     render(<BagrutPage token={p.token[ALIA]} />);
     fireEvent.click(await screen.findByRole("button", { name: S101 }));
     await screen.findByRole("heading", { level: 2, name: S101 });
-    const subject = () => within(screen.getByRole("group", { name: "مواد الطالب" })).getByLabelText("היסטוריה") as HTMLInputElement;
+    const subject = () => within(screen.getByRole("group", { name: "مواد الطالب" })).getByLabelText(/^היסטוריה/)   /* BGR11: the main number (23250) follows the name */ as HTMLInputElement;
     const track = () => screen.getByLabelText("المسار") as HTMLSelectElement;
     const note = () => screen.getByLabelText("ملاحظة الطاقم") as HTMLTextAreaElement;
     // typed, not saved: a track, a subject, an estimate and a staff note
