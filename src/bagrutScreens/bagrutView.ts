@@ -2,8 +2,8 @@
 // source the API computes with). Pure: no request, no state. Nothing here is arithmetic of its own: a final, a required grade and a
 // status are always the engine's answer; this file only decides which column a value sits in and what a typed cell means.
 import { GRADE_STATUSES, MILLI, isGrade, readQuestionnaire, requiredGrade, subjectResult, type CertificateStatus, type CompiledRules, type GradeStatus, type RequiredGrade, type StudentGrades, type SubjectResult } from "../bagrut/engine";
-import type { BagrutAttempt, BagrutHomeroom, BagrutRecord, BagrutStudent, GradeOp } from "./bagrutApi";
-import { CERTIFICATE_URGENCY, STATUS_SHORT, STATUS_WORDS } from "./bagrutText";
+import type { BagrutAttempt, BagrutHomeroom, BagrutRecord, BagrutStudent, GradeOp, SaveItem } from "./bagrutApi";
+import { CERTIFICATE_URGENCY, STATUS_SHORT, STATUS_WORDS, labelOf } from "./bagrutText";
 
 /** 82000 → "82", 82500 → "82.5": a questionnaire grade (×1000 in the engine) as text. No rounding: the digits the engine holds. */
 export function milliText(milli: number): string {
@@ -133,6 +133,70 @@ export function subjectsInUse(c: CompiledRules, students: readonly BagrutStudent
 export function classPlanSubjects(c: CompiledRules, current: readonly string[], touched: Readonly<Record<string, boolean>>): string[] {
   return c.rules.subjects.map(s => s.subjectId).filter(id => (Object.prototype.hasOwnProperty.call(touched, id) ? touched[id] : current.includes(id)))
     .concat(current.filter(id => !c.subject.has(id)));
+}
+
+// ── BGR12: a subject for SOME students, and one level per student ─────────────────────────────────────────────────────────────────
+/**
+ * Levels of one subject (mathematics at 3, 4 or 5 units): subjects whose Ministry main numbers differ in the units digit alone —
+ * 35380 / 35480 / 35580, 899380 / 899580 («סמל ראשי» = the subject's number, its units, then 80). A project (899589) or a thesis
+ * (46590) ends otherwise and stays a subject of its own. Members are listed from the fewest units. A student takes ONE level.
+ */
+export type LevelFamily = { key: string; name: string; members: readonly string[] };
+const MAIN_CODE_RE = /^(\d+)([1-9])(\d\d)$/;
+const UNITS_SUFFIX_RE = /\s*\d+\s*יח["״'׳]?ל\s*$/;
+export function levelFamilies(c: CompiledRules): LevelFamily[] {
+  const groups = new Map<string, { subjectId: string; level: number }[]>();
+  for (const s of c.rules.subjects) {
+    const m = s.mainCode ? MAIN_CODE_RE.exec(s.mainCode) : null;
+    if (!m) continue;
+    const key = m[1] + "-" + m[3];
+    groups.set(key, [...(groups.get(key) || []), { subjectId: s.subjectId, level: Number(m[2]) }]);
+  }
+  const out: LevelFamily[] = [];
+  for (const [key, list] of groups) {
+    // two subjects with the same main number are not two levels: no family is guessed from them
+    if (list.length < 2 || new Set(list.map(x => x.level)).size !== list.length) continue;
+    const members = [...list].sort((a, b) => a.level - b.level).map(x => x.subjectId);
+    const names = members.map(id => labelOf(c.subject.get(id)?.labels, id).replace(UNITS_SUFFIX_RE, "").trim());
+    out.push({ key, name: names.every(n => n === names[0]) && names[0] ? names[0] : labelOf(c.subject.get(members[0])?.labels, members[0]), members });
+  }
+  return out;
+}
+/** «3 יח"ל» — a level as the select offers it (the subject's own name when its units are not stated). */
+export const levelText = (c: CompiledRules, subjectId: string): string => {
+  const units = c.subject.get(subjectId)?.units;
+  return typeof units === "number" ? units + " יח\"ל" : labelOf(c.subject.get(subjectId)?.labels, subjectId);
+};
+/** What the user changed, student by student: subject → taken or not. A subject not named keeps the student's own choice. */
+export type PlanChanges = Readonly<Record<string, Readonly<Record<string, boolean>>>>;
+/** The subject for these students (on) or not (off). Taking one level of a family drops the student's other levels of it. */
+export function changeSubject(changes: PlanChanges, studentIds: readonly string[], subjectId: string, on: boolean, families: readonly LevelFamily[]): PlanChanges {
+  const family = families.find(f => f.members.includes(subjectId));
+  const next: Record<string, Readonly<Record<string, boolean>>> = { ...changes };
+  for (const id of studentIds) {
+    const mine: Record<string, boolean> = { ...(next[id] || {}), [subjectId]: on };
+    if (on && family) for (const other of family.members) if (other !== subjectId) mine[other] = false;
+    next[id] = mine;
+  }
+  return next;
+}
+/** The level these students take of a family, or none of it (null). */
+export function changeLevel(changes: PlanChanges, studentIds: readonly string[], family: LevelFamily, subjectId: string | null): PlanChanges {
+  const next: Record<string, Readonly<Record<string, boolean>>> = { ...changes };
+  for (const id of studentIds) {
+    const mine: Record<string, boolean> = { ...(next[id] || {}) };
+    for (const member of family.members) mine[member] = member === subjectId;
+    next[id] = mine;
+  }
+  return next;
+}
+/** Every student whose plan the changes alter, with the revision the class was read at; the track and school items are kept. */
+export function classSaveItems(c: CompiledRules, students: readonly BagrutStudent[], changes: PlanChanges): SaveItem[] {
+  return students.flatMap(st => {
+    const before = st.record.plan.subjects, after = classPlanSubjects(c, before, changes[st.userId] || {});
+    const same = after.length === new Set(before).size && after.every(id => before.includes(id));
+    return same ? [] : [{ studentId: st.userId, expectedRev: st.record.rev, ops: [{ kind: "plan.set" as const, trackId: st.record.plan.trackId, subjects: after, schoolItemsDone: st.record.plan.schoolItemsDone }] }];
+  });
 }
 /** Whether a subject concerns a student at all (in the plan, or a grade was entered for it). */
 export const studentTakes = (c: CompiledRules, record: BagrutRecord, subjectId: string): boolean => record.plan.subjects.includes(subjectId) || hasAnyAttempt(c, record, subjectId);

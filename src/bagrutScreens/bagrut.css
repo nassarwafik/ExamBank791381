@@ -97,6 +97,26 @@
 .eb-bg-checks label .eb-bg-code{ display:inline; margin-inline-start:var(--eb-space-1); }
 .eb-bg-checks.is-columns label{ min-inline-size:16em; }
 .eb-bg-checks label.is-dirty{ font-weight:var(--eb-fw-bold); }
+/* BGR12 — a subject for some students («اختيار الطلاب»), and one level per student of a subject learnt at several levels. */
+.eb-bg-subhead{ font-size:var(--eb-fs-14); font-weight:var(--eb-fw-bold); color:var(--eb-muted); }
+.eb-bg-check-item{ display:inline-flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-1); min-inline-size:16em; }
+.eb-bg-check-item.is-dirty label{ font-weight:var(--eb-fw-bold); }
+.eb-bg-pick{ border:0; background:none; padding:var(--eb-space-1); font:inherit; font-size:var(--eb-fs-12); font-weight:var(--eb-fw-medium); color:var(--eb-muted); text-decoration:underline dotted; cursor:pointer; min-height:32px; }
+.eb-bg-pick[aria-expanded="true"]{ color:var(--eb-ink); text-decoration-style:solid; }
+.eb-bg-pick-panel{ display:flex; flex-direction:column; gap:var(--eb-space-2); padding:var(--eb-space-2) var(--eb-space-3); border:1px solid var(--eb-line-2); border-radius:var(--eb-r); background:var(--eb-surface-2); }
+.eb-bg-pick-head{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-2); }
+.eb-bg-pick-head strong{ margin-inline-end:auto; }
+.eb-bg-checks.is-students{ background:var(--eb-surface); }
+.eb-bg-checks.is-students label{ min-inline-size:14em; }
+.eb-bg-checks.is-levels label{ justify-content:space-between; gap:var(--eb-space-2); }
+/* the list of students opens under the subject that opened it, across the whole width */
+.eb-bg-checks > .eb-bg-pick-panel, .eb-bg-level-row > .eb-bg-pick-panel{ flex:1 1 100%; }
+.eb-bg-levels{ display:flex; flex-direction:column; border:1px solid var(--eb-line); border-radius:var(--eb-r); }
+.eb-bg-level-row{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-2) var(--eb-space-3); padding:var(--eb-space-2) var(--eb-space-3); border-block-end:1px solid var(--eb-line); }
+.eb-bg-level-row:last-child{ border-block-end:0; }
+.eb-bg-level-row.is-dirty .eb-bg-level-name{ font-weight:var(--eb-fw-bold); }
+.eb-bg-level-name{ min-inline-size:9em; font-weight:var(--eb-fw-medium); }
+.eb-bg-level-row .eb-bg-cell-note{ display:inline-flex; flex-wrap:wrap; gap:var(--eb-space-1) var(--eb-space-3); margin-inline-end:auto; }
 .eb-bg-part{ display:inline-block; margin-inline-end:var(--eb-space-3); }
 .eb-bg-track{ display:flex; flex-direction:column; gap:var(--eb-space-2); margin:0; padding:var(--eb-space-3); border:1px solid var(--eb-line); border-radius:var(--eb-r); min-width:0; }
 .eb-bg-slot{ display:flex; flex-wrap:wrap; align-items:flex-end; gap:var(--eb-space-2) var(--eb-space-3); padding-block:var(--eb-space-2); border-block-start:1px solid var(--eb-line); }
@@ -122,7 +142,7 @@
   .eb-bg-parts th, .eb-bg-parts td{ border:0; padding:0; }
 }
 @media (pointer: coarse){
-  .eb-bg-link, .eb-bg-student, .eb-bg-check, .eb-bg-checks label{ min-height:44px; }
+  .eb-bg-link, .eb-bg-student, .eb-bg-check, .eb-bg-checks label, .eb-bg-pick{ min-height:44px; }
   .eb-bg-input{ min-height:44px; }
 }
 
