@@ -1,19 +1,28 @@
 // BGR1 — «بجروتي+»: the SEED rule set — the weights of the owner's brief (section 6), copied from the school's workbook.
 //
-// It is a starting point a layer coordinator copies into a cohort and CONFIRMS; it is not Ministry data and nothing here is official.
-// Only what the brief states is written down:
-//   • weights exactly as its table gives them (per mille), the pass mark 55, rounding half up, the highest attempt, magen 70 / 30;
-//   • units only where the table names them — every other subject has `units: null` and is reported «unconfirmed»;
-//   • no track plan (the brief names five majors but not their requirements) and no «Hebrew 5 units» (weights without a formula):
-//     both are open points for the coordinator (design record §13);
-//   • no questionnaire has a magen rule: the workbook holds one grade per component. The coordinator turns the magen on per
-//     questionnaire; the default ratio then applies;
+// It is a starting point a layer coordinator copies into a cohort and CONFIRMS; nothing here is official until the coordinator does.
+//   • weights exactly as the brief's table gives them (per mille), the pass mark 55, rounding half up, the highest attempt, magen 70 / 30;
+//   • no track plan (the brief names five majors but not their requirements): an open point for the coordinator (design record §13);
 //   • `headers` on two questionnaires: the column texts the school's workbook uses for them where it writes neither a code nor the
 //     label (BGR4, the Excel import).
+//
+// BGR11 (owner, 2026-12-06: the Ministry's questionnaire booklet «QuestionaireBooklet» updated 1.9.2026, design record §25) adds what
+// the booklet states and the brief did not, WITHOUT changing a weight or a questionnaire:
+//   • the units of every subject the booklet gives them for (a project's «5 יח"ל» is also in its own name), and its main number;
+//   • each questionnaire's numbers: the current one, the one it replaces, and the booklet's «או» alternatives (an exam in place of
+//     the alternative assessment) — one grade either way;
+//   • the magen ratio («משקל ציון שנתי») where the booklet gives one: 30 %, 50 % (the new mathematics), 50 % (a final project).
+//     A grade entered without a magen still counts as it is (grades.ts), so nothing already entered changes.
+//   Left for the coordinator: «השכלה כללית א'/ב'» and «מבוא למדעים» carry hours, not units (30 / 90 שע in the booklet), and the
+//   booklet's weights where they differ from the brief's (listed in §25) — the brief's stay until the coordinator changes them.
 // Subject and questionnaire names are the workbook's own (Hebrew); they are data, shown as they are.
 import type { QuestionnaireKind, QuestionnaireRule, RuleSet, SubjectRule } from "./engine/rules";
 
 const q = (key: string, he: string, kind: QuestionnaireKind, ...codes: string[]): QuestionnaireRule => ({ key, labels: { he }, codes, kind, magen: null });
+/** BGR11 — the subject's MAIN questionnaire number in the Ministry's booklet («סמל ראשי», BGR10's `mainCode`). */
+const withMain = (mainCode: string, rule: SubjectRule): SubjectRule => ({ ...rule, mainCode });
+/** BGR11 — the share of the school's annual grade («משקל ציון שנתי») the Ministry's booklet gives the questionnaire, per mille. */
+const m = (rule: QuestionnaireRule, ratioPermille: number): QuestionnaireRule => ({ ...rule, magen: { ratioPermille } });
 type Part = readonly [questionnaireOrSubject: string, weightPermille: number];
 const subject = (subjectId: string, he: string, units: number | null, ...parts: Part[]): SubjectRule => ({
   subjectId, labels: { he }, units,
@@ -33,87 +42,87 @@ export const SEED_RULE_SET: RuleSet = Object.freeze({
   questionnaires: [
     q("history.ext1", "היסטוריה (הערכה חיצונית) 1", "external"),
     q("history.ext2", "היסטוריה (הערכה חיצונית) 2", "external"),
-    q("history.alt", "היסטוריה (הערכה חלופית)", "alternative", "23283"),
-    q("civics.ext1", "אזרחות (הערכה חיצונית) 1", "external"),
-    q("civics.ext2", "אזרחות (הערכה חיצונית) 2", "external"),
-    { ...q("civics.ext", "אזרחות (הערכה חיצונית)", "external"), headers: ["אזרחות (הערכה חיצונית) 35"] },
-    q("civics.alt", "אזרחות (הערכה חלופית)", "alternative"),
-    q("heritage.ext", "מורשת ודת (הערכה חיצונית)", "external", "47181", "47281"),
+    q("history.alt", "היסטוריה (הערכה חלופית)", "alternative", "23283", "23282"),
+    q("civics.ext1", "אזרחות (הערכה חיצונית) 1", "external", "34211", "34221"),
+    q("civics.ext2", "אזרחות (הערכה חיצונית) 2", "external", "34212", "34222"),
+    { ...q("civics.ext", "אזרחות (הערכה חיצונית)", "external", "34215", "34214", "34225", "34224"), headers: ["אזרחות (הערכה חיצונית) 35"] },
+    q("civics.alt", "אזרחות (הערכה חלופית)", "alternative", "34273", "34262"),
+    m(q("heritage.ext", "מורשת ודת (הערכה חיצונית)", "external", "47181", "47281"), 300),
     q("heritage.alt", "מורשת ודת (הערכה חלופית)", "alternative", "47183", "47283"),
-    q("hebrew.language", "עברית (הערכה חיצונית) - לשון", "external", "14371", "14377"),
-    q("hebrew.oral", "עברית (הערכה חיצונית) - בע\"פ מתוקשב", "oral", "14386"),
-    q("hebrew.alt", "עברית (הערכה חלופית)", "alternative", "14383"),
-    q("arabic.grammar", "ערבית דקדוק (הערכה חיצונית)", "external", "20381"),
-    q("arabic.literature", "ערבית ספרות (הערכה חיצונית)", "external", "20181"),
-    q("arabic.alt", "ערבית (הערכה חלופית)", "alternative", "20383"),
-    q("arabic.20271", "عربي 20271", "external", "20271"),
-    q("arabic.20273", "عربي 20273", "external", "20273"),
-    q("english.oral3", "אנגלית בחינה בעל פה - 3 יח\"ל", "oral", "16385"),
-    q("english.a", "אנגלית A", "external", "16381"),
+    m(q("hebrew.language", "עברית (הערכה חיצונית) - לשון", "external", "14371", "14377", "14331"), 300),
+    m(q("hebrew.oral", "עברית (הערכה חיצונית) - בע\"פ מתוקשב", "oral", "14386", "14375"), 300),
+    q("hebrew.alt", "עברית (הערכה חלופית)", "alternative", "14383", "14382"),
+    m(q("arabic.grammar", "ערבית דקדוק (הערכה חיצונית)", "external", "20381", "20341"), 300),
+    m(q("arabic.literature", "ערבית ספרות (הערכה חיצונית)", "external", "20181"), 300),
+    q("arabic.alt", "ערבית (הערכה חלופית)", "alternative", "20383", "20382"),
+    m(q("arabic.20271", "عربي 20271", "external", "20271", "20281"), 300),
+    q("arabic.20273", "عربي 20273", "external", "20273", "20283", "20282"),
+    m(q("english.oral3", "אנגלית בחינה בעל פה - 3 יח\"ל", "oral", "16387", "16385"), 300),
+    m(q("english.a", "אנגלית A", "external", "16381"), 300),
     q("english.b", "אנגלית (הערכה חלופית) B", "alternative", "16383"),
-    q("english.c", "אנגלית C", "external", "16382"),
-    q("english.oral4", "אנגלית בחינה בעל פה - 4 יח\"ל", "oral", "16485", "16487"),
+    m(q("english.c", "אנגלית C", "external", "16382"), 300),
+    m(q("english.oral4", "אנגלית בחינה בעל פה - 4 יח\"ל", "oral", "16486", "16485", "16487"), 300),
     q("english.d", "אנגלית (הערכה חלופית) D", "alternative", "16483"),
-    q("english.e", "אנגלית (הערכה חיצונית) E", "external", "16471"),
+    m(q("english.e", "אנגלית (הערכה חיצונית) E", "external", "16471"), 300),
     q("english.f", "אנגלית (הערכה חלופית) F", "alternative", "16583"),
-    q("english.g", "אנגלית (הערכה חיצונית) G", "external", "16582"),
-    q("english.oral5", "אנגלית בחינה בעל פה - 5 יח\"ל", "oral", "16585", "16587"),
-    q("math.35183", "מתמטיקה 3 יח\"ל (הערכה חלופית)", "alternative", "35183"),
-    q("math.35381", "מתמטיקה 3 יח\"ל (הערכה חיצונית)", "external", "35381"),
-    q("math.35382", "מתמטיקה 3 יח\"ל (הערכה חיצונית)", "external", "35382"),
-    q("math.35481", "מתמטיקה 4 יח\"ל", "external", "35481"),
-    q("math.35482", "מתמטיקה 4 יח\"ל", "external", "35482"),
-    q("math.35581", "מתמטיקה 5 יח\"ל", "external", "35581"),
-    q("math.35582", "מתמטיקה 5 יח\"ל", "external", "35582"),
-    q("physics.mechanics", "פיזיקה מכניקה (הערכה חיצונית)", "external", "36361"),
-    q("physics.electricity", "פיזיקה חשמל (הערכה חיצונית)", "external", "36371"),
-    q("physics.lab", "פיזיקה מעבדת חקר (הערכה חיצונית)", "lab", "36386"),
-    q("physics.alt", "פיזיקה (הערכה חלופית)", "alternative", "36283"),
-    q("biology.ext", "ביולוגיה (הערכה חיצונית)", "external", "43381"),
-    q("biology.lab", "ביולוגיה מעבדה (הערכה חיצונית)", "lab", "43386"),
-    q("biology.alt", "ביולוגיה (הערכה חלופית)", "alternative", "43283"),
-    q("cs.ext", "מדעי המחשב (הערכה חיצונית)", "external", "899381"),
-    q("cs.alt", "מדעי המחשב (הערכה חלופית)", "alternative", "899283"),
-    q("cs.project", "פרויקט מדעי המחשב - 5 יח\"ל", "project"),
-    q("ict.ext", "מערכות תקשוב (הערכה חיצונית)", "external", "791381"),
-    q("ict.alt", "מערכות תקשוב (הערכה חלופית)", "alternative", "791283"),
+    m(q("english.g", "אנגלית (הערכה חיצונית) G", "external", "16582"), 300),
+    m(q("english.oral5", "אנגלית בחינה בעל פה - 5 יח\"ל", "oral", "16586", "16585", "16587"), 300),
+    q("math.35183", "מתמטיקה 3 יח\"ל (הערכה חלופית)", "alternative", "35183", "35173", "35172"),
+    m(q("math.35381", "מתמטיקה 3 יח\"ל (הערכה חיצונית)", "external", "35381", "35371"), 500),
+    m(q("math.35382", "מתמטיקה 3 יח\"ל (הערכה חיצונית)", "external", "35382", "35372"), 500),
+    m(q("math.35481", "מתמטיקה 4 יח\"ל", "external", "35481", "35471"), 500),
+    m(q("math.35482", "מתמטיקה 4 יח\"ל", "external", "35482", "35472"), 500),
+    m(q("math.35581", "מתמטיקה 5 יח\"ל", "external", "35581", "35571"), 500),
+    m(q("math.35582", "מתמטיקה 5 יח\"ל", "external", "35582", "35572"), 500),
+    m(q("physics.mechanics", "פיזיקה מכניקה (הערכה חיצונית)", "external", "36361"), 300),
+    m(q("physics.electricity", "פיזיקה חשמל (הערכה חיצונית)", "external", "36371"), 300),
+    m(q("physics.lab", "פיזיקה מעבדת חקר (הערכה חיצונית)", "lab", "36386", "36376"), 300),
+    q("physics.alt", "פיזיקה (הערכה חלופית)", "alternative", "36283", "36282"),
+    m(q("biology.ext", "ביולוגיה (הערכה חיצונית)", "external", "43381", "43387", "43371"), 300),
+    m(q("biology.lab", "ביולוגיה מעבדה (הערכה חיצונית)", "lab", "43386"), 300),
+    q("biology.alt", "ביולוגיה (הערכה חלופית)", "alternative", "43283", "43282"),
+    m(q("cs.ext", "מדעי המחשב (הערכה חיצונית)", "external", "899381", "899371"), 300),
+    q("cs.alt", "מדעי המחשב (הערכה חלופית)", "alternative", "899283", "899373", "899372"),
+    m(q("cs.project", "פרויקט מדעי המחשב - 5 יח\"ל", "project", "899589"), 500),
+    m(q("ict.ext", "מערכות תקשוב (הערכה חיצונית)", "external", "791381"), 300),
+    q("ict.alt", "מערכות תקשוב (הערכה חלופית)", "alternative", "791283", "791282"),
     q("ict.project", "פרוייקט מערכות תקשוב - 5 יח\"ל", "project"),
-    q("management.ext", "מנהל וכלכלה (הערכה חיצונית)", "external", "839381"),
-    q("management.alt", "מנהל וכלכלה (הערכה חלופית)", "alternative", "839283"),
-    q("health.ext", "מדעי בריאות (הערכה חיצונית)", "external", "802381"),
-    q("health.internal", "מדעי בריאות (הערכה פנימית)", "internal"),
-    q("health.project", "מערכות רפואיות פרוייקט 5 יח\"ל", "project"),
-    q("agriculture.animals", "חקלאות תחום בע\"ח (הערכה חיצונית)", "external", "46381"),
-    q("agriculture.alt", "חקלאות (הערכה חלופית)", "alternative"),
+    m(q("management.ext", "מנהל וכלכלה (הערכה חיצונית)", "external", "839381"), 300),
+    q("management.alt", "מנהל וכלכלה (הערכה חלופית)", "alternative", "839283", "839282"),
+    m(q("health.ext", "מדעי בריאות (הערכה חיצונית)", "external", "802381"), 300),
+    q("health.internal", "מדעי בריאות (הערכה פנימית)", "internal", "802283", "802282"),
+    m(q("health.project", "מערכות רפואיות פרוייקט 5 יח\"ל", "project", "806589"), 500),
+    m(q("agriculture.animals", "חקלאות תחום בע\"ח (הערכה חיצונית)", "external", "46381"), 300),
+    q("agriculture.alt", "חקלאות (הערכה חלופית)", "alternative", "46283", "46288", "46282"),
     { ...q("agriculture.thesis", "חקלאות עבודת גמר 5 יח\"ל", "project", "46589"), headers: ["חקלאות - עבודת גמר (הערכה חיצונית)"] },
     q("general.a", "השכלה כללית א'", "school"),
     q("general.b", "השכלה כללית ב'", "school"),
     q("sciences.intro", "מבוא למדעים", "school")
   ],
   subjects: [
-    subject("history", "היסטוריה", 2, ["history.ext1", 350], ["history.ext2", 350], ["history.alt", 300]),
-    subject("civics", "אזרחות", 2, ["civics.ext1", 175], ["civics.ext2", 175], ["civics.ext", 350], ["civics.alt", 300]),
-    subject("heritage", "מורשת ודת", 1, ["heritage.ext", 700], ["heritage.alt", 300]),
-    subject("hebrew", "עברית", null, ["hebrew.language", 500], ["hebrew.oral", 200], ["hebrew.alt", 300]),
-    subject("arabic3", "ערבית 3 יח\"ל", 3, ["arabic.grammar", 500], ["arabic.literature", 200], ["arabic.alt", 300]),
-    subject("arabic5", "ערבית 5 יח\"ל", 5, ["subject:arabic3", 600], ["arabic.20271", 200], ["arabic.20273", 200]),
-    subject("english3", "אנגלית 3 יח\"ל", 3, ["english.oral3", 200], ["english.a", 270], ["english.b", 260], ["english.c", 270]),
-    subject("english4", "אנגלית 4 יח\"ל", 4, ["english.c", 270], ["english.oral4", 200], ["english.d", 260], ["english.e", 270]),
-    subject("english5", "אנגלית 5 יח\"ל", 5, ["english.e", 270], ["english.f", 260], ["english.g", 270], ["english.oral5", 200]),
-    subject("math3", "מתמטיקה 3 יח\"ל", 3, ["math.35183", 250], ["math.35381", 350], ["math.35382", 400]),
-    subject("math4", "מתמטיקה 4 יח\"ל", 4, ["math.35481", 650], ["math.35482", 350]),
-    subject("math5", "מתמטיקה 5 יח\"ל", 5, ["math.35581", 600], ["math.35582", 400]),
-    subject("physics", "פיזיקה", null, ["physics.mechanics", 300], ["physics.electricity", 250], ["physics.lab", 150], ["physics.alt", 300]),
-    subject("biology", "ביולוגיה", null, ["biology.ext", 550], ["biology.lab", 150], ["biology.alt", 300]),
-    subject("cs", "מדעי המחשב", null, ["cs.ext", 700], ["cs.alt", 300]),
-    subject("cs.project", "פרויקט מדעי המחשב", null, ["cs.project", 1000]),
-    subject("ict", "מערכות תקשוב", null, ["ict.ext", 700], ["ict.alt", 300]),
-    subject("ict.project", "פרוייקט מערכות תקשוב", null, ["ict.project", 1000]),
-    subject("management", "מנהל וכלכלה", null, ["management.ext", 700], ["management.alt", 300]),
-    subject("health", "מדעי בריאות", null, ["health.ext", 700], ["health.internal", 300]),
-    subject("health.project", "מערכות רפואיות פרוייקט", null, ["health.project", 1000]),
-    subject("agriculture", "חקלאות", null, ["agriculture.animals", 600], ["agriculture.alt", 400]),
-    subject("agriculture.thesis", "חקלאות עבודת גמר", null, ["agriculture.thesis", 1000]),
+    withMain("23250", subject("history", "היסטוריה", 2, ["history.ext1", 350], ["history.ext2", 350], ["history.alt", 300])),
+    withMain("34250", subject("civics", "אזרחות", 2, ["civics.ext1", 175], ["civics.ext2", 175], ["civics.ext", 350], ["civics.alt", 300])),
+    withMain("47180", subject("heritage", "מורשת ודת", 1, ["heritage.ext", 700], ["heritage.alt", 300])),
+    withMain("14380", subject("hebrew", "עברית", 3, ["hebrew.language", 500], ["hebrew.oral", 200], ["hebrew.alt", 300])),
+    withMain("20380", subject("arabic3", "ערבית 3 יח\"ל", 3, ["arabic.grammar", 500], ["arabic.literature", 200], ["arabic.alt", 300])),
+    withMain("20580", subject("arabic5", "ערבית 5 יח\"ל", 5, ["subject:arabic3", 600], ["arabic.20271", 200], ["arabic.20273", 200])),
+    withMain("16380", subject("english3", "אנגלית 3 יח\"ל", 3, ["english.oral3", 200], ["english.a", 270], ["english.b", 260], ["english.c", 270])),
+    withMain("16480", subject("english4", "אנגלית 4 יח\"ל", 4, ["english.c", 270], ["english.oral4", 200], ["english.d", 260], ["english.e", 270])),
+    withMain("16580", subject("english5", "אנגלית 5 יח\"ל", 5, ["english.e", 270], ["english.f", 260], ["english.g", 270], ["english.oral5", 200])),
+    withMain("35380", subject("math3", "מתמטיקה 3 יח\"ל", 3, ["math.35183", 250], ["math.35381", 350], ["math.35382", 400])),
+    withMain("35480", subject("math4", "מתמטיקה 4 יח\"ל", 4, ["math.35481", 650], ["math.35482", 350])),
+    withMain("35580", subject("math5", "מתמטיקה 5 יח\"ל", 5, ["math.35581", 600], ["math.35582", 400])),
+    withMain("36580", subject("physics", "פיזיקה", 5, ["physics.mechanics", 300], ["physics.electricity", 250], ["physics.lab", 150], ["physics.alt", 300])),
+    withMain("43580", subject("biology", "ביולוגיה", 5, ["biology.ext", 550], ["biology.lab", 150], ["biology.alt", 300])),
+    withMain("899580", subject("cs", "מדעי המחשב", 5, ["cs.ext", 700], ["cs.alt", 300])),
+    withMain("899589", subject("cs.project", "פרויקט מדעי המחשב", 5, ["cs.project", 1000])),
+    withMain("791580", subject("ict", "מערכות תקשוב", 5, ["ict.ext", 700], ["ict.alt", 300])),
+    subject("ict.project", "פרוייקט מערכות תקשוב", 5, ["ict.project", 1000]),
+    withMain("839580", subject("management", "מנהל וכלכלה", 5, ["management.ext", 700], ["management.alt", 300])),
+    withMain("802580", subject("health", "מדעי בריאות", 5, ["health.ext", 700], ["health.internal", 300])),
+    withMain("806589", subject("health.project", "מערכות רפואיות פרוייקט", 5, ["health.project", 1000])),
+    withMain("46580", subject("agriculture", "חקלאות", 5, ["agriculture.animals", 600], ["agriculture.alt", 400])),
+    withMain("46590", subject("agriculture.thesis", "חקלאות עבודת גמר", 5, ["agriculture.thesis", 1000])),
     subject("general.a", "השכלה כללית א'", null, ["general.a", 1000]),
     subject("general.b", "השכלה כללית ב'", null, ["general.b", 1000]),
     subject("sciences.intro", "מבוא למדעים", null, ["sciences.intro", 1000])

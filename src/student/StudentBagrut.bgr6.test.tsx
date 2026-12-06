@@ -98,11 +98,11 @@ describe("BGR6 the student's own card", () => {
     expect(within(subjectOf(ICT)).getByText("ناجح").className).toContain("eb-badge");
     expect(within(subjectOf(ICT)).getByLabelText("العلامة النهائية: 83")).toBeTruthy();
     expect(subjectOf(ICT).querySelector(".eb-sbg-subject-line")?.textContent).toBe("علامتك النهائية 83.");
-    expect(partsOf(ICT)).toEqual([["מערכות תקשוב (הערכה חיצונית)791381", "70%", "80"], ["מערכות תקשוב (הערכה חלופית)791283", "30%", "90"]]);
+    expect(partsOf(ICT)).toEqual([["מערכות תקשוב (הערכה חיצונית)791381", "70%", "80"], ["מערכות תקשוב (הערכה חלופית)791283 · 791282", "30%", "90"]]);
     expect(Array.from(subjectOf(ICT).querySelectorAll(".eb-sbg-attempts li")).map(li => li.textContent)).toEqual(["80صيف 2026"]);
     expect(within(subjectOf(HISTORY)).getByText("لم تكتمل").className).toContain("eb-badge");
     expect(subjectOf(HISTORY).querySelector(".eb-sbg-final")).toBeNull();
-    expect(partsOf(HISTORY)).toEqual([[HISTORY_1, "35%", "لم تُمتحن بعد"], [HISTORY_2, "35%", "لم تُمتحن بعد"], [HISTORY_ALT + "23283", "30%", "90"]]);
+    expect(partsOf(HISTORY)).toEqual([[HISTORY_1, "35%", "لم تُمتحن بعد"], [HISTORY_2, "35%", "لم تُمتحن بعد"], [HISTORY_ALT + "23283 · 23282", "30%", "90"]]);
     expect(Array.from(subjectOf(HISTORY).querySelectorAll(".eb-sbg-attempts li")).map(li => li.textContent)).toEqual(["مجين 70 — لم تُمتحن بعد"]);
 
     // The lowest grade still needed is the coordinator's number, on the subject and on each coming exam.
@@ -116,7 +116,7 @@ describe("BGR6 the student's own card", () => {
     ]);
     // A grade no planned subject counts is still shown; the school's own items are listed.
     const others = screen.getByRole("region", { name: "علامات أخرى مسجَّلة" });
-    expect(Array.from(others.querySelectorAll(".eb-sbg-part-row")).map(row => Array.from(row.children).map(c => c.textContent))).toEqual([["מתמטיקה 3 יח\"ל (הערכה חיצונית)35381", "", "85"]]);
+    expect(Array.from(others.querySelectorAll(".eb-sbg-part-row")).map(row => Array.from(row.children).map(c => c.textContent))).toEqual([["מתמטיקה 3 יח\"ל (הערכה חיצונית)35381 · 35371", "", "85"]]);
     expect(Array.from(screen.getByRole("region", { name: "التقييمات المدرسية" }).querySelectorAll("li")).map(li => li.textContent)).toEqual(["التداخل الاجتماعيأُنجز", "חינוך גופניلم يُنجَز بعد"]);
     expect(cardCalls().map(c => [c.method, c.status])).toEqual([["GET", 200]]);
   });
@@ -126,7 +126,7 @@ describe("BGR6 the student's own card", () => {
     render(<Card token={studentToken(p, "s101")} />);
     await screen.findByRole("heading", { level: 1, name: "بطاقتي في البجروت" });
     // The rule set keeps the highest attempt: 90 still counts, and the page says which.
-    expect(partsOf(HISTORY)).toEqual([[HISTORY_1, "35%", "لم تُمتحن بعد"], [HISTORY_2, "35%", "محجوبة (חסם)"], [HISTORY_ALT + "23283", "30%", "90"]]);
+    expect(partsOf(HISTORY)).toEqual([[HISTORY_1, "35%", "لم تُمتحن بعد"], [HISTORY_2, "35%", "محجوبة (חסם)"], [HISTORY_ALT + "23283 · 23282", "30%", "90"]]);
     expect(Array.from(subjectOf(HISTORY).querySelectorAll(".eb-sbg-attempts li")).map(li => li.textContent)).toEqual(["مجين 70 — لم تُمتحن بعد", "90المحتسبة", "60شتاء 2027"]);
     // A blocked component puts the certificate «at risk» — in words.
     expect(within(screen.getByRole("region", { name: "حالة الشهادة" })).getByText("في خطر").className).toContain("eb-badge");
@@ -147,7 +147,7 @@ describe("BGR6 the student's own card", () => {
     cleanup();
     render(<Card token={studentToken(p, "s102")} />);
     await screen.findByRole("heading", { level: 1, name: "بطاقتي في البجروت" });
-    expect(partsOf(ICT)).toEqual([["מערכות תקשוב (הערכה חיצונית)791381", "70%", "97"], ["מערכות תקשוב (הערכה חלופית)791283", "30%", "لم تُمتحن بعد"]]);
+    expect(partsOf(ICT)).toEqual([["מערכות תקשוב (הערכה חיצונית)791381", "70%", "97"], ["מערכות תקשוב (הערכה חלופית)791283 · 791282", "30%", "لم تُمتحن بعد"]]);
     // None of s101's subjects, grades or magen: only the track's own requirement is named.
     expect([screen.queryByRole("article", { name: HISTORY }), screen.queryByRole("region", { name: "علامات أخرى مسجَّلة" })]).toEqual([null, null]);
     for (const theirs of ["مجين", "85", "90", "صيف 2026", HISTORY_1]) expect([theirs, (document.body.textContent || "").includes(theirs)]).toEqual([theirs, false]);

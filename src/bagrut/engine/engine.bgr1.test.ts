@@ -268,10 +268,29 @@ describe("BGR1 engine — rules are data (brief 5.5)", () => {
     expect(validateRuleSet(SEED_RULE_SET).filter(p => p.severity === "error")).toEqual([]);
     expect(new Set(seed.unconfirmed.map(p => p.code))).toEqual(new Set(["UNITS_NOT_SET"]));
     const stated = SEED_RULE_SET.subjects.filter(s => s.units !== null).map(s => s.subjectId + ":" + s.units);
-    expect(stated).toEqual(["history:2", "civics:2", "heritage:1", "arabic3:3", "arabic5:5", "english3:3", "english4:4", "english5:5", "math3:3", "math4:4", "math5:5"]);
+    // BGR11: the Ministry's booklet states the rest; only the three hours requirements (30 / 90 שע) carry no units.
+    expect(stated).toEqual(["history:2", "civics:2", "heritage:1", "hebrew:3", "arabic3:3", "arabic5:5", "english3:3", "english4:4", "english5:5", "math3:3", "math4:4", "math5:5",
+      "physics:5", "biology:5", "cs:5", "cs.project:5", "ict:5", "ict.project:5", "management:5", "health:5", "health.project:5", "agriculture:5", "agriculture.thesis:5"]);
+    expect(SEED_RULE_SET.subjects.filter(s => s.units === null).map(s => s.subjectId)).toEqual(["general.a", "general.b", "sciences.intro"]);
     expect([SEED_RULE_SET.passMark, SEED_RULE_SET.rounding, SEED_RULE_SET.retakePolicy, SEED_RULE_SET.defaultMagenRatioPermille, SEED_RULE_SET.eligibility.minUnits]).toEqual([55, "halfUp", "highest", 300, 21]);
     expect(SEED_RULE_SET.tracks).toEqual([]);
-    expect(SEED_RULE_SET.questionnaires.every(x => x.magen === null)).toBe(true);
+    // BGR11: the magen ratios are the booklet's — 30 %, 50 % for the new mathematics and a final project — and nowhere else.
+    const magen = Object.fromEntries(SEED_RULE_SET.questionnaires.filter(x => x.magen !== null).map(x => [x.key, x.magen!.ratioPermille]));
+    expect(new Set(Object.values(magen))).toEqual(new Set([300, 500]));
+    expect(Object.keys(magen).filter(k => magen[k] === 500).sort()).toEqual(["cs.project", "health.project", "math.35381", "math.35382", "math.35481", "math.35482", "math.35581", "math.35582"]);
+    for (const k of ["history.alt", "civics.alt", "english.b", "english.d", "english.f", "cs.alt", "ict.alt", "math.35183"]) expect(magen[k]).toBeUndefined();   // an alternative assessment has none
+    // BGR11: each subject's main number is the booklet's («סמל ראשי»); a questionnaire keeps its old number and gains the one that
+    // replaces it and the booklet's «או» alternatives, so a grade under either number is the same questionnaire.
+    expect(Object.fromEntries(SEED_RULE_SET.subjects.filter(s => s.mainCode).map(s => [s.subjectId, s.mainCode]))).toEqual({
+      history: "23250", civics: "34250", heritage: "47180", hebrew: "14380", arabic3: "20380", arabic5: "20580", english3: "16380", english4: "16480", english5: "16580",
+      math3: "35380", math4: "35480", math5: "35580", physics: "36580", biology: "43580", cs: "899580", "cs.project": "899589", ict: "791580", management: "839580",
+      health: "802580", "health.project": "806589", agriculture: "46580", "agriculture.thesis": "46590" });
+    const codesOf = (key: string) => SEED_RULE_SET.questionnaires.find(x => x.key === key)!.codes;
+    expect([codesOf("math.35381"), codesOf("math.35581"), codesOf("cs.ext"), codesOf("cs.alt"), codesOf("english.oral4"), codesOf("civics.alt")]).toEqual([
+      ["35381", "35371"], ["35581", "35571"], ["899381", "899371"], ["899283", "899373", "899372"], ["16486", "16485", "16487"], ["34273", "34262"]]);
+    // and no questionnaire number belongs to two questionnaires.
+    const codes = SEED_RULE_SET.questionnaires.flatMap(x => x.codes);
+    expect(codes.length).toBe(new Set(codes).size);
     // The owner's decision for History: 35 % + 35 % + 30 %.
     expect(seed.subject.get("history")!.components.map(part => part.weightPermille)).toEqual([350, 350, 300]);
   });

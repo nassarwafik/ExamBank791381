@@ -114,7 +114,10 @@ describe("BGR6 — R8: a student names nothing", () => {
     const forwarded = await studentBagrut(studentReq({ headers: { "x-student-token": tokenOf(p, "s101"), "x-student-id": "s102", "x-ms-client-principal-id": "s102" } }), p.deps);
     expect(JSON.stringify(forwarded.jsonBody)).toBe(text);
     // Another student's grades are nowhere in it; and each student gets their own.
-    expect([text.includes("97"), text.includes("99"), text.includes("41")]).toEqual([false, false, false]);
+    // BGR11: compared as NUMBERS in the card, not as text — a questionnaire number such as 20341 contains «41» and is not a grade.
+    const numbers = new Set();
+    (function walk(v) { if (typeof v === "number") numbers.add(v); else if (v && typeof v === "object") Object.values(v).forEach(walk); })(JSON.parse(text));
+    expect([97, 99, 41, 97000, 99000, 41000].filter(n => numbers.has(n))).toEqual([]);
     const other = await cardOf(p, "s102"), third = await cardOf(p, "s201");
     expect(other.subjects.map(s => [s.subjectId, s.final])).toEqual([["ict", 98]]);
     expect([third.className, third.subjects, third.others.map(o => [o.key, o.gradeMilli])]).toEqual(["يب 02 تجريبي", [], [["ict.ext", 41000]]]);
@@ -267,7 +270,7 @@ describe("BGR6 — the card: what is done, what is missing, the lowest grade sti
       { kind: "questionnaire", key: "history.ext1", labels: { he: "היסטוריה (הערכה חיצונית) 1" }, codes: [], weightPermille: 350, state: "missing", gradeMilli: null, flags: [], missingReason: "not_taken", pendingMagen: 70,
         attempts: [{ status: "not_taken", exam: null, magen: 70, session: "", counted: false }] },
       { kind: "questionnaire", key: "history.ext2", labels: { he: "היסטוריה (הערכה חיצונית) 2" }, codes: [], weightPermille: 350, state: "missing", gradeMilli: null, flags: [], missingReason: "not_taken", pendingMagen: null, attempts: [] },
-      { kind: "questionnaire", key: "history.alt", labels: { he: "היסטוריה (הערכה חלופית)" }, codes: ["23283"], weightPermille: 300, state: "counted", gradeMilli: 90000, flags: [], missingReason: null, pendingMagen: null,
+      { kind: "questionnaire", key: "history.alt", labels: { he: "היסטוריה (הערכה חלופית)" }, codes: ["23283", "23282"], weightPermille: 300, state: "counted", gradeMilli: 90000, flags: [], missingReason: null, pendingMagen: null,
         attempts: [{ status: "graded", exam: 90, magen: null, session: "", counted: true }] }
     ]);
     expect(ict.components[0].attempts).toEqual([{ status: "graded", exam: 80, magen: null, session: "صيف 2026", counted: true }]);
@@ -277,7 +280,7 @@ describe("BGR6 — the card: what is done, what is missing, the lowest grade sti
     expect([arabic.components[0].labels.he, arabic.components[0].final, arabic.components[0].components.map(c => [c.key, c.state, c.gradeMilli])]).toEqual(
       ["ערבית 3 יח\"ל", null, [["arabic.grammar", "counted", 60000], ["arabic.literature", "missing", null], ["arabic.alt", "missing", null]]]);
     // A grade of a questionnaire no planned subject counts is still the student's: listed, unweighed.
-    expect(card.others).toEqual([{ kind: "questionnaire", key: "math.35381", labels: { he: "מתמטיקה 3 יח\"ל (הערכה חיצונית)" }, codes: ["35381"], weightPermille: null, state: "counted", gradeMilli: 85000, flags: [], missingReason: null,
+    expect(card.others).toEqual([{ kind: "questionnaire", key: "math.35381", labels: { he: "מתמטיקה 3 יח\"ל (הערכה חיצונית)" }, codes: ["35381", "35371"], weightPermille: null, state: "counted", gradeMilli: 85000, flags: [], missingReason: null,
       pendingMagen: null, attempts: [{ status: "graded", exam: 85, magen: null, session: "", counted: true }] }]);
     expect(card.schoolItems).toEqual([{ itemId: "community", labels: { he: "מעורבות חברתית", ar: "التداخل الاجتماعي" }, done: true }, { itemId: "sport", labels: { he: "חינוך גופני" }, done: false }]);
     // Nothing missing was turned into a number.

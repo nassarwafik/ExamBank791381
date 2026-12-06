@@ -200,7 +200,7 @@ describe("BGR3 — entering grades (bagrut-records)", () => {
     await activeRules(p, cohortId);
     const before = snapshot(p.mem);
     const bad = [grade("ict.ext", 101), grade("ict.ext", -1), grade("ict.ext", 55.5), grade("ict.ext", "70"), grade("ict.ext", null), { kind: "grade.set", questionnaire: "ict.ext", status: "passed", exam: 70 },
-      { kind: "grade.set", questionnaire: "ict.ext", status: "blocked", exam: 70 }, grade("ict.ext", 70, { magen: 80 }), grade("ict.ext", 70, { sessionId: "Not A Session" })];
+      { kind: "grade.set", questionnaire: "ict.ext", status: "blocked", exam: 70 }, grade("ict.alt", 70, { magen: 80 }) /* BGR11: ict.ext has a magen (30 %) now; ict.alt has none */, grade("ict.ext", 70, { sessionId: "Not A Session" })];
     for (const op of bad) expect([JSON.stringify(op), (await save(p, ALIA, cohortId, [{ studentId: "s101", expectedRev: 0, ops: [op] }])).jsonBody.results[0].code]).toEqual([JSON.stringify(op), "BAGRUT_GRADE_INVALID"]);
     const others = [[grade("ghost.q", 70), "BAGRUT_QUESTIONNAIRE_UNKNOWN"], [{ kind: "grade.delete", questionnaire: "ict.ext", attemptId: "x" }, "BAGRUT_OPERATION_UNKNOWN"], [{ kind: "restore", target: "estimate", value: "eligible" }, "BAGRUT_OPERATION_UNKNOWN"],
       [{ kind: "estimate.set", estimate: "certain" }, "BAGRUT_ESTIMATE_INVALID"], [{ kind: "plan.set", trackId: "ghost", subjects: [], schoolItemsDone: [] }, "BAGRUT_PLAN_INVALID"], [{ kind: "plan.set", trackId: null, subjects: ["ghost"], schoolItemsDone: [] }, "BAGRUT_PLAN_INVALID"],

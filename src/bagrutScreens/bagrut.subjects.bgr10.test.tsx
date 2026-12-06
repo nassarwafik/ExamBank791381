@@ -146,9 +146,9 @@ describe("BGR10 a refused publication says what is missing", () => {
     const missing = await screen.findByText(/معلومة لم تُحدَّد بعد\. افتح المسودة بـ«تعديل»/);
     const box = missing.closest("div") as HTMLElement;
     const items = within(box).getAllByRole("listitem").map(li => li.textContent);
-    expect(items).toContain("«עברית»: عدد الوحدات غير محدَّد");
-    expect(items).toContain("«מדעי המחשב»: عدد الوحدات غير محدَّد");
-    expect(missing.textContent).toMatch(/^\d+ معلومة/);
+    // BGR11: the booklet states every subject's units but these three, which carry hours (30 / 90 שע), not units.
+    expect(items).toEqual(["«השכלה כללית א'»: عدد الوحدات غير محدَّد", "«השכלה כללית ב'»: عدد الوحدات غير محدَّد", "«מבוא למדעים»: عدد الوحدات غير محدَّد"]);
+    expect(missing.textContent).toMatch(/^3 معلومة/);
     expect(posts("/api/bagrut-rules/publish").map(c => [c.status, c.code])).toEqual([[409, "BAGRUT_RULES_UNCONFIRMED"]]);
   });
 });
