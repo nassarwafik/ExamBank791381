@@ -15,6 +15,10 @@
 //     A grade entered without a magen still counts as it is (grades.ts), so nothing already entered changes.
 //   Left for the coordinator: «השכלה כללית א'/ב'» and «מבוא למדעים» carry hours, not units (30 / 90 שע in the booklet), and the
 //   booklet's weights where they differ from the brief's (listed in §25) — the brief's stay until the coordinator changes them.
+// BGR12 (owner, 2026-12-06, design record §26): Computer Science is learnt at two levels, and each student takes ONE of them.
+//   • 3 units (899380): 899371 and 899373 — the brief's subject, its weights unchanged (70 % / 30 %; the booklet gives 60 / 40);
+//   • 5 units (899580): the same two plus 899271 (magen 40 %), built on the 3-unit grade as Arabic 5 is built on Arabic 3:
+//     60 % the 3-unit grade + 40 % 899271 (the booklet's 36 / 24 / 40 when the 3-unit split is its own 60 / 40).
 // Subject and questionnaire names are the workbook's own (Hebrew); they are data, shown as they are.
 import type { QuestionnaireKind, QuestionnaireRule, RuleSet, SubjectRule } from "./engine/rules";
 
@@ -83,6 +87,7 @@ export const SEED_RULE_SET: RuleSet = Object.freeze({
     q("biology.alt", "ביולוגיה (הערכה חלופית)", "alternative", "43283", "43282"),
     m(q("cs.ext", "מדעי המחשב (הערכה חיצונית)", "external", "899381", "899371"), 300),
     q("cs.alt", "מדעי המחשב (הערכה חלופית)", "alternative", "899283", "899373", "899372"),
+    m(q("cs.ext5", "מדעי המחשב 5 יח\"ל (הערכה חיצונית)", "external", "899271"), 400),
     m(q("cs.project", "פרויקט מדעי המחשב - 5 יח\"ל", "project", "899589"), 500),
     m(q("ict.ext", "מערכות תקשוב (הערכה חיצונית)", "external", "791381"), 300),
     q("ict.alt", "מערכות תקשוב (הערכה חלופית)", "alternative", "791283", "791282"),
@@ -114,7 +119,8 @@ export const SEED_RULE_SET: RuleSet = Object.freeze({
     withMain("35580", subject("math5", "מתמטיקה 5 יח\"ל", 5, ["math.35581", 600], ["math.35582", 400])),
     withMain("36580", subject("physics", "פיזיקה", 5, ["physics.mechanics", 300], ["physics.electricity", 250], ["physics.lab", 150], ["physics.alt", 300])),
     withMain("43580", subject("biology", "ביולוגיה", 5, ["biology.ext", 550], ["biology.lab", 150], ["biology.alt", 300])),
-    withMain("899580", subject("cs", "מדעי המחשב", 5, ["cs.ext", 700], ["cs.alt", 300])),
+    withMain("899380", subject("cs", "מדעי המחשב 3 יח\"ל", 3, ["cs.ext", 700], ["cs.alt", 300])),
+    withMain("899580", subject("cs5", "מדעי המחשב 5 יח\"ל", 5, ["subject:cs", 600], ["cs.ext5", 400])),
     withMain("899589", subject("cs.project", "פרויקט מדעי המחשב", 5, ["cs.project", 1000])),
     withMain("791580", subject("ict", "מערכות תקשוב", 5, ["ict.ext", 700], ["ict.alt", 300])),
     subject("ict.project", "פרוייקט מערכות תקשוב", 5, ["ict.project", 1000]),
