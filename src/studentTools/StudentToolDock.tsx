@@ -80,7 +80,8 @@ type CSharpIncoming = BookProgram & { seq: number };
 type CSharpRun = { runner?: CSharpToolRunner; draftKey?: string; keeper?: ColumnsKeeper; bookColumns?: BookTraceColumns };
 const XWIDE_TOOLS: ReadonlySet<StudentToolId> = new Set(["csharpEditor", "automataLab", "networkLab", "diagramEditor", "sqlEditor", "xmlEditor", "webEditor", "regexEditor", "runtimeEditor"]);
 /** Phase E1 (owner request) — the tools whose panel can fill the screen («ملء الشاشة»), as the course's «وضع العرض» does. */
-const FULLSCREEN_TOOLS: ReadonlySet<StudentToolId> = new Set(["csharpEditor", "automataLab", "networkLab", "diagramEditor", "sqlEditor", "xmlEditor", "webEditor", "regexEditor", "runtimeEditor"]);
+/** Whiteboard (owner request): the scratch pad too, its board then fills the screen (a stylus on a touch screen). */
+const FULLSCREEN_TOOLS: ReadonlySet<StudentToolId> = new Set(["scratchPad", "csharpEditor", "automataLab", "networkLab", "diagramEditor", "sqlEditor", "xmlEditor", "webEditor", "regexEditor", "runtimeEditor"]);
 const WIDE_TOOLS: ReadonlySet<StudentToolId> = new Set(["graphPlotter", "scratchPad", "formulaSheet", "asciiTable", "truthTable", "periodicTable", "csharpEditor", "automataLab", "networkLab", "diagramEditor", "sqlEditor", "xmlEditor", "webEditor", "regexEditor", "runtimeEditor"]);
 
 class ToolBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
@@ -122,7 +123,7 @@ function ToolBody({ tool, csharp, full = false, incoming, csIncoming, rtIncoming
     case "ipv4Calculator": return <Ipv4CalculatorTool config={tool} />;
     case "baseConverter": return <BaseConverterTool config={tool} />;
     case "formulaSheet": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل ورقة القوانين…</p>}><FormulaSheetTool config={tool} /></Suspense>;
-    case "scratchPad": return <ScratchPadTool config={tool} />;
+    case "scratchPad": return <ScratchPadTool config={tool} full={full} />;
     case "asciiTable": return <AsciiTableTool config={tool} />;
     case "bitwiseCalculator": return <BitwiseTool config={tool} />;
     case "truthTable": return <TruthTableTool config={tool} />;

@@ -48,7 +48,8 @@ export function backgroundOf(el: Element | null): string {
   return "#ffffff";
 }
 
-function download(blob: Blob, name: string) {
+/** Hands a file to the browser's download (on this device only). */
+export function download(blob: Blob, name: string) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url; a.download = name; a.rel = "noopener"; a.hidden = true;

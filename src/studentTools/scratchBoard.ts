@@ -1,0 +1,239 @@
+/**
+ * The scratch pad's whiteboard engine (owner request: «اجعل المسودة متطورة كتابيا مثل Microsoft Whiteboard … واسمح بحفظ ما اكتب
+ * للحاسوب ك png»). Pure drawing and geometry: no React, no network, no storage. Everything is kept in WORLD units (CSS pixels at
+ * zoom 1); the view (pan + zoom) only decides what part of that world the canvas shows, so moving or zooming never changes a stroke.
+ */
+
+export type BoardTool = "pen" | "highlighter" | "eraser" | "strokeEraser" | "line" | "arrow" | "rect" | "ellipse" | "pan";
+export type ItemKind = "pen" | "highlighter" | "eraser" | "line" | "arrow" | "rect" | "ellipse";
+/** x, y in world units; p = pen pressure 0..1, or -1 when the device reports none (mouse, finger). */
+export type Pt = [number, number, number];
+export type BoardItem = { kind: ItemKind; color: string; width: number; points: Pt[] };
+export type View = { x: number; y: number; zoom: number };
+export type Paper = "plain" | "grid" | "lines" | "dots";
+
+/** The theme's own text colour (dark on light, light on dark), resolved when drawn. */
+export const INK = "ink";
+export const COLORS: readonly { id: string; label: string }[] = [
+  { id: INK, label: "لون الكتابة" }, { id: "#2563eb", label: "أزرق" }, { id: "#dc2626", label: "أحمر" },
+  { id: "#16a34a", label: "أخضر" }, { id: "#ea580c", label: "برتقالي" }, { id: "#9333ea", label: "بنفسجي" }, { id: "#facc15", label: "أصفر" }
+];
+export const WIDTHS: readonly { id: number; label: string }[] = [{ id: 2, label: "رفيع" }, { id: 4, label: "متوسط" }, { id: 8, label: "عريض" }];
+export const PAPERS: readonly { id: Paper; label: string }[] = [
+  { id: "plain", label: "ورقة بيضاء" }, { id: "grid", label: "مربعات" }, { id: "lines", label: "أسطر" }, { id: "dots", label: "نقاط" }
+];
+export const ZOOM_MIN = 0.25;
+export const ZOOM_MAX = 4;
+export const GRID = 28;
+const HIGHLIGHT_DEFAULT = "#facc15";
+
+export const isShape = (k: ItemKind) => k === "line" || k === "arrow" || k === "rect" || k === "ellipse";
+export const clampZoom = (z: number) => Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, z));
+
+/** The width the item is painted with (a highlighter is broad, an eraser broader). */
+export function paintWidth(it: Pick<BoardItem, "kind" | "width">): number {
+  return it.kind === "highlighter" ? it.width * 4 : it.kind === "eraser" ? Math.max(16, it.width * 5) : it.width;
+}
+
+const colorOf = (it: BoardItem, ink: string) =>
+  it.color === INK ? (it.kind === "highlighter" ? HIGHLIGHT_DEFAULT : ink) : it.color;
+
+/** Screen (CSS px inside the canvas) → world. */
+export const toWorld = (v: View, cx: number, cy: number): [number, number] => [v.x + cx / v.zoom, v.y + cy / v.zoom];
+
+/** The view zoomed by `factor` keeping the world point under (cx, cy) where it is. */
+export function zoomAt(v: View, factor: number, cx: number, cy: number): View {
+  const zoom = clampZoom(v.zoom * factor);
+  const [wx, wy] = toWorld(v, cx, cy);
+  return { x: wx - cx / zoom, y: wy - cy / zoom, zoom };
+}
+
+function ellipsePoints(a: Pt, b: Pt, n = 48): [number, number][] {
+  const cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2, rx = Math.abs(b[0] - a[0]) / 2, ry = Math.abs(b[1] - a[1]) / 2;
+  return Array.from({ length: n + 1 }, (_, i) => { const t = (i / n) * Math.PI * 2; return [cx + rx * Math.cos(t), cy + ry * Math.sin(t)] as [number, number]; });
+}
+
+/** The item as a polyline (for hit tests and bounds). */
+export function outline(it: BoardItem): [number, number][] {
+  const p = it.points;
+  if (!p.length) return [];
+  if (!isShape(it.kind)) return p.map(q => [q[0], q[1]]);
+  const a = p[0], b = p[p.length - 1];
+  if (it.kind === "rect") return [[a[0], a[1]], [b[0], a[1]], [b[0], b[1]], [a[0], b[1]], [a[0], a[1]]];
+  if (it.kind === "ellipse") return ellipsePoints(a, b);
+  return [[a[0], a[1]], [b[0], b[1]]];
+}
+
+function segDist(px: number, py: number, ax: number, ay: number, bx: number, by: number): number {
+  const dx = bx - ax, dy = by - ay, len = dx * dx + dy * dy;
+  const t = len ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / len)) : 0;
+  return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+}
+
+/** Does a stroke eraser of radius `r` at (x, y) touch this item? (A partial-eraser mark is never «touched».) */
+export function hits(it: BoardItem, x: number, y: number, r: number): boolean {
+  if (it.kind === "eraser") return false;
+  const line = outline(it), reach = r + paintWidth(it) / 2;
+  if (line.length === 1) return Math.hypot(x - line[0][0], y - line[0][1]) <= reach;
+  for (let i = 1; i < line.length; i++) if (segDist(x, y, line[i - 1][0], line[i - 1][1], line[i][0], line[i][1]) <= reach) return true;
+  return false;
+}
+
+export type Box = { minX: number; minY: number; maxX: number; maxY: number };
+/** The box around everything visible (erasers excluded), or null on an empty board. */
+export function boundsOf(items: readonly BoardItem[]): Box | null {
+  let b: Box | null = null;
+  for (const it of items) {
+    if (it.kind === "eraser") continue;
+    const w = paintWidth(it) / 2 + (it.kind === "arrow" ? it.width * 4 : 0);
+    for (const [x, y] of outline(it)) {
+      if (!b) b = { minX: x - w, minY: y - w, maxX: x + w, maxY: y + w };
+      else { b.minX = Math.min(b.minX, x - w); b.minY = Math.min(b.minY, y - w); b.maxX = Math.max(b.maxX, x + w); b.maxY = Math.max(b.maxY, y + w); }
+    }
+  }
+  return b;
+}
+
+/** The view that shows the whole drawing in a w × h canvas (never above 100 %). */
+export function fitView(items: readonly BoardItem[], w: number, h: number): View {
+  const b = boundsOf(items);
+  if (!b || w <= 0 || h <= 0) return { x: 0, y: 0, zoom: 1 };
+  const pad = 24, bw = b.maxX - b.minX + pad * 2, bh = b.maxY - b.minY + pad * 2;
+  const zoom = clampZoom(Math.min(1, w / bw, h / bh));
+  return { x: (b.minX + b.maxX) / 2 - w / 2 / zoom, y: (b.minY + b.maxY) / 2 - h / 2 / zoom, zoom };
+}
+
+function inkPath(ctx: CanvasRenderingContext2D, it: BoardItem) {
+  const p = it.points, base = paintWidth(it);
+  const pressured = it.kind === "pen" && p.some(q => q[2] >= 0);
+  if (p.length === 1) {
+    ctx.beginPath();
+    ctx.arc(p[0][0], p[0][1], (pressured ? base * (0.4 + Math.max(0, p[0][2]) * 1.2) : base) / 2, 0, Math.PI * 2);
+    ctx.fill();
+    return;
+  }
+  if (!pressured) {
+    // one smooth path through the midpoints: an even line, and a highlighter that does not darken where it crosses itself
+    ctx.lineWidth = base;
+    ctx.beginPath();
+    ctx.moveTo(p[0][0], p[0][1]);
+    for (let i = 1; i < p.length - 1; i++) ctx.quadraticCurveTo(p[i][0], p[i][1], (p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2);
+    ctx.lineTo(p[p.length - 1][0], p[p.length - 1][1]);
+    ctx.stroke();
+    return;
+  }
+  // a pen with pressure: each piece as thick as the pen was pressed there
+  let fx = p[0][0], fy = p[0][1];
+  for (let i = 1; i < p.length; i++) {
+    const last = i === p.length - 1;
+    const tx = last ? p[i][0] : (p[i][0] + p[i + 1][0]) / 2, ty = last ? p[i][1] : (p[i][1] + p[i + 1][1]) / 2;
+    const pr = Math.max(0, p[i][2]);
+    ctx.lineWidth = base * (0.4 + pr * 1.2);
+    ctx.beginPath();
+    ctx.moveTo(fx, fy);
+    ctx.quadraticCurveTo(p[i][0], p[i][1], tx, ty);
+    ctx.stroke();
+    fx = tx; fy = ty;
+  }
+}
+
+/** Paints one item (the context already in world coordinates). */
+export function drawItem(ctx: CanvasRenderingContext2D, it: BoardItem, ink: string) {
+  if (!it.points.length) return;
+  const color = colorOf(it, ink);
+  ctx.save();
+  ctx.globalCompositeOperation = it.kind === "eraser" ? "destination-out" : "source-over";
+  ctx.globalAlpha = it.kind === "highlighter" ? 0.38 : 1;
+  ctx.strokeStyle = color; ctx.fillStyle = color;
+  ctx.lineCap = "round"; ctx.lineJoin = "round";
+  ctx.lineWidth = paintWidth(it);
+  if (!isShape(it.kind)) inkPath(ctx, it);
+  else {
+    const a = it.points[0], b = it.points[it.points.length - 1];
+    ctx.beginPath();
+    if (it.kind === "rect") ctx.rect(Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1]));
+    else if (it.kind === "ellipse") ctx.ellipse((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.abs(b[0] - a[0]) / 2, Math.abs(b[1] - a[1]) / 2, 0, 0, Math.PI * 2);
+    else { ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); }
+    ctx.stroke();
+    if (it.kind === "arrow" && Math.hypot(b[0] - a[0], b[1] - a[1]) > 1) {
+      const ang = Math.atan2(b[1] - a[1], b[0] - a[0]), head = Math.max(10, it.width * 4);
+      ctx.beginPath();
+      ctx.moveTo(b[0] - head * Math.cos(ang - Math.PI / 7), b[1] - head * Math.sin(ang - Math.PI / 7));
+      ctx.lineTo(b[0], b[1]);
+      ctx.lineTo(b[0] - head * Math.cos(ang + Math.PI / 7), b[1] - head * Math.sin(ang + Math.PI / 7));
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+export function drawItems(ctx: CanvasRenderingContext2D, items: readonly BoardItem[], ink: string) {
+  for (const it of items) drawItem(ctx, it, ink);
+}
+
+/** The paper's pattern over a world box (used for the saved picture; on screen the pattern is a CSS background). */
+export function drawPaper(ctx: CanvasRenderingContext2D, paper: Paper, box: Box, color: string, zoom = 1) {
+  if (paper === "plain") return;
+  ctx.save();
+  ctx.globalAlpha = 0.16;
+  ctx.strokeStyle = color; ctx.fillStyle = color;
+  ctx.lineWidth = 1 / zoom;
+  const x0 = Math.floor(box.minX / GRID) * GRID, y0 = Math.floor(box.minY / GRID) * GRID;
+  ctx.beginPath();
+  if (paper === "dots") {
+    for (let x = x0; x <= box.maxX; x += GRID) for (let y = y0; y <= box.maxY; y += GRID) { ctx.moveTo(x + 1.4, y); ctx.arc(x, y, 1.4, 0, Math.PI * 2); }
+    ctx.globalAlpha = 0.35;
+    ctx.fill();
+  } else {
+    for (let y = y0; y <= box.maxY; y += GRID) { ctx.moveTo(box.minX, y); ctx.lineTo(box.maxX, y); }
+    if (paper === "grid") for (let x = x0; x <= box.maxX; x += GRID) { ctx.moveTo(x, box.minY); ctx.lineTo(x, box.maxY); }
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/** The CSS background that draws the paper under the canvas at this view (it moves and scales with the drawing). */
+export function paperStyle(paper: Paper, v: View): Record<string, string> {
+  if (paper === "plain") return {};
+  const g = GRID * v.zoom, pos = (-v.x * v.zoom) + "px " + (-v.y * v.zoom) + "px";
+  const c = "var(--stt-paper-line)";
+  const image = paper === "dots" ? "radial-gradient(circle, " + c + " 1.4px, transparent 1.8px)"
+    : paper === "lines" ? "linear-gradient(to bottom, " + c + " 1px, transparent 1px)"
+    : "linear-gradient(to right, " + c + " 1px, transparent 1px), linear-gradient(to bottom, " + c + " 1px, transparent 1px)";
+  return { backgroundImage: image, backgroundSize: g + "px " + g + "px", backgroundPosition: paper === "dots" ? (-v.x * v.zoom - g / 2) + "px " + (-v.y * v.zoom - g / 2) + "px" : pos };
+}
+
+const MAX_SIDE = 8000;   // a canvas side browsers accept everywhere
+
+/**
+ * The whole drawing as a PNG picture: its paper, its strokes, on the colour it is seen on, cropped to the drawing with a margin and at
+ * twice its size (sharper on print). Null when the board is empty or the browser cannot make a picture.
+ */
+export async function boardPicture(items: readonly BoardItem[], opts: { ink: string; background: string; paper: Paper; margin?: number; scale?: number }): Promise<Blob | null> {
+  const b = boundsOf(items);
+  if (!b || typeof document === "undefined") return null;
+  const m = opts.margin ?? 32;
+  const box = { minX: b.minX - m, minY: b.minY - m, maxX: b.maxX + m, maxY: b.maxY + m };
+  const w = box.maxX - box.minX, h = box.maxY - box.minY;
+  const scale = Math.max(0.25, Math.min(opts.scale ?? 2, MAX_SIDE / Math.max(w, h)));
+  const make = () => { const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(w * scale)); c.height = Math.max(1, Math.round(h * scale)); return c; };
+  const out = make(), layer = make();
+  const octx = out.getContext("2d"), lctx = layer.getContext("2d");
+  if (!octx || !lctx) return null;
+  octx.fillStyle = opts.background;
+  octx.fillRect(0, 0, out.width, out.height);
+  octx.setTransform(scale, 0, 0, scale, -box.minX * scale, -box.minY * scale);
+  drawPaper(octx, opts.paper, box, opts.ink);
+  // the strokes on their own layer, so a partial eraser removes ink only, never the paper under it
+  lctx.setTransform(scale, 0, 0, scale, -box.minX * scale, -box.minY * scale);
+  drawItems(lctx, items, opts.ink);
+  octx.setTransform(1, 0, 0, 1, 0, 0);
+  octx.drawImage(layer, 0, 0);
+  return new Promise<Blob | null>(res => { try { out.toBlob(res, "image/png"); } catch { res(null); } });
+}
+
+/** A file name for the saved picture: «scratch-2026-12-07-1430.png» (Latin letters: some browsers drop a non-Latin download name). */
+export function pictureName(now = new Date()): string {
+  const two = (n: number) => String(n).padStart(2, "0");
+  return "scratch-" + now.getFullYear() + "-" + two(now.getMonth() + 1) + "-" + two(now.getDate()) + "-" + two(now.getHours()) + two(now.getMinutes()) + ".png";
+}

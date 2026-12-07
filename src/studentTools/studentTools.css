@@ -103,6 +103,32 @@
 .stt-draw { margin-block-start: var(--eb-space-3); }
 .stt-draw-tools { flex-wrap: wrap; margin-block-end: var(--eb-space-2); }
 .stt-canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px dashed var(--eb-border-strong); border-radius: var(--eb-r); background: var(--eb-bg); color: var(--eb-text); touch-action: none; cursor: crosshair; }
+/* Whiteboard (owner request: «متطورة كتابيا مثل Microsoft Whiteboard») — the scratch pad's board: a tool bar, the board in its box (16:9 in
+   the panel, the whole screen in «ملء الشاشة»), the paper pattern a CSS background that moves with the drawing. */
+.stt-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.stt-board-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--eb-space-2); margin-block-end: var(--eb-space-2); padding: var(--eb-space-1); border: 1px solid var(--eb-border); border-radius: var(--eb-r); background: var(--eb-surface-2); }
+.stt-board-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px; padding-inline-end: var(--eb-space-2); border-inline-end: 1px solid var(--eb-border); }
+.stt-board-group:last-child { border-inline-end: 0; padding-inline-end: 0; }
+.stt-board-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 38px; height: 38px; padding: 0 6px; border: 1px solid transparent; border-radius: var(--eb-r-sm); background: transparent; color: var(--eb-text); font: inherit; font-size: var(--eb-fs-14); cursor: pointer; }
+.stt-board-btn:hover:not(:disabled) { background: var(--eb-surface); border-color: var(--eb-border); }
+.stt-board-btn.is-on { background: var(--eb-primary-050); border-color: var(--eb-primary); color: var(--eb-primary-strong); }
+.stt-board-btn:disabled { opacity: .4; cursor: default; }
+.stt-board-btn:focus-visible, .stt-swatch:focus-visible, .stt-board-select select:focus-visible, .stt-board-canvas:focus-visible { outline: none; box-shadow: var(--eb-focus-ring); }
+.stt-board-text { font-size: var(--eb-fs-13); white-space: nowrap; }
+.stt-zoom { min-width: 54px; font-variant-numeric: tabular-nums; font-size: var(--eb-fs-13); }
+.stt-width span { display: block; border-radius: 50%; background: currentColor; }
+.stt-swatch { width: 26px; height: 26px; margin: 6px 3px; padding: 0; border: 2px solid var(--eb-surface); border-radius: 50%; background: var(--swatch); box-shadow: 0 0 0 1px var(--eb-border-strong); cursor: pointer; }
+.stt-swatch.is-on { box-shadow: 0 0 0 2px var(--eb-primary); transform: scale(1.12); }
+.stt-swatch:disabled { opacity: .35; cursor: default; }
+.stt-board-select select { height: 38px; padding: 0 var(--eb-space-2); border: 1px solid var(--eb-border-strong); border-radius: var(--eb-r-sm); background: var(--eb-surface); color: var(--eb-text); font: inherit; font-size: var(--eb-fs-13); }
+.stt-board-save { min-height: 38px; }
+.stt-board-box { position: relative; aspect-ratio: 16 / 9; min-height: 220px; }
+.stt-board-canvas { --stt-paper-line: color-mix(in srgb, currentColor 16%, transparent); position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border-style: solid; }
+.stt-board-canvas.is-pan { cursor: grab; }
+.stt-board-canvas.is-pan:active { cursor: grabbing; }
+.stt-board-canvas.is-strokeEraser, .stt-board-canvas.is-eraser { cursor: cell; }
+.stt-board-foot { display: flex; flex-wrap: wrap; gap: var(--eb-space-1); margin-block-start: var(--eb-space-1); }
+.stt-notes-toggle { min-height: 36px; margin-block-end: var(--eb-space-2); }
 /* Phase T6 — periodic table grid (18 groups; the cell colour follows the category through tokens only). */
 .stt-pt { display: flex; flex-direction: column; gap: 2px; overflow-x: auto; }
 .stt-pt-row { display: grid; grid-template-columns: repeat(18, minmax(26px, 1fr)); gap: 2px; }
@@ -178,6 +204,14 @@
 .stt-full-toggle { display: inline-flex; align-items: center; justify-content: center; }
 .stt-full-toggle[aria-pressed="true"] { background: var(--eb-primary-050); color: var(--eb-primary-strong); }
 .stt-dock.has-fullscreen > .stt-fab, .stt-dock.has-fullscreen > .stt-menu { display: none; }   /* the editor alone on the screen; Esc / the toggle leave */
+/* Whiteboard — in full screen the board fills what the notes and the tool bar leave. */
+.stt-panel.is-fullscreen .stt-scratch.is-full { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.stt-scratch.is-full > .stt-hint { margin-block: 0 var(--eb-space-1); }
+.stt-scratch.is-full .stt-notes-toggle { align-self: flex-start; }
+.stt-scratch.is-full .stt-notes { min-height: 4em; }
+.stt-scratch .stt-notes[rows="3"] { min-height: 4.5em; }
+.stt-board.is-full { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; margin-block-start: var(--eb-space-1); }
+.stt-board.is-full .stt-board-box { flex: 1 1 auto; aspect-ratio: auto; min-height: 240px; }
 
 /* Visual lab V15 (docs/enterprise-csharp-visual-lab-plan.md §25) — after «تشغيل مرئي»: the program folds to one line, and the run
    buttons with the player's navigation form ONE strip that stays at the top of what scrolls (the page, or the tool panel). */
