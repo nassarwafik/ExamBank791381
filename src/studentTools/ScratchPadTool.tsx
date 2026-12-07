@@ -2,7 +2,8 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type 
 import type { ScratchPadToolV1 } from "./studentToolsSpec";
 import { backgroundOf, download } from "./drawingExport";
 import {
-  COLORS, INK, PAPERS, WIDTHS, boardPicture, boundsOf, clampZoom, drawItem, drawItems, fitView, hits, isShape, paperStyle, pictureName, toWorld, zoomAt,
+  COLORS, INK, PAPERS, TEXT_LINE, WIDTHS, boardPicture, boundsOf, clampZoom, drawItem, drawItems, fitView, hits, isRtlText, isShape, measureText, paperStyle,
+  pictureName, textSize, toWorld, zoomAt,
   type BoardItem, type BoardTool, type ItemKind, type Paper, type Pt, type View
 } from "./scratchBoard";
 
@@ -16,6 +17,8 @@ import {
 //   • an endless board: move it (the hand, the middle mouse button, the wheel, or two fingers) and zoom (Ctrl + wheel, pinch, − / +);
 //   • writing with a stylus on a touch screen: once a stylus is seen, a finger moves the board instead of drawing (palm rejection),
 //     and the stylus's eraser end erases whole strokes;
+//   • text on the board: «نص» then a click opens a box where the click was (Arabic from its right edge, Latin from its left); a click
+//     elsewhere or Esc places it; a click on a text with «نص» edits it, and emptying it removes it;
 //   • undo / redo (Ctrl+Z / Ctrl+Y), paper (plain, grid, lines, dots);
 //   • «حفظ PNG»: the drawing saved as a picture to THIS computer's downloads — never sent anywhere.
 
@@ -35,9 +38,10 @@ const TOOLS: readonly Icon[] = [
   { tool: "arrow", label: "سهم", title: "سهم (A)", icon: svg(<><path d="M5 19L19 5" /><path d="M10 5h9v9" /></>) },
   { tool: "rect", label: "مستطيل", title: "مستطيل (R)", icon: svg(<rect x="4" y="6" width="16" height="12" rx="1" />) },
   { tool: "ellipse", label: "شكل بيضاوي", title: "دائرة / شكل بيضاوي (O)", icon: svg(<ellipse cx="12" cy="12" rx="8.5" ry="6.5" />) },
+  { tool: "text", label: "نص", title: "نص: انقر على اللوح واكتب، أو انقر نصًا لتعديله (T)", icon: svg(<><path d="M5 7V4h14v3" /><path d="M12 4v16" /><path d="M9 20h6" /></>) },
   { tool: "pan", label: "تحريك اللوح", title: "تحريك اللوح (أو اضغط مفتاح المسافة، أو زر الفأرة الأوسط)", icon: svg(<path d="M8 11V5.5a1.5 1.5 0 0 1 3 0V10m0-5.5a1.5 1.5 0 0 1 3 0V10m0-3.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.5 13a1.5 1.5 0 0 1 2.4-1.8L8 13.5" />) }
 ];
-const KEYS: Record<string, BoardTool> = { p: "pen", h: "highlighter", e: "eraser", s: "strokeEraser", l: "line", a: "arrow", r: "rect", o: "ellipse" };
+const KEYS: Record<string, BoardTool> = { p: "pen", h: "highlighter", e: "eraser", s: "strokeEraser", l: "line", a: "arrow", r: "rect", o: "ellipse", t: "text" };
 const SAID = { saving: "جارٍ حفظ الصورة…", saved: "حُفظت الصورة (PNG) في مجلد التنزيلات على هذا الحاسوب.", failed: "تعذّر حفظ الصورة في هذا المتصفح." } as const;
 
 /** The committed strokes drawn once into an off-screen copy of the board (false when this browser cannot draw off screen). */
@@ -56,6 +60,8 @@ function paintCache(cache: HTMLCanvasElement, board: HTMLCanvasElement, items: r
 type Gesture =
   | { kind: "pan"; id: number; sx: number; sy: number; base: View }
   | { kind: "pinch"; dist: number; mid: [number, number]; base: View };
+/** The text being written: a new one (index null) or the item at `index`, hidden from the board while it is edited. */
+type TextEdit = { key: number; index: number | null; x: number; y: number; text: string; color: string; width: number };
 type Live = { id: number; item: BoardItem } | { id: number; erase: Set<number> };
 
 function Drawing({ full }: { full: boolean }) {
@@ -79,11 +85,16 @@ function Drawing({ full }: { full: boolean }) {
   const touches = useRef(new Map<number, [number, number]>());
   const spaceDown = useRef(false);
   const stylusSeen = useRef(false);
+  const [edit, setEdit] = useState<TextEdit | null>(null);
+  const editRef = useRef<TextEdit | null>(null);
+  const editKey = useRef(0);
+  const textRef = useRef<HTMLTextAreaElement>(null);
   // the pointer handlers read the latest board and view between renders
   const itemsRef = useRef(items);
   const viewRef = useRef(view);
   useLayoutEffect(() => { itemsRef.current = items; viewRef.current = view; }, [items, view]);
 
+  const fontOf = () => (canvasRef.current && typeof getComputedStyle === "function" ? getComputedStyle(canvasRef.current).fontFamily : "") || "sans-serif";
   const inkColor = () => (canvasRef.current && typeof getComputedStyle === "function" ? getComputedStyle(canvasRef.current).color : "") || "#000";
 
   // the board follows its box's size (the panel, or the whole screen), drawn at the screen's pixel density
@@ -108,7 +119,8 @@ function Drawing({ full }: { full: boolean }) {
     if (!c || !ctx) return;
     const v = viewRef.current, ink = inkColor();
     const l = live.current;
-    const shown = l && "erase" in l ? itemsRef.current.filter((_, i) => !l.erase.has(i)) : itemsRef.current;
+    const hidden = editRef.current?.index ?? -1;
+    const shown = itemsRef.current.filter((_, i) => i !== hidden && !(l && "erase" in l && l.erase.has(i)));
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, c.width, c.height);
     const cache = cacheRef.current;
@@ -123,9 +135,10 @@ function Drawing({ full }: { full: boolean }) {
     const c = canvasRef.current;
     if (!c) return;
     if (!cacheRef.current && typeof document !== "undefined") cacheRef.current = document.createElement("canvas");
-    if (cacheRef.current && !paintCache(cacheRef.current, c, items, view, dpr, inkColor())) cacheRef.current = null;
+    const hidden = edit?.index ?? -1;
+    if (cacheRef.current && !paintCache(cacheRef.current, c, hidden < 0 ? items : items.filter((_, i) => i !== hidden), view, dpr, inkColor())) cacheRef.current = null;
     present();
-  }, [items, view, size, dpr, present]);
+  }, [items, view, size, dpr, present, edit?.index]);
 
   const commit = (next: BoardItem[]) => {
     setPast(p => [...p, itemsRef.current].slice(-MAX_HISTORY));
@@ -135,6 +148,38 @@ function Drawing({ full }: { full: boolean }) {
   const undo = () => { if (!past.length) return; setFuture(f => [items, ...f]); setItems(past[past.length - 1]); setPast(p => p.slice(0, -1)); };
   const redo = () => { if (!future.length) return; setPast(p => [...p, items]); setItems(future[0]); setFuture(f => f.slice(1)); };
   const clear = () => { if (items.length) commit([]); };
+
+  // ── text ──
+  const openEdit = (next: TextEdit | null) => { editRef.current = next; setEdit(next); };
+  /** Places the text being written (if it is still the one open): a new text is added, an edited one replaced, an emptied one removed. */
+  const placeText = (key?: number) => {
+    const ed = editRef.current;
+    if (!ed || (key !== undefined && ed.key !== key)) return;
+    openEdit(null);
+    const text = ed.text.replace(/\s+$/, ""), list = itemsRef.current;
+    const before = ed.index !== null ? list[ed.index] : undefined;
+    if (!text) { if (before) commit(list.filter((_, i) => i !== ed.index)); return; }
+    const font = before?.font || fontOf(), size = textSize(ed.width);
+    const item: BoardItem = { kind: "text", color: ed.color, width: ed.width, points: [[ed.x, ed.y, -1]], text, size, tw: measureText(text, size, font), font };
+    if (before) {
+      if (before.text === text && before.color === ed.color && before.width === ed.width) return;
+      commit(list.map((it, i) => (i === ed.index ? item : it)));
+    } else if (list.length < MAX_STROKES) commit([...list, item]);
+  };
+  const startText = (wx: number, wy: number) => {
+    placeText();
+    const list = itemsRef.current, r = 4 / viewRef.current.zoom;
+    let index = -1;
+    for (let i = list.length - 1; i >= 0; i--) if (list[i].kind === "text" && hits(list[i], wx, wy, r)) { index = i; break; }
+    editKey.current += 1;
+    const it = index >= 0 ? list[index] : null;
+    openEdit(it ? { key: editKey.current, index, x: it.points[0][0], y: it.points[0][1], text: it.text ?? "", color: it.color, width: it.width }
+      : { key: editKey.current, index: null, x: wx, y: wy - textSize(width) * TEXT_LINE / 2, text: "", color, width });
+  };
+  useEffect(() => { if (edit) textRef.current?.focus(); }, [edit?.key]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const chooseTool = (t: BoardTool) => { if (t !== "text") placeText(); setTool(t); };
+  const chooseColor = (c: string) => { setColor(c); if (editRef.current) openEdit({ ...editRef.current, color: c }); };
+  const chooseWidth = (w: number) => { setWidth(w); if (editRef.current) openEdit({ ...editRef.current, width: w }); };
 
   const local = (e: { clientX: number; clientY: number }): [number, number] => {
     const r = canvasRef.current?.getBoundingClientRect();
@@ -171,6 +216,7 @@ function Drawing({ full }: { full: boolean }) {
     e.currentTarget.setPointerCapture?.(e.pointerId);
     if (panning) { gesture.current = { kind: "pan", id: e.pointerId, sx: cx, sy: cy, base: viewRef.current }; e.preventDefault(); return; }
     if (eraserEnd || tool === "strokeEraser") { const l = { id: e.pointerId, erase: new Set<number>() }; live.current = l; eraseAt(l, cx, cy); present(); return; }
+    if (tool === "text") { e.preventDefault(); const [tx, ty] = toWorld(viewRef.current, cx, cy); startText(tx, ty); return; }
     if (itemsRef.current.length >= MAX_STROKES) return;
     const [wx, wy] = toWorld(viewRef.current, cx, cy);
     const p: Pt = [wx, wy, pressureOf(e)];
@@ -250,7 +296,7 @@ function Drawing({ full }: { full: boolean }) {
     if ((e.ctrlKey || e.metaKey) && k === "y") { e.preventDefault(); redo(); return; }
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === " ") { spaceDown.current = true; e.preventDefault(); return; }
-    if (KEYS[k]) setTool(KEYS[k]);
+    if (KEYS[k]) chooseTool(KEYS[k]);
   };
   const onKeyUp = (e: React.KeyboardEvent) => { if (e.key === " ") spaceDown.current = false; };
 
@@ -271,23 +317,24 @@ function Drawing({ full }: { full: boolean }) {
   const empty = !items.length;
   return (
     <div className={"stt-draw stt-board" + (full ? " is-full" : "")} onKeyDown={onKeyDown} onKeyUp={onKeyUp}>
-      <div className="stt-board-bar" role="toolbar" aria-label="أدوات الرسم">
+      <div className="stt-board-bar" role="toolbar" aria-label="أدوات الرسم"
+        onMouseDown={e => { if (editRef.current && (e.target as HTMLElement).closest(".stt-swatch, .stt-width")) e.preventDefault(); }}>
         <div className="stt-board-group" role="group" aria-label="الأداة">
           {TOOLS.map(t => (
             <button key={t.tool} type="button" className={"stt-board-btn" + (tool === t.tool ? " is-on" : "")} aria-pressed={tool === t.tool}
-              aria-label={t.label} title={t.title} onClick={() => setTool(t.tool)}>{t.icon}</button>
+              aria-label={t.label} title={t.title} onClick={() => chooseTool(t.tool)}>{t.icon}</button>
           ))}
         </div>
         <div className="stt-board-group" role="group" aria-label="اللون">
           {COLORS.map(c => (
             <button key={c.id} type="button" className={"stt-swatch" + (color === c.id ? " is-on" : "")} aria-pressed={color === c.id} aria-label={c.label} title={c.label}
-              disabled={!shapeTool} onClick={() => setColor(c.id)} style={{ ["--swatch" as string]: c.id === INK ? "currentColor" : c.id }} />
+              disabled={!shapeTool} onClick={() => chooseColor(c.id)} style={{ ["--swatch" as string]: c.id === INK ? "currentColor" : c.id }} />
           ))}
         </div>
         <div className="stt-board-group" role="group" aria-label="سُمك الخط">
           {WIDTHS.map(w => (
             <button key={w.id} type="button" className={"stt-board-btn stt-width" + (width === w.id ? " is-on" : "")} aria-pressed={width === w.id} aria-label={w.label} title={w.label}
-              onClick={() => setWidth(w.id)}><span style={{ width: 4 + w.id * 1.5, height: 4 + w.id * 1.5 }} /></button>
+              onClick={() => chooseWidth(w.id)}><span style={{ width: 4 + w.id * 1.5, height: 4 + w.id * 1.5 }} /></button>
           ))}
         </div>
         <div className="stt-board-group" role="group" aria-label="التحرير">
@@ -319,6 +366,18 @@ function Drawing({ full }: { full: boolean }) {
           aria-label="لوح رسم حر: اكتب وارسم بالقلم الإلكتروني أو الفأرة أو الإصبع (لا يُرسل)" role="img"
           onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerCancel} onLostPointerCapture={onPointerCancel}
           onContextMenu={e => e.preventDefault()} />
+        {edit && (() => {
+          const rtl = isRtlText(edit.text), fs = textSize(edit.width) * view.zoom, left = (edit.x - view.x) * view.zoom;
+          return (
+            <textarea key={edit.key} ref={textRef} className="stt-board-textbox" dir={rtl ? "rtl" : "ltr"} aria-label="نص على اللوح" value={edit.text} spellCheck={false}
+              rows={Math.max(1, edit.text.split("\n").length)} maxLength={2000}
+              style={{ top: (edit.y - view.y) * view.zoom, ...(rtl ? { right: size.w - left } : { left }), fontSize: fs, lineHeight: TEXT_LINE,
+                color: edit.color === INK ? undefined : edit.color, fontFamily: "inherit" }}
+              onChange={e => { const ed = editRef.current; if (ed) openEdit({ ...ed, text: e.target.value }); }}
+              onBlur={() => placeText(edit.key)}
+              onKeyDown={e => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); placeText(); canvasRef.current?.focus(); } }} />
+          );
+        })()}
       </div>
       <p className="stt-hint stt-board-foot">
         <span data-testid="scratch-strokes">{items.length ? "عدد الخطوط: " + items.length : "ارسم بالقلم الإلكتروني أو الفأرة أو الإصبع. Ctrl + العجلة للتكبير، وإصبعان أو المسافة للتحريك."}</span>

@@ -4,11 +4,13 @@
  * zoom 1); the view (pan + zoom) only decides what part of that world the canvas shows, so moving or zooming never changes a stroke.
  */
 
-export type BoardTool = "pen" | "highlighter" | "eraser" | "strokeEraser" | "line" | "arrow" | "rect" | "ellipse" | "pan";
-export type ItemKind = "pen" | "highlighter" | "eraser" | "line" | "arrow" | "rect" | "ellipse";
+export type BoardTool = "pen" | "highlighter" | "eraser" | "strokeEraser" | "line" | "arrow" | "rect" | "ellipse" | "text" | "pan";
+export type ItemKind = "pen" | "highlighter" | "eraser" | "line" | "arrow" | "rect" | "ellipse" | "text";
 /** x, y in world units; p = pen pressure 0..1, or -1 when the device reports none (mouse, finger). */
 export type Pt = [number, number, number];
-export type BoardItem = { kind: ItemKind; color: string; width: number; points: Pt[] };
+/** A text item: `points[0]` is where it starts (its top, and its right edge in Arabic / its left edge in Latin), `size` its letters'
+ *  height in world units, `tw` its widest line as measured when written, `font` the family it was written in. */
+export type BoardItem = { kind: ItemKind; color: string; width: number; points: Pt[]; text?: string; size?: number; tw?: number; font?: string };
 export type View = { x: number; y: number; zoom: number };
 export type Paper = "plain" | "grid" | "lines" | "dots";
 
@@ -26,6 +28,32 @@ export const ZOOM_MIN = 0.25;
 export const ZOOM_MAX = 4;
 export const GRID = 28;
 const HIGHLIGHT_DEFAULT = "#facc15";
+
+/** Text size for a width choice (رفيع / متوسط / عريض → 19 / 26 / 40). */
+export const textSize = (width: number) => 12 + width * 3.5;
+export const TEXT_LINE = 1.3;
+/** Right to left when the first letter is Arabic / Hebrew, or when there is no letter yet (the app writes Arabic). */
+export function isRtlText(s: string): boolean {
+  const m = s.match(/[A-Za-z\u00C0-\u024F\u0370-\u03FF\u0400-\u04FF]|[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/);
+  return !m || /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/.test(m[0]);
+}
+const textLines = (it: BoardItem) => (it.text ?? "").split("\n");
+/** The box a text item covers, in world units. */
+export function textBox(it: BoardItem): Box {
+  const size = it.size ?? textSize(it.width), [x, y] = it.points[0] ?? [0, 0];
+  const lines = textLines(it), tw = it.tw ?? Math.max(...lines.map(l => l.length)) * size * 0.55;
+  const rtl = isRtlText(it.text ?? "");
+  return { minX: rtl ? x - tw : x, maxX: rtl ? x : x + tw, minY: y, maxY: y + lines.length * size * TEXT_LINE };
+}
+let measurer: CanvasRenderingContext2D | null | undefined;
+/** The widest line's width (world units) of this text in this font; an estimate where the browser cannot measure. */
+export function measureText(text: string, size: number, font: string): number {
+  if (measurer === undefined) { try { measurer = typeof document !== "undefined" ? document.createElement("canvas").getContext("2d") : null; } catch { measurer = null; } }
+  const lines = text.split("\n");
+  if (!measurer || typeof measurer.measureText !== "function") return Math.max(...lines.map(l => l.length)) * size * 0.55;
+  measurer.font = size + "px " + font;
+  return Math.max(...lines.map(l => measurer!.measureText(l).width));
+}
 
 export const isShape = (k: ItemKind) => k === "line" || k === "arrow" || k === "rect" || k === "ellipse";
 export const clampZoom = (z: number) => Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, z));
@@ -57,6 +85,7 @@ function ellipsePoints(a: Pt, b: Pt, n = 48): [number, number][] {
 export function outline(it: BoardItem): [number, number][] {
   const p = it.points;
   if (!p.length) return [];
+  if (it.kind === "text") { const b = textBox(it); return [[b.minX, b.minY], [b.maxX, b.minY], [b.maxX, b.maxY], [b.minX, b.maxY], [b.minX, b.minY]]; }
   if (!isShape(it.kind)) return p.map(q => [q[0], q[1]]);
   const a = p[0], b = p[p.length - 1];
   if (it.kind === "rect") return [[a[0], a[1]], [b[0], a[1]], [b[0], b[1]], [a[0], b[1]], [a[0], a[1]]];
@@ -73,6 +102,7 @@ function segDist(px: number, py: number, ax: number, ay: number, bx: number, by:
 /** Does a stroke eraser of radius `r` at (x, y) touch this item? (A partial-eraser mark is never «touched».) */
 export function hits(it: BoardItem, x: number, y: number, r: number): boolean {
   if (it.kind === "eraser") return false;
+  if (it.kind === "text") { const b = textBox(it); return x >= b.minX - r && x <= b.maxX + r && y >= b.minY - r && y <= b.maxY + r; }
   const line = outline(it), reach = r + paintWidth(it) / 2;
   if (line.length === 1) return Math.hypot(x - line[0][0], y - line[0][1]) <= reach;
   for (let i = 1; i < line.length; i++) if (segDist(x, y, line[i - 1][0], line[i - 1][1], line[i][0], line[i][1]) <= reach) return true;
@@ -85,7 +115,7 @@ export function boundsOf(items: readonly BoardItem[]): Box | null {
   let b: Box | null = null;
   for (const it of items) {
     if (it.kind === "eraser") continue;
-    const w = paintWidth(it) / 2 + (it.kind === "arrow" ? it.width * 4 : 0);
+    const w = it.kind === "text" ? 2 : paintWidth(it) / 2 + (it.kind === "arrow" ? it.width * 4 : 0);
     for (const [x, y] of outline(it)) {
       if (!b) b = { minX: x - w, minY: y - w, maxX: x + w, maxY: y + w };
       else { b.minX = Math.min(b.minX, x - w); b.minY = Math.min(b.minY, y - w); b.maxX = Math.max(b.maxX, x + w); b.maxY = Math.max(b.maxY, y + w); }
@@ -147,7 +177,14 @@ export function drawItem(ctx: CanvasRenderingContext2D, it: BoardItem, ink: stri
   ctx.strokeStyle = color; ctx.fillStyle = color;
   ctx.lineCap = "round"; ctx.lineJoin = "round";
   ctx.lineWidth = paintWidth(it);
-  if (!isShape(it.kind)) inkPath(ctx, it);
+  if (it.kind === "text") {
+    const size = it.size ?? textSize(it.width), rtl = isRtlText(it.text ?? ""), [x, y] = it.points[0];
+    ctx.font = size + "px " + (it.font || "sans-serif");
+    ctx.textBaseline = "top";
+    ctx.direction = rtl ? "rtl" : "ltr";
+    ctx.textAlign = rtl ? "right" : "left";
+    textLines(it).forEach((line, i) => ctx.fillText(line, x, y + i * size * TEXT_LINE + size * (TEXT_LINE - 1) / 2));
+  } else if (!isShape(it.kind)) inkPath(ctx, it);
   else {
     const a = it.points[0], b = it.points[it.points.length - 1];
     ctx.beginPath();

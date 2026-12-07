@@ -4,7 +4,7 @@ import { render, cleanup, screen, fireEvent, within, waitFor } from "@testing-li
 import StudentToolDock from "./StudentToolDock";
 import * as exportMod from "./drawingExport";
 import * as board from "./scratchBoard";
-import { boundsOf, fitView, hits, outline, paperStyle, pictureName, zoomAt, type BoardItem } from "./scratchBoard";
+import { boundsOf, fitView, hits, isRtlText, outline, paperStyle, pictureName, textBox, zoomAt, type BoardItem } from "./scratchBoard";
 
 // Whiteboard (owner request: «اجعل امكانية تكبيرها لكل الشاشة … متطورة كتابيا مثل Microsoft Whiteboard … واسمح بحفظ ما اكتب للحاسوب
 // ك png») — the scratch pad's board: full screen, tools, stroke eraser, undo / redo, zoom, palm rejection and «حفظ PNG».
@@ -56,6 +56,24 @@ describe("WB1 — the board's geometry", () => {
     expect(paperStyle("plain", { x: 0, y: 0, zoom: 1 })).toEqual({});
     expect(paperStyle("grid", { x: 10, y: 0, zoom: 2 }).backgroundSize).toBe("56px 56px");
     expect(pictureName(new Date(2026, 11, 7, 9, 5))).toBe("scratch-2026-12-07-0905.png");
+  });
+});
+
+describe("WB2 — text on the board: geometry", () => {
+  const text = (t: string): BoardItem => ({ kind: "text", color: "ink", width: 4, points: [[100, 50, -1]], text: t, size: 20, tw: 60 });
+  it("Arabic text grows to the left of where it starts, Latin to the right; no letter yet counts as Arabic", () => {
+    expect(isRtlText("مرحبا")).toBe(true);
+    expect(isRtlText("x = 2")).toBe(false);
+    expect(isRtlText("123 مرحبا")).toBe(true);
+    expect(isRtlText("")).toBe(true);
+    expect(textBox(text("مرحبا"))).toEqual({ minX: 40, maxX: 100, minY: 50, maxY: 76 });
+    expect(textBox(text("abc"))).toEqual({ minX: 100, maxX: 160, minY: 50, maxY: 76 });
+    expect(textBox(text("a\nb")).maxY).toBe(102);                     // two lines
+  });
+  it("the stroke eraser touches a text anywhere in its box; the text counts in the picture's bounds", () => {
+    expect(hits(text("abc"), 130, 60, 2)).toBe(true);
+    expect(hits(text("abc"), 130, 120, 2)).toBe(false);
+    expect(boundsOf([text("abc")])!.maxX).toBe(162);
   });
 });
 
@@ -174,5 +192,64 @@ describe("WB1 — the scratch pad as a whiteboard", () => {
     fireEvent.click(within(panel).getByTestId("scratch-save"));
     await waitFor(() => expect(within(panel).getByRole("status").textContent).toMatch(/تعذّر حفظ الصورة/));
     expect(download).not.toHaveBeenCalled();
+  });
+  it("WB2 — «نص»: a click opens a box on the board; typing and a click elsewhere places the text; Esc places it and keeps the panel", () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    fireEvent.click(within(panel).getByRole("button", { name: "نص" }));
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: 1, clientX: 200, clientY: 80 });
+    fireEvent.pointerUp(canvas, { pointerId: 1 });
+    const box = within(panel).getByLabelText("نص على اللوح") as HTMLTextAreaElement;
+    expect(box.getAttribute("dir")).toBe("rtl");
+    fireEvent.change(box, { target: { value: "س = 5" } });
+    fireEvent.blur(box);
+    expect(within(panel).queryByLabelText("نص على اللوح")).toBeNull();
+    expect(count(panel)).toBe("عدد الخطوط: 1");
+    // a second text, placed with Esc: the panel stays open
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: 2, clientX: 300, clientY: 200 });
+    const box2 = within(panel).getByLabelText("نص على اللوح");
+    fireEvent.change(box2, { target: { value: "x + 1" } });
+    expect(box2.getAttribute("dir")).toBe("ltr");
+    fireEvent.keyDown(box2, { key: "Escape" });
+    expect(within(panel).queryByLabelText("نص على اللوح")).toBeNull();
+    expect(panel.hidden).toBe(false);
+    expect(count(panel)).toBe("عدد الخطوط: 2");
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));
+    expect(count(panel)).toBe("عدد الخطوط: 1");
+  });
+  it("WB2 — an empty box adds nothing; a click on a text edits it; emptying it removes it (and that can be undone)", () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    fireEvent.click(within(panel).getByRole("button", { name: "نص" }));
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: 1, clientX: 200, clientY: 80 });
+    fireEvent.blur(within(panel).getByLabelText("نص على اللوح"));
+    expect(count(panel)).not.toMatch(/عدد الخطوط/);
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: 2, clientX: 200, clientY: 80 });
+    fireEvent.change(within(panel).getByLabelText("نص على اللوح"), { target: { value: "مرحبا" } });
+    fireEvent.blur(within(panel).getByLabelText("نص على اللوح"));
+    // a click inside the text opens it again, with its words
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: 3, clientX: 190, clientY: 80 });
+    const again = within(panel).getByLabelText("نص على اللوح") as HTMLTextAreaElement;
+    expect(again.value).toBe("مرحبا");
+    fireEvent.change(again, { target: { value: "مرحبا بكم" } });
+    fireEvent.blur(again);
+    expect(count(panel)).toBe("عدد الخطوط: 1");
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: 4, clientX: 190, clientY: 80 });
+    expect((within(panel).getByLabelText("نص على اللوح") as HTMLTextAreaElement).value).toBe("مرحبا بكم");
+    fireEvent.change(within(panel).getByLabelText("نص على اللوح"), { target: { value: "" } });
+    fireEvent.blur(within(panel).getByLabelText("نص على اللوح"));
+    expect(count(panel)).not.toMatch(/عدد الخطوط/);
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));
+    expect(count(panel)).toBe("عدد الخطوط: 1");
+  });
+  it("WB2 — a colour chosen while writing colours the text, and the box stays open; T chooses the tool", () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    fireEvent.keyDown(canvas, { key: "t" });
+    expect(within(panel).getByRole("button", { name: "نص" }).getAttribute("aria-pressed")).toBe("true");
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: 1, clientX: 200, clientY: 80 });
+    fireEvent.click(within(panel).getByRole("button", { name: "أحمر" }));
+    const box = within(panel).getByLabelText("نص على اللوح") as HTMLTextAreaElement;
+    expect(box.style.color).toBe("#dc2626");
   });
 });

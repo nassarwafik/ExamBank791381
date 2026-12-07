@@ -268,3 +268,6 @@
 /* a narrow panel (a phone): the quick-insert pieces in one row that scrolls inside its own box, so the tests stay near */
 @container (max-width: 520px) { .stt-regex-pieces { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; padding-block-end: 4px; }
   .stt-regex-piece { flex: 0 0 auto; } }
+/* Whiteboard — the text being written on the board, where it will be placed (no frame of its own beyond a dashed hint). */
+.stt-board-textbox { position: absolute; z-index: 1; min-width: 4ch; max-width: calc(100% - 8px); margin: 0; padding: 0 2px; border: 1px dashed var(--eb-primary); border-radius: 2px; background: transparent; color: var(--eb-text); resize: none; overflow: hidden; white-space: pre; field-sizing: content; outline: none; }
+.stt-board-canvas.is-text { cursor: text; }
