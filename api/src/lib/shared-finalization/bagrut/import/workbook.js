@@ -103,10 +103,7 @@ function analyzeWorkbook(grid, c) {
             return ranked[0][0];
         const tied = ranked.filter(([, n]) => n === ranked[0][1]).map(([id]) => id)
             .filter(id => { const own = questionnairesOfSubject.get(id) || []; return own.length > 0 && own.every(q => read.has(q)); });
-        const size = (id) => (questionnairesOfSubject.get(id) || []).length;
-        const fewest = Math.min(...tied.map(size));
-        const best = tied.filter(id => size(id) === fewest);
-        return best.length === 1 ? best[0] : null;
+        return tied.length === 1 ? tied[0] : null;
     };
     grid.sheets.forEach((sheet, sheetIndex) => {
         const cells = sheet.cells;
@@ -183,7 +180,7 @@ function analyzeWorkbook(grid, c) {
             for (const col of finalColumns) {
                 if (finalSubject.get(col.col))
                     continue;
-                const votes = new Map(), read = new Set();
+                const votes = new Map();
                 for (const r of studentRows) {
                     const cell = cells[col.col + r];
                     if (!cell || cell.f === undefined)
@@ -194,14 +191,12 @@ function analyzeWorkbook(grid, c) {
                         continue;
                     for (const term of parsed.terms) {
                         const q = questionnaireAt(term.col), sourceSubject = finalSubject.get(term.col) || null;
-                        if (q)
-                            read.add(q);
                         const candidates = q ? subjectsOf.get(q) || [] : sourceSubject ? c.rules.subjects.filter(s => s.components.some(part => "fromSubject" in part && part.fromSubject === sourceSubject)).map(s => s.subjectId) : [];
                         for (const id of candidates)
                             votes.set(id, (votes.get(id) || 0) + 1);
                     }
                 }
-                const best = decide(votes, read);
+                const best = decide(votes, new Set());
                 if (best || pass === 1)
                     finalSubject.set(col.col, best);
             }

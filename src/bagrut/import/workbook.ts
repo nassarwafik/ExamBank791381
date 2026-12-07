@@ -134,8 +134,9 @@ export function analyzeWorkbook(grid: WorkbookGrid, c: CompiledRules): WorkbookA
   const subjectsOf = new Map<string, string[]>();   // questionnaire → the subjects it is a component of
   for (const s of c.rules.subjects) for (const part of s.components) if ("questionnaire" in part) subjectsOf.set(part.questionnaire, [...(subjectsOf.get(part.questionnaire) || []), s.subjectId]);
   // BGR14 — two levels of one subject may share questionnaires (Computer Science 3 units is 899371 + 899373; 5 units is the same two
-  // and 899271). A tie in the vote is settled by what the formula READ: the one subject all of whose questionnaires it read and that
-  // has the fewest of them (3 units, when 899271 is not read). Anything else stays undecided — reported, never guessed.
+  // and 899271). A tie in the vote is settled by what the formula READ: the ONE subject all of whose questionnaires it read (3 units,
+  // when 899271 is not read). Tied subjects fully read have as many questionnaires as votes, so two of them stay undecided — reported,
+  // never guessed. The first pass leaves a tie to the reading of every referenced column below.
   const questionnairesOfSubject = new Map(c.rules.subjects.map(s => [s.subjectId, s.components.flatMap(part => ("questionnaire" in part ? [part.questionnaire] : []))]));
   const decide = (votes: Map<string, number>, read: Set<string>): string | null => {
     const ranked = [...votes].sort((a, b) => b[1] - a[1]);
@@ -143,10 +144,7 @@ export function analyzeWorkbook(grid: WorkbookGrid, c: CompiledRules): WorkbookA
     if (ranked.length === 1 || ranked[0][1] > ranked[1][1]) return ranked[0][0];
     const tied = ranked.filter(([, n]) => n === ranked[0][1]).map(([id]) => id)
       .filter(id => { const own = questionnairesOfSubject.get(id) || []; return own.length > 0 && own.every(q => read.has(q)); });
-    const size = (id: string) => (questionnairesOfSubject.get(id) || []).length;
-    const fewest = Math.min(...tied.map(size));
-    const best = tied.filter(id => size(id) === fewest);
-    return best.length === 1 ? best[0] : null;
+    return tied.length === 1 ? tied[0] : null;
   };
 
   grid.sheets.forEach((sheet, sheetIndex) => {
@@ -211,7 +209,7 @@ export function analyzeWorkbook(grid: WorkbookGrid, c: CompiledRules): WorkbookA
     // A final may read another final (Arabic 5 units reads the final of Arabic 3 units): resolve the plain ones first.
     for (const pass of [0, 1]) for (const col of finalColumns) {
       if (finalSubject.get(col.col)) continue;
-      const votes = new Map<string, number>(), read = new Set<string>();
+      const votes = new Map<string, number>();
       for (const r of studentRows) {
         const cell = cells[col.col + r];
         if (!cell || cell.f === undefined) continue;
@@ -220,13 +218,12 @@ export function analyzeWorkbook(grid: WorkbookGrid, c: CompiledRules): WorkbookA
         if (parsed.kind !== "weighted") continue;
         for (const term of parsed.terms) {
           const q = questionnaireAt(term.col), sourceSubject = finalSubject.get(term.col) || null;
-          if (q) read.add(q);
           const candidates = q ? subjectsOf.get(q) || [] : sourceSubject ? c.rules.subjects.filter(s => s.components.some(part => "fromSubject" in part && part.fromSubject === sourceSubject)).map(s => s.subjectId) : [];
           for (const id of candidates) votes.set(id, (votes.get(id) || 0) + 1);
         }
       }
       // A subject that is built on another is preferred over that other one when the formula reads the other's final column.
-      const best = decide(votes, read);
+      const best = decide(votes, new Set());
       if (best || pass === 1) finalSubject.set(col.col, best);
     }
     // A broken formula votes for nothing by itself: the columns it still reads decide (the Arabic final with one deleted reference).

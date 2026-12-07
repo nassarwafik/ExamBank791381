@@ -167,4 +167,16 @@ describe("BGR13 «إدخال العلامات في الجدول»: the whole cla
     expect(row.textContent).toContain("80");
     expect(within(card).getByRole("button", { name: "إضافة محاولة في «" + CSA + "»" })).toBeTruthy();
   });
+
+  it("the card of a level built on another (Arabic 5 on Arabic 3) holds the lower level's questionnaires, each with its weight there", async () => {
+    await setPlan("s101", 1, ["history", "arabic5"]);
+    await request(p, p.token[ALIA], "/api/bagrut-records/save", { cohortId, ...HOMEROOM, students: [{ studentId: "s101", expectedRev: 2, ops: [{ kind: "grade.set", questionnaire: "arabic.grammar", status: "graded", exam: 75, magen: null, sessionId: null }] }] });
+    render(<BagrutPage token={p.token[ALIA]} />);
+    const overview = await screen.findByRole("region", { name: /^نظرة عامة: / });
+    fireEvent.click(within(overview).getByRole("button", { name: S101 }));
+    const card = await screen.findByRole("article");
+    const row = within(card).getByRole("rowheader", { name: "ערבית דקדוק (הערכה חיצונית)" }).closest("tr") as HTMLElement;
+    expect(row.textContent).toContain("50% من ערבית 3 יח\"ל");
+    expect(row.textContent).toContain("75");
+  });
 });

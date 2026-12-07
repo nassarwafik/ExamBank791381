@@ -36,7 +36,7 @@ export const MUTANTS = [
   one(8, "Shift+Enter goes down, not up", TABLE, "same[same.indexOf(e.currentTarget) + (e.shiftKey ? -1 : 1)]", "same[same.indexOf(e.currentTarget) + 1]"),
   one(9, "Enter goes to the next input of any column", TABLE, "const same = Array.from(document.querySelectorAll<HTMLInputElement>(\"input.eb-bg-input[data-col]\")).filter(i => i.dataset.col === col);", "const same = Array.from(document.querySelectorAll<HTMLInputElement>(\"input.eb-bg-input[data-col]\"));"),
   // The card holds the lower level's questionnaires.
-  one(10, "the card of a Computer Science 5 student has no row for the 3-unit questionnaires", CARD, "{sheetColumns(compiled, subjectId).map(col => {", "{sheetColumns(compiled, subjectId).filter(col => !col.via).map(col => {"),
+  one(10, "the card of a level built on another (Arabic 5 on Arabic 3) has no row for the lower level's questionnaires", CARD, "{sheetColumns(compiled, subjectId).map(col => {", "{sheetColumns(compiled, subjectId).filter(col => !col.via).map(col => {"),
   // The sheet is the overview's.
   one(11, "the sheet's cells are not the subject entry's drafts: a cell typed in the sheet is lost when it is closed", TABLE, "  const [sheet, setSheet] = useState(false);", "  const [sheet, setSheetState] = useState(false);\n  const setSheet = (on: boolean) => { if (!on) onDrafts({}); setSheetState(on); };")
 ];

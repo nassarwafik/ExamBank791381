@@ -31,6 +31,9 @@ describe("BGR12 levels of a subject, from the Ministry main numbers", () => {
     ]);
     const all = levelFamilies(SEED).flatMap(f => f.members);
     for (const id of ["cs.project", "health", "health.project", "agriculture", "agriculture.thesis", "hebrew", "history"]) expect(all).not.toContain(id);
+    // BGR14 moved the Computer Science project to 883589; a project numbered on its subject's root (899589, as before) is still no level
+    const old = compileRuleSet({ ...SEED_RULE_SET, subjects: SEED_RULE_SET.subjects.map(sub => (sub.subjectId === "cs.project" ? { ...sub, mainCode: "899589" } : sub)) });
+    expect(levelFamilies(old).find(f => f.name === "מדעי המחשב")?.members).toEqual(["cs", "cs5"]);
   });
 
   it("two subjects with the same main number, or none at all, are never guessed into levels", () => {

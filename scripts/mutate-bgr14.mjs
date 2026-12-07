@@ -32,11 +32,10 @@ export const MUTANTS = [
   // The workbook import: two levels sharing questionnaires.
   one(7, "a tie in the vote is never settled: the 3-unit final column is unknown", WORKBOOK, "    if (ranked.length === 1 || ranked[0][1] > ranked[1][1]) return ranked[0][0];\n    const tied", "    if (ranked.length === 1 || ranked[0][1] > ranked[1][1]) return ranked[0][0];\n    if (ranked.length) return null;\n    const tied"),
   one(8, "a tie is settled without checking the formula read ALL of the level's questionnaires (a guess)", WORKBOOK, "      .filter(id => { const own = questionnairesOfSubject.get(id) || []; return own.length > 0 && own.every(q => read.has(q)); });", ";"),
-  one(9, "a tie is settled for the level with the MOST questionnaires", WORKBOOK, "const fewest = Math.min(...tied.map(size));", "const fewest = Math.max(...tied.map(size));"),
-  one(10, "the questionnaires a formula read are not recorded on the main path", WORKBOOK, "          if (q) read.add(q);\n", ""),
+  one(9, "a tie is never settled by the reading of every referenced column", WORKBOOK, "      finalSubject.set(col.col, decide(votes, read));", "      finalSubject.set(col.col, decide(votes, new Set()));"),
   // Which subjects a student's grades make his.
-  one(11, "a grade of a questionnaire a planned level waits for adds the other level (Computer Science 3 for a student of 5)", VIEW, "return questionnairesOf(c, subjectId).some(key => !covered.has(key) && liveAttempts(record, key).length > 0);", "return questionnairesOf(c, subjectId).some(key => liveAttempts(record, key).length > 0);"),
-  one(12, "a planned subject explains EVERY grade: a grade of 899271 for a student of Computer Science 3 is hidden", VIEW, "return questionnairesOf(c, subjectId).some(key => !covered.has(key) && liveAttempts(record, key).length > 0);", "return record.plan.subjects.length === 0 && questionnairesOf(c, subjectId).some(key => liveAttempts(record, key).length > 0);")
+  one(10, "a grade of a questionnaire a planned level waits for adds the other level (Computer Science 3 for a student of 5)", VIEW, "return questionnairesOf(c, subjectId).some(key => !covered.has(key) && liveAttempts(record, key).length > 0);", "return questionnairesOf(c, subjectId).some(key => liveAttempts(record, key).length > 0);"),
+  one(11, "a planned subject explains EVERY grade: a grade of 899271 for a student of Computer Science 3 is hidden", VIEW, "return questionnairesOf(c, subjectId).some(key => !covered.has(key) && liveAttempts(record, key).length > 0);", "return record.plan.subjects.length === 0 && questionnairesOf(c, subjectId).some(key => liveAttempts(record, key).length > 0);")
 ];
 
 const originals = new Map();
