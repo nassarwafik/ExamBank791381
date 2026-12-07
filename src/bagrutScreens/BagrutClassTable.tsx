@@ -5,7 +5,7 @@ import type { CompiledRules, StudentGrades } from "../bagrut/engine";
 import { bagrutApi, type BagrutHomeroom, type BagrutScopeRef, type SaveItem, type SaveResult } from "./bagrutApi";
 import { CERTIFICATE_LABEL, CERTIFICATE_TONE, questionnaireCode, questionnaireName, requiredText, subjectCode, subjectName } from "./bagrutText";
 import BagrutClassSubjects from "./BagrutClassSubjects";
-import { draftKey, entryCell, entryTakes, sheetColumns, studentDraft, studentTakes, subjectCell, subjectsInUse, weightText, type Drafts, type EntryColumn } from "./bagrutView";
+import { draftKey, entryCell, partName, entryTakes, sheetColumns, studentDraft, studentTakes, subjectCell, subjectsInUse, weightText, type Drafts, type EntryColumn } from "./bagrutView";
 
 /**
  * BGR5 — «بجروتي+»: the class table (design record §8, §19): close to the sheet the homeroom teacher keeps today.
@@ -33,6 +33,10 @@ import { draftKey, entryCell, entryTakes, sheetColumns, studentDraft, studentTak
  * questionnaire number and weight are its title and its accessible name; the magen cells are hidden until «إظهار خانات المجين» — a
  * stored or typed magen still shows as a note, an invalid one keeps its cell open, and hiding never drops or changes a magen; and a row
  * of subject buttons shows one subject of the sheet at a time («كل المواضيع» shows them all). Nothing of the save changes.
+ *
+ * BGR16 — a questionnaire whose name says which PART of the subject it is (physics: «מכניקה», «חשמל», «מעבדה רגילה או מעבדת חקר»)
+ * is headed by that part, not by its kind: the subject's own words and the «(הערכה …)» note are taken off its name, and what is
+ * left heads the column. A name that says nothing more than its subject (or only a number) keeps the kind word (BGR15).
  *
  * A questionnaire that holds several attempts is not edited here: the cell says so and opens the student's card. An emptied cell
  * changes nothing (a grade is removed in the card, by the coordinator). Nothing here writes a zero for a missing grade.
@@ -128,12 +132,15 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
    * BGR15: a column's head — a short word on screen; the full name, number and weight as its title and as what a screen reader says.
    * `group` is every column of the same table head, so a subject with two external questionnaires shows «خارجي 1» and «خارجي 2».
    */
-  const columnHead = (c: CompiledRules, col: EntryColumn, group: readonly EntryColumn[]) => {
+  const columnHead = (c: CompiledRules, col: EntryColumn, group: readonly EntryColumn[], subjectId: string) => {
     const name = col.kind === "questionnaire" ? questionnaireName(c, col.key) : "نهائي " + subjectName(c, col.subjectId);
     const code = col.kind === "questionnaire" ? questionnaireCode(c, col.key) : subjectCode(c, col.subjectId);
     const kindOf = (x: EntryColumn) => (x.kind === "questionnaire" ? c.questionnaire.get(x.key)?.kind || "" : "");
-    const same = col.kind === "questionnaire" ? group.filter(x => x.kind === "questionnaire" && kindOf(x) === kindOf(col)) : [];
-    const word = col.kind === "questionnaire" ? KIND_SHORT[kindOf(col)] || name : "نهائي";
+    // BGR16: the part the name names (its own subject: the lower level for a column `via` one); else the kind word, numbered among the
+    // columns headed by the same kind word
+    const part = (x: EntryColumn) => (x.kind === "questionnaire" ? partName(questionnaireName(c, x.key), subjectName(c, x.via || subjectId)) : "");
+    const same = col.kind === "questionnaire" && !part(col) ? group.filter(x => x.kind === "questionnaire" && !part(x) && kindOf(x) === kindOf(col)) : [];
+    const word = col.kind === "questionnaire" ? part(col) || KIND_SHORT[kindOf(col)] || name : "نهائي";
     const short = same.length > 1 ? word + " " + (same.indexOf(col) + 1) : word;
     const title = [name, code, weightText(col.weightPermille) + (col.via ? " من " + subjectName(c, col.via) : "")].filter(Boolean).join(" · ");
     return (
@@ -243,7 +250,7 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
               <tr>
                 {shown.map(id => (
                   <Fragment key={id}>
-                    {sheetColumns(compiled, id).map((col, _i, group) => columnHead(compiled, col, group))}
+                    {sheetColumns(compiled, id).map((col, _i, group) => columnHead(compiled, col, group, id))}
                     <th scope="col" className="eb-bg-group-end">النهائي</th>
                   </Fragment>
                 ))}
@@ -299,7 +306,7 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
             <caption className="eb-visually-hidden">علامات {subjectName(compiled, view)} لطلاب {room.name}</caption>
             <thead><tr>
               <th scope="col" className="eb-bg-sticky">الطالب</th>
-              {columns.map(col => columnHead(compiled, col, columns))}
+              {columns.map(col => columnHead(compiled, col, columns, view))}
               <th scope="col">النهائي</th>
               <th scope="col">المطلوب</th>
             </tr></thead>

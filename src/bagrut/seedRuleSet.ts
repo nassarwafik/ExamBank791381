@@ -25,6 +25,10 @@
 //   • 3 units (899380) unchanged: 899371 70 % (magen 30 %), 899373 30 %; a student still takes ONE of the two levels;
 //   • the numbers shown first are the current ones (899371, 899373); the older ones stay accepted as alternatives;
 //   • «פרויקט מדעי המחשב» is 883589 and «פרוייקט מערכות תקשוב» 794589: defense («הגנה») 70 %, magen 30 %.
+// BGR16 (owner, 2026-12-07: the physics split of the final, design record §30) — the weights were already the owner's (36361
+// mechanics 30 %, 36371 electricity 25 %, 36376 / 36386 lab 15 %, 36283 school assessment 30 %, final 36580); the names now say
+// what each part is: the lab is «מעבדה רגילה או מעבדת חקר» (36376 shown first), the school assessment «קרינה וחומר או חלופה
+// מאושרת». The numbers accepted are unchanged.
 // Subject and questionnaire names are the workbook's own (Hebrew); they are data, shown as they are.
 import type { QuestionnaireKind, QuestionnaireRule, RuleSet, SubjectRule } from "./engine/rules";
 
@@ -86,8 +90,8 @@ export const SEED_RULE_SET: RuleSet = Object.freeze({
     m(q("math.35582", "מתמטיקה 5 יח\"ל", "external", "35582", "35572"), 500),
     m(q("physics.mechanics", "פיזיקה מכניקה (הערכה חיצונית)", "external", "36361"), 300),
     m(q("physics.electricity", "פיזיקה חשמל (הערכה חיצונית)", "external", "36371"), 300),
-    m(q("physics.lab", "פיזיקה מעבדת חקר (הערכה חיצונית)", "lab", "36386", "36376"), 300),
-    q("physics.alt", "פיזיקה (הערכה חלופית)", "alternative", "36283", "36282"),
+    m(q("physics.lab", "פיזיקה מעבדה רגילה או מעבדת חקר (הערכה חיצונית)", "lab", "36376", "36386"), 300),
+    q("physics.alt", "פיזיקה קרינה וחומר או חלופה מאושרת (הערכה בית ספרית)", "alternative", "36283", "36282"),
     m(q("biology.ext", "ביולוגיה (הערכה חיצונית)", "external", "43381", "43387", "43371"), 300),
     m(q("biology.lab", "ביולוגיה מעבדה (הערכה חיצונית)", "lab", "43386"), 300),
     q("biology.alt", "ביולוגיה (הערכה חלופית)", "alternative", "43283", "43282"),
