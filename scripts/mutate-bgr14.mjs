@@ -15,10 +15,14 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sha = buf => createHash("sha256").update(buf).digest("hex");
-const TESTS = ["src/bagrut/import/workbook.bgr14.test.ts", "src/bagrut/import/workbook.bgr4.test.ts", "src/bagrut/engine/engine.bgr1.test.ts", "src/bagrutScreens/bagrut.subjects.bgr12.test.tsx", "src/bagrutScreens/bagrut.sheet.bgr13.test.tsx"];
+const TESTS = ["src/bagrutScreens/bagrut.scenario.bgr14.test.tsx", "src/bagrut/import/workbook.bgr14.test.ts", "src/bagrut/import/workbook.bgr4.test.ts", "src/bagrut/engine/engine.bgr1.test.ts", "src/bagrutScreens/bagrut.subjects.bgr12.test.tsx", "src/bagrutScreens/bagrut.sheet.bgr13.test.tsx"];
 const SEED = "src/bagrut/seedRuleSet.ts";
 const WORKBOOK = "src/bagrut/import/workbook.ts";
 const VIEW = "src/bagrutScreens/bagrutView.ts";
+// The API's report is computed by the generated engine (scripts/build-shared-finalization.mjs): the whole-class scenario is proven
+// against THAT copy, so these mutants are planted in it (the engine's own tests prove the TypeScript source).
+const API_GRADES = "api/src/lib/shared-finalization/bagrut/engine/grades.js";
+const API_CERTIFICATE = "api/src/lib/shared-finalization/bagrut/engine/certificate.js";
 const one = (id, what, file, find, replace) => ({ id: "BGR14-M" + id, what, edits: [{ file, find, replace }] });
 
 export const MUTANTS = [
@@ -35,7 +39,13 @@ export const MUTANTS = [
   one(9, "a tie is never settled by the reading of every referenced column", WORKBOOK, "      finalSubject.set(col.col, decide(votes, read));", "      finalSubject.set(col.col, decide(votes, new Set()));"),
   // Which subjects a student's grades make his.
   one(10, "a grade of a questionnaire a planned level waits for adds the other level (Computer Science 3 for a student of 5)", VIEW, "return questionnairesOf(c, subjectId).some(key => !covered.has(key) && liveAttempts(record, key).length > 0);", "return questionnairesOf(c, subjectId).some(key => liveAttempts(record, key).length > 0);"),
-  one(11, "a planned subject explains EVERY grade: a grade of 899271 for a student of Computer Science 3 is hidden", VIEW, "return questionnairesOf(c, subjectId).some(key => !covered.has(key) && liveAttempts(record, key).length > 0);", "return record.plan.subjects.length === 0 && questionnairesOf(c, subjectId).some(key => liveAttempts(record, key).length > 0);")
+  one(11, "a planned subject explains EVERY grade: a grade of 899271 for a student of Computer Science 3 is hidden", VIEW, "return questionnairesOf(c, subjectId).some(key => !covered.has(key) && liveAttempts(record, key).length > 0);", "return record.plan.subjects.length === 0 && questionnairesOf(c, subjectId).some(key => liveAttempts(record, key).length > 0);"),
+  // The whole trial class against the independent calculation (bagrut.scenario.bgr14.test.tsx).
+  one(12, "a retake counts the FIRST attempt, not the highest", API_GRADES, "reading.milli > counted.milli", "false"),
+  one(13, "the magen is ignored: the exam alone is the questionnaire grade", API_GRADES, "const milli = (rules_1.PERMILLE - ratioPermille) * exam + ratioPermille * magen;", "const milli = rules_1.PERMILLE * exam;"),
+  one(14, "a final is rounded down, not half up", API_GRADES, "const shifted = numerator + denominator / 2;", "const shifted = numerator;"),
+  one(15, "a subject with a component missing gets a final anyway (the missing part a zero)", API_GRADES, 'missing.length ? "incomplete" : "final";', '"final";'),
+  one(16, "a passed subject earns no units", API_CERTIFICATE, "groupEarned = Math.max(groupEarned, units);", "groupEarned = Math.max(groupEarned, 0);")
 ];
 
 const originals = new Map();
