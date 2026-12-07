@@ -30,14 +30,15 @@ export const MUTANTS = [
   one(4, "taking a level keeps the student's other levels", VIEW, "if (on && family) for (const other of family.members) if (other !== subjectId) mine[other] = false;", ""),
   one(5, "choosing a level for the class gives every level", VIEW, "for (const member of family.members) mine[member] = member === subjectId;", "for (const member of family.members) mine[member] = member === subjectId || mine[member] === true;"),
   // Only what changes is written, with the student's own track and revision.
-  one(6, "every student is saved, changed or not", VIEW, "    return same ? [] : [{ studentId: st.userId, expectedRev: st.record.rev, ops: [{ kind: \"plan.set\" as const, trackId: st.record.plan.trackId,", "    return [{ studentId: st.userId, expectedRev: st.record.rev, ops: [{ kind: \"plan.set\" as const, trackId: st.record.plan.trackId,"),
-  one(7, "the save drops the student's track", VIEW, "ops: [{ kind: \"plan.set\" as const, trackId: st.record.plan.trackId, subjects: after,", "ops: [{ kind: \"plan.set\" as const, trackId: null, subjects: after,"),
+  one(6, "every student is saved, changed or not", VIEW, "    return same ? [] : [{ studentId: st.userId, expectedRev: st.record.rev, ops: [{ kind: \"plan.set\" as const, trackId: track,", "    return [{ studentId: st.userId, expectedRev: st.record.rev, ops: [{ kind: \"plan.set\" as const, trackId: track,"),
+  one(7, "the save drops the student's track", VIEW, "const track = trackId === undefined ? st.record.plan.trackId : trackId;", "const track = trackId === undefined ? null : trackId;"),
   one(8, "a student's changes reach every student («اختيار الطلاب» gives the subject to all)", SCREEN, "onChange={() => change(changeSubject(changes, [st.userId], openSubject, !on, families))} />", "onChange={() => change(changeSubject(changes, ids, openSubject, !on, families))} />"),
   one(9, "a student's level is given to the whole class", SCREEN, "change(changeLevel(changes, [st.userId], openFamily, e.target.value === NONE ? null : e.target.value));", "change(changeLevel(changes, ids, openFamily, e.target.value === NONE ? null : e.target.value));"),
-  one(10, "a refused student's choice is forgotten after the save", SCREEN, "    if (!bad.length && results.length) setChanges({});", "    if (results.length) setChanges({});"),
+  one(10, "a refused student's choice is forgotten after the save", SCREEN, "    if (!bad.length && results.length) { setChanges({}); setTrack(undefined); }", "    if (results.length) { setChanges({}); setTrack(undefined); }"),
   one(11, "«—» keeps the level the student had", SCREEN, "change(changeLevel(changes, [st.userId], openFamily, e.target.value === NONE ? null : e.target.value));", "{ if (e.target.value !== NONE) change(changeLevel(changes, [st.userId], openFamily, e.target.value)); }"),
   // The seed's Computer Science levels.
-  one(12, "Computer Science at 5 units weighs the 3-unit grade at 70 %", SEED, '["subject:cs", 600], ["cs.ext5", 400]', '["subject:cs", 700], ["cs.ext5", 300]'),
+  // BGR14: Computer Science 5 is 899371 30 % + 899373 30 % + 899271 40 % (the school's corrected table).
+  one(12, "Computer Science at 5 units weighs 899371 at 40 % and 899271 at 30 %", SEED, '["cs.ext", 300], ["cs.alt", 300], ["cs.ext5", 400]', '["cs.ext", 400], ["cs.alt", 300], ["cs.ext5", 300]'),
   one(13, "Computer Science at 3 units is counted as 5 units", SEED, 'subject("cs", "מדעי המחשב 3 יח\\"ל", 3,', 'subject("cs", "מדעי המחשב 3 יח\\"ל", 5,')
 ];
 

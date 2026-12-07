@@ -7,7 +7,8 @@
 //   • «اختيار الطلاب» gives a subject to the students ticked and to no one else;
 //   • a level is chosen for the whole class or student by student; choosing one drops the student's other levels of that subject;
 //   • a record from before with two levels says so, and choosing one level repairs it;
-//   • Computer Science: 3 units = the brief's 70 % + 30 %; 5 units = 60 % of the 3-unit grade + 40 % of 899271.
+//   • Computer Science: 3 units = the brief's 70 % + 30 %; 5 units = 899371 30 % + 899373 30 % + 899271 40 % (BGR14, the school's
+//     corrected table — before it, 60 % of the 3-unit grade + 40 % of 899271).
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { render, cleanup, screen, fireEvent, within, waitFor } from "@testing-library/react";
 import { compileRuleSet, subjectResult, type RuleSet } from "../bagrut/engine";
@@ -30,6 +31,9 @@ describe("BGR12 levels of a subject, from the Ministry main numbers", () => {
     ]);
     const all = levelFamilies(SEED).flatMap(f => f.members);
     for (const id of ["cs.project", "health", "health.project", "agriculture", "agriculture.thesis", "hebrew", "history"]) expect(all).not.toContain(id);
+    // BGR14 moved the Computer Science project to 883589; a project numbered on its subject's root (899589, as before) is still no level
+    const old = compileRuleSet({ ...SEED_RULE_SET, subjects: SEED_RULE_SET.subjects.map(sub => (sub.subjectId === "cs.project" ? { ...sub, mainCode: "899589" } : sub)) });
+    expect(levelFamilies(old).find(f => f.name === "מדעי המחשב")?.members).toEqual(["cs", "cs5"]);
   });
 
   it("two subjects with the same main number, or none at all, are never guessed into levels", () => {
@@ -55,10 +59,10 @@ describe("BGR12 levels of a subject, from the Ministry main numbers", () => {
     expect(items).toEqual([{ studentId: "s1", expectedRev: 4, ops: [{ kind: "plan.set", trackId: "t1", subjects: ["history", "math4"], schoolItemsDone: ["pe"] }] }]);
   });
 
-  it("Computer Science: 3 units is 70 % + 30 %; 5 units is 60 % of the 3-unit grade + 40 % of 899271", () => {
+  it("Computer Science: 3 units is 70 % + 30 %; 5 units is 30 % + 30 % + 40 % of 899271 (BGR14)", () => {
     const grades = { "cs.ext": graded(80), "cs.alt": graded(90), "cs.ext5": graded(70) };
     expect(subjectResult(SEED, "cs", grades).final).toBe(83);                                    // 56 + 27
-    expect(subjectResult(SEED, "cs5", grades).final).toBe(78);                                   // 49.8 + 28 = 77.8 → 78
+    expect(subjectResult(SEED, "cs5", grades).final).toBe(79);                                   // 24 + 27 + 28
     expect(subjectResult(SEED, "cs5", { "cs.ext": graded(80), "cs.alt": graded(90) }).state).toBe("incomplete");
     expect([SEED.subject.get("cs")!.units, SEED.subject.get("cs5")!.units]).toEqual([3, 5]);
   });

@@ -2,7 +2,7 @@ import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { errorText } from "../userFacingErrors";
 import type { CompiledRules } from "../bagrut/engine";
 import { bagrutApi, type BagrutHomeroom, type BagrutScopeRef, type SaveResult } from "./bagrutApi";
-import { subjectCode, subjectName } from "./bagrutText";
+import { labelOf, subjectCode, subjectName } from "./bagrutText";
 import { changeLevel, changeSubject, classPlanSubjects, classSaveItems, levelFamilies, levelText, type LevelFamily, type PlanChanges } from "./bagrutView";
 
 /**
@@ -13,13 +13,14 @@ import { changeLevel, changeSubject, classPlanSubjects, classSaveItems, levelFam
  *   chosen for the whole class or student by student; choosing a level drops the student's other levels of it.
  *
  *   Only what the user CHANGES is applied, student by student: a subject left untouched keeps each student's own choice (an elective
- *   of one student stays hers), and so do the track and the school items. Each student is sent with the revision the class was read at
+ *   of one student stays hers), and so do the track and the school items. BGR14.1: «مسار الصف» puts the whole class on one track
+ *   (the certificate is computed only for a student on a track); left «كما هو لكل طالب», each student keeps his own. Each student is sent with the revision the class was read at
  *   (op «plan.set», the same save as the card): a record changed elsewhere is refused for that student alone, and the choice stays on
  *   screen to be saved on the re-read record. Removing a subject from the plan deletes no grade: an entered grade stays in the record.
  */
 const SAVE_CHUNK = 60;
 const REFUSAL: Record<string, string> = { BAGRUT_STALE: "تغيّر سجله منذ فتح الجدول", BAGRUT_PLAN_INVALID: "مواد غير معروفة في القواعد", BAGRUT_NOT_FOUND: "لم يعد في هذا الصف" };
-const NONE = "_none", MIXED = "_mixed";
+const NONE = "_none", MIXED = "_mixed", KEEP = "_keep";
 
 type Props = { token: string; scopeRef: BagrutScopeRef; compiled: CompiledRules; room: BagrutHomeroom; busy: boolean; onBusy: (busy: boolean) => void; onSaved: () => Promise<void> };
 type Open = { kind: "subject"; subjectId: string } | { kind: "family"; key: string } | null;
@@ -32,6 +33,8 @@ function Tick({ checked, mixed, label, onChange, disabled }: { checked: boolean;
 
 export default function BagrutClassSubjects({ token, scopeRef, compiled, room, busy, onBusy, onSaved }: Props) {
   const [changes, setChanges] = useState<PlanChanges>({});
+  // BGR14.1 — «مسار الصف»: the track for the whole class (undefined: each student keeps his own; null: none).
+  const [track, setTrack] = useState<string | null | undefined>(undefined);
   const [open, setOpen] = useState<Open>(null);
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
@@ -43,7 +46,7 @@ export default function BagrutClassSubjects({ token, scopeRef, compiled, room, b
   /** Each student's subjects as they will be saved (the record with the changes on it). */
   const after = useMemo(() => new Map(students.map(st => [st.userId, new Set(classPlanSubjects(compiled, st.record.plan.subjects, changes[st.userId] || {}))])), [compiled, students, changes]);
   const before = useMemo(() => new Map(students.map(st => [st.userId, new Set(st.record.plan.subjects)])), [students]);
-  const items = useMemo(() => classSaveItems(compiled, students, changes), [compiled, students, changes]);
+  const items = useMemo(() => classSaveItems(compiled, students, changes, track), [compiled, students, changes, track]);
   const takes = (studentId: string, subjectId: string) => after.get(studentId)?.has(subjectId) === true;
   const count = (subjectId: string) => ids.filter(id => takes(id, subjectId)).length;
   const countBefore = (subjectId: string) => ids.filter(id => before.get(id)?.has(subjectId)).length;
@@ -75,7 +78,7 @@ export default function BagrutClassSubjects({ token, scopeRef, compiled, room, b
     const bad = results.filter(r => !r.ok).map(r => ({ name: nameOf(r.studentId), reason: REFUSAL[r.code || ""] || "تعذّر الحفظ" }));
     setRefused(bad);
     // a refused student keeps his changes: they are applied again to his record as it is read now
-    if (!bad.length && results.length) setChanges({});
+    if (!bad.length && results.length) { setChanges({}); setTrack(undefined); }
     if (saved) setNotice("حُفظت مواضيع " + saved + (saved === 1 ? " طالب." : " طلاب."));
     onBusy(false);
   }
@@ -137,6 +140,21 @@ export default function BagrutClassSubjects({ token, scopeRef, compiled, room, b
   return (
     <section className="eb-bg-section" aria-labelledby="eb-bg-class-subjects">
       <h3 id="eb-bg-class-subjects">مواضيع الصف: <bdi>{room.name}</bdi></h3>
+      {compiled.rules.tracks.length > 0 && (
+        <div className={"eb-bg-level-row eb-bg-track-row" + (track !== undefined ? " is-dirty" : "")}>
+          <label className="eb-bg-level-name" htmlFor="eb-bg-class-track">مسار الصف</label>
+          <span className="eb-bg-cell-note">
+            {compiled.rules.tracks.map(t => <span key={t.trackId} className="eb-bg-level-count"><bdi>{labelOf(t.labels, t.trackId)}</bdi>: {students.filter(st => st.record.plan.trackId === t.trackId).length}</span>)}
+            <span className="eb-bg-level-count">بلا مسار: {students.filter(st => !st.record.plan.trackId).length}</span>
+          </span>
+          <select id="eb-bg-class-track" value={track === undefined ? KEEP : track ?? NONE} disabled={busy}
+            onChange={e => { const v = e.target.value; setTrack(v === KEEP ? undefined : v === NONE ? null : v); setNotice(""); }}>
+            <option value={KEEP}>كما هو لكل طالب</option>
+            {compiled.rules.tracks.map(t => <option key={t.trackId} value={t.trackId}>{labelOf(t.labels, t.trackId)} — لكل الصف</option>)}
+            <option value={NONE}>بلا مسار — لكل الصف</option>
+          </select>
+        </div>
+      )}
       <p className="eb-bg-hint">اختر المواضيع التي يتعلّمها الصف: علامة الموضوع تضيفه لكل طلاب الصف أو تزيله منهم، و«اختيار الطلاب» يحدّده لبعضهم. الموضوع ذو المستويات (3 أو 4 أو 5 وحدات) يأخذ منه كل طالب مستوى واحدًا. ما لم تغيّره يبقى كما اختير لكل طالب في بطاقته، وإزالة موضوع لا تحذف أي علامة أُدخلت.</p>
 
       {families.length > 0 && (
@@ -197,7 +215,7 @@ export default function BagrutClassSubjects({ token, scopeRef, compiled, room, b
 
       <div className="eb-bg-actions">
         <button type="button" className="eb-button is-primary" disabled={busy || !items.length} onClick={() => void save()}>حفظ مواضيع الصف ({items.length} {items.length === 1 ? "طالب" : "طلاب"})</button>
-        <button type="button" className="eb-button" disabled={busy || !Object.keys(changes).length} onClick={() => { setChanges({}); setRefused([]); }}>تراجع</button>
+        <button type="button" className="eb-button" disabled={busy || (!Object.keys(changes).length && track === undefined)} onClick={() => { setChanges({}); setTrack(undefined); setRefused([]); }}>تراجع</button>
       </div>
       {notice && <p className="eb-bg-done" role="status">{notice}</p>}
       {error && <p className="eb-bg-error" role="alert">{error}</p>}

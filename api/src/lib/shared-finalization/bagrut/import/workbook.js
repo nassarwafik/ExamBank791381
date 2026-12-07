@@ -94,6 +94,17 @@ function analyzeWorkbook(grid, c) {
         for (const part of s.components)
             if ("questionnaire" in part)
                 subjectsOf.set(part.questionnaire, [...(subjectsOf.get(part.questionnaire) || []), s.subjectId]);
+    const questionnairesOfSubject = new Map(c.rules.subjects.map(s => [s.subjectId, s.components.flatMap(part => ("questionnaire" in part ? [part.questionnaire] : []))]));
+    const decide = (votes, read) => {
+        const ranked = [...votes].sort((a, b) => b[1] - a[1]);
+        if (!ranked.length)
+            return null;
+        if (ranked.length === 1 || ranked[0][1] > ranked[1][1])
+            return ranked[0][0];
+        const tied = ranked.filter(([, n]) => n === ranked[0][1]).map(([id]) => id)
+            .filter(id => { const own = questionnairesOfSubject.get(id) || []; return own.length > 0 && own.every(q => read.has(q)); });
+        return tied.length === 1 ? tied[0] : null;
+    };
     grid.sheets.forEach((sheet, sheetIndex) => {
         const cells = sheet.cells;
         const finding = (kind, extra = {}) => { findings.push({ kind, sheet: sheet.name, cells: [], blocksCell: false, ...extra }); };
@@ -185,25 +196,27 @@ function analyzeWorkbook(grid, c) {
                             votes.set(id, (votes.get(id) || 0) + 1);
                     }
                 }
-                const ranked = [...votes].sort((a, b) => b[1] - a[1]);
-                const best = ranked.length && (ranked.length === 1 || ranked[0][1] > ranked[1][1]) ? ranked[0][0] : null;
+                const best = decide(votes, new Set());
                 if (best || pass === 1)
                     finalSubject.set(col.col, best);
             }
         for (const col of finalColumns) {
             if (finalSubject.get(col.col))
                 continue;
-            const votes = new Map();
+            const votes = new Map(), read = new Set();
             for (const r of studentRows) {
                 const cell = cells[col.col + r];
                 if (!cell || cell.f === undefined)
                     continue;
-                for (const m of cell.f.matchAll(/([A-Z]{1,3})(\d+)/g))
-                    for (const id of (questionnaireAt(m[1]) ? subjectsOf.get(questionnaireAt(m[1])) || [] : []))
+                for (const m of cell.f.matchAll(/([A-Z]{1,3})(\d+)/g)) {
+                    const q = questionnaireAt(m[1]);
+                    if (q)
+                        read.add(q);
+                    for (const id of (q ? subjectsOf.get(q) || [] : []))
                         votes.set(id, (votes.get(id) || 0) + 1);
+                }
             }
-            const ranked = [...votes].sort((a, b) => b[1] - a[1]);
-            finalSubject.set(col.col, ranked.length && (ranked.length === 1 || ranked[0][1] > ranked[1][1]) ? ranked[0][0] : null);
+            finalSubject.set(col.col, decide(votes, read));
         }
         for (const col of finalColumns) {
             if (finalSubject.get(col.col))

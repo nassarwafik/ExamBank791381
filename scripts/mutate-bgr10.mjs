@@ -45,8 +45,9 @@ export const MUTANTS = [
   // The class's subjects: only what was touched changes; the track stays; a refused student keeps the choice on screen.
   one(12, "an untouched subject is dropped from every student", VIEW, "? touched[id] : current.includes(id)))", "? touched[id] : false))"),
   one(13, "the class choice is ignored", VIEW, "? touched[id] : current.includes(id)))", "? current.includes(id) : current.includes(id)))"),
-  one(14, "the class choice clears the student's track", CLASS, "trackId: st.record.plan.trackId, subjects,", "trackId: null, subjects,"),
-  one(15, "a refused student's choice is cleared from the screen", CLASS, "if (!bad.length && results.length) setTouched({});", "if (results.length) setTouched({});"),
+  // Re-aimed in BGR14.1: the save moved to bagrutView.classSaveItems (BGR12); these find the screen's code as it stands.
+  one(14, "the class choice clears the student's track", CLASS, "classSaveItems(compiled, students, changes, track)", "classSaveItems(compiled, students, changes, null)"),
+  one(15, "a refused student's choice is cleared from the screen", CLASS, "if (!bad.length && results.length) { setChanges({}); setTrack(undefined); }", "if (results.length) { setChanges({}); setTrack(undefined); }"),
   // The table follows each student's subjects and shows the numbers.
   one(16, "a subject's entry lists every student of the class", TABLE, "compiled && entry && !everyone ? students.filter(", "compiled && entry && false ? students.filter("),
   one(17, "the numbers are not shown beside the names", TABLE, "(code ? <span className=\"eb-bg-code\" dir=\"ltr\">{code}</span> : null)", "(null)"),

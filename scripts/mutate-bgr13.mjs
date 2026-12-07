@@ -28,14 +28,15 @@ export const MUTANTS = [
   // Which student's cells are open.
   one(3, "a student who does not learn the subject gets inputs in the sheet", TABLE, "if (!entryTakes(compiled, s.record, id)) return", "if (false && !entryTakes(compiled, s.record, id)) return"),
   one(4, "a student with no subject chosen yet gets no cell", VIEW, "record.plan.subjects.length === 0 || studentTakes(c, record, subjectId)", "studentTakes(c, record, subjectId)"),
-  one(5, "a grade of the lower level makes it a subject of its own (its cells twice, its units counted)", VIEW, "return hasAnyAttempt(c, record, subjectId) && !record.plan.subjects.some(planned => builtOn(c, planned, subjectId));", "return hasAnyAttempt(c, record, subjectId);"),
-  one(6, "the class's subjects ignore what a student learns", VIEW, "const used = c.rules.subjects.filter(s => students.some(st => studentTakes(c, st.record, s.subjectId))).map(s => s.subjectId);", "const used = c.rules.subjects.filter(s => students.some(st => st.record.plan.subjects.includes(s.subjectId) || hasAnyAttempt(c, st.record, s.subjectId))).map(s => s.subjectId);"),
-  one(7, "a level built two steps down is not found", VIEW, "(part.fromSubject === lower || builtOn(c, part.fromSubject, lower, seen))", "(part.fromSubject === lower)"),
+  // BGR14: «built on» generalised — a grade a planned subject already waits for never adds another subject (the code it mutates now).
+  one(5, "a grade of the lower level makes it a subject of its own (its cells twice, its units counted)", VIEW, "return questionnairesOf(c, subjectId).some(key => !covered.has(key) && liveAttempts(record, key).length > 0);", "return questionnairesOf(c, subjectId).some(key => liveAttempts(record, key).length > 0);"),
+  one(6, "the class's subjects ignore what a student learns", VIEW, "const used = c.rules.subjects.filter(s => students.some(st => studentTakes(c, st.record, s.subjectId))).map(s => s.subjectId);", "const used = c.rules.subjects.filter(s => students.some(st => st.record.plan.subjects.includes(s.subjectId) || questionnairesOf(c, s.subjectId).some(key => liveAttempts(st.record, key).length > 0))).map(s => s.subjectId);"),
+  one(7, "what a planned subject waits for stops at its own questionnaires: a level it is built on is not found", VIEW, "const covered = new Set(record.plan.subjects.flatMap(planned => questionnairesOf(c, planned)));", "const covered = new Set(record.plan.subjects.flatMap(planned => entryColumns(c, planned).flatMap(col => (col.kind === \"questionnaire\" ? [col.key] : []))));"),
   // Moving through the sheet.
   one(8, "Shift+Enter goes down, not up", TABLE, "same[same.indexOf(e.currentTarget) + (e.shiftKey ? -1 : 1)]", "same[same.indexOf(e.currentTarget) + 1]"),
   one(9, "Enter goes to the next input of any column", TABLE, "const same = Array.from(document.querySelectorAll<HTMLInputElement>(\"input.eb-bg-input[data-col]\")).filter(i => i.dataset.col === col);", "const same = Array.from(document.querySelectorAll<HTMLInputElement>(\"input.eb-bg-input[data-col]\"));"),
   // The card holds the lower level's questionnaires.
-  one(10, "the card of a Computer Science 5 student has no row for the 3-unit questionnaires", CARD, "{sheetColumns(compiled, subjectId).map(col => {", "{sheetColumns(compiled, subjectId).filter(col => !col.via).map(col => {"),
+  one(10, "the card of a level built on another (Arabic 5 on Arabic 3) has no row for the lower level's questionnaires", CARD, "{sheetColumns(compiled, subjectId).map(col => {", "{sheetColumns(compiled, subjectId).filter(col => !col.via).map(col => {"),
   // The sheet is the overview's.
   one(11, "the sheet's cells are not the subject entry's drafts: a cell typed in the sheet is lost when it is closed", TABLE, "  const [sheet, setSheet] = useState(false);", "  const [sheet, setSheetState] = useState(false);\n  const setSheet = (on: boolean) => { if (!on) onDrafts({}); setSheetState(on); };")
 ];
