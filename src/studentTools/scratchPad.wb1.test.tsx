@@ -4,7 +4,7 @@ import { render, cleanup, screen, fireEvent, within, waitFor } from "@testing-li
 import StudentToolDock from "./StudentToolDock";
 import * as exportMod from "./drawingExport";
 import * as board from "./scratchBoard";
-import { boundsOf, fitView, hits, isRtlText, outline, paperStyle, pictureName, textBox, zoomAt, type BoardItem } from "./scratchBoard";
+import { boundsOf, fitView, hits, isRtlText, itemsInBox, outline, paperStyle, pictureName, textBox, zoomAt, type BoardItem } from "./scratchBoard";
 
 // Whiteboard (owner request: «اجعل امكانية تكبيرها لكل الشاشة … متطورة كتابيا مثل Microsoft Whiteboard … واسمح بحفظ ما اكتب للحاسوب
 // ك png») — the scratch pad's board: full screen, tools, stroke eraser, undo / redo, zoom, palm rejection and «حفظ PNG».
@@ -74,6 +74,15 @@ describe("WB2 — text on the board: geometry", () => {
     expect(hits(text("abc"), 130, 60, 2)).toBe(true);
     expect(hits(text("abc"), 130, 120, 2)).toBe(false);
     expect(boundsOf([text("abc")])!.maxX).toBe(162);
+  });
+});
+
+describe("WB4 — a selection box: geometry", () => {
+  it("catches every item its box meets, in either drag direction; never a partial-eraser mark", () => {
+    const items = [ink([[0, 0], [50, 0]]), ink([[200, 200], [260, 200]]), ink([[10, 0], [40, 0]], "eraser")];
+    expect(itemsInBox(items, -10, -10, 60, 20)).toEqual([0]);
+    expect(itemsInBox(items, 300, 300, 30, -5)).toEqual([0, 1]);
+    expect(itemsInBox(items, 100, 100, 150, 150)).toEqual([]);
   });
 });
 
@@ -298,6 +307,103 @@ describe("WB1 — the scratch pad as a whiteboard", () => {
     fireEvent.blur(within(panel).getByLabelText("نص على اللوح"));
     expect(within(panel).getByRole("button", { name: "تراجع" }).hasAttribute("disabled")).toBe(false);
     fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));   // the only step is the text's creation
+    expect(count(panel)).not.toMatch(/عدد الخطوط/);
+  });
+  const at = (canvas: HTMLElement, id: number, x: number, y: number, extra: Record<string, unknown> = {}) => {
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: id, clientX: x, clientY: y, ...extra });
+    fireEvent.pointerUp(canvas, { pointerId: id, clientX: x, clientY: y, ...extra });
+  };
+  const drag = (canvas: HTMLElement, id: number, from: [number, number], to: [number, number]) => {
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: id, clientX: from[0], clientY: from[1] });
+    fireEvent.pointerMove(canvas, { pointerId: id, buttons: 1, clientX: (from[0] + to[0]) / 2, clientY: (from[1] + to[1]) / 2 });
+    fireEvent.pointerMove(canvas, { pointerId: id, buttons: 1, clientX: to[0], clientY: to[1] });
+    fireEvent.pointerUp(canvas, { pointerId: id, clientX: to[0], clientY: to[1] });
+  };
+  const selectionOf = (panel: HTMLElement) => within(panel).queryByTestId("scratch-selection")?.textContent ?? "";
+  /** Which of the two test strokes the stroke eraser finds at a point (to see where they are now). */
+  function strokesAt(panel: HTMLElement, canvas: HTMLElement, x: number, y: number) {
+    const before = count(panel);
+    fireEvent.click(within(panel).getByRole("button", { name: "ممحاة الخطوط" }));
+    stroke(canvas, 90, [x, y - 2], [x, y + 2]);
+    const left = count(panel);
+    if (left !== before) fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));   // put back only what it erased
+    fireEvent.click(within(panel).getByRole("button", { name: "تحديد" }));
+    return left;
+  }
+  it("WB4 — «تحديد»: a click selects a stroke; dragging it moves it (one undo step); a click on empty board clears", () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    stroke(canvas, 1, [10, 20], [100, 20]);
+    stroke(canvas, 2, [10, 200], [100, 200]);
+    fireEvent.click(within(panel).getByRole("button", { name: "تحديد" }));
+    at(canvas, 3, 50, 20);
+    expect(selectionOf(panel)).toMatch(/محدد: 1/);
+    drag(canvas, 4, [50, 20], [350, 120]);                              // moves the first stroke 300 right, 100 down
+    expect(count(panel)).toBe("عدد الخطوط: 2");
+    expect(selectionOf(panel)).toMatch(/محدد: 1/);                      // still selected after the move
+    expect(strokesAt(panel, canvas, 350, 120)).toBe("عدد الخطوط: 1");   // it is at its new place…
+    expect(strokesAt(panel, canvas, 50, 20)).toBe("عدد الخطوط: 2");     // …and no longer at the old one
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));
+    expect(strokesAt(panel, canvas, 50, 20)).toBe("عدد الخطوط: 1");     // one undo puts it back
+    at(canvas, 5, 500, 300);
+    expect(selectionOf(panel)).toBe("");
+  });
+  it("WB4 — a selection box takes several; Shift+click adds / removes one; the group moves together", () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    stroke(canvas, 1, [10, 20], [100, 20]);
+    fireEvent.click(within(panel).getByRole("button", { name: "مستطيل" }));
+    stroke(canvas, 2, [10, 60], [100, 120]);
+    fireEvent.click(within(panel).getByRole("button", { name: "تحديد" }));
+    drag(canvas, 3, [0, 0], [120, 130]);
+    expect(selectionOf(panel)).toMatch(/محدد: 2/);
+    at(canvas, 4, 50, 20, { shiftKey: true });
+    expect(selectionOf(panel)).toMatch(/محدد: 1/);
+    at(canvas, 5, 50, 20, { shiftKey: true });
+    expect(selectionOf(panel)).toMatch(/محدد: 2/);
+    drag(canvas, 6, [100, 90], [400, 90]);                              // pressing the rectangle's edge moves both
+    expect(strokesAt(panel, canvas, 350, 20)).toBe("عدد الخطوط: 1");
+    expect(strokesAt(panel, canvas, 400, 90)).toBe("عدد الخطوط: 1");
+  });
+  it("WB4 — Delete removes the selection; Ctrl+A selects all; Esc clears without closing the panel; arrows nudge", () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    stroke(canvas, 1, [10, 20], [100, 20]);
+    stroke(canvas, 2, [10, 200], [100, 200]);
+    fireEvent.keyDown(canvas, { key: "a", ctrlKey: true });
+    expect(within(panel).getByRole("button", { name: "تحديد" }).getAttribute("aria-pressed")).toBe("true");
+    expect(selectionOf(panel)).toMatch(/محدد: 2/);
+    fireEvent.keyDown(canvas, { key: "Escape" });
+    expect(selectionOf(panel)).toBe("");
+    expect(panel.hidden).toBe(false);
+    at(canvas, 3, 50, 200);
+    for (let i = 0; i < 3; i++) fireEvent.keyDown(canvas, { key: "ArrowDown", shiftKey: true });   // 30 px down
+    expect(strokesAt(panel, canvas, 50, 230)).toBe("عدد الخطوط: 1");
+    at(canvas, 4, 50, 230);
+    fireEvent.keyDown(canvas, { key: "Delete" });
+    expect(count(panel)).toBe("عدد الخطوط: 1");
+    expect(selectionOf(panel)).toBe("");
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));
+    expect(count(panel)).toBe("عدد الخطوط: 2");
+  });
+  it("WB4 — a colour or a width chosen with a selection restyles it (one undo step); the delete button too", () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    stroke(canvas, 1, [10, 20], [100, 20]);
+    fireEvent.click(within(panel).getByRole("button", { name: "تحديد" }));
+    expect((within(panel).getByRole("button", { name: "حذف المحدد" }) as HTMLButtonElement).disabled).toBe(true);
+    at(canvas, 2, 50, 20);
+    fireEvent.click(within(panel).getByRole("button", { name: "أحمر" }));
+    fireEvent.click(within(panel).getByRole("button", { name: "عريض" }));
+    expect(selectionOf(panel)).toMatch(/محدد: 1/);
+    // restyled twice → two undo steps back to the first stroke alone (then the stroke itself)
+    fireEvent.click(within(panel).getByRole("button", { name: "حذف المحدد" }));
+    expect(count(panel)).not.toMatch(/عدد الخطوط/);
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));
+    expect(count(panel)).toBe("عدد الخطوط: 1");
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));
     expect(count(panel)).not.toMatch(/عدد الخطوط/);
   });
 });

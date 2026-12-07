@@ -4,7 +4,7 @@
  * zoom 1); the view (pan + zoom) only decides what part of that world the canvas shows, so moving or zooming never changes a stroke.
  */
 
-export type BoardTool = "pen" | "highlighter" | "eraser" | "strokeEraser" | "line" | "arrow" | "rect" | "ellipse" | "text" | "pan";
+export type BoardTool = "select" | "pen" | "highlighter" | "eraser" | "strokeEraser" | "line" | "arrow" | "rect" | "ellipse" | "text" | "pan";
 export type ItemKind = "pen" | "highlighter" | "eraser" | "line" | "arrow" | "rect" | "ellipse" | "text";
 /** x, y in world units; p = pen pressure 0..1, or -1 when the device reports none (mouse, finger). */
 export type Pt = [number, number, number];
@@ -122,6 +122,16 @@ export function boundsOf(items: readonly BoardItem[]): Box | null {
     }
   }
   return b;
+}
+
+/** Does the box touch / overlap another? */
+export const boxesMeet = (a: Box, b: Box) => a.minX <= b.maxX && a.maxX >= b.minX && a.minY <= b.maxY && a.maxY >= b.minY;
+/** The items a selection box (two corners, world units) catches: every visible item whose box meets it (erasers are never selected). */
+export function itemsInBox(items: readonly BoardItem[], x0: number, y0: number, x1: number, y1: number): number[] {
+  const sel = { minX: Math.min(x0, x1), minY: Math.min(y0, y1), maxX: Math.max(x0, x1), maxY: Math.max(y0, y1) };
+  const out: number[] = [];
+  items.forEach((it, i) => { const b = boundsOf([it]); if (b && boxesMeet(b, sel)) out.push(i); });
+  return out;
 }
 
 /** The view that shows the whole drawing in a w × h canvas (never above 100 %). */

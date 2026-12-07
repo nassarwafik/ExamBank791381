@@ -2,7 +2,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type 
 import type { ScratchPadToolV1 } from "./studentToolsSpec";
 import { backgroundOf, download } from "./drawingExport";
 import {
-  COLORS, INK, PAPERS, TEXT_LINE, WIDTHS, boardPicture, boundsOf, clampZoom, drawItem, drawItems, fitView, hits, isRtlText, isShape, measureText, paperStyle,
+  COLORS, INK, PAPERS, TEXT_LINE, WIDTHS, boardPicture, boundsOf, itemsInBox, clampZoom, drawItem, drawItems, fitView, hits, isRtlText, isShape, measureText, paperStyle,
   pictureName, textSize, toWorld, zoomAt,
   type BoardItem, type BoardTool, type ItemKind, type Paper, type Pt, type View
 } from "./scratchBoard";
@@ -20,6 +20,9 @@ import {
 //   • text on the board: «نص» then a click opens a box where the click was (Arabic from its right edge, Latin from its left); a click
 //     elsewhere or Esc places it; a click on a text with «نص» edits it, and emptying it removes it; pressing on a text and dragging
 //     moves it (one undo step);
+//   • «تحديد» (V): a click selects a stroke, shape or text (Shift adds / removes), a drag on empty board draws a selection box; a drag
+//     on the selection moves it (one undo step); Delete removes it, a colour or width recolours / resizes it, the arrow keys nudge it,
+//     Ctrl+A selects everything, Esc clears the selection;
 //   • undo / redo (Ctrl+Z / Ctrl+Y), paper (plain, grid, lines, dots);
 //   • «حفظ PNG»: the drawing saved as a picture to THIS computer's downloads — never sent anywhere.
 
@@ -31,6 +34,7 @@ const MAX_HISTORY = 200;
 type Icon = { tool: BoardTool; label: string; title: string; icon: ReactNode };
 const svg = (d: ReactNode) => <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>;
 const TOOLS: readonly Icon[] = [
+  { tool: "select", label: "تحديد", title: "تحديد: انقر خطًا أو شكلًا أو نصًا، أو اسحب مربعًا حول عدة عناصر، ثم اسحبها لتحريكها (V)", icon: svg(<path d="M5 3l14 8-6 1.8L10.5 19z" />) },
   { tool: "pen", label: "قلم", title: "قلم (P)", icon: svg(<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1z" />) },
   { tool: "highlighter", label: "قلم تمييز", title: "قلم تمييز (H)", icon: svg(<><path d="M9 15l-3 3h5l1-1" /><path d="M8 13l7-9 5 4-7 9z" /><path d="M4 21h16" /></>) },
   { tool: "eraser", label: "ممحاة", title: "ممحاة: تمسح ما تمرّ عليه (E)", icon: svg(<><path d="M7 21h12" /><path d="M5 15l9-10 6 6-8 9H8z" /><path d="M9.5 10l5.5 6" /></>) },
@@ -42,7 +46,7 @@ const TOOLS: readonly Icon[] = [
   { tool: "text", label: "نص", title: "نص: انقر على اللوح واكتب، انقر نصًا لتعديله، أو اسحبه لتحريكه (T)", icon: svg(<><path d="M5 7V4h14v3" /><path d="M12 4v16" /><path d="M9 20h6" /></>) },
   { tool: "pan", label: "تحريك اللوح", title: "تحريك اللوح (أو اضغط مفتاح المسافة، أو زر الفأرة الأوسط)", icon: svg(<path d="M8 11V5.5a1.5 1.5 0 0 1 3 0V10m0-5.5a1.5 1.5 0 0 1 3 0V10m0-3.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.5 13a1.5 1.5 0 0 1 2.4-1.8L8 13.5" />) }
 ];
-const KEYS: Record<string, BoardTool> = { p: "pen", h: "highlighter", e: "eraser", s: "strokeEraser", l: "line", a: "arrow", r: "rect", o: "ellipse", t: "text" };
+const KEYS: Record<string, BoardTool> = { p: "pen", h: "highlighter", e: "eraser", s: "strokeEraser", l: "line", a: "arrow", r: "rect", o: "ellipse", t: "text", v: "select" };
 const SAID = { saving: "جارٍ حفظ الصورة…", saved: "حُفظت الصورة (PNG) في مجلد التنزيلات على هذا الحاسوب.", failed: "تعذّر حفظ الصورة في هذا المتصفح." } as const;
 
 /** The committed strokes drawn once into an off-screen copy of the board (false when this browser cannot draw off screen). */
@@ -63,9 +67,12 @@ type Gesture =
   | { kind: "pinch"; dist: number; mid: [number, number]; base: View };
 /** The text being written: a new one (index null) or the item at `index`, hidden from the board while it is edited. */
 type TextEdit = { key: number; index: number | null; x: number; y: number; text: string; color: string; width: number };
-/** A text being dragged: its index, the press point (CSS px) and how far it moved (world units). Under 4 px it is a click (edit). */
-type TextMove = { index: number; sx: number; sy: number; dx: number; dy: number; moved: boolean };
-type Live = { id: number; item: BoardItem } | { id: number; erase: Set<number> } | { id: number; move: TextMove };
+/** Items being dragged: their indexes, the press point (CSS px) and how far they moved (world units). Under 4 px it is a click: a text
+ *  pressed with «نص» (`edit`) is then opened for editing. */
+type Move = { indices: number[]; sx: number; sy: number; dx: number; dy: number; moved: boolean; edit?: number };
+/** A selection box being drawn (world units); `add` keeps what was selected (Shift). */
+type SelectBox = { x0: number; y0: number; x1: number; y1: number; add: boolean };
+type Live = { id: number; item: BoardItem } | { id: number; erase: Set<number> } | { id: number; move: Move } | { id: number; box: SelectBox };
 const DRAG_START = 4;
 /** The item moved by (dx, dy). */
 const movedBy = (it: BoardItem, dx: number, dy: number): BoardItem => ({ ...it, points: it.points.map(([x, y, p]) => [x + dx, y + dy, p] as Pt) });
@@ -92,13 +99,16 @@ function Drawing({ full }: { full: boolean }) {
   const spaceDown = useRef(false);
   const stylusSeen = useRef(false);
   const [edit, setEdit] = useState<TextEdit | null>(null);
+  const [selected, setSelected] = useState<readonly number[]>([]);
+  const selRef = useRef<readonly number[]>(selected);
   const editRef = useRef<TextEdit | null>(null);
   const editKey = useRef(0);
   const textRef = useRef<HTMLTextAreaElement>(null);
   // the pointer handlers read the latest board and view between renders
   const itemsRef = useRef(items);
   const viewRef = useRef(view);
-  useLayoutEffect(() => { itemsRef.current = items; viewRef.current = view; }, [items, view]);
+  useLayoutEffect(() => { itemsRef.current = items; viewRef.current = view; selRef.current = selected; }, [items, view, selected]);
+  const select = (next: readonly number[]) => { selRef.current = next; setSelected(next); };
 
   const fontOf = () => (canvasRef.current && typeof getComputedStyle === "function" ? getComputedStyle(canvasRef.current).fontFamily : "") || "sans-serif";
   const inkColor = () => (canvasRef.current && typeof getComputedStyle === "function" ? getComputedStyle(canvasRef.current).color : "") || "#000";
@@ -126,19 +136,34 @@ function Drawing({ full }: { full: boolean }) {
     const v = viewRef.current, ink = inkColor();
     const l = live.current;
     const hidden = editRef.current?.index ?? -1;
-    const dragged = l && "move" in l ? l.move.index : -1;
-    const shown = itemsRef.current.filter((_, i) => i !== hidden && i !== dragged && !(l && "erase" in l && l.erase.has(i)));
+    const dragged = l && "move" in l && l.move.moved ? l.move.indices : [];
+    const shown = itemsRef.current.filter((_, i) => i !== hidden && !dragged.includes(i) && !(l && "erase" in l && l.erase.has(i)));
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, c.width, c.height);
     const cache = cacheRef.current;
     const k = dpr * v.zoom;
-    if (cache && !(l && ("erase" in l || "move" in l))) ctx.drawImage(cache, 0, 0);
+    if (cache && !(l && ("erase" in l || ("move" in l && l.move.moved)))) ctx.drawImage(cache, 0, 0);
     else { ctx.setTransform(k, 0, 0, k, -v.x * k, -v.y * k); drawItems(ctx, shown, ink); }
     if (l && "item" in l) { ctx.setTransform(k, 0, 0, k, -v.x * k, -v.y * k); drawItem(ctx, l.item, ink); }
-    if (l && "move" in l) {
-      const it = itemsRef.current[l.move.index];
-      if (it) { ctx.setTransform(k, 0, 0, k, -v.x * k, -v.y * k); drawItem(ctx, movedBy(it, l.move.dx, l.move.dy), ink); }
+    ctx.setTransform(k, 0, 0, k, -v.x * k, -v.y * k);
+    const m = l && "move" in l && l.move.moved ? l.move : null;
+    if (m) for (const i of m.indices) { const it = itemsRef.current[i]; if (it) drawItem(ctx, movedBy(it, m.dx, m.dy), ink); }
+    // the selection: a dashed frame round each selected item and round them all (on screen only — never in the saved picture)
+    const sel = selRef.current.map(i => itemsRef.current[i]).filter(Boolean).map(it => (m ? movedBy(it, m.dx, m.dy) : it));
+    const accent = (typeof getComputedStyle === "function" && getComputedStyle(c).getPropertyValue("--stt-select").trim()) || "#2563eb";
+    ctx.save();
+    ctx.lineWidth = 1 / v.zoom; ctx.strokeStyle = accent; ctx.setLineDash([4 / v.zoom, 3 / v.zoom]);
+    const pad = 4 / v.zoom;
+    for (const it of sel) { const b = boundsOf([it]); if (b) ctx.strokeRect(b.minX - pad, b.minY - pad, b.maxX - b.minX + pad * 2, b.maxY - b.minY + pad * 2); }
+    const all = sel.length > 1 ? boundsOf(sel) : null;
+    if (all) { ctx.setLineDash([]); ctx.lineWidth = 1.5 / v.zoom; ctx.strokeRect(all.minX - pad * 2, all.minY - pad * 2, all.maxX - all.minX + pad * 4, all.maxY - all.minY + pad * 4); }
+    if (l && "box" in l) {
+      const b = l.box, x = Math.min(b.x0, b.x1), y = Math.min(b.y0, b.y1), w = Math.abs(b.x1 - b.x0), h = Math.abs(b.y1 - b.y0);
+      ctx.setLineDash([5 / v.zoom, 4 / v.zoom]); ctx.lineWidth = 1 / v.zoom;
+      ctx.globalAlpha = 0.08; ctx.fillStyle = accent; ctx.fillRect(x, y, w, h);
+      ctx.globalAlpha = 1; ctx.strokeRect(x, y, w, h);
     }
+    ctx.restore();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
   }, [dpr]);
 
@@ -149,15 +174,17 @@ function Drawing({ full }: { full: boolean }) {
     const hidden = edit?.index ?? -1;
     if (cacheRef.current && !paintCache(cacheRef.current, c, hidden < 0 ? items : items.filter((_, i) => i !== hidden), view, dpr, inkColor())) cacheRef.current = null;
     present();
-  }, [items, view, size, dpr, present, edit?.index]);
+  }, [items, view, size, dpr, present, edit?.index, selected]);
 
-  const commit = (next: BoardItem[]) => {
+  /** A new board state, one undo step. The selection is cleared (its indexes would no longer be right) unless `keep` is given. */
+  const commit = (next: BoardItem[], keep?: readonly number[]) => {
+    select(keep ?? []);
     setPast(p => [...p, itemsRef.current].slice(-MAX_HISTORY));
     setFuture([]);
     setItems(next);
   };
-  const undo = () => { if (!past.length) return; setFuture(f => [items, ...f]); setItems(past[past.length - 1]); setPast(p => p.slice(0, -1)); };
-  const redo = () => { if (!future.length) return; setPast(p => [...p, items]); setItems(future[0]); setFuture(f => f.slice(1)); };
+  const undo = () => { if (!past.length) return; select([]); setFuture(f => [items, ...f]); setItems(past[past.length - 1]); setPast(p => p.slice(0, -1)); };
+  const redo = () => { if (!future.length) return; select([]); setPast(p => [...p, items]); setItems(future[0]); setFuture(f => f.slice(1)); };
   const clear = () => { if (items.length) commit([]); };
 
   // ── text ──
@@ -183,6 +210,12 @@ function Drawing({ full }: { full: boolean }) {
     for (let i = list.length - 1; i >= 0; i--) if (list[i].kind === "text" && hits(list[i], wx, wy, r)) return i;
     return -1;
   };
+  /** The topmost stroke, shape or text under a world point (−1 when none; a partial-eraser mark is never picked). */
+  const itemAt = (wx: number, wy: number) => {
+    const list = itemsRef.current, r = 6 / viewRef.current.zoom;
+    for (let i = list.length - 1; i >= 0; i--) if (hits(list[i], wx, wy, r)) return i;
+    return -1;
+  };
   /** Opens the text box: on the text at `index`, or a new one at (wx, wy). */
   const startText = (wx: number, wy: number, index = -1) => {
     placeText();
@@ -193,16 +226,33 @@ function Drawing({ full }: { full: boolean }) {
       : { key: editKey.current, index: null, x: wx, y: wy - textSize(width) * TEXT_LINE / 2, text: "", color, width });
   };
   useEffect(() => { if (edit) textRef.current?.focus(); }, [edit?.key]);   // eslint-disable-line react-hooks/exhaustive-deps
-  const chooseTool = (t: BoardTool) => { if (t !== "text") placeText(); if (canvasRef.current) canvasRef.current.style.cursor = ""; setTool(t); };
-  const chooseColor = (c: string) => { setColor(c); if (editRef.current) openEdit({ ...editRef.current, color: c }); };
-  const chooseWidth = (w: number) => { setWidth(w); if (editRef.current) openEdit({ ...editRef.current, width: w }); };
+  // ── selection ──
+  const removeSelected = () => { const sel = selRef.current; if (sel.length) commit(itemsRef.current.filter((_, i) => !sel.includes(i))); };
+  const nudgeSelected = (dx: number, dy: number) => {
+    const sel = selRef.current;
+    if (sel.length) commit(itemsRef.current.map((it, i) => (sel.includes(i) ? movedBy(it, dx, dy) : it)), sel);
+  };
+  /** A colour or a width chosen with a selection: applied to the selected items (one undo step); a text keeps its place and font. */
+  const restyleSelected = (change: { color?: string; width?: number }) => {
+    const sel = selRef.current;
+    if (!sel.length || tool !== "select") return;
+    commit(itemsRef.current.map((it, i) => {
+      if (!sel.includes(i) || it.kind === "eraser") return it;
+      const next = { ...it, ...change };
+      if (it.kind === "text" && change.width !== undefined) { next.size = textSize(change.width); next.tw = measureText(it.text ?? "", next.size, it.font || fontOf()); }
+      return next;
+    }), sel);
+  };
+  const chooseTool = (t: BoardTool) => { if (t !== "select") select([]); if (t !== "text") placeText(); if (canvasRef.current) canvasRef.current.style.cursor = ""; setTool(t); };
+  const chooseColor = (c: string) => { setColor(c); if (editRef.current) openEdit({ ...editRef.current, color: c }); restyleSelected({ color: c }); };
+  const chooseWidth = (w: number) => { setWidth(w); if (editRef.current) openEdit({ ...editRef.current, width: w }); restyleSelected({ width: w }); };
 
   const local = (e: { clientX: number; clientY: number }): [number, number] => {
     const r = canvasRef.current?.getBoundingClientRect();
     return [e.clientX - (r?.left ?? 0), e.clientY - (r?.top ?? 0)];
   };
   const pressureOf = (e: PointerEvent | React.PointerEvent) => (e.pointerType === "pen" ? (e.pressure > 0 ? e.pressure : 0.5) : -1);
-  const kindOf = (t: BoardTool): ItemKind => (t === "pan" || t === "strokeEraser" ? "pen" : t);
+  const kindOf = (t: BoardTool): ItemKind => (t === "pan" || t === "strokeEraser" || t === "select" ? "pen" : t);
 
   const eraseAt = (l: { erase: Set<number> }, cx: number, cy: number) => {
     const v = viewRef.current, [wx, wy] = toWorld(v, cx, cy), r = 10 / v.zoom;
@@ -239,7 +289,23 @@ function Drawing({ full }: { full: boolean }) {
       // a text still open is placed first: this press only finishes it (the board's order may change when it is placed)
       if (editRef.current) { placeText(); return; }
       // on a text: a drag moves it, a click (released without moving) edits it — decided on release
-      live.current = { id: e.pointerId, move: { index, sx: cx, sy: cy, dx: 0, dy: 0, moved: false } };
+      live.current = { id: e.pointerId, move: { indices: [index], sx: cx, sy: cy, dx: 0, dy: 0, moved: false, edit: index } };
+      return;
+    }
+    if (tool === "select") {
+      e.preventDefault();
+      const [wx, wy] = toWorld(viewRef.current, cx, cy), index = itemAt(wx, wy), sel = selRef.current;
+      if (index < 0) {   // empty board: a selection box (Shift keeps what is selected)
+        if (!e.shiftKey) select([]);
+        live.current = { id: e.pointerId, box: { x0: wx, y0: wy, x1: wx, y1: wy, add: e.shiftKey } };
+        present();
+        return;
+      }
+      if (e.shiftKey) { select(sel.includes(index) ? sel.filter(i => i !== index) : [...sel, index]); present(); return; }
+      const moving = sel.includes(index) ? sel : [index];
+      if (!sel.includes(index)) select(moving);
+      live.current = { id: e.pointerId, move: { indices: [...moving], sx: cx, sy: cy, dx: 0, dy: 0, moved: false } };
+      present();
       return;
     }
     if (itemsRef.current.length >= MAX_STROKES) return;
@@ -269,9 +335,13 @@ function Drawing({ full }: { full: boolean }) {
     const l = live.current;
     if (!l || l.id !== e.pointerId) {
       // with «نص», the pointer over a text shows that it can be moved
-      if (!l && tool === "text" && e.currentTarget.style) { const [wx, wy] = toWorld(viewRef.current, cx, cy); e.currentTarget.style.cursor = textAt(wx, wy) >= 0 ? "move" : ""; }
+      if (!l && (tool === "text" || tool === "select") && e.currentTarget.style) {
+        const [wx, wy] = toWorld(viewRef.current, cx, cy);
+        e.currentTarget.style.cursor = (tool === "text" ? textAt(wx, wy) : itemAt(wx, wy)) >= 0 ? "move" : "";
+      }
       return;
     }
+    if ("box" in l) { const [wx, wy] = toWorld(viewRef.current, cx, cy); l.box.x1 = wx; l.box.y1 = wy; present(); return; }
     if ("move" in l) {
       const m = l.move, z = viewRef.current.zoom;
       if (!m.moved && Math.hypot(cx - m.sx, cy - m.sy) < DRAG_START) return;
@@ -303,11 +373,18 @@ function Drawing({ full }: { full: boolean }) {
     if (!l || l.id !== e.pointerId) return;
     live.current = null;
     if ("erase" in l) { if (l.erase.size) commit(itemsRef.current.filter((_, i) => !l.erase.has(i))); else present(); return; }
+    if ("box" in l) {
+      const b = l.box, caught = itemsInBox(itemsRef.current, b.x0, b.y0, b.x1, b.y1);
+      select(b.add ? [...new Set([...selRef.current, ...caught])] : caught);
+      present();
+      return;
+    }
     if ("move" in l) {
-      const m = l.move, list = itemsRef.current, it = list[m.index];
-      if (!it) { present(); return; }
-      if (m.moved && (m.dx || m.dy)) commit(list.map((x, i) => (i === m.index ? movedBy(x, m.dx, m.dy) : x)));
-      else { present(); startText(it.points[0][0], it.points[0][1], m.index); }
+      const m = l.move, list = itemsRef.current;
+      if (m.moved && (m.dx || m.dy)) { commit(list.map((x, i) => (m.indices.includes(i) ? movedBy(x, m.dx, m.dy) : x)), tool === "select" ? m.indices : undefined); return; }
+      present();
+      const it = m.edit !== undefined ? list[m.edit] : undefined;
+      if (it) startText(it.points[0][0], it.points[0][1], m.edit);
       return;
     }
     commit([...itemsRef.current, l.item].slice(-MAX_STROKES));
@@ -337,6 +414,13 @@ function Drawing({ full }: { full: boolean }) {
     const k = e.key.toLowerCase();
     if ((e.ctrlKey || e.metaKey) && k === "z") { e.preventDefault(); if (e.shiftKey) redo(); else undo(); return; }
     if ((e.ctrlKey || e.metaKey) && k === "y") { e.preventDefault(); redo(); return; }
+    if ((e.ctrlKey || e.metaKey) && k === "a") { e.preventDefault(); chooseTool("select"); select(itemsRef.current.flatMap((it, i) => (it.kind === "eraser" ? [] : [i]))); return; }
+    if (selRef.current.length) {
+      if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); removeSelected(); return; }
+      if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); select([]); return; }
+      const step = e.shiftKey ? 10 : 1, arrows: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+      if (arrows[e.key]) { e.preventDefault(); nudgeSelected(arrows[e.key][0] / viewRef.current.zoom, arrows[e.key][1] / viewRef.current.zoom); return; }
+    }
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === " ") { spaceDown.current = true; e.preventDefault(); return; }
     if (KEYS[k]) chooseTool(KEYS[k]);
@@ -383,6 +467,7 @@ function Drawing({ full }: { full: boolean }) {
         <div className="stt-board-group" role="group" aria-label="التحرير">
           <button type="button" className="stt-board-btn" onClick={undo} disabled={!past.length} aria-label="تراجع" title="تراجع (Ctrl+Z)">{svg(<><path d="M9 14L4 9l5-5" /><path d="M4 9h11a5 5 0 0 1 0 10h-3" /></>)}</button>
           <button type="button" className="stt-board-btn" onClick={redo} disabled={!future.length} aria-label="إعادة" title="إعادة (Ctrl+Y)">{svg(<><path d="M15 14l5-5-5-5" /><path d="M20 9H9a5 5 0 0 0 0 10h3" /></>)}</button>
+          <button type="button" className="stt-board-btn" onClick={removeSelected} disabled={!selected.length} aria-label="حذف المحدد" title="حذف المحدد (Delete)">{svg(<><path d="M4 4l16 16" /><rect x="5" y="5" width="14" height="14" rx="1" strokeDasharray="3 2.5" /></>)}</button>
           <button type="button" className="stt-board-btn" onClick={clear} disabled={empty} aria-label="مسح الرسم" title="مسح الرسم كله">{svg(<><path d="M4 7h16" /><path d="M9 7V4h6v3" /><path d="M6 7l1 13h10l1-13" /></>)}</button>
         </div>
         <div className="stt-board-group" role="group" aria-label="التكبير">
@@ -423,6 +508,7 @@ function Drawing({ full }: { full: boolean }) {
         })()}
       </div>
       <p className="stt-hint stt-board-foot">
+        {selected.length > 0 && <span data-testid="scratch-selection">محدد: {selected.length} — اسحبه لتحريكه، أو Delete لحذفه. </span>}
         <span data-testid="scratch-strokes">{items.length ? "عدد الخطوط: " + items.length : "ارسم بالقلم الإلكتروني أو الفأرة أو الإصبع. Ctrl + العجلة للتكبير، وإصبعان أو المسافة للتحريك."}</span>
         <span role="status">{saveState ? " — " + SAID[saveState] : ""}</span>
       </p>
