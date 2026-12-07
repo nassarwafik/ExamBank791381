@@ -14,7 +14,7 @@
 //   • every final, standing and status of the report must equal it; the overview must show exactly the class's subjects and the same
 //     cells; nothing is ever a zero that was not typed as one.
 import { describe, it, expect, beforeAll, afterEach, vi } from "vitest";
-import { render, cleanup, screen, within } from "@testing-library/react";
+import { render, cleanup, screen, fireEvent, within } from "@testing-library/react";
 import { SEED_RULE_SET } from "../bagrut/seedRuleSet";
 import BagrutPage from "./BagrutPage";
 import { fx, request, routeFetch, type Json, type Platform } from "./testing/bagrutServer";
@@ -200,6 +200,7 @@ describe("BGR14 — a whole trial class with varied grades, against an independe
     routeFetch(() => p);
     Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "visible" });
     render(<BagrutPage token={p.token[ALIA]} />);
+    fireEvent.click(await screen.findByRole("button", { name: "عرض النهائيات فقط" }, { timeout: 5000 }));   // BGR15: the class opens on the sheet
     const overview = await screen.findByRole("region", { name: /^نظرة عامة: / }, { timeout: 5000 });
     const headers = within(overview).getAllByRole("columnheader").map(th => th.textContent || "");
     const used = SEED_RULE_SET.subjects.filter(sub => CLASS.some(s => s.subjects.includes(sub.subjectId)));

@@ -65,10 +65,16 @@ type Stored = Json & { rev: number; grades: Record<string, { status: string; exa
 const record = (studentId: string) => storedRecord(p, cohortId, studentId) as Stored;
 const setPlan = (studentId: string, expectedRev: number, subjects: string[]) =>
   request(p, p.token[ALIA], "/api/bagrut-records/save", { cohortId, ...HOMEROOM, students: [{ studentId, expectedRev, ops: [{ kind: "plan.set", trackId: null, subjects, schoolItemsDone: [] }] }] });
+// BGR15: the class opens on the sheet itself
 const openSheet = async () => {
   render(<BagrutPage token={p.token[ALIA]} />);
-  fireEvent.click(await screen.findByRole("button", { name: "إدخال العلامات في الجدول" }));
   return screen.findByRole("region", { name: /^إدخال علامات كل المواد: / });
+};
+// BGR15: «عرض النهائيات فقط» goes back to the read-only overview
+const openOverview = async () => {
+  render(<BagrutPage token={p.token[ALIA]} />);
+  fireEvent.click(await screen.findByRole("button", { name: "عرض النهائيات فقط" }));
+  return screen.findByRole("region", { name: /^نظرة عامة: / });
 };
 const cell = (sheet: HTMLElement, student: string, questionnaire: string) => within(sheet).getByLabelText("علامة " + student + " في «" + questionnaire + "»") as HTMLInputElement;
 const typeIn = (input: HTMLInputElement, value: string) => fireEvent.change(input, { target: { value } });
@@ -100,6 +106,7 @@ describe("BGR13 «إدخال العلامات في الجدول»: the whole cla
 
     typeIn(cell(sheet, S101, H1), "80"); typeIn(cell(sheet, S101, H2), "70"); typeIn(cell(sheet, S101, HA), "90");
     typeIn(cell(sheet, S101, CSE), "80"); typeIn(cell(sheet, S101, CSA), "90"); typeIn(cell(sheet, S101, CS5), "70");
+    fireEvent.click(screen.getByLabelText("إظهار خانات المجين"));                             // BGR15: the magen cells are hidden until asked for
     typeIn(within(sheet).getByLabelText("مجين " + S101 + " في «" + CS5 + "»") as HTMLInputElement, "85");
     typeIn(cell(sheet, S102, H1), "غائب"); typeIn(cell(sheet, S102, HA), "abc");
     // an invalid cell stops the save, and says so
@@ -156,8 +163,7 @@ describe("BGR13 «إدخال العلامات في الجدول»: the whole cla
 
   it("a grade of the 3-unit questionnaires does not make Computer Science 3 a subject of a Computer Science 5 student; his card holds them", async () => {
     await request(p, p.token[ALIA], "/api/bagrut-records/save", { cohortId, ...HOMEROOM, students: [{ studentId: "s101", expectedRev: 1, ops: [{ kind: "grade.set", questionnaire: "cs.ext", status: "graded", exam: 80, magen: null, sessionId: null }] }] });
-    render(<BagrutPage token={p.token[ALIA]} />);
-    const overview = await screen.findByRole("region", { name: /^نظرة عامة: / });
+    const overview = await openOverview();
     expect(within(overview).getAllByRole("columnheader").map(th => th.textContent)).toEqual(["الطالب", "الشهادة", "היסטוריה23250", "מדעי המחשב 5 יח\"ל899580"]);
     fireEvent.click(within(overview).getByRole("button", { name: S101 }));
     const card = await screen.findByRole("article");
@@ -171,8 +177,7 @@ describe("BGR13 «إدخال العلامات في الجدول»: the whole cla
   it("the card of a level built on another (Arabic 5 on Arabic 3) holds the lower level's questionnaires, each with its weight there", async () => {
     await setPlan("s101", 1, ["history", "arabic5"]);
     await request(p, p.token[ALIA], "/api/bagrut-records/save", { cohortId, ...HOMEROOM, students: [{ studentId: "s101", expectedRev: 2, ops: [{ kind: "grade.set", questionnaire: "arabic.grammar", status: "graded", exam: 75, magen: null, sessionId: null }] }] });
-    render(<BagrutPage token={p.token[ALIA]} />);
-    const overview = await screen.findByRole("region", { name: /^نظرة عامة: / });
+    const overview = await openOverview();
     fireEvent.click(within(overview).getByRole("button", { name: S101 }));
     const card = await screen.findByRole("article");
     const row = within(card).getByRole("rowheader", { name: "ערבית דקדוק (הערכה חיצונית)" }).closest("tr") as HTMLElement;
