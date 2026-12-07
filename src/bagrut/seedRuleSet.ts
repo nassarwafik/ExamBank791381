@@ -17,8 +17,8 @@
 //   booklet's weights where they differ from the brief's (listed in §25) — the brief's stay until the coordinator changes them.
 // BGR12 (owner, 2026-12-06, design record §26): Computer Science is learnt at two levels, and each student takes ONE of them.
 //   • 3 units (899380): 899371 and 899373 — the brief's subject, its weights unchanged (70 % / 30 %; the booklet gives 60 / 40);
-//   • 5 units (899580): the same two plus 899271 (magen 40 %), built on the 3-unit grade as Arabic 5 is built on Arabic 3:
-//     60 % the 3-unit grade + 40 % 899271 (the booklet's 36 / 24 / 40 when the 3-unit split is its own 60 / 40).
+//   • 5 units (899580): the same two plus 899271 (magen 40 %) — at BGR12 built on the 3-unit grade (60 % + 40 % 899271); BGR14
+//     below replaces that weighting with the school's table.
 // BGR14 (owner, 2026-12-07: the school's corrected questionnaire table, design record §28) — Computer Science and the two projects:
 //   • 5 units (899580) is its OWN weighting, not the 3-unit grade: 899371 30 %, 899373 30 %, 899271 40 % (magen 30 / — / 40);
 //   • 3 units (899380) unchanged: 899371 70 % (magen 30 %), 899373 30 %; a student still takes ONE of the two levels;
