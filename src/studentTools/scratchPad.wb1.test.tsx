@@ -103,6 +103,18 @@ describe("WB6 — scaling: geometry", () => {
   });
 });
 
+describe("WB7 — a picture on the board: geometry", () => {
+  const pic: BoardItem = { kind: "image", color: "ink", width: 1, points: [[100, 50, -1], [300, 150, -1]], src: "data:image/png;base64,AAAA" };
+  it("is picked anywhere on it, counts in the bounds as its rectangle, and scales without changing its width", () => {
+    expect(hits(pic, 200, 100, 2)).toBe(true);                                  // its middle (not only its edge)
+    expect(hits(pic, 320, 100, 2)).toBe(false);
+    expect(boundsOf([pic])).toEqual({ minX: 100, minY: 50, maxX: 300, maxY: 150 });
+    const big = scaledBy(pic, 2, 200, 100);
+    expect(big.points.map(([x, y]) => [x, y])).toEqual([[0, 0], [400, 200]]);
+    expect([big.width, big.src]).toEqual([1, pic.src]);
+  });
+});
+
 describe("WB1 — the scratch pad as a whiteboard", () => {
   it("the scratch pad's panel can fill the screen; the board and the notes stay", () => {
     const panel = openPad();
@@ -341,6 +353,11 @@ describe("WB1 — the scratch pad as a whiteboard", () => {
     for (const [x, y] of path.slice(1)) fireEvent.pointerMove(canvas, { pointerId: id, buttons: 1, clientX: x, clientY: y, ...extra });
     fireEvent.pointerUp(canvas, { pointerId: id, clientX: path[path.length - 1][0], clientY: path[path.length - 1][1], ...extra });
   };
+  /** Ctrl+V as a browser gives it: the key, then the paste event (here with nothing copied on the device). */
+  const ctrlV = (canvas: HTMLElement, files: File[] = []) => {
+    fireEvent.keyDown(canvas, { key: "v", ctrlKey: true });
+    fireEvent.paste(canvas, { clipboardData: { files, types: files.length ? ["Files"] : [], getData: () => "" } });
+  };
   const selectionOf = (panel: HTMLElement) => within(panel).queryByTestId("scratch-selection")?.textContent ?? "";
   /** Which of the two test strokes the stroke eraser finds at a point (to see where they are now). */
   function strokesAt(panel: HTMLElement, canvas: HTMLElement, x: number, y: number) {
@@ -456,7 +473,7 @@ describe("WB1 — the scratch pad as a whiteboard", () => {
     expect((within(panel).getByRole("button", { name: "لصق" }) as HTMLButtonElement).disabled).toBe(true);
     at(canvas, 2, 50, 20);
     fireEvent.keyDown(canvas, { key: "c", ctrlKey: true });
-    fireEvent.keyDown(canvas, { key: "v", ctrlKey: true });
+    ctrlV(canvas);
     expect(count(panel)).toBe("عدد الخطوط: 2");
     expect(selectionOf(panel)).toMatch(/محدد: 1/);                              // the pasted copy is selected
     expect(found(panel, canvas, 50, 40)).toBe(true);                            // the copy, 20 px lower (and right)
@@ -477,7 +494,7 @@ describe("WB1 — the scratch pad as a whiteboard", () => {
     at(canvas, 2, 50, 20);
     fireEvent.keyDown(canvas, { key: "x", ctrlKey: true });
     expect(count(panel)).not.toMatch(/عدد الخطوط/);
-    fireEvent.keyDown(canvas, { key: "v", ctrlKey: true });
+    ctrlV(canvas);
     expect(count(panel)).toBe("عدد الخطوط: 1");
     expect(found(panel, canvas, 50, 20)).toBe(true);                            // back in its own place
     at(canvas, 3, 50, 20);
@@ -522,5 +539,81 @@ describe("WB1 — the scratch pad as a whiteboard", () => {
     expect(found(panel, canvas, 100, 150)).toBe(false);
     lasso(canvas, 4, [[600, 400], [700, 400], [700, 500], [600, 500]]);         // outside the frame: a lasso, round nothing
     expect(selectionOf(panel)).toBe("");
+  });
+  const PNG = () => new File([new Uint8Array([137, 80, 78, 71])], "shot.png", { type: "image/png" });
+  const readAs = (w = 800, h = 400) => vi.spyOn(board, "readImageFile").mockResolvedValue({ src: "data:image/png;base64,AAAA", w, h });
+  it("WB7 — Ctrl+V of a picture copied on this device puts it on the board, centred, at most 480 × 360, and selected", async () => {
+    const read = readAs();
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    ctrlV(canvas, [PNG()]);
+    await waitFor(() => expect(count(panel)).toBe("عدد الخطوط: 1"));
+    expect(read).toHaveBeenCalledTimes(1);
+    expect(within(panel).getByRole("button", { name: "تحديد" }).getAttribute("aria-pressed")).toBe("true");
+    expect(selectionOf(panel)).toMatch(/محدد: 1/);
+    expect(within(panel).getByRole("status").textContent).toMatch(/أُدرجت الصورة/);
+    // 800 × 400 → 480 × 240 round the middle of the board (320, 180): from 80 to 560 and from 60 to 300
+    expect(found(panel, canvas, 320, 180)).toBe(true);
+    expect(found(panel, canvas, 100, 80)).toBe(true);
+    expect(found(panel, canvas, 40, 180)).toBe(false);
+    expect(found(panel, canvas, 320, 340)).toBe(false);
+  });
+  it("WB7 — a picture pasted wins over the board's own copy (one paste, not two); the board's copy alone still pastes", async () => {
+    const read = readAs();
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    stroke(canvas, 1, [10, 20], [100, 20]);
+    fireEvent.click(within(panel).getByRole("button", { name: "تحديد" }));
+    at(canvas, 2, 50, 20);
+    fireEvent.keyDown(canvas, { key: "c", ctrlKey: true });
+    ctrlV(canvas, [PNG()]);
+    await waitFor(() => expect(count(panel)).toBe("عدد الخطوط: 2"));
+    await new Promise(r => setTimeout(r, 20));                                  // the board's own paste never follows
+    expect(count(panel)).toBe("عدد الخطوط: 2");
+    expect(read).toHaveBeenCalledTimes(1);                                      // it was the picture that landed
+    expect(within(panel).getByRole("status").textContent).toMatch(/أُدرجت الصورة/);
+    expect(found(panel, canvas, 320, 180)).toBe(true);                          // in the middle, not the copy beside the line
+    // a Ctrl+V whose paste event never reaches the board: the board's own copy is pasted
+    fireEvent.keyDown(canvas, { key: "v", ctrlKey: true });
+    await waitFor(() => expect(count(panel)).toBe("عدد الخطوط: 3"));
+  });
+  it("WB7 — «إدراج صورة» and a dropped file insert a picture", async () => {
+    readAs(100, 100);
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    expect(within(panel).getByRole("button", { name: "إدراج صورة" })).toBeTruthy();
+    fireEvent.change(within(panel).getByTestId("scratch-image-file"), { target: { files: [PNG()] } });
+    await waitFor(() => expect(count(panel)).toBe("عدد الخطوط: 1"));
+    fireEvent.drop(canvas, { clientX: 500, clientY: 300, dataTransfer: { files: [PNG()], types: ["Files"] } });
+    await waitFor(() => expect(count(panel)).toBe("عدد الخطوط: 2"));
+    // (where a drop lands is checked in Chromium: this test DOM gives a drop event no pointer position, and the picture then goes to the middle)
+  });
+  it("WB7 — what is not a picture, a picture over 15 MB, or one the browser cannot read is refused and said; nothing is added", async () => {
+    vi.spyOn(board, "readImageFile").mockRejectedValue(new Error("decode"));
+    const panel = openPad();
+    const input = within(panel).getByTestId("scratch-image-file");
+    fireEvent.change(input, { target: { files: [new File(["x"], "a.txt", { type: "text/plain" })] } });
+    await waitFor(() => expect(within(panel).getByRole("status").textContent).toMatch(/ليس صورة/));
+    const huge = PNG(); Object.defineProperty(huge, "size", { value: 16 * 1024 * 1024 });
+    fireEvent.change(input, { target: { files: [huge] } });
+    await waitFor(() => expect(within(panel).getByRole("status").textContent).toMatch(/أكبر من 15 ميغابايت/));
+    fireEvent.change(input, { target: { files: [PNG()] } });
+    await waitFor(() => expect(within(panel).getByRole("status").textContent).toMatch(/تعذّر قراءة الصورة/));
+    expect(count(panel)).not.toMatch(/عدد الخطوط/);
+  });
+  it("WB7 — a paste into the notes, or into a text being written on the board, stays that field's own: no picture lands", async () => {
+    const read = readAs();
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    const files = () => ({ clipboardData: { files: [PNG()], types: ["Files"], getData: () => "" } });
+    fireEvent.paste(within(panel).getByLabelText("ملاحظات"), files());
+    fireEvent.click(within(panel).getByRole("button", { name: "نص" }));
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: 1, clientX: 200, clientY: 80 });
+    fireEvent.pointerUp(canvas, { pointerId: 1 });
+    fireEvent.paste(within(panel).getByLabelText("نص على اللوح"), files());
+    await new Promise(r => setTimeout(r, 20));
+    expect(read).not.toHaveBeenCalled();
+    expect(within(panel).getByLabelText("نص على اللوح")).toBeTruthy();          // still writing
+    expect(count(panel)).not.toMatch(/عدد الخطوط/);
   });
 });
