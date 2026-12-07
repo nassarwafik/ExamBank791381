@@ -229,12 +229,14 @@ describe("WB1 — the scratch pad as a whiteboard", () => {
     fireEvent.blur(within(panel).getByLabelText("نص على اللوح"));
     // a click inside the text opens it again, with its words
     fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: 3, clientX: 190, clientY: 80 });
+    fireEvent.pointerUp(canvas, { pointerId: 3, clientX: 190, clientY: 80 });
     const again = within(panel).getByLabelText("نص على اللوح") as HTMLTextAreaElement;
     expect(again.value).toBe("مرحبا");
     fireEvent.change(again, { target: { value: "مرحبا بكم" } });
     fireEvent.blur(again);
     expect(count(panel)).toBe("عدد الخطوط: 1");
     fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: 4, clientX: 190, clientY: 80 });
+    fireEvent.pointerUp(canvas, { pointerId: 4, clientX: 190, clientY: 80 });
     expect((within(panel).getByLabelText("نص على اللوح") as HTMLTextAreaElement).value).toBe("مرحبا بكم");
     fireEvent.change(within(panel).getByLabelText("نص على اللوح"), { target: { value: "" } });
     fireEvent.blur(within(panel).getByLabelText("نص على اللوح"));
@@ -251,5 +253,51 @@ describe("WB1 — the scratch pad as a whiteboard", () => {
     fireEvent.click(within(panel).getByRole("button", { name: "أحمر" }));
     const box = within(panel).getByLabelText("نص على اللوح") as HTMLTextAreaElement;
     expect(box.style.color).toBe("#dc2626");
+  });
+  it("WB3 — «نص»: pressing on a text and dragging moves it (one undo step); a click without moving edits it", () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    const box = () => within(panel).queryByLabelText("نص على اللوح") as HTMLTextAreaElement | null;
+    fireEvent.click(within(panel).getByRole("button", { name: "نص" }));
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: 1, clientX: 200, clientY: 80 });
+    fireEvent.change(box()!, { target: { value: "مرحبا" } });
+    fireEvent.blur(box()!);
+    // drag it 200 px down and 100 px left
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: 2, clientX: 190, clientY: 80 });
+    expect(box()).toBeNull();                                     // a press on a text does not open it yet
+    fireEvent.pointerMove(canvas, { pointerId: 2, buttons: 1, clientX: 140, clientY: 180 });
+    fireEvent.pointerMove(canvas, { pointerId: 2, buttons: 1, clientX: 90, clientY: 280 });
+    fireEvent.pointerUp(canvas, { pointerId: 2, clientX: 90, clientY: 280 });
+    expect(box()).toBeNull();                                     // a drag never opens the box
+    expect(count(panel)).toBe("عدد الخطوط: 1");                   // moved, not copied
+    // the text is now where it was dropped: a click there edits it; a click at the old place starts a new text
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: 3, clientX: 90, clientY: 280 });
+    fireEvent.pointerUp(canvas, { pointerId: 3, clientX: 90, clientY: 280 });
+    expect(box()!.value).toBe("مرحبا");
+    fireEvent.blur(box()!);
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: 4, clientX: 190, clientY: 80 });
+    expect(box()!.value).toBe("");
+    fireEvent.blur(box()!);
+    // one undo puts it back where it was
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: 5, clientX: 190, clientY: 80 });
+    fireEvent.pointerUp(canvas, { pointerId: 5, clientX: 190, clientY: 80 });
+    expect(box()!.value).toBe("مرحبا");
+  });
+  it("WB3 — a tiny slip of the pen (under 4 px) is a click: it edits, it does not move", () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    fireEvent.click(within(panel).getByRole("button", { name: "نص" }));
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: 1, clientX: 200, clientY: 80 });
+    fireEvent.change(within(panel).getByLabelText("نص على اللوح"), { target: { value: "abc" } });
+    fireEvent.blur(within(panel).getByLabelText("نص على اللوح"));
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: 2, clientX: 210, clientY: 80 });
+    fireEvent.pointerMove(canvas, { pointerId: 2, buttons: 1, clientX: 212, clientY: 82 });
+    fireEvent.pointerUp(canvas, { pointerId: 2, clientX: 212, clientY: 82 });
+    expect((within(panel).getByLabelText("نص على اللوح") as HTMLTextAreaElement).value).toBe("abc");
+    fireEvent.blur(within(panel).getByLabelText("نص على اللوح"));
+    expect(within(panel).getByRole("button", { name: "تراجع" }).hasAttribute("disabled")).toBe(false);
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));   // the only step is the text's creation
+    expect(count(panel)).not.toMatch(/عدد الخطوط/);
   });
 });

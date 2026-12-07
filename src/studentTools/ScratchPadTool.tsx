@@ -18,7 +18,8 @@ import {
 //   • writing with a stylus on a touch screen: once a stylus is seen, a finger moves the board instead of drawing (palm rejection),
 //     and the stylus's eraser end erases whole strokes;
 //   • text on the board: «نص» then a click opens a box where the click was (Arabic from its right edge, Latin from its left); a click
-//     elsewhere or Esc places it; a click on a text with «نص» edits it, and emptying it removes it;
+//     elsewhere or Esc places it; a click on a text with «نص» edits it, and emptying it removes it; pressing on a text and dragging
+//     moves it (one undo step);
 //   • undo / redo (Ctrl+Z / Ctrl+Y), paper (plain, grid, lines, dots);
 //   • «حفظ PNG»: the drawing saved as a picture to THIS computer's downloads — never sent anywhere.
 
@@ -38,7 +39,7 @@ const TOOLS: readonly Icon[] = [
   { tool: "arrow", label: "سهم", title: "سهم (A)", icon: svg(<><path d="M5 19L19 5" /><path d="M10 5h9v9" /></>) },
   { tool: "rect", label: "مستطيل", title: "مستطيل (R)", icon: svg(<rect x="4" y="6" width="16" height="12" rx="1" />) },
   { tool: "ellipse", label: "شكل بيضاوي", title: "دائرة / شكل بيضاوي (O)", icon: svg(<ellipse cx="12" cy="12" rx="8.5" ry="6.5" />) },
-  { tool: "text", label: "نص", title: "نص: انقر على اللوح واكتب، أو انقر نصًا لتعديله (T)", icon: svg(<><path d="M5 7V4h14v3" /><path d="M12 4v16" /><path d="M9 20h6" /></>) },
+  { tool: "text", label: "نص", title: "نص: انقر على اللوح واكتب، انقر نصًا لتعديله، أو اسحبه لتحريكه (T)", icon: svg(<><path d="M5 7V4h14v3" /><path d="M12 4v16" /><path d="M9 20h6" /></>) },
   { tool: "pan", label: "تحريك اللوح", title: "تحريك اللوح (أو اضغط مفتاح المسافة، أو زر الفأرة الأوسط)", icon: svg(<path d="M8 11V5.5a1.5 1.5 0 0 1 3 0V10m0-5.5a1.5 1.5 0 0 1 3 0V10m0-3.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.5 13a1.5 1.5 0 0 1 2.4-1.8L8 13.5" />) }
 ];
 const KEYS: Record<string, BoardTool> = { p: "pen", h: "highlighter", e: "eraser", s: "strokeEraser", l: "line", a: "arrow", r: "rect", o: "ellipse", t: "text" };
@@ -62,7 +63,12 @@ type Gesture =
   | { kind: "pinch"; dist: number; mid: [number, number]; base: View };
 /** The text being written: a new one (index null) or the item at `index`, hidden from the board while it is edited. */
 type TextEdit = { key: number; index: number | null; x: number; y: number; text: string; color: string; width: number };
-type Live = { id: number; item: BoardItem } | { id: number; erase: Set<number> };
+/** A text being dragged: its index, the press point (CSS px) and how far it moved (world units). Under 4 px it is a click (edit). */
+type TextMove = { index: number; sx: number; sy: number; dx: number; dy: number; moved: boolean };
+type Live = { id: number; item: BoardItem } | { id: number; erase: Set<number> } | { id: number; move: TextMove };
+const DRAG_START = 4;
+/** The item moved by (dx, dy). */
+const movedBy = (it: BoardItem, dx: number, dy: number): BoardItem => ({ ...it, points: it.points.map(([x, y, p]) => [x + dx, y + dy, p] as Pt) });
 
 function Drawing({ full }: { full: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -120,14 +126,19 @@ function Drawing({ full }: { full: boolean }) {
     const v = viewRef.current, ink = inkColor();
     const l = live.current;
     const hidden = editRef.current?.index ?? -1;
-    const shown = itemsRef.current.filter((_, i) => i !== hidden && !(l && "erase" in l && l.erase.has(i)));
+    const dragged = l && "move" in l ? l.move.index : -1;
+    const shown = itemsRef.current.filter((_, i) => i !== hidden && i !== dragged && !(l && "erase" in l && l.erase.has(i)));
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, c.width, c.height);
     const cache = cacheRef.current;
     const k = dpr * v.zoom;
-    if (cache && !(l && "erase" in l)) ctx.drawImage(cache, 0, 0);
+    if (cache && !(l && ("erase" in l || "move" in l))) ctx.drawImage(cache, 0, 0);
     else { ctx.setTransform(k, 0, 0, k, -v.x * k, -v.y * k); drawItems(ctx, shown, ink); }
     if (l && "item" in l) { ctx.setTransform(k, 0, 0, k, -v.x * k, -v.y * k); drawItem(ctx, l.item, ink); }
+    if (l && "move" in l) {
+      const it = itemsRef.current[l.move.index];
+      if (it) { ctx.setTransform(k, 0, 0, k, -v.x * k, -v.y * k); drawItem(ctx, movedBy(it, l.move.dx, l.move.dy), ink); }
+    }
     ctx.setTransform(1, 0, 0, 1, 0, 0);
   }, [dpr]);
 
@@ -166,18 +177,23 @@ function Drawing({ full }: { full: boolean }) {
       commit(list.map((it, i) => (i === ed.index ? item : it)));
     } else if (list.length < MAX_STROKES) commit([...list, item]);
   };
-  const startText = (wx: number, wy: number) => {
-    placeText();
+  /** The topmost text under a world point (−1 when none). */
+  const textAt = (wx: number, wy: number) => {
     const list = itemsRef.current, r = 4 / viewRef.current.zoom;
-    let index = -1;
-    for (let i = list.length - 1; i >= 0; i--) if (list[i].kind === "text" && hits(list[i], wx, wy, r)) { index = i; break; }
+    for (let i = list.length - 1; i >= 0; i--) if (list[i].kind === "text" && hits(list[i], wx, wy, r)) return i;
+    return -1;
+  };
+  /** Opens the text box: on the text at `index`, or a new one at (wx, wy). */
+  const startText = (wx: number, wy: number, index = -1) => {
+    placeText();
+    const list = itemsRef.current;
     editKey.current += 1;
     const it = index >= 0 ? list[index] : null;
     openEdit(it ? { key: editKey.current, index, x: it.points[0][0], y: it.points[0][1], text: it.text ?? "", color: it.color, width: it.width }
       : { key: editKey.current, index: null, x: wx, y: wy - textSize(width) * TEXT_LINE / 2, text: "", color, width });
   };
   useEffect(() => { if (edit) textRef.current?.focus(); }, [edit?.key]);   // eslint-disable-line react-hooks/exhaustive-deps
-  const chooseTool = (t: BoardTool) => { if (t !== "text") placeText(); setTool(t); };
+  const chooseTool = (t: BoardTool) => { if (t !== "text") placeText(); if (canvasRef.current) canvasRef.current.style.cursor = ""; setTool(t); };
   const chooseColor = (c: string) => { setColor(c); if (editRef.current) openEdit({ ...editRef.current, color: c }); };
   const chooseWidth = (w: number) => { setWidth(w); if (editRef.current) openEdit({ ...editRef.current, width: w }); };
 
@@ -216,7 +232,16 @@ function Drawing({ full }: { full: boolean }) {
     e.currentTarget.setPointerCapture?.(e.pointerId);
     if (panning) { gesture.current = { kind: "pan", id: e.pointerId, sx: cx, sy: cy, base: viewRef.current }; e.preventDefault(); return; }
     if (eraserEnd || tool === "strokeEraser") { const l = { id: e.pointerId, erase: new Set<number>() }; live.current = l; eraseAt(l, cx, cy); present(); return; }
-    if (tool === "text") { e.preventDefault(); const [tx, ty] = toWorld(viewRef.current, cx, cy); startText(tx, ty); return; }
+    if (tool === "text") {
+      e.preventDefault();
+      const [tx, ty] = toWorld(viewRef.current, cx, cy), index = textAt(tx, ty);
+      if (index < 0) { startText(tx, ty); return; }
+      // a text still open is placed first: this press only finishes it (the board's order may change when it is placed)
+      if (editRef.current) { placeText(); return; }
+      // on a text: a drag moves it, a click (released without moving) edits it — decided on release
+      live.current = { id: e.pointerId, move: { index, sx: cx, sy: cy, dx: 0, dy: 0, moved: false } };
+      return;
+    }
     if (itemsRef.current.length >= MAX_STROKES) return;
     const [wx, wy] = toWorld(viewRef.current, cx, cy);
     const p: Pt = [wx, wy, pressureOf(e)];
@@ -242,7 +267,18 @@ function Drawing({ full }: { full: boolean }) {
       return;
     }
     const l = live.current;
-    if (!l || l.id !== e.pointerId) return;
+    if (!l || l.id !== e.pointerId) {
+      // with «نص», the pointer over a text shows that it can be moved
+      if (!l && tool === "text" && e.currentTarget.style) { const [wx, wy] = toWorld(viewRef.current, cx, cy); e.currentTarget.style.cursor = textAt(wx, wy) >= 0 ? "move" : ""; }
+      return;
+    }
+    if ("move" in l) {
+      const m = l.move, z = viewRef.current.zoom;
+      if (!m.moved && Math.hypot(cx - m.sx, cy - m.sy) < DRAG_START) return;
+      m.moved = true; m.dx = (cx - m.sx) / z; m.dy = (cy - m.sy) / z;
+      present();
+      return;
+    }
     // every sample the device reported since the last frame (a fast stylus gives several): a smoother line
     const events: (PointerEvent | React.PointerEvent)[] = (e.nativeEvent as PointerEvent).getCoalescedEvents?.() ?? [];
     const samples = events.length ? events : [e];
@@ -267,6 +303,13 @@ function Drawing({ full }: { full: boolean }) {
     if (!l || l.id !== e.pointerId) return;
     live.current = null;
     if ("erase" in l) { if (l.erase.size) commit(itemsRef.current.filter((_, i) => !l.erase.has(i))); else present(); return; }
+    if ("move" in l) {
+      const m = l.move, list = itemsRef.current, it = list[m.index];
+      if (!it) { present(); return; }
+      if (m.moved && (m.dx || m.dy)) commit(list.map((x, i) => (i === m.index ? movedBy(x, m.dx, m.dy) : x)));
+      else { present(); startText(it.points[0][0], it.points[0][1], m.index); }
+      return;
+    }
     commit([...itemsRef.current, l.item].slice(-MAX_STROKES));
   };
   const onPointerCancel = (e: React.PointerEvent<HTMLCanvasElement>) => {
