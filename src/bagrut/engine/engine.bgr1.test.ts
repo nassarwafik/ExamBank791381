@@ -273,7 +273,11 @@ describe("BGR1 engine — rules are data (brief 5.5)", () => {
       "physics:5", "biology:5", "cs:3", "cs5:5", "cs.project:5", "ict:5", "ict.project:5", "management:5", "health:5", "health.project:5", "agriculture:5", "agriculture.thesis:5"]);
     expect(SEED_RULE_SET.subjects.filter(s => s.units === null).map(s => s.subjectId)).toEqual(["general.a", "general.b", "sciences.intro"]);
     expect([SEED_RULE_SET.passMark, SEED_RULE_SET.rounding, SEED_RULE_SET.retakePolicy, SEED_RULE_SET.defaultMagenRatioPermille, SEED_RULE_SET.eligibility.minUnits]).toEqual([55, "halfUp", "highest", 300, 21]);
-    expect(SEED_RULE_SET.tracks).toEqual([]);
+    // BGR14.1 (owner, 2026-12-07): one ready track — a requirement per compulsory subject, and the major (a 5-unit subject).
+    expect(SEED_RULE_SET.tracks.map(t => [t.trackId, t.slots.map(x => [x.slotId, x.anyOf])])).toEqual([["main", [
+      ["history", ["history"]], ["civics", ["civics"]], ["hebrew", ["hebrew"]], ["english", ["english3", "english4", "english5"]],
+      ["math", ["math3", "math4", "math5"]], ["arabic", ["arabic3", "arabic5"]], ["major", ["physics", "biology", "cs5", "ict", "management", "health", "agriculture"]]]]]);
+    for (const id of SEED_RULE_SET.tracks[0].slots.find(x => x.slotId === "major")!.anyOf) expect(seed.subject.get(id)!.units).toBe(5);
     // BGR11: the magen ratios are the booklet's — 30 %, 50 % for the new mathematics and a final project — and nowhere else.
     const magen = Object.fromEntries(SEED_RULE_SET.questionnaires.filter(x => x.magen !== null).map(x => [x.key, x.magen!.ratioPermille]));
     expect(new Set(Object.values(magen))).toEqual(new Set([300, 400, 500]));

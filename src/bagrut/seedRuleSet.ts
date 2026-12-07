@@ -2,7 +2,8 @@
 //
 // It is a starting point a layer coordinator copies into a cohort and CONFIRMS; nothing here is official until the coordinator does.
 //   • weights exactly as the brief's table gives them (per mille), the pass mark 55, rounding half up, the highest attempt, magen 70 / 30;
-//   • no track plan (the brief names five majors but not their requirements): an open point for the coordinator (design record §13);
+//   • no track plan (the brief names five majors but not their requirements): an open point for the coordinator (design record §13)
+//     — until BGR14.1, which adds one ready track at the owner's request (below);
 //   • `headers` on two questionnaires: the column texts the school's workbook uses for them where it writes neither a code nor the
 //     label (BGR4, the Excel import).
 //
@@ -138,7 +139,21 @@ export const SEED_RULE_SET: RuleSet = Object.freeze({
     subject("general.b", "השכלה כללית ב'", null, ["general.b", 1000]),
     subject("sciences.intro", "מבוא למדעים", null, ["sciences.intro", 1000])
   ],
-  tracks: [],
+  // BGR14.1 (owner, 2026-12-07, design record §28.5): ONE ready track — a requirement for each compulsory subject and one for the
+  // major. The brief's certificate (5.4) checks the track's requirements; a subject outside them only adds units, so without this a
+  // failed History left a student «eligible» when his units sufficed. The coordinator edits it in a draft like any other rule.
+  tracks: [{
+    trackId: "main", labels: { he: "מקצועות חובה ומגמה", ar: "المواضيع الإلزامية والتخصّص" },
+    slots: [
+      { slotId: "history", labels: { he: "היסטוריה", ar: "التاريخ" }, anyOf: ["history"] },
+      { slotId: "civics", labels: { he: "אזרחות", ar: "المدنيات" }, anyOf: ["civics"] },
+      { slotId: "hebrew", labels: { he: "עברית", ar: "العبرية" }, anyOf: ["hebrew"] },
+      { slotId: "english", labels: { he: "אנגלית", ar: "الإنجليزية" }, anyOf: ["english3", "english4", "english5"] },
+      { slotId: "math", labels: { he: "מתמטיקה", ar: "الرياضيات" }, anyOf: ["math3", "math4", "math5"] },
+      { slotId: "arabic", labels: { he: "ערבית", ar: "العربية" }, anyOf: ["arabic3", "arabic5"] },
+      { slotId: "major", labels: { he: "מגמה", ar: "التخصّص" }, anyOf: ["physics", "biology", "cs5", "ict", "management", "health", "agriculture"] }
+    ]
+  }],
   eligibility: {
     minUnits: 21,
     minFiveUnitSubjects: 1,

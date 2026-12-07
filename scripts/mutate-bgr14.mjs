@@ -15,12 +15,13 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sha = buf => createHash("sha256").update(buf).digest("hex");
-const TESTS = ["src/bagrutScreens/bagrut.scenario.bgr14.test.tsx", "src/bagrut/import/workbook.bgr14.test.ts", "src/bagrut/import/workbook.bgr4.test.ts", "src/bagrut/engine/engine.bgr1.test.ts", "src/bagrutScreens/bagrut.subjects.bgr12.test.tsx", "src/bagrutScreens/bagrut.sheet.bgr13.test.tsx"];
+const TESTS = ["src/bagrutScreens/bagrut.track.bgr14.test.tsx", "src/bagrutScreens/bagrut.scenario.bgr14.test.tsx", "src/bagrut/import/workbook.bgr14.test.ts", "src/bagrut/import/workbook.bgr4.test.ts", "src/bagrut/engine/engine.bgr1.test.ts", "src/bagrutScreens/bagrut.subjects.bgr12.test.tsx", "src/bagrutScreens/bagrut.sheet.bgr13.test.tsx"];
 const SEED = "src/bagrut/seedRuleSet.ts";
 const WORKBOOK = "src/bagrut/import/workbook.ts";
 const VIEW = "src/bagrutScreens/bagrutView.ts";
 // The API's report is computed by the generated engine (scripts/build-shared-finalization.mjs): the whole-class scenario is proven
 // against THAT copy, so these mutants are planted in it (the engine's own tests prove the TypeScript source).
+const CLASS_SUBJECTS = "src/bagrutScreens/BagrutClassSubjects.tsx";
 const API_GRADES = "api/src/lib/shared-finalization/bagrut/engine/grades.js";
 const API_CERTIFICATE = "api/src/lib/shared-finalization/bagrut/engine/certificate.js";
 const one = (id, what, file, find, replace) => ({ id: "BGR14-M" + id, what, edits: [{ file, find, replace }] });
@@ -45,7 +46,13 @@ export const MUTANTS = [
   one(13, "the magen is ignored: the exam alone is the questionnaire grade", API_GRADES, "const milli = (rules_1.PERMILLE - ratioPermille) * exam + ratioPermille * magen;", "const milli = rules_1.PERMILLE * exam;"),
   one(14, "a final is rounded down, not half up", API_GRADES, "const shifted = numerator + denominator / 2;", "const shifted = numerator;"),
   one(15, "a subject with a component missing gets a final anyway (the missing part a zero)", API_GRADES, 'missing.length ? "incomplete" : "final";', '"final";'),
-  one(16, "a passed subject earns no units", API_CERTIFICATE, "groupEarned = Math.max(groupEarned, units);", "groupEarned = Math.max(groupEarned, 0);")
+  one(16, "a passed subject earns no units", API_CERTIFICATE, "groupEarned = Math.max(groupEarned, units);", "groupEarned = Math.max(groupEarned, 0);"),
+  // BGR14.1 — the ready track, and «مسار الصف».
+  one(17, "the ready track has no History requirement (a failed History leaves «eligible» again)", SEED, '      { slotId: "history", labels: { he: "היסטוריה", ar: "التاريخ" }, anyOf: ["history"] },\n', ""),
+  one(18, "the major accepts Computer Science 3 (a 3-unit subject)", SEED, 'anyOf: ["physics", "biology", "cs5",', 'anyOf: ["physics", "biology", "cs", "cs5",'),
+  one(19, "«مسار الصف» is never sent: each student keeps his own track", VIEW, "const track = trackId === undefined ? st.record.plan.trackId : trackId;", "const track = st.record.plan.trackId;"),
+  one(20, "«مسار الصف» reaches only the students without a track", VIEW, "const track = trackId === undefined ? st.record.plan.trackId : trackId;", "const track = trackId === undefined || st.record.plan.trackId ? st.record.plan.trackId : trackId;"),
+  one(21, "after the save the class track stays chosen (a second save would send it again)", CLASS_SUBJECTS, "if (!bad.length && results.length) { setChanges({}); setTrack(undefined); }", "if (!bad.length && results.length) { setChanges({}); }")
 ];
 
 const originals = new Map();

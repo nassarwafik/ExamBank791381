@@ -160,3 +160,5 @@
 .eb-bg-table.is-sheet .eb-bg-cell.is-edit{ min-width:5.5em; padding:var(--eb-space-1); }
 .eb-bg-table.is-sheet .eb-bg-input{ inline-size:4.25em; }
 .eb-bg-table.is-sheet thead tr + tr th{ white-space:normal; min-inline-size:5.5em; max-inline-size:9em; font-size:var(--eb-fs-13, .8125rem); }
+/* BGR14.1 — «مسار الصف»: the track row above the subjects, framed like a level row. */
+.eb-bg-track-row{ border:1px solid var(--eb-line); border-radius:var(--eb-r); margin-block-end:var(--eb-space-3); }

@@ -204,12 +204,16 @@ export function changeLevel(changes: PlanChanges, studentIds: readonly string[],
   }
   return next;
 }
-/** Every student whose plan the changes alter, with the revision the class was read at; the track and school items are kept. */
-export function classSaveItems(c: CompiledRules, students: readonly BagrutStudent[], changes: PlanChanges): SaveItem[] {
+/**
+ * Every student whose plan the changes alter, with the revision the class was read at; the school items are kept. BGR14.1: `trackId`
+ * («مسار الصف») puts the whole class on that track (null: on none); left out, each student keeps his own.
+ */
+export function classSaveItems(c: CompiledRules, students: readonly BagrutStudent[], changes: PlanChanges, trackId?: string | null): SaveItem[] {
   return students.flatMap(st => {
     const before = st.record.plan.subjects, after = classPlanSubjects(c, before, changes[st.userId] || {});
-    const same = after.length === new Set(before).size && after.every(id => before.includes(id));
-    return same ? [] : [{ studentId: st.userId, expectedRev: st.record.rev, ops: [{ kind: "plan.set" as const, trackId: st.record.plan.trackId, subjects: after, schoolItemsDone: st.record.plan.schoolItemsDone }] }];
+    const track = trackId === undefined ? st.record.plan.trackId : trackId;
+    const same = track === st.record.plan.trackId && after.length === new Set(before).size && after.every(id => before.includes(id));
+    return same ? [] : [{ studentId: st.userId, expectedRev: st.record.rev, ops: [{ kind: "plan.set" as const, trackId: track, subjects: after, schoolItemsDone: st.record.plan.schoolItemsDone }] }];
   });
 }
 /**

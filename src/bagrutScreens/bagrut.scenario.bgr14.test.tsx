@@ -8,9 +8,9 @@
 //   • per component: a passing grade, a failed part, nothing yet, an absence, a retake, a magen where the questionnaire has one, an
 //     exemption (a decision, never a grade);
 //   • the oracle below is written from the brief (weights, magen, highest attempt, round half up, 55) and NOT from the engine;
-//   • the class is on a track as a coordinator would define it — one requirement per compulsory subject and the major — because the
+//   • the class is on the base weights' ready track (BGR14.1) — one requirement per compulsory subject and the major — because the
 //     brief's certificate (5.4) asks the TRACK's requirements: a subject outside every requirement only adds units. (Found here: with
-//     no such requirement a failed History leaves a student «eligible» if the units suffice — the rule set's set-up, design record §28.)
+//     no such requirement a failed History left a student «eligible» if the units sufficed — hence the ready track, design record §28.)
 //   • every final, standing and status of the report must equal it; the overview must show exactly the class's subjects and the same
 //     cells; nothing is ever a zero that was not typed as one.
 import { describe, it, expect, beforeAll, afterEach, vi } from "vitest";
@@ -103,12 +103,8 @@ function standingOf(subjectId: string, g: Grades): { standing: string; final: nu
   const best = finalOf(subjectId, g, 100);
   return { standing: typeof best === "number" && best < 55 ? "unreachable" : "open", final: null };
 }
-// The track a coordinator defines (the seed leaves it to him): one requirement per compulsory subject, and the major.
-const SLOTS: { slotId: string; anyOf: string[] }[] = [
-  { slotId: "history", anyOf: ["history"] }, { slotId: "civics", anyOf: ["civics"] }, { slotId: "hebrew", anyOf: ["hebrew"] },
-  { slotId: "english", anyOf: ["english3", "english4", "english5"] }, { slotId: "math", anyOf: ["math3", "math4", "math5"] },
-  { slotId: "arabic", anyOf: ["arabic3", "arabic5"] }, { slotId: "major", anyOf: ["cs", "cs5", "ict"] }
-];
+// The base weights' own ready track (BGR14.1): one requirement per compulsory subject, and the major (a 5-unit subject).
+const SLOTS: { slotId: string; anyOf: readonly string[] }[] = SEED_RULE_SET.tracks[0].slots.map(x => ({ slotId: x.slotId, anyOf: x.anyOf }));
 const UNITS = new Map(SEED_RULE_SET.subjects.map(sub => [sub.subjectId, sub.units]));
 const ITEMS = SEED_RULE_SET.eligibility.schoolItems.map(i => i.itemId);
 /** The student whose school items are not done (a «strong» one, so that is all he lacks). */
@@ -147,7 +143,7 @@ beforeAll(async () => {
   p.mem.setJson("platform/classes/cA.json", { schemaVersion: 1, classId: "cA", name: "يب 01 تجريبي", ownerId: ALIA, studentIds: ids });
   for (const id of ids) p.mem.setJson("platform/users/" + id + ".json", { schemaVersion: 3, role: "student", userId: id, displayName: nameOf(id), classId: "cA", ownerId: ALIA, identityNumber: "000000" + id.slice(-3), code: "000000" + id.slice(-3), passwordHash: "HASH-CANARY" });
   ({ cohortId } = await fx.cohortWithCoordinator(p));
-  await fx.activateSeedRules(p, cohortId, rules => ({ ...rules, tracks: [{ trackId: "main", labels: { he: "מסלול עיוני" }, slots: SLOTS.map(x => ({ ...x, labels: { he: x.slotId } })) }] }));
+  await fx.activateSeedRules(p, cohortId, rules => ({ ...rules, tracks: SEED_RULE_SET.tracks }));
   // the plans of the whole class in ONE save, then every student's grades in one more
   const plan = await request(p, p.token[ALIA], "/api/bagrut-records/save", { cohortId, ...HOMEROOM, students: CLASS.map(s => ({ studentId: s.id, expectedRev: 0, ops: [{ kind: "plan.set", trackId: "main", subjects: s.subjects, schoolItemsDone: s.id === NO_ITEMS ? [] : ITEMS }] })) });
   saves.push(plan.status);

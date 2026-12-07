@@ -109,7 +109,18 @@ exports.SEED_RULE_SET = Object.freeze({
         subject("general.b", "השכלה כללית ב'", null, ["general.b", 1000]),
         subject("sciences.intro", "מבוא למדעים", null, ["sciences.intro", 1000])
     ],
-    tracks: [],
+    tracks: [{
+            trackId: "main", labels: { he: "מקצועות חובה ומגמה", ar: "المواضيع الإلزامية والتخصّص" },
+            slots: [
+                { slotId: "history", labels: { he: "היסטוריה", ar: "التاريخ" }, anyOf: ["history"] },
+                { slotId: "civics", labels: { he: "אזרחות", ar: "المدنيات" }, anyOf: ["civics"] },
+                { slotId: "hebrew", labels: { he: "עברית", ar: "العبرية" }, anyOf: ["hebrew"] },
+                { slotId: "english", labels: { he: "אנגלית", ar: "الإنجليزية" }, anyOf: ["english3", "english4", "english5"] },
+                { slotId: "math", labels: { he: "מתמטיקה", ar: "الرياضيات" }, anyOf: ["math3", "math4", "math5"] },
+                { slotId: "arabic", labels: { he: "ערבית", ar: "العربية" }, anyOf: ["arabic3", "arabic5"] },
+                { slotId: "major", labels: { he: "מגמה", ar: "التخصّص" }, anyOf: ["physics", "biology", "cs5", "ict", "management", "health", "agriculture"] }
+            ]
+        }],
     eligibility: {
         minUnits: 21,
         minFiveUnitSubjects: 1,
