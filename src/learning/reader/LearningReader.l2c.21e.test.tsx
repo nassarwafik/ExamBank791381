@@ -25,14 +25,15 @@ function mount(props: Partial<Parameters<typeof LearningReader>[0]> = {}) {
 const heading = (name: string) => screen.findByRole("heading", { level: 2, name });
 const root = () => document.querySelector(".learning-reader") as HTMLElement;
 const attrs = () => ["data-read-size", "data-read-spacing", "data-read-theme"].map(a => root().getAttribute(a));
-const openSettings = () => { fireEvent.click(screen.getByRole("button", { name: "إعدادات القراءة" })); return screen.getByRole("dialog", { name: "إعدادات القراءة" }); };
+// The dialog loads on its first open (its own lazy chunk, outside the Reader's first load), so it is awaited.
+const openSettings = () => { fireEvent.click(screen.getByRole("button", { name: "إعدادات القراءة" })); return screen.findByRole("dialog", { name: "إعدادات القراءة" }); };
 
 describe("21E L2-C — reading settings dialog", () => {
   it("opens a labelled dialog with three radio groups; defaults are size 19 px, normal spacing, light", async () => {
     mount();
     await heading("صفحة غنية");
     expect(attrs()).toEqual(["2", "1", "light"]);
-    const dlg = openSettings();
+    const dlg = await openSettings();
     const groups = within(dlg).getAllByRole("group").map(g => g.querySelector("legend")!.textContent);
     expect(groups).toEqual(["حجم النص", "تباعد الأسطر", "لون صفحة القراءة"]);
     expect(within(dlg).getAllByRole("radio")).toHaveLength(9);                           // L.1: a third theme, «داكن»
@@ -45,7 +46,7 @@ describe("21E L2-C — reading settings dialog", () => {
   it("applies each choice at once, remembers it on this device across a remount, and restores the defaults", async () => {
     const first = mount();
     await heading("صفحة غنية");
-    const dlg = openSettings();
+    const dlg = await openSettings();
     fireEvent.click(within(dlg).getByRole("radio", { name: /^كبير/ }));
     fireEvent.click(within(dlg).getByRole("radio", { name: /^أوسع/ }));
     fireEvent.click(within(dlg).getByRole("radio", { name: /^ورقي/ }));
@@ -56,7 +57,7 @@ describe("21E L2-C — reading settings dialog", () => {
     mount();
     await heading("صفحة غنية");
     expect(attrs()).toEqual(["3", "3", "sepia"]);
-    const again = openSettings();
+    const again = await openSettings();
     expect((within(again).getByRole("radio", { name: /^كبير/ }) as HTMLInputElement).checked).toBe(true);
     fireEvent.click(within(again).getByRole("button", { name: "استعادة الإعدادات الافتراضية" }));
     expect(attrs()).toEqual(["2", "1", "light"]);
@@ -68,18 +69,18 @@ describe("21E L2-C — reading settings dialog", () => {
     await heading("صفحة غنية");
     const toggle = screen.getByRole("button", { name: "إعدادات القراءة" });
     toggle.focus();
-    const dlg = openSettings();
+    const dlg = await openSettings();
     fireEvent.keyDown(dlg, { key: "Escape" });
     await waitFor(() => expect(screen.queryByRole("dialog", { name: "إعدادات القراءة" })).toBeNull());
     expect(document.activeElement).toBe(toggle);
-    fireEvent.click(within(openSettings()).getByRole("button", { name: "تم" }));
+    fireEvent.click(within(await openSettings()).getByRole("button", { name: "تم" }));
     await waitFor(() => expect(screen.queryByRole("dialog", { name: "إعدادات القراءة" })).toBeNull());
   });
 
   it("while the dialog is open the reader's shortcuts never fire behind it (F, page keys)", async () => {
     mount();
     await heading("صفحة غنية");
-    const done = within(openSettings()).getByRole("button", { name: "تم" });
+    const done = within(await openSettings()).getByRole("button", { name: "تم" });
     fireEvent.keyDown(done, { key: "f" });
     fireEvent.keyDown(done, { key: "F", code: "KeyF" });
     fireEvent.keyDown(document.querySelector(".learning-reader-main")!, { key: "ArrowLeft" });
@@ -122,7 +123,7 @@ describe("21E L2-C — storage robustness", () => {
     mount();
     await heading("صفحة غنية");
     expect(attrs()).toEqual(["2", "1", "light"]);
-    fireEvent.click(within(openSettings()).getByRole("radio", { name: /^صغير/ }));
+    fireEvent.click(within(await openSettings()).getByRole("radio", { name: /^صغير/ }));
     expect(attrs()[0]).toBe("1");
   });
 });

@@ -192,7 +192,7 @@ describe("L.1 — «داكن» reading theme", () => {
     const first = mount();
     await heading("صفحة غنية");
     fireEvent.click(screen.getByRole("button", { name: "إعدادات القراءة" }));
-    fireEvent.click(screen.getByRole("radio", { name: /^داكن/ }));
+    fireEvent.click(await screen.findByRole("radio", { name: /^داكن/ }));                // the dialog loads on its first open
     expect(root().getAttribute("data-read-theme")).toBe("dark");
     first.unmount();
     mount();
