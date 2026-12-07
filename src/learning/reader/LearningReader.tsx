@@ -17,7 +17,6 @@ import "./reader-enterprise-l2a.css";
 import "./reader-enterprise-l2b.css";
 import { recordVisited, subscribeVisited, visitedSnapshot } from "./visitedPages";
 import "./reader-enterprise-l2c.css";
-import ReadingSettingsDialog from "./ReadingSettingsDialog";
 import { loadReadingSettings, saveReadingSettings, type ReadingSettings } from "./readingSettings";
 import "./reader-enterprise-l3b.css";
 import "./reader-enterprise-l1.css";
@@ -42,6 +41,9 @@ const LearningSearchPanel = lazy(lazyWithRetry(() => import("../search/LearningS
 // Phase T7 — the course's student tools (the exam's tool bar, a fixed set per course), one lazy chunk with the reader's deployment
 // recovery (inventoried in deploymentRecovery.inventory.11d); ToolDockBoundary keeps any other tool failure away from the book.
 const CourseToolDock = lazy(lazyWithRetry(() => import("../../studentTools/CourseToolDock"), "reader-student-tools"));
+// «إعدادات القراءة»: the dialog (and the shared Dialog layer with it) loads on its first open, not with the Reader's first page — the
+// Reader's first-load budget (scripts/check-bundle-budget.mjs) had 8 bytes of room. It stays mounted once opened (focus return, state).
+const ReadingSettingsDialog = lazy(lazyWithRetry(() => import("./ReadingSettingsDialog"), "reader-settings-dialog"));
 
 export type { ReaderContentApi } from "./readerContentApi";
 
@@ -145,6 +147,7 @@ export default function LearningReader({
   // root as data attributes in NORMAL reading only, so presentation mode keeps its own established layout.
   const [readingSettings, setReadingSettings] = useState<ReadingSettings>(loadReadingSettings);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [settingsMounted, setSettingsMounted] = useState(false);
   const changeReadingSettings = useCallback((next: ReadingSettings) => { setReadingSettings(next); saveReadingSettings(next); }, []);
   // Phase 21E L2-B — pages this student has READ on this device (empty without a scope), from the device store.
   const visited = useSyncExternalStore(subscribeVisited, () => visitedSnapshot(visitedScope, courseId), () => visitedSnapshot(undefined, courseId));
@@ -590,7 +593,7 @@ export default function LearningReader({
           </button>
         )}
         {!presentation && (
-          <button type="button" className="eb-button is-quiet is-small learning-reader-settings-toggle" aria-haspopup="dialog" onClick={() => setSettingsOpen(true)} title="إعدادات القراءة">
+          <button type="button" className="eb-button is-quiet is-small learning-reader-settings-toggle" aria-haspopup="dialog" onClick={() => { setSettingsMounted(true); setSettingsOpen(true); }} title="إعدادات القراءة">
             <IconSliders size={18} aria-hidden="true" /><span className="learning-reader-btn-label">إعدادات القراءة</span>
           </button>
         )}
@@ -641,7 +644,7 @@ export default function LearningReader({
           {presentToggle}
         </div>
       </div>
-      <ReadingSettingsDialog open={settingsOpen && !presentation} settings={readingSettings} onChange={changeReadingSettings} onClose={() => setSettingsOpen(false)} />
+      {settingsMounted && <Suspense fallback={null}><ReadingSettingsDialog open={settingsOpen && !presentation} settings={readingSettings} onChange={changeReadingSettings} onClose={() => setSettingsOpen(false)} /></Suspense>}
 
       <div className="learning-reader-layout">
         <aside id="learning-reader-sidebar" className="learning-reader-sidebar" aria-label="فهرس الكتاب (سطح المكتب)">{renderToc("desktop")}</aside>

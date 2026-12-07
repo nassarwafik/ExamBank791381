@@ -81,6 +81,8 @@ const PROTECTED: [string, string, string, string][] = [
   ["./learning/reader/LearningReader.tsx", "LearningSearchPanel", "../search/LearningSearchPanel", "reader-search-panel"],
   // Phase T7 — the course book's student tools (CourseToolDock: the course's set in the exam's tool bar) load on demand in the Reader.
   ["./learning/reader/LearningReader.tsx", "CourseToolDock", "../../studentTools/CourseToolDock", "reader-student-tools"],
+  // «إعدادات القراءة» loads on its first open: the Reader's first load stays within its budget (the dialog layer is not in it).
+  ["./learning/reader/LearningReader.tsx", "ReadingSettingsDialog", "./ReadingSettingsDialog", "reader-settings-dialog"],
   ["./learning/search/LibrarySearch.tsx", "LearningSearchPanel", "./LearningSearchPanel", "library-search-panel"],
   // Tadris+ P1-A2 — the platform owner's screens (#/owner) load through their own lazy boundary.
   ["./owner/OwnerEntry.tsx", "OwnerApp", "./OwnerApp", "owner-app"],
