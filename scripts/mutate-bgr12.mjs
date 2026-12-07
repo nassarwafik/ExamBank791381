@@ -37,7 +37,8 @@ export const MUTANTS = [
   one(10, "a refused student's choice is forgotten after the save", SCREEN, "    if (!bad.length && results.length) setChanges({});", "    if (results.length) setChanges({});"),
   one(11, "«—» keeps the level the student had", SCREEN, "change(changeLevel(changes, [st.userId], openFamily, e.target.value === NONE ? null : e.target.value));", "{ if (e.target.value !== NONE) change(changeLevel(changes, [st.userId], openFamily, e.target.value)); }"),
   // The seed's Computer Science levels.
-  one(12, "Computer Science at 5 units weighs the 3-unit grade at 70 %", SEED, '["subject:cs", 600], ["cs.ext5", 400]', '["subject:cs", 700], ["cs.ext5", 300]'),
+  // BGR14: Computer Science 5 is 899371 30 % + 899373 30 % + 899271 40 % (the school's corrected table).
+  one(12, "Computer Science at 5 units weighs 899371 at 40 % and 899271 at 30 %", SEED, '["cs.ext", 300], ["cs.alt", 300], ["cs.ext5", 400]', '["cs.ext", 400], ["cs.alt", 300], ["cs.ext5", 300]'),
   one(13, "Computer Science at 3 units is counted as 5 units", SEED, 'subject("cs", "מדעי המחשב 3 יח\\"ל", 3,', 'subject("cs", "מדעי המחשב 3 יח\\"ל", 5,')
 ];
 

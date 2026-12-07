@@ -135,14 +135,6 @@ export function questionnairesOf(c: CompiledRules, subjectId: string, seen: Set<
   seen.add(subjectId);
   return subject.components.flatMap(part => ("questionnaire" in part ? [part.questionnaire] : questionnairesOf(c, part.fromSubject, seen)));
 }
-const hasAnyAttempt = (c: CompiledRules, record: BagrutRecord, subjectId: string) => questionnairesOf(c, subjectId).some(key => liveAttempts(record, key).length > 0);
-/** Whether a subject is built on another one (Computer Science 5 on Computer Science 3), through any number of levels. */
-const builtOn = (c: CompiledRules, subjectId: string, lower: string, seen: Set<string> = new Set()): boolean => {
-  const subject = c.subject.get(subjectId);
-  if (!subject || seen.has(subjectId)) return false;
-  seen.add(subjectId);
-  return subject.components.some(part => !("questionnaire" in part) && (part.fromSubject === lower || builtOn(c, part.fromSubject, lower, seen)));
-};
 /** The subjects a table shows: those in a student's plan or holding a grade — in the rule set's order. None yet → every subject. */
 export function subjectsInUse(c: CompiledRules, students: readonly BagrutStudent[]): string[] {
   const used = c.rules.subjects.filter(s => students.some(st => studentTakes(c, st.record, s.subjectId))).map(s => s.subjectId);
@@ -222,12 +214,15 @@ export function classSaveItems(c: CompiledRules, students: readonly BagrutStuden
 }
 /**
  * Whether a subject concerns a student at all: in the plan, or a grade was entered for it. BGR13: a grade that belongs to a lower level a
- * PLANNED subject is built on (the 3-unit questionnaires of a student of Computer Science 5) does not make the lower level a subject of
- * his own: its cells are already under the subject he learns.
+ * PLANNED subject is built on does not make the lower level a subject of his own: its cells are already under the subject he learns.
+ * BGR14 — the same for any questionnaire a planned subject waits for: Computer Science 5 is 899371 + 899373 + 899271 itself, so a grade
+ * of 899371 for its student never adds Computer Science 3 (nor English 4 / 5 to a student of English 3, who share questionnaires).
+ * Only a grade no planned subject explains makes a subject his.
  */
 export function studentTakes(c: CompiledRules, record: BagrutRecord, subjectId: string): boolean {
   if (record.plan.subjects.includes(subjectId)) return true;
-  return hasAnyAttempt(c, record, subjectId) && !record.plan.subjects.some(planned => builtOn(c, planned, subjectId));
+  const covered = new Set(record.plan.subjects.flatMap(planned => questionnairesOf(c, planned)));
+  return questionnairesOf(c, subjectId).some(key => !covered.has(key) && liveAttempts(record, key).length > 0);
 }
 /**
  * Whether a subject's cells are open for a student in a grade ENTRY table (a subject's entry, BGR13's class sheet): a subject he learns

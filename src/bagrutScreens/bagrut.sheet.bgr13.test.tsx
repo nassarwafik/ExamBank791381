@@ -3,8 +3,9 @@
 // BGR13 — «بجروتي+»: the homeroom teacher types the grades of the WHOLE class in the overview itself (owner request 2026-12-07, design
 // record §27). The pure helpers, and the REAL page against the REAL handlers on the in-memory store (synthetic names and data only):
 //   • «إدخال العلامات في الجدول» opens every subject of the class into its components, for every student at once;
-//   • a subject built on a lower level (Computer Science 5 on Computer Science 3) shows the lower level's questionnaires too, so every
-//     component of the grade has a cell; the lower level's final is read, never typed;
+//   • a subject built on a lower level (a level whose rule reads the final of another) shows the lower level's questionnaires too, so
+//     every component of the grade has a cell; the lower level's final is read, never typed (BGR14: Computer Science 5 is no longer built
+//     on Computer Science 3 — it weighs 899371 + 899373 + 899271 itself — so the built-on case is a synthetic rule here);
 //   • a subject a student does not learn is a grey cell, not an input; Enter goes down to the next student who has the cell;
 //   • ONE save sends every student, each with his revision; a status word is a status; an invalid cell stops the save; nothing is a zero.
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
@@ -17,12 +18,14 @@ import type { BagrutRecord } from "./bagrutApi";
 import { fx, request, routeFetch, storedRecord, type Call, type Json, type Platform } from "./testing/bagrutServer";
 
 const SEED = compileRuleSet(SEED_RULE_SET);
+/** Synthetic: «csb» is built on Computer Science 3 — 60 % of its final + 40 % of 899271 (the way BGR12 had Computer Science 5). */
+const BUILT = compileRuleSet({ ...SEED_RULE_SET, subjects: [...SEED_RULE_SET.subjects, { subjectId: "csb", labels: { he: "מדעי המחשב בנוי" }, units: 5, components: [{ fromSubject: "cs", weightPermille: 600 }, { questionnaire: "cs.ext5", weightPermille: 400 }] }] });
 
 describe("BGR13 the columns of a grade entry", () => {
-  it("Computer Science 5: the 3-unit questionnaires (via Computer Science 3), its final read, then 899271", () => {
-    expect(sheetColumns(SEED, "cs5").map(c => [c.kind === "questionnaire" ? c.key : "final:" + c.subjectId, c.weightPermille, c.via ?? null])).toEqual([
-      ["cs.ext", 700, "cs"], ["cs.alt", 300, "cs"], ["final:cs", 600, null], ["cs.ext5", 400, null]
-    ]);
+  it("Computer Science 5 is its own three questionnaires (BGR14); a level built on another shows that one's questionnaires (via it) and its final", () => {
+    const columns = (C: typeof SEED, id: string) => sheetColumns(C, id).map(c => [c.kind === "questionnaire" ? c.key : "final:" + c.subjectId, c.weightPermille, c.via ?? null]);
+    expect(columns(SEED, "cs5")).toEqual([["cs.ext", 300, null], ["cs.alt", 300, null], ["cs.ext5", 400, null]]);
+    expect(columns(BUILT, "csb")).toEqual([["cs.ext", 700, "cs"], ["cs.alt", 300, "cs"], ["final:cs", 600, null], ["cs.ext5", 400, null]]);
     expect(sheetColumns(SEED, "history").map(c => c.kind === "questionnaire" && c.key)).toEqual(["history.ext1", "history.ext2", "history.alt"]);
   });
 
@@ -34,13 +37,23 @@ describe("BGR13 the columns of a grade entry", () => {
   });
 
   it("a level built two steps down: its questionnaires are under the subject learnt, and its grades never make it a subject of its own", () => {
-    // synthetic: a subject built on Computer Science 5, itself built on Computer Science 3
-    const cs5 = SEED_RULE_SET.subjects.find(s => s.subjectId === "cs5")!;
-    const { mainCode: _drop, ...rest } = cs5;
-    const C = compileRuleSet({ ...SEED_RULE_SET, subjects: [...SEED_RULE_SET.subjects, { ...rest, subjectId: "csx", labels: { he: "מדעי המחשב מורחב" }, components: [{ fromSubject: "cs5", weightPermille: 1000 }] }] });
-    expect(sheetColumns(C, "csx").map(c => (c.kind === "questionnaire" ? c.key : "final:" + c.subjectId) + "@" + (c.via ?? ""))).toEqual(["cs.ext@cs", "cs.alt@cs", "final:cs@cs5", "cs.ext5@cs5", "final:cs5@"]);
+    // synthetic: a subject built on «csb», itself built on Computer Science 3
+    const C = compileRuleSet({ ...BUILT.rules, subjects: [...BUILT.rules.subjects, { subjectId: "csx", labels: { he: "מדעי המחשב מורחב" }, units: 5, components: [{ fromSubject: "csb", weightPermille: 1000 }] }] });
+    expect(sheetColumns(C, "csx").map(c => (c.kind === "questionnaire" ? c.key : "final:" + c.subjectId) + "@" + (c.via ?? ""))).toEqual(["cs.ext@cs", "cs.alt@cs", "final:cs@csb", "cs.ext5@csb", "final:csb@"]);
     const rec = { rev: 0, plan: { trackId: null, subjects: ["csx"], schoolItemsDone: [] }, grades: { "cs.ext": [{ attemptId: "a", status: "graded", exam: 80 }] } } as unknown as BagrutRecord;
-    expect([studentTakes(C, rec, "cs"), studentTakes(C, rec, "cs5"), studentTakes(C, rec, "csx")]).toEqual([false, false, true]);
+    expect([studentTakes(C, rec, "cs"), studentTakes(C, rec, "csb"), studentTakes(C, rec, "csx")]).toEqual([false, false, true]);
+  });
+
+  it("BGR14 — a grade of a questionnaire a planned level already waits for never adds another level of it", () => {
+    const rec = (subjects: string[], key: string) => ({ rev: 0, plan: { trackId: null, subjects, schoolItemsDone: [] }, grades: { [key]: [{ attemptId: "a", status: "graded", exam: 80 }] } } as unknown as BagrutRecord);
+    // 899371 belongs to Computer Science 3 AND 5: the student of 5 keeps 5 alone; of 3, 3 alone
+    expect([studentTakes(SEED, rec(["cs5"], "cs.ext"), "cs"), studentTakes(SEED, rec(["cs5"], "cs.ext"), "cs5")]).toEqual([false, true]);
+    expect([studentTakes(SEED, rec(["cs"], "cs.alt"), "cs5"), studentTakes(SEED, rec(["cs"], "cs.alt"), "cs")]).toEqual([false, true]);
+    // English C is in English 3, 4 and 5 alike
+    expect(["english3", "english4", "english5"].map(id => studentTakes(SEED, rec(["english3"], "english.c"), id))).toEqual([true, false, false]);
+    // a grade no planned subject explains still shows its subject (899271 for a student of Computer Science 3), and with no plan, every one
+    expect(studentTakes(SEED, rec(["cs"], "cs.ext5"), "cs5")).toBe(true);
+    expect([studentTakes(SEED, rec([], "cs.ext"), "cs"), studentTakes(SEED, rec([], "cs.ext"), "cs5")]).toEqual([true, true]);
   });
 });
 
@@ -76,10 +89,11 @@ afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 describe("BGR13 «إدخال العلامات في الجدول»: the whole class in the overview", () => {
   it("every component of every subject, for every student; the finals after the save; ONE save for the class", async () => {
     const sheet = await openSheet();
-    // the subjects are groups of columns; Computer Science 5 brings the 3-unit questionnaires with it
+    // the subjects are groups of columns; Computer Science 5 is 899371 30 % + 899373 30 % + 899271 40 % (BGR14), then its final
     expect(within(sheet).getByRole("columnheader", { name: /^היסטוריה\s*23250$/ }).getAttribute("colspan")).toBe("4");
-    expect(within(sheet).getByRole("columnheader", { name: /^מדעי המחשב 5 יח"ל\s*899580$/ }).getAttribute("colspan")).toBe("5");
-    expect(within(sheet).getByRole("columnheader", { name: /^מדעי המחשב \(הערכה חיצונית\).*70% من מדעי המחשב 3 יח"ל/ })).toBeTruthy();
+    expect(within(sheet).getByRole("columnheader", { name: /^מדעי המחשב 5 יח"ל\s*899580$/ }).getAttribute("colspan")).toBe("4");
+    expect(within(sheet).getByRole("columnheader", { name: /^מדעי המחשב \(הערכה חיצונית\)\s*899371.*30%/ })).toBeTruthy();
+    expect(within(sheet).queryByRole("columnheader", { name: /من מדעי המחשב 3 יח"ל/ })).toBeNull();
     // s102 does not learn Computer Science: a grey cell, no input
     expect(within(sheet).queryByLabelText("علامة " + S102 + " في «" + CSE + "»")).toBeNull();
     expect(within(sheet).getByLabelText("لا يتعلّم «מדעי המחשב 5 יח\"ל»")).toBeTruthy();
@@ -93,9 +107,9 @@ describe("BGR13 «إدخال العلامات في الجدول»: the whole cla
     expect(bar.textContent).toContain("1 خانة غير صالحة");
     expect((within(bar).getByRole("button", { name: /^حفظ العلامات/ }) as HTMLButtonElement).disabled).toBe(true);
     typeIn(cell(sheet, S102, HA), "95");
-    // the finals as they will stand: history 28 + 24.5 + 27 = 79.5 → 80; CS 3 = 83; CS 5 = 0.6·83 + 0.4·(0.6·70 + 0.4·85 = 76) = 80.2 → 80
+    // the finals as they will stand: history 28 + 24.5 + 27 = 79.5 → 80; CS 5 = 0.3·80 + 0.3·90 + 0.4·(0.6·70 + 0.4·85 = 76) = 81.4 → 81
     const s101Row = cell(sheet, S101, H1).closest("tr") as HTMLElement;
-    expect(Array.from(s101Row.querySelectorAll("td.is-final")).map(td => td.textContent)).toEqual(["ناقصبعد الحفظ: 80", "ناقصبعد الحفظ: 80"]);
+    expect(Array.from(s101Row.querySelectorAll("td.is-final")).map(td => td.textContent)).toEqual(["ناقصبعد الحفظ: 80", "ناقصبعد الحفظ: 81"]);
     // leaving the sheet keeps what was typed
     fireEvent.click(screen.getByRole("button", { name: "عرض النهائيات فقط" }));
     fireEvent.click(screen.getByRole("button", { name: "إدخال العلامات في الجدول" }));
@@ -115,7 +129,7 @@ describe("BGR13 «إدخال العلامات في الجدول»: the whole cla
     // the stored grades are on screen, the finals are the engine's
     const again = await screen.findByRole("region", { name: /^إدخال علامات كل المواد: / });
     expect(cell(again, S101, CS5).value).toBe("70");
-    expect(Array.from((cell(again, S101, H1).closest("tr") as HTMLElement).querySelectorAll("td.is-final")).map(td => td.textContent)).toEqual(["80", "80"]);
+    expect(Array.from((cell(again, S101, H1).closest("tr") as HTMLElement).querySelectorAll("td.is-final")).map(td => td.textContent)).toEqual(["80", "81"]);
   });
 
   it("Enter goes down to the next student who has the cell, Shift+Enter back up; a student without the subject is skipped", async () => {
@@ -130,7 +144,7 @@ describe("BGR13 «إدخال العلامات في الجدول»: the whole cla
     expect(document.activeElement).toBe(cell(sheet, S101, CSE));
   });
 
-  it("a subject's own entry of Computer Science 5 now has the 3-unit questionnaires too", async () => {
+  it("a subject's own entry of Computer Science 5 has its three questionnaires", async () => {
     render(<BagrutPage token={p.token[ALIA]} />);
     fireEvent.change(await screen.findByLabelText("العرض"), { target: { value: "cs5" } });
     const entry = await screen.findByRole("region", { name: /^إدخال علامات מדעי המחשב 5 יח"ל: / });
@@ -148,7 +162,8 @@ describe("BGR13 «إدخال العلامات في الجدول»: the whole cla
     fireEvent.click(within(overview).getByRole("button", { name: S101 }));
     const card = await screen.findByRole("article");
     const row = within(card).getByRole("rowheader", { name: CSE }).closest("tr") as HTMLElement;
-    expect(row.textContent).toContain("70% من מדעי המחשב 3 יח\"ל");
+    expect(row.textContent).toContain("30%");                                                   // of Computer Science 5 itself (BGR14)
+    expect(row.textContent).not.toContain("מדעי המחשב 3 יח\"ל");
     expect(row.textContent).toContain("80");
     expect(within(card).getByRole("button", { name: "إضافة محاولة في «" + CSA + "»" })).toBeTruthy();
   });
