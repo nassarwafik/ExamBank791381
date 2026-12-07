@@ -104,7 +104,10 @@ export function studentDraft(c: CompiledRules, studentId: string, record: Bagrut
 }
 
 // ── Columns ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-export type EntryColumn = { kind: "questionnaire"; key: string; weightPermille: number; hasMagen: boolean } | { kind: "subject"; subjectId: string; weightPermille: number };
+export type EntryColumn = ({ kind: "questionnaire"; key: string; weightPermille: number; hasMagen: boolean } | { kind: "subject"; subjectId: string; weightPermille: number }) & {
+  /** BGR13: the subject this column belongs to when it is a component of a lower level the subject is built on (its weight is of that subject). */
+  via?: string;
+};
 /** The columns of one subject's entry table: its components in the rule set's order. */
 export function entryColumns(c: CompiledRules, subjectId: string): EntryColumn[] {
   const subject = c.subject.get(subjectId);
@@ -112,6 +115,18 @@ export function entryColumns(c: CompiledRules, subjectId: string): EntryColumn[]
   return subject.components.map(part => ("questionnaire" in part
     ? { kind: "questionnaire" as const, key: part.questionnaire, weightPermille: part.weightPermille, hasMagen: Boolean(c.questionnaire.get(part.questionnaire)?.magen) }
     : { kind: "subject" as const, subjectId: part.fromSubject, weightPermille: part.weightPermille }));
+}
+/**
+ * BGR13 — the columns a grade ENTRY table types into for one subject: its components, and where a component is the final of a lower
+ * level (Computer Science 5 = 60 % of Computer Science 3 + 899271) that level's own components first, marked `via` it, then its final
+ * (read, never typed). So every questionnaire the subject's final waits for has a cell under the subject. A loop is never followed twice.
+ */
+export function sheetColumns(c: CompiledRules, subjectId: string, seen: Set<string> = new Set([subjectId])): EntryColumn[] {
+  return entryColumns(c, subjectId).flatMap(col => {
+    if (col.kind !== "subject" || seen.has(col.subjectId)) return [col];
+    seen.add(col.subjectId);
+    return [...sheetColumns(c, col.subjectId, seen).map(inner => ({ ...inner, via: inner.via || col.subjectId })), col];
+  });
 }
 /** Every questionnaire a subject's final waits for, through the subjects it is built on. */
 export function questionnairesOf(c: CompiledRules, subjectId: string, seen: Set<string> = new Set()): string[] {
@@ -121,9 +136,16 @@ export function questionnairesOf(c: CompiledRules, subjectId: string, seen: Set<
   return subject.components.flatMap(part => ("questionnaire" in part ? [part.questionnaire] : questionnairesOf(c, part.fromSubject, seen)));
 }
 const hasAnyAttempt = (c: CompiledRules, record: BagrutRecord, subjectId: string) => questionnairesOf(c, subjectId).some(key => liveAttempts(record, key).length > 0);
+/** Whether a subject is built on another one (Computer Science 5 on Computer Science 3), through any number of levels. */
+const builtOn = (c: CompiledRules, subjectId: string, lower: string, seen: Set<string> = new Set()): boolean => {
+  const subject = c.subject.get(subjectId);
+  if (!subject || seen.has(subjectId)) return false;
+  seen.add(subjectId);
+  return subject.components.some(part => !("questionnaire" in part) && (part.fromSubject === lower || builtOn(c, part.fromSubject, lower, seen)));
+};
 /** The subjects a table shows: those in a student's plan or holding a grade — in the rule set's order. None yet → every subject. */
 export function subjectsInUse(c: CompiledRules, students: readonly BagrutStudent[]): string[] {
-  const used = c.rules.subjects.filter(s => students.some(st => st.record.plan.subjects.includes(s.subjectId) || hasAnyAttempt(c, st.record, s.subjectId))).map(s => s.subjectId);
+  const used = c.rules.subjects.filter(s => students.some(st => studentTakes(c, st.record, s.subjectId))).map(s => s.subjectId);
   return used.length ? used : c.rules.subjects.map(s => s.subjectId);
 }
 /**
@@ -198,8 +220,20 @@ export function classSaveItems(c: CompiledRules, students: readonly BagrutStuden
     return same ? [] : [{ studentId: st.userId, expectedRev: st.record.rev, ops: [{ kind: "plan.set" as const, trackId: st.record.plan.trackId, subjects: after, schoolItemsDone: st.record.plan.schoolItemsDone }] }];
   });
 }
-/** Whether a subject concerns a student at all (in the plan, or a grade was entered for it). */
-export const studentTakes = (c: CompiledRules, record: BagrutRecord, subjectId: string): boolean => record.plan.subjects.includes(subjectId) || hasAnyAttempt(c, record, subjectId);
+/**
+ * Whether a subject concerns a student at all: in the plan, or a grade was entered for it. BGR13: a grade that belongs to a lower level a
+ * PLANNED subject is built on (the 3-unit questionnaires of a student of Computer Science 5) does not make the lower level a subject of
+ * his own: its cells are already under the subject he learns.
+ */
+export function studentTakes(c: CompiledRules, record: BagrutRecord, subjectId: string): boolean {
+  if (record.plan.subjects.includes(subjectId)) return true;
+  return hasAnyAttempt(c, record, subjectId) && !record.plan.subjects.some(planned => builtOn(c, planned, subjectId));
+}
+/**
+ * Whether a subject's cells are open for a student in a grade ENTRY table (a subject's entry, BGR13's class sheet): a subject he learns
+ * or holds a grade in — or every subject while no subject is chosen for him yet, so a class whose subjects are not chosen can still be typed.
+ */
+export const entryTakes = (c: CompiledRules, record: BagrutRecord, subjectId: string): boolean => record.plan.subjects.length === 0 || studentTakes(c, record, subjectId);
 
 export type SubjectCell = { result: SubjectResult; required: RequiredGrade; text: string; tone: "ok" | "fail" | "open" | "attention" };
 /** One subject of one student, as the engine sees it, with the short text of a table cell. */
