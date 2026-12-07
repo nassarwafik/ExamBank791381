@@ -2,7 +2,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type 
 import type { ScratchPadToolV1 } from "./studentToolsSpec";
 import { backgroundOf, download } from "./drawingExport";
 import {
-  COLORS, INK, PAPERS, TEXT_LINE, WIDTHS, boardPicture, boundsOf, itemsInBox, clampZoom, drawItem, drawItems, fitView, hits, isRtlText, isShape, measureText, paperStyle,
+  COLORS, INK, PAPERS, TEXT_LINE, WIDTHS, boardPicture, boundsOf, itemsInLasso, clampZoom, drawItem, drawItems, fitView, hits, isRtlText, isShape, measureText, paperStyle,
   pictureName, textSize, toWorld, zoomAt,
   type BoardItem, type BoardTool, type ItemKind, type Paper, type Pt, type View
 } from "./scratchBoard";
@@ -20,7 +20,8 @@ import {
 //   • text on the board: «نص» then a click opens a box where the click was (Arabic from its right edge, Latin from its left); a click
 //     elsewhere or Esc places it; a click on a text with «نص» edits it, and emptying it removes it; pressing on a text and dragging
 //     moves it (one undo step);
-//   • «تحديد» (V): a click selects a stroke, shape or text (Shift adds / removes), a drag on empty board draws a selection box; a drag
+//   • «تحديد» (V): a click selects a stroke, shape or text (Shift adds / removes), a drag on empty board draws a free-hand lasso (it takes what
+//     is mostly inside it); a drag
 //     on the selection moves it (one undo step); Delete removes it, a colour or width recolours / resizes it, the arrow keys nudge it,
 //     Ctrl+A selects everything, Esc clears the selection;
 //   • undo / redo (Ctrl+Z / Ctrl+Y), paper (plain, grid, lines, dots);
@@ -34,7 +35,7 @@ const MAX_HISTORY = 200;
 type Icon = { tool: BoardTool; label: string; title: string; icon: ReactNode };
 const svg = (d: ReactNode) => <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>;
 const TOOLS: readonly Icon[] = [
-  { tool: "select", label: "تحديد", title: "تحديد: انقر خطًا أو شكلًا أو نصًا، أو اسحب مربعًا حول عدة عناصر، ثم اسحبها لتحريكها (V)", icon: svg(<path d="M5 3l14 8-6 1.8L10.5 19z" />) },
+  { tool: "select", label: "تحديد", title: "تحديد: انقر خطًا أو شكلًا أو نصًا، أو ارسم حولها خطًا حرًا (lasso) لتحديد عدة عناصر، ثم اسحبها لتحريكها (V)", icon: svg(<path d="M5 3l14 8-6 1.8L10.5 19z" />) },
   { tool: "pen", label: "قلم", title: "قلم (P)", icon: svg(<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1z" />) },
   { tool: "highlighter", label: "قلم تمييز", title: "قلم تمييز (H)", icon: svg(<><path d="M9 15l-3 3h5l1-1" /><path d="M8 13l7-9 5 4-7 9z" /><path d="M4 21h16" /></>) },
   { tool: "eraser", label: "ممحاة", title: "ممحاة: تمسح ما تمرّ عليه (E)", icon: svg(<><path d="M7 21h12" /><path d="M5 15l9-10 6 6-8 9H8z" /><path d="M9.5 10l5.5 6" /></>) },
@@ -70,9 +71,9 @@ type TextEdit = { key: number; index: number | null; x: number; y: number; text:
 /** Items being dragged: their indexes, the press point (CSS px) and how far they moved (world units). Under 4 px it is a click: a text
  *  pressed with «نص» (`edit`) is then opened for editing. */
 type Move = { indices: number[]; sx: number; sy: number; dx: number; dy: number; moved: boolean; edit?: number };
-/** A selection box being drawn (world units); `add` keeps what was selected (Shift). */
-type SelectBox = { x0: number; y0: number; x1: number; y1: number; add: boolean };
-type Live = { id: number; item: BoardItem } | { id: number; erase: Set<number> } | { id: number; move: Move } | { id: number; box: SelectBox };
+/** A lasso being drawn (its path, world units); `add` keeps what was selected (Shift). */
+type Lasso = { path: [number, number][]; add: boolean };
+type Live = { id: number; item: BoardItem } | { id: number; erase: Set<number> } | { id: number; move: Move } | { id: number; lasso: Lasso };
 const DRAG_START = 4;
 /** The item moved by (dx, dy). */
 const movedBy = (it: BoardItem, dx: number, dy: number): BoardItem => ({ ...it, points: it.points.map(([x, y, p]) => [x + dx, y + dy, p] as Pt) });
@@ -157,11 +158,14 @@ function Drawing({ full }: { full: boolean }) {
     for (const it of sel) { const b = boundsOf([it]); if (b) ctx.strokeRect(b.minX - pad, b.minY - pad, b.maxX - b.minX + pad * 2, b.maxY - b.minY + pad * 2); }
     const all = sel.length > 1 ? boundsOf(sel) : null;
     if (all) { ctx.setLineDash([]); ctx.lineWidth = 1.5 / v.zoom; ctx.strokeRect(all.minX - pad * 2, all.minY - pad * 2, all.maxX - all.minX + pad * 4, all.maxY - all.minY + pad * 4); }
-    if (l && "box" in l) {
-      const b = l.box, x = Math.min(b.x0, b.x1), y = Math.min(b.y0, b.y1), w = Math.abs(b.x1 - b.x0), h = Math.abs(b.y1 - b.y0);
-      ctx.setLineDash([5 / v.zoom, 4 / v.zoom]); ctx.lineWidth = 1 / v.zoom;
-      ctx.globalAlpha = 0.08; ctx.fillStyle = accent; ctx.fillRect(x, y, w, h);
-      ctx.globalAlpha = 1; ctx.strokeRect(x, y, w, h);
+    if (l && "lasso" in l && l.lasso.path.length > 1) {
+      const path = l.lasso.path;
+      ctx.beginPath();
+      ctx.moveTo(path[0][0], path[0][1]);
+      for (const [x, y] of path.slice(1)) ctx.lineTo(x, y);
+      ctx.closePath();
+      ctx.globalAlpha = 0.08; ctx.fillStyle = accent; ctx.fill();
+      ctx.globalAlpha = 1; ctx.setLineDash([5 / v.zoom, 4 / v.zoom]); ctx.lineWidth = 1.2 / v.zoom; ctx.stroke();
     }
     ctx.restore();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -295,9 +299,9 @@ function Drawing({ full }: { full: boolean }) {
     if (tool === "select") {
       e.preventDefault();
       const [wx, wy] = toWorld(viewRef.current, cx, cy), index = itemAt(wx, wy), sel = selRef.current;
-      if (index < 0) {   // empty board: a selection box (Shift keeps what is selected)
+      if (index < 0) {   // empty board: a free-hand lasso (Shift keeps what is selected)
         if (!e.shiftKey) select([]);
-        live.current = { id: e.pointerId, box: { x0: wx, y0: wy, x1: wx, y1: wy, add: e.shiftKey } };
+        live.current = { id: e.pointerId, lasso: { path: [[wx, wy]], add: e.shiftKey } };
         present();
         return;
       }
@@ -341,7 +345,16 @@ function Drawing({ full }: { full: boolean }) {
       }
       return;
     }
-    if ("box" in l) { const [wx, wy] = toWorld(viewRef.current, cx, cy); l.box.x1 = wx; l.box.y1 = wy; present(); return; }
+    if ("lasso" in l) {
+      const path = l.lasso.path, z = viewRef.current.zoom;
+      const events: (PointerEvent | React.PointerEvent)[] = (e.nativeEvent as PointerEvent).getCoalescedEvents?.() ?? [];
+      for (const ev of events.length ? events : [e]) {
+        const [x, y] = local(ev), [wx, wy] = toWorld(viewRef.current, x, y), last = path[path.length - 1];
+        if (path.length < MAX_POINTS && Math.hypot(wx - last[0], wy - last[1]) >= 2 / z) path.push([wx, wy]);
+      }
+      present();
+      return;
+    }
     if ("move" in l) {
       const m = l.move, z = viewRef.current.zoom;
       if (!m.moved && Math.hypot(cx - m.sx, cy - m.sy) < DRAG_START) return;
@@ -373,9 +386,9 @@ function Drawing({ full }: { full: boolean }) {
     if (!l || l.id !== e.pointerId) return;
     live.current = null;
     if ("erase" in l) { if (l.erase.size) commit(itemsRef.current.filter((_, i) => !l.erase.has(i))); else present(); return; }
-    if ("box" in l) {
-      const b = l.box, caught = itemsInBox(itemsRef.current, b.x0, b.y0, b.x1, b.y1);
-      select(b.add ? [...new Set([...selRef.current, ...caught])] : caught);
+    if ("lasso" in l) {
+      const caught = itemsInLasso(itemsRef.current, l.lasso.path);
+      select(l.lasso.add ? [...new Set([...selRef.current, ...caught])] : caught);
       present();
       return;
     }

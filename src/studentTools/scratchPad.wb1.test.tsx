@@ -4,7 +4,7 @@ import { render, cleanup, screen, fireEvent, within, waitFor } from "@testing-li
 import StudentToolDock from "./StudentToolDock";
 import * as exportMod from "./drawingExport";
 import * as board from "./scratchBoard";
-import { boundsOf, fitView, hits, isRtlText, itemsInBox, outline, paperStyle, pictureName, textBox, zoomAt, type BoardItem } from "./scratchBoard";
+import { boundsOf, fitView, hits, isRtlText, itemsInLasso, outline, paperStyle, pictureName, textBox, zoomAt, type BoardItem } from "./scratchBoard";
 
 // Whiteboard (owner request: «اجعل امكانية تكبيرها لكل الشاشة … متطورة كتابيا مثل Microsoft Whiteboard … واسمح بحفظ ما اكتب للحاسوب
 // ك png») — the scratch pad's board: full screen, tools, stroke eraser, undo / redo, zoom, palm rejection and «حفظ PNG».
@@ -77,12 +77,18 @@ describe("WB2 — text on the board: geometry", () => {
   });
 });
 
-describe("WB4 — a selection box: geometry", () => {
-  it("catches every item its box meets, in either drag direction; never a partial-eraser mark", () => {
-    const items = [ink([[0, 0], [50, 0]]), ink([[200, 200], [260, 200]]), ink([[10, 0], [40, 0]], "eraser")];
-    expect(itemsInBox(items, -10, -10, 60, 20)).toEqual([0]);
-    expect(itemsInBox(items, 300, 300, 30, -5)).toEqual([0, 1]);
-    expect(itemsInBox(items, 100, 100, 150, 150)).toEqual([]);
+describe("WB5 — the lasso: geometry", () => {
+  const around = (x0: number, y0: number, x1: number, y1: number): [number, number][] => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+  it("takes what is mostly inside the loop, in any shape; a graze is not enough; never a partial-eraser mark", () => {
+    const a = ink([[0, 0], [50, 0]]), b = ink([[200, 200], [260, 200]]), mark = ink([[10, 0], [40, 0]], "eraser");
+    expect(itemsInLasso([a, b, mark], around(-10, -10, 60, 20))).toEqual([0]);
+    expect(itemsInLasso([a, b], around(-10, -10, 300, 300))).toEqual([0, 1]);
+    expect(itemsInLasso([a], around(-10, -10, 10, 10))).toEqual([]);          // only the stroke's first fifth is inside
+    expect(itemsInLasso([a], around(-10, -10, 30, 10))).toEqual([0]);         // more than half
+    // an L-shaped loop: what lies in the L is taken, what lies in its missing corner is not
+    const L: [number, number][] = [[0, 0], [100, 0], [100, 40], [40, 40], [40, 100], [0, 100]];
+    expect(itemsInLasso([ink([[10, 10], [30, 10]]), ink([[60, 60], [90, 60]])], L)).toEqual([0]);
+    expect(itemsInLasso([a], [[0, 0], [5, 5]])).toEqual([]);                  // under three points: no loop
   });
 });
 
@@ -319,6 +325,11 @@ describe("WB1 — the scratch pad as a whiteboard", () => {
     fireEvent.pointerMove(canvas, { pointerId: id, buttons: 1, clientX: to[0], clientY: to[1] });
     fireEvent.pointerUp(canvas, { pointerId: id, clientX: to[0], clientY: to[1] });
   };
+  const lasso = (canvas: HTMLElement, id: number, path: [number, number][], extra: Record<string, unknown> = {}) => {
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: id, clientX: path[0][0], clientY: path[0][1], ...extra });
+    for (const [x, y] of path.slice(1)) fireEvent.pointerMove(canvas, { pointerId: id, buttons: 1, clientX: x, clientY: y, ...extra });
+    fireEvent.pointerUp(canvas, { pointerId: id, clientX: path[path.length - 1][0], clientY: path[path.length - 1][1], ...extra });
+  };
   const selectionOf = (panel: HTMLElement) => within(panel).queryByTestId("scratch-selection")?.textContent ?? "";
   /** Which of the two test strokes the stroke eraser finds at a point (to see where they are now). */
   function strokesAt(panel: HTMLElement, canvas: HTMLElement, x: number, y: number) {
@@ -348,14 +359,14 @@ describe("WB1 — the scratch pad as a whiteboard", () => {
     at(canvas, 5, 500, 300);
     expect(selectionOf(panel)).toBe("");
   });
-  it("WB4 — a selection box takes several; Shift+click adds / removes one; the group moves together", () => {
+  it("WB5 — a lasso takes several; Shift+click adds / removes one; the group moves together", () => {
     const panel = openPad();
     const canvas = within(panel).getByTestId("scratch-canvas");
     stroke(canvas, 1, [10, 20], [100, 20]);
     fireEvent.click(within(panel).getByRole("button", { name: "مستطيل" }));
     stroke(canvas, 2, [10, 60], [100, 120]);
     fireEvent.click(within(panel).getByRole("button", { name: "تحديد" }));
-    drag(canvas, 3, [0, 0], [120, 130]);
+    lasso(canvas, 3, [[0, 0], [130, 0], [130, 140], [0, 140], [0, 5]]);    // a free-hand loop round both
     expect(selectionOf(panel)).toMatch(/محدد: 2/);
     at(canvas, 4, 50, 20, { shiftKey: true });
     expect(selectionOf(panel)).toMatch(/محدد: 1/);
@@ -405,5 +416,20 @@ describe("WB1 — the scratch pad as a whiteboard", () => {
     expect(count(panel)).toBe("عدد الخطوط: 1");
     fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));
     expect(count(panel)).not.toMatch(/عدد الخطوط/);
+  });
+  it("WB5 — a lasso round one item leaves its neighbour; Shift+lasso adds to the selection", () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    stroke(canvas, 1, [10, 20], [100, 20]);
+    stroke(canvas, 2, [200, 20], [300, 20]);
+    stroke(canvas, 3, [10, 200], [100, 200]);
+    fireEvent.click(within(panel).getByRole("button", { name: "تحديد" }));
+    // a loop round the first stroke that brushes the start of the second: only the first
+    lasso(canvas, 4, [[0, 0], [215, 0], [215, 40], [0, 40], [0, 2]]);
+    expect(selectionOf(panel)).toMatch(/محدد: 1/);
+    lasso(canvas, 5, [[0, 180], [120, 180], [120, 220], [0, 220], [0, 182]], { shiftKey: true });
+    expect(selectionOf(panel)).toMatch(/محدد: 2/);
+    lasso(canvas, 6, [[400, 400], [500, 400], [500, 500], [400, 500]]);        // a loop round nothing clears it
+    expect(selectionOf(panel)).toBe("");
   });
 });

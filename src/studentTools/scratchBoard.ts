@@ -126,11 +126,38 @@ export function boundsOf(items: readonly BoardItem[]): Box | null {
 
 /** Does the box touch / overlap another? */
 export const boxesMeet = (a: Box, b: Box) => a.minX <= b.maxX && a.maxX >= b.minX && a.minY <= b.maxY && a.maxY >= b.minY;
-/** The items a selection box (two corners, world units) catches: every visible item whose box meets it (erasers are never selected). */
-export function itemsInBox(items: readonly BoardItem[], x0: number, y0: number, x1: number, y1: number): number[] {
-  const sel = { minX: Math.min(x0, x1), minY: Math.min(y0, y1), maxX: Math.max(x0, x1), maxY: Math.max(y0, y1) };
+/** Is the point inside the closed polygon? (even-odd rule) */
+export function insidePolygon(x: number, y: number, poly: readonly (readonly [number, number])[]): boolean {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i], [xj, yj] = poly[j];
+    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+/** The item's outline with a point at least every `step` world units (so a long straight side counts as much as a curve). */
+function samples(it: BoardItem, step = 6): [number, number][] {
+  const line = outline(it);
+  if (line.length < 2) return line;
+  const out: [number, number][] = [line[0]];
+  for (let i = 1; i < line.length; i++) {
+    const [ax, ay] = line[i - 1], [bx, by] = line[i], n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / step));
+    for (let k = 1; k <= n; k++) out.push([ax + ((bx - ax) * k) / n, ay + ((by - ay) * k) / n]);
+  }
+  return out;
+}
+/**
+ * The items a free-hand lasso (its path, world units, closed back to its start) catches: every stroke, shape or text at least half of
+ * whose outline lies inside the loop — a lasso that only grazes a neighbour does not take it. Partial-eraser marks are never selected.
+ */
+export function itemsInLasso(items: readonly BoardItem[], path: readonly (readonly [number, number])[]): number[] {
+  if (path.length < 3) return [];
   const out: number[] = [];
-  items.forEach((it, i) => { const b = boundsOf([it]); if (b && boxesMeet(b, sel)) out.push(i); });
+  items.forEach((it, i) => {
+    if (it.kind === "eraser") return;
+    const pts = samples(it);
+    if (pts.length && pts.filter(([x, y]) => insidePolygon(x, y, path)).length * 2 >= pts.length) out.push(i);
+  });
   return out;
 }
 
