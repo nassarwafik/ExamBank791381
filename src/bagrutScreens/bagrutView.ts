@@ -128,6 +128,19 @@ export function sheetColumns(c: CompiledRules, subjectId: string, seen: Set<stri
     return [...sheetColumns(c, col.subjectId, seen).map(inner => ({ ...inner, via: inner.via || col.subjectId })), col];
   });
 }
+/**
+ * BGR16: the part of its subject a questionnaire's name names — the name without the words it shares with the subject's name (from
+ * the start), its «(…)» note and its units note. "" when nothing is left but a number: then the column is headed by its kind.
+ */
+export function partName(questionnaire: string, subject: string): string {
+  const words = questionnaire.replace(/\s*\([^)]*\)\s*/g, " ").trim().split(/\s+/);
+  const own = subject.trim().split(/\s+/);
+  let i = 0;
+  while (i < words.length && i < own.length && words[i] === own[i]) i++;
+  // a units note («- 5 יח"ל») and a dash left at either end say nothing about the part
+  const left = words.slice(i).join(" ").replace(/-?\s*\d+\s*יח"ל/g, "").replace(/^[\s\-–]+|[\s\-–]+$/g, "");
+  return /^[\d\s'"]*$/.test(left) ? "" : left;
+}
 /** Every questionnaire a subject's final waits for, through the subjects it is built on. */
 export function questionnairesOf(c: CompiledRules, subjectId: string, seen: Set<string> = new Set()): string[] {
   const subject = c.subject.get(subjectId);

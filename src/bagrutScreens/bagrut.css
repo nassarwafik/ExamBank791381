@@ -164,4 +164,4 @@
 .eb-bg-track-row{ border:1px solid var(--eb-line); border-radius:var(--eb-r); margin-block-end:var(--eb-space-3); }
 /* BGR15 — one subject of the sheet at a time; a short column head (the full name is its title) */
 .eb-bg-subject-pick{ display:flex; flex-wrap:wrap; gap:var(--eb-space-2); margin-block-end:var(--eb-space-3); }
-.eb-bg-head{ cursor:help; white-space:nowrap; }
+.eb-bg-head{ cursor:help; }
