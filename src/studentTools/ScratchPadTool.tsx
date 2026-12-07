@@ -2,7 +2,8 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type 
 import type { ScratchPadToolV1 } from "./studentToolsSpec";
 import { backgroundOf, download } from "./drawingExport";
 import {
-  COLORS, INK, PAPERS, TEXT_LINE, WIDTHS, boardPicture, boundsOf, itemsInLasso, clampZoom, drawItem, drawItems, fitView, hits, isRtlText, isShape, measureText, paperStyle,
+  COLORS, IMAGE_MAX_BYTES, INK, PAPERS, SCALE_MAX_SIDE, SCALE_MIN_SIDE, TEXT_LINE, WIDTHS, boardPicture, boundsOf, itemsInLasso, onImageLoaded, readImageFile,
+  scaledBy, clampZoom, drawItem, drawItems, fitView, hits, isRtlText, isShape, measureText, paperStyle,
   pictureName, textSize, toWorld, zoomAt,
   type BoardItem, type BoardTool, type ItemKind, type Paper, type Pt, type View
 } from "./scratchBoard";
@@ -22,8 +23,14 @@ import {
 //     moves it (one undo step);
 //   • «تحديد» (V): a click selects a stroke, shape or text (Shift adds / removes), a drag on empty board draws a free-hand lasso (it takes what
 //     is mostly inside it); a drag
-//     on the selection moves it (one undo step); Delete removes it, a colour or width recolours / resizes it, the arrow keys nudge it,
+//     on the selection (anywhere inside its frame) moves it (one undo step); Delete removes it, a colour or width recolours / resizes it, the arrow keys nudge it,
 //     Ctrl+A selects everything, Esc clears the selection;
+//   • copy / paste of the selection (on this board only, never the system clipboard): «نسخ» / «لصق» / «تكرار», Ctrl+C / Ctrl+X /
+//     Ctrl+V / Ctrl+D — a paste lands a little lower and to the side each time, and is selected;
+//   • «تكبير المحدد» / «تصغير المحدد» (or + / −): the selection grows or shrinks about its centre, lines and texts with it;
+//   • a picture on the board: Ctrl+V of an image copied on this device (the paste event, read only when the learner pastes), a picture
+//     file dropped on the board, or «إدراج صورة». It is read here, scaled down if large, and never sent; it is then selected, to move,
+//     resize, copy or delete like any item, and it is in the saved PNG;
 //   • undo / redo (Ctrl+Z / Ctrl+Y), paper (plain, grid, lines, dots);
 //   • «حفظ PNG»: the drawing saved as a picture to THIS computer's downloads — never sent anywhere.
 
@@ -102,6 +109,14 @@ function Drawing({ full }: { full: boolean }) {
   const [edit, setEdit] = useState<TextEdit | null>(null);
   const [selected, setSelected] = useState<readonly number[]>([]);
   const selRef = useRef<readonly number[]>(selected);
+  // the board's own clipboard: copies of the items, and how many times they were pasted (each paste lands a step further)
+  const clip = useRef<{ items: BoardItem[]; pastes: number } | null>(null);
+  const [hasClip, setHasClip] = useState(false);
+  const pasted = useRef(false);   // a paste event handled this Ctrl+V (so the board's own paste does not run as well)
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [notice, setNotice] = useState("");
+  const [loaded, setLoaded] = useState(0);   // bumped when a picture finishes loading: the board is drawn again
+  useEffect(() => onImageLoaded(() => setLoaded(n => n + 1)), []);
   const editRef = useRef<TextEdit | null>(null);
   const editKey = useRef(0);
   const textRef = useRef<HTMLTextAreaElement>(null);
@@ -178,7 +193,7 @@ function Drawing({ full }: { full: boolean }) {
     const hidden = edit?.index ?? -1;
     if (cacheRef.current && !paintCache(cacheRef.current, c, hidden < 0 ? items : items.filter((_, i) => i !== hidden), view, dpr, inkColor())) cacheRef.current = null;
     present();
-  }, [items, view, size, dpr, present, edit?.index, selected]);
+  }, [items, view, size, dpr, present, edit?.index, selected, loaded]);
 
   /** A new board state, one undo step. The selection is cleared (its indexes would no longer be right) unless `keep` is given. */
   const commit = (next: BoardItem[], keep?: readonly number[]) => {
@@ -241,11 +256,71 @@ function Drawing({ full }: { full: boolean }) {
     const sel = selRef.current;
     if (!sel.length || tool !== "select") return;
     commit(itemsRef.current.map((it, i) => {
-      if (!sel.includes(i) || it.kind === "eraser") return it;
+      if (!sel.includes(i) || it.kind === "eraser" || it.kind === "image") return it;
       const next = { ...it, ...change };
       if (it.kind === "text" && change.width !== undefined) { next.size = textSize(change.width); next.tw = measureText(it.text ?? "", next.size, it.font || fontOf()); }
       return next;
     }), sel);
+  };
+  const PASTE_STEP = 20;   // world units between successive pastes
+  const copySelected = (cut = false) => {
+    const sel = selRef.current, list = itemsRef.current;
+    if (!sel.length) return false;
+    clip.current = { items: sel.map(i => movedBy(list[i], 0, 0)), pastes: cut ? -1 : 0 };   // a cut pastes back in place first
+    setHasClip(true);
+    if (cut) removeSelected();
+    return true;
+  };
+  const paste = () => {
+    const c = clip.current, list = itemsRef.current;
+    if (!c || !c.items.length || list.length + c.items.length > MAX_STROKES) return;
+    c.pastes += 1;
+    const d = c.pastes * PASTE_STEP;
+    if (tool !== "select") { placeText(); setTool("select"); }
+    commit([...list, ...c.items.map(it => movedBy(it, d, d))], c.items.map((_, k) => list.length + k));
+  };
+  const duplicate = () => { if (copySelected()) paste(); };
+  /** Puts a picture file on the board, centred on (wx, wy) or on the middle of what is shown, at most 480 × 360 on screen; selected. */
+  const insertImage = async (file: File, at?: [number, number]) => {
+    if (!file.type.startsWith("image/")) { setNotice("هذا الملف ليس صورة."); return; }
+    if (file.size > IMAGE_MAX_BYTES) { setNotice("الصورة أكبر من 15 ميغابايت."); return; }
+    if (itemsRef.current.length >= MAX_STROKES) return;
+    setSaveState(""); setNotice("جارٍ إدراج الصورة…");
+    let pic: { src: string; w: number; h: number };
+    try { pic = await readImageFile(file); } catch { setNotice("تعذّر قراءة الصورة في هذا المتصفح."); return; }
+    const v = viewRef.current, k = Math.min(1, 480 / v.zoom / pic.w, 360 / v.zoom / pic.h), w = pic.w * k, h = pic.h * k;
+    const [cx, cy] = at ?? toWorld(v, size.w / 2, size.h / 2);
+    const list = itemsRef.current;
+    placeText();
+    setTool("select");
+    commit([...list, { kind: "image", color: INK, width: 1, points: [[cx - w / 2, cy - h / 2, -1], [cx + w / 2, cy + h / 2, -1]], src: pic.src }], [list.length]);
+    setNotice("أُدرجت الصورة: اسحبها لتحريكها، أو كبّرها وصغّرها من أزرار المحدد.");
+  };
+  const imageFiles = (data: DataTransfer | null) => [...(data?.files ?? [])].filter(f => f.type.startsWith("image/"));
+  /** Ctrl+V: a picture copied on this device wins; otherwise the board's own copy. Never in the notes or the text box. */
+  const onPaste = (e: React.ClipboardEvent) => {
+    if ((e.target as HTMLElement).closest("textarea, input, select")) return;
+    const files = imageFiles(e.clipboardData);
+    if (files.length) { e.preventDefault(); pasted.current = true; void insertImage(files[0]); return; }
+    if (clip.current) { e.preventDefault(); pasted.current = true; paste(); }
+  };
+  const onDragOver = (e: React.DragEvent) => { if ([...(e.dataTransfer?.types ?? [])].includes("Files")) { e.preventDefault(); e.dataTransfer.dropEffect = "copy"; } };
+  const onDrop = (e: React.DragEvent) => {
+    const files = imageFiles(e.dataTransfer);
+    if (!files.length) return;
+    e.preventDefault();
+    const [x, y] = local(e);
+    void insertImage(files[0], Number.isFinite(x) && Number.isFinite(y) ? toWorld(viewRef.current, x, y) : undefined);   // no position: the middle
+  };
+  /** The selection scaled by `k` about its centre (one undo step); refused when it would become tiny or huge. */
+  const scaleSelected = (k: number) => {
+    const sel = selRef.current, list = itemsRef.current;
+    const b = boundsOf(sel.map(i => list[i]).filter(Boolean));
+    if (!sel.length || !b) return;
+    const side = Math.max(b.maxX - b.minX, b.maxY - b.minY) * k;
+    if (side < SCALE_MIN_SIDE || side > SCALE_MAX_SIDE) return;
+    const cx = (b.minX + b.maxX) / 2, cy = (b.minY + b.maxY) / 2;
+    commit(list.map((it, i) => (sel.includes(i) && it.kind !== "eraser" ? scaledBy(it, k, cx, cy) : it)), sel);
   };
   const chooseTool = (t: BoardTool) => { if (t !== "select") select([]); if (t !== "text") placeText(); if (canvasRef.current) canvasRef.current.style.cursor = ""; setTool(t); };
   const chooseColor = (c: string) => { setColor(c); if (editRef.current) openEdit({ ...editRef.current, color: c }); restyleSelected({ color: c }); };
@@ -270,6 +345,7 @@ function Drawing({ full }: { full: boolean }) {
   };
 
   const onPointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (tool !== "text") e.currentTarget.focus?.({ preventScroll: true });   // so Ctrl+V / the keys reach the board
     const [cx, cy] = local(e);
     const isTouch = e.pointerType === "touch";
     if (e.pointerType === "pen" && !stylusSeen.current) { stylusSeen.current = true; setFingerMoves(true); }
@@ -299,6 +375,13 @@ function Drawing({ full }: { full: boolean }) {
     if (tool === "select") {
       e.preventDefault();
       const [wx, wy] = toWorld(viewRef.current, cx, cy), index = itemAt(wx, wy), sel = selRef.current;
+      // a press anywhere inside the selection's frame (also between the lines of an outline) moves the selection
+      const frame = !e.shiftKey && index < 0 && sel.length ? boundsOf(sel.map(i => itemsRef.current[i]).filter(Boolean)) : null;
+      const pad = 8 / viewRef.current.zoom;
+      if (frame && wx >= frame.minX - pad && wx <= frame.maxX + pad && wy >= frame.minY - pad && wy <= frame.maxY + pad) {
+        live.current = { id: e.pointerId, move: { indices: [...sel], sx: cx, sy: cy, dx: 0, dy: 0, moved: false } };
+        return;
+      }
       if (index < 0) {   // empty board: a free-hand lasso (Shift keeps what is selected)
         if (!e.shiftKey) select([]);
         live.current = { id: e.pointerId, lasso: { path: [[wx, wy]], add: e.shiftKey } };
@@ -427,10 +510,20 @@ function Drawing({ full }: { full: boolean }) {
     const k = e.key.toLowerCase();
     if ((e.ctrlKey || e.metaKey) && k === "z") { e.preventDefault(); if (e.shiftKey) redo(); else undo(); return; }
     if ((e.ctrlKey || e.metaKey) && k === "y") { e.preventDefault(); redo(); return; }
+    if ((e.ctrlKey || e.metaKey) && (k === "c" || k === "x") && selRef.current.length) { e.preventDefault(); copySelected(k === "x"); return; }
+    if ((e.ctrlKey || e.metaKey) && k === "v") {
+      // the browser's paste event follows this key (with a picture copied on this device, if any); if none comes, the board's own copy
+      pasted.current = false;
+      if (clip.current) setTimeout(() => { if (!pasted.current) paste(); }, 0);
+      return;
+    }
+    if ((e.ctrlKey || e.metaKey) && k === "d" && selRef.current.length) { e.preventDefault(); duplicate(); return; }
     if ((e.ctrlKey || e.metaKey) && k === "a") { e.preventDefault(); chooseTool("select"); select(itemsRef.current.flatMap((it, i) => (it.kind === "eraser" ? [] : [i]))); return; }
     if (selRef.current.length) {
       if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); removeSelected(); return; }
       if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); select([]); return; }
+      if (!e.ctrlKey && !e.metaKey && (e.key === "+" || e.key === "=")) { e.preventDefault(); scaleSelected(1.25); return; }
+      if (!e.ctrlKey && !e.metaKey && e.key === "-") { e.preventDefault(); scaleSelected(0.8); return; }
       const step = e.shiftKey ? 10 : 1, arrows: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
       if (arrows[e.key]) { e.preventDefault(); nudgeSelected(arrows[e.key][0] / viewRef.current.zoom, arrows[e.key][1] / viewRef.current.zoom); return; }
     }
@@ -456,7 +549,7 @@ function Drawing({ full }: { full: boolean }) {
   const shapeTool = tool !== "pan" && tool !== "eraser" && tool !== "strokeEraser";
   const empty = !items.length;
   return (
-    <div className={"stt-draw stt-board" + (full ? " is-full" : "")} onKeyDown={onKeyDown} onKeyUp={onKeyUp}>
+    <div className={"stt-draw stt-board" + (full ? " is-full" : "")} onKeyDown={onKeyDown} onKeyUp={onKeyUp} onPaste={onPaste} onDragOver={onDragOver} onDrop={onDrop}>
       <div className="stt-board-bar" role="toolbar" aria-label="أدوات الرسم"
         onMouseDown={e => { if (editRef.current && (e.target as HTMLElement).closest(".stt-swatch, .stt-width")) e.preventDefault(); }}>
         <div className="stt-board-group" role="group" aria-label="الأداة">
@@ -476,6 +569,15 @@ function Drawing({ full }: { full: boolean }) {
             <button key={w.id} type="button" className={"stt-board-btn stt-width" + (width === w.id ? " is-on" : "")} aria-pressed={width === w.id} aria-label={w.label} title={w.label}
               onClick={() => chooseWidth(w.id)}><span style={{ width: 4 + w.id * 1.5, height: 4 + w.id * 1.5 }} /></button>
           ))}
+        </div>
+        <div className="stt-board-group" role="group" aria-label="العناصر المحددة">
+          <button type="button" className="stt-board-btn" onClick={() => fileRef.current?.click()} aria-label="إدراج صورة" title="إدراج صورة من هذا الحاسوب (أو الصق صورة بـ Ctrl+V، أو اسحبها إلى اللوح)">{svg(<><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="9" cy="10" r="1.8" /><path d="M21 16l-5-5-8 8" /></>)}</button>
+          <input ref={fileRef} type="file" accept="image/*" hidden data-testid="scratch-image-file" onChange={e => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void insertImage(f); }} />
+          <button type="button" className="stt-board-btn" onClick={() => copySelected()} disabled={!selected.length} aria-label="نسخ" title="نسخ المحدد (Ctrl+C)">{svg(<><rect x="8" y="8" width="12" height="12" rx="1.5" /><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8" /></>)}</button>
+          <button type="button" className="stt-board-btn" onClick={paste} disabled={!hasClip} aria-label="لصق" title="لصق (Ctrl+V)">{svg(<><path d="M9 4h6v3H9z" /><path d="M15 5.5h2.5A1.5 1.5 0 0 1 19 7v12.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5V7a1.5 1.5 0 0 1 1.5-1.5H9" /></>)}</button>
+          <button type="button" className="stt-board-btn" onClick={duplicate} disabled={!selected.length} aria-label="تكرار" title="تكرار المحدد (Ctrl+D)">{svg(<><rect x="4" y="4" width="11" height="11" rx="1.5" /><rect x="9" y="9" width="11" height="11" rx="1.5" /><path d="M14.5 12.5v4m-2-2h4" /></>)}</button>
+          <button type="button" className="stt-board-btn" onClick={() => scaleSelected(1.25)} disabled={!selected.length} aria-label="تكبير المحدد" title="تكبير المحدد (+)">{svg(<><path d="M4 9V4h5" /><path d="M4 4l6 6" /><path d="M20 15v5h-5" /><path d="M20 20l-6-6" /></>)}</button>
+          <button type="button" className="stt-board-btn" onClick={() => scaleSelected(0.8)} disabled={!selected.length} aria-label="تصغير المحدد" title="تصغير المحدد (−)">{svg(<><path d="M10 5v5H5" /><path d="M10 10L4 4" /><path d="M14 19v-5h5" /><path d="M14 14l6 6" /></>)}</button>
         </div>
         <div className="stt-board-group" role="group" aria-label="التحرير">
           <button type="button" className="stt-board-btn" onClick={undo} disabled={!past.length} aria-label="تراجع" title="تراجع (Ctrl+Z)">{svg(<><path d="M9 14L4 9l5-5" /><path d="M4 9h11a5 5 0 0 1 0 10h-3" /></>)}</button>
@@ -521,9 +623,9 @@ function Drawing({ full }: { full: boolean }) {
         })()}
       </div>
       <p className="stt-hint stt-board-foot">
-        {selected.length > 0 && <span data-testid="scratch-selection">محدد: {selected.length} — اسحبه لتحريكه، أو Delete لحذفه. </span>}
+        {selected.length > 0 && <span data-testid="scratch-selection">محدد: {selected.length} — اسحبه لتحريكه، + / − لتكبيره أو تصغيره، Ctrl+C / Ctrl+V للنسخ واللصق، Delete لحذفه. </span>}
         <span data-testid="scratch-strokes">{items.length ? "عدد الخطوط: " + items.length : "ارسم بالقلم الإلكتروني أو الفأرة أو الإصبع. Ctrl + العجلة للتكبير، وإصبعان أو المسافة للتحريك."}</span>
-        <span role="status">{saveState ? " — " + SAID[saveState] : ""}</span>
+        <span role="status">{saveState ? " — " + SAID[saveState] : notice ? " — " + notice : ""}</span>
       </p>
     </div>
   );

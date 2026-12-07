@@ -5,12 +5,14 @@
  */
 
 export type BoardTool = "select" | "pen" | "highlighter" | "eraser" | "strokeEraser" | "line" | "arrow" | "rect" | "ellipse" | "text" | "pan";
-export type ItemKind = "pen" | "highlighter" | "eraser" | "line" | "arrow" | "rect" | "ellipse" | "text";
+export type ItemKind = "pen" | "highlighter" | "eraser" | "line" | "arrow" | "rect" | "ellipse" | "text" | "image";
 /** x, y in world units; p = pen pressure 0..1, or -1 when the device reports none (mouse, finger). */
 export type Pt = [number, number, number];
 /** A text item: `points[0]` is where it starts (its top, and its right edge in Arabic / its left edge in Latin), `size` its letters'
  *  height in world units, `tw` its widest line as measured when written, `font` the family it was written in. */
-export type BoardItem = { kind: ItemKind; color: string; width: number; points: Pt[]; text?: string; size?: number; tw?: number; font?: string };
+export type BoardItem = { kind: ItemKind; color: string; width: number; points: Pt[]; text?: string; size?: number; tw?: number; font?: string;
+  /** An image: its picture as a data: URL (read on this device; never sent). `points` are its top-left and bottom-right corners. */
+  src?: string };
 export type View = { x: number; y: number; zoom: number };
 export type Paper = "plain" | "grid" | "lines" | "dots";
 
@@ -55,6 +57,55 @@ export function measureText(text: string, size: number, font: string): number {
   return Math.max(...lines.map(l => measurer!.measureText(l).width));
 }
 
+// ── images ──
+const images = new Map<string, HTMLImageElement>();
+const imageListeners = new Set<() => void>();
+/** The decoded picture of an image item (null until it has loaded; the board is told to repaint when it does). */
+export function imageOf(src: string): HTMLImageElement | null {
+  if (typeof Image === "undefined") return null;
+  let img = images.get(src);
+  if (!img) {
+    img = new Image();
+    img.onload = () => imageListeners.forEach(f => f());
+    img.src = src;
+    images.set(src, img);
+  }
+  return img.complete && img.naturalWidth > 0 ? img : null;
+}
+/** Called whenever a picture finishes loading (to repaint). Returns the unsubscribe. */
+export function onImageLoaded(f: () => void): () => void { imageListeners.add(f); return () => { imageListeners.delete(f); }; }
+/** Waits (at most `ms`) for every picture of these items to be ready — before the board is saved as PNG. */
+export async function imagesReady(items: readonly BoardItem[], ms = 4000): Promise<void> {
+  const pending = items.filter(it => it.kind === "image" && it.src).map(it => { imageOf(it.src!); return images.get(it.src!); })
+    .filter((img): img is HTMLImageElement => !!img && !(img.complete && img.naturalWidth > 0));
+  if (!pending.length) return;
+  await Promise.race([Promise.all(pending.map(img => img.decode().catch(() => undefined))), new Promise(res => setTimeout(res, ms))]);
+}
+export const IMAGE_MAX_BYTES = 15 * 1024 * 1024;   // a file larger than this is refused
+const IMAGE_MAX_SIDE = 1600;                        // a larger picture is scaled down when it is read (memory)
+/**
+ * Reads an image file chosen, dropped or pasted on THIS device into a data: URL with its size, scaled down to at most 1600 px a side.
+ * Rejects what is not a picture the browser can decode. Nothing is sent anywhere.
+ */
+export async function readImageFile(file: File): Promise<{ src: string; w: number; h: number }> {
+  if (!file.type.startsWith("image/")) throw new Error("not an image");
+  const original = await new Promise<string>((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = () => rej(r.error); r.readAsDataURL(file); });
+  const img = new Image();
+  img.src = original;
+  await img.decode();
+  let w = img.naturalWidth, h = img.naturalHeight;
+  if (!w || !h) throw new Error("empty image");
+  if (Math.max(w, h) <= IMAGE_MAX_SIDE) return { src: original, w, h };
+  const k = IMAGE_MAX_SIDE / Math.max(w, h);
+  w = Math.round(w * k); h = Math.round(h * k);
+  const c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  const ctx = c.getContext("2d");
+  if (!ctx) return { src: original, w: img.naturalWidth, h: img.naturalHeight };
+  ctx.drawImage(img, 0, 0, w, h);
+  return { src: c.toDataURL(file.type === "image/jpeg" ? "image/jpeg" : "image/png", 0.92), w, h };
+}
+
 export const isShape = (k: ItemKind) => k === "line" || k === "arrow" || k === "rect" || k === "ellipse";
 export const clampZoom = (z: number) => Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, z));
 
@@ -86,6 +137,7 @@ export function outline(it: BoardItem): [number, number][] {
   const p = it.points;
   if (!p.length) return [];
   if (it.kind === "text") { const b = textBox(it); return [[b.minX, b.minY], [b.maxX, b.minY], [b.maxX, b.maxY], [b.minX, b.maxY], [b.minX, b.minY]]; }
+  if (it.kind === "image") { const a = p[0], b = p[p.length - 1]; return [[a[0], a[1]], [b[0], a[1]], [b[0], b[1]], [a[0], b[1]], [a[0], a[1]]]; }
   if (!isShape(it.kind)) return p.map(q => [q[0], q[1]]);
   const a = p[0], b = p[p.length - 1];
   if (it.kind === "rect") return [[a[0], a[1]], [b[0], a[1]], [b[0], b[1]], [a[0], b[1]], [a[0], a[1]]];
@@ -103,6 +155,10 @@ function segDist(px: number, py: number, ax: number, ay: number, bx: number, by:
 export function hits(it: BoardItem, x: number, y: number, r: number): boolean {
   if (it.kind === "eraser") return false;
   if (it.kind === "text") { const b = textBox(it); return x >= b.minX - r && x <= b.maxX + r && y >= b.minY - r && y <= b.maxY + r; }
+  if (it.kind === "image" && it.points.length) {
+    const a = it.points[0], b = it.points[it.points.length - 1];
+    return x >= Math.min(a[0], b[0]) - r && x <= Math.max(a[0], b[0]) + r && y >= Math.min(a[1], b[1]) - r && y <= Math.max(a[1], b[1]) + r;
+  }
   const line = outline(it), reach = r + paintWidth(it) / 2;
   if (line.length === 1) return Math.hypot(x - line[0][0], y - line[0][1]) <= reach;
   for (let i = 1; i < line.length; i++) if (segDist(x, y, line[i - 1][0], line[i - 1][1], line[i][0], line[i][1]) <= reach) return true;
@@ -115,7 +171,7 @@ export function boundsOf(items: readonly BoardItem[]): Box | null {
   let b: Box | null = null;
   for (const it of items) {
     if (it.kind === "eraser") continue;
-    const w = it.kind === "text" ? 2 : paintWidth(it) / 2 + (it.kind === "arrow" ? it.width * 4 : 0);
+    const w = it.kind === "text" ? 2 : it.kind === "image" ? 0 : paintWidth(it) / 2 + (it.kind === "arrow" ? it.width * 4 : 0);
     for (const [x, y] of outline(it)) {
       if (!b) b = { minX: x - w, minY: y - w, maxX: x + w, maxY: y + w };
       else { b.minX = Math.min(b.minX, x - w); b.minY = Math.min(b.minY, y - w); b.maxX = Math.max(b.maxX, x + w); b.maxY = Math.max(b.maxY, y + w); }
@@ -123,6 +179,19 @@ export function boundsOf(items: readonly BoardItem[]): Box | null {
   }
   return b;
 }
+
+/** The item scaled by `k` about (cx, cy): its points, its line width and, for a text, its letters' size and measured width. */
+export function scaledBy(it: BoardItem, k: number, cx: number, cy: number): BoardItem {
+  const next: BoardItem = { ...it, width: Math.min(60, Math.max(0.5, it.width * k)), points: it.points.map(([x, y, p]) => [cx + (x - cx) * k, cy + (y - cy) * k, p] as Pt) };
+  if (it.kind === "image") next.width = it.width;
+  if (it.kind === "text") {
+    const size = (it.size ?? textSize(it.width)) * k;
+    next.width = it.width; next.size = size; next.tw = it.tw !== undefined ? it.tw * k : undefined;
+  }
+  return next;
+}
+export const SCALE_MIN_SIDE = 4;      // world units: a selection is never shrunk below this
+export const SCALE_MAX_SIDE = 6000;   // …nor grown beyond this
 
 /** Does the box touch / overlap another? */
 export const boxesMeet = (a: Box, b: Box) => a.minX <= b.maxX && a.maxX >= b.minX && a.minY <= b.maxY && a.maxY >= b.minY;
@@ -214,7 +283,12 @@ export function drawItem(ctx: CanvasRenderingContext2D, it: BoardItem, ink: stri
   ctx.strokeStyle = color; ctx.fillStyle = color;
   ctx.lineCap = "round"; ctx.lineJoin = "round";
   ctx.lineWidth = paintWidth(it);
-  if (it.kind === "text") {
+  if (it.kind === "image") {
+    const a = it.points[0], b = it.points[it.points.length - 1], img = it.src ? imageOf(it.src) : null;
+    const x = Math.min(a[0], b[0]), y = Math.min(a[1], b[1]), w = Math.abs(b[0] - a[0]), h = Math.abs(b[1] - a[1]);
+    if (img) ctx.drawImage(img, x, y, w, h);
+    else { ctx.globalAlpha = 0.35; ctx.lineWidth = 1; ctx.setLineDash([6, 4]); ctx.strokeRect(x, y, w, h); }   // still loading
+  } else if (it.kind === "text") {
     const size = it.size ?? textSize(it.width), rtl = isRtlText(it.text ?? ""), [x, y] = it.points[0];
     ctx.font = size + "px " + (it.font || "sans-serif");
     ctx.textBaseline = "top";
@@ -286,6 +360,7 @@ const MAX_SIDE = 8000;   // a canvas side browsers accept everywhere
 export async function boardPicture(items: readonly BoardItem[], opts: { ink: string; background: string; paper: Paper; margin?: number; scale?: number }): Promise<Blob | null> {
   const b = boundsOf(items);
   if (!b || typeof document === "undefined") return null;
+  await imagesReady(items);
   const m = opts.margin ?? 32;
   const box = { minX: b.minX - m, minY: b.minY - m, maxX: b.maxX + m, maxY: b.maxY + m };
   const w = box.maxX - box.minX, h = box.maxY - box.minY;
