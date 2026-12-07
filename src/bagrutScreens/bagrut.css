@@ -150,3 +150,13 @@
 .eb-bg-reports, .eb-bg-report{ display:flex; flex-direction:column; gap:var(--eb-space-3); min-width:0; }
 .eb-bg-exam-students{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px; }
 .eb-bg-exam-students li{ overflow-wrap:anywhere; }
+
+/* BGR13 — «إدخال العلامات في الجدول»: the overview as one sheet, a group of columns per subject (its components, then its final). */
+.eb-bg-scroll.is-sheet{ max-block-size:calc(100vh - 180px); overflow:auto; }
+.eb-bg-table.is-sheet thead{ position:sticky; inset-block-start:0; z-index:2; }
+.eb-bg-table.is-sheet th.eb-bg-group{ border-block-end:2px solid var(--eb-line-2); }
+.eb-bg-table.is-sheet .eb-bg-group-end, .eb-bg-table.is-sheet td.is-final{ border-inline-end:2px solid var(--eb-line-2); }
+.eb-bg-table.is-sheet td.is-none{ background:var(--eb-surface-2); border-inline-end:2px solid var(--eb-line-2); }
+.eb-bg-table.is-sheet .eb-bg-cell.is-edit{ min-width:5.5em; padding:var(--eb-space-1); }
+.eb-bg-table.is-sheet .eb-bg-input{ inline-size:4.25em; }
+.eb-bg-table.is-sheet thead tr + tr th{ white-space:normal; min-inline-size:5.5em; max-inline-size:9em; font-size:var(--eb-fs-13, .8125rem); }

@@ -1,11 +1,11 @@
-import { useMemo, useState, type Dispatch, type KeyboardEvent, type SetStateAction } from "react";
+import { Fragment, useMemo, useState, type Dispatch, type KeyboardEvent, type SetStateAction } from "react";
 import { errorText } from "../userFacingErrors";
 import StatusBadge from "../ui/StatusBadge";
 import type { CompiledRules, StudentGrades } from "../bagrut/engine";
 import { bagrutApi, type BagrutHomeroom, type BagrutScopeRef, type SaveItem, type SaveResult } from "./bagrutApi";
 import { CERTIFICATE_LABEL, CERTIFICATE_TONE, questionnaireCode, questionnaireName, requiredText, subjectCode, subjectName } from "./bagrutText";
 import BagrutClassSubjects from "./BagrutClassSubjects";
-import { draftKey, entryCell, entryColumns, studentDraft, studentTakes, subjectCell, subjectsInUse, weightText, type Drafts } from "./bagrutView";
+import { draftKey, entryCell, entryTakes, sheetColumns, studentDraft, studentTakes, subjectCell, subjectsInUse, weightText, type Drafts, type EntryColumn } from "./bagrutView";
 
 /**
  * BGR5 — «بجروتي+»: the class table (design record §8, §19): close to the sheet the homeroom teacher keeps today.
@@ -20,6 +20,13 @@ import { draftKey, entryCell, entryColumns, studentDraft, studentTakes, subjectC
  * BGR10 — «مواضيع الصف» chooses the class's subjects once for all its students (BagrutClassSubjects.tsx). The overview and the entry
  * views follow each student's own subjects: a subject's entry lists only the students who learn it (or have a grade in it, or have
  * no subject chosen yet), and «كل طلاب الصف» shows the others. The questionnaire numbers are shown beside the names.
+ *
+ * BGR13 — «إدخال العلامات في الجدول» (owner request 2026-12-07, design record §27): the overview itself becomes the sheet. Every subject
+ * of the class opens into its components — a cell per questionnaire (and its magen), its final beside them — for every student at
+ * once, so the homeroom teacher types a whole class without opening a student or a subject. The cells are the SAME drafts as the
+ * subject's entry: one save bar, one save, the same revision checks. A subject a student does not learn is a grey cell, not an input
+ * (a student with no subject chosen yet gets every subject, as in a subject's entry). Tab moves along the student's row, Enter down
+ * the column, Shift+Enter up.
  *
  * A questionnaire that holds several attempts is not edited here: the cell says so and opens the student's card. An emptied cell
  * changes nothing (a grade is removed in the card, by the coordinator). Nothing here writes a zero for a missing grade.
@@ -45,6 +52,7 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
   const [error, setError] = useState("");
   const [refused, setRefused] = useState<Record<string, string>>({});
   const [everyone, setEveryone] = useState(false);
+  const [sheet, setSheet] = useState(false);
   const room = homerooms.find(h => h.classId === classId) || homerooms[0] || null;
   const students = useMemo(() => (room ? room.students : []), [room]);
   const subjects = useMemo(() => (compiled ? subjectsInUse(compiled, students) : []), [compiled, students]);
@@ -67,11 +75,13 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
     onDrafts(next);
     setNotice("");
   }
+  // Enter: the same cell of the next student who has it (a student who does not learn the subject is skipped); Shift+Enter: back up.
   function onKey(e: KeyboardEvent<HTMLInputElement>) {
     if (e.key !== "Enter") return;
     e.preventDefault();
-    const { row, col } = e.currentTarget.dataset;
-    const next = document.querySelector<HTMLInputElement>(`input[data-row="${Number(row) + 1}"][data-col="${col}"]`);
+    const { col } = e.currentTarget.dataset;
+    const same = Array.from(document.querySelectorAll<HTMLInputElement>("input.eb-bg-input[data-col]")).filter(i => i.dataset.col === col);
+    const next = same[same.indexOf(e.currentTarget) + (e.shiftKey ? -1 : 1)];
     if (next) { next.focus(); next.select(); }
   }
 
@@ -98,10 +108,51 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
   }
 
   const entry = compiled !== null && view !== "overview" && view !== CLASS_SUBJECTS && compiled.subject.has(view);
-  const columns = compiled && entry ? entryColumns(compiled, view) : [];
+  const columns = compiled && entry ? sheetColumns(compiled, view) : [];
   // A subject's entry: the students who learn it, have a grade in it, or have no subject chosen yet; «كل طلاب الصف» shows all.
-  const rows = compiled && entry && !everyone ? students.filter(s => s.record.plan.subjects.length === 0 || studentTakes(compiled, s.record, view)) : students;
+  const rows = compiled && entry && !everyone ? students.filter(s => entryTakes(compiled, s.record, view)) : students;
   const codeOf = (code: string) => (code ? <span className="eb-bg-code" dir="ltr">{code}</span> : null);
+  const columnKey = (col: EntryColumn) => (col.via ? col.via + ">" : "") + (col.kind === "questionnaire" ? col.key : "s:" + col.subjectId);
+  const columnHead = (c: CompiledRules, col: EntryColumn) => (
+    <>
+      <bdi>{col.kind === "questionnaire" ? questionnaireName(c, col.key) : "نهائي " + subjectName(c, col.subjectId)}</bdi>
+      {codeOf(col.kind === "questionnaire" ? questionnaireCode(c, col.key) : subjectCode(c, col.subjectId))}
+      <span className="eb-bg-weight">{weightText(col.weightPermille)}{col.via ? <> من <bdi>{subjectName(c, col.via)}</bdi></> : null}</span>
+    </>
+  );
+  /** One component of one student: the cells typed into (exam, and magen where the rule has one), or what stands there. */
+  const componentCell = (c: CompiledRules, s: (typeof students)[number], col: EntryColumn, dataCol: string) => {
+    if (col.kind === "subject") { const source = subjectCell(c, s.record.grades as StudentGrades, col.subjectId); return <td key={columnKey(col)} className={"eb-bg-cell is-" + source.tone}>{source.text}</td>; }
+    const cell = entryCell(c, s.record, col.key);
+    const name = questionnaireName(c, col.key);
+    if (!cell.editable) return <td key={columnKey(col)} className="eb-bg-cell"><span>{cell.shown}</span><button type="button" className="eb-bg-link" onClick={() => onOpenStudent(s.userId)}>{cell.attempts} محاولات: افتح البطاقة</button></td>;
+    const examKey = draftKey(s.userId, col.key), magenKey = draftKey(s.userId, col.key, "magen");
+    const typed = Object.prototype.hasOwnProperty.call(drafts, examKey), typedMagen = Object.prototype.hasOwnProperty.call(drafts, magenKey);
+    return (
+      <td key={columnKey(col)} className={"eb-bg-cell is-edit" + (typed || typedMagen ? " is-dirty" : "") + (invalid.has(examKey) || invalid.has(magenKey) ? " is-invalid" : "")}>
+        <input type="text" className="eb-bg-input" dir="auto" inputMode="text" autoComplete="off" aria-label={"علامة " + s.displayName + " في «" + name + "»"} aria-invalid={invalid.has(examKey) || undefined}
+          data-col={dataCol + ":e"} value={typed ? drafts[examKey] : cell.shown} disabled={busy} onChange={e => type(examKey, e.target.value === cell.shown ? "" : e.target.value)} onKeyDown={onKey} />
+        {col.hasMagen && (
+          <input type="text" className="eb-bg-input is-magen" dir="auto" inputMode="numeric" autoComplete="off" placeholder="مجين" aria-label={"مجين " + s.displayName + " في «" + name + "»"} aria-invalid={invalid.has(magenKey) || undefined}
+            data-col={dataCol + ":m"} value={typedMagen ? drafts[magenKey] : cell.magenShown} disabled={busy} onChange={e => type(magenKey, e.target.value === cell.magenShown ? "" : e.target.value)} onKeyDown={onKey} />
+        )}
+        {(invalid.has(examKey) || invalid.has(magenKey)) && <span className="eb-bg-cell-note is-error">غير صالح</span>}
+      </td>
+    );
+  };
+  /** The final of one subject before the save, and after it when something typed changes it. */
+  const finalCell = (c: CompiledRules, s: (typeof students)[number], subjectId: string) => {
+    const draft = studentDraft(c, s.userId, s.record, drafts, allQuestionnaires);
+    const saved = subjectCell(c, s.record.grades as StudentGrades, subjectId);
+    const after = draft.ops.length ? subjectCell(c, draft.grades, subjectId) : null;
+    return { saved, after, td: <td key={"f:" + subjectId} className={"eb-bg-cell is-final is-" + saved.tone}>{saved.text}{after && after.text !== saved.text ? <span className="eb-bg-cell-note">بعد الحفظ: {after.text}</span> : null}</td> };
+  };
+  const studentHead = (s: (typeof students)[number]) => (
+    <th scope="row" className="eb-bg-sticky">
+      <button type="button" className="eb-bg-student" onClick={() => onOpenStudent(s.userId)}><bdi>{s.displayName}</bdi></button>
+      {refused[s.userId] && <span className="eb-bg-cell-note is-error" role="alert">لم يُحفظ: {refused[s.userId]}</span>}
+    </th>
+  );
   return (
     <div className="eb-bg-table-wrap">
       <div className="eb-bg-tools">
@@ -117,6 +168,9 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
             {compiled && subjects.map(id => <option key={id} value={id}>إدخال علامات: {subjectName(compiled, id)}{subjectCode(compiled, id) ? " (" + subjectCode(compiled, id) + ")" : ""}</option>)}
           </select>
         </label>
+        {compiled && view === "overview" && students.length > 0 && (
+          <button type="button" className={"eb-button" + (sheet ? "" : " is-primary")} aria-pressed={sheet} onClick={() => setSheet(!sheet)}>{sheet ? "عرض النهائيات فقط" : "إدخال العلامات في الجدول"}</button>
+        )}
         {entry && (
           <label className="eb-bg-field is-inline"><input type="checkbox" checked={everyone} onChange={e => setEveryone(e.target.checked)} /> <span>كل طلاب الصف{!everyone && rows.length < students.length ? " (" + (students.length - rows.length) + " لا يتعلّمون هذا الموضوع)" : ""}</span></label>
         )}
@@ -135,7 +189,44 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
 
       {compiled && view === CLASS_SUBJECTS ? (
         <BagrutClassSubjects token={token} scopeRef={scopeRef} compiled={compiled} room={room} busy={busy} onBusy={setBusy} onSaved={onSaved} />
-      ) : students.length === 0 ? <p className="eb-muted">لا يوجد طلاب في هذا الصف بعد.</p> : !entry || !compiled ? (
+      ) : students.length === 0 ? <p className="eb-muted">لا يوجد طلاب في هذا الصف بعد.</p> : compiled && sheet && view === "overview" ? (
+        <div className="eb-bg-scroll is-sheet" role="region" aria-label={"إدخال علامات كل المواد: " + room.name} tabIndex={0}>
+          <table className="eb-bg-table is-entry is-sheet">
+            <caption className="eb-visually-hidden">علامات كل المواد لطلاب {room.name}: مكوّنات كل مادة ونهائيها</caption>
+            <thead>
+              <tr>
+                <th scope="col" rowSpan={2} className="eb-bg-sticky">الطالب</th>
+                {subjects.map(id => <th key={id} scope="colgroup" colSpan={sheetColumns(compiled, id).length + 1} className="eb-bg-group"><bdi>{subjectName(compiled, id)}</bdi>{codeOf(subjectCode(compiled, id))}</th>)}
+              </tr>
+              <tr>
+                {subjects.map(id => (
+                  <Fragment key={id}>
+                    {sheetColumns(compiled, id).map(col => <th key={id + ":" + columnKey(col)} scope="col">{columnHead(compiled, col)}</th>)}
+                    <th scope="col" className="eb-bg-group-end">النهائي</th>
+                  </Fragment>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {students.map(s => (
+                <tr key={s.userId}>
+                  {studentHead(s)}
+                  {subjects.map(id => {
+                    const columns = sheetColumns(compiled, id);
+                    if (!entryTakes(compiled, s.record, id)) return <td key={id} colSpan={columns.length + 1} className="eb-bg-cell is-none" aria-label={"لا يتعلّم «" + subjectName(compiled, id) + "»"} />;
+                    return (
+                      <Fragment key={id}>
+                        {columns.map(col => componentCell(compiled, s, col, id + ":" + columnKey(col)))}
+                        {finalCell(compiled, s, id).td}
+                      </Fragment>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : !entry || !compiled ? (
         <div className="eb-bg-scroll" role="region" aria-label={"نظرة عامة: " + room.name} tabIndex={0}>
           <table className="eb-bg-table">
             <caption className="eb-visually-hidden">نهائيات المواد وحالة الشهادة لطلاب {room.name}</caption>
@@ -165,46 +256,17 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
             <caption className="eb-visually-hidden">علامات {subjectName(compiled, view)} لطلاب {room.name}</caption>
             <thead><tr>
               <th scope="col" className="eb-bg-sticky">الطالب</th>
-              {columns.map(col => (
-                <th key={col.kind === "questionnaire" ? col.key : "s:" + col.subjectId} scope="col">
-                  <bdi>{col.kind === "questionnaire" ? questionnaireName(compiled, col.key) : "نهائي " + subjectName(compiled, col.subjectId)}</bdi>
-                  {codeOf(col.kind === "questionnaire" ? questionnaireCode(compiled, col.key) : subjectCode(compiled, col.subjectId))}
-                  <span className="eb-bg-weight">{weightText(col.weightPermille)}</span>
-                </th>
-              ))}
+              {columns.map(col => <th key={columnKey(col)} scope="col">{columnHead(compiled, col)}</th>)}
               <th scope="col">النهائي</th>
               <th scope="col">المطلوب</th>
             </tr></thead>
             <tbody>
-              {rows.map((s, rowIndex) => {
-                const draft = studentDraft(compiled, s.userId, s.record, drafts, allQuestionnaires);
-                const saved = subjectCell(compiled, s.record.grades as StudentGrades, view);
-                const after = draft.ops.length ? subjectCell(compiled, draft.grades, view) : null;
+              {rows.map(s => {
+                const { saved, after } = finalCell(compiled, s, view);
                 return (
                   <tr key={s.userId}>
-                    <th scope="row" className="eb-bg-sticky">
-                      <button type="button" className="eb-bg-student" onClick={() => onOpenStudent(s.userId)}><bdi>{s.displayName}</bdi></button>
-                      {refused[s.userId] && <span className="eb-bg-cell-note is-error" role="alert">لم يُحفظ: {refused[s.userId]}</span>}
-                    </th>
-                    {columns.map((col, colIndex) => {
-                      if (col.kind === "subject") { const source = subjectCell(compiled, s.record.grades as StudentGrades, col.subjectId); return <td key={"s:" + col.subjectId} className={"eb-bg-cell is-" + source.tone}>{source.text}</td>; }
-                      const cell = entryCell(compiled, s.record, col.key);
-                      const name = questionnaireName(compiled, col.key);
-                      if (!cell.editable) return <td key={col.key} className="eb-bg-cell"><span>{cell.shown}</span><button type="button" className="eb-bg-link" onClick={() => onOpenStudent(s.userId)}>{cell.attempts} محاولات: افتح البطاقة</button></td>;
-                      const examKey = draftKey(s.userId, col.key), magenKey = draftKey(s.userId, col.key, "magen");
-                      const typed = Object.prototype.hasOwnProperty.call(drafts, examKey), typedMagen = Object.prototype.hasOwnProperty.call(drafts, magenKey);
-                      return (
-                        <td key={col.key} className={"eb-bg-cell is-edit" + (typed || typedMagen ? " is-dirty" : "") + (invalid.has(examKey) || invalid.has(magenKey) ? " is-invalid" : "")}>
-                          <input type="text" className="eb-bg-input" dir="auto" inputMode="text" autoComplete="off" aria-label={"علامة " + s.displayName + " في «" + name + "»"} aria-invalid={invalid.has(examKey) || undefined}
-                            data-row={rowIndex} data-col={colIndex + ":e"} value={typed ? drafts[examKey] : cell.shown} disabled={busy} onChange={e => type(examKey, e.target.value === cell.shown ? "" : e.target.value)} onKeyDown={onKey} />
-                          {col.hasMagen && (
-                            <input type="text" className="eb-bg-input is-magen" dir="auto" inputMode="numeric" autoComplete="off" placeholder="مجين" aria-label={"مجين " + s.displayName + " في «" + name + "»"} aria-invalid={invalid.has(magenKey) || undefined}
-                              data-row={rowIndex} data-col={colIndex + ":m"} value={typedMagen ? drafts[magenKey] : cell.magenShown} disabled={busy} onChange={e => type(magenKey, e.target.value === cell.magenShown ? "" : e.target.value)} onKeyDown={onKey} />
-                          )}
-                          {(invalid.has(examKey) || invalid.has(magenKey)) && <span className="eb-bg-cell-note is-error">غير صالح</span>}
-                        </td>
-                      );
-                    })}
+                    {studentHead(s)}
+                    {columns.map(col => componentCell(compiled, s, col, view + ":" + columnKey(col)))}
                     <td className={"eb-bg-cell is-final is-" + saved.tone}>{saved.text}{after && after.text !== saved.text ? <span className="eb-bg-cell-note">بعد الحفظ: {after.text}</span> : null}</td>
                     <td className="eb-bg-cell is-required">{requiredText((after || saved).required)}</td>
                   </tr>
@@ -214,7 +276,7 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
           </table>
         </div>
       )}
-      {entry && <p className="eb-bg-hint">اكتب العلامة (0–100) أو كلمة الحالة: <bdi>חסם</bdi> / محجوب، <bdi>חשד</bdi> / اشتباه، غائب، معفى. مفتاح Enter ينتقل إلى الطالب التالي. الخانة الفارغة لا تُحسب صفرًا.</p>}
+      {(entry || (sheet && view === "overview" && compiled !== null && students.length > 0)) && <p className="eb-bg-hint">اكتب العلامة (0–100) أو كلمة الحالة: <bdi>חסם</bdi> / محجوب، <bdi>חשד</bdi> / اشتباه، غائب، معفى. مفتاح Enter ينتقل إلى الطالب التالي (Shift+Enter إلى السابق)، ومفتاح Tab إلى الخانة التالية للطالب نفسه. الخانة الفارغة لا تُحسب صفرًا، والمحفوظ يُرسَل بزر «حفظ العلامات» مرة واحدة لكل الصف.</p>}
     </div>
   );
 }

@@ -9,7 +9,7 @@ import {
   CERTIFICATE_LABEL, CERTIFICATE_TONE, ESTIMATE_LABEL, GRADE_STATUS_LABEL, STANDING_LABEL, attemptText, changeKindText, changeSourceText, changeValueText,
   labelOf, questionnaireName, reasonText, requiredText, subjectName, whenText
 } from "./bagrutText";
-import { entryColumns, liveAttempts, parseCell, studentTakes, subjectCell, weightText } from "./bagrutView";
+import { liveAttempts, parseCell, sheetColumns, studentTakes, subjectCell, weightText } from "./bagrutView";
 
 /**
  * BGR5 — «بجروتي+»: one student's card (design record §8, §19) — what is done and with which grade, what is missing for the
@@ -155,15 +155,16 @@ export default function BagrutStudentCard({ token, scopeRef, compiled, studentId
                 <table className="eb-bg-parts">
                   <thead><tr><th scope="col">المكوّن</th><th scope="col">الوزن</th><th scope="col">المحاولات</th><th scope="col">إجراء</th></tr></thead>
                   <tbody>
-                    {entryColumns(compiled, subjectId).map(col => {
+                    {sheetColumns(compiled, subjectId).map(col => {
                       if (col.kind === "subject") { const source = subjectCell(compiled, grades, col.subjectId); return <tr key={"s:" + col.subjectId}><th scope="row">نهائي <bdi>{subjectName(compiled, col.subjectId)}</bdi></th><td>{weightText(col.weightPermille)}</td><td>{source.text}</td><td /></tr>; }
                       const attempts = liveAttempts(record, col.key);
-                      const counted = cell.result.components.find(part => part.ref === "q:" + col.key);
+                      // which attempt counts is the answer of the subject the questionnaire belongs to (a lower level for a `via` column)
+                      const counted = (col.via ? subjectCell(compiled, grades, col.via) : cell).result.components.find(part => part.ref === "q:" + col.key);
                       const name = questionnaireName(compiled, col.key);
                       return (
                         <tr key={col.key}>
                           <th scope="row"><bdi>{name}</bdi></th>
-                          <td>{weightText(col.weightPermille)}</td>
+                          <td>{weightText(col.weightPermille)}{col.via ? <> من <bdi>{subjectName(compiled, col.via)}</bdi></> : null}</td>
                           <td>
                             {attempts.length === 0 ? <span className="eb-muted">لا علامة</span> : (
                               <ul className="eb-bg-attempts">
