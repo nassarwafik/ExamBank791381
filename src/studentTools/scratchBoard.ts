@@ -124,6 +124,18 @@ export function boundsOf(items: readonly BoardItem[]): Box | null {
   return b;
 }
 
+/** The item scaled by `k` about (cx, cy): its points, its line width and, for a text, its letters' size and measured width. */
+export function scaledBy(it: BoardItem, k: number, cx: number, cy: number): BoardItem {
+  const next: BoardItem = { ...it, width: Math.min(60, Math.max(0.5, it.width * k)), points: it.points.map(([x, y, p]) => [cx + (x - cx) * k, cy + (y - cy) * k, p] as Pt) };
+  if (it.kind === "text") {
+    const size = (it.size ?? textSize(it.width)) * k;
+    next.width = it.width; next.size = size; next.tw = it.tw !== undefined ? it.tw * k : undefined;
+  }
+  return next;
+}
+export const SCALE_MIN_SIDE = 4;      // world units: a selection is never shrunk below this
+export const SCALE_MAX_SIDE = 6000;   // …nor grown beyond this
+
 /** Does the box touch / overlap another? */
 export const boxesMeet = (a: Box, b: Box) => a.minX <= b.maxX && a.maxX >= b.minX && a.minY <= b.maxY && a.maxY >= b.minY;
 /** Is the point inside the closed polygon? (even-odd rule) */

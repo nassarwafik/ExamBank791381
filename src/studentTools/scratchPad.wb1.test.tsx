@@ -4,7 +4,7 @@ import { render, cleanup, screen, fireEvent, within, waitFor } from "@testing-li
 import StudentToolDock from "./StudentToolDock";
 import * as exportMod from "./drawingExport";
 import * as board from "./scratchBoard";
-import { boundsOf, fitView, hits, isRtlText, itemsInLasso, outline, paperStyle, pictureName, textBox, zoomAt, type BoardItem } from "./scratchBoard";
+import { boundsOf, fitView, hits, isRtlText, itemsInLasso, outline, scaledBy, paperStyle, pictureName, textBox, zoomAt, type BoardItem } from "./scratchBoard";
 
 // Whiteboard (owner request: «اجعل امكانية تكبيرها لكل الشاشة … متطورة كتابيا مثل Microsoft Whiteboard … واسمح بحفظ ما اكتب للحاسوب
 // ك png») — the scratch pad's board: full screen, tools, stroke eraser, undo / redo, zoom, palm rejection and «حفظ PNG».
@@ -89,6 +89,17 @@ describe("WB5 — the lasso: geometry", () => {
     const L: [number, number][] = [[0, 0], [100, 0], [100, 40], [40, 40], [40, 100], [0, 100]];
     expect(itemsInLasso([ink([[10, 10], [30, 10]]), ink([[60, 60], [90, 60]])], L)).toEqual([0]);
     expect(itemsInLasso([a], [[0, 0], [5, 5]])).toEqual([]);                  // under three points: no loop
+  });
+});
+
+describe("WB6 — scaling: geometry", () => {
+  it("an item scales about the given centre, its line with it; a text's letters and width scale, its width choice stays", () => {
+    const s = scaledBy(ink([[0, 0], [100, 50]]), 2, 50, 25);
+    expect(s.points.map(([x, y]) => [x, y])).toEqual([[-50, -25], [150, 75]]);
+    expect(s.width).toBe(8);
+    expect(s.points[0][2]).toBe(-1);                                            // pressure kept
+    const t = scaledBy({ kind: "text", color: "ink", width: 4, points: [[100, 50, -1]], text: "abc", size: 20, tw: 60 }, 0.5, 100, 50);
+    expect([t.size, t.tw, t.width, t.points[0][0]]).toEqual([10, 30, 4, 100]);
   });
 });
 
@@ -430,6 +441,86 @@ describe("WB1 — the scratch pad as a whiteboard", () => {
     lasso(canvas, 5, [[0, 180], [120, 180], [120, 220], [0, 220], [0, 182]], { shiftKey: true });
     expect(selectionOf(panel)).toMatch(/محدد: 2/);
     lasso(canvas, 6, [[400, 400], [500, 400], [500, 500], [400, 500]]);        // a loop round nothing clears it
+    expect(selectionOf(panel)).toBe("");
+  });
+  /** Is there a stroke at this point? (the stroke eraser is tried there, and what it erased is put back) */
+  const found = (panel: HTMLElement, canvas: HTMLElement, x: number, y: number) => {
+    const before = count(panel);
+    return strokesAt(panel, canvas, x, y) !== before;
+  };
+  it("WB6 — copy and paste: the copy lands a step lower-right and is selected; each paste a step further; one undo each", () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    stroke(canvas, 1, [10, 20], [100, 20]);
+    fireEvent.click(within(panel).getByRole("button", { name: "تحديد" }));
+    expect((within(panel).getByRole("button", { name: "لصق" }) as HTMLButtonElement).disabled).toBe(true);
+    at(canvas, 2, 50, 20);
+    fireEvent.keyDown(canvas, { key: "c", ctrlKey: true });
+    fireEvent.keyDown(canvas, { key: "v", ctrlKey: true });
+    expect(count(panel)).toBe("عدد الخطوط: 2");
+    expect(selectionOf(panel)).toMatch(/محدد: 1/);                              // the pasted copy is selected
+    expect(found(panel, canvas, 50, 40)).toBe(true);                            // the copy, 20 px lower (and right)
+    expect(found(panel, canvas, 50, 20)).toBe(true);                            // the original, where it was
+    expect(found(panel, canvas, 50, 60)).toBe(false);
+    fireEvent.click(within(panel).getByRole("button", { name: "لصق" }));
+    expect(count(panel)).toBe("عدد الخطوط: 3");
+    expect(found(panel, canvas, 50, 60)).toBe(true);                            // the second paste a step further
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));
+    expect(count(panel)).toBe("عدد الخطوط: 2");
+  });
+  it("WB6 — cut pastes back in place first; «تكرار» / Ctrl+D copies and pastes at once; the buttons wait for a selection", () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    stroke(canvas, 1, [10, 20], [100, 20]);
+    fireEvent.click(within(panel).getByRole("button", { name: "تحديد" }));
+    for (const name of ["نسخ", "تكرار", "تكبير المحدد", "تصغير المحدد"]) expect((within(panel).getByRole("button", { name }) as HTMLButtonElement).disabled).toBe(true);
+    at(canvas, 2, 50, 20);
+    fireEvent.keyDown(canvas, { key: "x", ctrlKey: true });
+    expect(count(panel)).not.toMatch(/عدد الخطوط/);
+    fireEvent.keyDown(canvas, { key: "v", ctrlKey: true });
+    expect(count(panel)).toBe("عدد الخطوط: 1");
+    expect(found(panel, canvas, 50, 20)).toBe(true);                            // back in its own place
+    at(canvas, 3, 50, 20);
+    fireEvent.click(within(panel).getByRole("button", { name: "تكرار" }));
+    expect(count(panel)).toBe("عدد الخطوط: 2");
+    expect(found(panel, canvas, 50, 40)).toBe(true);
+    at(canvas, 4, 50, 40);                                                      // (looking cleared the selection)
+    fireEvent.keyDown(canvas, { key: "d", ctrlKey: true });                    // the duplicate, duplicated
+    expect(count(panel)).toBe("عدد الخطوط: 3");
+  });
+  it("WB6 — «تكبير المحدد» / «تصغير المحدد» and + / −: the selection grows and shrinks about its centre (one undo step each)", () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    stroke(canvas, 1, [100, 100], [200, 100]);                                  // centre 150; ends at 100 and 200
+    fireEvent.click(within(panel).getByRole("button", { name: "تحديد" }));
+    expect(found(panel, canvas, 75, 100)).toBe(false);                         // (looking clears the selection: select after)
+    at(canvas, 2, 150, 100);
+    fireEvent.click(within(panel).getByRole("button", { name: "تكبير المحدد" }));
+    fireEvent.click(within(panel).getByRole("button", { name: "تكبير المحدد" }));   // ×1.5625: ends near 72 and 228
+    expect(selectionOf(panel)).toMatch(/محدد: 1/);
+    expect(found(panel, canvas, 75, 100)).toBe(true);
+    at(canvas, 3, 150, 100);
+    for (let i = 0; i < 2; i++) fireEvent.keyDown(canvas, { key: "-" });     // ×0.8² = ×0.64, and 1.5625 × 0.64 = 1: back to 100 … 200
+    expect(found(panel, canvas, 75, 100)).toBe(false);
+    expect(found(panel, canvas, 105, 100)).toBe(true);
+    at(canvas, 4, 150, 100);
+    fireEvent.keyDown(canvas, { key: "-" });                                     // ×0.8: ends near 110 and 190
+    expect(found(panel, canvas, 92, 100)).toBe(false);                         // 18 px from the new end (the eraser reaches ~12)
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));      // one step back
+    expect(found(panel, canvas, 92, 100)).toBe(true);                          // 8 px from the end at 100 again
+  });
+  it("WB6 — a press inside the selection's frame, between the lines of an outline, moves the selection (not a new lasso)", () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    fireEvent.click(within(panel).getByRole("button", { name: "مستطيل" }));
+    stroke(canvas, 1, [100, 100], [300, 200]);
+    fireEvent.click(within(panel).getByRole("button", { name: "تحديد" }));
+    at(canvas, 2, 100, 150);                                                    // its left side
+    drag(canvas, 3, [200, 150], [400, 150]);                                    // pressed in its empty middle
+    expect(selectionOf(panel)).toMatch(/محدد: 1/);
+    expect(found(panel, canvas, 300, 150)).toBe(true);                          // the left side is now at 300
+    expect(found(panel, canvas, 100, 150)).toBe(false);
+    lasso(canvas, 4, [[600, 400], [700, 400], [700, 500], [600, 500]]);         // outside the frame: a lasso, round nothing
     expect(selectionOf(panel)).toBe("");
   });
 });
