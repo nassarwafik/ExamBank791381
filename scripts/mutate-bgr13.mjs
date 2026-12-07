@@ -38,7 +38,7 @@ export const MUTANTS = [
   // The card holds the lower level's questionnaires.
   one(10, "the card of a level built on another (Arabic 5 on Arabic 3) has no row for the lower level's questionnaires", CARD, "{sheetColumns(compiled, subjectId).map(col => {", "{sheetColumns(compiled, subjectId).filter(col => !col.via).map(col => {"),
   // The sheet is the overview's.
-  one(11, "the sheet's cells are not the subject entry's drafts: a cell typed in the sheet is lost when it is closed", TABLE, "  const [sheet, setSheet] = useState(false);", "  const [sheet, setSheetState] = useState(false);\n  const setSheet = (on: boolean) => { if (!on) onDrafts({}); setSheetState(on); };")
+  one(11, "the sheet's cells are not the subject entry's drafts: a cell typed in the sheet is lost when it is closed", TABLE, "  const [sheet, setSheet] = useState(true);", "  const [sheet, setSheetState] = useState(true);\n  const setSheet = (on: boolean) => { if (!on) onDrafts({}); setSheetState(on); };")
 ];
 
 const originals = new Map();
