@@ -11,8 +11,13 @@ export type Pt = [number, number, number];
 /** A text item: `points[0]` is where it starts (its top, and its right edge in Arabic / its left edge in Latin), `size` its letters'
  *  height in world units, `tw` its widest line as measured when written, `font` the family it was written in. */
 export type BoardItem = { kind: ItemKind; color: string; width: number; points: Pt[]; text?: string; size?: number; tw?: number; font?: string;
-  /** An image: its picture as a data: URL (read on this device; never sent). `points` are its top-left and bottom-right corners. */
-  src?: string };
+  /** An image: its picture as a data: URL (read on this device; never sent). `points` are its top-left and bottom-right corners
+   *  as shown (after turning and cropping). */
+  src?: string;
+  /** An image's quarter turns clockwise (0–3; none = 0). */
+  rot?: number;
+  /** The part of an image's picture that is shown, as fractions of the picture before turning: [x, y, width, height]; none = all. */
+  crop?: [number, number, number, number] };
 export type View = { x: number; y: number; zoom: number };
 export type Paper = "plain" | "grid" | "lines" | "dots";
 
@@ -193,6 +198,35 @@ export function scaledBy(it: BoardItem, k: number, cx: number, cy: number): Boar
 export const SCALE_MIN_SIDE = 4;      // world units: a selection is never shrunk below this
 export const SCALE_MAX_SIDE = 6000;   // …nor grown beyond this
 
+/** The image turned a quarter clockwise about its centre: its box's width and height swap. */
+export function rotatedImage(it: BoardItem): BoardItem {
+  const a = it.points[0], b = it.points[it.points.length - 1];
+  const cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2, w = Math.abs(b[0] - a[0]), h = Math.abs(b[1] - a[1]);
+  return { ...it, rot: ((it.rot ?? 0) + 1) % 4, points: [[cx - h / 2, cy - w / 2, -1], [cx + h / 2, cy + w / 2, -1]] };
+}
+export const CROP_MIN_SIDE = 4;   // world units: a crop smaller than this is refused
+/**
+ * The image cropped to the part inside `keep` (world units), or null when that part is too small or is the whole image.
+ * The part kept is stored as fractions of the picture before turning, so a cropped image can still be turned, resized and
+ * cropped again, and is drawn from the picture at its full resolution.
+ */
+export function croppedImage(it: BoardItem, keep: Box): BoardItem | null {
+  const a = it.points[0], b = it.points[it.points.length - 1];
+  const box = { minX: Math.min(a[0], b[0]), minY: Math.min(a[1], b[1]), maxX: Math.max(a[0], b[0]), maxY: Math.max(a[1], b[1]) };
+  const x0 = Math.max(box.minX, Math.min(keep.minX, keep.maxX)), x1 = Math.min(box.maxX, Math.max(keep.minX, keep.maxX));
+  const y0 = Math.max(box.minY, Math.min(keep.minY, keep.maxY)), y1 = Math.min(box.maxY, Math.max(keep.minY, keep.maxY));
+  if (x1 - x0 < CROP_MIN_SIDE || y1 - y0 < CROP_MIN_SIDE) return null;
+  const w = box.maxX - box.minX, h = box.maxY - box.minY;
+  if (x0 - box.minX < 0.01 && y0 - box.minY < 0.01 && box.maxX - x1 < 0.01 && box.maxY - y1 < 0.01) return null;
+  // a point of the shown box (u, v ∈ 0..1) back to the shown part of the picture, undoing each clockwise quarter turn
+  const turns = (((it.rot ?? 0) % 4) + 4) % 4;
+  const back = (u: number, v: number): [number, number] => { let s = u, t = v; for (let i = 0; i < turns; i++) [s, t] = [t, 1 - s]; return [s, t]; };
+  const p = back((x0 - box.minX) / w, (y0 - box.minY) / h), q = back((x1 - box.minX) / w, (y1 - box.minY) / h);
+  const [cx, cy, cw, ch] = it.crop ?? [0, 0, 1, 1];
+  const s0 = Math.min(p[0], q[0]), s1 = Math.max(p[0], q[0]), t0 = Math.min(p[1], q[1]), t1 = Math.max(p[1], q[1]);
+  return { ...it, crop: [cx + s0 * cw, cy + t0 * ch, (s1 - s0) * cw, (t1 - t0) * ch], points: [[x0, y0, -1], [x1, y1, -1]] };
+}
+
 /** Does the box touch / overlap another? */
 export const boxesMeet = (a: Box, b: Box) => a.minX <= b.maxX && a.maxX >= b.minX && a.minY <= b.maxY && a.maxY >= b.minY;
 /** Is the point inside the closed polygon? (even-odd rule) */
@@ -286,7 +320,14 @@ export function drawItem(ctx: CanvasRenderingContext2D, it: BoardItem, ink: stri
   if (it.kind === "image") {
     const a = it.points[0], b = it.points[it.points.length - 1], img = it.src ? imageOf(it.src) : null;
     const x = Math.min(a[0], b[0]), y = Math.min(a[1], b[1]), w = Math.abs(b[0] - a[0]), h = Math.abs(b[1] - a[1]);
-    if (img) ctx.drawImage(img, x, y, w, h);
+    const turns = (((it.rot ?? 0) % 4) + 4) % 4, [fx, fy, fw, fh] = it.crop ?? [0, 0, 1, 1];
+    if (img && img.naturalWidth > 0) {
+      // turned about the box's centre; on its side, the picture's width runs along the box's height
+      const dw = turns % 2 ? h : w, dh = turns % 2 ? w : h;
+      ctx.translate(x + w / 2, y + h / 2);
+      ctx.rotate(turns * Math.PI / 2);
+      ctx.drawImage(img, fx * img.naturalWidth, fy * img.naturalHeight, fw * img.naturalWidth, fh * img.naturalHeight, -dw / 2, -dh / 2, dw, dh);
+    } else if (img) ctx.drawImage(img, x, y, w, h);
     else { ctx.globalAlpha = 0.35; ctx.lineWidth = 1; ctx.setLineDash([6, 4]); ctx.strokeRect(x, y, w, h); }   // still loading
   } else if (it.kind === "text") {
     const size = it.size ?? textSize(it.width), rtl = isRtlText(it.text ?? ""), [x, y] = it.points[0];

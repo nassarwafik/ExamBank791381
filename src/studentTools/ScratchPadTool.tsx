@@ -2,7 +2,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type 
 import type { ScratchPadToolV1 } from "./studentToolsSpec";
 import { backgroundOf, download } from "./drawingExport";
 import {
-  COLORS, IMAGE_MAX_BYTES, INK, PAPERS, SCALE_MAX_SIDE, SCALE_MIN_SIDE, TEXT_LINE, WIDTHS, boardPicture, boundsOf, itemsInLasso, onImageLoaded, readImageFile,
+  COLORS, croppedImage, IMAGE_MAX_BYTES, rotatedImage, INK, PAPERS, SCALE_MAX_SIDE, SCALE_MIN_SIDE, TEXT_LINE, WIDTHS, boardPicture, boundsOf, itemsInLasso, onImageLoaded, readImageFile,
   scaledBy, clampZoom, drawItem, drawItems, fitView, hits, isRtlText, isShape, measureText, paperStyle,
   pictureName, textSize, toWorld, zoomAt,
   type BoardItem, type BoardTool, type ItemKind, type Paper, type Pt, type View
@@ -31,6 +31,8 @@ import {
 //   • a picture on the board: Ctrl+V of an image copied on this device (the paste event, read only when the learner pastes), a picture
 //     file dropped on the board, or «إدراج صورة». It is read here, scaled down if large, and never sent; it is then selected, to move,
 //     resize, copy or delete like any item, and it is in the saved PNG;
+//   • «تدوير الصورة» turns the selected pictures a quarter clockwise; «قص الصورة» (one picture selected): a rectangle dragged over it
+//     keeps only that part (Esc leaves without cropping). Both are one undo step; the picture itself is kept whole, so nothing is lost;
 //   • undo / redo (Ctrl+Z / Ctrl+Y), paper (plain, grid, lines, dots);
 //   • «حفظ PNG»: the drawing saved as a picture to THIS computer's downloads — never sent anywhere.
 
@@ -80,7 +82,9 @@ type TextEdit = { key: number; index: number | null; x: number; y: number; text:
 type Move = { indices: number[]; sx: number; sy: number; dx: number; dy: number; moved: boolean; edit?: number };
 /** A lasso being drawn (its path, world units); `add` keeps what was selected (Shift). */
 type Lasso = { path: [number, number][]; add: boolean };
-type Live = { id: number; item: BoardItem } | { id: number; erase: Set<number> } | { id: number; move: Move } | { id: number; lasso: Lasso };
+/** The rectangle being dragged over a picture to crop it (world units). */
+type Crop = { index: number; x0: number; y0: number; x1: number; y1: number };
+type Live = { id: number; item: BoardItem } | { id: number; erase: Set<number> } | { id: number; move: Move } | { id: number; lasso: Lasso } | { id: number; crop: Crop };
 const DRAG_START = 4;
 /** The item moved by (dx, dy). */
 const movedBy = (it: BoardItem, dx: number, dy: number): BoardItem => ({ ...it, points: it.points.map(([x, y, p]) => [x + dx, y + dy, p] as Pt) });
@@ -124,7 +128,14 @@ function Drawing({ full }: { full: boolean }) {
   const itemsRef = useRef(items);
   const viewRef = useRef(view);
   useLayoutEffect(() => { itemsRef.current = items; viewRef.current = view; selRef.current = selected; }, [items, view, selected]);
-  const select = (next: readonly number[]) => { selRef.current = next; setSelected(next); };
+  // «قص الصورة»: the picture being cropped (its index), until a rectangle is dragged over it, Esc, or the selection changes
+  const [cropping, setCropping] = useState<number | null>(null);
+  const cropRef = useRef<number | null>(null);
+  const endCrop = () => { if (cropRef.current !== null) { cropRef.current = null; setCropping(null); } };
+  const select = (next: readonly number[]) => {
+    if (cropRef.current !== null && !(next.length === 1 && next[0] === cropRef.current)) endCrop();
+    selRef.current = next; setSelected(next);
+  };
 
   const fontOf = () => (canvasRef.current && typeof getComputedStyle === "function" ? getComputedStyle(canvasRef.current).fontFamily : "") || "sans-serif";
   const inkColor = () => (canvasRef.current && typeof getComputedStyle === "function" ? getComputedStyle(canvasRef.current).color : "") || "#000";
@@ -173,6 +184,17 @@ function Drawing({ full }: { full: boolean }) {
     for (const it of sel) { const b = boundsOf([it]); if (b) ctx.strokeRect(b.minX - pad, b.minY - pad, b.maxX - b.minX + pad * 2, b.maxY - b.minY + pad * 2); }
     const all = sel.length > 1 ? boundsOf(sel) : null;
     if (all) { ctx.setLineDash([]); ctx.lineWidth = 1.5 / v.zoom; ctx.strokeRect(all.minX - pad * 2, all.minY - pad * 2, all.maxX - all.minX + pad * 4, all.maxY - all.minY + pad * 4); }
+    if (l && "crop" in l) {   // outside the part kept: dimmed
+      const it = itemsRef.current[l.crop.index], b = it ? boundsOf([it]) : null;
+      if (b) {   // only on the picture: the part kept is where the rectangle and the picture meet
+        const x0 = Math.max(b.minX, Math.min(l.crop.x0, l.crop.x1)), x1 = Math.min(b.maxX, Math.max(l.crop.x0, l.crop.x1));
+        const y0 = Math.max(b.minY, Math.min(l.crop.y0, l.crop.y1)), y1 = Math.min(b.maxY, Math.max(l.crop.y0, l.crop.y1));
+        ctx.beginPath(); ctx.rect(b.minX, b.minY, b.maxX - b.minX, b.maxY - b.minY);
+        if (x1 > x0 && y1 > y0) ctx.rect(x0, y0, x1 - x0, y1 - y0);
+        ctx.globalAlpha = 0.45; ctx.fillStyle = "#000"; ctx.fill("evenodd"); ctx.globalAlpha = 1;
+        if (x1 > x0 && y1 > y0) { ctx.setLineDash([]); ctx.lineWidth = 1.5 / v.zoom; ctx.strokeStyle = accent; ctx.strokeRect(x0, y0, x1 - x0, y1 - y0); }
+      }
+    }
     if (l && "lasso" in l && l.lasso.path.length > 1) {
       const path = l.lasso.path;
       ctx.beginPath();
@@ -294,7 +316,7 @@ function Drawing({ full }: { full: boolean }) {
     placeText();
     setTool("select");
     commit([...list, { kind: "image", color: INK, width: 1, points: [[cx - w / 2, cy - h / 2, -1], [cx + w / 2, cy + h / 2, -1]], src: pic.src }], [list.length]);
-    setNotice("أُدرجت الصورة: اسحبها لتحريكها، أو كبّرها وصغّرها من أزرار المحدد.");
+    setNotice("أُدرجت الصورة: اسحبها لتحريكها، وكبّرها أو صغّرها أو دوّرها أو قصّها من أزرار المحدد.");
   };
   const imageFiles = (data: DataTransfer | null) => [...(data?.files ?? [])].filter(f => f.type.startsWith("image/"));
   /** Ctrl+V: a picture copied on this device wins; otherwise the board's own copy. Never in the notes or the text box. */
@@ -322,7 +344,22 @@ function Drawing({ full }: { full: boolean }) {
     const cx = (b.minX + b.maxX) / 2, cy = (b.minY + b.maxY) / 2;
     commit(list.map((it, i) => (sel.includes(i) && it.kind !== "eraser" ? scaledBy(it, k, cx, cy) : it)), sel);
   };
-  const chooseTool = (t: BoardTool) => { if (t !== "select") select([]); if (t !== "text") placeText(); if (canvasRef.current) canvasRef.current.style.cursor = ""; setTool(t); };
+  const selectedImages = () => selRef.current.filter(i => itemsRef.current[i]?.kind === "image");
+  /** The selected pictures turned a quarter clockwise, each about its centre (one undo step). */
+  const rotateSelected = () => {
+    const turn = selectedImages();
+    if (!turn.length) return;
+    commit(itemsRef.current.map((it, i) => (turn.includes(i) ? rotatedImage(it) : it)), selRef.current);
+  };
+  /** «قص الصورة»: with one picture selected, the next rectangle dragged keeps only the part of it inside; pressed again, it stops. */
+  const toggleCrop = () => {
+    if (cropRef.current !== null) { endCrop(); setNotice(""); return; }
+    const sel = selRef.current;
+    if (sel.length !== 1 || itemsRef.current[sel[0]]?.kind !== "image") return;
+    cropRef.current = sel[0]; setCropping(sel[0]);
+    setSaveState(""); setNotice("اسحب مستطيلًا على الجزء الذي تريد إبقاءه من الصورة (Esc للإلغاء).");
+  };
+  const chooseTool = (t: BoardTool) => { endCrop(); if (t !== "select") select([]); if (t !== "text") placeText(); if (canvasRef.current) canvasRef.current.style.cursor = ""; setTool(t); };
   const chooseColor = (c: string) => { setColor(c); if (editRef.current) openEdit({ ...editRef.current, color: c }); restyleSelected({ color: c }); };
   const chooseWidth = (w: number) => { setWidth(w); if (editRef.current) openEdit({ ...editRef.current, width: w }); restyleSelected({ width: w }); };
 
@@ -370,6 +407,13 @@ function Drawing({ full }: { full: boolean }) {
       if (editRef.current) { placeText(); return; }
       // on a text: a drag moves it, a click (released without moving) edits it — decided on release
       live.current = { id: e.pointerId, move: { indices: [index], sx: cx, sy: cy, dx: 0, dy: 0, moved: false, edit: index } };
+      return;
+    }
+    if (tool === "select" && cropRef.current !== null) {
+      e.preventDefault();
+      const [wx, wy] = toWorld(viewRef.current, cx, cy);
+      live.current = { id: e.pointerId, crop: { index: cropRef.current, x0: wx, y0: wy, x1: wx, y1: wy } };
+      present();
       return;
     }
     if (tool === "select") {
@@ -428,6 +472,7 @@ function Drawing({ full }: { full: boolean }) {
       }
       return;
     }
+    if ("crop" in l) { [l.crop.x1, l.crop.y1] = toWorld(viewRef.current, cx, cy); present(); return; }
     if ("lasso" in l) {
       const path = l.lasso.path, z = viewRef.current.zoom;
       const events: (PointerEvent | React.PointerEvent)[] = (e.nativeEvent as PointerEvent).getCoalescedEvents?.() ?? [];
@@ -469,6 +514,15 @@ function Drawing({ full }: { full: boolean }) {
     if (!l || l.id !== e.pointerId) return;
     live.current = null;
     if ("erase" in l) { if (l.erase.size) commit(itemsRef.current.filter((_, i) => !l.erase.has(i))); else present(); return; }
+    if ("crop" in l) {
+      const { index, x0, y0, x1, y1 } = l.crop, list = itemsRef.current, it = list[index];
+      const next = it?.kind === "image" ? croppedImage(it, { minX: x0, minY: y0, maxX: x1, maxY: y1 }) : null;
+      if (!next) { setNotice("اسحب مستطيلًا داخل الصورة على الجزء الذي تريد إبقاءه (Esc للإلغاء)."); present(); return; }
+      endCrop();
+      commit(list.map((x, i) => (i === index ? next : x)), [index]);
+      setNotice("قُصّت الصورة. «تراجع» يعيدها كما كانت.");
+      return;
+    }
     if ("lasso" in l) {
       const caught = itemsInLasso(itemsRef.current, l.lasso.path);
       select(l.lasso.add ? [...new Set([...selRef.current, ...caught])] : caught);
@@ -519,6 +573,7 @@ function Drawing({ full }: { full: boolean }) {
     }
     if ((e.ctrlKey || e.metaKey) && k === "d" && selRef.current.length) { e.preventDefault(); duplicate(); return; }
     if ((e.ctrlKey || e.metaKey) && k === "a") { e.preventDefault(); chooseTool("select"); select(itemsRef.current.flatMap((it, i) => (it.kind === "eraser" ? [] : [i]))); return; }
+    if (cropRef.current !== null && e.key === "Escape") { e.preventDefault(); e.stopPropagation(); endCrop(); setNotice(""); return; }
     if (selRef.current.length) {
       if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); removeSelected(); return; }
       if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); select([]); return; }
@@ -578,6 +633,9 @@ function Drawing({ full }: { full: boolean }) {
           <button type="button" className="stt-board-btn" onClick={duplicate} disabled={!selected.length} aria-label="تكرار" title="تكرار المحدد (Ctrl+D)">{svg(<><rect x="4" y="4" width="11" height="11" rx="1.5" /><rect x="9" y="9" width="11" height="11" rx="1.5" /><path d="M14.5 12.5v4m-2-2h4" /></>)}</button>
           <button type="button" className="stt-board-btn" onClick={() => scaleSelected(1.25)} disabled={!selected.length} aria-label="تكبير المحدد" title="تكبير المحدد (+)">{svg(<><path d="M4 9V4h5" /><path d="M4 4l6 6" /><path d="M20 15v5h-5" /><path d="M20 20l-6-6" /></>)}</button>
           <button type="button" className="stt-board-btn" onClick={() => scaleSelected(0.8)} disabled={!selected.length} aria-label="تصغير المحدد" title="تصغير المحدد (−)">{svg(<><path d="M10 5v5H5" /><path d="M10 10L4 4" /><path d="M14 19v-5h5" /><path d="M14 14l6 6" /></>)}</button>
+          <button type="button" className="stt-board-btn" onClick={rotateSelected} disabled={!selected.some(i => items[i]?.kind === "image")} aria-label="تدوير الصورة" title="تدوير الصورة المحددة ربع دورة مع عقارب الساعة">{svg(<><path d="M20 11a8 8 0 1 0-2.3 5.7" /><path d="M20 4v7h-7" /></>)}</button>
+          <button type="button" className={"stt-board-btn" + (cropping !== null ? " is-on" : "")} onClick={toggleCrop} aria-pressed={cropping !== null}
+            disabled={cropping === null && !(selected.length === 1 && items[selected[0]]?.kind === "image")} aria-label="قص الصورة" title="قص الصورة المحددة: اسحب مستطيلًا على الجزء الذي تريد إبقاءه">{svg(<><path d="M7 3v14h14" /><path d="M3 7h14v14" /></>)}</button>
         </div>
         <div className="stt-board-group" role="group" aria-label="التحرير">
           <button type="button" className="stt-board-btn" onClick={undo} disabled={!past.length} aria-label="تراجع" title="تراجع (Ctrl+Z)">{svg(<><path d="M9 14L4 9l5-5" /><path d="M4 9h11a5 5 0 0 1 0 10h-3" /></>)}</button>
