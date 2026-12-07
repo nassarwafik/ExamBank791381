@@ -1,71 +1,550 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { ScratchPadToolV1 } from "./studentToolsSpec";
+import { backgroundOf, download } from "./drawingExport";
+import {
+  COLORS, INK, PAPERS, TEXT_LINE, WIDTHS, boardPicture, boundsOf, itemsInLasso, clampZoom, drawItem, drawItems, fitView, hits, isRtlText, isShape, measureText, paperStyle,
+  pictureName, textSize, toWorld, zoomAt,
+  type BoardItem, type BoardTool, type ItemKind, type Paper, type Pt, type View
+} from "./scratchBoard";
 
-// Phase T5 — the student's scratch paper: notes and, when the teacher allowed it, a pen. Nothing here is stored, sent or graded: it lives
-// in this component for the attempt (the dock keeps an opened tool mounted) and is gone when the page is left — said on the panel itself.
+// Phase T5 — the student's scratch paper: notes and, when the teacher allowed it, a pen. Nothing here is stored on the server, sent or
+// graded: it lives in this component for the attempt (the dock keeps an opened tool mounted) and is gone when the page is left — said on
+// the panel itself.
+//
+// Whiteboard (owner request: «اجعل المسودة متطورة كتابيا مثل Microsoft Whiteboard … واسمح بحفظ ما اكتب للحاسوب ك png»):
+//   • the panel can fill the screen (the dock's «ملء الشاشة»), and the board then fills it;
+//   • pen (with the pressure of a stylus), highlighter, eraser, stroke eraser, line, arrow, rectangle, ellipse; colours and widths;
+//   • an endless board: move it (the hand, the middle mouse button, the wheel, or two fingers) and zoom (Ctrl + wheel, pinch, − / +);
+//   • writing with a stylus on a touch screen: once a stylus is seen, a finger moves the board instead of drawing (palm rejection),
+//     and the stylus's eraser end erases whole strokes;
+//   • text on the board: «نص» then a click opens a box where the click was (Arabic from its right edge, Latin from its left); a click
+//     elsewhere or Esc places it; a click on a text with «نص» edits it, and emptying it removes it; pressing on a text and dragging
+//     moves it (one undo step);
+//   • «تحديد» (V): a click selects a stroke, shape or text (Shift adds / removes), a drag on empty board draws a free-hand lasso (it takes what
+//     is mostly inside it); a drag
+//     on the selection moves it (one undo step); Delete removes it, a colour or width recolours / resizes it, the arrow keys nudge it,
+//     Ctrl+A selects everything, Esc clears the selection;
+//   • undo / redo (Ctrl+Z / Ctrl+Y), paper (plain, grid, lines, dots);
+//   • «حفظ PNG»: the drawing saved as a picture to THIS computer's downloads — never sent anywhere.
 
 const MAX_NOTES = 20000;
-type Stroke = { erase: boolean; points: [number, number][] };
-const MAX_STROKES = 500;
+const MAX_STROKES = 2000;
+const MAX_POINTS = 6000;
+const MAX_HISTORY = 200;
 
-function Drawing() {
+type Icon = { tool: BoardTool; label: string; title: string; icon: ReactNode };
+const svg = (d: ReactNode) => <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>;
+const TOOLS: readonly Icon[] = [
+  { tool: "select", label: "تحديد", title: "تحديد: انقر خطًا أو شكلًا أو نصًا، أو ارسم حولها خطًا حرًا (lasso) لتحديد عدة عناصر، ثم اسحبها لتحريكها (V)", icon: svg(<path d="M5 3l14 8-6 1.8L10.5 19z" />) },
+  { tool: "pen", label: "قلم", title: "قلم (P)", icon: svg(<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1z" />) },
+  { tool: "highlighter", label: "قلم تمييز", title: "قلم تمييز (H)", icon: svg(<><path d="M9 15l-3 3h5l1-1" /><path d="M8 13l7-9 5 4-7 9z" /><path d="M4 21h16" /></>) },
+  { tool: "eraser", label: "ممحاة", title: "ممحاة: تمسح ما تمرّ عليه (E)", icon: svg(<><path d="M7 21h12" /><path d="M5 15l9-10 6 6-8 9H8z" /><path d="M9.5 10l5.5 6" /></>) },
+  { tool: "strokeEraser", label: "ممحاة الخطوط", title: "ممحاة الخطوط: تمسح الخط كله بلمسة (S)", icon: svg(<><path d="M3 17c3-6 6-6 9-2s6 2 9-4" /><path d="M5 5l14 14" /></>) },
+  { tool: "line", label: "خط", title: "خط مستقيم (L)", icon: svg(<path d="M5 19L19 5" />) },
+  { tool: "arrow", label: "سهم", title: "سهم (A)", icon: svg(<><path d="M5 19L19 5" /><path d="M10 5h9v9" /></>) },
+  { tool: "rect", label: "مستطيل", title: "مستطيل (R)", icon: svg(<rect x="4" y="6" width="16" height="12" rx="1" />) },
+  { tool: "ellipse", label: "شكل بيضاوي", title: "دائرة / شكل بيضاوي (O)", icon: svg(<ellipse cx="12" cy="12" rx="8.5" ry="6.5" />) },
+  { tool: "text", label: "نص", title: "نص: انقر على اللوح واكتب، انقر نصًا لتعديله، أو اسحبه لتحريكه (T)", icon: svg(<><path d="M5 7V4h14v3" /><path d="M12 4v16" /><path d="M9 20h6" /></>) },
+  { tool: "pan", label: "تحريك اللوح", title: "تحريك اللوح (أو اضغط مفتاح المسافة، أو زر الفأرة الأوسط)", icon: svg(<path d="M8 11V5.5a1.5 1.5 0 0 1 3 0V10m0-5.5a1.5 1.5 0 0 1 3 0V10m0-3.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.5 13a1.5 1.5 0 0 1 2.4-1.8L8 13.5" />) }
+];
+const KEYS: Record<string, BoardTool> = { p: "pen", h: "highlighter", e: "eraser", s: "strokeEraser", l: "line", a: "arrow", r: "rect", o: "ellipse", t: "text", v: "select" };
+const SAID = { saving: "جارٍ حفظ الصورة…", saved: "حُفظت الصورة (PNG) في مجلد التنزيلات على هذا الحاسوب.", failed: "تعذّر حفظ الصورة في هذا المتصفح." } as const;
+
+/** The committed strokes drawn once into an off-screen copy of the board (false when this browser cannot draw off screen). */
+function paintCache(cache: HTMLCanvasElement, board: HTMLCanvasElement, items: readonly BoardItem[], view: View, dpr: number, ink: string): boolean {
+  const ctx = cache.getContext?.("2d");
+  if (!ctx) return false;
+  cache.width = board.width; cache.height = board.height;
+  const k = dpr * view.zoom;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, cache.width, cache.height);
+  ctx.setTransform(k, 0, 0, k, -view.x * k, -view.y * k);
+  drawItems(ctx, items, ink);
+  return true;
+}
+
+type Gesture =
+  | { kind: "pan"; id: number; sx: number; sy: number; base: View }
+  | { kind: "pinch"; dist: number; mid: [number, number]; base: View };
+/** The text being written: a new one (index null) or the item at `index`, hidden from the board while it is edited. */
+type TextEdit = { key: number; index: number | null; x: number; y: number; text: string; color: string; width: number };
+/** Items being dragged: their indexes, the press point (CSS px) and how far they moved (world units). Under 4 px it is a click: a text
+ *  pressed with «نص» (`edit`) is then opened for editing. */
+type Move = { indices: number[]; sx: number; sy: number; dx: number; dy: number; moved: boolean; edit?: number };
+/** A lasso being drawn (its path, world units); `add` keeps what was selected (Shift). */
+type Lasso = { path: [number, number][]; add: boolean };
+type Live = { id: number; item: BoardItem } | { id: number; erase: Set<number> } | { id: number; move: Move } | { id: number; lasso: Lasso };
+const DRAG_START = 4;
+/** The item moved by (dx, dy). */
+const movedBy = (it: BoardItem, dx: number, dy: number): BoardItem => ({ ...it, points: it.points.map(([x, y, p]) => [x + dx, y + dy, p] as Pt) });
+
+function Drawing({ full }: { full: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [strokes, setStrokes] = useState<Stroke[]>([]);
-  const [erase, setErase] = useState(false);
-  const live = useRef<Stroke | null>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const cacheRef = useRef<HTMLCanvasElement | null>(null);
+  const [items, setItems] = useState<BoardItem[]>([]);
+  const [past, setPast] = useState<BoardItem[][]>([]);
+  const [future, setFuture] = useState<BoardItem[][]>([]);
+  const [tool, setTool] = useState<BoardTool>("pen");
+  const [color, setColor] = useState<string>(INK);
+  const [width, setWidth] = useState(4);
+  const [paper, setPaper] = useState<Paper>("plain");
+  const [view, setView] = useState<View>({ x: 0, y: 0, zoom: 1 });
+  const [size, setSize] = useState({ w: 640, h: 360 });
+  const [dpr, setDpr] = useState(1);
+  const [fingerMoves, setFingerMoves] = useState(false);   // palm rejection: on once a stylus is seen (the learner may switch it)
+  const [saveState, setSaveState] = useState<"" | keyof typeof SAID>("");
+  const live = useRef<Live | null>(null);
+  const gesture = useRef<Gesture | null>(null);
+  const touches = useRef(new Map<number, [number, number]>());
+  const spaceDown = useRef(false);
+  const stylusSeen = useRef(false);
+  const [edit, setEdit] = useState<TextEdit | null>(null);
+  const [selected, setSelected] = useState<readonly number[]>([]);
+  const selRef = useRef<readonly number[]>(selected);
+  const editRef = useRef<TextEdit | null>(null);
+  const editKey = useRef(0);
+  const textRef = useRef<HTMLTextAreaElement>(null);
+  // the pointer handlers read the latest board and view between renders
+  const itemsRef = useRef(items);
+  const viewRef = useRef(view);
+  useLayoutEffect(() => { itemsRef.current = items; viewRef.current = view; selRef.current = selected; }, [items, view, selected]);
+  const select = (next: readonly number[]) => { selRef.current = next; setSelected(next); };
 
-  const paint = (list: Stroke[]) => {
+  const fontOf = () => (canvasRef.current && typeof getComputedStyle === "function" ? getComputedStyle(canvasRef.current).fontFamily : "") || "sans-serif";
+  const inkColor = () => (canvasRef.current && typeof getComputedStyle === "function" ? getComputedStyle(canvasRef.current).color : "") || "#000";
+
+  // the board follows its box's size (the panel, or the whole screen), drawn at the screen's pixel density
+  useLayoutEffect(() => {
+    const box = boxRef.current;
+    if (!box) return;
+    const measure = () => {
+      const w = Math.round(box.clientWidth), h = Math.round(box.clientHeight);
+      if (w > 0 && h > 0) setSize(s => (s.w === w && s.h === h ? s : { w, h }));
+      setDpr(Math.min(3, Math.max(1, (typeof window !== "undefined" && window.devicePixelRatio) || 1)));
+    };
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(measure);
+    ro.observe(box);
+    return () => ro.disconnect();
+  }, []);
+
+  /** Draws the committed strokes into the cache (once per change), then shows cache + the stroke being drawn. */
+  const present = useCallback(() => {
     const c = canvasRef.current, ctx = c?.getContext?.("2d");
     if (!c || !ctx) return;
+    const v = viewRef.current, ink = inkColor();
+    const l = live.current;
+    const hidden = editRef.current?.index ?? -1;
+    const dragged = l && "move" in l && l.move.moved ? l.move.indices : [];
+    const shown = itemsRef.current.filter((_, i) => i !== hidden && !dragged.includes(i) && !(l && "erase" in l && l.erase.has(i)));
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, c.width, c.height);
-    for (const s of list) {
-      if (s.points.length < 1) continue;
-      ctx.globalCompositeOperation = s.erase ? "destination-out" : "source-over";
-      ctx.lineWidth = s.erase ? 18 : 2.5;
-      ctx.lineCap = "round"; ctx.lineJoin = "round";
-      ctx.strokeStyle = getComputedStyle(c).color || "currentColor";
+    const cache = cacheRef.current;
+    const k = dpr * v.zoom;
+    if (cache && !(l && ("erase" in l || ("move" in l && l.move.moved)))) ctx.drawImage(cache, 0, 0);
+    else { ctx.setTransform(k, 0, 0, k, -v.x * k, -v.y * k); drawItems(ctx, shown, ink); }
+    if (l && "item" in l) { ctx.setTransform(k, 0, 0, k, -v.x * k, -v.y * k); drawItem(ctx, l.item, ink); }
+    ctx.setTransform(k, 0, 0, k, -v.x * k, -v.y * k);
+    const m = l && "move" in l && l.move.moved ? l.move : null;
+    if (m) for (const i of m.indices) { const it = itemsRef.current[i]; if (it) drawItem(ctx, movedBy(it, m.dx, m.dy), ink); }
+    // the selection: a dashed frame round each selected item and round them all (on screen only — never in the saved picture)
+    const sel = selRef.current.map(i => itemsRef.current[i]).filter(Boolean).map(it => (m ? movedBy(it, m.dx, m.dy) : it));
+    const accent = (typeof getComputedStyle === "function" && getComputedStyle(c).getPropertyValue("--stt-select").trim()) || "#2563eb";
+    ctx.save();
+    ctx.lineWidth = 1 / v.zoom; ctx.strokeStyle = accent; ctx.setLineDash([4 / v.zoom, 3 / v.zoom]);
+    const pad = 4 / v.zoom;
+    for (const it of sel) { const b = boundsOf([it]); if (b) ctx.strokeRect(b.minX - pad, b.minY - pad, b.maxX - b.minX + pad * 2, b.maxY - b.minY + pad * 2); }
+    const all = sel.length > 1 ? boundsOf(sel) : null;
+    if (all) { ctx.setLineDash([]); ctx.lineWidth = 1.5 / v.zoom; ctx.strokeRect(all.minX - pad * 2, all.minY - pad * 2, all.maxX - all.minX + pad * 4, all.maxY - all.minY + pad * 4); }
+    if (l && "lasso" in l && l.lasso.path.length > 1) {
+      const path = l.lasso.path;
       ctx.beginPath();
-      ctx.moveTo(s.points[0][0], s.points[0][1]);
-      for (const [x, y] of s.points.slice(1)) ctx.lineTo(x, y);
-      if (s.points.length === 1) ctx.lineTo(s.points[0][0] + 0.1, s.points[0][1]);
-      ctx.stroke();
+      ctx.moveTo(path[0][0], path[0][1]);
+      for (const [x, y] of path.slice(1)) ctx.lineTo(x, y);
+      ctx.closePath();
+      ctx.globalAlpha = 0.08; ctx.fillStyle = accent; ctx.fill();
+      ctx.globalAlpha = 1; ctx.setLineDash([5 / v.zoom, 4 / v.zoom]); ctx.lineWidth = 1.2 / v.zoom; ctx.stroke();
     }
-    ctx.globalCompositeOperation = "source-over";
-  };
-  useEffect(() => { paint(strokes); }, [strokes]);
+    ctx.restore();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+  }, [dpr]);
 
-  const at = (e: React.PointerEvent<HTMLCanvasElement>): [number, number] => {
-    const c = e.currentTarget, r = c.getBoundingClientRect();
-    return [((e.clientX - r.left) / (r.width || 1)) * c.width, ((e.clientY - r.top) / (r.height || 1)) * c.height];
+  useEffect(() => {
+    const c = canvasRef.current;
+    if (!c) return;
+    if (!cacheRef.current && typeof document !== "undefined") cacheRef.current = document.createElement("canvas");
+    const hidden = edit?.index ?? -1;
+    if (cacheRef.current && !paintCache(cacheRef.current, c, hidden < 0 ? items : items.filter((_, i) => i !== hidden), view, dpr, inkColor())) cacheRef.current = null;
+    present();
+  }, [items, view, size, dpr, present, edit?.index, selected]);
+
+  /** A new board state, one undo step. The selection is cleared (its indexes would no longer be right) unless `keep` is given. */
+  const commit = (next: BoardItem[], keep?: readonly number[]) => {
+    select(keep ?? []);
+    setPast(p => [...p, itemsRef.current].slice(-MAX_HISTORY));
+    setFuture([]);
+    setItems(next);
   };
+  const undo = () => { if (!past.length) return; select([]); setFuture(f => [items, ...f]); setItems(past[past.length - 1]); setPast(p => p.slice(0, -1)); };
+  const redo = () => { if (!future.length) return; select([]); setPast(p => [...p, items]); setItems(future[0]); setFuture(f => f.slice(1)); };
+  const clear = () => { if (items.length) commit([]); };
+
+  // ── text ──
+  const openEdit = (next: TextEdit | null) => { editRef.current = next; setEdit(next); };
+  /** Places the text being written (if it is still the one open): a new text is added, an edited one replaced, an emptied one removed. */
+  const placeText = (key?: number) => {
+    const ed = editRef.current;
+    if (!ed || (key !== undefined && ed.key !== key)) return;
+    openEdit(null);
+    const text = ed.text.replace(/\s+$/, ""), list = itemsRef.current;
+    const before = ed.index !== null ? list[ed.index] : undefined;
+    if (!text) { if (before) commit(list.filter((_, i) => i !== ed.index)); return; }
+    const font = before?.font || fontOf(), size = textSize(ed.width);
+    const item: BoardItem = { kind: "text", color: ed.color, width: ed.width, points: [[ed.x, ed.y, -1]], text, size, tw: measureText(text, size, font), font };
+    if (before) {
+      if (before.text === text && before.color === ed.color && before.width === ed.width) return;
+      commit(list.map((it, i) => (i === ed.index ? item : it)));
+    } else if (list.length < MAX_STROKES) commit([...list, item]);
+  };
+  /** The topmost text under a world point (−1 when none). */
+  const textAt = (wx: number, wy: number) => {
+    const list = itemsRef.current, r = 4 / viewRef.current.zoom;
+    for (let i = list.length - 1; i >= 0; i--) if (list[i].kind === "text" && hits(list[i], wx, wy, r)) return i;
+    return -1;
+  };
+  /** The topmost stroke, shape or text under a world point (−1 when none; a partial-eraser mark is never picked). */
+  const itemAt = (wx: number, wy: number) => {
+    const list = itemsRef.current, r = 6 / viewRef.current.zoom;
+    for (let i = list.length - 1; i >= 0; i--) if (hits(list[i], wx, wy, r)) return i;
+    return -1;
+  };
+  /** Opens the text box: on the text at `index`, or a new one at (wx, wy). */
+  const startText = (wx: number, wy: number, index = -1) => {
+    placeText();
+    const list = itemsRef.current;
+    editKey.current += 1;
+    const it = index >= 0 ? list[index] : null;
+    openEdit(it ? { key: editKey.current, index, x: it.points[0][0], y: it.points[0][1], text: it.text ?? "", color: it.color, width: it.width }
+      : { key: editKey.current, index: null, x: wx, y: wy - textSize(width) * TEXT_LINE / 2, text: "", color, width });
+  };
+  useEffect(() => { if (edit) textRef.current?.focus(); }, [edit?.key]);   // eslint-disable-line react-hooks/exhaustive-deps
+  // ── selection ──
+  const removeSelected = () => { const sel = selRef.current; if (sel.length) commit(itemsRef.current.filter((_, i) => !sel.includes(i))); };
+  const nudgeSelected = (dx: number, dy: number) => {
+    const sel = selRef.current;
+    if (sel.length) commit(itemsRef.current.map((it, i) => (sel.includes(i) ? movedBy(it, dx, dy) : it)), sel);
+  };
+  /** A colour or a width chosen with a selection: applied to the selected items (one undo step); a text keeps its place and font. */
+  const restyleSelected = (change: { color?: string; width?: number }) => {
+    const sel = selRef.current;
+    if (!sel.length || tool !== "select") return;
+    commit(itemsRef.current.map((it, i) => {
+      if (!sel.includes(i) || it.kind === "eraser") return it;
+      const next = { ...it, ...change };
+      if (it.kind === "text" && change.width !== undefined) { next.size = textSize(change.width); next.tw = measureText(it.text ?? "", next.size, it.font || fontOf()); }
+      return next;
+    }), sel);
+  };
+  const chooseTool = (t: BoardTool) => { if (t !== "select") select([]); if (t !== "text") placeText(); if (canvasRef.current) canvasRef.current.style.cursor = ""; setTool(t); };
+  const chooseColor = (c: string) => { setColor(c); if (editRef.current) openEdit({ ...editRef.current, color: c }); restyleSelected({ color: c }); };
+  const chooseWidth = (w: number) => { setWidth(w); if (editRef.current) openEdit({ ...editRef.current, width: w }); restyleSelected({ width: w }); };
+
+  const local = (e: { clientX: number; clientY: number }): [number, number] => {
+    const r = canvasRef.current?.getBoundingClientRect();
+    return [e.clientX - (r?.left ?? 0), e.clientY - (r?.top ?? 0)];
+  };
+  const pressureOf = (e: PointerEvent | React.PointerEvent) => (e.pointerType === "pen" ? (e.pressure > 0 ? e.pressure : 0.5) : -1);
+  const kindOf = (t: BoardTool): ItemKind => (t === "pan" || t === "strokeEraser" || t === "select" ? "pen" : t);
+
+  const eraseAt = (l: { erase: Set<number> }, cx: number, cy: number) => {
+    const v = viewRef.current, [wx, wy] = toWorld(v, cx, cy), r = 10 / v.zoom;
+    itemsRef.current.forEach((it, i) => { if (!l.erase.has(i) && hits(it, wx, wy, r)) l.erase.add(i); });
+  };
+  const startPinch = () => {
+    const pts = [...touches.current.values()];
+    if (pts.length < 2) return;
+    const [a, b] = pts;
+    gesture.current = { kind: "pinch", dist: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, mid: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], base: viewRef.current };
+  };
+
+  const onPointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    const [cx, cy] = local(e);
+    const isTouch = e.pointerType === "touch";
+    if (e.pointerType === "pen" && !stylusSeen.current) { stylusSeen.current = true; setFingerMoves(true); }
+    if (isTouch) {
+      touches.current.set(e.pointerId, [cx, cy]);
+      if (touches.current.size >= 2) {   // two fingers: move / zoom the board, and the stroke a first finger began is dropped
+        if (live.current && "item" in live.current && touches.current.has(live.current.id)) live.current = null;
+        startPinch(); present(); return;
+      }
+    }
+    const eraserEnd = e.pointerType === "pen" && (e.buttons & 32) !== 0;   // the stylus's eraser end
+    const panning = e.button === 1 || (!eraserEnd && (tool === "pan" || spaceDown.current || (isTouch && fingerMoves)));
+    if (!panning && e.button !== 0 && !eraserEnd) return;
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    if (panning) { gesture.current = { kind: "pan", id: e.pointerId, sx: cx, sy: cy, base: viewRef.current }; e.preventDefault(); return; }
+    if (eraserEnd || tool === "strokeEraser") { const l = { id: e.pointerId, erase: new Set<number>() }; live.current = l; eraseAt(l, cx, cy); present(); return; }
+    if (tool === "text") {
+      e.preventDefault();
+      const [tx, ty] = toWorld(viewRef.current, cx, cy), index = textAt(tx, ty);
+      if (index < 0) { startText(tx, ty); return; }
+      // a text still open is placed first: this press only finishes it (the board's order may change when it is placed)
+      if (editRef.current) { placeText(); return; }
+      // on a text: a drag moves it, a click (released without moving) edits it — decided on release
+      live.current = { id: e.pointerId, move: { indices: [index], sx: cx, sy: cy, dx: 0, dy: 0, moved: false, edit: index } };
+      return;
+    }
+    if (tool === "select") {
+      e.preventDefault();
+      const [wx, wy] = toWorld(viewRef.current, cx, cy), index = itemAt(wx, wy), sel = selRef.current;
+      if (index < 0) {   // empty board: a free-hand lasso (Shift keeps what is selected)
+        if (!e.shiftKey) select([]);
+        live.current = { id: e.pointerId, lasso: { path: [[wx, wy]], add: e.shiftKey } };
+        present();
+        return;
+      }
+      if (e.shiftKey) { select(sel.includes(index) ? sel.filter(i => i !== index) : [...sel, index]); present(); return; }
+      const moving = sel.includes(index) ? sel : [index];
+      if (!sel.includes(index)) select(moving);
+      live.current = { id: e.pointerId, move: { indices: [...moving], sx: cx, sy: cy, dx: 0, dy: 0, moved: false } };
+      present();
+      return;
+    }
+    if (itemsRef.current.length >= MAX_STROKES) return;
+    const [wx, wy] = toWorld(viewRef.current, cx, cy);
+    const p: Pt = [wx, wy, pressureOf(e)];
+    live.current = { id: e.pointerId, item: { kind: kindOf(tool), color, width, points: isShape(kindOf(tool)) ? [p, p] : [p] } };
+    present();
+  };
+
+  const onPointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    const [cx, cy] = local(e);
+    if (touches.current.has(e.pointerId)) touches.current.set(e.pointerId, [cx, cy]);
+    const g = gesture.current;
+    if (g?.kind === "pinch") {
+      const pts = [...touches.current.values()];
+      if (pts.length < 2) return;
+      const [a, b] = pts, dist = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, mid: [number, number] = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      const zoom = clampZoom(g.base.zoom * dist / g.dist);
+      const [wx, wy] = toWorld(g.base, g.mid[0], g.mid[1]);
+      setView({ x: wx - mid[0] / zoom, y: wy - mid[1] / zoom, zoom });
+      return;
+    }
+    if (g?.kind === "pan" && g.id === e.pointerId) {
+      setView({ ...g.base, x: g.base.x - (cx - g.sx) / g.base.zoom, y: g.base.y - (cy - g.sy) / g.base.zoom });
+      return;
+    }
+    const l = live.current;
+    if (!l || l.id !== e.pointerId) {
+      // with «نص», the pointer over a text shows that it can be moved
+      if (!l && (tool === "text" || tool === "select") && e.currentTarget.style) {
+        const [wx, wy] = toWorld(viewRef.current, cx, cy);
+        e.currentTarget.style.cursor = (tool === "text" ? textAt(wx, wy) : itemAt(wx, wy)) >= 0 ? "move" : "";
+      }
+      return;
+    }
+    if ("lasso" in l) {
+      const path = l.lasso.path, z = viewRef.current.zoom;
+      const events: (PointerEvent | React.PointerEvent)[] = (e.nativeEvent as PointerEvent).getCoalescedEvents?.() ?? [];
+      for (const ev of events.length ? events : [e]) {
+        const [x, y] = local(ev), [wx, wy] = toWorld(viewRef.current, x, y), last = path[path.length - 1];
+        if (path.length < MAX_POINTS && Math.hypot(wx - last[0], wy - last[1]) >= 2 / z) path.push([wx, wy]);
+      }
+      present();
+      return;
+    }
+    if ("move" in l) {
+      const m = l.move, z = viewRef.current.zoom;
+      if (!m.moved && Math.hypot(cx - m.sx, cy - m.sy) < DRAG_START) return;
+      m.moved = true; m.dx = (cx - m.sx) / z; m.dy = (cy - m.sy) / z;
+      present();
+      return;
+    }
+    // every sample the device reported since the last frame (a fast stylus gives several): a smoother line
+    const events: (PointerEvent | React.PointerEvent)[] = (e.nativeEvent as PointerEvent).getCoalescedEvents?.() ?? [];
+    const samples = events.length ? events : [e];
+    if ("erase" in l) { for (const s of samples) { const [x, y] = local(s); eraseAt(l, x, y); } present(); return; }
+    const pts = l.item.points, v = viewRef.current;
+    for (const s of samples) {
+      const [x, y] = local(s), [wx, wy] = toWorld(v, x, y), p: Pt = [wx, wy, pressureOf(s)];
+      if (isShape(l.item.kind)) { pts[1] = p; continue; }
+      const last = pts[pts.length - 1];
+      if (pts.length >= MAX_POINTS || Math.hypot(wx - last[0], wy - last[1]) < 0.6 / v.zoom) continue;
+      pts.push(p);
+    }
+    present();
+  };
+
+  const onPointerUp = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    touches.current.delete(e.pointerId);
+    const g = gesture.current;
+    if (g?.kind === "pinch") { if (touches.current.size < 2) gesture.current = null; return; }
+    if (g?.kind === "pan" && g.id === e.pointerId) { gesture.current = null; return; }
+    const l = live.current;
+    if (!l || l.id !== e.pointerId) return;
+    live.current = null;
+    if ("erase" in l) { if (l.erase.size) commit(itemsRef.current.filter((_, i) => !l.erase.has(i))); else present(); return; }
+    if ("lasso" in l) {
+      const caught = itemsInLasso(itemsRef.current, l.lasso.path);
+      select(l.lasso.add ? [...new Set([...selRef.current, ...caught])] : caught);
+      present();
+      return;
+    }
+    if ("move" in l) {
+      const m = l.move, list = itemsRef.current;
+      if (m.moved && (m.dx || m.dy)) { commit(list.map((x, i) => (m.indices.includes(i) ? movedBy(x, m.dx, m.dy) : x)), tool === "select" ? m.indices : undefined); return; }
+      present();
+      const it = m.edit !== undefined ? list[m.edit] : undefined;
+      if (it) startText(it.points[0][0], it.points[0][1], m.edit);
+      return;
+    }
+    commit([...itemsRef.current, l.item].slice(-MAX_STROKES));
+  };
+  const onPointerCancel = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    touches.current.delete(e.pointerId);
+    if (gesture.current?.kind === "pinch" ? touches.current.size < 2 : gesture.current?.id === e.pointerId) gesture.current = null;
+    if (live.current?.id === e.pointerId) { live.current = null; present(); }
+  };
+
+  // the wheel moves the board; Ctrl + wheel (or a touchpad's pinch) zooms where the pointer is
+  useEffect(() => {
+    const c = canvasRef.current;
+    if (!c) return;
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      const [cx, cy] = local(e);
+      if (e.ctrlKey || e.metaKey) setView(v => zoomAt(v, Math.exp(-e.deltaY * 0.0025), cx, cy));
+      else setView(v => ({ ...v, x: v.x + e.deltaX / v.zoom, y: v.y + e.deltaY / v.zoom }));
+    };
+    c.addEventListener("wheel", onWheel, { passive: false });
+    return () => c.removeEventListener("wheel", onWheel);
+  }, []);
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if ((e.target as HTMLElement).closest("textarea, input, select")) return;
+    const k = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && k === "z") { e.preventDefault(); if (e.shiftKey) redo(); else undo(); return; }
+    if ((e.ctrlKey || e.metaKey) && k === "y") { e.preventDefault(); redo(); return; }
+    if ((e.ctrlKey || e.metaKey) && k === "a") { e.preventDefault(); chooseTool("select"); select(itemsRef.current.flatMap((it, i) => (it.kind === "eraser" ? [] : [i]))); return; }
+    if (selRef.current.length) {
+      if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); removeSelected(); return; }
+      if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); select([]); return; }
+      const step = e.shiftKey ? 10 : 1, arrows: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+      if (arrows[e.key]) { e.preventDefault(); nudgeSelected(arrows[e.key][0] / viewRef.current.zoom, arrows[e.key][1] / viewRef.current.zoom); return; }
+    }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === " ") { spaceDown.current = true; e.preventDefault(); return; }
+    if (KEYS[k]) chooseTool(KEYS[k]);
+  };
+  const onKeyUp = (e: React.KeyboardEvent) => { if (e.key === " ") spaceDown.current = false; };
+
+  const zoomBy = (f: number) => setView(v => zoomAt(v, f, size.w / 2, size.h / 2));
+  const save = async () => {
+    const c = canvasRef.current;
+    if (!c || !boundsOf(items)) return;
+    setSaveState("saving");
+    try {
+      const png = await boardPicture(items, { ink: inkColor(), background: backgroundOf(c), paper });
+      if (!png) { setSaveState("failed"); return; }
+      download(png, pictureName());
+      setSaveState("saved");
+    } catch { setSaveState("failed"); }
+  };
+
+  const shapeTool = tool !== "pan" && tool !== "eraser" && tool !== "strokeEraser";
+  const empty = !items.length;
   return (
-    <div className="stt-draw">
-      <div className="stt-row stt-draw-tools" role="group" aria-label="أدوات الرسم">
-        <button type="button" className={"stt-btn" + (!erase ? " is-primary" : "")} aria-pressed={!erase} onClick={() => setErase(false)}>قلم</button>
-        <button type="button" className={"stt-btn" + (erase ? " is-primary" : "")} aria-pressed={erase} onClick={() => setErase(true)}>ممحاة</button>
-        <button type="button" className="stt-btn" onClick={() => setStrokes(s => s.slice(0, -1))} disabled={!strokes.length}>تراجع</button>
-        <button type="button" className="stt-btn" onClick={() => setStrokes([])} disabled={!strokes.length}>مسح الرسم</button>
+    <div className={"stt-draw stt-board" + (full ? " is-full" : "")} onKeyDown={onKeyDown} onKeyUp={onKeyUp}>
+      <div className="stt-board-bar" role="toolbar" aria-label="أدوات الرسم"
+        onMouseDown={e => { if (editRef.current && (e.target as HTMLElement).closest(".stt-swatch, .stt-width")) e.preventDefault(); }}>
+        <div className="stt-board-group" role="group" aria-label="الأداة">
+          {TOOLS.map(t => (
+            <button key={t.tool} type="button" className={"stt-board-btn" + (tool === t.tool ? " is-on" : "")} aria-pressed={tool === t.tool}
+              aria-label={t.label} title={t.title} onClick={() => chooseTool(t.tool)}>{t.icon}</button>
+          ))}
+        </div>
+        <div className="stt-board-group" role="group" aria-label="اللون">
+          {COLORS.map(c => (
+            <button key={c.id} type="button" className={"stt-swatch" + (color === c.id ? " is-on" : "")} aria-pressed={color === c.id} aria-label={c.label} title={c.label}
+              disabled={!shapeTool} onClick={() => chooseColor(c.id)} style={{ ["--swatch" as string]: c.id === INK ? "currentColor" : c.id }} />
+          ))}
+        </div>
+        <div className="stt-board-group" role="group" aria-label="سُمك الخط">
+          {WIDTHS.map(w => (
+            <button key={w.id} type="button" className={"stt-board-btn stt-width" + (width === w.id ? " is-on" : "")} aria-pressed={width === w.id} aria-label={w.label} title={w.label}
+              onClick={() => chooseWidth(w.id)}><span style={{ width: 4 + w.id * 1.5, height: 4 + w.id * 1.5 }} /></button>
+          ))}
+        </div>
+        <div className="stt-board-group" role="group" aria-label="التحرير">
+          <button type="button" className="stt-board-btn" onClick={undo} disabled={!past.length} aria-label="تراجع" title="تراجع (Ctrl+Z)">{svg(<><path d="M9 14L4 9l5-5" /><path d="M4 9h11a5 5 0 0 1 0 10h-3" /></>)}</button>
+          <button type="button" className="stt-board-btn" onClick={redo} disabled={!future.length} aria-label="إعادة" title="إعادة (Ctrl+Y)">{svg(<><path d="M15 14l5-5-5-5" /><path d="M20 9H9a5 5 0 0 0 0 10h3" /></>)}</button>
+          <button type="button" className="stt-board-btn" onClick={removeSelected} disabled={!selected.length} aria-label="حذف المحدد" title="حذف المحدد (Delete)">{svg(<><path d="M4 4l16 16" /><rect x="5" y="5" width="14" height="14" rx="1" strokeDasharray="3 2.5" /></>)}</button>
+          <button type="button" className="stt-board-btn" onClick={clear} disabled={empty} aria-label="مسح الرسم" title="مسح الرسم كله">{svg(<><path d="M4 7h16" /><path d="M9 7V4h6v3" /><path d="M6 7l1 13h10l1-13" /></>)}</button>
+        </div>
+        <div className="stt-board-group" role="group" aria-label="التكبير">
+          <button type="button" className="stt-board-btn" onClick={() => zoomBy(1 / 1.25)} disabled={view.zoom <= 0.26} aria-label="تصغير" title="تصغير (Ctrl + عجلة الفأرة)">−</button>
+          <button type="button" className="stt-board-btn stt-zoom" onClick={() => setView(v => ({ ...v, zoom: 1 }))} aria-label="الحجم الفعلي 100٪" title="الحجم الفعلي" data-testid="scratch-zoom">{Math.round(view.zoom * 100)}٪</button>
+          <button type="button" className="stt-board-btn" onClick={() => zoomBy(1.25)} disabled={view.zoom >= 3.99} aria-label="تكبير" title="تكبير (Ctrl + عجلة الفأرة)">+</button>
+          <button type="button" className="stt-board-btn" onClick={() => setView(fitView(items, size.w, size.h))} disabled={empty} aria-label="عرض الرسم كله" title="عرض الرسم كله">{svg(<><path d="M4 9V4h5" /><path d="M20 9V4h-5" /><path d="M4 15v5h5" /><path d="M20 15v5h-5" /></>)}</button>
+        </div>
+        <div className="stt-board-group">
+          <label className="stt-board-select">
+            <span className="stt-sr">الورقة</span>
+            <select value={paper} onChange={e => setPaper(e.target.value as Paper)} aria-label="الورقة" title="خلفية الورقة">
+              {PAPERS.map(p => <option key={p.id} value={p.id}>{p.label}</option>)}
+            </select>
+          </label>
+          <button type="button" className={"stt-board-btn stt-board-text" + (fingerMoves ? " is-on" : "")} aria-pressed={fingerMoves} onClick={() => setFingerMoves(f => !f)}
+            title="عند الكتابة بقلم إلكتروني: الإصبع يحرّك اللوح ولا يرسم (تجاهل راحة اليد)">الإصبع يحرّك</button>
+          <button type="button" className="stt-btn is-primary stt-board-save" onClick={save} disabled={empty || saveState === "saving"} data-testid="scratch-save">حفظ PNG</button>
+        </div>
       </div>
-      <canvas ref={canvasRef} className="stt-canvas" width={640} height={360} data-testid="scratch-canvas"
-        aria-label="مساحة رسم حر (لا تُحفظ)" role="img"
-        onPointerDown={e => { if (e.button !== 0 || strokes.length >= MAX_STROKES) return; e.currentTarget.setPointerCapture?.(e.pointerId); live.current = { erase, points: [at(e)] }; }}
-        onPointerMove={e => { const s = live.current; if (!s || s.points.length > 4000) return; s.points.push(at(e)); paint([...strokes, s]); }}
-        onPointerUp={() => { const s = live.current; live.current = null; if (s) setStrokes(list => [...list, s].slice(-MAX_STROKES)); }}
-        onPointerCancel={() => { live.current = null; paint(strokes); }} />
-      <p className="stt-hint" data-testid="scratch-strokes">{strokes.length ? "عدد الخطوط: " + strokes.length : "ارسم بالفأرة أو بالإصبع أو بالقلم."}</p>
+      <div ref={boxRef} className="stt-board-box">
+        <canvas ref={canvasRef} className={"stt-canvas stt-board-canvas is-" + tool} width={Math.round(size.w * dpr)} height={Math.round(size.h * dpr)} data-testid="scratch-canvas"
+          style={paperStyle(paper, view)} tabIndex={0}
+          aria-label="لوح رسم حر: اكتب وارسم بالقلم الإلكتروني أو الفأرة أو الإصبع (لا يُرسل)" role="img"
+          onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerCancel} onLostPointerCapture={onPointerCancel}
+          onContextMenu={e => e.preventDefault()} />
+        {edit && (() => {
+          const rtl = isRtlText(edit.text), fs = textSize(edit.width) * view.zoom, left = (edit.x - view.x) * view.zoom;
+          return (
+            <textarea key={edit.key} ref={textRef} className="stt-board-textbox" dir={rtl ? "rtl" : "ltr"} aria-label="نص على اللوح" value={edit.text} spellCheck={false}
+              rows={Math.max(1, edit.text.split("\n").length)} maxLength={2000}
+              style={{ top: (edit.y - view.y) * view.zoom, ...(rtl ? { right: size.w - left } : { left }), fontSize: fs, lineHeight: TEXT_LINE,
+                color: edit.color === INK ? undefined : edit.color, fontFamily: "inherit" }}
+              onChange={e => { const ed = editRef.current; if (ed) openEdit({ ...ed, text: e.target.value }); }}
+              onBlur={() => placeText(edit.key)}
+              onKeyDown={e => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); placeText(); canvasRef.current?.focus(); } }} />
+          );
+        })()}
+      </div>
+      <p className="stt-hint stt-board-foot">
+        {selected.length > 0 && <span data-testid="scratch-selection">محدد: {selected.length} — اسحبه لتحريكه، أو Delete لحذفه. </span>}
+        <span data-testid="scratch-strokes">{items.length ? "عدد الخطوط: " + items.length : "ارسم بالقلم الإلكتروني أو الفأرة أو الإصبع. Ctrl + العجلة للتكبير، وإصبعان أو المسافة للتحريك."}</span>
+        <span role="status">{saveState ? " — " + SAID[saveState] : ""}</span>
+      </p>
     </div>
   );
 }
 
-export default function ScratchPadTool({ config }: { config: ScratchPadToolV1 }) {
+export default function ScratchPadTool({ config, full = false }: { config: ScratchPadToolV1; full?: boolean }) {
   const id = useId();
   const [notes, setNotes] = useState("");
+  const [notesInFull, setNotesInFull] = useState(false);
+  const showNotes = !full || !config.drawing || notesInFull;
   return (
-    <div className="stt-scratch" data-testid="tool-scratchPad">
-      <p className="stt-hint" role="note">مسودة لك وحدك: لا تُحفظ ولا تُرسل ولا تُصحّح، وتُمسح عند مغادرة صفحة الامتحان. اكتب إجابتك في مكانها من السؤال.</p>
-      <label className="stt-label" htmlFor={id + "-notes"}>ملاحظات</label>
-      <textarea id={id + "-notes"} className="stt-input stt-notes" dir="auto" maxLength={MAX_NOTES} value={notes} onChange={e => setNotes(e.target.value)} rows={6} spellCheck={false} />
-      {config.drawing && <Drawing />}
+    <div className={"stt-scratch" + (full && config.drawing ? " is-full" : "")} data-testid="tool-scratchPad">
+      <p className="stt-hint" role="note">مسودة لك وحدك: لا تُحفظ ولا تُرسل ولا تُصحّح، وتُمسح عند مغادرة صفحة الامتحان (إلا ما تحفظه أنت صورةً على حاسوبك). اكتب إجابتك في مكانها من السؤال.</p>
+      {full && config.drawing && (
+        <button type="button" className="stt-btn stt-notes-toggle" aria-pressed={notesInFull} onClick={() => setNotesInFull(v => !v)}>{notesInFull ? "إخفاء الملاحظات" : "إظهار الملاحظات"}</button>
+      )}
+      <div className="stt-notes-box" hidden={!showNotes}>
+        <label className="stt-label" htmlFor={id + "-notes"}>ملاحظات</label>
+        <textarea id={id + "-notes"} className="stt-input stt-notes" dir="auto" maxLength={MAX_NOTES} value={notes} onChange={e => setNotes(e.target.value)} rows={full || config.drawing ? 3 : 6} spellCheck={false} />
+      </div>
+      {config.drawing && <Drawing full={full} />}
     </div>
   );
 }

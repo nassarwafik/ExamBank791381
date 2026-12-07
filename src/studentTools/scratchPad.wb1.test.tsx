@@ -1,0 +1,435 @@
+// @vitest-environment happy-dom
+import { describe, it, expect, afterEach, vi } from "vitest";
+import { render, cleanup, screen, fireEvent, within, waitFor } from "@testing-library/react";
+import StudentToolDock from "./StudentToolDock";
+import * as exportMod from "./drawingExport";
+import * as board from "./scratchBoard";
+import { boundsOf, fitView, hits, isRtlText, itemsInLasso, outline, paperStyle, pictureName, textBox, zoomAt, type BoardItem } from "./scratchBoard";
+
+// Whiteboard (owner request: «اجعل امكانية تكبيرها لكل الشاشة … متطورة كتابيا مثل Microsoft Whiteboard … واسمح بحفظ ما اكتب للحاسوب
+// ك png») — the scratch pad's board: full screen, tools, stroke eraser, undo / redo, zoom, palm rejection and «حفظ PNG».
+
+afterEach(() => { cleanup(); vi.restoreAllMocks(); document.body.style.overflow = ""; });
+
+const SPEC = { version: 1, tools: [{ id: "scratchPad", drawing: true }] };
+function openPad() {
+  render(<StudentToolDock studentTools={SPEC} />);
+  fireEvent.click(screen.getByTestId("student-tools-button"));
+  fireEvent.click(within(screen.getByRole("group", { name: "الأدوات المسموحة" })).getByRole("button", { name: "ورقة مسودة" }));
+  return screen.getByRole("dialog", { name: "ورقة مسودة" });
+}
+const count = (panel: HTMLElement) => within(panel).getByTestId("scratch-strokes").textContent;
+function stroke(canvas: HTMLElement, id: number, from: [number, number], to: [number, number], extra: Record<string, unknown> = {}) {
+  fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: id, clientX: from[0], clientY: from[1], ...extra });
+  fireEvent.pointerMove(canvas, { pointerId: id, buttons: 1, clientX: (from[0] + to[0]) / 2, clientY: (from[1] + to[1]) / 2, ...extra });
+  fireEvent.pointerMove(canvas, { pointerId: id, buttons: 1, clientX: to[0], clientY: to[1], ...extra });
+  fireEvent.pointerUp(canvas, { pointerId: id, ...extra });
+}
+const ink = (points: [number, number][], kind: BoardItem["kind"] = "pen"): BoardItem => ({ kind, color: "ink", width: 4, points: points.map(([x, y]) => [x, y, -1]) });
+
+describe("WB1 — the board's geometry", () => {
+  it("a stroke eraser touches a stroke near its line, not far from it; a partial-eraser mark is never touched", () => {
+    const line = ink([[0, 0], [100, 0]]);
+    expect(hits(line, 50, 8, 6)).toBe(true);
+    expect(hits(line, 50, 30, 6)).toBe(false);
+    expect(hits(ink([[0, 0], [100, 0]], "eraser"), 50, 0, 6)).toBe(false);
+    const rect: BoardItem = { kind: "rect", color: "ink", width: 2, points: [[0, 0, -1], [100, 50, -1]] };
+    expect(hits(rect, 100, 25, 4)).toBe(true);     // its right edge
+    expect(hits(rect, 50, 25, 4)).toBe(false);     // its empty middle
+    expect(outline({ kind: "ellipse", color: "ink", width: 2, points: [[0, 0, -1], [10, 10, -1]] }).length).toBeGreaterThan(8);
+  });
+  it("bounds leave the erasers out; an empty board has none; fit shows everything, never above 100 %", () => {
+    expect(boundsOf([])).toBeNull();
+    expect(boundsOf([ink([[0, 0]], "eraser")])).toBeNull();
+    const b = boundsOf([ink([[10, 20], [110, 70]])])!;
+    expect(b.minX).toBe(8); expect(b.maxY).toBe(72);
+    expect(fitView([ink([[0, 0], [100, 100]])], 800, 600).zoom).toBe(1);
+    expect(fitView([ink([[0, 0], [4000, 100]])], 800, 600).zoom).toBeLessThan(1);
+  });
+  it("zoom keeps the point under the pointer where it is, within 25 %–400 %", () => {
+    const v = zoomAt({ x: 0, y: 0, zoom: 1 }, 2, 100, 50);
+    expect(v).toEqual({ x: 50, y: 25, zoom: 2 });
+    expect(zoomAt({ x: 0, y: 0, zoom: 1 }, 100, 0, 0).zoom).toBe(4);
+    expect(zoomAt({ x: 0, y: 0, zoom: 1 }, 0.001, 0, 0).zoom).toBe(0.25);
+  });
+  it("the paper moves with the board; the picture's name is dated", () => {
+    expect(paperStyle("plain", { x: 0, y: 0, zoom: 1 })).toEqual({});
+    expect(paperStyle("grid", { x: 10, y: 0, zoom: 2 }).backgroundSize).toBe("56px 56px");
+    expect(pictureName(new Date(2026, 11, 7, 9, 5))).toBe("scratch-2026-12-07-0905.png");
+  });
+});
+
+describe("WB2 — text on the board: geometry", () => {
+  const text = (t: string): BoardItem => ({ kind: "text", color: "ink", width: 4, points: [[100, 50, -1]], text: t, size: 20, tw: 60 });
+  it("Arabic text grows to the left of where it starts, Latin to the right; no letter yet counts as Arabic", () => {
+    expect(isRtlText("مرحبا")).toBe(true);
+    expect(isRtlText("x = 2")).toBe(false);
+    expect(isRtlText("123 مرحبا")).toBe(true);
+    expect(isRtlText("")).toBe(true);
+    expect(textBox(text("مرحبا"))).toEqual({ minX: 40, maxX: 100, minY: 50, maxY: 76 });
+    expect(textBox(text("abc"))).toEqual({ minX: 100, maxX: 160, minY: 50, maxY: 76 });
+    expect(textBox(text("a\nb")).maxY).toBe(102);                     // two lines
+  });
+  it("the stroke eraser touches a text anywhere in its box; the text counts in the picture's bounds", () => {
+    expect(hits(text("abc"), 130, 60, 2)).toBe(true);
+    expect(hits(text("abc"), 130, 120, 2)).toBe(false);
+    expect(boundsOf([text("abc")])!.maxX).toBe(162);
+  });
+});
+
+describe("WB5 — the lasso: geometry", () => {
+  const around = (x0: number, y0: number, x1: number, y1: number): [number, number][] => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+  it("takes what is mostly inside the loop, in any shape; a graze is not enough; never a partial-eraser mark", () => {
+    const a = ink([[0, 0], [50, 0]]), b = ink([[200, 200], [260, 200]]), mark = ink([[10, 0], [40, 0]], "eraser");
+    expect(itemsInLasso([a, b, mark], around(-10, -10, 60, 20))).toEqual([0]);
+    expect(itemsInLasso([a, b], around(-10, -10, 300, 300))).toEqual([0, 1]);
+    expect(itemsInLasso([a], around(-10, -10, 10, 10))).toEqual([]);          // only the stroke's first fifth is inside
+    expect(itemsInLasso([a], around(-10, -10, 30, 10))).toEqual([0]);         // more than half
+    // an L-shaped loop: what lies in the L is taken, what lies in its missing corner is not
+    const L: [number, number][] = [[0, 0], [100, 0], [100, 40], [40, 40], [40, 100], [0, 100]];
+    expect(itemsInLasso([ink([[10, 10], [30, 10]]), ink([[60, 60], [90, 60]])], L)).toEqual([0]);
+    expect(itemsInLasso([a], [[0, 0], [5, 5]])).toEqual([]);                  // under three points: no loop
+  });
+});
+
+describe("WB1 — the scratch pad as a whiteboard", () => {
+  it("the scratch pad's panel can fill the screen; the board and the notes stay", () => {
+    const panel = openPad();
+    fireEvent.change(within(panel).getByLabelText("ملاحظات"), { target: { value: "x = 2" } });
+    stroke(within(panel).getByTestId("scratch-canvas"), 1, [10, 10], [60, 40]);
+    fireEvent.click(within(panel).getByRole("button", { name: "ملء الشاشة" }));
+    expect(panel.classList.contains("is-fullscreen")).toBe(true);
+    expect(within(panel).getByTestId("tool-scratchPad").classList.contains("is-full")).toBe(true);
+    expect(count(panel)).toBe("عدد الخطوط: 1");
+    // in full screen the notes fold away to leave the board the room; one button brings them back, with what was typed
+    fireEvent.click(within(panel).getByRole("button", { name: "إظهار الملاحظات" }));
+    expect((within(panel).getByLabelText("ملاحظات") as HTMLTextAreaElement).value).toBe("x = 2");
+    fireEvent.click(within(panel).getByRole("button", { name: "الخروج من ملء الشاشة" }));
+    expect(panel.classList.contains("is-fullscreen")).toBe(false);
+    expect(count(panel)).toBe("عدد الخطوط: 1");
+  });
+  it("undo and redo, by button and by Ctrl+Z / Ctrl+Y", () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    stroke(canvas, 1, [10, 10], [60, 10]);
+    stroke(canvas, 2, [10, 50], [60, 50]);
+    expect(count(panel)).toBe("عدد الخطوط: 2");
+    fireEvent.keyDown(canvas, { key: "z", ctrlKey: true });
+    expect(count(panel)).toBe("عدد الخطوط: 1");
+    fireEvent.click(within(panel).getByRole("button", { name: "إعادة" }));
+    expect(count(panel)).toBe("عدد الخطوط: 2");
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));
+    fireEvent.keyDown(canvas, { key: "y", ctrlKey: true });
+    expect(count(panel)).toBe("عدد الخطوط: 2");
+    fireEvent.click(within(panel).getByRole("button", { name: "مسح الرسم" }));
+    expect(count(panel)).not.toMatch(/عدد الخطوط/);
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));      // even clearing can be undone
+    expect(count(panel)).toBe("عدد الخطوط: 2");
+  });
+  it("the stroke eraser removes the whole stroke it touches, and only that one", () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    stroke(canvas, 1, [10, 10], [100, 10]);
+    stroke(canvas, 2, [10, 100], [100, 100]);
+    fireEvent.click(within(panel).getByRole("button", { name: "ممحاة الخطوط" }));
+    stroke(canvas, 3, [50, 5], [52, 14]);
+    expect(count(panel)).toBe("عدد الخطوط: 1");
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));
+    expect(count(panel)).toBe("عدد الخطوط: 2");
+  });
+  it("shapes are one stroke each; the hand moves the board and draws nothing", () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    for (const name of ["خط", "سهم", "مستطيل", "شكل بيضاوي"]) { fireEvent.click(within(panel).getByRole("button", { name })); stroke(canvas, 1, [10, 10], [80, 60]); }
+    expect(count(panel)).toBe("عدد الخطوط: 4");
+    fireEvent.click(within(panel).getByRole("button", { name: "تحريك اللوح" }));
+    stroke(canvas, 2, [10, 10], [80, 60]);
+    expect(count(panel)).toBe("عدد الخطوط: 4");
+  });
+  it("zoom − / + / 100 %", () => {
+    const panel = openPad();
+    const zoom = () => within(panel).getByTestId("scratch-zoom").textContent;
+    expect(zoom()).toBe("100٪");
+    fireEvent.click(within(panel).getByRole("button", { name: "تكبير" }));
+    expect(zoom()).toBe("125٪");
+    fireEvent.click(within(panel).getByRole("button", { name: "تصغير" }));
+    fireEvent.click(within(panel).getByRole("button", { name: "تصغير" }));
+    expect(zoom()).toBe("80٪");
+    fireEvent.click(within(panel).getByRole("button", { name: "الحجم الفعلي 100٪" }));
+    expect(zoom()).toBe("100٪");
+  });
+  it("palm rejection: once a stylus writes, a finger moves the board instead of drawing; the learner can switch it off", () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    const fingers = within(panel).getByRole("button", { name: "الإصبع يحرّك" });
+    expect(fingers.getAttribute("aria-pressed")).toBe("false");
+    stroke(canvas, 1, [10, 10], [60, 40], { pointerType: "touch" });            // before any stylus: a finger draws
+    expect(count(panel)).toBe("عدد الخطوط: 1");
+    stroke(canvas, 2, [10, 60], [60, 90], { pointerType: "pen", pressure: 0.7 });
+    expect(count(panel)).toBe("عدد الخطوط: 2");
+    expect(fingers.getAttribute("aria-pressed")).toBe("true");
+    stroke(canvas, 3, [100, 10], [150, 40], { pointerType: "touch" });          // the palm / a finger: no stroke
+    expect(count(panel)).toBe("عدد الخطوط: 2");
+    fireEvent.click(fingers);
+    stroke(canvas, 4, [100, 10], [150, 40], { pointerType: "touch" });
+    expect(count(panel)).toBe("عدد الخطوط: 3");
+  });
+  it("the stylus's eraser end erases whole strokes whatever tool is chosen", () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    stroke(canvas, 1, [10, 10], [100, 10], { pointerType: "pen", pressure: 0.5 });
+    stroke(canvas, 2, [50, 5], [52, 14], { pointerType: "pen", buttons: 32 });
+    expect(count(panel)).not.toMatch(/عدد الخطوط/);
+  });
+  it("«حفظ PNG» saves the drawing as a PNG to this computer (nothing is sent); it waits for a drawing", async () => {
+    const png = new Blob(["png"], { type: "image/png" });
+    const picture = vi.spyOn(board, "boardPicture").mockResolvedValue(png);
+    const download = vi.spyOn(exportMod, "download").mockImplementation(() => {});
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const panel = openPad();
+    const save = within(panel).getByTestId("scratch-save") as HTMLButtonElement;
+    expect(save.disabled).toBe(true);
+    stroke(within(panel).getByTestId("scratch-canvas"), 1, [10, 10], [60, 40]);
+    expect(save.disabled).toBe(false);
+    fireEvent.click(save);
+    await waitFor(() => expect(download).toHaveBeenCalledTimes(1));
+    expect(download.mock.calls[0][0]).toBe(png);
+    expect(download.mock.calls[0][1]).toMatch(/^scratch-\d{4}-\d{2}-\d{2}-\d{4}\.png$/);
+    expect(picture.mock.calls[0][0]).toHaveLength(1);
+    expect(within(panel).getByRole("status").textContent).toMatch(/حُفظت الصورة \(PNG\)/);
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+  it("a picture the browser cannot make is said, never a silent failure", async () => {
+    vi.spyOn(board, "boardPicture").mockResolvedValue(null);
+    const download = vi.spyOn(exportMod, "download").mockImplementation(() => {});
+    const panel = openPad();
+    stroke(within(panel).getByTestId("scratch-canvas"), 1, [10, 10], [60, 40]);
+    fireEvent.click(within(panel).getByTestId("scratch-save"));
+    await waitFor(() => expect(within(panel).getByRole("status").textContent).toMatch(/تعذّر حفظ الصورة/));
+    expect(download).not.toHaveBeenCalled();
+  });
+  it("WB2 — «نص»: a click opens a box on the board; typing and a click elsewhere places the text; Esc places it and keeps the panel", () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    fireEvent.click(within(panel).getByRole("button", { name: "نص" }));
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: 1, clientX: 200, clientY: 80 });
+    fireEvent.pointerUp(canvas, { pointerId: 1 });
+    const box = within(panel).getByLabelText("نص على اللوح") as HTMLTextAreaElement;
+    expect(box.getAttribute("dir")).toBe("rtl");
+    fireEvent.change(box, { target: { value: "س = 5" } });
+    fireEvent.blur(box);
+    expect(within(panel).queryByLabelText("نص على اللوح")).toBeNull();
+    expect(count(panel)).toBe("عدد الخطوط: 1");
+    // a second text, placed with Esc: the panel stays open
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: 2, clientX: 300, clientY: 200 });
+    const box2 = within(panel).getByLabelText("نص على اللوح");
+    fireEvent.change(box2, { target: { value: "x + 1" } });
+    expect(box2.getAttribute("dir")).toBe("ltr");
+    fireEvent.keyDown(box2, { key: "Escape" });
+    expect(within(panel).queryByLabelText("نص على اللوح")).toBeNull();
+    expect(panel.hidden).toBe(false);
+    expect(count(panel)).toBe("عدد الخطوط: 2");
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));
+    expect(count(panel)).toBe("عدد الخطوط: 1");
+  });
+  it("WB2 — an empty box adds nothing; a click on a text edits it; emptying it removes it (and that can be undone)", () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    fireEvent.click(within(panel).getByRole("button", { name: "نص" }));
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: 1, clientX: 200, clientY: 80 });
+    fireEvent.blur(within(panel).getByLabelText("نص على اللوح"));
+    expect(count(panel)).not.toMatch(/عدد الخطوط/);
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: 2, clientX: 200, clientY: 80 });
+    fireEvent.change(within(panel).getByLabelText("نص على اللوح"), { target: { value: "مرحبا" } });
+    fireEvent.blur(within(panel).getByLabelText("نص على اللوح"));
+    // a click inside the text opens it again, with its words
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: 3, clientX: 190, clientY: 80 });
+    fireEvent.pointerUp(canvas, { pointerId: 3, clientX: 190, clientY: 80 });
+    const again = within(panel).getByLabelText("نص على اللوح") as HTMLTextAreaElement;
+    expect(again.value).toBe("مرحبا");
+    fireEvent.change(again, { target: { value: "مرحبا بكم" } });
+    fireEvent.blur(again);
+    expect(count(panel)).toBe("عدد الخطوط: 1");
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: 4, clientX: 190, clientY: 80 });
+    fireEvent.pointerUp(canvas, { pointerId: 4, clientX: 190, clientY: 80 });
+    expect((within(panel).getByLabelText("نص على اللوح") as HTMLTextAreaElement).value).toBe("مرحبا بكم");
+    fireEvent.change(within(panel).getByLabelText("نص على اللوح"), { target: { value: "" } });
+    fireEvent.blur(within(panel).getByLabelText("نص على اللوح"));
+    expect(count(panel)).not.toMatch(/عدد الخطوط/);
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));
+    expect(count(panel)).toBe("عدد الخطوط: 1");
+  });
+  it("WB2 — a colour chosen while writing colours the text, and the box stays open; T chooses the tool", () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    fireEvent.keyDown(canvas, { key: "t" });
+    expect(within(panel).getByRole("button", { name: "نص" }).getAttribute("aria-pressed")).toBe("true");
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: 1, clientX: 200, clientY: 80 });
+    fireEvent.click(within(panel).getByRole("button", { name: "أحمر" }));
+    const box = within(panel).getByLabelText("نص على اللوح") as HTMLTextAreaElement;
+    expect(box.style.color).toBe("#dc2626");
+  });
+  it("WB3 — «نص»: pressing on a text and dragging moves it (one undo step); a click without moving edits it", () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    const box = () => within(panel).queryByLabelText("نص على اللوح") as HTMLTextAreaElement | null;
+    fireEvent.click(within(panel).getByRole("button", { name: "نص" }));
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: 1, clientX: 200, clientY: 80 });
+    fireEvent.change(box()!, { target: { value: "مرحبا" } });
+    fireEvent.blur(box()!);
+    // drag it 200 px down and 100 px left
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: 2, clientX: 190, clientY: 80 });
+    expect(box()).toBeNull();                                     // a press on a text does not open it yet
+    fireEvent.pointerMove(canvas, { pointerId: 2, buttons: 1, clientX: 140, clientY: 180 });
+    fireEvent.pointerMove(canvas, { pointerId: 2, buttons: 1, clientX: 90, clientY: 280 });
+    fireEvent.pointerUp(canvas, { pointerId: 2, clientX: 90, clientY: 280 });
+    expect(box()).toBeNull();                                     // a drag never opens the box
+    expect(count(panel)).toBe("عدد الخطوط: 1");                   // moved, not copied
+    // the text is now where it was dropped: a click there edits it; a click at the old place starts a new text
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: 3, clientX: 90, clientY: 280 });
+    fireEvent.pointerUp(canvas, { pointerId: 3, clientX: 90, clientY: 280 });
+    expect(box()!.value).toBe("مرحبا");
+    fireEvent.blur(box()!);
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: 4, clientX: 190, clientY: 80 });
+    expect(box()!.value).toBe("");
+    fireEvent.blur(box()!);
+    // one undo puts it back where it was
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: 5, clientX: 190, clientY: 80 });
+    fireEvent.pointerUp(canvas, { pointerId: 5, clientX: 190, clientY: 80 });
+    expect(box()!.value).toBe("مرحبا");
+  });
+  it("WB3 — a tiny slip of the pen (under 4 px) is a click: it edits, it does not move", () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    fireEvent.click(within(panel).getByRole("button", { name: "نص" }));
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: 1, clientX: 200, clientY: 80 });
+    fireEvent.change(within(panel).getByLabelText("نص على اللوح"), { target: { value: "abc" } });
+    fireEvent.blur(within(panel).getByLabelText("نص على اللوح"));
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: 2, clientX: 210, clientY: 80 });
+    fireEvent.pointerMove(canvas, { pointerId: 2, buttons: 1, clientX: 212, clientY: 82 });
+    fireEvent.pointerUp(canvas, { pointerId: 2, clientX: 212, clientY: 82 });
+    expect((within(panel).getByLabelText("نص على اللوح") as HTMLTextAreaElement).value).toBe("abc");
+    fireEvent.blur(within(panel).getByLabelText("نص على اللوح"));
+    expect(within(panel).getByRole("button", { name: "تراجع" }).hasAttribute("disabled")).toBe(false);
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));   // the only step is the text's creation
+    expect(count(panel)).not.toMatch(/عدد الخطوط/);
+  });
+  const at = (canvas: HTMLElement, id: number, x: number, y: number, extra: Record<string, unknown> = {}) => {
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: id, clientX: x, clientY: y, ...extra });
+    fireEvent.pointerUp(canvas, { pointerId: id, clientX: x, clientY: y, ...extra });
+  };
+  const drag = (canvas: HTMLElement, id: number, from: [number, number], to: [number, number]) => {
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: id, clientX: from[0], clientY: from[1] });
+    fireEvent.pointerMove(canvas, { pointerId: id, buttons: 1, clientX: (from[0] + to[0]) / 2, clientY: (from[1] + to[1]) / 2 });
+    fireEvent.pointerMove(canvas, { pointerId: id, buttons: 1, clientX: to[0], clientY: to[1] });
+    fireEvent.pointerUp(canvas, { pointerId: id, clientX: to[0], clientY: to[1] });
+  };
+  const lasso = (canvas: HTMLElement, id: number, path: [number, number][], extra: Record<string, unknown> = {}) => {
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: id, clientX: path[0][0], clientY: path[0][1], ...extra });
+    for (const [x, y] of path.slice(1)) fireEvent.pointerMove(canvas, { pointerId: id, buttons: 1, clientX: x, clientY: y, ...extra });
+    fireEvent.pointerUp(canvas, { pointerId: id, clientX: path[path.length - 1][0], clientY: path[path.length - 1][1], ...extra });
+  };
+  const selectionOf = (panel: HTMLElement) => within(panel).queryByTestId("scratch-selection")?.textContent ?? "";
+  /** Which of the two test strokes the stroke eraser finds at a point (to see where they are now). */
+  function strokesAt(panel: HTMLElement, canvas: HTMLElement, x: number, y: number) {
+    const before = count(panel);
+    fireEvent.click(within(panel).getByRole("button", { name: "ممحاة الخطوط" }));
+    stroke(canvas, 90, [x, y - 2], [x, y + 2]);
+    const left = count(panel);
+    if (left !== before) fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));   // put back only what it erased
+    fireEvent.click(within(panel).getByRole("button", { name: "تحديد" }));
+    return left;
+  }
+  it("WB4 — «تحديد»: a click selects a stroke; dragging it moves it (one undo step); a click on empty board clears", () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    stroke(canvas, 1, [10, 20], [100, 20]);
+    stroke(canvas, 2, [10, 200], [100, 200]);
+    fireEvent.click(within(panel).getByRole("button", { name: "تحديد" }));
+    at(canvas, 3, 50, 20);
+    expect(selectionOf(panel)).toMatch(/محدد: 1/);
+    drag(canvas, 4, [50, 20], [350, 120]);                              // moves the first stroke 300 right, 100 down
+    expect(count(panel)).toBe("عدد الخطوط: 2");
+    expect(selectionOf(panel)).toMatch(/محدد: 1/);                      // still selected after the move
+    expect(strokesAt(panel, canvas, 350, 120)).toBe("عدد الخطوط: 1");   // it is at its new place…
+    expect(strokesAt(panel, canvas, 50, 20)).toBe("عدد الخطوط: 2");     // …and no longer at the old one
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));
+    expect(strokesAt(panel, canvas, 50, 20)).toBe("عدد الخطوط: 1");     // one undo puts it back
+    at(canvas, 5, 500, 300);
+    expect(selectionOf(panel)).toBe("");
+  });
+  it("WB5 — a lasso takes several; Shift+click adds / removes one; the group moves together", () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    stroke(canvas, 1, [10, 20], [100, 20]);
+    fireEvent.click(within(panel).getByRole("button", { name: "مستطيل" }));
+    stroke(canvas, 2, [10, 60], [100, 120]);
+    fireEvent.click(within(panel).getByRole("button", { name: "تحديد" }));
+    lasso(canvas, 3, [[0, 0], [130, 0], [130, 140], [0, 140], [0, 5]]);    // a free-hand loop round both
+    expect(selectionOf(panel)).toMatch(/محدد: 2/);
+    at(canvas, 4, 50, 20, { shiftKey: true });
+    expect(selectionOf(panel)).toMatch(/محدد: 1/);
+    at(canvas, 5, 50, 20, { shiftKey: true });
+    expect(selectionOf(panel)).toMatch(/محدد: 2/);
+    drag(canvas, 6, [100, 90], [400, 90]);                              // pressing the rectangle's edge moves both
+    expect(strokesAt(panel, canvas, 350, 20)).toBe("عدد الخطوط: 1");
+    expect(strokesAt(panel, canvas, 400, 90)).toBe("عدد الخطوط: 1");
+  });
+  it("WB4 — Delete removes the selection; Ctrl+A selects all; Esc clears without closing the panel; arrows nudge", () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    stroke(canvas, 1, [10, 20], [100, 20]);
+    stroke(canvas, 2, [10, 200], [100, 200]);
+    fireEvent.keyDown(canvas, { key: "a", ctrlKey: true });
+    expect(within(panel).getByRole("button", { name: "تحديد" }).getAttribute("aria-pressed")).toBe("true");
+    expect(selectionOf(panel)).toMatch(/محدد: 2/);
+    fireEvent.keyDown(canvas, { key: "Escape" });
+    expect(selectionOf(panel)).toBe("");
+    expect(panel.hidden).toBe(false);
+    at(canvas, 3, 50, 200);
+    for (let i = 0; i < 3; i++) fireEvent.keyDown(canvas, { key: "ArrowDown", shiftKey: true });   // 30 px down
+    expect(strokesAt(panel, canvas, 50, 230)).toBe("عدد الخطوط: 1");
+    at(canvas, 4, 50, 230);
+    fireEvent.keyDown(canvas, { key: "Delete" });
+    expect(count(panel)).toBe("عدد الخطوط: 1");
+    expect(selectionOf(panel)).toBe("");
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));
+    expect(count(panel)).toBe("عدد الخطوط: 2");
+  });
+  it("WB4 — a colour or a width chosen with a selection restyles it (one undo step); the delete button too", () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    stroke(canvas, 1, [10, 20], [100, 20]);
+    fireEvent.click(within(panel).getByRole("button", { name: "تحديد" }));
+    expect((within(panel).getByRole("button", { name: "حذف المحدد" }) as HTMLButtonElement).disabled).toBe(true);
+    at(canvas, 2, 50, 20);
+    fireEvent.click(within(panel).getByRole("button", { name: "أحمر" }));
+    fireEvent.click(within(panel).getByRole("button", { name: "عريض" }));
+    expect(selectionOf(panel)).toMatch(/محدد: 1/);
+    // restyled twice → two undo steps back to the first stroke alone (then the stroke itself)
+    fireEvent.click(within(panel).getByRole("button", { name: "حذف المحدد" }));
+    expect(count(panel)).not.toMatch(/عدد الخطوط/);
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));
+    expect(count(panel)).toBe("عدد الخطوط: 1");
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));
+    expect(count(panel)).not.toMatch(/عدد الخطوط/);
+  });
+  it("WB5 — a lasso round one item leaves its neighbour; Shift+lasso adds to the selection", () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    stroke(canvas, 1, [10, 20], [100, 20]);
+    stroke(canvas, 2, [200, 20], [300, 20]);
+    stroke(canvas, 3, [10, 200], [100, 200]);
+    fireEvent.click(within(panel).getByRole("button", { name: "تحديد" }));
+    // a loop round the first stroke that brushes the start of the second: only the first
+    lasso(canvas, 4, [[0, 0], [215, 0], [215, 40], [0, 40], [0, 2]]);
+    expect(selectionOf(panel)).toMatch(/محدد: 1/);
+    lasso(canvas, 5, [[0, 180], [120, 180], [120, 220], [0, 220], [0, 182]], { shiftKey: true });
+    expect(selectionOf(panel)).toMatch(/محدد: 2/);
+    lasso(canvas, 6, [[400, 400], [500, 400], [500, 500], [400, 500]]);        // a loop round nothing clears it
+    expect(selectionOf(panel)).toBe("");
+  });
+});
