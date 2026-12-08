@@ -20,12 +20,16 @@ const { resolveLanguage } = require("../../gateway/registry.js");
 const { evaluateOfficialCodingRun, officialCodingScoreFor, officialCaseToken } = require("../../../api/src/lib/shared-finalization/codingContract.js");
 const { reconstructTemplateSource } = require("../../../api/src/lib/shared-finalization/codingTemplate.js");
 const { whyNotComplete } = require("./why-not-complete.js");
+const { createInfraRetry, officialInfraWhy } = require("./infra-retry.js");
 
 const ROOT = path.join(__dirname, "..", "..", "..");
 const ITEMS = path.join(ROOT, "api", "src", "data", "exam-library", "items");
 const LAB = path.join(ROOT, "scripts", "coding-lab-899371");
 const orphans = () => spawnSync("docker", ["ps", "-aq", "--filter", "label=smartassess.coding-runner=1"], { encoding: "utf8" }).stdout.trim();
 let seq = 0;
+// one more run for an outcome a stalled CI runner can cause (never for a verdict): at most 3 in this file, each printed
+const retry = createInfraRetry();
+const official = (label, run, reference) => retry.attempt(label, run, (v, e) => officialInfraWhy(v, e, x => whyNotComplete(x.r, x.evaluation, x.wallMs), { reference }));
 const jobId = () => "cg_codinglab899371" + String(++seq).padStart(6, "0");
 
 const items = fs.readdirSync(ITEMS).filter(f => /^CL899371-\d\d\.json$/.test(f)).sort().map(f => JSON.parse(fs.readFileSync(path.join(ITEMS, f), "utf8")));
@@ -60,13 +64,13 @@ for (const item of items) {
     const sb = createDockerSandbox();
     for (const [index, node] of item.examSnapshot.questions.entries()) {
       const where = node.examQuestionId + " (" + node.sourceQuestionId + ")";
-      const ref = await officialRun(sb, node, node.answer.referenceSolutions.csharp);
+      const ref = await official(where + " reference", () => officialRun(sb, node, node.answer.referenceSolutions.csharp), true);
       assert.equal(ref.r.compile.status, "compiled", where + " the reference compiles: " + (ref.r.compile.stderr || ""));
       assert.deepEqual(ref.r.cases.map(c => c.status), node.answer.hiddenTests.map(() => "success"), where + " every reference case ends normally");
       assert.equal(ref.evaluation.kind, "complete", where + whyNotComplete(ref.r, ref.evaluation, ref.wallMs));
       assert.equal(ref.evaluation.passedCount, node.answer.hiddenTests.length, where + " the reference passes every hidden test: " + JSON.stringify(ref.evaluation.cases.filter(c => !c.passed)));
       assert.equal(ref.score, node.marks, where + " full marks");
-      const wrong = await officialRun(sb, node, wrongProgram(item, index, node));
+      const wrong = await official(where + " known-wrong", () => officialRun(sb, node, wrongProgram(item, index, node)));
       assert.equal(wrong.r.compile.status, "compiled", where + " the known-wrong program compiles (a logic slip, not a syntax error)");
       assert.equal(wrong.evaluation.kind, "complete", where + whyNotComplete(wrong.r, wrong.evaluation, wrong.wallMs));
       assert.ok(wrong.score < node.marks, where + " the known-wrong program earns less than full marks (" + wrong.score + ")");
