@@ -227,6 +227,28 @@ export function croppedImage(it: BoardItem, keep: Box): BoardItem | null {
   return { ...it, crop: [cx + s0 * cw, cy + t0 * ch, (s1 - s0) * cw, (t1 - t0) * ch], points: [[x0, y0, -1], [x1, y1, -1]] };
 }
 
+/**
+ * The cropped image shown whole again (null when it is not cropped): at the same scale, and with the part that was shown staying
+ * where it was, so the picture grows round it.
+ */
+export function uncroppedImage(it: BoardItem): BoardItem | null {
+  if (!it.crop) return null;
+  const [cx, cy, cw, ch] = it.crop;
+  if (!(cw > 0 && ch > 0)) return null;
+  const a = it.points[0], b = it.points[it.points.length - 1];
+  const w = Math.abs(b[0] - a[0]), h = Math.abs(b[1] - a[1]), mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+  const turns = (((it.rot ?? 0) % 4) + 4) % 4, side = turns % 2 === 1;
+  // the whole picture's size, upright (before its turns), at the scale the part is shown
+  const fw = (side ? h : w) / cw, fh = (side ? w : h) / ch;
+  // from the part's centre to the picture's centre, upright, then turned as the picture is (a clockwise quarter: (x, y) → (−y, x))
+  let dx = (0.5 - (cx + cw / 2)) * fw, dy = (0.5 - (cy + ch / 2)) * fh;
+  for (let i = 0; i < turns; i++) [dx, dy] = [-dy, dx];
+  const W = side ? fh : fw, H = side ? fw : fh, ox = mx + dx, oy = my + dy;
+  const next: BoardItem = { ...it, points: [[ox - W / 2, oy - H / 2, -1], [ox + W / 2, oy + H / 2, -1]] };
+  delete next.crop;
+  return next;
+}
+
 /** Does the box touch / overlap another? */
 export const boxesMeet = (a: Box, b: Box) => a.minX <= b.maxX && a.maxX >= b.minX && a.minY <= b.maxY && a.maxY >= b.minY;
 /** Is the point inside the closed polygon? (even-odd rule) */

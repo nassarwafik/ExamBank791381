@@ -2,7 +2,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type 
 import type { ScratchPadToolV1 } from "./studentToolsSpec";
 import { backgroundOf, download } from "./drawingExport";
 import {
-  COLORS, croppedImage, IMAGE_MAX_BYTES, rotatedImage, INK, PAPERS, SCALE_MAX_SIDE, SCALE_MIN_SIDE, TEXT_LINE, WIDTHS, boardPicture, boundsOf, itemsInLasso, onImageLoaded, readImageFile,
+  COLORS, croppedImage, uncroppedImage, IMAGE_MAX_BYTES, rotatedImage, INK, PAPERS, SCALE_MAX_SIDE, SCALE_MIN_SIDE, TEXT_LINE, WIDTHS, boardPicture, boundsOf, itemsInLasso, onImageLoaded, readImageFile,
   scaledBy, clampZoom, drawItem, drawItems, fitView, hits, isRtlText, isShape, measureText, paperStyle,
   pictureName, textSize, toWorld, zoomAt,
   type BoardItem, type BoardTool, type ItemKind, type Paper, type Pt, type View
@@ -32,7 +32,8 @@ import {
 //     file dropped on the board, or «إدراج صورة». It is read here, scaled down if large, and never sent; it is then selected, to move,
 //     resize, copy or delete like any item, and it is in the saved PNG;
 //   • «تدوير الصورة» turns the selected pictures a quarter clockwise; «قص الصورة» (one picture selected): a rectangle dragged over it
-//     keeps only that part (Esc leaves without cropping). Both are one undo step; the picture itself is kept whole, so nothing is lost;
+//     keeps only that part (Esc leaves without cropping); «استعادة الصورة كاملة» shows the selected cropped pictures whole again, the
+//     part that was shown staying in place. Each is one undo step; the picture itself is kept whole, so nothing is lost;
 //   • undo / redo (Ctrl+Z / Ctrl+Y), paper (plain, grid, lines, dots);
 //   • «حفظ PNG»: the drawing saved as a picture to THIS computer's downloads — never sent anywhere.
 
@@ -351,6 +352,15 @@ function Drawing({ full }: { full: boolean }) {
     if (!turn.length) return;
     commit(itemsRef.current.map((it, i) => (turn.includes(i) ? rotatedImage(it) : it)), selRef.current);
   };
+  /** «استعادة الصورة كاملة»: the selected cropped pictures shown whole again (one undo step). */
+  const uncropSelected = () => {
+    const sel = selRef.current, list = itemsRef.current;
+    const whole = sel.filter(i => list[i]?.kind === "image" && list[i].crop);
+    if (!whole.length) return;
+    endCrop();
+    commit(list.map((it, i) => (whole.includes(i) ? uncroppedImage(it) ?? it : it)), sel);
+    setSaveState(""); setNotice(whole.length > 1 ? "أُعيدت الصور كاملة." : "أُعيدت الصورة كاملة.");
+  };
   /** «قص الصورة»: with one picture selected, the next rectangle dragged keeps only the part of it inside; pressed again, it stops. */
   const toggleCrop = () => {
     if (cropRef.current !== null) { endCrop(); setNotice(""); return; }
@@ -520,7 +530,7 @@ function Drawing({ full }: { full: boolean }) {
       if (!next) { setNotice("اسحب مستطيلًا داخل الصورة على الجزء الذي تريد إبقاءه (Esc للإلغاء)."); present(); return; }
       endCrop();
       commit(list.map((x, i) => (i === index ? next : x)), [index]);
-      setNotice("قُصّت الصورة. «تراجع» يعيدها كما كانت.");
+      setNotice("قُصّت الصورة. «استعادة الصورة كاملة» يعيدها كما كانت في أي وقت.");
       return;
     }
     if ("lasso" in l) {
@@ -636,6 +646,8 @@ function Drawing({ full }: { full: boolean }) {
           <button type="button" className="stt-board-btn" onClick={rotateSelected} disabled={!selected.some(i => items[i]?.kind === "image")} aria-label="تدوير الصورة" title="تدوير الصورة المحددة ربع دورة مع عقارب الساعة">{svg(<><path d="M20 11a8 8 0 1 0-2.3 5.7" /><path d="M20 4v7h-7" /></>)}</button>
           <button type="button" className={"stt-board-btn" + (cropping !== null ? " is-on" : "")} onClick={toggleCrop} aria-pressed={cropping !== null}
             disabled={cropping === null && !(selected.length === 1 && items[selected[0]]?.kind === "image")} aria-label="قص الصورة" title="قص الصورة المحددة: اسحب مستطيلًا على الجزء الذي تريد إبقاءه">{svg(<><path d="M7 3v14h14" /><path d="M3 7h14v14" /></>)}</button>
+          <button type="button" className="stt-board-btn" onClick={uncropSelected} disabled={!selected.some(i => items[i]?.kind === "image" && items[i].crop)}
+            aria-label="استعادة الصورة كاملة" title="استعادة الصورة المقصوصة كاملة">{svg(<><path d="M7 3v14h14" strokeDasharray="2.5 2" /><path d="M3 7h14v14" strokeDasharray="2.5 2" /><path d="M10 14l4-4m0 0h-3m3 0v3" /></>)}</button>
         </div>
         <div className="stt-board-group" role="group" aria-label="التحرير">
           <button type="button" className="stt-board-btn" onClick={undo} disabled={!past.length} aria-label="تراجع" title="تراجع (Ctrl+Z)">{svg(<><path d="M9 14L4 9l5-5" /><path d="M4 9h11a5 5 0 0 1 0 10h-3" /></>)}</button>
