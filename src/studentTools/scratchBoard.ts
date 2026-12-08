@@ -5,7 +5,7 @@
  */
 
 export type BoardTool = "select" | "pen" | "highlighter" | "eraser" | "strokeEraser" | "line" | "arrow" | "rect" | "ellipse" | "text" | "pan";
-export type ItemKind = "pen" | "highlighter" | "eraser" | "line" | "arrow" | "rect" | "ellipse" | "text" | "image";
+export type ItemKind = "pen" | "highlighter" | "eraser" | "line" | "arrow" | "rect" | "ellipse" | "text" | "image" | "polygon";
 /** x, y in world units; p = pen pressure 0..1, or -1 when the device reports none (mouse, finger). */
 export type Pt = [number, number, number];
 /** A text item: `points[0]` is where it starts (its top, and its right edge in Arabic / its left edge in Latin), `size` its letters'
@@ -17,7 +17,9 @@ export type BoardItem = { kind: ItemKind; color: string; width: number; points: 
   /** An image's quarter turns clockwise (0–3; none = 0). */
   rot?: number;
   /** The part of an image's picture that is shown, as fractions of the picture before turning: [x, y, width, height]; none = all. */
-  crop?: [number, number, number, number] };
+  crop?: [number, number, number, number];
+  /** An arrow with a head at both ends (none = a head at its end only). */
+  both?: boolean };
 export type View = { x: number; y: number; zoom: number };
 export type Paper = "plain" | "grid" | "lines" | "dots";
 
@@ -143,6 +145,7 @@ export function outline(it: BoardItem): [number, number][] {
   if (!p.length) return [];
   if (it.kind === "text") { const b = textBox(it); return [[b.minX, b.minY], [b.maxX, b.minY], [b.maxX, b.maxY], [b.minX, b.maxY], [b.minX, b.minY]]; }
   if (it.kind === "image") { const a = p[0], b = p[p.length - 1]; return [[a[0], a[1]], [b[0], a[1]], [b[0], b[1]], [a[0], b[1]], [a[0], a[1]]]; }
+  if (it.kind === "polygon") return [...p, p[0]].map(q => [q[0], q[1]]);   // closed: its corners, back to the first
   if (!isShape(it.kind)) return p.map(q => [q[0], q[1]]);
   const a = p[0], b = p[p.length - 1];
   if (it.kind === "rect") return [[a[0], a[1]], [b[0], a[1]], [b[0], b[1]], [a[0], b[1]], [a[0], a[1]]];
@@ -247,6 +250,145 @@ export function uncroppedImage(it: BoardItem): BoardItem | null {
   const next: BoardItem = { ...it, points: [[ox - W / 2, oy - H / 2, -1], [ox + W / 2, oy + H / 2, -1]] };
   delete next.crop;
   return next;
+}
+
+// ── smart shapes («أشكال ذكية»): a shape drawn by hand, recognised and drawn clean ──
+export type SmartShape = { kind: "line" | "arrow" | "rect" | "ellipse" | "polygon"; points: Pt[]; name: string };
+type XY = [number, number];
+const pathLength = (p: readonly XY[]) => p.reduce((s, q, i) => (i ? s + Math.hypot(q[0] - p[i - 1][0], q[1] - p[i - 1][1]) : 0), 0);
+/** The corners kept by Ramer–Douglas–Peucker: points farther than `eps` from the line between the kept ones. */
+function simplify(p: readonly XY[], eps: number): XY[] {
+  if (p.length < 3) return [...p];
+  let far = 0, at = 0;
+  for (let i = 1; i < p.length - 1; i++) { const d = segDist(p[i][0], p[i][1], p[0][0], p[0][1], p[p.length - 1][0], p[p.length - 1][1]); if (d > far) { far = d; at = i; } }
+  if (far <= eps) return [p[0], p[p.length - 1]];
+  return [...simplify(p.slice(0, at + 1), eps).slice(0, -1), ...simplify(p.slice(at), eps)];
+}
+/** The mean distance of the points to a closed polygon's sides. */
+function polygonFit(p: readonly XY[], corners: readonly XY[]): number {
+  let sum = 0;
+  for (const [x, y] of p) {
+    let best = Infinity;
+    for (let i = 0; i < corners.length; i++) { const a = corners[i], b = corners[(i + 1) % corners.length]; best = Math.min(best, segDist(x, y, a[0], a[1], b[0], b[1])); }
+    sum += best;
+  }
+  return sum / p.length;
+}
+/** The end of a straight stroke from `s` to `e`, levelled or made upright when it is within 6° of it. */
+function levelled(s: XY, e: XY): XY {
+  const deg = Math.abs(((Math.atan2(e[1] - s[1], e[0] - s[0]) * 180) / Math.PI) % 180);
+  if (Math.min(deg, 180 - deg) < 6) return [e[0], s[1]];
+  if (Math.abs(deg - 90) < 6) return [s[0], e[1]];
+  return e;
+}
+/**
+ * Is `head` an arrow's head at `tip`, for a shaft that comes from `from`? Measured against the head's own size (its reach from the
+ * tip): it starts at the tip, reaches out to both sides of the shaft (its two barbs), lies behind the tip (a «<» opening the other
+ * way is no head), and is small beside the shaft.
+ */
+function isArrowHead(head: readonly XY[], from: XY, tip: XY): boolean {
+  const shaft = Math.hypot(tip[0] - from[0], tip[1] - from[1]);
+  if (head.length < 2 || shaft <= 0) return false;
+  const ux = (tip[0] - from[0]) / shaft, uy = (tip[1] - from[1]) / shaft;
+  let left = 0, right = 0, reach = 0, nearest = Infinity, ahead = -Infinity;
+  for (const [x, y] of head) {
+    const dx = x - tip[0], dy = y - tip[1], d = Math.hypot(dx, dy), side = ux * dy - uy * dx;
+    left = Math.max(left, side); right = Math.min(right, side); reach = Math.max(reach, d); nearest = Math.min(nearest, d);
+    ahead = Math.max(ahead, dx * ux + dy * uy);
+  }
+  return reach >= 0.04 * shaft && reach <= 0.45 * shaft && nearest <= Math.max(0.4 * reach, 0.05 * shaft)
+    && ahead <= 0.3 * reach && left >= 0.2 * reach && -right >= 0.2 * reach;
+}
+/**
+ * A head drawn as its own stroke (a «V» or «^») at one end of a straight line or of an arrow: which end, or null. A line becomes an
+ * arrow pointing to that end; an arrow given a head at its other end (its start) becomes a double-headed arrow. A head at the end an
+ * arrow already points to, or on a double-headed arrow, is none.
+ */
+export function arrowHeadOn(line: BoardItem, stroke: readonly Pt[]): "end" | "start" | null {
+  const arrow = line.kind === "arrow";
+  if ((line.kind !== "line" && !(arrow && !line.both)) || line.points.length < 2 || stroke.length < 2) return null;
+  const a: XY = [line.points[0][0], line.points[0][1]], b: XY = [line.points[line.points.length - 1][0], line.points[line.points.length - 1][1]];
+  const head: XY[] = stroke.map(q => [q[0], q[1]]);
+  if (!arrow && isArrowHead(head, a, b)) return "end";
+  if (isArrowHead(head, b, a)) return "start";
+  return null;
+}
+/** The line made an arrow pointing to the end its head was drawn at; an arrow given a head at its start, a double-headed arrow. */
+export function headedLine(line: BoardItem, at: "end" | "start"): BoardItem {
+  const a = line.points[0], b = line.points[line.points.length - 1];
+  if (line.kind === "arrow") return { ...line, both: true };
+  return { ...line, kind: "arrow", points: at === "end" ? [a, b] : [b, a] };
+}
+export const SMART_MIN_SIZE = 40;   // world units at 100 %: smaller marks stay as written (a dot, a letter)
+/**
+ * What shape a hand-drawn stroke is, if it is clearly one: a straight line (snapped to level / upright when within 6°), an arrow
+ * (a straight shaft, then its head drawn at the tip without lifting the pen), a circle or
+ * ellipse, a rectangle or square, a triangle, or another four-sided shape. Null when it is not clearly a shape (writing, a curve,
+ * a scribble, an open stroke, or a mark smaller than `minSize`): it then stays as it was written.
+ */
+export function recognizeShape(stroke: readonly Pt[], minSize = SMART_MIN_SIZE): SmartShape | null {
+  const p: XY[] = stroke.map(q => [q[0], q[1]]);
+  if (p.length < 5) return null;
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const [x, y] of p) { minX = Math.min(minX, x); minY = Math.min(minY, y); maxX = Math.max(maxX, x); maxY = Math.max(maxY, y); }
+  const w = maxX - minX, h = maxY - minY, diag = Math.hypot(w, h);
+  if (diag < minSize) return null;
+  // the length measured on points a little apart, so a shaky hand does not make the stroke look longer than it is
+  const step = diag / 15, sparse: XY[] = [p[0]];
+  for (const q of p.slice(1)) if (Math.hypot(q[0] - sparse[sparse.length - 1][0], q[1] - sparse[sparse.length - 1][1]) >= step) sparse.push(q);
+  sparse.push(p[p.length - 1]);
+  const len = pathLength(sparse);
+  if (len <= 0) return null;
+  const s = p[0], e = p[p.length - 1], chord = Math.hypot(e[0] - s[0], e[1] - s[1]);
+  const pt = (x: number, y: number): Pt => [x, y, -1];
+  // an arrow in one stroke: a straight shaft to its tip (where the stroke first gets as far from the start as it ever does: a head
+  // drawn out and back passes the tip again), then the head drawn round the tip
+  const dist = p.map(([x, y]) => Math.hypot(x - s[0], y - s[1])), far = Math.max(...dist);
+  let tipAt = dist.findIndex(d => d >= 0.98 * far);
+  while (tipAt + 1 < p.length && dist[tipAt + 1] > dist[tipAt]) tipAt++;
+  if (far >= 0.8 * diag && tipAt < p.length - 2) {
+    const tip = p[tipAt], shaftPath = p.slice(0, tipAt + 1);
+    const straight = Math.max(...shaftPath.map(([x, y]) => segDist(x, y, s[0], s[1], tip[0], tip[1]))) <= 0.06 * far;
+    if (straight && isArrowHead(p.slice(tipAt + 1), s, tip)) {
+      const [ex, ey] = levelled(s, tip);
+      return { kind: "arrow", points: [pt(s[0], s[1]), pt(ex, ey)], name: "سهم" };
+    }
+  }
+  // a straight line: the stroke is barely longer than the distance it covers, and never strays from it
+  if (chord >= 0.85 * len && Math.max(...p.map(([x, y]) => segDist(x, y, s[0], s[1], e[0], e[1]))) <= 0.06 * chord) {
+    const [ex, ey] = levelled(s, e);
+    return { kind: "line", points: [pt(s[0], s[1]), pt(ex, ey)], name: "خط مستقيم" };
+  }
+  // the other shapes are closed: the stroke ends near where it began, and goes round once
+  if (chord > Math.max(0.22 * diag, 0.12 * len) || len < 2 * Math.max(w, h)) return null;
+  const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2, rx = w / 2, ry = h / 2;
+  if (rx < minSize / 4 || ry < minSize / 4) return null;   // a closed stroke as thin as a line: not a shape
+  const ellipseErr = p.reduce((sum, [x, y]) => sum + Math.abs(Math.hypot((x - cx) / rx, (y - cy) / ry) - 1), 0) / p.length;
+  const rectErr = p.reduce((sum, [x, y]) => sum + Math.min(x - minX, maxX - x, y - minY, maxY - y), 0) / p.length / diag;
+  let corners = simplify(p, 0.07 * diag);
+  if (corners.length > 2 && Math.hypot(corners[0][0] - corners[corners.length - 1][0], corners[0][1] - corners[corners.length - 1][1]) < 0.2 * diag) corners = corners.slice(0, -1);
+  // where the stroke began in the middle of a side, that start is no corner
+  if (corners.length > 3) {
+    const a = corners[corners.length - 1], b = corners[0], c = corners[1];
+    if (segDist(b[0], b[1], a[0], a[1], c[0], c[1]) < 0.07 * diag) corners = corners.slice(1);
+  }
+  const polyErr = corners.length >= 3 ? polygonFit(p, corners) / diag : Infinity;
+  const square = (a: number, b: number) => Math.abs(a - b) <= 0.12 * Math.max(a, b);
+  const boxed = (kind: "rect" | "ellipse", name: string, round: string): SmartShape => {
+    if (!square(w, h)) return { kind, points: [pt(minX, minY), pt(maxX, maxY)], name };
+    const r = (w + h) / 4;   // nearly as wide as tall: a circle / a square
+    return { kind, points: [pt(cx - r, cy - r), pt(cx + r, cy + r)], name: round };
+  };
+  // five to eight corners fitted much more closely than an ellipse (a pentagon, a hexagon): not recognised with certainty, so it stays
+  // as written rather than becoming the wrong shape
+  const ellipseDist = ellipseErr * (rx + ry) / 2 / diag;
+  if (corners.length >= 5 && corners.length <= 8 && polyErr < 0.65 * ellipseDist) return null;
+  if (ellipseErr < 0.09) return boxed("ellipse", "شكل بيضاوي", "دائرة");
+  if (corners.length === 3 && polyErr < 0.04) return { kind: "polygon", points: corners.map(([x, y]) => pt(x, y)), name: "مثلث" };
+  if (rectErr < 0.035) return boxed("rect", "مستطيل", "مربع");
+  if (corners.length === 4 && polyErr < 0.04) return { kind: "polygon", points: corners.map(([x, y]) => pt(x, y)), name: "شكل رباعي" };
+  if (ellipseErr < 0.14 && corners.length > 4) return boxed("ellipse", "شكل بيضاوي", "دائرة");
+  return null;
 }
 
 /** Does the box touch / overlap another? */
@@ -358,6 +500,11 @@ export function drawItem(ctx: CanvasRenderingContext2D, it: BoardItem, ink: stri
     ctx.direction = rtl ? "rtl" : "ltr";
     ctx.textAlign = rtl ? "right" : "left";
     textLines(it).forEach((line, i) => ctx.fillText(line, x, y + i * size * TEXT_LINE + size * (TEXT_LINE - 1) / 2));
+  } else if (it.kind === "polygon") {   // straight sides, sharp corners
+    ctx.beginPath();
+    it.points.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+    ctx.closePath();
+    ctx.stroke();
   } else if (!isShape(it.kind)) inkPath(ctx, it);
   else {
     const a = it.points[0], b = it.points[it.points.length - 1];
@@ -367,12 +514,17 @@ export function drawItem(ctx: CanvasRenderingContext2D, it: BoardItem, ink: stri
     else { ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); }
     ctx.stroke();
     if (it.kind === "arrow" && Math.hypot(b[0] - a[0], b[1] - a[1]) > 1) {
-      const ang = Math.atan2(b[1] - a[1], b[0] - a[0]), head = Math.max(10, it.width * 4);
-      ctx.beginPath();
-      ctx.moveTo(b[0] - head * Math.cos(ang - Math.PI / 7), b[1] - head * Math.sin(ang - Math.PI / 7));
-      ctx.lineTo(b[0], b[1]);
-      ctx.lineTo(b[0] - head * Math.cos(ang + Math.PI / 7), b[1] - head * Math.sin(ang + Math.PI / 7));
-      ctx.stroke();
+      const head = Math.max(10, it.width * 4);
+      const headAt = (to: Pt, from: Pt) => {
+        const ang = Math.atan2(to[1] - from[1], to[0] - from[0]);
+        ctx.beginPath();
+        ctx.moveTo(to[0] - head * Math.cos(ang - Math.PI / 7), to[1] - head * Math.sin(ang - Math.PI / 7));
+        ctx.lineTo(to[0], to[1]);
+        ctx.lineTo(to[0] - head * Math.cos(ang + Math.PI / 7), to[1] - head * Math.sin(ang + Math.PI / 7));
+        ctx.stroke();
+      };
+      headAt(b, a);
+      if (it.both) headAt(a, b);
     }
   }
   ctx.restore();

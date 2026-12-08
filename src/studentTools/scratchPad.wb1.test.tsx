@@ -4,7 +4,7 @@ import { render, cleanup, screen, fireEvent, within, waitFor } from "@testing-li
 import StudentToolDock from "./StudentToolDock";
 import * as exportMod from "./drawingExport";
 import * as board from "./scratchBoard";
-import { boundsOf, croppedImage, uncroppedImage, fitView, hits, isRtlText, itemsInLasso, outline, rotatedImage, scaledBy, paperStyle, pictureName, textBox, zoomAt, type BoardItem } from "./scratchBoard";
+import { arrowHeadOn, boundsOf, headedLine, croppedImage, recognizeShape, uncroppedImage, fitView, hits, isRtlText, itemsInLasso, outline, rotatedImage, scaledBy, paperStyle, pictureName, textBox, zoomAt, type BoardItem } from "./scratchBoard";
 
 // Whiteboard (owner request: «اجعل امكانية تكبيرها لكل الشاشة … متطورة كتابيا مثل Microsoft Whiteboard … واسمح بحفظ ما اكتب للحاسوب
 // ك png») — the scratch pad's board: full screen, tools, stroke eraser, undo / redo, zoom, palm rejection and «حفظ PNG».
@@ -760,5 +760,214 @@ describe("WB1 — the scratch pad as a whiteboard", () => {
     fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));      // one step back: cropped again
     expect(found(panel, canvas, 100, 80)).toBe(false);
     expect(found(panel, canvas, 500, 250)).toBe(true);
+  });
+  // ── WB10: smart shapes ──
+  let seed = 7;
+  const shaky = (pts: [number, number][], j: number): board.Pt[] => pts.map(([x, y]) => [x + (((seed = (seed * 16807) % 2147483647) / 2147483647) - 0.5) * j, y + (((seed = (seed * 16807) % 2147483647) / 2147483647) - 0.5) * j, -1]);
+  const along = (corners: [number, number][], per = 20, close = true): [number, number][] => {
+    const out: [number, number][] = [], cs = close ? [...corners, corners[0]] : corners;
+    for (let i = 0; i < cs.length - 1; i++) for (let k = 0; k < per; k++) out.push([cs[i][0] + (cs[i + 1][0] - cs[i][0]) * k / per, cs[i][1] + (cs[i + 1][1] - cs[i][1]) * k / per]);
+    out.push(cs[cs.length - 1]);
+    return out;
+  };
+  const round = (cx: number, cy: number, rx: number, ry: number, turn = 1.05, from = 0, n = 60): [number, number][] =>
+    Array.from({ length: n + 1 }, (_, i) => { const t = from + (i / n) * Math.PI * 2 * turn; return [cx + rx * Math.cos(t), cy + ry * Math.sin(t)]; });
+  const near = (got: board.Pt[], want: [number, number][], tol: number) => {
+    expect(got.length).toBe(want.length);
+    got.forEach((q, i) => { expect(Math.abs(q[0] - want[i][0])).toBeLessThanOrEqual(tol); expect(Math.abs(q[1] - want[i][1])).toBeLessThanOrEqual(tol); });
+  };
+  it("WB10 — shapes drawn by a shaky hand are recognised: line (levelled), circle, ellipse, rectangle, square, triangle, four-sided", () => {
+    seed = 7;
+    for (const j of [2, 6, 10]) {
+      const line = recognizeShape(shaky(along([[100, 100], [400, 108]], 30, false), j))!;
+      expect([line.kind, line.name]).toEqual(["line", "خط مستقيم"]);
+      expect(line.points[1][1]).toBe(line.points[0][1]);                     // 1.5° off level: levelled
+      expect(recognizeShape(shaky(along([[100, 100], [300, 260]], 30, false), j))!.kind).toBe("line");   // a slanted line stays slanted
+      const circle = recognizeShape(shaky(round(200, 200, 80, 80), j))!;
+      expect([circle.kind, circle.name]).toEqual(["ellipse", "دائرة"]);
+      const [a, b] = circle.points;
+      expect(b[0] - a[0]).toBeCloseTo(b[1] - a[1], 9);                        // a true circle
+      near(circle.points, [[120, 120], [280, 280]], 6);
+      expect(recognizeShape(shaky(round(200, 200, 80, 80, 0.93, 1), j))!.name).toBe("دائرة");   // not quite closed
+      expect(recognizeShape(shaky(round(200, 200, 140, 60), j))!.name).toBe("شكل بيضاوي");
+      const rect = recognizeShape(shaky(along([[250, 100], [400, 100], [400, 250], [100, 250], [100, 100]]), j))!;   // begun mid-side
+      expect([rect.kind, rect.name]).toEqual(["rect", "مستطيل"]);
+      near(rect.points, [[100, 100], [400, 250]], 6);
+      expect(recognizeShape(shaky(along([[100, 100], [250, 100], [250, 255], [100, 255]]), j))!.name).toBe("مربع");
+      const tri = recognizeShape(shaky(along([[200, 100], [320, 300], [80, 300]]), j))!;
+      expect([tri.kind, tri.name]).toEqual(["polygon", "مثلث"]);
+      near(tri.points, [[200, 100], [320, 300], [80, 300]], 7);
+      const diamond = recognizeShape(shaky(along([[200, 100], [300, 200], [200, 300], [100, 200]]), j))!;
+      expect([diamond.kind, diamond.name]).toEqual(["polygon", "شكل رباعي"]);
+      near(diamond.points, [[200, 100], [300, 200], [200, 300], [100, 200]], 7);
+    }
+  });
+  it("WB10 — what is not clearly a shape stays as written: open strokes, curves, a spiral, writing, a small letter, five or six corners", () => {
+    seed = 7;
+    for (const j of [2, 6, 10]) {
+      expect(recognizeShape(shaky(along([[100, 100], [200, 300], [300, 100]], 20, false), j))).toBeNull();          // V
+      expect(recognizeShape(shaky(round(200, 200, 80, 80, 0.5), j))).toBeNull();                                    // U
+      expect(recognizeShape(shaky(round(200, 200, 80, 80, 0.75), j))).toBeNull();                                   // three quarters
+      expect(recognizeShape(shaky(Array.from({ length: 80 }, (_, i) => [200 + (20 + i) * Math.cos(i / 6), 200 + (20 + i) * Math.sin(i / 6)] as [number, number]), j))).toBeNull();
+      expect(recognizeShape(shaky(along([[100, 100], [130, 200], [160, 100], [190, 200], [220, 100], [250, 200]], 10, false), j))).toBeNull();
+      expect(recognizeShape(shaky(round(200, 200, 12, 14), 1))).toBeNull();                                         // an «o»
+      const corners = (n: number) => Array.from({ length: n }, (_, i) => [200 + 100 * Math.cos(i * 2 * Math.PI / n - Math.PI / 2), 200 + 100 * Math.sin(i * 2 * Math.PI / n - Math.PI / 2)] as [number, number]);
+      expect(recognizeShape(shaky(along(corners(5)), j))).toBeNull();
+      expect(recognizeShape(shaky(along(corners(6)), j))).toBeNull();
+    }
+    expect(recognizeShape([[0, 0, -1], [100, 0, -1]])).toBeNull();                                                 // too few points
+    expect(recognizeShape(shaky(round(200, 200, 30, 30), 1), 200)).toBeNull();                                     // smaller than asked
+  });
+  it("WB10 — a four-sided shape is drawn as straight sides round its corners, and is hit, bounded and scaled like any item", () => {
+    const tri: BoardItem = { kind: "polygon", color: "ink", width: 4, points: [[200, 100, -1], [320, 300, -1], [80, 300, -1]] };
+    expect(outline(tri)).toEqual([[200, 100], [320, 300], [80, 300], [200, 100]]);
+    expect(hits(tri, 140, 200, 3)).toBe(true);                                // on the closing side
+    expect(hits(tri, 200, 220, 3)).toBe(false);                               // inside, away from the sides
+    expect(boundsOf([tri])).toEqual({ minX: 78, minY: 98, maxX: 322, maxY: 302 });
+    expect(outline(scaledBy(tri, 0.5, 200, 200))[0]).toEqual([200, 150]);
+  });
+  const draw = (canvas: HTMLElement, id: number, pts: [number, number][]) => {
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: id, clientX: pts[0][0], clientY: pts[0][1] });
+    for (const [x, y] of pts.slice(1)) fireEvent.pointerMove(canvas, { pointerId: id, buttons: 1, clientX: x, clientY: y });
+    fireEvent.pointerUp(canvas, { pointerId: id, clientX: pts[pts.length - 1][0], clientY: pts[pts.length - 1][1] });
+  };
+  const flat = (p: board.Pt[]) => p.map(([x, y]) => [x, y] as [number, number]);
+  it("WB10 — «أشكال ذكية»: a circle drawn with the pen becomes a circle; one undo gives back the stroke as drawn, a second removes it", () => {
+    seed = 7;
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    fireEvent.click(within(panel).getByRole("button", { name: "تحديد" }));
+    const smart = within(panel).getByRole("button", { name: "أشكال ذكية" });
+    expect(smart.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(smart);
+    expect(smart.getAttribute("aria-pressed")).toBe("true");
+    expect(within(panel).getByRole("button", { name: "قلم" }).getAttribute("aria-pressed")).toBe("true");   // the pen is taken
+    draw(canvas, 1, flat(shaky(round(300, 200, 80, 80), 4)));
+    expect(count(panel)).toBe("عدد الخطوط: 1");
+    expect(within(panel).getByRole("status").textContent).toMatch(/أصبح رسمك دائرة/);
+    // the clean circle is on the board: the eraser finds it on its rim at the far left (220, 200), not in its middle
+    expect(found(panel, canvas, 300, 200)).toBe(false);
+    expect(found(panel, canvas, 221, 200)).toBe(true);
+    const undo = within(panel).getByRole("button", { name: "تراجع" });
+    fireEvent.click(undo);
+    expect(count(panel)).toBe("عدد الخطوط: 1");                               // the stroke as drawn
+    fireEvent.click(undo);
+    expect(count(panel)).not.toMatch(/عدد الخطوط/);
+  });
+  it("WB10 — without «أشكال ذكية», with the highlighter, or for a small mark, what is drawn stays as drawn", () => {
+    seed = 7;
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    const undo = within(panel).getByRole("button", { name: "تراجع" });
+    draw(canvas, 1, flat(shaky(round(300, 200, 80, 80), 4)));                  // off: a stroke
+    expect(within(panel).getByRole("status").textContent).not.toMatch(/أصبح رسمك/);
+    fireEvent.click(undo);
+    expect(count(panel)).not.toMatch(/عدد الخطوط/);                             // one step: nothing was redrawn
+    fireEvent.click(within(panel).getByRole("button", { name: "أشكال ذكية" }));
+    fireEvent.click(within(panel).getByRole("button", { name: "قلم تمييز" }));
+    draw(canvas, 2, flat(shaky(round(300, 200, 80, 80), 4)));                  // the highlighter: left as drawn
+    fireEvent.click(within(panel).getByRole("button", { name: "قلم" }));
+    draw(canvas, 3, flat(shaky(round(600, 300, 12, 14), 1)));                  // a small «o» with the pen: left as written
+    expect(within(panel).getByRole("status").textContent).not.toMatch(/أصبح رسمك/);
+    expect(count(panel)).toBe("عدد الخطوط: 2");
+    fireEvent.click(undo);
+    fireEvent.click(undo);
+    expect(count(panel)).not.toMatch(/عدد الخطوط/);                             // one step each
+  });
+  const arrowPath = (a: [number, number], b: [number, number], head = 30, open = 0.5, style: "out-back" | "triangle" = "out-back"): [number, number][] => {
+    const t = Math.atan2(b[1] - a[1], b[0] - a[0]);
+    const b1: [number, number] = [b[0] - head * Math.cos(t - open), b[1] - head * Math.sin(t - open)], b2: [number, number] = [b[0] - head * Math.cos(t + open), b[1] - head * Math.sin(t + open)];
+    return [...along([a, b], 30, false), ...along(style === "out-back" ? [b, b1, b, b2] : [b, b1, b2, b], 6, false).slice(1)];
+  };
+  const vAt = (tip: [number, number], from: [number, number], head = 30, open = 0.5): [number, number][] => {
+    const t = Math.atan2(tip[1] - from[1], tip[0] - from[0]);
+    return along([[tip[0] - head * Math.cos(t - open), tip[1] - head * Math.sin(t - open)], tip, [tip[0] - head * Math.cos(t + open), tip[1] - head * Math.sin(t + open)]], 6, false);
+  };
+  it("WB11 — an arrow in one stroke (shaft, then its head at the tip, out and back or as a triangle) is recognised, pointing to the tip", () => {
+    seed = 7;
+    for (const j of [2, 6, 10]) {
+      const right = recognizeShape(shaky(arrowPath([100, 200], [400, 205]), j))!;
+      expect([right.kind, right.name]).toEqual(["arrow", "سهم"]);
+      near(right.points, [[100, 200], [400, 200]], 6);                         // levelled, pointing right
+      const slanted = recognizeShape(shaky(arrowPath([300, 300], [120, 120], 35, 0.45, "triangle"), j))!;
+      expect(slanted.kind).toBe("arrow");
+      near(slanted.points, [[300, 300], [120, 120]], 7);                       // pointing up-left
+      expect(recognizeShape(shaky(along([[100, 200], [400, 260]], 30, false), j))!.kind).toBe("line");   // no head: a line
+      // one barb only: not an arrow (a hook at the end of a line)
+      const hook = [...along([[100, 200], [400, 200]], 30, false), ...along([[400, 200], [370, 180]], 6, false).slice(1)];
+      expect(recognizeShape(shaky(hook, j))?.kind).not.toBe("arrow");
+    }
+  });
+  it("WB11 — a head drawn as its own stroke turns a line into an arrow at that end; elsewhere, or opening the wrong way, it does not", () => {
+    seed = 7;
+    const line: BoardItem = { kind: "line", color: "ink", width: 2, points: [[100, 200, -1], [400, 260, -1]] };
+    for (const j of [2, 6, 10]) {
+      expect(arrowHeadOn(line, shaky(vAt([400, 260], [100, 200]), j))).toBe("end");
+      expect(arrowHeadOn(line, shaky(vAt([100, 200], [400, 260]), j))).toBe("start");
+      expect(arrowHeadOn(line, shaky(vAt([250, 230], [100, 200]), j))).toBeNull();                 // in the middle
+      expect(arrowHeadOn(line, shaky(vAt([400, 260], [700, 320]), j))).toBeNull();                 // a «<» opening forward
+      expect(arrowHeadOn(line, shaky(vAt([600, 300], [100, 200]), j))).toBeNull();                 // far past the end
+    }
+    expect(arrowHeadOn({ ...line, kind: "rect" }, shaky(vAt([400, 260], [100, 200]), 2))).toBeNull();   // only a line takes a head
+    // one barb only (a tick at the end, an angle mark): no head
+    expect(arrowHeadOn(line, shaky(along([[374, 240], [400, 260]], 8, false), 2))).toBeNull();
+    // the arrow points to the end the head was drawn at
+    expect(headedLine(line, "end")).toEqual({ ...line, kind: "arrow", points: [line.points[0], line.points[1]] });
+    expect(headedLine(line, "start")).toEqual({ ...line, kind: "arrow", points: [line.points[1], line.points[0]] });
+  });
+  it("WB11 — «أشكال ذكية»: a line, then a «V» at its end, become one arrow; one undo gives back the line and the «V» as drawn", () => {
+    seed = 7;
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    fireEvent.click(within(panel).getByRole("button", { name: "أشكال ذكية" }));
+    draw(canvas, 1, flat(shaky(along([[100, 200], [400, 204]], 30, false), 3)));
+    expect(within(panel).getByRole("status").textContent).toMatch(/أصبح رسمك خط مستقيم/);
+    draw(canvas, 2, flat(shaky(vAt([400, 200], [100, 200]), 3)));
+    expect(count(panel)).toBe("عدد الخطوط: 1");                               // the «V» became the line's head
+    expect(within(panel).getByRole("status").textContent).toMatch(/أصبح الخط سهمًا/);
+    const undo = within(panel).getByRole("button", { name: "تراجع" });
+    fireEvent.click(undo);
+    expect(count(panel)).toBe("عدد الخطوط: 2");                               // the line and the «V» as drawn
+    fireEvent.click(undo);
+    fireEvent.click(undo);
+    expect(count(panel)).toBe("عدد الخطوط: 1");                               // the line's own two steps: the stroke as drawn
+    // drawn in one stroke, an arrow at once (the pen again: the check above took the stroke eraser)
+    fireEvent.click(within(panel).getByRole("button", { name: "قلم" }));
+    draw(canvas, 3, flat(shaky(arrowPath([100, 400], [400, 400]), 3)));
+    expect(within(panel).getByRole("status").textContent).toMatch(/أصبح رسمك سهم/);
+    expect(count(panel)).toBe("عدد الخطوط: 2");
+  });
+  it("WB12 — a head at an arrow's other end makes it double-headed; at its tip, or on a double-headed arrow, it is no head", () => {
+    seed = 7;
+    const arrow: BoardItem = { kind: "arrow", color: "ink", width: 2, points: [[100, 200, -1], [400, 260, -1]] };
+    for (const j of [2, 6, 10]) {
+      expect(arrowHeadOn(arrow, shaky(vAt([100, 200], [400, 260]), j))).toBe("start");
+      expect(arrowHeadOn(arrow, shaky(vAt([400, 260], [100, 200]), j))).toBeNull();               // it already points there
+      expect(arrowHeadOn({ ...arrow, both: true }, shaky(vAt([100, 200], [400, 260]), j))).toBeNull();
+    }
+    const double = headedLine(arrow, "start");
+    expect(double).toEqual({ ...arrow, both: true });                          // same ends, a head at each
+    expect(boundsOf([double])).toEqual(boundsOf([arrow]));                     // its frame already reaches round both ends
+    const moved = scaledBy(double, 2, 0, 0);
+    expect(moved.both).toBe(true);                                             // kept when resized (and so when moved or copied)
+  });
+  it("WB12 — «أشكال ذكية»: a line, a «V» at one end, a «V» at the other: one double-headed arrow; undo takes the second head back", () => {
+    seed = 7;
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    fireEvent.click(within(panel).getByRole("button", { name: "أشكال ذكية" }));
+    draw(canvas, 1, flat(shaky(along([[100, 200], [400, 204]], 30, false), 3)));
+    draw(canvas, 2, flat(shaky(vAt([400, 200], [100, 200]), 3)));
+    expect(within(panel).getByRole("status").textContent).toMatch(/أصبح الخط سهمًا/);
+    draw(canvas, 3, flat(shaky(vAt([100, 200], [400, 200]), 3)));
+    expect(within(panel).getByRole("status").textContent).toMatch(/أصبح السهم ذا رأسين/);
+    expect(count(panel)).toBe("عدد الخطوط: 1");
+    draw(canvas, 4, flat(shaky(vAt([400, 200], [100, 200]), 3)));              // a third head: none left to add, it stays a «V»
+    expect(count(panel)).toBe("عدد الخطوط: 2");
+    const undo = within(panel).getByRole("button", { name: "تراجع" });
+    fireEvent.click(undo);                                                     // the third «V» goes
+    fireEvent.click(undo);                                                     // the arrow and the second «V» as drawn
+    expect(count(panel)).toBe("عدد الخطوط: 2");
+    expect(within(panel).getByRole("button", { name: "إعادة" }).hasAttribute("disabled")).toBe(false);
   });
 });
