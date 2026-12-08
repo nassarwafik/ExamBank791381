@@ -4,7 +4,7 @@ import { render, cleanup, screen, fireEvent, within, waitFor } from "@testing-li
 import StudentToolDock from "./StudentToolDock";
 import * as exportMod from "./drawingExport";
 import * as board from "./scratchBoard";
-import { boundsOf, fitView, hits, isRtlText, itemsInLasso, outline, scaledBy, paperStyle, pictureName, textBox, zoomAt, type BoardItem } from "./scratchBoard";
+import { boundsOf, croppedImage, fitView, hits, isRtlText, itemsInLasso, outline, rotatedImage, scaledBy, paperStyle, pictureName, textBox, zoomAt, type BoardItem } from "./scratchBoard";
 
 // Whiteboard (owner request: «اجعل امكانية تكبيرها لكل الشاشة … متطورة كتابيا مثل Microsoft Whiteboard … واسمح بحفظ ما اكتب للحاسوب
 // ك png») — the scratch pad's board: full screen, tools, stroke eraser, undo / redo, zoom, palm rejection and «حفظ PNG».
@@ -615,5 +615,104 @@ describe("WB1 — the scratch pad as a whiteboard", () => {
     expect(read).not.toHaveBeenCalled();
     expect(within(panel).getByLabelText("نص على اللوح")).toBeTruthy();          // still writing
     expect(count(panel)).not.toMatch(/عدد الخطوط/);
+  });
+  const pic = (x0: number, y0: number, x1: number, y1: number, more: Partial<BoardItem> = {}): BoardItem =>
+    ({ kind: "image", color: "ink", width: 1, points: [[x0, y0, -1], [x1, y1, -1]], src: "data:image/png;base64,AAAA", ...more });
+  const boxOf = (it: BoardItem | null) => (it ? [it.points[0][0], it.points[0][1], it.points[1][0], it.points[1][1]] : null);
+  it("WB8 — a quarter turn swaps the box about its centre and counts the turns; four turns are the start again", () => {
+    const a = pic(0, 0, 200, 100);
+    const r = rotatedImage(a);
+    expect(boxOf(r)).toEqual([50, -50, 150, 150]);
+    expect(r.rot).toBe(1);
+    expect(r.src).toBe(a.src);
+    const back = rotatedImage(rotatedImage(rotatedImage(r)));
+    expect(back.rot).toBe(0);
+    expect(boxOf(back)).toEqual([0, 0, 200, 100]);
+  });
+  it("WB8 — a crop keeps the part inside the rectangle, as fractions of the picture before turning; crops add up; nothing / all is no crop", () => {
+    const a = pic(0, 0, 200, 100);
+    const c = croppedImage(a, { minX: 50, minY: 25, maxX: 150, maxY: 75 })!;
+    expect(c.crop).toEqual([0.25, 0.25, 0.5, 0.5]);
+    expect(boxOf(c)).toEqual([50, 25, 150, 75]);
+    // a rectangle dragged from bottom-right to top-left, and reaching past the picture: only the part on the picture counts
+    const again = croppedImage(c, { minX: 100, minY: 500, maxX: -40, maxY: -40 })!;
+    expect(again.crop).toEqual([0.25, 0.25, 0.25, 0.5]);
+    expect(boxOf(again)).toEqual([50, 25, 100, 75]);
+    // a picture on its side (one turn): the left half shown is the bottom half of the picture
+    const side = croppedImage(pic(0, 0, 200, 100, { rot: 1 }), { minX: 0, minY: 0, maxX: 100, maxY: 100 })!;
+    expect(side.crop).toEqual([0, 0.5, 1, 0.5]);
+    expect(side.rot).toBe(1);
+    // upside down (two turns): the top-left quarter shown is the bottom-right quarter of the picture
+    expect(croppedImage(pic(0, 0, 200, 100, { rot: 2 }), { minX: 0, minY: 0, maxX: 100, maxY: 50 })!.crop).toEqual([0.5, 0.5, 0.5, 0.5]);
+    expect(croppedImage(a, { minX: 300, minY: 0, maxX: 400, maxY: 100 })).toBeNull();     // off the picture
+    expect(croppedImage(a, { minX: 10, minY: 10, maxX: 12, maxY: 60 })).toBeNull();       // too thin
+    expect(croppedImage(a, { minX: -5, minY: -5, maxX: 205, maxY: 105 })).toBeNull();     // the whole picture
+  });
+  it("WB8 — «تدوير الصورة» turns the selected picture about its centre (one undo step); off for a selection without a picture", async () => {
+    readAs();
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    const turn = within(panel).getByRole("button", { name: "تدوير الصورة" });
+    expect(turn.hasAttribute("disabled")).toBe(true);
+    ctrlV(canvas, [PNG()]);                                                     // 480 × 240: 80 … 560, 60 … 300
+    await waitFor(() => expect(count(panel)).toBe("عدد الخطوط: 1"));
+    expect(turn.hasAttribute("disabled")).toBe(false);
+    fireEvent.click(turn);                                                      // 240 × 480 round (320, 180): 200 … 440, −60 … 420
+    expect(selectionOf(panel)).toMatch(/محدد: 1/);
+    expect(found(panel, canvas, 100, 180)).toBe(false);
+    expect(found(panel, canvas, 320, 400)).toBe(true);
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));
+    expect(found(panel, canvas, 100, 180)).toBe(true);
+    expect(found(panel, canvas, 320, 400)).toBe(false);
+    // a line selected: no picture to turn, none to crop
+    fireEvent.click(within(panel).getByRole("button", { name: "قلم" }));
+    stroke(canvas, 7, [600, 500], [700, 500]);
+    fireEvent.click(within(panel).getByRole("button", { name: "تحديد" }));
+    at(canvas, 8, 650, 500);
+    expect(selectionOf(panel)).toMatch(/محدد: 1/);
+    expect(turn.hasAttribute("disabled")).toBe(true);
+    expect(within(panel).getByRole("button", { name: "قص الصورة" }).hasAttribute("disabled")).toBe(true);
+  });
+  it("WB8 — «قص الصورة»: a rectangle dragged over the picture keeps only that part (one undo step); Esc leaves without cropping", async () => {
+    readAs();
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    const crop = within(panel).getByRole("button", { name: "قص الصورة" });
+    ctrlV(canvas, [PNG()]);                                                     // 80 … 560, 60 … 300
+    await waitFor(() => expect(count(panel)).toBe("عدد الخطوط: 1"));
+    // Esc: no crop, the picture stays selected, and a drag on it moves it again
+    fireEvent.click(crop);
+    expect(crop.getAttribute("aria-pressed")).toBe("true");
+    fireEvent.keyDown(canvas, { key: "Escape" });
+    expect(crop.getAttribute("aria-pressed")).toBe("false");
+    expect(selectionOf(panel)).toMatch(/محدد: 1/);
+    // a crop to 300 … 560, 100 … 300 (the rectangle reaches past the picture)
+    fireEvent.click(crop);
+    expect(within(panel).getByRole("status").textContent).toMatch(/اسحب مستطيلًا/);
+    drag(canvas, 2, [300, 100], [640, 420]);
+    expect(crop.getAttribute("aria-pressed")).toBe("false");
+    expect(within(panel).getByRole("status").textContent).toMatch(/قُصّت الصورة/);
+    expect(selectionOf(panel)).toMatch(/محدد: 1/);
+    expect(count(panel)).toBe("عدد الخطوط: 1");                                // the same picture, not a copy
+    expect(found(panel, canvas, 100, 80)).toBe(false);
+    expect(found(panel, canvas, 280, 200)).toBe(false);
+    expect(found(panel, canvas, 500, 250)).toBe(true);
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));
+    expect(found(panel, canvas, 100, 80)).toBe(true);
+  });
+  it("WB8 — a crop rectangle that misses the picture crops nothing and keeps cropping on", async () => {
+    readAs();
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    const crop = within(panel).getByRole("button", { name: "قص الصورة" });
+    ctrlV(canvas, [PNG()]);
+    await waitFor(() => expect(count(panel)).toBe("عدد الخطوط: 1"));
+    fireEvent.click(crop);
+    drag(canvas, 2, [600, 320], [700, 400]);                                    // beside the picture
+    expect(crop.getAttribute("aria-pressed")).toBe("true");
+    expect(within(panel).getByRole("status").textContent).toMatch(/داخل الصورة/);
+    expect(within(panel).getByRole("button", { name: "تراجع" }).hasAttribute("disabled")).toBe(false);   // only the insert to undo
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));
+    expect(count(panel)).not.toMatch(/عدد الخطوط/);                              // that one undo removed the picture: no crop step
   });
 });
