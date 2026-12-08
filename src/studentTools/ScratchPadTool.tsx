@@ -2,7 +2,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type 
 import type { ScratchPadToolV1 } from "./studentToolsSpec";
 import { backgroundOf, download } from "./drawingExport";
 import {
-  COLORS, croppedImage, uncroppedImage, IMAGE_MAX_BYTES, rotatedImage, INK, PAPERS, SCALE_MAX_SIDE, SCALE_MIN_SIDE, TEXT_LINE, WIDTHS, boardPicture, boundsOf, itemsInLasso, onImageLoaded, readImageFile,
+  COLORS, SMART_MIN_SIZE, croppedImage, recognizeShape, uncroppedImage, IMAGE_MAX_BYTES, rotatedImage, INK, PAPERS, SCALE_MAX_SIDE, SCALE_MIN_SIDE, TEXT_LINE, WIDTHS, boardPicture, boundsOf, itemsInLasso, onImageLoaded, readImageFile,
   scaledBy, clampZoom, drawItem, drawItems, fitView, hits, isRtlText, isShape, measureText, paperStyle,
   pictureName, textSize, toWorld, zoomAt,
   type BoardItem, type BoardTool, type ItemKind, type Paper, type Pt, type View
@@ -34,6 +34,9 @@ import {
 //   • «تدوير الصورة» turns the selected pictures a quarter clockwise; «قص الصورة» (one picture selected): a rectangle dragged over it
 //     keeps only that part (Esc leaves without cropping); «استعادة الصورة كاملة» shows the selected cropped pictures whole again, the
 //     part that was shown staying in place. Each is one undo step; the picture itself is kept whole, so nothing is lost;
+//   • «أشكال ذكية»: with it on, a line, circle, ellipse, rectangle, square, triangle or four-sided shape drawn by hand with the pen
+//     becomes a clean one when the pen is lifted (writing and anything not clearly a shape stays as written); undo gives back the
+//     stroke as it was drawn, a second undo removes it;
 //   • undo / redo (Ctrl+Z / Ctrl+Y), paper (plain, grid, lines, dots);
 //   • «حفظ PNG»: the drawing saved as a picture to THIS computer's downloads — never sent anywhere.
 
@@ -104,6 +107,7 @@ function Drawing({ full }: { full: boolean }) {
   const [view, setView] = useState<View>({ x: 0, y: 0, zoom: 1 });
   const [size, setSize] = useState({ w: 640, h: 360 });
   const [dpr, setDpr] = useState(1);
+  const [smart, setSmart] = useState(false);   // «أشكال ذكية»: a shape drawn with the pen is redrawn clean
   const [fingerMoves, setFingerMoves] = useState(false);   // palm rejection: on once a stylus is seen (the learner may switch it)
   const [saveState, setSaveState] = useState<"" | keyof typeof SAID>("");
   const live = useRef<Live | null>(null);
@@ -547,6 +551,17 @@ function Drawing({ full }: { full: boolean }) {
       if (it) startText(it.points[0][0], it.points[0][1], m.edit);
       return;
     }
+    const shape = smart && l.item.kind === "pen" ? recognizeShape(l.item.points, SMART_MIN_SIZE / viewRef.current.zoom) : null;
+    if (shape) {
+      // two undo steps: the stroke as drawn, then the clean shape in its place (so «تراجع» gives back what was drawn)
+      const before = itemsRef.current, drawn = [...before, l.item].slice(-MAX_STROKES);
+      select([]);
+      setPast(p => [...p, before, drawn].slice(-MAX_HISTORY));
+      setFuture([]);
+      setItems([...drawn.slice(0, -1), { kind: shape.kind, color: l.item.color, width: l.item.width, points: shape.points }]);
+      setSaveState(""); setNotice("أصبح رسمك " + shape.name + ". «تراجع» يعيده كما رسمته.");
+      return;
+    }
     commit([...itemsRef.current, l.item].slice(-MAX_STROKES));
   };
   const onPointerCancel = (e: React.PointerEvent<HTMLCanvasElement>) => {
@@ -668,6 +683,14 @@ function Drawing({ full }: { full: boolean }) {
               {PAPERS.map(p => <option key={p.id} value={p.id}>{p.label}</option>)}
             </select>
           </label>
+          <button type="button" className={"stt-board-btn stt-board-text" + (smart ? " is-on" : "")} aria-pressed={smart}
+            onClick={() => {
+              const on = !smart;
+              setSmart(on); setSaveState("");
+              setNotice(on ? "الأشكال الذكية: ارسم بالقلم خطًا أو دائرة أو مستطيلًا أو مثلثًا، فيصبح شكلًا مرتبًا." : "");
+              if (on && tool !== "pen") chooseTool("pen");
+            }}
+            title="أشكال ذكية: ما ترسمه بالقلم من خط أو دائرة أو مستطيل أو مثلث يصبح شكلًا مرتبًا («تراجع» يعيد رسمك كما هو)">أشكال ذكية</button>
           <button type="button" className={"stt-board-btn stt-board-text" + (fingerMoves ? " is-on" : "")} aria-pressed={fingerMoves} onClick={() => setFingerMoves(f => !f)}
             title="عند الكتابة بقلم إلكتروني: الإصبع يحرّك اللوح ولا يرسم (تجاهل راحة اليد)">الإصبع يحرّك</button>
           <button type="button" className="stt-btn is-primary stt-board-save" onClick={save} disabled={empty || saveState === "saving"} data-testid="scratch-save">حفظ PNG</button>

@@ -4,7 +4,7 @@ import { render, cleanup, screen, fireEvent, within, waitFor } from "@testing-li
 import StudentToolDock from "./StudentToolDock";
 import * as exportMod from "./drawingExport";
 import * as board from "./scratchBoard";
-import { boundsOf, croppedImage, uncroppedImage, fitView, hits, isRtlText, itemsInLasso, outline, rotatedImage, scaledBy, paperStyle, pictureName, textBox, zoomAt, type BoardItem } from "./scratchBoard";
+import { boundsOf, croppedImage, recognizeShape, uncroppedImage, fitView, hits, isRtlText, itemsInLasso, outline, rotatedImage, scaledBy, paperStyle, pictureName, textBox, zoomAt, type BoardItem } from "./scratchBoard";
 
 // Whiteboard (owner request: «اجعل امكانية تكبيرها لكل الشاشة … متطورة كتابيا مثل Microsoft Whiteboard … واسمح بحفظ ما اكتب للحاسوب
 // ك png») — the scratch pad's board: full screen, tools, stroke eraser, undo / redo, zoom, palm rejection and «حفظ PNG».
@@ -760,5 +760,118 @@ describe("WB1 — the scratch pad as a whiteboard", () => {
     fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));      // one step back: cropped again
     expect(found(panel, canvas, 100, 80)).toBe(false);
     expect(found(panel, canvas, 500, 250)).toBe(true);
+  });
+  // ── WB10: smart shapes ──
+  let seed = 7;
+  const shaky = (pts: [number, number][], j: number): board.Pt[] => pts.map(([x, y]) => [x + (((seed = (seed * 16807) % 2147483647) / 2147483647) - 0.5) * j, y + (((seed = (seed * 16807) % 2147483647) / 2147483647) - 0.5) * j, -1]);
+  const along = (corners: [number, number][], per = 20, close = true): [number, number][] => {
+    const out: [number, number][] = [], cs = close ? [...corners, corners[0]] : corners;
+    for (let i = 0; i < cs.length - 1; i++) for (let k = 0; k < per; k++) out.push([cs[i][0] + (cs[i + 1][0] - cs[i][0]) * k / per, cs[i][1] + (cs[i + 1][1] - cs[i][1]) * k / per]);
+    out.push(cs[cs.length - 1]);
+    return out;
+  };
+  const round = (cx: number, cy: number, rx: number, ry: number, turn = 1.05, from = 0, n = 60): [number, number][] =>
+    Array.from({ length: n + 1 }, (_, i) => { const t = from + (i / n) * Math.PI * 2 * turn; return [cx + rx * Math.cos(t), cy + ry * Math.sin(t)]; });
+  const near = (got: board.Pt[], want: [number, number][], tol: number) => {
+    expect(got.length).toBe(want.length);
+    got.forEach((q, i) => { expect(Math.abs(q[0] - want[i][0])).toBeLessThanOrEqual(tol); expect(Math.abs(q[1] - want[i][1])).toBeLessThanOrEqual(tol); });
+  };
+  it("WB10 — shapes drawn by a shaky hand are recognised: line (levelled), circle, ellipse, rectangle, square, triangle, four-sided", () => {
+    seed = 7;
+    for (const j of [2, 6, 10]) {
+      const line = recognizeShape(shaky(along([[100, 100], [400, 108]], 30, false), j))!;
+      expect([line.kind, line.name]).toEqual(["line", "خط مستقيم"]);
+      expect(line.points[1][1]).toBe(line.points[0][1]);                     // 1.5° off level: levelled
+      expect(recognizeShape(shaky(along([[100, 100], [300, 260]], 30, false), j))!.kind).toBe("line");   // a slanted line stays slanted
+      const circle = recognizeShape(shaky(round(200, 200, 80, 80), j))!;
+      expect([circle.kind, circle.name]).toEqual(["ellipse", "دائرة"]);
+      const [a, b] = circle.points;
+      expect(b[0] - a[0]).toBeCloseTo(b[1] - a[1], 9);                        // a true circle
+      near(circle.points, [[120, 120], [280, 280]], 6);
+      expect(recognizeShape(shaky(round(200, 200, 80, 80, 0.93, 1), j))!.name).toBe("دائرة");   // not quite closed
+      expect(recognizeShape(shaky(round(200, 200, 140, 60), j))!.name).toBe("شكل بيضاوي");
+      const rect = recognizeShape(shaky(along([[250, 100], [400, 100], [400, 250], [100, 250], [100, 100]]), j))!;   // begun mid-side
+      expect([rect.kind, rect.name]).toEqual(["rect", "مستطيل"]);
+      near(rect.points, [[100, 100], [400, 250]], 6);
+      expect(recognizeShape(shaky(along([[100, 100], [250, 100], [250, 255], [100, 255]]), j))!.name).toBe("مربع");
+      const tri = recognizeShape(shaky(along([[200, 100], [320, 300], [80, 300]]), j))!;
+      expect([tri.kind, tri.name]).toEqual(["polygon", "مثلث"]);
+      near(tri.points, [[200, 100], [320, 300], [80, 300]], 7);
+      const diamond = recognizeShape(shaky(along([[200, 100], [300, 200], [200, 300], [100, 200]]), j))!;
+      expect([diamond.kind, diamond.name]).toEqual(["polygon", "شكل رباعي"]);
+      near(diamond.points, [[200, 100], [300, 200], [200, 300], [100, 200]], 7);
+    }
+  });
+  it("WB10 — what is not clearly a shape stays as written: open strokes, curves, a spiral, writing, a small letter, five or six corners", () => {
+    seed = 7;
+    for (const j of [2, 6, 10]) {
+      expect(recognizeShape(shaky(along([[100, 100], [200, 300], [300, 100]], 20, false), j))).toBeNull();          // V
+      expect(recognizeShape(shaky(round(200, 200, 80, 80, 0.5), j))).toBeNull();                                    // U
+      expect(recognizeShape(shaky(round(200, 200, 80, 80, 0.75), j))).toBeNull();                                   // three quarters
+      expect(recognizeShape(shaky(Array.from({ length: 80 }, (_, i) => [200 + (20 + i) * Math.cos(i / 6), 200 + (20 + i) * Math.sin(i / 6)] as [number, number]), j))).toBeNull();
+      expect(recognizeShape(shaky(along([[100, 100], [130, 200], [160, 100], [190, 200], [220, 100], [250, 200]], 10, false), j))).toBeNull();
+      expect(recognizeShape(shaky(round(200, 200, 12, 14), 1))).toBeNull();                                         // an «o»
+      const corners = (n: number) => Array.from({ length: n }, (_, i) => [200 + 100 * Math.cos(i * 2 * Math.PI / n - Math.PI / 2), 200 + 100 * Math.sin(i * 2 * Math.PI / n - Math.PI / 2)] as [number, number]);
+      expect(recognizeShape(shaky(along(corners(5)), j))).toBeNull();
+      expect(recognizeShape(shaky(along(corners(6)), j))).toBeNull();
+    }
+    expect(recognizeShape([[0, 0, -1], [100, 0, -1]])).toBeNull();                                                 // too few points
+    expect(recognizeShape(shaky(round(200, 200, 30, 30), 1), 200)).toBeNull();                                     // smaller than asked
+  });
+  it("WB10 — a four-sided shape is drawn as straight sides round its corners, and is hit, bounded and scaled like any item", () => {
+    const tri: BoardItem = { kind: "polygon", color: "ink", width: 4, points: [[200, 100, -1], [320, 300, -1], [80, 300, -1]] };
+    expect(outline(tri)).toEqual([[200, 100], [320, 300], [80, 300], [200, 100]]);
+    expect(hits(tri, 140, 200, 3)).toBe(true);                                // on the closing side
+    expect(hits(tri, 200, 220, 3)).toBe(false);                               // inside, away from the sides
+    expect(boundsOf([tri])).toEqual({ minX: 78, minY: 98, maxX: 322, maxY: 302 });
+    expect(outline(scaledBy(tri, 0.5, 200, 200))[0]).toEqual([200, 150]);
+  });
+  const draw = (canvas: HTMLElement, id: number, pts: [number, number][]) => {
+    fireEvent.pointerDown(canvas, { button: 0, buttons: 1, pointerId: id, clientX: pts[0][0], clientY: pts[0][1] });
+    for (const [x, y] of pts.slice(1)) fireEvent.pointerMove(canvas, { pointerId: id, buttons: 1, clientX: x, clientY: y });
+    fireEvent.pointerUp(canvas, { pointerId: id, clientX: pts[pts.length - 1][0], clientY: pts[pts.length - 1][1] });
+  };
+  const flat = (p: board.Pt[]) => p.map(([x, y]) => [x, y] as [number, number]);
+  it("WB10 — «أشكال ذكية»: a circle drawn with the pen becomes a circle; one undo gives back the stroke as drawn, a second removes it", () => {
+    seed = 7;
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    fireEvent.click(within(panel).getByRole("button", { name: "تحديد" }));
+    const smart = within(panel).getByRole("button", { name: "أشكال ذكية" });
+    expect(smart.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(smart);
+    expect(smart.getAttribute("aria-pressed")).toBe("true");
+    expect(within(panel).getByRole("button", { name: "قلم" }).getAttribute("aria-pressed")).toBe("true");   // the pen is taken
+    draw(canvas, 1, flat(shaky(round(300, 200, 80, 80), 4)));
+    expect(count(panel)).toBe("عدد الخطوط: 1");
+    expect(within(panel).getByRole("status").textContent).toMatch(/أصبح رسمك دائرة/);
+    // the clean circle is on the board: the eraser finds it on its rim at the far left (220, 200), not in its middle
+    expect(found(panel, canvas, 300, 200)).toBe(false);
+    expect(found(panel, canvas, 221, 200)).toBe(true);
+    const undo = within(panel).getByRole("button", { name: "تراجع" });
+    fireEvent.click(undo);
+    expect(count(panel)).toBe("عدد الخطوط: 1");                               // the stroke as drawn
+    fireEvent.click(undo);
+    expect(count(panel)).not.toMatch(/عدد الخطوط/);
+  });
+  it("WB10 — without «أشكال ذكية», with the highlighter, or for a small mark, what is drawn stays as drawn", () => {
+    seed = 7;
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    const undo = within(panel).getByRole("button", { name: "تراجع" });
+    draw(canvas, 1, flat(shaky(round(300, 200, 80, 80), 4)));                  // off: a stroke
+    expect(within(panel).getByRole("status").textContent).not.toMatch(/أصبح رسمك/);
+    fireEvent.click(undo);
+    expect(count(panel)).not.toMatch(/عدد الخطوط/);                             // one step: nothing was redrawn
+    fireEvent.click(within(panel).getByRole("button", { name: "أشكال ذكية" }));
+    fireEvent.click(within(panel).getByRole("button", { name: "قلم تمييز" }));
+    draw(canvas, 2, flat(shaky(round(300, 200, 80, 80), 4)));                  // the highlighter: left as drawn
+    fireEvent.click(within(panel).getByRole("button", { name: "قلم" }));
+    draw(canvas, 3, flat(shaky(round(600, 300, 12, 14), 1)));                  // a small «o» with the pen: left as written
+    expect(within(panel).getByRole("status").textContent).not.toMatch(/أصبح رسمك/);
+    expect(count(panel)).toBe("عدد الخطوط: 2");
+    fireEvent.click(undo);
+    fireEvent.click(undo);
+    expect(count(panel)).not.toMatch(/عدد الخطوط/);                             // one step each
   });
 });
