@@ -114,6 +114,7 @@ exports.SEED_RULE_SET = Object.freeze({
             slots: [
                 { slotId: "history", labels: { he: "היסטוריה", ar: "التاريخ" }, anyOf: ["history"] },
                 { slotId: "civics", labels: { he: "אזרחות", ar: "المدنيات" }, anyOf: ["civics"] },
+                { slotId: "heritage", labels: { he: "מורשת ודת", ar: "التراث والدين" }, anyOf: ["heritage"] },
                 { slotId: "hebrew", labels: { he: "עברית", ar: "العبرية" }, anyOf: ["hebrew"] },
                 { slotId: "english", labels: { he: "אנגלית", ar: "الإنجليزية" }, anyOf: ["english3", "english4", "english5"] },
                 { slotId: "math", labels: { he: "מתמטיקה", ar: "الرياضيات" }, anyOf: ["math3", "math4", "math5"] },

@@ -16,7 +16,7 @@ import type { BagrutStudent } from "./bagrutApi";
 import { fx, request, routeFetch, storedRecord, type Json, type Platform } from "./testing/bagrutServer";
 
 const SEED = compileRuleSet(SEED_RULE_SET);
-const PLAN = ["history", "civics", "hebrew", "english5", "math4", "arabic3", "ict", "ict.project"];
+const PLAN = ["history", "civics", "heritage", "hebrew", "english5", "math4", "arabic3", "ict", "ict.project"];
 const ITEMS = SEED_RULE_SET.eligibility.schoolItems.map(i => i.itemId);
 /** Every questionnaire of the plan graded `grade`, except those of `subject` (graded `other`, or left out when null). */
 function grades(grade: number, subject?: string, other?: number | null) {
@@ -39,13 +39,24 @@ describe("BGR14.1 the ready track of the base weights", () => {
     expect([open.status, open.reasons]).toEqual(["missing", [{ kind: "slotOpen", slotId: "history", subjectId: "history" }]]);
     // a failed subject OUTSIDE the requirements (the ICT project) still only costs its units
     const project = status(grades(80, "ict.project", 40));
-    expect([project.status, project.units.earned]).toEqual(["eligible", 24]);                    // 2+2+3+5+4+3+5, the project not counted
+    expect([project.status, project.units.earned]).toEqual(["eligible", 25]);                    // 2+2+1+3+5+4+3+5, the project not counted
+  });
+
+  it("BGR17 — «מורשת ודת» is a requirement: failed → impossible, named; not taken → missing, named; passed → eligible", () => {
+    const status = (g: ReturnType<typeof grades>) => certificateStatus(SEED, { trackId: "main", subjects: PLAN, schoolItemsDone: ITEMS }, g);
+    const failed = status(grades(80, "heritage", 40));
+    expect([failed.status, failed.reasons]).toEqual(["impossible", [{ kind: "slotUnreachable", slotId: "heritage", subjectIds: ["heritage"] }]]);
+    const open = status(grades(80, "heritage", null));
+    expect([open.status, open.reasons]).toEqual(["missing", [{ kind: "slotOpen", slotId: "heritage", subjectId: "heritage" }]]);
+    expect(status(grades(80, "heritage", 60)).status).toBe("eligible");
   });
 
   it("the major is a 5-unit subject: Computer Science 3 alone leaves it unchosen; English and mathematics count at any level", () => {
     const plan = (subjects: string[]) => certificateStatus(SEED, { trackId: "main", subjects, schoolItemsDone: ITEMS }, {}).reasons.filter(r => r.kind === "slotNotChosen").map(r => (r as { slotId: string }).slotId);
-    expect(plan(["history", "civics", "hebrew", "english3", "math5", "arabic5", "cs"])).toEqual(["major"]);
-    expect(plan(["history", "civics", "hebrew", "english3", "math5", "arabic5", "cs5"])).toEqual([]);
+    expect(plan(["history", "civics", "heritage", "hebrew", "english3", "math5", "arabic5", "cs"])).toEqual(["major"]);
+    expect(plan(["history", "civics", "heritage", "hebrew", "english3", "math5", "arabic5", "cs5"])).toEqual([]);
+    // BGR17: «מורשת ודת» is a requirement too — left out, it is the one requirement not chosen
+    expect(plan(["history", "civics", "hebrew", "english3", "math5", "arabic5", "cs5"])).toEqual(["heritage"]);
   });
 
   it("classSaveItems: a track for the whole class changes every student not on it; none given keeps each one's own", () => {

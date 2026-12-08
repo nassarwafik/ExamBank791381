@@ -3,7 +3,7 @@
 // BGR14 — «بجروتي+»: a WHOLE trial class of the 12th grade with varied grades, through the REAL handlers on the in-memory store, checked
 // against an INDEPENDENT calculation (owner request 2026-12-07: «ادخل علامات عشوائية… طلاب تنقصهم مواضيع أو فشلوا بجزء من الوحدات… الهدف
 // فحص النظام»). The grades are drawn from a fixed seed, so every run is the same class and a failure names a student that can be replayed.
-//   • 24 synthetic students; each learns history, civics, Hebrew, an English and a mathematics level, Arabic 3 or 5, and a major:
+//   • 24 synthetic students; each learns history, civics, «מורשת ודת» (BGR17), Hebrew, an English and a mathematics level, Arabic 3 or 5, and a major:
 //     Computer Science 3 or 5 (one level each), ICT, or Computer Science 5 with its project;
 //   • per component: a passing grade, a failed part, nothing yet, an absence, a retake, a magen where the questionnaire has one, an
 //     exemption (a decision, never a grade);
@@ -47,7 +47,7 @@ const MAJORS = [["cs"], ["cs5"], ["ict"], ["cs5", "cs.project"], ["ict", "ict.pr
 const PROFILES = ["strong", "strong", "mixed", "mixed", "failingPart", "missingSubject", "absent", "retake", "exempt", "empty"] as const;
 function makeStudent(id: string, i: number): Student {
   const profile = i < PROFILES.length ? PROFILES[i] : pick(PROFILES);
-  const subjects = ["history", "civics", "hebrew", pick(["english3", "english4", "english5"]), pick(["math3", "math4", "math5"]), pick(["arabic3", "arabic5"]), ...MAJORS[i % MAJORS.length]];
+  const subjects = ["history", "civics", "heritage", "hebrew", pick(["english3", "english4", "english5"]), pick(["math3", "math4", "math5"]), pick(["arabic3", "arabic5"]), ...MAJORS[i % MAJORS.length]];
   const ops: Op[] = [];
   if (profile === "empty") return { id, subjects, ops, profile };
   // the subject a «missingSubject» student has nothing in at all
