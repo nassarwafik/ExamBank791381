@@ -36,8 +36,8 @@ import {
 //     part that was shown staying in place. Each is one undo step; the picture itself is kept whole, so nothing is lost;
 //   • «أشكال ذكية»: with it on, a line, arrow, circle, ellipse, rectangle, square, triangle or four-sided shape drawn by hand with the
 //     pen becomes a clean one when the pen is lifted (writing and anything not clearly a shape stays as written). An arrow is drawn in
-//     one stroke (the shaft, then its head at the tip), or as a line and then a «V» at one of its ends. Undo gives back the stroke as
-//     it was drawn, a second undo removes it;
+//     one stroke (the shaft, then its head at the tip), or as a line and then a «V» at one of its ends; a «V» at the other end of an
+//     arrow just drawn makes it double-headed. Undo gives back the stroke as it was drawn, a second undo removes it;
 //   • undo / redo (Ctrl+Z / Ctrl+Y), paper (plain, grid, lines, dots);
 //   • «حفظ PNG»: the drawing saved as a picture to THIS computer's downloads — never sent anywhere.
 
@@ -552,7 +552,8 @@ function Drawing({ full }: { full: boolean }) {
       if (it) startText(it.points[0][0], it.points[0][1], m.edit);
       return;
     }
-    // a head («V») drawn at one end of the line just drawn: that line becomes an arrow (two undo steps, as below)
+    // a head («V») drawn at one end of the line just drawn: that line becomes an arrow; at the other end of an arrow just drawn, a
+    // double-headed arrow (two undo steps, as below)
     const last = itemsRef.current[itemsRef.current.length - 1];
     const headed = smart && l.item.kind === "pen" && last ? arrowHeadOn(last, l.item.points) : null;
     if (headed) {
@@ -561,7 +562,7 @@ function Drawing({ full }: { full: boolean }) {
       setPast(p => [...p, before, drawn].slice(-MAX_HISTORY));
       setFuture([]);
       setItems([...before.slice(0, -1), headedLine(last, headed)]);
-      setSaveState(""); setNotice("أصبح الخط سهمًا. «تراجع» يعيده كما رسمته.");
+      setSaveState(""); setNotice((last.kind === "arrow" ? "أصبح السهم ذا رأسين" : "أصبح الخط سهمًا") + ". «تراجع» يعيده كما رسمته.");
       return;
     }
     const shape = smart && l.item.kind === "pen" ? recognizeShape(l.item.points, SMART_MIN_SIZE / viewRef.current.zoom) : null;
@@ -703,7 +704,7 @@ function Drawing({ full }: { full: boolean }) {
               setNotice(on ? "الأشكال الذكية: ارسم بالقلم خطًا أو سهمًا أو دائرة أو مستطيلًا أو مثلثًا، فيصبح شكلًا مرتبًا." : "");
               if (on && tool !== "pen") chooseTool("pen");
             }}
-            title="أشكال ذكية: ما ترسمه بالقلم من خط أو سهم أو دائرة أو مستطيل أو مثلث يصبح شكلًا مرتبًا («تراجع» يعيد رسمك كما هو)">أشكال ذكية</button>
+            title="أشكال ذكية: ما ترسمه بالقلم من خط أو سهم أو دائرة أو مستطيل أو مثلث يصبح شكلًا مرتبًا؛ ارسم رأسًا (V) عند طرف خط أو سهم لتضيف رأسًا («تراجع» يعيد رسمك كما هو)">أشكال ذكية</button>
           <button type="button" className={"stt-board-btn stt-board-text" + (fingerMoves ? " is-on" : "")} aria-pressed={fingerMoves} onClick={() => setFingerMoves(f => !f)}
             title="عند الكتابة بقلم إلكتروني: الإصبع يحرّك اللوح ولا يرسم (تجاهل راحة اليد)">الإصبع يحرّك</button>
           <button type="button" className="stt-btn is-primary stt-board-save" onClick={save} disabled={empty || saveState === "saving"} data-testid="scratch-save">حفظ PNG</button>

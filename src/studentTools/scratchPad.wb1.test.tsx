@@ -937,4 +937,37 @@ describe("WB1 — the scratch pad as a whiteboard", () => {
     expect(within(panel).getByRole("status").textContent).toMatch(/أصبح رسمك سهم/);
     expect(count(panel)).toBe("عدد الخطوط: 2");
   });
+  it("WB12 — a head at an arrow's other end makes it double-headed; at its tip, or on a double-headed arrow, it is no head", () => {
+    seed = 7;
+    const arrow: BoardItem = { kind: "arrow", color: "ink", width: 2, points: [[100, 200, -1], [400, 260, -1]] };
+    for (const j of [2, 6, 10]) {
+      expect(arrowHeadOn(arrow, shaky(vAt([100, 200], [400, 260]), j))).toBe("start");
+      expect(arrowHeadOn(arrow, shaky(vAt([400, 260], [100, 200]), j))).toBeNull();               // it already points there
+      expect(arrowHeadOn({ ...arrow, both: true }, shaky(vAt([100, 200], [400, 260]), j))).toBeNull();
+    }
+    const double = headedLine(arrow, "start");
+    expect(double).toEqual({ ...arrow, both: true });                          // same ends, a head at each
+    expect(boundsOf([double])).toEqual(boundsOf([arrow]));                     // its frame already reaches round both ends
+    const moved = scaledBy(double, 2, 0, 0);
+    expect(moved.both).toBe(true);                                             // kept when resized (and so when moved or copied)
+  });
+  it("WB12 — «أشكال ذكية»: a line, a «V» at one end, a «V» at the other: one double-headed arrow; undo takes the second head back", () => {
+    seed = 7;
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    fireEvent.click(within(panel).getByRole("button", { name: "أشكال ذكية" }));
+    draw(canvas, 1, flat(shaky(along([[100, 200], [400, 204]], 30, false), 3)));
+    draw(canvas, 2, flat(shaky(vAt([400, 200], [100, 200]), 3)));
+    expect(within(panel).getByRole("status").textContent).toMatch(/أصبح الخط سهمًا/);
+    draw(canvas, 3, flat(shaky(vAt([100, 200], [400, 200]), 3)));
+    expect(within(panel).getByRole("status").textContent).toMatch(/أصبح السهم ذا رأسين/);
+    expect(count(panel)).toBe("عدد الخطوط: 1");
+    draw(canvas, 4, flat(shaky(vAt([400, 200], [100, 200]), 3)));              // a third head: none left to add, it stays a «V»
+    expect(count(panel)).toBe("عدد الخطوط: 2");
+    const undo = within(panel).getByRole("button", { name: "تراجع" });
+    fireEvent.click(undo);                                                     // the third «V» goes
+    fireEvent.click(undo);                                                     // the arrow and the second «V» as drawn
+    expect(count(panel)).toBe("عدد الخطوط: 2");
+    expect(within(panel).getByRole("button", { name: "إعادة" }).hasAttribute("disabled")).toBe(false);
+  });
 });

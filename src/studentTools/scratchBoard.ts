@@ -17,7 +17,9 @@ export type BoardItem = { kind: ItemKind; color: string; width: number; points: 
   /** An image's quarter turns clockwise (0–3; none = 0). */
   rot?: number;
   /** The part of an image's picture that is shown, as fractions of the picture before turning: [x, y, width, height]; none = all. */
-  crop?: [number, number, number, number] };
+  crop?: [number, number, number, number];
+  /** An arrow with a head at both ends (none = a head at its end only). */
+  both?: boolean };
 export type View = { x: number; y: number; zoom: number };
 export type Paper = "plain" | "grid" | "lines" | "dots";
 
@@ -298,20 +300,23 @@ function isArrowHead(head: readonly XY[], from: XY, tip: XY): boolean {
     && ahead <= 0.3 * reach && left >= 0.2 * reach && -right >= 0.2 * reach;
 }
 /**
- * A head drawn as its own stroke (a «V» or «^») at one end of a straight line: which end it points from, or null. The line becomes
- * an arrow pointing to that end.
+ * A head drawn as its own stroke (a «V» or «^») at one end of a straight line or of an arrow: which end, or null. A line becomes an
+ * arrow pointing to that end; an arrow given a head at its other end (its start) becomes a double-headed arrow. A head at the end an
+ * arrow already points to, or on a double-headed arrow, is none.
  */
 export function arrowHeadOn(line: BoardItem, stroke: readonly Pt[]): "end" | "start" | null {
-  if (line.kind !== "line" || line.points.length < 2 || stroke.length < 2) return null;
+  const arrow = line.kind === "arrow";
+  if ((line.kind !== "line" && !(arrow && !line.both)) || line.points.length < 2 || stroke.length < 2) return null;
   const a: XY = [line.points[0][0], line.points[0][1]], b: XY = [line.points[line.points.length - 1][0], line.points[line.points.length - 1][1]];
   const head: XY[] = stroke.map(q => [q[0], q[1]]);
-  if (isArrowHead(head, a, b)) return "end";
+  if (!arrow && isArrowHead(head, a, b)) return "end";
   if (isArrowHead(head, b, a)) return "start";
   return null;
 }
-/** The line made an arrow pointing to the end its head was drawn at. */
+/** The line made an arrow pointing to the end its head was drawn at; an arrow given a head at its start, a double-headed arrow. */
 export function headedLine(line: BoardItem, at: "end" | "start"): BoardItem {
   const a = line.points[0], b = line.points[line.points.length - 1];
+  if (line.kind === "arrow") return { ...line, both: true };
   return { ...line, kind: "arrow", points: at === "end" ? [a, b] : [b, a] };
 }
 export const SMART_MIN_SIZE = 40;   // world units at 100 %: smaller marks stay as written (a dot, a letter)
@@ -509,12 +514,17 @@ export function drawItem(ctx: CanvasRenderingContext2D, it: BoardItem, ink: stri
     else { ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); }
     ctx.stroke();
     if (it.kind === "arrow" && Math.hypot(b[0] - a[0], b[1] - a[1]) > 1) {
-      const ang = Math.atan2(b[1] - a[1], b[0] - a[0]), head = Math.max(10, it.width * 4);
-      ctx.beginPath();
-      ctx.moveTo(b[0] - head * Math.cos(ang - Math.PI / 7), b[1] - head * Math.sin(ang - Math.PI / 7));
-      ctx.lineTo(b[0], b[1]);
-      ctx.lineTo(b[0] - head * Math.cos(ang + Math.PI / 7), b[1] - head * Math.sin(ang + Math.PI / 7));
-      ctx.stroke();
+      const head = Math.max(10, it.width * 4);
+      const headAt = (to: Pt, from: Pt) => {
+        const ang = Math.atan2(to[1] - from[1], to[0] - from[0]);
+        ctx.beginPath();
+        ctx.moveTo(to[0] - head * Math.cos(ang - Math.PI / 7), to[1] - head * Math.sin(ang - Math.PI / 7));
+        ctx.lineTo(to[0], to[1]);
+        ctx.lineTo(to[0] - head * Math.cos(ang + Math.PI / 7), to[1] - head * Math.sin(ang + Math.PI / 7));
+        ctx.stroke();
+      };
+      headAt(b, a);
+      if (it.both) headAt(a, b);
     }
   }
   ctx.restore();
