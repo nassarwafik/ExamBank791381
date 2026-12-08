@@ -225,6 +225,31 @@ Each passed on a re-run of the job.
     answer marks because of the infrastructure (`AGENTS.md` §10, grading safety).
   - Changing where the program's time starts, or the allowance, is a Runner change with a deployment: the owner's decision.
 
+**OT1 — an official time-out is the program's only on a healthy host (owner request «عالج مشكلة تجاوز الوقت في التصحيح الرسمي»).**
+The finding above, fixed in the Runner (`runner/gateway/sandbox.js` `runOfficialSuite`); the time limit, the allowance and where
+the program's time starts are unchanged.
+- **Confirmation.** A case whose status is `timeout` runs ONCE more in a brand-new sandbox, and that observation replaces the
+  first: a program that completes within its limit once cannot have looped, and an infrastructure stall cannot make a program
+  finish. At most `OFFICIAL_TIMEOUT_CONFIRMATIONS` = 3 per suite (`runner/gateway/registry.js`), so a program that loops on
+  every case costs at most three extra runs. Nothing but a time-out is ever re-run.
+- **Stall evidence.** The gateway measures each runtime's start-up, from `docker run` to the exec marker (0.3–0.4 s idle, at most
+  0.8 s under CPU contention, 6–22 s under the disk stall above). A time-out that stands, observed on a container whose start-up
+  exceeded `OFFICIAL_STALL_STARTUP_MS` = 3000 ms, is reported as `internal-error`: the API's technical `CASE_INTERNAL_ERROR`
+  (retry, recovery or teacher review), never a failed case. A slow start-up alone changes nothing: a case that completes stands.
+- **Unchanged.** The case evidence keys sent to the API (no start-up time leaves the Runner), every other status, the API. The
+  official job's hard wall (`officialJobWallMs`) adds one case allowance per possible confirmation, so a confirmation never
+  turns a suite into `SUITE_TIMEOUT`; it stays capped at `OFFICIAL_JOB_MAX_MS`.
+- **Evidence.** `runner/tests/unit/official-timeout-ot1.rtest.js` (OT1-1…7, fake Docker CLI). Fail-first on `main` `a9e5b7b8`:
+  OT1-1, -2, -3, -5 and -7 fail; OT1-4 and OT1-6 pass there (pins).
+- **Real Docker (the csharp worker image).** A correct C# answer, 12 cases (60–70 ms each idle), through `runOfficialSuite`, with
+  eight `dd … conv=fsync` writers for 30 s from 2 s in, three runs on each side:
+  - `main` `a9e5b7b8`: 3 of 3 runs gave the correct answer failed cases, `timeout` ~2005 ms (2, 5 and 2 cases);
+  - the OT1 head: 0 of 3. The stalled cases came back `internal-error` (technical), every other case `success` (up to 1169 ms).
+- **Mutations** (`runner/gateway/sandbox.js`, `official.js`; files restored by SHA-256), all KILLED by OT1-1…7: no confirmation;
+  the confirmation's evidence ignored; no stall rule; the stall comparison inverted; no budget; start-up never measured; the stall
+  rule on every status; non-time-outs re-run; the job wall without confirmations; start-up measured from the wrong origin.
+- **Deployment.** The live Runner VM gets this only with the owner's written authorization (`AGENTS.md` §11, tier 5).
+
 ## 5. Phase G-CI2 — browser-gate artifacts
 
 **The defect.** Six browser gates uploaded their harness folder without `include-hidden-files: true`: L8, U1, 21a2, 21b, 21c and

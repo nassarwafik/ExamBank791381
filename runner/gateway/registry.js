@@ -52,5 +52,10 @@ const runWallMs = (e, timeMs) => (e.compileSandbox ? 0 : e.compileTimeoutMs) + t
 /** Phase 17C — hard wall clock of ONE official runtime sandbox (container start-up + setup + the program's own time limit, which
  *  the gateway starts counting at the authentic exec marker). */
 const officialCaseWallMs = (e, timeMs) => timeMs + STARTUP_SLACK_MS;
+/** OT1 — an official case that times out is run ONCE more in a fresh sandbox (at most this many per suite); and a time-out whose
+ *  container took longer than OFFICIAL_STALL_STARTUP_MS to reach the exec marker (~0.3 s on an idle host) was observed on a stalled
+ *  host, so it is reported as internal-error (an infrastructure outcome), never as the program's time-out. */
+const OFFICIAL_TIMEOUT_CONFIRMATIONS = 3;
+const OFFICIAL_STALL_STARTUP_MS = 3000;
 
-module.exports = { LANGUAGES, resolveLanguage, runtimeMemoryMb, compileWallMs, runWallMs, officialCaseWallMs, STARTUP_SLACK_MS };
+module.exports = { LANGUAGES, resolveLanguage, runtimeMemoryMb, compileWallMs, runWallMs, officialCaseWallMs, STARTUP_SLACK_MS, OFFICIAL_TIMEOUT_CONFIRMATIONS, OFFICIAL_STALL_STARTUP_MS };

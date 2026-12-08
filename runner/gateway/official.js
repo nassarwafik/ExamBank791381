@@ -48,7 +48,7 @@
 //            retries or re-arms a callback; its durable result is preserved. The competitors of a durably SELECTED authority are
 //            superseded durably at startup (or held and superseded once a higher authority advances) — never LIVE forever.
 const crypto = require("node:crypto");
-const { resolveLanguage, compileWallMs, officialCaseWallMs } = require("./registry.js");
+const { resolveLanguage, compileWallMs, officialCaseWallMs, OFFICIAL_TIMEOUT_CONFIRMATIONS } = require("./registry.js");
 
 const OFFICIAL_BOUNDS = Object.freeze({
   sourceBytes: 65536,
@@ -154,7 +154,8 @@ function officialPayloadHash(job) {
 /** The server-owned hard wall of one official job (compile + every case, at the bounded case concurrency), capped. */
 function officialJobWallMs(entry, job, caseConcurrency = 2) {
   const rounds = Math.ceil(job.cases.length / Math.max(1, caseConcurrency));
-  const ms = (entry.compileSandbox ? compileWallMs(entry) : 0) + rounds * officialCaseWallMs(entry, job.limits.timeMs) + 30000;
+  const confirmations = Math.min(job.cases.length, OFFICIAL_TIMEOUT_CONFIRMATIONS);        // OT1: a timed-out case's one re-run
+  const ms = (entry.compileSandbox ? compileWallMs(entry) : 0) + (rounds + confirmations) * officialCaseWallMs(entry, job.limits.timeMs) + 30000;
   return Math.min(OFFICIAL_JOB_MAX_MS, ms);
 }
 
