@@ -120,6 +120,9 @@
 .stt-swatch { width: 26px; height: 26px; margin: 6px 3px; padding: 0; border: 2px solid var(--eb-surface); border-radius: 50%; background: var(--swatch); box-shadow: 0 0 0 1px var(--eb-border-strong); cursor: pointer; }
 .stt-swatch.is-on { box-shadow: 0 0 0 2px var(--eb-primary); transform: scale(1.12); }
 .stt-swatch:disabled { opacity: .35; cursor: default; }
+/* «تعبئة الأشكال»: a fill swatch shows the see-through tint it paints, ringed in its colour; «بلا تعبئة» is an empty ring crossed out */
+.stt-swatch.stt-fill { border-radius: 6px; background: color-mix(in srgb, var(--swatch) calc(var(--fill-alpha, .35) * 100%), transparent); border-color: var(--swatch); }
+.stt-swatch.stt-fill.is-none { --swatch: var(--eb-border-strong); background: linear-gradient(to top right, transparent calc(50% - 1px), var(--eb-danger, #dc2626) calc(50% - 1px), var(--eb-danger, #dc2626) calc(50% + 1px), transparent calc(50% + 1px)); }
 .stt-board-select select { height: 38px; padding: 0 var(--eb-space-2); border: 1px solid var(--eb-border-strong); border-radius: var(--eb-r-sm); background: var(--eb-surface); color: var(--eb-text); font: inherit; font-size: var(--eb-fs-13); }
 .stt-board-save { min-height: 38px; }
 .stt-board-box { position: relative; aspect-ratio: 16 / 9; min-height: 220px; }

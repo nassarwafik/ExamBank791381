@@ -2,7 +2,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type 
 import type { ScratchPadToolV1 } from "./studentToolsSpec";
 import { backgroundOf, download } from "./drawingExport";
 import {
-  COLORS, SMART_MIN_SIZE, arrowHeadOn, headedLine, croppedImage, recognizeShape, uncroppedImage, IMAGE_MAX_BYTES, rotatedImage, INK, PAPERS, SCALE_MAX_SIDE, SCALE_MIN_SIDE, TEXT_LINE, WIDTHS, boardPicture, boundsOf, itemsInLasso, onImageLoaded, readImageFile,
+  COLORS, FILL_ALPHA, NO_FILL, fillable, filledWith, insideFilled, SMART_MIN_SIZE, arrowHeadOn, headedLine, croppedImage, recognizeShape, uncroppedImage, IMAGE_MAX_BYTES, rotatedImage, INK, PAPERS, SCALE_MAX_SIDE, SCALE_MIN_SIDE, TEXT_LINE, WIDTHS, boardPicture, boundsOf, itemsInLasso, onImageLoaded, readImageFile,
   scaledBy, clampZoom, drawItem, drawItems, fitView, hits, isRtlText, isShape, measureText, paperStyle,
   pictureName, textSize, toWorld, zoomAt,
   type BoardItem, type BoardTool, type ItemKind, type Paper, type Pt, type View
@@ -38,6 +38,9 @@ import {
 //     pen becomes a clean one when the pen is lifted (writing and anything not clearly a shape stays as written). An arrow is drawn in
 //     one stroke (the shaft, then its head at the tip), or as a line and then a «V» at one of its ends; a «V» at the other end of an
 //     arrow just drawn makes it double-headed. Undo gives back the stroke as it was drawn, a second undo removes it;
+//   • «تعبئة الأشكال»: a fill colour (or «بلا تعبئة») for closed shapes — every rectangle, ellipse, circle, triangle or four-sided
+//     shape drawn next (with its tool or as a smart shape) is filled with it, see-through so what is under it still shows; with
+//     shapes selected, it fills or empties them (one undo step). A click anywhere inside a filled shape selects it;
 //   • undo / redo (Ctrl+Z / Ctrl+Y), paper (plain, grid, lines, dots);
 //   • «حفظ PNG»: the drawing saved as a picture to THIS computer's downloads — never sent anywhere.
 
@@ -108,6 +111,7 @@ function Drawing({ full }: { full: boolean }) {
   const [view, setView] = useState<View>({ x: 0, y: 0, zoom: 1 });
   const [size, setSize] = useState({ w: 640, h: 360 });
   const [dpr, setDpr] = useState(1);
+  const [fill, setFill] = useState<string>(NO_FILL);   // «تعبئة الأشكال»: the fill of the closed shapes drawn next
   const [smart, setSmart] = useState(false);   // «أشكال ذكية»: a shape drawn with the pen is redrawn clean
   const [fingerMoves, setFingerMoves] = useState(false);   // palm rejection: on once a stylus is seen (the learner may switch it)
   const [saveState, setSaveState] = useState<"" | keyof typeof SAID>("");
@@ -260,7 +264,7 @@ function Drawing({ full }: { full: boolean }) {
   /** The topmost stroke, shape or text under a world point (−1 when none; a partial-eraser mark is never picked). */
   const itemAt = (wx: number, wy: number) => {
     const list = itemsRef.current, r = 6 / viewRef.current.zoom;
-    for (let i = list.length - 1; i >= 0; i--) if (hits(list[i], wx, wy, r)) return i;
+    for (let i = list.length - 1; i >= 0; i--) if (hits(list[i], wx, wy, r) || insideFilled(list[i], wx, wy)) return i;
     return -1;
   };
   /** Opens the text box: on the text at `index`, or a new one at (wx, wy). */
@@ -376,6 +380,20 @@ function Drawing({ full }: { full: boolean }) {
   };
   const chooseTool = (t: BoardTool) => { endCrop(); if (t !== "select") select([]); if (t !== "text") placeText(); if (canvasRef.current) canvasRef.current.style.cursor = ""; setTool(t); };
   const chooseColor = (c: string) => { setColor(c); if (editRef.current) openEdit({ ...editRef.current, color: c }); restyleSelected({ color: c }); };
+  /** A fill chosen: the closed shapes drawn next get it; with a selection, its closed shapes are filled with it (one undo step). */
+  const chooseFill = (f: string) => {
+    setFill(f); setSaveState("");
+    const sel = selRef.current, list = itemsRef.current;
+    if (tool === "select" && sel.length) {
+      const shapes = sel.filter(i => list[i] && fillable(list[i].kind));
+      if (!shapes.length) { setNotice("التعبئة للأشكال المغلقة فقط: المستطيل والدائرة والمثلث والشكل الرباعي."); return; }
+      if (shapes.every(i => (list[i].fill ?? NO_FILL) === f)) return;
+      commit(list.map((it, i) => (shapes.includes(i) ? filledWith(it, f) : it)), sel);
+      setNotice("");
+      return;
+    }
+    setNotice(f === NO_FILL ? "" : "تعبئة الأشكال: كل مستطيل أو دائرة أو مثلث أو شكل رباعي ترسمه بعد الآن يُلوَّن من داخله؛ أو حدّد شكلًا لتلوينه.");
+  };
   const chooseWidth = (w: number) => { setWidth(w); if (editRef.current) openEdit({ ...editRef.current, width: w }); restyleSelected({ width: w }); };
 
   const local = (e: { clientX: number; clientY: number }): [number, number] => {
@@ -457,7 +475,8 @@ function Drawing({ full }: { full: boolean }) {
     if (itemsRef.current.length >= MAX_STROKES) return;
     const [wx, wy] = toWorld(viewRef.current, cx, cy);
     const p: Pt = [wx, wy, pressureOf(e)];
-    live.current = { id: e.pointerId, item: { kind: kindOf(tool), color, width, points: isShape(kindOf(tool)) ? [p, p] : [p] } };
+    const drawn: BoardItem = { kind: kindOf(tool), color, width, points: isShape(kindOf(tool)) ? [p, p] : [p] };
+    live.current = { id: e.pointerId, item: filledWith(drawn, fill) };
     present();
   };
 
@@ -572,7 +591,7 @@ function Drawing({ full }: { full: boolean }) {
       select([]);
       setPast(p => [...p, before, drawn].slice(-MAX_HISTORY));
       setFuture([]);
-      setItems([...drawn.slice(0, -1), { kind: shape.kind, color: l.item.color, width: l.item.width, points: shape.points }]);
+      setItems([...drawn.slice(0, -1), filledWith({ kind: shape.kind, color: l.item.color, width: l.item.width, points: shape.points }, fill)]);
       setSaveState(""); setNotice("أصبح رسمك " + shape.name + ". «تراجع» يعيده كما رسمته.");
       return;
     }
@@ -641,6 +660,7 @@ function Drawing({ full }: { full: boolean }) {
   };
 
   const shapeTool = tool !== "pan" && tool !== "eraser" && tool !== "strokeEraser";
+  const fillTool = tool === "select" || tool === "pen" || tool === "rect" || tool === "ellipse";
   const empty = !items.length;
   return (
     <div className={"stt-draw stt-board" + (full ? " is-full" : "")} onKeyDown={onKeyDown} onKeyUp={onKeyUp} onPaste={onPaste} onDragOver={onDragOver} onDrop={onDrop}>
@@ -656,6 +676,15 @@ function Drawing({ full }: { full: boolean }) {
           {COLORS.map(c => (
             <button key={c.id} type="button" className={"stt-swatch" + (color === c.id ? " is-on" : "")} aria-pressed={color === c.id} aria-label={c.label} title={c.label}
               disabled={!shapeTool} onClick={() => chooseColor(c.id)} style={{ ["--swatch" as string]: c.id === INK ? "currentColor" : c.id }} />
+          ))}
+        </div>
+        <div className="stt-board-group" role="group" aria-label="تعبئة الأشكال">
+          <button type="button" className={"stt-swatch stt-fill is-none" + (fill === NO_FILL ? " is-on" : "")} aria-pressed={fill === NO_FILL} aria-label="بلا تعبئة"
+            title="بلا تعبئة: الأشكال المغلقة تُرسم بخطها فقط" disabled={!fillTool} onClick={() => chooseFill(NO_FILL)} />
+          {COLORS.map(c => (
+            <button key={c.id} type="button" className={"stt-swatch stt-fill" + (fill === c.id ? " is-on" : "")} aria-pressed={fill === c.id} aria-label={"تعبئة " + c.label}
+              title={"تعبئة الأشكال المغلقة: " + c.label} disabled={!fillTool} onClick={() => chooseFill(c.id)}
+              style={{ ["--swatch" as string]: c.id === INK ? "currentColor" : c.id, ["--fill-alpha" as string]: String(FILL_ALPHA) }} />
           ))}
         </div>
         <div className="stt-board-group" role="group" aria-label="سُمك الخط">
