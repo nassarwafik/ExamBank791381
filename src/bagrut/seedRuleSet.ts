@@ -29,6 +29,8 @@
 // mechanics 30 %, 36371 electricity 25 %, 36376 / 36386 lab 15 %, 36283 school assessment 30 %, final 36580); the names now say
 // what each part is: the lab is «מעבדה רגילה או מעבדת חקר» (36376 shown first), the school assessment «קרינה וחומר או חלופה
 // מאושרת». The numbers accepted are unchanged.
+// BGR17 (owner, 2026-12-08: «نعم» to adding it, design record §31): «מורשת ודת» (47180, 1 unit) is a requirement of the ready track,
+// after Civics — a student must take it and pass it like the other compulsory subjects.
 // Subject and questionnaire names are the workbook's own (Hebrew); they are data, shown as they are.
 import type { QuestionnaireKind, QuestionnaireRule, RuleSet, SubjectRule } from "./engine/rules";
 
@@ -151,6 +153,7 @@ export const SEED_RULE_SET: RuleSet = Object.freeze({
     slots: [
       { slotId: "history", labels: { he: "היסטוריה", ar: "التاريخ" }, anyOf: ["history"] },
       { slotId: "civics", labels: { he: "אזרחות", ar: "المدنيات" }, anyOf: ["civics"] },
+      { slotId: "heritage", labels: { he: "מורשת ודת", ar: "التراث والدين" }, anyOf: ["heritage"] },
       { slotId: "hebrew", labels: { he: "עברית", ar: "العبرية" }, anyOf: ["hebrew"] },
       { slotId: "english", labels: { he: "אנגלית", ar: "الإنجليزية" }, anyOf: ["english3", "english4", "english5"] },
       { slotId: "math", labels: { he: "מתמטיקה", ar: "الرياضيات" }, anyOf: ["math3", "math4", "math5"] },
