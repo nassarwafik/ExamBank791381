@@ -414,6 +414,39 @@ export function recognizeShape(stroke: readonly Pt[], minSize = SMART_MIN_SIZE):
 
 /** Does the box touch / overlap another? */
 export const boxesMeet = (a: Box, b: Box) => a.minX <= b.maxX && a.maxX >= b.minX && a.minY <= b.maxY && a.maxY >= b.minY;
+export type Layer = "forward" | "backward" | "front" | "back";
+/**
+ * The selected items moved forward / backward one layer (past the next visible item), or to the front / back of everything (one
+ * reorder; the selection stays on them). Partial-eraser marks keep their places in the stack: the visible items are reordered in the
+ * places they hold. A reorder that would take an item across an eraser mark touching it — so that the part it erased would come back,
+ * or the mark would erase what it never touched — is refused ("erased"); null when nothing would change.
+ */
+export function reordered(items: readonly BoardItem[], sel: readonly number[], how: Layer): { items: BoardItem[]; selected: number[] } | "erased" | null {
+  const slots = items.flatMap((it, i) => (it.kind === "eraser" ? [] : [i]));   // the places the visible items hold
+  const picked = new Set(sel.filter(i => items[i] && items[i].kind !== "eraser"));
+  if (!picked.size) return null;
+  let order = [...slots];
+  if (how === "front") order = [...slots.filter(i => !picked.has(i)), ...slots.filter(i => picked.has(i))];
+  else if (how === "back") order = [...slots.filter(i => picked.has(i)), ...slots.filter(i => !picked.has(i))];
+  else if (how === "forward") { for (let k = order.length - 2; k >= 0; k--) if (picked.has(order[k]) && !picked.has(order[k + 1])) [order[k], order[k + 1]] = [order[k + 1], order[k]]; }
+  else for (let k = 1; k < order.length; k++) if (picked.has(order[k]) && !picked.has(order[k - 1])) [order[k], order[k - 1]] = [order[k - 1], order[k]];
+  if (order.every((i, k) => i === slots[k])) return null;
+  const at = new Map<number, number>();   // old index → new index
+  order.forEach((i, k) => at.set(i, slots[k]));
+  const erasers = items.flatMap((it, i) => (it.kind === "eraser" ? [i] : []));
+  for (const [from, to] of at) {
+    if (from === to) continue;
+    const box = boundsOf([items[from]]);
+    for (const e of erasers) {
+      const eb = boundsOf([{ ...items[e], kind: "pen", width: paintWidth(items[e]) }]);
+      if ((from < e) !== (to < e) && box && eb && boxesMeet(box, eb)) return "erased";
+    }
+  }
+  const next = items.slice();
+  for (const [from, to] of at) next[to] = items[from];
+  return { items: next, selected: [...picked].map(i => at.get(i)!).sort((x, y) => x - y) };
+}
+
 /** Is the point inside the closed polygon? (even-odd rule) */
 export function insidePolygon(x: number, y: number, poly: readonly (readonly [number, number])[]): boolean {
   let inside = false;

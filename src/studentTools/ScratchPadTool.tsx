@@ -2,7 +2,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type 
 import type { ScratchPadToolV1 } from "./studentToolsSpec";
 import { backgroundOf, download } from "./drawingExport";
 import {
-  COLORS, FILL_ALPHA, NO_FILL, fillable, filledWith, insideFilled, SMART_MIN_SIZE, arrowHeadOn, headedLine, croppedImage, recognizeShape, uncroppedImage, IMAGE_MAX_BYTES, rotatedImage, INK, PAPERS, SCALE_MAX_SIDE, SCALE_MIN_SIDE, TEXT_LINE, WIDTHS, boardPicture, boundsOf, itemsInLasso, onImageLoaded, readImageFile,
+  COLORS, FILL_ALPHA, NO_FILL, fillable, filledWith, insideFilled, reordered, type Layer, SMART_MIN_SIZE, arrowHeadOn, headedLine, croppedImage, recognizeShape, uncroppedImage, IMAGE_MAX_BYTES, rotatedImage, INK, PAPERS, SCALE_MAX_SIDE, SCALE_MIN_SIDE, TEXT_LINE, WIDTHS, boardPicture, boundsOf, itemsInLasso, onImageLoaded, readImageFile,
   scaledBy, clampZoom, drawItem, drawItems, fitView, hits, isRtlText, isShape, measureText, paperStyle,
   pictureName, textSize, toWorld, zoomAt,
   type BoardItem, type BoardTool, type ItemKind, type Paper, type Pt, type View
@@ -41,6 +41,9 @@ import {
 //   • «تعبئة الأشكال»: a fill colour (or «بلا تعبئة») for closed shapes — every rectangle, ellipse, circle, triangle or four-sided
 //     shape drawn next (with its tool or as a smart shape) is filled with it, see-through so what is under it still shows; with
 //     shapes selected, it fills or empties them (one undo step). A click anywhere inside a filled shape selects it;
+//   • «إلى الأمام» / «إلى الخلف» (Ctrl+] / Ctrl+[): the selection one layer up or down, past the next item; «إلى المقدمة» /
+//     «إلى المؤخرة» (Ctrl+Shift+] / Ctrl+Shift+[): above or below everything. One undo step each; the selection stays. A reorder that
+//     would take an item across a partial-eraser mark touching it (bringing back what was erased) is refused and said;
 //   • undo / redo (Ctrl+Z / Ctrl+Y), paper (plain, grid, lines, dots);
 //   • «حفظ PNG»: the drawing saved as a picture to THIS computer's downloads — never sent anywhere.
 
@@ -361,6 +364,17 @@ function Drawing({ full }: { full: boolean }) {
     if (!turn.length) return;
     commit(itemsRef.current.map((it, i) => (turn.includes(i) ? rotatedImage(it) : it)), selRef.current);
   };
+  /** The selection moved one layer, or to the front / back (one undo step; it stays selected). */
+  const layerSelected = (how: Layer) => {
+    const sel = selRef.current;
+    if (!sel.length) return;
+    const r = reordered(itemsRef.current, sel, how);
+    setSaveState("");
+    if (r === "erased") { setNotice("لا يمكن تغيير ترتيبه: الممحاة مرّت عليه، وتغيير الترتيب يُظهر ما مُسح منه أو يمسح غيره."); return; }
+    if (!r) { setNotice(how === "front" || how === "forward" ? "المحدد في المقدمة." : "المحدد في المؤخرة."); return; }
+    commit(r.items, r.selected);
+    setNotice("");
+  };
   /** «استعادة الصورة كاملة»: the selected cropped pictures shown whole again (one undo step). */
   const uncropSelected = () => {
     const sel = selRef.current, list = itemsRef.current;
@@ -630,6 +644,11 @@ function Drawing({ full }: { full: boolean }) {
       return;
     }
     if ((e.ctrlKey || e.metaKey) && k === "d" && selRef.current.length) { e.preventDefault(); duplicate(); return; }
+    if ((e.ctrlKey || e.metaKey) && (e.code === "BracketRight" || e.code === "BracketLeft") && selRef.current.length) {
+      e.preventDefault();
+      layerSelected(e.code === "BracketRight" ? (e.shiftKey ? "front" : "forward") : (e.shiftKey ? "back" : "backward"));
+      return;
+    }
     if ((e.ctrlKey || e.metaKey) && k === "a") { e.preventDefault(); chooseTool("select"); select(itemsRef.current.flatMap((it, i) => (it.kind === "eraser" ? [] : [i]))); return; }
     if (cropRef.current !== null && e.key === "Escape") { e.preventDefault(); e.stopPropagation(); endCrop(); setNotice(""); return; }
     if (selRef.current.length) {
@@ -701,6 +720,10 @@ function Drawing({ full }: { full: boolean }) {
           <button type="button" className="stt-board-btn" onClick={duplicate} disabled={!selected.length} aria-label="تكرار" title="تكرار المحدد (Ctrl+D)">{svg(<><rect x="4" y="4" width="11" height="11" rx="1.5" /><rect x="9" y="9" width="11" height="11" rx="1.5" /><path d="M14.5 12.5v4m-2-2h4" /></>)}</button>
           <button type="button" className="stt-board-btn" onClick={() => scaleSelected(1.25)} disabled={!selected.length} aria-label="تكبير المحدد" title="تكبير المحدد (+)">{svg(<><path d="M4 9V4h5" /><path d="M4 4l6 6" /><path d="M20 15v5h-5" /><path d="M20 20l-6-6" /></>)}</button>
           <button type="button" className="stt-board-btn" onClick={() => scaleSelected(0.8)} disabled={!selected.length} aria-label="تصغير المحدد" title="تصغير المحدد (−)">{svg(<><path d="M10 5v5H5" /><path d="M10 10L4 4" /><path d="M14 19v-5h5" /><path d="M14 14l6 6" /></>)}</button>
+          <button type="button" className="stt-board-btn" onClick={() => layerSelected("forward")} disabled={!selected.length} aria-label="إلى الأمام" title="إلى الأمام: طبقة واحدة فوق (Ctrl+])">{svg(<><rect x="4" y="4" width="11" height="11" rx="1.5" /><rect x="9" y="9" width="11" height="11" rx="1.5" fill="currentColor" /></>)}</button>
+          <button type="button" className="stt-board-btn" onClick={() => layerSelected("backward")} disabled={!selected.length} aria-label="إلى الخلف" title="إلى الخلف: طبقة واحدة تحت (Ctrl+[)">{svg(<><path d="M5.5 4h8a1.5 1.5 0 0 1 1.5 1.5V9H9v6H5.5A1.5 1.5 0 0 1 4 13.5v-8A1.5 1.5 0 0 1 5.5 4z" fill="currentColor" /><rect x="9" y="9" width="11" height="11" rx="1.5" /></>)}</button>
+          <button type="button" className="stt-board-btn" onClick={() => layerSelected("front")} disabled={!selected.length} aria-label="إلى المقدمة" title="إلى المقدمة: فوق كل شيء (Ctrl+Shift+])">{svg(<><path d="M12 15V4m-4 4l4-4 4 4" /><path d="M4 20h16" /><path d="M4 17h16" /></>)}</button>
+          <button type="button" className="stt-board-btn" onClick={() => layerSelected("back")} disabled={!selected.length} aria-label="إلى المؤخرة" title="إلى المؤخرة: تحت كل شيء (Ctrl+Shift+[)">{svg(<><path d="M12 4v11m-4-4l4 4 4-4" /><path d="M4 20h16" /><path d="M4 17h16" /></>)}</button>
           <button type="button" className="stt-board-btn" onClick={rotateSelected} disabled={!selected.some(i => items[i]?.kind === "image")} aria-label="تدوير الصورة" title="تدوير الصورة المحددة ربع دورة مع عقارب الساعة">{svg(<><path d="M20 11a8 8 0 1 0-2.3 5.7" /><path d="M20 4v7h-7" /></>)}</button>
           <button type="button" className={"stt-board-btn" + (cropping !== null ? " is-on" : "")} onClick={toggleCrop} aria-pressed={cropping !== null}
             disabled={cropping === null && !(selected.length === 1 && items[selected[0]]?.kind === "image")} aria-label="قص الصورة" title="قص الصورة المحددة: اسحب مستطيلًا على الجزء الذي تريد إبقاءه">{svg(<><path d="M7 3v14h14" /><path d="M3 7h14v14" /></>)}</button>

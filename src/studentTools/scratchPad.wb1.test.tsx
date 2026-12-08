@@ -4,7 +4,7 @@ import { render, cleanup, screen, fireEvent, within, waitFor } from "@testing-li
 import StudentToolDock from "./StudentToolDock";
 import * as exportMod from "./drawingExport";
 import * as board from "./scratchBoard";
-import { FILL_ALPHA, NO_FILL, arrowHeadOn, boundsOf, drawItem, filledWith, insideFilled, headedLine, croppedImage, recognizeShape, uncroppedImage, fitView, hits, isRtlText, itemsInLasso, outline, rotatedImage, scaledBy, paperStyle, pictureName, textBox, zoomAt, type BoardItem } from "./scratchBoard";
+import { FILL_ALPHA, NO_FILL, reordered, arrowHeadOn, boundsOf, drawItem, filledWith, insideFilled, headedLine, croppedImage, recognizeShape, uncroppedImage, fitView, hits, isRtlText, itemsInLasso, outline, rotatedImage, scaledBy, paperStyle, pictureName, textBox, zoomAt, type BoardItem } from "./scratchBoard";
 
 // Whiteboard (owner request: «اجعل امكانية تكبيرها لكل الشاشة … متطورة كتابيا مثل Microsoft Whiteboard … واسمح بحفظ ما اكتب للحاسوب
 // ك png») — the scratch pad's board: full screen, tools, stroke eraser, undo / redo, zoom, palm rejection and «حفظ PNG».
@@ -969,6 +969,136 @@ describe("WB1 — the scratch pad as a whiteboard", () => {
     fireEvent.click(undo);                                                     // the arrow and the second «V» as drawn
     expect(count(panel)).toBe("عدد الخطوط: 2");
     expect(within(panel).getByRole("button", { name: "إعادة" }).hasAttribute("disabled")).toBe(false);
+  });
+  // ── WB14: forward / backward ──
+  const named = (n: string, x = 0): BoardItem => ({ kind: "pen", color: "ink", width: 2, points: [[x, 0, -1], [x + 10, 0, -1]], text: n });
+  const names = (list: readonly BoardItem[]) => list.map(it => (it.kind === "eraser" ? "~" : it.text));
+  it("WB14 — one layer forward / backward, or to the front / back; a selected group keeps its order; the selection follows", () => {
+    const list = ["a", "b", "c", "d"].map((n, i) => named(n, i * 100));
+    const f = reordered(list, [1], "forward") as { items: BoardItem[]; selected: number[] };
+    expect(names(f.items)).toEqual(["a", "c", "b", "d"]);
+    expect(f.selected).toEqual([2]);
+    const b = reordered(list, [2], "backward") as { items: BoardItem[]; selected: number[] };
+    expect([names(b.items), b.selected]).toEqual([["a", "c", "b", "d"], [1]]);
+    const front = reordered(list, [2, 0], "front") as { items: BoardItem[]; selected: number[] };
+    expect([names(front.items), front.selected]).toEqual([["b", "d", "a", "c"], [2, 3]]);
+    const back = reordered(list, [3, 1], "back") as { items: BoardItem[]; selected: number[] };
+    expect([names(back.items), back.selected]).toEqual([["b", "d", "a", "c"], [0, 1]]);
+    const two = reordered(list, [0, 1], "forward") as { items: BoardItem[]; selected: number[] };
+    expect([names(two.items), two.selected]).toEqual([["c", "a", "b", "d"], [1, 2]]);   // the pair moves up past one item, together
+    const down = reordered(list, [2, 3], "backward") as { items: BoardItem[]; selected: number[] };
+    expect([names(down.items), down.selected]).toEqual([["a", "c", "d", "b"], [1, 2]]);
+    expect(reordered(list, [3], "forward")).toBeNull();                       // already on top
+    expect(reordered(list, [2, 3], "forward")).toBeNull();                    // a group on top stays in its own order
+    expect(reordered(list, [0, 1], "backward")).toBeNull();
+    expect(reordered(list, [3], "front")).toBeNull();
+    expect(reordered(list, [0], "backward")).toBeNull();                      // already at the bottom
+    expect(reordered(list, [0, 1], "back")).toBeNull();
+    expect(reordered(list, [], "front")).toBeNull();
+    expect(names(list)).toEqual(["a", "b", "c", "d"]);                         // the board itself is not changed
+  });
+  it("WB14 — partial-eraser marks keep their places; crossing one that touches the item is refused, a far one is not", () => {
+    const rub: BoardItem = { kind: "eraser", color: "ink", width: 4, points: [[0, -5, -1], [10, 5, -1]] };   // over «a» only
+    const list = [named("a", 0), named("b", 100), rub, named("c", 200)];
+    expect(reordered(list, [0], "front")).toBe("erased");                      // «a» above its own erasing: refused
+    const under = reordered(list, [3], "back") as { items: BoardItem[]; selected: number[] };
+    expect(names(under.items)).toEqual(["c", "a", "~", "b"]);                  // «c» is far from the mark: it may go under it
+    expect(reordered([...list, named("d", 5)], [4], "back")).toBe("erased");   // «d» lies on the mark: under it, it would be erased
+    const b = reordered(list, [1], "front") as { items: BoardItem[]; selected: number[] };
+    expect([names(b.items), b.selected]).toEqual([["a", "c", "~", "b"], [3]]);   // the mark stays in its place; «b» is far from it
+    const fwd = reordered(list, [0], "forward") as { items: BoardItem[]; selected: number[] };
+    expect(names(fwd.items)).toEqual(["b", "a", "~", "c"]);                    // under the mark still: allowed
+    expect(reordered(list, [2], "front")).toBeNull();                          // a mark itself is never reordered
+  });
+  /** Two filled rectangles, A (100,100)–(300,250) drawn first and B (200,150)–(400,300) over it; then «تحديد». */
+  const twoCards = (panel: HTMLElement, canvas: HTMLElement) => {
+    fireEvent.click(within(panel).getByRole("button", { name: "مستطيل" }));
+    fireEvent.click(within(within(panel).getByRole("group", { name: "تعبئة الأشكال" })).getByRole("button", { name: "تعبئة أصفر" }));
+    stroke(canvas, 1, [100, 100], [300, 250]);
+    stroke(canvas, 2, [200, 150], [400, 300]);
+    fireEvent.click(within(panel).getByRole("button", { name: "تحديد" }));
+  };
+  /** Which card is on top where they overlap: the click there takes the top one; deleting it shows which (then it is put back). */
+  const topCard = (panel: HTMLElement, canvas: HTMLElement) => {
+    at(canvas, 90, 250, 200);
+    fireEvent.keyDown(canvas, { key: "Delete" });
+    at(canvas, 91, 150, 120);                                                  // A's own corner
+    const top = selectionOf(panel) ? "B" : "A";
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));
+    return top;
+  };
+  it("WB14 — «إلى الأمام» / «إلى الخلف» / «إلى المقدمة» / «إلى المؤخرة»: the selection changes layer, one undo step each", () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    twoCards(panel, canvas);
+    for (const name of ["إلى الأمام", "إلى الخلف", "إلى المقدمة", "إلى المؤخرة"]) expect((within(panel).getByRole("button", { name }) as HTMLButtonElement).disabled).toBe(true);
+    expect(topCard(panel, canvas)).toBe("B");
+    at(canvas, 3, 150, 120);                                                   // A
+    fireEvent.click(within(panel).getByRole("button", { name: "إلى الأمام" }));
+    expect(selectionOf(panel)).toMatch(/محدد: 1/);                            // still selected
+    expect(topCard(panel, canvas)).toBe("A");
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));   // one undo step: B on top again
+    expect(topCard(panel, canvas)).toBe("B");
+    at(canvas, 4, 150, 120);
+    fireEvent.click(within(panel).getByRole("button", { name: "إلى المقدمة" }));
+    expect(topCard(panel, canvas)).toBe("A");
+    at(canvas, 5, 150, 120);
+    fireEvent.click(within(panel).getByRole("button", { name: "إلى المقدمة" }));   // already in front: said, nothing changes
+    expect(within(panel).getByRole("status").textContent).toMatch(/المحدد في المقدمة/);
+    fireEvent.click(within(panel).getByRole("button", { name: "إلى الخلف" }));
+    expect(topCard(panel, canvas)).toBe("B");
+    at(canvas, 6, 350, 280);                                                   // B
+    fireEvent.click(within(panel).getByRole("button", { name: "إلى المؤخرة" }));
+    expect(topCard(panel, canvas)).toBe("A");
+    expect(count(panel)).toBe("عدد الخطوط: 2");
+  });
+  it("WB14 — Ctrl+] / Ctrl+[ and with Shift; a reorder across an eraser mark on the item is refused and said", () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    twoCards(panel, canvas);
+    fireEvent.click(within(panel).getByRole("button", { name: "مستطيل" }));
+    stroke(canvas, 20, [500, 100], [600, 200]);                               // a third, apart: one layer is not the front
+    fireEvent.click(within(panel).getByRole("button", { name: "تحديد" }));
+    at(canvas, 3, 150, 120);
+    fireEvent.keyDown(canvas, { key: "]", code: "BracketRight", ctrlKey: true });
+    expect(topCard(panel, canvas)).toBe("A");
+    at(canvas, 4, 150, 120);
+    fireEvent.keyDown(canvas, { key: "[", code: "BracketLeft", ctrlKey: true });
+    expect(topCard(panel, canvas)).toBe("B");
+    at(canvas, 5, 150, 120);
+    fireEvent.keyDown(canvas, { key: "}", code: "BracketRight", ctrlKey: true, shiftKey: true });
+    expect(topCard(panel, canvas)).toBe("A");
+    at(canvas, 21, 150, 120);
+    fireEvent.keyDown(canvas, { key: "]", code: "BracketRight", ctrlKey: true });   // above the third as well: the very front
+    expect(within(panel).getByRole("status").textContent).toMatch(/المحدد في المقدمة/);
+    at(canvas, 6, 150, 120);
+    fireEvent.keyDown(canvas, { key: "{", code: "BracketLeft", ctrlKey: true, shiftKey: true });
+    expect(topCard(panel, canvas)).toBe("B");
+    at(canvas, 22, 150, 120);
+    fireEvent.keyDown(canvas, { key: "[", code: "BracketLeft", ctrlKey: true });
+    expect(within(panel).getByRole("status").textContent).toMatch(/المحدد في المؤخرة/);
+    // a fresh board: A, then the eraser rubs out a piece of A's left side, then B. A brought in front of B would cross that mark and
+    // get the piece back: refused. B sent behind A is refused too: it would lift A over the mark the same way.
+    fireEvent.click(within(panel).getByRole("button", { name: "مسح الرسم" }));
+    fireEvent.click(within(panel).getByRole("button", { name: "مستطيل" }));
+    stroke(canvas, 7, [100, 100], [300, 250]);
+    fireEvent.click(within(panel).getByRole("button", { name: "ممحاة" }));
+    stroke(canvas, 8, [95, 180], [110, 180]);
+    fireEvent.click(within(panel).getByRole("button", { name: "مستطيل" }));
+    stroke(canvas, 9, [200, 150], [400, 300]);
+    fireEvent.click(within(panel).getByRole("button", { name: "تحديد" }));
+    at(canvas, 10, 150, 120);
+    fireEvent.click(within(panel).getByRole("button", { name: "إلى المقدمة" }));
+    expect(within(panel).getByRole("status").textContent).toMatch(/لا يمكن تغيير ترتيبه/);
+    expect(topCard(panel, canvas)).toBe("B");
+    at(canvas, 11, 350, 280);
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));   // nothing to undo from the refusals: the undo takes B away
+    expect(count(panel)).toBe("عدد الخطوط: 2");
+    fireEvent.click(within(panel).getByRole("button", { name: "إعادة" }));
+    at(canvas, 12, 350, 280);
+    fireEvent.click(within(panel).getByRole("button", { name: "إلى المؤخرة" }));
+    expect(within(panel).getByRole("status").textContent).toMatch(/لا يمكن تغيير ترتيبه/);
+    expect(topCard(panel, canvas)).toBe("B");
   });
   // ── WB13: filling closed shapes ──
   /** A pretend canvas that writes down every fill and stroke, with the colour and opacity it was painted with. */
