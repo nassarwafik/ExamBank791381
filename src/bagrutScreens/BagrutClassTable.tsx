@@ -1,10 +1,11 @@
-import { Fragment, useMemo, useState, type Dispatch, type KeyboardEvent, type SetStateAction } from "react";
+import { Fragment, useMemo, useState, type ChangeEvent, type Dispatch, type KeyboardEvent, type SetStateAction } from "react";
 import { errorText } from "../userFacingErrors";
 import StatusBadge from "../ui/StatusBadge";
 import type { CompiledRules, StudentGrades } from "../bagrut/engine";
 import { bagrutApi, type BagrutHomeroom, type BagrutScopeRef, type SaveItem, type SaveResult } from "./bagrutApi";
 import { CERTIFICATE_LABEL, CERTIFICATE_TONE, questionnaireCode, questionnaireName, requiredText, subjectCode, subjectName } from "./bagrutText";
 import BagrutClassSubjects from "./BagrutClassSubjects";
+import { GRADES_JSON_MAX_BYTES, applyGradesJson, gradesTemplate, issueText, parseGradesJson, type GradesApplied } from "./bagrutJsonGrades";
 import { draftKey, entryCell, partName, entryTakes, sheetColumns, studentDraft, studentTakes, subjectCell, subjectsInUse, weightText, type Drafts, type EntryColumn } from "./bagrutView";
 
 /**
@@ -38,6 +39,10 @@ import { draftKey, entryCell, partName, entryTakes, sheetColumns, studentDraft, 
  * is headed by that part, not by its kind: the subject's own words and the «(הערכה …)» note are taken off its name, and what is
  * left heads the column. A name that says nothing more than its subject (or only a number) keeps the kind word (BGR15).
  *
+ * BGR18 — «إدخال من JSON» (owner request 2026-12-08, design record §32): a JSON file of the class's grades is read in the browser and
+ * only FILLS the sheet's unsaved cells, as typing them would (bagrutJsonGrades.ts); the teacher sees them and saves them with the same
+ * save bar. What the file holds that cannot be applied is listed, never guessed. «تنزيل قالب JSON» gives the class as a file to fill.
+ *
  * A questionnaire that holds several attempts is not edited here: the cell says so and opens the student's card. An emptied cell
  * changes nothing (a grade is removed in the card, by the coordinator). Nothing here writes a zero for a missing grade.
  */
@@ -68,6 +73,8 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
   const [sheet, setSheet] = useState(true);
   const [magen, setMagen] = useState(false);
   const [only, setOnly] = useState<string | null>(null);
+  // BGR18: what the last JSON file put in the sheet, and what it could not
+  const [fromJson, setFromJson] = useState<(GradesApplied & { file: string }) | null>(null);
   const room = homerooms.find(h => h.classId === classId) || homerooms[0] || null;
   const students = useMemo(() => (room ? room.students : []), [room]);
   const subjects = useMemo(() => (compiled ? subjectsInUse(compiled, students) : []), [compiled, students]);
@@ -100,6 +107,30 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
     if (next) { next.focus(); next.select(); }
   }
 
+  // BGR18: a JSON file fills the cells of THIS class; nothing is sent until «حفظ العلامات».
+  async function readJson(event: ChangeEvent<HTMLInputElement>) {
+    const chosen = event.target.files && event.target.files[0];
+    event.target.value = "";
+    if (!chosen || !compiled || busy) return;
+    setError(""); setNotice(""); setFromJson(null);
+    if (chosen.size > GRADES_JSON_MAX_BYTES) { setError("الملف أكبر من الحد المسموح (1 ميغابايت)."); return; }
+    let text = "";
+    try { text = await chosen.text(); } catch { setError("تعذّرت قراءة الملف."); return; }
+    const parsed = parseGradesJson(text);
+    if (!parsed.ok) { setError(parsed.error); return; }
+    const applied = applyGradesJson(compiled, students, parsed.students, drafts);
+    onDrafts(applied.drafts);
+    setFromJson({ ...applied, file: chosen.name });
+  }
+  function downloadTemplate() {
+    if (!compiled || !room) return;
+    const blob = new Blob([JSON.stringify(gradesTemplate(compiled, room.name, students), null, 2) + "\n"], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = "علامات " + room.name.replace(/[\\/:*?"<>|]+/g, " ").trim() + ".json";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 0);
+  }
+
   async function save() {
     if (busy || !changed.length || invalid.size) return;
     setBusy(true); setError(""); setNotice("");
@@ -119,6 +150,7 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
     onDrafts(now => Object.fromEntries(Object.entries(now).filter(([key, text]) => !(saved.has(key.split("|")[0]) && drafts[key] === text))));
     setRefused(Object.fromEntries(results.filter(r => !r.ok).map(r => [r.studentId, REFUSAL[r.code || ""] || "تعذّر الحفظ"])));
     if (saved.size) setNotice("حُفظت علامات " + saved.size + (saved.size === 1 ? " طالب." : " طلاب."));
+    if (saved.size) setFromJson(null);   // BGR18: what the file put in the sheet is saved (or refused, beside the student)
     setBusy(false);
   }
 
@@ -213,6 +245,14 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
         {magenInView && (
           <label className="eb-bg-field is-inline"><input type="checkbox" checked={magen} onChange={e => setMagen(e.target.checked)} /> <span>إظهار خانات المجين</span></label>
         )}
+        {compiled && (entry || onSheet) && (
+          <>
+            <label className={"eb-button" + (busy ? " is-disabled" : "")}>إدخال من JSON
+              <input className="eb-visually-hidden" type="file" accept=".json,application/json" disabled={busy} onChange={e => void readJson(e)} aria-label="إدخال علامات الصف من ملف JSON" />
+            </label>
+            <button type="button" className="eb-button" onClick={downloadTemplate}>تنزيل قالب JSON</button>
+          </>
+        )}
         {entry && (
           <label className="eb-bg-field is-inline"><input type="checkbox" checked={everyone} onChange={e => setEveryone(e.target.checked)} /> <span>كل طلاب الصف{!everyone && rows.length < students.length ? " (" + (students.length - rows.length) + " لا يتعلّمون هذا الموضوع)" : ""}</span></label>
         )}
@@ -227,6 +267,28 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
         </div>
       )}
       {notice && <p className="eb-bg-done" role="status">{notice}</p>}
+      {compiled && fromJson && (() => {
+        const notStudied = fromJson.issues.filter(i => i.kind === "notStudied"), others = fromJson.issues.filter(i => i.kind !== "notStudied");
+        return (
+          <div className="eb-bg-section eb-bg-json" role="region" aria-label="نتيجة ملف JSON">
+            <p role="status">
+              من الملف <bdi>{fromJson.file}</bdi>: {fromJson.cells ? fromJson.cells + " خانة لـ" + fromJson.students + (fromJson.students === 1 ? " طالب" : " طلاب") + " في الجدول، غير محفوظة بعد: راجعها ثم اضغط «حفظ العلامات»." : "لا خانة جديدة في الجدول."}
+              {fromJson.unchanged ? " " + fromJson.unchanged + " خانة تطابق المحفوظ." : ""}
+            </p>
+            {others.length > 0 && (
+              <details open><summary>لم يُطبَّق ({others.length})</summary>
+                <ul className="eb-bg-findings">{others.slice(0, 200).map((i, n) => <li key={n}>{issueText(compiled, i)}</li>)}{others.length > 200 && <li>و{others.length - 200} أخرى</li>}</ul>
+              </details>
+            )}
+            {notStudied.length > 0 && (
+              <details><summary>{notStudied.length} علامة لمواضيع لا يدرسها الطالب لم تُطبَّق</summary>
+                <ul className="eb-bg-findings">{notStudied.slice(0, 200).map((i, n) => <li key={n}>{issueText(compiled, i)}</li>)}{notStudied.length > 200 && <li>و{notStudied.length - 200} أخرى</li>}</ul>
+              </details>
+            )}
+            <button type="button" className="eb-button" onClick={() => setFromJson(null)}>إخفاء</button>
+          </div>
+        );
+      })()}
       {error && <p className="eb-bg-error" role="alert">{error}</p>}
 
       {compiled && view === CLASS_SUBJECTS ? (

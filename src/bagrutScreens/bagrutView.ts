@@ -278,10 +278,11 @@ export function followUp(rows: readonly DashboardRow[]): DashboardRow[] {
     || (b.highestRequired ?? -1) - (a.highestRequired ?? -1)
     || a.student.displayName.localeCompare(b.student.displayName, "ar"));
 }
-const fold = (text: string) => String(text || "").toLowerCase().replace(/[ً-ْـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, " ").trim();
+/** A name as the search and the JSON grades compare it: no marks or tatweel, hamza forms and final letters folded, spaces collapsed. */
+export const foldName = (text: string): string => String(text || "").toLowerCase().replace(/[ً-ْـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, " ").trim();
 /** The instant search: every word typed is found in the student's name (Arabic written with or without hamza and marks). */
 export function matchesSearch(displayName: string, search: string): boolean {
-  const words = fold(search).split(" ").filter(Boolean), name = fold(displayName);
+  const words = foldName(search).split(" ").filter(Boolean), name = foldName(displayName);
   return words.every(w => name.includes(w));
 }
 
