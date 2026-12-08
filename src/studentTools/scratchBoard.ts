@@ -21,7 +21,9 @@ export type BoardItem = { kind: ItemKind; color: string; width: number; points: 
   /** An arrow with a head at both ends (none = a head at its end only). */
   both?: boolean;
   /** A closed shape's fill colour (a `COLORS` id; none = not filled), painted see-through so what lies under it still shows. */
-  fill?: string };
+  fill?: string;
+  /** How opaque that fill is, one of `FILL_OPACITIES` (none = `FILL_ALPHA`, the see-through tint); 1 = a full, opaque fill. */
+  fillAlpha?: number };
 export type View = { x: number; y: number; zoom: number };
 export type Paper = "plain" | "grid" | "lines" | "dots";
 
@@ -43,13 +45,24 @@ const HIGHLIGHT_DEFAULT = "#facc15";
 export const NO_FILL = "";
 /** How opaque a fill is: a tint, so writing, lines and pictures under or inside the shape stay readable. */
 export const FILL_ALPHA = 0.35;
+/** «شفافية التعبئة»: how see-through a fill is, as its opacity — from a full, opaque fill to a light tint. */
+export const FILL_OPACITIES: readonly { id: number; label: string }[] = [
+  { id: 1, label: "تعبئة كاملة (غير شفافة)" }, { id: 0.75, label: "شفافية 25٪" }, { id: 0.5, label: "شفافية 50٪" },
+  { id: FILL_ALPHA, label: "شفافية 65٪" }, { id: 0.2, label: "شفافية 80٪" }
+];
+const isFillOpacity = (a: unknown): a is number => FILL_OPACITIES.some(o => o.id === a);
+/** The opacity a shape's fill is painted with (anything but one of `FILL_OPACITIES` = the default tint). */
+export const fillAlphaOf = (it: BoardItem) => (isFillOpacity(it.fillAlpha) ? it.fillAlpha : FILL_ALPHA);
 /** Can this kind be filled? Only closed shapes: a rectangle, an ellipse / circle, a triangle or a four-sided shape. */
 export const fillable = (k: ItemKind) => k === "rect" || k === "ellipse" || k === "polygon";
-/** The item filled with `fill` (none = unfilled); an item that cannot be filled is returned unchanged. */
-export function filledWith(it: BoardItem, fill: string): BoardItem {
+/** The item filled with `fill` at opacity `alpha` (none = unfilled; the default tint is not written down); an item that cannot be
+ *  filled is returned unchanged. */
+export function filledWith(it: BoardItem, fill: string, alpha: number = FILL_ALPHA): BoardItem {
   if (!fillable(it.kind)) return it;
   const next = { ...it };
-  if (fill === NO_FILL) delete next.fill; else next.fill = fill;
+  if (fill === NO_FILL) { delete next.fill; delete next.fillAlpha; return next; }
+  next.fill = fill;
+  if (isFillOpacity(alpha) && alpha !== FILL_ALPHA) next.fillAlpha = alpha; else delete next.fillAlpha;
   return next;
 }
 
@@ -525,11 +538,11 @@ function inkPath(ctx: CanvasRenderingContext2D, it: BoardItem) {
   }
 }
 
-/** Fills the path just traced for a closed shape that has a fill (under its outline, see-through). */
+/** Fills the path just traced for a closed shape that has a fill (under its outline, at the fill's own opacity). */
 function fillShape(ctx: CanvasRenderingContext2D, it: BoardItem, ink: string) {
   if (!it.fill || !fillable(it.kind)) return;
   ctx.save();
-  ctx.globalAlpha = FILL_ALPHA;
+  ctx.globalAlpha = fillAlphaOf(it);
   ctx.fillStyle = it.fill === INK ? ink : it.fill;
   ctx.fill();
   ctx.restore();
