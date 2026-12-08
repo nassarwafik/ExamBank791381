@@ -2,7 +2,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type 
 import type { ScratchPadToolV1 } from "./studentToolsSpec";
 import { backgroundOf, download } from "./drawingExport";
 import {
-  COLORS, FILL_ALPHA, NO_FILL, fillable, filledWith, insideFilled, reordered, type Layer, SMART_MIN_SIZE, arrowHeadOn, headedLine, croppedImage, recognizeShape, uncroppedImage, IMAGE_MAX_BYTES, rotatedImage, INK, PAPERS, SCALE_MAX_SIDE, SCALE_MIN_SIDE, TEXT_LINE, WIDTHS, boardPicture, boundsOf, itemsInLasso, onImageLoaded, readImageFile,
+  COLORS, FILL_ALPHA, FILL_OPACITIES, NO_FILL, fillAlphaOf, fillable, filledWith, insideFilled, reordered, type Layer, SMART_MIN_SIZE, arrowHeadOn, headedLine, croppedImage, recognizeShape, uncroppedImage, IMAGE_MAX_BYTES, rotatedImage, INK, PAPERS, SCALE_MAX_SIDE, SCALE_MIN_SIDE, TEXT_LINE, WIDTHS, boardPicture, boundsOf, itemsInLasso, onImageLoaded, readImageFile,
   scaledBy, clampZoom, drawItem, drawItems, fitView, hits, isRtlText, isShape, measureText, paperStyle,
   pictureName, textSize, toWorld, zoomAt,
   type BoardItem, type BoardTool, type ItemKind, type Paper, type Pt, type View
@@ -41,6 +41,8 @@ import {
 //   • «تعبئة الأشكال»: a fill colour (or «بلا تعبئة») for closed shapes — every rectangle, ellipse, circle, triangle or four-sided
 //     shape drawn next (with its tool or as a smart shape) is filled with it, see-through so what is under it still shows; with
 //     shapes selected, it fills or empties them (one undo step). A click anywhere inside a filled shape selects it;
+//   • «شفافية التعبئة»: how see-through that fill is — «تعبئة كاملة (غير شفافة)» down to «شفافية 80٪» (the default stays the
+//     65 % see-through tint); for the shapes drawn next, and with filled shapes selected, for them (one undo step);
 //   • «إلى الأمام» / «إلى الخلف» (Ctrl+] / Ctrl+[): the selection one layer up or down, past the next item; «إلى المقدمة» /
 //     «إلى المؤخرة» (Ctrl+Shift+] / Ctrl+Shift+[): above or below everything. One undo step each; the selection stays. A reorder that
 //     would take an item across a partial-eraser mark touching it (bringing back what was erased) is refused and said;
@@ -115,6 +117,7 @@ function Drawing({ full }: { full: boolean }) {
   const [size, setSize] = useState({ w: 640, h: 360 });
   const [dpr, setDpr] = useState(1);
   const [fill, setFill] = useState<string>(NO_FILL);   // «تعبئة الأشكال»: the fill of the closed shapes drawn next
+  const [fillAlpha, setFillAlpha] = useState<number>(FILL_ALPHA);   // «شفافية التعبئة»: how opaque that fill is
   const [smart, setSmart] = useState(false);   // «أشكال ذكية»: a shape drawn with the pen is redrawn clean
   const [fingerMoves, setFingerMoves] = useState(false);   // palm rejection: on once a stylus is seen (the learner may switch it)
   const [saveState, setSaveState] = useState<"" | keyof typeof SAID>("");
@@ -401,12 +404,26 @@ function Drawing({ full }: { full: boolean }) {
     if (tool === "select" && sel.length) {
       const shapes = sel.filter(i => list[i] && fillable(list[i].kind));
       if (!shapes.length) { setNotice("التعبئة للأشكال المغلقة فقط: المستطيل والدائرة والمثلث والشكل الرباعي."); return; }
-      if (shapes.every(i => (list[i].fill ?? NO_FILL) === f)) return;
-      commit(list.map((it, i) => (shapes.includes(i) ? filledWith(it, f) : it)), sel);
+      if (shapes.every(i => (list[i].fill ?? NO_FILL) === f && (f === NO_FILL || fillAlphaOf(list[i]) === fillAlpha))) return;
+      commit(list.map((it, i) => (shapes.includes(i) ? filledWith(it, f, fillAlpha) : it)), sel);
       setNotice("");
       return;
     }
     setNotice(f === NO_FILL ? "" : "تعبئة الأشكال: كل مستطيل أو دائرة أو مثلث أو شكل رباعي ترسمه بعد الآن يُلوَّن من داخله؛ أو حدّد شكلًا لتلوينه.");
+  };
+  /** A fill opacity chosen: the fills drawn next get it; with filled shapes selected, their fills take it (one undo step). */
+  const chooseFillAlpha = (a: number) => {
+    setFillAlpha(a); setSaveState("");
+    const sel = selRef.current, list = itemsRef.current;
+    if (tool === "select" && sel.length) {
+      const filled = sel.filter(i => list[i] && fillable(list[i].kind) && list[i].fill);
+      if (!filled.length) { setNotice("الشفافية لتعبئة الأشكال: لوّن الشكل المحدد بلون تعبئة أولًا."); return; }
+      if (filled.every(i => fillAlphaOf(list[i]) === a)) return;
+      commit(list.map((it, i) => (filled.includes(i) ? filledWith(it, it.fill as string, a) : it)), sel);
+      setNotice("");
+      return;
+    }
+    setNotice(fill === NO_FILL ? "شفافية التعبئة: اختر لون تعبئة لتُرسم به الأشكال المغلقة بهذه الشفافية." : "");
   };
   const chooseWidth = (w: number) => { setWidth(w); if (editRef.current) openEdit({ ...editRef.current, width: w }); restyleSelected({ width: w }); };
 
@@ -490,7 +507,7 @@ function Drawing({ full }: { full: boolean }) {
     const [wx, wy] = toWorld(viewRef.current, cx, cy);
     const p: Pt = [wx, wy, pressureOf(e)];
     const drawn: BoardItem = { kind: kindOf(tool), color, width, points: isShape(kindOf(tool)) ? [p, p] : [p] };
-    live.current = { id: e.pointerId, item: filledWith(drawn, fill) };
+    live.current = { id: e.pointerId, item: filledWith(drawn, fill, fillAlpha) };
     present();
   };
 
@@ -605,7 +622,7 @@ function Drawing({ full }: { full: boolean }) {
       select([]);
       setPast(p => [...p, before, drawn].slice(-MAX_HISTORY));
       setFuture([]);
-      setItems([...drawn.slice(0, -1), filledWith({ kind: shape.kind, color: l.item.color, width: l.item.width, points: shape.points }, fill)]);
+      setItems([...drawn.slice(0, -1), filledWith({ kind: shape.kind, color: l.item.color, width: l.item.width, points: shape.points }, fill, fillAlpha)]);
       setSaveState(""); setNotice("أصبح رسمك " + shape.name + ". «تراجع» يعيده كما رسمته.");
       return;
     }
@@ -703,8 +720,15 @@ function Drawing({ full }: { full: boolean }) {
           {COLORS.map(c => (
             <button key={c.id} type="button" className={"stt-swatch stt-fill" + (fill === c.id ? " is-on" : "")} aria-pressed={fill === c.id} aria-label={"تعبئة " + c.label}
               title={"تعبئة الأشكال المغلقة: " + c.label} disabled={!fillTool} onClick={() => chooseFill(c.id)}
-              style={{ ["--swatch" as string]: c.id === INK ? "currentColor" : c.id, ["--fill-alpha" as string]: String(FILL_ALPHA) }} />
+              style={{ ["--swatch" as string]: c.id === INK ? "currentColor" : c.id, ["--fill-alpha" as string]: String(fillAlpha) }} />
           ))}
+          <label className="stt-board-select">
+            <span className="stt-sr">شفافية التعبئة</span>
+            <select value={String(fillAlpha)} onChange={e => chooseFillAlpha(Number(e.target.value))} disabled={!fillTool} aria-label="شفافية التعبئة"
+              title="شفافية التعبئة: تعبئة كاملة غير شفافة، أو شفافة بدرجة تختارها (حدّد شكلًا ملوّنًا لتغيير شفافيته)">
+              {FILL_OPACITIES.map(o => <option key={o.id} value={String(o.id)}>{o.label}</option>)}
+            </select>
+          </label>
         </div>
         <div className="stt-board-group" role="group" aria-label="سُمك الخط">
           {WIDTHS.map(w => (

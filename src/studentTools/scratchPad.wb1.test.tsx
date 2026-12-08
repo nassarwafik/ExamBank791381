@@ -4,7 +4,7 @@ import { render, cleanup, screen, fireEvent, within, waitFor } from "@testing-li
 import StudentToolDock from "./StudentToolDock";
 import * as exportMod from "./drawingExport";
 import * as board from "./scratchBoard";
-import { FILL_ALPHA, NO_FILL, reordered, arrowHeadOn, boundsOf, drawItem, filledWith, insideFilled, headedLine, croppedImage, recognizeShape, uncroppedImage, fitView, hits, isRtlText, itemsInLasso, outline, rotatedImage, scaledBy, paperStyle, pictureName, textBox, zoomAt, type BoardItem } from "./scratchBoard";
+import { FILL_ALPHA, FILL_OPACITIES, fillAlphaOf, NO_FILL, reordered, arrowHeadOn, boundsOf, drawItem, filledWith, insideFilled, headedLine, croppedImage, recognizeShape, uncroppedImage, fitView, hits, isRtlText, itemsInLasso, outline, rotatedImage, scaledBy, paperStyle, pictureName, textBox, zoomAt, type BoardItem } from "./scratchBoard";
 
 // Whiteboard (owner request: «اجعل امكانية تكبيرها لكل الشاشة … متطورة كتابيا مثل Microsoft Whiteboard … واسمح بحفظ ما اكتب للحاسوب
 // ك png») — the scratch pad's board: full screen, tools, stroke eraser, undo / redo, zoom, palm rejection and «حفظ PNG».
@@ -1236,5 +1236,126 @@ describe("WB1 — the scratch pad as a whiteboard", () => {
     at(canvas, 4, 700, 500);
     at(canvas, 5, 300, 200);
     expect(selectionOf(panel)).toBe("");
+  });
+  // ── WB15: a full (opaque) fill, and how see-through a fill is ──
+  it("WB15 — the fill opacities run from a full, opaque fill down to a light tint; the default stays WB13's tint and is not written down", () => {
+    expect(FILL_OPACITIES.map(o => o.id)).toEqual([1, 0.75, 0.5, FILL_ALPHA, 0.2]);
+    expect(FILL_OPACITIES[0].label).toBe("تعبئة كاملة (غير شفافة)");
+    const rect = rectAt(100, 100, 300, 200);
+    expect(filledWith(rect, "#dc2626", 1)).toEqual({ ...rect, fill: "#dc2626", fillAlpha: 1 });
+    expect(filledWith(rect, "#dc2626", FILL_ALPHA)).toEqual({ ...rect, fill: "#dc2626" });          // the default: as WB13 wrote it
+    expect(filledWith(rect, "#dc2626")).toEqual({ ...rect, fill: "#dc2626" });
+    expect(filledWith(filledWith(rect, "#dc2626", 0.5), "#16a34a")).toEqual({ ...rect, fill: "#16a34a" });
+    expect(filledWith(filledWith(rect, "#dc2626", 0.5), NO_FILL)).toEqual(rect);                     // emptied: no opacity left behind
+    expect(filledWith(rect, "#dc2626", 0.42)).toEqual({ ...rect, fill: "#dc2626" });                 // not an offered opacity: the default
+    expect(filledWith({ ...rect, kind: "line" }, "#dc2626", 1)).toEqual({ ...rect, kind: "line" });
+    expect(fillAlphaOf(rect)).toBe(FILL_ALPHA);
+    expect(fillAlphaOf({ ...rect, fillAlpha: 0.2 })).toBe(0.2);
+    expect(fillAlphaOf({ ...rect, fillAlpha: 7 })).toBe(FILL_ALPHA);
+    expect(scaledBy(filledWith(rect, "#dc2626", 1), 2, 0, 0).fillAlpha).toBe(1);
+  });
+  it("WB15 — a fill is painted at its own opacity: a full fill hides what is under it; the outline is never see-through", () => {
+    for (const a of [1, 0.75, 0.5, 0.2]) {
+      const r = recorder();
+      drawItem(r.ctx, rectAt(100, 100, 300, 200, { fill: "#dc2626", fillAlpha: a }), "#111111");
+      expect(r.calls).toEqual(["fill #dc2626 " + a, "stroke #2563eb 1"]);
+    }
+    const t = recorder();
+    drawItem(t.ctx, { kind: "polygon", color: "ink", width: 2, points: [[0, 0, -1], [100, 0, -1], [50, 80, -1]], fill: "ink", fillAlpha: 1 }, "#eeeeee");
+    expect(t.calls).toEqual(["fill #eeeeee 1", "stroke #eeeeee 1"]);
+    const o = recorder();
+    drawItem(o.ctx, rectAt(100, 100, 300, 200, { kind: "ellipse", fill: "#16a34a", fillAlpha: 0.5 }), "#111111");
+    expect(o.calls[0]).toBe("fill #16a34a 0.5");
+  });
+  const opacity = (panel: HTMLElement) => within(within(panel).getByRole("group", { name: "تعبئة الأشكال" })).getByRole("combobox", { name: "شفافية التعبئة" }) as HTMLSelectElement;
+  /** The items «حفظ PNG» would picture (nothing is downloaded). */
+  async function savedItems(panel: HTMLElement): Promise<BoardItem[]> {
+    const picture = vi.spyOn(board, "boardPicture").mockResolvedValue(new Blob(["png"], { type: "image/png" }));
+    vi.spyOn(exportMod, "download").mockImplementation(() => {});
+    const before = picture.mock.calls.length;
+    fireEvent.click(within(panel).getByTestId("scratch-save"));
+    await waitFor(() => expect(picture.mock.calls.length).toBe(before + 1));
+    return picture.mock.calls[before][0] as BoardItem[];
+  }
+  it("WB15 — «شفافية التعبئة»: shapes drawn after choosing «تعبئة كاملة» are filled opaque; the swatches show the opacity chosen", async () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    expect(opacity(panel).value).toBe(String(FILL_ALPHA));                                // the default: WB13's tint
+    fireEvent.click(within(panel).getByRole("button", { name: "مستطيل" }));
+    fireEvent.click(fillButton(panel, "تعبئة أحمر"));
+    fireEvent.change(opacity(panel), { target: { value: "1" } });
+    expect(fillButton(panel, "تعبئة أحمر").style.getPropertyValue("--fill-alpha")).toBe("1");
+    stroke(canvas, 1, [100, 100], [300, 220]);
+    fireEvent.change(opacity(panel), { target: { value: "0.5" } });
+    stroke(canvas, 2, [400, 100], [600, 220]);
+    fireEvent.change(opacity(panel), { target: { value: String(FILL_ALPHA) } });
+    fireEvent.click(within(panel).getByRole("button", { name: "شكل بيضاوي" }));
+    stroke(canvas, 3, [100, 300], [300, 420]);
+    const items = await savedItems(panel);
+    expect(items.map(it => [it.kind, it.fill, it.fillAlpha])).toEqual([["rect", "#dc2626", 1], ["rect", "#dc2626", 0.5], ["ellipse", "#dc2626", undefined]]);
+    // the opacity waits for a tool that draws or picks shapes, as the fill swatches do
+    fireEvent.click(within(panel).getByRole("button", { name: "ممحاة" }));
+    expect(opacity(panel).disabled).toBe(true);
+    fireEvent.click(within(panel).getByRole("button", { name: "تحديد" }));
+    expect(opacity(panel).disabled).toBe(false);
+  });
+  it("WB15 — with filled shapes selected, a new opacity is theirs (one undo step); the same again adds none; a fill colour keeps the chosen opacity", async () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    fireEvent.click(within(panel).getByRole("button", { name: "مستطيل" }));
+    fireEvent.click(fillButton(panel, "تعبئة أزرق"));
+    stroke(canvas, 1, [100, 100], [300, 220]);
+    fireEvent.click(within(panel).getByRole("button", { name: "تحديد" }));
+    at(canvas, 2, 200, 160);
+    expect(selectionOf(panel)).toMatch(/محدد: 1/);
+    fireEvent.change(opacity(panel), { target: { value: "1" } });
+    expect((await savedItems(panel))[0].fillAlpha).toBe(1);
+    fireEvent.change(opacity(panel), { target: { value: "1" } });                         // the same again: no change, no undo step
+    fireEvent.click(fillButton(panel, "تعبئة أخضر"));                                     // a new colour, at the opacity chosen
+    expect((await savedItems(panel)).map(it => [it.fill, it.fillAlpha])).toEqual([["#16a34a", 1]]);
+    const undo = within(panel).getByRole("button", { name: "تراجع" });
+    fireEvent.click(undo);                                                                // the colour step
+    expect((await savedItems(panel)).map(it => [it.fill, it.fillAlpha])).toEqual([["#2563eb", 1]]);
+    fireEvent.click(undo);                                                                // the opacity step: back to the tint
+    expect((await savedItems(panel)).map(it => [it.fill, it.fillAlpha])).toEqual([["#2563eb", undefined]]);
+    expect(count(panel)).toBe("عدد الخطوط: 1");
+  });
+  it("WB15 — an opacity chosen with only unfilled shapes selected changes nothing and says so; without a fill colour, it says to choose one", async () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    fireEvent.click(within(panel).getByRole("button", { name: "مستطيل" }));
+    fireEvent.change(opacity(panel), { target: { value: "0.5" } });
+    expect(within(panel).getByRole("status").textContent).toMatch(/اختر لون تعبئة/);
+    stroke(canvas, 1, [100, 100], [300, 220]);
+    fireEvent.click(within(panel).getByRole("button", { name: "تحديد" }));
+    at(canvas, 2, 100, 160);                                                              // the unfilled rectangle, on its side
+    expect(selectionOf(panel)).toMatch(/محدد: 1/);
+    fireEvent.change(opacity(panel), { target: { value: "1" } });
+    expect(within(panel).getByRole("status").textContent).toMatch(/لوّن الشكل المحدد بلون تعبئة أولًا/);
+    expect((await savedItems(panel))[0]).not.toHaveProperty("fillAlpha");
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));               // the only step is the rectangle itself
+    expect(count(panel)).not.toMatch(/عدد الخطوط/);
+  });
+  it("WB15 — a smart circle drawn after choosing «تعبئة كاملة» is filled opaque; the same colour chosen again for a selected shape takes the new opacity", async () => {
+    seed = 7;
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    fireEvent.click(within(panel).getByRole("button", { name: "أشكال ذكية" }));
+    fireEvent.click(fillButton(panel, "تعبئة أزرق"));
+    stroke(canvas, 1, [500, 300], [700, 420]);                                            // a hand-drawn line: smart, but not closed
+    fireEvent.change(opacity(panel), { target: { value: "1" } });
+    draw(canvas, 2, flat(shaky(round(300, 200, 80, 80), 4)));
+    expect(within(panel).getByRole("status").textContent).toMatch(/أصبح رسمك دائرة/);
+    expect((await savedItems(panel)).filter(it => it.fill).map(it => [it.kind, it.fill, it.fillAlpha])).toEqual([["ellipse", "#2563eb", 1]]);
+    // a rectangle filled blue at the tint, then the bar at 50 %: choosing blue again for it gives it 50 %
+    fireEvent.change(opacity(panel), { target: { value: String(FILL_ALPHA) } });
+    fireEvent.click(within(panel).getByRole("button", { name: "مستطيل" }));
+    stroke(canvas, 3, [100, 400], [300, 520]);
+    fireEvent.change(opacity(panel), { target: { value: "0.5" } });
+    fireEvent.click(within(panel).getByRole("button", { name: "تحديد" }));
+    at(canvas, 4, 200, 460);
+    expect(selectionOf(panel)).toMatch(/محدد: 1/);
+    fireEvent.click(fillButton(panel, "تعبئة أزرق"));
+    expect((await savedItems(panel)).filter(it => it.kind === "rect").map(it => [it.fill, it.fillAlpha])).toEqual([["#2563eb", 0.5]]);
   });
 });
