@@ -251,7 +251,7 @@ export function uncroppedImage(it: BoardItem): BoardItem | null {
 }
 
 // ── smart shapes («أشكال ذكية»): a shape drawn by hand, recognised and drawn clean ──
-export type SmartShape = { kind: "line" | "rect" | "ellipse" | "polygon"; points: Pt[]; name: string };
+export type SmartShape = { kind: "line" | "arrow" | "rect" | "ellipse" | "polygon"; points: Pt[]; name: string };
 type XY = [number, number];
 const pathLength = (p: readonly XY[]) => p.reduce((s, q, i) => (i ? s + Math.hypot(q[0] - p[i - 1][0], q[1] - p[i - 1][1]) : 0), 0);
 /** The corners kept by Ramer–Douglas–Peucker: points farther than `eps` from the line between the kept ones. */
@@ -272,9 +272,52 @@ function polygonFit(p: readonly XY[], corners: readonly XY[]): number {
   }
   return sum / p.length;
 }
+/** The end of a straight stroke from `s` to `e`, levelled or made upright when it is within 6° of it. */
+function levelled(s: XY, e: XY): XY {
+  const deg = Math.abs(((Math.atan2(e[1] - s[1], e[0] - s[0]) * 180) / Math.PI) % 180);
+  if (Math.min(deg, 180 - deg) < 6) return [e[0], s[1]];
+  if (Math.abs(deg - 90) < 6) return [s[0], e[1]];
+  return e;
+}
+/**
+ * Is `head` an arrow's head at `tip`, for a shaft that comes from `from`? Measured against the head's own size (its reach from the
+ * tip): it starts at the tip, reaches out to both sides of the shaft (its two barbs), lies behind the tip (a «<» opening the other
+ * way is no head), and is small beside the shaft.
+ */
+function isArrowHead(head: readonly XY[], from: XY, tip: XY): boolean {
+  const shaft = Math.hypot(tip[0] - from[0], tip[1] - from[1]);
+  if (head.length < 2 || shaft <= 0) return false;
+  const ux = (tip[0] - from[0]) / shaft, uy = (tip[1] - from[1]) / shaft;
+  let left = 0, right = 0, reach = 0, nearest = Infinity, ahead = -Infinity;
+  for (const [x, y] of head) {
+    const dx = x - tip[0], dy = y - tip[1], d = Math.hypot(dx, dy), side = ux * dy - uy * dx;
+    left = Math.max(left, side); right = Math.min(right, side); reach = Math.max(reach, d); nearest = Math.min(nearest, d);
+    ahead = Math.max(ahead, dx * ux + dy * uy);
+  }
+  return reach >= 0.04 * shaft && reach <= 0.45 * shaft && nearest <= Math.max(0.4 * reach, 0.05 * shaft)
+    && ahead <= 0.3 * reach && left >= 0.2 * reach && -right >= 0.2 * reach;
+}
+/**
+ * A head drawn as its own stroke (a «V» or «^») at one end of a straight line: which end it points from, or null. The line becomes
+ * an arrow pointing to that end.
+ */
+export function arrowHeadOn(line: BoardItem, stroke: readonly Pt[]): "end" | "start" | null {
+  if (line.kind !== "line" || line.points.length < 2 || stroke.length < 2) return null;
+  const a: XY = [line.points[0][0], line.points[0][1]], b: XY = [line.points[line.points.length - 1][0], line.points[line.points.length - 1][1]];
+  const head: XY[] = stroke.map(q => [q[0], q[1]]);
+  if (isArrowHead(head, a, b)) return "end";
+  if (isArrowHead(head, b, a)) return "start";
+  return null;
+}
+/** The line made an arrow pointing to the end its head was drawn at. */
+export function headedLine(line: BoardItem, at: "end" | "start"): BoardItem {
+  const a = line.points[0], b = line.points[line.points.length - 1];
+  return { ...line, kind: "arrow", points: at === "end" ? [a, b] : [b, a] };
+}
 export const SMART_MIN_SIZE = 40;   // world units at 100 %: smaller marks stay as written (a dot, a letter)
 /**
- * What shape a hand-drawn stroke is, if it is clearly one: a straight line (snapped to level / upright when within 6°), a circle or
+ * What shape a hand-drawn stroke is, if it is clearly one: a straight line (snapped to level / upright when within 6°), an arrow
+ * (a straight shaft, then its head drawn at the tip without lifting the pen), a circle or
  * ellipse, a rectangle or square, a triangle, or another four-sided shape. Null when it is not clearly a shape (writing, a curve,
  * a scribble, an open stroke, or a mark smaller than `minSize`): it then stays as it was written.
  */
@@ -293,12 +336,22 @@ export function recognizeShape(stroke: readonly Pt[], minSize = SMART_MIN_SIZE):
   if (len <= 0) return null;
   const s = p[0], e = p[p.length - 1], chord = Math.hypot(e[0] - s[0], e[1] - s[1]);
   const pt = (x: number, y: number): Pt => [x, y, -1];
+  // an arrow in one stroke: a straight shaft to its tip (where the stroke first gets as far from the start as it ever does: a head
+  // drawn out and back passes the tip again), then the head drawn round the tip
+  const dist = p.map(([x, y]) => Math.hypot(x - s[0], y - s[1])), far = Math.max(...dist);
+  let tipAt = dist.findIndex(d => d >= 0.98 * far);
+  while (tipAt + 1 < p.length && dist[tipAt + 1] > dist[tipAt]) tipAt++;
+  if (far >= 0.8 * diag && tipAt < p.length - 2) {
+    const tip = p[tipAt], shaftPath = p.slice(0, tipAt + 1);
+    const straight = Math.max(...shaftPath.map(([x, y]) => segDist(x, y, s[0], s[1], tip[0], tip[1]))) <= 0.06 * far;
+    if (straight && isArrowHead(p.slice(tipAt + 1), s, tip)) {
+      const [ex, ey] = levelled(s, tip);
+      return { kind: "arrow", points: [pt(s[0], s[1]), pt(ex, ey)], name: "سهم" };
+    }
+  }
   // a straight line: the stroke is barely longer than the distance it covers, and never strays from it
-  if (chord >= 0.92 * len && Math.max(...p.map(([x, y]) => segDist(x, y, s[0], s[1], e[0], e[1]))) <= 0.06 * chord) {
-    const ang = Math.atan2(e[1] - s[1], e[0] - s[0]), deg = Math.abs(((ang * 180) / Math.PI) % 180);
-    let ex = e[0], ey = e[1];
-    if (Math.min(deg, 180 - deg) < 6) ey = s[1];          // level
-    else if (Math.abs(deg - 90) < 6) ex = s[0];           // upright
+  if (chord >= 0.85 * len && Math.max(...p.map(([x, y]) => segDist(x, y, s[0], s[1], e[0], e[1]))) <= 0.06 * chord) {
+    const [ex, ey] = levelled(s, e);
     return { kind: "line", points: [pt(s[0], s[1]), pt(ex, ey)], name: "خط مستقيم" };
   }
   // the other shapes are closed: the stroke ends near where it began, and goes round once

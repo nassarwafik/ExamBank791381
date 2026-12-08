@@ -4,7 +4,7 @@ import { render, cleanup, screen, fireEvent, within, waitFor } from "@testing-li
 import StudentToolDock from "./StudentToolDock";
 import * as exportMod from "./drawingExport";
 import * as board from "./scratchBoard";
-import { boundsOf, croppedImage, recognizeShape, uncroppedImage, fitView, hits, isRtlText, itemsInLasso, outline, rotatedImage, scaledBy, paperStyle, pictureName, textBox, zoomAt, type BoardItem } from "./scratchBoard";
+import { arrowHeadOn, boundsOf, headedLine, croppedImage, recognizeShape, uncroppedImage, fitView, hits, isRtlText, itemsInLasso, outline, rotatedImage, scaledBy, paperStyle, pictureName, textBox, zoomAt, type BoardItem } from "./scratchBoard";
 
 // Whiteboard (owner request: «اجعل امكانية تكبيرها لكل الشاشة … متطورة كتابيا مثل Microsoft Whiteboard … واسمح بحفظ ما اكتب للحاسوب
 // ك png») — the scratch pad's board: full screen, tools, stroke eraser, undo / redo, zoom, palm rejection and «حفظ PNG».
@@ -873,5 +873,68 @@ describe("WB1 — the scratch pad as a whiteboard", () => {
     fireEvent.click(undo);
     fireEvent.click(undo);
     expect(count(panel)).not.toMatch(/عدد الخطوط/);                             // one step each
+  });
+  const arrowPath = (a: [number, number], b: [number, number], head = 30, open = 0.5, style: "out-back" | "triangle" = "out-back"): [number, number][] => {
+    const t = Math.atan2(b[1] - a[1], b[0] - a[0]);
+    const b1: [number, number] = [b[0] - head * Math.cos(t - open), b[1] - head * Math.sin(t - open)], b2: [number, number] = [b[0] - head * Math.cos(t + open), b[1] - head * Math.sin(t + open)];
+    return [...along([a, b], 30, false), ...along(style === "out-back" ? [b, b1, b, b2] : [b, b1, b2, b], 6, false).slice(1)];
+  };
+  const vAt = (tip: [number, number], from: [number, number], head = 30, open = 0.5): [number, number][] => {
+    const t = Math.atan2(tip[1] - from[1], tip[0] - from[0]);
+    return along([[tip[0] - head * Math.cos(t - open), tip[1] - head * Math.sin(t - open)], tip, [tip[0] - head * Math.cos(t + open), tip[1] - head * Math.sin(t + open)]], 6, false);
+  };
+  it("WB11 — an arrow in one stroke (shaft, then its head at the tip, out and back or as a triangle) is recognised, pointing to the tip", () => {
+    seed = 7;
+    for (const j of [2, 6, 10]) {
+      const right = recognizeShape(shaky(arrowPath([100, 200], [400, 205]), j))!;
+      expect([right.kind, right.name]).toEqual(["arrow", "سهم"]);
+      near(right.points, [[100, 200], [400, 200]], 6);                         // levelled, pointing right
+      const slanted = recognizeShape(shaky(arrowPath([300, 300], [120, 120], 35, 0.45, "triangle"), j))!;
+      expect(slanted.kind).toBe("arrow");
+      near(slanted.points, [[300, 300], [120, 120]], 7);                       // pointing up-left
+      expect(recognizeShape(shaky(along([[100, 200], [400, 260]], 30, false), j))!.kind).toBe("line");   // no head: a line
+      // one barb only: not an arrow (a hook at the end of a line)
+      const hook = [...along([[100, 200], [400, 200]], 30, false), ...along([[400, 200], [370, 180]], 6, false).slice(1)];
+      expect(recognizeShape(shaky(hook, j))?.kind).not.toBe("arrow");
+    }
+  });
+  it("WB11 — a head drawn as its own stroke turns a line into an arrow at that end; elsewhere, or opening the wrong way, it does not", () => {
+    seed = 7;
+    const line: BoardItem = { kind: "line", color: "ink", width: 2, points: [[100, 200, -1], [400, 260, -1]] };
+    for (const j of [2, 6, 10]) {
+      expect(arrowHeadOn(line, shaky(vAt([400, 260], [100, 200]), j))).toBe("end");
+      expect(arrowHeadOn(line, shaky(vAt([100, 200], [400, 260]), j))).toBe("start");
+      expect(arrowHeadOn(line, shaky(vAt([250, 230], [100, 200]), j))).toBeNull();                 // in the middle
+      expect(arrowHeadOn(line, shaky(vAt([400, 260], [700, 320]), j))).toBeNull();                 // a «<» opening forward
+      expect(arrowHeadOn(line, shaky(vAt([600, 300], [100, 200]), j))).toBeNull();                 // far past the end
+    }
+    expect(arrowHeadOn({ ...line, kind: "rect" }, shaky(vAt([400, 260], [100, 200]), 2))).toBeNull();   // only a line takes a head
+    // one barb only (a tick at the end, an angle mark): no head
+    expect(arrowHeadOn(line, shaky(along([[374, 240], [400, 260]], 8, false), 2))).toBeNull();
+    // the arrow points to the end the head was drawn at
+    expect(headedLine(line, "end")).toEqual({ ...line, kind: "arrow", points: [line.points[0], line.points[1]] });
+    expect(headedLine(line, "start")).toEqual({ ...line, kind: "arrow", points: [line.points[1], line.points[0]] });
+  });
+  it("WB11 — «أشكال ذكية»: a line, then a «V» at its end, become one arrow; one undo gives back the line and the «V» as drawn", () => {
+    seed = 7;
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    fireEvent.click(within(panel).getByRole("button", { name: "أشكال ذكية" }));
+    draw(canvas, 1, flat(shaky(along([[100, 200], [400, 204]], 30, false), 3)));
+    expect(within(panel).getByRole("status").textContent).toMatch(/أصبح رسمك خط مستقيم/);
+    draw(canvas, 2, flat(shaky(vAt([400, 200], [100, 200]), 3)));
+    expect(count(panel)).toBe("عدد الخطوط: 1");                               // the «V» became the line's head
+    expect(within(panel).getByRole("status").textContent).toMatch(/أصبح الخط سهمًا/);
+    const undo = within(panel).getByRole("button", { name: "تراجع" });
+    fireEvent.click(undo);
+    expect(count(panel)).toBe("عدد الخطوط: 2");                               // the line and the «V» as drawn
+    fireEvent.click(undo);
+    fireEvent.click(undo);
+    expect(count(panel)).toBe("عدد الخطوط: 1");                               // the line's own two steps: the stroke as drawn
+    // drawn in one stroke, an arrow at once (the pen again: the check above took the stroke eraser)
+    fireEvent.click(within(panel).getByRole("button", { name: "قلم" }));
+    draw(canvas, 3, flat(shaky(arrowPath([100, 400], [400, 400]), 3)));
+    expect(within(panel).getByRole("status").textContent).toMatch(/أصبح رسمك سهم/);
+    expect(count(panel)).toBe("عدد الخطوط: 2");
   });
 });
