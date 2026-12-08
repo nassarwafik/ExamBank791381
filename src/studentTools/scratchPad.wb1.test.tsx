@@ -4,7 +4,7 @@ import { render, cleanup, screen, fireEvent, within, waitFor } from "@testing-li
 import StudentToolDock from "./StudentToolDock";
 import * as exportMod from "./drawingExport";
 import * as board from "./scratchBoard";
-import { boundsOf, croppedImage, fitView, hits, isRtlText, itemsInLasso, outline, rotatedImage, scaledBy, paperStyle, pictureName, textBox, zoomAt, type BoardItem } from "./scratchBoard";
+import { boundsOf, croppedImage, uncroppedImage, fitView, hits, isRtlText, itemsInLasso, outline, rotatedImage, scaledBy, paperStyle, pictureName, textBox, zoomAt, type BoardItem } from "./scratchBoard";
 
 // Whiteboard (owner request: «اجعل امكانية تكبيرها لكل الشاشة … متطورة كتابيا مثل Microsoft Whiteboard … واسمح بحفظ ما اكتب للحاسوب
 // ك png») — the scratch pad's board: full screen, tools, stroke eraser, undo / redo, zoom, palm rejection and «حفظ PNG».
@@ -714,5 +714,51 @@ describe("WB1 — the scratch pad as a whiteboard", () => {
     expect(within(panel).getByRole("button", { name: "تراجع" }).hasAttribute("disabled")).toBe(false);   // only the insert to undo
     fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));
     expect(count(panel)).not.toMatch(/عدد الخطوط/);                              // that one undo removed the picture: no crop step
+  });
+  it("WB9 — a cropped picture shown whole again: same scale, the part shown stays in place; turned pictures too; uncropped is no change", () => {
+    const a = pic(0, 0, 200, 100);
+    expect(uncroppedImage(a)).toBeNull();
+    const c = croppedImage(a, { minX: 50, minY: 25, maxX: 150, maxY: 75 })!;
+    const back = uncroppedImage(c)!;
+    expect(boxOf(back)).toEqual([0, 0, 200, 100]);
+    expect(back.crop).toBeUndefined();
+    // cropped, then moved and enlarged ×2: the picture comes back round the part, twice as large
+    const moved = scaledBy({ ...c, points: c.points.map(([x, y, q]) => [x + 1000, y, q]) }, 2, 1100, 50);
+    expect(boxOf(uncroppedImage(moved)!)).toEqual([900, -50, 1300, 150]);
+    // a picture on its side, its bottom half shown on the left: whole again, as before the crop
+    const side = croppedImage(pic(0, 0, 200, 100, { rot: 1 }), { minX: 0, minY: 0, maxX: 100, maxY: 100 })!;
+    expect(boxOf(uncroppedImage(side)!)).toEqual([0, 0, 200, 100]);
+    // every turn, a crop off-centre: whole again is exactly the box before the crop
+    for (const rot of [0, 1, 2, 3]) {
+      const before = pic(10, 20, 250, 140, { rot });
+      const cut = croppedImage(before, { minX: 30, minY: 70, maxX: 110, maxY: 130 })!;
+      const whole = uncroppedImage(cut)!;
+      boxOf(whole)!.forEach((v, k) => expect(v).toBeCloseTo(boxOf(before)![k], 9));
+      // and cropping twice comes back to the same box too
+      const twice = uncroppedImage(croppedImage(cut, { minX: 40, minY: 80, maxX: 90, maxY: 120 })!)!;
+      boxOf(twice)!.forEach((v, k) => expect(v).toBeCloseTo(boxOf(before)![k], 9));
+    }
+  });
+  it("WB9 — «استعادة الصورة كاملة»: off until a cropped picture is selected; brings the whole picture back in one undo step", async () => {
+    readAs();
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    const whole = within(panel).getByRole("button", { name: "استعادة الصورة كاملة" });
+    ctrlV(canvas, [PNG()]);                                                     // 80 … 560, 60 … 300
+    await waitFor(() => expect(count(panel)).toBe("عدد الخطوط: 1"));
+    expect(whole.hasAttribute("disabled")).toBe(true);                         // not cropped
+    fireEvent.click(within(panel).getByRole("button", { name: "قص الصورة" }));
+    drag(canvas, 2, [300, 100], [640, 420]);                                    // keeps 300 … 560, 100 … 300
+    expect(whole.hasAttribute("disabled")).toBe(false);
+    fireEvent.click(whole);
+    expect(within(panel).getByRole("status").textContent).toMatch(/أُعيدت الصورة كاملة/);
+    expect(selectionOf(panel)).toMatch(/محدد: 1/);
+    expect(whole.hasAttribute("disabled")).toBe(true);
+    expect(count(panel)).toBe("عدد الخطوط: 1");
+    expect(found(panel, canvas, 100, 80)).toBe(true);                          // the whole picture again, where it was
+    expect(found(panel, canvas, 40, 180)).toBe(false);
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));      // one step back: cropped again
+    expect(found(panel, canvas, 100, 80)).toBe(false);
+    expect(found(panel, canvas, 500, 250)).toBe(true);
   });
 });
