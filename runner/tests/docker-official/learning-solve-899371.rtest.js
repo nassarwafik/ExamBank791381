@@ -25,6 +25,7 @@ const { RUN_LIMITS } = require("../../../api/src/lib/learning-run.js");
 const { handler } = require("../../../api/src/functions/learning-solve.js");
 const { createMemoryContainer } = require("../../../api/tests/fixtures/memory-container.js");
 const { whyNotComplete } = require("./why-not-complete.js");
+const { createInfraRetry, officialInfraWhy, practiceInfraWhy, checkInfraWhy } = require("./infra-retry.js");
 
 const ROOT = path.join(__dirname, "..", "..", "..");
 const CID = "899371";
@@ -32,6 +33,9 @@ const INDEX = S.loadSolveIndex(CID);
 const ids = Object.keys(INDEX.questions);
 const orphans = () => spawnSync("docker", ["ps", "-aq", "--filter", "label=smartassess.coding-runner=1"], { encoding: "utf8" }).stdout.trim();
 let seq = 0;
+// one more run for an outcome a stalled CI runner can cause (never for a verdict): at most 3 in this file, each printed
+const retry = createInfraRetry();
+const official = (label, run, reference) => retry.attempt(label, run, (v, e) => officialInfraWhy(v, e, x => whyNotComplete(x.r, x.evaluation, x.wallMs), { reference }));
 const jobId = () => "cg_learnsolve899371" + String(++seq).padStart(6, "0");
 let authored;   // the authored questions (ESM module, loaded once)
 const loadAuthored = async () => (authored ||= Object.fromEntries((await import(pathToFileURL(path.join(ROOT, "scripts/lib/solve-899371.mjs")).href)).readSolve().map(q => [q.book, q])));
@@ -65,15 +69,15 @@ for (const mod of [...new Set(ids.map(id => INDEX.questions[id].moduleId))].sort
     for (const id of ids.filter(id => INDEX.questions[id].moduleId === mod)) {
       const s = INDEX.questions[id];
       if (!s.check) {
-        const r = await sb.run(resolveLanguage("csharp", 1), { requestId: "req_learnsolve_" + (++seq), language: "csharp", languageVersion: 1, source: programOf(s, answerOf(s, a[id], "reference")), stdin: s.node.publicTests[0].input, limits: { ...RUN_LIMITS } });
+        const r = await retry.attempt(id + " (run-only) reference", () => sb.run(resolveLanguage("csharp", 1), { requestId: "req_learnsolve_" + (++seq), language: "csharp", languageVersion: 1, source: programOf(s, answerOf(s, a[id], "reference")), stdin: s.node.publicTests[0].input, limits: { ...RUN_LIMITS } }), practiceInfraWhy);
         assert.equal(r.status, "success", id + " (run-only) the reference compiles and ends normally: " + String(r.stderr).slice(0, 200));
         continue;
       }
-      const ref = await suite(sb, s, programOf(s, answerOf(s, a[id], "reference")));
+      const ref = await official(id + " reference", () => suite(sb, s, programOf(s, answerOf(s, a[id], "reference"))), true);
       assert.equal(ref.r.compile.status, "compiled", id + " the reference compiles: " + (ref.r.compile.stderr || ""));
       assert.equal(ref.evaluation.kind, "complete", id + whyNotComplete(ref.r, ref.evaluation, ref.wallMs));
       assert.equal(ref.evaluation.passedCount, ref.evaluation.testCount, id + " the reference passes every case: " + JSON.stringify(ref.evaluation.cases.filter(c => !c.passed)));
-      const wrong = await suite(sb, s, programOf(s, answerOf(s, a[id], "wrong")));
+      const wrong = await official(id + " known-wrong", () => suite(sb, s, programOf(s, answerOf(s, a[id], "wrong"))));
       assert.equal(wrong.r.compile.status, "compiled", id + " the known-wrong program compiles (a logic slip, not a syntax error)");
       assert.equal(wrong.evaluation.kind, "complete", id + whyNotComplete(wrong.r, wrong.evaluation, wrong.wallMs));
       assert.ok(wrong.evaluation.cases.slice(wrong.publicCount).some(c => !c.passed), id + " the known-wrong program fails at least one hidden input");
@@ -96,20 +100,20 @@ test("end to end through the API: passed for a reference, failed for a wrong pro
     });
     const r = await handler({ method: "POST", url: "https://x/api/learning-solve/" + CID + "/check", headers: { get: () => null }, params: { courseId: CID, action: "check" }, text: async () => JSON.stringify({ questionId: id, ...answer }) },
       { requireBuilderAuth: () => ({ ok: false, response: { status: 401, jsonBody: {} } }), requireStudentAuth: () => ({ ok: true, user: { sub: "u1", sv: 1, role: "student" } }), container: ctx.container, getContainer: () => ctx.container, codingExecutionProvider: realProvider });
-    assert.equal(r.status, 200, id + " " + JSON.stringify(r.jsonBody));
     assert.deepEqual(ctx.names("").filter(n => !n.startsWith("platform/users/") && !n.startsWith("platform/classes/") && !n.startsWith("platform/throttle/")), [], "no record: only the rate-limit bucket is written");
-    return r.jsonBody.check;
+    return { status: r.status, body: r.jsonBody };
   };
+  const verdict = (id, res) => { assert.equal(res.status, 200, id + " " + JSON.stringify(res.body)); return res.body.check; };
   for (const id of [V2, V3]) {
     const s = INDEX.questions[id];
-    const ok = await check(id, answerOf(s, a[id], "reference"));
+    const ok = verdict(id, await retry.attempt(id + " «افحص حلي» reference", () => check(id, answerOf(s, a[id], "reference")), checkInfraWhy));
     assert.deepEqual([ok.outcome, ok.passed, ok.total], ["passed", ok.total, s.node.publicTests.length + s.hidden.length], id + " reference");
-    const bad = await check(id, answerOf(s, a[id], "wrong"));
+    const bad = verdict(id, await check(id, answerOf(s, a[id], "wrong")));
     assert.equal(bad.outcome, "failed", id + " known-wrong");
     for (const c of bad.cases.filter(c => c.kind === "hidden")) assert.deepEqual(Object.keys(c).filter(k => !["kind", "passed", "why"].includes(k)), [], id + " a hidden case is pass / fail only");
   }
   const broken = "using System;\npublic class Program\n{\n    public static void Main()\n    {\n        int a = 7\n        Console.WriteLine(a);\n    }\n}\n";
-  const ce = await check(V2, { source: broken });
+  const ce = verdict(V2, await check(V2, { source: broken }));
   assert.equal(ce.outcome, "compile-error");
   assert.match(ce.message, /\(6,\d+\): error CS1002/, "the compiler names the learner's line 6");
   assert.equal(orphans(), "", "no container left behind");
@@ -138,19 +142,20 @@ test("D4-b: through the real gateway, one check request per «افحص حلي»,
     const t0 = Date.now();
     const r = await handler({ method: "POST", url: "https://x/api/learning-solve/" + CID + "/check", headers: { get: () => null }, params: { courseId: CID, action: "check" }, text: async () => JSON.stringify({ questionId: id, ...answer }) },
       { requireBuilderAuth: () => ({ ok: false, response: { status: 401, jsonBody: {} } }), requireStudentAuth: () => ({ ok: true, user: { sub: "u1", sv: 1, role: "student" } }), container: ctx.container, getContainer: () => ctx.container, codingExecutionProvider: provider });
-    assert.equal(r.status, 200, id + " " + JSON.stringify(r.jsonBody));
-    return { check: r.jsonBody.check, ms: Date.now() - t0 };
+    return { status: r.status, body: r.jsonBody, check: r.jsonBody.check, ms: Date.now() - t0 };
   };
+  const checked = (id, res) => { assert.equal(res.status, 200, id + " " + JSON.stringify(res.body)); return res; };
+  /** A check expected to pass: one more run when the Runner, not the answer, failed it (the events of the retried run only). */
+  const passing = (label, run) => retry.attempt(label, () => { events.length = 0; return run(); }, checkInfraWhy);
   const g = await start(sb);
   try {
     const picked = [ids_ => ids_.find(id => INDEX.questions[id].check && INDEX.questions[id].version === 2), ids_ => ids_.find(id => INDEX.questions[id].check && INDEX.questions[id].version === 3), () => "c11-p-q4"].map(f => f(ids));
     for (const id of picked) {
       const s = INDEX.questions[id];
-      events.length = 0;
-      const ok = await checkWith(viaGateway(g), id, answerOf(s, a[id], "reference"));
+      const ok = checked(id, await passing(id + " via the gateway, reference", () => checkWith(viaGateway(g), id, answerOf(s, a[id], "reference"))));
       assert.deepEqual([ok.check.outcome, ok.check.passed], ["passed", s.node.publicTests.length + s.hidden.length], id + " reference");
       assert.deepEqual([events.filter(e => e === "runner.check.completed").length, events.filter(e => e === "runner.execute.completed").length], [1, 0], id + ": ONE check request, no practice run");
-      const bad = await checkWith(viaGateway(g), id, answerOf(s, a[id], "wrong"));
+      const bad = checked(id, await checkWith(viaGateway(g), id, answerOf(s, a[id], "wrong")));
       assert.equal(bad.check.outcome, "failed", id + " known-wrong");
     }
     // the largest checked C# question, both paths, the same answer; how long each took (the 45 s Static Web Apps ceiling)
@@ -158,8 +163,8 @@ test("D4-b: through the real gateway, one check request per «افحص حلي»,
     const id = big(ids), s = INDEX.questions[id];
     const remote = viaGateway(g);
     const perInput = { capabilities: () => remote.capabilities(), execute: req => remote.execute(req) };   // no checkSuite: D4-a
-    const one = await checkWith(remote, id, answerOf(s, a[id], "reference"));
-    const each = await checkWith(perInput, id, answerOf(s, a[id], "reference"));
+    const one = checked(id, await passing(id + " one check request", () => checkWith(remote, id, answerOf(s, a[id], "reference"))));
+    const each = checked(id, await passing(id + " one run per input", () => checkWith(perInput, id, answerOf(s, a[id], "reference"))));
     assert.deepEqual(one.check, each.check, id + ": the same verdict on both paths");
     console.log(`  ${id}: ${s.node.publicTests.length + s.hidden.length} inputs — one check ${one.ms} ms, one run per input ${each.ms} ms`);
     assert.ok(one.ms < each.ms, "compiled once is faster than compiling per input");
@@ -170,8 +175,7 @@ test("D4-b: through the real gateway, one check request per «افحص حلي»,
   const old = await start(oldSandbox);
   try {
     const id = ids.find(x => INDEX.questions[x].check && INDEX.questions[x].version === 2), s = INDEX.questions[id];
-    events.length = 0;
-    const ok = await checkWith(viaGateway(old), id, answerOf(s, a[id], "reference"));
+    const ok = checked(id, await passing(id + " via an older gateway", () => checkWith(viaGateway(old), id, answerOf(s, a[id], "reference"))));
     assert.equal(ok.check.outcome, "passed");
     assert.equal(events.filter(e => e === "runner.execute.completed").length, s.node.publicTests.length + s.hidden.length, "one practice run per input");
   } finally { old.close(); }

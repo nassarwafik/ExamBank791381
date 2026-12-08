@@ -162,7 +162,7 @@ job's one re-run.
 - **Not done:** the gate's threshold and rules are unchanged (no tolerance for 1 px text shifts). A CSS change to the select
   was not made either, because it cannot be shown to help while the shift does not reproduce outside CI.
 
-### 4.2 Runner real-Docker content proofs — a «technical» outcome on a loaded CI runner (root cause; not fixed in code)
+### 4.2 Runner real-Docker content proofs — a «technical» outcome on a loaded CI runner (root cause; one logged retry since RX1)
 
 `runner/tests/docker-official/learning-solve-899371.rtest.js` failed three times in the last 300 runs of «Coding Runner Security &
 Smoke Tests», each time on a REFERENCE program and only on attempt 1: `899371-m06` `c06-p-q5` (run 46662255099, PR #816, 2026-12-01),
@@ -187,6 +187,43 @@ evaluation's code, the compile status, each case's status and time, the suite's 
 infrastructure outcome); before, it was only the question id (`c06-p-q5`). No timeout and no assertion changed; the allowance is
 the production Runner's own setting, and widening it is the owner's decision with a Runner deployment, not a way to get green.
 Policy unchanged: one re-run of the failed job; a second failure on the same head is investigated with the message above.
+
+**RX1 — one logged retry of an infrastructure outcome (owner request «عالج مشكلة اختبار Docker المتقطع»).** The failures kept
+coming, each time on an unrelated head and on a different case:
+- `3a19a084` (`main`): `899371-m02`;
+- `bed725fb` (#855): D4-b, where a hidden case on the per-input path read `timeout`;
+- `e286229a` (#856): `899371-m04` `c04-h-q9`, `CASE_INTERNAL_ERROR`.
+
+Each passed on a re-run of the job.
+
+- **Reproduction, in a cloud container with real Docker and the csharp worker image built from `runner/workers`.** Eight writers
+  looped `dd … conv=fsync` for 30 s, starting 8 s into `899371-m04`.
+  - Container start-up rose from 0.33–0.42 s idle to 19.7–22.6 s.
+  - On `main` `8997c66f` the module failed 3 runs of 3 with the CI message: `c04-h-q7 — not complete: technical
+    CASE_INTERNAL_ERROR; … #2 internal-error, #3 internal-error, #4 internal-error …`.
+  - On the RX1 head it passed 3 runs of 3, each with one printed retry.
+- **The fix (tests only).** `runner/tests/docker-official/infra-retry.js` runs an outcome ONCE more, and only when it may be the
+  infrastructure's:
+  - an official evaluation `technical` (a case's sandbox never reached the program, or the suite came back incomplete);
+  - a compile sandbox that failed;
+  - a practice-path `timeout` or `internal-error` (that path has no exec marker, so a stalled start-up reads as a time-out — the
+    D4-b failure);
+  - a route's 503 `EXECUTION_FAILED` / `EXECUTION_UNAVAILABLE` on a check expected to pass;
+  - a reference program's case `timeout` on the official path (see the finding below).
+
+  A verdict is never retried: wrong output, a compile error, a known-wrong program that passes. A second outcome stands, whatever it
+  is. At most 3 retries per test file, so an infrastructure that keeps failing still fails. Every retry is printed with the first
+  outcome's cause, so CI shows it.
+
+  `learning-solve-899371`, `coding-lab-899371` and `learning-run-899371` use the helper. Its rules are pinned without Docker by
+  `runner/tests/unit/infra-retry.rtest.js`. No timeout, allowance or assertion of the proofs changed, and no Runner code changed.
+- **Finding for the owner (not changed here).** In the reproduction, two cases of a reference program that ends in 60–280 ms came
+  back on the OFFICIAL path as `timeout 2004 ms`.
+  - The program's time starts at the exec marker, before the .NET runtime has loaded its own files, so a disk stall after the marker
+    is counted as the program's time.
+  - In official grading such a case is a failed case, not a technical outcome. It does not become a zero, but it can cost a correct
+    answer marks because of the infrastructure (`AGENTS.md` §10, grading safety).
+  - Changing where the program's time starts, or the allowance, is a Runner change with a deployment: the owner's decision.
 
 ## 5. Phase G-CI2 — browser-gate artifacts
 

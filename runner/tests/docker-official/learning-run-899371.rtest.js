@@ -19,6 +19,7 @@ const { resolveLanguage } = require("../../gateway/registry.js");
 const L = require("../../../api/src/lib/learning-run.js");
 const { handler } = require("../../../api/src/functions/learning-run.js");
 const { createMemoryContainer } = require("../../../api/tests/fixtures/memory-container.js");
+const { createInfraRetry, practiceInfraWhy } = require("./infra-retry.js");
 
 const ROOT = path.join(__dirname, "..", "..", "..");
 const CID = "899371";
@@ -28,7 +29,11 @@ const INDEX = L.loadRunIndex(CID);
 const orphans = () => spawnSync("docker", ["ps", "-aq", "--filter", "label=smartassess.coding-runner=1"], { encoding: "utf8" }).stdout.trim();
 const sandbox = createDockerSandbox();
 let seq = 0;
-const practice = (source, stdin = "") => sandbox.run(resolveLanguage("csharp", 1), { requestId: "req_learnrun_" + (++seq), language: "csharp", languageVersion: 1, source, stdin, limits: { ...L.RUN_LIMITS } });
+// one more run for an outcome a stalled CI runner can cause (never for a verdict): at most 3 in this file, each printed
+const retry = createInfraRetry();
+const practice = (source, stdin = "", label = "a practice run") => retry.attempt(label, () => sandbox.run(resolveLanguage("csharp", 1), { requestId: "req_learnrun_" + (++seq), language: "csharp", languageVersion: 1, source, stdin, limits: { ...L.RUN_LIMITS } }), practiceInfraWhy);
+/** Through the API: the route said the Runner failed (503), or its practice run came back as the infrastructure's. */
+const apiRunInfraWhy = v => (v && v.status === 503 ? "the route answered 503 " + (v.jsonBody && v.jsonBody.code) : practiceInfraWhy(v && v.jsonBody && v.jsonBody.result));
 
 /** Every C# block of the served bodies by "pageId/blockId". */
 const blocks = new Map();
@@ -60,7 +65,7 @@ test("every indexed book program compiles on the real worker (wrapped and limite
   const queue = [...indexed];
   await Promise.all([0, 1, 2].map(async () => {
     for (let e = queue.shift(); e; e = queue.shift()) {
-      const r = await practice(L.wrapProgram(blocks.get(e.pageId + "/" + e.blockId)));
+      const r = await practice(L.wrapProgram(blocks.get(e.pageId + "/" + e.blockId)), "", e.pageId + "/" + e.blockId);
       if (!["success", "runtime-error"].includes(r.status)) bad.push(e.pageId + "/" + e.blockId + " → " + r.status + " " + String(r.stderr).slice(0, 160));
     }
   }));
@@ -71,18 +76,18 @@ test("every indexed book program compiles on the real worker (wrapped and limite
 test("the two programs left out of the index really do not compile alone", async () => {
   const out = EVIDENCE.candidates.filter(c => c.compileExit !== 0);
   assert.equal(out.length, 2);
-  for (const c of out) assert.equal((await practice(L.wrapProgram(blocks.get(c.pageId + "/" + c.blockId)))).status, "compile-error", c.blockId);
+  for (const c of out) assert.equal((await practice(L.wrapProgram(blocks.get(c.pageId + "/" + c.blockId)), "", c.blockId)).status, "compile-error", c.blockId);
 });
 
 test("end to end through the API: the book's output, the learner's edit and input, and the learner's own line number", async () => {
   const ctx = seed();
   const e = { pageId: "899371-m01-l02-p01", blockId: "m01-l02-p01-b04" };
   const book = blocks.get(e.pageId + "/" + e.blockId);
-  const r1 = await apiRun(ctx, { ...e, source: book, stdin: "" });
+  const r1 = await retry.attempt("the book's program through the API", () => apiRun(ctx, { ...e, source: book, stdin: "" }), apiRunInfraWhy);
   assert.equal(r1.status, 200);
   assert.deepEqual([r1.jsonBody.result.status, r1.jsonBody.result.stdout], ["success", "9 4 11\n"]);
   const edited = "static void Main(string[] args)\n{\n    int n = int.Parse(Console.ReadLine());\n    Console.WriteLine(\"ضعف العدد: \" + (n * 2));\n}";
-  const r2 = await apiRun(ctx, { ...e, source: edited, stdin: "21\n" });
+  const r2 = await retry.attempt("the learner's edit through the API", () => apiRun(ctx, { ...e, source: edited, stdin: "21\n" }), apiRunInfraWhy);
   assert.deepEqual([r2.jsonBody.result.status, r2.jsonBody.result.stdout], ["success", "ضعف العدد: 42\n"]);
   const broken = "static void Main(string[] args)\n{\n    int a = 7\n    Console.WriteLine(a);\n}";
   const r3 = await apiRun(ctx, { ...e, source: broken, stdin: "" });
