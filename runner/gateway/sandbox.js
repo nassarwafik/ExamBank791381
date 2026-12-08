@@ -28,9 +28,15 @@
 // marker and execve()s the runtime — so THIS module observes the program directly: the status is derived here from the marker,
 // the exit status, the wall clock and the byte counts, never from anything the program prints. A missing marker means student code
 // never ran (internal-error, an infrastructure outcome). Global official container slots are bounded by server configuration.
+// OT1 — a time-out is evidence only when the host was not stalled: a case that times out runs ONCE more in a fresh sandbox (at
+// most OFFICIAL_TIMEOUT_CONFIRMATIONS per suite) and that observation replaces the first — a program that completes within its
+// limit once cannot have looped. A time-out that stands, observed on a container that took longer than OFFICIAL_STALL_STARTUP_MS
+// to reach the exec marker, is reported as internal-error (the API's technical outcome: retry, recovery or teacher review), never
+// as the program's time-out: a disk stall on the host also slows the program's own start (the .NET runtime loads its files after
+// the marker), so it would cost a correct answer marks (AGENTS.md §10). The evidence keys sent to the API are unchanged.
 const { spawn } = require("node:child_process");
 const crypto = require("node:crypto");
-const { LANGUAGES, runtimeMemoryMb, compileWallMs, runWallMs, officialCaseWallMs } = require("./registry.js");
+const { LANGUAGES, runtimeMemoryMb, compileWallMs, runWallMs, officialCaseWallMs, OFFICIAL_TIMEOUT_CONFIRMATIONS, OFFICIAL_STALL_STARTUP_MS } = require("./registry.js");
 
 const SANDBOX_USER = "10001:10001";
 const LABEL_KEY = "smartassess.coding-runner";
@@ -165,7 +171,7 @@ function createSlots(n) {
   };
 }
 
-function createDockerSandbox({ dockerBin = "docker", spawnImpl = spawn, env = process.env, hardWallOverrideMs, capabilitiesCacheMs = 30000, officialWallOverrideMs, officialMaxContainers = 2 } = {}) {
+function createDockerSandbox({ dockerBin = "docker", spawnImpl = spawn, env = process.env, hardWallOverrideMs, capabilitiesCacheMs = 30000, officialWallOverrideMs, officialMaxContainers = 2, officialTimeoutConfirmations = OFFICIAL_TIMEOUT_CONFIRMATIONS, officialStallStartupMs = OFFICIAL_STALL_STARTUP_MS } = {}) {
   const dockerEnv = {};
   for (const k of DOCKER_ENV_KEYS) if (typeof env[k] === "string" && env[k] !== "") dockerEnv[k] = env[k];
 
@@ -264,8 +270,9 @@ function createDockerSandbox({ dockerBin = "docker", spawnImpl = spawn, env = pr
     const wallMs = officialWallOverrideMs || officialCaseWallMs(entry, limits.timeMs);
     return new Promise(resolve => {
       let child;
+      const spawnAt = Date.now();
       try { child = spawnImpl(dockerBin, args, { shell: false, env: dockerEnv, stdio: ["pipe", "pipe", "pipe"], windowsHide: true }); }
-      catch { resolve({ name, code: -1, markerSeen: false, markerBad: false, timedOut: false, overflow: false, stdout: Buffer.alloc(0), stderr: Buffer.alloc(0), durationMs: 0 }); return; }
+      catch { resolve({ name, code: -1, markerSeen: false, markerBad: false, timedOut: false, overflow: false, stdout: Buffer.alloc(0), stderr: Buffer.alloc(0), durationMs: 0, startupMs: 0 }); return; }
       let head = Buffer.alloc(0), markerSeen = false, markerBad = false, execAt = 0, outSize = 0, errSize = 0, errTotal = 0;
       let timedOut = false, overflow = false, settled = false, killed = false, programTimer = null;
       const out = [], err = [];
@@ -277,7 +284,7 @@ function createDockerSandbox({ dockerBin = "docker", spawnImpl = spawn, env = pr
         if (settled) return; settled = true;
         clearTimeout(wall); if (programTimer) clearTimeout(programTimer);
         if (signal) signal.removeEventListener("abort", onAbort);
-        resolve({ name, code, markerSeen, markerBad, timedOut, overflow, stdout: Buffer.concat(out), stderr: Buffer.concat(err), durationMs: execAt ? Date.now() - execAt : 0 });
+        resolve({ name, code, markerSeen, markerBad, timedOut, overflow, stdout: Buffer.concat(out), stderr: Buffer.concat(err), durationMs: execAt ? Date.now() - execAt : 0, startupMs: execAt ? execAt - spawnAt : 0 });
       };
       child.stdout.on("data", d => {
         if (!markerSeen) {
@@ -329,18 +336,27 @@ function createDockerSandbox({ dockerBin = "docker", spawnImpl = spawn, env = pr
       setupBase = { phase: "official", artifact };                 // the artifact stays in gateway memory; the source never reaches the runtime
     } else setupBase = { phase: "official", source: job.source };
     const results = new Array(job.cases.length);
-    let next = 0;
+    let next = 0, confirmationsLeft = officialTimeoutConfirmations;
+    const runCase = async c => {
+      const release = await slotPool.acquire(signal);
+      try { return await officialRuntimeOnce(entry, { ...setupBase, limits }, Buffer.from(c.stdin, "utf8"), limits, signal); }
+      finally { release(); }
+    };
     const worker = async () => {
       while (next < job.cases.length) {
         const i = next++;
         ensureLive();
         const c = job.cases[i];
-        const release = await slotPool.acquire(signal);
-        let r;
-        try { r = await officialRuntimeOnce(entry, { ...setupBase, limits }, Buffer.from(c.stdin, "utf8"), limits, signal); }
-        finally { release(); }
+        let r = await runCase(c);
         ensureLive();
-        const st = officialStatus(r);
+        let st = officialStatus(r);
+        if (st.status === "timeout" && confirmationsLeft > 0) {        // OT1: confirm a time-out once, in a brand-new sandbox
+          confirmationsLeft--;
+          r = await runCase(c);
+          ensureLive();
+          st = officialStatus(r);
+        }
+        if (st.status === "timeout" && r.startupMs > officialStallStartupMs) st = { status: "internal-error" };   // OT1: a stalled host
         const out = { token: c.token, status: st.status, stdout: decodeBounded(r.stdout, limits.outputBytes), stderr: decodeBounded(r.stderr, OFFICIAL_STDERR_CAPTURE_BYTES) };
         if (st.exitCode !== undefined) out.exitCode = st.exitCode;
         out.durationMs = r.durationMs;
