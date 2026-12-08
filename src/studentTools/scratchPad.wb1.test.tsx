@@ -4,7 +4,7 @@ import { render, cleanup, screen, fireEvent, within, waitFor } from "@testing-li
 import StudentToolDock from "./StudentToolDock";
 import * as exportMod from "./drawingExport";
 import * as board from "./scratchBoard";
-import { arrowHeadOn, boundsOf, headedLine, croppedImage, recognizeShape, uncroppedImage, fitView, hits, isRtlText, itemsInLasso, outline, rotatedImage, scaledBy, paperStyle, pictureName, textBox, zoomAt, type BoardItem } from "./scratchBoard";
+import { FILL_ALPHA, NO_FILL, arrowHeadOn, boundsOf, drawItem, filledWith, insideFilled, headedLine, croppedImage, recognizeShape, uncroppedImage, fitView, hits, isRtlText, itemsInLasso, outline, rotatedImage, scaledBy, paperStyle, pictureName, textBox, zoomAt, type BoardItem } from "./scratchBoard";
 
 // Whiteboard (owner request: «اجعل امكانية تكبيرها لكل الشاشة … متطورة كتابيا مثل Microsoft Whiteboard … واسمح بحفظ ما اكتب للحاسوب
 // ك png») — the scratch pad's board: full screen, tools, stroke eraser, undo / redo, zoom, palm rejection and «حفظ PNG».
@@ -969,5 +969,142 @@ describe("WB1 — the scratch pad as a whiteboard", () => {
     fireEvent.click(undo);                                                     // the arrow and the second «V» as drawn
     expect(count(panel)).toBe("عدد الخطوط: 2");
     expect(within(panel).getByRole("button", { name: "إعادة" }).hasAttribute("disabled")).toBe(false);
+  });
+  // ── WB13: filling closed shapes ──
+  /** A pretend canvas that writes down every fill and stroke, with the colour and opacity it was painted with. */
+  const recorder = () => {
+    const calls: string[] = [];
+    const ctx = { globalAlpha: 1, fillStyle: "", strokeStyle: "", lineWidth: 1, lineCap: "", lineJoin: "", globalCompositeOperation: "",
+      fill() { calls.push("fill " + ctx.fillStyle + " " + ctx.globalAlpha); }, stroke() { calls.push("stroke " + ctx.strokeStyle + " " + ctx.globalAlpha); },
+      save() { stack.push([ctx.globalAlpha, ctx.fillStyle]); }, restore() { const t = stack.pop(); if (t) [ctx.globalAlpha, ctx.fillStyle] = t; },
+      beginPath() {}, closePath() {}, moveTo() {}, lineTo() {}, rect() {}, ellipse() {}, setLineDash() {} };
+    const stack: [number, string][] = [];
+    return { ctx: ctx as unknown as CanvasRenderingContext2D, calls };
+  };
+  const rectAt = (x0: number, y0: number, x1: number, y1: number, extra: Partial<BoardItem> = {}): BoardItem =>
+    ({ kind: "rect", color: "#2563eb", width: 4, points: [[x0, y0, -1], [x1, y1, -1]], ...extra });
+  it("WB13 — only closed shapes take a fill (rectangle, ellipse, triangle / four-sided); «بلا تعبئة» takes it off; it is kept when resized", () => {
+    const rect = rectAt(100, 100, 300, 200);
+    expect(filledWith(rect, "#dc2626")).toEqual({ ...rect, fill: "#dc2626" });
+    expect(filledWith({ ...rect, kind: "ellipse" }, "ink").fill).toBe("ink");
+    expect(filledWith({ ...rect, kind: "polygon", points: [[0, 0, -1], [100, 0, -1], [50, 80, -1]] }, "#16a34a").fill).toBe("#16a34a");
+    expect(filledWith(filledWith(rect, "#dc2626"), NO_FILL)).toEqual(rect);
+    expect("fill" in filledWith(filledWith(rect, "#dc2626"), NO_FILL)).toBe(false);
+    for (const kind of ["pen", "highlighter", "line", "arrow", "text", "image", "eraser"] as const) {
+      const it = { ...rect, kind };
+      expect(filledWith(it, "#dc2626")).toBe(it);                                // unchanged: not a closed shape
+    }
+    expect(scaledBy(filledWith(rect, "#dc2626"), 2, 0, 0).fill).toBe("#dc2626");
+  });
+  it("WB13 — a filled shape is painted see-through under its outline, in its fill colour; unfilled, it is only outlined", () => {
+    const a = recorder();
+    drawItem(a.ctx, rectAt(100, 100, 300, 200, { fill: "#dc2626" }), "#111111");
+    expect(a.calls).toEqual(["fill #dc2626 " + FILL_ALPHA, "stroke #2563eb 1"]);
+    expect(FILL_ALPHA).toBeGreaterThan(0.1);
+    expect(FILL_ALPHA).toBeLessThan(0.6);                                          // a tint: what is under it still shows
+    const b = recorder();
+    drawItem(b.ctx, { kind: "polygon", color: "ink", width: 2, points: [[0, 0, -1], [100, 0, -1], [50, 80, -1]], fill: "ink" }, "#eeeeee");
+    expect(b.calls).toEqual(["fill #eeeeee " + FILL_ALPHA, "stroke #eeeeee 1"]);   // «لون الكتابة» follows the theme
+    const c = recorder();
+    drawItem(c.ctx, rectAt(100, 100, 300, 200, { kind: "ellipse", fill: "#16a34a" }), "#111111");
+    expect(c.calls[0]).toBe("fill #16a34a " + FILL_ALPHA);
+    for (const it of [rectAt(100, 100, 300, 200), { ...rectAt(100, 100, 300, 200), kind: "line" as const, fill: "#dc2626" }]) {
+      const d = recorder();
+      drawItem(d.ctx, it, "#111111");
+      expect(d.calls.some(x => x.startsWith("fill"))).toBe(false);
+    }
+  });
+  it("WB13 — a filled shape is picked anywhere inside it; an unfilled one only on its outline; the stroke eraser still needs the outline", () => {
+    const rect = rectAt(100, 100, 300, 200, { fill: "#dc2626" });
+    expect(insideFilled(rect, 200, 150)).toBe(true);
+    expect(insideFilled(rect, 350, 150)).toBe(false);
+    expect(insideFilled({ ...rect, fill: undefined }, 200, 150)).toBe(false);
+    expect(hits(rect, 200, 150, 6)).toBe(false);                                    // rubbing out writing inside never takes the shape
+    const oval = { ...rect, kind: "ellipse" as const };
+    expect(insideFilled(oval, 200, 150)).toBe(true);
+    expect(insideFilled(oval, 105, 105)).toBe(false);                              // the box's corner is outside the ellipse
+    const tri: BoardItem = { kind: "polygon", color: "ink", width: 2, points: [[200, 100, -1], [320, 300, -1], [80, 300, -1]], fill: "ink" };
+    expect(insideFilled(tri, 200, 250)).toBe(true);
+    expect(insideFilled(tri, 100, 120)).toBe(false);
+    expect(insideFilled({ ...rect, kind: "line" }, 200, 150)).toBe(false);
+  });
+  const fillButton = (panel: HTMLElement, name: string) => within(within(panel).getByRole("group", { name: "تعبئة الأشكال" })).getByRole("button", { name });
+  it("WB13 — «تعبئة الأشكال»: a rectangle drawn after choosing a fill is filled (picked from inside); «بلا تعبئة» goes back to outlines", () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    expect(fillButton(panel, "بلا تعبئة").getAttribute("aria-pressed")).toBe("true");     // nothing is filled until asked
+    fireEvent.click(within(panel).getByRole("button", { name: "مستطيل" }));
+    fireEvent.click(fillButton(panel, "تعبئة أصفر"));
+    expect(fillButton(panel, "تعبئة أصفر").getAttribute("aria-pressed")).toBe("true");
+    expect(within(panel).getByRole("status").textContent).toMatch(/تعبئة الأشكال/);
+    stroke(canvas, 1, [100, 100], [300, 220]);
+    fireEvent.click(fillButton(panel, "بلا تعبئة"));
+    stroke(canvas, 2, [400, 100], [600, 220]);
+    fireEvent.click(within(panel).getByRole("button", { name: "تحديد" }));
+    at(canvas, 3, 200, 160);
+    expect(selectionOf(panel)).toMatch(/محدد: 1/);                                   // the filled one, from inside
+    at(canvas, 4, 500, 160);
+    expect(selectionOf(panel)).toBe("");                                              // the unfilled one is empty inside
+    at(canvas, 5, 400, 160);
+    expect(selectionOf(panel)).toMatch(/محدد: 1/);                                   // …and picked on its outline
+    // the fill swatches wait for a tool that draws or picks shapes
+    fireEvent.click(within(panel).getByRole("button", { name: "ممحاة" }));
+    expect((fillButton(panel, "تعبئة أحمر") as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(within(panel).getByRole("button", { name: "شكل بيضاوي" }));
+    expect((fillButton(panel, "تعبئة أحمر") as HTMLButtonElement).disabled).toBe(false);
+  });
+  it("WB13 — a fill chosen with shapes selected fills them (one undo step) and «بلا تعبئة» empties them; a selection without one is told", () => {
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    fireEvent.click(within(panel).getByRole("button", { name: "مستطيل" }));
+    stroke(canvas, 1, [100, 100], [300, 220]);
+    fireEvent.click(within(panel).getByRole("button", { name: "خط" }));
+    stroke(canvas, 2, [400, 300], [600, 300]);
+    fireEvent.click(within(panel).getByRole("button", { name: "تحديد" }));
+    at(canvas, 3, 100, 160);                                                         // the rectangle, on its side
+    fireEvent.click(fillButton(panel, "تعبئة أخضر"));
+    at(canvas, 4, 700, 400);
+    at(canvas, 5, 200, 160);
+    expect(selectionOf(panel)).toMatch(/محدد: 1/);                                   // filled: picked from inside
+    fireEvent.click(fillButton(panel, "تعبئة أخضر"));                                 // the same fill again: no change, no undo step
+    fireEvent.click(fillButton(panel, "بلا تعبئة"));
+    at(canvas, 6, 700, 400);
+    at(canvas, 7, 200, 160);
+    expect(selectionOf(panel)).toBe("");                                              // emptied again
+    const undo = within(panel).getByRole("button", { name: "تراجع" });
+    fireEvent.click(undo);                                                            // one step: filled again
+    at(canvas, 8, 200, 160);
+    expect(selectionOf(panel)).toMatch(/محدد: 1/);
+    fireEvent.click(undo);                                                            // one more: never filled
+    at(canvas, 9, 700, 400);
+    at(canvas, 10, 200, 160);
+    expect(selectionOf(panel)).toBe("");
+    expect(count(panel)).toBe("عدد الخطوط: 2");
+    // the line alone: nothing to fill, said, and no undo step taken
+    at(canvas, 11, 500, 300);
+    fireEvent.click(fillButton(panel, "تعبئة أحمر"));
+    expect(within(panel).getByRole("status").textContent).toMatch(/التعبئة للأشكال المغلقة فقط/);
+    fireEvent.click(undo);
+    expect(count(panel)).toBe("عدد الخطوط: 1");                                     // the next undo takes the line: no fill step was added
+  });
+  it("WB13 — with «أشكال ذكية», a circle drawn by hand after choosing a fill becomes a filled circle; a line stays unfilled", () => {
+    seed = 7;
+    const panel = openPad();
+    const canvas = within(panel).getByTestId("scratch-canvas");
+    fireEvent.click(within(panel).getByRole("button", { name: "أشكال ذكية" }));
+    fireEvent.click(fillButton(panel, "تعبئة أزرق"));
+    draw(canvas, 1, flat(shaky(round(300, 200, 80, 80), 4)));
+    expect(within(panel).getByRole("status").textContent).toMatch(/أصبح رسمك دائرة/);
+    draw(canvas, 2, flat(shaky(along([[100, 400], [500, 404]], 30, false), 3)));
+    expect(within(panel).getByRole("status").textContent).toMatch(/أصبح رسمك خط مستقيم/);
+    fireEvent.click(within(panel).getByRole("button", { name: "تحديد" }));
+    at(canvas, 3, 300, 200);
+    expect(selectionOf(panel)).toMatch(/محدد: 1/);                                   // the circle's middle picks it: filled
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));           // the stroke as drawn: not a shape, not filled
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));
+    fireEvent.click(within(panel).getByRole("button", { name: "تراجع" }));
+    at(canvas, 4, 700, 500);
+    at(canvas, 5, 300, 200);
+    expect(selectionOf(panel)).toBe("");
   });
 });

@@ -19,7 +19,9 @@ export type BoardItem = { kind: ItemKind; color: string; width: number; points: 
   /** The part of an image's picture that is shown, as fractions of the picture before turning: [x, y, width, height]; none = all. */
   crop?: [number, number, number, number];
   /** An arrow with a head at both ends (none = a head at its end only). */
-  both?: boolean };
+  both?: boolean;
+  /** A closed shape's fill colour (a `COLORS` id; none = not filled), painted see-through so what lies under it still shows. */
+  fill?: string };
 export type View = { x: number; y: number; zoom: number };
 export type Paper = "plain" | "grid" | "lines" | "dots";
 
@@ -37,6 +39,19 @@ export const ZOOM_MIN = 0.25;
 export const ZOOM_MAX = 4;
 export const GRID = 28;
 const HIGHLIGHT_DEFAULT = "#facc15";
+/** «بلا تعبئة»: a closed shape drawn or recoloured with this is left unfilled. */
+export const NO_FILL = "";
+/** How opaque a fill is: a tint, so writing, lines and pictures under or inside the shape stay readable. */
+export const FILL_ALPHA = 0.35;
+/** Can this kind be filled? Only closed shapes: a rectangle, an ellipse / circle, a triangle or a four-sided shape. */
+export const fillable = (k: ItemKind) => k === "rect" || k === "ellipse" || k === "polygon";
+/** The item filled with `fill` (none = unfilled); an item that cannot be filled is returned unchanged. */
+export function filledWith(it: BoardItem, fill: string): BoardItem {
+  if (!fillable(it.kind)) return it;
+  const next = { ...it };
+  if (fill === NO_FILL) delete next.fill; else next.fill = fill;
+  return next;
+}
 
 /** Text size for a width choice (رفيع / متوسط / عريض → 19 / 26 / 40). */
 export const textSize = (width: number) => 12 + width * 3.5;
@@ -171,6 +186,12 @@ export function hits(it: BoardItem, x: number, y: number, r: number): boolean {
   if (line.length === 1) return Math.hypot(x - line[0][0], y - line[0][1]) <= reach;
   for (let i = 1; i < line.length; i++) if (segDist(x, y, line[i - 1][0], line[i - 1][1], line[i][0], line[i][1]) <= reach) return true;
   return false;
+}
+
+/** Is (x, y) inside a filled closed shape? (A click there selects it; the stroke eraser still needs its outline, so rubbing out
+ *  writing inside a filled shape never takes the shape with it.) */
+export function insideFilled(it: BoardItem, x: number, y: number): boolean {
+  return !!it.fill && fillable(it.kind) && it.points.length > 1 && insidePolygon(x, y, outline(it));
 }
 
 export type Box = { minX: number; minY: number; maxX: number; maxY: number };
@@ -471,6 +492,16 @@ function inkPath(ctx: CanvasRenderingContext2D, it: BoardItem) {
   }
 }
 
+/** Fills the path just traced for a closed shape that has a fill (under its outline, see-through). */
+function fillShape(ctx: CanvasRenderingContext2D, it: BoardItem, ink: string) {
+  if (!it.fill || !fillable(it.kind)) return;
+  ctx.save();
+  ctx.globalAlpha = FILL_ALPHA;
+  ctx.fillStyle = it.fill === INK ? ink : it.fill;
+  ctx.fill();
+  ctx.restore();
+}
+
 /** Paints one item (the context already in world coordinates). */
 export function drawItem(ctx: CanvasRenderingContext2D, it: BoardItem, ink: string) {
   if (!it.points.length) return;
@@ -504,6 +535,7 @@ export function drawItem(ctx: CanvasRenderingContext2D, it: BoardItem, ink: stri
     ctx.beginPath();
     it.points.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
     ctx.closePath();
+    fillShape(ctx, it, ink);
     ctx.stroke();
   } else if (!isShape(it.kind)) inkPath(ctx, it);
   else {
@@ -512,6 +544,7 @@ export function drawItem(ctx: CanvasRenderingContext2D, it: BoardItem, ink: stri
     if (it.kind === "rect") ctx.rect(Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1]));
     else if (it.kind === "ellipse") ctx.ellipse((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.abs(b[0] - a[0]) / 2, Math.abs(b[1] - a[1]) / 2, 0, 0, Math.PI * 2);
     else { ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); }
+    fillShape(ctx, it, ink);
     ctx.stroke();
     if (it.kind === "arrow" && Math.hypot(b[0] - a[0], b[1] - a[1]) > 1) {
       const head = Math.max(10, it.width * 4);
