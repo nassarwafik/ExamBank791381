@@ -6,7 +6,8 @@ import type { ReactNode } from "react";
  * with aria-current="page" (text and weight mark it too, never colour alone); an optional muted count sits on the end side
  * and stays inside the item's accessible name. Presentation only: the caller owns the selection.
  */
-export type SubNavItem = { id: string; label: string; count?: ReactNode; countLabel?: string };
+/** `emphasis` (BGR19): a destination the page highlights (bold, accent colour, a marker) — never the only sign of anything. */
+export type SubNavItem = { id: string; label: string; count?: ReactNode; countLabel?: string; emphasis?: boolean };
 export type SubNavGroup = { label?: string; items: SubNavItem[] };
 
 export default function SubNav({ label, groups, currentId, onSelect, className }: { label: string; groups: SubNavGroup[]; currentId?: string; onSelect: (id: string) => void; className?: string }) {
@@ -18,7 +19,7 @@ export default function SubNav({ label, groups, currentId, onSelect, className }
           {g.items.map(item => {
             const current = item.id === currentId;
             return (
-              <button key={item.id} type="button" className={"eb-subnav-item" + (current ? " is-current" : "")} aria-current={current ? "page" : undefined} onClick={() => onSelect(item.id)}>
+              <button key={item.id} type="button" className={"eb-subnav-item" + (current ? " is-current" : "") + (item.emphasis ? " is-emphasis" : "")} aria-current={current ? "page" : undefined} onClick={() => onSelect(item.id)}>
                 <span className="eb-subnav-text">{item.label}</span>
                 {item.count !== undefined && item.count !== null && item.count !== "" && (
                   <span className="eb-subnav-count">

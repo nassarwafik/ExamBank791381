@@ -7,23 +7,26 @@ import "./studentMobileNav.css";
 // decides WHEN it exists (only on the main portal — never over the exam page, the Reader, Messages, Games or a screen-takeover
 // dialog) and StudentShell places it. «المشاريع» is marked unavailable while the student has no project (the panel's own read).
 // TV6 — `volunteer`: a sixth item «تطوعي» only for a student with a volunteer center (the portal passes the server's answer).
-export default function StudentMobileNav({ active, onSelect, unavailable = [], hidden = false, volunteer = false }: {
+// BGR19 — `bagrut`: «بجروتي+» after «التقدم», highlighted, only for a student who has a Bagrut card (the server's answer).
+export default function StudentMobileNav({ active, onSelect, unavailable = [], hidden = false, volunteer = false, bagrut = false }: {
   active: StudentView;
   onSelect: (view: StudentView) => void;
   unavailable?: readonly StudentView[];
   hidden?: boolean;
   volunteer?: boolean;
+  bagrut?: boolean;
 }) {
+  const views = studentViews(volunteer, bagrut);
   return (
     <nav className="eb-sp-quicknav" aria-label="التنقل السريع في بوابة الطالب" hidden={hidden || undefined}>
-      <ul className={"eb-sp-quicknav-list" + (volunteer ? " is-six" : "")}>
-        {studentViews(volunteer).map(d => {
+      <ul className={"eb-sp-quicknav-list" + (views.length === 6 ? " is-six" : views.length === 7 ? " is-seven" : "")}>
+        {views.map(d => {
           const isActive = active === d.key, off = unavailable.includes(d.key);
           return (
             <li key={d.key}>
               <button
                 type="button"
-                className={"eb-sp-quicknav-item" + (isActive ? " is-active" : "")}
+                className={"eb-sp-quicknav-item" + (isActive ? " is-active" : "") + (d.key === "bagrut" ? " is-emphasis" : "")}
                 data-view={d.key}
                 aria-label={off ? d.ariaLabel + " — غير متاحة الآن" : d.ariaLabel}
                 aria-current={isActive ? "page" : undefined}

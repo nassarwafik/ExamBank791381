@@ -20,7 +20,7 @@ import "./student/student-portal-v2.css";
 import NowSection from "./student/NowSection";
 import StudentProgressSection from "./student/StudentProgressSection";
 import StudentGradebook from "./student/StudentGradebook";
-import StudentBagrutPage, { StudentBagrutEntry } from "./student/StudentBagrut";   // BGR6 — «بطاقتي في البجروت»
+import StudentBagrutPage, { StudentBagrutEntry } from "./student/StudentBagrut";   // BGR6 — «بطاقتي في البجروت»; BGR19 — the «بجروتي+» view
 import { useStudentBagrut } from "./student/useStudentBagrut";
 import StudentVolunteerPanel, { StudentVolunteerTodayCard } from "./student/StudentVolunteer";   // TV6 — «تطوعي» (owner decision ق15)
 import { useStudentVolunteer } from "./student/useStudentVolunteer";
@@ -89,7 +89,7 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
   // (the hidden views keep their state and their own reads exactly as before); only the chosen view is shown. «المشاريع» is
   // offered once the project panel's own read says the student has a project (null = not answered yet).
   const [projectsAvailable, setProjectsAvailable] = useState<boolean | null>(null);
-  const [view, setView] = useState<StudentView>(() => (typeof window === "undefined" ? "today" : viewFromHash(window.location.hash, true, true)));
+  const [view, setView] = useState<StudentView>(() => (typeof window === "undefined" ? "today" : viewFromHash(window.location.hash, true, true, true)));
   // Phase 9B — the projects' evaluation brief for the Today Hub chip (from the project panel's own single read).
   const [projectEvaluation, setProjectEvaluation] = useState<ProjectEvaluationBrief[] | null>(null);
   // Phase 12D — the one-shot «open this exact project» intent for the project panel (identifiers only; the panel owns
@@ -99,10 +99,10 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
   const projectDrillSeq = useRef(0);
   // The dedicated Educational Games destination (a full-view swap, like the Reader/exam) — opened from the shell.
   const [gamesOpen, setGamesOpen] = useState(false);
-  // BGR6 — «بطاقتي في البجروت»: the student's own Bagrut card (a page of its own, apart from «علاماتي»). Read once when the portal
-  // opens; a student of no Bagrut cohort has no card, so neither the entry nor the page exists for them.
+  // BGR6 — «بطاقتي في البجروت»: the student's own Bagrut card (apart from «علاماتي»). Read once when the portal opens; a student of
+  // no Bagrut cohort has no card, so neither the entry nor the view exists for them.
+  // BGR19 (owner decision 2026-12-09) — the card is the highlighted view «بجروتي+», right after «التقدم» (no longer a page over the portal).
   const bagrut = useStudentBagrut(token);
-  const [bagrutOpen, setBagrutOpen] = useState(false);
   // TV6 — «تطوعي» (owner decision ق15, docs/enterprise-volunteer-tv-plan.md §5.11): a sixth view after «المشاريع», offered only when
   // the server says the student's home class is in a volunteer center (GET /api/student-volunteer). Read once when the portal opens.
   const volunteer = useStudentVolunteer(token);
@@ -306,6 +306,7 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
    */
   function goView(next: StudentView, target?: string | null) {
     setView(next);
+    if (next === "bagrut") bagrut.reload();                                          // BGR19: opening «بجروتي+» reads the card afresh
     if (typeof window !== "undefined" && window.location.hash !== viewHash(next)) window.history.pushState(window.history.state, "", viewHash(next));
     if (target === null) return;
     window.setTimeout(() => {
@@ -344,7 +345,7 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
   useEffect(() => {
     function onPop() {
       if (!isStudentViewHash(window.location.hash) && window.location.hash) return;
-      const next = viewFromHash(window.location.hash, true, true);
+      const next = viewFromHash(window.location.hash, true, true, true);
       setView(next);
       window.setTimeout(() => {
         window.scrollTo({ top: 0, behavior: "auto" });
@@ -374,7 +375,7 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
   // owns its own state (the Reader `readerCourse`, an open exam/detail `detail`) or the avatar modal
   // (`avatarPickerOpen`), so a background swap never disturbs them; on returning to the main view it re-enables.
   // The lightweight, session-neutral achievement feed rides the same cycle (its 401 is already swallowed).
-  const autoRefreshEnabled = !readerCourse && !detail && !avatarPickerOpen && !gamesOpen && !messagesOpen && !bagrutOpen;
+  const autoRefreshEnabled = !readerCourse && !detail && !avatarPickerOpen && !gamesOpen && !messagesOpen;
   // Same cadence for the bell: while its panel is open the notification read (items + the same counts) replaces the
   // badge-only read — never both, and nothing extra while it is closed.
   useAutoRefresh(() => { void loadFeed({ silent: true }); void (notifOpen ? loadNotifications() : loadMessagesUnread()); return load({ silent: true }); }, { intervalMs: 15000, enabled: autoRefreshEnabled });
@@ -437,9 +438,7 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
   // Full-screen Reader over the portal (same swap pattern as the exam page); back returns to the portal.
   // Phase 12D — leaving the main view (Reader / exam / Messages / Games) drops any unconsumed project drill: it never
   // replays when the student comes back (the panel remounts with a fresh read).
-  if (projectDrill && ((readerCourse && data) || (detail && data) || messagesOpen || gamesOpen || bagrutOpen)) setProjectDrill(null);
-  // BGR6 — the Bagrut page exists only with a card: a re-read that finds none (the homeroom was removed) returns to the portal.
-  if (bagrutOpen && !bagrut.card) setBagrutOpen(false);
+  if (projectDrill && ((readerCourse && data) || (detail && data) || messagesOpen || gamesOpen)) setProjectDrill(null);
   if (readerCourse && data) {
     return (
       <Suspense fallback={<p className="eb-muted eb-sp-status" role="status">جارٍ فتح المادة التعليمية...</p>}>
@@ -474,7 +473,6 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
   // Phase 6C — the Messages view's counts (its own polls and mark responses) are fresher than anything the portal
   // started before: they take a new sequence number, so an older in-flight portal read can never overwrite them.
   if (messagesOpen) return <StudentMessagesPage token={token} initialTab={messagesTab} onUnreadChange={u => applyUnread(++unreadSeq.current, { total: u.totalUnread, capped: u.totalCapped })} onBack={() => { setMessagesOpen(false); invalidateNotifications(); void loadMessagesUnread(); window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" }); }} />;
-  if (bagrutOpen && bagrut.card) return <StudentBagrutPage card={bagrut.card} stale={bagrut.stale} onBack={() => { setBagrutOpen(false); window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" }); }} />;
   if (gamesOpen) return <StudentGamesPage token={token} openGames={openGames ?? undefined} onBack={() => { setGamesOpen(false); window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" }); }} />;
 
   const stats = data?.stats;
@@ -503,9 +501,12 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
   // UX-S2 — the view shown: «المشاريع» without a project (the panel's read said so) falls back to «اليوم».
   // TV6 — «تطوعي» without a center (the server's answer) falls back to «اليوم» too; until the answer, nothing is shown in its place.
   const hasVolunteer = Boolean(volunteer.data);
-  const shown: StudentView = (view === "projects" && projectsAvailable === false) || (view === "volunteer" && volunteer.available === false) ? "today" : view;
+  // BGR19 — «بجروتي+» exists only with a card: once the session's read says there is none (or the homeroom was removed since), the
+  // view falls back to «اليوم»; until the first answer, nothing is shown in its place.
+  const hasBagrut = Boolean(bagrut.card);
+  const shown: StudentView = (view === "projects" && projectsAvailable === false) || (view === "volunteer" && volunteer.available === false) || (view === "bagrut" && bagrut.ready && !bagrut.card) ? "today" : view;
   const unavailableViews: StudentView[] = projectsAvailable ? [] : ["projects"];
-  const quickNav = !loading && data && stats ? <StudentMobileNav active={shown} onSelect={v => goView(v)} unavailable={unavailableViews} hidden={avatarPickerOpen} volunteer={hasVolunteer} /> : undefined;
+  const quickNav = !loading && data && stats ? <StudentMobileNav active={shown} onSelect={v => goView(v)} unavailable={unavailableViews} hidden={avatarPickerOpen} volunteer={hasVolunteer} bagrut={hasBagrut} /> : undefined;
   const viewProps = (v: StudentView) => ({ className: "eb-sp-view is-" + v, "data-view": v, hidden: shown !== v });
 
   return (
@@ -538,7 +539,7 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
           <>
             {/* UX-S2 — the views (≥ 768px: this bar; phones: the bottom bar). Every view stays mounted; the hidden ones are inert. */}
             <SubNav label="أقسام بوابة الطالب" className="eb-sp-viewnav" currentId={shown} onSelect={id => goView(id as StudentView)}
-              groups={[{ items: studentViews(hasVolunteer).filter(v => v.key !== "projects" || projectsAvailable).map(v => ({ id: v.key, label: v.label, ...(v.key === "tasks" && now_.actionable.length ? { count: now_.actionable.length, countLabel: "تحتاج إجراءً" } : {}) })) }]} />
+              groups={[{ items: studentViews(hasVolunteer, hasBagrut).filter(v => v.key !== "projects" || projectsAvailable).map(v => ({ id: v.key, label: v.label, ...(v.key === "bagrut" ? { emphasis: true } : {}), ...(v.key === "tasks" && now_.actionable.length ? { count: now_.actionable.length, countLabel: "تحتاج إجراءً" } : {}) })) }]} />
             <AvatarPickerDialog open={avatarPickerOpen} current={data.student.avatarId} saving={avatarSaving} photoManaged={!!data.student.profilePhoto} onPick={pickAvatar} onClose={() => setAvatarPickerOpen(false)} />
             <div {...viewProps("today")}>
               <StudentIdentityCard student={data.student} classroom={data.classroom} displayName={displayName} stageGroup={stageGroup} token={token} onChangeAvatar={() => setAvatarPickerOpen(true)} />
@@ -591,9 +592,14 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
               <StudentProgressSection medals={medals} strength={strength} recognition={data?.recognition ?? null} averageFinalized={averageFinalized}
                 nextStep={{ actionable: now_.actionable.length, onOpenTasks: () => goView("tasks"), onOpenLearning: () => goView("learning") }} />
               <StudentGradebook token={token} />
-              <StudentBagrutEntry card={bagrut.card} onOpen={() => { bagrut.reload(); setBagrutOpen(true); window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" }); }} />
+              <StudentBagrutEntry card={bagrut.card} onOpen={() => goView("bagrut")} />
               <AchievementFeed highlightPostId={highlightPostId} posts={feed} error={feedError} shareOn={data.student.shareAchievements !== false} shareSaving={shareSaving} now={now} onToggleShare={toggleShareAchievements} onReact={(postId, reaction) => void react(postId, reaction)} />
             </div>
+            {hasBagrut && bagrut.card && (
+              <div {...viewProps("bagrut")}>
+                <StudentBagrutPage card={bagrut.card} stale={bagrut.stale} embedded />
+              </div>
+            )}
             <div {...viewProps("projects")}>
               <StudentProjectPanel token={token} contributions={strength?.projects ?? []} onEvaluationChange={setProjectEvaluation} drill={projectDrill} onDrillConsumed={projectDrillConsumed} onAvailableChange={setProjectsAvailable} />
             </div>
