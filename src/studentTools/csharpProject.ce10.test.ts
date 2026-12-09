@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { asFileName, checkFileName, joinProject, newFileName, originOf, programLineOf, readFiles, relabelPlaces, PROJECT_FILES_MAX, type CsFile } from "./csharpProject";
+import { asFileName, checkFileName, joinProject, traceLinesOf, newFileName, originOf, programLineOf, readFiles, relabelPlaces, PROJECT_FILES_MAX, type CsFile } from "./csharpProject";
 import { compilerMessagesOf } from "../coding/compilerMessages";
 
 // CE10 (docs/enterprise-csharp-editor-review-ce.md §20) — several files, one program: the join, and every line back to its file.
@@ -80,5 +80,20 @@ describe("CE10 — file names", () => {
     expect(readFiles([])).toBeNull();
     expect(readFiles(Array.from({ length: PROJECT_FILES_MAX + 1 }, (_, i) => ({ name: "F" + i + ".cs", source: "" })))).toBeNull();
     expect(readFiles("x")).toBeNull();
+  });
+});
+
+describe("CE10b — how the visual run says a line", () => {
+  it("each program line → its number in its file and the file; the lifted usings and the join's own lines have no number", () => {
+    const files: CsFile[] = [{ name: "Program.cs", source: "using System;\nstatic void Main() { }" }, { name: "Node.cs", source: "using System;\nclass Node { }" }];
+    const j = joinProject(files);
+    const say = traceLinesOf(j, files);
+    const lines = j.source.split("\n");
+    expect(say(1)).toEqual({ line: null, file: null });                                    // «using System;» lifted once, at the top
+    expect(say(lines.indexOf("static void Main() { }") + 1)).toEqual({ line: 2, file: "Program.cs" });
+    expect(say(lines.indexOf("public partial class Program {") + 1)).toEqual({ line: null, file: null });
+    expect(say(lines.indexOf("class Node { }") + 1)).toEqual({ line: 2, file: "Node.cs" });
+    expect(j.head).toBe(1);
+    expect(joinProject([files[0]]).head).toBe(0);
   });
 });

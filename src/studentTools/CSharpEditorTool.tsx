@@ -14,7 +14,8 @@ import { exampleKey, type BookExample, type BookProgram } from "./csharpEditorHa
 import type { ColumnsKeeper } from "./bookTraceColumnsClient";
 import { keptOnDevice } from "./useTraceSpecs";
 import { DEFAULT_EDITOR_PREFERENCES, type EditorPreferences } from "../coding/workspace/editorPreferences";
-import { asFileName, checkFileName, joinProject, FILE_NAME_MAX, newFileName, originOf, programLineOf, relabelPlaces, MAIN_FILE, PROJECT_FILES_MAX, type CsFile } from "./csharpProject";
+import { ONE_PROGRAM, TraceLinesContext, type TraceLines } from "../learning/activities/traceLines";
+import { asFileName, checkFileName, joinProject, traceLinesOf, FILE_NAME_MAX, newFileName, originOf, programLineOf, relabelPlaces, MAIN_FILE, PROJECT_FILES_MAX, type CsFile } from "./csharpProject";
 import { clampSplit, fontStack, useStudioPrefs, STUDIO_FONTS, STUDIO_FONT_SIZE_MAX, STUDIO_FONT_SIZE_MIN, STUDIO_SPLIT_MAX, STUDIO_SPLIT_MIN, type StudioPanel } from "./csharpStudioPrefs";
 
 // Visual lab V3: the recorded run is drawn by the course's trace view, in its own lazy chunk (only when «تشغيل مرئي» is used).
@@ -240,13 +241,18 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
     }
   };
 
+  // CE10b (§20.1): how the visual run says its lines — in the files of the program it RECORDED (kept with the run: editing after it
+  // does not move them)
+  const [tracedLines, setTracedLines] = useState<TraceLines>(() => ONE_PROGRAM);
   const traceRun = async () => {
     if (!runner?.trace) return;
     const { id, signal } = begin("trace");
+    const said = multi ? traceLinesOf(joined, files.map(f => ({ name: f.name, source: f.source }))) : ONE_PROGRAM;
     try {
       const traced = await runner.trace(source, stdin, signal, { watch: watchOf(tableSpecs.specs) });   // V24: the expression columns
       if (signal.aborted) return;
       dispatch({ type: "traced", id, result: traced, source, stdin, ms: Math.round(performance.now() - started.current) });
+      setTracedLines(() => said);
       if (traced.trace) setEditorOpen(false);   // the steps take the room; a run with no steps (a compile error) keeps the program open
     } catch (e) {
       if (signal.aborted) return;
@@ -577,9 +583,11 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
       {traced.result.clipped && <p className="stt-hint" role="note" data-testid="csharp-trace-clipped">بعض القيم أو المباني أكبر من أن تُرسم كاملة، فعُرض أولها.</p>}
       {traced.result.trace && (
         <Suspense fallback={<p className="stt-hint" role="status">جارٍ تجهيز العرض…</p>}>
+          <TraceLinesContext.Provider value={tracedLines}>
           <LabTraceView trace={traced.result.trace} epoch={traced.epoch} dock={dock} stale={stale} onRerun={traceRun} stderr={placesOf(traced.result.stderr)}
             breakpoints={breakpoints} onBreakpoints={setBreakpoints} onLine={setShownLine} tableSpecs={tableSpecs} compact={studio}
             retrace={(options, signal) => runner!.trace!(traced.source, traced.stdin, signal, { ...options, watch: watchOf(tableSpecs.specs) })} />
+          </TraceLinesContext.Provider>
         </Suspense>
       )}
       {traced.result.stderr && (traced.result.status === "compile-error" || traced.result.status === "runtime-error" || traced.result.status === "trace-unsupported") && <>
