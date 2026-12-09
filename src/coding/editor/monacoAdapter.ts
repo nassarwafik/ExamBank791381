@@ -112,12 +112,15 @@ export function createMonacoEngine(monaco: MonacoLike): EditorEngine {
       function build(): EditorEngineHandle {
         model.setEOL(monaco.editor.EndOfLineSequence?.LF ?? 0);                   // LF, exactly like the textarea it replaces
         const theme = themeFor(host);
-        const created = monaco.editor.create(host, { ...editorCreateOptions({ value: o.value, languageMode: o.languageMode, label: o.label, readOnly: o.readOnly, indentUnit: o.indentUnit }), ...(theme === SMARTASSESS_EDITOR_THEME.name ? {} : { theme }), model });
+        const created = monaco.editor.create(host, { ...editorCreateOptions({ value: o.value, languageMode: o.languageMode, label: o.label, readOnly: o.readOnly, indentUnit: o.indentUnit }), ...(theme === SMARTASSESS_EDITOR_THEME.name && !themedDark ? {} : { theme }), model });   // CE9: once dark was used on this page, light is said too (the theme is global)
         editor = created;
         // UX-R18c — the switch flips <html data-theme> on a live page: the editor follows (Monaco's theme is global to the page).
         if (typeof MutationObserver === "function" && typeof document !== "undefined" && monaco.editor.setTheme) {
           const themeObserver = new MutationObserver(() => monaco.editor.setTheme?.(themeFor(host)));
           themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+          // CE9 — the C# studio's own light / dark switch (data-ide-theme on the studio, which sets its color-scheme): followed the same way
+          const studio = typeof host.closest === "function" ? host.closest("[data-ide-theme]") : null;
+          if (studio) themeObserver.observe(studio, { attributes: true, attributeFilter: ["data-ide-theme"] });
           subscriptions.push({ dispose: () => themeObserver.disconnect() });
         }
         let accepted = model.getValue(), applying = false, armed = false, invalid = false, disposed = false;

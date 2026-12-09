@@ -291,7 +291,7 @@ function NativeCodingEditor({ value, onChange, language, label, readOnly = false
     }
   };
 
-  const frameStyle = { "--cx-font-size": preferences.fontSize + "px" } as CSSProperties;
+  const frameStyle = { "--cx-font-size": preferences.fontSize + "px", ...(preferences.fontFamily ? { "--cx-font-family": preferences.fontFamily } : {}) } as CSSProperties;   // CE9: the studio's font
   return (
     <div className="cx-code-editor" dir="ltr" data-editor-engine="native" data-engine-fallback={fallback} data-editor-layout={layout}>
       <div className="cx-code-frame" style={frameStyle}>

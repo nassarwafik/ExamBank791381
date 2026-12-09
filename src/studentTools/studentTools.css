@@ -277,3 +277,71 @@
 /* Whiteboard — the selection frame's colour (read by the board's drawing, on screen only). */
 .stt-board-canvas { --stt-select: var(--eb-primary); }
 .stt-board-canvas.is-select { cursor: default; }
+
+/* CE9 (docs/enterprise-csharp-editor-review-ce.md §19; owner request 2026-12-09) — the C# editor's STUDIO layout (the offline lab page;
+   the book's editor in full screen where running is allowed): one tool bar, the program at the right with its file tab, a divider,
+   the chosen panel, and the side rail of panels. Dark by default: the studio is a dark island (its color-scheme picks the dark half of
+   every token, design-tokens-dark.css), «☀ فاتح» makes it light. Tokens only. */
+.stt-cs.is-studio { color-scheme: dark; display: flex; flex-direction: column; gap: 0; block-size: max(520px, calc(100vh - 150px)); block-size: max(520px, calc(100dvh - 150px));
+  background: var(--eb-bg); color: var(--eb-text); border: 1px solid var(--eb-border); border-radius: var(--eb-r); overflow: hidden; }
+.stt-cs.is-studio[data-ide-theme="light"] { color-scheme: light; }
+.stt-cs-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--eb-space-2) var(--eb-space-4);
+  padding: var(--eb-space-2) var(--eb-space-3); background: var(--eb-surface); border-block-end: 1px solid var(--eb-border); }
+.stt-cs-bar-group { display: flex; flex-wrap: wrap; align-items: center; gap: var(--eb-space-2); }
+.stt-cs-bar .stt-btn { min-height: 40px; padding-inline: var(--eb-space-3); }
+.stt-cs-bar .stt-btn[aria-pressed="true"] { background: var(--eb-primary-050); border-color: var(--eb-primary); color: var(--eb-primary-strong); }
+.stt-cs-run { min-inline-size: 7.5rem; display: inline-flex; align-items: center; justify-content: center; gap: var(--eb-space-2); font-size: var(--eb-fs-16, 1rem); }
+.stt-cs-bar-field { display: inline-flex; align-items: center; gap: var(--eb-space-1); font-size: var(--eb-fs-13); color: var(--eb-text-secondary); }
+.stt-cs-bar select { min-height: 40px; padding: 0 var(--eb-space-2); border: 1px solid var(--eb-border-strong); border-radius: var(--eb-r); background: var(--eb-surface-2); color: var(--eb-text); font: inherit; }
+.stt-cs-size { display: inline-flex; align-items: center; gap: var(--eb-space-1); }
+.stt-cs-size .stt-cs-size-btn { min-inline-size: 40px; padding: 0; font-size: 1.25rem; font-weight: var(--eb-fw-bold); line-height: 1; }
+.stt-cs-size select { inline-size: 4.25rem; text-align: center; }
+.stt-cs-bar-note { flex-basis: 100%; margin: 0; font-size: var(--eb-fs-13); color: var(--eb-text-secondary); }
+.stt-cs-bar-note:empty { display: none; }
+.stt-cs.is-studio > .stt-hint { margin: 0; padding: var(--eb-space-1) var(--eb-space-3); }
+/* The split: [program | divider | panel | rail] from the right (RTL); the program's width is the divider's place (--stt-cs-split). */
+.stt-cs-split { flex: 1 1 auto; min-block-size: 0; display: grid; grid-template-columns: minmax(0, var(--stt-cs-split, 55%)) 6px minmax(0, 1fr) auto; }
+.stt-cs-code { display: flex; flex-direction: column; min-inline-size: 0; min-block-size: 0; background: var(--eb-surface); }
+.stt-cs-tabs { display: flex; align-items: stretch; min-block-size: 40px; background: var(--eb-surface-2); border-block-end: 1px solid var(--eb-border); }
+.stt-cs-file-tab { display: inline-flex; align-items: center; padding: 0 var(--eb-space-4); background: var(--eb-surface); color: var(--eb-text); border-inline-end: 1px solid var(--eb-border); border-block-start: 2px solid var(--eb-primary); font-size: var(--eb-fs-14); }
+.stt-cs.is-studio .stt-cs-program { flex: 1 1 auto; min-block-size: 0; display: flex; flex-direction: column; }
+.stt-cs.is-studio .stt-cs-program[hidden] { display: none; }
+.stt-cs.is-studio .stt-cs-program .cx-code-editor { flex: 1 1 auto; min-block-size: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.stt-cs.is-studio .stt-cs-program .cx-code-frame { block-size: 100%; min-block-size: 0; max-block-size: none; resize: none; border: 0; border-radius: 0; }
+.stt-cs.is-studio .stt-cs-program .cx-code-input, .stt-cs.is-studio .stt-cs-program .cx-code-rich { block-size: 100%; min-block-size: 0; max-block-size: none; resize: none; }
+.stt-cs.is-studio .stt-cs-program .cx-code-rich .monaco-editor, .stt-cs.is-studio .stt-cs-program .cx-code-rich .monaco-editor .overflow-guard { border-radius: 0; }
+.stt-cs-splitter { cursor: col-resize; background: var(--eb-border); touch-action: none; }
+.stt-cs-splitter:hover, .stt-cs-splitter:focus-visible { background: var(--eb-primary); outline: none; }
+.stt-cs-pane { min-inline-size: 0; min-block-size: 0; overflow: auto; background: var(--eb-bg); }
+.stt-cs-pane-body { display: grid; align-content: start; gap: var(--eb-space-2); padding: var(--eb-space-3); }
+.stt-cs-pane-body[hidden] { display: none; }
+.stt-cs-pane-head { display: flex; align-items: center; justify-content: space-between; gap: var(--eb-space-2); }
+.stt-cs-pane-title { font-size: var(--eb-fs-13); font-weight: var(--eb-fw-bold); letter-spacing: .04em; color: var(--eb-text-secondary); }
+.stt-cs-pane-head .stt-btn { min-height: 34px; padding-inline: var(--eb-space-3); }
+.stt-cs-term-file { margin: 0; font-size: var(--eb-fs-13); color: var(--eb-text-secondary); }
+.stt-cs.is-studio .stt-cs-out { max-block-size: none; }
+.stt-cs.is-studio .stt-cs-strip.is-sticky { inset-block-start: calc(-1 * var(--eb-space-3)); margin-inline: calc(-1 * var(--eb-space-3)); padding-inline: var(--eb-space-3); background: var(--eb-bg); }
+.stt-cs-files.is-open { border: 0; padding: 0; }
+/* The rail: the panels' tabs, one under the other, at the far side. */
+.stt-cs-rail { background: var(--eb-surface); border-inline-start: 1px solid var(--eb-border); }
+.stt-cs-rail [role="tablist"] { display: flex; flex-direction: column; }
+.stt-cs-rail-tab { display: flex; flex-direction: column; align-items: center; gap: var(--eb-space-1); inline-size: 5.5rem; padding: var(--eb-space-3) var(--eb-space-1);
+  border: 0; border-block-end: 1px solid var(--eb-border); background: transparent; color: var(--eb-text-secondary); font: inherit; font-size: var(--eb-fs-13); cursor: pointer; text-align: center; }
+.stt-cs-rail-tab:hover { color: var(--eb-text); background: var(--eb-surface-2); }
+.stt-cs-rail-tab.is-active { color: var(--eb-text); background: var(--eb-primary-050); box-shadow: inset -3px 0 0 var(--eb-primary); }
+.stt-cs-rail-tab:focus-visible { outline: none; box-shadow: var(--eb-focus-ring); }
+.stt-cs-rail-icon { display: inline-flex; line-height: 0; }
+.stt-cs-statusbar { margin: 0; padding: var(--eb-space-1) var(--eb-space-3); min-block-size: 1.75rem; background: var(--eb-surface); border-block-start: 1px solid var(--eb-border); font-size: var(--eb-fs-13); }
+.stt-panel.is-fullscreen .stt-cs.is-studio { block-size: calc(100vh - 96px); block-size: calc(100dvh - 96px); }
+@media (max-width: 820px) {   /* a narrow window: the panel under the program, the rail a row */
+  .stt-cs-split { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(260px, 1fr) auto minmax(220px, 1fr); }
+  .stt-cs-splitter { display: none; }
+  .stt-cs-rail { grid-row: 2; border-inline-start: 0; border-block: 1px solid var(--eb-border); }
+  .stt-cs-rail [role="tablist"] { flex-direction: row; }
+  .stt-cs-rail-tab { flex: 1 1 0; inline-size: auto; flex-direction: row; justify-content: center; border-block-end: 0; }
+}
+/* While the recorded run is the program in the editor, the player's own copy of the program is not repeated: the line it ran is lit in
+   the program at the right (its margin holds the same breakpoints). A program changed since the run shows the copy again. */
+.stt-cs.is-studio.is-tracing .learning-trace-code { display: none; }
+.stt-cs.is-studio.is-tracing .learning-trace-grid { grid-template-columns: minmax(0, 1fr); }
+.stt-cs.is-studio .stt-cs-program .cx-code-meta { padding: var(--eb-space-1) var(--eb-space-3); border-block-start: 1px solid var(--eb-border); background: var(--eb-surface-2); }

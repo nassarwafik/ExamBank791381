@@ -258,6 +258,7 @@ export function editorCreateOptions(input: EditorCreateInput): Record<string, un
 
 /** Phase 18B — the ONE mapping from the device-level UI preferences to Monaco PRESENTATION options (applied with updateOptions on a
  *  live editor; the defaults reproduce EDITOR_BASE_OPTIONS exactly). Nothing here can touch the text, the language or assistance. */
-export function editorPreferenceOptions(p: EditorPreferences): { fontSize: number; lineHeight: number; wordWrap: "on" | "off"; minimap: { enabled: boolean }; lineNumbers: "on" | "off" } {
-  return { fontSize: p.fontSize, lineHeight: lineHeightFor(p.fontSize), wordWrap: p.wordWrap ? "on" : "off", minimap: { enabled: p.minimap }, lineNumbers: p.lineNumbers ? "on" : "off" };
+export function editorPreferenceOptions(p: EditorPreferences): { fontSize: number; lineHeight: number; wordWrap: "on" | "off"; minimap: { enabled: boolean }; lineNumbers: "on" | "off"; fontFamily?: string } {
+  return { fontSize: p.fontSize, lineHeight: lineHeightFor(p.fontSize), wordWrap: p.wordWrap ? "on" : "off", minimap: { enabled: p.minimap }, lineNumbers: p.lineNumbers ? "on" : "off",
+    ...(p.fontFamily ? { fontFamily: p.fontFamily } : {}) };   // CE9: the C# studio's font only; every other editor keeps EDITOR_BASE_OPTIONS' font
 }
