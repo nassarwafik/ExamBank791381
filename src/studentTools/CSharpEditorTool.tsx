@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useId, useMemo, useReducer, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import CodingEditor, { type EditorPlace, type LineMarks } from "../coding/CodingEditor";
 import { compilerMessagesOf } from "../coding/compilerMessages";
+import { utf8ByteLength } from "../codingQuestion";
 import { clearDraft, csFileName, deleteExample, downloadCs, readCsFile, readDraft, readExamples, saveExample, writeDraft, writeExamples, EXAMPLE_NAME_MAX, EXAMPLES_MAX, type CSharpExample, type CSharpProgram } from "./csharpDrafts";
 import type { CodeExecutionResult } from "../codingContract";
 import { CSharpToolRunError, type CSharpToolRunner, type LabDownload } from "./csharpToolRun";
@@ -13,6 +14,7 @@ import { exampleKey, type BookExample, type BookProgram } from "./csharpEditorHa
 import type { ColumnsKeeper } from "./bookTraceColumnsClient";
 import { keptOnDevice } from "./useTraceSpecs";
 import { DEFAULT_EDITOR_PREFERENCES, type EditorPreferences } from "../coding/workspace/editorPreferences";
+import { asFileName, checkFileName, joinProject, FILE_NAME_MAX, newFileName, originOf, programLineOf, relabelPlaces, MAIN_FILE, PROJECT_FILES_MAX, type CsFile } from "./csharpProject";
 import { clampSplit, fontStack, useStudioPrefs, STUDIO_FONTS, STUDIO_FONT_SIZE_MAX, STUDIO_FONT_SIZE_MIN, STUDIO_SPLIT_MAX, STUDIO_SPLIT_MIN, type StudioPanel } from "./csharpStudioPrefs";
 
 // Visual lab V3: the recorded run is drawn by the course's trace view, in its own lazy chunk (only when «تشغيل مرئي» is used).
@@ -58,6 +60,9 @@ const KeepColumnsPanel = lazy(() => import("./KeepColumnsPanel"));
 
 const STARTER = "using System;\n\npublic class Program\n{\n    public static void Main()\n    {\n        Console.WriteLine(\"مرحبا\");\n    }\n}\n";
 const SOURCE_MAX_BYTES = 16 * 1024;
+const NO_LINES: ReadonlySet<number> = new Set();
+/** CE10 — the files' ids (a file's editor and breakpoints follow its id, not its place or name). */
+let fileIds = 0;
 /** CE9 — the studio rail's icons (drawn here: no icon font, no image request). */
 const RAIL_ICONS: Record<"output" | "visual" | "files", ReactNode> = {
   output: <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M7 9l3 3-3 3M12.5 15H17" /></svg>,
@@ -92,6 +97,9 @@ const TRACED: Record<LabTraceResult["status"], string> = {
   "internal-error": "تعذّر التسجيل لسبب في المختبر. حاول مرة أخرى.",
 };
 
+/** CE10 — a file of the program, with a stable id (its editor, its breakpoints). */
+type ProjectFile = CsFile & { id: number };
+
 type Props = {
   /** Present only when running is allowed HERE: a book whose tools allow it (the dock applies the rule). Absent → write only. */
   runner?: CSharpToolRunner;
@@ -111,33 +119,67 @@ type Props = {
 export default function CSharpEditorTool({ runner, full = false, draftKey, incoming, keeper, bookColumns }: Props) {
   // CE5 — the draft kept on this device (a book only), read once when the editor opens
   const [restored] = useState(() => (draftKey ? readDraft(draftKey) : null));
-  const [source, setSource] = useState(restored?.source ?? STARTER);
+  // CE10 (§20): the program is its FILES (one, unless the studio added more); `source` is them joined — what every run is given
+  const asProject = (p: { source: string; files?: CsFile[] }): ProjectFile[] => (p.files && p.files.length > 1 ? p.files : [{ name: MAIN_FILE, source: p.source }])
+    .map(f => ({ ...f, id: ++fileIds }));
+  const [files, setFiles] = useState<ProjectFile[]>(() => asProject(restored ?? { source: STARTER }));
+  const [activeRaw, setActive] = useState(0);
+  const active = Math.min(activeRaw, files.length - 1);
+  const joined = useMemo(() => joinProject(files), [files]);
+  const source = joined.source;
+  const multi = files.length > 1;
+  const plain = (): CsFile[] | undefined => (multi ? files.map(f => ({ name: f.name, source: f.source })) : undefined);
   const [stdin, setStdin] = useState(restored?.stdin ?? "");
   const [examples, setExamples] = useState<CSharpExample[]>(() => (draftKey ? readExamples(draftKey) : []));
   const [exampleName, setExampleName] = useState("");
   const [filesNote, setFilesNote] = useState(restored ? "استُعيدت مسودّتك من آخر مرة على هذا الجهاز." : "");
-  const [undo, setUndo] = useState<(CSharpProgram & { what: string }) | null>(null);
+  const [undo, setUndo] = useState<(CSharpProgram & { what: string }) | null>(null);   // CE10: with its files
   const fileInput = useRef<HTMLInputElement>(null);
   const latest = useRef<CSharpProgram>({ source, stdin });
   useEffect(() => {                                                       // saved as it is typed (a short pause first)…
-    latest.current = { source, stdin };
+    const now: CSharpProgram = { source, stdin, ...(files.length > 1 ? { files: files.map(f => ({ name: f.name, source: f.source })) } : {}) };
+    latest.current = now;
     if (!draftKey) return;
-    const t = setTimeout(() => writeDraft(draftKey, { source, stdin }, source === STARTER && !stdin), 400);
+    const t = setTimeout(() => writeDraft(draftKey, now, source === STARTER && !stdin && files.length === 1), 400);
     return () => clearTimeout(t);
-  }, [draftKey, source, stdin]);
+  }, [draftKey, source, stdin, files]);
   useEffect(() => () => {                                                 // …and once more when the editor closes (nothing typed is lost)
-    if (draftKey) writeDraft(draftKey, latest.current, latest.current.source === STARTER && !latest.current.stdin);
+    if (draftKey) writeDraft(draftKey, latest.current, latest.current.source === STARTER && !latest.current.stdin && !latest.current.files);
   }, [draftKey]);
   const [state, dispatch] = useReducer(runReducer, RUN_IDLE);
   const runs = useRef(0);
   const [editorOpen, setEditorOpen] = useState(true);
-  const [breakpoints, setBreakpoints] = useState<ReadonlySet<number>>(new Set());   // CE3: the program's and the player's
+  // CE3: the breakpoints, shared by the program and the player. CE10: kept PER FILE (by file id, in the file's own lines); the player
+  // sees them in the program's lines (the join's map), and what it changes comes back to the files
+  const [fileBreaks, setFileBreaks] = useState<Readonly<Record<number, ReadonlySet<number>>>>({});
   const [shownLine, setShownLine] = useState<number | null>(null);                 // CE3: the line the player shows
   const tableSpecs = useTraceSpecs(useMemo(() => source.split("\n"), [source]));   // V23: the trace table's columns, before and after
   const [setupOpen, setSetupOpen] = useState(false);
   const [keepOpen, setKeepOpen] = useState(false);   // V27b
-  /** CE8b (§18): every change of the program goes here — each breakpoint follows its line of code (breakpointLines.ts). */
-  const changeSource = (next: string) => { setBreakpoints(b => followLines(source, next, b)); setSource(next); };
+  /** CE8b (§18): every change of a file goes here — each breakpoint follows its line of code (breakpointLines.ts). */
+  const editFile = (index: number, next: string) => {
+    const f = files[index];
+    if (!f || f.source === next) return;
+    setFileBreaks(b => (b[f.id]?.size ? { ...b, [f.id]: followLines(f.source, next, b[f.id]) } : b));
+    setFiles(fs => fs.map((x, i) => (i === index ? { ...x, source: next } : x)));
+  };
+  /** The whole program replaced (a template, a file, an example, an undo): one file, or the files given. */
+  const setProgram = (p: { source: string; files?: CsFile[] }) => {
+    if (!multi && !(p.files && p.files.length > 1)) { editFile(0, p.source); return; }   // one file stays the same file (its breakpoints follow)
+    setFiles(asProject(p)); setActive(0); setFileBreaks({});
+  };
+  const changeSource = (next: string) => setProgram({ source: next });
+  const breakpoints = useMemo<ReadonlySet<number>>(() => {
+    const out = new Set<number>();
+    files.forEach((f, i) => fileBreaks[f.id]?.forEach(l => { const at = programLineOf(joined, i, l); if (at) out.add(at); }));
+    return out;
+  }, [files, fileBreaks, joined]);
+  const setBreakpoints = useCallback((action: ReadonlySet<number> | ((b: ReadonlySet<number>) => ReadonlySet<number>)) => {
+    const next = typeof action === "function" ? action(breakpoints) : action;
+    const byFile: Record<number, Set<number>> = {};
+    next.forEach(l => { const o = originOf(joined, l); if (o) (byFile[files[o.file].id] ??= new Set()).add(o.line); });
+    setFileBreaks(byFile);
+  }, [breakpoints, joined, files]);
   const [ranSource, setRanSource] = useState<string | null>(null);                 // CE2: the program the last run was given
   const [reveal, setReveal] = useState<(EditorPlace & { id: number }) | null>(null);
   const programId = useId();
@@ -155,7 +197,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
   const [prefs, setPrefs] = useStudioPrefs();
   const [copied, setCopied] = useState<"" | "ok" | "failed">("");
   const copy = async () => {
-    try { await navigator.clipboard.writeText(source); setCopied("ok"); }
+    try { await navigator.clipboard.writeText(files[active].source); setCopied("ok"); }   // CE10: the open file
     catch { setCopied("failed"); }
   };
   const [availability, setAvailability] = useState<Availability>("checking");
@@ -219,8 +261,8 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
   const lineCount = source.split("\n").length;
   // CE5 — the program replaced (a file, an example, a cleared draft): undoable once
   const replaceProgram = (p: CSharpProgram, what: string, note: string) => {
-    setUndo({ source, stdin, what });
-    changeSource(p.source); setStdin(p.stdin); setCopied(""); setFilesNote(note);
+    setUndo({ source, stdin, files: plain(), what });
+    setProgram(p); setStdin(p.stdin); setCopied(""); setFilesNote(note);
   };
   // V27a — a book example handed here: a COPY of its program (the book does not change), once undoable; the editor knows which example
   // it shows while it is the one opened (V27c starts the trace table's columns from it)
@@ -244,7 +286,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
   };
   const keepExample = () => {
     if (!draftKey) return;
-    const saved = saveExample(examples, exampleName, { source, stdin }, Date.now());
+    const saved = saveExample(examples, exampleName, { source, stdin, files: plain() }, Date.now());
     if (!saved.ok) { setFilesNote(saved.reason === "full" ? "«أمثلتي» ممتلئة (" + EXAMPLES_MAX + " برامج): احذف واحدًا أولًا." : saved.reason === "name" ? "اكتب اسمًا للبرنامج (حتى " + EXAMPLE_NAME_MAX + " حرفًا)." : "البرنامج أكبر مما يُحفظ."); return; }
     if (!writeExamples(draftKey, saved.list)) { setFilesNote("تعذّر الحفظ على هذا الجهاز (المساحة ممتلئة أو التخزين مغلق)."); return; }
     setExamples(saved.list); setExampleName("");
@@ -255,17 +297,85 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
     const list = deleteExample(examples, name);
     writeExamples(draftKey, list); setExamples(list); setFilesNote("حُذف «" + name + "» من «أمثلتي».");
   };
+  // CE10 (§20) — the studio's files: add, rename, delete (undoable), save the open one, open several at once
+  const [tabsNote, setTabsNote] = useState("");
+  const [renaming, setRenaming] = useState<{ id: number; text: string } | null>(null);
+  const addFile = () => {
+    if (files.length >= PROJECT_FILES_MAX) { setTabsNote("البرنامج يتسع لـ " + PROJECT_FILES_MAX + " ملفات على الأكثر."); return; }
+    const name = newFileName(files);
+    const body = "public class " + name.slice(0, -3) + "\n{\n}\n";
+    if (utf8ByteLength(source) + utf8ByteLength(body) + 64 > SOURCE_MAX_BYTES) { setTabsNote("لا مكان لملف آخر: البرنامج كله حتى 16 كيلوبايت."); return; }
+    setFiles(fs => [...fs, { name, source: body, id: ++fileIds }]);
+    setActive(files.length); setRenaming(null);
+    setTabsNote("أُضيف الملف " + name + ". اضغط اسمه مرتين لتغييره.");
+  };
+  const renameFile = (id: number, typed: string) => {
+    setRenaming(null);
+    const at = files.findIndex(f => f.id === id);
+    if (at < 0 || typed.trim() === files[at].name) return;
+    const name = asFileName(typed);
+    const check = name ? checkFileName(name, files.filter(f => f.id !== id).map(f => f.name)) : "form";
+    if (!name || check !== "ok") {
+      setTabsNote(check === "taken" ? "في البرنامج ملف بهذا الاسم." : "اسم الملف: حروف لاتينية وأرقام و _ ، لا يبدأ برقم، مثل Student.cs.");
+      return;
+    }
+    setFiles(fs => fs.map(f => (f.id === id ? { ...f, name } : f)));
+    setTabsNote("صار اسم الملف " + name + ".");
+  };
+  const deleteFile = (index: number) => {
+    if (index === 0 || !files[index]) return;   // the first file (the program's Main) stays
+    const gone = files[index];
+    setUndo({ source, stdin, files: plain(), what: "حذف " + gone.name });
+    setFiles(fs => {
+      const left = fs.filter(f => f.id !== gone.id);
+      return left.length === 1 ? [{ ...left[0], name: MAIN_FILE }] : left;   // one file again: the program, as before
+    });
+    setFileBreaks(b => { const { [gone.id]: _, ...rest } = b; return rest; });
+    setActive(a => (a >= index ? Math.max(0, a - 1) : a)); setRenaming(null);
+    setTabsNote("حُذف الملف " + gone.name + ".");
+  };
+  const undoReplace = () => {
+    if (!undo) return;
+    setProgram(undo); setStdin(undo.stdin); setFilesNote("تراجعتَ عن " + undo.what + "."); setTabsNote(""); setUndo(null);
+    if (undo.what === "فتح مثال الكتاب") setExample(null);
+  };
+  const resetTemplate = () => {
+    if (multi) replaceProgram({ source: STARTER, stdin }, "إعادة القالب", "أُعيد القالب: ملف واحد، Program.cs.");
+    else changeSource(STARTER);
+  };
+  /** «حفظ ملف ‎.cs»: the program (one file), or the OPEN file under its own name. */
+  const saveOpenFile = () => {
+    if (!multi) { downloadCs(source, csFileName()); setFilesNote("حُفظ البرنامج ملفًا باسم Program.cs (في مجلد التنزيلات عادةً)."); return; }
+    const f = files[active];
+    downloadCs(f.source, f.name); setFilesNote("حُفظ الملف " + f.name + " (في مجلد التنزيلات عادةً).");
+  };
+  /** Several .cs files chosen at once (the studio): one program of them — the file with `Main` first — once undoable. */
+  const openFiles = async (list: File[]) => {
+    if (list.length <= 1) { await openFile(list[0]); return; }
+    if (list.length > PROJECT_FILES_MAX) { setFilesNote("اختر " + PROJECT_FILES_MAX + " ملفات على الأكثر."); return; }
+    const read: CsFile[] = [];
+    for (const file of list) {
+      const opened = await readCsFile(file);
+      if (!opened.ok) { setFilesNote("تعذّر فتح " + file.name + (opened.reason === "type" ? ": ليس ملف C# (‎.cs)." : opened.reason === "size" ? ": أكبر مما يتسع له المحرر." : ": ليس نصًا.")); return; }
+      const name = asFileName(file.name.replace(/\.txt$/i, ""));
+      read.push({ name: name && checkFileName(name, read.map(r => r.name)) === "ok" ? name : newFileName(read), source: opened.text });
+    }
+    const main = Math.max(0, read.findIndex(f => /\bstatic\s+(?:async\s+)?\S+\s+Main\s*\(/.test(f.source)));
+    const ordered = [read[main], ...read.filter((_, i) => i !== main)];
+    if (utf8ByteLength(joinProject(ordered).source) > SOURCE_MAX_BYTES) { setFilesNote("الملفات معًا أكبر مما يتسع له المحرر (16 كيلوبايت)."); return; }
+    replaceProgram({ source: joinProject(ordered).source, stdin, files: ordered }, "فتح الملفات", "فُتحت " + ordered.length + " ملفات في برنامج واحد.");
+  };
   const filesBody = draftKey && (
     <>
       <p className="stt-hint">يُحفظ البرنامج ومدخلاته على هذا الجهاز تلقائيًا أثناء الكتابة، ولا يُرسل إلى أي مكان. على جهاز مشترك امسح المسودّة قبل أن تغادر.</p>
       <div className="stt-row stt-cs-actions">
-        <button type="button" className="stt-btn" onClick={() => { downloadCs(source, csFileName()); setFilesNote("حُفظ البرنامج ملفًا باسم Program.cs (في مجلد التنزيلات عادةً)."); }} disabled={!source.trim()}>حفظ ملف ‎.cs</button>
-        <button type="button" className="stt-btn" onClick={() => fileInput.current?.click()}>فتح ملف ‎.cs</button>
-        <input ref={fileInput} type="file" accept=".cs,.txt,text/plain" hidden data-testid="csharp-file-input"
-          onChange={e => { void openFile(e.target.files?.[0]); e.target.value = ""; }} />
+        <button type="button" className="stt-btn" onClick={saveOpenFile} disabled={!source.trim()}>حفظ ملف ‎.cs</button>
+        <button type="button" className="stt-btn" onClick={() => fileInput.current?.click()}>{studio ? "فتح ملفات ‎.cs" : "فتح ملف ‎.cs"}</button>
+        <input ref={fileInput} type="file" accept=".cs,.txt,text/plain" hidden data-testid="csharp-file-input" multiple={studio}
+          onChange={e => { void openFiles(Array.from(e.target.files ?? [])); e.target.value = ""; }} />
         <button type="button" className="stt-btn" onClick={() => { clearDraft(draftKey); replaceProgram({ source: STARTER, stdin: "" }, "مسح المسودّة", "مُسحت المسودّة من هذا الجهاز."); }}
           disabled={source === STARTER && !stdin}>مسح المسودّة</button>
-        {undo && <button type="button" className="stt-btn" onClick={() => { changeSource(undo.source); setStdin(undo.stdin); setFilesNote("تراجعتَ عن " + undo.what + "."); setUndo(null); if (undo.what === "فتح مثال الكتاب") setExample(null); }}>تراجع عن {undo.what}</button>}
+        {undo && <button type="button" className="stt-btn" onClick={undoReplace}>تراجع عن {undo.what}</button>}
       </div>
       <div className="stt-row stt-cs-actions">
         <label className="stt-cs-field stt-cs-name">
@@ -280,7 +390,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
           {examples.map(e => (
             <li key={e.name}>
               <bdi className="stt-cs-example-name">{e.name}</bdi>
-              <button type="button" className="stt-btn" onClick={() => replaceProgram({ source: e.source, stdin: e.stdin }, "فتح «" + e.name + "»", "فُتح «" + e.name + "».")}>افتح</button>
+              <button type="button" className="stt-btn" onClick={() => replaceProgram({ source: e.source, stdin: e.stdin, files: e.files }, "فتح «" + e.name + "»", "فُتح «" + e.name + "».")}>افتح</button>
               <button type="button" className="stt-btn" onClick={() => dropExample(e.name)} aria-label={"احذف «" + e.name + "»"}>احذف</button>
             </li>
           ))}
@@ -289,7 +399,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
       <p className="stt-hint" role="status" data-testid="csharp-files-note">{filesNote}</p>
     </>
   );
-  const files = draftKey && (
+  const filesPanel = draftKey && (
     <details className="stt-cs-files" data-testid="csharp-files">
       <summary>الملفات والمسودّة <small>(على هذا الجهاز فقط)</small></summary>
       {filesBody}
@@ -297,25 +407,46 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
   );
   // CE3 — the program's margin (only where a visual run exists) and its keys (only where running is allowed)
   const canTrace = !!runner?.trace;
-  const toggleLine = useCallback((line: number) => setBreakpoints(b => { const n = new Set(b); if (n.has(line)) n.delete(line); else n.add(line); return n; }), []);
-  const current = showing && !stale ? shownLine : null;
-  const lineMarks = useMemo<LineMarks | undefined>(() => (canTrace ? { breakpoints, current, onToggle: toggleLine } : undefined), [canTrace, breakpoints, current, toggleLine]);
+  // CE10: the open file's margin — its own breakpoints, and the player's line when it is in this file
+  const activeId = files[active].id;
+  const toggleLine = useCallback((line: number) => setFileBreaks(b => {
+    const n = new Set(b[activeId] ?? NO_LINES);
+    if (n.has(line)) n.delete(line); else n.add(line);
+    return { ...b, [activeId]: n };
+  }), [activeId]);
+  const shownAt = showing && !stale && shownLine ? originOf(joined, shownLine) : null;
+  const current = shownAt && shownAt.file === active ? shownAt.line : null;
+  const activeBreaks = fileBreaks[activeId] ?? NO_LINES;
+  const lineMarks = useMemo<LineMarks | undefined>(() => (canTrace ? { breakpoints: activeBreaks, current, onToggle: toggleLine } : undefined), [canTrace, activeBreaks, current, toggleLine]);
+  // …and the player walking into another file opens that file's tab (once per file it enters: a tab chosen by hand stays chosen)
+  const shownFile = shownAt?.file ?? null;
+  const [followed, setFollowed] = useState<number | null>(null);
+  if (shownFile !== followed) { setFollowed(shownFile); if (shownFile !== null && shownFile !== active) setActive(shownFile); }
   const ready = availability === "up" && state.kind !== "running" && !!source.trim();
   // CE2 — the compiler's messages about this program, placed; marked in it only while it is the program that was run
   const notCompiled = state.kind === "done" && state.result.status === "compile-error" ? state.result.stderr
     : traced?.result.status === "compile-error" ? traced.result.stderr : "";
   const messages = useMemo(() => compilerMessagesOf(notCompiled), [notCompiled]);
   const sameProgram = ranSource === source;
-  const errors = useMemo<EditorPlace[]>(() => (sameProgram ? messages.map(m => ({ line: m.line, column: m.column })) : []), [sameProgram, messages]);
-  const goTo = (m: EditorPlace) => { setEditorOpen(true); setReveal(r => ({ line: m.line, column: m.column, id: (r?.id ?? 0) + 1 })); };
+  // CE10: each message placed in its file (one file: the place as the compiler gave it)
+  const placed = useMemo(() => messages.map(m => ({ ...m, at: originOf(joined, m.line) })), [messages, joined]);
+  const errors = useMemo<EditorPlace[]>(() => (sameProgram ? placed.flatMap(m => (m.at && m.at.file === active ? [{ line: m.at.line, column: m.column }] : [])) : []), [sameProgram, placed, active]);
+  const reveals = useRef(0);
+  const goTo = (m: (typeof placed)[number]) => {
+    setEditorOpen(true);
+    if (!m.at) return;
+    setActive(m.at.file);
+    setReveal({ line: m.at.line, column: m.column, id: ++reveals.current });
+  };
+  const placesOf = (text: string) => relabelPlaces(text, joined, files);   // «Program.cs(40,9)» said as «Student.cs(4,9)»
   const messageList = messages.length > 0 && (
     <div className="stt-cs-diags" data-testid="csharp-diagnostics">
       <p className="stt-hint">{sameProgram ? "اضغط رسالة لتنتقل إلى مكانها في الكود:" : "عدّلتَ البرنامج بعد التشغيل، فقد تكون الأماكن تحرّكت. اضغط رسالة لتنتقل إلى مكانها:"}</p>
       <ol className="stt-cs-diag-list">
-        {messages.map((m, i) => (
+        {placed.map((m, i) => (
           <li key={i}>
             <button type="button" className="stt-cs-diag" onClick={() => goTo(m)}>
-              <span className="stt-cs-diag-at">السطر {m.line}، العمود {m.column}</span> <bdi dir="ltr" className="stt-cs-diag-msg">{m.message}</bdi> <code dir="ltr">{m.code}</code>
+              <span className="stt-cs-diag-at">{multi && m.at ? <><bdi dir="ltr">{files[m.at.file].name}</bdi>: </> : null}السطر {m.at?.line ?? m.line}، العمود {m.column}</span> <bdi dir="ltr" className="stt-cs-diag-msg">{m.message}</bdi> <code dir="ltr">{m.code}</code>
             </button>
           </li>
         ))}
@@ -378,8 +509,10 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
       {example.source === source ? "مثال من الكتاب: نسخة تعمل عليها، والكتاب لا يتغيّر." : "مثال من الكتاب، عدّلتَه: الكتاب لا يتغيّر."}
     </p>
   );
-  const editor = (
-    <CodingEditor value={source} onChange={v => { changeSource(v); setCopied(""); }} language="csharp" label="كود C#" maxBytes={SOURCE_MAX_BYTES} minRows={full ? 24 : 10}
+  const open = files[active];
+  const editor = (   // CE10: the open file's editor (a new one for each file: its own undo history)
+    <CodingEditor key={open.id} value={open.source} onChange={v => { editFile(active, v); setCopied(""); }} language="csharp" label={multi ? "كود C# — " + open.name : "كود C#"}
+      maxBytes={multi ? Math.max(0, SOURCE_MAX_BYTES - (utf8ByteLength(source) - utf8ByteLength(open.source))) : SOURCE_MAX_BYTES} minRows={full ? 24 : 10}
       onRun={onRunKey} lineMarks={lineMarks} errors={canRun ? errors : undefined} reveal={reveal ?? undefined}
       {...(studio ? { layout: "fill" as const, preferences: studioEditorPrefs } : {})} />
   );
@@ -444,7 +577,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
       {traced.result.clipped && <p className="stt-hint" role="note" data-testid="csharp-trace-clipped">بعض القيم أو المباني أكبر من أن تُرسم كاملة، فعُرض أولها.</p>}
       {traced.result.trace && (
         <Suspense fallback={<p className="stt-hint" role="status">جارٍ تجهيز العرض…</p>}>
-          <LabTraceView trace={traced.result.trace} epoch={traced.epoch} dock={dock} stale={stale} onRerun={traceRun} stderr={traced.result.stderr}
+          <LabTraceView trace={traced.result.trace} epoch={traced.epoch} dock={dock} stale={stale} onRerun={traceRun} stderr={placesOf(traced.result.stderr)}
             breakpoints={breakpoints} onBreakpoints={setBreakpoints} onLine={setShownLine} tableSpecs={tableSpecs} compact={studio}
             retrace={(options, signal) => runner!.trace!(traced.source, traced.stdin, signal, { ...options, watch: watchOf(tableSpecs.specs) })} />
         </Suspense>
@@ -452,7 +585,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
       {traced.result.stderr && (traced.result.status === "compile-error" || traced.result.status === "runtime-error" || traced.result.status === "trace-unsupported") && <>
         <p className="stt-cs-label">{traced.result.status === "compile-error" ? "رسالة المترجم" : "رسالة الخطأ"}</p>
         {traced.result.status === "compile-error" && messageList}
-        <pre className="stt-cs-out is-error" dir="ltr" tabIndex={0} role="region" aria-label="رسالة الخطأ" data-testid="csharp-errors">{traced.result.stderr}</pre>
+        <pre className="stt-cs-out is-error" dir="ltr" tabIndex={0} role="region" aria-label="رسالة الخطأ" data-testid="csharp-errors">{placesOf(traced.result.stderr)}</pre>
       </>}
     </div>
   );
@@ -465,7 +598,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
       {result.stderr && <>
         <p className="stt-cs-label">{errLabel}</p>
         {result.status === "compile-error" && messageList}
-        <pre className="stt-cs-out is-error" dir="ltr" tabIndex={0} role="region" aria-label={errLabel} data-testid="csharp-errors">{result.stderr}</pre>
+        <pre className="stt-cs-out is-error" dir="ltr" tabIndex={0} role="region" aria-label={errLabel} data-testid="csharp-errors">{placesOf(result.stderr)}</pre>
       </>}
     </div>
   );
@@ -493,6 +626,15 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
       e.preventDefault(); choose(next);
       (e.currentTarget.querySelector("#" + CSS.escape(programId + "-tab-" + next)) as HTMLElement | null)?.focus();
     };
+    const fileKeys = (e: ReactKeyboardEvent<HTMLDivElement>) => {   // the file tabs: arrows move between them (in the reading direction)
+      const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
+      const step = e.key === "ArrowLeft" ? (rtl ? 1 : -1) : e.key === "ArrowRight" ? (rtl ? -1 : 1) : 0;
+      if (!step || !(e.target instanceof HTMLButtonElement)) return;
+      e.preventDefault();
+      const next = (active + step + files.length) % files.length;
+      setActive(next);
+      (e.currentTarget.querySelector("#" + CSS.escape(programId + "-file-" + files[next].id)) as HTMLElement | null)?.focus();
+    };
     const pane = (id: StudioPanel, body: ReactNode) => (
       <div role="tabpanel" id={programId + "-pane-" + id} aria-labelledby={programId + "-tab-" + id} className={"stt-cs-pane-body is-" + id} hidden={panel !== id} data-testid={"csharp-pane-" + id}>{body}</div>
     );
@@ -508,9 +650,9 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
                 title="يشغّل البرنامج خطوة خطوة ويرسم المباني والمتغيّرات (Ctrl+Shift+Enter)" data-testid="csharp-bar-trace"><span aria-hidden="true">⎇</span> تشغيل مرئي</button>
             )}
             {draftKey && <button type="button" className="stt-btn" aria-pressed={panel === "files"} onClick={() => choose(panel === "files" ? "output" : "files")} data-testid="csharp-my-programs">برامجي</button>}
-            {draftKey && <button type="button" className="stt-btn" onClick={() => { downloadCs(source, csFileName()); setFilesNote("حُفظ البرنامج ملفًا باسم Program.cs (في مجلد التنزيلات عادةً)."); }} disabled={!source.trim()} title="يحفظ البرنامج ملفًا باسم Program.cs على هذا الجهاز">حفظ ملف ‎.cs</button>}
+            {draftKey && <button type="button" className="stt-btn" onClick={saveOpenFile} disabled={!source.trim()} title={multi ? "يحفظ الملف المفتوح " + open.name + " على هذا الجهاز" : "يحفظ البرنامج ملفًا باسم Program.cs على هذا الجهاز"}>حفظ ملف ‎.cs</button>}
             <button type="button" className="stt-btn" onClick={copy} disabled={!source.trim()}>نسخ الكود</button>
-            <button type="button" className="stt-btn" onClick={() => { changeSource(STARTER); }} disabled={source === STARTER}>إعادة القالب</button>
+            <button type="button" className="stt-btn" onClick={resetTemplate} disabled={source === STARTER}>إعادة القالب</button>
           </div>
           <div className="stt-cs-bar-group">
             <label className="stt-cs-bar-field">
@@ -535,7 +677,24 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
         {exampleNote}
         <div ref={splitBox} className="stt-cs-split" style={{ "--stt-cs-split": prefs.split + "%" } as CSSProperties}>
           <section className="stt-cs-code" aria-label="البرنامج">
-            <div className="stt-cs-tabs"><span className="stt-cs-file-tab" dir="ltr">Program.cs</span></div>
+            <div className="stt-cs-tabs">
+              <div role="tablist" aria-label="ملفات البرنامج" className="stt-cs-file-tabs" onKeyDown={fileKeys}>
+                {files.map((f, i) => (renaming?.id === f.id
+                  ? <input key={f.id} className="stt-cs-file-rename" dir="ltr" lang="en" spellCheck={false} autoFocus aria-label={"اسم جديد للملف " + f.name}
+                      value={renaming.text} maxLength={FILE_NAME_MAX + 3} onChange={e => setRenaming({ id: f.id, text: e.target.value })} onBlur={() => renameFile(f.id, renaming.text)}
+                      onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); renameFile(f.id, renaming.text); } else if (e.key === "Escape") { e.preventDefault(); setRenaming(null); } }} />
+                  : <button key={f.id} type="button" role="tab" aria-selected={i === active} tabIndex={i === active ? 0 : -1} id={programId + "-file-" + f.id} aria-controls={programId}
+                      className={"stt-cs-file-tab" + (i === active ? " is-active" : "")} dir="ltr" onClick={() => { setActive(i); setRenaming(null); }}
+                      onDoubleClick={() => { if (i > 0) setRenaming({ id: f.id, text: f.name }); }} title={i > 0 ? "اضغط مرتين لتغيير الاسم" : undefined}>{f.name}</button>))}
+              </div>
+              {active > 0 && !renaming && <>
+                <button type="button" className="stt-cs-file-act" onClick={() => setRenaming({ id: open.id, text: open.name })} aria-label={"غيّر اسم الملف " + open.name} title="تغيير الاسم">✎</button>
+                <button type="button" className="stt-cs-file-act" onClick={() => deleteFile(active)} aria-label={"احذف الملف " + open.name} title="حذف الملف">×</button>
+              </>}
+              {files.length < PROJECT_FILES_MAX && <button type="button" className="stt-cs-file-act" onClick={addFile} aria-label="أضف ملفًا" title="ملف جديد (صنف في ملف خاص به)" data-testid="csharp-add-file">+</button>}
+              <span className="stt-cs-tabs-note" role="status" data-testid="csharp-tabs-note">{tabsNote}</span>
+              {undo && (undo.what.startsWith("حذف ") || undo.what === "إعادة القالب") && <button type="button" className="stt-btn stt-cs-file-undo" onClick={undoReplace}>تراجع عن {undo.what}</button>}
+            </div>
             <div id={programId} className="stt-cs-program" data-testid="csharp-editor-program">{editor}</div>
           </section>
           <div className="stt-cs-splitter" role="separator" aria-orientation="vertical" aria-label="الحدّ بين البرنامج واللوحة" tabIndex={0}
@@ -553,7 +712,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
                 </div>
               )}
               {state.kind === "idle" && availability !== "down" && <p className="stt-hint">اضغط «تشغيل» (أو Ctrl+Enter) ليظهر هنا ما يطبعه البرنامج.</p>}
-              {result && <p className="stt-cs-term-file">تشغيل الملف: <bdi dir="ltr">Program.cs</bdi></p>}
+              {result && <p className="stt-cs-term-file">{multi ? "تشغيل البرنامج: " : "تشغيل الملف: "}<bdi dir="ltr">{multi ? files.map(f => f.name).join("، ") : "Program.cs"}</bdi></p>}
               {download}{timing}{inputNotes}
               {traced && <p className="stt-hint">سُجّل التشغيل خطوة خطوة: شاهده في «تشغيل مرئي».</p>}
               {resultBlock}
@@ -610,7 +769,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
         <button type="button" className="stt-btn" onClick={copy} disabled={!source.trim()}>نسخ الكود</button>
         <span className="stt-hint" role="status" data-testid="csharp-copy-status">{copied === "ok" ? "نُسخ الكود. الصقه في مكان الإجابة (Ctrl+V)." : copied === "failed" ? "تعذّر النسخ تلقائيًا؛ حدّد الكود وانسخه بـ Ctrl+C." : ""}</span>
       </div>
-      {files}
+      {filesPanel}
       {canRun && availability === "down" ? (
         <div className="stt-row stt-cs-actions">
           <p className="stt-hint" role="note" data-testid="csharp-runner-down">تشغيل الكود متوقف حاليًا؛ يمكنك الكتابة في المحرر فقط.</p>
@@ -633,7 +792,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
               <button type="button" className="stt-btn is-stop" onClick={stop} data-testid="csharp-stop" title="يوقف البرنامج الآن، مثل حلقة لا تنتهي">إيقاف</button>
             )}
             <button type="button" className="stt-btn" onClick={() => { ctrl.current?.abort(); dispatch({ type: "clear" }); }} disabled={state.kind === "idle"}>مسح الناتج</button>
-            <button type="button" className="stt-btn" onClick={() => { changeSource(STARTER); }} disabled={source === STARTER}>إعادة القالب</button>
+            <button type="button" className="stt-btn" onClick={resetTemplate} disabled={source === STARTER}>إعادة القالب</button>
           </div>
           {showing && <div ref={setDock} className="stt-cs-dock" />}
           </div>

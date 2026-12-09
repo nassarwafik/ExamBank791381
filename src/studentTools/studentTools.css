@@ -302,8 +302,19 @@
 /* The split: [program | divider | panel | rail] from the right (RTL); the program's width is the divider's place (--stt-cs-split). */
 .stt-cs-split { flex: 1 1 auto; min-block-size: 0; display: grid; grid-template-columns: minmax(0, var(--stt-cs-split, 55%)) 6px minmax(0, 1fr) auto; }
 .stt-cs-code { display: flex; flex-direction: column; min-inline-size: 0; min-block-size: 0; background: var(--eb-surface); }
-.stt-cs-tabs { display: flex; align-items: stretch; min-block-size: 40px; background: var(--eb-surface-2); border-block-end: 1px solid var(--eb-border); }
-.stt-cs-file-tab { display: inline-flex; align-items: center; padding: 0 var(--eb-space-4); background: var(--eb-surface); color: var(--eb-text); border-inline-end: 1px solid var(--eb-border); border-block-start: 2px solid var(--eb-primary); font-size: var(--eb-fs-14); }
+.stt-cs-tabs { display: flex; align-items: stretch; flex-wrap: wrap; min-block-size: 40px; background: var(--eb-surface-2); border-block-end: 1px solid var(--eb-border); }
+/* CE10 (§20): one tab per file — the open one lit; ✎ × + beside them; a short note (and «تراجع») after them */
+.stt-cs-file-tabs { display: flex; align-items: stretch; min-inline-size: 0; overflow-x: auto; }
+.stt-cs-file-tab { display: inline-flex; align-items: center; min-block-size: 40px; padding: 0 var(--eb-space-4); margin: 0; background: transparent; color: var(--eb-text-secondary); border: 0; border-inline-end: 1px solid var(--eb-border); border-block-start: 2px solid transparent; font: inherit; font-size: var(--eb-fs-14); white-space: nowrap; cursor: pointer; }
+.stt-cs-file-tab:hover { color: var(--eb-text); }
+.stt-cs-file-tab.is-active { background: var(--eb-surface); color: var(--eb-text); border-block-start-color: var(--eb-primary); }
+.stt-cs-file-tab:focus-visible, .stt-cs-file-act:focus-visible { outline: 2px solid var(--eb-primary); outline-offset: -2px; }
+.stt-cs-file-rename { inline-size: 12rem; min-block-size: 40px; padding: 0 var(--eb-space-2); border: 2px solid var(--eb-primary); background: var(--eb-surface); color: var(--eb-text); font: inherit; font-size: var(--eb-fs-14); }
+.stt-cs-file-act { min-inline-size: 40px; min-block-size: 40px; padding: 0; border: 0; background: transparent; color: var(--eb-text-secondary); font: inherit; font-size: 1.125rem; line-height: 1; cursor: pointer; }
+.stt-cs-file-act:hover { color: var(--eb-text); background: var(--eb-surface); }
+.stt-cs-tabs-note { align-self: center; padding: 0 var(--eb-space-2); font-size: var(--eb-fs-13); color: var(--eb-text-secondary); }
+.stt-cs-tabs-note:empty { display: none; }
+.stt-cs-file-undo { align-self: center; margin-inline-start: var(--eb-space-2); }
 .stt-cs.is-studio .stt-cs-program { flex: 1 1 auto; min-block-size: 0; display: flex; flex-direction: column; }
 .stt-cs.is-studio .stt-cs-program[hidden] { display: none; }
 .stt-cs.is-studio .stt-cs-program .cx-code-editor { flex: 1 1 auto; min-block-size: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
