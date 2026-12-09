@@ -2,6 +2,8 @@
 // in the portal. The plan is WORDING ONLY: each number in it is one the server sent; these tests pin that it never invents one, never
 // writes a zero for a missing grade, and puts the most urgent step first.
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { bagrutPlan, pendingParts, standingCounts, subjectStep, type SbQuestionnaire, type SbSubject, type StudentBagrutCard } from "./studentBagrutView";
 import { BAGRUT_VIEW, STUDENT_VIEWS, studentViews, viewFromHash, viewHash, viewHeading } from "./portalViews";
 
@@ -95,5 +97,17 @@ describe("BGR19 «بجروتي+» among the portal's views", () => {
     expect(viewFromHash("#/s/bagrut", true)).toBe("today");
     expect(viewFromHash("#/s/bagrut", true, true, false)).toBe("today");
     expect(viewFromHash("#/s/bagrut", false, false, true)).toBe("bagrut");
+  });
+});
+
+describe("BGR19.1 «بجروتي+» stays green on the phone bar (owner decision 2026-12-09)", () => {
+  // The phone bar paints the OPEN item in the primary colour (.is-active). «بجروتي+» keeps its emerald accent whether it is open or not,
+  // as on the wide view bar; the open marker (top bar, bold) follows currentColor, so it is green too.
+  const css = readFileSync(path.join(process.cwd(), "src/shell/studentMobileNav.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  const rule = (selector: string) => new RegExp("(^|})\\s*" + selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*\\{([^}]*)\\}", "m").exec(css)?.[2] ?? "";
+  it("the open «بجروتي+» item is emerald, not the primary colour", () => {
+    expect(rule(".eb-sp-quicknav-item.is-emphasis.is-active")).toMatch(/color:\s*var\(--eb-book-emerald-ink\)/);
+    expect(rule(".eb-sp-quicknav-item.is-emphasis")).toMatch(/color:\s*var\(--eb-book-emerald-ink\)/);
+    expect(rule(".eb-sp-quicknav-item.is-active::before")).toMatch(/background:\s*currentColor/);
   });
 });
