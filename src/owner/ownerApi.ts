@@ -320,6 +320,9 @@ export const ownerStudentsApi = {
     call<OwnerEnrollResult>("/api/owner-classes/enroll-students", { method: "POST", token, body: { classId, userIds } }),
   unenroll: (token: string, classId: string, userId: string) =>
     call<{ ok: true; removed: boolean }>("/api/owner-classes/unenroll-student", { method: "POST", token, body: { classId, userId } }),
+  // OS1 — «تعديل الطالب»: names, identity number and (when given) a new password of ONE student on that class's roster; never a move
+  update: (token: string, classId: string, userId: string, edit: OwnerStudentEdit) =>
+    call<{ ok: true; passwordChanged: boolean; student: { userId: string; firstName: string; familyName: string; displayName: string; identityNumber: string } }>("/api/owner-classes/update-student", { method: "POST", token, body: { classId, userId, ...edit } }),
   import: (token: string, classId: string, students: OwnerStudentRow[], importId: string) =>
     call<{ ok: true; imported: number; failed: number; duplicates: number; recovered: number; credentials: OwnerCredential[]; errors: Array<OwnerStudentRow & { error: string }> }>("/api/owner-classes/import-students", { method: "POST", token, body: { classId, students, importId } })
 };
@@ -351,7 +354,11 @@ export const ownerClassCopyApi = {
 };
 
 // Tadris+ P5-B3b — one student into another teacher's class (/api/owner-classes).
-export type OwnerRosterStudent = { userId: string; displayName: string; identityNumber: string; active: boolean; archived: boolean; shared?: boolean };   // P11-A: shared = added from another class
+export type OwnerRosterStudent = {
+  userId: string; displayName: string; identityNumber: string; active: boolean; archived: boolean; shared?: boolean;   // P11-A: shared = added from another class
+  firstName?: string; familyName?: string; profileRevision?: number;   // OS1 — what «تعديل الطالب» opens with
+};
+export type OwnerStudentEdit = { firstName: string; familyName: string; identityNumber: string; password?: string; expectedProfileRevision?: number };
 export type StudentTransferPreview = { userId: string; displayName: string; archived: boolean; fromClassId: string; fromClassName: string; from: string; toClassId: string; toClassName: string; to: string; pendingGrading: number };
 export const ownerStudentTransferApi = {
   roster: (token: string, classId: string) => call<{ ok: true; classId: string; students: OwnerRosterStudent[] }>("/api/owner-classes/students?classId=" + encodeURIComponent(classId), { token }),

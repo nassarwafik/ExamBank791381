@@ -14,8 +14,8 @@ const {
   buildNewClassroomDocument, classIdForRequestKey, normalizeClassFields, updateClassLabels, changeClassLifecycle, CLASS_PREFIX
 } = require("./manage-classrooms");
 const {
-  addStudentToClass, importStudentsToClass, studentErrorReply, normalizeBulkStudents, buildImportPreview, MAX_IMPORT_ROWS
-} = require("./manage-students");   // Tadris+ P5-B4
+  addStudentToClass, importStudentsToClass, studentErrorReply, normalizeBulkStudents, buildImportPreview, MAX_IMPORT_ROWS, updateStudentProfile
+} = require("./manage-students");   // Tadris+ P5-B4 (updateStudentProfile: OS1)
 const { recordAuditEvent } = require("../lib/audit-log");
 const { previewClassTransfer, transferClass, TransferRefusal, MAX_REASON, classStudents, previewStudentTransfer, transferStudent, ownerOfStudent } = require("../lib/teacher-transfer");   // Tadris+ P5-B3a / P5-B3b
 const { isStudentSharedIn } = require("../lib/class-membership");
@@ -44,6 +44,11 @@ const { sharedClassIds } = require("../lib/class-membership");
 //                          (classId empty: into a NEW class); no write
 //   POST copy-students   { fromClassId, classId }          (P11-D) every non-archived student of that class joins this class too, with
 //                          the same account (the P11-A shared class): the source class, its teacher and its history are not touched
+//   POST update-student   { classId, userId, firstName, familyName, identityNumber, password?, expectedProfileRevision? }   (OS1)
+//                          the owner edits ONE student of that class's roster (names, identity number, and a new password when one
+//                          is given): the teacher route's own edit (manage-students.js updateStudentProfile: same validation,
+//                          identity uniqueness, per-student credential lock, login rename, QA-7 stale guard). The student stays in
+//                          their class. Recorded strictly before its first write, then in the owner audit and the teacher's log.
 //   GET  student-transfer-preview?userId=&toClassId=      what moving ONE student into another teacher's class would do
 //   POST student-transfer { userId, fromClassId, toClassId, reason? } → the student moves (D16: the new teacher sees learning
 //                          progress, not the old class's grades nor the conversation before the transfer; the former teacher keeps
@@ -68,6 +73,9 @@ const { sharedClassIds } = require("../lib/class-membership");
 // class shows at both. It is enroll-students for the whole roster, chosen by the SERVER from the source class (the roster the owner
 // sees: the home students of that class's teacher and the students added to it; archived students are not copied). Nothing of the
 // source class moves: its teacher, assignments, results and conversations stay; each teacher sees their own class's results (D16).
+// Tadris+ OS1 — «تعديل الطالب» from the owner's page: the owner changes a student's details or password (owner request 2026-12-09).
+// Only a student on the roster the owner sees for that class (its teacher's home students and the students added to it); the
+// password is never stored in plain text, never echoed back and never written to any audit (the audit says only that it changed).
 
 const reply = (status, body, extra = {}) => ({ status, headers: { ...NO_STORE, ...extra }, jsonBody: body });
 const bad = (code, error) => reply(400, { ok: false, code, error });
@@ -87,6 +95,14 @@ function ownerClassView(c) {
     status: normalizeClassStatus(c), studentCount: Array.isArray(c.studentIds) ? c.studentIds.length : 0,
     programCodes: getClassProgramCodes(c), classType: classTypeOf(c), createdAt: String(c.createdAt || ""), archivedAt: String(c.archivedAt || "")
   };
+}
+
+/** OS1 — whether `st` is on the roster the owner sees for `classroom` (the same rule as ownerRosterDocs, for one student). */
+function onOwnerRoster(st, classroom) {
+  const classId = String(classroom.classId);
+  if (!st || st.role !== "student" || typeof st.userId !== "string" || !st.userId) return false;
+  if (String(st.classId || "") === classId && ownerOfStudent(st, classroom) === classroom.ownerId) return true;
+  return isStudentSharedIn(st, classId);
 }
 
 /** The class's roster as the owner sees it: its teacher's home students, then the students ADDED to it (P11-A). */
@@ -205,7 +221,11 @@ async function handler(request, deps = {}, obs = null) {
       const allUsers = await ls(container, "platform/users/");
       // P11-A — the students ADDED to this class from another class (their account belongs to their home teacher) are marked shared
       const roster = ownerRosterDocs(allUsers, { ...current, classId })
-        .map(({ st, shared }) => ({ userId: st.userId, displayName: String(st.displayName || ""), identityNumber: String(st.identityNumber || st.code || ""), active: st.active !== false, archived: shared ? false : st.archived === true, ...(shared ? { shared: true } : {}) }))
+        .map(({ st, shared }) => ({
+          userId: st.userId, displayName: String(st.displayName || ""), identityNumber: String(st.identityNumber || st.code || ""), active: st.active !== false, archived: shared ? false : st.archived === true, ...(shared ? { shared: true } : {}),
+          // OS1 — what «تعديل الطالب» opens with (the names as stored, and the revision its save is checked against: QA-7)
+          firstName: String(st.firstName || ""), familyName: String(st.familyName || ""), profileRevision: Number.isInteger(st.profileRevision) && st.profileRevision >= 0 ? st.profileRevision : 0
+        }))
         .sort((x, y) => x.displayName.localeCompare(y.displayName, "ar"));
       return reply(200, { ok: true, classId, students: roster });
     }
@@ -361,6 +381,35 @@ async function handler(request, deps = {}, obs = null) {
           }),
           ...(r.enrolled.length ? {} : { notApplied: "nothing-enrolled" })
         };
+      });
+    }
+
+    if (action === "update-student") {
+      const classId = String(body.classId || "").trim(), userId = String(body.userId || "").trim();
+      const classroom = isSafeId(classId) ? await dl(container, CLASS_PREFIX + classId + ".json") : null;
+      if (!classroom || String(classroom.classId || classId) !== classId || !(await teacherOf(container, String(classroom.ownerId || ""), deps))) return CLASS_NOT_FOUND();
+      const STUDENT_NOT_FOUND = reply(404, { ok: false, code: "STUDENT_NOT_FOUND", error: "الطالب غير موجود." });
+      if (!isSafeId(userId)) return STUDENT_NOT_FOUND;
+      const student = await dl(container, "platform/users/" + userId + ".json");
+      if (!student || String(student.userId || userId) !== userId || !onOwnerRoster(student, { ...classroom, classId })) return STUDENT_NOT_FOUND;
+      const accountId = String(classroom.ownerId);
+      const record = resultRecorder(accountId);
+      const passwordGiven = typeof body.password === "string" && body.password !== "";
+      // the input the shared edit reads: never a class move from here (the move has its own flow), never another field
+      const input = {
+        firstName: body.firstName, familyName: body.familyName, identityNumber: body.identityNumber, password: passwordGiven ? body.password : "",
+        ...(body.expectedProfileRevision !== undefined ? { expectedProfileRevision: body.expectedProfileRevision } : {})
+      };
+      // the record names the student and the class, and whether a password was given — never a name, an identity number or a password
+      return await atWrite({ actor, action: "owner.student.update.requested", targetType: "student", targetId: userId, targetLabel: userId, details: { accountId, classId, passwordChanged: passwordGiven } }, async guarded => {
+        try {
+          const r = await updateStudentProfile(guarded, userId, student, input, { newClassId: String(student.classId || ""), actor, rec: (_c, ev) => record(ev), obs });
+          return { ...r, headers: { ...NO_STORE, ...(r.headers || {}) } };
+        } catch (e) {
+          const refused = studentErrorReply(e);
+          if (refused) return { ...refused, headers: { ...NO_STORE, ...refused.headers } };
+          throw e;
+        }
       });
     }
 

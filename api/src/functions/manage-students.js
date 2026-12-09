@@ -1052,6 +1052,221 @@ async function assertNoPendingGrading(reader, student, operation) {
   }
 }
 
+/**
+ * The edit of ONE student's profile (names, identity number, class, optional new password): the teacher route's `update`, shared
+ * with the owner's «تعديل الطالب» (owner-classes.js). The caller has already found the student, checked who may act on it and
+ * which capabilities the edit needs; everything else — validation, the identity-uniqueness check, the pending-grading guard on a
+ * move, the per-student credential lock, the identity rename of the login credential, the roster index and the audit — is here.
+ * `newClassId` is the class the student will be in (the current one for an edit that does not move); the new password is
+ * `body.password` (empty = unchanged). → the route's reply.
+ */
+async function updateStudentProfile(container, userId, student, body, { newClassId, actor, rec, obs = null }) {
+  const studentBlobName = USER_PREFIX + userId + ".json";
+  if (profileStale(student, body)) return { status: 409, jsonBody: { ok: false, code: "STUDENT_STALE", error: STUDENT_STALE } };   // QA-7 (before anything is written)
+  const newPassword = String(body?.password || "");
+  const currentNames = getStudentNames(student);
+  const firstName = cleanText(body?.firstName ?? currentNames.firstName ?? "");
+  const familyName = cleanText(body?.familyName ?? currentNames.familyName ?? "");
+  const identityNumber = normalizeIdentityNumber(
+    body?.identityNumber ??
+    body?.code ??
+    student.identityNumber ??
+    (/^\d{9}$/.test(String(student.code || "")) ? student.code : "")
+  );
+  const newCode = identityNumber;
+  if (!firstName || !familyName) {
+    return { status: 400, jsonBody: { ok: false, error: "يجب إدخال الاسم الشخصي واسم العائلة." } };
+  }
+  if (namesTooLong(firstName, familyName)) return { status: 400, jsonBody: { ok: false, error: NAME_TOO_LONG } };
+  if (!isValidIdentityNumber(identityNumber)) {
+    return { status: 400, jsonBody: { ok: false, error: "رقم الهوية يجب أن يتكوّن من 9 أرقام." } };
+  }
+  if (!newClassId) return { status: 400, jsonBody: { ok: false, error: "اختر الصف." } };
+  if (newPassword && newPassword.length < LIMITS.passwordMin) {
+    return { status: 400, jsonBody: { ok: false, error: "كلمة المرور الجديدة يجب أن تحتوي على 6 محارف على الأقل." } };
+  }
+  if (newPassword.length > LIMITS.passwordMax) return { status: 400, jsonBody: { ok: false, error: PASSWORD_TOO_LONG } };
+
+  const newClassroom = await getClassroom(container, newClassId);
+  if (!newClassroom || normalizeClassStatus(newClassroom) === "archived") {
+    return { status: 400, jsonBody: { ok: false, error: "الصف الجديد غير موجود أو مؤرشف." } };
+  }
+
+  const oldCode = String(student.code || student.identityNumber || "");
+  if (newCode !== oldCode) {
+    const duplicate = await findStudentByIdentity(container, newCode);
+    if (duplicate && String(duplicate.userId) !== userId) {
+      return { status: 409, jsonBody: { ok: false, error: "رقم الهوية مستخدم مسبقًا." } };
+    }
+  }
+  const oldClassId = String(student.classId || "");
+  // Grading safety: moving a class member out of their class hides that class's pending work (pending-grading.js).
+  if (oldClassId !== newClassId && student.archived !== true) {
+    const pending = await createPendingGradingReader(container).count(userId, oldClassId);
+    if (pending > 0) return { status: 409, jsonBody: { ok: false, code: "PENDING_GRADING", pendingCount: pending, error: pendingGradingMessage("move", pending) } };
+  }
+  const newPwHash = newPassword ? hashPassword(newPassword) : null;
+
+  // PR#67 final: the ENTIRE update mutation (student rewrite + auth-doc write, and especially the
+  // RENAME which MOVES the auth blob path) runs under the per-student credential lock so a concurrent
+  // reset/rename can never delete a newer credential or resurrect an older password across the move.
+  // ALL updates take the lock — not only those a pre-lock snapshot classified as credential-changing:
+  // that classification (newCode vs the snapshot `oldCode`) is itself stale, so a request that looked
+  // like a pure name/class edit can silently become an auth-path move after another request renames the
+  // code. The auth path is derived from the CURRENT student RE-READ INSIDE the lock — never from the
+  // pre-lock `student` snapshot. `credentialApplied` reports whether a password change actually became
+  // authoritative (a stale op → 409 below, no success/audit).
+  let updatedStudentVersion = null;
+  let credentialApplied = !newPassword;
+  const runCredentialMutation = async () => {
+    const cur = await downloadJsonOrNull(container, studentBlobName);
+    if (!cur || cur.role !== "student") return { status: 404, jsonBody: { ok: false, error: "الطالب غير موجود." } };
+    const curCode = String(cur.code || cur.identityNumber || "");
+    // Stale-snapshot gate: this request classified `newCode` against the code it read BEFORE acquiring
+    // the lock (`oldCode`). If a concurrent op changed the authoritative code while we waited for the
+    // lock, that classification is stale — refuse deterministically rather than move the auth path from
+    // outdated state (which could recreate a deleted auth blob or clobber a newer rename). Login stays
+    // consistent; the caller re-reads and retries.
+    if (studentCodeHash(curCode) !== studentCodeHash(oldCode)) {
+      return { status: 409, headers: { "Cache-Control": "no-store" }, jsonBody: { ok: false, error: "تم تعديل بيانات دخول الطالب في عملية أخرى. حدّث البيانات وأعد المحاولة." } };
+    }
+    // A concurrent MOVE (the bulk move takes no credential lock) changed the class this request was validated
+    // against: refuse instead of silently writing the old class back over it.
+    if (String(cur.classId || "") !== oldClassId) return { status: 409, jsonBody: { ok: false, error: CONCURRENT_MOVE } };
+    if (profileStale(cur, body)) return { status: 409, jsonBody: { ok: false, code: "STUDENT_STALE", error: STUDENT_STALE } };   // QA-7 (under the lock)
+    const curAuthName = AUTH_PREFIX + studentCodeHash(curCode) + ".json";
+    const curAuth = await downloadJsonOrNull(container, curAuthName);
+    if (!curAuth) return { status: 404, jsonBody: { ok: false, error: "ملف دخول الطالب غير موجود." } };
+    const authActive = cur.active !== false && cur.archived !== true;
+    const targetAuthName = AUTH_PREFIX + studentCodeHash(newCode) + ".json";
+    const rename = targetAuthName !== curAuthName;
+    const expectedVersion = normalizeAuthVersion(cur.authVersion) + (newPassword ? 1 : 0);
+
+    // RENAME ordering: the credential at the NEW path is created FIRST (create-only), so an identity that is
+    // already taken is a clean 409 with nothing changed. Only then is the student document rewritten; if that
+    // fails, the new credential is removed again (compensation), so the student document and its auth path can
+    // never disagree. Built from the CURRENT auth (re-read inside the lock: it carries any newer reset).
+    let createdAuthEtag = null;
+    let newAuthVersion = 0;
+    if (rename) {
+      newAuthVersion = Math.max(normalizeAuthVersion(curAuth.authVersion), expectedVersion);
+      const newAuthDoc = {
+        ...curAuth,
+        schemaVersion: 3,
+        codeHash: studentCodeHash(newCode),
+        active: authActive,
+        authVersion: newAuthVersion,
+        updatedAt: new Date().toISOString()
+      };
+      if (newPwHash) { newAuthDoc.salt = newPwHash.salt; newAuthDoc.passwordHash = newPwHash.passwordHash; }
+      try {
+        createdAuthEtag = await uploadJsonConditional(container, targetAuthName, newAuthDoc, null);
+      } catch (e) {
+        if (isConcurrencyConflict(e)) return { status: 409, jsonBody: { ok: false, error: "رقم الهوية مستخدم مسبقًا." } };
+        throw e;
+      }
+    }
+
+    try {
+      await mutateJsonWithRetry(container, studentBlobName, c => {
+        if (!c || c.role !== "student") throw new StudentActionError(404, "الطالب غير موجود.");
+        if (String(c.classId || "") !== oldClassId) throw new StudentActionError(409, CONCURRENT_MOVE);
+        if (profileStale(c, body)) throw new StudentActionError(409, STUDENT_STALE, "STUDENT_STALE");   // QA-7 (the committing version)
+        c.profileRevision = profileRevisionOf(c) + 1;
+        c.schemaVersion = 3;
+        c.firstName = firstName;
+        c.familyName = familyName;
+        c.displayName = firstName + " " + familyName;
+        c.identityNumber = identityNumber;
+        c.code = newCode;
+        dropSharedClass(c, newClassId);
+        c.classId = newClassId;
+        if (newPassword) c.authVersion = normalizeAuthVersion(c.authVersion) + 1;
+        updatedStudentVersion = normalizeAuthVersion(c.authVersion);
+        c.updatedAt = new Date().toISOString();
+        return c;
+      });
+    } catch (e) {
+      if (rename) { try { await deleteBlobConditional(container, targetAuthName, createdAuthEtag); } catch { /* reclaimable orphan */ } }
+      throw e;
+    }
+
+    if (!rename) {
+      await mutateJsonWithRetry(container, curAuthName, c => {
+        if (!c) throw new StudentActionError(404, "ملف دخول الطالب غير موجود.");
+        if (newPwHash) {
+          if (normalizeAuthVersion(c.authVersion) <= updatedStudentVersion) {
+            c.salt = newPwHash.salt; c.passwordHash = newPwHash.passwordHash; c.authVersion = updatedStudentVersion; credentialApplied = true;
+          } else { credentialApplied = false; } // a newer reset already won → stale
+        }
+        c.schemaVersion = 3; c.codeHash = studentCodeHash(newCode); c.active = authActive; c.updatedAt = new Date().toISOString();
+        return c;
+      });
+    } else {
+      // Login requires auth.authVersion === student.authVersion; under the lock they already agree, but a student
+      // version that advanced anyway is caught up on the new credential (never down).
+      if (normalizeAuthVersion(updatedStudentVersion) > newAuthVersion) {
+        await mutateJsonWithRetry(container, targetAuthName, c => {
+          if (!c) throw new StudentActionError(404, "ملف دخول الطالب غير موجود.");
+          c.authVersion = normalizeAuthVersion(updatedStudentVersion);
+          c.updatedAt = new Date().toISOString();
+          return c;
+        });
+      }
+      await container.getBlobClient(curAuthName).deleteIfExists();
+      if (newPwHash) credentialApplied = true;
+    }
+    return null;
+  };
+  // Every update runs under the per-student credential lock (see the note above): a pre-lock
+  // classification of "not credential-changing" is unreliable because a concurrent rename can move the
+  // auth path out from under it. Teacher profile updates are infrequent, so the lock cost is negligible.
+  const credResult = await withCredentialLock(container, userId, runCredentialMutation);
+  if (credResult && credResult.status) return credResult;
+
+  let rosterSynced = true;
+  if (oldClassId !== newClassId) {
+    // Authoritative user.classId was written above (under the credential lock); index updates are best-effort.
+    const removed = await removeFromRosterIndex(container, oldClassId, [userId], { obs, operation: "update-move" });
+    const added = student.archived !== true
+      ? await addToRosterIndex(container, newClassId, [userId], { obs, operation: "update-move" })
+      : { synced: true };
+    rosterSynced = removed.synced && added.synced;
+    await rec(container, { actor, action: "student.move", targetType: "student", targetId: userId, targetLabel: (firstName + " " + familyName).trim(), details: { fromClassId: oldClassId, toClassId: newClassId, viaProfileUpdate: true } });
+  }
+
+  // §1: a stale password change (a newer reset already owns the version) must NOT report success —
+  // no overwrite happened, so return a deterministic 409 with a generic retry message and emit no
+  // reset-password audit and no passwordChanged:true.
+  if (newPassword && !credentialApplied) {
+    return { status: 409, headers: { "Cache-Control": "no-store" }, jsonBody: { ok: false, error: "تعذّر تغيير كلمة المرور بسبب تعارض مع عملية أحدث. أعد المحاولة." } };
+  }
+  const updatedStudent = await downloadJsonOrNull(container, studentBlobName);
+  // Profile edits are audited (names / identity), never with the identity number itself.
+  const changedFields = [
+    ...(firstName !== currentNames.firstName ? ["firstName"] : []),
+    ...(familyName !== currentNames.familyName ? ["familyName"] : []),
+    ...(studentCodeHash(newCode) !== studentCodeHash(oldCode) ? ["identityNumber"] : [])
+  ];
+  if (changedFields.length) {
+    await rec(container, { actor, action: "student.update", targetType: "student", targetId: userId, targetLabel: (firstName + " " + familyName).trim(), details: { fields: changedFields } });
+  }
+  if (newPassword) {
+    await rec(container, {
+      actor,
+      action: "student.resetPassword",
+      targetType: "student",
+      targetId: userId,
+      targetLabel: (updatedStudent || student).displayName || newCode,
+      details: { viaProfileUpdate: true }
+    });
+  }
+  return {
+    status: 200,
+    jsonBody: { ok: true, student: publicStudent(updatedStudent || student), passwordChanged: !!newPassword, rosterSynced }
+  };
+}
+
 // `deps` is an optional dependency-injection seam for unit tests (production passes nothing → real
 // implementations). It does not change runtime behavior.
 async function manageStudentsHandler(request, deps = {}, obs = null) {
@@ -1206,16 +1421,6 @@ async function manageStudentsHandler(request, deps = {}, obs = null) {
         }
         if (profileStale(student, body)) return { status: 409, jsonBody: { ok: false, code: "STUDENT_STALE", error: STUDENT_STALE } };   // QA-7
 
-        const currentNames = getStudentNames(student);
-        const firstName = cleanText(body?.firstName ?? currentNames.firstName ?? "");
-        const familyName = cleanText(body?.familyName ?? currentNames.familyName ?? "");
-        const identityNumber = normalizeIdentityNumber(
-          body?.identityNumber ??
-          body?.code ??
-          student.identityNumber ??
-          (/^\d{9}$/.test(String(student.code || "")) ? student.code : "")
-        );
-        const newCode = identityNumber;
         const newClassId = String(body?.classId ?? student.classId ?? "").trim();
         if (newClassId !== String(student.classId || "") && (!isSafeId(newClassId) || !(await classOk(newClassId)))) {
           return { status: 400, jsonBody: { ok: false, error: "الصف غير موجود أو مؤرشف." } };
@@ -1233,197 +1438,7 @@ async function manageStudentsHandler(request, deps = {}, obs = null) {
           if (capabilityDenial) return capabilityDenial;
         }
 
-        if (!firstName || !familyName) {
-          return { status: 400, jsonBody: { ok: false, error: "يجب إدخال الاسم الشخصي واسم العائلة." } };
-        }
-        if (namesTooLong(firstName, familyName)) return { status: 400, jsonBody: { ok: false, error: NAME_TOO_LONG } };
-        if (!isValidIdentityNumber(identityNumber)) {
-          return { status: 400, jsonBody: { ok: false, error: "رقم الهوية يجب أن يتكوّن من 9 أرقام." } };
-        }
-        if (!newClassId) return { status: 400, jsonBody: { ok: false, error: "اختر الصف." } };
-        if (newPassword && newPassword.length < LIMITS.passwordMin) {
-          return { status: 400, jsonBody: { ok: false, error: "كلمة المرور الجديدة يجب أن تحتوي على 6 محارف على الأقل." } };
-        }
-        if (newPassword.length > LIMITS.passwordMax) return { status: 400, jsonBody: { ok: false, error: PASSWORD_TOO_LONG } };
-
-        const newClassroom = await getClassroom(container, newClassId);
-        if (!newClassroom || normalizeClassStatus(newClassroom) === "archived") {
-          return { status: 400, jsonBody: { ok: false, error: "الصف الجديد غير موجود أو مؤرشف." } };
-        }
-
-        const oldCode = String(student.code || student.identityNumber || "");
-        if (newCode !== oldCode) {
-          const duplicate = await findStudentByIdentity(container, newCode);
-          if (duplicate && String(duplicate.userId) !== userId) {
-            return { status: 409, jsonBody: { ok: false, error: "رقم الهوية مستخدم مسبقًا." } };
-          }
-        }
-        const oldClassId = String(student.classId || "");
-        // Grading safety: moving a class member out of their class hides that class's pending work (pending-grading.js).
-        if (oldClassId !== newClassId && student.archived !== true) {
-          const pending = await createPendingGradingReader(container).count(userId, oldClassId);
-          if (pending > 0) return { status: 409, jsonBody: { ok: false, code: "PENDING_GRADING", pendingCount: pending, error: pendingGradingMessage("move", pending) } };
-        }
-        const newPwHash = newPassword ? hashPassword(newPassword) : null;
-
-        // PR#67 final: the ENTIRE update mutation (student rewrite + auth-doc write, and especially the
-        // RENAME which MOVES the auth blob path) runs under the per-student credential lock so a concurrent
-        // reset/rename can never delete a newer credential or resurrect an older password across the move.
-        // ALL updates take the lock — not only those a pre-lock snapshot classified as credential-changing:
-        // that classification (newCode vs the snapshot `oldCode`) is itself stale, so a request that looked
-        // like a pure name/class edit can silently become an auth-path move after another request renames the
-        // code. The auth path is derived from the CURRENT student RE-READ INSIDE the lock — never from the
-        // pre-lock `student` snapshot. `credentialApplied` reports whether a password change actually became
-        // authoritative (a stale op → 409 below, no success/audit).
-        let updatedStudentVersion = null;
-        let credentialApplied = !newPassword;
-        const runCredentialMutation = async () => {
-          const cur = await downloadJsonOrNull(container, studentBlobName);
-          if (!cur || cur.role !== "student") return { status: 404, jsonBody: { ok: false, error: "الطالب غير موجود." } };
-          const curCode = String(cur.code || cur.identityNumber || "");
-          // Stale-snapshot gate: this request classified `newCode` against the code it read BEFORE acquiring
-          // the lock (`oldCode`). If a concurrent op changed the authoritative code while we waited for the
-          // lock, that classification is stale — refuse deterministically rather than move the auth path from
-          // outdated state (which could recreate a deleted auth blob or clobber a newer rename). Login stays
-          // consistent; the caller re-reads and retries.
-          if (studentCodeHash(curCode) !== studentCodeHash(oldCode)) {
-            return { status: 409, headers: { "Cache-Control": "no-store" }, jsonBody: { ok: false, error: "تم تعديل بيانات دخول الطالب في عملية أخرى. حدّث البيانات وأعد المحاولة." } };
-          }
-          // A concurrent MOVE (the bulk move takes no credential lock) changed the class this request was validated
-          // against: refuse instead of silently writing the old class back over it.
-          if (String(cur.classId || "") !== oldClassId) return { status: 409, jsonBody: { ok: false, error: CONCURRENT_MOVE } };
-          if (profileStale(cur, body)) return { status: 409, jsonBody: { ok: false, code: "STUDENT_STALE", error: STUDENT_STALE } };   // QA-7 (under the lock)
-          const curAuthName = AUTH_PREFIX + studentCodeHash(curCode) + ".json";
-          const curAuth = await downloadJsonOrNull(container, curAuthName);
-          if (!curAuth) return { status: 404, jsonBody: { ok: false, error: "ملف دخول الطالب غير موجود." } };
-          const authActive = cur.active !== false && cur.archived !== true;
-          const targetAuthName = AUTH_PREFIX + studentCodeHash(newCode) + ".json";
-          const rename = targetAuthName !== curAuthName;
-          const expectedVersion = normalizeAuthVersion(cur.authVersion) + (newPassword ? 1 : 0);
-
-          // RENAME ordering: the credential at the NEW path is created FIRST (create-only), so an identity that is
-          // already taken is a clean 409 with nothing changed. Only then is the student document rewritten; if that
-          // fails, the new credential is removed again (compensation), so the student document and its auth path can
-          // never disagree. Built from the CURRENT auth (re-read inside the lock: it carries any newer reset).
-          let createdAuthEtag = null;
-          let newAuthVersion = 0;
-          if (rename) {
-            newAuthVersion = Math.max(normalizeAuthVersion(curAuth.authVersion), expectedVersion);
-            const newAuthDoc = {
-              ...curAuth,
-              schemaVersion: 3,
-              codeHash: studentCodeHash(newCode),
-              active: authActive,
-              authVersion: newAuthVersion,
-              updatedAt: new Date().toISOString()
-            };
-            if (newPwHash) { newAuthDoc.salt = newPwHash.salt; newAuthDoc.passwordHash = newPwHash.passwordHash; }
-            try {
-              createdAuthEtag = await uploadJsonConditional(container, targetAuthName, newAuthDoc, null);
-            } catch (e) {
-              if (isConcurrencyConflict(e)) return { status: 409, jsonBody: { ok: false, error: "رقم الهوية مستخدم مسبقًا." } };
-              throw e;
-            }
-          }
-
-          try {
-            await mutateJsonWithRetry(container, studentBlobName, c => {
-              if (!c || c.role !== "student") throw new StudentActionError(404, "الطالب غير موجود.");
-              if (String(c.classId || "") !== oldClassId) throw new StudentActionError(409, CONCURRENT_MOVE);
-              if (profileStale(c, body)) throw new StudentActionError(409, STUDENT_STALE, "STUDENT_STALE");   // QA-7 (the committing version)
-              c.profileRevision = profileRevisionOf(c) + 1;
-              c.schemaVersion = 3;
-              c.firstName = firstName;
-              c.familyName = familyName;
-              c.displayName = firstName + " " + familyName;
-              c.identityNumber = identityNumber;
-              c.code = newCode;
-              dropSharedClass(c, newClassId);
-              c.classId = newClassId;
-              if (newPassword) c.authVersion = normalizeAuthVersion(c.authVersion) + 1;
-              updatedStudentVersion = normalizeAuthVersion(c.authVersion);
-              c.updatedAt = new Date().toISOString();
-              return c;
-            });
-          } catch (e) {
-            if (rename) { try { await deleteBlobConditional(container, targetAuthName, createdAuthEtag); } catch { /* reclaimable orphan */ } }
-            throw e;
-          }
-
-          if (!rename) {
-            await mutateJsonWithRetry(container, curAuthName, c => {
-              if (!c) throw new StudentActionError(404, "ملف دخول الطالب غير موجود.");
-              if (newPwHash) {
-                if (normalizeAuthVersion(c.authVersion) <= updatedStudentVersion) {
-                  c.salt = newPwHash.salt; c.passwordHash = newPwHash.passwordHash; c.authVersion = updatedStudentVersion; credentialApplied = true;
-                } else { credentialApplied = false; } // a newer reset already won → stale
-              }
-              c.schemaVersion = 3; c.codeHash = studentCodeHash(newCode); c.active = authActive; c.updatedAt = new Date().toISOString();
-              return c;
-            });
-          } else {
-            // Login requires auth.authVersion === student.authVersion; under the lock they already agree, but a student
-            // version that advanced anyway is caught up on the new credential (never down).
-            if (normalizeAuthVersion(updatedStudentVersion) > newAuthVersion) {
-              await mutateJsonWithRetry(container, targetAuthName, c => {
-                if (!c) throw new StudentActionError(404, "ملف دخول الطالب غير موجود.");
-                c.authVersion = normalizeAuthVersion(updatedStudentVersion);
-                c.updatedAt = new Date().toISOString();
-                return c;
-              });
-            }
-            await container.getBlobClient(curAuthName).deleteIfExists();
-            if (newPwHash) credentialApplied = true;
-          }
-          return null;
-        };
-        // Every update runs under the per-student credential lock (see the note above): a pre-lock
-        // classification of "not credential-changing" is unreliable because a concurrent rename can move the
-        // auth path out from under it. Teacher profile updates are infrequent, so the lock cost is negligible.
-        const credResult = await withCredentialLock(container, userId, runCredentialMutation);
-        if (credResult && credResult.status) return credResult;
-
-        let rosterSynced = true;
-        if (oldClassId !== newClassId) {
-          // Authoritative user.classId was written above (under the credential lock); index updates are best-effort.
-          const removed = await removeFromRosterIndex(container, oldClassId, [userId], { obs, operation: "update-move" });
-          const added = student.archived !== true
-            ? await addToRosterIndex(container, newClassId, [userId], { obs, operation: "update-move" })
-            : { synced: true };
-          rosterSynced = removed.synced && added.synced;
-          await rec(container, { actor: auth.user?.sub, action: "student.move", targetType: "student", targetId: userId, targetLabel: (firstName + " " + familyName).trim(), details: { fromClassId: oldClassId, toClassId: newClassId, viaProfileUpdate: true } });
-        }
-
-        // §1: a stale password change (a newer reset already owns the version) must NOT report success —
-        // no overwrite happened, so return a deterministic 409 with a generic retry message and emit no
-        // reset-password audit and no passwordChanged:true.
-        if (newPassword && !credentialApplied) {
-          return { status: 409, headers: { "Cache-Control": "no-store" }, jsonBody: { ok: false, error: "تعذّر تغيير كلمة المرور بسبب تعارض مع عملية أحدث. أعد المحاولة." } };
-        }
-        const updatedStudent = await downloadJsonOrNull(container, studentBlobName);
-        // Profile edits are audited (names / identity), never with the identity number itself.
-        const changedFields = [
-          ...(firstName !== currentNames.firstName ? ["firstName"] : []),
-          ...(familyName !== currentNames.familyName ? ["familyName"] : []),
-          ...(studentCodeHash(newCode) !== studentCodeHash(oldCode) ? ["identityNumber"] : [])
-        ];
-        if (changedFields.length) {
-          await rec(container, { actor: auth.user?.sub, action: "student.update", targetType: "student", targetId: userId, targetLabel: (firstName + " " + familyName).trim(), details: { fields: changedFields } });
-        }
-        if (newPassword) {
-          await rec(container, {
-            actor: auth.user?.sub,
-            action: "student.resetPassword",
-            targetType: "student",
-            targetId: userId,
-            targetLabel: (updatedStudent || student).displayName || newCode,
-            details: { viaProfileUpdate: true }
-          });
-        }
-        return {
-          status: 200,
-          jsonBody: { ok: true, student: publicStudent(updatedStudent || student), passwordChanged: !!newPassword, rosterSynced }
-        };
+        return await updateStudentProfile(container, userId, student, body, { newClassId, actor: auth.user?.sub, rec, obs });
       }
 
       if (["resetpassword", "toggleactive", "archive", "unarchive", "delete"].includes(action)) {
@@ -1628,5 +1643,5 @@ app.http("manageStudents", { methods: ["GET", "POST"], authLevel: "anonymous", r
 module.exports = {
   createStudentRecord, resetStudentPassword, buildStudentProfile, handler: manageStudentsHandler, StudentActionError,
   normalizeBulkStudents, namesFromInput, identityFromInput, normalizeIdentityNumber, isValidIdentityNumber,
-  buildImportPreview, MAX_IMPORT_ROWS, addStudentToClass, importStudentsToClass, studentErrorReply, getClassroom
+  buildImportPreview, MAX_IMPORT_ROWS, addStudentToClass, importStudentsToClass, studentErrorReply, getClassroom, updateStudentProfile
 };

@@ -25,6 +25,10 @@ const BASE = ["classes.class.view", ...STUDENT_CARE, ...LEARNING, "reports.widge
 // version never changes; the owner grants the module per teacher (or, from BGR3, through the module's own presets).
 const BAGRUT = TEACHER_CAPABILITIES.filter(c => c.startsWith("bagrut."));
 const BAGRUT_BASE = ["classes.class.view", "students.student.view", ...APPEARANCE, "audit.self.view"];
+// OS1 (owner request 2026-12-09) — a homeroom teacher cares for the students of their own class as an ordinary teacher does: add and
+// import them, edit their details, set a new password, deactivate, archive and restore. Permanent deletion stays out (owner decision
+// D18: no preset holds students.student.delete; the owner grants it explicitly). Listed BY NAME like every module preset.
+const HOMEROOM_STUDENT_CARE = [...STUDENT_CARE, "students.student.import"];
 // TV1 — the «تطوعي+» capabilities are excluded from every teaching preset for the same reason (docs/enterprise-volunteer-tv-plan.md
 // §5.2): full-teaching is «every teacher capability but these», so a new volunteer.* capability would otherwise enter every teacher's
 // access silently. The module has its own presets below, listed BY NAME.
@@ -65,7 +69,14 @@ const DEFINITIONS = [
   { id: "volunteer-officer", version: 1, label: "مسؤول التطوع (تطوعي+)", description: "إدارة مركز التطوع في المدرسة: الأماكن ورموز المشرفين، طلبات الطلاب، اعتماد الساعات، سياسة الساعات والنماذج والمشاريع، التقارير وتقرير الوزارة. يتطلب التحقق بخطوتين.",
     capabilities: [...BAGRUT_BASE, "volunteer.center.view", "volunteer.places.manage", "volunteer.applications.decide", "volunteer.sessions.verify", "volunteer.policy.manage", "volunteer.reports.view", "volunteer.reports.ministry"] },
   { id: "volunteer-homeroom", version: 1, label: "مربّي صف (تطوعي+)", description: "متابعة تطوع طلاب صفه: ساعاتهم ولقاءاتهم وكشوفهم، وتقييم تأملاتهم، وإقرار لقاءات المشاريع التي يشرف عليها.",
-    capabilities: [...BAGRUT_BASE, "volunteer.center.view", "volunteer.reflections.evaluate", "volunteer.reports.view", "volunteer.sessions.attest"] }
+    capabilities: [...BAGRUT_BASE, "volunteer.center.view", "volunteer.reflections.evaluate", "volunteer.reports.view", "volunteer.sessions.attest"] },
+  // OS1 — the homeroom teacher's presets, a NEW version each with the care of their class's students (HOMEROOM_STUDENT_CARE above).
+  // The earlier versions stay exactly as published: a teacher on one keeps it until the owner moves the account (one click on the
+  // teacher's page, «تغيير الصلاحيات»).
+  { id: "bagrut-homeroom-teacher", version: 3, label: "مربّي صف (بجروتي+) مع التقارير وإدارة الطلاب", description: "متابعة استحقاق البجروت لطلاب صفه التربوي: إدخال العلامات وتعديلها وسجل تغييراتها، وتقارير الصف وطباعة بطاقات الطلاب، وإدارة طلاب صفه كالمعلم: الإضافة والاستيراد والتعديل وكلمة المرور والتعطيل والأرشفة والاستعادة.",
+    capabilities: [...BAGRUT_BASE, ...HOMEROOM_STUDENT_CARE, "bagrut.grades.view", "bagrut.grades.edit", "bagrut.history.view", "bagrut.reports.view"] },
+  { id: "volunteer-homeroom", version: 2, label: "مربّي صف (تطوعي+) مع إدارة الطلاب", description: "متابعة تطوع طلاب صفه: ساعاتهم ولقاءاتهم وكشوفهم، وتقييم تأملاتهم، وإقرار لقاءات المشاريع التي يشرف عليها، وإدارة طلاب صفه كالمعلم: الإضافة والاستيراد والتعديل وكلمة المرور والتعطيل والأرشفة والاستعادة.",
+    capabilities: [...BAGRUT_BASE, ...HOMEROOM_STUDENT_CARE, "volunteer.center.view", "volunteer.reflections.evaluate", "volunteer.reports.view", "volunteer.sessions.attest"] }
 ];
 
 const PRESETS = Object.freeze(DEFINITIONS.map(p => Object.freeze({ ...p, capabilities: Object.freeze([...new Set(p.capabilities)]) })));

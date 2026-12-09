@@ -16,6 +16,8 @@ import {
  * listed too. Such a student is not moved from here (the move is made from the home class) — the owner may REMOVE the student from
  * this class; the server refuses while work in this class awaits its teacher.
  * Tadris+ P11-B — «الاطلاع على المحادثة» on a shared student reads the conversation with THIS class's teacher (a separate one).
+ * Tadris+ OS1 — «تعديل» (owner request 2026-12-09): the owner changes a student's names, identity number or password. The server
+ * edits with the teacher's own edit (same checks) and keeps the student in their class; an empty password leaves it as it is.
  */
 
 type Send = <T>(call: () => Promise<ApiResult<T>>, onOk: (data: T) => void) => Promise<void>;
@@ -29,6 +31,7 @@ export default function OwnerClassRoster({ token, classId, className, ownerAccou
   const [moving, setMoving] = useState<OwnerRosterStudent | null>(null);
   const [reading, setReading] = useState<OwnerRosterStudent | null>(null);   // P7-B1 — D14
   const [removing, setRemoving] = useState<OwnerRosterStudent | null>(null);   // P11-A
+  const [editing, setEditing] = useState<OwnerRosterStudent | null>(null);   // OS1
   const remove = (st: OwnerRosterStudent) => void send(() => ownerStudentsApi.unenroll(token, classId, st.userId),
     () => { setRemoving(null); setNonce(n => n + 1); onChanged("أُزيل الطالب " + st.displayName + " من «" + className + "». حسابه وصفه الأول كما هما."); });
 
@@ -56,9 +59,14 @@ export default function OwnerClassRoster({ token, classId, className, ownerAccou
                   <button type="button" className="eb-owner-secondary" onClick={() => setRemoving(null)}>إلغاء</button>
                 </span>
               )}
+              {editing?.userId === st.userId ? null : <><button type="button" className="eb-owner-secondary" disabled={busy} onClick={() => setEditing(st)}>تعديل</button>{" "}</>}
               {st.shared || moving?.userId === st.userId ? null : <button type="button" className="eb-owner-secondary" disabled={busy} onClick={() => setMoving(st)}>نقل إلى معلم آخر</button>}
               {reading?.userId === st.userId ? null : <>{" "}<button type="button" className="eb-owner-secondary" disabled={busy} onClick={() => setReading(st)}>الاطلاع على المحادثة</button></>}
               {reading?.userId === st.userId && <OwnerConversation token={token} studentId={st.userId} studentName={st.displayName} busy={busy} send={send} onClose={() => setReading(null)} conversation={st.shared ? classId : undefined} />}
+              {editing?.userId === st.userId && (
+                <StudentEdit token={token} student={st} classId={classId} busy={busy} send={send}
+                  onCancel={() => setEditing(null)} onDone={text => { setEditing(null); setNonce(n => n + 1); onChanged(text); }} />
+              )}
               {moving?.userId === st.userId && (
                 <StudentTransfer token={token} student={st} fromClassId={classId} ownerAccountId={ownerAccountId} busy={busy} send={send}
                   onCancel={() => setMoving(null)} onDone={text => { setMoving(null); setNonce(n => n + 1); onChanged(text); }} />
@@ -67,6 +75,71 @@ export default function OwnerClassRoster({ token, classId, className, ownerAccou
           ))}
         </ul>
       )}
+    </div>
+  );
+}
+
+/** The stored names, or (an older document with the display name only) its first word and the rest. */
+function namesOf(st: OwnerRosterStudent): { firstName: string; familyName: string } {
+  if (st.firstName || st.familyName) return { firstName: st.firstName || "", familyName: st.familyName || "" };
+  const parts = st.displayName.trim().split(/\s+/);
+  return { firstName: parts[0] || "", familyName: parts.slice(1).join(" ") };
+}
+
+/** A password the owner can read out to the student: 10 characters without look-alikes (0/O, 1/l/I). */
+function suggestPassword(): string {
+  const alphabet = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const bytes = new Uint8Array(10);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, b => alphabet[b % alphabet.length]).join("");
+}
+
+/** OS1 — «تعديل الطالب»: the owner's form for ONE student (names, identity number, an optional new password). */
+function StudentEdit({ token, student, classId, busy, send, onCancel, onDone }: {
+  token: string; student: OwnerRosterStudent; classId: string; busy: boolean; send: Send; onCancel: () => void; onDone: (text: string) => void;
+}) {
+  const initial = namesOf(student);
+  const [firstName, setFirstName] = useState(initial.firstName);
+  const [familyName, setFamilyName] = useState(initial.familyName);
+  const [identityNumber, setIdentityNumber] = useState(student.identityNumber);
+  const [password, setPassword] = useState("");
+  const [shown, setShown] = useState(false);
+  const [error, setError] = useState("");
+  const save = () => {
+    const first = firstName.trim(), family = familyName.trim(), identity = identityNumber.trim();
+    if (!first || !family) { setError("يجب إدخال الاسم الشخصي واسم العائلة."); return; }
+    if (!/^\d{9}$/.test(identity)) { setError("رقم الهوية يجب أن يتكوّن من 9 أرقام."); return; }
+    if (password && password.length < 6) { setError("كلمة المرور الجديدة يجب أن تحتوي على 6 محارف على الأقل."); return; }
+    setError("");
+    void send(() => ownerStudentsApi.update(token, classId, student.userId, {
+      firstName: first, familyName: family, identityNumber: identity, ...(password ? { password } : {}),
+      ...(typeof student.profileRevision === "number" ? { expectedProfileRevision: student.profileRevision } : {})
+    }), data => onDone("حُفظت بيانات الطالب " + data.student.displayName + (data.passwordChanged ? "، وكلمة المرور الجديدة تعمل من الآن (القديمة لم تعد تعمل)." : ".")));
+  };
+  return (
+    <div className="eb-owner-confirm" role="group" aria-label={"تعديل " + student.displayName}>
+      <label className="auth-field"><span>الاسم الشخصي</span>
+        <div className="auth-input"><input type="text" value={firstName} maxLength={60} autoComplete="off" onChange={e => setFirstName(e.target.value)} /></div>
+      </label>
+      <label className="auth-field"><span>اسم العائلة</span>
+        <div className="auth-input"><input type="text" value={familyName} maxLength={60} autoComplete="off" onChange={e => setFamilyName(e.target.value)} /></div>
+      </label>
+      <label className="auth-field"><span>رقم الهوية (يدخل به الطالب)</span>
+        <div className="auth-input"><input type="text" value={identityNumber} maxLength={9} inputMode="numeric" dir="ltr" autoComplete="off" onChange={e => setIdentityNumber(e.target.value)} /></div>
+      </label>
+      <label className="auth-field"><span>كلمة مرور جديدة (اتركها فارغة للإبقاء على الحالية)</span>
+        <div className="auth-input"><input type={shown ? "text" : "password"} value={password} maxLength={128} dir="ltr" autoComplete="new-password" onChange={e => setPassword(e.target.value)} /></div>
+      </label>
+      <div className="eb-owner-actions">
+        <button type="button" className="eb-owner-secondary" aria-pressed={shown} onClick={() => setShown(x => !x)}>{shown ? "إخفاء كلمة المرور" : "إظهار كلمة المرور"}</button>
+        <button type="button" className="eb-owner-secondary" onClick={() => { setPassword(suggestPassword()); setShown(true); }}>اقتراح كلمة مرور</button>
+      </div>
+      {password && <p className="eb-owner-hint">بعد الحفظ تعمل كلمة المرور الجديدة فقط، ويُطلب من الطالب الدخول بها من جديد. أبلغه بها بنفسك: لا تُعرض لاحقًا.</p>}
+      {error && <p className="auth-error" role="alert"><IconWarning size={16} aria-hidden="true" />{error}</p>}
+      <div className="eb-owner-actions">
+        <button type="button" className="eb-owner-primary" disabled={busy} onClick={save}>حفظ التعديل</button>
+        <button type="button" className="eb-owner-secondary" onClick={onCancel}>إلغاء</button>
+      </div>
     </div>
   );
 }

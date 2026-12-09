@@ -173,7 +173,8 @@ describe("P5-B3b refusals — nothing written", () => {
   });
   it("the owner's class roster lists the class's students", async () => {
     const r = await ownerGet(ctx, "students", { classId: "cA" });
-    expect(r.jsonBody.students).toEqual([{ userId: S, displayName: "ليان سعيد", identityNumber: "300000001", active: true, archived: false }]);
+    // OS1 — plus what «تعديل الطالب» opens with: the stored names and the profile revision its save is checked against
+    expect(r.jsonBody.students).toEqual([{ userId: S, displayName: "ليان سعيد", identityNumber: "300000001", active: true, archived: false, firstName: "ليان", familyName: "سعيد", profileRevision: 0 }]);
     expect((await ownerGet(ctx, "students", { classId: "nope" })).jsonBody.code).toBe("CLASS_NOT_FOUND");
   });
 });
