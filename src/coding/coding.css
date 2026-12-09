@@ -19,6 +19,8 @@
    through the textarea's own `wrap` attribute (horizontal scrolling stays the default), and a polite engine status row. */
 .cx-code-frame { --cx-font-size: 14px; }
 .cx-code-gutter, .cx-code-input { font-size: var(--cx-font-size, 14px); }
+/* CE9 — the C# studio's chosen font (only where it sets --cx-font-family; every other editor falls back to the same stack as above). */
+.cx-code-gutter, .cx-code-input { font-family: var(--cx-font-family, ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace); }
 /* CE3 (docs/enterprise-csharp-editor-review-ce.md §12) — the course book's C# editor only (an exam never has marks): a breakpoint is
    a red dot beside its line number (the same red as the player's), the line the visual run's player shows is lit. Rich editor: Monaco
    decorations (cx-breakpoint in the glyph margin, cx-trace-line across the line, cx-trace-pc in the line-decorations column);

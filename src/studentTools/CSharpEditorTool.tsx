@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useId, useMemo, useReducer, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useId, useMemo, useReducer, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import CodingEditor, { type EditorPlace, type LineMarks } from "../coding/CodingEditor";
 import { compilerMessagesOf } from "../coding/compilerMessages";
 import { clearDraft, csFileName, deleteExample, downloadCs, readCsFile, readDraft, readExamples, saveExample, writeDraft, writeExamples, EXAMPLE_NAME_MAX, EXAMPLES_MAX, type CSharpExample, type CSharpProgram } from "./csharpDrafts";
@@ -12,6 +12,8 @@ import { watchOf, type BookTraceColumns } from "./traceTableSpec";
 import { exampleKey, type BookExample, type BookProgram } from "./csharpEditorHandoff";
 import type { ColumnsKeeper } from "./bookTraceColumnsClient";
 import { keptOnDevice } from "./useTraceSpecs";
+import { DEFAULT_EDITOR_PREFERENCES, type EditorPreferences } from "../coding/workspace/editorPreferences";
+import { clampSplit, fontStack, useStudioPrefs, STUDIO_FONTS, STUDIO_FONT_SIZE_MAX, STUDIO_FONT_SIZE_MIN, STUDIO_SPLIT_MAX, STUDIO_SPLIT_MIN, type StudioPanel } from "./csharpStudioPrefs";
 
 // Visual lab V3: the recorded run is drawn by the course's trace view, in its own lazy chunk (only when «تشغيل مرئي» is used).
 const LabTraceView = lazy(() => import("./LabTraceView"));
@@ -56,6 +58,13 @@ const KeepColumnsPanel = lazy(() => import("./KeepColumnsPanel"));
 
 const STARTER = "using System;\n\npublic class Program\n{\n    public static void Main()\n    {\n        Console.WriteLine(\"مرحبا\");\n    }\n}\n";
 const SOURCE_MAX_BYTES = 16 * 1024;
+/** CE9 — the studio rail's icons (drawn here: no icon font, no image request). */
+const RAIL_ICONS: Record<"output" | "visual" | "files", ReactNode> = {
+  output: <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M7 9l3 3-3 3M12.5 15H17" /></svg>,
+  visual: <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="6" cy="6" r="2.5" /><circle cx="18" cy="12" r="2.5" /><circle cx="6" cy="18" r="2.5" /><path d="M8.3 7.2l7.4 3.6M8.3 16.8l7.4-3.6" /></svg>,
+  files: <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>,
+};
+const STUDIO_SIZES = Array.from({ length: STUDIO_FONT_SIZE_MAX - STUDIO_FONT_SIZE_MIN + 1 }, (_, i) => STUDIO_FONT_SIZE_MIN + i);   // CE9
 const VERDICT: Record<CodeExecutionResult["status"], string> = {
   success: "انتهى التشغيل بنجاح.",
   "compile-error": "خطأ ترجمة: الكود لا يُترجم. اقرأ رسالة المترجم؛ رقم السطر فيها هو رقم سطرك.",
@@ -141,6 +150,9 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
   const ctrl = useRef<AbortController | null>(null);
   useEffect(() => () => ctrl.current?.abort(), []);
   const canRun = !!runner;
+  // CE9 — the studio layout (where there is room and running is allowed) and its presentation choices (kept on this device only)
+  const studio = full && canRun;
+  const [prefs, setPrefs] = useStudioPrefs();
   const [copied, setCopied] = useState<"" | "ok" | "failed">("");
   const copy = async () => {
     try { await navigator.clipboard.writeText(source); setCopied("ok"); }
@@ -167,6 +179,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
     started.current = performance.now();
     setFetchedAtStart(fetched?.bytes ?? 0);
     dispatch({ type: "start", id, what });
+    if (studio) setPrefs({ panel: what === "trace" ? "visual" : "output" });   // CE9: the panel where the answer will show
     return { id, signal: c.signal };
   };
   const run = async () => {
@@ -242,9 +255,8 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
     const list = deleteExample(examples, name);
     writeExamples(draftKey, list); setExamples(list); setFilesNote("حُذف «" + name + "» من «أمثلتي».");
   };
-  const files = draftKey && (
-    <details className="stt-cs-files" data-testid="csharp-files">
-      <summary>الملفات والمسودّة <small>(على هذا الجهاز فقط)</small></summary>
+  const filesBody = draftKey && (
+    <>
       <p className="stt-hint">يُحفظ البرنامج ومدخلاته على هذا الجهاز تلقائيًا أثناء الكتابة، ولا يُرسل إلى أي مكان. على جهاز مشترك امسح المسودّة قبل أن تغادر.</p>
       <div className="stt-row stt-cs-actions">
         <button type="button" className="stt-btn" onClick={() => { downloadCs(source, csFileName()); setFilesNote("حُفظ البرنامج ملفًا باسم Program.cs (في مجلد التنزيلات عادةً)."); }} disabled={!source.trim()}>حفظ ملف ‎.cs</button>
@@ -275,6 +287,12 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
         </ul>
       ) : <p className="stt-hint">لا برامج محفوظة بعد.</p>}
       <p className="stt-hint" role="status" data-testid="csharp-files-note">{filesNote}</p>
+    </>
+  );
+  const files = draftKey && (
+    <details className="stt-cs-files" data-testid="csharp-files">
+      <summary>الملفات والمسودّة <small>(على هذا الجهاز فقط)</small></summary>
+      {filesBody}
     </details>
   );
   // CE3 — the program's margin (only where a visual run exists) and its keys (only where running is allowed)
@@ -322,13 +340,256 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
     : state.kind === "stopped" ? (state.what === "trace" ? "أوقفتَ التشغيل المرئي قبل أن يكتمل." : "أوقفتَ التشغيل قبل أن ينتهي البرنامج.") : traced ? tracedText : result ? VERDICT[result.status] : "";
   const errLabel = result?.status === "compile-error" ? "رسالة المترجم" : "رسالة الخطأ";
 
+  // CE9 — the studio's editor presentation, its panels and its divider
+  const studioEditorPrefs = useMemo<EditorPreferences>(() => ({ ...DEFAULT_EDITOR_PREFERENCES, fontSize: prefs.fontSize, fontFamily: fontStack(prefs.font) }), [prefs.fontSize, prefs.font]);
+  const railTabs: StudioPanel[] = ["output", ...(canTrace ? ["visual" as const] : []), ...(draftKey ? ["files" as const] : [])];
+  const panel: StudioPanel = railTabs.includes(prefs.panel) ? prefs.panel : "output";
+  const splitBox = useRef<HTMLDivElement>(null);
+  /** The program's share of the width from a pointer's place (the program is on the right in RTL, on the left in LTR). */
+  const splitAt = (clientX: number) => {
+    const box = splitBox.current?.getBoundingClientRect();
+    if (!box || box.width <= 0) return;
+    const rtl = getComputedStyle(splitBox.current!).direction === "rtl";
+    setPrefs({ split: clampSplit(((rtl ? box.right - clientX : clientX - box.left) / box.width) * 100) });
+  };
+  const dragSplit = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    const handle = e.currentTarget;
+    try { handle.setPointerCapture(e.pointerId); } catch { /* not supported: the moves still reach the handle */ }
+    const move = (m: PointerEvent) => splitAt(m.clientX);
+    const end = () => { handle.removeEventListener("pointermove", move); handle.removeEventListener("pointerup", end); handle.removeEventListener("pointercancel", end); };
+    handle.addEventListener("pointermove", move);
+    handle.addEventListener("pointerup", end);
+    handle.addEventListener("pointercancel", end);
+  };
+  const splitKeys = (e: ReactKeyboardEvent<HTMLDivElement>) => {   // arrows move the divider the way they point; Home / End: the limits
+    const rtl = splitBox.current ? getComputedStyle(splitBox.current).direction === "rtl" : true;
+    const step = e.key === "ArrowLeft" ? (rtl ? 5 : -5) : e.key === "ArrowRight" ? (rtl ? -5 : 5) : 0;
+    const next = step ? prefs.split + step : e.key === "Home" ? STUDIO_SPLIT_MIN : e.key === "End" ? STUDIO_SPLIT_MAX : null;
+    if (next === null) return;
+    e.preventDefault();
+    setPrefs({ split: clampSplit(next) });
+  };
+
+  // ——— the pieces both layouts place (CE9: the stacked layout below is exactly as before) ———
+  const exampleNote = example && (
+    <p className="stt-hint" role="note" data-testid="csharp-book-example">
+      {example.source === source ? "مثال من الكتاب: نسخة تعمل عليها، والكتاب لا يتغيّر." : "مثال من الكتاب، عدّلتَه: الكتاب لا يتغيّر."}
+    </p>
+  );
+  const editor = (
+    <CodingEditor value={source} onChange={v => { changeSource(v); setCopied(""); }} language="csharp" label="كود C#" maxBytes={SOURCE_MAX_BYTES} minRows={full ? 24 : 10}
+      onRun={onRunKey} lineMarks={lineMarks} errors={canRun ? errors : undefined} reveal={reveal ?? undefined}
+      {...(studio ? { layout: "fill" as const, preferences: studioEditorPrefs } : {})} />
+  );
+  const offlineLink = typeof location !== "undefined" && location.pathname !== "/lab.html" && (   // V14 (plan §24): the same lab on a page of its own
+    <p className="stt-hint"><a href="/lab.html" target="_blank" rel="noopener" data-testid="csharp-offline-lab">مختبر C# في صفحة مستقلة (يعمل بلا إنترنت بعد تنزيله)</a></p>
+  );
+  const inputField = (
+    <label className="stt-cs-field" hidden={!studio && showing && !editorOpen}>
+      <span>المدخلات <small>(كل قيمة في سطر، بترتيب قراءتها بـ <bdi dir="ltr">Console.ReadLine</bdi>)</small></span>
+      <textarea className="stt-cs-input" dir="ltr" lang="en" spellCheck={false} autoCapitalize="off" autoCorrect="off" rows={3} value={stdin} onChange={e => setStdin(e.target.value)} />
+    </label>
+  );
+  const tableSetupButton = runner?.trace && runner.columns && (
+    <button type="button" className="stt-btn" onClick={() => setSetupOpen(o => !o)} aria-expanded={setupOpen} disabled={availability !== "up" || !source.trim()}
+      title="اختر أعمدة «جدول التتبّع» قبل التشغيل المرئي" data-testid="csharp-table-setup-toggle">أعمدة الجدول…</button>
+  );
+  const columnsPanels = (
+    <>
+      {example && (keeper || teacherColumns) && (
+        <div className="stt-row stt-cs-actions" data-testid="csharp-example-columns">
+          {keeper && <button type="button" className="stt-btn" aria-expanded={keepOpen} onClick={() => setKeepOpen(o => !o)}>أعمدة الجدول لطلاب صفّي…</button>}
+          {teacherColumns && <button type="button" className="stt-btn" onClick={() => { for (const s of teacherColumns) tableSpecs.onSpec(source.split("\n"), s.method, s); }}
+            title="يعيد أعمدة جدول التتبّع كما اختارها معلّمك لهذا المثال">استعد ما اختاره المعلّم</button>}
+        </div>
+      )}
+      {keepOpen && keeper && example && (
+        <Suspense fallback={<p className="stt-hint" role="status">جارٍ التجهيز…</p>}>
+          <KeepColumnsPanel keeper={keeper} example={exampleKey(example)} specs={Object.values(tableSpecs.specs)} onClose={() => setKeepOpen(false)} />
+        </Suspense>
+      )}
+      {setupOpen && runner?.columns && (
+        <Suspense fallback={<p className="stt-hint" role="status">جارٍ التجهيز…</p>}>
+          <TraceColumnsSetup source={source} columns={runner.columns} tableSpecs={tableSpecs} onClose={() => setSetupOpen(false)} />
+        </Suspense>
+      )}
+    </>
+  );
+  const statusClass = "stt-cs-status" + (result ? " is-" + result.status : traced ? " is-" + traced.result.status : state.kind === "error" ? " is-error" : state.kind === "stopped" ? " is-stopped" : "");
+  const download = state.kind === "running" && onDevice && fetched && (fetched.active > 0 || fetched.bytes > fetchedAtStart) && (   // CE6: not a live region
+    <p className="stt-cs-download" data-testid="csharp-download">
+      <progress aria-label="تحميل المترجم" />
+      <span>حُمّل {mb(fetched.bytes - fetchedAtStart)} ميغابايت (نحو 10 ميغابايت في أول تشغيل، ثم يبقى محفوظًا في المتصفح)</span>
+    </p>
+  );
+  const timing = (state.kind === "done" || state.kind === "traced") && state.ms !== undefined && (
+    <p className="stt-hint" data-testid="csharp-timing">
+      استغرق {took(state.ms)} من الضغط إلى النتيجة{onDevice ? " (مع الترجمة على جهازك)" : " (مع الترجمة والانتقال إلى المشغّل)"}
+      {state.kind === "done" && state.result.compileMs !== undefined ? "، منها الترجمة " + took(state.result.compileMs) : ""}
+      {state.kind === "traced" && state.result.compileMs !== undefined ? "، منها الترجمة " + took(state.result.compileMs) : ""}
+      {state.kind === "done" && state.result.status !== "compile-error" && state.result.durationMs !== undefined ? "، وعمل البرنامج نفسه " + took(state.result.durationMs) : ""}
+      {state.kind === "traced" && state.result.status !== "compile-error" && state.result.runMs !== undefined ? "، والتشغيل مع تسجيل الخطوات " + took(state.result.runMs) : ""}.
+    </p>
+  );
+  const inputNotes = (
+    <>
+      {inputNote && <p className={inputNote.warn ? "stt-cs-hint" : "stt-hint"} data-testid="csharp-input-use">{inputNote.text}</p>}
+      {needsInput && <p className="stt-cs-hint">البرنامج يقرأ مدخلات (<bdi dir="ltr">Console.ReadLine</bdi>) ولم تكتب شيئًا في مربع المدخلات.</p>}
+    </>
+  );
+  const tracedBlock = traced && (
+    <div className="stt-cs-result">
+      {traced.result.clipped && <p className="stt-hint" role="note" data-testid="csharp-trace-clipped">بعض القيم أو المباني أكبر من أن تُرسم كاملة، فعُرض أولها.</p>}
+      {traced.result.trace && (
+        <Suspense fallback={<p className="stt-hint" role="status">جارٍ تجهيز العرض…</p>}>
+          <LabTraceView trace={traced.result.trace} epoch={traced.epoch} dock={dock} stale={stale} onRerun={traceRun} stderr={traced.result.stderr}
+            breakpoints={breakpoints} onBreakpoints={setBreakpoints} onLine={setShownLine} tableSpecs={tableSpecs}
+            retrace={(options, signal) => runner!.trace!(traced.source, traced.stdin, signal, { ...options, watch: watchOf(tableSpecs.specs) })} />
+        </Suspense>
+      )}
+      {traced.result.stderr && (traced.result.status === "compile-error" || traced.result.status === "runtime-error" || traced.result.status === "trace-unsupported") && <>
+        <p className="stt-cs-label">{traced.result.status === "compile-error" ? "رسالة المترجم" : "رسالة الخطأ"}</p>
+        {traced.result.status === "compile-error" && messageList}
+        <pre className="stt-cs-out is-error" dir="ltr" tabIndex={0} role="region" aria-label="رسالة الخطأ" data-testid="csharp-errors">{traced.result.stderr}</pre>
+      </>}
+    </div>
+  );
+  const resultBlock = result && (
+    <div className="stt-cs-result">
+      <p className="stt-cs-label">الناتج (Output)</p>
+      {result.stdout
+        ? <pre className="stt-cs-out" dir="ltr" tabIndex={0} role="region" aria-label="الناتج" data-testid="csharp-output">{result.stdout}</pre>
+        : <p className="stt-hint">لم يطبع البرنامج شيئًا.</p>}
+      {result.stderr && <>
+        <p className="stt-cs-label">{errLabel}</p>
+        {result.status === "compile-error" && messageList}
+        <pre className="stt-cs-out is-error" dir="ltr" tabIndex={0} role="region" aria-label={errLabel} data-testid="csharp-errors">{result.stderr}</pre>
+      </>}
+    </div>
+  );
+
+  // CE9 (docs/enterprise-csharp-editor-review-ce.md §19; owner request 2026-12-09) — the STUDIO layout, where there is room and running
+  // is allowed (the offline lab page; the book's editor in full screen): one tool bar (run / stop, «برامجي», save, copy, the font and
+  // its size «− N +», light / dark), the program at the right with its file tab, a divider that moves, and at the left a panel chosen
+  // on a side rail — «الناتج» (the run's output, the input) or «تشغيل مرئي» (the player). The same state, buttons and runs as the
+  // stacked layout below: only their places change. The program stays in sight while the player walks it (its line lit).
+  if (studio) {
+    const pressable = availability === "up" && state.kind !== "running" && !!source.trim();
+    const choose = (p: StudioPanel) => setPrefs({ panel: p });
+    const bump = (d: number) => setPrefs({ fontSize: Math.min(STUDIO_FONT_SIZE_MAX, Math.max(STUDIO_FONT_SIZE_MIN, prefs.fontSize + d)) });
+    const tab = (id: StudioPanel, label: string) => (
+      <button type="button" role="tab" id={programId + "-tab-" + id} aria-selected={panel === id} aria-controls={programId + "-pane-" + id} tabIndex={panel === id ? 0 : -1}
+        className={"stt-cs-rail-tab" + (panel === id ? " is-active" : "")} onClick={() => choose(id)} data-testid={"csharp-rail-" + id}>
+        <span className="stt-cs-rail-icon" aria-hidden="true">{RAIL_ICONS[id]}</span>{label}
+      </button>
+    );
+    const railKeys = (e: ReactKeyboardEvent<HTMLDivElement>) => {   // the rail's tabs: arrows move between them (vertical tab list)
+      const ids = railTabs;
+      const at = ids.indexOf(panel);
+      const next = e.key === "ArrowDown" ? ids[(at + 1) % ids.length] : e.key === "ArrowUp" ? ids[(at - 1 + ids.length) % ids.length] : null;
+      if (!next) return;
+      e.preventDefault(); choose(next);
+      (e.currentTarget.querySelector("#" + CSS.escape(programId + "-tab-" + next)) as HTMLElement | null)?.focus();
+    };
+    const pane = (id: StudioPanel, body: ReactNode) => (
+      <div role="tabpanel" id={programId + "-pane-" + id} aria-labelledby={programId + "-tab-" + id} className={"stt-cs-pane-body is-" + id} hidden={panel !== id} data-testid={"csharp-pane-" + id}>{body}</div>
+    );
+    return (
+      <div className={"stt-cs is-studio" + (showing && !stale ? " is-tracing" : "")} data-testid="csharp-editor-tool" data-layout="studio" data-ide-theme={prefs.theme}>
+        <div className="stt-cs-bar" role="toolbar" aria-label="أدوات المحرر">
+          <div className="stt-cs-bar-group">
+            {state.kind === "running"
+              ? <button type="button" className="stt-btn is-stop stt-cs-run" onClick={stop} data-testid="csharp-stop" title="يوقف البرنامج الآن، مثل حلقة لا تنتهي">■ إيقاف</button>
+              : <button type="button" className="stt-btn is-primary stt-cs-run" onClick={() => { void run(); }} disabled={!pressable} title="Ctrl+Enter"><span aria-hidden="true">▶</span> تشغيل</button>}
+            {draftKey && <button type="button" className="stt-btn" aria-pressed={panel === "files"} onClick={() => choose(panel === "files" ? "output" : "files")} data-testid="csharp-my-programs">برامجي</button>}
+            {draftKey && <button type="button" className="stt-btn" onClick={() => { downloadCs(source, csFileName()); setFilesNote("حُفظ البرنامج ملفًا باسم Program.cs (في مجلد التنزيلات عادةً)."); }} disabled={!source.trim()} title="حفظ ملف ‎.cs">حفظ</button>}
+            <button type="button" className="stt-btn" onClick={copy} disabled={!source.trim()}>نسخ الكود</button>
+            <button type="button" className="stt-btn" onClick={() => { changeSource(STARTER); }} disabled={source === STARTER}>إعادة القالب</button>
+          </div>
+          <div className="stt-cs-bar-group">
+            <label className="stt-cs-bar-field">
+              <span>الخط</span>
+              <select value={prefs.font} onChange={e => setPrefs({ font: e.target.value })} data-testid="csharp-font">
+                {STUDIO_FONTS.map(f => <option key={f.id} value={f.id}>{f.label}</option>)}
+              </select>
+            </label>
+            <div className="stt-cs-size" role="group" aria-label="حجم الخط">
+              <button type="button" className="stt-btn stt-cs-size-btn" onClick={() => bump(-1)} disabled={prefs.fontSize <= STUDIO_FONT_SIZE_MIN} aria-label="تصغير الخط">−</button>
+              <select value={prefs.fontSize} onChange={e => setPrefs({ fontSize: Number(e.target.value) })} aria-label="حجم الخط" data-testid="csharp-font-size">
+                {STUDIO_SIZES.map(n => <option key={n} value={n}>{n}</option>)}
+              </select>
+              <button type="button" className="stt-btn stt-cs-size-btn" onClick={() => bump(1)} disabled={prefs.fontSize >= STUDIO_FONT_SIZE_MAX} aria-label="تكبير الخط">+</button>
+            </div>
+            <button type="button" className="stt-btn" aria-pressed={prefs.theme === "dark"} onClick={() => setPrefs({ theme: prefs.theme === "dark" ? "light" : "dark" })} data-testid="csharp-theme">
+              {prefs.theme === "dark" ? "☾ داكن" : "☀ فاتح"}
+            </button>
+          </div>
+          <span className="stt-cs-bar-note" role="status" data-testid="csharp-copy-status">{copied === "ok" ? "نُسخ الكود." : copied === "failed" ? "تعذّر النسخ تلقائيًا؛ حدّد الكود وانسخه بـ Ctrl+C." : ""}</span>
+        </div>
+        {exampleNote}
+        <div ref={splitBox} className="stt-cs-split" style={{ "--stt-cs-split": prefs.split + "%" } as CSSProperties}>
+          <section className="stt-cs-code" aria-label="البرنامج">
+            <div className="stt-cs-tabs"><span className="stt-cs-file-tab" dir="ltr">Program.cs</span></div>
+            <div id={programId} className="stt-cs-program" data-testid="csharp-editor-program">{editor}</div>
+          </section>
+          <div className="stt-cs-splitter" role="separator" aria-orientation="vertical" aria-label="الحدّ بين البرنامج واللوحة" tabIndex={0}
+            aria-valuemin={STUDIO_SPLIT_MIN} aria-valuemax={STUDIO_SPLIT_MAX} aria-valuenow={prefs.split} onPointerDown={dragSplit} onKeyDown={splitKeys} data-testid="csharp-splitter" />
+          <section className="stt-cs-pane" aria-label="اللوحة">
+            {pane("output", <>
+              <div className="stt-cs-pane-head">
+                <span className="stt-cs-pane-title">الناتج</span>
+                <button type="button" className="stt-btn" onClick={() => { ctrl.current?.abort(); dispatch({ type: "clear" }); }} disabled={state.kind === "idle"}>مسح الناتج</button>
+              </div>
+              {availability === "down" && (
+                <div className="stt-row stt-cs-actions">
+                  <p className="stt-hint" role="note" data-testid="csharp-runner-down">تشغيل الكود متوقف حاليًا؛ يمكنك الكتابة في المحرر فقط.</p>
+                  <button type="button" className="stt-btn" onClick={check}>التحقق مرة أخرى</button>
+                </div>
+              )}
+              {state.kind === "idle" && availability !== "down" && <p className="stt-hint">اضغط «تشغيل» (أو Ctrl+Enter) ليظهر هنا ما يطبعه البرنامج.</p>}
+              {result && <p className="stt-cs-term-file">تشغيل الملف: <bdi dir="ltr">Program.cs</bdi></p>}
+              {download}{timing}{inputNotes}
+              {traced && <p className="stt-hint">سُجّل التشغيل خطوة خطوة: شاهده في «تشغيل مرئي».</p>}
+              {resultBlock}
+              {inputField}
+              {onDevice && offlineLink}
+            </>)}
+            {canTrace && pane("visual", <>
+              <div className={"stt-cs-strip" + (showing ? " is-sticky" : "")} data-testid="csharp-run-strip">
+                <div className="stt-row stt-cs-actions">
+                  <button type="button" className={"stt-btn" + (showing ? "" : " is-primary")} onClick={() => { void traceRun(); }} disabled={!pressable}
+                    title="يشغّل البرنامج خطوة خطوة ويرسم المباني والمتغيّرات (Ctrl+Shift+Enter)">{showing ? "↻ تشغيل مرئي من جديد" : "▶ تشغيل مرئي"}</button>
+                  {tableSetupButton}
+                </div>
+                {showing && <div ref={setDock} className="stt-cs-dock" />}
+              </div>
+              {!traced && state.kind !== "running" && <p className="stt-hint">يشغّل البرنامج مرة واحدة، ثم تتنقّل في التشغيل سطرًا سطرًا، إلى الأمام وإلى الوراء، وترى المتغيّرات والمصفوفات والكائنات في الذاكرة.</p>}
+              {columnsPanels}
+              {tracedBlock}
+            </>)}
+            {draftKey && pane("files", <div className="stt-cs-files is-open" data-testid="csharp-files">
+              <p className="stt-cs-label">برامجي <small>(على هذا الجهاز فقط)</small></p>
+              {filesBody}
+            </div>)}
+          </section>
+          <nav className="stt-cs-rail" aria-label="اللوحات">
+            <div role="tablist" aria-orientation="vertical" aria-label="اللوحات" onKeyDown={railKeys}>
+              {tab("output", "الناتج")}
+              {canTrace && tab("visual", "تشغيل مرئي")}
+              {draftKey && tab("files", "برامجي")}
+            </div>
+          </nav>
+        </div>
+        <p className={statusClass + " stt-cs-statusbar"} role="status">{status || (availability === "up" ? (onDevice ? "جاهز — يعمل على جهازك." : "جاهز.") : "")}</p>
+      </div>
+    );
+  }
+
   return (
     <div className="stt-cs" data-testid="csharp-editor-tool">
-      {example && (
-        <p className="stt-hint" role="note" data-testid="csharp-book-example">
-          {example.source === source ? "مثال من الكتاب: نسخة تعمل عليها، والكتاب لا يتغيّر." : "مثال من الكتاب، عدّلتَه: الكتاب لا يتغيّر."}
-        </p>
-      )}
+      {exampleNote}
       <p className="stt-hint" data-testid="csharp-editor-hint">{draftKey   // CE5: in a book the draft IS kept — on this device only — and the hint says so
         ? "مسودة برمجية للتجربة: تُحفظ على هذا الجهاز فقط، ولا تُرسل ولا تُصحّح، وليست إجابتك."
         : "مسودة برمجية للتجربة: لا تُحفظ ولا تُصحّح، وليست إجابتك. انسخ ما تحتاجه إلى مكان الإجابة."}</p>
@@ -339,8 +600,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
         </button>
       )}
       <div id={programId} className="stt-cs-program" hidden={showing && !editorOpen} data-testid="csharp-editor-program">
-        <CodingEditor value={source} onChange={v => { changeSource(v); setCopied(""); }} language="csharp" label="كود C#" maxBytes={SOURCE_MAX_BYTES} minRows={full ? 24 : 10}
-          onRun={onRunKey} lineMarks={lineMarks} errors={canRun ? errors : undefined} reveal={reveal ?? undefined} />
+        {editor}
       </div>
       <div className="stt-row stt-cs-actions">
         <button type="button" className="stt-btn" onClick={copy} disabled={!source.trim()}>نسخ الكود</button>
@@ -355,14 +615,8 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
       ) : canRun ? (
         <>
           {onDevice && <p className="stt-hint" data-testid="csharp-on-device">يعمل على جهازك: بلا مشغّل وبلا تكلفة. أول تشغيل يحمّل المترجم مرة واحدة (نحو 10 ميغابايت)، ثم يبقى محفوظًا في المتصفح.</p>}
-          {/* V14 (docs/enterprise-csharp-visual-lab-plan.md §24): the same lab on a page of its own, which can work offline */}
-          {onDevice && typeof location !== "undefined" && location.pathname !== "/lab.html" && (
-            <p className="stt-hint"><a href="/lab.html" target="_blank" rel="noopener" data-testid="csharp-offline-lab">مختبر C# في صفحة مستقلة (يعمل بلا إنترنت بعد تنزيله)</a></p>
-          )}
-          <label className="stt-cs-field" hidden={showing && !editorOpen}>
-            <span>المدخلات <small>(كل قيمة في سطر، بترتيب قراءتها بـ <bdi dir="ltr">Console.ReadLine</bdi>)</small></span>
-            <textarea className="stt-cs-input" dir="ltr" lang="en" spellCheck={false} autoCapitalize="off" autoCorrect="off" rows={3} value={stdin} onChange={e => setStdin(e.target.value)} />
-          </label>
+          {onDevice && offlineLink}
+          {inputField}
           <div className={"stt-cs-strip" + (showing ? " is-sticky" : "")} data-testid="csharp-run-strip">
           <div className="stt-row stt-cs-actions">
             <button type="button" className="stt-btn is-primary" onClick={run} disabled={availability !== "up" || state.kind === "running" || !source.trim()}>تشغيل</button>
@@ -370,10 +624,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
               <button type="button" className="stt-btn" onClick={traceRun} disabled={availability !== "up" || state.kind === "running" || !source.trim()}
                 title="يشغّل البرنامج خطوة خطوة ويرسم المباني والمتغيّرات">تشغيل مرئي</button>
             )}
-            {runner?.trace && runner.columns && (
-              <button type="button" className="stt-btn" onClick={() => setSetupOpen(o => !o)} aria-expanded={setupOpen} disabled={availability !== "up" || !source.trim()}
-                title="اختر أعمدة «جدول التتبّع» قبل التشغيل المرئي" data-testid="csharp-table-setup-toggle">أعمدة الجدول…</button>
-            )}
+            {tableSetupButton}
             {state.kind === "running" && (
               <button type="button" className="stt-btn is-stop" onClick={stop} data-testid="csharp-stop" title="يوقف البرنامج الآن، مثل حلقة لا تنتهي">إيقاف</button>
             )}
@@ -382,71 +633,13 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
           </div>
           {showing && <div ref={setDock} className="stt-cs-dock" />}
           </div>
-          {example && (keeper || teacherColumns) && (
-            <div className="stt-row stt-cs-actions" data-testid="csharp-example-columns">
-              {keeper && <button type="button" className="stt-btn" aria-expanded={keepOpen} onClick={() => setKeepOpen(o => !o)}>أعمدة الجدول لطلاب صفّي…</button>}
-              {teacherColumns && <button type="button" className="stt-btn" onClick={() => { for (const s of teacherColumns) tableSpecs.onSpec(source.split("\n"), s.method, s); }}
-                title="يعيد أعمدة جدول التتبّع كما اختارها معلّمك لهذا المثال">استعد ما اختاره المعلّم</button>}
-            </div>
-          )}
-          {keepOpen && keeper && example && (
-            <Suspense fallback={<p className="stt-hint" role="status">جارٍ التجهيز…</p>}>
-              <KeepColumnsPanel keeper={keeper} example={exampleKey(example)} specs={Object.values(tableSpecs.specs)} onClose={() => setKeepOpen(false)} />
-            </Suspense>
-          )}
-          {setupOpen && runner?.columns && (
-            <Suspense fallback={<p className="stt-hint" role="status">جارٍ التجهيز…</p>}>
-              <TraceColumnsSetup source={source} columns={runner.columns} tableSpecs={tableSpecs} onClose={() => setSetupOpen(false)} />
-            </Suspense>
-          )}
-          <p className={"stt-cs-status" + (result ? " is-" + result.status : traced ? " is-" + traced.result.status : state.kind === "error" ? " is-error" : state.kind === "stopped" ? " is-stopped" : "")} role="status">{status}</p>
-          {state.kind === "running" && onDevice && fetched && (fetched.active > 0 || fetched.bytes > fetchedAtStart) && (   // CE6: not a live region
-            <p className="stt-cs-download" data-testid="csharp-download">
-              <progress aria-label="تحميل المترجم" />
-              <span>حُمّل {mb(fetched.bytes - fetchedAtStart)} ميغابايت (نحو 10 ميغابايت في أول تشغيل، ثم يبقى محفوظًا في المتصفح)</span>
-            </p>
-          )}
-          {(state.kind === "done" || state.kind === "traced") && state.ms !== undefined && (
-            <p className="stt-hint" data-testid="csharp-timing">
-              استغرق {took(state.ms)} من الضغط إلى النتيجة{onDevice ? " (مع الترجمة على جهازك)" : " (مع الترجمة والانتقال إلى المشغّل)"}
-              {state.kind === "done" && state.result.compileMs !== undefined ? "، منها الترجمة " + took(state.result.compileMs) : ""}
-              {state.kind === "traced" && state.result.compileMs !== undefined ? "، منها الترجمة " + took(state.result.compileMs) : ""}
-              {state.kind === "done" && state.result.status !== "compile-error" && state.result.durationMs !== undefined ? "، وعمل البرنامج نفسه " + took(state.result.durationMs) : ""}
-              {state.kind === "traced" && state.result.status !== "compile-error" && state.result.runMs !== undefined ? "، والتشغيل مع تسجيل الخطوات " + took(state.result.runMs) : ""}.
-            </p>
-          )}
-          {inputNote && <p className={inputNote.warn ? "stt-cs-hint" : "stt-hint"} data-testid="csharp-input-use">{inputNote.text}</p>}
-          {needsInput && <p className="stt-cs-hint">البرنامج يقرأ مدخلات (<bdi dir="ltr">Console.ReadLine</bdi>) ولم تكتب شيئًا في مربع المدخلات.</p>}
-          {traced && (
-            <div className="stt-cs-result">
-              {traced.result.clipped && <p className="stt-hint" role="note" data-testid="csharp-trace-clipped">بعض القيم أو المباني أكبر من أن تُرسم كاملة، فعُرض أولها.</p>}
-              {traced.result.trace && (
-                <Suspense fallback={<p className="stt-hint" role="status">جارٍ تجهيز العرض…</p>}>
-                  <LabTraceView trace={traced.result.trace} epoch={traced.epoch} dock={dock} stale={stale} onRerun={traceRun} stderr={traced.result.stderr}
-                    breakpoints={breakpoints} onBreakpoints={setBreakpoints} onLine={setShownLine} tableSpecs={tableSpecs}
-                    retrace={(options, signal) => runner!.trace!(traced.source, traced.stdin, signal, { ...options, watch: watchOf(tableSpecs.specs) })} />
-                </Suspense>
-              )}
-              {traced.result.stderr && (traced.result.status === "compile-error" || traced.result.status === "runtime-error" || traced.result.status === "trace-unsupported") && <>
-                <p className="stt-cs-label">{traced.result.status === "compile-error" ? "رسالة المترجم" : "رسالة الخطأ"}</p>
-                {traced.result.status === "compile-error" && messageList}
-                <pre className="stt-cs-out is-error" dir="ltr" tabIndex={0} role="region" aria-label="رسالة الخطأ" data-testid="csharp-errors">{traced.result.stderr}</pre>
-              </>}
-            </div>
-          )}
-          {result && (
-            <div className="stt-cs-result">
-              <p className="stt-cs-label">الناتج (Output)</p>
-              {result.stdout
-                ? <pre className="stt-cs-out" dir="ltr" tabIndex={0} role="region" aria-label="الناتج" data-testid="csharp-output">{result.stdout}</pre>
-                : <p className="stt-hint">لم يطبع البرنامج شيئًا.</p>}
-              {result.stderr && <>
-                <p className="stt-cs-label">{errLabel}</p>
-                {result.status === "compile-error" && messageList}
-                <pre className="stt-cs-out is-error" dir="ltr" tabIndex={0} role="region" aria-label={errLabel} data-testid="csharp-errors">{result.stderr}</pre>
-              </>}
-            </div>
-          )}
+          {columnsPanels}
+          <p className={statusClass} role="status">{status}</p>
+          {download}
+          {timing}
+          {inputNotes}
+          {tracedBlock}
+          {resultBlock}
         </>
       ) : (
         <p className="stt-hint" role="note">محرر لكتابة الكود فقط، بلا تشغيل: اكتب الكود هنا ثم انسخه إلى مكان الإجابة.</p>
