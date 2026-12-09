@@ -139,3 +139,113 @@ export function subjectLine(subject: SbSubject, passMark: number): string {
   if (subject.state === "final" && subject.final !== null) return "علامتك النهائية " + subject.final + (subject.passed ? "." : " — أقل من علامة النجاح (" + passMark + ").");
   return requiredText(subject.required, passMark);
 }
+
+// ─── BGR19 — «بجروتي+»: the student's PLAN towards a full Bagrut certificate (docs/enterprise-bagrut-bgr-plan.md §33) ───────────
+// Still PURE wording: every number below is one the server sent (a final, a required grade, a best final, a count, a date). The plan
+// only CHOOSES which of the server's facts to say first and in which words; it never adds, weighs or estimates a grade.
+
+export type PlanTone = "done" | "todo" | "warn" | "danger" | "wait";
+export type PlanStep = { key: string; tone: PlanTone; title: string; text: string; details: string[]; next: string };
+export type BagrutPlan = { tone: Tone; title: string; text: string; steps: PlanStep[]; done: PlanStep[] };
+
+const HEADLINE: Record<string, { tone: Tone; title: string; text: string }> = {
+  eligible: { tone: "success", title: "مبروك! أنت مستحقّ لشهادة بجروت كاملة", text: "كل مطالب الشهادة مكتملة بحسب العلامات المسجَّلة لك. تابع امتحاناتك المتبقية إن وُجدت لتحسين علاماتك." },
+  missing: { tone: "info", title: "أنت في الطريق إلى بجروت كامل", text: "هذه الخطوات المتبقية لك، الأهم أولًا. أكملها وستصبح مستحقًّا للشهادة." },
+  at_risk: { tone: "warn", title: "طريقك إلى البجروت الكامل يحتاج انتباهك الآن", text: "في بعض موادك علامة مطلوبة عالية أو مكوّن محجوب. ابدأ بالخطوات المعلَّمة، وتحدّث مع مربّي صفك." },
+  impossible: { tone: "danger", title: "بالعلامات الحالية لا تكتمل شهادة البجروت", text: "هذا ليس نهائيًّا: امتحان إعادة (שיפור) أو مادة بديلة قد يغيّران ذلك. تحدّث مع مربّي صفك عن الخطوات أدناه." },
+  needs_decision: { tone: "info", title: "حالتك بانتظار قرار مركّز الطبقة", text: "في سجلك أمر يقرّره المركّز قبل أن تُحسب حالتك. أكمل في هذه الأثناء ما يخصّك من الخطوات أدناه." }
+};
+const UNKNOWN_HEADLINE = { tone: "neutral" as Tone, title: "خطتك غير متاحة الآن", text: "راجع مربّي صفك." };
+
+const quote = (s: string) => "«" + s + "»";
+const listText = (names: string[]) => names.map(quote).join("، ");
+
+/** The questionnaires of a subject that have no grade that counts yet (nested subjects included), in rule order, each once. */
+export function pendingParts(components: SbComponent[], out: SbQuestionnaire[] = []): SbQuestionnaire[] {
+  for (const c of components) {
+    if (c.kind === "subject") { if (c.state !== "counted") pendingParts(c.components, out); }
+    else if (c.state !== "counted" && !out.some(o => o.key === c.key)) out.push(c);
+  }
+  return out;
+}
+
+/** The first coming exam (the server's order) that a subject waits for, or null. */
+export const nextExamOf = (card: StudentBagrutCard, subjectId: string): SbExam | null => card.exams.find(e => e.subjects.some(s => s.subjectId === subjectId)) || null;
+
+const TONE_RANK: Record<PlanTone, number> = { danger: 0, warn: 1, todo: 2, wait: 3, done: 4 };
+
+/** One subject's step: what the student has, and what is left for them to do — in the server's numbers. */
+export function subjectStep(card: StudentBagrutCard, s: SbSubject): PlanStep {
+  const name = nameOf(s.labels), pass = card.passMark, pending = pendingParts(s.components);
+  const flagged = pending.filter(q => q.missingReason === "blocked" || q.missingReason === "suspected");
+  const exam = nextExamOf(card, s.subjectId);
+  const next = exam ? "أقرب موعد: " + dateText(exam.date) + " — " + nameOf(exam.labels) + (exam.session ? " (" + exam.session + ")" : "") : "";
+  const details = flagged.map(q => quote(nameOf(q.labels)) + ": " + (q.missingReason === "blocked" ? "محجوبة (חסם)" : "عليها اشتباه (חשד)") + " — راجع مربّي صفك لمعرفة ما يلزم.");
+  const step = (tone: PlanTone, text: string, withNext = true): PlanStep => ({ key: s.subjectId, tone, title: name, text, details, next: withNext ? next : "" });
+  const left = pending.length ? listText(pending.map(q => nameOf(q.labels))) : "";
+
+  switch (s.standing) {
+    case "passed": return step("done", s.final !== null ? "أنجزتها بعلامة نهائية " + s.final + "." : "أنجزتها.", false);
+    case "failed": return step("danger", (s.final !== null ? "علامتك النهائية " + s.final + " أقل من علامة النجاح (" + pass + "). " : "")
+      + "لتُحتسب لك هذه المادة تحتاج إلى رفع علامة أحد مكوّناتها بامتحان إعادة (שיפור). اسأل مربّي صفك عن الموعد القادم.");
+    case "unreachable": return step("danger", "بالعلامات المسجَّلة لا تبلغ علامة النجاح (" + pass + ")"
+      + (s.required.kind === "impossible" && typeof s.required.bestFinal === "number" ? "؛ أقصى علامة نهائية ممكنة " + s.required.bestFinal : "")
+      + ". امتحان إعادة لمكوّن أنجزته قد يغيّر ذلك — تحدّث مع مربّي صفك.");
+    case "needsDecision": return step("wait", "فيها إعفاء ينتظر قرار مركّز الطبقة. لا شيء مطلوب منك الآن.", false);
+    case "invalid": return step("warn", "سجل هذه المادة غير مقروء الآن. راجع مربّي صفك.", false);
+    case "open": {
+      if (s.required.kind === "required") {
+        const each = pending.length === 1 ? "فيه" : "في كل منها";
+        return step(flagged.length ? "warn" : "todo", (left ? "بقي لك: " + left + ". " : "") + "تحتاج " + s.required.grade + " على الأقل " + each + " لتبلغ علامة النجاح (" + pass + ").");
+      }
+      if (s.required.kind === "guaranteed") return step(flagged.length ? "warn" : "todo", "النجاح فيها مضمون بالعلامات الحالية. " + (left ? "أكمل ما بقي (" + left + ") لتحصل على علامتك النهائية." : "أكمل ما بقي لتحصل على علامتك النهائية."));
+      if (s.required.kind === "impossible") return step("danger", "بالعلامات المسجَّلة لا تبلغ علامة النجاح (" + pass + ")"
+        + (typeof s.required.bestFinal === "number" ? "؛ أقصى علامة نهائية ممكنة " + s.required.bestFinal : "") + ". تحدّث مع مربّي صفك عن امتحان إعادة.");
+      if (s.required.kind === "needsDecision") return step("wait", "فيها إعفاء ينتظر قرار مركّز الطبقة.", false);
+      return step(flagged.length ? "warn" : "todo", left ? "بقي لك: " + left + "." : "لم تكتمل بعد.");
+    }
+    default: return step("warn", "حالتها غير محدَّدة الآن. راجع مربّي صفك.", false);
+  }
+}
+
+/** A certificate reason that is not about one subject (the subjects' own steps say those): a step of its own. */
+function reasonStep(r: SbReason, i: number): PlanStep | null {
+  const base = (tone: PlanTone, text: string): PlanStep => ({ key: "r" + i + ":" + r.kind, tone, title: "", text, details: [], next: "" });
+  switch (r.kind) {
+    case "trackNotChosen": case "trackUnknown": case "subjectUnknown": case "unitsUnknown": return { ...base("warn", reasonText(r)), title: "خطتك" };
+    case "slotNotChosen": return { ...base("danger", reasonText(r) + " اختر مع مربّي صفك مادة تسدّ هذا المطلب."), title: "مطلب في مسارك" };
+    case "unitsShort": case "fiveUnitShort": {
+      const short = typeof r.reachable === "number" && typeof r.min === "number" && r.reachable < r.min;
+      const tail = short ? " حتى لو نجحت في كل موادك الحالية لن تبلغ الحدّ الأدنى: تحدّث مع مربّي صفك عن إضافة مادة." : " تكتمل حين تنجح في موادك المفتوحة.";
+      return { ...base(short ? "danger" : "todo", reasonText(r) + tail), title: r.kind === "unitsShort" ? "عدد الوحدات" : "مواد 5 وحدات" };
+    }
+    case "schoolItemMissing": return { ...base("todo", "أنجز هذا التقييم المدرسي: " + quote(nameOf(r.item, "تقييم")) + ". هو من شروط الشهادة."), title: "تقييم مدرسي" };
+    default: return null;   // slotOpen, slotUnreachable, subjectNeedsDecision, subjectInvalid: the subject's own step says it
+  }
+}
+
+/** The whole plan: a headline for the status, then what is left — the most urgent first — and what is already done. */
+export function bagrutPlan(card: StudentBagrutCard): BagrutPlan {
+  const head = Object.prototype.hasOwnProperty.call(HEADLINE, card.certificate.status) ? HEADLINE[card.certificate.status] : UNKNOWN_HEADLINE;
+  const all = [
+    ...card.certificate.reasons.map(reasonStep).filter((s): s is PlanStep => s !== null),
+    ...card.subjects.map(s => subjectStep(card, s))
+  ];
+  const ordered = all.map((s, i) => ({ s, i })).sort((a, b) => TONE_RANK[a.s.tone] - TONE_RANK[b.s.tone] || a.i - b.i).map(x => x.s);
+  return { ...head, steps: ordered.filter(s => s.tone !== "done"), done: ordered.filter(s => s.tone === "done") };
+}
+
+/** How many subjects stand where (the server's standings, counted for the overview). */
+export function standingCounts(card: StudentBagrutCard): { passed: number; open: number; attention: number; waiting: number } {
+  const out = { passed: 0, open: 0, attention: 0, waiting: 0 };
+  for (const s of card.subjects) {
+    if (s.standing === "passed") out.passed++;
+    else if (s.standing === "open") out.open++;
+    else if (s.standing === "needsDecision") out.waiting++;
+    else out.attention++;
+  }
+  return out;
+}
+
+/** 700 → "70%": how much of a subject's weight already has a grade (the server's figure). */
+export const coveredText = (permille: number): string => weightText(Math.max(0, Math.min(1000, permille)));

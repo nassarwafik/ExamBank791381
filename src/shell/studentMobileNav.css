@@ -25,6 +25,10 @@
   }
   /* TV6 — «تطوعي» (a student with a volunteer center): six items share the bar. */
   .eb-sp-quicknav-list.is-six{ grid-template-columns:repeat(6, minmax(0, 1fr)); }
+  /* BGR19 — «بجروتي+» and «تطوعي» together: seven items. */
+  .eb-sp-quicknav-list.is-seven{ grid-template-columns:repeat(7, minmax(0, 1fr)); }
+  /* BGR19 — «بجروتي+» is the highlighted item: its accent colour and a bold label (its name says what it is; colour is extra). */
+  .eb-sp-quicknav-item.is-emphasis{ color:var(--eb-book-emerald-ink); font-weight:var(--eb-fw-bold); }
   .eb-sp-quicknav-item{
     position:relative; width:100%; min-width:0; min-height:max(44px, calc(var(--eb-sp-quicknav-h) - 2 * var(--eb-space-1)));
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;

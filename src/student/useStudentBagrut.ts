@@ -10,6 +10,8 @@ export type StudentBagrutState = {
   stale: boolean;
   /** Read again (opening the page does): a grade entered since shows without signing in again. */
   reload: () => void;
+  /** BGR19 — whether the CURRENT session's first read has come back (a card, none, or a failure). Until then «بجروتي+» is undecided. */
+  ready: boolean;
 };
 
 /** Read once when the portal opens (like every other section), and again when asked. */
@@ -34,5 +36,5 @@ export function useStudentBagrut(token: string): StudentBagrutState {
   const reload = useCallback(() => setNonce(n => n + 1), []);
   // Only an answer for the CURRENT session is shown (a previous session's card never appears in a new one).
   const mine = load && load.token === token ? load : null;
-  return { card: mine ? mine.card : null, stale: mine ? mine.stale : false, reload };
+  return { card: mine ? mine.card : null, stale: mine ? mine.stale : false, reload, ready: Boolean(mine) };
 }

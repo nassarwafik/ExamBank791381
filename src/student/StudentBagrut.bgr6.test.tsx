@@ -8,7 +8,7 @@
 //   2. nothing of the manual estimate, the staff note or who entered a grade is on the page
 //   3. a student of no Bagrut cohort sees the portal exactly as before: no entry, no page
 //   4. a failed read shows nothing; a failed RE-read keeps the last card and says so; a card that is gone closes the page
-//   5. «بطاقتي في البجروت» and «علاماتي» are two separate places: the card is a page of its own
+//   5. «بطاقتي في البجروت» and «علاماتي» are two separate places: the card is its own view, «بجروتي+» (BGR19)
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { render, cleanup, screen, fireEvent, waitFor, within } from "@testing-library/react";
 import { openStudentView } from "./portalViews.testkit";
@@ -250,7 +250,7 @@ describe("BGR6 the student's own card", () => {
   });
 });
 
-describe("BGR6 in the student's portal: a page of its own, apart from «علاماتي»", () => {
+describe("BGR6/BGR19 in the student's portal: the «بجروتي+» view, apart from «علاماتي»", () => {
   const dashboard = (studentId: string) => ({
     ok: true, student: { userId: studentId, code: "C", displayName: "طالب تجريبي", classId: "cA", avatarId: "a1", shareAchievements: true },
     classroom: { classId: "cA", name: "يب 01 تجريبي", grade: "12", schoolYear: "2026" }, assignments: [],
@@ -275,62 +275,70 @@ describe("BGR6 in the student's portal: a page of its own, apart from «علام
     return { onLogout, others, signInAs };
   }
 
-  it("the entry sits in «التقدم» beside «علاماتي», never inside it; it opens the page, and «العودة إلى لوحتي» returns", async () => {
+  // BGR19 (owner decision 2026-12-09, design record §33): the card is no longer a page over the portal but the highlighted view
+  // «بجروتي+», right after «التقدم». These three tests replace BGR6's «a page of its own» tests; what they prove is kept: the entry
+  // stays in «التقدم» apart from «علاماتي», opening reads the card afresh, a card that is gone takes the destination away without
+  // signing the student out, and a new session never shows the previous one's card.
+  const viewBar = () => Array.from(screen.getByRole("navigation", { name: "أقسام بوابة الطالب" }).querySelectorAll("button")).map(b => [b.textContent, b.classList.contains("is-emphasis")]);
+  const phoneBar = () => Array.from(document.querySelectorAll(".eb-sp-quicknav-item")).map(b => [b.getAttribute("data-view"), b.classList.contains("is-emphasis")]);
+  const shownView = () => Array.from(document.querySelectorAll("[data-view]")).filter(v => v.classList.contains("eb-sp-view") && !(v as HTMLElement).hidden).map(v => v.getAttribute("data-view"));
+
+  it("«بجروتي+» is a highlighted view right after «التقدم» (view bar and phone bar); the entry in «التقدم» opens it", async () => {
     const { onLogout } = mountPortal("s101");
     await screen.findByText(/مرحبًا/);
+    await openStudentView("بجروتي+");
+    expect(viewBar()).toEqual([["اليوم", false], ["المواد", false], ["الواجبات", false], ["التقدم", false], ["بجروتي+", true]]);
+    expect(phoneBar()).toEqual([["today", false], ["learning", false], ["tasks", false], ["progress", false], ["bagrut", true], ["projects", false]]);
+    // The view: the card, inside the portal (its view bar stays); «علاماتي» is in another, hidden view.
+    const title = await screen.findByRole("heading", { level: 2, name: "بطاقتي في البجروت" });
+    expect([title.closest("[data-view]")?.getAttribute("data-view"), shownView(), window.location.hash]).toEqual(["bagrut", ["bagrut"], "#/s/bagrut"]);
+    expect(screen.queryByRole("region", { name: "علاماتي" })).toBeNull();
+    expect(within(subjectOf(ICT)).getByLabelText("العلامة النهائية: 83")).toBeTruthy();
+    expect(screen.getByRole("region", { name: "خطتي للبجروت الكامل" })).toBeTruthy();
+    await waitFor(() => expect(cardCalls().map(c => c.status)).toEqual([200, 200]));   // read when the portal opened, and again when the view did
+
+    // From «التقدم»: the entry still sits beside «علاماتي», never inside it, and «افتح بطاقتي» opens the view.
     await openStudentView("التقدم");
     const entry = await screen.findByRole("region", { name: "بطاقتي في البجروت" });
     const marks = await screen.findByRole("region", { name: "علاماتي" });
     expect([marks.contains(entry), entry.contains(marks), entry.closest("[data-view]")?.getAttribute("data-view")]).toEqual([false, false, "progress"]);
     expect([marks.textContent?.includes("البجروت"), entry.textContent?.includes("الشهري")]).toEqual([false, false]);
-    // The portal's five views are unchanged: the card is not a sixth destination.
-    expect(Array.from(document.querySelectorAll(".eb-sp-quicknav-item")).map(b => b.getAttribute("data-view"))).toEqual(["today", "learning", "tasks", "progress", "projects"]);
-
     fireEvent.click(within(entry).getByRole("button", { name: "افتح بطاقتي" }));
-    expect(await screen.findByRole("heading", { level: 1, name: "بطاقتي في البجروت" })).toBeTruthy();
-    // The page is the whole view: neither «علاماتي» nor any other section of the portal is on it.
-    expect([screen.queryByRole("region", { name: "علاماتي" }), document.querySelector(".eb-sp-quicknav"), document.body.textContent?.includes("الشهري")]).toEqual([null, null, false]);
-    expect(within(subjectOf(ICT)).getByLabelText("العلامة النهائية: 83")).toBeTruthy();
-    await waitFor(() => expect(cardCalls().map(c => c.status)).toEqual([200, 200]));   // read when the portal opened, and again when the page did
-
-    fireEvent.click(screen.getByRole("button", { name: "العودة إلى لوحتي" }));
-    expect(screen.queryByRole("heading", { level: 1, name: "بطاقتي في البجروت" })).toBeNull();
-    expect(await screen.findByRole("region", { name: "علاماتي" })).toBeTruthy();
-    expect(screen.getByRole("region", { name: "بطاقتي في البجروت" })).toBeTruthy();
+    await waitFor(() => expect(shownView()).toEqual(["bagrut"]));
+    await waitFor(() => expect(cardCalls().map(c => c.status)).toEqual([200, 200, 200]));
     expect(onLogout).not.toHaveBeenCalled();
   });
 
-  it("a card that is gone (the homeroom was removed) closes the page and takes the entry away; the student stays signed in", async () => {
+  it("a link to #/s/bagrut opens the view once the card is read; a card that is gone takes the view away — the student stays signed in", async () => {
+    window.history.replaceState(null, "", "#/s/bagrut");
     const { onLogout } = mountPortal("s101");
-    await screen.findByText(/مرحبًا/);
-    await openStudentView("التقدم");
-    const entry = await screen.findByRole("region", { name: "بطاقتي في البجروت" });
+    expect(await screen.findByRole("heading", { level: 2, name: "بطاقتي في البجروت" })).toBeTruthy();
+    expect(shownView()).toEqual(["bagrut"]);
     expect((await fx.own(p, "remove-homeroom", { cohortId, classId: "cA" })).status).toBe(200);
-    fireEvent.click(within(entry).getByRole("button", { name: "افتح بطاقتي" }));
-    await waitFor(() => expect(cardCalls().map(c => c.status)).toEqual([200, 200]));
-    await waitFor(() => expect(screen.queryByRole("heading", { level: 1, name: "بطاقتي في البجروت" })).toBeNull());
-    expect(screen.queryByRole("region", { name: "بطاقتي في البجروت" })).toBeNull();
-    expect(await screen.findByRole("region", { name: "علاماتي" })).toBeTruthy();
-    expect(onLogout).not.toHaveBeenCalled();
-  });
-
-  it("a new session never inherits an open page: it starts on the portal, with its own card behind its own entry", async () => {
-    const { signInAs } = mountPortal("s101");
-    await screen.findByText(/مرحبًا/);
     await openStudentView("التقدم");
     fireEvent.click(within(await screen.findByRole("region", { name: "بطاقتي في البجروت" })).getByRole("button", { name: "افتح بطاقتي" }));
-    await screen.findByRole("heading", { level: 1, name: "بطاقتي في البجروت" });
+    await waitFor(() => expect(cardCalls().map(c => c.status)).toEqual([200, 200]));
+    await waitFor(() => expect(shownView()).toEqual(["today"]));
+    expect([screen.queryByRole("heading", { name: "بطاقتي في البجروت" }), screen.queryByRole("region", { name: "بطاقتي في البجروت" })]).toEqual([null, null]);
+    expect(viewBar().map(([label]) => label)).not.toContain("بجروتي+");
+    expect(phoneBar().map(([key]) => key)).not.toContain("bagrut");
+    expect(onLogout).not.toHaveBeenCalled();
+    window.history.replaceState(null, "", "#");
+  });
+
+  it("a new session never shows the previous one's card: the view is empty until its own read, then holds its own card", async () => {
+    const { signInAs } = mountPortal("s101");
+    await screen.findByText(/مرحبًا/);
+    await openStudentView("بجروتي+");
+    await screen.findByRole("heading", { level: 2, name: "بطاقتي في البجروت" });
     await waitFor(() => expect(cardCalls()).toHaveLength(2));
     signInAs("s102");
+    expect(document.body.textContent).not.toContain("طبقة خريجي 2027 (تجريبية) · يب 01 تجريبي · المسار");
+    expect(document.querySelector("[aria-label='العلامة النهائية: 83']")).toBeNull();
     await waitFor(() => expect(cardCalls()).toHaveLength(3));
-    const entry = await screen.findByRole("region", { name: "بطاقتي في البجروت" });
-    await new Promise(r => setTimeout(r, 0));
-    expect(screen.queryByRole("heading", { level: 1, name: "بطاقتي في البجروت" })).toBeNull();
-    expect(document.body.textContent).not.toContain("العلامة النهائية: 83");
-    // Their own card, once they open it.
-    fireEvent.click(within(entry).getByRole("button", { name: "افتح بطاقتي" }));
-    await screen.findByRole("heading", { level: 1, name: "بطاقتي في البجروت" });
-    expect(partsOf(ICT)[0]).toEqual(["מערכות תקשוב (הערכה חיצונית)791381", "70%", "97"]);
+    await waitFor(() => expect(partsOf(ICT)[0]).toEqual(["מערכות תקשוב (הערכה חיצונית)791381", "70%", "97"]));
+    expect(document.querySelector("[aria-label='العلامة النهائية: 83']")).toBeNull();
+    window.history.replaceState(null, "", "#");
   });
 
   it("a student of no Bagrut cohort: the portal exactly as before — one read, no entry, no page", async () => {
@@ -343,6 +351,8 @@ describe("BGR6 in the student's portal: a page of its own, apart from «علام
     await waitFor(() => expect(cardCalls().map(c => [c.method, c.status, c.body])).toEqual([["GET", 200, null]]));
     await new Promise(r => setTimeout(r, 0));
     expect([screen.queryByRole("region", { name: "بطاقتي في البجروت" }), screen.queryByRole("button", { name: "افتح بطاقتي" }), document.body.textContent?.includes("البجروت")]).toEqual([null, null, false]);
+    // BGR19 — no «بجروتي+» in either bar: the five views exactly as before.
+    expect([viewBar().map(([label]) => label), phoneBar().map(([key]) => key)]).toEqual([["اليوم", "المواد", "الواجبات", "التقدم"], ["today", "learning", "tasks", "progress", "projects"]]);
     // A failing card route never signs the student out and never shows an error on the portal.
     cleanup();
     const settingsName = "platform/bagrut/data/" + cohortId + "/settings.json";

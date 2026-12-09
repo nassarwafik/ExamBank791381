@@ -1,10 +1,10 @@
 import SectionHeader from "../ui/SectionHeader";
 import StatusBadge from "../ui/StatusBadge";
-import { IconChevronBack } from "../icons";
+import { IconCheck, IconChevronBack, IconGraduation, IconInfo, IconWarning } from "../icons";
 import "./student-bagrut.css";
 import {
-  attemptText, certificateWords, componentText, dateText, examAskText, nameOf, reasonText, standingWords, subjectLine, weightText,
-  type SbComponent, type SbQuestionnaire, type StudentBagrutCard
+  attemptText, bagrutPlan, certificateWords, componentText, coveredText, dateText, examAskText, nameOf, reasonText, standingCounts, standingWords,
+  subjectLine, weightText, type PlanStep, type PlanTone, type SbComponent, type SbCount, type SbQuestionnaire, type StudentBagrutCard
 } from "./studentBagrutView";
 
 /**
@@ -16,6 +16,10 @@ import {
  * words, never as a zero. The manual estimate, the staff note and who entered a grade are not in the answer at all.
  *
  * A student of no Bagrut cohort — or a failed first read — sees nothing: no entry, no empty page.
+ *
+ * BGR19 (owner decision 2026-12-09, design record §33) — the card is the highlighted portal view «بجروتي+» (after «التقدم»), and the
+ * page reads as a report: the certificate at a glance, «خطتي للبجروت الكامل» (what is left, the most urgent first, in the server's
+ * numbers), a summary of every subject, then the details. The plan is wording only (studentBagrutView.ts → bagrutPlan).
  */
 /** The first exam still ahead, or null. */
 const nextExam = (card: StudentBagrutCard) => (card.exams.length ? card.exams[0] : null);
@@ -80,33 +84,79 @@ function ComponentRows({ components }: { components: SbComponent[] }) {
   );
 }
 
-/** The page: a full view over the portal, like the Games and Messages pages; «العودة إلى لوحتي» returns. */
-export default function StudentBagrutPage({ card, stale, onBack }: { card: StudentBagrutCard; stale: boolean; onBack: () => void }) {
+/** A count of the certificate as a bar: what is earned, up to what is required (the server's numbers; the bar is decoration). */
+function CountMeter({ count }: { count: SbCount }) {
+  const max = Math.max(count.min, count.earned, 1);
+  const pct = Math.round((Math.min(count.earned, max) / max) * 100);
+  return <span className={"eb-sbg-meter" + (count.earned >= count.min ? " is-met" : "")} aria-hidden="true"><span style={{ inlineSize: pct + "%" }} /></span>;
+}
+
+const STEP_WORD: Record<PlanTone, string> = { danger: "عاجل", warn: "انتبه", todo: "المطلوب", wait: "بانتظار", done: "أُنجز" };
+function StepIcon({ tone }: { tone: PlanTone }) {
+  if (tone === "done") return <IconCheck size={18} aria-hidden="true" />;
+  if (tone === "danger" || tone === "warn") return <IconWarning size={18} aria-hidden="true" />;
+  return <IconInfo size={18} aria-hidden="true" />;
+}
+function Step({ step }: { step: PlanStep }) {
+  return (
+    <li className={"eb-sbg-step is-" + step.tone}>
+      <span className="eb-sbg-step-icon"><StepIcon tone={step.tone} /></span>
+      <div className="eb-sbg-step-body">
+        <p className="eb-sbg-step-title"><span className="eb-sbg-step-tag">{STEP_WORD[step.tone]}</span>{step.title && <bdi>{step.title}</bdi>}</p>
+        <p className="eb-sbg-step-text">{step.text}</p>
+        {step.details.map((d, i) => <p key={i} className="eb-sbg-step-detail">{d}</p>)}
+        {step.next && <p className="eb-sbg-step-next">{step.next}</p>}
+      </div>
+    </li>
+  );
+}
+
+/**
+ * The page. Standalone (`onBack`) it is a full view with «العودة إلى لوحتي»; `embedded` it is the portal's «بجروتي+» view (the
+ * portal's own view bar is the way back).
+ */
+export default function StudentBagrutPage({ card, stale, onBack, embedded = false }: { card: StudentBagrutCard; stale: boolean; onBack?: () => void; embedded?: boolean }) {
   const words = certificateWords(card.certificate.status);
   const { units, fiveUnitSubjects } = card.certificate;
-  return (
-    <main className="student-portal eb-student-shell eb-sbg-surface" dir="rtl">
-      <div className="eb-sbg-bar">
-        <button type="button" className="eb-button is-quiet is-small" onClick={onBack}>
-          <IconChevronBack size={18} className="eb-flip-rtl" aria-hidden="true" />العودة إلى لوحتي
-        </button>
-      </div>
-      <header className="eb-sbg-head">
-        <h1 id="eb-sbg-title" className="eb-sbg-title">بطاقتي في البجروت</h1>
-        <p className="eb-sbg-sub">
-          <span>{card.cohort.label}</span>{card.className && <span> · {card.className}</span>}
-          {card.track && <span> · المسار: <bdi>{nameOf(card.track.labels)}</bdi></span>}
-        </p>
+  const plan = bagrutPlan(card), counts = standingCounts(card);
+  const Title = embedded ? "h2" : "h1";
+  const content = (
+    <>
+      {!embedded && onBack && (
+        <div className="eb-sbg-bar">
+          <button type="button" className="eb-button is-quiet is-small" onClick={onBack}>
+            <IconChevronBack size={18} className="eb-flip-rtl" aria-hidden="true" />العودة إلى لوحتي
+          </button>
+        </div>
+      )}
+      <header className={"eb-sbg-head eb-sbg-hero is-" + words.tone}>
+        <span className="eb-sbg-hero-icon" aria-hidden="true"><IconGraduation size={28} /></span>
+        <div className="eb-sbg-hero-text">
+          <p className="eb-sbg-eyebrow">بجروتي+</p>
+          <Title id="eb-sbg-title" className="eb-sbg-title">بطاقتي في البجروت</Title>
+          <p className="eb-sbg-sub">
+            <span>{card.cohort.label}</span>{card.className && <span> · {card.className}</span>}
+            {card.track && <span> · المسار: <bdi>{nameOf(card.track.labels)}</bdi></span>}
+          </p>
+        </div>
       </header>
       {stale && <p className="platform-notice" role="status">تعذّر تحديث البطاقة الآن. المعروض آخر ما قُرئ في هذه الجلسة.</p>}
 
-      <section className="eb-sbg-panel" aria-labelledby="eb-sbg-cert-title">
+      <section className={"eb-sbg-panel eb-sbg-cert is-" + words.tone} aria-labelledby="eb-sbg-cert-title">
         <h2 id="eb-sbg-cert-title" className="eb-sbg-h2">حالة الشهادة</h2>
         <p className="eb-sbg-status"><StatusBadge tone={words.tone}>{words.label}</StatusBadge> <span>{words.line}</span></p>
         <dl className="eb-sbg-counts">
-          <div><dt>الوحدات المنجَزة</dt><dd>{units.earned} من {units.min}</dd></div>
-          <div><dt>مواد 5 وحدات</dt><dd>{fiveUnitSubjects.earned} من {fiveUnitSubjects.min}</dd></div>
+          <div><dt>الوحدات المنجَزة</dt><dd>{units.earned} من {units.min}</dd><CountMeter count={units} /></div>
+          <div><dt>مواد 5 وحدات</dt><dd>{fiveUnitSubjects.earned} من {fiveUnitSubjects.min}</dd><CountMeter count={fiveUnitSubjects} /></div>
         </dl>
+        {card.subjects.length > 0 && (
+          <ul className="eb-sbg-tally" aria-label="موادي بحسب موقفها">
+            <li className="is-success"><strong>{counts.passed}</strong><span>ناجحة</span></li>
+            <li className="is-neutral"><strong>{counts.open}</strong><span>لم تكتمل</span></li>
+            {counts.attention > 0 && <li className="is-danger"><strong>{counts.attention}</strong><span>تحتاج انتباهًا</span></li>}
+            {counts.waiting > 0 && <li className="is-info"><strong>{counts.waiting}</strong><span>بانتظار قرار</span></li>}
+          </ul>
+        )}
         {card.certificate.reasons.length > 0 && (
           <>
             <h3 className="eb-sbg-h3">ما ينقصك</h3>
@@ -114,6 +164,51 @@ export default function StudentBagrutPage({ card, stale, onBack }: { card: Stude
           </>
         )}
       </section>
+
+      <section className="eb-sbg-panel eb-sbg-plan" aria-labelledby="eb-sbg-plan-title">
+        <h2 id="eb-sbg-plan-title" className="eb-sbg-h2">خطتي للبجروت الكامل</h2>
+        <div className={"eb-sbg-verdict is-" + plan.tone}>
+          <p className="eb-sbg-verdict-title">{plan.title}</p>
+          <p className="eb-sbg-verdict-text">{plan.text}</p>
+        </div>
+        {plan.steps.length > 0 && (
+          <>
+            <h3 className="eb-sbg-h3">ما عليّ فعله</h3>
+            <ol className="eb-sbg-steps" aria-label="ما عليّ فعله">{plan.steps.map(st => <Step key={st.key} step={st} />)}</ol>
+          </>
+        )}
+        {plan.done.length > 0 && (
+          <>
+            <h3 className="eb-sbg-h3">ما أنجزته</h3>
+            <ul className="eb-sbg-steps is-done" aria-label="ما أنجزته">{plan.done.map(st => <Step key={st.key} step={st} />)}</ul>
+          </>
+        )}
+      </section>
+
+      {card.subjects.length > 0 && (
+        <section className="eb-sbg-panel" aria-labelledby="eb-sbg-summary-title">
+          <h2 id="eb-sbg-summary-title" className="eb-sbg-h2">ملخّص علاماتي</h2>
+          <div className="eb-sbg-table-wrap">
+            <table className="eb-sbg-table">
+              <thead><tr><th scope="col">المادة</th><th scope="col">الوحدات</th><th scope="col" className="is-cover">ما أُنجز من وزنها</th><th scope="col">العلامة النهائية</th><th scope="col">الموقف</th></tr></thead>
+              <tbody>
+                {card.subjects.map(s => {
+                  const standing = standingWords(s.standing);
+                  return (
+                    <tr key={s.subjectId} className={"is-" + standing.tone}>
+                      <th scope="row"><a href={"#eb-sbg-subject-" + s.subjectId} onClick={e => { e.preventDefault(); document.getElementById("eb-sbg-subject-" + s.subjectId)?.scrollIntoView?.({ block: "start" }); }}><bdi>{nameOf(s.labels)}</bdi></a></th>
+                      <td>{s.units !== null ? s.units : "—"}</td>
+                      <td className="is-cover"><span className="eb-sbg-cover-cell"><span className="eb-sbg-cover" aria-hidden="true"><span style={{ inlineSize: coveredText(s.coveredWeightPermille) }} /></span>{coveredText(s.coveredWeightPermille)}</span></td>
+                      <td className="eb-sbg-table-final">{s.final !== null ? s.final : "—"}</td>
+                      <td><StatusBadge tone={standing.tone}>{standing.label}</StatusBadge></td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
 
       <section className="eb-sbg-panel" aria-labelledby="eb-sbg-exams-title">
         <h2 id="eb-sbg-exams-title" className="eb-sbg-h2">امتحاناتي القادمة</h2>
@@ -135,14 +230,14 @@ export default function StudentBagrutPage({ card, stale, onBack }: { card: Stude
       </section>
 
       <section className="eb-sbg-panel" aria-labelledby="eb-sbg-subjects-title">
-        <h2 id="eb-sbg-subjects-title" className="eb-sbg-h2">موادي</h2>
+        <h2 id="eb-sbg-subjects-title" className="eb-sbg-h2">موادي بالتفصيل</h2>
         {card.subjects.length === 0 && <p className="eb-sbg-muted">لم تُحدَّد موادك بعد. راجع مربّي صفك.</p>}
         {card.subjects.map(s => {
           const standing = standingWords(s.standing);
           return (
-            <article key={s.subjectId} className="eb-sbg-subject" aria-labelledby={"eb-sbg-subject-" + s.subjectId}>
+            <article key={s.subjectId} id={"eb-sbg-subject-" + s.subjectId} className={"eb-sbg-subject is-" + standing.tone} aria-labelledby={"eb-sbg-subject-h-" + s.subjectId}>
               <div className="eb-sbg-subject-head">
-                <h3 id={"eb-sbg-subject-" + s.subjectId} className="eb-sbg-h3"><bdi>{nameOf(s.labels)}</bdi></h3>
+                <h3 id={"eb-sbg-subject-h-" + s.subjectId} className="eb-sbg-h3"><bdi>{nameOf(s.labels)}</bdi></h3>
                 {s.units !== null && <span className="eb-sbg-muted">{s.units} وحدات</span>}
                 <StatusBadge tone={standing.tone}>{standing.label}</StatusBadge>
                 {s.final !== null && <span className="eb-sbg-final" aria-label={"العلامة النهائية: " + s.final}>{s.final}</span>}
@@ -172,7 +267,10 @@ export default function StudentBagrutPage({ card, stale, onBack }: { card: Stude
         </section>
       )}
 
-      <p className="eb-sbg-foot">العلامات يُدخلها طاقم المدرسة، والحسابات بحسب قواعد طبقتك. إن رأيت علامة ناقصة أو خطأً فراجع مربّي صفك.</p>
-    </main>
+      <p className="eb-sbg-foot">العلامات يُدخلها طاقم المدرسة، والحسابات بحسب قواعد طبقتك. الخطة أعلاه مبنية على هذه العلامات نفسها. إن رأيت علامة ناقصة أو خطأً فراجع مربّي صفك.</p>
+    </>
   );
+  return embedded
+    ? <div className="eb-sbg-surface is-embedded">{content}</div>
+    : <main className="student-portal eb-student-shell eb-sbg-surface" dir="rtl">{content}</main>;
 }
