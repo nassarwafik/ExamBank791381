@@ -191,3 +191,5 @@
 .lab-tt-practice-cell.is-wrong input{ border-color:var(--eb-danger-tx); }
 .lab-tt-practice-mark{ font-weight:700; }
 .lab-tt-practice-actions{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-2); }
+/* CE9b — the compact player's options, closed (`hidden` wins over every display rule of the bar above). */
+.lab-trace-bar[hidden], .lab-trace-options[hidden]{ display:none; }

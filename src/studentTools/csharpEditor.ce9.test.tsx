@@ -147,6 +147,39 @@ describe("CE9 — the panels follow the runs", () => {
     expect(tab("تشغيل مرئي").getAttribute("aria-selected")).toBe("true");
     expect(await within(screen.getByTestId("csharp-pane-visual")).findByRole("button", { name: "الخطوة التالية" })).toBeTruthy();
   });
+  it("CE9b — the studio's player is simple: step buttons and the counter; speed and every option behind ONE «خيارات…»", async () => {
+    render(<CSharpEditorTool runner={runner()} full draftKey={KEY} />);
+    fireEvent.change(code(), { target: { value: SOURCE } });
+    const visual = within(screen.getByRole("toolbar", { name: "أدوات المحرر" })).getByRole("button", { name: "تشغيل مرئي" }) as HTMLButtonElement;
+    await waitFor(() => expect(visual.disabled).toBe(false));
+    fireEvent.click(visual);
+    const pane = screen.getByTestId("csharp-pane-visual");
+    const nav = await within(pane).findByTestId("lab-trace-nav");
+    expect(within(nav).getAllByRole("button").map(b => b.textContent)).toEqual(["من البداية", "الخطوة السابقة", "الخطوة التالية", "▶ تشغيل تلقائي", "خيارات…"]);
+    expect(within(nav).queryByRole("combobox", { name: /السرعة/ })).toBeNull();
+    expect(within(pane).queryByTestId("csharp-table-setup-toggle")).toBeNull();          // the columns are in the player now
+    const options = within(pane).getByTestId("lab-trace-options");
+    expect(options.hidden).toBe(true);
+    const more = within(nav).getByRole("button", { name: "خيارات…" });
+    expect(more.getAttribute("aria-expanded")).toBe("false");
+    fireEvent.click(more);
+    expect(options.hidden).toBe(false);
+    expect(within(options).getByRole("combobox", { name: /السرعة/ })).toBeTruthy();
+    expect(within(options).getByRole("checkbox", { name: /جدول التتبّع/ })).toBeTruthy();
+    expect(within(options).getByRole("button", { name: "توسيع" })).toBeTruthy();
+    expect(within(nav).getByRole("button", { name: "إخفاء الخيارات" }).getAttribute("aria-expanded")).toBe("true");
+  });
+  it("CE9b — «إلى نقطة التوقف التالية» appears in the simple player once there is a breakpoint", async () => {
+    render(<CSharpEditorTool runner={runner()} full draftKey={KEY} />);
+    fireEvent.change(code(), { target: { value: SOURCE } });
+    const visual = within(screen.getByRole("toolbar", { name: "أدوات المحرر" })).getByRole("button", { name: "تشغيل مرئي" }) as HTMLButtonElement;
+    await waitFor(() => expect(visual.disabled).toBe(false));
+    fireEvent.click(visual);
+    const nav = await within(screen.getByTestId("csharp-pane-visual")).findByTestId("lab-trace-nav");
+    expect(within(nav).queryByRole("button", { name: "إلى نقطة التوقف التالية" })).toBeNull();
+    fireEvent.keyDown(code(), { key: "F9" });                                            // a breakpoint on the cursor's line
+    expect(await within(nav).findByRole("button", { name: "إلى نقطة التوقف التالية" })).toBeTruthy();
+  });
   it("no «تشغيل مرئي» in the tool bar where the runner does not record", () => {
     render(<CSharpEditorTool runner={runner({ trace: undefined })} full />);
     expect(screen.queryByTestId("csharp-bar-trace")).toBeNull();

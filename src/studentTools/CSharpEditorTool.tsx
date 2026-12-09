@@ -445,7 +445,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
       {traced.result.trace && (
         <Suspense fallback={<p className="stt-hint" role="status">جارٍ تجهيز العرض…</p>}>
           <LabTraceView trace={traced.result.trace} epoch={traced.epoch} dock={dock} stale={stale} onRerun={traceRun} stderr={traced.result.stderr}
-            breakpoints={breakpoints} onBreakpoints={setBreakpoints} onLine={setShownLine} tableSpecs={tableSpecs}
+            breakpoints={breakpoints} onBreakpoints={setBreakpoints} onLine={setShownLine} tableSpecs={tableSpecs} compact={studio}
             retrace={(options, signal) => runner!.trace!(traced.source, traced.stdin, signal, { ...options, watch: watchOf(tableSpecs.specs) })} />
         </Suspense>
       )}
@@ -565,7 +565,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
                 <div className="stt-row stt-cs-actions">
                   <button type="button" className={"stt-btn" + (showing ? "" : " is-primary")} onClick={() => { void traceRun(); }} disabled={!pressable}
                     title="يشغّل البرنامج خطوة خطوة ويرسم المباني والمتغيّرات (Ctrl+Shift+Enter)">{showing ? "↻ تشغيل مرئي من جديد" : "▶ تشغيل مرئي"}</button>
-                  {tableSetupButton}
+                  {!showing && tableSetupButton}   {/* CE9b: after the run, the table's columns are in the player's «خيارات…» */}
                 </div>
                 {showing && <div ref={setDock} className="stt-cs-dock" />}
               </div>

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import { createPortal } from "react-dom";
 import CallTreeView from "./CallTreeView";
 import ObjectDiagram from "./ObjectDiagram";
@@ -67,7 +67,10 @@ type Retrace = (options: LabTraceOptions, signal: AbortSignal) => Promise<LabTra
 
 // CE3 (docs/enterprise-csharp-editor-review-ce.md §12): the editor around it may own the breakpoints (`breakpoints` / `onBreakpoints`:
 // one set for the program's margin and this player) and hears which line the step shown ran (`onLine`, to light it in the program).
-type Extra = { dock?: HTMLElement | null; stale?: boolean; onRerun?: () => void; stderr?: string;
+// CE9b (docs/enterprise-csharp-editor-review-ce.md §19.1; owner request 2026-12-09): `compact` — the C# studio's simpler player: the
+// bar keeps the step buttons and the counter, «إلى نقطة التوقف التالية» only while there are breakpoints, and ONE «خيارات…» that opens
+// the rest (speed, every option, «توسيع», the keyboard's keys). Nothing is removed: the same options, behind one button.
+type Extra = { dock?: HTMLElement | null; stale?: boolean; onRerun?: () => void; stderr?: string; compact?: boolean;
   breakpoints?: ReadonlySet<number>; onBreakpoints?: Dispatch<SetStateAction<ReadonlySet<number>>>; onLine?: (line: number | null) => void };
 
 export default function LabTraceView({ trace, epoch, retrace, tableSpecs, ...extra }: { trace: DsTrace; epoch: number; retrace?: Retrace; tableSpecs?: TraceSpecs } & Extra) {
@@ -80,13 +83,15 @@ export default function LabTraceView({ trace, epoch, retrace, tableSpecs, ...ext
 
 const stopNote = (line: number, isBreak: boolean) => (isBreak ? "توقف عند نقطة التوقف على السطر " + line + "." : "توقف عند Viz.Pause على السطر " + line + ".");
 
-function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = "", breakpoints: shared, onBreakpoints, onLine, specs, onSpec }: { first: DsTrace; epoch: number; retrace?: Retrace } & Extra & TraceSpecs) {
+function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = "", compact = false, breakpoints: shared, onBreakpoints, onLine, specs, onSpec }: { first: DsTrace; epoch: number; retrace?: Retrace } & Extra & TraceSpecs) {
   const [trace, setTrace] = useState(first);
   const total = trace.steps.length;
   const [atRaw, setAt] = useState(0);
   const at = Math.min(atRaw, total - 1);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState<Speed>("normal");
+  const [optionsOpen, setOptionsOpen] = useState(false);   // CE9b: the compact player's «خيارات…»
+  const optionsId = useId();
   const [opsOnly, setOpsOnly] = useState(false);
   const [own, setOwn] = useState<ReadonlySet<number>>(new Set());
   const breakpoints = shared ?? own, setBreakpoints = onBreakpoints ?? setOwn;   // CE3: the editor's set when it gives one
@@ -245,6 +250,13 @@ function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = 
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  const speedField = (
+    <label className="lab-trace-speed">السرعة
+      <select value={speed} onChange={e => setSpeed(e.target.value as Speed)}>
+        {(Object.keys(SPEEDS) as Speed[]).map(k => <option key={k} value={k}>{SPEED_NAMES[k]}</option>)}
+      </select>
+    </label>
+  );
   const bar: ReactNode = (
     <div ref={barRef} className={"lab-trace-bar is-nav" + (stale ? " is-stale" : "")} role="toolbar" aria-label="التحكم بالتشغيل المرئي" data-testid="lab-trace-nav">
       <div className="lab-trace-row">
@@ -254,16 +266,16 @@ function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = 
         <button type="button" className="learning-trace-btn is-play" aria-pressed={playing} onClick={() => { setNote(""); setPlaying(p => !p); }} disabled={!playing && isLast} aria-keyshortcuts="Space">
           {playing ? "⏸ إيقاف" : "▶ تشغيل تلقائي"}
         </button>
-        <label className="lab-trace-speed">السرعة
-          <select value={speed} onChange={e => setSpeed(e.target.value as Speed)}>
-            {(Object.keys(SPEEDS) as Speed[]).map(k => <option key={k} value={k}>{SPEED_NAMES[k]}</option>)}
-          </select>
-        </label>
-        <button type="button" className="learning-trace-btn" onClick={toBreak}>إلى نقطة التوقف التالية</button>
+        {!compact && speedField}
+        {(!compact || breakpoints.size > 0) && <button type="button" className="learning-trace-btn" onClick={toBreak}>إلى نقطة التوقف التالية</button>}
         <span className="learning-trace-counter">الخطوة <span dir="ltr">{at + 1} / {total}</span></span>
         {total > 12 && (
           <input type="range" className="learning-trace-slider" dir="ltr" min={1} max={total} value={at + 1} aria-label="انتقل إلى الخطوة"
             aria-valuetext={"الخطوة " + (at + 1) + " من " + total} onChange={e => { setWalk(null); setAt(Number(e.target.value) - 1); setNote(""); }} />
+        )}
+        {compact && (
+          <button type="button" className="learning-trace-btn lab-trace-more" aria-expanded={optionsOpen} aria-controls={optionsId} onClick={() => setOptionsOpen(o => !o)}
+            data-testid="lab-trace-more">{optionsOpen ? "إخفاء الخيارات" : "خيارات…"}</button>
         )}
       </div>
       {stale && (
@@ -272,7 +284,7 @@ function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = 
           {onRerun && <button type="button" className="learning-trace-btn is-next" onClick={onRerun}>أعد التشغيل المرئي</button>}
         </p>
       )}
-      <p className="lab-trace-note" role="status" aria-live="polite">{note || (breakpoints.size ? "نقاط التوقف: السطر " + [...breakpoints].sort((a, b) => a - b).join("، ") + "." : "انقر رقم سطر في البرنامج لتضع نقطة توقّف.")}</p>
+      {(!compact || note || breakpoints.size > 0) && <p className="lab-trace-note" role="status" aria-live="polite">{note || (breakpoints.size ? "نقاط التوقف: السطر " + [...breakpoints].sort((a, b) => a - b).join("، ") + "." : "انقر رقم سطر في البرنامج لتضع نقطة توقّف.")}</p>}
     </div>
   );
   const docked = !expanded && !!dock;
@@ -280,7 +292,8 @@ function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = 
   const body = (
     <div ref={rootRef} className={"lab-trace" + (motion ? " has-motion" : "")} data-testid={expanded ? "csharp-trace-wide" : "csharp-trace"}>
       {docked ? createPortal(bar, dock) : bar}
-      <div className="lab-trace-bar lab-trace-options" aria-label="خيارات التشغيل المرئي" role="group">
+      <div id={optionsId} className="lab-trace-bar lab-trace-options" aria-label="خيارات التشغيل المرئي" role="group" hidden={compact && !optionsOpen} data-testid="lab-trace-options">
+        {compact && speedField}
         <label className="lab-trace-check"><input type="checkbox" checked={opsOnly} onChange={e => setOps(e.target.checked)} /> عمليات المباني فقط</label>
         {retrace && (
           <label className="lab-trace-check" title="يرسم Stack و Queue الخاصّين بالكتاب كعقد مترابطة كما بُنيا">
