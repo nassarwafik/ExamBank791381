@@ -46,6 +46,8 @@
     border-radius:0 0 var(--eb-r-xs) var(--eb-r-xs); background:currentColor;
   }
   .eb-sp-quicknav-item[aria-disabled="true"]{ opacity:.45; cursor:default; }
+  /* BGR19.1 — «بجروتي+» stays emerald when it is the open view too (owner decision 2026-12-09); the top marker follows currentColor. */
+  .eb-sp-quicknav-item.is-emphasis.is-active{ color:var(--eb-book-emerald-ink); }
 
   /* Bottom clearance: the last portal content can always scroll above the bar (phone only, only with the bar). */
   .eb-student-shell.has-quick-nav .student-shell{
