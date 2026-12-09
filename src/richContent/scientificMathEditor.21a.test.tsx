@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { describe, it, expect, afterEach } from "vitest";
 import { useState } from "react";
-import { render, cleanup, act, fireEvent, screen, within } from "@testing-library/react";
+import { render, cleanup, act, fireEvent, screen, within, waitFor } from "@testing-library/react";
 import RichContentEditor from "./RichContentEditor";
 import { MATH_FEATURE_LABELS } from "./mathFeatureLabels";
 import MathSnippetPalette from "./MathSnippetPalette";
@@ -31,6 +31,14 @@ const mount = (source?: string, disabled?: boolean) => {
 const field = (n = 1) => screen.getByLabelText("صيغة الكتلة " + n) as HTMLTextAreaElement;
 const sourceOf = (v: RichContentV1 | undefined, i = 0) => (v!.blocks[i] as Extract<RichBlock, { type: "math" }>).source;
 const preview = () => document.querySelector(".rc-math-editor .rc-math-preview");
+// The preview's MathML arrives through two lazy chunks (RichContentRenderer → RichMath): wait for the element itself, never for a fixed
+// time — under the full suite's load the first import can outlast `settle` (the failure seen on 0c52c9b5; reproduced by delaying the
+// RichMath chunk 400 ms). `waitFor` keeps its default bound.
+const previewMath = () => waitFor(() => {
+  const math = preview()?.querySelector("math");
+  if (!math) throw new Error("the preview has no MathML yet");
+  return math;
+});
 const MATRIX = "\\begin{pmatrix}\n  a & b \\\\\n  c & d\n\\end{pmatrix}";
 const byId = (id: string) => MATH_FEATURES.find(f => f.id === id)!;
 async function openPalette() {
@@ -52,7 +60,7 @@ describe("21A-ED1 the math source field", () => {
     expect(f.closest("[dir=rtl]")).toBeTruthy();
     expect(f.maxLength).toBe(RICH_LIMITS.mathChars);
     expect(screen.getByText("✓ صيغة صالحة")).toBeTruthy();
-    expect(preview()!.querySelector("math")!.getAttribute("dir")).toBe("ltr");
+    expect((await previewMath()).getAttribute("dir")).toBe("ltr");
     expect(errorsOf(box.value)).toEqual([]);
   });
   it("the textarea grows with the source: 2 rows minimum, one row per line, 8 at most (reviewer mutant V19, review fix 3)", async () => {
@@ -76,7 +84,7 @@ describe("21A-ED1 the math source field", () => {
     expect(field().value).toBe(MATRIX);
     expect(Number(field().getAttribute("rows"))).toBe(4);
     expect(screen.getByText("✓ صيغة صالحة")).toBeTruthy();
-    const t = preview()!.querySelector("math mtable")!;
+    const t = (await previewMath()).querySelector("mtable")!;
     expect(t.querySelectorAll("mtr")).toHaveLength(2);
     expect([t.previousElementSibling!.textContent, t.nextElementSibling!.textContent]).toEqual(["(", ")"]);
     expect(preview()!.querySelector("math")!.getAttribute("alttext")).toBe(MATRIX);
