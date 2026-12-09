@@ -29,6 +29,10 @@ const BAGRUT_BASE = ["classes.class.view", "students.student.view", ...APPEARANC
 // import them, edit their details, set a new password, deactivate, archive and restore. Permanent deletion stays out (owner decision
 // D18: no preset holds students.student.delete; the owner grants it explicitly). Listed BY NAME like every module preset.
 const HOMEROOM_STUDENT_CARE = [...STUDENT_CARE, "students.student.import"];
+// OS2 (owner decision 2026-12-09: «أضف الحذف النهائي لصلاحيات المربّي أيضًا») — the homeroom teacher may also delete a student of
+// their class permanently. This is the owner's explicit grant of students.student.delete to these two module presets only; the
+// teaching presets keep D18 unchanged. The server still refuses a delete while work awaits grading (assertNoPendingGrading).
+const HOMEROOM_STUDENT_CARE_WITH_DELETE = [...HOMEROOM_STUDENT_CARE, "students.student.delete"];
 // TV1 — the «تطوعي+» capabilities are excluded from every teaching preset for the same reason (docs/enterprise-volunteer-tv-plan.md
 // §5.2): full-teaching is «every teacher capability but these», so a new volunteer.* capability would otherwise enter every teacher's
 // access silently. The module has its own presets below, listed BY NAME.
@@ -76,7 +80,13 @@ const DEFINITIONS = [
   { id: "bagrut-homeroom-teacher", version: 3, label: "مربّي صف (بجروتي+) مع التقارير وإدارة الطلاب", description: "متابعة استحقاق البجروت لطلاب صفه التربوي: إدخال العلامات وتعديلها وسجل تغييراتها، وتقارير الصف وطباعة بطاقات الطلاب، وإدارة طلاب صفه كالمعلم: الإضافة والاستيراد والتعديل وكلمة المرور والتعطيل والأرشفة والاستعادة.",
     capabilities: [...BAGRUT_BASE, ...HOMEROOM_STUDENT_CARE, "bagrut.grades.view", "bagrut.grades.edit", "bagrut.history.view", "bagrut.reports.view"] },
   { id: "volunteer-homeroom", version: 2, label: "مربّي صف (تطوعي+) مع إدارة الطلاب", description: "متابعة تطوع طلاب صفه: ساعاتهم ولقاءاتهم وكشوفهم، وتقييم تأملاتهم، وإقرار لقاءات المشاريع التي يشرف عليها، وإدارة طلاب صفه كالمعلم: الإضافة والاستيراد والتعديل وكلمة المرور والتعطيل والأرشفة والاستعادة.",
-    capabilities: [...BAGRUT_BASE, ...HOMEROOM_STUDENT_CARE, "volunteer.center.view", "volunteer.reflections.evaluate", "volunteer.reports.view", "volunteer.sessions.attest"] }
+    capabilities: [...BAGRUT_BASE, ...HOMEROOM_STUDENT_CARE, "volunteer.center.view", "volunteer.reflections.evaluate", "volunteer.reports.view", "volunteer.sessions.attest"] },
+  // OS2 — a NEW version each with the permanent deletion (HOMEROOM_STUDENT_CARE_WITH_DELETE above). The OS1 versions stay exactly as
+  // published; a teacher on one keeps it until the owner moves the account («تغيير الصلاحيات»).
+  { id: "bagrut-homeroom-teacher", version: 4, label: "مربّي صف (بجروتي+) مع التقارير وإدارة الطلاب والحذف", description: "متابعة استحقاق البجروت لطلاب صفه التربوي: إدخال العلامات وتعديلها وسجل تغييراتها، وتقارير الصف وطباعة بطاقات الطلاب، وإدارة طلاب صفه كالمعلم: الإضافة والاستيراد والتعديل وكلمة المرور والتعطيل والأرشفة والاستعادة والحذف النهائي.",
+    capabilities: [...BAGRUT_BASE, ...HOMEROOM_STUDENT_CARE_WITH_DELETE, "bagrut.grades.view", "bagrut.grades.edit", "bagrut.history.view", "bagrut.reports.view"] },
+  { id: "volunteer-homeroom", version: 3, label: "مربّي صف (تطوعي+) مع إدارة الطلاب والحذف", description: "متابعة تطوع طلاب صفه: ساعاتهم ولقاءاتهم وكشوفهم، وتقييم تأملاتهم، وإقرار لقاءات المشاريع التي يشرف عليها، وإدارة طلاب صفه كالمعلم: الإضافة والاستيراد والتعديل وكلمة المرور والتعطيل والأرشفة والاستعادة والحذف النهائي.",
+    capabilities: [...BAGRUT_BASE, ...HOMEROOM_STUDENT_CARE_WITH_DELETE, "volunteer.center.view", "volunteer.reflections.evaluate", "volunteer.reports.view", "volunteer.sessions.attest"] }
 ];
 
 const PRESETS = Object.freeze(DEFINITIONS.map(p => Object.freeze({ ...p, capabilities: Object.freeze([...new Set(p.capabilities)]) })));

@@ -180,7 +180,7 @@ describe("OS1 the homeroom teacher's presets: a new version with the care of the
     expect(presetProblems()).toEqual([]);
     for (const [id, from, to] of [["bagrut-homeroom-teacher", 2, 3], ["volunteer-homeroom", 1, 2]]) {
       const prev = preset(id, from), next = preset(id, to);
-      expect([id, isCurrentPreset(prev), isCurrentPreset(next)]).toEqual([id, false, true]);
+      expect([id, isCurrentPreset(prev)]).toEqual([id, false]);   // (OS2 superseded the OS1 version in turn: see below)
       expect(studentCaps(prev)).toEqual(["students.student.view"]);   // the published version is unchanged
       expect(studentCaps(next)).toEqual([...CARE].sort());
       expect(next.capabilities.filter(c => !prev.capabilities.includes(c)).sort()).toEqual(CARE.filter(c => c !== "students.student.view").sort());
@@ -222,5 +222,52 @@ describe("OS1 the homeroom teacher's presets: a new version with the care of the
       expect([id, del.status, del.jsonBody.code]).toEqual([id, 403, "CAPABILITY_DENIED"]);
     }
     expect((await act({ action: "create", classId: "cA", firstName: "آدم", familyName: "ناصر", identityNumber: "300000002" })).status).toBe(200);
+  });
+});
+
+// OS2 — owner decision (2026-12-09): «أضف الحذف النهائي لصلاحيات المربّي أيضًا». The OS1 versions are published and stay as they are:
+// the permanent deletion comes as a NEW version of each homeroom preset. The teaching presets keep D18.
+describe("OS2 the homeroom teacher's presets: a new version with the permanent deletion", () => {
+  const give = (ctx, presetId, version) => {
+    const { revision } = buildRevision({ accountId: SARA, presetId, presetVersion: version, createdBy: "owner:" + OWNER_ID });
+    ctx.mem.setJson("platform/access/revisions/" + revision.revisionId + ".json", revision);
+    ctx.mem.setJson(teacherAccountName(SARA), { ...ctx.mem.getJson(teacherAccountName(SARA)), accessRevisionId: revision.revisionId, accessPreset: { id: presetId, version } });
+  };
+  const act = (ctx, body) => students({ method: "POST", url: "https://x/api/students", headers: hdr(ctx.sara), json: async () => body }, ctx.deps);
+
+  it("bagrut-homeroom-teacher@4 and volunteer-homeroom@3 = the OS1 version plus students.student.delete, nothing else; they are current", () => {
+    expect(presetProblems()).toEqual([]);
+    for (const [id, from, to] of [["bagrut-homeroom-teacher", 3, 4], ["volunteer-homeroom", 2, 3]]) {
+      const prev = preset(id, from), next = preset(id, to);
+      expect([id, isCurrentPreset(prev), isCurrentPreset(next)]).toEqual([id, false, true]);
+      expect(prev.capabilities).not.toContain("students.student.delete");   // the published OS1 version is unchanged
+      expect(next.capabilities.filter(c => !prev.capabilities.includes(c))).toEqual(["students.student.delete"]);
+      expect(prev.capabilities.filter(c => !next.capabilities.includes(c))).toEqual([]);
+      expect(next.capabilities).not.toContain("students.student.move");
+    }
+    // D18 is unchanged for the teaching presets
+    for (const [id, version] of [["full-teaching", 1], ["full-teaching", 2], ["learning-ready-assignments", 1], ["learning-only", 1]]) expect([id, version, preset(id, version).capabilities.includes("students.student.delete")]).toEqual([id, version, false]);
+  });
+
+  it("in the enforce mode the homeroom teacher on the new version deletes a student of their class; on the OS1 version it is refused", async () => {
+    for (const [id, before, after] of [["bagrut-homeroom-teacher", 3, 4], ["volunteer-homeroom", 2, 3]]) {
+      const ctx = setup();
+      ctx.mem.setJson(ACCESS_CONTROL_DOC, { schemaVersion: 1, mode: "enforce" });
+      const { student } = await addStudent(ctx, "cA", { firstName: "ليان", familyName: "سعيد", identityNumber: "300000001" });
+      const { student: other } = await addStudent(ctx, "cB", { firstName: "آدم", familyName: "ناصر", identityNumber: "300000002" });
+      give(ctx, id, before);
+      const refused = await act(ctx, { action: "delete", userId: student.userId });
+      expect([id, before, refused.status, refused.jsonBody.code]).toEqual([id, before, 403, "CAPABILITY_DENIED"]);
+      expect(userDoc(ctx, student.userId)).toBeTruthy();
+      give(ctx, id, after);
+      // the capability opens nothing by itself: another teacher's student stays out of reach
+      expect([id, (await act(ctx, { action: "delete", userId: other.userId })).status]).toEqual([id, 404]);
+      expect(userDoc(ctx, other.userId)).toBeTruthy();
+      const r = await act(ctx, { action: "delete", userId: student.userId });
+      expect([id, r.status, r.jsonBody.deleted]).toEqual([id, 200, true]);
+      expect(userDoc(ctx, student.userId)).toBeFalsy();
+      expect(ctx.mem.getJson(authName("300000001"))).toBeFalsy();
+      expect((await signIn(ctx, "300000001", "anything-1")).status).toBe(401);
+    }
   });
 });
