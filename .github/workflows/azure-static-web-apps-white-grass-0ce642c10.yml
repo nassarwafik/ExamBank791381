@@ -9,16 +9,24 @@ on:
     branches:
       - main
 
+# A new push to the same pull request cancels its older, now-outdated run. A push to main and a PR's close never cancel.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.action != 'closed' && github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 jobs:
-  # Hard quality gate: the full Vitest suite and the production build must both
-  # pass before any Azure deployment is attempted. This job never receives the
-  # Azure deployment secret. Runs on push to main and on PR
-  # opened/synchronize/reopened, but NOT on PR closed (nothing to test when we
-  # are only tearing down a preview environment).
-  quality_gate:
+  # Hard quality gate: the full Vitest suite, the production build and lint must all pass before any Azure deployment is
+  # attempted. Neither job receives the Azure deployment secret. Runs on push to main and on PR opened/synchronize/reopened,
+  # but NOT on PR closed (nothing to test when we are only tearing down a preview environment).
+  # Speed: the full suite is split into 4 parallel parts with Vitest's --shard (every test file runs in exactly one part;
+  # fail-fast stops the others on the first failure). The gate job below waits for all 4 parts, then builds and lints.
+  unit_tests:
     if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.action != 'closed')
     runs-on: ubuntu-latest
-    name: Quality Gate — Tests & Build
+    name: Quality Gate — Tests (part ${{ matrix.shard }} of 4)
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -36,8 +44,36 @@ jobs:
         run: npm ci
       - name: Install API dependencies
         run: npm ci --prefix api
-      - name: Run tests
-        run: npm test
+      - name: Run tests (part ${{ matrix.shard }} of 4)
+        run: npm test -- --shard=${{ matrix.shard }}/4
+
+  quality_gate:
+    needs: unit_tests
+    # always(): this job must FAIL (never be "skipped") when a test part fails or is cancelled, because a skipped required
+    # check counts as passed in branch protection.
+    if: always() && (github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.action != 'closed'))
+    runs-on: ubuntu-latest
+    name: Quality Gate — Tests & Build
+    steps:
+      - name: Every test part passed
+        run: |
+          test "${{ needs.unit_tests.result }}" = "success" || { echo "::error::Test parts result - ${{ needs.unit_tests.result }}"; exit 1; }
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+          lfs: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            api/package-lock.json
+      - name: Install app dependencies
+        run: npm ci
+      - name: Install API dependencies
+        run: npm ci --prefix api
       - name: Build application
         run: npm run build
       # Phase 11A — lint gate. oxlint exits non-zero only on ERROR-level findings (e.g. rules-of-hooks); the existing

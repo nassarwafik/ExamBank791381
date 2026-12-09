@@ -1,6 +1,7 @@
 /// <reference types="node" />
 // Phase 11A — the CI quality gate is part of the product's safety net: the deploy job must depend on a gate that
-// runs the full test suite, the production build (tsc + vite + bundle guard) and lint, in that order. Lint must stay
+// runs the full test suite (in parallel parts that together cover every file), then the production build (tsc + vite +
+// bundle guard) and lint, in that order. Lint must stay
 // able to fail the gate on ERROR-level findings (the React rules-of-hooks rule is kept at "error"), while the
 // existing warning baseline does not block. This file reads the workflow and configs as text (no YAML dependency).
 import { describe, it, expect } from "vitest";
@@ -20,11 +21,24 @@ function jobBlock(name: string): string {
 }
 
 describe("CI quality gate (Phase 11A)", () => {
-  it("the gate runs tests, then the build, then lint — each as its own step", () => {
+  it("the full suite runs in N parallel parts that together cover every test file (1..N, each part once)", () => {
+    const tests = jobBlock("unit_tests");
+    const total = /run: npm test -- --shard=\$\{\{ matrix\.shard \}\}\/(\d+)\n/.exec(tests);
+    expect(total, "npm test with --shard=<part>/<N>").not.toBeNull();
+    const n = Number(total![1]);
+    const parts = /shard: \[([\d, ]+)\]/.exec(tests);
+    expect(parts, "matrix.shard list").not.toBeNull();
+    expect(parts![1].split(",").map(Number)).toEqual(Array.from({ length: n }, (_, i) => i + 1));
+    expect(tests).toMatch(/fail-fast: true/);
+    expect(tests).not.toMatch(/continue-on-error|npm test[^\n]*\|\|/);
+  });
+  it("the gate waits for every test part, fails (never skips) when one did not pass, then builds, then lints", () => {
     const gate = jobBlock("quality_gate");
-    const test = gate.indexOf("run: npm test"), build = gate.indexOf("run: npm run build"), lint = gate.indexOf("run: npm run lint");
-    expect(test).toBeGreaterThan(0);
-    expect(build).toBeGreaterThan(test);
+    expect(gate).toMatch(/needs: unit_tests\n/);
+    expect(gate).toMatch(/if: always\(\) && /);   // a skipped required check would count as passed
+    const guard = gate.indexOf('run: |\n          test "${{ needs.unit_tests.result }}" = "success" || {'), build = gate.indexOf("run: npm run build"), lint = gate.indexOf("run: npm run lint");
+    expect(guard).toBeGreaterThan(0);
+    expect(build).toBeGreaterThan(guard);
     expect(lint).toBeGreaterThan(build);
     expect(gate).not.toMatch(/npm run lint\s*\|\|\s*true|continue-on-error:\s*true/);   // lint can actually fail the gate
   });
