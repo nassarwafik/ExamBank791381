@@ -503,6 +503,10 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
             {state.kind === "running"
               ? <button type="button" className="stt-btn is-stop stt-cs-run" onClick={stop} data-testid="csharp-stop" title="يوقف البرنامج الآن، مثل حلقة لا تنتهي">■ إيقاف</button>
               : <button type="button" className="stt-btn is-primary stt-cs-run" onClick={() => { void run(); }} disabled={!pressable} title="Ctrl+Enter"><span aria-hidden="true">▶</span> تشغيل</button>}
+            {canTrace && state.kind !== "running" && (   // the visual run from the tool bar too (its panel opens); the panel keeps its own button
+              <button type="button" className="stt-btn" onClick={() => { void traceRun(); }} disabled={!pressable}
+                title="يشغّل البرنامج خطوة خطوة ويرسم المباني والمتغيّرات (Ctrl+Shift+Enter)" data-testid="csharp-bar-trace"><span aria-hidden="true">⎇</span> تشغيل مرئي</button>
+            )}
             {draftKey && <button type="button" className="stt-btn" aria-pressed={panel === "files"} onClick={() => choose(panel === "files" ? "output" : "files")} data-testid="csharp-my-programs">برامجي</button>}
             {draftKey && <button type="button" className="stt-btn" onClick={() => { downloadCs(source, csFileName()); setFilesNote("حُفظ البرنامج ملفًا باسم Program.cs (في مجلد التنزيلات عادةً)."); }} disabled={!source.trim()} title="يحفظ البرنامج ملفًا باسم Program.cs على هذا الجهاز">حفظ ملف ‎.cs</button>}
             <button type="button" className="stt-btn" onClick={copy} disabled={!source.trim()}>نسخ الكود</button>

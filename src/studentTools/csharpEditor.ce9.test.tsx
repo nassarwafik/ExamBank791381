@@ -134,6 +134,23 @@ describe("CE9 — the panels follow the runs", () => {
     fireEvent.change(code(), { target: { value: SOURCE + "\n" } });                     // changed since the run: the player's copy shows again
     expect(tool().classList.contains("is-tracing")).toBe(false);
   });
+  it("«تشغيل مرئي» in the tool bar too (the name the lab page's browser check clicks): it records and opens its panel", async () => {
+    const r = runner();
+    render(<CSharpEditorTool runner={r} full draftKey={KEY} />);
+    fireEvent.change(code(), { target: { value: SOURCE } });
+    const bar = screen.getByRole("toolbar", { name: "أدوات المحرر" });
+    const visual = within(bar).getByRole("button", { name: "تشغيل مرئي" }) as HTMLButtonElement;
+    expect(screen.getAllByRole("button", { name: "تشغيل مرئي" })).toEqual([visual]);   // the only visible one by that exact name
+    await waitFor(() => expect(visual.disabled).toBe(false));
+    fireEvent.click(visual);
+    await waitFor(() => expect(r.trace).toHaveBeenCalledTimes(1));
+    expect(tab("تشغيل مرئي").getAttribute("aria-selected")).toBe("true");
+    expect(await within(screen.getByTestId("csharp-pane-visual")).findByRole("button", { name: "الخطوة التالية" })).toBeTruthy();
+  });
+  it("no «تشغيل مرئي» in the tool bar where the runner does not record", () => {
+    render(<CSharpEditorTool runner={runner({ trace: undefined })} full />);
+    expect(screen.queryByTestId("csharp-bar-trace")).toBeNull();
+  });
   it("the rail's arrows move between its tabs", () => {
     render(<CSharpEditorTool runner={runner()} full draftKey={KEY} />);
     fireEvent.keyDown(tab("الناتج"), { key: "ArrowDown" });
