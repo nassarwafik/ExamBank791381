@@ -1,4 +1,5 @@
 import { utf8ByteLength } from "../codingQuestion";
+import { joinProject, readFiles, type CsFile } from "./csharpProject";
 
 // CE5 (docs/enterprise-csharp-editor-review-ce.md §14; owner decision §6-2) — the C# editor's programs ON THIS DEVICE, in a COURSE BOOK
 // (and the offline lab page) only — never in an exam or an assignment: the dock gives the editor a `draftKey` only in a book, as it
@@ -16,7 +17,9 @@ export const STDIN_MAX_BYTES = 4 * 1024;
 export const EXAMPLES_MAX = 10;
 export const EXAMPLE_NAME_MAX = 40;
 
-export type CSharpProgram = { source: string; stdin: string };
+// CE10 (§20): a program of SEVERAL files keeps them in `files` (two or more); `source` stays the joined program (csharpProject.ts), so
+// what an older reader of this key finds is still one whole program that runs. `files` is used only when it joins to exactly `source`.
+export type CSharpProgram = { source: string; stdin: string; files?: CsFile[] };
 export type CSharpExample = CSharpProgram & { name: string; savedAt: number };
 
 const storage = (): Storage | null => { try { return typeof localStorage === "undefined" ? null : localStorage; } catch { return null; } };
@@ -27,15 +30,21 @@ const read = (key: string): unknown => { try { const raw = storage()?.getItem(ke
 const write = (key: string, value: unknown): boolean => { try { const s = storage(); if (!s) return false; s.setItem(key, JSON.stringify(value)); return true; } catch { return false; } };
 const remove = (key: string) => { try { storage()?.removeItem(key); } catch { /* nothing to do */ } };
 
+/** CE10 — the files of a stored program, when they are valid, two or more, and join to exactly its `source`; else none. */
+function filesOf(p: CSharpProgram & { files?: unknown }): { files?: CsFile[] } {
+  const files = readFiles(p.files);
+  return files && files.length > 1 && joinProject(files).source === p.source ? { files } : {};
+}
+const stored = (p: CSharpProgram) => ({ source: p.source, stdin: p.stdin, ...(p.files && p.files.length > 1 ? { files: p.files.map(f => ({ name: f.name, source: f.source })) } : {}) });
 /** The saved draft, or null (none, or not a valid one). */
 export function readDraft(key: string): CSharpProgram | null {
   const d = read(key) as { v?: unknown } | null;
-  return d && d.v === 1 && fits(d) ? { source: d.source, stdin: d.stdin } : null;
+  return d && d.v === 1 && fits(d) ? { source: d.source, stdin: d.stdin, ...filesOf(d) } : null;
 }
 /** Saves the draft — or removes it when it is `blank` (the starter program, no input): nothing worth restoring. */
 export function writeDraft(key: string, p: CSharpProgram, blank: boolean): boolean {
   if (blank) { remove(key); return true; }
-  return fits(p) && write(key, { v: 1, source: p.source, stdin: p.stdin });
+  return fits(p) && write(key, { v: 1, ...stored(p) });
 }
 export const clearDraft = (key: string) => remove(key);
 
@@ -46,7 +55,7 @@ export function readExamples(key: string): CSharpExample[] {
   const list = read(examplesKey(key));
   if (!Array.isArray(list)) return [];
   return list.filter((e): e is CSharpExample => fits(e) && nameOk((e as CSharpExample).name) && Number.isFinite((e as CSharpExample).savedAt))
-    .slice(0, EXAMPLES_MAX).map(e => ({ name: e.name, source: e.source, stdin: e.stdin, savedAt: e.savedAt }));
+    .slice(0, EXAMPLES_MAX).map(e => ({ name: e.name, source: e.source, stdin: e.stdin, ...filesOf(e), savedAt: e.savedAt }));
 }
 export const writeExamples = (key: string, list: CSharpExample[]) => write(examplesKey(key), list);
 
@@ -58,7 +67,7 @@ export function saveExample(list: CSharpExample[], name: string, p: CSharpProgra
   if (!fits(p)) return { ok: false, reason: "size" };
   const replaced = list.some(e => e.name === n);
   if (!replaced && list.length >= EXAMPLES_MAX) return { ok: false, reason: "full" };
-  return { ok: true, replaced, list: [{ name: n, source: p.source, stdin: p.stdin, savedAt: now }, ...list.filter(e => e.name !== n)] };
+  return { ok: true, replaced, list: [{ name: n, ...stored(p), savedAt: now }, ...list.filter(e => e.name !== n)] };
 }
 export const deleteExample = (list: CSharpExample[], name: string) => list.filter(e => e.name !== name);
 
