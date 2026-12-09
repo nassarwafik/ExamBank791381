@@ -504,7 +504,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
               ? <button type="button" className="stt-btn is-stop stt-cs-run" onClick={stop} data-testid="csharp-stop" title="يوقف البرنامج الآن، مثل حلقة لا تنتهي">■ إيقاف</button>
               : <button type="button" className="stt-btn is-primary stt-cs-run" onClick={() => { void run(); }} disabled={!pressable} title="Ctrl+Enter"><span aria-hidden="true">▶</span> تشغيل</button>}
             {draftKey && <button type="button" className="stt-btn" aria-pressed={panel === "files"} onClick={() => choose(panel === "files" ? "output" : "files")} data-testid="csharp-my-programs">برامجي</button>}
-            {draftKey && <button type="button" className="stt-btn" onClick={() => { downloadCs(source, csFileName()); setFilesNote("حُفظ البرنامج ملفًا باسم Program.cs (في مجلد التنزيلات عادةً)."); }} disabled={!source.trim()} title="حفظ ملف ‎.cs">حفظ</button>}
+            {draftKey && <button type="button" className="stt-btn" onClick={() => { downloadCs(source, csFileName()); setFilesNote("حُفظ البرنامج ملفًا باسم Program.cs (في مجلد التنزيلات عادةً)."); }} disabled={!source.trim()} title="يحفظ البرنامج ملفًا باسم Program.cs على هذا الجهاز">حفظ ملف ‎.cs</button>}
             <button type="button" className="stt-btn" onClick={copy} disabled={!source.trim()}>نسخ الكود</button>
             <button type="button" className="stt-btn" onClick={() => { changeSource(STARTER); }} disabled={source === STARTER}>إعادة القالب</button>
           </div>

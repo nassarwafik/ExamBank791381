@@ -305,6 +305,7 @@
 .stt-cs-tabs { display: flex; align-items: stretch; min-block-size: 40px; background: var(--eb-surface-2); border-block-end: 1px solid var(--eb-border); }
 .stt-cs-file-tab { display: inline-flex; align-items: center; padding: 0 var(--eb-space-4); background: var(--eb-surface); color: var(--eb-text); border-inline-end: 1px solid var(--eb-border); border-block-start: 2px solid var(--eb-primary); font-size: var(--eb-fs-14); }
 .stt-cs.is-studio .stt-cs-program { flex: 1 1 auto; min-block-size: 0; display: flex; flex-direction: column; }
+.stt-cs.is-studio .stt-cs-program[hidden] { display: none; }
 .stt-cs.is-studio .stt-cs-program .cx-code-editor { flex: 1 1 auto; min-block-size: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
 .stt-cs.is-studio .stt-cs-program .cx-code-frame { block-size: 100%; min-block-size: 0; max-block-size: none; resize: none; border: 0; border-radius: 0; }
 .stt-cs.is-studio .stt-cs-program .cx-code-input, .stt-cs.is-studio .stt-cs-program .cx-code-rich { block-size: 100%; min-block-size: 0; max-block-size: none; resize: none; }
