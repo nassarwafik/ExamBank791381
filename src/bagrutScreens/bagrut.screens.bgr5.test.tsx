@@ -58,7 +58,7 @@ describe("BGR5 the student's card", () => {
     expect(screen.queryByRole("button", { name: /^حذف 64/ })).toBeNull();
 
     // a second questionnaire of the same subject
-    fireEvent.click(screen.getByRole("button", { name: "إضافة محاولة في «" + HISTORY_2 + "»" }));
+    fireEvent.click(screen.getByRole("button", { name: "إدخال علامة في «" + HISTORY_2 + "»" }));
     const form = screen.getByRole("form", { name: "محاولة جديدة في «" + HISTORY_2 + "»" });
     fireEvent.change(within(form).getByLabelText("علامة الامتحان"), { target: { value: "abc" } });
     fireEvent.click(within(form).getByRole("button", { name: "حفظ المحاولة" }));
@@ -103,7 +103,7 @@ describe("BGR5 the student's card", () => {
     fireEvent.change(screen.getByLabelText("التقدير اليدوي"), { target: { value: "chance" } });
     fireEvent.change(note(), { target: { value: "ملاحظة لم تُحفظ بعد" } });
     // another save on the same card: an attempt
-    fireEvent.click(screen.getByRole("button", { name: "إضافة محاولة في «" + HISTORY_2 + "»" }));
+    fireEvent.click(screen.getByRole("button", { name: "إدخال علامة في «" + HISTORY_2 + "»" }));
     const form = screen.getByRole("form", { name: "محاولة جديدة في «" + HISTORY_2 + "»" });
     fireEvent.change(within(form).getByLabelText("علامة الامتحان"), { target: { value: "77" } });
     fireEvent.click(within(form).getByRole("button", { name: "حفظ المحاولة" }));
@@ -136,7 +136,7 @@ describe("BGR5 the student's card", () => {
       if (String(input).includes("studentId=") && (init?.method || "GET") === "GET") await new Promise<void>(resolve => { waiting.push(resolve); });
       return routed(input, init);
     }) as typeof fetch;
-    fireEvent.click(screen.getByRole("button", { name: "إضافة محاولة في «" + HISTORY_2 + "»" }));
+    fireEvent.click(screen.getByRole("button", { name: "إدخال علامة في «" + HISTORY_2 + "»" }));
     const form = screen.getByRole("form", { name: "محاولة جديدة في «" + HISTORY_2 + "»" });
     fireEvent.change(within(form).getByLabelText("علامة الامتحان"), { target: { value: "77" } });
     fireEvent.click(within(form).getByRole("button", { name: "حفظ المحاولة" }));
@@ -167,7 +167,7 @@ describe("BGR5 the student's card", () => {
     await waitFor(() => expect(screen.queryByRole("button", { name: "حذف 64 من «" + HISTORY_1 + "»" })).toBeNull());
     // the subject held nothing else and is not in the plan: the card says so, and the history keeps the deletion with who made it
     expect(screen.getByText(/لا مادة في خطة الطالب ولا علامة مسجَّلة بعد/)).toBeTruthy();
-    const log = screen.getByRole("heading", { name: "سجل تغييرات الطالب" }).closest("section") as HTMLElement;
+    const log = screen.getByRole("heading", { name: "سجل تغييرات الطالب" }).closest("details") as HTMLElement;
     await waitFor(() => expect(within(log).getAllByRole("listitem")).toHaveLength(2));
     const deletion = within(log).getAllByRole("listitem").find(li => (li.textContent || "").includes("64 ← محذوفة"));
     expect(deletion?.textContent).toContain(fx.NAMES[CARMEL]);

@@ -238,7 +238,7 @@ export default function StudentBagrutPage({ card, stale, onBack, embedded = fals
             <article key={s.subjectId} id={"eb-sbg-subject-" + s.subjectId} className={"eb-sbg-subject is-" + standing.tone} aria-labelledby={"eb-sbg-subject-h-" + s.subjectId}>
               <div className="eb-sbg-subject-head">
                 <h3 id={"eb-sbg-subject-h-" + s.subjectId} className="eb-sbg-h3"><bdi>{nameOf(s.labels)}</bdi></h3>
-                {s.units !== null && <span className="eb-sbg-muted">{s.units} وحدات</span>}
+                {s.units !== null && <span className="eb-sbg-muted">{s.units === 0 ? "بلا وحدات" : s.units + " وحدات"}</span>}
                 <StatusBadge tone={standing.tone}>{standing.label}</StatusBadge>
                 {s.final !== null && <span className="eb-sbg-final" aria-label={"العلامة النهائية: " + s.final}>{s.final}</span>}
               </div>

@@ -34,6 +34,8 @@ export type QuestionnaireRule = Readonly<{ key: string; labels: Labels; codes: r
 export type ComponentRule = Readonly<{ weightPermille: number; questionnaire: string } | { weightPermille: number; fromSubject: string }>;
 /**
  * `units: null` — the brief does not state them; the coordinator confirms (reported as «unconfirmed», never guessed).
+ * `units: 0` (owner request 2026-12-09) — a subject that is GRADED and required by a track but adds no units to the certificate
+ * (physical education, 041083): it passes or fails like any subject and counts for nothing in «الوحدات». 1..10 for every other one.
  * BGR10 (optional, owner decision 2026-12-05): `mainCode` — the Ministry's MAIN questionnaire number of the subject (899580), shown
  * next to it; `listed` — questionnaires the coordinator lists under the subject with an EMPTY share: «a field left empty does not enter
  * the grade». They are shown, never weighed: the subject's final comes from `components` alone.
@@ -138,7 +140,7 @@ export function validateRuleSet(input: unknown): RuleProblem[] {
     else subjects.set(s.subjectId, components);
     if (labelsProblem(s.labels)) err("LABELS", p + ".labels");
     if (s.units === null) out.push({ severity: "unconfirmed", code: "UNITS_NOT_SET", path: p + ".units" });
-    else if (!isInt(s.units, 1, 10)) err("UNITS", p + ".units");
+    else if (!isInt(s.units, 0, 10)) err("UNITS", p + ".units");
     if (!Array.isArray(s.components) || !s.components.length) { err("NO_COMPONENTS", p + ".components"); return; }
     let sum = 0;
     const seen = new Set<string>();

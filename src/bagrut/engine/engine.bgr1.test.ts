@@ -254,7 +254,9 @@ describe("BGR1 engine — rules are data (brief 5.5)", () => {
       ["PASS_MARK", rules({ passMark: 55.5 })], ["ROUNDING", rules({ rounding: "floor" as never })], ["RETAKE_POLICY", rules({ retakePolicy: "lowest" as never })],
       ["EXEMPT_POLICY", rules({ exemptPolicy: "zero" as never })], ["MAGEN_RATIO", rules({ defaultMagenRatioPermille: 1001 })], ["SCHEMA_VERSION", { ...rules(), schemaVersion: 2 }],
       ["SLOT_SUBJECTS", rules({ tracks: [{ trackId: "t", labels: he("t"), slots: [{ slotId: "x", labels: he("x"), anyOf: ["ghost"] }] }] })],
-      ["UNITS", rules({ subjects: rules().subjects.map(s => (s.subjectId === "ict" ? { ...s, units: 0 } : s)) })],
+      ["UNITS", rules({ subjects: rules().subjects.map(s => (s.subjectId === "ict" ? { ...s, units: 11 } : s)) })],
+      ["UNITS", rules({ subjects: rules().subjects.map(s => (s.subjectId === "ict" ? { ...s, units: -1 } : s)) })],
+      ["UNITS", rules({ subjects: rules().subjects.map(s => (s.subjectId === "ict" ? { ...s, units: 2.5 } : s)) })],
       ["RULESET_NOT_AN_OBJECT", null]
     ];
     for (const [code, input] of broken) {
@@ -270,14 +272,16 @@ describe("BGR1 engine — rules are data (brief 5.5)", () => {
     const stated = SEED_RULE_SET.subjects.filter(s => s.units !== null).map(s => s.subjectId + ":" + s.units);
     // BGR11: the Ministry's booklet states the rest; only the three hours requirements (30 / 90 שע) carry no units.
     expect(stated).toEqual(["history:2", "civics:2", "heritage:1", "hebrew:3", "arabic3:3", "arabic5:5", "english3:3", "english4:4", "english5:5", "math3:3", "math4:4", "math5:5",
-      "physics:5", "biology:5", "cs:3", "cs5:5", "cs.project:5", "ict:5", "ict.project:5", "management:5", "health:5", "health.project:5", "agriculture:5", "agriculture.thesis:5"]);
+      "physics:5", "biology:5", "cs:3", "cs5:5", "cs.project:5", "ict:5", "ict.project:5", "management:5", "health:5", "health.project:5", "agriculture:5", "agriculture.thesis:5",
+      "physicalEducation:0"]);   // owner request 2026-12-09: physical education is graded, a requirement, and adds no units
     expect(SEED_RULE_SET.subjects.filter(s => s.units === null).map(s => s.subjectId)).toEqual(["general.a", "general.b", "sciences.intro"]);
     expect([SEED_RULE_SET.passMark, SEED_RULE_SET.rounding, SEED_RULE_SET.retakePolicy, SEED_RULE_SET.defaultMagenRatioPermille, SEED_RULE_SET.eligibility.minUnits]).toEqual([55, "halfUp", "highest", 300, 21]);
     // BGR14.1 (owner, 2026-12-07): one ready track — a requirement per compulsory subject, and the major (a 5-unit subject);
     // BGR17 (owner, 2026-12-08): «מורשת ודת» is one of them.
     expect(SEED_RULE_SET.tracks.map(t => [t.trackId, t.slots.map(x => [x.slotId, x.anyOf])])).toEqual([["main", [
       ["history", ["history"]], ["civics", ["civics"]], ["heritage", ["heritage"]], ["hebrew", ["hebrew"]], ["english", ["english3", "english4", "english5"]],
-      ["math", ["math3", "math4", "math5"]], ["arabic", ["arabic3", "arabic5"]], ["major", ["physics", "biology", "cs5", "ict", "management", "health", "agriculture"]]]]]);
+      ["math", ["math3", "math4", "math5"]], ["arabic", ["arabic3", "arabic5"]], ["major", ["physics", "biology", "cs5", "ict", "management", "health", "agriculture"]],
+      ["physicalEducation", ["physicalEducation"]]]]]);   // owner request 2026-12-09
     for (const id of SEED_RULE_SET.tracks[0].slots.find(x => x.slotId === "major")!.anyOf) expect(seed.subject.get(id)!.units).toBe(5);
     // BGR11: the magen ratios are the booklet's — 30 %, 50 % for the new mathematics and a final project — and nowhere else.
     const magen = Object.fromEntries(SEED_RULE_SET.questionnaires.filter(x => x.magen !== null).map(x => [x.key, x.magen!.ratioPermille]));
@@ -292,7 +296,7 @@ describe("BGR1 engine — rules are data (brief 5.5)", () => {
     expect(Object.fromEntries(SEED_RULE_SET.subjects.filter(s => s.mainCode).map(s => [s.subjectId, s.mainCode]))).toEqual({
       history: "23250", civics: "34250", heritage: "47180", hebrew: "14380", arabic3: "20380", arabic5: "20580", english3: "16380", english4: "16480", english5: "16580",
       math3: "35380", math4: "35480", math5: "35580", physics: "36580", biology: "43580", cs: "899380", cs5: "899580", "cs.project": "883589", ict: "791580", "ict.project": "794589", management: "839580",
-      health: "802580", "health.project": "806589", agriculture: "46580", "agriculture.thesis": "46590" });
+      health: "802580", "health.project": "806589", agriculture: "46580", "agriculture.thesis": "46590", physicalEducation: "041083" });
     const codesOf = (key: string) => SEED_RULE_SET.questionnaires.find(x => x.key === key)!.codes;
     expect([codesOf("math.35381"), codesOf("math.35581"), codesOf("cs.ext"), codesOf("cs.alt"), codesOf("english.oral4"), codesOf("civics.alt")]).toEqual([
       ["35381", "35371"], ["35581", "35571"], ["899371", "899381"], ["899373", "899283", "899372"], ["16486", "16485", "16487"], ["34273", "34262"]]);
