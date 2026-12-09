@@ -4,6 +4,7 @@
 // the student, that the new password is applied and never recorded, the QA-7 stale guard, the published presets left unchanged and
 // the new versions holding exactly the student care (never the permanent deletion), and the owner's form. Same engine and rules as
 // scripts/mutate-p11a.mjs: every mutated file is restored byte-for-byte (sha256 verified), a timeout is not a kill.
+// OS2 — the owner's later decision to give the homeroom teacher the permanent deletion (a new version of each preset): OS2-M*.
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
@@ -12,7 +13,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sha = buf => createHash("sha256").update(buf).digest("hex");
-const TESTS = ["api/tests/owner-student-edit-os1.test.js", "src/owner/OwnerStudentEdit.os1.test.tsx"];
+const TESTS = ["api/tests/owner-student-edit-os1.test.js", "src/owner/OwnerStudentEdit.os1.test.tsx", "api/tests/access-registry-p3a.test.js"];
 const OC = "api/src/functions/owner-classes.js";
 const MS = "api/src/functions/manage-students.js";
 const PRESETS = "api/src/lib/access/presets.js";
@@ -34,10 +35,15 @@ export const MUTANTS = [
     { file: MS, find: "        if (profileStale(c, body)) throw new StudentActionError(409, STUDENT_STALE, \"STUDENT_STALE\");   // QA-7 (the committing version)\n", replace: "" }
   ] },
   // ── the presets ──
-  { id: "OS1-M9", what: "the homeroom teacher's new version holds the permanent deletion", edits: [{ file: PRESETS, find: "const HOMEROOM_STUDENT_CARE = [...STUDENT_CARE, \"students.student.import\"];", replace: "const HOMEROOM_STUDENT_CARE = [...STUDENT_CARE, \"students.student.import\", \"students.student.delete\"];" }] },
+  { id: "OS1-M9", what: "the OS1 homeroom version (published) holds the permanent deletion", edits: [{ file: PRESETS, find: "const HOMEROOM_STUDENT_CARE = [...STUDENT_CARE, \"students.student.import\"];", replace: "const HOMEROOM_STUDENT_CARE = [...STUDENT_CARE, \"students.student.import\", \"students.student.delete\"];" }] },
   { id: "OS1-M10", what: "the new bagrut homeroom version lacks the student care", edits: [{ file: PRESETS, find: "capabilities: [...BAGRUT_BASE, ...HOMEROOM_STUDENT_CARE, \"bagrut.grades.view\"", replace: "capabilities: [...BAGRUT_BASE, \"bagrut.grades.view\"" }] },
   { id: "OS1-M11", what: "the PUBLISHED bagrut homeroom version 2 is changed in place", edits: [{ file: PRESETS, find: "    capabilities: [...BAGRUT_BASE, \"bagrut.grades.view\", \"bagrut.grades.edit\", \"bagrut.history.view\", \"bagrut.reports.view\"] },", replace: "    capabilities: [...BAGRUT_BASE, ...HOMEROOM_STUDENT_CARE, \"bagrut.grades.view\", \"bagrut.grades.edit\", \"bagrut.history.view\", \"bagrut.reports.view\"] }," }] },
   { id: "OS1-M12", what: "the new volunteer homeroom version lacks the student care", edits: [{ file: PRESETS, find: "capabilities: [...BAGRUT_BASE, ...HOMEROOM_STUDENT_CARE, \"volunteer.center.view\"", replace: "capabilities: [...BAGRUT_BASE, \"volunteer.center.view\"" }] },
+  // ── OS2: the permanent deletion for the homeroom teacher ──
+  { id: "OS2-M1", what: "the new homeroom versions lack the permanent deletion", edits: [{ file: PRESETS, find: "const HOMEROOM_STUDENT_CARE_WITH_DELETE = [...HOMEROOM_STUDENT_CARE, \"students.student.delete\"];", replace: "const HOMEROOM_STUDENT_CARE_WITH_DELETE = [...HOMEROOM_STUDENT_CARE];" }] },
+  { id: "OS2-M2", what: "the PUBLISHED OS1 bagrut homeroom version (3) gains the deletion in place", edits: [{ file: PRESETS, find: "capabilities: [...BAGRUT_BASE, ...HOMEROOM_STUDENT_CARE, \"bagrut.grades.view\"", replace: "capabilities: [...BAGRUT_BASE, ...HOMEROOM_STUDENT_CARE_WITH_DELETE, \"bagrut.grades.view\"" }] },
+  { id: "OS2-M3", what: "the new volunteer homeroom version (3) lacks the deletion", edits: [{ file: PRESETS, find: "capabilities: [...BAGRUT_BASE, ...HOMEROOM_STUDENT_CARE_WITH_DELETE, \"volunteer.center.view\"", replace: "capabilities: [...BAGRUT_BASE, ...HOMEROOM_STUDENT_CARE, \"volunteer.center.view\"" }] },
+  { id: "OS2-M4", what: "D18 broken for the teaching presets: full-teaching v2 gains the deletion", edits: [{ file: PRESETS, find: "const NOT_IN_TEACHING_V2 = new Set([\"students.student.delete\", ...BAGRUT, ...VOLUNTEER]);", replace: "const NOT_IN_TEACHING_V2 = new Set([...BAGRUT, ...VOLUNTEER]);" }] },
   // ── the owner's form ──
   { id: "OS1-M13", what: "the form does not send the revision it opened with", edits: [{ file: UI, find: "...(typeof student.profileRevision === \"number\" ? { expectedProfileRevision", replace: "...(false ? { expectedProfileRevision" }] },
   { id: "OS1-M14", what: "the form sends an empty password (or none when typed)", edits: [{ file: UI, find: "...(password ? { password } : {}),", replace: "password: \"\"," }] },
@@ -92,5 +98,5 @@ for (const m of MUTANTS.filter(x => !only || only.has(x.id))) {
 }
 const git = spawnSync("git", ["status", "--porcelain"], { cwd: root, encoding: "utf8" });
 const status = git.stdout.trim();
-console.log("\nOS1: " + results.filter(r => r.verdict === "KILLED").length + "/" + results.length + " KILLED; every mutated file restored byte-for-byte (sha256 verified); git status: " + (status ? "\n" + status : "clean"));
+console.log("\nOS1 + OS2: " + results.filter(r => r.verdict === "KILLED").length + "/" + results.length + " KILLED; every mutated file restored byte-for-byte (sha256 verified); git status: " + (status ? "\n" + status : "clean"));
 if (results.some(r => r.verdict !== "KILLED")) process.exitCode = 1;

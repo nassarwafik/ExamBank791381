@@ -80,7 +80,8 @@ describe("P3-A owner access API", () => {
       "bagrut-layer-coordinator@1 (superseded)", "bagrut-layer-coordinator@2 (superseded)", "bagrut-homeroom-teacher@1 (superseded)", "bagrut-layer-coordinator@3", "bagrut-homeroom-teacher@2 (superseded)",
       // TV1 — the two «تطوعي+» presets (docs/enterprise-volunteer-tv-plan.md §5.2): added, nothing above changed.
       // OS1 — the homeroom teachers' presets gain the care of their class's students as a NEW version each; the earlier ones stay, superseded.
-      "volunteer-officer@1", "volunteer-homeroom@1 (superseded)", "bagrut-homeroom-teacher@3", "volunteer-homeroom@2"]);
+      // OS2 — the owner's decision to add the permanent deletion: a NEW version each again; the OS1 versions stay, superseded.
+      "volunteer-officer@1", "volunteer-homeroom@1 (superseded)", "bagrut-homeroom-teacher@3 (superseded)", "volunteer-homeroom@2 (superseded)", "bagrut-homeroom-teacher@4", "volunteer-homeroom@3"]);
   });
 
   it("assign needs a recent step-up", async () => {
