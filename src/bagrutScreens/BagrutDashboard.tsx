@@ -1,9 +1,32 @@
 import { useMemo, useState } from "react";
 import StatusBadge from "../ui/StatusBadge";
+import { IconUser } from "../icons";
 import type { CompiledRules } from "../bagrut/engine";
 import type { BagrutHomeroom } from "./bagrutApi";
 import { CERTIFICATE_LABEL, CERTIFICATE_TONE, reasonText } from "./bagrutText";
-import { STATUS_ORDER, dashboardRows, followUp, matchesSearch, statusCounts } from "./bagrutView";
+import { STATUS_ORDER, dashboardRows, followUp, matchesSearch, statusCounts, type DashboardRow } from "./bagrutView";
+
+/**
+ * One student as a CARD (owner request 2026-12-09): a round picture — a generic student icon — the name, the class and the status.
+ * The whole card opens the student's card; its button is the name, so a screen reader hears the name and nothing else.
+ */
+function StudentTile({ row, compiled, detailed, onOpen }: { row: DashboardRow; compiled: CompiledRules | null; detailed: boolean; onOpen: (studentId: string) => void }) {
+  const results = row.student.results;
+  const reasons = results ? results.certificate.reasons : [];
+  return (
+    <li className={"eb-bg-tile" + (row.status ? " is-" + CERTIFICATE_TONE[row.status] : "")}>
+      <span className="eb-bg-avatar" aria-hidden="true"><IconUser size={26} /></span>
+      <span className="eb-bg-tile-body">
+        <button type="button" className="eb-bg-student eb-bg-tile-open" onClick={() => onOpen(row.student.userId)}><bdi>{row.student.displayName}</bdi></button>
+        <span className="eb-muted eb-bg-tile-class"><bdi>{row.className}</bdi></span>
+        {row.status && <StatusBadge tone={CERTIFICATE_TONE[row.status]}>{CERTIFICATE_LABEL[row.status]}</StatusBadge>}
+        {detailed && row.highestRequired !== null && <span className="eb-bg-tile-line">أعلى علامة مطلوبة: {row.highestRequired}</span>}
+        {detailed && results && results.estimateDisagrees && <span className="eb-bg-cell-note">التقدير اليدوي يخالف المحسوب</span>}
+        {detailed && compiled && reasons[0] && <span className="eb-bg-people-reason">{reasonText(compiled, reasons[0])}{reasons.length > 1 ? " (+" + (reasons.length - 1) + ")" : ""}</span>}
+      </span>
+    </li>
+  );
+}
 
 /**
  * BGR5 — «بجروتي+»: the layer dashboard (design record §8, §19): how many students stand in each certificate status, per homeroom
@@ -43,19 +66,13 @@ export default function BagrutDashboard({ compiled, homerooms, onOpenStudent }: 
       )}
 
       <label className="eb-bg-field"><span>بحث عن طالب بالاسم</span>
-        <input type="search" value={search} onChange={e => setSearch(e.target.value)} autoComplete="off" />
+        <input type="search" value={search} onChange={e => setSearch(e.target.value)} autoComplete="off" placeholder="اكتب أول حروف الاسم" />
       </label>
       {found && (
         <section aria-label="نتائج البحث">
           {found.length === 0 ? <p className="eb-muted" role="status">لا طالب بهذا الاسم.</p> : (
-            <ul className="eb-bg-people">
-              {found.map(r => (
-                <li key={r.student.userId}>
-                  <button type="button" className="eb-bg-student" onClick={() => onOpenStudent(r.student.userId)}><bdi>{r.student.displayName}</bdi></button>
-                  <span className="eb-muted"><bdi>{r.className}</bdi></span>
-                  {r.status && <StatusBadge tone={CERTIFICATE_TONE[r.status]}>{CERTIFICATE_LABEL[r.status]}</StatusBadge>}
-                </li>
-              ))}
+            <ul className="eb-bg-tiles">
+              {found.map(r => <StudentTile key={r.student.userId} row={r} compiled={compiled} detailed={false} onOpen={onOpenStudent} />)}
             </ul>
           )}
         </section>
@@ -65,17 +82,8 @@ export default function BagrutDashboard({ compiled, homerooms, onOpenStudent }: 
         <section aria-labelledby="eb-bg-followup">
           <h3 id="eb-bg-followup">يحتاج متابعة ({urgent.length})</h3>
           {urgent.length === 0 ? <p className="eb-muted">لا أحد: كل الطلاب مستحقون بحسب القواعد.</p> : (
-            <ul className="eb-bg-people">
-              {urgent.map(r => (
-                <li key={r.student.userId}>
-                  <button type="button" className="eb-bg-student" onClick={() => onOpenStudent(r.student.userId)}><bdi>{r.student.displayName}</bdi></button>
-                  <span className="eb-muted"><bdi>{r.className}</bdi></span>
-                  {r.status && <StatusBadge tone={CERTIFICATE_TONE[r.status]}>{CERTIFICATE_LABEL[r.status]}</StatusBadge>}
-                  {r.highestRequired !== null && <span>أعلى علامة مطلوبة: {r.highestRequired}</span>}
-                  {r.student.results && r.student.results.estimateDisagrees && <span className="eb-bg-cell-note">التقدير اليدوي يخالف المحسوب</span>}
-                  {r.student.results && r.student.results.certificate.reasons[0] && <span className="eb-bg-people-reason">{reasonText(compiled, r.student.results.certificate.reasons[0])}{r.student.results.certificate.reasons.length > 1 ? " (+" + (r.student.results.certificate.reasons.length - 1) + ")" : ""}</span>}
-                </li>
-              ))}
+            <ul className="eb-bg-tiles">
+              {urgent.map(r => <StudentTile key={r.student.userId} row={r} compiled={compiled} detailed onOpen={onOpenStudent} />)}
             </ul>
           )}
         </section>

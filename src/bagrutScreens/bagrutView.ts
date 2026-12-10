@@ -280,10 +280,15 @@ export function followUp(rows: readonly DashboardRow[]): DashboardRow[] {
 }
 /** A name as the search and the JSON grades compare it: no marks or tatweel, hamza forms and final letters folded, spaces collapsed. */
 export const foldName = (text: string): string => String(text || "").toLowerCase().replace(/[ً-ْـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, " ").trim();
-/** The instant search: every word typed is found in the student's name (Arabic written with or without hamza and marks). */
+/**
+ * The instant search (Arabic written with or without hamza and marks): every word typed BEGINS a word of the student's name — «ج»
+ * finds «جاد» and «جنى», never «حجازي» (a letter inside a name is not what the teacher looks for). A name word written with the
+ * article («العلي») is also found by the word after it («علي»).
+ */
 export function matchesSearch(displayName: string, search: string): boolean {
-  const words = foldName(search).split(" ").filter(Boolean), name = foldName(displayName);
-  return words.every(w => name.includes(w));
+  const words = foldName(search).split(" ").filter(Boolean);
+  const own = foldName(displayName).split(" ").filter(Boolean).flatMap(w => (w.startsWith("ال") && w.length > 2 ? [w, w.slice(2)] : [w]));
+  return words.every(typed => own.some(w => w.startsWith(typed)));
 }
 
 export const isStatus = (v: unknown): v is GradeStatus => typeof v === "string" && (GRADE_STATUSES as readonly string[]).includes(v);

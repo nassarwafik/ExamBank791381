@@ -31,6 +31,9 @@
 // מאושרת». The numbers accepted are unchanged.
 // BGR17 (owner, 2026-12-08: «نعم» to adding it, design record §31): «מורשת ודת» (47180, 1 unit) is a requirement of the ready track,
 // after Civics — a student must take it and pass it like the other compulsory subjects.
+// (owner request 2026-12-09) Physical education («חינוך גופני», questionnaire 041083) gets a GRADE like any subject: it is a subject
+// of its own (1 unit, the owner's decision of 2026-12-10) and a requirement of the ready track, so a student without a passing grade in
+// it has no full certificate. It is no longer a «done / not done» school item. Social involvement stays one (it is «حصل / لم يحصل»).
 // Subject and questionnaire names are the workbook's own (Hebrew); they are data, shown as they are.
 import type { QuestionnaireKind, QuestionnaireRule, RuleSet, SubjectRule } from "./engine/rules";
 
@@ -114,7 +117,8 @@ export const SEED_RULE_SET: RuleSet = Object.freeze({
     { ...q("agriculture.thesis", "חקלאות עבודת גמר 5 יח\"ל", "project", "46589"), headers: ["חקלאות - עבודת גמר (הערכה חיצונית)"] },
     q("general.a", "השכלה כללית א'", "school"),
     q("general.b", "השכלה כללית ב'", "school"),
-    q("sciences.intro", "מבוא למדעים", "school")
+    q("sciences.intro", "מבוא למדעים", "school"),
+    q("pe.school", "חינוך גופני", "school", "041083")
   ],
   subjects: [
     withMain("23250", subject("history", "היסטוריה", 2, ["history.ext1", 350], ["history.ext2", 350], ["history.alt", 300])),
@@ -143,7 +147,8 @@ export const SEED_RULE_SET: RuleSet = Object.freeze({
     withMain("46590", subject("agriculture.thesis", "חקלאות עבודת גמר", 5, ["agriculture.thesis", 1000])),
     subject("general.a", "השכלה כללית א'", null, ["general.a", 1000]),
     subject("general.b", "השכלה כללית ב'", null, ["general.b", 1000]),
-    subject("sciences.intro", "מבוא למדעים", null, ["sciences.intro", 1000])
+    subject("sciences.intro", "מבוא למדעים", null, ["sciences.intro", 1000]),
+    withMain("041083", subject("physicalEducation", "חינוך גופני", 1, ["pe.school", 1000]))
   ],
   // BGR14.1 (owner, 2026-12-07, design record §28.5): ONE ready track — a requirement for each compulsory subject and one for the
   // major. The brief's certificate (5.4) checks the track's requirements; a subject outside them only adds units, so without this a
@@ -158,14 +163,14 @@ export const SEED_RULE_SET: RuleSet = Object.freeze({
       { slotId: "english", labels: { he: "אנגלית", ar: "الإنجليزية" }, anyOf: ["english3", "english4", "english5"] },
       { slotId: "math", labels: { he: "מתמטיקה", ar: "الرياضيات" }, anyOf: ["math3", "math4", "math5"] },
       { slotId: "arabic", labels: { he: "ערבית", ar: "العربية" }, anyOf: ["arabic3", "arabic5"] },
-      { slotId: "major", labels: { he: "מגמה", ar: "التخصّص" }, anyOf: ["physics", "biology", "cs5", "ict", "management", "health", "agriculture"] }
+      { slotId: "major", labels: { he: "מגמה", ar: "التخصّص" }, anyOf: ["physics", "biology", "cs5", "ict", "management", "health", "agriculture"] },
+      { slotId: "physicalEducation", labels: { he: "חינוך גופני", ar: "التربية البدنية" }, anyOf: ["physicalEducation"] }
     ]
   }],
   eligibility: {
     minUnits: 21,
     minFiveUnitSubjects: 1,
     schoolItems: [
-      { itemId: "physicalEducation", labels: { he: "חינוך גופני", ar: "التربية البدنية" } },
       { itemId: "socialInvolvement", labels: { he: "מעורבות חברתית", ar: "التداخل الاجتماعي" } }
     ],
     atRiskRequiredGrade: null

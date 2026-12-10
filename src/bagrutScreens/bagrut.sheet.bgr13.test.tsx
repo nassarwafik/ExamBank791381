@@ -171,7 +171,7 @@ describe("BGR13 «إدخال العلامات في الجدول»: the whole cla
     expect(row.textContent).toContain("30%");                                                   // of Computer Science 5 itself (BGR14)
     expect(row.textContent).not.toContain("מדעי המחשב 3 יח\"ל");
     expect(row.textContent).toContain("80");
-    expect(within(card).getByRole("button", { name: "إضافة محاولة في «" + CSA + "»" })).toBeTruthy();
+    expect(within(card).getByRole("button", { name: "إدخال علامة في «" + CSA + "»" })).toBeTruthy();
   });
 
   it("the card of a level built on another (Arabic 5 on Arabic 3) holds the lower level's questionnaires, each with its weight there", async () => {

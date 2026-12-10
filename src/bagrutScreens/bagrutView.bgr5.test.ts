@@ -175,4 +175,13 @@ describe("BGR5 the dashboard", () => {
     expect(matchesSearch("أحمد علي", "احمد سالم")).toBe(false);
     expect(matchesSearch("أحمد علي", "")).toBe(true);
   });
+  it("the search matches the START of a name word, never a letter inside it", () => {
+    expect(matchesSearch("جاد تجريبي", "ج")).toBe(true);
+    expect(matchesSearch("جنى تجريبي", "جن")).toBe(true);
+    expect(matchesSearch("آدم تجريبي", "ج")).toBe(false);     // «تجريبي» holds a «ج» inside it
+    expect(matchesSearch("خالد الحجازي", "ج")).toBe(false);
+    expect(matchesSearch("خالد الحجازي", "حج")).toBe(true);    // the word after the article
+    expect(matchesSearch("خالد الحجازي", "الح")).toBe(true);
+    expect(matchesSearch("آدم تجريبي", "تج اد")).toBe(true);
+  });
 });
