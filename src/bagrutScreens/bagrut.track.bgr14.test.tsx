@@ -16,7 +16,8 @@ import type { BagrutStudent } from "./bagrutApi";
 import { fx, request, routeFetch, storedRecord, type Json, type Platform } from "./testing/bagrutServer";
 
 const SEED = compileRuleSet(SEED_RULE_SET);
-const PLAN = ["history", "civics", "heritage", "hebrew", "english5", "math4", "arabic3", "ict", "ict.project"];
+// owner request 2026-12-09/10: physical education is a graded requirement of the ready track (1 unit)
+const PLAN = ["history", "civics", "heritage", "hebrew", "english5", "math4", "arabic3", "ict", "ict.project", "physicalEducation"];
 const ITEMS = SEED_RULE_SET.eligibility.schoolItems.map(i => i.itemId);
 /** Every questionnaire of the plan graded `grade`, except those of `subject` (graded `other`, or left out when null). */
 function grades(grade: number, subject?: string, other?: number | null) {
@@ -39,7 +40,7 @@ describe("BGR14.1 the ready track of the base weights", () => {
     expect([open.status, open.reasons]).toEqual(["missing", [{ kind: "slotOpen", slotId: "history", subjectId: "history" }]]);
     // a failed subject OUTSIDE the requirements (the ICT project) still only costs its units
     const project = status(grades(80, "ict.project", 40));
-    expect([project.status, project.units.earned]).toEqual(["eligible", 25]);                    // 2+2+1+3+5+4+3+5, the project not counted
+    expect([project.status, project.units.earned]).toEqual(["eligible", 26]);                    // 2+2+1+3+5+4+3+5+1 (physical education), the project not counted
   });
 
   it("BGR17 — «מורשת ודת» is a requirement: failed → impossible, named; not taken → missing, named; passed → eligible", () => {
@@ -53,10 +54,12 @@ describe("BGR14.1 the ready track of the base weights", () => {
 
   it("the major is a 5-unit subject: Computer Science 3 alone leaves it unchosen; English and mathematics count at any level", () => {
     const plan = (subjects: string[]) => certificateStatus(SEED, { trackId: "main", subjects, schoolItemsDone: ITEMS }, {}).reasons.filter(r => r.kind === "slotNotChosen").map(r => (r as { slotId: string }).slotId);
-    expect(plan(["history", "civics", "heritage", "hebrew", "english3", "math5", "arabic5", "cs"])).toEqual(["major"]);
-    expect(plan(["history", "civics", "heritage", "hebrew", "english3", "math5", "arabic5", "cs5"])).toEqual([]);
+    expect(plan(["history", "civics", "heritage", "hebrew", "english3", "math5", "arabic5", "cs", "physicalEducation"])).toEqual(["major"]);
+    expect(plan(["history", "civics", "heritage", "hebrew", "english3", "math5", "arabic5", "cs5", "physicalEducation"])).toEqual([]);
     // BGR17: «מורשת ודת» is a requirement too — left out, it is the one requirement not chosen
-    expect(plan(["history", "civics", "hebrew", "english3", "math5", "arabic5", "cs5"])).toEqual(["heritage"]);
+    expect(plan(["history", "civics", "hebrew", "english3", "math5", "arabic5", "cs5", "physicalEducation"])).toEqual(["heritage"]);
+    // owner request 2026-12-09: so is physical education
+    expect(plan(["history", "civics", "heritage", "hebrew", "english3", "math5", "arabic5", "cs5"])).toEqual(["physicalEducation"]);
   });
 
   it("classSaveItems: a track for the whole class changes every student not on it; none given keeps each one's own", () => {
@@ -73,7 +76,7 @@ const HOMEROOM = { scope: "homeroom", classId: "cA" };
 let p: Platform, cohortId: string;
 const plan = (studentId: string) => (storedRecord(p, cohortId, studentId) as Json & { plan: { trackId: string | null; subjects: string[]; schoolItemsDone: string[] } }).plan;
 const setPlan = (studentId: string, subjects: string[], trackId: string | null) =>
-  request(p, p.token[ALIA], "/api/bagrut-records/save", { cohortId, ...HOMEROOM, students: [{ studentId, expectedRev: 0, ops: [{ kind: "plan.set", trackId, subjects, schoolItemsDone: ["physicalEducation"] }] }] });
+  request(p, p.token[ALIA], "/api/bagrut-records/save", { cohortId, ...HOMEROOM, students: [{ studentId, expectedRev: 0, ops: [{ kind: "plan.set", trackId, subjects, schoolItemsDone: ["socialInvolvement"] }] }] });
 const openClassSubjects = async () => {
   render(<BagrutPage token={p.token[ALIA]} />);
   fireEvent.change(await screen.findByLabelText("العرض"), { target: { value: "_class-subjects" } });
@@ -103,8 +106,8 @@ describe("BGR14.1 «مسار الصف»: the whole class on a track in one save"
     fireEvent.click(within(panel).getByRole("button", { name: "حفظ مواضيع الصف (2 طلاب)" }));
     expect(await screen.findByText("حُفظت مواضيع 2 طلاب.")).toBeTruthy();
     expect([plan("s101"), plan("s102")]).toEqual([
-      { trackId: "main", subjects: ["history", "cs5"], schoolItemsDone: ["physicalEducation"] },
-      { trackId: "main", subjects: ["history"], schoolItemsDone: ["physicalEducation"] }]);
+      { trackId: "main", subjects: ["history", "cs5"], schoolItemsDone: ["socialInvolvement"] },
+      { trackId: "main", subjects: ["history"], schoolItemsDone: ["socialInvolvement"] }]);
     expect(storedRecord(p, cohortId, "s201")).toBeFalsy();                                     // another class
     const again = await screen.findByRole("region", { name: /^مواضيع الصف/ });
     expect(again.textContent).toContain("المواضيع الإلزامية والتخصّص: 2");

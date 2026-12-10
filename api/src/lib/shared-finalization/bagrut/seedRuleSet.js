@@ -78,7 +78,8 @@ exports.SEED_RULE_SET = Object.freeze({
         { ...q("agriculture.thesis", "חקלאות עבודת גמר 5 יח\"ל", "project", "46589"), headers: ["חקלאות - עבודת גמר (הערכה חיצונית)"] },
         q("general.a", "השכלה כללית א'", "school"),
         q("general.b", "השכלה כללית ב'", "school"),
-        q("sciences.intro", "מבוא למדעים", "school")
+        q("sciences.intro", "מבוא למדעים", "school"),
+        q("pe.school", "חינוך גופני", "school", "041083")
     ],
     subjects: [
         withMain("23250", subject("history", "היסטוריה", 2, ["history.ext1", 350], ["history.ext2", 350], ["history.alt", 300])),
@@ -107,7 +108,8 @@ exports.SEED_RULE_SET = Object.freeze({
         withMain("46590", subject("agriculture.thesis", "חקלאות עבודת גמר", 5, ["agriculture.thesis", 1000])),
         subject("general.a", "השכלה כללית א'", null, ["general.a", 1000]),
         subject("general.b", "השכלה כללית ב'", null, ["general.b", 1000]),
-        subject("sciences.intro", "מבוא למדעים", null, ["sciences.intro", 1000])
+        subject("sciences.intro", "מבוא למדעים", null, ["sciences.intro", 1000]),
+        withMain("041083", subject("physicalEducation", "חינוך גופני", 1, ["pe.school", 1000]))
     ],
     tracks: [{
             trackId: "main", labels: { he: "מקצועות חובה ומגמה", ar: "المواضيع الإلزامية والتخصّص" },
@@ -119,14 +121,14 @@ exports.SEED_RULE_SET = Object.freeze({
                 { slotId: "english", labels: { he: "אנגלית", ar: "الإنجليزية" }, anyOf: ["english3", "english4", "english5"] },
                 { slotId: "math", labels: { he: "מתמטיקה", ar: "الرياضيات" }, anyOf: ["math3", "math4", "math5"] },
                 { slotId: "arabic", labels: { he: "ערבית", ar: "العربية" }, anyOf: ["arabic3", "arabic5"] },
-                { slotId: "major", labels: { he: "מגמה", ar: "التخصّص" }, anyOf: ["physics", "biology", "cs5", "ict", "management", "health", "agriculture"] }
+                { slotId: "major", labels: { he: "מגמה", ar: "التخصّص" }, anyOf: ["physics", "biology", "cs5", "ict", "management", "health", "agriculture"] },
+                { slotId: "physicalEducation", labels: { he: "חינוך גופני", ar: "التربية البدنية" }, anyOf: ["physicalEducation"] }
             ]
         }],
     eligibility: {
         minUnits: 21,
         minFiveUnitSubjects: 1,
         schoolItems: [
-            { itemId: "physicalEducation", labels: { he: "חינוך גופני", ar: "التربية البدنية" } },
             { itemId: "socialInvolvement", labels: { he: "מעורבות חברתית", ar: "التداخل الاجتماعي" } }
         ],
         atRiskRequiredGrade: null
