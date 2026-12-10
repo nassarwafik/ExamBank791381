@@ -20,11 +20,13 @@ export const STUDIO_FONTS: readonly { id: string; label: string; stack: string }
 ]);
 export type StudioTheme = "dark" | "light";
 export type StudioPanel = "output" | "visual" | "files";
-export type StudioPrefs = { fontSize: number; font: string; theme: StudioTheme; panel: StudioPanel; split: number };
+export type StudioPrefs = { fontSize: number; font: string; theme: StudioTheme; panel: StudioPanel; split: number;
+  /** CE11c (§21) — the view: long lines wrapped, the minimap, spaces and tabs shown. */
+  wordWrap: boolean; minimap: boolean; whitespace: boolean };
 /** The divider: the program's share of the width, in percent. */
 export const STUDIO_SPLIT_MIN = 30;
 export const STUDIO_SPLIT_MAX = 75;
-export const DEFAULT_STUDIO_PREFS: Readonly<StudioPrefs> = Object.freeze({ fontSize: 16, font: "default", theme: "dark", panel: "output", split: 55 });
+export const DEFAULT_STUDIO_PREFS: Readonly<StudioPrefs> = Object.freeze({ fontSize: 16, font: "default", theme: "dark", panel: "output", split: 55, wordWrap: false, minimap: false, whitespace: false });
 export const STUDIO_PREFS_KEY = "smartassessCSharpStudio";
 
 const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
@@ -42,9 +44,13 @@ export function normalizeStudioPrefs(raw: unknown): StudioPrefs {
     theme: o.theme === "light" || o.theme === "dark" ? o.theme : d.theme,
     panel: o.panel === "output" || o.panel === "visual" || o.panel === "files" ? o.panel : d.panel,
     split: inRange(o.split, STUDIO_SPLIT_MIN, STUDIO_SPLIT_MAX) ? Math.round(o.split) : d.split,
+    wordWrap: typeof o.wordWrap === "boolean" ? o.wordWrap : d.wordWrap,
+    minimap: typeof o.minimap === "boolean" ? o.minimap : d.minimap,
+    whitespace: typeof o.whitespace === "boolean" ? o.whitespace : d.whitespace,
   };
 }
-const same = (a: StudioPrefs, b: StudioPrefs) => a.fontSize === b.fontSize && a.font === b.font && a.theme === b.theme && a.panel === b.panel && a.split === b.split;
+const same = (a: StudioPrefs, b: StudioPrefs) => a.fontSize === b.fontSize && a.font === b.font && a.theme === b.theme && a.panel === b.panel && a.split === b.split
+  && a.wordWrap === b.wordWrap && a.minimap === b.minimap && a.whitespace === b.whitespace;
 
 const listeners = new Set<() => void>();
 let memory: StudioPrefs | null = null;
