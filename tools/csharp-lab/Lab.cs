@@ -15,6 +15,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.Loader;
 using System.Runtime.InteropServices.JavaScript;
 using System.Text.Json.Nodes;
 using System.Collections.Generic;
@@ -39,6 +40,7 @@ global using global::System.Threading.Tasks;
     const string StdinShim = @"internal static class __LabStdin
 {
     public static global::System.IO.TextReader In = global::System.IO.TextReader.Null;
+    public static bool Waiting;   // L3: the program asked for a line not yet typed (an interactive run only; always false otherwise)
     public static string? ReadLine() => In.ReadLine();
     public static int Read() => In.Read();
 }
@@ -191,6 +193,175 @@ global using global::System.Threading.Tasks;
         }
         // the marker goes FIRST, so no cap on the error text can cut it off
         return Result(status, stdout.ToString(), (leftOut == null ? "" : leftOut + "\n") + stderr.ToString(), compileMs, run.ElapsedMilliseconds, input.Report());
+    }
+
+    /// <summary>
+    /// L3 (docs/enterprise-csharp-lab-live-plan.md §4; owner decisions 2026-12-10) — the INTERACTIVE console, by replay. The program runs
+    /// from its start with the lines typed so far; when it asks for a line past the last one it is stopped there (an internal signal,
+    /// never an error: the program's own catch clauses are given a filter that lets it through) and the answer is «awaiting-input»
+    /// with what it printed up to that moment. The page shows an input line, and the next line typed runs it again from its start with
+    /// one line more. Compiled ONCE per program (the last image is kept here), so a replay only loads and runs. Each replay loads the
+    /// program into its own collectible load context, unloaded after the run (where the runtime cannot, it falls back to a plain load;
+    /// the lab's bridge also replaces this runtime after a fixed number of replays, so memory stays bounded either way).
+    /// Same isolation, limits and time-out as a run. Practice only: never in an exam, never for grading.
+    /// </summary>
+    [JSExport]
+    internal static string Interactive(string source, string stdin, string library)
+    {
+        var total = Stopwatch.StartNew();
+        var key = source + "\u0000" + library;
+        long compileMs = 0;
+        if (replayKey != key || replayImage == null)
+        {
+            replayKey = null; replayImage = null;
+            var parsed = CSharpSyntaxTree.ParseText(Wrap(source), ParseOptions, "Program.cs");
+            var lib = LibraryFor(library, parsed);
+            var program = RedirectStdin(parsed, lib);
+            // the errors are those of the program as written (a run's); the catch filters are added only to a program that compiles
+            var errors = Compile(program, lib).GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).Select(d => d.ToString()).ToList();
+            if (errors.Count > 0) return Result("compile-error", "", string.Join("\n", errors), total.ElapsedMilliseconds, 0);
+            using var pe = new MemoryStream();
+            var emit = Compile(LetWaitingThrough(program), lib).Emit(pe);
+            compileMs = total.ElapsedMilliseconds;
+            if (!emit.Success)
+            {
+                var failed = emit.Diagnostics.Where(d => d.Severity == DiagnosticSeverity.Error).Select(d => d.ToString());
+                return Result("compile-error", "", string.Join("\n", failed), compileMs, 0);
+            }
+            var image = pe.ToArray();
+            if (Unavailable(image) is string missing) return Result("compile-error", "", UnavailableMessage(missing), compileMs, 0);
+            replayKey = key; replayImage = image;
+        }
+        var bytes = replayImage!;
+
+        AssemblyLoadContext? context = null;
+        Assembly assembly;
+        try { context = new AssemblyLoadContext("lab-replay", isCollectible: true); assembly = context.LoadFromStream(new MemoryStream(bytes)); }
+        catch (Exception) { context = null; assembly = Assembly.Load(bytes); }
+        try
+        {
+            var entry = assembly.EntryPoint;
+            if (entry == null) return Result("compile-error", "", "No Main method.", compileMs, 0);
+            var stdout = new CappedWriter(OutputCapChars);
+            var stderr = new CappedWriter(OutputCapChars);
+            var shim = assembly.GetType("__LabStdin");
+            var input = new ReplayReader(stdin ?? "", stdout, stderr, shim?.GetField("Waiting", BindingFlags.Public | BindingFlags.Static));
+            shim?.GetField("In", BindingFlags.Public | BindingFlags.Static)?.SetValue(null, input);
+            var (oldOut, oldErr) = (Console.Out, Console.Error);
+            Console.SetOut(stdout);
+            Console.SetError(stderr);
+            var status = "success";
+            string? leftOut = null;
+            var run = Stopwatch.StartNew();
+            try
+            {
+                entry.Invoke(null, entry.GetParameters().Length == 0 ? null : new object[] { Array.Empty<string>() });
+            }
+            catch (TargetInvocationException) when (input.Waiting) { /* stopped where it waits for a line: not an error */ }
+            catch (TargetInvocationException e) when (e.InnerException is OutputLimitException)
+            {
+                status = "output-limit";
+            }
+            catch (TargetInvocationException e)
+            {
+                status = "runtime-error";
+                if (LeftOut(e.InnerException ?? e)) leftOut = LeftOutMessage;
+                stderr.WriteLine((e.InnerException ?? e).ToString());
+            }
+            finally
+            {
+                Console.SetOut(oldOut);
+                Console.SetError(oldErr);
+            }
+            // asked for a line not typed yet: what it printed up to that moment, nothing after (a finally block of the program)
+            if (input.Waiting)
+                return Result("awaiting-input", stdout.GetStringBuilder().ToString(0, input.OutAt), stderr.GetStringBuilder().ToString(0, input.ErrAt), compileMs, run.ElapsedMilliseconds, input.Report());
+            return Result(status, stdout.ToString(), (leftOut == null ? "" : leftOut + "\n") + stderr.ToString(), compileMs, run.ElapsedMilliseconds, input.Report());
+        }
+        finally
+        {
+            if (context != null) { try { context.Unload(); } catch (Exception) { /* kept: the bridge replaces the runtime after its replays */ } }
+        }
+    }
+
+    static string? replayKey;
+    static byte[]? replayImage;
+
+    /// <summary>
+    /// L3: every catch clause OF THE PROGRAM lets the «waiting for a line» signal through — `catch (E e)` gets
+    /// `when (!global::__LabStdin.Waiting)`, a filter it has already is kept after it — so a loop that retries on any error
+    /// (`while (true) { try { n = int.Parse(Console.ReadLine()); break; } catch { } }`) stops at the line it waits for. Same line.
+    /// </summary>
+    static SyntaxTree LetWaitingThrough(SyntaxTree program)
+    {
+        var changes = new List<TextChange>();
+        foreach (var c in program.GetRoot().DescendantNodes().OfType<CatchClauseSyntax>())
+        {
+            if (c.Filter != null)
+                changes.Add(new TextChange(c.Filter.FilterExpression.Span, "!global::__LabStdin.Waiting && (" + c.Filter.FilterExpression.ToString() + ")"));
+            else
+                changes.Add(new TextChange(new TextSpan((c.Declaration?.Span ?? c.CatchKeyword.Span).End, 0), " when (!global::__LabStdin.Waiting)"));
+        }
+        return changes.Count == 0 ? program : program.WithChangedText(program.GetText().WithChanges(changes));
+    }
+
+    sealed class AwaitingInputException : Exception { }
+
+    /// <summary>
+    /// L3: the lines typed so far. A line asked for past the last one marks the program as waiting (the shim's flag, which its catch
+    /// clauses read), notes how much it had printed, and stops it. `at`: how much had been printed when each line was read — the page
+    /// shows each typed line there, as a terminal echoes it.
+    /// </summary>
+    internal sealed class ReplayReader : TextReader
+    {
+        readonly StringReader inner;
+        readonly StringWriter output, errors;
+        readonly FieldInfo? flag;
+        readonly int given;
+        readonly JsonArray at = new JsonArray();
+        int linesRead;
+        bool chars;
+        public bool Waiting { get; private set; }
+        public int OutAt { get; private set; }
+        public int ErrAt { get; private set; }
+        public ReplayReader(string text, StringWriter output, StringWriter errors, FieldInfo? flag)
+        {
+            inner = new StringReader(text);
+            using var count = new StringReader(text);
+            while (count.ReadLine() != null) given++;
+            (this.output, this.errors, this.flag) = (output, errors, flag);
+        }
+        Exception Wait()
+        {
+            if (!Waiting)
+            {
+                Waiting = true;
+                OutAt = output.GetStringBuilder().Length;
+                ErrAt = errors.GetStringBuilder().Length;
+                flag?.SetValue(null, true);
+            }
+            return new AwaitingInputException();
+        }
+        public override string? ReadLine()
+        {
+            if (Waiting) throw Wait();
+            var line = inner.ReadLine();
+            if (line == null) throw Wait();
+            linesRead++;
+            at.Add((JsonNode)JsonValue.Create(output.GetStringBuilder().Length));   // not Add<T>: the trimmed lab has no reflection metadata for it
+            return line;
+        }
+        public override int Read()
+        {
+            if (Waiting) throw Wait();
+            chars = true;
+            if (inner.Peek() == -1) throw Wait();
+            return inner.Read();
+        }
+        public override int Read(char[] buffer, int index, int count) { chars = true; return inner.Read(buffer, index, count); }
+        public override string ReadToEnd() { chars = true; return inner.ReadToEnd(); }
+        public override int Peek() => inner.Peek();
+        public JsonObject Report() => new JsonObject { ["lines"] = given, ["read"] = linesRead, ["missed"] = 0, ["chars"] = chars, ["at"] = at };
     }
 
     /// <summary>

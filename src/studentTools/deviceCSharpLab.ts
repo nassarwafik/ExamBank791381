@@ -2,6 +2,7 @@ import { normalizeExecutionResult, type CodeExecutionResult } from "../codingCon
 import { bookCSharpRunner, CSharpToolRunError, type CSharpToolRunner, type InputUse, type LabDownload, type ToolRunResult } from "./csharpToolRun";
 import { readLabTrace, type LabTraceOptions, type LabTraceResult } from "./labTrace";
 import { readLabColumns, type LabColumnsResult } from "./traceTableSpec";
+import { readAt } from "./csharpConsole";
 
 // On-device C# lab (docs/enterprise-teacher-csharp-lab-spike.md; AGENTS.md §1 «On-device C# lab») — PRACTICE runs of C# on the user's
 // own computer, on a DESKTOP only (isDesktopViewport): Roslyn on .NET WebAssembly, served at /csharp-lab/. Owner decisions, the only
@@ -200,6 +201,27 @@ async function toolRun(source: string, stdin: string, library: string, signal: A
   return final === result ? { ...result, ...(input ? { input } : {}), ...(compileMs !== undefined ? { compileMs } : {}) } : final;
 }
 
+/** L3 (docs/enterprise-csharp-lab-live-plan.md §4; owner decisions 2026-12-10) — ONE replay of the interactive console on this device:
+ *  the program from its start with `stdin`, stopped where it asks for a line past the last one (the lab's «awaiting-input»: then
+ *  `waiting`, and the result says "success" with what it printed up to then). Read strictly, like a run; `at` only when exact.
+ *  Same lab, isolation and time limit as a run. Practice only: the book's tool bar editor and the offline lab page. */
+export async function deviceCSharpInteractive(source: string, stdin: string, library: string, signal?: AbortSignal): Promise<{ result: ToolRunResult; waiting: boolean; at: number[] }> {
+  const l = ensureLab();
+  try { await l.ready; } catch { throw unavailable(); }
+  if (signal?.aborted) throw new CSharpToolRunError("ABORTED", "");
+  return readLabInteractive(await post(l, { type: "interactive", source, stdin, library }, signal));
+}
+/** L3: an interactive replay's answer — «awaiting-input» is read as a finished run that waits; anything else as a run's answer. */
+export function readLabInteractive(answer: unknown): { result: ToolRunResult; waiting: boolean; at: number[] } {
+  const raw = answer && typeof answer === "object" && !Array.isArray(answer) ? (answer as Record<string, unknown>) : null;
+  const waiting = raw?.status === "awaiting-input";
+  const shaped = raw ? { ...raw, ...(waiting ? { status: "success" } : {}), ...(typeof raw.runMs === "number" && raw.durationMs === undefined ? { durationMs: raw.runMs } : {}) } : answer;
+  const result = normalizeExecutionResult(shaped, OUTPUT_BYTES);
+  const input = readInputUse(raw?.input), compileMs = readMs(raw?.compileMs);
+  const at = input && raw?.input && typeof raw.input === "object" ? readAt((raw.input as Record<string, unknown>).at, result.stdout.length, input.read) : [];
+  return { result: { ...result, ...(input ? { input } : {}), ...(compileMs !== undefined ? { compileMs } : {}) }, waiting: waiting && result.status === "success", at };
+}
+
 /** One message to the lab and its raw answer (time-out → unavailable; abort → ABORTED).
  *  CE1 (docs/enterprise-csharp-editor-review-ce.md §11): an abort also TELLS the lab ({ type: "cancel", id }) — a running program is
  *  stopped there at once and a queued one never runs, so the next run does not wait behind it (before CE1 the lab kept running it
@@ -281,6 +303,13 @@ export function bookDeviceRunner(courseId: string, headers: Record<string, strin
     async run(source, stdin, signal) {
       return toolRun(source, stdin, await lib(), signal, () => bookCSharpRunner(headers, courseId).run(source, stdin, signal));   // V6: LAB0001 → the Runner
     },
+    // L3: the interactive console — wherever this device runs the book's programs (running is allowed there; nothing more is shown)
+    async interactive(source, stdin, signal) {
+      const answer = await deviceCSharpInteractive(source, stdin, await lib(), signal);
+      if (answer.waiting || !leftOutOfLab(answer.result)) return answer;
+      // LAB0001: a library the lab leaves out — the Runner runs it with the lines given so far (no console there)
+      return { result: await viaRunner(answer.result, () => bookCSharpRunner(headers, courseId).run(source, stdin, signal), signal), waiting: false, at: [] };
+    },
     // Visual lab V3: the TEACHER's reader only (`visual`, set by the dock from the reader's actor) — the plan keeps students for V7.
     ...(opts.visual ? {
       async trace(source: string, stdin: string, signal?: AbortSignal, options?: LabTraceOptions) { return deviceCSharpTrace(source, stdin, await lib(), signal, options); },
@@ -317,6 +346,7 @@ export function plainDeviceRunner(): CSharpToolRunner {
     trace: (source, stdin, signal, options) => deviceCSharpTrace(source, stdin, "", signal, options),
     columns: (source, signal, checks) => deviceCSharpColumns(source, "", signal, checks),   // V23, V24
     check: (source, signal) => deviceCSharpCheck(source, "", signal),   // L1
+    interactive: (source, stdin, signal) => deviceCSharpInteractive(source, stdin, "", signal),   // L3
   };
 }
 

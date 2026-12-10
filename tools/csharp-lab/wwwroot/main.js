@@ -4,6 +4,10 @@
 //   ← { type: "trace", id, source, stdin, library, options, fresh? }  → { type: "result", id, result: { …, steps } }   (phase V2: Tracer.cs)
 //   ← { type: "columns", id, source, library, options }  → { type: "result", id, result: { status, methods } }   (V23: TraceColumns.cs —
 //     the trace table's columns proposed by the compiler; the program is compiled and read, never run)
+//   ← { type: "interactive", id, source, stdin, library } → { type: "result", id, result: { status, stdout, … } }   (L3,
+//     docs/enterprise-csharp-lab-live-plan.md §4: the interactive console by replay — «awaiting-input» where the program asks for a
+//     line not typed yet). A runtime is REPLACED after REPLAY_LIMIT of them (a fresh one for the next), so the programs each replay
+//     loads never pile up in its memory, whatever the runtime does with an unloaded load context.
 //   ← { type: "cancel", id }  (CE1, docs/enterprise-csharp-editor-review-ce.md §11) the asker gave up on that run: if it is running, its
 //     runtime is terminated at once (the next run starts a fresh one) — if it is still waiting for the runtime to start, the program
 //     is simply never given to it; if it is queued, it leaves the queue; any other id (a run already answered) changes nothing.
@@ -27,6 +31,8 @@
 //   `import.meta.url` is replaced by a fixed base that is never fetched (every file goes through the loader). The frame is the same
 //   opaque-origin sandbox, the worker is sealed after boot as before.
 const RUN_LIMIT_MS = 10000;        // compile + run of one program (the first run also starts the runtime: not counted)
+const REPLAY_LIMIT = 40;           // L3: interactive replays one runtime does before it is replaced
+let replays = 0;                   // L3: those done by the runtime now running
 const FILE_NAME = /^[A-Za-z0-9._-]{1,128}$/;
 const inline = location.href === "about:srcdoc";   // written from text (its base URL, and so import.meta.url, is the parent's)
 const base = inline ? null : new URL(".", import.meta.url).href;
@@ -94,6 +100,9 @@ function runOnce(m) {
     // `fresh`: a new runtime for this run (teacher-device grading starts each student's answer in its own runtime, so one student's
     // program can never leave anything behind — a static, a hooked global — that another student's run would meet).
     if (m.fresh && worker) { onResult = null; worker.terminate(); worker = null; }
+    if (m.kind === "interactive" && replays >= REPLAY_LIMIT && worker) { onResult = null; worker.terminate(); worker = null; }   // L3
+    if (!worker) replays = 0;
+    if (m.kind === "interactive") replays++;
     try {
       if (!worker) startWorker();
       await workerReady;
@@ -163,7 +172,7 @@ window.addEventListener("message", event => {
     return;
   }
   if (m.type === "cancel") { if (typeof m.id === "string") cancel(m.id); return; }
-  if ((m.type !== "run" && m.type !== "trace" && m.type !== "columns" && m.type !== "check") || typeof m.id !== "string" || typeof m.source !== "string") return;   // L1: «check»
+  if ((m.type !== "run" && m.type !== "trace" && m.type !== "columns" && m.type !== "check" && m.type !== "interactive") || typeof m.id !== "string" || typeof m.source !== "string") return;   // L1: «check»; L3: «interactive»
   queue.push({ kind: m.type, id: m.id, source: m.source, stdin: typeof m.stdin === "string" ? m.stdin : "", library: typeof m.library === "string" ? m.library : "",
     options: (m.type === "trace" || m.type === "columns") && typeof m.options === "string" ? m.options : "", fresh: m.fresh === true });
   pump();
