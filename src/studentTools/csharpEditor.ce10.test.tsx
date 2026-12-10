@@ -174,6 +174,37 @@ describe("CE10 — the visual run walks the files", () => {
   });
 });
 
+describe("CE10b — the visual run says each line in its own file", () => {
+  it("the listing goes file by file with each file's numbers; the step's line, the breakpoints and the table say the file", async () => {
+    const r = studio({
+      trace: vi.fn(async (source: string, stdin: string) => {
+        const at = source.split("\n").findIndex(l => l.includes("int y = 2;")) + 1;
+        const step = (line: number) => ({ line, note: "", frames: [{ name: "Main", vars: [["y", { t: "v", s: "2" }]] }], objs: [], out: "" });
+        return readLabTrace({ status: "success", stdout: "", stderr: "", steps: [step(at)] }, source, stdin);
+      }),
+    });
+    await ready();
+    addClass();
+    fireEvent.change(code("كود C# — Class1.cs"), { target: { value: "using System.Text;\npublic class Class1\n{\n    public static void F()\n    {\n        int y = 2;\n    }\n}" } });
+    fireEvent.click(within(screen.getByRole("toolbar", { name: "أدوات المحرر" })).getByRole("button", { name: "تشغيل مرئي" }));
+    await waitFor(() => expect(r.trace).toHaveBeenCalled());
+    const listing = await screen.findByRole("list", { name: "البرنامج" });
+    expect(within(listing).getAllByTestId("lab-trace-filehead").map(h => h.textContent)).toEqual(["Program.cs", "Class1.cs"]);
+    const current = listing.querySelector(".learning-trace-line.is-current")!;
+    expect(current.textContent).toContain("int y = 2;");
+    expect(current.querySelector(".learning-trace-lineno")!.textContent).toBe("6");          // line 6 OF Class1.cs (the program's is larger)
+    const top = listing.querySelectorAll(".learning-trace-line");
+    expect([...top].slice(0, 2).map(l => l.querySelector(".learning-trace-lineno")!.textContent)).toEqual(["", ""]);   // the lifted usings
+    expect(screen.getByText(/السطر 6 في Class1\.cs/)).toBeTruthy();
+    fireEvent.click(within(listing).getByRole("button", { name: "نقطة توقّف على السطر 6 في Class1.cs" }));
+    expect(screen.getByText("نقاط التوقف: Class1.cs:6.")).toBeTruthy();
+    fireEvent.click(screen.getByTestId("lab-trace-more"));
+    fireEvent.click(screen.getByRole("checkbox", { name: "جدول التتبّع" }));
+    const table = within(screen.getByTestId("lab-trace-table"));
+    expect(table.getAllByRole("row")[1].textContent).toContain("Class1.cs:6");
+  });
+});
+
 describe("CE10 — kept on this device", () => {
   it("the draft keeps every file and comes back as tabs; «أمثلتي» keeps them too", async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });

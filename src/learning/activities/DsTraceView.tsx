@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { recText, type DsMark, type DsObj, type DsStep, type DsTrace, type DsVal } from "./ds";
+import { lineWords, useTraceLines } from "./traceLines";
 import { ChainDrawing, GridDrawing, MapDrawing, Marked, PlaceValueDrawing, QueueDrawing, RowDrawing, StackDrawing, TreeDrawing } from "./DsDraw";
 import { freshOf, motionOf } from "./dsMotion";
 import { chainGone, frameLeft, motionSentences, stepScene, tweenTag, tweensOf } from "./dsTransitions";
@@ -50,6 +51,7 @@ export default function DsTraceView({ cfg, epoch, onStep, at: atProp, controls =
   explain?: boolean; errorText?: string | null;
   walk?: DsWalk | null;
 }) {
+  const place = useTraceLines();   // CE10b: how a line is said (its file's number in a program of several files)
   const [state, setState] = useState({ at: 0, epoch: 0 });
   const total = cfg.steps.length;
   const at = atProp !== undefined ? Math.max(0, Math.min(total - 1, atProp)) : state.epoch === epoch ? state.at : 0;
@@ -165,7 +167,7 @@ export default function DsTraceView({ cfg, epoch, onStep, at: atProp, controls =
         )}
       </div>}
       <p className={"learning-trace-note" + (step.error ? " learning-ds-error" : "")} role="status" aria-live="polite">
-        {step.line > 0 && <span className="learning-trace-noteline">السطر <span dir="ltr">{step.line}</span>: </span>}
+        {step.line > 0 && <span className="learning-trace-noteline">{place(step.line).file ? lineWords(place, step.line) : <>السطر <span dir="ltr">{step.line}</span></>}: </span>}
         <Marked text={step.note || "ننفّذ السطر."} />
       </p>
       {said.length > 0 && (
@@ -180,7 +182,7 @@ export default function DsTraceView({ cfg, epoch, onStep, at: atProp, controls =
           {" "}<span aria-hidden="true">←</span> <strong className="lab-test-verdict">{test.value ? "صحيح ✓" : "غير صحيح ✗"}</strong>
         </p>
       )}
-      {explain && step.error && errorText && <p className="lab-error" role="alert" data-testid="lab-trace-error"><strong>خطأ أثناء التشغيل في السطر <bdi dir="ltr">{step.line}</bdi>:</strong> {errorText}</p>}
+      {explain && step.error && errorText && <p className="lab-error" role="alert" data-testid="lab-trace-error"><strong>خطأ أثناء التشغيل في {place(step.line).file ? lineWords(place, step.line) : <>السطر <bdi dir="ltr">{step.line}</bdi></>}:</strong> {errorText}</p>}
       {step.evals && !hidden && (
         <section className="lab-evals" aria-label="قيم التعابير في هذه الخطوة">
           <span className="learning-trace-label">قيم التعابير:</span>
@@ -193,17 +195,21 @@ export default function DsTraceView({ cfg, epoch, onStep, at: atProp, controls =
         <ol ref={codeRef} className="learning-trace-code" dir="ltr" tabIndex={0} aria-label="البرنامج">
           {cfg.lines.map((l, i) => {
             const current = i + 1 === step.line;
-            return (
+            // CE10b: a program of several files is listed file by file, each line with its number IN its file (none: a line the join added)
+            const at = place(i + 1), prevFile = i > 0 ? place(i).file : null;
+            const head = at.file && at.line !== null && at.file !== prevFile
+              ? <li key={"f" + i} className="learning-trace-filehead" data-testid="lab-trace-filehead">{at.file}</li> : null;
+            const no = at.line;   // one program: its own number
+            return [head,
               <li key={i} className={"learning-trace-line" + (current ? " is-current" : "") + (current && step.error && explain ? " is-error" : "")} aria-current={current ? "step" : undefined}>
-                {onToggleBreakpoint ? (
+                {onToggleBreakpoint && no !== null ? (
                   <button type="button" className={"learning-trace-lineno is-toggle" + (breakpoints?.has(i + 1) ? " is-break" : "")} aria-pressed={!!breakpoints?.has(i + 1)}
-                    aria-label={"نقطة توقّف على السطر " + (i + 1)} onClick={() => onToggleBreakpoint(i + 1)}>{i + 1}</button>
-                ) : <span className="learning-trace-lineno" aria-hidden="true">{i + 1}</span>}
+                    aria-label={"نقطة توقّف على " + (at.file ? lineWords(place, i + 1) : "السطر " + (i + 1))} onClick={() => onToggleBreakpoint(i + 1)}>{no}</button>
+                ) : <span className="learning-trace-lineno" aria-hidden="true">{no ?? ""}</span>}
                 <code className="learning-trace-linecode">{l || " "}</code>
                 {current && motion && <span className="lab-pc" aria-hidden="true" />}
                 {current && <span className="learning-trace-sr">(السطر الذي نُفّذ الآن)</span>}
-              </li>
-            );
+              </li>];
           })}
         </ol>
         <div className="learning-trace-state">

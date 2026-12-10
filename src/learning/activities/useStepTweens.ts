@@ -73,7 +73,7 @@ export function useStepTweens(root: RefObject<Element | null>, plan: TweenPlan |
  *  lines are HTML (no layout of ours), so this one is measured: both lines are in the list already; only their offsets are read. */
 export function glideLine(list: HTMLElement | null, fromLine: number, ms: number): Animation | null {
   const marker = list?.querySelector<HTMLElement>(".learning-trace-line.is-current .lab-pc");
-  const was = list?.children[fromLine - 1] as HTMLElement | undefined, now = marker?.parentElement;
+  const was = list?.querySelectorAll<HTMLElement>(":scope > .learning-trace-line")[fromLine - 1], now = marker?.parentElement;   // CE10b: not a file's head
   if (!marker || !was || !now || was === now || typeof marker.animate !== "function" || !(ms > 0)) return null;
   const dy = was.offsetTop - now.offsetTop;
   if (!dy) return null;

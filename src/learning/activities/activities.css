@@ -687,6 +687,9 @@
 .learning-trace-code:focus-visible{ outline:2px solid var(--eb-code-type); outline-offset:2px; }
 .learning-trace-line.is-current .learning-trace-lineno{ color:var(--eb-code-fg); }
 .learning-trace-linecode{ font:inherit; color:inherit; background:none; }
+/* CE10b (C# studio, several files): the listing goes file by file — each file's name above its lines (not a line of the program). */
+.learning-trace-filehead{ margin-block-start:var(--eb-space-2); padding:var(--eb-space-1) var(--eb-space-3); border-block-end:1px solid var(--eb-code-gutter); color:var(--eb-code-type); font-weight:var(--eb-fw-bold); }
+.learning-trace-filehead:first-child{ margin-block-start:0; }
 .learning-trace-sr{ position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
 .learning-trace-state{ display:flex; flex-direction:column; gap:var(--eb-space-3); min-width:0; }
 .learning-trace-heading{ margin:0 0 var(--eb-space-1); font-size:var(--eb-fs-14); font-weight:var(--eb-fw-bold); color:var(--eb-text-heading); }

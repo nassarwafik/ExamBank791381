@@ -20,6 +20,7 @@ import { TRACE_FIXED_NAMES, type TraceTableSpec } from "./traceTableSpec";
 import { useTraceSpecs, type TraceSpecs } from "./useTraceSpecs";
 import TraceColumnsPanel from "./TraceColumnsPanel";
 import TablePractice from "./TablePractice";
+import { lineCell, lineWords, useTraceLines, type TraceLines } from "../learning/activities/traceLines";
 
 // Visual lab V3–V4 (docs/enterprise-csharp-visual-lab-plan.md §11, §12) — the teacher's «تشغيل مرئي»: the recorded run in the COURSE'S
 // OWN trace view (DsTraceView), driven by a player:
@@ -81,9 +82,10 @@ export default function LabTraceView({ trace, epoch, retrace, tableSpecs, ...ext
   return <Player key={epoch} first={trace} epoch={epoch} retrace={retrace} specs={specs} onSpec={onSpec} {...extra} />;
 }
 
-const stopNote = (line: number, isBreak: boolean) => (isBreak ? "توقف عند نقطة التوقف على السطر " + line + "." : "توقف عند Viz.Pause على السطر " + line + ".");
+const stopNote = (place: TraceLines, line: number, isBreak: boolean) => (isBreak ? "توقف عند نقطة التوقف على " : "توقف عند Viz.Pause على ") + lineWords(place, line) + ".";
 
 function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = "", compact = false, breakpoints: shared, onBreakpoints, onLine, specs, onSpec }: { first: DsTrace; epoch: number; retrace?: Retrace } & Extra & TraceSpecs) {
+  const place = useTraceLines();   // CE10b: a line said in its file (a C# studio program of several files)
   const [trace, setTrace] = useState(first);
   const total = trace.steps.length;
   const [atRaw, setAt] = useState(0);
@@ -147,12 +149,12 @@ function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = 
       setWalk({ from: at, id: ++moves.current, ms: walkMs(true, SPEEDS[speed]) });
       setAt(next);
       const step = trace.steps[next];
-      if (isStop(step, breakpoints)) { setPlaying(false); setNote(stopNote(step.line, breakpoints.has(step.line))); }
+      if (isStop(step, breakpoints)) { setPlaying(false); setNote(stopNote(place, step.line, breakpoints.has(step.line))); }
       else if (predict && !revealed.has(next) && changesStructures(trace, next)) { setPlaying(false); setNote("تغيّرت المباني: توقّعوا كيف أصبحت، ثم اكشفوا."); }
       else if (pool.find(p => p > next) === undefined) setPlaying(false);
     }, SPEEDS[speed]);
     return () => clearTimeout(t);
-  }, [playing, at, speed, pool, breakpoints, trace, predict, revealed]);
+  }, [playing, at, speed, pool, breakpoints, trace, predict, revealed, place]);
 
   const move = (to: number | null) => { if (to !== null) { setWalk(null); setAt(to); setNote(""); } };   // a jump: nothing slides
   const walkTo = (to: number | null) => { if (to !== null) { setWalk({ from: at, id: ++moves.current, ms: walkMs(false, SPEEDS[speed]) }); setAt(to); setNote(""); } };
@@ -220,7 +222,7 @@ function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = 
   const errorText = useMemo(() => runtimeErrorOf(stderr, trace.steps[at], trace.lines), [stderr, trace, at]);
   const copyTable = async () => {
     if (!table) return;
-    try { await navigator.clipboard.writeText(traceTableText(table)); setTableCopied("ok"); }
+    try { await navigator.clipboard.writeText(traceTableText(table, l => lineCell(place, l))); setTableCopied("ok"); }
     catch { setTableCopied("failed"); }
   };
 
@@ -284,7 +286,7 @@ function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = 
           {onRerun && <button type="button" className="learning-trace-btn is-next" onClick={onRerun}>أعد التشغيل المرئي</button>}
         </p>
       )}
-      {(!compact || note || breakpoints.size > 0) && <p className="lab-trace-note" role="status" aria-live="polite">{note || (breakpoints.size ? "نقاط التوقف: السطر " + [...breakpoints].sort((a, b) => a - b).join("، ") + "." : "انقر رقم سطر في البرنامج لتضع نقطة توقّف.")}</p>}
+      {(!compact || note || breakpoints.size > 0) && <p className="lab-trace-note" role="status" aria-live="polite">{note || (breakpoints.size ? "نقاط التوقف: " + (place([...breakpoints][0]).file ? "" : "السطر ") + [...breakpoints].sort((a, b) => a - b).map(l => lineCell(place, l)).join("، ") + "." : "انقر رقم سطر في البرنامج لتضع نقطة توقّف.")}</p>}
     </div>
   );
   const docked = !expanded && !!dock;
@@ -340,7 +342,7 @@ function Player({ first, epoch, retrace, dock, stale = false, onRerun, stderr = 
                     <tr key={r.step} className={r.step === at ? "is-current" : undefined} aria-current={r.step === at ? "step" : undefined} onClick={() => move(r.step)}>
                       {table.show.step && <td><button type="button" className="lab-tt-go" onClick={e => { e.stopPropagation(); move(r.step); }} aria-label={"انتقل إلى الخطوة " + (r.step + 1)}>{r.step + 1}</button>
                         {r.phase && <span className={"lab-tt-phase is-" + r.phase} title={r.phase === "enter" ? "يبدأ الاستدعاء" : "يعود الاستدعاء"}>{r.phase === "enter" ? "↓" : "↑"}</span>}</td>}
-                      {table.show.line && <td dir="ltr">{r.line}</td>}
+                      {table.show.line && <td dir="ltr">{lineCell(place, r.line)}</td>}
                       {table.show.call && <td dir="ltr" className="lab-tt-call" style={r.phase ? { paddingInlineStart: (0.5 + r.depth * 0.9) + "em" } : undefined}>#{r.call}</td>}
                       {table.show.depth && <td dir="ltr">{r.depth}</td>}
                       {r.cells.map((c, j) => <td key={j} dir="ltr" className={r.changed[j] && c !== null ? "is-changed" : undefined}>{c ?? ""}</td>)}
