@@ -273,7 +273,9 @@ describe("17F-C1 source guards — lazy boundary, no CDN, no completion contribu
     const importers = srcFiles.filter(f => /from\s+["']monaco-editor|import\s+["']monaco-editor/.test(read(f)));
     // L4 (docs/enterprise-csharp-lab-live-plan.md §3, owner decisions 2026-12-10): the C# studio's own engine is the ONE other
     // importer — it adds the suggest list and nothing else, and no module of an exam's coding question can reach it (below).
-    expect(importers).toEqual(["coding/editor/monacoEngine.ts", "coding/editor/monacoStudioEngine.ts"]);
+    // (its baseline module reads Monaco's contribution registry only, so the studio engine can give its own contributions to its own
+    // editors alone — imported by the studio engine only, below)
+    expect(importers).toEqual(["coding/editor/monacoEngine.ts", "coding/editor/monacoStudioBaseline.ts", "coding/editor/monacoStudioEngine.ts"]);
     expect(read("coding/CodingEditor.tsx")).not.toMatch(/monaco/i);
     expect(read("coding/editor/editorEngine.ts")).toMatch(/import\(\s*["']\.\/monacoEngine["']\s*\)/);
     expect(read("coding/editor/editorEngine.ts")).not.toMatch(/^import .*monacoEngine/m);
@@ -284,9 +286,18 @@ describe("17F-C1 source guards — lazy boundary, no CDN, no completion contribu
     const specifiers = [...studio.matchAll(/(?:from\s+|import\s+)["']([^"']+)["']/g)].map(m => m[1]).sort();
     // the suggest contribution, and the one service it needs given to the studio's editors only (its memory of chosen names: a page
     // whose first editor was an exam's set Monaco's services up without it) — services and the editor class, no other contribution
-    expect(specifiers).toEqual(["./monacoAdapter", "./monacoEngine", "monaco-editor/editor/contrib/suggest/browser/suggestController.js", "monaco-editor/editor/editor.api.js",
+    expect(specifiers).toEqual(["./monacoAdapter", "./monacoEngine", "./monacoStudioBaseline", "monaco-editor/editor/contrib/suggest/browser/suggestController.js", "monaco-editor/editor/editor.api.js",
       "monaco-editor/editor/contrib/suggest/browser/suggestMemory.js", "monaco-editor/editor/standalone/browser/standaloneServices.js", "monaco-editor/editor/standalone/browser/standaloneCodeEditor.js",
       "monaco-editor/platform/instantiation/common/serviceCollection.js", "monaco-editor/platform/instantiation/common/descriptors.js"].sort());
+    // the exam's contributions are read AFTER the exam's engine and BEFORE the suggest module, so what the suggest module adds is
+    // known exactly; it is taken out of Monaco's global list at once and given back only while a studio editor is being made
+    const at = (spec: string) => studio.indexOf(`"${spec}"`);
+    expect(at("./monacoEngine")).toBeLessThan(at("./monacoStudioBaseline"));
+    expect(at("./monacoStudioBaseline")).toBeLessThan(at("monaco-editor/editor/contrib/suggest/browser/suggestController.js"));
+    expect(read("coding/editor/monacoStudioBaseline.ts").match(/^import .*$/gm)).toEqual(['import { Registry } from "monaco-editor/platform/registry/common/platform.js";']);
+    expect(srcFiles.filter(f => /["']\.\/monacoStudioBaseline["']/.test(read(f)))).toEqual(["coding/editor/monacoStudioEngine.ts"]);
+    expect(studio).toMatch(/for \(const c of STUDIO_ONLY_CONTRIBUTIONS\) editorContributions\.splice\(/);
+    expect(studio).toMatch(/editorContributions\.push\(\.\.\.STUDIO_ONLY_CONTRIBUTIONS\);\s*try \{ return studioServices\.createInstance\(StandaloneEditor, host, options\); \}\s*finally \{/);
     expect(studio).toMatch(/createChild\(new ServiceCollection\(\[ISuggestMemoryService, new SyncDescriptor\(SuggestMemoryService\)\]\)\)/);
     for (const forbidden of ["contrib/parameterHints", "contrib/inlineCompletions", "contrib/hover", "contrib/codeAction", "contrib/rename", "contrib/gotoSymbol", "quickAccess", "editor.main", "editor.all"]) {
       expect(studio, forbidden).not.toContain(forbidden);

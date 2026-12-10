@@ -17,3 +17,6 @@ declare module "monaco-editor/platform/instantiation/common/serviceCollection.js
 declare module "monaco-editor/platform/instantiation/common/descriptors.js" {
   export class SyncDescriptor { constructor(ctor: unknown); }
 }
+declare module "monaco-editor/platform/registry/common/platform.js" {
+  export const Registry: { as(id: string): unknown };
+}
