@@ -65,6 +65,8 @@ window.addEventListener("message", e => {
   if (m.type === "result" && pending.has(m.id)) { pending.get(m.id)(m.result); pending.delete(m.id); }
 });
 window.labRun = (source, stdin, library, fresh) => new Promise(res => { const id = "r" + (++n); pending.set(id, res); frame.contentWindow.postMessage({ type: "run", id, source, stdin, library, ...(fresh ? { fresh: true } : {}) }, "*"); });
+// L4 (docs/enterprise-csharp-lab-live-plan.md §3): completion — the names the compiler sees at a place; compiled and read, never run
+window.labComplete = (source, library, options) => new Promise(res => { const id = "c" + (++n); pending.set(id, res); frame.contentWindow.postMessage({ type: "complete", id, source, library, options }, "*"); });
 </script>`;
 const server = http.createServer((req, res) => {
   const pathname = decodeURIComponent(new URL(req.url, "http://x").pathname);
@@ -235,6 +237,67 @@ for (const p of PROGRAMS) {
   expect(ok, "program «" + p.name + "»: " + JSON.stringify({ status: r.status, stdout: r.stdout, stderr: String(r.stderr).slice(0, 300) }));
   results.push({ name: p.name, ok, status: r.status, compileMs: r.compileMs, runMs: r.runMs, wallMs });
 }
+// ── L4 — completion in the C# studio (docs/enterprise-csharp-lab-live-plan.md §3): the names the compiler sees at the caret ──
+/** The caret just after the first `mark` in `source` (1-based line and column, as the editor gives them). */
+const caretAfter = (source, mark) => { const i = source.indexOf(mark) + mark.length, before = source.slice(0, i).split("\n"); return { line: before.length, column: before.at(-1).length + 1 }; };
+const labels = r => (Array.isArray(r?.items) ? r.items.map(x => x.label) : null);
+const COMPLETE = [
+  { name: "L4 members of the learner's own class after «s.»", mark: "s.",
+    source: "class S { public string Name = \"\"; public int Age() { return 1; } private int hidden; }\nclass P { static void Main() { var s = new S(); s. } }",
+    check: r => ["Name", "Age", "ToString"].every(x => labels(r).includes(x)) && !labels(r).includes("hidden") && !labels(r).includes("Main")
+      && r.items.find(x => x.label === "Age").kind === "method" && r.items.find(x => x.label === "Name").kind === "field" },
+  { name: "L4 Console's static members (a top-level program, wrapped)", mark: "Console.",
+    source: "static void Main()\n{\n    Console.\n}",
+    check: r => ["WriteLine", "ReadLine", "Write"].every(x => labels(r).includes(x)) && /\(\+\d+\)$/.test(r.items.find(x => x.label === "WriteLine").detail) },
+  { name: "L4 on the wrapped first line (the place shifted past the wrapper)", mark: "x.",
+    source: "static int x = 5; static void M() { x. }",
+    check: r => labels(r).includes("CompareTo") && !labels(r).includes("WriteLine") },
+  { name: "L4 a namespace's types", mark: "System.Collections.Generic.",
+    source: "class P { static void Main() { var l = new System.Collections.Generic. } }",
+    check: r => ["List", "Dictionary", "Queue"].every(x => labels(r).includes(x)) },
+  { name: "L4 the names in scope (Ctrl+Space on a word)", mark: "  co",
+    source: "class P { static void Main() { int count = 0;\n  co\n } }",
+    check: r => labels(r).includes("count") && labels(r).includes("Console") && r.items[0].label === "count" },
+  { name: "L4 the book's classes (Stack<T>: Push / Pop / Top / IsEmpty)", courseId: "899271d", mark: "s.",
+    source: "static void Main()\n{\n    Stack<int> s = new Stack<int>();\n    s.\n}",
+    check: r => ["Push", "Pop", "Top", "IsEmpty"].every(x => labels(r).includes(x)) },
+  { name: "L4 nothing inside a string", mark: "\"a.",
+    source: "class P { static void Main() { Console.WriteLine(\"a.b\"); } }",
+    check: r => r.status === "success" && labels(r).length === 0 },
+  { name: "L4 nothing inside a comment", mark: "// see Console.",
+    source: "class P { static void Main() { // see Console.\n } }",
+    check: r => r.status === "success" && labels(r).length === 0 },
+  { name: "L4 the lab's own input reader is never offered", mark: "  __",
+    source: "class P { static void Main() {\n  __\n } }",
+    check: r => r.status === "success" && !labels(r).some(x => x.startsWith("__Lab")) },
+  { name: "L4 a place outside the program: nothing (never an error)", options: JSON.stringify({ line: 99, column: 1 }),
+    source: "class P { static void Main() { } }",
+    check: r => r.status === "success" && labels(r).length === 0 },
+  { name: "L4 options that are not a place: nothing", options: "not json",
+    source: "class P { static void Main() { } }",
+    check: r => r.status === "success" && labels(r).length === 0 },
+];
+const completeResults = [];
+for (const c of COMPLETE) {
+  const t0 = Date.now();
+  let r;
+  const options = c.options ?? JSON.stringify(caretAfter(c.source, c.mark));
+  try { r = await page.evaluate(([s, l, o]) => window.labComplete(s, l, o), [c.source, c.courseId === "899271d" ? BOOK : "", options]); }
+  catch (e) { r = { status: "threw", error: String(e) }; }
+  const wallMs = Date.now() - t0;
+  let ok = false;
+  try { ok = !!c.check(r); } catch { ok = false; }
+  expect(ok, "completion «" + c.name + "»: " + JSON.stringify(r).slice(0, 400));
+  completeResults.push({ name: c.name, ok, count: labels(r)?.length ?? null, compileMs: r?.compileMs, wallMs });
+}
+// a completion never runs the program: a Main that would write and wait is not executed
+{
+  const source = "class P { static void Main() { Console.WriteLine(\"ran\"); while (true) {} } static void M() { Console. } }";
+  const t0 = Date.now();
+  const r = await page.evaluate(([s, o]) => window.labComplete(s, "", o), [source, JSON.stringify(caretAfter(source, "{ Console."))]);
+  expect(r.status === "success" && labels(r).includes("WriteLine") && !("stdout" in r) && Date.now() - t0 < 8000, "completion runs the program: " + JSON.stringify(r).slice(0, 300));
+}
+
 await new Promise(r => setTimeout(r, 2000));      // time for a request the program started to arrive, if it could
 expect(probeHits === 0, "a program reached the network from the lab worker (" + probeHits + " request(s) to /csharp-lab/__probe)");
 expect(violations.length === 0, "CSP violations: " + violations.join(" | "));
@@ -244,7 +307,7 @@ await browser.close();
 server.close();
 
 // ── report ──
-const report = { probeHits, size: { files: files.length, rawBytes, brotliBytes: brBytes, largest: byFile.slice(0, 12) }, start: { cold, warm }, programs: results, cspViolations: violations, pageErrors, failures };
+const report = { probeHits, size: { files: files.length, rawBytes, brotliBytes: brBytes, largest: byFile.slice(0, 12) }, start: { cold, warm }, programs: results, completion: completeResults, cspViolations: violations, pageErrors, failures };
 fs.writeFileSync(path.join(reportDir, "report.json"), JSON.stringify(report, null, 2));
 const md = [
   "## Teacher C# lab spike — in-browser Roslyn on .NET WebAssembly",
@@ -259,6 +322,9 @@ const md = [
   "",
   "| Program | OK | Status | Compile ms | Run ms | Wall ms |", "|---|---|---|---|---|---|",
   ...results.map(r => "| " + r.name + " | " + (r.ok ? "✅" : "❌") + " | " + r.status + " | " + r.compileMs + " | " + r.runMs + " | " + r.wallMs + " |"),
+  "",
+  "| Completion (L4) | OK | Names | Compile ms | Wall ms |", "|---|---|---|---|---|",
+  ...completeResults.map(r => "| " + r.name + " | " + (r.ok ? "✅" : "❌") + " | " + r.count + " | " + r.compileMs + " | " + r.wallMs + " |"),
   "",
   "Largest files (Brotli): " + byFile.slice(0, 8).map(f => f.file + " " + mb(f.br)).join(" · "),
   "",

@@ -168,8 +168,12 @@ const OPEN_RESPONSE_SIGNATURES = ["qt-editor-openResponse", "or-rubric-editor", 
 // (the professional editor ships), stay out of the initial graph AND out of the static closure of the coding question chunks.
 const MONACO_SIGNATURES = ["monaco-editor", "MonacoEnvironment", "monaco-mouse-cursor-text"];
 // The completion machinery Monaco would ship if the suggest / parameter-hint / inline-completion contributions were imported
-// (widget class names and action ids). ANY occurrence in ANY emitted chunk fails the build: no autocomplete in an exam editor.
+// (widget class names and action ids). No autocomplete in an exam editor: see completionFailures below — since L4 the suggest list
+// may ship ONLY in the C# studio's own engine chunk, which nothing of an exam's coding question can reach.
 const COMPLETION_SIGNATURES = ["suggest-widget", "parameter-hints-widget", "editor.action.triggerSuggest", "editor.action.triggerParameterHints", "editor.action.inlineSuggest.trigger"];
+// L4 (docs/enterprise-csharp-lab-live-plan.md §3; owner decisions 2026-12-10) — the ONE kind of completion the studio may ship: the
+// suggest list. Parameter hints and inline (ghost-text) suggestions stay forbidden in EVERY chunk, the studio's included.
+const STUDIO_COMPLETION_SIGNATURES = ["suggest-widget", "editor.action.triggerSuggest"];
 // Editor assets are served by the SmartAssess deployment only: no chunk may reference a public CDN host.
 const EXTERNAL_ASSET_SIGNATURES = ["cdn.jsdelivr.net", "unpkg.com", "cdnjs.cloudflare.com"];
 // Phase 8E-6 — learning visuals. Every registered SVG visual root sets `preserveAspectRatio`, so the count of that prop in
@@ -258,6 +262,44 @@ export function findModuleBodyChunks(distDir) {
 export function dynamicEdges(distDir, file) {
   const source = fs.readFileSync(path.join(distDir, "assets", file), "utf8");
   return [...new Set([...source.matchAll(/import\([`"']\.\/([^`"']+\.js)[`"']\)/g)].map(m => m[1]))];
+}
+
+/**
+ * L4 — every chunk `roots` can load THEMSELVES: their static imports and their `import()` edges, to any depth, but never
+ * expanding a `shell` chunk (the app's initial graph: already loaded before any question, and checked on its own). Without that
+ * stop every chunk is "reachable" — a coding chunk imports a shared helper that imports the entry, which can load every screen.
+ */
+export function everythingReachable(distDir, roots, shell = []) {
+  const stop = new Set(shell), reached = new Set(), queue = roots.filter(r => !stop.has(r));
+  while (queue.length) {
+    const file = queue.pop();
+    if (reached.has(file)) continue;
+    reached.add(file);
+    const source = fs.readFileSync(path.join(distDir, "assets", file), "utf8");
+    const statics = [...source.matchAll(/(?:^|[;{}\s)])(?:import|export)\s*(?:[^;"'()]*?\bfrom\s*)?["']\.\/([^"']+\.js)["']/g)].map(m => m[1]);
+    for (const next of [...statics, ...dynamicEdges(distDir, file)]) if (!stop.has(next) && !reached.has(next)) queue.push(next);
+  }
+  return [...reached];
+}
+
+/**
+ * L4 (docs/enterprise-csharp-lab-live-plan.md §3; owner decisions 2026-12-10) — the completion rule of the production build (pure).
+ * `carriers`: [{ file, signatures }] — every chunk with a completion signature and which ones. Completion may ship ONLY as the C#
+ * studio's suggest list: only its signatures (STUDIO_COMPLETION_SIGNATURES; parameter hints / inline suggestions: nowhere), in
+ * chunks that are NOT in the initial graph, NOT anywhere an exam's coding question chunks can reach (static or dynamic, any depth:
+ * `codingReach`), and ARE behind a dynamic edge (`dynamicTargets`). And it must exist (`expectStudio`): the studio's completion ships.
+ */
+export function completionFailures({ carriers, initial, codingReach, dynamicTargets, expectStudio = true }) {
+  const out = [];
+  for (const { file, signatures } of carriers) {
+    const other = signatures.filter(sig => !STUDIO_COMPLETION_SIGNATURES.includes(sig));
+    if (other.length) out.push(`${file} carries completion machinery no editor may have (${other.join(", ")}) — only the C# studio's suggest list is allowed`);
+    if (initial.includes(file)) out.push(`${file} (initial) carries completion machinery — it must load only behind the C# studio's dynamic edge`);
+    if (codingReach.includes(file)) out.push(`${file} carries completion machinery and an exam's coding question chunks can reach it — the exam editor must not help solve the question`);
+    if (!dynamicTargets.has(file)) out.push(`${file} carries completion machinery but is not behind a dynamic edge`);
+  }
+  if (expectStudio && !carriers.length) out.push("no chunk carries the C# studio's completion (src/coding/editor/monacoStudioEngine.ts behind src/studentTools/studioEngineLoader.ts) — the signature list is stale or the studio lost it");
+  return out;
 }
 
 // Phase 21E.3 — the in-place chunk recovery (src/recoverableLazy.ts) relies on these facts of the production build, checked here
@@ -570,14 +612,18 @@ function main() {
   const workerChunks = all.filter(f => /^editor\.worker-[^.]+\.js$/.test(f));
   if (!workerChunks.length) failures.push("no editor.worker-*.js file was emitted (the Monaco editor worker must be a separate, same-origin Vite worker)");
   for (const f of workerChunks) if (initial.includes(f) || codingClosure.includes(f)) failures.push(`${f} (editor worker) is part of a static graph`);
+  const gzOf = f => zlib.gzipSync(fs.readFileSync(path.join(assets, f)), { level: 9 }).length;
+  // L4 — completion: the C# studio's suggest list only, never where an exam's coding question can reach (any edge, any depth)
+  const carriers = all.map(f => ({ file: f, signatures: COMPLETION_SIGNATURES.filter(s => read(f).includes(s)) })).filter(c => c.signatures.length);
+  const codingReach = codingRoots.length ? everythingReachable(dist, codingRoots, initial) : [];
+  const dynamicTargets = new Set(all.flatMap(f => dynamicEdges(dist, f)));
+  failures.push(...completionFailures({ carriers, initial, codingReach, dynamicTargets }));
+  console.log(`C# studio completion (L4): ${carriers.map(c => `${c.file} (${kb(gzOf(c.file))} KB gzip)`).join(", ") || "(missing)"} — ${carriers.every(c => !initial.includes(c.file) && !codingReach.includes(c.file)) ? "unreachable from an exam's coding question (" + codingReach.length + " chunks checked)" : "REACHABLE FROM AN EXAM"}`);
   for (const f of all) {
     const src = read(f);
-    const completion = COMPLETION_SIGNATURES.filter(s => src.includes(s));
-    if (completion.length) failures.push(`${f} carries completion / suggestion machinery (${completion.join(", ")}) — the exam editor must not help solve the question`);
     const external = EXTERNAL_ASSET_SIGNATURES.filter(s => src.includes(s));
     if (external.length) failures.push(`${f} references an external asset host (${external.join(", ")}) — editor assets are served by SmartAssess only`);
   }
-  const gzOf = f => zlib.gzipSync(fs.readFileSync(path.join(assets, f)), { level: 9 }).length;
   const langChunks = all.filter(f => /^(python|java|csharp)-[^.]+\.js$/.test(f));
   console.log(`Monaco engine chunk: ${monacoChunks.map(f => `${f} (${kb(gzOf(f))} KB gzip)`).join(", ") || "(missing)"} — ${monacoChunks.every(f => !initial.includes(f) && !codingClosure.includes(f)) ? "lazy behind the coding editor's dynamic edge" : "STATICALLY REACHABLE"}`);
   console.log(`Monaco language grammars: ${langChunks.map(f => `${f} (${kb(gzOf(f))} KB gzip)`).join(", ") || "(none)"}; editor worker: ${workerChunks.map(f => `${f} (${kb(gzOf(f))} KB gzip)`).join(", ") || "(missing)"}`);

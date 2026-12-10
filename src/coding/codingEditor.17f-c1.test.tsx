@@ -271,10 +271,30 @@ describe("17F-C1 source guards — lazy boundary, no CDN, no completion contribu
   const srcFiles = (fs.readdirSync(root, { recursive: true }) as string[]).filter(f => /\.(ts|tsx)$/.test(f) && !/\.test\.tsx?$/.test(f) && !f.endsWith(".d.ts"));
   it("ED26 / M9 only the Monaco engine module imports monaco-editor; CodingEditor reaches it ONLY through a dynamic import() in the engine loader", () => {
     const importers = srcFiles.filter(f => /from\s+["']monaco-editor|import\s+["']monaco-editor/.test(read(f)));
-    expect(importers).toEqual(["coding/editor/monacoEngine.ts"]);
+    // L4 (docs/enterprise-csharp-lab-live-plan.md §3, owner decisions 2026-12-10): the C# studio's own engine is the ONE other
+    // importer — it adds the suggest list and nothing else, and no module of an exam's coding question can reach it (below).
+    expect(importers).toEqual(["coding/editor/monacoEngine.ts", "coding/editor/monacoStudioEngine.ts"]);
     expect(read("coding/CodingEditor.tsx")).not.toMatch(/monaco/i);
     expect(read("coding/editor/editorEngine.ts")).toMatch(/import\(\s*["']\.\/monacoEngine["']\s*\)/);
     expect(read("coding/editor/editorEngine.ts")).not.toMatch(/^import .*monacoEngine/m);
+    expect(read("coding/editor/editorEngine.ts")).not.toMatch(/(?:from\s*|import\s*\(?\s*)["'][^"']*(?:monacoStudioEngine|studioEngineLoader)["']/);
+  });
+  it("L4 the studio engine adds ONLY the suggest contribution; it is reached only through the studio's own loader, which nothing under coding/ imports", () => {
+    const studio = read("coding/editor/monacoStudioEngine.ts");
+    const specifiers = [...studio.matchAll(/(?:from\s+|import\s+)["']([^"']+)["']/g)].map(m => m[1]).sort();
+    expect(specifiers).toEqual(["./monacoAdapter", "./monacoEngine", "monaco-editor/editor/contrib/suggest/browser/suggestController.js", "monaco-editor/editor/editor.api.js"].sort());
+    for (const forbidden of ["contrib/parameterHints", "contrib/inlineCompletions", "contrib/hover", "contrib/codeAction", "contrib/rename", "contrib/gotoSymbol", "quickAccess", "editor.main", "editor.all"]) {
+      expect(studio, forbidden).not.toContain(forbidden);
+    }
+    expect(studio).toMatch(/completion:\s*true/);
+    expect(read("coding/editor/monacoEngine.ts")).not.toMatch(/completion:\s*true/);
+    const imports = (f: string, name: string) => new RegExp(`(?:from\\s*|import\\s*\\(?\\s*)["'][^"']*\\/${name}["']`).test(read(f));
+    const studioImporters = srcFiles.filter(f => imports(f, "monacoStudioEngine"));
+    expect(studioImporters).toEqual(["studentTools/studioEngineLoader.ts"]);
+    expect(read("studentTools/studioEngineLoader.ts")).toMatch(/import\(\s*["']\.\.\/coding\/editor\/monacoStudioEngine["']\s*\)/);
+    expect(read("studentTools/studioEngineLoader.ts")).not.toMatch(/^import(?!\s+type)/m);
+    const loaderImporters = srcFiles.filter(f => imports(f, "studioEngineLoader"));
+    expect(loaderImporters).toEqual(["studentTools/CSharpEditorTool.tsx"]);
   });
   it("ED11–ED19 (defence in depth) the engine module never imports a Monaco contribution that could offer solution assistance", () => {
     const src = read("coding/editor/monacoEngine.ts");
@@ -286,7 +306,7 @@ describe("17F-C1 source guards — lazy boundary, no CDN, no completion contribu
     }
   });
   it("ED34 / M14 editor assets are our own: no http(s) / CDN reference in the editor modules; the worker is a bundled ?worker module", () => {
-    for (const f of ["coding/editor/monacoEngine.ts", "coding/editor/monacoAdapter.ts", "coding/editor/editorEngine.ts", "coding/editor/editorOptions.ts", "coding/CodingEditor.tsx"]) {
+    for (const f of ["coding/editor/monacoEngine.ts", "coding/editor/monacoStudioEngine.ts", "studentTools/studioEngineLoader.ts", "coding/editor/completion.ts", "coding/editor/monacoAdapter.ts", "coding/editor/editorEngine.ts", "coding/editor/editorOptions.ts", "coding/CodingEditor.tsx"]) {
       const src = read(f).replace(/\/\/.*$/gm, "");
       expect(src, f).not.toMatch(/https?:\/\//);
       expect(src, f).not.toMatch(/cdn|unpkg|jsdelivr/i);

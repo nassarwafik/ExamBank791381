@@ -46,7 +46,8 @@ global using global::System.Threading.Tasks;
     static readonly CSharpParseOptions ParseOptions = new CSharpParseOptions(LanguageVersion.Latest);
     static readonly Regex DeclaresClass = new Regex(@"\bclass\s+[A-Za-z_]", RegexOptions.CultureInvariant);
 
-    static string Wrap(string source) => DeclaresClass.IsMatch(source) ? source : "public class Program { " + source + "\n}\n";
+    const string WrapPrefix = "public class Program { ";
+    static string Wrap(string source) => DeclaresClass.IsMatch(source) ? source : WrapPrefix + source + "\n}\n";
 
     static readonly SyntaxTree UsingsTree = CSharpSyntaxTree.ParseText(GlobalUsings, ParseOptions, "GlobalUsings.cs");
     static readonly SyntaxTree ShimTree = CSharpSyntaxTree.ParseText(StdinShim, ParseOptions, "LabStdin.cs");
@@ -244,6 +245,102 @@ global using global::System.Threading.Tasks;
         public override void Write(string? value) { Room(value?.Length ?? 0); base.Write(value); }
         public override void Write(char[] buffer, int index, int count) { Room(count); base.Write(buffer, index, count); }
     }
+
+    /// <summary>
+    /// L4 (docs/enterprise-csharp-lab-live-plan.md §3; owner decisions 2026-12-10) — COMPLETION in the C# studio (never an exam, never
+    /// grading): the names the compiler itself sees at the writer's place (1-based line and column of the program as written), from
+    /// the semantic model Run already builds — after «x.» the members of x's type (static ones after a type's name, the types of a
+    /// namespace after its name), otherwise the names in scope that begin as the word being typed. Names and their kind only: no
+    /// snippet, no line written, no code generated; nothing inside a comment or a literal. Never emitted, loaded or run.
+    /// </summary>
+    [JSExport]
+    internal static string Complete(string source, string library, int line, int column)
+    {
+        var total = Stopwatch.StartNew();
+        var items = new JsonArray();
+        string Answer() => new JsonObject { ["status"] = "success", ["items"] = items, ["compileMs"] = total.ElapsedMilliseconds }.ToJsonString();
+        var wrapped = Wrap(source);
+        var parsed = CSharpSyntaxTree.ParseText(wrapped, ParseOptions, "Program.cs");
+        var text = parsed.GetText();
+        if (line < 1 || line > text.Lines.Count || column < 1) return Answer();
+        var row = text.Lines[line - 1];
+        var at = (line == 1 && !ReferenceEquals(wrapped, source) ? WrapPrefix.Length : 0) + column - 1;
+        if (at > row.End - row.Start) return Answer();
+        var position = row.Start + at;
+        var root = parsed.GetRoot();
+        if (position > 0 && InsideCommentOrLiteral(root, position)) return Answer();
+
+        var lib = LibraryFor(library, parsed);
+        var model = Compile(parsed, lib).GetSemanticModel(parsed);
+        var before = position > 0 ? root.FindToken(position - 1) : default;
+        var word = before.IsKind(SyntaxKind.IdentifierToken) && before.Span.End == position ? before.ValueText : "";
+        var dot = word.Length > 0 ? before.GetPreviousToken() : before;
+        ExpressionSyntax? left = null;
+        if (dot.IsKind(SyntaxKind.DotToken) && dot.Span.End <= position)
+            left = dot.Parent switch { MemberAccessExpressionSyntax m => m.Expression, QualifiedNameSyntax q => q.Left, _ => null };
+
+        IEnumerable<ISymbol> found;
+        if (left != null)
+        {
+            var named = model.GetSymbolInfo(left).Symbol;
+            if (named is INamespaceSymbol ns) found = model.LookupNamespacesAndTypes(position, ns);
+            else if (named is ITypeSymbol t) found = model.LookupStaticMembers(position, t);
+            else
+            {
+                var type = model.GetTypeInfo(left).Type;
+                found = type == null || type.TypeKind == TypeKind.Error ? Enumerable.Empty<ISymbol>()
+                    : model.LookupSymbols(position, type, includeReducedExtensionMethods: true).Where(x => !x.IsStatic || x is IMethodSymbol { MethodKind: MethodKind.ReducedExtension });
+            }
+        }
+        else found = model.LookupSymbols(position).Where(x => word.Length == 0 || x.Name.StartsWith(word.Substring(0, 1), StringComparison.OrdinalIgnoreCase));
+
+        foreach (var g in found.Where(Offered).GroupBy(x => x.Name).Select(g => g.ToList()).OrderBy(g => Rank(g[0])).ThenBy(g => g[0].Name, StringComparer.Ordinal).Take(CompleteMax))
+        {
+            var first = g[0];
+            var detail = first.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat) + (g.Count > 1 ? " (+" + (g.Count - 1) + ")" : "");
+            items.Add((JsonNode)new JsonObject { ["label"] = first.Name, ["kind"] = KindOf(first), ["detail"] = detail.Length > 200 ? detail.Substring(0, 200) : detail });
+        }
+        return Answer();
+    }
+
+    const int CompleteMax = 300;
+
+    static bool InsideCommentOrLiteral(SyntaxNode root, int position)
+    {
+        var trivia = root.FindTrivia(position - 1);
+        if ((trivia.IsKind(SyntaxKind.SingleLineCommentTrivia) || trivia.IsKind(SyntaxKind.SingleLineDocumentationCommentTrivia)) && trivia.SpanStart < position && position <= trivia.Span.End) return true;
+        if ((trivia.IsKind(SyntaxKind.MultiLineCommentTrivia) || trivia.IsKind(SyntaxKind.MultiLineDocumentationCommentTrivia)) && trivia.SpanStart < position
+            && (position < trivia.Span.End || !trivia.ToString().EndsWith("*/", StringComparison.Ordinal))) return true;
+        var token = root.FindToken(position - 1);
+        var literal = token.IsKind(SyntaxKind.StringLiteralToken) || token.IsKind(SyntaxKind.CharacterLiteralToken) || token.IsKind(SyntaxKind.InterpolatedStringTextToken)
+            || token.IsKind(SyntaxKind.SingleLineRawStringLiteralToken) || token.IsKind(SyntaxKind.MultiLineRawStringLiteralToken) || token.IsKind(SyntaxKind.Utf8StringLiteralToken);
+        if (!literal || token.SpanStart >= position) return false;
+        if (position < token.Span.End) return true;
+        var t = token.Text;   // at its end: inside only while it is not closed yet
+        return t.Length < 2 || !(t.EndsWith("\"", StringComparison.Ordinal) || t.EndsWith("'", StringComparison.Ordinal));
+    }
+
+    /// <summary>What completion may offer: a name the writer can type here — never a constructor, an accessor, an operator, a name the
+    /// compiler made, or the lab's own input reader.</summary>
+    static bool Offered(ISymbol x) =>
+        x.CanBeReferencedByName && !x.IsImplicitlyDeclared && !x.Name.StartsWith("__Lab", StringComparison.Ordinal)
+        && (x is not IMethodSymbol m || m.MethodKind == MethodKind.Ordinary || m.MethodKind == MethodKind.ReducedExtension || m.MethodKind == MethodKind.LocalFunction);
+
+    static int Rank(ISymbol x) => x switch { ILocalSymbol or IParameterSymbol or IRangeVariableSymbol => 0, IFieldSymbol or IPropertySymbol or IMethodSymbol or IEventSymbol => 1, ITypeSymbol => 2, _ => 3 };
+
+    static string KindOf(ISymbol x) => x switch
+    {
+        ILocalSymbol or IRangeVariableSymbol => "local",
+        IParameterSymbol => "parameter",
+        IFieldSymbol f => f.ContainingType?.TypeKind == TypeKind.Enum ? "enumMember" : f.IsConst ? "constant" : "field",
+        IPropertySymbol => "property",
+        IEventSymbol => "event",
+        IMethodSymbol => "method",
+        ITypeParameterSymbol => "typeParameter",
+        INamedTypeSymbol t => t.TypeKind switch { TypeKind.Struct => "struct", TypeKind.Interface => "interface", TypeKind.Enum => "enum", TypeKind.Delegate => "delegate", _ => "class" },
+        INamespaceSymbol => "namespace",
+        _ => "other",
+    };
 
     static string Result(string status, string stdout, string stderr, long compileMs, long runMs, JsonObject? input = null)
     {

@@ -5,6 +5,8 @@ import { utf8ByteLength } from "../codingQuestion";
 import { clearDraft, csFileName, deleteExample, downloadCs, downloadFile, readCsFile, readDraft, readExamples, saveExample, writeDraft, writeExamples, EXAMPLE_NAME_MAX, EXAMPLES_MAX, type CSharpExample, type CSharpProgram } from "./csharpDrafts";
 import type { CodeExecutionResult } from "../codingContract";
 import { CSharpToolRunError, type CSharpToolRunner, type LabDownload } from "./csharpToolRun";
+import type { Completer } from "../coding/editor/completion";
+import { studioEngineLoader } from "./studioEngineLoader";
 import type { LabTraceResult } from "./labTrace";
 import { RUN_IDLE, runReducer, type RunWhat } from "./csharpRunState";
 import { followLines } from "./breakpointLines";
@@ -587,11 +589,27 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
   // CE11 (§21): the studio's status bar — where the caret is, in which file, how much of the editor's room the program takes
   const [caret, setCaret] = useState<EditorPlace & { id: number }>({ line: 1, column: 1, id: 0 });
   const caretHere = caret.id === open.id ? caret : { line: 1, column: 1 };
+  // L4 (docs/enterprise-csharp-lab-live-plan.md §3; owner decisions 2026-12-10) — COMPLETION in the studio, where the runner can
+  // complete (the on-device lab where the visual run is), off at first and turned on from «عرض»: the studio's own engine (the one
+  // with Monaco's suggest list) and the names the compiler sees at the caret — of the whole program (every file, the open one as the
+  // editor has it at that moment), the place given in the program's lines. Never an exam's editor (no runner there).
+  const completes = studio && !!runner?.complete;
+  const program = useRef({ files, active });
+  useEffect(() => { program.current = { files, active }; });
+  const completer = useCallback<Completer>(async (line, column, text) => {
+    const { files: fs, active: at } = program.current;
+    const now = fs.map((f, i) => (i === at ? { ...f, source: text } : f));
+    const whole = joinProject(now);
+    const where = now.length > 1 ? programLineOf(whole, at, line) : line;
+    if (!where || !runner?.complete) return null;
+    try { return await runner.complete(whole.source, where, column); } catch { return null; }
+  }, [runner]);
   const editor = (   // CE10: the open file's editor (a new one for each file: its own undo history)
     <CodingEditor key={open.id} value={open.source} onChange={v => { editFile(active, v); setCopied(""); }} language="csharp" label={multi ? "كود C# — " + open.name : "كود C#"}
       maxBytes={multi ? Math.max(0, SOURCE_MAX_BYTES - (utf8ByteLength(source) - utf8ByteLength(open.source))) : SOURCE_MAX_BYTES} minRows={full ? 24 : 10}
       onRun={onRunKey} lineMarks={lineMarks} errors={canRun ? errors : undefined} reveal={reveal ?? undefined}
-      {...(studio ? { layout: "fill" as const, preferences: studioEditorPrefs, onCursor: (c: EditorPlace) => setCaret({ ...c, id: open.id }) } : {})} />
+      {...(studio ? { layout: "fill" as const, preferences: studioEditorPrefs, onCursor: (c: EditorPlace) => setCaret({ ...c, id: open.id }) } : {})}
+      {...(completes ? { engineLoader: studioEngineLoader, complete: prefs.completion ? completer : null } : {})} />
   );
   const offlineLink = typeof location !== "undefined" && location.pathname !== "/lab.html" && (   // V14 (plan §24): the same lab on a page of its own
     <p className="stt-hint"><a href="/lab.html" target="_blank" rel="noopener" data-testid="csharp-offline-lab">مختبر C# في صفحة مستقلة (يعمل بلا إنترنت بعد تنزيله)</a></p>
@@ -753,6 +771,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
               { label: "التفاف الأسطر الطويلة", checked: prefs.wordWrap, run: () => setPrefs({ wordWrap: !prefs.wordWrap }) },
               { label: "الخريطة المصغّرة", checked: prefs.minimap, run: () => setPrefs({ minimap: !prefs.minimap }) },
               { label: "إظهار المسافات", checked: prefs.whitespace, run: () => setPrefs({ whitespace: !prefs.whitespace }) },
+              ...(completes ? [{ label: "الإكمال التلقائي (بعد النقطة و Ctrl+Space)", checked: prefs.completion, run: () => setPrefs({ completion: !prefs.completion }) }] : []),   // L4
             ]} />}
             <button type="button" className="stt-btn" aria-pressed={prefs.theme === "dark"} onClick={() => setPrefs({ theme: prefs.theme === "dark" ? "light" : "dark" })} data-testid="csharp-theme">
               {prefs.theme === "dark" ? "☾ داكن" : "☀ فاتح"}
