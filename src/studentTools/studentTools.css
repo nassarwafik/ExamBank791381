@@ -179,6 +179,12 @@
 .stt-cs-input { resize: vertical; white-space: pre; overflow-x: auto; }
 .stt-cs-out { white-space: pre-wrap; overflow-wrap: anywhere; max-block-size: 16em; overflow-y: auto; }
 .stt-cs-out.is-error { border-color: var(--eb-danger); }
+/* L3: the interactive console — a line the program read, shown where it read it; the line to type next */
+.stt-cs-typed { font-weight: 700; text-decoration: underline dotted; text-underline-offset: 3px; }
+.stt-cs-console-in { direction: ltr; align-items: center; gap: var(--eb-space-2); margin-block-start: var(--eb-space-2); }
+.stt-cs-console-in > span { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-weight: 700; }
+.stt-cs-console-in > input { flex: 1 1 12em; min-inline-size: 0; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: var(--eb-fs-13);
+  color: var(--eb-code-fg); background: var(--eb-code-bg); border: 1px solid var(--eb-code-control); border-radius: var(--eb-r); padding: var(--eb-space-1) var(--eb-space-2); }
 .stt-cs-actions { flex-wrap: wrap; }
 .stt-cs-status { margin: 0; min-block-size: 1.4em; font-size: var(--eb-fs-13); font-weight: var(--eb-fw-semibold); }
 .stt-cs-status.is-success { color: var(--eb-success-tx); }

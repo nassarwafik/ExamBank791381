@@ -1,6 +1,7 @@
 import type { CodeExecutionResult } from "../codingContract";
 import type { LabTraceOptions, LabTraceResult } from "./labTrace";
 import type { LabColumnsResult } from "./traceTableSpec";
+import type { ConsoleRun } from "./csharpConsole";
 
 // Phase T14 — the transport of the tool bar's «محرر C#»: ONE run of the learner's code through POST /api/student-tools/csharp-run.
 // BOOKS ONLY (owner decision): the book reader creates it with its session auth; an exam page never does, so in an exam the editor is a
@@ -13,7 +14,7 @@ export type InputUse = { lines: number; read: number; missed: number; chars: boo
 /** A run's result as the tool bar's editor gets it: the shared result, plus — from this device's lab only — how the input was used.
  *  Never part of the shared contract (CodeExecutionResult), which grading uses. */
 /** CE8c (§18): `compileMs` — how long this device's lab took to compile the program (the shared `durationMs` is the program's own run). */
-export type ToolRunResult = CodeExecutionResult & { input?: InputUse; compileMs?: number };
+export type ToolRunResult = CodeExecutionResult & { input?: InputUse; compileMs?: number; console?: ConsoleRun };
 
 export type CSharpToolRunner = {
   run(source: string, stdin: string, signal?: AbortSignal): Promise<ToolRunResult>;
@@ -30,6 +31,11 @@ export type CSharpToolRunner = {
   /** L1 (docs/enterprise-csharp-lab-live-plan.md §2) — on this device, where `trace` is: the program's compile errors while it is
    *  written (compiled, never run): the compiler's text (empty: none), or null when the lab cannot say. Presentation only. */
   check?(source: string, signal?: AbortSignal): Promise<{ errors: string } | null>;
+  /** L3 (docs/enterprise-csharp-lab-live-plan.md §4) — on this device only: a run for the INTERACTIVE console. The program runs from
+   *  its start with `stdin`; where it asks for a line past the last one it is stopped there: `waiting`, with what it printed up to
+   *  then (the result's status is then "success"). `at`: how much it had printed when it read each line ([] when not known).
+   *  Absent: no console (the server's Runner; the old input box only). Practice only. */
+  interactive?(source: string, stdin: string, signal?: AbortSignal): Promise<{ result: ToolRunResult; waiting: boolean; at: number[] }>;
   /** CE6 (docs/enterprise-csharp-editor-review-ce.md §15) — on this device only: how much of the lab's runtime this page has fetched
    *  (the first run downloads the compiler, ~10 MB; later runs, the browser's cache). Told at once, then on every change; returns
    *  the way to stop listening. Presentation only. */
