@@ -6,6 +6,7 @@
 //   • the push-down example: its rows in the course's notation, the run of «aabb» step by step to «الكلمة مقبولة», the stack drawn;
 //   • the Turing machine example: its tape drawn;
 //   • on the phone the page never scrolls sideways (the tables scroll inside their own frame); the desktop panel fills the screen;
+//   • AUTO-S1 — in full screen on the desktop the lab is a studio: the drawing beside the panel, a real divider drag, a real double-click;
 //   • AUTO-A7 — browser-harness/automata-design.html, a book «صمّم الآلة» exercise beside the book's tool bar: on the desktop the lab's
 //     drawing editor in the activity (real double-clicks and an arrow drag; the exercise's 3-state limit holds), «فحص سريع لآلتك», and
 //     «افتح في مختبر الآلات» opening the tool bar's lab with a copy; on the phone the table only, and the same hand-over;
@@ -201,6 +202,26 @@ for (const [name, viewport, touch] of [["desktop", { width: 1280, height: 900 },
     const box = await page.getByTestId("tool-panel-automataLab").boundingBox();
     check(!!box && box.width >= 1270 && box.height >= 890, "«ملء الشاشة»: the lab fills the screen (" + (box ? Math.round(box.width) + "×" + Math.round(box.height) : "none") + ")");
     if (process.env.SHOT_DIR) await page.screenshot({ path: path.join(process.env.SHOT_DIR, "automata-lab-fullscreen.png"), fullPage: false });
+    // AUTO-S1 (§27) — in full screen on a desktop the lab is a STUDIO: the panel at the right, the drawing at the left, a divider
+    check(await lab.getAttribute("data-layout") === "studio", "full screen on a desktop: the studio layout");
+    const paneBox = () => lab.getByTestId("alab-pane-build").boundingBox();
+    const side = await paneBox(), sheet = await lab.getByTestId("alab-canvas").boundingBox();
+    check(!!side && !!sheet && sheet.x + sheet.width <= side.x + 8 && sheet.height >= 400, "studio: the drawing's sheet at the left of the panel, the pane's height (" + (sheet ? Math.round(sheet.width) + "×" + Math.round(sheet.height) : "none") + ")");
+    const sp = await lab.getByTestId("alab-splitter").boundingBox();
+    await page.mouse.move(sp.x + sp.width / 2, sp.y + 200);
+    await page.mouse.down();
+    await page.mouse.move(sp.x - 150, sp.y + 220, { steps: 6 });
+    await page.mouse.up();
+    const wider = await paneBox();
+    check(!!wider && wider.width >= side.width + 100, "studio: a real drag of the divider widens the panel (" + Math.round(side.width) + " → " + (wider ? Math.round(wider.width) : 0) + " px)");
+    const count = async () => Number((/الحالات: (\d+)/.exec(await lab.getByTestId("alab-status").innerText()) || [])[1]);
+    const before = await count(), svgBox = await lab.getByTestId("alab-canvas").locator("svg.learning-automaton-svg").boundingBox();
+    await page.mouse.dblclick(svgBox.x + svgBox.width - 45, svgBox.y + svgBox.height - 45);
+    check(await count() === before + 1, "studio: a real double-click on the sheet adds a state (" + before + " → " + (await count()) + "), the table beside it");
+    await lab.getByRole("tab", { name: "التشغيل خطوة خطوة" }).click();
+    check(await lab.getByRole("button", { name: "الخطوة التالية" }).isVisible() && !(await lab.getByTestId("alab-canvas").isVisible()), "studio: «التشغيل خطوة خطوة» shows the player in the drawing's place");
+    check(await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight + 1), "studio: the page itself does not scroll (the panes do)");
+    if (process.env.SHOT_DIR) await page.screenshot({ path: path.join(process.env.SHOT_DIR, "automata-lab-studio.png"), fullPage: false });
   }
   check(errors.length === 0, "no page or console error (" + errors.slice(0, 2).join(" | ") + ")");
   check(foreign.length === 0, "nothing fetched from another origin (" + foreign.slice(0, 2).join(" | ") + ")");
