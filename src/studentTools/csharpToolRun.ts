@@ -28,6 +28,9 @@ export type CSharpToolRunner = {
   /** Visual lab V23 (docs/enterprise-csharp-trace-table-columns.md §3.3) — on this device, where `trace` is: the trace table's columns
    *  proposed by the compiler BEFORE the run (the program is compiled and read, never run). Presentation only. */
   columns?(source: string, signal?: AbortSignal, checks?: { method: string; text: string }[]): Promise<LabColumnsResult>;
+  /** L1 (docs/enterprise-csharp-lab-live-plan.md §2) — on this device, where `trace` is: the program's compile errors while it is
+   *  written (compiled, never run): the compiler's text (empty: none), or null when the lab cannot say. Presentation only. */
+  check?(source: string, signal?: AbortSignal): Promise<{ errors: string } | null>;
   /** L4 (docs/enterprise-csharp-lab-live-plan.md §3) — on this device only, where the visual run is: the names the compiler sees at
    *  a place of the program (1-based line and column of the program as run), for the studio's completion; null when the lab cannot
    *  say. Compiled and read, never run. Absent: no completion. Practice only, never an exam. */

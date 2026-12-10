@@ -275,6 +275,25 @@ export async function deviceCSharpColumns(source: string, library: string, signa
   return readLabColumns(await post(l, { type: "columns", source, stdin: "", library, options: JSON.stringify(checks?.length ? { checks: checks.slice(0, 12) } : {}) }, signal));
 }
 
+/** L1 (docs/enterprise-csharp-lab-live-plan.md §2; owner decision 2026-12-10) — the program's compile errors WHILE IT IS WRITTEN:
+ *  the lab compiles it exactly as a run would (tools/csharp-lab/Lab.cs, Check) and never emits, loads or runs it. Read strictly: the
+ *  errors in the compiler's own text (empty: none), or `null` for anything else (an older lab, a malformed answer). Same lab, same
+ *  isolation and time limit as a run; presentation only. */
+export async function deviceCSharpCheck(source: string, library: string, signal?: AbortSignal): Promise<{ errors: string } | null> {
+  const l = ensureLab();
+  try { await l.ready; } catch { throw unavailable(); }
+  if (signal?.aborted) throw new CSharpToolRunError("ABORTED", "");
+  return readLabCheck(await post(l, { type: "check", source, library }, signal));
+}
+/** L1: a check's answer — { status: "success" } (no error) or { status: "compile-error", stderr } — or null. */
+export function readLabCheck(answer: unknown): { errors: string } | null {
+  if (!answer || typeof answer !== "object" || Array.isArray(answer)) return null;
+  const o = answer as Record<string, unknown>;
+  if (o.status === "success") return { errors: "" };
+  if (o.status === "compile-error" && typeof o.stderr === "string") return { errors: o.stderr.slice(0, OUTPUT_BYTES) };
+  return null;
+}
+
 /** The book editor's on-device runner (teacher and students): `headers` are the reader's session headers, used ONLY to read the
  *  book's classes from the API, which checks the reader (a teacher entitled to the course; a student whose class offers the book
  *  with running allowed). */
@@ -294,6 +313,8 @@ export function bookDeviceRunner(courseId: string, headers: Record<string, strin
     ...(opts.visual ? {
       async trace(source: string, stdin: string, signal?: AbortSignal, options?: LabTraceOptions) { return deviceCSharpTrace(source, stdin, await lib(), signal, options); },
       async columns(source: string, signal?: AbortSignal, checks?: { method: string; text: string }[]) { return deviceCSharpColumns(source, await lib(), signal, checks); },   // V23, V24
+      // L1: the errors while writing — where the visual run is (the teacher; a class whose teacher turned it on: owner decision 2026-12-10)
+      async check(source: string, signal?: AbortSignal) { return deviceCSharpCheck(source, await lib(), signal); },
       // L4: completion — where the visual run is (the teacher; a class whose teacher turned it on: owner decisions 2026-12-10)
       async complete(source: string, line: number, column: number, signal?: AbortSignal) { return deviceCSharpComplete(source, await lib(), line, column, signal); },
     } : {}),
@@ -325,6 +346,7 @@ export function plainDeviceRunner(): CSharpToolRunner {
     run: (source, stdin, signal) => toolRun(source, stdin, "", signal),
     trace: (source, stdin, signal, options) => deviceCSharpTrace(source, stdin, "", signal, options),
     columns: (source, signal, checks) => deviceCSharpColumns(source, "", signal, checks),   // V23, V24
+    check: (source, signal) => deviceCSharpCheck(source, "", signal),   // L1
     complete: (source, line, column, signal) => deviceCSharpComplete(source, "", line, column, signal),   // L4
   };
 }
