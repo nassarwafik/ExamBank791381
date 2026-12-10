@@ -33,6 +33,12 @@ const studio = (over: Record<string, unknown> = {}) => {
   render(<CSharpEditorTool runner={r} full draftKey={KEY} />);
   return r;
 };
+/** CE11: «+» → «صنف (class)» → the name offered (ClassN) → Enter. */
+const addClass = () => {
+  fireEvent.click(screen.getByRole("button", { name: "أضف ملفًا" }));
+  fireEvent.click(within(screen.getByRole("menu", { name: "نوع الملف الجديد" })).getByRole("menuitem", { name: "صنف (class)" }));
+  fireEvent.keyDown(screen.getByRole("textbox", { name: "اسم الملف الجديد (صنف (class))" }), { key: "Enter" });
+};
 const ready = () => waitFor(() => expect((screen.getByRole("button", { name: "تشغيل" }) as HTMLButtonElement).disabled).toBe(false));
 
 describe("CE10 — the file tabs", () => {
@@ -41,7 +47,7 @@ describe("CE10 — the file tabs", () => {
     expect(names()).toEqual(["Program.cs"]);
     expect(files()[0].getAttribute("aria-selected")).toBe("true");
     const program = code().value;
-    fireEvent.click(screen.getByRole("button", { name: "أضف ملفًا" }));
+    addClass();
     expect(names()).toEqual(["Program.cs", "Class1.cs"]);
     expect(files()[1].getAttribute("aria-selected")).toBe("true");
     expect(code("كود C# — Class1.cs").value).toBe("public class Class1\n{\n}\n");
@@ -54,7 +60,7 @@ describe("CE10 — the file tabs", () => {
   it("a run is given the files joined into one program", async () => {
     const r = studio();
     await ready();
-    fireEvent.click(screen.getByRole("button", { name: "أضف ملفًا" }));
+    addClass();
     fireEvent.change(code("كود C# — Class1.cs"), { target: { value: "using System.Text;\npublic class Class1 { }" } });
     fireEvent.click(screen.getByRole("button", { name: "تشغيل" }));
     await waitFor(() => expect(r.run).toHaveBeenCalledTimes(1));
@@ -68,7 +74,7 @@ describe("CE10 — the file tabs", () => {
   it("rename: a good name is kept (.cs added); a bad or taken name is refused and said; the first file cannot be renamed or deleted", () => {
     studio();
     expect(screen.queryByRole("button", { name: /^غيّر اسم الملف/ })).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "أضف ملفًا" }));
+    addClass();
     fireEvent.click(screen.getByRole("button", { name: "غيّر اسم الملف Class1.cs" }));
     let box = screen.getByRole("textbox", { name: "اسم جديد للملف Class1.cs" });
     fireEvent.change(box, { target: { value: "Student" } });
@@ -92,7 +98,7 @@ describe("CE10 — the file tabs", () => {
 
   it("delete is undoable; at most 8 files", () => {
     studio();
-    for (let i = 0; i < 7; i++) fireEvent.click(screen.getByRole("button", { name: "أضف ملفًا" }));
+    for (let i = 0; i < 7; i++) addClass();
     expect(files()).toHaveLength(8);
     expect(screen.queryByRole("button", { name: "أضف ملفًا" })).toBeNull();
     fireEvent.click(files()[3]);
@@ -107,11 +113,11 @@ describe("CE10 — the file tabs", () => {
 
   it("deleting down to one file: the program again, named Program.cs; «إعادة القالب» of several files is undoable", () => {
     studio();
-    fireEvent.click(screen.getByRole("button", { name: "أضف ملفًا" }));
+    addClass();
     fireEvent.click(screen.getByRole("button", { name: "احذف الملف Class1.cs" }));
     expect(names()).toEqual(["Program.cs"]);
     expect(code().value).toContain("public class Program");
-    fireEvent.click(screen.getByRole("button", { name: "أضف ملفًا" }));
+    addClass();
     fireEvent.click(screen.getByRole("button", { name: "إعادة القالب" }));
     expect(names()).toEqual(["Program.cs"]);
     fireEvent.click(screen.getAllByRole("button", { name: "تراجع عن إعادة القالب" })[0]);
@@ -130,7 +136,7 @@ describe("CE10 — the compiler's places in the learner's files", () => {
       }),
     });
     await ready();
-    fireEvent.click(screen.getByRole("button", { name: "أضف ملفًا" }));
+    addClass();
     fireEvent.change(code("كود C# — Class1.cs"), { target: { value: "public class Class1\n{\n    void F() {\n        Consol.WriteLine();\n    }\n}" } });
     fireEvent.click(files()[0]);
     fireEvent.click(screen.getByRole("button", { name: "تشغيل" }));
@@ -156,7 +162,7 @@ describe("CE10 — the visual run walks the files", () => {
       }),
     });
     await ready();
-    fireEvent.click(screen.getByRole("button", { name: "أضف ملفًا" }));
+    addClass();
     fireEvent.change(code("كود C# — Class1.cs"), { target: { value: "public class Class1\n{\n    public static void F()\n    {\n        int y = 2;\n    }\n}" } });
     fireEvent.click(files()[0]);
     fireEvent.click(within(screen.getByRole("toolbar", { name: "أدوات المحرر" })).getByRole("button", { name: "تشغيل مرئي" }));
@@ -178,7 +184,7 @@ describe("CE10b — the visual run says each line in its own file", () => {
       }),
     });
     await ready();
-    fireEvent.click(screen.getByRole("button", { name: "أضف ملفًا" }));
+    addClass();
     fireEvent.change(code("كود C# — Class1.cs"), { target: { value: "using System.Text;\npublic class Class1\n{\n    public static void F()\n    {\n        int y = 2;\n    }\n}" } });
     fireEvent.click(within(screen.getByRole("toolbar", { name: "أدوات المحرر" })).getByRole("button", { name: "تشغيل مرئي" }));
     await waitFor(() => expect(r.trace).toHaveBeenCalled());
@@ -203,7 +209,7 @@ describe("CE10 — kept on this device", () => {
   it("the draft keeps every file and comes back as tabs; «أمثلتي» keeps them too", async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     const first = render(<CSharpEditorTool runner={runner()} full draftKey={KEY} />);
-    fireEvent.click(screen.getByRole("button", { name: "أضف ملفًا" }));
+    addClass();
     fireEvent.change(code("كود C# — Class1.cs"), { target: { value: "public class Class1 { }" } });
     vi.advanceTimersByTime(500);
     expect(readDraft(KEY)?.files?.map(f => f.name)).toEqual(["Program.cs", "Class1.cs"]);
@@ -221,7 +227,7 @@ describe("CE10 — kept on this device", () => {
     vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (this: HTMLAnchorElement) { saved.push(this.download); });
     URL.createObjectURL = vi.fn(() => "blob:x"); URL.revokeObjectURL = vi.fn();
     studio();
-    fireEvent.click(screen.getByRole("button", { name: "أضف ملفًا" }));
+    addClass();
     fireEvent.click(within(screen.getByRole("toolbar", { name: "أدوات المحرر" })).getByRole("button", { name: "حفظ ملف ‎.cs" }));
     fireEvent.click(files()[0]);
     fireEvent.click(within(screen.getByRole("toolbar", { name: "أدوات المحرر" })).getByRole("button", { name: "حفظ ملف ‎.cs" }));

@@ -38,6 +38,7 @@ export type MonacoEditorLike = {
   onMouseDown?(listener: (e: { target: { type: number; position: Position | null } }) => void): Disposable;
   createDecorationsCollection?(): { set(decorations: { range: { startLineNumber: number; startColumn: number; endLineNumber: number; endColumn: number }; options: Record<string, unknown> }[]): void; clear(): void };
   revealLineInCenterIfOutsideViewport?(line: number): void;
+  onDidChangeCursorPosition?(listener: (e: { position: Position }) => void): Disposable;   // CE11 — the C# studio's status bar only
 };
 export type MonacoLike = {
   editor: {
@@ -194,6 +195,11 @@ export function createMonacoEngine(monaco: MonacoLike): EditorEngine {
           }));
           if (created.addAction && code.F9 !== undefined) subscriptions.push(created.addAction({ id: mine + "breakpoint", label: "نقطة توقّف", keybindings: [code.F9], run: () => toggle(created.getPosition()?.lineNumber ?? 1) }));
           marks = created.createDecorationsCollection?.() ?? null;
+        }
+
+        if (o.onCursor && created.onDidChangeCursorPosition) {   // CE11
+          const said = o.onCursor;
+          subscriptions.push(created.onDidChangeCursorPosition(e => said(e.position.lineNumber, e.position.column)));
         }
 
         return {
