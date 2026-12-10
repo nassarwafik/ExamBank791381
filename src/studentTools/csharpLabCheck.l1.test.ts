@@ -14,9 +14,11 @@ class FakeWorker {
   constructor() { workers.push(this); setTimeout(() => this.onmessage?.({ data: { type: "ready" } }), 0); }
   postMessage(m: Posted) {
     this.received.push(m);
-    setTimeout(() => this.onmessage?.({ data: { type: "result", result: { status: "compile-error", stdout: "", stderr: "checked " + m.type + " " + m.source } } }), 1);
+    // a program named «slow» takes a while (the runtime is busy with it when a cancel can arrive)
+    setTimeout(() => this.onmessage?.({ data: { type: "result", result: { status: "compile-error", stdout: "", stderr: "checked " + m.type + " " + m.source } } }), m.source?.startsWith("slow") ? 60 : 1);
   }
-  terminate() {}
+  terminated = false;
+  terminate() { this.terminated = true; }
 }
 const answers: Posted[] = [];
 const send = (m: Record<string, unknown>) => window.dispatchEvent(new MessageEvent("message", { data: m, source: window }));
@@ -49,5 +51,50 @@ describe("L1 — the lab's bridge passes a «check» on", () => {
     await new Promise(r => setTimeout(r, 30));
     expect(workers.at(-1)!.received.length).toBe(before);
     expect(answered("k2")).toBeUndefined();
+  });
+});
+
+// Review fix (after #877): the editor gives up a check on every keystroke and on «تشغيل». A cancelled CHECK must never cost the
+// warm runtime (a new one means loading the .NET runtime and a cold compiler again, seconds): it is left to finish and its answer
+// is dropped. A cancelled RUN still ends its runtime at once (CE1: it may be a program that never ends).
+describe("L1 review fix — a cancelled check keeps the runtime", () => {
+  it("a check cancelled while in the runtime: the runtime is kept, the check is never answered, the next run uses the same runtime", async () => {
+    send({ type: "run", id: "w1", source: "class W {}" });
+    await until(() => !!answered("w1"));
+    const warm = workers.at(-1)!, count = workers.length;
+    send({ type: "check", id: "c1", source: "slow c1" });
+    await until(() => warm.received.some(m => m.source === "slow c1"));
+    send({ type: "cancel", id: "c1" });                       // the learner typed again
+    send({ type: "run", id: "r1", source: "class R {}" });    // … or pressed «تشغيل»
+    await until(() => !!answered("r1"));
+    expect(warm.terminated).toBe(false);
+    expect(workers.length).toBe(count);
+    expect(warm.received.at(-1)).toMatchObject({ type: "run", source: "class R {}" });
+    await new Promise(r => setTimeout(r, 80));
+    expect(answered("c1")).toBeUndefined();
+  });
+
+  it("a check cancelled while queued never reaches the runtime", async () => {
+    const warm = workers.at(-1)!;
+    send({ type: "check", id: "c2", source: "slow c2" });
+    send({ type: "check", id: "c3", source: "queued c3" });
+    send({ type: "cancel", id: "c3" });
+    await until(() => !!answered("c2"));
+    await new Promise(r => setTimeout(r, 30));
+    expect(warm.received.some(m => m.source === "queued c3")).toBe(false);
+    expect(answered("c3")).toBeUndefined();
+  });
+
+  it("a RUN cancelled while in the runtime still ends that runtime (CE1)", async () => {
+    const warm = workers.at(-1)!;
+    send({ type: "run", id: "r2", source: "slow r2" });
+    await until(() => warm.received.some(m => m.source === "slow r2"));
+    send({ type: "cancel", id: "r2" });
+    await new Promise(r => setTimeout(r, 10));
+    expect(warm.terminated).toBe(true);
+    send({ type: "run", id: "r3", source: "class T {}" });
+    await until(() => !!answered("r3"));
+    expect(workers.at(-1)).not.toBe(warm);
+    expect(answered("r2")).toBeUndefined();
   });
 });
