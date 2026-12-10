@@ -348,7 +348,7 @@ global using global::System.Threading.Tasks;
             var line = inner.ReadLine();
             if (line == null) throw Wait();
             linesRead++;
-            at.Add(output.GetStringBuilder().Length);
+            at.Add((JsonNode)JsonValue.Create(output.GetStringBuilder().Length));   // not Add<T>: the trimmed lab has no reflection metadata for it
             return line;
         }
         public override int Read()
