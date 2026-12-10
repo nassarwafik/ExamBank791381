@@ -57,10 +57,10 @@ describe("CE9 — where the studio is", () => {
   });
   it("the rail: «الناتج» and «تشغيل مرئي» where the runner records, «برامجي» only with a device draft", () => {
     const { unmount } = render(<CSharpEditorTool runner={runner()} full draftKey={KEY} />);
-    expect(within(screen.getByRole("tablist", { name: "اللوحات" })).getAllByRole("tab").map(t => t.textContent)).toEqual(["الناتج", "تشغيل مرئي", "برامجي"]);
+    expect(within(screen.getByRole("tablist", { name: "اللوحات" })).getAllByRole("tab").map(t => t.textContent)).toEqual(["الناتج", "تشغيل مرئي", "بحث", "برامجي"]);   // CE12: «بحث»
     unmount();
     render(<CSharpEditorTool runner={runner({ trace: undefined })} full />);
-    expect(within(screen.getByRole("tablist", { name: "اللوحات" })).getAllByRole("tab").map(t => t.textContent)).toEqual(["الناتج"]);
+    expect(within(screen.getByRole("tablist", { name: "اللوحات" })).getAllByRole("tab").map(t => t.textContent)).toEqual(["الناتج", "بحث"]);   // CE12: «بحث» in every studio
     expect(screen.queryByTestId("csharp-my-programs")).toBeNull();
   });
 });
