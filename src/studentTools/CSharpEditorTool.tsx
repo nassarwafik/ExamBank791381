@@ -1,8 +1,8 @@
-import { lazy, Suspense, useCallback, useEffect, useId, useMemo, useReducer, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { lazy, Suspense, useCallback, useEffect, useId, useLayoutEffect, useMemo, useReducer, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import CodingEditor, { type EditorPlace, type LineMarks } from "../coding/CodingEditor";
 import { compilerMessagesOf } from "../coding/compilerMessages";
 import { utf8ByteLength } from "../codingQuestion";
-import { clearDraft, csFileName, deleteExample, downloadCs, readCsFile, readDraft, readExamples, saveExample, writeDraft, writeExamples, EXAMPLE_NAME_MAX, EXAMPLES_MAX, type CSharpExample, type CSharpProgram } from "./csharpDrafts";
+import { clearDraft, csFileName, deleteExample, downloadCs, downloadFile, readCsFile, readDraft, readExamples, saveExample, writeDraft, writeExamples, EXAMPLE_NAME_MAX, EXAMPLES_MAX, type CSharpExample, type CSharpProgram } from "./csharpDrafts";
 import type { CodeExecutionResult } from "../codingContract";
 import { CSharpToolRunError, type CSharpToolRunner, type LabDownload } from "./csharpToolRun";
 import type { LabTraceResult } from "./labTrace";
@@ -14,6 +14,9 @@ import { exampleKey, type BookExample, type BookProgram } from "./csharpEditorHa
 import type { ColumnsKeeper } from "./bookTraceColumnsClient";
 import { keptOnDevice } from "./useTraceSpecs";
 import { DEFAULT_EDITOR_PREFERENCES, type EditorPreferences } from "../coding/workspace/editorPreferences";
+import { readZip, writeZip } from "./csharpZip";
+import { menuLeft } from "./menuPlace";
+import { fileTemplate, newKindName, FILE_KINDS, type FileKind } from "./csharpProject";
 import { asFileName, checkFileName, joinProject, FILE_NAME_MAX, newFileName, originOf, programLineOf, relabelPlaces, MAIN_FILE, PROJECT_FILES_MAX, type CsFile } from "./csharpProject";
 import { clampSplit, fontStack, useStudioPrefs, STUDIO_FONTS, STUDIO_FONT_SIZE_MAX, STUDIO_FONT_SIZE_MIN, STUDIO_SPLIT_MAX, STUDIO_SPLIT_MIN, type StudioPanel } from "./csharpStudioPrefs";
 
@@ -60,6 +63,8 @@ const KeepColumnsPanel = lazy(() => import("./KeepColumnsPanel"));
 
 const STARTER = "using System;\n\npublic class Program\n{\n    public static void Main()\n    {\n        Console.WriteLine(\"مرحبا\");\n    }\n}\n";
 const SOURCE_MAX_BYTES = 16 * 1024;
+/** CE11 — a size said in kilobytes, one decimal (Arabic comma not used: the digits stay as typed). */
+const kb = (bytes: number) => (Math.round(bytes / 102.4) / 10).toString();
 const NO_LINES: ReadonlySet<number> = new Set();
 /** CE10 — the files' ids (a file's editor and breakpoints follow its id, not its place or name). */
 let fileIds = 0;
@@ -300,15 +305,40 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
   // CE10 (§20) — the studio's files: add, rename, delete (undoable), save the open one, open several at once
   const [tabsNote, setTabsNote] = useState("");
   const [renaming, setRenaming] = useState<{ id: number; text: string } | null>(null);
-  const addFile = () => {
+  // CE11 (§21): «+» → a kind (class, interface, enum, record) → its name typed → the file, its type named as the file
+  const [adding, setAdding] = useState<{ kind: FileKind; text: string } | null>(null);
+  const [kindsOpen, setKindsOpen] = useState(false);
+  const addButton = useRef<HTMLButtonElement>(null);
+  const addFile = (kind: FileKind = "class", typed?: string) => {
+    setAdding(null); setKindsOpen(false);
     if (files.length >= PROJECT_FILES_MAX) { setTabsNote("البرنامج يتسع لـ " + PROJECT_FILES_MAX + " ملفات على الأكثر."); return; }
-    const name = newFileName(files);
-    const body = "public class " + name.slice(0, -3) + "\n{\n}\n";
+    const base = FILE_KINDS.find(k => k.kind === kind)!.base;
+    const name = typed === undefined ? (kind === "class" ? newFileName(files) : newKindName(files, base)) : asFileName(typed);
+    const check = name ? checkFileName(name, files.map(f => f.name)) : "form";
+    if (!name || check !== "ok") { setTabsNote(check === "taken" ? "في البرنامج ملف بهذا الاسم." : "اسم الملف: حروف لاتينية وأرقام و _ ، لا يبدأ برقم، مثل Student.cs."); return; }
+    const body = fileTemplate(kind, name);
     if (utf8ByteLength(source) + utf8ByteLength(body) + 64 > SOURCE_MAX_BYTES) { setTabsNote("لا مكان لملف آخر: البرنامج كله حتى 16 كيلوبايت."); return; }
     setFiles(fs => [...fs, { name, source: body, id: ++fileIds }]);
     setActive(files.length); setRenaming(null);
-    setTabsNote("أُضيف الملف " + name + ". اضغط اسمه مرتين لتغييره.");
+    setTabsNote("أُضيف الملف " + name + ".");
   };
+  const startAdding = (kind: FileKind) => {
+    setKindsOpen(false);
+    const base = FILE_KINDS.find(k => k.kind === kind)!.base;
+    setAdding({ kind, text: (kind === "class" ? newFileName(files) : newKindName(files, base)).slice(0, -3) });
+  };
+  /** CE11: a file moved in the tab order (the first stays first: it holds Main); its tab stays the open one when it was. */
+  const moveFile = (from: number, to: number) => {
+    if (from < 1 || to < 1 || from >= files.length || to >= files.length || from === to) return;
+    const openId = files[active].id;
+    const next = [...files];
+    const [f] = next.splice(from, 1);
+    next.splice(to, 0, f);
+    setFiles(next); setActive(next.findIndex(x => x.id === openId));
+    setTabsNote("نُقل " + f.name + " إلى المكان " + (to + 1) + ".");
+  };
+  const [tabMenu, setTabMenu] = useState<number | null>(null);   // CE11: the tab whose menu is open (by its index)
+  const [dragged, setDragged] = useState<number | null>(null);
   const renameFile = (id: number, typed: string) => {
     setRenaming(null);
     const at = files.findIndex(f => f.id === id);
@@ -351,27 +381,61 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
   };
   /** Several .cs files chosen at once (the studio): one program of them — the file with `Main` first — once undoable. */
   const openFiles = async (list: File[]) => {
+    if (list.length === 1 && studio && /\.zip$/i.test(list[0].name)) { await openZip(list[0]); return; }
     if (list.length <= 1) { await openFile(list[0]); return; }
     if (list.length > PROJECT_FILES_MAX) { setFilesNote("اختر " + PROJECT_FILES_MAX + " ملفات على الأكثر."); return; }
     const read: CsFile[] = [];
     for (const file of list) {
       const opened = await readCsFile(file);
       if (!opened.ok) { setFilesNote("تعذّر فتح " + file.name + (opened.reason === "type" ? ": ليس ملف C# (‎.cs)." : opened.reason === "size" ? ": أكبر مما يتسع له المحرر." : ": ليس نصًا.")); return; }
-      const name = asFileName(file.name.replace(/\.txt$/i, ""));
-      read.push({ name: name && checkFileName(name, read.map(r => r.name)) === "ok" ? name : newFileName(read), source: opened.text });
+      read.push({ name: file.name.replace(/\.txt$/i, ""), source: opened.text });
+    }
+    openProject(read, "فتح الملفات", "فُتحت " + read.length + " ملفات في برنامج واحد.");
+  };
+  /** CE11 (§21): a project's .zip, read HERE — its .cs files become the program's files (once undoable). */
+  const openZip = async (file: File) => {
+    const zipped = await readZip(new Uint8Array(await file.arrayBuffer()), SOURCE_MAX_BYTES);
+    if (!zipped.ok) { setFilesNote(zipped.reason === "size" ? "الملف المضغوط أكبر مما يتسع له المحرر." : zipped.reason === "entries" ? "في الملف المضغوط ملفات كثيرة جدًا." : zipped.reason === "method" ? "تعذّر فك ضغط الملف على هذا المتصفح." : "هذا ليس ملفًا مضغوطًا (‎.zip) صالحًا."); return; }
+    if (!zipped.files.length) { setFilesNote("لا ملفات C# (‎.cs) في الملف المضغوط."); return; }
+    if (zipped.files.length > PROJECT_FILES_MAX) { setFilesNote("في الملف المضغوط أكثر من " + PROJECT_FILES_MAX + " ملفات C#."); return; }
+    const read: CsFile[] = [];
+    for (const f of zipped.files) {
+      const text = new TextDecoder().decode(f.bytes);
+      if (text.includes("\u0000") || text.includes("\uFFFD")) { setFilesNote("تعذّر فتح " + f.name + ": ليس نصًا."); return; }
+      read.push({ name: f.name, source: text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n") });
+    }
+    const left = zipped.skipped ? " (تُرك " + zipped.skipped + " ملفًا ليس C#)" : "";
+    openProject(read, "فتح " + file.name, "فُتح المشروع " + file.name + ": " + read.length + (read.length === 1 ? " ملف" : " ملفات") + left + ".");
+  };
+  /** The files opened as the program: names made valid, the file with `Main` first, within the editor's limit; once undoable. */
+  const openProject = (opened: CsFile[], what: string, note: string) => {
+    const read: CsFile[] = [];
+    for (const f of opened) {
+      const name = asFileName(f.name);
+      read.push({ name: name && checkFileName(name, read.map(r => r.name)) === "ok" ? name : newFileName(read), source: f.source });
+    }
+    if (read.length === 1) {
+      if (utf8ByteLength(read[0].source) > SOURCE_MAX_BYTES) { setFilesNote("الملف أكبر مما يتسع له المحرر (16 كيلوبايت)."); return; }
+      replaceProgram({ source: read[0].source, stdin }, what, note); return;
     }
     const main = Math.max(0, read.findIndex(f => /\bstatic\s+(?:async\s+)?\S+\s+Main\s*\(/.test(f.source)));
     const ordered = [read[main], ...read.filter((_, i) => i !== main)];
     if (utf8ByteLength(joinProject(ordered).source) > SOURCE_MAX_BYTES) { setFilesNote("الملفات معًا أكبر مما يتسع له المحرر (16 كيلوبايت)."); return; }
-    replaceProgram({ source: joinProject(ordered).source, stdin, files: ordered }, "فتح الملفات", "فُتحت " + ordered.length + " ملفات في برنامج واحد.");
+    replaceProgram({ source: joinProject(ordered).source, stdin, files: ordered }, what, note);
+  };
+  /** CE11 (§21): «حفظ المشروع ‎.zip» — every file in one .zip, made here. */
+  const saveZip = () => {
+    downloadFile(new Blob([writeZip(files.map(f => ({ name: f.name, text: f.source }))) as BlobPart], { type: "application/zip" }), "Project.zip");
+    setFilesNote("حُفظ المشروع (" + files.length + (files.length === 1 ? " ملف" : " ملفات") + ") في Project.zip (في مجلد التنزيلات عادةً).");
   };
   const filesBody = draftKey && (
     <>
       <p className="stt-hint">يُحفظ البرنامج ومدخلاته على هذا الجهاز تلقائيًا أثناء الكتابة، ولا يُرسل إلى أي مكان. على جهاز مشترك امسح المسودّة قبل أن تغادر.</p>
       <div className="stt-row stt-cs-actions">
         <button type="button" className="stt-btn" onClick={saveOpenFile} disabled={!source.trim()}>حفظ ملف ‎.cs</button>
-        <button type="button" className="stt-btn" onClick={() => fileInput.current?.click()}>{studio ? "فتح ملفات ‎.cs" : "فتح ملف ‎.cs"}</button>
-        <input ref={fileInput} type="file" accept=".cs,.txt,text/plain" hidden data-testid="csharp-file-input" multiple={studio}
+        {studio && <button type="button" className="stt-btn" onClick={saveZip} disabled={!source.trim()} data-testid="csharp-save-zip">حفظ المشروع ‎.zip</button>}
+        <button type="button" className="stt-btn" onClick={() => fileInput.current?.click()} title={studio ? "ملف أو عدة ملفات ‎.cs، أو مشروع ‎.zip" : undefined}>{studio ? "فتح ملفات ‎.cs أو ‎.zip" : "فتح ملف ‎.cs"}</button>
+        <input ref={fileInput} type="file" accept={studio ? ".cs,.txt,.zip,text/plain,application/zip" : ".cs,.txt,text/plain"} hidden data-testid="csharp-file-input" multiple={studio}
           onChange={e => { void openFiles(Array.from(e.target.files ?? [])); e.target.value = ""; }} />
         <button type="button" className="stt-btn" onClick={() => { clearDraft(draftKey); replaceProgram({ source: STARTER, stdin: "" }, "مسح المسودّة", "مُسحت المسودّة من هذا الجهاز."); }}
           disabled={source === STARTER && !stdin}>مسح المسودّة</button>
@@ -431,6 +495,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
   // CE10: each message placed in its file (one file: the place as the compiler gave it)
   const placed = useMemo(() => messages.map(m => ({ ...m, at: originOf(joined, m.line) })), [messages, joined]);
   const errors = useMemo<EditorPlace[]>(() => (sameProgram ? placed.flatMap(m => (m.at && m.at.file === active ? [{ line: m.at.line, column: m.column }] : [])) : []), [sameProgram, placed, active]);
+  const filesWithErrors = useMemo(() => new Set(sameProgram ? placed.flatMap(m => (m.at ? [m.at.file] : [])) : []), [sameProgram, placed]);   // CE11: their tabs marked
   const reveals = useRef(0);
   const goTo = (m: (typeof placed)[number]) => {
     setEditorOpen(true);
@@ -510,11 +575,14 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
     </p>
   );
   const open = files[active];
+  // CE11 (§21): the studio's status bar — where the caret is, in which file, how much of the editor's room the program takes
+  const [caret, setCaret] = useState<EditorPlace & { id: number }>({ line: 1, column: 1, id: 0 });
+  const caretHere = caret.id === open.id ? caret : { line: 1, column: 1 };
   const editor = (   // CE10: the open file's editor (a new one for each file: its own undo history)
     <CodingEditor key={open.id} value={open.source} onChange={v => { editFile(active, v); setCopied(""); }} language="csharp" label={multi ? "كود C# — " + open.name : "كود C#"}
       maxBytes={multi ? Math.max(0, SOURCE_MAX_BYTES - (utf8ByteLength(source) - utf8ByteLength(open.source))) : SOURCE_MAX_BYTES} minRows={full ? 24 : 10}
       onRun={onRunKey} lineMarks={lineMarks} errors={canRun ? errors : undefined} reveal={reveal ?? undefined}
-      {...(studio ? { layout: "fill" as const, preferences: studioEditorPrefs } : {})} />
+      {...(studio ? { layout: "fill" as const, preferences: studioEditorPrefs, onCursor: (c: EditorPlace) => setCaret({ ...c, id: open.id }) } : {})} />
   );
   const offlineLink = typeof location !== "undefined" && location.pathname !== "/lab.html" && (   // V14 (plan §24): the same lab on a page of its own
     <p className="stt-hint"><a href="/lab.html" target="_blank" rel="noopener" data-testid="csharp-offline-lab">مختبر C# في صفحة مستقلة (يعمل بلا إنترنت بعد تنزيله)</a></p>
@@ -684,14 +752,35 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
                       value={renaming.text} maxLength={FILE_NAME_MAX + 3} onChange={e => setRenaming({ id: f.id, text: e.target.value })} onBlur={() => renameFile(f.id, renaming.text)}
                       onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); renameFile(f.id, renaming.text); } else if (e.key === "Escape") { e.preventDefault(); setRenaming(null); } }} />
                   : <button key={f.id} type="button" role="tab" aria-selected={i === active} tabIndex={i === active ? 0 : -1} id={programId + "-file-" + f.id} aria-controls={programId}
-                      className={"stt-cs-file-tab" + (i === active ? " is-active" : "")} dir="ltr" onClick={() => { setActive(i); setRenaming(null); }}
-                      onDoubleClick={() => { if (i > 0) setRenaming({ id: f.id, text: f.name }); }} title={i > 0 ? "اضغط مرتين لتغيير الاسم" : undefined}>{f.name}</button>))}
+                      className={"stt-cs-file-tab" + (i === active ? " is-active" : "") + (filesWithErrors.has(i) ? " has-errors" : "") + (dragged !== null && dragged !== i && i > 0 ? " is-drop" : "")} dir="ltr"
+                      onClick={() => { setActive(i); setRenaming(null); setTabMenu(null); }}
+                      onDoubleClick={() => { if (i > 0) setRenaming({ id: f.id, text: f.name }); }}
+                      onContextMenu={e => { e.preventDefault(); setActive(i); setTabMenu(i); }}
+                      onKeyDown={e => { if (e.key === "ContextMenu" || (e.key === "F10" && e.shiftKey)) { e.preventDefault(); e.stopPropagation(); setTabMenu(i); } }}
+                      draggable={i > 0} onDragStart={e => { setDragged(i); e.dataTransfer?.setData("text/plain", f.name); }} onDragEnd={() => setDragged(null)}
+                      onDragOver={e => { if (dragged !== null && i > 0) e.preventDefault(); }} onDrop={e => { e.preventDefault(); if (dragged !== null) moveFile(dragged, i); setDragged(null); }}
+                      aria-haspopup="menu" title={i > 0 ? "اضغط مرتين لتغيير الاسم؛ اسحبه لتغيير ترتيبه؛ الزر الأيمن لقائمته" : "الملف الرئيسي (فيه Main)؛ الزر الأيمن لقائمته"}>
+                      {f.name}{filesWithErrors.has(i) && <span className="stt-cs-sr"> — فيه أخطاء</span>}</button>))}
+                {adding && <input className="stt-cs-file-rename" dir="ltr" lang="en" spellCheck={false} autoFocus aria-label={"اسم الملف الجديد (" + FILE_KINDS.find(k => k.kind === adding.kind)!.label + ")"}
+                  value={adding.text} maxLength={FILE_NAME_MAX + 3} onChange={e => setAdding({ ...adding, text: e.target.value })} onBlur={() => setAdding(null)}
+                  onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); addFile(adding.kind, adding.text); } else if (e.key === "Escape") { e.preventDefault(); setAdding(null); } }} />}
               </div>
+              {tabMenu !== null && files[tabMenu] && (
+                <TabMenu label={"قائمة الملف " + files[tabMenu].name} anchor={() => document.getElementById(programId + "-file-" + files[tabMenu]?.id)} onClose={() => { const id = files[tabMenu]?.id; setTabMenu(null); document.getElementById(programId + "-file-" + id)?.focus(); }} items={[
+                  ...(tabMenu > 0 ? [{ label: "إعادة تسمية", run: () => setRenaming({ id: files[tabMenu].id, text: files[tabMenu].name }) }] : []),
+                  { label: "حفظ هذا الملف ‎.cs", run: () => { downloadCs(files[tabMenu].source, files[tabMenu].name); setTabsNote("حُفظ الملف " + files[tabMenu].name + "."); } },
+                  ...(tabMenu > 1 ? [{ label: "قدِّمه في الترتيب", run: () => moveFile(tabMenu, tabMenu - 1) }] : []),
+                  ...(tabMenu > 0 && tabMenu < files.length - 1 ? [{ label: "أخِّره في الترتيب", run: () => moveFile(tabMenu, tabMenu + 1) }] : []),
+                  ...(tabMenu > 0 ? [{ label: "حذف الملف", run: () => deleteFile(tabMenu) }] : []),
+                ]} />
+              )}
               {active > 0 && !renaming && <>
                 <button type="button" className="stt-cs-file-act" onClick={() => setRenaming({ id: open.id, text: open.name })} aria-label={"غيّر اسم الملف " + open.name} title="تغيير الاسم">✎</button>
                 <button type="button" className="stt-cs-file-act" onClick={() => deleteFile(active)} aria-label={"احذف الملف " + open.name} title="حذف الملف">×</button>
               </>}
-              {files.length < PROJECT_FILES_MAX && <button type="button" className="stt-cs-file-act" onClick={addFile} aria-label="أضف ملفًا" title="ملف جديد (صنف في ملف خاص به)" data-testid="csharp-add-file">+</button>}
+              {files.length < PROJECT_FILES_MAX && !adding && <button type="button" className="stt-cs-file-act" ref={addButton} onClick={() => setKindsOpen(true)} aria-label="أضف ملفًا" aria-haspopup="menu" aria-expanded={kindsOpen}
+                title="ملف جديد: صنف، واجهة، تعداد، سجل" data-testid="csharp-add-file">+</button>}
+              {kindsOpen && <TabMenu label="نوع الملف الجديد" anchor={() => addButton.current} onClose={() => setKindsOpen(false)} items={FILE_KINDS.map(k => ({ label: k.label, run: () => startAdding(k.kind) }))} />}
               <span className="stt-cs-tabs-note" role="status" data-testid="csharp-tabs-note">{tabsNote}</span>
               {undo && (undo.what.startsWith("حذف ") || undo.what === "إعادة القالب") && <button type="button" className="stt-btn stt-cs-file-undo" onClick={undoReplace}>تراجع عن {undo.what}</button>}
             </div>
@@ -745,7 +834,15 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
             </div>
           </nav>
         </div>
-        <p className={statusClass + " stt-cs-statusbar"} role="status">{status || (availability === "up" ? (onDevice ? "جاهز — يعمل على جهازك." : "جاهز.") : "")}</p>
+        <div className="stt-cs-statusbar">
+          <p className={statusClass} role="status">{status || (availability === "up" ? (onDevice ? "جاهز — يعمل على جهازك." : "جاهز.") : "")}</p>
+          <p className="stt-cs-where" data-testid="csharp-where">
+            <span>السطر {caretHere.line}، العمود {caretHere.column}</span>
+            <bdi dir="ltr">{open.name}</bdi>
+            <span>{kb(utf8ByteLength(source))} من 16 كيلوبايت</span>
+            <span>C#</span>
+          </p>
+        </div>
       </div>
     );
   }
@@ -807,6 +904,41 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
       ) : (
         <p className="stt-hint" role="note">محرر لكتابة الكود فقط، بلا تشغيل: اكتب الكود هنا ثم انسخه إلى مكان الإجابة.</p>
       )}
+    </div>
+  );
+}
+
+/** CE11 (§21) — a small menu (a file tab's, the new file's kinds): arrows move, Enter / a click runs, Esc or a click elsewhere closes. */
+function TabMenu({ label, items, onClose, anchor }: { label: string; items: { label: string; run: () => void }[]; onClose: () => void; anchor: () => HTMLElement | null }) {
+  const box = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {                                             // CE11b: under the control that opened it (its start edge on that control's)
+    const menu = box.current, at = anchor(), parent = menu?.offsetParent as HTMLElement | null;
+    if (!menu || !at || !parent) return;
+    const a = at.getBoundingClientRect(), b = parent.getBoundingClientRect();
+    const left = menuLeft({ anchorLeft: a.left, anchorRight: a.right, boxLeft: b.left, boxWidth: b.width, menuWidth: menu.offsetWidth, rtl: getComputedStyle(parent).direction === "rtl" });
+    menu.style.insetInlineStart = "auto"; menu.style.left = left + "px";
+    menu.style.top = (a.bottom - b.top) + "px";
+  });
+  const close = useRef(onClose);
+  useLayoutEffect(() => { close.current = onClose; });
+  useEffect(() => {                                                   // once, when it opens: the first item focused; a click elsewhere closes
+    box.current?.querySelector<HTMLElement>("[role=menuitem]")?.focus();
+    const away = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) close.current(); };
+    document.addEventListener("pointerdown", away);
+    return () => document.removeEventListener("pointerdown", away);
+  }, []);
+  const keys = (e: ReactKeyboardEvent<HTMLDivElement>) => {
+    const all = [...(box.current?.querySelectorAll<HTMLElement>("[role=menuitem]") ?? [])];
+    const at = all.indexOf(document.activeElement as HTMLElement);
+    if (e.key === "Escape" || e.key === "Tab") { e.preventDefault(); onClose(); }
+    else if (e.key === "ArrowDown") { e.preventDefault(); all[(at + 1) % all.length]?.focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); all[(at - 1 + all.length) % all.length]?.focus(); }
+    else if (e.key === "Home") { e.preventDefault(); all[0]?.focus(); }
+    else if (e.key === "End") { e.preventDefault(); all.at(-1)?.focus(); }
+  };
+  return (
+    <div ref={box} role="menu" aria-label={label} className="stt-cs-menu" onKeyDown={keys} data-testid="csharp-menu">
+      {items.map(item => <button key={item.label} type="button" role="menuitem" tabIndex={-1} className="stt-cs-menu-item" onClick={() => { onClose(); item.run(); }}>{item.label}</button>)}
     </div>
   );
 }

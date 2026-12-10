@@ -86,7 +86,11 @@ export async function readCsFile(file: File): Promise<OpenedFile> {
 
 /** The program as a file to save («تنزيل ‎.cs»): made here, on this device. */
 export function downloadCs(source: string, name = "Program.cs") {
-  const url = URL.createObjectURL(new Blob([source], { type: "text/plain;charset=utf-8" }));
+  downloadFile(new Blob([source], { type: "text/plain;charset=utf-8" }), name);
+}
+/** CE11 — any file made here (the project's .zip), saved on this device. */
+export function downloadFile(blob: Blob, name: string) {
+  const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url; a.download = name; a.rel = "noopener"; a.hidden = true;
   document.body.appendChild(a);

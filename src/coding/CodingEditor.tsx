@@ -37,7 +37,9 @@ import "./coding.css";
 export type LineMarks = { breakpoints: ReadonlySet<number>; current: number | null; onToggle: (line: number) => void };
 export type EditorPlace = { line: number; column: number };
 type Props = { value: string; onChange: (next: string) => void; language: string; label: string; readOnly?: boolean; maxBytes?: number; minRows?: number; preferences?: EditorPreferences; layout?: "auto" | "fill";
-  onRun?: (kind: "run" | "trace") => void; lineMarks?: LineMarks; errors?: readonly EditorPlace[]; reveal?: EditorPlace & { id: number } };
+  onRun?: (kind: "run" | "trace") => void; lineMarks?: LineMarks; errors?: readonly EditorPlace[]; reveal?: EditorPlace & { id: number };
+  /** CE11 (docs/enterprise-csharp-editor-review-ce.md §21) — the C# studio's status bar only: where the caret is (1-based), as it moves. */
+  onCursor?: (place: EditorPlace) => void };
 const OPENERS = /[:{([]\s*$/;
 const MAX_ROWS = 30, RICH_PADDING = 20;
 /** The loading row appears only when the engine chunk is genuinely slow (a cached chunk resolves long before this). */
@@ -114,17 +116,17 @@ function EditorMeta({ hintId, hint, bytes, maxBytes, refused, engineStatus }: { 
 
 // ——— the professional editor: React owns the value, the engine handle owns the DOM ———————————————————————————————————————
 type RichProps = Props & { engine: EditorEngine; handover: Handover; onCreateFailure: (error: unknown, handover: Handover) => void; onRuntimeFailure: (error: unknown, restore: Handover, cleanupErrors: unknown[]) => void };
-function RichCodingEditor({ engine, handover, onCreateFailure, onRuntimeFailure, value, onChange, language, label, readOnly = false, maxBytes, minRows = 8, preferences = DEFAULT_EDITOR_PREFERENCES, layout = "auto", onRun, lineMarks, errors, reveal }: RichProps) {
+function RichCodingEditor({ engine, handover, onCreateFailure, onRuntimeFailure, value, onChange, language, label, readOnly = false, maxBytes, minRows = 8, preferences = DEFAULT_EDITOR_PREFERENCES, layout = "auto", onRun, lineMarks, errors, reveal, onCursor }: RichProps) {
   const host = useRef<HTMLDivElement>(null), handle = useRef<EditorEngineHandle | null>(null);
   const synced = useRef(value);                                                      // the last text both sides agree on
-  const latest = useRef({ onChange, maxBytes, readOnly, onRuntimeFailure, onRun, lineMarks });
-  useEffect(() => { latest.current = { onChange, maxBytes, readOnly, onRuntimeFailure, onRun, lineMarks }; });   // read at event time, never in render
+  const latest = useRef({ onChange, maxBytes, readOnly, onRuntimeFailure, onRun, lineMarks, onCursor });
+  useEffect(() => { latest.current = { onChange, maxBytes, readOnly, onRuntimeFailure, onRun, lineMarks, onCursor }; });   // read at event time, never in render
   const [refused, setRefused] = useState(false);
   const hintId = useId();
   const unit = codingLanguage(language)?.indentUnit ?? "    ";
   const lines = useMemo(() => countLines(value), [value]);
   const bytes = useMemo(() => utf8ByteLength(value), [value]);
-  const initial = useRef({ language, label, readOnly, unit, handover, onCreateFailure, preferences, runs: !!onRun, marks: lineMarks, errors });
+  const initial = useRef({ language, label, readOnly, unit, handover, onCreateFailure, preferences, runs: !!onRun, marks: lineMarks, errors, cursor: !!onCursor });
 
   // Phase 18B — every post-creation engine call goes through here: a throw releases the engine (best effort, every error collected)
   // and hands the native editor the caret if the user was typing. One report, no rethrow, no second attempt in this mount.
@@ -162,6 +164,7 @@ function RichCodingEditor({ engine, handover, onCreateFailure, onRuntimeFailure,
         },
         ...(start.runs ? { onRun: (kind: "run" | "trace") => latest.current.onRun?.(kind) } : {}),
         ...(start.marks ? { onToggleLine: (line: number) => latest.current.lineMarks?.onToggle(line) } : {}),
+        ...(start.cursor ? { onCursor: (line: number, column: number) => latest.current.onCursor?.({ line, column }) } : {}),
       });
     } catch (error) {
       start.onCreateFailure(error, start.handover);                                // → native editor, before this frame paints
@@ -208,7 +211,7 @@ function useSync<T>(dep: T, apply: (next: T) => void) {
 
 // ——— the native editor (Phase 17A, unchanged contract) ——————————————————————————————————————————————————————————————————
 type NativeProps = Props & { inputRef: RefObject<HTMLTextAreaElement | null>; restore?: Handover; fallback?: EngineFallbackReason; engineStatus?: string };
-function NativeCodingEditor({ value, onChange, language, label, readOnly = false, maxBytes, minRows = 8, preferences = DEFAULT_EDITOR_PREFERENCES, layout = "auto", inputRef, restore = null, fallback, engineStatus, onRun, lineMarks, errors, reveal }: NativeProps) {
+function NativeCodingEditor({ value, onChange, language, label, readOnly = false, maxBytes, minRows = 8, preferences = DEFAULT_EDITOR_PREFERENCES, layout = "auto", inputRef, restore = null, fallback, engineStatus, onRun, lineMarks, errors, reveal, onCursor }: NativeProps) {
   const ta = inputRef, gutter = useRef<HTMLPreElement>(null);
   useEffect(() => {                                                                  // Review Fix 1: focus + caret back after a failed hand-over
     const el = ta.current;
@@ -317,6 +320,7 @@ function NativeCodingEditor({ value, onChange, language, label, readOnly = false
           wrap={preferences.wordWrap ? "soft" : "off"}
           onChange={e => { accept(e.target.value); }}
           onKeyDown={onKeyDown}
+          onSelect={onCursor ? e => { const at = e.currentTarget.selectionStart, before = e.currentTarget.value.slice(0, at); onCursor({ line: countLines(before), column: at - before.lastIndexOf("\n") }); } : undefined}
           onScroll={e => { if (gutter.current) gutter.current.scrollTop = e.currentTarget.scrollTop; }}
         />
       </div>
