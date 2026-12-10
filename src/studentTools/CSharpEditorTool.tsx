@@ -4,7 +4,8 @@ import { compilerMessagesOf } from "../coding/compilerMessages";
 import { utf8ByteLength } from "../codingQuestion";
 import { clearDraft, csFileName, deleteExample, downloadCs, downloadFile, readCsFile, readDraft, readExamples, saveExample, writeDraft, writeExamples, EXAMPLE_NAME_MAX, EXAMPLES_MAX, type CSharpExample, type CSharpProgram } from "./csharpDrafts";
 import type { CodeExecutionResult } from "../codingContract";
-import { CSharpToolRunError, type CSharpToolRunner, type LabDownload } from "./csharpToolRun";
+import { CSharpToolRunError, type CSharpToolRunner, type LabDownload, type ToolRunResult } from "./csharpToolRun";
+import { consoleInput, consoleLines, echoSegments, outputChanged, CONSOLE_LINE_MAX, CONSOLE_LINES_MAX } from "./csharpConsole";
 import type { Completer } from "../coding/editor/completion";
 import { studioEngineLoader } from "./studioEngineLoader";
 import type { LabTraceResult } from "./labTrace";
@@ -236,22 +237,49 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
     if (studio) setPrefs({ panel: what === "trace" ? "visual" : "output" });   // CE9: the panel where the answer will show
     return { id, signal: c.signal };
   };
-  const run = async () => {
+  const runFailed = (e: unknown, id: number) => {
+    if (e instanceof CSharpToolRunError && DOWN_CODES.has(e.code)) { setAvailability("down"); dispatch({ type: "down", id }); return; }
+    const message = e instanceof CSharpToolRunError
+      ? e.message + (e.code === "RATE_LIMITED" && e.retryAfterSeconds ? " (بعد " + e.retryAfterSeconds + " ثانية تقريبًا)" : "")
+      : "تعذّر تشغيل الكود الآن. حاول مرة أخرى.";
+    dispatch({ type: "failed", id, message });
+  };
+  /** A plain run: the program with the input box's lines (or, `given`, the lines a console was given). */
+  const runPlain = async (given: string) => {
     if (!runner) return;
     const { id, signal } = begin("run");
     try {
-      const result = await runner.run(source, stdin, signal);
+      const result = await runner.run(source, given, signal);
       dispatch({ type: "done", id, result, ms: Math.round(performance.now() - started.current) });
       setWarm(true);   // L1: the lab has answered — checking while writing never downloads the compiler by itself
     } catch (e) {
-      if (signal.aborted) return;
-      if (e instanceof CSharpToolRunError && DOWN_CODES.has(e.code)) { setAvailability("down"); dispatch({ type: "down", id }); return; }
-      const message = e instanceof CSharpToolRunError
-        ? e.message + (e.code === "RATE_LIMITED" && e.retryAfterSeconds ? " (بعد " + e.retryAfterSeconds + " ثانية تقريبًا)" : "")
-        : "تعذّر تشغيل الكود الآن. حاول مرة أخرى.";
-      dispatch({ type: "failed", id, message });
+      if (!signal.aborted) runFailed(e, id);
     }
   };
+  // L3 (docs/enterprise-csharp-lab-live-plan.md §4; owner decisions 2026-12-10) — the INTERACTIVE console, by replay: in the studio,
+  // where this device runs the program, «تشغيل» runs it until it asks for a line not given; the line typed then runs it again from its
+  // start with one line more (each replay is a new run of the machine: a stopped or replaced one never shows). While a replay goes,
+  // the console before it stays in sight (`replaying`).
+  const consoleOn = studio && !!runner?.interactive && prefs.console;
+  const [replaying, setReplaying] = useState<ToolRunResult | null>(null);
+  const [line, setLine] = useState("");
+  const replay = async (box: string, typed: readonly string[], before: ToolRunResult | null) => {
+    if (!runner?.interactive) return;
+    const { id, signal } = begin("run");
+    setReplaying(before);
+    try {
+      const answer = await runner.interactive(source, consoleInput(box, typed), signal);
+      if (signal.aborted) return;
+      const changed = !!before?.console?.waiting && outputChanged(before.stdout, answer.result.stdout);
+      dispatch({ type: "done", id, result: { ...answer.result, console: { box, typed, waiting: answer.waiting, at: answer.at, changed } }, ms: Math.round(performance.now() - started.current) });
+      setWarm(true);   // L1 + L3: a console run is the lab answering a run too (the studio's «تشغيل» goes through it by default)
+    } catch (e) {
+      if (!signal.aborted) runFailed(e, id);
+    } finally {
+      if (!signal.aborted) setReplaying(null);
+    }
+  };
+  const run = () => (consoleOn ? replay(stdin, [], null) : runPlain(stdin));
 
   // CE10b (§20.1): how the visual run says its lines — in the files of the program it RECORDED (kept with the run: editing after it
   // does not move them)
@@ -273,7 +301,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
     }
   };
   /** «إيقاف»: give up the run going now — the lab stops the program at once. */
-  const stop = () => { ctrl.current?.abort(); dispatch({ type: "stop" }); };
+  const stop = () => { ctrl.current?.abort(); setReplaying(null); dispatch({ type: "stop" }); };
   const traced = state.kind === "traced" ? state : null;
   const showing = !!traced?.result.trace;
   const stale = !!traced && (traced.source !== source || traced.stdin !== stdin);
@@ -554,11 +582,29 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
   const onRunKey = canRun ? (kind: "run" | "trace") => { if (!ready) return; if (kind === "run") void run(); else if (canTrace) void traceRun(); } : undefined;
 
   const result = state.kind === "done" ? state.result : null;
+  // L3: the console in sight — the last answer, or while a replay goes, the one before it
+  const shown = result ?? (state.kind === "running" ? replaying : null);
+  const waitsHere = !!result?.console?.waiting && sameProgram;   // never while a replay goes (no answer then): the line is read-only
+  /** A line typed in the console: the program again from its start, with it. */
+  const typeLine = () => {
+    const c = result?.console;
+    if (!result || !c?.waiting || !sameProgram || c.typed.length >= CONSOLE_LINES_MAX) return;
+    const typed = [...c.typed, line.slice(0, CONSOLE_LINE_MAX)];
+    setLine("");
+    void replay(c.box, typed, result);
+  };
+  /** «إنهاء المدخلات»: no more lines — the program runs once more with what was given, and a line asked past it is null, as in a run. */
+  const endInput = () => {
+    const c = result?.console;
+    if (!c?.waiting || !sameProgram) return;
+    setLine("");
+    void runPlain(consoleInput(c.box, c.typed));
+  };
   // CE6d (§16): on this device the lab COUNTS how the program used its input — said plainly; elsewhere (the server's Runner) the old
   // guess from the text stays (a run-time error, no input written, a Console.Read in the code)
   // CE8d (§18): a visual run says it too, while the program and its input are the ones recorded
   const use = result?.input ?? (traced && !stale ? traced.result.input : undefined);
-  const inputNote = !use || use.chars ? null
+  const inputNote = !use || use.chars || result?.console ? null   // L3: the console shows each line where it was read
     : use.missed > 0 ? { warn: true, text: "طلب البرنامج سطر مدخلات لم يُكتب: قرأ " + use.read + " من " + use.lines + "، ثم طلب سطرًا آخر." }
       : use.lines > use.read ? { warn: false, text: "قرأ البرنامج " + use.read + " من " + use.lines + " أسطر المدخلات؛ الباقي لم يُستعمل." }
         : use.lines > 0 ? { warn: false, text: "قرأ البرنامج أسطر المدخلات كلها (" + use.lines + ")." } : null;
@@ -566,7 +612,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
   const onDevice = runner?.where === "device";
   const tracedText = traced ? (traced.result.trace || traced.result.status !== "success" ? TRACED[traced.result.status] : "تعذّر عرض الخطوات. جرّب «تشغيل» العادي.") : "";
   const status = availability === "checking" ? "جارٍ التحقق من المشغّل…" : state.kind === "running" ? (onDevice ? "جارٍ التشغيل على جهازك… (أول تشغيل يحمّل المترجم مرة واحدة)" : "جارٍ التشغيل…") : state.kind === "error" ? state.message
-    : state.kind === "stopped" ? (state.what === "trace" ? "أوقفتَ التشغيل المرئي قبل أن يكتمل." : "أوقفتَ التشغيل قبل أن ينتهي البرنامج.") : traced ? tracedText : result ? VERDICT[result.status] : "";
+    : state.kind === "stopped" ? (state.what === "trace" ? "أوقفتَ التشغيل المرئي قبل أن يكتمل." : "أوقفتَ التشغيل قبل أن ينتهي البرنامج.") : traced ? tracedText : result?.console?.waiting ? "البرنامج ينتظر سطر مدخلات: اكتبه في الطرفية واضغط Enter." : result ? VERDICT[result.status] : "";
   const errLabel = result?.status === "compile-error" ? "رسالة المترجم" : "رسالة الخطأ";
 
   // CE9 — the studio's editor presentation, its panels and its divider
@@ -710,13 +756,45 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
       </>}
     </div>
   );
-  const resultBlock = result && (
+  const shownConsole = shown?.console;
+  const consoleText = shown && shownConsole ? echoSegments(shown.stdout, shownConsole.at, consoleLines(shownConsole.box, shownConsole.typed)) : [];
+  const resultBlock = result && !shownConsole && (
     <div className="stt-cs-result">
       <p className="stt-cs-label">الناتج (Output)</p>
       {result.stdout
         ? <pre className="stt-cs-out" dir="ltr" tabIndex={0} role="region" aria-label="الناتج" data-testid="csharp-output">{result.stdout}</pre>
         : <p className="stt-hint">لم يطبع البرنامج شيئًا.</p>}
       {result.stderr && <>
+        <p className="stt-cs-label">{errLabel}</p>
+        {result.status === "compile-error" && messageList}
+        <pre className="stt-cs-out is-error" dir="ltr" tabIndex={0} role="region" aria-label={errLabel} data-testid="csharp-errors">{placesOf(result.stderr)}</pre>
+      </>}
+    </div>
+  );
+
+  // L3: the console — the output with each line read shown where it was read, and while the program waits, the line to type
+  const consoleBlock = shown && shownConsole && (
+    <div className="stt-cs-result">
+      <p className="stt-cs-label">الطرفية</p>
+      {consoleText.length > 0 || shownConsole.waiting
+        ? <pre className="stt-cs-out stt-cs-console" dir="ltr" tabIndex={0} role="region" aria-label="الطرفية: ناتج البرنامج وما أُدخل" data-testid="csharp-console">
+            {consoleText.map((t, i) => (t.typed ? <span key={i} className="stt-cs-typed">{t.text}</span> : t.text))}
+          </pre>
+        : <p className="stt-hint">لم يطبع البرنامج شيئًا.</p>}
+      {shownConsole.changed && <p className="stt-cs-hint" data-testid="csharp-console-changed">تغيّر ما طبعه البرنامج قبل هذا السطر عن المرة السابقة (فيه عشوائية أو وقت)، فيُعرض ناتجه الجديد كاملًا.</p>}
+      {shownConsole.waiting && (
+        <form className="stt-row stt-cs-console-in" onSubmit={e => { e.preventDefault(); typeLine(); }}>
+          <span aria-hidden="true">›</span>
+          <input type="text" dir="ltr" lang="en" spellCheck={false} autoCapitalize="off" autoCorrect="off" autoComplete="off" autoFocus value={line} maxLength={CONSOLE_LINE_MAX}
+            readOnly={!waitsHere} aria-busy={state.kind === "running"} onChange={e => setLine(e.target.value)}
+            aria-label="سطر مدخلات للبرنامج (Enter لإرساله)" data-testid="csharp-console-input" />
+          <button type="submit" className="stt-btn" disabled={!waitsHere}>إدخال</button>
+          <button type="button" className="stt-btn" onClick={endInput} disabled={!waitsHere}
+            title="لا مزيد من المدخلات: ما يطلبه البرنامج بعدها يكون null، كما في التشغيل العادي">إنهاء المدخلات</button>
+        </form>
+      )}
+      {shownConsole.waiting && !sameProgram && <p className="stt-cs-hint">عدّلتَ البرنامج بعد التشغيل: اضغط «تشغيل» لتبدأ الطرفية من جديد.</p>}
+      {result?.stderr && <>
         <p className="stt-cs-label">{errLabel}</p>
         {result.status === "compile-error" && messageList}
         <pre className="stt-cs-out is-error" dir="ltr" tabIndex={0} role="region" aria-label={errLabel} data-testid="csharp-errors">{placesOf(result.stderr)}</pre>
@@ -796,6 +874,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
               { label: "الخريطة المصغّرة", checked: prefs.minimap, run: () => setPrefs({ minimap: !prefs.minimap }) },
               { label: "إظهار المسافات", checked: prefs.whitespace, run: () => setPrefs({ whitespace: !prefs.whitespace }) },
               ...(checker ? [{ label: "الأخطاء أثناء الكتابة", checked: prefs.liveErrors, run: () => setPrefs({ liveErrors: !prefs.liveErrors }) }] : []),   // L1
+              ...(runner?.interactive ? [{ label: "الطرفية التفاعلية", checked: prefs.console, run: () => setPrefs({ console: !prefs.console }) }] : []),   // L3
               ...(completes ? [{ label: "الإكمال التلقائي (بعد النقطة و Ctrl+Space)", checked: prefs.completion, run: () => setPrefs({ completion: !prefs.completion }) }] : []),   // L4
             ]} />}
             <button type="button" className="stt-btn" aria-pressed={prefs.theme === "dark"} onClick={() => setPrefs({ theme: prefs.theme === "dark" ? "light" : "dark" })} data-testid="csharp-theme">
@@ -866,7 +945,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
               {result && <p className="stt-cs-term-file">{multi ? "تشغيل البرنامج: " : "تشغيل الملف: "}<bdi dir="ltr">{multi ? files.map(f => f.name).join("، ") : "Program.cs"}</bdi></p>}
               {download}{timing}{inputNotes}
               {traced && <p className="stt-hint">سُجّل التشغيل خطوة خطوة: شاهده في «تشغيل مرئي».</p>}
-              {resultBlock}
+              {resultBlock}{consoleBlock}
               {inputField}
               {onDevice && offlineLink}
             </>)}
@@ -962,7 +1041,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
           {timing}
           {inputNotes}
           {tracedBlock}
-          {resultBlock}
+          {resultBlock}{consoleBlock}
         </>
       ) : (
         <p className="stt-hint" role="note">محرر لكتابة الكود فقط، بلا تشغيل: اكتب الكود هنا ثم انسخه إلى مكان الإجابة.</p>

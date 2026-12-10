@@ -25,12 +25,14 @@ export type StudioPrefs = { fontSize: number; font: string; theme: StudioTheme; 
   wordWrap: boolean; minimap: boolean; whitespace: boolean;
   /** L1 (docs/enterprise-csharp-lab-live-plan.md §2) — the compile errors marked while writing (on by default; where the lab can check). */
   liveErrors: boolean;
+  /** L3 (docs/enterprise-csharp-lab-live-plan.md §4): «تشغيل» opens the interactive console where this device runs the program. */
+  console: boolean;
   /** L4 (docs/enterprise-csharp-lab-live-plan.md §3; owner decision 2026-12-10: off at first) — the names after «.» and on Ctrl+Space. */
   completion: boolean };
 /** The divider: the program's share of the width, in percent. */
 export const STUDIO_SPLIT_MIN = 30;
 export const STUDIO_SPLIT_MAX = 75;
-export const DEFAULT_STUDIO_PREFS: Readonly<StudioPrefs> = Object.freeze({ fontSize: 16, font: "default", theme: "dark", panel: "output", split: 55, wordWrap: false, minimap: false, whitespace: false, liveErrors: true, completion: false });
+export const DEFAULT_STUDIO_PREFS: Readonly<StudioPrefs> = Object.freeze({ fontSize: 16, font: "default", theme: "dark", panel: "output", split: 55, wordWrap: false, minimap: false, whitespace: false, liveErrors: true, console: true, completion: false });
 export const STUDIO_PREFS_KEY = "smartassessCSharpStudio";
 
 const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
@@ -52,11 +54,12 @@ export function normalizeStudioPrefs(raw: unknown): StudioPrefs {
     minimap: typeof o.minimap === "boolean" ? o.minimap : d.minimap,
     whitespace: typeof o.whitespace === "boolean" ? o.whitespace : d.whitespace,
     liveErrors: typeof o.liveErrors === "boolean" ? o.liveErrors : d.liveErrors,
+    console: typeof o.console === "boolean" ? o.console : d.console,
     completion: typeof o.completion === "boolean" ? o.completion : d.completion,
   };
 }
 const same = (a: StudioPrefs, b: StudioPrefs) => a.fontSize === b.fontSize && a.font === b.font && a.theme === b.theme && a.panel === b.panel && a.split === b.split
-  && a.wordWrap === b.wordWrap && a.minimap === b.minimap && a.whitespace === b.whitespace && a.liveErrors === b.liveErrors && a.completion === b.completion;
+  && a.wordWrap === b.wordWrap && a.minimap === b.minimap && a.whitespace === b.whitespace && a.liveErrors === b.liveErrors && a.console === b.console && a.completion === b.completion;
 
 const listeners = new Set<() => void>();
 let memory: StudioPrefs | null = null;
