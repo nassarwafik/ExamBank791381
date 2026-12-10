@@ -19,7 +19,7 @@ export const STUDIO_FONTS: readonly { id: string; label: string; stack: string }
   { id: "menlo", label: "Menlo", stack: "Menlo, Monaco, Consolas, monospace" },
 ]);
 export type StudioTheme = "dark" | "light";
-export type StudioPanel = "output" | "visual" | "files";
+export type StudioPanel = "output" | "visual" | "files" | "search";   // CE12: «بحث»
 export type StudioPrefs = { fontSize: number; font: string; theme: StudioTheme; panel: StudioPanel; split: number;
   /** CE11c (§21) — the view: long lines wrapped, the minimap, spaces and tabs shown. */
   wordWrap: boolean; minimap: boolean; whitespace: boolean;
@@ -48,7 +48,7 @@ export function normalizeStudioPrefs(raw: unknown): StudioPrefs {
     fontSize: inRange(o.fontSize, STUDIO_FONT_SIZE_MIN, STUDIO_FONT_SIZE_MAX) && Number.isInteger(o.fontSize) ? o.fontSize : d.fontSize,
     font: typeof o.font === "string" && STUDIO_FONTS.some(f => f.id === o.font) ? o.font : d.font,
     theme: o.theme === "light" || o.theme === "dark" ? o.theme : d.theme,
-    panel: o.panel === "output" || o.panel === "visual" || o.panel === "files" ? o.panel : d.panel,
+    panel: o.panel === "output" || o.panel === "visual" || o.panel === "files" || o.panel === "search" ? o.panel : d.panel,
     split: inRange(o.split, STUDIO_SPLIT_MIN, STUDIO_SPLIT_MAX) ? Math.round(o.split) : d.split,
     wordWrap: typeof o.wordWrap === "boolean" ? o.wordWrap : d.wordWrap,
     minimap: typeof o.minimap === "boolean" ? o.minimap : d.minimap,

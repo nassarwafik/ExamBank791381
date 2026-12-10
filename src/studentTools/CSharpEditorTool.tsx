@@ -23,6 +23,7 @@ import { menuLeft } from "./menuPlace";
 import { checkDelay, errorCount } from "./csharpLiveCheck";
 import { fileTemplate, newKindName, FILE_KINDS, type FileKind } from "./csharpProject";
 import { asFileName, checkFileName, joinProject, traceLinesOf, FILE_NAME_MAX, newFileName, originOf, programLineOf, relabelPlaces, MAIN_FILE, PROJECT_FILES_MAX, type CsFile } from "./csharpProject";
+import { hitParts, quickOpen, searchProject, SEARCH_QUERY_MAX, type SearchHit } from "./csharpSearch";
 import { clampSplit, fontStack, useStudioPrefs, STUDIO_FONTS, STUDIO_FONT_SIZE_MAX, STUDIO_FONT_SIZE_MIN, STUDIO_SPLIT_MAX, STUDIO_SPLIT_MIN, type StudioPanel } from "./csharpStudioPrefs";
 
 // Visual lab V3: the recorded run is drawn by the course's trace view, in its own lazy chunk (only when «تشغيل مرئي» is used).
@@ -74,10 +75,11 @@ const NO_LINES: ReadonlySet<number> = new Set();
 /** CE10 — the files' ids (a file's editor and breakpoints follow its id, not its place or name). */
 let fileIds = 0;
 /** CE9 — the studio rail's icons (drawn here: no icon font, no image request). */
-const RAIL_ICONS: Record<"output" | "visual" | "files", ReactNode> = {
+const RAIL_ICONS: Record<StudioPanel, ReactNode> = {
   output: <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M7 9l3 3-3 3M12.5 15H17" /></svg>,
   visual: <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="6" cy="6" r="2.5" /><circle cx="18" cy="12" r="2.5" /><circle cx="6" cy="18" r="2.5" /><path d="M8.3 7.2l7.4 3.6M8.3 16.8l7.4-3.6" /></svg>,
   files: <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>,
+  search: <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="10.5" cy="10.5" r="6" /><path d="M15 15l5.5 5.5" /></svg>,   // CE12
 };
 const STUDIO_SIZES = Array.from({ length: STUDIO_FONT_SIZE_MAX - STUDIO_FONT_SIZE_MIN + 1 }, (_, i) => STUDIO_FONT_SIZE_MIN + i);   // CE9
 const VERDICT: Record<CodeExecutionResult["status"], string> = {
@@ -625,7 +627,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
   // CE9 — the studio's editor presentation, its panels and its divider
   const studioEditorPrefs = useMemo<EditorPreferences>(() => ({ ...DEFAULT_EDITOR_PREFERENCES, fontSize: prefs.fontSize, fontFamily: fontStack(prefs.font),
     wordWrap: prefs.wordWrap, minimap: prefs.minimap, renderWhitespace: prefs.whitespace }), [prefs.fontSize, prefs.font, prefs.wordWrap, prefs.minimap, prefs.whitespace]);
-  const railTabs: StudioPanel[] = ["output", ...(canTrace ? ["visual" as const] : []), ...(draftKey ? ["files" as const] : [])];
+  const railTabs: StudioPanel[] = ["output", ...(canTrace ? ["visual" as const] : []), "search", ...(draftKey ? ["files" as const] : [])];
   const panel: StudioPanel = railTabs.includes(prefs.panel) ? prefs.panel : "output";
   const splitBox = useRef<HTMLDivElement>(null);
   /** The program's share of the width from a pointer's place (the program is on the right in RTL, on the left in LTR). */
@@ -681,6 +683,21 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
     if (!where || !runner?.complete) return null;
     try { return await runner.complete(whole.source, where, column); } catch { return null; }
   }, [runner]);
+  // CE12 (docs/enterprise-csharp-editor-review-ce.md §22) — the studio's «بحث» panel (Ctrl+Shift+F): the typed text in EVERY file (the
+  // text as the editors hold it now), each match a button that opens its file with the caret on it; and quick open (Ctrl+P): a file
+  // chosen by typing part of its name. Here only (the studio: never an exam's editor); nothing is sent.
+  const [query, setQuery] = useState("");
+  const [matchCase, setMatchCase] = useState(false);
+  const [wholeWord, setWholeWord] = useState(false);
+  const searchBox = useRef<HTMLInputElement>(null);
+  const [askSearch, setAskSearch] = useState(0);                     // a Ctrl+Shift+F not yet answered by focusing the search box
+  const found = useMemo(() => (studio && query ? searchProject(files, query, { caseSensitive: matchCase, wholeWord }) : null), [studio, files, query, matchCase, wholeWord]);
+  const goToHit = (h: SearchHit) => {
+    setEditorOpen(true); setActive(h.file); setRenaming(null);
+    setReveal({ line: h.line, column: h.column, id: ++reveals.current });
+  };
+  const [picking, setPicking] = useState(false);                     // the quick-open box
+  useEffect(() => { if (askSearch) { searchBox.current?.focus(); searchBox.current?.select(); } }, [askSearch]);
   const editor = (   // CE10: the open file's editor (a new one for each file: its own undo history)
     <CodingEditor key={open.id} value={open.source} onChange={v => { editFile(active, v); setCopied(""); }} language="csharp" label={multi ? "كود C# — " + open.name : "كود C#"}
       maxBytes={multi ? Math.max(0, SOURCE_MAX_BYTES - (utf8ByteLength(source) - utf8ByteLength(open.source))) : SOURCE_MAX_BYTES} minRows={full ? 24 : 10}
@@ -841,11 +858,26 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
       setActive(next);
       (e.currentTarget.querySelector("#" + CSS.escape(programId + "-file-" + files[next].id)) as HTMLElement | null)?.focus();
     };
+    // CE12: Ctrl+Shift+F (the «بحث» panel, its box focused) and Ctrl+P (quick open) anywhere in the studio — taken before the editor
+    // (and the browser's print) sees them; by the key's place too, so an Arabic keyboard layout works
+    const studioKeys = (e: ReactKeyboardEvent<HTMLDivElement>) => {
+      if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+      const k = e.key.toLowerCase();
+      if (e.shiftKey && (k === "f" || e.code === "KeyF")) { e.preventDefault(); e.stopPropagation(); choose("search"); setAskSearch(n => n + 1); }
+      else if (!e.shiftKey && (k === "p" || e.code === "KeyP")) { e.preventDefault(); e.stopPropagation(); setPicking(true); }
+    };
+    const byFile = found ? found.hits.reduce<{ file: number; hits: SearchHit[] }[]>((g, h) => {
+      if (g.at(-1)?.file === h.file) g.at(-1)!.hits.push(h); else g.push({ file: h.file, hits: [h] });
+      return g;
+    }, []) : [];
+    const searchSaid = !found ? "اكتب ما تبحث عنه: يُبحث في كل ملفات البرنامج كما هي الآن (Ctrl+Shift+F)."
+      : found.total === 0 ? "لا نتائج."
+        : "النتائج: " + found.total + (found.files === 1 ? "، في ملف واحد" : "، في " + found.files + " ملفات") + (found.clipped ? "؛ عُرضت أول " + found.hits.length + " منها." : ".");
     const pane = (id: StudioPanel, body: ReactNode) => (
       <div role="tabpanel" id={programId + "-pane-" + id} aria-labelledby={programId + "-tab-" + id} className={"stt-cs-pane-body is-" + id} hidden={panel !== id} data-testid={"csharp-pane-" + id}>{body}</div>
     );
     return (
-      <div className={"stt-cs is-studio" + (showing && !stale ? " is-tracing" : "")} data-testid="csharp-editor-tool" data-layout="studio" data-ide-theme={prefs.theme}>
+      <div className={"stt-cs is-studio" + (showing && !stale ? " is-tracing" : "")} data-testid="csharp-editor-tool" data-layout="studio" data-ide-theme={prefs.theme} onKeyDownCapture={studioKeys}>
         <div className="stt-cs-bar" role="toolbar" aria-label="أدوات المحرر">
           <div className="stt-cs-bar-group">
             {state.kind === "running"
@@ -928,6 +960,9 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
               </>}
               {files.length < PROJECT_FILES_MAX && !adding && <button type="button" className="stt-cs-file-act" ref={addButton} onClick={() => setKindsOpen(true)} aria-label="أضف ملفًا" aria-haspopup="menu" aria-expanded={kindsOpen}
                 title="ملف جديد: صنف، واجهة، تعداد، سجل" data-testid="csharp-add-file">+</button>}
+              {multi && <button type="button" className="stt-cs-file-act" onClick={() => setPicking(true)} aria-label="افتح ملفًا باسمه" aria-haspopup="dialog" aria-expanded={picking}
+                title="فتح ملف باسمه (Ctrl+P)" data-testid="csharp-quick-open">⌕</button>}
+              {picking && <QuickOpen files={files} onClose={() => setPicking(false)} onPick={i => { setPicking(false); setActive(i); setRenaming(null); setEditorOpen(true); setReveal({ line: 1, column: 1, id: ++reveals.current }); }} />}
               {kindsOpen && <TabMenu label="نوع الملف الجديد" anchor={() => addButton.current} onClose={() => setKindsOpen(false)} items={FILE_KINDS.map(k => ({ label: k.label, run: () => startAdding(k.kind) }))} />}
               <span className="stt-cs-tabs-note" role="status" data-testid="csharp-tabs-note">{tabsNote}</span>
               {undo && (undo.what.startsWith("حذف ") || undo.what === "إعادة القالب") && <button type="button" className="stt-btn stt-cs-file-undo" onClick={undoReplace}>تراجع عن {undo.what}</button>}
@@ -969,6 +1004,41 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
               {columnsPanels}
               {tracedBlock}
             </>)}
+            {pane("search", <>
+              <div className="stt-cs-pane-head">
+                <span className="stt-cs-pane-title">بحث في كل الملفات</span>
+              </div>
+              <div className="stt-row stt-cs-search-row">
+                <input ref={searchBox} type="search" className="stt-cs-search-box" dir="ltr" lang="en" spellCheck={false} autoCapitalize="off" autoCorrect="off" autoComplete="off"
+                  value={query} maxLength={SEARCH_QUERY_MAX} onChange={e => setQuery(e.target.value)} aria-label="ابحث في ملفات البرنامج" aria-describedby={programId + "-search-said"}
+                  onKeyDown={e => { if (e.key === "Enter" && found?.hits[0]) { e.preventDefault(); goToHit(found.hits[0]); } }} data-testid="csharp-search-input" />
+                <button type="button" className="stt-btn stt-cs-search-opt" aria-pressed={matchCase} onClick={() => setMatchCase(c => !c)} title="مطابقة حالة الأحرف (A غير a)" aria-label="مطابقة حالة الأحرف" data-testid="csharp-search-case">Aa</button>
+                <button type="button" className="stt-btn stt-cs-search-opt" aria-pressed={wholeWord} onClick={() => setWholeWord(w => !w)} title="كلمة كاملة فقط" aria-label="كلمة كاملة فقط" data-testid="csharp-search-word"><u>ab</u></button>
+              </div>
+              <p className="stt-hint" id={programId + "-search-said"} role="status" data-testid="csharp-search-count">{searchSaid}</p>
+              {byFile.length > 0 && (
+                <div className="stt-cs-hits" data-testid="csharp-search-results">
+                  {byFile.map(g => (
+                    <div key={files[g.file].id} className="stt-cs-hits-file">
+                      <p className="stt-cs-hits-name"><bdi dir="ltr">{files[g.file].name}</bdi> <small>({g.hits.length})</small></p>
+                      <ol className="stt-cs-hit-list">
+                        {g.hits.map(h => {
+                          const part = hitParts(h);
+                          return (
+                            <li key={h.line + ":" + h.column}>
+                              <button type="button" className="stt-cs-hit" onClick={() => goToHit(h)} aria-label={files[h.file].name + "، السطر " + h.line + "، العمود " + h.column + ": " + h.text.trim()}>
+                                <span className="stt-cs-hit-at">{h.line}</span>
+                                <code dir="ltr" className="stt-cs-hit-text">{part.before}<mark>{part.match}</mark>{part.after}</code>
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ol>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </>)}
             {draftKey && pane("files", <div className="stt-cs-files is-open" data-testid="csharp-files">
               <p className="stt-cs-label">برامجي <small>(على هذا الجهاز فقط)</small></p>
               {filesBody}
@@ -978,6 +1048,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
             <div role="tablist" aria-orientation="vertical" aria-label="اللوحات" onKeyDown={railKeys}>
               {tab("output", "الناتج")}
               {canTrace && tab("visual", "تشغيل مرئي")}
+              {tab("search", "بحث")}
               {draftKey && tab("files", "برامجي")}
             </div>
           </nav>
@@ -1094,6 +1165,36 @@ function TabMenu({ label, items, onClose, anchor }: { label: string; items: Menu
         : <button key={item.label} type="button" role="menuitemcheckbox" aria-checked={item.checked} tabIndex={-1} className="stt-cs-menu-item is-check" onClick={item.run}>
             <span className="stt-cs-menu-tick" aria-hidden="true">{item.checked ? "✓" : ""}</span>{item.label}
           </button>)}
+    </div>
+  );
+}
+
+/** CE12 (§22) — quick open (Ctrl+P): a file chosen by typing part of its name — arrows move, Enter opens, Esc (or leaving) closes. */
+function QuickOpen({ files, onPick, onClose }: { files: readonly CsFile[]; onPick: (index: number) => void; onClose: () => void }) {
+  const [typed, setTyped] = useState("");
+  const [at, setAt] = useState(0);
+  const id = useId();
+  const list = quickOpen(files, typed);
+  const chosen = Math.min(at, list.length - 1);
+  const keys = (e: ReactKeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Escape") { e.preventDefault(); onClose(); }
+    else if (e.key === "ArrowDown") { e.preventDefault(); setAt(list.length ? (chosen + 1) % list.length : 0); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); setAt(list.length ? (chosen - 1 + list.length) % list.length : 0); }
+    else if (e.key === "Enter") { e.preventDefault(); if (chosen >= 0) onPick(list[chosen]); }
+  };
+  return (
+    <div className="stt-cs-quick" role="dialog" aria-label="فتح ملف باسمه" data-testid="csharp-quick">
+      <input type="text" dir="ltr" lang="en" spellCheck={false} autoCapitalize="off" autoCorrect="off" autoComplete="off" autoFocus value={typed}
+        onChange={e => { setTyped(e.target.value); setAt(0); }} onKeyDown={keys} onBlur={onClose} placeholder="اسم الملف…"
+        role="combobox" aria-expanded="true" aria-controls={id + "-list"} aria-autocomplete="list" aria-activedescendant={chosen >= 0 ? id + "-" + list[chosen] : undefined}
+        aria-label="اكتب جزءًا من اسم الملف" data-testid="csharp-quick-input" />
+      <ul id={id + "-list"} role="listbox" aria-label="ملفات البرنامج" className="stt-cs-quick-list">
+        {list.map((i, n) => (
+          <li key={i} id={id + "-" + i} role="option" aria-selected={n === chosen} className={"stt-cs-quick-item" + (n === chosen ? " is-active" : "")} dir="ltr"
+            onMouseDown={e => e.preventDefault()} onClick={() => onPick(i)}>{files[i].name}</li>
+        ))}
+        {!list.length && <li className="stt-cs-quick-none" role="presentation">لا ملف بهذا الاسم.</li>}
+      </ul>
     </div>
   );
 }
