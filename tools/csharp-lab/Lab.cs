@@ -245,6 +245,23 @@ global using global::System.Threading.Tasks;
         public override void Write(char[] buffer, int index, int count) { Room(count); base.Write(buffer, index, count); }
     }
 
+    /// <summary>
+    /// L1 (docs/enterprise-csharp-lab-live-plan.md §2; owner decision 2026-12-10) — the program's compile errors while it is being
+    /// written: parsed, its input rebound and compiled exactly as Run does it (same trees, same library, same options), but NEVER
+    /// emitted, loaded or run — the diagnostics only. The answer has Run's shape ("compile-error" with the errors in stderr, in the
+    /// compiler's own «Program.cs(l,c): error CS…» form, or "success"), so the editor reads it with the same reader as a run's.
+    /// </summary>
+    [JSExport]
+    internal static string Check(string source, string library)
+    {
+        var total = Stopwatch.StartNew();
+        var parsed = CSharpSyntaxTree.ParseText(Wrap(source), ParseOptions, "Program.cs");
+        var lib = LibraryFor(library, parsed);
+        var compilation = Compile(RedirectStdin(parsed, lib), lib);
+        var errors = compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).Select(d => d.ToString()).ToList();
+        return Result(errors.Count == 0 ? "success" : "compile-error", "", string.Join("\n", errors), total.ElapsedMilliseconds, 0);
+    }
+
     static string Result(string status, string stdout, string stderr, long compileMs, long runMs, JsonObject? input = null)
     {
         var result = new JsonObject { ["status"] = status, ["stdout"] = stdout, ["stderr"] = stderr, ["compileMs"] = compileMs, ["runMs"] = runMs };
