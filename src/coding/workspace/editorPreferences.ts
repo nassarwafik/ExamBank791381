@@ -11,7 +11,9 @@ import { useCallback, useSyncExternalStore } from "react";
 // the application appearance". A future application-wide appearance switch adds a field here, not a parallel store.
 export type EditorPreferences = { fontSize: number; wordWrap: boolean; minimap: boolean; lineNumbers: boolean;
   /** CE9 — the C# studio's font (a system font stack, csharpStudioPrefs.ts). Never stored here: this store keeps the four fields above. */
-  fontFamily?: string };
+  fontFamily?: string;
+  /** CE11c — the C# studio shows spaces and tabs. Never stored here either. */
+  renderWhitespace?: boolean };
 
 export const EDITOR_FONT_SIZES: readonly number[] = Object.freeze([12, 13, 14, 15, 16, 18, 20]);
 export const DEFAULT_EDITOR_PREFERENCES: Readonly<EditorPreferences> = Object.freeze({ fontSize: 14, wordWrap: false, minimap: false, lineNumbers: true });
