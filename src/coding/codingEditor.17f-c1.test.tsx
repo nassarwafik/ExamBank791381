@@ -282,7 +282,12 @@ describe("17F-C1 source guards — lazy boundary, no CDN, no completion contribu
   it("L4 the studio engine adds ONLY the suggest contribution; it is reached only through the studio's own loader, which nothing under coding/ imports", () => {
     const studio = read("coding/editor/monacoStudioEngine.ts");
     const specifiers = [...studio.matchAll(/(?:from\s+|import\s+)["']([^"']+)["']/g)].map(m => m[1]).sort();
-    expect(specifiers).toEqual(["./monacoAdapter", "./monacoEngine", "monaco-editor/editor/contrib/suggest/browser/suggestController.js", "monaco-editor/editor/editor.api.js"].sort());
+    // the suggest contribution, and the one service it needs given to the studio's editors only (its memory of chosen names: a page
+    // whose first editor was an exam's set Monaco's services up without it) — services and the editor class, no other contribution
+    expect(specifiers).toEqual(["./monacoAdapter", "./monacoEngine", "monaco-editor/editor/contrib/suggest/browser/suggestController.js", "monaco-editor/editor/editor.api.js",
+      "monaco-editor/editor/contrib/suggest/browser/suggestMemory.js", "monaco-editor/editor/standalone/browser/standaloneServices.js", "monaco-editor/editor/standalone/browser/standaloneCodeEditor.js",
+      "monaco-editor/platform/instantiation/common/serviceCollection.js", "monaco-editor/platform/instantiation/common/descriptors.js"].sort());
+    expect(studio).toMatch(/createChild\(new ServiceCollection\(\[ISuggestMemoryService, new SyncDescriptor\(SuggestMemoryService\)\]\)\)/);
     for (const forbidden of ["contrib/parameterHints", "contrib/inlineCompletions", "contrib/hover", "contrib/codeAction", "contrib/rename", "contrib/gotoSymbol", "quickAccess", "editor.main", "editor.all"]) {
       expect(studio, forbidden).not.toContain(forbidden);
     }
