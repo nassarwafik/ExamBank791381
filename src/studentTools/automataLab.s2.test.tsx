@@ -108,6 +108,10 @@ describe("S2 — the run on the drawing being edited", () => {
     expect(row.querySelector(".learning-automaton-stack")).not.toBeNull();
     press("الخطوة التالية");
     expect(within(row as HTMLElement).getByRole("region", { name: /^المكدّس من القمة: S/ })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "إضافة حالة" }));   // the machine changed: its run's stack goes with the run
+    expect(row.querySelector(".learning-automaton-stack")).toBeNull();
+    runWord("ab");
+    expect(row.querySelector(".learning-automaton-stack")).not.toBeNull();
     fireEvent.click(screen.getByTestId("alab-run-end"));
     expect(row.querySelector(".learning-automaton-stack")).toBeNull();
   });
