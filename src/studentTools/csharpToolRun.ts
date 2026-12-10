@@ -28,6 +28,9 @@ export type CSharpToolRunner = {
   /** Visual lab V23 (docs/enterprise-csharp-trace-table-columns.md §3.3) — on this device, where `trace` is: the trace table's columns
    *  proposed by the compiler BEFORE the run (the program is compiled and read, never run). Presentation only. */
   columns?(source: string, signal?: AbortSignal, checks?: { method: string; text: string }[]): Promise<LabColumnsResult>;
+  /** L1 (docs/enterprise-csharp-lab-live-plan.md §2) — on this device, where `trace` is: the program's compile errors while it is
+   *  written (compiled, never run): the compiler's text (empty: none), or null when the lab cannot say. Presentation only. */
+  check?(source: string, signal?: AbortSignal): Promise<{ errors: string } | null>;
   /** L3 (docs/enterprise-csharp-lab-live-plan.md §4) — on this device only: a run for the INTERACTIVE console. The program runs from
    *  its start with `stdin`; where it asks for a line past the last one it is stopped there: `waiting`, with what it printed up to
    *  then (the result's status is then "success"). `at`: how much it had printed when it read each line ([] when not known).

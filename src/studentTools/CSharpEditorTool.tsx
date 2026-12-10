@@ -18,6 +18,7 @@ import { DEFAULT_EDITOR_PREFERENCES, type EditorPreferences } from "../coding/wo
 import { ONE_PROGRAM, TraceLinesContext, type TraceLines } from "../learning/activities/traceLines";
 import { readZip, writeZip } from "./csharpZip";
 import { menuLeft } from "./menuPlace";
+import { errorCount, LIVE_CHECK_MS } from "./csharpLiveCheck";
 import { fileTemplate, newKindName, FILE_KINDS, type FileKind } from "./csharpProject";
 import { asFileName, checkFileName, joinProject, traceLinesOf, FILE_NAME_MAX, newFileName, originOf, programLineOf, relabelPlaces, MAIN_FILE, PROJECT_FILES_MAX, type CsFile } from "./csharpProject";
 import { clampSplit, fontStack, useStudioPrefs, STUDIO_FONTS, STUDIO_FONT_SIZE_MAX, STUDIO_FONT_SIZE_MIN, STUDIO_SPLIT_MAX, STUDIO_SPLIT_MIN, type StudioPanel } from "./csharpStudioPrefs";
@@ -188,6 +189,9 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
     setFileBreaks(byFile);
   }, [breakpoints, joined, files]);
   const [ranSource, setRanSource] = useState<string | null>(null);                 // CE2: the program the last run was given
+  // L1 (docs/enterprise-csharp-lab-live-plan.md §2): the compile errors while writing — the last check's answer, for the program it checked
+  const [live, setLive] = useState<{ source: string; errors: string } | null>(null);
+  const [warm, setWarm] = useState(false);                                         // the lab has answered a run (its runtime is up)
   const [reveal, setReveal] = useState<(EditorPlace & { id: number }) | null>(null);
   const programId = useId();
   // CE6 — the lab's download on this device (runner.progress), and where it stood when the run began
@@ -245,6 +249,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
     try {
       const result = await runner.run(source, given, signal);
       dispatch({ type: "done", id, result, ms: Math.round(performance.now() - started.current) });
+      setWarm(true);   // L1: the lab has answered — checking while writing never downloads the compiler by itself
     } catch (e) {
       if (!signal.aborted) runFailed(e, id);
     }
@@ -265,6 +270,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
       if (signal.aborted) return;
       const changed = !!before?.console?.waiting && outputChanged(before.stdout, answer.result.stdout);
       dispatch({ type: "done", id, result: { ...answer.result, console: { box, typed, waiting: answer.waiting, at: answer.at, changed } }, ms: Math.round(performance.now() - started.current) });
+      setWarm(true);   // L1 + L3: a console run is the lab answering a run too (the studio's «تشغيل» goes through it by default)
     } catch (e) {
       if (!signal.aborted) runFailed(e, id);
     } finally {
@@ -285,6 +291,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
       if (signal.aborted) return;
       dispatch({ type: "traced", id, result: traced, source, stdin, ms: Math.round(performance.now() - started.current) });
       setTracedLines(() => said);
+      setWarm(true);   // L1
       if (traced.trace) setEditorOpen(false);   // the steps take the room; a run with no steps (a compile error) keeps the program open
     } catch (e) {
       if (signal.aborted) return;
@@ -522,6 +529,19 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
   const [followed, setFollowed] = useState<number | null>(null);
   if (shownFile !== followed) { setFollowed(shownFile); if (shownFile !== null && shownFile !== active) setActive(shownFile); }
   const ready = availability === "up" && state.kind !== "running" && !!source.trim();
+  // L1 (plan §2; owner decision 2026-12-10): the studio, where the runner can check (the lab, where the visual run is), once the lab has
+  // answered a run; 600 ms after the last keystroke; one check at a time (a newer program, or a run, gives the one going up)
+  const checker = runner?.check;
+  const liveOn = studio && !!checker && warm && prefs.liveErrors;
+  const running = state.kind === "running";
+  useEffect(() => {
+    if (!liveOn || !checker || running || !source.trim()) return;
+    const c = new AbortController();
+    const t = setTimeout(() => {
+      checker(source, c.signal).then(r => { if (r && !c.signal.aborted) setLive({ source, errors: r.errors }); }, () => { /* the lab could not say: the marks stay */ });
+    }, LIVE_CHECK_MS);
+    return () => { clearTimeout(t); c.abort(); };
+  }, [liveOn, checker, running, source]);
   // CE2 — the compiler's messages about this program, placed; marked in it only while it is the program that was run
   const notCompiled = state.kind === "done" && state.result.status === "compile-error" ? state.result.stderr
     : traced?.result.status === "compile-error" ? traced.result.stderr : "";
@@ -529,8 +549,12 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
   const sameProgram = ranSource === source;
   // CE10: each message placed in its file (one file: the place as the compiler gave it)
   const placed = useMemo(() => messages.map(m => ({ ...m, at: originOf(joined, m.line) })), [messages, joined]);
-  const errors = useMemo<EditorPlace[]>(() => (sameProgram ? placed.flatMap(m => (m.at && m.at.file === active ? [{ line: m.at.line, column: m.column }] : [])) : []), [sameProgram, placed, active]);
-  const filesWithErrors = useMemo(() => new Set(sameProgram ? placed.flatMap(m => (m.at ? [m.at.file] : [])) : []), [sameProgram, placed]);   // CE11: their tabs marked
+  // L1: a check of THIS program (while writing) decides the marks; without one, the last run's messages while it is this program
+  const liveNow = liveOn && live !== null && live.source === source;
+  const liveMessages = useMemo(() => (liveNow ? compilerMessagesOf(live!.errors) : []), [liveNow, live]);
+  const marked = useMemo(() => (liveNow ? liveMessages.map(m => ({ ...m, at: originOf(joined, m.line) })) : sameProgram ? placed : []), [liveNow, liveMessages, joined, sameProgram, placed]);
+  const errors = useMemo<EditorPlace[]>(() => marked.flatMap(m => (m.at && m.at.file === active ? [{ line: m.at.line, column: m.column }] : [])), [marked, active]);
+  const filesWithErrors = useMemo(() => new Set(marked.flatMap(m => (m.at ? [m.at.file] : []))), [marked]);   // CE11: their tabs marked
   const reveals = useRef(0);
   const goTo = (m: (typeof placed)[number]) => {
     setEditorOpen(true);
@@ -632,6 +656,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
   // CE11 (§21): the studio's status bar — where the caret is, in which file, how much of the editor's room the program takes
   const [caret, setCaret] = useState<EditorPlace & { id: number }>({ line: 1, column: 1, id: 0 });
   const caretHere = caret.id === open.id ? caret : { line: 1, column: 1 };
+  const hereError = liveNow ? marked.find(m => m.at && m.at.file === active && m.at.line === caretHere.line) : undefined;   // L1: the caret's line
   const editor = (   // CE10: the open file's editor (a new one for each file: its own undo history)
     <CodingEditor key={open.id} value={open.source} onChange={v => { editFile(active, v); setCopied(""); }} language="csharp" label={multi ? "كود C# — " + open.name : "كود C#"}
       maxBytes={multi ? Math.max(0, SOURCE_MAX_BYTES - (utf8ByteLength(source) - utf8ByteLength(open.source))) : SOURCE_MAX_BYTES} minRows={full ? 24 : 10}
@@ -830,6 +855,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
               { label: "التفاف الأسطر الطويلة", checked: prefs.wordWrap, run: () => setPrefs({ wordWrap: !prefs.wordWrap }) },
               { label: "الخريطة المصغّرة", checked: prefs.minimap, run: () => setPrefs({ minimap: !prefs.minimap }) },
               { label: "إظهار المسافات", checked: prefs.whitespace, run: () => setPrefs({ whitespace: !prefs.whitespace }) },
+              ...(checker ? [{ label: "الأخطاء أثناء الكتابة", checked: prefs.liveErrors, run: () => setPrefs({ liveErrors: !prefs.liveErrors }) }] : []),   // L1
               ...(runner?.interactive ? [{ label: "الطرفية التفاعلية", checked: prefs.console, run: () => setPrefs({ console: !prefs.console }) }] : []),   // L3
             ]} />}
             <button type="button" className="stt-btn" aria-pressed={prefs.theme === "dark"} onClick={() => setPrefs({ theme: prefs.theme === "dark" ? "light" : "dark" })} data-testid="csharp-theme">
@@ -935,6 +961,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
           <p className="stt-cs-where" data-testid="csharp-where">
             <span>السطر {caretHere.line}، العمود {caretHere.column}</span>
             <bdi dir="ltr">{open.name}</bdi>
+            {liveNow && <span className={"stt-cs-live" + (marked.length ? " has-errors" : "")} data-testid="csharp-live">{errorCount(marked.length)}{hereError ? <>: <bdi dir="ltr">{hereError.message}</bdi></> : null}</span>}
             <span>{kb(utf8ByteLength(source))} من 16 كيلوبايت</span>
             <span>C#</span>
           </p>

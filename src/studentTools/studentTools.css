@@ -343,6 +343,8 @@
 /* CE11c: the «عرض» menu's check boxes; the tool bar holds its menu */
 .stt-cs-bar { position: relative; }
 .stt-cs-menu-item.is-check { display: flex; align-items: center; gap: var(--eb-space-2); }
+/* L1: the status bar's count of errors while writing */
+.stt-cs-live.has-errors { color: var(--eb-danger-tx); }
 .stt-cs-menu-tick { display: inline-block; inline-size: 1em; color: var(--eb-primary); font-weight: 700; }
 .stt-cs-menu-item:focus-visible { background: var(--eb-surface-2); outline: var(--eb-focus-ring); outline-offset: -2px; }
 .stt-cs.is-studio .stt-cs-program { flex: 1 1 auto; min-block-size: 0; display: flex; flex-direction: column; }

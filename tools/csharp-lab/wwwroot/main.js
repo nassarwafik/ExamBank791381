@@ -172,7 +172,7 @@ window.addEventListener("message", event => {
     return;
   }
   if (m.type === "cancel") { if (typeof m.id === "string") cancel(m.id); return; }
-  if ((m.type !== "run" && m.type !== "trace" && m.type !== "columns" && m.type !== "interactive") || typeof m.id !== "string" || typeof m.source !== "string") return;
+  if ((m.type !== "run" && m.type !== "trace" && m.type !== "columns" && m.type !== "check" && m.type !== "interactive") || typeof m.id !== "string" || typeof m.source !== "string") return;   // L1: «check»; L3: «interactive»
   queue.push({ kind: m.type, id: m.id, source: m.source, stdin: typeof m.stdin === "string" ? m.stdin : "", library: typeof m.library === "string" ? m.library : "",
     options: (m.type === "trace" || m.type === "columns") && typeof m.options === "string" ? m.options : "", fresh: m.fresh === true });
   pump();

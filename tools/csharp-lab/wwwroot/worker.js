@@ -1,6 +1,7 @@
 // Teacher C# lab — the .NET WebAssembly runtime (Roslyn) in a Web Worker. One request at a time:
 //   ← { type: "run", id, source, stdin, library }   → { type: "result", id, result, fatal }   (→ { type: "ready" } once started)
 //   ← { type: "trace", id, source, stdin, library, options }: the same, recorded step by step (Lab.Trace, phase V2)
+//   ← { type: "check", id, source, library }: L1 — the compile errors only; the program is never emitted, loaded or run (Lab.Check)
 //   ← { type: "interactive", id, source, stdin, library }: L3 — a run that stops where the program asks for a line not yet typed
 //     (status «awaiting-input»; Lab.Interactive), with `memoryBytes`: the runtime's memory after it (measured by smoke.mjs)
 //   fatal: the runtime itself is gone (it ended itself): the lab terminates this worker and starts a fresh one for the next run.
@@ -72,13 +73,15 @@ const exports = await runtime.getAssemblyExports(runtime.getConfig().mainAssembl
 seal();
 self.addEventListener("message", event => {
   const m = event.data || {};
-  if (m.type !== "run" && m.type !== "trace" && m.type !== "columns" && m.type !== "interactive") return;
+  if (m.type !== "run" && m.type !== "trace" && m.type !== "columns" && m.type !== "check" && m.type !== "interactive") return;
   let result, fatal = false;
   try {
     result = JSON.parse(m.type === "trace"
       ? exports.Lab.Trace(String(m.source ?? ""), String(m.stdin ?? ""), String(m.library ?? ""), String(m.options ?? ""))
       // V23: the trace table's columns, proposed by the compiler — the program is compiled and read, never run
       : m.type === "columns" ? exports.Lab.TraceColumns(String(m.source ?? ""), String(m.library ?? ""), String(m.options ?? ""))
+      // L1 (docs/enterprise-csharp-lab-live-plan.md §2): the errors while the program is written — compiled, never run
+      : m.type === "check" ? exports.Lab.Check(String(m.source ?? ""), String(m.library ?? ""))
       // L3 (docs/enterprise-csharp-lab-live-plan.md §4): the interactive console, by replay
       : m.type === "interactive" ? exports.Lab.Interactive(String(m.source ?? ""), String(m.stdin ?? ""), String(m.library ?? ""))
       : exports.Lab.Run(String(m.source ?? ""), String(m.stdin ?? ""), String(m.library ?? "")));

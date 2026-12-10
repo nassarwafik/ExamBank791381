@@ -200,7 +200,7 @@ describe("CE9 — the stored choices are re-validated on read; the program is ne
     expect(normalizeStudioPrefs(null)).toEqual(DEFAULT_STUDIO_PREFS);
     expect(normalizeStudioPrefs({ fontSize: 99, font: "comic", theme: "pink", panel: "ai", split: 5, source: "class A {}" })).toEqual(DEFAULT_STUDIO_PREFS);
     expect(normalizeStudioPrefs({ fontSize: 20.5 }).fontSize).toBe(DEFAULT_STUDIO_PREFS.fontSize);
-    expect(normalizeStudioPrefs({ fontSize: 12, font: "menlo", theme: "light", panel: "visual", split: 40 })).toEqual({ fontSize: 12, font: "menlo", theme: "light", panel: "visual", split: 40, wordWrap: false, minimap: false, whitespace: false, console: true });   // CE11c: the view options default off; L3: the console on
+    expect(normalizeStudioPrefs({ fontSize: 12, font: "menlo", theme: "light", panel: "visual", split: 40 })).toEqual({ fontSize: 12, font: "menlo", theme: "light", panel: "visual", split: 40, wordWrap: false, minimap: false, whitespace: false, liveErrors: true, console: true });   // CE11c: the view options default off; L3: the console on; L1: errors while writing on
     expect(STUDIO_FONTS.every(f => f.stack.endsWith("monospace"))).toBe(true);
   });
   it("a stored choice is used when the studio opens; the program and its input are not in it", async () => {
