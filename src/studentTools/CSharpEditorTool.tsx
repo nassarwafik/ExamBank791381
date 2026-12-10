@@ -15,6 +15,7 @@ import type { ColumnsKeeper } from "./bookTraceColumnsClient";
 import { keptOnDevice } from "./useTraceSpecs";
 import { DEFAULT_EDITOR_PREFERENCES, type EditorPreferences } from "../coding/workspace/editorPreferences";
 import { readZip, writeZip } from "./csharpZip";
+import { menuLeft } from "./menuPlace";
 import { fileTemplate, newKindName, FILE_KINDS, type FileKind } from "./csharpProject";
 import { asFileName, checkFileName, joinProject, FILE_NAME_MAX, newFileName, originOf, programLineOf, relabelPlaces, MAIN_FILE, PROJECT_FILES_MAX, type CsFile } from "./csharpProject";
 import { clampSplit, fontStack, useStudioPrefs, STUDIO_FONTS, STUDIO_FONT_SIZE_MAX, STUDIO_FONT_SIZE_MIN, STUDIO_SPLIT_MAX, STUDIO_SPLIT_MIN, type StudioPanel } from "./csharpStudioPrefs";
@@ -307,6 +308,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
   // CE11 (§21): «+» → a kind (class, interface, enum, record) → its name typed → the file, its type named as the file
   const [adding, setAdding] = useState<{ kind: FileKind; text: string } | null>(null);
   const [kindsOpen, setKindsOpen] = useState(false);
+  const addButton = useRef<HTMLButtonElement>(null);
   const addFile = (kind: FileKind = "class", typed?: string) => {
     setAdding(null); setKindsOpen(false);
     if (files.length >= PROJECT_FILES_MAX) { setTabsNote("البرنامج يتسع لـ " + PROJECT_FILES_MAX + " ملفات على الأكثر."); return; }
@@ -764,7 +766,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
                   onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); addFile(adding.kind, adding.text); } else if (e.key === "Escape") { e.preventDefault(); setAdding(null); } }} />}
               </div>
               {tabMenu !== null && files[tabMenu] && (
-                <TabMenu label={"قائمة الملف " + files[tabMenu].name} onClose={() => { const id = files[tabMenu]?.id; setTabMenu(null); document.getElementById(programId + "-file-" + id)?.focus(); }} items={[
+                <TabMenu label={"قائمة الملف " + files[tabMenu].name} anchor={() => document.getElementById(programId + "-file-" + files[tabMenu]?.id)} onClose={() => { const id = files[tabMenu]?.id; setTabMenu(null); document.getElementById(programId + "-file-" + id)?.focus(); }} items={[
                   ...(tabMenu > 0 ? [{ label: "إعادة تسمية", run: () => setRenaming({ id: files[tabMenu].id, text: files[tabMenu].name }) }] : []),
                   { label: "حفظ هذا الملف ‎.cs", run: () => { downloadCs(files[tabMenu].source, files[tabMenu].name); setTabsNote("حُفظ الملف " + files[tabMenu].name + "."); } },
                   ...(tabMenu > 1 ? [{ label: "قدِّمه في الترتيب", run: () => moveFile(tabMenu, tabMenu - 1) }] : []),
@@ -776,9 +778,9 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
                 <button type="button" className="stt-cs-file-act" onClick={() => setRenaming({ id: open.id, text: open.name })} aria-label={"غيّر اسم الملف " + open.name} title="تغيير الاسم">✎</button>
                 <button type="button" className="stt-cs-file-act" onClick={() => deleteFile(active)} aria-label={"احذف الملف " + open.name} title="حذف الملف">×</button>
               </>}
-              {files.length < PROJECT_FILES_MAX && !adding && <button type="button" className="stt-cs-file-act" onClick={() => setKindsOpen(true)} aria-label="أضف ملفًا" aria-haspopup="menu" aria-expanded={kindsOpen}
+              {files.length < PROJECT_FILES_MAX && !adding && <button type="button" className="stt-cs-file-act" ref={addButton} onClick={() => setKindsOpen(true)} aria-label="أضف ملفًا" aria-haspopup="menu" aria-expanded={kindsOpen}
                 title="ملف جديد: صنف، واجهة، تعداد، سجل" data-testid="csharp-add-file">+</button>}
-              {kindsOpen && <TabMenu label="نوع الملف الجديد" onClose={() => setKindsOpen(false)} items={FILE_KINDS.map(k => ({ label: k.label, run: () => startAdding(k.kind) }))} />}
+              {kindsOpen && <TabMenu label="نوع الملف الجديد" anchor={() => addButton.current} onClose={() => setKindsOpen(false)} items={FILE_KINDS.map(k => ({ label: k.label, run: () => startAdding(k.kind) }))} />}
               <span className="stt-cs-tabs-note" role="status" data-testid="csharp-tabs-note">{tabsNote}</span>
               {undo && (undo.what.startsWith("حذف ") || undo.what === "إعادة القالب") && <button type="button" className="stt-btn stt-cs-file-undo" onClick={undoReplace}>تراجع عن {undo.what}</button>}
             </div>
@@ -907,8 +909,16 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
 }
 
 /** CE11 (§21) — a small menu (a file tab's, the new file's kinds): arrows move, Enter / a click runs, Esc or a click elsewhere closes. */
-function TabMenu({ label, items, onClose }: { label: string; items: { label: string; run: () => void }[]; onClose: () => void }) {
+function TabMenu({ label, items, onClose, anchor }: { label: string; items: { label: string; run: () => void }[]; onClose: () => void; anchor: () => HTMLElement | null }) {
   const box = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {                                             // CE11b: under the control that opened it (its start edge on that control's)
+    const menu = box.current, at = anchor(), parent = menu?.offsetParent as HTMLElement | null;
+    if (!menu || !at || !parent) return;
+    const a = at.getBoundingClientRect(), b = parent.getBoundingClientRect();
+    const left = menuLeft({ anchorLeft: a.left, anchorRight: a.right, boxLeft: b.left, boxWidth: b.width, menuWidth: menu.offsetWidth, rtl: getComputedStyle(parent).direction === "rtl" });
+    menu.style.insetInlineStart = "auto"; menu.style.left = left + "px";
+    menu.style.top = (a.bottom - b.top) + "px";
+  });
   const close = useRef(onClose);
   useLayoutEffect(() => { close.current = onClose; });
   useEffect(() => {                                                   // once, when it opens: the first item focused; a click elsewhere closes
