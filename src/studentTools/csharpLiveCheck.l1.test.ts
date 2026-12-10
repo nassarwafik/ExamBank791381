@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { errorCount, LIVE_CHECK_MS } from "./csharpLiveCheck";
+import { checkDelay, errorCount, LIVE_CHECK_MS, LIVE_CHECK_SLOW_MS, SLOW_CHECK_MS } from "./csharpLiveCheck";
 import { bookDeviceRunner, plainDeviceRunner, readLabCheck } from "./deviceCSharpLab";
 
 // L1 (docs/enterprise-csharp-lab-live-plan.md §2; owner decision 2026-12-10) — the compile errors while writing: the pure parts.
@@ -23,5 +23,14 @@ describe("L1 — a check's answer, the count, where a check exists", () => {
     expect(typeof bookDeviceRunner("899271d", {}, { visual: true }).check).toBe("function");
     expect(bookDeviceRunner("899271d", {}, {}).check).toBeUndefined();
     expect(bookDeviceRunner("899271d", {}, { visual: false }).check).toBeUndefined();
+  });
+
+  it("review fix (plan §2): after a check slower than 300 ms the next waits 1.2 s; otherwise (or before any) 600 ms", () => {
+    expect([SLOW_CHECK_MS, LIVE_CHECK_MS, LIVE_CHECK_SLOW_MS]).toEqual([300, 600, 1200]);
+    expect(checkDelay(null)).toBe(600);
+    expect(checkDelay(40)).toBe(600);
+    expect(checkDelay(300)).toBe(600);
+    expect(checkDelay(301)).toBe(1200);
+    expect(checkDelay(752)).toBe(1200);
   });
 });

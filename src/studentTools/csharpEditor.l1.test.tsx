@@ -155,4 +155,17 @@ describe("L1 — the compile errors while writing", () => {
     await pause(900);
     expect(checks(r)).not.toHaveBeenCalled();
   });
+
+  it("review fix (plan §2): once a check took over 300 ms, the next one waits 1.2 s after the last keystroke, not 600 ms", async () => {
+    const r = studio(runner(async s => { await pause(350); return said(s); }));
+    await runOnce(r);
+    write(BROKEN);
+    await waitFor(() => expect(live()?.textContent).toMatch(/^خطأ واحد/), { timeout: 2500 });   // the first: 600 ms, then 350 ms to answer
+    const before = checks(r).mock.calls.length;
+    write(FINE);
+    await pause(900);
+    expect(checks(r).mock.calls.length).toBe(before);                         // not yet: that check was slow
+    await waitFor(() => expect(checks(r).mock.calls.length).toBe(before + 1), { timeout: 1500 });
+    await waitFor(() => expect(live()?.textContent).toBe("لا أخطاء"), { timeout: 1500 });
+  });
 });

@@ -3,6 +3,12 @@
 
 /** How long after the last keystroke the program is checked. */
 export const LIVE_CHECK_MS = 600;
+/** Plan §2: a check that took longer than this (a long program, a slow computer)… */
+export const SLOW_CHECK_MS = 300;
+/** …makes the next one wait longer after the last keystroke, so a long program is not compiled again at every short pause. */
+export const LIVE_CHECK_SLOW_MS = 1200;
+/** The wait before the next check, from how long the last one took (none yet: the usual wait). */
+export const checkDelay = (lastMs: number | null): number => (lastMs !== null && lastMs > SLOW_CHECK_MS ? LIVE_CHECK_SLOW_MS : LIVE_CHECK_MS);
 
 /** The status bar's count of compile errors, in Arabic number agreement. */
 export const errorCount = (n: number): string =>

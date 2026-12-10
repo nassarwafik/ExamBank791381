@@ -7,7 +7,9 @@
 //   ← { type: "cancel", id }  (CE1, docs/enterprise-csharp-editor-review-ce.md §11) the asker gave up on that run: if it is running, its
 //     runtime is terminated at once (the next run starts a fresh one) — if it is still waiting for the runtime to start, the program
 //     is simply never given to it; if it is queued, it leaves the queue; any other id (a run already answered) changes nothing.
-//     A cancelled run is never answered.
+//     A cancelled run is never answered. A cancelled «check» (L1: the editor gives one up on every keystroke and on «تشغيل») that
+//     is already in the runtime is NOT stopped: it is only a compile, bounded like a run, and ending the runtime for it would cost
+//     the next run or check a new .NET runtime and a cold compiler (seconds) — it finishes, and its answer is dropped.
 //   → { type: "lab-ready" } once, when this page has loaded (the runtime itself starts on the first run).
 //   → { type: "fetch", id, name }  ← { type: "fetched", id, buffer } | { type: "fetched", id, error: true }
 //     The runtime's heavy files (_framework/<name>: the .NET runtime and assemblies, ~11 MB) are fetched BY THE PARENT: an
@@ -90,7 +92,7 @@ function startWorker() {
 
 function runOnce(m) {
   return new Promise(async resolve => {
-    const me = (current = { id: m.id, cancelled: false, stop: null });
+    const me = (current = { id: m.id, kind: m.kind, cancelled: false, stop: null });
     // `fresh`: a new runtime for this run (teacher-device grading starts each student's answer in its own runtime, so one student's
     // program can never leave anything behind — a static, a hooked global — that another student's run would meet).
     if (m.fresh && worker) { onResult = null; worker.terminate(); worker = null; }
@@ -115,7 +117,7 @@ function runOnce(m) {
       clearTimeout(timer);
       // The runtime ended itself (a stack overflow): this worker is gone for good — replace it before the next run.
       if (fatal) { worker.terminate(); worker = null; }
-      resolve(result);
+      resolve(me.cancelled ? null : result);   // a check given up while the runtime compiled it: done, never answered
     };
     me.stop = () => {                               // CE1: cancelled while running — the runtime goes, as on a time-out
       clearTimeout(timer);
@@ -129,7 +131,11 @@ function runOnce(m) {
 }
 
 function cancel(id) {
-  if (current && current.id === id) { current.cancelled = true; if (current.stop) current.stop(); return; }
+  if (current && current.id === id) {
+    current.cancelled = true;
+    if (current.stop && current.kind !== "check") current.stop();   // a run: its runtime goes at once (CE1); a check: it finishes (L1 review fix)
+    return;
+  }
   const queued = queue.findIndex(q => q.id === id);
   if (queued >= 0) queue.splice(queued, 1);
 }

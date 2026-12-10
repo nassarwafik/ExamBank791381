@@ -17,7 +17,7 @@ import { DEFAULT_EDITOR_PREFERENCES, type EditorPreferences } from "../coding/wo
 import { ONE_PROGRAM, TraceLinesContext, type TraceLines } from "../learning/activities/traceLines";
 import { readZip, writeZip } from "./csharpZip";
 import { menuLeft } from "./menuPlace";
-import { errorCount, LIVE_CHECK_MS } from "./csharpLiveCheck";
+import { checkDelay, errorCount } from "./csharpLiveCheck";
 import { fileTemplate, newKindName, FILE_KINDS, type FileKind } from "./csharpProject";
 import { asFileName, checkFileName, joinProject, traceLinesOf, FILE_NAME_MAX, newFileName, originOf, programLineOf, relabelPlaces, MAIN_FILE, PROJECT_FILES_MAX, type CsFile } from "./csharpProject";
 import { clampSplit, fontStack, useStudioPrefs, STUDIO_FONTS, STUDIO_FONT_SIZE_MAX, STUDIO_FONT_SIZE_MIN, STUDIO_SPLIT_MAX, STUDIO_SPLIT_MIN, type StudioPanel } from "./csharpStudioPrefs";
@@ -502,16 +502,23 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
   if (shownFile !== followed) { setFollowed(shownFile); if (shownFile !== null && shownFile !== active) setActive(shownFile); }
   const ready = availability === "up" && state.kind !== "running" && !!source.trim();
   // L1 (plan §2; owner decision 2026-12-10): the studio, where the runner can check (the lab, where the visual run is), once the lab has
-  // answered a run; 600 ms after the last keystroke; one check at a time (a newer program, or a run, gives the one going up)
+  // answered a run; 600 ms after the last keystroke (1.2 s once a check took over 300 ms: plan §2); one check at a time (a newer
+  // program, or a run, gives the one going up — the lab lets a check already compiling finish, and drops its answer)
   const checker = runner?.check;
   const liveOn = studio && !!checker && warm && prefs.liveErrors;
   const running = state.kind === "running";
+  const lastCheckMs = useRef<number | null>(null);                  // how long the last answered check took
   useEffect(() => {
     if (!liveOn || !checker || running || !source.trim()) return;
     const c = new AbortController();
     const t = setTimeout(() => {
-      checker(source, c.signal).then(r => { if (r && !c.signal.aborted) setLive({ source, errors: r.errors }); }, () => { /* the lab could not say: the marks stay */ });
-    }, LIVE_CHECK_MS);
+      const asked = performance.now();
+      checker(source, c.signal).then(r => {
+        if (c.signal.aborted) return;
+        lastCheckMs.current = performance.now() - asked;
+        if (r) setLive({ source, errors: r.errors });
+      }, () => { /* the lab could not say: the marks stay */ });
+    }, checkDelay(lastCheckMs.current));
     return () => { clearTimeout(t); c.abort(); };
   }, [liveOn, checker, running, source]);
   // CE2 — the compiler's messages about this program, placed; marked in it only while it is the program that was run
