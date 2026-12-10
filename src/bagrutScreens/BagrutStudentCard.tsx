@@ -265,7 +265,7 @@ export default function BagrutStudentCard({ token, scopeRef, compiled, studentId
             const standing = results && results.subjects[subjectId] ? STANDING_LABEL[results.subjects[subjectId].standing] : null;
             return (
               <div key={subjectId} id={subjectAnchor(subjectId)} tabIndex={-1} className="eb-bg-subject">
-                <h4><bdi>{subjectName(compiled, subjectId)}</bdi>{units !== null && <span className="eb-bg-weight">{units === 0 ? "بلا وحدات" : units + " وحدات"}</span>}</h4>
+                <h4><bdi>{subjectName(compiled, subjectId)}</bdi>{units !== null && <span className="eb-bg-weight">{units} وحدات</span>}</h4>
                 <p className="eb-bg-subject-line">النهائي: <strong>{cell.result.final !== null ? cell.result.final : "—"}</strong>{standing ? " · " + standing : ""} · {requiredText(cell.required)}</p>
                 <table className="eb-bg-parts">
                   <thead><tr><th scope="col">المكوّن</th><th scope="col">الوزن</th><th scope="col">المحاولات</th><th scope="col">إجراء</th></tr></thead>

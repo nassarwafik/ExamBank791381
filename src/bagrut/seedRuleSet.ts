@@ -32,7 +32,7 @@
 // BGR17 (owner, 2026-12-08: «نعم» to adding it, design record §31): «מורשת ודת» (47180, 1 unit) is a requirement of the ready track,
 // after Civics — a student must take it and pass it like the other compulsory subjects.
 // (owner request 2026-12-09) Physical education («חינוך גופני», questionnaire 041083) gets a GRADE like any subject: it is a subject
-// of its own (0 units: it adds none to the certificate) and a requirement of the ready track, so a student without a passing grade in
+// of its own (1 unit, the owner's decision of 2026-12-10) and a requirement of the ready track, so a student without a passing grade in
 // it has no full certificate. It is no longer a «done / not done» school item. Social involvement stays one (it is «حصل / لم يحصل»).
 // Subject and questionnaire names are the workbook's own (Hebrew); they are data, shown as they are.
 import type { QuestionnaireKind, QuestionnaireRule, RuleSet, SubjectRule } from "./engine/rules";
@@ -148,7 +148,7 @@ export const SEED_RULE_SET: RuleSet = Object.freeze({
     subject("general.a", "השכלה כללית א'", null, ["general.a", 1000]),
     subject("general.b", "השכלה כללית ב'", null, ["general.b", 1000]),
     subject("sciences.intro", "מבוא למדעים", null, ["sciences.intro", 1000]),
-    withMain("041083", subject("physicalEducation", "חינוך גופני", 0, ["pe.school", 1000]))
+    withMain("041083", subject("physicalEducation", "חינוך גופני", 1, ["pe.school", 1000]))
   ],
   // BGR14.1 (owner, 2026-12-07, design record §28.5): ONE ready track — a requirement for each compulsory subject and one for the
   // major. The brief's certificate (5.4) checks the track's requirements; a subject outside them only adds units, so without this a

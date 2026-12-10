@@ -90,7 +90,7 @@ describe("the student's card: «حالة الشهادة» leads to what is missi
     await waitFor(() => expect(document.activeElement).toBe(within(form).getByLabelText("علامة الامتحان")));
   });
 
-  it("physical education (041083) is a graded subject the ready track asks for; it adds no units", async () => {
+  it("physical education (041083) is a graded subject the ready track asks for, of 1 unit", async () => {
     await plan("s101", "main", ["history"], 0);
     await openCard();
     const planBox = screen.getByRole("heading", { name: "المسار والمواد" }).closest("details") as HTMLDetailsElement;
@@ -107,14 +107,14 @@ describe("the student's card: «حالة الشهادة» leads to what is missi
     expect(await screen.findByText("حُفظ المسار والمواد.")).toBeTruthy();
     expect(record("s101").plan.subjects).toEqual(["history", "physicalEducation"]);
     const block = await screen.findByRole("heading", { level: 4, name: /^חינוך גופני/ });
-    expect(block.textContent).toContain("بلا وحدات");
+    expect(block.textContent).toContain("1 وحدات");
     fireEvent.click(screen.getByRole("button", { name: "إدخال علامة في «חינוך גופני»" }));
     const form = screen.getByRole("form", { name: "محاولة جديدة في «חינוך גופני»" });
     fireEvent.change(within(form).getByLabelText("علامة الامتحان"), { target: { value: "90" } });
     fireEvent.click(within(form).getByRole("button", { name: "حفظ المحاولة" }));
     expect(await screen.findByText("حُفظت العلامة.")).toBeTruthy();
     await waitFor(() => expect(statusPanel().textContent).not.toContain("التربية البدنية"));
-    expect(statusPanel().textContent).toContain("الوحدات: 0 من 21");                            // passed, and still no unit
+    expect(statusPanel().textContent).toContain("الوحدات: 1 من 21");                            // passed: its 1 unit is earned
   });
 });
 

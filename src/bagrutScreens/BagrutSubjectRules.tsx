@@ -103,7 +103,7 @@ export default function BagrutSubjectRules({ rules, change }: Props) {
           ];
           return (
             <details key={s.subjectId} className="eb-bg-subject-rule">
-              <summary><bdi>{name}</bdi> · {s.units === null ? "الوحدات غير محدَّدة" : s.units === 0 ? "بلا وحدات" : s.units + " وحدات"}{s.mainCode ? <> · <bdi dir="ltr">{s.mainCode}</bdi></> : null} · <span className={sum === PERMILLE ? "" : "eb-bg-cell is-fail"}>{weightText(sum)}</span></summary>
+              <summary><bdi>{name}</bdi> · {s.units === null ? "الوحدات غير محدَّدة" : s.units + " وحدات"}{s.mainCode ? <> · <bdi dir="ltr">{s.mainCode}</bdi></> : null} · <span className={sum === PERMILLE ? "" : "eb-bg-cell is-fail"}>{weightText(sum)}</span></summary>
               <div className="eb-bg-scroll" role="region" aria-label={"توزيع «" + name + "»"} tabIndex={0}>
                 <table className="eb-bg-table is-rules">
                   <thead><tr><th scope="col">اسم الموضوع</th><th scope="col">النموذج الرئيسي</th><th scope="col">رقم النموذج الفرعي</th><th scope="col">مجين</th><th scope="col">بجروت</th><th scope="col">نسبته من الموضوع</th><th scope="col">عدد الوحدات الكلي</th><th scope="col"><span className="eb-visually-hidden">إجراء</span></th></tr></thead>

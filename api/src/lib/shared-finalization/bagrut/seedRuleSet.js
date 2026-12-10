@@ -109,7 +109,7 @@ exports.SEED_RULE_SET = Object.freeze({
         subject("general.a", "השכלה כללית א'", null, ["general.a", 1000]),
         subject("general.b", "השכלה כללית ב'", null, ["general.b", 1000]),
         subject("sciences.intro", "מבוא למדעים", null, ["sciences.intro", 1000]),
-        withMain("041083", subject("physicalEducation", "חינוך גופני", 0, ["pe.school", 1000]))
+        withMain("041083", subject("physicalEducation", "חינוך גופני", 1, ["pe.school", 1000]))
     ],
     tracks: [{
             trackId: "main", labels: { he: "מקצועות חובה ומגמה", ar: "المواضيع الإلزامية والتخصّص" },

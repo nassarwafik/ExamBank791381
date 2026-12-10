@@ -16,7 +16,7 @@ import type { BagrutStudent } from "./bagrutApi";
 import { fx, request, routeFetch, storedRecord, type Json, type Platform } from "./testing/bagrutServer";
 
 const SEED = compileRuleSet(SEED_RULE_SET);
-// owner request 2026-12-09: physical education is a graded requirement of the ready track (0 units)
+// owner request 2026-12-09/10: physical education is a graded requirement of the ready track (1 unit)
 const PLAN = ["history", "civics", "heritage", "hebrew", "english5", "math4", "arabic3", "ict", "ict.project", "physicalEducation"];
 const ITEMS = SEED_RULE_SET.eligibility.schoolItems.map(i => i.itemId);
 /** Every questionnaire of the plan graded `grade`, except those of `subject` (graded `other`, or left out when null). */
@@ -40,7 +40,7 @@ describe("BGR14.1 the ready track of the base weights", () => {
     expect([open.status, open.reasons]).toEqual(["missing", [{ kind: "slotOpen", slotId: "history", subjectId: "history" }]]);
     // a failed subject OUTSIDE the requirements (the ICT project) still only costs its units
     const project = status(grades(80, "ict.project", 40));
-    expect([project.status, project.units.earned]).toEqual(["eligible", 25]);                    // 2+2+1+3+5+4+3+5, the project not counted
+    expect([project.status, project.units.earned]).toEqual(["eligible", 26]);                    // 2+2+1+3+5+4+3+5+1 (physical education), the project not counted
   });
 
   it("BGR17 — «מורשת ודת» is a requirement: failed → impossible, named; not taken → missing, named; passed → eligible", () => {

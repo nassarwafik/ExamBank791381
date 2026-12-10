@@ -49,7 +49,7 @@ function makeStudent(id: string, i: number): Student {
   const profile = i < PROFILES.length ? PROFILES[i] : pick(PROFILES);
   const subjects = ["history", "civics", "heritage", "hebrew", pick(["english3", "english4", "english5"]), pick(["math3", "math4", "math5"]), pick(["arabic3", "arabic5"]), ...MAJORS[i % MAJORS.length]];
   const ops: Op[] = [];
-  // owner request 2026-12-09: physical education is a graded requirement of the ready track (0 units). It is added AFTER the random
+  // owner request 2026-12-09/10: physical education is a graded requirement of the ready track (1 unit). It is added AFTER the random
   // draws, passed, so the class the generator makes is the same as before it.
   const withPe = (): Student => ({ id, subjects: [...subjects, "physicalEducation"], ops: profile === "empty" ? ops : [...ops, { questionnaire: "pe.school", status: "graded", exam: 90, magen: null }], profile });
   if (profile === "empty") return withPe();

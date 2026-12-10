@@ -106,7 +106,7 @@ function validateRuleSet(input) {
                 err("LABELS", p + ".labels");
             if (s.units === null)
                 out.push({ severity: "unconfirmed", code: "UNITS_NOT_SET", path: p + ".units" });
-            else if (!isInt(s.units, 0, 10))
+            else if (!isInt(s.units, 1, 10))
                 err("UNITS", p + ".units");
             if (!Array.isArray(s.components) || !s.components.length) {
                 err("NO_COMPONENTS", p + ".components");
