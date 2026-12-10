@@ -64,6 +64,7 @@ window.addEventListener("message", e => {
   }
   if (m.type === "result" && pending.has(m.id)) { pending.get(m.id)(m.result); pending.delete(m.id); }
 });
+window.labCheck = (source, library) => new Promise(res => { const id = "c" + (++n); pending.set(id, res); frame.contentWindow.postMessage({ type: "check", id, source, library }, "*"); });   // L1
 window.labRun = (source, stdin, library, fresh) => new Promise(res => { const id = "r" + (++n); pending.set(id, res); frame.contentWindow.postMessage({ type: "run", id, source, stdin, library, ...(fresh ? { fresh: true } : {}) }, "*"); });
 </script>`;
 const server = http.createServer((req, res) => {
@@ -234,6 +235,31 @@ for (const p of PROGRAMS) {
   const ok = p.check(r);
   expect(ok, "program «" + p.name + "»: " + JSON.stringify({ status: r.status, stdout: r.stdout, stderr: String(r.stderr).slice(0, 300) }));
   results.push({ name: p.name, ok, status: r.status, compileMs: r.compileMs, runMs: r.runMs, wallMs });
+}
+// L1 (docs/enterprise-csharp-lab-live-plan.md §2) — «check»: the compile errors while writing. Compiled as a run is, NEVER run: a program
+// that would print prints nothing, an endless loop answers at once (a run of it would time out), and the error is at the writer's line.
+// The time of a check is reported (the editor checks 600 ms after the last keystroke).
+const BIG = "class P\n{\n" + Array.from({ length: 120 }, (_, i) => "    static int F" + i + "(int x)\n    {\n        int s = 0;\n        for (int k = 0; k < x; k++) s += k * " + i + ";\n        return s;\n    }\n").join("") + "    static void Main() { Console.WriteLine(F1(3)); }\n}\n";
+const CHECKS = [
+  { name: "check: a compile error, at the writer's line", source: "class P\n{\n    static void Main()\n    {\n        int x = 1\n    }\n}\n",
+    ok: r => r.status === "compile-error" && /Program\.cs\(5,\d+\): error CS1002/.test(r.stderr) && r.stdout === "" },
+  { name: "check: a correct program is not run (no output)", source: 'class P { static void Main() { Console.WriteLine("ran"); } }',
+    ok: r => r.status === "success" && r.stdout === "" && r.stderr === "" },
+  { name: "check: an endless loop is answered at once (never run)", source: "class P { static void Main() { while (true) { } } }",
+    ok: (r, ms) => r.status === "success" && ms < 5000 },
+  { name: "check: with the book's classes", source: "static void Main()\n{\n    Stack<int> s = new Stack<int>();\n    s.Push(1);\n    Console.WriteLine(s.Top());\n}", courseId: "899271d",
+    ok: r => r.status === "success" },
+  { name: "check: a large program (" + Math.round(BIG.length / 1024) + " KB)", source: BIG, ok: r => r.status === "success" },
+];
+for (const c of CHECKS) {
+  const t0 = Date.now();
+  let r;
+  try { r = await page.evaluate(([s, l]) => window.labCheck(s, l), [c.source, c.courseId === "899271d" ? BOOK : ""]); }
+  catch (e) { r = { status: "threw", stdout: "", stderr: String(e), compileMs: 0, runMs: 0 }; }
+  const wallMs = Date.now() - t0;
+  const ok = c.ok(r, wallMs);
+  expect(ok, "«" + c.name + "»: " + JSON.stringify({ status: r.status, stdout: r.stdout, stderr: String(r.stderr).slice(0, 300) }));
+  results.push({ name: c.name, ok, status: r.status, compileMs: r.compileMs, runMs: r.runMs, wallMs });
 }
 await new Promise(r => setTimeout(r, 2000));      // time for a request the program started to arrive, if it could
 expect(probeHits === 0, "a program reached the network from the lab worker (" + probeHits + " request(s) to /csharp-lab/__probe)");
