@@ -271,10 +271,46 @@ describe("17F-C1 source guards — lazy boundary, no CDN, no completion contribu
   const srcFiles = (fs.readdirSync(root, { recursive: true }) as string[]).filter(f => /\.(ts|tsx)$/.test(f) && !/\.test\.tsx?$/.test(f) && !f.endsWith(".d.ts"));
   it("ED26 / M9 only the Monaco engine module imports monaco-editor; CodingEditor reaches it ONLY through a dynamic import() in the engine loader", () => {
     const importers = srcFiles.filter(f => /from\s+["']monaco-editor|import\s+["']monaco-editor/.test(read(f)));
-    expect(importers).toEqual(["coding/editor/monacoEngine.ts"]);
+    // L4 (docs/enterprise-csharp-lab-live-plan.md §3, owner decisions 2026-12-10): the C# studio's own engine is the ONE other
+    // importer — it adds the suggest list and nothing else, and no module of an exam's coding question can reach it (below).
+    // (its baseline module reads Monaco's contribution registry only, so the studio engine can give its own contributions to its own
+    // editors alone — imported by the studio engine only, below)
+    expect(importers).toEqual(["coding/editor/monacoEngine.ts", "coding/editor/monacoStudioBaseline.ts", "coding/editor/monacoStudioEngine.ts"]);
     expect(read("coding/CodingEditor.tsx")).not.toMatch(/monaco/i);
     expect(read("coding/editor/editorEngine.ts")).toMatch(/import\(\s*["']\.\/monacoEngine["']\s*\)/);
     expect(read("coding/editor/editorEngine.ts")).not.toMatch(/^import .*monacoEngine/m);
+    expect(read("coding/editor/editorEngine.ts")).not.toMatch(/(?:from\s*|import\s*\(?\s*)["'][^"']*(?:monacoStudioEngine|studioEngineLoader)["']/);
+  });
+  it("L4 the studio engine adds ONLY the suggest contribution; it is reached only through the studio's own loader, which nothing under coding/ imports", () => {
+    const studio = read("coding/editor/monacoStudioEngine.ts");
+    const specifiers = [...studio.matchAll(/(?:from\s+|import\s+)["']([^"']+)["']/g)].map(m => m[1]).sort();
+    // the suggest contribution, and the one service it needs given to the studio's editors only (its memory of chosen names: a page
+    // whose first editor was an exam's set Monaco's services up without it) — services and the editor class, no other contribution
+    expect(specifiers).toEqual(["./monacoAdapter", "./monacoEngine", "./monacoStudioBaseline", "monaco-editor/editor/contrib/suggest/browser/suggestController.js", "monaco-editor/editor/editor.api.js",
+      "monaco-editor/editor/contrib/suggest/browser/suggestMemory.js", "monaco-editor/editor/standalone/browser/standaloneServices.js", "monaco-editor/editor/standalone/browser/standaloneCodeEditor.js",
+      "monaco-editor/platform/instantiation/common/serviceCollection.js", "monaco-editor/platform/instantiation/common/descriptors.js"].sort());
+    // the exam's contributions are read AFTER the exam's engine and BEFORE the suggest module, so what the suggest module adds is
+    // known exactly; it is taken out of Monaco's global list at once and given back only while a studio editor is being made
+    const at = (spec: string) => studio.indexOf(`"${spec}"`);
+    expect(at("./monacoEngine")).toBeLessThan(at("./monacoStudioBaseline"));
+    expect(at("./monacoStudioBaseline")).toBeLessThan(at("monaco-editor/editor/contrib/suggest/browser/suggestController.js"));
+    expect(read("coding/editor/monacoStudioBaseline.ts").match(/^import .*$/gm)).toEqual(['import { Registry } from "monaco-editor/platform/registry/common/platform.js";']);
+    expect(srcFiles.filter(f => /["']\.\/monacoStudioBaseline["']/.test(read(f)))).toEqual(["coding/editor/monacoStudioEngine.ts"]);
+    expect(studio).toMatch(/for \(const c of STUDIO_ONLY_CONTRIBUTIONS\) editorContributions\.splice\(/);
+    expect(studio).toMatch(/editorContributions\.push\(\.\.\.STUDIO_ONLY_CONTRIBUTIONS\);\s*try \{ return studioServices\.createInstance\(StandaloneEditor, host, options\); \}\s*finally \{/);
+    expect(studio).toMatch(/createChild\(new ServiceCollection\(\[ISuggestMemoryService, new SyncDescriptor\(SuggestMemoryService\)\]\)\)/);
+    for (const forbidden of ["contrib/parameterHints", "contrib/inlineCompletions", "contrib/hover", "contrib/codeAction", "contrib/rename", "contrib/gotoSymbol", "quickAccess", "editor.main", "editor.all"]) {
+      expect(studio, forbidden).not.toContain(forbidden);
+    }
+    expect(studio).toMatch(/completion:\s*true/);
+    expect(read("coding/editor/monacoEngine.ts")).not.toMatch(/completion:\s*true/);
+    const imports = (f: string, name: string) => new RegExp(`(?:from\\s*|import\\s*\\(?\\s*)["'][^"']*\\/${name}["']`).test(read(f));
+    const studioImporters = srcFiles.filter(f => imports(f, "monacoStudioEngine"));
+    expect(studioImporters).toEqual(["studentTools/studioEngineLoader.ts"]);
+    expect(read("studentTools/studioEngineLoader.ts")).toMatch(/import\(\s*["']\.\.\/coding\/editor\/monacoStudioEngine["']\s*\)/);
+    expect(read("studentTools/studioEngineLoader.ts")).not.toMatch(/^import(?!\s+type)/m);
+    const loaderImporters = srcFiles.filter(f => imports(f, "studioEngineLoader"));
+    expect(loaderImporters).toEqual(["studentTools/CSharpEditorTool.tsx"]);
   });
   it("ED11–ED19 (defence in depth) the engine module never imports a Monaco contribution that could offer solution assistance", () => {
     const src = read("coding/editor/monacoEngine.ts");
@@ -286,7 +322,7 @@ describe("17F-C1 source guards — lazy boundary, no CDN, no completion contribu
     }
   });
   it("ED34 / M14 editor assets are our own: no http(s) / CDN reference in the editor modules; the worker is a bundled ?worker module", () => {
-    for (const f of ["coding/editor/monacoEngine.ts", "coding/editor/monacoAdapter.ts", "coding/editor/editorEngine.ts", "coding/editor/editorOptions.ts", "coding/CodingEditor.tsx"]) {
+    for (const f of ["coding/editor/monacoEngine.ts", "coding/editor/monacoStudioEngine.ts", "studentTools/studioEngineLoader.ts", "coding/editor/completion.ts", "coding/editor/monacoAdapter.ts", "coding/editor/editorEngine.ts", "coding/editor/editorOptions.ts", "coding/CodingEditor.tsx"]) {
       const src = read(f).replace(/\/\/.*$/gm, "");
       expect(src, f).not.toMatch(/https?:\/\//);
       expect(src, f).not.toMatch(/cdn|unpkg|jsdelivr/i);

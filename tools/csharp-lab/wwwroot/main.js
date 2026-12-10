@@ -8,6 +8,8 @@
 //     docs/enterprise-csharp-lab-live-plan.md §4: the interactive console by replay — «awaiting-input» where the program asks for a
 //     line not typed yet). A runtime is REPLACED after REPLAY_LIMIT of them (a fresh one for the next), so the programs each replay
 //     loads never pile up in its memory, whatever the runtime does with an unloaded load context.
+//   ← { type: "complete", id, source, library, options }  → { type: "result", id, result: { status, items } }   (L4,
+//     docs/enterprise-csharp-lab-live-plan.md §3: completion in the C# studio — the names at a place; compiled and read, never run)
 //   ← { type: "cancel", id }  (CE1, docs/enterprise-csharp-editor-review-ce.md §11) the asker gave up on that run: if it is running, its
 //     runtime is terminated at once (the next run starts a fresh one) — if it is still waiting for the runtime to start, the program
 //     is simply never given to it; if it is queued, it leaves the queue; any other id (a run already answered) changes nothing.
@@ -178,9 +180,9 @@ window.addEventListener("message", event => {
     return;
   }
   if (m.type === "cancel") { if (typeof m.id === "string") cancel(m.id); return; }
-  if ((m.type !== "run" && m.type !== "trace" && m.type !== "columns" && m.type !== "check" && m.type !== "interactive") || typeof m.id !== "string" || typeof m.source !== "string") return;   // L1: «check»; L3: «interactive»
+  if ((m.type !== "run" && m.type !== "trace" && m.type !== "columns" && m.type !== "check" && m.type !== "interactive" && m.type !== "complete") || typeof m.id !== "string" || typeof m.source !== "string") return;   // L1: «check»; L3: «interactive»; L4: «complete»
   queue.push({ kind: m.type, id: m.id, source: m.source, stdin: typeof m.stdin === "string" ? m.stdin : "", library: typeof m.library === "string" ? m.library : "",
-    options: (m.type === "trace" || m.type === "columns") && typeof m.options === "string" ? m.options : "", fresh: m.fresh === true });
+    options: (m.type === "trace" || m.type === "columns" || m.type === "complete") && typeof m.options === "string" ? m.options : "", fresh: m.fresh === true });
   pump();
 });
 window.parent.postMessage({ type: "lab-ready" }, "*");

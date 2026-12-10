@@ -4,6 +4,8 @@
 //   ← { type: "check", id, source, library }: L1 — the compile errors only; the program is never emitted, loaded or run (Lab.Check)
 //   ← { type: "interactive", id, source, stdin, library }: L3 — a run that stops where the program asks for a line not yet typed
 //     (status «awaiting-input»; Lab.Interactive), with `memoryBytes`: the runtime's memory after it (measured by smoke.mjs)
+//   ← { type: "complete", id, source, library, options: {"line","column"} }: L4 — the names the compiler sees at that place
+//     (Lab.Complete); the program is compiled and read, never run
 //   fatal: the runtime itself is gone (it ended itself): the lab terminates this worker and starts a fresh one for the next run.
 // The runtime's binary resources (the .wasm runtime and assemblies) are asked from the lab page, which asks the teacher's page:
 //   → { type: "fetch", id, name }   ← { type: "fetched", id, buffer | error }
@@ -67,13 +69,21 @@ function seal() {
 // says so («fatal») and the lab replaces this worker before the next run.
 const ENDED = /terminated with exit|call stack|stack overflow|too much recursion/i;
 
+/** L4: the place asked for, as whole numbers (anything else: no place, no names). */
+function complete(m) {
+  let place = {};
+  try { place = JSON.parse(String(m.options ?? "")) || {}; } catch { place = {}; }
+  const line = Number.isInteger(place.line) ? place.line : 0, column = Number.isInteger(place.column) ? place.column : 0;
+  return exports.Lab.Complete(String(m.source ?? ""), String(m.library ?? ""), line, column);
+}
+
 const started = performance.now();
 const runtime = await dotnet.withResourceLoader(loader).create();
 const exports = await runtime.getAssemblyExports(runtime.getConfig().mainAssemblyName);
 seal();
 self.addEventListener("message", event => {
   const m = event.data || {};
-  if (m.type !== "run" && m.type !== "trace" && m.type !== "columns" && m.type !== "check" && m.type !== "interactive") return;
+  if (m.type !== "run" && m.type !== "trace" && m.type !== "columns" && m.type !== "check" && m.type !== "interactive" && m.type !== "complete") return;
   let result, fatal = false;
   try {
     result = JSON.parse(m.type === "trace"
@@ -84,6 +94,8 @@ self.addEventListener("message", event => {
       : m.type === "check" ? exports.Lab.Check(String(m.source ?? ""), String(m.library ?? ""))
       // L3 (docs/enterprise-csharp-lab-live-plan.md §4): the interactive console, by replay
       : m.type === "interactive" ? exports.Lab.Interactive(String(m.source ?? ""), String(m.stdin ?? ""), String(m.library ?? ""))
+      // L4 (docs/enterprise-csharp-lab-live-plan.md §3): completion — compiled and read, never run
+      : m.type === "complete" ? complete(m)
       : exports.Lab.Run(String(m.source ?? ""), String(m.stdin ?? ""), String(m.library ?? "")));
   }
   catch (e) {

@@ -123,6 +123,26 @@ export const EDITOR_BASE_OPTIONS = deepFreeze({
  *  breakpoints: the glyph margin they sit in. Nothing of assistance; never applied in an exam (no `onToggleLine` there). */
 export const EDITOR_LINE_MARKS_OPTIONS = deepFreeze({ glyphMargin: true });
 
+/** L4 (docs/enterprise-csharp-lab-live-plan.md §3; owner decisions 2026-12-10) — the C# STUDIO's completion, NEVER an exam's: the
+ *  list after «.» and on Ctrl+Space, of the names the on-device compiler sees (monacoStudioEngine.ts, given a completer). Names only:
+ *  no words harvested from the text, no snippets, no ghost text, no signature help, no hover; Tab still indents. Every other key of
+ *  EDITOR_ASSISTANCE_OFF stays as it is. */
+export const EDITOR_STUDIO_COMPLETION_ON = deepFreeze({
+  quickSuggestions: false,                 // not while typing a word: after «.» or on Ctrl+Space
+  suggestOnTriggerCharacters: true,
+  wordBasedSuggestions: "off",
+  snippetSuggestions: "none",
+  tabCompletion: "off",
+  acceptSuggestionOnEnter: "on",
+  acceptSuggestionOnCommitCharacter: false,
+  suggest: { showWords: false, showSnippets: false, preview: false, showInlineDetails: true, showIcons: true, filterGraceful: true, showStatusBar: false, shareSuggestSelections: false,
+    showMethods: true, showFunctions: true, showClasses: true, showVariables: true, showKeywords: false, showFields: true, showModules: true, showProperties: true, showConstructors: false,
+    showInterfaces: true, showEnums: true, showEnumMembers: true, showTypeParameters: true, showValues: false, showConstants: true, showColors: false, showFiles: false, showFolders: false,
+    showEvents: true, showOperators: false, showUnits: false, showStructs: true, showReferences: false, showUsers: false, showIssues: false, showDeprecated: true }
+});
+/** L4 — the same keys back to the exam's values (the «عرض» switch off): exactly EDITOR_ASSISTANCE_OFF's. */
+export const EDITOR_STUDIO_COMPLETION_OFF = deepFreeze(Object.fromEntries(Object.keys(EDITOR_STUDIO_COMPLETION_ON).map(k => [k, (EDITOR_ASSISTANCE_OFF as Record<string, unknown>)[k]])));
+
 /** The SmartAssess light syntax theme: `vs` base, the application's own ink / blue / green palette, no VS Code branding. */
 export const SMARTASSESS_EDITOR_THEME = deepFreeze({
   name: "smartassess-light",

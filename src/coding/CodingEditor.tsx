@@ -1,7 +1,8 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type RefObject } from "react";
 import { codingLanguage, utf8ByteLength } from "../codingQuestion";
 import { offsetOf } from "./compilerMessages";
-import { getEditorEngineLoader, type EditorEngine, type EditorEngineHandle } from "./editor/editorEngine";
+import { getEditorEngineLoader, type EditorEngine, type EditorEngineHandle, type EditorEngineLoader } from "./editor/editorEngine";
+import type { Completer } from "./editor/completion";
 import { editorLanguageMode } from "./editor/editorOptions";
 import { DEFAULT_EDITOR_PREFERENCES, lineHeightFor, type EditorPreferences } from "./workspace/editorPreferences";
 import "./coding.css";
@@ -39,7 +40,10 @@ export type EditorPlace = { line: number; column: number };
 type Props = { value: string; onChange: (next: string) => void; language: string; label: string; readOnly?: boolean; maxBytes?: number; minRows?: number; preferences?: EditorPreferences; layout?: "auto" | "fill";
   onRun?: (kind: "run" | "trace") => void; lineMarks?: LineMarks; errors?: readonly EditorPlace[]; reveal?: EditorPlace & { id: number };
   /** CE11 (docs/enterprise-csharp-editor-review-ce.md §21) — the C# studio's status bar only: where the caret is (1-based), as it moves. */
-  onCursor?: (place: EditorPlace) => void };
+  onCursor?: (place: EditorPlace) => void;
+  /** L4 (docs/enterprise-csharp-lab-live-plan.md §3) — the C# studio only, never an exam: its own engine (the one with completion),
+   *  read once at mount, and the names it offers (null: none). The native editor never completes. */
+  engineLoader?: EditorEngineLoader; complete?: Completer | null };
 const OPENERS = /[:{([]\s*$/;
 const MAX_ROWS = 30, RICH_PADDING = 20;
 /** The loading row appears only when the engine chunk is genuinely slow (a cached chunk resolves long before this). */
@@ -63,7 +67,7 @@ type EngineState = { status: "native" } | { status: "rich"; engine: EditorEngine
 const stopEscape = (e: KeyboardEvent) => { if (e.key === "Escape") e.stopPropagation(); };
 
 export default function CodingEditor(props: Props) {
-  const [loader] = useState(() => getEditorEngineLoader());
+  const [loader] = useState(() => getEditorEngineLoader(props.engineLoader));
   const [state, setState] = useState<EngineState>({ status: "native" });
   const [slow, setSlow] = useState(false);
   const nativeInput = useRef<HTMLTextAreaElement>(null);
@@ -116,7 +120,7 @@ function EditorMeta({ hintId, hint, bytes, maxBytes, refused, engineStatus }: { 
 
 // ——— the professional editor: React owns the value, the engine handle owns the DOM ———————————————————————————————————————
 type RichProps = Props & { engine: EditorEngine; handover: Handover; onCreateFailure: (error: unknown, handover: Handover) => void; onRuntimeFailure: (error: unknown, restore: Handover, cleanupErrors: unknown[]) => void };
-function RichCodingEditor({ engine, handover, onCreateFailure, onRuntimeFailure, value, onChange, language, label, readOnly = false, maxBytes, minRows = 8, preferences = DEFAULT_EDITOR_PREFERENCES, layout = "auto", onRun, lineMarks, errors, reveal, onCursor }: RichProps) {
+function RichCodingEditor({ engine, handover, onCreateFailure, onRuntimeFailure, value, onChange, language, label, readOnly = false, maxBytes, minRows = 8, preferences = DEFAULT_EDITOR_PREFERENCES, layout = "auto", onRun, lineMarks, errors, reveal, onCursor, complete }: RichProps) {
   const host = useRef<HTMLDivElement>(null), handle = useRef<EditorEngineHandle | null>(null);
   const synced = useRef(value);                                                      // the last text both sides agree on
   const latest = useRef({ onChange, maxBytes, readOnly, onRuntimeFailure, onRun, lineMarks, onCursor });
@@ -126,7 +130,7 @@ function RichCodingEditor({ engine, handover, onCreateFailure, onRuntimeFailure,
   const unit = codingLanguage(language)?.indentUnit ?? "    ";
   const lines = useMemo(() => countLines(value), [value]);
   const bytes = useMemo(() => utf8ByteLength(value), [value]);
-  const initial = useRef({ language, label, readOnly, unit, handover, onCreateFailure, preferences, runs: !!onRun, marks: lineMarks, errors, cursor: !!onCursor });
+  const initial = useRef({ language, label, readOnly, unit, handover, onCreateFailure, preferences, runs: !!onRun, marks: lineMarks, errors, cursor: !!onCursor, complete });
 
   // Phase 18B — every post-creation engine call goes through here: a throw releases the engine (best effort, every error collected)
   // and hands the native editor the caret if the user was typing. One report, no rethrow, no second attempt in this mount.
@@ -174,6 +178,7 @@ function RichCodingEditor({ engine, handover, onCreateFailure, onRuntimeFailure,
     guard(x => x.setPreferences?.(start.preferences));
     if (start.marks) guard(x => x.setLineMarks?.(sortedLines(start.marks!.breakpoints), start.marks!.current));
     if (start.errors?.length) guard(x => x.setErrors?.(start.errors!));
+    if (start.complete) guard(x => x.setCompleter?.(start.complete!));   // L4
     if (start.handover) guard(x => { x.focus(); x.setCursorOffset(start.handover!.offset); });
     return () => {
       const live = handle.current;
@@ -192,6 +197,7 @@ function RichCodingEditor({ engine, handover, onCreateFailure, onRuntimeFailure,
   useSync(markKey, () => { if (lineMarks) guard(h => h.setLineMarks?.(sortedLines(lineMarks.breakpoints), lineMarks.current)); });
   const errorKey = errors ? errors.map(e => e.line + ":" + e.column).join(",") : "";
   useSync(errorKey, () => { if (errors) guard(h => h.setErrors?.(errors)); });   // CE2
+  useSync(complete, c => guard(h => h.setCompleter?.(c ?? null)));   // L4: the «عرض» switch
   useSync(reveal?.id, () => { if (reveal) guard(h => { h.focus(); h.setCursorOffset(offsetOf(synced.current, reveal.line, reveal.column)); }); });
 
   const rows = Math.max(minRows, Math.min(lines + 1, MAX_ROWS));
@@ -199,7 +205,7 @@ function RichCodingEditor({ engine, handover, onCreateFailure, onRuntimeFailure,
   return (
     <div className="cx-code-editor cx-code-editor--rich" dir="ltr" data-editor-engine={engine.kind} data-editor-layout={layout}>
       <div ref={host} className="cx-code-frame cx-code-rich" data-testid="code-rich-host" style={style} onKeyDown={stopEscape} />
-      <EditorMeta hintId={hintId} hint={readOnly ? READ_ONLY_HINT : RICH_HINT + extraHint(!!onRun, !!lineMarks)} bytes={bytes} maxBytes={maxBytes} refused={refused} />
+      <EditorMeta hintId={hintId} hint={readOnly ? READ_ONLY_HINT : RICH_HINT + extraHint(!!onRun, !!lineMarks) + (complete ? " Ctrl+Space للإكمال." : "")} bytes={bytes} maxBytes={maxBytes} refused={refused} />
     </div>
   );
 }

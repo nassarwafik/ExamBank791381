@@ -1,6 +1,7 @@
 import type { EditorEngine, EditorEngineCreateOptions, EditorEngineHandle } from "./editorEngine";
+import type { Completer, CompletionKind } from "./completion";
 import { MONACO_ENGINE_KIND } from "./editorEngine";
-import { EDITOR_LINE_MARKS_OPTIONS, SMARTASSESS_EDITOR_THEME, SMARTASSESS_EDITOR_THEME_DARK, editorCreateOptions, editorPreferenceOptions } from "./editorOptions";
+import { EDITOR_LINE_MARKS_OPTIONS, EDITOR_STUDIO_COMPLETION_OFF, EDITOR_STUDIO_COMPLETION_ON, SMARTASSESS_EDITOR_THEME, SMARTASSESS_EDITOR_THEME_DARK, editorCreateOptions, editorPreferenceOptions } from "./editorOptions";
 import { isDarkScheme } from "../../ui/themeColor";
 import { markEnd } from "../compilerMessages";
 
@@ -19,7 +20,8 @@ import { markEnd } from "../compilerMessages";
 type Position = { lineNumber: number; column: number };
 type Disposable = { dispose(): void };
 type ContentChange = { rangeOffset: number; rangeLength: number; text: string };
-export type MonacoModelLike = { getValue(): string; setValue(value: string): void; setEOL(eol: number): void; getPositionAt(offset: number): Position; getOffsetAt(position: Position): number; getLanguageId(): string; dispose(): void };
+export type MonacoModelLike = { getValue(): string; setValue(value: string): void; setEOL(eol: number): void; getPositionAt(offset: number): Position; getOffsetAt(position: Position): number; getLanguageId(): string; dispose(): void;
+  getWordUntilPosition?(position: Position): { word: string; startColumn: number; endColumn: number } };   // L4 — the studio's completion only
 export type MonacoEditorLike = {
   updateOptions(options: Record<string, unknown>): void;
   getModel(): MonacoModelLike | null;
@@ -52,7 +54,20 @@ export type MonacoLike = {
   };
   KeyCode: { Escape: number; Tab: number; Enter?: number; F9?: number };
   KeyMod?: { CtrlCmd: number; Shift: number };
+  /** L4 — used only by the C# studio's engine (created with `completion`); an exam's engine never touches it. */
+  languages?: {
+    registerCompletionItemProvider(language: string, provider: CompletionProviderLike): Disposable;
+    CompletionItemKind: Record<string, number>;
+  };
 };
+type CompletionProviderLike = {
+  triggerCharacters: string[];
+  provideCompletionItems(model: MonacoModelLike, position: Position): Promise<{ suggestions: Record<string, unknown>[] }>;
+};
+/** L4 — a name's kind as Monaco's list shows it (its icon). */
+const MONACO_KIND: Readonly<Record<CompletionKind, string>> = Object.freeze({ local: "Variable", parameter: "Variable", field: "Field", constant: "Constant", enumMember: "EnumMember",
+  property: "Property", event: "Event", method: "Method", typeParameter: "TypeParameter", class: "Class", struct: "Struct", interface: "Interface", enum: "Enum", delegate: "Function",
+  namespace: "Module", other: "Text" });
 let editors = 0;   // CE3: each editor's actions get their own ids
 
 const INPUT_SELECTOR = "textarea.inputarea, .native-edit-context";
@@ -68,8 +83,32 @@ export function editorThemeFor(host: Element): string {
   return isDarkScheme(host) ? SMARTASSESS_EDITOR_THEME_DARK.name : SMARTASSESS_EDITOR_THEME.name;
 }
 
-export function createMonacoEngine(monaco: MonacoLike): EditorEngine {
+/** `completion` — L4 (docs/enterprise-csharp-lab-live-plan.md §3): ONLY the C# studio's engine (monacoStudioEngine.ts, which also
+ *  loads Monaco's suggest contribution) is made with it; its editors then take a completer (setCompleter). The exam's engine
+ *  (monacoEngine.ts) is made without it: no provider is ever registered, no editor has setCompleter. */
+export function createMonacoEngine(monaco: MonacoLike, opts: { completion?: boolean } = {}): EditorEngine {
   let themed = false, themedDark = false;
+  // L4: one provider for C#, registered the first time a studio editor is given a completer; it answers ONLY for the models of the
+  // editors that hold one now (any other model on the page — another editor, an exam's — gets nothing).
+  const completers = new Map<MonacoModelLike, Completer>();
+  let provider: Disposable | null = null;
+  const ensureProvider = () => {
+    if (provider || !monaco.languages) return;
+    const languages = monaco.languages;
+    provider = languages.registerCompletionItemProvider("csharp", {
+      triggerCharacters: ["."],
+      async provideCompletionItems(model, position) {
+        const complete = completers.get(model);
+        if (!complete) return { suggestions: [] };
+        let entries: Awaited<ReturnType<Completer>> = null;
+        try { entries = await complete(position.lineNumber, position.column, model.getValue()); } catch { entries = null; }
+        if (!entries || completers.get(model) !== complete) return { suggestions: [] };
+        const word = model.getWordUntilPosition?.(position) ?? { word: "", startColumn: position.column, endColumn: position.column };
+        const range = { startLineNumber: position.lineNumber, endLineNumber: position.lineNumber, startColumn: word.startColumn, endColumn: word.endColumn };
+        return { suggestions: entries.map(e => ({ label: e.label, kind: languages.CompletionItemKind[MONACO_KIND[e.kind]] ?? languages.CompletionItemKind.Text, detail: e.detail, insertText: e.label, range })) };
+      },
+    });
+  };
   const ensureTheme = () => { if (!themed) { monaco.editor.defineTheme(SMARTASSESS_EDITOR_THEME.name, SMARTASSESS_EDITOR_THEME.data); themed = true; } };
   // UX-R18c — the dark theme is registered only the first time an editor sits on a dark ground (so the light path is unchanged).
   const themeFor = (host: HTMLElement) => {
@@ -130,10 +169,11 @@ export function createMonacoEngine(monaco: MonacoLike): EditorEngine {
         // is none), the on-screen hint describes the editor and the byte-limit refusal flags it invalid. Monaco rewrites some of
         // these on option changes / focus, so they are re-applied after every option update and restored by a MutationObserver.
         const input = () => host.querySelector<HTMLElement>(INPUT_SELECTOR);
+        let completing = false;   // L4: while the studio's completion is on, Monaco announces its own list (aria-autocomplete is its)
         const harden = () => {
           const el = input();
           if (!el) return;
-          for (const [name, expected] of INPUT_ANTI_ASSIST_ATTRIBUTES) if (el.getAttribute(name) !== expected) el.setAttribute(name, expected);
+          for (const [name, expected] of INPUT_ANTI_ASSIST_ATTRIBUTES) if (!(completing && name === "aria-autocomplete") && el.getAttribute(name) !== expected) el.setAttribute(name, expected);
           if (el.getAttribute("aria-describedby") !== o.describedBy) el.setAttribute("aria-describedby", o.describedBy);
           if (invalid) { if (el.getAttribute("aria-invalid") !== "true") el.setAttribute("aria-invalid", "true"); }
           else if (el.hasAttribute("aria-invalid")) el.removeAttribute("aria-invalid");
@@ -244,9 +284,18 @@ export function createMonacoEngine(monaco: MonacoLike): EditorEngine {
             ]);
             if (now !== null) created.revealLineInCenterIfOutsideViewport?.(now);
           },
+          // L4 — the C# studio's engine only: the names offered after «.» and on Ctrl+Space (null: none, the exam's values back)
+          ...(opts.completion ? {
+            setCompleter(completer: Completer | null) {
+              if (disposed) return;
+              if (completer) { ensureProvider(); completers.set(model, completer); completing = true; update({ ...EDITOR_STUDIO_COMPLETION_ON }); }
+              else { completers.delete(model); completing = false; update({ ...EDITOR_STUDIO_COMPLETION_OFF }); }
+            },
+          } : {}),
           dispose() {
             if (disposed) return;
             disposed = true;
+            completers.delete(model);
             release();
           }
         };

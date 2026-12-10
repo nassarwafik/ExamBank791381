@@ -9,6 +9,7 @@
 // Monaco-specific leaks into callers (CodingResponse, CodingQuestionEditor). Tests inject a fake engine through
 // setEditorEngineLoader(); production only ever uses the default loader.
 import type { EditorPreferences } from "../workspace/editorPreferences";
+import type { Completer } from "./completion";
 
 export type EditorEngineHandle = {
   /** The engine's current source text (always equal to the last accepted value or the last setValue()). */
@@ -35,6 +36,9 @@ export type EditorEngineHandle = {
    *  errors (1-based line / column), marked in the text (a wavy line under the word there) and on the line number. [] clears them.
    *  Presentation only. An exam's editor is never given any. */
   setErrors?(errors: readonly { line: number; column: number }[]): void;
+  /** L4 (docs/enterprise-csharp-lab-live-plan.md §3) — the C# STUDIO's engine only (monacoStudioEngine.ts; never an exam's): the
+   *  names offered after «.» and on Ctrl+Space, or null to offer none (the «عرض» switch off). Absent: this engine never completes. */
+  setCompleter?(completer: Completer | null): void;
   dispose(): void;
 };
 export type EditorEngineCreateOptions = {
@@ -92,10 +96,12 @@ export function richEditorAvailable(env: RichEditorEnvironment = {}): boolean {
 const defaultLoader: EditorEngineLoader = () => import("./monacoEngine").then(m => m.monacoEngine);
 let override: EditorEngineLoader | null | undefined;
 
-/** The loader to use now, or null when this environment keeps the native editor. */
-export function getEditorEngineLoader(): EditorEngineLoader | null {
+/** The loader to use now, or null when this environment keeps the native editor. `own`: L4 — the C# studio's own engine loader
+ *  (src/studentTools/studioEngineLoader.ts, the engine WITH completion), given only by the studio; every other editor, an exam's
+ *  above all, gets the default engine, which has none. */
+export function getEditorEngineLoader(own?: EditorEngineLoader): EditorEngineLoader | null {
   if (override !== undefined) return override;
-  return richEditorAvailable() ? defaultLoader : null;
+  return richEditorAvailable() ? own ?? defaultLoader : null;
 }
 /** Test seam: a fake engine loader, `null` (force native) or `undefined` (restore the default). */
 export function setEditorEngineLoader(loader: EditorEngineLoader | null | undefined): void { override = loader; }

@@ -3,6 +3,7 @@ import { bookCSharpRunner, CSharpToolRunError, type CSharpToolRunner, type Input
 import { readLabTrace, type LabTraceOptions, type LabTraceResult } from "./labTrace";
 import { readLabColumns, type LabColumnsResult } from "./traceTableSpec";
 import { readAt } from "./csharpConsole";
+import { COMPLETION_KINDS, type CompletionEntry, type CompletionKind } from "../coding/editor/completion";
 
 // On-device C# lab (docs/enterprise-teacher-csharp-lab-spike.md; AGENTS.md §1 «On-device C# lab») — PRACTICE runs of C# on the user's
 // own computer, on a DESKTOP only (isDesktopViewport): Roslyn on .NET WebAssembly, served at /csharp-lab/. Owner decisions, the only
@@ -222,6 +223,33 @@ export function readLabInteractive(answer: unknown): { result: ToolRunResult; wa
   return { result: { ...result, ...(input ? { input } : {}), ...(compileMs !== undefined ? { compileMs } : {}) }, waiting: waiting && result.status === "success", at };
 }
 
+/** L4 (docs/enterprise-csharp-lab-live-plan.md §3; owner decisions 2026-12-10) — COMPLETION in the C# studio: the names the compiler
+ *  sees at a place of the program (tools/csharp-lab/Lab.cs Complete; compiled and read, never run). Read strictly; null for anything
+ *  else. Same lab, isolation and time limit as a run. Practice only: never an exam, never grading. */
+export async function deviceCSharpComplete(source: string, library: string, line: number, column: number, signal?: AbortSignal): Promise<CompletionEntry[] | null> {
+  const l = ensureLab();
+  try { await l.ready; } catch { throw unavailable(); }
+  if (signal?.aborted) throw new CSharpToolRunError("ABORTED", "");
+  return readLabComplete(await post(l, { type: "complete", source, library, options: JSON.stringify({ line, column }) }, signal));
+}
+const COMPLETE_MAX = 300;
+const KINDS: ReadonlySet<string> = new Set(COMPLETION_KINDS);
+/** L4: a completion answer — { status: "success", items: [{ label, kind, detail }] } — or null. A label is a C# name (letters, digits,
+ *  `_`, at most 128); an item that is not exactly that is left out; at most 300. */
+export function readLabComplete(answer: unknown): CompletionEntry[] | null {
+  if (!answer || typeof answer !== "object" || Array.isArray(answer)) return null;
+  const o = answer as Record<string, unknown>;
+  if (o.status !== "success" || !Array.isArray(o.items)) return null;
+  const out: CompletionEntry[] = [];
+  for (const i of o.items.slice(0, COMPLETE_MAX)) {
+    if (!i || typeof i !== "object" || Array.isArray(i)) continue;
+    const { label, kind, detail } = i as Record<string, unknown>;
+    if (typeof label !== "string" || !/^@?[\p{L}_][\p{L}\p{N}_]{0,127}$/u.test(label) || typeof kind !== "string" || !KINDS.has(kind)) continue;
+    out.push({ label, kind: kind as CompletionKind, detail: typeof detail === "string" ? detail.slice(0, 200) : "" });
+  }
+  return out;
+}
+
 /** One message to the lab and its raw answer (time-out → unavailable; abort → ABORTED).
  *  CE1 (docs/enterprise-csharp-editor-review-ce.md §11): an abort also TELLS the lab ({ type: "cancel", id }) — a running program is
  *  stopped there at once and a queued one never runs, so the next run does not wait behind it (before CE1 the lab kept running it
@@ -316,6 +344,8 @@ export function bookDeviceRunner(courseId: string, headers: Record<string, strin
       async columns(source: string, signal?: AbortSignal, checks?: { method: string; text: string }[]) { return deviceCSharpColumns(source, await lib(), signal, checks); },   // V23, V24
       // L1: the errors while writing — where the visual run is (the teacher; a class whose teacher turned it on: owner decision 2026-12-10)
       async check(source: string, signal?: AbortSignal) { return deviceCSharpCheck(source, await lib(), signal); },
+      // L4: completion — where the visual run is (the teacher; a class whose teacher turned it on: owner decisions 2026-12-10)
+      async complete(source: string, line: number, column: number, signal?: AbortSignal) { return deviceCSharpComplete(source, await lib(), line, column, signal); },
     } : {}),
   };
 }
@@ -347,6 +377,7 @@ export function plainDeviceRunner(): CSharpToolRunner {
     columns: (source, signal, checks) => deviceCSharpColumns(source, "", signal, checks),   // V23, V24
     check: (source, signal) => deviceCSharpCheck(source, "", signal),   // L1
     interactive: (source, stdin, signal) => deviceCSharpInteractive(source, stdin, "", signal),   // L3
+    complete: (source, line, column, signal) => deviceCSharpComplete(source, "", line, column, signal),   // L4
   };
 }
 

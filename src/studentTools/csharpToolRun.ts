@@ -2,6 +2,7 @@ import type { CodeExecutionResult } from "../codingContract";
 import type { LabTraceOptions, LabTraceResult } from "./labTrace";
 import type { LabColumnsResult } from "./traceTableSpec";
 import type { ConsoleRun } from "./csharpConsole";
+import type { CompletionEntry } from "../coding/editor/completion";
 
 // Phase T14 — the transport of the tool bar's «محرر C#»: ONE run of the learner's code through POST /api/student-tools/csharp-run.
 // BOOKS ONLY (owner decision): the book reader creates it with its session auth; an exam page never does, so in an exam the editor is a
@@ -36,6 +37,10 @@ export type CSharpToolRunner = {
    *  then (the result's status is then "success"). `at`: how much it had printed when it read each line ([] when not known).
    *  Absent: no console (the server's Runner; the old input box only). Practice only. */
   interactive?(source: string, stdin: string, signal?: AbortSignal): Promise<{ result: ToolRunResult; waiting: boolean; at: number[] }>;
+  /** L4 (docs/enterprise-csharp-lab-live-plan.md §3) — on this device only, where the visual run is: the names the compiler sees at
+   *  a place of the program (1-based line and column of the program as run), for the studio's completion; null when the lab cannot
+   *  say. Compiled and read, never run. Absent: no completion. Practice only, never an exam. */
+  complete?(source: string, line: number, column: number, signal?: AbortSignal): Promise<CompletionEntry[] | null>;
   /** CE6 (docs/enterprise-csharp-editor-review-ce.md §15) — on this device only: how much of the lab's runtime this page has fetched
    *  (the first run downloads the compiler, ~10 MB; later runs, the browser's cache). Told at once, then on every change; returns
    *  the way to stop listening. Presentation only. */
