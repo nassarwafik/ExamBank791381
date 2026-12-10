@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from "react";
+import { useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import type { AutomataLabToolV1 } from "./studentToolsSpec";
 import { buildScene } from "../learning/activities/automatonScene";
 import { AutomatonPlayer } from "../learning/activities/AutomatonPlayer";
@@ -14,6 +14,7 @@ import SaveDrawing from "./SaveDrawing";
 import AutomataLabCanvas, { finePointer } from "./AutomataLabCanvas";
 import { PdaRows, TmRows } from "./AutomataLabRows";
 import { copyDraft } from "./automataLabHandoff";
+import { clampLabSplit, useLabStudioPrefs, LAB_SPLIT_MAX, LAB_SPLIT_MIN, type LabPanel } from "./automataLabStudioPrefs";
 import "../learning/activities/activities.css";
 import "../learning/activities/automatonDesign.css";
 import "./automataLab.css";
@@ -38,7 +39,22 @@ type Stamped<T> = { stamp: string; value: T };
 const shown = (w: string) => (w === "" ? "ε" : w);
 const FROM_ACTIVITY = "فُتحت هنا نسخة من آلتك في التمرين. ما تغيّره في المختبر لا يغيّر التمرين، والتحقق من الحل يبقى في التمرين.";
 
-export default function AutomataLabTool({ config, incoming }: { config: AutomataLabToolV1; incoming?: { draft: LabDraft; seq: number } }) {
+/** AUTO-S1 — the studio rail's icons (drawn here: no icon font, no image request). */
+const icon = (d: string) => <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>;
+const RAIL_ICONS: Record<LabPanel, ReactNode> = {
+  build: icon("M4 5h16M4 12h16M4 19h16M9 5v14M15 5v14"),
+  checks: icon("M5 12.5l4.5 4.5L19 7.5"),
+  batch: icon("M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"),
+  language: icon("M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4zM9 9h6M9 13h4"),
+  algos: icon("M6 6h4v4H6zM14 14h4v4h-4zM10 8h5a1 1 0 0 1 1 1v5M8 10v5a1 1 0 0 0 1 1h5"),
+  words: icon("M4 17l4-10 4 10M5.5 13.5h5M15 11.5a2.5 2.5 0 0 1 5 0V17M20 14.5c-3 0-5 .5-5 1.5s2 1.5 5 0"),
+};
+
+export default function AutomataLabTool({ config, incoming, full = false }: {
+  config: AutomataLabToolV1; incoming?: { draft: LabDraft; seq: number };
+  /** Phase E1 — the panel fills the screen («ملء الشاشة»): on a desktop the lab is laid out as a studio (AUTO-S1). */
+  full?: boolean;
+}) {
   const ids = useId().replace(/:/g, "");
   const kinds = config.kinds.length ? config.kinds : (["DFA"] as AutomatonKind[]);
   const accepted = (i?: { draft: LabDraft }) => !!i && kinds.includes(i.draft.kind);
@@ -52,6 +68,11 @@ export default function AutomataLabTool({ config, incoming }: { config: Automata
   const [lengthWanted, setLengthWanted] = useState(4);
   const [listing, setListing] = useState<Stamped<LanguageListing> | null>(null);
   const [shelf, setShelf] = useState<Shelf>([]);
+  // AUTO-S1 — the studio layout's own choices: the side panel and the divider (this device only), and which of the drawing's tabs shows
+  const [prefs, setPrefs] = useLabStudioPrefs();
+  const [stage, setStage] = useState<"edit" | "run">("edit");
+  const splitBox = useRef<HTMLDivElement>(null);
+  const sideBox = useRef<HTMLElement>(null);
   // AUTO-A7 — a new copy from a book activity (React's "adjusting state on a prop change" pattern: once per seq)
   if (incoming && incoming.seq !== seenIncoming) {
     setSeenIncoming(incoming.seq);
@@ -71,6 +92,7 @@ export default function AutomataLabTool({ config, incoming }: { config: Automata
   const layout = useMemo(() => (machine ? labLayout(machine, draft.layout) : null), [machine, draft.layout]);
   const scene = useMemo(() => (machine && layout ? buildScene(machine, layout, draft.bends) : null), [machine, layout, draft.bends]);
   const fine = useMemo(finePointer, []);
+  const studio = full && fine;   // AUTO-S1: a desktop in full screen; a phone, a tablet and the floating panel keep the stacked layout
   const batchNow = batch && batch.stamp === stamp ? batch.value : null;
   const listingNow = listing && listing.stamp === stamp ? listing.value : null;
   const isFa = draft.kind === "DFA" || draft.kind === "NFA";
@@ -108,7 +130,7 @@ export default function AutomataLabTool({ config, incoming }: { config: Automata
   const level = config.level;
   const showChecks = level !== "runOnly", showLanguage = level !== "runOnly", showExtras = level === undefined;
   const order = ["m", "s", "t", "c", "r", "b", ...(showLanguage ? ["l"] : []), ...(showExtras ? ["k", "g", "w"] : [])];
-  const num = (key: string) => (order.indexOf(key) + 1).toLocaleString("ar-EG") + ". ";
+  const num = (key: string) => (studio ? "" : (order.indexOf(key) + 1).toLocaleString("ar-EG") + ". ");   // the studio's panels are named on its rail
   const missing = missingArrows(draft);
   const nondet = draft.kind === "NFA" ? nondeterminism(draft) : [];
   const unreachable = machine ? unreachableStates(machine) : [];
@@ -118,6 +140,270 @@ export default function AutomataLabTool({ config, incoming }: { config: Automata
     for (const r of kind === "pda" ? draft.pda : draft.tm) { for (const c of [...r.write]) used.add(c); if ("top" in r) used.add(r.top); else used.add(r.read); }
     return [...used];
   };
+
+  // ——— the pieces both layouts place (AUTO-S1: the stacked layout below is exactly as before) ———
+  const sStates = (
+      <section className="learning-autodesign-section" aria-labelledby={ids + "-s"}>
+        <h3 id={ids + "-s"} className="learning-autodesign-heading">{num("s")}الحالات</h3>
+        <ul className="learning-autodesign-states">
+          {draft.states.map(q => (
+            <li key={q} className="learning-autodesign-staterow">
+              <span className="learning-autodesign-statename" dir="ltr">{q}</span>
+              {draft.labels[q] && <span className="stt-hint">({draft.labels[q]})</span>}
+              <label className="learning-autodesign-toggle">
+                <input type="radio" name={ids + "-start"} checked={draft.start === q} onChange={() => edit({ ...draft, start: q })} />
+                <span>بداية</span>
+              </label>
+              <label className="learning-autodesign-toggle">
+                <input type="checkbox" checked={draft.accept.includes(q)} onChange={() => edit({ ...draft, accept: draft.accept.includes(q) ? draft.accept.filter(s => s !== q) : [...draft.accept, q] })} />
+                <span>قبول</span>
+              </label>
+              <button type="button" className="learning-autodesign-btn is-quiet" onClick={() => edit(removeState(draft, q))} disabled={draft.states.length <= 1} aria-label={"احذف الحالة " + q}>حذف</button>
+            </li>
+          ))}
+        </ul>
+        <button type="button" className="stt-btn" onClick={() => edit(addState(draft))} disabled={draft.states.length >= MAX_STATES}>
+          إضافة حالة{draft.states.length >= MAX_STATES ? " (بلغت الحد " + MAX_STATES + ")" : ""}
+        </button>
+      </section>
+  );
+  const canvas = fine && machine && scene && layout ? <AutomataLabCanvas ids={ids} draft={draft} machine={machine} scene={scene} layout={layout} edit={edit} /> : null;
+  const canvasWaits = fine && !machine ? <p className="stt-hint">الرسم بالفأرة يعود حين تصبح الآلة جاهزة (انظر «الفحوص»).</p> : null;
+  const sTransitions = (
+      <section className="learning-autodesign-section" aria-labelledby={ids + "-t"}>
+        <h3 id={ids + "-t"} className="learning-autodesign-heading">{num("t")}الانتقالات</h3>
+        {!studio && canvas}
+        {!studio && canvasWaits}
+        {isFa ? <FaTable draft={draft} ids={ids} setCell={setCell} toggleCell={toggleCell} />
+          : draft.kind === "PDA" ? <PdaRows draft={draft} ids={ids} symbols={symbolsFor("pda")} set={setPda} remove={i => edit({ ...draft, pda: draft.pda.filter((_, k) => k !== i) })} add={addPda} />
+          : <TmRows draft={draft} ids={ids} symbols={symbolsFor("tm")} set={setTm} remove={i => edit({ ...draft, tm: draft.tm.filter((_, k) => k !== i) })} add={addTm} />}
+      </section>
+  );
+  const sChecks = (
+      <section className="learning-autodesign-section" aria-labelledby={ids + "-c"}>
+        <h3 id={ids + "-c"} className="learning-autodesign-heading">{num("c")}الفحوص</h3>
+        {checked.issues.length > 0 ? (
+          <div role="status">
+            <p className="stt-error">الآلة غير جاهزة بعد:</p>
+            <ul className="alab-list">{checked.issues.map((i, k) => <li key={k}>{i.text}</li>)}</ul>
+          </div>
+        ) : !showChecks ? <p className="stt-hint" role="status">✓ الآلة جاهزة للتشغيل.</p> : (
+          <ul className="alab-list" role="status">
+            {draft.kind === "DFA" && (missing.length === 0
+              ? <li>✓ الأوتومات كامل: سهم من كل حالة بكل رمز.</li>
+              : <li>
+                  الأوتومات غير كامل: {missing.length === 1 ? "ينقص سهم" : "تنقص " + missing.length + " أسهم"} —{" "}
+                  <span dir="ltr">{missing.slice(0, 6).map(m => "(" + m.state + ", " + m.symbol + ")").join(" ")}{missing.length > 6 ? " …" : ""}</span>.
+                  {" "}كلمة تصل إلى سهم ناقص تُرفض.{" "}
+                  <button type="button" className="stt-btn" onClick={() => edit(addTrapState(draft))} disabled={draft.states.length >= MAX_STATES}>أضف حالة مصيدة</button>
+                </li>)}
+            {draft.kind === "NFA" && (nondet.length
+              ? <li>الآلة غير حتمية: {nondet.slice(0, 4).join("؛ ")}{nondet.length > 4 ? " …" : ""}.</li>
+              : <li>لا ε ولا أكثر من سهم لحالة ورمز: الآلة حتمية فعليًا.</li>)}
+            {unreachable.length > 0 ? <li>حالات لا نصلها من البداية: <span dir="ltr">{unreachable.join("، ")}</span>.</li> : <li>✓ كل الحالات نصلها من البداية.</li>}
+            {machine && machine.accept.length === 0 && <li>لا حالة قبول: الآلة ترفض كل كلمة.</li>}
+          </ul>
+        )}
+      </section>
+  );
+  const sRun = (
+      <section className="learning-autodesign-section" aria-labelledby={ids + "-r"}>
+        <h3 id={ids + "-r"} className="learning-autodesign-heading">{num("r")}الرسم والتشغيل خطوة خطوة</h3>
+        {machine && scene
+          ? <div className="lab-drawing"><SaveDrawing fileName="machine" /><AutomatonPlayer key={stamp} machine={machine} scene={scene} words={[]} initialWord="" /></div>
+          : <p className="stt-hint">تظهر الآلة هنا حين تصبح جاهزة (انظر «الفحوص»).</p>}
+      </section>
+  );
+  const sBatch = (
+      <section className="learning-autodesign-section" aria-labelledby={ids + "-b"}>
+        <h3 id={ids + "-b"} className="learning-autodesign-heading">{num("b")}كلمات كثيرة معًا</h3>
+        <label className="stt-label" htmlFor={ids + "-batch"}>الكلمات (كلمة في كل سطر، أو بينها مسافات أو فواصل؛ ε للكلمة الفارغة)</label>
+        {draft.kind === "TM" && <p className="stt-hint">لآلة تورنغ يظهر أيضًا الشريط عند التوقف، والجواب بين علامتي $ إن وُجدتا (كما في «حساب دوال»).</p>}
+        <textarea id={ids + "-batch"} className="stt-input alab-batch" dir="ltr" rows={3} value={batchText} spellCheck={false} onChange={e => setBatchText(e.target.value)} />
+        <button type="button" className="stt-btn is-primary" disabled={!machine} onClick={() => machine && setBatch({ stamp, value: runBatch(machine, parseWords(batchText)) })}>شغّل الكل</button>
+        {batchNow && (batchNow.length === 0 ? <p className="stt-hint" role="status">اكتب كلمة واحدة على الأقل.</p> : (
+          <div className="learning-autodesign-tablewrap" role="region" aria-label="نتائج الكلمات" tabIndex={0}>
+            <p className="alab-sr" role="status">شُغّلت {batchNow.length} {batchNow.length === 1 ? "كلمة" : "كلمات"}: تُقبل {batchNow.filter(r => r.verdict === "accept").length}.</p>
+            <table className="learning-autodesign-table">
+              <thead><tr><th scope="col">الكلمة</th><th scope="col">النتيجة</th>
+                {draft.kind === "TM" && <><th scope="col">الشريط عند التوقف</th>{batchNow.some(r => r.answer !== undefined) && <th scope="col">الجواب (بين $)</th>}</>}</tr></thead>
+              <tbody>
+                {batchNow.map(r => (
+                  <tr key={r.word}>
+                    <td dir="ltr">{shown(r.word)}</td>
+                    <td>{r.tooLong ? "طويلة: 40 رمزًا على الأكثر" : r.bad !== undefined ? "الرمز " + r.bad + " ليس في الأبجدية"
+                      : r.verdict === "accept" ? "✓ تُقبل" : r.verdict === "nohalt" ? "لم تتوقف (1000 خطوة)" : "✗ تُرفض"}</td>
+                    {draft.kind === "TM" && <>
+                      <td dir="ltr" className="alab-notation">{r.tape === undefined ? "—" : r.tape === "" ? BLANK : r.tape}</td>
+                      {batchNow.some(x => x.answer !== undefined) && <td dir="ltr" className="alab-notation">{r.answer === undefined ? "—" : r.answer === "" ? "ε" : r.answer}</td>}
+                    </>}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))}
+      </section>
+  );
+  const sLanguage = showLanguage && (
+      <section className="learning-autodesign-section" aria-labelledby={ids + "-l"}>
+        <h3 id={ids + "-l"} className="learning-autodesign-heading">{num("l")}لغة آلتي</h3>
+        <div className="stt-row">
+          <label className="stt-label" htmlFor={ids + "-len"}>كل الكلمات حتى الطول</label>
+          <select id={ids + "-len"} className="stt-input alab-short" value={Math.min(lengthWanted, maxLength)} disabled={!machine} onChange={e => setLengthWanted(Number(e.target.value))}>
+            {Array.from({ length: maxLength + 1 }, (_, n) => <option key={n} value={n}>{n}</option>)}
+          </select>
+          <button type="button" className="stt-btn is-primary" disabled={!machine} onClick={() => machine && setListing({ stamp, value: languageUpTo(machine, Math.min(lengthWanted, maxLength)) })}>اعرض الكلمات التي تقبلها</button>
+        </div>
+        {listingNow && <Listing listing={listingNow} />}
+      </section>
+  );
+  const sAlgos = showExtras && (
+        <AutomataLabAlgorithms ids={ids} draft={draft} machine={machine} stamp={stamp} shelf={shelf} setShelf={setShelf} kinds={kinds} num={num}
+          load={d => { setDraft(d); setAlphabetText(d.alphabet.join(", ")); setAlphabetError(""); }} />
+  );
+  const sWords = showExtras && <AutomataWordTools ids={ids} heading={num("w") + "أدوات الكلمات"} />;
+
+  // AUTO-S1 (docs/enterprise-automata-lab-a4.md §27; owner request 2026-12-10) — the STUDIO layout, on a desktop (a fine pointer) in
+  // full screen: one tool bar (the machine's kind and alphabet, the example, «آلة جديدة», whether the machine is ready), the drawing
+  // at the left — edited by mouse, or run step by step — a divider that moves, and at the right a panel chosen on a side rail
+  // («البناء»: the states and the transitions; «الفحوص»; «كلمات كثيرة»; «لغة آلتي»; «الخوارزميات»; «أدوات الكلمات»). The same state,
+  // sections and rules as the stacked layout below (a teacher's level hides the same things): only their places change.
+  if (studio) {
+    const tabs: { id: LabPanel; label: string }[] = [
+      { id: "build", label: "البناء" }, { id: "checks", label: "الفحوص" }, { id: "batch", label: "كلمات كثيرة" },
+      ...(showLanguage ? [{ id: "language" as const, label: "لغة آلتي" }] : []),
+      ...(showExtras ? [{ id: "algos" as const, label: "الخوارزميات" }, { id: "words" as const, label: "أدوات الكلمات" }] : []),
+    ];
+    const panel: LabPanel = tabs.some(t => t.id === prefs.panel) ? prefs.panel : "build";
+    const choose = (p: LabPanel) => setPrefs({ panel: p });
+    const railKeys = (e: ReactKeyboardEvent<HTMLDivElement>) => {   // the rail's tabs: arrows move between them (a vertical tab list)
+      const at = tabs.findIndex(t => t.id === panel);
+      const next = e.key === "ArrowDown" ? tabs[(at + 1) % tabs.length] : e.key === "ArrowUp" ? tabs[(at - 1 + tabs.length) % tabs.length] : null;
+      if (!next) return;
+      e.preventDefault(); choose(next.id);
+      (e.currentTarget.querySelector("#" + CSS.escape(ids + "-tab-" + next.id)) as HTMLElement | null)?.focus();
+    };
+    const stageKeys = (e: ReactKeyboardEvent<HTMLDivElement>) => {  // the drawing's two tabs: either arrow goes to the other one
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      const next = stage === "edit" ? "run" : "edit";
+      setStage(next);
+      (e.currentTarget.querySelector("#" + CSS.escape(ids + "-stage-" + next)) as HTMLElement | null)?.focus();
+    };
+    /** The side panel's share of the width from a pointer's place (the panel starts at the rail: on the right in RTL). */
+    const splitAt = (clientX: number) => {
+      const box = splitBox.current?.getBoundingClientRect(), side = sideBox.current?.getBoundingClientRect();
+      if (!box || !side || box.width <= 0) return;
+      const rtl = getComputedStyle(splitBox.current!).direction === "rtl";
+      setPrefs({ split: clampLabSplit(((rtl ? side.right - clientX : clientX - side.left) / box.width) * 100) });
+    };
+    const dragSplit = (e: ReactPointerEvent<HTMLDivElement>) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      const handle = e.currentTarget;
+      try { handle.setPointerCapture(e.pointerId); } catch { /* not supported: the moves still reach the handle */ }
+      const move = (m: PointerEvent) => splitAt(m.clientX);
+      const end = () => { handle.removeEventListener("pointermove", move); handle.removeEventListener("pointerup", end); handle.removeEventListener("pointercancel", end); };
+      handle.addEventListener("pointermove", move);
+      handle.addEventListener("pointerup", end);
+      handle.addEventListener("pointercancel", end);
+    };
+    const splitKeys = (e: ReactKeyboardEvent<HTMLDivElement>) => {   // arrows move the divider the way they point; Home / End: the limits
+      const rtl = splitBox.current ? getComputedStyle(splitBox.current).direction === "rtl" : true;
+      const step = e.key === "ArrowLeft" ? (rtl ? 4 : -4) : e.key === "ArrowRight" ? (rtl ? -4 : 4) : 0;
+      const next = step ? prefs.split + step : e.key === "Home" ? LAB_SPLIT_MIN : e.key === "End" ? LAB_SPLIT_MAX : null;
+      if (next === null) return;
+      e.preventDefault();
+      setPrefs({ split: clampLabSplit(next) });
+    };
+    const pane = (id: LabPanel, body: ReactNode) => (
+      <div role="tabpanel" id={ids + "-pane-" + id} aria-labelledby={ids + "-tab-" + id} className="alab-pane-body" hidden={panel !== id} data-testid={"alab-pane-" + id}>{body}</div>
+    );
+    const issues = checked.issues.length;
+    const ready = issues === 0;
+    const readyText = ready ? "✓ الآلة جاهزة" : issues === 1 ? "ملاحظة واحدة" : issues === 2 ? "ملاحظتان" : issues + " ملاحظات";
+    return (
+      <div className="alab is-studio" data-testid="tool-automataLab" data-layout="studio" dir="rtl">
+        <div className="alab-bar" role="toolbar" aria-label="أدوات المختبر">
+          <div className="alab-bar-group">
+            {kinds.length > 1 ? (
+              <label className="alab-bar-field">
+                <span>نوع الآلة</span>
+                <select value={draft.kind} onChange={e => chooseKind(e.target.value as AutomatonKind)} data-testid="alab-kind">
+                  {kinds.map(k => <option key={k} value={k}>{KIND_LABEL[k]}</option>)}
+                </select>
+              </label>
+            ) : <span className="alab-bar-kind">{KIND_LABEL[kinds[0]]}</span>}
+            <label className="alab-bar-field" htmlFor={ids + "-alpha"}><span>الأبجدية Σ</span></label>
+            <input id={ids + "-alpha"} className="stt-input alab-short" dir="ltr" value={alphabetText} maxLength={60} autoComplete="off" spellCheck={false}
+              onChange={e => setAlphabetText(e.target.value)} onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); applyAlphabet(); } }}
+              aria-invalid={alphabetError ? true : undefined} aria-describedby={alphabetError ? ids + "-alpha-err" : undefined} />
+            <button type="button" className="stt-btn" onClick={applyAlphabet}>اعتمد الأبجدية</button>
+            {draft.kind === "TM" && (
+              <label className="learning-autodesign-toggle">
+                <input type="checkbox" checked={draft.leftEnd} onChange={e => edit({ ...draft, leftEnd: e.target.checked })} />
+                <span>علامة بداية الشريط {LEFT_END} قبل الكلمة (كما في المادة)</span>
+              </label>
+            )}
+          </div>
+          <div className="alab-bar-group">
+            <button type="button" className="stt-btn" onClick={loadExample}>افتح مثالًا: {LAB_EXAMPLES[draft.kind].title}</button>
+            <button type="button" className="stt-btn" onClick={clearAll}>آلة جديدة</button>
+            <button type="button" className={"stt-btn alab-ready " + (ready ? "is-ok" : "is-warn")} onClick={() => choose("checks")} title="افتح «الفحوص»" data-testid="alab-ready">
+              {ready ? readyText : "الآلة غير جاهزة: " + readyText}
+            </button>
+          </div>
+        </div>
+        {notice && <p className="stt-hint alab-notice alab-line" role="status" data-testid="alab-from-activity">{notice}</p>}
+        {alphabetError && <p id={ids + "-alpha-err"} className="stt-error alab-line" role="alert">{alphabetError}</p>}
+        <div ref={splitBox} className="alab-split" style={{ "--alab-split": prefs.split + "%" } as CSSProperties}>
+          <nav className="alab-rail" aria-label="اللوحات">
+            <div role="tablist" aria-orientation="vertical" aria-label="اللوحات" onKeyDown={railKeys}>
+              {tabs.map(t => (
+                <button key={t.id} type="button" role="tab" id={ids + "-tab-" + t.id} aria-selected={panel === t.id} aria-controls={ids + "-pane-" + t.id} tabIndex={panel === t.id ? 0 : -1}
+                  className={"alab-rail-tab" + (panel === t.id ? " is-active" : "")} onClick={() => choose(t.id)} data-testid={"alab-rail-" + t.id}>
+                  <span className="alab-rail-icon" aria-hidden="true">{RAIL_ICONS[t.id]}</span>{t.label}
+                  {t.id === "checks" && !ready && <span className="alab-rail-dot" aria-hidden="true" />}
+                </button>
+              ))}
+            </div>
+          </nav>
+          <section ref={sideBox} className="alab-side" aria-label="اللوحة">
+            {pane("build", <>{sStates}{sTransitions}</>)}
+            {pane("checks", sChecks)}
+            {pane("batch", sBatch)}
+            {showLanguage && pane("language", sLanguage)}
+            {showExtras && pane("algos", sAlgos)}
+            {showExtras && pane("words", sWords)}
+          </section>
+          <div className="alab-splitter" role="separator" aria-orientation="vertical" aria-label="الحدّ بين اللوحة والرسم" tabIndex={0}
+            aria-valuemin={LAB_SPLIT_MIN} aria-valuemax={LAB_SPLIT_MAX} aria-valuenow={prefs.split} onPointerDown={dragSplit} onKeyDown={splitKeys} data-testid="alab-splitter" />
+          <section className="alab-stage" aria-label="الرسم">
+            <div role="tablist" aria-label="الرسم" className="alab-stage-tabs" onKeyDown={stageKeys}>
+              {([["edit", "الرسم والتعديل"], ["run", "التشغيل خطوة خطوة"]] as const).map(([id, label]) => (
+                <button key={id} type="button" role="tab" id={ids + "-stage-" + id} aria-selected={stage === id} aria-controls={ids + "-stagepane-" + id} tabIndex={stage === id ? 0 : -1}
+                  className={"alab-stage-tab" + (stage === id ? " is-active" : "")} onClick={() => setStage(id)} data-testid={"alab-stage-" + id}>{label}</button>
+              ))}
+            </div>
+            <div role="tabpanel" id={ids + "-stagepane-edit"} aria-labelledby={ids + "-stage-edit"} className="alab-stage-body" hidden={stage !== "edit"}>
+              {canvas ?? <p className="stt-hint">يظهر الرسم هنا حين تصبح الآلة جاهزة (انظر «الفحوص»).</p>}
+            </div>
+            <div role="tabpanel" id={ids + "-stagepane-run"} aria-labelledby={ids + "-stage-run"} className="alab-stage-body" hidden={stage !== "run"}>
+              {sRun}
+            </div>
+          </section>
+        </div>
+        <p className="alab-statusbar" data-testid="alab-status">
+          <span>{KIND_LABEL[draft.kind]}</span>
+          <span>الحالات: {draft.states.length}</span>
+          <span>الأبجدية <bdi dir="ltr">{"Σ = {" + draft.alphabet.join(", ") + "}"}</bdi></span>
+          {showChecks && ready && draft.kind === "DFA" && <span>{missing.length === 0 ? "أوتومات كامل" : "أوتومات غير كامل"}</span>}
+          <span className={ready ? "alab-status-ok" : "alab-status-warn"}>{ready ? "جاهزة للتشغيل" : "غير جاهزة بعد"}</span>
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="alab" data-testid="tool-automataLab" dir="rtl">
@@ -154,122 +440,14 @@ export default function AutomataLabTool({ config, incoming }: { config: Automata
           <button type="button" className="stt-btn" onClick={clearAll}>آلة جديدة</button>
         </div>
       </section>
-
-      <section className="learning-autodesign-section" aria-labelledby={ids + "-s"}>
-        <h3 id={ids + "-s"} className="learning-autodesign-heading">{num("s")}الحالات</h3>
-        <ul className="learning-autodesign-states">
-          {draft.states.map(q => (
-            <li key={q} className="learning-autodesign-staterow">
-              <span className="learning-autodesign-statename" dir="ltr">{q}</span>
-              {draft.labels[q] && <span className="stt-hint">({draft.labels[q]})</span>}
-              <label className="learning-autodesign-toggle">
-                <input type="radio" name={ids + "-start"} checked={draft.start === q} onChange={() => edit({ ...draft, start: q })} />
-                <span>بداية</span>
-              </label>
-              <label className="learning-autodesign-toggle">
-                <input type="checkbox" checked={draft.accept.includes(q)} onChange={() => edit({ ...draft, accept: draft.accept.includes(q) ? draft.accept.filter(s => s !== q) : [...draft.accept, q] })} />
-                <span>قبول</span>
-              </label>
-              <button type="button" className="learning-autodesign-btn is-quiet" onClick={() => edit(removeState(draft, q))} disabled={draft.states.length <= 1} aria-label={"احذف الحالة " + q}>حذف</button>
-            </li>
-          ))}
-        </ul>
-        <button type="button" className="stt-btn" onClick={() => edit(addState(draft))} disabled={draft.states.length >= MAX_STATES}>
-          إضافة حالة{draft.states.length >= MAX_STATES ? " (بلغت الحد " + MAX_STATES + ")" : ""}
-        </button>
-      </section>
-
-      <section className="learning-autodesign-section" aria-labelledby={ids + "-t"}>
-        <h3 id={ids + "-t"} className="learning-autodesign-heading">{num("t")}الانتقالات</h3>
-        {fine && machine && scene && layout && <AutomataLabCanvas ids={ids} draft={draft} machine={machine} scene={scene} layout={layout} edit={edit} />}
-        {fine && !machine && <p className="stt-hint">الرسم بالفأرة يعود حين تصبح الآلة جاهزة (انظر «الفحوص»).</p>}
-        {isFa ? <FaTable draft={draft} ids={ids} setCell={setCell} toggleCell={toggleCell} />
-          : draft.kind === "PDA" ? <PdaRows draft={draft} ids={ids} symbols={symbolsFor("pda")} set={setPda} remove={i => edit({ ...draft, pda: draft.pda.filter((_, k) => k !== i) })} add={addPda} />
-          : <TmRows draft={draft} ids={ids} symbols={symbolsFor("tm")} set={setTm} remove={i => edit({ ...draft, tm: draft.tm.filter((_, k) => k !== i) })} add={addTm} />}
-      </section>
-
-      <section className="learning-autodesign-section" aria-labelledby={ids + "-c"}>
-        <h3 id={ids + "-c"} className="learning-autodesign-heading">{num("c")}الفحوص</h3>
-        {checked.issues.length > 0 ? (
-          <div role="status">
-            <p className="stt-error">الآلة غير جاهزة بعد:</p>
-            <ul className="alab-list">{checked.issues.map((i, k) => <li key={k}>{i.text}</li>)}</ul>
-          </div>
-        ) : !showChecks ? <p className="stt-hint" role="status">✓ الآلة جاهزة للتشغيل.</p> : (
-          <ul className="alab-list" role="status">
-            {draft.kind === "DFA" && (missing.length === 0
-              ? <li>✓ الأوتومات كامل: سهم من كل حالة بكل رمز.</li>
-              : <li>
-                  الأوتومات غير كامل: {missing.length === 1 ? "ينقص سهم" : "تنقص " + missing.length + " أسهم"} —{" "}
-                  <span dir="ltr">{missing.slice(0, 6).map(m => "(" + m.state + ", " + m.symbol + ")").join(" ")}{missing.length > 6 ? " …" : ""}</span>.
-                  {" "}كلمة تصل إلى سهم ناقص تُرفض.{" "}
-                  <button type="button" className="stt-btn" onClick={() => edit(addTrapState(draft))} disabled={draft.states.length >= MAX_STATES}>أضف حالة مصيدة</button>
-                </li>)}
-            {draft.kind === "NFA" && (nondet.length
-              ? <li>الآلة غير حتمية: {nondet.slice(0, 4).join("؛ ")}{nondet.length > 4 ? " …" : ""}.</li>
-              : <li>لا ε ولا أكثر من سهم لحالة ورمز: الآلة حتمية فعليًا.</li>)}
-            {unreachable.length > 0 ? <li>حالات لا نصلها من البداية: <span dir="ltr">{unreachable.join("، ")}</span>.</li> : <li>✓ كل الحالات نصلها من البداية.</li>}
-            {machine && machine.accept.length === 0 && <li>لا حالة قبول: الآلة ترفض كل كلمة.</li>}
-          </ul>
-        )}
-      </section>
-
-      <section className="learning-autodesign-section" aria-labelledby={ids + "-r"}>
-        <h3 id={ids + "-r"} className="learning-autodesign-heading">{num("r")}الرسم والتشغيل خطوة خطوة</h3>
-        {machine && scene
-          ? <div className="lab-drawing"><SaveDrawing fileName="machine" /><AutomatonPlayer key={stamp} machine={machine} scene={scene} words={[]} initialWord="" /></div>
-          : <p className="stt-hint">تظهر الآلة هنا حين تصبح جاهزة (انظر «الفحوص»).</p>}
-      </section>
-
-      <section className="learning-autodesign-section" aria-labelledby={ids + "-b"}>
-        <h3 id={ids + "-b"} className="learning-autodesign-heading">{num("b")}كلمات كثيرة معًا</h3>
-        <label className="stt-label" htmlFor={ids + "-batch"}>الكلمات (كلمة في كل سطر، أو بينها مسافات أو فواصل؛ ε للكلمة الفارغة)</label>
-        {draft.kind === "TM" && <p className="stt-hint">لآلة تورنغ يظهر أيضًا الشريط عند التوقف، والجواب بين علامتي $ إن وُجدتا (كما في «حساب دوال»).</p>}
-        <textarea id={ids + "-batch"} className="stt-input alab-batch" dir="ltr" rows={3} value={batchText} spellCheck={false} onChange={e => setBatchText(e.target.value)} />
-        <button type="button" className="stt-btn is-primary" disabled={!machine} onClick={() => machine && setBatch({ stamp, value: runBatch(machine, parseWords(batchText)) })}>شغّل الكل</button>
-        {batchNow && (batchNow.length === 0 ? <p className="stt-hint" role="status">اكتب كلمة واحدة على الأقل.</p> : (
-          <div className="learning-autodesign-tablewrap" role="region" aria-label="نتائج الكلمات" tabIndex={0}>
-            <p className="alab-sr" role="status">شُغّلت {batchNow.length} {batchNow.length === 1 ? "كلمة" : "كلمات"}: تُقبل {batchNow.filter(r => r.verdict === "accept").length}.</p>
-            <table className="learning-autodesign-table">
-              <thead><tr><th scope="col">الكلمة</th><th scope="col">النتيجة</th>
-                {draft.kind === "TM" && <><th scope="col">الشريط عند التوقف</th>{batchNow.some(r => r.answer !== undefined) && <th scope="col">الجواب (بين $)</th>}</>}</tr></thead>
-              <tbody>
-                {batchNow.map(r => (
-                  <tr key={r.word}>
-                    <td dir="ltr">{shown(r.word)}</td>
-                    <td>{r.tooLong ? "طويلة: 40 رمزًا على الأكثر" : r.bad !== undefined ? "الرمز " + r.bad + " ليس في الأبجدية"
-                      : r.verdict === "accept" ? "✓ تُقبل" : r.verdict === "nohalt" ? "لم تتوقف (1000 خطوة)" : "✗ تُرفض"}</td>
-                    {draft.kind === "TM" && <>
-                      <td dir="ltr" className="alab-notation">{r.tape === undefined ? "—" : r.tape === "" ? BLANK : r.tape}</td>
-                      {batchNow.some(x => x.answer !== undefined) && <td dir="ltr" className="alab-notation">{r.answer === undefined ? "—" : r.answer === "" ? "ε" : r.answer}</td>}
-                    </>}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ))}
-      </section>
-
-      {showLanguage && (
-      <section className="learning-autodesign-section" aria-labelledby={ids + "-l"}>
-        <h3 id={ids + "-l"} className="learning-autodesign-heading">{num("l")}لغة آلتي</h3>
-        <div className="stt-row">
-          <label className="stt-label" htmlFor={ids + "-len"}>كل الكلمات حتى الطول</label>
-          <select id={ids + "-len"} className="stt-input alab-short" value={Math.min(lengthWanted, maxLength)} disabled={!machine} onChange={e => setLengthWanted(Number(e.target.value))}>
-            {Array.from({ length: maxLength + 1 }, (_, n) => <option key={n} value={n}>{n}</option>)}
-          </select>
-          <button type="button" className="stt-btn is-primary" disabled={!machine} onClick={() => machine && setListing({ stamp, value: languageUpTo(machine, Math.min(lengthWanted, maxLength)) })}>اعرض الكلمات التي تقبلها</button>
-        </div>
-        {listingNow && <Listing listing={listingNow} />}
-      </section>
-      )}
-
-      {showExtras && <>
-        <AutomataLabAlgorithms ids={ids} draft={draft} machine={machine} stamp={stamp} shelf={shelf} setShelf={setShelf} kinds={kinds} num={num}
-          load={d => { setDraft(d); setAlphabetText(d.alphabet.join(", ")); setAlphabetError(""); }} />
-        <AutomataWordTools ids={ids} heading={num("w") + "أدوات الكلمات"} />
-      </>}
+      {sStates}
+      {sTransitions}
+      {sChecks}
+      {sRun}
+      {sBatch}
+      {sLanguage}
+      {sAlgos}
+      {sWords}
     </div>
   );
 }
