@@ -76,7 +76,9 @@ check(await page.getByText(/^أنت الآن بلا اتصال/).count() === 1, 
 await setCode(program);
 await page.getByRole("button", { name: "تشغيل", exact: true }).click();
 await page.locator(".stt-cs-status").filter({ hasNotText: /^$|جارٍ/ }).waitFor({ timeout: 180000 });
-const out = await page.getByTestId("csharp-output").textContent().catch(() => "");
+// L3 (docs/enterprise-csharp-lab-live-plan.md §4): with the console on (its default) a plain run's output is shown in the console
+// (csharp-console: the output, with any line typed shown where it was read — none here); otherwise in the output box as before
+const out = await page.locator('[data-testid="csharp-console"], [data-testid="csharp-output"]').first().textContent().catch(() => "");
 const said = await status();
 check(out === "sum 14\n" && /انتهى التشغيل بنجاح/.test(said), "«تشغيل» offline: the program ran on this device (" + JSON.stringify(out) + ", «" + said.slice(0, 80) + "», " + (await page.getByTestId("csharp-errors").textContent().catch(() => "")).slice(0, 200) + ")");
 await page.getByRole("button", { name: "تشغيل مرئي", exact: true }).click();
