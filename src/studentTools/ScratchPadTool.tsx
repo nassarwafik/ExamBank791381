@@ -118,6 +118,8 @@ function Drawing({ full }: { full: boolean }) {
   const [dpr, setDpr] = useState(1);
   const [fill, setFill] = useState<string>(NO_FILL);   // «تعبئة الأشكال»: the fill of the closed shapes drawn next
   const [fillAlpha, setFillAlpha] = useState<number>(FILL_ALPHA);   // «شفافية التعبئة»: how opaque that fill is
+  const fillPanelId = useId() + "-fill";
+  const [fillOpen, setFillOpen] = useState(false);   // WB16: the «تعبئة» button shows the fill's colours and transparency
   const [smart, setSmart] = useState(false);   // «أشكال ذكية»: a shape drawn with the pen is redrawn clean
   const [fingerMoves, setFingerMoves] = useState(false);   // palm rejection: on once a stylus is seen (the learner may switch it)
   const [saveState, setSaveState] = useState<"" | keyof typeof SAID>("");
@@ -714,22 +716,39 @@ function Drawing({ full }: { full: boolean }) {
               disabled={!shapeTool} onClick={() => chooseColor(c.id)} style={{ ["--swatch" as string]: c.id === INK ? "currentColor" : c.id }} />
           ))}
         </div>
-        <div className="stt-board-group" role="group" aria-label="تعبئة الأشكال">
-          <button type="button" className={"stt-swatch stt-fill is-none" + (fill === NO_FILL ? " is-on" : "")} aria-pressed={fill === NO_FILL} aria-label="بلا تعبئة"
-            title="بلا تعبئة: الأشكال المغلقة تُرسم بخطها فقط" disabled={!fillTool} onClick={() => chooseFill(NO_FILL)} />
-          {COLORS.map(c => (
-            <button key={c.id} type="button" className={"stt-swatch stt-fill" + (fill === c.id ? " is-on" : "")} aria-pressed={fill === c.id} aria-label={"تعبئة " + c.label}
-              title={"تعبئة الأشكال المغلقة: " + c.label} disabled={!fillTool} onClick={() => chooseFill(c.id)}
-              style={{ ["--swatch" as string]: c.id === INK ? "currentColor" : c.id, ["--fill-alpha" as string]: String(fillAlpha) }} />
-          ))}
-          <label className="stt-board-select">
-            <span className="stt-sr">شفافية التعبئة</span>
-            <select value={String(fillAlpha)} onChange={e => chooseFillAlpha(Number(e.target.value))} disabled={!fillTool} aria-label="شفافية التعبئة"
-              title="شفافية التعبئة: تعبئة كاملة غير شفافة، أو شفافة بدرجة تختارها (حدّد شكلًا ملوّنًا لتغيير شفافيته)">
-              {FILL_OPACITIES.map(o => <option key={o.id} value={String(o.id)}>{o.label}</option>)}
-            </select>
-          </label>
+        <div className="stt-board-group">
+          <button type="button" className={"stt-board-btn stt-fill-toggle" + (fillOpen ? " is-on" : "")} aria-expanded={fillOpen} aria-controls={fillPanelId}
+            aria-label="تعبئة" title="تعبئة الأشكال المغلقة بلون وشفافية تختارها" onClick={() => setFillOpen(o => !o)}>
+            {svg(<><path d="M5 11l7-7 7 7-7 7z" /><path d="M5 11h14" /><path d="M20 15.5c0 1.2-.8 2-1.6 2s-1.6-.8-1.6-2c0-1 1.6-3 1.6-3s1.6 2 1.6 3z" /></>)}
+            <span className="stt-board-text">تعبئة</span>
+            <span className={"stt-fill-now" + (fill === NO_FILL ? " is-none" : "")} aria-hidden="true"
+              style={{ ["--swatch" as string]: fill === INK ? "currentColor" : fill, ["--fill-alpha" as string]: String(fillAlpha) }} />
+          </button>
         </div>
+        {fillOpen && (
+          <div className="stt-fill-panel" id={fillPanelId}>
+            <div className="stt-board-group" role="group" aria-label="تعبئة الأشكال">
+              <button type="button" className={"stt-swatch stt-fill is-none" + (fill === NO_FILL ? " is-on" : "")} aria-pressed={fill === NO_FILL} aria-label="بلا تعبئة"
+                title="بلا تعبئة: الأشكال المغلقة تُرسم بخطها فقط" disabled={!fillTool} onClick={() => chooseFill(NO_FILL)} />
+              {COLORS.map(c => (
+                <button key={c.id} type="button" className={"stt-swatch stt-fill" + (fill === c.id ? " is-on" : "")} aria-pressed={fill === c.id} aria-label={"تعبئة " + c.label}
+                  title={"تعبئة الأشكال المغلقة: " + c.label} disabled={!fillTool} onClick={() => chooseFill(c.id)}
+                  style={{ ["--swatch" as string]: c.id === INK ? "currentColor" : c.id, ["--fill-alpha" as string]: String(fillAlpha) }} />
+              ))}
+              <label className="stt-board-select">
+                <span className="stt-sr">شفافية التعبئة</span>
+                <select value={String(fillAlpha)} onChange={e => chooseFillAlpha(Number(e.target.value))} disabled={!fillTool} aria-label="شفافية التعبئة"
+                  title="شفافية التعبئة: تعبئة كاملة غير شفافة، أو شفافة بدرجة تختارها (حدّد شكلًا ملوّنًا لتغيير شفافيته)">
+                  {FILL_OPACITIES.map(o => <option key={o.id} value={String(o.id)}>{o.label}</option>)}
+                </select>
+              </label>
+            </div>
+            {fillTool
+              ? <p className="stt-fill-hint">ارسم مستطيلًا أو شكلًا بيضاويًا (أو شكلًا ذكيًا بالقلم) فيُلوَّن من داخله، أو حدّد شكلًا مرسومًا لتلوينه.</p>
+              : <p className="stt-fill-hint" data-testid="scratch-fill-hint">التعبئة مع «مستطيل» أو «شكل بيضاوي» أو «قلم» أو «تحديد».{" "}
+                  <button type="button" className="stt-board-btn stt-fill-go" onClick={() => chooseTool("rect")}>ارسم مستطيلًا</button></p>}
+          </div>
+        )}
         <div className="stt-board-group" role="group" aria-label="سُمك الخط">
           {WIDTHS.map(w => (
             <button key={w.id} type="button" className={"stt-board-btn stt-width" + (width === w.id ? " is-on" : "")} aria-pressed={width === w.id} aria-label={w.label} title={w.label}

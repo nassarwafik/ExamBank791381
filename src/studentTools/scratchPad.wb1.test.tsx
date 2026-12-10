@@ -1010,10 +1010,16 @@ describe("WB1 — the scratch pad as a whiteboard", () => {
     expect(names(fwd.items)).toEqual(["b", "a", "~", "c"]);                    // under the mark still: allowed
     expect(reordered(list, [2], "front")).toBeNull();                          // a mark itself is never reordered
   });
+  /** WB16: the fill's colours and transparency sit behind the «تعبئة» button; open it (once) and give the group. */
+  const fillGroup = (panel: HTMLElement) => {
+    const open = within(panel).getByRole("button", { name: "تعبئة" });
+    if (open.getAttribute("aria-expanded") !== "true") fireEvent.click(open);
+    return within(panel).getByRole("group", { name: "تعبئة الأشكال" });
+  };
   /** Two filled rectangles, A (100,100)–(300,250) drawn first and B (200,150)–(400,300) over it; then «تحديد». */
   const twoCards = (panel: HTMLElement, canvas: HTMLElement) => {
     fireEvent.click(within(panel).getByRole("button", { name: "مستطيل" }));
-    fireEvent.click(within(within(panel).getByRole("group", { name: "تعبئة الأشكال" })).getByRole("button", { name: "تعبئة أصفر" }));
+    fireEvent.click(within(fillGroup(panel)).getByRole("button", { name: "تعبئة أصفر" }));
     stroke(canvas, 1, [100, 100], [300, 250]);
     stroke(canvas, 2, [200, 150], [400, 300]);
     fireEvent.click(within(panel).getByRole("button", { name: "تحديد" }));
@@ -1158,7 +1164,7 @@ describe("WB1 — the scratch pad as a whiteboard", () => {
     expect(insideFilled(tri, 100, 120)).toBe(false);
     expect(insideFilled({ ...rect, kind: "line" }, 200, 150)).toBe(false);
   });
-  const fillButton = (panel: HTMLElement, name: string) => within(within(panel).getByRole("group", { name: "تعبئة الأشكال" })).getByRole("button", { name });
+  const fillButton = (panel: HTMLElement, name: string) => within(fillGroup(panel)).getByRole("button", { name });
   it("WB13 — «تعبئة الأشكال»: a rectangle drawn after choosing a fill is filled (picked from inside); «بلا تعبئة» goes back to outlines", () => {
     const panel = openPad();
     const canvas = within(panel).getByTestId("scratch-canvas");
@@ -1181,6 +1187,37 @@ describe("WB1 — the scratch pad as a whiteboard", () => {
     fireEvent.click(within(panel).getByRole("button", { name: "ممحاة" }));
     expect((fillButton(panel, "تعبئة أحمر") as HTMLButtonElement).disabled).toBe(true);
     fireEvent.click(within(panel).getByRole("button", { name: "شكل بيضاوي" }));
+    expect((fillButton(panel, "تعبئة أحمر") as HTMLButtonElement).disabled).toBe(false);
+  });
+  it("WB16 — «تعبئة» is a labelled tool button: it opens and closes the fill's colours and transparency, and shows the fill chosen", () => {
+    const panel = openPad();
+    const open = within(panel).getByRole("button", { name: "تعبئة" });
+    expect(open.textContent).toContain("تعبئة");                                           // a visible word, not an unlabelled row
+    expect(open.getAttribute("aria-expanded")).toBe("false");
+    expect(within(panel).queryByRole("group", { name: "تعبئة الأشكال" })).toBeNull();
+    fireEvent.click(open);
+    expect(open.getAttribute("aria-expanded")).toBe("true");
+    const group = within(panel).getByRole("group", { name: "تعبئة الأشكال" });
+    expect(document.getElementById(open.getAttribute("aria-controls") as string)?.contains(group)).toBe(true);
+    expect(within(group).getByRole("combobox", { name: "شفافية التعبئة" })).toBeTruthy();
+    const now = open.querySelector(".stt-fill-now") as HTMLElement;
+    expect(now.classList.contains("is-none")).toBe(true);                                 // nothing filled yet
+    fireEvent.click(within(group).getByRole("button", { name: "تعبئة أصفر" }));
+    expect(now.classList.contains("is-none")).toBe(false);
+    expect(now.style.getPropertyValue("--fill-alpha")).toBe(String(FILL_ALPHA));
+    fireEvent.click(open);
+    expect(within(panel).queryByRole("group", { name: "تعبئة الأشكال" })).toBeNull();
+    expect(now.classList.contains("is-none")).toBe(false);                                // the choice is kept when closed
+  });
+  it("WB16 — with a tool that cannot fill, the open «تعبئة» says which tools can, and «ارسم مستطيلًا» makes it usable", () => {
+    const panel = openPad();
+    fireEvent.click(within(panel).getByRole("button", { name: "خط" }));
+    fireEvent.click(within(panel).getByRole("button", { name: "تعبئة" }));                // still opens: never a silent grey row
+    expect(within(panel).getByTestId("scratch-fill-hint").textContent).toMatch(/مستطيل/);
+    expect((fillButton(panel, "تعبئة أحمر") as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(within(panel).getByRole("button", { name: "ارسم مستطيلًا" }));
+    expect(within(panel).getByRole("button", { name: "مستطيل" }).getAttribute("aria-pressed")).toBe("true");
+    expect(within(panel).queryByTestId("scratch-fill-hint")).toBeNull();
     expect((fillButton(panel, "تعبئة أحمر") as HTMLButtonElement).disabled).toBe(false);
   });
   it("WB13 — a fill chosen with shapes selected fills them (one undo step) and «بلا تعبئة» empties them; a selection without one is told", () => {
@@ -1267,7 +1304,7 @@ describe("WB1 — the scratch pad as a whiteboard", () => {
     drawItem(o.ctx, rectAt(100, 100, 300, 200, { kind: "ellipse", fill: "#16a34a", fillAlpha: 0.5 }), "#111111");
     expect(o.calls[0]).toBe("fill #16a34a 0.5");
   });
-  const opacity = (panel: HTMLElement) => within(within(panel).getByRole("group", { name: "تعبئة الأشكال" })).getByRole("combobox", { name: "شفافية التعبئة" }) as HTMLSelectElement;
+  const opacity = (panel: HTMLElement) => within(fillGroup(panel)).getByRole("combobox", { name: "شفافية التعبئة" }) as HTMLSelectElement;
   /** The items «حفظ PNG» would picture (nothing is downloaded). */
   async function savedItems(panel: HTMLElement): Promise<BoardItem[]> {
     const picture = vi.spyOn(board, "boardPicture").mockResolvedValue(new Blob(["png"], { type: "image/png" }));

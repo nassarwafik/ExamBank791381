@@ -123,6 +123,16 @@
 /* «تعبئة الأشكال»: a fill swatch shows the see-through tint it paints, ringed in its colour; «بلا تعبئة» is an empty ring crossed out */
 .stt-swatch.stt-fill { border-radius: 6px; background: color-mix(in srgb, var(--swatch) calc(var(--fill-alpha, .35) * 100%), transparent); border-color: var(--swatch); }
 .stt-swatch.stt-fill.is-none { --swatch: var(--eb-border-strong); background: linear-gradient(to top right, transparent calc(50% - 1px), var(--eb-danger) calc(50% - 1px), var(--eb-danger) calc(50% + 1px), transparent calc(50% + 1px)); }
+/* WB16 — the fill as a clear tool: a «تعبئة» button (a bucket, the word, and the fill it paints now) opens a row with «بلا تعبئة», the
+   colours and «شفافية التعبئة»; with a tool that cannot fill, the row says which tools can and offers the rectangle. */
+.stt-fill-toggle { gap: 6px; padding-inline: 8px; border-color: var(--eb-border); background: var(--eb-surface); font-weight: 600; }
+.stt-fill-toggle.is-on { background: var(--eb-primary-050); border-color: var(--eb-primary); color: var(--eb-primary-strong); }
+.stt-fill-now { display: inline-block; width: 18px; height: 18px; border: 2px solid var(--swatch); border-radius: 5px; background: color-mix(in srgb, var(--swatch) calc(var(--fill-alpha, .35) * 100%), transparent); }
+.stt-fill-now.is-none { --swatch: var(--eb-border-strong); background: linear-gradient(to top right, transparent calc(50% - 1px), var(--eb-danger) calc(50% - 1px), var(--eb-danger) calc(50% + 1px), transparent calc(50% + 1px)); }
+.stt-fill-panel { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: var(--eb-space-2); padding: var(--eb-space-1) var(--eb-space-2); border: 1px solid var(--eb-primary); border-radius: var(--eb-r-sm); background: var(--eb-surface); }
+.stt-fill-panel .stt-board-group { border-inline-end: 0; padding-inline-end: 0; }
+.stt-fill-hint { margin: 0; color: var(--eb-muted); font-size: var(--eb-fs-13); }
+.stt-fill-go { min-height: 32px; height: 32px; margin-inline-start: var(--eb-space-1); border-color: var(--eb-border); background: var(--eb-surface-2); }
 .stt-board-select select { height: 38px; padding: 0 var(--eb-space-2); border: 1px solid var(--eb-border-strong); border-radius: var(--eb-r-sm); background: var(--eb-surface); color: var(--eb-text); font: inherit; font-size: var(--eb-fs-13); }
 .stt-board-save { min-height: 38px; }
 .stt-board-box { position: relative; aspect-ratio: 16 / 9; min-height: 220px; }
