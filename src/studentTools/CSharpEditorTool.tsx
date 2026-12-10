@@ -315,6 +315,8 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
   const [adding, setAdding] = useState<{ kind: FileKind; text: string } | null>(null);
   const [kindsOpen, setKindsOpen] = useState(false);
   const addButton = useRef<HTMLButtonElement>(null);
+  const [viewOpen, setViewOpen] = useState(false);                  // CE11c: the «عرض» menu
+  const viewButton = useRef<HTMLButtonElement>(null);
   const addFile = (kind: FileKind = "class", typed?: string) => {
     setAdding(null); setKindsOpen(false);
     if (files.length >= PROJECT_FILES_MAX) { setTabsNote("البرنامج يتسع لـ " + PROJECT_FILES_MAX + " ملفات على الأكثر."); return; }
@@ -543,7 +545,8 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
   const errLabel = result?.status === "compile-error" ? "رسالة المترجم" : "رسالة الخطأ";
 
   // CE9 — the studio's editor presentation, its panels and its divider
-  const studioEditorPrefs = useMemo<EditorPreferences>(() => ({ ...DEFAULT_EDITOR_PREFERENCES, fontSize: prefs.fontSize, fontFamily: fontStack(prefs.font) }), [prefs.fontSize, prefs.font]);
+  const studioEditorPrefs = useMemo<EditorPreferences>(() => ({ ...DEFAULT_EDITOR_PREFERENCES, fontSize: prefs.fontSize, fontFamily: fontStack(prefs.font),
+    wordWrap: prefs.wordWrap, minimap: prefs.minimap, renderWhitespace: prefs.whitespace }), [prefs.fontSize, prefs.font, prefs.wordWrap, prefs.minimap, prefs.whitespace]);
   const railTabs: StudioPanel[] = ["output", ...(canTrace ? ["visual" as const] : []), ...(draftKey ? ["files" as const] : [])];
   const panel: StudioPanel = railTabs.includes(prefs.panel) ? prefs.panel : "output";
   const splitBox = useRef<HTMLDivElement>(null);
@@ -744,6 +747,13 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
               </select>
               <button type="button" className="stt-btn stt-cs-size-btn" onClick={() => bump(1)} disabled={prefs.fontSize >= STUDIO_FONT_SIZE_MAX} aria-label="تكبير الخط">+</button>
             </div>
+            <button type="button" ref={viewButton} className="stt-btn" onClick={() => setViewOpen(true)} aria-haspopup="menu" aria-expanded={viewOpen} data-testid="csharp-view"
+              title="التفاف الأسطر، الخريطة المصغّرة، إظهار المسافات">عرض ▾</button>
+            {viewOpen && <TabMenu label="خيارات العرض" anchor={() => viewButton.current} onClose={() => { setViewOpen(false); viewButton.current?.focus(); }} items={[
+              { label: "التفاف الأسطر الطويلة", checked: prefs.wordWrap, run: () => setPrefs({ wordWrap: !prefs.wordWrap }) },
+              { label: "الخريطة المصغّرة", checked: prefs.minimap, run: () => setPrefs({ minimap: !prefs.minimap }) },
+              { label: "إظهار المسافات", checked: prefs.whitespace, run: () => setPrefs({ whitespace: !prefs.whitespace }) },
+            ]} />}
             <button type="button" className="stt-btn" aria-pressed={prefs.theme === "dark"} onClick={() => setPrefs({ theme: prefs.theme === "dark" ? "light" : "dark" })} data-testid="csharp-theme">
               {prefs.theme === "dark" ? "☾ داكن" : "☀ فاتح"}
             </button>
@@ -917,7 +927,9 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
 }
 
 /** CE11 (§21) — a small menu (a file tab's, the new file's kinds): arrows move, Enter / a click runs, Esc or a click elsewhere closes. */
-function TabMenu({ label, items, onClose, anchor }: { label: string; items: { label: string; run: () => void }[]; onClose: () => void; anchor: () => HTMLElement | null }) {
+/** An item with `checked` is a check box (CE11c): a click turns it on or off and the menu stays open. */
+type MenuItem = { label: string; run: () => void; checked?: boolean };
+function TabMenu({ label, items, onClose, anchor }: { label: string; items: MenuItem[]; onClose: () => void; anchor: () => HTMLElement | null }) {
   const box = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {                                             // CE11b: under the control that opened it (its start edge on that control's)
     const menu = box.current, at = anchor(), parent = menu?.offsetParent as HTMLElement | null;
@@ -930,13 +942,13 @@ function TabMenu({ label, items, onClose, anchor }: { label: string; items: { la
   const close = useRef(onClose);
   useLayoutEffect(() => { close.current = onClose; });
   useEffect(() => {                                                   // once, when it opens: the first item focused; a click elsewhere closes
-    box.current?.querySelector<HTMLElement>("[role=menuitem]")?.focus();
+    box.current?.querySelector<HTMLElement>("[role^=menuitem]")?.focus();
     const away = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) close.current(); };
     document.addEventListener("pointerdown", away);
     return () => document.removeEventListener("pointerdown", away);
   }, []);
   const keys = (e: ReactKeyboardEvent<HTMLDivElement>) => {
-    const all = [...(box.current?.querySelectorAll<HTMLElement>("[role=menuitem]") ?? [])];
+    const all = [...(box.current?.querySelectorAll<HTMLElement>("[role^=menuitem]") ?? [])];
     const at = all.indexOf(document.activeElement as HTMLElement);
     if (e.key === "Escape" || e.key === "Tab") { e.preventDefault(); onClose(); }
     else if (e.key === "ArrowDown") { e.preventDefault(); all[(at + 1) % all.length]?.focus(); }
@@ -946,7 +958,11 @@ function TabMenu({ label, items, onClose, anchor }: { label: string; items: { la
   };
   return (
     <div ref={box} role="menu" aria-label={label} className="stt-cs-menu" onKeyDown={keys} data-testid="csharp-menu">
-      {items.map(item => <button key={item.label} type="button" role="menuitem" tabIndex={-1} className="stt-cs-menu-item" onClick={() => { onClose(); item.run(); }}>{item.label}</button>)}
+      {items.map(item => item.checked === undefined
+        ? <button key={item.label} type="button" role="menuitem" tabIndex={-1} className="stt-cs-menu-item" onClick={() => { onClose(); item.run(); }}>{item.label}</button>
+        : <button key={item.label} type="button" role="menuitemcheckbox" aria-checked={item.checked} tabIndex={-1} className="stt-cs-menu-item is-check" onClick={item.run}>
+            <span className="stt-cs-menu-tick" aria-hidden="true">{item.checked ? "✓" : ""}</span>{item.label}
+          </button>)}
     </div>
   );
 }
