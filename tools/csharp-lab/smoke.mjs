@@ -64,6 +64,7 @@ window.addEventListener("message", e => {
   }
   if (m.type === "result" && pending.has(m.id)) { pending.get(m.id)(m.result); pending.delete(m.id); }
 });
+window.labInteractive = (source, stdin, library) => new Promise(res => { const id = "i" + (++n); pending.set(id, res); frame.contentWindow.postMessage({ type: "interactive", id, source, stdin, library }, "*"); });   // L3
 window.labRun = (source, stdin, library, fresh) => new Promise(res => { const id = "r" + (++n); pending.set(id, res); frame.contentWindow.postMessage({ type: "run", id, source, stdin, library, ...(fresh ? { fresh: true } : {}) }, "*"); });
 </script>`;
 const server = http.createServer((req, res) => {
@@ -235,6 +236,53 @@ for (const p of PROGRAMS) {
   expect(ok, "program «" + p.name + "»: " + JSON.stringify({ status: r.status, stdout: r.stdout, stderr: String(r.stderr).slice(0, 300) }));
   results.push({ name: p.name, ok, status: r.status, compileMs: r.compileMs, runMs: r.runMs, wallMs });
 }
+// L3 (docs/enterprise-csharp-lab-live-plan.md §4) — the interactive console, by replay: the program stops where it asks for a line not
+// given («awaiting-input», with what it printed up to then), runs again from its start with one line more, is compiled ONCE (a replay
+// reports no compile time), and a loop that retries on ANY error stops at the line it waits for (its catch clauses let the signal
+// through) instead of spinning to the time-out. Then 50 replays in a row: each answered right (the bridge replaces the runtime after
+// 40), and the runtime's memory measured as they go.
+const GREET = 'class P\n{\n    static void Main()\n    {\n        Console.Write("Name? ");\n        string n = Console.ReadLine();\n        Console.WriteLine("Hello " + n);\n    }\n}\n';
+const RETRY = 'class P\n{\n    static void Main()\n    {\n        int n;\n        while (true)\n        {\n            Console.Write("Number? ");\n            try { n = int.Parse(Console.ReadLine()); break; }\n            catch { Console.WriteLine("not a number"); }\n        }\n        Console.WriteLine(n * 2);\n    }\n}\n';
+const FILTERED = 'class P\n{\n    static void Main()\n    {\n        try { Console.WriteLine(Console.ReadLine().Length); }\n        catch (Exception e) when (e is NullReferenceException) { Console.WriteLine("no line"); }\n        finally { Console.WriteLine("finally"); }\n    }\n}\n';
+const SUM = 'class P\n{\n    static void Main()\n    {\n        int sum = 0;\n        while (true)\n        {\n            Console.Write("> ");\n            int x = int.Parse(Console.ReadLine());\n            if (x == 0) break;\n            sum += x;\n        }\n        Console.WriteLine("sum " + sum);\n    }\n}\n';
+const CONSOLE = [
+  { name: "console: waits for the first line", source: GREET, stdin: "",
+    ok: r => r.status === "awaiting-input" && r.stdout === "Name? " && r.stderr === "" },
+  { name: "console: a replay with the line — compiled once, the line read where it was asked", source: GREET, stdin: "Ali\n",
+    ok: r => r.status === "success" && r.stdout === "Name? Hello Ali\n" && r.compileMs === 0 && JSON.stringify(r.input && r.input.at) === "[6]" },
+  { name: "console: a loop that retries on any error stops at the line it waits for", source: RETRY, stdin: "x\n",
+    ok: (r, ms) => r.status === "awaiting-input" && r.stdout === "Number? not a number\nNumber? " && ms < 5000 },
+  { name: "console: … and goes on with the next line", source: RETRY, stdin: "x\n21\n",
+    ok: r => r.status === "success" && r.stdout === "Number? not a number\nNumber? 42\n" },
+  { name: "console: a catch with its own filter keeps it; a finally block prints nothing past the wait", source: FILTERED, stdin: "",
+    ok: r => r.status === "awaiting-input" && r.stdout === "" },
+  { name: "console: a compile error is the program's own (the line and the code)", source: "class P\n{\n    static void Main()\n    {\n        int x = 1\n    }\n}\n", stdin: "",
+    ok: r => r.status === "compile-error" && /Program\.cs\(5,\d+\): error CS1002/.test(r.stderr) },
+];
+for (const c of CONSOLE) {
+  const t0 = Date.now();
+  let r;
+  try { r = await page.evaluate(([s, i]) => window.labInteractive(s, i, ""), [c.source, c.stdin]); }
+  catch (e) { r = { status: "threw", stdout: "", stderr: String(e), compileMs: 0, runMs: 0 }; }
+  const wallMs = Date.now() - t0;
+  const ok = c.ok(r, wallMs);
+  expect(ok, "«" + c.name + "»: " + JSON.stringify({ status: r.status, stdout: r.stdout, stderr: String(r.stderr).slice(0, 300), compileMs: r.compileMs, input: r.input }));
+  results.push({ name: c.name, ok, status: r.status, compileMs: r.compileMs, runMs: r.runMs, wallMs });
+}
+const replayMemory = [];
+let replayOk = true;
+const replayT0 = Date.now();
+for (let i = 1; i <= 50; i++) {
+  const stdin = Array.from({ length: i }, () => "1\n").join("");
+  let r;
+  try { r = await page.evaluate(([s, inp]) => window.labInteractive(s, inp, ""), [SUM, stdin]); }
+  catch (e) { r = { status: "threw", stdout: "", stderr: String(e) }; }
+  const good = r.status === "awaiting-input" && r.stdout === "> ".repeat(i + 1);
+  if (!good) { replayOk = false; expect(false, "console replay " + i + ": " + JSON.stringify({ status: r.status, stdout: String(r.stdout).slice(0, 200), stderr: String(r.stderr).slice(0, 300) })); break; }
+  if (i === 1 || i % 10 === 0 || i === 39 || i === 41) replayMemory.push({ replay: i, memoryBytes: r.memoryBytes ?? null });
+}
+const replayWallMs = Date.now() - replayT0;
+results.push({ name: "console: 50 replays in a row (" + replayWallMs + " ms in all)", ok: replayOk, status: replayOk ? "awaiting-input" : "failed", compileMs: 0, runMs: 0, wallMs: replayWallMs });
 await new Promise(r => setTimeout(r, 2000));      // time for a request the program started to arrive, if it could
 expect(probeHits === 0, "a program reached the network from the lab worker (" + probeHits + " request(s) to /csharp-lab/__probe)");
 expect(violations.length === 0, "CSP violations: " + violations.join(" | "));
@@ -244,7 +292,7 @@ await browser.close();
 server.close();
 
 // ── report ──
-const report = { probeHits, size: { files: files.length, rawBytes, brotliBytes: brBytes, largest: byFile.slice(0, 12) }, start: { cold, warm }, programs: results, cspViolations: violations, pageErrors, failures };
+const report = { probeHits, size: { files: files.length, rawBytes, brotliBytes: brBytes, largest: byFile.slice(0, 12) }, start: { cold, warm }, programs: results, replayMemory, cspViolations: violations, pageErrors, failures };
 fs.writeFileSync(path.join(reportDir, "report.json"), JSON.stringify(report, null, 2));
 const md = [
   "## Teacher C# lab spike — in-browser Roslyn on .NET WebAssembly",
@@ -259,6 +307,8 @@ const md = [
   "",
   "| Program | OK | Status | Compile ms | Run ms | Wall ms |", "|---|---|---|---|---|---|",
   ...results.map(r => "| " + r.name + " | " + (r.ok ? "✅" : "❌") + " | " + r.status + " | " + r.compileMs + " | " + r.runMs + " | " + r.wallMs + " |"),
+  "",
+  "Console replays, the runtime's memory: " + replayMemory.map(m => "#" + m.replay + " " + (m.memoryBytes === null ? "?" : mb(m.memoryBytes))).join(" · "),
   "",
   "Largest files (Brotli): " + byFile.slice(0, 8).map(f => f.file + " " + mb(f.br)).join(" · "),
   "",

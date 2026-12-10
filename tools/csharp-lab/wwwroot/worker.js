@@ -1,6 +1,8 @@
 // Teacher C# lab — the .NET WebAssembly runtime (Roslyn) in a Web Worker. One request at a time:
 //   ← { type: "run", id, source, stdin, library }   → { type: "result", id, result, fatal }   (→ { type: "ready" } once started)
 //   ← { type: "trace", id, source, stdin, library, options }: the same, recorded step by step (Lab.Trace, phase V2)
+//   ← { type: "interactive", id, source, stdin, library }: L3 — a run that stops where the program asks for a line not yet typed
+//     (status «awaiting-input»; Lab.Interactive), with `memoryBytes`: the runtime's memory after it (measured by smoke.mjs)
 //   fatal: the runtime itself is gone (it ended itself): the lab terminates this worker and starts a fresh one for the next run.
 // The runtime's binary resources (the .wasm runtime and assemblies) are asked from the lab page, which asks the teacher's page:
 //   → { type: "fetch", id, name }   ← { type: "fetched", id, buffer | error }
@@ -70,13 +72,15 @@ const exports = await runtime.getAssemblyExports(runtime.getConfig().mainAssembl
 seal();
 self.addEventListener("message", event => {
   const m = event.data || {};
-  if (m.type !== "run" && m.type !== "trace" && m.type !== "columns") return;
+  if (m.type !== "run" && m.type !== "trace" && m.type !== "columns" && m.type !== "interactive") return;
   let result, fatal = false;
   try {
     result = JSON.parse(m.type === "trace"
       ? exports.Lab.Trace(String(m.source ?? ""), String(m.stdin ?? ""), String(m.library ?? ""), String(m.options ?? ""))
       // V23: the trace table's columns, proposed by the compiler — the program is compiled and read, never run
       : m.type === "columns" ? exports.Lab.TraceColumns(String(m.source ?? ""), String(m.library ?? ""), String(m.options ?? ""))
+      // L3 (docs/enterprise-csharp-lab-live-plan.md §4): the interactive console, by replay
+      : m.type === "interactive" ? exports.Lab.Interactive(String(m.source ?? ""), String(m.stdin ?? ""), String(m.library ?? ""))
       : exports.Lab.Run(String(m.source ?? ""), String(m.stdin ?? ""), String(m.library ?? "")));
   }
   catch (e) {
@@ -85,6 +89,10 @@ self.addEventListener("message", event => {
     result = ENDED.test(message)
       ? { status: "runtime-error", stdout: "", stderr: "Stack overflow: the program stopped the C# runtime — most often a recursion without a stopping condition.\n" + message, compileMs: 0, runMs: 0 }
       : { status: "internal-error", stdout: "", stderr: message, compileMs: 0, runMs: 0 };
+  }
+  if (m.type === "interactive" && result && typeof result === "object") {
+    const heap = runtime.Module && runtime.Module.HEAPU8;
+    if (heap && typeof heap.byteLength === "number") result.memoryBytes = heap.byteLength;
   }
   self.postMessage({ type: "result", id: m.id, result, fatal });
 });
