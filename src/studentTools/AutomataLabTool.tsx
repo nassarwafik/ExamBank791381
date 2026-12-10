@@ -2,6 +2,7 @@ import { useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEven
 import type { AutomataLabToolV1 } from "./studentToolsSpec";
 import { buildScene } from "../learning/activities/automatonScene";
 import { AutomatonPlayer } from "../learning/activities/AutomatonPlayer";
+import { Diagram } from "../learning/activities/automatonDiagram";
 import {
   BLANK, BOTTOM, EPS, KIND_LABEL, LEFT_END, MAX_STATES, addState, addTrapState, cellKey, checkDraft, initialDraft, labLayout, languageMaxLength,
   languageUpTo, missingArrows, nondeterminism, parseAlphabet, parseWords, removeState, runBatch, setAlphabet, unreachableStates,
@@ -12,6 +13,7 @@ import AutomataLabAlgorithms, { type Shelf } from "./AutomataLabAlgorithms";
 import AutomataWordTools from "./AutomataWordTools";
 import SaveDrawing from "./SaveDrawing";
 import AutomataLabCanvas, { finePointer } from "./AutomataLabCanvas";
+import AutomataLabRun, { LabRunStack, playOf, type LabRun } from "./AutomataLabRun";
 import { PdaRows, TmRows } from "./AutomataLabRows";
 import { copyDraft } from "./automataLabHandoff";
 import { clampLabSplit, useLabStudioPrefs, LAB_SPLIT_MAX, LAB_SPLIT_MIN, type LabPanel } from "./automataLabStudioPrefs";
@@ -68,9 +70,10 @@ export default function AutomataLabTool({ config, incoming, full = false }: {
   const [lengthWanted, setLengthWanted] = useState(4);
   const [listing, setListing] = useState<Stamped<LanguageListing> | null>(null);
   const [shelf, setShelf] = useState<Shelf>([]);
-  // AUTO-S1 — the studio layout's own choices: the side panel and the divider (this device only), and which of the drawing's tabs shows
+  // AUTO-S1 — the studio layout's own choices: the side panel and the divider (this device only)
   const [prefs, setPrefs] = useLabStudioPrefs();
-  const [stage, setStage] = useState<"edit" | "run">("edit");
+  // AUTO-S2 — the word run step by step on the studio's drawing: it belongs to the machine it ran on (an edit ends it)
+  const [run, setRun] = useState<Stamped<LabRun> | null>(null);
   const splitBox = useRef<HTMLDivElement>(null);
   const sideBox = useRef<HTMLElement>(null);
   // AUTO-A7 — a new copy from a book activity (React's "adjusting state on a prop change" pattern: once per seq)
@@ -94,6 +97,8 @@ export default function AutomataLabTool({ config, incoming, full = false }: {
   const fine = useMemo(finePointer, []);
   const studio = full && fine;   // AUTO-S1: a desktop in full screen; a phone, a tablet and the floating panel keep the stacked layout
   const batchNow = batch && batch.stamp === stamp ? batch.value : null;
+  const runNow = studio && run && run.stamp === stamp ? run.value : null;
+  const play = useMemo(() => (machine && runNow ? playOf(machine, runNow) : null), [machine, runNow]);
   const listingNow = listing && listing.stamp === stamp ? listing.value : null;
   const isFa = draft.kind === "DFA" || draft.kind === "NFA";
 
@@ -167,7 +172,7 @@ export default function AutomataLabTool({ config, incoming, full = false }: {
         </button>
       </section>
   );
-  const canvas = fine && machine && scene && layout ? <AutomataLabCanvas ids={ids} draft={draft} machine={machine} scene={scene} layout={layout} edit={edit} /> : null;
+  const canvas = fine && machine && scene && layout ? <AutomataLabCanvas ids={ids} draft={draft} machine={machine} scene={scene} layout={layout} edit={edit} step={play?.step} /> : null;
   const canvasWaits = fine && !machine ? <p className="stt-hint">الرسم بالفأرة يعود حين تصبح الآلة جاهزة (انظر «الفحوص»).</p> : null;
   const sTransitions = (
       <section className="learning-autodesign-section" aria-labelledby={ids + "-t"}>
@@ -266,7 +271,7 @@ export default function AutomataLabTool({ config, incoming, full = false }: {
 
   // AUTO-S1 (docs/enterprise-automata-lab-a4.md §27; owner request 2026-12-10) — the STUDIO layout, on a desktop (a fine pointer) in
   // full screen: one tool bar (the machine's kind and alphabet, the example, «آلة جديدة», whether the machine is ready), the drawing
-  // at the left — edited by mouse, or run step by step — a divider that moves, and at the right a panel chosen on a side rail
+  // at the left — edited by mouse, and (AUTO-S2) a word run step by step on that same drawing — a divider that moves, and at the right a panel chosen on a side rail
   // («البناء»: the states and the transitions; «الفحوص»; «كلمات كثيرة»; «لغة آلتي»; «الخوارزميات»; «أدوات الكلمات»). The same state,
   // sections and rules as the stacked layout below (a teacher's level hides the same things): only their places change.
   if (studio) {
@@ -283,13 +288,6 @@ export default function AutomataLabTool({ config, incoming, full = false }: {
       if (!next) return;
       e.preventDefault(); choose(next.id);
       (e.currentTarget.querySelector("#" + CSS.escape(ids + "-tab-" + next.id)) as HTMLElement | null)?.focus();
-    };
-    const stageKeys = (e: ReactKeyboardEvent<HTMLDivElement>) => {  // the drawing's two tabs: either arrow goes to the other one
-      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-      e.preventDefault();
-      const next = stage === "edit" ? "run" : "edit";
-      setStage(next);
-      (e.currentTarget.querySelector("#" + CSS.escape(ids + "-stage-" + next)) as HTMLElement | null)?.focus();
     };
     /** The side panel's share of the width from a pointer's place (the panel starts at the rail: on the right in RTL). */
     const splitAt = (clientX: number) => {
@@ -324,7 +322,7 @@ export default function AutomataLabTool({ config, incoming, full = false }: {
     const ready = issues === 0;
     const readyText = ready ? "✓ الآلة جاهزة" : issues === 1 ? "ملاحظة واحدة" : issues === 2 ? "ملاحظتان" : issues + " ملاحظات";
     return (
-      <div className="alab is-studio" data-testid="tool-automataLab" data-layout="studio" dir="rtl">
+      <div className={"alab is-studio" + (play ? " is-running" : "")} data-testid="tool-automataLab" data-layout="studio" dir="rtl">
         <div className="alab-bar" role="toolbar" aria-label="أدوات المختبر">
           <div className="alab-bar-group">
             {kinds.length > 1 ? (
@@ -379,18 +377,21 @@ export default function AutomataLabTool({ config, incoming, full = false }: {
           </section>
           <div className="alab-splitter" role="separator" aria-orientation="vertical" aria-label="الحدّ بين اللوحة والرسم" tabIndex={0}
             aria-valuemin={LAB_SPLIT_MIN} aria-valuemax={LAB_SPLIT_MAX} aria-valuenow={prefs.split} onPointerDown={dragSplit} onKeyDown={splitKeys} data-testid="alab-splitter" />
-          <section className="alab-stage" aria-label="الرسم">
-            <div role="tablist" aria-label="الرسم" className="alab-stage-tabs" onKeyDown={stageKeys}>
-              {([["edit", "الرسم والتعديل"], ["run", "التشغيل خطوة خطوة"]] as const).map(([id, label]) => (
-                <button key={id} type="button" role="tab" id={ids + "-stage-" + id} aria-selected={stage === id} aria-controls={ids + "-stagepane-" + id} tabIndex={stage === id ? 0 : -1}
-                  className={"alab-stage-tab" + (stage === id ? " is-active" : "")} onClick={() => setStage(id)} data-testid={"alab-stage-" + id}>{label}</button>
-              ))}
-            </div>
-            <div role="tabpanel" id={ids + "-stagepane-edit"} aria-labelledby={ids + "-stage-edit"} className="alab-stage-body" hidden={stage !== "edit"}>
-              {canvas ?? <p className="stt-hint">يظهر الرسم هنا حين تصبح الآلة جاهزة (انظر «الفحوص»).</p>}
-            </div>
-            <div role="tabpanel" id={ids + "-stagepane-run"} aria-labelledby={ids + "-stage-run"} className="alab-stage-body" hidden={stage !== "run"}>
-              {sRun}
+          <section className="alab-stage" aria-label="الرسم والتشغيل">
+            <div className="alab-stage-body">
+              {machine && scene && (
+                <AutomataLabRun ids={ids} machine={machine} play={play} word={runNow?.word ?? ""} onRun={r => setRun(r && { stamp, value: r })}
+                  extra={   // «حفظ صورة»: a clean copy of the drawing (no handles), with the run's step when a word is running
+                    <div className="lab-drawing alab-save">
+                      <SaveDrawing fileName="machine" />
+                      <div className="alab-export" aria-hidden="true" inert><Diagram machine={machine} scene={scene} step={play?.step ?? { active: [], used: [] }} ids={ids + "-save"} live={false} /></div>
+                    </div>
+                  } />
+              )}
+              <div className="alab-stage-row">
+                {canvas ?? <p className="stt-hint">يظهر الرسم هنا حين تصبح الآلة جاهزة (انظر «الفحوص»).</p>}
+                {play && <LabRunStack step={play.step} />}
+              </div>
             </div>
           </section>
         </div>

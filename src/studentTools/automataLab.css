@@ -50,7 +50,7 @@
   border: 0; border-block-end: 1px solid var(--eb-border); background: transparent; color: var(--eb-text-secondary); font: inherit; font-size: var(--eb-fs-13); cursor: pointer; text-align: center; }
 .alab-rail-tab:hover { color: var(--eb-text); background: var(--eb-surface-2); }
 .alab-rail-tab.is-active { color: var(--eb-primary-strong); background: var(--eb-primary-050); box-shadow: inset 3px 0 0 var(--eb-primary); font-weight: var(--eb-fw-semibold); }
-.alab-rail-tab:focus-visible, .alab-stage-tab:focus-visible { outline: 2px solid var(--eb-primary); outline-offset: -2px; }
+.alab-rail-tab:focus-visible { outline: 2px solid var(--eb-primary); outline-offset: -2px; }
 .alab-rail-icon { display: inline-flex; line-height: 0; }
 .alab-rail-dot { position: absolute; inset-block-start: var(--eb-space-2); inset-inline-end: var(--eb-space-3); inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--eb-danger-tx); }
 .alab-side { min-inline-size: 0; min-block-size: 0; overflow: auto; background: var(--eb-surface); }
@@ -59,20 +59,37 @@
 .alab-splitter { cursor: col-resize; background: var(--eb-border); touch-action: none; }
 .alab-splitter:hover, .alab-splitter:focus-visible { background: var(--eb-primary); outline: none; }
 .alab-stage { display: flex; flex-direction: column; min-inline-size: 0; min-block-size: 0; }
-.alab-stage-tabs { display: flex; align-items: stretch; min-block-size: 40px; background: var(--eb-surface-2); border-block-end: 1px solid var(--eb-border); }
-.alab-stage-tab { display: inline-flex; align-items: center; min-block-size: 40px; padding: 0 var(--eb-space-4); border: 0; border-inline-end: 1px solid var(--eb-border); border-block-start: 2px solid transparent;
-  background: transparent; color: var(--eb-text-secondary); font: inherit; font-size: var(--eb-fs-14); white-space: nowrap; cursor: pointer; }
-.alab-stage-tab:hover { color: var(--eb-text); }
-.alab-stage-tab.is-active { background: var(--eb-bg); color: var(--eb-text); border-block-start-color: var(--eb-primary); font-weight: var(--eb-fw-semibold); }
+/* AUTO-S2 (§28): the word's run above the drawing it is shown on; «حفظ صورة» at the end of the word's row */
+.alab-save { flex-direction: row; align-items: center; margin-inline-start: auto; }
+.alab-export { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); pointer-events: none; }
+.alab-run { display: flex; flex-direction: column; gap: var(--eb-space-2); padding: var(--eb-space-2) var(--eb-space-3); background: var(--eb-surface); border: 1px solid var(--eb-border); border-radius: var(--eb-r); }
+.alab-run-form { display: flex; flex-wrap: wrap; align-items: center; gap: var(--eb-space-2); }
+.alab-run-word { flex: 1 1 5rem; min-inline-size: 5rem; max-inline-size: 22rem; min-height: 40px; font-family: var(--eb-font-mono, ui-monospace, monospace); }
+.alab-run .stt-btn { min-height: 40px; padding-inline: var(--eb-space-3); }
+.alab-run-go { display: inline-flex; align-items: center; gap: var(--eb-space-2); }
+.alab-run-now { display: flex; flex-direction: column; gap: var(--eb-space-2); }
+.alab-run-now .learning-automaton-word { margin-inline-start: auto; }
+/* a desktop's pointer: the steps' controls need no touch target's height; the tape on one line; so the drawing keeps its room */
+.alab-run-now .learning-automaton-btn { min-height: 36px; padding-block: 0; }
+.alab-run-now .learning-automaton-tape { display: flex; align-items: center; gap: var(--eb-space-3); }
+.alab-run-now .learning-automaton-tape .learning-automaton-heading { margin: 0; }
+.alab-run-now .learning-automaton-note, .alab-run-now .learning-automaton-verdict { padding-block: var(--eb-space-1); }
+/* while a word runs the how-to-draw line gives its room to the steps; on a short screen the drawing's tool row too (the sheet itself,
+   the panel's table and Ctrl+Z still edit; «إنهاء التشغيل» brings the row back) */
+.alab.is-studio.is-running .alab-canvas-tools + .stt-hint { display: none; }
+@media (max-height: 900px) { .alab.is-studio.is-running .alab-canvas-tools { display: none; } }
+.alab-stage-row { flex: 1 1 auto; min-block-size: 0; display: flex; align-items: stretch; gap: var(--eb-space-3); }
+.alab-stage-row > .alab-canvas { flex: 1 1 auto; min-inline-size: 0; min-block-size: 0; }
+.alab-run-form .learning-automaton-keys { flex: 0 1 auto; }
+.alab-run-form .learning-automaton-key { min-height: 40px; min-width: 40px; }
+/* the stack is beside the drawing; its «القمة» tag is written at the cell's right, in the room kept for it here (the lab is RTL) */
+.alab-run-stack { flex: 0 0 auto; align-self: flex-start; padding-right: 2.75rem; }
 .alab-stage-body { flex: 1 1 auto; min-block-size: 0; overflow: auto; display: flex; flex-direction: column; gap: var(--eb-space-2); padding: var(--eb-space-3) var(--eb-space-4); }
 /* the drawing takes the room the studio gives it (its sheet is the pane's height) */
-.alab.is-studio .alab-stage-body > .alab-canvas { flex: 1 1 auto; min-block-size: 0; }
 .alab.is-studio .alab-canvas-stage { flex: 1 1 auto; display: flex; flex-direction: column; min-block-size: 16rem; }
 .alab.is-studio .alab-canvas-box { flex: 1 1 auto; background: var(--eb-surface); }
 /* the drawing's own frame is the sheet's in the studio (one frame, not two) */
 .alab.is-studio .alab-canvas-box > .learning-automaton-canvas { border: 0; background: transparent; overflow: visible; }
-/* the run's heading is its tab's name */
-.alab.is-studio .alab-stage-body > .learning-autodesign-section > .learning-autodesign-heading { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .alab-statusbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--eb-space-1) var(--eb-space-4); margin: 0; padding: var(--eb-space-1) var(--eb-space-3); min-block-size: 1.75rem;
   background: var(--eb-surface); border-block-start: 1px solid var(--eb-border); font-size: var(--eb-fs-13); color: var(--eb-text-secondary); }
 .alab-status-ok { margin-inline-start: auto; color: var(--eb-success-tx); font-weight: var(--eb-fw-semibold); }

@@ -3,7 +3,8 @@
 //   • where: full screen AND a fine pointer only — the floating panel, and a phone or a tablet even in full screen, keep the stacked
 //     layout exactly (its numbered sections, the drawing inside «الانتقالات»);
 //   • the studio: one tool bar (kind, alphabet, example, «آلة جديدة», the readiness badge), a rail of panels, a divider, the drawing
-//     (edited once — never drawn twice in the editor — or run step by step), a status bar; the sections' rules are the same;
+//     (edited once — never drawn twice in the editor), a status bar; the sections' rules are the same. The drawing's two tabs of S1
+//     («الرسم والتعديل» / «التشغيل خطوة خطوة») were replaced by decision in AUTO-S2 (§28): automataLab.s2.test.tsx;
 //   • a teacher's level hides in the studio exactly what it hides in the stacked layout;
 //   • the presentation choices (panel, divider) are kept on the device under one key, validated on read, and hold no machine.
 import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
@@ -53,7 +54,7 @@ describe("S1 — the studio", () => {
     expect(within(screen.getByTestId("alab-pane-build")).getByRole("heading", { name: "الحالات" })).toBeTruthy();
     expect(within(screen.getByTestId("alab-pane-build")).getByRole("region", { name: "جدول الانتقالات" })).toBeTruthy();
     expect(screen.getAllByTestId("alab-canvas").length).toBe(1);
-    expect(screen.getByRole("region", { name: "الرسم" }).contains(screen.getByTestId("alab-canvas"))).toBe(true);
+    expect(screen.getByRole("region", { name: "الرسم والتشغيل" }).contains(screen.getByTestId("alab-canvas"))).toBe(true);
     expect(screen.getByTestId("alab-pane-build").contains(screen.getByTestId("alab-canvas"))).toBe(false);
     expect(screen.queryByRole("heading", { name: /^[٠-٩]+\. / })).toBeNull();
   });
@@ -91,18 +92,6 @@ describe("S1 — the studio", () => {
     fireEvent.click(screen.getByRole("tab", { name: "البناء" }));
     fireEvent.click(screen.getByRole("button", { name: "إضافة حالة" }));
     expect(screen.queryByRole("region", { name: "نتائج الكلمات" })).toBeNull();
-  });
-  it("the drawing's two tabs: «الرسم والتعديل» (the editor), «التشغيل خطوة خطوة» (the book's player)", () => {
-    studio(); example();
-    const edit = screen.getByRole("tab", { name: "الرسم والتعديل" }), run = screen.getByRole("tab", { name: "التشغيل خطوة خطوة" });
-    expect([edit.getAttribute("aria-selected"), run.getAttribute("aria-selected")]).toEqual(["true", "false"]);
-    expect(screen.getByRole("button", { name: "الخطوة التالية", hidden: true }).closest("[hidden]")).not.toBeNull();
-    fireEvent.click(run);
-    expect(screen.getByTestId("alab-canvas").closest("[hidden]")).not.toBeNull();
-    expect(screen.getByRole("button", { name: "الخطوة التالية" })).toBeTruthy();
-    expect(screen.getByTestId("save-drawing")).toBeTruthy();
-    fireEvent.keyDown(run, { key: "ArrowLeft" });
-    expect(edit.getAttribute("aria-selected")).toBe("true");
   });
   it("the readiness badge: ready, or what is missing — it opens «الفحوص»", () => {
     studio();

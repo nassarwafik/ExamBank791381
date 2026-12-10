@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
-import { edgeKey, type Machine, type PdaOp, type TmMove } from "../learning/activities/automaton";
+import { edgeKey, type Machine, type PdaOp, type RunStep, type TmMove } from "../learning/activities/automaton";
 import { Diagram } from "../learning/activities/automatonDiagram";
 import type { Scene } from "../learning/activities/automatonScene";
 import {
@@ -104,8 +104,11 @@ function RowsOfArrow({ draft, from, to, edit, say }: { draft: LabDraft; from: st
   );
 }
 
-export default function AutomataLabCanvas({ ids, draft, machine, scene, layout, edit, maxStates = MAX_STATES }: {
+export default function AutomataLabCanvas({ ids, draft, machine, scene, layout, edit, maxStates = MAX_STATES, step }: {
   ids: string; draft: LabDraft; machine: Machine; scene: Scene; layout: Record<string, Cell>; edit: (d: LabDraft) => void; maxStates?: number;
+  /** AUTO-S2 — a run's step shown on the drawing being edited (the lab's studio): its state(s) and the arrow it used are lit instead of
+   *  the chosen state (whose link handles still mark it). Absent everywhere else: the drawing is as before. */
+  step?: Pick<RunStep, "active" | "used">;
 }) {
   const limit = Math.min(maxStates, MAX_STATES);
   const box = useRef<HTMLDivElement>(null);
@@ -343,7 +346,7 @@ export default function AutomataLabCanvas({ ids, draft, machine, scene, layout, 
           aria-label="محرّر الرسم: الأسهم تنقل الحالة المختارة خانة، ومع Shift خطوة صغيرة" onKeyDown={onKeyDown}
           onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={() => setDrag(null)} onDoubleClick={onDoubleClick}
           data-testid="alab-canvas">
-          <Diagram machine={machine} scene={drag?.kind === "move" || drag?.kind === "bend" ? { ...scene, box: drag.box } : roomy} step={{ active: [sel], used: arrow ? [arrowId] : [] }} ids={ids + "-draw"} live={false} hit>
+          <Diagram machine={machine} scene={drag?.kind === "move" || drag?.kind === "bend" ? { ...scene, box: drag.box } : roomy} step={step ?? { active: [sel], used: arrow ? [arrowId] : [] }} ids={ids + "-draw"} live={false} hit>
             <g aria-hidden="true">
               {over && <circle className="alab-canvas-target" cx={scene.pos[over].x} cy={scene.pos[over].y} r={scene.r + 6} />}
               {drag?.kind === "arrow" && <line className="alab-canvas-line" x1={scene.pos[drag.from].x} y1={scene.pos[drag.from].y} x2={drag.end.x} y2={drag.end.y} />}
