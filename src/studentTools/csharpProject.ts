@@ -24,8 +24,9 @@ export const FILE_NAME = /^[A-Za-z_][A-Za-z0-9_]*\.cs$/;
 
 const USING = /^\s*(?:global\s+)?using\s+(?:static\s+)?[A-Za-z_][\w.]*(?:\s*=\s*[A-Za-z_][\w.<>, ]*)?\s*;\s*$/;
 const SKIPPABLE = /^\s*(?:$|\/\/)/;
-/** As the lab decides whether to wrap a program (tools/csharp-lab/Lab.cs DeclaresClass). */
-const DECLARES_CLASS = /\bclass\s+[A-Za-z_]/;
+/** As the lab decides whether to wrap a program (tools/csharp-lab/Lab.cs DeclaresClass) — CE11: any type (a file of an interface, an
+ *  enum, a struct or a record stays at the top level, never nested in Program). */
+const DECLARES_CLASS = /\b(?:class|interface|enum|struct|record)\s+[A-Za-z_]/;
 const WRAP_OPEN = "public partial class Program {";
 
 export type NameCheck = "ok" | "form" | "long" | "taken";
@@ -44,6 +45,26 @@ export function asFileName(typed: string): string | null {
   const t = typed.trim();
   const n = /\.cs$/i.test(t) ? t.slice(0, -3) + ".cs" : t + ".cs";
   return FILE_NAME.test(n) && n.length <= FILE_NAME_MAX ? n : null;
+}
+
+/** CE11 (§21) — «+»: a new file from a template, its type named as the file. */
+export type FileKind = "class" | "interface" | "enum" | "record";
+export const FILE_KINDS: readonly { kind: FileKind; label: string; base: string }[] = [
+  { kind: "class", label: "صنف (class)", base: "Class" },
+  { kind: "interface", label: "واجهة (interface)", base: "IShape" },
+  { kind: "enum", label: "تعداد (enum)", base: "Kind" },
+  { kind: "record", label: "سجل (record)", base: "Item" },
+];
+export function fileTemplate(kind: FileKind, name: string): string {
+  const type = name.replace(/\.cs$/, "");
+  return kind === "class" ? "public class " + type + "\n{\n}\n"
+    : kind === "interface" ? "public interface " + type + "\n{\n}\n"
+      : kind === "enum" ? "public enum " + type + "\n{\n    First,\n    Second,\n}\n"
+        : "public record " + type + "(string Name);\n";
+}
+/** A free name for a new file of a kind: Class1.cs, IShape1.cs, … */
+export function newKindName(files: readonly CsFile[], base: string): string {
+  for (let i = 1; ; i++) { const n = base + i + ".cs"; if (checkFileName(n, files.map(f => f.name)) === "ok") return n; }
 }
 
 /** The leading `using` lines of a file (0-based indexes): before its first line that is not blank, a comment or a `using`. */

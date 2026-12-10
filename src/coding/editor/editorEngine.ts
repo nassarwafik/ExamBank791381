@@ -53,6 +53,8 @@ export type EditorEngineCreateOptions = {
   /** CE3 — the course book's C# editor only: a margin for breakpoints; a click on it (or on a line number) and F9 (the cursor's
    *  line) toggle one. Absent: no margin, nothing taken. */
   onToggleLine?: (line: number) => void;
+  /** CE11 — the C# studio's status bar only: the caret's place (1-based) whenever it moves. Absent: nothing listened to. */
+  onCursor?: (line: number, column: number) => void;
 };
 export type EditorEngine = { kind: string; create(host: HTMLElement, options: EditorEngineCreateOptions): EditorEngineHandle };
 export type EditorEngineLoader = () => Promise<EditorEngine>;
