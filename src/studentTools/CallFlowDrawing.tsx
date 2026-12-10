@@ -1,4 +1,5 @@
 import { flowSentence, type CallFlow, type FlowFrame } from "./callFlow";
+import { lineWords, useTraceLines, type TraceLines } from "../learning/activities/traceLines";
 import SaveDrawing from "./SaveDrawing";
 
 /**
@@ -15,8 +16,10 @@ const BADGE: Record<string, string> = { value: "نسخة", ref: "ref", out: "out
 // The drawing is left to right (like the code). An SVG <text> that MIXES Arabic and code is reordered by the browser's bidi (and
 // Chromium's SVG text ignores the isolate controls), so every Arabic phrase and every code piece is a <text> of its own, placed one
 // after the other: «من السطر 28» then «Swap(ref a, ref b)»; «Swap» then «تعمل الآن».
-const fromText = (f: FlowFrame) => (f.from ? "من السطر " + f.from : "");
-const caption = (f: FlowFrame) => (f.from ? fromText(f) + (f.site ? "  " + f.site : "") : "");   // its width only
+// CE10b: in a program of several files the line is its file's («من السطر 16»), and the file goes with the code piece («Student.cs: …»)
+const fromText = (place: TraceLines, f: FlowFrame) => (f.from ? "من السطر " + (place(f.from).line ?? f.from) : "");
+const siteText = (place: TraceLines, f: FlowFrame) => { const file = f.from ? place(f.from).file : null; return file ? file + (f.site ? ": " + f.site : "") : f.site; };
+const caption = (place: TraceLines, f: FlowFrame) => (f.from ? fromText(place, f) + (siteText(place, f) ? "  " + siteText(place, f) : "") : "");   // its width only
 
 /** An arrowhead at (x, y), pointing left (into a box's right side) or right (into its left side). Drawn by hand: no <marker> ids. */
 function Head({ x, y, className, left }: { x: number; y: number; className: string; left?: boolean }) {
@@ -25,16 +28,17 @@ function Head({ x, y, className, left }: { x: number; y: number; className: stri
 }
 
 export default function CallFlowDrawing({ flow, names, fileName = "calls" }: { flow: CallFlow; names: (i: number) => string; fileName?: string }) {
+  const place = useTraceLines();
   const badgeW = Math.max(0, ...flow.frames.flatMap(f => f.vars.map(v => (v.param ? ar(BADGE[v.param.kind]) + 14 : 0))));
   const nameW = Math.max(24, ...flow.frames.flatMap(f => f.vars.map(v => mono(v.name) + 14)));
   const valW = Math.max(40, ...flow.frames.flatMap(f => f.vars.map(v => mono(v.text) + 18)));
   const W = Math.max(badgeW + nameW + valW, ar("السهم المتّصل: المتغيّر نفسه · السهم المتقطّع: نسخة من القيمة"),
-    ...flow.frames.map(f => Math.max(mono(f.name) + (f.running ? ar("تعمل الآن") + 12 : 0) + 20, ar(fromText(f)) + (f.site ? mono(f.site) + 10 : 0) + 20)));
+    ...flow.frames.map(f => Math.max(mono(f.name) + (f.running ? ar("تعمل الآن") + 12 : 0) + 20, ar(fromText(place, f)) + (siteText(place, f) ? mono(siteText(place, f)!) + 10 : 0) + 20)));
   const x = PAD + LEFT;
   const boxes = new Map<number, { y: number; h: number; f: FlowFrame }>();
   let y = PAD;
   for (const f of flow.frames) {
-    const h = HEAD + (caption(f) ? CAP : 0) + Math.max(1, f.vars.length) * ROW;
+    const h = HEAD + (caption(place, f) ? CAP : 0) + Math.max(1, f.vars.length) * ROW;
     boxes.set(f.index, { y, h, f });
     y += h + GAP;
   }
@@ -42,7 +46,7 @@ export default function CallFlowDrawing({ flow, names, fileName = "calls" }: { f
     const b = boxes.get(frame);
     if (!b) return null;
     const i = b.f.vars.findIndex(v => v.name === name);
-    return i < 0 ? null : b.y + HEAD + (caption(b.f) ? CAP : 0) + i * ROW + ROW / 2;
+    return i < 0 ? null : b.y + HEAD + (caption(place, b.f) ? CAP : 0) + i * ROW + ROW / 2;
   };
   const R = x + W;
   const links = flow.links.map((l, k) => ({ l, a: rowY(l.callee.frame, l.callee.name), b: rowY(l.caller.frame, l.caller.name), off: 26 + k * 16 }))
@@ -56,17 +60,17 @@ export default function CallFlowDrawing({ flow, names, fileName = "calls" }: { f
     <SaveDrawing fileName={fileName} />
     <div className="learning-ds-canvas lab-flow" dir="ltr">
       <svg className="learning-ds-svg" viewBox={`0 0 ${width} ${height}`} width={width} height={height} style={{ minWidth: Math.round(width * 0.72) }}
-        role="img" aria-label={flowSentence(flow, names)}>
+        role="img" aria-label={flowSentence(flow, names, l => lineWords(place, l))}>
         {[...boxes.values()].map(({ y: by, h, f }) => {
-          const cap = caption(f);
+          const cap = caption(place, f);
           const top = by + HEAD + (cap ? CAP : 0);
           return (
             <g key={f.index}>
               <rect className={"lab-flow-box" + (f.running ? " is-running" : "")} x={x} y={by} width={W} height={h} rx="6" />
               <text className="lab-og-title" x={x + 10} y={by + HEAD / 2 + 5}>{f.name}</text>
               {f.running && <text className="lab-og-new" x={x + 10 + mono(f.name) + 12} y={by + HEAD / 2 + 5}>تعمل الآن</text>}
-              {cap && <text className="learning-ds-tag" x={x + 10} y={by + HEAD + CAP / 2 + 3}>{fromText(f)}</text>}
-              {cap && f.site && <text className="lab-flow-site" x={x + 10 + ar(fromText(f)) + 10} y={by + HEAD + CAP / 2 + 3}>{f.site}</text>}
+              {cap && <text className="learning-ds-tag" x={x + 10} y={by + HEAD + CAP / 2 + 3}>{fromText(place, f)}</text>}
+              {cap && siteText(place, f) && <text className="lab-flow-site" x={x + 10 + ar(fromText(place, f)) + 10} y={by + HEAD + CAP / 2 + 3}>{siteText(place, f)}</text>}
               {f.vars.length === 0 && <text className="learning-ds-muted" x={x + 10} y={top + ROW / 2 + 4}>لا متغيرات</text>}
               {f.vars.map((v, i) => {
                 const ry = top + i * ROW;

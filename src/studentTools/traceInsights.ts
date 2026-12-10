@@ -635,12 +635,12 @@ export function traceTableWith(trace: DsTrace, upTo: number, spec: TraceTableSpe
 
 /** The table as text with tabs (pasted into a spreadsheet or a document, it keeps its columns); V22: only the columns shown, each
  *  under its title when it has one. */
-export function traceTableText(t: TraceTable): string {
+export function traceTableText(t: TraceTable, lineText: (line: number) => string = String): string {
   const lead: TraceFixedId[] = ["step", "line", "call", "depth"], tail: TraceFixedId[] = ["cond", "ret", "out"];
   const fixed = (ids: TraceFixedId[]) => ids.filter(id => t.show[id]);
   const head = [...fixed(lead).map(id => TRACE_FIXED_NAMES[id]), ...t.columns.map((c, j) => t.titles[j] ?? c), ...fixed(tail).map(id => TRACE_FIXED_NAMES[id])].join("\t");
   const body = t.rows.map(r => {
-    const at: Record<TraceFixedId, string> = { step: String(r.step + 1), line: String(r.line), call: String(r.call), depth: String(r.depth),
+    const at: Record<TraceFixedId, string> = { step: String(r.step + 1), line: lineText(r.line), call: String(r.call), depth: String(r.depth),
       cond: r.test ? r.test.text + " → " + (r.test.value ? "true" : "false") : "", ret: r.ret ?? "", out: r.printed.replace(/\s+/g, " ").trim() };
     return [...fixed(lead).map(id => at[id]), ...r.cells.map(c => c ?? ""), ...fixed(tail).map(id => at[id])].join("\t");
   });

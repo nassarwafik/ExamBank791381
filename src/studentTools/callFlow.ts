@@ -67,10 +67,10 @@ export function callFlowOf(step: DsStep, prev: DsStep | undefined, trace: Pick<D
 
 const KIND: Record<DsPass, string> = { value: "نسخة", ref: "ref", out: "out", in: "in" };
 /** The call flow in words (the drawing's screen-reader sentence). */
-export function flowSentence(flow: CallFlow, names: (i: number) => string): string {
+export function flowSentence(flow: CallFlow, names: (i: number) => string, lineText: (line: number) => string = l => "السطر " + l): string {
   const parts = ["مكدّس الاستدعاءات، من الدالة الجارية إلى من استدعاها."];
   for (const f of flow.frames) {
-    const head = f.name + (f.running ? " (تعمل الآن)" : "") + (f.site ? "، استُدعيت من السطر " + f.from + ": " + f.site : f.from ? "، استُدعيت من السطر " + f.from : "");
+    const head = f.name + (f.running ? " (تعمل الآن)" : "") + (f.from && f.site ? "، استُدعيت من " + lineText(f.from) + ": " + f.site : f.from ? "، استُدعيت من " + lineText(f.from) : "");
     const vars = f.vars.map(v => v.name + " = " + v.text + (v.param ? " (" + (v.param.kind === "value" ? KIND.value + " من " + v.param.arg : "هو " + (v.param.v ?? v.param.arg) + " في " + names(f.index - 1) + "، " + v.param.kind) + ")" : ""));
     parts.push(head + ": " + (vars.length ? vars.join("، ") : "لا متغيرات") + ".");
   }

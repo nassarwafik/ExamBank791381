@@ -14,7 +14,8 @@
 
 export type CsFile = { name: string; source: string };
 export type Origin = { file: number; line: number };
-export type Joined = { source: string; origin: readonly (Origin | null)[] };
+/** `head`: how many lines at the program's top are the lifted `using` lines (their files keep a blank line in their place). */
+export type Joined = { source: string; origin: readonly (Origin | null)[]; head: number };
 
 export const MAIN_FILE = "Program.cs";
 export const PROJECT_FILES_MAX = 8;
@@ -81,7 +82,7 @@ function leadingUsings(lines: readonly string[]): number[] {
 export function joinProject(files: readonly CsFile[]): Joined {
   if (files.length === 1) {
     const lines = files[0].source.split("\n");
-    return { source: files[0].source, origin: lines.map((_, i) => ({ file: 0, line: i + 1 })) };
+    return { source: files[0].source, origin: lines.map((_, i) => ({ file: 0, line: i + 1 })), head: 0 };
   }
   const head: string[] = [], headOrigin: Origin[] = [], seen = new Set<string>();
   const body: string[] = [], bodyOrigin: (Origin | null)[] = [];
@@ -97,7 +98,7 @@ export function joinProject(files: readonly CsFile[]): Joined {
     lines.forEach((l, i) => { body.push(lifted.has(i) ? "" : l); bodyOrigin.push({ file, line: i + 1 }); });
     if (wrap) { body.push("}"); bodyOrigin.push(null); }
   });
-  return { source: [...head, ...body].join("\n"), origin: [...headOrigin, ...bodyOrigin] };
+  return { source: [...head, ...body].join("\n"), origin: [...headOrigin, ...bodyOrigin], head: head.length };
 }
 
 /** Where a program line (1-based) came from; null for a line the join added or outside the program. */
@@ -106,6 +107,16 @@ export const originOf = (j: Joined, line: number): Origin | null => j.origin[lin
 export function programLineOf(j: Joined, file: number, line: number): number | null {
   for (let i = 0; i < j.origin.length; i++) { const o = j.origin[i]; if (o && o.file === file && o.line === line) return i + 1; }
   return null;
+}
+
+/** CE10b — how the visual run says a line of the joined program: its number in its file, and the file (csharpProject §20.1). The lifted
+ *  `using` lines at the top and the lines the join added have no number of their own (`line: null`). One file: none of this. */
+export function traceLinesOf(j: Joined, files: readonly CsFile[]): (line: number) => { line: number | null; file: string | null } {
+  return line => {
+    const o = originOf(j, line);
+    const own = o && line > j.head ? o : null;   // a lifted `using` at the top: no file's line
+    return { line: own ? own.line : null, file: own ? files[own.file]?.name ?? null : null };
+  };
 }
 
 /** The runners' text with the program's places said as the learner's own (file, line): «Program.cs(40,9)» → «Student.cs(4,9)», and

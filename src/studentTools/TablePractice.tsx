@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { sameAnswer, type TraceRow, type TraceTable } from "./traceInsights";
+import { lineWords, useTraceLines } from "../learning/activities/traceLines";
 
 // Visual lab V26 (docs/enterprise-csharp-trace-table-columns.md §11) — «املأ الجدول بنفسك»: the NEXT row of «جدول التتبّع» (the first
 // one after the step shown, with the columns chosen) to be written by the learner before it is seen; «تحقّق» compares every cell with
@@ -18,12 +19,13 @@ function Row({ table, next, onGo }: Props & { next: TraceRow }) {
     ...table.columns.map((c, j) => ({ label: table.titles[j] ?? c, expected: next.cells[j] })),
     ...(table.show.ret ? [{ label: "تُعيد", expected: next.ret }] : []),
   ];
+  const place = useTraceLines();
   const [typed, setTyped] = useState<string[]>(() => fields.map(() => ""));
   const [checked, setChecked] = useState<boolean[] | null>(null);
   const right = checked ? checked.filter(Boolean).length : 0;
   return (
     <div className="lab-tt-practice" role="group" aria-label="السطر التالي: اكتبه بنفسك" data-testid="lab-tt-practice">
-      <p className="stt-hint">السطر التالي في الجدول: الخطوة {next.step + 1}، السطر {next.line}. اكتب قيمه كما تتوقّعها، ثم «تحقّق». تمرين فقط: لا علامة، ولا يُرسل شيء.</p>
+      <p className="stt-hint">السطر التالي في الجدول: الخطوة {next.step + 1}، {lineWords(place, next.line)}. اكتب قيمه كما تتوقّعها، ثم «تحقّق». تمرين فقط: لا علامة، ولا يُرسل شيء.</p>
       <div className="lab-tt-practice-cells">
         {fields.map((f, i) => (
           <label key={i} className={"lab-tt-practice-cell" + (checked ? (checked[i] ? " is-right" : " is-wrong") : "")}>
