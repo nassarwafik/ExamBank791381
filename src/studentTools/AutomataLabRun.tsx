@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { LIMITS, runAutomaton, splitWord, type Machine, type RunResult, type RunStep } from "../learning/activities/automaton";
 
 /**
@@ -43,6 +43,13 @@ export default function AutomataLabRun({ ids, machine: m, play, word, onRun, ext
     onRun({ word: w, at: 0 });
   };
   const submit = (e: FormEvent) => { e.preventDefault(); start(draft.replace(/\s+/g, "")); };
+  // AUTO-S4 — Enter in the word's field: runs the word; while that same word is running, Enter is «الخطوة التالية» (Shift+Enter: the
+  // one before) — the whole run from the keyboard, the caret never leaving the field. At the last step Enter starts again.
+  const wordKeys = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key !== "Enter" || !play || draft.replace(/\s+/g, "") !== word) return;
+    if (e.shiftKey) { e.preventDefault(); go(play.at - 1); }
+    else if (!play.last) { e.preventDefault(); go(play.at + 1); }
+  };
   const go = (n: number) => { if (play) onRun({ word, at: Math.max(0, Math.min(play.total - 1, n)) }); };
   const step = play?.step;
   return (
@@ -50,7 +57,7 @@ export default function AutomataLabRun({ ids, machine: m, play, word, onRun, ext
       <form className="alab-run-form" onSubmit={submit}>
         <label className="stt-label" htmlFor={ids + "-run-word"}>جرّب كلمة</label>
         <input id={ids + "-run-word"} className="stt-input alab-run-word" type="text" dir="ltr" value={draft} maxLength={LIMITS.word * 2} autoComplete="off" autoCapitalize="off" spellCheck={false}
-          placeholder="ε" onChange={e => type(e.target.value)} aria-invalid={error ? true : undefined} aria-describedby={error ? ids + "-run-err" : undefined} />
+          placeholder="ε" onChange={e => type(e.target.value)} onKeyDown={wordKeys} title="Enter: شغّل، ثم Enter للخطوة التالية و Shift+Enter للسابقة" aria-invalid={error ? true : undefined} aria-describedby={error ? ids + "-run-err" : undefined} />
         <div className="learning-automaton-keys" role="group" aria-label="رموز الأبجدية">
           {m.alphabet.map(s => <button key={s} type="button" className="learning-automaton-key" dir="ltr" aria-label={"أضف " + s} onClick={() => type(draft + s)}>{s}</button>)}
           <button type="button" className="learning-automaton-key" aria-label="احذف آخر رمز" onClick={() => type([...draft].slice(0, -1).join(""))}>⌫</button>

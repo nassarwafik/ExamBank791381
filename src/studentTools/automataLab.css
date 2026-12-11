@@ -90,10 +90,31 @@
 .alab.is-studio .alab-canvas-box { flex: 1 1 auto; background: var(--eb-surface); }
 /* the drawing's own frame is the sheet's in the studio (one frame, not two) */
 .alab.is-studio .alab-canvas-box > .learning-automaton-canvas { border: 0; background: transparent; overflow: visible; }
-.alab-statusbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--eb-space-1) var(--eb-space-4); margin: 0; padding: var(--eb-space-1) var(--eb-space-3); min-block-size: 1.75rem;
+.alab-statusbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--eb-space-1) var(--eb-space-4); padding: var(--eb-space-1) var(--eb-space-3); min-block-size: 1.75rem;
   background: var(--eb-surface); border-block-start: 1px solid var(--eb-border); font-size: var(--eb-fs-13); color: var(--eb-text-secondary); }
-.alab-status-ok { margin-inline-start: auto; color: var(--eb-success-tx); font-weight: var(--eb-fw-semibold); }
-.alab-status-warn { margin-inline-start: auto; color: var(--eb-danger-tx); font-weight: var(--eb-fw-semibold); }
+.alab-status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--eb-space-1) var(--eb-space-4); margin: 0; }
+.alab-status-ok { color: var(--eb-success-tx); font-weight: var(--eb-fw-semibold); }
+.alab-status-warn { color: var(--eb-danger-tx); font-weight: var(--eb-fw-semibold); }
+/* AUTO-S4 (§29): the drawing's view — its how-to line, «لائم الرسم», − size + — at the status bar's far end (a desktop's pointer) */
+.alab-view { display: inline-flex; align-items: center; gap: var(--eb-space-1); }
+.alab-view-btn { min-block-size: 28px; padding: 0 var(--eb-space-2); border: 1px solid var(--eb-border-strong); border-radius: var(--eb-r-sm); background: var(--eb-surface); color: var(--eb-text); font: inherit; font-size: var(--eb-fs-13); cursor: pointer; }
+.alab-view-btn:hover:not(:disabled) { background: var(--eb-surface-2); }
+.alab-view-btn:disabled { color: var(--eb-muted); cursor: default; }
+.alab-view-btn[aria-pressed="true"] { background: var(--eb-primary-050); border-color: var(--eb-primary); color: var(--eb-primary-strong); }
+.alab-view-btn:focus-visible { outline: 2px solid var(--eb-primary); outline-offset: 1px; }
+.alab-view-btn.is-square { min-inline-size: 28px; padding: 0; font-size: 1rem; font-weight: var(--eb-fw-bold); line-height: 1; }
+.alab-view-size { min-inline-size: 3.5rem; font-variant-numeric: tabular-nums; }
+.alab.is-studio.no-hint .alab-canvas-tools + .stt-hint { display: none; }
+/* AUTO-S4: a machine not begun — how to begin, in the sheet's middle; presses pass through it to the sheet (its button takes its own) */
+.alab-stage-row { position: relative; }
+.alab-start { position: absolute; inset-block-end: 12%; inset-inline: 0; margin-inline: auto; inline-size: min(26rem, 80%); display: flex; flex-direction: column; gap: var(--eb-space-2); padding: var(--eb-space-3) var(--eb-space-4);
+  border: 1px solid var(--eb-border); border-radius: var(--eb-r-lg); background: var(--eb-surface-2); color: var(--eb-text-secondary); pointer-events: none; }
+.alab-start-title { margin: 0; font-weight: var(--eb-fw-semibold); color: var(--eb-text); }
+.alab-start ol { margin: 0; padding-inline-start: var(--eb-space-4); display: flex; flex-direction: column; gap: var(--eb-space-1); font-size: var(--eb-fs-14); line-height: var(--eb-lh-body); }
+.alab-start .stt-btn { align-self: flex-start; pointer-events: auto; }
+/* AUTO-S3 (§29): a check's states as buttons — each chooses its state on the drawing */
+.alab-picks { display: flex; flex-wrap: wrap; align-items: center; gap: var(--eb-space-1); margin-block-start: var(--eb-space-1); }
+.alab-picks-label { font-size: var(--eb-fs-13); color: var(--eb-text-secondary); }
 @media (max-width: 900px) {   /* a narrow window: the drawing first, the rail a row, the panel under it */
   .alab.is-studio { block-size: auto; overflow: visible; }
   .stt-panel.is-fullscreen .alab.is-studio { block-size: auto; }

@@ -74,7 +74,7 @@ describe("S1 — the studio", () => {
     studio();
     fireEvent.click(screen.getByRole("tab", { name: "كلمات كثيرة" }));
     expect([screen.getByTestId("alab-pane-batch").hidden, screen.getByTestId("alab-pane-build").hidden]).toEqual([false, true]);
-    expect(stored()).toEqual({ panel: "batch", split: DEFAULT_LAB_STUDIO_PREFS.split });
+    expect(stored()).toEqual({ ...DEFAULT_LAB_STUDIO_PREFS, panel: "batch" });
     fireEvent.keyDown(screen.getByRole("tab", { name: "كلمات كثيرة" }), { key: "ArrowDown" });
     expect(screen.getByRole("tab", { name: "لغة آلتي" }).getAttribute("aria-selected")).toBe("true");
     fireEvent.keyDown(screen.getByRole("tab", { name: "لغة آلتي" }), { key: "ArrowUp" });
@@ -142,10 +142,10 @@ describe("S1 — a teacher's level and the device's choices", () => {
   it("the stored choices are validated on read and never hold the machine", () => {
     expect(normalizeLabStudioPrefs({ panel: "x", split: 999, machine: { states: ["q0"] } })).toEqual(DEFAULT_LAB_STUDIO_PREFS);
     expect(normalizeLabStudioPrefs("junk")).toEqual(DEFAULT_LAB_STUDIO_PREFS);
-    expect(normalizeLabStudioPrefs({ panel: "words", split: 41.6 })).toEqual({ panel: "words", split: 42 });
+    expect(normalizeLabStudioPrefs({ panel: "words", split: 41.6 })).toEqual({ ...DEFAULT_LAB_STUDIO_PREFS, panel: "words", split: 42 });
     studio(); example();
     fireEvent.click(screen.getByRole("tab", { name: "الفحوص" }));
-    expect(Object.keys(stored()).sort()).toEqual(["panel", "split"]);
+    expect(Object.keys(stored()).sort()).toEqual(["hint", "panel", "split", "zoom"]);   // (S4 added the drawing's size and its how-to line)
     expect(localStorage.length).toBe(1);
   });
 });

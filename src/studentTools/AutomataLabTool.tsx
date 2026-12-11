@@ -16,7 +16,7 @@ import AutomataLabCanvas, { finePointer } from "./AutomataLabCanvas";
 import AutomataLabRun, { LabRunStack, playOf, type LabRun } from "./AutomataLabRun";
 import { PdaRows, TmRows } from "./AutomataLabRows";
 import { copyDraft } from "./automataLabHandoff";
-import { clampLabSplit, useLabStudioPrefs, LAB_SPLIT_MAX, LAB_SPLIT_MIN, type LabPanel } from "./automataLabStudioPrefs";
+import { clampLabSplit, clampLabZoom, fitLabZoom, useLabStudioPrefs, LAB_SPLIT_MAX, LAB_SPLIT_MIN, LAB_ZOOM_MAX, LAB_ZOOM_MIN, LAB_ZOOM_STEP, type LabPanel } from "./automataLabStudioPrefs";
 import "../learning/activities/activities.css";
 import "../learning/activities/automatonDesign.css";
 import "./automataLab.css";
@@ -74,8 +74,12 @@ export default function AutomataLabTool({ config, incoming, full = false }: {
   const [prefs, setPrefs] = useLabStudioPrefs();
   // AUTO-S2 — the word run step by step on the studio's drawing: it belongs to the machine it ran on (an edit ends it)
   const [run, setRun] = useState<Stamped<LabRun> | null>(null);
+  // AUTO-S3 — a state chosen in «الفحوص» is chosen on the drawing (each press once)
+  const [pick, setPick] = useState<{ state: string; seq: number } | null>(null);
+  const pickState = (state: string) => setPick(p => ({ state, seq: (p?.seq ?? 0) + 1 }));
   const splitBox = useRef<HTMLDivElement>(null);
   const sideBox = useRef<HTMLElement>(null);
+  const rootBox = useRef<HTMLDivElement>(null);
   // AUTO-A7 — a new copy from a book activity (React's "adjusting state on a prop change" pattern: once per seq)
   if (incoming && incoming.seq !== seenIncoming) {
     setSeenIncoming(incoming.seq);
@@ -172,7 +176,8 @@ export default function AutomataLabTool({ config, incoming, full = false }: {
         </button>
       </section>
   );
-  const canvas = fine && machine && scene && layout ? <AutomataLabCanvas ids={ids} draft={draft} machine={machine} scene={scene} layout={layout} edit={edit} step={play?.step} /> : null;
+  const canvas = fine && machine && scene && layout ? <AutomataLabCanvas ids={ids} draft={draft} machine={machine} scene={scene} layout={layout} edit={edit} step={play?.step}
+    {...(studio ? { select: pick ?? undefined, zoom: prefs.zoom / 100 } : {})} /> : null;
   const canvasWaits = fine && !machine ? <p className="stt-hint">الرسم بالفأرة يعود حين تصبح الآلة جاهزة (انظر «الفحوص»).</p> : null;
   const sTransitions = (
       <section className="learning-autodesign-section" aria-labelledby={ids + "-t"}>
@@ -183,6 +188,13 @@ export default function AutomataLabTool({ config, incoming, full = false }: {
           : draft.kind === "PDA" ? <PdaRows draft={draft} ids={ids} symbols={symbolsFor("pda")} set={setPda} remove={i => edit({ ...draft, pda: draft.pda.filter((_, k) => k !== i) })} add={addPda} />
           : <TmRows draft={draft} ids={ids} symbols={symbolsFor("tm")} set={setTm} remove={i => edit({ ...draft, tm: draft.tm.filter((_, k) => k !== i) })} add={addTm} />}
       </section>
+  );
+  // AUTO-S3 (§29) — in the studio a check's states are buttons too: a press chooses the state on the drawing beside the panel
+  const picks = (states: string[], what: string) => studio && canvas && states.length > 0 && (
+    <span className="alab-picks" role="group" aria-label={what + ": اخترها على الرسم"}>
+      <span className="alab-picks-label">اخترها على الرسم:</span>
+      {states.slice(0, 12).map(q => <button key={q} type="button" dir="ltr" className="learning-autodesign-target" aria-label={"اختر " + q + " على الرسم"} onClick={() => pickState(q)}>{q}</button>)}
+    </span>
   );
   const sChecks = (
       <section className="learning-autodesign-section" aria-labelledby={ids + "-c"}>
@@ -201,11 +213,12 @@ export default function AutomataLabTool({ config, incoming, full = false }: {
                   <span dir="ltr">{missing.slice(0, 6).map(m => "(" + m.state + ", " + m.symbol + ")").join(" ")}{missing.length > 6 ? " …" : ""}</span>.
                   {" "}كلمة تصل إلى سهم ناقص تُرفض.{" "}
                   <button type="button" className="stt-btn" onClick={() => edit(addTrapState(draft))} disabled={draft.states.length >= MAX_STATES}>أضف حالة مصيدة</button>
+                  {picks([...new Set(missing.map(m => m.state))], "حالات ينقصها سهم")}
                 </li>)}
             {draft.kind === "NFA" && (nondet.length
               ? <li>الآلة غير حتمية: {nondet.slice(0, 4).join("؛ ")}{nondet.length > 4 ? " …" : ""}.</li>
               : <li>لا ε ولا أكثر من سهم لحالة ورمز: الآلة حتمية فعليًا.</li>)}
-            {unreachable.length > 0 ? <li>حالات لا نصلها من البداية: <span dir="ltr">{unreachable.join("، ")}</span>.</li> : <li>✓ كل الحالات نصلها من البداية.</li>}
+            {unreachable.length > 0 ? <li>حالات لا نصلها من البداية: <span dir="ltr">{unreachable.join("، ")}</span>.{picks(unreachable, "حالات لا نصلها")}</li> : <li>✓ كل الحالات نصلها من البداية.</li>}
             {machine && machine.accept.length === 0 && <li>لا حالة قبول: الآلة ترفض كل كلمة.</li>}
           </ul>
         )}
@@ -320,9 +333,18 @@ export default function AutomataLabTool({ config, incoming, full = false }: {
     );
     const issues = checked.issues.length;
     const ready = issues === 0;
+    // AUTO-S4 — a machine not begun: its first state only, no arrow
+    const fresh = draft.states.length === 1 && !Object.values(draft.cells).some(t => t.length > 0) && draft.pda.length === 0 && draft.tm.length === 0;
+    /** «لائم الرسم»: the size at which the whole drawing shows in the sheet (measured now; kept as the chosen size). */
+    const fit = () => {
+      const sheet = rootBox.current?.querySelector<HTMLElement>(".alab-canvas-box"), svg = sheet?.querySelector<SVGSVGElement>("svg.learning-automaton-svg");
+      const view = svg?.viewBox?.baseVal;
+      if (!sheet || !view) return;
+      setPrefs({ zoom: fitLabZoom({ w: view.width, h: view.height }, { w: sheet.clientWidth - 8, h: sheet.clientHeight - 8 }) });
+    };
     const readyText = ready ? "✓ الآلة جاهزة" : issues === 1 ? "ملاحظة واحدة" : issues === 2 ? "ملاحظتان" : issues + " ملاحظات";
     return (
-      <div className={"alab is-studio" + (play ? " is-running" : "")} data-testid="tool-automataLab" data-layout="studio" dir="rtl">
+      <div ref={rootBox} className={"alab is-studio" + (play ? " is-running" : "") + (prefs.hint ? "" : " no-hint")} data-testid="tool-automataLab" data-layout="studio" dir="rtl">
         <div className="alab-bar" role="toolbar" aria-label="أدوات المختبر">
           <div className="alab-bar-group">
             {kinds.length > 1 ? (
@@ -391,17 +413,37 @@ export default function AutomataLabTool({ config, incoming, full = false }: {
               <div className="alab-stage-row">
                 {canvas ?? <p className="stt-hint">يظهر الرسم هنا حين تصبح الآلة جاهزة (انظر «الفحوص»).</p>}
                 {play && <LabRunStack step={play.step} />}
+                {canvas && fresh && !play && (   // AUTO-S4: a machine not begun yet — how to begin, on the sheet (presses pass through it)
+                  <div className="alab-start" data-testid="alab-start">
+                    <p className="alab-start-title">ابدأ آلتك</p>
+                    <ol>
+                      <li>انقر نقرتين على مكان فارغ من الورقة لإضافة حالة.</li>
+                      <li>اسحب إحدى النقاط حول الحالة إلى حالة أخرى لرسم سهم.</li>
+                      <li>اكتب كلمة في «جرّب كلمة» وشغّلها خطوة خطوة.</li>
+                    </ol>
+                    <button type="button" className="stt-btn" onClick={loadExample}>أو افتح مثالًا جاهزًا</button>
+                  </div>
+                )}
               </div>
             </div>
           </section>
         </div>
-        <p className="alab-statusbar" data-testid="alab-status">
-          <span>{KIND_LABEL[draft.kind]}</span>
-          <span>الحالات: {draft.states.length}</span>
-          <span>الأبجدية <bdi dir="ltr">{"Σ = {" + draft.alphabet.join(", ") + "}"}</bdi></span>
-          {showChecks && ready && draft.kind === "DFA" && <span>{missing.length === 0 ? "أوتومات كامل" : "أوتومات غير كامل"}</span>}
-          <span className={ready ? "alab-status-ok" : "alab-status-warn"}>{ready ? "جاهزة للتشغيل" : "غير جاهزة بعد"}</span>
-        </p>
+        <div className="alab-statusbar">
+          <p className="alab-status" data-testid="alab-status">
+            <span>{KIND_LABEL[draft.kind]}</span>
+            <span>الحالات: {draft.states.length}</span>
+            <span>الأبجدية <bdi dir="ltr">{"Σ = {" + draft.alphabet.join(", ") + "}"}</bdi></span>
+            {showChecks && ready && draft.kind === "DFA" && <span>{missing.length === 0 ? "أوتومات كامل" : "أوتومات غير كامل"}</span>}
+            <span className={ready ? "alab-status-ok" : "alab-status-warn"}>{ready ? "جاهزة للتشغيل" : "غير جاهزة بعد"}</span>
+          </p>
+          <div className="alab-view" role="group" aria-label="عرض الرسم">
+            <button type="button" className="alab-view-btn" aria-pressed={prefs.hint} onClick={() => setPrefs({ hint: !prefs.hint })} title="إظهار سطر «كيف ترسم» فوق الورقة أو إخفاؤه" data-testid="alab-hint">؟ إرشاد الرسم</button>
+            <button type="button" className="alab-view-btn" onClick={fit} disabled={!canvas} title="حجم يُظهر الرسم كله في الورقة" data-testid="alab-fit">لائم الرسم</button>
+            <button type="button" className="alab-view-btn is-square" onClick={() => setPrefs({ zoom: clampLabZoom(prefs.zoom - LAB_ZOOM_STEP) })} disabled={prefs.zoom <= LAB_ZOOM_MIN} aria-label="تصغير الرسم">−</button>
+            <button type="button" className="alab-view-btn alab-view-size" onClick={() => setPrefs({ zoom: 100 })} title="الحجم الطبيعي (100٪)" aria-label={"حجم الرسم " + prefs.zoom + "٪؛ اضغط للحجم الطبيعي"} data-testid="alab-zoom"><bdi dir="ltr">{prefs.zoom}%</bdi></button>
+            <button type="button" className="alab-view-btn is-square" onClick={() => setPrefs({ zoom: clampLabZoom(prefs.zoom + LAB_ZOOM_STEP) })} disabled={prefs.zoom >= LAB_ZOOM_MAX} aria-label="تكبير الرسم">+</button>
+          </div>
+        </div>
       </div>
     );
   }

@@ -8,6 +8,7 @@
 //   • on the phone the page never scrolls sideways (the tables scroll inside their own frame); the desktop panel fills the screen;
 //   • AUTO-S1 — in full screen on the desktop the lab is a studio: the drawing beside the panel, a real divider drag, a real double-click;
 //   • AUTO-S2 — a word runs step by step on the studio's drawing editor itself, and an edit of the machine ends the run;
+//   • AUTO-S3/S4 — the drawing's size (a click still lands under the pointer), «لائم الرسم», a check's state chosen on the drawing;
 //   • AUTO-A7 — browser-harness/automata-design.html, a book «صمّم الآلة» exercise beside the book's tool bar: on the desktop the lab's
 //     drawing editor in the activity (real double-clicks and an arrow drag; the exercise's 3-state limit holds), «فحص سريع لآلتك», and
 //     «افتح في مختبر الآلات» opening the tool bar's lab with a copy; on the phone the table only, and the same hand-over;
@@ -228,6 +229,39 @@ for (const [name, viewport, touch] of [["desktop", { width: 1280, height: 900 },
     check(await count() === before + 1, "studio: a real double-click on the sheet adds a state (" + before + " → " + (await count()) + "), the table beside it");
     check(await runNow.count() === 0, "studio: that edit of the machine ended the run (a result belongs to the machine it ran on)");
     check(await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight + 1), "studio: the page itself does not scroll (the panes do)");
+    // AUTO-S3 + AUTO-S4 (§29) — the drawing's size is the learner's; a click lands where the pointer is at any size; a check's state is chosen on the drawing
+    const svgEl = lab.getByTestId("alab-canvas").locator("svg.learning-automaton-svg");
+    const w100 = (await svgEl.boundingBox()).width;
+    await lab.getByRole("button", { name: "تكبير الرسم" }).click();
+    await lab.getByRole("button", { name: "تكبير الرسم" }).click();
+    const big = await svgEl.boundingBox();
+    check(await lab.getByTestId("alab-zoom").innerText() === "150%" && Math.abs(big.width - w100 * 1.5) <= 3, "studio: «+» twice draws the sheet at 150٪ (" + Math.round(w100) + " → " + Math.round(big.width) + " px)");
+    // an empty point of the sheet's margin (the last cell is always free), reached by scrolling the enlarged sheet to its end
+    const n0 = await count(), aim = await page.evaluate(() => {
+      const b = document.querySelector('[data-testid="alab-canvas"]'), v = b.querySelector("svg.learning-automaton-svg");
+      b.scrollTo(b.scrollWidth, b.scrollHeight);
+      const [x, y, w, h] = v.getAttribute("viewBox").split(" ").map(Number), p = { x: x + w - 60, y: y + h - 60 }, q = new DOMPoint(p.x, p.y).matrixTransform(v.getScreenCTM());
+      return { p, at: { x: q.x, y: q.y }, scrolled: b.scrollLeft + b.scrollTop > 0 };
+    });
+    await page.mouse.dblclick(aim.at.x, aim.at.y);
+    const made = await page.evaluate(() => {
+      const b = document.querySelector('[data-testid="alab-canvas"]'), v = b.querySelector("svg.learning-automaton-svg"), c = b.querySelector(".learning-automaton-state.is-active circle")?.getBoundingClientRect();
+      if (!c) return null;
+      const q = new DOMPoint(c.x + c.width / 2, c.y + c.height / 2).matrixTransform(v.getScreenCTM().inverse());
+      return { x: q.x, y: q.y };
+    });
+    check(aim.scrolled && await count() === n0 + 1 && !!made && Math.abs(made.x - aim.p.x) <= 40 && Math.abs(made.y - aim.p.y) <= 40,
+      "studio: at 150٪, in the sheet scrolled to its end, a real double-click adds the state UNDER the pointer (" + n0 + " → " + (await count()) + ", " + (made ? Math.round(made.x - aim.p.x) + "," + Math.round(made.y - aim.p.y) : "none") + " drawing units away)");
+    await lab.getByTestId("alab-fit").click();
+    const fitted = await svgEl.boundingBox(), room = await lab.getByTestId("alab-canvas").boundingBox();
+    check(fitted.width <= room.width + 1 && fitted.height <= room.height + 1, "studio: «لائم الرسم» — the whole sheet inside its room (" + (await lab.getByTestId("alab-zoom").innerText()) + ", " + Math.round(fitted.width) + "×" + Math.round(fitted.height) + " in " + Math.round(room.width) + "×" + Math.round(room.height) + ")");
+    await lab.getByTestId("alab-zoom").click();
+    await lab.getByRole("tab", { name: "الفحوص" }).click();
+    const pickOne = lab.getByRole("button", { name: /^اختر q\d+ على الرسم$/ }).last(), wanted = (await pickOne.innerText()).trim();
+    await pickOne.click();
+    check(((await lab.getByTestId("alab-canvas").locator(".learning-automaton-state.is-active").first().textContent()) || "").trim() === wanted, "studio: a state named by a check is chosen on the drawing by a press (" + wanted + ")");
+    await lab.getByRole("tab", { name: "البناء" }).click();
+    check(await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight + 1 && document.documentElement.scrollWidth <= window.innerWidth + 1), "studio: still no page scroll after sizing the drawing");
     if (process.env.SHOT_DIR) await page.screenshot({ path: path.join(process.env.SHOT_DIR, "automata-lab-studio.png"), fullPage: false });
   }
   check(errors.length === 0, "no page or console error (" + errors.slice(0, 2).join(" | ") + ")");

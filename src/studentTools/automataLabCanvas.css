@@ -7,6 +7,10 @@
 .alab-nudge { display: inline-flex; gap: var(--eb-space-1); margin-inline-start: auto; }
 .alab-canvas-stage { position: relative; }
 .alab-canvas-box { position: relative; min-block-size: 16rem; cursor: default; touch-action: none; user-select: none; border: 1px dashed var(--eb-line-2); border-radius: var(--eb-r); }
+/* AUTO-S4 — the lab's studio sizes the drawing (--alab-zoom-w: its width at the chosen size); the sheet scrolls when it is larger.
+   LTR so the scroll starts at the drawing's left edge, where the start state is (the diagram's own rule). */
+.alab-canvas-box.is-zoomed { overflow: auto; direction: ltr; }
+.alab-canvas-box.is-zoomed svg.learning-automaton-svg { width: var(--alab-zoom-w) !important; max-width: none !important; min-width: 0 !important; }
 .alab-canvas-box .learning-automaton-state { cursor: grab; }
 .alab-canvas-box.is-dragging, .alab-canvas-box.is-dragging .learning-automaton-state { cursor: grabbing; }
 .alab-canvas-box:focus-visible { outline: 2px solid var(--eb-primary); outline-offset: 2px; }

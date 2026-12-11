@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import { edgeKey, type Machine, type PdaOp, type RunStep, type TmMove } from "../learning/activities/automaton";
 import { Diagram } from "../learning/activities/automatonDiagram";
 import type { Scene } from "../learning/activities/automatonScene";
@@ -104,11 +104,15 @@ function RowsOfArrow({ draft, from, to, edit, say }: { draft: LabDraft; from: st
   );
 }
 
-export default function AutomataLabCanvas({ ids, draft, machine, scene, layout, edit, maxStates = MAX_STATES, step }: {
+export default function AutomataLabCanvas({ ids, draft, machine, scene, layout, edit, maxStates = MAX_STATES, step, select, zoom }: {
   ids: string; draft: LabDraft; machine: Machine; scene: Scene; layout: Record<string, Cell>; edit: (d: LabDraft) => void; maxStates?: number;
   /** AUTO-S2 — a run's step shown on the drawing being edited (the lab's studio): its state(s) and the arrow it used are lit instead of
    *  the chosen state (whose link handles still mark it). Absent everywhere else: the drawing is as before. */
   step?: Pick<RunStep, "active" | "used">;
+  /** AUTO-S3 — a state to choose from outside the drawing (the lab's «الفحوص»): each new `seq` once. */
+  select?: { state: string; seq: number };
+  /** AUTO-S4 — the drawing's size, 1 = its natural size (the lab's studio; the sheet scrolls when the drawing is larger). Absent: as before. */
+  zoom?: number;
 }) {
   const limit = Math.min(maxStates, MAX_STATES);
   const box = useRef<HTMLDivElement>(null);
@@ -117,6 +121,12 @@ export default function AutomataLabCanvas({ ids, draft, machine, scene, layout, 
   const [drag, setDrag] = useState<Drag | null>(null);
   const [open, setOpen] = useState<Open | null>(null);
   const [said, setSaid] = useState("");
+  // AUTO-S3 — a state chosen from outside (React's "adjusting state on a prop change": once per seq)
+  const [seenSelect, setSeenSelect] = useState(select?.seq ?? 0);
+  if (select && select.seq !== seenSelect) {
+    setSeenSelect(select.seq);
+    if (draft.states.includes(select.state)) { setSelected(select.state); setOpen(null); setSaid("اختيرت الحالة " + select.state + " على الرسم."); }
+  }
   // AUTO-A16c — «تراجع» / «إعادة»: every change of the draft is a step, wherever it was made (React's "adjusting state on a prop change")
   const [hist, setHist] = useState(() => startHistory(draft));
   const holding = (drag?.kind === "move" || drag?.kind === "bend") && drag.moved;
@@ -315,6 +325,7 @@ export default function AutomataLabCanvas({ ids, draft, machine, scene, layout, 
   const bent = !!arrow && draft.bends?.[arrowId] !== undefined;
   const loop = !!arrow && arrow.from === arrow.to;
   const closePop = () => { setOpen(null); box.current?.focus(); };
+  const shown: Scene = drag?.kind === "move" || drag?.kind === "bend" ? { ...scene, box: drag.box } : roomy;   // the frame held still during a drag
   return (
     <div className="alab-canvas">
       <div className="alab-canvas-tools" role="group" aria-label="أدوات الرسم">
@@ -342,11 +353,13 @@ export default function AutomataLabCanvas({ ids, draft, machine, scene, layout, 
       </div>
       <p className="stt-hint">اسحب حالة لتنقلها بحرّية (تصطفّ مع ما يجاورها؛ مع Alt بلا اصطفاف). اسحب إحدى النقاط الأربع حول الحالة المختارة إلى حالة أخرى (أو إليها نفسها) لترسم سهمًا. انقر سهمًا لتعدّله أو تحذفه، واسحبه لتثنيه. انقر نقرتين على مكان فارغ لإضافة حالة، وعلى حالة لجعلها حالة قبول.</p>
       <div className="alab-canvas-stage">
-        <div ref={box} className={"alab-canvas-box" + (drag ? " is-dragging" : "")} tabIndex={0}
+        <div ref={box} className={"alab-canvas-box" + (drag ? " is-dragging" : "") + (zoom ? " is-zoomed" : "")} tabIndex={0}
+          style={zoom ? { "--alab-zoom-w": Math.round(Math.ceil(shown.box.x2 - shown.box.x1) * zoom) + "px" } as CSSProperties : undefined}
           aria-label="محرّر الرسم: الأسهم تنقل الحالة المختارة خانة، ومع Shift خطوة صغيرة" onKeyDown={onKeyDown}
           onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={() => setDrag(null)} onDoubleClick={onDoubleClick}
+          onScroll={zoom ? () => setOpen(null) : undefined   /* an arrow's window stands where its arrow was: a scrolled sheet closes it */}
           data-testid="alab-canvas">
-          <Diagram machine={machine} scene={drag?.kind === "move" || drag?.kind === "bend" ? { ...scene, box: drag.box } : roomy} step={step ?? { active: [sel], used: arrow ? [arrowId] : [] }} ids={ids + "-draw"} live={false} hit>
+          <Diagram machine={machine} scene={shown} step={step ?? { active: [sel], used: arrow ? [arrowId] : [] }} ids={ids + "-draw"} live={false} hit>
             <g aria-hidden="true">
               {over && <circle className="alab-canvas-target" cx={scene.pos[over].x} cy={scene.pos[over].y} r={scene.r + 6} />}
               {drag?.kind === "arrow" && <line className="alab-canvas-line" x1={scene.pos[drag.from].x} y1={scene.pos[drag.from].y} x2={drag.end.x} y2={drag.end.y} />}
