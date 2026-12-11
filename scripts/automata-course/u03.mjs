@@ -1,5 +1,5 @@
 // Unit 3 — بناء أوتومات منتهٍ حتمي كامل (اللقاء 1، الشرائح 65–107؛ اللقاء 2، الشرائح 3–58).
-import { P, H, NOTE, TIP, OL, EX, CLAR, SIM, MC, TF, SHORT, CLASSIFY, ORDER, GUIDED, dfa, DESIGN, nfa } from "./dsl.mjs";
+import { P, H, NOTE, TIP, OL, EX, CLAR, SIM, MC, TF, SHORT, CLASSIFY, ORDER, GUIDED, dfa, DESIGN, nfa, LAB_START } from "./dsl.mjs";
 
 const len = w => [...w].length;
 const count = (w, s) => [...w].filter(c => c === s).length;
@@ -54,6 +54,8 @@ export default {
               "علّم حالات القبول.",
             ]),
             TIP("يُستحسن دائمًا", "اكتب **دور كل حالة**: ماذا «تتذكّر» عن الجزء الذي قُرئ من الكلمة؟"),
+            LAB_START({ machine: "DFA", alphabet: ["a", "b"], title: "طبّق الخطوات في مختبر الآلات",
+              description: "طبّق الخطوات الخمس بنفسك: ابنِ أوتومات منتهيًا حتميًّا كاملًا للغة تختارها فوق {a, b} — مثلًا «الكلمات التي تنتهي بـ b» — خطوة خطوة، ثم جرّبه على كلماتك." }),
           ],
         },
       ],

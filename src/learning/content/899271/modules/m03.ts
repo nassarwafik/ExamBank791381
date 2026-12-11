@@ -114,6 +114,28 @@ const m03: ContentModule = {
                 }
               ],
               "origin": "book"
+            },
+            {
+              "id": "m03-l01-p01-b04",
+              "type": "simulation",
+              "simulationType": "automaton-lab-start",
+              "version": 1,
+              "title": "طبّق الخطوات في مختبر الآلات",
+              "description": "طبّق الخطوات الخمس بنفسك: ابنِ أوتومات منتهيًا حتميًّا كاملًا للغة تختارها فوق {a, b} — مثلًا «الكلمات التي تنتهي بـ b» — خطوة خطوة، ثم جرّبه على كلماتك.",
+              "capabilities": {
+                "interactive": true
+              },
+              "config": {
+                "machine": "DFA",
+                "alphabet": [
+                  "a",
+                  "b"
+                ]
+              },
+              "fallback": {
+                "text": "رابط تفاعلي: يفتح «مختبر الآلات» بآلة فارغة (أوتومات منتهٍ حتمي، Σ = {a, b}) لتبنيها بنفسك."
+              },
+              "origin": "teacher-enrichment"
             }
           ]
         }

@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import AutomatonDesignActivity from "../src/learning/activities/AutomatonDesignActivity";
 import MachineDesignActivity from "../src/learning/activities/MachineDesignActivity";
 import AutomatonTraceActivity from "../src/learning/activities/AutomatonTraceActivity";
+import LearningActivityHost from "../src/learning/activities/LearningActivityHost";
 import CourseToolDock from "../src/studentTools/CourseToolDock";
 import type { SimulationBlock } from "../src/learning/content/types";
 import "../src/design-tokens.css";
@@ -49,6 +50,15 @@ const simTmBlock: SimulationBlock = {
   config: { automaton: { kind: "TM", states: ["q0", "q1", "qa"], alphabet: ["a"], start: "q0", accept: ["qa"], blank: "∆", leftEnd: "├",
     transitions: [{ from: "q0", read: "a", write: "a", move: "R", to: "q1" }, { from: "q1", read: "a", write: "a", move: "R", to: "q0" }, { from: "q0", read: "∆", write: "∆", move: "L", to: "qa" }] }, words: ["aa", "a"], word: "aa" },
 };
+// AUTO-B2 (§36) — «ابنِها في مختبر الآلات» as the reader shows it (in the activity frame): a page's task to build a push-down automaton, and
+// another to build a Turing machine over {1, #} — each opens the tool bar's lab on the task's empty machine
+const startPda: SimulationBlock = {
+  id: "start-1", type: "simulation", origin: "teacher-enrichment", simulationType: "automaton-lab-start", version: 1, title: "ابنِها في مختبر الآلات",
+  description: "ابنِ أوتومات المكدّس لكل لغة من L2 إلى L5 في المختبر، وجرّب كل واحد على كلمات من اللغة وأخرى من خارجها.",
+  capabilities: { interactive: true }, config: { machine: "PDA", alphabet: ["a", "b"] },
+  fallback: { text: "رابط تفاعلي: يفتح «مختبر الآلات» بآلة فارغة." },
+};
+const startTm: SimulationBlock = { ...startPda, id: "start-2", title: "ابنِ آلة السؤال 1 في مختبر الآلات", description: "للسؤال 1: المدخل أعداد بالتمثيل الأحادي يفصل بينها الرمز #.", config: { machine: "TM", alphabet: ["1", "#"] } };
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <article style={{ maxWidth: 760, margin: "0 auto", padding: 16, lineHeight: 1.8 }}>
@@ -61,6 +71,9 @@ createRoot(document.getElementById("root")!).render(
       <h2>محاكاة من الكتاب</h2>
       <section data-testid="simulator"><AutomatonTraceActivity block={simBlock} courseId="899271" reducedMotion fullscreen={false} commands={{ reset: 0, replay: 0 }} emit={() => {}} /></section>
       <section data-testid="simulator-tm"><AutomatonTraceActivity block={simTmBlock} courseId="899271" reducedMotion fullscreen={false} commands={{ reset: 0, replay: 0 }} emit={() => {}} /></section>
+      <h2>مسألة من الكتاب بلا محاكٍ</h2>
+      <section data-testid="lab-start"><LearningActivityHost block={startPda} courseId="899271" /></section>
+      <section data-testid="lab-start-tm"><LearningActivityHost block={startTm} courseId="899271" /></section>
     </article>
     <CourseToolDock courseId="899271" />
   </StrictMode>

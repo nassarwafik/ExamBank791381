@@ -248,6 +248,8 @@ export default function StudentToolDock({ studentTools, sectionId, onToolOpen, c
       open: draft => { setIncoming(prev => ({ draft, seq: (prev?.seq ?? 0) + 1 })); openRef.current("automataLab"); },
       // AUTO-B1 — a book simulator's machine: the lab makes its own draft of it
       openMachine: book => { setIncoming(prev => ({ book, seq: (prev?.seq ?? 0) + 1 })); openRef.current("automataLab"); },
+      // AUTO-B2 — a task of the book to build from nothing: its kind and alphabet (the lab keeps a machine being built, and offers the empty one)
+      openStart: start => { setIncoming(prev => ({ start, seq: (prev?.seq ?? 0) + 1 })); openRef.current("automataLab"); },
     });
   }, [labKinds]);
 

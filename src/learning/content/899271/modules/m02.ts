@@ -162,6 +162,61 @@ const m02: ContentModule = {
               "alt": "بوابة موقف: حالتان، مغلقة ومفتوحة، وسهمان عليهما «ضغطة زر» يربطان بينهما في الاتجاهين",
               "title": "بوابة الموقف كآلة حالات",
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m02-l01-p01-b08",
+              "type": "simulation",
+              "simulationType": "automaton-trace",
+              "version": 1,
+              "title": "جرّب بوابة الموقف",
+              "description": "البوابة نفسها كآلة تعمل أمامك: كل 1 في الكلمة ضغطة زر واحدة، فالكلمة 111 ثلاث ضغطات. q0 هي «مغلقة» و q1 هي «مفتوحة». الدائرة المزدوجة (سنسمّيها لاحقًا «حالة قبول») تعلّم هنا الحالة «مفتوحة»: تُقبل سلسلة الضغطات إن انتهت والبوابة مفتوحة. جرّب: كم ضغطة تترك البوابة مفتوحة؟",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "automaton": {
+                  "kind": "DFA",
+                  "states": [
+                    "q0",
+                    "q1"
+                  ],
+                  "alphabet": [
+                    "1"
+                  ],
+                  "start": "q0",
+                  "accept": [
+                    "q1"
+                  ],
+                  "transitions": [
+                    [
+                      "q0",
+                      "1",
+                      "q1"
+                    ],
+                    [
+                      "q1",
+                      "1",
+                      "q0"
+                    ]
+                  ],
+                  "stateLabels": {
+                    "q0": "مغلقة",
+                    "q1": "مفتوحة"
+                  }
+                },
+                "words": [
+                  "1",
+                  "11",
+                  "111",
+                  ""
+                ]
+              },
+              "fallback": {
+                "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1."
+              },
+              "origin": "teacher-enrichment"
             }
           ]
         },
@@ -355,6 +410,73 @@ const m02: ContentModule = {
                 }
               ],
               "origin": "book"
+            },
+            {
+              "id": "m02-l01-p02-b09",
+              "type": "simulation",
+              "simulationType": "automaton-trace",
+              "version": 1,
+              "title": "جرّب البوابة الدوّارة",
+              "description": "البوابة الدوّارة كآلة تعمل أمامك: b تمرير بطاقة و d دفع الذراع، فالكلمة bd شخص مرّ ببطاقته. q0 هي «مقفلة» (حالة البداية) و q1 هي «غير مقفلة». لاحظ الحلقتين الذاتيتين: d في «مقفلة» و b في «غير مقفلة». الدائرة المزدوجة تعلّم هنا «غير مقفلة»: تُقبل السلسلة إن انتهت والبوابة غير مقفلة.",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "automaton": {
+                  "kind": "DFA",
+                  "states": [
+                    "q0",
+                    "q1"
+                  ],
+                  "alphabet": [
+                    "b",
+                    "d"
+                  ],
+                  "start": "q0",
+                  "accept": [
+                    "q1"
+                  ],
+                  "transitions": [
+                    [
+                      "q0",
+                      "b",
+                      "q1"
+                    ],
+                    [
+                      "q0",
+                      "d",
+                      "q0"
+                    ],
+                    [
+                      "q1",
+                      "d",
+                      "q0"
+                    ],
+                    [
+                      "q1",
+                      "b",
+                      "q1"
+                    ]
+                  ],
+                  "stateLabels": {
+                    "q0": "مقفلة",
+                    "q1": "غير مقفلة"
+                  }
+                },
+                "words": [
+                  "b",
+                  "bd",
+                  "bdb",
+                  "dd",
+                  "bbd"
+                ]
+              },
+              "fallback": {
+                "text": "رسم الآلة التفاعلي: DFA بحالات q0، q1."
+              },
+              "origin": "teacher-enrichment"
             }
           ]
         }

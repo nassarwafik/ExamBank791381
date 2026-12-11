@@ -7,7 +7,9 @@
  * drawn on a canvas at twice its size and saved as PNG (the CSP allows blob: / data: images). If any of that is not possible (no
  * canvas, a decode refused), the SVG copy itself is saved instead — the drawing is never lost to a failure.
  */
-const PAINT = ["fill", "fill-opacity", "stroke", "stroke-width", "stroke-opacity", "stroke-dasharray", "stroke-linecap", "stroke-linejoin",
+// `paint-order` belongs here as much as the stroke does: a label drawn with a halo (a wide stroke of the background's colour UNDER its
+// letters — the arrows' symbols of a state diagram) copied without it has that stroke painted OVER the letters, and the picture shows none.
+const PAINT = ["fill", "fill-opacity", "stroke", "stroke-width", "stroke-opacity", "stroke-dasharray", "stroke-linecap", "stroke-linejoin", "paint-order",
   "font-family", "font-size", "font-weight", "font-style", "text-anchor", "dominant-baseline", "visibility", "display"];
 const MAX_SIDE = 8000;   // a canvas side browsers accept everywhere
 
