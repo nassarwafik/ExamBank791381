@@ -1025,6 +1025,28 @@ const m08: ContentModule = {
               "prompt": "ابنِ أوتومات مكدّس حتميًا لكل لغة من اللغات L2–L5.",
               "steps": [],
               "origin": "book"
+            },
+            {
+              "id": "m08-l03-p01-b04",
+              "type": "simulation",
+              "simulationType": "automaton-lab-start",
+              "version": 1,
+              "title": "ابنِها في مختبر الآلات",
+              "description": "ابنِ أوتومات المكدّس لكل لغة من L2 إلى L5 في المختبر، وجرّب كل واحد على كلمات من اللغة وأخرى من خارجها.",
+              "capabilities": {
+                "interactive": true
+              },
+              "config": {
+                "machine": "PDA",
+                "alphabet": [
+                  "a",
+                  "b"
+                ]
+              },
+              "fallback": {
+                "text": "رابط تفاعلي: يفتح «مختبر الآلات» بآلة فارغة (أوتومات مكدّس، Σ = {a, b}) لتبنيها بنفسك."
+              },
+              "origin": "teacher-enrichment"
             }
           ]
         },

@@ -25,6 +25,9 @@
 //   • AUTO-B1 (§35) — on that page a book SIMULATOR too: «افتح في مختبر الآلات» under it opens the tool bar's lab with the simulator's
 //     machine (a copy: an edit there leaves the simulator as it was) and its example words ready in «كلمات كثيرة»; the same for a
 //     Turing machine's simulator, and for the push-down «صمّم الآلة» exercise (the learner's own machine);
+//   • AUTO-B2 (§36) — on that page a task of the book with no simulator: «ابنِها في مختبر الآلات» (in the reader's own activity frame) opens
+//     the lab on the task's EMPTY machine (kind and alphabet); a machine being built in the lab stays when the button is pressed again —
+//     the empty one is offered, and taken only by its own press;
 //   • AUTO-J1 (§34) — «ملف» in the book's lab: REAL downloads — machine.json, and machine.png, a sound PNG the browser decodes that carries
 //     that same text (its chunks' CRCs checked by Node's own zlib) — the picture opened again as the machine through the real file
 //     chooser, a refused file, and the studio's «ملف» menu inside the window with the tool bar still one row;
@@ -628,6 +631,53 @@ for (const [name, viewport, touch, theme] of [["desktop", { width: 1280, height:
       "the push-down «صمّم الآلة» exercise: «افتح في مختبر الآلات» opens a copy of the learner's own machine");
     await closeLab();
     if (name === "phone") check(await sideways() <= 1, "phone: no sideways scroll with the simulators and their button (" + (await sideways()) + " px)");
+    check(errors.length === 0, "no page or console error (" + errors.slice(0, 2).join(" | ") + ")");
+    check(foreign.length === 0, "nothing fetched from another origin (" + foreign.slice(0, 2).join(" | ") + ")");
+
+    // AUTO-B2 (§36) — a task of the book with no simulator: «ابنِها في مختبر الآلات»
+    console.log(name + ": a book task opens the lab on its empty machine");
+    errors.length = 0;
+    const start = page.getByTestId("lab-start"), startRow = start.getByTestId("automaton-lab-start");
+    await startRow.waitFor({ timeout: 20000 });
+    await startRow.scrollIntoViewIfNeeded();
+    const frame = await start.evaluate(el => { const a = el.querySelector(".learning-activity"), r = a.getBoundingClientRect(), b = el.querySelector("[data-testid=automaton-lab-start] button").getBoundingClientRect(), n = el.querySelector("[data-testid=automaton-lab-start] span").getBoundingClientRect();
+      return { title: a.querySelector(".learning-activity-title")?.textContent, desc: a.querySelector(".learning-activity-desc")?.textContent ?? "", controls: a.querySelectorAll(".learning-activity-ctl").length, tall: Math.round(b.height),
+        inside: b.left >= r.left - 1 && b.right <= r.right + 1 && n.left >= r.left - 1 && n.right <= r.right + 1 && b.bottom <= r.bottom + 1 && n.bottom <= r.bottom + 1 }; });
+    check(frame.title === "ابنِها في مختبر الآلات" && frame.desc.includes("L2 إلى L5") && frame.controls === 0 && frame.inside && frame.tall >= 44,
+      "the block in the reader's frame: its title, the task's line, no «توسيع» / «إعادة تعيين», the button (" + frame.tall + " px high) and its note whole inside");
+    check((await startRow.innerText()).includes("أوتومات مكدّس") && (await startRow.innerText()).replace(/\s+/g, " ").includes("Σ = {a, b}"), "the note names what opens: a push-down automaton over {a, b}");
+    if (shots) await start.screenshot({ path: path.join(shots, "automata-lab-start-" + name + ".png") });
+    // the lab still holds the push-down exercise's copy — a machine being built: it must stay, and the task's empty machine be only offered
+    const builtBefore = (await md.locator(".learning-autodesign-staterow").count());
+    await startRow.getByRole("button", { name: "ابنِها في مختبر الآلات" }).click();
+    const offer = panelB.getByTestId("alab-task-offer");
+    await offer.waitFor({ timeout: 20000 });
+    check(await panelB.isVisible() && (await labStateNames()).length === builtBefore && builtBefore >= 2 && (await offer.innerText()).includes("بقيت كما هي") && await panelB.getByText(/مختبر فارغ لمسألة الكتاب/).count() === 0,
+      "the button while a machine is being built in the lab: its " + builtBefore + " states stay, and the task's empty machine is only offered");
+    const offerBox = await offer.evaluate(el => { const r = el.getBoundingClientRect(), b = el.querySelector("button").getBoundingClientRect(), p = el.closest("[data-testid=tool-panel-automataLab]").getBoundingClientRect(); return { text: el.querySelector("button").innerText.replace(/\s+/g, " "), inside: b.left >= p.left - 1 && b.right <= p.right + 1 && r.left >= p.left - 1 && r.right <= p.right + 1, tall: Math.round(b.height) }; });
+    check(offerBox.text.includes("أوتومات مكدّس") && offerBox.text.includes("Σ = {a, b}") && offerBox.inside, "the offer names the task's machine, whole inside the panel (" + offerBox.text + ", " + offerBox.tall + " px high)");
+    if (shots) await page.screenshot({ path: path.join(shots, "automata-lab-start-offer-" + name + ".png"), fullPage: false });
+    await offer.getByRole("button").click();
+    await panelB.getByText(/مختبر فارغ لمسألة الكتاب/).waitFor({ timeout: 20000 });
+    check((await labStateNames()).join(",") === "q0" && await panelB.getByRole("radio", { name: "أوتومات مكدّس" }).isChecked() && await panelB.getByLabel("الأبجدية Σ").inputValue() === "a, b" && await offer.count() === 0,
+      "the offer's own press starts the task's machine: a push-down automaton, one state, Σ = a, b; the offer is gone");
+    await closeLab();
+    // nothing built yet: another task's button replaces it at once
+    const tmStart = page.getByTestId("lab-start-tm").getByTestId("automaton-lab-start");
+    await tmStart.scrollIntoViewIfNeeded();
+    await tmStart.getByRole("button", { name: "ابنِ آلة السؤال 1 في مختبر الآلات" }).or(tmStart.getByRole("button", { name: "ابنِها في مختبر الآلات" })).first().click();
+    await panelB.getByRole("radio", { name: "آلة تورنغ" }).and(panelB.locator(":checked")).waitFor({ timeout: 20000 });
+    check((await labStateNames()).join(",") === "q0" && await panelB.getByLabel("الأبجدية Σ").inputValue() === "1, #" && await offer.count() === 0 && await panelB.getByText(/مختبر فارغ لمسألة الكتاب/).count() === 1,
+      "nothing built yet: another task (a Turing machine over {1, #}) opens at once, with no offer");
+    await panelB.getByRole("button", { name: /^إضافة حالة/ }).click();
+    await closeLab();
+    await startRow.scrollIntoViewIfNeeded();
+    await startRow.getByRole("button", { name: "ابنِها في مختبر الآلات" }).click();
+    await offer.waitFor({ timeout: 20000 });
+    check((await labStateNames()).join(",") === "q0,q1" && await panelB.getByRole("radio", { name: "آلة تورنغ" }).isChecked() && await panelB.getByLabel("الأبجدية Σ").inputValue() === "1, #",
+      "back on the page, the first task's button again: the Turing machine being built (q0 q1) is exactly as it was");
+    await closeLab();
+    if (name === "phone") check(await sideways() <= 1, "phone: no sideways scroll with the task's block (" + (await sideways()) + " px)");
     check(errors.length === 0, "no page or console error (" + errors.slice(0, 2).join(" | ") + ")");
     check(foreign.length === 0, "nothing fetched from another origin (" + foreign.slice(0, 2).join(" | ") + ")");
   }

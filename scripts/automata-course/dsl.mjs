@@ -77,6 +77,20 @@ export const SIM = (automaton, opts = {}) => enr({
 });
 
 /**
+ * AUTO-B2 — «ابنِها في مختبر الآلات»: on a page whose task asks to build a machine and shows none, one button that opens the book's
+ * automata lab on an empty machine of the task's kind (`machine`) and input alphabet. Nothing is checked: there is no reference.
+ * `description` says which task of the page it is for.
+ */
+const LAB_KIND = { DFA: "أوتومات منتهٍ حتمي", NFA: "أوتومات منتهٍ غير حتمي", PDA: "أوتومات مكدّس", TM: "آلة تورنغ" };
+export const LAB_START = ({ machine, alphabet, title, description }) => enr({
+  type: "simulation", simulationType: "automaton-lab-start", version: 1, title: title ?? "ابنِها في مختبر الآلات",
+  ...(description ? { description: plain(description) } : {}),
+  capabilities: { interactive: true },
+  config: { machine, alphabet },
+  fallback: { text: "رابط تفاعلي: يفتح «مختبر الآلات» بآلة فارغة (" + LAB_KIND[machine] + "، Σ = {" + alphabet.join(", ") + "}) لتبنيها بنفسك." },
+});
+
+/**
  * AUTO-A3 — «صمّم الآلة»: the learner builds the machine; the SERVER compares its language with `reference` (a dfa()/nfa() of
  * this file, which never reaches the browser). `lang` (authoring only, like SIM's) is the declared language: the proof test checks
  * the reference accepts exactly it, that the example words agree with it, and that the reference itself passes the real judge

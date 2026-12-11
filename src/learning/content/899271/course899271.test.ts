@@ -82,7 +82,9 @@ describe("899271 — the bodies", () => {
     const blocks = pagesOf(await loadAll()).flatMap(p => p.blocks);
     const sims = blocks.filter(b => b.type === "simulation");
     expect(sims.length).toBeGreaterThan(20);
-    expect(sims.every(b => b.type === "simulation" && (b.simulationType === "automaton-trace" || b.simulationType === "automaton-design" || b.simulationType === "machine-design") && b.version === 1)).toBe(true);
+    expect(sims.every(b => b.type === "simulation" && (b.simulationType === "automaton-trace" || b.simulationType === "automaton-design" || b.simulationType === "machine-design" || b.simulationType === "automaton-lab-start") && b.version === 1)).toBe(true);
+    // AUTO-B2 — «ابنِها في مختبر الآلات»: five links, on the four pages that ask to build a machine and show none (bookLabStart.b2.test.tsx)
+    expect(sims.filter(b => b.type === "simulation" && b.simulationType === "automaton-lab-start").length).toBe(5);
     // the ten «صمّم الآلة» exercises: units 2, 3 (two), 4, 5 (two) (AUTO-A3) and 6 (two), 7 (two) (AUTO-A3b); all enrichment, all
     // judged on the server
     const designs = sims.filter(b => b.type === "simulation" && b.simulationType === "automaton-design");

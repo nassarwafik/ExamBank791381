@@ -1,5 +1,5 @@
 // Unit 8 — أوتومات المكدّس (اللقاء 4، الشرائح 35–78؛ محاكاة أوتومات المكدّس).
-import { P, H, DEF, NOTE, OL, LIST, EX, CLAR, VIS, SIM, MC, TF, SHORT, CLASSIFY, ORDER, MATCH, GUIDED, DESIGN_MACHINE, pda } from "./dsl.mjs";
+import { P, H, DEF, NOTE, OL, LIST, EX, CLAR, VIS, SIM, MC, TF, SHORT, CLASSIFY, ORDER, MATCH, GUIDED, DESIGN_MACHINE, pda, LAB_START } from "./dsl.mjs";
 
 const anbn = w => { const m = /^(a*)(b*)$/.exec(w); return !!m && m[1].length === m[2].length; };
 const abnbn = w => { const m = /^((?:ab)*)(b*)$/.exec(w); return !!m && m[1].length / 2 === m[2].length; };
@@ -109,6 +109,8 @@ export default {
             H("أوتومات المكدّس الحتمي — ترتيب مقترح للتدريس", 2),
             LIST(["`L1 = {aⁿbⁿ | 0 ≤ n}`", "`L2 = {aⁿ⁺¹bⁿ | 0 ≤ n}`", "`L3 = {aⁿbⁿ⁺¹ | 0 ≤ n}`", "`L4 = {a²ⁿbⁿ | 0 ≤ n}`", "`L5 = {aⁿb²ⁿ | 0 ≤ n}`"], { variant: "ordered" }),
             EX({ mode: "practice", title: "تدرّب", prompt: "ابنِ أوتومات مكدّس حتميًا لكل لغة من اللغات L2–L5." }),
+            LAB_START({ machine: "PDA", alphabet: ["a", "b"],
+              description: "ابنِ أوتومات المكدّس لكل لغة من L2 إلى L5 في المختبر، وجرّب كل واحد على كلمات من اللغة وأخرى من خارجها." }),
           ],
         },
         {
