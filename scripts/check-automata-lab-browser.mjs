@@ -10,6 +10,11 @@
 //   • AUTO-S2 — a word runs step by step on the studio's drawing editor itself, and an edit of the machine ends the run;
 //   • AUTO-S3/S4 — the drawing's size (a click still lands under the pointer), «لائم الرسم», a check's state chosen on the drawing;
 //   • AUTO-S6 — S5's contrast and arrow order in EVERY drawing editor: the stacked layout and the book's activity, measured;
+//   • AUTO-S7 — the desktop's whole journey once more in the DARK look (the app's own stored choice), so each of those measures is taken
+//     in both looks; every drawing on a page measured whole (states, rings, arrows at 3:1 on their sheet; names and labels at 4.5:1 on
+//     what is behind them) — the lab, the book's activity, the exam's questions (student, teacher, review); and
+//     browser-harness/automata-exam-paper.html: the question on the exam's PAPER, once per presentation preset and per exam theme —
+//     a light island that stays light in a dark page;
 //   • AUTO-S5 — the polish, measured: the drawing's lines at 3:1, «←» at the left, names kept whole, 1366×768 / 1280×720 / 1024×768;
 //   • AUTO-A7 — browser-harness/automata-design.html, a book «صمّم الآلة» exercise beside the book's tool bar: on the desktop the lab's
 //     drawing editor in the activity (real double-clicks and an arrow drag; the exercise's 3-state limit holds), «فحص سريع لآلتك», and
@@ -31,7 +36,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const out = path.resolve(process.env.HARNESS_OUT || path.join(os.tmpdir(), "harness-automata-lab"));
 const { chromium } = createRequire(path.join(process.env.PLAYWRIGHT_CORE_DIR || root, "package.json"))("playwright-core");
 
-await build({ configFile: path.join(root, "vite.config.ts"), root, logLevel: "warn", build: { outDir: out, emptyOutDir: true, manifest: false, rollupOptions: { input: { lab: path.join(root, "browser-harness/automata-lab.html"), design: path.join(root, "browser-harness/automata-design.html"), question: path.join(root, "browser-harness/automaton-question.html"), machineQuestion: path.join(root, "browser-harness/machine-question.html"), machineTrace: path.join(root, "browser-harness/machine-trace.html") } } } });
+await build({ configFile: path.join(root, "vite.config.ts"), root, logLevel: "warn", build: { outDir: out, emptyOutDir: true, manifest: false, rollupOptions: { input: { lab: path.join(root, "browser-harness/automata-lab.html"), design: path.join(root, "browser-harness/automata-design.html"), question: path.join(root, "browser-harness/automaton-question.html"), machineQuestion: path.join(root, "browser-harness/machine-question.html"), machineTrace: path.join(root, "browser-harness/machine-trace.html"), examPaper: path.join(root, "browser-harness/automata-exam-paper.html") } } } });
 
 const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".ttf": "font/ttf", ".png": "image/png" };
 const server = http.createServer((req, res) => {
@@ -61,12 +66,69 @@ const editorLook = sheet => sheet.evaluate(async el => {
   const root = el.closest(".alab-canvas"), x = l => root.querySelector('.alab-nudge [aria-label="' + l + '"]').getBoundingClientRect().x;
   return { count: lines.length, rings: lines.filter(c => c.classList.contains("learning-automaton-ring")).length, least: Math.min(...lines.map(c => ratio(rgb(getComputedStyle(c).stroke), bg))), leftFirst: x("يسارًا") < x("يمينًا") };
 });
+// AUTO-S7 (§33) — EVERY automaton drawing under an element, measured whole, in whatever look the page is in. A drawing's lines (a state's
+// circle, an accept state's second ring, an arrow — at rest or lit) against the sheet they are drawn on: 3:1 (WCAG 1.4.11). Its words
+// against what is behind them — a state's name on its own circle's fill, a label on the sheet: 4.5:1 (WCAG 1.4.3). The colours are the
+// computed ones, read once every transition of the drawing has ended. Also: the scheme each sheet is in, and how many are a dark ground.
+const drawingsLook = root => root.evaluate(async el => {
+  await Promise.all(el.getAnimations({ subtree: true }).map(a => a.finished.catch(() => {})));
+  const rgb = c => { const m = /rgba?\(([^)]+)\)/.exec(c); return m ? m[1].split(/[,\s/]+/).filter(Boolean).map(Number) : null; };
+  const solid = c => !!c && (c[3] === undefined || c[3] === 1);
+  const lum = ([r, g, b]) => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const out = { drawings: 0, lines: 0, rest: 0, rings: 0, words: 0, leastLine: Infinity, leastWord: Infinity, worst: "", dark: 0, schemes: [] };
+  for (const svg of el.querySelectorAll("svg")) {
+    if (!svg.querySelector(".learning-automaton-state")) continue;
+    let sheet = null;
+    for (let e = svg; e && !sheet; e = e.parentElement) { const c = rgb(getComputedStyle(e).backgroundColor); if (solid(c)) sheet = c; }
+    sheet = sheet || [255, 255, 255];
+    out.drawings++;
+    if (lum(sheet) < 0.2) out.dark++;
+    const scheme = getComputedStyle(svg).colorScheme; if (!out.schemes.includes(scheme)) out.schemes.push(scheme);
+    const where = svg.closest("[data-paper]")?.getAttribute("data-paper") || svg.closest("[data-testid]")?.getAttribute("data-testid") || "drawing";
+    for (const line of svg.querySelectorAll(".learning-automaton-circle, .learning-automaton-ring, .learning-automaton-edge")) {
+      const c = rgb(getComputedStyle(line).stroke); if (!c || c[3] === 0) continue;
+      const r = ratio(c, sheet), cls = line.getAttribute("class").split(" ")[0].replace("learning-automaton-", ""), lit = !!line.closest(".learning-automaton-state.is-active");
+      out.lines++; if (!lit && cls === "circle") out.rest++; if (cls === "ring") out.rings++;
+      if (r < out.leastLine) { out.leastLine = r; if (r < 3) out.worst = where + ": " + cls + (lit ? " (lit)" : "") + " " + r.toFixed(2); }
+    }
+    for (const word of svg.querySelectorAll("text.learning-automaton-name, text.learning-automaton-label, text.learning-automaton-statelabel")) {
+      const c = rgb(getComputedStyle(word).fill); if (!c || c[3] === 0 || !word.textContent.trim()) continue;
+      const own = word.classList.contains("learning-automaton-name") ? word.closest(".learning-automaton-state")?.querySelector(".learning-automaton-circle") : null;
+      const fill = own ? rgb(getComputedStyle(own).fill) : null, behind = solid(fill) ? fill : sheet;
+      const r = ratio(c, behind);
+      out.words++;
+      if (r < out.leastWord) { out.leastWord = r; if (r < 4.5 && !out.worst) out.worst = where + ": «" + word.textContent.trim() + "» " + r.toFixed(2); }
+    }
+  }
+  return out;
+});
+const lookOk = l => l.drawings > 0 && l.lines > 0 && l.leastLine >= 3 && (l.words === 0 || l.leastWord >= 4.5);
+const lookSays = l => l.drawings + " drawing(s): " + l.lines + " lines, the least " + (l.lines ? l.leastLine.toFixed(2) : "—") + "; " + l.words + " words, the least " + (l.words ? l.leastWord.toFixed(2) : "—") + (l.worst ? "; " + l.worst : "");
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, headless: true, args: ["--no-sandbox"] });
 // the phone is a real phone: a touch screen, a coarse pointer (so no drawing editor), not a narrow desktop window with a mouse
-for (const [name, viewport, touch] of [["desktop", { width: 1280, height: 900 }, false], ["phone", { width: 390, height: 844 }, true]]) {
-  console.log(name + " " + viewport.width + "×" + viewport.height);
+// AUTO-S7 (§33) — the desktop's journey runs twice: in the light look, then in the dark one. The dark look is the app's own: the stored
+// choice (src/ui/themePreference.ts) is in place before the page opens, and the page applies it as the app does. Every check of the
+// journey holds in both; the measures of colour (a drawing's lines and words, the divider's grip) are so taken in both.
+let shots = process.env.SHOT_DIR;
+for (const [name, viewport, touch, theme] of [["desktop", { width: 1280, height: 900 }, false, "light"], ["phone", { width: 390, height: 844 }, true, "light"], ["desktop", { width: 1280, height: 900 }, false, "dark"]]) {
+  console.log(name + " " + viewport.width + "×" + viewport.height + (theme === "dark" ? " — the dark look" : ""));
+  shots = process.env.SHOT_DIR && (theme === "dark" ? path.join(process.env.SHOT_DIR, "dark") : process.env.SHOT_DIR);
+  if (shots) fs.mkdirSync(shots, { recursive: true });
+  const dark = theme === "dark";
   const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1, ...(touch ? { isMobile: true, hasTouch: true } : {}) });
+  if (dark) await ctx.addInitScript(() => { try { localStorage.setItem("examBankTheme", "dark"); } catch { /* the page then stays light, and the check of its look fails */ } });
   const page = await ctx.newPage();
+  // the look the page is really in: the attribute the app sets, the scheme the tokens read, and the lightness of the page's own ground
+  const pageLook = () => page.evaluate(() => {
+    let ground = null;
+    for (const e of [document.body, document.documentElement]) { const m = /rgba?\(([^)]+)\)/.exec(getComputedStyle(e).backgroundColor), c = m && m[1].split(/[,\s/]+/).filter(Boolean).map(Number); if (c && !ground && (c[3] === undefined || c[3] === 1)) ground = c; }
+    return { attr: document.documentElement.getAttribute("data-theme"), scheme: getComputedStyle(document.documentElement).colorScheme, ground: ground ? ground.slice(0, 3).join(",") : "none", groundDark: !!ground && (ground[0] + ground[1] + ground[2]) / 3 < 80 };
+  });
+  const inLook = async where => { const l = await pageLook(); check(l.attr === theme && l.scheme === theme && l.groundDark === dark, where + ": the page is in the " + theme + " look (data-theme " + l.attr + ", colour scheme " + l.scheme + ", ground " + l.ground + ")"); };
+  const whole = async (where, root, need = {}) => { const l = await drawingsLook(root);
+    check(lookOk(l) && l.drawings >= (need.drawings || 1) && l.rest >= (need.rest || 0) && l.rings >= (need.rings || 0) && l.dark === (dark ? l.drawings : 0),
+      where + (dark ? " (dark)" : "") + ": every drawing whole — lines 3:1 or more on the sheet, words 4.5:1 or more — " + lookSays(l) + (dark ? "; " + l.dark + " on a dark sheet" : "")); return l; };
   const errors = [], foreign = [];
   page.on("pageerror", e => errors.push(String(e)));
   page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
@@ -78,12 +140,14 @@ for (const [name, viewport, touch] of [["desktop", { width: 1280, height: 900 },
   const lab = page.getByTestId("tool-automataLab");
   await lab.waitFor({ timeout: 20000 });
   check(true, "«مختبر الآلات» opens from the book's tool bar");
+  await inLook("the book's page");
   const section = re => lab.locator("section").filter({ has: page.getByRole("heading", { name: re }) });
   const sideways = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 
   // the DFA example
   await lab.getByRole("button", { name: /^افتح مثالًا: عدد a زوجي/ }).click();
   check(/✓ الأوتومات كامل/.test(await section(/الفحوص/).innerText()), "the DFA example is complete (the course's check)");
+  await whole("the lab, stacked, the DFA example", lab, { rings: 1 });
   await lab.getByLabel(/^الكلمات/).fill("ε a aa ab bab");
   await lab.getByRole("button", { name: "شغّل الكل" }).click();
   const rows = await section(/كلمات كثيرة/).locator("tbody tr").allInnerTexts();
@@ -151,7 +215,7 @@ for (const [name, viewport, touch] of [["desktop", { width: 1280, height: 900 },
     check(await win("q2", "q0").getByRole("button", { name: "a", exact: true }).getAttribute("aria-pressed") === "true", "a pressed arrow opens its window, its symbol on");
     const pop = await win("q2", "q0").boundingBox(), stage = await canvas.boundingBox();
     check(pop.x >= stage.x - 1 && pop.x + pop.width <= stage.x + stage.width + 1 && pop.y > label.y, "the window sits on the drawing, under the arrow's label (" + JSON.stringify({ pop: Math.round(pop.x), label: Math.round(label.x) }) + ")");
-    if (process.env.SHOT_DIR) await page.screenshot({ path: path.join(process.env.SHOT_DIR, "automata-lab-arrow-window.png") });
+    if (shots) await page.screenshot({ path: path.join(shots, "automata-lab-arrow-window.png") });
     await win("q2", "q0").getByRole("button", { name: "b", exact: true }).click();    // (q2, b) leaves the loop for q0: a DFA has one arrow per symbol
     check(await lab.getByLabel("من q2 بالرمز b إلى").inputValue() === "q0" && await win("q2", "q0").count() === 1, "a second symbol put on the pressed arrow; its window stays");
     await page.keyboard.press("Escape");
@@ -181,7 +245,7 @@ for (const [name, viewport, touch] of [["desktop", { width: 1280, height: 900 },
     const same = (a, b) => Math.abs(a.x - b.x) < 3 && Math.abs(a.y - b.y) < 3;
     check(same(rel(after2, after1), rel(before0, before1)) && same(rel(after0, after1), rel(before2, before1)) && await lab.getByText("تبادلت q2 وq0 مكانيهما.").count() === 1,
       "drop onto another state: the two swap places (" + JSON.stringify({ q2: rel(after2, after1), wasQ0: rel(before0, before1) }) + ")");
-    if (process.env.SHOT_DIR) await canvas.screenshot({ path: path.join(process.env.SHOT_DIR, "automata-lab-canvas.png") });
+    if (shots) await canvas.screenshot({ path: path.join(shots, "automata-lab-canvas.png") });
     check(sideways !== undefined && (await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) <= 1, "no sideways page scroll with the drawing editor");
   } else check(await lab.getByTestId("alab-canvas").count() === 0, "phone: no drawing editor (the table is the phone's way)");
 
@@ -218,7 +282,7 @@ for (const [name, viewport, touch] of [["desktop", { width: 1280, height: 900 },
   check(stack === 1, "the stack is drawn beside the machine");
   await player.getByRole("button", { name: "النهاية" }).click();
   check(await player.getByText(/الكلمة مقبولة/).count() === 1, "«aabb» step by step ends «الكلمة مقبولة»");
-  if (process.env.SHOT_DIR) await page.screenshot({ path: path.join(process.env.SHOT_DIR, "automata-lab-pda-" + name + ".png"), fullPage: false });
+  if (shots) await page.screenshot({ path: path.join(shots, "automata-lab-pda-" + name + ".png"), fullPage: false });
   if (name === "phone") check(await sideways() <= 1, "phone: still no sideways scroll with the rows table (" + (await sideways()) + " px)");
 
   // the Turing machine example: the tape
@@ -232,7 +296,7 @@ for (const [name, viewport, touch] of [["desktop", { width: 1280, height: 900 },
     await page.getByTestId("tool-fullscreen").click();
     const box = await page.getByTestId("tool-panel-automataLab").boundingBox();
     check(!!box && box.width >= 1270 && box.height >= 890, "«ملء الشاشة»: the lab fills the screen (" + (box ? Math.round(box.width) + "×" + Math.round(box.height) : "none") + ")");
-    if (process.env.SHOT_DIR) await page.screenshot({ path: path.join(process.env.SHOT_DIR, "automata-lab-fullscreen.png"), fullPage: false });
+    if (shots) await page.screenshot({ path: path.join(shots, "automata-lab-fullscreen.png"), fullPage: false });
     // AUTO-S1 (§27) — in full screen on a desktop the lab is a STUDIO: the panel at the right, the drawing at the left, a divider
     check(await lab.getAttribute("data-layout") === "studio", "full screen on a desktop: the studio layout");
     const paneBox = () => lab.getByTestId("alab-pane-build").boundingBox();
@@ -315,13 +379,14 @@ for (const [name, viewport, touch] of [["desktop", { width: 1280, height: 900 },
         leftFirst: x('.alab-nudge [aria-label="يسارًا"]') < x('.alab-nudge [aria-label="يمينًا"]') };
     });
     check(look.rest >= 3 && (look.ring === null || look.ring >= 3), "studio: a state at rest (and an accept state's ring) is drawn at 3:1 or more on the sheet (" + look.rest.toFixed(2) + (look.ring ? ", ring " + look.ring.toFixed(2) : "") + ")");
+    await whole("studio", lab, { rest: 1 });
     check(look.grip >= 3, "studio: the divider's grip is 3:1 or more on its line (" + look.grip.toFixed(2) + ")");
     check(look.leftFirst, "studio: «←» stands at the left of «→» (arrows that point are placed where they point, in an RTL page)");
     const splitNow = () => lab.getByTestId("alab-splitter").getAttribute("aria-valuenow");
     const moved = await splitNow();
     await lab.getByTestId("alab-splitter").dblclick();
     check(moved !== "38" && await splitNow() === "38", "studio: two presses on the divider give the panel its first width back (" + moved + " → " + (await splitNow()) + ")");
-    if (process.env.SHOT_DIR) await page.screenshot({ path: path.join(process.env.SHOT_DIR, "automata-lab-studio.png"), fullPage: false });
+    if (shots) await page.screenshot({ path: path.join(shots, "automata-lab-studio.png"), fullPage: false });
   }
   check(errors.length === 0, "no page or console error (" + errors.slice(0, 2).join(" | ") + ")");
   check(foreign.length === 0, "nothing fetched from another origin (" + foreign.slice(0, 2).join(" | ") + ")");
@@ -357,6 +422,7 @@ for (const [name, viewport, touch] of [["desktop", { width: 1280, height: 900 },
     const inBook = await editorLook(canvas);   // AUTO-S6 (§31) — the same editor in a book's «صمّم الآلة»: three states, one of them chosen
     check(inBook.count >= 2 && inBook.least >= 3, "book activity: every state at rest is drawn at 3:1 or more on the sheet (" + inBook.count + " lines, the least " + inBook.least.toFixed(2) + ")");
     check(inBook.leftFirst, "book activity: «←» stands at the left of «→»");
+    await whole("book activity", act, { rest: 2 });
     await centre();
     const pick = await center("q0");
     await page.mouse.click(pick.x, pick.y);                                           // q0 chosen: its four link handles (A16a)
@@ -369,7 +435,7 @@ for (const [name, viewport, touch] of [["desktop", { width: 1280, height: 900 },
     check(await cellOf("q0", "1").inputValue() === "q1", "an arrow drawn from q0 to q1 with 1 is the table's (q0, 1) → q1");
     const q = await quickText();
     check(/لا يصل مسار من البداية إلى q2/.test(q) && /ينقص أسهم/.test(q) && /لا مكان لحالة أخرى: الحد 3/.test(q), "«فحص سريع لآلتك»: q2 unreachable, missing arrows, no room for a trap state");
-    if (process.env.SHOT_DIR) await act.screenshot({ path: path.join(process.env.SHOT_DIR, "automata-design-desktop.png") });
+    if (shots) await act.screenshot({ path: path.join(shots, "automata-design-desktop.png") });
   } else {
     check(await act.getByTestId("alab-canvas").count() === 0, "phone: no drawing editor in the activity (the table)");
     await act.getByRole("button", { name: /إضافة حالة/ }).click();
@@ -384,7 +450,7 @@ for (const [name, viewport, touch] of [["desktop", { width: 1280, height: 900 },
   check(await panel.isVisible() && await panel.getByLabel("من q0 بالرمز 1 إلى", { exact: true }).inputValue() === "q1", "«افتح في مختبر الآلات»: the book's tool bar opens its lab with a copy of the machine, and says it is a copy");
   await panel.getByLabel("من q0 بالرمز 1 إلى", { exact: true }).selectOption("q0");
   check(await cellOf("q0", "1").inputValue() === "q1", "an edit in the lab does not change the exercise");
-  if (process.env.SHOT_DIR) await page.screenshot({ path: path.join(process.env.SHOT_DIR, "automata-design-lab-" + name + ".png"), fullPage: false });
+  if (shots) await page.screenshot({ path: path.join(shots, "automata-design-lab-" + name + ".png"), fullPage: false });
   check(errors.length === 0, "no page or console error (" + errors.slice(0, 2).join(" | ") + ")");
   check(foreign.length === 0, "nothing fetched from another origin (" + foreign.slice(0, 2).join(" | ") + ")");
 
@@ -515,7 +581,14 @@ for (const [name, viewport, touch] of [["desktop", { width: 1280, height: 900 },
     && /الكلمة\s*b\s*يجب أن تُرفض، لكن آلة الطالب تقبلها/.test(await page.getByTestId("automaton-review-word").innerText()), "review: both machines drawn and the separating word in words");
   await page.getByTestId("result-breakdown").locator("summary").click();
   check(/الكلمة\s*b\s*كان يجب أن تُرفض، لكن آلتك تقبلها/.test(await page.getByTestId("breakdown-automaton").innerText()), "the student's released breakdown: one line with the word");
-  if (process.env.SHOT_DIR) await page.screenshot({ path: path.join(process.env.SHOT_DIR, "automaton-question-" + name + ".png"), fullPage: true });
+  // AUTO-S7 (§33) — the exam question's drawings, measured: the student's and the teacher's editors (a desktop), the review's two machines
+  await inLook("the exam question's page");
+  await whole(name + ": the exam question «تصميم أوتومات», the page", page.locator("#root"), { drawings: name === "desktop" ? 4 : 2 });
+  await whole(name + ": the exam question «تصميم أوتومات», the teacher's review", page.getByTestId("review"), { drawings: 2, rest: 2, rings: 1 });
+  if (name === "desktop") {
+    check((await editorLook(stu.getByTestId("alab-canvas"))).leftFirst && (await editorLook(page.getByTestId("teacher").getByTestId("alab-canvas"))).leftFirst, "the exam question: «←» stands at the left of «→» in the student's editor and in the teacher's");
+  }
+  if (shots) await page.screenshot({ path: path.join(shots, "automaton-question-" + name + ".png"), fullPage: true });
   if (name === "phone") check(await sideways() <= 1, "phone: no sideways scroll with the teacher's editor (" + (await sideways()) + " px)");
   // AUTO-A11a — the exam question «تصميم آلة»: a Turing machine that computes, built with the lab's rows ($ typed as a tape symbol); the
   // saved answer is the machine as written (never a verdict); the teacher switches the question to a computing Turing machine and builds
@@ -580,7 +653,9 @@ for (const [name, viewport, touch] of [["desktop", { width: 1280, height: 900 },
     await page.getByTestId("result-breakdown").locator("summary").click();
     const lines = await page.getByTestId("breakdown-machine").allInnerTexts();
     check(lines.length === 2 && /على المدخل\s*1\s*الجواب الصحيح\s*«111»، وآلتك تعطي\s*«11»/.test(lines[0]) && /حتى الطول 8 \(511 كلمة\). هذا فحص وليس برهانًا/.test(lines[1]), name + ": the student's released breakdown: one line per machine question («" + lines.join(" | ").slice(0, 120) + "»)");
-    if (process.env.SHOT_DIR) await page.screenshot({ path: path.join(process.env.SHOT_DIR, "machine-question-" + name + ".png"), fullPage: true });
+    await whole(name + ": the exam question «تصميم آلة», the page", page.locator("#root"), { drawings: name === "desktop" ? 4 : 2 });
+    await whole(name + ": the exam question «تصميم آلة», the teacher's review", page.getByTestId("review"), { drawings: 2, rest: 2, rings: 1 });
+    if (shots) await page.screenshot({ path: path.join(shots, "machine-question-" + name + ".png"), fullPage: true });
     if (name === "phone") check(await sideways() <= 1, "phone: no sideways scroll with the machine question (" + (await sideways()) + " px)");
   }
   // AUTO-A15a — the exam question «تتبّع تشغيل آلة»: the student sees the machine as a TABLE (no player, no run button), writes the run with
@@ -623,8 +698,37 @@ for (const [name, viewport, touch] of [["desktop", { width: 1280, height: 900 },
     check(JSON.stringify(run.map(t => t.replace(/\s+/g, " "))) === JSON.stringify(["q0 ⏊", "q0 ⏊A", "q0 ⏊AA", "q1 ⏊A", "q1 ⏊"]) && sq.machineTrace.machine.kind === "PDA" && sq.machineTrace.word === "aabb"
       && JSON.stringify(sq.answer) === "{}" && await page.getByTestId("machine-trace-issues").count() === 0,
       name + ": teacher: a push-down automaton in the book's notation; the true run shown (" + run.join(" | ") + "); the key stays empty; the question is complete");
-    if (process.env.SHOT_DIR) await page.screenshot({ path: path.join(process.env.SHOT_DIR, "machine-trace-" + name + ".png"), fullPage: true });
+    if (shots) await page.screenshot({ path: path.join(shots, "machine-trace-" + name + ".png"), fullPage: true });
     if (name === "phone") check(await sideways() <= 1, "phone: no sideways scroll with the trace editor (" + (await sideways()) + " px)");
+  }
+  // AUTO-S7 (§33) — the question where a student meets it: on the exam's paper (`.interactive-exam-page`), once for every presentation
+  // preset (the drawing's lines are then the preset's own colours) and once for every theme of an exam without a presentation. The
+  // paper is a light island: in the dark look the page around it is dark and every paper, with its drawing, is as in the light look.
+  if (name === "desktop") {
+    console.log(name + ": the question on the exam's paper");
+    await page.goto(origin + "/browser-harness/automata-exam-paper.html");
+    const papers = page.getByTestId("exam-paper"), names = await papers.evaluateAll(els => els.map(e => e.getAttribute("data-paper")));
+    await page.waitForFunction(n => document.querySelectorAll('[data-testid="exam-paper"] [data-testid="alab-canvas"] .learning-automaton-ring').length >= n, names.length, { timeout: 20000 });
+    const presets = names.filter(x => x.startsWith("preset ")).length, themes = names.filter(x => x.startsWith("theme ")).length;
+    check(presets >= 10 && themes >= 5 && presets + themes === names.length, "exam paper: " + presets + " presentation presets and " + themes + " exam themes, each with the student's drawing editor");
+    // each paper really is the preset it names: a palette the exam's own contrast policy refuses is replaced by the safe default preset
+    // (data-xp-fallback) — a paper that fell back would be measured as another preset's
+    const shown = await papers.evaluateAll(els => els.filter(e => e.getAttribute("data-paper").startsWith("preset ")).map(e => { const r = e.querySelector(".exam-presentation"); return e.getAttribute("data-paper") + "→" + (r ? r.getAttribute("data-xp-preset") + (r.hasAttribute("data-xp-fallback") ? " (fallback)" : "") : "none"); }));
+    const strayed = shown.filter(s => { const [paper, got] = s.split("→"); return "preset " + got !== paper; });
+    check(shown.length === presets && strayed.length === 0, "exam paper: each of the " + presets + " preset papers shows the preset it names, none fell back to the default" + (strayed.length ? " — " + strayed.join(" | ") : ""));
+    await inLook("the exam paper's page");
+    const bad = [], notLight = [], seen = { line: Infinity, word: Infinity, lineAt: "", wordAt: "" };
+    for (let i = 0; i < names.length; i++) {
+      const l = await drawingsLook(papers.nth(i));
+      if (!lookOk(l) || l.rest < 1 || l.rings < 1) bad.push(names[i] + " (" + lookSays(l) + ")");
+      if (l.dark !== 0 || l.schemes.join() !== "light") notLight.push(names[i] + " (" + l.schemes.join() + ")");
+      if (l.leastLine < seen.line) { seen.line = l.leastLine; seen.lineAt = names[i]; }
+      if (l.leastWord < seen.word) { seen.word = l.leastWord; seen.wordAt = names[i]; }
+    }
+    check(bad.length === 0, "exam paper" + (dark ? " (dark page)" : "") + ": on each of the " + names.length + " papers a state at rest, the accept ring and the arrows are 3:1 or more on the sheet and the words 4.5:1 or more (the least line " + seen.line.toFixed(2) + " in «" + seen.lineAt + "», the least word " + seen.word.toFixed(2) + " in «" + seen.wordAt + "»)" + (bad.length ? " — " + bad.join(" | ") : ""));
+    check(notLight.length === 0, "exam paper" + (dark ? " (dark page): every paper stays a light sheet in the light scheme — a light island" : ": every paper is a light sheet") + (notLight.length ? " — " + notLight.join(" | ") : ""));
+    check((await editorLook(papers.first().getByTestId("alab-canvas"))).leftFirst, "exam paper: «←» stands at the left of «→»");
+    if (shots) await page.screenshot({ path: path.join(shots, "automata-exam-paper.png"), fullPage: true });
   }
   check(errors.length === 0, "no page or console error (" + errors.slice(0, 2).join(" | ") + ")");
   check(foreign.length === 0, "nothing fetched from another origin (" + foreign.slice(0, 2).join(" | ") + ")");

@@ -4,8 +4,14 @@ import MachineTraceResponse from "../src/questionTypes/student/MachineTraceRespo
 import MachineTraceEditor from "../src/questionTypes/editors/MachineTraceEditor";
 import type { Answer } from "../src/answerState";
 import "../src/design-tokens.css";
+import "../src/design-tokens-dark.css";
 import "../src/fonts.css";
 import "../src/index.css";
+import { initThemePreference } from "../src/ui/themePreference";
+
+// AUTO-S7 (§33) — as src/main.tsx: the dark value of every token, and the device's stored «المظهر» on <html data-theme>. The page is light
+// unless the check stores the dark choice before it opens (the app's own key), so every measure can be taken in both looks.
+initThemePreference();
 
 // AUTO-A15a — the real-browser harness of the exam question «تتبّع تشغيل آلة» (machineTrace@1): the student's renderer (a Turing machine
 // on the book's tape ├ and the word «ab»), the answer it saves shown below it, and the teacher's editor of a new question. Driven by

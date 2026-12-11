@@ -6,8 +6,14 @@ import MachineDesignReview from "../src/automata/MachineDesignReview";
 import ResultBreakdown from "../src/student/exam/ResultBreakdown";
 import type { Answer } from "../src/answerState";
 import "../src/design-tokens.css";
+import "../src/design-tokens-dark.css";
 import "../src/fonts.css";
 import "../src/index.css";
+import { initThemePreference } from "../src/ui/themePreference";
+
+// AUTO-S7 (§33) — as src/main.tsx: the dark value of every token, and the device's stored «المظهر» on <html data-theme>. The page is light
+// unless the check stores the dark choice before it opens (the app's own key), so every measure can be taken in both looks.
+initThemePreference();
 
 // AUTO-A11a — the real-browser harness of the exam question «تصميم آلة: مكدّس أو تورنغ» (machineDesign@1): the student's renderer (a Turing
 // machine that computes f(x) = x + 2 — the question as the student receives it, without the reference) with the answer it saves shown

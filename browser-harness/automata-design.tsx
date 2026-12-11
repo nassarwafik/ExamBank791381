@@ -5,9 +5,15 @@ import MachineDesignActivity from "../src/learning/activities/MachineDesignActiv
 import CourseToolDock from "../src/studentTools/CourseToolDock";
 import type { SimulationBlock } from "../src/learning/content/types";
 import "../src/design-tokens.css";
+import "../src/design-tokens-dark.css";
 import "../src/fonts.css";
 import "../src/index.css";
 import "../src/learning/activities/activities.css";
+import { initThemePreference } from "../src/ui/themePreference";
+
+// AUTO-S7 (§33) — as src/main.tsx: the dark value of every token, and the device's stored «المظهر» on <html data-theme>. The page is light
+// unless the check stores the dark choice before it opens (the app's own key), so every measure can be taken in both looks.
+initThemePreference();
 
 // AUTO-A7 — the real-browser harness of «صمّم الآلة» with the lab: one of the book's design exercises (a complete DFA, at most 3 states)
 // beside the 899271 book's own tool bar, mounted as the reader mounts it (CourseToolDock). No check seam: the server's judge is not in

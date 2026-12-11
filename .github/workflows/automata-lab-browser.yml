@@ -4,6 +4,7 @@ name: Automata Lab Real Chromium Gate
 # studio in full screen: a real divider drag, real double-clicks, a word run on the drawing, the drawing's size, the medium screens), the
 # book's «صمّم الآلة» activity, and the exam's automaton and machine questions (student, teacher, review). It measures what the unit tests
 # can only compute: a drawing's lines at 3:1 on their sheet, where a click lands in a scrolled sheet, what fits a short screen.
+# AUTO-S7 (§33): the desktop's journey also in the dark look, and the question on the exam's paper under every presentation preset.
 # Until this gate the script ran on the author's machine only. A new gate: it adds a check, it relaxes none.
 on:
   pull_request:
@@ -15,8 +16,12 @@ on:
       - "src/questionTypes/**"
       - "src/student/exam/**"
       - "src/answerState.ts"
+      - "src/presentation/**"
+      - "src/examTheme.ts"
+      - "src/studentexam-pro.css"
       - "src/ui/**"
       - "src/design-tokens.css"
+      - "src/design-tokens-dark.css"
       - "src/fonts.css"
       - "src/index.css"
       - "browser-harness/automata-*"
