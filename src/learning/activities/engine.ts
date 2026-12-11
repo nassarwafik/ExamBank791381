@@ -67,6 +67,10 @@ export interface LearningActivityProps {
   commands: ActivityCommandSignals;
   /** Emit a no-op-safe event (the default sink discards it). */
   emit: LearningActivityEventSink;
+  /** CS-B4 — the id of the BOOK PAGE the block is on, only inside a book's reader (absent in an exam and wherever an activity is shown
+   *  outside a page). With the block's id it is the place «افتح في محرر C#» hands to the editor, where a class's teacher keeps the
+   *  trace-table columns of that program (V27b); the server decides whether the place is one (learning-content.js opensInEditor). */
+  pageId?: string;
   /** 791381s Phase 8B / AUTO-A3 — ONLY for a served server-judged simulation (`serverCheck`: a network lab or «صمّم الآلة») inside a study host: send the learner's answer to the
    *  server and get its verdict. Absent → the activity offers no check (explore only). The renderer never fetches itself. */
   check?: ActivityCheck;

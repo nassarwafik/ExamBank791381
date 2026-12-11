@@ -5,6 +5,7 @@ import { readDsSolution } from "./ds";
 import { Marked, Spans } from "./DsDraw";
 import DsTraceView from "./DsTraceView";
 import TraceToEditor from "./TraceToEditor";
+import { placeOf } from "../../studentTools/csharpEditorHandoff";
 
 /**
  * DS-A3 (docs/enterprise-data-structures-course.md) — `guided / ds-solution / v1`: the solution of a homework question.
@@ -16,7 +17,7 @@ import TraceToEditor from "./TraceToEditor";
  * guided block's own safe spans; code, checklist and trace are read by a strict reader (ds.ts). No timers, no network, no
  * persistence; closing the window forgets its trace position.
  */
-export default function DsSolutionActivity({ block, emit }: LearningActivityProps) {
+export default function DsSolutionActivity({ block, emit, pageId }: LearningActivityProps) {
   const cfg = useMemo(() => readDsSolution(block.config), [block.config]);
   const [opened, setOpened] = useState(0);        // 0 = closed; each opening gets a new number, so the trace restarts
   const [count, setCount] = useState(0);
@@ -57,7 +58,7 @@ export default function DsSolutionActivity({ block, emit }: LearningActivityProp
               <h4 className="learning-trace-heading">تتبّع الحل خطوة بخطوة</h4>
               <DsTraceView cfg={cfg.trace} epoch={opened} />
               {/* CS-B2: the solution's whole program opens in the tool bar's C# editor; this window closes, so the editor is in reach */}
-              <TraceToEditor source={cfg.trace.program} stdin={cfg.trace.stdin} onOpen={() => { setOpened(0); emit({ type: "interaction", activityId: block.id, name: "open-editor" }); }} />
+              <TraceToEditor source={cfg.trace.program} stdin={cfg.trace.stdin} place={placeOf(pageId, block.id)} onOpen={() => { setOpened(0); emit({ type: "interaction", activityId: block.id, name: "open-editor" }); }} />
             </section>
           )}
           {block.explanation && <p className="learning-ds-solution-note">{block.explanation}</p>}

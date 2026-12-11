@@ -6,6 +6,7 @@ import {
 } from "./ds";
 import { ChainDrawing, Marked, QueueDrawing, StackDrawing, TreeDrawing } from "./DsDraw";
 import TraceToEditor from "./TraceToEditor";
+import { placeOf } from "../../studentTools/csharpEditorHandoff";
 
 /**
  * DS-A1 (docs/enterprise-data-structures-course.md) — `simulation / ds-lab / v1`: «مختبر مبنى المعطيات».
@@ -44,7 +45,7 @@ function initial(cfg: DsLabConfig, epoch: number): State {
   return { ...base, items: cfg.structure === "stack" ? [...values].reverse() : [...values] };   // authored bottom → top / head → tail
 }
 
-export default function DsLabActivity({ block, commands, emit }: LearningActivityProps) {
+export default function DsLabActivity({ block, commands, emit, pageId }: LearningActivityProps) {
   const cfg = useMemo(() => readDsLab(block.config), [block.config]);
   const [held, setHeld] = useState<State | null>(null);
   const inputId = useId();
@@ -184,7 +185,7 @@ export default function DsLabActivity({ block, commands, emit }: LearningActivit
           </ol>
         )}
       </section>
-      <TraceToEditor source={cfg.program} note={LAB_TO_EDITOR_NOTE} onOpen={() => emit({ type: "interaction", activityId: block.id, name: "open-editor" })} />
+      <TraceToEditor source={cfg.program} note={LAB_TO_EDITOR_NOTE} place={placeOf(pageId, block.id)} onOpen={() => emit({ type: "interaction", activityId: block.id, name: "open-editor" })} />
     </div>
   );
 }

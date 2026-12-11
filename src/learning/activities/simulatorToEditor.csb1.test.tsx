@@ -193,7 +193,7 @@ describe("CS-B1 — the editor and a simulator's program", () => {
   const keeper: ColumnsKeeper = { classes: async () => [{ classId: "c1", name: "11-1", kept: null }], keep: async () => {} };
   const SOURCE = editorProgram("int a = 1;\nConsole.WriteLine(a);");
 
-  it("no columns are kept for a class with a simulator's program; a code block's example still offers it", () => {
+  it("no columns are kept for a class with a program handed without its place; one handed with a place offers it", () => {
     const { rerender } = render(<CSharpEditorTool runner={runner} keeper={keeper} incoming={{ source: SOURCE, seq: 1 }} />);
     expect(screen.getByTestId("csharp-book-example")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "أعمدة الجدول لطلاب صفّي…" })).toBeNull();
@@ -204,7 +204,7 @@ describe("CS-B1 — the editor and a simulator's program", () => {
     expect(screen.queryByRole("button", { name: "أعمدة الجدول لطلاب صفّي…" })).toBeNull();
   });
 
-  it("the teacher's columns of another example never reach a simulator's program", () => {
+  it("the teacher's columns of another example never reach a program handed without its place", () => {
     const teacher = [{ method: "Main", columns: [] }] as never;
     render(<CSharpEditorTool runner={runner} bookColumns={{ "p1/b1": teacher, "undefined/undefined": teacher }} incoming={{ source: SOURCE, seq: 1 }} />);
     expect(screen.queryByRole("button", { name: "استعد ما اختاره المعلّم" })).toBeNull();

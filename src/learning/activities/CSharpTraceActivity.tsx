@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import type { LearningActivityProps } from "./engine";
 import { readTraceConfig, type Val } from "./csharpTrace";
-import { editorProgram } from "../../studentTools/csharpEditorHandoff";
+import { editorProgram, placeOf } from "../../studentTools/csharpEditorHandoff";
 import TraceToEditor from "./TraceToEditor";
 
 /**
@@ -57,7 +57,7 @@ function Value({ v, label }: { v: Val; label: string }): ReactNode {
   return <span className={"learning-trace-box" + (v.t === "ref" ? " is-ref" : "")}>{cell(v)}</span>;
 }
 
-export default function CSharpTraceActivity({ block, commands, emit }: LearningActivityProps) {
+export default function CSharpTraceActivity({ block, commands, emit, pageId }: LearningActivityProps) {
   const cfg = useMemo(() => readTraceConfig(block.config), [block.config]);
   const [state, setState] = useState({ at: 0, epoch: 0 });
   const at = state.epoch === commands.reset ? state.at : 0;
@@ -160,7 +160,7 @@ export default function CSharpTraceActivity({ block, commands, emit }: LearningA
           </section>
         </div>
       </div>
-      <TraceToEditor source={editorProgram(cfg.lines.join("\n"))} stdin={cfg.stdin} onOpen={() => emit({ type: "interaction", activityId: block.id, name: "open-editor" })} />
+      <TraceToEditor source={editorProgram(cfg.lines.join("\n"))} stdin={cfg.stdin} place={placeOf(pageId, block.id)} onOpen={() => emit({ type: "interaction", activityId: block.id, name: "open-editor" })} />
     </div>
   );
 }

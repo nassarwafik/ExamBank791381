@@ -1,4 +1,4 @@
-import { useCSharpOpener } from "../../studentTools/csharpEditorHandoff";
+import { useCSharpOpener, type BookExample } from "../../studentTools/csharpEditorHandoff";
 
 /**
  * CS-B1 / CS-B2 (docs/enterprise-csharp-simulator-to-editor-csb.md; owner request 2026-12-11) — «افتح في محرر C#» under a trace of the
@@ -8,14 +8,17 @@ import { useCSharpOpener } from "../../studentTools/csharpEditorHandoff";
  * `onOpen` runs first (the solution window closes itself; an activity records the press).
  * CS-B3 (§10): a «مختبر المبنى» has no program of its own — what opens is a starter that builds its first structure, and the line
  * under the button says so (`note`).
+ * CS-B4 (§11): inside a book's reader the row also hands the block's PLACE (`pageId` + `blockId`), as a code block's button does — the
+ * place a class's teacher keeps the trace-table columns of this program with (V27b), and a student starts with them (V27c). Outside a
+ * page (an exam's activity) there is no page id, so no place.
  */
 export const TRACE_TO_EDITOR_NOTE = "نسخة من هذا البرنامج للتجربة: شغّله وغيّره كما تشاء. المحاكاة هنا لا تتغيّر.";
-export default function TraceToEditor({ source, stdin, onOpen, note = TRACE_TO_EDITOR_NOTE }: { source: string | undefined; stdin?: string; onOpen?: () => void; note?: string }) {
+export default function TraceToEditor({ source, stdin, onOpen, note = TRACE_TO_EDITOR_NOTE, place }: { source: string | undefined; stdin?: string; onOpen?: () => void; note?: string; place?: BookExample }) {
   const open = useCSharpOpener();
   if (!open || !source) return null;
   return (
     <p className="learning-trace-toeditor" data-testid="trace-to-editor">
-      <button type="button" className="learning-trace-btn" onClick={() => { onOpen?.(); open({ source, ...(stdin !== undefined ? { stdin } : {}) }); }}>افتح في محرر C#</button>
+      <button type="button" className="learning-trace-btn" onClick={() => { onOpen?.(); open({ source, ...(stdin !== undefined ? { stdin } : {}), ...(place ? { example: place } : {}) }); }}>افتح في محرر C#</button>
       <span className="learning-trace-toeditor-note">{note}</span>
     </p>
   );
