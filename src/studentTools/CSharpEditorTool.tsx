@@ -23,6 +23,7 @@ import { menuLeft } from "./menuPlace";
 import { checkDelay, errorCount } from "./csharpLiveCheck";
 import { fileTemplate, newKindName, FILE_KINDS, type FileKind } from "./csharpProject";
 import { asFileName, checkFileName, joinProject, traceLinesOf, FILE_NAME_MAX, newFileName, originOf, programLineOf, relabelPlaces, MAIN_FILE, PROJECT_FILES_MAX, type CsFile } from "./csharpProject";
+import { formatCSharp } from "./csharpFormat";
 import { hitParts, quickOpen, searchProject, SEARCH_QUERY_MAX, type SearchHit } from "./csharpSearch";
 import { clampSplit, fontStack, useStudioPrefs, STUDIO_FONTS, STUDIO_FONT_SIZE_MAX, STUDIO_FONT_SIZE_MIN, STUDIO_SPLIT_MAX, STUDIO_SPLIT_MIN, type StudioPanel } from "./csharpStudioPrefs";
 
@@ -672,6 +673,27 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
   // complete (the on-device lab where the visual run is), off at first and turned on from «عرض»: the studio's own engine (the one
   // with Monaco's suggest list) and the names the compiler sees at the caret — of the whole program (every file, the open one as the
   // editor has it at that moment), the place given in the program's lines. Never an exam's editor (no runner there).
+  // CE13 (docs/enterprise-csharp-editor-review-ce.md §23) — «تنسيق» (Shift+Alt+F), the studio only: the open file's lines indented from
+  // its structure (csharpFormat.ts: no line added or removed, so its breakpoints and the compiler's places stay); the caret stays on its
+  // line; «تراجع عن التنسيق» while the file is as it was formatted (the editor's own undo does not reach a text set from outside).
+  const [formatted, setFormatted] = useState<{ id: number; before: string; after: string } | null>(null);
+  const formatOpen = () => {
+    const f = files[active];
+    const next = formatCSharp(f.source);
+    if (next === f.source) { setTabsNote(multi ? "الملف " + f.name + " منسّق من قبل." : "البرنامج منسّق من قبل."); return; }
+    const was = f.source.split("\n")[caretHere.line - 1] ?? "", now = next.split("\n")[caretHere.line - 1] ?? "";
+    const lead = (t: string) => t.length - t.trimStart().length;
+    setFormatted({ id: f.id, before: f.source, after: next });
+    editFile(active, next); setCopied("");
+    setReveal({ line: caretHere.line, column: Math.max(1, Math.min(now.length + 1, caretHere.column + lead(now) - lead(was))), id: ++reveals.current });
+    setTabsNote(multi ? "نُسّق الملف " + f.name + "." : "نُسّق البرنامج.");
+  };
+  const formatUndo = formatted && formatted.id === open.id && formatted.after === open.source ? formatted : null;
+  const unformat = () => {
+    if (!formatUndo) return;
+    editFile(active, formatUndo.before); setFormatted(null);
+    setTabsNote("تراجعتَ عن التنسيق.");
+  };
   const completes = studio && !!runner?.complete;
   const program = useRef({ files, active });
   useEffect(() => { program.current = { files, active }; });
@@ -861,8 +883,9 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
     // CE12: Ctrl+Shift+F (the «بحث» panel, its box focused) and Ctrl+P (quick open) anywhere in the studio — taken before the editor
     // (and the browser's print) sees them; by the key's place too, so an Arabic keyboard layout works
     const studioKeys = (e: ReactKeyboardEvent<HTMLDivElement>) => {
-      if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
       const k = e.key.toLowerCase();
+      if (e.shiftKey && e.altKey && !e.ctrlKey && !e.metaKey && (e.code === "KeyF" || k === "f")) { e.preventDefault(); e.stopPropagation(); formatOpen(); return; }   // CE13
+      if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
       if (e.shiftKey && (k === "f" || e.code === "KeyF")) { e.preventDefault(); e.stopPropagation(); choose("search"); setAskSearch(n => n + 1); }
       else if (!e.shiftKey && (k === "p" || e.code === "KeyP")) { e.preventDefault(); e.stopPropagation(); setPicking(true); }
     };
@@ -890,6 +913,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
             {draftKey && <button type="button" className="stt-btn" aria-pressed={panel === "files"} onClick={() => choose(panel === "files" ? "output" : "files")} data-testid="csharp-my-programs">برامجي</button>}
             {draftKey && <button type="button" className="stt-btn" onClick={saveOpenFile} disabled={!source.trim()} title={multi ? "يحفظ الملف المفتوح " + open.name + " على هذا الجهاز" : "يحفظ البرنامج ملفًا باسم Program.cs على هذا الجهاز"}>حفظ ملف ‎.cs</button>}
             <button type="button" className="stt-btn" onClick={copy} disabled={!source.trim()}>نسخ الكود</button>
+            <button type="button" className="stt-btn" onClick={formatOpen} disabled={!open.source.trim()} title={"يرتّب المسافات البادئة في " + (multi ? "الملف المفتوح" : "البرنامج") + " (Shift+Alt+F)"} data-testid="csharp-format">تنسيق</button>
             <button type="button" className="stt-btn" onClick={resetTemplate} disabled={source === STARTER}>إعادة القالب</button>
           </div>
           <div className="stt-cs-bar-group">
@@ -965,6 +989,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
               {picking && <QuickOpen files={files} onClose={() => setPicking(false)} onPick={i => { setPicking(false); setActive(i); setRenaming(null); setEditorOpen(true); setReveal({ line: 1, column: 1, id: ++reveals.current }); }} />}
               {kindsOpen && <TabMenu label="نوع الملف الجديد" anchor={() => addButton.current} onClose={() => setKindsOpen(false)} items={FILE_KINDS.map(k => ({ label: k.label, run: () => startAdding(k.kind) }))} />}
               <span className="stt-cs-tabs-note" role="status" data-testid="csharp-tabs-note">{tabsNote}</span>
+              {formatUndo && <button type="button" className="stt-btn stt-cs-file-undo" onClick={unformat} data-testid="csharp-format-undo">تراجع عن التنسيق</button>}
               {undo && (undo.what.startsWith("حذف ") || undo.what === "إعادة القالب") && <button type="button" className="stt-btn stt-cs-file-undo" onClick={undoReplace}>تراجع عن {undo.what}</button>}
             </div>
             <div id={programId} className="stt-cs-program" data-testid="csharp-editor-program">{editor}</div>
