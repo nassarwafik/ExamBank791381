@@ -237,7 +237,8 @@ const m04: ContentModule = {
          1,
          2,
          3
-        ]
+        ],
+        "program": "static void Main()\n{\n    Stack<int> s = new Stack<int>();\n    s.Push(1);\n    s.Push(2);\n    s.Push(3);\n    // جرّب هنا العمليات التي نفّذتها في المختبر، ثم شغّل البرنامج.\n    Console.WriteLine(s);\n}"
        },
        "fallback": {
         "text": "مختبر الراصّة: نشاط تفاعلي تنفّذ فيه عمليات المبنى وترى الرسم يتغيّر."
@@ -444,6 +445,7 @@ const m04: ContentModule = {
        },
        "config": {
         "code": "public static void Main()\n{\n    Stack<int> S1 = new Stack<int>();\n    S1.Push(1);\n    S1.Push(2);\n    S1.Push(3);\n    S1.Push(4);\n    Console.WriteLine(S1.ToString());\n    S1.Push(S1.Top());\n    Console.WriteLine(S1.Pop());\n    Console.WriteLine(S1.Pop() + S1.Pop());\n    int x1 = S1.Pop();\n    int x2 = S1.Pop();\n    Console.WriteLine(x1 + x2);\n    Console.WriteLine(S1.ToString());\n}",
+        "program": "public static void Main()\n{\n    Stack<int> S1 = new Stack<int>();\n    S1.Push(1);\n    S1.Push(2);\n    S1.Push(3);\n    S1.Push(4);\n    Console.WriteLine(S1.ToString());\n    S1.Push(S1.Top());\n    Console.WriteLine(S1.Pop());\n    Console.WriteLine(S1.Pop() + S1.Pop());\n    int x1 = S1.Pop();\n    int x2 = S1.Pop();\n    Console.WriteLine(x1 + x2);\n    Console.WriteLine(S1.ToString());\n}",
         "out": "[4,3,2,1]\n4\n7\n3\n[]\n",
         "steps": [
 {"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
@@ -688,6 +690,7 @@ const m04: ContentModule = {
        },
        "config": {
         "code": "public static int GetSize(Stack<int> S)\n{\n    int Size = 0;\n    while (!S.IsEmpty())\n    {\n        Size++;\n        S.Pop();\n    }\n    return Size;\n}",
+        "program": "public static int GetSize(Stack<int> S)\n{\n    int Size = 0;\n    while (!S.IsEmpty())\n    {\n        Size++;\n        S.Pop();\n    }\n    return Size;\n}\n\npublic static Stack<int> ToStack(int[] A)\n{\n    Stack<int> s = new Stack<int>();\n    for (int i = 0; i < A.Length; i++) s.Push(A[i]);\n    return s;\n}\n\nstatic void Main()\n{\n    int[] A = { 2, 4, 6 };\n    Stack<int> S1 = ToStack(A);\n    Console.WriteLine(GetSize(S1));\n    Console.WriteLine(S1.ToString());\n}",
         "given": "الراصّة `S1 = [6,4,2]` (بُنيت من المصفوفة `{2, 4, 6}`)، والاستدعاء `GetSize(S1)`.",
         "out": "3\n[]\n",
         "steps": [
@@ -834,6 +837,7 @@ const m04: ContentModule = {
        },
        "config": {
         "code": "public static Stack<int> CopyStack(Stack<int> s1)\n{\n    Stack<int> s2 = new Stack<int>();\n    while (!s1.IsEmpty())\n        s2.Push(s1.Pop());\n    Stack<int> s3 = new Stack<int>();\n    while (!s2.IsEmpty())\n    {\n        s1.Push(s2.Top()); // لاحظ أننا نستعمل هنا Top\n        s3.Push(s2.Pop());\n    }\n    return s3;\n}",
+        "program": "public static Stack<int> CopyStack(Stack<int> s1)\n{\n    Stack<int> s2 = new Stack<int>();\n    while (!s1.IsEmpty())\n        s2.Push(s1.Pop());\n    Stack<int> s3 = new Stack<int>();\n    while (!s2.IsEmpty())\n    {\n        s1.Push(s2.Top()); // لاحظ أننا نستعمل هنا Top\n        s3.Push(s2.Pop());\n    }\n    return s3;\n}\n\nstatic void Main()\n{\n    Stack<int> S = new Stack<int>();\n    S.Push(2);\n    S.Push(4);\n    S.Push(6);\n    Stack<int> Copy = CopyStack(S);\n    Console.WriteLine(S.ToString());\n    Console.WriteLine(Copy.ToString());\n}",
         "given": "الراصّة `S = [6,4,2]`، والاستدعاء `Stack<int> Copy = CopyStack(S);`.",
         "out": "[6,4,2]\n[6,4,2]\n",
         "steps": [
@@ -1111,6 +1115,7 @@ const m04: ContentModule = {
        },
        "config": {
         "code": "public static bool Exists(Stack<int> S, int Num)\n{\n    Stack<int> Temp = CopyStack(S);\n    while (!Temp.IsEmpty())\n    {\n        if (Num == Temp.Pop())\n            return true;\n    }\n    return false;\n}",
+        "program": "public static bool Exists(Stack<int> S, int Num)\n{\n    Stack<int> Temp = CopyStack(S);\n    while (!Temp.IsEmpty())\n    {\n        if (Num == Temp.Pop())\n            return true;\n    }\n    return false;\n}\n\npublic static Stack<int> CopyStack(Stack<int> s1)\n{\n    Stack<int> s2 = new Stack<int>();\n    while (!s1.IsEmpty())\n        s2.Push(s1.Pop());\n    Stack<int> s3 = new Stack<int>();\n    while (!s2.IsEmpty())\n    {\n        s1.Push(s2.Top()); // لاحظ أننا نستعمل هنا Top\n        s3.Push(s2.Pop());\n    }\n    return s3;\n}\n\nstatic void Main()\n{\n    Stack<int> S = new Stack<int>();\n    S.Push(7);\n    S.Push(4);\n    S.Push(9);\n    Console.WriteLine(Exists(S, 4));\n    Console.WriteLine(S.ToString());\n}",
         "given": "الراصّة `S = [9,4,7]`، والاستدعاء `Exists(S, 4)`.",
         "out": "True\n[9,4,7]\n",
         "steps": [
@@ -1453,7 +1458,8 @@ const m04: ContentModule = {
          13,
          15,
          17
-        ]
+        ],
+        "program": "static void Main()\n{\n    Node<int> Head = new Node<int>(13, new Node<int>(15, new Node<int>(17)));\n    Node<int> p = Head;\n    // جرّب هنا العمليات التي نفّذتها في المختبر، ثم شغّل البرنامج.\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        Console.Write(Pos.GetValue() + \" \");\n        Pos = Pos.GetNext();\n    }\n    Console.WriteLine();\n}"
        },
        "fallback": {
         "text": "مختبر سلسلة الخلايا: نشاط تفاعلي تنفّذ فيه عمليات المبنى وترى الرسم يتغيّر."
@@ -1742,6 +1748,7 @@ const m04: ContentModule = {
        },
        "config": {
         "code": "public static bool IsBracketBalanced(string str)\n{\n    Stack<char> Stk = new Stack<char>();\n    for (int i = 0; i < str.Length; i++)// نقوم بعمليّة تمشيط النصّ رمزًا رمزًا\n    {\n        if (IsOpenBracket(str[i]))// إذا وجدنا قوسًا مفتوحًا نُدخله إلى الراصّة\n            Stk.Push(str[i]);\n        else if (IsCloseBracket(str[i]))// إذا وجدنا قوسًا مغلقًا\n        {\n            if (Stk.IsEmpty()) return false;\n            if (!IsBalanced(Stk.Pop(), str[i]))\n                return false;\n        }\n    }\n    return Stk.IsEmpty();// عند انتهاء عمليّة التمشيط يجب أن تكون الراصّة فارغة\n}",
+        "program": "public static bool IsBracketBalanced(string str)\n{\n    Stack<char> Stk = new Stack<char>();\n    for (int i = 0; i < str.Length; i++)// نقوم بعمليّة تمشيط النصّ رمزًا رمزًا\n    {\n        if (IsOpenBracket(str[i]))// إذا وجدنا قوسًا مفتوحًا نُدخله إلى الراصّة\n            Stk.Push(str[i]);\n        else if (IsCloseBracket(str[i]))// إذا وجدنا قوسًا مغلقًا\n        {\n            if (Stk.IsEmpty()) return false;\n            if (!IsBalanced(Stk.Pop(), str[i]))\n                return false;\n        }\n    }\n    return Stk.IsEmpty();// عند انتهاء عمليّة التمشيط يجب أن تكون الراصّة فارغة\n}\n\npublic static bool IsOpenBracket(char B)\n{\n    return B == '{' || B == '[' || B == '(';\n}\npublic static bool IsCloseBracket(char B)\n{\n    return B == '}' || B == ']' || B == ')';\n}\npublic static bool IsBalanced(char Op, char Cl)\n{\n    if (Op == '{')\n        return Cl == '}';\n    if (Op == '(')\n        return Cl == ')';\n    if (Op == '[')\n        return Cl == ']';\n    return false;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(IsBracketBalanced(\"{[2]}\"));\n}",
         "given": "الاستدعاء `IsBracketBalanced(\"{[2]}\")`.",
         "out": "True\n",
         "steps": [
@@ -1795,6 +1802,7 @@ const m04: ContentModule = {
        },
        "config": {
         "code": "public static bool IsBracketBalanced(string str)\n{\n    Stack<char> Stk = new Stack<char>();\n    for (int i = 0; i < str.Length; i++)// نقوم بعمليّة تمشيط النصّ رمزًا رمزًا\n    {\n        if (IsOpenBracket(str[i]))// إذا وجدنا قوسًا مفتوحًا نُدخله إلى الراصّة\n            Stk.Push(str[i]);\n        else if (IsCloseBracket(str[i]))// إذا وجدنا قوسًا مغلقًا\n        {\n            if (Stk.IsEmpty()) return false;\n            if (!IsBalanced(Stk.Pop(), str[i]))\n                return false;\n        }\n    }\n    return Stk.IsEmpty();// عند انتهاء عمليّة التمشيط يجب أن تكون الراصّة فارغة\n}",
+        "program": "public static bool IsBracketBalanced(string str)\n{\n    Stack<char> Stk = new Stack<char>();\n    for (int i = 0; i < str.Length; i++)// نقوم بعمليّة تمشيط النصّ رمزًا رمزًا\n    {\n        if (IsOpenBracket(str[i]))// إذا وجدنا قوسًا مفتوحًا نُدخله إلى الراصّة\n            Stk.Push(str[i]);\n        else if (IsCloseBracket(str[i]))// إذا وجدنا قوسًا مغلقًا\n        {\n            if (Stk.IsEmpty()) return false;\n            if (!IsBalanced(Stk.Pop(), str[i]))\n                return false;\n        }\n    }\n    return Stk.IsEmpty();// عند انتهاء عمليّة التمشيط يجب أن تكون الراصّة فارغة\n}\n\npublic static bool IsOpenBracket(char B)\n{\n    return B == '{' || B == '[' || B == '(';\n}\npublic static bool IsCloseBracket(char B)\n{\n    return B == '}' || B == ']' || B == ')';\n}\npublic static bool IsBalanced(char Op, char Cl)\n{\n    if (Op == '{')\n        return Cl == '}';\n    if (Op == '(')\n        return Cl == ')';\n    if (Op == '[')\n        return Cl == ']';\n    return false;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(IsBracketBalanced(\"(2]\"));\n}",
         "given": "الاستدعاء `IsBracketBalanced(\"(2]\")`.",
         "out": "False\n",
         "steps": [
@@ -2108,6 +2116,7 @@ const m04: ContentModule = {
        },
        "config": {
         "code": "public static double Evaluate(string strExpression)\n{\n    Stack<string> OperationsStack = new Stack<string>();\n    Stack<double> ValuesStack = new Stack<double>();\n    string[] A = strExpression.Split(' ');\n    for (int i = 0; i < A.Length; i++)\n    {\n        if (A[i] == \"(\") continue;// القوس المفتوح لا يهمنا\n        else if (IsOperation(A[i]))\n            OperationsStack.Push(A[i]);\n        else if (A[i] == \")\")\n        {\n            string op = OperationsStack.Pop();\n            double v = ValuesStack.Pop();\n            if (op == \"+\")\n                v = ValuesStack.Pop() + v;\n            else if (op == \"-\")\n                v = ValuesStack.Pop() - v;\n            else if (op == \"*\")\n                v = ValuesStack.Pop() * v;\n            else if (op == \"/\")\n                v = ValuesStack.Pop() / v;\n            else if (op == \"sqrt\")\n                v = Math.Sqrt(v);\n            ValuesStack.Push(v); // نُدخل النتيجة إلى راصّة القيم\n        }\n        else\n            ValuesStack.Push(double.Parse(A[i])); // هنا نُحول النصّ إلى عدد\n    }\n    return ValuesStack.Pop(); // في النهاية تكون النتيجة في رأس راصّة القيم\n}\n\npublic static bool IsOperation(string str)\n{\n    return str == \"+\" || str == \"-\" || str == \"*\" || str == \"/\" || str == \"sqrt\";\n}",
+        "program": "public static double Evaluate(string strExpression)\n{\n    Stack<string> OperationsStack = new Stack<string>();\n    Stack<double> ValuesStack = new Stack<double>();\n    string[] A = strExpression.Split(' ');\n    for (int i = 0; i < A.Length; i++)\n    {\n        if (A[i] == \"(\") continue;// القوس المفتوح لا يهمنا\n        else if (IsOperation(A[i]))\n            OperationsStack.Push(A[i]);\n        else if (A[i] == \")\")\n        {\n            string op = OperationsStack.Pop();\n            double v = ValuesStack.Pop();\n            if (op == \"+\")\n                v = ValuesStack.Pop() + v;\n            else if (op == \"-\")\n                v = ValuesStack.Pop() - v;\n            else if (op == \"*\")\n                v = ValuesStack.Pop() * v;\n            else if (op == \"/\")\n                v = ValuesStack.Pop() / v;\n            else if (op == \"sqrt\")\n                v = Math.Sqrt(v);\n            ValuesStack.Push(v); // نُدخل النتيجة إلى راصّة القيم\n        }\n        else\n            ValuesStack.Push(double.Parse(A[i])); // هنا نُحول النصّ إلى عدد\n    }\n    return ValuesStack.Pop(); // في النهاية تكون النتيجة في رأس راصّة القيم\n}\n\npublic static bool IsOperation(string str)\n{\n    return str == \"+\" || str == \"-\" || str == \"*\" || str == \"/\" || str == \"sqrt\";\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Evaluate(\"( 2 * ( 3 + 4 ) )\"));\n}",
         "given": "الاستدعاء `Evaluate(\"( 2 * ( 3 + 4 ) )\")`.",
         "out": "14\n",
         "steps": [
@@ -2536,6 +2545,7 @@ const m04: ContentModule = {
        },
        "config": {
         "code": "public static int GetSize(Stack<int> Stk)\n{\n    if (Stk.IsEmpty())\n        return 0;\n    int x = Stk.Pop();\n    int c = 1 + GetSize(Stk);\n    Stk.Push(x);\n    return c;\n}",
+        "program": "public static int GetSize(Stack<int> Stk)\n{\n    if (Stk.IsEmpty())\n        return 0;\n    int x = Stk.Pop();\n    int c = 1 + GetSize(Stk);\n    Stk.Push(x);\n    return c;\n}\n\nstatic void Main()\n{\n    Stack<int> S = new Stack<int>();\n    S.Push(3);\n    S.Push(5);\n    S.Push(7);\n    Console.WriteLine(GetSize(S));\n    Console.WriteLine(S.ToString());\n}",
         "given": "الراصّة `S = [7,5,3]`، والاستدعاء `GetSize(S)`.",
         "out": "3\n[7,5,3]\n",
         "steps": [
@@ -2660,6 +2670,7 @@ const m04: ContentModule = {
        },
        "config": {
         "code": "public static bool IsPalindrome(string str)\n{\n    Stack<char> stk = new Stack<char>();\n    for (int i = 0; i < str.Length; i++)\n        stk.Push(str[i]);\n    string strRev = \"\";\n    while (!stk.IsEmpty())\n        strRev += stk.Pop();\n    return str.Equals(strRev);\n}",
+        "program": "public static bool IsPalindrome(string str)\n{\n    Stack<char> stk = new Stack<char>();\n    for (int i = 0; i < str.Length; i++)\n        stk.Push(str[i]);\n    string strRev = \"\";\n    while (!stk.IsEmpty())\n        strRev += stk.Pop();\n    return str.Equals(strRev);\n}\n\nstatic void Main()\n{\n    Console.WriteLine(IsPalindrome(\"aba\"));\n}",
         "given": "الاستدعاء `IsPalindrome(\"aba\")`.",
         "out": "True\n",
         "steps": [
@@ -2818,6 +2829,7 @@ const m04: ContentModule = {
        },
        "config": {
         "code": "public static void Main(string[] args)\n{\n    Stack<char> st = new Stack<char>();\n    st.Push('a');\n    st.Push('b');\n    st.Push('c');\n    st.Push('d');\n    st.Pop();\n    st.Push('e');\n    Console.WriteLine(st);\n}",
+        "program": "public static void Main(string[] args)\n{\n    Stack<char> st = new Stack<char>();\n    st.Push('a');\n    st.Push('b');\n    st.Push('c');\n    st.Push('d');\n    st.Pop();\n    st.Push('e');\n    Console.WriteLine(st);\n}",
         "out": "[e,c,b,a]\n",
         "steps": [
 {"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
@@ -2911,6 +2923,7 @@ const m04: ContentModule = {
        },
        "config": {
         "code": "static void Main(string[] args)\n{\n    Stack<int> st = new Stack<int>();\n    for (int k = 1; k <= 10; k++)\n    {\n        if (k % 2 == 0)\n            st.Push(k * 10);\n        else\n            st.Push((int)Math.Pow(k, 2));\n    }\n    Console.WriteLine(st);\n}",
+        "program": "static void Main(string[] args)\n{\n    Stack<int> st = new Stack<int>();\n    for (int k = 1; k <= 10; k++)\n    {\n        if (k % 2 == 0)\n            st.Push(k * 10);\n        else\n            st.Push((int)Math.Pow(k, 2));\n    }\n    Console.WriteLine(st);\n}",
         "out": "[100,81,80,49,60,25,40,9,20,1]\n",
         "steps": [
 {"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
@@ -3069,6 +3082,7 @@ const m04: ContentModule = {
        },
        "config": {
         "code": "public static int Pineapple(Stack<int> st)\n{\n    int x, sod = 0;\n    Stack<int> temp = new Stack<int>();\n    while (!st.IsEmpty())\n    {\n        x = st.Pop();\n        temp.Push(x);\n        sod = sod + x;\n    }\n    while (!temp.IsEmpty())\n        st.Push(temp.Pop());\n    return sod;\n}",
+        "program": "public static int Pineapple(Stack<int> st)\n{\n    int x, sod = 0;\n    Stack<int> temp = new Stack<int>();\n    while (!st.IsEmpty())\n    {\n        x = st.Pop();\n        temp.Push(x);\n        sod = sod + x;\n    }\n    while (!temp.IsEmpty())\n        st.Push(temp.Pop());\n    return sod;\n}\n\nstatic void Main()\n{\n    Stack<int> st = new Stack<int>();\n    st.Push(2);\n    st.Push(7);\n    st.Push(5);\n    st.Push(3);\n    st.Push(11);\n    Console.WriteLine(Pineapple(st));\n    Console.WriteLine(st);\n}",
         "given": "الراصّة `st = [11,3,5,7,2]`، والاستدعاء `Pineapple(st)`.",
         "out": "28\n[11,3,5,7,2]\n",
         "steps": [
@@ -3292,6 +3306,7 @@ const m04: ContentModule = {
        },
        "config": {
         "code": "public static void Grapes(Stack<string> st)\n{\n    int x;\n    Stack<string> a = new Stack<string>();\n    Stack<string> b = new Stack<string>();\n    while (!st.IsEmpty())\n    {\n        x = st.Top().Length;\n        if (x > 5)\n            a.Push(st.Pop());\n        else\n            b.Push(st.Pop());\n    }\n    Console.WriteLine(b);\n}",
+        "program": "public static void Grapes(Stack<string> st)\n{\n    int x;\n    Stack<string> a = new Stack<string>();\n    Stack<string> b = new Stack<string>();\n    while (!st.IsEmpty())\n    {\n        x = st.Top().Length;\n        if (x > 5)\n            a.Push(st.Pop());\n        else\n            b.Push(st.Pop());\n    }\n    Console.WriteLine(b);\n}\n\nstatic void Main()\n{\n    Stack<string> st = new Stack<string>();\n    st.Push(\"I\");\n    st.Push(\"encyclopedia\");\n    st.Push(\"love\");\n    st.Push(\"to\");\n    st.Push(\"important\");\n    st.Push(\"sing\");\n    Grapes(st);\n}",
         "given": "الراصّة `st = [sing,important,to,love,encyclopedia,I]`، والاستدعاء `Grapes(st)`.",
         "out": "[I,love,to,sing]\n",
         "steps": [
@@ -3444,6 +3459,7 @@ const m04: ContentModule = {
        },
        "config": {
         "code": "public static void Peach(Stack<int> st1)\n{\n    Stack<int> st2 = new Stack<int>();\n    int x, y;\n    while (!st1.IsEmpty())\n    {\n        x = st1.Pop();\n        if (!st1.IsEmpty())\n        {\n            y = st1.Pop();\n            st2.Push(y);\n        }\n        else\n            st2.Push(x);\n        st2.Push(x);\n    }\n    Console.WriteLine(\"st2=\" + st2);\n}",
+        "program": "public static void Peach(Stack<int> st1)\n{\n    Stack<int> st2 = new Stack<int>();\n    int x, y;\n    while (!st1.IsEmpty())\n    {\n        x = st1.Pop();\n        if (!st1.IsEmpty())\n        {\n            y = st1.Pop();\n            st2.Push(y);\n        }\n        else\n            st2.Push(x);\n        st2.Push(x);\n    }\n    Console.WriteLine(\"st2=\" + st2);\n}\n\nstatic void Main()\n{\n    Stack<int> st1 = new Stack<int>();\n    st1.Push(5);\n    st1.Push(3);\n    st1.Push(7);\n    st1.Push(1);\n    st1.Push(2);\n    st1.Push(8);\n    Peach(st1);\n}",
         "given": "الراصّة `st1 = [8,2,1,7,3,5]`، والاستدعاء `Peach(st1)`.",
         "out": "st2=[3,5,1,7,8,2]\n",
         "steps": [
@@ -3732,6 +3748,7 @@ const m04: ContentModule = {
        "config": {
         "trace": {
          "code": "public static int Cherry(Stack<int> st, int num)\n{\n    int count = 0;\n    Stack<int> temp = new Stack<int>();\n    while (!st.IsEmpty())\n    {\n        int x = st.Pop();\n        if (x != num)\n            temp.Push(x);\n        else\n            count++;\n    }\n    while (!temp.IsEmpty())\n        st.Push(temp.Pop());\n    return count;\n}",
+         "program": "public static int Cherry(Stack<int> st, int num)\n{\n    int count = 0;\n    Stack<int> temp = new Stack<int>();\n    while (!st.IsEmpty())\n    {\n        int x = st.Pop();\n        if (x != num)\n            temp.Push(x);\n        else\n            count++;\n    }\n    while (!temp.IsEmpty())\n        st.Push(temp.Pop());\n    return count;\n}\n\nstatic void Main()\n{\n    Stack<int> st = new Stack<int>();\n    st.Push(9);\n    st.Push(4);\n    st.Push(2);\n    st.Push(4);\n    st.Push(7);\n    st.Push(4);\n    int r = Cherry(st, 4);\n    Console.WriteLine(r);\n    Console.WriteLine(st);\n}",
          "given": "الراصّة `st = [4,7,4,2,4,9]`، والاستدعاء `int r = Cherry(st, 4);`.",
          "out": "3\n[7,2,9]\n",
          "steps": [
@@ -4073,6 +4090,7 @@ const m04: ContentModule = {
        "config": {
         "trace": {
          "code": "public static bool Strawberry(string s)\n{\n    Stack<char> st = new Stack<char>();\n    for (int i = 0; i < s.Length; i++)\n    {\n        char c = s[i];\n        if (c == '(' || c == '[')\n            st.Push(c);\n        else\n        {\n            if (st.IsEmpty())\n                return false;\n            char t = st.Pop();\n            if ((c == ')' && t != '(') || (c == ']' && t != '['))\n                return false;\n        }\n    }\n    return st.IsEmpty();\n}",
+         "program": "public static bool Strawberry(string s)\n{\n    Stack<char> st = new Stack<char>();\n    for (int i = 0; i < s.Length; i++)\n    {\n        char c = s[i];\n        if (c == '(' || c == '[')\n            st.Push(c);\n        else\n        {\n            if (st.IsEmpty())\n                return false;\n            char t = st.Pop();\n            if ((c == ')' && t != '(') || (c == ']' && t != '['))\n                return false;\n        }\n    }\n    return st.IsEmpty();\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Strawberry(\"([)]\"));\n}",
          "given": "الاستدعاء `Strawberry(\"([)]\")`.",
          "out": "False\n",
          "steps": [
@@ -4345,6 +4363,7 @@ const m04: ContentModule = {
        "config": {
         "trace": {
          "code": "public static void Banana(Stack<int> st)\n{\n    Stack<int> temp = new Stack<int>();\n    int max = st.Top();\n    while (!st.IsEmpty())\n    {\n        int x = st.Pop();\n        if (x > max)\n            max = x;\n        temp.Push(x);\n    }\n    while (!temp.IsEmpty())\n    {\n        int x = temp.Pop();\n        if (x != max)\n            st.Push(x);\n    }\n    st.Push(max);\n}",
+         "program": "public static void Banana(Stack<int> st)\n{\n    Stack<int> temp = new Stack<int>();\n    int max = st.Top();\n    while (!st.IsEmpty())\n    {\n        int x = st.Pop();\n        if (x > max)\n            max = x;\n        temp.Push(x);\n    }\n    while (!temp.IsEmpty())\n    {\n        int x = temp.Pop();\n        if (x != max)\n            st.Push(x);\n    }\n    st.Push(max);\n}\n\nstatic void Main()\n{\n    Stack<int> st = new Stack<int>();\n    st.Push(1);\n    st.Push(9);\n    st.Push(3);\n    st.Push(9);\n    st.Push(6);\n    Banana(st);\n    Console.WriteLine(st);\n}",
          "given": "الراصّة `st = [6,9,3,9,1]`، والاستدعاء `Banana(st)`.",
          "out": "[9,6,3,1]\n",
          "steps": [
@@ -4708,6 +4727,7 @@ const m04: ContentModule = {
        "config": {
         "trace": {
          "code": "public static Stack<int> Watermelon(Stack<int> st)\n{\n    Stack<int> res = new Stack<int>();\n    while (!st.IsEmpty())\n    {\n        int x = st.Pop();\n        while (!res.IsEmpty() && res.Top() > x)\n            st.Push(res.Pop());\n        res.Push(x);\n    }\n    return res;\n}",
+         "program": "public static Stack<int> Watermelon(Stack<int> st)\n{\n    Stack<int> res = new Stack<int>();\n    while (!st.IsEmpty())\n    {\n        int x = st.Pop();\n        while (!res.IsEmpty() && res.Top() > x)\n            st.Push(res.Pop());\n        res.Push(x);\n    }\n    return res;\n}\n\nstatic void Main()\n{\n    Stack<int> st = new Stack<int>();\n    st.Push(2);\n    st.Push(4);\n    st.Push(1);\n    st.Push(3);\n    Console.WriteLine(Watermelon(st));\n}",
          "given": "الراصّة `st = [3,1,4,2]`، والاستدعاء `Watermelon(st)`.",
          "out": "[4,3,2,1]\n",
          "steps": [
@@ -4949,6 +4969,7 @@ const m04: ContentModule = {
        },
        "config": {
         "code": "public static int SumOdd(Stack<int> st)\n{\n    int sum = 0;\n    while (!st.IsEmpty())\n    {\n        int x = st.Pop();\n        if (x % 2 != 0)\n            sum = sum + x;\n    }\n    return sum;\n}",
+        "program": "public static int SumOdd(Stack<int> st)\n{\n    int sum = 0;\n    while (!st.IsEmpty())\n    {\n        int x = st.Pop();\n        if (x % 2 != 0)\n            sum = sum + x;\n    }\n    return sum;\n}\n\nstatic void Main()\n{\n    Stack<int> st = new Stack<int>();\n    st.Push(8);\n    st.Push(5);\n    st.Push(2);\n    st.Push(9);\n    st.Push(4);\n    st.Push(7);\n    Console.WriteLine(SumOdd(st));\n    Console.WriteLine(st);\n}",
         "given": "الراصّة `st = [7,4,9,2,5,8]`، والاستدعاء `SumOdd(st)`.",
         "out": "21\n[]\n",
         "steps": [
@@ -5139,6 +5160,7 @@ const m04: ContentModule = {
        },
        "config": {
         "code": "public static int ToNumber(Stack<int> s)\n{\n    int num = 0;\n    while (!s.IsEmpty())\n        num = num * 10 + s.Pop();\n    return num;\n}",
+        "program": "public static int ToNumber(Stack<int> s)\n{\n    int num = 0;\n    while (!s.IsEmpty())\n        num = num * 10 + s.Pop();\n    return num;\n}\n\nstatic void Main()\n{\n    Stack<int> s = new Stack<int>();\n    s.Push(3);\n    s.Push(4);\n    s.Push(0);\n    s.Push(2);\n    s.Push(5);\n    Console.WriteLine(ToNumber(s));\n}",
         "given": "الراصّة `s = [5,2,0,4,3]`، والاستدعاء `ToNumber(s)`.",
         "out": "52043\n",
         "steps": [
@@ -5323,6 +5345,7 @@ const m04: ContentModule = {
        },
        "config": {
         "code": "public static int CountEven(Stack<int> st)\n{\n    Stack<int> temp = new Stack<int>();\n    int count = 0;\n    while (!st.IsEmpty())\n    {\n        int x = st.Pop();\n        if (x % 2 == 0)\n            count++;\n        temp.Push(x);\n    }\n    while (!temp.IsEmpty())\n        st.Push(temp.Pop());\n    return count;\n}",
+        "program": "public static int CountEven(Stack<int> st)\n{\n    Stack<int> temp = new Stack<int>();\n    int count = 0;\n    while (!st.IsEmpty())\n    {\n        int x = st.Pop();\n        if (x % 2 == 0)\n            count++;\n        temp.Push(x);\n    }\n    while (!temp.IsEmpty())\n        st.Push(temp.Pop());\n    return count;\n}\n\nstatic void Main()\n{\n    Stack<int> st = new Stack<int>();\n    st.Push(6);\n    st.Push(3);\n    st.Push(10);\n    st.Push(7);\n    st.Push(4);\n    Console.WriteLine(CountEven(st));\n    Console.WriteLine(st);\n}",
         "given": "الراصّة `st = [4,7,10,3,6]`، والاستدعاء `CountEven(st)`.",
         "out": "3\n[4,7,10,3,6]\n",
         "steps": [
@@ -5546,6 +5569,7 @@ const m04: ContentModule = {
        },
        "config": {
         "code": "public static bool IsSorted(Stack<int> st)\n{\n    Stack<int> temp = new Stack<int>();\n    bool sorted = true;\n    while (!st.IsEmpty())\n    {\n        int x = st.Pop();\n        if (!st.IsEmpty() && x > st.Top())\n            sorted = false;\n        temp.Push(x);\n    }\n    while (!temp.IsEmpty())\n        st.Push(temp.Pop());\n    return sorted;\n}",
+        "program": "public static bool IsSorted(Stack<int> st)\n{\n    Stack<int> temp = new Stack<int>();\n    bool sorted = true;\n    while (!st.IsEmpty())\n    {\n        int x = st.Pop();\n        if (!st.IsEmpty() && x > st.Top())\n            sorted = false;\n        temp.Push(x);\n    }\n    while (!temp.IsEmpty())\n        st.Push(temp.Pop());\n    return sorted;\n}\n\nstatic void Main()\n{\n    Stack<int> st = new Stack<int>();\n    st.Push(8);\n    st.Push(3);\n    st.Push(5);\n    st.Push(2);\n    Console.WriteLine(IsSorted(st));\n    Console.WriteLine(st);\n}",
         "given": "الراصّة `st = [2,5,3,8]`، والاستدعاء `IsSorted(st)`.",
         "out": "False\n[2,5,3,8]\n",
         "steps": [
@@ -5879,6 +5903,7 @@ const m04: ContentModule = {
        },
        "config": {
         "code": "public class Student\n{\n    private string name;\n    private int grade;\n    public Student(string name, int grade)\n    {\n        this.name = name;\n        this.grade = grade;\n    }\n    public string GetName() { return name; }\n    public int GetGrade() { return grade; }\n}\npublic static Stack<Student> Passed(Stack<Student> st)\n{\n    Stack<Student> temp = new Stack<Student>();\n    Stack<Student> res = new Stack<Student>();\n    while (!st.IsEmpty())\n        temp.Push(st.Pop());\n    while (!temp.IsEmpty())\n    {\n        Student s = temp.Pop();\n        st.Push(s);\n        if (s.GetGrade() >= 55)\n            res.Push(s);\n    }\n    return res;\n}",
+        "program": "public class Program\n{\n    public class Student\n    {\n        private string name;\n        private int grade;\n        public Student(string name, int grade)\n        {\n            this.name = name;\n            this.grade = grade;\n        }\n        public string GetName() { return name; }\n        public int GetGrade() { return grade; }\n    }\n    public static Stack<Student> Passed(Stack<Student> st)\n    {\n        Stack<Student> temp = new Stack<Student>();\n        Stack<Student> res = new Stack<Student>();\n        while (!st.IsEmpty())\n            temp.Push(st.Pop());\n        while (!temp.IsEmpty())\n        {\n            Student s = temp.Pop();\n            st.Push(s);\n            if (s.GetGrade() >= 55)\n                res.Push(s);\n        }\n        return res;\n    }\n\n    static void Main()\n    {\n        Stack<Student> st = new Stack<Student>();\n        st.Push(new Student(\"Omar\", 30));\n        st.Push(new Student(\"Lina\", 55));\n        st.Push(new Student(\"Adam\", 91));\n        st.Push(new Student(\"Sana\", 40));\n        st.Push(new Student(\"Rami\", 72));\n        Stack<Student> res = Passed(st);\n        while (!res.IsEmpty())\n            Console.WriteLine(res.Pop().GetName());\n    }\n}",
         "given": "الراصّة `st` من الرأس: `(Rami, 72)`، `(Sana, 40)`، `(Adam, 91)`، `(Lina, 55)`، `(Omar, 30)`، والاستدعاء `Passed(st)`.",
         "out": "Rami\nAdam\nLina\n",
         "steps": [
@@ -6265,6 +6290,7 @@ const m04: ContentModule = {
         ],
         "trace": {
          "code": "public static int MaxValue(Stack<int> st)\n{\n    int max = st.Pop();\n    while (!st.IsEmpty())\n    {\n        int x = st.Pop();\n        if (x > max)\n            max = x;\n    }\n    return max;\n}",
+         "program": "public static int MaxValue(Stack<int> st)\n{\n    int max = st.Pop();\n    while (!st.IsEmpty())\n    {\n        int x = st.Pop();\n        if (x > max)\n            max = x;\n    }\n    return max;\n}\n\nstatic void Main()\n{\n    Stack<int> st = new Stack<int>();\n    st.Push(7);\n    st.Push(9);\n    st.Push(-2);\n    st.Push(4);\n    Console.WriteLine(MaxValue(st));\n}",
          "given": "الراصّة `st = [4,-2,9,7]`، والاستدعاء `MaxValue(st)`.",
          "out": "9\n",
          "steps": [
@@ -6477,6 +6503,7 @@ const m04: ContentModule = {
         ],
         "trace": {
          "code": "public static bool Check(Stack<int> S)\n{\n    Stack<int> Temp = CopyStack(S);\n    int prev = Temp.Pop();\n    if (Temp.IsEmpty())\n        return true;\n    int d = Temp.Top() - prev;\n    while (!Temp.IsEmpty())\n    {\n        int x = Temp.Pop();\n        if (x - prev != d)\n            return false;\n        prev = x;\n    }\n    return true;\n}",
+         "program": "public static bool Check(Stack<int> S)\n{\n    Stack<int> Temp = CopyStack(S);\n    int prev = Temp.Pop();\n    if (Temp.IsEmpty())\n        return true;\n    int d = Temp.Top() - prev;\n    while (!Temp.IsEmpty())\n    {\n        int x = Temp.Pop();\n        if (x - prev != d)\n            return false;\n        prev = x;\n    }\n    return true;\n}\n\npublic static Stack<int> CopyStack(Stack<int> s1)\n{\n    Stack<int> s2 = new Stack<int>();\n    while (!s1.IsEmpty())\n        s2.Push(s1.Pop());\n    Stack<int> s3 = new Stack<int>();\n    while (!s2.IsEmpty())\n    {\n        s1.Push(s2.Top()); // لاحظ أننا نستعمل هنا Top\n        s3.Push(s2.Pop());\n    }\n    return s3;\n}\n\nstatic void Main()\n{\n    Stack<int> S = new Stack<int>();\n    S.Push(9);\n    S.Push(7);\n    S.Push(6);\n    S.Push(3);\n    Console.WriteLine(Check(S));\n    Console.WriteLine(S);\n}",
          "given": "الراصّة `S = [3,6,7,9]`، والاستدعاء `Check(S)`.",
          "out": "False\n[3,6,7,9]\n",
          "steps": [
@@ -6699,6 +6726,7 @@ const m04: ContentModule = {
         ],
         "trace": {
          "code": "public static Stack<int> Merge(Stack<int> s1, Stack<int> s2)\n{\n    Stack<int> temp = new Stack<int>();\n    while (!s1.IsEmpty() && !s2.IsEmpty())\n    {\n        if (s1.Top() < s2.Top())\n            temp.Push(s1.Pop());\n        else\n            temp.Push(s2.Pop());\n    }\n    while (!s1.IsEmpty())\n        temp.Push(s1.Pop());\n    while (!s2.IsEmpty())\n        temp.Push(s2.Pop());\n    Stack<int> res = new Stack<int>();\n    while (!temp.IsEmpty())\n        res.Push(temp.Pop());\n    return res;\n}",
+         "program": "public static Stack<int> Merge(Stack<int> s1, Stack<int> s2)\n{\n    Stack<int> temp = new Stack<int>();\n    while (!s1.IsEmpty() && !s2.IsEmpty())\n    {\n        if (s1.Top() < s2.Top())\n            temp.Push(s1.Pop());\n        else\n            temp.Push(s2.Pop());\n    }\n    while (!s1.IsEmpty())\n        temp.Push(s1.Pop());\n    while (!s2.IsEmpty())\n        temp.Push(s2.Pop());\n    Stack<int> res = new Stack<int>();\n    while (!temp.IsEmpty())\n        res.Push(temp.Pop());\n    return res;\n}\n\nstatic void Main()\n{\n    Stack<int> s1 = new Stack<int>();\n    s1.Push(6);\n    s1.Push(5);\n    s1.Push(1);\n    Stack<int> s2 = new Stack<int>();\n    s2.Push(2);\n    s2.Push(0);\n    Stack<int> res = Merge(s1, s2);\n    Console.WriteLine(res);\n}",
          "given": "الراصّتان `s1 = [1,5,6]` و `s2 = [0,2]`، والاستدعاء `Merge(s1, s2)`.",
          "out": "[0,1,2,5,6]\n",
          "steps": [
@@ -6932,6 +6960,7 @@ const m04: ContentModule = {
         ],
         "trace": {
          "code": "public static bool SameKind(Stack<int> s, int N)\n{\n    Stack<int> temp = CopyStack(s);\n    while (!temp.IsEmpty())\n    {\n        int first = temp.Pop();\n        for (int i = 2; i <= N; i++)\n        {\n            int x = temp.Pop();\n            if ((x - first) % 2 != 0)\n                return false;\n        }\n    }\n    return true;\n}",
+         "program": "public static bool SameKind(Stack<int> s, int N)\n{\n    Stack<int> temp = CopyStack(s);\n    while (!temp.IsEmpty())\n    {\n        int first = temp.Pop();\n        for (int i = 2; i <= N; i++)\n        {\n            int x = temp.Pop();\n            if ((x - first) % 2 != 0)\n                return false;\n        }\n    }\n    return true;\n}\n\npublic static Stack<int> CopyStack(Stack<int> s1)\n{\n    Stack<int> s2 = new Stack<int>();\n    while (!s1.IsEmpty())\n        s2.Push(s1.Pop());\n    Stack<int> s3 = new Stack<int>();\n    while (!s2.IsEmpty())\n    {\n        s1.Push(s2.Top()); // لاحظ أننا نستعمل هنا Top\n        s3.Push(s2.Pop());\n    }\n    return s3;\n}\n\nstatic void Main()\n{\n    Stack<int> s = new Stack<int>();\n    s.Push(7);\n    s.Push(8);\n    s.Push(2);\n    s.Push(9);\n    s.Push(5);\n    s.Push(1);\n    Console.WriteLine(SameKind(s, 3));\n    Console.WriteLine(s);\n}",
          "given": "الراصّة `s = [1,5,9,2,8,7]`، والاستدعاء `SameKind(s, 3)`.",
          "out": "False\n[1,5,9,2,8,7]\n",
          "steps": [
@@ -7169,6 +7198,7 @@ const m04: ContentModule = {
         ],
         "trace": {
          "code": "public static int FindRepeated(Stack<int> s, int N)\n{\n    Stack<int> outer = CopyStack(s);\n    while (!outer.IsEmpty())\n    {\n        int x = outer.Pop();\n        int count = 0;\n        Stack<int> inner = CopyStack(s);\n        while (!inner.IsEmpty())\n        {\n            if (inner.Pop() == x)\n                count++;\n        }\n        if (count >= N)\n            return x;\n    }\n    return -1;\n}",
+         "program": "public static int FindRepeated(Stack<int> s, int N)\n{\n    Stack<int> outer = CopyStack(s);\n    while (!outer.IsEmpty())\n    {\n        int x = outer.Pop();\n        int count = 0;\n        Stack<int> inner = CopyStack(s);\n        while (!inner.IsEmpty())\n        {\n            if (inner.Pop() == x)\n                count++;\n        }\n        if (count >= N)\n            return x;\n    }\n    return -1;\n}\n\npublic static Stack<int> CopyStack(Stack<int> s1)\n{\n    Stack<int> s2 = new Stack<int>();\n    while (!s1.IsEmpty())\n        s2.Push(s1.Pop());\n    Stack<int> s3 = new Stack<int>();\n    while (!s2.IsEmpty())\n    {\n        s1.Push(s2.Top()); // لاحظ أننا نستعمل هنا Top\n        s3.Push(s2.Pop());\n    }\n    return s3;\n}\n\nstatic void Main()\n{\n    Stack<int> s = new Stack<int>();\n    s.Push(2);\n    s.Push(2);\n    s.Push(5);\n    s.Push(2);\n    s.Push(3);\n    Console.WriteLine(FindRepeated(s, 3));\n    Console.WriteLine(s);\n}",
          "given": "الراصّة `s = [3,2,5,2,2]`، والاستدعاء `FindRepeated(s, 3)`.",
          "out": "2\n[3,2,5,2,2]\n",
          "steps": [

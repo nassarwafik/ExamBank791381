@@ -713,6 +713,7 @@ const m02: ContentModule = {
        },
        "config": {
         "code": "public static void Print(int n)\n{\n    for (int i = 1; i <= n; i = i + 1)\n        Console.WriteLine(i);\n}",
+        "program": "public static void Print(int n)\n{\n    for (int i = 1; i <= n; i = i + 1)\n        Console.WriteLine(i);\n}\n\nstatic void Main()\n{\n    Print(4);\n}",
         "given": "الاستدعاء `Print(4)`.",
         "out": "1\n2\n3\n4\n",
         "steps": [
@@ -1358,6 +1359,7 @@ const m02: ContentModule = {
        },
        "config": {
         "code": "public static int LinearSearch(int[] A, int k)\n{\n    int n = A.Length;\n    for (int i = 0; i < n; i++)\n        if (A[i] == k) return i;\n    return -1;\n}",
+        "program": "public static int LinearSearch(int[] A, int k)\n{\n    int n = A.Length;\n    for (int i = 0; i < n; i++)\n        if (A[i] == k) return i;\n    return -1;\n}\n\nstatic void Main()\n{\n    int[] A = { 7, 3, 9, 5 };\n    Console.WriteLine(LinearSearch(A, 4));\n}",
         "given": "المصفوفة `A = {7, 3, 9, 5}`، والاستدعاء `LinearSearch(A, 4)`.",
         "out": "-1\n",
         "steps": [
@@ -1400,6 +1402,7 @@ const m02: ContentModule = {
        },
        "config": {
         "code": "public static int LinearSearch(int[] A, int k)\n{\n    int n = A.Length;\n    for (int i = 0; i < n; i++)\n        if (A[i] == k) return i;\n    return -1;\n}",
+        "program": "public static int LinearSearch(int[] A, int k)\n{\n    int n = A.Length;\n    for (int i = 0; i < n; i++)\n        if (A[i] == k) return i;\n    return -1;\n}\n\nstatic void Main()\n{\n    int[] A = { 7, 3, 9, 5 };\n    Console.WriteLine(LinearSearch(A, 7));\n}",
         "given": "المصفوفة `A = {7, 3, 9, 5}`، والاستدعاء `LinearSearch(A, 7)`.",
         "out": "0\n",
         "steps": [
@@ -1977,6 +1980,7 @@ const m02: ContentModule = {
        },
        "config": {
         "code": "public static void Main()\n{\n    int n = 4;\n    int x = 1;\n    for (int i = 1; i <= n; i++) // الحلقة الخارجيّة\n    {\n        for (int j = 1; j <= i; j++)\n            x = x * j;\n        Console.WriteLine(x);\n    }\n}",
+        "program": "public static void Main()\n{\n    int n = 4;\n    int x = 1;\n    for (int i = 1; i <= n; i++) // الحلقة الخارجيّة\n    {\n        for (int j = 1; j <= i; j++)\n            x = x * j;\n        Console.WriteLine(x);\n    }\n}",
         "out": "1\n2\n12\n288\n",
         "steps": [
 {"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
@@ -2345,6 +2349,7 @@ const m02: ContentModule = {
        },
        "config": {
         "code": "public static void Bubble_Sort(int[] A)\n{\n    for (int i = A.Length - 1; i >= 0; i--)\n    {\n        for (int j = 1; j <= i; j++)\n        {\n            if (A[j - 1] > A[j])\n            {\n                int Temp = A[j - 1];\n                A[j - 1] = A[j];\n                A[j] = Temp;\n            }\n        }\n    }\n}",
+        "program": "public static void Bubble_Sort(int[] A)\n{\n    for (int i = A.Length - 1; i >= 0; i--)\n    {\n        for (int j = 1; j <= i; j++)\n        {\n            if (A[j - 1] > A[j])\n            {\n                int Temp = A[j - 1];\n                A[j - 1] = A[j];\n                A[j] = Temp;\n            }\n        }\n    }\n}\n\npublic static string Show(int[] A)\n{\n    string r = \"{\";\n    for (int t = 0; t < A.Length; t++)\n    {\n        if (t > 0) r += \", \";\n        r += A[t];\n    }\n    return r + \"}\";\n}\n\nstatic void Main()\n{\n    int[] A = { 7, 5, 2, 4 };\n    Bubble_Sort(A);\n    Console.WriteLine(Show(A));\n}",
         "given": "المصفوفة `A = {7, 5, 2, 4}`، والاستدعاء `Bubble_Sort(A)`.",
         "out": "{2, 4, 5, 7}\n",
         "steps": [
@@ -2639,6 +2644,7 @@ const m02: ContentModule = {
        },
        "config": {
         "code": "public static void Main()\n{\n    int n = 16;\n    int L = n;\n    while (L != 1)\n    {\n        L = L / 2;\n    }\n}",
+        "program": "public static void Main()\n{\n    int n = 16;\n    int L = n;\n    while (L != 1)\n    {\n        L = L / 2;\n    }\n}",
         "out": "",
         "steps": [
 {"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
@@ -2820,6 +2826,7 @@ const m02: ContentModule = {
        },
        "config": {
         "code": "public static int BinarySearch(int[] A, int k)\n{\n    int low = 0;\n    int high = A.Length - 1;\n    while (low <= high)\n    {\n        int mid = (low + high) / 2;\n        if (A[mid] == k)\n            return mid;\n        if (A[mid] < k)\n            low = mid + 1;\n        else\n            high = mid - 1;\n    }\n    return -1;\n}",
+        "program": "public static int BinarySearch(int[] A, int k)\n{\n    int low = 0;\n    int high = A.Length - 1;\n    while (low <= high)\n    {\n        int mid = (low + high) / 2;\n        if (A[mid] == k)\n            return mid;\n        if (A[mid] < k)\n            low = mid + 1;\n        else\n            high = mid - 1;\n    }\n    return -1;\n}\n\nstatic void Main()\n{\n    int[] A = { 2, 5, 8, 12, 16, 23, 38, 56 };\n    Console.WriteLine(BinarySearch(A, 40));\n}",
         "given": "المصفوفة المرتّبة `A = {2, 5, 8, 12, 16, 23, 38, 56}`، والاستدعاء `BinarySearch(A, 40)`.",
         "out": "-1\n",
         "steps": [
@@ -3142,6 +3149,7 @@ const m02: ContentModule = {
        },
        "config": {
         "code": "public static void MergeSort(int[] A, int s, int e)\n{\n    if (s >= e)\n        return;\n\n    // Find the middle point\n    int m = (s + e) / 2;\n\n    // Sort first halve\n    MergeSort(A, s, m);\n    // Sort second halve\n    MergeSort(A, m + 1, e);\n\n    // Merge the sorted halves\n    Merge(A, s, m, e);\n}",
+        "program": "public static void MergeSort(int[] A, int s, int e)\n{\n    if (s >= e)\n        return;\n\n    // Find the middle point\n    int m = (s + e) / 2;\n\n    // Sort first halve\n    MergeSort(A, s, m);\n    // Sort second halve\n    MergeSort(A, m + 1, e);\n\n    // Merge the sorted halves\n    Merge(A, s, m, e);\n}\n\n// Merges two subarrays of A[].\n// First subarray is A[s..m]\n// Second subarray is A[m+1..e]\npublic static void Merge(int[] A, int s, int m, int e)\n{\n    // Find sizes of two subarrays to be merged\n    int n1 = m - s + 1;\n    int n2 = e - m;\n    // Create temp arrays\n    int[] L = new int[n1];\n    int[] R = new int[n2];\n    // Copy data to temp arrays\n    int i = 0, j = 0;\n    for (i = 0; i < n1; ++i) L[i] = A[s + i];\n    for (j = 0; j < n2; ++j) R[j] = A[m + 1 + j];\n    // Merge the temp arrays\n    // Initial indexes of first and second subarrays\n    i = 0; j = 0;\n    // Initial index of merged subarry array\n    int k = s;\n    while (i < n1 && j < n2)\n    {\n        if (L[i] <= R[j])\n        {\n            A[k] = L[i]; i++;\n        }\n        else\n        {\n            A[k] = R[j]; j++;\n        }\n        k++;\n    }\n\n    // Copy remaining elements of L[] if any\n    while (i < n1)\n    {\n        A[k] = L[i]; i++; k++;\n    }\n\n    // Copy remaining elements of R[] if any\n    while (j < n2)\n    {\n        A[k] = R[j]; j++; k++;\n    }\n}\npublic static string Show(int[] A)\n{\n    string r = \"{\";\n    for (int t = 0; t < A.Length; t++)\n    {\n        if (t > 0) r += \", \";\n        r += A[t];\n    }\n    return r + \"}\";\n}\n\nstatic void Main()\n{\n    int[] A = { 38, 27, 43, 3 };\n    MergeSort(A, 0, A.Length - 1);\n    Console.WriteLine(Show(A));\n}",
         "given": "المصفوفة `A = {38, 27, 43, 3}`، والاستدعاء `MergeSort(A, 0, 3)`.",
         "out": "{3, 27, 38, 43}\n",
         "steps": [
@@ -3258,6 +3266,7 @@ const m02: ContentModule = {
        },
        "config": {
         "code": "// Merges two subarrays of A[].\n// First subarray is A[s..m]\n// Second subarray is A[m+1..e]\npublic static void Merge(int[] A, int s, int m, int e)\n{\n    // Find sizes of two subarrays to be merged\n    int n1 = m - s + 1;\n    int n2 = e - m;\n    // Create temp arrays\n    int[] L = new int[n1];\n    int[] R = new int[n2];\n    // Copy data to temp arrays\n    int i = 0, j = 0;\n    for (i = 0; i < n1; ++i) L[i] = A[s + i];\n    for (j = 0; j < n2; ++j) R[j] = A[m + 1 + j];\n    // Merge the temp arrays\n    // Initial indexes of first and second subarrays\n    i = 0; j = 0;\n    // Initial index of merged subarry array\n    int k = s;\n    while (i < n1 && j < n2)\n    {\n        if (L[i] <= R[j])\n        {\n            A[k] = L[i]; i++;\n        }\n        else\n        {\n            A[k] = R[j]; j++;\n        }\n        k++;\n    }\n\n    // Copy remaining elements of L[] if any\n    while (i < n1)\n    {\n        A[k] = L[i]; i++; k++;\n    }\n\n    // Copy remaining elements of R[] if any\n    while (j < n2)\n    {\n        A[k] = R[j]; j++; k++;\n    }\n}",
+        "program": "// Merges two subarrays of A[].\n// First subarray is A[s..m]\n// Second subarray is A[m+1..e]\npublic static void Merge(int[] A, int s, int m, int e)\n{\n    // Find sizes of two subarrays to be merged\n    int n1 = m - s + 1;\n    int n2 = e - m;\n    // Create temp arrays\n    int[] L = new int[n1];\n    int[] R = new int[n2];\n    // Copy data to temp arrays\n    int i = 0, j = 0;\n    for (i = 0; i < n1; ++i) L[i] = A[s + i];\n    for (j = 0; j < n2; ++j) R[j] = A[m + 1 + j];\n    // Merge the temp arrays\n    // Initial indexes of first and second subarrays\n    i = 0; j = 0;\n    // Initial index of merged subarry array\n    int k = s;\n    while (i < n1 && j < n2)\n    {\n        if (L[i] <= R[j])\n        {\n            A[k] = L[i]; i++;\n        }\n        else\n        {\n            A[k] = R[j]; j++;\n        }\n        k++;\n    }\n\n    // Copy remaining elements of L[] if any\n    while (i < n1)\n    {\n        A[k] = L[i]; i++; k++;\n    }\n\n    // Copy remaining elements of R[] if any\n    while (j < n2)\n    {\n        A[k] = R[j]; j++; k++;\n    }\n}\n\npublic static string Show(int[] A)\n{\n    string r = \"{\";\n    for (int t = 0; t < A.Length; t++)\n    {\n        if (t > 0) r += \", \";\n        r += A[t];\n    }\n    return r + \"}\";\n}\n\nstatic void Main()\n{\n    int[] A = { 27, 38, 3, 43 };\n    Merge(A, 0, 1, 3);\n    Console.WriteLine(Show(A));\n}",
         "given": "المصفوفة `A = {27, 38, 3, 43}`: النصف `{27, 38}` مرتّب والنصف `{3, 43}` مرتّب، والاستدعاء `Merge(A, 0, 1, 3)`.",
         "out": "{3, 27, 38, 43}\n",
         "steps": [
@@ -4494,6 +4503,7 @@ const m02: ContentModule = {
        },
        "config": {
         "code": "public static void Swap(ref int a, ref int b)\n{\n    int temp = a;    a = b;    b = temp;\n}\npublic static void PrintPermut(int[] A, int s, int e)\n{\n    int i;\n    if (s == e)\n    {\n        for (i = 0; i <= e; i++) Console.Write(A[i]);\n        Console.Write(\" \");\n    }\n    else\n        for (i = s; i <= e; i++)\n        {\n            Swap(ref A[s], ref A[i]);\n            PrintPermut(A, s + 1, e);\n            Swap(ref A[s], ref A[i]);\n        }\n}",
+        "program": "public static void Swap(ref int a, ref int b)\n{\n    int temp = a;    a = b;    b = temp;\n}\npublic static void PrintPermut(int[] A, int s, int e)\n{\n    int i;\n    if (s == e)\n    {\n        for (i = 0; i <= e; i++) Console.Write(A[i]);\n        Console.Write(\" \");\n    }\n    else\n        for (i = s; i <= e; i++)\n        {\n            Swap(ref A[s], ref A[i]);\n            PrintPermut(A, s + 1, e);\n            Swap(ref A[s], ref A[i]);\n        }\n}\n\nstatic void Main()\n{\n    int[] A = { 1, 2 };\n    PrintPermut(A, 0, 1);\n}",
         "given": "المصفوفة `A = {1, 2}`، والاستدعاء `PrintPermut(A, 0, 1)`.",
         "out": "12 21 ",
         "steps": [
@@ -5273,6 +5283,7 @@ const m02: ContentModule = {
        },
        "config": {
         "code": "public static int SumLoop(int N)\n{\n    int s = 0;\n    for (int i = 1; i <= N; i++)\n        s += i;\n    return s;\n}\npublic static int SumGauss(int N)\n{\n    return N * (N + 1) / 2;\n}",
+        "program": "public static int SumLoop(int N)\n{\n    int s = 0;\n    for (int i = 1; i <= N; i++)\n        s += i;\n    return s;\n}\npublic static int SumGauss(int N)\n{\n    return N * (N + 1) / 2;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(SumLoop(5));\n    Console.WriteLine(SumGauss(5));\n}",
         "given": "الاستدعاءان `SumLoop(5)` ثم `SumGauss(5)`.",
         "out": "15\n15\n",
         "steps": [
@@ -6280,6 +6291,7 @@ const m02: ContentModule = {
        },
        "config": {
         "code": "public static void Main()\n{\n    int n = 16;\n    int count = 0;\n    for (int i = 1; i < n; i = i * 2)\n        count++;\n    Console.WriteLine(count);\n}",
+        "program": "public static void Main()\n{\n    int n = 16;\n    int count = 0;\n    for (int i = 1; i < n; i = i * 2)\n        count++;\n    Console.WriteLine(count);\n}",
         "out": "4\n",
         "steps": [
 {"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
@@ -6737,6 +6749,7 @@ const m02: ContentModule = {
        },
        "config": {
         "code": "public static void Main()\n{\n    for (int i = 0; i < 10; i += 2)\n        Console.Write(i + \" \");\n}",
+        "program": "public static void Main()\n{\n    for (int i = 0; i < 10; i += 2)\n        Console.Write(i + \" \");\n}",
         "out": "0 2 4 6 8 ",
         "steps": [
 {"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
@@ -6833,6 +6846,7 @@ const m02: ContentModule = {
        },
        "config": {
         "code": "public static int Kiwi(int n)\n{\n    int count = 0;\n    while (n > 0)\n    {\n        n = n / 10;\n        count++;\n    }\n    return count;\n}",
+        "program": "public static int Kiwi(int n)\n{\n    int count = 0;\n    while (n > 0)\n    {\n        n = n / 10;\n        count++;\n    }\n    return count;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Kiwi(2024));\n}",
         "given": "الاستدعاء `Kiwi(2024)`.",
         "out": "4\n",
         "steps": [
@@ -6938,6 +6952,7 @@ const m02: ContentModule = {
        },
        "config": {
         "code": "public static int Mango(int n)\n{\n    int count = 0;\n    for (int i = 0; i < n; i++)\n        for (int j = i + 1; j < n; j++)\n            count++;\n    return count;\n}",
+        "program": "public static int Mango(int n)\n{\n    int count = 0;\n    for (int i = 0; i < n; i++)\n        for (int j = i + 1; j < n; j++)\n            count++;\n    return count;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Mango(4));\n}",
         "given": "الاستدعاء `Mango(4)`.",
         "out": "6\n",
         "steps": [
@@ -7090,6 +7105,7 @@ const m02: ContentModule = {
        },
        "config": {
         "code": "public static int BinarySearch(int[] A, int k)\n{\n    int low = 0;\n    int high = A.Length - 1;\n    while (low <= high)\n    {\n        int mid = (low + high) / 2;\n        if (A[mid] == k)\n            return mid;\n        if (A[mid] < k)\n            low = mid + 1;\n        else\n            high = mid - 1;\n    }\n    return -1;\n}",
+        "program": "public static int BinarySearch(int[] A, int k)\n{\n    int low = 0;\n    int high = A.Length - 1;\n    while (low <= high)\n    {\n        int mid = (low + high) / 2;\n        if (A[mid] == k)\n            return mid;\n        if (A[mid] < k)\n            low = mid + 1;\n        else\n            high = mid - 1;\n    }\n    return -1;\n}\n\nstatic void Main()\n{\n    int[] A = { 3, 6, 9, 12, 15, 18, 21 };\n    Console.WriteLine(BinarySearch(A, 20));\n}",
         "given": "المصفوفة المرتّبة `A = {3, 6, 9, 12, 15, 18, 21}`، والاستدعاء `BinarySearch(A, 20)`.",
         "out": "-1\n",
         "steps": [
@@ -7248,6 +7264,7 @@ const m02: ContentModule = {
        },
        "config": {
         "code": "public static int Fib_Recursive(int n)\n{\n    if (n == 0 || n == 1)\n        return n;\n\n    return Fib_Recursive(n - 1) + Fib_Recursive(n - 2);\n}",
+        "program": "public static int Fib_Recursive(int n)\n{\n    if (n == 0 || n == 1)\n        return n;\n\n    return Fib_Recursive(n - 1) + Fib_Recursive(n - 2);\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Fib_Recursive(4));\n}",
         "given": "الاستدعاء `Fib_Recursive(4)`.",
         "out": "3\n",
         "steps": [
@@ -7435,6 +7452,7 @@ const m02: ContentModule = {
        "config": {
         "trace": {
          "code": "public static int Grape(int n)\n{\n    int count = 0;\n    for (int i = 1; i <= n; i = i * 2)\n        count++;\n    return count;\n}",
+         "program": "public static int Grape(int n)\n{\n    int count = 0;\n    for (int i = 1; i <= n; i = i * 2)\n        count++;\n    return count;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Grape(40));\n}",
          "given": "الاستدعاء `Grape(40)`.",
          "out": "6\n",
          "steps": [
@@ -7653,6 +7671,7 @@ const m02: ContentModule = {
        "config": {
         "trace": {
          "code": "public static void Main()\n{\n    int a = 1;\n    int b = 20;\n    while (a < b)\n    {\n        a = a * 2;\n        b = b - 2;\n    }\n    Console.Write(a + \" \" + b);\n}",
+         "program": "public static void Main()\n{\n    int a = 1;\n    int b = 20;\n    while (a < b)\n    {\n        a = a * 2;\n        b = b - 2;\n    }\n    Console.Write(a + \" \" + b);\n}",
          "out": "16 12",
          "steps": [
 {"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
@@ -7871,6 +7890,7 @@ const m02: ContentModule = {
        "config": {
         "trace": {
          "code": "public static bool Lemon(int[] A)\n{\n    for (int i = 0; i < A.Length; i++)\n        for (int j = i + 1; j < A.Length; j++)\n            if (A[i] == A[j])\n                return true;\n    return false;\n}",
+         "program": "public static bool Lemon(int[] A)\n{\n    for (int i = 0; i < A.Length; i++)\n        for (int j = i + 1; j < A.Length; j++)\n            if (A[i] == A[j])\n                return true;\n    return false;\n}\n\nstatic void Main()\n{\n    int[] A = { 4, 8, 1, 9, 3 };\n    Console.WriteLine(Lemon(A) ? \"true\" : \"false\");\n}",
          "given": "المصفوفة `A = {4, 8, 1, 9, 3}`، والاستدعاء `Lemon(A)`.",
          "out": "false\n",
          "steps": [
@@ -8139,6 +8159,7 @@ const m02: ContentModule = {
        "config": {
         "trace": {
          "code": "public static int Olive(int n)\n{\n    if (n <= 1)\n        return 1;\n    return Olive(n / 2) + Olive(n / 2);\n}",
+         "program": "public static int Olive(int n)\n{\n    if (n <= 1)\n        return 1;\n    return Olive(n / 2) + Olive(n / 2);\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Olive(8));\n}",
          "given": "الاستدعاء `Olive(8)`.",
          "out": "8\n",
          "steps": [
@@ -8591,6 +8612,7 @@ const m02: ContentModule = {
        },
        "config": {
         "code": "public static int Orange(int[] A, int[] B)\n{\n    int count = 0;\n    for (int i = 0; i < A.Length; i++)\n        if (LinearSearch(B, A[i]) != -1)\n            count++;\n    return count;\n}\npublic static int LinearSearch(int[] A, int k)\n{\n    int n = A.Length;\n    for (int i = 0; i < n; i++)\n        if (A[i] == k) return i;\n    return -1;\n}",
+        "program": "public static int Orange(int[] A, int[] B)\n{\n    int count = 0;\n    for (int i = 0; i < A.Length; i++)\n        if (LinearSearch(B, A[i]) != -1)\n            count++;\n    return count;\n}\npublic static int LinearSearch(int[] A, int k)\n{\n    int n = A.Length;\n    for (int i = 0; i < n; i++)\n        if (A[i] == k) return i;\n    return -1;\n}\n\nstatic void Main()\n{\n    int[] A = { 5, 1, 7 };\n    int[] B = { 2, 3, 4 };\n    Console.WriteLine(Orange(A, B));\n}",
         "given": "المصفوفتان `A = {5, 1, 7}` و `B = {2, 3, 4}`، والاستدعاء `Orange(A, B)`.",
         "out": "0\n",
         "steps": [
@@ -9406,6 +9428,7 @@ const m02: ContentModule = {
        "config": {
         "trace": {
          "code": "public static int Papaya(int n)\n{\n    int count = 0;\n    for (int i = 1; i <= n; i = i * 2)\n        for (int j = 0; j < i; j++)\n            count++;\n    return count;\n}",
+         "program": "public static int Papaya(int n)\n{\n    int count = 0;\n    for (int i = 1; i <= n; i = i * 2)\n        for (int j = 0; j < i; j++)\n            count++;\n    return count;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Papaya(4));\n}",
          "given": "الاستدعاء `Papaya(4)`.",
          "out": "7\n",
          "steps": [

@@ -589,6 +589,7 @@ const m08: ContentModule = {
        "config": {
         "trace": {
          "code": "public static Stack<int> ToStack(Node<int> chain)\n{\n    Stack<int> s = new Stack<int>();\n    Node<int> pos = chain;\n    while (pos != null)\n    {\n        s.Push(pos.GetValue());\n        pos = pos.GetNext();\n    }\n    return s;\n}",
+         "program": "public static Stack<int> ToStack(Node<int> chain)\n{\n    Stack<int> s = new Stack<int>();\n    Node<int> pos = chain;\n    while (pos != null)\n    {\n        s.Push(pos.GetValue());\n        pos = pos.GetNext();\n    }\n    return s;\n}\n\nstatic void Main()\n{\n    Node<int> chain = new Node<int>(13, new Node<int>(15, new Node<int>(17)));\n    Stack<int> st = ToStack(chain);\n    Console.WriteLine(st);\n}",
          "given": "السلسلة `13 → 15 → 17 → null`، والاستدعاء `ToStack(chain)`.",
          "out": "[17,15,13]\n",
          "steps": [
@@ -727,6 +728,7 @@ const m08: ContentModule = {
        "config": {
         "trace": {
          "code": "public static void PrintReversed(Node<int> chain)\n{\n    if (chain == null)\n        return;\n    PrintReversed(chain.GetNext());\n    Console.Write(chain.GetValue() + \" \");\n}",
+         "program": "public static void PrintReversed(Node<int> chain)\n{\n    if (chain == null)\n        return;\n    PrintReversed(chain.GetNext());\n    Console.Write(chain.GetValue() + \" \");\n}\n\nstatic void Main()\n{\n    Node<int> chain = new Node<int>(13, new Node<int>(15, new Node<int>(17)));\n    PrintReversed(chain);\n}",
          "given": "السلسلة `13 → 15 → 17 → null`، والاستدعاء `PrintReversed(chain)`.",
          "out": "17 15 13 ",
          "steps": [
@@ -884,6 +886,7 @@ const m08: ContentModule = {
        "config": {
         "trace": {
          "code": "public static void Mix(Stack<int> s, Queue<int> q)\n{\n    while (!s.IsEmpty())\n    {\n        int x = s.Pop();\n        if (x % 2 == 0)\n            q.Insert(x);\n        else\n            q.Insert(q.Remove());\n    }\n}",
+         "program": "public static void Mix(Stack<int> s, Queue<int> q)\n{\n    while (!s.IsEmpty())\n    {\n        int x = s.Pop();\n        if (x % 2 == 0)\n            q.Insert(x);\n        else\n            q.Insert(q.Remove());\n    }\n}\n\nstatic void Main()\n{\n    Stack<int> s = new Stack<int>();\n    s.Push(4);\n    s.Push(7);\n    s.Push(2);\n    s.Push(5);\n    Queue<int> q = new Queue<int>();\n    q.Insert(1);\n    q.Insert(3);\n    Mix(s, q);\n    Console.WriteLine(q);\n}",
          "given": "الراصّة `s = [5,2,7,4]` والدور `q = [1,3]`، والاستدعاء `Mix(s, q)`.",
          "out": "[1,2,3,4]\n",
          "steps": [
@@ -1042,6 +1045,7 @@ const m08: ContentModule = {
        "config": {
         "trace": {
          "code": "public static void Fill(BinNode<int> bt, Stack<int> s)\n{\n    if (bt == null)\n        return;\n    Fill(bt.GetLeft(), s);\n    s.Push(bt.GetValue());\n    Fill(bt.GetRight(), s);\n}",
+         "program": "public static void Fill(BinNode<int> bt, Stack<int> s)\n{\n    if (bt == null)\n        return;\n    Fill(bt.GetLeft(), s);\n    s.Push(bt.GetValue());\n    Fill(bt.GetRight(), s);\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(30), 50, new BinNode<int>(70));\n    Stack<int> s = new Stack<int>();\n    Fill(bt, s);\n    Console.WriteLine(s);\n}",
          "given": "شجرة البحث `bt` (جذرها 50 وابناه 30 و 70) وراصّة فارغة `s`، والاستدعاء `Fill(bt, s)`.",
          "out": "[70,50,30]\n",
          "steps": [
@@ -1203,6 +1207,7 @@ const m08: ContentModule = {
         ],
         "trace": {
          "code": "public static Queue<int> Merge(Queue<int> q1, Queue<int> q2)\n{\n    Queue<int> res = new Queue<int>();\n    while (!q1.IsEmpty() && !q2.IsEmpty())\n    {\n        if (q1.Head() <= q2.Head())\n            res.Insert(q1.Remove());\n        else\n            res.Insert(q2.Remove());\n    }\n    while (!q1.IsEmpty())\n        res.Insert(q1.Remove());\n    while (!q2.IsEmpty())\n        res.Insert(q2.Remove());\n    return res;\n}",
+         "program": "public static Queue<int> Merge(Queue<int> q1, Queue<int> q2)\n{\n    Queue<int> res = new Queue<int>();\n    while (!q1.IsEmpty() && !q2.IsEmpty())\n    {\n        if (q1.Head() <= q2.Head())\n            res.Insert(q1.Remove());\n        else\n            res.Insert(q2.Remove());\n    }\n    while (!q1.IsEmpty())\n        res.Insert(q1.Remove());\n    while (!q2.IsEmpty())\n        res.Insert(q2.Remove());\n    return res;\n}\n\nstatic void Main()\n{\n    Queue<int> q1 = new Queue<int>();\n    q1.Insert(1);\n    q1.Insert(4);\n    q1.Insert(9);\n    Queue<int> q2 = new Queue<int>();\n    q2.Insert(2);\n    q2.Insert(3);\n    q2.Insert(10);\n    Queue<int> res = Merge(q1, q2);\n    Console.WriteLine(res);\n}",
          "given": "الدوران `q1 = [1,4,9]` و `q2 = [2,3,10]`، والاستدعاء `Merge(q1, q2)`.",
          "out": "[1,2,3,4,9,10]\n",
          "steps": [
@@ -1342,6 +1347,7 @@ const m08: ContentModule = {
         ],
         "trace": {
          "code": "public static bool IsPalindrome(Node<int> chain)\n{\n    Stack<int> s = new Stack<int>();\n    Node<int> pos = chain;\n    while (pos != null)\n    {\n        s.Push(pos.GetValue());\n        pos = pos.GetNext();\n    }\n    pos = chain;\n    while (pos != null)\n    {\n        if (pos.GetValue() != s.Pop())\n            return false;\n        pos = pos.GetNext();\n    }\n    return true;\n}",
+         "program": "public static bool IsPalindrome(Node<int> chain)\n{\n    Stack<int> s = new Stack<int>();\n    Node<int> pos = chain;\n    while (pos != null)\n    {\n        s.Push(pos.GetValue());\n        pos = pos.GetNext();\n    }\n    pos = chain;\n    while (pos != null)\n    {\n        if (pos.GetValue() != s.Pop())\n            return false;\n        pos = pos.GetNext();\n    }\n    return true;\n}\n\nstatic void Main()\n{\n    Node<int> chain = new Node<int>(1, new Node<int>(2, new Node<int>(1)));\n    Console.WriteLine(IsPalindrome(chain));\n}",
          "given": "السلسلة `1 → 2 → 1 → null`، والاستدعاء `IsPalindrome(chain)`.",
          "out": "True\n",
          "steps": [

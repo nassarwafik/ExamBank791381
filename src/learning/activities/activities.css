@@ -675,6 +675,10 @@
 .learning-trace-btn:disabled{ opacity:.5; cursor:default; }
 .learning-trace-slider{ flex:1 1 160px; min-width:120px; min-height:44px; accent-color:var(--eb-primary); }
 .learning-trace-btn:focus-visible{ outline:2px solid var(--eb-primary); outline-offset:2px; }
+/* CS-B1 — «افتح في محرر C#» under a trace: the button, then one line of what it does (wraps under it on a phone); not on paper. */
+.learning-trace-toeditor{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-2) var(--eb-space-3); margin:var(--eb-space-3) 0 0; padding-block-start:var(--eb-space-3); border-block-start:1px dashed var(--eb-border); }
+.learning-trace-toeditor-note{ flex:1 1 14rem; font-size:var(--eb-fs-13); color:var(--eb-muted); }
+@media print{ .learning-trace-toeditor{ display:none; } }
 .learning-trace-counter{ font-size:var(--eb-fs-14); color:var(--eb-muted); }
 .learning-trace-note{ margin:0; padding:var(--eb-space-2) var(--eb-space-3); border-inline-start:4px solid var(--eb-primary); border-radius:var(--eb-r-sm); background:var(--eb-info-bg); color:var(--eb-text); line-height:var(--eb-lh-body); }
 .learning-trace-noteline{ font-weight:var(--eb-fw-bold); color:var(--eb-text-heading); }

@@ -614,6 +614,7 @@ const m03: ContentModule = {
        },
        "config": {
         "code": "public static void Main()\n{\n    Node Head = new Node(13);\n    Node Pos = new Node(15);\n    Head.SetNext(Pos);\n}",
+        "program": "public static void Main()\n{\n    Node Head = new Node(13);\n    Node Pos = new Node(15);\n    Head.SetNext(Pos);\n}",
         "out": "",
         "steps": [
 {"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
@@ -828,6 +829,7 @@ const m03: ContentModule = {
        },
        "config": {
         "code": "public static void Main()\n{\n    Node Head = new Node(1);\n    Node Last = Head;\n    for (int i = 2; i <= 4; i++)\n    {\n        Last.SetNext(new Node(i));\n        Last = Last.GetNext();\n    }\n}",
+        "program": "public static void Main()\n{\n    Node Head = new Node(1);\n    Node Last = Head;\n    for (int i = 2; i <= 4; i++)\n    {\n        Last.SetNext(new Node(i));\n        Last = Last.GetNext();\n    }\n}",
         "out": "",
         "steps": [
 {"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
@@ -874,7 +876,8 @@ const m03: ContentModule = {
         "values": [
          13,
          15
-        ]
+        ],
+        "program": "static void Main()\n{\n    Node<int> Head = new Node<int>(13, new Node<int>(15));\n    Node<int> p = Head;\n    // جرّب هنا العمليات التي نفّذتها في المختبر، ثم شغّل البرنامج.\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        Console.Write(Pos.GetValue() + \" \");\n        Pos = Pos.GetNext();\n    }\n    Console.WriteLine();\n}"
        },
        "fallback": {
         "text": "مختبر سلسلة الخلايا: نشاط تفاعلي تنفّذ فيه عمليات المبنى وترى الرسم يتغيّر."
@@ -1178,6 +1181,7 @@ const m03: ContentModule = {
        },
        "config": {
         "code": "public static void Main()\n{\n    Node Head = new Node(13, new Node(15, new Node(17)));\n    Node Pos = Head;\n    while(Pos!= null)\n    {\n        Console.Write(Pos.ToString() + \" \");\n        Pos = Pos.GetNext();\n    }\n}",
+        "program": "public static void Main()\n{\n    Node Head = new Node(13, new Node(15, new Node(17)));\n    Node Pos = Head;\n    while(Pos!= null)\n    {\n        Console.Write(Pos.ToString() + \" \");\n        Pos = Pos.GetNext();\n    }\n}",
         "out": "13 15 17 ",
         "steps": [
 {"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
@@ -1421,6 +1425,7 @@ const m03: ContentModule = {
        },
        "config": {
         "code": "public static void Main()\n{\n    Node Head = new Node(13, new Node(15, new Node(17)));\n    Node Pos = Head;\n    Console.WriteLine(\"Enter an integer:\");\n    int Num = int.Parse(Console.ReadLine());\n    bool Found = false;\n    while (Pos != null)\n    {\n        if (Num == Pos.GetValue())\n        {\n            Found = true;\n            break;\n        }\n        Pos = Pos.GetNext();\n    }\n    if (Found)\n        Console.WriteLine(Num + \" is in the list\");\n    else\n        Console.WriteLine(Num + \" is not in the list\");\n}",
+        "program": "public static void Main()\n{\n    Node Head = new Node(13, new Node(15, new Node(17)));\n    Node Pos = Head;\n    Console.WriteLine(\"Enter an integer:\");\n    int Num = int.Parse(Console.ReadLine());\n    bool Found = false;\n    while (Pos != null)\n    {\n        if (Num == Pos.GetValue())\n        {\n            Found = true;\n            break;\n        }\n        Pos = Pos.GetNext();\n    }\n    if (Found)\n        Console.WriteLine(Num + \" is in the list\");\n    else\n        Console.WriteLine(Num + \" is not in the list\");\n}",
         "stdin": "15",
         "out": "Enter an integer:\n15 is in the list\n",
         "steps": [
@@ -1705,6 +1710,7 @@ const m03: ContentModule = {
        },
        "config": {
         "code": "public static int GetMaxValue(Node Head)\n{\n    Node Pos = Head;\n    int MaxValue = Pos.GetValue();\n    Pos = Pos.GetNext();\n    while (Pos != null)\n    {\n        if (MaxValue < Pos.GetValue())\n            MaxValue = Pos.GetValue();\n        Pos = Pos.GetNext();\n    }\n    return MaxValue;\n}",
+        "program": "public static int GetMaxValue(Node Head)\n{\n    Node Pos = Head;\n    int MaxValue = Pos.GetValue();\n    Pos = Pos.GetNext();\n    while (Pos != null)\n    {\n        if (MaxValue < Pos.GetValue())\n            MaxValue = Pos.GetValue();\n        Pos = Pos.GetNext();\n    }\n    return MaxValue;\n}\n\nstatic void Main()\n{\n    Node Head = new Node(8, new Node(21, new Node(13)));\n    Console.WriteLine(GetMaxValue(Head));\n}",
         "given": "السلسلة `Head = [8,21,13]`، والاستدعاء `GetMaxValue(Head)`.",
         "out": "21\n",
         "steps": [
@@ -1760,6 +1766,7 @@ const m03: ContentModule = {
        },
        "config": {
         "code": "public static Node GetPos(Node Head, int Num)\n{\n    Node Pos = Head;\n    while (Pos != null)\n    {\n        if (Pos.GetValue() == Num)\n            return Pos;\n        Pos = Pos.GetNext();\n    }\n    return null;\n}",
+        "program": "public static Node GetPos(Node Head, int Num)\n{\n    Node Pos = Head;\n    while (Pos != null)\n    {\n        if (Pos.GetValue() == Num)\n            return Pos;\n        Pos = Pos.GetNext();\n    }\n    return null;\n}\n\nstatic void Main()\n{\n    Node Head = new Node(13, new Node(15, new Node(17)));\n    Node Found = GetPos(Head, 17);\n    Console.WriteLine(Found.GetValue());\n}",
         "given": "السلسلة `Head = [13,15,17]`، والاستدعاء `GetPos(Head, 17)`.",
         "out": "17\n",
         "steps": [
@@ -2103,6 +2110,7 @@ const m03: ContentModule = {
        },
        "config": {
         "code": "public static Node ToNode(int[] A)\n{\n    Node Head = new Node(A[0]);\n    Node Last = Head;\n    for (int i = 1; i < A.Length; i++)\n    {\n        Last.SetNext(new Node(A[i]));\n        Last = Last.GetNext();\n    }\n    return Head;\n}",
+        "program": "public static Node ToNode(int[] A)\n{\n    Node Head = new Node(A[0]);\n    Node Last = Head;\n    for (int i = 1; i < A.Length; i++)\n    {\n        Last.SetNext(new Node(A[i]));\n        Last = Last.GetNext();\n    }\n    return Head;\n}\n\npublic static void Print(Node Head)\n{\n    Node Pos = Head;\n    while (Pos != null)\n    {\n        Console.Write(Pos.ToString() + \" \");\n        Pos = Pos.GetNext();\n    }\n    Console.WriteLine();\n}\n\nstatic void Main()\n{\n    int[] A = { 2, 4, 6 };\n    Node Head = ToNode(A);\n    Print(Head);\n}",
         "given": "المصفوفة `A = {2, 4, 6}`، والاستدعاء `Node Head = ToNode(A);`.",
         "out": "2 4 6 \n",
         "steps": [
@@ -2284,6 +2292,7 @@ const m03: ContentModule = {
        },
        "config": {
         "code": "public static Node GetOdds(Node Chain)\n{\n    Node Head = null, Last = null;\n    Node Pos = Chain;\n    while (Pos != null)\n    {\n        if (Pos.GetValue() % 2 != 0)\n        {\n            Node NewNode = new Node(Pos.GetValue());\n            if (Head == null)\n                Head = NewNode;\n            else\n                Last.SetNext(NewNode);\n            Last = NewNode;\n        }\n        Pos = Pos.GetNext();\n    }\n    return Head;\n}",
+        "program": "public static Node GetOdds(Node Chain)\n{\n    Node Head = null, Last = null;\n    Node Pos = Chain;\n    while (Pos != null)\n    {\n        if (Pos.GetValue() % 2 != 0)\n        {\n            Node NewNode = new Node(Pos.GetValue());\n            if (Head == null)\n                Head = NewNode;\n            else\n                Last.SetNext(NewNode);\n            Last = NewNode;\n        }\n        Pos = Pos.GetNext();\n    }\n    return Head;\n}\n\npublic static string Show(Node Head)\n{\n    string s = \"[\";\n    Node Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node Chain = new Node(4, new Node(7, new Node(10, new Node(3))));\n    Node Odds = GetOdds(Chain);\n    Console.WriteLine(Show(Odds));\n}",
         "given": "السلسلة `Chain = [4,7,10,3]`، والاستدعاء `Node Odds = GetOdds(Chain);`.",
         "out": "[7,3]\n",
         "steps": [
@@ -2609,6 +2618,7 @@ const m03: ContentModule = {
        },
        "config": {
         "code": "public static void Main()\n{\n    Node Head = new Node(13, new Node(15, new Node(17)));\n    Node Previous = Head;\n    Node Pos = Previous.GetNext();\n    Previous.SetNext(Pos.GetNext()); // الخطوة الأولى\n    Pos.SetNext(null); // الخطوة الثانية\n}",
+        "program": "public static void Main()\n{\n    Node Head = new Node(13, new Node(15, new Node(17)));\n    Node Previous = Head;\n    Node Pos = Previous.GetNext();\n    Previous.SetNext(Pos.GetNext()); // الخطوة الأولى\n    Pos.SetNext(null); // الخطوة الثانية\n}",
         "out": "",
         "steps": [
 {"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
@@ -2757,6 +2767,7 @@ const m03: ContentModule = {
        },
        "config": {
         "code": "public static bool DeleteNode(Node Head, int Num)\n{\n    Node Pos = Head;\n    Node Previous = null, PosToDelete = null;\n    while (Pos != null)\n    {\n        if (Pos.HasNext() && Pos.GetNext().GetValue() == Num)\n        {\n            Previous = Pos;\n            PosToDelete = Pos.GetNext();\n            break;\n        }\n        Pos = Pos.GetNext();\n    }\n    if (Pos == null)\n        return false; // Num was not found in the list\n    Previous.SetNext(PosToDelete.GetNext());// فك الارتباط من جهة اليسار\n    PosToDelete.SetNext(null);// فك الارتباط من جهة اليمين\n    return true;\n}",
+        "program": "public static bool DeleteNode(Node Head, int Num)\n{\n    Node Pos = Head;\n    Node Previous = null, PosToDelete = null;\n    while (Pos != null)\n    {\n        if (Pos.HasNext() && Pos.GetNext().GetValue() == Num)\n        {\n            Previous = Pos;\n            PosToDelete = Pos.GetNext();\n            break;\n        }\n        Pos = Pos.GetNext();\n    }\n    if (Pos == null)\n        return false; // Num was not found in the list\n    Previous.SetNext(PosToDelete.GetNext());// فك الارتباط من جهة اليسار\n    PosToDelete.SetNext(null);// فك الارتباط من جهة اليمين\n    return true;\n}\n\npublic static string Show(Node Head)\n{\n    string s = \"[\";\n    Node Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node Head = new Node(13, new Node(15, new Node(17, new Node(19))));\n    Console.WriteLine(DeleteNode(Head, 17));\n    Console.WriteLine(Show(Head));\n}",
         "given": "السلسلة `Head = [13,15,17,19]`، والاستدعاء `DeleteNode(Head, 17)`.",
         "out": "True\n[13,15,19]\n",
         "steps": [
@@ -2837,7 +2848,8 @@ const m03: ContentModule = {
          15,
          17,
          19
-        ]
+        ],
+        "program": "static void Main()\n{\n    Node<int> Head = new Node<int>(13, new Node<int>(15, new Node<int>(17, new Node<int>(19))));\n    Node<int> p = Head;\n    // جرّب هنا العمليات التي نفّذتها في المختبر، ثم شغّل البرنامج.\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        Console.Write(Pos.GetValue() + \" \");\n        Pos = Pos.GetNext();\n    }\n    Console.WriteLine();\n}"
        },
        "fallback": {
         "text": "مختبر سلسلة الخلايا: نشاط تفاعلي تنفّذ فيه عمليات المبنى وترى الرسم يتغيّر."
@@ -3339,6 +3351,7 @@ const m03: ContentModule = {
        },
        "config": {
         "code": "public static Point GetFarMostPoint(Node<Point> Head, Point p)\n{\n    if (Head == null || p == null)\n        return null;\n    Node<Point> Pos = Head;\n    double MaxDistance = Pos.GetValue().Distance(p);\n    double Distance;\n    Point FarMostPoint = Pos.GetValue();\n    Pos = Pos.GetNext();\n    while (Pos != null)\n    {\n        Distance = Pos.GetValue().Distance(p);\n        if (Distance > MaxDistance)\n        {\n            MaxDistance = Distance;\n            FarMostPoint = Pos.GetValue();\n        }\n        Pos = Pos.GetNext();\n    }\n    return FarMostPoint;\n}",
+        "program": "public class Program\n{\n    public static Point GetFarMostPoint(Node<Point> Head, Point p)\n    {\n        if (Head == null || p == null)\n            return null;\n        Node<Point> Pos = Head;\n        double MaxDistance = Pos.GetValue().Distance(p);\n        double Distance;\n        Point FarMostPoint = Pos.GetValue();\n        Pos = Pos.GetNext();\n        while (Pos != null)\n        {\n            Distance = Pos.GetValue().Distance(p);\n            if (Distance > MaxDistance)\n            {\n                MaxDistance = Distance;\n                FarMostPoint = Pos.GetValue();\n            }\n            Pos = Pos.GetNext();\n        }\n        return FarMostPoint;\n    }\n\n    public class Point\n    {\n        private double x;\n        private double y;\n        public Point()\n        {\n            this.x = 0;\n            this.y = 0;\n        }\n        public Point(double x, double y)\n        {\n            this.x = x;\n            this.y = y;\n        }\n        public double GetX() { return this.x; }\n        public double GetY() { return this.y; }\n        public double Distance(Point other)\n        {\n            double dx = this.x - other.GetX();\n            double dy = this.y - other.GetY();\n            return Math.Sqrt(dx * dx + dy * dy);\n        }\n        public override string ToString()\n        {\n            return \"(\" + this.x + \",\" + this.y + \")\";\n        }\n    }\n\n    static void Main()\n    {\n        Node<Point> Head = new Node<Point>(new Point(3, 4), new Node<Point>(new Point(6, 8), new Node<Point>(new Point(0, 1))));\n        Point Far = GetFarMostPoint(Head, new Point());\n        Console.WriteLine(Far.ToString());\n    }\n}",
         "given": "سلسلة النقاط `(3,4)` ثم `(6,8)` ثم `(0,1)`، والاستدعاء `GetFarMostPoint(Head, new Point())`.",
         "out": "(6,8)\n",
         "steps": [
@@ -3533,6 +3546,7 @@ const m03: ContentModule = {
        },
        "config": {
         "code": "public static Node<int> GetLastPos(Node<int> Head)\n{\n    Node<int> Last = Head;\n    while (Last != null && Last.HasNext())\n    {\n        Last = Last.GetNext();\n    }\n    return Last;\n}",
+        "program": "public static Node<int> GetLastPos(Node<int> Head)\n{\n    Node<int> Last = Head;\n    while (Last != null && Last.HasNext())\n    {\n        Last = Last.GetNext();\n    }\n    return Last;\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(2, new Node<int>(4, new Node<int>(6)));\n    Console.WriteLine(GetLastPos(Head).ToString());\n}",
         "given": "السلسلة `Head = [2,4,6]`، والاستدعاء `GetLastPos(Head)`.",
         "out": "6\n",
         "steps": [
@@ -3633,6 +3647,7 @@ const m03: ContentModule = {
        },
        "config": {
         "code": "public static void Append(Node<int> Head, int N)\n{\n    Node<int> Last = GetLastPos(Head);\n    Last.SetNext(new Node<int>(N));\n}",
+        "program": "public static void Append(Node<int> Head, int N)\n{\n    Node<int> Last = GetLastPos(Head);\n    Last.SetNext(new Node<int>(N));\n}\n\npublic static Node<int> GetLastPos(Node<int> Head)\n{\n    Node<int> Last = Head;\n    while (Last != null && Last.HasNext())\n    {\n        Last = Last.GetNext();\n    }\n    return Last;\n}\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(2, new Node<int>(4, new Node<int>(6)));\n    Append(Head, 8);\n    Console.WriteLine(Show(Head));\n}",
         "given": "السلسلة `Head = [2,4,6]`، والاستدعاء `Append(Head, 8)`.",
         "out": "[2,4,6,8]\n",
         "steps": [
@@ -4061,6 +4076,7 @@ const m03: ContentModule = {
        },
        "config": {
         "code": "public static void AddAfter(Node<int> Head, Node<int> Pos, int N)\n{\n    Node<int> NewNode = new Node<int>(N, Pos.GetNext());\n    Pos.SetNext(NewNode);\n}",
+        "program": "public static void AddAfter(Node<int> Head, Node<int> Pos, int N)\n{\n    Node<int> NewNode = new Node<int>(N, Pos.GetNext());\n    Pos.SetNext(NewNode);\n}\n\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(2, new Node<int>(4, new Node<int>(6)));\n    AddAfter(Head, Head, 3);\n    Console.WriteLine(Show(Head));\n}",
         "given": "السلسلة `Head = [2,4,6]`، والاستدعاء `AddAfter(Head, Head, 3)`.",
         "out": "[2,3,4,6]\n",
         "steps": [
@@ -4136,7 +4152,8 @@ const m03: ContentModule = {
          2,
          4,
          6
-        ]
+        ],
+        "program": "static void Main()\n{\n    Node<int> Head = new Node<int>(2, new Node<int>(4, new Node<int>(6)));\n    Node<int> p = Head;\n    // جرّب هنا العمليات التي نفّذتها في المختبر، ثم شغّل البرنامج.\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        Console.Write(Pos.GetValue() + \" \");\n        Pos = Pos.GetNext();\n    }\n    Console.WriteLine();\n}"
        },
        "fallback": {
         "text": "مختبر سلسلة الخلايا: نشاط تفاعلي تنفّذ فيه عمليات المبنى وترى الرسم يتغيّر."
@@ -4607,6 +4624,7 @@ const m03: ContentModule = {
        },
        "config": {
         "code": "public static int GetLength(Node<int> Head)\n{\n    if (Head == null)\n        return 0;\n    return 1 + GetLength(Head.GetNext());\n}",
+        "program": "public static int GetLength(Node<int> Head)\n{\n    if (Head == null)\n        return 0;\n    return 1 + GetLength(Head.GetNext());\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(13, new Node<int>(15, new Node<int>(17)));\n    Console.WriteLine(GetLength(Head));\n}",
         "given": "السلسلة `Head = [13,15,17]`، والاستدعاء `GetLength(Head)`.",
         "out": "3\n",
         "steps": [
@@ -4871,6 +4889,7 @@ const m03: ContentModule = {
        },
        "config": {
         "code": "public static Node<int> GetPos(Node<int> Head, int N)\n{\n    if (Head == null)\n        return null; // Not Found.\n    if (Head.GetValue() == N)\n        return Head;\n    return GetPos(Head.GetNext(), N);\n}",
+        "program": "public static Node<int> GetPos(Node<int> Head, int N)\n{\n    if (Head == null)\n        return null; // Not Found.\n    if (Head.GetValue() == N)\n        return Head;\n    return GetPos(Head.GetNext(), N);\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(13, new Node<int>(15, new Node<int>(17)));\n    Node<int> Found = GetPos(Head, 15);\n    Console.WriteLine(Found.GetValue());\n}",
         "given": "السلسلة `Head = [13,15,17]`، والاستدعاء `GetPos(Head, 15)`.",
         "out": "15\n",
         "steps": [
@@ -5115,6 +5134,7 @@ const m03: ContentModule = {
        },
        "config": {
         "code": "public static int Secret(Node<int> Head)\n{\n    int s = 0;\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        if (Pos.GetValue() % 2 == 0)\n            s += Pos.GetValue();\n        else\n            s -= Pos.GetValue();\n        Pos = Pos.GetNext();\n    }\n    return s;\n}",
+        "program": "public static int Secret(Node<int> Head)\n{\n    int s = 0;\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        if (Pos.GetValue() % 2 == 0)\n            s += Pos.GetValue();\n        else\n            s -= Pos.GetValue();\n        Pos = Pos.GetNext();\n    }\n    return s;\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(2, new Node<int>(7, new Node<int>(10, new Node<int>(1))));\n    Console.WriteLine(Secret(Head));\n}",
         "given": "السلسلة `Head = [2,7,10,1]`، والاستدعاء `Secret(Head)`.",
         "out": "4\n",
         "steps": [
@@ -5241,6 +5261,7 @@ const m03: ContentModule = {
        },
        "config": {
         "code": "public static bool What(Node<int> Head)\n{\n    if (Head == null)\n        return false;\n    int f = Head.GetValue();\n    Node<int> Pos = Head;\n    while (Pos.HasNext())\n    {\n        Pos = Pos.GetNext();\n    }\n    if (f == Pos.GetValue())\n        return true;\n    return false;\n}",
+        "program": "public static bool What(Node<int> Head)\n{\n    if (Head == null)\n        return false;\n    int f = Head.GetValue();\n    Node<int> Pos = Head;\n    while (Pos.HasNext())\n    {\n        Pos = Pos.GetNext();\n    }\n    if (f == Pos.GetValue())\n        return true;\n    return false;\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(2, new Node<int>(4, new Node<int>(2, new Node<int>(7, new Node<int>(5, new Node<int>(2))))));\n    Console.WriteLine(What(Head));\n}",
         "given": "القائمة `Head = [2,4,2,7,5,2]`، والاستدعاء `What(Head)`.",
         "out": "True\n",
         "steps": [
@@ -5364,6 +5385,7 @@ const m03: ContentModule = {
        },
        "config": {
         "code": "public static bool What1(Node<int> Head, int s)\n{\n    Node<int> Pos = Head;\n    int a, b;\n    while (Pos != null)\n    {\n        a = Pos.GetValue();\n        b = Pos.GetNext().GetValue();\n        if (a + b != s) return false;\n        Pos = Pos.GetNext().GetNext();\n    }\n    return true;\n}",
+        "program": "public static bool What1(Node<int> Head, int s)\n{\n    Node<int> Pos = Head;\n    int a, b;\n    while (Pos != null)\n    {\n        a = Pos.GetValue();\n        b = Pos.GetNext().GetValue();\n        if (a + b != s) return false;\n        Pos = Pos.GetNext().GetNext();\n    }\n    return true;\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(2, new Node<int>(3, new Node<int>(0, new Node<int>(5, new Node<int>(1, new Node<int>(4))))));\n    Console.WriteLine(What1(Head, 5));\n}",
         "given": "القائمة `Head = [2,3,0,5,1,4]`، والاستدعاء `What1(Head, 5)`.",
         "out": "True\n",
         "steps": [
@@ -5508,6 +5530,7 @@ const m03: ContentModule = {
        },
        "config": {
         "code": "public static void Thin(Node<int> Head)\n{\n    Node<int> Pos = Head;\n    while (Pos != null && Pos.HasNext())\n    {\n        Pos.SetNext(Pos.GetNext().GetNext());\n        Pos = Pos.GetNext();\n    }\n}",
+        "program": "public static void Thin(Node<int> Head)\n{\n    Node<int> Pos = Head;\n    while (Pos != null && Pos.HasNext())\n    {\n        Pos.SetNext(Pos.GetNext().GetNext());\n        Pos = Pos.GetNext();\n    }\n}\n\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(10, new Node<int>(20, new Node<int>(30, new Node<int>(40, new Node<int>(50)))));\n    Thin(Head);\n    Console.WriteLine(Show(Head));\n}",
         "given": "السلسلة `Head = [10,20,30,40,50]`، والاستدعاء `Thin(Head)`.",
         "out": "[10,30,50]\n",
         "steps": [
@@ -5647,6 +5670,7 @@ const m03: ContentModule = {
        },
        "config": {
         "code": "public static int Rec(Node<int> Pos)\n{\n    if (!Pos.HasNext())\n        return Pos.GetValue();\n    int m = Rec(Pos.GetNext());\n    if (Pos.GetValue() > m)\n        return Pos.GetValue();\n    return m;\n}",
+        "program": "public static int Rec(Node<int> Pos)\n{\n    if (!Pos.HasNext())\n        return Pos.GetValue();\n    int m = Rec(Pos.GetNext());\n    if (Pos.GetValue() > m)\n        return Pos.GetValue();\n    return m;\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(4, new Node<int>(9, new Node<int>(2, new Node<int>(7))));\n    Console.WriteLine(Rec(Head));\n}",
         "given": "السلسلة `Head = [4,9,2,7]`، والاستدعاء `Rec(Head)`.",
         "out": "9\n",
         "steps": [
@@ -5865,6 +5889,7 @@ const m03: ContentModule = {
        "config": {
         "trace": {
          "code": "public static void Change(Node<int> Head)\n{\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        if (Pos.GetValue() % 2 == 0)\n            Pos.SetValue(Pos.GetValue() / 2);\n        else\n            Pos.SetValue(Pos.GetValue() * 3);\n        Pos = Pos.GetNext();\n    }\n}",
+         "program": "public static void Change(Node<int> Head)\n{\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        if (Pos.GetValue() % 2 == 0)\n            Pos.SetValue(Pos.GetValue() / 2);\n        else\n            Pos.SetValue(Pos.GetValue() * 3);\n        Pos = Pos.GetNext();\n    }\n}\n\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(4, new Node<int>(5, new Node<int>(10, new Node<int>(1))));\n    Change(Head);\n    Console.WriteLine(Show(Head));\n}",
          "given": "السلسلة `Head = [4,5,10,1]`، والاستدعاء `Change(Head)`.",
          "out": "[2,15,5,3]\n",
          "steps": [
@@ -6141,6 +6166,7 @@ const m03: ContentModule = {
        "config": {
         "trace": {
          "code": "public static Node<int> Build(Node<int> Head)\n{\n    Node<int> Res = null;\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        Res = new Node<int>(Pos.GetValue(), Res);\n        Pos = Pos.GetNext();\n    }\n    return Res;\n}",
+         "program": "public static Node<int> Build(Node<int> Head)\n{\n    Node<int> Res = null;\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        Res = new Node<int>(Pos.GetValue(), Res);\n        Pos = Pos.GetNext();\n    }\n    return Res;\n}\n\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(13, new Node<int>(15, new Node<int>(17)));\n    Node<int> R = Build(Head);\n    Console.WriteLine(Show(R));\n}",
          "given": "السلسلة `Head = [13,15,17]`، والاستدعاء `Build(Head)`.",
          "out": "[17,15,13]\n",
          "steps": [
@@ -6405,6 +6431,7 @@ const m03: ContentModule = {
        "config": {
         "trace": {
          "code": "public static bool Check(Node<int> Head)\n{\n    Node<int> P = Head;\n    while (P != null)\n    {\n        Node<int> Q = P.GetNext();\n        while (Q != null)\n        {\n            if (P.GetValue() == Q.GetValue())\n                return true;\n            Q = Q.GetNext();\n        }\n        P = P.GetNext();\n    }\n    return false;\n}",
+         "program": "public static bool Check(Node<int> Head)\n{\n    Node<int> P = Head;\n    while (P != null)\n    {\n        Node<int> Q = P.GetNext();\n        while (Q != null)\n        {\n            if (P.GetValue() == Q.GetValue())\n                return true;\n            Q = Q.GetNext();\n        }\n        P = P.GetNext();\n    }\n    return false;\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(3, new Node<int>(8, new Node<int>(5, new Node<int>(8, new Node<int>(1)))));\n    Console.WriteLine(Check(Head));\n}",
          "given": "السلسلة `Head = [3,8,5,8,1]`، والاستدعاء `Check(Head)`.",
          "out": "True\n",
          "steps": [
@@ -6910,6 +6937,7 @@ const m03: ContentModule = {
        "config": {
         "trace": {
          "code": "public static int What1(Node<int> pos)\n{\n    if (pos.GetNext() == null) return 0;\n    else\n        return pos.GetNext().GetValue() + What1(pos.GetNext());\n}\npublic static bool What2(Node<int> pos)\n{\n    if (pos == null) return true ;\n    else\n    {\n        int x = What1(pos);\n        if (pos.GetValue() <= x)\n        {\n            Console.WriteLine (\"Node:\" + pos.GetValue());\n            return false && What2(pos.GetNext());\n        }\n        else\n            return true && What2(pos.GetNext());\n    }\n\n}",
+         "program": "public static int What1(Node<int> pos)\n{\n    if (pos.GetNext() == null) return 0;\n    else\n        return pos.GetNext().GetValue() + What1(pos.GetNext());\n}\npublic static bool What2(Node<int> pos)\n{\n    if (pos == null) return true ;\n    else\n    {\n        int x = What1(pos);\n        if (pos.GetValue() <= x)\n        {\n            Console.WriteLine (\"Node:\" + pos.GetValue());\n            return false && What2(pos.GetNext());\n        }\n        else\n            return true && What2(pos.GetNext());\n    }\n\n}\n\nstatic void Main()\n{\n    Node<int> Chain = new Node<int>(130, new Node<int>(65, new Node<int>(32, new Node<int>(16, new Node<int>(8, new Node<int>(5, new Node<int>(2)))))));\n    Console.WriteLine(What2(Chain));\n}",
          "given": "السلسلة `Chain = [130,65,32,16,8,5,2]`، والاستدعاء `What2(Chain)`. استدعاءات `What1` تُنفَّذ بلا خطوات خاصة بها: القيمة `x` هي ما تعيده.",
          "out": "True\n",
          "steps": [
@@ -7140,6 +7168,7 @@ const m03: ContentModule = {
        },
        "config": {
         "code": "public static int CountValue(Node<int> Head, int Num)\n{\n    int Count = 0;\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        if (Pos.GetValue() == Num)\n            Count++;\n        Pos = Pos.GetNext();\n    }\n    return Count;\n}",
+        "program": "public static int CountValue(Node<int> Head, int Num)\n{\n    int Count = 0;\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        if (Pos.GetValue() == Num)\n            Count++;\n        Pos = Pos.GetNext();\n    }\n    return Count;\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(4, new Node<int>(7, new Node<int>(4, new Node<int>(2))));\n    Console.WriteLine(CountValue(Head, 4));\n}",
         "given": "السلسلة `Head = [4,7,4,2]`، والاستدعاء `CountValue(Head, 4)`.",
         "out": "2\n",
         "steps": [
@@ -7423,6 +7452,7 @@ const m03: ContentModule = {
        },
        "config": {
         "code": "public static bool BeginsWith(Node<int> L1, Node<int> L2)\n{\n    Node<int> Pos1 = L1;\n    Node<int> Pos2 = L2;\n    while(Pos1 != null && Pos2 != null)\n    {\n        if (Pos1.GetValue() != Pos2.GetValue())\n            return false;\n        Pos1 = Pos1.GetNext();\n        Pos2 = Pos2.GetNext();\n    }\n    return Pos2 == null;\n}",
+        "program": "public static bool BeginsWith(Node<int> L1, Node<int> L2)\n{\n    Node<int> Pos1 = L1;\n    Node<int> Pos2 = L2;\n    while(Pos1 != null && Pos2 != null)\n    {\n        if (Pos1.GetValue() != Pos2.GetValue())\n            return false;\n        Pos1 = Pos1.GetNext();\n        Pos2 = Pos2.GetNext();\n    }\n    return Pos2 == null;\n}\n\nstatic void Main()\n{\n    Node<int> L1 = new Node<int>(2, new Node<int>(4, new Node<int>(6, new Node<int>(8))));\n    Node<int> L2 = new Node<int>(2, new Node<int>(4));\n    Console.WriteLine(BeginsWith(L1, L2));\n}",
         "given": "القائمتان `L1 = [2,4,6,8]` و `L2 = [2,4]`، والاستدعاء `BeginsWith(L1, L2)`.",
         "out": "True\n",
         "steps": [
@@ -7583,6 +7613,7 @@ const m03: ContentModule = {
        },
        "config": {
         "code": "public static bool IsFibonacci(Node<int> List)\n{\n    if (List == null || List.GetValue() != 0)\n        return false;\n    if (!List.HasNext())\n        return true;\n    if (List.GetNext().GetValue() != 1)\n        return false;\n    Node<int> Pos = List;\n    while (Pos.GetNext().HasNext())\n    {\n        Node<int> Second = Pos.GetNext();\n        Node<int> Third = Second.GetNext();\n        if (Third.GetValue() != Pos.GetValue() + Second.GetValue())\n            return false;\n        Pos = Second;\n    }\n    return true;\n}",
+        "program": "public static bool IsFibonacci(Node<int> List)\n{\n    if (List == null || List.GetValue() != 0)\n        return false;\n    if (!List.HasNext())\n        return true;\n    if (List.GetNext().GetValue() != 1)\n        return false;\n    Node<int> Pos = List;\n    while (Pos.GetNext().HasNext())\n    {\n        Node<int> Second = Pos.GetNext();\n        Node<int> Third = Second.GetNext();\n        if (Third.GetValue() != Pos.GetValue() + Second.GetValue())\n            return false;\n        Pos = Second;\n    }\n    return true;\n}\n\nstatic void Main()\n{\n    Node<int> List = new Node<int>(0, new Node<int>(1, new Node<int>(1, new Node<int>(2, new Node<int>(3)))));\n    Console.WriteLine(IsFibonacci(List));\n}",
         "given": "القائمة `List = [0,1,1,2,3]`، والاستدعاء `IsFibonacci(List)`.",
         "out": "True\n",
         "steps": [
@@ -7872,6 +7903,7 @@ const m03: ContentModule = {
        },
        "config": {
         "code": "public static Node<int> InsertSorted(Node<int> Head, int Num)\n{\n    if (Head == null || Num <= Head.GetValue())\n        return new Node<int>(Num, Head);\n    Node<int> Pos = Head;\n    while (Pos.HasNext() && Pos.GetNext().GetValue() < Num)\n        Pos = Pos.GetNext();\n    Pos.SetNext(new Node<int>(Num, Pos.GetNext()));\n    return Head;\n}",
+        "program": "public static Node<int> InsertSorted(Node<int> Head, int Num)\n{\n    if (Head == null || Num <= Head.GetValue())\n        return new Node<int>(Num, Head);\n    Node<int> Pos = Head;\n    while (Pos.HasNext() && Pos.GetNext().GetValue() < Num)\n        Pos = Pos.GetNext();\n    Pos.SetNext(new Node<int>(Num, Pos.GetNext()));\n    return Head;\n}\n\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(2, new Node<int>(5, new Node<int>(9, new Node<int>(12))));\n    Head = InsertSorted(Head, 7);\n    Console.WriteLine(Show(Head));\n}",
         "given": "السلسلة `Head = [2,5,9,12]`، والاستدعاء `Head = InsertSorted(Head, 7);`.",
         "out": "[2,5,7,9,12]\n",
         "steps": [
@@ -7904,6 +7936,7 @@ const m03: ContentModule = {
        },
        "config": {
         "code": "public static Node<int> InsertSorted(Node<int> Head, int Num)\n{\n    if (Head == null || Num <= Head.GetValue())\n        return new Node<int>(Num, Head);\n    Node<int> Pos = Head;\n    while (Pos.HasNext() && Pos.GetNext().GetValue() < Num)\n        Pos = Pos.GetNext();\n    Pos.SetNext(new Node<int>(Num, Pos.GetNext()));\n    return Head;\n}",
+        "program": "public static Node<int> InsertSorted(Node<int> Head, int Num)\n{\n    if (Head == null || Num <= Head.GetValue())\n        return new Node<int>(Num, Head);\n    Node<int> Pos = Head;\n    while (Pos.HasNext() && Pos.GetNext().GetValue() < Num)\n        Pos = Pos.GetNext();\n    Pos.SetNext(new Node<int>(Num, Pos.GetNext()));\n    return Head;\n}\n\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(2, new Node<int>(5, new Node<int>(9)));\n    Head = InsertSorted(Head, 1);\n    Console.WriteLine(Show(Head));\n}",
         "given": "السلسلة `Head = [2,5,9]`، والاستدعاء `Head = InsertSorted(Head, 1);`.",
         "out": "[1,2,5,9]\n",
         "steps": [
@@ -8146,6 +8179,7 @@ const m03: ContentModule = {
        },
        "config": {
         "code": "public static Node<int> Intersection(Node<int> Chain1, Node<int> Chain2)\n{\n    Node<int> Chain3 = null;\n    Node<int> Pos = Chain1;\n    while (Pos != null)\n    {\n        int x = Pos.GetValue();\n        if (Exists(Chain2, x) && !Exists(Chain3, x))\n            Chain3 = AddLast(Chain3, x);\n        Pos = Pos.GetNext();\n    }\n    return Chain3;\n}",
+        "program": "public static Node<int> Intersection(Node<int> Chain1, Node<int> Chain2)\n{\n    Node<int> Chain3 = null;\n    Node<int> Pos = Chain1;\n    while (Pos != null)\n    {\n        int x = Pos.GetValue();\n        if (Exists(Chain2, x) && !Exists(Chain3, x))\n            Chain3 = AddLast(Chain3, x);\n        Pos = Pos.GetNext();\n    }\n    return Chain3;\n}\n\npublic static bool Exists(Node<int> Chain, int Num)\n{\n    Node<int> Pos = Chain;\n    while (Pos != null)\n    {\n        if (Pos.GetValue() == Num)\n            return true;\n        Pos = Pos.GetNext();\n    }\n    return false;\n}\npublic static Node<int> AddLast(Node<int> Head, int Num)\n{\n    Node<int> NewNode = new Node<int>(Num);\n    if (Head == null)\n        return NewNode;\n    GetLastPos(Head).SetNext(NewNode);\n    return Head;\n}\npublic static Node<int> GetLastPos(Node<int> Head)\n{\n    Node<int> Last = Head;\n    while (Last != null && Last.HasNext())\n    {\n        Last = Last.GetNext();\n    }\n    return Last;\n}\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Chain1 = new Node<int>(7, new Node<int>(9, new Node<int>(12, new Node<int>(30))));\n    Node<int> Chain2 = new Node<int>(9, new Node<int>(10, new Node<int>(12, new Node<int>(17))));\n    Node<int> Result = Intersection(Chain1, Chain2);\n    Console.WriteLine(Show(Result));\n}",
         "given": "السلسلتان `Chain1 = [7,9,12,30]` و `Chain2 = [9,10,12,17]`، والاستدعاء `Intersection(Chain1, Chain2)`.",
         "out": "[9,12]\n",
         "steps": [
@@ -8193,6 +8227,7 @@ const m03: ContentModule = {
        },
        "config": {
         "code": "public static Node<int> Union(Node<int> Chain1, Node<int> Chain2)\n{\n    Node<int> Chain3 = null;\n    Node<int> Pos = Chain1;\n    while (Pos != null)\n    {\n        if (!Exists(Chain3, Pos.GetValue()))\n            Chain3 = AddLast(Chain3, Pos.GetValue());\n        Pos = Pos.GetNext();\n    }\n    Pos = Chain2;\n    while (Pos != null)\n    {\n        if (!Exists(Chain3, Pos.GetValue()))\n            Chain3 = AddLast(Chain3, Pos.GetValue());\n        Pos = Pos.GetNext();\n    }\n    return Chain3;\n}",
+        "program": "public static Node<int> Union(Node<int> Chain1, Node<int> Chain2)\n{\n    Node<int> Chain3 = null;\n    Node<int> Pos = Chain1;\n    while (Pos != null)\n    {\n        if (!Exists(Chain3, Pos.GetValue()))\n            Chain3 = AddLast(Chain3, Pos.GetValue());\n        Pos = Pos.GetNext();\n    }\n    Pos = Chain2;\n    while (Pos != null)\n    {\n        if (!Exists(Chain3, Pos.GetValue()))\n            Chain3 = AddLast(Chain3, Pos.GetValue());\n        Pos = Pos.GetNext();\n    }\n    return Chain3;\n}\n\npublic static bool Exists(Node<int> Chain, int Num)\n{\n    Node<int> Pos = Chain;\n    while (Pos != null)\n    {\n        if (Pos.GetValue() == Num)\n            return true;\n        Pos = Pos.GetNext();\n    }\n    return false;\n}\npublic static Node<int> AddLast(Node<int> Head, int Num)\n{\n    Node<int> NewNode = new Node<int>(Num);\n    if (Head == null)\n        return NewNode;\n    GetLastPos(Head).SetNext(NewNode);\n    return Head;\n}\npublic static Node<int> GetLastPos(Node<int> Head)\n{\n    Node<int> Last = Head;\n    while (Last != null && Last.HasNext())\n    {\n        Last = Last.GetNext();\n    }\n    return Last;\n}\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Chain1 = new Node<int>(7, new Node<int>(9, new Node<int>(12, new Node<int>(30))));\n    Node<int> Chain2 = new Node<int>(9, new Node<int>(10, new Node<int>(12, new Node<int>(17))));\n    Node<int> Result = Union(Chain1, Chain2);\n    Console.WriteLine(Show(Result));\n}",
         "given": "السلسلتان `Chain1 = [7,9,12,30]` و `Chain2 = [9,10,12,17]`، والاستدعاء `Union(Chain1, Chain2)`.",
         "out": "[7,9,12,30,10,17]\n",
         "steps": [
@@ -8465,6 +8500,7 @@ const m03: ContentModule = {
         ],
         "trace": {
          "code": "public static Node<int> GetMaxPos(Node<int> Head)\n{\n    Node<int> MaxPos = Head;\n    Node<int> Pos = Head.GetNext();\n    while (Pos != null)\n    {\n        if (Pos.GetValue() > MaxPos.GetValue())\n            MaxPos = Pos;\n        Pos = Pos.GetNext();\n    }\n    return MaxPos;\n}",
+         "program": "public static Node<int> GetMaxPos(Node<int> Head)\n{\n    Node<int> MaxPos = Head;\n    Node<int> Pos = Head.GetNext();\n    while (Pos != null)\n    {\n        if (Pos.GetValue() > MaxPos.GetValue())\n            MaxPos = Pos;\n        Pos = Pos.GetNext();\n    }\n    return MaxPos;\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(8, new Node<int>(21, new Node<int>(13)));\n    Node<int> Max = GetMaxPos(Head);\n    Console.WriteLine(Max.GetValue());\n}",
          "given": "السلسلة `Head = [8,21,13]`، والاستدعاء `GetMaxPos(Head)`.",
          "out": "21\n",
          "steps": [
@@ -8694,6 +8730,7 @@ const m03: ContentModule = {
         ],
         "trace": {
          "code": "public static bool CheckList(Node<int> L)\n{\n    Node<int> Pos = L;\n    while (Pos != null)\n    {\n        if (!Pos.HasNext() || !Pos.GetNext().HasNext())\n            return false;\n        int a = Pos.GetValue();\n        int b = Pos.GetNext().GetValue();\n        int c = Pos.GetNext().GetNext().GetValue();\n        if (a * a + b * b != c)\n            return false;\n        Pos = Pos.GetNext().GetNext().GetNext();\n    }\n    return true;\n}",
+         "program": "public static bool CheckList(Node<int> L)\n{\n    Node<int> Pos = L;\n    while (Pos != null)\n    {\n        if (!Pos.HasNext() || !Pos.GetNext().HasNext())\n            return false;\n        int a = Pos.GetValue();\n        int b = Pos.GetNext().GetValue();\n        int c = Pos.GetNext().GetNext().GetValue();\n        if (a * a + b * b != c)\n            return false;\n        Pos = Pos.GetNext().GetNext().GetNext();\n    }\n    return true;\n}\n\nstatic void Main()\n{\n    Node<int> L = new Node<int>(2, new Node<int>(3, new Node<int>(13, new Node<int>(1, new Node<int>(2, new Node<int>(5))))));\n    Console.WriteLine(CheckList(L));\n}",
          "given": "القائمة `L = [2,3,13,1,2,5]` (ثلاثيتان)، والاستدعاء `CheckList(L)`.",
          "out": "True\n",
          "steps": [
@@ -8962,6 +8999,7 @@ const m03: ContentModule = {
         ],
         "trace": {
          "code": "public static Node<int> DeleteAll(Node<int> Head, int Num)\n{\n    while (Head != null && Head.GetValue() == Num)\n        Head = Head.GetNext();\n    Node<int> Pos = Head;\n    while (Pos != null && Pos.HasNext())\n    {\n        if (Pos.GetNext().GetValue() == Num)\n            Pos.SetNext(Pos.GetNext().GetNext());\n        else\n            Pos = Pos.GetNext();\n    }\n    return Head;\n}",
+         "program": "public static Node<int> DeleteAll(Node<int> Head, int Num)\n{\n    while (Head != null && Head.GetValue() == Num)\n        Head = Head.GetNext();\n    Node<int> Pos = Head;\n    while (Pos != null && Pos.HasNext())\n    {\n        if (Pos.GetNext().GetValue() == Num)\n            Pos.SetNext(Pos.GetNext().GetNext());\n        else\n            Pos = Pos.GetNext();\n    }\n    return Head;\n}\n\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> Head = new Node<int>(4, new Node<int>(7, new Node<int>(4, new Node<int>(4, new Node<int>(2, new Node<int>(4))))));\n    Head = DeleteAll(Head, 4);\n    Console.WriteLine(Show(Head));\n}",
          "given": "السلسلة `Head = [4,7,4,4,2,4]`، والاستدعاء `Head = DeleteAll(Head, 4);`.",
          "out": "[7,2]\n",
          "steps": [
@@ -9258,6 +9296,7 @@ const m03: ContentModule = {
         ],
         "trace": {
          "code": "public static void RemoveEvenBetweenOdds(Node<int> L)\n{\n    Node<int> Pos = L;\n    while (Pos != null && Pos.HasNext() && Pos.GetNext().HasNext())\n    {\n        Node<int> Mid = Pos.GetNext();\n        Node<int> After = Mid.GetNext();\n        if (Pos.GetValue() % 2 != 0 && Mid.GetValue() % 2 == 0 && After.GetValue() % 2 != 0)\n            Pos.SetNext(After);\n        Pos = Pos.GetNext();\n    }\n}",
+         "program": "public static void RemoveEvenBetweenOdds(Node<int> L)\n{\n    Node<int> Pos = L;\n    while (Pos != null && Pos.HasNext() && Pos.GetNext().HasNext())\n    {\n        Node<int> Mid = Pos.GetNext();\n        Node<int> After = Mid.GetNext();\n        if (Pos.GetValue() % 2 != 0 && Mid.GetValue() % 2 == 0 && After.GetValue() % 2 != 0)\n            Pos.SetNext(After);\n        Pos = Pos.GetNext();\n    }\n}\n\npublic static string Show(Node<int> Head)\n{\n    string s = \"[\";\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        s += Pos.GetValue();\n        if (Pos.HasNext()) s += \",\";\n        Pos = Pos.GetNext();\n    }\n    return s + \"]\";\n}\n\nstatic void Main()\n{\n    Node<int> L = new Node<int>(5, new Node<int>(2, new Node<int>(9, new Node<int>(4, new Node<int>(7, new Node<int>(12, new Node<int>(14, new Node<int>(9))))))));\n    RemoveEvenBetweenOdds(L);\n    Console.WriteLine(Show(L));\n}",
          "given": "القائمة `L = [5,2,9,4,7,12,14,9]`، والاستدعاء `RemoveEvenBetweenOdds(L)`.",
          "out": "[5,9,7,12,14,9]\n",
          "steps": [
@@ -9530,6 +9569,7 @@ const m03: ContentModule = {
         ],
         "trace": {
          "code": "public static bool IsTripled(Node<int> Chain)\n{\n    int Length = GetLength(Chain);\n    if (Length % 3 != 0)\n        return false;\n    Node<int> Pos1 = Chain;\n    Node<int> Pos2 = Skip(Chain, Length / 3);\n    Node<int> Pos3 = Skip(Pos2, Length / 3);\n    while (Pos3 != null)\n    {\n        if (Pos1.GetValue() != Pos2.GetValue() || Pos2.GetValue() != Pos3.GetValue())\n            return false;\n        Pos1 = Pos1.GetNext();\n        Pos2 = Pos2.GetNext();\n        Pos3 = Pos3.GetNext();\n    }\n    return true;\n}\npublic static Node<int> Skip(Node<int> Pos, int k)\n{\n    for (int i = 0; i < k; i++)\n        Pos = Pos.GetNext();\n    return Pos;\n}",
+         "program": "public static bool IsTripled(Node<int> Chain)\n{\n    int Length = GetLength(Chain);\n    if (Length % 3 != 0)\n        return false;\n    Node<int> Pos1 = Chain;\n    Node<int> Pos2 = Skip(Chain, Length / 3);\n    Node<int> Pos3 = Skip(Pos2, Length / 3);\n    while (Pos3 != null)\n    {\n        if (Pos1.GetValue() != Pos2.GetValue() || Pos2.GetValue() != Pos3.GetValue())\n            return false;\n        Pos1 = Pos1.GetNext();\n        Pos2 = Pos2.GetNext();\n        Pos3 = Pos3.GetNext();\n    }\n    return true;\n}\npublic static Node<int> Skip(Node<int> Pos, int k)\n{\n    for (int i = 0; i < k; i++)\n        Pos = Pos.GetNext();\n    return Pos;\n}\n\npublic static int GetLength(Node<int> Head)\n{\n    if (Head == null)\n        return 0;\n    return 1 + GetLength(Head.GetNext());\n}\n\nstatic void Main()\n{\n    Node<int> Chain = new Node<int>(2, new Node<int>(5, new Node<int>(2, new Node<int>(5, new Node<int>(2, new Node<int>(5))))));\n    Console.WriteLine(IsTripled(Chain));\n}",
          "given": "السلسلة `Chain = [2,5,2,5,2,5]` (طولها 6، وكل ثلث فيه خليتان)، والاستدعاء `IsTripled(Chain)`. العمليتان `GetLength` و `Skip` تُنفَّذان بلا خطوات خاصة بهما.",
          "out": "True\n",
          "steps": [

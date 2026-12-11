@@ -5,7 +5,7 @@ import type { CodeRunAccess } from "../run/runClient";
 import { runnableList } from "../run/runAccess";
 import { traceList, traceSteps, type TraceState } from "../run/traceClient";
 import { solveList, solveRun, solveCheck, solveSolution, type SolveView } from "../run/solveClient";
-import { useCSharpOpener, type BookExample } from "../../studentTools/csharpEditorHandoff";
+import { editorProgram, useCSharpOpener, type BookExample } from "../../studentTools/csharpEditorHandoff";
 import { useRuntimeOpener } from "../../studentTools/runtimeEditorHandoff";
 
 // 899371 P1 (docs/enterprise-899371-learning-plan.md §13) — the C# program panel of the Reader's `code` block, loaded LAZILY by
@@ -74,7 +74,8 @@ const COPIED = "تم نسخ الكود";
 const COPY_FAILED = "تعذّر النسخ، حدّد الكود وانسخه يدويًا";
 
 /** `place` (V27a): the example's page and block — «افتح في محرر C#» hands a copy of its program to the tool bar's C# editor, while the
- *  page's tool bar offers one that runs (csharpEditorHandoff.ts). */
+ *  page's tool bar offers one that runs (csharpEditorHandoff.ts). CS-B1: the copy is a program the editor can run — an example printed
+ *  as bare statements arrives inside `static void Main()` (`editorProgram`); the code shown and copied here stays as printed. */
 export default function CSharpCodePanel({ code, run, place }: { code: string; run?: CodeRunTarget; place?: BookExample }) {
   const openInEditor = useCSharpOpener();
   // RT2 — «حلّل زمن التشغيل»: in the chapter «تحليل نجاعة الألغوريثمات», while the book's tool bar offers «محرّر زمن التشغيل»
@@ -109,7 +110,7 @@ export default function CSharpCodePanel({ code, run, place }: { code: string; ru
         {runnable && run && <button type="button" className="learning-reader-code-copy learning-reader-code-try" aria-expanded={trying} aria-controls={trying ? panelId : undefined} onClick={() => setTrying(t => !t)}>{trying ? "إغلاق التجربة" : "جرّب الكود"}</button>}
         {solve && run && <button type="button" className="learning-reader-code-copy learning-reader-code-solve" aria-expanded={solving} aria-controls={solving ? solvePanelId : undefined} onClick={() => setSolving(v => !v)}>{solving ? "إغلاق المحرر" : "حلّ وافحص"}</button>}
         {traceState && run && <button type="button" className="learning-reader-code-copy learning-reader-code-trace" aria-expanded={watching} aria-controls={watching ? tracePanelId : undefined} title={traceState === "answer-first" ? "بعد أن تجيب عن التمرين" : undefined} onClick={() => setWatching(w => !w)}>{watching ? "إغلاق التنفيذ" : "شاهد التنفيذ خطوة بخطوة"}</button>}
-        {openInEditor && place && <button type="button" className="learning-reader-code-copy learning-reader-code-editor" onClick={() => openInEditor({ source: code, example: place })}
+        {openInEditor && place && <button type="button" className="learning-reader-code-copy learning-reader-code-editor" onClick={() => openInEditor({ source: editorProgram(code), example: place })}
           title="يفتح نسخة من هذا المثال في محرر C# بصندوق الأدوات، حيث «تشغيل مرئي» وجدول التتبّع">افتح في محرر C#</button>}
         {analyseRuntime && <button type="button" className="learning-reader-code-copy learning-reader-code-runtime" onClick={() => analyseRuntime(code)}
           title="يفتح نسخة من هذا المثال في «محرّر زمن التشغيل» بصندوق الأدوات: عدّ العمليات في كل سطر، دالّة زمن التشغيل ودرجة النجاعة">حلّل زمن التشغيل</button>}

@@ -4,6 +4,7 @@ import type { LearningActivityProps } from "./engine";
 import { readDsSolution } from "./ds";
 import { Marked, Spans } from "./DsDraw";
 import DsTraceView from "./DsTraceView";
+import TraceToEditor from "./TraceToEditor";
 
 /**
  * DS-A3 (docs/enterprise-data-structures-course.md) — `guided / ds-solution / v1`: the solution of a homework question.
@@ -55,6 +56,8 @@ export default function DsSolutionActivity({ block, emit }: LearningActivityProp
             <section aria-label="تتبّع الحل">
               <h4 className="learning-trace-heading">تتبّع الحل خطوة بخطوة</h4>
               <DsTraceView cfg={cfg.trace} epoch={opened} />
+              {/* CS-B2: the solution's whole program opens in the tool bar's C# editor; this window closes, so the editor is in reach */}
+              <TraceToEditor source={cfg.trace.program} stdin={cfg.trace.stdin} onOpen={() => { setOpened(0); emit({ type: "interaction", activityId: block.id, name: "open-editor" }); }} />
             </section>
           )}
           {block.explanation && <p className="learning-ds-solution-note">{block.explanation}</p>}
