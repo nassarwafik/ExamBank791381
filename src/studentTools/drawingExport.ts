@@ -34,7 +34,10 @@ export function svgMarkup(svg: SVGSVGElement, background: string): { markup: str
   for (const a of ["role", "aria-label", "style"]) clone.removeAttribute(a);
   const ns = "http://www.w3.org/2000/svg";
   const bg = document.createElementNS(ns, "rect");
-  for (const [k, v] of [["x", "0"], ["y", "0"], ["width", String(width)], ["height", String(height)], ["fill", background]]) bg.setAttribute(k, v);
+  // the background begins where the DRAWING does: a viewBox seldom begins at (0, 0) (a machine's begins at its leftmost and topmost
+  // marks), and a rectangle from (0, 0) would cover a part of the picture only, the rest left transparent
+  const from0 = !(box && box.width && box.height);
+  for (const [k, v] of [["x", String(from0 ? 0 : box.x)], ["y", String(from0 ? 0 : box.y)], ["width", String(from0 ? width : box.width)], ["height", String(from0 ? height : box.height)], ["fill", background]]) bg.setAttribute(k, v);
   clone.insertBefore(bg, clone.firstChild);
   const words = svg.getAttribute("aria-label");
   if (words) { const t = document.createElementNS(ns, "title"); t.textContent = words; clone.insertBefore(t, clone.firstChild); }
