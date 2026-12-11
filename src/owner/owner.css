@@ -194,6 +194,9 @@
 /* Tadris+ P10-K — a reserved capability: not a choice (no route enforces it yet); its reason under the label */
 .eb-owner-check.is-reserved { color: var(--eb-muted); }
 .eb-owner-reserved { display: block; color: var(--eb-muted); font-size: var(--eb-fs-12); margin-inline-start: var(--eb-space-5); }
+/* PS1 — a paid service: the same warning pair the trial badge uses (already measured), on the note under its box. */
+.eb-chip.is-warn { background: var(--eb-warn-bg); color: var(--eb-warn-tx); }
+.eb-owner-paid { border-color: var(--eb-warn); }
 
 /* ── UX-O1 (docs/enterprise-ux-owner-console-o1.md) — «نظرة عامة», the teachers table and the phone section bar. Tokens only. ── */
 .eb-owner-primary {

@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { IconWarning } from "../icons";
 import Stepper from "../ui/Stepper";
 import { currentAccessOf, TRIAL_DAY_OPTIONS, type AccessCapability, type AccessHistoryEntry, type AccessPreset, type ManagedTeacher, type TeacherDraft } from "./ownerApi";
-import { grantsAndDenies, settleReserved } from "./teacherShared";   // Tadris+ P10-K
+import { grantsAndDenies, settleReserved, withCapability, withoutCapability, paidCapabilities, paidLabel, PAID_HINT, PAID_NOT_ENFORCED } from "./teacherShared";   // Tadris+ P10-K; PS1
 
 /**
  * Tadris+ P4-B2 — «إضافة معلم» as a guided wizard (replaces the single form of P2-A2b; same fields, same rules, same request):
@@ -12,6 +12,9 @@ import { grantsAndDenies, settleReserved } from "./teacherShared";   // Tadris+ 
  *   2. بيانات إضافية   full name, email, phone, subjects, administrative notes (all optional);
  *   3. الصلاحيات       a preset, OR «نسخ من معلم»: the source teacher's CURRENT access as the server re-validated it (preset +
  *                      individual changes), OR later (only while enforcement is off — otherwise a choice is required);
+ *                      PS1 (docs/enterprise-paid-services-ps1.md): «الخدمات المدفوعة» — each service whose use the platform pays
+ *                      for (the registry's `paid` capabilities) is its own switch here, starting as the preset / the copy has it;
+ *                      a switch the owner changes is sent as a grant or a deny against the preset. The server decides, as always.
  *   4. المراجعة        everything at a glance, then «إنشاء الحساب وإصدار رابط الدعوة».
  * The server validates everything again (the copy is saved like any assignment); its refusal is shown by the caller as worded.
  */
@@ -44,6 +47,8 @@ export default function TeacherWizard({ initialTrial = false, token, busy, prese
   const [sourceId, setSourceId] = useState("");
   const [source, setSource] = useState<{ id: string; entry: AccessHistoryEntry } | null>(null);
   const [loadingSource, setLoadingSource] = useState(false);
+  // PS1 — the owner's own choice for a paid service of this new account (id → allowed); what is not here follows the preset / the copy.
+  const [paidEdit, setPaidEdit] = useState<Record<string, boolean>>({});
   const [error, setError] = useState("");
   const heading = useRef<HTMLHeadingElement>(null);
   const first = useRef(true);
@@ -54,12 +59,21 @@ export default function TeacherWizard({ initialTrial = false, token, busy, prese
   const copyable = teachers.filter(t => t.access);
   const sourceTeacher = copyable.find(t => t.accountId === sourceId);
   const copied = source && source.id === sourceId ? source.entry : null;
-  const accessCaps: string[] | null = copied ? copied.capabilities : chosenPreset ? chosenPreset.capabilities : null;
+  // The preset the new access is expressed against, and the set it starts from (P10-K: a copy's reserved entries follow the preset).
+  const copiedPreset = copied && copied.preset ? presets.find(x => x.id === copied.preset!.id && x.version === copied.preset!.version) : undefined;
+  const basePreset = copied ? copiedPreset : chosenPreset;
+  const startSet: Set<string> | null = copied ? (copiedPreset ? settleReserved(new Set(copied.capabilities), copiedPreset.capabilities, capabilities) : null) : chosenPreset ? new Set(chosenPreset.capabilities) : null;
+  // PS1 — the paid services, each the owner's own choice here. Turning one on or off follows the dependency rules of the editor.
+  const paid = paidCapabilities(capabilities);
+  const chosenSet: Set<string> | null = startSet && Object.entries(paidEdit).reduce((set, [id, on]) => (on ? withCapability(set, id, capabilities) : withoutCapability(set, id, capabilities)), startSet);
+  const paidChanged = Boolean(startSet && chosenSet && paid.some(c => startSet.has(c.id) !== chosenSet.has(c.id)));
+  const accessCaps: string[] | null = paidChanged && chosenSet ? [...chosenSet] : copied ? copied.capabilities : chosenPreset ? chosenPreset.capabilities : null;
   const index = STEPS.findIndex(s => s.id === step);
 
   async function pickSource(id: string) {
     setSourceId(id);
     setSource(null);
+    setPaidEdit({});
     setError("");
     if (!id) return;
     setPresetChoice("");
@@ -88,12 +102,17 @@ export default function TeacherWizard({ initialTrial = false, token, busy, prese
       subjects: subjects.split(/[,،]/).map(s => s.trim()).filter(Boolean), notes: notes.trim(),
       ...(trial ? { trialDays } : {})
     };
+    // PS1 — a paid service the owner switched here is sent as a grant or a deny against the preset, with a note for the record.
+    const paidNote = paidChanged ? "الخدمات المدفوعة عند الإنشاء" : "";
     if (copied && copied.preset && sourceTeacher) {
       // Tadris+ P10-K — the source's reserved entries are not carried: a reserved capability follows the preset (the server refuses
       // a new teacher's reserved grant or deny). Everything else is copied exactly.
-      const p = presets.find(x => x.id === copied.preset!.id && x.version === copied.preset!.version);
-      const lists = p ? grantsAndDenies(p.capabilities, settleReserved(new Set(copied.capabilities), p.capabilities, capabilities)) : { grants: [...copied.grants], denies: [...copied.denies] };
-      return { ...base, presetId: copied.preset.id, presetVersion: copied.preset.version, grants: lists.grants, denies: lists.denies, accessReason: "نسخ من " + sourceTeacher.username, ...(Array.isArray(copied.courses) ? { courses: [...copied.courses] } : {}) };
+      const lists = copiedPreset && chosenSet ? grantsAndDenies(copiedPreset.capabilities, chosenSet) : { grants: [...copied.grants], denies: [...copied.denies] };
+      return { ...base, presetId: copied.preset.id, presetVersion: copied.preset.version, grants: lists.grants, denies: lists.denies, accessReason: "نسخ من " + sourceTeacher.username + (paidNote ? " · " + paidNote : ""), ...(Array.isArray(copied.courses) ? { courses: [...copied.courses] } : {}) };
+    }
+    if (chosenPreset && chosenSet && paidChanged) {
+      const lists = grantsAndDenies(chosenPreset.capabilities, chosenSet);
+      return { ...base, presetId: chosenPreset.id, presetVersion: chosenPreset.version, grants: lists.grants, denies: lists.denies, accessReason: paidNote };
     }
     if (chosenPreset) return { ...base, presetId: chosenPreset.id, presetVersion: chosenPreset.version };
     return base;
@@ -109,8 +128,10 @@ export default function TeacherWizard({ initialTrial = false, token, busy, prese
 
   const presetName = (p: { id: string; version: number } | null) => (p ? presets.find(x => x.id === p.id && x.version === p.version)?.label || p.id : "—");
   const accessSummary = copied
-    ? "نسخة من صلاحيات " + (sourceTeacher ? sourceTeacher.displayName : "") + ": " + presetName(copied.preset) + (copied.grants.length || copied.denies.length ? " (+" + copied.grants.length + " / −" + copied.denies.length + ")" : "") + (Array.isArray(copied.courses) ? " · " + copied.courses.length + " مقرر فقط" : "")
-    : chosenPreset ? chosenPreset.label : "لاحقًا (بلا صلاحيات حتى تختار)";
+    ? "نسخة من صلاحيات " + (sourceTeacher ? sourceTeacher.displayName : "") + ": " + presetName(copied.preset) + (copied.grants.length || copied.denies.length ? " (+" + copied.grants.length + " / −" + copied.denies.length + ")" : "") + (Array.isArray(copied.courses) ? " · " + copied.courses.length + " مقرر فقط" : "") + (paidChanged ? " (مع تعديل الخدمات المدفوعة)" : "")
+    : chosenPreset ? chosenPreset.label + (paidChanged ? " (مع تعديل الخدمات المدفوعة)" : "") : "لاحقًا (بلا صلاحيات حتى تختار)";
+  const paidAllowed = chosenSet ? paid.filter(c => chosenSet.has(c.id)) : [];
+  const paidRefused = chosenSet ? paid.filter(c => !chosenSet.has(c.id)) : [];
 
   return (
     <form className="auth-form eb-owner-create eb-owner-wizard" onSubmit={submit} noValidate aria-label={trial ? "معلم تجريبي جديد" : "إضافة معلم"}>
@@ -179,7 +200,7 @@ export default function TeacherWizard({ initialTrial = false, token, busy, prese
           {offered.length > 0 ? (
             <label className="auth-field"><span>{presetRequired ? "حزمة الصلاحيات" : "حزمة الصلاحيات (اختياري)"}</span>
               <div className="auth-input">
-                <select value={presetChoice} onChange={e => { setPresetChoice(e.target.value); if (e.target.value) { setSourceId(""); setSource(null); setError(""); } }}>
+                <select value={presetChoice} onChange={e => { setPresetChoice(e.target.value); setPaidEdit({}); if (e.target.value) { setSourceId(""); setSource(null); setError(""); } }}>
                   <option value="">{presetRequired ? "اختر حزمة…" : "لاحقًا (بلا صلاحيات حتى تختار)"}</option>
                   {offered.map(p => <option key={presetKey(p)} value={presetKey(p)}>{p.label}</option>)}
                 </select>
@@ -198,6 +219,22 @@ export default function TeacherWizard({ initialTrial = false, token, busy, prese
           )}
           {loadingSource && <p className="eb-owner-hint" role="status">جارٍ قراءة صلاحيات المعلم المختار…</p>}
           {accessCaps && <AccessPreview caps={accessCaps} capabilities={capabilities} />}
+          {chosenSet && basePreset && paid.length > 0 && (
+            <fieldset className="eb-owner-cap-group eb-owner-paid">
+              <legend>الخدمات المدفوعة <small>({paidAllowed.length}/{paid.length} مسموحة)</small></legend>
+              <p className="eb-owner-hint">{PAID_HINT}</p>
+              {paid.map(c => (
+                <Fragment key={c.id}>
+                  <label className="eb-owner-check">
+                    <input type="checkbox" checked={chosenSet.has(c.id)} aria-describedby={"paid-" + c.id} onChange={e => setPaidEdit(now => ({ ...now, [c.id]: e.target.checked }))} />
+                    <span>{paidLabel(c)}{!basePreset.capabilities.includes(c.id) && <small> (ليست في الحزمة)</small>}</span>
+                  </label>
+                  <small id={"paid-" + c.id} className="eb-owner-reserved">{c.paidNote}</small>
+                </Fragment>
+              ))}
+              {!presetRequired && <p className="eb-owner-hint" role="note">{PAID_NOT_ENFORCED}</p>}
+            </fieldset>
+          )}
           <p className="eb-owner-hint">يمكنك بعد الإنشاء تعديل الصلاحيات واحدة واحدة من صفحة المعلم.</p>
         </div>
       )}
@@ -212,6 +249,7 @@ export default function TeacherWizard({ initialTrial = false, token, busy, prese
           {phone.trim() && <div><dt>الهاتف</dt><dd><bdi dir="ltr">{phone.trim()}</bdi></dd></div>}
           {subjects.trim() && <div><dt>المواد</dt><dd>{subjects.trim()}</dd></div>}
           <div><dt>الصلاحيات</dt><dd>{accessSummary}</dd></div>
+          {chosenSet && paid.length > 0 && <div><dt>الخدمات المدفوعة</dt><dd>{"مسموحة: " + (paidAllowed.map(c => c.label).join("، ") || "لا شيء") + " · ممنوعة: " + (paidRefused.map(c => c.label).join("، ") || "لا شيء")}</dd></div>}
         </dl></section>
       )}
 

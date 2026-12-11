@@ -110,5 +110,12 @@ export function settleReserved(chosen: ReadonlySet<string>, presetCapabilities: 
   return out;
 }
 
+/** PS1 (docs/enterprise-paid-services-ps1.md) — the services whose use the platform pays for (an AI provider is called), as the
+ *  server's registry marks them: the choices the owner is shown by name when a teacher's account is opened. */
+export const paidCapabilities = (caps: AccessCapability[]): AccessCapability[] => caps.filter(c => c.paid && !c.ownerOnly && !c.reserved);
+export const paidLabel = (c: AccessCapability): string => c.moduleLabel + " — " + c.label;
+export const PAID_HINT = "كل استعمال لهذه الخدمات يكلّف المنصة: يُستدعى فيه مزوّد ذكاء اصطناعي مدفوع. اختر ما يُسمح به لهذا المعلم.";
+export const PAID_NOT_ENFORCED = "وضع الصلاحيات الآن ليس «تطبيق»: يُحفَظ اختيارك مع الحساب، ولا يُمنع المعلم فعليًا إلا بعد تشغيل «تطبيق» من صفحة وضع الصلاحيات.";
+
 /** Who made a revision, for the owner: their own changes, or the id as stored. */
 export const actorLabel = (createdBy: string): string => (createdBy.startsWith("owner:") ? "المالك" : createdBy || "—");

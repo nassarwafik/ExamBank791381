@@ -130,12 +130,25 @@ const RESERVED = Object.freeze({
   "reports.export.use": "التصدير يُبنى في المتصفح من تقرير يراه المعلم أصلًا: «لوحات التقارير»."
 });
 
+// PS1 (owner decision 2026-12-11: «كل الخدمات التي تتطلب خدمة API مدفوعة … لكي يكون للمالك الإمكانية من منعها من المعلمين أو السماح
+// بها», docs/enterprise-paid-services-ps1.md) — PAID: a capability whose route calls a provider the platform pays per use (today: the
+// AI providers). The Owner Console names these «خدمة مدفوعة» with this note, and offers each one as its own choice when a teacher's
+// account is opened. The flag changes NO decision: who holds a capability is the preset and the owner's grants and denies, as before.
+// The static guard api/tests/paid-services-ps1.test.js holds both directions: a teacher route that reaches a paid provider asks a
+// capability listed here, and a capability listed here is asked by such a route. A new paid route enters this list in its own phase.
+const PAID = Object.freeze({
+  "examBank.import.use": "تحليل الملف أو الرابط المستورد إلى أسئلة يجري بالذكاء الاصطناعي.",
+  "examBuilder.ai.use": "تأليف الأسئلة والامتحانات والسيناريوهات وإصلاحها، توليد صور الأسئلة، واقتراح مخطط العلامات — كلها بالذكاء الاصطناعي.",
+  "reports.ai.use": "تحليل نتائج الطلاب وكتابة ملخصاتها بالذكاء الاصطناعي."
+});
+
 const NAME_RE = /^[a-z][A-Za-z]*\.[a-z][A-Za-z]*\.[a-z][A-Za-z]*$/;
 
 const CAPABILITIES = Object.freeze(LIST.map(([id, label, requires = []]) => {
   const module = id.split(".")[0];
   const reserved = Object.prototype.hasOwnProperty.call(RESERVED, id);
-  return Object.freeze({ id, module, moduleLabel: MODULE_LABEL[module], label, ownerOnly: module === "platform", requires: Object.freeze([...requires]), reserved, reservedNote: reserved ? RESERVED[id] : "" });
+  const paid = Object.prototype.hasOwnProperty.call(PAID, id);
+  return Object.freeze({ id, module, moduleLabel: MODULE_LABEL[module], label, ownerOnly: module === "platform", requires: Object.freeze([...requires]), reserved, reservedNote: reserved ? RESERVED[id] : "", paid, paidNote: paid ? PAID[id] : "" });
 }));
 const BY_ID = new Map(CAPABILITIES.map(c => [c.id, c]));
 
@@ -158,6 +171,10 @@ function unmetDependencies(set) {
 }
 
 const isReserved = id => Boolean(BY_ID.get(id) && BY_ID.get(id).reserved);
+/** PS1 — whether using the capability costs the platform money (a paid provider is called). */
+const isPaid = id => Boolean(BY_ID.get(id) && BY_ID.get(id).paid);
+/** PS1 — the paid capabilities a teacher may hold, in registry order. */
+const PAID_CAPABILITIES = Object.freeze(CAPABILITIES.filter(c => c.paid).map(c => c.id));
 
 /**
  * Tadris+ P10-K — the reserved entries a SAVE would add by the owner's own choice (empty = acceptable):
@@ -175,4 +192,4 @@ function reservedAdditions({ grants = [], denies = [] }, parent, effective) {
   ];
 }
 
-module.exports = { CAPABILITIES, TEACHER_CAPABILITIES, MODULE_LABEL, NAME_RE, RESERVED, isCapability, capability, isOwnerOnly, isReserved, reservedAdditions, unmetDependencies };
+module.exports = { CAPABILITIES, TEACHER_CAPABILITIES, MODULE_LABEL, NAME_RE, RESERVED, PAID, PAID_CAPABILITIES, isCapability, capability, isOwnerOnly, isReserved, isPaid, reservedAdditions, unmetDependencies };

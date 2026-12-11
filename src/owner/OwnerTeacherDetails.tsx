@@ -454,10 +454,12 @@ function AccessEditor({ teacher, catalog, history, effective, labels, busy, onSa
                     <Fragment key={c.id}>
                       <label className={"eb-owner-check" + (c.reserved ? " is-reserved" : "")}>
                         {/* Tadris+ P10-K — a reserved capability is not a choice: no route enforces it, so its box follows the preset */}
-                        <input type="checkbox" checked={chosen.has(c.id)} disabled={c.reserved} aria-describedby={c.reserved ? "reserved-" + c.id : undefined} onChange={e => setChosen(s => (e.target.checked ? withCapability(s, c.id, catalog.capabilities) : withoutCapability(s, c.id, catalog.capabilities)))} />
+                        <input type="checkbox" checked={chosen.has(c.id)} disabled={c.reserved} aria-describedby={c.reserved ? "reserved-" + c.id : c.paid ? "paid-" + c.id : undefined} onChange={e => setChosen(s => (e.target.checked ? withCapability(s, c.id, catalog.capabilities) : withoutCapability(s, c.id, catalog.capabilities)))} />
                         <span>{c.label}</span>
                       </label>
                       {c.reserved && <small id={"reserved-" + c.id} className="eb-owner-reserved"><span className="eb-chip is-muted">محجوزة</span> لا تُطبَّق بعد. {c.reservedNote}</small>}
+                      {/* PS1 — a paid service is named as one, with what is paid for (the box itself works as every other) */}
+                      {c.paid && !c.reserved && <small id={"paid-" + c.id} className="eb-owner-reserved eb-owner-paid-note"><span className="eb-chip is-warn">خدمة مدفوعة</span> {c.paidNote}</small>}
                     </Fragment>
                   ))}
                 </fieldset>

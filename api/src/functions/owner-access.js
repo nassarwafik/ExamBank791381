@@ -49,7 +49,7 @@ const { findLearningCourse } = require("../lib/learning-materials-registry");
 
 const reply = (status, body, extra = {}) => ({ status, headers: { ...NO_STORE, ...extra }, jsonBody: body });
 
-const publicCapabilities = () => CAPABILITIES.map(c => ({ id: c.id, module: c.module, moduleLabel: c.moduleLabel, label: c.label, ownerOnly: c.ownerOnly, requires: [...c.requires], reserved: c.reserved, reservedNote: c.reservedNote }));   // P10-K: reserved
+const publicCapabilities = () => CAPABILITIES.map(c => ({ id: c.id, module: c.module, moduleLabel: c.moduleLabel, label: c.label, ownerOnly: c.ownerOnly, requires: [...c.requires], reserved: c.reserved, reservedNote: c.reservedNote, paid: c.paid, paidNote: c.paidNote }));   // P10-K: reserved; PS1: paid
 const publicPresets = () => PRESETS.map(p => ({ id: p.id, version: p.version, label: p.label, description: p.description, capabilities: [...p.capabilities], current: isCurrentPreset(p) }));   // P5-B4: `current`
 
 /** A query parameter (Azure Functions `request.query`, or parsed from the URL). */
