@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import AutomatonDesignActivity from "../src/learning/activities/AutomatonDesignActivity";
 import MachineDesignActivity from "../src/learning/activities/MachineDesignActivity";
+import AutomatonTraceActivity from "../src/learning/activities/AutomatonTraceActivity";
 import CourseToolDock from "../src/studentTools/CourseToolDock";
 import type { SimulationBlock } from "../src/learning/content/types";
 import "../src/design-tokens.css";
@@ -35,6 +36,19 @@ const tmBlock: SimulationBlock = {
   capabilities: { fullscreen: true, reset: true, interactive: true },
   config: { task: { intro: "صمّم آلة تورنغ تحسب f(x) = x + 2.", machine: "TM", alphabet: ["1"], maxStates: 8, mode: "compute", leftEnd: true, maxLength: 10, examples: { compute: [{ word: "111", answer: "11111" }] } } },
 };
+// AUTO-B1 (§35) — a SIMULATOR of the book («تتبّع الآلة خطوة بخطوة») on the same page: a non-deterministic automaton («تنتهي بـ ab») with its
+// example words, and a Turing machine — under each, «افتح في مختبر الآلات» while the tool bar's lab allows its kind
+const simBlock: SimulationBlock = {
+  id: "sim-1", type: "simulation", origin: "teacher-enrichment", simulationType: "automaton-trace", version: 1, title: "تتبّع الآلة خطوة بخطوة",
+  capabilities: { fullscreen: true, reset: true, interactive: true },
+  config: { automaton: { kind: "NFA", states: ["q0", "q1", "q2"], alphabet: ["a", "b"], start: "q0", accept: ["q2"], transitions: [["q0", "a", "q0"], ["q0", "b", "q0"], ["q0", "a", "q1"], ["q1", "b", "q2"]] }, words: ["ab", "aab", "ba", ""], word: "ab" },
+};
+const simTmBlock: SimulationBlock = {
+  id: "sim-2", type: "simulation", origin: "teacher-enrichment", simulationType: "automaton-trace", version: 1, title: "تتبّع آلة تورنغ",
+  capabilities: { fullscreen: true, reset: true, interactive: true },
+  config: { automaton: { kind: "TM", states: ["q0", "q1", "qa"], alphabet: ["a"], start: "q0", accept: ["qa"], blank: "∆", leftEnd: "├",
+    transitions: [{ from: "q0", read: "a", write: "a", move: "R", to: "q1" }, { from: "q1", read: "a", write: "a", move: "R", to: "q0" }, { from: "q0", read: "∆", write: "∆", move: "L", to: "qa" }] }, words: ["aa", "a"], word: "aa" },
+};
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <article style={{ maxWidth: 760, margin: "0 auto", padding: 16, lineHeight: 1.8 }}>
@@ -44,6 +58,9 @@ createRoot(document.getElementById("root")!).render(
       <section data-testid="machine-design"><MachineDesignActivity block={pdaBlock} courseId="899271" reducedMotion fullscreen={false} commands={{ reset: 0, replay: 0 }} emit={() => {}} /></section>
       <h2>تمرين: صمّم آلة تورنغ تحسب دالة</h2>
       <section data-testid="machine-design-tm"><MachineDesignActivity block={tmBlock} courseId="899271" reducedMotion fullscreen={false} commands={{ reset: 0, replay: 0 }} emit={() => {}} /></section>
+      <h2>محاكاة من الكتاب</h2>
+      <section data-testid="simulator"><AutomatonTraceActivity block={simBlock} courseId="899271" reducedMotion fullscreen={false} commands={{ reset: 0, replay: 0 }} emit={() => {}} /></section>
+      <section data-testid="simulator-tm"><AutomatonTraceActivity block={simTmBlock} courseId="899271" reducedMotion fullscreen={false} commands={{ reset: 0, replay: 0 }} emit={() => {}} /></section>
     </article>
     <CourseToolDock courseId="899271" />
   </StrictMode>

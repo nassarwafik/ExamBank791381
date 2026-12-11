@@ -2,7 +2,7 @@ import { Component, Suspense, lazy, useEffect, useId, useMemo, useRef, useState,
 import { projectStudentToolsForStudent, enabledToolsForSection, csharpRunAllowedInBook, type StudentToolConfigV1, type StudentToolId } from "./studentToolsSpec";
 import type { LabDraft } from "./automataLab";
 import type { NetLab } from "./networkLab";
-import { provideLabOpener } from "./automataLabHandoff";
+import { provideLabOpener, type LabIncoming } from "./automataLabHandoff";
 import { provideCSharpOpener, type BookProgram } from "./csharpEditorHandoff";
 import { provideRuntimeOpener } from "./runtimeEditorHandoff";
 import type { RuntimeIncoming } from "./RuntimeEditorTool";
@@ -74,7 +74,7 @@ const NETWORK_LAB_DRAFT_KEY = "eb.networkLab.draft.v1";
  *  reader): the columns the class's teacher kept with the book's examples. Both only with `labHandoff` (the book's bar). */
 type Props = { studentTools: unknown; sectionId?: string; onToolOpen?: (id: StudentToolId) => void; csharpRunner?: CSharpToolRunner; labHandoff?: boolean; csharpDraftKey?: string; formAttachToken?: string;
   csharpKeeper?: ColumnsKeeper; csharpBookColumns?: BookTraceColumns };
-type Incoming = { draft: LabDraft; seq: number };
+type Incoming = LabIncoming;
 /** V27a: a book example handed to the C# editor (a new number each time). */
 type CSharpIncoming = BookProgram & { seq: number };
 type CSharpRun = { runner?: CSharpToolRunner; draftKey?: string; keeper?: ColumnsKeeper; bookColumns?: BookTraceColumns };
@@ -246,6 +246,8 @@ export default function StudentToolDock({ studentTools, sectionId, onToolOpen, c
     return provideLabOpener({
       kinds: labKinds.split(",") as LabDraft["kind"][],
       open: draft => { setIncoming(prev => ({ draft, seq: (prev?.seq ?? 0) + 1 })); openRef.current("automataLab"); },
+      // AUTO-B1 — a book simulator's machine: the lab makes its own draft of it
+      openMachine: book => { setIncoming(prev => ({ book, seq: (prev?.seq ?? 0) + 1 })); openRef.current("automataLab"); },
     });
   }, [labKinds]);
 

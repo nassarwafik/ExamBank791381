@@ -5,6 +5,7 @@ import { issueText } from "./automatonDesign";
 import { counterexampleText, readMachineTask, type MachineTask } from "./machineDesign";
 import MachineBuilder from "./MachineBuilder";
 import { checkDraft, initialDraft, type LabDraft } from "../../studentTools/automataLab";
+import { copyDraft, useLabOpener } from "../../studentTools/automataLabHandoff";
 import "./automatonDesign.css";
 
 /**
@@ -44,6 +45,12 @@ function Designer({ task, blockId, emit, check }: { task: MachineTask; blockId: 
   const stamp = useMemo(() => JSON.stringify(checked.raw ?? null), [checked]);
   const current = state.kind !== "idle" && state.stamp === stamp ? state : null;
   const result = current?.kind === "done" ? current.result : null;
+  const openInLab = useLabOpener(task.machine);   // AUTO-B1: as the finite-automaton exercise (A7) — a copy of the learner's own machine
+  const toLab = () => {
+    if (!openInLab) return;
+    openInLab(copyDraft(draft));
+    emit({ type: "interaction", activityId: blockId, name: "open-lab" });
+  };
 
   const runCheck = () => {
     if (!check || !checked.raw || current?.kind === "pending") return;
@@ -64,6 +71,11 @@ function Designer({ task, blockId, emit, check }: { task: MachineTask; blockId: 
         {check
           ? <button type="button" className="learning-autodesign-btn is-primary" onClick={runCheck} disabled={!checked.raw || current?.kind === "pending"}>{current?.kind === "pending" ? "جارٍ التحقق…" : "تحقّق من الآلة"}</button>
           : <p className="learning-autodesign-help" role="note">يُفحص تصميمك عند فتح المادة من المنصة.</p>}
+        {openInLab && (
+          <button type="button" className="learning-autodesign-btn" onClick={toLab} title="نسخة من آلتك في مختبر الآلات: التمرين لا يتغيّر">
+            افتح في مختبر الآلات
+          </button>
+        )}
       </div>
       {current?.kind === "error" && <p className="learning-autodesign-verdict is-error" role="alert">تعذّر التحقق الآن. آلتك لم تُعتبر خطأ — حاول مرة أخرى بعد قليل.</p>}
       {result && <Verdict result={result} task={task} />}

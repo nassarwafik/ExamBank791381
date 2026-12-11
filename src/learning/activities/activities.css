@@ -822,6 +822,9 @@
 .learning-automaton-table td{ font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
 .learning-automaton-table tr.is-now td{ background:var(--eb-primary-050); font-weight:700; }
 .learning-automaton-empty{ margin:0; color:var(--eb-muted); }
+/* AUTO-B1 — «افتح في مختبر الآلات» under a simulator: the button, then one line of what it does (wraps under it on a phone). */
+.learning-automaton-tolab{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-2) var(--eb-space-3); margin:var(--eb-space-3) 0 0; padding-block-start:var(--eb-space-3); border-block-start:1px dashed var(--eb-border); }
+.learning-automaton-tolab-note{ flex:1 1 14rem; font-size:var(--eb-fs-13); color:var(--eb-muted); }
 .learning-automaton[data-reduced-motion="true"] .learning-automaton-circle, .learning-automaton[data-reduced-motion="true"] .learning-automaton-edge{ transition:none; }
 @media (prefers-reduced-motion: reduce){ .learning-automaton .learning-automaton-circle, .learning-automaton .learning-automaton-edge{ transition:none; } }
 @media print{ .learning-automaton-form, .learning-automaton-controls, .learning-automaton-examples{ display:none; } }

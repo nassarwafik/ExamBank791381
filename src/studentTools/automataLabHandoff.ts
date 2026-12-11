@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import type { AutomatonKind, LabDraft } from "./automataLab";
+import type { Machine } from "../learning/activities/automaton";
 
 /**
  * AUTO-A7 (docs/enterprise-automata-lab-a4.md §10) — «افتح في مختبر الآلات»: a book's «صمّم الآلة» activity hands a COPY of the learner's
@@ -9,8 +10,17 @@ import type { AutomatonKind, LabDraft } from "./automataLab";
  *   • The activity offers the button only while an opener exists for its machine's kind.
  * Nothing leaves the page: no storage, no network. The lab works on its own copy; the activity's machine (the one «تحقّق» sends) does
  * not change. This module holds no lab code, so the activity's chunk does not grow with it.
+ *
+ * AUTO-B1 (docs/enterprise-automata-lab-a4.md §35; owner request 2026-12-11) — «افتح في مختبر الآلات» under every SIMULATOR of the book
+ * («تتبّع الآلة خطوة بخطوة», automaton-trace): the simulator hands the machine it shows — as the course's reader read it, with the
+ * places its drawing gives the states and its example words — and the lab makes its own draft of it (the simulator's chunk holds no
+ * lab code: types only). The simulator never changes from there.
  */
-export type LabOpener = { kinds: readonly AutomatonKind[]; open: (draft: LabDraft) => void };
+/** A machine of the book: what a simulator shows. */
+export type BookMachine = { machine: Machine; layout?: Record<string, [number, number]>; words?: readonly string[] };
+export type LabOpener = { kinds: readonly AutomatonKind[]; open: (draft: LabDraft) => void; openMachine?: (book: BookMachine) => void };
+/** What arrives in the lab from the book (each new `seq` once): a copy of a «صمّم الآلة» draft (A7), or a simulator's machine (B1). */
+export type LabIncoming = { seq: number } & ({ draft: LabDraft } | { book: BookMachine });
 
 let current: LabOpener | null = null;
 const listeners = new Set<() => void>();
@@ -28,6 +38,12 @@ export function provideLabOpener(opener: LabOpener): () => void {
 export function useLabOpener(kind: AutomatonKind): ((draft: LabDraft) => void) | null {
   const o = useSyncExternalStore(subscribe, () => current, () => null);
   return o && o.kinds.includes(kind) ? o.open : null;
+}
+
+/** AUTO-B1 — the opener for a book simulator's machine of this kind, or null (no lab on this page, or the lab does not allow that kind). */
+export function useLabMachineOpener(kind: AutomatonKind | undefined): ((book: BookMachine) => void) | null {
+  const o = useSyncExternalStore(subscribe, () => current, () => null);
+  return o && o.openMachine && kind !== undefined && o.kinds.includes(kind) ? o.openMachine : null;
 }
 
 /** A deep copy of a draft (the lab and the activity never share arrays). */

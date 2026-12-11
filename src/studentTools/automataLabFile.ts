@@ -11,6 +11,7 @@
 
 import { readAutomatonConfig, type Machine } from "../learning/activities/automaton";
 import { BEND_MAX, GRID_MAX, KIND_LABEL, checkDraft, draftFromMachine, type AutomatonKind, type LabDraft } from "./automataLab";
+import type { BookMachine } from "./automataLabHandoff";
 
 export const LAB_FILE_FORMAT = "exambank-automaton";
 export const LAB_FILE_VERSION = 1;
@@ -66,6 +67,37 @@ function essence(m: Machine): string {
 }
 const sameMachine = (a: Machine, b: Machine): boolean => essence(a) === essence(b);
 
+/**
+ * The lab's draft of a machine the course's reader read — only when the lab can edit it WITHOUT LOSS: the draft, checked by the lab,
+ * is that same machine again. Otherwise why not (never a draft that is a little different). Used for a file (below) and for a book
+ * simulator's machine (AUTO-B1).
+ */
+export function editableDraft(machine: Machine): { ok: true; draft: LabDraft } | { ok: false; message: string } {
+  if (!machine.states.every(safeName)) return { ok: false, message: "اسم حالة لا يقبله المختبر." };
+  const draft = draftFromMachine(machine);
+  const again = checkDraft(draft);
+  if (!again.machine) return { ok: false, message: "آلة لا يحرّرها المختبر: " + (again.issues[0]?.text ?? "راجع الانتقالات.") };
+  if (sameMachine(again.machine, machine) === false) return { ok: false, message: "آلة لا يحرّرها المختبر كما هي." };
+  return { ok: true, draft };
+}
+/** A place of the drawing's grid the lab accepts. */
+const soundCell = (cell: unknown): cell is [number, number] =>
+  Array.isArray(cell) && cell.length === 2 && cell.every(n => typeof n === "number" && Number.isFinite(n) && n >= 0 && n <= GRID_MAX);
+
+/**
+ * AUTO-B1 (§35) — the lab's draft of a machine of the BOOK (a simulator's): the same machine (or null when the lab cannot edit it as it
+ * is), with the places the simulator's drawing gives the states — when it gives every one of them soundly; else the lab's own layout.
+ */
+export function bookDraft(book: BookMachine): LabDraft | null {
+  const made = editableDraft(book.machine);
+  if (!made.ok) return null;
+  const { layout } = book, { states } = book.machine;
+  if (layout && states.every(q => Object.prototype.hasOwnProperty.call(layout, q) && soundCell(layout[q]))) made.draft.layout = Object.fromEntries(states.map(q => [q, [layout[q][0], layout[q][1]] as [number, number]]));
+  return made.draft;
+}
+/** A simulator's example words as the text of «كلمات كثيرة» (one a line; ε for the empty word). */
+export const bookWordsText = (words: readonly string[] | undefined): string => (words ?? []).slice(0, 40).map(w => (w === "" ? "ε" : w)).join("\n");
+
 const NOT_A_MACHINE = "الملف ليس آلة يقرؤها المختبر. يُفتح هنا ملف حُفظ من «مختبر الآلات»، أو آلة بصيغة المادة.";
 
 /**
@@ -97,13 +129,11 @@ export function readLabFile(text: string, kinds: readonly AutomatonKind[]): LabF
   if (!read) return no("في الملف آلة لا تقبلها المادة: راجع الحالات والأبجدية والانتقالات.");
   const machine = read.machine;
   if (!kinds.includes(machine.kind)) return no("في الملف «" + KIND_LABEL[machine.kind] + "»، وهذا المختبر لا يفتح هذا النوع.");
-  if (!machine.states.every(safeName)) return no("في الملف اسم حالة لا يقبله المختبر.");
 
   // The lab must be able to edit it without losing anything: the draft of the machine is the same machine again.
-  const draft = draftFromMachine(machine);
-  const again = checkDraft(draft);
-  if (!again.machine) return no("في الملف آلة لا يحرّرها المختبر: " + (again.issues[0]?.text ?? "راجع الانتقالات."));
-  if (sameMachine(again.machine, machine) === false) return no("في الملف آلة لا يحرّرها المختبر كما هي.");
+  const editable = editableDraft(machine);
+  if (!editable.ok) return no("في الملف " + editable.message);
+  const draft = editable.draft;
 
   // The drawing's own: a place or a bend that is not sound is refused with the file (it could only come from a file made by hand).
   const has = (q: string) => machine.states.includes(q);
@@ -111,8 +141,8 @@ export function readLabFile(text: string, kinds: readonly AutomatonKind[]): LabF
     if (!isPlain(layoutRaw)) return no("أماكن الحالات في الملف غير سليمة.");
     const layout: Record<string, [number, number]> = {};
     for (const [q, cell] of Object.entries(layoutRaw)) {
-      if (!has(q) || !Array.isArray(cell) || cell.length !== 2 || !cell.every(n => typeof n === "number" && Number.isFinite(n) && n >= 0 && n <= GRID_MAX)) return no("أماكن الحالات في الملف غير سليمة.");
-      layout[q] = [cell[0] as number, cell[1] as number];
+      if (!has(q) || !soundCell(cell)) return no("أماكن الحالات في الملف غير سليمة.");
+      layout[q] = [cell[0], cell[1]];
     }
     if (Object.keys(layout).length) draft.layout = layout;
   }
