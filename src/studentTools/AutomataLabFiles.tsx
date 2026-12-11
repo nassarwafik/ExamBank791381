@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ChangeEvent, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type KeyboardEvent as ReactKeyboardEvent, type RefObject } from "react";
 import type { AutomatonKind, LabDraft } from "./automataLab";
 import { LAB_FILE_MAX_BYTES, LAB_FILE_NAME, labFileOf, readLabBytes } from "./automataLabFile";
 import { download } from "./drawingExport";
@@ -11,6 +11,11 @@ import { download } from "./drawingExport";
  *   • «احفظ ملف JSON»; «احفظ صورة PNG»: the drawing as a picture that carries the machine.
  * Everything happens on this device: the file is read by the browser and handed to the lab; nothing is sent anywhere.
  * `compact` (the studio's tool bar, one row): one «ملف» button that opens these as a menu; otherwise the three buttons in a row.
+ *
+ * The file chooser itself (`AutomataLabFileChooser`) is NOT part of these buttons: the lab mounts it once, at the same place in both of
+ * its layouts, and hands its element here (`chooser`). The browser's file window can outlive the layout it was opened from — a browser
+ * leaves its own full screen when that window opens, and the lab may then go from the studio to the stacked layout — and a chooser that
+ * was replaced meanwhile would never hear the file that was chosen (owner report 2026-12-11: «اختار الملف ولا شيء يحدث»).
  */
 export type FileSaid = { ok: boolean; text: string };
 
@@ -24,19 +29,13 @@ type ActionId = (typeof ACTIONS)[number]["id"];
 const TOO_LARGE = "الملف أكبر من أن يكون آلة من المختبر.";
 const UNREADABLE = "تعذّرت قراءة الملف من هذا الجهاز.";
 
-export default function AutomataLabFiles({ draft, kinds, compact, onOpen, onPicture, say }: {
-  draft: LabDraft; kinds: readonly AutomatonKind[]; compact: boolean;
+/** The lab's one file chooser (hidden): the file the learner chose is read on this device, checked, and handed to the lab. */
+export function AutomataLabFileChooser({ inputRef, kinds, onOpen, say }: {
+  inputRef: RefObject<HTMLInputElement | null>; kinds: readonly AutomatonKind[];
   /** The machine of an opened file (already checked), and the file's name. */
   onOpen: (draft: LabDraft, name: string) => void;
-  /** «احفظ صورة PNG»: the lab saves its drawing (it owns it). */
-  onPicture: () => void;
   say: (said: FileSaid) => void;
 }) {
-  const input = useRef<HTMLInputElement>(null);
-  const button = useRef<HTMLButtonElement>(null);
-  const menu = useRef<HTMLDivElement>(null);
-  const [open, setOpen] = useState(false);
-
   const picked = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     e.target.value = "";   // the same file may be chosen again
@@ -48,13 +47,28 @@ export default function AutomataLabFiles({ draft, kinds, compact, onOpen, onPict
     if (!r.ok) { say({ ok: false, text: r.message }); return; }
     onOpen(r.draft, file.name);
   };
+  return <input ref={inputRef} type="file" accept=".json,application/json,image/png,.png" hidden tabIndex={-1} aria-hidden="true" onChange={picked} data-testid="alab-file-input" />;
+}
+
+export default function AutomataLabFiles({ draft, compact, chooser, onPicture, say }: {
+  draft: LabDraft; compact: boolean;
+  /** The lab's file chooser (above): «افتح من ملف…» opens it. */
+  chooser: RefObject<HTMLInputElement | null>;
+  /** «احفظ صورة PNG»: the lab saves its drawing (it owns it). */
+  onPicture: () => void;
+  say: (said: FileSaid) => void;
+}) {
+  const button = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
+
   const saveJson = () => {
     const f = labFileOf(draft);
     if (!f.ok) { say({ ok: false, text: f.message }); return; }
     download(new Blob([f.text], { type: "application/json" }), LAB_FILE_NAME + ".json");
     say({ ok: true, text: "حُفظت الآلة في الملف machine.json في مجلد التنزيلات. «افتح من ملف» يعيدها إلى المختبر." });
   };
-  const run = (id: ActionId) => { if (id === "open") input.current?.click(); else if (id === "json") saveJson(); else onPicture(); };
+  const run = (id: ActionId) => { if (id === "open") chooser.current?.click(); else if (id === "json") saveJson(); else onPicture(); };
 
   // the menu: its first item takes the focus; a press outside it, Esc or Tab closes it
   useEffect(() => {
@@ -75,11 +89,9 @@ export default function AutomataLabFiles({ draft, kinds, compact, onOpen, onPict
     else if (e.key === "End") { e.preventDefault(); all.at(-1)?.focus(); }
   };
 
-  const chooser = <input ref={input} type="file" accept=".json,application/json,image/png,.png" hidden tabIndex={-1} aria-hidden="true" onChange={picked} data-testid="alab-file-input" />;
   if (!compact) {
     return (
       <div className="stt-row alab-files" role="group" aria-label="ملف الآلة" data-testid="alab-files">
-        {chooser}
         <span className="stt-label">ملف الآلة</span>
         {ACTIONS.map(a => <button key={a.id} type="button" className="stt-btn" onClick={() => run(a.id)} data-testid={"alab-file-" + a.id}>{a.label}</button>)}
       </div>
@@ -87,7 +99,6 @@ export default function AutomataLabFiles({ draft, kinds, compact, onOpen, onPict
   }
   return (
     <span className="alab-files is-menu" data-testid="alab-files">
-      {chooser}
       <button ref={button} type="button" className="stt-btn" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(o => !o)}
         title="افتح آلة من ملف، أو احفظ آلتك ملفًا أو صورة" data-testid="alab-file-menu">ملف <span aria-hidden="true">▾</span></button>
       {open && (

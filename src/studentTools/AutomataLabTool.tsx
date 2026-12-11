@@ -12,7 +12,7 @@ import { LAB_EXAMPLES } from "./automataLabExamples";
 import AutomataLabAlgorithms, { type Shelf } from "./AutomataLabAlgorithms";
 import AutomataWordTools from "./AutomataWordTools";
 import SaveDrawing from "./SaveDrawing";
-import AutomataLabFiles, { type FileSaid } from "./AutomataLabFiles";
+import AutomataLabFiles, { AutomataLabFileChooser, type FileSaid } from "./AutomataLabFiles";
 import { LAB_FILE_NAME, bookDraft, bookWordsText, labFileOf, pngWithLabText } from "./automataLabFile";
 import { backgroundOf, saveDrawing } from "./drawingExport";
 import AutomataLabCanvas, { finePointer } from "./AutomataLabCanvas";
@@ -110,6 +110,7 @@ export default function AutomataLabTool({ config, incoming, full = false, files 
   const splitBox = useRef<HTMLDivElement>(null);
   const sideBox = useRef<HTMLElement>(null);
   const rootBox = useRef<HTMLDivElement>(null);
+  const fileInput = useRef<HTMLInputElement>(null);   // AUTO-J1: the lab's one file chooser
   // AUTO-A7 — a new copy from a book activity (React's "adjusting state on a prop change" pattern: once per seq)
   if (incoming && incoming.seq !== seenIncoming) {
     setSeenIncoming(incoming.seq);
@@ -203,7 +204,11 @@ export default function AutomataLabTool({ config, incoming, full = false, files 
         : { ok: false, text: kind === "png" ? "حُفظت الصورة، لكن تعذّر وضع الآلة داخلها. احفظ ملف JSON لتفتحها لاحقًا." : "حُفظت الصورة بصيغة SVG، وهي لا تحمل الآلة. احفظ ملف JSON لتفتحها لاحقًا." });
     } catch { setFileSaid({ ok: false, text: "تعذّر حفظ الصورة." }); }
   };
-  const fileTools = (compact: boolean) => files && <AutomataLabFiles draft={draft} kinds={kinds} compact={compact} onOpen={openFile} onPicture={savePicture} say={setFileSaid} />;
+  // The file chooser: ONE element, the first child of the lab's root in both layouts (same key), so it is the same element when the
+  // layout changes while the browser's file window is open (a browser leaves its own full screen for that window) — the file chosen
+  // there is heard. «ملف»'s buttons (in the bar or in the first section) only open it.
+  const fileChooser = files && <AutomataLabFileChooser key="file-chooser" inputRef={fileInput} kinds={kinds} onOpen={openFile} say={setFileSaid} />;
+  const fileTools = (compact: boolean) => files && <AutomataLabFiles draft={draft} compact={compact} chooser={fileInput} onPicture={savePicture} say={setFileSaid} />;
   const fileLine = (studioLine: boolean) => files && fileSaid && (
     <p className={(fileSaid.ok ? "stt-hint alab-notice" : "stt-error") + (studioLine ? " alab-line" : "")} role={fileSaid.ok ? "status" : "alert"} data-testid="alab-file-said">{fileSaid.text}</p>
   );
@@ -428,6 +433,7 @@ export default function AutomataLabTool({ config, incoming, full = false, files 
     const readyText = ready ? "✓ الآلة جاهزة" : issues === 1 ? "ملاحظة واحدة" : issues === 2 ? "ملاحظتان" : issues + " ملاحظات";
     return (
       <div ref={rootBox} className={"alab is-studio" + (play ? " is-running" : "") + (prefs.hint ? "" : " no-hint")} data-testid="tool-automataLab" data-layout="studio" dir="rtl">
+        {fileChooser}
         <div className="alab-bar" role="toolbar" aria-label="أدوات المختبر">
           <div className="alab-bar-group">
             {kinds.length > 1 ? (
@@ -538,6 +544,7 @@ export default function AutomataLabTool({ config, incoming, full = false, files 
 
   return (
     <div ref={rootBox} className="alab" data-testid="tool-automataLab" dir="rtl">
+      {fileChooser}
       <section className="learning-autodesign-section" aria-labelledby={ids + "-m"}>
         <h3 id={ids + "-m"} className="learning-autodesign-heading">{num("m")}الآلة</h3>
         {notice && <p className="stt-hint alab-notice" role="status" data-testid="alab-from-activity">{notice}</p>}
