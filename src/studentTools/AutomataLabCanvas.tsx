@@ -122,11 +122,23 @@ export default function AutomataLabCanvas({ ids, draft, machine, scene, layout, 
   const [open, setOpen] = useState<Open | null>(null);
   const [said, setSaid] = useState("");
   // AUTO-S3 — a state chosen from outside (React's "adjusting state on a prop change": once per seq)
-  const [seenSelect, setSeenSelect] = useState(select?.seq ?? 0);
-  if (select && select.seq !== seenSelect) {
-    setSeenSelect(select.seq);
-    if (draft.states.includes(select.state)) { setSelected(select.state); setOpen(null); setSaid("اختيرت الحالة " + select.state + " على الرسم."); }
+  const [seenSelect, setSeenSelect] = useState<{ seq: number; state: string | null }>({ seq: select?.seq ?? 0, state: null });
+  if (select && select.seq !== seenSelect.seq) {
+    const known = draft.states.includes(select.state);
+    setSeenSelect({ seq: select.seq, state: known ? select.state : null });
+    if (known) { setSelected(select.state); setOpen(null); setSaid("اختيرت الحالة " + select.state + " على الرسم."); }
   }
+  // AUTO-S3 review fix — …and brought into view: a sized sheet (AUTO-S4) can hold the state far outside what shows, so the sheet is
+  // scrolled to centre it, at each press (never on an edit or a drag: only a new `seq` runs this). Where the page has no layout, nothing.
+  const placeOf = useRef(scene.pos);
+  useEffect(() => { placeOf.current = scene.pos; });
+  useEffect(() => {
+    const sheet = box.current, p = seenSelect.state ? placeOf.current[seenSelect.state] : undefined;
+    const ctm = sheet?.querySelector<SVGSVGElement>("svg.learning-automaton-svg")?.getScreenCTM?.();
+    if (!sheet || !p || !ctm || typeof sheet.scrollTo !== "function") return;
+    const x = ctm.a * p.x + ctm.c * p.y + ctm.e, y = ctm.b * p.x + ctm.d * p.y + ctm.f, r = sheet.getBoundingClientRect();
+    sheet.scrollTo({ left: sheet.scrollLeft + x - r.left - sheet.clientWidth / 2, top: sheet.scrollTop + y - r.top - sheet.clientHeight / 2 });
+  }, [seenSelect]);
   // AUTO-A16c — «تراجع» / «إعادة»: every change of the draft is a step, wherever it was made (React's "adjusting state on a prop change")
   const [hist, setHist] = useState(() => startHistory(draft));
   const holding = (drag?.kind === "move" || drag?.kind === "bend") && drag.moved;

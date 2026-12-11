@@ -260,6 +260,16 @@ for (const [name, viewport, touch] of [["desktop", { width: 1280, height: 900 },
     const pickOne = lab.getByRole("button", { name: /^اختر q\d+ على الرسم$/ }).last(), wanted = (await pickOne.innerText()).trim();
     await pickOne.click();
     check(((await lab.getByTestId("alab-canvas").locator(".learning-automaton-state.is-active").first().textContent()) || "").trim() === wanted, "studio: a state named by a check is chosen on the drawing by a press (" + wanted + ")");
+    // review fix — at the largest size, in the sheet scrolled to its start, a state chosen from a check is brought into view
+    while (await lab.getByRole("button", { name: "تكبير الرسم" }).isEnabled()) await lab.getByRole("button", { name: "تكبير الرسم" }).click();
+    await page.evaluate(() => document.querySelector('[data-testid="alab-canvas"]').scrollTo(0, 0));
+    await pickOne.click();
+    const inView = await page.waitForFunction(() => {
+      const b = document.querySelector('[data-testid="alab-canvas"]'), c = b.querySelector(".learning-automaton-state.is-active circle")?.getBoundingClientRect(), o = b.getBoundingClientRect();
+      return !!c && c.left >= o.left && c.right <= o.right && c.top >= o.top && c.bottom <= o.bottom;
+    }, null, { timeout: 3000 }).then(() => true, () => false);
+    check(inView, "studio: at " + (await lab.getByTestId("alab-zoom").innerText()) + ", the sheet scrolled to its start, a state chosen from a check (" + wanted + ") is scrolled into view");
+    await lab.getByTestId("alab-zoom").click();
     await lab.getByRole("tab", { name: "البناء" }).click();
     check(await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight + 1 && document.documentElement.scrollWidth <= window.innerWidth + 1), "studio: still no page scroll after sizing the drawing");
     if (process.env.SHOT_DIR) await page.screenshot({ path: path.join(process.env.SHOT_DIR, "automata-lab-studio.png"), fullPage: false });
