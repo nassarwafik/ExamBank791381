@@ -64,6 +64,24 @@ const check = (ok, what) => { console.log((ok ? "  ✓ " : "  ✗ ") + what); if
 
 // AUTO-J1 (§34) — a file the lab handed to the browser: a real download, read from where the browser put it.
 const downloaded = async (page, press) => { const [d] = await Promise.all([page.waitForEvent("download", { timeout: 15000 }), press()]); return { name: d.suggestedFilename(), bytes: fs.readFileSync(await d.path()) }; };
+/** The symbols on the arrows, in a picture the lab saved (owner report 2026-12-11: the picture showed none). For every arrow's label of the
+ *  drawing that was saved (the lab's `.lab-drawing svg`): its place in the picture, and how many of the picture's pixels there have the label's own
+ *  ink (its computed fill). A label painted over by its halo has none. Returns [{ text, ink, area }], or null when the picture is not read. */
+const labelInk = (lab, pngBytes) => lab.locator(".lab-drawing svg").first().evaluate(async (svg, b64) => {
+  let bmp; try { bmp = await createImageBitmap(new Blob([Uint8Array.from(atob(b64), c => c.charCodeAt(0))], { type: "image/png" })); } catch { return null; }
+  const canvas = document.createElement("canvas"); canvas.width = bmp.width; canvas.height = bmp.height;
+  const ctx = canvas.getContext("2d"); ctx.drawImage(bmp, 0, 0);
+  const vb = svg.viewBox.baseVal, k = bmp.width / vb.width;
+  return [...svg.querySelectorAll(".learning-automaton-label")].map(t => {
+    const b = t.getBBox(), rgb = (getComputedStyle(t).fill.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
+    const x = Math.max(0, Math.floor((b.x - vb.x) * k)), y = Math.max(0, Math.floor((b.y - vb.y) * k));
+    const w = Math.max(1, Math.min(bmp.width - x, Math.ceil(b.width * k))), h = Math.max(1, Math.min(bmp.height - y, Math.ceil(b.height * k)));
+    const d = ctx.getImageData(x, y, w, h).data;
+    let ink = 0;
+    for (let i = 0; i < d.length; i += 4) if (Math.abs(d[i] - rgb[0]) + Math.abs(d[i + 1] - rgb[1]) + Math.abs(d[i + 2] - rgb[2]) < 60) ink++;
+    return { text: t.textContent, ink, area: w * h };
+  });
+}, pngBytes.toString("base64"));
 /** A PNG's chunks in order — null when the signature, a length or a chunk's CRC (computed here by Node's zlib) is wrong. */
 const pngChunks = b => {
   if (b.length < 20 || !b.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))) return null;
@@ -314,6 +332,8 @@ for (const [name, viewport, touch, theme] of [["desktop", { width: 1280, height:
     check(carriedText(chunks) === json.bytes.toString("utf8") && carriedText(chunks).length > 50, "the picture carries the machine: the very text of machine.json, in one iTXt chunk before the end");
     const size = await page.evaluate(async b64 => { try { const bmp = await createImageBitmap(new Blob([Uint8Array.from(atob(b64), c => c.charCodeAt(0))], { type: "image/png" })); return [bmp.width, bmp.height]; } catch { return [0, 0]; } }, png.bytes.toString("base64"));
     check(size[0] >= 200 && size[1] >= 100, "and is still a picture: the browser decodes it (" + size.join("×") + " px)");
+    const inked = await labelInk(lab, png.bytes);
+    check(!!inked && inked.length >= 2 && inked.every(l => l.ink >= 12), "the symbols on the arrows are IN the picture: every one of the " + (inked?.length ?? 0) + " labels has its own ink where it stands (" + (inked ?? []).map(l => "«" + l.text + "» " + l.ink + " px").join(", ") + ")");
     check(/والآلة داخلها/.test(await saidLine.innerText()) && await saidLine.getAttribute("role") === "status", "the lab says the picture carries the machine");
     await section(/^[٠-٩]+\. الآلة/).getByRole("button", { name: "آلة جديدة" }).click();
     check(await stateCount() === 1 && await saidLine.count() === 0, "«آلة جديدة»: one state, and what «ملف» said is gone");
@@ -957,6 +977,8 @@ for (const [w, h] of [[1366, 768], [1280, 720], [1024, 768]]) {
     await fileButton.click();
     const png = await downloaded(page, () => menu.getByRole("menuitem", { name: /^احفظ صورة PNG/ }).click());
     check(carriedText(pngChunks(png.bytes)) === json.bytes.toString("utf8"), "«احفظ صورة PNG» from the menu: the studio's clean drawing, a sound PNG that carries the machine");
+    const inked = await labelInk(lab, png.bytes);
+    check(!!inked && inked.length >= 1 && inked.every(l => l.ink >= 12), "and the symbols on its arrows are in it (" + (inked ?? []).map(l => "«" + l.text + "» " + l.ink + " px").join(", ") + ")");
     await lab.getByRole("button", { name: "آلة جديدة" }).click();
     await fileButton.click();
     const [chooser] = await Promise.all([page.waitForEvent("filechooser", { timeout: 15000 }), menu.getByRole("menuitem", { name: "افتح من ملف…" }).click()]);
