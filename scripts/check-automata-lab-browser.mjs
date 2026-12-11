@@ -48,7 +48,8 @@ const check = (ok, what) => { console.log((ok ? "  ✓ " : "  ✗ ") + what); if
 
 // AUTO-S6 (§31) — a drawing editor's look, measured: every state at rest (and every accept ring) against the sheet it is drawn on,
 // and where the arrows that move a state stand. The same measure in the lab's stacked layout and in the book's activity.
-const editorLook = sheet => sheet.evaluate(el => {
+const editorLook = sheet => sheet.evaluate(async el => {
+  await Promise.all(el.getAnimations({ subtree: true }).map(a => a.finished.catch(() => {})));   // a state just left by the choice is still changing colour (160 ms): measure the colour it rests in
   const rgb = c => { const m = /rgba?\(([^)]+)\)/.exec(c); return m ? m[1].split(/[,\s/]+/).filter(Boolean).map(Number) : null; };
   const lum = ([r, g, b]) => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
   const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
