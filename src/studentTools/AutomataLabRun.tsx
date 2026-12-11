@@ -62,8 +62,9 @@ export default function AutomataLabRun({ ids, machine: m, play, word, onRun, ext
           {m.alphabet.map(s => <button key={s} type="button" className="learning-automaton-key" dir="ltr" aria-label={"أضف " + s} onClick={() => type(draft + s)}>{s}</button>)}
           <button type="button" className="learning-automaton-key" aria-label="احذف آخر رمز" onClick={() => type([...draft].slice(0, -1).join(""))}>⌫</button>
         </div>
-        <button type="submit" className="stt-btn is-primary alab-run-go"><span aria-hidden="true">▶</span> شغّل خطوة خطوة</button>
-        {play && <button type="button" className="stt-btn" onClick={() => onRun(null)} data-testid="alab-run-end">إنهاء التشغيل</button>}
+        {/* AUTO-S5: on a narrow stage the row stays one row — a label's tail leaves the screen, never its name */}
+        <button type="submit" className="stt-btn is-primary alab-run-go" aria-label="شغّل خطوة خطوة" title="شغّل خطوة خطوة"><span aria-hidden="true">▶</span> شغّل<span className="alab-more"> خطوة خطوة</span></button>
+        {play && <button type="button" className="stt-btn" onClick={() => onRun(null)} aria-label="إنهاء التشغيل" title="إنهاء التشغيل" data-testid="alab-run-end">إنهاء<span className="alab-more"> التشغيل</span></button>}
         {extra}
       </form>
       {error && <p id={ids + "-run-err"} className="stt-error" role="alert">{error}</p>}

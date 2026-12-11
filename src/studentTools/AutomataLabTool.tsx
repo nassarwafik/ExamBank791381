@@ -16,7 +16,7 @@ import AutomataLabCanvas, { finePointer } from "./AutomataLabCanvas";
 import AutomataLabRun, { LabRunStack, playOf, type LabRun } from "./AutomataLabRun";
 import { PdaRows, TmRows } from "./AutomataLabRows";
 import { copyDraft } from "./automataLabHandoff";
-import { clampLabSplit, clampLabZoom, fitLabZoom, useLabStudioPrefs, LAB_SPLIT_MAX, LAB_SPLIT_MIN, LAB_ZOOM_MAX, LAB_ZOOM_MIN, LAB_ZOOM_STEP, type LabPanel } from "./automataLabStudioPrefs";
+import { clampLabSplit, clampLabZoom, fitLabZoom, useLabStudioPrefs, DEFAULT_LAB_STUDIO_PREFS, LAB_SPLIT_MAX, LAB_SPLIT_MIN, LAB_ZOOM_MAX, LAB_ZOOM_MIN, LAB_ZOOM_STEP, type LabPanel } from "./automataLabStudioPrefs";
 import "../learning/activities/activities.css";
 import "../learning/activities/automatonDesign.css";
 import "./automataLab.css";
@@ -363,12 +363,13 @@ export default function AutomataLabTool({ config, incoming, full = false }: {
             {draft.kind === "TM" && (
               <label className="learning-autodesign-toggle">
                 <input type="checkbox" checked={draft.leftEnd} onChange={e => edit({ ...draft, leftEnd: e.target.checked })} />
-                <span>علامة بداية الشريط {LEFT_END} قبل الكلمة (كما في المادة)</span>
+                <span title={"علامة بداية الشريط " + LEFT_END + " قبل الكلمة (كما في المادة)"}>علامة بداية الشريط {LEFT_END}<span className="alab-more"> قبل الكلمة (كما في المادة)</span></span>
               </label>
             )}
           </div>
           <div className="alab-bar-group">
-            <button type="button" className="stt-btn" onClick={loadExample}>افتح مثالًا: {LAB_EXAMPLES[draft.kind].title}</button>
+            {/* AUTO-S5: on a narrow studio the bar keeps one row — the tail of a long label leaves the screen, never its name */}
+            <button type="button" className="stt-btn" onClick={loadExample} aria-label={"افتح مثالًا: " + LAB_EXAMPLES[draft.kind].title} title={"افتح مثالًا: " + LAB_EXAMPLES[draft.kind].title}>افتح مثالًا<span className="alab-more">: {LAB_EXAMPLES[draft.kind].title}</span></button>
             <button type="button" className="stt-btn" onClick={clearAll}>آلة جديدة</button>
             <button type="button" className={"stt-btn alab-ready " + (ready ? "is-ok" : "is-warn")} onClick={() => choose("checks")} title="افتح «الفحوص»" data-testid="alab-ready">
               {ready ? readyText : "الآلة غير جاهزة: " + readyText}
@@ -398,7 +399,8 @@ export default function AutomataLabTool({ config, incoming, full = false }: {
             {showExtras && pane("words", sWords)}
           </section>
           <div className="alab-splitter" role="separator" aria-orientation="vertical" aria-label="الحدّ بين اللوحة والرسم" tabIndex={0}
-            aria-valuemin={LAB_SPLIT_MIN} aria-valuemax={LAB_SPLIT_MAX} aria-valuenow={prefs.split} onPointerDown={dragSplit} onKeyDown={splitKeys} data-testid="alab-splitter" />
+            aria-valuemin={LAB_SPLIT_MIN} aria-valuemax={LAB_SPLIT_MAX} aria-valuenow={prefs.split} onPointerDown={dragSplit} onKeyDown={splitKeys}
+            onDoubleClick={() => setPrefs({ split: DEFAULT_LAB_STUDIO_PREFS.split })} title="اسحب لتغيير عرض اللوحة؛ نقرتان للعرض الأصلي" data-testid="alab-splitter" />
           <section className="alab-stage" aria-label="الرسم والتشغيل">
             <div className="alab-stage-body">
               {machine && scene && (

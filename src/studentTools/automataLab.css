@@ -115,6 +115,50 @@
 /* AUTO-S3 (§29): a check's states as buttons — each chooses its state on the drawing */
 .alab-picks { display: flex; flex-wrap: wrap; align-items: center; gap: var(--eb-space-1); margin-block-start: var(--eb-space-1); }
 .alab-picks-label { font-size: var(--eb-fs-13); color: var(--eb-text-secondary); }
+/* AUTO-S5 (§30) — the studio's polish.
+   CONTRAST: a state at rest and an accept state's second ring are drawn in the arrows' colour (the book's pale ring is 1.6:1 on the
+   sheet; a drawing's lines need 3:1, WCAG 1.4.11) — the state a run is in keeps the primary colour, its weight and its fill. */
+.alab.is-studio .learning-automaton-state:not(.is-active) .learning-automaton-circle,
+.alab.is-studio .learning-automaton-state:not(.is-active) .learning-automaton-ring { stroke: var(--eb-muted); }
+/* the divider is a control: a grip a pointer can find (3:1), its line as before */
+.alab-splitter { position: relative; }
+.alab-splitter::after { content: ""; position: absolute; inset-inline: 1px; inset-block-start: calc(50% - 1.25rem); block-size: 2.5rem; border-radius: 2px; background: var(--eb-muted); }
+.alab-splitter:hover::after, .alab-splitter:focus-visible::after { background: var(--eb-surface); }
+/* RTL: the open tab's mark is on the panel's side whatever the page's direction (a logical edge, not a left one) */
+.alab-rail-tab.is-active { box-shadow: none; }
+.alab-rail-tab.is-active::before { content: ""; position: absolute; inset-block: 0; inset-inline-end: 0; inline-size: 3px; background: var(--eb-primary); }
+/* A desktop's pointer: the drawing's tools need no touch target's height — the sheet takes what they give back. */
+.alab.is-studio .alab-canvas-tools .learning-autodesign-btn, .alab.is-studio .alab-canvas-tools select { min-height: 36px; }
+.alab.is-studio .alab-canvas-tools .learning-autodesign-btn { padding-block: 0; }
+.alab.is-studio .alab-nudge .learning-autodesign-btn { min-width: 36px; padding-inline: 0; }
+/* RTL: «←» stands at the left and «→» at the right — arrows that point are placed where they point, whatever the page's direction */
+.alab.is-studio .alab-nudge { direction: ltr; display: inline-flex; gap: var(--eb-space-1); }
+/* MEDIUM SCREENS — the widths are the studio's and the stage's OWN (the divider moves them), so these are container queries. */
+.alab.is-studio { container: alab / inline-size; }
+.alab-stage { container: alab-stage / inline-size; }
+@container alab (max-width: 1200px) {
+  .alab-bar .alab-more { display: none; }
+  .alab-bar { gap: var(--eb-space-2) var(--eb-space-3); }
+  .alab-bar .alab-short { inline-size: 9rem; }
+}
+/* a Turing machine's bar holds one control more (the tape's start mark): its long labels leave earlier */
+@container alab (max-width: 1500px) { .alab-bar:has(.learning-autodesign-toggle) .alab-more { display: none; } }
+@container alab-stage (max-width: 720px) {
+  .alab-run-form .alab-more { display: none; }
+  .alab-run-form .learning-automaton-key { min-width: 36px; }
+  .alab-stage-body { padding-inline: var(--eb-space-3); }
+}
+/* a short screen (1366×768, 1280×720): the sheet may be lower (its drawing scrolls inside it), the first-steps card is its title
+   and its button, and the rows are closer — so the stage itself does not scroll */
+.alab.is-studio .alab-canvas-stage, .alab.is-studio .alab-canvas-box { min-block-size: 11rem; }
+/* the first-steps card stands at the sheet's lower near corner: the first state (drawn at the other side) is never under it */
+.alab-start { inset-inline: var(--eb-space-4) auto; inset-block-end: var(--eb-space-6); margin-inline: 0; inline-size: min(24rem, calc(100% - 10rem)); }
+@media (max-height: 800px) {
+  .alab-stage-body { padding-block: var(--eb-space-2); }
+  .alab-start ol { display: none; }
+  .alab-start { flex-direction: row; flex-wrap: wrap; align-items: center; inline-size: auto; max-inline-size: calc(100% - 10rem); }
+  .alab-rail-tab { padding-block: var(--eb-space-2); }
+}
 @media (max-width: 900px) {   /* a narrow window: the drawing first, the rail a row, the panel under it */
   .alab.is-studio { block-size: auto; overflow: visible; }
   .stt-panel.is-fullscreen .alab.is-studio { block-size: auto; }

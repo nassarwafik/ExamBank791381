@@ -9,6 +9,7 @@
 //   • AUTO-S1 — in full screen on the desktop the lab is a studio: the drawing beside the panel, a real divider drag, a real double-click;
 //   • AUTO-S2 — a word runs step by step on the studio's drawing editor itself, and an edit of the machine ends the run;
 //   • AUTO-S3/S4 — the drawing's size (a click still lands under the pointer), «لائم الرسم», a check's state chosen on the drawing;
+//   • AUTO-S5 — the polish, measured: the drawing's lines at 3:1, «←» at the left, names kept whole, 1366×768 / 1280×720 / 1024×768;
 //   • AUTO-A7 — browser-harness/automata-design.html, a book «صمّم الآلة» exercise beside the book's tool bar: on the desktop the lab's
 //     drawing editor in the activity (real double-clicks and an arrow drag; the exercise's 3-state limit holds), «فحص سريع لآلتك», and
 //     «افتح في مختبر الآلات» opening the tool bar's lab with a copy; on the phone the table only, and the same hand-over;
@@ -262,6 +263,26 @@ for (const [name, viewport, touch] of [["desktop", { width: 1280, height: 900 },
     check(((await lab.getByTestId("alab-canvas").locator(".learning-automaton-state.is-active").first().textContent()) || "").trim() === wanted, "studio: a state named by a check is chosen on the drawing by a press (" + wanted + ")");
     await lab.getByRole("tab", { name: "البناء" }).click();
     check(await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight + 1 && document.documentElement.scrollWidth <= window.innerWidth + 1), "studio: still no page scroll after sizing the drawing");
+    // AUTO-S5 (§30) — the polish, measured: contrast of the drawing's lines, the arrows that point, names kept whole, medium screens
+    const look = await page.evaluate(() => {
+      const rgb = c => { const m = /rgba?\(([^)]+)\)/.exec(c); const p = m ? m[1].split(/[,\s/]+/).filter(Boolean).map(Number) : [255, 255, 255]; return p; };
+      const lum = ([r, g, b]) => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+      const ratio = (a, b) => { const x = lum(rgb(a)), y = lum(rgb(b)); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+      const sheet = document.querySelector('[data-testid="alab-canvas"]'), bg = getComputedStyle(sheet).backgroundColor;
+      const rest = sheet.querySelector(".learning-automaton-state:not(.is-active) .learning-automaton-circle"), ring = sheet.querySelector(".learning-automaton-state:not(.is-active) .learning-automaton-ring");
+      const x = sel => document.querySelector(sel).getBoundingClientRect().x;
+      const sp = document.querySelector('[data-testid="alab-splitter"]');
+      return { rest: rest ? ratio(getComputedStyle(rest).stroke, bg) : 0, ring: ring ? ratio(getComputedStyle(ring).stroke, bg) : null,
+        grip: ratio(getComputedStyle(sp, "::after").backgroundColor, getComputedStyle(sp).backgroundColor),
+        leftFirst: x('.alab-nudge [aria-label="يسارًا"]') < x('.alab-nudge [aria-label="يمينًا"]') };
+    });
+    check(look.rest >= 3 && (look.ring === null || look.ring >= 3), "studio: a state at rest (and an accept state's ring) is drawn at 3:1 or more on the sheet (" + look.rest.toFixed(2) + (look.ring ? ", ring " + look.ring.toFixed(2) : "") + ")");
+    check(look.grip >= 3, "studio: the divider's grip is 3:1 or more on its line (" + look.grip.toFixed(2) + ")");
+    check(look.leftFirst, "studio: «←» stands at the left of «→» (arrows that point are placed where they point, in an RTL page)");
+    const splitNow = () => lab.getByTestId("alab-splitter").getAttribute("aria-valuenow");
+    const moved = await splitNow();
+    await lab.getByTestId("alab-splitter").dblclick();
+    check(moved !== "38" && await splitNow() === "38", "studio: two presses on the divider give the panel its first width back (" + moved + " → " + (await splitNow()) + ")");
     if (process.env.SHOT_DIR) await page.screenshot({ path: path.join(process.env.SHOT_DIR, "automata-lab-studio.png"), fullPage: false });
   }
   check(errors.length === 0, "no page or console error (" + errors.slice(0, 2).join(" | ") + ")");
@@ -566,6 +587,38 @@ for (const [name, viewport, touch] of [["desktop", { width: 1280, height: 900 },
   }
   check(errors.length === 0, "no page or console error (" + errors.slice(0, 2).join(" | ") + ")");
   check(foreign.length === 0, "nothing fetched from another origin (" + foreign.slice(0, 2).join(" | ") + ")");
+  await ctx.close();
+}
+// AUTO-S5 (§30) — medium screens, each its own window (a full-screen window is not resized): a Turing machine's run, the longest stage
+for (const [w, h] of [[1366, 768], [1280, 720], [1024, 768]]) {
+  console.log("studio " + w + "×" + h);
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on("pageerror", e => errors.push(String(e)));
+  await page.goto(origin + "/browser-harness/automata-lab.html");
+  await page.getByTestId("student-tools-button").click();
+  await page.getByRole("button", { name: "مختبر الآلات" }).click();
+  const lab = page.getByTestId("tool-automataLab");
+  await lab.waitFor({ timeout: 20000 });
+  await page.getByTestId("tool-fullscreen").click();
+  check(await lab.getAttribute("data-layout") === "studio", "the studio layout");
+  const rows = sel => page.evaluate(q => { const b = document.querySelector(q), kids = [...b.querySelectorAll("button, input, select")].filter(e => e.getBoundingClientRect().width > 0); return new Set(kids.map(e => Math.round(e.getBoundingClientRect().top / 20))).size; }, sel);
+  check(await rows(".alab-bar") === 1, "the tool bar is one row (an automaton)");
+  await lab.getByTestId("alab-kind").selectOption("TM");
+  await lab.getByRole("button", { name: /^افتح مثالًا: كلمات من a طولها زوجي/ }).click();   // found by its whole NAME, whatever of its label shows
+  await lab.getByLabel("جرّب كلمة").fill("aa");
+  await lab.getByRole("button", { name: "شغّل خطوة خطوة" }).click();
+  await lab.getByRole("button", { name: "الخطوة التالية" }).click();
+  const fit = await page.evaluate(() => { const r = q => document.querySelector(q).getBoundingClientRect(), sh = r('[data-testid="alab-canvas"]'), st = r(".alab-statusbar"), body = document.querySelector(".alab-stage-body");
+    return { sheetH: Math.round(sh.height), inside: sh.bottom <= st.top + 1, stageScrolls: body.scrollHeight > body.clientHeight + 1, page: document.documentElement.scrollHeight <= innerHeight + 1 && document.documentElement.scrollWidth <= innerWidth + 1 }; });
+  check(fit.inside && !fit.stageScrolls && fit.sheetH >= 170 && fit.page, "a Turing machine's run: the whole sheet above the status bar (" + fit.sheetH + " px high), the stage and the page do not scroll");
+  // from 1280 px the word's row is one row during a run; at 1024 px its last button may go under it (the sheet above still fits)
+  const wordRows = await rows(".alab-run-form");
+  check(w >= 1280 ? wordRows === 1 : wordRows <= 2, "the word's row during the run: " + wordRows + " row(s) (one from 1280 px; two at most under it)");
+  check(await lab.getByRole("button", { name: "إنهاء التشغيل" }).isVisible(), "«إنهاء التشغيل» is found by its whole name");
+  if (process.env.SHOT_DIR) await page.screenshot({ path: path.join(process.env.SHOT_DIR, "automata-lab-studio-" + w + "x" + h + ".png"), fullPage: false });
+  check(errors.length === 0, "no page error (" + errors.slice(0, 2).join(" | ") + ")");
   await ctx.close();
 }
 await browser.close();
