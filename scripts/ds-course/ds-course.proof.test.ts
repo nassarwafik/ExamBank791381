@@ -11,20 +11,23 @@
 //   • CS-B2 (docs/enterprise-csharp-simulator-to-editor-csb.md §9): the program «افتح في محرر C#» opens for a trace (`program`: the shown
 //     code, the hidden helpers, the driver as Main) is the text the real compiler ran AS THE LAB WOULD COMPILE IT (proofs.json →
 //     `editor`, bound to the text by sha256), and it printed what the trace shows.
+//   • CS-B3 (§10): the starter program «افتح في محرر C#» opens for a «مختبر المبنى» builds the structure the lab starts with — it prints,
+//     on the interpreter and on the real compiler (as a course program and as the lab compiles it), that structure as the ACTIVITY
+//     reads it from the lab's own values.
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "fs";
 import { fileURLToPath } from "url";
 // @ts-expect-error — plain ESM authoring tools, untyped on purpose.
 import { buildCourse } from "../build-ds-course.mjs";
 // @ts-expect-error — plain ESM authoring tools, untyped on purpose.
-import { execute, bare, editorSource, onlyTypes } from "./dsl.mjs";
+import { execute, bare, editorSource, onlyTypes, labStarter, LAB, LAB_DEFAULT_NAME, LAB_STARTER_HINT } from "./dsl.mjs";
 // @ts-expect-error — plain ESM authoring tools, untyped on purpose.
-import { inLab, editorSha } from "./prove-dotnet.mjs";
-import { readDsTrace } from "../../src/learning/activities/ds";
+import { inLab, editorSha, editorPrograms } from "./prove-dotnet.mjs";
+import { readDsLab, readDsTrace, traverse, LAB_MAX_ITEMS } from "../../src/learning/activities/ds";
 
 type Prog = { id: string; code: string; lib: string | null; driver: string | null; stdin: string; shownLines: number; allowError: boolean };
 type Run = { out: string; error: string | null; steps: { line: number; out: string }[] };
-type Raw = { unit: number; pageId: string; block: Record<string, unknown> & { id: string; type: string; _prog?: Prog; _out?: string; _prove?: { type: "output" | "count"; prog: Prog; out?: string; loose?: boolean; line?: string; count?: number } } };
+type Raw = { unit: number; pageId: string; block: Record<string, unknown> & { id: string; type: string; _prog?: Prog; _starter?: Prog; _out?: string; _prove?: { type: "output" | "count"; prog: Prog; out?: string; loose?: boolean; line?: string; count?: number } } };
 const { raw } = buildCourse() as { raw: Raw[] };
 const proofs = JSON.parse(readFileSync(fileURLToPath(new URL("./proofs.json", import.meta.url)), "utf8")) as { compiler: string; programs: Record<string, { out: string; error?: string }>; editor: Record<string, { sha: string; out: string; error?: string }> };
 const run = (p: Prog) => execute(p, 2000) as Run;
@@ -32,6 +35,7 @@ const head = (p: Prog) => p.code.split("\n")[0];
 
 const traces = raw.filter(r => r.block._prog);
 const proven = raw.filter(r => r.block._prove);
+const labs = raw.filter(r => r.block.type === "simulation" && r.block.simulationType === "ds-lab");
 const programs = new Map<string, Prog>();
 for (const r of raw) for (const p of [r.block._prog, r.block._prove?.prog]) if (p) programs.set(p.id, p);
 
@@ -108,8 +112,13 @@ describe("CS-B2 — the program a trace opens in the C# editor is compiled and r
   const worker = readFileSync(fileURLToPath(new URL("../../runner/workers/csharp/GlobalUsings.cs", import.meta.url)), "utf8");
   const text = (s: string) => s.replace(/\s+/g, "");
 
-  it("the record holds exactly the traced programs (none missing, none stale): 220", () => {
-    expect(Object.keys(proofs.editor).sort()).toEqual([...traced.keys()].sort());
+  it("the record holds exactly the programs the editor opens (none missing, none stale): the 220 traced, and the 15 labs' starters", () => {
+    const starters = labs.map(r => r.block._starter!.id);
+    expect(Object.keys(proofs.editor).sort()).toEqual([...traced.keys(), ...starters].sort());
+    expect(new Set(starters).size).toBe(15);
+    // and they are the programs the prover compiles in their editor form when the record is written again
+    expect((editorPrograms() as Prog[]).map(q => q.id)).toEqual(Object.keys(proofs.editor).sort());
+    expect(starters.some(id => traced.has(id))).toBe(false);
     expect(traced.size).toBe(220);
     expect(traces).toHaveLength(220);
   });
@@ -171,5 +180,105 @@ describe("CS-B2 — the program a trace opens in the C# editor is compiled and r
     expect(onlyTypes("class A { void M() { } }\nenum E { X }")).toBe(true);
     for (const t of ["class A { string s = \"}\"; }", "class A { char c = '{'; }", "class A { /* } */ }", "class A { } // }"]) expect(onlyTypes(t), t).toBe(true);
     for (const t of ["class A { }\nstatic void M() { }", "int x = 1;", "class A { ", "", "class A { } }", "static void Main() { string s = \"class A { }\"; }"]) expect(onlyTypes(t), t).toBe(false);
+  });
+});
+
+describe("CS-B3 — the starter program a «مختبر المبنى» opens in the C# editor builds the structure the lab starts with", () => {
+  type LabOpts = { name?: string; type?: string; values?: (string | number)[]; tree?: unknown };
+  const cfgOf = (r: Raw) => r.block.config as { structure: string; name?: string; valueType?: string; values?: (string | number)[]; tree?: unknown; program?: string };
+  const optsOf = (r: Raw): LabOpts => { const c = cfgOf(r); return { name: c.name, type: c.valueType, values: c.values, tree: c.tree }; };
+  /** What the lab's first structure prints, from the ACTIVITY's reading of the lab (never from the program or the authoring tool). */
+  const shownAtStart = (r: Raw): string => {
+    const lab = readDsLab(cfgOf(r))!;
+    if (lab.structure === "stack") return "[" + [...lab.values].reverse().join(",") + "]\n";      // the activity's «s.ToString()» line: head first
+    if (lab.structure === "queue") return "[" + lab.values.join(",") + "]\n";
+    if (lab.structure === "chain") return lab.values.map(v => v + " ").join("") + "\n";
+    return traverse(lab.tree, lab.structure === "bst" ? "in" : "pre").map(n => n.v + " ").join("") + "\n";
+  };
+
+  it("the course has 15 labs — 2 stacks, 2 queues, 5 chains, 3 trees, 3 search trees — and every one has a starter", () => {
+    const count = (s: string) => labs.filter(r => cfgOf(r).structure === s).length;
+    expect([labs.length, count("stack"), count("queue"), count("chain"), count("tree"), count("bst")]).toEqual([15, 2, 2, 5, 3, 3]);
+    for (const r of labs) expect(r.block._starter, r.block.id).toBeTruthy();
+  });
+
+  for (const r of labs) {
+    it(r.block.id + " — «" + bare(String(r.block.title)) + "»: the starter", () => {
+      const cfg = cfgOf(r), p = r.block._starter!, lab = readDsLab(cfg)!;
+      expect(lab, "the activity reads the lab").not.toBeNull();
+      // the content's program is the tool's starter for this very lab, a whole program as it stands (its own Main, no class beside it)
+      const starter = labStarter(cfg.structure, optsOf(r)) as { code: string; out: string };
+      expect(cfg.program).toBe(starter.code);
+      expect(p.code).toBe(starter.code);
+      expect(editorSource(p)).toBe(starter.code);
+      expect(lab.program, "the activity reads the program").toBe(starter.code);
+      expect([p.driver, p.lib, p.stdin]).toEqual([null, null, ""]);
+      expect(starter.code.match(/\bstatic\s+void\s+Main\s*\(/g)).toHaveLength(1);
+      expect(starter.code.split("\n").every(l => l.length <= 110), "no line runs far past the editor's width").toBe(true);
+      // under the name the lab shows, and with the place to go on
+      expect(starter.code).toMatch(new RegExp("\\b(?:Stack|Queue|Node|BinNode)<(?:int|string|char)> " + lab.name + " = "));
+      expect(starter.code.split("\n").filter(l => l.trim() === LAB_STARTER_HINT)).toHaveLength(1);
+      // it prints the lab's first structure — as the activity reads it — on the interpreter, on the real compiler as a course
+      // program, and on the real compiler as the editor's lab compiles it
+      const shown = shownAtStart(r);
+      expect(starter.out).toBe(shown);
+      expect(r.block._prove).toMatchObject({ type: "output", out: shown });
+      expect(r.block._prove!.prog.id).toBe(p.id);
+      const again = run(p);
+      expect([again.error, again.out]).toEqual([null, shown]);
+      expect(proofs.programs[p.id], "no compiler record: run npm run prove:ds-course").toBeTruthy();
+      expect([proofs.programs[p.id].error, proofs.programs[p.id].out]).toEqual([undefined, shown]);
+      const real = proofs.editor[p.id];
+      expect(real, "no editor record: run npm run prove:ds-course").toBeTruthy();
+      expect(real.sha, "the record is for another text: run npm run prove:ds-course").toBe(editorSha(starter.code));
+      expect([real.error, real.out]).toEqual([undefined, shown]);
+    });
+  }
+
+  it("labStarter: each structure's program and what it must print", () => {
+    const main = (...lines: string[]) => "static void Main()\n{\n" + lines.map(l => "    " + l).join("\n") + "\n}";
+    expect(labStarter("stack", { values: [1, 2], name: "st" })).toEqual({ code: main("Stack<int> st = new Stack<int>();", "st.Push(1);", "st.Push(2);", LAB_STARTER_HINT, "Console.WriteLine(st);"), out: "[2,1]\n" });
+    expect(labStarter("queue", { type: "string", values: ["a", "b"] })).toEqual({ code: main("Queue<string> q = new Queue<string>();", "q.Insert(\"a\");", "q.Insert(\"b\");", LAB_STARTER_HINT, "Console.WriteLine(q);"), out: "[a,b]\n" });
+    expect(labStarter("stack", {})).toEqual({ code: main("Stack<int> s = new Stack<int>();", LAB_STARTER_HINT, "Console.WriteLine(s);"), out: "[]\n" });
+    const loop = ["Node<char> Pos = Head;", "while (Pos != null)", "{", "    Console.Write(Pos.GetValue() + \" \");", "    Pos = Pos.GetNext();", "}", "Console.WriteLine();"];
+    expect(labStarter("chain", { type: "char", values: ["a", "b"], name: "Head" })).toEqual({ code: main("Node<char> Head = new Node<char>('a', new Node<char>('b'));", "Node<char> p = Head;", LAB_STARTER_HINT, ...loop), out: "a b \n" });
+    expect((labStarter("chain", {}) as { code: string; out: string }).code).toContain("Node<int> chain = null;");
+    expect((labStarter("chain", {}) as { out: string }).out).toBe("\n");
+    const walk = (name: string, ...body: string[]) => "static void " + name + "(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n" + body.map(l => "    " + l).join("\n") + "\n}\n\n";
+    const PRE = walk("PreOrder", "Console.Write(bt.GetValue() + \" \");", "PreOrder(bt.GetLeft());", "PreOrder(bt.GetRight());");
+    const IN = walk("InOrder", "InOrder(bt.GetLeft());", "Console.Write(bt.GetValue() + \" \");", "InOrder(bt.GetRight());");
+    // a tree in pre-order, a search tree in order; a short tree on one line, a long one from its two subtrees
+    expect(labStarter("tree", { tree: [5, 3, 7], name: "bt" })).toEqual({ code: PRE + main("BinNode<int> bt = new BinNode<int>(new BinNode<int>(3), 5, new BinNode<int>(7));", LAB_STARTER_HINT, "PreOrder(bt);", "Console.WriteLine();"), out: "5 3 7 \n" });
+    expect(labStarter("bst", { tree: [5, 3, 7] })).toEqual({ code: IN + main("BinNode<int> t = new BinNode<int>(new BinNode<int>(3), 5, new BinNode<int>(7));", LAB_STARTER_HINT, "InOrder(t);", "Console.WriteLine();"), out: "3 5 7 \n" });
+    expect(labStarter("tree", { tree: null })).toEqual({ code: PRE + main("BinNode<int> t = null;", LAB_STARTER_HINT, "PreOrder(t);", "Console.WriteLine();"), out: "\n" });
+    expect(labStarter("bst", { tree: [50, [30, 10, 40], [70, null, 80]], name: "bt" })).toEqual({
+      code: IN + main("BinNode<int> Left = new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40));", "BinNode<int> Right = new BinNode<int>(null, 70, new BinNode<int>(80));", "BinNode<int> bt = new BinNode<int>(Left, 50, Right);", LAB_STARTER_HINT, "InOrder(bt);", "Console.WriteLine();"),
+      out: "10 30 40 50 70 80 \n",
+    });
+    // the fullest lab the activity reads still fits the editor's limit by far
+    const full = labStarter("stack", { type: "string", values: Array.from({ length: LAB_MAX_ITEMS }, () => "abcdefgh") }) as { code: string };
+    expect(full.code.length).toBeLessThan(1000);
+  });
+
+  it("labStarter refuses what it cannot write: an unknown structure, a lab named as one of the program's own names", () => {
+    expect(() => labStarter("heap", {})).toThrow(/unknown structure/);
+    for (const name of ["p", "Pos", "Left", "Right"]) expect(() => labStarter("chain", { name }), name).toThrow(/a name the starter program uses/);
+    expect(() => labStarter("chain", { name: "Head" })).not.toThrow();
+  });
+
+  it("the tool refuses, when the course is built, a lab whose starter would not print the lab's structure", () => {
+    // «007» is written into the program as the number 7, while the lab's values say 007: the two would not be the same structure
+    expect(() => LAB("stack", { values: ["007"] })).toThrow(/the starter program does not print the lab's structure/);
+    expect(() => LAB("chain", { values: ["007", 8], name: "Head" })).toThrow(/the starter program does not print the lab's structure/);
+    const ok = LAB("stack", { values: [7] }) as { config: { program: string }; _starter: Prog; _prove: { out: string } };
+    expect(ok.config.program).toBe(ok._starter.code);
+    expect(ok._prove.out).toBe("[7]\n");
+  });
+
+  it("the tool's default names are the activity's (a lab whose author gave none)", () => {
+    for (const [structure, name] of Object.entries(LAB_DEFAULT_NAME as Record<string, string>)) {
+      const lab = readDsLab(structure === "tree" || structure === "bst" ? { structure, tree: null } : { structure, values: [] });
+      expect(lab?.name, structure).toBe(name);
+    }
   });
 });

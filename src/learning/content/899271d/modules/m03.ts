@@ -876,7 +876,8 @@ const m03: ContentModule = {
         "values": [
          13,
          15
-        ]
+        ],
+        "program": "static void Main()\n{\n    Node<int> Head = new Node<int>(13, new Node<int>(15));\n    Node<int> p = Head;\n    // جرّب هنا العمليات التي نفّذتها في المختبر، ثم شغّل البرنامج.\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        Console.Write(Pos.GetValue() + \" \");\n        Pos = Pos.GetNext();\n    }\n    Console.WriteLine();\n}"
        },
        "fallback": {
         "text": "مختبر سلسلة الخلايا: نشاط تفاعلي تنفّذ فيه عمليات المبنى وترى الرسم يتغيّر."
@@ -2847,7 +2848,8 @@ const m03: ContentModule = {
          15,
          17,
          19
-        ]
+        ],
+        "program": "static void Main()\n{\n    Node<int> Head = new Node<int>(13, new Node<int>(15, new Node<int>(17, new Node<int>(19))));\n    Node<int> p = Head;\n    // جرّب هنا العمليات التي نفّذتها في المختبر، ثم شغّل البرنامج.\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        Console.Write(Pos.GetValue() + \" \");\n        Pos = Pos.GetNext();\n    }\n    Console.WriteLine();\n}"
        },
        "fallback": {
         "text": "مختبر سلسلة الخلايا: نشاط تفاعلي تنفّذ فيه عمليات المبنى وترى الرسم يتغيّر."
@@ -4150,7 +4152,8 @@ const m03: ContentModule = {
          2,
          4,
          6
-        ]
+        ],
+        "program": "static void Main()\n{\n    Node<int> Head = new Node<int>(2, new Node<int>(4, new Node<int>(6)));\n    Node<int> p = Head;\n    // جرّب هنا العمليات التي نفّذتها في المختبر، ثم شغّل البرنامج.\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        Console.Write(Pos.GetValue() + \" \");\n        Pos = Pos.GetNext();\n    }\n    Console.WriteLine();\n}"
        },
        "fallback": {
         "text": "مختبر سلسلة الخلايا: نشاط تفاعلي تنفّذ فيه عمليات المبنى وترى الرسم يتغيّر."

@@ -43,6 +43,13 @@ export function tracedPrograms(units) {
   for (const r of raw) if (r.block._prog) byId.set(r.block._prog.id, r.block._prog);
   return [...byId.values()].sort((a, b) => (a.id < b.id ? -1 : 1));
 }
+/** Every distinct program «افتح في محرر C#» opens: the traced ones, and (CS-B3) the starter program of every «مختبر المبنى». */
+export function editorPrograms(units) {
+  const { raw } = buildCourse(units);
+  const byId = new Map();
+  for (const r of raw) for (const prog of [r.block._prog, r.block._starter]) if (prog) byId.set(prog.id, prog);
+  return [...byId.values()].sort((a, b) => (a.id < b.id ? -1 : 1));
+}
 /** A program as the on-device lab compiles it (tools/csharp-lab/Lab.cs Wrap; pinned by scripts/csharp-simulator-to-editor-csb1.test.mjs). */
 export const inLab = source => (DECLARES_CLASS.test(source) ? source : "public class Program { " + source + "\n}\n");
 /** What an editor proof is bound to: the exact text the editor opens. */
@@ -248,9 +255,9 @@ export function runWithDotnet(programs) {
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   try {
     const r = runWithDotnet(coursePrograms());
-    const editor = runEditorForms(tracedPrograms());
+    const editor = runEditorForms(editorPrograms());
     writeFileSync(PROOFS_FILE, JSON.stringify({ compiler: "dotnet " + r.version, programs: r.programs, editor }, null, 1) + "\n");
     console.log(Object.keys(r.programs).length + " programs compiled and run by dotnet " + r.version + " → scripts/ds-course/proofs.json");
-    console.log(Object.keys(editor).length + " traced programs compiled and run in their editor form");
+    console.log(Object.keys(editor).length + " programs (traced, and the labs' starters) compiled and run in their editor form");
   } catch (e) { console.error(e.message); process.exit(1); }
 }

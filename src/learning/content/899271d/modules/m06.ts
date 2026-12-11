@@ -515,7 +515,8 @@ const m06: ContentModule = {
           null,
           9
          ]
-        ]
+        ],
+        "program": "static void PreOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    Console.Write(bt.GetValue() + \" \");\n    PreOrder(bt.GetLeft());\n    PreOrder(bt.GetRight());\n}\n\nstatic void Main()\n{\n    BinNode<int> Left = new BinNode<int>(new BinNode<int>(1), 3, new BinNode<int>(4));\n    BinNode<int> Right = new BinNode<int>(null, 7, new BinNode<int>(9));\n    BinNode<int> t = new BinNode<int>(Left, 5, Right);\n    // جرّب هنا العمليات التي نفّذتها في المختبر، ثم شغّل البرنامج.\n    PreOrder(t);\n    Console.WriteLine();\n}"
        },
        "fallback": {
         "text": "مختبر الشجرة الثنائية: نشاط تفاعلي تنفّذ فيه عمليات المبنى وترى الرسم يتغيّر."
@@ -1498,7 +1499,8 @@ const m06: ContentModule = {
          5,
          3,
          7
-        ]
+        ],
+        "program": "static void PreOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    Console.Write(bt.GetValue() + \" \");\n    PreOrder(bt.GetLeft());\n    PreOrder(bt.GetRight());\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(3), 5, new BinNode<int>(7));\n    // جرّب هنا العمليات التي نفّذتها في المختبر، ثم شغّل البرنامج.\n    PreOrder(bt);\n    Console.WriteLine();\n}"
        },
        "fallback": {
         "text": "مختبر الشجرة الثنائية: نشاط تفاعلي تنفّذ فيه عمليات المبنى وترى الرسم يتغيّر."
@@ -3082,7 +3084,8 @@ const m06: ContentModule = {
           6,
           8
          ]
-        ]
+        ],
+        "program": "static void PreOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    Console.Write(bt.GetValue() + \" \");\n    PreOrder(bt.GetLeft());\n    PreOrder(bt.GetRight());\n}\n\nstatic void Main()\n{\n    BinNode<int> Left = new BinNode<int>(new BinNode<int>(2), 3, new BinNode<int>(4));\n    BinNode<int> Right = new BinNode<int>(new BinNode<int>(6), 7, new BinNode<int>(8));\n    BinNode<int> bt = new BinNode<int>(Left, 5, Right);\n    // جرّب هنا العمليات التي نفّذتها في المختبر، ثم شغّل البرنامج.\n    PreOrder(bt);\n    Console.WriteLine();\n}"
        },
        "fallback": {
         "text": "مختبر الشجرة الثنائية: نشاط تفاعلي تنفّذ فيه عمليات المبنى وترى الرسم يتغيّر."

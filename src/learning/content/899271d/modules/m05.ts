@@ -354,7 +354,8 @@ const m05: ContentModule = {
          2,
          4,
          6
-        ]
+        ],
+        "program": "static void Main()\n{\n    Queue<int> q = new Queue<int>();\n    q.Insert(2);\n    q.Insert(4);\n    q.Insert(6);\n    // جرّب هنا العمليات التي نفّذتها في المختبر، ثم شغّل البرنامج.\n    Console.WriteLine(q);\n}"
        },
        "fallback": {
         "text": "مختبر الدور: نشاط تفاعلي تنفّذ فيه عمليات المبنى وترى الرسم يتغيّر."
@@ -1942,7 +1943,8 @@ const m05: ContentModule = {
          1,
          3,
          4
-        ]
+        ],
+        "program": "static void Main()\n{\n    Node<int> First = new Node<int>(1, new Node<int>(3, new Node<int>(4)));\n    Node<int> p = First;\n    // جرّب هنا العمليات التي نفّذتها في المختبر، ثم شغّل البرنامج.\n    Node<int> Pos = First;\n    while (Pos != null)\n    {\n        Console.Write(Pos.GetValue() + \" \");\n        Pos = Pos.GetNext();\n    }\n    Console.WriteLine();\n}"
        },
        "fallback": {
         "text": "مختبر سلسلة الخلايا: نشاط تفاعلي تنفّذ فيه عمليات المبنى وترى الرسم يتغيّر."
@@ -3069,7 +3071,8 @@ const m05: ContentModule = {
          "سامي",
          "ليلى",
          "أحمد"
-        ]
+        ],
+        "program": "static void Main()\n{\n    Queue<string> Q = new Queue<string>();\n    Q.Insert(\"سامي\");\n    Q.Insert(\"ليلى\");\n    Q.Insert(\"أحمد\");\n    // جرّب هنا العمليات التي نفّذتها في المختبر، ثم شغّل البرنامج.\n    Console.WriteLine(Q);\n}"
        },
        "fallback": {
         "text": "مختبر الدور: نشاط تفاعلي تنفّذ فيه عمليات المبنى وترى الرسم يتغيّر."

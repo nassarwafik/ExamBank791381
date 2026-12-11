@@ -843,7 +843,8 @@ const m07: ContentModule = {
         "name": "bt",
         "tree": [
          50
-        ]
+        ],
+        "program": "static void InOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    InOrder(bt.GetLeft());\n    Console.Write(bt.GetValue() + \" \");\n    InOrder(bt.GetRight());\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(50);\n    // جرّب هنا العمليات التي نفّذتها في المختبر، ثم شغّل البرنامج.\n    InOrder(bt);\n    Console.WriteLine();\n}"
        },
        "fallback": {
         "text": "مختبر شجرة البحث الثنائية: نشاط تفاعلي تنفّذ فيه عمليات المبنى وترى الرسم يتغيّر."
@@ -1750,7 +1751,8 @@ const m07: ContentModule = {
           6,
           8
          ]
-        ]
+        ],
+        "program": "static void InOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    InOrder(bt.GetLeft());\n    Console.Write(bt.GetValue() + \" \");\n    InOrder(bt.GetRight());\n}\n\nstatic void Main()\n{\n    BinNode<int> Left = new BinNode<int>(new BinNode<int>(2), 3, new BinNode<int>(4));\n    BinNode<int> Right = new BinNode<int>(new BinNode<int>(6), 7, new BinNode<int>(8));\n    BinNode<int> bt = new BinNode<int>(Left, 5, Right);\n    // جرّب هنا العمليات التي نفّذتها في المختبر، ثم شغّل البرنامج.\n    InOrder(bt);\n    Console.WriteLine();\n}"
        },
        "fallback": {
         "text": "مختبر شجرة البحث الثنائية: نشاط تفاعلي تنفّذ فيه عمليات المبنى وترى الرسم يتغيّر."
@@ -3549,7 +3551,8 @@ const m07: ContentModule = {
           60,
           80
          ]
-        ]
+        ],
+        "program": "static void InOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    InOrder(bt.GetLeft());\n    Console.Write(bt.GetValue() + \" \");\n    InOrder(bt.GetRight());\n}\n\nstatic void Main()\n{\n    BinNode<int> Left = new BinNode<int>(new BinNode<int>(10), 30, new BinNode<int>(40));\n    BinNode<int> Right = new BinNode<int>(new BinNode<int>(60), 70, new BinNode<int>(80));\n    BinNode<int> bt = new BinNode<int>(Left, 50, Right);\n    // جرّب هنا العمليات التي نفّذتها في المختبر، ثم شغّل البرنامج.\n    InOrder(bt);\n    Console.WriteLine();\n}"
        },
        "fallback": {
         "text": "مختبر شجرة البحث الثنائية: نشاط تفاعلي تنفّذ فيه عمليات المبنى وترى الرسم يتغيّر."

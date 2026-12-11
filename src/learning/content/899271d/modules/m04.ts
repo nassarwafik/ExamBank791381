@@ -237,7 +237,8 @@ const m04: ContentModule = {
          1,
          2,
          3
-        ]
+        ],
+        "program": "static void Main()\n{\n    Stack<int> s = new Stack<int>();\n    s.Push(1);\n    s.Push(2);\n    s.Push(3);\n    // جرّب هنا العمليات التي نفّذتها في المختبر، ثم شغّل البرنامج.\n    Console.WriteLine(s);\n}"
        },
        "fallback": {
         "text": "مختبر الراصّة: نشاط تفاعلي تنفّذ فيه عمليات المبنى وترى الرسم يتغيّر."
@@ -1457,7 +1458,8 @@ const m04: ContentModule = {
          13,
          15,
          17
-        ]
+        ],
+        "program": "static void Main()\n{\n    Node<int> Head = new Node<int>(13, new Node<int>(15, new Node<int>(17)));\n    Node<int> p = Head;\n    // جرّب هنا العمليات التي نفّذتها في المختبر، ثم شغّل البرنامج.\n    Node<int> Pos = Head;\n    while (Pos != null)\n    {\n        Console.Write(Pos.GetValue() + \" \");\n        Pos = Pos.GetNext();\n    }\n    Console.WriteLine();\n}"
        },
        "fallback": {
         "text": "مختبر سلسلة الخلايا: نشاط تفاعلي تنفّذ فيه عمليات المبنى وترى الرسم يتغيّر."

@@ -93,6 +93,7 @@ function indexOf(token, vars, objs) {
 exports.DS_PROGRAM_MAX = 16000;
 exports.DS_LIMITS = { lines: 120, steps: 260, objs: 80, items: 40, text: 80, frames: 40, vars: 30 };
 const isStr = (v) => typeof v === "string";
+const readProgram = (v) => (isStr(v) && v.trim() && v.length <= exports.DS_PROGRAM_MAX ? v : undefined);
 const isInt = (v) => Number.isInteger(v);
 const short = (v) => isStr(v) && v.length <= exports.DS_LIMITS.text;
 const rec = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : {});
@@ -310,7 +311,7 @@ function readDsTrace(config, limits = exports.DS_LIMITS, rich = false) {
             watch.push({ method: o.method, text: o.text, ok: o.ok, reason: isStr(o.reason) ? o.reason : null });
         }
     }
-    const program = isStr(c.program) && c.program.trim() && c.program.length <= exports.DS_PROGRAM_MAX ? c.program : undefined;
+    const program = readProgram(c.program);
     return { lines, ...(program ? { program } : {}), ...(short(c.given) || (isStr(c.given) && c.given.length <= 300) ? { given: c.given } : {}), ...(isStr(c.stdin) ? { stdin: c.stdin } : {}), steps,
         ...(pointers && pointers.length ? { pointers } : {}), ...(digits && digits.length ? { digits } : {}), ...(calls && calls.length ? { calls } : {}), ...(watch ? { watch } : {}) };
 }
@@ -609,6 +610,8 @@ function readDsLab(config) {
     const name = c.name === undefined ? null : isStr(c.name) && NAME.test(c.name) ? c.name : undefined;
     if (name === undefined)
         return null;
+    const program = readProgram(c.program);
+    const starter = program ? { program } : {};
     if (c.structure === "tree" || c.structure === "bst") {
         const tree = readTree(c.tree ?? null);
         if (tree === undefined)
@@ -617,7 +620,7 @@ function readDsLab(config) {
             return null;
         if (c.structure === "bst" && !isBst(tree))
             return null;
-        return { structure: c.structure, valueType: "int", name: name ?? "t", tree };
+        return { structure: c.structure, valueType: "int", name: name ?? "t", tree, ...starter };
     }
     if (c.structure !== "stack" && c.structure !== "queue" && c.structure !== "chain")
         return null;
@@ -630,7 +633,7 @@ function readDsLab(config) {
     const values = raw.map(v => (isStr(v) || typeof v === "number" ? readLabValue(String(v), valueType) : null));
     if (values.some(v => v === null))
         return null;
-    return { structure: c.structure, valueType, name: name ?? (c.structure === "stack" ? "s" : c.structure === "queue" ? "q" : "chain"), values: values };
+    return { structure: c.structure, valueType, name: name ?? (c.structure === "stack" ? "s" : c.structure === "queue" ? "q" : "chain"), values: values, ...starter };
 }
 function keyAtPath(t, path) {
     let n = t;

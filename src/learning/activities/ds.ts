@@ -106,6 +106,8 @@ export function indexOf(token: string, vars: Map<string, DsVal>, objs?: readonly
 export const DS_PROGRAM_MAX = 16000;
 export const DS_LIMITS = { lines: 120, steps: 260, objs: 80, items: 40, text: 80, frames: 40, vars: 30 } as const;
 const isStr = (v: unknown): v is string => typeof v === "string";
+/** CS-B2 / CS-B3: a program for the C# editor is a bounded, non-blank text; anything else is read as none (the activity is still shown). */
+const readProgram = (v: unknown): string | undefined => (isStr(v) && v.trim() && v.length <= DS_PROGRAM_MAX ? v : undefined);
 const isInt = (v: unknown): v is number => Number.isInteger(v);
 const short = (v: unknown): v is string => isStr(v) && v.length <= DS_LIMITS.text;
 const rec = (v: unknown) => (v && typeof v === "object" && !Array.isArray(v) ? (v as Record<string, unknown>) : {});
@@ -277,8 +279,7 @@ export function readDsTrace(config: unknown, limits: { steps: number; lines: num
       watch.push({ method: o.method, text: o.text, ok: o.ok, reason: isStr(o.reason) ? o.reason : null });
     }
   }
-  // CS-B2: a program that is not a bounded, non-blank text is read as none (the trace itself is still shown)
-  const program = isStr(c.program) && c.program.trim() && c.program.length <= DS_PROGRAM_MAX ? c.program : undefined;
+  const program = readProgram(c.program);
   return { lines, ...(program ? { program } : {}), ...(short(c.given) || (isStr(c.given) && c.given.length <= 300) ? { given: c.given as string } : {}), ...(isStr(c.stdin) ? { stdin: c.stdin } : {}), steps,
     ...(pointers && pointers.length ? { pointers } : {}), ...(digits && digits.length ? { digits } : {}), ...(calls && calls.length ? { calls } : {}), ...(watch ? { watch } : {}) };
 }
@@ -532,12 +533,15 @@ export function isBst(t: Bst | null): boolean {
 
 // ── lab config ────────────────────────────────────────────────────────────────────────────────────────────────────────
 export type DsValueType = "int" | "char" | "string";
-export type DsLabConfig =
+/** `program` (CS-B3): a starter program for the C# editor that builds the structure the lab starts with and prints it — written and
+ *  compiled by the authoring tool (scripts/ds-course/dsl.mjs labStarter); a lab without it offers no «افتح في محرر C#». */
+export type DsLabConfig = (
   | { structure: "stack"; valueType: DsValueType; name: string; values: string[] }
   | { structure: "queue"; valueType: DsValueType; name: string; values: string[] }
   | { structure: "chain"; valueType: DsValueType; name: string; values: string[] }
   | { structure: "tree"; valueType: "int"; name: string; tree: Bst | null }
-  | { structure: "bst"; valueType: "int"; name: string; tree: Bst | null };
+  | { structure: "bst"; valueType: "int"; name: string; tree: Bst | null }
+) & { program?: string };
 export const LAB_MAX_ITEMS = 8;
 /** A value the learner types (or the author gave), by the structure's element type. */
 export function readLabValue(text: string, type: DsValueType): string | null {
@@ -551,12 +555,14 @@ export function readDsLab(config: unknown): DsLabConfig | null {
   const c = rec(config);
   const name = c.name === undefined ? null : isStr(c.name) && NAME.test(c.name) ? c.name : undefined;
   if (name === undefined) return null;
+  const program = readProgram(c.program);
+  const starter = program ? { program } : {};
   if (c.structure === "tree" || c.structure === "bst") {
     const tree = readTree(c.tree ?? null);
     if (tree === undefined) return null;
     if (traverse(tree, "pre").some(n => !/^-?\d{1,3}$/.test(n.v))) return null;
     if (c.structure === "bst" && !isBst(tree)) return null;
-    return { structure: c.structure, valueType: "int", name: name ?? "t", tree };
+    return { structure: c.structure, valueType: "int", name: name ?? "t", tree, ...starter };
   }
   if (c.structure !== "stack" && c.structure !== "queue" && c.structure !== "chain") return null;
   const valueType: DsValueType = c.valueType === undefined ? "int" : c.valueType === "int" || c.valueType === "char" || c.valueType === "string" ? c.valueType : (null as never);
@@ -565,7 +571,7 @@ export function readDsLab(config: unknown): DsLabConfig | null {
   if (!Array.isArray(raw) || raw.length > LAB_MAX_ITEMS) return null;
   const values = raw.map(v => (isStr(v) || typeof v === "number" ? readLabValue(String(v), valueType) : null));
   if (values.some(v => v === null)) return null;
-  return { structure: c.structure, valueType, name: name ?? (c.structure === "stack" ? "s" : c.structure === "queue" ? "q" : "chain"), values: values as string[] };
+  return { structure: c.structure, valueType, name: name ?? (c.structure === "stack" ? "s" : c.structure === "queue" ? "q" : "chain"), values: values as string[], ...starter };
 }
 
 // ── figure config ─────────────────────────────────────────────────────────────────────────────────────────────────────
