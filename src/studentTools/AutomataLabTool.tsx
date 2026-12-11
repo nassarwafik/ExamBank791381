@@ -12,6 +12,9 @@ import { LAB_EXAMPLES } from "./automataLabExamples";
 import AutomataLabAlgorithms, { type Shelf } from "./AutomataLabAlgorithms";
 import AutomataWordTools from "./AutomataWordTools";
 import SaveDrawing from "./SaveDrawing";
+import AutomataLabFiles, { type FileSaid } from "./AutomataLabFiles";
+import { LAB_FILE_NAME, labFileOf, pngWithLabText } from "./automataLabFile";
+import { backgroundOf, saveDrawing } from "./drawingExport";
 import AutomataLabCanvas, { finePointer } from "./AutomataLabCanvas";
 import AutomataLabRun, { LabRunStack, playOf, type LabRun } from "./AutomataLabRun";
 import { PdaRows, TmRows } from "./AutomataLabRows";
@@ -35,6 +38,8 @@ import "./automataLab.css";
  * Everything stays in this panel: nothing is stored, sent or graded. A result belongs to the machine it ran on: any edit clears it.
  * AUTO-A7 — `incoming`: a COPY of a book activity's machine («افتح في مختبر الآلات», automataLabHandoff.ts) replaces the lab's machine
  * when it arrives (each new `seq` once), if the lab allows its kind; the activity's own machine never changes from here.
+ * AUTO-J1 (§34) — `files` (a course BOOK only, never an exam): the machine is saved as a JSON file or as a PNG picture that carries
+ * it, and opened again from either (AutomataLabFiles.tsx, automataLabFile.ts) — on this device only.
  */
 
 type Stamped<T> = { stamp: string; value: T };
@@ -52,10 +57,12 @@ const RAIL_ICONS: Record<LabPanel, ReactNode> = {
   words: icon("M4 17l4-10 4 10M5.5 13.5h5M15 11.5a2.5 2.5 0 0 1 5 0V17M20 14.5c-3 0-5 .5-5 1.5s2 1.5 5 0"),
 };
 
-export default function AutomataLabTool({ config, incoming, full = false }: {
+export default function AutomataLabTool({ config, incoming, full = false, files = false }: {
   config: AutomataLabToolV1; incoming?: { draft: LabDraft; seq: number };
   /** Phase E1 — the panel fills the screen («ملء الشاشة»): on a desktop the lab is laid out as a studio (AUTO-S1). */
   full?: boolean;
+  /** AUTO-J1 — the machine as a file («ملف»): a course book's lab only. */
+  files?: boolean;
 }) {
   const ids = useId().replace(/:/g, "");
   const kinds = config.kinds.length ? config.kinds : (["DFA"] as AutomatonKind[]);
@@ -65,6 +72,7 @@ export default function AutomataLabTool({ config, incoming, full = false }: {
   const [notice, setNotice] = useState(() => (incoming && accepted(incoming) ? FROM_ACTIVITY : ""));
   const [alphabetText, setAlphabetText] = useState(() => draft.alphabet.join(", "));
   const [alphabetError, setAlphabetError] = useState("");
+  const [fileSaid, setFileSaid] = useState<FileSaid | null>(null);   // AUTO-J1: what «ملف» last did, or why it refused
   const [batchText, setBatchText] = useState("");
   const [batch, setBatch] = useState<Stamped<BatchRow[]> | null>(null);
   const [lengthWanted, setLengthWanted] = useState(4);
@@ -89,6 +97,7 @@ export default function AutomataLabTool({ config, incoming, full = false }: {
       setAlphabetText(d.alphabet.join(", "));
       setAlphabetError("");
       setNotice(FROM_ACTIVITY);
+      setFileSaid(null);
     }
   }
 
@@ -122,8 +131,34 @@ export default function AutomataLabTool({ config, incoming, full = false }: {
     setAlphabetText(ex.alphabet.join(", "));
     setAlphabetError("");
     setNotice("");
+    setFileSaid(null);
   };
-  const clearAll = () => { const d = initialDraft(draft.kind); setDraft(d); setAlphabetText(d.alphabet.join(", ")); setAlphabetError(""); setNotice(""); };
+  const clearAll = () => { const d = initialDraft(draft.kind); setDraft(d); setAlphabetText(d.alphabet.join(", ")); setAlphabetError(""); setNotice(""); setFileSaid(null); };
+  // AUTO-J1 — a machine opened from a file replaces the lab's (the file was read and checked in automataLabFile.ts)
+  const openFile = (d: LabDraft, name: string) => {
+    setDraft(d);
+    setAlphabetText(d.alphabet.join(", "));
+    setAlphabetError("");
+    setNotice("");
+    setFileSaid({ ok: true, text: "فُتحت الآلة من الملف «" + name.slice(0, 80) + "»: " + KIND_LABEL[d.kind] + "، " + d.states.length.toLocaleString("ar-EG") + (d.states.length === 1 ? " حالة" : d.states.length <= 10 ? " حالات" : " حالة") + "." });
+  };
+  /** What a saved picture carries besides the drawing: the machine (null when the draft is not one — the picture is saved plain). */
+  const carry = files ? (png: Uint8Array) => { const f = labFileOf(draft); return f.ok ? pngWithLabText(png, f.text) : null; } : undefined;
+  /** «احفظ صورة PNG» of «ملف»: the lab's own drawing (the studio's clean copy; the player's in the stacked layout), the machine inside. */
+  const savePicture = async () => {
+    const f = labFileOf(draft);
+    const svg = rootBox.current?.querySelector<SVGSVGElement>(".lab-drawing svg");
+    if (!f.ok || !svg) { setFileSaid({ ok: false, text: f.ok ? "تُحفظ الصورة حين يظهر الرسم." : f.message }); return; }
+    try {
+      const kind = await saveDrawing(svg, LAB_FILE_NAME, backgroundOf(svg), carry);
+      setFileSaid(kind === "png+" ? { ok: true, text: "حُفظت الصورة machine.png في مجلد التنزيلات، والآلة داخلها: «افتح من ملف» يعيدها إلى المختبر." }
+        : { ok: false, text: kind === "png" ? "حُفظت الصورة، لكن تعذّر وضع الآلة داخلها. احفظ ملف JSON لتفتحها لاحقًا." : "حُفظت الصورة بصيغة SVG، وهي لا تحمل الآلة. احفظ ملف JSON لتفتحها لاحقًا." });
+    } catch { setFileSaid({ ok: false, text: "تعذّر حفظ الصورة." }); }
+  };
+  const fileTools = (compact: boolean) => files && <AutomataLabFiles draft={draft} kinds={kinds} compact={compact} onOpen={openFile} onPicture={savePicture} say={setFileSaid} />;
+  const fileLine = (studioLine: boolean) => files && fileSaid && (
+    <p className={(fileSaid.ok ? "stt-hint alab-notice" : "stt-error") + (studioLine ? " alab-line" : "")} role={fileSaid.ok ? "status" : "alert"} data-testid="alab-file-said">{fileSaid.text}</p>
+  );
 
   const setCell = (q: string, s: string, to: string) => edit({ ...draft, cells: { ...draft.cells, [cellKey(q, s)]: to ? [to] : [] } });
   const toggleCell = (q: string, s: string, to: string) => {
@@ -228,7 +263,7 @@ export default function AutomataLabTool({ config, incoming, full = false }: {
       <section className="learning-autodesign-section" aria-labelledby={ids + "-r"}>
         <h3 id={ids + "-r"} className="learning-autodesign-heading">{num("r")}الرسم والتشغيل خطوة خطوة</h3>
         {machine && scene
-          ? <div className="lab-drawing"><SaveDrawing fileName="machine" /><AutomatonPlayer key={stamp} machine={machine} scene={scene} words={[]} initialWord="" /></div>
+          ? <div className="lab-drawing"><SaveDrawing fileName="machine" carry={carry} /><AutomatonPlayer key={stamp} machine={machine} scene={scene} words={[]} initialWord="" /></div>
           : <p className="stt-hint">تظهر الآلة هنا حين تصبح جاهزة (انظر «الفحوص»).</p>}
       </section>
   );
@@ -371,6 +406,7 @@ export default function AutomataLabTool({ config, incoming, full = false }: {
             {/* AUTO-S5: on a narrow studio the bar keeps one row — the tail of a long label leaves the screen, never its name */}
             <button type="button" className="stt-btn" onClick={loadExample} aria-label={"افتح مثالًا: " + LAB_EXAMPLES[draft.kind].title} title={"افتح مثالًا: " + LAB_EXAMPLES[draft.kind].title}>افتح مثالًا<span className="alab-more">: {LAB_EXAMPLES[draft.kind].title}</span></button>
             <button type="button" className="stt-btn" onClick={clearAll}>آلة جديدة</button>
+            {fileTools(true)}
             <button type="button" className={"stt-btn alab-ready " + (ready ? "is-ok" : "is-warn")} onClick={() => choose("checks")} title="افتح «الفحوص»" data-testid="alab-ready">
               {ready ? readyText : "الآلة غير جاهزة: " + readyText}
             </button>
@@ -378,6 +414,7 @@ export default function AutomataLabTool({ config, incoming, full = false }: {
         </div>
         {notice && <p className="stt-hint alab-notice alab-line" role="status" data-testid="alab-from-activity">{notice}</p>}
         {alphabetError && <p id={ids + "-alpha-err"} className="stt-error alab-line" role="alert">{alphabetError}</p>}
+        {fileLine(true)}
         <div ref={splitBox} className="alab-split" style={{ "--alab-split": prefs.split + "%" } as CSSProperties}>
           <nav className="alab-rail" aria-label="اللوحات">
             <div role="tablist" aria-orientation="vertical" aria-label="اللوحات" onKeyDown={railKeys}>
@@ -407,7 +444,7 @@ export default function AutomataLabTool({ config, incoming, full = false }: {
                 <AutomataLabRun ids={ids} machine={machine} play={play} word={runNow?.word ?? ""} onRun={r => setRun(r && { stamp, value: r })}
                   extra={   // «حفظ صورة»: a clean copy of the drawing (no handles), with the run's step when a word is running
                     <div className="lab-drawing alab-save">
-                      <SaveDrawing fileName="machine" />
+                      <SaveDrawing fileName="machine" carry={carry} />
                       <div className="alab-export" aria-hidden="true" inert><Diagram machine={machine} scene={scene} step={play?.step ?? { active: [], used: [] }} ids={ids + "-save"} live={false} /></div>
                     </div>
                   } />
@@ -451,7 +488,7 @@ export default function AutomataLabTool({ config, incoming, full = false }: {
   }
 
   return (
-    <div className="alab" data-testid="tool-automataLab" dir="rtl">
+    <div ref={rootBox} className="alab" data-testid="tool-automataLab" dir="rtl">
       <section className="learning-autodesign-section" aria-labelledby={ids + "-m"}>
         <h3 id={ids + "-m"} className="learning-autodesign-heading">{num("m")}الآلة</h3>
         {notice && <p className="stt-hint alab-notice" role="status" data-testid="alab-from-activity">{notice}</p>}
@@ -484,6 +521,8 @@ export default function AutomataLabTool({ config, incoming, full = false }: {
           <button type="button" className="stt-btn" onClick={loadExample}>افتح مثالًا: {LAB_EXAMPLES[draft.kind].title}</button>
           <button type="button" className="stt-btn" onClick={clearAll}>آلة جديدة</button>
         </div>
+        {fileTools(false)}
+        {fileLine(false)}
       </section>
       {sStates}
       {sTransitions}

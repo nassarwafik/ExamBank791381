@@ -22,12 +22,16 @@
 //   • AUTO-A8 — browser-harness/automaton-question.html, the exam question «تصميم أوتومات»: the student's renderer (desktop: real
 //     double-clicks within the question's 3-state limit and an arrow drag; the saved answer is the machine only) and the teacher's editor
 //     (the reference built with the table is written to the private key); on the phone the table only and no sideways scroll.
+//   • AUTO-J1 (§34) — «ملف» in the book's lab: REAL downloads — machine.json, and machine.png, a sound PNG the browser decodes that carries
+//     that same text (its chunks' CRCs checked by Node's own zlib) — the picture opened again as the machine through the real file
+//     chooser, a refused file, and the studio's «ملف» menu inside the window with the tool bar still one row;
 //   node scripts/check-automata-lab-browser.mjs     (env: PLAYWRIGHT_CORE_DIR, CHROMIUM_PATH, optional HARNESS_OUT, SHOT_DIR)
 // In CI: .github/workflows/automata-lab-browser.yml (§32). HARNESS_OUT is emptied and removed here; SHOT_DIR (an existing folder) keeps the pictures.
 import fs from "node:fs";
 import os from "node:os";
 import http from "node:http";
 import path from "node:path";
+import zlib from "node:zlib";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { build } from "vite";
@@ -51,6 +55,24 @@ await new Promise(r => server.listen(0, "127.0.0.1", r));
 const origin = "http://127.0.0.1:" + server.address().port;
 let failures = 0;
 const check = (ok, what) => { console.log((ok ? "  ✓ " : "  ✗ ") + what); if (!ok) failures++; };
+
+// AUTO-J1 (§34) — a file the lab handed to the browser: a real download, read from where the browser put it.
+const downloaded = async (page, press) => { const [d] = await Promise.all([page.waitForEvent("download", { timeout: 15000 }), press()]); return { name: d.suggestedFilename(), bytes: fs.readFileSync(await d.path()) }; };
+/** A PNG's chunks in order — null when the signature, a length or a chunk's CRC (computed here by Node's zlib) is wrong. */
+const pngChunks = b => {
+  if (b.length < 20 || !b.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))) return null;
+  const chunks = [];
+  for (let at = 8; at < b.length;) {
+    if (at + 12 > b.length) return null;
+    const length = b.readUInt32BE(at);
+    if (at + 12 + length > b.length || zlib.crc32(b.subarray(at + 4, at + 8 + length)) !== b.readUInt32BE(at + 8 + length)) return null;
+    chunks.push({ type: b.subarray(at + 4, at + 8).toString("latin1"), data: b.subarray(at + 8, at + 8 + length) });
+    at += 12 + length;
+  }
+  return chunks;
+};
+/** The machine's text a lab picture carries ("" when none): the iTXt chunk named by the lab's format, uncompressed. */
+const carriedText = chunks => { const c = (chunks || []).find(x => x.type === "iTXt" && x.data.subarray(0, 23).equals(Buffer.from("exambank-automaton\0\0\0\0\0", "latin1"))); return c ? c.data.subarray(23).toString("utf8") : ""; };
 
 // AUTO-S6 (§31) — a drawing editor's look, measured: every state at rest (and every accept ring) against the sheet it is drawn on,
 // and where the arrows that move a state stand. The same measure in the lab's stacked layout and in the book's activity.
@@ -132,7 +154,8 @@ for (const [name, viewport, touch, theme] of [["desktop", { width: 1280, height:
   const errors = [], foreign = [];
   page.on("pageerror", e => errors.push(String(e)));
   page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
-  page.on("request", r => { if (!r.url().startsWith(origin)) foreign.push(r.url()); });
+  // (AUTO-J1: a `blob:` address of this very origin is the page's own memory — the picture being drawn, a file handed to the download — not a fetch)
+  page.on("request", r => { if (!r.url().startsWith(origin) && !r.url().startsWith("blob:" + origin + "/")) foreign.push(r.url()); });
   page.on("response", r => { if (r.status() >= 400) errors.push(r.status() + " " + new URL(r.url()).pathname); });
   await page.goto(origin + "/browser-harness/automata-lab.html");
   await page.getByTestId("student-tools-button").click();
@@ -268,6 +291,43 @@ for (const [name, viewport, touch, theme] of [["desktop", { width: 1280, height:
   await words.getByRole("button", { name: "حلّل الكلمة" }).click();
   check(/البادئات \(6\)/.test(await words.innerText()) && /اللواحق \(6\)/.test(await words.innerText()), "«أدوات الكلمات»: w = 01102 has 6 prefixes and 6 suffixes (ε and w included, as the book)");
   check(await section(/الرسم والتشغيل/).getByTestId("save-drawing").count() === 1, "«حفظ صورة» above the lab's drawing");
+
+  // AUTO-J1 (§34) — «ملف» (the book's lab): the machine saved as a file and as a picture that carries it, and opened again
+  {
+    const files = lab.getByTestId("alab-files"), saidLine = lab.getByTestId("alab-file-said");
+    const stateCount = () => section(/^[٠-٩]+\. الحالات/).locator(".learning-autodesign-statename").count();
+    const json = await downloaded(page, () => files.getByRole("button", { name: "احفظ ملف JSON" }).click());
+    let file = null; try { file = JSON.parse(json.bytes.toString("utf8")); } catch { /* reported below */ }
+    const n = file && Array.isArray(file.automaton?.states) ? file.automaton.states.length : -1;
+    check(json.name === "machine.json" && !!file && file.format === "exambank-automaton" && file.version === 1 && n >= 2 && n === await stateCount(),
+      "«احفظ ملف JSON»: a real download, machine.json — the lab's format, version 1, the " + n + " states on the screen");
+    const png = await downloaded(page, () => files.getByRole("button", { name: /^احفظ صورة PNG/ }).click());
+    const chunks = pngChunks(png.bytes);
+    check(png.name === "machine.png" && !!chunks && chunks[0].type === "IHDR" && chunks.at(-1).type === "IEND" && chunks.some(c => c.type === "IDAT"),
+      "«احفظ صورة PNG»: a real download, machine.png — a sound PNG (" + (chunks ? chunks.length + " chunks, every CRC right" : "NOT sound") + ", " + png.bytes.length + " bytes)");
+    check(carriedText(chunks) === json.bytes.toString("utf8") && carriedText(chunks).length > 50, "the picture carries the machine: the very text of machine.json, in one iTXt chunk before the end");
+    const size = await page.evaluate(async b64 => { try { const bmp = await createImageBitmap(new Blob([Uint8Array.from(atob(b64), c => c.charCodeAt(0))], { type: "image/png" })); return [bmp.width, bmp.height]; } catch { return [0, 0]; } }, png.bytes.toString("base64"));
+    check(size[0] >= 200 && size[1] >= 100, "and is still a picture: the browser decodes it (" + size.join("×") + " px)");
+    check(/والآلة داخلها/.test(await saidLine.innerText()) && await saidLine.getAttribute("role") === "status", "the lab says the picture carries the machine");
+    await section(/^[٠-٩]+\. الآلة/).getByRole("button", { name: "آلة جديدة" }).click();
+    check(await stateCount() === 1 && await saidLine.count() === 0, "«آلة جديدة»: one state, and what «ملف» said is gone");
+    const [chooser] = await Promise.all([page.waitForEvent("filechooser", { timeout: 15000 }), files.getByRole("button", { name: "افتح من ملف…" }).click()]);
+    await chooser.setFiles({ name: "machine.png", mimeType: "image/png", buffer: png.bytes });
+    await saidLine.waitFor({ timeout: 15000 });
+    check(/^فُتحت الآلة من الملف «machine\.png»/.test(await saidLine.innerText()) && await stateCount() === n, "«افتح من ملف…» (the real file chooser) with that picture: the machine is back, " + n + " states");
+    const again = await downloaded(page, () => files.getByRole("button", { name: "احفظ ملف JSON" }).click());
+    check(again.bytes.equals(json.bytes), "and it saves as the very same file: nothing was lost on the way through the picture");
+    await lab.getByTestId("alab-file-input").setInputFiles({ name: "notes.json", mimeType: "application/json", buffer: Buffer.from('{"kind":"DFA","states":["q0"],"alphabet":["a"],"start":"q5","accept":[],"transitions":[]}') });
+    await page.waitForFunction(() => /لا تقبلها المادة/.test(document.querySelector('[data-testid="alab-file-said"]')?.textContent || ""), null, { timeout: 15000 });
+    check(await saidLine.getAttribute("role") === "alert" && await stateCount() === n, "a file that is no machine of the course is refused aloud, and the machine on the screen stays");
+    await lab.getByTestId("alab-file-input").setInputFiles({ name: "photo.png", mimeType: "image/png", buffer: Buffer.concat([png.bytes.subarray(0, png.bytes.length - 12 - (12 + 23 + Buffer.byteLength(carriedText(chunks)))), png.bytes.subarray(png.bytes.length - 12)]) });
+    await page.waitForFunction(() => /هذه الصورة لا تحمل آلة/.test(document.querySelector('[data-testid="alab-file-said"]')?.textContent || ""), null, { timeout: 15000 });
+    check(await stateCount() === n, "the same picture without its machine chunk: «هذه الصورة لا تحمل آلة», nothing changes");
+    const reach = await files.evaluate(el => { const view = el.closest(".stt-panel-body").getBoundingClientRect(); return [...el.querySelectorAll("button")].map(b => b.getBoundingClientRect()).every(r => r.width > 0 && r.left >= view.left - 1 && r.right <= view.right + 1); });
+    check(reach && await files.getByRole("button").count() === 3, "the three actions of «ملف الآلة» are whole inside the panel (none is off the screen" + (name === "phone" ? ": they wrap on the phone)" : ")"));
+    if (name === "phone") check(await sideways() <= 1, "phone: no sideways scroll with «ملف الآلة» and its line (" + (await sideways()) + " px)");
+    if (shots) await section(/^[٠-٩]+\. الآلة/).screenshot({ path: path.join(shots, "automata-lab-files-" + name + ".png") });
+  }
 
   // the push-down example, step by step
   await lab.getByRole("radio", { name: "أوتومات مكدّس" }).check();
@@ -734,6 +794,32 @@ for (const [name, viewport, touch, theme] of [["desktop", { width: 1280, height:
   check(foreign.length === 0, "nothing fetched from another origin (" + foreign.slice(0, 2).join(" | ") + ")");
   await ctx.close();
 }
+// AUTO-J1 (§34) — the same lab as an EXAM page mounts it (`?exam`: the tool bar without the book's hand-over): no «ملف», no file chooser
+// in the page, and the picture «حفظ صورة» saves there carries no machine — stacked, and in the studio
+{
+  console.log("the lab on an exam page 1280×900");
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on("pageerror", e => errors.push(String(e)));
+  await page.goto(origin + "/browser-harness/automata-lab.html?exam");
+  await page.getByTestId("student-tools-button").click();
+  await page.getByRole("button", { name: "مختبر الآلات" }).click();
+  const lab = page.getByTestId("tool-automataLab");
+  await lab.waitFor({ timeout: 20000 });
+  await lab.getByRole("button", { name: /^افتح مثالًا: عدد a زوجي/ }).click();
+  const none = async () => await lab.getByTestId("alab-files").count() === 0 && await page.locator("input[type=file]").count() === 0 && await lab.getByRole("button", { name: /ملف/ }).count() === 0;
+  check(await none(), "an exam page's lab: no «ملف», no file chooser anywhere in the page (stacked)");
+  const plain = await downloaded(page, () => lab.getByTestId("save-drawing").click());
+  const chunks = pngChunks(plain.bytes);
+  check(plain.name === "machine.png" && !!chunks && carriedText(chunks) === "" && !chunks.some(c => c.type === "iTXt" || c.type === "tEXt" || c.type === "zTXt"), "its «حفظ صورة»: a sound PNG with no text chunk at all — no machine leaves an exam inside a picture");
+  await page.getByTestId("tool-fullscreen").click();
+  check(await lab.getAttribute("data-layout") === "studio" && await none(), "the same in the studio: no «ملف» in the tool bar");
+  const plain2 = await downloaded(page, () => lab.getByTestId("save-drawing").click());
+  check(carriedText(pngChunks(plain2.bytes)) === "" && !!pngChunks(plain2.bytes), "the studio's «حفظ صورة» there: no machine in the picture");
+  check(errors.length === 0, "no page error (" + errors.slice(0, 2).join(" | ") + ")");
+  await ctx.close();
+}
 // AUTO-S5 (§30) — medium screens, each its own window (a full-screen window is not resized): a Turing machine's run, the longest stage
 for (const [w, h] of [[1366, 768], [1280, 720], [1024, 768]]) {
   console.log("studio " + w + "×" + h);
@@ -750,6 +836,35 @@ for (const [w, h] of [[1366, 768], [1280, 720], [1024, 768]]) {
   check(await lab.getAttribute("data-layout") === "studio", "the studio layout");
   const rows = sel => page.evaluate(q => { const b = document.querySelector(q), kids = [...b.querySelectorAll("button, input, select")].filter(e => e.getBoundingClientRect().width > 0); return new Set(kids.map(e => Math.round(e.getBoundingClientRect().top / 20))).size; }, sel);
   check(await rows(".alab-bar") === 1, "the tool bar is one row (an automaton)");
+  // AUTO-J1 (§34) — the studio's «ملف»: one button in that row; its menu opens inside the window; real downloads and a real file chooser
+  {
+    const fileButton = lab.getByTestId("alab-file-menu");
+    await lab.getByRole("button", { name: /^افتح مثالًا/ }).first().click();
+    await fileButton.click();
+    const menu = lab.getByRole("menu", { name: "ملف الآلة" });
+    const mb = await menu.boundingBox(), bb = await fileButton.boundingBox();
+    const onTop = await menu.evaluate(el => [...el.querySelectorAll("[role=menuitem]")].every(i => { const r = i.getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return hit === i || i.contains(hit); }));
+    check(!!mb && mb.x >= 0 && mb.x + mb.width <= w && mb.y >= bb.y + bb.height - 1 && mb.y + mb.height <= h && onTop && await menu.getByRole("menuitem").count() === 3,
+      "«ملف»: its menu of 3 actions opens under the button, whole inside the window and above the drawing (" + (mb ? Math.round(mb.width) + "×" + Math.round(mb.height) + " at " + Math.round(mb.x) + "," + Math.round(mb.y) : "none") + ")");
+    check(await page.evaluate(() => document.activeElement?.getAttribute("role") === "menuitem"), "the menu's first action has the focus");
+    if (process.env.SHOT_DIR) await page.screenshot({ path: path.join(process.env.SHOT_DIR, "automata-lab-file-menu-" + w + "x" + h + ".png"), fullPage: false });
+    const json = await downloaded(page, () => menu.getByRole("menuitem", { name: "احفظ ملف JSON" }).click());
+    check(json.name === "machine.json" && await menu.count() === 0 && JSON.parse(json.bytes.toString("utf8")).automaton.kind === "DFA", "«احفظ ملف JSON» from the menu: a real download, and the menu closes");
+    await fileButton.click();
+    const png = await downloaded(page, () => menu.getByRole("menuitem", { name: /^احفظ صورة PNG/ }).click());
+    check(carriedText(pngChunks(png.bytes)) === json.bytes.toString("utf8"), "«احفظ صورة PNG» from the menu: the studio's clean drawing, a sound PNG that carries the machine");
+    await lab.getByRole("button", { name: "آلة جديدة" }).click();
+    await fileButton.click();
+    const [chooser] = await Promise.all([page.waitForEvent("filechooser", { timeout: 15000 }), menu.getByRole("menuitem", { name: "افتح من ملف…" }).click()]);
+    await chooser.setFiles({ name: "machine.png", mimeType: "image/png", buffer: png.bytes });
+    await lab.getByTestId("alab-file-said").waitFor({ timeout: 15000 });
+    check(/الحالات: 2/.test(await lab.getByTestId("alab-status").innerText()) && await lab.getByTestId("alab-canvas").locator(".learning-automaton-state").count() === 2,
+      "«افتح من ملف…» from the menu (the real file chooser): the machine is on the studio's drawing");
+    await lab.getByRole("button", { name: "تراجع", exact: true }).click();
+    check(/الحالات: 1/.test(await lab.getByTestId("alab-status").innerText()), "the drawing's «تراجع» brings back the machine the file replaced");
+    check(await rows(".alab-bar") === 1, "the tool bar is still one row with «ملف» and its line under it");
+    await lab.getByRole("button", { name: "آلة جديدة" }).click();
+  }
   await lab.getByTestId("alab-kind").selectOption("TM");
   await lab.getByRole("button", { name: /^افتح مثالًا: كلمات من a طولها زوجي/ }).click();   // found by its whole NAME, whatever of its label shows
   await lab.getByLabel("جرّب كلمة").fill("aa");
