@@ -450,7 +450,8 @@ const m00: ContentModule = {
         "values": [
          10,
          20
-        ]
+        ],
+        "program": "static void Main()\n{\n    Stack<int> s = new Stack<int>();\n    s.Push(10);\n    s.Push(20);\n    // جرّب هنا العمليات التي نفّذتها في المختبر، ثم شغّل البرنامج.\n    Console.WriteLine(s);\n}"
        },
        "fallback": {
         "text": "مختبر الراصّة: نشاط تفاعلي تنفّذ فيه عمليات المبنى وترى الرسم يتغيّر."

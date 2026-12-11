@@ -7,6 +7,8 @@
 //   • braces: one level each (`}` at the start of a line closes it on that line);
 //   • a `switch` block: `case …:` / `default:` one level in, the statements under them one more;
 //   • an open parenthesis or bracket carried to the next line, or a line starting with `.` (a call chain): one level more for that line;
+//   • a line starting with `&&`, `||`, `??` or `+` (never `++`) carries on the statement before it: one level more than that statement
+//     (CS-B2, docs/enterprise-csharp-simulator-to-editor-csb.md §9.7). Not `-`: «-3,» is an element of a list, «-1 => …» a switch arm;
 //   • a braceless `if (…)`, `else`, `for (…)`, `foreach (…)`, `while (…)`, `using (…)`, `lock (…)`, `fixed (…)`, `do`: the one statement
 //     that follows, one level in;
 //   • `#if` / `#else` / `#elif` / `#endif` / `#define` / `#undef` at the line's start (column 1); other directives at the code's level.
@@ -93,6 +95,9 @@ const BARE = /^(?:else|do)$/;
 const DIRECTIVE_LEFT = /^#\s*(?:if|elif|else|endif|define|undef)\b/;
 const CASE = /^(?:case\b|default\s*:)/;
 
+/** A line that carries on the statement before it with an operator no statement, list element or switch arm starts with. */
+const CARRIED = /^(?:&&|\|\||\?\?|\+(?!\+))/;
+
 /** Whether a line's code (trimmed, comments blanked) is a braceless control head: the next statement belongs to it. */
 function controlHead(code: string): boolean {
   if (BARE.test(code)) return true;
@@ -120,6 +125,7 @@ export function formatCSharp(text: string, indent = FORMAT_INDENT): string {
   let heads: ("if" | "other")[] = [];    // braceless control heads waiting for their statement (an `if` kept apart: an `else` may pair)
   let dangling: ("if" | "other")[] = []; // the heads the last statement closed: an `else` right after goes with the last `if` among them
   let shift = 0;                         // how far the last statement's first line moved: a continuation line the author aligned moves with it
+  let stmt = 0;                          // the level of the last statement's first line: a line carried on by an operator is one further in
   const width = (lead: string) => lead.replace(/\t/g, indent).length;
   let lastCode = "";                     // the last line's code (trimmed), to know whether a `{` opens a switch
   for (const raw of lines) {
@@ -143,16 +149,18 @@ export function formatCSharp(text: string, indent = FORMAT_INDENT): string {
     if (inSwitch && !closesSwitch && !CASE.test(code)) level++;
     if (parens > 0 && !/^[)\]]/.test(code)) level++;
     else if (code.startsWith(".")) level++;
-    const continued = (parens > 0 && !/^[)\]]/.test(code)) || code.startsWith(".");
+    const carried = parens === 0 && CARRIED.test(code);
+    const continued = (parens > 0 && !/^[)\]]/.test(code)) || code.startsWith(".") || carried;
     const pairs = /^else\b/.test(code) && heads.length === 0 ? dangling.lastIndexOf("if") : -1;
     if (pairs >= 0) level += pairs;                                 // the else of a braceless `if` inside a braceless head
     else if (heads.length > 0 && !code.startsWith("{")) level += heads.length;
     else if (heads.length > 0 && code.startsWith("{")) level += heads.length - 1;
+    if (carried) level = stmt + 1;
     const directive = /^#/.test(body);
     const old = width(raw.slice(0, raw.length - raw.trimStart().length));
     let lead = directive && DIRECTIVE_LEFT.test(body) ? "" : indent.repeat(level);
     if (continued && !directive) lead = " ".repeat(Math.max(lead.length, old + shift));   // kept aligned as the author aligned it
-    else if (code && !directive) shift = lead.length - old;
+    else if (code && !directive) { shift = lead.length - old; stmt = level; }
     out.push(endsInside ? lead + raw.trimStart() : lead + body);
     // what it leaves open for the next line
     const before = depth;
