@@ -59,8 +59,12 @@ export function download(blob: Blob, name: string) {
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 
-/** Saves the drawing as `<fileBase>.png` (twice its size), or `<fileBase>.svg` when a picture cannot be made here. */
-export async function saveDrawing(svg: SVGSVGElement, fileBase: string, background: string): Promise<"png" | "svg"> {
+/**
+ * Saves the drawing as `<fileBase>.png` (twice its size), or `<fileBase>.svg` when a picture cannot be made here.
+ * AUTO-J1 — `carry`: given the finished PNG's bytes, returns them carrying something more (the automata lab's machine, as a text chunk),
+ * or null to leave the picture as it is. A failure there never costs the picture: the plain PNG is saved ("png"), not "png+".
+ */
+export async function saveDrawing(svg: SVGSVGElement, fileBase: string, background: string, carry?: (png: Uint8Array) => Uint8Array | null): Promise<"png" | "png+" | "svg"> {
   const { markup, width, height } = svgMarkup(svg, background);
   const svgBlob = new Blob([markup], { type: "image/svg+xml;charset=utf-8" });
   try {
@@ -79,8 +83,10 @@ export async function saveDrawing(svg: SVGSVGElement, fileBase: string, backgrou
       ctx.drawImage(img, 0, 0, width, height);
       const png = await new Promise<Blob | null>(res => canvas.toBlob(res, "image/png"));
       if (!png) throw new Error("no picture");
-      download(png, fileBase + ".png");
-      return "png";
+      let carried: Uint8Array | null = null;
+      if (carry) { try { carried = carry(new Uint8Array(await png.arrayBuffer())); } catch { carried = null; } }
+      download(carried ? new Blob([carried as Uint8Array<ArrayBuffer>], { type: "image/png" }) : png, fileBase + ".png");
+      return carried ? "png+" : "png";
     } finally { URL.revokeObjectURL(url); }
   } catch {
     download(svgBlob, fileBase + ".svg");

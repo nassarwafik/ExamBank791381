@@ -39,6 +39,14 @@
 .alab-bar-field { display: inline-flex; align-items: center; gap: var(--eb-space-2); font-size: var(--eb-fs-13); color: var(--eb-text-secondary); }
 .alab-bar-field select { min-height: 40px; padding: 0 var(--eb-space-2); border: 1px solid var(--eb-border-strong); border-radius: var(--eb-r); background: var(--eb-surface); color: var(--eb-text); font: inherit; }
 .alab-bar-kind { font-weight: var(--eb-fw-semibold); }
+/* AUTO-J1 (§34) — «ملف»: in the studio's bar one button and its menu (under it); in the stacked layout a row of buttons. */
+.alab-files:not(.is-menu) { flex-wrap: wrap; }   /* a phone: the three actions go under each other, never off the screen */
+.alab-files.is-menu { position: relative; display: inline-flex; }
+.alab-menu { position: absolute; inset-block-start: calc(100% + 2px); inset-inline-end: 0; z-index: 6; display: flex; flex-direction: column; min-inline-size: 15rem; padding: var(--eb-space-1);
+  background: var(--eb-surface); color: var(--eb-text); border: 1px solid var(--eb-border-strong); border-radius: var(--eb-r); box-shadow: var(--eb-sh-md); }
+.alab-menu-item { min-block-size: 40px; padding: 0 var(--eb-space-3); border: 0; border-radius: var(--eb-r-sm); background: transparent; color: inherit; font: inherit; font-size: var(--eb-fs-14); text-align: start; cursor: pointer; white-space: nowrap; }
+.alab-menu-item:hover { background: var(--eb-surface-2); }
+.alab-menu-item:focus-visible { background: var(--eb-surface-2); outline: var(--eb-focus-ring); outline-offset: -2px; }
 .alab-ready.is-ok { border-color: var(--eb-success-tx); background: var(--eb-success-bg); color: var(--eb-success-tx); }
 .alab-ready.is-warn { border-color: var(--eb-danger-tx); background: var(--eb-danger-bg); color: var(--eb-danger-tx); }
 .alab.is-studio > .alab-line { margin: 0; padding: var(--eb-space-1) var(--eb-space-3); background: var(--eb-surface); border-block-end: 1px solid var(--eb-border); }

@@ -14,12 +14,15 @@ initThemePreference();
 
 // AUTO-A4 — the real-browser harness of «مختبر الآلات»: the 899271 book's own tool bar (its built-in tool set), on an RTL page with a
 // little text behind it, exactly as the reader mounts it. Driven by scripts/check-automata-lab-browser.mjs; never shipped.
+// AUTO-J1 (§34) — the reader mounts the bar as a BOOK's (`labHandoff`): the lab then has «ملف». With `?exam` in the address the bar is
+// mounted as an exam page mounts it (no `labHandoff`), so the check can see that the same lab there has no «ملف».
+const exam = new URLSearchParams(location.search).has("exam");
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <article style={{ maxWidth: 760, margin: "0 auto", padding: 16, lineHeight: 1.8 }}>
       <h1>الأوتومات المنتهي الحتمي</h1>
       <p>صفحة من الكتاب: افتح «الأدوات» ثم «مختبر الآلات».</p>
     </article>
-    <StudentToolDock studentTools={courseStudentTools("899271")} />
+    <StudentToolDock studentTools={courseStudentTools("899271")} labHandoff={!exam} />
   </StrictMode>
 );
