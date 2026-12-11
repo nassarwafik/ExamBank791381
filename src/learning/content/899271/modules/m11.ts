@@ -501,6 +501,28 @@ const m11: ContentModule = {
                 ]
               ],
               "origin": "book"
+            },
+            {
+              "id": "m11-l01-p03-b03",
+              "type": "simulation",
+              "simulationType": "automaton-lab-start",
+              "version": 1,
+              "title": "ابنِها في مختبر الآلات",
+              "description": "ابنِ آلة بجروت 2020 في المختبر: المدخل أعداد بالتمثيل الأحادي يفصل بينها الرمز #. ثم راجع آلتك على سلّم التصحيح أعلاه.",
+              "capabilities": {
+                "interactive": true
+              },
+              "config": {
+                "machine": "TM",
+                "alphabet": [
+                  "1",
+                  "#"
+                ]
+              },
+              "fallback": {
+                "text": "رابط تفاعلي: يفتح «مختبر الآلات» بآلة فارغة (آلة تورنغ، Σ = {1, #}) لتبنيها بنفسك."
+              },
+              "origin": "teacher-enrichment"
             }
           ]
         }

@@ -3,7 +3,7 @@
 //   • «افتح في مختبر الآلات» under EVERY simulator of the book («تتبّع الآلة خطوة بخطوة»): only where the page's tool bar holds a lab that
 //     allows the machine's kind (a book; never an exam's tool bar); it hands the machine the simulator shows, the places of its drawing
 //     and its example words; the lab opens its own copy and says so; the simulator never changes;
-//   • every simulator of the course (91) opens in the lab as the very machine it shows — none is changed on the way, none is refused;
+//   • every simulator of the course (93 since AUTO-B2 added the two everyday systems of unit 2) opens in the lab as the very machine it shows — none is changed on the way, none is refused;
 //   • the same button in the push-down / Turing «صمّم الآلة» exercises (the learner's own machine, as the finite-automaton exercise).
 import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
 import { render, cleanup, screen, fireEvent, within, act } from "@testing-library/react";
@@ -52,9 +52,9 @@ const tools = courseStudentTools("899271");
 const labStates = (panel: HTMLElement) => [...panel.querySelectorAll(".learning-autodesign-statename")].map(e => e.textContent);
 
 describe("B1 — the book's simulators", () => {
-  it("the course has 91 simulators — 49 deterministic, 19 non-deterministic, 10 push-down, 13 Turing — and its tool bar's lab allows the four kinds", () => {
+  it("the course has 93 simulators — 51 deterministic, 19 non-deterministic, 10 push-down, 13 Turing — and its tool bar's lab allows the four kinds", () => {
     const count = (k: string) => ALL.filter(b => machineOf(b).kind === k).length;
-    expect([ALL.length, count("DFA"), count("NFA"), count("PDA"), count("TM")]).toEqual([91, 49, 19, 10, 13]);
+    expect([ALL.length, count("DFA"), count("NFA"), count("PDA"), count("TM")]).toEqual([93, 51, 19, 10, 13]);   // 91 / 49 before AUTO-B2 (the parking gate and the turnstile, m02-l01)
     expect(tools!.tools.find(t => t.id === "automataLab")).toMatchObject({ kinds: ["DFA", "NFA", "PDA", "TM"] });
   });
   it("EVERY simulator opens in the lab as the very machine it shows: none refused, none changed on the way", () => {

@@ -24,6 +24,8 @@
 /* AUTO-A6b — «ارسم بالفأرة» (desktop): its own file, automataLabCanvas.css (the canvas imports it). */
 /* AUTO-A7 — a copy of a book activity's machine. */
 .alab-notice { color: var(--eb-text-secondary); }
+/* AUTO-B2 — a book task's empty machine, offered beside the machine being built */
+.alab-offer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--eb-space-2); }
 
 /* AUTO-S1 (docs/enterprise-automata-lab-a4.md §27; owner request 2026-12-10) — the lab's STUDIO layout (a desktop, in full screen):
    one tool bar, then [rail | panel | divider | drawing] from the right (RTL), then a status bar. The panel's width is the divider's

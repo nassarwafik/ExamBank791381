@@ -1,5 +1,5 @@
 // Unit 10 — آلة تورنغ (اللقاء 5، الشرائح 47–93؛ وظائف آلة تورنغ، الفصل 16).
-import { VIS, P, H, DEF, NOTE, TIP, SUM, OL, LIST, TABLE, EX, CLAR, SIM, MC, TF, SHORT, CLASSIFY, MATCH, ORDER, GUIDED, ADDED, DESIGN_MACHINE, tm } from "./dsl.mjs";
+import { VIS, P, H, DEF, NOTE, TIP, SUM, OL, LIST, TABLE, EX, CLAR, SIM, MC, TF, SHORT, CLASSIFY, MATCH, ORDER, GUIDED, ADDED, DESIGN_MACHINE, tm, LAB_START } from "./dsl.mjs";
 
 const len = w => [...w].length;
 export const AWB = tm({ states: ["q0", "q1", "q2", "q3"], alphabet: ["a", "b"], accept: ["q3"], t: [
@@ -206,6 +206,10 @@ export default {
             EX({ mode: "practice", title: "السؤال 2", prompt: "ابنوا آلة تورنغ على شريط ذاكرتها كلمة w فوق الأبجدية Σ = {a,b} مكتوبة من بداية الشريط. تكتب الآلة على الشريط من بدايته الكلمة w · R(w). إذا كانت الكلمة w فارغة لا تكتب الآلة شيئًا. مثلًا: قبل عمل الآلة يكون على الشريط بعد ├: abaa، وبعد عمل الآلة: abaaaaba." }),
             EX({ mode: "practice", title: "السؤال 6", prompt: "أمامكم اللغة L فوق الأبجدية Σ = {a,b}: L = {w | w ∈ Σ*، w = R(w)}. ابنوا آلة تورنغ تقبل اللغة L." }),
             EX({ mode: "practice", title: "السؤال 7", prompt: "ابنوا آلة تورنغ على شريط ذاكرتها كلمة w فوق الأبجدية Σ = {a,b} مكتوبة من بداية الشريط. تكتب الآلة على الشريط من بدايته الكلمة w · w. إذا كانت الكلمة w فارغة لا تكتب الآلة شيئًا. مثلًا: قبل عمل الآلة يكون على الشريط بعد ├: abaa، وبعد عمل الآلة: abaaabaa." }),
+            LAB_START({ machine: "TM", alphabet: ["1", "#"], title: "ابنِ آلة السؤال 1 في مختبر الآلات",
+              description: "للسؤال 1: المدخل أعداد بالتمثيل الأحادي يفصل بينها الرمز #." }),
+            LAB_START({ machine: "TM", alphabet: ["a", "b"], title: "ابنِ آلات الأسئلة 2، 6، 7 في مختبر الآلات",
+              description: "للأسئلة 2 و 6 و 7: الكلمات فوق الأبجدية {a, b}." }),
           ],
         },
       ],

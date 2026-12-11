@@ -1657,6 +1657,50 @@ const m10: ContentModule = {
               "prompt": "ابنوا آلة تورنغ على شريط ذاكرتها كلمة w فوق الأبجدية Σ = {a,b} مكتوبة من بداية الشريط. تكتب الآلة على الشريط من بدايته الكلمة w · w. إذا كانت الكلمة w فارغة لا تكتب الآلة شيئًا. مثلًا: قبل عمل الآلة يكون على الشريط بعد ├: abaa، وبعد عمل الآلة: abaaabaa.",
               "steps": [],
               "origin": "book"
+            },
+            {
+              "id": "m10-l05-p01-b07",
+              "type": "simulation",
+              "simulationType": "automaton-lab-start",
+              "version": 1,
+              "title": "ابنِ آلة السؤال 1 في مختبر الآلات",
+              "description": "للسؤال 1: المدخل أعداد بالتمثيل الأحادي يفصل بينها الرمز #.",
+              "capabilities": {
+                "interactive": true
+              },
+              "config": {
+                "machine": "TM",
+                "alphabet": [
+                  "1",
+                  "#"
+                ]
+              },
+              "fallback": {
+                "text": "رابط تفاعلي: يفتح «مختبر الآلات» بآلة فارغة (آلة تورنغ، Σ = {1, #}) لتبنيها بنفسك."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m10-l05-p01-b08",
+              "type": "simulation",
+              "simulationType": "automaton-lab-start",
+              "version": 1,
+              "title": "ابنِ آلات الأسئلة 2، 6، 7 في مختبر الآلات",
+              "description": "للأسئلة 2 و 6 و 7: الكلمات فوق الأبجدية {a, b}.",
+              "capabilities": {
+                "interactive": true
+              },
+              "config": {
+                "machine": "TM",
+                "alphabet": [
+                  "a",
+                  "b"
+                ]
+              },
+              "fallback": {
+                "text": "رابط تفاعلي: يفتح «مختبر الآلات» بآلة فارغة (آلة تورنغ، Σ = {a, b}) لتبنيها بنفسك."
+              },
+              "origin": "teacher-enrichment"
             }
           ]
         }

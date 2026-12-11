@@ -73,6 +73,19 @@ export function initialDraft(kind: AutomatonKind = "DFA"): LabDraft {
   return { kind, alphabet: ["a", "b"], states: ["q0"], start: "q0", accept: [], labels: {}, cells: {}, pda: [], tm: [], leftEnd: true };
 }
 
+/**
+ * AUTO-B2 — the empty machine of a task of the book: this kind, this input alphabet, one state. Null when the alphabet is not one the lab
+ * edits (a symbol it does not accept, a repeated one, none, too many) — never a machine of some other alphabet.
+ */
+export function startDraft(kind: AutomatonKind, alphabet: readonly unknown[]): LabDraft | null {
+  if (!AUTOMATON_KINDS.includes(kind) || !Array.isArray(alphabet) || alphabet.length < 1 || alphabet.length > LIMITS.symbols) return null;
+  if (!alphabet.every(s => typeof s === "string" && isLabSymbol(s)) || new Set(alphabet).size !== alphabet.length) return null;
+  return { ...initialDraft(kind), alphabet: [...(alphabet as string[])] };
+}
+/** Nothing is built yet: one state, no accepting state, no transition (replacing such a draft loses nothing). */
+export const nothingBuilt = (d: LabDraft): boolean =>
+  d.states.length === 1 && d.accept.length === 0 && d.pda.length === 0 && d.tm.length === 0 && Object.values(d.cells).every(c => c.length === 0);
+
 /** The first free name q0, q1, … (or a prefix of the caller's: qT, qT1, …). */
 export function nextStateName(states: readonly string[], prefix = "q"): string {
   if (prefix !== "q" && !states.includes(prefix)) return prefix;

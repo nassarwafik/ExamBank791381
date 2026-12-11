@@ -1,5 +1,5 @@
 // Unit 11 — مراجعة وأسئلة بجروت (اللقاء 6؛ اللقاء 5، الشريحة 91).
-import { P, H, SUM, TABLE, EX, CLAR, SIM, MC, TF, SHORT, CLASSIFY, ORDER, GUIDED, ADDED, nfa, pda, tm } from "./dsl.mjs";
+import { P, H, SUM, TABLE, EX, CLAR, SIM, MC, TF, SHORT, CLASSIFY, ORDER, GUIDED, ADDED, nfa, pda, tm, LAB_START } from "./dsl.mjs";
 
 // Bagrut 2016: foo(x, y, z) = x if x % 3 == 0, y if x % 3 == 1, else z (x, y, z > 0), unary with #; the answer between two $
 export const FOO2016 = tm({ states: ["c0", "c1", "c2", "p", "back", "f", "ys", "skip", "zs", "acc"], start: "c0", alphabet: ["1", "#"], accept: ["acc"], tape: ["$"], t: [
@@ -77,6 +77,8 @@ export default {
               ["نسي كتابة الحل بين علامتي $", "20%"],
               ["نسي إحدى علامتي $", "15%"],
             ], { caption: "سلّم التصحيح — من مؤتمر مجتمعات علوم الحاسوب: أخطاء محتملة" }),
+            LAB_START({ machine: "TM", alphabet: ["1", "#"],
+              description: "ابنِ آلة بجروت 2020 في المختبر: المدخل أعداد بالتمثيل الأحادي يفصل بينها الرمز #. ثم راجع آلتك على سلّم التصحيح أعلاه." }),
           ],
         },
       ],

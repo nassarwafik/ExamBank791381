@@ -5,7 +5,7 @@ import { AutomatonPlayer } from "../learning/activities/AutomatonPlayer";
 import { Diagram } from "../learning/activities/automatonDiagram";
 import {
   BLANK, BOTTOM, EPS, KIND_LABEL, LEFT_END, MAX_STATES, addState, addTrapState, cellKey, checkDraft, initialDraft, labLayout, languageMaxLength,
-  languageUpTo, missingArrows, nondeterminism, parseAlphabet, parseWords, removeState, runBatch, setAlphabet, unreachableStates,
+  languageUpTo, missingArrows, nondeterminism, nothingBuilt, parseAlphabet, parseWords, removeState, runBatch, setAlphabet, startDraft, unreachableStates,
   type AutomatonKind, type BatchRow, type LabDraft, type LanguageListing, type PdaRow, type TmRow,
 } from "./automataLab";
 import { LAB_EXAMPLES } from "./automataLabExamples";
@@ -40,6 +40,8 @@ import "./automataLab.css";
  * when it arrives (each new `seq` once), if the lab allows its kind; the activity's own machine never changes from here.
  * AUTO-B1 (§35) — `incoming` may instead carry a machine of the BOOK (a simulator's, `book`): the lab makes its own draft of it — only
  * when it can edit that machine without loss — with the places of the simulator's drawing, and its example words in «كلمات كثيرة».
+ * AUTO-B2 (§36) — or a TASK of the book to build from nothing (`start`: its kind and alphabet): the lab starts that empty machine —
+ * unless a machine is being built here: then that machine stays, and the empty one is OFFERED (one press), never forced.
  * AUTO-J1 (§34) — `files` (a course BOOK only, never an exam): the machine is saved as a JSON file or as a PNG picture that carries
  * it, and opened again from either (AutomataLabFiles.tsx, automataLabFile.ts) — on this device only.
  */
@@ -49,11 +51,17 @@ const shown = (w: string) => (w === "" ? "ε" : w);
 const FROM_ACTIVITY = "فُتحت هنا نسخة من آلتك في التمرين. ما تغيّره في المختبر لا يغيّر التمرين، والتحقق من الحل يبقى في التمرين.";
 const FROM_BOOK = "فُتحت هنا نسخة من آلة المحاكاة في الكتاب. غيّرها وجرّب عليها ما تشاء: محاكاة الكتاب لا تتغيّر.";
 
+const FROM_TASK = "مختبر فارغ لمسألة الكتاب: ابنِ آلتك هنا وجرّبها على كلماتك. ما تبنيه لا يُرسل ولا يُصحَّح؛ احفظه ملفًّا إن أردت الرجوع إليه.";
+
 type Arrival = { draft: LabDraft; notice: string; words: string };
 /** The lab's own machine for what arrived — null when this lab does not allow its kind, or cannot edit that machine as it is. */
 function arrival(i: LabIncoming | undefined, kinds: readonly AutomatonKind[]): Arrival | null {
   if (!i) return null;
   if ("draft" in i) return kinds.includes(i.draft.kind) ? { draft: copyDraft(i.draft), notice: FROM_ACTIVITY, words: "" } : null;
+  if ("start" in i) {
+    const draft = kinds.includes(i.start.kind) ? startDraft(i.start.kind, i.start.alphabet) : null;
+    return draft ? { draft, notice: FROM_TASK, words: "" } : null;
+  }
   if (!kinds.includes(i.book.machine.kind)) return null;
   const draft = bookDraft(i.book);
   return draft ? { draft, notice: FROM_BOOK, words: bookWordsText(i.book.words) } : null;
@@ -86,6 +94,7 @@ export default function AutomataLabTool({ config, incoming, full = false, files 
   const [alphabetText, setAlphabetText] = useState(() => draft.alphabet.join(", "));
   const [alphabetError, setAlphabetError] = useState("");
   const [fileSaid, setFileSaid] = useState<FileSaid | null>(null);   // AUTO-J1: what «ملف» last did, or why it refused
+  const [offer, setOffer] = useState<LabDraft | null>(null);          // AUTO-B2: a book task's empty machine, offered while a machine is being built here
   const [batchText, setBatchText] = useState(() => first?.words ?? "");
   const [batch, setBatch] = useState<Stamped<BatchRow[]> | null>(null);
   const [lengthWanted, setLengthWanted] = useState(4);
@@ -105,15 +114,38 @@ export default function AutomataLabTool({ config, incoming, full = false, files 
   if (incoming && incoming.seq !== seenIncoming) {
     setSeenIncoming(incoming.seq);
     const a = arrival(incoming, kinds);
-    if (a) {
+    if (a && "start" in incoming && !nothingBuilt(draft)) {
+      // AUTO-B2 — a machine is being built here: it stays; the task's empty machine waits for one press
+      setOffer(a.draft);
+      setNotice("");
+      setFileSaid(null);
+    } else if (a) {
       setDraft(a.draft);
       setAlphabetText(a.draft.alphabet.join(", "));
       setAlphabetError("");
       setNotice(a.notice);
       setFileSaid(null);
+      setOffer(null);
       if ("book" in incoming) setBatchText(a.words);   // a simulator's example words, ready for «شغّل الكل» (a copy of the learner's own machine keeps the learner's words)
     }
   }
+  const takeOffer = () => {
+    if (!offer) return;
+    setDraft(offer);
+    setAlphabetText(offer.alphabet.join(", "));
+    setAlphabetError("");
+    setNotice(FROM_TASK);
+    setFileSaid(null);
+    setOffer(null);
+  };
+  const offerLine = (studioLine: boolean) => offer && (
+    <p className={"stt-hint alab-notice alab-offer" + (studioLine ? " alab-line" : "")} role="status" data-testid="alab-task-offer">
+      <span>في المختبر آلة تعمل عليها، وبقيت كما هي.</span>{" "}
+      <button type="button" className="stt-btn" onClick={takeOffer}>
+        ابدأ آلة فارغة لمسألة الكتاب ({KIND_LABEL[offer.kind]}، <bdi dir="ltr">Σ = {"{" + offer.alphabet.join(", ") + "}"}</bdi>)
+      </button>
+    </p>
+  );
 
   const checked = useMemo(() => checkDraft(draft), [draft]);
   const machine = checked.machine;
@@ -146,14 +178,16 @@ export default function AutomataLabTool({ config, incoming, full = false, files 
     setAlphabetError("");
     setNotice("");
     setFileSaid(null);
+    setOffer(null);
   };
-  const clearAll = () => { const d = initialDraft(draft.kind); setDraft(d); setAlphabetText(d.alphabet.join(", ")); setAlphabetError(""); setNotice(""); setFileSaid(null); };
+  const clearAll = () => { const d = initialDraft(draft.kind); setDraft(d); setAlphabetText(d.alphabet.join(", ")); setAlphabetError(""); setNotice(""); setFileSaid(null); setOffer(null); };
   // AUTO-J1 — a machine opened from a file replaces the lab's (the file was read and checked in automataLabFile.ts)
   const openFile = (d: LabDraft, name: string) => {
     setDraft(d);
     setAlphabetText(d.alphabet.join(", "));
     setAlphabetError("");
     setNotice("");
+    setOffer(null);
     setFileSaid({ ok: true, text: "فُتحت الآلة من الملف «" + name.slice(0, 80) + "»: " + KIND_LABEL[d.kind] + "، " + d.states.length.toLocaleString("ar-EG") + (d.states.length === 1 ? " حالة" : d.states.length <= 10 ? " حالات" : " حالة") + "." });
   };
   /** What a saved picture carries besides the drawing: the machine (null when the draft is not one — the picture is saved plain). */
@@ -427,6 +461,7 @@ export default function AutomataLabTool({ config, incoming, full = false, files 
           </div>
         </div>
         {notice && <p className="stt-hint alab-notice alab-line" role="status" data-testid="alab-from-activity">{notice}</p>}
+        {offerLine(true)}
         {alphabetError && <p id={ids + "-alpha-err"} className="stt-error alab-line" role="alert">{alphabetError}</p>}
         {fileLine(true)}
         <div ref={splitBox} className="alab-split" style={{ "--alab-split": prefs.split + "%" } as CSSProperties}>
@@ -506,6 +541,7 @@ export default function AutomataLabTool({ config, incoming, full = false, files 
       <section className="learning-autodesign-section" aria-labelledby={ids + "-m"}>
         <h3 id={ids + "-m"} className="learning-autodesign-heading">{num("m")}الآلة</h3>
         {notice && <p className="stt-hint alab-notice" role="status" data-testid="alab-from-activity">{notice}</p>}
+        {offerLine(false)}
         {kinds.length > 1 ? (
           <fieldset className="alab-kinds">
             <legend className="stt-label">نوع الآلة</legend>
