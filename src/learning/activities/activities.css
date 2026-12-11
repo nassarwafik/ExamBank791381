@@ -790,8 +790,10 @@
 .learning-automaton-grid{ display:flex; flex-wrap:wrap; gap:var(--eb-space-3); align-items:flex-start; min-width:0; }
 .learning-automaton-canvas{ flex:1 1 20rem; min-width:0; max-width:100%; overflow-x:auto; border:1px solid var(--eb-border); border-radius:var(--eb-r-lg); background:var(--eb-surface); }
 .learning-automaton-svg{ display:block; height:auto; }
-.learning-automaton-circle{ fill:var(--eb-surface); stroke:var(--eb-border-strong); stroke-width:2; transition:fill 160ms ease, stroke 160ms ease; }
-.learning-automaton-ring{ fill:none; stroke:var(--eb-border-strong); stroke-width:1.5; }
+/* AUTO-S6 (docs/enterprise-automata-lab-a4.md §31): a state at rest and an accept state's second ring in the arrows' colour — a
+   drawing's lines need 3:1 on the sheet (WCAG 1.4.11; the border's colour was 1.6:1, and the ring is what tells an accept state). */
+.learning-automaton-circle{ fill:var(--eb-surface); stroke:var(--eb-muted); stroke-width:2; transition:fill 160ms ease, stroke 160ms ease; }
+.learning-automaton-ring{ fill:none; stroke:var(--eb-muted); stroke-width:1.5; }
 .learning-automaton-state.is-active .learning-automaton-circle{ fill:var(--eb-primary-100); stroke:var(--eb-primary); stroke-width:3.5; }
 .learning-automaton-state.is-active .learning-automaton-ring{ stroke:var(--eb-primary); }
 .learning-automaton-name{ fill:var(--eb-text); font-size:15px; font-weight:600; font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
