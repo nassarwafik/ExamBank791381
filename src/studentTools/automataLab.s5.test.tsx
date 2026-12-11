@@ -3,8 +3,8 @@
 //   • a label's tail may leave a narrow screen (CSS), its NAME never does: the example's button, «شغّل خطوة خطوة», «إنهاء التشغيل»;
 //   • two presses on the divider give the panel its first width back (kept on the device);
 //   • the style sheet: every S5 rule that touches the shared drawing or its tools is the studio's own (the stacked layout, the book's
-//     activity and the exam's questions keep their look); a state at rest is drawn in the arrows' colour, the state a run is in is
-//     not restyled; the arrows that point stand where they point; widths are the studio's own (container queries).
+//     activity and the exam's questions keep their layout); widths are the studio's own (container queries). The drawing's own two
+//     rules (a state at rest at 3:1, the arrows' order) became every drawing's in AUTO-S6 (§31) and are proved there.
 import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
 import { render, cleanup, screen, fireEvent } from "@testing-library/react";
 import { readFileSync } from "node:fs";
@@ -67,21 +67,8 @@ describe("S5 — the style sheet", () => {
     expect(shared.length).toBeGreaterThan(5);
     for (const sel of shared) expect(sel.startsWith(".alab.is-studio ") || /^\.alab-(run-form|start|bar)\b/.test(sel), sel).toBe(true);   // the run's row, the first-steps card and the bar exist in the studio only
   });
-  it("a state at rest and an accept state's ring are drawn in the arrows' colour; the state a run is in is not restyled", () => {
-    const rest = rules.find(r => r.selectors.some(sel => sel.includes(".learning-automaton-circle")))!;
-    expect(rest.selectors).toEqual([
-      ".alab.is-studio .learning-automaton-state:not(.is-active) .learning-automaton-circle",
-      ".alab.is-studio .learning-automaton-state:not(.is-active) .learning-automaton-ring",
-    ]);
-    expect(rest.body.replace(/\s+/g, "")).toBe("stroke:var(--eb-muted);");
-    const book = readFileSync("src/learning/activities/activities.css", "utf8");
-    expect(book).toContain(".learning-automaton-edge{ fill:none; stroke:var(--eb-muted);");                 // the arrows' colour is that token
-    expect(book).toContain(".learning-automaton-circle{ fill:var(--eb-surface); stroke:var(--eb-border-strong);");   // the book's own look is untouched
-  });
-  it("the arrows that point stand where they point (the studio only)", () => {
-    const nudge = rules.find(r => r.selectors.includes(".alab.is-studio .alab-nudge"))!;
-    expect(nudge.body).toContain("direction: ltr");
-  });
+  // (S5's two rules for the drawing itself — a state at rest at 3:1, «←» at the left — were the studio's only; by the owner's decision of
+  //  2026-12-11 they are every drawing's: AUTO-S6, §31, proved in src/learning/activities/automatonDiagram.contrast.test.tsx.)
   it("widths are the studio's and the stage's own (the divider moves them): container queries, not the window's width", () => {
     expect(s5).toContain(".alab.is-studio { container: alab / inline-size; }");
     expect(s5).toContain(".alab-stage { container: alab-stage / inline-size; }");

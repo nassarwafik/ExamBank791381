@@ -4,7 +4,8 @@
 .alab-canvas { display: flex; flex-direction: column; gap: var(--eb-space-2); }
 .alab-canvas-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--eb-space-2); }
 .alab-canvas-tools .learning-autodesign-btn.is-quiet { margin-inline-start: 0; }
-.alab-nudge { display: inline-flex; gap: var(--eb-space-1); margin-inline-start: auto; }
+/* AUTO-S6 (§31): arrows that point are placed where they point — «←» at the left, «→» at the right, whatever the page's direction */
+.alab-nudge { display: inline-flex; gap: var(--eb-space-1); margin-inline-start: auto; direction: ltr; }
 .alab-canvas-stage { position: relative; }
 .alab-canvas-box { position: relative; min-block-size: 16rem; cursor: default; touch-action: none; user-select: none; border: 1px dashed var(--eb-line-2); border-radius: var(--eb-r); }
 /* AUTO-S4 — the lab's studio sizes the drawing (--alab-zoom-w: its width at the chosen size); the sheet scrolls when it is larger.

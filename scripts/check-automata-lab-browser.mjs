@@ -9,6 +9,7 @@
 //   • AUTO-S1 — in full screen on the desktop the lab is a studio: the drawing beside the panel, a real divider drag, a real double-click;
 //   • AUTO-S2 — a word runs step by step on the studio's drawing editor itself, and an edit of the machine ends the run;
 //   • AUTO-S3/S4 — the drawing's size (a click still lands under the pointer), «لائم الرسم», a check's state chosen on the drawing;
+//   • AUTO-S6 — S5's contrast and arrow order in EVERY drawing editor: the stacked layout and the book's activity, measured;
 //   • AUTO-S5 — the polish, measured: the drawing's lines at 3:1, «←» at the left, names kept whole, 1366×768 / 1280×720 / 1024×768;
 //   • AUTO-A7 — browser-harness/automata-design.html, a book «صمّم الآلة» exercise beside the book's tool bar: on the desktop the lab's
 //     drawing editor in the activity (real double-clicks and an arrow drag; the exercise's 3-state limit holds), «فحص سريع لآلتك», and
@@ -45,6 +46,19 @@ const origin = "http://127.0.0.1:" + server.address().port;
 let failures = 0;
 const check = (ok, what) => { console.log((ok ? "  ✓ " : "  ✗ ") + what); if (!ok) failures++; };
 
+// AUTO-S6 (§31) — a drawing editor's look, measured: every state at rest (and every accept ring) against the sheet it is drawn on,
+// and where the arrows that move a state stand. The same measure in the lab's stacked layout and in the book's activity.
+const editorLook = sheet => sheet.evaluate(el => {
+  const rgb = c => { const m = /rgba?\(([^)]+)\)/.exec(c); return m ? m[1].split(/[,\s/]+/).filter(Boolean).map(Number) : null; };
+  const lum = ([r, g, b]) => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  let bg = null;
+  for (let e = el.querySelector("svg"); e && !bg; e = e.parentElement) { const c = rgb(getComputedStyle(e).backgroundColor); if (c && (c[3] === undefined || c[3] === 1)) bg = c; }
+  bg = bg || [255, 255, 255];
+  const lines = [...el.querySelectorAll(".learning-automaton-state:not(.is-active) .learning-automaton-circle, .learning-automaton-state:not(.is-active) .learning-automaton-ring")];
+  const root = el.closest(".alab-canvas"), x = l => root.querySelector('.alab-nudge [aria-label="' + l + '"]').getBoundingClientRect().x;
+  return { count: lines.length, rings: lines.filter(c => c.classList.contains("learning-automaton-ring")).length, least: Math.min(...lines.map(c => ratio(rgb(getComputedStyle(c).stroke), bg))), leftFirst: x("يسارًا") < x("يمينًا") };
+});
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, headless: true, args: ["--no-sandbox"] });
 // the phone is a real phone: a touch screen, a coarse pointer (so no drawing editor), not a narrow desktop window with a mouse
 for (const [name, viewport, touch] of [["desktop", { width: 1280, height: 900 }, false], ["phone", { width: 390, height: 844 }, true]]) {
@@ -79,6 +93,18 @@ for (const [name, viewport, touch] of [["desktop", { width: 1280, height: 900 },
   // A6b: «ارسم بالفأرة» on a desktop — real mouse drags on the drawing (a phone has the table only)
   if (name === "desktop") {
     const canvas = lab.getByTestId("alab-canvas");
+    // AUTO-S6 (§31) — the stacked layout: the example has a state at rest and an accept state
+    // (each state chosen in turn, so each is measured at rest while another is the chosen one)
+    const chooser = lab.getByRole("group", { name: "أدوات الرسم" }).getByLabel("الحالة"), chosenWas = await chooser.inputValue();
+    const stacked = { count: 0, rings: 0, least: Infinity, leftFirst: true };
+    for (const q of await chooser.locator("option").allInnerTexts()) {
+      await chooser.selectOption(q);
+      const one = await editorLook(canvas);
+      stacked.count += one.count; stacked.rings += one.rings; stacked.least = Math.min(stacked.least, one.least); stacked.leftFirst = stacked.leftFirst && one.leftFirst;
+    }
+    await chooser.selectOption(chosenWas);
+    check(stacked.count >= 2 && stacked.rings >= 1 && stacked.least >= 3, "stacked layout: every state at rest and the accept ring are drawn at 3:1 or more on the sheet (" + stacked.count + " measures, " + stacked.rings + " of a ring, the least " + stacked.least.toFixed(2) + ")");
+    check(stacked.leftFirst, "stacked layout: «←» stands at the left of «→»");
     const center = async q => { await canvas.scrollIntoViewIfNeeded(); const b = await canvas.locator("g.learning-automaton-state").filter({ hasText: new RegExp("^" + q + "$") }).locator("circle").first().boundingBox(); return { x: b.x + b.width / 2, y: b.y + b.height / 2, r: b.width / 2 }; };
     const dragFrom = async (from, to, opts = {}) => {
       await page.mouse.move(from.x, from.y); await page.mouse.down();
@@ -326,6 +352,9 @@ for (const [name, viewport, touch] of [["desktop", { width: 1280, height: 900 },
     await page.mouse.dblclick(b2.x + b2.width - 12, b2.y + b2.height - 12);
     await act.getByText(/^بلغت الحد: 3 حالة\.$/).waitFor({ timeout: 5000 });
     check(await act.locator(".learning-autodesign-staterow").count() === 3, "the exercise's limit holds in the drawing: a fourth state is refused («بلغت الحد: 3»)");
+    const inBook = await editorLook(canvas);   // AUTO-S6 (§31) — the same editor in a book's «صمّم الآلة»: three states, one of them chosen
+    check(inBook.count >= 2 && inBook.least >= 3, "book activity: every state at rest is drawn at 3:1 or more on the sheet (" + inBook.count + " lines, the least " + inBook.least.toFixed(2) + ")");
+    check(inBook.leftFirst, "book activity: «←» stands at the left of «→»");
     await centre();
     const pick = await center("q0");
     await page.mouse.click(pick.x, pick.y);                                           // q0 chosen: its four link handles (A16a)
