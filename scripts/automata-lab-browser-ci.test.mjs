@@ -49,7 +49,7 @@ describe("the automata lab's browser check runs in CI", () => {
     expect(paths.length).toBeGreaterThan(5);
   });
   it("the script's pages are known, and every file they import is inside the path filter", () => {
-    expect(pages).toEqual(["automata-lab", "automata-design", "automaton-question", "machine-question", "machine-trace"]);
+    expect([...pages].sort()).toEqual(["automata-design", "automata-exam-paper", "automata-lab", "automaton-question", "machine-question", "machine-trace"]);   // AUTO-S7: the exam paper
     expect(imports.length).toBeGreaterThan(15);
     expect(imports.filter(f => !covered(f))).toEqual([]);
     for (const page of pages) for (const ext of [".html", ".tsx"]) expect(covered("browser-harness/" + page + ext), page + ext).toBe(true);
