@@ -1,0 +1,63 @@
+name: Automata Lab Real Chromium Gate
+# docs/enterprise-automata-lab-a4.md §32 — «مختبر الآلات» in a real Chromium: scripts/check-automata-lab-browser.mjs builds the lab's own
+# harness pages in production mode and drives them on a desktop and on a phone — the lab from a book's tool bar (its three machines, the
+# studio in full screen: a real divider drag, real double-clicks, a word run on the drawing, the drawing's size, the medium screens), the
+# book's «صمّم الآلة» activity, and the exam's automaton and machine questions (student, teacher, review). It measures what the unit tests
+# can only compute: a drawing's lines at 3:1 on their sheet, where a click lands in a scrolled sheet, what fits a short screen.
+# Until this gate the script ran on the author's machine only. A new gate: it adds a check, it relaxes none.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "src/studentTools/**"
+      - "src/learning/**"
+      - "src/automata/**"
+      - "src/questionTypes/**"
+      - "src/student/exam/**"
+      - "src/answerState.ts"
+      - "src/ui/**"
+      - "src/design-tokens.css"
+      - "src/fonts.css"
+      - "src/index.css"
+      - "browser-harness/automata-*"
+      - "browser-harness/automaton-question.*"
+      - "browser-harness/machine-*"
+      - "scripts/check-automata-lab-browser.mjs"
+      - "vite.config.ts"
+      - "package-lock.json"
+      - "docs/enterprise-automata-lab-a4.md"
+      - ".github/workflows/automata-lab-browser.yml"
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    name: Automata lab in real Chromium (1280 and 390 touch, studio, book activity, exam questions)
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Prepare the dependencies and the browser driver
+        run: |
+          npm ci
+          npm install --prefix /tmp/pw --no-save playwright-core@1.55.0
+          command -v google-chrome
+          mkdir -p .harness-automata
+      - name: Certify the automata lab in real Chromium
+        env:
+          PLAYWRIGHT_CORE_DIR: /tmp/pw
+          CHROMIUM_PATH: /usr/bin/google-chrome
+          # the script builds its pages here and removes them when it ends; the pictures stay beside them for the artifact
+          HARNESS_OUT: .harness-automata/build
+          SHOT_DIR: .harness-automata
+        run: node scripts/check-automata-lab-browser.mjs
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: automata-lab-browser
+          path: .harness-automata/
+          include-hidden-files: true
+          retention-days: 7

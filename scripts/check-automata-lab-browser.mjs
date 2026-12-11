@@ -17,7 +17,8 @@
 //   • AUTO-A8 — browser-harness/automaton-question.html, the exam question «تصميم أوتومات»: the student's renderer (desktop: real
 //     double-clicks within the question's 3-state limit and an arrow drag; the saved answer is the machine only) and the teacher's editor
 //     (the reference built with the table is written to the private key); on the phone the table only and no sideways scroll.
-//   node scripts/check-automata-lab-browser.mjs     (env: PLAYWRIGHT_CORE_DIR, CHROMIUM_PATH, optional HARNESS_OUT)
+//   node scripts/check-automata-lab-browser.mjs     (env: PLAYWRIGHT_CORE_DIR, CHROMIUM_PATH, optional HARNESS_OUT, SHOT_DIR)
+// In CI: .github/workflows/automata-lab-browser.yml (§32). HARNESS_OUT is emptied and removed here; SHOT_DIR (an existing folder) keeps the pictures.
 import fs from "node:fs";
 import os from "node:os";
 import http from "node:http";
