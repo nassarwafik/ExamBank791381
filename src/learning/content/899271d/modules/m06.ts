@@ -515,7 +515,8 @@ const m06: ContentModule = {
           null,
           9
          ]
-        ]
+        ],
+        "program": "static void PreOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    Console.Write(bt.GetValue() + \" \");\n    PreOrder(bt.GetLeft());\n    PreOrder(bt.GetRight());\n}\n\nstatic void Main()\n{\n    BinNode<int> Left = new BinNode<int>(new BinNode<int>(1), 3, new BinNode<int>(4));\n    BinNode<int> Right = new BinNode<int>(null, 7, new BinNode<int>(9));\n    BinNode<int> t = new BinNode<int>(Left, 5, Right);\n    // جرّب هنا العمليات التي نفّذتها في المختبر، ثم شغّل البرنامج.\n    PreOrder(t);\n    Console.WriteLine();\n}"
        },
        "fallback": {
         "text": "مختبر الشجرة الثنائية: نشاط تفاعلي تنفّذ فيه عمليات المبنى وترى الرسم يتغيّر."
@@ -1439,6 +1440,7 @@ const m06: ContentModule = {
        },
        "config": {
         "code": "public static void Main()\n{\n    BinNode<int> bt = new BinNode<int>(5);\n    bt.SetLeft(new BinNode<int>(3));\n    bt.SetRight(new BinNode<int>(7));\n    Console.WriteLine(bt.GetValue() +\n          bt.GetLeft().GetValue() +\n       bt.GetRight().GetValue());\n}",
+        "program": "public static void Main()\n{\n    BinNode<int> bt = new BinNode<int>(5);\n    bt.SetLeft(new BinNode<int>(3));\n    bt.SetRight(new BinNode<int>(7));\n    Console.WriteLine(bt.GetValue() +\n          bt.GetLeft().GetValue() +\n       bt.GetRight().GetValue());\n}",
         "out": "15\n",
         "steps": [
 {"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
@@ -1497,7 +1499,8 @@ const m06: ContentModule = {
          5,
          3,
          7
-        ]
+        ],
+        "program": "static void PreOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    Console.Write(bt.GetValue() + \" \");\n    PreOrder(bt.GetLeft());\n    PreOrder(bt.GetRight());\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(3), 5, new BinNode<int>(7));\n    // جرّب هنا العمليات التي نفّذتها في المختبر، ثم شغّل البرنامج.\n    PreOrder(bt);\n    Console.WriteLine();\n}"
        },
        "fallback": {
         "text": "مختبر الشجرة الثنائية: نشاط تفاعلي تنفّذ فيه عمليات المبنى وترى الرسم يتغيّر."
@@ -1764,6 +1767,7 @@ const m06: ContentModule = {
        },
        "config": {
         "code": "public static int SumOfTreeValues(BinNode<int> bt)\n{\n    if (bt == null)\n      return 0;\n    return bt.GetValue() +\n           SumOfTreeValues(bt.GetLeft()) +\n           SumOfTreeValues(bt.GetRight());\n}",
+        "program": "public static int SumOfTreeValues(BinNode<int> bt)\n{\n    if (bt == null)\n      return 0;\n    return bt.GetValue() +\n           SumOfTreeValues(bt.GetLeft()) +\n           SumOfTreeValues(bt.GetRight());\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(3), 5, new BinNode<int>(7));\n    Console.WriteLine(SumOfTreeValues(bt));\n}",
         "given": "الشجرة `bt`: الجذر 5، ابنه الأيسر 3 وابنه الأيمن 7. الاستدعاء `SumOfTreeValues(bt)`.",
         "out": "15\n",
         "steps": [
@@ -1932,6 +1936,7 @@ const m06: ContentModule = {
        },
        "config": {
         "code": "public static int NumOfTreeNodes(BinNode<int> bt)\n{\n    if (bt == null)\n      return 0;\n    return 1 +\n        NumOfTreeNodes(bt.GetLeft()) +\n      NumOfTreeNodes(bt.GetRight());\n}",
+        "program": "public static int NumOfTreeNodes(BinNode<int> bt)\n{\n    if (bt == null)\n      return 0;\n    return 1 +\n        NumOfTreeNodes(bt.GetLeft()) +\n      NumOfTreeNodes(bt.GetRight());\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(null, 3, new BinNode<int>(4)), 5, new BinNode<int>(7));\n    Console.WriteLine(NumOfTreeNodes(bt));\n}",
         "given": "الشجرة `bt`: الجذر 5، ابنه الأيسر 3 (وله ابن أيمن 4)، وابنه الأيمن 7. الاستدعاء `NumOfTreeNodes(bt)`.",
         "out": "4\n",
         "steps": [
@@ -2909,6 +2914,7 @@ const m06: ContentModule = {
        },
        "config": {
         "code": "public static void PreOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    Console.Write(bt.GetValue() + \" \"); // نطبع قيمة الأب أوّلا\n    PreOrder (bt.GetLeft());// ثمّ نطبع قيمة الولد الأيسر\n    PreOrder (bt.GetRight());// ثمّ نطبع قيمة الولد الأيمن\n}",
+        "program": "public static void PreOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    Console.Write(bt.GetValue() + \" \"); // نطبع قيمة الأب أوّلا\n    PreOrder (bt.GetLeft());// ثمّ نطبع قيمة الولد الأيسر\n    PreOrder (bt.GetRight());// ثمّ نطبع قيمة الولد الأيمن\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(2), 3, new BinNode<int>(4)), 5, new BinNode<int>(7));\n    PreOrder(bt);\n}",
         "given": "الشجرة `bt`: الجذر 5، ابنه الأيسر 3 (وابناه 2 و4)، وابنه الأيمن 7. الاستدعاء `PreOrder(bt)`.",
         "out": "5 3 2 4 7 ",
         "steps": [
@@ -2982,6 +2988,7 @@ const m06: ContentModule = {
        },
        "config": {
         "code": "public static void InOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    InOrder(bt.GetLeft());\n    Console.Write(bt.GetValue() + \" \");\n    InOrder(bt.GetRight());\n}",
+        "program": "public static void InOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    InOrder(bt.GetLeft());\n    Console.Write(bt.GetValue() + \" \");\n    InOrder(bt.GetRight());\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(2), 3, new BinNode<int>(4)), 5, new BinNode<int>(7));\n    InOrder(bt);\n}",
         "given": "الشجرة نفسها، والاستدعاء `InOrder(bt)`.",
         "out": "2 3 4 5 7 ",
         "steps": [
@@ -3077,7 +3084,8 @@ const m06: ContentModule = {
           6,
           8
          ]
-        ]
+        ],
+        "program": "static void PreOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    Console.Write(bt.GetValue() + \" \");\n    PreOrder(bt.GetLeft());\n    PreOrder(bt.GetRight());\n}\n\nstatic void Main()\n{\n    BinNode<int> Left = new BinNode<int>(new BinNode<int>(2), 3, new BinNode<int>(4));\n    BinNode<int> Right = new BinNode<int>(new BinNode<int>(6), 7, new BinNode<int>(8));\n    BinNode<int> bt = new BinNode<int>(Left, 5, Right);\n    // جرّب هنا العمليات التي نفّذتها في المختبر، ثم شغّل البرنامج.\n    PreOrder(bt);\n    Console.WriteLine();\n}"
        },
        "fallback": {
         "text": "مختبر الشجرة الثنائية: نشاط تفاعلي تنفّذ فيه عمليات المبنى وترى الرسم يتغيّر."
@@ -3580,6 +3588,7 @@ const m06: ContentModule = {
        },
        "config": {
         "code": "public static int EvalExpressionTree(BinNode<char> tree)\n{\n    // If we have an operand then return its value\n    if (IsLeaf(tree))\n        return int.Parse(tree.GetValue().ToString());\n\n    // Evaluate left sub tree expression\n    int LeftVal = EvalExpressionTree(tree.GetLeft());\n\n    // Evaluate left sub tree expression\n    int RightVal = EvalExpressionTree(tree.GetRight());\n\n    char Op = tree.GetValue();\n    // Apply Op on both numbers\n    return EvalOperator(LeftVal, Op, RightVal);\n}\n\npublic static bool IsLeaf(BinNode<char> bt)\n{\n    return !bt.HasLeft() && !bt.HasRight();\n}\n\npublic static int EvalOperator(int a, char Op, int b)\n{\n    if (Op == '+') return (a + b);\n    else if (Op == '-') return (a - b);\n    else if (Op == '*') return (a * b);\n    return (a / b);// We assume b != 0\n}",
+        "program": "public static int EvalExpressionTree(BinNode<char> tree)\n{\n    // If we have an operand then return its value\n    if (IsLeaf(tree))\n        return int.Parse(tree.GetValue().ToString());\n\n    // Evaluate left sub tree expression\n    int LeftVal = EvalExpressionTree(tree.GetLeft());\n\n    // Evaluate left sub tree expression\n    int RightVal = EvalExpressionTree(tree.GetRight());\n\n    char Op = tree.GetValue();\n    // Apply Op on both numbers\n    return EvalOperator(LeftVal, Op, RightVal);\n}\n\npublic static bool IsLeaf(BinNode<char> bt)\n{\n    return !bt.HasLeft() && !bt.HasRight();\n}\n\npublic static int EvalOperator(int a, char Op, int b)\n{\n    if (Op == '+') return (a + b);\n    else if (Op == '-') return (a - b);\n    else if (Op == '*') return (a * b);\n    return (a / b);// We assume b != 0\n}\n\nstatic void Main()\n{\n    BinNode<char> bt = new BinNode<char>(new BinNode<char>('*'),\n                                         '+',\n                                         new BinNode<char>('*'));\n    bt.GetLeft().SetLeft(new BinNode<char>('5'));\n    bt.GetLeft().SetRight(new BinNode<char>('7'));\n    bt.GetRight().SetLeft(new BinNode<char>('5'));\n    bt.GetRight().SetRight(new BinNode<char>('2'));\n    Console.WriteLine(EvalExpressionTree(bt));\n}",
         "given": "الشجرة التي يبنيها كود الفحص للتعبير `(5*7)+(5*2)`، والاستدعاء `EvalExpressionTree(bt)`.",
         "out": "45\n",
         "steps": [
@@ -4047,6 +4056,7 @@ const m06: ContentModule = {
        },
        "config": {
         "code": "public static void LevelsOrder(BinNode<int> bt)\n{\n    Queue<BinNode<int>> q = new Queue<BinNode<int>>();\n    q.Insert(bt);\n    BinNode<int> btTemp;\n    while (!q.IsEmpty())\n    {\n        btTemp = q.Remove();\n        Console.Write(btTemp.GetValue() + \" \");\n        if (btTemp.HasLeft())\n            q.Insert(btTemp.GetLeft());\n        if (btTemp.HasRight())\n            q.Insert(btTemp.GetRight());\n    }\n    Console.WriteLine();\n}",
+        "program": "public static void LevelsOrder(BinNode<int> bt)\n{\n    Queue<BinNode<int>> q = new Queue<BinNode<int>>();\n    q.Insert(bt);\n    BinNode<int> btTemp;\n    while (!q.IsEmpty())\n    {\n        btTemp = q.Remove();\n        Console.Write(btTemp.GetValue() + \" \");\n        if (btTemp.HasLeft())\n            q.Insert(btTemp.GetLeft());\n        if (btTemp.HasRight())\n            q.Insert(btTemp.GetRight());\n    }\n    Console.WriteLine();\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(1), 3, new BinNode<int>(4)), 5, new BinNode<int>(null, 7, new BinNode<int>(9)));\n    LevelsOrder(bt);\n}",
         "given": "الشجرة `bt`: الجذر 5، ابنه الأيسر 3 (وابناه 1 و4)، وابنه الأيمن 7 (وله ابن أيمن 9). الاستدعاء `LevelsOrder(bt)`.",
         "out": "5 3 7 1 4 9 \n",
         "steps": [
@@ -4559,6 +4569,7 @@ const m06: ContentModule = {
        },
        "config": {
         "code": "public static int Height(BinNode<int> bt)\n{\n    if (bt == null)\n        return -1; // ارتفاع شجرة فارغة -1\n    int hl = Height(bt.GetLeft()); // نحسب ارتفاع الشجرة الفرعيّة اليُسرى\n    int hr = Height(bt.GetRight()); // نحسب ارتفاع الشجرة الفرعيّة اليُمنى\n    int h = 1 + Math.Max(hl, hr); // ثم نُعيد الأعلى من بين الارتفاعين بعد إضافة 1\n    return h;\n}",
+        "program": "public static int Height(BinNode<int> bt)\n{\n    if (bt == null)\n        return -1; // ارتفاع شجرة فارغة -1\n    int hl = Height(bt.GetLeft()); // نحسب ارتفاع الشجرة الفرعيّة اليُسرى\n    int hr = Height(bt.GetRight()); // نحسب ارتفاع الشجرة الفرعيّة اليُمنى\n    int h = 1 + Math.Max(hl, hr); // ثم نُعيد الأعلى من بين الارتفاعين بعد إضافة 1\n    return h;\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(1), 3, null), 5, new BinNode<int>(7));\n    Console.WriteLine(Height(bt));\n}",
         "given": "الشجرة `bt` التي في الرسم: الجذر 5، ابنه الأيسر 3 (وله ابن أيسر 1)، وابنه الأيمن 7. الاستدعاء `Height(bt)`.",
         "out": "2\n",
         "steps": [
@@ -4938,6 +4949,7 @@ const m06: ContentModule = {
        },
        "config": {
         "code": "public static int LeftMost(BinNode<int> bt)\n{\n    while (bt.HasLeft())\n        bt = bt.GetLeft();\n    return bt.GetValue();\n}",
+        "program": "public static int LeftMost(BinNode<int> bt)\n{\n    while (bt.HasLeft())\n        bt = bt.GetLeft();\n    return bt.GetValue();\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(null, 6, new BinNode<int>(1)), 3, new BinNode<int>(7)), 8, new BinNode<int>(new BinNode<int>(4), 9, null));\n    Console.WriteLine(LeftMost(bt));\n}",
         "given": "الشجرة `bt` التي في الرسم (جذرها 8)، والاستدعاء `LeftMost(bt)`.",
         "out": "6\n",
         "steps": [
@@ -5157,6 +5169,7 @@ const m06: ContentModule = {
        },
        "config": {
         "code": "public static bool What1(BinNode<int> bt, int Val)\n{\n    if (bt == null) return false;\n    if (bt.GetValue() == Val) return true;\n    return What1(bt.GetLeft(), Val) || What1(bt.GetRight(), Val);\n}",
+        "program": "public static bool What1(BinNode<int> bt, int Val)\n{\n    if (bt == null) return false;\n    if (bt.GetValue() == Val) return true;\n    return What1(bt.GetLeft(), Val) || What1(bt.GetRight(), Val);\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(null, 3, new BinNode<int>(4)), 5, new BinNode<int>(new BinNode<int>(6), 5, new BinNode<int>(3))), 3, new BinNode<int>(null, 3, new BinNode<int>(null, 5, new BinNode<int>(1))));\n    Console.WriteLine(What1(bt.GetRight(), 1));\n}",
         "given": "الشجرة `bt` التي في الرسم، والاستدعاء `What1(bt.GetRight(), 1)`.",
         "out": "True\n",
         "steps": [
@@ -5274,6 +5287,7 @@ const m06: ContentModule = {
        },
        "config": {
         "code": "public static void What2(BinNode<int> bt)\n{\n    int Temp = bt.GetValue();\n    while (What1(bt, Temp))\n        Temp++;\n    bt.SetValue(Temp);\n}",
+        "program": "public static void What2(BinNode<int> bt)\n{\n    int Temp = bt.GetValue();\n    while (What1(bt, Temp))\n        Temp++;\n    bt.SetValue(Temp);\n}\n\npublic static bool What1(BinNode<int> bt, int Val)\n{\n    if (bt == null) return false;\n    if (bt.GetValue() == Val) return true;\n    return What1(bt.GetLeft(), Val) || What1(bt.GetRight(), Val);\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(null, 3, new BinNode<int>(4)), 5, new BinNode<int>(new BinNode<int>(6), 5, new BinNode<int>(3))), 3, new BinNode<int>(null, 3, new BinNode<int>(null, 5, new BinNode<int>(1))));\n    What2(bt);\n    Console.WriteLine(bt.GetValue());\n}",
         "given": "الشجرة `bt` التي في رسم السؤال السابق، والاستدعاء `What2(bt)`. استدعاءات `What1` تُنفّذ بدون تتبّع، كما يطلب السؤال.",
         "out": "7\n",
         "steps": [
@@ -5430,6 +5444,7 @@ const m06: ContentModule = {
        },
        "config": {
         "code": "public static int What1(BinNode<int> bt, int V)\n{\n    return What2(bt, V, 1) - 1;\n}\n\npublic static int What2(BinNode<int> bt, int V, int X)\n{\n    if (bt == null)\n        return 0;\n    if (bt.GetValue() == V)\n        return X;\n    int Y = What2(bt.GetLeft(), V, X + 1);\n    if (Y != 0)\n        return Y;\n    Y = What2(bt.GetRight(), V, X + 1);\n    return Y;\n}",
+        "program": "public static int What1(BinNode<int> bt, int V)\n{\n    return What2(bt, V, 1) - 1;\n}\n\npublic static int What2(BinNode<int> bt, int V, int X)\n{\n    if (bt == null)\n        return 0;\n    if (bt.GetValue() == V)\n        return X;\n    int Y = What2(bt.GetLeft(), V, X + 1);\n    if (Y != 0)\n        return Y;\n    Y = What2(bt.GetRight(), V, X + 1);\n    return Y;\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(0), 1, null), 3, new BinNode<int>(new BinNode<int>(4), 5, new BinNode<int>(new BinNode<int>(7), 8, null)));\n    Console.WriteLine(What1(bt, 8));\n}",
         "given": "الشجرة `bt` التي في الرسم، والاستدعاء `What1(bt, 8)`.",
         "out": "2\n",
         "steps": [
@@ -5654,6 +5669,7 @@ const m06: ContentModule = {
        },
        "config": {
         "code": "public static int What1(BinNode<int> t, Stack<int> st)\n{\n    if (t == null || (t.GetLeft() == null && t.GetRight() == null))\n        return 0;\n    if (t.GetLeft() != null && t.GetRight() != null)\n        return What1(t.GetLeft(), st) + What1(t.GetRight(), st);\n    else\n    {\n        st.Push(t.GetValue());\n        return 1 + What1(t.GetLeft(), st) + What1(t.GetRight(), st);\n    }\n}",
+        "program": "public static int What1(BinNode<int> t, Stack<int> st)\n{\n    if (t == null || (t.GetLeft() == null && t.GetRight() == null))\n        return 0;\n    if (t.GetLeft() != null && t.GetRight() != null)\n        return What1(t.GetLeft(), st) + What1(t.GetRight(), st);\n    else\n    {\n        st.Push(t.GetValue());\n        return 1 + What1(t.GetLeft(), st) + What1(t.GetRight(), st);\n    }\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(null, 82, new BinNode<int>(new BinNode<int>(78), 76, null)), 86, new BinNode<int>(new BinNode<int>(66), 70, null));\n    Stack<int> s = new Stack<int>();\n    Console.WriteLine(What1(bt, s));\n    Console.WriteLine(s);\n}",
         "given": "الشجرة `bt` التي في الرسم والراصّة الفارغة `s`، ثم أوامر `Main`.",
         "out": "3\n[70,76,82]\n",
         "steps": [
@@ -5862,6 +5878,7 @@ const m06: ContentModule = {
        "config": {
         "trace": {
          "code": "public static int Mystery(BinNode<int> bt)\n{\n    if (bt == null)\n        return 0;\n    if (bt.GetValue() % 2 == 0)\n        return 1 + Mystery(bt.GetLeft()) + Mystery(bt.GetRight());\n    return Mystery(bt.GetLeft()) + Mystery(bt.GetRight());\n}",
+         "program": "public static int Mystery(BinNode<int> bt)\n{\n    if (bt == null)\n        return 0;\n    if (bt.GetValue() % 2 == 0)\n        return 1 + Mystery(bt.GetLeft()) + Mystery(bt.GetRight());\n    return Mystery(bt.GetLeft()) + Mystery(bt.GetRight());\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(2), 7, null), 4, new BinNode<int>(null, 6, new BinNode<int>(9)));\n    Console.WriteLine(Mystery(bt));\n}",
          "given": "الشجرة `bt` التي في الرسم (جذرها 4)، والاستدعاء `Mystery(bt)`.",
          "out": "3\n",
          "steps": [
@@ -6114,6 +6131,7 @@ const m06: ContentModule = {
        "config": {
         "trace": {
          "code": "public static void Change(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    if (bt.HasLeft() && bt.HasRight())\n        bt.SetValue(bt.GetLeft().GetValue() + bt.GetRight().GetValue());\n    Change(bt.GetLeft());\n    Change(bt.GetRight());\n}",
+         "program": "public static void Change(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    if (bt.HasLeft() && bt.HasRight())\n        bt.SetValue(bt.GetLeft().GetValue() + bt.GetRight().GetValue());\n    Change(bt.GetLeft());\n    Change(bt.GetRight());\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(4), 2, new BinNode<int>(5)), 1, new BinNode<int>(null, 3, new BinNode<int>(6)));\n    Change(bt);\n    Console.WriteLine(bt.GetValue());\n}",
          "given": "الشجرة `bt` التي في الرسم (جذرها 1)، والاستدعاء `Change(bt)`.",
          "out": "5\n",
          "steps": [
@@ -6360,6 +6378,7 @@ const m06: ContentModule = {
        "config": {
         "trace": {
          "code": "public static int SumLevel(BinNode<int> bt, int k)\n{\n    if (bt == null)\n        return 0;\n    if (k == 0)\n        return bt.GetValue();\n    return SumLevel(bt.GetLeft(), k - 1) + SumLevel(bt.GetRight(), k - 1);\n}",
+         "program": "public static int SumLevel(BinNode<int> bt, int k)\n{\n    if (bt == null)\n        return 0;\n    if (k == 0)\n        return bt.GetValue();\n    return SumLevel(bt.GetLeft(), k - 1) + SumLevel(bt.GetRight(), k - 1);\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(1), 3, new BinNode<int>(4)), 5, new BinNode<int>(null, 7, new BinNode<int>(9)));\n    Console.WriteLine(SumLevel(bt, 2));\n}",
          "given": "الشجرة `bt` التي في الرسم (جذرها 5)، والاستدعاء `SumLevel(bt, 2)`.",
          "out": "14\n",
          "steps": [
@@ -6677,6 +6696,7 @@ const m06: ContentModule = {
        "config": {
         "trace": {
          "code": "public static bool What1(BinNode<int> bt, int Val)\n{\n    if (bt == null) return false;\n    if (bt.GetValue() == Val) return true;\n    return What1(bt.GetLeft(), Val) || What1(bt.GetRight(), Val);\n}\n\npublic static void What2(BinNode<int> bt)\n{\n    int Temp = bt.GetValue();\n    while (What1(bt, Temp))\n        Temp++;\n    bt.SetValue(Temp);\n}\n\npublic static void What3(BinNode<int> bt)\n{\n    if (bt != null)\n    {\n       if(bt.GetLeft() != null &&\n         bt.GetValue() == bt.GetLeft().GetValue())\n         What2(bt.GetLeft());\n       if(bt.GetRight() != null &&\n          bt.GetValue() == bt.GetRight().GetValue())\n          What2(bt.GetRight());\n        What3(bt.GetLeft());\n        What3(bt.GetRight());\n    }\n}",
+         "program": "public static bool What1(BinNode<int> bt, int Val)\n{\n    if (bt == null) return false;\n    if (bt.GetValue() == Val) return true;\n    return What1(bt.GetLeft(), Val) || What1(bt.GetRight(), Val);\n}\n\npublic static void What2(BinNode<int> bt)\n{\n    int Temp = bt.GetValue();\n    while (What1(bt, Temp))\n        Temp++;\n    bt.SetValue(Temp);\n}\n\npublic static void What3(BinNode<int> bt)\n{\n    if (bt != null)\n    {\n       if(bt.GetLeft() != null &&\n         bt.GetValue() == bt.GetLeft().GetValue())\n         What2(bt.GetLeft());\n       if(bt.GetRight() != null &&\n          bt.GetValue() == bt.GetRight().GetValue())\n          What2(bt.GetRight());\n        What3(bt.GetLeft());\n        What3(bt.GetRight());\n    }\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(null, 3, new BinNode<int>(4)), 5, new BinNode<int>(new BinNode<int>(6), 5, new BinNode<int>(3))), 3, new BinNode<int>(null, 3, new BinNode<int>(null, 5, new BinNode<int>(1))));\n    What3(bt);\n}",
          "given": "الشجرة `bt` التي في الرسم، والاستدعاء `What3(bt)`. استدعاءات `What2` تُنفّذ بدون تتبّع، كما يطلب السؤال.",
          "out": "",
          "steps": [
@@ -6971,6 +6991,7 @@ const m06: ContentModule = {
        "config": {
         "trace": {
          "code": "public static void Walk(BinNode<int> bt)\n{\n    Stack<BinNode<int>> st = new Stack<BinNode<int>>();\n    st.Push(bt);\n    while (!st.IsEmpty())\n    {\n        BinNode<int> t = st.Pop();\n        Console.Write(t.GetValue() + \" \");\n        if (t.HasRight())\n            st.Push(t.GetRight());\n        if (t.HasLeft())\n            st.Push(t.GetLeft());\n    }\n}",
+         "program": "public static void Walk(BinNode<int> bt)\n{\n    Stack<BinNode<int>> st = new Stack<BinNode<int>>();\n    st.Push(bt);\n    while (!st.IsEmpty())\n    {\n        BinNode<int> t = st.Pop();\n        Console.Write(t.GetValue() + \" \");\n        if (t.HasRight())\n            st.Push(t.GetRight());\n        if (t.HasLeft())\n            st.Push(t.GetLeft());\n    }\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(2), 3, new BinNode<int>(4)), 5, new BinNode<int>(7));\n    Walk(bt);\n}",
          "given": "الشجرة `bt` التي في الرسم (جذرها 5)، والاستدعاء `Walk(bt)`.",
          "out": "5 3 2 4 7 ",
          "steps": [
@@ -7212,6 +7233,7 @@ const m06: ContentModule = {
        },
        "config": {
         "code": "public static int CountGreater(BinNode<int> bt, int x)\n{\n    if (bt == null)\n        return 0;\n    int count = CountGreater(bt.GetLeft(), x) + CountGreater(bt.GetRight(), x);\n    if (bt.GetValue() > x)\n        count++;\n    return count;\n}",
+        "program": "public static int CountGreater(BinNode<int> bt, int x)\n{\n    if (bt == null)\n        return 0;\n    int count = CountGreater(bt.GetLeft(), x) + CountGreater(bt.GetRight(), x);\n    if (bt.GetValue() > x)\n        count++;\n    return count;\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(2), 8, null), 5, new BinNode<int>(9));\n    Console.WriteLine(CountGreater(bt, 6));\n}",
         "given": "شجرة المثال (جذرها 5)، والاستدعاء `CountGreater(bt, 6)`.",
         "out": "2\n",
         "steps": [
@@ -7448,6 +7470,7 @@ const m06: ContentModule = {
        },
        "config": {
         "code": "public static int SumOfLeaves(BinNode<int> bt)\n{\n    if (bt == null)\n        return 0;\n    if (!bt.HasLeft() && !bt.HasRight())\n        return bt.GetValue();\n    return SumOfLeaves(bt.GetLeft()) + SumOfLeaves(bt.GetRight());\n}\n\npublic static bool IsLeavesSum(BinNode<int> bt, int Sum)\n{\n    return SumOfLeaves(bt) == Sum;\n}",
+        "program": "public static int SumOfLeaves(BinNode<int> bt)\n{\n    if (bt == null)\n        return 0;\n    if (!bt.HasLeft() && !bt.HasRight())\n        return bt.GetValue();\n    return SumOfLeaves(bt.GetLeft()) + SumOfLeaves(bt.GetRight());\n}\n\npublic static bool IsLeavesSum(BinNode<int> bt, int Sum)\n{\n    return SumOfLeaves(bt) == Sum;\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(-6), -1, null), 3, new BinNode<int>(new BinNode<int>(8), 5, new BinNode<int>(new BinNode<int>(7), -1, null)));\n    Console.WriteLine(IsLeavesSum(bt, 9));\n}",
         "given": "شجرة سؤال 2 (أوراقها `-6` و `8` و `7`)، والاستدعاء `IsLeavesSum(bt, 9)`.",
         "out": "True\n",
         "steps": [
@@ -7653,6 +7676,7 @@ const m06: ContentModule = {
        },
        "config": {
         "code": "public static BinNode<int> Mirror(BinNode<int> bt)\n{\n    if (bt == null)\n        return null;\n    return new BinNode<int>(Mirror(bt.GetRight()),\n                            bt.GetValue(),\n                            Mirror(bt.GetLeft()));\n}",
+        "program": "public static BinNode<int> Mirror(BinNode<int> bt)\n{\n    if (bt == null)\n        return null;\n    return new BinNode<int>(Mirror(bt.GetRight()),\n                            bt.GetValue(),\n                            Mirror(bt.GetLeft()));\n}\n\npublic static void PreOrder(BinNode<int> bt)\n{\n    if (bt == null)\n        return;\n    Console.Write(bt.GetValue() + \" \"); // نطبع قيمة الأب أوّلا\n    PreOrder (bt.GetLeft());// ثمّ نطبع قيمة الولد الأيسر\n    PreOrder (bt.GetRight());// ثمّ نطبع قيمة الولد الأيمن\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(2), 1, new BinNode<int>(new BinNode<int>(6), 3, new BinNode<int>(7)));\n    BinNode<int> m = Mirror(bt);\n    PreOrder(m);\n}",
         "given": "الشجرة اليسرى في الرسم (جذرها 1). الأمر `BinNode<int> m = Mirror(bt);` ثم طباعة `m` بتمشيط بَدْئي.",
         "out": "1 3 7 6 2 ",
         "steps": [
@@ -7904,6 +7928,7 @@ const m06: ContentModule = {
        },
        "config": {
         "code": "public static bool HasPathSum(BinNode<int> bt, int Sum)\n{\n    if (bt == null)\n        return false;\n    if (!bt.HasLeft() && !bt.HasRight())\n        return bt.GetValue() == Sum;\n    int Rest = Sum - bt.GetValue();\n    return HasPathSum(bt.GetLeft(), Rest) || HasPathSum(bt.GetRight(), Rest);\n}",
+        "program": "public static bool HasPathSum(BinNode<int> bt, int Sum)\n{\n    if (bt == null)\n        return false;\n    if (!bt.HasLeft() && !bt.HasRight())\n        return bt.GetValue() == Sum;\n    int Rest = Sum - bt.GetValue();\n    return HasPathSum(bt.GetLeft(), Rest) || HasPathSum(bt.GetRight(), Rest);\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(3), 8, new BinNode<int>(5)), 10, new BinNode<int>(new BinNode<int>(2), 2, null));\n    Console.WriteLine(HasPathSum(bt, 14));\n}",
         "given": "شجرة سؤال 11، والاستدعاء `HasPathSum(bt, 14)`.",
         "out": "True\n",
         "steps": [
@@ -7986,6 +8011,7 @@ const m06: ContentModule = {
        },
        "config": {
         "code": "public static bool HasPathSum(BinNode<int> bt, int Sum)\n{\n    if (bt == null)\n        return false;\n    if (!bt.HasLeft() && !bt.HasRight())\n        return bt.GetValue() == Sum;\n    int Rest = Sum - bt.GetValue();\n    return HasPathSum(bt.GetLeft(), Rest) || HasPathSum(bt.GetRight(), Rest);\n}",
+        "program": "public static bool HasPathSum(BinNode<int> bt, int Sum)\n{\n    if (bt == null)\n        return false;\n    if (!bt.HasLeft() && !bt.HasRight())\n        return bt.GetValue() == Sum;\n    int Rest = Sum - bt.GetValue();\n    return HasPathSum(bt.GetLeft(), Rest) || HasPathSum(bt.GetRight(), Rest);\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(3), 8, new BinNode<int>(5)), 10, new BinNode<int>(new BinNode<int>(2), 2, null));\n    Console.WriteLine(HasPathSum(bt, 18));\n}",
         "given": "شجرة سؤال 11، والاستدعاء `HasPathSum(bt, 18)`.",
         "out": "False\n",
         "steps": [
@@ -8237,6 +8263,7 @@ const m06: ContentModule = {
        },
        "config": {
         "code": "public static bool HasChild(BinNode<int> bt)\n{\n    return bt != null && (bt.HasLeft() || bt.HasRight());\n}\n\npublic static bool IsJud(BinNode<int> bt)\n{\n    if (bt == null)\n        return false;\n    return HasChild(bt.GetLeft()) || HasChild(bt.GetRight());\n}\n\npublic static int CountIsJud(BinNode<int> bt)\n{\n    if (bt == null)\n        return 0;\n    int Count = CountIsJud(bt.GetLeft()) + CountIsJud(bt.GetRight());\n    if (IsJud(bt))\n        Count++;\n    return Count;\n}",
+        "program": "public static bool HasChild(BinNode<int> bt)\n{\n    return bt != null && (bt.HasLeft() || bt.HasRight());\n}\n\npublic static bool IsJud(BinNode<int> bt)\n{\n    if (bt == null)\n        return false;\n    return HasChild(bt.GetLeft()) || HasChild(bt.GetRight());\n}\n\npublic static int CountIsJud(BinNode<int> bt)\n{\n    if (bt == null)\n        return 0;\n    int Count = CountIsJud(bt.GetLeft()) + CountIsJud(bt.GetRight());\n    if (IsJud(bt))\n        Count++;\n    return Count;\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(null, 3, new BinNode<int>(null, 4, new BinNode<int>(5))), 2, null), 1, new BinNode<int>(new BinNode<int>(null, 7, new BinNode<int>(8)), 6, new BinNode<int>(9)));\n    Console.WriteLine(CountIsJud(bt));\n}",
         "given": "شجرة سؤال 10 (9 خلايا)، والاستدعاء `CountIsJud(bt)`. العمليتان `IsJud` و `HasChild` تُنفّذان بدون تتبّع.",
         "out": "4\n",
         "steps": [
@@ -8483,6 +8510,7 @@ const m06: ContentModule = {
         ],
         "trace": {
          "code": "public static int CountOneChild(BinNode<int> bt)\n{\n    if (bt == null)\n        return 0;\n    int count = CountOneChild(bt.GetLeft()) + CountOneChild(bt.GetRight());\n    if ((bt.HasLeft() && !bt.HasRight()) || (!bt.HasLeft() && bt.HasRight()))\n        count++;\n    return count;\n}",
+         "program": "public static int CountOneChild(BinNode<int> bt)\n{\n    if (bt == null)\n        return 0;\n    int count = CountOneChild(bt.GetLeft()) + CountOneChild(bt.GetRight());\n    if ((bt.HasLeft() && !bt.HasRight()) || (!bt.HasLeft() && bt.HasRight()))\n        count++;\n    return count;\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(null, 3, new BinNode<int>(4)), 5, new BinNode<int>(7));\n    Console.WriteLine(CountOneChild(bt));\n}",
          "given": "الشجرة `bt`: الجذر 5، ابنه الأيسر 3 (وله ابن أيمن 4)، وابنه الأيمن 7. الاستدعاء `CountOneChild(bt)`.",
          "out": "1\n",
          "steps": [
@@ -8694,6 +8722,7 @@ const m06: ContentModule = {
         ],
         "trace": {
          "code": "public static int MaxValue(BinNode<int> bt)\n{\n    int max = bt.GetValue();\n    if (bt.HasLeft())\n        max = Math.Max(max, MaxValue(bt.GetLeft()));\n    if (bt.HasRight())\n        max = Math.Max(max, MaxValue(bt.GetRight()));\n    return max;\n}",
+         "program": "public static int MaxValue(BinNode<int> bt)\n{\n    int max = bt.GetValue();\n    if (bt.HasLeft())\n        max = Math.Max(max, MaxValue(bt.GetLeft()));\n    if (bt.HasRight())\n        max = Math.Max(max, MaxValue(bt.GetRight()));\n    return max;\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(1), 9, null), 4, new BinNode<int>(6));\n    Console.WriteLine(MaxValue(bt));\n}",
          "given": "الشجرة `bt`: الجذر 4، ابنه الأيسر 9 (وله ابن أيسر 1)، وابنه الأيمن 6. الاستدعاء `MaxValue(bt)`.",
          "out": "9\n",
          "steps": [
@@ -8908,6 +8937,7 @@ const m06: ContentModule = {
         ],
         "trace": {
          "code": "public static bool LeavesZeroOne(BinNode<int> bt)\n{\n    if (bt == null)\n        return true;\n    if (!bt.HasLeft() && !bt.HasRight())\n        return bt.GetValue() == 0 || bt.GetValue() == 1;\n    return LeavesZeroOne(bt.GetLeft()) && LeavesZeroOne(bt.GetRight());\n}",
+         "program": "public static bool LeavesZeroOne(BinNode<int> bt)\n{\n    if (bt == null)\n        return true;\n    if (!bt.HasLeft() && !bt.HasRight())\n        return bt.GetValue() == 0 || bt.GetValue() == 1;\n    return LeavesZeroOne(bt.GetLeft()) && LeavesZeroOne(bt.GetRight());\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(1), -1, new BinNode<int>(1)), 3, new BinNode<int>(new BinNode<int>(0), 5, null));\n    Console.WriteLine(LeavesZeroOne(bt));\n}",
          "given": "شجرة سؤال 4 (أوراقها `1` و `1` و `0`)، والاستدعاء `LeavesZeroOne(bt)`.",
          "out": "True\n",
          "steps": [
@@ -9149,6 +9179,7 @@ const m06: ContentModule = {
         ],
         "trace": {
          "code": "public static bool AreMirror(BinNode<int> bt1, BinNode<int> bt2)\n{\n    if (bt1 == null && bt2 == null)\n        return true;\n    if (bt1 == null || bt2 == null)\n        return false;\n    return bt1.GetValue() == bt2.GetValue()\n        && AreMirror(bt1.GetLeft(), bt2.GetRight())\n        && AreMirror(bt1.GetRight(), bt2.GetLeft());\n}",
+         "program": "public static bool AreMirror(BinNode<int> bt1, BinNode<int> bt2)\n{\n    if (bt1 == null && bt2 == null)\n        return true;\n    if (bt1 == null || bt2 == null)\n        return false;\n    return bt1.GetValue() == bt2.GetValue()\n        && AreMirror(bt1.GetLeft(), bt2.GetRight())\n        && AreMirror(bt1.GetRight(), bt2.GetLeft());\n}\n\nstatic void Main()\n{\n    BinNode<int> bt1 = new BinNode<int>(new BinNode<int>(2), 1, new BinNode<int>(new BinNode<int>(6), 3, new BinNode<int>(7)));\n    BinNode<int> bt2 = new BinNode<int>(new BinNode<int>(new BinNode<int>(7), 3, new BinNode<int>(6)), 1, new BinNode<int>(2));\n    Console.WriteLine(AreMirror(bt1, bt2));\n}",
          "given": "الشجرة `bt1`: الجذر 1، ابنه الأيسر 2، وابنه الأيمن 3 (وابناه 6 و7). الشجرة `bt2` مرآتها. الاستدعاء `AreMirror(bt1, bt2)`.",
          "out": "True\n",
          "steps": [
@@ -9353,6 +9384,7 @@ const m06: ContentModule = {
         ],
         "trace": {
          "code": "public static bool IsLeaf(BinNode<int> bt)\n{\n    return !bt.HasLeft() && !bt.HasRight();\n}\n\npublic static int CountEqualRightLeaves(BinNode<int> bt)\n{\n    if (bt == null)\n        return 0;\n    int count = CountEqualRightLeaves(bt.GetLeft()) + CountEqualRightLeaves(bt.GetRight());\n    if (bt.HasRight() && IsLeaf(bt.GetRight()) && bt.GetRight().GetValue() == bt.GetValue())\n        count++;\n    return count;\n}",
+         "program": "public static bool IsLeaf(BinNode<int> bt)\n{\n    return !bt.HasLeft() && !bt.HasRight();\n}\n\npublic static int CountEqualRightLeaves(BinNode<int> bt)\n{\n    if (bt == null)\n        return 0;\n    int count = CountEqualRightLeaves(bt.GetLeft()) + CountEqualRightLeaves(bt.GetRight());\n    if (bt.HasRight() && IsLeaf(bt.GetRight()) && bt.GetRight().GetValue() == bt.GetValue())\n        count++;\n    return count;\n}\n\nstatic void Main()\n{\n    BinNode<int> bt = new BinNode<int>(new BinNode<int>(new BinNode<int>(5), 3, new BinNode<int>(3)), 3, new BinNode<int>(null, 6, new BinNode<int>(6)));\n    Console.WriteLine(CountEqualRightLeaves(bt));\n}",
          "given": "الشجرة الأولى في الرسم (جذرها 3)، والاستدعاء `CountEqualRightLeaves(bt)`. العملية `IsLeaf` تُنفّذ بدون تتبّع.",
          "out": "2\n",
          "steps": [

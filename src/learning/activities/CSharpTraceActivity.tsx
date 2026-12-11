@@ -1,6 +1,8 @@
 import { useMemo, useState, type ReactNode } from "react";
 import type { LearningActivityProps } from "./engine";
 import { readTraceConfig, type Val } from "./csharpTrace";
+import { editorProgram } from "../../studentTools/csharpEditorHandoff";
+import TraceToEditor from "./TraceToEditor";
 
 /**
  * 899371 P6 (docs/enterprise-899371-learning-plan.md §19) — `simulation / csharp-trace / v1`: a C# program STEP BY STEP.
@@ -15,6 +17,11 @@ import { readTraceConfig, type Val } from "./csharpTrace";
  * Every step is DATA recorded by running the very program shown (scripts/trace-899371.mjs); nothing here interprets C#. No timers,
  * no animation, no network, no persistence: «السابق» / «التالي» move one step; the shell's reset returns to the first step.
  * An unreadable config shows a short note instead of guessing.
+ *
+ * CS-B1 (docs/enterprise-csharp-simulator-to-editor-csb.md; owner request 2026-12-11) — «افتح في محرر C#» under the simulator, where the
+ * page's tool bar holds a C# editor that runs (a course book; never an exam): a COPY of the traced program opens there as a program
+ * the editor can run, with the input the trace was recorded with — to run it, change it, watch it — and this simulator stays as it is.
+ * The hand-over carries text only (TraceToEditor.tsx, csharpEditorHandoff.ts: no editor code).
  */
 const same = (a: Val | undefined, b: Val | undefined) => JSON.stringify(a) === JSON.stringify(b);
 const cell = (v: Val): string => (v.t === "v" ? v.s : v.t === "str" ? "\"" + v.s + "\"" : v.t === "char" ? "'" + v.s + "'" : v.t === "null" ? "null" : v.t === "ref" ? "→ #" + v.id : "…");
@@ -153,6 +160,7 @@ export default function CSharpTraceActivity({ block, commands, emit }: LearningA
           </section>
         </div>
       </div>
+      <TraceToEditor source={editorProgram(cfg.lines.join("\n"))} stdin={cfg.stdin} onOpen={() => emit({ type: "interaction", activityId: block.id, name: "open-editor" })} />
     </div>
   );
 }

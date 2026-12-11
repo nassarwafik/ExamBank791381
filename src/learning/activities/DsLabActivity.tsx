@@ -5,6 +5,7 @@ import {
   TREE_MAX_NODES, type Bst, type DsLabConfig, type DsValueType, type Traversal,
 } from "./ds";
 import { ChainDrawing, Marked, QueueDrawing, StackDrawing, TreeDrawing } from "./DsDraw";
+import TraceToEditor from "./TraceToEditor";
 
 /**
  * DS-A1 (docs/enterprise-data-structures-course.md) — `simulation / ds-lab / v1`: «مختبر مبنى المعطيات».
@@ -16,7 +17,13 @@ import { ChainDrawing, Marked, QueueDrawing, StackDrawing, TreeDrawing } from ".
  * happened — an operation the class forbids (Pop on an empty stack) is refused with the reason, never performed.
  * The structure is data; nothing from content is executed. No timers, no network, no persistence; the shell's reset restores the
  * block's first state.
+ *
+ * CS-B3 (docs/enterprise-csharp-simulator-to-editor-csb.md §10) — «افتح في محرر C#» under the lab: a STARTER program that builds the
+ * structure the lab starts with, under the lab's own name, and prints it (`program`: written by the authoring tool and compiled by
+ * the real compiler as the editor's lab compiles it). It is the lab's FIRST structure, whatever the learner did here since; the lab
+ * does not change. Only where the page's tool bar holds a C# editor that runs — never an exam's; a lab without a program has no button.
  */
+export const LAB_TO_EDITOR_NOTE = "برنامج يبني هذا المبنى كما يبدأ هنا ويطبعه: شغّله وأكمله كما تشاء. المختبر هنا لا يتغيّر.";
 type Cell = { key: number; v: string };
 type State = {
   epoch: number;
@@ -177,6 +184,7 @@ export default function DsLabActivity({ block, commands, emit }: LearningActivit
           </ol>
         )}
       </section>
+      <TraceToEditor source={cfg.program} note={LAB_TO_EDITOR_NOTE} onOpen={() => emit({ type: "interaction", activityId: block.id, name: "open-editor" })} />
     </div>
   );
 }

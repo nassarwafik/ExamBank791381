@@ -316,18 +316,20 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
   };
   // V27a — a book example handed here: a COPY of its program (the book does not change), once undoable; the editor knows which example
   // it shows while it is the one opened (V27c starts the trace table's columns from it)
-  const [example, setExample] = useState<(BookExample & { source: string }) | null>(null);
+  // CS-B1 — the program may come from a SIMULATOR of the book: it brings the input it was recorded with, and no `place` (a simulator is
+  // not a `code` block, so no columns are kept with it: neither «أعمدة الجدول لطلاب صفّي…» nor the teacher's columns)
+  const [example, setExample] = useState<{ source: string; place: BookExample | null } | null>(null);
   const [seenSeq, setSeenSeq] = useState(0);
   if (incoming && incoming.seq !== seenSeq) {
     setSeenSeq(incoming.seq);
-    replaceProgram({ source: incoming.source, stdin: "" }, "فتح مثال الكتاب", "فُتح مثال الكتاب في المحرر: نسخة تعمل عليها، والكتاب لا يتغيّر.");
-    setExample({ ...incoming.example, source: incoming.source });
+    replaceProgram({ source: incoming.source, stdin: incoming.stdin ?? "" }, "فتح مثال الكتاب", "فُتح مثال الكتاب في المحرر: نسخة تعمل عليها، والكتاب لا يتغيّر.");
+    setExample({ source: incoming.source, place: incoming.example ?? null });
     setEditorOpen(true);
     // V27c — the columns the class's teacher kept with this example start the trace table, unless this device keeps the learner's own
-    const teacher = bookColumns?.[exampleKey(incoming.example)];
+    const teacher = incoming.example ? bookColumns?.[exampleKey(incoming.example)] : undefined;
     if (teacher && !keptOnDevice(incoming.source.split("\n"))) tableSpecs.seed?.(teacher);
   }
-  const teacherColumns = example ? bookColumns?.[exampleKey(example)] : undefined;
+  const teacherColumns = example?.place ? bookColumns?.[exampleKey(example.place)] : undefined;
   const openFile = async (file: File | undefined) => {
     if (!file) return;
     const opened = await readCsFile(file);
@@ -742,16 +744,16 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
   );
   const columnsPanels = (
     <>
-      {example && (keeper || teacherColumns) && (
+      {example?.place && (keeper || teacherColumns) && (
         <div className="stt-row stt-cs-actions" data-testid="csharp-example-columns">
           {keeper && <button type="button" className="stt-btn" aria-expanded={keepOpen} onClick={() => setKeepOpen(o => !o)}>أعمدة الجدول لطلاب صفّي…</button>}
           {teacherColumns && <button type="button" className="stt-btn" onClick={() => { for (const s of teacherColumns) tableSpecs.onSpec(source.split("\n"), s.method, s); }}
             title="يعيد أعمدة جدول التتبّع كما اختارها معلّمك لهذا المثال">استعد ما اختاره المعلّم</button>}
         </div>
       )}
-      {keepOpen && keeper && example && (
+      {keepOpen && keeper && example?.place && (
         <Suspense fallback={<p className="stt-hint" role="status">جارٍ التجهيز…</p>}>
-          <KeepColumnsPanel keeper={keeper} example={exampleKey(example)} specs={Object.values(tableSpecs.specs)} onClose={() => setKeepOpen(false)} />
+          <KeepColumnsPanel keeper={keeper} example={exampleKey(example.place)} specs={Object.values(tableSpecs.specs)} onClose={() => setKeepOpen(false)} />
         </Suspense>
       )}
       {setupOpen && runner?.columns && (

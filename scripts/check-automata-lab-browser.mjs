@@ -31,6 +31,9 @@
 //   • AUTO-J1 (§34) — «ملف» in the book's lab: REAL downloads — machine.json, and machine.png, a sound PNG the browser decodes that carries
 //     that same text (its chunks' CRCs checked by Node's own zlib) — the picture opened again as the machine through the real file
 //     chooser, a refused file, and the studio's «ملف» menu inside the window with the tool bar still one row;
+//   • the fix of §38 — «افتح من ملف…» in the studio while the browser LEAVES ITS OWN FULL SCREEN for the file window (as a browser does
+//     when a page opens that window): the lab stays the studio, filling the window, and the file chosen — a JSON file, then a picture —
+//     is the machine on the drawing;
 //   node scripts/check-automata-lab-browser.mjs     (env: PLAYWRIGHT_CORE_DIR, CHROMIUM_PATH, optional HARNESS_OUT, SHOT_DIR)
 // In CI: .github/workflows/automata-lab-browser.yml (§32). HARNESS_OUT is emptied and removed here; SHOT_DIR (an existing folder) keeps the pictures.
 import fs from "node:fs";
@@ -1026,6 +1029,52 @@ for (const [w, h] of [[1366, 768], [1280, 720], [1024, 768]]) {
   check(errors.length === 0, "no page error (" + errors.slice(0, 2).join(" | ") + ")");
   await ctx.close();
 }
+// Fix (§38; owner report 2026-12-11: «اختار الملف أو الصورة ولا شيء يحدث») — the studio is the tool bar's full screen, which asks for the
+// browser's own. A browser leaves its own full screen when a page opens its file window; here that is done by the page's own
+// `exitFullscreen()` while the file chooser is open (the chooser this check answers is the real one, without the system's window).
+{
+  console.log("studio: a file opened while the browser leaves its own full screen");
+  const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 }, deviceScaleFactor: 1, acceptDownloads: true });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on("pageerror", e => errors.push(String(e)));
+  await page.goto(origin + "/browser-harness/automata-lab.html");
+  await page.getByTestId("student-tools-button").click();
+  await page.getByRole("button", { name: "مختبر الآلات" }).click();
+  const lab = page.getByTestId("tool-automataLab");
+  await lab.waitFor({ timeout: 20000 });
+  const fullButton = page.getByTestId("tool-fullscreen"), fileButton = lab.getByTestId("alab-file-menu"), menu = lab.getByRole("menu", { name: "ملف الآلة" });
+  const native = () => page.evaluate(() => !!document.fullscreenElement);
+  const place = async () => ({ studio: await lab.getAttribute("data-layout") === "studio", overlay: await page.locator(".stt-panel.is-fullscreen").count() === 1, native: await native() });
+  const enter = async () => { await fullButton.click(); await page.waitForFunction(() => !!document.fullscreenElement, null, { timeout: 15000 }); };
+  await enter();
+  const at = await place();
+  check(at.studio && at.overlay && at.native, "the studio: the tool bar's full screen, and the browser's own");
+  await lab.getByRole("button", { name: /^افتح مثالًا/ }).first().click();
+  await fileButton.click();
+  const json = await downloaded(page, () => menu.getByRole("menuitem", { name: "احفظ ملف JSON" }).click());
+  await fileButton.click();
+  const png = await downloaded(page, () => menu.getByRole("menuitem", { name: /^احفظ صورة PNG/ }).click());
+  for (const [what, file] of [["a JSON file", { name: "machine.json", mimeType: "application/json", buffer: json.bytes }], ["a picture", { name: "machine.png", mimeType: "image/png", buffer: png.bytes }]]) {
+    const now = await place();
+    if (!now.native) { if (now.overlay) await fullButton.click(); await enter(); }   // the browser's own full screen again (a press each)
+    await lab.getByRole("button", { name: "آلة جديدة" }).click();
+    await fileButton.click();
+    const [chooser] = await Promise.all([page.waitForEvent("filechooser", { timeout: 15000 }), menu.getByRole("menuitem", { name: "افتح من ملف…" }).click()]);
+    await page.evaluate(() => document.exitFullscreen());
+    await page.waitForFunction(() => !document.fullscreenElement, null, { timeout: 15000 });
+    await page.waitForTimeout(300);   // (the page has heard it)
+    const left = await place();
+    check(left.studio && left.overlay && !left.native, what + ": the browser left its own full screen for the file window — the lab is still the studio, filling the window");
+    await chooser.setFiles(file);
+    const opened = await lab.getByTestId("alab-file-said").waitFor({ timeout: 5000 }).then(() => true, () => false);
+    check(opened && /^فُتحت الآلة من الملف/.test(await lab.getByTestId("alab-file-said").innerText()) && /الحالات: 2/.test(await lab.getByTestId("alab-status").innerText())
+      && await lab.getByTestId("alab-canvas").locator(".learning-automaton-state").count() === 2 && (await place()).studio,
+      what + " chosen then: the machine is on the studio's drawing, and the lab says so" + (opened ? "" : " — NOTHING happened"));
+  }
+  check(errors.length === 0, "no page error (" + errors.slice(0, 2).join(" | ") + ")");
+  await ctx.close();
+}
 // AUTO-I1 (docs/enterprise-automata-image-i1.md) — «آلة من صورة», the TEACHER's book lab (the harness page with `?teacher`: the app's own
 // reader of pictures; this check answers /api/automaton-image itself and reads every request the page made to it).
 {
@@ -1113,7 +1162,14 @@ for (const [w, h] of [[1366, 768], [1280, 720], [1024, 768]]) {
       "full screen keeps the review and its picture (no second reading)");
     await lab.getByTestId("alab-file-menu").click();
     check(await lab.getByRole("menuitem").count() === 4, "the studio's «ملف» menu has the fourth action");
+    const wasNative = await page.evaluate(() => !!document.fullscreenElement);
     const [third] = await Promise.all([page.waitForEvent("filechooser", { timeout: 15000 }), lab.getByRole("menuitem", { name: "آلة من صورة…" }).click()]);
+    // (§38 of the lab's record) a browser leaves its own full screen when a file window opens: the picture chosen then is still heard
+    await page.evaluate(() => (document.fullscreenElement ? document.exitFullscreen() : null));
+    await page.waitForFunction(() => !document.fullscreenElement, null, { timeout: 15000 });
+    await page.waitForTimeout(300);
+    check(wasNative && await lab.getAttribute("data-layout") === "studio" && await page.locator(".stt-panel.is-fullscreen").count() === 1,
+      "the browser left its own full screen for the picture's file window — the lab is still the studio");
     await third.setFiles({ name: "machine.png", mimeType: "image/png", buffer: png.bytes });
     await page.waitForFunction(() => document.querySelector('[data-testid="alab-image"]')?.getAttribute("data-phase") === "confirm", null, { timeout: 15000 });
     check(/ستحلّ الآلة المقروءة محلّها/.test(await panel.getByTestId("alab-image-terms").innerText()), "a machine is in the lab: the teacher is told it will be replaced");

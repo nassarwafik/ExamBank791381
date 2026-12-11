@@ -136,6 +136,24 @@ describe("I1 — where «آلة من صورة» is", () => {
   });
 });
 
+describe("I1 — the picture's chooser outlives a change of layout (a browser leaves its full screen for the file window)", () => {
+  it("ONE chooser of pictures, the same element in the studio and in the stacked layout: a picture chosen after the change is heard", async () => {
+    pointer(true);
+    const reader = answers(OK);
+    const tree = (full: boolean) => <LabImageContext.Provider value={reader}><AutomataLabTool config={ALL} files full={full} /></LabImageContext.Provider>;
+    const view = render(tree(true));
+    expect(screen.getByTestId("tool-automataLab").dataset.layout).toBe("studio");
+    const chooser = screen.getByTestId("alab-image-input");
+    view.rerender(tree(false));   // the file window is open; the lab went back to the stacked layout
+    expect(screen.getByTestId("tool-automataLab").dataset.layout).toBeUndefined();
+    expect(screen.getAllByTestId("alab-image-input")).toEqual([chooser]);
+    expect(chooser.isConnected).toBe(true);
+    fireEvent.change(chooser, { target: { files: [PHOTO] } });
+    await phase("confirm");
+    expect(reader).not.toHaveBeenCalled();
+  });
+});
+
 describe("I1 — nothing is sent before the teacher confirms", () => {
   it("choosing a picture shows it and what reading does; the reader is not called", async () => {
     const reader = answers(OK);

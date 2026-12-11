@@ -8,7 +8,7 @@
 | البند | القيمة |
 |---|---|
 | المرحلة | AUTO-I1 |
-| Baseline | `origin/main` = `28f57f46` (دمج #893) |
+| Baseline | `origin/main` = `28f57f46` (دمج #893) عند البدء؛ تقدّم `main` إلى `fea70a3c` (دمج #892 و#894) فصولح الفرع معه بدمج عادي (§13) |
 | النوع | منتج (مختبر الآلات) + صلاحيات (Tadris+) + مسار API مدفوع جديد |
 | ما لا يتغير | صلاحيات أي معلم قائم، الحزم المنشورة، وضع الصلاحيات، مختبر الطالب، مختبر الامتحان، صيغة ملف الآلة |
 
@@ -147,7 +147,7 @@ node scripts/measure-automaton-image.mjs <مجلد> --paid --write
 | `src/studentTools/labImageContext.ts` | القارئ وسياقه (الافتراضي: لا قارئ) |
 | `src/studentTools/automataLabImage.ts` | تجهيز النسخة، قراءة الرد الصارمة |
 | `src/studentTools/useLabPicture.ts` · `AutomataLabImage.tsx` | حالة الصورة (يحملها المختبر) · لوحة التأكيد والمراجعة |
-| `src/studentTools/AutomataLabFiles.tsx` · `AutomataLabTool.tsx` · `automataLab.css` | الفعل الرابع، اللوحة في المخططين |
+| `src/studentTools/AutomataLabFiles.tsx` · `AutomataLabTool.tsx` · `automataLab.css` | الفعل الرابع، مختار الصور الواحد عند جذر المختبر (`AutomataLabImageChooser`، §13)، اللوحة في المخططين |
 | `src/learning/LearningMaterialsPage.tsx` | توفير القارئ للمعلم |
 | `scripts/measure-automaton-image.mjs` · `automaton-image-measure-lib.mjs` | القياس |
 | `browser-harness/automata-lab.tsx` · `scripts/check-automata-lab-browser.mjs` | صفحة الفحص بوضع المعلم (`?teacher`) وفحوصها |
@@ -159,11 +159,11 @@ node scripts/measure-automaton-image.mjs <مجلد> --paid --write
   السلطة في وضع «تطبيق» بجلسة مُدارة: «تدريس كامل» كما نُشرت ← 403 والجسم لم يُقرأ والمزوّد لم يُستدعَ؛ ممنوحة بالاسم ← 200؛
   رمز طالب ← 401.
 - الحرّاس القائمون صُنّف فيهم المسار الجديد: `paid-services-ps1` (المدفوعة أربع)، `ai-rate-limit-d3`، `tenancy-registry-21g0`.
-- `src/studentTools/automataLabImage.i1.test.ts` (16)، `automataLab.i1.test.tsx` (24)، `src/learning/LearningMaterialsPage.i1.test.tsx` (5): النسخة المرسلة، القراءة الصارمة للرد،
+- `src/studentTools/automataLabImage.i1.test.ts` (16)، `automataLab.i1.test.tsx` (25)، `src/learning/LearningMaterialsPage.i1.test.tsx` (5): النسخة المرسلة، القراءة الصارمة للرد،
   أين يظهر الفعل وأين لا، لا إرسال قبل التأكيد، ضغطتان = طلب واحد، الإلغاء أثناء القراءة، «أعد آلتي السابقة»، بقاء المراجعة عند
   تغيير المخطط، ومكان توفير القارئ في المصدر، وأن صفحة المعلم توفّره بالجلسة والصلاحية معًا (بلا أحدهما: لا قارئ).
 - `scripts/automaton-image-measure.test.mjs` (11): الجزء الصرف من القياس، وأن الأمر المدفوع خارج كل تشغيل آلي.
-- **Chromium حقيقي** (`scripts/check-automata-lab-browser.mjs`، 38 فحصًا جديدًا لهذه المرحلة، و7 لخلفية الصورة المحفوظة (§12)؛ المجموع 465 بعد 420): مختبر الطالب بلا الفعل ولا طلب؛ مختبر المعلم:
+- **Chromium حقيقي** (`scripts/check-automata-lab-browser.mjs`، 38 فحصًا جديدًا لهذه المرحلة، و7 لخلفية الصورة المحفوظة (§12)؛ وفحص واحد بعد المصالحة (§13)؛ المجموع 472 بعد 426 على `main` الجديد): مختبر الطالب بلا الفعل ولا طلب؛ مختبر المعلم:
   الصورة تُعرض ولا يُرسل شيء، طلب واحد JPEG بحجم الصورة وبلا الآلة التي حملها الملف ولا اسمه، الآلة المقروءة آلة المختبر،
   اللوحة في الاستوديو بجانب الورقة، صورة 3200×2000 تغادر 1600×1000، الرفوض الأربعة، الهاتف والمظهر الداكن.
 
@@ -191,7 +191,7 @@ node scripts/measure-automaton-image.mjs <مجلد> --paid --write
 | S15 | اسم الحالة يؤخذ كما كُتب بلا قاعدة | KILLED | names: subscripts and spaces as the lab writes them; a name it refuses gets a NEW one that is not written in the picture (+3) |
 | S16 | ملاحظة الحالة تحتفظ بمحارف التحكم وبأي طول | KILLED | the words beside a state: one line, no control or direction marks, 24 characters at most (+3) |
 | S17 | رمز من عدة حروف يُقبل | KILLED | a symbol the lab does not edit is DROPPED and said: two letters, a range, a mark of the course, nothing (+1) |
-| C1 | `readsPictures` بلا `files` (مختبر امتحان تحت قارئ) | SURVIVED — مكافئة (انظر أدناه) | — |
+| C1 | `readsPictures` بلا `files` (مختبر امتحان تحت قارئ) | KILLED بعد المصالحة (كانت مكافئة قبلها؛ انظر أدناه) | an exam's lab (no `files`): never, even under a page that provides a reader (+1) |
 | C1b | مختبر الامتحان يعرض «ملف» (مكان الفعل) | KILLED | an exam's lab (no `files`): never, even under a page that provides a reader (+5) |
 | C2 | مختبر بلا أوتومات منتهٍ يعرض الفعل | KILLED | a book's lab that allows no finite automaton: not offered (the reading gives finite automata only) (+1) |
 | C3 | القيمة الافتراضية للسياق قارئ | KILLED | the context's own value is «no reader»: a page that provides nothing offers nothing (+1) |
@@ -209,6 +209,8 @@ node scripts/measure-automaton-image.mjs <مجلد> --paid --write
 | C15 | الرفض يعرض إعادة المحاولة | KILLED | a refusal says what to do; a retry is offered only when the service failed (+3) |
 | C16 | الآلة التي حلّت القراءة محلّها لا تُحفظ | KILLED | «أعد آلتي السابقة»: the machine that was being built comes back as it was (+3) |
 | C17 | الرد يُسلَّم للمختبر كما كان عند الضغط | KILLED | the machine edited WHILE the picture is read is the one kept for «أعد آلتي السابقة» (+1) |
+| C18 | مختار الصور ليس العنصر نفسه في المخططين (بعد المصالحة) | KILLED | ONE chooser of pictures, the same element in the studio and in the stacked layout: a picture chosen after the change is heard (+1) |
+| C19 | مختار الصور يُركَّب حيث لا يقرأ المختبر صورًا (بعد المصالحة) | KILLED | a book's lab with NO reader of pictures (a student's reader, a teacher without the service): not offered — stacked or studio (+5) |
 | X1 | خلفية الصورة المحفوظة تبدأ من (0، 0) من جديد | KILLED | a drawing that begins left of and above (0, 0): the background begins where the drawing does (+3) |
 | X2 | النسخة المقروءة في القياس ما زالت تحمل الآلة | KILLED | a picture the lab saved: its machine is taken out, and the copy that is read no longer carries it (+1) |
 | X3 | سهم غير مرسوم لا يُحسب على القراءة | KILLED | a missed arrow, an arrow that is not drawn, a wrong start, a missed accepting state: counted, never exact (+1) |
@@ -217,9 +219,10 @@ node scripts/measure-automaton-image.mjs <مجلد> --paid --write
 يمرّر قارئًا يرفض (`machineFromReading(reading, strictReader)`؛ المسار لا يمرّر قارئًا، واختبار يثبّت ذلك) ← الرد `AI_RESPONSE_INVALID`.
 أُعيدت الطفرة: KILLED.
 
-**C1 مكافئة:** الفعل «آلة من صورة…» داخل «ملف الآلة»، و«ملف الآلة» لا يُعرض في مختبر الامتحان (`fileTools` يشترط `files`)، فلا
-طريق لاختيار صورة هناك سواء اشترطت `readsPictures` الشيء نفسه أم لا؛ الشرط الثاني حراسة مكرّرة. الحارس الفعلي تثبته **C1b**:
-عرض «ملف» في مختبر الامتحان يُسقط اختبار «مختبر الامتحان: أبدًا» واختبارات J1.
+**C1** كانت مكافئة قبل المصالحة: الفعل «آلة من صورة…» داخل «ملف الآلة»، و«ملف الآلة» لا يُعرض في مختبر الامتحان (`fileTools`
+يشترط `files`)، فلم يكن طريق لاختيار صورة هناك سواء اشترطت `readsPictures` الشيء نفسه أم لا. بعد المصالحة (§13) صار مختار الصور
+يُركَّب عند جذر المختبر من `readsPictures` نفسها، فلم تعد مكافئة: أُعيدت وهي **KILLED** (اختبار «مختبر الامتحان: أبدًا» يرى أن لا
+مختار صور هناك). **C1b** باقية KILLED.
 
 ## 12. إصلاح مرافق — خلفية الصورة المحفوظة لا تغطيها كلها
 
@@ -233,3 +236,28 @@ node scripts/measure-automaton-image.mjs <مجلد> --paid --write
   (`x: 0, y: 0` حيث يبدأ الرسم عند −80، −112)، وتنجح الثلاثة بعد الإصلاح.
 - **Chromium حقيقي:** لكل صورة نزّلها المتصفح تُعدّ بكسلات حافتها الشفافة. بكود `28f57f46`: 1632 من 2532 شفافة (المكدَّس، الأوضاع
   الثلاثة) و1286 من 1804 (الاستوديو) — 7 فحوص تفشل. بعد الإصلاح: 0، والزوايا الأربع بلون الخلفية (أبيض؛ `27,24,37` في الداكن).
+
+## 13. المصالحة مع `main` (#892 و#894)
+
+تقدّم `main` أثناء المراجعة من `28f57f46` إلى `fea70a3c`: #892 (من محاكي C# إلى المحرر، لا يمسّ هذه المرحلة) و#894 (إصلاح «افتح
+من ملف…» في ملء الشاشة: مختار ملفات **واحد** عند جذر المختبر في المخططين، و`useFullscreenOverlay` يُبقي الطبقة حين يُخرج المتصفح
+ملء شاشته لنافذة الملفات؛ `docs/enterprise-automata-lab-a4.md` §38). صولح الفرع بدمج عادي (`git merge origin/main`)، بأربعة تعارضات:
+
+| الملف | الحل |
+|---|---|
+| `src/studentTools/AutomataLabFiles.tsx` | بنية `main` (المختار خارج «ملف الآلة»)، وعليها فعل هذه المرحلة: `AutomataLabImageChooser` مختار صور مخفي مستقل، والفعل الرابع يُعرض حين يُعطى مرجعه |
+| `src/studentTools/AutomataLabTool.tsx` | مختار الملفات كما في `main`، وبعده مختار الصور بالمفتاح نفسه في المخططين — يُركَّب فقط حيث يقرأ المختبر صورًا (`readsPictures`) |
+| `docs/enterprise-automata-lab-a4.md` | قسم `main` بقي §38، وقسم هذه المرحلة صار §39 |
+| `scripts/check-automata-lab-browser.mjs` | الكتلتان معًا: فحوص `main` لملء الشاشة ثم فحوص هذه المرحلة |
+
+**لماذا مختار الصور عند الجذر أيضًا:** العطل الذي أصلحه #894 كان سيصيب «آلة من صورة…» بالطريقة نفسها — المتصفح يُخرج ملء شاشته حين
+تُفتح نافذة الملفات، فيتبدّل المخطط، فيزول المختار الذي كان داخل «ملف الآلة» قبل أن يصل اختيار المعلم. لذلك يتبع مختار الصور
+بنية #894: عنصر واحد لا يزول بتبدّل المخطط.
+
+**ما أُضيف بعد المصالحة:** اختبار «مختار صور واحد، العنصر نفسه في الاستوديو والمخطط المكدَّس، وصورة تُختار بعد التبدّل تُسمع»
+(`automataLab.i1.test.tsx`، 25)، وفحص في Chromium الحقيقي أن المختبر يبقى الاستوديو بعد خروج المتصفح من ملء شاشته ونافذة الصور
+مفتوحة، والطفرتان C18 وC19. أُعيدت الطفرات التي تمسّ الأسلاك المتغيّرة (C1، C1b، C2، C3، C4، C16، C18، C19): 8 من 8 KILLED، والملفات
+أُعيدت كما كانت (تحقق بالبصمة).
+
+**النتائج المقيسة التي تغيّرت:** Chromium الحقيقي 472 فحصًا (كان 465 على الرأس السابق: +6 جاء بها #894، +1 لهذه المصالحة)؛ C1
+من «مكافئة» إلى KILLED (أعلاه). لا اختبار حُذف ولا توقّع أُرخي.
