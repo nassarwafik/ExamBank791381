@@ -42,6 +42,33 @@ describe("S3 — a check's states are chosen on the drawing", () => {
     fireEvent.click(within(missing).getByRole("button", { name: "اختر q1 على الرسم" }));   // the same state again: still chosen
     expect(chosen()).toBe("q1");
   });
+  it("a state chosen from a check is brought into view of the sheet: the sheet is scrolled to centre it, at every press (review fix)", () => {
+    studio();
+    fireEvent.click(screen.getByRole("button", { name: "إضافة حالة" }));
+    fireEvent.click(screen.getByRole("button", { name: "إضافة حالة" }));         // q1 and q2 are not reached
+    const sheet = canvas(), svg = sheet.querySelector("svg.learning-automaton-svg") as SVGSVGElement;
+    // the page's geometry, as a browser has it: the drawing at twice its size, 10 / 20 px from the page's corner; the sheet 300 × 200 at (5, 7)
+    Object.defineProperty(svg, "getScreenCTM", { configurable: true, value: () => ({ a: 2, b: 0, c: 0, d: 2, e: 10, f: 20 }) });
+    Object.defineProperty(sheet, "getBoundingClientRect", { configurable: true, value: () => ({ left: 5, top: 7, right: 305, bottom: 207, width: 300, height: 200, x: 5, y: 7 }) });
+    Object.defineProperty(sheet, "clientWidth", { configurable: true, value: 300 });
+    Object.defineProperty(sheet, "clientHeight", { configurable: true, value: 200 });
+    sheet.scrollLeft = 40; sheet.scrollTop = 30;
+    const scrollTo = vi.fn();
+    Object.defineProperty(sheet, "scrollTo", { configurable: true, value: scrollTo });
+    const centre = (q: string) => {
+      const c = [...sheet.querySelectorAll(".learning-automaton-state")].find(g => g.textContent === q)!.querySelector("circle")!;
+      return { x: Number(c.getAttribute("cx")), y: Number(c.getAttribute("cy")) };
+    };
+    fireEvent.click(screen.getByRole("tab", { name: "الفحوص" }));
+    fireEvent.click(within(screen.getByRole("group", { name: /^حالات لا نصلها/ })).getByRole("button", { name: "اختر q2 على الرسم" }));
+    const q2 = centre("q2");
+    expect(scrollTo).toHaveBeenLastCalledWith({ left: 40 + (2 * q2.x + 10) - 5 - 150, top: 30 + (2 * q2.y + 20) - 7 - 100 });
+    fireEvent.click(within(screen.getByRole("group", { name: /^حالات لا نصلها/ })).getByRole("button", { name: "اختر q2 على الرسم" }));
+    expect(scrollTo).toHaveBeenCalledTimes(2);                                       // pressed again (the learner scrolled away): again
+    fireEvent.click(screen.getByRole("tab", { name: "البناء" }));
+    fireEvent.click(screen.getByRole("button", { name: "إضافة حالة" }));            // an edit of the machine never scrolls the sheet
+    expect(scrollTo).toHaveBeenCalledTimes(2);
+  });
   it("a complete machine with every state reached has nothing to choose; the stacked layout never has the buttons", () => {
     studio(); example();
     fireEvent.click(screen.getByRole("tab", { name: "الفحوص" }));
