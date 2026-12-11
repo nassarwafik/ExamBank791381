@@ -22,6 +22,9 @@
 //   • AUTO-A8 — browser-harness/automaton-question.html, the exam question «تصميم أوتومات»: the student's renderer (desktop: real
 //     double-clicks within the question's 3-state limit and an arrow drag; the saved answer is the machine only) and the teacher's editor
 //     (the reference built with the table is written to the private key); on the phone the table only and no sideways scroll.
+//   • AUTO-B1 (§35) — on that page a book SIMULATOR too: «افتح في مختبر الآلات» under it opens the tool bar's lab with the simulator's
+//     machine (a copy: an edit there leaves the simulator as it was) and its example words ready in «كلمات كثيرة»; the same for a
+//     Turing machine's simulator, and for the push-down «صمّم الآلة» exercise (the learner's own machine);
 //   • AUTO-J1 (§34) — «ملف» in the book's lab: REAL downloads — machine.json, and machine.png, a sound PNG the browser decodes that carries
 //     that same text (its chunks' CRCs checked by Node's own zlib) — the picture opened again as the machine through the real file
 //     chooser, a refused file, and the studio's «ملف» menu inside the window with the tool bar still one row;
@@ -576,6 +579,57 @@ for (const [name, viewport, touch, theme] of [["desktop", { width: 1280, height:
     const tape = await run.locator(".learning-automaton-tape").getAttribute("aria-label");
     check(await run.getByText(/الكلمة 1 مقبولة/).count() === 1 && /\$ \$/.test(tape || ""), name + ": «1» runs to the accepting state and the tape ends «$ $» (" + tape + ")");
     if (name === "phone") check(await sideways() <= 1, "phone: no sideways scroll with the Turing machine exercise (" + (await sideways()) + " px)");
+  }
+
+  // AUTO-B1 (§35) — a book SIMULATOR on the same page: «افتح في مختبر الآلات» under it
+  {
+    console.log(name + ": a book simulator opens in the lab");
+    errors.length = 0;
+    const panelB = page.getByTestId("tool-panel-automataLab");
+    const closeLab = async () => { if (await panelB.isVisible()) await panelB.getByRole("button", { name: "إغلاق مختبر الآلات" }).click(); };
+    const labStateNames = () => panelB.locator(".learning-autodesign-staterow .learning-autodesign-statename").allInnerTexts();
+    await closeLab();
+    const sim = page.getByTestId("simulator"), row = sim.getByTestId("automaton-to-lab");
+    await row.scrollIntoViewIfNeeded();
+    const simLook = () => sim.evaluate(el => el.querySelector("svg.learning-automaton-svg").outerHTML + "|" + el.querySelector("table")?.outerHTML);
+    const before = await simLook();
+    const place = await row.evaluate(el => { const r = el.getBoundingClientRect(), b = el.querySelector("button").getBoundingClientRect(), n = el.querySelector("span").getBoundingClientRect(), p = el.parentElement.getBoundingClientRect();
+      return { inside: r.left >= p.left - 1 && r.right <= p.right + 1 && b.left >= r.left - 1 && b.right <= r.right + 1 && n.left >= r.left - 1 && n.right <= r.right + 1, tall: Math.round(b.height), under: r.top >= el.previousElementSibling.getBoundingClientRect().bottom - 1 }; });
+    check(await row.getByRole("button", { name: "افتح في مختبر الآلات" }).count() === 1 && place.inside && place.under && place.tall >= 44,
+      "«افتح في مختبر الآلات» under the simulator: the button (" + place.tall + " px high) and its line whole inside the activity");
+    if (shots) await sim.screenshot({ path: path.join(shots, "automata-simulator-to-lab-" + name + ".png") });
+    await row.getByRole("button", { name: "افتح في مختبر الآلات" }).click();
+    await panelB.getByText(/فُتحت هنا نسخة من آلة المحاكاة في الكتاب/).waitFor({ timeout: 20000 });
+    const names = await labStateNames();
+    check(await panelB.isVisible() && names.join(",") === "q0,q1,q2" && await panelB.getByLabel("الأبجدية Σ").inputValue() === "a, b" && await panelB.getByRole("radio", { name: "أوتومات منتهٍ غير حتمي" }).isChecked(),
+      "the book's tool bar opens its lab with the simulator's machine — a non-deterministic automaton, q0 q1 q2 over {a, b} — and says it is a copy");
+    check(await panelB.getByLabel(/^الكلمات/).inputValue() === "ab\naab\nba\nε", "the simulator's example words wait in «كلمات كثيرة»");
+    await panelB.getByRole("button", { name: "شغّل الكل" }).click();
+    const got = (await panelB.locator("section").filter({ has: page.getByRole("heading", { name: /كلمات كثيرة/ }) }).locator("tbody tr").allInnerTexts()).map(r => r.replace(/\s+/g, " ").trim()).join(" | ");
+    check(got === "ab ✓ تُقبل | aab ✓ تُقبل | ba ✗ تُرفض | ε ✗ تُرفض", "«شغّل الكل» in the lab on those words: " + got);
+    await panelB.getByRole("button", { name: /^إضافة حالة/ }).click();
+    check((await labStateNames()).length === 4 && await simLook() === before, "a state added in the lab: the lab has 4, the book's simulator is exactly as it was");
+    if (shots) await page.screenshot({ path: path.join(shots, "automata-simulator-lab-" + name + ".png"), fullPage: false });
+    await closeLab();
+    const tmRow = page.getByTestId("simulator-tm").getByTestId("automaton-to-lab");
+    await tmRow.scrollIntoViewIfNeeded();
+    await tmRow.getByRole("button", { name: "افتح في مختبر الآلات" }).click();
+    await panelB.getByText(/فُتحت هنا نسخة من آلة المحاكاة في الكتاب/).waitFor({ timeout: 20000 });
+    check((await labStateNames()).join(",") === "q0,q1,qa" && await panelB.getByRole("radio", { name: "آلة تورنغ" }).isChecked() && await panelB.getByLabel(/^الكلمات/).inputValue() === "aa\na",
+      "a Turing machine's simulator: the lab's machine is replaced by it (q0 q1 qa), its words too");
+    await closeLab();
+    const md = page.getByTestId("machine-design");
+    await md.getByRole("button", { name: /^إضافة حالة/ }).click();
+    const mdButton = md.getByRole("button", { name: "افتح في مختبر الآلات" });
+    await mdButton.scrollIntoViewIfNeeded();
+    await mdButton.click();
+    await panelB.getByText(/فُتحت هنا نسخة من آلتك في التمرين/).waitFor({ timeout: 20000 });
+    check(await panelB.getByRole("radio", { name: "أوتومات مكدّس" }).isChecked() && (await labStateNames()).length === await md.locator(".learning-autodesign-staterow").count(),
+      "the push-down «صمّم الآلة» exercise: «افتح في مختبر الآلات» opens a copy of the learner's own machine");
+    await closeLab();
+    if (name === "phone") check(await sideways() <= 1, "phone: no sideways scroll with the simulators and their button (" + (await sideways()) + " px)");
+    check(errors.length === 0, "no page or console error (" + errors.slice(0, 2).join(" | ") + ")");
+    check(foreign.length === 0, "nothing fetched from another origin (" + foreign.slice(0, 2).join(" | ") + ")");
   }
 
   // AUTO-A8 — the exam question «تصميم أوتومات»

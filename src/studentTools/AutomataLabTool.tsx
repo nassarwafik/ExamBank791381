@@ -13,12 +13,12 @@ import AutomataLabAlgorithms, { type Shelf } from "./AutomataLabAlgorithms";
 import AutomataWordTools from "./AutomataWordTools";
 import SaveDrawing from "./SaveDrawing";
 import AutomataLabFiles, { type FileSaid } from "./AutomataLabFiles";
-import { LAB_FILE_NAME, labFileOf, pngWithLabText } from "./automataLabFile";
+import { LAB_FILE_NAME, bookDraft, bookWordsText, labFileOf, pngWithLabText } from "./automataLabFile";
 import { backgroundOf, saveDrawing } from "./drawingExport";
 import AutomataLabCanvas, { finePointer } from "./AutomataLabCanvas";
 import AutomataLabRun, { LabRunStack, playOf, type LabRun } from "./AutomataLabRun";
 import { PdaRows, TmRows } from "./AutomataLabRows";
-import { copyDraft } from "./automataLabHandoff";
+import { copyDraft, type LabIncoming } from "./automataLabHandoff";
 import { clampLabSplit, clampLabZoom, fitLabZoom, useLabStudioPrefs, DEFAULT_LAB_STUDIO_PREFS, LAB_SPLIT_MAX, LAB_SPLIT_MIN, LAB_ZOOM_MAX, LAB_ZOOM_MIN, LAB_ZOOM_STEP, type LabPanel } from "./automataLabStudioPrefs";
 import "../learning/activities/activities.css";
 import "../learning/activities/automatonDesign.css";
@@ -38,6 +38,8 @@ import "./automataLab.css";
  * Everything stays in this panel: nothing is stored, sent or graded. A result belongs to the machine it ran on: any edit clears it.
  * AUTO-A7 — `incoming`: a COPY of a book activity's machine («افتح في مختبر الآلات», automataLabHandoff.ts) replaces the lab's machine
  * when it arrives (each new `seq` once), if the lab allows its kind; the activity's own machine never changes from here.
+ * AUTO-B1 (§35) — `incoming` may instead carry a machine of the BOOK (a simulator's, `book`): the lab makes its own draft of it — only
+ * when it can edit that machine without loss — with the places of the simulator's drawing, and its example words in «كلمات كثيرة».
  * AUTO-J1 (§34) — `files` (a course BOOK only, never an exam): the machine is saved as a JSON file or as a PNG picture that carries
  * it, and opened again from either (AutomataLabFiles.tsx, automataLabFile.ts) — on this device only.
  */
@@ -45,6 +47,17 @@ import "./automataLab.css";
 type Stamped<T> = { stamp: string; value: T };
 const shown = (w: string) => (w === "" ? "ε" : w);
 const FROM_ACTIVITY = "فُتحت هنا نسخة من آلتك في التمرين. ما تغيّره في المختبر لا يغيّر التمرين، والتحقق من الحل يبقى في التمرين.";
+const FROM_BOOK = "فُتحت هنا نسخة من آلة المحاكاة في الكتاب. غيّرها وجرّب عليها ما تشاء: محاكاة الكتاب لا تتغيّر.";
+
+type Arrival = { draft: LabDraft; notice: string; words: string };
+/** The lab's own machine for what arrived — null when this lab does not allow its kind, or cannot edit that machine as it is. */
+function arrival(i: LabIncoming | undefined, kinds: readonly AutomatonKind[]): Arrival | null {
+  if (!i) return null;
+  if ("draft" in i) return kinds.includes(i.draft.kind) ? { draft: copyDraft(i.draft), notice: FROM_ACTIVITY, words: "" } : null;
+  if (!kinds.includes(i.book.machine.kind)) return null;
+  const draft = bookDraft(i.book);
+  return draft ? { draft, notice: FROM_BOOK, words: bookWordsText(i.book.words) } : null;
+}
 
 /** AUTO-S1 — the studio rail's icons (drawn here: no icon font, no image request). */
 const icon = (d: string) => <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>;
@@ -58,7 +71,7 @@ const RAIL_ICONS: Record<LabPanel, ReactNode> = {
 };
 
 export default function AutomataLabTool({ config, incoming, full = false, files = false }: {
-  config: AutomataLabToolV1; incoming?: { draft: LabDraft; seq: number };
+  config: AutomataLabToolV1; incoming?: LabIncoming;
   /** Phase E1 — the panel fills the screen («ملء الشاشة»): on a desktop the lab is laid out as a studio (AUTO-S1). */
   full?: boolean;
   /** AUTO-J1 — the machine as a file («ملف»): a course book's lab only. */
@@ -66,14 +79,14 @@ export default function AutomataLabTool({ config, incoming, full = false, files 
 }) {
   const ids = useId().replace(/:/g, "");
   const kinds = config.kinds.length ? config.kinds : (["DFA"] as AutomatonKind[]);
-  const accepted = (i?: { draft: LabDraft }) => !!i && kinds.includes(i.draft.kind);
-  const [draft, setDraft] = useState<LabDraft>(() => (incoming && accepted(incoming) ? copyDraft(incoming.draft) : initialDraft(kinds[0])));
+  const [first] = useState(() => arrival(incoming, kinds));   // what was handed over before the lab opened
+  const [draft, setDraft] = useState<LabDraft>(() => first?.draft ?? initialDraft(kinds[0]));
   const [seenIncoming, setSeenIncoming] = useState(() => incoming?.seq ?? 0);
-  const [notice, setNotice] = useState(() => (incoming && accepted(incoming) ? FROM_ACTIVITY : ""));
+  const [notice, setNotice] = useState(() => first?.notice ?? "");
   const [alphabetText, setAlphabetText] = useState(() => draft.alphabet.join(", "));
   const [alphabetError, setAlphabetError] = useState("");
   const [fileSaid, setFileSaid] = useState<FileSaid | null>(null);   // AUTO-J1: what «ملف» last did, or why it refused
-  const [batchText, setBatchText] = useState("");
+  const [batchText, setBatchText] = useState(() => first?.words ?? "");
   const [batch, setBatch] = useState<Stamped<BatchRow[]> | null>(null);
   const [lengthWanted, setLengthWanted] = useState(4);
   const [listing, setListing] = useState<Stamped<LanguageListing> | null>(null);
@@ -91,13 +104,14 @@ export default function AutomataLabTool({ config, incoming, full = false, files 
   // AUTO-A7 — a new copy from a book activity (React's "adjusting state on a prop change" pattern: once per seq)
   if (incoming && incoming.seq !== seenIncoming) {
     setSeenIncoming(incoming.seq);
-    if (accepted(incoming)) {
-      const d = copyDraft(incoming.draft);
-      setDraft(d);
-      setAlphabetText(d.alphabet.join(", "));
+    const a = arrival(incoming, kinds);
+    if (a) {
+      setDraft(a.draft);
+      setAlphabetText(a.draft.alphabet.join(", "));
       setAlphabetError("");
-      setNotice(FROM_ACTIVITY);
+      setNotice(a.notice);
       setFileSaid(null);
+      if ("book" in incoming) setBatchText(a.words);   // a simulator's example words, ready for «شغّل الكل» (a copy of the learner's own machine keeps the learner's words)
     }
   }
 
