@@ -1,6 +1,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import type { LearningActivityProps } from "./engine";
 import { readTraceConfig, type Val } from "./csharpTrace";
+import { editorProgram, useCSharpOpener } from "../../studentTools/csharpEditorHandoff";
 
 /**
  * 899371 P6 (docs/enterprise-899371-learning-plan.md §19) — `simulation / csharp-trace / v1`: a C# program STEP BY STEP.
@@ -15,6 +16,11 @@ import { readTraceConfig, type Val } from "./csharpTrace";
  * Every step is DATA recorded by running the very program shown (scripts/trace-899371.mjs); nothing here interprets C#. No timers,
  * no animation, no network, no persistence: «السابق» / «التالي» move one step; the shell's reset returns to the first step.
  * An unreadable config shows a short note instead of guessing.
+ *
+ * CS-B1 (docs/enterprise-csharp-simulator-to-editor-csb.md; owner request 2026-12-11) — «افتح في محرر C#» under the simulator, where the
+ * page's tool bar holds a C# editor that runs (a course book; never an exam): a COPY of the traced program opens there as a program
+ * the editor can run, with the input the trace was recorded with — to run it, change it, watch it — and this simulator stays as it is.
+ * The hand-over carries text only (csharpEditorHandoff.ts holds no editor code).
  */
 const same = (a: Val | undefined, b: Val | undefined) => JSON.stringify(a) === JSON.stringify(b);
 const cell = (v: Val): string => (v.t === "v" ? v.s : v.t === "str" ? "\"" + v.s + "\"" : v.t === "char" ? "'" + v.s + "'" : v.t === "null" ? "null" : v.t === "ref" ? "→ #" + v.id : "…");
@@ -54,8 +60,14 @@ export default function CSharpTraceActivity({ block, commands, emit }: LearningA
   const cfg = useMemo(() => readTraceConfig(block.config), [block.config]);
   const [state, setState] = useState({ at: 0, epoch: 0 });
   const at = state.epoch === commands.reset ? state.at : 0;
+  const openInEditor = useCSharpOpener();
 
   if (!cfg) return <p className="learning-trace-empty" role="note">هذا النشاط التفاعلي غير متوفر حاليًا.</p>;
+  const toEditor = () => {
+    if (!openInEditor) return;
+    openInEditor({ source: editorProgram(cfg.lines.join("\n")), ...(cfg.stdin !== undefined ? { stdin: cfg.stdin } : {}) });
+    emit({ type: "interaction", activityId: block.id, name: "open-editor" });
+  };
 
   const total = cfg.steps.length;
   const step = cfg.steps[Math.min(at, total - 1)];
@@ -153,6 +165,12 @@ export default function CSharpTraceActivity({ block, commands, emit }: LearningA
           </section>
         </div>
       </div>
+      {openInEditor && (
+        <p className="learning-trace-toeditor" data-testid="trace-to-editor">
+          <button type="button" className="learning-trace-btn" onClick={toEditor}>افتح في محرر C#</button>
+          <span className="learning-trace-toeditor-note">نسخة من هذا البرنامج للتجربة: شغّله وغيّره كما تشاء. المحاكاة هنا لا تتغيّر.</span>
+        </p>
+      )}
     </div>
   );
 }
