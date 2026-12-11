@@ -38,8 +38,13 @@ const ALL = IDS.flatMap(id => qs(readItem(id)));
 const keyAnswer = q => { const m = engineOfTraceMachine(q.machineTrace.machine), run = trueTrace(m, [...q.machineTrace.word]); return { kind: "machineTrace", rows: run.rows.map(c => rowOfConfig(m, c)), verdict: run.verdict }; };
 
 describe("AUTO-A15b — the trace exams are exactly the build of the course's simulators", () => {
-  it("91 simulators → 86 questions (4 repeats and 1 run past the limit left out) in 5 items of 33 / 31 / 7 / 10 / 5; headers = catalog entries", () => {
+  it("91 simulators → 86 questions (4 repeats and 1 run past the limit left out) in 5 items of 33 / 31 / 7 / 10 / 5; headers = catalog entries", async () => {
     expect(sims).toHaveLength(91);
+    // AUTO-B2 — the book has two more simulators (the everyday systems of unit 2, `bookOnly`): they are never read here, so the published
+    // items and their question ids are what they were
+    const raw = (await import("../../scripts/build-automata-course.mjs")).buildCourse().raw.filter(r => r.block.type === "simulation" && r.block.simulationType === "automaton-trace");
+    expect([raw.length, raw.filter(r => r.block._bookOnly === true).map(r => r.block.id)]).toEqual([93, ["m02-l01-p01-b08", "m02-l01-p02-b09"]]);
+    expect(sims.some(s => s.id === "m02-l01-p01-b08" || s.id === "m02-l01-p02-b09")).toBe(false);
     expect(sims.filter(s => !s.ok).map(s => [s.id, s.reason])).toEqual([
       ...sims.filter(s => s.reason === "repeat").map(s => [s.id, "repeat"]),
       ["m10-l04-p01-b03", "TRACE_RUN_TOO_LONG"],

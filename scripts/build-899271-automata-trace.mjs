@@ -6,7 +6,9 @@
 // Source: the course's own build (scripts/build-automata-course.mjs → raw blocks). Every `automaton-trace` simulator becomes one question:
 // its machine (the simulator's own `automaton`, canonical keys only — never its display labels) and its first word (the word the book loads
 // first). A simulator whose machine and word repeat an earlier one is left out (one question each); one whose run on its word is longer than
-// the contract's limit (or does not end) is left out — the contract's own validation decides. Owner decision (2026-11-26): a new category
+// the contract's limit (or does not end) is left out — the contract's own validation decides. A simulator the unit marks `bookOnly` (AUTO-B2:
+// the two everyday systems of unit 2, added to the book after this library was published) is not read at all: the library's items and their
+// question ids stay as published. Owner decision (2026-11-26): a new category
 // «تتبّع الآلات · الأتمتة», one exam per batch.
 // Gates (the build writes nothing if one fails): every node passes the shared validator, every item the server's finalization.
 // Output: api/src/data/exam-library/items/TR899271-NN.json and their catalog entries (source "899271-trace": the machine lab owns "899271",
@@ -50,6 +52,7 @@ export function readSimulators(raw = buildCourse().raw) {
   const seen = new Set(), out = [];
   for (const r of raw) {
     if (r.block.type !== "simulation" || r.block.simulationType !== "automaton-trace") continue;
+    if (r.block._bookOnly === true) continue;   // AUTO-B2: a simulator of the book only (the everyday systems of unit 2) — never an exam question
     const cfg = r.block.config;
     const machine = machineOfSim(cfg.automaton);
     const word = typeof cfg.word === "string" ? cfg.word : (Array.isArray(cfg.words) && typeof cfg.words[0] === "string" ? cfg.words[0] : "");

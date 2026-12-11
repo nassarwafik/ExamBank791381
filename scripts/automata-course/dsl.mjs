@@ -64,7 +64,8 @@ export const VIS = (visualId, alt, opts = {}) => enr({ type: "visual", visualId,
 /**
  * The simulator «تتبّع الآلة خطوة بخطوة» on a machine (automaton.ts shape). `lang` (not emitted) is the language the machine must
  * accept; the proof test compares the machine with it on every word up to a length. `sameAs` (not emitted) says the machine is a
- * slide's diagram (the page names the slide); it stays enrichment — the interactive layer over the slide's drawing.
+ * slide's diagram (the page names the slide); it stays enrichment — the interactive layer over the slide's drawing. `bookOnly` (not
+ * emitted) keeps the simulator out of the exam library built from the book's simulators.
  */
 export const SIM = (automaton, opts = {}) => enr({
   type: "simulation", simulationType: "automaton-trace", version: 1, title: opts.title ?? "تتبّع الآلة خطوة بخطوة",
@@ -74,6 +75,8 @@ export const SIM = (automaton, opts = {}) => enr({
   fallback: { text: opts.fallback ?? "رسم الآلة التفاعلي: " + automaton.kind + " بحالات " + automaton.states.join("، ") + "." },
   ...(opts.lang ? { _lang: opts.lang, _langMax: opts.langMax ?? 7 } : {}),
   ...(opts.tapes ? { _tapes: opts.tapes } : {}),
+  // AUTO-B2 — a simulator of the book only: the exam library «تتبّع الآلات» (scripts/build-899271-automata-trace.mjs) does not make a question of it
+  ...(opts.bookOnly ? { _bookOnly: true } : {}),
 });
 
 /**
