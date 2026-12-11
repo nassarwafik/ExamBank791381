@@ -37,8 +37,13 @@ const HOMEROOM_STUDENT_CARE_WITH_DELETE = [...HOMEROOM_STUDENT_CARE, "students.s
 // §5.2): full-teaching is «every teacher capability but these», so a new volunteer.* capability would otherwise enter every teacher's
 // access silently. The module has its own presets below, listed BY NAME.
 const VOLUNTEER = TEACHER_CAPABILITIES.filter(c => c.startsWith("volunteer."));
-const NOT_IN_TEACHING = new Set(["classes.class.create", "classes.class.manage", "students.student.delete", ...BAGRUT, ...VOLUNTEER]);
-const NOT_IN_TEACHING_V2 = new Set(["students.student.delete", ...BAGRUT, ...VOLUNTEER]);
+// AUTO-I1 — «آلة من صورة» (learning.automatonImage.use) is a paid service added AFTER these presets were published. full-teaching is
+// «every teacher capability but these», so without this exclusion it would enter every teacher's access silently — and a published
+// preset version never changes. The owner grants it per teacher. (legacy-full stays what it is by definition: today's behaviour of the
+// identities that predate the Owner Console — every teacher capability.)
+const LATER_PAID = ["learning.automatonImage.use"];
+const NOT_IN_TEACHING = new Set(["classes.class.create", "classes.class.manage", "students.student.delete", ...BAGRUT, ...VOLUNTEER, ...LATER_PAID]);
+const NOT_IN_TEACHING_V2 = new Set(["students.student.delete", ...BAGRUT, ...VOLUNTEER, ...LATER_PAID]);
 
 const DEFINITIONS = [
   { id: "legacy-full", version: 1, label: "الوصول الحالي", description: "كل ما يستطيعه المعلم اليوم، كما هو. للحسابات التي سبقت لوحة المالك.", capabilities: [...TEACHER_CAPABILITIES] },

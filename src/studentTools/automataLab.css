@@ -175,3 +175,16 @@
   .alab-rail [role="tablist"] { flex-direction: row; flex-wrap: wrap; }
   .alab-rail-tab { flex: 1 1 0; inline-size: auto; border-block-end: 0; }
 }
+
+/* AUTO-I1 (docs/enterprise-automata-image-i1.md) — «آلة من صورة» (a teacher's book lab): the chosen picture, what reading it does, and
+   after the reading the picture beside the drawing for the review. The picture needs no background of its own: what is shown is the
+   copy that is sent, already drawn on white (automataLabImage.ts). */
+.alab-image { display: flex; flex-direction: column; gap: var(--eb-space-2); margin-block-start: var(--eb-space-3); padding: var(--eb-space-3); border: 1px solid var(--eb-border); border-radius: var(--eb-r); background: var(--eb-surface); }
+.alab-image-title { margin: 0; font-size: var(--eb-fs-16); font-weight: var(--eb-fw-semibold); color: var(--eb-text); }
+.alab-image-title:focus-visible { outline: var(--eb-focus-ring); outline-offset: 2px; }
+.alab-image-picture { display: block; align-self: center; max-inline-size: 100%; max-block-size: 24rem; object-fit: contain; border: 1px solid var(--eb-border); border-radius: var(--eb-r-sm); }
+.alab-image-terms, .alab-image-read { margin: 0; font-size: var(--eb-fs-14); line-height: var(--eb-lh-body); }
+.alab-image .stt-row { flex-wrap: wrap; }
+/* the studio: the picture has its own panel on the rail, beside the sheet — the panel's whole width, no frame of its own */
+.alab-image.is-studio { margin: 0; padding: 0; border: 0; background: transparent; }
+.alab-image.is-studio .alab-image-picture { max-block-size: none; }

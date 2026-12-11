@@ -67,6 +67,21 @@ const downloaded = async (page, press) => { const [d] = await Promise.all([page.
 /** The symbols on the arrows, in a picture the lab saved (owner report 2026-12-11: the picture showed none). For every arrow's label of the
  *  drawing that was saved (the lab's `.lab-drawing svg`): its place in the picture, and how many of the picture's pixels there have the label's own
  *  ink (its computed fill). A label painted over by its halo has none. Returns [{ text, ink, area }], or null when the picture is not read. */
+/** The background of a picture the lab saved (found 2026-12-11: it covered a part of the picture only, the rest see-through). The picture's
+ *  edge, pixel by pixel: how many of its pixels are see-through, and whether the four corners have the one colour. null: not read. */
+const pictureEdge = (page, pngBytes) => page.evaluate(async b64 => {
+  try {
+    const bmp = await createImageBitmap(new Blob([Uint8Array.from(atob(b64), c => c.charCodeAt(0))], { type: "image/png" }));
+    const c = document.createElement("canvas"); c.width = bmp.width; c.height = bmp.height;
+    const g = c.getContext("2d"); g.drawImage(bmp, 0, 0);
+    const d = g.getImageData(0, 0, c.width, c.height).data, at = (x, y) => (y * c.width + x) * 4;
+    let clear = 0, edge = 0;
+    for (let x = 0; x < c.width; x++) for (const y of [0, c.height - 1]) { edge++; if (d[at(x, y) + 3] < 255) clear++; }
+    for (let y = 0; y < c.height; y++) for (const x of [0, c.width - 1]) { edge++; if (d[at(x, y) + 3] < 255) clear++; }
+    const corners = [[0, 0], [c.width - 1, 0], [0, c.height - 1], [c.width - 1, c.height - 1]].map(([x, y]) => [...d.subarray(at(x, y), at(x, y) + 4)].join(","));
+    return { clear, edge, oneColour: new Set(corners).size === 1, corner: corners[0] };
+  } catch { return null; }
+}, pngBytes.toString("base64"));
 const labelInk = (lab, pngBytes) => lab.locator(".lab-drawing svg").first().evaluate(async (svg, b64) => {
   let bmp; try { bmp = await createImageBitmap(new Blob([Uint8Array.from(atob(b64), c => c.charCodeAt(0))], { type: "image/png" })); } catch { return null; }
   const canvas = document.createElement("canvas"); canvas.width = bmp.width; canvas.height = bmp.height;
@@ -332,6 +347,8 @@ for (const [name, viewport, touch, theme] of [["desktop", { width: 1280, height:
     check(carriedText(chunks) === json.bytes.toString("utf8") && carriedText(chunks).length > 50, "the picture carries the machine: the very text of machine.json, in one iTXt chunk before the end");
     const size = await page.evaluate(async b64 => { try { const bmp = await createImageBitmap(new Blob([Uint8Array.from(atob(b64), c => c.charCodeAt(0))], { type: "image/png" })); return [bmp.width, bmp.height]; } catch { return [0, 0]; } }, png.bytes.toString("base64"));
     check(size[0] >= 200 && size[1] >= 100, "and is still a picture: the browser decodes it (" + size.join("×") + " px)");
+    const edge = await pictureEdge(page, png.bytes);
+    check(!!edge && edge.clear === 0 && edge.oneColour, "its background covers ALL of it: no see-through pixel on its edge, the four corners of one colour (" + (edge ? edge.clear + " of " + edge.edge + " see-through; rgba " + edge.corner : "not read") + ")");
     const inked = await labelInk(lab, png.bytes);
     check(!!inked && inked.length >= 2 && inked.every(l => l.ink >= 12), "the symbols on the arrows are IN the picture: every one of the " + (inked?.length ?? 0) + " labels has its own ink where it stands (" + (inked ?? []).map(l => "«" + l.text + "» " + l.ink + " px").join(", ") + ")");
     check(/والآلة داخلها/.test(await saidLine.innerText()) && await saidLine.getAttribute("role") === "status", "the lab says the picture carries the machine");
@@ -979,6 +996,8 @@ for (const [w, h] of [[1366, 768], [1280, 720], [1024, 768]]) {
     check(carriedText(pngChunks(png.bytes)) === json.bytes.toString("utf8"), "«احفظ صورة PNG» from the menu: the studio's clean drawing, a sound PNG that carries the machine");
     const inked = await labelInk(lab, png.bytes);
     check(!!inked && inked.length >= 1 && inked.every(l => l.ink >= 12), "and the symbols on its arrows are in it (" + (inked ?? []).map(l => "«" + l.text + "» " + l.ink + " px").join(", ") + ")");
+    const edge = await pictureEdge(page, png.bytes);
+    check(!!edge && edge.clear === 0 && edge.oneColour, "and its background covers all of it (" + (edge ? edge.clear + " of " + edge.edge + " edge pixels see-through" : "not read") + ")");
     await lab.getByRole("button", { name: "آلة جديدة" }).click();
     await fileButton.click();
     const [chooser] = await Promise.all([page.waitForEvent("filechooser", { timeout: 15000 }), menu.getByRole("menuitem", { name: "افتح من ملف…" }).click()]);
@@ -1006,6 +1025,200 @@ for (const [w, h] of [[1366, 768], [1280, 720], [1024, 768]]) {
   if (process.env.SHOT_DIR) await page.screenshot({ path: path.join(process.env.SHOT_DIR, "automata-lab-studio-" + w + "x" + h + ".png"), fullPage: false });
   check(errors.length === 0, "no page error (" + errors.slice(0, 2).join(" | ") + ")");
   await ctx.close();
+}
+// AUTO-I1 (docs/enterprise-automata-image-i1.md) — «آلة من صورة», the TEACHER's book lab (the harness page with `?teacher`: the app's own
+// reader of pictures; this check answers /api/automaton-image itself and reads every request the page made to it).
+{
+  const READ = { kind: "DFA", states: ["A", "B", "C"], alphabet: ["0", "1"], start: "A", accept: ["C"], transitions: [["A", "0", "B"], ["A", "1", "A"], ["B", "0", "C"], ["B", "1", "A"], ["C", "0", "C"], ["C", "1", "C"]] };
+  const NOTE = "أسهم لم تُرسم لأن إحدى حالتيها لم تُقرأ (العدد: 1): قارن الأسهم بالصورة.";
+  /** The width and height a JPEG declares (its frame header). */
+  const jpegSize = b => { for (let i = 2; i + 9 < b.length;) { if (b[i] !== 0xff) return null; const m = b[i + 1]; if (m >= 0xc0 && m <= 0xc2) return { h: b.readUInt16BE(i + 5), w: b.readUInt16BE(i + 7) }; i += 2 + b.readUInt16BE(i + 2); } return null; };
+  const open = async (viewport, query, answer, phone = false) => {
+    const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1, acceptDownloads: true, ...(phone ? { isMobile: true, hasTouch: true } : {}) });
+    const page = await ctx.newPage();
+    const errors = [], asked = [];
+    page.on("pageerror", e => errors.push(String(e)));
+    await page.route("**/api/automaton-image", async route => {
+      const r = route.request();
+      asked.push({ method: r.method(), headers: r.headers(), body: r.postDataBuffer() ?? Buffer.alloc(0) });
+      const a = answer(asked.length);
+      await route.fulfill({ status: a.status, contentType: "application/json", body: JSON.stringify(a.body) });
+    });
+    await page.goto(origin + "/browser-harness/automata-lab.html" + query);
+    await page.getByTestId("student-tools-button").click();
+    await page.getByRole("button", { name: "مختبر الآلات" }).click();
+    const lab = page.getByTestId("tool-automataLab");
+    await lab.waitFor({ timeout: 20000 });
+    return { ctx, page, lab, errors, asked };
+  };
+  const names = lab => lab.locator(".learning-autodesign-statename").allInnerTexts();
+  const ok = () => ({ status: 200, body: { ok: true, automaton: READ, notes: [NOTE] } });
+
+  console.log("«آلة من صورة» — a student's book lab (no reader of pictures)");
+  {
+    const { ctx, page, lab, errors, asked } = await open({ width: 1280, height: 900 }, "", ok);
+    check(await lab.getByTestId("alab-files").count() === 1 && await lab.getByTestId("alab-file-image").count() === 0 && await page.getByTestId("alab-image-input").count() === 0 && await page.getByText("آلة من صورة").count() === 0,
+      "the lab has «ملف» and NO «آلة من صورة», no chooser of pictures (stacked)");
+    await page.getByTestId("tool-fullscreen").click();
+    await lab.getByTestId("alab-file-menu").click();
+    check(await lab.getByRole("menuitem").count() === 3 && await page.getByText("آلة من صورة").count() === 0, "the same in the studio: the «ملف» menu has its 3 actions only");
+    check(asked.length === 0 && errors.length === 0, "the page asked /api/automaton-image nothing; no page error");
+    await ctx.close();
+  }
+
+  console.log("«آلة من صورة» — the teacher's book lab, desktop 1280×900");
+  {
+    const { ctx, page, lab, errors, asked } = await open({ width: 1280, height: 900 }, "?teacher", ok);
+    // a real picture of a machine: the lab's own saved PNG (it carries the machine as text — the copy that is sent must not)
+    await lab.getByRole("button", { name: /^افتح مثالًا: عدد a زوجي/ }).click();
+    const png = await downloaded(page, () => lab.getByTestId("alab-file-png").click());
+    const carried = carriedText(pngChunks(png.bytes));
+    await lab.getByRole("button", { name: "آلة جديدة" }).click();
+    check(await lab.getByTestId("alab-files").getByRole("button").count() === 4, "«ملف الآلة» has a fourth action: «آلة من صورة…»");
+    const [chooser] = await Promise.all([page.waitForEvent("filechooser", { timeout: 15000 }), lab.getByTestId("alab-file-image").click()]);
+    await chooser.setFiles({ name: "صف 9ب — لوحة الدرس.png", mimeType: "image/png", buffer: png.bytes });
+    const panel = lab.getByTestId("alab-image");
+    await page.waitForFunction(() => document.querySelector('[data-testid="alab-image"]')?.getAttribute("data-phase") === "confirm", null, { timeout: 15000 });
+    const shown = await panel.getByTestId("alab-image-picture").evaluate(async img => { await img.decode(); return { w: img.naturalWidth, h: img.naturalHeight, src: img.src.slice(0, 5) }; });
+    check(shown.w >= 64 && shown.h >= 64 && shown.src === "blob:", "the chosen picture is shown before anything is sent (" + shown.w + "×" + shown.h + ", held on the device)");
+    const terms = await panel.getByTestId("alab-image-terms").innerText();
+    check(/خدمة ذكاء اصطناعي خارجية/.test(terms) && /خدمة مدفوعة/.test(terms) && /أسماء طلاب أو بيانات شخصية/.test(terms) && /مسودة/.test(terms), "the teacher reads what pressing does: an outside AI service, paid, no personal data, a draft");
+    check(await page.evaluate(() => document.activeElement?.id === "alab-image-title"), "the panel's title has the focus when it opens");
+    check(asked.length === 0 && (await names(lab)).join() === "q0", "NOTHING was sent by choosing the picture; the lab's machine is as it was");
+    await panel.getByTestId("alab-image-cancel").click();
+    check(await panel.count() === 0 && asked.length === 0, "«إلغاء»: the panel is gone and nothing was sent");
+
+    const [again] = await Promise.all([page.waitForEvent("filechooser", { timeout: 15000 }), lab.getByTestId("alab-file-image").click()]);
+    await again.setFiles({ name: "صف 9ب — لوحة الدرس.png", mimeType: "image/png", buffer: png.bytes });
+    await panel.getByTestId("alab-image-read").click();
+    await page.waitForFunction(() => document.querySelector('[data-testid="alab-image"]')?.getAttribute("data-phase") === "review", null, { timeout: 15000 });
+    const sent = asked[0];
+    check(asked.length === 1 && sent.method === "POST" && sent.headers["content-type"] === "image/jpeg" && sent.headers["x-builder-token"] === "harness-session", "one POST, with the session's header, an image/jpeg body");
+    const size = sent && jpegSize(sent.body);
+    check(!!sent && sent.body.length > 500 && sent.body.length <= 3 * 1024 * 1024 && sent.body[0] === 0xff && sent.body[1] === 0xd8 && sent.body[2] === 0xff && !!size && size.w === shown.w && size.h === shown.h,
+      "the body is a real JPEG the browser encoded, of the picture's size (" + (size ? size.w + "×" + size.h : "?") + ", " + (sent ? sent.body.length : 0) + " bytes)");
+    const latin = sent ? sent.body.toString("latin1") : "";
+    check(carried.length > 50 && !latin.includes("exambank-automaton") && !latin.includes('"transitions"') && !Buffer.from(latin, "latin1").includes(Buffer.from("لوحة الدرس", "utf8")) && !JSON.stringify(sent?.headers ?? {}).includes("%D9"),
+      "what left is the drawing's pixels only: not the machine the file carried, not the file's name");
+    check((await names(lab)).join() === "A,B,C" && await lab.getByLabel("الأبجدية Σ").inputValue() === "0, 1", "the machine read is the lab's machine now (A, B, C over 0, 1)");
+    const result = await panel.getByTestId("alab-image-result").innerText();
+    check(/أوتومات منتهٍ حتمي، ٣ حالات و٦ انتقالات/.test(result) && /هذه مسودة/.test(result) && (await panel.getByTestId("alab-image-notes").innerText()).includes(NOTE), "the review: what was read, «هذه مسودة», and the server's note");
+    check(await panel.getByTestId("alab-image-picture").isVisible() && await panel.getByTestId("alab-image-restore").count() === 0, "the picture stays for the review (nothing was built before: no «أعد آلتي السابقة»)");
+    check(/✓ الأوتومات كامل/.test(await lab.locator("section").filter({ hasText: /الفحوص/ }).first().innerText()), "the lab's own checks run on the machine read (a complete automaton)");
+    if (process.env.SHOT_DIR) await page.screenshot({ path: path.join(process.env.SHOT_DIR, "automata-lab-image-review-desktop.png"), fullPage: false });
+
+    // the studio: the picture beside the sheet
+    await page.getByTestId("tool-fullscreen").click();
+    check(await lab.getAttribute("data-layout") === "studio" && await panel.getAttribute("data-phase") === "review" && asked.length === 1 && await panel.getByTestId("alab-image-picture").evaluate(async img => { await img.decode(); return img.naturalWidth > 0; }),
+      "full screen keeps the review and its picture (no second reading)");
+    await lab.getByTestId("alab-file-menu").click();
+    check(await lab.getByRole("menuitem").count() === 4, "the studio's «ملف» menu has the fourth action");
+    const [third] = await Promise.all([page.waitForEvent("filechooser", { timeout: 15000 }), lab.getByRole("menuitem", { name: "آلة من صورة…" }).click()]);
+    await third.setFiles({ name: "machine.png", mimeType: "image/png", buffer: png.bytes });
+    await page.waitForFunction(() => document.querySelector('[data-testid="alab-image"]')?.getAttribute("data-phase") === "confirm", null, { timeout: 15000 });
+    check(/ستحلّ الآلة المقروءة محلّها/.test(await panel.getByTestId("alab-image-terms").innerText()), "a machine is in the lab: the teacher is told it will be replaced");
+    await panel.getByTestId("alab-image-read").click();
+    await page.waitForFunction(() => document.querySelector('[data-testid="alab-image"]')?.getAttribute("data-phase") === "review", null, { timeout: 15000 });
+    const place = await page.evaluate(() => { const r = q => document.querySelector(q).getBoundingClientRect(), p = r('[data-testid="alab-image"]'), img = r('[data-testid="alab-image-picture"]'), c = r('[data-testid="alab-canvas"]'), side = r(".alab-side");
+      return { beside: p.right <= c.left + 1 || p.left >= c.right - 1, inSide: p.left >= side.left - 1 && p.right <= side.right + 1, img: img.left >= side.left && img.right <= side.right + 1 && img.width >= 200, pw: Math.round(p.width), cw: Math.round(c.width),
+        tab: document.querySelector('[data-testid="alab-rail-picture"]')?.getAttribute("aria-selected"), page: document.documentElement.scrollWidth <= innerWidth + 1 && document.documentElement.scrollHeight <= innerHeight + 1 }; });
+    check(place.tab === "true" && place.beside && place.inSide && place.img && place.pw >= 300 && place.cw >= 480 && place.page,
+      "the studio: the picture has its own panel on the rail («من صورة»), BESIDE the sheet, which keeps its width (panel " + place.pw + " px, sheet " + place.cw + " px); the page does not scroll");
+    await lab.getByTestId("alab-rail-build").click();
+    check(await panel.isHidden() && await lab.getByTestId("alab-pane-build").isVisible(), "«البناء» is a press away while the picture is kept");
+    await lab.getByTestId("alab-rail-picture").click();
+    check(await panel.isVisible() && await panel.getAttribute("data-phase") === "review", "and «من صورة» brings the review back as it was (no second reading)");
+    check(asked.length === 2 && await lab.getByTestId("alab-canvas").locator(".learning-automaton-state").count() === 3, "the machine read is on the studio's drawing (3 states), one more request");
+    check(await panel.getByTestId("alab-image-restore").count() === 1, "a machine was replaced: «أعد آلتي السابقة» is offered");
+    if (process.env.SHOT_DIR) await page.screenshot({ path: path.join(process.env.SHOT_DIR, "automata-lab-image-review-studio.png"), fullPage: false });
+    await panel.getByTestId("alab-image-close").click();
+    check(await panel.count() === 0 && await lab.getByTestId("alab-rail-picture").count() === 0 && await lab.getByTestId("alab-canvas").locator(".learning-automaton-state").count() === 3, "«أخفِ الصورة»: the panel and its place on the rail are gone, the machine stays");
+    check(errors.length === 0, "no page error (" + errors.slice(0, 2).join(" | ") + ")");
+    await ctx.close();
+  }
+
+  console.log("«آلة من صورة» — a large photo, and the server's refusals");
+  {
+    let reply = { status: 403, body: { ok: false, code: "CAPABILITY_DENIED", error: "x" } };
+    const { ctx, page, lab, errors, asked } = await open({ width: 1280, height: 900 }, "?teacher", () => reply);
+    // a photo larger than the copy's limit, made by the browser itself (3200×2000, with a transparent corner)
+    const photo = Buffer.from(await page.evaluate(async () => {
+      const c = document.createElement("canvas"); c.width = 3200; c.height = 2000;
+      const g = c.getContext("2d"); g.fillStyle = "#fdfdf5"; g.fillRect(0, 0, 3200, 1900); g.strokeStyle = "#111"; g.lineWidth = 12;
+      for (const x of [700, 1600, 2500]) { g.beginPath(); g.arc(x, 1000, 260, 0, 7); g.stroke(); }
+      const blob = await new Promise(r => c.toBlob(r, "image/png"));
+      return [...new Uint8Array(await blob.arrayBuffer())];
+    }));
+    await lab.getByRole("button", { name: /^افتح مثالًا: عدد a زوجي/ }).click();
+    const before = (await names(lab)).join();
+    const choose = async () => { const [c] = await Promise.all([page.waitForEvent("filechooser", { timeout: 15000 }), lab.getByTestId("alab-file-image").click()]); await c.setFiles({ name: "photo.png", mimeType: "image/png", buffer: photo }); await page.waitForFunction(() => document.querySelector('[data-testid="alab-image"]')?.getAttribute("data-phase") === "confirm", null, { timeout: 20000 }); };
+    const failed = () => page.waitForFunction(() => document.querySelector('[data-testid="alab-image"]')?.getAttribute("data-phase") === "failed", null, { timeout: 15000 });
+    const panel = lab.getByTestId("alab-image");
+    await choose();
+    // the photo's see-through strip (its last 100 rows) is WHITE in the copy that is shown and sent — in any look of the page
+    const strip = await panel.getByTestId("alab-image-picture").evaluate(async img => { await img.decode(); const c = document.createElement("canvas"); c.width = img.naturalWidth; c.height = img.naturalHeight; const g = c.getContext("2d"); g.drawImage(img, 0, 0);
+      const px = (x, y) => [...g.getImageData(x, y, 1, 1).data]; return { bottom: px(20, c.height - 8), corner: px(c.width - 20, c.height - 8), paper: px(20, 20) }; });
+    check(strip.bottom.every((v, i) => (i === 3 ? v === 255 : v >= 250)) && strip.corner.every((v, i) => (i === 3 ? v === 255 : v >= 250)) && strip.paper[3] === 255,
+      "a see-through part of the photo is white in the copy (rgba " + strip.bottom.join(",") + "), never the page's colour");
+    await panel.getByTestId("alab-image-read").click();
+    await failed();
+    const size = jpegSize(asked[0].body);
+    check(!!size && size.w === 1600 && size.h === 1000 && asked[0].body.length < photo.length && asked[0].body.length <= 3 * 1024 * 1024, "a 3200×2000 photo leaves as a 1600×1000 JPEG (" + asked[0].body.length + " bytes; the file was " + photo.length + ")");
+    check(await panel.getByTestId("alab-image-failed").innerText() === "قراءة الآلة من صورة غير مفعّلة لحسابك. يفعّلها مالك المنصة من صلاحياتك." && await panel.getByTestId("alab-image-retry").count() === 0 && (await names(lab)).join() === before,
+      "403 (the service is not on for this teacher): said plainly, no retry, the lab's machine untouched");
+    await panel.getByTestId("alab-image-close").click();
+    reply = { status: 200, body: { ok: false, code: "NO_DIAGRAM", message: "لم يُعثر في الصورة على رسم آلة." } };
+    await choose();
+    await panel.getByTestId("alab-image-read").click();
+    await failed();
+    check(await panel.getByTestId("alab-image-failed").innerText() === "لم يُعثر في الصورة على رسم آلة." && (await names(lab)).join() === before, "no diagram in the picture: the server's sentence, the machine untouched");
+    await panel.getByTestId("alab-image-close").click();
+    reply = { status: 200, body: { ok: true, automaton: { ...READ, start: "Z", states: ["A", "<b>"] }, notes: ["x"] } };
+    await choose();
+    await panel.getByTestId("alab-image-read").click();
+    await failed();
+    check(/ليس آلة يفتحها هذا المختبر/.test(await panel.getByTestId("alab-image-failed").innerText()) && (await names(lab)).join() === before, "an answer that is not a machine is refused by the lab's own reader; the machine untouched");
+    reply = { status: 502, body: { ok: false, code: "AI_PROVIDER_FAILED", error: "تعذّر الوصول إلى خدمة الذكاء الاصطناعي حاليًا؛ أعد المحاولة لاحقًا." } };
+    await panel.getByTestId("alab-image-close").click();
+    await choose();
+    await panel.getByTestId("alab-image-read").click();
+    await failed();
+    check(await panel.getByTestId("alab-image-retry").count() === 1, "the service failed (502): «أعد المحاولة» is offered");
+    reply = ok();
+    await panel.getByTestId("alab-image-retry").click();
+    await page.waitForFunction(() => document.querySelector('[data-testid="alab-image"]')?.getAttribute("data-phase") === "review", null, { timeout: 15000 });
+    check((await names(lab)).join() === "A,B,C" && asked.length === 5 && asked[4].body.equals(asked[3].body), "the retry sends the same copy; its good answer becomes the machine");
+    await panel.getByTestId("alab-image-restore").click();
+    check((await names(lab)).join() === before && await panel.count() === 0, "«أعد آلتي السابقة»: the machine that was replaced is back");
+    check(errors.length === 0, "no page error (" + errors.slice(0, 2).join(" | ") + ")");
+    await ctx.close();
+  }
+
+  console.log("«آلة من صورة» — the teacher's book lab on a phone (390×844) and in the dark look");
+  {
+    const { ctx, page, lab, errors, asked } = await open({ width: 390, height: 844 }, "?teacher", ok, true);
+    await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
+    await lab.getByRole("button", { name: /^افتح مثالًا: عدد a زوجي/ }).click();
+    const png = await downloaded(page, () => lab.getByTestId("alab-file-png").click());
+    const edge = await pictureEdge(page, png.bytes);
+    check(!!edge && edge.clear === 0 && edge.oneColour && edge.corner !== "255,255,255,255", "the picture the lab saved in the dark look is dark all over (" + (edge ? edge.clear + " of " + edge.edge + " edge pixels see-through; rgba " + edge.corner : "not read") + ")");
+    const [c] = await Promise.all([page.waitForEvent("filechooser", { timeout: 15000 }), lab.getByTestId("alab-file-image").click()]);
+    await c.setFiles({ name: "machine.png", mimeType: "image/png", buffer: png.bytes });
+    await page.waitForFunction(() => document.querySelector('[data-testid="alab-image"]')?.getAttribute("data-phase") === "confirm", null, { timeout: 15000 });
+    const panel = lab.getByTestId("alab-image");
+    const fits = () => page.evaluate(() => { const p = document.querySelector('[data-testid="alab-image"]'), r = p.getBoundingClientRect(), img = p.querySelector("img").getBoundingClientRect();
+      const buttons = [...p.querySelectorAll("button")].map(b => b.getBoundingClientRect());
+      return { inside: r.left >= 0 && r.right <= innerWidth + 1 && img.left >= r.left && img.right <= r.right + 1, buttons: buttons.every(b => b.left >= 0 && b.right <= innerWidth + 1 && b.height >= 40), page: document.documentElement.scrollWidth <= innerWidth + 1 }; });
+    const f = await fits();
+    check(f.inside && f.buttons && f.page, "the panel, its picture and its buttons (40 px high at least) are inside the phone's width");
+    if (process.env.SHOT_DIR) await panel.screenshot({ path: path.join(process.env.SHOT_DIR, "automata-lab-image-confirm-phone-dark.png") });
+    await panel.getByTestId("alab-image-read").click();
+    await page.waitForFunction(() => document.querySelector('[data-testid="alab-image"]')?.getAttribute("data-phase") === "review", null, { timeout: 15000 });
+    const g = await fits();
+    check(g.inside && g.buttons && g.page && asked.length === 1 && (await names(lab)).join() === "A,B,C", "the review on the phone: inside the width, the machine read is the lab's");
+    check(errors.length === 0, "no page error (" + errors.slice(0, 2).join(" | ") + ")");
+    await ctx.close();
+  }
 }
 await browser.close();
 server.close();

@@ -40,7 +40,9 @@ const { createOwnerToken } = require("../src/lib/identity/owner-session.js");
 const { BOOTSTRAP_MARKER, ownerAccountName, ownerSessionName } = require("../src/lib/identity/owner-store.js");
 const { OWNER_AUDIT_PREFIX } = require("../src/lib/audit-log.js");
 
-const THE_PAID = ["examBank.import.use", "examBuilder.ai.use", "reports.ai.use"];
+const THE_PAID = ["examBank.import.use", "examBuilder.ai.use", "learning.automatonImage.use", "reports.ai.use"];
+// AUTO-I1 — a paid service added after the teaching presets were published: in none of them, the owner grants it to a teacher by name.
+const GRANTED_BY_NAME = ["learning.automatonImage.use"];
 
 // ── The source: which route modules reach a paid provider ────────────────────────────────────────────────────────────────────────
 // A PROVIDER module is one that holds a provider's key or loads its SDK. A route module reaches it through its own require chain.
@@ -83,7 +85,7 @@ const teacherPaidRoutes = () => paidRouteFiles.filter(f => !OWNER_TOOLS[f]);
 const paidKeys = file => Object.entries(ROUTE_CAPABILITIES[file] || {}).flatMap(([key, v]) => (Array.isArray(v) ? v : [v]).filter(isPaid).map(capability => ({ key, capability })));
 
 describe("PS1 the registry names the paid services", () => {
-  it("exactly three capabilities are paid today, each a teacher capability a route enforces, each with what is paid for", () => {
+  it("exactly four capabilities are paid today, each a teacher capability a route enforces, each with what is paid for", () => {
     expect([...PAID_CAPABILITIES].sort()).toEqual(THE_PAID);
     expect(Object.keys(PAID).sort()).toEqual(THE_PAID);
     for (const id of THE_PAID) {
@@ -104,13 +106,15 @@ describe("PS1 the registry names the paid services", () => {
     expect(held("examBuilder.ai.use")).toEqual(["full-teaching@1", "full-teaching@2", "legacy-full@1"]);
     expect(held("reports.ai.use")).toEqual(["full-teaching@1", "full-teaching@2", "legacy-full@1"]);
     expect(held("examBank.import.use")).toEqual(["full-teaching@1", "full-teaching@2", "legacy-full@1"]);
+    // AUTO-I1 — the later paid service entered NO published teaching preset (legacy-full is «every teacher capability» by definition)
+    for (const id of GRANTED_BY_NAME) expect(held(id), id).toEqual(["legacy-full@1"]);
   });
 });
 
 describe("PS1 static guard — no paid provider outside the owner's switch", () => {
   it("the route modules that reach a paid provider are exactly the known ones (a new one must be classified)", () => {
     expect(paidRouteFiles).toEqual([
-      "ai-exam-composer.js", "ai-question-author.js", "ai-scenario-author.js", "analyze-global-exam-instruction.js", "classify-bank-batch.js",
+      "ai-exam-composer.js", "ai-question-author.js", "ai-scenario-author.js", "analyze-global-exam-instruction.js", "automaton-image.js", "classify-bank-batch.js",
       "classify-question-preview.js", "exam-quality-fix.js", "generate-question-image.js", "gradebook-scheme-ai.js", "import-analyze.js",
       "interpret-exam-request.js", "question-ai-action.js", "structured-exam-ai-fix.js", "teacher-analytics-ai.js"
     ]);
@@ -149,7 +153,7 @@ describe("PS1 static guard — no paid provider outside the owner's switch", () 
 
 // ── Behaviour: the owner's switch decides, service by service ────────────────────────────────────────────────────────────────────
 const WITH_ALL = "t_00000000000000a0";
-const WITHOUT = { "examBank.import.use": "t_00000000000000a1", "examBuilder.ai.use": "t_00000000000000a2", "reports.ai.use": "t_00000000000000a3" };
+const WITHOUT = { "examBank.import.use": "t_00000000000000a1", "examBuilder.ai.use": "t_00000000000000a2", "reports.ai.use": "t_00000000000000a3", "learning.automatonImage.use": "t_00000000000000a4" };
 const OWNER_ID = "own_0011223344556677";
 let mem;
 const registrations = [];
@@ -167,8 +171,11 @@ beforeAll(() => {
   const registeringFile = () => { const frame = (new Error().stack || "").split("\n").find(l => l.includes(FUNCTIONS_DIR)); const m = frame && frame.match(/functions[\\/]([^\\/:]+\.js)/); return m ? m[1] : "?"; };
   fnPkg.app.http = (name, options) => { registrations.push({ name, file: registeringFile(), ...options }); };
   try { for (const file of teacherPaidRoutes()) { delete require.cache[require.resolve(join(FUNCTIONS_DIR, file))]; require(join(FUNCTIONS_DIR, file)); } } finally { fnPkg.app.http = realHttp; }
-  revisions[WITH_ALL] = buildRevision({ accountId: WITH_ALL, presetId: "full-teaching", presetVersion: 2, createdBy: "owner:" + OWNER_ID });
-  for (const [capability, id] of Object.entries(WITHOUT)) revisions[id] = buildRevision({ accountId: id, presetId: "full-teaching", presetVersion: 2, denies: [capability], createdBy: "owner:" + OWNER_ID });
+  revisions[WITH_ALL] = buildRevision({ accountId: WITH_ALL, presetId: "full-teaching", presetVersion: 2, grants: GRANTED_BY_NAME, createdBy: "owner:" + OWNER_ID });
+  // «without» a service of the preset = the preset with that one denied; «without» a service granted by name = the preset alone
+  for (const [capability, id] of Object.entries(WITHOUT)) revisions[id] = GRANTED_BY_NAME.includes(capability)
+    ? buildRevision({ accountId: id, presetId: "full-teaching", presetVersion: 2, createdBy: "owner:" + OWNER_ID })
+    : buildRevision({ accountId: id, presetId: "full-teaching", presetVersion: 2, grants: GRANTED_BY_NAME, denies: [capability], createdBy: "owner:" + OWNER_ID });
 });
 afterAll(() => {
   if (restoreBlob) restoreBlob();
@@ -177,7 +184,7 @@ afterAll(() => {
   Object.assign(process.env, SAVED);
 });
 
-/** A fresh platform in `mode`: the four teachers on their revisions. Returns a token per teacher. */
+/** A fresh platform in `mode`: the teachers on their revisions. Returns a token per teacher. */
 function freshPlatform(mode) {
   resetOperatorGateCache(); resetRevisionCache();
   mem = createMemoryContainer({});
@@ -261,7 +268,7 @@ describe("PS1 the owner's console", () => {
     const req = ({ method = "POST", action = "", body = {} } = {}) => ({ method, params: { action }, headers: { get: k => headers[String(k).toLowerCase()] ?? null }, json: async () => body });
     return { m, req, deps: { getContainer: () => m.container } };
   }
-  it("the registry the console reads marks the three paid capabilities, each with its note", async () => {
+  it("the registry the console reads marks the paid capabilities, each with its note", async () => {
     const { handler: ownerAccess } = require("../src/functions/owner-access.js");
     const ctx = owner();
     const r = await ownerAccess(ctx.req({ method: "GET" }), ctx.deps);

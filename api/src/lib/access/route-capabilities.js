@@ -52,6 +52,8 @@ const ROUTE_CAPABILITIES = Object.freeze({
   "learning-trace.js": { "*": "learning.course.view" },
   "learning-solve.js": { "*": "learning.course.view" },   // 899371 P14 — «حلّ وافحص»: a teacher previewing a course may run, check and see solutions   // 899371 P13 — «شاهد التنفيذ»: a teacher previewing a course sees every trace
   "learning-class-progress.js": { "*": "learning.progress.view" },
+  // AUTO-I1 — «آلة من صورة»: the book's automata lab reads a machine from a picture (a paid provider call; the owner's own switch).
+  "automaton-image.js": { "*": "learning.automatonImage.use" },
 
   // Exam library, question bank, imports.
   "exam-library.js": { "*": "examLibrary.item.view" },

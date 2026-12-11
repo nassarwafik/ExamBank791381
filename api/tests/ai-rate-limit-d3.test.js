@@ -32,8 +32,8 @@ const request = (token, body = "{}") => ({
 const exhausted = (policy, nowMs) => ({ schemaVersion: 1, tokens: 0, updatedAt: nowMs });
 
 describe("the token bucket", () => {
-  it("policies: general 120 / 10 min, bulk 20 / hour, image 30 / hour", () => {
-    expect(AI_RATE_POLICIES).toEqual({ "ai-general": { budget: 120, windowSeconds: 600 }, "ai-bulk": { budget: 20, windowSeconds: 3600 }, "ai-image": { budget: 30, windowSeconds: 3600 } });
+  it("policies: general 120 / 10 min, bulk 20 / hour, image 30 / hour, reading a picture 30 / hour (AUTO-I1)", () => {
+    expect(AI_RATE_POLICIES).toEqual({ "ai-general": { budget: 120, windowSeconds: 600 }, "ai-bulk": { budget: 20, windowSeconds: 3600 }, "ai-image": { budget: 30, windowSeconds: 3600 }, "ai-vision": { budget: 30, windowSeconds: 3600 } });
   });
   it("a fresh teacher has the full budget; the call that would go below one token is refused with the real time to the next token", () => {
     let state = null;
@@ -114,6 +114,7 @@ const AI_CLIENT = /quality-fix-ai-client|import-ai-client|new OpenAI\b|chat\.com
 const OWN_LIMITER = { "ai-exam-composer.js": /reserveComposerCall/ };
 const EXPECTED_POLICY = {
   "ai-question-author.js": "ai-general", "ai-scenario-author.js": "ai-general", "analyze-global-exam-instruction.js": "ai-general",
+  "automaton-image.js": "ai-vision",   // AUTO-I1 — «آلة من صورة»: its own bucket, never the image generation's
   "classify-bank-batch.js": "ai-bulk", "classify-question-preview.js": "ai-general", "exam-quality-fix.js": "ai-general",
   "generate-question-image.js": "ai-image", "gradebook-scheme-ai.js": "ai-general", "import-analyze.js": "ai-bulk", "interpret-exam-request.js": "ai-general",
   "question-ai-action.js": "ai-general", "structured-exam-ai-fix.js": "ai-general", "teacher-analytics-ai.js": "ai-general"

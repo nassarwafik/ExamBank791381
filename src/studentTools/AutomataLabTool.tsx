@@ -1,4 +1,4 @@
-import { useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { useContext, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import type { AutomataLabToolV1 } from "./studentToolsSpec";
 import { buildScene } from "../learning/activities/automatonScene";
 import { AutomatonPlayer } from "../learning/activities/AutomatonPlayer";
@@ -19,6 +19,9 @@ import AutomataLabCanvas, { finePointer } from "./AutomataLabCanvas";
 import AutomataLabRun, { LabRunStack, playOf, type LabRun } from "./AutomataLabRun";
 import { PdaRows, TmRows } from "./AutomataLabRows";
 import { copyDraft, type LabIncoming } from "./automataLabHandoff";
+import { LabImageContext } from "./labImageContext";
+import AutomataLabImage from "./AutomataLabImage";
+import { useLabPicture } from "./useLabPicture";
 import { clampLabSplit, clampLabZoom, fitLabZoom, useLabStudioPrefs, DEFAULT_LAB_STUDIO_PREFS, LAB_SPLIT_MAX, LAB_SPLIT_MIN, LAB_ZOOM_MAX, LAB_ZOOM_MIN, LAB_ZOOM_STEP, type LabPanel } from "./automataLabStudioPrefs";
 import "../learning/activities/activities.css";
 import "../learning/activities/automatonDesign.css";
@@ -44,6 +47,9 @@ import "./automataLab.css";
  * unless a machine is being built here: then that machine stays, and the empty one is OFFERED (one press), never forced.
  * AUTO-J1 (§34) — `files` (a course BOOK only, never an exam): the machine is saved as a JSON file or as a PNG picture that carries
  * it, and opened again from either (AutomataLabFiles.tsx, automataLabFile.ts) — on this device only.
+ * AUTO-I1 (docs/enterprise-automata-image-i1.md) — «آلة من صورة…», for a TEACHER only: when the page above provides a reader of pictures
+ * (LabImageContext: the teacher's book reader, with the paid capability) and this is a book's lab (`files`) that allows a finite
+ * automaton, «ملف» offers it; the machine read from the picture arrives as a DRAFT, reviewed beside the picture (AutomataLabImage.tsx).
  */
 
 type Stamped<T> = { stamp: string; value: T };
@@ -69,7 +75,10 @@ function arrival(i: LabIncoming | undefined, kinds: readonly AutomatonKind[]): A
 
 /** AUTO-S1 — the studio rail's icons (drawn here: no icon font, no image request). */
 const icon = (d: string) => <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>;
-const RAIL_ICONS: Record<LabPanel, ReactNode> = {
+/** AUTO-I1 — the studio's panels, and the picture's own while a picture is being read or reviewed. */
+type Pane = LabPanel | "picture";
+const RAIL_ICONS: Record<Pane, ReactNode> = {
+  picture: icon("M4 6h16v12H4zM4 15l4.5-4.5 3.5 3.5 2.5-2.5L20 17M15.5 9.5h.01"),
   build: icon("M4 5h16M4 12h16M4 19h16M9 5v14M15 5v14"),
   checks: icon("M5 12.5l4.5 4.5L19 7.5"),
   batch: icon("M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"),
@@ -95,6 +104,11 @@ export default function AutomataLabTool({ config, incoming, full = false, files 
   const [alphabetError, setAlphabetError] = useState("");
   const [fileSaid, setFileSaid] = useState<FileSaid | null>(null);   // AUTO-J1: what «ملف» last did, or why it refused
   const [offer, setOffer] = useState<LabDraft | null>(null);          // AUTO-B2: a book task's empty machine, offered while a machine is being built here
+  // AUTO-I1 — «آلة من صورة»: whether this lab reads pictures, and the machine a reading replaced
+  const imageReader = useContext(LabImageContext);
+  const readsPictures = files && imageReader !== null && kinds.some(k => k === "DFA" || k === "NFA");
+  const [beforePicture, setBeforePicture] = useState<LabDraft | null>(null);
+  const [pictureAhead, setPictureAhead] = useState(false);            // the studio: the picture's panel is the one shown
   const [batchText, setBatchText] = useState(() => first?.words ?? "");
   const [batch, setBatch] = useState<Stamped<BatchRow[]> | null>(null);
   const [lengthWanted, setLengthWanted] = useState(4);
@@ -190,6 +204,32 @@ export default function AutomataLabTool({ config, incoming, full = false, files 
     setOffer(null);
     setFileSaid({ ok: true, text: "فُتحت الآلة من الملف «" + name.slice(0, 80) + "»: " + KIND_LABEL[d.kind] + "، " + d.states.length.toLocaleString("ar-EG") + (d.states.length === 1 ? " حالة" : d.states.length <= 10 ? " حالات" : " حالة") + "." });
   };
+  // AUTO-I1 — a machine read from a picture replaces the lab's, as a file's does (read and checked in automataLabImage.ts); the machine
+  // that was being built is kept for «أعد آلتي السابقة» until the picture's panel closes
+  const fromPicture = (d: LabDraft) => {
+    setBeforePicture(nothingBuilt(draft) ? null : draft);
+    setDraft(d);
+    setAlphabetText(d.alphabet.join(", "));
+    setAlphabetError("");
+    setNotice("");
+    setOffer(null);
+    setFileSaid(null);
+  };
+  const picture = useLabPicture(readsPictures ? imageReader : null, kinds, fromPicture);
+  const closePicture = () => { picture.close(); setBeforePicture(null); setPictureAhead(false); };
+  const restoreBeforePicture = () => {
+    if (!beforePicture) return;
+    setDraft(beforePicture);
+    setAlphabetText(beforePicture.alphabet.join(", "));
+    setAlphabetError("");
+    closePicture();
+    setFileSaid({ ok: true, text: "أُعيدت آلتك السابقة كما كانت." });
+  };
+  const choosePicture = (file: File) => { setBeforePicture(null); setFileSaid(null); setPictureAhead(true); void picture.choose(file); };
+  const imagePanel = (studioPanel: boolean) => readsPictures && picture.state && (
+    <AutomataLabImage key={picture.state.seq} state={picture.state} built={!nothingBuilt(draft)} studio={studioPanel}
+      onRead={p => void picture.read(p)} onRestore={beforePicture ? restoreBeforePicture : undefined} onClose={closePicture} />
+  );
   /** What a saved picture carries besides the drawing: the machine (null when the draft is not one — the picture is saved plain). */
   const carry = files ? (png: Uint8Array) => { const f = labFileOf(draft); return f.ok ? pngWithLabText(png, f.text) : null; } : undefined;
   /** «احفظ صورة PNG» of «ملف»: the lab's own drawing (the studio's clean copy; the player's in the stacked layout), the machine inside. */
@@ -203,7 +243,7 @@ export default function AutomataLabTool({ config, incoming, full = false, files 
         : { ok: false, text: kind === "png" ? "حُفظت الصورة، لكن تعذّر وضع الآلة داخلها. احفظ ملف JSON لتفتحها لاحقًا." : "حُفظت الصورة بصيغة SVG، وهي لا تحمل الآلة. احفظ ملف JSON لتفتحها لاحقًا." });
     } catch { setFileSaid({ ok: false, text: "تعذّر حفظ الصورة." }); }
   };
-  const fileTools = (compact: boolean) => files && <AutomataLabFiles draft={draft} kinds={kinds} compact={compact} onOpen={openFile} onPicture={savePicture} say={setFileSaid} />;
+  const fileTools = (compact: boolean) => files && <AutomataLabFiles draft={draft} kinds={kinds} compact={compact} onOpen={openFile} onPicture={savePicture} onImage={readsPictures ? choosePicture : undefined} say={setFileSaid} />;
   const fileLine = (studioLine: boolean) => files && fileSaid && (
     <p className={(fileSaid.ok ? "stt-hint alab-notice" : "stt-error") + (studioLine ? " alab-line" : "")} role={fileSaid.ok ? "status" : "alert"} data-testid="alab-file-said">{fileSaid.text}</p>
   );
@@ -370,14 +410,18 @@ export default function AutomataLabTool({ config, incoming, full = false, files 
   // at the left — edited by mouse, and (AUTO-S2) a word run step by step on that same drawing — a divider that moves, and at the right a panel chosen on a side rail
   // («البناء»: the states and the transitions; «الفحوص»; «كلمات كثيرة»; «لغة آلتي»; «الخوارزميات»; «أدوات الكلمات»). The same state,
   // sections and rules as the stacked layout below (a teacher's level hides the same things): only their places change.
+  // AUTO-I1 — while a picture is read or reviewed it has its own panel on the rail («من صورة»), shown when the picture is chosen: the
+  // picture is then BESIDE the sheet, which keeps its whole width; the other panels stay a press away, and the picture stays in its own.
   if (studio) {
-    const tabs: { id: LabPanel; label: string }[] = [
+    const picturePane = imagePanel(true);
+    const tabs: { id: Pane; label: string }[] = [
       { id: "build", label: "البناء" }, { id: "checks", label: "الفحوص" }, { id: "batch", label: "كلمات كثيرة" },
       ...(showLanguage ? [{ id: "language" as const, label: "لغة آلتي" }] : []),
       ...(showExtras ? [{ id: "algos" as const, label: "الخوارزميات" }, { id: "words" as const, label: "أدوات الكلمات" }] : []),
+      ...(picturePane ? [{ id: "picture" as const, label: "من صورة" }] : []),
     ];
-    const panel: LabPanel = tabs.some(t => t.id === prefs.panel) ? prefs.panel : "build";
-    const choose = (p: LabPanel) => setPrefs({ panel: p });
+    const panel: Pane = picturePane && pictureAhead ? "picture" : tabs.some(t => t.id === prefs.panel) ? prefs.panel : "build";
+    const choose = (p: Pane) => { setPictureAhead(p === "picture"); if (p !== "picture") setPrefs({ panel: p }); };
     const railKeys = (e: ReactKeyboardEvent<HTMLDivElement>) => {   // the rail's tabs: arrows move between them (a vertical tab list)
       const at = tabs.findIndex(t => t.id === panel);
       const next = e.key === "ArrowDown" ? tabs[(at + 1) % tabs.length] : e.key === "ArrowUp" ? tabs[(at - 1 + tabs.length) % tabs.length] : null;
@@ -411,7 +455,7 @@ export default function AutomataLabTool({ config, incoming, full = false, files 
       e.preventDefault();
       setPrefs({ split: clampLabSplit(next) });
     };
-    const pane = (id: LabPanel, body: ReactNode) => (
+    const pane = (id: Pane, body: ReactNode) => (
       <div role="tabpanel" id={ids + "-pane-" + id} aria-labelledby={ids + "-tab-" + id} className="alab-pane-body" hidden={panel !== id} data-testid={"alab-pane-" + id}>{body}</div>
     );
     const issues = checked.issues.length;
@@ -483,6 +527,7 @@ export default function AutomataLabTool({ config, incoming, full = false, files 
             {showLanguage && pane("language", sLanguage)}
             {showExtras && pane("algos", sAlgos)}
             {showExtras && pane("words", sWords)}
+            {picturePane && pane("picture", picturePane)}
           </section>
           <div className="alab-splitter" role="separator" aria-orientation="vertical" aria-label="الحدّ بين اللوحة والرسم" tabIndex={0}
             aria-valuemin={LAB_SPLIT_MIN} aria-valuemax={LAB_SPLIT_MAX} aria-valuenow={prefs.split} onPointerDown={dragSplit} onKeyDown={splitKeys}
@@ -573,6 +618,7 @@ export default function AutomataLabTool({ config, incoming, full = false, files 
         </div>
         {fileTools(false)}
         {fileLine(false)}
+        {imagePanel(false)}
       </section>
       {sStates}
       {sTransitions}
