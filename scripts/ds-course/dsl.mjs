@@ -91,6 +91,47 @@ export function program({ code, run: driver, lib, stdin, allowError, quiet }) {
   const id = createHash("sha256").update(JSON.stringify([shown, extra, hidden, stdin ?? ""])).digest("hex").slice(0, 16);
   return { id, code: shown, lib: extra, driver: hidden, stdin: stdin ?? "", source, shownLines: shown.split("\n").length, entry: hidden ? "__Run" : "Main", allowError: !!allowError, quiet: quiet ?? [] };
 }
+// CS-B2 (docs/enterprise-csharp-simulator-to-editor-csb.md §9) — the program «افتح في محرر C#» opens for a traced program.
+/** As the on-device lab and the Runner decide whether a program brings its own class (tools/csharp-lab/Lab.cs DeclaresClass). */
+export const DECLARES_CLASS = /\bclass\s+[A-Za-z_]/;
+const HAS_MAIN = /\bstatic\s+[\w<>[\]]+\s+Main\s*\(/;
+const TYPE_HEAD = /^(?:(?:public|private|protected|internal|static|abstract|sealed|partial)\s+)*(?:class|struct|interface|enum|record)\b/;
+const indent4 = text => text.split("\n").map(l => (l.trim() ? "    " + l : l)).join("\n");
+/** The text with its string / char literals and comments blanked (their length kept), so braces and words in them are not counted. */
+function codeOnly(text) {
+  return text.replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'/g, m => m.replace(/[^\n]/g, " "));
+}
+/** Whether every declaration at the top level of `text` is a type (a program complete with its classes; nothing outside a class). */
+export function onlyTypes(text) {
+  const src = codeOnly(text);
+  let depth = 0, head = "", types = 0;
+  for (const ch of src) {
+    if (ch === "{") { if (depth === 0) { if (!TYPE_HEAD.test(head.trim())) return false; types++; head = ""; } depth++; }
+    else if (ch === "}") { depth--; if (depth < 0) return false; }
+    else if (depth === 0) { if (ch === ";") { if (head.trim()) return false; head = ""; } else head += ch; }
+  }
+  return depth === 0 && types > 0 && !head.trim();
+}
+/**
+ * The program the C# editor of the book's tool bar runs for a course program — what «افتح في محرر C#» under its trace opens:
+ *   • the shown code, then the hidden helpers (`lib`), then the hidden driver as `static void Main()` — every name the trace ran with,
+ *     so the reader sees the operation AND the call that was traced, and can change either;
+ *   • a program complete with its classes (nothing outside a class) is the program as shown;
+ *   • when a class is declared beside members (an operation, the driver's Main), everything goes inside `public class Program { … }`
+ *     written out — the lab adds that class only to a program that declares none. Otherwise the lab adds it, as for every book example.
+ * prove-dotnet.mjs compiles and runs exactly this text, as the lab would, with the real C# compiler (proofs.json → `editor`).
+ */
+export function editorSource(prog) {
+  const head = prog.code.split("\n")[0];
+  if (prog.driver && HAS_MAIN.test(prog.code + "\n" + (prog.lib ?? ""))) throw new Error("editorSource: a program with a hidden driver must not declare Main: " + head);
+  if (!prog.driver && !HAS_MAIN.test(prog.code)) throw new Error("editorSource: a program without a hidden driver needs its own Main: " + head);
+  if (!prog.driver && !prog.lib && onlyTypes(prog.code)) return prog.code;
+  const body = [prog.code, prog.lib, prog.driver ? "static void Main()\n{\n" + indent4(prog.driver) + "\n}" : null].filter(Boolean).join("\n\n");
+  if (!DECLARES_CLASS.test(body)) return body;
+  if (/\b(?:class|struct|interface|enum|record)\s+Program\b/.test(codeOnly(body))) throw new Error("editorSource: a type named Program beside members cannot go inside class Program: " + head);
+  return "public class Program\n{\n" + indent4(body) + "\n}";
+}
+
 /** Runs a program with the course interpreter. */
 export function execute(prog, maxSteps = 400) {
   return run(prog.source, { shown: prog.shownLines, entry: prog.entry, stdin: prog.stdin, maxSteps, allowError: prog.allowError, quiet: prog.quiet });
@@ -111,7 +152,8 @@ function compact(steps, out) {
 
 /**
  * «تتبّع البرنامج على مبنى المعطيات» (simulation / ds-trace / v1) on a program. `given` says, in words, what the hidden driver
- * prepared (shown above the trace). `max` = the longest trace allowed (default 150 steps; keep examples short). `quiet` = names
+ * prepared (shown above the trace). CS-B2: `program` is the whole program for the C# editor (`editorSource`: the code, the hidden
+ * helpers and the driver as Main). `max` = the longest trace allowed (default 150 steps; keep examples short). `quiet` = names
  * of helper operations that run without steps of their own (CopyStack, IsOpenBracket …).
  */
 export function TRACE({ title, code, run: driver, lib, stdin, given, description, max = 150, allowError, quiet }) {
@@ -122,7 +164,7 @@ export function TRACE({ title, code, run: driver, lib, stdin, given, description
     type: "simulation", simulationType: "ds-trace", version: 1, title: iso(title ?? "تتبّع البرنامج خطوة بخطوة"),
     ...(description ? { description: iso(description) } : {}),
     capabilities: { fullscreen: true, reset: true, interactive: true },
-    config: { code: prog.code, ...(given ? { given } : {}), ...(prog.stdin ? { stdin: prog.stdin } : {}), out: r.out, steps: compact(r.steps, r.out) },
+    config: { code: prog.code, program: editorSource(prog), ...(given ? { given } : {}), ...(prog.stdin ? { stdin: prog.stdin } : {}), out: r.out, steps: compact(r.steps, r.out) },
     fallback: { text: "تتبّع تفاعلي لبرنامج C# خطوة بخطوة (" + r.steps.length + " خطوة)" + (r.out.trim() ? "؛ ناتج البرنامج: " + r.out.trim().replace(/\n/g, " ↵ ") : "") + "." },
     _prog: prog, _out: r.out, _error: r.error,
   });
@@ -211,7 +253,7 @@ export function SOLUTION({ title = "الحل", steps, answer, code, checklist, t
     const prog = program({ code: trace.code ?? code, run: trace.run, lib: trace.lib, stdin: trace.stdin, quiet: trace.quiet, allowError: trace.allowError });
     const r = execute(prog, trace.max ?? 150);
     if (!r.steps.length) throw new Error("SOLUTION «" + title + "»: the trace has no step in the shown code");
-    traced = { prog, out: r.out, config: { code: prog.code, ...(trace.given ? { given: trace.given } : {}), ...(prog.stdin ? { stdin: prog.stdin } : {}), out: r.out, steps: compact(r.steps, r.out) } };
+    traced = { prog, out: r.out, config: { code: prog.code, program: editorSource(prog), ...(trace.given ? { given: trace.given } : {}), ...(prog.stdin ? { stdin: prog.stdin } : {}), out: r.out, steps: compact(r.steps, r.out) } };
   }
   if (prove) proof = { type: "output", prog: program({ code: prove.code ?? code, run: prove.run, lib: prove.lib, stdin: prove.stdin, quiet: prove.quiet }), out: prove.out, loose: true };
   return enr({

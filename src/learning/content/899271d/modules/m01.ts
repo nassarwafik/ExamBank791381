@@ -312,6 +312,7 @@ const m01: ContentModule = {
        },
        "config": {
         "code": "public static int F(int n)\n{\n    if (n == 1)\n        return 0;\n    return F(n - 1) + 3;\n}",
+        "program": "public static int F(int n)\n{\n    if (n == 1)\n        return 0;\n    return F(n - 1) + 3;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(F(5));\n}",
         "given": "الاستدعاء `F(5)`، ثم طباعة القيمة المُعادة.",
         "out": "12\n",
         "steps": [
@@ -790,6 +791,7 @@ const m01: ContentModule = {
        },
        "config": {
         "code": "public static int F(int n)\n{\n    if (n == 1)\n        return 1;\n    return F(n - 1) * n;\n}",
+        "program": "public static int F(int n)\n{\n    if (n == 1)\n        return 1;\n    return F(n - 1) * n;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(F(5));\n}",
         "given": "الاستدعاء `F(5)`، ثم طباعة القيمة المُعادة.",
         "out": "120\n",
         "steps": [
@@ -1038,6 +1040,7 @@ const m01: ContentModule = {
        },
        "config": {
         "code": "public static int Fib(int n)\n{\n   if (n == 1) return 0;\n   if (n == 2) return 1;\n   return Fib(n - 1) + Fib(n - 2);\n}",
+        "program": "public static int Fib(int n)\n{\n   if (n == 1) return 0;\n   if (n == 2) return 1;\n   return Fib(n - 1) + Fib(n - 2);\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Fib(4));\n}",
         "given": "الاستدعاء `Fib(4)`، ثم طباعة القيمة المُعادة.",
         "out": "2\n",
         "steps": [
@@ -1319,6 +1322,7 @@ const m01: ContentModule = {
        },
        "config": {
         "code": "public static void F(int n)\n{\n    if (n == 0) return;\n    Console.WriteLine(n % 10);\n    F(n / 10);\n}",
+        "program": "public static void F(int n)\n{\n    if (n == 0) return;\n    Console.WriteLine(n % 10);\n    F(n / 10);\n}\n\nstatic void Main()\n{\n    F(253);\n}",
         "given": "الاستدعاء `F(253)`.",
         "out": "3\n5\n2\n",
         "steps": [
@@ -1579,6 +1583,7 @@ const m01: ContentModule = {
        },
        "config": {
         "code": "public static int Add(int a, int b)\n{\n    if (b == 0) return a;\n    return 1 + Add(a, b - 1);\n}",
+        "program": "public static int Add(int a, int b)\n{\n    if (b == 0) return a;\n    return 1 + Add(a, b - 1);\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Add(5, 3));\n}",
         "given": "الاستدعاء `Add(5, 3)`، ثم طباعة القيمة المُعادة.",
         "out": "8\n",
         "steps": [
@@ -1824,6 +1829,7 @@ const m01: ContentModule = {
        },
        "config": {
         "code": "public static int Gcd(int a, int b)\n{\n    if (a == b) return a;\n    if (a > b) return Gcd(a - b, b);\n    return Gcd(a, b - a);  // b > a\n}",
+        "program": "public static int Gcd(int a, int b)\n{\n    if (a == b) return a;\n    if (a > b) return Gcd(a - b, b);\n    return Gcd(a, b - a);  // b > a\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Gcd(12, 18));\n}",
         "given": "الاستدعاء `Gcd(12, 18)`، ثم طباعة القيمة المُعادة.",
         "out": "6\n",
         "steps": [
@@ -2416,6 +2422,7 @@ const m01: ContentModule = {
        },
        "config": {
         "code": "public static bool IsEven(int n)\n{\n     if (n == 0) return true;\n     else return (IsOdd(n - 1));\n}\npublic static bool IsOdd(int n)\n{\n     return (!IsEven(n));\n}",
+        "program": "public static bool IsEven(int n)\n{\n     if (n == 0) return true;\n     else return (IsOdd(n - 1));\n}\npublic static bool IsOdd(int n)\n{\n     return (!IsEven(n));\n}\n\nstatic void Main()\n{\n    Console.WriteLine(IsEven(2));\n}",
         "given": "الاستدعاء `IsEven(2)`، ثم طباعة القيمة المُعادة.",
         "out": "True\n",
         "steps": [
@@ -2823,6 +2830,7 @@ const m01: ContentModule = {
        },
        "config": {
         "code": "public static int SumOfDigits(int n)\n{\n    if (n >= 0 && n <= 9)\n        return n;\n    return n % 10 + SumOfDigits(n / 10);\n}",
+        "program": "public static int SumOfDigits(int n)\n{\n    if (n >= 0 && n <= 9)\n        return n;\n    return n % 10 + SumOfDigits(n / 10);\n}\n\nstatic void Main()\n{\n    Console.WriteLine(SumOfDigits(123));\n}",
         "given": "الاستدعاء `SumOfDigits(123)`، ثم طباعة القيمة المُعادة.",
         "out": "6\n",
         "steps": [
@@ -3176,6 +3184,7 @@ const m01: ContentModule = {
        },
        "config": {
         "code": "public static bool Exists(int n, int d)\n{\n    if (n == 0) return false;\n    return (n % 10 == d) || Exists(n / 10, d);\n}",
+        "program": "public static bool Exists(int n, int d)\n{\n    if (n == 0) return false;\n    return (n % 10 == d) || Exists(n / 10, d);\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Exists(1023, 2));\n}",
         "given": "الاستدعاء `Exists(1023, 2)`، ثم طباعة القيمة المُعادة.",
         "out": "True\n",
         "steps": [
@@ -3413,6 +3422,7 @@ const m01: ContentModule = {
        },
        "config": {
         "code": "public static int Count(int n, int d)\n{\n    if (n >= 0 && n <= 9)\n    {\n        if (n == d)\n            return 1;\n        else\n            return 0;\n    }\n    int c = 0;\n    if (n % 10 == d)\n        c = 1;\n    return c + Count((n / 10), d);\n}",
+        "program": "public static int Count(int n, int d)\n{\n    if (n >= 0 && n <= 9)\n    {\n        if (n == d)\n            return 1;\n        else\n            return 0;\n    }\n    int c = 0;\n    if (n % 10 == d)\n        c = 1;\n    return c + Count((n / 10), d);\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Count(2325, 2));\n}",
         "given": "الاستدعاء `Count(2325, 2)`، ثم طباعة القيمة المُعادة.",
         "out": "2\n",
         "steps": [
@@ -3858,6 +3868,7 @@ const m01: ContentModule = {
        },
        "config": {
         "code": "public static int MaxDigit(int n)\n{\n    if (n < 10)\n        return (n);\n    else\n    {\n        int x = n % 10; // منزلة الآحاد\n        int y = MaxDigit(n / 10); // هذا الاستدعاء يُعيد أكبر منزلة في العدد المُتبقّي بدون منزلة الآحاد\n        if (x > y)\n            return x;\n        else\n            return y;\n    }\n}",
+        "program": "public static int MaxDigit(int n)\n{\n    if (n < 10)\n        return (n);\n    else\n    {\n        int x = n % 10; // منزلة الآحاد\n        int y = MaxDigit(n / 10); // هذا الاستدعاء يُعيد أكبر منزلة في العدد المُتبقّي بدون منزلة الآحاد\n        if (x > y)\n            return x;\n        else\n            return y;\n    }\n}\n\nstatic void Main()\n{\n    Console.WriteLine(MaxDigit(1733));\n}",
         "given": "الاستدعاء `MaxDigit(1733)`، ثم طباعة القيمة المُعادة.",
         "out": "7\n",
         "steps": [
@@ -4152,6 +4163,7 @@ const m01: ContentModule = {
        },
        "config": {
         "code": "public static void Main()\n{\n    for (int i = 1; i <= 3; i++)\n    {\n        Tr(1, i);\n        Console.WriteLine();\n    }\n}\npublic static void Tr(int k, int n)\n{\n    if (k == n) Console.Write(k);\n    else\n    {\n        Console.Write(k);\n        Tr(k + 1, n);\n        Console.Write(k);\n    }\n}",
+        "program": "public static void Main()\n{\n    for (int i = 1; i <= 3; i++)\n    {\n        Tr(1, i);\n        Console.WriteLine();\n    }\n}\npublic static void Tr(int k, int n)\n{\n    if (k == n) Console.Write(k);\n    else\n    {\n        Console.Write(k);\n        Tr(k + 1, n);\n        Console.Write(k);\n    }\n}",
         "out": "1\n121\n12321\n",
         "steps": [
 {"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
@@ -4376,6 +4388,7 @@ const m01: ContentModule = {
        },
        "config": {
         "code": "public static int SumFrom(int[] A, int i)\n{\n    if (i == A.Length) return 0;\n    return A[i] + SumFrom(A, i + 1);\n}",
+        "program": "public static int SumFrom(int[] A, int i)\n{\n    if (i == A.Length) return 0;\n    return A[i] + SumFrom(A, i + 1);\n}\n\nstatic void Main()\n{\n    int[] A = { 2, -1, 3 };\n    Console.WriteLine(SumFrom(A, 0));\n}",
         "given": "المصفوفة `A = {2, -1, 3}`، والاستدعاء `SumFrom(A, 0)`.",
         "out": "4\n",
         "steps": [
@@ -4682,6 +4695,7 @@ const m01: ContentModule = {
        },
        "config": {
         "code": "public static int Sum(int[] A, int s, int e)\n{\n    if (s == e) return A[s];\n    int m = (s + e) / 2;\n    int s1 = Sum(A, s, m);\n    int s2 = Sum(A, m + 1, e);\n    return s1 + s2;\n}",
+        "program": "public static int Sum(int[] A, int s, int e)\n{\n    if (s == e) return A[s];\n    int m = (s + e) / 2;\n    int s1 = Sum(A, s, m);\n    int s2 = Sum(A, m + 1, e);\n    return s1 + s2;\n}\n\nstatic void Main()\n{\n    int[] A = { 2, -1, 3, 0, 4 };\n    Console.WriteLine(Sum(A, 0, A.Length - 1));\n}",
         "given": "المصفوفة `A = {2, -1, 3, 0, 4}`، والاستدعاء `Sum(A, 0, A.Length - 1)`.",
         "out": "8\n",
         "steps": [
@@ -4981,6 +4995,7 @@ const m01: ContentModule = {
        },
        "config": {
         "code": "public static bool Contains(string str, char ch)\n{\n    if (str.Length == 0)\n        return false;\n    if (str[0] == ch)\n        return true;\n    return Contains(str.Substring(1), ch);\n}",
+        "program": "public static bool Contains(string str, char ch)\n{\n    if (str.Length == 0)\n        return false;\n    if (str[0] == ch)\n        return true;\n    return Contains(str.Substring(1), ch);\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Contains(\"Hallo\", 'o'));\n}",
         "given": "الاستدعاء `Contains(\"Hallo\", 'o')`، ثم طباعة القيمة المُعادة.",
         "out": "True\n",
         "steps": [
@@ -5056,6 +5071,7 @@ const m01: ContentModule = {
        },
        "config": {
         "code": "public static bool IsPal(string str)\n{\n    if (str.Length == 0 || str.Length == 1) return true;\n    if (str[0] != str[str.Length - 1]) return false;\n    return IsPal(str.Substring(1, str.Length - 2));\n}",
+        "program": "public static bool IsPal(string str)\n{\n    if (str.Length == 0 || str.Length == 1) return true;\n    if (str[0] != str[str.Length - 1]) return false;\n    return IsPal(str.Substring(1, str.Length - 2));\n}\n\nstatic void Main()\n{\n    Console.WriteLine(IsPal(\"abcba\"));\n}",
         "given": "الاستدعاء `IsPal(\"abcba\")`، ثم طباعة القيمة المُعادة.",
         "out": "True\n",
         "steps": [
@@ -5116,6 +5132,7 @@ const m01: ContentModule = {
        },
        "config": {
         "code": "public static string Reverse(string str)\n{\n    if (str == \"\") return str;\n    return Reverse(str.Substring(1)) + str[0].ToString();\n}",
+        "program": "public static string Reverse(string str)\n{\n    if (str == \"\") return str;\n    return Reverse(str.Substring(1)) + str[0].ToString();\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Reverse(\"abc\"));\n}",
         "given": "الاستدعاء `Reverse(\"abc\")`، ثم طباعة القيمة المُعادة.",
         "out": "cba\n",
         "steps": [
@@ -5435,6 +5452,7 @@ const m01: ContentModule = {
        },
        "config": {
         "code": "public static int Hop(int a, int b)\n{\n    if (a > b) return 0;\n    return a + Hop(a + 2, b);\n}",
+        "program": "public static int Hop(int a, int b)\n{\n    if (a > b) return 0;\n    return a + Hop(a + 2, b);\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Hop(3, 9));\n}",
         "given": "الاستدعاء `Hop(3, 9)`، ثم طباعة القيمة المُعادة.",
         "out": "24\n",
         "steps": [
@@ -5529,6 +5547,7 @@ const m01: ContentModule = {
        },
        "config": {
         "code": "public static void Main(string[] args)\n{\n      DrawTopHalf(1, 3);\n      DrawBottomHalf(3);\n}\npublic static void DrawTopHalf(int Num, int Row)\n{\n      if (Num == Row) return;\n      for (int i = 0; i < Num; i++)\n            Console.Write(\"* \");\n      Console.WriteLine();\n      DrawTopHalf(Num + 1, Row);\n}\npublic static void DrawBottomHalf(int Row)\n{\n      if (Row == 0) return;\n      for (int i = 0; i < Row; i++)\n            Console.Write(\"* \");\n      Console.WriteLine();\n      DrawBottomHalf(Row - 1);\n}",
+        "program": "public static void Main(string[] args)\n{\n      DrawTopHalf(1, 3);\n      DrawBottomHalf(3);\n}\npublic static void DrawTopHalf(int Num, int Row)\n{\n      if (Num == Row) return;\n      for (int i = 0; i < Num; i++)\n            Console.Write(\"* \");\n      Console.WriteLine();\n      DrawTopHalf(Num + 1, Row);\n}\npublic static void DrawBottomHalf(int Row)\n{\n      if (Row == 0) return;\n      for (int i = 0; i < Row; i++)\n            Console.Write(\"* \");\n      Console.WriteLine();\n      DrawBottomHalf(Row - 1);\n}",
         "out": "* \n* * \n* * * \n* * \n* \n",
         "steps": [
 {"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
@@ -5710,6 +5729,7 @@ const m01: ContentModule = {
        },
        "config": {
         "code": "public static bool What1(int x, int num)\n{\n      if (num == 0)\n            return false;\n      else\n            if (num % 10 == x)\n                  return true;\n            else\n                  return What1(x , num/10);\n}\n\npublic static int What2(int[] a, int k)\n{\n      if (k == (a.Length -1))\n            return 0;\n      else\n            if (What1(a[k] % 10 , a[k+1]) == true)\n                  return 1 + What2 (a , k+1);\n            else\n                  return What2 (a , k +1);\n}",
+        "program": "public static bool What1(int x, int num)\n{\n      if (num == 0)\n            return false;\n      else\n            if (num % 10 == x)\n                  return true;\n            else\n                  return What1(x , num/10);\n}\n\npublic static int What2(int[] a, int k)\n{\n      if (k == (a.Length -1))\n            return 0;\n      else\n            if (What1(a[k] % 10 , a[k+1]) == true)\n                  return 1 + What2 (a , k+1);\n            else\n                  return What2 (a , k +1);\n}\n\nstatic void Main()\n{\n    int[] a = {400, 200, 100, 25, 351, 33, 34, 4};\n    Console.WriteLine(What2(a, 4));\n}",
         "given": "المصفوفة `a` من السؤال، والاستدعاء `What2(a, 4)`. استدعاءات `What1` تُنفَّذ دون خطوات خاصة بها.",
         "out": "2\n",
         "steps": [
@@ -5867,6 +5887,7 @@ const m01: ContentModule = {
        },
        "config": {
         "code": "public static int What(int k, int[] A, int s, int e)\n{\n    if (s == e)\n        if (A[s] > k)\n            return A[s];\n        else\n            return 0;\n    else\n    {\n        int p1 = What(k, A, s, (s + e) / 2);\n        int p2 = What(k, A, ((s + e) / 2)+1, e);\n        return p1 + p2;\n    }\n}\nstatic void Main(string[] args)\n{\n    int[] A = {2,8,4,14,5,18};\n    Console.WriteLine(What(6,A,1,5));\n}",
+        "program": "public static int What(int k, int[] A, int s, int e)\n{\n    if (s == e)\n        if (A[s] > k)\n            return A[s];\n        else\n            return 0;\n    else\n    {\n        int p1 = What(k, A, s, (s + e) / 2);\n        int p2 = What(k, A, ((s + e) / 2)+1, e);\n        return p1 + p2;\n    }\n}\nstatic void Main(string[] args)\n{\n    int[] A = {2,8,4,14,5,18};\n    Console.WriteLine(What(6,A,1,5));\n}",
         "out": "40\n",
         "steps": [
 {"l":15,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
@@ -5990,6 +6011,7 @@ const m01: ContentModule = {
        },
        "config": {
         "code": "static int What1(int num)\n{\n    if (num < 10)\n        return 1;\n    else if (num % 2 != num / 10 % 2)\n        return -999;\n    else\n        return What1(num / 10) + 1;\n}\nstatic int What2(int[] a, int i)\n{\n    if (i < a.Length)\n    {\n        if (What1(a[i]) > 0)\n            return Math.Max(a[i], What2(a, i + 1));\n        else return What2(a, i + 1);\n    }\n    else\n        return 0;\n}",
+        "program": "static int What1(int num)\n{\n    if (num < 10)\n        return 1;\n    else if (num % 2 != num / 10 % 2)\n        return -999;\n    else\n        return What1(num / 10) + 1;\n}\nstatic int What2(int[] a, int i)\n{\n    if (i < a.Length)\n    {\n        if (What1(a[i]) > 0)\n            return Math.Max(a[i], What2(a, i + 1));\n        else return What2(a, i + 1);\n    }\n    else\n        return 0;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(What1(208));\n    Console.WriteLine(What1(6413));\n}",
         "given": "الاستدعاءان `What1(208)` و `What1(6413)`، وطباعة القيمتين المُعادتين.",
         "out": "3\n-998\n",
         "steps": [
@@ -6033,6 +6055,7 @@ const m01: ContentModule = {
        },
        "config": {
         "code": "static int What1(int num)\n{\n    if (num < 10)\n        return 1;\n    else if (num % 2 != num / 10 % 2)\n        return -999;\n    else\n        return What1(num / 10) + 1;\n}\nstatic int What2(int[] a, int i)\n{\n    if (i < a.Length)\n    {\n        if (What1(a[i]) > 0)\n            return Math.Max(a[i], What2(a, i + 1));\n        else return What2(a, i + 1);\n    }\n    else\n        return 0;\n}",
+        "program": "static int What1(int num)\n{\n    if (num < 10)\n        return 1;\n    else if (num % 2 != num / 10 % 2)\n        return -999;\n    else\n        return What1(num / 10) + 1;\n}\nstatic int What2(int[] a, int i)\n{\n    if (i < a.Length)\n    {\n        if (What1(a[i]) > 0)\n            return Math.Max(a[i], What2(a, i + 1));\n        else return What2(a, i + 1);\n    }\n    else\n        return 0;\n}\n\nstatic void Main()\n{\n    int[] A = {8145,13,425,228};\n    Console.WriteLine(\"What2(A, 0) = \" + What2(A, 0));\n}",
         "given": "المصفوفة `A = {8145, 13, 425, 228}`، والاستدعاء `What2(A, 0)`. استدعاءات `What1` تُنفَّذ دون خطوات خاصة بها.",
         "out": "What2(A, 0) = 228\n",
         "steps": [
@@ -6203,6 +6226,7 @@ const m01: ContentModule = {
        "config": {
         "trace": {
          "code": "public static void Lines(int n)\n{\n    if (n == 0) return;\n    Console.Write(n);\n    Lines(n - 1);\n    Console.Write(n);\n}",
+         "program": "public static void Lines(int n)\n{\n    if (n == 0) return;\n    Console.Write(n);\n    Lines(n - 1);\n    Console.Write(n);\n}\n\nstatic void Main()\n{\n    Lines(3);\n}",
          "given": "الاستدعاء `Lines(3)`.",
          "out": "321123",
          "steps": [
@@ -6607,6 +6631,7 @@ const m01: ContentModule = {
        "config": {
         "trace": {
          "code": "public static string What(string str, int n, string newStr)\n{\n    if (n == 0 || n > str.Length)\n        return newStr;\n\n    if (char.IsLower(str[0]))\n        newStr += str[0];\n\n    return What(str.Substring(1), n - 1, newStr);\n}\npublic static void Test_What()\n{\n    string str = \"AbCdEfGhIjAbCdEfGhIj\";\n    Console.WriteLine(What(str, 3, \"\"));\n    Console.WriteLine(What(str, 5, \"\"));\n    Console.WriteLine(What(str, 7, \"\"));\n    Console.WriteLine(What(str, str.Length, \"\"));\n}",
+         "program": "public static string What(string str, int n, string newStr)\n{\n    if (n == 0 || n > str.Length)\n        return newStr;\n\n    if (char.IsLower(str[0]))\n        newStr += str[0];\n\n    return What(str.Substring(1), n - 1, newStr);\n}\npublic static void Test_What()\n{\n    string str = \"AbCdEfGhIjAbCdEfGhIj\";\n    Console.WriteLine(What(str, 3, \"\"));\n    Console.WriteLine(What(str, 5, \"\"));\n    Console.WriteLine(What(str, 7, \"\"));\n    Console.WriteLine(What(str, str.Length, \"\"));\n}\n\nstatic void Main()\n{\n    Console.WriteLine(What(\"AbCdEfGhIj\", 5, \"\"));\n}",
          "given": "الاستدعاء `What(\"AbCdEfGhIj\", 5, \"\")`: نص أقصر من نص السؤال، ليبقى التتبّع قصيرًا.",
          "out": "bd\n",
          "steps": [
@@ -6865,6 +6890,7 @@ const m01: ContentModule = {
        "config": {
         "trace": {
          "code": "public static int What1(int a, int b)\n{\n    if (b == 0) return a;\n    else\n        return What1(b, a % b);\n}\npublic static int What2(int[] A, int i)\n{\n    if (i == A.Length - 2) return What1(A[i], A[i + 1]);\n    else\n    {\n        int temp = What2(A, i + 1);\n        int s = What1(A[i], A[i + 1]);\n        if (s > temp) return s;\n        else return temp;\n    }\n}",
+         "program": "public static int What1(int a, int b)\n{\n    if (b == 0) return a;\n    else\n        return What1(b, a % b);\n}\npublic static int What2(int[] A, int i)\n{\n    if (i == A.Length - 2) return What1(A[i], A[i + 1]);\n    else\n    {\n        int temp = What2(A, i + 1);\n        int s = What1(A[i], A[i + 1]);\n        if (s > temp) return s;\n        else return temp;\n    }\n}\n\nstatic void Main()\n{\n    int[] A = {18, 3, 15, 90, 1071,1029};\n    Console.WriteLine(What2(A, 0));\n}",
          "given": "المصفوفة `A = {18, 3, 15, 90, 1071, 1029}`، والاستدعاء `What2(A, 0)`. استدعاءات `What1` تُنفَّذ دون خطوات خاصة بها.",
          "out": "21\n",
          "steps": [
@@ -7236,6 +7262,7 @@ const m01: ContentModule = {
        "config": {
         "trace": {
          "code": "static void Main(string[] args)\n{\n    // المصفوفة مرتبة ترتيبًا تصاعديًا\n    int[] A = {-32, -25, -15, -5, 2, 7, 10, 17};\n    int pos, a=0, b=A.Length-1;\n    if (A[a] > 0)\n        pos = 0;\n    else\n        pos = F(A, a, b);\n    if (pos >= 0)\n        Console.WriteLine(\"Pos is \" +  pos);\n    else\n        Console.WriteLine (\"Pos is between \"+(-pos)+ \" and \"+(-pos+1));\n}\npublic static int F(int[] A, int a, int b)\n{\n    int m = (a + b) / 2;\n    if (A[m] == 0)\n        return m;\n    else if ((b - a) == 1)\n        return -m;\n    else if (A[a] * A[m] < 0)\n        return F(A, a, m);\n    else\n        return F(A, m, b);\n}",
+         "program": "static void Main(string[] args)\n{\n    // المصفوفة مرتبة ترتيبًا تصاعديًا\n    int[] A = {-32, -25, -15, -5, 2, 7, 10, 17};\n    int pos, a=0, b=A.Length-1;\n    if (A[a] > 0)\n        pos = 0;\n    else\n        pos = F(A, a, b);\n    if (pos >= 0)\n        Console.WriteLine(\"Pos is \" +  pos);\n    else\n        Console.WriteLine (\"Pos is between \"+(-pos)+ \" and \"+(-pos+1));\n}\npublic static int F(int[] A, int a, int b)\n{\n    int m = (a + b) / 2;\n    if (A[m] == 0)\n        return m;\n    else if ((b - a) == 1)\n        return -m;\n    else if (A[a] * A[m] < 0)\n        return F(A, a, m);\n    else\n        return F(A, m, b);\n}",
          "given": "المقطع كما هو: `Main` تستدعي `F(A, 0, 7)`.",
          "out": "Pos is between 3 and 4\n",
          "steps": [
@@ -7663,6 +7690,7 @@ const m01: ContentModule = {
        "config": {
         "trace": {
          "code": "public static int What1(int m, int n)\n{\n    if (n == 0) return 1;\n    if (n % 2 == 0)\n    {\n        int y = What1(m, n / 2);\n        return y * y;\n    }\n    else return m * What1(m, n - 1);\n}\npublic static int What2(int[] A, int i)\n{\n    if (i == A.Length - 2)\n        return What1(A[i], A[i + 1]);\n    else\n    {\n        int temp = What2(A, i + 1);\n        int s = What1(A[i], A[i + 1]);\n        if (s > temp)  return s;\n        else  return temp;\n    }\n}",
+         "program": "public static int What1(int m, int n)\n{\n    if (n == 0) return 1;\n    if (n % 2 == 0)\n    {\n        int y = What1(m, n / 2);\n        return y * y;\n    }\n    else return m * What1(m, n - 1);\n}\npublic static int What2(int[] A, int i)\n{\n    if (i == A.Length - 2)\n        return What1(A[i], A[i + 1]);\n    else\n    {\n        int temp = What2(A, i + 1);\n        int s = What1(A[i], A[i + 1]);\n        if (s > temp)  return s;\n        else  return temp;\n    }\n}\n\nstatic void Main()\n{\n    Console.WriteLine(What1(3, 4));\n}",
          "given": "الاستدعاء `What1(3, 4)`، ثم طباعة القيمة المُعادة.",
          "out": "81\n",
          "steps": [
@@ -7994,6 +8022,7 @@ const m01: ContentModule = {
        "config": {
         "trace": {
          "code": "public static int What1(int[] A, int b, int e)\n{\n    if (b == e) return b;\n    else\n    {\n        int m = (b + e) / 2;\n        int x = What1(A, b, m);\n        int y = What1(A, m + 1, e);\n        if (A[x] > A[y]) return x;\n        return y;\n    }\n}\npublic static void What2(int[] A, int b, int e)\n{\n    if (b == e) return;\n    int i = What1(A, b, e);\n    Swap(A, i, e);\n    What2(A, b, e - 1);\n}\npublic static void Swap(int[] A, int a, int b)\n{\n    int temp = A[a];\n    A[a] = A[b];\n    A[b] = temp;\n}",
+         "program": "public static int What1(int[] A, int b, int e)\n{\n    if (b == e) return b;\n    else\n    {\n        int m = (b + e) / 2;\n        int x = What1(A, b, m);\n        int y = What1(A, m + 1, e);\n        if (A[x] > A[y]) return x;\n        return y;\n    }\n}\npublic static void What2(int[] A, int b, int e)\n{\n    if (b == e) return;\n    int i = What1(A, b, e);\n    Swap(A, i, e);\n    What2(A, b, e - 1);\n}\npublic static void Swap(int[] A, int a, int b)\n{\n    int temp = A[a];\n    A[a] = A[b];\n    A[b] = temp;\n}\n\nstatic void Main()\n{\n    int[] A = { 5, 1, 8, 3, 4, 7 };\n    What2(A, 0, A.Length - 1);\n}",
          "given": "المصفوفة `A = {5, 1, 8, 3, 4, 7}`، والاستدعاء `What2(A, 0, A.Length - 1)`. العمليتان `What1` و `Swap` تُنفَّذان دون خطوات خاصة بهما: راقب المصفوفة بعد كل تبديل.",
          "out": "",
          "steps": [
@@ -8197,6 +8226,7 @@ const m01: ContentModule = {
        },
        "config": {
         "code": "public static int Mult(int m, int n)\n{\n    if (n == 0) return 0;\n    return Mult(m, n - 1) + m;\n}",
+        "program": "public static int Mult(int m, int n)\n{\n    if (n == 0) return 0;\n    return Mult(m, n - 1) + m;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(Mult(4, 3));\n}",
         "given": "الاستدعاء `Mult(4, 3)`، ثم طباعة القيمة المُعادة.",
         "out": "12\n",
         "steps": [
@@ -8445,6 +8475,7 @@ const m01: ContentModule = {
        },
        "config": {
         "code": "public static int F1(int Low, int High)\n{\n    if (Low == High) return Low;\n    return Low + F1(Low + 1, High);\n}",
+        "program": "public static int F1(int Low, int High)\n{\n    if (Low == High) return Low;\n    return Low + F1(Low + 1, High);\n}\n\nstatic void Main()\n{\n    Console.WriteLine(F1(3, 6));\n}",
         "given": "الاستدعاء `F1(3, 6)`، ثم طباعة القيمة المُعادة.",
         "out": "18\n",
         "steps": [
@@ -8612,6 +8643,7 @@ const m01: ContentModule = {
        },
        "config": {
         "code": "public static int CountChar(string str, char ch)\n{\n    if (str.Length == 0) return 0;\n    int rest = CountChar(str.Substring(1), ch);\n    if (str[0] == ch) return 1 + rest;\n    return rest;\n}",
+        "program": "public static int CountChar(string str, char ch)\n{\n    if (str.Length == 0) return 0;\n    int rest = CountChar(str.Substring(1), ch);\n    if (str[0] == ch) return 1 + rest;\n    return rest;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(CountChar(\"abca\", 'a'));\n}",
         "given": "الاستدعاء `CountChar(\"abca\", 'a')`، ثم طباعة القيمة المُعادة.",
         "out": "2\n",
         "steps": [
@@ -8844,6 +8876,7 @@ const m01: ContentModule = {
        },
        "config": {
         "code": "public static bool F3(string str)\n{\n    if (str.Length == 0) return true;\n    if (str.Length == 1) return false;\n    if (str[0] != str[1]) return false;\n    return F3(str.Substring(2));\n}",
+        "program": "public static bool F3(string str)\n{\n    if (str.Length == 0) return true;\n    if (str.Length == 1) return false;\n    if (str[0] != str[1]) return false;\n    return F3(str.Substring(2));\n}\n\nstatic void Main()\n{\n    Console.WriteLine(F3(\"aabb\"));\n}",
         "given": "الاستدعاء `F3(\"aabb\")`، ثم طباعة القيمة المُعادة.",
         "out": "True\n",
         "steps": [
@@ -9082,6 +9115,7 @@ const m01: ContentModule = {
        },
        "config": {
         "code": "public static int F2(int[] A, int i)\n{\n    if (i == A.Length - 1) return i;\n    int Index = F2(A, i + 1);\n    if (A[i] >= A[Index]) return i;\n    return Index;\n}",
+        "program": "public static int F2(int[] A, int i)\n{\n    if (i == A.Length - 1) return i;\n    int Index = F2(A, i + 1);\n    if (A[i] >= A[Index]) return i;\n    return Index;\n}\n\nstatic void Main()\n{\n    int[] A = { 4, 9, 2, 9 };\n    Console.WriteLine(F2(A, 0));\n}",
         "given": "المصفوفة `A = {4, 9, 2, 9}`، والاستدعاء `F2(A, 0)`.",
         "out": "1\n",
         "steps": [
@@ -9239,6 +9273,7 @@ const m01: ContentModule = {
         ],
         "trace": {
          "code": "public static int SumEvenDigits(int n)\n{\n    if (n == 0) return 0;\n    if (n % 2 == 0) return n % 10 + SumEvenDigits(n / 10);\n    return SumEvenDigits(n / 10);\n}",
+         "program": "public static int SumEvenDigits(int n)\n{\n    if (n == 0) return 0;\n    if (n % 2 == 0) return n % 10 + SumEvenDigits(n / 10);\n    return SumEvenDigits(n / 10);\n}\n\nstatic void Main()\n{\n    Console.WriteLine(SumEvenDigits(4836));\n}",
          "given": "الاستدعاء `SumEvenDigits(4836)`، ثم طباعة القيمة المُعادة.",
          "out": "18\n",
          "steps": [
@@ -9394,6 +9429,7 @@ const m01: ContentModule = {
         ],
         "trace": {
          "code": "public static bool IsSorted(int[] A, int i)\n{\n    if (i >= A.Length - 1) return true;\n    if (A[i] > A[i + 1]) return false;\n    return IsSorted(A, i + 1);\n}",
+         "program": "public static bool IsSorted(int[] A, int i)\n{\n    if (i >= A.Length - 1) return true;\n    if (A[i] > A[i + 1]) return false;\n    return IsSorted(A, i + 1);\n}\n\nstatic void Main()\n{\n    int[] A = { 2, 5, 5, 9 };\n    Console.WriteLine(IsSorted(A, 0));\n}",
          "given": "المصفوفة `A = {2, 5, 5, 9}`، والاستدعاء `IsSorted(A, 0)`.",
          "out": "True\n",
          "steps": [
@@ -9574,6 +9610,7 @@ const m01: ContentModule = {
         ],
         "trace": {
          "code": "public static string RemoveChar(string str, char ch)\n{\n    if (str == \"\") return \"\";\n    string rest = RemoveChar(str.Substring(1), ch);\n    if (str[0] == ch) return rest;\n    return str[0].ToString() + rest;\n}",
+         "program": "public static string RemoveChar(string str, char ch)\n{\n    if (str == \"\") return \"\";\n    string rest = RemoveChar(str.Substring(1), ch);\n    if (str[0] == ch) return rest;\n    return str[0].ToString() + rest;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(RemoveChar(\"abcab\", 'b'));\n}",
          "given": "الاستدعاء `RemoveChar(\"abcab\", 'b')`، ثم طباعة النص المُعاد.",
          "out": "aca\n",
          "steps": [
@@ -9774,6 +9811,7 @@ const m01: ContentModule = {
         ],
         "trace": {
          "code": "public static int MaxOf(int[] A, int s, int e)\n{\n    if (s == e) return A[s];\n    int m = (s + e) / 2;\n    int m1 = MaxOf(A, s, m);\n    int m2 = MaxOf(A, m + 1, e);\n    if (m1 > m2) return m1;\n    return m2;\n}",
+         "program": "public static int MaxOf(int[] A, int s, int e)\n{\n    if (s == e) return A[s];\n    int m = (s + e) / 2;\n    int m1 = MaxOf(A, s, m);\n    int m2 = MaxOf(A, m + 1, e);\n    if (m1 > m2) return m1;\n    return m2;\n}\n\nstatic void Main()\n{\n    int[] A = { 3, 9, -2, 7 };\n    Console.WriteLine(MaxOf(A, 0, A.Length - 1));\n}",
          "given": "المصفوفة `A = {3, 9, -2, 7}`، والاستدعاء `MaxOf(A, 0, A.Length - 1)`.",
          "out": "9\n",
          "steps": [

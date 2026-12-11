@@ -606,6 +606,7 @@ const m05: ContentModule = {
        },
        "config": {
         "code": "public static void Main()\n{\n    Queue<int> Q = new Queue<int>();\n    Q.Insert(1);\n    Q.Insert(3);\n    Q.Insert(4);\n    Q.Insert(Q.Head()+5);\n    Console.WriteLine(Q.Remove());\n    Console.WriteLine(Q.ToString());\n}",
+        "program": "public static void Main()\n{\n    Queue<int> Q = new Queue<int>();\n    Q.Insert(1);\n    Q.Insert(3);\n    Q.Insert(4);\n    Q.Insert(Q.Head()+5);\n    Console.WriteLine(Q.Remove());\n    Console.WriteLine(Q.ToString());\n}",
         "out": "1\n[3,4,6]\n",
         "steps": [
 {"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
@@ -880,6 +881,7 @@ const m05: ContentModule = {
        },
        "config": {
         "code": "public static int GetSize(Queue<int> Q)\n{\n    int Size = 0;\n    while (!Q.IsEmpty())\n    {\n        Size++;\n        Q.Remove();\n    }\n    return Size;\n}",
+        "program": "public static int GetSize(Queue<int> Q)\n{\n    int Size = 0;\n    while (!Q.IsEmpty())\n    {\n        Size++;\n        Q.Remove();\n    }\n    return Size;\n}\n\npublic static Queue<int> ToQueue(int[] A)\n{\n    Queue<int> Q = new Queue<int>();\n    for (int i = 0; i < A.Length; i++)\n        Q.Insert(A[i]);\n    return Q;\n}\n\nstatic void Main()\n{\n    int[] A = { 2, 4, 6 };\n    Queue<int> Q1 = ToQueue(A);\n    Console.WriteLine(GetSize(Q1));\n    Console.WriteLine(Q1.ToString());\n}",
         "given": "الدور `Q1 = [2,4,6]` (بُني من المصفوفة `{2, 4, 6}`)، والاستدعاء `GetSize(Q1)`.",
         "out": "3\n[]\n",
         "steps": [
@@ -947,6 +949,7 @@ const m05: ContentModule = {
        },
        "config": {
         "code": "public static Queue<int> CopyQueue(Queue<int> Q1)\n{\n    Queue<int> Q2 = new Queue<int>();\n    while (!Q1.IsEmpty())\n        Q2.Insert(Q1.Remove());\n    Queue<int> Q3 = new Queue<int>();\n    while (!Q2.IsEmpty())\n    {\n        Q1.Insert(Q2.Head());\n        Q3.Insert(Q2.Remove());\n    }\n    return Q3;\n}",
+        "program": "public static Queue<int> CopyQueue(Queue<int> Q1)\n{\n    Queue<int> Q2 = new Queue<int>();\n    while (!Q1.IsEmpty())\n        Q2.Insert(Q1.Remove());\n    Queue<int> Q3 = new Queue<int>();\n    while (!Q2.IsEmpty())\n    {\n        Q1.Insert(Q2.Head());\n        Q3.Insert(Q2.Remove());\n    }\n    return Q3;\n}\n\nstatic void Main()\n{\n    Queue<int> Q = new Queue<int>();\n    Q.Insert(2);\n    Q.Insert(4);\n    Q.Insert(6);\n    Queue<int> Copy = CopyQueue(Q);\n    Console.WriteLine(Q.ToString());\n    Console.WriteLine(Copy.ToString());\n}",
         "given": "الدور `Q = [2,4,6]`، والاستدعاء `Queue<int> Copy = CopyQueue(Q);`.",
         "out": "[2,4,6]\n[2,4,6]\n",
         "steps": [
@@ -1316,6 +1319,7 @@ const m05: ContentModule = {
        },
        "config": {
         "code": "public static bool Exists(Queue<int> Q, int Num)\n{\n    Queue<int> Temp = CopyQueue(Q);\n    while (!Temp.IsEmpty())\n    {\n        if (Num == Temp.Remove())\n            return true;\n    }\n    return false;\n}",
+        "program": "public static bool Exists(Queue<int> Q, int Num)\n{\n    Queue<int> Temp = CopyQueue(Q);\n    while (!Temp.IsEmpty())\n    {\n        if (Num == Temp.Remove())\n            return true;\n    }\n    return false;\n}\n\npublic static Queue<int> CopyQueue(Queue<int> Q1)\n{\n    Queue<int> Q2 = new Queue<int>();\n    while (!Q1.IsEmpty())\n        Q2.Insert(Q1.Remove());\n    Queue<int> Q3 = new Queue<int>();\n    while (!Q2.IsEmpty())\n    {\n        Q1.Insert(Q2.Head());\n        Q3.Insert(Q2.Remove());\n    }\n    return Q3;\n}\n\nstatic void Main()\n{\n    Queue<int> Q = new Queue<int>();\n    Q.Insert(9);\n    Q.Insert(4);\n    Q.Insert(7);\n    Console.WriteLine(Exists(Q, 4));\n    Console.WriteLine(Q.ToString());\n}",
         "given": "الدور `Q = [9,4,7]`، والاستدعاء `Exists(Q, 4)`.",
         "out": "True\n[9,4,7]\n",
         "steps": [
@@ -1764,6 +1768,7 @@ const m05: ContentModule = {
        },
        "config": {
         "code": "public class MyQueue<T>\n{\n    private Node<T> First, Last;\n    public MyQueue()\n    {\n        this.First = null;\n        this.Last = null;\n    }\n    public void Insert(T x)\n    {\n        Node<T> Temp = new Node<T>(x);\n        if (First == null)\n        {\n            First = Temp;\n            Last = First;\n        }\n        else\n        {\n            Last.SetNext(Temp);\n            Last = Last.GetNext();\n        }\n    }\n    public T Remove()\n    {\n        T x = this.First.GetValue();\n        this.First = this.First.GetNext();\n        return x;\n    }\n}",
+        "program": "public class Program\n{\n    public class MyQueue<T>\n    {\n        private Node<T> First, Last;\n        public MyQueue()\n        {\n            this.First = null;\n            this.Last = null;\n        }\n        public void Insert(T x)\n        {\n            Node<T> Temp = new Node<T>(x);\n            if (First == null)\n            {\n                First = Temp;\n                Last = First;\n            }\n            else\n            {\n                Last.SetNext(Temp);\n                Last = Last.GetNext();\n            }\n        }\n        public T Remove()\n        {\n            T x = this.First.GetValue();\n            this.First = this.First.GetNext();\n            return x;\n        }\n    }\n\n    static void Main()\n    {\n        MyQueue<int> Q = new MyQueue<int>();\n        Q.Insert(1);\n        Q.Insert(3);\n        Q.Insert(4);\n        Console.WriteLine(Q.Remove());\n    }\n}",
         "given": "الأوامر: `Q.Insert(1);` ثم `Q.Insert(3);` ثم `Q.Insert(4);` ثم `Q.Remove();` على دور فارغ `Q`.",
         "out": "1\n",
         "steps": [
@@ -2140,6 +2145,7 @@ const m05: ContentModule = {
        },
        "config": {
         "code": "public static void ReverseQueue(Queue<int> Q)\n{\n    Stack<int> S = new Stack<int>();\n    while (!Q.IsEmpty())\n        S.Push(Q.Remove());\n    while (!S.IsEmpty())\n        Q.Insert(S.Pop());\n}",
+        "program": "public static void ReverseQueue(Queue<int> Q)\n{\n    Stack<int> S = new Stack<int>();\n    while (!Q.IsEmpty())\n        S.Push(Q.Remove());\n    while (!S.IsEmpty())\n        Q.Insert(S.Pop());\n}\n\nstatic void Main()\n{\n    Queue<int> Q = new Queue<int>();\n    Q.Insert(1);\n    Q.Insert(2);\n    Q.Insert(3);\n    ReverseQueue(Q);\n    Console.WriteLine(Q.ToString());\n}",
         "given": "الدور `Q = [1,2,3]`، والاستدعاء `ReverseQueue(Q)`.",
         "out": "[3,2,1]\n",
         "steps": [
@@ -2474,6 +2480,7 @@ const m05: ContentModule = {
        },
        "config": {
         "code": "public static Queue<char> What(Queue<char> Q)\n{\n    Queue<char> Q1 = new Queue<char>();\n    Stack<char> S1 = new Stack<char>();\n    Queue<char> Q2 = new Queue<char>();\n    Queue<char> retQ = new Queue<char>();\n    char x;\n    while (!Q.IsEmpty())\n    {\n        x = Q.Remove();\n        Q1.Insert(x);\n        Q2.Insert(x);\n        S1.Push(x);\n    }\n    while (!Q2.IsEmpty())\n        Q.Insert(Q2.Remove());\n    while (!Q1.IsEmpty())\n    {\n        retQ.Insert(Q1.Remove());\n        retQ.Insert(S1.Pop());\n    }\n    return retQ;\n}",
+        "program": "public static Queue<char> What(Queue<char> Q)\n{\n    Queue<char> Q1 = new Queue<char>();\n    Stack<char> S1 = new Stack<char>();\n    Queue<char> Q2 = new Queue<char>();\n    Queue<char> retQ = new Queue<char>();\n    char x;\n    while (!Q.IsEmpty())\n    {\n        x = Q.Remove();\n        Q1.Insert(x);\n        Q2.Insert(x);\n        S1.Push(x);\n    }\n    while (!Q2.IsEmpty())\n        Q.Insert(Q2.Remove());\n    while (!Q1.IsEmpty())\n    {\n        retQ.Insert(Q1.Remove());\n        retQ.Insert(S1.Pop());\n    }\n    return retQ;\n}\n\nstatic void Main()\n{\n    Queue<char> Q = new Queue<char>();\n    Q.Insert('e');\n    Q.Insert('d');\n    Q.Insert('c');\n    Q.Insert('b');\n    Q.Insert('a');\n    Queue<char> R = What(Q);\n    Console.WriteLine(R);\n}",
         "given": "الدور `Q = [e,d,c,b,a]`، والاستدعاء `What(Q)`.",
         "out": "[e,a,d,b,c,c,b,d,a,e]\n",
         "steps": [
@@ -2844,6 +2851,7 @@ const m05: ContentModule = {
        },
        "config": {
         "code": "static void Main(string[] args)\n{\n    Queue<int> Q = new Queue<int>();\n    Q.Insert(1); Q.Insert(3); Q.Insert(5);\n    Q.Insert(7); Q.Insert(7); Q.Insert(5);\n    Q.Insert(3); Q.Insert(1);\n    Console.WriteLine(Check(Q));\n}\n\npublic static bool Check(Queue<int> Q)\n{\n    if (Q.IsEmpty()) return false;\n    int L = Size(Q);// تعيد حجم Q\n    if (L % 2 != 0) return false;\n    Stack<int> S = new Stack<int>();\n    for(int i=1; i<=L/2; i++)\n        S.Push(Q.Remove());\n    while (!S.IsEmpty() && !Q.IsEmpty())\n        if (S.Pop() != Q.Remove())\n            return false;\n    if (S.IsEmpty() && Q.IsEmpty())\n        return true;\n    else\n        return false;\n}",
+        "program": "static void Main(string[] args)\n{\n    Queue<int> Q = new Queue<int>();\n    Q.Insert(1); Q.Insert(3); Q.Insert(5);\n    Q.Insert(7); Q.Insert(7); Q.Insert(5);\n    Q.Insert(3); Q.Insert(1);\n    Console.WriteLine(Check(Q));\n}\n\npublic static bool Check(Queue<int> Q)\n{\n    if (Q.IsEmpty()) return false;\n    int L = Size(Q);// تعيد حجم Q\n    if (L % 2 != 0) return false;\n    Stack<int> S = new Stack<int>();\n    for(int i=1; i<=L/2; i++)\n        S.Push(Q.Remove());\n    while (!S.IsEmpty() && !Q.IsEmpty())\n        if (S.Pop() != Q.Remove())\n            return false;\n    if (S.IsEmpty() && Q.IsEmpty())\n        return true;\n    else\n        return false;\n}\n\npublic static int Size(Queue<int> Q)\n{\n    Queue<int> Temp = CopyQueue(Q);\n    int Size = 0;\n    while (!Temp.IsEmpty())\n    {\n        Size++;\n        Temp.Remove();\n    }\n    return Size;\n}\npublic static Queue<int> CopyQueue(Queue<int> Q1)\n{\n    Queue<int> Q2 = new Queue<int>();\n    while (!Q1.IsEmpty())\n        Q2.Insert(Q1.Remove());\n    Queue<int> Q3 = new Queue<int>();\n    while (!Q2.IsEmpty())\n    {\n        Q1.Insert(Q2.Head());\n        Q3.Insert(Q2.Remove());\n    }\n    return Q3;\n}",
         "out": "True\n",
         "steps": [
 {"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
@@ -3186,6 +3194,7 @@ const m05: ContentModule = {
        },
        "config": {
         "code": "public static void Main()\n{\n    Queue<Customer> Q = new Queue<Customer>();\n    Q.Insert(new Customer(\"Sami\", 5));\n    Q.Insert(new Customer(\"Laila\", 2));\n    Q.Insert(new Customer(\"Ahmad\", 8));\n    Customer c = Q.Remove();\n    Console.WriteLine(c.GetName() + \" pays for \" + c.GetItems() + \" items\");\n    Console.WriteLine(Names(Q));\n}",
+        "program": "public class Program\n{\n    public static void Main()\n    {\n        Queue<Customer> Q = new Queue<Customer>();\n        Q.Insert(new Customer(\"Sami\", 5));\n        Q.Insert(new Customer(\"Laila\", 2));\n        Q.Insert(new Customer(\"Ahmad\", 8));\n        Customer c = Q.Remove();\n        Console.WriteLine(c.GetName() + \" pays for \" + c.GetItems() + \" items\");\n        Console.WriteLine(Names(Q));\n    }\n\n    public class Customer\n    {\n        private string Name;\n        private int Items;\n        public Customer(string Name, int Items)\n        {\n            this.Name = Name;\n            this.Items = Items;\n        }\n        public string GetName() { return Name; }\n        public int GetItems() { return Items; }\n    }\n    public static string Names(Queue<Customer> Q)\n    {\n        Queue<Customer> T = new Queue<Customer>();\n        string s = \"[\";\n        while (!Q.IsEmpty())\n        {\n            Customer c = Q.Remove();\n            s += c.GetName();\n            if (!Q.IsEmpty()) s += \",\";\n            T.Insert(c);\n        }\n        while (!T.IsEmpty())\n            Q.Insert(T.Remove());\n        return s + \"]\";\n    }\n}",
         "out": "Sami pays for 5 items\n[Laila,Ahmad]\n",
         "steps": [
 {"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
@@ -3386,6 +3395,7 @@ const m05: ContentModule = {
        },
        "config": {
         "code": "public static Customer ExpressCashier(Queue<Customer> Q)\n{\n    if (Q.IsEmpty()) return null;\n    Queue<Customer> Temp = new Queue<Customer>();\n    Customer Min = Q.Head();\n    Customer c;\n    // (1) everyone moves to Temp; remember who has the fewest items\n    while (!Q.IsEmpty())\n    {\n        c = Q.Remove();\n        if (c.GetItems() < Min.GetItems())\n            Min = c;\n        Temp.Insert(c);\n    }\n    // (2) everyone returns to Q, except Min\n    while (!Temp.IsEmpty())\n    {\n        c = Temp.Remove();\n        if (c != Min)\n            Q.Insert(c);\n    }\n    return Min;\n}",
+        "program": "public class Program\n{\n    public static Customer ExpressCashier(Queue<Customer> Q)\n    {\n        if (Q.IsEmpty()) return null;\n        Queue<Customer> Temp = new Queue<Customer>();\n        Customer Min = Q.Head();\n        Customer c;\n        // (1) everyone moves to Temp; remember who has the fewest items\n        while (!Q.IsEmpty())\n        {\n            c = Q.Remove();\n            if (c.GetItems() < Min.GetItems())\n                Min = c;\n            Temp.Insert(c);\n        }\n        // (2) everyone returns to Q, except Min\n        while (!Temp.IsEmpty())\n        {\n            c = Temp.Remove();\n            if (c != Min)\n                Q.Insert(c);\n        }\n        return Min;\n    }\n\n    public class Customer\n    {\n        private string Name;\n        private int Items;\n        public Customer(string Name, int Items)\n        {\n            this.Name = Name;\n            this.Items = Items;\n        }\n        public string GetName() { return Name; }\n        public int GetItems() { return Items; }\n    }\n    public static string Names(Queue<Customer> Q)\n    {\n        Queue<Customer> T = new Queue<Customer>();\n        string s = \"[\";\n        while (!Q.IsEmpty())\n        {\n            Customer c = Q.Remove();\n            s += c.GetName();\n            if (!Q.IsEmpty()) s += \",\";\n            T.Insert(c);\n        }\n        while (!T.IsEmpty())\n            Q.Insert(T.Remove());\n        return s + \"]\";\n    }\n\n    static void Main()\n    {\n        Queue<Customer> Q = new Queue<Customer>();\n        Q.Insert(new Customer(\"Sami\", 5));\n        Q.Insert(new Customer(\"Laila\", 2));\n        Q.Insert(new Customer(\"Ahmad\", 8));\n        Q.Insert(new Customer(\"Huda\", 2));\n        Customer Fast = ExpressCashier(Q);\n        Console.WriteLine(Fast.GetName());\n        Console.WriteLine(Names(Q));\n    }\n}",
         "given": "الدور `Q` من الرأس: `(Sami, 5)` ثم `(Laila, 2)` ثم `(Ahmad, 8)` ثم `(Huda, 2)` (الاسم، عدد المشتريات)، والاستدعاء `ExpressCashier(Q)`.",
         "out": "Laila\n[Sami,Ahmad,Huda]\n",
         "steps": [
@@ -3816,6 +3826,7 @@ const m05: ContentModule = {
        },
        "config": {
         "code": "public static void Main(string[] args)\n{\n    Queue<char> q = new Queue<char>();\n    q.Insert('a');\n    q.Insert('b');\n    q.Insert('c');\n    q.Insert('d');\n    q.Remove();\n    q.Insert('e');\n    Console.WriteLine(q);\n}",
+        "program": "public static void Main(string[] args)\n{\n    Queue<char> q = new Queue<char>();\n    q.Insert('a');\n    q.Insert('b');\n    q.Insert('c');\n    q.Insert('d');\n    q.Remove();\n    q.Insert('e');\n    Console.WriteLine(q);\n}",
         "out": "[b,c,d,e]\n",
         "steps": [
 {"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
@@ -3906,6 +3917,7 @@ const m05: ContentModule = {
        },
        "config": {
         "code": "static void Main(string[] args)\n{\n    Queue<int> q = new Queue<int>();\n    for (int k = 1; k <= 10; k++)\n    {\n        if (k % 2 == 0)\n            q.Insert(k * 10);\n        else\n            q.Insert((int)Math.Pow(k, 2));\n    }\n    Console.WriteLine(q);\n}",
+        "program": "static void Main(string[] args)\n{\n    Queue<int> q = new Queue<int>();\n    for (int k = 1; k <= 10; k++)\n    {\n        if (k % 2 == 0)\n            q.Insert(k * 10);\n        else\n            q.Insert((int)Math.Pow(k, 2));\n    }\n    Console.WriteLine(q);\n}",
         "out": "[1,20,9,40,25,60,49,80,81,100]\n",
         "steps": [
 {"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
@@ -4064,6 +4076,7 @@ const m05: ContentModule = {
        },
        "config": {
         "code": "public static int Pineapple(Queue<int> q)\n{\n    int x, sod = 0;\n    Queue<int> temp = new Queue<int>();\n    while (!q.IsEmpty())\n    {\n        x = q.Remove();\n        temp.Insert(x);\n        sod = sod + x;\n    }\n    while (!temp.IsEmpty())\n        q.Insert(temp.Remove());\n    return sod;\n}",
+        "program": "public static int Pineapple(Queue<int> q)\n{\n    int x, sod = 0;\n    Queue<int> temp = new Queue<int>();\n    while (!q.IsEmpty())\n    {\n        x = q.Remove();\n        temp.Insert(x);\n        sod = sod + x;\n    }\n    while (!temp.IsEmpty())\n        q.Insert(temp.Remove());\n    return sod;\n}\n\nstatic void Main()\n{\n    Queue<int> q = new Queue<int>();\n    q.Insert(11);\n    q.Insert(3);\n    q.Insert(5);\n    q.Insert(7);\n    q.Insert(2);\n    Console.WriteLine(Pineapple(q));\n    Console.WriteLine(q);\n}",
         "given": "الدور `q = [11,3,5,7,2]`، والاستدعاء `Pineapple(q)`.",
         "out": "28\n[11,3,5,7,2]\n",
         "steps": [
@@ -4203,6 +4216,7 @@ const m05: ContentModule = {
        },
        "config": {
         "code": "public static int Cherry(Queue<int> q, int num)\n{\n    int count = 0;\n    Queue<int> temp = new Queue<int>();\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        if (x != num)\n            temp.Insert(x);\n        else\n            count++;\n    }\n    while (!temp.IsEmpty())\n        q.Insert(temp.Remove());\n    return count;\n}",
+        "program": "public static int Cherry(Queue<int> q, int num)\n{\n    int count = 0;\n    Queue<int> temp = new Queue<int>();\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        if (x != num)\n            temp.Insert(x);\n        else\n            count++;\n    }\n    while (!temp.IsEmpty())\n        q.Insert(temp.Remove());\n    return count;\n}\n\nstatic void Main()\n{\n    Queue<int> q = new Queue<int>();\n    q.Insert(4);\n    q.Insert(7);\n    q.Insert(4);\n    q.Insert(2);\n    q.Insert(4);\n    q.Insert(9);\n    int r = Cherry(q, 4);\n    Console.WriteLine(r);\n    Console.WriteLine(q);\n}",
         "given": "الدور `q = [4,7,4,2,4,9]`، والاستدعاء `Cherry(q, 4)`.",
         "out": "3\n[7,2,9]\n",
         "steps": [
@@ -4387,6 +4401,7 @@ const m05: ContentModule = {
        },
        "config": {
         "code": "public static Queue<int> Watermelon(Queue<int> q1, Queue<int> q2)\n{\n    Queue<int> res = new Queue<int>();\n    while (!q1.IsEmpty() && !q2.IsEmpty())\n    {\n        if (q1.Head() < q2.Head())\n            res.Insert(q1.Remove());\n        else\n            res.Insert(q2.Remove());\n    }\n    while (!q1.IsEmpty())\n        res.Insert(q1.Remove());\n    while (!q2.IsEmpty())\n        res.Insert(q2.Remove());\n    return res;\n}",
+        "program": "public static Queue<int> Watermelon(Queue<int> q1, Queue<int> q2)\n{\n    Queue<int> res = new Queue<int>();\n    while (!q1.IsEmpty() && !q2.IsEmpty())\n    {\n        if (q1.Head() < q2.Head())\n            res.Insert(q1.Remove());\n        else\n            res.Insert(q2.Remove());\n    }\n    while (!q1.IsEmpty())\n        res.Insert(q1.Remove());\n    while (!q2.IsEmpty())\n        res.Insert(q2.Remove());\n    return res;\n}\n\nstatic void Main()\n{\n    Queue<int> q1 = new Queue<int>();\n    q1.Insert(1);\n    q1.Insert(4);\n    q1.Insert(6);\n    Queue<int> q2 = new Queue<int>();\n    q2.Insert(2);\n    q2.Insert(3);\n    q2.Insert(7);\n    q2.Insert(9);\n    Console.WriteLine(Watermelon(q1, q2));\n}",
         "given": "الدوران `q1 = [1,4,6]` و `q2 = [2,3,7,9]`، والاستدعاء `Watermelon(q1, q2)`.",
         "out": "[1,2,3,4,6,7,9]\n",
         "steps": [
@@ -4627,6 +4642,7 @@ const m05: ContentModule = {
        "config": {
         "trace": {
          "code": "public static void Main(string[] args)\n{\n    Queue<int> q = new Queue<int>();\n    q.Insert(4);\n    q.Insert(9);\n    q.Insert(q.Head() + q.Remove());\n    q.Insert(q.Head() * 2);\n    q.Remove();\n    Console.WriteLine(q);\n}",
+         "program": "public static void Main(string[] args)\n{\n    Queue<int> q = new Queue<int>();\n    q.Insert(4);\n    q.Insert(9);\n    q.Insert(q.Head() + q.Remove());\n    q.Insert(q.Head() * 2);\n    q.Remove();\n    Console.WriteLine(q);\n}",
          "out": "[8,18]\n",
          "steps": [
 {"l":1,"n":"يبدأ البرنامج من العملية `Main`.","o":0,"f":[{"name":"Main","vars":[]}],"h":[]},
@@ -4911,6 +4927,7 @@ const m05: ContentModule = {
        "config": {
         "trace": {
          "code": "public static void Grapes(Queue<string> q)\n{\n    int x;\n    Queue<string> a = new Queue<string>();\n    Queue<string> b = new Queue<string>();\n    while (!q.IsEmpty())\n    {\n        x = q.Head().Length;\n        if (x > 5)\n            a.Insert(q.Remove());\n        else\n            b.Insert(q.Remove());\n    }\n    Console.WriteLine(b);\n}",
+         "program": "public static void Grapes(Queue<string> q)\n{\n    int x;\n    Queue<string> a = new Queue<string>();\n    Queue<string> b = new Queue<string>();\n    while (!q.IsEmpty())\n    {\n        x = q.Head().Length;\n        if (x > 5)\n            a.Insert(q.Remove());\n        else\n            b.Insert(q.Remove());\n    }\n    Console.WriteLine(b);\n}\n\nstatic void Main()\n{\n    Queue<string> q = new Queue<string>();\n    q.Insert(\"I\");\n    q.Insert(\"important\");\n    q.Insert(\"love\");\n    q.Insert(\"to\");\n    q.Insert(\"encyclopedia\");\n    q.Insert(\"sing\");\n    Grapes(q);\n}",
          "given": "الدور `q = [I,important,love,to,encyclopedia,sing]`، والاستدعاء `Grapes(q)`.",
          "out": "[I,love,to,sing]\n",
          "steps": [
@@ -5108,6 +5125,7 @@ const m05: ContentModule = {
        "config": {
         "trace": {
          "code": "public static void Peach(Queue<int> q1)\n{\n    Queue<int> q2 = new Queue<int>();\n    int x, y;\n    while (!q1.IsEmpty())\n    {\n        x = q1.Remove();\n        if (!q1.IsEmpty())\n        {\n            y = q1.Remove();\n            q2.Insert(y);\n        }\n        else\n            q2.Insert(x);\n        q2.Insert(x);\n    }\n    Console.WriteLine(\"q2=\" + q2);\n}",
+         "program": "public static void Peach(Queue<int> q1)\n{\n    Queue<int> q2 = new Queue<int>();\n    int x, y;\n    while (!q1.IsEmpty())\n    {\n        x = q1.Remove();\n        if (!q1.IsEmpty())\n        {\n            y = q1.Remove();\n            q2.Insert(y);\n        }\n        else\n            q2.Insert(x);\n        q2.Insert(x);\n    }\n    Console.WriteLine(\"q2=\" + q2);\n}\n\nstatic void Main()\n{\n    Queue<int> q1 = new Queue<int>();\n    q1.Insert(8);\n    q1.Insert(2);\n    q1.Insert(1);\n    q1.Insert(7);\n    q1.Insert(3);\n    q1.Insert(5);\n    Peach(q1);\n}",
          "given": "الدور `q1 = [8,2,1,7,3,5]`، والاستدعاء `Peach(q1)`.",
          "out": "q2=[2,8,7,1,5,3]\n",
          "steps": [
@@ -5327,6 +5345,7 @@ const m05: ContentModule = {
        "config": {
         "trace": {
          "code": "public static void Banana(Queue<int> q)\n{\n    Queue<int> temp = new Queue<int>();\n    int max = q.Head();\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        if (x > max)\n            max = x;\n        temp.Insert(x);\n    }\n    while (!temp.IsEmpty())\n    {\n        int x = temp.Remove();\n        if (x != max)\n            q.Insert(x);\n    }\n    q.Insert(max);\n}",
+         "program": "public static void Banana(Queue<int> q)\n{\n    Queue<int> temp = new Queue<int>();\n    int max = q.Head();\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        if (x > max)\n            max = x;\n        temp.Insert(x);\n    }\n    while (!temp.IsEmpty())\n    {\n        int x = temp.Remove();\n        if (x != max)\n            q.Insert(x);\n    }\n    q.Insert(max);\n}\n\nstatic void Main()\n{\n    Queue<int> q = new Queue<int>();\n    q.Insert(6);\n    q.Insert(9);\n    q.Insert(3);\n    q.Insert(9);\n    q.Insert(1);\n    Banana(q);\n    Console.WriteLine(q);\n}",
          "given": "الدور `q = [6,9,3,9,1]`، والاستدعاء `Banana(q)`.",
          "out": "[6,3,1,9]\n",
          "steps": [
@@ -5664,6 +5683,7 @@ const m05: ContentModule = {
        "config": {
         "trace": {
          "code": "public static int Strawberry(Queue<int> q, int k)\n{\n    int last = 0;\n    while (!q.IsEmpty())\n    {\n        for (int i = 1; i < k; i++)\n            q.Insert(q.Remove());\n        last = q.Remove();\n        Console.Write(last + \" \");\n    }\n    return last;\n}",
+         "program": "public static int Strawberry(Queue<int> q, int k)\n{\n    int last = 0;\n    while (!q.IsEmpty())\n    {\n        for (int i = 1; i < k; i++)\n            q.Insert(q.Remove());\n        last = q.Remove();\n        Console.Write(last + \" \");\n    }\n    return last;\n}\n\nstatic void Main()\n{\n    Queue<int> q = new Queue<int>();\n    q.Insert(1);\n    q.Insert(2);\n    q.Insert(3);\n    q.Insert(4);\n    q.Insert(5);\n    q.Insert(6);\n    int r = Strawberry(q, 3);\n    Console.Write(\"r=\" + r);\n}",
          "given": "الدور `q = [1,2,3,4,5,6]`، والاستدعاء `Strawberry(q, 3)`.",
          "out": "3 6 4 2 5 1 r=1",
          "steps": [
@@ -5949,6 +5969,7 @@ const m05: ContentModule = {
        },
        "config": {
         "code": "public static int SumOdd(Queue<int> q)\n{\n    int sum = 0;\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        if (x % 2 != 0)\n            sum = sum + x;\n    }\n    return sum;\n}",
+        "program": "public static int SumOdd(Queue<int> q)\n{\n    int sum = 0;\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        if (x % 2 != 0)\n            sum = sum + x;\n    }\n    return sum;\n}\n\nstatic void Main()\n{\n    Queue<int> q = new Queue<int>();\n    q.Insert(7);\n    q.Insert(4);\n    q.Insert(9);\n    q.Insert(2);\n    q.Insert(5);\n    q.Insert(8);\n    Console.WriteLine(SumOdd(q));\n    Console.WriteLine(q);\n}",
         "given": "الدور `q = [7,4,9,2,5,8]`، والاستدعاء `SumOdd(q)`.",
         "out": "21\n[]\n",
         "steps": [
@@ -6115,6 +6136,7 @@ const m05: ContentModule = {
        },
        "config": {
         "code": "public static int GetMax(Queue<int> Q)\n{\n    Queue<int> Temp = CopyQueue(Q);\n    int Max = Temp.Remove();\n    while (!Temp.IsEmpty())\n    {\n        int x = Temp.Remove();\n        if (x > Max)\n            Max = x;\n    }\n    return Max;\n}",
+        "program": "public static int GetMax(Queue<int> Q)\n{\n    Queue<int> Temp = CopyQueue(Q);\n    int Max = Temp.Remove();\n    while (!Temp.IsEmpty())\n    {\n        int x = Temp.Remove();\n        if (x > Max)\n            Max = x;\n    }\n    return Max;\n}\n\npublic static Queue<int> CopyQueue(Queue<int> Q1)\n{\n    Queue<int> Q2 = new Queue<int>();\n    while (!Q1.IsEmpty())\n        Q2.Insert(Q1.Remove());\n    Queue<int> Q3 = new Queue<int>();\n    while (!Q2.IsEmpty())\n    {\n        Q1.Insert(Q2.Head());\n        Q3.Insert(Q2.Remove());\n    }\n    return Q3;\n}\n\nstatic void Main()\n{\n    Queue<int> Q = new Queue<int>();\n    Q.Insert(12);\n    Q.Insert(6);\n    Q.Insert(37);\n    Q.Insert(2);\n    Q.Insert(23);\n    Console.WriteLine(GetMax(Q));\n    Console.WriteLine(Q);\n}",
         "given": "الدور `Q = [12,6,37,2,23]`، والاستدعاء `GetMax(Q)`.",
         "out": "37\n[12,6,37,2,23]\n",
         "steps": [
@@ -6353,6 +6375,7 @@ const m05: ContentModule = {
        },
        "config": {
         "code": "public static bool IsSorted(Queue<int> q)\n{\n    Queue<int> temp = new Queue<int>();\n    bool sorted = true;\n    int prev = q.Head();\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        if (x < prev)\n            sorted = false;\n        prev = x;\n        temp.Insert(x);\n    }\n    while (!temp.IsEmpty())\n        q.Insert(temp.Remove());\n    return sorted;\n}",
+        "program": "public static bool IsSorted(Queue<int> q)\n{\n    Queue<int> temp = new Queue<int>();\n    bool sorted = true;\n    int prev = q.Head();\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        if (x < prev)\n            sorted = false;\n        prev = x;\n        temp.Insert(x);\n    }\n    while (!temp.IsEmpty())\n        q.Insert(temp.Remove());\n    return sorted;\n}\n\nstatic void Main()\n{\n    Queue<int> q = new Queue<int>();\n    q.Insert(2);\n    q.Insert(5);\n    q.Insert(3);\n    q.Insert(8);\n    Console.WriteLine(IsSorted(q));\n    Console.WriteLine(q);\n}",
         "given": "الدور `q = [2,5,3,8]`، والاستدعاء `IsSorted(q)`.",
         "out": "False\n[2,5,3,8]\n",
         "steps": [
@@ -6697,6 +6720,7 @@ const m05: ContentModule = {
        },
        "config": {
         "code": "public static Queue<Student> Passed(Queue<Student> q)\n{\n    Queue<Student> temp = new Queue<Student>();\n    Queue<Student> res = new Queue<Student>();\n    while (!q.IsEmpty())\n    {\n        Student s = q.Remove();\n        temp.Insert(s);\n        if (s.GetGrade() >= 55)\n            res.Insert(s);\n    }\n    while (!temp.IsEmpty())\n        q.Insert(temp.Remove());\n    return res;\n}",
+        "program": "public class Program\n{\n    public static Queue<Student> Passed(Queue<Student> q)\n    {\n        Queue<Student> temp = new Queue<Student>();\n        Queue<Student> res = new Queue<Student>();\n        while (!q.IsEmpty())\n        {\n            Student s = q.Remove();\n            temp.Insert(s);\n            if (s.GetGrade() >= 55)\n                res.Insert(s);\n        }\n        while (!temp.IsEmpty())\n            q.Insert(temp.Remove());\n        return res;\n    }\n\n    public class Student\n    {\n        private string name;\n        private int grade;\n        public Student(string name, int grade)\n        {\n            this.name = name;\n            this.grade = grade;\n        }\n        public string GetName() { return name; }\n        public int GetGrade() { return grade; }\n    }\n\n    static void Main()\n    {\n        Queue<Student> q = new Queue<Student>();\n        q.Insert(new Student(\"Rami\", 72));\n        q.Insert(new Student(\"Sana\", 40));\n        q.Insert(new Student(\"Adam\", 91));\n        q.Insert(new Student(\"Lina\", 55));\n        q.Insert(new Student(\"Omar\", 30));\n        Queue<Student> res = Passed(q);\n        while (!res.IsEmpty())\n            Console.WriteLine(res.Remove().GetName());\n    }\n}",
         "given": "الدور `q` من الرأس: `(Rami, 72)` ثم `(Sana, 40)` ثم `(Adam, 91)` ثم `(Lina, 55)` ثم `(Omar, 30)`، والاستدعاء `Passed(q)`.",
         "out": "Rami\nAdam\nLina\n",
         "steps": [
@@ -6866,6 +6890,7 @@ const m05: ContentModule = {
        },
        "config": {
         "code": "public static bool IsSymmetric(Queue<int> q)\n{\n    Queue<int> temp = new Queue<int>();\n    Stack<int> s = new Stack<int>();\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        temp.Insert(x);\n        s.Push(x);\n    }\n    bool sym = true;\n    while (!temp.IsEmpty())\n    {\n        int x = temp.Remove();\n        if (x != s.Pop())\n            sym = false;\n        q.Insert(x);\n    }\n    return sym;\n}",
+        "program": "public static bool IsSymmetric(Queue<int> q)\n{\n    Queue<int> temp = new Queue<int>();\n    Stack<int> s = new Stack<int>();\n    while (!q.IsEmpty())\n    {\n        int x = q.Remove();\n        temp.Insert(x);\n        s.Push(x);\n    }\n    bool sym = true;\n    while (!temp.IsEmpty())\n    {\n        int x = temp.Remove();\n        if (x != s.Pop())\n            sym = false;\n        q.Insert(x);\n    }\n    return sym;\n}\n\nstatic void Main()\n{\n    Queue<int> q = new Queue<int>();\n    q.Insert(5);\n    q.Insert(6);\n    q.Insert(4);\n    q.Insert(6);\n    q.Insert(5);\n    Console.WriteLine(IsSymmetric(q));\n    Console.WriteLine(q);\n}",
         "given": "الدور `q = [5,6,4,6,5]`، والاستدعاء `IsSymmetric(q)`.",
         "out": "True\n[5,6,4,6,5]\n",
         "steps": [
@@ -7161,6 +7186,7 @@ const m05: ContentModule = {
         ],
         "trace": {
          "code": "public static bool Check(Queue<int> Q)\n{\n    if (Q.IsEmpty())\n        return false;\n    Queue<int> Temp = CopyQueue(Q);\n    int First = Temp.Remove();\n    int Sum = 0;\n    while (!Temp.IsEmpty())\n        Sum += Temp.Remove();\n    return First == Sum;\n}",
+         "program": "public static bool Check(Queue<int> Q)\n{\n    if (Q.IsEmpty())\n        return false;\n    Queue<int> Temp = CopyQueue(Q);\n    int First = Temp.Remove();\n    int Sum = 0;\n    while (!Temp.IsEmpty())\n        Sum += Temp.Remove();\n    return First == Sum;\n}\n\npublic static Queue<int> CopyQueue(Queue<int> Q1)\n{\n    Queue<int> Q2 = new Queue<int>();\n    while (!Q1.IsEmpty())\n        Q2.Insert(Q1.Remove());\n    Queue<int> Q3 = new Queue<int>();\n    while (!Q2.IsEmpty())\n    {\n        Q1.Insert(Q2.Head());\n        Q3.Insert(Q2.Remove());\n    }\n    return Q3;\n}\n\nstatic void Main()\n{\n    Queue<int> Q = new Queue<int>();\n    Q.Insert(10);\n    Q.Insert(3);\n    Q.Insert(5);\n    Q.Insert(2);\n    Console.WriteLine(Check(Q));\n    Console.WriteLine(Q);\n}",
          "given": "الدور `Q = [10,3,5,2]`، والاستدعاء `Check(Q)`.",
          "out": "True\n[10,3,5,2]\n",
          "steps": [
@@ -7378,6 +7404,7 @@ const m05: ContentModule = {
         ],
         "trace": {
          "code": "public static void InsertSorted(Queue<int> q, int x)\n{\n    Queue<int> temp = new Queue<int>();\n    while (!q.IsEmpty() && q.Head() < x)\n        temp.Insert(q.Remove());\n    temp.Insert(x);\n    while (!q.IsEmpty())\n        temp.Insert(q.Remove());\n    while (!temp.IsEmpty())\n        q.Insert(temp.Remove());\n}",
+         "program": "public static void InsertSorted(Queue<int> q, int x)\n{\n    Queue<int> temp = new Queue<int>();\n    while (!q.IsEmpty() && q.Head() < x)\n        temp.Insert(q.Remove());\n    temp.Insert(x);\n    while (!q.IsEmpty())\n        temp.Insert(q.Remove());\n    while (!temp.IsEmpty())\n        q.Insert(temp.Remove());\n}\n\nstatic void Main()\n{\n    Queue<int> q = new Queue<int>();\n    q.Insert(2);\n    q.Insert(5);\n    q.Insert(8);\n    q.Insert(11);\n    InsertSorted(q, 7);\n    Console.WriteLine(q);\n}",
          "given": "الدور `q = [2,5,8,11]`، والاستدعاء `InsertSorted(q, 7)`.",
          "out": "[2,5,7,8,11]\n",
          "steps": [
@@ -7612,6 +7639,7 @@ const m05: ContentModule = {
         ],
         "trace": {
          "code": "public static bool Check(Queue<int> Q, int k)\n{\n    Queue<int> Temp = CopyQueue(Q);\n    while (!Temp.IsEmpty())\n    {\n        int First = Temp.Remove();\n        int Sum = 0;\n        for (int i = 1; i < k; i++)\n            Sum += Temp.Remove();\n        if (First != Sum)\n            return false;\n    }\n    return true;\n}",
+         "program": "public static bool Check(Queue<int> Q, int k)\n{\n    Queue<int> Temp = CopyQueue(Q);\n    while (!Temp.IsEmpty())\n    {\n        int First = Temp.Remove();\n        int Sum = 0;\n        for (int i = 1; i < k; i++)\n            Sum += Temp.Remove();\n        if (First != Sum)\n            return false;\n    }\n    return true;\n}\n\npublic static Queue<int> CopyQueue(Queue<int> Q1)\n{\n    Queue<int> Q2 = new Queue<int>();\n    while (!Q1.IsEmpty())\n        Q2.Insert(Q1.Remove());\n    Queue<int> Q3 = new Queue<int>();\n    while (!Q2.IsEmpty())\n    {\n        Q1.Insert(Q2.Head());\n        Q3.Insert(Q2.Remove());\n    }\n    return Q3;\n}\n\nstatic void Main()\n{\n    Queue<int> Q = new Queue<int>();\n    Q.Insert(15);\n    Q.Insert(5);\n    Q.Insert(10);\n    Q.Insert(12);\n    Q.Insert(4);\n    Q.Insert(8);\n    Console.WriteLine(Check(Q, 3));\n    Console.WriteLine(Q);\n}",
          "given": "الدور `Q = [15,5,10,12,4,8]`، والاستدعاء `Check(Q, 3)`.",
          "out": "True\n[15,5,10,12,4,8]\n",
          "steps": [
@@ -7986,6 +8014,7 @@ const m05: ContentModule = {
         ],
         "trace": {
          "code": "public static bool IsCircular(Queue<char> Q1, Queue<char> Q2)\n{\n    int n = Size(Q1);\n    if (n != Size(Q2))\n        return false;\n    bool found = false;\n    for (int i = 0; i < n; i++)\n    {\n        if (SameOrder(Q1, Q2, n))\n            found = true;\n        Q1.Insert(Q1.Remove());\n    }\n    return found;\n}",
+         "program": "public static bool IsCircular(Queue<char> Q1, Queue<char> Q2)\n{\n    int n = Size(Q1);\n    if (n != Size(Q2))\n        return false;\n    bool found = false;\n    for (int i = 0; i < n; i++)\n    {\n        if (SameOrder(Q1, Q2, n))\n            found = true;\n        Q1.Insert(Q1.Remove());\n    }\n    return found;\n}\n\npublic static int Size(Queue<char> Q)\n{\n    Queue<char> Temp = new Queue<char>();\n    int n = 0;\n    while (!Q.IsEmpty())\n    {\n        Temp.Insert(Q.Remove());\n        n++;\n    }\n    while (!Temp.IsEmpty())\n        Q.Insert(Temp.Remove());\n    return n;\n}\npublic static bool SameOrder(Queue<char> Q1, Queue<char> Q2, int n)\n{\n    bool same = true;\n    for (int i = 0; i < n; i++)\n    {\n        if (Q1.Head() != Q2.Head())\n            same = false;\n        Q1.Insert(Q1.Remove());\n        Q2.Insert(Q2.Remove());\n    }\n    return same;\n}\n\nstatic void Main()\n{\n    Queue<char> Q1 = new Queue<char>();\n    Q1.Insert('A');\n    Q1.Insert('B');\n    Q1.Insert('C');\n    Q1.Insert('D');\n    Queue<char> Q2 = new Queue<char>();\n    Q2.Insert('C');\n    Q2.Insert('D');\n    Q2.Insert('A');\n    Q2.Insert('B');\n    Console.WriteLine(IsCircular(Q1, Q2));\n    Console.WriteLine(Q1);\n}",
          "given": "الدوران `Q1 = [A,B,C,D]` و `Q2 = [C,D,A,B]`، والاستدعاء `IsCircular(Q1, Q2)`. العمليتان المساعدتان تعملان دون خطوات خاصة بهما.",
          "out": "True\n[A,B,C,D]\n",
          "steps": [

@@ -8,20 +8,25 @@
 //     to the program's output;
 //   • an exercise proven with a program states that program's real output: a short answer equals it, a multiple-choice key
 //     contains it; «how many times does this statement run» equals the number of trace steps on that statement.
+//   • CS-B2 (docs/enterprise-csharp-simulator-to-editor-csb.md §9): the program «افتح في محرر C#» opens for a trace (`program`: the shown
+//     code, the hidden helpers, the driver as Main) is the text the real compiler ran AS THE LAB WOULD COMPILE IT (proofs.json →
+//     `editor`, bound to the text by sha256), and it printed what the trace shows.
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "fs";
 import { fileURLToPath } from "url";
 // @ts-expect-error — plain ESM authoring tools, untyped on purpose.
 import { buildCourse } from "../build-ds-course.mjs";
 // @ts-expect-error — plain ESM authoring tools, untyped on purpose.
-import { execute, bare } from "./dsl.mjs";
+import { execute, bare, editorSource, onlyTypes } from "./dsl.mjs";
+// @ts-expect-error — plain ESM authoring tools, untyped on purpose.
+import { inLab, editorSha } from "./prove-dotnet.mjs";
 import { readDsTrace } from "../../src/learning/activities/ds";
 
 type Prog = { id: string; code: string; lib: string | null; driver: string | null; stdin: string; shownLines: number; allowError: boolean };
 type Run = { out: string; error: string | null; steps: { line: number; out: string }[] };
 type Raw = { unit: number; pageId: string; block: Record<string, unknown> & { id: string; type: string; _prog?: Prog; _out?: string; _prove?: { type: "output" | "count"; prog: Prog; out?: string; loose?: boolean; line?: string; count?: number } } };
 const { raw } = buildCourse() as { raw: Raw[] };
-const proofs = JSON.parse(readFileSync(fileURLToPath(new URL("./proofs.json", import.meta.url)), "utf8")) as { compiler: string; programs: Record<string, { out: string; error?: string }> };
+const proofs = JSON.parse(readFileSync(fileURLToPath(new URL("./proofs.json", import.meta.url)), "utf8")) as { compiler: string; programs: Record<string, { out: string; error?: string }>; editor: Record<string, { sha: string; out: string; error?: string }> };
 const run = (p: Prog) => execute(p, 2000) as Run;
 const head = (p: Prog) => p.code.split("\n")[0];
 
@@ -94,4 +99,77 @@ describe("every exercise proven with a program states that program's real output
       }
     });
   }
+});
+
+describe("CS-B2 — the program a trace opens in the C# editor is compiled and run by the real compiler, as the lab compiles it", () => {
+  const traced = new Map<string, Prog>();
+  for (const r of traces) traced.set(r.block._prog!.id, r.block._prog!);
+  const lab = readFileSync(fileURLToPath(new URL("../../tools/csharp-lab/Lab.cs", import.meta.url)), "utf8");
+  const worker = readFileSync(fileURLToPath(new URL("../../runner/workers/csharp/GlobalUsings.cs", import.meta.url)), "utf8");
+  const text = (s: string) => s.replace(/\s+/g, "");
+
+  it("the record holds exactly the traced programs (none missing, none stale): 220", () => {
+    expect(Object.keys(proofs.editor).sort()).toEqual([...traced.keys()].sort());
+    expect(traced.size).toBe(220);
+    expect(traces).toHaveLength(220);
+  });
+
+  it("the proof wraps a program as the lab does, and compiles it with the usings the lab uses", () => {
+    expect(/const string WrapPrefix = "([^"]*)";/.exec(lab)?.[1]).toBe("public class Program { ");
+    expect(/DeclaresClass = new Regex\(@"([^"]*)"/.exec(lab)?.[1]).toBe("\\bclass\\s+[A-Za-z_]");
+    expect(lab).toContain('static string Wrap(string source) => DeclaresClass.IsMatch(source) ? source : WrapPrefix + source + "\\n}\\n";');
+    expect(inLab("static void Main()\n{\n}")).toBe("public class Program { static void Main()\n{\n}\n}\n");
+    expect(inLab("public class Program\n{\n}")).toBe("public class Program\n{\n}");
+    const usings = worker.split("\n").filter(l => l.startsWith("global using "));
+    expect(usings).toHaveLength(7);
+    for (const u of usings) expect(lab, u).toContain(u);   // Lab.cs: «runner/workers/csharp/GlobalUsings.cs, verbatim»
+  });
+
+  for (const r of traces) {
+    it(r.block.id + " — the editor's program", () => {
+      const p = r.block._prog!;
+      const cfg = (r.block.simulationType === "ds-trace" ? r.block.config : (r.block.config as { trace: unknown }).trace) as { code: string; program: string; out: string; stdin?: string };
+      const source = editorSource(p) as string;
+      expect(cfg.program, "the served trace holds the program the tool writes").toBe(source);
+      const real = proofs.editor[p.id];
+      expect(real, "no real-compiler record of the editor form: run npm run prove:ds-course").toBeTruthy();
+      expect(real.sha, "the record is for another text: run npm run prove:ds-course").toBe(editorSha(source));
+      expect(real.error ?? null).toBeNull();
+      expect(real.out).toBe(proofs.programs[p.id].out);
+      expect(real.out).toBe(cfg.out);
+      // nothing is lost and nothing is invented: the shown code, the helpers and the driver's statements, in this order
+      expect(text(source)).toContain(text(p.code));
+      if (p.lib) expect(text(source)).toContain(text(p.code) + text(p.lib));
+      if (p.driver) expect(text(source)).toContain("staticvoidMain(){" + text(p.driver) + "}");
+      expect((source.match(/\bstatic\s+[\w<>[\]]+\s+Main\s*\(/g) ?? []).length, "one Main").toBe(1);
+    });
+  }
+
+  it("how the 220 are written: 22 as shown, 192 with helpers and / or the driver's Main added, 6 inside class Program (a class beside members)", () => {
+    const sources = traces.map(r => ({ p: r.block._prog!, s: editorSource(r.block._prog!) as string }));
+    const wrapped = sources.filter(x => x.s !== x.p.code && x.s.startsWith("public class Program\n{\n"));
+    expect(sources.filter(x => x.s === x.p.code)).toHaveLength(22);
+    expect(wrapped).toHaveLength(6);
+    expect(sources.length - 22 - wrapped.length).toBe(192);
+    // the lab adds the class exactly to those that declare none; a program written inside Program is not wrapped again
+    for (const x of sources) expect(inLab(x.s) === x.s, x.p.id).toBe(/\bclass\s+[A-Za-z_]/.test(x.s));
+    for (const x of wrapped) expect(/\bclass\s+[A-Za-z_]/.test(x.p.code + "\n" + (x.p.lib ?? "")), x.p.id).toBe(true);
+  });
+
+  it("editorSource: its rules on small programs, and what it refuses", () => {
+    const prog = (code: string, driver: string | null = null, lib: string | null = null) => ({ code, driver, lib });
+    expect(editorSource(prog("static int F(int n)\n{\n    return n;\n}", "Console.WriteLine(F(5));\n\nF(1);"))).toBe("static int F(int n)\n{\n    return n;\n}\n\nstatic void Main()\n{\n    Console.WriteLine(F(5));\n\n    F(1);\n}");
+    expect(editorSource(prog("static void Main()\n{\n    G();\n}", null, "static void G() { }"))).toBe("static void Main()\n{\n    G();\n}\n\nstatic void G() { }");
+    expect(editorSource(prog("static void Main()\n{\n}"))).toBe("static void Main()\n{\n}");
+    const whole = "class A\n{\n    static void Main() { }\n}\npublic class B { } // {";
+    expect(editorSource(prog(whole))).toBe(whole);
+    expect(editorSource(prog("class A { }\nstatic void Main() { }"))).toBe("public class Program\n{\n    class A { }\n    static void Main() { }\n}");
+    expect(editorSource(prog("class A { }", "new A();"))).toBe("public class Program\n{\n    class A { }\n\n    static void Main()\n    {\n        new A();\n    }\n}");
+    expect(() => editorSource(prog("static void Main() { }", "F();"))).toThrow(/must not declare Main/);
+    expect(() => editorSource(prog("static int F() { return 1; }"))).toThrow(/needs its own Main/);
+    expect(() => editorSource(prog("class Program { }", "F();"))).toThrow(/named Program/);
+    expect(onlyTypes("class A { void M() { } }\nenum E { X }")).toBe(true);
+    for (const t of ["class A { string s = \"}\"; }", "class A { char c = '{'; }", "class A { /* } */ }", "class A { } // }"]) expect(onlyTypes(t), t).toBe(true);
+    for (const t of ["class A { }\nstatic void M() { }", "int x = 1;", "class A { ", "", "class A { } }", "static void Main() { string s = \"class A { }\"; }"]) expect(onlyTypes(t), t).toBe(false);
+  });
 });

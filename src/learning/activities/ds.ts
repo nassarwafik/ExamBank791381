@@ -41,7 +41,9 @@ export type DsStep = { line: number; note: string; frames: DsFrame[]; objs: DsOb
 /** CE7 / CE8a: an index is a name «i», or an expression «j+1», «n-i-1», «(lo+hi)/2» (see `parseIndex`, `indexOf`). */
 /** `watch` (V24, rich only): the expression columns asked for, in their numbers' order — planted (`ok`) or why not. */
 export type DsWatch = { method: string; text: string; ok: boolean; reason: string | null };
-export type DsTrace = { lines: string[]; given?: string; stdin?: string; steps: DsStep[]; pointers?: string[][]; digits?: [string, number][]; calls?: DsCallSite[]; watch?: DsWatch[] };
+/** `program` (CS-B2): the whole program for the C# editor — the shown code with the hidden helpers and the driver as Main, written and
+ *  proven by the authoring tool (scripts/ds-course/dsl.mjs editorSource). Absent: the trace has nothing to open in the editor. */
+export type DsTrace = { lines: string[]; program?: string; given?: string; stdin?: string; steps: DsStep[]; pointers?: string[][]; digits?: [string, number][]; calls?: DsCallSite[]; watch?: DsWatch[] };
 
 /** CE7 / CE8a (docs/enterprise-csharp-editor-review-ce.md §17, §18): the index of a pointer as the recorder writes it, without spaces —
  *  a name «i», «j+1» (CE7), or a wider expression «i+j», «n-i-1», «(lo+hi)/2», «a.Length-1» (CE8a): names, whole numbers 0..9999 (no
@@ -100,6 +102,8 @@ export function indexOf(token: string, vars: Map<string, DsVal>, objs?: readonly
   return ev(t);
 }
 
+/** CS-B2: the longest program a trace hands to the C# editor (characters). */
+export const DS_PROGRAM_MAX = 16000;
 export const DS_LIMITS = { lines: 120, steps: 260, objs: 80, items: 40, text: 80, frames: 40, vars: 30 } as const;
 const isStr = (v: unknown): v is string => typeof v === "string";
 const isInt = (v: unknown): v is number => Number.isInteger(v);
@@ -273,7 +277,9 @@ export function readDsTrace(config: unknown, limits: { steps: number; lines: num
       watch.push({ method: o.method, text: o.text, ok: o.ok, reason: isStr(o.reason) ? o.reason : null });
     }
   }
-  return { lines, ...(short(c.given) || (isStr(c.given) && c.given.length <= 300) ? { given: c.given as string } : {}), ...(isStr(c.stdin) ? { stdin: c.stdin } : {}), steps,
+  // CS-B2: a program that is not a bounded, non-blank text is read as none (the trace itself is still shown)
+  const program = isStr(c.program) && c.program.trim() && c.program.length <= DS_PROGRAM_MAX ? c.program : undefined;
+  return { lines, ...(program ? { program } : {}), ...(short(c.given) || (isStr(c.given) && c.given.length <= 300) ? { given: c.given as string } : {}), ...(isStr(c.stdin) ? { stdin: c.stdin } : {}), steps,
     ...(pointers && pointers.length ? { pointers } : {}), ...(digits && digits.length ? { digits } : {}), ...(calls && calls.length ? { calls } : {}), ...(watch ? { watch } : {}) };
 }
 
