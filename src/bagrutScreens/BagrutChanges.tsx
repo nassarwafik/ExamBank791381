@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { errorText } from "../userFacingErrors";
 import { useConfirm } from "../ui/useConfirm";
 import { useAutoRefresh } from "../ui/useAutoRefresh";
@@ -12,6 +12,10 @@ import { changeKindText, changeSourceText, changeValueText, questionnaireName, w
  * what, the value before and after. A homeroom teacher's edit is here for the coordinator as soon as it is saved: the list is read
  * again when the page is looked at and every half minute while it is open. The coordinator may revert a change (a NEW change that
  * puts back what it replaced; refused when the value was edited again since), with a fresh second factor. Nothing is ever removed.
+ *
+ * BGR22 (§36): the half-minute refresh sends the newest change shown (`since`); while it is still the newest the server answers
+ * «unchanged» after reading almost nothing, and the list stays as it is. «تحديث الآن» and the reload after a revert read the whole
+ * first page. «عرض الأقدم» adds the next older page.
  */
 const REFRESH_MS = 30_000;
 
@@ -26,16 +30,42 @@ export default function BagrutChanges({ token, scopeRef, compiled, homerooms, ca
   const { confirm, confirmDialog } = useConfirm();
   const names = useMemo(() => new Map(homerooms.flatMap(h => h.students.map(s => [s.userId, s.displayName] as const))), [homerooms]);
 
-  const load = useCallback(async () => {
-    try { setChanges((await bagrutApi.changes(token, scopeRef)).changes); setError(""); }
-    catch (e) { setError(errorText(e, "تعذّر تحميل سجل التغييرات.")); }
+  const [next, setNext] = useState<string | null>(null);
+  const [older, setOlder] = useState(false);
+  // The newest change shown: read by the refresh, never a reason to re-arm it.
+  const newest = useRef<string | null>(null);
+
+  const load = useCallback(async (quiet = false) => {
+    try {
+      const r = await bagrutApi.changes(token, scopeRef, quiet && newest.current ? { since: newest.current } : {});
+      if (!r.unchanged) { setChanges(r.changes); setNext(r.next ?? null); newest.current = r.changes[0]?.key ?? null; }
+      setError("");
+    } catch (e) { setError(errorText(e, "تعذّر تحميل سجل التغييرات.")); }
   }, [token, scopeRef]);
   useEffect(() => {
     let live = true;
-    bagrutApi.changes(token, scopeRef).then(r => { if (live) { setChanges(r.changes); setError(""); } }, e => { if (live) setError(errorText(e, "تعذّر تحميل سجل التغييرات.")); });
+    newest.current = null;
+    bagrutApi.changes(token, scopeRef).then(r => {
+      if (!live || r.unchanged) return;
+      setChanges(r.changes); setNext(r.next ?? null); newest.current = r.changes[0]?.key ?? null; setError("");
+    }, e => { if (live) setError(errorText(e, "تعذّر تحميل سجل التغييرات.")); });
     return () => { live = false; };
   }, [token, scopeRef]);
-  useAutoRefresh(load, { intervalMs: REFRESH_MS, enabled: !busy });
+  const refresh = useCallback(() => load(true), [load]);
+  useAutoRefresh(refresh, { intervalMs: REFRESH_MS, enabled: !busy && !older });
+
+  async function showOlder() {
+    if (!next) return;
+    setOlder(true); setError("");
+    try {
+      const r = await bagrutApi.changes(token, scopeRef, { after: next });
+      if (!r.unchanged) {
+        setChanges(list => { const seen = new Set((list || []).map(c => c.key)); return [...(list || []), ...r.changes.filter(c => !seen.has(c.key))]; });
+        setNext(r.next ?? null);
+      }
+    } catch (e) { setError(errorText(e, "تعذّر تحميل التغييرات الأقدم.")); }
+    finally { setOlder(false); }
+  }
 
   async function revert(change: BagrutChange) {
     const name = names.get(change.studentId) || "الطالب";
@@ -52,7 +82,7 @@ export default function BagrutChanges({ token, scopeRef, compiled, homerooms, ca
   return (
     <div className="eb-bg-changes">
       <div className="eb-bg-tools">
-        <p className="eb-bg-hint">أحدث 100 تغيير. تُحدَّث القائمة تلقائيًّا.</p>
+        <p className="eb-bg-hint">الأحدث أولًا. تُحدَّث القائمة تلقائيًّا.</p>
         <button type="button" className="eb-button is-small" onClick={() => void load()}>تحديث الآن</button>
       </div>
       {notice && <p className="eb-bg-done" role="status">{notice}</p>}
@@ -79,6 +109,11 @@ export default function BagrutChanges({ token, scopeRef, compiled, homerooms, ca
               ))}
             </tbody>
           </table>
+        </div>
+      )}
+      {changes && next && (
+        <div className="eb-bg-tools">
+          <button type="button" className="eb-button is-small" disabled={older} onClick={() => void showOlder()}>{older ? "جارٍ التحميل..." : "عرض الأقدم"}</button>
         </div>
       )}
       {prompt}

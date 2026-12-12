@@ -29,6 +29,10 @@ export type BagrutChange = {
   key: string; changeId: string; studentId: string; kind: string; questionnaire: string; attemptId: string; before: unknown; after: unknown;
   actor: string; actorName: string; at: string; source: string; applied: boolean;
 };
+/** BGR22 — one page of the change feed (`next`: the older changes' cursor, null at the end), or «unchanged since `since`». */
+export type BagrutFeed =
+  | { ok: true; via: BagrutScopeKind; changes: BagrutChange[]; next: string | null; newest?: string | null; unchanged?: undefined }
+  | { ok: true; via: BagrutScopeKind; unchanged: true; newest: string };
 export type BagrutCard = {
   ok: true; via: BagrutScopeKind; ruleSetId: string | null;
   student: { userId: string; displayName: string; classId: string; identityNumber?: string };
@@ -123,7 +127,8 @@ export const bagrutApi = {
     teacherFetchJson<{ ok: true; results: SaveResult[] }>(token, "/api/bagrut-records/save", post({ cohortId: ref.cohortId, scope: ref.scope, classId: ref.classId || "", students }), "تعذّر حفظ العلامات."),
   deleteGrade: (token: string, cohortId: string, body: { studentId: string; expectedRev: number; questionnaire: string; attemptId: string }) =>
     teacherFetchJson<{ ok: true; studentId: string; rev: number }>(token, "/api/bagrut-records/delete-grade", post({ cohortId, ...body }), "تعذّر حذف العلامة."),
-  changes: (token: string, ref: BagrutScopeRef) => teacherFetchJson<{ ok: true; changes: BagrutChange[] }>(token, "/api/bagrut-history" + query(ref), {}, "تعذّر تحميل سجل التغييرات."),
+  changes: (token: string, ref: BagrutScopeRef, at: { since?: string; after?: string } = {}) =>
+    teacherFetchJson<BagrutFeed>(token, "/api/bagrut-history" + query(ref, { ...(at.since ? { since: at.since } : {}), ...(at.after ? { after: at.after } : {}) }), {}, "تعذّر تحميل سجل التغييرات."),
   revert: (token: string, cohortId: string, changeKey: string) =>
     teacherFetchJson<{ ok: true; studentId: string; rev: number; changed: number }>(token, "/api/bagrut-history/revert", post({ cohortId, changeKey }), "تعذّر التراجع عن التغيير."),
   rules: (token: string, ref: BagrutScopeRef) => teacherFetchJson<BagrutRulesView>(token, "/api/bagrut-rules" + query(ref), {}, "تعذّر تحميل قواعد الطبقة."),
