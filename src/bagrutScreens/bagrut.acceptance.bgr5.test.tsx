@@ -340,3 +340,17 @@ describe("BGR5 an account with no scope in the module", () => {
     expect(expired).toBe(0);                                                                   // the quiet probe never signs anyone out
   });
 });
+
+describe("BGR23 grades typed and not saved", () => {
+  const leaving = () => { const e = new Event("beforeunload", { cancelable: true }) as BeforeUnloadEvent; window.dispatchEvent(e); return e.defaultPrevented; };
+  it("closing or reloading the tab asks first while a typed grade is unsaved, and no longer once it is saved", async () => {
+    render(<BagrutPage token={p.token[ALIA]} />);
+    await chooseHistory();
+    expect(leaving()).toBe(false);                                                               // nothing typed: leave freely
+    type(cellLabel(S101), "77");
+    expect(leaving()).toBe(true);                                                                // typed, not saved: the browser asks
+    fireEvent.click(screen.getByRole("button", { name: "حفظ العلامات (1)" }));
+    expect(await screen.findByText("حُفظت علامات 1 طالب.")).toBeTruthy();
+    await waitFor(() => expect(leaving()).toBe(false));                                          // saved: leave freely again
+  });
+});

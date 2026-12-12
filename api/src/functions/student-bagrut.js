@@ -20,6 +20,7 @@ const { resolveStudentBagrut } = require("../lib/bagrut/scope");
 const { readSettings, activeRules } = require("../lib/bagrut/rulesets");
 const { readRecord } = require("../lib/bagrut/records");
 const { studentCardView } = require("../lib/bagrut/student-card");
+const { schoolToday } = require("../lib/bagrut/clock");
 
 const NO_STORE = { "Cache-Control": "no-store", "Pragma": "no-cache" };
 const reply = (status, body) => ({ status, headers: NO_STORE, jsonBody: body });
@@ -42,7 +43,7 @@ async function handler(request, deps = {}, obs = null) {
     const settings = await readSettings(container, cohortId, deps);
     const { record } = await readRecord(container, cohortId, studentId);
     const nowMs = deps.now ? Number(deps.now()) : Date.now();
-    const card = studentCardView({ compiled: rules.compiled, settings, record, today: new Date(nowMs).toISOString().slice(0, 10) });
+    const card = studentCardView({ compiled: rules.compiled, settings, record, today: schoolToday(nowMs) });   // BGR23: the school's calendar day
     return reply(200, { ok: true, card: { cohort: { label: String(place.cohort.label || ""), graduationYear: place.cohort.graduationYear }, className: place.className, ...card } });
   } catch (e) {
     obs?.logWarn?.("student.bagrut.unavailable", { reason: e && e.code ? String(e.code) : "error" });

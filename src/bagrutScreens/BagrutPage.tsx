@@ -50,6 +50,14 @@ export default function BagrutPage({ token }: { token: string }) {
   const [cardStudent, setCardStudent] = useState("");
   const [drafts, setDrafts] = useState<Drafts>({});
   const { confirm, confirmDialog } = useConfirm();
+  // BGR23 (§37): grades typed and not saved are not lost silently — closing or reloading the tab asks first (the browser's own question).
+  const unsaved = Object.keys(drafts).length > 0;
+  useEffect(() => {
+    if (!unsaved) return;
+    const warn = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = ""; };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [unsaved]);
 
   useEffect(() => {
     let live = true;

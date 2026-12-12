@@ -23,6 +23,7 @@ const { AUDIT_PREFIX } = await import("../src/lib/audit-log.js");
 const { ACCESS_CONTROL_DOC } = await import("../src/lib/access/access-mode.js");
 const { teacherAccountName } = await import("../src/lib/identity/teacher-accounts.js");
 const { ownerSessionName } = await import("../src/lib/identity/owner-store.js");
+const { createOwnerToken } = await import("../src/lib/identity/owner-session.js");
 const { newTeacherSessionId } = await import("../src/lib/identity/teacher-token.js");
 const { createStudentToken } = cjs("../src/lib/student-auth.js");
 const storage = cjs("../src/lib/platform-storage.js");
@@ -471,5 +472,33 @@ describe("BGR7 — failing closed, and reading a layer with bounded parallel rea
     expect(route.match(/recordAuditEventStrict\)\(container/g)).toHaveLength(1);
     expect(/upload|deleteBlob|mutateJson|saveStudent|audit/i.test(strip(["lib", "bagrut", "report.js"]))).toBe(false);
     for (const file of [["functions", "bagrut-reports.js"], ["lib", "bagrut", "report.js"]]) expect([file.join("/"), /anthropic|openai|ai-client|teacher-analytics-ai|\/ai\//i.test(strip(file))]).toEqual([file.join("/"), false]);
+  });
+});
+
+describe("BGR23 — «today» is the school's calendar day (Asia/Jerusalem), never the UTC day", () => {
+  it("at 00:30 at the school (22:30 UTC the evening before) yesterday's exam is behind — in the class report, the owner's report and the student's card", async () => {
+    await ready();
+    // 11:00 at the school on 12-02: the exam of 12-02 (ict.alt) is still ahead for s101.
+    expect((await reportOf(p, ALIA, HOME(cohortId))).exams.map(e => e.date + " " + e.questionnaire)).toContain("2026-12-02 ict.alt");
+    expect((await studentCard(p, "s101")).exams.map(e => e.questionnaire)).toContain("ict.alt");
+    // 2026-12-02 22:30 UTC is 2026-12-03 00:30 in Asia/Jerusalem (UTC+2 in winter): the UTC date is still 12-02.
+    p.clock.t = Date.UTC(2026, 11, 2, 22, 30);
+    p.session[ALIA] = newTeacherSessionId();                       // a session of that evening (the morning's has expired)
+    p.token[ALIA] = recordedManagedToken(p.mem, { accountId: ALIA, sid: p.session[ALIA], authVersion: 1 }, { nowMs: p.clock.t }).token;
+    const report = await reportOf(p, ALIA, HOME(cohortId));
+    expect([report.today, report.exams.map(e => e.date + " " + e.questionnaire)]).toEqual(["2026-12-03", ["2027-01-20 history.ext1", "2027-01-22 history.ext2"]]);
+    expect((await studentCard(p, "s101")).exams.map(e => e.date)).toEqual(["2027-01-20", "2027-01-22"]);
+    // The owner's reading, with a session and a step-up of that instant.
+    const sid = "d".repeat(32);
+    p.mem.setJson(ownerSessionName(sid), { schemaVersion: 1, sid, accountId: OWNER_ID, authVersion: 1, createdAtMs: p.clock.t, expiresAtMs: p.clock.t + 7200e3, stepUpAtMs: p.clock.t });
+    const ownerToken = createOwnerToken({ accountId: OWNER_ID, sid, authVersion: 1 }, { nowMs: p.clock.t }).token;
+    const owned = await ownerReq(p, { query: { cohortId }, token: ownerToken });
+    expect([owned.status, owned.jsonBody.report.today, owned.jsonBody.report.exams.some(e => e.date < "2026-12-03")]).toEqual([200, "2026-12-03", false]);
+  });
+
+  it("in summer (UTC+3) the school's day starts at 21:00 UTC; a minute before, it is still the UTC day", async () => {
+    const { schoolToday } = cjs("../src/lib/bagrut/clock.js");
+    expect([schoolToday(Date.UTC(2026, 5, 9, 20, 59)), schoolToday(Date.UTC(2026, 5, 9, 21, 0)), schoolToday(Date.UTC(2026, 11, 2, 21, 59)), schoolToday(Date.UTC(2026, 11, 2, 22, 0))])
+      .toEqual(["2026-06-09", "2026-06-10", "2026-12-02", "2026-12-03"]);
   });
 });
