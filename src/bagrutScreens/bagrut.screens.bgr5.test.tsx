@@ -352,3 +352,44 @@ describe("BGR5 the Excel import", () => {
     expect(screen.getByText(/^طُبِّق جزء من الاستيراد، وبقي 26 سطر/)).toBeTruthy();                 // the last answer that arrived
   }, 60000);
 });
+
+describe("BGR24 the activation shows its effect on the layer first", () => {
+  /** A published copy of the active set without civics: what a coordinator would activate. */
+  async function withoutCivics() {
+    const active = (await settings()).settings.ruleSetId;
+    const created = (await request(p, p.token[CARMEL], "/api/bagrut-rules/draft-create", { cohortId, fromRuleSetId: active })).jsonBody.ruleSet as { ruleSetId: string; rev: number; rules: Json & { questionnaires: Array<{ key: string }>; subjects: Array<{ subjectId: string }> } };
+    const rules = { ...created.rules, label: "بلا مدنيات", questionnaires: created.rules.questionnaires.filter(q => !q.key.startsWith("civics.")), subjects: created.rules.subjects.filter(s => s.subjectId !== "civics") };
+    const saved = await request(p, p.token[CARMEL], "/api/bagrut-rules/draft-save", { cohortId, ruleSetId: created.ruleSetId, expectedRev: created.rev, rules });
+    expect((await request(p, p.token[CARMEL], "/api/bagrut-rules/publish", { cohortId, ruleSetId: created.ruleSetId, expectedRev: (saved.jsonBody.ruleSet as { rev: number }).rev })).status).toBe(200);
+    return created.ruleSetId;
+  }
+
+  it("the confirmation says how many statuses change and which grades would no longer count — before anything is activated", async () => {
+    expect((await enterGrade(p, BASIL, cohortId, { scope: "homeroom", classId: "cB" }, "s201", "civics.ext1", 60)).status).toBe(200);
+    const candidate = await withoutCivics();
+    render(<BagrutPage token={p.token[CARMEL]} />);
+    await openTab("القواعد والمواعيد");
+    fireEvent.click(await screen.findByRole("button", { name: "تفعيل «بلا مدنيات»" }));
+    const dialog = await screen.findByRole("dialog", { name: "تفعيل مجموعة القواعد" });
+    expect(dialog.textContent).toContain("لا تتغيّر حالة أي طالب من 3. علامات في استمارات ليست في المجموعة تبقى مسجَّلة ولا تُحسب: civics.ext1 (1).");
+    expect([posts("/api/bagrut-rules/impact").length, posts("/api/bagrut-rules/activate").length]).toEqual([1, 0]);   // read first, nothing activated
+    expect((await settings()).settings.ruleSetId).not.toBe(candidate);
+    fireEvent.click(within(dialog).getByRole("button", { name: "تفعيل" }));
+    expect(await screen.findByText("فُعِّلت المجموعة.")).toBeTruthy();
+    expect((await settings()).settings.ruleSetId).toBe(candidate);
+  });
+
+  it("when the effect cannot be read, the confirmation says so and the coordinator still decides", async () => {
+    await withoutCivics();
+    render(<BagrutPage token={p.token[CARMEL]} />);
+    await openTab("القواعد والمواعيد");
+    const button = await screen.findByRole("button", { name: "تفعيل «بلا مدنيات»" });
+    p.mem.setJson("platform/bagrut/data/" + cohortId + "/students/s101.json", { schemaVersion: 1, broken: true });   // a record now unreadable
+    fireEvent.click(button);
+    const dialog = await screen.findByRole("dialog", { name: "تفعيل مجموعة القواعد" });
+    expect(dialog.textContent).toContain("تعذّر حساب أثر التفعيل على الطلاب.");
+    expect(posts("/api/bagrut-rules/impact").map(c => c.status)).toEqual([503]);
+    fireEvent.click(within(dialog).getByRole("button", { name: "تفعيل" }));
+    expect(await screen.findByText("فُعِّلت المجموعة.")).toBeTruthy();
+  });
+});

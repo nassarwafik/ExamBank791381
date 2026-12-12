@@ -151,7 +151,7 @@ const ROUTE_CAPABILITIES = Object.freeze({
   "bagrut-import.js": { GET: "bagrut.import.use", preview: "bagrut.import.use", apply: "bagrut.import.use", "*": "bagrut.import.use" },
   // BGR7 — the reports: reading one, and the layer coordinator's export with identity numbers (the scope and a fresh factor decide that).
   "bagrut-reports.js": { GET: "bagrut.reports.view", export: "bagrut.reports.view", "*": "bagrut.reports.view" },
-  "bagrut-rules.js": { GET: "bagrut.grades.view", "draft-create": "bagrut.rules.manage", "draft-save": "bagrut.rules.manage", publish: "bagrut.rules.manage", activate: "bagrut.rules.manage", "sessions-save": "bagrut.rules.manage", "*": "bagrut.rules.manage" },
+  "bagrut-rules.js": { GET: "bagrut.grades.view", "draft-create": "bagrut.rules.manage", "draft-save": "bagrut.rules.manage", publish: "bagrut.rules.manage", activate: "bagrut.rules.manage", "sessions-save": "bagrut.rules.manage", impact: "bagrut.rules.manage", "*": "bagrut.rules.manage" },
 
   // TV1–TV8 — «تطوعي+» (docs/enterprise-volunteer-tv-plan.md §5.2, §6). As for «بجروتي+», the capability is the coarse «is the tool on
   // for this account» layer; WHICH center, class, project and student a teacher reaches is the module's scope (lib/volunteer/scope.js):

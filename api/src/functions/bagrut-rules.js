@@ -4,9 +4,12 @@ const { requireTeacherSession } = require("../lib/teacher-session");
 const { requireCapability } = require("../lib/access/require-capability");
 const { getContainer } = require("../lib/platform-storage");
 const { recordAuditEventStrict, recordAuditEvent } = require("../lib/audit-log");
-const { resolveBagrutScope, NO_STORE } = require("../lib/bagrut/scope");
+const { resolveBagrutScope, readScopeRoster, NO_STORE } = require("../lib/bagrut/scope");
 const { SENSITIVE_WINDOW_MS } = require("../lib/identity/teacher-mfa");
 const R = require("../lib/bagrut/rulesets");
+const { readRosterRecords } = require("../lib/bagrut/records");
+const { activationImpact } = require("../lib/bagrut/impact");
+const engine = require("../lib/shared-finalization/bagrut/engine/index.js");
 
 // BGR3 — «بجروتي+»: a cohort's rules — weights, the pass mark, track plans, exam dates (docs/enterprise-bagrut-bgr-plan.md §4.5, §7).
 // Route: /api/bagrut-rules/{action?}
@@ -21,6 +24,9 @@ const R = require("../lib/bagrut/rulesets");
 //                                                             a fact is still «unconfirmed» (units not stated)
 //   POST activate       { cohortId, ruleSetId, expectedRev }  the cohort computes with this PUBLISHED set from now on (10 minutes too)
 //   POST sessions-save  { cohortId, expectedRev, sessions }
+//   POST impact         { cohortId, ruleSetId }               BGR24: what activating this set (a draft or a published one) would do to
+//                                                             the layer — status changes, grades and plans it does not know. READS
+//                                                             ONLY: nothing is written or recorded; the coordinator's layer scope
 //
 // The engine validates every rule set (a set with an error is never stored). A published set is never written again, so an earlier
 // result never moves; changing the rules is a new set that the cohort activates. Every write is recorded in the audit log BEFORE
@@ -39,7 +45,7 @@ const MESSAGES = {
   BAGRUT_RULES_UNREADABLE: "تعذّر قراءة قواعد الطبقة."
 };
 const SENSITIVE = new Set(["publish", "activate"]);
-const ACTIONS = new Set(["draft-create", "draft-save", "publish", "activate", "sessions-save"]);
+const ACTIONS = new Set(["draft-create", "draft-save", "publish", "activate", "sessions-save", "impact"]);
 const publicSettings = s => ({ rev: s.rev, ruleSetId: s.ruleSetId, sessions: s.sessions });
 
 async function handler(request, deps = {}, obs = null) {
@@ -77,6 +83,19 @@ async function handler(request, deps = {}, obs = null) {
     if (!scope.ok) return scope.response;
     const actor = scope.account;
     const ruleSetId = String(body.ruleSetId || "");
+    if (action === "impact") {
+      // Before anything is recorded: a reading writes nothing. The candidate must compile; the active rules failing is the usual 503.
+      if (!R.isRuleSetId(ruleSetId)) return reply(404, { ok: false, code: "BAGRUT_RULESET_NOT_FOUND", error: MESSAGES.BAGRUT_RULESET_NOT_FOUND });
+      const doc = await R.readRuleSetDoc(container, cohortId, ruleSetId, deps);
+      if (!doc) return reply(404, { ok: false, code: "BAGRUT_RULESET_NOT_FOUND", error: MESSAGES.BAGRUT_RULESET_NOT_FOUND });
+      let candidate;
+      try { candidate = engine.compileRuleSet(doc.rules); } catch { return reply(400, { ok: false, code: "BAGRUT_RULES_INVALID", error: MESSAGES.BAGRUT_RULES_INVALID }); }
+      const settings = await R.readSettings(container, cohortId, deps);
+      const current = await R.activeRules(container, cohortId, deps);
+      const homerooms = await readRosterRecords(container, cohortId, await readScopeRoster(container, scope, deps));
+      const impact = activationImpact({ current: current ? current.compiled : null, candidate, homerooms, settings });
+      return reply(200, { ok: true, ruleSetId, activeRuleSetId: current ? current.ruleSetId : null, impact });
+    }
     // Recorded BEFORE the change (strict): the event names what is about to change, never a grade.
     const record = details => (deps.recordAuditEventStrict || recordAuditEventStrict)(container, { actor, action: "bagrut.rules." + action, targetType: "bagrut-cohort", targetId: cohortId, targetLabel: scope.cohort.label, details });
     const recorded = async details => {

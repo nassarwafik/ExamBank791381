@@ -51,6 +51,15 @@ export type BagrutSession = { sessionId: string; label: string; exams: { questio
 export type BagrutSettings = { rev: number; ruleSetId: string | null; sessions: BagrutSession[] };
 export type RuleSetSummary = { ruleSetId: string; label: string; state: "draft" | "published"; rev: number; basedOn: string | null; updatedAt: string; publishedAt: string };
 export type RuleSetDoc = RuleSetSummary & { rules: RuleSet };
+/** BGR24 — what activating a rule set would do to the layer (the server's reading; nothing is written). */
+export type ActivationImpact = {
+  students: number; changedTotal: number;
+  transitions: { from: CertificateStatus | null; to: CertificateStatus; count: number }[];
+  changed: { studentId: string; classId: string; from: CertificateStatus | null; to: CertificateStatus }[];
+  orphanGrades: { questionnaire: string; students: number }[];
+  unknownPlans: { subjects: { subjectId: string; students: number }[]; tracks: { trackId: string; students: number }[] };
+  exams: { sessionId: string; questionnaire: string; date: string }[];
+};
 export type BagrutRulesView = { ok: true; via: BagrutScopeKind; settings: BagrutSettings; active: RuleSetDoc | null; ruleSets: RuleSetSummary[] };
 
 export type MfaStatus = { enrolled: boolean; enrolmentOpen: boolean; steppedUp: boolean; stepUpUntil: string; recoveryCodesLeft: number; locked: boolean };
@@ -139,6 +148,8 @@ export const bagrutApi = {
     teacherFetchJson<{ ok: true; ruleSet: RuleSetSummary; unconfirmed: RuleProblem[] }>(token, "/api/bagrut-rules/draft-save", post({ cohortId, ruleSetId, expectedRev, rules }), "تعذّر حفظ المسودة."),
   publish: (token: string, cohortId: string, ruleSetId: string, expectedRev: number) =>
     teacherFetchJson<{ ok: true; ruleSet: RuleSetSummary }>(token, "/api/bagrut-rules/publish", post({ cohortId, ruleSetId, expectedRev }), "تعذّر نشر مجموعة القواعد."),
+  impact: (token: string, cohortId: string, ruleSetId: string) =>
+    teacherFetchJson<{ ok: true; ruleSetId: string; activeRuleSetId: string | null; impact: ActivationImpact }>(token, "/api/bagrut-rules/impact", post({ cohortId, ruleSetId }), "تعذّر حساب أثر التفعيل."),
   activate: (token: string, cohortId: string, ruleSetId: string, expectedRev: number) =>
     teacherFetchJson<{ ok: true; settings: BagrutSettings }>(token, "/api/bagrut-rules/activate", post({ cohortId, ruleSetId, expectedRev }), "تعذّر تفعيل مجموعة القواعد."),
   sessionsSave: (token: string, cohortId: string, expectedRev: number, sessions: BagrutSession[]) =>
