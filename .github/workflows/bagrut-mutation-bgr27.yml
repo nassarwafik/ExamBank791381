@@ -1,0 +1,61 @@
+# BGR27 — «بجروتي+»: the module's mutation campaigns on every pull request that touches what they guard (design record
+# docs/enterprise-bagrut-bgr-plan.md §41). Each campaign runs a green baseline first, plants one mutant at a time, restores every file
+# byte-for-byte (sha256 verified) and fails unless every mutant is KILLED (scripts/lib/bagrut-mutation-runner.mjs). This adds a gate;
+# it weakens none.
+name: Bagrut Mutation Campaigns (BGR27)
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "api/src/lib/bagrut/**"
+      - "api/src/functions/bagrut-*.js"
+      - "api/src/functions/student-bagrut.js"
+      - "api/src/functions/owner-bagrut.js"
+      - "api/src/lib/shared-finalization/bagrut/**"
+      - "api/tests/bagrut-*.test.js"
+      - "api/tests/student-bagrut-*.test.js"
+      - "api/tests/fixtures/bagrut-platform.js"
+      - "src/bagrutScreens/**"
+      - "scripts/mutate-bgr2[1-9].mjs"
+      - "scripts/lib/bagrut-mutation-runner.mjs"
+      - ".github/workflows/bagrut-mutation-bgr27.yml"
+permissions:
+  contents: read
+concurrency:
+  group: bagrut-mutation-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  mutations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        campaign: [bgr21, bgr22, bgr23, bgr24, bgr25, bgr26]
+    name: Bagrut mutation campaign — ${{ matrix.campaign }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+          lfs: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            api/package-lock.json
+      - run: npm ci
+      - run: npm ci --prefix api
+      - name: Green baseline, then every mutant in isolation with SHA-256 restoration
+        run: node scripts/mutate-${{ matrix.campaign }}.mjs
+      - name: The working tree is exactly the checked-out head
+        if: always()
+        run: test -z "$(git status --porcelain)"
+      - name: Upload the campaign's ledger
+        uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: bagrut-mutations-${{ matrix.campaign }}
+          path: artifacts/bagrut-mutations/${{ matrix.campaign }}.json
+          retention-days: 14
