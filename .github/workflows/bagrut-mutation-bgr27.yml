@@ -16,6 +16,7 @@ on:
       - "api/tests/student-bagrut-*.test.js"
       - "api/tests/fixtures/bagrut-platform.js"
       - "src/bagrutScreens/**"
+      - "src/bagrut/engine/**"
       - "scripts/mutate-bgr2[1-9].mjs"
       - "scripts/lib/bagrut-mutation-runner.mjs"
       - ".github/workflows/bagrut-mutation-bgr27.yml"
@@ -31,7 +32,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        campaign: [bgr21, bgr22, bgr23, bgr24, bgr25, bgr26]
+        campaign: [bgr21, bgr22, bgr23, bgr24, bgr25, bgr26, bgr29]
     name: Bagrut mutation campaign — ${{ matrix.campaign }}
     steps:
       - uses: actions/checkout@v7

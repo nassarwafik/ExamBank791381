@@ -5,6 +5,7 @@ import { useConfirm } from "../ui/useConfirm";
 import { GRADE_STATUSES, type CertificateReason, type CompiledRules, type GradeStatus, type ManualEstimate, type StudentGrades } from "../bagrut/engine";
 import { SecondFactorCancelled, bagrutApi, type BagrutAttempt, type BagrutCard, type BagrutScopeRef, type BagrutSession, type RecordOp } from "./bagrutApi";
 import { useSecondFactorRetry } from "./useSecondFactorRetry";
+import BagrutWhatIf from "./BagrutWhatIf";   // BGR29 — «ماذا لو؟»
 import {
   CERTIFICATE_LABEL, CERTIFICATE_TONE, ESTIMATE_LABEL, GRADE_STATUS_LABEL, STANDING_LABEL, attemptText, changeKindText, changeSourceText, changeValueText,
   labelOf, questionnaireName, reasonText, requiredText, subjectName, whenText
@@ -254,6 +255,7 @@ export default function BagrutStudentCard({ token, scopeRef, compiled, studentId
           {results.estimateDisagrees && <p className="eb-bg-warning">تقدير المربّي اليدوي لا يتفق مع الحالة المحسوبة. راجِع أحدهما.</p>}
         </section>
       )}
+      {compiled && results && <BagrutWhatIf compiled={compiled} record={record} />}
 
       {compiled && (
         <section className="eb-bg-section" aria-labelledby="eb-bg-card-subjects">
