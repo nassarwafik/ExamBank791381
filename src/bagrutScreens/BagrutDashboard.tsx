@@ -3,7 +3,8 @@ import StatusBadge from "../ui/StatusBadge";
 import { IconUser } from "../icons";
 import type { CompiledRules } from "../bagrut/engine";
 import type { BagrutHomeroom } from "./bagrutApi";
-import { CERTIFICATE_LABEL, CERTIFICATE_TONE, reasonText } from "./bagrutText";
+import { CERTIFICATE_LABEL, CERTIFICATE_TONE, INTERVENTION_LABEL, reasonText } from "./bagrutText";
+import { dueFollowUps, schoolDay } from "./bagrutInterventions";
 import { STATUS_ORDER, dashboardRows, followUp, matchesSearch, statusCounts, type DashboardRow } from "./bagrutView";
 
 /**
@@ -39,6 +40,8 @@ export default function BagrutDashboard({ compiled, homerooms, onOpenStudent }: 
   const rows = useMemo(() => dashboardRows(homerooms), [homerooms]);
   const counts = useMemo(() => statusCounts(rows), [rows]);
   const urgent = useMemo(() => followUp(rows), [rows]);
+  // BGR34 (§48): the interventions whose follow-up day has come (the school's day), from the records already read.
+  const due = useMemo(() => dueFollowUps(homerooms, schoolDay(Date.now())), [homerooms]);
   const found = search.trim() ? rows.filter(r => matchesSearch(r.student.displayName, search)) : null;
 
   if (!rows.length) return <p className="eb-muted">لا يوجد طلاب في هذا النطاق بعد.</p>;
@@ -78,6 +81,19 @@ export default function BagrutDashboard({ compiled, homerooms, onOpenStudent }: 
         </section>
       )}
 
+      {due.length > 0 && !found && (
+        <section aria-labelledby="eb-bg-due">
+          <h3 id="eb-bg-due">متابعات حان موعدها ({due.length})</h3>
+          <ul className="eb-bg-due-list">
+            {due.map(d => (
+              <li key={d.intervention.interventionId}>
+                <button type="button" className="eb-bg-link" onClick={() => onOpenStudent(d.studentId)}><bdi>{d.displayName}</bdi></button>
+                {" — "}{INTERVENTION_LABEL[d.intervention.type] || "—"} · موعد المتابعة <bdi dir="ltr">{d.intervention.followUp}</bdi>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {compiled && !found && (
         <section aria-labelledby="eb-bg-followup">
           <h3 id="eb-bg-followup">يحتاج متابعة ({urgent.length})</h3>

@@ -95,6 +95,21 @@ function scopeReport({ compiled: c, settings, homerooms, today }, options = {}) 
 }
 
 /**
+ * BGR35 — the PRINCIPAL's reading of a layer (design record §49): COUNTS ONLY, built here and nowhere else, as a whitelist of the
+ * report — the totals by status, each class's count by status, each subject's count by standing. Never a student: no id, no name, no
+ * grade, no reason, no estimate, no exam list (its rows name students), no card and no identity number.
+ */
+function summaryOf(report) {
+  const byStatus = bag => Object.fromEntries(Object.entries(bag || {}).map(([k, v]) => [k, Number(v) || 0]));
+  return {
+    passMark: report.passMark, today: report.today,
+    totals: { students: Number(report.totals.students) || 0, byStatus: byStatus(report.totals.byStatus) },
+    classes: report.classes.map(c => ({ classId: c.classId, name: c.name, students: Number(c.students) || 0, byStatus: byStatus(c.byStatus) })),
+    subjects: report.subjects.map(x => ({ subjectId: x.subjectId, labels: x.labels, units: x.units, taking: Number(x.taking) || 0, byStanding: byStatus(x.byStanding) }))
+  };
+}
+
+/**
  * BGR8 — the production MEASURE of a report (docs/operations-bagrut-pilot.md §7, design record §22): one operational log line per report
  * served, so the owner can read in Application Insights how long a whole layer takes on the real storage, by its size. Counts and a
  * duration only: no cohort, class or student id, no name, no number, no grade (lib/observability.js redacts by key name besides).
@@ -111,4 +126,4 @@ function logReportMeasure(obs, { via, exported = false, cards = false, classes, 
   } catch { /* a log line never changes a report */ }
 }
 
-module.exports = { scopeReport, logReportMeasure, STATUSES, STANDINGS };
+module.exports = { scopeReport, summaryOf, logReportMeasure, STATUSES, STANDINGS };

@@ -7,6 +7,7 @@ const { recordAuditEventStrict, recordAuditEvent } = require("../lib/audit-log")
 const { resolveBagrutScope, readScopeRoster, NO_STORE } = require("../lib/bagrut/scope");
 const { SENSITIVE_WINDOW_MS } = require("../lib/identity/teacher-mfa");
 const R = require("../lib/bagrut/rulesets");
+const { twoPersonActivation } = require("../lib/bagrut/cohorts");
 const { readRosterRecords } = require("../lib/bagrut/records");
 const { activationImpact } = require("../lib/bagrut/impact");
 const engine = require("../lib/shared-finalization/bagrut/engine/index.js");
@@ -22,7 +23,14 @@ const engine = require("../lib/shared-finalization/bagrut/engine/index.js");
 //   POST draft-save     { cohortId, ruleSetId, expectedRev, rules }
 //   POST publish        { cohortId, ruleSetId, expectedRev }  freezes the draft (second factor of the last 10 minutes). Refused while
 //                                                             a fact is still «unconfirmed» (units not stated)
-//   POST activate       { cohortId, ruleSetId, expectedRev }  the cohort computes with this PUBLISHED set from now on (10 minutes too)
+//   POST activate       { cohortId, ruleSetId, expectedRev }  the cohort computes with this PUBLISHED set from now on (10 minutes too).
+//                                                             BGR37: on a layer where the owner turned on two-person activation it is a
+//                                                             REQUEST instead → 202 { requested, pending }: nothing the layer computes
+//                                                             changes; one open request at a time (409 BAGRUT_ACTIVATION_PENDING)
+//   POST approve        { cohortId, ruleSetId, expectedRev }  BGR37: ANOTHER coordinator (10 minutes too) approves the open request for
+//                                                             this set before it expires (72 h); the one who asked gets 403
+//                                                             BAGRUT_SELF_APPROVAL. Only then is the set active
+//   POST cancel         { cohortId, expectedRev }             BGR37: withdraws or declines the request (open or expired)
 //   POST sessions-save  { cohortId, expectedRev, sessions }
 //   POST impact         { cohortId, ruleSetId }               BGR24: what activating this set (a draft or a published one) would do to
 //                                                             the layer — status changes, grades and plans it does not know. READS
@@ -42,11 +50,18 @@ const MESSAGES = {
   BAGRUT_STALE: "عُدّلت في نافذة أخرى. حدّث ثم أعد المحاولة.",
   BAGRUT_SESSIONS_INVALID: "مواعيد الامتحانات غير صالحة.",
   BAGRUT_SETTINGS_UNREADABLE: "تعذّر قراءة إعدادات الطبقة.",
-  BAGRUT_RULES_UNREADABLE: "تعذّر قراءة قواعد الطبقة."
+  BAGRUT_RULES_UNREADABLE: "تعذّر قراءة قواعد الطبقة.",
+  BAGRUT_ACTIVATION_PENDING: "ينتظر طلب تفعيل آخر موافقة مركّز ثانٍ. ألغِه أو انتظر قراره.",
+  BAGRUT_NO_PENDING: "لا طلب تفعيل بانتظار الموافقة لهذه المجموعة.",
+  BAGRUT_PENDING_EXPIRED: "انتهت مدة طلب التفعيل (72 ساعة). اطلبه من جديد.",
+  BAGRUT_SELF_APPROVAL: "لا توافق على طلب طلبتَه أنت: يوافق عليه مركّز آخر."
 };
-const SENSITIVE = new Set(["publish", "activate"]);
-const ACTIONS = new Set(["draft-create", "draft-save", "publish", "activate", "sessions-save", "impact"]);
+// BGR37: «approve» changes the layer's rules (the same fresh second factor as activating); «cancel» only withdraws a request.
+const SENSITIVE = new Set(["publish", "activate", "approve"]);
+const ACTIONS = new Set(["draft-create", "draft-save", "publish", "activate", "approve", "cancel", "sessions-save", "impact"]);
 const publicSettings = s => ({ rev: s.rev, ruleSetId: s.ruleSetId, sessions: s.sessions });
+// BGR37: the open request as the layer's coordinators see it — whether it is theirs, never who asked (the change log names them).
+const pendingView = (s, account, nowMs) => (s.pending ? { ruleSetId: s.pending.ruleSetId, requestedAt: s.pending.requestedAt, expiresAt: s.pending.expiresAt, mine: s.pending.requestedBy === account, expired: !R.pendingOpen(s.pending, nowMs) } : null);
 
 async function handler(request, deps = {}, obs = null) {
   const method = String(request.method || "GET").toUpperCase();
@@ -72,7 +87,9 @@ async function handler(request, deps = {}, obs = null) {
       }
       const settings = await R.readSettings(container, cohortId, deps);
       const active = settings.ruleSetId ? await R.readRuleSetDoc(container, cohortId, settings.ruleSetId, deps) : null;
-      return reply(200, { ok: true, via: scope.via, settings: publicSettings(settings), active: active ? { ...R.summary(active), rules: active.rules } : null, ruleSets: await R.listRuleSets(container, cohortId) });
+      const layer = scope.via === "layer";
+      return reply(200, { ok: true, via: scope.via, settings: publicSettings(settings), active: active ? { ...R.summary(active), rules: active.rules } : null, ruleSets: await R.listRuleSets(container, cohortId),
+        twoPerson: twoPersonActivation(scope.cohort), pending: layer ? pendingView(settings, scope.account, nowMs) : null });
     }
     if (method !== "POST" || !ACTIONS.has(action)) return reply(404, { ok: false, code: "NOT_FOUND", error: "غير موجود." });
 
@@ -117,8 +134,16 @@ async function handler(request, deps = {}, obs = null) {
       const settings = await R.saveSessions(container, cohortId, { sessions: body.sessions, expectedRev: body.expectedRev, nowMs }, deps);
       return reply(200, { ok: true, settings: publicSettings(settings) });
     }
+    if (action === "cancel") {
+      const refused = await recorded({ cancelled: true });
+      if (refused) return refused;
+      const settings = await R.cancelActivation(container, cohortId, { expectedRev: body.expectedRev, nowMs });
+      return reply(200, { ok: true, settings: publicSettings(settings) });
+    }
     if (!R.isRuleSetId(ruleSetId)) return reply(404, { ok: false, code: "BAGRUT_RULESET_NOT_FOUND", error: MESSAGES.BAGRUT_RULESET_NOT_FOUND });
-    const refused = await recorded({ ruleSetId });
+    // BGR37: on a two-person layer «activate» is a REQUEST (recorded as one); the change is made by another coordinator's «approve».
+    const twoPerson = twoPersonActivation(scope.cohort);
+    const refused = await recorded(action === "activate" && twoPerson ? { ruleSetId, request: true } : { ruleSetId });
     if (refused) return refused;
     if (action === "draft-save") {
       const { doc, unconfirmed } = await R.saveDraft(container, cohortId, ruleSetId, { rules: body.rules, expectedRev: body.expectedRev, nowMs });
@@ -127,6 +152,14 @@ async function handler(request, deps = {}, obs = null) {
     if (action === "publish") {
       const doc = await R.publishDraft(container, cohortId, ruleSetId, { expectedRev: body.expectedRev, actor, nowMs });
       return reply(200, { ok: true, ruleSet: R.summary(doc) });
+    }
+    if (action === "approve") {
+      const settings = await R.approveActivation(container, cohortId, ruleSetId, { expectedRev: body.expectedRev, actor, nowMs });
+      return reply(200, { ok: true, settings: publicSettings(settings) });
+    }
+    if (twoPerson) {
+      const settings = await R.requestActivation(container, cohortId, ruleSetId, { expectedRev: body.expectedRev, actor, nowMs });
+      return reply(202, { ok: true, requested: true, settings: publicSettings(settings), pending: pendingView(settings, actor, nowMs) });
     }
     const settings = await R.activateRuleSet(container, cohortId, ruleSetId, { expectedRev: body.expectedRev, nowMs });
     return reply(200, { ok: true, settings: publicSettings(settings) });

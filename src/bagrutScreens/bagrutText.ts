@@ -76,7 +76,12 @@ export function requiredText(required: RequiredGrade): string {
 
 const CHANGE_KIND: Record<string, string> = {
   "grade.set": "علامة", "grade.delete": "حذف علامة", "grade.restore": "استعادة علامة", "grade.import": "علامة من المصنّف",
-  "estimate.set": "التقدير اليدوي", "note.set": "ملاحظة الطاقم", "plan.set": "المسار والمواد"
+  "estimate.set": "التقدير اليدوي", "note.set": "ملاحظة الطاقم", "plan.set": "المسار والمواد",
+  "intervention.add": "تدخّل جديد", "intervention.close": "إنجاز تدخّل"
+};
+/** BGR34 — the fixed kinds of an intervention (no free text). */
+export const INTERVENTION_LABEL: Record<string, string> = {
+  meeting: "لقاء مع الطالب", parents: "تواصل مع الأهل", tutoring: "دروس تقوية", counselor: "إحالة إلى المستشار/ة", plan: "خطة تعلّم"
 };
 export const changeKindText = (kind: string): string => CHANGE_KIND[kind] || "تغيير";
 export function changeSourceText(source: string): string {
@@ -103,6 +108,11 @@ export function changeValueText(change: Pick<BagrutChange, "kind">, value: unkno
   if (change.kind.startsWith("grade.")) return attemptText(value);
   if (change.kind === "estimate.set") return value === null || value === undefined ? "بلا تقدير" : ESTIMATE_LABEL[value as ManualEstimate] || "—";
   if (change.kind === "note.set") return typeof value === "string" && value ? "«" + value + "»" : "بلا ملاحظة";
+  if (change.kind.startsWith("intervention.")) {
+    const iv = value as { type?: unknown; date?: unknown; status?: unknown } | null;
+    if (!iv || typeof iv !== "object") return "لا شيء";
+    return (INTERVENTION_LABEL[String(iv.type)] || "—") + " " + String(iv.date || "") + (iv.status === "done" ? " (أُنجز)" : "");
+  }
   if (change.kind === "plan.set") {
     const plan = value as { subjects?: unknown } | null;
     return plan && Array.isArray(plan.subjects) ? plan.subjects.length + " مادة" : "—";

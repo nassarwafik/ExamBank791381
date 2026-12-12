@@ -1,7 +1,7 @@
 const storage = require("../platform-storage");
 const { isSafeId } = require("../roster-input");
 const { isStudentInClass, studentClassIds } = require("../class-membership");
-const { readCohort, listCohorts, isHomeroomOf, isCoordinatorOf, isCoordinatorAccountId, isCohortId, homeroomPointerName } = require("./cohorts");
+const { readCohort, listCohorts, isHomeroomOf, isCoordinatorOf, isPrincipalOf, subjectTeacherOf, isCoordinatorAccountId, isCohortId, homeroomPointerName } = require("./cohorts");
 const { readTeacherMfa, hasStepUp, STEP_UP_WINDOW_MS } = require("../identity/teacher-mfa");
 
 // BGR2 — «بجروتي+»: THE scope decision of the module (docs/enterprise-bagrut-bgr-plan.md §4.1). Every teacher route of the module
@@ -22,6 +22,15 @@ const { readTeacherMfa, hasStepUp, STEP_UP_WINDOW_MS } = require("../identity/te
 //        homeroom  the class is a homeroom of the cohort (listed and pointed at) AND its document's stamped ownerId
 //                  equals the account exactly — a class without ownerId (pre-tenancy, shared) is never accepted         → else 404
 //                  → that class only
+//        principal BGR35 — ONLY where the route asked for it (`summary`: the reports route's reading, counts only), and never
+//                  for a write. The account is one of the cohort's principals                                         → else 404
+//                  AND this SESSION passed the second factor within the window                                         → else 403
+//                  → every homeroom class of the cohort; the ROUTE answers counts only (lib/bagrut/report.js summaryOf)
+//        subject   BGR36 — ONLY where the route asked for it (`subjects`: the records route — its roster, projected to the
+//                  teacher's subjects, and its save, of those subjects' grades only). The account is one of the cohort's
+//                  subject teachers                                                                                    → else 404
+//                  AND this SESSION passed the second factor within the window                                         → else 403
+//                  → every homeroom class of the cohort, and `subjectIds` (the ROUTE projects and checks every op)
 //      anything else                                                                                                  → 404
 //   A refusal for «not yours» is the SAME 404 as «does not exist»: existence is not disclosed (the tenancy rule).
 //   A storage error is thrown to the route, which answers 503 — never data, never «not found».
@@ -50,7 +59,7 @@ function ownsClassroom(classroom, classId, account) {
 }
 
 /**
- * → { ok: true, via: "layer" | "homeroom", account, cohort, classIds } | { ok: false, response }.
+ * → { ok: true, via: "layer" | "homeroom" | "principal" | "subject", account, cohort, classIds, subjectIds? } | { ok: false, response }.
  * `request` = { cohortId, scope, classId }; `nowMs` is the server clock; `window` the step-up window a layer request needs.
  */
 /** The cohort's homerooms that are homerooms RIGHT NOW (lib/bagrut/cohorts.js `isHomeroomOf`), in the cohort's order; the pointers
@@ -61,7 +70,7 @@ async function currentHomerooms(container, cohort, deps = {}) {
   return ids.filter((_, i) => current[i] === true);
 }
 
-async function resolveBagrutScope(user, request, { container, nowMs, deps = {}, window = STEP_UP_WINDOW_MS, write = false }) {
+async function resolveBagrutScope(user, request, { container, nowMs, deps = {}, window = STEP_UP_WINDOW_MS, write = false, summary = false, subjects = false }) {
   const account = bagrutAccountOf(user);
   if (!account) return accountRequired();
   const cohortId = String((request && request.cohortId) || "");
@@ -83,6 +92,24 @@ async function resolveBagrutScope(user, request, { container, nowMs, deps = {}, 
     const classroom = await dl(container, CLASS_PREFIX + classId + ".json");
     if (!ownsClassroom(classroom, classId, account)) return notFound();
     return writable(cohort, { ok: true, via: "homeroom", account, cohort, classIds: [classId] }, write);
+  }
+
+  // BGR35: a route that did not ask for the counts-only reading never gets this scope — a principal naming it anywhere else (a roster,
+  // a card, a save, the rules, the log, an import) gets the 404 of a stranger. Fail closed: the default is «no».
+  if (request.scope === "principal" && summary === true && write !== true) {
+    if (!isPrincipalOf(cohort, account)) return notFound();
+    const mfa = await readTeacherMfa(container, account, deps);
+    if (!hasStepUp(mfa, user.sid, nowMs, window)) return stepUpRequired();
+    return { ok: true, via: "principal", account, cohort, classIds: await currentHomerooms(container, cohort, deps) };
+  }
+
+  // BGR36: the same «only where asked» rule. A subject teacher naming it on any other route is a stranger.
+  if (request.scope === "subject" && subjects === true) {
+    const entry = subjectTeacherOf(cohort, account);
+    if (!entry) return notFound();
+    const mfa = await readTeacherMfa(container, account, deps);
+    if (!hasStepUp(mfa, user.sid, nowMs, window)) return stepUpRequired();
+    return writable(cohort, { ok: true, via: "subject", account, cohort, classIds: await currentHomerooms(container, cohort, deps), subjectIds: [...entry.subjectIds] }, write);
   }
 
   return notFound();
@@ -174,14 +201,17 @@ async function listAccountScopes(user, { container, nowMs, deps = {} }) {
     const classroom = await dl(container, CLASS_PREFIX + classId + ".json");
     return ownsClassroom(classroom, classId, account) && await isHomeroomOf(container, cohort, classId, deps) ? { classId, name: String(classroom.name || "") } : null;
   });
-  const mfa = cohorts.some(cohort => isCoordinatorOf(cohort, account)) ? await readTeacherMfa(container, account, deps) : null;
+  const mfa = cohorts.some(cohort => isCoordinatorOf(cohort, account) || isPrincipalOf(cohort, account) || subjectTeacherOf(cohort, account)) ? await readTeacherMfa(container, account, deps) : null;
   const out = [];
   let at = 0;
   for (const cohort of cohorts) {
     const entry = { cohortId: cohort.cohortId, label: cohort.label, graduationYear: cohort.graduationYear, ...(cohort.status !== "active" ? { archived: true } : {}), layer: null, homerooms: [] };
     if (isCoordinatorOf(cohort, account)) entry.layer = { steppedUp: hasStepUp(mfa, user.sid, nowMs) };
+    if (isPrincipalOf(cohort, account)) entry.principal = { steppedUp: hasStepUp(mfa, user.sid, nowMs) };   // BGR35: counts only
+    const teaching = subjectTeacherOf(cohort, account);   // BGR36: his subjects' grades only
+    if (teaching) entry.subjects = { subjectIds: [...teaching.subjectIds], steppedUp: hasStepUp(mfa, user.sid, nowMs) };
     for (let i = 0; i < cohort.homerooms.length; i++, at++) if (owned[at]) entry.homerooms.push(owned[at]);
-    if (entry.layer || entry.homerooms.length) out.push(entry);
+    if (entry.layer || entry.principal || entry.subjects || entry.homerooms.length) out.push(entry);
   }
   return { ok: true, account, cohorts: out, measure: { cohorts: cohorts.length, homerooms: checks.length } };
 }

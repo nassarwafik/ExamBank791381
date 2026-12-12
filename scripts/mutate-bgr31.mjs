@@ -16,7 +16,7 @@ const LIB = "api/src/lib/bagrut/snapshots.js";
 const one = (id, what, file, find, replace) => ({ id: "BGR31-M" + id, what, edits: [{ file, find, replace }] });
 
 export const MUTANTS = [
-  one(1, "taking a snapshot is not a write (an archived layer takes one)", ROUTE, "write: snapshotting });", "write: false });"),
+  one(1, "taking a snapshot is not a write (an archived layer takes one)", ROUTE, "write: snapshotting, summary: !exporting && !snapshotting });", "write: false, summary: !exporting && !snapshotting });"),
   one(2, "a snapshot is asked of the scope the query names, not of the layer", ROUTE, "if (exporting || snapshotting) {", "if (exporting) {"),
   one(3, "a homeroom teacher reads the whole layer's trend", ROUTE, "scope.via === \"layer\" ? null : scope.classIds", "null"),
   one(4, "a layer without rules answers a snapshot as if taken", ROUTE, "return snapshotting ? reply(409,", "return false ? reply(409,"),

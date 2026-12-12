@@ -7,14 +7,18 @@ import type { Attempt, CertificateReason, CertificateStatus, GradeStatus, Manual
 import type { Finding, FinalDifference, WorkbookGrid } from "../bagrut/import/workbook";
 import type { SbCount, SbLabels, SbReason, SbRequired, StudentBagrutCard } from "../student/studentBagrutView";
 
-export type BagrutScopeKind = "layer" | "homeroom";
-/** What a request is asked for: a whole layer (its coordinator) or one homeroom class (its teacher). */
+export type BagrutScopeKind = "layer" | "homeroom" | "principal" | "subject";
+/** What a request is asked for: a whole layer (its coordinator), one homeroom class (its teacher), or (BGR35) a layer's counts only
+ *  (its principal — the server answers that one on the reports route only, and a 404 everywhere else). */
 export type BagrutScopeRef = { cohortId: string; scope: BagrutScopeKind; classId?: string };
-export type BagrutEntry = { cohortId: string; label: string; graduationYear: number; archived?: boolean; layer: { steppedUp: boolean } | null; homerooms: { classId: string; name: string }[] };
+export type BagrutEntry = { cohortId: string; label: string; graduationYear: number; archived?: boolean; layer: { steppedUp: boolean } | null; principal?: { steppedUp: boolean }; subjects?: { subjectIds: string[]; steppedUp: boolean }; homerooms: { classId: string; name: string }[] };
 
 export type BagrutAttempt = Attempt & { source?: string; enteredAt?: string; enteredBy?: string };
 export type BagrutPlan = { trackId: string | null; subjects: string[]; schoolItemsDone: string[] };
-export type BagrutRecord = { rev: number; plan: BagrutPlan; grades: Record<string, BagrutAttempt[]>; estimate: ManualEstimate | null; staffNote: string };
+/** BGR34 — what the staff did for a student: a fixed type, its day, an optional follow-up day. Never shown to the student. */
+export type InterventionType = "meeting" | "parents" | "tutoring" | "counselor" | "plan";
+export type BagrutIntervention = { interventionId: string; type: InterventionType; date: string; followUp: string | null; status: "open" | "done"; createdAt: string; createdBy: string; closedAt?: string; closedBy?: string };
+export type BagrutRecord = { rev: number; plan: BagrutPlan; grades: Record<string, BagrutAttempt[]>; estimate: ManualEstimate | null; staffNote: string; interventions?: BagrutIntervention[] };
 export type BagrutSubjectSummary = { standing: SubjectStanding; state: string; final: number | null; passed: boolean | null; missing: string[]; required: RequiredGrade };
 export type BagrutResults = {
   subjects: Record<string, BagrutSubjectSummary>;
@@ -43,7 +47,9 @@ export type GradeOp = { kind: "grade.set"; questionnaire: string; attemptId?: st
 export type RecordOp = GradeOp
   | { kind: "estimate.set"; estimate: ManualEstimate | null }
   | { kind: "note.set"; staffNote: string }
-  | { kind: "plan.set"; trackId: string | null; subjects: string[]; schoolItemsDone: string[] };
+  | { kind: "plan.set"; trackId: string | null; subjects: string[]; schoolItemsDone: string[] }
+  | { kind: "intervention.add"; type: InterventionType; date: string; followUp: string | null }
+  | { kind: "intervention.close"; interventionId: string };
 export type SaveItem = { studentId: string; expectedRev: number; ops: RecordOp[] };
 export type SaveResult = { studentId: string; ok: boolean; rev?: number | null; changed?: number; code?: string };
 
@@ -60,7 +66,9 @@ export type ActivationImpact = {
   unknownPlans: { subjects: { subjectId: string; students: number }[]; tracks: { trackId: string; students: number }[] };
   exams: { sessionId: string; questionnaire: string; date: string }[];
 };
-export type BagrutRulesView = { ok: true; via: BagrutScopeKind; settings: BagrutSettings; active: RuleSetDoc | null; ruleSets: RuleSetSummary[] };
+/** BGR37 — a request to activate a rule set, waiting for ANOTHER coordinator (the layer's coordinators see it; never who asked). */
+export type PendingActivation = { ruleSetId: string; requestedAt: string; expiresAt: string; mine: boolean; expired: boolean };
+export type BagrutRulesView = { ok: true; via: BagrutScopeKind; settings: BagrutSettings; active: RuleSetDoc | null; ruleSets: RuleSetSummary[]; twoPerson?: boolean; pending?: PendingActivation | null };
 
 export type MfaStatus = { enrolled: boolean; enrolmentOpen: boolean; steppedUp: boolean; stepUpUntil: string; recoveryCodesLeft: number; locked: boolean };
 
@@ -102,6 +110,22 @@ export type BagrutReport = {
 export type BagrutStatusCounts = { eligible: number; missing: number; at_risk: number; impossible: number; needs_decision: number; other: number };
 export type BagrutTrendDay = { day: string; takenAt: string; totals: { students: number; byStatus: BagrutStatusCounts }; classes: { classId: string; students: number; byStatus: BagrutStatusCounts }[] };
 export type BagrutTrend = { ok: true; via: BagrutScopeKind; days: BagrutTrendDay[]; unreadable: number };
+/** BGR35 — the principal's reading of a layer: counts only (no student, no name, no grade). */
+export type BagrutSummary = {
+  passMark: number; today: string;
+  totals: { students: number; byStatus: Record<string, number> };
+  classes: { classId: string; name: string; students: number; byStatus: Record<string, number> }[];
+  subjects: { subjectId: string; labels: SbLabels; units: number | null; taking: number; byStanding: Record<string, number> }[];
+};
+export type BagrutSummaryAnswer = { ok: true; via: "principal"; ruleSetId: string | null; cohort: { cohortId: string; label: string; graduationYear: number }; summary: BagrutSummary | null };
+/** BGR36 — a subject teacher's sheet: every student of the layer, the grades of HIS subjects' questionnaires only. */
+export type BagrutSubjectStudent = { userId: string; displayName: string; classId: string; record: { rev: number; grades: Record<string, BagrutAttempt[]> } };
+export type BagrutSubjectSheet = {
+  ok: true; via: "subject"; ruleSetId: string | null; cohort: { cohortId: string; label: string; graduationYear: number };
+  subjects: { subjectId: string; labels: SbLabels; units: number | null }[];
+  questionnaires: { key: string; labels: SbLabels; codes: string[] }[];
+  homerooms: { classId: string; name: string; students: BagrutSubjectStudent[] }[];
+};
 export type BagrutReportAnswer = { ok: true; via: BagrutScopeKind | "owner"; ruleSetId: string | null; cohort: { cohortId: string; label: string; graduationYear: number }; report: BagrutReport | null };
 
 const query = (ref: BagrutScopeRef, extra: Record<string, string> = {}) =>
@@ -155,7 +179,12 @@ export const bagrutApi = {
   impact: (token: string, cohortId: string, ruleSetId: string) =>
     teacherFetchJson<{ ok: true; ruleSetId: string; activeRuleSetId: string | null; impact: ActivationImpact }>(token, "/api/bagrut-rules/impact", post({ cohortId, ruleSetId }), "تعذّر حساب أثر التفعيل."),
   activate: (token: string, cohortId: string, ruleSetId: string, expectedRev: number) =>
-    teacherFetchJson<{ ok: true; settings: BagrutSettings }>(token, "/api/bagrut-rules/activate", post({ cohortId, ruleSetId, expectedRev }), "تعذّر تفعيل مجموعة القواعد."),
+    teacherFetchJson<{ ok: true; settings: BagrutSettings; requested?: boolean }>(token, "/api/bagrut-rules/activate", post({ cohortId, ruleSetId, expectedRev }), "تعذّر تفعيل مجموعة القواعد."),
+  // BGR37 — another coordinator approves the open request (a fresh second factor), or any coordinator withdraws / declines it.
+  approve: (token: string, cohortId: string, ruleSetId: string, expectedRev: number) =>
+    teacherFetchJson<{ ok: true; settings: BagrutSettings }>(token, "/api/bagrut-rules/approve", post({ cohortId, ruleSetId, expectedRev }), "تعذّرت الموافقة على طلب التفعيل."),
+  cancelActivation: (token: string, cohortId: string, expectedRev: number) =>
+    teacherFetchJson<{ ok: true; settings: BagrutSettings }>(token, "/api/bagrut-rules/cancel", post({ cohortId, expectedRev }), "تعذّر إلغاء طلب التفعيل."),
   sessionsSave: (token: string, cohortId: string, expectedRev: number, sessions: BagrutSession[]) =>
     teacherFetchJson<{ ok: true; settings: BagrutSettings }>(token, "/api/bagrut-rules/sessions-save", post({ cohortId, expectedRev, sessions }), "تعذّر حفظ المواعيد."),
   mfa: (token: string) => teacherFetchJson<MfaStatus & { ok: true }>(token, "/api/bagrut-mfa", {}, "تعذّر تحميل حالة التحقق بخطوتين."),
@@ -166,6 +195,12 @@ export const bagrutApi = {
     teacherFetchJson<BagrutReportAnswer>(token, "/api/bagrut-reports" + query(ref, { ...(extra.onlyClass ? { onlyClass: extra.onlyClass } : {}), ...(extra.cards ? { cards: "1" } : {}) }), {}, "تعذّر تحميل التقرير."),
   /** The layer coordinator's export with the identity numbers: a second factor of the last ten minutes, recorded by the server. */
   exportReport: (token: string, cohortId: string) => teacherFetchJson<BagrutReportAnswer>(token, "/api/bagrut-reports/export", post({ cohortId }), "تعذّر تصدير التقرير."),
+  /** BGR36 — a subject teacher's sheet (his subjects' grades only). */
+  subjectSheet: (token: string, cohortId: string) =>
+    teacherFetchJson<BagrutSubjectSheet>(token, "/api/bagrut-records" + query({ cohortId, scope: "subject" }), {}, "تعذّر تحميل علامات موادك."),
+  /** BGR35 — the principal's counts of a layer. */
+  summary: (token: string, cohortId: string) =>
+    teacherFetchJson<BagrutSummaryAnswer>(token, "/api/bagrut-reports" + query({ cohortId, scope: "principal" }), {}, "تعذّر تحميل ملخّص الطبقة."),
   trend: (token: string, ref: BagrutScopeRef) => teacherFetchJson<BagrutTrend>(token, "/api/bagrut-reports" + query(ref, { view: "trend" }), {}, "تعذّر تحميل الاتجاه."),
   /** BGR31 — the layer coordinator keeps today's counts (again today replaces them). */
   takeSnapshot: (token: string, cohortId: string) =>

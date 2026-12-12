@@ -12,10 +12,13 @@ import BagrutReports from "./BagrutReports";
 import BagrutRules from "./BagrutRules";
 import { SecondFactorGate } from "./BagrutSecondFactor";
 import BagrutStudentCard from "./BagrutStudentCard";
+import BagrutSubjectSheet from "./BagrutSubjectSheet";
+import BagrutSummary from "./BagrutSummary";
 import type { Drafts } from "./bagrutView";
 import { clearBagrutRoute, readBagrutRoute, writeBagrutRoute, type BagrutRoute } from "./bagrutRoute";
 import "../ui/ui.css";
 import "../ui/kit.css";
+import { changedSince, readSeen, revsOf, seenKey, writeSeen } from "./bagrutSeen";
 import "./bagrut.css";
 
 /**
@@ -26,6 +29,8 @@ import "./bagrut.css";
  *
  *   the coordinator        لوحة الطبقة · الصفوف والعلامات · التقارير · آخر التغييرات · القواعد والمواعيد · الاستيراد من Excel
  *   the homeroom teacher   جدول الصف · متابعة الصف · تقارير الصف · آخر التغييرات · القواعد والمواعيد (قراءة)
+ *   the principal (BGR35)  ملخّص الطبقة — counts only, after his second factor; no student, no grade, no tab (BagrutSummary.tsx)
+ *   a subject teacher (BGR36) علامات موادي — his subjects' grades of every student, after his second factor (BagrutSubjectSheet.tsx)
  * (BGR7: «التقارير» — the report, its print and its Excel file, the students' own cards for print; BagrutReports.tsx.)
  *
  * The records are read once per scope and again after every save; results come from the server, and the tables compute what they
@@ -34,11 +39,13 @@ import "./bagrut.css";
 type Door = BagrutScopeRef & { id: string; label: string; needsFactor: boolean; archived: boolean };
 const doorsOf = (entries: BagrutEntry[]): Door[] => entries.flatMap(e => [
   ...(e.layer ? [{ id: e.cohortId + "|layer", cohortId: e.cohortId, scope: "layer" as const, label: e.label + " — الطبقة كلها" + (e.archived ? " (مؤرشفة)" : ""), needsFactor: !e.layer.steppedUp, archived: Boolean(e.archived) }] : []),
+  ...(e.principal ? [{ id: e.cohortId + "|summary", cohortId: e.cohortId, scope: "principal" as const, label: e.label + " — ملخّص الطبقة (أعداد فقط)" + (e.archived ? " (مؤرشفة)" : ""), needsFactor: !e.principal.steppedUp, archived: Boolean(e.archived) }] : []),
+  ...(e.subjects ? [{ id: e.cohortId + "|subject", cohortId: e.cohortId, scope: "subject" as const, label: e.label + " — علامات موادي" + (e.archived ? " (مؤرشفة)" : ""), needsFactor: !e.subjects.steppedUp, archived: Boolean(e.archived) }] : []),
   ...e.homerooms.map(h => ({ id: e.cohortId + "|" + h.classId, cohortId: e.cohortId, scope: "homeroom" as const, classId: h.classId, label: h.name + " — صفي التربوي (" + e.label + ")" + (e.archived ? " (مؤرشفة)" : ""), needsFactor: false, archived: Boolean(e.archived) }))
 ]);
 
 /** The door a route names (`cohortId|layer` or `cohortId|classId`), or "" — only ever matched against the doors the server listed. */
-const routeDoor = (r: BagrutRoute | null) => (r && !("module" in r) ? r.cohortId + "|" + (r.scope === "layer" ? "layer" : r.classId || "") : "");
+const routeDoor = (r: BagrutRoute | null) => (r && !("module" in r) ? r.cohortId + "|" + (r.scope === "layer" ? "layer" : r.scope === "principal" ? "summary" : r.scope === "subject" ? "subject" : r.classId || "") : "");
 const routeTab = (r: BagrutRoute | null) => (r && !("module" in r) && r.tab ? r.tab : "");
 const routeStudent = (r: BagrutRoute | null) => (r && !("module" in r) && r.studentId ? r.studentId : "");
 
@@ -57,6 +64,9 @@ export default function BagrutPage({ token }: { token: string }) {
   const [tab, setTab] = useState(() => routeTab(initialRoute));
   const [cardStudent, setCardStudent] = useState(() => routeStudent(initialRoute));
   const [drafts, setDrafts] = useState<Drafts>({});
+  // BGR33 (§47): the students whose records moved since this device last showed the scope — counted once per visit of a scope.
+  const [fresh, setFresh] = useState<{ scopeKey: string; students: string[] } | null>(null);
+  const counted = useRef("");
   const { confirm, confirmDialog } = useConfirm();
   // BGR23 (§37): grades typed and not saved are not lost silently — closing or reloading the tab asks first (the browser's own question).
   const unsaved = Object.keys(drafts).length > 0;
@@ -80,20 +90,31 @@ export default function BagrutPage({ token }: { token: string }) {
   const scopeRef = useMemo<BagrutScopeRef>(() => ({ cohortId, scope, ...(classId ? { classId } : {}) }), [cohortId, scope, classId]);
   const gated = Boolean(door && (door.needsFactor || factorNeeded));
 
+  /** BGR33: the first reading of a scope in this visit is compared with what the device saw last; every reading is then remembered. */
+  const noteSeen = useCallback((r: BagrutRoster) => {
+    const now = revsOf(r.homerooms), key = seenKey(scopeRef);
+    if (counted.current !== key) {
+      counted.current = key;
+      const before = readSeen(scopeRef);
+      setFresh(before ? { scopeKey: key, students: changedSince(before, now) } : null);
+    }
+    writeSeen(scopeRef, now);
+  }, [scopeRef]);
+
   // Who waits for the next reading of the scope (a table that has just saved): told when it arrived — or failed, or is not asked.
   const waiting = useRef<Array<() => void>>([]);
   useEffect(() => {
     const arrived = () => { const told = waiting.current; waiting.current = []; told.forEach(tell => tell()); };
-    if (!cohortId || gated) { arrived(); return; }
+    if (!cohortId || gated || scope === "principal" || scope === "subject") { arrived(); return; }   // BGR35/36: their own screens read their own answers
     let live = true;
-    Promise.all([bagrutApi.roster(token, scopeRef), bagrutApi.rules(token, scopeRef)]).then(([r, v]) => { if (live) { setRoster(r); setRules(v); setError(""); arrived(); } }, e => {
+    Promise.all([bagrutApi.roster(token, scopeRef), bagrutApi.rules(token, scopeRef)]).then(([r, v]) => { if (live) { noteSeen(r); setRoster(r); setRules(v); setError(""); arrived(); } }, e => {
       if (!live) return;
       if (needsSecondFactor(e)) setFactorNeeded(true);   // the four hours ran out while the page was open
       else setError(errorText(e, "تعذّر تحميل سجلات الطلاب."));
       arrived();
     });
     return () => { live = false; };
-  }, [token, scopeRef, cohortId, gated, dataNonce]);
+  }, [token, scopeRef, cohortId, scope, gated, dataNonce, noteSeen]);
 
   const compiled = useMemo<CompiledRules | null>(() => {
     if (!rules || !rules.active) return null;
@@ -104,6 +125,7 @@ export default function BagrutPage({ token }: { token: string }) {
   const shownCard = useRef(cardStudent);
   const pushedCard = useRef(false);   // the card's entry is ours: closing it is the browser's Back, so no duplicate entry is left
   const openStudent = useCallback((studentId: string) => setCardStudent(studentId), []);
+  const factorRanOut = useCallback(() => setFactorNeeded(true), []);
   const closeCard = useCallback(() => {
     if (pushedCard.current) { pushedCard.current = false; try { history.back(); return; } catch { /* no history: close it here */ } }
     setCardStudent("");
@@ -131,7 +153,7 @@ export default function BagrutPage({ token }: { token: string }) {
   }
 
   if (unavailable || (entries && doors.length === 0)) {
-    return <div className="eb-bg-state" role="status"><h2>«بجروتي+» غير مفعَّل لحسابك</h2><p>يفتحه مالك المنصة لمركّز الطبقة ولمربّي الصف التربوي. إن كنت أحدهما فتواصل مع إدارة المنصة.</p></div>;
+    return <div className="eb-bg-state" role="status"><h2>«بجروتي+» غير مفعَّل لحسابك</h2><p>يفتحه مالك المنصة لمركّز الطبقة ولمربّي الصف التربوي ولمدير الطبقة ولمعلّم المادة. إن كنت أحدهم فتواصل مع إدارة المنصة.</p></div>;
   }
   if (error && !roster) return <div className="eb-bg-state" role="alert"><p>{error}</p><button type="button" className="eb-button" onClick={() => { setError(""); setEntriesNonce(n => n + 1); void reload(); }}>إعادة المحاولة</button></div>;
   if (!entries || !door) return <p className="eb-muted" role="status">جارٍ التحميل...</p>;
@@ -144,6 +166,26 @@ export default function BagrutPage({ token }: { token: string }) {
 
   if (gated) {
     return <div className="eb-bg-page">{picker}<SecondFactorGate token={token} onPassed={() => { setFactorNeeded(false); setEntriesNonce(n => n + 1); void reload(); }} />{confirmDialog}</div>;
+  }
+  if (door.scope === "principal") {
+    return (
+      <div className="eb-bg-page">
+        {picker}
+        {door.archived && <p className="eb-bg-warning" role="status">هذه الطبقة مؤرشفة.</p>}
+        <BagrutSummary key={door.cohortId} token={token} cohortId={door.cohortId} archived={door.archived} onFactorNeeded={factorRanOut} />
+        {confirmDialog}
+      </div>
+    );
+  }
+  if (door.scope === "subject") {
+    return (
+      <div className="eb-bg-page">
+        {picker}
+        {door.archived && <p className="eb-bg-warning" role="status">هذه الطبقة مؤرشفة: لا تُحفظ فيها علامات.</p>}
+        <BagrutSubjectSheet key={door.cohortId} token={token} cohortId={door.cohortId} archived={door.archived} onFactorNeeded={factorRanOut} />
+        {confirmDialog}
+      </div>
+    );
   }
   if (!roster || !rules) return <div className="eb-bg-page">{picker}<p className="eb-muted" role="status">جارٍ التحميل...</p>{confirmDialog}</div>;
 
@@ -163,10 +205,17 @@ export default function BagrutPage({ token }: { token: string }) {
     <div className="eb-bg-page">
       {picker}
       {error && <p className="eb-bg-error" role="alert">{error}</p>}
+      {fresh && fresh.scopeKey === seenKey(scopeRef) && fresh.students.length > 0 && !cardStudent && (
+        <p className="eb-bg-fresh">
+          منذ زيارتك السابقة على هذا الجهاز تغيّر سجل {fresh.students.length === 1 ? "طالب واحد" : <><bdi>{fresh.students.length}</bdi> طلاب</>}.{" "}
+          <button type="button" className="eb-bg-link" onClick={() => { setFresh(null); setTab("changes"); }}>عرض آخر التغييرات</button>{" "}
+          <button type="button" className="eb-bg-link" onClick={() => setFresh(null)}>إخفاء</button>
+        </p>
+      )}
       {door.archived && <p className="eb-bg-warning" role="status">هذه الطبقة مؤرشفة: تُقرأ فقط، ولا يُحفظ فيها أي تغيير.</p>}
       {cardStudent
         ? <BagrutStudentCard key={cardStudent} token={token} scopeRef={scopeRef} compiled={compiled} studentId={cardStudent} sessions={rules.settings.sessions} canDelete={layer} onBack={closeCard} onChanged={reload} />
-        : <Tabs label="أقسام بجروتي+" tabs={tabs} selectedId={selected} onSelect={setTab} />}
+        : <Tabs label="أقسام بجروتي+" tabs={tabs} selectedId={selected} onSelect={t => { setTab(t); if (t === "changes") setFresh(null); }} />}
       {confirmDialog}
     </div>
   );

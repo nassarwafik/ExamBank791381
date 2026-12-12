@@ -224,3 +224,10 @@
 .eb-bg-whatif-list{ display:flex; flex-direction:column; gap:var(--eb-space-1); padding-inline-start:var(--eb-space-4); }
 .eb-bg-whatif-list li{ display:flex; flex-wrap:wrap; gap:var(--eb-space-2); align-items:baseline; }
 .eb-bg-whatif-result{ margin-block-start:var(--eb-space-3); padding:var(--eb-space-3); border-inline-start:3px solid var(--eb-info, var(--eb-muted)); }
+/* BGR33 — «جديد منذ زيارتك»: a quiet line above the tabs, not an alert */
+.eb-bg-fresh{ margin:0; padding:var(--eb-space-2) var(--eb-space-3); border-inline-start:3px solid var(--eb-info-tx); background:var(--eb-info-bg); }
+/* BGR34 — interventions on the card */
+.eb-bg-interventions-list{ list-style:none; margin:0 0 var(--eb-space-3); padding:0; display:grid; gap:var(--eb-space-1); }
+.eb-bg-interventions-list li{ display:flex; flex-wrap:wrap; gap:var(--eb-space-2); align-items:center; justify-content:space-between; }
+.eb-bg-interventions-form{ display:flex; flex-wrap:wrap; gap:var(--eb-space-2); align-items:flex-end; }
+.eb-bg-interventions-form label{ display:grid; gap:var(--eb-space-1); }
