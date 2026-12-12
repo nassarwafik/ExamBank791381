@@ -30,6 +30,11 @@ export default function BagrutRules({ token, scopeRef, view, canManage, onChange
   const { confirm, confirmDialog } = useConfirm();
   const cohortId = scopeRef.cohortId;
   const active = view.active;
+  // BGR37 — two-person activation: the server decides (a request, another coordinator's approval); the screen reflects it.
+  const twoPerson = view.twoPerson === true;
+  const pending = view.pending ?? null;
+  const pendingOpen = pending !== null && !pending.expired;
+  const pendingLabel = pending ? view.ruleSets.find(s => s.ruleSetId === pending.ruleSetId)?.label || "مجموعة قواعد" : "";
 
   async function act(action: () => Promise<void>, fallback: string) {
     if (busy) return;
@@ -62,18 +67,40 @@ export default function BagrutRules({ token, scopeRef, view, canManage, onChange
     }
     setDraft(null); setNotice("نُشرت المجموعة. فعّلها لتُحسب بها نتائج الطبقة."); onChanged();
   }, "تعذّر نشر مجموعة القواعد.");
-  const activate = (set: RuleSetSummary) => act(async () => {
-    // BGR24 (§38): the effect on the layer first — the server reads every student under both sets and writes nothing. If it cannot be
-    // read, the confirmation says so and the coordinator still decides.
-    let effect: string;
-    try { effect = impactText((await run(() => bagrutApi.impact(token, cohortId, set.ruleSetId))).impact); } catch (e) {
+  // BGR24 (§38): the effect on the layer first — the server reads every student under both sets and writes nothing. If it cannot be
+  // read, the confirmation says so and the coordinator still decides.
+  async function effectOf(ruleSetId: string) {
+    try { return impactText((await run(() => bagrutApi.impact(token, cohortId, ruleSetId))).impact); } catch (e) {
       if (e instanceof SecondFactorCancelled) throw e;
-      effect = "تعذّر حساب أثر التفعيل على الطلاب.";
+      return "تعذّر حساب أثر التفعيل على الطلاب.";
+    }
+  }
+  const activate = (set: RuleSetSummary) => act(async () => {
+    const effect = await effectOf(set.ruleSetId);
+    if (twoPerson) {
+      if (!(await confirm({ title: "طلب تفعيل مجموعة القواعد", message: "تفعيل «" + set.label + "» في هذه الطبقة يحتاج موافقة مركّز آخر خلال 72 ساعة. لا يتغيّر شيء حتى يوافق. " + effect, confirmLabel: "إرسال الطلب" }))) return;
+      await run(() => bagrutApi.activate(token, cohortId, set.ruleSetId, view.settings.rev));
+      setNotice("أُرسل طلب التفعيل. تُفعَّل المجموعة حين يوافق مركّز آخر في الطبقة."); onChanged();
+      return;
     }
     if (!(await confirm({ title: "تفعيل مجموعة القواعد", message: "تُحسب نتائج كل طلاب الطبقة بـ«" + set.label + "» من الآن. العلامات المسجَّلة لا تتغيّر. " + effect, confirmLabel: "تفعيل" }))) return;
     await run(() => bagrutApi.activate(token, cohortId, set.ruleSetId, view.settings.rev));
     setNotice("فُعِّلت المجموعة."); onChanged();
   }, "تعذّر تفعيل مجموعة القواعد.");
+  const approve = () => act(async () => {
+    if (!pending) return;
+    const effect = await effectOf(pending.ruleSetId);
+    if (!(await confirm({ title: "الموافقة على طلب التفعيل", message: "تُحسب نتائج كل طلاب الطبقة بـ«" + pendingLabel + "» من الآن. العلامات المسجَّلة لا تتغيّر. " + effect, confirmLabel: "موافقة وتفعيل" }))) return;
+    await run(() => bagrutApi.approve(token, cohortId, pending.ruleSetId, view.settings.rev));
+    setNotice("وافقتَ على الطلب، فُعِّلت المجموعة."); onChanged();
+  }, "تعذّرت الموافقة على طلب التفعيل.");
+  const cancelRequest = () => act(async () => {
+    if (!pending) return;
+    const title = pending.expired ? "إزالة الطلب المنتهي" : pending.mine ? "سحب طلب التفعيل" : "رفض طلب التفعيل";
+    if (!(await confirm({ title, message: "يُزال طلب تفعيل «" + pendingLabel + "»، وتبقى القواعد المفعَّلة كما هي.", confirmLabel: pending.expired ? "إزالة" : pending.mine ? "سحب الطلب" : "رفض الطلب" }))) return;
+    await run(() => bagrutApi.cancelActivation(token, cohortId, view.settings.rev));
+    setNotice("أُزيل طلب التفعيل."); onChanged();
+  }, "تعذّر إلغاء طلب التفعيل.");
 
   return (
     <div className="eb-bg-rules">
@@ -117,6 +144,18 @@ export default function BagrutRules({ token, scopeRef, view, canManage, onChange
         )}
       </section>
 
+      {canManage && pending && (
+        <section className="eb-bg-section" aria-labelledby="eb-bg-rules-pending">
+          <h3 id="eb-bg-rules-pending">طلب تفعيل بانتظار الموافقة</h3>
+          <p>تفعيل <strong><bdi>{pendingLabel}</bdi></strong> · طُلب <bdi dir="ltr">{whenText(pending.requestedAt)}</bdi> · {pending.expired ? "انتهت مدته" : "ينتهي"} <bdi dir="ltr">{whenText(pending.expiresAt)}</bdi></p>
+          <p className={pending.expired ? "eb-bg-warning" : "eb-muted"} role="status">{pending.expired ? "انتهت مدة هذا الطلب ولم يُفعَّل شيء. يمكن طلب التفعيل من جديد." : pending.mine ? "طلبتَه أنت: يوافق عليه مركّز آخر في الطبقة." : "طلبه مركّز آخر في الطبقة: راجع الأثر ثم وافق أو ارفض."}</p>
+          <div className="eb-bg-actions">
+            {pendingOpen && !pending.mine && <button type="button" className="eb-button is-primary" disabled={busy} onClick={() => void approve()}>موافقة وتفعيل</button>}
+            <button type="button" className="eb-button is-quiet" disabled={busy} onClick={() => void cancelRequest()}>{pending.expired ? "إزالة الطلب" : pending.mine ? "سحب الطلب" : "رفض الطلب"}</button>
+          </div>
+        </section>
+      )}
+
       {canManage && (
         <section className="eb-bg-section" aria-labelledby="eb-bg-rules-sets">
           <h3 id="eb-bg-rules-sets">مجموعات القواعد</h3>
@@ -130,7 +169,7 @@ export default function BagrutRules({ token, scopeRef, view, canManage, onChange
                     <StatusBadge tone={set.state === "draft" ? "warn" : isActive ? "success" : "neutral"}>{set.state === "draft" ? "مسودة" : isActive ? "منشورة ومفعَّلة" : "منشورة"}</StatusBadge>
                     {set.state === "draft" && <button type="button" className="eb-button is-small" disabled={busy} onClick={() => void openDraft(set.ruleSetId)} aria-label={"تعديل المسودة «" + set.label + "»"}>تعديل</button>}
                     {set.state === "draft" && <button type="button" className="eb-button is-small" disabled={busy} onClick={() => void publish(set)} aria-label={"نشر «" + set.label + "»"}>نشر</button>}
-                    {set.state === "published" && !isActive && <button type="button" className="eb-button is-small is-primary" disabled={busy} onClick={() => void activate(set)} aria-label={"تفعيل «" + set.label + "»"}>تفعيل</button>}
+                    {set.state === "published" && !isActive && !pendingOpen && <button type="button" className="eb-button is-small is-primary" disabled={busy} onClick={() => void activate(set)} aria-label={(twoPerson ? "طلب تفعيل «" : "تفعيل «") + set.label + "»"}>{twoPerson ? "طلب التفعيل" : "تفعيل"}</button>}
                     <button type="button" className="eb-button is-small is-quiet" disabled={busy} onClick={() => void createDraft(set.ruleSetId)} aria-label={"مسودة جديدة من «" + set.label + "»"}>مسودة جديدة منها</button>
                   </li>
                 );

@@ -15,6 +15,9 @@ const { SEED_RULE_SET } = require("../shared-finalization/bagrut/seedRuleSet.js"
 //     { schemaVersion: 1, cohortId, rev, ruleSetId: <the ACTIVE published rule set> | null, sessions: [{ sessionId, label,
 //       exams: [{ questionnaire, date }] }], updatedAt }
 //     The coordinator's document (the cohort document itself is the owner's, and is what the scope is read from).
+//     BGR37: `pending?: { ruleSetId, requestedBy, requestedAt, expiresAt }` — on a layer where the owner turned on TWO-PERSON
+//     activation (cohort `twoPersonActivation: true`), «activate» only stores this request; ANOTHER coordinator approves it (with a
+//     fresh second factor) before it expires (72 h), and only then is `ruleSetId` changed. The one who asked never approves.
 //
 // Rules are validated by the ENGINE (shared-finalization/bagrut): a rule set with an «error» problem is never stored, and one with an
 // «unconfirmed» problem (units the coordinator has not stated) can be drafted but not published. Nothing here computes a grade.
@@ -24,6 +27,8 @@ const RULESET_ID_RE = /^rs_[a-f0-9]{16}$/;
 const SESSION_ID_RE = /^[a-z0-9][a-z0-9-]{0,31}$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const MAX_RULESET_BYTES = 200 * 1024, MAX_SESSIONS = 24, MAX_EXAMS = 80, MAX_LABEL = 80;
+const PENDING_MS = 72 * 60 * 60 * 1000;   // BGR37: a request to activate expires after 72 hours
+const ISO_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?Z$/;
 
 class RulesError extends Error {
   constructor(status, code, extra = {}) { super(code); this.name = "RulesError"; this.status = status; this.code = code; this.extra = extra; }
@@ -38,8 +43,15 @@ const emptySettings = cohortId => ({ schemaVersion: 1, cohortId, rev: 0, ruleSet
 
 function validSettings(doc, cohortId) {
   return Boolean(doc && typeof doc === "object" && doc.schemaVersion === 1 && doc.cohortId === cohortId && Number.isInteger(doc.rev) && doc.rev >= 0
-    && (doc.ruleSetId === null || isRuleSetId(doc.ruleSetId)) && Array.isArray(doc.sessions));
+    && (doc.ruleSetId === null || isRuleSetId(doc.ruleSetId)) && Array.isArray(doc.sessions) && (doc.pending === undefined || validPending(doc.pending)));
 }
+/** BGR37: a stored request this code cannot read makes the settings unreadable (503) — never «no request» and never «approved». */
+function validPending(p) {
+  return Boolean(p && typeof p === "object" && isRuleSetId(p.ruleSetId) && typeof p.requestedBy === "string" && p.requestedBy.length > 0
+    && ISO_RE.test(String(p.requestedAt)) && ISO_RE.test(String(p.expiresAt)) && Date.parse(p.expiresAt) > Date.parse(p.requestedAt));
+}
+/** Whether the stored request is still open at `nowMs` (an expired one is shown as expired and approves nothing). */
+const pendingOpen = (p, nowMs) => Boolean(p) && nowMs < Date.parse(p.expiresAt);
 function validRuleSetDoc(doc, id) {
   return Boolean(doc && typeof doc === "object" && doc.schemaVersion === 1 && doc.ruleSetId === id && (doc.state === "draft" || doc.state === "published")
     && Number.isInteger(doc.rev) && doc.rev >= 0 && doc.rules && typeof doc.rules === "object");
@@ -155,12 +167,50 @@ function mutateSettings(container, cohortId, expectedRev, mutate) {
   });
 }
 
-/** The cohort starts to use a PUBLISHED rule set (every result of the cohort is computed with it from the next request). */
-async function activateRuleSet(container, cohortId, ruleSetId, { expectedRev, nowMs }) {
+const withoutPending = s => { const rest = { ...s }; delete rest.pending; return rest; };
+async function readPublished(container, cohortId, ruleSetId) {
   const doc = await readRuleSetDoc(container, cohortId, ruleSetId);
   if (!doc) throw new RulesError(404, "BAGRUT_RULESET_NOT_FOUND");
   if (doc.state !== "published") throw new RulesError(409, "BAGRUT_RULESET_NOT_PUBLISHED");
-  return mutateSettings(container, cohortId, expectedRev, s => ({ ...s, ruleSetId, rev: s.rev + 1, updatedAt: new Date(nowMs).toISOString() }));
+  return doc;
+}
+
+/** The cohort starts to use a PUBLISHED rule set (every result of the cohort is computed with it from the next request). A request
+ *  that was waiting (BGR37) is dropped: the layer's rules were just decided. */
+async function activateRuleSet(container, cohortId, ruleSetId, { expectedRev, nowMs }) {
+  await readPublished(container, cohortId, ruleSetId);
+  return mutateSettings(container, cohortId, expectedRev, s => ({ ...withoutPending(s), ruleSetId, rev: s.rev + 1, updatedAt: new Date(nowMs).toISOString() }));
+}
+
+/** BGR37 — two-person activation, step 1: the request is stored; nothing the layer computes changes. One open request at a time. */
+async function requestActivation(container, cohortId, ruleSetId, { expectedRev, actor, nowMs }) {
+  await readPublished(container, cohortId, ruleSetId);
+  return mutateSettings(container, cohortId, expectedRev, s => {
+    if (pendingOpen(s.pending, nowMs)) throw new RulesError(409, "BAGRUT_ACTIVATION_PENDING", { rev: s.rev });
+    const iso = new Date(nowMs).toISOString();
+    return { ...s, pending: { ruleSetId, requestedBy: actor, requestedAt: iso, expiresAt: new Date(nowMs + PENDING_MS).toISOString() }, rev: s.rev + 1, updatedAt: iso };
+  });
+}
+
+/** BGR37 — step 2: ANOTHER coordinator approves the open request for THIS rule set; only then does the layer use it. Checked inside
+ *  the compare-and-set, so a request cancelled, replaced or expired meanwhile approves nothing. */
+async function approveActivation(container, cohortId, ruleSetId, { expectedRev, actor, nowMs }) {
+  await readPublished(container, cohortId, ruleSetId);
+  return mutateSettings(container, cohortId, expectedRev, s => {
+    const p = s.pending;
+    if (!p || p.ruleSetId !== ruleSetId) throw new RulesError(409, "BAGRUT_NO_PENDING", { rev: s.rev });
+    if (!pendingOpen(p, nowMs)) throw new RulesError(409, "BAGRUT_PENDING_EXPIRED", { rev: s.rev });
+    if (p.requestedBy === actor) throw new RulesError(403, "BAGRUT_SELF_APPROVAL");
+    return { ...withoutPending(s), ruleSetId, rev: s.rev + 1, updatedAt: new Date(nowMs).toISOString() };
+  });
+}
+
+/** BGR37 — the request is withdrawn (by its author) or declined (by another coordinator), open or expired. */
+async function cancelActivation(container, cohortId, { expectedRev, nowMs }) {
+  return mutateSettings(container, cohortId, expectedRev, s => {
+    if (!s.pending) throw new RulesError(409, "BAGRUT_NO_PENDING", { rev: s.rev });
+    return { ...withoutPending(s), rev: s.rev + 1, updatedAt: new Date(nowMs).toISOString() };
+  });
 }
 
 /** Exam sessions and dates. A date is a calendar day; an exam names a questionnaire of the ACTIVE rule set when there is one. */
@@ -188,5 +238,5 @@ async function saveSessions(container, cohortId, { sessions, expectedRev, nowMs 
 
 module.exports = {
   DATA_PREFIX, RulesError, dataPrefix, settingsName, ruleSetName, isRuleSetId, readSettings, readRuleSetDoc, activeRules, listRuleSets, createDraft,
-  saveDraft, publishDraft, activateRuleSet, saveSessions, resetRulesCache, summary
+  saveDraft, publishDraft, activateRuleSet, requestActivation, approveActivation, cancelActivation, pendingOpen, PENDING_MS, saveSessions, resetRulesCache, summary
 };

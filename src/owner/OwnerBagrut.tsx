@@ -199,6 +199,10 @@ export default function OwnerBagrut({ token, onSignedOut }: { token: string; onS
                 setNotice(archived ? "أُرشفت الطبقة: تُقرأ كما هي، ولا يعدّل فيها أي معلّم. لم يُحذف شيء." : "أُعيدت الطبقة إلى النشاط.");
                 reload();
               })}
+              onTwoPerson={on => send(() => ownerBagrutApi.twoPerson(token, c.cohortId, on), () => {
+                setNotice(on ? "صار تفعيل القواعد في الطبقة يحتاج موافقة مركّز ثانٍ." : "صار مركّز واحد يفعّل القواعد في الطبقة.");
+                reload();
+              })}
               onAsk={setPending} onDelete={confirmLabel => deleteCohort(c.cohortId, confirmLabel)} />
           ))}
         </ul>
@@ -207,11 +211,11 @@ export default function OwnerBagrut({ token, onSignedOut }: { token: string; onS
   );
 }
 
-function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSignedOut, onRename, onAddHomeroom, onAddCoordinator, onAddPrincipal, onAddSubjectTeacher, onArchive, onAsk, onDelete }: {
+function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSignedOut, onRename, onAddHomeroom, onAddCoordinator, onAddPrincipal, onAddSubjectTeacher, onArchive, onTwoPerson, onAsk, onDelete }: {
   cohort: BagrutCohort; token: string; teachers: ManagedTeacher[]; busy: boolean; school: string; teacherName: (accountId: string) => string; onSignedOut: () => void;
   onRename: (name: string) => void; onAddHomeroom: (classId: string) => void; onAddCoordinator: (accountId: string, name: string) => void;
   onAddPrincipal: (accountId: string, name: string) => void; onAddSubjectTeacher: (accountId: string, subjectIds: string[], name: string) => void; onAsk: (p: Pending) => void;
-  onArchive: (archived: boolean) => void; onDelete: (confirmLabel: string) => void;
+  onArchive: (archived: boolean) => void; onTwoPerson: (on: boolean) => void; onDelete: (confirmLabel: string) => void;
 }) {
   const [deleting, setDeleting] = useState(false);
   const [typed, setTyped] = useState("");
@@ -250,6 +254,7 @@ function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSign
   const empty = cohort.homerooms.length === 0 && cohort.coordinators.length === 0 && principals.length === 0 && subjectTeachers.length === 0;
   // BGR30 — the server refuses every write to an archived layer; the card only reflects it (no «add» form, the restore button).
   const archived = cohort.status === "archived";
+  const twoPerson = cohort.twoPersonActivation === true;   // BGR37
 
   return (
     <li className="eb-owner-teacher" aria-label={cohort.label}>
@@ -348,6 +353,19 @@ function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSign
         <button type="submit" className="eb-owner-secondary" disabled={busy || !coordinator}>إضافة المركّز</button>
       </form>
       )}
+
+      <h3 className="eb-owner-h3">موافقة مركّز ثانٍ على تفعيل القواعد</h3>
+      {/* BGR37 — the server decides (it refuses «on» with fewer than two coordinators, or on an archived layer); the card reflects it. */}
+      <p className="eb-owner-hint">{twoPerson
+        ? "مفعّلة: يطلب مركّز تفعيل مجموعة قواعد، ويوافق عليها مركّز آخر بالتحقق بخطوتين خلال 72 ساعة، ولا يوافق أحد على طلبه."
+        : "غير مفعّلة: يفعّل أي مركّز في الطبقة مجموعة قواعد منشورة وحده."}</p>
+      {twoPerson && cohort.coordinators.length < 2 && <p className="eb-owner-hint" role="status">للطبقة مركّز واحد الآن: لن يوافق أحد على طلب تفعيل حتى تضيف مركّزًا ثانيًا أو توقف الموافقة الثانية.</p>}
+      <div className="eb-owner-actions">
+        {twoPerson
+          ? <button type="button" className="eb-owner-secondary" disabled={busy} onClick={() => onTwoPerson(false)} aria-label={"إيقاف الموافقة الثانية في " + who}>إيقاف الموافقة الثانية</button>
+          : !archived && <button type="button" className="eb-owner-secondary" disabled={busy || cohort.coordinators.length < 2} onClick={() => onTwoPerson(true)} aria-label={"تشغيل الموافقة الثانية في " + who}>تشغيل الموافقة الثانية</button>}
+      </div>
+      {!twoPerson && !archived && cohort.coordinators.length < 2 && <p className="eb-owner-hint">تحتاج مركّزَين على الأقل.</p>}
 
       <h3 className="eb-owner-h3">المديرون (أعداد فقط)</h3>
       <p className="eb-owner-hint">يرى المدير عدد الطلاب في كل حالة، لكل صف ولكل مادة، بعد التحقق بخطوتين. لا أسماء طلاب ولا علامات، ولا يعدّل شيئًا.</p>

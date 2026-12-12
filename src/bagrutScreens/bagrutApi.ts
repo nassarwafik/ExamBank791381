@@ -66,7 +66,9 @@ export type ActivationImpact = {
   unknownPlans: { subjects: { subjectId: string; students: number }[]; tracks: { trackId: string; students: number }[] };
   exams: { sessionId: string; questionnaire: string; date: string }[];
 };
-export type BagrutRulesView = { ok: true; via: BagrutScopeKind; settings: BagrutSettings; active: RuleSetDoc | null; ruleSets: RuleSetSummary[] };
+/** BGR37 — a request to activate a rule set, waiting for ANOTHER coordinator (the layer's coordinators see it; never who asked). */
+export type PendingActivation = { ruleSetId: string; requestedAt: string; expiresAt: string; mine: boolean; expired: boolean };
+export type BagrutRulesView = { ok: true; via: BagrutScopeKind; settings: BagrutSettings; active: RuleSetDoc | null; ruleSets: RuleSetSummary[]; twoPerson?: boolean; pending?: PendingActivation | null };
 
 export type MfaStatus = { enrolled: boolean; enrolmentOpen: boolean; steppedUp: boolean; stepUpUntil: string; recoveryCodesLeft: number; locked: boolean };
 
@@ -177,7 +179,12 @@ export const bagrutApi = {
   impact: (token: string, cohortId: string, ruleSetId: string) =>
     teacherFetchJson<{ ok: true; ruleSetId: string; activeRuleSetId: string | null; impact: ActivationImpact }>(token, "/api/bagrut-rules/impact", post({ cohortId, ruleSetId }), "تعذّر حساب أثر التفعيل."),
   activate: (token: string, cohortId: string, ruleSetId: string, expectedRev: number) =>
-    teacherFetchJson<{ ok: true; settings: BagrutSettings }>(token, "/api/bagrut-rules/activate", post({ cohortId, ruleSetId, expectedRev }), "تعذّر تفعيل مجموعة القواعد."),
+    teacherFetchJson<{ ok: true; settings: BagrutSettings; requested?: boolean }>(token, "/api/bagrut-rules/activate", post({ cohortId, ruleSetId, expectedRev }), "تعذّر تفعيل مجموعة القواعد."),
+  // BGR37 — another coordinator approves the open request (a fresh second factor), or any coordinator withdraws / declines it.
+  approve: (token: string, cohortId: string, ruleSetId: string, expectedRev: number) =>
+    teacherFetchJson<{ ok: true; settings: BagrutSettings }>(token, "/api/bagrut-rules/approve", post({ cohortId, ruleSetId, expectedRev }), "تعذّرت الموافقة على طلب التفعيل."),
+  cancelActivation: (token: string, cohortId: string, expectedRev: number) =>
+    teacherFetchJson<{ ok: true; settings: BagrutSettings }>(token, "/api/bagrut-rules/cancel", post({ cohortId, expectedRev }), "تعذّر إلغاء طلب التفعيل."),
   sessionsSave: (token: string, cohortId: string, expectedRev: number, sessions: BagrutSession[]) =>
     teacherFetchJson<{ ok: true; settings: BagrutSettings }>(token, "/api/bagrut-rules/sessions-save", post({ cohortId, expectedRev, sessions }), "تعذّر حفظ المواعيد."),
   mfa: (token: string) => teacherFetchJson<MfaStatus & { ok: true }>(token, "/api/bagrut-mfa", {}, "تعذّر تحميل حالة التحقق بخطوتين."),

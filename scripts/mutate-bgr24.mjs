@@ -36,8 +36,8 @@ export const MUTANTS = [
   one(11, "a candidate that does not compile is a 503 instead of the 400", ROUTE,
     "try { candidate = engine.compileRuleSet(doc.rules); } catch { return reply(400, { ok: false, code: \"BAGRUT_RULES_INVALID\", error: MESSAGES.BAGRUT_RULES_INVALID }); }", "candidate = engine.compileRuleSet(doc.rules);"),
   // The screen.
-  one(12, "the confirmation never reads the effect", UI, "try { effect = impactText((await run(() => bagrutApi.impact(token, cohortId, set.ruleSetId))).impact); } catch (e) {", "try { effect = \"\"; } catch (e) {"),
-  one(13, "an effect that cannot be read stops the activation", UI, "effect = \"تعذّر حساب أثر التفعيل على الطلاب.\";", "throw e;")
+  one(12, "the confirmation never reads the effect", UI, "try { return impactText((await run(() => bagrutApi.impact(token, cohortId, ruleSetId))).impact); } catch (e) {", "try { return \"\"; } catch (e) {"),
+  one(13, "an effect that cannot be read stops the activation", UI, "return \"تعذّر حساب أثر التفعيل على الطلاب.\";", "throw e;")
 ];
 
 if (isMain(import.meta.url)) runCampaign({ name: "bgr24", title: "BGR24 activation impact", tests: TESTS, mutants: MUTANTS });

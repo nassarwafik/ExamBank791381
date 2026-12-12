@@ -12,6 +12,7 @@ const { ACCOUNT_ID_RE } = require("../identity/teacher-token");
 //     principals?:  [{ accountId, addedAt, addedBy }],    // BGR35: accounts that read the layer's COUNTS only (no student, no grade)
 //     subjectTeachers?: [{ accountId, subjectIds, addedAt, addedBy }],   // BGR36: accounts that read and enter the grades of THEIR
 //                                                         // subjects' questionnaires only, for every student of the layer
+//     twoPersonActivation?: boolean,                      // BGR37: activating a rule set needs a SECOND coordinator's approval
 //     status: "active" | "archived", createdAt, createdBy, updatedAt, archivedAt?, archivedBy? }
 //   BGR30: an ARCHIVED cohort (a layer that graduated) is read as before and written by nobody: every teacher write is refused
 //   (lib/bagrut/scope.js, `write`). Nothing is deleted. Only the owner archives and restores it (functions/owner-bagrut.js).
@@ -47,6 +48,7 @@ function validCohort(doc, id) {
   if (!doc || typeof doc !== "object" || doc.schemaVersion !== 1 || doc.cohortId !== id || !isCohortId(id)) return false;
   if (typeof doc.label !== "string" || !doc.label || validGraduationYear(doc.graduationYear) === null || !COHORT_STATUSES.includes(doc.status)) return false;
   if (!Array.isArray(doc.homerooms) || !Array.isArray(doc.coordinators)) return false;
+  if (doc.twoPersonActivation !== undefined && typeof doc.twoPersonActivation !== "boolean") return false;   // BGR37: never read as «off»
   const classes = doc.homerooms.map(h => h && h.classId), accounts = doc.coordinators.map(c => c && c.accountId);
   if (!classes.every(isSafeId) || new Set(classes).size !== classes.length) return false;
   if (!accounts.every(isCoordinatorAccountId) || new Set(accounts).size !== accounts.length) return false;
@@ -96,6 +98,8 @@ const principalsOf = cohort => (Array.isArray(cohort.principals) ? cohort.princi
 const isPrincipalOf = (cohort, accountId) => isCoordinatorAccountId(accountId) && principalsOf(cohort).some(c => c.accountId === accountId);
 /** BGR36: the layer's subject teachers; the entry of one account (its subjects), or null. */
 const subjectTeachersOf = cohort => (Array.isArray(cohort.subjectTeachers) ? cohort.subjectTeachers : []);
+/** BGR37: whether activating the layer's rules needs a second coordinator (off unless the owner turned it on). */
+const twoPersonActivation = cohort => cohort.twoPersonActivation === true;
 const subjectTeacherOf = (cohort, accountId) => (isCoordinatorAccountId(accountId) && subjectTeachersOf(cohort).find(c => c.accountId === accountId)) || null;
 
 function mutateCohort(container, id, mutate) {
@@ -107,5 +111,5 @@ function mutateCohort(container, id, mutate) {
 
 module.exports = {
   COHORT_STATUSES, BAGRUT_PREFIX, COHORT_PREFIX, HOMEROOM_PREFIX, COHORT_ID_RE, MAX_HOMEROOMS, MAX_COORDINATORS, MAX_PRINCIPALS, MAX_SUBJECT_TEACHERS, MAX_TEACHER_SUBJECTS, validSubjectIds, isCohortId, isCoordinatorAccountId, cohortDocName,
-  homeroomPointerName, newCohortId, normalizeCohortLabel, validGraduationYear, validCohort, readCohort, listCohorts, isHomeroomOf, isCoordinatorOf, isPrincipalOf, principalsOf, subjectTeachersOf, subjectTeacherOf, mutateCohort
+  homeroomPointerName, newCohortId, normalizeCohortLabel, validGraduationYear, validCohort, readCohort, listCohorts, isHomeroomOf, isCoordinatorOf, isPrincipalOf, principalsOf, subjectTeachersOf, subjectTeacherOf, twoPersonActivation, mutateCohort
 };
