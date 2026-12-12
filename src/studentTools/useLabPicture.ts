@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { AutomatonKind, LabDraft } from "./automataLab";
-import { prepareLabPicture, readImageReply, readSummary } from "./automataLabImage";
+import { prepareLabPicture, readImageReply, readSummary, type LabReview } from "./automataLabImage";
 import type { LabImageReader } from "./labImageContext";
 
 /**
@@ -11,7 +11,8 @@ import type { LabImageReader } from "./labImageContext";
 export type LabPicturePhase =
   | { at: "preparing" }
   | { at: "confirm" | "reading"; picture: Blob }
-  | { at: "review"; kind: AutomatonKind; summary: string; notes: string[] }
+  /** AUTO-I2 — `review`: what to look at first, as it was read; `placed`: the states are where the picture has them. */
+  | { at: "review"; kind: AutomatonKind; summary: string; notes: string[]; review: LabReview; placed: boolean; states: number }
   | { at: "failed"; message: string; again?: Blob };   // `again`: the picture, when sending it again may help
 /** `seq`: each chosen picture once. `url`: the copy, for the screen. */
 export type LabPictureState = { seq: number; phase: LabPicturePhase; url: string };
@@ -55,7 +56,7 @@ export function useLabPicture(reader: LabImageReader | null, kinds: readonly Aut
       if (seq.current !== mine || asked.signal.aborted) return;
       if (!result.ok) { show({ at: "failed", message: result.message, again: result.again ? picture : undefined }); return; }
       hand.current(result.draft);
-      show({ at: "review", kind: result.draft.kind, summary: readSummary(result.draft), notes: result.notes });
+      show({ at: "review", kind: result.draft.kind, summary: readSummary(result.draft), notes: result.notes, review: result.review, placed: result.placed, states: result.draft.states.length });
     } catch {
       show({ at: "failed", message: NETWORK, again: picture });
     } finally { if (held.current.asked === asked) held.current.asked = null; }

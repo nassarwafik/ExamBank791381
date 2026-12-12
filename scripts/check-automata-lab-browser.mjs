@@ -1275,6 +1275,77 @@ for (const [w, h] of [[1366, 768], [1280, 720], [1024, 768]]) {
     check(errors.length === 0, "no page error (" + errors.slice(0, 2).join(" | ") + ")");
     await ctx.close();
   }
+
+  // AUTO-I2 (docs/enterprise-automata-image-i2.md) — the kinds that are read, the states where the picture has them, «راجِع هذه أولًا»
+  const PDA = {
+    kind: "PDA", states: ["q0", "q1", "q2"], alphabet: ["a", "b"], start: "q0", accept: ["q2"], bottom: "⏊",
+    transitions: [{ from: "q0", read: "a", top: "⏊", op: "push", write: "S", to: "q0" }, { from: "q0", read: "a", top: "S", op: "push", write: "S", to: "q0" }, { from: "q0", read: "b", top: "S", op: "pop", write: "S", to: "q1" }, { from: "q1", read: "b", top: "S", op: "pop", write: "S", to: "q1" }, { from: "q1", read: "a", top: "⏊", op: "none", write: "", to: "q2" }],
+  };
+  const TM = { kind: "TM", states: ["q0", "q1"], alphabet: ["a", "b"], start: "q0", accept: ["q1"], blank: "∆", transitions: [{ from: "q0", read: "a", write: "b", move: "R", to: "q0" }, { from: "q0", read: "∆", write: "∆", move: "S", to: "q1" }] };
+  const reviewing = page => page.waitForFunction(() => document.querySelector('[data-testid="alab-image"]')?.getAttribute("data-phase") === "review", null, { timeout: 15000 });
+
+  console.log("«آلة من صورة» I2 — a push-down automaton, its places and its marks, in the studio (1280×900)");
+  {
+    // q1 above, between q0 and q2; the state q1 and two arrows are to look at first (q2 → q0 is no arrow of the machine: never shown)
+    const answer = () => ({ status: 200, body: { ok: true, automaton: PDA, notes: [], layout: { q0: [0, 1], q1: [1, 0], q2: [2, 1] }, review: { states: ["q1"], arrows: [["q0", "q1"], ["q1", "q1"], ["q2", "q0"]] } } });
+    const { ctx, page, lab, errors, asked } = await open({ width: 1280, height: 900 }, "?teacher", answer);
+    await lab.getByRole("button", { name: /^افتح مثالًا: عدد a زوجي/ }).click();
+    const png = await downloaded(page, () => lab.getByTestId("alab-file-png").click());
+    await page.getByTestId("tool-fullscreen").click();
+    await lab.getByTestId("alab-file-menu").click();
+    const [chooser] = await Promise.all([page.waitForEvent("filechooser", { timeout: 15000 }), lab.getByRole("menuitem", { name: "آلة من صورة…" }).click()]);
+    await chooser.setFiles({ name: "pda.png", mimeType: "image/png", buffer: png.bytes });
+    await page.waitForFunction(() => document.querySelector('[data-testid="alab-image"]')?.getAttribute("data-phase") === "confirm", null, { timeout: 15000 });
+    const panel = lab.getByTestId("alab-image");
+    check((await panel.getByTestId("alab-image-terms").innerText()).includes("يُقرأ من الصورة ما يفتحه هذا المختبر: الأوتومات المنتهي، وأوتومات المكدّس، وآلة تورنغ."), "before confirming: the kinds this lab reads are named (finite, push-down, Turing)");
+    await panel.getByTestId("alab-image-read").click();
+    await reviewing(page);
+    const result = await panel.getByTestId("alab-image-result").innerText();
+    check(asked.length === 1 && await lab.getByTestId("alab-kind").inputValue() === "PDA" && /أوتومات مكدّس، ٣ حالات و٥ انتقالات/.test(result), "one request; the lab's machine is the push-down automaton read (" + result.slice(0, 60) + ")");
+    check(/الحالات مرسومة بترتيبها في الصورة/.test(result), "the review says the states are drawn in the picture's order");
+    const at = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll(".alab-canvas .learning-automaton-state")].map(g => { const c = g.querySelector("circle").getBoundingClientRect(); return [g.querySelector("text").textContent, { x: c.left + c.width / 2, y: c.top + c.height / 2 }]; })));
+    check(!!at.q0 && !!at.q1 && !!at.q2 && at.q0.x < at.q1.x && at.q1.x < at.q2.x && at.q1.y < at.q0.y - 20 && Math.abs(at.q0.y - at.q2.y) < 2,
+      "the drawing has the states where the reply places them: q1 above, between q0 and q2 (" + JSON.stringify(Object.fromEntries(Object.entries(at).map(([q, p]) => [q, [Math.round(p.x), Math.round(p.y)]]))) + ")");
+    const marks = panel.getByTestId("alab-image-marks");
+    check((await marks.getByRole("button").allInnerTexts()).join("|") === "q1|q0 → q1|q1 → q1", "«راجِع هذه أولًا»: the state and the two arrows of the machine, as buttons — an arrow the machine does not have is not shown");
+    check(/اضغط اسمًا ليُختار على الرسم/.test(await marks.innerText()) && /العلامة تلميح فقط/.test(await marks.innerText()), "the marks say what a press does, and that a mark is a hint only");
+    await marks.getByRole("button", { name: "اختر q1 على الرسم", exact: true }).click();
+    check(await lab.locator(".alab-canvas").getByText("اختيرت الحالة q1 على الرسم.").count() === 1, "a press on a marked state chooses it on the drawing beside the panel");
+    await marks.getByRole("button", { name: "السهم من q0 إلى q1: اختر q0 على الرسم", exact: true }).click();
+    check(await lab.locator(".alab-canvas").getByText("اختيرت الحالة q0 على الرسم.").count() === 1, "a press on a marked arrow chooses the state it leaves");
+    const inside = await page.evaluate(() => { const p = document.querySelector('[data-testid="alab-image"]').getBoundingClientRect(); return [...document.querySelectorAll('[data-testid="alab-image-marks"] button')].every(b => { const r = b.getBoundingClientRect(); return r.left >= p.left - 1 && r.right <= p.right + 1 && r.height >= 24; }); });
+    check(inside, "the marks' buttons are inside the picture's panel (24 px high at least)");
+    if (process.env.SHOT_DIR) await page.screenshot({ path: path.join(process.env.SHOT_DIR, "automata-lab-image-i2-studio.png"), fullPage: false });
+    await panel.getByTestId("alab-image-restore").click();
+    check(await lab.getByTestId("alab-kind").inputValue() === "DFA" && await lab.getByTestId("alab-image").count() === 0, "«أعد آلتي السابقة» brings back the finite automaton that was being built");
+    check(errors.length === 0, "no page error (" + errors.slice(0, 2).join(" | ") + ")");
+    await ctx.close();
+  }
+
+  console.log("«آلة من صورة» I2 — a Turing machine with no places, on a phone (390×844)");
+  {
+    const answer = () => ({ status: 200, body: { ok: true, automaton: TM, notes: ["أبجدية الإدخال أُخذت من الرموز المكتوبة على الأسهم: احذف منها رموز العمل إن وُجدت."], layout: { q0: [0, 0], q1: [99, 0] }, review: { states: ["q1"], arrows: [["q0", "q0"]] } } });
+    const { ctx, page, lab, errors, asked } = await open({ width: 390, height: 844 }, "?teacher", answer, true);
+    await lab.getByRole("button", { name: /^افتح مثالًا: عدد a زوجي/ }).click();
+    const png = await downloaded(page, () => lab.getByTestId("alab-file-png").click());
+    const [c] = await Promise.all([page.waitForEvent("filechooser", { timeout: 15000 }), lab.getByTestId("alab-file-image").click()]);
+    await c.setFiles({ name: "tm.png", mimeType: "image/png", buffer: png.bytes });
+    await page.waitForFunction(() => document.querySelector('[data-testid="alab-image"]')?.getAttribute("data-phase") === "confirm", null, { timeout: 15000 });
+    const panel = lab.getByTestId("alab-image");
+    await panel.getByTestId("alab-image-read").click();
+    await reviewing(page);
+    const result = await panel.getByTestId("alab-image-result").innerText();
+    check(asked.length === 1 && (await names(lab)).join() === "q0,q1" && /آلة تورنغ، حالتان وانتقالان/.test(result), "the lab's machine is the Turing machine read (" + result.slice(0, 50) + ")");
+    check(/لم تُؤخذ أماكن الحالات من الصورة/.test(result), "places the lab refuses (a cell outside the grid) never cost the machine: the lab arranged it, and says so");
+    const marks = panel.getByTestId("alab-image-marks");
+    check(await marks.getByRole("button").count() === 0 && (await panel.getByTestId("alab-image-marked-states").innerText()).replace(/\s+/g, "") === "حالات:q1" && (await panel.getByTestId("alab-image-marked-arrows").innerText()).replace(/\s+/g, "") === "أسهم:q0→q0",
+      "the marks are plain names on the phone (no drawing beside the panel to choose on)");
+    const fit = await page.evaluate(() => { const p = document.querySelector('[data-testid="alab-image"]').getBoundingClientRect(), m = document.querySelector('[data-testid="alab-image-marks"]').getBoundingClientRect(); return p.left >= 0 && p.right <= innerWidth + 1 && m.left >= p.left && m.right <= p.right + 1 && document.documentElement.scrollWidth <= innerWidth + 1; });
+    check(fit, "the review and its marks are inside the phone's width");
+    if (process.env.SHOT_DIR) await panel.screenshot({ path: path.join(process.env.SHOT_DIR, "automata-lab-image-i2-phone.png") });
+    check(errors.length === 0, "no page error (" + errors.slice(0, 2).join(" | ") + ")");
+    await ctx.close();
+  }
 }
 await browser.close();
 server.close();
