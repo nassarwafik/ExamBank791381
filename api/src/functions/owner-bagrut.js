@@ -17,6 +17,7 @@ const { readRosterRecords } = require("../lib/bagrut/records");
 const { scopeReport, logReportMeasure } = require("../lib/bagrut/report");
 const { schoolToday } = require("../lib/bagrut/clock");
 const { readCohortForDeletion, listUnfinishedDeletions, markDeleting, eraseCohort } = require("../lib/bagrut/cohort-delete");
+const retention = require("../lib/bagrut/retention");
 
 // BGR2 — «بجروتي+»: the OWNER sets up the module (docs/enterprise-bagrut-bgr-plan.md §4.1, §4.2, §4.4). Route: /api/owner-bagrut/{action?}
 // (owner session only; a teacher or student token never reaches it). Nothing of the module exists until the owner creates a cohort.
@@ -47,6 +48,11 @@ const { readCohortForDeletion, listUnfinishedDeletions, markDeleting, eraseCohor
 //                                                         (bagrut-rules.js approve). Turning it on needs two coordinators at least (409
 //                                                         BAGRUT_TWO_PERSON_NEEDS_TWO) and an active layer; turning it off is always
 //                                                         possible. Repeated → { changed: false }, nothing recorded
+//   POST retention          { keepYears: 1..15 | null, expectedRev }   BGR38 — how long an ARCHIVED layer is kept before the owner's card
+//                                                         shows it «due for deletion». NOTHING is deleted automatically: the owner
+//                                                         deletes a due layer himself with delete-cohort below. null (the default):
+//                                                         no layer is ever due. GET carries { retention: { rev, keepYears } | null }
+//                                                         and, per cohort, { retentionDueAt, retentionDue }
 //   POST reset-mfa          { accountId }                 → { enrolmentCode } — removes the account's factor, recovery codes and
 //                                                         step-ups and issues a new code (the recovery path)
 //   POST archive            { cohortId }                  BGR30 — the layer graduated: read as before, written by no teacher (409
@@ -83,6 +89,7 @@ async function handler(request, deps = {}, obs = null) {
 
   try {
     if (method === "GET" && !action) {
+      const kept = await retention.readRetention(container, deps);   // BGR38: null when not understood → no layer is due
       const out = [];
       for (const cohort of await listCohorts(container)) {
         const homerooms = [];
@@ -108,9 +115,10 @@ async function handler(request, deps = {}, obs = null) {
         // BGR36: the subjects of the layer's active rules (ids and names only), for choosing a subject teacher's subjects.
         const rules = await activeRules(container, cohort.cohortId, deps);
         const subjects = rules ? rules.compiled.rules.subjects.map(x => ({ subjectId: x.subjectId, label: String((x.labels && (x.labels.ar || x.labels.he)) || x.subjectId) })) : [];
-        out.push({ cohortId: cohort.cohortId, label: cohort.label, graduationYear: cohort.graduationYear, schoolId: cohort.schoolId || null, status: cohort.status, archivedAt: cohort.archivedAt || null, twoPersonActivation: twoPersonActivation(cohort), homerooms, coordinators, principals, subjectTeachers, subjects });
+        out.push({ cohortId: cohort.cohortId, label: cohort.label, graduationYear: cohort.graduationYear, schoolId: cohort.schoolId || null, status: cohort.status, archivedAt: cohort.archivedAt || null, twoPersonActivation: twoPersonActivation(cohort),
+          retentionDueAt: kept ? retention.dueAt(cohort, kept.keepYears) : null, retentionDue: kept ? retention.isDue(cohort, kept.keepYears, nowMs) : false, homerooms, coordinators, principals, subjectTeachers, subjects });
       }
-      return reply(200, { ok: true, cohorts: out, unfinished: await listUnfinishedDeletions(container) });
+      return reply(200, { ok: true, cohorts: out, unfinished: await listUnfinishedDeletions(container), retention: kept });
     }
     if (method === "GET" && action === "report") {
       // BGR7 — the owner READS a layer's report (owner decision 3). Read only; a recent second-factor check is asked as for a change,
@@ -148,6 +156,25 @@ async function handler(request, deps = {}, obs = null) {
       return await recordOwnerChange(container, { actor, action: "owner.bagrut.cohort-created", targetType: "bagrut-cohort", targetId: cohortId, targetLabel: label, details: { graduationYear } }, async () => {
         await uploadJsonConditional(container, cohortDocName(cohortId), cohort, null);   // create-only: a random id never collides in practice
         return reply(201, { ok: true, cohort: { cohortId, label, graduationYear, schoolId, homerooms: [], coordinators: [] } });
+      }, { write });
+    }
+
+    if (action === "retention") {
+      // BGR38 — the period only. Recorded before it happens; this writes the retention document and nothing else.
+      const keepYears = body.keepYears === undefined ? undefined : body.keepYears;
+      if (!retention.validKeepYears(keepYears)) return bad("BAGRUT_RETENTION_INVALID", "اختر مدة من سنة إلى 15 سنة، أو «بلا مدة».");
+      const current = await retention.readRetention(container, deps);
+      if (!current) return reply(503, { ok: false, code: "BAGRUT_RETENTION_UNREADABLE", error: "تعذّر قراءة مدة الاحتفاظ." }, { "Retry-After": "5" });
+      if (current.rev !== body.expectedRev) return reply(409, { ok: false, code: "BAGRUT_STALE", error: "عُدّلت في نافذة أخرى. حدّث ثم أعد المحاولة.", rev: current.rev });
+      if (current.keepYears === keepYears) return reply(200, { ok: true, retention: current, changed: false });   // repeated: nothing to record
+      return await recordOwnerChange(container, { actor, action: "owner.bagrut.retention-set", targetType: "bagrut-retention", targetId: "retention", targetLabel: "مدة الاحتفاظ بالطبقات المؤرشفة", details: { from: current.keepYears, to: keepYears } }, async () => {
+        try {
+          const doc = await retention.setRetention(container, { keepYears, expectedRev: current.rev, actor, nowMs });
+          return reply(200, { ok: true, retention: { rev: doc.rev, keepYears: doc.keepYears }, changed: true });
+        } catch (e) {
+          if (e instanceof retention.RetentionError && e.status === 409) return { ...reply(409, { ok: false, code: e.code, error: "عُدّلت في نافذة أخرى. حدّث ثم أعد المحاولة." }), notApplied: "stale" };
+          throw e;
+        }
       }, { write });
     }
 

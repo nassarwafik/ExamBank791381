@@ -3,9 +3,10 @@ import type { FormEvent } from "react";
 import { IconPlus, IconWarning } from "../icons";
 import {
   ownerBagrutApi, ownerClassesApi, ownerSchoolsApi, ownerTeachersApi,
-  type ApiResult, type BagrutCohort, type BagrutUnfinishedDeletion, type ManagedSchool, type ManagedTeacher, type OwnerClass
+  type ApiResult, type BagrutCohort, type BagrutRetention, type BagrutUnfinishedDeletion, type ManagedSchool, type ManagedTeacher, type OwnerClass
 } from "./ownerApi";
 import StepUpPrompt from "./StepUpPrompt";
+import OwnerBagrutRetention from "./OwnerBagrutRetention";
 import { lazyWithRetry } from "../lazyWithRetry";
 
 // BGR7 — the layer's report is its own lazy chunk: the console downloads it only when the owner opens a report.
@@ -33,9 +34,13 @@ const THIS_YEAR = new Date().getFullYear();
 type Issued = { name: string; code: string };
 type Pending = { kind: "homeroom"; cohortId: string; classId: string; label: string } | { kind: "coordinator"; cohortId: string; accountId: string; label: string } | { kind: "principal"; cohortId: string; accountId: string; label: string } | { kind: "subjectTeacher"; cohortId: string; accountId: string; label: string } | { kind: "reset"; accountId: string; label: string };
 
+/** BGR38 — a calendar day of an ISO moment (the date the owner reads on a card). */
+const dayText = (iso: string) => iso.slice(0, 10);
+
 export default function OwnerBagrut({ token, onSignedOut }: { token: string; onSignedOut: () => void }) {
   const [cohorts, setCohorts] = useState<BagrutCohort[] | null>(null);
   const [unfinished, setUnfinished] = useState<BagrutUnfinishedDeletion[]>([]);
+  const [retention, setRetention] = useState<BagrutRetention | null | undefined>(undefined);   // BGR38: null = stored but not understood
   const [teachers, setTeachers] = useState<ManagedTeacher[]>([]);
   const [schools, setSchools] = useState<ManagedSchool[]>([]);
   const [nonce, setNonce] = useState(0);
@@ -58,6 +63,7 @@ export default function OwnerBagrut({ token, onSignedOut }: { token: string; onS
       if (!c.ok) { setError(c.error); return; }
       setCohorts(c.data.cohorts);
       setUnfinished(c.data.unfinished || []);
+      setRetention(c.data.retention === undefined ? undefined : c.data.retention);
       if (t.ok) setTeachers(t.data.teachers.filter(x => CONSOLE_ACCOUNT.test(x.accountId)));
       if (s.ok) setSchools(s.data.schools);
     });
@@ -175,6 +181,16 @@ export default function OwnerBagrut({ token, onSignedOut }: { token: string; onS
         </div>
       )}
 
+      {cohorts && retention !== undefined && (
+        <>
+          <h3 className="eb-owner-h3">مدة الاحتفاظ بالطبقات المؤرشفة</h3>
+          <OwnerBagrutRetention key={retention ? retention.rev : "unreadable"} retention={retention} unreadable={retention === null} due={cohorts.filter(c => c.retentionDue).length} busy={busy}
+            onSave={(keepYears, expectedRev) => void send(() => ownerBagrutApi.setRetention(token, keepYears, expectedRev), () => {
+              setNotice(keepYears === null ? "أُزيلت مدة الاحتفاظ: لا تُعرض طبقة مستحقة للحذف." : "حُفظت مدة الاحتفاظ. لا يُحذف شيء تلقائيًّا.");
+              reload();
+            })} />
+        </>
+      )}
       {cohorts === null && !error && <p className="eb-owner-hint" role="status">جارٍ تحميل الطبقات…</p>}
       {cohorts && cohorts.length === 0 && <p className="eb-owner-hint">لا توجد طبقات بعد. «بجروتي+» لا يظهر لأي معلّم قبل أن تنشئ طبقة وتضيف إليها صفًّا تربويًّا أو مركّزًا.</p>}
       {cohorts && cohorts.length > 0 && (
@@ -262,9 +278,14 @@ function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSign
         <strong><bdi>{cohort.label}</bdi></strong>
         <span className="eb-owner-status eb-owner-status--active">خرّيجو <bdi dir="ltr">{cohort.graduationYear}</bdi></span>
         {archived && <span className="eb-owner-status eb-owner-status--invited">مؤرشفة</span>}
+        {archived && cohort.retentionDue && <span className="eb-owner-status eb-owner-status--invited">مستحقة للحذف</span>}
         {school && <small className="eb-owner-hint"><bdi>{school}</bdi></small>}
       </div>
       {archived && <p className="eb-owner-hint">طبقة مؤرشفة: تُقرأ علاماتها وتقريرها كما هي، ولا يعدّل فيها أي معلّم، ولا يُضاف إليها صف أو مركّز. لم يُحذف منها شيء.</p>}
+      {/* BGR38 — the server says when it is due; nothing is deleted automatically. */}
+      {archived && cohort.retentionDueAt && <p className="eb-owner-hint">{cohort.retentionDue
+        ? "انتهت مدة الاحتفاظ بها في " + dayText(cohort.retentionDueAt) + ". لا يُحذف شيء تلقائيًّا: إن قرّرت حذفها فأزل صفوفها ومركّزيها ثم «حذف الطبقة»."
+        : "تستحق الحذف في " + dayText(cohort.retentionDueAt) + " (بحسب مدة الاحتفاظ). لا يُحذف شيء تلقائيًّا."}</p>}
       {renaming ? (
         <form className="eb-owner-actions" onSubmit={e => { e.preventDefault(); const n = name.trim(); if (n) { onRename(n); setRenaming(false); } }} aria-label={"تعديل اسم " + who}>
           <label className="auth-field"><span>الاسم الجديد</span>

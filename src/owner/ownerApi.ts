@@ -464,14 +464,18 @@ export const ownerDashboardApi = {
 // The owner sets the module up; BGR7: the owner READS a layer's report on request (owner decision 3), never edits. An enrolment code is answered ONCE (null: the account is already enrolled).
 export type BagrutCohortHomeroom = { classId: string; name: string; teacherId: string; missing: boolean };
 export type BagrutCohortCoordinator = { accountId: string; username: string; displayName: string; enrolled: boolean };
-export type BagrutCohort = { cohortId: string; label: string; graduationYear: number; schoolId: string | null; status?: "active" | "archived"; archivedAt?: string | null; twoPersonActivation?: boolean; homerooms: BagrutCohortHomeroom[]; coordinators: BagrutCohortCoordinator[]; principals?: BagrutCohortCoordinator[]; subjectTeachers?: (BagrutCohortCoordinator & { subjectIds: string[] })[]; subjects?: { subjectId: string; label: string }[] };
+/** BGR38 — the owner's retention period for archived layers (null: no layer is ever due). */
+export type BagrutRetention = { rev: number; keepYears: number | null };
+export type BagrutCohort = { cohortId: string; label: string; graduationYear: number; schoolId: string | null; status?: "active" | "archived"; archivedAt?: string | null; twoPersonActivation?: boolean; retentionDueAt?: string | null; retentionDue?: boolean; homerooms: BagrutCohortHomeroom[]; coordinators: BagrutCohortCoordinator[]; principals?: BagrutCohortCoordinator[]; subjectTeachers?: (BagrutCohortCoordinator & { subjectIds: string[] })[]; subjects?: { subjectId: string; label: string }[] };
 /** BGR9 — a layer whose deletion started and did not finish: hidden from every reader until the owner finishes it. */
 export type BagrutUnfinishedDeletion = { cohortId: string; label: string; graduationYear: number };
 export type BagrutArchiveResult = { ok: true; cohortId: string; status: "active" | "archived"; changed: boolean };
 export type OwnerBagrutReport = { ok: true; cohort: { cohortId: string; label: string; graduationYear: number }; ruleSetId: string | null; report: BagrutReport | null };
 const bagrutPost = <T>(token: string, action: string, body: unknown) => call<T>("/api/owner-bagrut/" + action, { method: "POST", token, body });
 export const ownerBagrutApi = {
-  list: (token: string) => call<{ ok: true; cohorts: BagrutCohort[]; unfinished?: BagrutUnfinishedDeletion[] }>("/api/owner-bagrut", { token }),
+  list: (token: string) => call<{ ok: true; cohorts: BagrutCohort[]; unfinished?: BagrutUnfinishedDeletion[]; retention?: BagrutRetention | null }>("/api/owner-bagrut", { token }),
+  // BGR38 — how long an archived layer is kept before its card says «due for deletion» (null: never). Nothing is deleted automatically.
+  setRetention: (token: string, keepYears: number | null, expectedRev: number) => bagrutPost<{ ok: true; retention: BagrutRetention; changed: boolean }>(token, "retention", { keepYears, expectedRev }),
   create: (token: string, body: { label: string; graduationYear: number; schoolId?: string }) => bagrutPost<{ ok: true; cohort: BagrutCohort }>(token, "create", body),
   rename: (token: string, cohortId: string, label: string) => bagrutPost<{ ok: true; cohortId: string; label: string }>(token, "rename", { cohortId, label }),
   addHomeroom: (token: string, cohortId: string, classId: string) => bagrutPost<{ ok: true }>(token, "add-homeroom", { cohortId, classId }),
