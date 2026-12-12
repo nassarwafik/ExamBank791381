@@ -141,3 +141,5 @@ python-lab-report/
 
 # BGR27 — the «بجروتي+» mutation ledgers (scripts/lib/bagrut-mutation-runner.mjs); CI uploads them as artifacts
 artifacts/bagrut-mutations/
+# BGR28 — the «بجروتي+» real-Chromium gate (pictures and the record of a run)
+.harness-bgr28/
