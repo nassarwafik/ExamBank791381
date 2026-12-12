@@ -62,6 +62,13 @@ describe("BGR22 — «applied» is what the student's record says", () => {
     const orphan = plantChange("s101", p.clock.t + 1000, 1);         // a change document no record lists, and no «void» mark
     const r = await feed(CARMEL, LAYER);
     expect(r.jsonBody.changes.map(c => [c.key === orphan, c.applied])).toEqual([[true, false], [false, true]]);
+    // Only THE STUDENT's record decides: another student's record that lists the key (a corrupted record) does not make it applied.
+    await save(ALIA, HOMEROOM, "s102", 0, [grade("history.ext1", 61)]);
+    const other = p.mem.getJson(recordName(cohortId, "s102"));
+    p.mem.setJson(recordName(cohortId, "s102"), { ...other, changeKeys: [...other.changeKeys, orphan] });
+    const again = await feed(CARMEL, LAYER);
+    const byKind = again.jsonBody.changes.map(c => [c.studentId, c.key === orphan, c.applied]).sort((a, b) => String(a).localeCompare(String(b)));
+    expect(byKind).toEqual([["s101", false, true], ["s101", true, false], ["s102", false, true]]);
   });
 });
 
@@ -148,5 +155,11 @@ describe("BGR22 — the half-minute refresh reads almost nothing when nothing ch
     const r = await feed(ALIA, HOMEROOM, { since: "../../platform/users/s101" });
     expect([r.status, r.jsonBody.unchanged, r.jsonBody.changes.length]).toEqual([200, undefined, 1]);
     expect(p.mem.names(BAGRUT_CHANGES(cohortId)).length).toBe(1);
+    // A stray name in the changes folder that is not a change key, newest in the listing and a minute old: sent back as «since», it
+    // is still not trusted — the whole page is read.
+    const stray = String(INVERT_BASE - (p.clock.t - 60_000)).padStart(13, "0") + "-stray";
+    p.mem.setJson(BAGRUT_CHANGES(cohortId) + stray + ".json", {});
+    const strayed = await feed(ALIA, HOMEROOM, { since: stray });
+    expect([strayed.status, strayed.jsonBody.unchanged, strayed.jsonBody.changes.map(c => c.questionnaire)]).toEqual([200, undefined, ["history.ext1"]]);
   });
 });
