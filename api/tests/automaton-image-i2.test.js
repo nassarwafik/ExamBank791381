@@ -200,8 +200,9 @@ describe("I2 a Turing machine is rebuilt from the reading", () => {
     expect(readAutomatonConfig({ automaton: r.automaton })).not.toBeNull();
   });
   it("deterministic: a second different move for one state and symbol is dropped and said; a label that is no move is counted", () => {
-    const r = read("turing", three, [arrow("q0", "q1", ["a/b,R", "a/b,R"]), arrow("q0", "q2", ["a/a,L", "a,b"])]);
+    const r = read("turing", three, [arrow("q0", "q1", ["a/b,R", "a/b,R"]), arrow("q0", "q2", ["a/c,L", "a,b"])]);
     expect(r.automaton.transitions).toEqual([{ from: "q0", read: "a", write: "b", move: "R", to: "q1" }]);
+    expect(r.automaton.alphabet).toEqual(["a", "b"]);                       // «c» was only written by the dropped second move: not a letter
     expect(r.counts).toEqual({ states: 3, arrows: 1, dropped: 2 });
     expect(r.notes.slice(0, 2)).toEqual([
       expect.stringMatching(/^حركات على الأسهم لم تُقرأ فتُركت \(العدد: 1؛ تُكتب الحركة: الرمز المقروء \/ الرمز المكتوب، الاتجاه\)/),

@@ -171,6 +171,8 @@ describe("I2 — «راجِع هذه أولًا»", () => {
     expect(within(canvas).getByText("اختيرت الحالة B على الرسم.")).toBeTruthy();
     fireEvent.click(within(marks).getByRole("button", { name: "السهم من C إلى C: اختر C على الرسم" }));
     expect(within(canvas).getByText("اختيرت الحالة C على الرسم.")).toBeTruthy();
+    fireEvent.click(within(marks).getByRole("button", { name: "السهم من A إلى B: اختر A على الرسم" }));
+    expect(within(canvas).getByText("اختيرت الحالة A على الرسم.")).toBeTruthy();   // the state the arrow LEAVES, not the one it enters
     expect(within(marks).getAllByRole("button").map(b => b.textContent)).toEqual(["B", "A → B", "C → C"]);
   });
   it("the marks follow the machine: a marked state the teacher deletes is no longer named, nor the arrows that went with it", async () => {
