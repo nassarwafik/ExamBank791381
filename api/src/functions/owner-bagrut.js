@@ -18,6 +18,7 @@ const { scopeReport, logReportMeasure } = require("../lib/bagrut/report");
 const { schoolToday } = require("../lib/bagrut/clock");
 const { readCohortForDeletion, listUnfinishedDeletions, markDeleting, eraseCohort } = require("../lib/bagrut/cohort-delete");
 const retention = require("../lib/bagrut/retention");
+const { buildCohortExport } = require("../lib/bagrut/export");
 
 // BGR2 — «بجروتي+»: the OWNER sets up the module (docs/enterprise-bagrut-bgr-plan.md §4.1, §4.2, §4.4). Route: /api/owner-bagrut/{action?}
 // (owner session only; a teacher or student token never reaches it). Nothing of the module exists until the owner creates a cohort.
@@ -27,6 +28,11 @@ const retention = require("../lib/bagrut/retention");
 //                                                             displayName, enrolled }] }] }
 //   GET  report ?cohortId=                                → { cohort, report } — BGR7: the layer's report (statuses, subjects, exams
 //                                                             ahead), read only, with a recent second-factor check
+//   GET  export ?cohortId=                                → { export } — BGR40: a COPY of the layer (lib/bagrut/export.js: the layer, its
+//                                                             settings, rule sets and snapshots, each student's record with his display
+//                                                             name; no identity number, no staff note), for the owner to keep before he
+//                                                             deletes it. A recent second-factor check, and recorded in the owner audit
+//                                                             BEFORE it is served (nothing is served when it cannot be recorded)
 //   POST create             { label, graduationYear, schoolId? }   → 201 { cohort }
 //   POST rename             { cohortId, label }
 //   POST add-homeroom       { cohortId, classId }         the class becomes a homeroom of the cohort. It must exist and carry a
@@ -138,6 +144,21 @@ async function handler(request, deps = {}, obs = null) {
       const report = scopeReport({ compiled: rules.compiled, settings, homerooms, today: schoolToday(nowMs) });   // BGR23: the school's day
       logReportMeasure(obs, { via: "owner", classes: homerooms.length, report });
       return reply(200, { ok: true, cohort: summary, ruleSetId: rules.ruleSetId, report });
+    }
+    if (method === "GET" && action === "export") {
+      // BGR40 — the copy opens every student's grades and names: a recent second-factor check, and the owner audit holds the event
+      // BEFORE a byte of it is served. Read only; an active or archived layer (an empty one too); a layer being deleted is absent.
+      const denial = stepUpDenial(session, nowMs);
+      if (denial) return denial;
+      const q = request.query && typeof request.query.get === "function" ? request.query : new URL(request.url).searchParams;
+      const cohortId = String(q.get("cohortId") || "").trim();
+      if (!isCohortId(cohortId)) return bad("BAGRUT_COHORT_INVALID", "معرّف الطبقة غير صالح.");
+      const cohort = await readCohort(container, cohortId, deps);
+      if (!cohort) return COHORT_NOT_FOUND();
+      const copy = await buildCohortExport(container, cohort, { nowMs });
+      const details = { students: copy.students.length, ruleSets: copy.ruleSets.length, unreadable: copy.unreadable.length };
+      return await recordOwnerChange(container, { actor, action: "owner.bagrut.cohort-exported", targetType: "bagrut-cohort", targetId: cohortId, targetLabel: cohort.label, details },
+        async () => reply(200, { ok: true, export: copy }), { write });
     }
     if (method !== "POST") return reply(404, { ok: false, code: "NOT_FOUND", error: "غير موجود." });
     const denial = stepUpDenial(session, nowMs);

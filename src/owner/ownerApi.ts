@@ -470,6 +470,7 @@ export type BagrutCohort = { cohortId: string; label: string; graduationYear: nu
 /** BGR9 — a layer whose deletion started and did not finish: hidden from every reader until the owner finishes it. */
 export type BagrutUnfinishedDeletion = { cohortId: string; label: string; graduationYear: number };
 export type BagrutArchiveResult = { ok: true; cohortId: string; status: "active" | "archived"; changed: boolean };
+export type OwnerBagrutExport = { schema: "tadris.bagrut.export/1"; exportedAt: string; cohort: { cohortId: string; label: string; graduationYear: number }; students: unknown[]; unreadable: string[] } & Record<string, unknown>;
 export type OwnerBagrutReport = { ok: true; cohort: { cohortId: string; label: string; graduationYear: number }; ruleSetId: string | null; report: BagrutReport | null };
 const bagrutPost = <T>(token: string, action: string, body: unknown) => call<T>("/api/owner-bagrut/" + action, { method: "POST", token, body });
 export const ownerBagrutApi = {
@@ -497,7 +498,9 @@ export const ownerBagrutApi = {
   // BGR9 — deletes an EMPTY layer (the server refuses one with a homeroom or a coordinator, and a name that is not the layer's).
   deleteCohort: (token: string, cohortId: string, confirmLabel: string) => bagrutPost<{ ok: true; cohortId: string }>(token, "delete-cohort", { cohortId, confirmLabel }),
   /** BGR7 — the layer's report, read only (owner decision 3): a recent second-factor check; no identity number, no staff note. */
-  report: (token: string, cohortId: string) => call<OwnerBagrutReport>("/api/owner-bagrut/report?" + new URLSearchParams({ cohortId }).toString(), { token })
+  report: (token: string, cohortId: string) => call<OwnerBagrutReport>("/api/owner-bagrut/report?" + new URLSearchParams({ cohortId }).toString(), { token }),
+  // BGR40 — a copy of the layer for the owner to keep before deleting it (a recent second-factor check; recorded in the owner audit).
+  exportCohort: (token: string, cohortId: string) => call<{ ok: true; export: OwnerBagrutExport }>("/api/owner-bagrut/export?" + new URLSearchParams({ cohortId }).toString(), { token })
 };
 
 // TV1 — «تطوعي+» in the Owner Console (/api/owner-volunteer): one volunteering center per school (owner decision ق2), its classes (each
