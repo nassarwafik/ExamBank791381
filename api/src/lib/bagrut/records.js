@@ -17,7 +17,7 @@ const engine = require("../shared-finalization/bagrut/engine/index.js");
 //       Never shown to the student, never in a report or an export; recorded in the change log like every other change.
 //   platform/bagrut/data/<cohortId>/changes/<inverted stamp>-<ch_16hex>.json     ONE IMMUTABLE DOCUMENT PER CHANGE (create-only)
 //     { schemaVersion: 1, changeId, key, cohortId, studentId, kind, questionnaire, attemptId, before, after, baseRev,
-//       actor, actorName, at, source: "manual" | "revert:<changeId>" | "import:<batchId>" }
+//       actor, actorName, at, source: "manual" | "revert:<changeId>" | "import:<batchId>" | "revert:import:<batchId>" (BGR42) }
 //     The inverted stamp makes the storage listing newest-first. These are AUDIT RECORDS: never rewritten, never deleted by any code
 //     (400 days at least, owner decision D17), and the only place a replaced grade value is kept.
 //   platform/bagrut/data/<cohortId>/void/<changeId>.json     a change that was RECORDED but did not apply (a lost write race)

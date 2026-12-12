@@ -85,7 +85,11 @@ export type ImportPreview = { ok: true; batchId: string; contentHash: string; re
 /** BGR41 — an open (or expired) request to apply a batch, on a layer where a second coordinator approves: counts only. */
 export type ImportApproval = { requestedAt: string; expiresAt: string; mine: boolean; expired: boolean; reportDigest: string; students: number; otherClass: number; conflicts: number };
 export type ImportApplied = { ok: true; batchId: string; status: "previewed" | "applying" | "applied"; students: { applied: number; unchanged: number; skipped: number }; changes: number; remaining: number; progressed: number; requested?: boolean; approval?: ImportApproval | null };
-export type ImportBatch = { batchId: string; status: "previewed" | "applying" | "applied"; createdAt: string; createdBy: string; appliedAt: string; contentHash: string; rows: number; applied: number; approval?: ImportApproval | null };
+/** BGR42 — a batch's revert: students done, values put back, already as before, kept because changed since, students who left. */
+export type ImportRevertCounts = { students: number; reverted: number; already: number; kept: number; gone: number };
+export type ImportBatch = { batchId: string; status: "previewed" | "applying" | "applied"; createdAt: string; createdBy: string; appliedAt: string; contentHash: string; rows: number; applied: number; approval?: ImportApproval | null;
+  revert?: (ImportRevertCounts & { status: "reverting" | "reverted"; finishedAt: string }) | null; revertApproval?: { requestedAt: string; expiresAt: string; mine: boolean; expired: boolean } | null };
+export type ImportReverted = { ok: true; batchId: string; status?: "reverting" | "reverted"; counts?: ImportRevertCounts; remaining?: number; progressed?: number; requested?: boolean; batch?: ImportBatch };
 
 // BGR7 — the report of a scope (GET /api/bagrut-reports): every number is the server's engine, a student's row is built from the
 // student's own card. `identityNumber` only in the layer coordinator's export; `card` only when asked (`cards`) — the student's own.
@@ -218,6 +222,13 @@ export const bagrutApi = {
   /** BGR41 — ANOTHER coordinator approves the open request (fresh second factor); the batch applies its first slice. */
   importApprove: (token: string, cohortId: string, body: { batchId: string; reportDigest: string }) =>
     teacherFetchJson<ImportApplied>(token, "/api/bagrut-import/approve", post({ cohortId, ...body }), "تعذّرت الموافقة على الاستيراد."),
+  /** BGR42 — revert a whole applied batch (a slice per request; on a two-person layer the first one only asks). */
+  importRevert: (token: string, cohortId: string, batchId: string) =>
+    teacherFetchJson<ImportReverted>(token, "/api/bagrut-import/revert", post({ cohortId, batchId }), "تعذّر التراجع عن الاستيراد."),
+  importRevertApprove: (token: string, cohortId: string, batchId: string) =>
+    teacherFetchJson<ImportReverted>(token, "/api/bagrut-import/revert-approve", post({ cohortId, batchId }), "تعذّرت الموافقة على التراجع."),
+  importRevertCancel: (token: string, cohortId: string, batchId: string) =>
+    teacherFetchJson<{ ok: true; batch: ImportBatch }>(token, "/api/bagrut-import/revert-cancel", post({ cohortId, batchId }), "تعذّر إلغاء طلب التراجع."),
   /** BGR41 — the request is withdrawn (its author) or declined (another coordinator). */
   importCancel: (token: string, cohortId: string, batchId: string) =>
     teacherFetchJson<{ ok: true; batch: ImportBatch }>(token, "/api/bagrut-import/cancel", post({ cohortId, batchId }), "تعذّر إلغاء طلب التطبيق.")

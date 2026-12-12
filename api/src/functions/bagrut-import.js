@@ -7,7 +7,7 @@ const { resolveBagrutScope, readScopeRoster, NO_STORE } = require("../lib/bagrut
 const { SENSITIVE_WINDOW_MS } = require("../lib/identity/teacher-mfa");
 const { activeRules, RulesError } = require("../lib/bagrut/rulesets");
 const { RecordError } = require("../lib/bagrut/records");
-const { ImportError, previewImport, applyImport, approveImport, cancelImportRequest, readBatch, listBatches, batchSummary } = require("../lib/bagrut/import");
+const { ImportError, previewImport, applyImport, approveImport, cancelImportRequest, revertImport, approveRevert, cancelRevertRequest, readBatch, listBatches, batchSummary } = require("../lib/bagrut/import");
 const { twoPersonImport } = require("../lib/bagrut/cohorts");
 
 // BGR4 — «بجروتي+»: importing a class workbook from Excel (docs/enterprise-bagrut-bgr-plan.md §6, §7, §18). Route: /api/bagrut-import/{action?}
@@ -28,12 +28,21 @@ const { twoPersonImport } = require("../lib/bagrut/cohorts");
 //                                        open request; the batch applies its first slice with the request's acceptances (403
 //                                        BAGRUT_SELF_APPROVAL for its author, 409 BAGRUT_NO_PENDING / BAGRUT_PENDING_EXPIRED)
 //   POST cancel  { cohortId, batchId }   BGR41 → the request is withdrawn or declined (any coordinator of the layer)
+//   POST revert  { cohortId, batchId }   BGR42 → reverts an APPLIED batch (second factor of the last 10 minutes), a slice per request
+//                                        like «apply»: every value it wrote that is still the student's is put back as it was before
+//                                        (a NEW change, «revert:import:<batchId>»); a value changed since is KEPT and counted. A
+//                                        reverted batch never applies again. On a two-person layer the first «revert» only stores a
+//                                        REQUEST (202 { requested: true }); once reverting, any coordinator resumes it
+//   POST revert-approve { cohortId, batchId }   BGR42 → ANOTHER coordinator approves the request (second factor of the last 10 minutes)
+//   POST revert-cancel  { cohortId, batchId }   BGR42 → the request is withdrawn or declined
 //   GET carries { twoPersonImport } and, per batch, { approval: { requestedAt, expiresAt, mine, expired, reportDigest, students,
 //                                        otherClass, conflicts } | null } — counts only, no row and no name
 //
 // The workbook file is never uploaded: `grid` is what the browser read from it. The report is computed HERE, with the cohort's
 // active rule set. A line is matched by its identity number; the import never creates or enrols a student, and an account outside
 // the cohort is answered exactly like no account.
+// The actions that write grades (or approve writing them): a second factor of the last 10 minutes. (BGR41, BGR42)
+const SENSITIVE = new Set(["apply", "approve", "revert", "revert-approve"]);
 const reply = (status, body) => ({ status, headers: NO_STORE, jsonBody: body });
 const MESSAGES = {
   BAGRUT_IMPORT_WORKBOOK_INVALID: "تعذّر قراءة المصنّف.",
@@ -46,6 +55,9 @@ const MESSAGES = {
   BAGRUT_NO_PENDING: "لا طلب تطبيق بانتظار الموافقة لهذا الاستيراد.",
   BAGRUT_PENDING_EXPIRED: "انتهت مدة طلب التطبيق (72 ساعة). اطلب التطبيق من جديد.",
   BAGRUT_SELF_APPROVAL: "لا يوافق المركّز على طلبه: يوافق عليه مركّز آخر.",
+  BAGRUT_IMPORT_NOT_APPLIED: "أكمل تطبيق الاستيراد أولًا، ثم تراجع عنه.",
+  BAGRUT_IMPORT_REVERTED: "تُرُوجع عن هذا الاستيراد، فلا يُطبَّق ثانية. عاين الملف من جديد.",
+  BAGRUT_REVERT_AWAITING_APPROVAL: "طلب التراجع عن هذا الاستيراد ينتظر موافقة مركّز ثانٍ.",
   AUDIT_UNAVAILABLE: "تعذّر تسجيل العملية، فلم تُنفَّذ. أعد المحاولة."
 };
 
@@ -63,10 +75,10 @@ async function handler(request, deps = {}, obs = null) {
     if (method === "POST") { try { const b = await request.json(); body = b && typeof b === "object" ? b : {}; } catch { body = {}; } }
     const q = request.query && typeof request.query.get === "function" ? request.query : new URL(request.url).searchParams;
     const cohortId = method === "GET" ? String(q.get("cohortId") || "").trim() : String(body.cohortId || "");
-    if (method !== "GET" && !(method === "POST" && (action === "preview" || action === "apply" || action === "approve" || action === "cancel"))) return reply(404, { ok: false, code: "NOT_FOUND", error: "غير موجود." });
+    if (method !== "GET" && !(method === "POST" && ["preview", "apply", "approve", "cancel", "revert", "revert-approve", "revert-cancel"].includes(action))) return reply(404, { ok: false, code: "NOT_FOUND", error: "غير موجود." });
     if (method === "GET" && action) return reply(404, { ok: false, code: "NOT_FOUND", error: "غير موجود." });
 
-    const scope = await resolveBagrutScope(auth.user, { cohortId, scope: "layer" }, { container, nowMs, deps, ...(action === "apply" || action === "approve" ? { window: SENSITIVE_WINDOW_MS } : {}), write: method === "POST" });
+    const scope = await resolveBagrutScope(auth.user, { cohortId, scope: "layer" }, { container, nowMs, deps, ...(SENSITIVE.has(action) ? { window: SENSITIVE_WINDOW_MS } : {}), write: method === "POST" });
     if (!scope.ok) return scope.response;
 
     if (method === "GET") {
@@ -84,6 +96,9 @@ async function handler(request, deps = {}, obs = null) {
     if (action === "preview") return reply(200, { ok: true, ...(await previewImport(container, { grid: body.grid, sheetClasses: body.sheetClasses }, ctx)) });
     if (action === "approve") return reply(200, { ok: true, ...(await approveImport(container, { batchId: body.batchId, reportDigest: body.reportDigest }, ctx)) });
     if (action === "cancel") return reply(200, { ok: true, ...(await cancelImportRequest(container, { batchId: body.batchId }, ctx)) });
+    if (action === "revert") { const r = await revertImport(container, { batchId: body.batchId }, ctx); return reply(r.requested ? 202 : 200, { ok: true, ...r }); }
+    if (action === "revert-approve") return reply(200, { ok: true, ...(await approveRevert(container, { batchId: body.batchId }, ctx)) });
+    if (action === "revert-cancel") return reply(200, { ok: true, ...(await cancelRevertRequest(container, { batchId: body.batchId }, ctx)) });
     const applied = await applyImport(container, { batchId: body.batchId, reportDigest: body.reportDigest, acceptOtherClass: body.acceptOtherClass, acceptConflicts: body.acceptConflicts }, ctx);
     return reply(applied.requested ? 202 : 200, { ok: true, ...applied });
   } catch (e) {

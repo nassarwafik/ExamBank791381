@@ -3,7 +3,7 @@ import { errorText } from "../userFacingErrors";
 import { MAX_FILE_BYTES, readXlsxWorkbook, type XlsxGrid } from "../reports/xlsxRead";
 import type { CompiledRules } from "../bagrut/engine";
 import { analyzeWorkbook, gridProblems, type WorkbookAnalysis } from "../bagrut/import/workbook";
-import { SecondFactorCancelled, bagrutApi, type ImportApplied, type ImportApproval, type ImportBatch, type ImportPreview, type ImportRowState } from "./bagrutApi";
+import { SecondFactorCancelled, bagrutApi, type ImportApplied, type ImportApproval, type ImportBatch, type ImportPreview, type ImportReverted, type ImportRevertCounts, type ImportRowState } from "./bagrutApi";
 import { useSecondFactorRetry } from "./useSecondFactorRetry";
 import { IMPORT_STATE_LABEL, findingText, questionnaireName, subjectName, whenText } from "./bagrutText";
 
@@ -21,6 +21,9 @@ import { IMPORT_STATE_LABEL, findingText, questionnaireName, subjectName, whenTe
  * another coordinator sees it under «الاستيرادات السابقة» and approves it (fresh second factor) or declines it; its author can withdraw
  * it. The approval applies the acceptances of the request; the server decides every step (the buttons only reflect it).
  *
+ * BGR42 — «تراجع عن هذا الاستيراد» on an applied batch puts back every value it wrote that is still the student's (new changes in
+ * the log); a value changed since is kept and counted. Confirmed here first; on a two-person layer it is a request like an application.
+ *
  * The student's name beside a line comes from the file on this screen; the server's report and its batch hold neither a name nor an
  * identity number.
  */
@@ -32,6 +35,10 @@ const MAX_SLICES = 200;
 const approvalText = (a: ImportApproval) => (a.expired
   ? "انتهت مدة طلب التطبيق (" + whenText(a.expiresAt) + ")."
   : "بانتظار موافقة مركّز ثانٍ حتى " + whenText(a.expiresAt) + ": " + a.students + " طالب" + (a.otherClass ? "، منهم " + a.otherClass + " من صف آخر" : "") + (a.conflicts ? "، و" + a.conflicts + " قيمة تخالف إدخالًا يدويًّا" : "") + ".");
+/** BGR42 — what a revert did (or is doing). */
+const revertText = (status: "reverting" | "reverted", c: ImportRevertCounts) => (status === "reverted" ? "تُرُوجع عن الاستيراد: " : "التراجع جارٍ: ")
+  + c.reverted + " قيمة أُعيدت كما كانت" + (c.kept ? "، و" + c.kept + " قيمة بقيت لأنها عُدّلت بعد الاستيراد" : "") + (c.already ? "، و" + c.already + " كانت كما قبله" : "")
+  + (c.gone ? "، و" + c.gone + " طالب لم يعد في الطبقة" : "") + ".";
 const appliedText = (a: ImportApplied, busy: boolean) => {
   const counts = a.students.applied + " طالب تغيّرت علاماته (" + a.changes + " تغيير)، " + a.students.unchanged + " بلا تغيير، " + a.students.skipped + " لم يُستورد";
   if (a.requested && a.approval) return "أُرسل طلب التطبيق ولم يُستورد شيء بعد. " + approvalText(a.approval) + " يوافق عليه مركّز آخر من «الاستيرادات السابقة».";
@@ -50,6 +57,8 @@ export default function BagrutImport({ token, cohortId, compiled, onChanged }: {
   const [acceptCells, setAcceptCells] = useState<string[]>([]);
   const [applied, setApplied] = useState<ImportApplied | null>(null);
   const [busy, setBusy] = useState(false);
+  const [confirmRevert, setConfirmRevert] = useState<string | null>(null);   // BGR42: the batch whose revert awaits confirmation
+  const [reverted, setReverted] = useState<string>("");
   const [error, setError] = useState("");
   const { run, prompt } = useSecondFactorRetry(token);
 
@@ -110,6 +119,33 @@ export default function BagrutImport({ token, cohortId, compiled, onChanged }: {
     if (busy) return;
     const body = { batchId: batch.batchId, reportDigest: approval.reportDigest, acceptOtherClass: [], acceptConflicts: [] };   // the request's acceptances apply
     await applySlices(() => bagrutApi.importApprove(token, cohortId, { batchId: batch.batchId, reportDigest: approval.reportDigest }), body, "تعذّرت الموافقة على الاستيراد.");
+  }
+  // BGR42 — the revert, a slice per request like the application; the first request may only ask (two-person), or be an approval.
+  async function revertSlices(first: () => Promise<ImportReverted>, batchId: string, failed: string) {
+    if (busy) return;
+    setBusy(true); setError(""); setReverted(""); setConfirmRevert(null);
+    let sent = false;
+    try {
+      let r = await run(first);
+      sent = true;
+      for (let slice = 1; !r.requested && r.status === "reverting" && (r.remaining || 0) > 0 && (r.progressed || 0) > 0 && slice < MAX_SLICES; slice++) {
+        if (r.counts) setReverted(revertText("reverting", r.counts));
+        r = await run(() => bagrutApi.importRevert(token, cohortId, batchId));
+      }
+      setReverted(r.requested ? "أُرسل طلب التراجع ولم يتغيّر شيء بعد. يوافق عليه مركّز آخر من «الاستيرادات السابقة»."
+        : r.counts && r.status ? revertText(r.status, r.counts) + (r.status === "reverting" ? " أعد «تراجع» لإكماله." : "") : "");
+    } catch (e) { if (!(e instanceof SecondFactorCancelled)) setError(errorText(e, failed)); }
+    finally {
+      setBusy(false);
+      if (sent) { setNonce(n => n + 1); onChanged(); }
+    }
+  }
+  async function cancelRevert(batch: ImportBatch) {
+    if (busy) return;
+    setBusy(true); setError("");
+    try { await bagrutApi.importRevertCancel(token, cohortId, batch.batchId); }
+    catch (e) { setError(errorText(e, "تعذّر إلغاء طلب التراجع.")); }
+    finally { setBusy(false); setNonce(n => n + 1); }
   }
   async function cancelRequest(batch: ImportBatch) {
     if (busy) return;
@@ -220,10 +256,24 @@ export default function BagrutImport({ token, cohortId, compiled, onChanged }: {
               {b.approval && <span role="status">{approvalText(b.approval)}{b.approval.mine && !b.approval.expired ? " (طلبك)" : ""}</span>}
               {b.approval && !b.approval.expired && !b.approval.mine && <button type="button" className="eb-button is-small is-primary" disabled={busy} onClick={() => void approveRequest(b, b.approval!)}>وافق وطبّق</button>}
               {b.approval && <button type="button" className="eb-button is-small" disabled={busy} onClick={() => void cancelRequest(b)}>{b.approval.mine ? "اسحب الطلب" : "ارفض الطلب"}</button>}
+              {b.revert && <span role="status">{revertText(b.revert.status, b.revert)}</span>}
+              {b.revert && b.revert.status === "reverting" && <button type="button" className="eb-button is-small" disabled={busy} onClick={() => void revertSlices(() => bagrutApi.importRevert(token, cohortId, b.batchId), b.batchId, "تعذّر التراجع عن الاستيراد.")}>أكمل التراجع</button>}
+              {b.revertApproval && <span role="status">{b.revertApproval.expired ? "انتهت مدة طلب التراجع (" + whenText(b.revertApproval.expiresAt) + ")." : "طلب تراجع بانتظار موافقة مركّز ثانٍ حتى " + whenText(b.revertApproval.expiresAt) + "."}{b.revertApproval.mine && !b.revertApproval.expired ? " (طلبك)" : ""}</span>}
+              {b.revertApproval && !b.revertApproval.expired && !b.revertApproval.mine && <button type="button" className="eb-button is-small is-primary" disabled={busy} onClick={() => void revertSlices(() => bagrutApi.importRevertApprove(token, cohortId, b.batchId), b.batchId, "تعذّرت الموافقة على التراجع.")}>وافق وتراجع</button>}
+              {b.revertApproval && <button type="button" className="eb-button is-small" disabled={busy} onClick={() => void cancelRevert(b)}>{b.revertApproval.mine ? "اسحب طلب التراجع" : "ارفض طلب التراجع"}</button>}
+              {b.status === "applied" && !b.revert && !b.revertApproval && confirmRevert !== b.batchId && <button type="button" className="eb-button is-small" disabled={busy} onClick={() => setConfirmRevert(b.batchId)}>تراجع عن هذا الاستيراد</button>}
+              {confirmRevert === b.batchId && (
+                <span className="eb-bg-confirm" role="group" aria-label="تأكيد التراجع عن الاستيراد">
+                  <span>تُعاد كل قيمة كتبها هذا الاستيراد إلى ما كانت عليه قبله، ما لم تُعدَّل بعده (تبقى كما هي). يبقى كل ذلك في سجلّ التغييرات.{home.twoPersonImport ? " في هذه الطبقة يوافق مركّز ثانٍ على التراجع." : ""}</span>
+                  <button type="button" className="eb-button is-small is-primary" disabled={busy} onClick={() => void revertSlices(() => bagrutApi.importRevert(token, cohortId, b.batchId), b.batchId, "تعذّر التراجع عن الاستيراد.")}>{home.twoPersonImport ? "اطلب التراجع" : "تأكيد التراجع"}</button>
+                  <button type="button" className="eb-button is-small" onClick={() => setConfirmRevert(null)}>إلغاء</button>
+                </span>
+              )}
             </li>
           ))}</ul>
         )}
       </section>
+      {reverted && <p className="eb-bg-done" role="status">{reverted}</p>}
       {prompt}
     </div>
   );
