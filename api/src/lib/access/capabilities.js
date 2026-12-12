@@ -34,6 +34,10 @@ const LIST = [
   ["learning.course.assign", "إسناد مقرر لصف"],
   ["learning.module.release", "نشر الوحدات وإخفاؤها", ["learning.course.assign"]],
   ["learning.progress.view", "تقدّم القراءة لطلابه"],
+  // AUTO-I1 (owner decision 2026-12-11: «رفع أوتومات من صورة فقط للمعلم متاح»; docs/enterprise-automata-image-i1.md) — the book's
+  // automata lab reads a machine from a picture. A PAID service (below) held by NO teaching preset (presets.js): the owner grants it
+  // to a teacher by name. It needs the course book the lab is opened from.
+  ["learning.automatonImage.use", "آلة من صورة في مختبر الآلات", ["learning.course.view"]],
   ["examLibrary.item.view", "قائمة مكتبة الامتحانات"],
   ["examLibrary.item.preview", "معاينة بلا مفاتيح إجابة"],
   ["examLibrary.item.viewKeys", "رؤية مفاتيح الإجابة"],
@@ -138,6 +142,7 @@ const RESERVED = Object.freeze({
 // capability listed here, and a capability listed here is asked by such a route. A new paid route enters this list in its own phase.
 const PAID = Object.freeze({
   "examBank.import.use": "تحليل الملف أو الرابط المستورد إلى أسئلة يجري بالذكاء الاصطناعي.",
+  "learning.automatonImage.use": "قراءة رسم الآلة من صورة يرفعها المعلم تجري بالذكاء الاصطناعي، وتُحسب كل صورة.",
   "examBuilder.ai.use": "تأليف الأسئلة والامتحانات والسيناريوهات وإصلاحها، توليد صور الأسئلة، واقتراح مخطط العلامات — كلها بالذكاء الاصطناعي.",
   "reports.ai.use": "تحليل نتائج الطلاب وكتابة ملخصاتها بالذكاء الاصطناعي."
 });

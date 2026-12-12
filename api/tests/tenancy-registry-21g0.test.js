@@ -99,6 +99,8 @@ const REGISTRY = {
   noData: ["ai-exam-composer.js", "ai-question-author.js", "ai-scenario-author.js", "analyze-global-exam-instruction.js", "exam-quality-fix.js",
     "game-number-conversion-preview.js", "generate-question-image.js", "interpret-exam-request.js", "question-ai-action.js",
     "structured-exam-ai-fix.js",
+    // AUTO-I1 — «آلة من صورة»: the picture in the request is read by the provider and answered as a draft; no stored document is read or written.
+    "automaton-image.js",
     // D3 — client error / CSP reports: a teacher or student session sends a content-free report that becomes one log line; nothing stored is read.
     "client-error-report.js"]
 };

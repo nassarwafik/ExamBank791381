@@ -20,7 +20,9 @@ const AI_RATE_POLICIES = Object.freeze({
   // Whole-document jobs: a PDF import or a bank batch classification is ONE request that fans out to many provider calls.
   "ai-bulk": Object.freeze({ budget: 20, windowSeconds: 3600 }),
   // Image generation — the most expensive call per request.
-  "ai-image": Object.freeze({ budget: 30, windowSeconds: 3600 })
+  "ai-image": Object.freeze({ budget: 30, windowSeconds: 3600 }),
+  // AUTO-I1 — reading one picture (a state diagram): one provider call a picture, its own bucket (never the generation's).
+  "ai-vision": Object.freeze({ budget: 30, windowSeconds: 3600 })
 });
 
 const PREFIX = "platform/throttle/ai-";

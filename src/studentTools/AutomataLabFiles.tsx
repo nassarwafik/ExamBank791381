@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ChangeEvent, type KeyboardEvent as Re
 import type { AutomatonKind, LabDraft } from "./automataLab";
 import { LAB_FILE_MAX_BYTES, LAB_FILE_NAME, labFileOf, readLabBytes } from "./automataLabFile";
 import { download } from "./drawingExport";
+import { LAB_PICTURE_ACCEPT } from "./automataLabImage";
 
 /**
  * AUTO-J1 (docs/enterprise-automata-lab-a4.md §34; owner request 2026-12-11) — «ملف» of «مختبر الآلات», in a course BOOK only (an exam's
@@ -16,6 +17,10 @@ import { download } from "./drawingExport";
  * its layouts, and hands its element here (`chooser`). The browser's file window can outlive the layout it was opened from — a browser
  * leaves its own full screen when that window opens, and the lab may then go from the studio to the stacked layout — and a chooser that
  * was replaced meanwhile would never hear the file that was chosen (owner report 2026-12-11: «اختار الملف ولا شيء يحدث»).
+ *
+ * AUTO-I1 (docs/enterprise-automata-image-i1.md) — `imageChooser` (given by the lab only to a TEACHER whose access shows the paid
+ * capability): a fourth action «آلة من صورة…» opens the lab's chooser of pictures (`AutomataLabImageChooser`, mounted once by the lab
+ * as the file chooser is, for the same reason). Choosing a picture sends NOTHING: the lab asks the teacher first.
  */
 export type FileSaid = { ok: boolean; text: string };
 
@@ -24,7 +29,8 @@ const ACTIONS = [
   { id: "json", label: "احفظ ملف JSON" },
   { id: "png", label: "احفظ صورة PNG (الآلة داخلها)" },
 ] as const;
-type ActionId = (typeof ACTIONS)[number]["id"];
+const IMAGE = { id: "image", label: "آلة من صورة…" } as const;
+type ActionId = (typeof ACTIONS)[number]["id"] | typeof IMAGE.id;
 
 const TOO_LARGE = "الملف أكبر من أن يكون آلة من المختبر.";
 const UNREADABLE = "تعذّرت قراءة الملف من هذا الجهاز.";
@@ -50,10 +56,22 @@ export function AutomataLabFileChooser({ inputRef, kinds, onOpen, say }: {
   return <input ref={inputRef} type="file" accept=".json,application/json,image/png,.png" hidden tabIndex={-1} aria-hidden="true" onChange={picked} data-testid="alab-file-input" />;
 }
 
-export default function AutomataLabFiles({ draft, compact, chooser, onPicture, say }: {
+/** AUTO-I1 — the lab's one chooser of pictures (hidden), for «آلة من صورة…»: the picture chosen is handed to the lab, not sent. */
+export function AutomataLabImageChooser({ inputRef, onImage }: { inputRef: RefObject<HTMLInputElement | null>; onImage: (file: File) => void }) {
+  const picked = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";   // the same picture may be chosen again
+    if (file) onImage(file);
+  };
+  return <input ref={inputRef} type="file" accept={LAB_PICTURE_ACCEPT} hidden tabIndex={-1} aria-hidden="true" onChange={picked} data-testid="alab-image-input" />;
+}
+
+export default function AutomataLabFiles({ draft, compact, chooser, imageChooser, onPicture, say }: {
   draft: LabDraft; compact: boolean;
   /** The lab's file chooser (above): «افتح من ملف…» opens it. */
   chooser: RefObject<HTMLInputElement | null>;
+  /** AUTO-I1 — the lab's chooser of pictures: «آلة من صورة…» opens it. Absent: the action is not offered. */
+  imageChooser?: RefObject<HTMLInputElement | null>;
   /** «احفظ صورة PNG»: the lab saves its drawing (it owns it). */
   onPicture: () => void;
   say: (said: FileSaid) => void;
@@ -61,6 +79,7 @@ export default function AutomataLabFiles({ draft, compact, chooser, onPicture, s
   const button = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
+  const actions = imageChooser ? [...ACTIONS, IMAGE] : ACTIONS;
 
   const saveJson = () => {
     const f = labFileOf(draft);
@@ -68,7 +87,7 @@ export default function AutomataLabFiles({ draft, compact, chooser, onPicture, s
     download(new Blob([f.text], { type: "application/json" }), LAB_FILE_NAME + ".json");
     say({ ok: true, text: "حُفظت الآلة في الملف machine.json في مجلد التنزيلات. «افتح من ملف» يعيدها إلى المختبر." });
   };
-  const run = (id: ActionId) => { if (id === "open") chooser.current?.click(); else if (id === "json") saveJson(); else onPicture(); };
+  const run = (id: ActionId) => { if (id === "open") chooser.current?.click(); else if (id === "json") saveJson(); else if (id === "image") imageChooser?.current?.click(); else onPicture(); };
 
   // the menu: its first item takes the focus; a press outside it, Esc or Tab closes it
   useEffect(() => {
@@ -93,17 +112,17 @@ export default function AutomataLabFiles({ draft, compact, chooser, onPicture, s
     return (
       <div className="stt-row alab-files" role="group" aria-label="ملف الآلة" data-testid="alab-files">
         <span className="stt-label">ملف الآلة</span>
-        {ACTIONS.map(a => <button key={a.id} type="button" className="stt-btn" onClick={() => run(a.id)} data-testid={"alab-file-" + a.id}>{a.label}</button>)}
+        {actions.map(a => <button key={a.id} type="button" className="stt-btn" onClick={() => run(a.id)} data-testid={"alab-file-" + a.id}>{a.label}</button>)}
       </div>
     );
   }
   return (
     <span className="alab-files is-menu" data-testid="alab-files">
       <button ref={button} type="button" className="stt-btn" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(o => !o)}
-        title="افتح آلة من ملف، أو احفظ آلتك ملفًا أو صورة" data-testid="alab-file-menu">ملف <span aria-hidden="true">▾</span></button>
+        title={imageChooser ? "افتح آلة من ملف أو من صورة، أو احفظ آلتك ملفًا أو صورة" : "افتح آلة من ملف، أو احفظ آلتك ملفًا أو صورة"} data-testid="alab-file-menu">ملف <span aria-hidden="true">▾</span></button>
       {open && (
         <div ref={menu} role="menu" aria-label="ملف الآلة" className="alab-menu" onKeyDown={keys}>
-          {ACTIONS.map(a => <button key={a.id} type="button" role="menuitem" tabIndex={-1} className="alab-menu-item" onClick={() => { close(); run(a.id); }} data-testid={"alab-file-" + a.id}>{a.label}</button>)}
+          {actions.map(a => <button key={a.id} type="button" role="menuitem" tabIndex={-1} className="alab-menu-item" onClick={() => { close(); run(a.id); }} data-testid={"alab-file-" + a.id}>{a.label}</button>)}
         </div>
       )}
     </span>

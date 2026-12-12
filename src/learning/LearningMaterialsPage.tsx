@@ -19,6 +19,8 @@ import { lazyWithRetry } from "../lazyWithRetry";
 import LibrarySearch from "./search/LibrarySearch";
 import { clearLearningRoute, parseLearningRoute, writeLearningRoute, type LearningRoute } from "./learningRoute";
 import "./search/learning-library-search.css";
+import { useCan } from "../shell/teacherAccessContext";
+import { LAB_IMAGE_CAPABILITY, LabImageContext, teacherLabImageReader } from "../studentTools/labImageContext";
 
 // The interactive reader (hosted by the shared Reader-plus-training wrapper) is code-split so it and the content
 // layer it pulls never weigh down the library view.
@@ -72,6 +74,11 @@ export default function LearningMaterialsPage({ token }: { token?: string } = {}
   // authenticated teacher app, and it is enabled only with the teacher session token present. The student portal never
   // reaches this page; its Reader searches exactly its released modules.
   const teacherSearch = Boolean(token);
+  // AUTO-I1 (docs/enterprise-automata-image-i1.md) — «آلة من صورة» in the book's automata lab: offered from THIS page only (the
+  // teacher's), with the teacher's session, when the teacher's access shows the paid capability. Presentation only: the server asks
+  // the session and the capability for every picture. The student portal's reader and an exam never provide a reader of pictures.
+  const mayReadPictures = useCan()(LAB_IMAGE_CAPABILITY);
+  const labImage = useMemo(() => (token && mayReadPictures ? teacherLabImageReader(teacherTrainingHeaders(token)) : null), [token, mayReadPictures]);
   // Tadris+ P5-A2 — with a teacher session the library offers only the courses the SERVER says this teacher may use now
   // (/api/learning-materials-catalog: published in the owner's catalog and within the teacher's entitlement). Presentation only:
   // every content route refuses on its own. No answer (or a failure) → the list as before; the server still decides.
@@ -117,6 +124,7 @@ export default function LearningMaterialsPage({ token }: { token?: string } = {}
       // the Reader's content column renders as a <div> (no nested <main>).
       <div className="eb-lm-reader">
         <Suspense fallback={<p className="eb-muted" role="status">جارٍ فتح القارئ التفاعلي...</p>}>
+          <LabImageContext.Provider value={labImage}>
           <LearningReaderWithTraining
             courseId={course.id}
             api={contentApi}
@@ -131,6 +139,7 @@ export default function LearningMaterialsPage({ token }: { token?: string } = {}
             embedded
             searchScope={teacherSearch ? "all" : undefined}
           />
+          </LabImageContext.Provider>
         </Suspense>
       </div>
     );
