@@ -6,6 +6,7 @@ import { GRADE_STATUSES, type CertificateReason, type CompiledRules, type GradeS
 import { SecondFactorCancelled, bagrutApi, type BagrutAttempt, type BagrutCard, type BagrutScopeRef, type BagrutSession, type RecordOp } from "./bagrutApi";
 import { useSecondFactorRetry } from "./useSecondFactorRetry";
 import BagrutWhatIf from "./BagrutWhatIf";   // BGR29 — «ماذا لو؟»
+import BagrutInterventions from "./BagrutInterventions";   // BGR34 — التدخّلات والمتابعة
 import {
   CERTIFICATE_LABEL, CERTIFICATE_TONE, ESTIMATE_LABEL, GRADE_STATUS_LABEL, STANDING_LABEL, attemptText, changeKindText, changeSourceText, changeValueText,
   labelOf, questionnaireName, reasonText, requiredText, subjectName, whenText
@@ -40,7 +41,8 @@ type Target = { id: string; open?: "plan" };
 const subjectAnchor = (subjectId: string) => "eb-bg-subj-" + subjectId;
 const itemAnchor = (itemId: string) => "eb-bg-item-" + itemId;
 const PLAN_TRACK = "eb-bg-plan-track", PLAN_SUBJECTS = "eb-bg-plan-subjects";
-const REFUSAL: Record<string, string> = { BAGRUT_STALE: "تغيّر سجل الطالب منذ فتح البطاقة. حُدّثت البطاقة: راجعها ثم أعد المحاولة.", BAGRUT_GRADE_INVALID: "العلامة أو حالتها غير صالحة.", BAGRUT_PLAN_INVALID: "المسار أو المواد غير صالحة.", BAGRUT_NOT_FOUND: "الطالب لم يعد في هذا النطاق." };
+const REFUSAL: Record<string, string> = { BAGRUT_STALE: "تغيّر سجل الطالب منذ فتح البطاقة. حُدّثت البطاقة: راجعها ثم أعد المحاولة.", BAGRUT_GRADE_INVALID: "العلامة أو حالتها غير صالحة.", BAGRUT_PLAN_INVALID: "المسار أو المواد غير صالحة.", BAGRUT_NOT_FOUND: "الطالب لم يعد في هذا النطاق.",
+  BAGRUT_INTERVENTION_INVALID: "نوع التدخّل أو تاريخه غير صالح.", BAGRUT_INTERVENTION_NOT_FOUND: "التدخّل غير موجود.", BAGRUT_TOO_MANY_INTERVENTIONS: "بلغ سجل الطالب الحدّ الأعلى من التدخّلات." };
 
 export default function BagrutStudentCard({ token, scopeRef, compiled, studentId, sessions, canDelete, onBack, onChanged }: Props) {
   const [card, setCard] = useState<BagrutCard | null>(null);
@@ -360,6 +362,8 @@ export default function BagrutStudentCard({ token, scopeRef, compiled, studentId
           <div className="eb-bg-actions"><button type="button" className="eb-button is-primary" disabled={busy} onClick={() => void send([{ kind: "estimate.set", estimate: estimate || null }, { kind: "note.set", staffNote: note }], "حُفظ التقدير والملاحظة.")}>حفظ التقدير والملاحظة</button></div>
         </details>
       )}
+
+      {compiled && <BagrutInterventions record={record} busy={busy} onSend={(ops, done) => void send(ops, done)} />}
 
       <details className="eb-bg-section eb-bg-fold">
         <summary><h3 id="eb-bg-card-history">سجل تغييرات الطالب</h3><span className="eb-bg-fold-hint">{card.history.length === 0 ? "لا تغييرات بعد" : card.history.length + " تغييرات — اضغط للعرض"}</span></summary>

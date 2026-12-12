@@ -14,7 +14,8 @@ const { RecordError, readRecord, saveStudent, readStudentHistory, readRosterReco
 //                                                                         plan, estimate, staff note) and the engine's results
 //   GET  …&studentId=                                                   → one student's CARD: the same, the identity number, the history
 //   POST save         { cohortId, scope, classId?, students: [{ studentId, expectedRev, ops: [ … ] }] }
-//                      ops: grade.set · estimate.set · note.set · plan.set — a homeroom teacher for her class, a coordinator for the layer
+//                      ops: grade.set · estimate.set · note.set · plan.set · intervention.add · intervention.close (BGR34) — a homeroom
+//                      teacher for her class, a coordinator for the layer
 //   POST delete-grade { cohortId, studentId, expectedRev, questionnaire, attemptId }      the LAYER COORDINATOR only, with a second-factor
 //                                                                         check of the last 10 minutes; the attempt stays in the record
 //
@@ -32,12 +33,15 @@ const MESSAGES = {
   BAGRUT_ESTIMATE_INVALID: "التقدير غير صالح.",
   BAGRUT_PLAN_INVALID: "المسار أو المواد غير صالحة.",
   BAGRUT_OPERATION_UNKNOWN: "عملية غير معروفة.",
+  BAGRUT_INTERVENTION_INVALID: "نوع التدخّل أو تاريخه غير صالح.",
+  BAGRUT_INTERVENTION_NOT_FOUND: "التدخّل غير موجود.",
+  BAGRUT_TOO_MANY_INTERVENTIONS: "بلغ سجل الطالب الحدّ الأعلى من التدخّلات.",
   BAGRUT_OPERATIONS_INVALID: "قائمة العمليات غير صالحة.",
   AUDIT_UNAVAILABLE: "تعذّر تسجيل العملية، فلم تُنفَّذ. أعد المحاولة."
 };
-const SAVE_OPS = new Set(["grade.set", "estimate.set", "note.set", "plan.set"]);
+const SAVE_OPS = new Set(["grade.set", "estimate.set", "note.set", "plan.set", "intervention.add", "intervention.close"]);
 const MAX_STUDENTS = 60;
-const visibleRecord = record => ({ rev: record.rev, plan: record.plan, grades: Object.fromEntries(Object.entries(record.grades).map(([k, list]) => [k, list.filter(a => a.deleted !== true)])), estimate: record.estimate ?? null, staffNote: String(record.staffNote || "") });
+const visibleRecord = record => ({ rev: record.rev, plan: record.plan, grades: Object.fromEntries(Object.entries(record.grades).map(([k, list]) => [k, list.filter(a => a.deleted !== true)])), estimate: record.estimate ?? null, staffNote: String(record.staffNote || ""), interventions: Array.isArray(record.interventions) ? record.interventions : [] });
 
 async function handler(request, deps = {}, obs = null) {
   const method = String(request.method || "GET").toUpperCase();

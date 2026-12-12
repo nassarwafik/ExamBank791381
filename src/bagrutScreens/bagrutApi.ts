@@ -14,7 +14,10 @@ export type BagrutEntry = { cohortId: string; label: string; graduationYear: num
 
 export type BagrutAttempt = Attempt & { source?: string; enteredAt?: string; enteredBy?: string };
 export type BagrutPlan = { trackId: string | null; subjects: string[]; schoolItemsDone: string[] };
-export type BagrutRecord = { rev: number; plan: BagrutPlan; grades: Record<string, BagrutAttempt[]>; estimate: ManualEstimate | null; staffNote: string };
+/** BGR34 — what the staff did for a student: a fixed type, its day, an optional follow-up day. Never shown to the student. */
+export type InterventionType = "meeting" | "parents" | "tutoring" | "counselor" | "plan";
+export type BagrutIntervention = { interventionId: string; type: InterventionType; date: string; followUp: string | null; status: "open" | "done"; createdAt: string; createdBy: string; closedAt?: string; closedBy?: string };
+export type BagrutRecord = { rev: number; plan: BagrutPlan; grades: Record<string, BagrutAttempt[]>; estimate: ManualEstimate | null; staffNote: string; interventions?: BagrutIntervention[] };
 export type BagrutSubjectSummary = { standing: SubjectStanding; state: string; final: number | null; passed: boolean | null; missing: string[]; required: RequiredGrade };
 export type BagrutResults = {
   subjects: Record<string, BagrutSubjectSummary>;
@@ -43,7 +46,9 @@ export type GradeOp = { kind: "grade.set"; questionnaire: string; attemptId?: st
 export type RecordOp = GradeOp
   | { kind: "estimate.set"; estimate: ManualEstimate | null }
   | { kind: "note.set"; staffNote: string }
-  | { kind: "plan.set"; trackId: string | null; subjects: string[]; schoolItemsDone: string[] };
+  | { kind: "plan.set"; trackId: string | null; subjects: string[]; schoolItemsDone: string[] }
+  | { kind: "intervention.add"; type: InterventionType; date: string; followUp: string | null }
+  | { kind: "intervention.close"; interventionId: string };
 export type SaveItem = { studentId: string; expectedRev: number; ops: RecordOp[] };
 export type SaveResult = { studentId: string; ok: boolean; rev?: number | null; changed?: number; code?: string };
 
