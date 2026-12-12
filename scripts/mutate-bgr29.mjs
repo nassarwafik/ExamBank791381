@@ -26,7 +26,8 @@ export const MUTANTS = [
   one(7, "a subject whose final changes is not listed", PURE, "return !b || b.result.final !== s.result.final || b.standing !== s.standing;", "return !b;"),
   one(8, "the choices ignore the student's subjects", PURE, "    if (!entryTakes(c, record, subject.subjectId)) continue;\n", ""),
   one(9, "a recorded magen still asks for an assumed one", PURE, "Boolean(c.questionnaire.get(key)?.magen) && recordedMagen(record, key) === null", "Boolean(c.questionnaire.get(key)?.magen)"),
-  one(10, "the screen accepts a grade outside 0–100", VIEW, "if (g.kind !== \"grade\") { setProblem(", "if (false) { setProblem(")
+  one(10, "the screen accepts a grade outside 0–100", VIEW, "if (g.kind !== \"grade\") { setProblem(", "if (false) { setProblem("),
+  one(11, "the folded section renders its form before it is opened", VIEW, "{!open ? null : choices.length === 0", "{choices.length === 0")
 ];
 
 if (isMain(import.meta.url)) runCampaign({ name: "bgr29", title: "BGR29 what if", tests: TESTS, mutants: MUTANTS });

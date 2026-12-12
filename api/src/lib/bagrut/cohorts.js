@@ -9,7 +9,9 @@ const { ACCOUNT_ID_RE } = require("../identity/teacher-token");
 //   { schemaVersion: 1, cohortId, label, graduationYear, schoolId (display only), ruleSetId: null,
 //     homerooms:    [{ classId, addedAt, addedBy }],      // the cohort's homeroom classes — ordinary classes, owned by their teacher
 //     coordinators: [{ accountId, addedAt, addedBy }],    // console teacher accounts that may read the whole layer
-//     status: "active", createdAt, createdBy, updatedAt }
+//     status: "active" | "archived", createdAt, createdBy, updatedAt, archivedAt?, archivedBy? }
+//   BGR30: an ARCHIVED cohort (a layer that graduated) is read as before and written by nobody: every teacher write is refused
+//   (lib/bagrut/scope.js, `write`). Nothing is deleted. Only the owner archives and restores it (functions/owner-bagrut.js).
 //   platform/bagrut/homerooms/<classId>.json   { schemaVersion: 1, classId, cohortId }
 //     CREATE-ONLY pointer: a class is the homeroom of at most ONE cohort by construction (two owners' requests cannot both win).
 //     A homeroom counts only when the cohort lists it AND its pointer names that cohort.
@@ -25,6 +27,7 @@ const BAGRUT_PREFIX = "platform/bagrut/";
 const COHORT_PREFIX = BAGRUT_PREFIX + "cohorts/";
 const HOMEROOM_PREFIX = BAGRUT_PREFIX + "homerooms/";
 const COHORT_ID_RE = /^bc_[a-f0-9]{16}$/;
+const COHORT_STATUSES = ["active", "archived"];
 const MAX_LABEL = 80, MAX_HOMEROOMS = 40, MAX_COORDINATORS = 10, MIN_YEAR = 2020, MAX_YEAR = 2100;
 
 const isCohortId = id => typeof id === "string" && COHORT_ID_RE.test(id);
@@ -39,7 +42,7 @@ const validGraduationYear = v => (Number.isInteger(v) && v >= MIN_YEAR && v <= M
 /** Whether a stored document is a cohort this code understands. Anything else is treated as absent by the readers (fail closed). */
 function validCohort(doc, id) {
   if (!doc || typeof doc !== "object" || doc.schemaVersion !== 1 || doc.cohortId !== id || !isCohortId(id)) return false;
-  if (typeof doc.label !== "string" || !doc.label || validGraduationYear(doc.graduationYear) === null || doc.status !== "active") return false;
+  if (typeof doc.label !== "string" || !doc.label || validGraduationYear(doc.graduationYear) === null || !COHORT_STATUSES.includes(doc.status)) return false;
   if (!Array.isArray(doc.homerooms) || !Array.isArray(doc.coordinators)) return false;
   const classes = doc.homerooms.map(h => h && h.classId), accounts = doc.coordinators.map(c => c && c.accountId);
   if (!classes.every(isSafeId) || new Set(classes).size !== classes.length) return false;
@@ -76,6 +79,6 @@ function mutateCohort(container, id, mutate) {
 }
 
 module.exports = {
-  BAGRUT_PREFIX, COHORT_PREFIX, HOMEROOM_PREFIX, COHORT_ID_RE, MAX_HOMEROOMS, MAX_COORDINATORS, isCohortId, isCoordinatorAccountId, cohortDocName,
+  COHORT_STATUSES, BAGRUT_PREFIX, COHORT_PREFIX, HOMEROOM_PREFIX, COHORT_ID_RE, MAX_HOMEROOMS, MAX_COORDINATORS, isCohortId, isCoordinatorAccountId, cohortDocName,
   homeroomPointerName, newCohortId, normalizeCohortLabel, validGraduationYear, validCohort, readCohort, listCohorts, isHomeroomOf, isCoordinatorOf, mutateCohort
 };

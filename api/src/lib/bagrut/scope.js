@@ -35,6 +35,9 @@ const refusal = (status, code, error) => ({ ok: false, response: { status, heade
 const notFound = () => refusal(404, "BAGRUT_NOT_FOUND", "غير موجود.");
 const accountRequired = () => refusal(403, "BAGRUT_ACCOUNT_REQUIRED", "هذا القسم متاح لحسابات المعلّمين التي أنشأها مالك المنصة فقط.");
 const stepUpRequired = () => refusal(403, "BAGRUT_STEP_UP_REQUIRED", "فتح علامات الطبقة يتطلب إدخال رمز التحقق.");
+// BGR30: an archived layer is read as before and changed by nobody. Asked only once the scope is proven (a stranger still gets the 404).
+const archived = () => refusal(409, "BAGRUT_COHORT_ARCHIVED", "هذه الطبقة مؤرشفة: تُقرأ فقط ولا تُعدَّل.");
+const writable = (cohort, scope, write) => (write && cohort.status !== "active" ? archived() : scope);
 
 /** The module's account: a verified MANAGED session of a console-issued account. Never a shared, BUILDER_USERS or t_legacy identity. */
 function bagrutAccountOf(user) {
@@ -58,7 +61,7 @@ async function currentHomerooms(container, cohort, deps = {}) {
   return ids.filter((_, i) => current[i] === true);
 }
 
-async function resolveBagrutScope(user, request, { container, nowMs, deps = {}, window = STEP_UP_WINDOW_MS }) {
+async function resolveBagrutScope(user, request, { container, nowMs, deps = {}, window = STEP_UP_WINDOW_MS, write = false }) {
   const account = bagrutAccountOf(user);
   if (!account) return accountRequired();
   const cohortId = String((request && request.cohortId) || "");
@@ -71,7 +74,7 @@ async function resolveBagrutScope(user, request, { container, nowMs, deps = {}, 
     if (!isCoordinatorOf(cohort, account)) return notFound();
     const mfa = await readTeacherMfa(container, account, deps);
     if (!hasStepUp(mfa, user.sid, nowMs, window)) return stepUpRequired();
-    return { ok: true, via: "layer", account, cohort, classIds: await currentHomerooms(container, cohort, deps) };
+    return writable(cohort, { ok: true, via: "layer", account, cohort, classIds: await currentHomerooms(container, cohort, deps) }, write);
   }
 
   if (request.scope === "homeroom") {
@@ -79,7 +82,7 @@ async function resolveBagrutScope(user, request, { container, nowMs, deps = {}, 
     if (!isSafeId(classId) || !(await isHomeroomOf(container, cohort, classId, deps))) return notFound();
     const classroom = await dl(container, CLASS_PREFIX + classId + ".json");
     if (!ownsClassroom(classroom, classId, account)) return notFound();
-    return { ok: true, via: "homeroom", account, cohort, classIds: [classId] };
+    return writable(cohort, { ok: true, via: "homeroom", account, cohort, classIds: [classId] }, write);
   }
 
   return notFound();
@@ -175,7 +178,7 @@ async function listAccountScopes(user, { container, nowMs, deps = {} }) {
   const out = [];
   let at = 0;
   for (const cohort of cohorts) {
-    const entry = { cohortId: cohort.cohortId, label: cohort.label, graduationYear: cohort.graduationYear, layer: null, homerooms: [] };
+    const entry = { cohortId: cohort.cohortId, label: cohort.label, graduationYear: cohort.graduationYear, ...(cohort.status !== "active" ? { archived: true } : {}), layer: null, homerooms: [] };
     if (isCoordinatorOf(cohort, account)) entry.layer = { steppedUp: hasStepUp(mfa, user.sid, nowMs) };
     for (let i = 0; i < cohort.homerooms.length; i++, at++) if (owned[at]) entry.homerooms.push(owned[at]);
     if (entry.layer || entry.homerooms.length) out.push(entry);

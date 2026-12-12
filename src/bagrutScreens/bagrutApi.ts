@@ -10,7 +10,7 @@ import type { SbCount, SbLabels, SbReason, SbRequired, StudentBagrutCard } from 
 export type BagrutScopeKind = "layer" | "homeroom";
 /** What a request is asked for: a whole layer (its coordinator) or one homeroom class (its teacher). */
 export type BagrutScopeRef = { cohortId: string; scope: BagrutScopeKind; classId?: string };
-export type BagrutEntry = { cohortId: string; label: string; graduationYear: number; layer: { steppedUp: boolean } | null; homerooms: { classId: string; name: string }[] };
+export type BagrutEntry = { cohortId: string; label: string; graduationYear: number; archived?: boolean; layer: { steppedUp: boolean } | null; homerooms: { classId: string; name: string }[] };
 
 export type BagrutAttempt = Attempt & { source?: string; enteredAt?: string; enteredBy?: string };
 export type BagrutPlan = { trackId: string | null; subjects: string[]; schoolItemsDone: string[] };

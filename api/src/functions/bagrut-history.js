@@ -85,7 +85,7 @@ async function handler(request, deps = {}, obs = null) {
     let body = {};
     try { const b = await request.json(); body = b && typeof b === "object" ? b : {}; } catch { body = {}; }
     const cohortId = String(body.cohortId || "");
-    const scope = await resolveBagrutScope(auth.user, { cohortId, scope: "layer" }, { container, nowMs, deps, window: SENSITIVE_WINDOW_MS });
+    const scope = await resolveBagrutScope(auth.user, { cohortId, scope: "layer" }, { container, nowMs, deps, window: SENSITIVE_WINDOW_MS, write: true });
     if (!scope.ok) return scope.response;
     const change = await readChange(container, cohortId, String(body.changeKey || ""));
     if (!change || !(await readScopeStudent(container, scope, change.studentId, deps))) return reply(404, { ok: false, code: "BAGRUT_CHANGE_NOT_FOUND", error: MESSAGES.BAGRUT_CHANGE_NOT_FOUND });

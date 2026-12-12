@@ -14,6 +14,8 @@ const finalText = (v: number | null) => (v === null ? "بلا علامة نها�
 
 export default function BagrutWhatIf({ compiled, record }: Props) {
   const choices = useMemo(() => whatIfChoices(compiled, record), [compiled, record]);
+  // Folded, and its form is not even rendered until the teacher opens it: the card keeps ONE form at a time (the attempt's).
+  const [open, setOpen] = useState(false);
   const [assumptions, setAssumptions] = useState<Assumption[]>([]);
   const [questionnaire, setQuestionnaire] = useState("");
   const [exam, setExam] = useState("");
@@ -34,9 +36,9 @@ export default function BagrutWhatIf({ compiled, record }: Props) {
   };
 
   return (
-    <details className="eb-bg-section eb-bg-fold eb-bg-whatif">
+    <details className="eb-bg-section eb-bg-fold eb-bg-whatif" open={open} onToggle={e => setOpen(e.currentTarget.open)}>
       <summary><h3 id="eb-bg-card-whatif">ماذا لو؟</h3><span className="eb-bg-fold-hint">حساب افتراضي على هذا الجهاز: لا يُحفظ شيء ولا يُرسل.</span></summary>
-      {choices.length === 0 ? <p>لا استمارات في مواد الطالب بحسب قواعد الطبقة.</p> : (
+      {!open ? null : choices.length === 0 ? <p>لا استمارات في مواد الطالب بحسب قواعد الطبقة.</p> : (
         <form className="eb-bg-whatif-form" onSubmit={add} noValidate aria-label="افتراض علامة">
           <label>الاستمارة
             <select value={questionnaire} onChange={e => { setQuestionnaire(e.target.value); setProblem(""); }}>
@@ -50,7 +52,7 @@ export default function BagrutWhatIf({ compiled, record }: Props) {
           {problem && <p className="eb-bg-error" role="alert">{problem}</p>}
         </form>
       )}
-      {assumptions.length > 0 && (
+      {open && assumptions.length > 0 && (
         <>
           <ul className="eb-bg-whatif-list" aria-label="الافتراضات">
             {assumptions.map(a => (
@@ -63,7 +65,7 @@ export default function BagrutWhatIf({ compiled, record }: Props) {
           <button type="button" className="eb-button is-small" onClick={() => setAssumptions([])}>مسح الافتراضات</button>
         </>
       )}
-      {result && (
+      {open && result && (
         <div className="eb-bg-whatif-result" role="status" aria-live="polite" aria-label="نتيجة الافتراض">
           <p>حالة الشهادة الآن: <strong>{CERTIFICATE_LABEL[result.before.status]}</strong> ← مع الافتراضات: <strong>{CERTIFICATE_LABEL[result.after.status]}</strong></p>
           <p>الوحدات: <bdi>{result.before.units.earned}</bdi> ← <strong><bdi>{result.after.units.earned}</bdi></strong> من <bdi>{result.after.units.min}</bdi> · مواد 5 وحدات: <bdi>{result.before.fiveUnitSubjects.earned}</bdi> ← <strong><bdi>{result.after.fiveUnitSubjects.earned}</bdi></strong></p>

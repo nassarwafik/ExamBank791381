@@ -31,10 +31,10 @@ import "./bagrut.css";
  * The records are read once per scope and again after every save; results come from the server, and the tables compute what they
  * show with the SAME engine (src/bagrut/engine) from the cohort's active rule set.
  */
-type Door = BagrutScopeRef & { id: string; label: string; needsFactor: boolean };
+type Door = BagrutScopeRef & { id: string; label: string; needsFactor: boolean; archived: boolean };
 const doorsOf = (entries: BagrutEntry[]): Door[] => entries.flatMap(e => [
-  ...(e.layer ? [{ id: e.cohortId + "|layer", cohortId: e.cohortId, scope: "layer" as const, label: e.label + " — الطبقة كلها", needsFactor: !e.layer.steppedUp }] : []),
-  ...e.homerooms.map(h => ({ id: e.cohortId + "|" + h.classId, cohortId: e.cohortId, scope: "homeroom" as const, classId: h.classId, label: h.name + " — صفي التربوي (" + e.label + ")", needsFactor: false }))
+  ...(e.layer ? [{ id: e.cohortId + "|layer", cohortId: e.cohortId, scope: "layer" as const, label: e.label + " — الطبقة كلها" + (e.archived ? " (مؤرشفة)" : ""), needsFactor: !e.layer.steppedUp, archived: Boolean(e.archived) }] : []),
+  ...e.homerooms.map(h => ({ id: e.cohortId + "|" + h.classId, cohortId: e.cohortId, scope: "homeroom" as const, classId: h.classId, label: h.name + " — صفي التربوي (" + e.label + ")" + (e.archived ? " (مؤرشفة)" : ""), needsFactor: false, archived: Boolean(e.archived) }))
 ]);
 
 /** The door a route names (`cohortId|layer` or `cohortId|classId`), or "" — only ever matched against the doors the server listed. */
@@ -163,6 +163,7 @@ export default function BagrutPage({ token }: { token: string }) {
     <div className="eb-bg-page">
       {picker}
       {error && <p className="eb-bg-error" role="alert">{error}</p>}
+      {door.archived && <p className="eb-bg-warning" role="status">هذه الطبقة مؤرشفة: تُقرأ فقط، ولا يُحفظ فيها أي تغيير.</p>}
       {cardStudent
         ? <BagrutStudentCard key={cardStudent} token={token} scopeRef={scopeRef} compiled={compiled} studentId={cardStudent} sessions={rules.settings.sessions} canDelete={layer} onBack={closeCard} onChanged={reload} />
         : <Tabs label="أقسام بجروتي+" tabs={tabs} selectedId={selected} onSelect={setTab} />}

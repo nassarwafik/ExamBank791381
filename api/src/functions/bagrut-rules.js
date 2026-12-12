@@ -79,7 +79,7 @@ async function handler(request, deps = {}, obs = null) {
     let body = {};
     try { const b = await request.json(); body = b && typeof b === "object" ? b : {}; } catch { body = {}; }
     const cohortId = String(body.cohortId || "");
-    const scope = await resolveBagrutScope(auth.user, { cohortId, scope: "layer" }, { container, nowMs, deps, ...(SENSITIVE.has(action) ? { window: SENSITIVE_WINDOW_MS } : {}) });
+    const scope = await resolveBagrutScope(auth.user, { cohortId, scope: "layer" }, { container, nowMs, deps, ...(SENSITIVE.has(action) ? { window: SENSITIVE_WINDOW_MS } : {}), write: action !== "impact" });
     if (!scope.ok) return scope.response;
     const actor = scope.account;
     const ruleSetId = String(body.ruleSetId || "");

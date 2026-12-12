@@ -24,8 +24,11 @@ describe("BGR29 what if — on the device only", () => {
   it("an assumed grade shows the engine's answer with it; nothing is sent and nothing is stored", async () => {
     history.replaceState(null, "", "/#/bagrut/" + cohortId + "/class/cA/table/student/s101");
     render(<BagrutPage token={p.token[ALIA]} />);
-    const fold = (await screen.findByRole("heading", { name: "ماذا لو؟" })).closest("details") as HTMLElement;
+    const fold = (await screen.findByRole("heading", { name: "ماذا لو؟" })).closest("details") as HTMLDetailsElement;
     expect(within(fold).getByText(/لا يُحفظ شيء ولا يُرسل/)).toBeTruthy();
+    expect(within(fold).queryByRole("form")).toBeNull();                                    // folded: no form until the teacher opens it
+    fold.open = true;
+    fireEvent(fold, new Event("toggle"));
     const before = fx.snapshot(p.mem);
     const sent = calls.length;
     const form = within(fold).getByRole("form", { name: "افتراض علامة" });

@@ -74,7 +74,7 @@ const REGISTRY = {
     "bagrut-mfa.js": /const account = bagrutAccountOf\(auth\.user\);\s*if \(!account \|\| account !== String\(auth\.user\.sub\)\) return reply\(403/,
     // BGR3 — every read and every write resolves the scope first, and a student is taken only through readScopeStudent / the scope's roster.
     "bagrut-records.js": /await resolveBagrutScope\(auth\.user,[\s\S]*if \(!scope\.ok\) return scope\.response;[\s\S]*readScopeStudent\(container, scope,[\s\S]*await resolveBagrutScope\(auth\.user,[\s\S]*if \(!scope\.ok\) return scope\.response;/,
-    "bagrut-history.js": /await resolveBagrutScope\(auth\.user,[\s\S]*if \(!scope\.ok\) return scope\.response;[\s\S]*readScopeRoster\(container, scope,[\s\S]*scope: "layer" \}, \{ container, nowMs, deps, window: SENSITIVE_WINDOW_MS \}\);\s*if \(!scope\.ok\) return scope\.response;/,
+    "bagrut-history.js": /await resolveBagrutScope\(auth\.user,[\s\S]*if \(!scope\.ok\) return scope\.response;[\s\S]*readScopeRoster\(container, scope,[\s\S]*scope: "layer" \}, \{ container, nowMs, deps, window: SENSITIVE_WINDOW_MS, write: true \}\);\s*if \(!scope\.ok\) return scope\.response;/,
     // BGR4 — the import resolves the LAYER scope before it reads the workbook or a student.
     "bagrut-import.js": /scope: "layer" \}, \{ container, nowMs, deps[\s\S]*if \(!scope\.ok\) return scope\.response;/,
     // BGR7 — the reports: the scope before a student is read; the export is the layer's, with a fresh second factor.
