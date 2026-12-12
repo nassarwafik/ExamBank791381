@@ -36,7 +36,7 @@ import "./activities.css";
  *   - Events flow to the INJECTED sink (default: no-op). No persistence, no network, no progress/grades.
  */
 export default function LearningActivityHost({
-  block, courseId, registry = productionActivityRegistry, emit = noopActivityEventSink, builtins = builtinActivityRegistry, check,
+  block, courseId, registry = productionActivityRegistry, emit = noopActivityEventSink, builtins = builtinActivityRegistry, check, pageId,
 }: {
   block: ActivityBlock;
   courseId: string;
@@ -47,6 +47,8 @@ export default function LearningActivityHost({
   builtins?: LearningActivityRegistry;
   /** 791381s Phase 8B — the host's server-check seam, passed through to the renderer untouched (a served network lab only). */
   check?: ActivityCheck;
+  /** CS-B4 — the book page the block is on (a book's reader only), passed through untouched: see LearningActivityProps.pageId. */
+  pageId?: string;
 }) {
   const reducedMotion = usePrefersReducedMotion();
   const [fullscreen, setFullscreen] = useState(false);
@@ -175,7 +177,7 @@ export default function LearningActivityHost({
       {block.description && <p className="learning-activity-desc">{block.description}</p>}
       <div className="learning-activity-stage">
         <LearningActivityBoundary fallback={<ActivityFallback block={block} reason="error" />} onError={onCompError}>
-          <Comp block={block} courseId={courseId} reducedMotion={reducedMotion} fullscreen={fullscreen} commands={commands} emit={emit} check={check} />
+          <Comp block={block} courseId={courseId} reducedMotion={reducedMotion} fullscreen={fullscreen} commands={commands} emit={emit} check={check} pageId={pageId} />
         </LearningActivityBoundary>
       </div>
     </div>
