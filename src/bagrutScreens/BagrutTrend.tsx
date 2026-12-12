@@ -58,12 +58,13 @@ export default function BagrutTrend({ token, scopeRef, archived, run }: {
             <thead><tr><th scope="col" className="eb-bg-sticky">اليوم</th><th scope="col">الطلاب</th>{REPORT_STATUSES.map(s => <th key={s} scope="col">{statusLabel(s)}</th>)}<th scope="col">تغيّر «{statusLabel("eligible")}»</th></tr></thead>
             <tbody>
               {days.map((d, i) => {
-                const delta = i === 0 ? null : d.totals.byStatus.eligible - days[i - 1].totals.byStatus.eligible;
+                const now = d.totals.byStatus, before = i === 0 ? null : days[i - 1].totals.byStatus;   // BGR39: null when hidden
+                const delta = now === null || before === null ? null : now.eligible - before.eligible;
                 return (
                   <tr key={d.day}>
                     <th scope="row" className="eb-bg-sticky"><bdi dir="ltr">{d.day}</bdi></th>
                     <td>{d.totals.students}</td>
-                    {REPORT_STATUSES.map(s => <td key={s}>{d.totals.byStatus[s as keyof typeof d.totals.byStatus] ?? 0}</td>)}
+                    {REPORT_STATUSES.map(s => <td key={s}>{now === null ? "—" : now[s as keyof typeof now] ?? 0}</td>)}
                     <td><bdi dir="ltr">{delta === null ? "—" : delta > 0 ? "+" + delta : String(delta)}</bdi></td>
                   </tr>
                 );

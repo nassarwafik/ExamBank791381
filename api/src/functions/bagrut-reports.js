@@ -9,6 +9,7 @@ const { SENSITIVE_WINDOW_MS } = require("../lib/identity/teacher-mfa");
 const { activeRules, readSettings, RulesError } = require("../lib/bagrut/rulesets");
 const { RecordError, readRosterRecords } = require("../lib/bagrut/records");
 const { scopeReport, summaryOf, logReportMeasure } = require("../lib/bagrut/report");
+const { suppressSummary, suppressTrendDays } = require("../lib/bagrut/small-counts");
 const { schoolToday } = require("../lib/bagrut/clock");
 const { snapshotOf, saveSnapshot, readTrend } = require("../lib/bagrut/snapshots");
 
@@ -24,6 +25,9 @@ const { snapshotOf, saveSnapshot, readTrend } = require("../lib/bagrut/snapshots
 //                                                                  factor): the counts only (lib/bagrut/report.js summaryOf) — no student,
 //                                                                  name or grade; `onlyClass` and `cards` are «not found». Only this
 //                                                                  reading asks the scope authority for `summary`; elsewhere it is a 404.
+//                                                                  BGR39: a group of fewer than 5 students shows its size only (byStatus /
+//                                                                  byStanding null, `suppressed`), with complementary suppression of
+//                                                                  classes; the trend is totals only (lib/bagrut/small-counts.js)
 //   GET  ?cohortId=&scope=…&view=trend                           → BGR31 { days, unreadable } — the layer's KEPT snapshots, oldest day first:
 //                                                                  counts by status, for the layer and per class. A homeroom teacher
 //                                                                  reads her class only (and a total of her class only).
@@ -80,7 +84,8 @@ async function handler(request, deps = {}, obs = null) {
     if (trend) {
       if (onlyClass) return NOT_FOUND();
       const { days, unreadable } = await readTrend(container, cohortId, scope.via === "layer" ? null : scope.classIds);
-      return reply(200, { ok: true, via: scope.via, cohort: { cohortId, label: scope.cohort.label, graduationYear: scope.cohort.graduationYear }, days, unreadable });
+      // BGR39: the principal's days are totals only, and a small layer's breakdown is hidden.
+      return reply(200, { ok: true, via: scope.via, cohort: { cohortId, label: scope.cohort.label, graduationYear: scope.cohort.graduationYear }, days: principal ? suppressTrendDays(days) : days, unreadable });
     }
     // A class to narrow to must be one of the scope's own: anything else is «does not exist».
     if (onlyClass && !scope.classIds.includes(onlyClass)) return NOT_FOUND();
@@ -103,7 +108,7 @@ async function handler(request, deps = {}, obs = null) {
       return reply(200, { ok: true, snapshot: { day: kept.day, takenAt: kept.takenAt, totals: kept.totals } });
     }
     logReportMeasure(obs, { via: scope.via, exported: exporting, cards: cards && !exporting, classes: read.classIds.length, report });
-    if (principal) return reply(200, { ok: true, via: scope.via, ruleSetId: rules.ruleSetId, cohort, summary: summaryOf(report) });
+    if (principal) return reply(200, { ok: true, via: scope.via, ruleSetId: rules.ruleSetId, cohort, summary: suppressSummary(summaryOf(report)) });   // BGR39
     return reply(200, { ok: true, via: scope.via, ruleSetId: rules.ruleSetId, cohort, report });
   } catch (e) {
     if (!(e instanceof RecordError) && !(e instanceof RulesError)) obs?.logError?.("bagrut.reports.error", e, { action });

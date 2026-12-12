@@ -19,7 +19,7 @@ export const MUTANTS = [
   one(2, "any account of the module is a principal", SCOPE, "    if (!isPrincipalOf(cohort, account)) return notFound();\n", ""),
   one(3, "no second factor for the principal", SCOPE, "    if (!hasStepUp(mfa, user.sid, nowMs, window)) return stepUpRequired();\n    return { ok: true, via: \"principal\"", "    return { ok: true, via: \"principal\""),
   one(4, "his entry is not listed", SCOPE, "    if (isPrincipalOf(cohort, account)) entry.principal = { steppedUp: hasStepUp(mfa, user.sid, nowMs) };", "    "),
-  one(5, "the principal gets the whole report", REPORTS, "summary: summaryOf(report) });", "summary: report });"),
+  one(5, "the principal gets the whole report", REPORTS, "summary: suppressSummary(summaryOf(report)) });", "summary: report });"),
   one(6, "the counts carry the students", "api/src/lib/bagrut/report.js", "    passMark: report.passMark, today: report.today,\n    totals:", "    passMark: report.passMark, today: report.today, students: report.students,\n    totals:"),
   one(7, "one class or the cards are given to him", REPORTS, "    if (principal && (onlyClass || cards)) return NOT_FOUND();\n", ""),
   one(8, "a principals list is trusted however it is", "api/src/lib/bagrut/cohorts.js", "    if (!principals.every(isCoordinatorAccountId) || new Set(principals).size !== principals.length) return false;\n", ""),

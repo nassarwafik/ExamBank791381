@@ -108,14 +108,16 @@ export type BagrutReport = {
 };
 // BGR31 — the layer's kept snapshots (counts only), oldest day first; a homeroom teacher reads her class only.
 export type BagrutStatusCounts = { eligible: number; missing: number; at_risk: number; impossible: number; needs_decision: number; other: number };
-export type BagrutTrendDay = { day: string; takenAt: string; totals: { students: number; byStatus: BagrutStatusCounts }; classes: { classId: string; students: number; byStatus: BagrutStatusCounts }[] };
+// BGR39: for the principal, a day of fewer than 5 students has `byStatus: null` (small-count suppression).
+export type BagrutTrendDay = { day: string; takenAt: string; totals: { students: number; byStatus: BagrutStatusCounts | null; suppressed?: boolean }; classes: { classId: string; students: number; byStatus: BagrutStatusCounts }[] };
 export type BagrutTrend = { ok: true; via: BagrutScopeKind; days: BagrutTrendDay[]; unreadable: number };
 /** BGR35 — the principal's reading of a layer: counts only (no student, no name, no grade). */
+/** BGR39: a group of fewer than `minGroup` students has its breakdown null (`suppressed`); its size is still shown. */
 export type BagrutSummary = {
-  passMark: number; today: string;
-  totals: { students: number; byStatus: Record<string, number> };
-  classes: { classId: string; name: string; students: number; byStatus: Record<string, number> }[];
-  subjects: { subjectId: string; labels: SbLabels; units: number | null; taking: number; byStanding: Record<string, number> }[];
+  passMark: number; today: string; minGroup?: number;
+  totals: { students: number; byStatus: Record<string, number> | null; suppressed?: boolean };
+  classes: { classId: string; name: string; students: number; byStatus: Record<string, number> | null; suppressed?: boolean }[];
+  subjects: { subjectId: string; labels: SbLabels; units: number | null; taking: number; byStanding: Record<string, number> | null; suppressed?: boolean }[];
 };
 export type BagrutSummaryAnswer = { ok: true; via: "principal"; ruleSetId: string | null; cohort: { cohortId: string; label: string; graduationYear: number }; summary: BagrutSummary | null };
 /** BGR36 — a subject teacher's sheet: every student of the layer, the grades of HIS subjects' questionnaires only. */
