@@ -13,6 +13,7 @@ import BagrutRules from "./BagrutRules";
 import { SecondFactorGate } from "./BagrutSecondFactor";
 import BagrutStudentCard from "./BagrutStudentCard";
 import type { Drafts } from "./bagrutView";
+import { clearBagrutRoute, readBagrutRoute, writeBagrutRoute, type BagrutRoute } from "./bagrutRoute";
 import "../ui/ui.css";
 import "../ui/kit.css";
 import "./bagrut.css";
@@ -36,7 +37,14 @@ const doorsOf = (entries: BagrutEntry[]): Door[] => entries.flatMap(e => [
   ...e.homerooms.map(h => ({ id: e.cohortId + "|" + h.classId, cohortId: e.cohortId, scope: "homeroom" as const, classId: h.classId, label: h.name + " — صفي التربوي (" + e.label + ")", needsFactor: false }))
 ]);
 
+/** The door a route names (`cohortId|layer` or `cohortId|classId`), or "" — only ever matched against the doors the server listed. */
+const routeDoor = (r: BagrutRoute | null) => (r && !("module" in r) ? r.cohortId + "|" + (r.scope === "layer" ? "layer" : r.classId || "") : "");
+const routeTab = (r: BagrutRoute | null) => (r && !("module" in r) && r.tab ? r.tab : "");
+const routeStudent = (r: BagrutRoute | null) => (r && !("module" in r) && r.studentId ? r.studentId : "");
+
 export default function BagrutPage({ token }: { token: string }) {
+  // BGR26 (§40): where the URL says to open — read once. It names a door, a tab and a card; the server's answers decide each.
+  const [initialRoute] = useState(() => readBagrutRoute());
   const [entries, setEntries] = useState<BagrutEntry[] | null>(null);
   const [unavailable, setUnavailable] = useState(false);
   const [error, setError] = useState("");
@@ -46,8 +54,8 @@ export default function BagrutPage({ token }: { token: string }) {
   const [rules, setRules] = useState<BagrutRulesView | null>(null);
   const [dataNonce, setDataNonce] = useState(0);
   const [factorNeeded, setFactorNeeded] = useState(false);
-  const [tab, setTab] = useState("");
-  const [cardStudent, setCardStudent] = useState("");
+  const [tab, setTab] = useState(() => routeTab(initialRoute));
+  const [cardStudent, setCardStudent] = useState(() => routeStudent(initialRoute));
   const [drafts, setDrafts] = useState<Drafts>({});
   const { confirm, confirmDialog } = useConfirm();
   // BGR23 (§37): grades typed and not saved are not lost silently — closing or reloading the tab asks first (the browser's own question).
@@ -66,7 +74,7 @@ export default function BagrutPage({ token }: { token: string }) {
   }, [token, entriesNonce]);
 
   const doors = useMemo(() => doorsOf(entries || []), [entries]);
-  const door = doors.find(d => d.id === doorId) || doors[0] || null;
+  const door = doors.find(d => d.id === doorId) || (doorId ? null : doors.find(d => d.id === routeDoor(initialRoute))) || doors[0] || null;
   // The reference every request of this scope carries. Memoised by its values: the screens re-read only when the scope changes.
   const cohortId = door ? door.cohortId : "", scope = door ? door.scope : "layer", classId = door && door.classId ? door.classId : "";
   const scopeRef = useMemo<BagrutScopeRef>(() => ({ cohortId, scope, ...(classId ? { classId } : {}) }), [cohortId, scope, classId]);
@@ -93,7 +101,28 @@ export default function BagrutPage({ token }: { token: string }) {
   }, [rules]);
   /** Reads the scope again; resolves when that reading arrived (or failed). A reading replaced by a newer one resolves with the newer. */
   const reload = useCallback(() => new Promise<void>(resolve => { waiting.current.push(resolve); setDataNonce(n => n + 1); }), []);
+  const shownCard = useRef(cardStudent);
+  const pushedCard = useRef(false);   // the card's entry is ours: closing it is the browser's Back, so no duplicate entry is left
   const openStudent = useCallback((studentId: string) => setCardStudent(studentId), []);
+  const closeCard = useCallback(() => {
+    if (pushedCard.current) { pushedCard.current = false; try { history.back(); return; } catch { /* no history: close it here */ } }
+    setCardStudent("");
+  }, []);
+
+  // BGR26: the URL follows the page — the scope and the tab replace the current entry; opening a card is a new entry, so Back closes
+  // it. Back and Forward are read back into the page (the tab and the card; the scope is changed only from the picker).
+  useEffect(() => {
+    if (!door) return;
+    const opened = cardStudent !== "" && cardStudent !== shownCard.current;
+    shownCard.current = cardStudent;
+    pushedCard.current = opened || (pushedCard.current && cardStudent !== "");
+    writeBagrutRoute({ cohortId: door.cohortId, scope: door.scope, classId: door.classId, tab: tab || undefined, studentId: cardStudent || undefined }, opened ? "push" : "replace");
+  }, [door, tab, cardStudent]);
+  useEffect(() => {
+    const back = () => { const r = readBagrutRoute(); if (!r) return; shownCard.current = routeStudent(r); pushedCard.current = false; setTab(routeTab(r)); setCardStudent(routeStudent(r)); };
+    window.addEventListener("popstate", back);
+    return () => { window.removeEventListener("popstate", back); clearBagrutRoute(); };
+  }, []);
 
   async function chooseDoor(next: string) {
     if (next === doorId) return;
@@ -135,7 +164,7 @@ export default function BagrutPage({ token }: { token: string }) {
       {picker}
       {error && <p className="eb-bg-error" role="alert">{error}</p>}
       {cardStudent
-        ? <BagrutStudentCard key={cardStudent} token={token} scopeRef={scopeRef} compiled={compiled} studentId={cardStudent} sessions={rules.settings.sessions} canDelete={layer} onBack={() => setCardStudent("")} onChanged={reload} />
+        ? <BagrutStudentCard key={cardStudent} token={token} scopeRef={scopeRef} compiled={compiled} studentId={cardStudent} sessions={rules.settings.sessions} canDelete={layer} onBack={closeCard} onChanged={reload} />
         : <Tabs label="أقسام بجروتي+" tabs={tabs} selectedId={selected} onSelect={setTab} />}
       {confirmDialog}
     </div>

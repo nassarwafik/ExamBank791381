@@ -1,0 +1,282 @@
+#!/usr/bin/env node
+// BGR28 — «بجروتي+» in a REAL Chromium on the production build (certification only; nothing is deployed; design record
+// docs/enterprise-bagrut-bgr-plan.md §42). The build in DIST (default ./dist) is served next to the REAL API, in process
+// (browser-harness/learning-l8-api.cjs: every Azure Functions handler on the in-memory storage of the API tests, real signed sessions
+// with per-run random signing values). The module is set up through its own routes, as an owner and a coordinator would, with
+// SYNTHETIC data only (names «طالب تجريبي NNN», internal ids — never an identity number):
+//   one cohort; class cA (ALIA homeroom: s101, s102) and class cB (BASIL homeroom: s201); CARMEL its coordinator, second factor
+//   enrolled; the seed rule set published and active.
+//
+// What the screen tests (happy-dom) cannot show, checked here in a real browser:
+//   1. ALIA opens «بجروتي+» from a link (#/bagrut): her class's table, never the other class's student; the URL is rewritten to her
+//      class (BGR26); at 1440 and 390 px no horizontal overflow, and axe-core (WCAG 2.1 A/AA) finds no serious or critical violation;
+//   2. a typed, unsaved grade makes the browser ask before the tab closes (BGR23) — and after «حفظ العلامات» it no longer asks; the
+//      server holds the saved grade;
+//   3. a link to «آخر التغييرات» survives a RELOAD and lists the change with the student's name;
+//   4. a student's card is a history entry: the browser's Back closes it and stays in the module (BGR26);
+//   5. a link to a student outside her class is the server's refusal: an alert, nothing of that student on the page; the same
+//      session asking the API directly is refused too (the UI is never the protection);
+//   6. CARMEL in a NEW session: the layer opens only after the second-factor code typed in the page; then the layer dashboard.
+// Tools are measuring instruments, not project dependencies: PLAYWRIGHT_CORE_DIR and AXE_CORE_DIR each name a directory whose
+// node_modules holds playwright-core / axe-core; CHROMIUM_PATH the browser. Output: HARNESS_OUT/<LABEL>/record.json (+ screenshots).
+// Exit 1 when any check fails, 2 when a tool or the build is missing.
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const dist = path.resolve(process.env.DIST || path.join(root, "dist"));
+const label = process.env.LABEL || "head";
+const out = path.resolve(process.env.HARNESS_OUT || path.join(root, ".harness-bgr28"), label);
+const require = createRequire(import.meta.url);
+let chromium, axeSource;
+try { ({ chromium } = createRequire(path.join(process.env.PLAYWRIGHT_CORE_DIR || root, "package.json"))("playwright-core")); }
+catch { console.error("playwright-core unavailable (set PLAYWRIGHT_CORE_DIR)"); process.exit(2); }
+try { axeSource = fs.readFileSync(createRequire(path.join(process.env.AXE_CORE_DIR || root, "package.json")).resolve("axe-core/axe.min.js"), "utf8"); }
+catch { console.error("axe-core unavailable (set AXE_CORE_DIR)"); process.exit(2); }
+if (!fs.existsSync(path.join(dist, "index.html"))) { console.error("no production build at " + dist); process.exit(2); }
+fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
+
+// ── the real API, in process ────────────────────────────────────────────────────────────────────────────────────────────────
+for (const k of ["BUILDER_USERS", "BUILDER_USER_CODE", "BUILDER_SESSION_VERSION", "LEGACY_DATA_OWNER", "OWNER_SESSION_SECRET", "OPENAI_API_KEY", "AZURE_OPENAI_API_KEY"]) delete process.env[k];
+const { setSink } = require(path.join(root, "api/src/lib/observability.js"));
+setSink(() => {});
+const { createLearningApi } = require(path.join(root, "browser-harness/learning-l8-api.cjs"));
+const api = createLearningApi({ apiRoot: path.join(root, "api"), seed: {} });
+const mem = api.mem;
+const lib = p => require(path.join(root, "api/src", p));
+const { createManagedTeacherToken, newTeacherSessionId } = lib("lib/identity/teacher-token.js");
+const { teacherAccountName, withTeacherSession } = lib("lib/identity/teacher-accounts.js");
+const { createOwnerToken } = lib("lib/identity/owner-session.js");
+const { BOOTSTRAP_MARKER, ownerAccountName, ownerSessionName } = lib("lib/identity/owner-store.js");
+const { totpAt, base32Decode } = lib("lib/identity/totp.js");
+
+const OWNER = "own_000000000b280000";
+const ALIA = "t_00000000000b28a1", BASIL = "t_00000000000b28b1", CARMEL = "t_00000000000b28c1";
+const S101 = "طالب تجريبي 101", S102 = "طالب تجريبي 102", S201 = "طالب تجريبي 201";
+const HISTORY_1 = "היסטוריה (הערכה חיצונית) 1";
+const cellLabel = student => "علامة " + student + " في «" + HISTORY_1 + "»";
+
+const now = Date.now();
+mem.setJson(BOOTSTRAP_MARKER, { schemaVersion: 1, accountId: OWNER, completedAtMs: now });
+mem.setJson(ownerAccountName(OWNER), { schemaVersion: 1, accountId: OWNER, role: "owner", username: "bgr28.owner", displayName: "مالك تجريبي", status: "active", authVersion: 1, mfa: {}, credential: {} });
+const ownerSid = "b".repeat(32);
+mem.setJson(ownerSessionName(ownerSid), { schemaVersion: 1, sid: ownerSid, accountId: OWNER, authVersion: 1, createdAtMs: now, expiresAtMs: now + 7200e3, stepUpAtMs: now });
+const ownerToken = createOwnerToken({ accountId: OWNER, sid: ownerSid, authVersion: 1 }, { nowMs: now }).token;
+/** A session of a managed teacher, recorded in the account exactly as a sign-in records it. */
+function signIn(id) {
+  const sid = newTeacherSessionId(), nowMs = Date.now();
+  const issued = createManagedTeacherToken({ accountId: id, sid, authVersion: 1 }, { nowMs });
+  mem.setJson(teacherAccountName(id), withTeacherSession(mem.getJson(teacherAccountName(id)), { sid, expiresAtMs: issued.payload.exp * 1000, nowMs, via: "login" }));
+  return issued.token;
+}
+for (const [id, name] of [[ALIA, "معلّمة تجريبية أ"], [BASIL, "معلّم تجريبي ب"], [CARMEL, "مركّز تجريبي"]]) {
+  mem.setJson(teacherAccountName(id), { schemaVersion: 1, accountId: id, role: "teacher", username: "bgr28." + id.slice(-2), displayName: name, status: "active", credential: { algo: "scrypt" }, authVersion: 1 });
+}
+const token = { [ALIA]: signIn(ALIA), [BASIL]: signIn(BASIL), [CARMEL]: signIn(CARMEL) };
+const student = (userId, classId, ownerId, displayName) => mem.setJson("platform/users/" + userId + ".json", { schemaVersion: 3, role: "student", userId, displayName, classId, ownerId, code: "000000" + userId.slice(-3), authVersion: 1, active: true });
+mem.setJson("platform/classes/cA.json", { schemaVersion: 1, classId: "cA", name: "يب 01 تجريبي", grade: "الثاني عشر", schoolYear: "2026-2027", status: "active", active: true, ownerId: ALIA, studentIds: ["s101", "s102"] });
+mem.setJson("platform/classes/cB.json", { schemaVersion: 1, classId: "cB", name: "يب 02 تجريبي", grade: "الثاني عشر", schoolYear: "2026-2027", status: "active", active: true, ownerId: BASIL, studentIds: ["s201"] });
+student("s101", "cA", ALIA, S101); student("s102", "cA", ALIA, S102); student("s201", "cB", BASIL, S201);
+
+const call = async (method, url, body, headers) => {
+  const r = await api.handle(method, url, { "content-type": "application/json", ...headers }, body === undefined ? "" : JSON.stringify(body));
+  return { status: r.status, json: r.body ? JSON.parse(r.body) : null };
+};
+const asOwner = (action, body) => call("POST", "/api/owner-bagrut/" + action, body, { "x-owner-token": ownerToken });
+const asTeacher = (id, method, url, body) => call(method, url, body, { authorization: "Bearer " + token[id], "x-builder-token": token[id] });
+const must = (what, r) => { if (r.status !== 200 && r.status !== 201) throw new Error("set-up " + what + ": " + r.status + " " + JSON.stringify(r.json)); return r.json; };
+
+// The module, through its own routes: the cohort, its homerooms, the coordinator and the second factor, the seed rules active.
+const cohortId = must("cohort", await asOwner("create", { label: "طبقة خريجي 2027 (تجريبية)", graduationYear: 2027 })).cohort.cohortId;
+for (const classId of ["cA", "cB"]) must("homeroom " + classId, await asOwner("add-homeroom", { cohortId, classId }));
+const { enrolmentCode } = must("coordinator", await asOwner("add-coordinator", { cohortId, accountId: CARMEL }));
+const secret = base32Decode(must("enrol-start", await asTeacher(CARMEL, "POST", "/api/bagrut-mfa/enrol-start", { enrolmentCode })).secret);
+const enrolStep = Math.floor(Date.now() / 30e3);
+must("enrol-confirm", await asTeacher(CARMEL, "POST", "/api/bagrut-mfa/enrol-confirm", { code: totpAt(secret, Date.now()) }));
+{
+  const rules = (action, body) => asTeacher(CARMEL, "POST", "/api/bagrut-rules/" + action, { cohortId, ...body });
+  const created = must("draft-create", await rules("draft-create", {})).ruleSet;
+  const stated = { ...created.rules, subjects: created.rules.subjects.map(s => ({ ...s, units: s.units ?? (s.subjectId === "ict" ? 5 : 1) })), tracks: [{ trackId: "ict", labels: { he: "מערכות תקשוב" }, slots: [{ slotId: "major", labels: { he: "מגמה" }, anyOf: ["ict"] }] }] };
+  const saved = must("draft-save", await rules("draft-save", { ruleSetId: created.ruleSetId, expectedRev: created.rev, rules: stated }));
+  must("publish", await rules("publish", { ruleSetId: created.ruleSetId, expectedRev: saved.ruleSet.rev }));
+  const settings = must("settings", await asTeacher(CARMEL, "GET", "/api/bagrut-rules?cohortId=" + cohortId + "&scope=layer")).settings;
+  must("activate", await rules("activate", { ruleSetId: created.ruleSetId, expectedRev: settings.rev }));
+}
+
+// ── the build + the API on one origin ───────────────────────────────────────────────────────────────────────────────────────
+const MIME = { ".js": "text/javascript", ".html": "text/html; charset=utf-8", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".png": "image/png", ".webp": "image/webp", ".json": "application/json", ".webmanifest": "application/manifest+json", ".ico": "image/x-icon" };
+const apiLog = [];
+const server = http.createServer((req, res) => {
+  const u = new URL(req.url, "http://localhost");
+  if (u.pathname.startsWith("/api/")) {
+    let body = ""; req.on("data", c => { body += c; });
+    req.on("end", async () => { const r = await api.handle(req.method, req.url, req.headers, body); apiLog.push({ method: req.method, path: u.pathname + u.search, status: r.status, route: r.route }); res.writeHead(r.status, r.headers); res.end(r.body); });
+    return;
+  }
+  let full = path.resolve(dist, "." + decodeURIComponent(u.pathname));
+  if (!full.startsWith(dist + path.sep) || !fs.existsSync(full) || !fs.statSync(full).isFile()) full = path.join(dist, "index.html");
+  res.writeHead(200, { "content-type": MIME[path.extname(full)] || "application/octet-stream", "cache-control": "no-store" });
+  fs.createReadStream(full).pipe(res);
+});
+await new Promise(r => server.listen(0, "127.0.0.1", r));
+const origin = "http://127.0.0.1:" + server.address().port;
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, headless: true, args: ["--no-sandbox"] });
+
+const record = { label, dist, cohortId, checks: [], failures: [] };
+const check = (where, ok, what) => { record.checks.push({ where, ok: !!ok, what }); if (!ok) record.failures.push(where + ": " + what); console.log("  " + (ok ? "✓" : "✗") + " " + where + ": " + what); };
+const attempt = async (where, fn) => { try { await fn(); } catch (e) { check(where, false, "threw: " + String(e && e.message).split("\n")[0]); } };
+
+/** A tab of the deployed app holding `t`'s teacher session, at a width, opened on `hash`. */
+async function open(t, { width = 1440, height = 900, hash = "#/bagrut" } = {}) {
+  const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, serviceWorkers: "block", locale: "ar", isMobile: width < 600, hasTouch: width < 600 });
+  await ctx.addInitScript(tk => {
+    if (sessionStorage.getItem("examBankBuilderToken")) return;   // a reload keeps the tab's session, as a browser does
+    sessionStorage.setItem("examBankBuilderToken", tk); sessionStorage.setItem("examBankSessionRole", "teacher"); sessionStorage.setItem("examBankSessionDisplayName", "تجريبي");
+  }, t);
+  const page = await ctx.newPage();
+  page.on("pageerror", e => check("page error", false, e.message));
+  await page.goto(origin + "/" + hash);
+  await page.waitForLoadState("networkidle").catch(() => {});
+  return { ctx, page };
+}
+const tab = (page, name) => page.getByRole("tab", { name, exact: true });
+const selectedTab = page => page.evaluate(() => ([...document.querySelectorAll('[role="tab"]')].find(t => t.getAttribute("aria-selected") === "true")?.textContent || "").trim());
+const mainText = page => page.evaluate(() => document.querySelector("main")?.innerText || document.body.innerText);
+const overflow = page => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+const ask = (page, t, method, url, body) => page.evaluate(async ([tk, m, u, b]) => {
+  const r = await fetch(u, { method: m, headers: { "content-type": "application/json", authorization: "Bearer " + tk, "x-builder-token": tk }, body: b ? JSON.stringify(b) : undefined });
+  let json = null; try { json = await r.json(); } catch { /* not JSON */ }
+  return { status: r.status, code: json && json.code };
+}, [t, method, url, body]);
+async function axe(page, where) {
+  await page.evaluate(axeSource + "\n;0");   // evaluated, not an inline <script>: the production CSP stays in force
+  const result = await page.evaluate(async () => {
+    const r = await window.axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] }, resultTypes: ["violations"] });
+    return r.violations.map(v => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, targets: v.nodes.slice(0, 3).map(n => n.target.join(" ")) }));
+  });
+  const blocking = result.filter(v => v.impact === "serious" || v.impact === "critical");
+  check(where + " axe", blocking.length === 0, blocking.length ? blocking.map(v => v.id + " ×" + v.nodes + " (" + v.targets.join(", ") + ")").join("; ") : "no serious / critical violation" + (result.length ? " (" + result.map(v => v.id + ":" + v.impact).join(", ") + ")" : ""));
+}
+const savedHistory = async studentId => {
+  const r = await asTeacher(CARMEL, "GET", "/api/bagrut-records?cohortId=" + cohortId + "&scope=layer&studentId=" + studentId);
+  return (((r.json && r.json.record && r.json.record.grades) || {})["history.ext1"] || []).filter(a => !a.deleted).map(a => a.exam);
+};
+
+// ── 1–5: the homeroom teacher ───────────────────────────────────────────────────────────────────────────────────────────────
+console.log("1 ALIA opens «بجروتي+» from a link: her class only; the URL follows; 1440 and 390 px");
+for (const width of [1440, 390]) {
+  await attempt("1 at " + width, async () => {
+    const { ctx, page } = await open(token[ALIA], { width, height: width < 600 ? 844 : 900 });
+    await tab(page, "جدول الصف").waitFor({ timeout: 20000 });
+    await page.getByText(S101).first().waitFor({ timeout: 15000 });
+    const text = await mainText(page);
+    check("1 class at " + width, text.includes(S101) && text.includes(S102) && !text.includes(S201), "her two students; never the other class's");
+    await page.waitForFunction(c => location.hash.startsWith("#/bagrut/" + c + "/class/cA"), cohortId, { timeout: 5000 }).catch(() => {});
+    check("1 URL at " + width, (await page.evaluate(() => location.hash)).startsWith("#/bagrut/" + cohortId + "/class/cA"), "rewritten to her class: " + (await page.evaluate(() => location.hash)));
+    const o = await overflow(page);
+    check("1 overflow at " + width, o <= 0, o > 0 ? "horizontal overflow " + o + " px" : "no horizontal overflow");
+    await axe(page, "1 at " + width);
+    await page.screenshot({ path: path.join(out, "1-class-" + width + ".png"), fullPage: true });
+    await ctx.close();
+  });
+}
+
+console.log("2 a typed grade: the browser asks before closing; saved, it no longer asks");
+await attempt("2", async () => {
+  const { ctx, page } = await open(token[ALIA]);
+  await page.getByLabel("العرض").selectOption("history", { timeout: 20000 });
+  const asked = [];
+  page.on("dialog", d => { asked.push(d.type()); d.dismiss().catch(() => {}); });
+  await page.getByLabel(cellLabel(S101), { exact: true }).fill("88");
+  const gone = page.waitForEvent("close", { timeout: 1500 }).then(() => true, () => false);
+  await page.close({ runBeforeUnload: true });
+  const closedWithoutAsking = await gone;
+  check("2 unsaved", asked.includes("beforeunload") && !closedWithoutAsking, closedWithoutAsking ? "the tab CLOSED without asking: the typed grade is lost" : "closing the tab asked first (" + (asked.join(",") || "no dialog") + "); the tab stayed");
+  if (closedWithoutAsking) { await ctx.close(); return; }
+  await page.getByRole("button", { name: "حفظ العلامات (1)" }).click();
+  await page.getByText("حُفظت علامات 1 طالب.").waitFor({ timeout: 15000 });
+  check("2 saved on the server", JSON.stringify(await savedHistory("s101")) === "[88]", "the server holds 88 for " + S101);
+  await page.waitForFunction(() => !document.querySelector("button") || ![...document.querySelectorAll("button")].some(b => /^حفظ العلامات/.test(b.textContent || "")), null, { timeout: 10000 }).catch(() => {});
+  // After a dismissed «leave?» question Chromium does not close a page by script again, so the check after saving is a reload:
+  // still guarded, the browser asks again and the reload is held; no longer guarded, the page reloads without a question.
+  const before = asked.length;
+  await page.evaluate(() => { window.__bgr28 = 1; });
+  const reloaded = await page.reload({ timeout: 10000 }).then(() => true, () => false);
+  const fresh = reloaded && (await page.evaluate(() => window.__bgr28 === undefined));
+  check("2 after saving", asked.length === before && fresh, "the tab reloads without asking (" + (asked.slice(before).join(",") || "no dialog") + ")");
+  await ctx.close();
+});
+
+console.log("3 a link to «آخر التغييرات» survives a reload and lists the change");
+await attempt("3", async () => {
+  const { ctx, page } = await open(token[ALIA], { hash: "#/bagrut/" + cohortId + "/class/cA/changes" });
+  await page.reload(); await page.waitForLoadState("networkidle").catch(() => {});
+  await tab(page, "آخر التغييرات").waitFor({ timeout: 20000 });
+  check("3 tab after reload", (await selectedTab(page)) === "آخر التغييرات", "the selected tab is «" + (await selectedTab(page)) + "»");
+  const feed = page.getByRole("region", { name: "آخر التغييرات" });
+  await feed.getByText(S101).first().waitFor({ timeout: 15000 }).catch(() => {});
+  check("3 the change", (await feed.innerText().catch(() => "")).includes(S101), "the feed lists the saved change of " + S101);
+  await page.screenshot({ path: path.join(out, "3-changes.png"), fullPage: true });
+  await ctx.close();
+});
+
+console.log("4 a student's card is a history entry: Back closes it and stays in the module");
+await attempt("4", async () => {
+  const { ctx, page } = await open(token[ALIA], { hash: "#/bagrut/" + cohortId + "/class/cA/table" });
+  await page.getByRole("button", { name: S101, exact: true }).first().click({ timeout: 20000 });
+  await page.waitForFunction(() => /\/student\/s101$/.test(location.hash), null, { timeout: 10000 }).catch(() => {});
+  check("4 card in the URL", /\/student\/s101$/.test(await page.evaluate(() => location.hash)), await page.evaluate(() => location.hash));
+  await page.screenshot({ path: path.join(out, "4-card.png"), fullPage: true });
+  await page.goBack(); await page.waitForTimeout(600);
+  const hash = await page.evaluate(() => location.hash);
+  check("4 Back", hash === "#/bagrut/" + cohortId + "/class/cA/table" && (await tab(page, "جدول الصف").isVisible()), "Back closed the card and stayed on the table (" + hash + ")");
+  await ctx.close();
+});
+
+console.log("5 a link to a student outside her class: the server refuses; nothing of that student is shown");
+await attempt("5", async () => {
+  const { ctx, page } = await open(token[ALIA], { hash: "#/bagrut/" + cohortId + "/class/cA/table/student/s201" });
+  await page.getByRole("alert").first().waitFor({ timeout: 20000 });
+  check("5 page", !(await mainText(page)).includes(S201), "an alert, and the page never shows «" + S201 + "»");
+  const refused = apiLog.filter(e => e.path.startsWith("/api/bagrut-records") && e.path.includes("studentId=s201") && e.status === 404).length;
+  check("5 the page's request", refused > 0, "the card was asked and refused (404) " + refused + "×");
+  for (const [what, u] of [["the other class", "/api/bagrut-records?cohortId=" + cohortId + "&scope=class&classId=cB"], ["the layer", "/api/bagrut-records?cohortId=" + cohortId + "&scope=layer"]]) {
+    const r = await ask(page, token[ALIA], "GET", u);
+    check("5 server: " + what, r.status === 404 || r.status === 403, "→ " + r.status + " " + (r.code || ""));
+  }
+  await page.screenshot({ path: path.join(out, "5-refused.png"), fullPage: true });
+  await ctx.close();
+});
+
+// ── 6: the coordinator, in a new session ────────────────────────────────────────────────────────────────────────────────────
+console.log("6 CARMEL in a new session: the layer opens only after the code typed in the page");
+await attempt("6", async () => {
+  while (Math.floor(Date.now() / 30e3) === enrolStep) await new Promise(r => setTimeout(r, 1000));   // a code is used once
+  const fresh = signIn(CARMEL);
+  const { ctx, page } = await open(fresh, { hash: "#/bagrut/" + cohortId + "/layer/dashboard" });
+  await page.getByRole("heading", { name: "التحقق بخطوتين" }).waitFor({ timeout: 20000 });
+  check("6 gate", !(await tab(page, "لوحة الطبقة").isVisible().catch(() => false)), "the layer is not shown before the code");
+  const before = await ask(page, fresh, "GET", "/api/bagrut-records?cohortId=" + cohortId + "&scope=layer");
+  check("6 server before the code", before.status !== 200, "→ " + before.status + " " + (before.code || ""));
+  await page.getByLabel("الرمز من تطبيق المصادقة (6 أرقام)").fill(totpAt(secret, Date.now()));
+  await page.getByRole("button", { name: "تأكيد" }).click();
+  await tab(page, "لوحة الطبقة").waitFor({ timeout: 20000 });
+  check("6 after the code", (await selectedTab(page)) === "لوحة الطبقة", "the link's tab «لوحة الطبقة» is open");
+  await page.getByText(S201).first().waitFor({ timeout: 15000 }).catch(() => {});
+  const text = await mainText(page);
+  check("6 the layer", text.includes(S101) && text.includes(S201), "both classes' students are on the layer");
+  const o = await overflow(page);
+  check("6 overflow", o <= 0, o > 0 ? "horizontal overflow " + o + " px" : "no horizontal overflow");
+  await axe(page, "6 layer dashboard");
+  await page.screenshot({ path: path.join(out, "6-layer.png"), fullPage: true });
+  await ctx.close();
+});
+
+await browser.close();
+server.close();
+fs.writeFileSync(path.join(out, "record.json"), JSON.stringify({ ...record, api: apiLog }, null, 2));
+console.log(record.failures.length ? "\n" + record.failures.length + " check(s) failed" : "\nevery check passed (" + record.checks.length + ")");
+process.exit(record.failures.length ? 1 : 0);

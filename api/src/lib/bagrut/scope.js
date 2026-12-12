@@ -163,21 +163,35 @@ async function listAccountScopes(user, { container, nowMs, deps = {} }) {
   if (!account) return accountRequired();
   const dl = deps.downloadJsonOrNull || storage.downloadJsonOrNull;
   const cohorts = await listCohorts(container, deps);
-  let mfa = null, mfaRead = false;
+  // BGR25 (§39): every homeroom of every cohort is asked «is it yours?», a bounded number at a time (it was one after another, so the
+  // first screen of the module grew with the whole platform). The class document decides; the pointer is read only for a class the
+  // teacher owns. The order of the answer is the order of the cohorts and of their homerooms, as before.
+  const checks = cohorts.flatMap(cohort => cohort.homerooms.map(h => ({ cohort, classId: h.classId })));
+  const owned = await storage.mapConcurrent(checks, storage.getReadConcurrency(), async ({ cohort, classId }) => {
+    const classroom = await dl(container, CLASS_PREFIX + classId + ".json");
+    return ownsClassroom(classroom, classId, account) && await isHomeroomOf(container, cohort, classId, deps) ? { classId, name: String(classroom.name || "") } : null;
+  });
+  const mfa = cohorts.some(cohort => isCoordinatorOf(cohort, account)) ? await readTeacherMfa(container, account, deps) : null;
   const out = [];
+  let at = 0;
   for (const cohort of cohorts) {
     const entry = { cohortId: cohort.cohortId, label: cohort.label, graduationYear: cohort.graduationYear, layer: null, homerooms: [] };
-    if (isCoordinatorOf(cohort, account)) {
-      if (!mfaRead) { mfa = await readTeacherMfa(container, account, deps); mfaRead = true; }
-      entry.layer = { steppedUp: hasStepUp(mfa, user.sid, nowMs) };
-    }
-    for (const h of cohort.homerooms) {
-      const classroom = await dl(container, CLASS_PREFIX + h.classId + ".json");
-      if (ownsClassroom(classroom, h.classId, account) && await isHomeroomOf(container, cohort, h.classId, deps)) entry.homerooms.push({ classId: h.classId, name: String(classroom.name || "") });
-    }
+    if (isCoordinatorOf(cohort, account)) entry.layer = { steppedUp: hasStepUp(mfa, user.sid, nowMs) };
+    for (let i = 0; i < cohort.homerooms.length; i++, at++) if (owned[at]) entry.homerooms.push(owned[at]);
     if (entry.layer || entry.homerooms.length) out.push(entry);
   }
-  return { ok: true, account, cohorts: out };
+  return { ok: true, account, cohorts: out, measure: { cohorts: cohorts.length, homerooms: checks.length } };
+}
+
+/** BGR25 — the first screen's measure: how many cohorts and homerooms the platform has, how many entries the teacher got. Counts only. */
+function logScopeMeasure(obs, scopes) {
+  try {
+    if (!obs || typeof obs.logInfo !== "function" || !scopes || !scopes.measure) return;
+    obs.logInfo("bagrut.scope.measured", {
+      cohorts: Number(scopes.measure.cohorts) || 0, homerooms: Number(scopes.measure.homerooms) || 0, entries: Array.isArray(scopes.cohorts) ? scopes.cohorts.length : 0,
+      durationMs: typeof obs.durationMs === "function" ? obs.durationMs() : null
+    });
+  } catch { /* a log line never changes an answer */ }
 }
 
 /**
@@ -205,4 +219,4 @@ async function resolveStudentBagrut(student, { container, deps = {} }) {
   return null;
 }
 
-module.exports = { resolveBagrutScope, readScopeRoster, readScopeStudent, listAccountScopes, resolveStudentBagrut, ownerCohortClasses, bagrutStudentView, bagrutStudentCardView, bagrutAccountOf, ownsClassroom, NO_STORE };
+module.exports = { resolveBagrutScope, readScopeRoster, readScopeStudent, listAccountScopes, logScopeMeasure, resolveStudentBagrut, ownerCohortClasses, bagrutStudentView, bagrutStudentCardView, bagrutAccountOf, ownsClassroom, NO_STORE };

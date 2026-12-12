@@ -138,3 +138,8 @@ python-lab-report/
 .harness-dg21/
 # AUTO-CI — the automata lab browser gate (pictures of a run; the script removes its own build)
 .harness-automata/
+
+# BGR27 — the «بجروتي+» mutation ledgers (scripts/lib/bagrut-mutation-runner.mjs); CI uploads them as artifacts
+artifacts/bagrut-mutations/
+# BGR28 — the «بجروتي+» real-Chromium gate (pictures and the record of a run)
+.harness-bgr28/
