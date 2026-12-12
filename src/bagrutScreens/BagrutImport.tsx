@@ -3,7 +3,7 @@ import { errorText } from "../userFacingErrors";
 import { MAX_FILE_BYTES, readXlsxWorkbook, type XlsxGrid } from "../reports/xlsxRead";
 import type { CompiledRules } from "../bagrut/engine";
 import { analyzeWorkbook, gridProblems, type WorkbookAnalysis } from "../bagrut/import/workbook";
-import { SecondFactorCancelled, bagrutApi, type ImportApplied, type ImportBatch, type ImportPreview, type ImportRowState } from "./bagrutApi";
+import { SecondFactorCancelled, bagrutApi, type ImportApplied, type ImportApproval, type ImportBatch, type ImportPreview, type ImportRowState } from "./bagrutApi";
 import { useSecondFactorRetry } from "./useSecondFactorRetry";
 import { IMPORT_STATE_LABEL, findingText, questionnaireName, subjectName, whenText } from "./bagrutText";
 
@@ -17,6 +17,10 @@ import { IMPORT_STATE_LABEL, findingText, questionnaireName, subjectName, whenTe
  *   4. «تطبيق»: the report the coordinator saw, with a fresh second factor. A line of another homeroom class and a value that
  *      contradicts a manual entry are imported only when ticked here. Applying the same file again changes nothing.
  *
+ * BGR41 — on a layer where the owner turned on a second coordinator's approval, «تطبيق» only sends a REQUEST (nothing is written);
+ * another coordinator sees it under «الاستيرادات السابقة» and approves it (fresh second factor) or declines it; its author can withdraw
+ * it. The approval applies the acceptances of the request; the server decides every step (the buttons only reflect it).
+ *
  * The student's name beside a line comes from the file on this screen; the server's report and its batch hold neither a name nor an
  * identity number.
  */
@@ -24,15 +28,20 @@ const STATE_ORDER: ImportRowState[] = ["ready", "otherClass", "noStudentInLayer"
 const BATCH_STATUS: Record<ImportBatch["status"], string> = { previewed: "معاينة فقط", applying: "قيد التطبيق", applied: "طُبِّق" };
 /** BGR21: at most this many requests for one application (2000 lines at the server's smallest slice is far below it). */
 const MAX_SLICES = 200;
+/** BGR41 — what a request says, for the coordinator who sees it. */
+const approvalText = (a: ImportApproval) => (a.expired
+  ? "انتهت مدة طلب التطبيق (" + whenText(a.expiresAt) + ")."
+  : "بانتظار موافقة مركّز ثانٍ حتى " + whenText(a.expiresAt) + ": " + a.students + " طالب" + (a.otherClass ? "، منهم " + a.otherClass + " من صف آخر" : "") + (a.conflicts ? "، و" + a.conflicts + " قيمة تخالف إدخالًا يدويًّا" : "") + ".");
 const appliedText = (a: ImportApplied, busy: boolean) => {
   const counts = a.students.applied + " طالب تغيّرت علاماته (" + a.changes + " تغيير)، " + a.students.unchanged + " بلا تغيير، " + a.students.skipped + " لم يُستورد";
+  if (a.requested && a.approval) return "أُرسل طلب التطبيق ولم يُستورد شيء بعد. " + approvalText(a.approval) + " يوافق عليه مركّز آخر من «الاستيرادات السابقة».";
   if (a.status === "applied") return "طُبِّق الاستيراد: " + counts + ".";
   if (busy) return "جارٍ التطبيق… بقي " + a.remaining + " سطر. " + counts + " حتى الآن.";
   return "طُبِّق جزء من الاستيراد، وبقي " + a.remaining + " سطر: أعد التطبيق لإكماله. " + counts + ".";
 };
 
 export default function BagrutImport({ token, cohortId, compiled, onChanged }: { token: string; cohortId: string; compiled: CompiledRules | null; onChanged: () => void }) {
-  const [home, setHome] = useState<{ batches: ImportBatch[]; homerooms: { classId: string; name: string; students: number }[] } | null>(null);
+  const [home, setHome] = useState<{ batches: ImportBatch[]; homerooms: { classId: string; name: string; students: number }[]; twoPersonImport?: boolean } | null>(null);
   const [nonce, setNonce] = useState(0);
   const [file, setFile] = useState<{ name: string; grid: XlsxGrid; analysis: WorkbookAnalysis } | null>(null);
   const [sheetClasses, setSheetClasses] = useState<Record<string, string>>({});
@@ -75,22 +84,39 @@ export default function BagrutImport({ token, cohortId, compiled, onChanged }: {
   // the last slice made progress; each request is decided again on the server (scope, second factor, the report seen, the rules).
   async function apply() {
     if (!preview || busy) return;
-    setBusy(true); setError(""); setApplied(null);
     const body = { batchId: preview.batchId, reportDigest: preview.reportDigest, acceptOtherClass: acceptRows, acceptConflicts: acceptCells };
+    await applySlices(() => bagrutApi.importApply(token, cohortId, body), body, "تعذّر تطبيق الاستيراد.");
+  }
+  /** The first request (an application, or BGR41 an approval), then «apply» again for each remaining slice. */
+  async function applySlices(first: () => Promise<ImportApplied>, body: { batchId: string; reportDigest: string; acceptOtherClass: string[]; acceptConflicts: string[] }, failed: string) {
+    setBusy(true); setError(""); setApplied(null);
     let wrote = false;
     try {
-      let r = await run(() => bagrutApi.importApply(token, cohortId, body));
+      let r = await run(first);
       wrote = true;
       for (let slice = 1; r.status !== "applied" && r.remaining > 0 && r.progressed > 0 && slice < MAX_SLICES; slice++) {
         setApplied(r);
         r = await run(() => bagrutApi.importApply(token, cohortId, body));
       }
       setApplied(r);
-    } catch (e) { if (!(e instanceof SecondFactorCancelled)) setError(errorText(e, "تعذّر تطبيق الاستيراد.")); }
+    } catch (e) { if (!(e instanceof SecondFactorCancelled)) setError(errorText(e, failed)); }
     finally {
       setBusy(false);
       if (wrote) { setNonce(n => n + 1); onChanged(); }
     }
+  }
+  // BGR41 — another coordinator's approval applies the request; the remaining slices are resumed with «apply» (the batch is applying).
+  async function approveRequest(batch: ImportBatch, approval: ImportApproval) {
+    if (busy) return;
+    const body = { batchId: batch.batchId, reportDigest: approval.reportDigest, acceptOtherClass: [], acceptConflicts: [] };   // the request's acceptances apply
+    await applySlices(() => bagrutApi.importApprove(token, cohortId, { batchId: batch.batchId, reportDigest: approval.reportDigest }), body, "تعذّرت الموافقة على الاستيراد.");
+  }
+  async function cancelRequest(batch: ImportBatch) {
+    if (busy) return;
+    setBusy(true); setError("");
+    try { await bagrutApi.importCancel(token, cohortId, batch.batchId); }
+    catch (e) { setError(errorText(e, "تعذّر إلغاء طلب التطبيق.")); }
+    finally { setBusy(false); setNonce(n => n + 1); }
   }
   const toggle = (list: string[], set: (next: string[]) => void, id: string) => set(list.includes(id) ? list.filter(x => x !== id) : [...list, id]);
 
@@ -178,16 +204,24 @@ export default function BagrutImport({ token, cohortId, compiled, onChanged }: {
             </div>
           )}
           <div className="eb-bg-actions">
-            <button type="button" className="eb-button is-primary" disabled={busy || willImport === 0} onClick={() => void apply()}>تطبيق الاستيراد ({willImport} طالب)</button>
+            <button type="button" className="eb-button is-primary" disabled={busy || willImport === 0} onClick={() => void apply()}>{home?.twoPersonImport ? "اطلب تطبيق الاستيراد" : "تطبيق الاستيراد"} ({willImport} طالب)</button>
           </div>
+          {home?.twoPersonImport && <p className="eb-bg-hint">في هذه الطبقة يوافق مركّز ثانٍ على تطبيق الاستيراد قبل أن يُكتب شيء.</p>}
           {applied && <p className="eb-bg-done" role="status">{appliedText(applied, busy)}</p>}
         </section>
       )}
+      {!preview && applied && <p className="eb-bg-done" role="status">{appliedText(applied, busy)}</p>}
 
       <section className="eb-bg-section" aria-labelledby="eb-bg-import-past">
         <h3 id="eb-bg-import-past">الاستيرادات السابقة</h3>
         {!home ? <p className="eb-muted" role="status">جارٍ التحميل...</p> : home.batches.length === 0 ? <p className="eb-muted">لا استيراد بعد.</p> : (
-          <ul className="eb-bg-sets">{home.batches.slice(0, 20).map(b => <li key={b.batchId}><bdi dir="ltr">{whenText(b.createdAt)}</bdi><span>{BATCH_STATUS[b.status]}</span><span>{b.applied} من {b.rows} سطر</span></li>)}</ul>
+          <ul className="eb-bg-sets">{home.batches.slice(0, 20).map(b => (
+            <li key={b.batchId} aria-label={"استيراد " + whenText(b.createdAt)}><bdi dir="ltr">{whenText(b.createdAt)}</bdi><span>{BATCH_STATUS[b.status]}</span><span>{b.applied} من {b.rows} سطر</span>
+              {b.approval && <span role="status">{approvalText(b.approval)}{b.approval.mine && !b.approval.expired ? " (طلبك)" : ""}</span>}
+              {b.approval && !b.approval.expired && !b.approval.mine && <button type="button" className="eb-button is-small is-primary" disabled={busy} onClick={() => void approveRequest(b, b.approval!)}>وافق وطبّق</button>}
+              {b.approval && <button type="button" className="eb-button is-small" disabled={busy} onClick={() => void cancelRequest(b)}>{b.approval.mine ? "اسحب الطلب" : "ارفض الطلب"}</button>}
+            </li>
+          ))}</ul>
         )}
       </section>
       {prompt}

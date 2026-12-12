@@ -82,8 +82,10 @@ export type ImportReport = {
 };
 export type ImportPreview = { ok: true; batchId: string; contentHash: string; reportDigest: string; alreadyApplied: string[]; report: ImportReport };
 /** BGR21: one request applies a slice; `remaining` lines are left for the next request, `progressed` were applied by this one. */
-export type ImportApplied = { ok: true; batchId: string; status: "previewed" | "applying" | "applied"; students: { applied: number; unchanged: number; skipped: number }; changes: number; remaining: number; progressed: number };
-export type ImportBatch = { batchId: string; status: "previewed" | "applying" | "applied"; createdAt: string; createdBy: string; appliedAt: string; contentHash: string; rows: number; applied: number };
+/** BGR41 — an open (or expired) request to apply a batch, on a layer where a second coordinator approves: counts only. */
+export type ImportApproval = { requestedAt: string; expiresAt: string; mine: boolean; expired: boolean; reportDigest: string; students: number; otherClass: number; conflicts: number };
+export type ImportApplied = { ok: true; batchId: string; status: "previewed" | "applying" | "applied"; students: { applied: number; unchanged: number; skipped: number }; changes: number; remaining: number; progressed: number; requested?: boolean; approval?: ImportApproval | null };
+export type ImportBatch = { batchId: string; status: "previewed" | "applying" | "applied"; createdAt: string; createdBy: string; appliedAt: string; contentHash: string; rows: number; applied: number; approval?: ImportApproval | null };
 
 // BGR7 — the report of a scope (GET /api/bagrut-reports): every number is the server's engine, a student's row is built from the
 // student's own card. `identityNumber` only in the layer coordinator's export; `card` only when asked (`cards`) — the student's own.
@@ -208,9 +210,15 @@ export const bagrutApi = {
   takeSnapshot: (token: string, cohortId: string) =>
     teacherFetchJson<{ ok: true; snapshot: { day: string; takenAt: string; totals: BagrutTrendDay["totals"] } }>(token, "/api/bagrut-reports/snapshot", post({ cohortId }), "تعذّر حفظ اللقطة."),
   importHome: (token: string, cohortId: string) =>
-    teacherFetchJson<{ ok: true; batches: ImportBatch[]; homerooms: { classId: string; name: string; students: number }[] }>(token, "/api/bagrut-import?" + new URLSearchParams({ cohortId }).toString(), {}, "تعذّر تحميل الاستيراد."),
+    teacherFetchJson<{ ok: true; batches: ImportBatch[]; homerooms: { classId: string; name: string; students: number }[]; twoPersonImport?: boolean }>(token, "/api/bagrut-import?" + new URLSearchParams({ cohortId }).toString(), {}, "تعذّر تحميل الاستيراد."),
   importPreview: (token: string, cohortId: string, grid: WorkbookGrid, sheetClasses: Record<string, string>) =>
     teacherFetchJson<ImportPreview>(token, "/api/bagrut-import/preview", post({ cohortId, grid, sheetClasses }), "تعذّرت معاينة المصنّف."),
   importApply: (token: string, cohortId: string, body: { batchId: string; reportDigest: string; acceptOtherClass: string[]; acceptConflicts: string[] }) =>
-    teacherFetchJson<ImportApplied>(token, "/api/bagrut-import/apply", post({ cohortId, ...body }), "تعذّر تطبيق الاستيراد.")
+    teacherFetchJson<ImportApplied>(token, "/api/bagrut-import/apply", post({ cohortId, ...body }), "تعذّر تطبيق الاستيراد."),
+  /** BGR41 — ANOTHER coordinator approves the open request (fresh second factor); the batch applies its first slice. */
+  importApprove: (token: string, cohortId: string, body: { batchId: string; reportDigest: string }) =>
+    teacherFetchJson<ImportApplied>(token, "/api/bagrut-import/approve", post({ cohortId, ...body }), "تعذّرت الموافقة على الاستيراد."),
+  /** BGR41 — the request is withdrawn (its author) or declined (another coordinator). */
+  importCancel: (token: string, cohortId: string, batchId: string) =>
+    teacherFetchJson<{ ok: true; batch: ImportBatch }>(token, "/api/bagrut-import/cancel", post({ cohortId, batchId }), "تعذّر إلغاء طلب التطبيق.")
 };

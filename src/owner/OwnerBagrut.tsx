@@ -236,6 +236,10 @@ export default function OwnerBagrut({ token, onSignedOut }: { token: string; onS
                 setNotice(on ? "صار تفعيل القواعد في الطبقة يحتاج موافقة مركّز ثانٍ." : "صار مركّز واحد يفعّل القواعد في الطبقة.");
                 reload();
               })}
+              onTwoPersonImport={on => send(() => ownerBagrutApi.twoPersonImport(token, c.cohortId, on), () => {
+                setNotice(on ? "صار تطبيق الاستيراد في الطبقة يحتاج موافقة مركّز ثانٍ." : "صار مركّز واحد يطبّق الاستيراد في الطبقة.");
+                reload();
+              })}
               onAsk={setPending} onExport={() => void exportCohort(c.cohortId)} onDelete={confirmLabel => deleteCohort(c.cohortId, confirmLabel)} />
           ))}
         </ul>
@@ -244,11 +248,11 @@ export default function OwnerBagrut({ token, onSignedOut }: { token: string; onS
   );
 }
 
-function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSignedOut, onRename, onAddHomeroom, onAddCoordinator, onAddPrincipal, onAddSubjectTeacher, onArchive, onTwoPerson, onAsk, onExport, onDelete }: {
+function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSignedOut, onRename, onAddHomeroom, onAddCoordinator, onAddPrincipal, onAddSubjectTeacher, onArchive, onTwoPerson, onTwoPersonImport, onAsk, onExport, onDelete }: {
   cohort: BagrutCohort; token: string; teachers: ManagedTeacher[]; busy: boolean; school: string; teacherName: (accountId: string) => string; onSignedOut: () => void;
   onRename: (name: string) => void; onAddHomeroom: (classId: string) => void; onAddCoordinator: (accountId: string, name: string) => void;
   onAddPrincipal: (accountId: string, name: string) => void; onAddSubjectTeacher: (accountId: string, subjectIds: string[], name: string) => void; onAsk: (p: Pending) => void;
-  onArchive: (archived: boolean) => void; onTwoPerson: (on: boolean) => void; onExport: () => void; onDelete: (confirmLabel: string) => void;
+  onArchive: (archived: boolean) => void; onTwoPerson: (on: boolean) => void; onTwoPersonImport: (on: boolean) => void; onExport: () => void; onDelete: (confirmLabel: string) => void;
 }) {
   const [deleting, setDeleting] = useState(false);
   const [typed, setTyped] = useState("");
@@ -288,6 +292,7 @@ function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSign
   // BGR30 — the server refuses every write to an archived layer; the card only reflects it (no «add» form, the restore button).
   const archived = cohort.status === "archived";
   const twoPerson = cohort.twoPersonActivation === true;   // BGR37
+  const twoPersonImport = cohort.twoPersonImport === true;   // BGR41
 
   return (
     <li className="eb-owner-teacher" aria-label={cohort.label}>
@@ -405,6 +410,18 @@ function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSign
           : !archived && <button type="button" className="eb-owner-secondary" disabled={busy || cohort.coordinators.length < 2} onClick={() => onTwoPerson(true)} aria-label={"تشغيل الموافقة الثانية في " + who}>تشغيل الموافقة الثانية</button>}
       </div>
       {!twoPerson && !archived && cohort.coordinators.length < 2 && <p className="eb-owner-hint">تحتاج مركّزَين على الأقل.</p>}
+
+      <h3 className="eb-owner-h3">موافقة مركّز ثانٍ على تطبيق الاستيراد</h3>
+      {/* BGR41 — the same rules as above, for applying an import batch (the module's one bulk write of grades). */}
+      <p className="eb-owner-hint">{twoPersonImport
+        ? "مفعّلة: يطلب مركّز تطبيق استيراد بعد معاينته، ويوافق عليه مركّز آخر بالتحقق بخطوتين خلال 72 ساعة، ولا يوافق أحد على طلبه."
+        : "غير مفعّلة: يطبّق أي مركّز في الطبقة استيرادًا عاينه وحده."}</p>
+      {twoPersonImport && cohort.coordinators.length < 2 && <p className="eb-owner-hint" role="status">للطبقة مركّز واحد الآن: لن يوافق أحد على طلب تطبيق حتى تضيف مركّزًا ثانيًا أو توقف الموافقة الثانية.</p>}
+      <div className="eb-owner-actions">
+        {twoPersonImport
+          ? <button type="button" className="eb-owner-secondary" disabled={busy} onClick={() => onTwoPersonImport(false)} aria-label={"إيقاف الموافقة الثانية على الاستيراد في " + who}>إيقاف الموافقة الثانية</button>
+          : !archived && <button type="button" className="eb-owner-secondary" disabled={busy || cohort.coordinators.length < 2} onClick={() => onTwoPersonImport(true)} aria-label={"تشغيل الموافقة الثانية على الاستيراد في " + who}>تشغيل الموافقة الثانية</button>}
+      </div>
 
       <h3 className="eb-owner-h3">المديرون (أعداد فقط)</h3>
       <p className="eb-owner-hint">يرى المدير عدد الطلاب في كل حالة، لكل صف ولكل مادة، بعد التحقق بخطوتين. لا أسماء طلاب ولا علامات، ولا يعدّل شيئًا.</p>
