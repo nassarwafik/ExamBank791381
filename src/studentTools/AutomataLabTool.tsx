@@ -22,6 +22,7 @@ import { copyDraft, type LabIncoming } from "./automataLabHandoff";
 import { LabImageContext } from "./labImageContext";
 import AutomataLabImage from "./AutomataLabImage";
 import { useLabPicture } from "./useLabPicture";
+import { reviewOf } from "./automataLabImage";
 import { clampLabSplit, clampLabZoom, fitLabZoom, useLabStudioPrefs, DEFAULT_LAB_STUDIO_PREFS, LAB_SPLIT_MAX, LAB_SPLIT_MIN, LAB_ZOOM_MAX, LAB_ZOOM_MIN, LAB_ZOOM_STEP, type LabPanel } from "./automataLabStudioPrefs";
 import "../learning/activities/activities.css";
 import "../learning/activities/automatonDesign.css";
@@ -48,8 +49,9 @@ import "./automataLab.css";
  * AUTO-J1 (§34) — `files` (a course BOOK only, never an exam): the machine is saved as a JSON file or as a PNG picture that carries
  * it, and opened again from either (AutomataLabFiles.tsx, automataLabFile.ts) — on this device only.
  * AUTO-I1 (docs/enterprise-automata-image-i1.md) — «آلة من صورة…», for a TEACHER only: when the page above provides a reader of pictures
- * (LabImageContext: the teacher's book reader, with the paid capability) and this is a book's lab (`files`) that allows a finite
- * automaton, «ملف» offers it; the machine read from the picture arrives as a DRAFT, reviewed beside the picture (AutomataLabImage.tsx).
+ * (LabImageContext: the teacher's book reader, with the paid capability) and this is a book's lab (`files`), «ملف» offers it; the
+ * machine read from the picture arrives as a DRAFT, reviewed beside the picture (AutomataLabImage.tsx). AUTO-I2
+ * (docs/enterprise-automata-image-i2.md): of any kind this lab opens, drawn where the picture has its states, with what to look at first.
  */
 
 type Stamped<T> = { stamp: string; value: T };
@@ -106,7 +108,7 @@ export default function AutomataLabTool({ config, incoming, full = false, files 
   const [offer, setOffer] = useState<LabDraft | null>(null);          // AUTO-B2: a book task's empty machine, offered while a machine is being built here
   // AUTO-I1 — «آلة من صورة»: whether this lab reads pictures, and the machine a reading replaced
   const imageReader = useContext(LabImageContext);
-  const readsPictures = files && imageReader !== null && kinds.some(k => k === "DFA" || k === "NFA");
+  const readsPictures = files && imageReader !== null;   // AUTO-I2: every kind the lab opens is read (I1: a finite automaton only)
   const [beforePicture, setBeforePicture] = useState<LabDraft | null>(null);
   const [pictureAhead, setPictureAhead] = useState(false);            // the studio: the picture's panel is the one shown
   const [batchText, setBatchText] = useState(() => first?.words ?? "");
@@ -228,8 +230,12 @@ export default function AutomataLabTool({ config, incoming, full = false, files 
     setFileSaid({ ok: true, text: "أُعيدت آلتك السابقة كما كانت." });
   };
   const choosePicture = (file: File) => { setBeforePicture(null); setFileSaid(null); setPictureAhead(true); void picture.choose(file); };
+  // AUTO-I2 — what to look at first is of the machine as it is NOW (a state or an arrow the teacher removed is no longer named), and a
+  // name is a button only where the drawing is beside the panel (the studio, with a mouse): the press chooses the state there
   const imagePanel = (studioPanel: boolean) => readsPictures && picture.state && (
-    <AutomataLabImage key={picture.state.seq} state={picture.state} built={!nothingBuilt(draft)} studio={studioPanel}
+    <AutomataLabImage key={picture.state.seq} state={picture.state} kinds={kinds} built={!nothingBuilt(draft)} studio={studioPanel}
+      marks={reviewOf(picture.state.phase.at === "review" ? picture.state.phase.review : null, draft)}
+      onPick={studioPanel && canvas ? pickState : undefined}
       onRead={p => void picture.read(p)} onRestore={beforePicture ? restoreBeforePicture : undefined} onClose={closePicture} />
   );
   /** What a saved picture carries besides the drawing: the machine (null when the draft is not one — the picture is saved plain). */
