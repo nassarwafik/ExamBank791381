@@ -89,7 +89,7 @@ function reasonView(c, reason) {
 
 /**
  * The student's card. `compiled` — the cohort's active rules; `settings` — its exam sessions; `record` — the student's own record;
- * `today` — the server's calendar day (YYYY-MM-DD, UTC): an exam dated today or later is still ahead.
+ * `today` — the school's calendar day (YYYY-MM-DD, Asia/Jerusalem — lib/bagrut/clock.js, BGR23): an exam dated today or later is still ahead.
  */
 function studentCardView({ compiled: c, settings, record, today }) {
   const grades = record.grades, plan = record.plan;

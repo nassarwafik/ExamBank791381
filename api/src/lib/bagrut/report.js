@@ -38,7 +38,7 @@ function countedGrades(card) {
 
 /**
  * `compiled` — the cohort's active rules; `settings` — its exam sessions; `homerooms` — the scope's roster with each student's
- * `record` (lib/bagrut/records.js readRosterRecords); `today` — the server's calendar day (YYYY-MM-DD, UTC).
+ * `record` (lib/bagrut/records.js readRosterRecords); `today` — the school's calendar day (YYYY-MM-DD, Asia/Jerusalem — lib/bagrut/clock.js, BGR23).
  * `options.cards` adds each student's own card (what the student sees: the printed card is that and nothing more);
  * `options.identity` puts each student's identity number on the row — the roster then carries it (readScopeRoster with `identity`);
  * the ROUTE decides whether that is allowed, and records it, before it asks for it.

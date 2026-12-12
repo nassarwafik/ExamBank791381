@@ -15,6 +15,7 @@ const { readScopeRoster, ownerCohortClasses } = require("../lib/bagrut/scope");
 const { activeRules, readSettings } = require("../lib/bagrut/rulesets");
 const { readRosterRecords } = require("../lib/bagrut/records");
 const { scopeReport, logReportMeasure } = require("../lib/bagrut/report");
+const { schoolToday } = require("../lib/bagrut/clock");
 const { readCohortForDeletion, listUnfinishedDeletions, markDeleting, eraseCohort } = require("../lib/bagrut/cohort-delete");
 
 // BGR2 — «بجروتي+»: the OWNER sets up the module (docs/enterprise-bagrut-bgr-plan.md §4.1, §4.2, §4.4). Route: /api/owner-bagrut/{action?}
@@ -97,7 +98,7 @@ async function handler(request, deps = {}, obs = null) {
       if (!rules) return reply(200, { ok: true, cohort: summary, ruleSetId: null, report: null });
       const settings = await readSettings(container, cohortId, deps);
       const homerooms = await readRosterRecords(container, cohortId, await readScopeRoster(container, await ownerCohortClasses(container, cohort, deps), deps));
-      const report = scopeReport({ compiled: rules.compiled, settings, homerooms, today: iso.slice(0, 10) });
+      const report = scopeReport({ compiled: rules.compiled, settings, homerooms, today: schoolToday(nowMs) });   // BGR23: the school's day
       logReportMeasure(obs, { via: "owner", classes: homerooms.length, report });
       return reply(200, { ok: true, cohort: summary, ruleSetId: rules.ruleSetId, report });
     }

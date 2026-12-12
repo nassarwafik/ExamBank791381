@@ -183,7 +183,10 @@ async function saveStudent(container, ops, ctx) {
   const event = { actor, action: "bagrut.record.changed", targetType: "bagrut-student", targetId: studentId, details: { cohortId, baseRev: record.rev, changes: docs.map(d => ({ changeId: d.changeId, kind: d.kind, questionnaire: d.questionnaire })), source: ctx.source || "manual" } };
   try {
     // 1. the change documents — 2. the platform audit event (no value in it)
-    for (const d of docs) { await (deps.writeChange || storage.uploadJsonConditional)(container, changeName(cohortId, d.key), d, null); written.push(d); }
+    // BGR21: the change documents are independent create-only writes, so they go a bounded number at a time (an imported student
+    // carries two dozen of them). mapConcurrent waits for every write in flight before it rethrows, so `written` is complete and the
+    // «void» marks below cover exactly the documents that exist.
+    await storage.mapConcurrent(docs, storage.getReadConcurrency(), async d => { await (deps.writeChange || storage.uploadJsonConditional)(container, changeName(cohortId, d.key), d, null); written.push(d); });
     await (deps.recordAuditEventStrict || recordAuditEventStrict)(container, event);
   } catch (e) {
     await voidAll("not-recorded");
@@ -230,19 +233,44 @@ async function revertChange(container, key, ctx) {
   return saveStudent(container, [op], { ...ctx, studentId: change.studentId, expectedRev: record.rev, source: "revert:" + change.changeId });
 }
 
-/** The newest changes of a cohort (one listing page), each marked applied or void. `studentIds` (a Set) narrows them to a class. */
-async function readFeed(container, cohortId, { limit = 100, studentIds = null } = {}) {
-  const names = (await storage.listBlobNamesPage(container, BAGRUT_CHANGES(cohortId), { maxPageSize: 500 })).names.sort();
-  const voided = new Set((await storage.listBlobNames(container, voidPrefix(cohortId))).map(n => n.slice(voidPrefix(cohortId).length, -".json".length)));
-  const docs = await storage.downloadManyJson(container, names.slice(0, 500));
+// BGR22 — reading the change log (docs/enterprise-bagrut-bgr-plan.md §36).
+const FEED_PAGE = 100, FEED_SCAN_PAGES = 10;
+/** A change key is its time: the inverted stamp it starts with → the change's moment (ms). */
+const changeKeyMs = key => INVERT_BASE - Number(String(key).slice(0, 13));
+/** The cohort's newest change key (one listing of one name), or null while it has none. */
+async function newestChangeKey(container, cohortId) {
+  const page = await storage.listBlobNamesPage(container, BAGRUT_CHANGES(cohortId), { maxPageSize: 1 });
+  const name = page.names[0];
+  return name ? name.slice(BAGRUT_CHANGES(cohortId).length, -".json".length) : null;
+}
+
+/**
+ * The newest changes of a cohort that `inScope(studentId)` (async) accepts, newest first, from `after` (a listing cursor of an earlier
+ * answer) on. The listing is read a page of 100 names at a time, whole pages only, until `limit` changes of the scope were found or
+ * ten pages were read: a class's changes are found however much the rest of the layer changed since (BGR22; it read one window of
+ * 500 before). → { changes, next } — `next` is the cursor of the older changes, null when there are none.
+ *
+ * A change is APPLIED exactly when its student's record lists its key (design §4.6, the pilot runbook's restore rule) — never merely
+ * because no «void» mark was written: a record restored to an earlier version, or a write the host never finished, leaves changes no
+ * record lists, and they are shown as not applied. An unreadable record or a storage error rejects the whole read — never a guess.
+ */
+async function readFeed(container, cohortId, { limit = 100, inScope, after = null } = {}) {
   const out = [];
-  for (const d of docs) {
-    if (!d || d.schemaVersion !== 1 || d.cohortId !== cohortId || !CHANGE_KEY_RE.test(String(d.key))) continue;
-    if (studentIds && !studentIds.has(d.studentId)) continue;
-    out.push({ ...d, applied: !voided.has(d.changeId) });
-    if (out.length >= limit) break;
+  let token = after, next = null;
+  for (let page = 0; page < FEED_SCAN_PAGES; page++) {
+    const listed = await storage.listBlobNamesPage(container, BAGRUT_CHANGES(cohortId), { continuationToken: token || undefined, maxPageSize: FEED_PAGE });
+    const docs = await storage.downloadManyJson(container, listed.names);
+    for (const d of docs) {
+      if (!d || d.schemaVersion !== 1 || d.cohortId !== cohortId || !CHANGE_KEY_RE.test(String(d.key)) || !isSafeId(String(d.studentId || ""))) continue;
+      if (await inScope(d.studentId)) out.push(d);
+    }
+    token = next = listed.continuationToken;
+    if (!next || out.length >= limit) break;
   }
-  return out;
+  const students = [...new Set(out.map(d => d.studentId))];
+  const lists = await storage.mapConcurrent(students, storage.getReadConcurrency(), async id => new Set((await readRecord(container, cohortId, id)).record.changeKeys));
+  const applied = new Map(students.map((id, i) => [id, lists[i]]));
+  return { changes: out.map(d => ({ ...d, applied: applied.get(d.studentId).has(d.key) })), next };
 }
 
 /** One student's applied changes, newest first: the record's own list is the authority. */
@@ -277,5 +305,5 @@ function studentResults(compiled, record) {
 
 module.exports = {
   RecordError, CHANGE_KEY_RE, ESTIMATES, WORKBOOK_ATTEMPT_ID, recordName, BAGRUT_CHANGES, changeName, voidName, emptyRecord, readRecord, saveStudent, readChange, revertChange,
-  readFeed, readStudentHistory, readRosterRecords, studentResults
+  readFeed, newestChangeKey, changeKeyMs, readStudentHistory, readRosterRecords, studentResults
 };

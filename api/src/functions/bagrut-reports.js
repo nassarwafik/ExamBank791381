@@ -9,6 +9,7 @@ const { SENSITIVE_WINDOW_MS } = require("../lib/identity/teacher-mfa");
 const { activeRules, readSettings, RulesError } = require("../lib/bagrut/rulesets");
 const { RecordError, readRosterRecords } = require("../lib/bagrut/records");
 const { scopeReport, logReportMeasure } = require("../lib/bagrut/report");
+const { schoolToday } = require("../lib/bagrut/clock");
 
 // BGR7 — «بجروتي+»: the reports of a layer or of one homeroom class (docs/enterprise-bagrut-bgr-plan.md §7, §8, §21).
 // Route: /api/bagrut-reports/{action?}
@@ -42,7 +43,7 @@ async function handler(request, deps = {}, obs = null) {
     if (!exporting && !(method === "GET" && !action)) return reply(404, { ok: false, code: "NOT_FOUND", error: "غير موجود." });
     const container = deps.container || (deps.getContainer || getContainer)();
     const nowMs = deps.now ? Number(deps.now()) : Date.now();
-    const today = new Date(nowMs).toISOString().slice(0, 10);
+    const today = schoolToday(nowMs);   // BGR23: the school's calendar day, never the UTC one
 
     let cohortId, wanted, onlyClass = "", cards = false;
     if (exporting) {

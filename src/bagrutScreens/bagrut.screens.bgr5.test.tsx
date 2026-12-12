@@ -309,4 +309,87 @@ describe("BGR5 the Excel import", () => {
     expect(storedRecord(p, cohortId, userIdOf(OUTSIDE))).toBeNull();                           // a student outside the layer is never written
     expect(expired).toBe(0);
   }, 60000);
+
+  // BGR21 — a layer too large for one request: the server applies a slice per request, and the screen asks again until none remain.
+  it("the application is asked for slice after slice until nothing remains, and says how far it went", async () => {
+    await school();
+    (p.deps as Record<string, unknown>).importSlice = { maxStudents: 8 };                      // the server's slice, made small for the test
+    const bytes = readFileSync(join(FIXTURES, "sample-class-workbook.xlsx"));
+    const file = new File([new Uint8Array(bytes)], "sample-class-workbook.xlsx", { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+    render(<BagrutPage token={p.token[CARMEL]} />);
+    await openTab("الاستيراد من Excel");
+    fireEvent.change(await screen.findByLabelText("اختيار ملف Excel"), { target: { files: [file] } });
+    await screen.findByText(/^الملف:/, undefined, { timeout: 20000 });
+    for (const [sheet, classId] of Object.entries(SHEETS)) fireEvent.change(screen.getByLabelText("صف الورقة «" + sheet + "»"), { target: { value: classId } });
+    fireEvent.click(screen.getByRole("button", { name: "معاينة" }));
+    await screen.findByRole("heading", { name: "3. التقرير قبل الاستيراد" }, { timeout: 20000 });
+    fireEvent.click(screen.getByRole("button", { name: /^تطبيق الاستيراد \(\d+ طالب\)$/ }));
+    expect((await screen.findByText(/^طُبِّق الاستيراد:/, undefined, { timeout: 30000 })).textContent).toContain("34 طالب تغيّرت علاماته");
+    const slices = posts("/api/bagrut-import/apply");
+    expect(slices.map(c => c.status)).toEqual([200, 200, 200, 200, 200]);                       // 34 students, 8 a request
+    expect(new Set(slices.map(c => JSON.stringify(c.body))).size).toBe(1);                      // every slice asks for the same report
+    expect(expired).toBe(0);
+  }, 60000);
+
+  it("a slice that fails mid-way is reported, and the past imports show the batch still being applied", async () => {
+    await school();
+    let applied = 0;
+    Object.assign(p.deps as Record<string, unknown>, { importSlice: { maxStudents: 8 }, afterStudent: async () => { if (++applied === 11) throw new Error("the function host was recycled"); } });
+    const bytes = readFileSync(join(FIXTURES, "sample-class-workbook.xlsx"));
+    const file = new File([new Uint8Array(bytes)], "sample-class-workbook.xlsx", { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+    render(<BagrutPage token={p.token[CARMEL]} />);
+    await openTab("الاستيراد من Excel");
+    expect(await screen.findByText("لا استيراد بعد.")).toBeTruthy();
+    fireEvent.change(await screen.findByLabelText("اختيار ملف Excel"), { target: { files: [file] } });
+    await screen.findByText(/^الملف:/, undefined, { timeout: 20000 });
+    for (const [sheet, classId] of Object.entries(SHEETS)) fireEvent.change(screen.getByLabelText("صف الورقة «" + sheet + "»"), { target: { value: classId } });
+    fireEvent.click(screen.getByRole("button", { name: "معاينة" }));
+    await screen.findByRole("heading", { name: "3. التقرير قبل الاستيراد" }, { timeout: 20000 });
+    fireEvent.click(screen.getByRole("button", { name: /^تطبيق الاستيراد \(\d+ طالب\)$/ }));
+    expect((await screen.findByRole("alert", undefined, { timeout: 30000 })).textContent).toBeTruthy();
+    expect(posts("/api/bagrut-import/apply").map(c => c.status)).toEqual([200, 503]);
+    expect(await screen.findByText("قيد التطبيق")).toBeTruthy();                                  // the list was read again after the slices that wrote
+    expect(screen.getByText(/^طُبِّق جزء من الاستيراد، وبقي 26 سطر/)).toBeTruthy();                 // the last answer that arrived
+  }, 60000);
+});
+
+describe("BGR24 the activation shows its effect on the layer first", () => {
+  /** A published copy of the active set without civics: what a coordinator would activate. */
+  async function withoutCivics() {
+    const active = (await settings()).settings.ruleSetId;
+    const created = (await request(p, p.token[CARMEL], "/api/bagrut-rules/draft-create", { cohortId, fromRuleSetId: active })).jsonBody.ruleSet as { ruleSetId: string; rev: number; rules: Json & { questionnaires: Array<{ key: string }>; subjects: Array<{ subjectId: string }> } };
+    const rules = { ...created.rules, label: "بلا مدنيات", questionnaires: created.rules.questionnaires.filter(q => !q.key.startsWith("civics.")), subjects: created.rules.subjects.filter(s => s.subjectId !== "civics") };
+    const saved = await request(p, p.token[CARMEL], "/api/bagrut-rules/draft-save", { cohortId, ruleSetId: created.ruleSetId, expectedRev: created.rev, rules });
+    expect((await request(p, p.token[CARMEL], "/api/bagrut-rules/publish", { cohortId, ruleSetId: created.ruleSetId, expectedRev: (saved.jsonBody.ruleSet as { rev: number }).rev })).status).toBe(200);
+    return created.ruleSetId;
+  }
+
+  it("the confirmation says how many statuses change and which grades would no longer count — before anything is activated", async () => {
+    expect((await enterGrade(p, BASIL, cohortId, { scope: "homeroom", classId: "cB" }, "s201", "civics.ext1", 60)).status).toBe(200);
+    const candidate = await withoutCivics();
+    render(<BagrutPage token={p.token[CARMEL]} />);
+    await openTab("القواعد والمواعيد");
+    fireEvent.click(await screen.findByRole("button", { name: "تفعيل «بلا مدنيات»" }));
+    const dialog = await screen.findByRole("dialog", { name: "تفعيل مجموعة القواعد" });
+    expect(dialog.textContent).toContain("لا تتغيّر حالة أي طالب من 3. علامات في استمارات ليست في المجموعة تبقى مسجَّلة ولا تُحسب: civics.ext1 (1).");
+    expect([posts("/api/bagrut-rules/impact").length, posts("/api/bagrut-rules/activate").length]).toEqual([1, 0]);   // read first, nothing activated
+    expect((await settings()).settings.ruleSetId).not.toBe(candidate);
+    fireEvent.click(within(dialog).getByRole("button", { name: "تفعيل" }));
+    expect(await screen.findByText("فُعِّلت المجموعة.")).toBeTruthy();
+    expect((await settings()).settings.ruleSetId).toBe(candidate);
+  });
+
+  it("when the effect cannot be read, the confirmation says so and the coordinator still decides", async () => {
+    await withoutCivics();
+    render(<BagrutPage token={p.token[CARMEL]} />);
+    await openTab("القواعد والمواعيد");
+    const button = await screen.findByRole("button", { name: "تفعيل «بلا مدنيات»" });
+    p.mem.setJson("platform/bagrut/data/" + cohortId + "/students/s101.json", { schemaVersion: 1, broken: true });   // a record now unreadable
+    fireEvent.click(button);
+    const dialog = await screen.findByRole("dialog", { name: "تفعيل مجموعة القواعد" });
+    expect(dialog.textContent).toContain("تعذّر حساب أثر التفعيل على الطلاب.");
+    expect(posts("/api/bagrut-rules/impact").map(c => c.status)).toEqual([503]);
+    fireEvent.click(within(dialog).getByRole("button", { name: "تفعيل" }));
+    expect(await screen.findByText("فُعِّلت المجموعة.")).toBeTruthy();
+  });
 });

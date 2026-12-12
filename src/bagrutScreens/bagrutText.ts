@@ -2,7 +2,7 @@
 // status is always written (never colour alone) and the same code reads the same on every screen. Subject and questionnaire names are
 // the rule set's own data (Hebrew, as the school writes them) and are shown as they are.
 import type { CertificateReason, CertificateStatus, CompiledRules, GradeStatus, Labels, ManualEstimate, RequiredGrade, RuleProblem, SubjectStanding } from "../bagrut/engine";
-import type { BagrutChange, ImportRowState } from "./bagrutApi";
+import type { ActivationImpact, BagrutChange, ImportRowState } from "./bagrutApi";
 
 export const labelOf = (labels: Labels | undefined, fallback = ""): string => (labels && (labels.ar || labels.he)) || fallback;
 export const subjectName = (c: CompiledRules, subjectId: string): string => labelOf(c.subject.get(subjectId)?.labels, subjectId);
@@ -145,4 +145,17 @@ export function whenText(iso: string): string {
   if (!iso || Number.isNaN(d.getTime())) return "";
   const pad = (n: number) => String(n).padStart(2, "0");
   return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+}
+
+/** BGR24 — the activation's effect on the layer, in words, for the confirmation (counts only; nothing here decides anything). */
+export function impactText(i: ActivationImpact): string {
+  const status = (s: CertificateStatus | null) => (s ? "«" + CERTIFICATE_LABEL[s] + "»" : "بلا حالة");
+  const parts = [i.changedTotal
+    ? "تتغيّر حالة " + i.changedTotal + " من " + i.students + " طالب: " + i.transitions.map(t => status(t.from) + " ← " + status(t.to) + " (" + t.count + ")").join("، ") + "."
+    : "لا تتغيّر حالة أي طالب من " + i.students + "."];
+  if (i.orphanGrades.length) parts.push("علامات في استمارات ليست في المجموعة تبقى مسجَّلة ولا تُحسب: " + i.orphanGrades.map(o => o.questionnaire + " (" + o.students + ")").join("، ") + ".");
+  if (i.unknownPlans.subjects.length) parts.push("مواضيع في خطط الطلاب ليست في المجموعة: " + i.unknownPlans.subjects.map(s => s.subjectId + " (" + s.students + ")").join("، ") + ".");
+  if (i.unknownPlans.tracks.length) parts.push("مسارات في خطط الطلاب ليست في المجموعة: " + i.unknownPlans.tracks.map(t => t.trackId + " (" + t.students + ")").join("، ") + ".");
+  if (i.exams.length) parts.push("مواعيد امتحانات لاستمارات ليست في المجموعة: " + i.exams.map(e => e.questionnaire + " " + e.date).join("، ") + ".");
+  return parts.join(" ");
 }

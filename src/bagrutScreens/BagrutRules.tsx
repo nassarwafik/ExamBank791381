@@ -7,7 +7,7 @@ import { validateRuleSet, type RuleProblem, type RuleSet } from "../bagrut/engin
 import { SecondFactorCancelled, bagrutApi, type BagrutRulesView, type BagrutScopeRef, type BagrutSession, type RuleSetDoc, type RuleSetSummary } from "./bagrutApi";
 import BagrutRuleEditor from "./BagrutRuleEditor";
 import { useSecondFactorRetry } from "./useSecondFactorRetry";
-import { labelOf, problemText, whenText } from "./bagrutText";
+import { impactText, labelOf, problemText, whenText } from "./bagrutText";
 import { weightText } from "./bagrutView";
 
 /**
@@ -63,7 +63,14 @@ export default function BagrutRules({ token, scopeRef, view, canManage, onChange
     setDraft(null); setNotice("نُشرت المجموعة. فعّلها لتُحسب بها نتائج الطبقة."); onChanged();
   }, "تعذّر نشر مجموعة القواعد.");
   const activate = (set: RuleSetSummary) => act(async () => {
-    if (!(await confirm({ title: "تفعيل مجموعة القواعد", message: "تُحسب نتائج كل طلاب الطبقة بـ«" + set.label + "» من الآن. العلامات المسجَّلة لا تتغيّر.", confirmLabel: "تفعيل" }))) return;
+    // BGR24 (§38): the effect on the layer first — the server reads every student under both sets and writes nothing. If it cannot be
+    // read, the confirmation says so and the coordinator still decides.
+    let effect: string;
+    try { effect = impactText((await run(() => bagrutApi.impact(token, cohortId, set.ruleSetId))).impact); } catch (e) {
+      if (e instanceof SecondFactorCancelled) throw e;
+      effect = "تعذّر حساب أثر التفعيل على الطلاب.";
+    }
+    if (!(await confirm({ title: "تفعيل مجموعة القواعد", message: "تُحسب نتائج كل طلاب الطبقة بـ«" + set.label + "» من الآن. العلامات المسجَّلة لا تتغيّر. " + effect, confirmLabel: "تفعيل" }))) return;
     await run(() => bagrutApi.activate(token, cohortId, set.ruleSetId, view.settings.rev));
     setNotice("فُعِّلت المجموعة."); onChanged();
   }, "تعذّر تفعيل مجموعة القواعد.");

@@ -36,6 +36,11 @@ const { analyzeWorkbook, gridProblems } = require("../shared-finalization/bagrut
 const AUTH_PREFIX = "platform/auth/";
 const BATCH_ID_RE = /^ib_[a-f0-9]{16}$/;
 const MAX_GRID_BYTES = 4 * 1024 * 1024, MAX_ROWS = 2000, STALE_RETRIES = 3;
+// BGR21 — one request applies a SLICE of the batch (docs/enterprise-bagrut-bgr-plan.md §35). The API runs as the Static Web App's managed
+// functions, whose requests are cut off after a fixed time; a whole layer (up to 2000 lines) does not fit in one. A slice stops before
+// the next student once it has used its time budget or its student count, and the browser asks again until nothing remains. Each
+// request is decided again from the start (scope, second factor, report digest, rules) — a slice is never a permission.
+const SLICE_BUDGET_MS = 20_000, SLICE_MAX_STUDENTS = 40, LEDGER_FLUSH_EVERY = 10;
 
 class ImportError extends Error {
   constructor(status, code, extra = {}) { super(code); this.name = "ImportError"; this.status = status; this.code = code; this.extra = extra; }
@@ -190,34 +195,57 @@ async function applyImport(container, input, ctx) {
   }
   const acceptedRows = new Set(batch.accepted.otherClass), acceptedCells = new Set(batch.accepted.conflicts);
   const summary = { applied: 0, unchanged: 0, skipped: 0 };
-  let changes = 0, pending = 0;
-  for (const row of batch.rows) {
-    if (!row.userId || !(row.state === "ready" || (row.state === "otherClass" && acceptedRows.has(row.key)))) continue;
-    const done = batch.applied[row.userId];
-    if (done) { summary[done.gone ? "skipped" : done.changed ? "applied" : "unchanged"]++; changes += done.changed; continue; }
-    if (batch.status === "applied") continue;
-    // The student must STILL be in the scope: a preview is not a permission. One who left is written in the ledger as gone, not retried.
-    if (!(await readScopeStudent(container, scope, row.userId, deps))) {
-      summary.skipped++;
-      batch = await storage.mutateJsonWithRetry(container, name, current => ({ ...current, applied: { ...current.applied, [row.userId]: { rev: null, changed: 0, gone: true } } }));
-      continue;
+  // BGR21 — this request's slice: it stops BEFORE a student once the budget or the count is used (never in the middle of one).
+  // (deps.importSlice / deps.sliceClock: test seams for a smaller slice and a wall clock the test moves.)
+  const clock = deps.sliceClock || Date.now;
+  const { budgetMs = SLICE_BUDGET_MS, maxStudents = SLICE_MAX_STUDENTS } = deps.importSlice || {};
+  const startedAt = clock();
+  // The ledger entries of this slice, written every few students and also when the slice fails: an interruption loses none of what
+  // was written to a record — and a lost entry would only make a student count as «unchanged» the next time, never apply twice.
+  let ledger = {};
+  const flush = async () => {
+    const entries = ledger;
+    if (!Object.keys(entries).length) return;
+    ledger = {};
+    batch = await storage.mutateJsonWithRetry(container, name, current => ({ ...current, applied: { ...current.applied, ...entries } }));
+  };
+  let changes = 0, pending = 0, worked = 0, progressed = 0, remaining = 0;
+  try {
+    for (const row of batch.rows) {
+      if (!row.userId || !(row.state === "ready" || (row.state === "otherClass" && acceptedRows.has(row.key)))) continue;
+      const done = batch.applied[row.userId];
+      if (done) { summary[done.gone ? "skipped" : done.changed ? "applied" : "unchanged"]++; changes += done.changed; continue; }
+      if (batch.status === "applied") continue;
+      if (worked >= maxStudents || clock() - startedAt >= budgetMs) { remaining++; continue; }   // left for the next slice
+      worked++;
+      // The student must STILL be in the scope: a preview is not a permission. One who left is written in the ledger as gone, not retried.
+      if (!(await readScopeStudent(container, scope, row.userId, deps))) {
+        summary.skipped++; progressed++;
+        ledger[row.userId] = { rev: null, changed: 0, gone: true };
+        continue;
+      }
+      const accepted = new Set([...acceptedCells].filter(c => c.startsWith(row.key + ":")).map(c => c.slice(row.key.length + 1)));
+      let result = null;
+      for (let attempt = 0; attempt < STALE_RETRIES && !(result && result.ok); attempt++) {
+        const { record } = await readRecord(container, cohortId, row.userId);
+        const { ops } = planRow(record, row.values || {}, row.estimate || null, accepted);
+        if (!ops.length) { result = { ok: true, rev: record.rev, changed: 0 }; break; }
+        result = await saveStudent(container, ops, { cohortId, studentId: row.userId, expectedRev: record.rev, actor: ctx.actor, actorName: ctx.actorName, source: "import:" + batch.batchId, nowMs: ctx.nowMs, compiled, deps });
+      }
+      if (!result || !result.ok) { summary.skipped++; pending++; remaining++; continue; }   // still changing under us: left for the next application
+      summary[result.changed ? "applied" : "unchanged"]++; changes += result.changed; progressed++;
+      ledger[row.userId] = { rev: result.rev, changed: result.changed };
+      if (Object.keys(ledger).length >= LEDGER_FLUSH_EVERY) await flush();
+      if (deps.afterStudent) await deps.afterStudent(row.userId);   // (a test seam: an interruption between two students)
     }
-    const accepted = new Set([...acceptedCells].filter(c => c.startsWith(row.key + ":")).map(c => c.slice(row.key.length + 1)));
-    let result = null;
-    for (let attempt = 0; attempt < STALE_RETRIES && !(result && result.ok); attempt++) {
-      const { record } = await readRecord(container, cohortId, row.userId);
-      const { ops } = planRow(record, row.values || {}, row.estimate || null, accepted);
-      if (!ops.length) { result = { ok: true, rev: record.rev, changed: 0 }; break; }
-      result = await saveStudent(container, ops, { cohortId, studentId: row.userId, expectedRev: record.rev, actor: ctx.actor, actorName: ctx.actorName, source: "import:" + batch.batchId, nowMs: ctx.nowMs, compiled, deps });
-    }
-    if (!result || !result.ok) { summary.skipped++; pending++; continue; }   // still changing under us: left for the next application
-    summary[result.changed ? "applied" : "unchanged"]++; changes += result.changed;
-    const entry = { rev: result.rev, changed: result.changed };
-    batch = await storage.mutateJsonWithRetry(container, name, current => ({ ...current, applied: { ...current.applied, [row.userId]: entry } }));
-    if (deps.afterStudent) await deps.afterStudent(row.userId);   // (a test seam: an interruption between two students)
+  } catch (e) {
+    try { await flush(); } catch { /* the first failure is the one reported */ }
+    throw e;
   }
-  if (batch.status !== "applied" && pending === 0) batch = await storage.mutateJsonWithRetry(container, name, current => ({ ...current, status: "applied", appliedAt: new Date(ctx.nowMs).toISOString() }));
-  return { batchId: batch.batchId, status: batch.status, students: summary, changes };
+  await flush();
+  if (batch.status !== "applied" && pending === 0 && remaining === 0) batch = await storage.mutateJsonWithRetry(container, name, current => ({ ...current, status: "applied", appliedAt: new Date(ctx.nowMs).toISOString() }));
+  // `remaining` — lines still to apply (the browser asks again while it is above 0 and the last slice made progress).
+  return { batchId: batch.batchId, status: batch.status, students: summary, changes, remaining, progressed };
 }
 
 module.exports = { ImportError, isBatchId, batchName, importsPrefix, canonical, planRow, previewImport, applyImport, readBatch, listBatches, batchSummary, studentIdByIdentity, MAX_GRID_BYTES };

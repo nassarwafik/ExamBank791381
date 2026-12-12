@@ -29,6 +29,10 @@ export type BagrutChange = {
   key: string; changeId: string; studentId: string; kind: string; questionnaire: string; attemptId: string; before: unknown; after: unknown;
   actor: string; actorName: string; at: string; source: string; applied: boolean;
 };
+/** BGR22 — one page of the change feed (`next`: the older changes' cursor, null at the end), or «unchanged since `since`». */
+export type BagrutFeed =
+  | { ok: true; via: BagrutScopeKind; changes: BagrutChange[]; next: string | null; newest?: string | null; unchanged?: undefined }
+  | { ok: true; via: BagrutScopeKind; unchanged: true; newest: string };
 export type BagrutCard = {
   ok: true; via: BagrutScopeKind; ruleSetId: string | null;
   student: { userId: string; displayName: string; classId: string; identityNumber?: string };
@@ -47,6 +51,15 @@ export type BagrutSession = { sessionId: string; label: string; exams: { questio
 export type BagrutSettings = { rev: number; ruleSetId: string | null; sessions: BagrutSession[] };
 export type RuleSetSummary = { ruleSetId: string; label: string; state: "draft" | "published"; rev: number; basedOn: string | null; updatedAt: string; publishedAt: string };
 export type RuleSetDoc = RuleSetSummary & { rules: RuleSet };
+/** BGR24 — what activating a rule set would do to the layer (the server's reading; nothing is written). */
+export type ActivationImpact = {
+  students: number; changedTotal: number;
+  transitions: { from: CertificateStatus | null; to: CertificateStatus; count: number }[];
+  changed: { studentId: string; classId: string; from: CertificateStatus | null; to: CertificateStatus }[];
+  orphanGrades: { questionnaire: string; students: number }[];
+  unknownPlans: { subjects: { subjectId: string; students: number }[]; tracks: { trackId: string; students: number }[] };
+  exams: { sessionId: string; questionnaire: string; date: string }[];
+};
 export type BagrutRulesView = { ok: true; via: BagrutScopeKind; settings: BagrutSettings; active: RuleSetDoc | null; ruleSets: RuleSetSummary[] };
 
 export type MfaStatus = { enrolled: boolean; enrolmentOpen: boolean; steppedUp: boolean; stepUpUntil: string; recoveryCodesLeft: number; locked: boolean };
@@ -60,7 +73,8 @@ export type ImportReport = {
   counts: Record<ImportRowState, number>;
 };
 export type ImportPreview = { ok: true; batchId: string; contentHash: string; reportDigest: string; alreadyApplied: string[]; report: ImportReport };
-export type ImportApplied = { ok: true; batchId: string; status: "previewed" | "applying" | "applied"; students: { applied: number; unchanged: number; skipped: number }; changes: number };
+/** BGR21: one request applies a slice; `remaining` lines are left for the next request, `progressed` were applied by this one. */
+export type ImportApplied = { ok: true; batchId: string; status: "previewed" | "applying" | "applied"; students: { applied: number; unchanged: number; skipped: number }; changes: number; remaining: number; progressed: number };
 export type ImportBatch = { batchId: string; status: "previewed" | "applying" | "applied"; createdAt: string; createdBy: string; appliedAt: string; contentHash: string; rows: number; applied: number };
 
 // BGR7 — the report of a scope (GET /api/bagrut-reports): every number is the server's engine, a student's row is built from the
@@ -122,7 +136,8 @@ export const bagrutApi = {
     teacherFetchJson<{ ok: true; results: SaveResult[] }>(token, "/api/bagrut-records/save", post({ cohortId: ref.cohortId, scope: ref.scope, classId: ref.classId || "", students }), "تعذّر حفظ العلامات."),
   deleteGrade: (token: string, cohortId: string, body: { studentId: string; expectedRev: number; questionnaire: string; attemptId: string }) =>
     teacherFetchJson<{ ok: true; studentId: string; rev: number }>(token, "/api/bagrut-records/delete-grade", post({ cohortId, ...body }), "تعذّر حذف العلامة."),
-  changes: (token: string, ref: BagrutScopeRef) => teacherFetchJson<{ ok: true; changes: BagrutChange[] }>(token, "/api/bagrut-history" + query(ref), {}, "تعذّر تحميل سجل التغييرات."),
+  changes: (token: string, ref: BagrutScopeRef, at: { since?: string; after?: string } = {}) =>
+    teacherFetchJson<BagrutFeed>(token, "/api/bagrut-history" + query(ref, { ...(at.since ? { since: at.since } : {}), ...(at.after ? { after: at.after } : {}) }), {}, "تعذّر تحميل سجل التغييرات."),
   revert: (token: string, cohortId: string, changeKey: string) =>
     teacherFetchJson<{ ok: true; studentId: string; rev: number; changed: number }>(token, "/api/bagrut-history/revert", post({ cohortId, changeKey }), "تعذّر التراجع عن التغيير."),
   rules: (token: string, ref: BagrutScopeRef) => teacherFetchJson<BagrutRulesView>(token, "/api/bagrut-rules" + query(ref), {}, "تعذّر تحميل قواعد الطبقة."),
@@ -133,6 +148,8 @@ export const bagrutApi = {
     teacherFetchJson<{ ok: true; ruleSet: RuleSetSummary; unconfirmed: RuleProblem[] }>(token, "/api/bagrut-rules/draft-save", post({ cohortId, ruleSetId, expectedRev, rules }), "تعذّر حفظ المسودة."),
   publish: (token: string, cohortId: string, ruleSetId: string, expectedRev: number) =>
     teacherFetchJson<{ ok: true; ruleSet: RuleSetSummary }>(token, "/api/bagrut-rules/publish", post({ cohortId, ruleSetId, expectedRev }), "تعذّر نشر مجموعة القواعد."),
+  impact: (token: string, cohortId: string, ruleSetId: string) =>
+    teacherFetchJson<{ ok: true; ruleSetId: string; activeRuleSetId: string | null; impact: ActivationImpact }>(token, "/api/bagrut-rules/impact", post({ cohortId, ruleSetId }), "تعذّر حساب أثر التفعيل."),
   activate: (token: string, cohortId: string, ruleSetId: string, expectedRev: number) =>
     teacherFetchJson<{ ok: true; settings: BagrutSettings }>(token, "/api/bagrut-rules/activate", post({ cohortId, ruleSetId, expectedRev }), "تعذّر تفعيل مجموعة القواعد."),
   sessionsSave: (token: string, cohortId: string, expectedRev: number, sessions: BagrutSession[]) =>
