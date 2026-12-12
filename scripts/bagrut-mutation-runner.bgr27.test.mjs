@@ -6,7 +6,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { campaign } from "./lib/bagrut-mutation-runner.mjs";
+import { campaign, readRun } from "./lib/bagrut-mutation-runner.mjs";
 import { MUTANTS as M21 } from "./mutate-bgr21.mjs";
 import { MUTANTS as M22 } from "./mutate-bgr22.mjs";
 import { MUTANTS as M23 } from "./mutate-bgr23.mjs";
@@ -72,5 +72,16 @@ describe("BGR27 the mutation runner", () => {
     expect(all.length).toBe(62);
     expect(new Set(all.map(m => m.id)).size).toBe(all.length);
     for (const m of all) for (const e of m.edits) expect([m.id, typeof e.file, e.find.length > 0, e.find !== e.replace]).toEqual([m.id, "string", true, true]);
+  });
+
+  it("the verdict comes from the JSON report, never from the console text, which CI colours", () => {
+    const coloured = { status: 1, stdout: "      Tests  \u001b[1m\u001b[31m1 failed\u001b[39m\u001b[22m | 4 passed", stderr: "" };
+    const report = { numFailedTests: 1, testResults: [{ name: path.join(process.cwd(), "api/tests/x.test.js"), assertionResults: [{ status: "failed", fullName: "x > the guard" }, { status: "passed", fullName: "x > other" }] }] };
+    const killed = readRun(coloured, report);
+    expect([killed.testsFailed, killed.failed]).toEqual([true, ["api/tests/x.test.js > x > the guard"]]);
+    expect(killed.tail.includes(String.fromCharCode(27))).toBe(false);                                           // what the ledger keeps is plain text
+    expect(readRun(coloured, null).testsFailed).toBe(false);                             // no report: the run never got that far — no kill
+    expect(readRun({ status: 1, stdout: "Error: Failed to load", stderr: "" }, { numFailedTests: 0, numFailedTestSuites: 1, testResults: [] }).testsFailed).toBe(false);
+    expect(readRun({ status: null, error: { code: "ETIMEDOUT" } }, null).timedOut).toBe(true);
   });
 });

@@ -10,7 +10,8 @@
 //   4. writes a machine-readable ledger (artifacts/bagrut-mutations/<campaign>.json) and exits 1 unless every mutant was KILLED and the
 //      working tree is as it was (exit 3 when a restore could not be verified).
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -19,14 +20,38 @@ const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", ".
 const sha = buf => createHash("sha256").update(buf).digest("hex");
 const RUN_TIMEOUT_MS = 600_000;
 
-/** The real test run: vitest on the campaign's files → { status, timedOut, failedSuite, failed: [test names] }. */
+const ANSI = new RegExp(String.fromCharCode(27) + "\\[[0-9;]*m", "g");   // colour codes
+/**
+ * A finished test run → { status, timedOut, testsFailed, failed: [test names], tail }. The verdict is read from vitest's JSON report,
+ * never from its console text: on CI the console is coloured and a text pattern silently stops matching (BGR27 review fix: every
+ * mutant read ERROR on GitHub Actions while the same mutants were KILLED locally). Without a report (the run never got that far) the
+ * run is not a kill.
+ */
+export function readRun(run, report) {
+  const out = ((run.stdout || "") + (run.stderr || "")).replace(ANSI, "");
+  const timedOut = Boolean(run.error && run.error.code === "ETIMEDOUT");
+  const failed = [];
+  for (const file of (report && report.testResults) || []) {
+    for (const a of file.assertionResults || []) if (a.status === "failed") failed.push(path.relative(REPO, file.name) + " > " + a.fullName);
+  }
+  const testsFailed = Boolean(report && Number(report.numFailedTests) > 0);
+  return { status: run.status, timedOut, testsFailed, failed: [...new Set(failed)], tail: out.slice(-4000) };
+}
+
+/** The real test run: vitest on the campaign's files, colours off, its JSON report in a temporary folder. */
 export function vitest(tests, root) {
-  const run = spawnSync("npx", ["vitest", "run", ...tests], { cwd: root, encoding: "utf8", timeout: RUN_TIMEOUT_MS });
-  const out = (run.stdout || "") + (run.stderr || "");
-  return {
-    status: run.status, timedOut: Boolean(run.error && run.error.code === "ETIMEDOUT"), testsFailed: /Tests\s+\d+ failed/.test(out),
-    failed: [...new Set([...out.matchAll(/FAIL\s+(\S+)\s+>\s+([^\n]+)/g)].map(f => f[1] + " > " + f[2].trim()))], tail: out.slice(-4000)
-  };
+  const dir = mkdtempSync(path.join(tmpdir(), "bagrut-mutation-"));
+  const file = path.join(dir, "report.json");
+  try {
+    const env = { ...process.env, NO_COLOR: "1" };
+    delete env.FORCE_COLOR;
+    const run = spawnSync("npx", ["vitest", "run", ...tests, "--reporter=default", "--reporter=json", "--outputFile.json=" + file], { cwd: root, encoding: "utf8", timeout: RUN_TIMEOUT_MS, env, maxBuffer: 64 * 1024 * 1024 });
+    let report = null;
+    try { report = JSON.parse(readFileSync(file, "utf8")); } catch { report = null; }
+    return readRun(run, report);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 }
 const gitStatus = root => { const r = spawnSync("git", ["status", "--porcelain"], { cwd: root, encoding: "utf8" }); return r.status === 0 ? r.stdout.trim() : null; };
 
@@ -63,17 +88,19 @@ export function campaign({ name, title, tests, mutants, only = null, root = REPO
       next.set(abs, source.replace(e.find, e.replace));
     }
     if (invalid) { results.push({ id: m.id, what: m.what, verdict: "INVALID", detail: invalid, killedBy: [] }); console.log(m.id + " INVALID (" + invalid + ")"); continue; }
-    let verdict = "ERROR", killedBy = [];
+    let verdict = "ERROR", killedBy = [], tail = "";
     try {
       for (const [abs, text] of next) { pending.set(abs, originals.get(abs)); writeFileSync(abs, text); }
       const r = run(tests, root);
       if (r.timedOut) verdict = "TIMEOUT";
       else if (r.status === 0) verdict = "SURVIVED";
       else if (r.testsFailed) { verdict = "KILLED"; killedBy = r.failed; }
+      if (verdict === "ERROR") tail = r.tail || "";
     } finally {
       if (!restorePending()) restoreFailed = true;
     }
-    results.push({ id: m.id, what: m.what, verdict, killedBy });
+    results.push({ id: m.id, what: m.what, verdict, killedBy, ...(tail ? { tail } : {}) });
+    if (tail) console.log("    the run without a failed test ended with:\n" + tail.split("\n").slice(-25).join("\n"));
     console.log(m.id + " " + verdict + " — " + m.what + (killedBy.length ? "\n    killed by: " + killedBy.join("\n               ") : ""));
   }
   const after = git(root);
