@@ -22,6 +22,14 @@ import { IMPORT_STATE_LABEL, findingText, questionnaireName, subjectName, whenTe
  */
 const STATE_ORDER: ImportRowState[] = ["ready", "otherClass", "noStudentInLayer", "duplicateIdentity", "identityInvalid", "sheetNotMapped"];
 const BATCH_STATUS: Record<ImportBatch["status"], string> = { previewed: "معاينة فقط", applying: "قيد التطبيق", applied: "طُبِّق" };
+/** BGR21: at most this many requests for one application (2000 lines at the server's smallest slice is far below it). */
+const MAX_SLICES = 200;
+const appliedText = (a: ImportApplied, busy: boolean) => {
+  const counts = a.students.applied + " طالب تغيّرت علاماته (" + a.changes + " تغيير)، " + a.students.unchanged + " بلا تغيير، " + a.students.skipped + " لم يُستورد";
+  if (a.status === "applied") return "طُبِّق الاستيراد: " + counts + ".";
+  if (busy) return "جارٍ التطبيق… بقي " + a.remaining + " سطر. " + counts + " حتى الآن.";
+  return "طُبِّق جزء من الاستيراد، وبقي " + a.remaining + " سطر: أعد التطبيق لإكماله. " + counts + ".";
+};
 
 export default function BagrutImport({ token, cohortId, compiled, onChanged }: { token: string; cohortId: string; compiled: CompiledRules | null; onChanged: () => void }) {
   const [home, setHome] = useState<{ batches: ImportBatch[]; homerooms: { classId: string; name: string; students: number }[] } | null>(null);
@@ -63,14 +71,26 @@ export default function BagrutImport({ token, cohortId, compiled, onChanged }: {
     catch (e) { setError(errorText(e, "تعذّرت معاينة المصنّف.")); }
     finally { setBusy(false); }
   }
+  // BGR21: the server applies a SLICE per request (a whole layer does not fit in one request's time). Ask again while lines remain and
+  // the last slice made progress; each request is decided again on the server (scope, second factor, the report seen, the rules).
   async function apply() {
     if (!preview || busy) return;
-    setBusy(true); setError("");
+    setBusy(true); setError(""); setApplied(null);
+    const body = { batchId: preview.batchId, reportDigest: preview.reportDigest, acceptOtherClass: acceptRows, acceptConflicts: acceptCells };
+    let wrote = false;
     try {
-      const r = await run(() => bagrutApi.importApply(token, cohortId, { batchId: preview.batchId, reportDigest: preview.reportDigest, acceptOtherClass: acceptRows, acceptConflicts: acceptCells }));
-      setApplied(r); setNonce(n => n + 1); onChanged();
+      let r = await run(() => bagrutApi.importApply(token, cohortId, body));
+      wrote = true;
+      for (let slice = 1; r.status !== "applied" && r.remaining > 0 && r.progressed > 0 && slice < MAX_SLICES; slice++) {
+        setApplied(r);
+        r = await run(() => bagrutApi.importApply(token, cohortId, body));
+      }
+      setApplied(r);
     } catch (e) { if (!(e instanceof SecondFactorCancelled)) setError(errorText(e, "تعذّر تطبيق الاستيراد.")); }
-    finally { setBusy(false); }
+    finally {
+      setBusy(false);
+      if (wrote) { setNonce(n => n + 1); onChanged(); }
+    }
   }
   const toggle = (list: string[], set: (next: string[]) => void, id: string) => set(list.includes(id) ? list.filter(x => x !== id) : [...list, id]);
 
@@ -160,7 +180,7 @@ export default function BagrutImport({ token, cohortId, compiled, onChanged }: {
           <div className="eb-bg-actions">
             <button type="button" className="eb-button is-primary" disabled={busy || willImport === 0} onClick={() => void apply()}>تطبيق الاستيراد ({willImport} طالب)</button>
           </div>
-          {applied && <p className="eb-bg-done" role="status">{applied.status === "applied" ? "طُبِّق الاستيراد" : "طُبِّق جزء من الاستيراد: أعد التطبيق لإكماله"}: {applied.students.applied} طالب تغيّرت علاماته ({applied.changes} تغيير)، {applied.students.unchanged} بلا تغيير، {applied.students.skipped} لم يُستورد.</p>}
+          {applied && <p className="eb-bg-done" role="status">{appliedText(applied, busy)}</p>}
         </section>
       )}
 

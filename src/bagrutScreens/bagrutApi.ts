@@ -60,7 +60,8 @@ export type ImportReport = {
   counts: Record<ImportRowState, number>;
 };
 export type ImportPreview = { ok: true; batchId: string; contentHash: string; reportDigest: string; alreadyApplied: string[]; report: ImportReport };
-export type ImportApplied = { ok: true; batchId: string; status: "previewed" | "applying" | "applied"; students: { applied: number; unchanged: number; skipped: number }; changes: number };
+/** BGR21: one request applies a slice; `remaining` lines are left for the next request, `progressed` were applied by this one. */
+export type ImportApplied = { ok: true; batchId: string; status: "previewed" | "applying" | "applied"; students: { applied: number; unchanged: number; skipped: number }; changes: number; remaining: number; progressed: number };
 export type ImportBatch = { batchId: string; status: "previewed" | "applying" | "applied"; createdAt: string; createdBy: string; appliedAt: string; contentHash: string; rows: number; applied: number };
 
 // BGR7 — the report of a scope (GET /api/bagrut-reports): every number is the server's engine, a student's row is built from the

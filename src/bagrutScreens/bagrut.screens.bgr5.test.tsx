@@ -309,4 +309,46 @@ describe("BGR5 the Excel import", () => {
     expect(storedRecord(p, cohortId, userIdOf(OUTSIDE))).toBeNull();                           // a student outside the layer is never written
     expect(expired).toBe(0);
   }, 60000);
+
+  // BGR21 — a layer too large for one request: the server applies a slice per request, and the screen asks again until none remain.
+  it("the application is asked for slice after slice until nothing remains, and says how far it went", async () => {
+    await school();
+    (p.deps as Record<string, unknown>).importSlice = { maxStudents: 8 };                      // the server's slice, made small for the test
+    const bytes = readFileSync(join(FIXTURES, "sample-class-workbook.xlsx"));
+    const file = new File([new Uint8Array(bytes)], "sample-class-workbook.xlsx", { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+    render(<BagrutPage token={p.token[CARMEL]} />);
+    await openTab("الاستيراد من Excel");
+    fireEvent.change(await screen.findByLabelText("اختيار ملف Excel"), { target: { files: [file] } });
+    await screen.findByText(/^الملف:/, undefined, { timeout: 20000 });
+    for (const [sheet, classId] of Object.entries(SHEETS)) fireEvent.change(screen.getByLabelText("صف الورقة «" + sheet + "»"), { target: { value: classId } });
+    fireEvent.click(screen.getByRole("button", { name: "معاينة" }));
+    await screen.findByRole("heading", { name: "3. التقرير قبل الاستيراد" }, { timeout: 20000 });
+    fireEvent.click(screen.getByRole("button", { name: /^تطبيق الاستيراد \(\d+ طالب\)$/ }));
+    expect((await screen.findByText(/^طُبِّق الاستيراد:/, undefined, { timeout: 30000 })).textContent).toContain("34 طالب تغيّرت علاماته");
+    const slices = posts("/api/bagrut-import/apply");
+    expect(slices.map(c => c.status)).toEqual([200, 200, 200, 200, 200]);                       // 34 students, 8 a request
+    expect(new Set(slices.map(c => JSON.stringify(c.body))).size).toBe(1);                      // every slice asks for the same report
+    expect(expired).toBe(0);
+  }, 60000);
+
+  it("a slice that fails mid-way is reported, and the past imports show the batch still being applied", async () => {
+    await school();
+    let applied = 0;
+    Object.assign(p.deps as Record<string, unknown>, { importSlice: { maxStudents: 8 }, afterStudent: async () => { if (++applied === 11) throw new Error("the function host was recycled"); } });
+    const bytes = readFileSync(join(FIXTURES, "sample-class-workbook.xlsx"));
+    const file = new File([new Uint8Array(bytes)], "sample-class-workbook.xlsx", { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+    render(<BagrutPage token={p.token[CARMEL]} />);
+    await openTab("الاستيراد من Excel");
+    expect(await screen.findByText("لا استيراد بعد.")).toBeTruthy();
+    fireEvent.change(await screen.findByLabelText("اختيار ملف Excel"), { target: { files: [file] } });
+    await screen.findByText(/^الملف:/, undefined, { timeout: 20000 });
+    for (const [sheet, classId] of Object.entries(SHEETS)) fireEvent.change(screen.getByLabelText("صف الورقة «" + sheet + "»"), { target: { value: classId } });
+    fireEvent.click(screen.getByRole("button", { name: "معاينة" }));
+    await screen.findByRole("heading", { name: "3. التقرير قبل الاستيراد" }, { timeout: 20000 });
+    fireEvent.click(screen.getByRole("button", { name: /^تطبيق الاستيراد \(\d+ طالب\)$/ }));
+    expect((await screen.findByRole("alert", undefined, { timeout: 30000 })).textContent).toBeTruthy();
+    expect(posts("/api/bagrut-import/apply").map(c => c.status)).toEqual([200, 503]);
+    expect(await screen.findByText("قيد التطبيق")).toBeTruthy();                                  // the list was read again after the slices that wrote
+    expect(screen.getByText(/^طُبِّق جزء من الاستيراد، وبقي 26 سطر/)).toBeTruthy();                 // the last answer that arrived
+  }, 60000);
 });

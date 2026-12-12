@@ -183,7 +183,10 @@ async function saveStudent(container, ops, ctx) {
   const event = { actor, action: "bagrut.record.changed", targetType: "bagrut-student", targetId: studentId, details: { cohortId, baseRev: record.rev, changes: docs.map(d => ({ changeId: d.changeId, kind: d.kind, questionnaire: d.questionnaire })), source: ctx.source || "manual" } };
   try {
     // 1. the change documents — 2. the platform audit event (no value in it)
-    for (const d of docs) { await (deps.writeChange || storage.uploadJsonConditional)(container, changeName(cohortId, d.key), d, null); written.push(d); }
+    // BGR21: the change documents are independent create-only writes, so they go a bounded number at a time (an imported student
+    // carries two dozen of them). mapConcurrent waits for every write in flight before it rethrows, so `written` is complete and the
+    // «void» marks below cover exactly the documents that exist.
+    await storage.mapConcurrent(docs, storage.getReadConcurrency(), async d => { await (deps.writeChange || storage.uploadJsonConditional)(container, changeName(cohortId, d.key), d, null); written.push(d); });
     await (deps.recordAuditEventStrict || recordAuditEventStrict)(container, event);
   } catch (e) {
     await voidAll("not-recorded");
