@@ -7,6 +7,7 @@ const { resolveBagrutScope, readScopeRoster, readScopeStudent, bagrutStudentCard
 const { SENSITIVE_WINDOW_MS } = require("../lib/identity/teacher-mfa");
 const { activeRules, RulesError } = require("../lib/bagrut/rulesets");
 const { RecordError, readRecord, saveStudent, readStudentHistory, readRosterRecords, studentResults } = require("../lib/bagrut/records");
+const { subjectQuestionnaires, subjectRecord, subjectOpsAllowed, subjectCatalog } = require("../lib/bagrut/subject-scope");
 
 // BGR3 — «بجروتي+»: the students' Bagrut records (docs/enterprise-bagrut-bgr-plan.md §7, §17). Route: /api/bagrut-records/{action?}
 //
@@ -16,6 +17,12 @@ const { RecordError, readRecord, saveStudent, readStudentHistory, readRosterReco
 //   POST save         { cohortId, scope, classId?, students: [{ studentId, expectedRev, ops: [ … ] }] }
 //                      ops: grade.set · estimate.set · note.set · plan.set · intervention.add · intervention.close (BGR34) — a homeroom
 //                      teacher for her class, a coordinator for the layer
+//   GET  ?cohortId=&scope=subject                                       BGR36 — a SUBJECT TEACHER of the layer (owner-assigned, second
+//                                                                         factor): every student of the layer with the grades of HIS subjects'
+//                                                                         questionnaires only (lib/bagrut/subject-scope.js), and their names.
+//                                                                         No card, no plan, estimate, note, intervention or result
+//   POST save         { cohortId, scope: "subject", students }          BGR36 — grade.set of his questionnaires only; anything else refuses
+//                                                                         the student (BAGRUT_NOT_YOUR_SUBJECT), nothing of it written
 //   POST delete-grade { cohortId, studentId, expectedRev, questionnaire, attemptId }      the LAYER COORDINATOR only, with a second-factor
 //                                                                         check of the last 10 minutes; the attempt stays in the record
 //
@@ -37,6 +44,7 @@ const MESSAGES = {
   BAGRUT_INTERVENTION_NOT_FOUND: "التدخّل غير موجود.",
   BAGRUT_TOO_MANY_INTERVENTIONS: "بلغ سجل الطالب الحدّ الأعلى من التدخّلات.",
   BAGRUT_OPERATIONS_INVALID: "قائمة العمليات غير صالحة.",
+  BAGRUT_NOT_YOUR_SUBJECT: "هذه العلامة ليست من مواد تدريسك في هذه الطبقة.",
   AUDIT_UNAVAILABLE: "تعذّر تسجيل العملية، فلم تُنفَّذ. أعد المحاولة."
 };
 const SAVE_OPS = new Set(["grade.set", "estimate.set", "note.set", "plan.set", "intervention.add", "intervention.close"]);
@@ -57,11 +65,19 @@ async function handler(request, deps = {}, obs = null) {
     if (method === "GET" && !action) {
       const q = request.query && typeof request.query.get === "function" ? request.query : new URL(request.url).searchParams;
       const cohortId = String(q.get("cohortId") || "").trim();
-      const scope = await resolveBagrutScope(auth.user, { cohortId, scope: String(q.get("scope") || ""), classId: String(q.get("classId") || "").trim() }, { container, nowMs, deps });
+      const scope = await resolveBagrutScope(auth.user, { cohortId, scope: String(q.get("scope") || ""), classId: String(q.get("classId") || "").trim() }, { container, nowMs, deps, subjects: true });
       if (!scope.ok) return scope.response;
       const rules = await activeRules(container, cohortId, deps);
       const compiled = rules ? rules.compiled : null;
       const studentId = String(q.get("studentId") || "").trim();
+      if (scope.via === "subject") {
+        // BGR36: his subjects' grades only, for every student of the layer; no card (the card is the whole record).
+        if (studentId) return reply(404, { ok: false, code: "BAGRUT_NOT_FOUND", error: "غير موجود." });
+        const keys = subjectQuestionnaires(compiled, scope.subjectIds);
+        const homerooms = await readRosterRecords(container, cohortId, await readScopeRoster(container, scope, deps));
+        for (const room of homerooms) for (const s of room.students) s.record = subjectRecord(s.record, keys);
+        return reply(200, { ok: true, via: scope.via, ruleSetId: rules ? rules.ruleSetId : null, cohort: { cohortId, label: scope.cohort.label, graduationYear: scope.cohort.graduationYear }, ...subjectCatalog(compiled, scope.subjectIds, keys), homerooms });
+      }
       if (studentId) {
         const found = await readScopeStudent(container, scope, studentId, deps);
         if (!found) return reply(404, { ok: false, code: "BAGRUT_NOT_FOUND", error: "غير موجود." });
@@ -84,7 +100,7 @@ async function handler(request, deps = {}, obs = null) {
     try { const b = await request.json(); body = b && typeof b === "object" ? b : {}; } catch { body = {}; }
     const cohortId = String(body.cohortId || "");
     const sensitive = action === "delete-grade";
-    const scope = await resolveBagrutScope(auth.user, { cohortId, scope: sensitive ? "layer" : String(body.scope || ""), classId: String(body.classId || "") }, { container, nowMs, deps, ...(sensitive ? { window: SENSITIVE_WINDOW_MS } : {}), write: true });
+    const scope = await resolveBagrutScope(auth.user, { cohortId, scope: sensitive ? "layer" : String(body.scope || ""), classId: String(body.classId || "") }, { container, nowMs, deps, ...(sensitive ? { window: SENSITIVE_WINDOW_MS } : {}), write: true, subjects: !sensitive });
     if (!scope.ok) return scope.response;   // a homeroom teacher asking to delete is not a coordinator: the same 404 as anyone else
     const rules = await activeRules(container, cohortId, deps);
     if (!rules) return reply(409, { ok: false, code: "BAGRUT_NO_RULESET", error: MESSAGES.BAGRUT_NO_RULESET });
@@ -101,11 +117,13 @@ async function handler(request, deps = {}, obs = null) {
     if (!students || !students.length || students.length > MAX_STUDENTS) return reply(400, { ok: false, code: "BAGRUT_OPERATIONS_INVALID", error: MESSAGES.BAGRUT_OPERATIONS_INVALID });
     // Each student is one atomic save; a refused student does not stop the others, and is answered by name.
     const results = [];
+    const keys = scope.via === "subject" ? subjectQuestionnaires(rules.compiled, scope.subjectIds) : null;   // BGR36
     for (const item of students) {
       const studentId = String((item && item.studentId) || "");
       const ops = item && Array.isArray(item.ops) ? item.ops : [];
       try {
         if (!ops.every(op => op && SAVE_OPS.has(op.kind))) throw new RecordError(400, "BAGRUT_OPERATION_UNKNOWN");
+        if (keys && !subjectOpsAllowed(ops, keys)) throw new RecordError(403, "BAGRUT_NOT_YOUR_SUBJECT");
         if (!(await readScopeStudent(container, scope, studentId, deps))) { results.push({ studentId, ok: false, code: "BAGRUT_NOT_FOUND" }); continue; }
         const r = await saveStudent(container, ops, { ...ctx(studentId), expectedRev: item.expectedRev });
         results.push(r.ok ? { studentId, ok: true, rev: r.rev, changed: r.changed } : { studentId, ok: false, code: r.code, rev: r.rev });

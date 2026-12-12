@@ -31,7 +31,7 @@ const CONSOLE_ACCOUNT = /^t_[a-f0-9]{16}$/;
 const THIS_YEAR = new Date().getFullYear();
 
 type Issued = { name: string; code: string };
-type Pending = { kind: "homeroom"; cohortId: string; classId: string; label: string } | { kind: "coordinator"; cohortId: string; accountId: string; label: string } | { kind: "principal"; cohortId: string; accountId: string; label: string } | { kind: "reset"; accountId: string; label: string };
+type Pending = { kind: "homeroom"; cohortId: string; classId: string; label: string } | { kind: "coordinator"; cohortId: string; accountId: string; label: string } | { kind: "principal"; cohortId: string; accountId: string; label: string } | { kind: "subjectTeacher"; cohortId: string; accountId: string; label: string } | { kind: "reset"; accountId: string; label: string };
 
 export default function OwnerBagrut({ token, onSignedOut }: { token: string; onSignedOut: () => void }) {
   const [cohorts, setCohorts] = useState<BagrutCohort[] | null>(null);
@@ -93,6 +93,7 @@ export default function OwnerBagrut({ token, onSignedOut }: { token: string; onS
     setPending(null);
     if (p.kind === "homeroom") void send(() => ownerBagrutApi.removeHomeroom(token, p.cohortId, p.classId), () => { setNotice("أُزيل الصف من الطبقة. علامات طلابه محفوظة."); reload(); });
     else if (p.kind === "coordinator") void send(() => ownerBagrutApi.removeCoordinator(token, p.cohortId, p.accountId), () => { setNotice("أُزيل المركّز من الطبقة."); reload(); });
+    else if (p.kind === "subjectTeacher") void send(() => ownerBagrutApi.removeSubjectTeacher(token, p.cohortId, p.accountId), () => { setNotice("أُزيل معلّم المادة من الطبقة."); reload(); });
     else if (p.kind === "principal") void send(() => ownerBagrutApi.removePrincipal(token, p.cohortId, p.accountId), () => { setNotice("أُزيل المدير من الطبقة."); reload(); });
     else void send(() => ownerBagrutApi.resetMfa(token, p.accountId), d => { setIssued({ name: p.label, code: d.enrolmentCode }); reload(); });
   }
@@ -131,6 +132,7 @@ export default function OwnerBagrut({ token, onSignedOut }: { token: string; onS
           <p>{pending.kind === "homeroom" ? "إزالة «" + pending.label + "» من الطبقة: لن يرى مربّيه طلابه في «بجروتي+» بعدها. علامات الطلاب تبقى محفوظة."
             : pending.kind === "coordinator" ? "إزالة " + pending.label + " من مركّزي الطبقة: لن يرى علاماتها بعدها."
             : pending.kind === "principal" ? "إزالة " + pending.label + " من مديري الطبقة: لن يرى أعدادها بعدها."
+            : pending.kind === "subjectTeacher" ? "إزالة " + pending.label + " من معلّمي المواد في الطبقة: لن يرى علامات مواده فيها بعدها."
             : "إعادة ضبط التحقق بخطوتين لـ" + pending.label + ": يتوقف تطبيقه الحالي ورموز الاسترداد فورًا، ويصدر رمز تسجيل جديد."}</p>
           <div className="eb-owner-actions">
             <button type="button" className="eb-owner-secondary eb-owner-danger" disabled={busy} onClick={confirmPending}>تأكيد</button>
@@ -189,6 +191,10 @@ export default function OwnerBagrut({ token, onSignedOut }: { token: string; onS
                 if (d.enrolmentCode) setIssued({ name, code: d.enrolmentCode }); else setNotice("أُضيف المدير. حسابه مسجَّل في التحقق بخطوتين من قبل.");
                 reload();
               })}
+              onAddSubjectTeacher={(accountId, subjectIds, name) => send(() => ownerBagrutApi.addSubjectTeacher(token, c.cohortId, accountId, subjectIds), d => {
+                if (d.enrolmentCode) setIssued({ name, code: d.enrolmentCode }); else setNotice("حُفظ معلّم المادة وموادّه. حسابه مسجَّل في التحقق بخطوتين من قبل.");
+                reload();
+              })}
               onArchive={archived => send(() => (archived ? ownerBagrutApi.archive(token, c.cohortId) : ownerBagrutApi.unarchive(token, c.cohortId)), () => {
                 setNotice(archived ? "أُرشفت الطبقة: تُقرأ كما هي، ولا يعدّل فيها أي معلّم. لم يُحذف شيء." : "أُعيدت الطبقة إلى النشاط.");
                 reload();
@@ -201,10 +207,10 @@ export default function OwnerBagrut({ token, onSignedOut }: { token: string; onS
   );
 }
 
-function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSignedOut, onRename, onAddHomeroom, onAddCoordinator, onAddPrincipal, onArchive, onAsk, onDelete }: {
+function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSignedOut, onRename, onAddHomeroom, onAddCoordinator, onAddPrincipal, onAddSubjectTeacher, onArchive, onAsk, onDelete }: {
   cohort: BagrutCohort; token: string; teachers: ManagedTeacher[]; busy: boolean; school: string; teacherName: (accountId: string) => string; onSignedOut: () => void;
   onRename: (name: string) => void; onAddHomeroom: (classId: string) => void; onAddCoordinator: (accountId: string, name: string) => void;
-  onAddPrincipal: (accountId: string, name: string) => void; onAsk: (p: Pending) => void;
+  onAddPrincipal: (accountId: string, name: string) => void; onAddSubjectTeacher: (accountId: string, subjectIds: string[], name: string) => void; onAsk: (p: Pending) => void;
   onArchive: (archived: boolean) => void; onDelete: (confirmLabel: string) => void;
 }) {
   const [deleting, setDeleting] = useState(false);
@@ -217,6 +223,8 @@ function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSign
   const [classId, setClassId] = useState("");
   const [coordinator, setCoordinator] = useState("");
   const [principal, setPrincipal] = useState("");
+  const [subjectTeacher, setSubjectTeacher] = useState("");
+  const [chosen, setChosen] = useState<string[]>([]);
 
   // The classes of the chosen teacher (the owner picks the teacher first: a homeroom class is a class of a console teacher).
   useEffect(() => {
@@ -236,7 +244,10 @@ function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSign
   const who = "«" + cohort.label + "»";
   const principals = cohort.principals || [];   // BGR35
   const principalCandidates = teachers.filter(t => !principals.some(c => c.accountId === t.accountId));
-  const empty = cohort.homerooms.length === 0 && cohort.coordinators.length === 0 && principals.length === 0;
+  const subjectTeachers = cohort.subjectTeachers || [];   // BGR36
+  const layerSubjects = cohort.subjects || [];
+  const subjectName = (id: string) => layerSubjects.find(s => s.subjectId === id)?.label || id;
+  const empty = cohort.homerooms.length === 0 && cohort.coordinators.length === 0 && principals.length === 0 && subjectTeachers.length === 0;
   // BGR30 — the server refuses every write to an archived layer; the card only reflects it (no «add» form, the restore button).
   const archived = cohort.status === "archived";
 
@@ -265,7 +276,7 @@ function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSign
           {!deleting && <button type="button" className="eb-owner-secondary eb-owner-danger" disabled={busy || !empty} onClick={() => { setTyped(""); setDeleting(true); }} aria-label={"حذف الطبقة " + who}>حذف الطبقة</button>}
         </div>
       )}
-      {!empty && !deleting && <p className="eb-owner-hint">لحذف الطبقة أزل أولًا صفوفها التربوية ومركّزيها ومديريها.</p>}
+      {!empty && !deleting && <p className="eb-owner-hint">لحذف الطبقة أزل أولًا صفوفها التربوية ومركّزيها ومديريها ومعلّمي موادها.</p>}
       {deleting && empty && (
         <form className="eb-owner-confirm" aria-label={"تأكيد حذف " + who} onSubmit={e => { e.preventDefault(); if (!busy && typed.trim() === cohort.label) { onDelete(typed.trim()); setDeleting(false); } }}>
           <p>حذف {who} نهائيًّا: تُحذف علامات طلابها في «بجروتي+» وقواعدها وإعداداتها وملفات الاستيراد، ولا يمكن التراجع. يبقى سجلّ تغييرات العلامات وسجلّ التدقيق. الطلاب والصفوف والمعلّمون لا يتأثرون.</p>
@@ -361,6 +372,39 @@ function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSign
           <div className="auth-input"><select value={principal} onChange={e => setPrincipal(e.target.value)}><option value="">اختر الحساب</option>{principalCandidates.map(t => <option key={t.accountId} value={t.accountId}>{t.displayName}</option>)}</select></div>
         </label>
         <button type="submit" className="eb-owner-secondary" disabled={busy || !principal}>إضافة المدير</button>
+      </form>
+      )}
+
+      <h3 className="eb-owner-h3">معلّمو المواد</h3>
+      <p className="eb-owner-hint">يرى معلّم المادة ويُدخل علامات استمارات مواده فقط، لكل طلاب الطبقة، بعد التحقق بخطوتين. لا مسار ولا ملاحظات ولا حالة شهادة.</p>
+      {subjectTeachers.length > 0 && (
+        <ul className="eb-owner-bagrut-list" aria-label={"معلّمو المواد في " + who}>
+          {subjectTeachers.map(c => (
+            <li key={c.accountId}>
+              <span><bdi>{c.displayName || c.username || "حساب محذوف"}</bdi> — <bdi>{c.subjectIds.map(subjectName).join("، ")}</bdi> <span className={"eb-owner-status " + (c.enrolled ? "eb-owner-status--active" : "eb-owner-status--invited")}>{c.enrolled ? "التحقق بخطوتين مفعَّل" : "لم يسجّل التحقق بخطوتين بعد"}</span></span>
+              <span className="eb-owner-actions">
+                <button type="button" className="eb-owner-secondary" disabled={busy} onClick={() => onAsk({ kind: "reset", accountId: c.accountId, label: c.displayName || c.username })}
+                  aria-label={"إعادة ضبط التحقق بخطوتين لـ" + (c.displayName || c.username)}>إعادة ضبط التحقق بخطوتين</button>
+                <button type="button" className="eb-owner-secondary eb-owner-danger" disabled={busy} onClick={() => onAsk({ kind: "subjectTeacher", cohortId: cohort.cohortId, accountId: c.accountId, label: c.displayName || c.username })}
+                  aria-label={"إزالة معلّم المادة " + (c.displayName || c.username) + " من " + who}>إزالة</button>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {!archived && layerSubjects.length === 0 && <p className="eb-owner-hint">تُختار المواد من القواعد الفعّالة للطبقة: فعّلها أولًا.</p>}
+      {!archived && layerSubjects.length > 0 && (
+      <form className="eb-owner-actions" aria-label={"إضافة معلّم مادة إلى " + who} onSubmit={e => { e.preventDefault(); if (subjectTeacher && chosen.length && !busy) { onAddSubjectTeacher(subjectTeacher, chosen, teacherName(subjectTeacher)); setSubjectTeacher(""); setChosen([]); } }}>
+        <label className="auth-field"><span>معلّم المادة</span>
+          <div className="auth-input"><select value={subjectTeacher} onChange={e => setSubjectTeacher(e.target.value)}><option value="">اختر الحساب</option>{teachers.map(t => <option key={t.accountId} value={t.accountId}>{t.displayName}</option>)}</select></div>
+        </label>
+        <fieldset className="eb-owner-subjects"><legend>موادّه (حتى 10)</legend>
+          {layerSubjects.map(s => (
+            <label key={s.subjectId}><input type="checkbox" checked={chosen.includes(s.subjectId)} disabled={!chosen.includes(s.subjectId) && chosen.length >= 10}
+              onChange={e => setChosen(c => (e.target.checked ? [...c, s.subjectId] : c.filter(x => x !== s.subjectId)))} /> <bdi>{s.label}</bdi></label>
+          ))}
+        </fieldset>
+        <button type="submit" className="eb-owner-secondary" disabled={busy || !subjectTeacher || chosen.length === 0}>حفظ معلّم المادة</button>
       </form>
       )}
     </li>

@@ -203,7 +203,7 @@ describe("BGR9 the owner deletes an empty layer", () => {
     mount();
     let card = await screen.findByRole("listitem", { name: LABEL });
     expect(deleteButton(card).disabled).toBe(true);                                           // a homeroom remains
-    expect(card.textContent).toContain("لحذف الطبقة أزل أولًا صفوفها التربوية ومركّزيها ومديريها.");
+    expect(card.textContent).toContain("لحذف الطبقة أزل أولًا صفوفها التربوية ومركّزيها ومديريها ومعلّمي موادها.");
     await fx.own(p, "remove-homeroom", { cohortId, classId: "cA" });
     cleanup();
     mount();

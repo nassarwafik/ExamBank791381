@@ -12,6 +12,7 @@ import BagrutReports from "./BagrutReports";
 import BagrutRules from "./BagrutRules";
 import { SecondFactorGate } from "./BagrutSecondFactor";
 import BagrutStudentCard from "./BagrutStudentCard";
+import BagrutSubjectSheet from "./BagrutSubjectSheet";
 import BagrutSummary from "./BagrutSummary";
 import type { Drafts } from "./bagrutView";
 import { clearBagrutRoute, readBagrutRoute, writeBagrutRoute, type BagrutRoute } from "./bagrutRoute";
@@ -29,6 +30,7 @@ import "./bagrut.css";
  *   the coordinator        لوحة الطبقة · الصفوف والعلامات · التقارير · آخر التغييرات · القواعد والمواعيد · الاستيراد من Excel
  *   the homeroom teacher   جدول الصف · متابعة الصف · تقارير الصف · آخر التغييرات · القواعد والمواعيد (قراءة)
  *   the principal (BGR35)  ملخّص الطبقة — counts only, after his second factor; no student, no grade, no tab (BagrutSummary.tsx)
+ *   a subject teacher (BGR36) علامات موادي — his subjects' grades of every student, after his second factor (BagrutSubjectSheet.tsx)
  * (BGR7: «التقارير» — the report, its print and its Excel file, the students' own cards for print; BagrutReports.tsx.)
  *
  * The records are read once per scope and again after every save; results come from the server, and the tables compute what they
@@ -38,11 +40,12 @@ type Door = BagrutScopeRef & { id: string; label: string; needsFactor: boolean; 
 const doorsOf = (entries: BagrutEntry[]): Door[] => entries.flatMap(e => [
   ...(e.layer ? [{ id: e.cohortId + "|layer", cohortId: e.cohortId, scope: "layer" as const, label: e.label + " — الطبقة كلها" + (e.archived ? " (مؤرشفة)" : ""), needsFactor: !e.layer.steppedUp, archived: Boolean(e.archived) }] : []),
   ...(e.principal ? [{ id: e.cohortId + "|summary", cohortId: e.cohortId, scope: "principal" as const, label: e.label + " — ملخّص الطبقة (أعداد فقط)" + (e.archived ? " (مؤرشفة)" : ""), needsFactor: !e.principal.steppedUp, archived: Boolean(e.archived) }] : []),
+  ...(e.subjects ? [{ id: e.cohortId + "|subject", cohortId: e.cohortId, scope: "subject" as const, label: e.label + " — علامات موادي" + (e.archived ? " (مؤرشفة)" : ""), needsFactor: !e.subjects.steppedUp, archived: Boolean(e.archived) }] : []),
   ...e.homerooms.map(h => ({ id: e.cohortId + "|" + h.classId, cohortId: e.cohortId, scope: "homeroom" as const, classId: h.classId, label: h.name + " — صفي التربوي (" + e.label + ")" + (e.archived ? " (مؤرشفة)" : ""), needsFactor: false, archived: Boolean(e.archived) }))
 ]);
 
 /** The door a route names (`cohortId|layer` or `cohortId|classId`), or "" — only ever matched against the doors the server listed. */
-const routeDoor = (r: BagrutRoute | null) => (r && !("module" in r) ? r.cohortId + "|" + (r.scope === "layer" ? "layer" : r.scope === "principal" ? "summary" : r.classId || "") : "");
+const routeDoor = (r: BagrutRoute | null) => (r && !("module" in r) ? r.cohortId + "|" + (r.scope === "layer" ? "layer" : r.scope === "principal" ? "summary" : r.scope === "subject" ? "subject" : r.classId || "") : "");
 const routeTab = (r: BagrutRoute | null) => (r && !("module" in r) && r.tab ? r.tab : "");
 const routeStudent = (r: BagrutRoute | null) => (r && !("module" in r) && r.studentId ? r.studentId : "");
 
@@ -102,7 +105,7 @@ export default function BagrutPage({ token }: { token: string }) {
   const waiting = useRef<Array<() => void>>([]);
   useEffect(() => {
     const arrived = () => { const told = waiting.current; waiting.current = []; told.forEach(tell => tell()); };
-    if (!cohortId || gated || scope === "principal") { arrived(); return; }   // BGR35: the principal reads no roster and no rules
+    if (!cohortId || gated || scope === "principal" || scope === "subject") { arrived(); return; }   // BGR35/36: their own screens read their own answers
     let live = true;
     Promise.all([bagrutApi.roster(token, scopeRef), bagrutApi.rules(token, scopeRef)]).then(([r, v]) => { if (live) { noteSeen(r); setRoster(r); setRules(v); setError(""); arrived(); } }, e => {
       if (!live) return;
@@ -150,7 +153,7 @@ export default function BagrutPage({ token }: { token: string }) {
   }
 
   if (unavailable || (entries && doors.length === 0)) {
-    return <div className="eb-bg-state" role="status"><h2>«بجروتي+» غير مفعَّل لحسابك</h2><p>يفتحه مالك المنصة لمركّز الطبقة ولمربّي الصف التربوي ولمدير الطبقة. إن كنت أحدهم فتواصل مع إدارة المنصة.</p></div>;
+    return <div className="eb-bg-state" role="status"><h2>«بجروتي+» غير مفعَّل لحسابك</h2><p>يفتحه مالك المنصة لمركّز الطبقة ولمربّي الصف التربوي ولمدير الطبقة ولمعلّم المادة. إن كنت أحدهم فتواصل مع إدارة المنصة.</p></div>;
   }
   if (error && !roster) return <div className="eb-bg-state" role="alert"><p>{error}</p><button type="button" className="eb-button" onClick={() => { setError(""); setEntriesNonce(n => n + 1); void reload(); }}>إعادة المحاولة</button></div>;
   if (!entries || !door) return <p className="eb-muted" role="status">جارٍ التحميل...</p>;
@@ -170,6 +173,16 @@ export default function BagrutPage({ token }: { token: string }) {
         {picker}
         {door.archived && <p className="eb-bg-warning" role="status">هذه الطبقة مؤرشفة.</p>}
         <BagrutSummary key={door.cohortId} token={token} cohortId={door.cohortId} archived={door.archived} onFactorNeeded={factorRanOut} />
+        {confirmDialog}
+      </div>
+    );
+  }
+  if (door.scope === "subject") {
+    return (
+      <div className="eb-bg-page">
+        {picker}
+        {door.archived && <p className="eb-bg-warning" role="status">هذه الطبقة مؤرشفة: لا تُحفظ فيها علامات.</p>}
+        <BagrutSubjectSheet key={door.cohortId} token={token} cohortId={door.cohortId} archived={door.archived} onFactorNeeded={factorRanOut} />
         {confirmDialog}
       </div>
     );

@@ -22,14 +22,14 @@ export const MUTANTS = [
   one(5, "the principal gets the whole report", REPORTS, "summary: summaryOf(report) });", "summary: report });"),
   one(6, "the counts carry the students", "api/src/lib/bagrut/report.js", "    passMark: report.passMark, today: report.today,\n    totals:", "    passMark: report.passMark, today: report.today, students: report.students,\n    totals:"),
   one(7, "one class or the cards are given to him", REPORTS, "    if (principal && (onlyClass || cards)) return NOT_FOUND();\n", ""),
-  one(8, "a principals list is trusted however it is", "api/src/lib/bagrut/cohorts.js", "  return principals.every(isCoordinatorAccountId) && new Set(principals).size === principals.length;", "  return true;"),
+  one(8, "a principals list is trusted however it is", "api/src/lib/bagrut/cohorts.js", "    if (!principals.every(isCoordinatorAccountId) || new Set(principals).size !== principals.length) return false;\n", ""),
   one(9, "no bound on the principals", OWNER, "listed.length >= MAX_PRINCIPALS) return", "false) return"),
-  one(10, "an archived layer takes a principal", OWNER, " || action === \"add-coordinator\" || action === \"add-principal\") && cohort.status", " || action === \"add-coordinator\") && cohort.status"),
+  one(10, "an archived layer takes a principal", OWNER, " || action === \"add-principal\" || action === \"add-subject-teacher\") && cohort.status", " || action === \"add-subject-teacher\") && cohort.status"),
   { id: "BGR35-M11", what: "a layer with a principal is deleted", edits: [
-    { file: OWNER, find: "cohort.coordinators.length || principalsOf(cohort).length)) return NOT_EMPTY();", replace: "cohort.coordinators.length)) return NOT_EMPTY();" },
-    { file: "api/src/lib/bagrut/cohort-delete.js", find: "current.coordinators.length || principalsOf(current).length)", replace: "current.coordinators.length)" }] },
+    { file: OWNER, find: "cohort.coordinators.length || principalsOf(cohort).length ||", replace: "cohort.coordinators.length ||" },
+    { file: "api/src/lib/bagrut/cohort-delete.js", find: "current.coordinators.length || principalsOf(current).length ||", replace: "current.coordinators.length ||" }] },
   one(12, "removal keeps him", OWNER, "principals: principalsOf(c).filter(x => x.accountId !== accountId), updatedAt", "principals: principalsOf(c), updatedAt"),
-  one(13, "his page reads the roster and the rules", "src/bagrutScreens/BagrutPage.tsx", "if (!cohortId || gated || scope === \"principal\") {", "if (!cohortId || gated) {"),
+  one(13, "his page reads the roster and the rules", "src/bagrutScreens/BagrutPage.tsx", "if (!cohortId || gated || scope === \"principal\" || scope === \"subject\") {", "if (!cohortId || gated || scope === \"subject\") {"),
   one(14, "his route takes a tab or a card", "src/bagrutScreens/bagrutRoute.ts", "parts.length === 2 ? { cohortId, scope: \"principal\" } : null", "{ cohortId, scope: \"principal\" }"),
   one(15, "his trend offers the snapshot", "src/bagrutScreens/BagrutTrend.tsx", "{layer && !archived && <button", "{wholeLayer && !archived && <button")
 ];

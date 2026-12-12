@@ -7,11 +7,11 @@ import type { Attempt, CertificateReason, CertificateStatus, GradeStatus, Manual
 import type { Finding, FinalDifference, WorkbookGrid } from "../bagrut/import/workbook";
 import type { SbCount, SbLabels, SbReason, SbRequired, StudentBagrutCard } from "../student/studentBagrutView";
 
-export type BagrutScopeKind = "layer" | "homeroom" | "principal";
+export type BagrutScopeKind = "layer" | "homeroom" | "principal" | "subject";
 /** What a request is asked for: a whole layer (its coordinator), one homeroom class (its teacher), or (BGR35) a layer's counts only
  *  (its principal — the server answers that one on the reports route only, and a 404 everywhere else). */
 export type BagrutScopeRef = { cohortId: string; scope: BagrutScopeKind; classId?: string };
-export type BagrutEntry = { cohortId: string; label: string; graduationYear: number; archived?: boolean; layer: { steppedUp: boolean } | null; principal?: { steppedUp: boolean }; homerooms: { classId: string; name: string }[] };
+export type BagrutEntry = { cohortId: string; label: string; graduationYear: number; archived?: boolean; layer: { steppedUp: boolean } | null; principal?: { steppedUp: boolean }; subjects?: { subjectIds: string[]; steppedUp: boolean }; homerooms: { classId: string; name: string }[] };
 
 export type BagrutAttempt = Attempt & { source?: string; enteredAt?: string; enteredBy?: string };
 export type BagrutPlan = { trackId: string | null; subjects: string[]; schoolItemsDone: string[] };
@@ -116,6 +116,14 @@ export type BagrutSummary = {
   subjects: { subjectId: string; labels: SbLabels; units: number | null; taking: number; byStanding: Record<string, number> }[];
 };
 export type BagrutSummaryAnswer = { ok: true; via: "principal"; ruleSetId: string | null; cohort: { cohortId: string; label: string; graduationYear: number }; summary: BagrutSummary | null };
+/** BGR36 — a subject teacher's sheet: every student of the layer, the grades of HIS subjects' questionnaires only. */
+export type BagrutSubjectStudent = { userId: string; displayName: string; classId: string; record: { rev: number; grades: Record<string, BagrutAttempt[]> } };
+export type BagrutSubjectSheet = {
+  ok: true; via: "subject"; ruleSetId: string | null; cohort: { cohortId: string; label: string; graduationYear: number };
+  subjects: { subjectId: string; labels: SbLabels; units: number | null }[];
+  questionnaires: { key: string; labels: SbLabels; codes: string[] }[];
+  homerooms: { classId: string; name: string; students: BagrutSubjectStudent[] }[];
+};
 export type BagrutReportAnswer = { ok: true; via: BagrutScopeKind | "owner"; ruleSetId: string | null; cohort: { cohortId: string; label: string; graduationYear: number }; report: BagrutReport | null };
 
 const query = (ref: BagrutScopeRef, extra: Record<string, string> = {}) =>
@@ -180,6 +188,9 @@ export const bagrutApi = {
     teacherFetchJson<BagrutReportAnswer>(token, "/api/bagrut-reports" + query(ref, { ...(extra.onlyClass ? { onlyClass: extra.onlyClass } : {}), ...(extra.cards ? { cards: "1" } : {}) }), {}, "تعذّر تحميل التقرير."),
   /** The layer coordinator's export with the identity numbers: a second factor of the last ten minutes, recorded by the server. */
   exportReport: (token: string, cohortId: string) => teacherFetchJson<BagrutReportAnswer>(token, "/api/bagrut-reports/export", post({ cohortId }), "تعذّر تصدير التقرير."),
+  /** BGR36 — a subject teacher's sheet (his subjects' grades only). */
+  subjectSheet: (token: string, cohortId: string) =>
+    teacherFetchJson<BagrutSubjectSheet>(token, "/api/bagrut-records" + query({ cohortId, scope: "subject" }), {}, "تعذّر تحميل علامات موادك."),
   /** BGR35 — the principal's counts of a layer. */
   summary: (token: string, cohortId: string) =>
     teacherFetchJson<BagrutSummaryAnswer>(token, "/api/bagrut-reports" + query({ cohortId, scope: "principal" }), {}, "تعذّر تحميل ملخّص الطبقة."),

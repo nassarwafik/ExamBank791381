@@ -17,7 +17,7 @@ const campaigns = readdirSync(root + "scripts").filter(f => /^mutate-bgr\d+\.mjs
 
 describe("BGR27 the mutation campaigns run in CI", () => {
   it("every campaign on the shared runner is a job of the matrix, and only those", () => {
-    expect(campaigns).toEqual(["bgr21", "bgr22", "bgr23", "bgr24", "bgr25", "bgr26", "bgr29", "bgr30", "bgr31", "bgr33", "bgr34", "bgr35"]);
+    expect(campaigns).toEqual(["bgr21", "bgr22", "bgr23", "bgr24", "bgr25", "bgr26", "bgr29", "bgr30", "bgr31", "bgr33", "bgr34", "bgr35", "bgr36"]);
     const matrix = (mutation.match(/campaign: \[([^\]]+)\]/) || [])[1].split(",").map(s => s.trim()).sort();
     expect(matrix).toEqual(campaigns);
     expect(mutation).toContain("run: node scripts/mutate-${{ matrix.campaign }}.mjs");
@@ -34,6 +34,15 @@ describe("BGR27 the mutation campaigns run in CI", () => {
       for (const t of tests) expect(covered(mutation, t), c + " runs " + t).toBe(true);
     }
     for (const f of ["scripts/lib/bagrut-mutation-runner.mjs", ".github/workflows/bagrut-mutation-bgr27.yml"]) expect(covered(mutation, f), f).toBe(true);
+  });
+
+  // BGR36 (design record §50.6): a mutant whose text no longer occurs once is a campaign that cannot run — found here, by `npm test`,
+  // before CI runs the campaign (a change to a guarded file must move the mutant with it, never drop it).
+  it("every mutant of every campaign still finds its text exactly once", async () => {
+    for (const c of campaigns) {
+      const { MUTANTS } = await import(pathToFileURL(root + "scripts/mutate-" + c + ".mjs").href);
+      for (const m of MUTANTS) for (const e of m.edits) expect([m.id, e.file, read(e.file).split(e.find).length - 1]).toEqual([m.id, e.file, 1]);
+    }
   });
 
   it("the ledger is uploaded even on failure, and the tree is checked after the run", () => {

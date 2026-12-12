@@ -22,7 +22,7 @@ export const MUTANTS = [
   one(4, "a class that cannot be read is skipped instead of failing the answer", LIB,
     "const classroom = await dl(container, CLASS_PREFIX + classId + \".json\");\n    return ownsClassroom", "const classroom = await dl(container, CLASS_PREFIX + classId + \".json\").catch(() => null);\n    return ownsClassroom"),
   one(5, "the measure counts the cohorts as homerooms", LIB, "measure: { cohorts: cohorts.length, homerooms: checks.length }", "measure: { cohorts: cohorts.length, homerooms: cohorts.length }"),
-  one(6, "the second factor's state is never read for a coordinator", LIB, "const mfa = cohorts.some(cohort => isCoordinatorOf(cohort, account)) ? await readTeacherMfa(container, account, deps) : null;", "const mfa = null;")
+  one(6, "the second factor's state is never read for a coordinator", LIB, "const mfa = cohorts.some(cohort => isCoordinatorOf(cohort, account) || isPrincipalOf(cohort, account) || subjectTeacherOf(cohort, account)) ? await readTeacherMfa(container, account, deps) : null;", "const mfa = null;")
 ];
 
 if (isMain(import.meta.url)) runCampaign({ name: "bgr25", title: "BGR25 first screen", tests: TESTS, mutants: MUTANTS });

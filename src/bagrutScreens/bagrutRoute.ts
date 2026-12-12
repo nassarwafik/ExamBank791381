@@ -6,6 +6,7 @@
 //   #/bagrut/<cohortId>/layer[/<tab>[/student/<studentId>]]         the coordinator's layer
 //   #/bagrut/<cohortId>/class/<classId>[/<tab>[/student/<studentId>]] a homeroom class
 //   #/bagrut/<cohortId>/summary                                     BGR35 — the principal's counts of a layer (no tab, no card)
+//   #/bagrut/<cohortId>/subject                                     BGR36 — a subject teacher's sheet (no tab, no card)
 //
 // THE URL GRANTS NOTHING. It only says which of the doors the SERVER listed to open (a scope it did not list falls back to the first
 // one), which of the page's own tabs to show (an unknown tab is the first tab), and which student's card to ask for — the card is the
@@ -13,7 +14,7 @@
 // no identity number is ever written: internal ids only.
 
 export type BagrutTab = "dashboard" | "table" | "reports" | "changes" | "rules" | "import";
-type RouteScope = "layer" | "homeroom" | "principal";
+type RouteScope = "layer" | "homeroom" | "principal" | "subject";
 export type BagrutRoute = { cohortId: string; scope: RouteScope; classId?: string; tab?: BagrutTab; studentId?: string } | { module: true };
 
 const PREFIX = "#/bagrut";
@@ -29,6 +30,7 @@ export function parseBagrutRoute(hash: string): BagrutRoute | null {
   const [cohortId, kind] = parts;
   if (!COHORT.test(cohortId)) return null;
   if (kind === "summary") return parts.length === 2 ? { cohortId, scope: "principal" } : null;
+  if (kind === "subject") return parts.length === 2 ? { cohortId, scope: "subject" } : null;
   let rest: string[], base: { cohortId: string; scope: RouteScope; classId?: string };
   if (kind === "layer") { base = { cohortId, scope: "layer" }; rest = parts.slice(2); }
   else if (kind === "class" && ID.test(parts[2] || "")) { base = { cohortId, scope: "homeroom", classId: parts[2] }; rest = parts.slice(3); }
@@ -44,6 +46,7 @@ export function parseBagrutRoute(hash: string): BagrutRoute | null {
 export function formatBagrutRoute(route: { cohortId: string; scope: RouteScope; classId?: string; tab?: string; studentId?: string }): string {
   if (!COHORT.test(route.cohortId)) return PREFIX;
   if (route.scope === "principal") return PREFIX + "/" + route.cohortId + "/summary";
+  if (route.scope === "subject") return PREFIX + "/" + route.cohortId + "/subject";
   const base = PREFIX + "/" + route.cohortId + (route.scope === "layer" ? "/layer" : route.classId && ID.test(route.classId) ? "/class/" + encodeURIComponent(route.classId) : "");
   if (route.scope !== "layer" && !(route.classId && ID.test(route.classId))) return PREFIX;
   if (!route.tab || !(TABS as readonly string[]).includes(route.tab)) return base;

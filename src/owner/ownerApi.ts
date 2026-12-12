@@ -464,7 +464,7 @@ export const ownerDashboardApi = {
 // The owner sets the module up; BGR7: the owner READS a layer's report on request (owner decision 3), never edits. An enrolment code is answered ONCE (null: the account is already enrolled).
 export type BagrutCohortHomeroom = { classId: string; name: string; teacherId: string; missing: boolean };
 export type BagrutCohortCoordinator = { accountId: string; username: string; displayName: string; enrolled: boolean };
-export type BagrutCohort = { cohortId: string; label: string; graduationYear: number; schoolId: string | null; status?: "active" | "archived"; archivedAt?: string | null; homerooms: BagrutCohortHomeroom[]; coordinators: BagrutCohortCoordinator[]; principals?: BagrutCohortCoordinator[] };
+export type BagrutCohort = { cohortId: string; label: string; graduationYear: number; schoolId: string | null; status?: "active" | "archived"; archivedAt?: string | null; homerooms: BagrutCohortHomeroom[]; coordinators: BagrutCohortCoordinator[]; principals?: BagrutCohortCoordinator[]; subjectTeachers?: (BagrutCohortCoordinator & { subjectIds: string[] })[]; subjects?: { subjectId: string; label: string }[] };
 /** BGR9 — a layer whose deletion started and did not finish: hidden from every reader until the owner finishes it. */
 export type BagrutUnfinishedDeletion = { cohortId: string; label: string; graduationYear: number };
 export type BagrutArchiveResult = { ok: true; cohortId: string; status: "active" | "archived"; changed: boolean };
@@ -481,6 +481,9 @@ export const ownerBagrutApi = {
   // BGR35 — a principal reads the layer's counts only (no student, no grade), with his own second factor (a one-time enrolment code).
   addPrincipal: (token: string, cohortId: string, accountId: string) => bagrutPost<{ ok: true; enrolmentCode: string | null }>(token, "add-principal", { cohortId, accountId }),
   removePrincipal: (token: string, cohortId: string, accountId: string) => bagrutPost<{ ok: true }>(token, "remove-principal", { cohortId, accountId }),
+  // BGR36 — a subject teacher reads and enters the grades of his subjects' questionnaires only (the subjects of the layer's active rules).
+  addSubjectTeacher: (token: string, cohortId: string, accountId: string, subjectIds: string[]) => bagrutPost<{ ok: true; enrolmentCode: string | null }>(token, "add-subject-teacher", { cohortId, accountId, subjectIds }),
+  removeSubjectTeacher: (token: string, cohortId: string, accountId: string) => bagrutPost<{ ok: true }>(token, "remove-subject-teacher", { cohortId, accountId }),
   resetMfa: (token: string, accountId: string) => bagrutPost<{ ok: true; enrolmentCode: string }>(token, "reset-mfa", { accountId }),
   // BGR30 — archives a layer that graduated (read as before, written by no teacher; nothing deleted), and restores it.
   archive: (token: string, cohortId: string) => bagrutPost<BagrutArchiveResult>(token, "archive", { cohortId }),

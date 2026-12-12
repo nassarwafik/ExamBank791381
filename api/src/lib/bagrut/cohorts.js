@@ -10,6 +10,8 @@ const { ACCOUNT_ID_RE } = require("../identity/teacher-token");
 //     homerooms:    [{ classId, addedAt, addedBy }],      // the cohort's homeroom classes — ordinary classes, owned by their teacher
 //     coordinators: [{ accountId, addedAt, addedBy }],    // console teacher accounts that may read the whole layer
 //     principals?:  [{ accountId, addedAt, addedBy }],    // BGR35: accounts that read the layer's COUNTS only (no student, no grade)
+//     subjectTeachers?: [{ accountId, subjectIds, addedAt, addedBy }],   // BGR36: accounts that read and enter the grades of THEIR
+//                                                         // subjects' questionnaires only, for every student of the layer
 //     status: "active" | "archived", createdAt, createdBy, updatedAt, archivedAt?, archivedBy? }
 //   BGR30: an ARCHIVED cohort (a layer that graduated) is read as before and written by nobody: every teacher write is refused
 //   (lib/bagrut/scope.js, `write`). Nothing is deleted. Only the owner archives and restores it (functions/owner-bagrut.js).
@@ -29,7 +31,7 @@ const COHORT_PREFIX = BAGRUT_PREFIX + "cohorts/";
 const HOMEROOM_PREFIX = BAGRUT_PREFIX + "homerooms/";
 const COHORT_ID_RE = /^bc_[a-f0-9]{16}$/;
 const COHORT_STATUSES = ["active", "archived"];
-const MAX_LABEL = 80, MAX_HOMEROOMS = 40, MAX_COORDINATORS = 10, MAX_PRINCIPALS = 5, MIN_YEAR = 2020, MAX_YEAR = 2100;
+const MAX_LABEL = 80, MAX_HOMEROOMS = 40, MAX_COORDINATORS = 10, MAX_PRINCIPALS = 5, MAX_SUBJECT_TEACHERS = 30, MAX_TEACHER_SUBJECTS = 10, MIN_YEAR = 2020, MAX_YEAR = 2100;
 
 const isCohortId = id => typeof id === "string" && COHORT_ID_RE.test(id);
 /** A coordinator is an account the Owner Console issued ("t_" + 16 hex): never the imported shared workspace, never a legacy id. */
@@ -50,10 +52,22 @@ function validCohort(doc, id) {
   if (!accounts.every(isCoordinatorAccountId) || new Set(accounts).size !== accounts.length) return false;
   // BGR35: the principals are optional (a cohort written before them has none); a list this code does not understand makes the whole
   // cohort unreadable — never «no principal» and never «any principal».
-  if (doc.principals === undefined) return true;
-  if (!Array.isArray(doc.principals) || doc.principals.length > MAX_PRINCIPALS) return false;
-  const principals = doc.principals.map(x => x && x.accountId);
-  return principals.every(isCoordinatorAccountId) && new Set(principals).size === principals.length;
+  if (doc.principals !== undefined) {
+    if (!Array.isArray(doc.principals) || doc.principals.length > MAX_PRINCIPALS) return false;
+    const principals = doc.principals.map(x => x && x.accountId);
+    if (!principals.every(isCoordinatorAccountId) || new Set(principals).size !== principals.length) return false;
+  }
+  // BGR36: the subject teachers, the same way — and each one's subjects a non-empty list of distinct ids.
+  if (doc.subjectTeachers === undefined) return true;
+  if (!Array.isArray(doc.subjectTeachers) || doc.subjectTeachers.length > MAX_SUBJECT_TEACHERS) return false;
+  const teachers = doc.subjectTeachers.map(x => x && x.accountId);
+  if (!teachers.every(isCoordinatorAccountId) || new Set(teachers).size !== teachers.length) return false;
+  return doc.subjectTeachers.every(x => validSubjectIds(x.subjectIds));
+}
+
+/** A subject teacher's subjects: 1 to 10 distinct safe ids (whether the active rules know them is asked where they are used). */
+function validSubjectIds(ids) {
+  return Array.isArray(ids) && ids.length >= 1 && ids.length <= MAX_TEACHER_SUBJECTS && ids.every(isSafeId) && new Set(ids).size === ids.length;
 }
 
 /** The cohort, or null when it does not exist or is not valid. A storage error propagates (the caller answers 503, never data). */
@@ -80,6 +94,9 @@ const isCoordinatorOf = (cohort, accountId) => isCoordinatorAccountId(accountId)
 /** BGR35: the layer's principals (read only, counts only). A cohort without the list has none. */
 const principalsOf = cohort => (Array.isArray(cohort.principals) ? cohort.principals : []);
 const isPrincipalOf = (cohort, accountId) => isCoordinatorAccountId(accountId) && principalsOf(cohort).some(c => c.accountId === accountId);
+/** BGR36: the layer's subject teachers; the entry of one account (its subjects), or null. */
+const subjectTeachersOf = cohort => (Array.isArray(cohort.subjectTeachers) ? cohort.subjectTeachers : []);
+const subjectTeacherOf = (cohort, accountId) => (isCoordinatorAccountId(accountId) && subjectTeachersOf(cohort).find(c => c.accountId === accountId)) || null;
 
 function mutateCohort(container, id, mutate) {
   return storage.mutateJsonWithRetry(container, cohortDocName(id), current => {
@@ -89,6 +106,6 @@ function mutateCohort(container, id, mutate) {
 }
 
 module.exports = {
-  COHORT_STATUSES, BAGRUT_PREFIX, COHORT_PREFIX, HOMEROOM_PREFIX, COHORT_ID_RE, MAX_HOMEROOMS, MAX_COORDINATORS, MAX_PRINCIPALS, isCohortId, isCoordinatorAccountId, cohortDocName,
-  homeroomPointerName, newCohortId, normalizeCohortLabel, validGraduationYear, validCohort, readCohort, listCohorts, isHomeroomOf, isCoordinatorOf, isPrincipalOf, principalsOf, mutateCohort
+  COHORT_STATUSES, BAGRUT_PREFIX, COHORT_PREFIX, HOMEROOM_PREFIX, COHORT_ID_RE, MAX_HOMEROOMS, MAX_COORDINATORS, MAX_PRINCIPALS, MAX_SUBJECT_TEACHERS, MAX_TEACHER_SUBJECTS, validSubjectIds, isCohortId, isCoordinatorAccountId, cohortDocName,
+  homeroomPointerName, newCohortId, normalizeCohortLabel, validGraduationYear, validCohort, readCohort, listCohorts, isHomeroomOf, isCoordinatorOf, isPrincipalOf, principalsOf, subjectTeachersOf, subjectTeacherOf, mutateCohort
 };
