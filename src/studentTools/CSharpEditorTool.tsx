@@ -316,8 +316,9 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
   };
   // V27a — a book example handed here: a COPY of its program (the book does not change), once undoable; the editor knows which example
   // it shows while it is the one opened (V27c starts the trace table's columns from it)
-  // CS-B1 — the program may come from a SIMULATOR of the book: it brings the input it was recorded with, and no `place` (a simulator is
-  // not a `code` block, so no columns are kept with it: neither «أعمدة الجدول لطلاب صفّي…» nor the teacher's columns)
+  // CS-B1 — the program may come from a SIMULATOR of the book: it brings the input it was recorded with.
+  // CS-B4 — and its `place` when it stands on a book's page (the server accepts such a block as a place of kept columns); a program
+  // handed without a place keeps no columns: neither «أعمدة الجدول لطلاب صفّي…» nor the teacher's columns
   const [example, setExample] = useState<{ source: string; place: BookExample | null } | null>(null);
   const [seenSeq, setSeenSeq] = useState(0);
   if (incoming && incoming.seq !== seenSeq) {

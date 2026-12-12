@@ -469,7 +469,7 @@ function renderBlock(block: ContentBlock, ctx: ActivityRenderContext): ReactNode
     case "animation":
     case "guided":
     case "interactive-diagram":
-      return <LearningActivityHost block={block} courseId={ctx.courseId} registry={ctx.registry} emit={ctx.emit} check={labCheckOf(block, ctx)} />;
+      return <LearningActivityHost block={block} courseId={ctx.courseId} registry={ctx.registry} emit={ctx.emit} check={labCheckOf(block, ctx)} pageId={ctx.pageId} />;
   }
 }
 

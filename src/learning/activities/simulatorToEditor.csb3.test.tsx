@@ -187,7 +187,7 @@ describe("CS-B3 — the tool bar", () => {
     expect(container.querySelectorAll("[data-testid='trace-to-editor']")).toHaveLength(1);
   });
 
-  it("a starter keeps no columns for a class (it is no code block of the book)", async () => {
+  it("a starter handed outside a book's page (no page id) keeps no columns for a class", async () => {
     render(<><Lab block={TREE} /><StudentToolDock studentTools={BOOK} csharpRunner={runner} csharpDraftKey="cs-draft-csb3b" labHandoff /></>);
     fireEvent.click(screen.getByRole("button", { name: NAME }));
     const ed = await editorOf();
