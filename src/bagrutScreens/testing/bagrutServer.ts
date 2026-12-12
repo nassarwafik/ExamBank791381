@@ -18,7 +18,7 @@ type Handler = (request: ApiRequest, deps: unknown) => Promise<Reply>;
 // and the tests share one in-memory platform. Every path is written out in full on purpose.
 export const fx = fixture;
 const nodeRequire = createRequire(import.meta.url);
-export const { totpAt } = nodeRequire("../../../api/src/lib/identity/totp.js") as { totpAt: (secret: Uint8Array, ms: number) => string };
+export const { totpAt, base32Decode } = nodeRequire("../../../api/src/lib/identity/totp.js") as { totpAt: (secret: Uint8Array, ms: number) => string; base32Decode: (text: string) => Uint8Array };
 type Route = { handler: Handler };
 const ROUTES: Record<string, Handler> = {
   "bagrut-scope": (nodeRequire("../../../api/src/functions/bagrut-scope.js") as Route).handler,

@@ -9,6 +9,7 @@ const { ACCOUNT_ID_RE } = require("../identity/teacher-token");
 //   { schemaVersion: 1, cohortId, label, graduationYear, schoolId (display only), ruleSetId: null,
 //     homerooms:    [{ classId, addedAt, addedBy }],      // the cohort's homeroom classes — ordinary classes, owned by their teacher
 //     coordinators: [{ accountId, addedAt, addedBy }],    // console teacher accounts that may read the whole layer
+//     principals?:  [{ accountId, addedAt, addedBy }],    // BGR35: accounts that read the layer's COUNTS only (no student, no grade)
 //     status: "active" | "archived", createdAt, createdBy, updatedAt, archivedAt?, archivedBy? }
 //   BGR30: an ARCHIVED cohort (a layer that graduated) is read as before and written by nobody: every teacher write is refused
 //   (lib/bagrut/scope.js, `write`). Nothing is deleted. Only the owner archives and restores it (functions/owner-bagrut.js).
@@ -28,7 +29,7 @@ const COHORT_PREFIX = BAGRUT_PREFIX + "cohorts/";
 const HOMEROOM_PREFIX = BAGRUT_PREFIX + "homerooms/";
 const COHORT_ID_RE = /^bc_[a-f0-9]{16}$/;
 const COHORT_STATUSES = ["active", "archived"];
-const MAX_LABEL = 80, MAX_HOMEROOMS = 40, MAX_COORDINATORS = 10, MIN_YEAR = 2020, MAX_YEAR = 2100;
+const MAX_LABEL = 80, MAX_HOMEROOMS = 40, MAX_COORDINATORS = 10, MAX_PRINCIPALS = 5, MIN_YEAR = 2020, MAX_YEAR = 2100;
 
 const isCohortId = id => typeof id === "string" && COHORT_ID_RE.test(id);
 /** A coordinator is an account the Owner Console issued ("t_" + 16 hex): never the imported shared workspace, never a legacy id. */
@@ -46,7 +47,13 @@ function validCohort(doc, id) {
   if (!Array.isArray(doc.homerooms) || !Array.isArray(doc.coordinators)) return false;
   const classes = doc.homerooms.map(h => h && h.classId), accounts = doc.coordinators.map(c => c && c.accountId);
   if (!classes.every(isSafeId) || new Set(classes).size !== classes.length) return false;
-  return accounts.every(isCoordinatorAccountId) && new Set(accounts).size === accounts.length;
+  if (!accounts.every(isCoordinatorAccountId) || new Set(accounts).size !== accounts.length) return false;
+  // BGR35: the principals are optional (a cohort written before them has none); a list this code does not understand makes the whole
+  // cohort unreadable — never «no principal» and never «any principal».
+  if (doc.principals === undefined) return true;
+  if (!Array.isArray(doc.principals) || doc.principals.length > MAX_PRINCIPALS) return false;
+  const principals = doc.principals.map(x => x && x.accountId);
+  return principals.every(isCoordinatorAccountId) && new Set(principals).size === principals.length;
 }
 
 /** The cohort, or null when it does not exist or is not valid. A storage error propagates (the caller answers 503, never data). */
@@ -70,6 +77,9 @@ async function isHomeroomOf(container, cohort, classId, deps = {}) {
 }
 
 const isCoordinatorOf = (cohort, accountId) => isCoordinatorAccountId(accountId) && cohort.coordinators.some(c => c.accountId === accountId);
+/** BGR35: the layer's principals (read only, counts only). A cohort without the list has none. */
+const principalsOf = cohort => (Array.isArray(cohort.principals) ? cohort.principals : []);
+const isPrincipalOf = (cohort, accountId) => isCoordinatorAccountId(accountId) && principalsOf(cohort).some(c => c.accountId === accountId);
 
 function mutateCohort(container, id, mutate) {
   return storage.mutateJsonWithRetry(container, cohortDocName(id), current => {
@@ -79,6 +89,6 @@ function mutateCohort(container, id, mutate) {
 }
 
 module.exports = {
-  COHORT_STATUSES, BAGRUT_PREFIX, COHORT_PREFIX, HOMEROOM_PREFIX, COHORT_ID_RE, MAX_HOMEROOMS, MAX_COORDINATORS, isCohortId, isCoordinatorAccountId, cohortDocName,
-  homeroomPointerName, newCohortId, normalizeCohortLabel, validGraduationYear, validCohort, readCohort, listCohorts, isHomeroomOf, isCoordinatorOf, mutateCohort
+  COHORT_STATUSES, BAGRUT_PREFIX, COHORT_PREFIX, HOMEROOM_PREFIX, COHORT_ID_RE, MAX_HOMEROOMS, MAX_COORDINATORS, MAX_PRINCIPALS, isCohortId, isCoordinatorAccountId, cohortDocName,
+  homeroomPointerName, newCohortId, normalizeCohortLabel, validGraduationYear, validCohort, readCohort, listCohorts, isHomeroomOf, isCoordinatorOf, isPrincipalOf, principalsOf, mutateCohort
 };

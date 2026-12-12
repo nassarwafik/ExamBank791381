@@ -7,8 +7,8 @@ const { downloadJsonOrNull, uploadJsonConditional, isConcurrencyConflict, delete
 const { isSafeId } = require("../lib/roster-input");
 const { isSchoolId, readSchool } = require("../lib/schools");
 const {
-  MAX_HOMEROOMS, MAX_COORDINATORS, isCohortId, isCoordinatorAccountId, cohortDocName, homeroomPointerName, newCohortId, normalizeCohortLabel,
-  validGraduationYear, readCohort, listCohorts, mutateCohort
+  MAX_HOMEROOMS, MAX_COORDINATORS, MAX_PRINCIPALS, isCohortId, isCoordinatorAccountId, cohortDocName, homeroomPointerName, newCohortId, normalizeCohortLabel,
+  validGraduationYear, readCohort, listCohorts, mutateCohort, principalsOf
 } = require("../lib/bagrut/cohorts");
 const { readTeacherMfa, isEnrolled, issueEnrolment } = require("../lib/identity/teacher-mfa");
 const { readScopeRoster, ownerCohortClasses } = require("../lib/bagrut/scope");
@@ -35,6 +35,9 @@ const { readCohortForDeletion, listUnfinishedDeletions, markDeleting, eraseCohor
 //   POST add-coordinator    { cohortId, accountId }       → { enrolmentCode | null } — the one-time code for the coordinator's second
 //                                                         factor, shown ONCE (null when that account is already enrolled)
 //   POST remove-coordinator { cohortId, accountId }
+//   POST add-principal      { cohortId, accountId }       BGR35 → { enrolmentCode | null } — a PRINCIPAL reads the layer's COUNTS only
+//                                                         (no student, name or grade), with his own second factor. At most 5
+//   POST remove-principal   { cohortId, accountId }
 //   POST reset-mfa          { accountId }                 → { enrolmentCode } — removes the account's factor, recovery codes and
 //                                                         step-ups and issues a new code (the recovery path)
 //   POST archive            { cohortId }                  BGR30 — the layer graduated: read as before, written by no teacher (409
@@ -55,7 +58,7 @@ const CLASS_PREFIX = "platform/classes/";
 const reply = (status, body, extra = {}) => ({ status, headers: { ...NO_STORE, ...extra }, jsonBody: body });
 const bad = (code, error) => reply(400, { ok: false, code, error });
 const COHORT_NOT_FOUND = () => reply(404, { ok: false, code: "BAGRUT_COHORT_NOT_FOUND", error: "الطبقة غير موجودة." });
-const NOT_EMPTY = () => reply(409, { ok: false, code: "BAGRUT_COHORT_NOT_EMPTY", error: "أزل الصفوف التربوية والمركّزين من الطبقة قبل حذفها." });
+const NOT_EMPTY = () => reply(409, { ok: false, code: "BAGRUT_COHORT_NOT_EMPTY", error: "أزل الصفوف التربوية والمركّزين والمديرين من الطبقة قبل حذفها." });
 
 async function handler(request, deps = {}, obs = null) {
   const nowMs = deps.now ? deps.now() : Date.now();
@@ -83,7 +86,12 @@ async function handler(request, deps = {}, obs = null) {
           const account = await readTeacherAccount(container, c.accountId);
           coordinators.push({ accountId: c.accountId, username: String((account && account.username) || ""), displayName: String((account && account.displayName) || ""), enrolled: isEnrolled(await readTeacherMfa(container, c.accountId)) });
         }
-        out.push({ cohortId: cohort.cohortId, label: cohort.label, graduationYear: cohort.graduationYear, schoolId: cohort.schoolId || null, status: cohort.status, archivedAt: cohort.archivedAt || null, homerooms, coordinators });
+        const principals = [];
+        for (const c of principalsOf(cohort)) {
+          const account = await readTeacherAccount(container, c.accountId);
+          principals.push({ accountId: c.accountId, username: String((account && account.username) || ""), displayName: String((account && account.displayName) || ""), enrolled: isEnrolled(await readTeacherMfa(container, c.accountId)) });
+        }
+        out.push({ cohortId: cohort.cohortId, label: cohort.label, graduationYear: cohort.graduationYear, schoolId: cohort.schoolId || null, status: cohort.status, archivedAt: cohort.archivedAt || null, homerooms, coordinators, principals });
       }
       return reply(200, { ok: true, cohorts: out, unfinished: await listUnfinishedDeletions(container) });
     }
@@ -143,7 +151,7 @@ async function handler(request, deps = {}, obs = null) {
       const found = await readCohortForDeletion(container, cohortId);
       if (!found) return COHORT_NOT_FOUND();
       const { cohort, deleting } = found;
-      if (!deleting && (cohort.homerooms.length || cohort.coordinators.length)) return NOT_EMPTY();
+      if (!deleting && (cohort.homerooms.length || cohort.coordinators.length || principalsOf(cohort).length)) return NOT_EMPTY();
       if (normalizeCohortLabel(body.confirmLabel) !== cohort.label) return bad("BAGRUT_CONFIRM_MISMATCH", "اكتب اسم الطبقة كما هو لتأكيد الحذف.");
       return await recordOwnerChange(container, { actor, action: "owner.bagrut.cohort-deleted", targetType: "bagrut-cohort", targetId: cohortId, targetLabel: cohort.label, details: { graduationYear: cohort.graduationYear, resumed: deleting } }, async () => {
         try { await markDeleting(container, cohortId, { iso, actor }); } catch (e) {
@@ -179,7 +187,7 @@ async function handler(request, deps = {}, obs = null) {
       }, { write });
     }
     // BGR30: an archived layer takes no new homeroom and no new coordinator (removing one stays possible).
-    if ((action === "add-homeroom" || action === "add-coordinator") && cohort.status !== "active") return reply(409, { ok: false, code: "BAGRUT_COHORT_ARCHIVED", error: "هذه الطبقة مؤرشفة: أعِدها إلى النشاط أولًا." });
+    if ((action === "add-homeroom" || action === "add-coordinator" || action === "add-principal") && cohort.status !== "active") return reply(409, { ok: false, code: "BAGRUT_COHORT_ARCHIVED", error: "هذه الطبقة مؤرشفة: أعِدها إلى النشاط أولًا." });
 
     if (action === "add-homeroom" || action === "remove-homeroom") {
       const classId = String(body.classId || "");
@@ -237,6 +245,31 @@ async function handler(request, deps = {}, obs = null) {
           return removed ? { ...c, coordinators: c.coordinators.filter(x => x.accountId !== accountId), updatedAt: iso } : c;
         });
         return { ...reply(200, { ok: true, cohortId, accountId }), ...(removed ? {} : { notApplied: "not-a-coordinator" }) };
+      }, { write });
+    }
+
+    if (action === "add-principal" || action === "remove-principal") {
+      // BGR35 — the principal: owner-assigned, recorded before it happens, his own second factor (the same enrolment as a coordinator's).
+      const accountId = String(body.accountId || "");
+      if (!isCoordinatorAccountId(accountId)) return bad("BAGRUT_ACCOUNT_INVALID", "معرّف الحساب غير صالح.");
+      const account = await readTeacherAccount(container, accountId);
+      if (action === "add-principal") {
+        if (!account) return reply(404, { ok: false, code: "TEACHER_NOT_FOUND", error: "حساب المعلم غير موجود." });
+        const listed = principalsOf(cohort);
+        if (!listed.some(c => c.accountId === accountId) && listed.length >= MAX_PRINCIPALS) return reply(409, { ok: false, code: "BAGRUT_TOO_MANY_PRINCIPALS", error: "بلغت الطبقة الحد الأقصى من المديرين." });
+        return await recordOwnerChange(container, event("principal-added", { details: { accountId, username: String(account.username || "") } }), async () => {
+          await mutateCohort(container, cohortId, c => (principalsOf(c).some(x => x.accountId === accountId) ? c : { ...c, principals: [...principalsOf(c), { accountId, addedAt: iso, addedBy: actor }], updatedAt: iso }));
+          const { code } = await issueEnrolment(container, accountId, nowMs);
+          return reply(200, { ok: true, cohortId, accountId, enrolmentCode: code });
+        }, { write });
+      }
+      return await recordOwnerChange(container, event("principal-removed", { details: { accountId, username: String((account && account.username) || "") } }), async () => {
+        let removed = false;
+        await mutateCohort(container, cohortId, c => {
+          removed = principalsOf(c).some(x => x.accountId === accountId);
+          return removed ? { ...c, principals: principalsOf(c).filter(x => x.accountId !== accountId), updatedAt: iso } : c;
+        });
+        return { ...reply(200, { ok: true, cohortId, accountId }), ...(removed ? {} : { notApplied: "not-a-principal" }) };
       }, { write });
     }
 

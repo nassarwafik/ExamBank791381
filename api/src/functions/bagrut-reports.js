@@ -8,7 +8,7 @@ const { resolveBagrutScope, readScopeRoster, NO_STORE } = require("../lib/bagrut
 const { SENSITIVE_WINDOW_MS } = require("../lib/identity/teacher-mfa");
 const { activeRules, readSettings, RulesError } = require("../lib/bagrut/rulesets");
 const { RecordError, readRosterRecords } = require("../lib/bagrut/records");
-const { scopeReport, logReportMeasure } = require("../lib/bagrut/report");
+const { scopeReport, summaryOf, logReportMeasure } = require("../lib/bagrut/report");
 const { schoolToday } = require("../lib/bagrut/clock");
 const { snapshotOf, saveSnapshot, readTrend } = require("../lib/bagrut/snapshots");
 
@@ -20,6 +20,10 @@ const { snapshotOf, saveSnapshot, readTrend } = require("../lib/bagrut/snapshots
 //                                                                  subject; the exams ahead. `onlyClass` narrows a layer to one of its
 //                                                                  classes; `cards` adds each student's own card (for printing — exactly
 //                                                                  what the student sees). No identity number.
+//   GET  ?cohortId=&scope=principal [&view=trend]                → BGR35 { summary } — a PRINCIPAL of the layer (owner-assigned, second
+//                                                                  factor): the counts only (lib/bagrut/report.js summaryOf) — no student,
+//                                                                  name or grade; `onlyClass` and `cards` are «not found». Only this
+//                                                                  reading asks the scope authority for `summary`; elsewhere it is a 404.
 //   GET  ?cohortId=&scope=…&view=trend                           → BGR31 { days, unreadable } — the layer's KEPT snapshots, oldest day first:
 //                                                                  counts by status, for the layer and per class. A homeroom teacher
 //                                                                  reads her class only (and a total of her class only).
@@ -68,8 +72,10 @@ async function handler(request, deps = {}, obs = null) {
       cards = q.get("cards") === "1";
       trend = q.get("view") === "trend";
     }
-    const scope = await resolveBagrutScope(auth.user, wanted, { container, nowMs, deps, ...(exporting ? { window: SENSITIVE_WINDOW_MS } : {}), write: snapshotting });
+    const scope = await resolveBagrutScope(auth.user, wanted, { container, nowMs, deps, ...(exporting ? { window: SENSITIVE_WINDOW_MS } : {}), write: snapshotting, summary: !exporting && !snapshotting });
     if (!scope.ok) return scope.response;
+    const principal = scope.via === "principal";   // BGR35: counts only, from here to the answer
+    if (principal && (onlyClass || cards)) return NOT_FOUND();
     // BGR31 — the trend: the scope's own classes only (a homeroom teacher never reads another class's numbers).
     if (trend) {
       if (onlyClass) return NOT_FOUND();
@@ -82,7 +88,7 @@ async function handler(request, deps = {}, obs = null) {
 
     const cohort = { cohortId, label: scope.cohort.label, graduationYear: scope.cohort.graduationYear };
     const rules = await activeRules(container, cohortId, deps);
-    if (!rules) return snapshotting ? reply(409, { ok: false, code: "BAGRUT_NO_RULESET", error: "لم تُفعَّل مجموعة قواعد لهذه الطبقة بعد." }) : reply(200, { ok: true, via: scope.via, ruleSetId: null, cohort, report: null });
+    if (!rules) return snapshotting ? reply(409, { ok: false, code: "BAGRUT_NO_RULESET", error: "لم تُفعَّل مجموعة قواعد لهذه الطبقة بعد." }) : reply(200, { ok: true, via: scope.via, ruleSetId: null, cohort, ...(principal ? { summary: null } : { report: null }) });
     if (exporting) {
       // Recorded before a student is read: who took the layer's identity numbers out, and when. No value in the event.
       try { await (deps.recordAuditEventStrict || recordAuditEventStrict)(container, { actor: scope.account, action: "bagrut.report.exported", targetType: "bagrut-cohort", targetId: cohortId, targetLabel: scope.cohort.label, details: { classes: scope.classIds.length, identity: true } }); }
@@ -97,6 +103,7 @@ async function handler(request, deps = {}, obs = null) {
       return reply(200, { ok: true, snapshot: { day: kept.day, takenAt: kept.takenAt, totals: kept.totals } });
     }
     logReportMeasure(obs, { via: scope.via, exported: exporting, cards: cards && !exporting, classes: read.classIds.length, report });
+    if (principal) return reply(200, { ok: true, via: scope.via, ruleSetId: rules.ruleSetId, cohort, summary: summaryOf(report) });
     return reply(200, { ok: true, via: scope.via, ruleSetId: rules.ruleSetId, cohort, report });
   } catch (e) {
     if (!(e instanceof RecordError) && !(e instanceof RulesError)) obs?.logError?.("bagrut.reports.error", e, { action });

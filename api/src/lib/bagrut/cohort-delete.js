@@ -1,5 +1,5 @@
 const storage = require("../platform-storage");
-const { COHORT_PREFIX, HOMEROOM_PREFIX, cohortDocName, isCohortId, validCohort } = require("./cohorts");
+const { COHORT_PREFIX, HOMEROOM_PREFIX, cohortDocName, isCohortId, validCohort, principalsOf } = require("./cohorts");
 const { dataPrefix, settingsName } = require("./rulesets");
 const { importsPrefix } = require("./import");
 
@@ -45,12 +45,12 @@ async function listUnfinishedDeletions(container) {
     .sort((a, b) => a.graduationYear - b.graduationYear || a.cohortId.localeCompare(b.cohortId));
 }
 
-/** Step 1 — refused (BAGRUT_COHORT_NOT_EMPTY) when a homeroom or a coordinator is listed; a cohort already marked stays marked. */
+/** Step 1 — refused (BAGRUT_COHORT_NOT_EMPTY) when a homeroom, a coordinator or (BGR35) a principal is listed; a cohort already marked stays marked. */
 async function markDeleting(container, id, { iso, actor }) {
   return storage.mutateJsonWithRetry(container, cohortDocName(id), current => {
     if (isDeletingCohort(current, id)) return current;
     if (!validCohort(current, id)) throw new CohortDeleteError("COHORT_NOT_FOUND");
-    if (current.homerooms.length || current.coordinators.length) throw new CohortDeleteError("BAGRUT_COHORT_NOT_EMPTY");
+    if (current.homerooms.length || current.coordinators.length || principalsOf(current).length) throw new CohortDeleteError("BAGRUT_COHORT_NOT_EMPTY");
     return { ...current, status: DELETING, deletingAt: iso, deletingBy: actor, updatedAt: iso };
   });
 }

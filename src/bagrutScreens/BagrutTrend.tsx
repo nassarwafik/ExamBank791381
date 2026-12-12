@@ -20,6 +20,7 @@ export default function BagrutTrend({ token, scopeRef, archived, run }: {
   const [nonce, setNonce] = useState(0);
   const [open, setOpen] = useState(false);
   const layer = scopeRef.scope === "layer";
+  const wholeLayer = layer || scopeRef.scope === "principal";   // BGR35: the principal reads the layer's counts (and keeps none)
 
   useEffect(() => {
     if (!open) return;
@@ -44,7 +45,7 @@ export default function BagrutTrend({ token, scopeRef, archived, run }: {
     <details className="eb-bg-section eb-bg-fold eb-bg-trend" open={open} onToggle={e => setOpen(e.currentTarget.open)}>
       <summary><h3 id="eb-bg-trend-title">الطبقة عبر الزمن</h3></summary>
       {open && <>
-      <p className="eb-muted">{layer ? "لقطات محفوظة لعدد الطلاب في كل حالة، يومًا بيوم. أعداد فقط: لا أسماء ولا علامات." : "عدد طلاب صفك في كل حالة، في الأيام التي حفظ فيها مركّز الطبقة لقطة."}</p>
+      <p className="eb-muted">{wholeLayer ? "لقطات محفوظة لعدد الطلاب في كل حالة، يومًا بيوم. أعداد فقط: لا أسماء ولا علامات." : "عدد طلاب صفك في كل حالة، في الأيام التي حفظ فيها مركّز الطبقة لقطة."}</p>
       {layer && !archived && <button type="button" className="eb-button is-small" disabled={busy} onClick={() => void keep()}>احفظ لقطة اليوم</button>}
       {error && <p className="eb-bg-error" role="alert">{error}</p>}
       {note && <p className="eb-muted" role="status">{note}</p>}
