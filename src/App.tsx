@@ -113,6 +113,7 @@ import { TEACHER_SESSION_EXPIRED_EVENT } from "./teacherFetch";
 import { NETWORK_ERROR_TEXT, UNEXPECTED_RESPONSE_TEXT, userFacingMessage } from "./userFacingErrors";
 import "./login-pro.css";
 import { isLearningLocation } from "./learning/learningRoute";
+import { isBagrutLocation } from "./bagrutScreens/bagrutRoute";   // BGR26 — a «بجروتي+» link (#/bagrut/…) opens the module
 import { endTeacherServerSession } from "./teacher/teacherServerLogout";
 import QrSignInEntry from "./qrLogin/QrSignInEntry";   // Tadris+ QR-2
 import InstallSignInEntry from "./pwa/InstallSignInEntry";   // PWA-INSTALL-ALL — «تثبيت التطبيق» on the sign-in page
@@ -654,7 +655,7 @@ function App() {
       "volunteer"
     >(
       // Phase L.2 — a Learning Materials link (#/learning/…) opens that page; everything else starts on the welcome page (TeacherHome).
-      () => (isLearningLocation() ? "learning" : "home")
+      () => (isLearningLocation() ? "learning" : isBagrutLocation() ? "bagrut" : "home")
     );
 
   const [workspaceTab, setWorkspaceTab] = useState<"dashboard" | "students" | "assignments" | "audit">("dashboard");
@@ -1343,7 +1344,7 @@ function App() {
       // Phase L.2 — a Learning Materials link that brought the teacher to the sign-in page is honoured after it; otherwise every
       // teacher lands on the welcome page (TeacherHome), which offers only the destinations their access opens.
       setTeacherView(
-        isLearningLocation() ? "learning" : "home"
+        isLearningLocation() ? "learning" : isBagrutLocation() ? "bagrut" : "home"
       );
 
       // A fresh login is itself an authoritative role establishment — mark the session validated so the role app

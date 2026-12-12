@@ -52,7 +52,7 @@ async function handler(request, deps = {}, obs = null) {
     if (method !== "GET" && !(method === "POST" && (action === "preview" || action === "apply"))) return reply(404, { ok: false, code: "NOT_FOUND", error: "غير موجود." });
     if (method === "GET" && action) return reply(404, { ok: false, code: "NOT_FOUND", error: "غير موجود." });
 
-    const scope = await resolveBagrutScope(auth.user, { cohortId, scope: "layer" }, { container, nowMs, deps, ...(action === "apply" ? { window: SENSITIVE_WINDOW_MS } : {}) });
+    const scope = await resolveBagrutScope(auth.user, { cohortId, scope: "layer" }, { container, nowMs, deps, ...(action === "apply" ? { window: SENSITIVE_WINDOW_MS } : {}), write: method === "POST" });
     if (!scope.ok) return scope.response;
 
     if (method === "GET") {

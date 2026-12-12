@@ -183,6 +183,10 @@ export default function OwnerBagrut({ token, onSignedOut }: { token: string; onS
                 if (d.enrolmentCode) setIssued({ name, code: d.enrolmentCode }); else setNotice("أُضيف المركّز. حسابه مسجَّل في التحقق بخطوتين من قبل.");
                 reload();
               })}
+              onArchive={archived => send(() => (archived ? ownerBagrutApi.archive(token, c.cohortId) : ownerBagrutApi.unarchive(token, c.cohortId)), () => {
+                setNotice(archived ? "أُرشفت الطبقة: تُقرأ كما هي، ولا يعدّل فيها أي معلّم. لم يُحذف شيء." : "أُعيدت الطبقة إلى النشاط.");
+                reload();
+              })}
               onAsk={setPending} onDelete={confirmLabel => deleteCohort(c.cohortId, confirmLabel)} />
           ))}
         </ul>
@@ -191,10 +195,10 @@ export default function OwnerBagrut({ token, onSignedOut }: { token: string; onS
   );
 }
 
-function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSignedOut, onRename, onAddHomeroom, onAddCoordinator, onAsk, onDelete }: {
+function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSignedOut, onRename, onAddHomeroom, onAddCoordinator, onArchive, onAsk, onDelete }: {
   cohort: BagrutCohort; token: string; teachers: ManagedTeacher[]; busy: boolean; school: string; teacherName: (accountId: string) => string; onSignedOut: () => void;
   onRename: (name: string) => void; onAddHomeroom: (classId: string) => void; onAddCoordinator: (accountId: string, name: string) => void; onAsk: (p: Pending) => void;
-  onDelete: (confirmLabel: string) => void;
+  onArchive: (archived: boolean) => void; onDelete: (confirmLabel: string) => void;
 }) {
   const [deleting, setDeleting] = useState(false);
   const [typed, setTyped] = useState("");
@@ -223,14 +227,18 @@ function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSign
   const candidates = teachers.filter(t => !cohort.coordinators.some(c => c.accountId === t.accountId));
   const who = "«" + cohort.label + "»";
   const empty = cohort.homerooms.length === 0 && cohort.coordinators.length === 0;
+  // BGR30 — the server refuses every write to an archived layer; the card only reflects it (no «add» form, the restore button).
+  const archived = cohort.status === "archived";
 
   return (
     <li className="eb-owner-teacher" aria-label={cohort.label}>
       <div className="eb-owner-teacher-main">
         <strong><bdi>{cohort.label}</bdi></strong>
         <span className="eb-owner-status eb-owner-status--active">خرّيجو <bdi dir="ltr">{cohort.graduationYear}</bdi></span>
+        {archived && <span className="eb-owner-status eb-owner-status--invited">مؤرشفة</span>}
         {school && <small className="eb-owner-hint"><bdi>{school}</bdi></small>}
       </div>
+      {archived && <p className="eb-owner-hint">طبقة مؤرشفة: تُقرأ علاماتها وتقريرها كما هي، ولا يعدّل فيها أي معلّم، ولا يُضاف إليها صف أو مركّز. لم يُحذف منها شيء.</p>}
       {renaming ? (
         <form className="eb-owner-actions" onSubmit={e => { e.preventDefault(); const n = name.trim(); if (n) { onRename(n); setRenaming(false); } }} aria-label={"تعديل اسم " + who}>
           <label className="auth-field"><span>الاسم الجديد</span>
@@ -243,6 +251,7 @@ function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSign
         <div className="eb-owner-actions">
           <button type="button" className="eb-owner-secondary" disabled={busy} onClick={() => setRenaming(true)}>تعديل الاسم</button>
           {!reading && <button type="button" className="eb-owner-secondary" onClick={() => setReading(true)} aria-label={"تقرير الطبقة " + who}>تقرير الطبقة</button>}
+          <button type="button" className="eb-owner-secondary" disabled={busy} onClick={() => onArchive(!archived)} aria-label={(archived ? "إعادة الطبقة إلى النشاط " : "أرشفة الطبقة ") + who}>{archived ? "إعادة إلى النشاط" : "أرشفة الطبقة"}</button>
           {!deleting && <button type="button" className="eb-owner-secondary eb-owner-danger" disabled={busy || !empty} onClick={() => { setTyped(""); setDeleting(true); }} aria-label={"حذف الطبقة " + who}>حذف الطبقة</button>}
         </div>
       )}
@@ -278,6 +287,7 @@ function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSign
           ))}
         </ul>
       )}
+      {!archived && (
       <form className="eb-owner-actions" aria-label={"إضافة صف تربوي إلى " + who} onSubmit={e => { e.preventDefault(); if (classId && !busy) { onAddHomeroom(classId); setClassId(""); } }}>
         <label className="auth-field"><span>المربّي</span>
           <div className="auth-input"><select value={homeroomTeacher} onChange={e => { setHomeroomTeacher(e.target.value); setClasses(null); setClassId(""); }}><option value="">اختر المعلّم</option>{teachers.map(t => <option key={t.accountId} value={t.accountId}>{t.displayName}</option>)}</select></div>
@@ -290,6 +300,7 @@ function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSign
         </label>
         <button type="submit" className="eb-owner-secondary" disabled={busy || !classId}>إضافة الصف</button>
       </form>
+      )}
 
       <h3 className="eb-owner-h3">المركّزون</h3>
       {cohort.coordinators.length === 0 && <p className="eb-owner-hint">لا مركّز بعد.</p>}
@@ -308,12 +319,14 @@ function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSign
           ))}
         </ul>
       )}
+      {!archived && (
       <form className="eb-owner-actions" aria-label={"إضافة مركّز إلى " + who} onSubmit={e => { e.preventDefault(); if (coordinator && !busy) { onAddCoordinator(coordinator, teacherName(coordinator)); setCoordinator(""); } }}>
         <label className="auth-field"><span>المركّز</span>
           <div className="auth-input"><select value={coordinator} onChange={e => setCoordinator(e.target.value)}><option value="">اختر الحساب</option>{candidates.map(t => <option key={t.accountId} value={t.accountId}>{t.displayName}</option>)}</select></div>
         </label>
         <button type="submit" className="eb-owner-secondary" disabled={busy || !coordinator}>إضافة المركّز</button>
       </form>
+      )}
     </li>
   );
 }

@@ -37,6 +37,10 @@ const { readCohortForDeletion, listUnfinishedDeletions, markDeleting, eraseCohor
 //   POST remove-coordinator { cohortId, accountId }
 //   POST reset-mfa          { accountId }                 → { enrolmentCode } — removes the account's factor, recovery codes and
 //                                                         step-ups and issues a new code (the recovery path)
+//   POST archive            { cohortId }                  BGR30 — the layer graduated: read as before, written by no teacher (409
+//                                                         BAGRUT_COHORT_ARCHIVED). Nothing is deleted; no homeroom or coordinator is added
+//                                                         to it (a class can still be REMOVED, which frees it for a new layer)
+//   POST unarchive          { cohortId }                  BGR30 — back to active
 //   POST delete-cohort      { cohortId, confirmLabel }    BGR9 — deletes an EMPTY layer (no homeroom, no coordinator; 409 otherwise),
 //                                                         the layer's name typed again (400 otherwise): its student records, rule sets,
 //                                                         settings and import batches. Its change log and the owner audit are KEPT
@@ -79,7 +83,7 @@ async function handler(request, deps = {}, obs = null) {
           const account = await readTeacherAccount(container, c.accountId);
           coordinators.push({ accountId: c.accountId, username: String((account && account.username) || ""), displayName: String((account && account.displayName) || ""), enrolled: isEnrolled(await readTeacherMfa(container, c.accountId)) });
         }
-        out.push({ cohortId: cohort.cohortId, label: cohort.label, graduationYear: cohort.graduationYear, schoolId: cohort.schoolId || null, homerooms, coordinators });
+        out.push({ cohortId: cohort.cohortId, label: cohort.label, graduationYear: cohort.graduationYear, schoolId: cohort.schoolId || null, status: cohort.status, archivedAt: cohort.archivedAt || null, homerooms, coordinators });
       }
       return reply(200, { ok: true, cohorts: out, unfinished: await listUnfinishedDeletions(container) });
     }
@@ -165,6 +169,17 @@ async function handler(request, deps = {}, obs = null) {
         return reply(200, { ok: true, cohortId, label });
       }, { write });
     }
+
+    if (action === "archive" || action === "unarchive") {
+      const to = action === "archive" ? "archived" : "active";
+      if (cohort.status === to) return reply(200, { ok: true, cohortId, status: to, changed: false });   // repeated: nothing to record
+      return await recordOwnerChange(container, event(action === "archive" ? "cohort-archived" : "cohort-unarchived", { details: { from: cohort.status, to } }), async () => {
+        await mutateCohort(container, cohortId, c => (to === "archived" ? { ...c, status: to, archivedAt: iso, archivedBy: actor, updatedAt: iso } : { ...c, status: to, archivedAt: null, archivedBy: null, updatedAt: iso }));
+        return reply(200, { ok: true, cohortId, status: to, changed: true });
+      }, { write });
+    }
+    // BGR30: an archived layer takes no new homeroom and no new coordinator (removing one stays possible).
+    if ((action === "add-homeroom" || action === "add-coordinator") && cohort.status !== "active") return reply(409, { ok: false, code: "BAGRUT_COHORT_ARCHIVED", error: "هذه الطبقة مؤرشفة: أعِدها إلى النشاط أولًا." });
 
     if (action === "add-homeroom" || action === "remove-homeroom") {
       const classId = String(body.classId || "");

@@ -1,0 +1,53 @@
+name: Bagrut Real Chromium Gate (BGR28)
+# BGR28 — «بجروتي+» on the production build in a real Chromium, against the real API in process (synthetic test data only; design
+# record docs/enterprise-bagrut-bgr-plan.md §42). A NEW gate (it weakens nothing): it runs whenever the module, the app shell, the
+# harness or this check changes. Nothing is deployed and no secret is used (the session signing values are random per run).
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "src/bagrutScreens/**"
+      - "src/App.tsx"
+      - "src/teacherFetch.ts"
+      - "api/src/functions/bagrut-*.js"
+      - "api/src/functions/owner-bagrut.js"
+      - "api/src/lib/bagrut/**"
+      - "api/src/lib/shared-finalization/bagrut/**"
+      - "api/src/lib/identity/**"
+      - "browser-harness/learning-l8-api.cjs"
+      - "scripts/check-bagrut-browser-bgr28.mjs"
+      - ".github/workflows/bagrut-browser-bgr28.yml"
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    name: Bagrut class, URL, unsaved grades, refusal and second factor in real Chromium
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Prepare production assets, the API and the measuring tools
+        run: |
+          npm ci
+          npm ci --prefix api
+          npm run build
+          npm install --prefix /tmp/pw --no-save playwright-core@1.55.0 axe-core@4.10.2
+          command -v google-chrome
+      - name: Certify «بجروتي+» in real Chromium
+        env:
+          PLAYWRIGHT_CORE_DIR: /tmp/pw
+          AXE_CORE_DIR: /tmp/pw
+          CHROMIUM_PATH: /usr/bin/google-chrome
+          HARNESS_OUT: .harness-bgr28
+        run: node scripts/check-bagrut-browser-bgr28.mjs
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: bagrut-browser-bgr28
+          path: .harness-bgr28/
+          include-hidden-files: true
+          retention-days: 7

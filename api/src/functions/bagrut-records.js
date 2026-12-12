@@ -80,7 +80,7 @@ async function handler(request, deps = {}, obs = null) {
     try { const b = await request.json(); body = b && typeof b === "object" ? b : {}; } catch { body = {}; }
     const cohortId = String(body.cohortId || "");
     const sensitive = action === "delete-grade";
-    const scope = await resolveBagrutScope(auth.user, { cohortId, scope: sensitive ? "layer" : String(body.scope || ""), classId: String(body.classId || "") }, { container, nowMs, deps, ...(sensitive ? { window: SENSITIVE_WINDOW_MS } : {}) });
+    const scope = await resolveBagrutScope(auth.user, { cohortId, scope: sensitive ? "layer" : String(body.scope || ""), classId: String(body.classId || "") }, { container, nowMs, deps, ...(sensitive ? { window: SENSITIVE_WINDOW_MS } : {}), write: true });
     if (!scope.ok) return scope.response;   // a homeroom teacher asking to delete is not a coordinator: the same 404 as anyone else
     const rules = await activeRules(container, cohortId, deps);
     if (!rules) return reply(409, { ok: false, code: "BAGRUT_NO_RULESET", error: MESSAGES.BAGRUT_NO_RULESET });

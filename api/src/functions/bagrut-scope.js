@@ -3,7 +3,7 @@ const { withObservability } = require("../lib/observability");
 const { requireTeacherSession } = require("../lib/teacher-session");
 const { requireCapability } = require("../lib/access/require-capability");
 const { getContainer } = require("../lib/platform-storage");
-const { resolveBagrutScope, readScopeRoster, listAccountScopes, NO_STORE } = require("../lib/bagrut/scope");
+const { resolveBagrutScope, readScopeRoster, listAccountScopes, logScopeMeasure, NO_STORE } = require("../lib/bagrut/scope");
 
 // BGR2 — «بجروتي+»: what a teacher may open in the module (docs/enterprise-bagrut-bgr-plan.md §4.1, §7). Read only; no grade exists yet.
 //
@@ -31,7 +31,9 @@ async function handler(request, deps = {}, obs = null) {
     const cohortId = String(q.get("cohortId") || "").trim();
     if (!cohortId) {
       const mine = await listAccountScopes(auth.user, { container, nowMs, deps });
-      return mine.ok ? reply(200, { ok: true, cohorts: mine.cohorts }) : mine.response;
+      if (!mine.ok) return mine.response;
+      logScopeMeasure(obs, mine);   // BGR25: how much the first screen read, so its growth is seen before it is felt (counts only)
+      return reply(200, { ok: true, cohorts: mine.cohorts });
     }
     const scope = await resolveBagrutScope(auth.user, { cohortId, scope: String(q.get("scope") || ""), classId: String(q.get("classId") || "").trim() }, { container, nowMs, deps });
     if (!scope.ok) return scope.response;
