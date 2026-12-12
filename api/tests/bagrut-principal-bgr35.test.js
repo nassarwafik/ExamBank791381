@@ -97,7 +97,9 @@ describe("BGR35 what the principal reads", () => {
     expect(s.classes.map(c => [c.classId, c.students, Object.keys(c).sort()])).toEqual([["cA", 2, ["byStatus", "classId", "name", "students"]], ["cB", 1, ["byStatus", "classId", "name", "students"]]]);
     for (const x of s.subjects) expect(Object.keys(x).sort()).toEqual(["byStanding", "labels", "subjectId", "taking", "units"]);
     const text = JSON.stringify(r.jsonBody);
-    for (const leak of ["s101", "s102", "s201", "طالب تجريبي", "000000", "identityNumber", "studentId", "\"grades\"", "70"]) expect(text).not.toContain(leak);
+    // Exact probes: the random cohort and rule-set ids are hex, so a bare «70» or «000000» can appear inside them (CI run 49001255419).
+    for (const leak of ["s101", "s102", "s201", "طالب تجريبي", "000000101", "000000102", "000000201", "identityNumber", "studentId", "\"grades\""]) expect(text).not.toContain(leak);
+    expect(text).not.toMatch(/[:[,]70[,\]}]/);   // the grade 70 as a JSON number, anywhere
     const trend = await get(reports, DANA, { ...PRINCIPAL, view: "trend" });
     expect([trend.status, trend.jsonBody.via]).toEqual([200, "principal"]);
   });
