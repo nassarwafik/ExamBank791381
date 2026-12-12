@@ -22,6 +22,8 @@ const OwnerBagrutReport = lazy(lazyWithRetry(() => import("./OwnerBagrutReport")
  *     once, on this screen, and the owner hands it over in person. «إعادة ضبط التحقق بخطوتين» is the recovery path (a new code);
  *   - BGR9 — «حذف الطبقة»: only an EMPTY layer (no homeroom, no coordinator), its name typed again. Its grades, rules, settings and
  *     imports are deleted; its change log and the owner's audit log stay. A deletion that did not finish is listed and finished here;
+ *   - BGR40 — «تنزيل نسخة»: the server's copy of the layer (its students' records with their names, its rules; no identity number, no
+ *     staff note), saved as a JSON file for the owner to keep before he deletes it. A recent second-factor check; recorded in the audit;
  *   - every change needs a recent second-factor check (asked inline, then retried) and is recorded in the owner's audit log by the
  *     server BEFORE it happens. The server decides everything; a 401 signs the owner out.
  * The access a coordinator or a homeroom teacher needs (the «بجروتي+» presets) is assigned in «الصلاحيات», as for every teacher.
@@ -36,6 +38,14 @@ type Pending = { kind: "homeroom"; cohortId: string; classId: string; label: str
 
 /** BGR38 — a calendar day of an ISO moment (the date the owner reads on a card). */
 const dayText = (iso: string) => iso.slice(0, 10);
+/** BGR40 — saves a JSON document as a file on the owner's device. */
+function saveJson(doc: unknown, name: string) {
+  const blob = new Blob([JSON.stringify(doc, null, 2) + "\n"], { type: "application/json;charset=utf-8" });
+  const url = URL.createObjectURL(blob), a = document.createElement("a");
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 0);
+}
 
 export default function OwnerBagrut({ token, onSignedOut }: { token: string; onSignedOut: () => void }) {
   const [cohorts, setCohorts] = useState<BagrutCohort[] | null>(null);
@@ -107,6 +117,13 @@ export default function OwnerBagrut({ token, onSignedOut }: { token: string; onS
   const deleteCohort = (cohortId: string, confirmLabel: string) => send(() => ownerBagrutApi.deleteCohort(token, cohortId, confirmLabel), () => {
     setNotice("حُذفت الطبقة. سجلّ تغييرات علاماتها وسجلّ التدقيق محفوظان.");
     reload();
+  });
+
+  // BGR40 — the server's copy, saved as it came (the owner keeps it; nothing is written but the owner audit).
+  const exportCohort = (cohortId: string) => send(() => ownerBagrutApi.exportCohort(token, cohortId), d => {
+    const label = d.export.cohort.label.replace(/[\\/:*?"<>|]+/g, " ").trim();
+    saveJson(d.export, "بجروتي - " + label + " - " + d.export.exportedAt.slice(0, 10) + ".json");
+    setNotice("نُزّلت نسخة من بيانات الطبقة. احفظ الملف في مكان آمن: فيه أسماء الطلاب وعلاماتهم.");
   });
 
   const teacherName = (accountId: string) => { const t = teachers.find(x => x.accountId === accountId); return t ? t.displayName : ""; };
@@ -219,7 +236,11 @@ export default function OwnerBagrut({ token, onSignedOut }: { token: string; onS
                 setNotice(on ? "صار تفعيل القواعد في الطبقة يحتاج موافقة مركّز ثانٍ." : "صار مركّز واحد يفعّل القواعد في الطبقة.");
                 reload();
               })}
-              onAsk={setPending} onDelete={confirmLabel => deleteCohort(c.cohortId, confirmLabel)} />
+              onTwoPersonImport={on => send(() => ownerBagrutApi.twoPersonImport(token, c.cohortId, on), () => {
+                setNotice(on ? "صار تطبيق الاستيراد في الطبقة يحتاج موافقة مركّز ثانٍ." : "صار مركّز واحد يطبّق الاستيراد في الطبقة.");
+                reload();
+              })}
+              onAsk={setPending} onExport={() => void exportCohort(c.cohortId)} onDelete={confirmLabel => deleteCohort(c.cohortId, confirmLabel)} />
           ))}
         </ul>
       )}
@@ -227,11 +248,11 @@ export default function OwnerBagrut({ token, onSignedOut }: { token: string; onS
   );
 }
 
-function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSignedOut, onRename, onAddHomeroom, onAddCoordinator, onAddPrincipal, onAddSubjectTeacher, onArchive, onTwoPerson, onAsk, onDelete }: {
+function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSignedOut, onRename, onAddHomeroom, onAddCoordinator, onAddPrincipal, onAddSubjectTeacher, onArchive, onTwoPerson, onTwoPersonImport, onAsk, onExport, onDelete }: {
   cohort: BagrutCohort; token: string; teachers: ManagedTeacher[]; busy: boolean; school: string; teacherName: (accountId: string) => string; onSignedOut: () => void;
   onRename: (name: string) => void; onAddHomeroom: (classId: string) => void; onAddCoordinator: (accountId: string, name: string) => void;
   onAddPrincipal: (accountId: string, name: string) => void; onAddSubjectTeacher: (accountId: string, subjectIds: string[], name: string) => void; onAsk: (p: Pending) => void;
-  onArchive: (archived: boolean) => void; onTwoPerson: (on: boolean) => void; onDelete: (confirmLabel: string) => void;
+  onArchive: (archived: boolean) => void; onTwoPerson: (on: boolean) => void; onTwoPersonImport: (on: boolean) => void; onExport: () => void; onDelete: (confirmLabel: string) => void;
 }) {
   const [deleting, setDeleting] = useState(false);
   const [typed, setTyped] = useState("");
@@ -271,6 +292,7 @@ function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSign
   // BGR30 — the server refuses every write to an archived layer; the card only reflects it (no «add» form, the restore button).
   const archived = cohort.status === "archived";
   const twoPerson = cohort.twoPersonActivation === true;   // BGR37
+  const twoPersonImport = cohort.twoPersonImport === true;   // BGR41
 
   return (
     <li className="eb-owner-teacher" aria-label={cohort.label}>
@@ -299,13 +321,14 @@ function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSign
           <button type="button" className="eb-owner-secondary" disabled={busy} onClick={() => setRenaming(true)}>تعديل الاسم</button>
           {!reading && <button type="button" className="eb-owner-secondary" onClick={() => setReading(true)} aria-label={"تقرير الطبقة " + who}>تقرير الطبقة</button>}
           <button type="button" className="eb-owner-secondary" disabled={busy} onClick={() => onArchive(!archived)} aria-label={(archived ? "إعادة الطبقة إلى النشاط " : "أرشفة الطبقة ") + who}>{archived ? "إعادة إلى النشاط" : "أرشفة الطبقة"}</button>
+          <button type="button" className="eb-owner-secondary" disabled={busy} onClick={onExport} aria-label={"تنزيل نسخة من بيانات الطبقة " + who}>تنزيل نسخة</button>
           {!deleting && <button type="button" className="eb-owner-secondary eb-owner-danger" disabled={busy || !empty} onClick={() => { setTyped(""); setDeleting(true); }} aria-label={"حذف الطبقة " + who}>حذف الطبقة</button>}
         </div>
       )}
-      {!empty && !deleting && <p className="eb-owner-hint">لحذف الطبقة أزل أولًا صفوفها التربوية ومركّزيها ومديريها ومعلّمي موادها.</p>}
+      {!empty && !deleting && <p className="eb-owner-hint">لحذف الطبقة أزل أولًا صفوفها التربوية ومركّزيها ومديريها ومعلّمي موادها. نزّل نسخة من بيانات الطبقة قبل حذفها إن أردت الاحتفاظ بها.</p>}
       {deleting && empty && (
         <form className="eb-owner-confirm" aria-label={"تأكيد حذف " + who} onSubmit={e => { e.preventDefault(); if (!busy && typed.trim() === cohort.label) { onDelete(typed.trim()); setDeleting(false); } }}>
-          <p>حذف {who} نهائيًّا: تُحذف علامات طلابها في «بجروتي+» وقواعدها وإعداداتها وملفات الاستيراد، ولا يمكن التراجع. يبقى سجلّ تغييرات العلامات وسجلّ التدقيق. الطلاب والصفوف والمعلّمون لا يتأثرون.</p>
+          <p>حذف {who} نهائيًّا: تُحذف علامات طلابها في «بجروتي+» وقواعدها وإعداداتها وملفات الاستيراد، ولا يمكن التراجع. يبقى سجلّ تغييرات العلامات وسجلّ التدقيق. الطلاب والصفوف والمعلّمون لا يتأثرون. نزّل نسخة من بيانات الطبقة قبل حذفها إن أردت الاحتفاظ بها («تنزيل نسخة»).</p>
           <label className="auth-field"><span>اكتب اسم الطبقة للتأكيد</span>
             <div className="auth-input"><input type="text" value={typed} onChange={e => setTyped(e.target.value)} maxLength={80} autoComplete="off" /></div>
           </label>
@@ -387,6 +410,18 @@ function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSign
           : !archived && <button type="button" className="eb-owner-secondary" disabled={busy || cohort.coordinators.length < 2} onClick={() => onTwoPerson(true)} aria-label={"تشغيل الموافقة الثانية في " + who}>تشغيل الموافقة الثانية</button>}
       </div>
       {!twoPerson && !archived && cohort.coordinators.length < 2 && <p className="eb-owner-hint">تحتاج مركّزَين على الأقل.</p>}
+
+      <h3 className="eb-owner-h3">موافقة مركّز ثانٍ على تطبيق الاستيراد</h3>
+      {/* BGR41 — the same rules as above, for applying an import batch (the module's one bulk write of grades). */}
+      <p className="eb-owner-hint">{twoPersonImport
+        ? "مفعّلة: يطلب مركّز تطبيق استيراد بعد معاينته، ويوافق عليه مركّز آخر بالتحقق بخطوتين خلال 72 ساعة، ولا يوافق أحد على طلبه."
+        : "غير مفعّلة: يطبّق أي مركّز في الطبقة استيرادًا عاينه وحده."}</p>
+      {twoPersonImport && cohort.coordinators.length < 2 && <p className="eb-owner-hint" role="status">للطبقة مركّز واحد الآن: لن يوافق أحد على طلب تطبيق حتى تضيف مركّزًا ثانيًا أو توقف الموافقة الثانية.</p>}
+      <div className="eb-owner-actions">
+        {twoPersonImport
+          ? <button type="button" className="eb-owner-secondary" disabled={busy} onClick={() => onTwoPersonImport(false)} aria-label={"إيقاف الموافقة الثانية على الاستيراد في " + who}>إيقاف الموافقة الثانية</button>
+          : !archived && <button type="button" className="eb-owner-secondary" disabled={busy || cohort.coordinators.length < 2} onClick={() => onTwoPersonImport(true)} aria-label={"تشغيل الموافقة الثانية على الاستيراد في " + who}>تشغيل الموافقة الثانية</button>}
+      </div>
 
       <h3 className="eb-owner-h3">المديرون (أعداد فقط)</h3>
       <p className="eb-owner-hint">يرى المدير عدد الطلاب في كل حالة، لكل صف ولكل مادة، بعد التحقق بخطوتين. لا أسماء طلاب ولا علامات، ولا يعدّل شيئًا.</p>

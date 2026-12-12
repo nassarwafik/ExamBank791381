@@ -82,8 +82,14 @@ export type ImportReport = {
 };
 export type ImportPreview = { ok: true; batchId: string; contentHash: string; reportDigest: string; alreadyApplied: string[]; report: ImportReport };
 /** BGR21: one request applies a slice; `remaining` lines are left for the next request, `progressed` were applied by this one. */
-export type ImportApplied = { ok: true; batchId: string; status: "previewed" | "applying" | "applied"; students: { applied: number; unchanged: number; skipped: number }; changes: number; remaining: number; progressed: number };
-export type ImportBatch = { batchId: string; status: "previewed" | "applying" | "applied"; createdAt: string; createdBy: string; appliedAt: string; contentHash: string; rows: number; applied: number };
+/** BGR41 — an open (or expired) request to apply a batch, on a layer where a second coordinator approves: counts only. */
+export type ImportApproval = { requestedAt: string; expiresAt: string; mine: boolean; expired: boolean; reportDigest: string; students: number; otherClass: number; conflicts: number };
+export type ImportApplied = { ok: true; batchId: string; status: "previewed" | "applying" | "applied"; students: { applied: number; unchanged: number; skipped: number }; changes: number; remaining: number; progressed: number; requested?: boolean; approval?: ImportApproval | null };
+/** BGR42 — a batch's revert: students done, values put back, already as before, kept because changed since, students who left. */
+export type ImportRevertCounts = { students: number; reverted: number; already: number; kept: number; gone: number };
+export type ImportBatch = { batchId: string; status: "previewed" | "applying" | "applied"; createdAt: string; createdBy: string; appliedAt: string; contentHash: string; rows: number; applied: number; approval?: ImportApproval | null;
+  revert?: (ImportRevertCounts & { status: "reverting" | "reverted"; finishedAt: string }) | null; revertApproval?: { requestedAt: string; expiresAt: string; mine: boolean; expired: boolean } | null };
+export type ImportReverted = { ok: true; batchId: string; status?: "reverting" | "reverted"; counts?: ImportRevertCounts; remaining?: number; progressed?: number; requested?: boolean; batch?: ImportBatch };
 
 // BGR7 — the report of a scope (GET /api/bagrut-reports): every number is the server's engine, a student's row is built from the
 // student's own card. `identityNumber` only in the layer coordinator's export; `card` only when asked (`cards`) — the student's own.
@@ -108,14 +114,16 @@ export type BagrutReport = {
 };
 // BGR31 — the layer's kept snapshots (counts only), oldest day first; a homeroom teacher reads her class only.
 export type BagrutStatusCounts = { eligible: number; missing: number; at_risk: number; impossible: number; needs_decision: number; other: number };
-export type BagrutTrendDay = { day: string; takenAt: string; totals: { students: number; byStatus: BagrutStatusCounts }; classes: { classId: string; students: number; byStatus: BagrutStatusCounts }[] };
+// BGR39: for the principal, a day of fewer than 5 students has `byStatus: null` (small-count suppression).
+export type BagrutTrendDay = { day: string; takenAt: string; totals: { students: number; byStatus: BagrutStatusCounts | null; suppressed?: boolean }; classes: { classId: string; students: number; byStatus: BagrutStatusCounts }[] };
 export type BagrutTrend = { ok: true; via: BagrutScopeKind; days: BagrutTrendDay[]; unreadable: number };
 /** BGR35 — the principal's reading of a layer: counts only (no student, no name, no grade). */
+/** BGR39: a group of fewer than `minGroup` students has its breakdown null (`suppressed`); its size is still shown. */
 export type BagrutSummary = {
-  passMark: number; today: string;
-  totals: { students: number; byStatus: Record<string, number> };
-  classes: { classId: string; name: string; students: number; byStatus: Record<string, number> }[];
-  subjects: { subjectId: string; labels: SbLabels; units: number | null; taking: number; byStanding: Record<string, number> }[];
+  passMark: number; today: string; minGroup?: number;
+  totals: { students: number; byStatus: Record<string, number> | null; suppressed?: boolean };
+  classes: { classId: string; name: string; students: number; byStatus: Record<string, number> | null; suppressed?: boolean }[];
+  subjects: { subjectId: string; labels: SbLabels; units: number | null; taking: number; byStanding: Record<string, number> | null; suppressed?: boolean }[];
 };
 export type BagrutSummaryAnswer = { ok: true; via: "principal"; ruleSetId: string | null; cohort: { cohortId: string; label: string; graduationYear: number }; summary: BagrutSummary | null };
 /** BGR36 — a subject teacher's sheet: every student of the layer, the grades of HIS subjects' questionnaires only. */
@@ -206,9 +214,22 @@ export const bagrutApi = {
   takeSnapshot: (token: string, cohortId: string) =>
     teacherFetchJson<{ ok: true; snapshot: { day: string; takenAt: string; totals: BagrutTrendDay["totals"] } }>(token, "/api/bagrut-reports/snapshot", post({ cohortId }), "تعذّر حفظ اللقطة."),
   importHome: (token: string, cohortId: string) =>
-    teacherFetchJson<{ ok: true; batches: ImportBatch[]; homerooms: { classId: string; name: string; students: number }[] }>(token, "/api/bagrut-import?" + new URLSearchParams({ cohortId }).toString(), {}, "تعذّر تحميل الاستيراد."),
+    teacherFetchJson<{ ok: true; batches: ImportBatch[]; homerooms: { classId: string; name: string; students: number }[]; twoPersonImport?: boolean }>(token, "/api/bagrut-import?" + new URLSearchParams({ cohortId }).toString(), {}, "تعذّر تحميل الاستيراد."),
   importPreview: (token: string, cohortId: string, grid: WorkbookGrid, sheetClasses: Record<string, string>) =>
     teacherFetchJson<ImportPreview>(token, "/api/bagrut-import/preview", post({ cohortId, grid, sheetClasses }), "تعذّرت معاينة المصنّف."),
   importApply: (token: string, cohortId: string, body: { batchId: string; reportDigest: string; acceptOtherClass: string[]; acceptConflicts: string[] }) =>
-    teacherFetchJson<ImportApplied>(token, "/api/bagrut-import/apply", post({ cohortId, ...body }), "تعذّر تطبيق الاستيراد.")
+    teacherFetchJson<ImportApplied>(token, "/api/bagrut-import/apply", post({ cohortId, ...body }), "تعذّر تطبيق الاستيراد."),
+  /** BGR41 — ANOTHER coordinator approves the open request (fresh second factor); the batch applies its first slice. */
+  importApprove: (token: string, cohortId: string, body: { batchId: string; reportDigest: string }) =>
+    teacherFetchJson<ImportApplied>(token, "/api/bagrut-import/approve", post({ cohortId, ...body }), "تعذّرت الموافقة على الاستيراد."),
+  /** BGR42 — revert a whole applied batch (a slice per request; on a two-person layer the first one only asks). */
+  importRevert: (token: string, cohortId: string, batchId: string) =>
+    teacherFetchJson<ImportReverted>(token, "/api/bagrut-import/revert", post({ cohortId, batchId }), "تعذّر التراجع عن الاستيراد."),
+  importRevertApprove: (token: string, cohortId: string, batchId: string) =>
+    teacherFetchJson<ImportReverted>(token, "/api/bagrut-import/revert-approve", post({ cohortId, batchId }), "تعذّرت الموافقة على التراجع."),
+  importRevertCancel: (token: string, cohortId: string, batchId: string) =>
+    teacherFetchJson<{ ok: true; batch: ImportBatch }>(token, "/api/bagrut-import/revert-cancel", post({ cohortId, batchId }), "تعذّر إلغاء طلب التراجع."),
+  /** BGR41 — the request is withdrawn (its author) or declined (another coordinator). */
+  importCancel: (token: string, cohortId: string, batchId: string) =>
+    teacherFetchJson<{ ok: true; batch: ImportBatch }>(token, "/api/bagrut-import/cancel", post({ cohortId, batchId }), "تعذّر إلغاء طلب التطبيق.")
 };

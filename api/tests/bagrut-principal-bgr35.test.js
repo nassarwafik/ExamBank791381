@@ -92,10 +92,12 @@ describe("BGR35 what the principal reads", () => {
     expect([r.status, r.jsonBody.via]).toEqual([200, "principal"]);
     expect(r.jsonBody.report).toBeUndefined();
     const s = r.jsonBody.summary;
-    expect(Object.keys(s).sort()).toEqual(["classes", "passMark", "subjects", "today", "totals"]);
+    expect(Object.keys(s).sort()).toEqual(["classes", "minGroup", "passMark", "subjects", "today", "totals"]);
     expect(s.totals.students).toBe(3);
-    expect(s.classes.map(c => [c.classId, c.students, Object.keys(c).sort()])).toEqual([["cA", 2, ["byStatus", "classId", "name", "students"]], ["cB", 1, ["byStatus", "classId", "name", "students"]]]);
-    for (const x of s.subjects) expect(Object.keys(x).sort()).toEqual(["byStanding", "labels", "subjectId", "taking", "units"]);
+    // BGR39: this layer has 3 students in classes of 2 and 1 — every breakdown is hidden (small-count suppression, design record §53)
+    expect(s.totals.byStatus).toBeNull();
+    expect(s.classes.map(c => [c.classId, c.students, c.byStatus, Object.keys(c).sort()])).toEqual([["cA", 2, null, ["byStatus", "classId", "name", "students", "suppressed"]], ["cB", 1, null, ["byStatus", "classId", "name", "students", "suppressed"]]]);
+    for (const x of s.subjects) expect(Object.keys(x).filter(k => k !== "suppressed").sort()).toEqual(["byStanding", "labels", "subjectId", "taking", "units"]);
     const text = JSON.stringify(r.jsonBody);
     // Exact probes: the random cohort and rule-set ids are hex, so a bare «70» or «000000» can appear inside them (CI run 49001255419).
     for (const leak of ["s101", "s102", "s201", "طالب تجريبي", "000000101", "000000102", "000000201", "identityNumber", "studentId", "\"grades\""]) expect(text).not.toContain(leak);

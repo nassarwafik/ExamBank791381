@@ -8,7 +8,7 @@ const { isSafeId } = require("../lib/roster-input");
 const { isSchoolId, readSchool } = require("../lib/schools");
 const {
   MAX_HOMEROOMS, MAX_COORDINATORS, MAX_PRINCIPALS, MAX_SUBJECT_TEACHERS, validSubjectIds, isCohortId, isCoordinatorAccountId, cohortDocName, homeroomPointerName, newCohortId, normalizeCohortLabel,
-  validGraduationYear, readCohort, listCohorts, mutateCohort, principalsOf, subjectTeachersOf, twoPersonActivation
+  validGraduationYear, readCohort, listCohorts, mutateCohort, principalsOf, subjectTeachersOf, twoPersonActivation, twoPersonImport
 } = require("../lib/bagrut/cohorts");
 const { readTeacherMfa, isEnrolled, issueEnrolment } = require("../lib/identity/teacher-mfa");
 const { readScopeRoster, ownerCohortClasses } = require("../lib/bagrut/scope");
@@ -18,6 +18,7 @@ const { scopeReport, logReportMeasure } = require("../lib/bagrut/report");
 const { schoolToday } = require("../lib/bagrut/clock");
 const { readCohortForDeletion, listUnfinishedDeletions, markDeleting, eraseCohort } = require("../lib/bagrut/cohort-delete");
 const retention = require("../lib/bagrut/retention");
+const { buildCohortExport } = require("../lib/bagrut/export");
 
 // BGR2 — «بجروتي+»: the OWNER sets up the module (docs/enterprise-bagrut-bgr-plan.md §4.1, §4.2, §4.4). Route: /api/owner-bagrut/{action?}
 // (owner session only; a teacher or student token never reaches it). Nothing of the module exists until the owner creates a cohort.
@@ -27,6 +28,11 @@ const retention = require("../lib/bagrut/retention");
 //                                                             displayName, enrolled }] }] }
 //   GET  report ?cohortId=                                → { cohort, report } — BGR7: the layer's report (statuses, subjects, exams
 //                                                             ahead), read only, with a recent second-factor check
+//   GET  export ?cohortId=                                → { export } — BGR40: a COPY of the layer (lib/bagrut/export.js: the layer, its
+//                                                             settings, rule sets and snapshots, each student's record with his display
+//                                                             name; no identity number, no staff note), for the owner to keep before he
+//                                                             deletes it. A recent second-factor check, and recorded in the owner audit
+//                                                             BEFORE it is served (nothing is served when it cannot be recorded)
 //   POST create             { label, graduationYear, schoolId? }   → 201 { cohort }
 //   POST rename             { cohortId, label }
 //   POST add-homeroom       { cohortId, classId }         the class becomes a homeroom of the cohort. It must exist and carry a
@@ -48,6 +54,8 @@ const retention = require("../lib/bagrut/retention");
 //                                                         (bagrut-rules.js approve). Turning it on needs two coordinators at least (409
 //                                                         BAGRUT_TWO_PERSON_NEEDS_TWO) and an active layer; turning it off is always
 //                                                         possible. Repeated → { changed: false }, nothing recorded
+//   POST two-person-import  { cohortId, on }              BGR41 — applying an IMPORT batch needs a SECOND coordinator's approval
+//                                                         (bagrut-import.js approve), with the same conditions as two-person above
 //   POST retention          { keepYears: 1..15 | null, expectedRev }   BGR38 — how long an ARCHIVED layer is kept before the owner's card
 //                                                         shows it «due for deletion». NOTHING is deleted automatically: the owner
 //                                                         deletes a due layer himself with delete-cohort below. null (the default):
@@ -115,7 +123,7 @@ async function handler(request, deps = {}, obs = null) {
         // BGR36: the subjects of the layer's active rules (ids and names only), for choosing a subject teacher's subjects.
         const rules = await activeRules(container, cohort.cohortId, deps);
         const subjects = rules ? rules.compiled.rules.subjects.map(x => ({ subjectId: x.subjectId, label: String((x.labels && (x.labels.ar || x.labels.he)) || x.subjectId) })) : [];
-        out.push({ cohortId: cohort.cohortId, label: cohort.label, graduationYear: cohort.graduationYear, schoolId: cohort.schoolId || null, status: cohort.status, archivedAt: cohort.archivedAt || null, twoPersonActivation: twoPersonActivation(cohort),
+        out.push({ cohortId: cohort.cohortId, label: cohort.label, graduationYear: cohort.graduationYear, schoolId: cohort.schoolId || null, status: cohort.status, archivedAt: cohort.archivedAt || null, twoPersonActivation: twoPersonActivation(cohort), twoPersonImport: twoPersonImport(cohort),
           retentionDueAt: kept ? retention.dueAt(cohort, kept.keepYears) : null, retentionDue: kept ? retention.isDue(cohort, kept.keepYears, nowMs) : false, homerooms, coordinators, principals, subjectTeachers, subjects });
       }
       return reply(200, { ok: true, cohorts: out, unfinished: await listUnfinishedDeletions(container), retention: kept });
@@ -138,6 +146,21 @@ async function handler(request, deps = {}, obs = null) {
       const report = scopeReport({ compiled: rules.compiled, settings, homerooms, today: schoolToday(nowMs) });   // BGR23: the school's day
       logReportMeasure(obs, { via: "owner", classes: homerooms.length, report });
       return reply(200, { ok: true, cohort: summary, ruleSetId: rules.ruleSetId, report });
+    }
+    if (method === "GET" && action === "export") {
+      // BGR40 — the copy opens every student's grades and names: a recent second-factor check, and the owner audit holds the event
+      // BEFORE a byte of it is served. Read only; an active or archived layer (an empty one too); a layer being deleted is absent.
+      const denial = stepUpDenial(session, nowMs);
+      if (denial) return denial;
+      const q = request.query && typeof request.query.get === "function" ? request.query : new URL(request.url).searchParams;
+      const cohortId = String(q.get("cohortId") || "").trim();
+      if (!isCohortId(cohortId)) return bad("BAGRUT_COHORT_INVALID", "معرّف الطبقة غير صالح.");
+      const cohort = await readCohort(container, cohortId, deps);
+      if (!cohort) return COHORT_NOT_FOUND();
+      const copy = await buildCohortExport(container, cohort, { nowMs });
+      const details = { students: copy.students.length, ruleSets: copy.ruleSets.length, unreadable: copy.unreadable.length };
+      return await recordOwnerChange(container, { actor, action: "owner.bagrut.cohort-exported", targetType: "bagrut-cohort", targetId: cohortId, targetLabel: cohort.label, details },
+        async () => reply(200, { ok: true, export: copy }), { write });
     }
     if (method !== "POST") return reply(404, { ok: false, code: "NOT_FOUND", error: "غير موجود." });
     const denial = stepUpDenial(session, nowMs);
@@ -230,15 +253,19 @@ async function handler(request, deps = {}, obs = null) {
         return reply(200, { ok: true, cohortId, status: to, changed: true });
       }, { write });
     }
-    if (action === "two-person") {
+    if (action === "two-person" || action === "two-person-import") {
+      // BGR37 (activating the rules) and BGR41 (applying an import): the same conditions — an active layer and two coordinators to turn
+      // it on; turning it off is always possible. Each switch is its own field and its own recorded event.
+      const field = action === "two-person" ? "twoPersonActivation" : "twoPersonImport";
+      const was = action === "two-person" ? twoPersonActivation(cohort) : twoPersonImport(cohort);
       if (typeof body.on !== "boolean") return bad("BAGRUT_TWO_PERSON_INVALID", "اختر تشغيل الموافقة الثانية أو إيقافها.");
       const on = body.on;
-      if (twoPersonActivation(cohort) === on) return reply(200, { ok: true, cohortId, twoPersonActivation: on, changed: false });   // repeated: nothing to record
+      if (was === on) return reply(200, { ok: true, cohortId, [field]: on, changed: false });   // repeated: nothing to record
       if (on && cohort.status !== "active") return reply(409, { ok: false, code: "BAGRUT_COHORT_ARCHIVED", error: "هذه الطبقة مؤرشفة: أعِدها إلى النشاط أولًا." });
       if (on && cohort.coordinators.length < 2) return reply(409, { ok: false, code: "BAGRUT_TWO_PERSON_NEEDS_TWO", error: "أضف مركّزًا ثانيًا للطبقة أولًا: يوافق مركّز على طلب الآخر." });
-      return await recordOwnerChange(container, event(on ? "two-person-on" : "two-person-off", { details: { coordinators: cohort.coordinators.length } }), async () => {
-        await mutateCohort(container, cohortId, c => ({ ...c, twoPersonActivation: on, updatedAt: iso }));
-        return reply(200, { ok: true, cohortId, twoPersonActivation: on, changed: true });
+      return await recordOwnerChange(container, event(action + (on ? "-on" : "-off"), { details: { coordinators: cohort.coordinators.length } }), async () => {
+        await mutateCohort(container, cohortId, c => ({ ...c, [field]: on, updatedAt: iso }));
+        return reply(200, { ok: true, cohortId, [field]: on, changed: true });
       }, { write });
     }
     // BGR30: an archived layer takes no new homeroom and no new coordinator (removing one stays possible).
