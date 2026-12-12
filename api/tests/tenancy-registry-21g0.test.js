@@ -78,7 +78,7 @@ const REGISTRY = {
     // BGR4 — the import resolves the LAYER scope before it reads the workbook or a student.
     "bagrut-import.js": /scope: "layer" \}, \{ container, nowMs, deps[\s\S]*if \(!scope\.ok\) return scope\.response;/,
     // BGR7 — the reports: the scope before a student is read; the export is the layer's, with a fresh second factor.
-    "bagrut-reports.js": /wanted = \{ cohortId, scope: "layer" \};[\s\S]*await resolveBagrutScope\(auth\.user, wanted, \{ container, nowMs, deps, \.\.\.\(exporting \? \{ window: SENSITIVE_WINDOW_MS \} : \{\}\) \}\);\s*if \(!scope\.ok\) return scope\.response;[\s\S]*readScopeRoster\(container, read,/,
+    "bagrut-reports.js": /wanted = \{ cohortId, scope: "layer" \};[\s\S]*await resolveBagrutScope\(auth\.user, wanted, \{ container, nowMs, deps, \.\.\.\(exporting \? \{ window: SENSITIVE_WINDOW_MS \} : \{\}\), write: snapshotting \}\);\s*if \(!scope\.ok\) return scope\.response;[\s\S]*readScopeRoster\(container, read,/,
     "bagrut-rules.js": /await resolveBagrutScope\(auth\.user,[\s\S]*if \(!scope\.ok\) return scope\.response;[\s\S]*scope: "layer" \}, \{ container, nowMs, deps,[\s\S]*if \(!scope\.ok\) return scope\.response;/ },
   // TV1–TV8 — «تطوعي+»: a scope of its own BESIDE tenancy (docs/enterprise-volunteer-tv-plan.md §5.1). Every route resolves the
   // module's ONE scope authority and returns its refusal before anything is read; students only through the scope (readScopeRoster,

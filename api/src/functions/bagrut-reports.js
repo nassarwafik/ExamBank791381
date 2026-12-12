@@ -10,6 +10,7 @@ const { activeRules, readSettings, RulesError } = require("../lib/bagrut/ruleset
 const { RecordError, readRosterRecords } = require("../lib/bagrut/records");
 const { scopeReport, logReportMeasure } = require("../lib/bagrut/report");
 const { schoolToday } = require("../lib/bagrut/clock");
+const { snapshotOf, saveSnapshot, readTrend } = require("../lib/bagrut/snapshots");
 
 // BGR7 — «بجروتي+»: the reports of a layer or of one homeroom class (docs/enterprise-bagrut-bgr-plan.md §7, §8, §21).
 // Route: /api/bagrut-reports/{action?}
@@ -19,13 +20,20 @@ const { schoolToday } = require("../lib/bagrut/clock");
 //                                                                  subject; the exams ahead. `onlyClass` narrows a layer to one of its
 //                                                                  classes; `cards` adds each student's own card (for printing — exactly
 //                                                                  what the student sees). No identity number.
+//   GET  ?cohortId=&scope=…&view=trend                           → BGR31 { days, unreadable } — the layer's KEPT snapshots, oldest day first:
+//                                                                  counts by status, for the layer and per class. A homeroom teacher
+//                                                                  reads her class only (and a total of her class only).
+//   POST snapshot { cohortId }                                  → BGR31 { snapshot } — the LAYER COORDINATOR keeps today's counts (the
+//                                                                  school's day; again the same day replaces it). Counts only: no student,
+//                                                                  no name, no grade. A write: an archived layer takes none (409).
 //   POST export { cohortId }                                    → the layer's report WITH the students' identity numbers (owner decision 4:
 //                                                                  the coordinator's export carries them). The LAYER COORDINATOR only,
 //                                                                  with a second-factor check of the last 10 minutes; recorded in the
 //                                                                  audit log BEFORE anything is read — it cannot be recorded → 503, no data.
 //
 // The server decides: capability, then the module's ONE scope authority — before a student is read. A homeroom teacher gets her class;
-// asking for the export, she is not a coordinator: the same 404 as anyone else. Read only: no record is written by this route.
+// asking for the export, she is not a coordinator: the same 404 as anyone else. No student record is written by this route; the one
+// thing it writes is a snapshot of counts (BGR31).
 // Every number is the engine's (lib/bagrut/report.js); a cohort without an active rule set answers `report: null`.
 // BGR8: each report served leaves one operational line, `bagrut.report.measured` — counts and a duration, no id, name or grade.
 const reply = (status, body) => ({ status, headers: NO_STORE, jsonBody: body });
@@ -40,13 +48,14 @@ async function handler(request, deps = {}, obs = null) {
     const capabilityDenial = await requireCapability(auth, "bagrut-reports.js", method === "GET" ? "GET" : action, deps, obs);
     if (capabilityDenial) return capabilityDenial;
     const exporting = method === "POST" && action === "export";
-    if (!exporting && !(method === "GET" && !action)) return reply(404, { ok: false, code: "NOT_FOUND", error: "غير موجود." });
+    const snapshotting = method === "POST" && action === "snapshot";
+    if (!exporting && !snapshotting && !(method === "GET" && !action)) return reply(404, { ok: false, code: "NOT_FOUND", error: "غير موجود." });
     const container = deps.container || (deps.getContainer || getContainer)();
     const nowMs = deps.now ? Number(deps.now()) : Date.now();
     const today = schoolToday(nowMs);   // BGR23: the school's calendar day, never the UTC one
 
-    let cohortId, wanted, onlyClass = "", cards = false;
-    if (exporting) {
+    let cohortId, wanted, onlyClass = "", cards = false, trend = false;
+    if (exporting || snapshotting) {
       let body = {};
       try { const b = await request.json(); body = b && typeof b === "object" ? b : {}; } catch { body = {}; }
       cohortId = String(body.cohortId || "");
@@ -57,16 +66,23 @@ async function handler(request, deps = {}, obs = null) {
       wanted = { cohortId, scope: String(q.get("scope") || ""), classId: String(q.get("classId") || "").trim() };
       onlyClass = String(q.get("onlyClass") || "").trim();
       cards = q.get("cards") === "1";
+      trend = q.get("view") === "trend";
     }
-    const scope = await resolveBagrutScope(auth.user, wanted, { container, nowMs, deps, ...(exporting ? { window: SENSITIVE_WINDOW_MS } : {}) });
+    const scope = await resolveBagrutScope(auth.user, wanted, { container, nowMs, deps, ...(exporting ? { window: SENSITIVE_WINDOW_MS } : {}), write: snapshotting });
     if (!scope.ok) return scope.response;
+    // BGR31 — the trend: the scope's own classes only (a homeroom teacher never reads another class's numbers).
+    if (trend) {
+      if (onlyClass) return NOT_FOUND();
+      const { days, unreadable } = await readTrend(container, cohortId, scope.via === "layer" ? null : scope.classIds);
+      return reply(200, { ok: true, via: scope.via, cohort: { cohortId, label: scope.cohort.label, graduationYear: scope.cohort.graduationYear }, days, unreadable });
+    }
     // A class to narrow to must be one of the scope's own: anything else is «does not exist».
     if (onlyClass && !scope.classIds.includes(onlyClass)) return NOT_FOUND();
     const read = onlyClass ? { ...scope, classIds: [onlyClass] } : scope;
 
     const cohort = { cohortId, label: scope.cohort.label, graduationYear: scope.cohort.graduationYear };
     const rules = await activeRules(container, cohortId, deps);
-    if (!rules) return reply(200, { ok: true, via: scope.via, ruleSetId: null, cohort, report: null });
+    if (!rules) return snapshotting ? reply(409, { ok: false, code: "BAGRUT_NO_RULESET", error: "لم تُفعَّل مجموعة قواعد لهذه الطبقة بعد." }) : reply(200, { ok: true, via: scope.via, ruleSetId: null, cohort, report: null });
     if (exporting) {
       // Recorded before a student is read: who took the layer's identity numbers out, and when. No value in the event.
       try { await (deps.recordAuditEventStrict || recordAuditEventStrict)(container, { actor: scope.account, action: "bagrut.report.exported", targetType: "bagrut-cohort", targetId: cohortId, targetLabel: scope.cohort.label, details: { classes: scope.classIds.length, identity: true } }); }
@@ -75,6 +91,11 @@ async function handler(request, deps = {}, obs = null) {
     const settings = await readSettings(container, cohortId, deps);
     const homerooms = await readRosterRecords(container, cohortId, await readScopeRoster(container, read, deps, { identity: exporting }));
     const report = scopeReport({ compiled: rules.compiled, settings, homerooms, today }, { identity: exporting, cards: cards && !exporting });
+    if (snapshotting) {
+      const kept = snapshotOf(report, { cohortId, day: today, iso: new Date(nowMs).toISOString(), actor: scope.account, ruleSetId: rules.ruleSetId });
+      await saveSnapshot(container, kept);
+      return reply(200, { ok: true, snapshot: { day: kept.day, takenAt: kept.takenAt, totals: kept.totals } });
+    }
     logReportMeasure(obs, { via: scope.via, exported: exporting, cards: cards && !exporting, classes: read.classIds.length, report });
     return reply(200, { ok: true, via: scope.via, ruleSetId: rules.ruleSetId, cohort, report });
   } catch (e) {

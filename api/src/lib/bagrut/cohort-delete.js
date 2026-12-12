@@ -24,7 +24,8 @@ const DELETING = "deleting";
 class CohortDeleteError extends Error { constructor(code) { super(code); this.code = code; } }
 
 /** The folders of a layer's WORKING documents, the only ones the deletion lists (the change log is not among them). */
-const erasableFolders = cohortId => [dataPrefix(cohortId) + "students/", dataPrefix(cohortId) + "rulesets/", importsPrefix(cohortId)];
+// BGR31: the layer's kept snapshots (counts only) go with it.
+const erasableFolders = cohortId => [dataPrefix(cohortId) + "students/", dataPrefix(cohortId) + "rulesets/", importsPrefix(cohortId), dataPrefix(cohortId) + "snapshots/"];
 
 /** A cohort whose deletion started and did not finish: the same shape as a cohort, status "deleting". */
 const isDeletingCohort = (doc, id) => Boolean(doc && doc.status === DELETING && validCohort({ ...doc, status: "active" }, id));
@@ -60,9 +61,9 @@ async function eraseCohort(container, id) {
   const marked = await storage.downloadJsonOrNull(container, cohortDocName(id));
   if (!marked) throw new CohortDeleteError("COHORT_NOT_FOUND");                          // finished meanwhile by another request
   if (!isDeletingCohort(marked, id)) throw new CohortDeleteError("COHORT_NOT_MARKED");   // never erase a layer that is still in use
-  const [students, ruleSets, imports] = erasableFolders(id);
-  const erased = { students: 0, ruleSets: 0, imports: 0, settings: 0, pointers: 0 };
-  for (const [folder, key] of [[students, "students"], [ruleSets, "ruleSets"], [imports, "imports"]]) {
+  const [students, ruleSets, imports, snapshots] = erasableFolders(id);
+  const erased = { students: 0, ruleSets: 0, imports: 0, snapshots: 0, settings: 0, pointers: 0 };
+  for (const [folder, key] of [[students, "students"], [ruleSets, "ruleSets"], [imports, "imports"], [snapshots, "snapshots"]]) {
     for (const name of await storage.listBlobNames(container, folder)) {
       if (!name.startsWith(folder) || name.slice(folder.length).includes("/")) continue;   // only the folder's own documents
       await storage.deleteBlob(container, name);

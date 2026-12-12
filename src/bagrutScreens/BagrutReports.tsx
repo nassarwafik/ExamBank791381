@@ -5,6 +5,7 @@ import { exportFilename, exportRows } from "../reports/reportExport";
 import { downloadXlsx } from "../reports/xlsx";
 import { SecondFactorCancelled, bagrutApi, needsSecondFactor, type BagrutReportAnswer, type BagrutScopeRef } from "./bagrutApi";
 import BagrutReportView from "./BagrutReportView";
+import BagrutTrend from "./BagrutTrend";
 import { cardsPrint, reportExport, reportPrint, type ReportContext } from "./bagrutReportView";
 import { useSecondFactorRetry } from "./useSecondFactorRetry";
 
@@ -16,13 +17,15 @@ import { useSecondFactorRetry } from "./useSecondFactorRetry";
  *   تنزيل Excel                    every student with each subject, the grades that count, and the same sections — no identity number
  *   Excel مع أرقام الهوية (المركّز) the layer coordinator's export: a second factor of the last ten minutes, recorded by the server (ق4)
  *   طباعة بطاقات الطلاب            each student's own card, exactly what the student's screen shows — for one class at a time
+ *   الطبقة عبر الزمن (BGR31)        the kept snapshots of the layer's counts; the coordinator keeps today's (BagrutTrend.tsx)
  *
  * Presentation only: a refusal is shown as it is, and every file is made from the server's report, never from numbers computed here.
  */
 const now = () => new Date().toLocaleString("ar", { numberingSystem: "latn", dateStyle: "medium", timeStyle: "short" } as Intl.DateTimeFormatOptions);
 
-export default function BagrutReports({ token, scopeRef, scopeLabel, classes, onOpenStudent }: {
+export default function BagrutReports({ token, scopeRef, scopeLabel, classes, onOpenStudent, archived = false }: {
   token: string; scopeRef: BagrutScopeRef; scopeLabel: string; classes: { classId: string; name: string }[]; onOpenStudent: (studentId: string) => void;
+  archived?: boolean;
 }) {
   const [answer, setAnswer] = useState<BagrutReportAnswer | null>(null);
   const [error, setError] = useState("");
@@ -96,6 +99,7 @@ export default function BagrutReports({ token, scopeRef, scopeLabel, classes, on
       {error && <p className="eb-bg-error" role="alert">{error}</p>}
       {note && <p className="eb-muted" role="status">{note}</p>}
       <BagrutReportView report={report} onOpenStudent={onOpenStudent} />
+      <BagrutTrend token={token} scopeRef={scopeRef} archived={archived} run={run} />
       {prompt}
     </div>
   );

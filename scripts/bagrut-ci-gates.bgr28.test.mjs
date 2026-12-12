@@ -17,7 +17,7 @@ const campaigns = readdirSync(root + "scripts").filter(f => /^mutate-bgr\d+\.mjs
 
 describe("BGR27 the mutation campaigns run in CI", () => {
   it("every campaign on the shared runner is a job of the matrix, and only those", () => {
-    expect(campaigns).toEqual(["bgr21", "bgr22", "bgr23", "bgr24", "bgr25", "bgr26", "bgr29", "bgr30"]);
+    expect(campaigns).toEqual(["bgr21", "bgr22", "bgr23", "bgr24", "bgr25", "bgr26", "bgr29", "bgr30", "bgr31"]);
     const matrix = (mutation.match(/campaign: \[([^\]]+)\]/) || [])[1].split(",").map(s => s.trim()).sort();
     expect(matrix).toEqual(campaigns);
     expect(mutation).toContain("run: node scripts/mutate-${{ matrix.campaign }}.mjs");
