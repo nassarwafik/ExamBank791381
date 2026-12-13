@@ -67,6 +67,8 @@ export type AutomatonDesignIssue = { code: string; state?: string; symbol?: stri
 export type StudyReveal =
   | { kind: "multipleChoice"; optionIds: string[] }
   | { kind: "trueFalse"; answer: boolean }
+  /** BGB1 — the authored right answer as written (the text to show). */
+  | { kind: "shortInput"; answer: string }
   | { kind: "wordBank"; answers: Record<string, string> }
   | { kind: "matching"; pairs: Record<string, string> }
   | { kind: "ordering"; order: string[] }

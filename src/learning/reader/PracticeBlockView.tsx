@@ -208,6 +208,7 @@ export default function PracticeBlockView({ question, activityId, pageId, study,
           <input
             className={"learning-reader-practice-textinput" + (status === "empty" ? "" : " is-" + status)}
             dir="ltr"
+            readOnly={locked}
             inputMode="text"
             autoComplete="off"
             aria-labelledby={baseId + "-q"}
@@ -215,7 +216,7 @@ export default function PracticeBlockView({ question, activityId, pageId, study,
             value={draft}
             onChange={e => { setDraft(e.target.value); if (response) { setResponse(null); setCheck(null); if (server) latestStampRef.current = null; } }}
           />
-          <button type="submit" className="eb-button is-primary is-small" disabled={!draft.trim()}>تحقّق</button>
+          <button type="submit" className="eb-button is-primary is-small" disabled={!draft.trim() || locked}>تحقّق</button>
         </form>
       )}
 
@@ -234,7 +235,7 @@ export default function PracticeBlockView({ question, activityId, pageId, study,
             {status === "right"
               ? <><IconCheck size={14} aria-hidden="true" />✓ صحيح</>
               : reveal
-                ? <><IconClose size={14} aria-hidden="true" /><span>✕ إجابة خاطئة{revealText(question, revealed) ? <> — الإجابة الصحيحة: <strong>{revealText(question, revealed)}</strong></> : isStructuredKind(question.kind) ? " — التصحيح ظاهر بجانب كل جزء" : null}</span></>
+                ? <><IconClose size={14} aria-hidden="true" /><span>✕ إجابة خاطئة{revealText(question, revealed) ? <> — الإجابة الصحيحة: <strong>{question.kind === "shortInput" ? <bdi>{revealText(question, revealed)}</bdi> : revealText(question, revealed)}</strong></> : isStructuredKind(question.kind) ? " — التصحيح ظاهر بجانب كل جزء" : null}</span></>
                 : <><IconClose size={14} aria-hidden="true" />✕ غير صحيح — حاول مرة أخرى</>}
           </p>
           {message && <p className="learning-reader-practice-message">{message}</p>}
@@ -250,7 +251,9 @@ export default function PracticeBlockView({ question, activityId, pageId, study,
       )}
 
       <div className="learning-reader-practice-foot">
-        <p className="learning-reader-practice-hint">{reveal
+        <p className="learning-reader-practice-hint">{reveal && question.kind === "shortInput"
+          ? (eligible ? "اكتب إجابتك ثم اضغط «تحقّق»: تظهر الإجابة الصحيحة والشرح فورًا. إذا أجبت صحيحًا من أول مرة تُسجَّل لك وترفع نقاط قوة هذه الوحدة." : "اكتب إجابتك ثم اضغط «تحقّق»: تظهر الإجابة الصحيحة والشرح فورًا. لا يُحفظ شيء ولا تُحسب نقاط.")
+          : reveal
           ? (eligible ? "اختر إجابتك: تظهر الإجابة الصحيحة والشرح فورًا. إذا أجبت صحيحًا من أول مرة تُسجَّل لك وترفع نقاط قوة هذه الوحدة." : "اختر إجابتك: تظهر الإجابة الصحيحة والشرح فورًا. لا يُحفظ شيء ولا تُحسب نقاط.")
           : eligible ? "تمرين ذاتي: أجب لترى النتيجة فورًا. أول إجابة صحيحة تُسجَّل لك مرة واحدة وترفع نقاط قوة هذه الوحدة (حتى 20 نقطة للوحدة)." : "تمرين ذاتي: أجب لترى النتيجة فورًا. لا يُحفظ شيء ولا تُحسب نقاط."}</p>
         <div className="learning-reader-practice-actions">
@@ -291,6 +294,7 @@ function localReveal(question: PracticeQuestion): StudyReveal | null {
   switch (question.kind) {
     case "multipleChoice": { const ids = question.options.filter(o => o.correct === true).map(o => o.id); return ids.length ? { kind: "multipleChoice", optionIds: ids } : null; }
     case "trueFalse": return typeof question.answer === "boolean" ? { kind: "trueFalse", answer: question.answer } : null;
+    case "shortInput": return typeof question.answer === "string" && question.answer.trim() ? { kind: "shortInput", answer: question.answer.trim() } : null;
     case "wordBank": return question.answers ? { kind: "wordBank", answers: { ...question.answers } } : null;
     case "matching": return question.pairs ? { kind: "matching", pairs: { ...question.pairs } } : null;
     case "ordering": return question.order ? { kind: "ordering", order: [...question.order] } : null;
@@ -319,6 +323,7 @@ function localParts(question: PracticeQuestion, response: LearningResponse): Rec
 function revealText(question: PracticeQuestion, revealed: StudyReveal | null): string {
   if (!revealed) return "";
   if (revealed.kind === "trueFalse") return revealed.answer ? "صح" : "خطأ";
+  if (revealed.kind === "shortInput") return question.kind === "shortInput" ? revealed.answer : "";
   if (question.kind !== "multipleChoice" || revealed.kind !== "multipleChoice") return "";
   return question.options.filter(o => revealed.optionIds.includes(o.id)).map(o => o.text).join(" · ");
 }

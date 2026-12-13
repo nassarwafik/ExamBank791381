@@ -604,18 +604,19 @@ function enrichmentKindLabel(block: ContentBlock): string {
 
 /**
  * Reveal mode (types.ts RevealMarker): exactly `true`, on a question kind whose right answer can be shown (multipleChoice /
- * trueFalse / the structured kinds), with an answer key and an explanation in the authored content. A SERVED body (serverCheck) carries
+ * trueFalse / shortInput (BGB1) / the structured kinds), with an answer key and an explanation in the authored content. A SERVED body (serverCheck) carries
  * neither — the server holds them — so only the kind is checked there.
  */
 function checkReveal(block: Extract<ContentBlock, { type: "practice" }>, add: (c: ContentIssueCode, m: string, l?: Loc) => void, loc: Loc) {
   const q = block.question;
   if (block.reveal !== true) { add("invalid-reveal", "reveal must be exactly true", loc); return; }
-  if (q?.kind !== "multipleChoice" && q?.kind !== "trueFalse" && !isStructuredKind(q?.kind)) {
-    add("invalid-reveal", "reveal is only for multipleChoice / trueFalse / wordBank / matching / ordering / classify questions", loc); return;
+  if (q?.kind !== "multipleChoice" && q?.kind !== "trueFalse" && q?.kind !== "shortInput" && !isStructuredKind(q?.kind)) {
+    add("invalid-reveal", "reveal is only for multipleChoice / trueFalse / shortInput / wordBank / matching / ordering / classify questions", loc); return;
   }
   if (block.serverCheck === true) return;
   const keyed = q.kind === "multipleChoice" ? q.options.some(o => o.correct === true)
     : q.kind === "trueFalse" ? typeof q.answer === "boolean"
+    : q.kind === "shortInput" ? isNonEmptyString(q.answer)
     : q.kind === "wordBank" ? !!q.answers && Object.keys(q.answers).length > 0
     : q.kind === "matching" ? !!q.pairs && Object.keys(q.pairs).length > 0
     : q.kind === "ordering" ? !!q.order && q.order.length > 0

@@ -36,6 +36,8 @@ export const COURSE_STUDENT_TOOLS: Readonly<Record<string, StudentToolsSpecV1>> 
   // شبكات الاتصال and its summary sheets
   "791381": NETWORKS,
   "791381s": NETWORKS,
+  // BGB1 — «791381 حلول امتحانات بجروت»: the same tools, «مختبر الشبكات» above all, to try a question's network
+  "791381b": NETWORKS,
   // أسس علم الحاسوب
   "899371": {
     version: 1,

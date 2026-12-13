@@ -104,7 +104,8 @@ export const localEvaluator: LearningQuestionEvaluator = {
         return verdict(question.answer === (response as { value: boolean }).value);
       case "shortInput":
         if (question.answer === undefined) return { status: "unknown" };
-        return verdict(norm(question.answer) === norm((response as { text: string }).text));
+        // BGB1 — `accept`: other right spellings, compared after the same normalisation.
+        return verdict([question.answer, ...(question.accept ?? [])].some(a => typeof a === "string" && norm(a) !== "" && norm(a) === norm((response as { text: string }).text)));
       case "fillBlank": {
         const keys = question.answers;
         if (!keys || keys.length === 0) return { status: "unknown" };
