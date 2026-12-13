@@ -5,7 +5,7 @@ import type { CompiledRules } from "../bagrut/engine";
 import type { BagrutHomeroom } from "./bagrutApi";
 import { CERTIFICATE_LABEL, CERTIFICATE_TONE, INTERVENTION_LABEL, reasonText } from "./bagrutText";
 import { dueFollowUps, schoolDay } from "./bagrutInterventions";
-import { STATUS_ORDER, dashboardRows, followUp, matchesSearch, statusCounts, type DashboardRow } from "./bagrutView";
+import { STATUS_ORDER, dashboardRows, matchesSearch, statusCounts, statusSections, type DashboardRow } from "./bagrutView";
 
 /**
  * One student as a CARD (owner request 2026-12-09): a round picture — a generic student icon — the name, the class and the status.
@@ -31,7 +31,8 @@ function StudentTile({ row, compiled, detailed, onOpen }: { row: DashboardRow; c
 
 /**
  * BGR5 — «بجروتي+»: the layer dashboard (design record §8, §19): how many students stand in each certificate status, per homeroom
- * class and in all; «يحتاج متابعة» with the most urgent first; and an instant search by name. A homeroom teacher sees the same for
+ * class and in all; the students in one section per status, the eligible first (owner request 2026-12-13: «مستحق», then «في خطر»,
+ * «يحتاج قرارًا», «ينقصه», «غير ممكن»); and an instant search by name. A homeroom teacher sees the same for
  * her class. Every status is the server's (the engine, with the cohort's active rules) and is written in words. The identity number
  * is not shown here (owner decision ق4): it is in the student's card.
  */
@@ -39,7 +40,7 @@ export default function BagrutDashboard({ compiled, homerooms, onOpenStudent }: 
   const [search, setSearch] = useState("");
   const rows = useMemo(() => dashboardRows(homerooms), [homerooms]);
   const counts = useMemo(() => statusCounts(rows), [rows]);
-  const urgent = useMemo(() => followUp(rows), [rows]);
+  const sections = useMemo(() => statusSections(rows), [rows]);
   // BGR34 (§48): the interventions whose follow-up day has come (the school's day), from the records already read.
   const due = useMemo(() => dueFollowUps(homerooms, schoolDay(Date.now())), [homerooms]);
   const found = search.trim() ? rows.filter(r => matchesSearch(r.student.displayName, search)) : null;
@@ -94,16 +95,17 @@ export default function BagrutDashboard({ compiled, homerooms, onOpenStudent }: 
           </ul>
         </section>
       )}
-      {compiled && !found && (
-        <section aria-labelledby="eb-bg-followup">
-          <h3 id="eb-bg-followup">يحتاج متابعة ({urgent.length})</h3>
-          {urgent.length === 0 ? <p className="eb-muted">لا أحد: كل الطلاب مستحقون بحسب القواعد.</p> : (
+      {compiled && !found && sections.map(({ status, rows: list }) => {
+        const id = "eb-bg-status-" + (status || "unknown");
+        return (
+          <section key={id} aria-labelledby={id} className={"eb-bg-status-section" + (status ? " is-" + CERTIFICATE_TONE[status] : "")}>
+            <h3 id={id}>{status ? CERTIFICATE_LABEL[status] : "لم تُحسب حالته"} ({list.length})</h3>
             <ul className="eb-bg-tiles">
-              {urgent.map(r => <StudentTile key={r.student.userId} row={r} compiled={compiled} detailed onOpen={onOpenStudent} />)}
+              {list.map(r => <StudentTile key={r.student.userId} row={r} compiled={compiled} detailed onOpen={onOpenStudent} />)}
             </ul>
-          )}
-        </section>
-      )}
+          </section>
+        );
+      })}
     </div>
   );
 }

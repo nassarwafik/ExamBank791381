@@ -77,6 +77,13 @@
 .eb-bg-tile.is-warn{ border-inline-start-color:var(--eb-warn); }
 .eb-bg-tile.is-danger{ border-inline-start-color:var(--eb-danger); }
 .eb-bg-tile.is-info{ border-inline-start-color:var(--eb-info); }
+/* «متابعة الصف»: one section per status (owner request 2026-12-13), its heading marked in the status's colour. */
+.eb-bg-status-section{ margin-block:var(--eb-space-4); }
+.eb-bg-status-section > h3{ border-inline-start:4px solid var(--eb-line); padding-inline-start:var(--eb-space-2); }
+.eb-bg-status-section.is-success > h3{ border-inline-start-color:var(--eb-success); }
+.eb-bg-status-section.is-warn > h3{ border-inline-start-color:var(--eb-warn); }
+.eb-bg-status-section.is-danger > h3{ border-inline-start-color:var(--eb-danger); }
+.eb-bg-status-section.is-info > h3{ border-inline-start-color:var(--eb-info); }
 .eb-bg-avatar{ flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; inline-size:48px; block-size:48px; border-radius:50%; background:var(--eb-primary-050); color:var(--eb-primary-strong); border:1px solid var(--eb-primary-100); }
 .eb-bg-tile-body{ display:flex; flex-direction:column; align-items:flex-start; gap:var(--eb-space-1); min-width:0; }
 .eb-bg-tile-open{ text-decoration:none; font-weight:var(--eb-fw-bold); overflow-wrap:anywhere; }

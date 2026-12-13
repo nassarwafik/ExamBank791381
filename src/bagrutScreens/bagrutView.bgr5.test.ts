@@ -7,7 +7,7 @@ import { SEED_RULE_SET } from "../bagrut/seedRuleSet";
 import type { BagrutAttempt, BagrutHomeroom, BagrutRecord, BagrutResults, BagrutStudent } from "./bagrutApi";
 import { STATUS_WORDS } from "./bagrutText";
 import {
-  dashboardRows, draftKey, entryCell, entryColumns, followUp, matchesSearch, milliText, parseCell, questionnairesOf, statusCounts, studentDraft,
+  dashboardRows, draftKey, entryCell, entryColumns, matchesSearch, milliText, parseCell, questionnairesOf, statusCounts, statusSections, studentDraft,
   studentTakes, subjectCell, subjectsInUse, weightText
 } from "./bagrutView";
 
@@ -165,8 +165,9 @@ describe("BGR5 the dashboard", () => {
     expect(statusCounts(rows)).toEqual({ eligible: 1, missing: 1, at_risk: 2, impossible: 1, needs_decision: 0 });
     expect(rows[1]).toMatchObject({ className: "يب 01 تجريبي", status: "at_risk", highestRequired: 70 });
   });
-  it("«يحتاج متابعة»: the most urgent first, then the highest required grade; the eligible are not in it", () => {
-    expect(followUp(rows).map(r => r.student.userId)).toEqual(["s4", "s3", "s2", "s5"]);
+  it("BGR43 one section per status, the eligible first (owner request 2026-12-13), then the highest required grade; nobody dropped", () => {
+    expect(statusSections(rows).map(s => [s.status, s.rows.map(r => r.student.userId)])).toEqual([
+      ["eligible", ["s1"]], ["at_risk", ["s3", "s2"]], ["missing", ["s5"]], ["impossible", ["s4"]], [null, ["s6"]]]);
   });
   it("the search folds Arabic spelling and needs every word", () => {
     expect(matchesSearch("أحمد عليّ", "احمد")).toBe(true);
