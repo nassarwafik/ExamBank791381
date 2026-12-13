@@ -187,7 +187,13 @@ export type WordBankSegment = string | { blank: string };
 export type PracticeQuestion =
   | { kind: "multipleChoice"; prompt: string; options: PracticeOption[]; feedback?: PracticeFeedback }
   | { kind: "trueFalse"; prompt: string; answer?: boolean; feedback?: PracticeFeedback }
-  | { kind: "shortInput"; prompt: string; answer?: string; feedback?: PracticeFeedback }
+  | {
+      kind: "shortInput"; prompt: string; answer?: string;
+      /** BGB1 — other spellings that are also right («conf t» for «configure terminal»). Authored content only: compared after the
+       *  same normalisation as `answer`, never served; `answer` stays the one shown in reveal mode. */
+      accept?: string[];
+      feedback?: PracticeFeedback;
+    }
   | { kind: "fillBlank"; prompt: string; answers?: string[]; feedback?: PracticeFeedback }
   | { kind: "wordBank"; prompt: string; segments: WordBankSegment[]; bank: string[]; answers?: Record<string, string>; feedback?: PracticeFeedback }
   | { kind: "matching"; prompt: string; left: PracticeItem[]; right: PracticeItem[]; pairs?: Record<string, string>; feedback?: PracticeFeedback }
@@ -225,7 +231,8 @@ export interface ServerCheckMarker {
  * mode earns its Strength only when the learner's answers before it were not wrong: once the right answer has been shown after a
  * wrong one, a later right answer is judged but never recorded (server authority, learning-study.js `revealed`).
  * Allowed on multipleChoice / trueFalse and the structured kinds (wordBank / matching / ordering / classify) when the question
- * carries an answer key and an explanation.
+ * carries an answer key and an explanation. BGB1 (docs/enterprise-bagrut-exam-books.md) — also on shortInput: the reply then carries
+ * the authored `answer` as written (the text to show), never the `accept` spellings.
  */
 export interface RevealMarker {
   reveal?: true;

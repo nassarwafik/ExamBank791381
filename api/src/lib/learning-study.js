@@ -84,7 +84,9 @@ function evaluateStudyResponse(key, response) {
     case "trueFalse":
       return response.kind === "trueFalse" && typeof response.value === "boolean" && response.value === key.answer;
     case "shortInput":
-      return response.kind === "shortInput" && typeof response.text === "string" && response.text.trim() !== "" && norm(response.text) === norm(key.answer);
+      // BGB1 — `accept`: other right spellings (normalised when the index was built), compared the same way as `answer`.
+      return response.kind === "shortInput" && typeof response.text === "string" && response.text.trim() !== ""
+        && (norm(response.text) === norm(key.answer) || (Array.isArray(key.accept) && key.accept.some(a => typeof a === "string" && a !== "" && norm(response.text) === norm(a))));
     case "practice-table": {
       if (response.kind !== "practice-table" || !response.choices || typeof response.choices !== "object" || Array.isArray(response.choices)) return false;
       const cells = key.cells && typeof key.cells === "object" ? key.cells : {};

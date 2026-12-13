@@ -240,6 +240,9 @@ describe("learning-materials-catalog — teacher catalog endpoint", () => {
     ] }, { courseId: "883589w", title: "883589W — لغات الويب وقواعد البيانات", subject: "مشروع 883589", modules: [
       // WL: «883589W», generated with its content (its exact list is pinned by course883589w.test.ts)
       ...listLearningModules("883589w"),
+    ] }, { courseId: "791381b", title: "791381 حلول امتحانات بجروت", subject: "أنظمة محوسبة", modules: [
+      // BGB1: «791381 حلول امتحانات بجروت», generated with its content (its exact list is pinned by course791381b.test.ts)
+      ...listLearningModules("791381b"),
     ] }] });
     expect(JSON.stringify(r.jsonBody)).not.toMatch(/791381-m31|pages|lessons|blocks|answer|pdf/i);
   });

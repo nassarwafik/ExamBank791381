@@ -101,7 +101,8 @@ describe("791381s reveal — checkResponse / revealOf (pure)", () => {
       expect(r.feedback.explanation, JSON.stringify(bad)).toBeUndefined();
     }
     expect(revealOf(tf.key, { kind: "multipleChoice", optionId: "a" })).toBeNull();
-    expect(revealOf({ kind: "shortInput", answer: "x" }, { kind: "shortInput", text: "y" })).toBeNull();   // not a reveal kind
+    // a shortInput key is normalised: without the authored text beside it (BGB1 `shown`) it reveals nothing
+    expect(revealOf({ kind: "shortInput", answer: "x" }, { kind: "shortInput", text: "y" })).toBeNull();
   });
 });
 

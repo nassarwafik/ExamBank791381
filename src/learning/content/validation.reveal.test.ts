@@ -21,9 +21,15 @@ describe("reveal questions", () => {
   it("a keyed multipleChoice / trueFalse with an explanation is valid", () => {
     expect(validateLearningCourseContent(withPage([MC, TF], "practice"))).toEqual([]);
   });
-  it("reveal must be exactly true, on multipleChoice / trueFalse only", () => {
+  it("reveal must be exactly true, on a kind whose answer can be shown (never fillBlank)", () => {
     expect(codes(withPage([{ ...MC, reveal: "yes" } as unknown as ContentBlock]))).toContain("invalid-reveal");
-    expect(codes(withPage([{ id: "rv-q3", type: "practice", origin: "teacher-enrichment", reveal: true, question: { kind: "shortInput", prompt: "؟", answer: "x", feedback: { explanation: "…" } } }]))).toContain("invalid-reveal");
+    expect(codes(withPage([{ id: "rv-q3", type: "practice", origin: "teacher-enrichment", reveal: true, question: { kind: "fillBlank", prompt: "؟", answers: ["x"], feedback: { explanation: "…" } } }]))).toContain("invalid-reveal");
+  });
+  it("BGB1 — a keyed shortInput with an explanation may reveal; without its answer or its explanation it may not", () => {
+    const SI = { id: "rv-q4", type: "practice", origin: "teacher-enrichment", reveal: true, question: { kind: "shortInput", prompt: "؟", answer: "x", accept: ["y"], feedback: { explanation: "…" } } } as ContentBlock;
+    expect(validateLearningCourseContent(withPage([SI], "practice"))).toEqual([]);
+    expect(codes(withPage([{ ...SI, question: { kind: "shortInput", prompt: "؟", feedback: { explanation: "…" } } } as ContentBlock]))).toContain("invalid-reveal");
+    expect(codes(withPage([{ ...SI, question: { kind: "shortInput", prompt: "؟", answer: "x" } } as ContentBlock]))).toContain("invalid-reveal");
   });
   it("an authored reveal question needs its key and its explanation", () => {
     const noKey = structuredClone(MC) as Extract<ContentBlock, { type: "practice" }>;

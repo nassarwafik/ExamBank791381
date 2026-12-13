@@ -431,7 +431,7 @@
 .learning-reader-practice-verdict.is-wrong{ border-color:var(--eb-danger); }
 .learning-reader-practice-verdict .learning-reader-practice-feedback{ margin:0; font-size:var(--eb-read-fs-label); }
 .learning-reader-practice-message, .learning-reader-practice-explain{ margin:0; color:var(--eb-text); font-size:var(--eb-read-fs-card); line-height:var(--eb-read-lh); }
-.learning-reader-practice-explain{ color:var(--eb-text-secondary); }
+.learning-reader-practice-explain{ color:var(--eb-text-secondary); white-space:pre-line; }   /* BGB1: a worked solution keeps its lines */
 .learning-reader-practice-hints{ margin:0; padding-inline-start:var(--eb-space-4); display:flex; flex-direction:column; gap:4px; color:var(--eb-text); font-size:var(--eb-read-fs-card); line-height:var(--eb-read-lh); }
 .learning-reader-practice-hintno{ margin-inline-end:var(--eb-space-1); padding:0 var(--eb-space-1); border-radius:var(--eb-r-sm); background:var(--eb-surface-2); color:var(--eb-text-secondary); font-size:var(--eb-read-fs-tag); font-weight:var(--eb-fw-semibold); }
 .learning-reader-practice-actions{ display:flex; flex-wrap:wrap; gap:var(--eb-space-1); }

@@ -50,7 +50,8 @@ function findCheckActivity(index, pageId, activityId) {
   const entry = Object.prototype.hasOwnProperty.call(page.activities, a) ? page.activities[a] : null;
   if (!entry || typeof entry !== "object" || !entry.key || typeof entry.key.kind !== "string") return null;
   const fb = entry.feedback && typeof entry.feedback === "object" ? entry.feedback : {};
-  return { moduleId: cleanId(page.moduleId), key: entry.key, study: entry.study === true, feedback: fb, reveal: entry.reveal === true };
+  const shown = typeof entry.shown === "string" && entry.shown.trim() ? entry.shown : undefined;   // BGB1 — a reveal shortInput's answer as written
+  return { moduleId: cleanId(page.moduleId), key: entry.key, study: entry.study === true, feedback: fb, reveal: entry.reveal === true, ...(shown ? { shown } : {}) };
 }
 
 const text = v => (typeof v === "string" && v.trim() ? v : undefined);
@@ -89,7 +90,7 @@ function checkResponse(activity, response) {
   const feedback = {};
   const message = text(correct ? fb.correct : fb.incorrect);
   if (message) feedback.message = message;
-  const reveal = activity.reveal === true ? revealOf(activity.key, response) : null;
+  const reveal = activity.reveal === true ? revealOf(activity.key, response, activity.shown) : null;
   if ((correct || reveal) && text(fb.explanation)) feedback.explanation = fb.explanation;
   if (!correct && !reveal && Array.isArray(fb.hints)) { const hints = fb.hints.filter(h => text(h)); if (hints.length) feedback.hints = hints; }
   const out = { correct, feedback };
@@ -142,11 +143,14 @@ function partsOf(key, response) {
  * The right answer of a REVEAL block, returned only for a well-formed response OF THE SAME KIND (an answer to this question):
  * multipleChoice → { kind, optionIds }, trueFalse → { kind, answer }; the structured kinds (Phase 3) → wordBank { answers },
  * matching { pairs }, ordering { order }, classify { assign } — for a response of the same kind that answers every part. Anything
- * else → null. Pure. (shortInput is not a reveal kind: its key is stored normalised, which is not the text to show.)
+ * else → null. Pure. A shortInput (BGB1) reveals `shown` — the authored answer as written, kept beside the key in the check index
+ * (the key itself is normalised, which is not the text to show) — for a non-empty answer; without `shown` it reveals nothing.
  */
-function revealOf(key, response) {
+function revealOf(key, response, shown) {
   if (!key || !response || typeof response !== "object" || response.kind !== key.kind) return null;
   switch (key.kind) {
+    case "shortInput":
+      return typeof response.text === "string" && response.text.trim() !== "" && typeof shown === "string" && shown.trim() !== "" ? { kind: "shortInput", answer: shown } : null;
     case "multipleChoice":
       return typeof response.optionId === "string" && response.optionId !== "" && Array.isArray(key.correct) ? { kind: "multipleChoice", optionIds: [...key.correct] } : null;
     case "trueFalse":

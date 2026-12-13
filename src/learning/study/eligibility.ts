@@ -34,7 +34,7 @@ export const normalizeStudyText = (s: string): string => foldArabicDigits(String
 export type StudyActivityKey =
   | { kind: "multipleChoice"; correct: string[] }
   | { kind: "trueFalse"; answer: boolean }
-  | { kind: "shortInput"; answer: string }
+  | { kind: "shortInput"; answer: string; accept?: string[] }
   | { kind: "practice-table"; cells: Record<string, string> }
   | { kind: "wordBank"; answers: Record<string, string> }
   | { kind: "matching"; pairs: Record<string, string> }
@@ -59,7 +59,10 @@ export function practiceQuestionKey(question: PracticeQuestion): StudyActivityKe
       return typeof question.answer === "boolean" ? { kind: "trueFalse", answer: question.answer } : null;
     case "shortInput": {
       const answer = typeof question.answer === "string" ? normalizeStudyText(question.answer) : "";
-      return answer ? { kind: "shortInput", answer } : null;
+      if (!answer) return null;
+      // BGB1 — other right spellings, normalised the same way; absent (as before) when the question names none.
+      const accept = [...new Set((question.accept ?? []).map(a => (typeof a === "string" ? normalizeStudyText(a) : "")))].filter(a => a && a !== answer);
+      return accept.length ? { kind: "shortInput", answer, accept } : { kind: "shortInput", answer };
     }
     case "wordBank":
       return question.answers && Object.keys(question.answers).length > 0 ? { kind: "wordBank", answers: { ...question.answers } } : null;

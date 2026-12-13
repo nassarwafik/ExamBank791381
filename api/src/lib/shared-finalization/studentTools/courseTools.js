@@ -24,6 +24,7 @@ const NETWORKS = {
 exports.COURSE_STUDENT_TOOLS = Object.freeze({
     "791381": NETWORKS,
     "791381s": NETWORKS,
+    "791381b": NETWORKS,
     "899371": {
         version: 1,
         tools: [
