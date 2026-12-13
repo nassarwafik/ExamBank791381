@@ -3,7 +3,7 @@
 // status are always the engine's answer; this file only decides which column a value sits in and what a typed cell means.
 import { GRADE_STATUSES, MILLI, isGrade, readQuestionnaire, requiredGrade, subjectResult, type CertificateStatus, type CompiledRules, type GradeStatus, type RequiredGrade, type StudentGrades, type SubjectResult } from "../bagrut/engine";
 import type { BagrutAttempt, BagrutHomeroom, BagrutRecord, BagrutStudent, GradeOp, SaveItem } from "./bagrutApi";
-import { CERTIFICATE_URGENCY, STATUS_SHORT, STATUS_WORDS, labelOf } from "./bagrutText";
+import { STATUS_SHORT, STATUS_WORDS, labelOf } from "./bagrutText";
 
 /** 82000 → "82", 82500 → "82.5": a questionnaire grade (×1000 in the engine) as text. No rounding: the digits the engine holds. */
 export function milliText(milli: number): string {
@@ -271,12 +271,18 @@ export function statusCounts(rows: readonly DashboardRow[]): Record<CertificateS
   for (const r of rows) if (r.status) counts[r.status]++;
   return counts;
 }
-/** «يحتاج متابعة»: everyone who is not eligible, the most urgent first; within a status, the one who needs the highest grade first. */
-export function followUp(rows: readonly DashboardRow[]): DashboardRow[] {
-  return rows.filter(r => r.status !== null && r.status !== "eligible").sort((a, b) =>
-    CERTIFICATE_URGENCY[a.status as CertificateStatus] - CERTIFICATE_URGENCY[b.status as CertificateStatus]
-    || (b.highestRequired ?? -1) - (a.highestRequired ?? -1)
-    || a.student.displayName.localeCompare(b.student.displayName, "ar"));
+/**
+ * «متابعة الصف» (owner request 2026-12-13): every student in ONE section by status, in this order — the eligible first, then «في خطر»,
+ * «يحتاج قرارًا», «ينقصه» and «غير ممكن بالعلامات الحالية». Within a section the one who needs the highest grade first, then by name.
+ * A student whose status the server did not compute (no rules read for the record) is the last section, `status: null`: shown, never
+ * dropped. Empty sections are not returned.
+ */
+export const SECTION_ORDER: CertificateStatus[] = ["eligible", "at_risk", "needs_decision", "missing", "impossible"];
+export function statusSections(rows: readonly DashboardRow[]): Array<{ status: CertificateStatus | null; rows: DashboardRow[] }> {
+  const order = (a: DashboardRow, b: DashboardRow) => (b.highestRequired ?? -1) - (a.highestRequired ?? -1) || a.student.displayName.localeCompare(b.student.displayName, "ar");
+  const known = new Set<CertificateStatus | null>(SECTION_ORDER);
+  return [...SECTION_ORDER.map(status => ({ status, rows: rows.filter(r => r.status === status).sort(order) })),
+    { status: null, rows: rows.filter(r => !known.has(r.status)).sort(order) }].filter(section => section.rows.length > 0);
 }
 /** A name as the search and the JSON grades compare it: no marks or tatweel, hamza forms and final letters folded, spaces collapsed. */
 export const foldName = (text: string): string => String(text || "").toLowerCase().replace(/[ً-ْـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, " ").trim();
