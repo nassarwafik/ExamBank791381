@@ -261,7 +261,15 @@ const COURSES = [
     title: "791381 حلول امتحانات بجروت",
     subject: "أنظمة محوسبة",
     modules: [
-      { moduleId: "791381b-m01", title: "بجروت صيف 2024", order: 1 }
+      { moduleId: "791381b-m03", title: "بجروت صيف 2026", order: 1 },
+      { moduleId: "791381b-m02", title: "بجروت صيف 2025", order: 2 },
+      { moduleId: "791381b-m01", title: "بجروت صيف 2024", order: 3 },
+      { moduleId: "791381b-m04", title: "بجروت صيف 2023", order: 4 },
+      { moduleId: "791381b-m05", title: "بجروت صيف موعد خاص 2022", order: 5 },
+      { moduleId: "791381b-m06", title: "بجروت صيف 2021", order: 6 },
+      { moduleId: "791381b-m07", title: "بجروت صيف 2021 — موعد العاجزين", order: 7 },
+      { moduleId: "791381b-m08", title: "بجروت صيف 2020", order: 8 },
+      { moduleId: "791381b-m09", title: "بجروت صيف 2019", order: 9 }
     ]
   },
   // END 791381b

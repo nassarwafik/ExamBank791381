@@ -104,9 +104,33 @@ describe("791381b — the bodies", () => {
     for (const item of ["أ", "ب", "ج", "د", "هـ", "و", "ز", "ح", "ط", "ي", "ي أ", "ي ب", "ي ج", "ي د", "ط و", "ط ز"]) {
       expect(titles.filter(t => t.startsWith("السؤال 26 " + item + " —")).length, "26 " + item).toBe(1);
     }
+    expect(JSON.stringify(m)).not.toMatch(/السؤال 27/);
+  });
+  // BGB2: the remaining exams of نموذج 791381, grouped by their structure; the graphics specialisation (D1) is never in the book —
+  // in 2024 its question is 27, in 2025 24, in 2026 26; the older exams (2019–2023) have no such chapter.
+  const EXAMS: [string, string, string, number][] = [   // module, title, batch, the question numbers every exam must have (1..n)
+    ["m03", "بجروت صيف 2026", "b1", 24], ["m02", "بجروت صيف 2025", "b1", 22], ["m01", "بجروت صيف 2024", "b1", 25],
+    ["m04", "بجروت صيف 2023", "b2", 32], ["m05", "بجروت صيف موعد خاص 2022", "b2", 32],
+    ["m06", "بجروت صيف 2021", "b3", 7], ["m07", "بجروت صيف 2021 — موعد العاجزين", "b3", 7], ["m08", "بجروت صيف 2020", "b3", 7], ["m09", "بجروت صيف 2019", "b3", 7],
+  ];
+  it("BGB2: nine exams, newest first, each in the batch of its structure, with every question of the exam", async () => {
+    expect(manifest.modules.map(m => m.id)).toEqual(EXAMS.map(([m]) => CID + "-" + m));
+    expect(manifest.modules.map(m => m.title)).toEqual(EXAMS.map(([, t]) => t));
+    for (const [m, , batch] of EXAMS) expect(manifest.batches!.find(b => b.moduleIds.includes(CID + "-" + m))?.id, m).toBe(batch);
+    const mods = await loadAll();
+    for (const [m, , , last] of EXAMS) {
+      const titles = pagesOf(mods.filter(x => x.id === CID + "-" + m)).map(p => p.title);
+      for (let n = 1; n <= last; n++) expect(titles.some(t => new RegExp("^السؤال " + n + "( |$)").test(t)), m + " Q" + n).toBe(true);
+    }
+  });
+  it("BGB2: every question page can be answered; the specialisation «التطبيقات الغرافية» is in no exam", async () => {
     for (const mod of await loadAll()) {
-      const text = JSON.stringify(mod);
-      expect(text, mod.id).not.toMatch(/السؤال 27|التطبيقات الغرافي/);
+      for (const l of mod.lessons) for (const p of l.pages) {
+        if (!p.title.startsWith("السؤال")) continue;
+        const instructions = p.blocks.every(b => b.type !== "practice") && /طريقة الإجابة/.test(p.title);
+        if (!instructions) expect(p.blocks.some(b => b.type === "practice"), p.id + " " + p.title).toBe(true);
+      }
+      expect(JSON.stringify(mod), mod.id).not.toMatch(/التطبيقات الغرافي|Photoshop|Illustrator|גרפיקה/);
     }
   });
 });
