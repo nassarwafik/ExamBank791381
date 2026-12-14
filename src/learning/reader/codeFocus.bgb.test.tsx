@@ -3,8 +3,8 @@
 // `scrollable-region-focusable` on 58 pages at 390 px): a network command listing (cli / config / text) wider than a phone scrolls
 // sideways inside its wrapper, and a keyboard user could not reach that scroll. The wrapper is now focusable, a named region, like a
 // book table (P8) and the C# code panel — and the code inside it is unchanged (same <pre>/<code>, exact text, ltr).
-import { describe, it, expect, afterEach } from "vitest";
-import { render, cleanup } from "@testing-library/react";
+import { describe, it, expect, afterEach, vi } from "vitest";
+import { render, cleanup, act } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import LearningPageRenderer, { type ReaderPageHeader } from "./LearningPageRenderer";
@@ -75,5 +75,33 @@ describe("a listing that fits its width is not a tab stop", () => {
       expect(wrap.getAttribute("role")).toBe("region");
       expect(wrap.getAttribute("aria-label")).toBe("إعدادات");
     } finally { restore(); }
+  });
+  it("measured again when its size changes: narrowed it becomes a tab stop, widened again it stops being one (review RF2)", () => {
+    // a ResizeObserver stub that keeps the callback and the observed elements, so the test plays a resize
+    const seen: { cb: () => void; els: Element[] }[] = [];
+    class StubObserver { els: Element[] = []; cb: () => void; constructor(cb: () => void) { this.cb = cb; seen.push(this); } observe(el: Element) { this.els.push(el); } disconnect() { this.els = []; } }
+    vi.stubGlobal("ResizeObserver", StubObserver);
+    let client = 360;
+    const proto = HTMLElement.prototype, own = (k: string) => Object.getOwnPropertyDescriptor(proto, k);
+    const saved = { clientWidth: own("clientWidth"), scrollWidth: own("scrollWidth") };
+    Object.defineProperty(proto, "clientWidth", { configurable: true, get() { return client; } });
+    Object.defineProperty(proto, "scrollWidth", { configurable: true, get() { return 520; } });
+    try {
+      client = 600;                                                                   // wide screen: it fits
+      const { container } = render(<LearningPageRenderer header={header} body={{ kind: "ready", page: page("cli", CODE) }} />);
+      const wrap = container.querySelector(".learning-reader-codewrap") as HTMLElement;
+      expect(wrap.hasAttribute("tabindex")).toBe(false);
+      const ro = seen.find(o => o.els.includes(wrap));
+      expect(ro, "the wrapper is observed").toBeDefined();
+      client = 360; act(() => ro!.cb());                                              // narrowed: it scrolls now
+      expect(wrap.getAttribute("tabindex")).toBe("0");
+      expect(wrap.getAttribute("role")).toBe("region");
+      client = 600; act(() => ro!.cb());                                              // widened again
+      expect(wrap.hasAttribute("tabindex")).toBe(false);
+      expect(wrap.hasAttribute("role")).toBe(false);
+    } finally {
+      for (const [k, d] of Object.entries(saved)) { if (d) Object.defineProperty(proto, k, d); else delete (proto as unknown as Record<string, unknown>)[k]; }
+      vi.unstubAllGlobals();
+    }
   });
 });

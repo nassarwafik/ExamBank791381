@@ -50,10 +50,11 @@ export const ADDR_OSPF = BUILD({
   hints: [
     "العنوان مكتوب في الرسم بجانب المنفذ. `/16` قناعه `255.255.0.0`، و`/24` قناعه `255.255.255.0`. في R1: `interface g0/0` ثم `ip address 172.16.1.254 255.255.0.0` ثم `no shutdown`.",
     "في R2: `interface g0/1` ثم `ip address 192.168.23.2 255.255.255.0` ثم `no shutdown`. جرّب `show ip route`: الحرف C يعني شبكة موصولة مباشرة. ومن PC1 جرّب `ping 192.168.23.2`: هكذا تعرف أنّ العنوان نفسه صحيح.",
-    "الـ wildcard عكس القناع: لـ `/16` هو `0.0.255.255`، ولـ `/24` هو `0.0.0.255`.",
-    "في R1: `router ospf 1` ثم `network 172.16.0.0 0.0.255.255 area 0` ثم `network 192.168.23.0 0.0.0.255 area 0`.",
+    "الـ wildcard عكس القناع: اطرح كل خانة في القناع من 255.",
+    "في R1: `router ospf 1`، ثم سطر network لكل شبكة موصولة به: عنوان الشبكة (لا عنوان المنفذ)، ثم الـ wildcard، ثم `area 0`.",
   ],
-  explanation: "عنوان المنفذ وقناعه يحدّدان الشبكة الموصولة بالراوتر (السطر C في جدول التوجيه). بعدها كل أمر network في OSPF يشغّل OSPF على المنافذ التي في تلك الشبكة ويعلن عنها: السطر الأول يعلن شبكة PC1 وPC2، والثاني يشغّل OSPF على الرابط إلى R2، فيتبادل الراوتران المسارات ويظهر الحرف O.",
+  explanation: "عنوان المنفذ وقناعه يحدّدان الشبكة الموصولة بالراوتر (السطر C في جدول التوجيه). بعدها كل أمر network في OSPF يشغّل OSPF على المنافذ التي في تلك الشبكة ويعلن عنها: السطر الأول يعلن شبكة PC1 وPC2، والثاني يشغّل OSPF على الرابط إلى R2، فيتبادل الراوتران المسارات ويظهر الحرف O. "
+    + "انتبه: المختبر يقبل أيضًا wildcard أضيق ما دام يضمّ عنوان المنفذ (مثل `172.16.1.0 0.0.0.255`)، ولا يميّز المناطق (area)؛ جواب السؤال هو `0.0.255.255` و`area 0`.",
   solution: { config: topo2Net(), actions: topo2Base() },
 });
 
@@ -74,14 +75,14 @@ export const ACL_R2 = BUILD({
     linkGoal("link", "R1 وR2 موصولان (الشبكة `192.168.23.0/24`)", "r1", "r2"),
     labReach("blocked", "PC2 لا يصل إلى PC3 في الشبكة المحلّيّة لـ R2 (ممنوع بالقائمة 5)", "pc2", "192.168.1.2", false),
     labReach("pc1", "PC1 ما زال يصل إلى PC3 (`192.168.1.2`)", "pc1", "192.168.1.2"),
-    labReach("pc2r2", "PC2 ما زال يصل إلى R2 نفسه (`192.168.23.2`)", "pc2", "192.168.23.2"),
+    labReach("pc2r2", "PC2 ما زال يصل إلى R2 نفسه (`192.168.1.254`)", "pc2", "192.168.1.254"),
   ],
   hints: [
-    "القائمة المعيارية رقمها بين 1 و99، وتفحص عنوان المصدر فقط: `access-list 5 deny 172.16.1.2 0.0.0.0` — الـ wildcard `0.0.0.0` يعني هذا العنوان بالضبط.",
-    "ثم `access-list 5 permit any` — بدون permit يمنع الـ deny الخفيّ كل شيء. والترتيب مهمّ: الراوتر يتوقّف عند أوّل سطر يطابق.",
-    "ثم `interface g0/0` و`ip access-group 5 out` (لا 14 كما طُبع في الامتحان: قائمة غير موجودة لا تمنع شيئًا). جرّب `show access-lists`.",
+    "القائمة المعيارية رقمها بين 1 و99، وتفحص عنوان المصدر فقط. الـ wildcard من أصفار يعني عنوانًا واحدًا بالضبط: أيّ عنوان يجب أن تمنع؟",
+    "والترتيب مهمّ: الراوتر يتوقّف عند أوّل سطر يطابق، وفي آخر كل قائمة deny خفيّ يمنع كل ما لم يُسمح به.",
+    "اربط القائمة بالمنفذ نحو الشبكة المحلّيّة باتّجاه الخروج، وانتبه أن يكون الرقم في `ip access-group` رقم القائمة التي كتبتها. جرّب `show access-lists`.",
   ],
-  explanation: "القائمة المعيارية تفحص المصدر فقط، لذلك نضعها قريبًا من الهدف: على منفذ R2 نحو الشبكة المحلّيّة، باتّجاه الخروج. هي تمنع ما مصدره PC2 من الخروج إلى تلك الشبكة وتسمح بكل ما عداه، لذلك ما زال PC1 يصل إلى PC3، وما زال PC2 يصل إلى R2 نفسه. انتبه: المختبر لا يطبّق قائمة للدخول (in) على رزمة ذاهبة إلى الراوتر نفسه، لذلك لا يكشف كل مكان خاطئ للقائمة (مثل `R2 g0/1` للدخول)؛ جواب السؤال هو `g0/0` للخروج (out). وإذا ربطنا بالمنفذ رقم قائمة غير موجودة (مثل 14)، فلا شيء يُمنع.",
+  explanation: "القائمة المعيارية تفحص المصدر فقط، لذلك نضعها قريبًا من الهدف: على منفذ R2 نحو الشبكة المحلّيّة، باتّجاه الخروج. هي تمنع ما مصدره PC2 من الخروج إلى تلك الشبكة وتسمح بكل ما عداه، لذلك ما زال PC1 يصل إلى PC3، وما زال PC2 يصل إلى R2 نفسه (قائمة الخروج لا تفحص رزمة ذاهبة إلى الراوتر نفسه). انتبه: المختبر لا يطبّق قائمة الدخول (in) على رزمة ذاهبة إلى عنوان المنفذ الذي دخلت منه، أمّا الراوتر الحقيقي فيطبّقها عليها أيضًا؛ جواب السؤال هو `g0/0` للخروج (out). وإذا ربطنا بالمنفذ رقم قائمة غير موجودة (مثل 14)، فلا شيء يُمنع.",
   solution: { config: topo2Net(), actions: topo2Base({ r2Acl: ACL5 }) },
 });
 
@@ -120,9 +121,9 @@ export const XYZ_ROUTE = BUILD({
     labReach("ping", "PC1 («العالم») يصل إلى الخادم `192.135.250.3`", "pc1", "192.135.250.3"),
   ],
   hints: [
-    "`/29` تترك 3 بتّات للحواسيب: 8 عناوين في كل شبكة (0–7، 8–15، …). الخوادم و`192.135.250.6` في المجموعة 0–7، فعنوان الشبكة `192.135.250.0`.",
-    "قناع `/29`: ثلاث خانات 255، وفي الخانة الأخيرة `128 + 64 + 32 + 16 + 8 = 248`، أي `255.255.255.248`.",
-    "في R1: `ip route 192.135.250.0 255.255.255.248 s0/0/1` — الشبكة، قناعها، ثم المنفذ الذي تخرج منه الرزم نحو الشركة. جرّب `show ip route`.",
+    "`/29` تترك 3 بتّات للحواسيب: 8 عناوين في كل شبكة (0–7، 8–15، …). في أيّ مجموعة تقع الخوادم و`192.135.250.6`؟ أوّل عنوان فيها هو عنوان الشبكة.",
+    "قناع `/29`: ثلاث خانات 255، والخانة الأخيرة مجموع البتّات الخمس الأولى: `128 + 64 + 32 + 16 + 8`.",
+    "في R1: `ip route` ثم الشبكة، ثم قناعها، ثم المنفذ الذي تخرج منه الرزم نحو الشركة (`s0/0/1`). جرّب `show ip route`.",
   ],
   explanation: "الراوتر ISP لا يعرف وحده أين شبكة الشركة XYZ. التوجيه الثابت يقول له: كل رزمة إلى `192.135.250.0/29` أرسلها من المنفذ `s0/0/1` نحو RtrA. عندها تصل طلبات «العالم» إلى الخوادم، والردود تعود عبر الطريق الافتراضي في RtrA.",
   solution: { config: xyzNet(), actions: xyzBase(ISP_ROUTE) },
@@ -149,10 +150,12 @@ export const PROOFS = [
     network: { config: topo2Net(), actions: topo2Base({ r2Acl: ACL5.map(l => l.replace("172.16.1.2", "172.16.0.0")) }) }, fails: ["blocked"] },
   { of: ACL_R2, why: "no «permit any»: the implicit deny closes R2's LAN to PC1 as well",
     network: { config: topo2Net(), actions: topo2Base({ r2Acl: ACL5.filter(l => !l.includes("permit")) }) }, fails: ["pc1"] },
-  // pc2r2 catches a list placed on the way TO R2 (here R1 g0/1 out). It cannot catch R2 g0/1 in: the lab does not filter, with an
-  // inbound list, a packet addressed to the router itself (an engine limitation; the explanation says so).
+  // pc2r2 aims at R2 g0/0 (192.168.1.254), not at the port the packet enters by: the lab skips an inbound list only for a packet
+  // addressed to the receiving port's own address (an engine limitation; the explanation says so), so a list on R2 g0/1 in is caught.
   { of: ACL_R2, why: "the same list in R1 on its link port g0/1 out (near the source): PC2 loses R2 itself too",
     network: { config: topo2Net(), actions: topo2Base({ r1Acl: ACL5.map(l => l.replace("interface g0/0", "interface g0/1")) }) }, fails: ["pc2r2"] },
+  { of: ACL_R2, why: "the same list in R2 on its link port g0/1 in: PC2 loses R2's LAN port 192.168.1.254 too",
+    network: { config: topo2Net(), actions: topo2Base({ r2Acl: ACL5.map(l => l.replace("interface g0/0", "interface g0/1").replace(" out", " in")) }) }, fails: ["pc2r2"] },
   { of: XYZ_ROUTE, why: "no static route in ISP: the company's network is unknown",
     network: { config: xyzNet(), actions: xyzBase([]) }, fails: ["route", "web", "ping"] },
   { of: XYZ_ROUTE, why: "the mask 255.255.255.0 instead of /29: the servers answer, but the route is 192.135.250.0/24",

@@ -208,8 +208,8 @@ describe("791381b — BGB3: «جرّب في المختبر»", () => {
       expect(study.includes('"' + b.id + '"'), b.id).toBe(false);
     }
   });
-  it("the text the browser is given (title, description, intro, goals, fallback) never prints an answer of the page's own questions", () => {
-    const check = JSON.parse(readFileSync(root(`api/src/data/learning-check/${CID}.json`), "utf8")) as { pages: Record<string, { activities: Record<string, { shown?: string; key?: { accept?: string[]; answer?: unknown } }> }> };
+  it("the text the browser is given (title, description, intro, goals, fallback, and the hints of a wrong check) never prints an answer of the page's own questions", () => {
+    const check = JSON.parse(readFileSync(root(`api/src/data/learning-check/${CID}.json`), "utf8")) as { pages: Record<string, { activities: Record<string, { shown?: string; key?: { accept?: string[]; answer?: unknown }; feedback?: { hints?: string[] } }> }> };
     const norm = (t: unknown) => String(t ?? "").replace(/[\u2066-\u2069\u200e\u200f]/g, "").replace(/`/g, "").toLowerCase().replace(/\s+/g, " ").trim();
     // what the exercise must say to build the network at all: the masks of its addresses, and the words VLAN 20 / Trunk of the switches
     // it gives (the same words the page's questions ask for) — reviewed one by one (review RF1)
@@ -223,13 +223,49 @@ describe("791381b — BGB3: «جرّب في المختبر»", () => {
         const rest = norm(JSON.stringify(page.blocks.filter(b => b.simulationType !== "network-build")));
         for (const b of builds) {
           const task = (b.config as { task: { intro: string; goals: { label: string }[] } }).task;
-          const text = norm([b.title, b.description, (b.fallback as { text?: string } | undefined)?.text, task.intro, ...task.goals.map(g => g.label)].join(" | "));
+          // the hints come back on any wrong check, before the page's questions are answered (review RF2)
+          const hints = check.pages[page.id]?.activities[b.id as string]?.feedback?.hints ?? [];
+          const text = norm([b.title, b.description, (b.fallback as { text?: string } | undefined)?.text, task.intro, ...task.goals.map(g => g.label), ...hints].join(" | "));
           for (const e of Object.values(check.pages[page.id]?.activities ?? {})) {
             for (const a of [e.shown, ...(e.key?.accept ?? []), typeof e.key?.answer === "string" ? e.key.answer : null].map(norm)) {
               if (a.length < 4 || rest.includes(a) || !text.includes(a)) continue;           // shown by the page itself: the exam gives it
               const id = page.id.slice(CID.length + 1) + " " + a;
               if (!ALLOWED.has(id)) leaks.push(id);
             }
+          }
+        }
+      }
+    }
+    expect([...new Set(leaks)]).toEqual([]);
+  });
+  it("…nor names an option of the page's multiple-choice question, nor prints what sets its right option apart (review RF2)", () => {
+    const check = JSON.parse(readFileSync(root(`api/src/data/learning-check/${CID}.json`), "utf8")) as { pages: Record<string, { activities: Record<string, { key?: { kind?: string; correct?: string[] }; feedback?: { hints?: string[] } }> }> };
+    const norm = (t: unknown) => String(t ?? "").replace(/[⁦-⁩‎‏]/g, "").replace(/`/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+    // the Latin / number tokens of a text: commands, addresses, port names, passwords
+    const toks = (t: unknown) => new Set(norm(t).split(/[\s,،؛:;()«»"'—–]+/).map(x => x.replace(/\.+$/, "")).filter(x => /[a-z0-9]/.test(x) && x.length >= 2));
+    const NAMES_AN_OPTION = /الإمكاني|الإجابة الصحيحة|كما في الجواب|هذا هو الخلل|\((?:أ|ب|ج|د|هـ|و)\)/;
+    type Mc = { id: string; question?: { kind?: string; options?: { id: string; text: string }[] } };
+    const leaks: string[] = [];
+    for (const m of manifest.modules) {
+      const served = JSON.parse(readFileSync(root(`api/src/data/learning-content/${CID}/${m.id}.json`), "utf8")) as { lessons: { pages: { id: string; blocks: Record<string, unknown>[] }[] }[] };
+      for (const page of served.lessons.flatMap(l => l.pages)) {
+        const builds = page.blocks.filter(b => b.simulationType === "network-build");
+        if (!builds.length) continue;
+        const rest = page.blocks.filter(b => b.simulationType !== "network-build") as Mc[];
+        // what the page shows anyway (its stem, figures, prompts), without the options
+        const shown = toks(JSON.stringify(rest.map(b => b.question ? { ...b, question: { ...b.question, options: undefined } } : b)));
+        for (const b of builds) {
+          const task = (b.config as { task: { intro: string; goals: { label: string }[] } }).task;
+          const raw = [b.title, b.description, task.intro, ...task.goals.map(g => g.label), ...(check.pages[page.id]?.activities[b.id as string]?.feedback?.hints ?? [])].join(" | ");
+          const where = page.id.slice(CID.length + 1);
+          if (NAMES_AN_OPTION.test(norm(raw))) leaks.push(where + " names an option: " + norm(raw).match(NAMES_AN_OPTION)![0]);
+          const text = toks(raw);
+          for (const q of rest) {
+            const key = check.pages[page.id]?.activities[q.id]?.key;
+            if (key?.kind !== "multipleChoice" || !q.question?.options) continue;
+            const right = q.question.options.filter(o => key.correct?.includes(o.id));
+            const wrong = new Set(q.question.options.filter(o => !key.correct?.includes(o.id)).flatMap(o => [...toks(o.text)]));
+            for (const o of right) for (const t of toks(o.text)) if (!wrong.has(t) && !shown.has(t) && text.has(t)) leaks.push(where + " " + t);
           }
         }
       }

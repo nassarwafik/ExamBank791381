@@ -25,20 +25,20 @@ export const TRUNK = BUILD({
     + "صِل `SW1 f0/1` بـ `SW2 f0/1` (الخطّ بين المفتاحين)، وPC1 بـ `SW1 f0/2`، وPC2 بـ `SW2 f0/4` (في الامتحان Fa 0/1 وFa 0/2 وFa 0/4). "
     + "الامتحان لا يعطي عناوين، فخذ هذين: `PC1 = 192.168.10.1` و`PC2 = 192.168.10.2`، والقناع `255.255.255.0` (بلا بوّابة). "
     + "اكتب الإعدادات كما في المخرَج: في SW1: `interface f0/1` ثم `switchport mode trunk` ثم `exit`، ثم `interface f0/2` ثم `switchport access vlan 10` ثم `switchport mode access`. "
-    + "وفي SW2: `interface f0/1` ثم `switchport mode access` (هذا هو الخلل)، ثم `exit`، ثم `interface f0/4` ثم `switchport access vlan 10` ثم `switchport mode access`. "
-    + "جرّب `ping 192.168.10.2` من PC1 وانظر أنّه يفشل، ثم أصلح الخلل كما في جوابك.",
+    + "وفي SW2: `interface f0/1` ثم `switchport mode access`، ثم `exit`، ثم `interface f0/4` ثم `switchport access vlan 10` ثم `switchport mode access`. "
+    + "جرّب `ping 192.168.10.2` من PC1: كما في السؤال، الحاسوبان لا يتواصلان. ثم أصلح الخلل كما في جوابك عن السؤال.",
   checks: [
     linkGoal("link", "SW1 وSW2 موصولان (الخطّ بين المفتاحين)", "sw1", "sw2"),
-    check("t1", "SW1: المنفذ `f0/1` نحو SW2 في وضع Trunk", "switch.portMode", { deviceId: "sw1", interface: "f0/1", value: "trunk" }),
-    check("t2", "SW2: المنفذ `f0/1` نحو SW1 في وضع Trunk", "switch.portMode", { deviceId: "sw2", interface: "f0/1", value: "trunk" }),
+    check("t1", "SW1: المنفذ `f0/1` نحو SW2 في الوضع الصحيح", "switch.portMode", { deviceId: "sw1", interface: "f0/1", value: "trunk" }),
+    check("t2", "SW2: المنفذ `f0/1` نحو SW1 في الوضع الصحيح", "switch.portMode", { deviceId: "sw2", interface: "f0/1", value: "trunk" }),
     check("a1", "SW1: المنفذ `f0/2` (PC0) في VLAN 10", "switch.accessVlan", { deviceId: "sw1", interface: "f0/2", value: 10 }),
     check("a2", "SW2: المنفذ `f0/4` (PC5) في VLAN 10", "switch.accessVlan", { deviceId: "sw2", interface: "f0/4", value: 10 }),
     reachGoal("far", "PC0 — في المختبر PC1 — يصل إلى PC5 — في المختبر PC2 — عبر المفتاحين", "pc1", "pc2"),
   ],
   hints: [
     "PC0 وPC5 كلاهما في VLAN 10، لكنّهما على مفتاحين مختلفين: الـ VLAN 10 يجب أن يعبر الخطّ بين المفتاحين.",
-    "خطّ يحمل أكثر من VLAN واحد يجب أن يكون Trunk في الطرفين. في SW1 هو Trunk، فانظر إلى SW2.",
-    "في SW2: `interface f0/1` ثم `switchport mode trunk`.",
+    "قارن طرفَي الخطّ بين المفتاحين: اكتب `show running-config` في SW1 وفي SW2، وانظر في أيّ وضع كل طرف من الخطّ.",
+    "إذا لم يتحقّق هدف الوصول: افحص أنّ `f0/2` في SW1 و`f0/4` في SW2 في VLAN 10 (`show vlan brief`)، وأنّ الخطّ بين المفتاحين يستطيع أن يحمل VLAN 10.",
   ],
   explanation: "منفذ access ينتمي إلى VLAN واحد فقط (هنا VLAN 1 كافتراض)، فإطارات VLAN 10 التي يرسلها SW1 على الـ Trunk لا تمرّ عبره. عندما يصبح `f0/1` في SW2 Trunk أيضًا، يحمل الخطّ كل الـ VLANs ومعها VLAN 10، فيصل PC0 إلى PC5.",
   solution: { config: trunkNet(), actions: trunkActions(["switchport mode trunk"]) },
@@ -68,15 +68,15 @@ export const PORTSEC = BUILD({
   checks: [
     check("ps", "المفتاح: Port Security مفعّل على `f0/2`", "switch.portSecurity", { deviceId: "sw1", interface: "f0/2", value: true }),
     check("max", "المفتاح: عنوان MAC واحد فقط على `f0/2` (maximum 1)", "switch.portSecurityMaximum", { deviceId: "sw1", interface: "f0/2", value: 1 }),
-    check("viol", "المفتاح: عند المخالفة يعمل الافتراض shutdown", "switch.portSecurityViolation", { deviceId: "sw1", interface: "f0/2", value: "shutdown" }),
-    check("errdis", "بعد أن أرسل PC2، المنفذ `f0/2` مُغلَق (err-disabled)", "switch.portErrDisabled", { deviceId: "sw1", interface: "f0/2", value: true }),
-    reachGoal("blocked", "PC2 لا يصل إلى PC1: إطاره لا يُنقَل", "pc2", "pc1", false),
+    check("viol", "المفتاح: وضع المخالفة (violation) على `f0/2` كما تعطيه أوامر السؤال", "switch.portSecurityViolation", { deviceId: "sw1", interface: "f0/2", value: "shutdown" }),
+    check("errdis", "المنفذ `f0/2` بعد أن أرسل PC2 في الحالة الصحيحة", "switch.portErrDisabled", { deviceId: "sw1", interface: "f0/2", value: true }),
+    reachGoal("blocked", "إطار PC2 إلى PC1 يُعامَل كما تقرّر أوامر السؤال", "pc2", "pc1", false),
     reachGoal("others", "PC1 ما زال يصل إلى PC3 (المنافذ الأخرى تعمل)", "pc1", "pc3"),
   ],
   hints: [
     "Port Security يعمل على منفذ access فقط، لذلك أوّل أمر بعد `interface f0/2` هو `switchport mode access`.",
-    "لا تكتب أمر violation: الافتراض هو shutdown، وهذا ما يسأل عنه السؤال.",
-    "المنفذ يُغلَق فقط عندما يصل إليه إطار من عنوان غير مسموح: اكتب `ping 10.10.10.1` في PC2 بعد الأوامر.",
+    "اكتب أوامر السؤال فقط، كما هي، بلا أمر إضافيّ: السؤال يسأل ماذا تفعل هذه الأوامر بالضبط.",
+    "المفتاح يفحص الإطار فقط عندما يصل إليه: بعد الأوامر اكتب `ping 10.10.10.1` في PC2، ثم `show port-security interface f0/2` في المفتاح (انظر Port Status وViolation Mode).",
   ],
   explanation: "على `f0/2` مسموح عنوان MAC واحد فقط، وهو `aaaa.bbbb.cccc`. حين يرسل حاسوب آخر إطارًا عبر هذا المنفذ، فهذه مخالفة (violation)، والافتراض shutdown: المفتاح لا ينقل الإطار ويغلق المنفذ (err-disabled) حتى يعيد المدير تشغيله بـ `shutdown` ثم `no shutdown`. المنافذ الأخرى تبقى تعمل.",
   solution: { config: psNet(), actions: psActions(PS_LINES) },
@@ -107,18 +107,18 @@ export const ACL_HTTP = BUILD({
     + "`PC1 = 10.10.10.1` وبوّابته `10.10.10.254`، `PC2 = 10.10.20.1` وبوّابته `10.10.20.254`، `SRV1 = 10.10.30.100` وبوّابته `10.10.30.254`، وشغّل HTTP في خدمات SRV1 لكي ترى صفحة الموقع في المتصفّح (الأهداف تفحص هل تمرّ حركة HTTP إلى الخادم، لا هل الخدمة تعمل). "
     + "المختبر يقبل القوائم المرقّمة فقط، لذلك القائمة ALLOW-HTTP هنا هي القائمة 100، وسطراها كما في المخرَج: "
     + "`access-list 100 permit tcp 10.10.10.0 0.0.0.255 host 10.10.30.100 eq www` ثم `access-list 100 deny ip any any`. "
-    + "طبّقها على المنفذ نحو الخادم للخارج: `interface g0/2` ثم `ip access-group 100 out`. ثم افتح `http://10.10.30.100` في متصفّح PC1 وفي متصفّح PC2.",
+    + "طبّقها على المنفذ نحو الخادم للخارج: `interface g0/2` ثم `ip access-group 100 out`. لا تنسَ `no shutdown` في كل منفذ. ثم افتح `http://10.10.30.100` في متصفّح PC1 وفي متصفّح PC2.",
   checks: [
     linkGoal("srv", "SRV1 (خادم الـ WEB) موصول بالراوتر R1", "r1", "srv1"),
-    http("web10", "حركة HTTP من PC1 من VLAN 10 تصل إلى الخادم", "pc1", "10.10.30.100"),
-    http("web20", "حركة HTTP من PC4 من VLAN 20 — في المختبر PC2 — لا تصل إلى الخادم", "pc2", "10.10.30.100", false),
-    labReach("ping10", "حتى PC1 لا يستطيع ping إلى الخادم (مسموح www فقط)", "pc1", "10.10.30.100", false),
+    http("web10", "حركة HTTP من PC1، حاسوب في VLAN 10، إلى الخادم: كما تقرّر القائمة", "pc1", "10.10.30.100"),
+    http("web20", "حركة HTTP من PC4، حاسوب في VLAN 20 — في المختبر PC2 — إلى الخادم: كما تقرّر القائمة", "pc2", "10.10.30.100", false),
+    labReach("ping10", "ping من PC1 إلى الخادم: كما تقرّر القائمة", "pc1", "10.10.30.100", false),
     labReach("pc4pc1", "PC4 ما زال يصل إلى PC1 (`10.10.10.1`): القائمة لا تمسّ غير الخادم", "pc2", "10.10.10.1"),
   ],
   hints: [
-    "السطر 10 يسمح بـ tcp من المصدر `10.10.10.0 0.0.0.255` — كل الشبكة `10.10.10.0/24` — إلى `host 10.10.30.100` في المنفذ `www` (أي 80).",
-    "السطر 20 يمنع كل شيء آخر: حواسيب VLAN 20، وكذلك ping من VLAN 10.",
-    "القائمة تفحص ما يخرج نحو الخادم: `interface g0/2` ثم `ip access-group 100 out`. جرّب `show access-lists`.",
+    "لكي تقرأ سطرًا في قائمة موسّعة: بعد permit أو deny يأتي البروتوكول، ثم المصدر مع الـ wildcard، ثم الهدف، ثم المنفذ (`eq www` هو المنفذ 80، أي HTTP). الـ wildcard `0.0.0.255` يعني أنّ الأقسام الثلاثة الأولى من عنوان المصدر يجب أن تطابق، والأخير أيًّا كان.",
+    "ping يستعمل البروتوكول ICMP، وتصفّح موقع يستعمل TCP إلى المنفذ 80. جرّب الاثنين من PC1 ومن PC2، وانظر ماذا يمرّ.",
+    "إذا لم يتحقّق هدف: افحص العناوين والبوّابات، وأنّ القائمة على `g0/2` للخارج (`out`)، لا للداخل. جرّب `show access-lists`.",
   ],
   explanation: "القائمة تسمح فقط بحركة HTTP — `tcp` إلى المنفذ `www` — من الشبكة `10.10.10.0/24`، أي من حواسيب VLAN 10، إلى الخادم `10.10.30.100`، والسطر `deny ip any any` يمنع كل ما عداها. لذلك حواسيب VLAN 10 وحدها تصل إلى موقع خادم الـ WEB، وحتى هي لا تستطيع ping إليه. حركة لا تخرج نحو الخادم (مثل PC4 إلى PC1) لا تمرّ بالقائمة أصلًا.",
   solution: { config: httpNet(), actions: httpActions(aclOn("g0/2", "out")) },
@@ -139,19 +139,20 @@ export const PASSWORDS = BUILD({
   description: "اكتب في SW1 سلسلة الأوامر من السؤال، ثم اضغط «تحقّق من شبكتي»: أيّ كلمة تُطلب بعد enable، وأيّها في Telnet؟",
   intro: "ابنِ مفتاحًا SW1 وحاسوبًا PC1 (حاسوب المدير)، وصِل PC1 بـ `SW1 f0/1`. `PC1 = 10.10.10.1` والقناع `255.255.255.0`. "
     + "أعطِ SW1 عنوان إدارة (الامتحان لا يعطيه؛ إليه يتّصل المدير بـ Telnet): `interface vlan 1` ثم `ip address 10.10.10.250 255.255.255.0` ثم `no shutdown`. "
-    + "ثم اكتب في SW1 سلسلة الأوامر من السؤال كما هي: `enable password class`، `enable secret cisco`، ثم `line console 0` و`password password` و`login` و`exit`، "
-    + "ثم `line vty 0 15` و`password class` و`login` و`exit`. جرّب `show running-config` وانظر كيف تظهر الكلمتان بعد enable.",
+    + "ثم اكتب في SW1 سلسلة الأوامر المطبوعة في السؤال كما هي، سطرًا سطرًا وبالترتيب نفسه، من `configure terminal` حتى آخر `exit`. جرّب `show running-config` وانظر كيف تظهر الكلمتان بعد enable.",
   checks: [
-    check("secret", "SW1: كلمة enable secret هي cisco — هي التي تُطلب بعد enable", "switch.enableSecret", { deviceId: "sw1", value: "cisco" }),
-    check("enpw", "SW1: كلمة enable password هي class (موجودة، لكنّ secret أقوى منها)", "switch.enablePassword", { deviceId: "sw1", value: "class" }),
-    check("vty", "SW1: كلمة خطوط VTY، أي Telnet، هي class", "switch.vtyPassword", { deviceId: "sw1", value: "class" }),
-    check("vtylogin", "SW1: login على خطوط VTY — Telnet يطلب الكلمة", "switch.vtyLogin", { deviceId: "sw1", value: true }),
+    check("secret", "SW1: كلمة `enable secret` صحيحة", "switch.enableSecret", { deviceId: "sw1", value: "cisco" }),
+    check("enpw", "SW1: كلمة `enable password` صحيحة", "switch.enablePassword", { deviceId: "sw1", value: "class" }),
+    check("con", "SW1: كلمة مرور خطّ الـ console صحيحة", "switch.consolePassword", { deviceId: "sw1", value: "password" }),
+    check("conlogin", "SW1: `login` على خطّ الـ console", "switch.consoleLogin", { deviceId: "sw1", value: true }),
+    check("vty", "SW1: كلمة مرور خطوط VTY صحيحة", "switch.vtyPassword", { deviceId: "sw1", value: "class" }),
+    check("vtylogin", "SW1: `login` على خطوط VTY", "switch.vtyLogin", { deviceId: "sw1", value: true }),
     reachGoal("mgmt", "PC1 يصل إلى عنوان الإدارة في SW1 (`10.10.10.250`)", "pc1", "sw1"),
   ],
   hints: [
-    "الأوامر تُكتب في وضع `configure terminal`: أوّلًا `enable password class` ثم `enable secret cisco`.",
-    "خطوط Telnet هي خطوط vty: `line vty 0 15` ثم `password class` ثم `login` — بدون login لا تُطلب الكلمة.",
-    "جواب «د»: cisco (حين تُعرَّف الكلمتان، يطلب المفتاح enable secret). جواب «هـ»: class (كلمة خطوط vty).",
+    "الأوامر تُكتب في وضع `configure terminal`، كما في السؤال وبالترتيب نفسه، حرفًا بحرف.",
+    "لكي تقرأ النتيجة: `show running-config` في SW1. انظر إلى السطرين اللذين يبدآن بـ enable، وإلى الأسطر تحت `line con 0` وتحت `line vty 0 15`.",
+    "إذا لم يتحقّق هدف login: الأمر `login` يُكتب تحت الخطّ نفسه، بعد password. بدونه لا يطلب المفتاح كلمة المرور على ذلك الخطّ.",
   ],
   explanation: "للدخول إلى الوضع المميّز بعد enable عُرّفت كلمتان؛ حين توجد enable secret، المفتاح يطلبها هي فقط (cisco)، وهي محفوظة مشفّرة. الارتباط بـ Telnet يمرّ عبر خطوط vty، وعليها `password class` مع login، فيطلب المفتاح class. أمّا password فهي كلمة خط console، للارتباط بالكابل المباشر.",
   solution: { config: pwNet(), actions: pwActions(PW_LINES) },
@@ -178,6 +179,12 @@ export const PROOFS = [
     network: { config: httpNet(), actions: httpActions(aclOn("g0/0", "in")) }, fails: ["web20", "pc4pc1"] },
   { of: PASSWORDS, why: "only enable password, no enable secret",
     network: { config: pwNet(), actions: pwActions(PW_LINES.filter(l => l !== "enable secret cisco")) }, fails: ["secret"] },
+  { of: PASSWORDS, why: "the console line without its password",
+    network: { config: pwNet(), actions: pwActions(PW_LINES.filter(l => l !== "password password")) }, fails: ["con"] },
+  { of: PASSWORDS, why: "the console line without login",
+    network: { config: pwNet(), actions: pwActions(["enable password class", "enable secret cisco", "line console 0", "password password", "exit", "line vty 0 15", "password class", "login", "exit"]) }, fails: ["conlogin"] },
+  { of: PASSWORDS, why: "only enable secret, no enable password",
+    network: { config: pwNet(), actions: pwActions(PW_LINES.filter(l => l !== "enable password class")) }, fails: ["enpw"] },
   { of: PASSWORDS, why: "the vty lines without login",
     network: { config: pwNet(), actions: pwActions(["enable password class", "enable secret cisco", "line console 0", "password password", "login", "exit", "line vty 0 15", "password class", "exit"]) }, fails: ["vtylogin"] },
 ];
