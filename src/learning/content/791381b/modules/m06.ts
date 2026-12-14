@@ -1650,8 +1650,6 @@ const m06: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
-              "studyEligible": false,
-              "afterQuestions": true,
               "title": "جرّب في المختبر: خدمة DHCP في الراوتر Talmid",
               "description": "ابنِ شبكة صغيرة، واكتب في الراوتر Talmid أوامر المخزن MIVHAN التي أكملتها، ثم اضغط «تحقّق من شبكتي»: الحاسوبان يجب أن يأخذا عناوينهما منه.",
               "capabilities": {
@@ -1912,19 +1910,7 @@ const m06: ContentModule = {
                     }
                   ]
                 }
-              },
-              "afterPages": [
-                "791381b-m06-l03-p01",
-                "791381b-m06-l03-p02",
-                "791381b-m06-l03-p03",
-                "791381b-m06-l03-p04",
-                "791381b-m06-l03-p05",
-                "791381b-m06-l03-p06",
-                "791381b-m06-l03-p07",
-                "791381b-m06-l03-p08",
-                "791381b-m06-l03-p09",
-                "791381b-m06-l03-p10"
-              ]
+              }
             }
           ]
         },
@@ -2528,8 +2514,6 @@ const m06: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
-              "studyEligible": false,
-              "afterQuestions": true,
               "title": "جرّب في المختبر: التوجيه الثابت في الراوتر R4",
               "description": "ابنِ R4 وجارَيه، وضع الشبكتين البعيدتين حيث يجب أن تكونا حسب سطرَي ⁦ip route⁩ في السؤال، ثم اكتبهما في R4 واضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -2951,30 +2935,7 @@ const m06: ContentModule = {
                     }
                   ]
                 }
-              },
-              "afterPages": [
-                "791381b-m06-l03-p01",
-                "791381b-m06-l03-p02",
-                "791381b-m06-l03-p03",
-                "791381b-m06-l03-p04",
-                "791381b-m06-l03-p05",
-                "791381b-m06-l03-p06",
-                "791381b-m06-l03-p07",
-                "791381b-m06-l03-p08",
-                "791381b-m06-l03-p09",
-                "791381b-m06-l03-p10",
-                "791381b-m06-l03-p11",
-                "791381b-m06-l03-p12",
-                "791381b-m06-l03-p13",
-                "791381b-m06-l03-p14",
-                "791381b-m06-l03-p15",
-                "791381b-m06-l03-p16",
-                "791381b-m06-l03-p17",
-                "791381b-m06-l03-p18",
-                "791381b-m06-l03-p19",
-                "791381b-m06-l03-p20",
-                "791381b-m06-l03-p21"
-              ]
+              }
             }
           ]
         },
@@ -3079,8 +3040,6 @@ const m06: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
-              "studyEligible": false,
-              "afterQuestions": true,
               "title": "جرّب في المختبر: ضمّ الشبكة ⁦192.168.90.0⁩ إلى OSPF",
               "description": "ابنِ R1 وجاره R2، واكتب في R1 السطرين اللذين أكملتهما، ثم اضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -3460,32 +3419,7 @@ const m06: ContentModule = {
                     }
                   ]
                 }
-              },
-              "afterPages": [
-                "791381b-m06-l03-p01",
-                "791381b-m06-l03-p02",
-                "791381b-m06-l03-p03",
-                "791381b-m06-l03-p04",
-                "791381b-m06-l03-p05",
-                "791381b-m06-l03-p06",
-                "791381b-m06-l03-p07",
-                "791381b-m06-l03-p08",
-                "791381b-m06-l03-p09",
-                "791381b-m06-l03-p10",
-                "791381b-m06-l03-p11",
-                "791381b-m06-l03-p12",
-                "791381b-m06-l03-p13",
-                "791381b-m06-l03-p14",
-                "791381b-m06-l03-p15",
-                "791381b-m06-l03-p16",
-                "791381b-m06-l03-p17",
-                "791381b-m06-l03-p18",
-                "791381b-m06-l03-p19",
-                "791381b-m06-l03-p20",
-                "791381b-m06-l03-p21",
-                "791381b-m06-l03-p22",
-                "791381b-m06-l03-p23"
-              ]
+              }
             }
           ]
         }
@@ -4384,8 +4318,6 @@ const m06: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
-              "studyEligible": false,
-              "afterQuestions": true,
               "title": "جرّب في المختبر: قائمة وصول معياريّة للشبكة ⁦172.16.0.0/16⁩",
               "description": "ابنِ راوترًا يصل أربع شبكات، واكتب سطر قائمة الوصول الذي أكملته، ثم اضغط «تحقّق من شبكتي»: الشبكة ⁦172.16.0.0/16⁩ لا تصل إلى الشبكة المحميّة.",
               "capabilities": {
@@ -4771,8 +4703,7 @@ const m06: ContentModule = {
                     }
                   ]
                 }
-              },
-              "afterPages": []
+              }
             }
           ]
         },

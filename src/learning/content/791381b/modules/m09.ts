@@ -1472,8 +1472,6 @@ const m09: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
-              "studyEligible": false,
-              "afterQuestions": true,
               "title": "جرّب في المختبر: التوجيه الثابت والعنوان via",
               "description": "ابنِ شبكة صغيرة، وضع العنوان ⁦10.0.0.1⁩ حيث يجب أن يكون حسب جوابك، واكتب في R1 التوجيه الثابت الذي يُظهر السطر الذي في السؤال، ثم اضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -1753,24 +1751,7 @@ const m09: ContentModule = {
                     }
                   ]
                 }
-              },
-              "afterPages": [
-                "791381b-m09-l03-p01",
-                "791381b-m09-l03-p02",
-                "791381b-m09-l03-p03",
-                "791381b-m09-l03-p04",
-                "791381b-m09-l03-p05",
-                "791381b-m09-l03-p06",
-                "791381b-m09-l03-p07",
-                "791381b-m09-l03-p08",
-                "791381b-m09-l03-p09",
-                "791381b-m09-l03-p10",
-                "791381b-m09-l03-p11",
-                "791381b-m09-l03-p12",
-                "791381b-m09-l03-p13",
-                "791381b-m09-l03-p14",
-                "791381b-m09-l03-p15"
-              ]
+              }
             }
           ]
         },
@@ -1966,8 +1947,6 @@ const m09: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
-              "studyEligible": false,
-              "afterQuestions": true,
               "title": "جرّب في المختبر: ترتيب الأسطر في قائمة الوصول",
               "description": "ابنِ الشبكة، جرّب قائمة الامتحان كما هي وانظر ماذا يحدث للحاسوب ⁦172.16.200.200⁩، ثم اجعل القائمة تسمح له وحده من شبكته، واضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -2321,27 +2300,7 @@ const m09: ContentModule = {
                     }
                   ]
                 }
-              },
-              "afterPages": [
-                "791381b-m09-l03-p01",
-                "791381b-m09-l03-p02",
-                "791381b-m09-l03-p03",
-                "791381b-m09-l03-p04",
-                "791381b-m09-l03-p05",
-                "791381b-m09-l03-p06",
-                "791381b-m09-l03-p07",
-                "791381b-m09-l03-p08",
-                "791381b-m09-l03-p09",
-                "791381b-m09-l03-p10",
-                "791381b-m09-l03-p11",
-                "791381b-m09-l03-p12",
-                "791381b-m09-l03-p13",
-                "791381b-m09-l03-p14",
-                "791381b-m09-l03-p15",
-                "791381b-m09-l03-p16",
-                "791381b-m09-l03-p17",
-                "791381b-m09-l03-p18"
-              ]
+              }
             }
           ]
         },
@@ -2499,8 +2458,6 @@ const m09: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
-              "studyEligible": false,
-              "afterQuestions": true,
               "title": "جرّب في المختبر: المفتاح الرئيسي خادم VTP",
               "description": "ابنِ مفتاحين، واكتب في المفتاح الرئيسي أوامر خادم VTP التي اخترتها، ثم اضغط «تحقّق من شبكتي»: الـ VLAN التي تُنشأ عليه يجب أن تصل إلى المفتاح الآخر.",
               "capabilities": {
@@ -2834,10 +2791,7 @@ const m09: ContentModule = {
                     }
                   ]
                 }
-              },
-              "afterPages": [
-                "791381b-m09-l02-p10"
-              ]
+              }
             }
           ]
         },
@@ -2978,8 +2932,6 @@ const m09: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
-              "studyEligible": false,
-              "afterQuestions": true,
               "title": "جرّب في المختبر: المنفذ الفرعي لـ VLAN12 في الراوتر SCHOOL",
               "description": "ابنِ الراوتر SCHOOL والمفتاح الرئيسي، واكتب في الراوتر تعريف DOT1Q لـ VLAN12 الذي اخترته، ثم اضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -3310,11 +3262,7 @@ const m09: ContentModule = {
                     }
                   ]
                 }
-              },
-              "afterPages": [
-                "791381b-m09-l04-p01",
-                "791381b-m09-l04-p02"
-              ]
+              }
             }
           ]
         },
@@ -3405,8 +3353,6 @@ const m09: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
-              "studyEligible": false,
-              "afterQuestions": true,
               "title": "جرّب في المختبر: خادم DHCP لشبكة Teachers",
               "description": "ابنِ شبكة Teachers، وأكمل في الراوتر مجمع DHCP الذي في السؤال، ثم اضغط «تحقّق من شبكتي»: الحواسيب يجب أن تأخذ عناوينها وبوّابتها منه.",
               "capabilities": {
@@ -3673,12 +3619,7 @@ const m09: ContentModule = {
                     }
                   ]
                 }
-              },
-              "afterPages": [
-                "791381b-m09-l04-p01",
-                "791381b-m09-l04-p02",
-                "791381b-m09-l04-p03"
-              ]
+              }
             }
           ]
         },

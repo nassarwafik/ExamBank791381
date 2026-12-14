@@ -1954,8 +1954,6 @@ const m03: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
-              "studyEligible": false,
-              "afterQuestions": true,
               "title": "جرّب في المختبر: DHCP في الراوتر R0",
               "description": "ابنِ شبكة السؤال، واكتب في الراوتر أوامر DHCP التي أكملتها، ثم اضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -2255,16 +2253,7 @@ const m03: ContentModule = {
                     }
                   ]
                 }
-              },
-              "afterPages": [
-                "791381b-m03-l03-p01",
-                "791381b-m03-l03-p02",
-                "791381b-m03-l03-p03",
-                "791381b-m03-l03-p04",
-                "791381b-m03-l03-p05",
-                "791381b-m03-l03-p06",
-                "791381b-m03-l03-p07"
-              ]
+              }
             }
           ]
         },
@@ -2624,8 +2613,6 @@ const m03: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
-              "studyEligible": false,
-              "afterQuestions": true,
               "title": "جرّب في المختبر: OSPF وتوجيه ثابت في R3",
               "description": "ابنِ مثلّث الراوترات من السؤال، واكتب في R3 أوامر OSPF والتوجيه الثابت اللذين أكملتهما، ثم اضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -3132,19 +3119,7 @@ const m03: ContentModule = {
                     }
                   ]
                 }
-              },
-              "afterPages": [
-                "791381b-m03-l03-p01",
-                "791381b-m03-l03-p02",
-                "791381b-m03-l03-p03",
-                "791381b-m03-l03-p04",
-                "791381b-m03-l03-p05",
-                "791381b-m03-l03-p06",
-                "791381b-m03-l03-p07",
-                "791381b-m03-l03-p08",
-                "791381b-m03-l03-p09",
-                "791381b-m03-l03-p10"
-              ]
+              }
             }
           ]
         },
@@ -3274,8 +3249,6 @@ const m03: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
-              "studyEligible": false,
-              "afterQuestions": true,
               "title": "جرّب في المختبر: NAT overload في Home_Router",
               "description": "ابنِ شبكة البيت من السؤال، وشغّل في الراوتر NAT overload كما في نصّ السؤال، ثم اضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -3635,20 +3608,7 @@ const m03: ContentModule = {
                     }
                   ]
                 }
-              },
-              "afterPages": [
-                "791381b-m03-l03-p01",
-                "791381b-m03-l03-p02",
-                "791381b-m03-l03-p03",
-                "791381b-m03-l03-p04",
-                "791381b-m03-l03-p05",
-                "791381b-m03-l03-p06",
-                "791381b-m03-l03-p07",
-                "791381b-m03-l03-p08",
-                "791381b-m03-l03-p09",
-                "791381b-m03-l03-p10",
-                "791381b-m03-l03-p11"
-              ]
+              }
             }
           ]
         },

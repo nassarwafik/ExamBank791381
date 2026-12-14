@@ -1758,8 +1758,6 @@ const m05: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
-              "studyEligible": false,
-              "afterQuestions": true,
               "title": "جرّب في المختبر: عناوين منافذ الراوترين وOSPF في R1",
               "description": "ابنِ الطوبولوجيا رقم 2، واكتب العنوانين من السؤال 26 وأوامر OSPF في R1 من السؤال 27، ثم اضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -2163,11 +2161,7 @@ const m05: ContentModule = {
                     }
                   ]
                 }
-              },
-              "afterPages": [
-                "791381b-m05-l04-p01",
-                "791381b-m05-l04-p02"
-              ]
+              }
             }
           ]
         },
@@ -2323,8 +2317,6 @@ const m05: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
-              "studyEligible": false,
-              "afterQuestions": true,
               "title": "جرّب في المختبر: قائمة ACL معيارية في R2",
               "description": "ابنِ الطوبولوجيا رقم 2 مع OSPF، واكتب في R2 قائمة الوصول المعيارية التي تمنع PC2 من دخول الشبكة المحلّيّة على ⁦Fa0/0⁩، ثم اضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -2717,12 +2709,7 @@ const m05: ContentModule = {
                     }
                   ]
                 }
-              },
-              "afterPages": [
-                "791381b-m05-l04-p01",
-                "791381b-m05-l04-p02",
-                "791381b-m05-l04-p03"
-              ]
+              }
             }
           ]
         },
@@ -2878,8 +2865,6 @@ const m05: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
-              "studyEligible": false,
-              "afterQuestions": true,
               "title": "جرّب في المختبر: توجيه ثابت من ISP إلى الشركة XYZ",
               "description": "ابنِ شبكة السؤال 30، واكتب في الراوتر ISP أمر التوجيه الثابت إلى شبكة الشركة XYZ، ثم اضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -3271,14 +3256,7 @@ const m05: ContentModule = {
                     }
                   ]
                 }
-              },
-              "afterPages": [
-                "791381b-m05-l04-p01",
-                "791381b-m05-l04-p02",
-                "791381b-m05-l04-p03",
-                "791381b-m05-l04-p04",
-                "791381b-m05-l04-p05"
-              ]
+              }
             }
           ]
         },

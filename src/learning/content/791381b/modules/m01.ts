@@ -1971,8 +1971,6 @@ const m01: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
-              "studyEligible": false,
-              "afterQuestions": true,
               "title": "جرّب في المختبر: OSPF في الراوتر R1",
               "description": "ابنِ شبكة السؤال، واكتب في R1 أمرَي network اللذين أكملتهما، ثم اضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -2293,20 +2291,7 @@ const m01: ContentModule = {
                     }
                   ]
                 }
-              },
-              "afterPages": [
-                "791381b-m01-l03-p01",
-                "791381b-m01-l03-p02",
-                "791381b-m01-l03-p03",
-                "791381b-m01-l03-p04",
-                "791381b-m01-l03-p05",
-                "791381b-m01-l03-p06",
-                "791381b-m01-l03-p07",
-                "791381b-m01-l03-p08",
-                "791381b-m01-l03-p09",
-                "791381b-m01-l03-p10",
-                "791381b-m01-l03-p11"
-              ]
+              }
             }
           ]
         },
@@ -2520,8 +2505,6 @@ const m01: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
-              "studyEligible": false,
-              "afterQuestions": true,
               "title": "جرّب في المختبر: التوجيه الثابت وقائمة الوصول 30",
               "description": "ابنِ شبكة البنود «ي ب» – «ي د»: اكتب في R2 التوجيه الثابت إلى شبكة PC-2، وفي R1 قائمة الوصول 30، ثم اضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -2976,23 +2959,7 @@ const m01: ContentModule = {
                     }
                   ]
                 }
-              },
-              "afterPages": [
-                "791381b-m01-l03-p01",
-                "791381b-m01-l03-p02",
-                "791381b-m01-l03-p03",
-                "791381b-m01-l03-p04",
-                "791381b-m01-l03-p05",
-                "791381b-m01-l03-p06",
-                "791381b-m01-l03-p07",
-                "791381b-m01-l03-p08",
-                "791381b-m01-l03-p09",
-                "791381b-m01-l03-p10",
-                "791381b-m01-l03-p11",
-                "791381b-m01-l03-p12",
-                "791381b-m01-l03-p13",
-                "791381b-m01-l03-p14"
-              ]
+              }
             }
           ]
         },
@@ -3212,8 +3179,6 @@ const m01: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
-              "studyEligible": false,
-              "afterQuestions": true,
               "title": "جرّب في المختبر: Router-on-a-Stick بعد الإصلاح",
               "description": "ابنِ شبكة السؤال، وأصلح فيها ما وجدته في جوابك، ثم اضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -3539,25 +3504,7 @@ const m01: ContentModule = {
                     }
                   ]
                 }
-              },
-              "afterPages": [
-                "791381b-m01-l03-p01",
-                "791381b-m01-l03-p02",
-                "791381b-m01-l03-p03",
-                "791381b-m01-l03-p04",
-                "791381b-m01-l03-p05",
-                "791381b-m01-l03-p06",
-                "791381b-m01-l03-p07",
-                "791381b-m01-l03-p08",
-                "791381b-m01-l03-p09",
-                "791381b-m01-l03-p10",
-                "791381b-m01-l03-p11",
-                "791381b-m01-l03-p12",
-                "791381b-m01-l03-p13",
-                "791381b-m01-l03-p14",
-                "791381b-m01-l03-p15",
-                "791381b-m01-l03-p16"
-              ]
+              }
             }
           ]
         }

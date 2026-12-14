@@ -1997,8 +1997,6 @@ const m07: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
-              "studyEligible": false,
-              "afterQuestions": true,
               "title": "جرّب في المختبر: حاسوب في الشبكة ⁦192.168.10.24/29⁩",
               "description": "ابنِ شبكة صغيرة، وعرّف الحاسوب PC1 وبوّابته كما طُلب في السؤال (العنوان الأوّل، القناع، البوّابة)، ثم اضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -2236,8 +2234,7 @@ const m07: ContentModule = {
                     }
                   ]
                 }
-              },
-              "afterPages": []
+              }
             }
           ]
         },
@@ -2370,8 +2367,6 @@ const m07: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
-              "studyEligible": false,
-              "afterQuestions": true,
               "title": "جرّب في المختبر: الأمر ⁦ip route⁩ في الراوتر R1",
               "description": "ابنِ راوترين، واكتب في R1 أمر التوجيه الثابت من السؤال، ثم اضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -2651,11 +2646,7 @@ const m07: ContentModule = {
                     }
                   ]
                 }
-              },
-              "afterPages": [
-                "791381b-m07-l04-p01",
-                "791381b-m07-l04-p02"
-              ]
+              }
             }
           ]
         },
@@ -2753,8 +2744,6 @@ const m07: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
-              "studyEligible": false,
-              "afterQuestions": true,
               "title": "جرّب في المختبر: port security في المفتاح SW2",
               "description": "ابنِ SW2 وحواسيبه، واكتب في SW2 أوامر port security من السؤال، ثم أرسل ping من الحاسوب على المنفذ ⁦f0/2⁩ وانظر ماذا يحدث.",
               "capabilities": {
@@ -3019,12 +3008,7 @@ const m07: ContentModule = {
                     }
                   ]
                 }
-              },
-              "afterPages": [
-                "791381b-m07-l04-p01",
-                "791381b-m07-l04-p02",
-                "791381b-m07-l04-p03"
-              ]
+              }
             }
           ]
         },
@@ -3158,8 +3142,6 @@ const m07: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
-              "studyEligible": false,
-              "afterQuestions": true,
               "title": "جرّب في المختبر: كلمات المرور في المفتاح SW1",
               "description": "اكتب في المفتاح SW1 سلسلة الأوامر من البندين «هـ» – «و»، ثم اضغط «تحقّق من شبكتي» وانظر أيّ كلمة مرور تُطلب بعد enable وأيّها عند الاتصال بـ Telnet.",
               "capabilities": {
@@ -3345,14 +3327,7 @@ const m07: ContentModule = {
                     }
                   ]
                 }
-              },
-              "afterPages": [
-                "791381b-m07-l04-p01",
-                "791381b-m07-l04-p02",
-                "791381b-m07-l04-p03",
-                "791381b-m07-l04-p04",
-                "791381b-m07-l04-p05"
-              ]
+              }
             }
           ]
         }
