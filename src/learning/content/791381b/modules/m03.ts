@@ -1966,6 +1966,7 @@ const m03: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
+              "studyEligible": false,
               "title": "جرّب في المختبر: DHCP في الراوتر R0",
               "description": "ابنِ شبكة السؤال، واكتب في الراوتر أوامر DHCP التي أكملتها، ثم اضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -1974,7 +1975,7 @@ const m03: ContentModule = {
                 "interactive": true
               },
               "fallback": {
-                "text": "R1: ⁦ip dhcp pool MyLan⁩ · ⁦network 192.168.1.0 255.255.255.0⁩ · ⁦default-router 192.168.1.1⁩ · ⁦dns-server 8.8.8.8⁩ · ⁦exit⁩ · ⁦ip dhcp excluded-address 192.168.1.100⁩."
+                "text": "تمرين بناء شبكة في مختبر الشبكات: ابنِ شبكة السؤال، واكتب الأوامر التي يطلبها، ثم اضغط «تحقّق من شبكتي»."
               },
               "config": {
                 "task": {
@@ -1982,15 +1983,15 @@ const m03: ContentModule = {
                   "goals": [
                     {
                       "id": "net",
-                      "label": "المجموعة MyLan توزّع من الشبكة ⁦192.168.1.0 255.255.255.0⁩"
+                      "label": "المجموعة MyLan توزّع العناوين من شبكة الحواسيب (سطر network)"
                     },
                     {
                       "id": "gw",
-                      "label": "المجموعة MyLan تعطي البوّابة ⁦192.168.1.1⁩"
+                      "label": "المجموعة MyLan تعطي البوّابة الصحيحة: عنوان منفذ الراوتر (سطر default-router)"
                     },
                     {
                       "id": "excl",
-                      "label": "العنوان ⁦192.168.1.100⁩ مستثنى من التوزيع (excluded-address)"
+                      "label": "عنوان الطابعة مستثنى من التوزيع (السطر الأخير)"
                     },
                     {
                       "id": "lease1",
@@ -2002,7 +2003,7 @@ const m03: ContentModule = {
                     },
                     {
                       "id": "hostgw",
-                      "label": "PC2 حصل من DHCP على البوّابة ⁦192.168.1.1⁩"
+                      "label": "PC2 حصل من DHCP على البوّابة الصحيحة"
                     },
                     {
                       "id": "printer",
@@ -2018,7 +2019,7 @@ const m03: ContentModule = {
                 "checks": [
                   {
                     "id": "net",
-                    "label": "المجموعة MyLan توزّع من الشبكة ⁦192.168.1.0 255.255.255.0⁩",
+                    "label": "المجموعة MyLan توزّع العناوين من شبكة الحواسيب (سطر network)",
                     "weight": 1,
                     "kind": "router.dhcpNetwork",
                     "deviceId": "r1",
@@ -2027,7 +2028,7 @@ const m03: ContentModule = {
                   },
                   {
                     "id": "gw",
-                    "label": "المجموعة MyLan تعطي البوّابة ⁦192.168.1.1⁩",
+                    "label": "المجموعة MyLan تعطي البوّابة الصحيحة: عنوان منفذ الراوتر (سطر default-router)",
                     "weight": 1,
                     "kind": "router.dhcpDefaultRouter",
                     "deviceId": "r1",
@@ -2036,7 +2037,7 @@ const m03: ContentModule = {
                   },
                   {
                     "id": "excl",
-                    "label": "العنوان ⁦192.168.1.100⁩ مستثنى من التوزيع (excluded-address)",
+                    "label": "عنوان الطابعة مستثنى من التوزيع (السطر الأخير)",
                     "weight": 1,
                     "kind": "router.dhcpExcluded",
                     "deviceId": "r1",
@@ -2062,7 +2063,7 @@ const m03: ContentModule = {
                   },
                   {
                     "id": "hostgw",
-                    "label": "PC2 حصل من DHCP على البوّابة ⁦192.168.1.1⁩",
+                    "label": "PC2 حصل من DHCP على البوّابة الصحيحة",
                     "weight": 1,
                     "kind": "host.gateway",
                     "deviceId": "pc2",
@@ -2637,6 +2638,7 @@ const m03: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
+              "studyEligible": false,
               "title": "جرّب في المختبر: OSPF وتوجيه ثابت في R3",
               "description": "ابنِ مثلّث الراوترات من السؤال، واكتب في R3 أوامر OSPF والتوجيه الثابت اللذين أكملتهما، ثم اضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -2645,11 +2647,11 @@ const m03: ContentModule = {
                 "interactive": true
               },
               "fallback": {
-                "text": "R3: ⁦router ospf 1⁩ · ⁦network 192.168.2.0 0.0.0.255 area 0⁩ · ⁦network 200.8.8.0 0.0.0.255 area 0⁩ · ⁦network 200.3.3.0 0.0.0.255 area 0⁩ · ⁦exit⁩ · ⁦ip route 192.168.1.0 255.255.255.0 200.3.3.1⁩."
+                "text": "تمرين بناء شبكة في مختبر الشبكات: ابنِ شبكة السؤال، واكتب الأوامر التي يطلبها، ثم اضغط «تحقّق من شبكتي»."
               },
               "config": {
                 "task": {
-                  "intro": "ابنِ ثلاثة راوترات وحاسوبين: أضف R1 أوّلًا ثم R2 ثم R3، ثم PC1 ثم PC2. PC1 هو PC0 في الرسم (عند R1)، وPC2 هو PC1 في الرسم (عند R3)؛ كل حاسوب موصول بالراوتر مباشرةً بدل المفتاح. الكوابل: ⁦R1 g0/1⁩ بـ ⁦R3 g0/1⁩ (الشبكة ⁦200.8.8.0/24⁩)، و⁦R1 g0/2⁩ بـ ⁦R2 g0/0⁩، و⁦R2 g0/1⁩ بـ ⁦R3 g0/2⁩ (الشبكة ⁦200.3.3.0/24⁩)، و⁦R1 g0/0⁩ بـ PC1، و⁦R3 g0/0⁩ بـ PC2. العناوين (القناع ⁦255.255.255.0⁩ في كل مكان): ⁦R1 g0/0 = 192.168.1.1⁩، ⁦R1 g0/1 = 200.8.8.1⁩، ⁦R3 g0/1 = 200.8.8.2⁩، ⁦R2 g0/1 = 200.3.3.1⁩، ⁦R3 g0/2 = 200.3.3.2⁩، ⁦R3 g0/0 = 192.168.2.1⁩. الرسم لا يكتب عناوين الخطّ بين R1 وR2 (فقط «10.8» في الوسط)، ولا عنوان R3 نحو R2، فاستعمل هنا: ⁦R1 g0/2 = 10.8.8.1⁩، ⁦R2 g0/0 = 10.8.8.2⁩، و⁦R3 g0/2 = 200.3.3.2⁩. ⁦PC1 = 192.168.1.10⁩ وبوّابته ⁦192.168.1.1⁩، ⁦PC2 = 192.168.2.10⁩ وبوّابته ⁦192.168.2.1⁩. R1 وR2 معرّفان بـ OSPF كما في السؤال. في R1 اكتب: ⁦router ospf 1⁩ ثم ⁦network 192.168.1.0 0.0.0.255 area 0⁩ ثم ⁦network 200.8.8.0 0.0.0.255 area 0⁩ ثم ⁦network 10.8.8.0 0.0.0.255 area 0⁩. وفي R2: ⁦router ospf 1⁩ ثم ⁦network 10.8.8.0 0.0.0.255 area 0⁩ ثم ⁦network 200.3.3.0 0.0.0.255 area 0⁩. المطلوب في R3: أوّلًا ⁦router ospf 1⁩ والأسطر الثلاثة التي أكملتها في البند 1؛ ثم التوجيه الثابت إلى الشبكة ⁦192.168.1.0/24⁩ عن طريق R2 (البند 2).",
+                  "intro": "ابنِ ثلاثة راوترات وحاسوبين: أضف R1 أوّلًا ثم R2 ثم R3، ثم PC1 ثم PC2. PC1 هو PC0 في الرسم (عند R1)، وPC2 هو PC1 في الرسم (عند R3)؛ كل حاسوب موصول بالراوتر مباشرةً بدل المفتاح. الكوابل: ⁦R1 g0/1⁩ بـ ⁦R3 g0/1⁩ (الشبكة ⁦200.8.8.0/24⁩)، و⁦R1 g0/2⁩ بـ ⁦R2 g0/0⁩، و⁦R2 g0/1⁩ بـ ⁦R3 g0/2⁩ (الشبكة ⁦200.3.3.0/24⁩)، و⁦R1 g0/0⁩ بـ PC1، و⁦R3 g0/0⁩ بـ PC2. العناوين (القناع ⁦255.255.255.0⁩ في كل مكان): ⁦R1 g0/0 = 192.168.1.1⁩، ⁦R1 g0/1 = 200.8.8.1⁩، ⁦R3 g0/1 = 200.8.8.2⁩، ⁦R2 g0/1 = 200.3.3.1⁩، ⁦R3 g0/2 = 200.3.3.2⁩، ⁦R3 g0/0 = 192.168.2.1⁩. الرسم لا يكتب عناوين الخطّ بين R1 وR2 (فقط «10.8» في الوسط)، ولا عنوان R3 نحو R2، فاستعمل هنا: ⁦R1 g0/2 = 10.8.8.1⁩، ⁦R2 g0/0 = 10.8.8.2⁩، و⁦R3 g0/2 = 200.3.3.2⁩. ⁦PC1 = 192.168.1.10⁩ وبوّابته ⁦192.168.1.1⁩، ⁦PC2 = 192.168.2.10⁩ وبوّابته ⁦192.168.2.1⁩. R1 وR2 معرّفان بـ OSPF كما في السؤال. هنا يضمّ كل سطر منفذًا واحدًا بعنوانه (الـ wildcard ⁦0.0.0.0⁩)، وهذا يعمل كتعريف الشبكة كلّها. في R1 اكتب: ⁦router ospf 1⁩ ثم ⁦network 192.168.1.1 0.0.0.0 area 0⁩ ثم ⁦network 200.8.8.1 0.0.0.0 area 0⁩ ثم ⁦network 10.8.8.1 0.0.0.0 area 0⁩. وفي R2: ⁦router ospf 1⁩ ثم ⁦network 10.8.8.2 0.0.0.0 area 0⁩ ثم ⁦network 200.3.3.1 0.0.0.0 area 0⁩. المطلوب في R3: أوّلًا ⁦router ospf 1⁩ والأسطر الثلاثة التي أكملتها في البند 1؛ ثم التوجيه الثابت إلى الشبكة ⁦192.168.1.0/24⁩ عن طريق R2 (البند 2). في المختبر اكتب في التوجيه الثابت عنوان القفزة التالية كما في الامتحان، لا اسم المنفذ: المختبر لا يوصل الرزم عبر منفذ Ethernet مكتوب باسمه.",
                   "goals": [
                     {
                       "id": "link",
@@ -2657,11 +2659,11 @@ const m03: ContentModule = {
                     },
                     {
                       "id": "r1o",
-                      "label": "R1 تعلّم شبكة R3 ⁦192.168.2.0/24⁩ بـ OSPF (الحرف O)"
+                      "label": "R1 تعلّم شبكة R3 ⁦192.168.2.0/24⁩ بـ OSPF (الحرف O) مباشرةً من R3، على الخطّ ⁦200.8.8.0/24⁩"
                     },
                     {
                       "id": "r2o",
-                      "label": "R2 تعلّم شبكة R3 ⁦192.168.2.0/24⁩ بـ OSPF (الحرف O)"
+                      "label": "R2 تعلّم شبكة R3 ⁦192.168.2.0/24⁩ بـ OSPF (الحرف O) مباشرةً من R3، على الخطّ ⁦200.3.3.0/24⁩"
                     },
                     {
                       "id": "r3o",
@@ -2669,7 +2671,7 @@ const m03: ContentModule = {
                     },
                     {
                       "id": "r3s",
-                      "label": "R3 يعرف الشبكة ⁦192.168.1.0/24⁩ بتوجيه ثابت (S)"
+                      "label": "R3 يعرف الشبكة ⁦192.168.1.0/24⁩ بتوجيه ثابت (S) عن طريق R2"
                     },
                     {
                       "id": "ping",
@@ -2692,19 +2694,21 @@ const m03: ContentModule = {
                   },
                   {
                     "id": "r1o",
-                    "label": "R1 تعلّم شبكة R3 ⁦192.168.2.0/24⁩ بـ OSPF (الحرف O)",
+                    "label": "R1 تعلّم شبكة R3 ⁦192.168.2.0/24⁩ بـ OSPF (الحرف O) مباشرةً من R3، على الخطّ ⁦200.8.8.0/24⁩",
                     "kind": "lab.route",
                     "deviceId": "r1",
                     "network": "192.168.2.0/24",
-                    "code": "O"
+                    "code": "O",
+                    "via": "200.8.8.2"
                   },
                   {
                     "id": "r2o",
-                    "label": "R2 تعلّم شبكة R3 ⁦192.168.2.0/24⁩ بـ OSPF (الحرف O)",
+                    "label": "R2 تعلّم شبكة R3 ⁦192.168.2.0/24⁩ بـ OSPF (الحرف O) مباشرةً من R3، على الخطّ ⁦200.3.3.0/24⁩",
                     "kind": "lab.route",
                     "deviceId": "r2",
                     "network": "192.168.2.0/24",
-                    "code": "O"
+                    "code": "O",
+                    "via": "200.3.3.2"
                   },
                   {
                     "id": "r3o",
@@ -2716,11 +2720,12 @@ const m03: ContentModule = {
                   },
                   {
                     "id": "r3s",
-                    "label": "R3 يعرف الشبكة ⁦192.168.1.0/24⁩ بتوجيه ثابت (S)",
+                    "label": "R3 يعرف الشبكة ⁦192.168.1.0/24⁩ بتوجيه ثابت (S) عن طريق R2",
                     "kind": "lab.route",
                     "deviceId": "r3",
                     "network": "192.168.1.0/24",
-                    "code": "S"
+                    "code": "S",
+                    "via": "200.3.3.1"
                   },
                   {
                     "id": "ping",
@@ -2918,17 +2923,17 @@ const m03: ContentModule = {
                     {
                       "type": "router.command",
                       "deviceId": "r1",
-                      "command": "network 192.168.1.0 0.0.0.255 area 0"
+                      "command": "network 192.168.1.1 0.0.0.0 area 0"
                     },
                     {
                       "type": "router.command",
                       "deviceId": "r1",
-                      "command": "network 200.8.8.0 0.0.0.255 area 0"
+                      "command": "network 200.8.8.1 0.0.0.0 area 0"
                     },
                     {
                       "type": "router.command",
                       "deviceId": "r1",
-                      "command": "network 10.8.8.0 0.0.0.255 area 0"
+                      "command": "network 10.8.8.1 0.0.0.0 area 0"
                     },
                     {
                       "type": "router.command",
@@ -2998,12 +3003,12 @@ const m03: ContentModule = {
                     {
                       "type": "router.command",
                       "deviceId": "r2",
-                      "command": "network 10.8.8.0 0.0.0.255 area 0"
+                      "command": "network 10.8.8.2 0.0.0.0 area 0"
                     },
                     {
                       "type": "router.command",
                       "deviceId": "r2",
-                      "command": "network 200.3.3.0 0.0.0.255 area 0"
+                      "command": "network 200.3.3.1 0.0.0.0 area 0"
                     },
                     {
                       "type": "router.command",
@@ -3270,6 +3275,7 @@ const m03: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
+              "studyEligible": false,
               "title": "جرّب في المختبر: NAT overload في Home_Router",
               "description": "ابنِ شبكة البيت من السؤال، وشغّل في الراوتر NAT overload كما في نصّ السؤال، ثم اضغط «تحقّق من شبكتي»: الردّ من الخادم يصل إلى PC1 فقط عن طريق العنوان ⁦100.2.3.2⁩.",
               "capabilities": {
@@ -3278,7 +3284,7 @@ const m03: ContentModule = {
                 "interactive": true
               },
               "fallback": {
-                "text": "R1: ⁦interface g0/0⁩ · ⁦ip nat inside⁩ · ⁦interface g0/1⁩ · ⁦ip nat outside⁩ · ⁦access-list 1 permit 172.16.1.0 0.0.0.255⁩ · ⁦ip nat inside source list 1 interface g0/1 overload⁩."
+                "text": "تمرين بناء شبكة في مختبر الشبكات: ابنِ شبكة السؤال، واكتب الأوامر التي يطلبها، ثم اضغط «تحقّق من شبكتي»."
               },
               "config": {
                 "task": {
@@ -3293,20 +3299,8 @@ const m03: ContentModule = {
                       "label": "PC1 (⁦172.16.1.100⁩) يصل إلى الخادم ⁦8.8.8.5⁩"
                     },
                     {
-                      "id": "web",
-                      "label": "PC1 يفتح موقع الخادم (HTTP) على ⁦8.8.8.5⁩"
-                    },
-                    {
                       "id": "pc2",
                       "label": "PC2 (هو PC0 في الرسم، ⁦172.16.1.200⁩) يصل إلى الخادم ⁦8.8.8.5⁩"
-                    },
-                    {
-                      "id": "private",
-                      "label": "الخادم لا يستطيع أن يرسل إلى العنوان الخاص ⁦172.16.1.100⁩ (هو يرى فقط ⁦100.2.3.2⁩)"
-                    },
-                    {
-                      "id": "public",
-                      "label": "الخادم يصل إلى العنوان العامّ للراوتر ⁦100.2.3.2⁩"
                     }
                   ],
                   "kinds": [
@@ -3334,36 +3328,11 @@ const m03: ContentModule = {
                     "value": true
                   },
                   {
-                    "id": "web",
-                    "label": "PC1 يفتح موقع الخادم (HTTP) على ⁦8.8.8.5⁩",
-                    "kind": "lab.reach",
-                    "source": "pc1",
-                    "destination": "8.8.8.5",
-                    "value": true,
-                    "proto": "http"
-                  },
-                  {
                     "id": "pc2",
                     "label": "PC2 (هو PC0 في الرسم، ⁦172.16.1.200⁩) يصل إلى الخادم ⁦8.8.8.5⁩",
                     "kind": "lab.reach",
                     "source": "pc2",
                     "destination": "8.8.8.5",
-                    "value": true
-                  },
-                  {
-                    "id": "private",
-                    "label": "الخادم لا يستطيع أن يرسل إلى العنوان الخاص ⁦172.16.1.100⁩ (هو يرى فقط ⁦100.2.3.2⁩)",
-                    "kind": "lab.reach",
-                    "source": "srv1",
-                    "destination": "172.16.1.100",
-                    "value": false
-                  },
-                  {
-                    "id": "public",
-                    "label": "الخادم يصل إلى العنوان العامّ للراوتر ⁦100.2.3.2⁩",
-                    "kind": "lab.reach",
-                    "source": "srv1",
-                    "destination": "100.2.3.2",
                     "value": true
                   }
                 ],

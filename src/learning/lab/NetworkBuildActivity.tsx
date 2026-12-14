@@ -3,6 +3,7 @@ import type { ActivityCheckResult, LearningActivityProps } from "../activities/e
 import { IconCheck, IconClose } from "../../icons";
 import { networkBuildDraftKey, readNetworkBuildView } from "./labConfig";
 import type { LabDeviceKind } from "../../studentTools/networkLab";
+import { copyWithoutDirectionMarks } from "./copyPlain";
 import "./lab.css";
 
 // «ابنِ الشبكة» (docs/enterprise-network-build-exercises.md) — a BUILD-THE-NETWORK exercise in the Reader (`simulation` / `network-build`
@@ -69,7 +70,7 @@ export default function NetworkBuildActivity({ block, commands, emit, check }: L
   const fb = result?.feedback;
 
   return (
-    <div className="learning-lab learning-build" data-testid="network-build">
+    <div className="learning-lab learning-build" data-testid="network-build" onCopy={copyWithoutDirectionMarks}>
       <p className="learning-lab-intro" id={baseId + "-intro"}>{task.intro}</p>
       <section className="learning-lab-goals" aria-labelledby={baseId + "-goals"}>
         <p className="learning-lab-goals-title" id={baseId + "-goals"}>ابنِ شبكة تحقق الأهداف</p>

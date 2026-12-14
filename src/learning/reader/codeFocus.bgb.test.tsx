@@ -41,3 +41,39 @@ describe("a wide command listing on a narrow screen", () => {
     expect(css).toMatch(/\.learning-reader-codewrap\[tabindex\]:focus-visible\s*\{[^}]*outline:\s*2px solid/);
   });
 });
+
+// Review fix: a listing that FITS is no tab stop and no landmark (several short listings on an exam page were several tab stops, all
+// named «أوامر»); it becomes one as soon as it is wider than its wrapper.
+describe("a listing that fits its width is not a tab stop", () => {
+  const widths = (client: number, scroll: number) => {
+    // the layout sizes of every element, shadowed on HTMLElement.prototype, and the prototype put back exactly as it was after
+    const proto = HTMLElement.prototype, own = (k: string) => Object.getOwnPropertyDescriptor(proto, k);
+    const saved = { clientWidth: own("clientWidth"), scrollWidth: own("scrollWidth") };
+    Object.defineProperty(proto, "clientWidth", { configurable: true, get() { return client; } });
+    Object.defineProperty(proto, "scrollWidth", { configurable: true, get() { return scroll; } });
+    return () => {
+      for (const [k, d] of Object.entries(saved)) { if (d) Object.defineProperty(proto, k, d); else delete (proto as unknown as Record<string, unknown>)[k]; }
+    };
+  };
+  it("fits (360 of 360): no tabindex, no region, no name — the code unchanged", () => {
+    const restore = widths(360, 360);
+    try {
+      const { container } = render(<LearningPageRenderer header={header} body={{ kind: "ready", page: page("cli", CODE) }} />);
+      const wrap = container.querySelector(".learning-reader-codewrap") as HTMLElement;
+      expect(wrap.hasAttribute("tabindex")).toBe(false);
+      expect(wrap.hasAttribute("role")).toBe(false);
+      expect(wrap.hasAttribute("aria-label")).toBe(false);
+      expect(wrap.querySelector("code")!.textContent).toBe(CODE);
+    } finally { restore(); }
+  });
+  it("wider than its wrapper (520 in 360): the tab stop and the region", () => {
+    const restore = widths(360, 520);
+    try {
+      const { container } = render(<LearningPageRenderer header={header} body={{ kind: "ready", page: page("config", CODE) }} />);
+      const wrap = container.querySelector(".learning-reader-codewrap") as HTMLElement;
+      expect(wrap.getAttribute("tabindex")).toBe("0");
+      expect(wrap.getAttribute("role")).toBe("region");
+      expect(wrap.getAttribute("aria-label")).toBe("إعدادات");
+    } finally { restore(); }
+  });
+});

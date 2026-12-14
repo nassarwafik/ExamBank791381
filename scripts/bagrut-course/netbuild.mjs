@@ -16,6 +16,7 @@ export const cable = (n, a, ap, b, bp) => ({ id: "l" + n, a: { deviceId: a, port
 export const net = (devices, links) => ({ v: 2, devices, links });
 export const routerCli = (deviceId, lines) => lines.map(command => ({ type: "router.command", deviceId, command }));
 export const switchCli = (deviceId, lines) => lines.map(command => ({ type: "switch.command", deviceId, command }));
+/** A host's static address. NOTE: the argument order differs from the TypeScript twin's `ip()` (there: gateway, dns, adapter). */
 export const ip = (deviceId, address, gateway = "", mask = "255.255.255.0") => ({ type: "host.setStatic", deviceId, adapter: "eth0", address, mask, gateway, dns: "" });
 export const ENTER = ["enable", "configure terminal"];
 /** The lines that give a router interface its address and bring it up. */
@@ -27,23 +28,34 @@ export const linkGoal = (id, label, a, b) => ({ id, label: plain(label), kind: "
 export const reachGoal = (id, label, source, destination, value = true) => ({ id, label: plain(label), weight: 1, kind: "reachability", source, destination, value });
 /** Lab mode: a two-way exchange from a device to an IPv4 address, through routes and ACLs. */
 export const labReach = (id, label, source, destination, value = true) => ({ id, label: plain(label), kind: "lab.reach", source, destination, value });
-/** Lab mode: the router's routing table holds the network, learned that way (S static, O OSPF, R RIP, D EIGRP). */
-export const labRoute = (id, label, deviceId, network, code) => ({ id, label: plain(label), kind: "lab.route", deviceId, network, code });
+/** Lab mode: the router's routing table holds the network, learned that way (S static, O OSPF, R RIP, D EIGRP), and — with `via` —
+ *  through that next hop (an IPv4 address: a neighbour's address on the shared link). */
+export const labRoute = (id, label, deviceId, network, code, via) => ({ id, label: plain(label), kind: "lab.route", deviceId, network, code, ...(via ? { via } : {}) });
 export const check = (id, label, kind, fields) => ({ id, label: plain(label), weight: 1, kind, ...fields });
 
 /**
  * One exercise. `lab: true` runs it in the full lab (serial links, static / OSPF routing, ACLs, NAT); without it, the plain builder
  * (switches, VLANs, Trunk, Router-on-a-Stick, DHCP). `kinds`: the devices the builder offers. The goals are the checks' labels.
  */
+const FALLBACK = "تمرين بناء شبكة في مختبر الشبكات: ابنِ شبكة السؤال، واكتب الأوامر التي يطلبها، ثم اضغط «تحقّق من شبكتي».";
 export const BUILD = e => {
-  for (const k of ["title", "description", "intro", "fallback", "explanation"]) if (typeof e[k] !== "string" || !e[k].trim()) throw new Error("BGB3: an exercise needs its " + k);
+  for (const k of ["title", "description", "intro", "explanation"]) if (typeof e[k] !== "string" || !e[k].trim()) throw new Error("BGB3: an exercise needs its " + k);
+  if (e.fallback !== undefined) throw new Error("BGB3: the fallback text is fixed (no solution commands in the served body): " + e.title);
+  if (!Array.isArray(e.hints) || !e.hints.length || !e.hints.every(h => typeof h === "string" && h.trim())) throw new Error("BGB3: an exercise needs its hints: " + e.title);
+  if (!Array.isArray(e.kinds) || !e.kinds.length) throw new Error("BGB3: an exercise needs the device kinds it offers: " + e.title);
   if (!Array.isArray(e.checks) || e.checks.length < 2) throw new Error("BGB3: an exercise needs its goals: " + e.title);
   if (!e.solution?.config || !Array.isArray(e.solution.actions)) throw new Error("BGB3: an exercise needs its solution network: " + e.title);
   return {
     type: "simulation", origin: "teacher-enrichment", simulationType: "network-build", version: 1,
+    // checked by the server, never counted (review RF1): as study activities inside the nine modules they would raise each module's
+    // eligible count, and a student who already finished a module would lose points without doing anything. Counting them (in the
+    // modules, or as a separate module like «ابنِ الشبكة») is the owner's product decision (§12.5).
+    studyEligible: false,
     title: plain(e.title), description: plain(e.description),
     capabilities: { fullscreen: true, reset: true, interactive: true },
-    fallback: { text: plain(e.fallback) },
+    // the served body's fallback (shown when the lab cannot open): never the solution's commands — they are the answers of the
+    // page's own questions (§12.2)
+    fallback: { text: FALLBACK },
     config: {
       task: { intro: plain(e.intro), goals: e.checks.map(c => ({ id: c.id, label: c.label })), kinds: e.kinds, ...(e.lab ? { lab: true } : {}) },
       checks: e.checks,

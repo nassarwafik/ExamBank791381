@@ -98,7 +98,9 @@ replays a lab network exactly as the learner's lab ran it.
   replayed once (`ACTIONS_INVALID` when it does not replay).
 - **Lab checks** judge behaviour, not typing:
   - `lab.reach` {source, destination IPv4, proto icmp | http, value}: a two-way exchange through ACLs and NAT;
-  - `lab.route` {deviceId, network a.b.c.d/len, code C | S | R | O | D}: the router's routing table holds the network, learned that way;
+  - `lab.route` {deviceId, network a.b.c.d/len, code C | S | R | O | D, via? next-hop IPv4}: the router's routing table holds the network,
+    learned that way — and, with `via`, through that next hop (a route by exit interface has none). An invalid `via` makes the key
+    untrusted (`unavailable`). Added by the 791381b review (docs/enterprise-bagrut-exam-books.md §12.5); the 791381 / 791381s keys have none;
   - `lab.reach6` {source, destination IPv6, value}.
 - **Builder:** a lab exercise keeps serial ports, the hub (if offered), the IPv6 form and the lab's router commands; still no example and
   no file.

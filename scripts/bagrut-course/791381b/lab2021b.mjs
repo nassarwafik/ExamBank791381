@@ -36,7 +36,6 @@ export const PC29 = BUILD({
   ],
   explanation: "الحاسوب يأخذ العنوان الأوّل الممكن `192.168.10.25`، والبوّابة هي العنوان الأخير الممكن `192.168.10.30` — وهو عنوان منفذ الراوتر في هذه الشبكة. "
     + "القناع `255.255.255.248` يقول للحاسوب إنّ شبكته من 24 حتى 31؛ كل عنوان خارجها، مثل PC2، يُرسل إلى البوّابة، والراوتر ينقله إلى الشبكة الأخرى.",
-  fallback: "PC1: العنوان `192.168.10.25` · القناع `255.255.255.248` · البوّابة `192.168.10.30`.",
   solution: { config: pcNet(), actions: pcActions("255.255.255.248", "192.168.10.30") },
 });
 
@@ -75,7 +74,6 @@ export const IP_ROUTE = BUILD({
   ],
   explanation: "الأمر يقول لـ R1: كل رزمة إلى الشبكة `172.16.10.32/28` أرسلها إلى العنوان `200.20.20.1`. هذا العنوان هو R2، وR2 موصول بهذه الشبكة مباشرة فيوصل الرزمة إلى PC2. "
     + "لذلك ظهر في جدول R1 سطر بالحرف `S` (توجيه ثابت)، ووصل PC1 إلى PC2 — وهذا جواب البند: الإمكانيّة 4.",
-  fallback: "R1: `ip route 172.16.10.32 255.255.255.240 200.20.20.1`.",
   solution: { config: routeNet(), actions: routeActions(EXAM_ROUTE) },
 });
 
@@ -113,7 +111,6 @@ export const PORT_SECURITY = BUILD({
   ],
   explanation: "على المنفذ `f0/2` مسموح عنوان MAC واحد فقط: `aaaa.bbbb.cccc`. الحاسوب الذي أرسل الـ ping له عنوان آخر، فهذا خرق (violation): الإطار لا يُنقل. "
     + "لم نعرّف نوع الردّ على الخرق، فيعمل الافتراض shutdown: المفتاح يغلق المنفذ (err-disabled)، وباقي المنافذ تعمل كالعادة. هذا جواب البند: الإمكانيّة 3.",
-  fallback: "SW2: `interface f0/2` · `switchport mode access` · `switchport port-security` · `switchport port-security maximum 1` · `switchport port-security mac-address aaaa.bbbb.cccc` · ثم من PC2: `ping 10.10.10.1`.",
   solution: { config: psNet(), actions: psActions(PS_LINES) },
 });
 
@@ -144,7 +141,6 @@ export const PASSWORDS = BUILD({
   ],
   explanation: "بعد الأمر enable يطلب المفتاح كلمة enable secret (المشفّرة) — cisco — لأنّها أقوى من enable password، فكلمة class لا تُستعمل هناك (جواب «هـ»). "
     + "الاتصال بـ Telnet يمرّ عبر خطوط vty، وكلمة مرورها class مع login (جواب «و»). كلمة password هي للدخول من كابل الـ console فقط.",
-  fallback: "SW1: `enable password class` · `enable secret cisco` · `line console 0` · `password password` · `login` · `exit` · `line vty 0 15` · `password class` · `login`.",
   solution: { config: pwNet(), actions: pwActions(PW_LINES) },
 });
 

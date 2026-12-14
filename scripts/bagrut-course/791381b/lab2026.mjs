@@ -5,6 +5,7 @@
 import { BUILD, dev, cable, net, routerCli, ip, ENTER, iface, linkGoal, reachGoal, labReach, labRoute, check } from "../netbuild.mjs";
 
 // ── 25 ز — DHCP in the router R0 (plain mode) ──────────────────────────────────────────────────────────────────────────────────
+// The goals never print the pool's lines: they are the answers of the page's questions (review RF1).
 // The exam's R0 (here R1) on Switch0 (here SW1) with PC0, PC1 and the printer (here PC1, PC2 and PC3, the printer at its static
 // 192.168.1.100). The student writes the pool MyLan and the excluded address; the DNS line is given in the exam, so in the intro.
 const dhcpNet = () => net([dev("r1", "router", 0.5, 0.1), dev("sw1", "switch", 0.5, 0.45), dev("pc1", "pc", 0.2, 0.88), dev("pc2", "pc", 0.5, 0.88), dev("pc3", "pc", 0.8, 0.88)],
@@ -28,12 +29,12 @@ export const DHCP = BUILD({
     + "ثم اكتب في R1 أوامر السؤال: `ip dhcp pool MyLan`، وسطر network وسطر default-router اللذين أكملتهما، و`dns-server 8.8.8.8` كما في الامتحان، ثم `exit`، ثم السطر الأخير الذي يستثني عنوان الطابعة. "
     + "في النهاية اجعل PC1 وPC2 يأخذان عنوانهما بـ DHCP (في IP Configuration اختر DHCP بدل Static).",
   checks: [
-    check("net", "المجموعة MyLan توزّع من الشبكة `192.168.1.0 255.255.255.0`", "router.dhcpNetwork", { deviceId: "r1", pool: "MyLan", value: "192.168.1.0 255.255.255.0" }),
-    check("gw", "المجموعة MyLan تعطي البوّابة `192.168.1.1`", "router.dhcpDefaultRouter", { deviceId: "r1", pool: "MyLan", value: "192.168.1.1" }),
-    check("excl", "العنوان `192.168.1.100` مستثنى من التوزيع (excluded-address)", "router.dhcpExcluded", { deviceId: "r1", value: "192.168.1.100" }),
+    check("net", "المجموعة MyLan توزّع العناوين من شبكة الحواسيب (سطر network)", "router.dhcpNetwork", { deviceId: "r1", pool: "MyLan", value: "192.168.1.0 255.255.255.0" }),
+    check("gw", "المجموعة MyLan تعطي البوّابة الصحيحة: عنوان منفذ الراوتر (سطر default-router)", "router.dhcpDefaultRouter", { deviceId: "r1", pool: "MyLan", value: "192.168.1.1" }),
+    check("excl", "عنوان الطابعة مستثنى من التوزيع (السطر الأخير)", "router.dhcpExcluded", { deviceId: "r1", value: "192.168.1.100" }),
     check("lease1", "PC1 (هو PC0 في الرسم) أخذ عنوانه من DHCP", "host.dhcpLease", { deviceId: "pc1", adapter: "eth0", value: true }),
     check("lease2", "PC2 (هو PC1 في الرسم) أخذ عنوانه من DHCP", "host.dhcpLease", { deviceId: "pc2", adapter: "eth0", value: true }),
-    check("hostgw", "PC2 حصل من DHCP على البوّابة `192.168.1.1`", "host.gateway", { deviceId: "pc2", adapter: "eth0", value: "192.168.1.1" }),
+    check("hostgw", "PC2 حصل من DHCP على البوّابة الصحيحة", "host.gateway", { deviceId: "pc2", adapter: "eth0", value: "192.168.1.1" }),
     reachGoal("printer", "PC1 يصل إلى الطابعة PC3 (`192.168.1.100`)", "pc1", "pc3"),
   ],
   hints: [
@@ -42,7 +43,6 @@ export const DHCP = BUILD({
     "الاستثناء يُكتب خارج الـ pool (بعد `exit`): `ip dhcp excluded-address 192.168.1.100`. جرّب `show running-config` في R1.",
   ],
   explanation: "الراوتر R0 هو خادم DHCP: من المجموعة MyLan يعطي كل حاسوب عنوانًا من الشبكة `192.168.1.0/24`، والبوّابة `192.168.1.1`، وخادم DNS `8.8.8.8`. الأمر excluded-address يقول له: لا تعطِ العنوان `192.168.1.100` لأحد، لأنّه محفوظ للطابعة التي عرّفناها يدويًّا.",
-  fallback: "R1: `ip dhcp pool MyLan` · `network 192.168.1.0 255.255.255.0` · `default-router 192.168.1.1` · `dns-server 8.8.8.8` · `exit` · `ip dhcp excluded-address 192.168.1.100`.",
   solution: { config: dhcpNet(), actions: dhcpActions(POOL, EXCLUDED) },
 });
 
@@ -53,8 +53,9 @@ export const DHCP = BUILD({
 const triNet = () => net([dev("r1", "router", 0.15, 0.15), dev("r2", "router", 0.5, 0.5), dev("r3", "router", 0.85, 0.15), dev("pc1", "pc", 0.15, 0.88), dev("pc2", "pc", 0.85, 0.88)],
   [cable(1, "r1", "g0/1", "r3", "g0/1"), cable(2, "r1", "g0/2", "r2", "g0/0"), cable(3, "r2", "g0/1", "r3", "g0/2"), cable(4, "r1", "g0/0", "pc1", "eth0"), cable(5, "r3", "g0/0", "pc2", "eth0")]);
 const W24 = "0.0.0.255";
-const OSPF_R1 = ["router ospf 1", "network 192.168.1.0 0.0.0.255 area 0", "network 200.8.8.0 0.0.0.255 area 0", "network 10.8.8.0 0.0.0.255 area 0", "exit"];
-const OSPF_R2 = ["router ospf 1", "network 10.8.8.0 0.0.0.255 area 0", "network 200.3.3.0 0.0.0.255 area 0", "exit"];
+// R1 and R2 name their ports by address (wildcard 0.0.0.0), so the intro never prints R3's answer lines (review RF1).
+const OSPF_R1 = ["router ospf 1", "network 192.168.1.1 0.0.0.0 area 0", "network 200.8.8.1 0.0.0.0 area 0", "network 10.8.8.1 0.0.0.0 area 0", "exit"];
+const OSPF_R2 = ["router ospf 1", "network 10.8.8.2 0.0.0.0 area 0", "network 200.3.3.1 0.0.0.0 area 0", "exit"];
 const R3_LAN = "network 192.168.2.0 " + W24 + " area 0";
 const R3_LINKS = ["network 200.8.8.0 " + W24 + " area 0", "network 200.3.3.0 " + W24 + " area 0"];
 const R3_STATIC = ["ip route 192.168.1.0 255.255.255.0 200.3.3.1"];
@@ -74,15 +75,16 @@ export const OSPF_STATIC = BUILD({
     + "العناوين (القناع `255.255.255.0` في كل مكان): `R1 g0/0 = 192.168.1.1`، `R1 g0/1 = 200.8.8.1`، `R3 g0/1 = 200.8.8.2`، `R2 g0/1 = 200.3.3.1`، `R3 g0/2 = 200.3.3.2`، `R3 g0/0 = 192.168.2.1`. "
     + "الرسم لا يكتب عناوين الخطّ بين R1 وR2 (فقط «10.8» في الوسط)، ولا عنوان R3 نحو R2، فاستعمل هنا: `R1 g0/2 = 10.8.8.1`، `R2 g0/0 = 10.8.8.2`، و`R3 g0/2 = 200.3.3.2`. "
     + "`PC1 = 192.168.1.10` وبوّابته `192.168.1.1`، `PC2 = 192.168.2.10` وبوّابته `192.168.2.1`. "
-    + "R1 وR2 معرّفان بـ OSPF كما في السؤال. في R1 اكتب: `router ospf 1` ثم `network 192.168.1.0 0.0.0.255 area 0` ثم `network 200.8.8.0 0.0.0.255 area 0` ثم `network 10.8.8.0 0.0.0.255 area 0`. "
-    + "وفي R2: `router ospf 1` ثم `network 10.8.8.0 0.0.0.255 area 0` ثم `network 200.3.3.0 0.0.0.255 area 0`. "
-    + "المطلوب في R3: أوّلًا `router ospf 1` والأسطر الثلاثة التي أكملتها في البند 1؛ ثم التوجيه الثابت إلى الشبكة `192.168.1.0/24` عن طريق R2 (البند 2).",
+    + "R1 وR2 معرّفان بـ OSPF كما في السؤال. هنا يضمّ كل سطر منفذًا واحدًا بعنوانه (الـ wildcard `0.0.0.0`)، وهذا يعمل كتعريف الشبكة كلّها. في R1 اكتب: `router ospf 1` ثم `network 192.168.1.1 0.0.0.0 area 0` ثم `network 200.8.8.1 0.0.0.0 area 0` ثم `network 10.8.8.1 0.0.0.0 area 0`. "
+    + "وفي R2: `router ospf 1` ثم `network 10.8.8.2 0.0.0.0 area 0` ثم `network 200.3.3.1 0.0.0.0 area 0`. "
+    + "المطلوب في R3: أوّلًا `router ospf 1` والأسطر الثلاثة التي أكملتها في البند 1؛ ثم التوجيه الثابت إلى الشبكة `192.168.1.0/24` عن طريق R2 (البند 2). "
+    + "في المختبر اكتب في التوجيه الثابت عنوان القفزة التالية كما في الامتحان، لا اسم المنفذ: المختبر لا يوصل الرزم عبر منفذ Ethernet مكتوب باسمه.",
   checks: [
     linkGoal("link", "R2 وR3 موصولان (الشبكة `200.3.3.0/24`)", "r2", "r3"),
-    labRoute("r1o", "R1 تعلّم شبكة R3 `192.168.2.0/24` بـ OSPF (الحرف O)", "r1", "192.168.2.0/24", "O"),
-    labRoute("r2o", "R2 تعلّم شبكة R3 `192.168.2.0/24` بـ OSPF (الحرف O)", "r2", "192.168.2.0/24", "O"),
+    labRoute("r1o", "R1 تعلّم شبكة R3 `192.168.2.0/24` بـ OSPF (الحرف O) مباشرةً من R3، على الخطّ `200.8.8.0/24`", "r1", "192.168.2.0/24", "O", "200.8.8.2"),
+    labRoute("r2o", "R2 تعلّم شبكة R3 `192.168.2.0/24` بـ OSPF (الحرف O) مباشرةً من R3، على الخطّ `200.3.3.0/24`", "r2", "192.168.2.0/24", "O", "200.3.3.2"),
     labRoute("r3o", "R3 تعلّم من جيرانه الشبكة `10.8.8.0/24` (بين R1 وR2) بـ OSPF", "r3", "10.8.8.0/24", "O"),
-    labRoute("r3s", "R3 يعرف الشبكة `192.168.1.0/24` بتوجيه ثابت (S)", "r3", "192.168.1.0/24", "S"),
+    labRoute("r3s", "R3 يعرف الشبكة `192.168.1.0/24` بتوجيه ثابت (S) عن طريق R2", "r3", "192.168.1.0/24", "S", "200.3.3.1"),
     labReach("ping", "PC2 (هو PC1 في الرسم) يصل إلى PC1 (`192.168.1.10`)", "pc2", "192.168.1.10"),
   ],
   hints: [
@@ -92,14 +94,14 @@ export const OSPF_STATIC = BUILD({
   ],
   explanation: "أوامر network في R3 تشغّل OSPF على منافذه الثلاثة: السطر الأوّل يعلن شبكة PC1 (في الرسم) لجيرانه، والسطران الآخران يجعلان R1 وR2 جيرانًا له فيتبادلون المسارات. "
     + "التوجيه الثابت أقوى من OSPF (المسافة الإدارية 1 مقابل 110)، لذلك يظهر في جدول R3 الحرف S للشبكة `192.168.1.0/24`، وتمرّ الرزم إليها عن طريق R2 (`200.3.3.1`) وليس مباشرةً إلى R1.",
-  fallback: "R3: `router ospf 1` · `network 192.168.2.0 0.0.0.255 area 0` · `network 200.8.8.0 0.0.0.255 area 0` · `network 200.3.3.0 0.0.0.255 area 0` · `exit` · `ip route 192.168.1.0 255.255.255.0 200.3.3.1`.",
   solution: { config: triNet(), actions: triActions([R3_LAN, ...R3_LINKS], R3_STATIC) },
 });
 
 // ── 25 ي أ — NAT overload in Home_Router ────────────────────────────────────────────────────────────────────────────────────────
 // The exam's Home_Router (here R1): Fa0/0 inside (here g0/0), Fa1/0 outside (here g0/1, 100.2.3.2/24). The Internet cloud is a router
 // R2 (100.2.3.1, 8.8.8.1) with the server www.mynet.com (SRV1, 8.8.8.5) behind it. R2 knows nothing of 172.16.1.0/24, so a reply comes
-// home only to 100.2.3.2 — only with PAT. PC1 is the exam's PC1 (172.16.1.100), PC2 the exam's PC0 (172.16.1.200).
+// home only to 100.2.3.2 — only with PAT. The goals are the two PCs' exchanges with the server; «the server cannot send to the private
+// address» and «the server reaches 100.2.3.2» were dropped (review RF1): both hold in any network, so they proved nothing. PC1 is the exam's PC1 (172.16.1.100), PC2 the exam's PC0 (172.16.1.200).
 const natNet = () => net([dev("r1", "router", 0.3, 0.1), dev("r2", "router", 0.75, 0.1), dev("sw1", "switch", 0.3, 0.45), dev("pc1", "pc", 0.45, 0.88), dev("pc2", "pc", 0.15, 0.88), dev("srv1", "server", 0.75, 0.78)],
   [cable(1, "r1", "g0/1", "r2", "g0/1"), cable(2, "r1", "g0/0", "sw1", "g0/1"), cable(3, "sw1", "f0/1", "pc1", "eth0"), cable(4, "sw1", "f0/2", "pc2", "eth0"), cable(5, "r2", "g0/0", "srv1", "eth0")]);
 const NAT_IN = ["ip nat inside"], NAT_OUT = ["ip nat outside"];
@@ -125,10 +127,7 @@ export const NAT = BUILD({
   checks: [
     linkGoal("wan", "الراوتر R1 (هو Home_Router) موصول بالإنترنت R2", "r1", "r2"),
     labReach("pc1", "PC1 (`172.16.1.100`) يصل إلى الخادم `8.8.8.5`", "pc1", "8.8.8.5"),
-    { ...labReach("web", "PC1 يفتح موقع الخادم (HTTP) على `8.8.8.5`", "pc1", "8.8.8.5"), proto: "http" },
     labReach("pc2", "PC2 (هو PC0 في الرسم، `172.16.1.200`) يصل إلى الخادم `8.8.8.5`", "pc2", "8.8.8.5"),
-    labReach("private", "الخادم لا يستطيع أن يرسل إلى العنوان الخاص `172.16.1.100` (هو يرى فقط `100.2.3.2`)", "srv1", "172.16.1.100", false),
-    labReach("public", "الخادم يصل إلى العنوان العامّ للراوتر `100.2.3.2`", "srv1", "100.2.3.2"),
   ],
   hints: [
     "حدّد الجهتين: `interface g0/0` ثم `ip nat inside`، و`interface g0/1` ثم `ip nat outside`.",
@@ -137,7 +136,6 @@ export const NAT = BUILD({
   ],
   explanation: "الخادم لا يعرف العنوان الخاص `172.16.1.100`، ولا يوجد طريق إليه في الإنترنت. NAT overload يبدّل عنوان المصدر لكل رزمة خارجة بالعنوان `100.2.3.2`، لذلك يردّ الخادم إلى `100.2.3.2` (هدف «رزمة المعطيات 1»). "
     + "الراوتر يجد في جدول NAT (بحسب رقم المنفذ) أنّ الردّ لـ PC1، فيبدّل الهدف إلى `172.16.1.100` (هدف «رزمة المعطيات 2»)، والمصدر يبقى `8.8.8.5`. بدون NAT لا يعود الردّ أبدًا.",
-  fallback: "R1: `interface g0/0` · `ip nat inside` · `interface g0/1` · `ip nat outside` · `access-list 1 permit 172.16.1.0 0.0.0.255` · `ip nat inside source list 1 interface g0/1 overload`.",
   solution: { config: natNet(), actions: natActions(NAT_IN, NAT_OUT, PAT()) },
 });
 
@@ -158,8 +156,14 @@ export const PROOFS = [
     network: { config: triNet(), actions: triActions([R3_LAN], R3_STATIC) }, fails: ["r1o", "r2o", "r3o", "ping"] },
   { of: OSPF_STATIC, why: "no static route in R3: 192.168.1.0/24 is learned by OSPF (O), not S",
     network: { config: triNet(), actions: triActions([R3_LAN, ...R3_LINKS], []) }, fails: ["r3s"] },
+  { of: OSPF_STATIC, why: "the static route through R1 (200.8.8.1), not through R2 as the question asks: S, but the wrong next hop",
+    network: { config: triNet(), actions: triActions([R3_LAN, ...R3_LINKS], ["ip route 192.168.1.0 255.255.255.0 200.8.8.1"]) }, fails: ["r3s"] },
+  { of: OSPF_STATIC, why: "the R1 link line with wildcard 0.0.0.0 on the network address: no port matches, R1 learns R3's LAN the long way, through R2",
+    network: { config: triNet(), actions: triActions([R3_LAN, "network 200.8.8.0 0.0.0.0 area 0", R3_LINKS[1]], R3_STATIC) }, fails: ["r1o"] },
+  { of: OSPF_STATIC, why: "R3 without the R2 link line: R2 learns R3's LAN the long way, through R1",
+    network: { config: triNet(), actions: triActions([R3_LAN, R3_LINKS[0]], R3_STATIC) }, fails: ["r2o"] },
   { of: NAT, why: "no «ip nat outside» on g0/1: nothing is translated, the server's reply to 172.16.1.x has no route back",
-    network: { config: natNet(), actions: natActions(NAT_IN, [], PAT()) }, fails: ["pc1", "web", "pc2"] },
+    network: { config: natNet(), actions: natActions(NAT_IN, [], PAT()) }, fails: ["pc1", "pc2"] },
   { of: NAT, why: "the ACL wildcard 0.0.0.127 covers .0–.127 only: PC1 (.100) goes out, PC2 (.200) is not translated",
     network: { config: natNet(), actions: natActions(NAT_IN, NAT_OUT, PAT("0.0.0.127")) }, fails: ["pc2"] },
 ];

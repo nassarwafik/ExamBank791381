@@ -143,7 +143,8 @@ describe("791381b — the bodies", () => {
 // BGB3 (docs/enterprise-bagrut-exam-books.md §12): «جرّب في المختبر» — a build-the-network exercise after the answer of a question
 // whose network the student can rebuild at the exam's own addresses. Every exercise is proven by the real judge in
 // src/learning/lab/networkBuild.contract.test.ts (empty → no goal, solution → every goal); here, the place of each one, and the
-// near-miss networks: each reaches every goal but exactly the ones it should miss, so every goal tests what its label says.
+// near-miss networks: each reaches every goal but exactly the ones it should miss — a goal named there really catches that mistake.
+// Not every goal has a near-miss, and the lab cannot catch every wrong answer: §12.5 lists what it cannot (review RF1).
 type Build = SimulationBlock & { config: NetworkBuildConfig };
 const buildsOf = (mods: ContentModule[]) => pagesOf(mods).flatMap(p => p.blocks.filter((b): b is Build => b.type === "simulation" && b.simulationType === "network-build").map(b => ({ page: p, b })));
 describe("791381b — BGB3: «جرّب في المختبر»", () => {
@@ -197,6 +198,44 @@ describe("791381b — BGB3: «جرّب في المختبر»", () => {
       expect(b.config.task.goals.map(g => g.id), b.id).toEqual((b.config.checks ?? []).map(c => c.id));
     }
   });
+  it("checked by the server, never counted in Study Strength (review RF1: the owner decides whether they count, §12.5)", async () => {
+    const all = buildsOf(await loadAll());
+    const check = JSON.parse(readFileSync(root(`api/src/data/learning-check/${CID}.json`), "utf8")) as { pages: Record<string, { activities: Record<string, { study?: boolean }> }> };
+    const study = readFileSync(root(`api/src/data/learning-study/${CID}.json`), "utf8");
+    for (const { page, b } of all) {
+      expect(b.studyEligible, b.id).toBe(false);
+      expect(check.pages[page.id]?.activities?.[b.id]?.study, b.id).toBe(false);      // checked: in the check index, not a study one
+      expect(study.includes('"' + b.id + '"'), b.id).toBe(false);
+    }
+  });
+  it("the text the browser is given (title, description, intro, goals, fallback) never prints an answer of the page's own questions", () => {
+    const check = JSON.parse(readFileSync(root(`api/src/data/learning-check/${CID}.json`), "utf8")) as { pages: Record<string, { activities: Record<string, { shown?: string; key?: { accept?: string[]; answer?: unknown } }> }> };
+    const norm = (t: unknown) => String(t ?? "").replace(/[\u2066-\u2069\u200e\u200f]/g, "").replace(/`/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+    // what the exercise must say to build the network at all: the masks of its addresses, and the words VLAN 20 / Trunk of the switches
+    // it gives (the same words the page's questions ask for) — reviewed one by one (review RF1)
+    const ALLOWED = new Set(["m03-l03-p08 255.255.255.0", "m03-l03-p11 255.255.255.0", "m04-l04-p08 vlan 20", "m04-l04-p08 trunk"]);
+    const leaks: string[] = [];
+    for (const m of manifest.modules) {
+      const served = JSON.parse(readFileSync(root(`api/src/data/learning-content/${CID}/${m.id}.json`), "utf8")) as { lessons: { pages: { id: string; blocks: Record<string, unknown>[] }[] }[] };
+      for (const page of served.lessons.flatMap(l => l.pages)) {
+        const builds = page.blocks.filter(b => b.simulationType === "network-build");
+        if (!builds.length) continue;
+        const rest = norm(JSON.stringify(page.blocks.filter(b => b.simulationType !== "network-build")));
+        for (const b of builds) {
+          const task = (b.config as { task: { intro: string; goals: { label: string }[] } }).task;
+          const text = norm([b.title, b.description, (b.fallback as { text?: string } | undefined)?.text, task.intro, ...task.goals.map(g => g.label)].join(" | "));
+          for (const e of Object.values(check.pages[page.id]?.activities ?? {})) {
+            for (const a of [e.shown, ...(e.key?.accept ?? []), typeof e.key?.answer === "string" ? e.key.answer : null].map(norm)) {
+              if (a.length < 4 || rest.includes(a) || !text.includes(a)) continue;           // shown by the page itself: the exam gives it
+              const id = page.id.slice(CID.length + 1) + " " + a;
+              if (!ALLOWED.has(id)) leaks.push(id);
+            }
+          }
+        }
+      }
+    }
+    expect([...new Set(leaks)]).toEqual([]);
+  });
   it("every near-miss network misses exactly the goals it should (the real judge)", async () => {
     const all = buildsOf(await loadAll());
     const proofs = LAB_PROOFS as { of: { title: string }; why: string; network: { config: unknown; actions: unknown[] }; fails: string[] }[];
@@ -220,7 +259,7 @@ describe("791381b — what the browser and the server are given", () => {
     for (const m of manifest.modules) {
       const served = JSON.parse(readFileSync(root(`api/src/data/learning-content/${CID}/${m.id}.json`), "utf8"));
       const text = JSON.stringify(served);
-      for (const banned of ['"correct"', '"answer"', '"accept"', '"feedback"', '"explanation"']) expect(text.includes(banned), m.id + " " + banned).toBe(false);
+      for (const banned of ['"correct"', '"answer"', '"accept"', '"feedback"', '"explanation"', '"solution"', '"checks"']) expect(text.includes(banned), m.id + " " + banned).toBe(false);
       const blocks = (served.lessons as { pages: { blocks: { type: string; serverCheck?: boolean; reveal?: boolean }[] }[] }[]).flatMap(l => l.pages.flatMap(p => p.blocks));
       for (const b of blocks.filter(x => x.type === "practice")) { expect(b.serverCheck).toBe(true); expect(b.reveal).toBe(true); }
     }

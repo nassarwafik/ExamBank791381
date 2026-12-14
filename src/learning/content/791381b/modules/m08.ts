@@ -1261,6 +1261,7 @@ const m08: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
+              "studyEligible": false,
               "title": "جرّب في المختبر: إصلاح الخطّ بين SW1 وSW2",
               "description": "ابنِ شبكة السؤال كما في المخرَج، ثم أصلح الخلل في SW2، واضغط «تحقّق من شبكتي»: PC0 يجب أن يصل إلى PC5.",
               "capabilities": {
@@ -1269,7 +1270,7 @@ const m08: ContentModule = {
                 "interactive": true
               },
               "fallback": {
-                "text": "SW2: ⁦interface f0/1⁩ · ⁦switchport mode trunk⁩."
+                "text": "تمرين بناء شبكة في مختبر الشبكات: ابنِ شبكة السؤال، واكتب الأوامر التي يطلبها، ثم اضغط «تحقّق من شبكتي»."
               },
               "config": {
                 "task": {
@@ -2128,6 +2129,7 @@ const m08: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
+              "studyEligible": false,
               "title": "جرّب في المختبر: Port Security في المفتاح SW2",
               "description": "ابنِ المفتاح SW2 وحواسيبه، واكتب أوامر السؤال على المنفذ ⁦f0/2⁩، ثم أرسل من PC2 وانظر ماذا يحدث، واضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -2136,11 +2138,11 @@ const m08: ContentModule = {
                 "interactive": true
               },
               "fallback": {
-                "text": "SW2: ⁦interface f0/2⁩ · ⁦switchport mode access⁩ · ⁦switchport port-security⁩ · ⁦switchport port-security maximum 1⁩ · ⁦switchport port-security mac-address aaaa.bbbb.cccc⁩؛ ثم من PC2: ⁦ping 10.10.10.1⁩."
+                "text": "تمرين بناء شبكة في مختبر الشبكات: ابنِ شبكة السؤال، واكتب الأوامر التي يطلبها، ثم اضغط «تحقّق من شبكتي»."
               },
               "config": {
                 "task": {
-                  "intro": "ابنِ مفتاحًا وثلاثة حواسيب: أضف SW2 أوّلًا (المختبر يسمّي المفتاح الأوّل SW1؛ هو SW2 من الرسم)، ثم PC1 ثم PC2 ثم PC3. صِل PC1 بـ ⁦f0/1⁩، وPC2 بـ ⁦f0/2⁩، وPC3 بـ ⁦f0/3⁩ (في الامتحان ⁦fastEthernet 0/2⁩). العناوين كما في الرسم، والقناع ⁦255.255.255.0⁩: ⁦PC1 = 10.10.10.1⁩، ⁦PC2 = 10.10.10.2⁩، ⁦PC3 = 10.10.10.3⁩ (المفتاح وحده هنا، فلا حاجة إلى VLAN 10 ولا إلى بوّابة). اكتب في المفتاح أوامر السؤال: ⁦interface f0/2⁩ ثم ⁦switchport mode access⁩ ثم ⁦switchport port-security⁩ ثم ⁦switchport port-security maximum 1⁩ ثم ⁦switchport port-security mac-address aaaa.bbbb.cccc⁩. عنوان الـ MAC الحقيقيّ لـ PC2 في المختبر ليس ⁦aaaa.bbbb.cccc⁩، فـ PC2 هنا يقوم مقام الحاسوب ⁦1111.2222.3333⁩ من السؤال. ثم افتح Command Prompt في PC2 واكتب ⁦ping 10.10.10.1⁩، وانظر ماذا حدث للمنفذ ⁦f0/2⁩ (⁦show port-security interface f0/2⁩ في المفتاح).",
+                  "intro": "ابنِ مفتاحًا وثلاثة حواسيب: أضف مفتاحًا أوّلًا (سيظهر باسم SW1، وهو SW2 من الرسم)، ثم PC1 ثم PC2 ثم PC3. صِل PC1 بـ ⁦f0/1⁩، وPC2 بـ ⁦f0/2⁩، وPC3 بـ ⁦f0/3⁩ (في الامتحان ⁦fastEthernet 0/2⁩). العناوين كما في الرسم، والقناع ⁦255.255.255.0⁩: ⁦PC1 = 10.10.10.1⁩، ⁦PC2 = 10.10.10.2⁩، ⁦PC3 = 10.10.10.3⁩ (المفتاح وحده هنا، فلا حاجة إلى VLAN 10 ولا إلى بوّابة). اكتب في المفتاح أوامر السؤال: ⁦interface f0/2⁩ ثم ⁦switchport mode access⁩ ثم ⁦switchport port-security⁩ ثم ⁦switchport port-security maximum 1⁩ ثم ⁦switchport port-security mac-address aaaa.bbbb.cccc⁩. عنوان الـ MAC الحقيقيّ لـ PC2 في المختبر ليس ⁦aaaa.bbbb.cccc⁩، فـ PC2 هنا يقوم مقام الحاسوب ⁦1111.2222.3333⁩ من السؤال. ثم افتح Command Prompt في PC2 واكتب ⁦ping 10.10.10.1⁩، وانظر ماذا حدث للمنفذ ⁦f0/2⁩ (⁦show port-security interface f0/2⁩ في المفتاح).",
                   "goals": [
                     {
                       "id": "ps",
@@ -2464,6 +2466,7 @@ const m08: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
+              "studyEligible": false,
               "title": "جرّب في المختبر: قائمة الوصول ALLOW-HTTP",
               "description": "ابنِ الشبكة، واكتب في R1 سطرَي القائمة من المخرَج، ثم اضغط «تحقّق من شبكتي»: من يصل إلى خادم الـ WEB؟",
               "capabilities": {
@@ -2472,11 +2475,11 @@ const m08: ContentModule = {
                 "interactive": true
               },
               "fallback": {
-                "text": "R1: ⁦access-list 100 permit tcp 10.10.10.0 0.0.0.255 host 10.10.30.100 eq www⁩ · ⁦access-list 100 deny ip any any⁩ · ⁦interface g0/2⁩ · ⁦ip access-group 100 out⁩."
+                "text": "تمرين بناء شبكة في مختبر الشبكات: ابنِ شبكة السؤال، واكتب الأوامر التي يطلبها، ثم اضغط «تحقّق من شبكتي»."
               },
               "config": {
                 "task": {
-                  "intro": "ابنِ راوترًا وحاسوبين وخادمًا: أضف R1 أوّلًا، ثم PC1 ثم PC2، ثم الخادم SRV1. PC1 يقوم مقام حواسيب VLAN 10، وPC2 يقوم مقام PC4 من VLAN 20، وSRV1 هو WEB SERVER. في الرسم R1 موصول بالمفتاح SW1 بخطّ واحد؛ في المختبر نصل كل شبكة بمنفذ خاصّ بها: ⁦R1 g0/0⁩ بـ PC1، و⁦R1 g0/1⁩ بـ PC2، و⁦R1 g0/2⁩ بـ SRV1. العناوين (القناع ⁦255.255.255.0⁩ في كل مكان، والبوّابات اخترناها نحن لأنّ الامتحان لا يعطيها): ⁦R1 g0/0 = 10.10.10.254⁩، ⁦R1 g0/1 = 10.10.20.254⁩، ⁦R1 g0/2 = 10.10.30.254⁩؛ ⁦PC1 = 10.10.10.1⁩ وبوّابته ⁦10.10.10.254⁩، ⁦PC2 = 10.10.20.1⁩ وبوّابته ⁦10.10.20.254⁩، ⁦SRV1 = 10.10.30.100⁩ وبوّابته ⁦10.10.30.254⁩، وشغّل HTTP في خدمات SRV1. المختبر يقبل القوائم المرقّمة فقط، لذلك القائمة ALLOW-HTTP هنا هي القائمة 100، وسطراها كما في المخرَج: ⁦access-list 100 permit tcp 10.10.10.0 0.0.0.255 host 10.10.30.100 eq www⁩ ثم ⁦access-list 100 deny ip any any⁩. طبّقها على المنفذ نحو الخادم للخارج: ⁦interface g0/2⁩ ثم ⁦ip access-group 100 out⁩. ثم افتح ⁦http://10.10.30.100⁩ في متصفّح PC1 وفي متصفّح PC2.",
+                  "intro": "ابنِ راوترًا وحاسوبين وخادمًا: أضف R1 أوّلًا، ثم PC1 ثم PC2، ثم الخادم SRV1. PC1 يقوم مقام حواسيب VLAN 10، وPC2 يقوم مقام PC4 من VLAN 20، وSRV1 هو WEB SERVER. في الرسم R1 موصول بالمفتاح SW1 بخطّ واحد؛ في المختبر نصل كل شبكة بمنفذ خاصّ بها: ⁦R1 g0/0⁩ بـ PC1، و⁦R1 g0/1⁩ بـ PC2، و⁦R1 g0/2⁩ بـ SRV1. العناوين (القناع ⁦255.255.255.0⁩ في كل مكان، والبوّابات اخترناها نحن لأنّ الامتحان لا يعطيها): ⁦R1 g0/0 = 10.10.10.254⁩، ⁦R1 g0/1 = 10.10.20.254⁩، ⁦R1 g0/2 = 10.10.30.254⁩؛ ⁦PC1 = 10.10.10.1⁩ وبوّابته ⁦10.10.10.254⁩، ⁦PC2 = 10.10.20.1⁩ وبوّابته ⁦10.10.20.254⁩، ⁦SRV1 = 10.10.30.100⁩ وبوّابته ⁦10.10.30.254⁩، وشغّل HTTP في خدمات SRV1 لكي ترى صفحة الموقع في المتصفّح (الأهداف تفحص هل تمرّ حركة HTTP إلى الخادم، لا هل الخدمة تعمل). المختبر يقبل القوائم المرقّمة فقط، لذلك القائمة ALLOW-HTTP هنا هي القائمة 100، وسطراها كما في المخرَج: ⁦access-list 100 permit tcp 10.10.10.0 0.0.0.255 host 10.10.30.100 eq www⁩ ثم ⁦access-list 100 deny ip any any⁩. طبّقها على المنفذ نحو الخادم للخارج: ⁦interface g0/2⁩ ثم ⁦ip access-group 100 out⁩. ثم افتح ⁦http://10.10.30.100⁩ في متصفّح PC1 وفي متصفّح PC2.",
                   "goals": [
                     {
                       "id": "srv",
@@ -2484,11 +2487,11 @@ const m08: ContentModule = {
                     },
                     {
                       "id": "web10",
-                      "label": "PC1 من VLAN 10 يفتح موقع الخادم (HTTP)"
+                      "label": "حركة HTTP من PC1 من VLAN 10 تصل إلى الخادم"
                     },
                     {
                       "id": "web20",
-                      "label": "PC4 من VLAN 20 — في المختبر PC2 — لا يفتح موقع الخادم"
+                      "label": "حركة HTTP من PC4 من VLAN 20 — في المختبر PC2 — لا تصل إلى الخادم"
                     },
                     {
                       "id": "ping10",
@@ -2516,7 +2519,7 @@ const m08: ContentModule = {
                   },
                   {
                     "id": "web10",
-                    "label": "PC1 من VLAN 10 يفتح موقع الخادم (HTTP)",
+                    "label": "حركة HTTP من PC1 من VLAN 10 تصل إلى الخادم",
                     "kind": "lab.reach",
                     "source": "pc1",
                     "destination": "10.10.30.100",
@@ -2525,7 +2528,7 @@ const m08: ContentModule = {
                   },
                   {
                     "id": "web20",
-                    "label": "PC4 من VLAN 20 — في المختبر PC2 — لا يفتح موقع الخادم",
+                    "label": "حركة HTTP من PC4 من VLAN 20 — في المختبر PC2 — لا تصل إلى الخادم",
                     "kind": "lab.reach",
                     "source": "pc2",
                     "destination": "10.10.30.100",
@@ -2954,6 +2957,7 @@ const m08: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
+              "studyEligible": false,
               "title": "جرّب في المختبر: كلمتا المرور وخطوط Telnet في المفتاح SW1",
               "description": "اكتب في SW1 سلسلة الأوامر من السؤال، ثم اضغط «تحقّق من شبكتي»: أيّ كلمة تُطلب بعد enable، وأيّها في Telnet؟",
               "capabilities": {
@@ -2962,7 +2966,7 @@ const m08: ContentModule = {
                 "interactive": true
               },
               "fallback": {
-                "text": "SW1: ⁦enable password class⁩ · ⁦enable secret cisco⁩ · ⁦line console 0⁩ · ⁦password password⁩ · ⁦login⁩ · ⁦exit⁩ · ⁦line vty 0 15⁩ · ⁦password class⁩ · ⁦login⁩ · ⁦exit⁩."
+                "text": "تمرين بناء شبكة في مختبر الشبكات: ابنِ شبكة السؤال، واكتب الأوامر التي يطلبها، ثم اضغط «تحقّق من شبكتي»."
               },
               "config": {
                 "task": {

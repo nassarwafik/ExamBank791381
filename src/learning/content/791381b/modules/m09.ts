@@ -1484,6 +1484,7 @@ const m09: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
+              "studyEligible": false,
               "title": "جرّب في المختبر: التوجيه الثابت والعنوان via",
               "description": "ابنِ شبكة صغيرة، واكتب في R1 التوجيه الثابت الذي يُظهر في جدول التوجيه السطر الذي في السؤال، ثم اضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -1492,7 +1493,7 @@ const m09: ContentModule = {
                 "interactive": true
               },
               "fallback": {
-                "text": "في R1: ⁦ip route 172.31.0.0 255.255.0.0 10.0.0.1⁩."
+                "text": "تمرين بناء شبكة في مختبر الشبكات: ابنِ شبكة السؤال، واكتب الأوامر التي يطلبها، ثم اضغط «تحقّق من شبكتي»."
               },
               "config": {
                 "task": {
@@ -1958,6 +1959,7 @@ const m09: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
+              "studyEligible": false,
               "title": "جرّب في المختبر: ترتيب الأسطر في قائمة الوصول",
               "description": "ابنِ الشبكة، جرّب قائمة الامتحان كما هي وانظر أنّ ⁦172.16.200.200⁩ ممنوع، ثم رتّب الأسطر لكي يُسمح له وحده، واضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -1966,11 +1968,11 @@ const m09: ContentModule = {
                 "interactive": true
               },
               "fallback": {
-                "text": "في R1: ⁦no access-list 10⁩ · ⁦access-list 10 permit host 172.16.200.200⁩ · ⁦access-list 10 deny 172.16.0.0 0.0.255.255⁩ · ⁦interface g0/1⁩ · ⁦ip access-group 10 out⁩."
+                "text": "تمرين بناء شبكة في مختبر الشبكات: ابنِ شبكة السؤال، واكتب الأوامر التي يطلبها، ثم اضغط «تحقّق من شبكتي»."
               },
               "config": {
                 "task": {
-                  "intro": "ابنِ راوترًا ومفتاحًا وثلاثة حواسيب: أضف R1 أوّلًا ثم SW1، ثم PC1 ثم PC2 ثم PC3. صِل ⁦R1 g0/0⁩ بـ SW1، وPC1 وPC2 بـ SW1، و⁦R1 g0/1⁩ بـ PC3. العناوين: ⁦R1 g0/0 = 172.16.0.1/16⁩، ⁦R1 g0/1 = 192.168.1.1/24⁩؛ ⁦PC1 = 172.16.200.200⁩ (الحاسوب الذي في السؤال)، ⁦PC2 = 172.16.1.10⁩ (حاسوب آخر في الشبكة ⁦172.16.0.0/16⁩)، والقناع لهما ⁦255.255.0.0⁩ والبوّابة ⁦172.16.0.1⁩؛ ⁦PC3 = 192.168.1.10⁩ وبوّابته ⁦192.168.1.1⁩ — PC3 هو الشبكة التي يحميها المدير. لا تنسَ ⁦no shutdown⁩ في منفذَي R1. في الامتحان القائمة باسم MyAccessList؛ المختبر يقبل قوائم بأرقام فقط، لذلك اكتب نفس السطرين في القائمة المعياريّة رقم 10: ⁦access-list 10 deny 172.16.0.0 0.0.255.255⁩ ثم ⁦access-list 10 permit host 172.16.200.200⁩، وضعها على المنفذ نحو PC3: ⁦interface g0/1⁩ ثم ⁦ip access-group 10 out⁩. جرّب ⁦ping 192.168.1.10⁩ من PC1: ممنوع، كما في الجواب. المطلوب: أصلح القائمة لكي يصل PC1 وحده إلى PC3 (احذفها بـ ⁦no access-list 10⁩ واكتبها من جديد بالترتيب الصحيح).",
+                  "intro": "ابنِ راوترًا ومفتاحًا وأربعة حواسيب: أضف R1 أوّلًا ثم SW1، ثم PC1 ثم PC2 ثم PC3 ثم PC4. صِل ⁦R1 g0/0⁩ بـ SW1، وPC1 وPC2 بـ SW1، و⁦R1 g0/1⁩ بـ PC3، و⁦R1 g0/2⁩ بـ PC4. العناوين: ⁦R1 g0/0 = 172.16.0.1/16⁩، ⁦R1 g0/1 = 192.168.1.1/24⁩، ⁦R1 g0/2 = 192.168.2.1/24⁩؛ ⁦PC1 = 172.16.200.200⁩ (الحاسوب الذي في السؤال)، ⁦PC2 = 172.16.1.10⁩ (حاسوب آخر في الشبكة ⁦172.16.0.0/16⁩)، والقناع لهما ⁦255.255.0.0⁩ والبوّابة ⁦172.16.0.1⁩؛ ⁦PC3 = 192.168.1.10⁩ وبوّابته ⁦192.168.1.1⁩ — PC3 هو الشبكة التي يحميها المدير؛ ⁦PC4 = 192.168.2.10⁩ وبوّابته ⁦192.168.2.1⁩ — PC4 شبكة أخرى لا تحميها القائمة. لا تنسَ ⁦no shutdown⁩ في منافذ R1 الثلاثة. في الامتحان القائمة باسم MyAccessList؛ المختبر يقبل قوائم بأرقام فقط، لذلك اكتب نفس السطرين في القائمة المعياريّة رقم 10: ⁦access-list 10 deny 172.16.0.0 0.0.255.255⁩ ثم ⁦access-list 10 permit host 172.16.200.200⁩، وضعها على المنفذ نحو PC3: ⁦interface g0/1⁩ ثم ⁦ip access-group 10 out⁩. جرّب ⁦ping 192.168.1.10⁩ من PC1: ممنوع، كما في الجواب. المطلوب: أصلح القائمة لكي يصل PC1 وحده إلى PC3 (احذفها بـ ⁦no access-list 10⁩ واكتبها من جديد بالترتيب الصحيح).",
                   "goals": [
                     {
                       "id": "pc1",
@@ -1981,8 +1983,8 @@ const m09: ContentModule = {
                       "label": "PC2 (⁦172.16.1.10⁩) لا يصل إلى PC3 (ما زالت شبكته ممنوعة)"
                     },
                     {
-                      "id": "pc2gw",
-                      "label": "PC2 ما زال يصل إلى بوّابته ⁦172.16.0.1⁩ (القائمة تمنعه من PC3 فقط)"
+                      "id": "pc2pc4",
+                      "label": "PC2 ما زال يصل إلى PC4 (⁦192.168.2.10⁩): القائمة تمنعه من PC3 فقط"
                     }
                   ],
                   "kinds": [
@@ -2010,11 +2012,11 @@ const m09: ContentModule = {
                     "value": false
                   },
                   {
-                    "id": "pc2gw",
-                    "label": "PC2 ما زال يصل إلى بوّابته ⁦172.16.0.1⁩ (القائمة تمنعه من PC3 فقط)",
+                    "id": "pc2pc4",
+                    "label": "PC2 ما زال يصل إلى PC4 (⁦192.168.2.10⁩): القائمة تمنعه من PC3 فقط",
                     "kind": "lab.reach",
                     "source": "pc2",
-                    "destination": "172.16.0.1",
+                    "destination": "192.168.2.10",
                     "value": true
                   }
                 ],
@@ -2064,8 +2066,15 @@ const m09: ContentModule = {
                         "id": "pc3",
                         "kind": "pc",
                         "label": "PC3",
-                        "x": 0.8,
+                        "x": 0.7,
                         "y": 0.85
+                      },
+                      {
+                        "id": "pc4",
+                        "kind": "pc",
+                        "label": "PC4",
+                        "x": 0.9,
+                        "y": 0.5
                       }
                     ],
                     "links": [
@@ -2112,6 +2121,17 @@ const m09: ContentModule = {
                           "deviceId": "pc3",
                           "port": "eth0"
                         }
+                      },
+                      {
+                        "id": "l5",
+                        "a": {
+                          "deviceId": "r1",
+                          "port": "g0/2"
+                        },
+                        "b": {
+                          "deviceId": "pc4",
+                          "port": "eth0"
+                        }
                       }
                     ]
                   },
@@ -2155,6 +2175,26 @@ const m09: ContentModule = {
                       "type": "router.command",
                       "deviceId": "r1",
                       "command": "ip address 192.168.1.1 255.255.255.0"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "no shutdown"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "exit"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "interface g0/2"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "ip address 192.168.2.1 255.255.255.0"
                     },
                     {
                       "type": "router.command",
@@ -2221,6 +2261,15 @@ const m09: ContentModule = {
                       "address": "192.168.1.10",
                       "mask": "255.255.255.0",
                       "gateway": "192.168.1.1",
+                      "dns": ""
+                    },
+                    {
+                      "type": "host.setStatic",
+                      "deviceId": "pc4",
+                      "adapter": "eth0",
+                      "address": "192.168.2.10",
+                      "mask": "255.255.255.0",
+                      "gateway": "192.168.2.1",
                       "dns": ""
                     }
                   ]
@@ -2383,6 +2432,7 @@ const m09: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
+              "studyEligible": false,
               "title": "جرّب في المختبر: المفتاح الرئيسي خادم VTP",
               "description": "ابنِ مفتاحين، واكتب في المفتاح الرئيسي أوامر خادم VTP التي اخترتها، ثم اضغط «تحقّق من شبكتي»: الـ VLAN التي تُنشأ عليه يجب أن تصل إلى المفتاح الآخر.",
               "capabilities": {
@@ -2391,16 +2441,12 @@ const m09: ContentModule = {
                 "interactive": true
               },
               "fallback": {
-                "text": "SW1: ⁦vtp mode server⁩ · ⁦vtp domain Students⁩ · ⁦vtp password Tikshuv⁩."
+                "text": "تمرين بناء شبكة في مختبر الشبكات: ابنِ شبكة السؤال، واكتب الأوامر التي يطلبها، ثم اضغط «تحقّق من شبكتي»."
               },
               "config": {
                 "task": {
-                  "intro": "ابنِ مفتاحين وحاسوبين: أضف SW1 أوّلًا (هو Main-SW في الرسم) ثم SW2 (هو SW-CL 12)، ثم PC1 ثم PC2. صِل ⁦SW1 g0/1⁩ بـ ⁦SW2 g0/1⁩ (الخطّ المتقطّع في الرسم)، وPC1 بـ ⁦SW1 f0/1⁩، وPC2 بـ ⁦SW2 f0/1⁩. في SW1: أنشئ ⁦vlan 10⁩ و⁦vlan 11⁩ و⁦vlan 12⁩، ضع ⁦f0/1⁩ في VLAN 12 (⁦switchport mode access⁩ ثم ⁦switchport access vlan 12⁩)، واجعل ⁦g0/1⁩ Trunk (⁦switchport mode trunk⁩). في SW2 (عميل VTP): ⁦vtp mode client⁩ ثم ⁦vtp domain Students⁩ ثم ⁦vtp password Tikshuv⁩، ضع ⁦f0/1⁩ في VLAN 12، واجعل ⁦g0/1⁩ Trunk. لا تُنشئ VLAN في SW2: سيتعلّمها من الخادم. ⁦PC1 = 10.10.20.11⁩ و⁦PC2 = 10.10.20.12⁩، والقناع ⁦255.255.255.0⁩ (لا حاجة لبوّابة). المطلوب: في SW1 أوامر خادم VTP لمجال Students بكلمة المرور Tikshuv (جواب السؤال).",
+                  "intro": "ابنِ مفتاحين وحاسوبين: أضف SW1 أوّلًا (هو Main-SW في الرسم) ثم SW2 (هو SW-CL 12)، ثم PC1 ثم PC2. صِل ⁦SW1 g0/1⁩ بـ ⁦SW2 g0/1⁩ (الخطّ المتقطّع في الرسم)، وPC1 بـ ⁦SW1 f0/1⁩، وPC2 بـ ⁦SW2 f0/1⁩. في SW1: أنشئ ⁦vlan 10⁩ و⁦vlan 11⁩ و⁦vlan 12⁩، ضع ⁦f0/1⁩ في VLAN 12 (⁦switchport mode access⁩ ثم ⁦switchport access vlan 12⁩)، واجعل ⁦g0/1⁩ Trunk (⁦switchport mode trunk⁩). في SW2 (عميل VTP): ⁦vtp mode client⁩ ثم ⁦vtp domain Students⁩ ثم ⁦vtp password Tikshuv⁩، ضع ⁦f0/1⁩ في VLAN 12، واجعل ⁦g0/1⁩ Trunk. لا تُنشئ VLAN في SW2: سيتعلّمها من الخادم. ⁦PC1 = 10.10.20.11⁩ و⁦PC2 = 10.10.20.12⁩، والقناع ⁦255.255.255.0⁩ (لا حاجة لبوّابة). المطلوب: في SW1 أوامر خادم VTP لمجال Students بكلمة المرور Tikshuv (جواب السؤال). انتبه: المختبر لا يدعم الوضع Transparent. إذا كتبت ⁦vtp mode transparent⁩ (الإمكانيّة 4) لا يتغيّر شيء، ويبقى SW1 في وضعه الأوّل server، لذلك لا يستطيع المختبر أن يُريك خطأ هذه الإمكانيّة. في الحقيقة مفتاح Transparent لا ينشر الـ VLAN التي فيه إلى المفاتيح العميلة، فالإمكانيّة 4 خاطئة.",
                   "goals": [
-                    {
-                      "id": "mode",
-                      "label": "المفتاح الرئيسي SW1 في وضع VTP Server"
-                    },
                     {
                       "id": "domain",
                       "label": "مجال VTP في SW1 هو Students"
@@ -2424,14 +2470,6 @@ const m09: ContentModule = {
                   ]
                 },
                 "checks": [
-                  {
-                    "id": "mode",
-                    "label": "المفتاح الرئيسي SW1 في وضع VTP Server",
-                    "weight": 1,
-                    "kind": "switch.vtpMode",
-                    "deviceId": "sw1",
-                    "value": "server"
-                  },
                   {
                     "id": "domain",
                     "label": "مجال VTP في SW1 هو Students",
@@ -2472,6 +2510,7 @@ const m09: ContentModule = {
                   "hints": [
                     "الأمر ⁦vtp mode⁩ يحدّد الدور (server)، والأمر ⁦vtp domain⁩ يحدّد اسم المجال (Students). لا تقلبهما.",
                     "اسم المجال وكلمة المرور يجب أن يكونا مثل الذي في SW2 حرفًا بحرف: Students (لا Studensts) وTikshuv.",
+                    "الوضع Transparent (الإمكانيّة 4) لا ينشر الـ VLAN إلى العملاء. المختبر لا يدعمه: الأمر ⁦vtp mode transparent⁩ لا يغيّر شيئًا فيه، فلا تعتمد على المختبر لكي ترى الفرق بين server وTransparent.",
                     "في SW1: ⁦vtp mode server⁩ ثم ⁦vtp domain Students⁩ ثم ⁦vtp password Tikshuv⁩. جرّب ⁦show vtp status⁩ و⁦show vlan brief⁩ في SW2."
                   ],
                   "explanation": "خادم VTP ينشر قائمة الـ VLAN التي فيه إلى كل مفتاح عميل في نفس المجال وبنفس كلمة المرور، عبر الـ Trunk. SW2 لم يُنشئ VLAN 12 بنفسه: تعلّمها من SW1، ولذلك يمرّر حركتها ويصل PC1 إلى PC2. إذا اختلف اسم المجال أو كلمة المرور لا يتعلّم العميل شيئًا."
@@ -2857,6 +2896,7 @@ const m09: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
+              "studyEligible": false,
               "title": "جرّب في المختبر: المنفذ الفرعي لـ VLAN12 في الراوتر SCHOOL",
               "description": "ابنِ الراوتر SCHOOL والمفتاح الرئيسي، واكتب في الراوتر تعريف DOT1Q لـ VLAN12 الذي اخترته، ثم اضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -2865,7 +2905,7 @@ const m09: ContentModule = {
                 "interactive": true
               },
               "fallback": {
-                "text": "R1: ⁦interface g0/1.20⁩ · ⁦encapsulation dot1Q 12⁩ · ⁦ip address 10.10.20.1 255.255.255.0⁩."
+                "text": "تمرين بناء شبكة في مختبر الشبكات: ابنِ شبكة السؤال، واكتب الأوامر التي يطلبها، ثم اضغط «تحقّق من شبكتي»."
               },
               "config": {
                 "task": {
@@ -3278,6 +3318,7 @@ const m09: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
+              "studyEligible": false,
               "title": "جرّب في المختبر: خادم DHCP لشبكة Teachers",
               "description": "ابنِ شبكة Teachers، وأكمل في الراوتر مجمع DHCP الذي في السؤال، ثم اضغط «تحقّق من شبكتي»: الحواسيب يجب أن تأخذ عناوينها وبوّابتها منه.",
               "capabilities": {
@@ -3286,11 +3327,11 @@ const m09: ContentModule = {
                 "interactive": true
               },
               "fallback": {
-                "text": "R1: ⁦ip dhcp pool Teachers⁩ · ⁦network 10.20.0.0 255.255.255.0⁩ · ⁦default-router 10.20.0.254⁩ · ⁦dns-server 8.8.8.8⁩."
+                "text": "تمرين بناء شبكة في مختبر الشبكات: ابنِ شبكة السؤال، واكتب الأوامر التي يطلبها، ثم اضغط «تحقّق من شبكتي»."
               },
               "config": {
                 "task": {
-                  "intro": "ابنِ راوترًا ومفتاحًا وثلاثة حواسيب: أضف R1 أوّلًا (هو SCHOOL) ثم SW1، ثم PC1 ثم PC2 ثم PC3. في الرسم الحواسيب موصولة بالمحور Hub0؛ في هذا المختبر لا يوجد محور، فالمفتاح SW1 يقوم مقامه. صِل ⁦R1 g0/0⁩ بـ SW1 (في الرسم Gig 0/0 نحو Teachers)، والحواسيب الثلاثة بـ SW1. في R1: أعطِ ⁦g0/0⁩ العنوان ⁦10.20.0.254⁩ والقناع ⁦255.255.255.0⁩ (كما في الجدول «ب») وشغّله بـ ⁦no shutdown⁩. ثم اكتب المجمع: ⁦ip dhcp pool Teachers⁩، ثم السطرين الناقصين اللذين أكملتهما في السؤال، ثم ⁦dns-server 8.8.8.8⁩ ثم ⁦exit⁩. في كل حاسوب اختر DHCP في IP Configuration لكي يأخذ عنوانه تلقائيًّا.",
+                  "intro": "ابنِ راوترًا ومفتاحًا وثلاثة حواسيب: أضف R1 أوّلًا (هو SCHOOL) ثم SW1، ثم PC1 ثم PC2 ثم PC3. في الرسم الحواسيب موصولة بالمحور Hub0؛ في هذا المختبر لا يوجد محور، فالمفتاح SW1 يقوم مقامه. صِل ⁦R1 g0/0⁩ بـ SW1 (في الرسم Gig 0/0 نحو Teachers)، والحواسيب الثلاثة بـ SW1. في R1: أعطِ ⁦g0/0⁩ عنوانه وقناعه من الجدول «ب» وشغّله بـ ⁦no shutdown⁩. ثم اكتب المجمع: ⁦ip dhcp pool Teachers⁩، ثم السطرين الناقصين اللذين أكملتهما في السؤال، ثم ⁦dns-server 8.8.8.8⁩ ثم ⁦exit⁩. في المختبر اكتب القناع بالشكل العشري المنقّط، أربعة أعداد بينها نقاط (المختبر لا يقبل الشكل ⁦/24⁩). في كل حاسوب اختر DHCP في IP Configuration لكي يأخذ عنوانه تلقائيًّا.",
                   "goals": [
                     {
                       "id": "net",
@@ -3298,7 +3339,7 @@ const m09: ContentModule = {
                     },
                     {
                       "id": "gw",
-                      "label": "المجمع Teachers يعطي البوّابة ⁦10.20.0.254⁩"
+                      "label": "المجمع Teachers يعطي البوّابة الصحيحة: عنوان منفذ الراوتر في شبكة Teachers"
                     },
                     {
                       "id": "lease",
@@ -3306,7 +3347,7 @@ const m09: ContentModule = {
                     },
                     {
                       "id": "pcgw",
-                      "label": "بوّابة PC1 التي وصلته من DHCP هي ⁦10.20.0.254⁩"
+                      "label": "بوّابة PC1 التي وصلته من DHCP صحيحة"
                     }
                   ],
                   "kinds": [
@@ -3327,7 +3368,7 @@ const m09: ContentModule = {
                   },
                   {
                     "id": "gw",
-                    "label": "المجمع Teachers يعطي البوّابة ⁦10.20.0.254⁩",
+                    "label": "المجمع Teachers يعطي البوّابة الصحيحة: عنوان منفذ الراوتر في شبكة Teachers",
                     "weight": 1,
                     "kind": "router.dhcpDefaultRouter",
                     "deviceId": "r1",
@@ -3345,7 +3386,7 @@ const m09: ContentModule = {
                   },
                   {
                     "id": "pcgw",
-                    "label": "بوّابة PC1 التي وصلته من DHCP هي ⁦10.20.0.254⁩",
+                    "label": "بوّابة PC1 التي وصلته من DHCP صحيحة",
                     "weight": 1,
                     "kind": "host.gateway",
                     "deviceId": "pc1",
@@ -3357,7 +3398,7 @@ const m09: ContentModule = {
                   "correctFeedback": "ممتاز! بنيت شبكة السؤال وبرمجتها بنفسك، وهي تعمل كما في الامتحان.",
                   "incorrectFeedback": "شبكتك لا تحقّق كل الأهداف بعد. انظر إلى الأهداف المعلّمة بـ ✕.",
                   "hints": [
-                    "بعد ⁦network⁩ يأتي عنوان شبكة Teachers ثم قناعها: الشبكة ⁦10.20.0.0/24⁩، و⁦/24⁩ = ⁦255.255.255.0⁩.",
+                    "بعد ⁦network⁩ يأتي عنوان شبكة Teachers ثم قناعها: الشبكة ⁦10.20.0.0/24⁩، و⁦/24⁩ = ⁦255.255.255.0⁩. في المختبر اكتب القناع بالشكل ⁦255.255.255.0⁩ (المختبر لا يقبل ⁦/24⁩).",
                     "بعد ⁦default-router⁩ يأتي عنوان منفذ الراوتر في شبكة Teachers — من الجدول «ب»: ⁦GigabitEthernet0/0 = 10.20.0.254⁩.",
                     "في المجمع: ⁦network 10.20.0.0 255.255.255.0⁩ ثم ⁦default-router 10.20.0.254⁩. جرّب ⁦ipconfig⁩ في PC1."
                   ],

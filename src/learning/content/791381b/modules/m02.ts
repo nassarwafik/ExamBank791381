@@ -1455,6 +1455,7 @@ const m02: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
+              "studyEligible": false,
               "title": "جرّب في المختبر: Trunk واحد يحمل VLANين",
               "description": "ابنِ مفتاحين بينهما Trunk، وفي كل مفتاح VLAN 10 وVLAN 20، ثم اضغط «تحقّق من شبكتي»: الكابل الواحد يحمل الـ VLANين معًا.",
               "capabilities": {
@@ -1463,7 +1464,7 @@ const m02: ContentModule = {
                 "interactive": true
               },
               "fallback": {
-                "text": "SW1 وSW2: ⁦interface g0/1⁩ · ⁦switchport mode trunk⁩."
+                "text": "تمرين بناء شبكة في مختبر الشبكات: ابنِ شبكة السؤال، واكتب الأوامر التي يطلبها، ثم اضغط «تحقّق من شبكتي»."
               },
               "config": {
                 "task": {
@@ -1548,7 +1549,7 @@ const m02: ContentModule = {
                   "hints": [
                     "الـ trunk يُعرَّف على المنفذ الذي بين المفتاحين، لا على منافذ الحواسيب.",
                     "في SW1 وفي SW2: ⁦interface g0/1⁩ ثم ⁦switchport mode trunk⁩.",
-                    "إذا جعلت trunk في مفتاح واحد فقط، فالمفتاح الآخر يرمي الإطارات التي عليها رقم VLAN، ولن يصل PC1 إلى PC3."
+                    "في المختبر، إذا جعلت trunk في مفتاح واحد فقط، يبقى منفذ المفتاح الآخر access (المختبر لا يتفاوض على الـ trunk كما يفعل DTP في المفاتيح الحقيقيّة)، فيرمي الإطارات التي عليها رقم VLAN، ولن يصل PC1 إلى PC3."
                   ],
                   "explanation": "منفذ trunk يحمل إطارات كل الـ VLANs على كابل واحد، وكل إطار يحمل علامة (tag) برقم الـ VLAN حسب 802.1Q — هذا هو القول 1 الصحيح. منافذ الحواسيب access في VLAN واحد (القول 2 غير صحيح). والحاسوب PC1 لا يصل إلى PC2 لأنّهما في VLANين مختلفين، حتى في نفس الشبكة ونفس المفتاح. والـ trunk يصلح أيضًا بين مفتاح وراوتر (Router-on-a-Stick)، لذلك القول 3 غير صحيح."
                 },
@@ -2261,6 +2262,7 @@ const m02: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
+              "studyEligible": false,
               "title": "جرّب في المختبر: القائمة 60 تمنع PC2",
               "description": "ابنِ شبكة البنود «و» – «ح»، واكتب في R1 (هو Router0) سطرَي القائمة 60 اللذين أكملتهما، ثم اضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -2269,7 +2271,7 @@ const m02: ContentModule = {
                 "interactive": true
               },
               "fallback": {
-                "text": "R1: ⁦access-list 60 deny 192.168.1.5 0.0.0.0⁩ · ⁦access-list 60 permit any⁩ (ثم ⁦interface g0/1⁩ · ⁦ip access-group 60 out⁩)."
+                "text": "تمرين بناء شبكة في مختبر الشبكات: ابنِ شبكة السؤال، واكتب الأوامر التي يطلبها، ثم اضغط «تحقّق من شبكتي»."
               },
               "config": {
                 "task": {
@@ -2884,6 +2886,7 @@ const m02: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
+              "studyEligible": false,
               "title": "جرّب في المختبر: توجيه ثابت إلى شبكة PC1",
               "description": "ابنِ جزءًا من شبكة السؤال، واكتب في R1 (هو Router0) التوجيه الثابت إلى شبكة PC1 بمنفذ الخروج، ثم اضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -2892,7 +2895,7 @@ const m02: ContentModule = {
                 "interactive": true
               },
               "fallback": {
-                "text": "R1: ⁦ip route 192.168.2.0 255.255.255.0 s0/0/0⁩ (في الامتحان: ⁦ip route 192.168.2.0 255.255.255.0 fa0/4⁩)."
+                "text": "تمرين بناء شبكة في مختبر الشبكات: ابنِ شبكة السؤال، واكتب الأوامر التي يطلبها، ثم اضغط «تحقّق من شبكتي»."
               },
               "config": {
                 "task": {
@@ -3256,6 +3259,7 @@ const m02: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
+              "studyEligible": false,
               "title": "جرّب في المختبر: Router0 ينشر شبكاته في OSPF",
               "description": "ابنِ شبكة السؤال، واكتب في R1 (هو Router0) أوامر المجموعة التي اخترتها، ثم اضغط «تحقّق من شبكتي»: هل تعلّم الراوتر المجاور شبكاته الثلاث؟",
               "capabilities": {
@@ -3264,7 +3268,7 @@ const m02: ContentModule = {
                 "interactive": true
               },
               "fallback": {
-                "text": "R1: ⁦router ospf 1⁩ · ⁦network 172.16.0.0 0.0.255.255 area 0⁩ · ⁦network 172.17.0.0 0.0.255.255 area 0⁩ · ⁦network 172.18.0.0 0.0.255.255 area 0⁩ · ⁦network 200.1.1.0 0.0.0.255 area 0⁩."
+                "text": "تمرين بناء شبكة في مختبر الشبكات: ابنِ شبكة السؤال، واكتب الأوامر التي يطلبها، ثم اضغط «تحقّق من شبكتي»."
               },
               "config": {
                 "task": {
@@ -3346,7 +3350,7 @@ const m02: ContentModule = {
                     "كل الشبكات في نفس المنطقة ⁦area 0⁩، لأنّ R2 يعمل في ⁦area 0⁩ على الرابط بينهما.",
                     "في R1: ⁦network 172.16.0.0 0.0.255.255 area 0⁩ ثم نفس الشيء لـ ⁦172.17.0.0⁩ ولـ ⁦172.18.0.0⁩، ثم ⁦network 200.1.1.0 0.0.0.255 area 0⁩. جرّب ⁦show ip route⁩ في R2."
                   ],
-                  "explanation": "كل أمر network في OSPF يقول للراوتر: شغّل OSPF على المنافذ التي في هذه الشبكة، وأعلن عنها لجيرانك. السطر الأخير يشغّل OSPF على الرابط إلى R2، فيصبحان جارين، وR2 يتعلّم الشبكات الثلاث بالحرف O. لو كتبنا القناع بدل الـ wildcard (المجموعة 4) لما طابق أيّ منفذ، ولو وضعنا الرابط في area 3 (المجموعة 3) لما أصبح R1 وR2 جارين."
+                  "explanation": "كل أمر network في OSPF يقول للراوتر: شغّل OSPF على المنافذ التي في هذه الشبكة، وأعلن عنها لجيرانك. السطر الأخير يشغّل OSPF على الرابط إلى R2، فيصبحان جارين، وR2 يتعلّم الشبكات الثلاث بالحرف O. لو كتبنا القناع بدل الـ wildcard (المجموعة 4) لما طابق أيّ منفذ، ولو وضعنا الرابط في area 3 (المجموعة 3) لما أصبح R1 وR2 جارين. انتبه: في المختبر تنجح المجموعة 1 أيضًا، لأنّ الـ wildcard ⁦255.255.255.255⁩ يطابق كل العناوين فيشغّل OSPF على كل المنافذ؛ لكنها ليست الجواب، فالـ wildcard يجب أن يصف الشبكة نفسها. وكذلك لا يميّز المختبر المناطق: لو وضعت الشبكات الثلاث في area 1 وarea 2 والرابط في area 0، لتعلّمها R2 في المختبر بالحرف O، أمّا الراوتر الحقيقي فيعرضها بـ O IA (من منطقة أخرى). الجواب: كلها في area 0."
                 },
                 "solution": {
                   "config": {

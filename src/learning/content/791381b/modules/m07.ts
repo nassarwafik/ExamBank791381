@@ -2021,6 +2021,7 @@ const m07: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
+              "studyEligible": false,
               "title": "جرّب في المختبر: حاسوب في الشبكة ⁦192.168.10.24/29⁩",
               "description": "ابنِ شبكة صغيرة، وعرّف الحاسوب PC1 كما طُلب في السؤال (العنوان الأوّل، القناع، البوّابة)، ثم اضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -2029,7 +2030,7 @@ const m07: ContentModule = {
                 "interactive": true
               },
               "fallback": {
-                "text": "PC1: العنوان ⁦192.168.10.25⁩ · القناع ⁦255.255.255.248⁩ · البوّابة ⁦192.168.10.30⁩."
+                "text": "تمرين بناء شبكة في مختبر الشبكات: ابنِ شبكة السؤال، واكتب الأوامر التي يطلبها، ثم اضغط «تحقّق من شبكتي»."
               },
               "config": {
                 "task": {
@@ -2365,6 +2366,7 @@ const m07: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
+              "studyEligible": false,
               "title": "جرّب في المختبر: الأمر ⁦ip route⁩ في الراوتر R1",
               "description": "ابنِ راوترين، واكتب في R1 أمر التوجيه الثابت من السؤال، ثم اضغط «تحقّق من شبكتي»: هل وصلت الرزم إلى الشبكة ⁦172.16.10.32/28⁩؟",
               "capabilities": {
@@ -2373,7 +2375,7 @@ const m07: ContentModule = {
                 "interactive": true
               },
               "fallback": {
-                "text": "R1: ⁦ip route 172.16.10.32 255.255.255.240 200.20.20.1⁩."
+                "text": "تمرين بناء شبكة في مختبر الشبكات: ابنِ شبكة السؤال، واكتب الأوامر التي يطلبها، ثم اضغط «تحقّق من شبكتي»."
               },
               "config": {
                 "task": {
@@ -2741,6 +2743,7 @@ const m07: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
+              "studyEligible": false,
               "title": "جرّب في المختبر: port security في المفتاح SW2",
               "description": "ابنِ SW2 وحواسيبه، واكتب في SW2 أوامر port security من السؤال، ثم أرسل ping من الحاسوب على المنفذ ⁦f0/2⁩ وانظر ماذا يحدث.",
               "capabilities": {
@@ -2749,7 +2752,7 @@ const m07: ContentModule = {
                 "interactive": true
               },
               "fallback": {
-                "text": "SW2: ⁦interface f0/2⁩ · ⁦switchport mode access⁩ · ⁦switchport port-security⁩ · ⁦switchport port-security maximum 1⁩ · ⁦switchport port-security mac-address aaaa.bbbb.cccc⁩ · ثم من PC2: ⁦ping 10.10.10.1⁩."
+                "text": "تمرين بناء شبكة في مختبر الشبكات: ابنِ شبكة السؤال، واكتب الأوامر التي يطلبها، ثم اضغط «تحقّق من شبكتي»."
               },
               "config": {
                 "task": {
@@ -3139,6 +3142,7 @@ const m07: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
+              "studyEligible": false,
               "title": "جرّب في المختبر: كلمات المرور في المفتاح SW1",
               "description": "اكتب في المفتاح SW1 سلسلة الأوامر من البندين «هـ» – «و»، ثم اضغط «تحقّق من شبكتي» وانظر أيّ كلمة مرور تُطلب بعد enable وأيّها عند الاتصال بـ Telnet.",
               "capabilities": {
@@ -3147,7 +3151,7 @@ const m07: ContentModule = {
                 "interactive": true
               },
               "fallback": {
-                "text": "SW1: ⁦enable password class⁩ · ⁦enable secret cisco⁩ · ⁦line console 0⁩ · ⁦password password⁩ · ⁦login⁩ · ⁦exit⁩ · ⁦line vty 0 15⁩ · ⁦password class⁩ · ⁦login⁩."
+                "text": "تمرين بناء شبكة في مختبر الشبكات: ابنِ شبكة السؤال، واكتب الأوامر التي يطلبها، ثم اضغط «تحقّق من شبكتي»."
               },
               "config": {
                 "task": {

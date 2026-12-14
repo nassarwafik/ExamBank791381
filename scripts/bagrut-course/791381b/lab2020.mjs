@@ -41,7 +41,6 @@ export const TRUNK = BUILD({
     "في SW2: `interface f0/1` ثم `switchport mode trunk`.",
   ],
   explanation: "منفذ access ينتمي إلى VLAN واحد فقط (هنا VLAN 1 كافتراض)، فإطارات VLAN 10 التي يرسلها SW1 على الـ Trunk لا تمرّ عبره. عندما يصبح `f0/1` في SW2 Trunk أيضًا، يحمل الخطّ كل الـ VLANs ومعها VLAN 10، فيصل PC0 إلى PC5.",
-  fallback: "SW2: `interface f0/1` · `switchport mode trunk`.",
   solution: { config: trunkNet(), actions: trunkActions(["switchport mode trunk"]) },
 });
 
@@ -60,7 +59,7 @@ export const PORTSEC = BUILD({
   kinds: ["switch", "pc"],
   title: "جرّب في المختبر: Port Security في المفتاح SW2",
   description: "ابنِ المفتاح SW2 وحواسيبه، واكتب أوامر السؤال على المنفذ `f0/2`، ثم أرسل من PC2 وانظر ماذا يحدث، واضغط «تحقّق من شبكتي».",
-  intro: "ابنِ مفتاحًا وثلاثة حواسيب: أضف SW2 أوّلًا (المختبر يسمّي المفتاح الأوّل SW1؛ هو SW2 من الرسم)، ثم PC1 ثم PC2 ثم PC3. "
+  intro: "ابنِ مفتاحًا وثلاثة حواسيب: أضف مفتاحًا أوّلًا (سيظهر باسم SW1، وهو SW2 من الرسم)، ثم PC1 ثم PC2 ثم PC3. "
     + "صِل PC1 بـ `f0/1`، وPC2 بـ `f0/2`، وPC3 بـ `f0/3` (في الامتحان `fastEthernet 0/2`). "
     + "العناوين كما في الرسم، والقناع `255.255.255.0`: `PC1 = 10.10.10.1`، `PC2 = 10.10.10.2`، `PC3 = 10.10.10.3` (المفتاح وحده هنا، فلا حاجة إلى VLAN 10 ولا إلى بوّابة). "
     + "اكتب في المفتاح أوامر السؤال: `interface f0/2` ثم `switchport mode access` ثم `switchport port-security` ثم `switchport port-security maximum 1` ثم `switchport port-security mac-address aaaa.bbbb.cccc`. "
@@ -80,7 +79,6 @@ export const PORTSEC = BUILD({
     "المنفذ يُغلَق فقط عندما يصل إليه إطار من عنوان غير مسموح: اكتب `ping 10.10.10.1` في PC2 بعد الأوامر.",
   ],
   explanation: "على `f0/2` مسموح عنوان MAC واحد فقط، وهو `aaaa.bbbb.cccc`. حين يرسل حاسوب آخر إطارًا عبر هذا المنفذ، فهذه مخالفة (violation)، والافتراض shutdown: المفتاح لا ينقل الإطار ويغلق المنفذ (err-disabled) حتى يعيد المدير تشغيله بـ `shutdown` ثم `no shutdown`. المنافذ الأخرى تبقى تعمل.",
-  fallback: "SW2: `interface f0/2` · `switchport mode access` · `switchport port-security` · `switchport port-security maximum 1` · `switchport port-security mac-address aaaa.bbbb.cccc`؛ ثم من PC2: `ping 10.10.10.1`.",
   solution: { config: psNet(), actions: psActions(PS_LINES) },
 });
 
@@ -106,14 +104,14 @@ export const ACL_HTTP = BUILD({
   intro: "ابنِ راوترًا وحاسوبين وخادمًا: أضف R1 أوّلًا، ثم PC1 ثم PC2، ثم الخادم SRV1. PC1 يقوم مقام حواسيب VLAN 10، وPC2 يقوم مقام PC4 من VLAN 20، وSRV1 هو WEB SERVER. "
     + "في الرسم R1 موصول بالمفتاح SW1 بخطّ واحد؛ في المختبر نصل كل شبكة بمنفذ خاصّ بها: `R1 g0/0` بـ PC1، و`R1 g0/1` بـ PC2، و`R1 g0/2` بـ SRV1. "
     + "العناوين (القناع `255.255.255.0` في كل مكان، والبوّابات اخترناها نحن لأنّ الامتحان لا يعطيها): `R1 g0/0 = 10.10.10.254`، `R1 g0/1 = 10.10.20.254`، `R1 g0/2 = 10.10.30.254`؛ "
-    + "`PC1 = 10.10.10.1` وبوّابته `10.10.10.254`، `PC2 = 10.10.20.1` وبوّابته `10.10.20.254`، `SRV1 = 10.10.30.100` وبوّابته `10.10.30.254`، وشغّل HTTP في خدمات SRV1. "
+    + "`PC1 = 10.10.10.1` وبوّابته `10.10.10.254`، `PC2 = 10.10.20.1` وبوّابته `10.10.20.254`، `SRV1 = 10.10.30.100` وبوّابته `10.10.30.254`، وشغّل HTTP في خدمات SRV1 لكي ترى صفحة الموقع في المتصفّح (الأهداف تفحص هل تمرّ حركة HTTP إلى الخادم، لا هل الخدمة تعمل). "
     + "المختبر يقبل القوائم المرقّمة فقط، لذلك القائمة ALLOW-HTTP هنا هي القائمة 100، وسطراها كما في المخرَج: "
     + "`access-list 100 permit tcp 10.10.10.0 0.0.0.255 host 10.10.30.100 eq www` ثم `access-list 100 deny ip any any`. "
     + "طبّقها على المنفذ نحو الخادم للخارج: `interface g0/2` ثم `ip access-group 100 out`. ثم افتح `http://10.10.30.100` في متصفّح PC1 وفي متصفّح PC2.",
   checks: [
     linkGoal("srv", "SRV1 (خادم الـ WEB) موصول بالراوتر R1", "r1", "srv1"),
-    http("web10", "PC1 من VLAN 10 يفتح موقع الخادم (HTTP)", "pc1", "10.10.30.100"),
-    http("web20", "PC4 من VLAN 20 — في المختبر PC2 — لا يفتح موقع الخادم", "pc2", "10.10.30.100", false),
+    http("web10", "حركة HTTP من PC1 من VLAN 10 تصل إلى الخادم", "pc1", "10.10.30.100"),
+    http("web20", "حركة HTTP من PC4 من VLAN 20 — في المختبر PC2 — لا تصل إلى الخادم", "pc2", "10.10.30.100", false),
     labReach("ping10", "حتى PC1 لا يستطيع ping إلى الخادم (مسموح www فقط)", "pc1", "10.10.30.100", false),
     labReach("pc4pc1", "PC4 ما زال يصل إلى PC1 (`10.10.10.1`): القائمة لا تمسّ غير الخادم", "pc2", "10.10.10.1"),
   ],
@@ -123,7 +121,6 @@ export const ACL_HTTP = BUILD({
     "القائمة تفحص ما يخرج نحو الخادم: `interface g0/2` ثم `ip access-group 100 out`. جرّب `show access-lists`.",
   ],
   explanation: "القائمة تسمح فقط بحركة HTTP — `tcp` إلى المنفذ `www` — من الشبكة `10.10.10.0/24`، أي من حواسيب VLAN 10، إلى الخادم `10.10.30.100`، والسطر `deny ip any any` يمنع كل ما عداها. لذلك حواسيب VLAN 10 وحدها تصل إلى موقع خادم الـ WEB، وحتى هي لا تستطيع ping إليه. حركة لا تخرج نحو الخادم (مثل PC4 إلى PC1) لا تمرّ بالقائمة أصلًا.",
-  fallback: "R1: `access-list 100 permit tcp 10.10.10.0 0.0.0.255 host 10.10.30.100 eq www` · `access-list 100 deny ip any any` · `interface g0/2` · `ip access-group 100 out`.",
   solution: { config: httpNet(), actions: httpActions(aclOn("g0/2", "out")) },
 });
 
@@ -157,7 +154,6 @@ export const PASSWORDS = BUILD({
     "جواب «د»: cisco (حين تُعرَّف الكلمتان، يطلب المفتاح enable secret). جواب «هـ»: class (كلمة خطوط vty).",
   ],
   explanation: "للدخول إلى الوضع المميّز بعد enable عُرّفت كلمتان؛ حين توجد enable secret، المفتاح يطلبها هي فقط (cisco)، وهي محفوظة مشفّرة. الارتباط بـ Telnet يمرّ عبر خطوط vty، وعليها `password class` مع login، فيطلب المفتاح class. أمّا password فهي كلمة خط console، للارتباط بالكابل المباشر.",
-  fallback: "SW1: `enable password class` · `enable secret cisco` · `line console 0` · `password password` · `login` · `exit` · `line vty 0 15` · `password class` · `login` · `exit`.",
   solution: { config: pwNet(), actions: pwActions(PW_LINES) },
 });
 

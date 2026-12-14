@@ -6,41 +6,50 @@
 import { BUILD, dev, cable, net, routerCli, switchCli, ip, ENTER, iface, linkGoal, reachGoal, labReach, labRoute, check } from "../netbuild.mjs";
 
 // ── 25 — ACL 20: no traffic from 192.168.1.0/24 ────────────────────────────────────────────────────────────────────────────────
-// The exam asks only for R1's line `access-list 20 deny 192.168.1.0 0.0.0.255`. To SEE it work, R1 joins three networks: PC1 in
-// 192.168.1.0/24 (the stopped network), PC2 in 192.168.2.0/24 and PC3 in 192.168.3.0/24 (the protected one). The intro gives
-// «permit any» and the access-group on g0/2 out (near the destination, as a standard list should be).
-const aclNet = () => net([dev("r1", "router", 0.5, 0.2), dev("pc1", "pc", 0.15, 0.85), dev("pc2", "pc", 0.5, 0.85), dev("pc3", "pc", 0.85, 0.85)],
-  [cable(1, "r1", "g0/0", "pc1", "eth0"), cable(2, "r1", "g0/1", "pc2", "eth0"), cable(3, "r1", "g0/2", "pc3", "eth0")]);
+// The exam asks only for R1's line `access-list 20 deny 192.168.1.0 0.0.0.255`. To SEE it work, R1 joins four networks: PC1 and PC4
+// (on SW1) in 192.168.1.0/24 (the stopped network: two hosts, so a list that stops only one host is caught), PC2 in 192.168.2.0/24
+// and PC5 in 192.168.4.0/24 (two other networks, so a «permit» of one network only instead of «permit any» is caught), and PC3 in
+// 192.168.3.0/24 (the protected one). The intro gives «permit any» and the access-group on g0/2 out (near the destination, as a
+// standard list should be): the list keeps 192.168.1.0/24 out of PC3's network, and PC1 still reaches PC2.
+const aclNet = () => net([dev("r1", "router", 0.5, 0.15), dev("sw1", "switch", 0.18, 0.5), dev("pc1", "pc", 0.06, 0.88), dev("pc2", "pc", 0.5, 0.88),
+  dev("pc3", "pc", 0.72, 0.88), dev("pc4", "pc", 0.3, 0.88), dev("pc5", "pc", 0.9, 0.5)],
+  [cable(1, "r1", "g0/0", "sw1", "f0/1"), cable(2, "sw1", "f0/2", "pc1", "eth0"), cable(3, "sw1", "f0/3", "pc4", "eth0"),
+    cable(4, "r1", "g0/1", "pc2", "eth0"), cable(5, "r1", "g0/2", "pc3", "eth0"), cable(6, "r1", "g0/3", "pc5", "eth0")]);
 const ACL20_DENY = "access-list 20 deny 192.168.1.0 0.0.0.255";
+const ACL20_PERMIT = "access-list 20 permit any";
 const aclBase = (aclLines, applyOn = "g0/2", dir = "out") => [
   ...routerCli("r1", [...ENTER, ...iface("g0/0", "192.168.1.1", "255.255.255.0"), ...iface("g0/1", "192.168.2.1", "255.255.255.0"),
-    ...iface("g0/2", "192.168.3.1", "255.255.255.0"), ...aclLines, "interface " + applyOn, "ip access-group 20 " + dir, "exit", "end"]),
+    ...iface("g0/2", "192.168.3.1", "255.255.255.0"), ...iface("g0/3", "192.168.4.1", "255.255.255.0"),
+    ...aclLines, "interface " + applyOn, "ip access-group 20 " + dir, "exit", "end"]),
   ip("pc1", "192.168.1.10", "192.168.1.1"), ip("pc2", "192.168.2.10", "192.168.2.1"), ip("pc3", "192.168.3.10", "192.168.3.1"),
+  ip("pc4", "192.168.1.20", "192.168.1.1"), ip("pc5", "192.168.4.10", "192.168.4.1"),
 ];
 export const ACL20 = BUILD({
-  lab: true, kinds: ["router", "pc"],
+  lab: true, kinds: ["router", "switch", "pc"],
   title: "جرّب في المختبر: قائمة الوصول 20 تمنع الشبكة `192.168.1.0/24`",
-  description: "ابنِ شبكة صغيرة حول R1، واكتب فيه الأمر الذي أكملته في السؤال، ثم اضغط «تحقّق من شبكتي»: حركة الشبكة `192.168.1.0/24` يجب أن تُمنع.",
-  intro: "السؤال بلا رسم، فهذه شبكة صغيرة تمثّله: راوتر واحد وثلاثة حواسيب. أضف R1 أوّلًا، ثم PC1 ثم PC2 ثم PC3. "
-    + "صِل `R1 g0/0` بـ PC1، و`R1 g0/1` بـ PC2، و`R1 g0/2` بـ PC3. "
-    + "العناوين (القناع `255.255.255.0` في كل مكان): `R1 g0/0 = 192.168.1.1`، `R1 g0/1 = 192.168.2.1`، `R1 g0/2 = 192.168.3.1`؛ "
-    + "`PC1 = 192.168.1.10` وبوّابته `192.168.1.1` (هو في الشبكة الممنوعة `192.168.1.0/24`)، `PC2 = 192.168.2.10` وبوّابته `192.168.2.1`، `PC3 = 192.168.3.10` وبوّابته `192.168.3.1` (هو الشبكة التي نحميها). "
+  description: "ابنِ شبكة صغيرة حول R1، واكتب فيه الأمر الذي أكملته في السؤال، ثم اضغط «تحقّق من شبكتي»: الشبكة `192.168.1.0/24` يجب أن تُمنع من الوصول إلى شبكة PC3، والشبكات الأخرى تصل إليها.",
+  intro: "السؤال بلا رسم، فهذه شبكة صغيرة تمثّله: راوتر واحد ومفتاح وخمسة حواسيب. أضف R1 أوّلًا، ثم SW1، ثم PC1 ثم PC2 ثم PC3 ثم PC4 ثم PC5. "
+    + "صِل `R1 g0/0` بالمنفذ `f0/1` في SW1، وPC1 بالمنفذ `f0/2` في SW1، وPC4 بالمنفذ `f0/3` في SW1، و`R1 g0/1` بـ PC2، و`R1 g0/2` بـ PC3، و`R1 g0/3` بـ PC5. "
+    + "العناوين (القناع `255.255.255.0` في كل مكان): `R1 g0/0 = 192.168.1.1`، `R1 g0/1 = 192.168.2.1`، `R1 g0/2 = 192.168.3.1`، `R1 g0/3 = 192.168.4.1`، ولا تنسَ `no shutdown` في كل منفذ؛ "
+    + "`PC1 = 192.168.1.10` و`PC4 = 192.168.1.20` وبوّابتهما `192.168.1.1` (هما في الشبكة الممنوعة `192.168.1.0/24`)، `PC2 = 192.168.2.10` وبوّابته `192.168.2.1`، `PC5 = 192.168.4.10` وبوّابته `192.168.4.1`، `PC3 = 192.168.3.10` وبوّابته `192.168.3.1` (هو الشبكة التي نحميها). "
     + "في R1 اكتب الأمر الذي أكملته في السؤال (في المختبر يبدأ بـ `access-list 20` بدون `ip`)، ثم اكتب بعده `access-list 20 permit any`. "
-    + "ثم طبّق القائمة على المنفذ نحو PC3 للخارج: `interface g0/2` ثم `ip access-group 20 out`.",
+    + "ثم طبّق القائمة على المنفذ نحو PC3 للخارج: `interface g0/2` ثم `ip access-group 20 out`. "
+    + "القائمة المعياريّة توضع قريبًا من الهدف: على `g0/2` للخارج تمنع الشبكة `192.168.1.0/24` من الوصول إلى شبكة PC3، ويبقى PC1 يصل إلى الشبكات الأخرى (مثل PC2).",
   checks: [
     labReach("blocked", "PC1 من الشبكة `192.168.1.0/24` لا يصل إلى PC3 (`192.168.3.10`)", "pc1", "192.168.3.10", false),
+    labReach("blocked2", "PC4 (`192.168.1.20`) من الشبكة نفسها لا يصل إلى PC3 أيضًا", "pc4", "192.168.3.10", false),
     labReach("others", "PC2 ما زال يصل إلى PC3 (`192.168.3.10`)", "pc2", "192.168.3.10"),
+    labReach("others2", "PC5 من الشبكة `192.168.4.0/24` ما زال يصل إلى PC3", "pc5", "192.168.3.10"),
     labReach("pc1out", "PC1 ما زال يصل إلى PC2 (`192.168.2.10`)", "pc1", "192.168.2.10"),
   ],
   hints: [
-    "القائمة رقم 20 قائمة معياريّة (Standard): تفحص عنوان المصدر فقط. المصدر هنا الشبكة `192.168.1.0`.",
+    "القائمة رقم 20 قائمة معياريّة (Standard): تفحص عنوان المصدر فقط. المصدر هنا الشبكة `192.168.1.0` كلّها، لا حاسوب واحد منها.",
     "الـ wildcard عكس القناع: لـ `/24` هو `0.0.0.255`، وليس `255.255.255.0`.",
     "في R1: `access-list 20 deny 192.168.1.0 0.0.0.255` ثم `access-list 20 permit any` ثم `interface g0/2` و`ip access-group 20 out`. جرّب `show access-lists`.",
   ],
   explanation: "السطر `access-list 20 deny 192.168.1.0 0.0.0.255` يقول: كل رزمة مصدرها من `192.168.1.0` حتى `192.168.1.255` تُمنع. الـ wildcard `0.0.0.255` يعني: الأقسام الثلاثة الأولى يجب أن تطابق، والأخير أيًّا كان. "
-    + "في آخر كل قائمة منع خفيّ لكل شيء، لذلك نضيف `permit any` كي يمرّ الباقون. وعلى المنفذ نحو PC3 للخارج تُمنع شبكة PC1 من الوصول إلى PC3 فقط، وتبقى تصل إلى غيره.",
-  fallback: "R1: `access-list 20 deny 192.168.1.0 0.0.0.255` · `access-list 20 permit any` · `interface g0/2` · `ip access-group 20 out`.",
-  solution: { config: aclNet(), actions: aclBase([ACL20_DENY, "access-list 20 permit any"]) },
+    + "في آخر كل قائمة منع خفيّ لكل شيء، لذلك نضيف `permit any` كي يمرّ الباقون. الامتحان يطلب منع حركة الشبكة `192.168.1.0/24`؛ والقائمة المعياريّة نضعها قريبًا من الهدف، فعلى المنفذ نحو PC3 للخارج تُمنع هذه الشبكة (PC1 وPC4) من الوصول إلى شبكة PC3، وتبقى تصل إلى غيرها، والشبكات الأخرى تصل إلى PC3.",
+  solution: { config: aclNet(), actions: aclBase([ACL20_DENY, ACL20_PERMIT]) },
 });
 
 // ── 26 — OSPF in area 0 on R1 ──────────────────────────────────────────────────────────────────────────────────────────────────
@@ -62,9 +71,9 @@ export const OSPF8 = BUILD({
   description: "ابنِ راوترين، واكتب في R1 أمرَي الإجابة الصحيحة (د)، ثم اضغط «تحقّق من شبكتي»: الراوتر R2 يجب أن يتعلّم الشبكة `192.168.8.0/24` بـ OSPF.",
   intro: "السؤال بلا رسم، فهذه شبكة صغيرة تمثّله: أضف R1 أوّلًا ثم R2، ثم PC1 ثم PC2. صِل `R1 g0/0` بـ PC1، و`R2 g0/0` بـ PC2، و`R1 g0/1` بـ `R2 g0/1` (الرابط بين الراوترين هو الشبكة `10.0.0.0/24`). "
     + "العناوين (القناع `255.255.255.0` في كل مكان): `R1 g0/0 = 192.168.8.1`، `R1 g0/1 = 10.0.0.1`، `R2 g0/1 = 10.0.0.2`، `R2 g0/0 = 192.168.20.1`؛ "
-    + "`PC1 = 192.168.8.10` وبوّابته `192.168.8.1`، `PC2 = 192.168.20.10` وبوّابته `192.168.20.1`. "
+    + "`PC1 = 192.168.8.10` وبوّابته `192.168.8.1`، `PC2 = 192.168.20.10` وبوّابته `192.168.20.1`. لا تنسَ `no shutdown` في كل منفذ. "
     + "في R2 اكتب: `router ospf 1` ثم `network 192.168.20.0 0.0.0.255 area 0` ثم `network 10.0.0.0 0.0.0.255 area 0`. "
-    + "في R1 اكتب أمرَي الإجابة الصحيحة في السؤال، وبعدهما سطرًا آخر للرابط إلى R2: `network 10.0.0.0 0.0.0.255 area 0`.",
+    + "في R1 اكتب أمرَي الإجابة الصحيحة في السؤال، وبعدهما سطرًا آخر للرابط إلى R2: `network 10.0.0.0 0.0.0.255 area 0`. (المختبر لا يفحص رقم المنطقة في سطر الشبكة `192.168.8.0`: اكتب `area 0` كما في الجواب.)",
   checks: [
     linkGoal("link", "R1 وR2 موصولان (الشبكة `10.0.0.0/24`)", "r1", "r2"),
     labRoute("r2", "R2 تعلّم الشبكة `192.168.8.0/24` بـ OSPF (الحرف O)", "r2", "192.168.8.0/24", "O"),
@@ -77,8 +86,9 @@ export const OSPF8 = BUILD({
     "في R1: `router ospf 1` ثم `network 192.168.8.0 0.0.0.255 area 0` ثم `network 10.0.0.0 0.0.0.255 area 0`. جرّب `show ip route` في R2.",
   ],
   explanation: "الأمر `router ospf 1` يشغّل عمليّة OSPF رقم 1. الأمر `network 192.168.8.0 0.0.0.255 area 0` يشغّل OSPF على منفذ R1 الذي في هذه الشبكة ويعلن عنها في المنطقة 0. "
-    + "لو كتبنا القناع `255.255.255.0` بدل الـ wildcard (الخيار ب) لما طابق أيّ منفذ، ولما تعلّم R2 الشبكة. لذلك يظهر في R2 الحرف O أمام `192.168.8.0/24` فقط مع الإجابة الصحيحة.",
-  fallback: "R1: `router ospf 1` · `network 192.168.8.0 0.0.0.255 area 0` (ومعه للرابط: `network 10.0.0.0 0.0.0.255 area 0`).",
+    + "في المختبر: لو كتبنا القناع `255.255.255.0` بدل الـ wildcard (الخيار ب) لما طابق أيّ منفذ، ولما تعلّم R2 الشبكة. "
+    + "أمّا الخيار أ (`0.0.3.255`) فيعمل في المختبر أيضًا، لكنّه يشمل كل العناوين من `192.168.8.0` حتى `192.168.11.255`، أوسع من الشبكة المطلوبة؛ الـ wildcard الدقيق لـ `/24` هو `0.0.0.255`، لذلك الجواب د. "
+    + "والمختبر لا يفحص رقم المنطقة (يظهر الحرف O في كل حال)؛ في الامتحان المطلوب المنطقة 0.",
   solution: { config: ospfNet(), actions: ospfBase(["network 192.168.8.0 0.0.0.255 area 0"]) },
 });
 
@@ -109,7 +119,8 @@ export const STUDENTS_DHCP = BUILD({
     + "صِل `R1 g0/1` بالمنفذ `g0/1` في SW1 (في الامتحان منفذ R1 هو Gig 0/0/1؛ في المختبر g0/1)، وPC1 (تلميذ) بـ `f0/1`، وPC2 (معلّم) بـ `f0/2`. "
     + "في SW1: `vlan 10` و`name talmidim`، ثم `vlan 20` و`name morim`؛ ضع `f0/1` في VLAN 10 و`f0/2` في VLAN 20 (`switchport mode access` ثم `switchport access vlan …`)، واجعل `g0/1` نحو الراوتر Trunk (`switchport mode trunk`). "
     + "في R1: `interface g0/1` ثم `no shutdown` (بلا عنوان). ثم المنفذ الفرعي للمعلّمين كما طُبع في الامتحان: `interface g0/1.20` ثم `encapsulation dot1Q 20` ثم `ip address 172.31.20.1 255.255.255.0`. "
-    + "المطلوب منك في R1: أوّلًا المنفذ الفرعي للتلاميذ `g0/1.10` بأسطره الثلاثة (جواب السؤال 29)؛ ثانيًا المجمّع `ip dhcp pool talmidim` بالأسطر `network` و`default-router` و`dns-server` (جواب السؤال 30)."
+    + "المطلوب منك في R1: أوّلًا المنفذ الفرعي للتلاميذ `g0/1.10` بأسطره الثلاثة (جواب السؤال 29)؛ ثانيًا المجمّع `ip dhcp pool talmidim` بالأسطر `network` و`default-router` و`dns-server` (جواب السؤال 30). "
+    + "اكتب الأوامر كاملة كما في التلميحات (المختبر لا يقبل الاختصارات ولا القناع بالشكل `/24`). "
     + "الحاسوب PC1 يأخذ عنوانه بـ DHCP (اختر DHCP في إعداد IP). `PC2 = 172.31.20.10` وبوّابته `172.31.20.1`. خادم DNS `10.10.0.195` موجود في مجمّع الخوادم خلف R2، ولا نبنيه هنا: يكفي أن يصل عنوانه إلى PC1.",
   checks: [
     check("s10", "R1: المنفذ الفرعي `g0/1.10` مربوط بـ VLAN 10", "router.subinterfaceVlan", { deviceId: "r1", interface: "g0/1.10", value: 10 }),
@@ -126,7 +137,6 @@ export const STUDENTS_DHCP = BUILD({
   explanation: "طلب DHCP من PC1 يخرج في VLAN 10، ويصل إلى R1 موسومًا بالرقم 10، فيستقبله المنفذ الفرعي المعرّف بـ `encapsulation dot1Q 10`. "
     + "عنوان هذا المنفذ `172.31.10.1` داخل شبكة المجمّع `172.31.10.0/24`، فيردّ R1 بعنوان من المجمّع، ومعه البوّابة (`default-router`) وخادم DNS (`dns-server`). "
     + "بالبوّابة يصل PC1 إلى المعلّمين في VLAN 20 عبر الراوتر.",
-  fallback: "R1: `interface g0/1.10` · `encapsulation dot1Q 10` · `ip address 172.31.10.1 255.255.255.0` · `ip dhcp pool talmidim` · `network 172.31.10.0 255.255.255.0` · `default-router 172.31.10.1` · `dns-server 10.10.0.195`.",
   solution: { config: schoolNet(), actions: schoolActions(sub10(10), POOL) },
 });
 
@@ -174,20 +184,23 @@ export const VLAN_TRUNK = BUILD({
     "SW1 لا يمرّر إلا الـ VLAN الموجودة في قاعدته. بدون `vlan 10` و`vlan 20` في SW1 لا تصل رزم التلاميذ والمعلّمين إلى الراوتر. جرّب `show vlan brief` و`show interfaces trunk`.",
   ],
   explanation: "قاعدة الـ VLAN في كل مفتاح خاصّة به: SW1 ليس فيه حواسيب، لكن الرزم الموسومة بـ 10 و20 تمرّ فيه بين الـ Trunk، فيجب أن يعرف هاتين الـ VLAN. الأمر name يعطي كل VLAN اسمها. "
-    + "الرابط بين SW2 وSW3 يحمل رزم التلاميذ موسومة بالرقم 10؛ المنفذ في وضع access (أو بلا وضع) يرمي الرزم الموسومة، لذلك يجب أن يكون Trunk في الطرفين.",
-  fallback: "SW1: `vlan 10` · `name talmidim` · `vlan 20` · `name morim` — SW2: `interface g0/1` · `switchport mode trunk` (في الامتحان `interface gigabitEthernet 0/3`).",
+    + "الرابط بين SW2 وSW3 يحمل رزم التلاميذ موسومة بالرقم 10؛ في المختبر، المنفذ الذي لم نكتب فيه `switchport mode trunk` لا يصبح Trunk وحده، فيرمي الرزم الموسومة؛ لذلك نجعله Trunk في الطرفين.",
   solution: { config: lanNet(), actions: lanActions(SW1_VLANS, SW2_TRUNK) },
 });
 
 // ── negative proofs (src/learning/content/791381b/course791381b.test.ts judges each with the real judge): a near-miss network
 // reaches every goal EXCEPT exactly `fails` — so each goal really tests what its label says.
 export const PROOFS = [
-  { of: ACL20, why: "the mask written instead of the wildcard (192.168.1.0 255.255.255.0): PC1's address does not match, PC1 gets through",
-    network: { config: aclNet(), actions: aclBase(["access-list 20 deny 192.168.1.0 255.255.255.0", "access-list 20 permit any"]) }, fails: ["blocked"] },
+  { of: ACL20, why: "the mask written instead of the wildcard (192.168.1.0 255.255.255.0): PC1's and PC4's addresses do not match, both get through",
+    network: { config: aclNet(), actions: aclBase(["access-list 20 deny 192.168.1.0 255.255.255.0", ACL20_PERMIT]) }, fails: ["blocked", "blocked2"] },
   { of: ACL20, why: "ACL 20 without «permit any» (only the exam's line): the implicit deny closes PC3's network to everyone",
-    network: { config: aclNet(), actions: aclBase([ACL20_DENY]) }, fails: ["others"] },
+    network: { config: aclNet(), actions: aclBase([ACL20_DENY]) }, fails: ["others", "others2"] },
   { of: ACL20, why: "the list near the source (g0/0 in): PC1's network loses everything, not only PC3",
-    network: { config: aclNet(), actions: aclBase([ACL20_DENY, "access-list 20 permit any"], "g0/0", "in") }, fails: ["pc1out"] },
+    network: { config: aclNet(), actions: aclBase([ACL20_DENY, ACL20_PERMIT], "g0/0", "in") }, fails: ["pc1out"] },
+  { of: ACL20, why: "only PC1 denied (deny host 192.168.1.10) instead of its whole network: PC4, in the same network, still reaches PC3",
+    network: { config: aclNet(), actions: aclBase(["access-list 20 deny host 192.168.1.10", ACL20_PERMIT]) }, fails: ["blocked2"] },
+  { of: ACL20, why: "«permit 192.168.2.0 0.0.0.255» (PC2's network only) instead of «permit any»: the implicit deny stops PC5's network 192.168.4.0/24",
+    network: { config: aclNet(), actions: aclBase([ACL20_DENY, "access-list 20 permit 192.168.2.0 0.0.0.255"]) }, fails: ["others2"] },
   { of: OSPF8, why: "R1 without the answer's network line: R2 never learns 192.168.8.0/24",
     network: { config: ospfNet(), actions: ospfBase([]) }, fails: ["r2", "ping"] },
   { of: OSPF8, why: "the exam's option b: the mask 255.255.255.0 instead of the wildcard matches no interface",
@@ -198,7 +211,7 @@ export const PROOFS = [
     network: { config: schoolNet(), actions: schoolActions(sub10(10), POOL.filter(l => !l.startsWith("dns-server"))) }, fails: ["dns"] },
   { of: STUDENTS_DHCP, why: "the pool without default-router: PC1 has no gateway and cannot leave VLAN 10",
     network: { config: schoolNet(), actions: schoolActions(sub10(10), POOL.filter(l => !l.startsWith("default-router"))) }, fails: ["gw", "far"] },
-  { of: VLAN_TRUNK, why: "SW2's port to SW3 left in its default mode: the tagged VLAN 10 frames are dropped on the backup link",
+  { of: VLAN_TRUNK, why: "SW2's port to SW3 left without «switchport mode trunk»: in the lab such a port never becomes a trunk by itself (no DTP), so the tagged VLAN 10 frames are dropped on the backup link",
     network: { config: lanNet(), actions: lanActions(SW1_VLANS, []) }, fails: ["trunk", "far"] },
   { of: VLAN_TRUNK, why: "no VLAN database on SW1: it forwards neither VLAN 10 nor VLAN 20 between its Trunks",
     network: { config: lanNet(), actions: lanActions([], SW2_TRUNK) }, fails: ["n10", "n20", "far"] },
