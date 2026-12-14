@@ -3,7 +3,7 @@
 // The exam's words and drawings are transcribed from the owner's PDF «899271-2024.pdf» (origin "book"); every answer and worked solution
 // was written for this book (origin "teacher-enrichment"). Owner decision (2026-12-14): the book holds the computational-models track only
 // (here the questions 9–11, pages 13–15); chapter 1 and the two other tracks of chapter 2 are left out.
-import { STEM, FIG, FORMULA, TABLE, MC, TF, NOTE, Q, BUILD_FA, BUILD_MACHINE, TRACE, dfa, pda, tm } from "../dsl.mjs";
+import { STEM, FIG, FORMULA, TABLE, MC, TF, NOTE, Q, BUILD_FA, BUILD_MACHINE, TRACE, WORD_IN, dfa, pda, tm } from "../dsl.mjs";
 
 // ── the machines of this exam ─────────────────────────────────────────────────────────────────────────────────────────
 /** 9 ب (2): a partial DFA — the states remember the parity of #a + #c and the last letter (after a no b, after b no c). */
@@ -91,22 +91,22 @@ export default {
           STEM("`#a(w)` يُشير إلى عدد مرّات ظهور `a` في الكلمة `w`. `#c(w)` يُشير إلى عدد مرّات ظهور `c` في الكلمة `w`."),
           STEM("مثال لكلمة في اللغة `L` هي `cba`، لأنّ مجموع مرّات ظهور الحرف `a` (1) والحرف `c` (1) هو عدد زوجيّ (2)، والتسلسلان `ab` و`bc` لا يظهران في الكلمة."),
           STEM("**(1)** أمامكم خمس كلمات. بالنسبة لكلّ واحدة منها، اذكروا إذا كانت الكلمة تتبع للّغة `L` أم لا. علّلوا إجابتكم."),
-          TF("الكلمة `cbbba` تتبع للّغة L.", true, `
+          WORD_IN(inNoAbBc, "cbbba", true, `
             نعدّ: a تظهر مرّة واحدة، وc تظهر مرّة واحدة: 1 + 1 = 2، عدد زوجيّ.
             نبحث عن ab: بعد a لا يوجد شيء (a هي الحرف الأخير). نبحث عن bc: بعد كل b تأتي b أو a، لا c.
             الشرطان متحقّقان، إذن الكلمة في L.`),
-          TF("الكلمة `baa` تتبع للّغة L.", true, `
+          WORD_IN(inNoAbBc, "baa", true, `
             a تظهر مرّتين وc لا تظهر: 2 + 0 = 2، عدد زوجيّ.
             التسلسلات في الكلمة: ba ثم aa. لا يوجد ab ولا bc.
             إذن الكلمة في L.`),
-          TF("الكلمة الفارغة `ε` تتبع للّغة L.", true, `
+          WORD_IN(inNoAbBc, "", true, `
             في الكلمة الفارغة: 0 + 0 = 0، والصفر عدد زوجيّ.
             ولا يوجد فيها أيّ تسلسل، فلا ab ولا bc.
-            إذن ε في L.`),
-          TF("الكلمة `aab` تتبع للّغة L.", false, `
+            إذن ε في L.`, "الكلمة الفارغة `ε` تتبع للّغة L."),
+          WORD_IN(inNoAbBc, "aab", false, `
             مجموع a وc هو 2 (زوجيّ)، لكنّ الكلمة تنتهي بـ ab: الحرفان الأخيران a ثم b.
             التسلسل ab ممنوع، إذن الكلمة ليست في L.`),
-          TF("الكلمة `aaccc` تتبع للّغة L.", false, `
+          WORD_IN(inNoAbBc, "aaccc", false, `
             لا يوجد فيها ab ولا bc، لكن: a تظهر مرّتين وc ثلاث مرّات: 2 + 3 = 5، عدد فرديّ.
             شرط الزوجيّة لا يتحقّق، إذن الكلمة ليست في L.`),
         ]),

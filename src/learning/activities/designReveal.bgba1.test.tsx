@@ -80,6 +80,21 @@ describe("BGB-A1 — the right machine after a check", () => {
     const rows = await screen.findByRole("list", { name: "أسهم الآلة الصحيحة" });
     expect(rows.textContent).toContain("ادفع a,⏊/S");
     expect(rows.textContent).toContain("اسحب b,S/S");
+    // the symbols stay left-to-right in their own isolate, after the Arabic word (a trailing «/» is never moved)
+    const iso = [...rows.querySelectorAll("bdi")].map(b => [b.getAttribute("dir"), b.textContent]);
+    expect(iso).toEqual([["ltr", "a,⏊/S"], ["ltr", "b,S/S"]]);
+    // and each accepting state in its own left-to-right isolate (the Arabic comma between them stays in the right-to-left line)
+    const help = rows.parentElement!.querySelector(".learning-autodesign-help")!;
+    expect([...help.querySelectorAll("bdi")].map(b => b.textContent)).toEqual(["q0", "q2"]);
+    expect(help.textContent).toContain("q0، q2");
+    cleanup();
+    // a right push-down machine passed a bounded check, never a proof: no «آلتك صحيحة»
+    const right = checkWith({ correct: true, feedback: { explanation: "ندفع S ثم نسحبه." }, reveal });
+    render(<MachineDesignActivity {...props(block, right)} />);
+    fireEvent.click(screen.getByRole("button", { name: "تحقّق من الآلة" }));
+    const head = await screen.findByTestId("revealed-machine");
+    expect(head.textContent).toContain("آلتك اجتازت الفحص على الكلمات القصيرة");
+    expect(head.textContent).not.toContain("آلتك صحيحة");
     cleanup();
     const broken = checkWith({ correct: false, feedback: { explanation: "x" }, reveal: { kind: "machine-design", machine: { kind: "PDA", states: "q0" } } });
     render(<MachineDesignActivity {...props(block, broken)} />);

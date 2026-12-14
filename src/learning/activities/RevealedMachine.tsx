@@ -14,26 +14,37 @@ export default function RevealedMachine({ reveal, ids, correct }: { reveal: Acti
   const machine = useMemo(() => (reveal?.machine ? readAutomatonConfig({ automaton: reveal.machine })?.machine ?? null : null), [reveal]);
   const scene = useMemo(() => (machine ? buildScene(machine, gridLayout(machine)) : null), [machine]);
   if (!machine || !scene) return null;
-  const labelDir = machine.kind === "PDA" ? "rtl" : "ltr";
-  const fa = machine.kind === "DFA" || machine.kind === "NFA";   // «q0 → q1 بالرمز a»; a push-down / Turing arrow keeps its label «… : ادفع a,⏊/S»   // «ادفع a,⏊/S» starts with its Arabic word; «a/A,R» and «a» are left-to-right
+  const fa = machine.kind === "DFA" || machine.kind === "NFA";   // «q0 → q1 بالرمز a»; a push-down / Turing arrow keeps its label «… : ادفع a,⏊/S»
   return (
     <section className="learning-autodesign-reveal" aria-label="الآلة الصحيحة" data-testid="revealed-machine">
       <p className="learning-autodesign-revealhead">
-        {correct ? "آلة الحل المقترح — آلتك صحيحة حتى لو كانت مختلفة عنها:" : "الآلة الصحيحة (الحل المقترح):"}
+        {!correct ? "الآلة الصحيحة (الحل المقترح):"
+          : fa ? "آلة الحل المقترح — آلتك صحيحة حتى لو كانت مختلفة عنها:"
+          // a push-down / Turing machine is judged on the words up to a bounded length only: passing is not a proof
+          : "آلة الحل المقترح — آلتك اجتازت الفحص على الكلمات القصيرة، فقارنها بها:"}
       </p>
       <Diagram machine={machine} scene={scene} step={{ active: [], used: [] }} ids={ids} live={false} />
       <p className="learning-autodesign-help">
-        البداية <span dir="ltr">{machine.start}</span>، {machine.accept.length ? <>القبول <span dir="ltr">{machine.accept.join("، ")}</span>.</> : "لا حالة قبول."}
+        البداية <span dir="ltr">{machine.start}</span>، {machine.accept.length ? <>القبول {machine.accept.map((q, i) => <span key={q}>{i ? "، " : ""}<bdi dir="ltr">{q}</bdi></span>)}.</> : "لا حالة قبول."}
       </p>
       <ul className="learning-autodesign-revealrows" aria-label="أسهم الآلة الصحيحة">
         {drawnEdges(machine).map(e => (
           <li key={e.key}>
             <span dir="ltr" className="learning-autodesign-mono">{e.from + " → " + e.to}</span>
             {fa ? " بالرمز " : " : "}
-            <span dir={labelDir} className="learning-autodesign-mono">{e.labels.join(fa ? "، " : " ، ")}</span>
+            {machine.kind === "PDA"
+              ? e.labels.map((l, i) => <span key={i}>{i ? " ، " : ""}<PushLabel label={l} /></span>)
+              : <span dir="ltr" className="learning-autodesign-mono">{e.labels.join(fa ? "، " : " ، ")}</span>}
           </li>
         ))}
       </ul>
     </section>
   );
+}
+
+/** «ادفع a,⏊/S», «بلا تغيير c,A/»: the Arabic word, then the symbols isolated left-to-right — so a trailing «/» stays where it is written. */
+function PushLabel({ label }: { label: string }) {
+  const m = /^(.*\S)\s+(\S+)$/.exec(label);
+  if (!m) return <span dir="ltr" className="learning-autodesign-mono">{label}</span>;
+  return <>{m[1] + " "}<bdi dir="ltr" className="learning-autodesign-mono">{m[2]}</bdi></>;
 }

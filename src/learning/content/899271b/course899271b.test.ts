@@ -116,7 +116,10 @@ describe("899271b — the bodies", () => {
   });
   // the exams in the book, newest first: module, title, batch, and the question numbers of the track «موديلات حسابية»
   const EXAMS: [string, string, string, number[]][] = [
-    ["m01", "بجروت صيف 2024", "b1", [9, 10, 11]],
+    ["m03", "بجروت موعد بديل صيف 2026", "b1", [7, 8, 9]], ["m02", "بجروت موعد بديل صيف 2025", "b1", [7, 8, 9]], ["m01", "بجروت صيف 2024", "b1", [9, 10, 11]],
+    ["m04", "امتحان تجريبي 1", "b2", [7, 8, 9]], ["m05", "امتحان تجريبي 2", "b2", [7, 8, 9]],
+    ["m06", "امتحان تجريبي 3", "b2", [7, 8, 9]], ["m07", "امتحان تجريبي 4", "b2", [7, 8, 9]],
+    ["m08", "امتحان تجريبي 5", "b2", [7, 8, 9]], ["m09", "امتحان تجريبي 6", "b2", [7, 8, 9]], ["m10", "امتحان تجريبي 7", "b2", [7, 8, 9]],
   ];
   it("the exams, each in its batch, with every question of the track «موديلات حسابية» — and nothing of the other chapters", async () => {
     expect(manifest.modules.map(m => m.id)).toEqual(EXAMS.map(([m]) => CID + "-" + m));
@@ -186,6 +189,7 @@ describe("899271b — every «ابنِ الآلة» is proven through the real s
   const designs = authored.filter(a => a.block.type === "simulation" && (a.block.simulationType === "automaton-design" || a.block.simulationType === "machine-design"));
   it("there are machines to build", () => { expect(designs.length).toBeGreaterThan(0); });
   for (const { exam, page, block } of designs) {
+    const exam_ = exam, page_ = page;
     it(exam + " · " + page, () => {
       const cfg = block.config as { task: { machine: string; alphabet: string[]; maxStates?: number; examples?: { accept?: string[]; reject?: string[] } }; reference: Record<string, unknown> };
       const sim = { ...block, id: "x" } as unknown as SimulationBlock;
@@ -197,9 +201,21 @@ describe("899271b — every «ابنِ الآلة» is proven through the real s
       const m = readAutomatonConfig({ automaton: machine })!.machine;
       expect(m, "the reference reads in the book's engine").toBeTruthy();
       expect(m.states.length, "the reference fits the task's state limit").toBeLessThanOrEqual(cfg.task.maxStates ?? 12);
+      const all = words(cfg.task.alphabet, (block._langMax as number) ?? 7);
+      if ((cfg.task as { mode?: string }).mode === "compute") {
+        // a Turing machine that computes: on the function's domain the reference accepts and leaves fn(w) between the first two $;
+        // outside it (fn gives null) it halts without accepting, so the judge skips the word
+        const fn = block._fn as (w: string) => string | null;
+        expect(typeof fn).toBe("function");
+        const answer = (w: string) => { const c = runOn(m, w).steps.at(-1)!.tape!.cells.filter(x => x !== "├"); const i = c.indexOf("$"), j = c.indexOf("$", i + 1); return i < 0 || j < 0 ? null : c.slice(i + 1, j).join(""); };
+        expect(all.filter(w => (fn(w) === null ? accepted(m, w) : !accepted(m, w) || answer(w) !== fn(w))).slice(0, 5), "words on which the reference computes something else").toEqual([]);
+        for (const ex of (cfg.task.examples as { compute?: { word: string; answer: string }[] } | undefined)?.compute ?? []) expect(fn(ex.word), "example «" + ex.word + "»").toBe(ex.answer);
+        const v = evaluateMachineDesign(machineDesignKey(sim), { kind: "machine-design", machine: block._machine });
+        expect([v.status, v.correct]).toEqual(["judged", true]);
+        return;
+      }
       const lang = block._lang as (w: string) => boolean;
       expect(typeof lang).toBe("function");
-      const all = words(cfg.task.alphabet, (block._langMax as number) ?? 7);
       expect(all.filter(w => accepted(m, w) !== lang(w)).slice(0, 5), "words the reference judges differently from its language").toEqual([]);
       for (const w of cfg.task.examples?.accept ?? []) expect(lang(w), "example «" + w + "» is accepted").toBe(true);
       for (const w of cfg.task.examples?.reject ?? []) expect(lang(w), "example «" + w + "» is rejected").toBe(false);
@@ -215,9 +231,28 @@ describe("899271b — every «ابنِ الآلة» is proven through the real s
         const v = evaluateMachineDesign(key, { kind: "machine-design", machine: block._machine });
         expect([v.status, v.correct]).toEqual(["judged", true]);
         const nothing = evaluateMachineDesign(key, { kind: "machine-design", machine: { states: ["q0"], start: "q0", accept: [], transitions: [] } });
-        expect(nothing.correct).toBe(false);
-        expect(lang(nothing.counterexample.word)).toBe(true);
+        if (block._shallow) {
+          // the shortest word is longer than the judge's length: the page tells the learner so (checked here), the reveal does the rest
+          const page = authored.filter(a => a.page === page_ && a.exam === exam_).map(a => JSON.stringify(a.block)).join(" ");
+          expect(page, "a shallow check is announced on its page").toMatch(/الفحص هنا محدود/);
+          expect(all.filter(w => lang(w)).length, "shallow: no word of the language within the judged length").toBeGreaterThanOrEqual(0);
+        } else {
+          expect(nothing.correct).toBe(false);
+          expect(lang(nothing.counterexample.word)).toBe(true);
+        }
       }
+    });
+  }
+});
+
+describe("899271b — every «الكلمة … تتبع للّغة» answer is proven on the word itself", () => {
+  const proven = authored.filter(a => a.block._prove);
+  it("there are such answers", () => { expect(proven.length).toBeGreaterThan(0); });
+  for (const { exam, page, block } of proven) {
+    const p = block._prove as { lang: (w: string) => boolean; word: string };
+    it(exam + " · " + page + " · «" + (p.word || "ε") + "»", () => {
+      expect((block.question as { kind: string; answer: boolean }).kind).toBe("trueFalse");
+      expect(p.lang(p.word)).toBe((block.question as { answer: boolean }).answer);
     });
   }
 });

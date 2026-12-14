@@ -281,7 +281,16 @@ const COURSES = [
     title: "899271 حلول امتحانات بجروت",
     subject: "علم الحاسوب",
     modules: [
-      { moduleId: "899271b-m01", title: "بجروت صيف 2024", order: 1 }
+      { moduleId: "899271b-m03", title: "بجروت موعد بديل صيف 2026", order: 1 },
+      { moduleId: "899271b-m02", title: "بجروت موعد بديل صيف 2025", order: 2 },
+      { moduleId: "899271b-m01", title: "بجروت صيف 2024", order: 3 },
+      { moduleId: "899271b-m04", title: "امتحان تجريبي 1", order: 4 },
+      { moduleId: "899271b-m05", title: "امتحان تجريبي 2", order: 5 },
+      { moduleId: "899271b-m06", title: "امتحان تجريبي 3", order: 6 },
+      { moduleId: "899271b-m07", title: "امتحان تجريبي 4", order: 7 },
+      { moduleId: "899271b-m08", title: "امتحان تجريبي 5", order: 8 },
+      { moduleId: "899271b-m09", title: "امتحان تجريبي 6", order: 9 },
+      { moduleId: "899271b-m10", title: "امتحان تجريبي 7", order: 10 }
     ]
   },
   // END 899271b
