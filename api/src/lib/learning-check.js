@@ -17,6 +17,7 @@
 //
 // The API judges every answer here and returns the verdict with ONLY the feedback that answer earns: a right answer gets the right
 // message and the explanation, a wrong one gets the wrong message and the hint ladder. Study points stay with the study index.
+// BGB-A1 — a «صمّم الآلة» exercise in REVEAL mode answers every JUDGED machine with the reference machine (`reveal`) and the explanation.
 // A REVEAL block answers every well-formed response with the right answer (`reveal`) and the explanation, right or wrong — the
 // owner's «الخطأ بالأحمر والصحيح بالأخضر مع شرح بسيط». Nothing is revealed for a malformed response or one of another kind, so the
 // key never leaves without an answer of that question.
@@ -55,6 +56,7 @@ function findCheckActivity(index, pageId, activityId) {
 }
 
 const text = v => (typeof v === "string" && v.trim() ? v : undefined);
+const isPlainObject = v => !!v && typeof v === "object" && !Array.isArray(v);
 
 /**
  * The server's verdict on one answer → { correct, feedback, cells? }. `feedback` carries only what this answer earns (right:
@@ -90,7 +92,9 @@ function checkResponse(activity, response) {
   const feedback = {};
   const message = text(correct ? fb.correct : fb.incorrect);
   if (message) feedback.message = message;
-  const reveal = activity.reveal === true ? revealOf(activity.key, response, activity.shown) : null;
+  // BGB-A1 — a «صمّم الآلة» machine that could not even be read (`malformed`) is no answer of the exercise: nothing is revealed for it.
+  const unread = design && !design.correct && design.issue && design.issue.code === "malformed";
+  const reveal = activity.reveal === true && !unread ? revealOf(activity.key, response, activity.shown) : null;
   if ((correct || reveal) && text(fb.explanation)) feedback.explanation = fb.explanation;
   if (!correct && !reveal && Array.isArray(fb.hints)) { const hints = fb.hints.filter(h => text(h)); if (hints.length) feedback.hints = hints; }
   const out = { correct, feedback };
@@ -167,9 +171,27 @@ function revealOf(key, response, shown) {
     case "ordering":
       return Array.isArray(response.order) && Array.isArray(key.order) && response.order.length === key.order.length
         && key.order.every(id => response.order.includes(id)) ? { kind: "ordering", order: [...key.order] } : null;
+    case "automaton-design":
+    case "machine-design":
+      return isPlainObject(response.machine) ? designReveal(key) : null;
     default:
       return null;
   }
+}
+
+/**
+ * BGB-A1 (docs/enterprise-bagrut-exam-book-899271b.md) — the right answer of a REVEAL «صمّم الآلة» exercise: the reference machine, whole,
+ * in the automaton-trace shape the book's reader draws (the kind and the input alphabet from the task's rules; ⏊ for a push-down
+ * automaton; ∆, and ├ when the task has it, for a Turing machine). Only the judged machine's reply carries it — checkResponse reaches
+ * here after the judge ran — and only for a response that sent a machine. A key whose reference is not a machine → null (nothing shown).
+ */
+function designReveal(key) {
+  const rules = isPlainObject(key.rules) ? key.rules : null;
+  const ref = isPlainObject(key.reference) ? key.reference : null;
+  if (!rules || !ref || typeof rules.machine !== "string" || !Array.isArray(rules.alphabet) || !Array.isArray(ref.states) || !Array.isArray(ref.transitions)) return null;
+  const extra = rules.machine === "PDA" ? { bottom: "⏊" } : rules.machine === "TM" ? { blank: "∆", ...(rules.leftEnd === true ? { leftEnd: "├" } : {}) } : {};
+  const machine = { kind: rules.machine, states: [...ref.states], alphabet: [...rules.alphabet], start: ref.start, accept: Array.isArray(ref.accept) ? [...ref.accept] : [], transitions: JSON.parse(JSON.stringify(ref.transitions)), ...extra };
+  return { kind: key.kind, machine };
 }
 
 module.exports = { loadCheckIndex, findCheckActivity, checkResponse, revealOf };

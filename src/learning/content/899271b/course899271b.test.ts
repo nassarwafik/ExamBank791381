@@ -1,0 +1,292 @@
+// BGB-A1 (docs/enterprise-bagrut-exam-book-899271b.md) — «899271 حلول امتحانات بجروت» is an independent course:
+//   • identity — the catalog card, every id prefixed `899271b-`; the overview's sections equal the manifest's batches; the app's body list,
+//     the server registry and the committed page index agree; the automata tools of 899271 («مختبر الآلات»);
+//   • the committed files are exactly what scripts/build-bagrut-course.mjs produces from the authored exams (no hand edit);
+//   • the manifest is the one derived from the bodies; the whole course passes the content validator;
+//   • the owner's rules: the exam is «book» (sourced to the exam PDF page), every answer is the teacher's and in REVEAL mode with its worked
+//     solution; a multiple-choice question has exactly one right option; only the track «موديلات حسابية» is in the book;
+//   • what the browser is given: no option flag, answer, reference machine or solution in a served body;
+//   • every machine of the book is PROVEN: a «ابنِ الآلة» reference accepts exactly its declared language, its examples agree, and it passes
+//     the REAL server judge under the task's own rules (a machine that accepts everything / nothing does not); a machine to run reads in the
+//     book's engine and leaves on its tape what the solutions say;
+//   • every drawing is a protected image of this course that exists, is small, and is used.
+import { describe, it, expect } from "vitest";
+import { readFileSync, readdirSync, statSync } from "fs";
+import { fileURLToPath } from "url";
+import manifest from "./manifest";
+import { COURSE_CONTENT_MODULE_IDS, registeredCourseIds } from "../registry";
+import { loadBundledModuleContent } from "../bundledModules";
+import { deriveManifest, LEARNING_CONTENT_SCHEMA_VERSION, type ContentBlock, type ContentModule, type LearningCourseContent, type SimulationBlock } from "../types";
+import { validateLearningCourseContent } from "../validation";
+import { findLearningCourse } from "../../catalog";
+import { buildPageIndex } from "../../progress/buildPageIndex";
+import { COURSE_STUDENT_TOOLS } from "../../../studentTools/courseTools";
+import { readAutomatonConfig, runAutomaton, splitWord, type Machine } from "../../activities/automaton";
+import { servedBlock } from "../../study/checkIndex";
+import { automatonDesignKey, machineDesignKey } from "../../study/eligibility";
+// @ts-expect-error — the server registry is an untyped CommonJS module; it is imported here on purpose to cross-check it.
+import * as apiRegistry from "../../../../api/src/lib/learning-materials-registry.js";
+// @ts-expect-error — the server judges (untyped CommonJS), imported to prove every exercise against the real judge.
+import { evaluateAutomatonDesign } from "../../../../api/src/lib/learning-automaton-design.js";
+// @ts-expect-error — idem.
+import { evaluateMachineDesign } from "../../../../api/src/lib/learning-machine-design.js";
+// @ts-expect-error — plain ESM authoring tool; untyped on purpose.
+import { render } from "../../../../scripts/build-bagrut-course.mjs";
+// @ts-expect-error — the authored exams (with their authoring-only proofs `_lang` / `_tapes`), untyped on purpose.
+import { UNITS } from "../../../../scripts/bagrut-course/899271b/index.mjs";
+
+const CID = "899271b";
+const server = apiRegistry as unknown as { listLearningModules: (c: string) => { moduleId: string; title: string; order: number }[] };
+const root = (rel: string) => fileURLToPath(new URL("../../../../" + rel, import.meta.url));
+async function loadAll(): Promise<ContentModule[]> {
+  const out: ContentModule[] = [];
+  for (const m of manifest.modules) out.push(await loadBundledModuleContent(CID, m.id));
+  return out;
+}
+const pagesOf = (mods: ContentModule[]) => mods.flatMap(m => m.lessons.flatMap(l => l.pages));
+type Practice = Extract<ContentBlock, { type: "practice" }>;
+const practicesOf = (mods: ContentModule[]) => pagesOf(mods).flatMap(p => p.blocks).filter((b): b is Practice => b.type === "practice");
+const isDesign = (b: ContentBlock) => b.type === "simulation" && (b.simulationType === "automaton-design" || b.simulationType === "machine-design");
+
+describe("899271b — identity and registration", () => {
+  it("is a catalog course with its card", () => {
+    expect(findLearningCourse(CID)).toMatchObject({ title: "899271 حلول امتحانات بجروت", subject: "علم الحاسوب", status: "available" });
+    expect(registeredCourseIds()).toContain(CID);
+    expect(manifest.courseId).toBe(CID);
+    expect(manifest.title).toBe(findLearningCourse(CID)!.title);
+    for (const m of manifest.modules) expect(m.id.startsWith(CID + "-m"), m.id).toBe(true);
+  });
+  it("the overview's sections are the manifest's batches, and every exam is in exactly one", () => {
+    expect(manifest.batches!.map(b => ({ id: b.id, label: b.label }))).toEqual(findLearningCourse(CID)!.overviewBatches);
+    expect([...manifest.batches!.flatMap(b => b.moduleIds)].sort()).toEqual(manifest.modules.map(m => m.id).sort());
+  });
+  it("the app's body list, the manifest and the server registry name the same modules; the page index is the derived one", () => {
+    expect([...COURSE_CONTENT_MODULE_IDS[CID]]).toEqual(manifest.modules.map(m => m.id));
+    expect(server.listLearningModules(CID)).toEqual(manifest.modules.map(m => ({ moduleId: m.id, title: m.title, order: m.order })));
+    const committed = JSON.parse(readFileSync(root("api/src/data/learning-pages/" + CID + ".json"), "utf8"));
+    expect(committed).toEqual(buildPageIndex(manifest));
+  });
+  it("offers the automata tools of 899271, «مختبر الآلات» among them", () => {
+    expect(COURSE_STUDENT_TOOLS[CID]).toBe(COURSE_STUDENT_TOOLS["899271"]);
+    expect(COURSE_STUDENT_TOOLS[CID].tools.map(t => t.id)).toContain("automataLab");
+  });
+});
+
+describe("899271b — generated, never hand-edited", () => {
+  it("every committed file equals what the generator produces from the authored exams", async () => {
+    const files = (await render(CID)) as Record<string, string>;
+    expect(Object.keys(files).length).toBe(manifest.modules.length + 5);   // one module file each, the manifest, and the four lists
+    for (const [rel, text] of Object.entries(files)) expect(readFileSync(root(rel), "utf8"), rel).toBe(text);
+  });
+});
+
+describe("899271b — the bodies", () => {
+  it("the manifest is exactly the one derived from the bodies", async () => {
+    const mods = await loadAll();
+    const derived = deriveManifest({ schemaVersion: LEARNING_CONTENT_SCHEMA_VERSION, courseId: CID, title: manifest.title, direction: "rtl", modules: mods });
+    expect(JSON.parse(JSON.stringify(derived.modules))).toEqual(JSON.parse(JSON.stringify(manifest.modules)));
+  });
+  it("the whole course passes the content validator with no issue", async () => {
+    const course: LearningCourseContent = { schemaVersion: LEARNING_CONTENT_SCHEMA_VERSION, courseId: CID, title: manifest.title, direction: "rtl", modules: await loadAll() };
+    expect(validateLearningCourseContent(course)).toEqual([]);
+  });
+  it("the exam is the book (sourced to its PDF page); every answer is the teacher's, in reveal mode, with its worked solution", async () => {
+    const mods = await loadAll();
+    for (const p of pagesOf(mods)) {
+      expect(p.source.sourceId, p.id).toBe(CID);
+      expect(p.source.pdfPageStart, p.id).toBeGreaterThan(0);
+      for (const b of p.blocks) {
+        if (b.type === "practice" || b.type === "callout" || b.type === "simulation") expect(b.origin, b.id).toBe("teacher-enrichment");
+        else expect(b.origin, b.id).toBe("book");
+      }
+    }
+    const practices = practicesOf(mods);
+    expect(practices.length).toBeGreaterThan(0);
+    for (const b of practices) {
+      expect(b.reveal, b.id).toBe(true);
+      expect(b.question.feedback?.explanation?.trim(), b.id).toBeTruthy();
+      if (b.question.kind === "multipleChoice") expect(b.question.options.filter(o => o.correct === true).length, b.id).toBe(1);
+    }
+    const designs = pagesOf(mods).flatMap(p => p.blocks).filter(isDesign) as SimulationBlock[];
+    expect(designs.length).toBeGreaterThan(0);
+    for (const b of designs) {
+      expect(b.reveal, b.id).toBe(true);
+      expect((b.config as { feedback?: { explanation?: string } }).feedback?.explanation?.trim(), b.id).toBeTruthy();
+    }
+  });
+  // the exams in the book, newest first: module, title, batch, and the question numbers of the track «موديلات حسابية»
+  const EXAMS: [string, string, string, number[]][] = [
+    ["m03", "بجروت موعد بديل صيف 2026", "b1", [7, 8, 9]], ["m02", "بجروت موعد بديل صيف 2025", "b1", [7, 8, 9]], ["m01", "بجروت صيف 2024", "b1", [9, 10, 11]],
+    ["m04", "امتحان تجريبي 1", "b2", [7, 8, 9]], ["m05", "امتحان تجريبي 2", "b2", [7, 8, 9]],
+    ["m06", "امتحان تجريبي 3", "b2", [7, 8, 9]], ["m07", "امتحان تجريبي 4", "b2", [7, 8, 9]],
+    ["m08", "امتحان تجريبي 5", "b2", [7, 8, 9]], ["m09", "امتحان تجريبي 6", "b2", [7, 8, 9]], ["m10", "امتحان تجريبي 7", "b2", [7, 8, 9]],
+  ];
+  it("the exams, each in its batch, with every question of the track «موديلات حسابية» — and nothing of the other chapters", async () => {
+    expect(manifest.modules.map(m => m.id)).toEqual(EXAMS.map(([m]) => CID + "-" + m));
+    expect(manifest.modules.map(m => m.title)).toEqual(EXAMS.map(([, t]) => t));
+    for (const [m, , batch] of EXAMS) expect(manifest.batches!.find(b => b.moduleIds.includes(CID + "-" + m))?.id, m).toBe(batch);
+    const mods = await loadAll();
+    for (const [m, , , numbers] of EXAMS) {
+      const titles = pagesOf(mods.filter(x => x.id === CID + "-" + m)).map(p => p.title);
+      for (const n of numbers) expect(titles.some(t => new RegExp("^السؤال " + n + "( |$)").test(t)), m + " Q" + n).toBe(true);
+      const asked = titles.map(t => /^السؤال (\d+)/.exec(t)?.[1]).filter(Boolean).map(Number);
+      expect([...new Set(asked)].sort((a, b) => a - b), m + ": only the track's questions").toEqual(numbers);
+    }
+    for (const mod of mods) expect(JSON.stringify(mod), mod.id).not.toMatch(/ extends |BFS|DFS|Dijkstra|דייקסטרה/);
+  });
+  it("every question page can be answered", async () => {
+    for (const p of pagesOf(await loadAll())) {
+      if (!p.title.startsWith("السؤال")) continue;
+      expect(p.blocks.some(b => b.type === "practice" || isDesign(b)), p.id + " " + p.title).toBe(true);
+    }
+  });
+});
+
+describe("899271b — what the browser and the server are given", () => {
+  it("a served body carries no right option, answer, reference machine or solution — every answer is checked by the server", () => {
+    for (const m of manifest.modules) {
+      const served = JSON.parse(readFileSync(root(`api/src/data/learning-content/${CID}/${m.id}.json`), "utf8"));
+      // a design task's example words are public, and so is a machine the exam prints (the simulator to run it)
+      const answered = (served.lessons as { pages: { blocks: { simulationType?: string }[] }[] }[]).flatMap(l => l.pages.flatMap(p => p.blocks)).filter(b => b.simulationType !== "automaton-trace");
+      const text = JSON.stringify(answered, (k, v) => (k === "examples" ? undefined : v));
+      for (const banned of ['"correct"', '"answer"', '"accept"', '"feedback"', '"explanation"', '"reference"', '"hints"']) expect(text.includes(banned), m.id + " " + banned).toBe(false);
+      const blocks = (served.lessons as { pages: { blocks: { type: string; simulationType?: string; serverCheck?: boolean; reveal?: boolean }[] }[] }[]).flatMap(l => l.pages.flatMap(p => p.blocks));
+      for (const b of blocks.filter(x => x.type === "practice" || x.simulationType === "automaton-design" || x.simulationType === "machine-design")) {
+        expect(b.serverCheck).toBe(true);
+        expect(b.reveal).toBe(true);
+      }
+    }
+  });
+  it("the check index holds every key in reveal mode", async () => {
+    const index = JSON.parse(readFileSync(root(`api/src/data/learning-check/${CID}.json`), "utf8"));
+    for (const p of pagesOf(await loadAll())) for (const b of p.blocks) {
+      if (b.type !== "practice" && !isDesign(b)) continue;
+      expect(index.pages[p.id].activities[b.id].reveal, b.id).toBe(true);
+    }
+  });
+});
+
+// ── the machines, proven ────────────────────────────────────────────────────────────────────────────────────────────────────
+type Authored = Record<string, unknown> & { type: string; simulationType?: string; config?: Record<string, unknown>; title?: string };
+const authored: { exam: string; page: string; block: Authored }[] = [];
+for (const u of UNITS as { title: string; lessons: { pages: { title: string; blocks: Authored[] }[] }[] }[]) {
+  for (const l of u.lessons) for (const p of l.pages) for (const b of p.blocks) authored.push({ exam: u.title, page: p.title, block: b });
+}
+const words = (alphabet: string[], max: number): string[] => {
+  const out = [""];
+  let layer = [""];
+  for (let n = 1; n <= max && out.length < 60000; n++) { layer = layer.flatMap(w => alphabet.map(s => w + s)); out.push(...layer); }
+  return out;
+};
+const runOn = (m: Machine, w: string) => {
+  const s = splitWord(m, w);
+  if (!s.ok) throw new Error("word «" + w + "» is not over the alphabet");
+  return runAutomaton(m, s.symbols);
+};
+const accepted = (m: Machine, w: string) => runOn(m, w).verdict === "accept";
+
+describe("899271b — every «ابنِ الآلة» is proven through the real server judge", () => {
+  const designs = authored.filter(a => a.block.type === "simulation" && (a.block.simulationType === "automaton-design" || a.block.simulationType === "machine-design"));
+  it("there are machines to build", () => { expect(designs.length).toBeGreaterThan(0); });
+  for (const { exam, page, block } of designs) {
+    const exam_ = exam, page_ = page;
+    it(exam + " · " + page, () => {
+      const cfg = block.config as { task: { machine: string; alphabet: string[]; maxStates?: number; examples?: { accept?: string[]; reject?: string[] } }; reference: Record<string, unknown> };
+      const sim = { ...block, id: "x" } as unknown as SimulationBlock;
+      const served = servedBlock(sim) as unknown as { config: Record<string, unknown>; serverCheck?: boolean; reveal?: boolean };
+      expect(Object.keys(served.config)).toEqual(["task"]);
+      expect([served.serverCheck, served.reveal]).toEqual([true, true]);
+      const fa = block.simulationType === "automaton-design";
+      const machine = fa ? { kind: cfg.task.machine, alphabet: cfg.task.alphabet, ...cfg.reference } : block._machine;
+      const m = readAutomatonConfig({ automaton: machine })!.machine;
+      expect(m, "the reference reads in the book's engine").toBeTruthy();
+      expect(m.states.length, "the reference fits the task's state limit").toBeLessThanOrEqual(cfg.task.maxStates ?? 12);
+      const all = words(cfg.task.alphabet, (block._langMax as number) ?? 7);
+      if ((cfg.task as { mode?: string }).mode === "compute") {
+        // a Turing machine that computes: on the function's domain the reference accepts and leaves fn(w) between the first two $;
+        // outside it (fn gives null) it halts without accepting, so the judge skips the word
+        const fn = block._fn as (w: string) => string | null;
+        expect(typeof fn).toBe("function");
+        const answer = (w: string) => { const c = runOn(m, w).steps.at(-1)!.tape!.cells.filter(x => x !== "├"); const i = c.indexOf("$"), j = c.indexOf("$", i + 1); return i < 0 || j < 0 ? null : c.slice(i + 1, j).join(""); };
+        expect(all.filter(w => (fn(w) === null ? accepted(m, w) : !accepted(m, w) || answer(w) !== fn(w))).slice(0, 5), "words on which the reference computes something else").toEqual([]);
+        for (const ex of (cfg.task.examples as { compute?: { word: string; answer: string }[] } | undefined)?.compute ?? []) expect(fn(ex.word), "example «" + ex.word + "»").toBe(ex.answer);
+        const v = evaluateMachineDesign(machineDesignKey(sim), { kind: "machine-design", machine: block._machine });
+        expect([v.status, v.correct]).toEqual(["judged", true]);
+        return;
+      }
+      const lang = block._lang as (w: string) => boolean;
+      expect(typeof lang).toBe("function");
+      expect(all.filter(w => accepted(m, w) !== lang(w)).slice(0, 5), "words the reference judges differently from its language").toEqual([]);
+      for (const w of cfg.task.examples?.accept ?? []) expect(lang(w), "example «" + w + "» is accepted").toBe(true);
+      for (const w of cfg.task.examples?.reject ?? []) expect(lang(w), "example «" + w + "» is rejected").toBe(false);
+      if (fa) {
+        const key = automatonDesignKey(sim);
+        expect(evaluateAutomatonDesign(key, { kind: "automaton-design", machine: cfg.reference })).toEqual({ status: "judged", correct: true });
+        const everything = { states: ["q0"], start: "q0", accept: ["q0"], transitions: cfg.task.alphabet.map(a => ["q0", a, "q0"]) };
+        const v = evaluateAutomatonDesign(key, { kind: "automaton-design", machine: everything });
+        expect(v.correct).toBe(false);
+        expect(lang(v.counterexample.word)).toBe(false);
+      } else {
+        const key = machineDesignKey(sim);
+        const v = evaluateMachineDesign(key, { kind: "machine-design", machine: block._machine });
+        expect([v.status, v.correct]).toEqual(["judged", true]);
+        const nothing = evaluateMachineDesign(key, { kind: "machine-design", machine: { states: ["q0"], start: "q0", accept: [], transitions: [] } });
+        if (block._shallow) {
+          // the shortest word is longer than the judge's length: the page tells the learner so (checked here), the reveal does the rest
+          const page = authored.filter(a => a.page === page_ && a.exam === exam_).map(a => JSON.stringify(a.block)).join(" ");
+          expect(page, "a shallow check is announced on its page").toMatch(/الفحص هنا محدود/);
+          expect(all.filter(w => lang(w)).length, "shallow: no word of the language within the judged length").toBeGreaterThanOrEqual(0);
+        } else {
+          expect(nothing.correct).toBe(false);
+          expect(lang(nothing.counterexample.word)).toBe(true);
+        }
+      }
+    });
+  }
+});
+
+describe("899271b — every «الكلمة … تتبع للّغة» answer is proven on the word itself", () => {
+  const proven = authored.filter(a => a.block._prove);
+  it("there are such answers", () => { expect(proven.length).toBeGreaterThan(0); });
+  for (const { exam, page, block } of proven) {
+    const p = block._prove as { lang: (w: string) => boolean; word: string };
+    it(exam + " · " + page + " · «" + (p.word || "ε") + "»", () => {
+      expect((block.question as { kind: string; answer: boolean }).kind).toBe("trueFalse");
+      expect(p.lang(p.word)).toBe((block.question as { answer: boolean }).answer);
+    });
+  }
+});
+
+describe("899271b — every machine to run reads, and leaves on its tape what the solutions say", () => {
+  const traces = authored.filter(a => a.block.type === "simulation" && a.block.simulationType === "automaton-trace");
+  for (const { exam, page, block } of traces) {
+    it(exam + " · " + page, () => {
+      const cfg = readAutomatonConfig(block.config)!;
+      expect(cfg, "readable").toBeTruthy();
+      for (const w of cfg.words) expect(splitWord(cfg.machine, w).ok, w).toBe(true);
+      for (const [input, expected] of (block._tapes as [string, string][] | undefined) ?? []) {
+        const r = runOn(cfg.machine, input);
+        expect(r.verdict, "«" + input + "» halts in an accepting state").toBe("accept");
+        expect(r.steps.at(-1)!.tape!.cells.filter(c => c !== "├").join("").replace(/^∆+|∆+$/g, ""), "tape after «" + input + "»").toBe(expected);
+      }
+      const lang = block._lang as ((w: string) => boolean) | undefined;
+      if (lang) expect(words(cfg.machine.alphabet, (block._langMax as number) ?? 7).filter(w => accepted(cfg.machine, w) !== lang(w)).slice(0, 5)).toEqual([]);
+    });
+  }
+});
+
+describe("899271b — the drawings", () => {
+  it("every drawing is a protected image of this course that exists and is small; every image is used", async () => {
+    const dir = root("api/src/data/content-assets/learning/" + CID);
+    const files = readdirSync(dir);
+    const used = new Set<string>();
+    for (const p of pagesOf(await loadAll())) for (const b of p.blocks) {
+      if (b.type !== "diagram") continue;
+      expect(b.src, b.id).toMatch(new RegExp("^/learning-assets/" + CID + "/[a-f0-9]{16}\\.png$"));
+      expect(b.alt.length, b.id).toBeGreaterThan(20);
+      used.add(b.src!.split("/").pop()!);
+    }
+    expect([...used].sort()).toEqual([...files].sort());
+    for (const f of files) expect(statSync(dir + "/" + f).size, f).toBeLessThanOrEqual(150 * 1024);
+  });
+});

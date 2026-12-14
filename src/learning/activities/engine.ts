@@ -94,6 +94,10 @@ export type ActivityCheckResult = {
   nohalt?: { word: string };
   /** AUTO-A10 — a push-down / Turing machine that agreed with the reference on every word up to `length` (`words` tried). Not a proof. */
   agreesUpTo?: { length: number; words: number; skipped?: number };
+  /** BGB-A1 — a «صمّم الآلة» exercise in REVEAL mode: the reference machine (automaton-trace shape), sent after the server judged one. */
+  reveal?: { kind: string; machine?: Record<string, unknown> };
+  /** BGB-A1 — a right machine after the right one was shown: judged, never recorded. */
+  revealedBefore?: boolean;
 };
 /** What a server-judged simulation sends: a network lab's action list, or a «صمّم الآلة» machine (AUTO-A3). */
 export type ActivityCheckResponse =

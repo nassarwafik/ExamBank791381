@@ -2037,6 +2037,16 @@
       "reason": "BGB1 (docs/enterprise-bagrut-exam-books.md) — the same eighth course card «791381 حلول امتحانات بجروت» (791381b) in the library under the search panel; the page is one card taller, nothing else moves."
     },
     {
+      "page": "learning",
+      "viewport": "all",
+      "reason": "BGB-A1 (docs/enterprise-bagrut-exam-book-899271b.md) — the library lists a tenth available course, «899271 حلول امتحانات بجروت» (899271b — the automata track of the Bagrut exams of نموذج 899271: each question answered with an immediate right / wrong and the solution, a machine built and judged with the right machine shown after it, the owner's request), as its own card after «899371 حلول امتحانات بجروت», and the count chip counts one more book; the page is one card taller, nothing else on the page moves."
+    },
+    {
+      "page": "learning-search",
+      "viewport": "all",
+      "reason": "BGB-A1 (docs/enterprise-bagrut-exam-book-899271b.md) — the same tenth course card «899271 حلول امتحانات بجروت» (899271b) in the library under the search panel; the page is one card taller, nothing else moves."
+    },
+    {
       "page": "learning-search",
       "viewport": "all",
       "reason": "BGB2 (docs/enterprise-bagrut-exam-books.md) — the book «791381 حلول امتحانات بجروت» (791381b) gains eight more Bagrut exams (2019–2026), and fifteen of their question pages have «VLAN» in the title: the search for «VLAN» also lists them as one more course group of results; the result list is taller, nothing else on the page moves."

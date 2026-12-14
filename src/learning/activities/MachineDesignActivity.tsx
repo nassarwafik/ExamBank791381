@@ -6,6 +6,7 @@ import { counterexampleText, readMachineTask, type MachineTask } from "./machine
 import MachineBuilder from "./MachineBuilder";
 import { checkDraft, initialDraft, type LabDraft } from "../../studentTools/automataLab";
 import { copyDraft, useLabOpener } from "../../studentTools/automataLabHandoff";
+import RevealedMachine from "./RevealedMachine";
 import "./automatonDesign.css";
 
 /**
@@ -78,12 +79,12 @@ function Designer({ task, blockId, emit, check }: { task: MachineTask; blockId: 
         )}
       </div>
       {current?.kind === "error" && <p className="learning-autodesign-verdict is-error" role="alert">تعذّر التحقق الآن. آلتك لم تُعتبر خطأ — حاول مرة أخرى بعد قليل.</p>}
-      {result && <Verdict result={result} task={task} />}
+      {result && <Verdict result={result} task={task} ids={ids} />}
     </div>
   );
 }
 
-function Verdict({ result, task }: { result: ActivityCheckResult; task: MachineTask }) {
+function Verdict({ result, task, ids }: { result: ActivityCheckResult; task: MachineTask; ids: string }) {
   const fb = result.feedback ?? {};
   if (result.correct) {
     const a = result.agreesUpTo;
@@ -105,8 +106,10 @@ function Verdict({ result, task }: { result: ActivityCheckResult; task: MachineT
             <p className="learning-autodesign-help">هذا فحص بكل الكلمات حتى هذا الطول، وليس برهانًا على كل الكلمات.</p>
           </>
         )}
+        {result.revealedBefore && <p className="learning-autodesign-help">عُرضت الآلة الصحيحة لهذا التمرين من قبل، لذلك لا تُحسب له نقاط قوة.</p>}
         {fb.message && <p>{fb.message}</p>}
         {fb.explanation && <p className="learning-autodesign-explain">{fb.explanation}</p>}
+        <RevealedMachine reveal={result.reveal} ids={ids + "-rv"} correct />
       </div>
     );
   }
@@ -118,6 +121,9 @@ function Verdict({ result, task }: { result: ActivityCheckResult; task: MachineT
       {result.nohalt && <p>آلتك لم تتوقف على الكلمة <span dir="ltr">{shownWord(result.nohalt.word)}</span> (بعد ألف خطوة)، والنموذج يتوقف عليها.</p>}
       {fb.message && <p>{fb.message}</p>}
       {fb.hints && fb.hints.length > 0 && <ul className="learning-autodesign-hints">{fb.hints.map((h, i) => <li key={i}>{h}</li>)}</ul>}
+      {/* BGB-A1 — REVEAL: the server sent the right machine and its explanation with this verdict */}
+      {result.reveal && fb.explanation && <p className="learning-autodesign-explain">{fb.explanation}</p>}
+      <RevealedMachine reveal={result.reveal} ids={ids + "-rv"} correct={false} />
     </div>
   );
 }

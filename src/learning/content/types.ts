@@ -232,7 +232,9 @@ export interface ServerCheckMarker {
  * wrong one, a later right answer is judged but never recorded (server authority, learning-study.js `revealed`).
  * Allowed on multipleChoice / trueFalse and the structured kinds (wordBank / matching / ordering / classify) when the question
  * carries an answer key and an explanation. BGB1 (docs/enterprise-bagrut-exam-books.md) — also on shortInput: the reply then carries
- * the authored `answer` as written (the text to show), never the `accept` spellings.
+ * the authored `answer` as written (the text to show), never the `accept` spellings. BGB-A1 (owner decision 2026-12-14) — also on a
+ * «صمّم الآلة» exercise (automaton-design / machine-design) with an explanation: after the server judged the learner's machine, the reply
+ * carries the reference machine to draw. Never on any other simulation.
  */
 export interface RevealMarker {
   reveal?: true;
@@ -317,7 +319,7 @@ interface ActivityBlockBase extends BlockBase {
 /** Native interactive simulation (e.g. VLAN/subnet/CLI). `simulationType` is a trusted registry KEY, not a name.
  *  `studyEligible` / `serverCheck` apply only to a server-judged simulation: a network lab (`network-lab`, see NetworkLabConfig)
  *  or a «صمّم الآلة» exercise (`automaton-design`, see AutomatonDesignConfig). */
-export interface SimulationBlock extends ActivityBlockBase, StudyEligibilityOptOut, ServerCheckMarker {
+export interface SimulationBlock extends ActivityBlockBase, StudyEligibilityOptOut, ServerCheckMarker, RevealMarker {
   type: "simulation";
   /** Trusted registry key (e.g. "vlan"). Resolved by the registry to a repo component — never executed as code. */
   simulationType: string;

@@ -48,6 +48,12 @@ const NETWORKS: StudentToolsSpecV1 = {
 };
 
 /** courseId → the tools its book offers. */
+// الأتمتة — AUTO-A4: the automata lab first, with the course's four machines (shared by 899271b, BGB-A1)
+const AUTOMATA: StudentToolsSpecV1 = {
+  version: 1,
+  tools: [{ id: "automataLab", kinds: ["DFA", "NFA", "PDA", "TM"] }, { ...scratchPad }, { ...allBases, bases: [...allBases.bases] }, { ...calculator }]
+};
+
 export const COURSE_STUDENT_TOOLS: Readonly<Record<string, StudentToolsSpecV1>> = Object.freeze({
   // شبكات الاتصال and its summary sheets
   "791381": NETWORKS,
@@ -57,10 +63,7 @@ export const COURSE_STUDENT_TOOLS: Readonly<Record<string, StudentToolsSpecV1>> 
   // أسس علم الحاسوب
   "899371": CSHARP_BASICS,
   // الأتمتة — AUTO-A4: the automata lab first, with the course's four machines
-  "899271": {
-    version: 1,
-    tools: [{ id: "automataLab", kinds: ["DFA", "NFA", "PDA", "TM"] }, { ...scratchPad }, { ...allBases, bases: [...allBases.bases] }, { ...calculator }]
-  },
+  "899271": AUTOMATA,
   // مبنى المعطيات — RT1 (owner request 2026-12-02): «محرّر زمن التشغيل» after the C# editor (the chapter «تحليل نجاعة الألغوريثمات»)
   "899271d": {
     version: 1,
@@ -79,7 +82,9 @@ export const COURSE_STUDENT_TOOLS: Readonly<Record<string, StudentToolsSpecV1>> 
     tools: [{ id: "sqlEditor" }, { id: "xmlEditor" }, { id: "webEditor" }, { id: "regexEditor" }, { ...diagramEditor }, { ...scratchPad }, { ...calculator }]
   },
   // BGB-C1 — «899371 حلول امتحانات بجروت»: the tools of 899371, the C# editor among them — «افتح في محرر C#» under every program
-  "899371b": CSHARP_BASICS
+  "899371b": CSHARP_BASICS,
+  // BGB-A1 — «899271 حلول امتحانات بجروت»: the same tools as الأتمتة, «مختبر الآلات» above all, to build and run a question's machine
+  "899271b": AUTOMATA
 });
 
 /** The book's tools, or undefined (an own property only: "toString" is not a course). */
