@@ -39,16 +39,17 @@ const AUTOMATA = {
     version: 1,
     tools: [{ id: "automataLab", kinds: ["DFA", "NFA", "PDA", "TM"] }, { ...scratchPad }, { ...allBases, bases: [...allBases.bases] }, { ...calculator }]
 };
+const DATA_STRUCTURES = {
+    version: 1,
+    tools: [{ ...calculator }, { ...allBases, bases: [...allBases.bases] }, { id: "bitwiseCalculator", width: 32 }, { ...scratchPad }, { ...csharpEditor }, { id: "runtimeEditor" }, { ...diagramEditor }]
+};
 exports.COURSE_STUDENT_TOOLS = Object.freeze({
     "791381": NETWORKS,
     "791381s": NETWORKS,
     "791381b": NETWORKS,
     "899371": CSHARP_BASICS,
     "899271": AUTOMATA,
-    "899271d": {
-        version: 1,
-        tools: [{ ...calculator }, { ...allBases, bases: [...allBases.bases] }, { id: "bitwiseCalculator", width: 32 }, { ...scratchPad }, { ...csharpEditor }, { id: "runtimeEditor" }, { ...diagramEditor }]
-    },
+    "899271d": DATA_STRUCTURES,
     "791283": {
         version: 1,
         tools: [{ id: "unitConverter", categories: ["data"] }, { ...allBases, bases: [...allBases.bases] }, { ...calculator }, { ...scratchPad }, { id: "networkLab" }, { ...diagramEditor }]
@@ -58,7 +59,8 @@ exports.COURSE_STUDENT_TOOLS = Object.freeze({
         tools: [{ id: "sqlEditor" }, { id: "xmlEditor" }, { id: "webEditor" }, { id: "regexEditor" }, { ...diagramEditor }, { ...scratchPad }, { ...calculator }]
     },
     "899371b": CSHARP_BASICS,
-    "899271b": AUTOMATA
+    "899271b": AUTOMATA,
+    "9899271": DATA_STRUCTURES
 });
 function courseStudentTools(courseId) {
     return Object.prototype.hasOwnProperty.call(exports.COURSE_STUDENT_TOOLS, courseId) ? exports.COURSE_STUDENT_TOOLS[courseId] : undefined;

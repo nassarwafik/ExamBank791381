@@ -54,6 +54,13 @@ const AUTOMATA: StudentToolsSpecV1 = {
   tools: [{ id: "automataLab", kinds: ["DFA", "NFA", "PDA", "TM"] }, { ...scratchPad }, { ...allBases, bases: [...allBases.bases] }, { ...calculator }]
 };
 
+// مبنى المعطيات — RT1 (owner request 2026-12-02): «محرّر زمن التشغيل» after the C# editor (the chapter «تحليل نجاعة الألغوريثمات»);
+// BGB-D1: shared by its Bagrut book 9899271
+const DATA_STRUCTURES: StudentToolsSpecV1 = {
+  version: 1,
+  tools: [{ ...calculator }, { ...allBases, bases: [...allBases.bases] }, { id: "bitwiseCalculator", width: 32 }, { ...scratchPad }, { ...csharpEditor }, { id: "runtimeEditor" }, { ...diagramEditor }]
+};
+
 export const COURSE_STUDENT_TOOLS: Readonly<Record<string, StudentToolsSpecV1>> = Object.freeze({
   // شبكات الاتصال and its summary sheets
   "791381": NETWORKS,
@@ -65,10 +72,7 @@ export const COURSE_STUDENT_TOOLS: Readonly<Record<string, StudentToolsSpecV1>> 
   // الأتمتة — AUTO-A4: the automata lab first, with the course's four machines
   "899271": AUTOMATA,
   // مبنى المعطيات — RT1 (owner request 2026-12-02): «محرّر زمن التشغيل» after the C# editor (the chapter «تحليل نجاعة الألغوريثمات»)
-  "899271d": {
-    version: 1,
-    tools: [{ ...calculator }, { ...allBases, bases: [...allBases.bases] }, { id: "bitwiseCalculator", width: 32 }, { ...scratchPad }, { ...csharpEditor }, { id: "runtimeEditor" }, { ...diagramEditor }]
-  },
+  "899271d": DATA_STRUCTURES,
   // أنظمة محوسبة (HW-A2) — units of data (Bit / Byte / KB / MB) and the hexadecimal of a MAC address
   "791283": {
     version: 1,
@@ -84,7 +88,10 @@ export const COURSE_STUDENT_TOOLS: Readonly<Record<string, StudentToolsSpecV1>> 
   // BGB-C1 — «899371 حلول امتحانات بجروت»: the tools of 899371, the C# editor among them — «افتح في محرر C#» under every program
   "899371b": CSHARP_BASICS,
   // BGB-A1 — «899271 حلول امتحانات بجروت»: the same tools as الأتمتة, «مختبر الآلات» above all, to build and run a question's machine
-  "899271b": AUTOMATA
+  "899271b": AUTOMATA,
+  // BGB-D1 — «9899271 امتحانات بجروت مبنى المعطيات»: the tools of مبنى المعطيات (899271d) — the same set: the C# editor that runs
+  // (with the book's classes, course-library.js) offers «افتح في محرر C#» under every worked program
+  "9899271": DATA_STRUCTURES
 });
 
 /** The book's tools, or undefined (an own property only: "toString" is not a course). */
