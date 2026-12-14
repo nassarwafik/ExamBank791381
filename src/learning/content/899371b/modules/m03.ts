@@ -2055,17 +2055,17 @@ const m03: ContentModule = {
               "id": "m03-l03-p02-b18",
               "type": "callout",
               "kind": "tip",
-              "title": "ملاحظة للمعلم",
+              "title": "انتبه: ما اعتمدناه في الحل",
               "spans": [
                 {
-                  "text": "في الامتحان أسماء صفات الفئة "
+                  "text": "في الامتحان اسما صفتين في الفئة "
                 },
                 {
                   "text": "Parking",
                   "dir": "ltr"
                 },
                 {
-                  "text": " هي "
+                  "text": " هما "
                 },
                 {
                   "text": "in",
@@ -2079,7 +2079,7 @@ const m03: ContentModule = {
                   "dir": "ltr"
                 },
                 {
-                  "text": "، وهما كلمتان محجوزتان في C# (في Java لا مشكلة). اخترنا في الحل "
+                  "text": ". في C# هاتان كلمتان محجوزتان، فلا يمكن أن تكونا اسمَي متغيّرين. لذلك سمّيناهما في الحل "
                 },
                 {
                   "text": "inTime",
@@ -2093,7 +2093,7 @@ const m03: ContentModule = {
                   "dir": "ltr"
                 },
                 {
-                  "text": " مع "
+                  "text": "، والعمليّتين "
                 },
                 {
                   "text": "GetIn",
@@ -2107,7 +2107,7 @@ const m03: ContentModule = {
                   "dir": "ltr"
                 },
                 {
-                  "text": ". يُفترض أنّ المصحّح لا يخصم على ذلك."
+                  "text": "."
                 }
               ],
               "origin": "teacher-enrichment"
