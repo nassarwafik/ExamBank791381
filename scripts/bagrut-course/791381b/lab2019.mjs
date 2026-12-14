@@ -1,4 +1,4 @@
-// BGB3 — «جرّب في المختبر» for the summer 2019 exam (docs/enterprise-bagrut-exam-books.md §11): the networks of السؤال 6 أ، 6 د،
+// BGB3 — «جرّب في المختبر» for the summer 2019 exam (docs/enterprise-bagrut-exam-books.md §12): the networks of السؤال 6 أ، 6 د،
 // 7 أ، 7 ج and 7 د, rebuilt at the exam's own addresses. The router ports are the lab's (g0/0, g0/1) like the exam's Gig 0/0 and
 // Gig 0/1; the intro says what stands in for the drawing (a switch for Hub0, a computer for «the rest of the network»).
 import { BUILD, dev, cable, net, routerCli, switchCli, ip, ENTER, iface, linkGoal, reachGoal, labReach, labRoute, check } from "../netbuild.mjs";

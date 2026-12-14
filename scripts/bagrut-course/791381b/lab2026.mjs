@@ -1,4 +1,4 @@
-// BGB3 — «جرّب في المختبر» for the summer 2026 exam (docs/enterprise-bagrut-exam-books.md §11): the networks of السؤال 25 ز،
+// BGB3 — «جرّب في المختبر» for the summer 2026 exam (docs/enterprise-bagrut-exam-books.md §12): the networks of السؤال 25 ز،
 // 25 ي and 25 ي أ, rebuilt at the exam's own addresses. The router ports are the lab's (g0/0, g0/1, g0/2) where the exam prints Fa0/0
 // or Fa1/0, and the builder names the devices by creation order (R1, PC1 …), so the exam's R0 / PC0 get the builder's names; each intro
 // says so.

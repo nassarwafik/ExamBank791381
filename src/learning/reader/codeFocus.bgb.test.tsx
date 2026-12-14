@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// BGB-A11Y (docs/enterprise-bagrut-exam-books.md §10) — found by the full browser check of the 791381b book (axe
+// BGB-A11Y (docs/enterprise-bagrut-exam-books.md §11) — found by the full browser check of the 791381b book (axe
 // `scrollable-region-focusable` on 58 pages at 390 px): a network command listing (cli / config / text) wider than a phone scrolls
 // sideways inside its wrapper, and a keyboard user could not reach that scroll. The wrapper is now focusable, a named region, like a
 // book table (P8) and the C# code panel — and the code inside it is unchanged (same <pre>/<code>, exact text, ltr).

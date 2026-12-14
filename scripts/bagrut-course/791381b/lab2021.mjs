@@ -1,4 +1,4 @@
-// BGB3 — «جرّب في المختبر» for the summer 2021 exam (docs/enterprise-bagrut-exam-books.md §11): the router Talmid's DHCP pool of
+// BGB3 — «جرّب في المختبر» for the summer 2021 exam (docs/enterprise-bagrut-exam-books.md §12): the router Talmid's DHCP pool of
 // السؤال 4 هـ, R4's two static routes of 6 د, R1's OSPF process 200 of 6 و and the standard access list of 7 أ, each rebuilt at the
 // exam's own addresses. Where the exam draws no network (6 د, 6 و, 7 أ), the intro says which routers and computers stand in for it.
 // The router ports are the lab's (g0/0, g0/1, g0/2).

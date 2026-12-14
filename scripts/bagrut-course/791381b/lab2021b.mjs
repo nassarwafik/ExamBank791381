@@ -1,4 +1,4 @@
-// BGB3 — «جرّب في المختبر» for the summer 2021 «موعد العاجزين» exam (docs/enterprise-bagrut-exam-books.md §11): السؤال 7 أ (a PC in
+// BGB3 — «جرّب في المختبر» for the summer 2021 «موعد العاجزين» exam (docs/enterprise-bagrut-exam-books.md §12): السؤال 7 أ (a PC in
 // 192.168.10.24/29), 7 ج (ip route), 7 د (port security on SW2) and 7 هـ – و (the passwords of SW1), rebuilt at the exam's own
 // addresses and names. The router ports are the lab's (g0/0, g0/1); where the exam draws nothing (7 أ, 7 ج), the intro gives a small
 // network that stands in for it.

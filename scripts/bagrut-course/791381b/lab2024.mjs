@@ -1,4 +1,4 @@
-// BGB3 — «جرّب في المختبر» for the summer 2024 exam (docs/enterprise-bagrut-exam-books.md §11): the networks of السؤال 26 ي أ،
+// BGB3 — «جرّب في المختبر» for the summer 2024 exam (docs/enterprise-bagrut-exam-books.md §12): the networks of السؤال 26 ي أ،
 // 26 ي ب–ي د and 26 ط ز, rebuilt at the exam's own addresses. The router ports are the lab's (g0/0, g0/1, s0/0/0) where the exam
 // prints Fa0/0; the intro says so.
 import { BUILD, dev, cable, net, routerCli, switchCli, ip, ENTER, iface, linkGoal, reachGoal, labReach, labRoute, check } from "../netbuild.mjs";

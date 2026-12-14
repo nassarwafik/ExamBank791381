@@ -3,7 +3,7 @@ import type { CodeBlock } from "../content/types";
 import type { CodeRunTarget } from "./CSharpCodePanel";
 
 // The Reader's `code` block. The established languages (cli / text / config) keep their exact code markup (<pre><code dir=ltr>); since
-// BGB-A11Y (docs/enterprise-bagrut-exam-books.md §10) the wrapper that scrolls a listing wider than a phone is focusable and a named
+// BGB-A11Y (docs/enterprise-bagrut-exam-books.md §11) the wrapper that scrolls a listing wider than a phone is focusable and a named
 // region (axe scrollable-region-focusable), like a book table and the C# panel below. A C# block (899371 P1,
 // docs/enterprise-899371-learning-plan.md §13) is a program panel (CSharpCodePanel.tsx: highlighting, line numbers, «نسخ الكود»),
 // loaded lazily; until it arrives the same code is shown as plain text, so the book's code is never missing from the page.

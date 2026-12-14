@@ -1,4 +1,4 @@
-// BGB3 — «جرّب في المختبر» for the summer 2020 exam (docs/enterprise-bagrut-exam-books.md §11): the networks of السؤال 5 أ (the Trunk
+// BGB3 — «جرّب في المختبر» for the summer 2020 exam (docs/enterprise-bagrut-exam-books.md §12): the networks of السؤال 5 أ (the Trunk
 // fault between SW1 and SW2), 7 أ (Port Security on SW2), 7 ب (the access list ALLOW-HTTP) and 7 د–هـ (the passwords of SW1), rebuilt
 // at the exam's own addresses where it gives them. The switch ports are the lab's (f0/1 …) where the exam prints Fa 0/1; the router
 // ports are the lab's g0/0 – g0/2; the intros say so.

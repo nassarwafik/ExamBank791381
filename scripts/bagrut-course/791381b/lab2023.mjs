@@ -1,4 +1,4 @@
-// BGB3 — «جرّب في المختبر» for the summer 2023 exam (docs/enterprise-bagrut-exam-books.md §11): السؤال 25 (ACL 20), السؤال 26
+// BGB3 — «جرّب في المختبر» for the summer 2023 exam (docs/enterprise-bagrut-exam-books.md §12): السؤال 25 (ACL 20), السؤال 26
 // (OSPF in area 0), السؤالان 29–30 (the students' sub-interface and their DHCP pool) and السؤال 32 (the VLAN database of SW1 and the
 // backup Trunk of SW2). Questions 25 and 26 print no drawing: their networks are small ones built around the exam's own addresses, and
 // the intro says so. The school network of 29–32 is rebuilt at the exam's addresses with the lab's port names (g0/1 where the exam

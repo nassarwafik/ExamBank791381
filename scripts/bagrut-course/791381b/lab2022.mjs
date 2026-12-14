@@ -1,4 +1,4 @@
-// BGB3 — «جرّب في المختبر» for the 2022 special-sitting exam (docs/enterprise-bagrut-exam-books.md §11): the networks of السؤال
+// BGB3 — «جرّب في المختبر» for the 2022 special-sitting exam (docs/enterprise-bagrut-exam-books.md §12): the networks of السؤال
 // 26 + 27 and 28 (topology 2) and السؤال 30 (the company XYZ), rebuilt at the exam's own addresses. The router ports are the lab's
 // (g0/0, g0/1) where the exam prints Fa0/0, Gig6/0 and Gig7/0; the intro says so.
 import { BUILD, dev, cable, net, routerCli, ip, ENTER, iface, linkGoal, labReach, labRoute } from "../netbuild.mjs";

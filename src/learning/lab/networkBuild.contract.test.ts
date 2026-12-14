@@ -46,7 +46,7 @@ describe("every authored «ابنِ الشبكة» exercise is valid and proven 
       "m37-l01-p01-build-trunk", "m37-l01-p02-build-native", "m37-l01-p03-build-vtp", "m37-l02-p01-build-portsec", "m37-l02-p02-build-passwords", "m37-l03-p01-build-dhcp-server", "m37-l03-p02-build-dmz",
       // 791381s m38: seven more LAB-mode exercises (a three-router WAN, network-wide ACLs, static NAT, IPv6 static routing)
       "m38-l01-p01-build-static3", "m38-l01-p02-build-ospf3", "m38-l01-p03-build-eigrp3", "m38-l02-p01-build-acl-one-network", "m38-l02-p02-build-acl-no-web", "m38-l03-p01-build-static-nat", "m38-l03-p02-build-ipv6-static",
-      // 791381b BGB3 (docs/enterprise-bagrut-exam-books.md §11): 34 «جرّب في المختبر» exercises beside the exam questions, nine exams
+      // 791381b BGB3 (docs/enterprise-bagrut-exam-books.md §12): 34 «جرّب في المختبر» exercises beside the exam questions, nine exams
       // newest first (generated block ids)
       "m03-l03-p08-b09", "m03-l03-p11-b13", "m03-l03-p12-b08", "m02-l03-p02-b05", "m02-l03-p08-b06", "m02-l03-p11-b06", "m02-l03-p12-b06",
       "m01-l03-p12-b07", "m01-l03-p15-b06", "m01-l03-p17-b10", "m04-l04-p01-b07", "m04-l04-p02-b03", "m04-l04-p06-b08", "m04-l04-p08-b14",

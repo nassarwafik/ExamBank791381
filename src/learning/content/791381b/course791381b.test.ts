@@ -140,7 +140,7 @@ describe("791381b — the bodies", () => {
   });
 });
 
-// BGB3 (docs/enterprise-bagrut-exam-books.md §11): «جرّب في المختبر» — a build-the-network exercise after the answer of a question
+// BGB3 (docs/enterprise-bagrut-exam-books.md §12): «جرّب في المختبر» — a build-the-network exercise after the answer of a question
 // whose network the student can rebuild at the exam's own addresses. Every exercise is proven by the real judge in
 // src/learning/lab/networkBuild.contract.test.ts (empty → no goal, solution → every goal); here, the place of each one, and the
 // near-miss networks: each reaches every goal but exactly the ones it should miss, so every goal tests what its label says.

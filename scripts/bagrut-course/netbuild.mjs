@@ -1,4 +1,4 @@
-// BGB3 (docs/enterprise-bagrut-exam-books.md §11) — «جرّب في المختبر»: a build-the-network exercise beside an exam question.
+// BGB3 (docs/enterprise-bagrut-exam-books.md §12) — «جرّب في المختبر»: a build-the-network exercise beside an exam question.
 //
 // The student rebuilds the exam's network in the book's network lab, at the exam's own addresses, types the commands the question asks
 // for, and «تحقّق من شبكتي» sends the network to the server, which replays it with the lab's own engine and marks every goal ✓ / ✕

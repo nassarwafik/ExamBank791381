@@ -2040,6 +2040,16 @@
       "page": "learning-search",
       "viewport": "all",
       "reason": "BGB2 (docs/enterprise-bagrut-exam-books.md) — the book «791381 حلول امتحانات بجروت» (791381b) gains eight more Bagrut exams (2019–2026), and fifteen of their question pages have «VLAN» in the title: the search for «VLAN» also lists them as one more course group of results; the result list is taller, nothing else on the page moves."
+    },
+    {
+      "page": "learning",
+      "viewport": "all",
+      "reason": "BGB-C1 (docs/enterprise-bagrut-exam-books.md §10) — the library lists a ninth available course, «899371 حلول امتحانات بجروت» (899371b — Bagrut exam solutions for C# programming: immediate right / wrong checks and a worked program per question to try in the C# editor, the owner's request), as its own card after «791381 حلول امتحانات بجروت», and the count chip reads «9 كتب متاحة»; the page is one card taller, nothing else on the page moves."
+    },
+    {
+      "page": "learning-search",
+      "viewport": "all",
+      "reason": "BGB-C1 (docs/enterprise-bagrut-exam-books.md §10) — the same ninth course card «899371 حلول امتحانات بجروت» (899371b) in the library under the search panel; the page is one card taller, nothing else moves."
     }
   ]
 }

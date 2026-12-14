@@ -1,4 +1,4 @@
-// BGB3 — «جرّب في المختبر» for the summer 2025 exam (docs/enterprise-bagrut-exam-books.md §11): the trunk of السؤال 23 أ, and the
+// BGB3 — «جرّب في المختبر» for the summer 2025 exam (docs/enterprise-bagrut-exam-books.md §12): the trunk of السؤال 23 أ, and the
 // networks of 23 ز (ACL 60), 23 ي (a static route by exit interface) and 23 ي أ (OSPF in Router0), rebuilt at the exam's own addresses.
 // The builder names devices by creation order (r1 → R1), so the exam's Router0 / Router1 / Router4 are R1 / R2 here; the intros say
 // which is which. The router ports are the lab's (g0/0 – g0/3, s0/0/0) where the exam prints Fa0/0, Fa4/0 …; the intros say so too.
