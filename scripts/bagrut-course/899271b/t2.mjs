@@ -3,7 +3,7 @@
 // A MOCK exam by GOOL בגרויות and GuyAI (not a Bagrut exam), in Hebrew: its words are TRANSLATED to Arabic for this book (owner decisions
 // 2026-12-14) and stay origin "book" (sourced to the PDF page); the drawing has no word. Every answer and worked solution was written for
 // this book (origin "teacher-enrichment"). Track «מודלים חישוביים» only: the questions 7–9, pages 7–10.
-import { STEM, FIG, FORMULA, TABLE, MC, TF, NOTE, Q, BUILD_FA, BUILD_MACHINE, WORD_IN, dfa, tm } from "../dsl.mjs";
+import { STEM, FIG, FORMULA, TABLE, MC, TF, NOTE, TEACHER, Q, BUILD_FA, BUILD_MACHINE, WORD_IN, dfa, tm } from "../dsl.mjs";
 
 // ── the languages and machines of this exam ────────────────────────────────────────────────────────────────────────────────
 const L7B = w => { const m = /^(a+)(b+)(c+)$/.exec(w); return !!m && (m[1].length === 1 || (m[2].length + m[3].length) % 2 === 0); };
@@ -183,7 +183,7 @@ export default {
               فحص: في 111111111 الباقي 0، وبعد ثلاث دورات شطب النتيجة \`$111$\`. وفي 11111111 الباقي 2، والنتيجة \`$11$\`.`,
             hints: ["أوّلًا: اعرف الباقي بالمرور على العدد بثلاث حالات.", "إذا كان الباقي 0: كل ثلاث آحاد تشطبها تعطي 1 واحدة في الجواب."],
           }),
-          NOTE("ملاحظة للمعلم", "الخادم يفحص آلة الطالب على الأعداد من 1 حتى 10 (الأبجديّة رمز واحد). الكلمة الفارغة ليست مدخلًا (العدد أكبر من 0)، والآلة المرجعيّة ترفضها، فلا يُحكم عليها."),
+          TEACHER("الخادم يفحص آلة الطالب على الأعداد من 1 حتى 10 (الأبجديّة رمز واحد). الكلمة الفارغة ليست مدخلًا (العدد أكبر من 0)، والآلة المرجعيّة ترفضها، فلا يُحكم عليها."),
         ]),
       ],
     },

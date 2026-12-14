@@ -58,6 +58,9 @@ export function buildCourse({ COURSE, UNITS }) {
           // hold a function, e.g. a language's membership test, which a deep clone refuses).
           const merged = [...p.blocks];
           // Review Fix 5 — a note aimed at an answer (`to`, the start of its prompt) joins that answer, before or after it on the page
+          // TN1 — or the worked solution of a design activity the server checks (`reveal`: its explanation is the server's, sent only
+          // after a check), so a note about a machine to build is never a callout beside it
+          const explained = x => !!x && (x.type === "practice" || (x.type === "simulation" && x.reveal === true && typeof x.config?.feedback?.explanation === "string"));
           merged.forEach((b, bi) => {
             if (!b || b._teacher === undefined) return;
             for (const note of b._teacher) {
@@ -66,13 +69,15 @@ export function buildCourse({ COURSE, UNITS }) {
                 const hits = merged.flatMap((x, xi) => (x && x.type === "practice" && x.question.prompt.startsWith(note.to) ? [xi] : []));
                 if (hits.length !== 1) throw new Error("a teacher note aims at " + hits.length + " answers («" + note.to + "»): " + p.title);
                 at = hits[0];
-              } else at = merged.slice(0, bi).findLastIndex(x => x && x.type === "practice");
+              } else at = merged.slice(0, bi).findLastIndex(explained);
               if (at < 0) throw new Error("a teacher note follows no practice block: " + p.title);
-              const q = merged[at].question, fb = q.feedback;
-              merged[at] = { ...merged[at], question: { ...q, feedback: { ...fb, explanation: fb.explanation + "\n\nملاحظة للمعلم: " + plain(note.md) } } };
+              const add = fb => ({ ...fb, explanation: fb.explanation + "\n\nملاحظة للمعلم: " + plain(note.md) });
+              const t = merged[at];
+              merged[at] = t.type === "practice" ? { ...t, question: { ...t.question, feedback: add(t.question.feedback) } } : { ...t, config: { ...t.config, feedback: add(t.config.feedback) } };
             }
           });
-          const blocks = merged.map(b => (b && b._teacher !== undefined ? null : b)).map((b, bi) => {
+          // TN1 — a page block that also carries a note (`TEACHER_TOO`) keeps its slot; a note of its own (`TEACHER`) leaves its number empty
+          const blocks = merged.map(b => (b && b._teacher !== undefined && b.type === undefined ? null : b)).map((b, bi) => {
             if (b === null) return null;
             const id = pid + "-b" + pad(bi + 1);
             if (b._fig) {

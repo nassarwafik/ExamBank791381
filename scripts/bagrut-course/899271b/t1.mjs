@@ -4,7 +4,7 @@
 // בגרויות and GuyAI, in Hebrew. The exam's words are TRANSLATED to Arabic for this book (owner: «أي امتحان باللغة العبرية ترجمه للعربية»)
 // and stay origin "book" (sourced to the PDF page); the drawing keeps its two Hebrew words, translated beside it. Every answer and worked
 // solution was written for this book (origin "teacher-enrichment"). Track «מודלים חישוביים» only: the questions 7–9, pages 9–11.
-import { STEM, FIG, FORMULA, TABLE, TF, INPUT, NOTE, Q, BUILD_FA, BUILD_MACHINE, WORD_IN, dfa, pda } from "../dsl.mjs";
+import { STEM, FIG, FORMULA, TABLE, TF, INPUT, NOTE, TEACHER_TOO, Q, BUILD_FA, BUILD_MACHINE, WORD_IN, dfa, pda } from "../dsl.mjs";
 
 // ── the languages and machines of this exam ────────────────────────────────────────────────────────────────────────────────
 const odd = (w, letters) => [...w].filter(c => letters.includes(c)).length % 2 === 1;
@@ -179,7 +179,7 @@ export default {
               فحص: aabbcc ← S ثم A، b تسحب A، b تسحب S، c وc: q3 مقبولة. abbc ← S، b وb بلا تغيير، c تسحب S: q8 مقبولة.`,
             hints: ["لماذا تكفي a لتحديد عدد الـ b أو الـ c؟ m = n أو k = n.", "بعد عدد زوجيّ من a يجب أن تسحب b، وبعد عدد فرديّ يجب أن تسحب c."],
           }),
-          NOTE("ملاحظة للمعلم", "في محرّر الكتاب كل انتقال يُكتب لرمز قمّة واحد: الانتقالات 6 و7 و8 («بلا تغيير» مع أيّ رمز في القمّة) هي سهمان لكل منها (S وA). الآلة الصحيحة تظهر بعد الفحص مع كل الانتقالات المرقّمة."),
+          TEACHER_TOO(NOTE("ملاحظة عن محرّر الكتاب", "في محرّر الكتاب كل انتقال يُكتب لرمز قمّة واحد: انتقال مرسوم لأكثر من رمز في القمّة يُبنى سهمًا لكل رمز."), "الانتقالات 6 و7 و8 («بلا تغيير» مع أيّ رمز في القمّة) هي سهمان لكل منها (S وA). الآلة الصحيحة تظهر بعد الفحص مع كل الانتقالات المرقّمة."),
         ]),
       ],
     },

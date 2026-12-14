@@ -84,6 +84,9 @@ export const TEACHER = (md, to) => {
 };
 /** Review Fix 5 — several notes at one place in the page (one block number), each aimed at its answer: [[to, md], …]. */
 export const TEACHERS = (...notes) => ({ _teacher: notes.map(([to, md]) => TEACHER(md, to)._teacher[0]) });
+/** TN1 — a block of the page (e.g. a NOTE about the exam's text, which the student needs) that ALSO carries a TEACHER note for the
+ *  answer before it (or the one `to` names): the block keeps its slot and its id, the note joins that answer's worked solution. */
+export const TEACHER_TOO = (block, md, to) => ({ ...block, _teacher: TEACHER(md, to)._teacher });
 /** A note of the solver beside the exam (never the exam's words): a «tip» callout. */
 export const NOTE = (title, md) => enr({ type: "callout", kind: "tip", title: plain(title), spans: spans(md) });
 
