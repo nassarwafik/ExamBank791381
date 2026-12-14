@@ -8,6 +8,20 @@ const scratchPad = { id: "scratchPad", drawing: true };
 const allBases = { id: "baseConverter", bases: [2, 8, 10, 16], showSteps: true };
 const csharpEditor = { id: "csharpEditor", allowRun: true };
 const diagramEditor = { id: "diagramEditor" };
+const CSHARP_BASICS = {
+    version: 1,
+    tools: [
+        { ...allBases, bases: [...allBases.bases] },
+        { id: "asciiTable", range: "full" },
+        { id: "truthTable", maxVariables: 6 },
+        { id: "bitwiseCalculator", width: 8 },
+        { id: "unitConverter", categories: ["data", "dataRate"] },
+        { ...calculator },
+        { ...scratchPad },
+        { ...csharpEditor },
+        { ...diagramEditor }
+    ]
+};
 const NETWORKS = {
     version: 1,
     tools: [
@@ -25,20 +39,7 @@ exports.COURSE_STUDENT_TOOLS = Object.freeze({
     "791381": NETWORKS,
     "791381s": NETWORKS,
     "791381b": NETWORKS,
-    "899371": {
-        version: 1,
-        tools: [
-            { ...allBases, bases: [...allBases.bases] },
-            { id: "asciiTable", range: "full" },
-            { id: "truthTable", maxVariables: 6 },
-            { id: "bitwiseCalculator", width: 8 },
-            { id: "unitConverter", categories: ["data", "dataRate"] },
-            { ...calculator },
-            { ...scratchPad },
-            { ...csharpEditor },
-            { ...diagramEditor }
-        ]
-    },
+    "899371": CSHARP_BASICS,
     "899271": {
         version: 1,
         tools: [{ id: "automataLab", kinds: ["DFA", "NFA", "PDA", "TM"] }, { ...scratchPad }, { ...allBases, bases: [...allBases.bases] }, { ...calculator }]
@@ -54,7 +55,8 @@ exports.COURSE_STUDENT_TOOLS = Object.freeze({
     "883589w": {
         version: 1,
         tools: [{ id: "sqlEditor" }, { id: "xmlEditor" }, { id: "webEditor" }, { id: "regexEditor" }, { ...diagramEditor }, { ...scratchPad }, { ...calculator }]
-    }
+    },
+    "899371b": CSHARP_BASICS
 });
 function courseStudentTools(courseId) {
     return Object.prototype.hasOwnProperty.call(exports.COURSE_STUDENT_TOOLS, courseId) ? exports.COURSE_STUDENT_TOOLS[courseId] : undefined;
