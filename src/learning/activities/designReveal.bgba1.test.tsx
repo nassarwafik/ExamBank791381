@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// BGB-A1 (docs/enterprise-bagrut-exam-books.md §10) — «صمّم الآلة» in REVEAL mode, in the learner's view:
+// BGB-A1 (docs/enterprise-bagrut-exam-books.md §11) — «صمّم الآلة» in REVEAL mode, in the learner's view:
 //   • before any check nothing of the answer is on the page (the served block holds the task only — the reveal flag stays on it);
 //   • a wrong machine: the separating word as before, then the solution and «الآلة الصحيحة», drawn and listed arrow by arrow;
 //   • a right machine: «آلتك صحيحة» with the suggested machine beside it; a right machine after a reveal says it earns nothing;

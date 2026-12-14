@@ -1,4 +1,4 @@
-// BGB-A1 (docs/enterprise-bagrut-exam-books.md §10) — «899271 حلول امتحانات بجروت» is an independent course:
+// BGB-A1 (docs/enterprise-bagrut-exam-books.md §11) — «899271 حلول امتحانات بجروت» is an independent course:
 //   • identity — the catalog card, every id prefixed `899271b-`; the overview's sections equal the manifest's batches; the app's body list,
 //     the server registry and the committed page index agree; the automata tools of 899271 («مختبر الآلات»);
 //   • the committed files are exactly what scripts/build-bagrut-course.mjs produces from the authored exams (no hand edit);

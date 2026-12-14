@@ -243,6 +243,9 @@ describe("learning-materials-catalog — teacher catalog endpoint", () => {
     ] }, { courseId: "791381b", title: "791381 حلول امتحانات بجروت", subject: "أنظمة محوسبة", modules: [
       // BGB1: «791381 حلول امتحانات بجروت», generated with its content (its exact list is pinned by course791381b.test.ts)
       ...listLearningModules("791381b"),
+    ] }, { courseId: "899371b", title: "899371 حلول امتحانات بجروت", subject: "علم الحاسوب", modules: [
+      // BGB-C1: «899371 حلول امتحانات بجروت», generated with its content (its exact list is pinned by course899371b.test.ts)
+      ...listLearningModules("899371b"),
     ] }, { courseId: "899271b", title: "899271 حلول امتحانات بجروت", subject: "علم الحاسوب", modules: [
       // BGB-A1: «899271 حلول امتحانات بجروت», generated with its content (its exact list is pinned by course899271b.test.ts)
       ...listLearningModules("899271b"),

@@ -26,8 +26,9 @@ export const STEM = md => book({ type: "text", spans: spans(md) });
 export const FIG = (sha, alt) => ({ _fig: sha, ...book({ type: "diagram", alt: plain(alt) }) });
 /** A listing printed in the exam (router commands, an output): left-to-right, untouched. */
 export const LISTING = code => book({ type: "code", language: "cli", dir: "ltr", code: dedent(code) });
-/** A table printed in the exam (`ltr`: the indexes of its left-to-right columns). */
-export const TABLE = (headers, rows, opts = {}) => book({
+/** A table printed in the exam (`ltr`: the indexes of its left-to-right columns). BGB-C1: `solver: true` — a table the solver adds
+ *  (an example to trace), origin "teacher-enrichment". */
+export const TABLE = (headers, rows, opts = {}) => (opts.solver ? enr : book)({
   type: "table", headers: headers.map(plain), rows: rows.map(r => r.map(plain)),
   ...(opts.ltr ? { columnDirs: headers.map((_, i) => (opts.ltr.includes(i) ? "ltr" : "rtl")) } : {}),
 });
@@ -71,6 +72,25 @@ export const INPUT = (prompt, answer, why, accept = []) => {
 };
 /** A note of the solver beside the exam (never the exam's words): a «tip» callout. */
 export const NOTE = (title, md) => enr({ type: "callout", kind: "tip", title: plain(title), spans: spans(md) });
+
+// ── BGB-C1: the programming books (899371b) ─────────────────────────────────────────────────────────────────────────────
+// A C# block of the course is a program panel in the Reader (highlighting, line numbers, «نسخ الكود») and, while the book's tool bar
+// offers the C# editor that runs, «افتح في محرر C#» — the student tries the program in the editor on the same page.
+/** A C# listing printed in the exam (a piece of program to trace), as printed. */
+export const CS = code => book({ type: "code", language: "csharp", dir: "ltr", code: dedent(code) });
+/** A heading the solver adds above the worked program («الحل المقترح»). */
+export const HEAD = text => enr({ type: "heading", level: 3, text: plain(text) });
+/**
+ * The worked solution of a writing question: a WHOLE program (its methods / classes and a `Main` that runs them on the exam's own
+ * example), so «افتح في محرر C#» opens a program that runs as it is. `expect` (authoring only, never in the content) is what the
+ * program prints — scripts/prove-bagrut-csharp.mjs compiles and runs every such program and compares; `random: true` for a program
+ * whose output is random (it is only compiled and run). A written program has no automatic check: the exam's own answers to check
+ * (what is printed, a value, how many times) are MC / TF / INPUT beside it.
+ */
+export const SOLUTION = (code, expect, opts = {}) => {
+  if (typeof expect !== "string" && !opts.random) throw new Error("BGB-C1: a worked program states what it prints (or random: true)");
+  return { _expect: opts.random ? null : expect, ...(opts.stdin ? { _stdin: opts.stdin } : {}), ...enr({ type: "code", language: "csharp", dir: "ltr", code: dedent(code) }) };
+};
 
 // ── BGB-A1 (899271b, الأتمتة): the machines ───────────────────────────────────────────────────────────────────────────
 // A question «ابنوا / أكمِلوا الآلة» is answered in the book's own «صمّم الآلة» exercise (AUTO-A3 for a finite automaton, AUTO-A10 for a

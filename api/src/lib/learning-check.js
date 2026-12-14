@@ -180,7 +180,7 @@ function revealOf(key, response, shown) {
 }
 
 /**
- * BGB-A1 (docs/enterprise-bagrut-exam-books.md §10) — the right answer of a REVEAL «صمّم الآلة» exercise: the reference machine, whole,
+ * BGB-A1 (docs/enterprise-bagrut-exam-books.md §11) — the right answer of a REVEAL «صمّم الآلة» exercise: the reference machine, whole,
  * in the automaton-trace shape the book's reader draws (the kind and the input alphabet from the task's rules; ⏊ for a push-down
  * automaton; ∆, and ├ when the task has it, for a Turing machine). Only the judged machine's reply carries it — checkResponse reaches
  * here after the judge ran — and only for a response that sent a machine. A key whose reference is not a machine → null (nothing shown).

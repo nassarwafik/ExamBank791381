@@ -4,7 +4,7 @@ import { createMemoryContainer } from "./fixtures/memory-container.js";
 import { loadCheckIndex, findCheckActivity, checkResponse, revealOf } from "../src/lib/learning-check.js";
 import { studyDocName } from "../src/lib/learning-study.js";
 
-// BGB-A1 (docs/enterprise-bagrut-exam-books.md §10) — a «صمّم الآلة» exercise in REVEAL mode (owner decision 2026-12-14: «يبني الطالب
+// BGB-A1 (docs/enterprise-bagrut-exam-books.md §11) — a «صمّم الآلة» exercise in REVEAL mode (owner decision 2026-12-14: «يبني الطالب
 // الآلة ثم يرى الآلة الصحيحة والشرح»), over the REAL generated indexes of «899271 حلول امتحانات بجروت» (summer 2024) and the in-memory
 // container:
 //   • the judge is unchanged: a machine of the same language is right, a wrong one gets its shortest separating word / broken rule;

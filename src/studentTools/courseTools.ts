@@ -15,6 +15,22 @@ const csharpEditor = { id: "csharpEditor", allowRun: true } as const;
 // DG1 — the diagram editor, in the books whose projects draw diagrams (UML, ERD, DSD, DFD, topology)
 const diagramEditor = { id: "diagramEditor" } as const;
 
+// أسس علم الحاسوب (899371) — BGB-C1: the same set in its Bagrut solutions book 899371b
+const CSHARP_BASICS: StudentToolsSpecV1 = {
+  version: 1,
+  tools: [
+    { ...allBases, bases: [...allBases.bases] },
+    { id: "asciiTable", range: "full" },
+    { id: "truthTable", maxVariables: 6 },
+    { id: "bitwiseCalculator", width: 8 },
+    { id: "unitConverter", categories: ["data", "dataRate"] },
+    { ...calculator },
+    { ...scratchPad },
+    { ...csharpEditor },
+    { ...diagramEditor }
+  ]
+};
+
 const NETWORKS: StudentToolsSpecV1 = {
   version: 1,
   tools: [
@@ -45,20 +61,7 @@ export const COURSE_STUDENT_TOOLS: Readonly<Record<string, StudentToolsSpecV1>> 
   // BGB1 — «791381 حلول امتحانات بجروت»: the same tools, «مختبر الشبكات» above all, to try a question's network
   "791381b": NETWORKS,
   // أسس علم الحاسوب
-  "899371": {
-    version: 1,
-    tools: [
-      { ...allBases, bases: [...allBases.bases] },
-      { id: "asciiTable", range: "full" },
-      { id: "truthTable", maxVariables: 6 },
-      { id: "bitwiseCalculator", width: 8 },
-      { id: "unitConverter", categories: ["data", "dataRate"] },
-      { ...calculator },
-      { ...scratchPad },
-      { ...csharpEditor },
-      { ...diagramEditor }
-    ]
-  },
+  "899371": CSHARP_BASICS,
   // الأتمتة — AUTO-A4: the automata lab first, with the course's four machines
   "899271": AUTOMATA,
   // مبنى المعطيات — RT1 (owner request 2026-12-02): «محرّر زمن التشغيل» after the C# editor (the chapter «تحليل نجاعة الألغوريثمات»)
@@ -78,6 +81,8 @@ export const COURSE_STUDENT_TOOLS: Readonly<Record<string, StudentToolsSpecV1>> 
     version: 1,
     tools: [{ id: "sqlEditor" }, { id: "xmlEditor" }, { id: "webEditor" }, { id: "regexEditor" }, { ...diagramEditor }, { ...scratchPad }, { ...calculator }]
   },
+  // BGB-C1 — «899371 حلول امتحانات بجروت»: the tools of 899371, the C# editor among them — «افتح في محرر C#» under every program
+  "899371b": CSHARP_BASICS,
   // BGB-A1 — «899271 حلول امتحانات بجروت»: the same tools as الأتمتة, «مختبر الآلات» above all, to build and run a question's machine
   "899271b": AUTOMATA
 });

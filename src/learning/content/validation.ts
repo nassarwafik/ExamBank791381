@@ -343,7 +343,7 @@ function checkActivity(block: ActivityBlock, add: (c: ContentIssueCode, m: strin
 
 const DESIGN_CONFIG_KEYS = new Set(["task", "reference", "feedback"]);
 /**
- * BGB-A1 (docs/enterprise-bagrut-exam-books.md §10, owner decision 2026-12-14) — a «صمّم الآلة» exercise MAY be in REVEAL mode: the
+ * BGB-A1 (docs/enterprise-bagrut-exam-books.md §11, owner decision 2026-12-14) — a «صمّم الآلة» exercise MAY be in REVEAL mode: the
  * server judges the learner's machine as always, and then answers every judged machine with the reference machine and the worked
  * solution (api/src/lib/learning-check.js revealOf). Exactly `true`, and only with the explanation that is shown beside the machine.
  * Without the flag (every exercise of the course 899271) nothing changes: the reference is judged, never shown.

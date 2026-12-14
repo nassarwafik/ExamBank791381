@@ -5,7 +5,7 @@ import { Diagram } from "./automatonDiagram";
 import type { ActivityCheckResult } from "./engine";
 
 /**
- * BGB-A1 (docs/enterprise-bagrut-exam-books.md §10) — the RIGHT MACHINE of a «صمّم الآلة» exercise in REVEAL mode, as the server sent it
+ * BGB-A1 (docs/enterprise-bagrut-exam-books.md §11) — the RIGHT MACHINE of a «صمّم الآلة» exercise in REVEAL mode, as the server sent it
  * with its verdict on the learner's machine (never before): drawn like every machine of the book, and listed arrow by arrow in text (the
  * drawing's text alternative, and the phone's easiest way to read it). The machine is read by the book's own strict reader: anything it
  * refuses is simply not shown. No state of its own.
