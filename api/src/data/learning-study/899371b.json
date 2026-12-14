@@ -2,6 +2,310 @@
   "schemaVersion": 1,
   "courseId": "899371b",
   "pages": {
+    "899371b-m04-l02-p01": {
+      "moduleId": "899371b-m04",
+      "activities": {
+        "m04-l02-p01-b06": {
+          "kind": "shortInput",
+          "answer": "5004"
+        },
+        "m04-l02-p01-b07": {
+          "kind": "shortInput",
+          "answer": "10000"
+        },
+        "m04-l02-p01-b08": {
+          "kind": "shortInput",
+          "answer": "4"
+        },
+        "m04-l02-p01-b09": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        }
+      }
+    },
+    "899371b-m04-l02-p02": {
+      "moduleId": "899371b-m04",
+      "activities": {
+        "m04-l02-p02-b13": {
+          "kind": "shortInput",
+          "answer": "3"
+        },
+        "m04-l02-p02-b14": {
+          "kind": "trueFalse",
+          "answer": true
+        },
+        "m04-l02-p02-b15": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o1"
+          ]
+        }
+      }
+    },
+    "899371b-m04-l02-p03": {
+      "moduleId": "899371b-m04",
+      "activities": {
+        "m04-l02-p03-b07": {
+          "kind": "trueFalse",
+          "answer": true
+        },
+        "m04-l02-p03-b08": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o4"
+          ]
+        },
+        "m04-l02-p03-b09": {
+          "kind": "shortInput",
+          "answer": "12, 23, 34, 45, 56, 67, 78, 89",
+          "accept": [
+            "12,23,34,45,56,67,78,89",
+            "12 23 34 45 56 67 78 89",
+            "12، 23، 34، 45، 56، 67، 78، 89",
+            "12،23،34،45،56،67،78،89"
+          ]
+        },
+        "m04-l02-p03-b10": {
+          "kind": "shortInput",
+          "answer": "15"
+        }
+      }
+    },
+    "899371b-m04-l03-p01": {
+      "moduleId": "899371b-m04",
+      "activities": {
+        "m04-l03-p01-b11": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m04-l03-p01-b14": {
+          "kind": "shortInput",
+          "answer": "2"
+        },
+        "m04-l03-p01-b15": {
+          "kind": "shortInput",
+          "answer": "1650"
+        },
+        "m04-l03-p01-b16": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o3"
+          ]
+        },
+        "m04-l03-p01-b17": {
+          "kind": "trueFalse",
+          "answer": true
+        }
+      }
+    },
+    "899371b-m04-l03-p02": {
+      "moduleId": "899371b-m04",
+      "activities": {
+        "m04-l03-p02-b12": {
+          "kind": "shortInput",
+          "answer": "2"
+        },
+        "m04-l03-p02-b13": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        },
+        "m04-l03-p02-b14": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m04-l03-p02-b15": {
+          "kind": "trueFalse",
+          "answer": true
+        }
+      }
+    },
+    "899371b-m04-l03-p03": {
+      "moduleId": "899371b-m04",
+      "activities": {
+        "m04-l03-p03-b17": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o1"
+          ]
+        },
+        "m04-l03-p03-b18": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m04-l03-p03-b19": {
+          "kind": "trueFalse",
+          "answer": true
+        },
+        "m04-l03-p03-b20": {
+          "kind": "trueFalse",
+          "answer": true
+        }
+      }
+    },
+    "899371b-m02-l02-p01": {
+      "moduleId": "899371b-m02",
+      "activities": {
+        "m02-l02-p01-b06": {
+          "kind": "shortInput",
+          "answer": "12"
+        },
+        "m02-l02-p01-b07": {
+          "kind": "shortInput",
+          "answer": "0"
+        },
+        "m02-l02-p01-b08": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        },
+        "m02-l02-p01-b09": {
+          "kind": "shortInput",
+          "answer": "-2",
+          "accept": [
+            "−2"
+          ]
+        }
+      }
+    },
+    "899371b-m02-l02-p02": {
+      "moduleId": "899371b-m02",
+      "activities": {
+        "m02-l02-p02-b11": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m02-l02-p02-b12": {
+          "kind": "shortInput",
+          "answer": "5, 0, 2, -3, -1",
+          "accept": [
+            "5,0,2,-3,-1",
+            "5 0 2 -3 -1",
+            "5، 0، 2، -3، -1",
+            "5،0،2،-3،-1",
+            "{5, 0, 2, -3, -1}"
+          ]
+        },
+        "m02-l02-p02-b13": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o1"
+          ]
+        }
+      }
+    },
+    "899371b-m02-l02-p03": {
+      "moduleId": "899371b-m02",
+      "activities": {
+        "m02-l02-p03-b07": {
+          "kind": "trueFalse",
+          "answer": true
+        },
+        "m02-l02-p03-b08": {
+          "kind": "trueFalse",
+          "answer": true
+        },
+        "m02-l02-p03-b09": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o4"
+          ]
+        },
+        "m02-l02-p03-b10": {
+          "kind": "shortInput",
+          "answer": "13"
+        }
+      }
+    },
+    "899371b-m02-l03-p01": {
+      "moduleId": "899371b-m02",
+      "activities": {
+        "m02-l03-p01-b13": {
+          "kind": "shortInput",
+          "answer": "4"
+        },
+        "m02-l03-p01-b14": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m02-l03-p01-b15": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o3"
+          ]
+        },
+        "m02-l03-p01-b18": {
+          "kind": "shortInput",
+          "answer": "13"
+        },
+        "m02-l03-p01-b19": {
+          "kind": "shortInput",
+          "answer": "1, 2, 4",
+          "accept": [
+            "1,2,4",
+            "1 2 4",
+            "1، 2، 4",
+            "1،2،4"
+          ]
+        }
+      }
+    },
+    "899371b-m02-l03-p02": {
+      "moduleId": "899371b-m02",
+      "activities": {
+        "m02-l03-p02-b12": {
+          "kind": "shortInput",
+          "answer": "2"
+        },
+        "m02-l03-p02-b13": {
+          "kind": "trueFalse",
+          "answer": true
+        },
+        "m02-l03-p02-b14": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m02-l03-p02-b15": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        }
+      }
+    },
+    "899371b-m02-l03-p03": {
+      "moduleId": "899371b-m02",
+      "activities": {
+        "m02-l03-p03-b09": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m02-l03-p03-b10": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o1"
+          ]
+        },
+        "m02-l03-p03-b11": {
+          "kind": "shortInput",
+          "answer": "6, 28, 496",
+          "accept": [
+            "6,28,496",
+            "6 28 496",
+            "6، 28، 496",
+            "6،28،496"
+          ]
+        },
+        "m02-l03-p03-b12": {
+          "kind": "trueFalse",
+          "answer": true
+        }
+      }
+    },
     "899371b-m01-l02-p01": {
       "moduleId": "899371b-m01",
       "activities": {
@@ -144,6 +448,1137 @@
         "m01-l03-p03-b11": {
           "kind": "trueFalse",
           "answer": false
+        }
+      }
+    },
+    "899371b-m03-l02-p01": {
+      "moduleId": "899371b-m03",
+      "activities": {
+        "m03-l02-p01-b07": {
+          "kind": "shortInput",
+          "answer": "3, 1, 5, -3, 2, -4, -2",
+          "accept": [
+            "3,1,5,-3,2,-4,-2",
+            "3 1 5 -3 2 -4 -2",
+            "3، 1، 5، -3، 2، -4، -2",
+            "3،1،5،-3،2،-4،-2",
+            "{3, 1, 5, -3, 2, -4, -2}"
+          ]
+        },
+        "m03-l02-p01-b08": {
+          "kind": "shortInput",
+          "answer": "2"
+        },
+        "m03-l02-p01-b09": {
+          "kind": "trueFalse",
+          "answer": true
+        },
+        "m03-l02-p01-b10": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        }
+      }
+    },
+    "899371b-m03-l02-p02": {
+      "moduleId": "899371b-m03",
+      "activities": {
+        "m03-l02-p02-b10": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m03-l02-p02-b11": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o1"
+          ]
+        },
+        "m03-l02-p02-b12": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o4"
+          ]
+        },
+        "m03-l02-p02-b13": {
+          "kind": "trueFalse",
+          "answer": false
+        }
+      }
+    },
+    "899371b-m03-l02-p03": {
+      "moduleId": "899371b-m03",
+      "activities": {
+        "m03-l02-p03-b09": {
+          "kind": "shortInput",
+          "answer": "121"
+        },
+        "m03-l02-p03-b10": {
+          "kind": "shortInput",
+          "answer": "212"
+        },
+        "m03-l02-p03-b11": {
+          "kind": "trueFalse",
+          "answer": true
+        },
+        "m03-l02-p03-b12": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o3"
+          ]
+        }
+      }
+    },
+    "899371b-m03-l03-p01": {
+      "moduleId": "899371b-m03",
+      "activities": {
+        "m03-l03-p01-b13": {
+          "kind": "trueFalse",
+          "answer": true
+        },
+        "m03-l03-p01-b14": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        },
+        "m03-l03-p01-b17": {
+          "kind": "shortInput",
+          "answer": "13"
+        },
+        "m03-l03-p01-b18": {
+          "kind": "shortInput",
+          "answer": "3"
+        },
+        "m03-l03-p01-b19": {
+          "kind": "trueFalse",
+          "answer": true
+        }
+      }
+    },
+    "899371b-m03-l03-p02": {
+      "moduleId": "899371b-m03",
+      "activities": {
+        "m03-l03-p02-b17": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m03-l03-p02-b21": {
+          "kind": "shortInput",
+          "answer": "34-567-89"
+        },
+        "m03-l03-p02-b22": {
+          "kind": "shortInput",
+          "answer": "170"
+        },
+        "m03-l03-p02-b23": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o1"
+          ]
+        },
+        "m03-l03-p02-b24": {
+          "kind": "shortInput",
+          "answer": "125"
+        }
+      }
+    },
+    "899371b-m03-l03-p03": {
+      "moduleId": "899371b-m03",
+      "activities": {
+        "m03-l03-p03-b08": {
+          "kind": "shortInput",
+          "answer": "3, 4, 2, 1, 0",
+          "accept": [
+            "3,4,2,1,0",
+            "3 4 2 1 0",
+            "3، 4، 2، 1، 0",
+            "3،4،2،1،0",
+            "{3, 4, 2, 1, 0}"
+          ]
+        },
+        "m03-l03-p03-b09": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o4"
+          ]
+        },
+        "m03-l03-p03-b10": {
+          "kind": "shortInput",
+          "answer": "hello"
+        }
+      }
+    },
+    "899371b-m05-l02-p01": {
+      "moduleId": "899371b-m05",
+      "activities": {
+        "m05-l02-p01-b06": {
+          "kind": "shortInput",
+          "answer": "3"
+        },
+        "m05-l02-p01-b08": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        },
+        "m05-l02-p01-b09": {
+          "kind": "trueFalse",
+          "answer": true
+        }
+      }
+    },
+    "899371b-m05-l02-p02": {
+      "moduleId": "899371b-m05",
+      "activities": {
+        "m05-l02-p02-b07": {
+          "kind": "shortInput",
+          "answer": "3, 1",
+          "accept": [
+            "3,1",
+            "3 1",
+            "3 ,1",
+            "3، 1",
+            "3،1",
+            "3 و 1",
+            "3 و1"
+          ]
+        },
+        "m05-l02-p02-b08": {
+          "kind": "shortInput",
+          "answer": "3, 12, 5, 1, 2, 11, 7",
+          "accept": [
+            "3,12,5,1,2,11,7",
+            "3 12 5 1 2 11 7",
+            "{3, 12, 5, 1, 2, 11, 7}",
+            "{3,12,5,1,2,11,7}",
+            "3، 12، 5، 1، 2، 11، 7"
+          ]
+        },
+        "m05-l02-p02-b09": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o4"
+          ]
+        },
+        "m05-l02-p02-b10": {
+          "kind": "trueFalse",
+          "answer": true
+        }
+      }
+    },
+    "899371b-m05-l02-p03": {
+      "moduleId": "899371b-m05",
+      "activities": {
+        "m05-l02-p03-b11": {
+          "kind": "shortInput",
+          "answer": "100"
+        },
+        "m05-l02-p03-b12": {
+          "kind": "shortInput",
+          "answer": "60"
+        },
+        "m05-l02-p03-b13": {
+          "kind": "shortInput",
+          "answer": "3",
+          "accept": [
+            "3.0",
+            "3 شيكل"
+          ]
+        },
+        "m05-l02-p03-b14": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o3"
+          ]
+        }
+      }
+    },
+    "899371b-m05-l03-p01": {
+      "moduleId": "899371b-m05",
+      "activities": {
+        "m05-l03-p01-b14": {
+          "kind": "shortInput",
+          "answer": "0, 1, 1, 0, 0",
+          "accept": [
+            "0,1,1,0,0",
+            "0 1 1 0 0",
+            "{0, 1, 1, 0, 0}",
+            "{0,1,1,0,0}",
+            "0، 1، 1، 0، 0"
+          ]
+        },
+        "m05-l03-p01-b15": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        },
+        "m05-l03-p01-b16": {
+          "kind": "trueFalse",
+          "answer": true
+        }
+      }
+    },
+    "899371b-m05-l03-p02": {
+      "moduleId": "899371b-m05",
+      "activities": {
+        "m05-l03-p02-b13": {
+          "kind": "shortInput",
+          "answer": "18.52"
+        },
+        "m05-l03-p02-b14": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m05-l03-p02-b16": {
+          "kind": "shortInput",
+          "answer": "4"
+        },
+        "m05-l03-p02-b17": {
+          "kind": "shortInput",
+          "answer": "3"
+        }
+      }
+    },
+    "899371b-m05-l03-p03": {
+      "moduleId": "899371b-m05",
+      "activities": {
+        "m05-l03-p03-b14": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m05-l03-p03-b15": {
+          "kind": "shortInput",
+          "answer": "1"
+        },
+        "m05-l03-p03-b16": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o4"
+          ]
+        },
+        "m05-l03-p03-b17": {
+          "kind": "shortInput",
+          "answer": "false",
+          "accept": [
+            "خطأ"
+          ]
+        }
+      }
+    },
+    "899371b-m06-l02-p01": {
+      "moduleId": "899371b-m06",
+      "activities": {
+        "m06-l02-p01-b08": {
+          "kind": "shortInput",
+          "answer": "3"
+        },
+        "m06-l02-p01-b09": {
+          "kind": "shortInput",
+          "answer": "8, 8, 7, 0, 0, 0, 0, 0",
+          "accept": [
+            "8,8,7,0,0,0,0,0",
+            "8 8 7 0 0 0 0 0",
+            "{8, 8, 7, 0, 0, 0, 0, 0}",
+            "{8,8,7,0,0,0,0,0}",
+            "8، 8، 7، 0، 0، 0، 0، 0"
+          ]
+        },
+        "m06-l02-p01-b10": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o3"
+          ]
+        },
+        "m06-l02-p01-b11": {
+          "kind": "trueFalse",
+          "answer": false
+        }
+      }
+    },
+    "899371b-m06-l02-p02": {
+      "moduleId": "899371b-m06",
+      "activities": {
+        "m06-l02-p02-b05": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m06-l02-p02-b06": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o1"
+          ]
+        },
+        "m06-l02-p02-b07": {
+          "kind": "shortInput",
+          "answer": "2"
+        }
+      }
+    },
+    "899371b-m06-l02-p03": {
+      "moduleId": "899371b-m06",
+      "activities": {
+        "m06-l02-p03-b06": {
+          "kind": "shortInput",
+          "answer": "1, 1, 0",
+          "accept": [
+            "1,1,0",
+            "1 1 0",
+            "{1, 1, 0}",
+            "{1,1,0}",
+            "1، 1، 0"
+          ]
+        },
+        "m06-l02-p03-b07": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o4"
+          ]
+        },
+        "m06-l02-p03-b08": {
+          "kind": "shortInput",
+          "answer": "5,3,2",
+          "accept": [
+            "5, 3, 2",
+            "5 3 2",
+            "5، 3، 2",
+            "5،3،2"
+          ]
+        },
+        "m06-l02-p03-b09": {
+          "kind": "trueFalse",
+          "answer": false
+        }
+      }
+    },
+    "899371b-m06-l03-p01": {
+      "moduleId": "899371b-m06",
+      "activities": {
+        "m06-l03-p01-b10": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o1"
+          ]
+        },
+        "m06-l03-p01-b11": {
+          "kind": "shortInput",
+          "answer": "86"
+        },
+        "m06-l03-p01-b12": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        },
+        "m06-l03-p01-b13": {
+          "kind": "trueFalse",
+          "answer": true
+        }
+      }
+    },
+    "899371b-m06-l03-p02": {
+      "moduleId": "899371b-m06",
+      "activities": {
+        "m06-l03-p02-b12": {
+          "kind": "trueFalse",
+          "answer": true
+        },
+        "m06-l03-p02-b13": {
+          "kind": "trueFalse",
+          "answer": true
+        },
+        "m06-l03-p02-b14": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o4"
+          ]
+        },
+        "m06-l03-p02-b15": {
+          "kind": "shortInput",
+          "answer": "false",
+          "accept": [
+            "خطأ"
+          ]
+        }
+      }
+    },
+    "899371b-m06-l03-p03": {
+      "moduleId": "899371b-m06",
+      "activities": {
+        "m06-l03-p03-b12": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m06-l03-p03-b13": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m06-l03-p03-b14": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o3"
+          ]
+        },
+        "m06-l03-p03-b15": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        }
+      }
+    },
+    "899371b-m07-l02-p01": {
+      "moduleId": "899371b-m07",
+      "activities": {
+        "m07-l02-p01-b08": {
+          "kind": "shortInput",
+          "answer": "0"
+        },
+        "m07-l02-p01-b09": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        },
+        "m07-l02-p01-b10": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o4"
+          ]
+        },
+        "m07-l02-p01-b11": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m07-l02-p01-b12": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        }
+      }
+    },
+    "899371b-m07-l02-p02": {
+      "moduleId": "899371b-m07",
+      "activities": {
+        "m07-l02-p02-b07": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o4"
+          ]
+        },
+        "m07-l02-p02-b08": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o3"
+          ]
+        },
+        "m07-l02-p02-b09": {
+          "kind": "trueFalse",
+          "answer": true
+        },
+        "m07-l02-p02-b10": {
+          "kind": "trueFalse",
+          "answer": false
+        }
+      }
+    },
+    "899371b-m07-l02-p03": {
+      "moduleId": "899371b-m07",
+      "activities": {
+        "m07-l02-p03-b09": {
+          "kind": "shortInput",
+          "answer": "150"
+        },
+        "m07-l02-p03-b10": {
+          "kind": "shortInput",
+          "answer": "150"
+        },
+        "m07-l02-p03-b11": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        },
+        "m07-l02-p03-b12": {
+          "kind": "shortInput",
+          "answer": "120"
+        }
+      }
+    },
+    "899371b-m07-l02-p04": {
+      "moduleId": "899371b-m07",
+      "activities": {
+        "m07-l02-p04-b11": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o1"
+          ]
+        },
+        "m07-l02-p04-b12": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m07-l02-p04-b14": {
+          "kind": "shortInput",
+          "answer": "2"
+        },
+        "m07-l02-p04-b15": {
+          "kind": "shortInput",
+          "answer": "60"
+        }
+      }
+    },
+    "899371b-m07-l02-p05": {
+      "moduleId": "899371b-m07",
+      "activities": {
+        "m07-l02-p05-b06": {
+          "kind": "shortInput",
+          "answer": "313"
+        },
+        "m07-l02-p05-b07": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m07-l02-p05-b08": {
+          "kind": "shortInput",
+          "answer": "2"
+        },
+        "m07-l02-p05-b09": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o3"
+          ]
+        }
+      }
+    },
+    "899371b-m07-l02-p06": {
+      "moduleId": "899371b-m07",
+      "activities": {
+        "m07-l02-p06-b11": {
+          "kind": "shortInput",
+          "answer": "2"
+        },
+        "m07-l02-p06-b12": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m07-l02-p06-b13": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o1"
+          ]
+        },
+        "m07-l02-p06-b14": {
+          "kind": "shortInput",
+          "answer": "1"
+        }
+      }
+    },
+    "899371b-m08-l02-p01": {
+      "moduleId": "899371b-m08",
+      "activities": {
+        "m08-l02-p01-b05": {
+          "kind": "shortInput",
+          "answer": "5"
+        },
+        "m08-l02-p01-b06": {
+          "kind": "shortInput",
+          "answer": "5"
+        },
+        "m08-l02-p01-b07": {
+          "kind": "trueFalse",
+          "answer": true
+        },
+        "m08-l02-p01-b09": {
+          "kind": "shortInput",
+          "answer": "1"
+        },
+        "m08-l02-p01-b10": {
+          "kind": "shortInput",
+          "answer": "10 1 6 2 1 5",
+          "accept": [
+            "10,1,6,2,1,5",
+            "10, 1, 6, 2, 1, 5",
+            "10، 1، 6، 2، 1، 5"
+          ]
+        }
+      }
+    },
+    "899371b-m08-l02-p02": {
+      "moduleId": "899371b-m08",
+      "activities": {
+        "m08-l02-p02-b05": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o4"
+          ]
+        },
+        "m08-l02-p02-b06": {
+          "kind": "shortInput",
+          "answer": "4"
+        },
+        "m08-l02-p02-b07": {
+          "kind": "shortInput",
+          "answer": "-1"
+        },
+        "m08-l02-p02-b08": {
+          "kind": "trueFalse",
+          "answer": false
+        }
+      }
+    },
+    "899371b-m08-l02-p03": {
+      "moduleId": "899371b-m08",
+      "activities": {
+        "m08-l02-p03-b05": {
+          "kind": "shortInput",
+          "answer": "5"
+        },
+        "m08-l02-p03-b06": {
+          "kind": "shortInput",
+          "answer": "6"
+        },
+        "m08-l02-p03-b07": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o1"
+          ]
+        },
+        "m08-l02-p03-b08": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m08-l02-p03-b09": {
+          "kind": "shortInput",
+          "answer": "3"
+        }
+      }
+    },
+    "899371b-m08-l03-p01": {
+      "moduleId": "899371b-m08",
+      "activities": {
+        "m08-l03-p01-b08": {
+          "kind": "shortInput",
+          "answer": "12"
+        },
+        "m08-l03-p01-b09": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m08-l03-p01-b10": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o3"
+          ]
+        },
+        "m08-l03-p01-b12": {
+          "kind": "shortInput",
+          "answer": "56"
+        },
+        "m08-l03-p01-b13": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        }
+      }
+    },
+    "899371b-m08-l03-p02": {
+      "moduleId": "899371b-m08",
+      "activities": {
+        "m08-l03-p02-b09": {
+          "kind": "shortInput",
+          "answer": "280"
+        },
+        "m08-l03-p02-b10": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m08-l03-p02-b11": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o4"
+          ]
+        },
+        "m08-l03-p02-b14": {
+          "kind": "shortInput",
+          "answer": "1"
+        },
+        "m08-l03-p02-b15": {
+          "kind": "shortInput",
+          "answer": "2"
+        },
+        "m08-l03-p02-b16": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o1"
+          ]
+        }
+      }
+    },
+    "899371b-m08-l03-p03": {
+      "moduleId": "899371b-m08",
+      "activities": {
+        "m08-l03-p03-b08": {
+          "kind": "shortInput",
+          "answer": "1, 4, 7",
+          "accept": [
+            "1,4,7",
+            "1 4 7",
+            "1، 4، 7",
+            "1،4،7"
+          ]
+        },
+        "m08-l03-p03-b09": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m08-l03-p03-b10": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o3"
+          ]
+        },
+        "m08-l03-p03-b11": {
+          "kind": "shortInput",
+          "answer": "10 11 10 7",
+          "accept": [
+            "10,11,10,7",
+            "10, 11, 10, 7",
+            "10، 11، 10، 7"
+          ]
+        },
+        "m08-l03-p03-b12": {
+          "kind": "trueFalse",
+          "answer": true
+        }
+      }
+    },
+    "899371b-m09-l02-p01": {
+      "moduleId": "899371b-m09",
+      "activities": {
+        "m09-l02-p01-b04": {
+          "kind": "shortInput",
+          "answer": "2"
+        },
+        "m09-l02-p01-b05": {
+          "kind": "shortInput",
+          "answer": "-4",
+          "accept": [
+            "−4"
+          ]
+        },
+        "m09-l02-p01-b06": {
+          "kind": "trueFalse",
+          "answer": true
+        },
+        "m09-l02-p01-b08": {
+          "kind": "shortInput",
+          "answer": "-4 3",
+          "accept": [
+            "−4 3"
+          ]
+        }
+      }
+    },
+    "899371b-m09-l02-p02": {
+      "moduleId": "899371b-m09",
+      "activities": {
+        "m09-l02-p02-b05": {
+          "kind": "shortInput",
+          "answer": "2"
+        },
+        "m09-l02-p02-b06": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o4"
+          ]
+        },
+        "m09-l02-p02-b07": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o1"
+          ]
+        },
+        "m09-l02-p02-b08": {
+          "kind": "shortInput",
+          "answer": "4"
+        }
+      }
+    },
+    "899371b-m09-l02-p03": {
+      "moduleId": "899371b-m09",
+      "activities": {
+        "m09-l02-p03-b04": {
+          "kind": "shortInput",
+          "answer": "a3b3c4"
+        },
+        "m09-l02-p03-b05": {
+          "kind": "shortInput",
+          "answer": "10x5y"
+        },
+        "m09-l02-p03-b07": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        },
+        "m09-l02-p03-b08": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m09-l02-p03-b10": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o4"
+          ]
+        }
+      }
+    },
+    "899371b-m09-l03-p01": {
+      "moduleId": "899371b-m09",
+      "activities": {
+        "m09-l03-p01-b08": {
+          "kind": "trueFalse",
+          "answer": true
+        },
+        "m09-l03-p01-b09": {
+          "kind": "shortInput",
+          "answer": "13",
+          "accept": [
+            "13.0"
+          ]
+        },
+        "m09-l03-p01-b10": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m09-l03-p01-b11": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o3"
+          ]
+        }
+      }
+    },
+    "899371b-m09-l03-p02": {
+      "moduleId": "899371b-m09",
+      "activities": {
+        "m09-l03-p02-b08": {
+          "kind": "trueFalse",
+          "answer": true
+        },
+        "m09-l03-p02-b09": {
+          "kind": "shortInput",
+          "answer": "3"
+        },
+        "m09-l03-p02-b10": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o1"
+          ]
+        },
+        "m09-l03-p02-b12": {
+          "kind": "shortInput",
+          "answer": "2"
+        }
+      }
+    },
+    "899371b-m09-l03-p03": {
+      "moduleId": "899371b-m09",
+      "activities": {
+        "m09-l03-p03-b11": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m09-l03-p03-b12": {
+          "kind": "shortInput",
+          "answer": "4"
+        },
+        "m09-l03-p03-b13": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        },
+        "m09-l03-p03-b14": {
+          "kind": "shortInput",
+          "answer": "2"
+        },
+        "m09-l03-p03-b15": {
+          "kind": "shortInput",
+          "answer": "2"
+        }
+      }
+    },
+    "899371b-m10-l02-p01": {
+      "moduleId": "899371b-m10",
+      "activities": {
+        "m10-l02-p01-b04": {
+          "kind": "shortInput",
+          "answer": "5"
+        },
+        "m10-l02-p01-b05": {
+          "kind": "shortInput",
+          "answer": "-1",
+          "accept": [
+            "−1"
+          ]
+        },
+        "m10-l02-p01-b07": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m10-l02-p01-b08": {
+          "kind": "shortInput",
+          "answer": "6 -1 11 -1 8 6,4",
+          "accept": [
+            "6 -1 11 -1 8, 6,4"
+          ]
+        },
+        "m10-l02-p01-b10": {
+          "kind": "shortInput",
+          "answer": "6 -1 11 -1 8",
+          "accept": [
+            "6,-1,11,-1,8",
+            "6, -1, 11, -1, 8"
+          ]
+        }
+      }
+    },
+    "899371b-m10-l02-p02": {
+      "moduleId": "899371b-m10",
+      "activities": {
+        "m10-l02-p02-b06": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m10-l02-p02-b07": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o4"
+          ]
+        },
+        "m10-l02-p02-b08": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m10-l02-p02-b10": {
+          "kind": "shortInput",
+          "answer": "3"
+        }
+      }
+    },
+    "899371b-m10-l02-p03": {
+      "moduleId": "899371b-m10",
+      "activities": {
+        "m10-l02-p03-b05": {
+          "kind": "shortInput",
+          "answer": "7 2 5 2 5",
+          "accept": [
+            "7,2,5,2,5",
+            "7, 2, 5, 2, 5"
+          ]
+        },
+        "m10-l02-p03-b07": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o1"
+          ]
+        },
+        "m10-l02-p03-b08": {
+          "kind": "trueFalse",
+          "answer": true
+        },
+        "m10-l02-p03-b10": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o3"
+          ]
+        }
+      }
+    },
+    "899371b-m10-l03-p01": {
+      "moduleId": "899371b-m10",
+      "activities": {
+        "m10-l03-p01-b08": {
+          "kind": "trueFalse",
+          "answer": true
+        },
+        "m10-l03-p01-b09": {
+          "kind": "shortInput",
+          "answer": "10"
+        },
+        "m10-l03-p01-b11": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o3"
+          ]
+        },
+        "m10-l03-p01-b12": {
+          "kind": "shortInput",
+          "answer": "none",
+          "accept": [
+            "\"none\""
+          ]
+        }
+      }
+    },
+    "899371b-m10-l03-p02": {
+      "moduleId": "899371b-m10",
+      "activities": {
+        "m10-l03-p02-b08": {
+          "kind": "shortInput",
+          "answer": "65"
+        },
+        "m10-l03-p02-b09": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m10-l03-p02-b11": {
+          "kind": "shortInput",
+          "answer": "3"
+        },
+        "m10-l03-p02-b12": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        }
+      }
+    },
+    "899371b-m10-l03-p03": {
+      "moduleId": "899371b-m10",
+      "activities": {
+        "m10-l03-p03-b09": {
+          "kind": "trueFalse",
+          "answer": true
+        },
+        "m10-l03-p03-b10": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o1"
+          ]
+        },
+        "m10-l03-p03-b11": {
+          "kind": "shortInput",
+          "answer": "4"
+        },
+        "m10-l03-p03-b12": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o4"
+          ]
+        },
+        "m10-l03-p03-b13": {
+          "kind": "shortInput",
+          "answer": "0 10 20 0",
+          "accept": [
+            "0,10,20,0",
+            "0, 10, 20, 0"
+          ]
         }
       }
     }

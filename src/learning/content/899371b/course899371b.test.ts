@@ -114,8 +114,18 @@ describe("899371b — the bodies", () => {
     }
   });
   const EXAMS: [string, string, string, number][] = [   // module, title, batch, the question numbers the exam must have (1..n)
-    ["m01", "بجروت صيف 2024", "b1", 6],
+    ["m04", "بجروت صيف 2026 — موعد بديل", "b1", 6], ["m02", "بجروت صيف 2025", "b1", 6], ["m01", "بجروت صيف 2024", "b1", 6], ["m03", "بجروت صيف 2023", "b1", 6],
+    ["m05", "امتحان تجريبي 1 (شباط 2025)", "b2", 6], ["m06", "نموذج امتحان (דוגמה)", "b2", 6], ["m07", "امتحان تجريبي 2", "b2", 6],
+    ["m08", "نموذج تدريب 1: مصفوفات، نصوص وفئات", "b3", 6], ["m09", "نموذج تدريب 2: استقبال، نصوص وفئات", "b3", 6],
+    ["m10", "نموذج تدريب 3: نصوص، مصفوفات وروبوتات", "b3", 6],
   ];
+  it("every exam that is not an official one says so on its first page; the translated ones say who translated them", async () => {
+    for (const mod of await loadAll()) {
+      const about = JSON.stringify(mod.lessons[0].pages[0]);
+      if (["m05", "m06", "m07", "m08", "m09", "m10"].some(m => mod.id.endsWith("-" + m))) expect(about, mod.id).toMatch(/ترجم/);
+      if (["m08", "m09", "m10"].some(m => mod.id.endsWith("-" + m))) expect(about, mod.id).toMatch(/ليس امتحان بجروت رسميًّا/);
+    }
+  });
   it("the exams in order, each in the batch of its structure, with every question of the exam", async () => {
     expect(manifest.modules.map(m => m.id)).toEqual(EXAMS.map(([m]) => CID + "-" + m));
     expect(manifest.modules.map(m => m.title)).toEqual(EXAMS.map(([, t]) => t));
