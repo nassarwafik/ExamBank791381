@@ -82,8 +82,16 @@ jobs:
           cd tools/python-lab/wwwroot
           find . -type f -exec install -D -m 0644 {} "$GITHUB_WORKSPACE/public/python-lab/{}" \;
           test -f "$GITHUB_WORKSPACE/public/python-lab/index.html" && test -f "$GITHUB_WORKSPACE/public/python-lab/pyodide/pyodide.asm.wasm"
+      # A pull request opened by Dependabot runs with Dependabot's secrets only (GitHub's design), so the Azure deployment token is
+      # absent and the upload always failed («deployment_token was not provided») — a red check on every dependency update. Its
+      # preview is skipped, and said so; the quality gate, the C# lab build and the Python lab placement above still run. A push to
+      # main and every other pull request deploy exactly as before (the token is never given to Dependabot runs).
+      - name: Preview skipped (a Dependabot pull request has no deployment token)
+        if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
+        run: echo "Dependabot pull request — the quality gate and the lab builds ran; no preview environment is deployed."
       - name: Build And Deploy
         id: builddeploy
+        if: github.event_name == 'push' || github.event.pull_request.user.login != 'dependabot[bot]'
         uses: Azure/static-web-apps-deploy@v1
         with:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_WHITE_GRASS_0CE642C10 }}
@@ -99,7 +107,8 @@ jobs:
   # Independent of the quality gate: when a PR closes, Azure still needs to
   # remove its preview environment even if code would not build/test.
   close_pull_request_job:
-    if: github.event_name == 'pull_request' && github.event.action == 'closed'
+    # A Dependabot pull request has no preview to remove (and no token to remove it with).
+    if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     name: Close Pull Request Job
     steps:

@@ -31,6 +31,25 @@ describe("CI quality gate (Phase 11A)", () => {
   it("deployment still depends on the gate", () => {
     expect(jobBlock("build_and_deploy_job")).toMatch(/needs:\s*quality_gate/);
   });
+  it("a Dependabot pull request skips ONLY the preview upload (no token in its runs); the gate, the lab builds and every other deploy are untouched", () => {
+    const deploy = jobBlock("build_and_deploy_job");
+    const step = (name: string) => {
+      const at = deploy.indexOf("- name: " + name);
+      expect(at, name).toBeGreaterThan(0);
+      const next = deploy.indexOf("\n      - name: ", at + 1);
+      return deploy.slice(at, next === -1 ? undefined : next);
+    };
+    // the upload runs on every push to main and on every pull request NOT opened by Dependabot
+    expect(step("Build And Deploy")).toContain("if: github.event_name == 'push' || github.event.pull_request.user.login != 'dependabot[bot]'");
+    expect(step("Preview skipped")).toContain("if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'");
+    // the lab builds and the gate have no such condition: they run for Dependabot too
+    for (const name of ["Install the .NET 10 SDK", "Build the teacher C# lab", "Place the on-device Python lab"]) expect(step(name), name).not.toMatch(/^\s*if:/m);
+    expect(jobBlock("quality_gate")).not.toMatch(/dependabot/);
+    expect(deploy).toMatch(/needs:\s*quality_gate/);
+    // Dependabot is never handed the deployment token
+    expect(WORKFLOW).not.toMatch(/secrets\.\w*DEPENDABOT|skip_deploy_on_missing_secrets/i);
+    expect(jobBlock("close_pull_request_job")).toContain("github.event.pull_request.user.login != 'dependabot[bot]'");
+  });
   it("the build script keeps typecheck + bundle guard; lint is oxlint with rules-of-hooks at error", () => {
     const pkg = JSON.parse(read("../package.json")) as { scripts: Record<string, string> };
     expect(pkg.scripts.build).toBe("npm run typecheck && vite build && npm run check:bundle && npm run check:csp && npm run check:protected-assets");   // D2 appended the CSP gate (C17); Tadris+ P5-C the protected-assets gate
