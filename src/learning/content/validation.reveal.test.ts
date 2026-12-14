@@ -98,7 +98,7 @@ describe("structured questions", () => {
   });
 });
 
-// BGB-A1 (docs/enterprise-bagrut-exam-books.md §11) — a «صمّم الآلة» exercise may be in reveal mode, with its explanation (shown beside the
+// BGB-A1 (docs/enterprise-bagrut-exam-book-899271b.md) — a «صمّم الآلة» exercise may be in reveal mode, with its explanation (shown beside the
 // right machine); without the flag it is exactly as before. The flag is exactly true.
 describe("BGB-A1 — reveal on a «صمّم الآلة» exercise", () => {
   const FA_TASK = { intro: "تنتهي بـ 1", machine: "DFA", alphabet: ["0", "1"], maxStates: 3 };

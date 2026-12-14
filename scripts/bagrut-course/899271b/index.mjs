@@ -1,4 +1,4 @@
-// BGB-A1 — the course «899271 حلول امتحانات بجروت» (docs/enterprise-bagrut-exam-books.md §11): one module per exam of نموذج 899271, one
+// BGB-A1 — the course «899271 حلول امتحانات بجروت» (docs/enterprise-bagrut-exam-book-899271b.md): one module per exam of نموذج 899271, one
 // page per question (or item) of the track «موديلات حسابية» (الأتمتة) only — owner decision (2026-12-14): chapter 1 and the other two
 // tracks of chapter 2 are not in this book. UNITS is the display order (the official exams newest first, then the mock exams — owner decision
 // 2026-12-14: their own section, translated from Hebrew); each exam's `n` is its stable module number.
