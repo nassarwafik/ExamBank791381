@@ -103,6 +103,15 @@ describe("899371b — the bodies", () => {
       if (b.question.kind === "shortInput") expect(b.question.answer?.trim(), b.id).toBeTruthy();
     }
   });
+  it("the owner settled every doubt (2026-12-14): no «ملاحظة للمعلم» is left; what the solution assumes is told to the student", async () => {
+    let assumptions = 0;
+    for (const p of pagesOf(await loadAll())) for (const b of p.blocks) {
+      if (b.type !== "callout") continue;
+      expect(b.title, b.id).not.toMatch(/للمعلم/);
+      if (b.title === "انتبه: ما اعتمدناه في الحل") assumptions++;
+    }
+    expect(assumptions).toBe(20);
+  });
   it("every question page can be answered at once, and ends with a whole worked program to try in the C# editor", async () => {
     for (const p of pagesOf(await loadAll())) {
       if (!p.title.startsWith("السؤال")) continue;
