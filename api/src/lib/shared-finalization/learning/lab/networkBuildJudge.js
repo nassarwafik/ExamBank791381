@@ -67,10 +67,11 @@ function validLabCheck(c, config) {
         case "lab.reach": return sameKeys(c, [...base, "source", "destination", "proto", "value"]) && isHost(c.source) && (0, net2Common_1.isIpv4)(c.destination)
             && (c.proto === undefined || c.proto === "icmp" || c.proto === "http") && typeof c.value === "boolean";
         case "lab.route": {
-            if (!sameKeys(c, [...base, "deviceId", "network", "code"]) || kindOf(c.deviceId) !== "router" || typeof c.network !== "string")
+            if (!sameKeys(c, [...base, "deviceId", "network", "code", "via"]) || kindOf(c.deviceId) !== "router" || typeof c.network !== "string")
                 return false;
             const [ip, len] = c.network.split("/");
-            return (0, net2Common_1.isIpv4)(ip) && /^\d{1,2}$/.test(len ?? "") && Number(len) <= 32 && (Number(len) === 0 || (0, net2Common_1.isSubnetMask)(prefixMask(Number(len)))) && (c.code === undefined || ROUTE_CODES.includes(c.code));
+            return (0, net2Common_1.isIpv4)(ip) && /^\d{1,2}$/.test(len ?? "") && Number(len) <= 32 && (Number(len) === 0 || (0, net2Common_1.isSubnetMask)(prefixMask(Number(len)))) && (c.code === undefined || ROUTE_CODES.includes(c.code))
+                && (c.via === undefined || (typeof c.via === "string" && (0, net2Common_1.isIpv4)(c.via)));
         }
         case "lab.reach6": return sameKeys(c, [...base, "source", "destination", "value"]) && isHost(c.source) && typeof c.destination === "string" && (0, netLabModel_1.parseIpv6)(c.destination) !== null && typeof c.value === "boolean";
         default: return false;
@@ -83,7 +84,8 @@ function evaluateLabCheck(c, net, config) {
             return false;
         const [ip, len] = c.network.split("/"), mask = prefixMask(Number(len));
         const netAddr = (((0, net2Common_1.ipv4ToInt)(ip) & (0, net2Common_1.ipv4ToInt)(mask)) >>> 0);
-        return (0, netLabEngine_1.labRoutingTable)(net, c.deviceId).some(r => (0, net2Common_1.ipv4ToInt)(r.net) === netAddr && r.mask === mask && (c.code === undefined || r.code === c.code));
+        return (0, netLabEngine_1.labRoutingTable)(net, c.deviceId).some(r => (0, net2Common_1.ipv4ToInt)(r.net) === netAddr && r.mask === mask && (c.code === undefined || r.code === c.code)
+            && (c.via === undefined || (r.via !== undefined && (0, net2Common_1.ipv4ToInt)(r.via) === (0, net2Common_1.ipv4ToInt)(c.via))));
     }
     const host = dev(c.source);
     if (!host || !["pc", "laptop", "server"].includes(host.kind))

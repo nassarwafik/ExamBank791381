@@ -37,7 +37,7 @@ const answer = (config: unknown, actions: unknown[] = []) => ({ kind: "network-b
 const EMPTY = { v: 2, devices: [], links: [] };
 
 describe("every authored «ابنِ الشبكة» exercise is valid and proven by the real judge", () => {
-  it("book 791381 has the seven exercises of m29 and the booklet 791381s the seven of m37, all checked on the server and all study activities (owner decision 2026-11-26: the 29th study module)", async () => {
+  it("the exercises of 791381 (m29, m30), 791381s (m37, m38) and the Bagrut book 791381b (BGB3), all checked on the server; the 791381 / 791381s ones are study activities (owner decision 2026-11-26), the 791381b ones are not counted (§12.5)", async () => {
     const builds = await allBuilds();
     expect(builds.map(b => b.id)).toEqual(["m29-l01-p01-build-lan", "m29-l01-p02-build-vlan", "m29-l02-p01-build-router", "m29-l02-p02-build-roas", "m29-l03-p01-build-dhcp", "m29-l03-p02-build-wifi", "m29-l03-p03-build-web",
       // 791381 m30 (owner decision 2026-11-26): eight LAB-mode exercises (WAN, routing, ACL, NAT, IPv6)
@@ -45,8 +45,20 @@ describe("every authored «ابنِ الشبكة» exercise is valid and proven 
       // 791381s m37 (owner decision 2026-11-26): seven more, a step deeper
       "m37-l01-p01-build-trunk", "m37-l01-p02-build-native", "m37-l01-p03-build-vtp", "m37-l02-p01-build-portsec", "m37-l02-p02-build-passwords", "m37-l03-p01-build-dhcp-server", "m37-l03-p02-build-dmz",
       // 791381s m38: seven more LAB-mode exercises (a three-router WAN, network-wide ACLs, static NAT, IPv6 static routing)
-      "m38-l01-p01-build-static3", "m38-l01-p02-build-ospf3", "m38-l01-p03-build-eigrp3", "m38-l02-p01-build-acl-one-network", "m38-l02-p02-build-acl-no-web", "m38-l03-p01-build-static-nat", "m38-l03-p02-build-ipv6-static"]);
-    for (const b of builds) { expect(studyActivityOf(b), b.id).not.toBeNull(); expect(checkActivityOf(b)?.study, b.id).toBe(true); }
+      "m38-l01-p01-build-static3", "m38-l01-p02-build-ospf3", "m38-l01-p03-build-eigrp3", "m38-l02-p01-build-acl-one-network", "m38-l02-p02-build-acl-no-web", "m38-l03-p01-build-static-nat", "m38-l03-p02-build-ipv6-static",
+      // 791381b BGB3 (docs/enterprise-bagrut-exam-books.md §12): 34 «جرّب في المختبر» exercises beside the exam questions, nine exams
+      // newest first (generated block ids)
+      "m03-l03-p08-b09", "m03-l03-p11-b13", "m03-l03-p12-b08", "m02-l03-p02-b05", "m02-l03-p08-b06", "m02-l03-p11-b06", "m02-l03-p12-b06",
+      "m01-l03-p12-b07", "m01-l03-p15-b06", "m01-l03-p17-b10", "m04-l04-p01-b07", "m04-l04-p02-b03", "m04-l04-p06-b08", "m04-l04-p08-b14",
+      "m05-l04-p03-b12", "m05-l04-p04-b14", "m05-l04-p06-b07", "m06-l03-p11-b07", "m06-l03-p22-b04", "m06-l03-p24-b05", "m06-l04-p01-b06",
+      "m07-l04-p01-b04", "m07-l04-p03-b04", "m07-l04-p04-b07", "m07-l04-p06-b04", "m08-l03-p08-b06", "m08-l04-p01-b08", "m08-l04-p02-b05",
+      "m08-l04-p04-b05", "m09-l03-p16-b04", "m09-l03-p19-b04", "m09-l04-p01-b08", "m09-l04-p03-b05", "m09-l04-p04-b07"]);
+    for (const b of builds) {
+      const counted = !/^m0\d-l\d\d-p\d\d-b\d\d$/.test(b.id);                           // the 791381b ids are generated: mNN-lNN-pNN-bNN
+      expect(checkActivityOf(b), b.id).not.toBeNull();
+      if (counted) { expect(studyActivityOf(b), b.id).not.toBeNull(); expect(checkActivityOf(b)?.study, b.id).toBe(true); }
+      else { expect(studyActivityOf(b), b.id).toBeNull(); expect(checkActivityOf(b)?.study, b.id).toBe(false); }
+    }
   });
   it("the empty network reaches no goal; the authored solution reaches every goal", async () => {
     for (const b of await allBuilds()) {
@@ -163,6 +175,19 @@ describe("LAB mode (791381 m30): the server judges what the lab network really d
   it("IPv6 without ipv6 unicast-routing: the router does not forward, so PC1 does not reach PC2", async () => {
     const v6 = await byId("m30-l03-p02-build-ipv6");
     expect(judgeNetworkBuild(keyOf(v6), answer(sol(v6).config, withoutLines(v6, /unicast-routing/)))).toMatchObject({ correct: false, parts: { ping6: false } });
+  });
+  it("`lab.route` with `via`: the route must go through that next hop — an exit interface or another router's address is not it", async () => {
+    const stat = await byId("m30-l01-p01-build-static");
+    const k = keyOf(stat), good = sol(stat);
+    const via = (v: unknown, code?: string) => ({ ...k, checks: [...k.checks, { id: "v", kind: "lab.route", deviceId: "r1", network: "192.168.2.0/24", ...(code ? { code } : {}), via: v }] });
+    expect(judgeNetworkBuild(via("10.0.0.2", "S"), answer(good.config, good.actions))).toMatchObject({ correct: true, parts: { v: true } });
+    // the same network learned through the exit interface (no next hop) or through a wrong next hop: not through 10.0.0.2
+    const exitIface = good.actions.map(a => (a.command === "ip route 192.168.2.0 255.255.255.0 10.0.0.2" ? { ...a, command: "ip route 192.168.2.0 255.255.255.0 s0/0/0" } : a));
+    expect(judgeNetworkBuild(via("10.0.0.2", "S"), answer(good.config, exitIface))).toMatchObject({ parts: { v: false } });
+    expect(judgeNetworkBuild(via("10.0.0.2"), answer(good.config, exitIface))).toMatchObject({ parts: { v: false } });
+    expect(judgeNetworkBuild(via("10.0.0.9", "S"), answer(good.config, good.actions))).toMatchObject({ correct: false, parts: { v: false } });
+    // fail closed: a next hop that is not an IPv4 address makes the key untrusted
+    for (const bad of ["s0/0/0", "10.0.0", 167772162, null, ""]) expect(judgeNetworkBuild(via(bad), answer(good.config, good.actions))).toEqual({ status: "unavailable" });
   });
   it("the key is verified: lab checks need lab mode, name devices of the right kind and well-formed values; the hub only in lab mode", async () => {
     const stat = await byId("m30-l01-p01-build-static"), lan = await byId("m29-l01-p01-build-lan");

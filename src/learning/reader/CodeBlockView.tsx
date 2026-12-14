@@ -1,21 +1,21 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useLayoutEffect, useRef, useState } from "react";
 import type { CodeBlock } from "../content/types";
 import type { CodeRunTarget } from "./CSharpCodePanel";
 
-// The Reader's `code` block. The established languages (cli / text / config) keep their exact markup. A C# block (899371 P1,
+// The Reader's `code` block. The established languages (cli / text / config) keep their exact code markup (<pre><code dir=ltr>); since
+// BGB-A11Y (docs/enterprise-bagrut-exam-books.md §11) the wrapper that scrolls a listing wider than a phone is focusable and a named
+// region (axe scrollable-region-focusable), like a book table and the C# panel below — and only while it really scrolls (review fix:
+// a short listing that fits is no extra tab stop and no extra landmark; measured on every resize, focusable until measured). A C# block (899371 P1,
 // docs/enterprise-899371-learning-plan.md §13) is a program panel (CSharpCodePanel.tsx: highlighting, line numbers, «نسخ الكود»),
 // loaded lazily; until it arrives the same code is shown as plain text, so the book's code is never missing from the page.
 const CSharpCodePanel = lazy(() => import("./CSharpCodePanel"));
 
+/** The accessible name of a non-C# listing's region, by its language. */
+const LISTING_NAME: Record<string, string> = { cli: "أوامر", config: "إعدادات", text: "نص" };
+
 /** `pageId` (V27a): the page the block is on — with the block's id, the example's place for «افتح في محرر C#». */
 export default function CodeBlockView({ block, run, pageId }: { block: CodeBlock; run?: Omit<CodeRunTarget, "blockId">; pageId?: string }) {
-  if (block.language !== "csharp") {
-    return (
-      <div className="learning-reader-codewrap">
-        <pre className="learning-reader-code"><code dir="ltr" className={"lang-" + block.language}>{block.code}</code></pre>
-      </div>
-    );
-  }
+  if (block.language !== "csharp") return <Listing language={block.language} code={block.code} />;
   return <Suspense fallback={<PlainCSharpCode code={block.code} />}><CSharpCodePanel code={block.code} run={run ? { ...run, blockId: block.id } : undefined} place={pageId ? { pageId, blockId: block.id } : undefined} /></Suspense>;
 }
 
@@ -25,6 +25,29 @@ export function PlainCSharpCode({ code }: { code: string }) {
   return (
     <div className="learning-reader-codewrap is-csharp">
       <pre className="learning-reader-code" dir="ltr" tabIndex={0} aria-label="كود C#"><code dir="ltr" className="lang-csharp">{code}</code></pre>
+    </div>
+  );
+}
+
+/** A non-C# listing. Its wrapper is a keyboard tab stop and a named region while its content is wider than it (it scrolls sideways).
+ *  Until the page is laid out (no width yet: first paint, a hidden page) it stays focusable — the safe side. */
+function Listing({ language, code }: { language: string; code: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [scrolls, setScrolls] = useState(true);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => setScrolls(!(el.clientWidth > 0 && el.scrollWidth <= el.clientWidth));
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [code]);
+  const reach = scrolls ? { tabIndex: 0, role: "region", "aria-label": LISTING_NAME[language] ?? "كود" } : {};
+  return (
+    <div ref={ref} className="learning-reader-codewrap" {...reach}>
+      <pre className="learning-reader-code"><code dir="ltr" className={"lang-" + language}>{code}</code></pre>
     </div>
   );
 }

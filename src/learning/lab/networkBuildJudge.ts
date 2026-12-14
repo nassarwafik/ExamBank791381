@@ -34,8 +34,8 @@ export const BUILD_CHECK_KINDS: readonly string[] = Object.freeze(["build.device
  * routing, ACL, NAT / PAT, IPv6), the same code the learner's lab ran:
  *   • `lab.reach`  { source, destination (IPv4), proto?: "icmp" | "http", value } — a two-way exchange from the source host (after
  *                  NAT, through ACLs) — so an ACL or a missing route is judged by what really gets through;
- *   • `lab.route`  { deviceId, network ("a.b.c.d/len"), code?: "C" | "S" | "R" | "O" | "D" } — the router's routing table holds that
- *                  network (learned the way the task asks);
+ *   • `lab.route`  { deviceId, network ("a.b.c.d/len"), code?: "C" | "S" | "R" | "O" | "D", via?: next hop (IPv4) } — the router's
+ *                  routing table holds that network (learned the way the task asks; through that next hop when `via` is given);
  *   • `lab.reach6` { source, destination (IPv6), value } — an IPv6 ping.
  */
 export const LAB_CHECK_KINDS: readonly string[] = Object.freeze(["lab.reach", "lab.route", "lab.reach6"]);
@@ -99,9 +99,10 @@ export function validLabCheck(c: unknown, config: Net2Config): boolean {
     case "lab.reach": return sameKeys(c, [...base, "source", "destination", "proto", "value"]) && isHost(c.source) && isIpv4(c.destination as string)
       && (c.proto === undefined || c.proto === "icmp" || c.proto === "http") && typeof c.value === "boolean";
     case "lab.route": {
-      if (!sameKeys(c, [...base, "deviceId", "network", "code"]) || kindOf(c.deviceId) !== "router" || typeof c.network !== "string") return false;
+      if (!sameKeys(c, [...base, "deviceId", "network", "code", "via"]) || kindOf(c.deviceId) !== "router" || typeof c.network !== "string") return false;
       const [ip, len] = c.network.split("/");
-      return isIpv4(ip) && /^\d{1,2}$/.test(len ?? "") && Number(len) <= 32 && (Number(len) === 0 || isSubnetMask(prefixMask(Number(len))))   /* 0.0.0.0/0: the default route */ && (c.code === undefined || ROUTE_CODES.includes(c.code as string));
+      return isIpv4(ip) && /^\d{1,2}$/.test(len ?? "") && Number(len) <= 32 && (Number(len) === 0 || isSubnetMask(prefixMask(Number(len))))   /* 0.0.0.0/0: the default route */ && (c.code === undefined || ROUTE_CODES.includes(c.code as string))
+        && (c.via === undefined || (typeof c.via === "string" && isIpv4(c.via)));
     }
     case "lab.reach6": return sameKeys(c, [...base, "source", "destination", "value"]) && isHost(c.source) && typeof c.destination === "string" && parseIpv6(c.destination) !== null && typeof c.value === "boolean";
     default: return false;
@@ -114,7 +115,8 @@ function evaluateLabCheck(c: Obj, net: Net, config: Net2Config): boolean {
     if (dev(c.deviceId)?.kind !== "router") return false;
     const [ip, len] = (c.network as string).split("/"), mask = prefixMask(Number(len));
     const netAddr = ((ipv4ToInt(ip) & ipv4ToInt(mask)) >>> 0);
-    return labRoutingTable(net, c.deviceId as string).some(r => ipv4ToInt(r.net) === netAddr && r.mask === mask && (c.code === undefined || r.code === c.code));
+    return labRoutingTable(net, c.deviceId as string).some(r => ipv4ToInt(r.net) === netAddr && r.mask === mask && (c.code === undefined || r.code === c.code)
+      && (c.via === undefined || (r.via !== undefined && ipv4ToInt(r.via) === ipv4ToInt(c.via as string))));
   }
   const host = dev(c.source);
   if (!host || !["pc", "laptop", "server"].includes(host.kind)) return false;

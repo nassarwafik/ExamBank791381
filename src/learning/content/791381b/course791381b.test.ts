@@ -23,6 +23,11 @@ import { COURSE_STUDENT_TOOLS } from "../../../studentTools/courseTools";
 import * as apiRegistry from "../../../../api/src/lib/learning-materials-registry.js";
 // @ts-expect-error — plain ESM authoring tool; untyped on purpose.
 import { render } from "../../../../scripts/build-bagrut-course.mjs";
+// @ts-expect-error — plain ESM authoring data; untyped on purpose.
+import { LAB_PROOFS } from "../../../../scripts/bagrut-course/791381b/index.mjs";
+import type { NetworkBuildConfig, SimulationBlock } from "../types";
+import { networkBuildKey, type StudyActivityKey } from "../../study/eligibility";
+import { judgeNetworkBuild } from "../../lab/networkBuildJudge";
 
 const CID = "791381b";
 const server = apiRegistry as unknown as { listLearningModules: (c: string) => { moduleId: string; title: string; order: number }[] };
@@ -84,7 +89,7 @@ describe("791381b — the bodies", () => {
       expect(p.source.sourceId, p.id).toBe(CID);
       expect(p.source.pdfPageStart, p.id).toBeGreaterThan(0);
       for (const b of p.blocks) {
-        if (b.type === "practice" || b.type === "callout") expect(b.origin, b.id).toBe("teacher-enrichment");
+        if (b.type === "practice" || b.type === "callout" || b.type === "simulation") expect(b.origin, b.id).toBe("teacher-enrichment");   // BGB3: «جرّب في المختبر»
         else expect(b.origin, b.id).toBe("book");
       }
     }
@@ -135,12 +140,162 @@ describe("791381b — the bodies", () => {
   });
 });
 
+// BGB3 (docs/enterprise-bagrut-exam-books.md §12): «جرّب في المختبر» — a build-the-network exercise after the answer of a question
+// whose network the student can rebuild at the exam's own addresses. Every exercise is proven by the real judge in
+// src/learning/lab/networkBuild.contract.test.ts (empty → no goal, solution → every goal); here, the place of each one, and the
+// near-miss networks: each reaches every goal but exactly the ones it should miss — a goal named there really catches that mistake.
+// Not every goal has a near-miss, and the lab cannot catch every wrong answer: §12.5 lists what it cannot (review RF1).
+type Build = SimulationBlock & { config: NetworkBuildConfig };
+const buildsOf = (mods: ContentModule[]) => pagesOf(mods).flatMap(p => p.blocks.filter((b): b is Build => b.type === "simulation" && b.simulationType === "network-build").map(b => ({ page: p, b })));
+describe("791381b — BGB3: «جرّب في المختبر»", () => {
+  it("the 34 exercises of the nine exams, by question page", async () => {
+    expect(buildsOf(await loadAll()).map(({ page, b }) => page.id.slice(CID.length + 1) + " " + page.title + " → " + b.title)).toEqual([
+      "m03-l03-p08 السؤال 25 ز — تعريف DHCP في الراوتر R0 → جرّب في المختبر: DHCP في الراوتر R0",
+      "m03-l03-p11 السؤال 25 ي — OSPF وتوجيه ثابت في R3 → جرّب في المختبر: OSPF وتوجيه ثابت في R3",
+      "m03-l03-p12 السؤال 25 ي أ — NAT overload: عناوين الرزم → جرّب في المختبر: NAT overload في Home_Router",
+      "m02-l03-p02 السؤال 23 أ — الـ trunk في المفتاح → جرّب في المختبر: Trunk واحد يحمل VLANين",
+      "m02-l03-p08 السؤال 23 ز — قائمة وصول تمنع PC2 → جرّب في المختبر: القائمة 60 تمنع PC2",
+      "m02-l03-p11 السؤال 23 ي — توجيه ثابت إلى PC1 → جرّب في المختبر: توجيه ثابت إلى شبكة PC1",
+      "m02-l03-p12 السؤال 23 ي أ — OSPF في Router0 → جرّب في المختبر: Router0 ينشر شبكاته في OSPF",
+      "m01-l03-p12 السؤال 26 ي أ — تعريف OSPF → جرّب في المختبر: OSPF في الراوتر R1",
+      "m01-l03-p15 السؤال 26 ي د — قائمة وصول ACL → جرّب في المختبر: التوجيه الثابت وقائمة الوصول 30",
+      "m01-l03-p17 السؤال 26 ط ز — Router-on-a-Stick → جرّب في المختبر: Router-on-a-Stick بعد الإصلاح",
+      "m04-l04-p01 السؤال 25 — منع حركة الشبكة 192.168.1.0/24 → جرّب في المختبر: قائمة الوصول 20 تمنع الشبكة ⁦192.168.1.0/24⁩",
+      "m04-l04-p02 السؤال 26 — تعريف OSPF في المنطقة 0 → جرّب في المختبر: OSPF للشبكة ⁦192.168.8.0/24⁩ في المنطقة 0",
+      "m04-l04-p06 السؤال 30 — خادم DHCP لـ VLAN التلاميذ → جرّب في المختبر: منفذ فرعي وDHCP لـ VLAN التلاميذ",
+      "m04-l04-p08 السؤال 32 — VLAN في SW1 ومنفذ Trunk في SW2 → جرّب في المختبر: VLAN في SW1 والـ Trunk الاحتياطي في SW2",
+      "m05-l04-p03 السؤال 27 — تعريف OSPF في R1 → جرّب في المختبر: عناوين منافذ الراوترين وOSPF في R1",
+      "m05-l04-p04 السؤال 28 — قائمة ACL معيارية في R2 → جرّب في المختبر: قائمة ACL معيارية في R2",
+      "m05-l04-p06 السؤال 30 — توجيه ثابت إلى الشركة XYZ → جرّب في المختبر: توجيه ثابت من ISP إلى الشركة XYZ",
+      "m06-l03-p11 السؤال 4 هـ — تعريف خدمة DHCP في الراوتر Talmid → جرّب في المختبر: خدمة DHCP في الراوتر Talmid",
+      "m06-l03-p22 السؤال 6 د — توجيه ستاتي في الراوتر R4 → جرّب في المختبر: التوجيه الثابت في الراوتر R4",
+      "m06-l03-p24 السؤال 6 و — ضمّ الشبكة 192.168.90.0 إلى OSPF → جرّب في المختبر: ضمّ الشبكة ⁦192.168.90.0⁩ إلى OSPF",
+      "m06-l04-p01 السؤال 7 أ — قائمة وصول معياريّة للشبكة 172.16.0.0/16 → جرّب في المختبر: قائمة وصول معياريّة للشبكة ⁦172.16.0.0/16⁩",
+      "m07-l04-p01 السؤال 7 أ — تعريف حاسوب في الشبكة 192.168.10.24/29 → جرّب في المختبر: حاسوب في الشبكة ⁦192.168.10.24/29⁩",
+      "m07-l04-p03 السؤال 7 ج — الأمر ip route → جرّب في المختبر: الأمر ⁦ip route⁩ في الراوتر R1",
+      "m07-l04-p04 السؤال 7 د — port security في المفتاح SW2 → جرّب في المختبر: port security في المفتاح SW2",
+      "m07-l04-p06 السؤال 7 و — كلمة المرور عند الاتصال بـ Telnet → جرّب في المختبر: كلمات المرور في المفتاح SW1",
+      "m08-l03-p08 السؤال 5 أ — PC0 وPC5 لا يتواصلان → جرّب في المختبر: إصلاح الخطّ بين SW1 وSW2",
+      "m08-l04-p01 السؤال 7 أ — Port Security في المفتاح SW2 → جرّب في المختبر: Port Security في المفتاح SW2",
+      "m08-l04-p02 السؤال 7 ب — قائمة الوصول ALLOW-HTTP → جرّب في المختبر: قائمة الوصول ALLOW-HTTP",
+      "m08-l04-p04 السؤال 7 د–هـ — كلمات المرور في المفتاح SW1 → جرّب في المختبر: كلمتا المرور وخطوط Telnet في المفتاح SW1",
+      "m09-l03-p16 السؤال 6 أ — العنوان via في التوجيه الثابت → جرّب في المختبر: التوجيه الثابت والعنوان via",
+      "m09-l03-p19 السؤال 6 د — قائمة التوجّه MyAccessList → جرّب في المختبر: ترتيب الأسطر في قائمة الوصول",
+      "m09-l04-p01 السؤال 7 أ — تعريف المفتاح خادم VTP → جرّب في المختبر: المفتاح الرئيسي خادم VTP",
+      "m09-l04-p03 السؤال 7 ج — تعريف DOT1Q لـ VLAN12 → جرّب في المختبر: المنفذ الفرعي لـ VLAN12 في الراوتر SCHOOL",
+      "m09-l04-p04 السؤال 7 د — خادم DHCP لشبكة Teachers → جرّب في المختبر: خادم DHCP لشبكة Teachers",
+    ]);
+  });
+  it("each one comes after the question's own answer, has a unique title and a goal for every check", async () => {
+    const all = buildsOf(await loadAll());
+    expect(new Set(all.map(x => x.b.title)).size).toBe(all.length);
+    for (const { page, b } of all) {
+      expect(b.title.startsWith("جرّب في المختبر: "), b.id).toBe(true);
+      expect(b.version, b.id).toBe(1);
+      const last = page.blocks.findLastIndex(x => x.type === "practice");
+      expect(last, b.id).toBeGreaterThanOrEqual(0);
+      expect(page.blocks.indexOf(b), b.id).toBeGreaterThan(last);
+      expect(b.config.task.goals.map(g => g.id), b.id).toEqual((b.config.checks ?? []).map(c => c.id));
+    }
+  });
+  it("checked by the server, never counted in Study Strength (review RF1: the owner decides whether they count, §12.5)", async () => {
+    const all = buildsOf(await loadAll());
+    const check = JSON.parse(readFileSync(root(`api/src/data/learning-check/${CID}.json`), "utf8")) as { pages: Record<string, { activities: Record<string, { study?: boolean }> }> };
+    const study = readFileSync(root(`api/src/data/learning-study/${CID}.json`), "utf8");
+    for (const { page, b } of all) {
+      expect(b.studyEligible, b.id).toBe(false);
+      expect(check.pages[page.id]?.activities?.[b.id]?.study, b.id).toBe(false);      // checked: in the check index, not a study one
+      expect(study.includes('"' + b.id + '"'), b.id).toBe(false);
+    }
+  });
+  it("the text the browser is given (title, description, intro, goals, fallback, and the hints of a wrong check) never prints an answer of the page's own questions", () => {
+    const check = JSON.parse(readFileSync(root(`api/src/data/learning-check/${CID}.json`), "utf8")) as { pages: Record<string, { activities: Record<string, { shown?: string; key?: { accept?: string[]; answer?: unknown }; feedback?: { hints?: string[] } }> }> };
+    const norm = (t: unknown) => String(t ?? "").replace(/[\u2066-\u2069\u200e\u200f]/g, "").replace(/`/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+    // what the exercise must say to build the network at all: the masks of its addresses, and the words VLAN 20 / Trunk of the switches
+    // it gives (the same words the page's questions ask for) — reviewed one by one (review RF1)
+    const ALLOWED = new Set(["m03-l03-p08 255.255.255.0", "m03-l03-p11 255.255.255.0", "m04-l04-p08 vlan 20", "m04-l04-p08 trunk"]);
+    const leaks: string[] = [];
+    for (const m of manifest.modules) {
+      const served = JSON.parse(readFileSync(root(`api/src/data/learning-content/${CID}/${m.id}.json`), "utf8")) as { lessons: { pages: { id: string; blocks: Record<string, unknown>[] }[] }[] };
+      for (const page of served.lessons.flatMap(l => l.pages)) {
+        const builds = page.blocks.filter(b => b.simulationType === "network-build");
+        if (!builds.length) continue;
+        const rest = norm(JSON.stringify(page.blocks.filter(b => b.simulationType !== "network-build")));
+        for (const b of builds) {
+          const task = (b.config as { task: { intro: string; goals: { label: string }[] } }).task;
+          // the hints come back on any wrong check, before the page's questions are answered (review RF2)
+          const hints = check.pages[page.id]?.activities[b.id as string]?.feedback?.hints ?? [];
+          const text = norm([b.title, b.description, (b.fallback as { text?: string } | undefined)?.text, task.intro, ...task.goals.map(g => g.label), ...hints].join(" | "));
+          for (const e of Object.values(check.pages[page.id]?.activities ?? {})) {
+            for (const a of [e.shown, ...(e.key?.accept ?? []), typeof e.key?.answer === "string" ? e.key.answer : null].map(norm)) {
+              if (a.length < 4 || rest.includes(a) || !text.includes(a)) continue;           // shown by the page itself: the exam gives it
+              const id = page.id.slice(CID.length + 1) + " " + a;
+              if (!ALLOWED.has(id)) leaks.push(id);
+            }
+          }
+        }
+      }
+    }
+    expect([...new Set(leaks)]).toEqual([]);
+  });
+  it("…nor names an option of the page's multiple-choice question, nor prints what sets its right option apart (review RF2)", () => {
+    const check = JSON.parse(readFileSync(root(`api/src/data/learning-check/${CID}.json`), "utf8")) as { pages: Record<string, { activities: Record<string, { key?: { kind?: string; correct?: string[] }; feedback?: { hints?: string[] } }> }> };
+    const norm = (t: unknown) => String(t ?? "").replace(/[⁦-⁩‎‏]/g, "").replace(/`/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+    // the Latin / number tokens of a text: commands, addresses, port names, passwords
+    const toks = (t: unknown) => new Set(norm(t).split(/[\s,،؛:;()«»"'—–]+/).map(x => x.replace(/\.+$/, "")).filter(x => /[a-z0-9]/.test(x) && x.length >= 2));
+    const NAMES_AN_OPTION = /الإمكاني|الإجابة الصحيحة|كما في الجواب|هذا هو الخلل|\((?:أ|ب|ج|د|هـ|و)\)/;
+    type Mc = { id: string; question?: { kind?: string; options?: { id: string; text: string }[] } };
+    const leaks: string[] = [];
+    for (const m of manifest.modules) {
+      const served = JSON.parse(readFileSync(root(`api/src/data/learning-content/${CID}/${m.id}.json`), "utf8")) as { lessons: { pages: { id: string; blocks: Record<string, unknown>[] }[] }[] };
+      for (const page of served.lessons.flatMap(l => l.pages)) {
+        const builds = page.blocks.filter(b => b.simulationType === "network-build");
+        if (!builds.length) continue;
+        const rest = page.blocks.filter(b => b.simulationType !== "network-build") as Mc[];
+        // what the page shows anyway (its stem, figures, prompts), without the options
+        const shown = toks(JSON.stringify(rest.map(b => b.question ? { ...b, question: { ...b.question, options: undefined } } : b)));
+        for (const b of builds) {
+          const task = (b.config as { task: { intro: string; goals: { label: string }[] } }).task;
+          const raw = [b.title, b.description, task.intro, ...task.goals.map(g => g.label), ...(check.pages[page.id]?.activities[b.id as string]?.feedback?.hints ?? [])].join(" | ");
+          const where = page.id.slice(CID.length + 1);
+          if (NAMES_AN_OPTION.test(norm(raw))) leaks.push(where + " names an option: " + norm(raw).match(NAMES_AN_OPTION)![0]);
+          const text = toks(raw);
+          for (const q of rest) {
+            const key = check.pages[page.id]?.activities[q.id]?.key;
+            if (key?.kind !== "multipleChoice" || !q.question?.options) continue;
+            const right = q.question.options.filter(o => key.correct?.includes(o.id));
+            const wrong = new Set(q.question.options.filter(o => !key.correct?.includes(o.id)).flatMap(o => [...toks(o.text)]));
+            for (const o of right) for (const t of toks(o.text)) if (!wrong.has(t) && !shown.has(t) && text.has(t)) leaks.push(where + " " + t);
+          }
+        }
+      }
+    }
+    expect([...new Set(leaks)]).toEqual([]);
+  });
+  it("every near-miss network misses exactly the goals it should (the real judge)", async () => {
+    const all = buildsOf(await loadAll());
+    const proofs = LAB_PROOFS as { of: { title: string }; why: string; network: { config: unknown; actions: unknown[] }; fails: string[] }[];
+    expect(proofs.length).toBeGreaterThanOrEqual(all.length);
+    for (const { b } of all) expect(proofs.some(p => p.of.title === b.title), "a near-miss for " + b.title).toBe(true);
+    for (const p of proofs) {
+      const found = all.find(x => x.b.title === p.of.title);
+      expect(found, p.why).toBeDefined();
+      const key = networkBuildKey(found!.b) as Extract<StudyActivityKey, { kind: "network-build" }>;
+      const v = judgeNetworkBuild(key, { kind: "network-build", config: p.network.config, actions: p.network.actions });
+      expect(v.status, p.why).toBe("judged");
+      if (v.status !== "judged") continue;
+      expect(v.correct, p.why).toBe(false);
+      expect(Object.entries(v.parts).filter(([, ok]) => !ok).map(([id]) => id).sort(), p.why).toEqual([...p.fails].sort());
+    }
+  });
+});
+
 describe("791381b — what the browser and the server are given", () => {
   it("a served body carries no right option, answer, accepted spelling or solution — every answer is checked by the server", () => {
     for (const m of manifest.modules) {
       const served = JSON.parse(readFileSync(root(`api/src/data/learning-content/${CID}/${m.id}.json`), "utf8"));
       const text = JSON.stringify(served);
-      for (const banned of ['"correct"', '"answer"', '"accept"', '"feedback"', '"explanation"']) expect(text.includes(banned), m.id + " " + banned).toBe(false);
+      for (const banned of ['"correct"', '"answer"', '"accept"', '"feedback"', '"explanation"', '"solution"', '"checks"']) expect(text.includes(banned), m.id + " " + banned).toBe(false);
       const blocks = (served.lessons as { pages: { blocks: { type: string; serverCheck?: boolean; reveal?: boolean }[] }[] }[]).flatMap(l => l.pages.flatMap(p => p.blocks));
       for (const b of blocks.filter(x => x.type === "practice")) { expect(b.serverCheck).toBe(true); expect(b.reveal).toBe(true); }
     }

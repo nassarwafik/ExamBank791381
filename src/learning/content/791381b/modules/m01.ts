@@ -1976,6 +1976,335 @@ const m01: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l03-p12-b07",
+              "type": "simulation",
+              "origin": "teacher-enrichment",
+              "simulationType": "network-build",
+              "version": 1,
+              "studyEligible": false,
+              "title": "جرّب في المختبر: OSPF في الراوتر R1",
+              "description": "ابنِ شبكة السؤال، واكتب في R1 أمرَي network اللذين أكملتهما، ثم اضغط «تحقّق من شبكتي».",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "fallback": {
+                "text": "تمرين بناء شبكة في مختبر الشبكات: ابنِ شبكة السؤال، واكتب الأوامر التي يطلبها، ثم اضغط «تحقّق من شبكتي»."
+              },
+              "config": {
+                "task": {
+                  "intro": "ابنِ راوترين وحاسوبين: أضف R1 أوّلًا ثم R2، ثم PC1 ثم PC2. صِل ⁦R1 g0/0⁩ بـ PC1، و⁦R2 g0/0⁩ بـ PC2، و⁦R1 g0/1⁩ بـ ⁦R2 g0/1⁩ (هذا الرابط هو الشبكة ⁦172.16.0.0/16⁩ من الرسم). العناوين: ⁦R1 g0/0 = 192.168.10.1⁩ و⁦R2 g0/0 = 192.168.20.1⁩ بالقناع ⁦255.255.255.0⁩، و⁦R1 g0/1 = 172.16.1.1⁩ و⁦R2 g0/1 = 172.16.1.2⁩ بالقناع ⁦255.255.0.0⁩؛ ⁦PC1 = 192.168.10.10⁩ وبوّابته ⁦192.168.10.1⁩، ⁦PC2 = 192.168.20.10⁩ وبوّابته ⁦192.168.20.1⁩ (القناع ⁦255.255.255.0⁩). لا تنسَ ⁦no shutdown⁩ في كل منفذ. في R2 اكتب: ⁦router ospf 1⁩ ثم ⁦network 192.168.20.1 0.0.0.0 area 0⁩ ثم ⁦network 172.16.1.2 0.0.0.0 area 0⁩ (هنا كل سطر يضمّ منفذًا واحدًا بعنوانه، فالـ wildcard هو ⁦0.0.0.0⁩). وفي R1 اكتب ⁦router ospf 1⁩ والأمرين اللذين أكملتهما في السؤال. (في الامتحان اسم المنفذ Fa0/0؛ في المختبر g0/0 وg0/1.)",
+                  "goals": [
+                    {
+                      "id": "link",
+                      "label": "R1 وR2 موصولان (الشبكة ⁦172.16.0.0/16⁩)"
+                    },
+                    {
+                      "id": "r2",
+                      "label": "R2 تعلّم شبكة R1 ⁦192.168.10.0/24⁩ بـ OSPF (الحرف O)"
+                    },
+                    {
+                      "id": "r1",
+                      "label": "R1 تعلّم الشبكة ⁦192.168.20.0/24⁩ بـ OSPF (الحرف O)"
+                    },
+                    {
+                      "id": "ping",
+                      "label": "PC1 يصل إلى PC2 (⁦192.168.20.10⁩)"
+                    }
+                  ],
+                  "kinds": [
+                    "router",
+                    "pc"
+                  ],
+                  "lab": true
+                },
+                "checks": [
+                  {
+                    "id": "link",
+                    "label": "R1 وR2 موصولان (الشبكة ⁦172.16.0.0/16⁩)",
+                    "kind": "build.link",
+                    "a": "r1",
+                    "b": "r2"
+                  },
+                  {
+                    "id": "r2",
+                    "label": "R2 تعلّم شبكة R1 ⁦192.168.10.0/24⁩ بـ OSPF (الحرف O)",
+                    "kind": "lab.route",
+                    "deviceId": "r2",
+                    "network": "192.168.10.0/24",
+                    "code": "O"
+                  },
+                  {
+                    "id": "r1",
+                    "label": "R1 تعلّم الشبكة ⁦192.168.20.0/24⁩ بـ OSPF (الحرف O)",
+                    "kind": "lab.route",
+                    "deviceId": "r1",
+                    "network": "192.168.20.0/24",
+                    "code": "O"
+                  },
+                  {
+                    "id": "ping",
+                    "label": "PC1 يصل إلى PC2 (⁦192.168.20.10⁩)",
+                    "kind": "lab.reach",
+                    "source": "pc1",
+                    "destination": "192.168.20.10",
+                    "value": true
+                  }
+                ],
+                "feedback": {
+                  "correctFeedback": "ممتاز! بنيت شبكة السؤال وبرمجتها بنفسك، وهي تعمل كما في الامتحان.",
+                  "incorrectFeedback": "شبكتك لا تحقّق كل الأهداف بعد. انظر إلى الأهداف المعلّمة بـ ✕.",
+                  "hints": [
+                    "الـ wildcard عكس القناع: اطرح كل خانة من خانات القناع من 255.",
+                    "في R1 سطر network لكل شبكة موصولة به: عنوان الشبكة (لا عنوان المنفذ)، ثم الـ wildcard، ثم ⁦area 0⁩.",
+                    "إذا لم يتعلّم R2 الشبكة ⁦192.168.10.0/24⁩، فالسطر الأول ناقص في R1. جرّب ⁦show ip route⁩ في R2."
+                  ],
+                  "explanation": "كل أمر network في OSPF يقول للراوتر: شغّل OSPF على المنافذ التي في هذه الشبكة، وأعلن عنها لجيرانك. السطر الأول يعلن شبكة PC1، والثاني يشغّل OSPF على الرابط إلى R2، فيتبادلان المسارات ويظهر الحرف O في جدول التوجيه. انتبه: المختبر لا يميّز المناطق، فلو كتبت area أخرى لشبكة PC1 لتعلّمها R2 هنا بالحرف O؛ الراوتر الحقيقي يعرضها بـ O IA. والجواب: area 0. ويقبل المختبر أيضًا سطرًا أوسع يضمّ عنوان المنفذ (مثل ⁦192.168.0.0 0.0.255.255⁩)، لكنّ جواب السؤال هو wildcard الشبكة نفسها: ⁦0.0.0.255⁩."
+                },
+                "solution": {
+                  "config": {
+                    "v": 2,
+                    "devices": [
+                      {
+                        "id": "r1",
+                        "kind": "router",
+                        "label": "R1",
+                        "x": 0.3,
+                        "y": 0.15
+                      },
+                      {
+                        "id": "r2",
+                        "kind": "router",
+                        "label": "R2",
+                        "x": 0.7,
+                        "y": 0.15
+                      },
+                      {
+                        "id": "pc1",
+                        "kind": "pc",
+                        "label": "PC1",
+                        "x": 0.3,
+                        "y": 0.85
+                      },
+                      {
+                        "id": "pc2",
+                        "kind": "pc",
+                        "label": "PC2",
+                        "x": 0.7,
+                        "y": 0.85
+                      }
+                    ],
+                    "links": [
+                      {
+                        "id": "l1",
+                        "a": {
+                          "deviceId": "r1",
+                          "port": "g0/1"
+                        },
+                        "b": {
+                          "deviceId": "r2",
+                          "port": "g0/1"
+                        }
+                      },
+                      {
+                        "id": "l2",
+                        "a": {
+                          "deviceId": "r1",
+                          "port": "g0/0"
+                        },
+                        "b": {
+                          "deviceId": "pc1",
+                          "port": "eth0"
+                        }
+                      },
+                      {
+                        "id": "l3",
+                        "a": {
+                          "deviceId": "r2",
+                          "port": "g0/0"
+                        },
+                        "b": {
+                          "deviceId": "pc2",
+                          "port": "eth0"
+                        }
+                      }
+                    ]
+                  },
+                  "actions": [
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "enable"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "configure terminal"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "interface g0/0"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "ip address 192.168.10.1 255.255.255.0"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "no shutdown"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "exit"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "interface g0/1"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "ip address 172.16.1.1 255.255.0.0"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "no shutdown"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "exit"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "router ospf 1"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "network 192.168.10.0 0.0.0.255 area 0"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "network 172.16.0.0 0.0.255.255 area 0"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "exit"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "end"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "enable"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "configure terminal"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "interface g0/0"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "ip address 192.168.20.1 255.255.255.0"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "no shutdown"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "exit"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "interface g0/1"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "ip address 172.16.1.2 255.255.0.0"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "no shutdown"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "exit"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "router ospf 1"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "network 192.168.20.1 0.0.0.0 area 0"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "network 172.16.1.2 0.0.0.0 area 0"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "exit"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "end"
+                    },
+                    {
+                      "type": "host.setStatic",
+                      "deviceId": "pc1",
+                      "adapter": "eth0",
+                      "address": "192.168.10.10",
+                      "mask": "255.255.255.0",
+                      "gateway": "192.168.10.1",
+                      "dns": ""
+                    },
+                    {
+                      "type": "host.setStatic",
+                      "deviceId": "pc2",
+                      "adapter": "eth0",
+                      "address": "192.168.20.10",
+                      "mask": "255.255.255.0",
+                      "gateway": "192.168.20.1",
+                      "dns": ""
+                    }
+                  ]
+                }
+              }
             }
           ]
         },
@@ -2182,6 +2511,469 @@ const m01: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l03-p15-b06",
+              "type": "simulation",
+              "origin": "teacher-enrichment",
+              "simulationType": "network-build",
+              "version": 1,
+              "studyEligible": false,
+              "title": "جرّب في المختبر: التوجيه الثابت وقائمة الوصول 30",
+              "description": "ابنِ شبكة البنود «ي ب» – «ي د»: اكتب في R2 التوجيه الثابت إلى شبكة PC-2، وفي R1 قائمة الوصول 30، ثم اضغط «تحقّق من شبكتي».",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "fallback": {
+                "text": "تمرين بناء شبكة في مختبر الشبكات: ابنِ شبكة السؤال، واكتب الأوامر التي يطلبها، ثم اضغط «تحقّق من شبكتي»."
+              },
+              "config": {
+                "task": {
+                  "intro": "ابنِ راوترين ومفتاحًا وأربعة حواسيب: أضف R1 أوّلًا ثم R2، ثم المفتاح SW1، ثم PC1 ثم PC2 ثم PC3 ثم PC4. صِل ⁦R1 g0/0⁩ بـ PC1 (الحاسوب PC-1)، و⁦R1 g0/1⁩ بالمنفذ ⁦f0/1⁩ في SW1، وPC2 (الحاسوب PC-2) بـ ⁦f0/2⁩ في SW1، وPC4 (حاسوب آخر في شبكة PC-2، ليس في الرسم) بـ ⁦f0/3⁩ في SW1، والراوترين بكابل تسلسلي من ⁦s0/0/0⁩ إلى ⁦s0/0/0⁩، و⁦R2 g0/0⁩ بـ PC3 (هو مكان الإنترنت في الرسم). العناوين كما في الامتحان (القناع ⁦255.255.255.0⁩ في كل مكان): ⁦R1 g0/0 = 192.16.1.254⁩، ⁦R1 g0/1 = 192.16.2.254⁩، ⁦R1 s0/0/0 = 192.16.3.1⁩ ومعه ⁦clock rate 64000⁩، ⁦R2 s0/0/0 = 192.16.3.2⁩، ⁦R2 g0/0 = 192.16.4.254⁩؛ ⁦PC1 = 192.16.1.1⁩ وبوّابته ⁦192.16.1.254⁩، ⁦PC2 = 192.16.2.1⁩ وبوّابته ⁦192.16.2.254⁩، ⁦PC3 = 192.16.4.10⁩ وبوّابته ⁦192.16.4.254⁩، ⁦PC4 = 192.16.2.2⁩ وبوّابته ⁦192.16.2.254⁩. لا تنسَ ⁦no shutdown⁩ في كل منفذ. في R1 أضف طريقًا افتراضيًّا نحو R2: ⁦ip route 0.0.0.0 0.0.0.0 192.16.3.2⁩. المطلوب: (1) في R2 التوجيه الثابت إلى شبكة PC-2 (جواب «ي ب»)، وكذلك إلى شبكة PC-1؛ (2) في R1 قائمة الوصول 30 التي تمنع PC-2 من الدخول إلى مقطع PC-1 (جواب «ي د»)، على المنفذ g0/0 نحو PC-1 للخارج (out).",
+                  "goals": [
+                    {
+                      "id": "wan",
+                      "label": "R1 وR2 موصولان بالخطّ التسلسلي"
+                    },
+                    {
+                      "id": "route",
+                      "label": "R2 يعرف شبكة PC-2 ⁦192.16.2.0/24⁩ بتوجيه ثابت (S)"
+                    },
+                    {
+                      "id": "pc3pc2",
+                      "label": "PC3 (جهة الإنترنت) يصل إلى PC-2 (⁦192.16.2.1⁩)"
+                    },
+                    {
+                      "id": "blocked",
+                      "label": "PC-2 لا يصل إلى PC-1 (ممنوع بالقائمة 30)"
+                    },
+                    {
+                      "id": "pc3pc1",
+                      "label": "PC3 ما زال يصل إلى PC-1 (⁦192.16.1.1⁩)"
+                    },
+                    {
+                      "id": "pc4pc1",
+                      "label": "PC4 (في شبكة PC-2) ما زال يصل إلى PC-1: القائمة تمنع PC-2 وحده"
+                    },
+                    {
+                      "id": "pc2out",
+                      "label": "PC-2 ما زال يصل إلى PC3 (القائمة لا تمنعه من غير ذلك)"
+                    }
+                  ],
+                  "kinds": [
+                    "router",
+                    "switch",
+                    "pc"
+                  ],
+                  "lab": true
+                },
+                "checks": [
+                  {
+                    "id": "wan",
+                    "label": "R1 وR2 موصولان بالخطّ التسلسلي",
+                    "kind": "build.link",
+                    "a": "r1",
+                    "b": "r2"
+                  },
+                  {
+                    "id": "route",
+                    "label": "R2 يعرف شبكة PC-2 ⁦192.16.2.0/24⁩ بتوجيه ثابت (S)",
+                    "kind": "lab.route",
+                    "deviceId": "r2",
+                    "network": "192.16.2.0/24",
+                    "code": "S"
+                  },
+                  {
+                    "id": "pc3pc2",
+                    "label": "PC3 (جهة الإنترنت) يصل إلى PC-2 (⁦192.16.2.1⁩)",
+                    "kind": "lab.reach",
+                    "source": "pc3",
+                    "destination": "192.16.2.1",
+                    "value": true
+                  },
+                  {
+                    "id": "blocked",
+                    "label": "PC-2 لا يصل إلى PC-1 (ممنوع بالقائمة 30)",
+                    "kind": "lab.reach",
+                    "source": "pc2",
+                    "destination": "192.16.1.1",
+                    "value": false
+                  },
+                  {
+                    "id": "pc3pc1",
+                    "label": "PC3 ما زال يصل إلى PC-1 (⁦192.16.1.1⁩)",
+                    "kind": "lab.reach",
+                    "source": "pc3",
+                    "destination": "192.16.1.1",
+                    "value": true
+                  },
+                  {
+                    "id": "pc4pc1",
+                    "label": "PC4 (في شبكة PC-2) ما زال يصل إلى PC-1: القائمة تمنع PC-2 وحده",
+                    "kind": "lab.reach",
+                    "source": "pc4",
+                    "destination": "192.16.1.1",
+                    "value": true
+                  },
+                  {
+                    "id": "pc2out",
+                    "label": "PC-2 ما زال يصل إلى PC3 (القائمة لا تمنعه من غير ذلك)",
+                    "kind": "lab.reach",
+                    "source": "pc2",
+                    "destination": "192.16.4.10",
+                    "value": true
+                  }
+                ],
+                "feedback": {
+                  "correctFeedback": "ممتاز! بنيت شبكة السؤال وبرمجتها بنفسك، وهي تعمل كما في الامتحان.",
+                  "incorrectFeedback": "شبكتك لا تحقّق كل الأهداف بعد. انظر إلى الأهداف المعلّمة بـ ✕.",
+                  "hints": [
+                    "في R2: ⁦ip route 192.16.2.0 255.255.255.0 192.16.3.1⁩ — الشبكة، قناعها، ثم عنوان R1 على الخطّ بينهما. وبنفس الطريقة للشبكة ⁦192.16.1.0⁩.",
+                    "في R1 قائمة معيارية رقمها 30 تفحص المصدر فقط: سطر يمنع عنوان PC-2 وحده (wildcard من أصفار)، ثم سطر يسمح بكل الباقي — بدونه يمنع الـ deny الخفيّ كل شيء.",
+                    "ثم اربط القائمة بالمنفذ الذي يقود إلى PC-1، باتّجاه الخروج (⁦ip access-group 30 out⁩ داخل ذلك المنفذ). جرّب ⁦show access-lists⁩."
+                  ],
+                  "explanation": "التوجيه الثابت يعلّم R2 أين الشبكة البعيدة: كل رزمة إلى ⁦192.16.2.0/24⁩ تُرسل إلى R1 (⁦192.16.3.1⁩). قائمة الوصول 30 قائمة معياريّة تفحص المصدر فقط: على المنفذ نحو PC-1 تمنع ما مصدره PC-2، وتسمح بكل ما عداه؛ لذلك ما زال PC-2 يصل إلى غير PC-1، وما زال الآخرون يصلون إلى PC-1، ومنهم PC4 في شبكة PC-2 نفسها (الـ wildcard ⁦0.0.0.0⁩ يطابق عنوانًا واحدًا فقط)."
+                },
+                "solution": {
+                  "config": {
+                    "v": 2,
+                    "devices": [
+                      {
+                        "id": "r1",
+                        "kind": "router",
+                        "label": "R1",
+                        "x": 0.35,
+                        "y": 0.2
+                      },
+                      {
+                        "id": "r2",
+                        "kind": "router",
+                        "label": "R2",
+                        "x": 0.8,
+                        "y": 0.2
+                      },
+                      {
+                        "id": "sw1",
+                        "kind": "switch",
+                        "label": "SW1",
+                        "x": 0.15,
+                        "y": 0.5
+                      },
+                      {
+                        "id": "pc1",
+                        "kind": "pc",
+                        "label": "PC1",
+                        "x": 0.55,
+                        "y": 0.85
+                      },
+                      {
+                        "id": "pc2",
+                        "kind": "pc",
+                        "label": "PC2",
+                        "x": 0.05,
+                        "y": 0.85
+                      },
+                      {
+                        "id": "pc3",
+                        "kind": "pc",
+                        "label": "PC3",
+                        "x": 0.8,
+                        "y": 0.85
+                      },
+                      {
+                        "id": "pc4",
+                        "kind": "pc",
+                        "label": "PC4",
+                        "x": 0.3,
+                        "y": 0.85
+                      }
+                    ],
+                    "links": [
+                      {
+                        "id": "l1",
+                        "a": {
+                          "deviceId": "r1",
+                          "port": "s0/0/0"
+                        },
+                        "b": {
+                          "deviceId": "r2",
+                          "port": "s0/0/0"
+                        }
+                      },
+                      {
+                        "id": "l2",
+                        "a": {
+                          "deviceId": "r1",
+                          "port": "g0/0"
+                        },
+                        "b": {
+                          "deviceId": "pc1",
+                          "port": "eth0"
+                        }
+                      },
+                      {
+                        "id": "l3",
+                        "a": {
+                          "deviceId": "r1",
+                          "port": "g0/1"
+                        },
+                        "b": {
+                          "deviceId": "sw1",
+                          "port": "f0/1"
+                        }
+                      },
+                      {
+                        "id": "l4",
+                        "a": {
+                          "deviceId": "sw1",
+                          "port": "f0/2"
+                        },
+                        "b": {
+                          "deviceId": "pc2",
+                          "port": "eth0"
+                        }
+                      },
+                      {
+                        "id": "l5",
+                        "a": {
+                          "deviceId": "sw1",
+                          "port": "f0/3"
+                        },
+                        "b": {
+                          "deviceId": "pc4",
+                          "port": "eth0"
+                        }
+                      },
+                      {
+                        "id": "l6",
+                        "a": {
+                          "deviceId": "r2",
+                          "port": "g0/0"
+                        },
+                        "b": {
+                          "deviceId": "pc3",
+                          "port": "eth0"
+                        }
+                      }
+                    ]
+                  },
+                  "actions": [
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "enable"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "configure terminal"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "interface g0/0"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "ip address 192.16.1.254 255.255.255.0"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "no shutdown"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "exit"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "interface g0/1"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "ip address 192.16.2.254 255.255.255.0"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "no shutdown"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "exit"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "interface s0/0/0"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "ip address 192.16.3.1 255.255.255.0"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "clock rate 64000"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "no shutdown"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "exit"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "ip route 0.0.0.0 0.0.0.0 192.16.3.2"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "access-list 30 deny 192.16.2.1 0.0.0.0"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "access-list 30 permit any"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "interface g0/0"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "ip access-group 30 out"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "exit"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "end"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "enable"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "configure terminal"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "interface g0/0"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "ip address 192.16.4.254 255.255.255.0"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "no shutdown"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "exit"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "interface s0/0/0"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "ip address 192.16.3.2 255.255.255.0"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "no shutdown"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "exit"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "ip route 192.16.2.0 255.255.255.0 192.16.3.1"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "ip route 192.16.1.0 255.255.255.0 192.16.3.1"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "end"
+                    },
+                    {
+                      "type": "host.setStatic",
+                      "deviceId": "pc1",
+                      "adapter": "eth0",
+                      "address": "192.16.1.1",
+                      "mask": "255.255.255.0",
+                      "gateway": "192.16.1.254",
+                      "dns": ""
+                    },
+                    {
+                      "type": "host.setStatic",
+                      "deviceId": "pc2",
+                      "adapter": "eth0",
+                      "address": "192.16.2.1",
+                      "mask": "255.255.255.0",
+                      "gateway": "192.16.2.254",
+                      "dns": ""
+                    },
+                    {
+                      "type": "host.setStatic",
+                      "deviceId": "pc3",
+                      "adapter": "eth0",
+                      "address": "192.16.4.10",
+                      "mask": "255.255.255.0",
+                      "gateway": "192.16.4.254",
+                      "dns": ""
+                    },
+                    {
+                      "type": "host.setStatic",
+                      "deviceId": "pc4",
+                      "adapter": "eth0",
+                      "address": "192.16.2.2",
+                      "mask": "255.255.255.0",
+                      "gateway": "192.16.2.254",
+                      "dns": ""
+                    }
+                  ]
+                }
+              }
             }
           ]
         },
@@ -2394,6 +3186,366 @@ const m01: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m01-l03-p17-b10",
+              "type": "simulation",
+              "origin": "teacher-enrichment",
+              "simulationType": "network-build",
+              "version": 1,
+              "studyEligible": false,
+              "title": "جرّب في المختبر: Router-on-a-Stick بعد الإصلاح",
+              "description": "ابنِ شبكة السؤال بالإصلاح الصحيح، ثم اضغط «تحقّق من شبكتي»: PC-1 في VLAN 10 يجب أن يصل إلى PC-2 في VLAN 20.",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "fallback": {
+                "text": "تمرين بناء شبكة في مختبر الشبكات: ابنِ شبكة السؤال، واكتب الأوامر التي يطلبها، ثم اضغط «تحقّق من شبكتي»."
+              },
+              "config": {
+                "task": {
+                  "intro": "ابنِ راوترًا R1 ومفتاحًا SW1 وحاسوبين PC1 ثم PC2. صِل ⁦R1 g0/0⁩ بالمنفذ ⁦g0/1⁩ في SW1 (في الامتحان Gi1/1)، وPC1 بـ ⁦f0/1⁩، وPC2 بـ ⁦f0/15⁩. في SW1: ⁦vlan 10⁩ ثم ⁦vlan 20⁩ (كل واحد ثم ⁦exit⁩)؛ ثم ⁦interface f0/1⁩ و⁦switchport mode access⁩ و⁦switchport access vlan 10⁩، و⁦interface f0/15⁩ و⁦switchport mode access⁩ و⁦switchport access vlan 20⁩؛ ثم ⁦interface g0/1⁩ و⁦switchport mode trunk⁩ (المنفذ نحو الراوتر). في R1: شغّل ⁦g0/0⁩ (⁦no shutdown⁩، بلا عنوان)، وعرّف المنفذين الفرعيّين كما في المخرَج: ⁦g0/0.15⁩ بالعنوان ⁦192.168.10.254⁩ و⁦g0/0.20⁩ بالعنوان ⁦192.168.20.254⁩، كلاهما بالقناع ⁦255.255.255.0⁩ — لكن بالإصلاح الذي وجدته في السؤال. ⁦PC1 = 192.168.10.1⁩ وبوّابته ⁦192.168.10.254⁩، ⁦PC2 = 192.168.20.1⁩ وبوّابته ⁦192.168.20.254⁩ (القناع ⁦255.255.255.0⁩).",
+                  "goals": [
+                    {
+                      "id": "trunk",
+                      "label": "SW1: المنفذ ⁦g0/1⁩ نحو الراوتر في وضع Trunk"
+                    },
+                    {
+                      "id": "a1",
+                      "label": "SW1: المنفذ ⁦f0/1⁩ (PC-1) في VLAN 10"
+                    },
+                    {
+                      "id": "a2",
+                      "label": "SW1: المنفذ ⁦f0/15⁩ (PC-2) في VLAN 20"
+                    },
+                    {
+                      "id": "s15",
+                      "label": "R1: المنفذ الفرعي ⁦g0/0.15⁩ (بوّابة PC-1) مربوط بـ VLAN 10"
+                    },
+                    {
+                      "id": "s20",
+                      "label": "R1: المنفذ الفرعي ⁦g0/0.20⁩ مربوط بـ VLAN 20"
+                    },
+                    {
+                      "id": "far",
+                      "label": "PC-1 في VLAN 10 يصل إلى PC-2 في VLAN 20"
+                    }
+                  ],
+                  "kinds": [
+                    "router",
+                    "switch",
+                    "pc"
+                  ]
+                },
+                "checks": [
+                  {
+                    "id": "trunk",
+                    "label": "SW1: المنفذ ⁦g0/1⁩ نحو الراوتر في وضع Trunk",
+                    "weight": 1,
+                    "kind": "switch.portMode",
+                    "deviceId": "sw1",
+                    "interface": "g0/1",
+                    "value": "trunk"
+                  },
+                  {
+                    "id": "a1",
+                    "label": "SW1: المنفذ ⁦f0/1⁩ (PC-1) في VLAN 10",
+                    "weight": 1,
+                    "kind": "switch.accessVlan",
+                    "deviceId": "sw1",
+                    "interface": "f0/1",
+                    "value": 10
+                  },
+                  {
+                    "id": "a2",
+                    "label": "SW1: المنفذ ⁦f0/15⁩ (PC-2) في VLAN 20",
+                    "weight": 1,
+                    "kind": "switch.accessVlan",
+                    "deviceId": "sw1",
+                    "interface": "f0/15",
+                    "value": 20
+                  },
+                  {
+                    "id": "s15",
+                    "label": "R1: المنفذ الفرعي ⁦g0/0.15⁩ (بوّابة PC-1) مربوط بـ VLAN 10",
+                    "weight": 1,
+                    "kind": "router.subinterfaceVlan",
+                    "deviceId": "r1",
+                    "interface": "g0/0.15",
+                    "value": 10
+                  },
+                  {
+                    "id": "s20",
+                    "label": "R1: المنفذ الفرعي ⁦g0/0.20⁩ مربوط بـ VLAN 20",
+                    "weight": 1,
+                    "kind": "router.subinterfaceVlan",
+                    "deviceId": "r1",
+                    "interface": "g0/0.20",
+                    "value": 20
+                  },
+                  {
+                    "id": "far",
+                    "label": "PC-1 في VLAN 10 يصل إلى PC-2 في VLAN 20",
+                    "weight": 1,
+                    "kind": "reachability",
+                    "source": "pc1",
+                    "destination": "pc2",
+                    "value": true
+                  }
+                ],
+                "feedback": {
+                  "correctFeedback": "ممتاز! بنيت شبكة السؤال وبرمجتها بنفسك، وهي تعمل كما في الامتحان.",
+                  "incorrectFeedback": "شبكتك لا تحقّق كل الأهداف بعد. انظر إلى الأهداف المعلّمة بـ ✕.",
+                  "hints": [
+                    "في SW1: ⁦interface g0/1⁩ ثم ⁦switchport mode trunk⁩.",
+                    "في R1: ⁦interface g0/0.15⁩ ثم ⁦encapsulation dot1Q 10⁩ ثم ⁦ip address 192.168.10.254 255.255.255.0⁩ — رقم الـ VLAN في encapsulation هو ما يهمّ، لا رقم المنفذ الفرعي.",
+                    "جرّب أوّلًا ⁦encapsulation dot1Q 15⁩ كما في الامتحان، وانظر أنّ PC-1 لا يصل؛ ثم أصلحه."
+                  ],
+                  "explanation": "الراوتر يعرف لأيّ VLAN ينتمي المنفذ الفرعي من الأمر encapsulation dot1Q فقط. PC-1 في VLAN 10، فبوّابته ⁦192.168.10.254⁩ يجب أن تكون على منفذ فرعي معرّف لـ VLAN 10. اسم المنفذ الفرعي (15) يمكن أن يبقى كما هو."
+                },
+                "solution": {
+                  "config": {
+                    "v": 2,
+                    "devices": [
+                      {
+                        "id": "r1",
+                        "kind": "router",
+                        "label": "R1",
+                        "x": 0.5,
+                        "y": 0.1
+                      },
+                      {
+                        "id": "sw1",
+                        "kind": "switch",
+                        "label": "SW1",
+                        "x": 0.5,
+                        "y": 0.45
+                      },
+                      {
+                        "id": "pc1",
+                        "kind": "pc",
+                        "label": "PC1",
+                        "x": 0.25,
+                        "y": 0.88
+                      },
+                      {
+                        "id": "pc2",
+                        "kind": "pc",
+                        "label": "PC2",
+                        "x": 0.75,
+                        "y": 0.88
+                      }
+                    ],
+                    "links": [
+                      {
+                        "id": "l1",
+                        "a": {
+                          "deviceId": "r1",
+                          "port": "g0/0"
+                        },
+                        "b": {
+                          "deviceId": "sw1",
+                          "port": "g0/1"
+                        }
+                      },
+                      {
+                        "id": "l2",
+                        "a": {
+                          "deviceId": "sw1",
+                          "port": "f0/1"
+                        },
+                        "b": {
+                          "deviceId": "pc1",
+                          "port": "eth0"
+                        }
+                      },
+                      {
+                        "id": "l3",
+                        "a": {
+                          "deviceId": "sw1",
+                          "port": "f0/15"
+                        },
+                        "b": {
+                          "deviceId": "pc2",
+                          "port": "eth0"
+                        }
+                      }
+                    ]
+                  },
+                  "actions": [
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw1",
+                      "command": "enable"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw1",
+                      "command": "configure terminal"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw1",
+                      "command": "vlan 10"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw1",
+                      "command": "exit"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw1",
+                      "command": "vlan 20"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw1",
+                      "command": "exit"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw1",
+                      "command": "interface f0/1"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw1",
+                      "command": "switchport mode access"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw1",
+                      "command": "switchport access vlan 10"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw1",
+                      "command": "exit"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw1",
+                      "command": "interface f0/15"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw1",
+                      "command": "switchport mode access"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw1",
+                      "command": "switchport access vlan 20"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw1",
+                      "command": "exit"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw1",
+                      "command": "interface g0/1"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw1",
+                      "command": "switchport mode trunk"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw1",
+                      "command": "end"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "enable"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "configure terminal"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "interface g0/0"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "no shutdown"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "exit"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "interface g0/0.15"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "encapsulation dot1Q 10"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "ip address 192.168.10.254 255.255.255.0"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "exit"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "interface g0/0.20"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "encapsulation dot1Q 20"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "ip address 192.168.20.254 255.255.255.0"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "end"
+                    },
+                    {
+                      "type": "host.setStatic",
+                      "deviceId": "pc1",
+                      "adapter": "eth0",
+                      "address": "192.168.10.1",
+                      "mask": "255.255.255.0",
+                      "gateway": "192.168.10.254",
+                      "dns": ""
+                    },
+                    {
+                      "type": "host.setStatic",
+                      "deviceId": "pc2",
+                      "adapter": "eth0",
+                      "address": "192.168.20.1",
+                      "mask": "255.255.255.0",
+                      "gateway": "192.168.20.254",
+                      "dns": ""
+                    }
+                  ]
+                }
+              }
             }
           ]
         }

@@ -4,6 +4,7 @@
 // worked solution was written for this book (origin "teacher-enrichment") and is marked «حل مقترح» until the owner approves it. The
 // specialisation «التطبيقات الغرافية» (السؤال 27) is left out on the owner's decision (2026-12-13).
 import { STEM, FIG, LISTING, TABLE, MC, TF, INPUT, NOTE, Q } from "../dsl.mjs";
+import { OSPF, STATIC_ACL, ROAS } from "./lab2024.mjs";
 
 const TFQ = "حدّدوا بالنسبة لكل واحد من الأقوال، هل هو صحيح أو غير صحيح.";
 
@@ -366,6 +367,7 @@ export default {
           INPUT("الأمر الذي يعرّف الشبكة 172.16.0.0/16:", "network 172.16.0.0 0.0.255.255 area 0", `
             القناع لـ \`/16\` هو 255.255.0.0، وعكسه — الـ wildcard — هو 0.0.255.255.
             إذن: network 172.16.0.0 0.0.255.255 area 0.`),
+          OSPF,
         ]),
         Q("السؤال 26 ي ب — توجيه ثابت إلى شبكة PC-2", 13, [
           STEM("البنود «ي ب» – «ي د» تتطرّق إلى الطوبولوجيا التي أمامكم."),
@@ -406,6 +408,7 @@ export default {
             نطبّق القائمة على المنفذ الذي يقود إلى المقطع المطلوب، باتّجاه الخروج (out): المنفذ Fa0/0 نحو شبكة PC-1، الذي عنوانه 192.16.1.254.
             (في الرسم المنفذان مكتوب عليهما Fa0/0؛ المقصود المقطع الذي يجب ألّا يدخله PC-2.)`,
             ["fastethernet0/0", "fastethernet 0/0", "fa 0/0", "f0/0"]),
+          STATIC_ACL,
         ]),
         Q("السؤال 26 ط و — جدول MAC في المفتاح", 14, [
           STEM("معطاة رزمة معطيات وصلت إلى المفتاح (מתג) Switch-Main، وتشمل العناوين التالية:"),
@@ -453,6 +456,7 @@ export default {
           TF("4. بدل encapsulation dot1q 15 يجب تعريف encapsulation dot1q 10.", true, `
             PC-1 في VLAN 10، لكنّ المنفذ الفرعي الذي عنوانه 192.168.10.254 (بوّابة شبكة PC-1) معرّف لـ VLAN 15. لا يوجد منفذ فرعي لـ VLAN 10، فلا توجيه لـ PC-1.
             الإصلاح: encapsulation dot1q 10.`),
+          ROAS,
         ]),
       ],
     },
