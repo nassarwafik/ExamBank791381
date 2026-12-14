@@ -4,6 +4,7 @@
 // `random` (its output is random) is compiled and run only. Never run in the browser or by the API; a local evidence tool.
 //
 //   node scripts/prove-bagrut-csharp.mjs 899371b            needs the .NET 8 SDK (`dotnet`) on this computer
+//   node scripts/prove-bagrut-csharp.mjs 9899271            (BGB-D1) the same, with the classes of مبنى المعطيات
 //
 // The program is compiled as the book's on-device C# lab compiles it (tools/csharp-lab/Lab.cs): the same global usings, and a program
 // that declares no class is wrapped in `public class Program { … }`. Roslyn (csc) against the net8.0 reference assemblies, then run
@@ -12,7 +13,13 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtempSync, writeFileSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
+import { createRequire } from "node:module";
 import { loadCourse } from "./build-bagrut-course.mjs";
+
+// BGB-D1: a book written against its course's own classes (9899271: Node<T>, Stack<T>, Queue<T>, BinNode<T> of مبنى المعطيات) is
+// compiled WITH them, exactly as the book's C# editor runs it (api/src/lib/course-library.js: the classes after the program, a class
+// the program declares itself left out).
+const { withCourseLibrary } = createRequire(import.meta.url)("../api/src/lib/course-library.js");
 
 const GLOBAL_USINGS = ["System", "System.Collections.Generic", "System.IO", "System.Linq", "System.Net.Http", "System.Threading", "System.Threading.Tasks"]
   .map(n => "global using global::" + n + ";").join("\n") + "\n";
@@ -31,10 +38,11 @@ function dotnet() {
 }
 
 /** Compiles and runs one program; → { ok, stdout, error }. */
-export function runProgram(code, stdin, tools) {
+export function runProgram(code, stdin, tools, courseId = "") {
   const dir = mkdtempSync(join(tmpdir(), "bgb-cs-"));
   try {
-    writeFileSync(join(dir, "Program.cs"), DECLARES_CLASS.test(code) ? code : "public class Program {\n" + code + "\n}\n");
+    const program = DECLARES_CLASS.test(code) ? code : "public class Program {\n" + code + "\n}\n";
+    writeFileSync(join(dir, "Program.cs"), courseId ? withCourseLibrary(courseId, program, code) : program);
     writeFileSync(join(dir, "GlobalUsings.cs"), GLOBAL_USINGS);
     const c = spawnSync("dotnet", [tools.csc, "-nologo", "-langversion:latest", "-out:" + join(dir, "p.dll"), ...tools.refs, join(dir, "Program.cs"), join(dir, "GlobalUsings.cs")], { encoding: "utf8" });
     if (c.status !== 0) return { ok: false, error: "compile: " + (c.stdout + c.stderr).split("\n").filter(l => /error/.test(l)).join(" | ") };
@@ -54,7 +62,7 @@ if (process.argv[1] && process.argv[1].endsWith("prove-bagrut-csharp.mjs")) {
   let ok = 0, bad = 0, random = 0;
   for (const u of UNITS) for (const l of u.lessons) for (const p of l.pages) for (const b of p.blocks) {
     if (b.type !== "code" || b.origin !== "teacher-enrichment" || !("_expect" in b)) continue;
-    const r = runProgram(b.code, b._stdin, tools);
+    const r = runProgram(b.code, b._stdin, tools, id);
     const where = u.title + " · " + p.title;
     if (!r.ok) { bad++; console.log("FAIL  " + where + " — " + r.error); continue; }
     if (b._expect === null) { random++; ok++; console.log("ok*   " + where + " (random output, compiled and ran)"); continue; }

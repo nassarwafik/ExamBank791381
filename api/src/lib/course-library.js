@@ -11,7 +11,8 @@
 const fs = require("fs");
 const path = require("path");
 
-const FILES = Object.freeze({ "899271d": "899271d.cs" });
+// BGB-D1 — the Bagrut book of مبنى المعطيات (9899271) is written against the SAME classes: its worked programs run with this file.
+const FILES = Object.freeze({ "899271d": "899271d.cs", "9899271": "899271d.cs" });
 const CACHE = new Map();
 
 /** The library's top-level classes, in file order: [{ key: "Name/arity", code }]. Own properties only; unknown course → []. */

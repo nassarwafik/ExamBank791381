@@ -16,7 +16,7 @@ import { plain } from "./bagrut-course/dsl.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pad = n => String(n).padStart(2, "0");
-export const BAGRUT_COURSES = Object.freeze(["791381b", "899371b", "899271b"]);
+export const BAGRUT_COURSES = Object.freeze(["791381b", "899371b", "899271b", "9899271"]);
 
 /** Drops authoring-only fields (names starting with "_") and functions, recursively. */
 function clean(v) {
