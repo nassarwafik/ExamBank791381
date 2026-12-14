@@ -137,6 +137,8 @@ html[data-eb-reading-focus] .eb-lm-reader { padding: var(--eb-space-2) var(--eb-
   max-inline-size: 32ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   color: var(--eb-text-secondary); font-size: var(--eb-fs-12); font-weight: var(--eb-fw-medium);
 }
+/* A11Y2 — drawn, not text of the button: the button's visible text stays its name «التالي» (WCAG 2.5.3) */
+.learning-reader-navbtn-sub::before { content: attr(data-title); }
 @media (max-width: 479px) {
   .learning-reader-navbtn-sub { display: none; }
 }
