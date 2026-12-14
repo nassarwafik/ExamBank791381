@@ -55,7 +55,7 @@ const ASSUMPTIONS = 8;
 
 describe("9899271 — identity and registration", () => {
   it("is a catalog course with its card: the owner's name for it", () => {
-    expect(findLearningCourse(CID)).toMatchObject({ title: "9899271 امتحانات بجروت مبنى المعطيات", subject: "علم الحاسوب", status: "available" });
+    expect(findLearningCourse(CID)).toMatchObject({ title: "899271 حلول امتحانات بجروت مبنى المعطيات", code: "899271", subject: "علم الحاسوب", status: "available" });
     expect(registeredCourseIds()).toContain(CID);
     expect(manifest.courseId).toBe(CID);
     expect(manifest.title).toBe(findLearningCourse(CID)!.title);

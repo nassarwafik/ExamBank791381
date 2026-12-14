@@ -55,7 +55,7 @@ const isDesign = (b: ContentBlock) => b.type === "simulation" && (b.simulationTy
 
 describe("899271b — identity and registration", () => {
   it("is a catalog course with its card", () => {
-    expect(findLearningCourse(CID)).toMatchObject({ title: "899271 حلول امتحانات بجروت", subject: "علم الحاسوب", status: "available" });
+    expect(findLearningCourse(CID)).toMatchObject({ title: "899271 حلول امتحانات بجروت الموديلات الحسابية", subject: "علم الحاسوب", status: "available" });
     expect(registeredCourseIds()).toContain(CID);
     expect(manifest.courseId).toBe(CID);
     expect(manifest.title).toBe(findLearningCourse(CID)!.title);

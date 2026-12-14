@@ -2075,6 +2075,16 @@
       "page": "learning-search",
       "viewport": "all",
       "reason": "BGB-D1 (docs/enterprise-bagrut-exam-book-9899271.md) — the same eleventh course card «9899271 امتحانات بجروت مبنى المعطيات» (9899271) in the library under the search panel; the page is one card taller, nothing else moves."
+    },
+    {
+      "page": "learning",
+      "viewport": "all",
+      "reason": "BK1 (owner decision 2026-12-14) — two library cards are renamed: 899271b «899271 حلول امتحانات بجروت» → «899271 حلول امتحانات بجروت الموديلات الحسابية», and 9899271 «9899271 امتحانات بجروت مبنى المعطيات» → «899271 حلول امتحانات بجروت مبنى المعطيات», its eyebrow «كتاب 9899271» → «كتاب 899271» (a display code; the id is unchanged). The longer titles may wrap to one more line; nothing else moves."
+    },
+    {
+      "page": "learning-search",
+      "viewport": "all",
+      "reason": "BK1 (owner decision 2026-12-14) — the same two renamed cards (899271b, 9899271) in the library under the search panel; nothing else moves."
     }
   ]
 }

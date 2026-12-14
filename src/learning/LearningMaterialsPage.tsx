@@ -261,7 +261,7 @@ function CourseCard({ course, onOpen }: { course: LearningCourse; onOpen: () => 
     <article className="eb-lm-card" aria-labelledby={headingId}>
       <div className="eb-lm-cover" aria-hidden="true"><IconBook size={40} /></div>
       <div className="eb-lm-card-body">
-        <p className="eb-lm-card-eyebrow">كتاب {course.id}</p>
+        <p className="eb-lm-card-eyebrow">كتاب {course.code ?? course.id}</p>
         <h3 id={headingId} className="eb-lm-card-title">{course.title}</h3>
         <dl className="eb-lm-meta">
           <div><dt>المادة</dt><dd>{course.subject}</dd></div>
