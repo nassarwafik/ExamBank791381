@@ -18,6 +18,7 @@
 .learning-lab-status:empty{ display:none; }
 .learning-lab-status.is-right{ color:var(--eb-success-tx); }
 .learning-lab-status.is-wrong, .learning-lab-status.is-error{ color:var(--eb-danger-tx); }
+.learning-lab-status.is-waiting{ color:var(--eb-warn-tx); }
 .learning-lab-message, .learning-lab-explanation, .learning-lab-note, .learning-lab-unavailable{ margin:0; color:var(--eb-text-secondary); font-size:var(--eb-read-fs-small); line-height:var(--eb-lh-body); }
 .learning-lab-explanation{ padding:var(--eb-space-2) var(--eb-space-3); border-radius:var(--eb-r); background:var(--eb-success-bg); color:var(--eb-success-tx); }
 .learning-lab-hints{ margin:0; padding-inline-start:var(--eb-space-5); color:var(--eb-text-secondary); font-size:var(--eb-read-fs-small); }

@@ -4,7 +4,7 @@
 // worked solution was written for this book (origin "teacher-enrichment") and is marked «حل مقترح» until the owner approves it. This
 // exam has the OLD structure (owner decision D2): three chapters (28 / 56 / 16 points), seven questions of six items «أ–و» each.
 // It has no chapter of «التطبيقات الغرافية» (D1), so every question and every item is included.
-import { STEM, FIG, LISTING, TABLE, MC, TF, INPUT, NOTE, Q } from "../dsl.mjs";
+import { STEM, FIG, LISTING, TABLE, MC, TF, INPUT, NOTE, Q, TEACHER } from "../dsl.mjs";
 import { DHCP, R4_STATIC, OSPF200, ACL_172 } from "./lab2021.mjs";
 
 // The term bank of question 4 «أ» (printed once in the exam, offered as the options of each of its five blanks).
@@ -357,7 +357,7 @@ export default {
           INPUT("السطر الرابع: ماذا نكتب بعد `Talmid(dhcp-config)#` وقبل 192.168.10.254؟", "default-router", `
             default-router يحدّد البوّابة الافتراضيّة (Default Gateway) التي يتلقّاها كل حاسوب من DHCP: default-router 192.168.10.254.
             انتبه: الأمر مكتوب بشَرطة بين الكلمتين، وبدون اختصار.`),
-          NOTE("ملاحظة للمعلم", "عنوان الشبكة في السطر الثاني لم يُطبع في الامتحان؛ استُنتج من البوّابة 192.168.10.254 والقناع 255.255.255.0، فالإجابة الوحيدة المتّسقة هي 192.168.10.0."),
+          TEACHER("عنوان الشبكة في السطر الثاني لم يُطبع في الامتحان؛ استُنتج من البوّابة 192.168.10.254 والقناع 255.255.255.0، فالإجابة الوحيدة المتّسقة هي 192.168.10.0.", "السطر الثاني"),
           DHCP,
         ]),
         Q("السؤال 4 و — واجهة تنقل رزم عدّة VLANs", 12, [
@@ -423,7 +423,7 @@ export default {
             موديل سيسكو الهرمي فيه ثلاث طبقات: الأساسيّة (core) — نقل سريع جدًّا بين أجزاء الشبكة، والتوزيع (distribution) — التوجيه بين الشبكات والـ VLANs وفرض السياسات (ACL)، والوصول (access) — مفاتيح يتّصل بها المستخدمون.
             التوجيه بين الشبكات يتمّ في طبقة التوزيع، لذلك أجهزة الراوتر موجودة فيها بالضرورة.
             «طبقة ربط البيانات» ليست من طبقات هذا الموديل (هي طبقة في موديل OSI) — لذلك 1 خطأ. في طبقة الوصول توجد مفاتيح — لذلك 3 خطأ.`, numbered),
-          NOTE("ملاحظة للمعلم", "في بعض المصادر توجد في الطبقة الأساسيّة (core) أيضًا أجهزة توجيه (راوترات أو مفاتيح طبقة 3). الإجابة المعتمدة هنا «التوزيع» لأنها الطبقة التي يُعرَّف فيها التوجيه بين الشبكات في هذا الموديل."),
+          TEACHER("في بعض المصادر توجد في الطبقة الأساسيّة (core) أيضًا أجهزة توجيه (راوترات أو مفاتيح طبقة 3). الإجابة المعتمدة هنا «التوزيع» لأنها الطبقة التي يُعرَّف فيها التوجيه بين الشبكات في هذا الموديل."),
         ]),
         Q("السؤال 5 هـ — واجهة SVI", 14, [
           INPUT("أكمِل: واجهة من نوع SVI تُمَكِّن من تعريف عنوان IP للـ ____ الذي في المفتاح.", "VLAN", `

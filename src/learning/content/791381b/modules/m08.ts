@@ -551,21 +551,9 @@ const m08: ContentModule = {
                   "المحلّيّة (LAN)"
                 ],
                 "feedback": {
-                  "explanation": "المفاتيح التي تتبادل تعريفات الـ VLANs هي مفاتيح الشبكة المحلّيّة (LAN) نفسها، المربوطة بينها بمنافذ Trunk وفي نفس مجال VTP."
+                  "explanation": "المفاتيح التي تتبادل تعريفات الـ VLANs هي مفاتيح الشبكة المحلّيّة (LAN) نفسها، المربوطة بينها بمنافذ Trunk وفي نفس مجال VTP.\n\nملاحظة للمعلم: الفراغ الثاني غير واضح في نصّ الامتحان. الإجابة المعتمدة هنا «المحلّيّة» (LAN). البند يُفحص أساسًا بالفراغ الأول."
                 }
               },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m08-l02-p07-b04",
-              "type": "callout",
-              "kind": "tip",
-              "title": "ملاحظة للمعلم",
-              "spans": [
-                {
-                  "text": "الفراغ الثاني غير واضح في نصّ الامتحان. الإجابة المعتمدة هنا «المحلّيّة» (LAN). البند يُفحص أساسًا بالفراغ الأول: VTP."
-                }
-              ],
               "origin": "teacher-enrichment"
             }
           ]
@@ -1262,8 +1250,9 @@ const m08: ContentModule = {
               "simulationType": "network-build",
               "version": 1,
               "studyEligible": false,
+              "afterQuestions": true,
               "title": "جرّب في المختبر: إصلاح الخطّ بين SW1 وSW2",
-              "description": "ابنِ شبكة السؤال كما في المخرَج، ثم أصلح الخلل في SW2، واضغط «تحقّق من شبكتي»: PC0 يجب أن يصل إلى PC5.",
+              "description": "ابنِ شبكة السؤال كما في المخرَج، ثم أصلح الخلل كما في جوابك، واضغط «تحقّق من شبكتي»: PC0 يجب أن يصل إلى PC5.",
               "capabilities": {
                 "fullscreen": true,
                 "reset": true,
@@ -1274,30 +1263,30 @@ const m08: ContentModule = {
               },
               "config": {
                 "task": {
-                  "intro": "ابنِ مفتاحين وحاسوبين: أضف SW1 أوّلًا ثم SW2، ثم PC1 ثم PC2. في المختبر PC1 يقوم مقام PC0 من الرسم، وPC2 يقوم مقام PC5. صِل ⁦SW1 f0/1⁩ بـ ⁦SW2 f0/1⁩ (الخطّ بين المفتاحين)، وPC1 بـ ⁦SW1 f0/2⁩، وPC2 بـ ⁦SW2 f0/4⁩ (في الامتحان Fa 0/1 وFa 0/2 وFa 0/4). الامتحان لا يعطي عناوين، فخذ هذين: ⁦PC1 = 192.168.10.1⁩ و⁦PC2 = 192.168.10.2⁩، والقناع ⁦255.255.255.0⁩ (بلا بوّابة). اكتب الإعدادات كما في المخرَج: في SW1: ⁦interface f0/1⁩ ثم ⁦switchport mode trunk⁩ ثم ⁦exit⁩، ثم ⁦interface f0/2⁩ ثم ⁦switchport access vlan 10⁩ ثم ⁦switchport mode access⁩. وفي SW2: ⁦interface f0/1⁩ ثم ⁦switchport mode access⁩، ثم ⁦exit⁩، ثم ⁦interface f0/4⁩ ثم ⁦switchport access vlan 10⁩ ثم ⁦switchport mode access⁩. جرّب ⁦ping 192.168.10.2⁩ من PC1: كما في السؤال، الحاسوبان لا يتواصلان. ثم أصلح الخلل كما في جوابك عن السؤال.",
+                  "intro": "ابنِ مفتاحين وحاسوبين: أضف SW1 أوّلًا ثم SW2، ثم PC1 ثم PC2. في المختبر PC1 يقوم مقام PC0 من الرسم، وPC2 يقوم مقام PC5. صِل ⁦SW1 f0/1⁩ بـ ⁦SW2 f0/1⁩ (الخطّ بين المفتاحين)، وPC1 بـ ⁦SW1 f0/2⁩، وPC2 بـ ⁦SW2 f0/4⁩ (في الامتحان Fa 0/1 وFa 0/2 وFa 0/4). الامتحان لا يعطي عناوين، فخذ هذين: ⁦PC1 = 192.168.10.1⁩ و⁦PC2 = 192.168.10.2⁩، والقناع ⁦255.255.255.0⁩ (بلا بوّابة). اكتب الإعدادات كما في المخرَج: في SW1: ⁦interface f0/1⁩ ثم ⁦switchport mode trunk⁩ ثم ⁦exit⁩، ثم ⁦interface f0/2⁩ ثم ⁦switchport access vlan 10⁩ ثم ⁦switchport mode access⁩. وفي SW2: ⁦interface f0/1⁩ ثم ⁦switchport mode access⁩، ثم ⁦exit⁩، ثم ⁦interface f0/4⁩ ثم ⁦switchport access vlan 10⁩ ثم ⁦switchport mode access⁩. جرّب من PC1 أن تصل إلى ⁦192.168.10.2⁩: كما في السؤال، الحاسوبان لا يتواصلان. ثم أصلح الخلل كما في جوابك عن السؤال.",
                   "goals": [
                     {
-                      "id": "link",
+                      "id": "g1",
                       "label": "SW1 وSW2 موصولان (الخطّ بين المفتاحين)"
                     },
                     {
-                      "id": "t1",
+                      "id": "g2",
                       "label": "SW1: المنفذ ⁦f0/1⁩ نحو SW2 في الوضع الصحيح"
                     },
                     {
-                      "id": "t2",
+                      "id": "g3",
                       "label": "SW2: المنفذ ⁦f0/1⁩ نحو SW1 في الوضع الصحيح"
                     },
                     {
-                      "id": "a1",
+                      "id": "g4",
                       "label": "SW1: المنفذ ⁦f0/2⁩ (PC0) في VLAN 10"
                     },
                     {
-                      "id": "a2",
+                      "id": "g5",
                       "label": "SW2: المنفذ ⁦f0/4⁩ (PC5) في VLAN 10"
                     },
                     {
-                      "id": "far",
+                      "id": "g6",
                       "label": "PC0 — في المختبر PC1 — يصل إلى PC5 — في المختبر PC2 — عبر المفتاحين"
                     }
                   ],
@@ -1308,14 +1297,14 @@ const m08: ContentModule = {
                 },
                 "checks": [
                   {
-                    "id": "link",
+                    "id": "g1",
                     "label": "SW1 وSW2 موصولان (الخطّ بين المفتاحين)",
                     "kind": "build.link",
                     "a": "sw1",
                     "b": "sw2"
                   },
                   {
-                    "id": "t1",
+                    "id": "g2",
                     "label": "SW1: المنفذ ⁦f0/1⁩ نحو SW2 في الوضع الصحيح",
                     "weight": 1,
                     "kind": "switch.portMode",
@@ -1324,7 +1313,7 @@ const m08: ContentModule = {
                     "value": "trunk"
                   },
                   {
-                    "id": "t2",
+                    "id": "g3",
                     "label": "SW2: المنفذ ⁦f0/1⁩ نحو SW1 في الوضع الصحيح",
                     "weight": 1,
                     "kind": "switch.portMode",
@@ -1333,7 +1322,7 @@ const m08: ContentModule = {
                     "value": "trunk"
                   },
                   {
-                    "id": "a1",
+                    "id": "g4",
                     "label": "SW1: المنفذ ⁦f0/2⁩ (PC0) في VLAN 10",
                     "weight": 1,
                     "kind": "switch.accessVlan",
@@ -1342,7 +1331,7 @@ const m08: ContentModule = {
                     "value": 10
                   },
                   {
-                    "id": "a2",
+                    "id": "g5",
                     "label": "SW2: المنفذ ⁦f0/4⁩ (PC5) في VLAN 10",
                     "weight": 1,
                     "kind": "switch.accessVlan",
@@ -1351,7 +1340,7 @@ const m08: ContentModule = {
                     "value": 10
                   },
                   {
-                    "id": "far",
+                    "id": "g6",
                     "label": "PC0 — في المختبر PC1 — يصل إلى PC5 — في المختبر PC2 — عبر المفتاحين",
                     "weight": 1,
                     "kind": "reachability",
@@ -1365,6 +1354,7 @@ const m08: ContentModule = {
                   "incorrectFeedback": "شبكتك لا تحقّق كل الأهداف بعد. انظر إلى الأهداف المعلّمة بـ ✕.",
                   "hints": [
                     "PC0 وPC5 كلاهما في VLAN 10، لكنّهما على مفتاحين مختلفين: الـ VLAN 10 يجب أن يعبر الخطّ بين المفتاحين.",
+                    "اختبر الاتصال من PC1: ⁦ping 192.168.10.2⁩.",
                     "قارن طرفَي الخطّ بين المفتاحين: اكتب ⁦show running-config⁩ في SW1 وفي SW2، وانظر في أيّ وضع كل طرف من الخطّ.",
                     "إذا لم يتحقّق هدف الوصول: افحص أنّ ⁦f0/2⁩ في SW1 و⁦f0/4⁩ في SW2 في VLAN 10 (⁦show vlan brief⁩)، وأنّ الخطّ بين المفتاحين يستطيع أن يحمل VLAN 10."
                   ],
@@ -1550,7 +1540,16 @@ const m08: ContentModule = {
                     }
                   ]
                 }
-              }
+              },
+              "afterPages": [
+                "791381b-m08-l03-p01",
+                "791381b-m08-l03-p02",
+                "791381b-m08-l03-p03",
+                "791381b-m08-l03-p04",
+                "791381b-m08-l03-p05",
+                "791381b-m08-l03-p06",
+                "791381b-m08-l03-p07"
+              ]
             }
           ]
         },
@@ -2130,6 +2129,7 @@ const m08: ContentModule = {
               "simulationType": "network-build",
               "version": 1,
               "studyEligible": false,
+              "afterQuestions": true,
               "title": "جرّب في المختبر: Port Security في المفتاح SW2",
               "description": "ابنِ المفتاح SW2 وحواسيبه، واكتب أوامر السؤال على المنفذ ⁦f0/2⁩، ثم أرسل من PC2 وانظر ماذا يحدث، واضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -2145,27 +2145,27 @@ const m08: ContentModule = {
                   "intro": "ابنِ مفتاحًا وثلاثة حواسيب: أضف مفتاحًا أوّلًا (سيظهر باسم SW1، وهو SW2 من الرسم)، ثم PC1 ثم PC2 ثم PC3. صِل PC1 بـ ⁦f0/1⁩، وPC2 بـ ⁦f0/2⁩، وPC3 بـ ⁦f0/3⁩ (في الامتحان ⁦fastEthernet 0/2⁩). العناوين كما في الرسم، والقناع ⁦255.255.255.0⁩: ⁦PC1 = 10.10.10.1⁩، ⁦PC2 = 10.10.10.2⁩، ⁦PC3 = 10.10.10.3⁩ (المفتاح وحده هنا، فلا حاجة إلى VLAN 10 ولا إلى بوّابة). اكتب في المفتاح أوامر السؤال: ⁦interface f0/2⁩ ثم ⁦switchport mode access⁩ ثم ⁦switchport port-security⁩ ثم ⁦switchport port-security maximum 1⁩ ثم ⁦switchport port-security mac-address aaaa.bbbb.cccc⁩. عنوان الـ MAC الحقيقيّ لـ PC2 في المختبر ليس ⁦aaaa.bbbb.cccc⁩، فـ PC2 هنا يقوم مقام الحاسوب ⁦1111.2222.3333⁩ من السؤال. ثم افتح Command Prompt في PC2 واكتب ⁦ping 10.10.10.1⁩، وانظر ماذا حدث للمنفذ ⁦f0/2⁩ (⁦show port-security interface f0/2⁩ في المفتاح).",
                   "goals": [
                     {
-                      "id": "ps",
+                      "id": "g1",
                       "label": "المفتاح: Port Security مفعّل على ⁦f0/2⁩"
                     },
                     {
-                      "id": "max",
-                      "label": "المفتاح: عنوان MAC واحد فقط على ⁦f0/2⁩ (maximum 1)"
+                      "id": "g2",
+                      "label": "المفتاح: الحدّ الأقصى على ⁦f0/2⁩ عنوان MAC واحد (القيمة الافتراضيّة 1 تكفي إن لم تكتب maximum)"
                     },
                     {
-                      "id": "viol",
+                      "id": "g3",
                       "label": "المفتاح: وضع المخالفة (violation) على ⁦f0/2⁩ كما تعطيه أوامر السؤال"
                     },
                     {
-                      "id": "errdis",
+                      "id": "g4",
                       "label": "المنفذ ⁦f0/2⁩ بعد أن أرسل PC2 في الحالة الصحيحة"
                     },
                     {
-                      "id": "blocked",
+                      "id": "g5",
                       "label": "إطار PC2 إلى PC1 يُعامَل كما تقرّر أوامر السؤال"
                     },
                     {
-                      "id": "others",
+                      "id": "g6",
                       "label": "PC1 ما زال يصل إلى PC3 (المنافذ الأخرى تعمل)"
                     }
                   ],
@@ -2176,7 +2176,7 @@ const m08: ContentModule = {
                 },
                 "checks": [
                   {
-                    "id": "ps",
+                    "id": "g1",
                     "label": "المفتاح: Port Security مفعّل على ⁦f0/2⁩",
                     "weight": 1,
                     "kind": "switch.portSecurity",
@@ -2185,8 +2185,8 @@ const m08: ContentModule = {
                     "value": true
                   },
                   {
-                    "id": "max",
-                    "label": "المفتاح: عنوان MAC واحد فقط على ⁦f0/2⁩ (maximum 1)",
+                    "id": "g2",
+                    "label": "المفتاح: الحدّ الأقصى على ⁦f0/2⁩ عنوان MAC واحد (القيمة الافتراضيّة 1 تكفي إن لم تكتب maximum)",
                     "weight": 1,
                     "kind": "switch.portSecurityMaximum",
                     "deviceId": "sw1",
@@ -2194,7 +2194,7 @@ const m08: ContentModule = {
                     "value": 1
                   },
                   {
-                    "id": "viol",
+                    "id": "g3",
                     "label": "المفتاح: وضع المخالفة (violation) على ⁦f0/2⁩ كما تعطيه أوامر السؤال",
                     "weight": 1,
                     "kind": "switch.portSecurityViolation",
@@ -2203,7 +2203,7 @@ const m08: ContentModule = {
                     "value": "shutdown"
                   },
                   {
-                    "id": "errdis",
+                    "id": "g4",
                     "label": "المنفذ ⁦f0/2⁩ بعد أن أرسل PC2 في الحالة الصحيحة",
                     "weight": 1,
                     "kind": "switch.portErrDisabled",
@@ -2212,7 +2212,7 @@ const m08: ContentModule = {
                     "value": true
                   },
                   {
-                    "id": "blocked",
+                    "id": "g5",
                     "label": "إطار PC2 إلى PC1 يُعامَل كما تقرّر أوامر السؤال",
                     "weight": 1,
                     "kind": "reachability",
@@ -2221,7 +2221,7 @@ const m08: ContentModule = {
                     "value": false
                   },
                   {
-                    "id": "others",
+                    "id": "g6",
                     "label": "PC1 ما زال يصل إلى PC3 (المنافذ الأخرى تعمل)",
                     "weight": 1,
                     "kind": "reachability",
@@ -2384,7 +2384,8 @@ const m08: ContentModule = {
                     }
                   ]
                 }
-              }
+              },
+              "afterPages": []
             }
           ]
         },
@@ -2467,6 +2468,7 @@ const m08: ContentModule = {
               "simulationType": "network-build",
               "version": 1,
               "studyEligible": false,
+              "afterQuestions": true,
               "title": "جرّب في المختبر: قائمة الوصول ALLOW-HTTP",
               "description": "ابنِ الشبكة، واكتب في R1 سطرَي القائمة من المخرَج، ثم اضغط «تحقّق من شبكتي»: من يصل إلى خادم الـ WEB؟",
               "capabilities": {
@@ -2482,23 +2484,23 @@ const m08: ContentModule = {
                   "intro": "ابنِ راوترًا وحاسوبين وخادمًا: أضف R1 أوّلًا، ثم PC1 ثم PC2، ثم الخادم SRV1. PC1 يقوم مقام حواسيب VLAN 10، وPC2 يقوم مقام PC4 من VLAN 20، وSRV1 هو WEB SERVER. في الرسم R1 موصول بالمفتاح SW1 بخطّ واحد؛ في المختبر نصل كل شبكة بمنفذ خاصّ بها: ⁦R1 g0/0⁩ بـ PC1، و⁦R1 g0/1⁩ بـ PC2، و⁦R1 g0/2⁩ بـ SRV1. العناوين (القناع ⁦255.255.255.0⁩ في كل مكان، والبوّابات اخترناها نحن لأنّ الامتحان لا يعطيها): ⁦R1 g0/0 = 10.10.10.254⁩، ⁦R1 g0/1 = 10.10.20.254⁩، ⁦R1 g0/2 = 10.10.30.254⁩؛ ⁦PC1 = 10.10.10.1⁩ وبوّابته ⁦10.10.10.254⁩، ⁦PC2 = 10.10.20.1⁩ وبوّابته ⁦10.10.20.254⁩، ⁦SRV1 = 10.10.30.100⁩ وبوّابته ⁦10.10.30.254⁩، وشغّل HTTP في خدمات SRV1 لكي ترى صفحة الموقع في المتصفّح (الأهداف تفحص هل تمرّ حركة HTTP إلى الخادم، لا هل الخدمة تعمل). المختبر يقبل القوائم المرقّمة فقط، لذلك القائمة ALLOW-HTTP هنا هي القائمة 100، وسطراها كما في المخرَج: ⁦access-list 100 permit tcp 10.10.10.0 0.0.0.255 host 10.10.30.100 eq www⁩ ثم ⁦access-list 100 deny ip any any⁩. طبّقها على المنفذ نحو الخادم للخارج: ⁦interface g0/2⁩ ثم ⁦ip access-group 100 out⁩. لا تنسَ ⁦no shutdown⁩ في كل منفذ. ثم افتح ⁦http://10.10.30.100⁩ في متصفّح PC1 وفي متصفّح PC2.",
                   "goals": [
                     {
-                      "id": "srv",
+                      "id": "g1",
                       "label": "SRV1 (خادم الـ WEB) موصول بالراوتر R1"
                     },
                     {
-                      "id": "web10",
+                      "id": "g2",
                       "label": "حركة HTTP من PC1، حاسوب في VLAN 10، إلى الخادم: كما تقرّر القائمة"
                     },
                     {
-                      "id": "web20",
+                      "id": "g3",
                       "label": "حركة HTTP من PC4، حاسوب في VLAN 20 — في المختبر PC2 — إلى الخادم: كما تقرّر القائمة"
                     },
                     {
-                      "id": "ping10",
+                      "id": "g4",
                       "label": "ping من PC1 إلى الخادم: كما تقرّر القائمة"
                     },
                     {
-                      "id": "pc4pc1",
+                      "id": "g5",
                       "label": "PC4 ما زال يصل إلى PC1 (⁦10.10.10.1⁩): القائمة لا تمسّ غير الخادم"
                     }
                   ],
@@ -2511,14 +2513,14 @@ const m08: ContentModule = {
                 },
                 "checks": [
                   {
-                    "id": "srv",
+                    "id": "g1",
                     "label": "SRV1 (خادم الـ WEB) موصول بالراوتر R1",
                     "kind": "build.link",
                     "a": "r1",
                     "b": "srv1"
                   },
                   {
-                    "id": "web10",
+                    "id": "g2",
                     "label": "حركة HTTP من PC1، حاسوب في VLAN 10، إلى الخادم: كما تقرّر القائمة",
                     "kind": "lab.reach",
                     "source": "pc1",
@@ -2527,7 +2529,7 @@ const m08: ContentModule = {
                     "proto": "http"
                   },
                   {
-                    "id": "web20",
+                    "id": "g3",
                     "label": "حركة HTTP من PC4، حاسوب في VLAN 20 — في المختبر PC2 — إلى الخادم: كما تقرّر القائمة",
                     "kind": "lab.reach",
                     "source": "pc2",
@@ -2536,7 +2538,7 @@ const m08: ContentModule = {
                     "proto": "http"
                   },
                   {
-                    "id": "ping10",
+                    "id": "g4",
                     "label": "ping من PC1 إلى الخادم: كما تقرّر القائمة",
                     "kind": "lab.reach",
                     "source": "pc1",
@@ -2544,7 +2546,7 @@ const m08: ContentModule = {
                     "value": false
                   },
                   {
-                    "id": "pc4pc1",
+                    "id": "g5",
                     "label": "PC4 ما زال يصل إلى PC1 (⁦10.10.10.1⁩): القائمة لا تمسّ غير الخادم",
                     "kind": "lab.reach",
                     "source": "pc2",
@@ -2768,7 +2770,10 @@ const m08: ContentModule = {
                     }
                   ]
                 }
-              }
+              },
+              "afterPages": [
+                "791381b-m08-l04-p01"
+              ]
             }
           ]
         },
@@ -2828,28 +2833,9 @@ const m08: ContentModule = {
                 "prompt": "الفراغ الثاني (البروتوكول):",
                 "answer": "udp",
                 "feedback": {
-                  "explanation": "في Extended ACL نكتب بعد permit البروتوكول. DNS يعمل على المنفذ 53، والاستعلامات والإجابات العاديّة تُرسل بـ UDP.\nإذن: access-list 101 permit udp host 8.8.8.8 any eq 53."
+                  "explanation": "في Extended ACL نكتب بعد permit البروتوكول. DNS يعمل على المنفذ 53، والاستعلامات والإجابات العاديّة تُرسل بـ UDP.\nإذن: access-list 101 permit udp host 8.8.8.8 any eq 53.\n\nملاحظة للمعلم: DNS يستعمل TCP أيضًا على المنفذ 53 (إجابات كبيرة ونقل المناطق)، فإجابة «tcp» يمكن قبولها عند التصحيح اليدوي؛ الإجابة المعتمدة هنا «udp». وانتبه: في الأمر كما طُبع، eq 53 جاء بعد any، أي أنه منفذ الهدف؛ للمعطيات التي مصدرها خادم DNS يكون 53 منفذ المصدر (⁦host 8.8.8.8 eq 53 any⁩). هذا لا يغيّر الفراغين المطلوبين."
                 }
               },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m08-l04-p03-b05",
-              "type": "callout",
-              "kind": "tip",
-              "title": "ملاحظة للمعلم",
-              "spans": [
-                {
-                  "text": "DNS يستعمل TCP أيضًا على المنفذ 53 (إجابات كبيرة ونقل المناطق)، فإجابة «tcp» يمكن قبولها عند التصحيح اليدوي؛ الإجابة المعتمدة هنا «udp». وانتبه: في الأمر كما طُبع، eq 53 جاء بعد any، أي أنه منفذ الهدف؛ للمعطيات التي مصدرها خادم DNS يكون 53 منفذ المصدر ("
-                },
-                {
-                  "text": "host 8.8.8.8 eq 53 any",
-                  "dir": "ltr"
-                },
-                {
-                  "text": "). هذا لا يغيّر الفراغين المطلوبين."
-                }
-              ],
               "origin": "teacher-enrichment"
             }
           ]
@@ -2958,7 +2944,8 @@ const m08: ContentModule = {
               "simulationType": "network-build",
               "version": 1,
               "studyEligible": false,
-              "title": "جرّب في المختبر: كلمتا المرور وخطوط Telnet في المفتاح SW1",
+              "afterQuestions": true,
+              "title": "جرّب في المختبر: عنوان الإدارة وكلمات المرور في SW1",
               "description": "اكتب في SW1 سلسلة الأوامر من السؤال، ثم اضغط «تحقّق من شبكتي»: أيّ كلمة تُطلب بعد enable، وأيّها في Telnet؟",
               "capabilities": {
                 "fullscreen": true,
@@ -2973,31 +2960,31 @@ const m08: ContentModule = {
                   "intro": "ابنِ مفتاحًا SW1 وحاسوبًا PC1 (حاسوب المدير)، وصِل PC1 بـ ⁦SW1 f0/1⁩. ⁦PC1 = 10.10.10.1⁩ والقناع ⁦255.255.255.0⁩. أعطِ SW1 عنوان إدارة (الامتحان لا يعطيه؛ إليه يتّصل المدير بـ Telnet): ⁦interface vlan 1⁩ ثم ⁦ip address 10.10.10.250 255.255.255.0⁩ ثم ⁦no shutdown⁩. ثم اكتب في SW1 سلسلة الأوامر المطبوعة في السؤال كما هي، سطرًا سطرًا وبالترتيب نفسه، من ⁦configure terminal⁩ حتى آخر ⁦exit⁩. جرّب ⁦show running-config⁩ وانظر كيف تظهر الكلمتان بعد enable.",
                   "goals": [
                     {
-                      "id": "secret",
+                      "id": "g1",
                       "label": "SW1: كلمة ⁦enable secret⁩ صحيحة"
                     },
                     {
-                      "id": "enpw",
+                      "id": "g2",
                       "label": "SW1: كلمة ⁦enable password⁩ صحيحة"
                     },
                     {
-                      "id": "con",
+                      "id": "g3",
                       "label": "SW1: كلمة مرور خطّ الـ console صحيحة"
                     },
                     {
-                      "id": "conlogin",
+                      "id": "g4",
                       "label": "SW1: ⁦login⁩ على خطّ الـ console"
                     },
                     {
-                      "id": "vty",
+                      "id": "g5",
                       "label": "SW1: كلمة مرور خطوط VTY صحيحة"
                     },
                     {
-                      "id": "vtylogin",
+                      "id": "g6",
                       "label": "SW1: ⁦login⁩ على خطوط VTY"
                     },
                     {
-                      "id": "mgmt",
+                      "id": "g7",
                       "label": "PC1 يصل إلى عنوان الإدارة في SW1 (⁦10.10.10.250⁩)"
                     }
                   ],
@@ -3008,7 +2995,7 @@ const m08: ContentModule = {
                 },
                 "checks": [
                   {
-                    "id": "secret",
+                    "id": "g1",
                     "label": "SW1: كلمة ⁦enable secret⁩ صحيحة",
                     "weight": 1,
                     "kind": "switch.enableSecret",
@@ -3016,7 +3003,7 @@ const m08: ContentModule = {
                     "value": "cisco"
                   },
                   {
-                    "id": "enpw",
+                    "id": "g2",
                     "label": "SW1: كلمة ⁦enable password⁩ صحيحة",
                     "weight": 1,
                     "kind": "switch.enablePassword",
@@ -3024,7 +3011,7 @@ const m08: ContentModule = {
                     "value": "class"
                   },
                   {
-                    "id": "con",
+                    "id": "g3",
                     "label": "SW1: كلمة مرور خطّ الـ console صحيحة",
                     "weight": 1,
                     "kind": "switch.consolePassword",
@@ -3032,7 +3019,7 @@ const m08: ContentModule = {
                     "value": "password"
                   },
                   {
-                    "id": "conlogin",
+                    "id": "g4",
                     "label": "SW1: ⁦login⁩ على خطّ الـ console",
                     "weight": 1,
                     "kind": "switch.consoleLogin",
@@ -3040,7 +3027,7 @@ const m08: ContentModule = {
                     "value": true
                   },
                   {
-                    "id": "vty",
+                    "id": "g5",
                     "label": "SW1: كلمة مرور خطوط VTY صحيحة",
                     "weight": 1,
                     "kind": "switch.vtyPassword",
@@ -3048,7 +3035,7 @@ const m08: ContentModule = {
                     "value": "class"
                   },
                   {
-                    "id": "vtylogin",
+                    "id": "g6",
                     "label": "SW1: ⁦login⁩ على خطوط VTY",
                     "weight": 1,
                     "kind": "switch.vtyLogin",
@@ -3056,7 +3043,7 @@ const m08: ContentModule = {
                     "value": true
                   },
                   {
-                    "id": "mgmt",
+                    "id": "g7",
                     "label": "PC1 يصل إلى عنوان الإدارة في SW1 (⁦10.10.10.250⁩)",
                     "weight": 1,
                     "kind": "reachability",
@@ -3200,7 +3187,12 @@ const m08: ContentModule = {
                     }
                   ]
                 }
-              }
+              },
+              "afterPages": [
+                "791381b-m08-l04-p01",
+                "791381b-m08-l04-p02",
+                "791381b-m08-l04-p03"
+              ]
             }
           ]
         }

@@ -20,13 +20,13 @@ const trunkActions = (sw2Link, pc5Vlan = 10) => [
 export const TRUNK = BUILD({
   kinds: ["switch", "pc"],
   title: "جرّب في المختبر: إصلاح الخطّ بين SW1 وSW2",
-  description: "ابنِ شبكة السؤال كما في المخرَج، ثم أصلح الخلل في SW2، واضغط «تحقّق من شبكتي»: PC0 يجب أن يصل إلى PC5.",
+  description: "ابنِ شبكة السؤال كما في المخرَج، ثم أصلح الخلل كما في جوابك، واضغط «تحقّق من شبكتي»: PC0 يجب أن يصل إلى PC5.",
   intro: "ابنِ مفتاحين وحاسوبين: أضف SW1 أوّلًا ثم SW2، ثم PC1 ثم PC2. في المختبر PC1 يقوم مقام PC0 من الرسم، وPC2 يقوم مقام PC5. "
     + "صِل `SW1 f0/1` بـ `SW2 f0/1` (الخطّ بين المفتاحين)، وPC1 بـ `SW1 f0/2`، وPC2 بـ `SW2 f0/4` (في الامتحان Fa 0/1 وFa 0/2 وFa 0/4). "
     + "الامتحان لا يعطي عناوين، فخذ هذين: `PC1 = 192.168.10.1` و`PC2 = 192.168.10.2`، والقناع `255.255.255.0` (بلا بوّابة). "
     + "اكتب الإعدادات كما في المخرَج: في SW1: `interface f0/1` ثم `switchport mode trunk` ثم `exit`، ثم `interface f0/2` ثم `switchport access vlan 10` ثم `switchport mode access`. "
     + "وفي SW2: `interface f0/1` ثم `switchport mode access`، ثم `exit`، ثم `interface f0/4` ثم `switchport access vlan 10` ثم `switchport mode access`. "
-    + "جرّب `ping 192.168.10.2` من PC1: كما في السؤال، الحاسوبان لا يتواصلان. ثم أصلح الخلل كما في جوابك عن السؤال.",
+    + "جرّب من PC1 أن تصل إلى `192.168.10.2`: كما في السؤال، الحاسوبان لا يتواصلان. ثم أصلح الخلل كما في جوابك عن السؤال.",
   checks: [
     linkGoal("link", "SW1 وSW2 موصولان (الخطّ بين المفتاحين)", "sw1", "sw2"),
     check("t1", "SW1: المنفذ `f0/1` نحو SW2 في الوضع الصحيح", "switch.portMode", { deviceId: "sw1", interface: "f0/1", value: "trunk" }),
@@ -37,6 +37,7 @@ export const TRUNK = BUILD({
   ],
   hints: [
     "PC0 وPC5 كلاهما في VLAN 10، لكنّهما على مفتاحين مختلفين: الـ VLAN 10 يجب أن يعبر الخطّ بين المفتاحين.",
+    "اختبر الاتصال من PC1: `ping 192.168.10.2`.",
     "قارن طرفَي الخطّ بين المفتاحين: اكتب `show running-config` في SW1 وفي SW2، وانظر في أيّ وضع كل طرف من الخطّ.",
     "إذا لم يتحقّق هدف الوصول: افحص أنّ `f0/2` في SW1 و`f0/4` في SW2 في VLAN 10 (`show vlan brief`)، وأنّ الخطّ بين المفتاحين يستطيع أن يحمل VLAN 10.",
   ],
@@ -67,7 +68,7 @@ export const PORTSEC = BUILD({
     + "ثم افتح Command Prompt في PC2 واكتب `ping 10.10.10.1`، وانظر ماذا حدث للمنفذ `f0/2` (`show port-security interface f0/2` في المفتاح).",
   checks: [
     check("ps", "المفتاح: Port Security مفعّل على `f0/2`", "switch.portSecurity", { deviceId: "sw1", interface: "f0/2", value: true }),
-    check("max", "المفتاح: عنوان MAC واحد فقط على `f0/2` (maximum 1)", "switch.portSecurityMaximum", { deviceId: "sw1", interface: "f0/2", value: 1 }),
+    check("max", "المفتاح: الحدّ الأقصى على `f0/2` عنوان MAC واحد (القيمة الافتراضيّة 1 تكفي إن لم تكتب maximum)", "switch.portSecurityMaximum", { deviceId: "sw1", interface: "f0/2", value: 1 }),
     check("viol", "المفتاح: وضع المخالفة (violation) على `f0/2` كما تعطيه أوامر السؤال", "switch.portSecurityViolation", { deviceId: "sw1", interface: "f0/2", value: "shutdown" }),
     check("errdis", "المنفذ `f0/2` بعد أن أرسل PC2 في الحالة الصحيحة", "switch.portErrDisabled", { deviceId: "sw1", interface: "f0/2", value: true }),
     reachGoal("blocked", "إطار PC2 إلى PC1 يُعامَل كما تقرّر أوامر السؤال", "pc2", "pc1", false),
@@ -135,7 +136,7 @@ const pwActions = lines => [
 ];
 export const PASSWORDS = BUILD({
   kinds: ["switch", "pc"],
-  title: "جرّب في المختبر: كلمتا المرور وخطوط Telnet في المفتاح SW1",
+  title: "جرّب في المختبر: عنوان الإدارة وكلمات المرور في SW1",
   description: "اكتب في SW1 سلسلة الأوامر من السؤال، ثم اضغط «تحقّق من شبكتي»: أيّ كلمة تُطلب بعد enable، وأيّها في Telnet؟",
   intro: "ابنِ مفتاحًا SW1 وحاسوبًا PC1 (حاسوب المدير)، وصِل PC1 بـ `SW1 f0/1`. `PC1 = 10.10.10.1` والقناع `255.255.255.0`. "
     + "أعطِ SW1 عنوان إدارة (الامتحان لا يعطيه؛ إليه يتّصل المدير بـ Telnet): `interface vlan 1` ثم `ip address 10.10.10.250 255.255.255.0` ثم `no shutdown`. "

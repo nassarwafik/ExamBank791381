@@ -52,7 +52,28 @@ export function buildCourse({ COURSE, UNITS }) {
         pages: l.pages.map((p, pi) => {
           const pid = lid + "-p" + pad(pi + 1);
           if (!Number.isInteger(p.pdf) || p.pdf < 1) throw new Error("page without its exam PDF page: " + p.title);
-          const blocks = p.blocks.map((b, bi) => {
+          // BGB3 RF4 — a TEACHER note joins the worked solution of the practice block before it, and is not a block of its own. The
+          // block ids keep their place (a note's number is skipped), so no activity id — and no learner's recorded answer — moves.
+          // The authored block is never changed: the one that takes a note is copied along its path to the explanation (a block may
+          // hold a function, e.g. a language's membership test, which a deep clone refuses).
+          const merged = [...p.blocks];
+          // Review Fix 5 — a note aimed at an answer (`to`, the start of its prompt) joins that answer, before or after it on the page
+          merged.forEach((b, bi) => {
+            if (!b || b._teacher === undefined) return;
+            for (const note of b._teacher) {
+              let at;
+              if (note.to !== undefined) {
+                const hits = merged.flatMap((x, xi) => (x && x.type === "practice" && x.question.prompt.startsWith(note.to) ? [xi] : []));
+                if (hits.length !== 1) throw new Error("a teacher note aims at " + hits.length + " answers («" + note.to + "»): " + p.title);
+                at = hits[0];
+              } else at = merged.slice(0, bi).findLastIndex(x => x && x.type === "practice");
+              if (at < 0) throw new Error("a teacher note follows no practice block: " + p.title);
+              const q = merged[at].question, fb = q.feedback;
+              merged[at] = { ...merged[at], question: { ...q, feedback: { ...fb, explanation: fb.explanation + "\n\nملاحظة للمعلم: " + plain(note.md) } } };
+            }
+          });
+          const blocks = merged.map(b => (b && b._teacher !== undefined ? null : b)).map((b, bi) => {
+            if (b === null) return null;
             const id = pid + "-b" + pad(bi + 1);
             if (b._fig) {
               if (!/^[a-f0-9]{16}$/.test(b._fig)) throw new Error("a drawing names its image by sha256-16: " + b._fig);
@@ -60,8 +81,21 @@ export function buildCourse({ COURSE, UNITS }) {
               figures.add(b._fig + ".png");
               return clean({ id, ...b, src: "/learning-assets/" + COURSE.id + "/" + b._fig + ".png" });
             }
+            // BGB3 Review Fix 4 — an exercise that follows the exam's questions waits for EVERY earlier page of its lesson too (one part
+            // of the exam): its hints, explanation and judge may answer a question of an earlier page (§12.8)
+            // Review Fix 5 — and the later pages or other lessons of the same exam it names (`waitAlso`: "p08", "l03-p12"), when its hints
+            // must give an answer of theirs to let a weak student finish (§12.9)
+            if (b.afterQuestions === true) {
+              const also = (b._waitAlso ?? []).map(ref => {
+                const m = /^(?:l(\d{2})-)?p(\d{2})$/.exec(ref);
+                const li2 = m ? (m[1] ? Number(m[1]) - 1 : li) : -1, pi2 = m ? Number(m[2]) - 1 : -1;
+                if (!u.lessons[li2]?.pages[pi2] || (li2 === li && pi2 <= pi)) throw new Error("an exercise waits for a page that is not a later or other page of its exam: " + ref + " in " + p.title);
+                return COURSE.id + "-" + mid + "-l" + pad(li2 + 1) + "-p" + pad(pi2 + 1);
+              });
+              return clean({ id, ...b, afterPages: [...l.pages.slice(0, pi).map((_, k) => COURSE.id + "-" + lid + "-p" + pad(k + 1)), ...also] });
+            }
             return clean({ id, ...b });
-          });
+          }).filter(b => b !== null);
           return {
             id: COURSE.id + "-" + pid, title: plain(p.title), order: pi + 1,
             source: { kind: "book", sourceId: COURSE.id, pdfPageStart: p.pdf, sourceNote: COURSE.sourceNote + " — " + plain(u.title) },

@@ -104,4 +104,20 @@ describe("a listing that fits its width is not a tab stop", () => {
       vi.unstubAllGlobals();
     }
   });
+  it("stops watching when the listing leaves the page: the observer is disconnected on unmount (review RF3)", () => {
+    const seen: { els: Element[]; stopped: boolean }[] = [];
+    class StubObserver { els: Element[] = []; stopped = false; constructor() { seen.push(this); } observe(el: Element) { this.els.push(el); } disconnect() { this.stopped = true; } }
+    vi.stubGlobal("ResizeObserver", StubObserver);
+    try {
+      const { container, unmount } = render(<LearningPageRenderer header={header} body={{ kind: "ready", page: page("cli", CODE) }} />);
+      const wrap = container.querySelector(".learning-reader-codewrap") as HTMLElement;
+      const ro = seen.find(o => o.els.includes(wrap));
+      expect(ro, "the wrapper is observed").toBeDefined();
+      expect(ro!.stopped).toBe(false);
+      unmount();
+      expect(ro!.stopped).toBe(true);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
 });

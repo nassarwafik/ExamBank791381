@@ -177,6 +177,18 @@ function applyStudyCompletion(doc, index, { courseId, moduleId, pageId, activity
   return { doc: normalized, alreadyCompleted, pageBefore, pageAfter, gained: alreadyCompleted ? 0 : Math.max(0, after - before) };
 }
 
+/**
+ * BGB3 Review Fix 3 — how many study activities of one page are still OPEN for this learner: neither completed nor revealed. An
+ * exercise that waits for its page's questions (`afterQuestions`) is judged only when this is 0. An unknown page has none. Pure.
+ */
+function openPageQuestions(index, doc, pageId) {
+  const page = findStudyPage(index, pageId);
+  if (!page) return 0;
+  const mine = doc && doc.pages ? doc.pages[pageId] : null;
+  const done = id => !!(mine && ((mine.completed && Object.prototype.hasOwnProperty.call(mine.completed, id)) || (mine.revealed && Object.prototype.hasOwnProperty.call(mine.revealed, id))));
+  return Object.keys(page.activities).filter(id => !done(id)).length;
+}
+
 /** True when the learner's document records that the right answer of this activity was shown after a wrong answer. Pure. */
 function wasRevealed(doc, pageId, activityId) {
   const page = doc && doc.pages ? doc.pages[pageId] : null;
@@ -275,6 +287,6 @@ function studyAllowedForClass(classroom, courseId, moduleId) {
 
 module.exports = {
   STUDY_PREFIX, studyDocName, loadStudyIndex, findStudyPage, pageEligibleCount, moduleEligibleCounts, findStudyActivity, evaluateStudyResponse,
-  structuredKeyMap, normalizeStudyDoc, applyStudyCompletion, applyStudyReveal, wasRevealed, eligibleCompletedCount, studyStateOf, studyModulesForStrength, studyAllowedForClass,
+  structuredKeyMap, normalizeStudyDoc, applyStudyCompletion, applyStudyReveal, wasRevealed, openPageQuestions, eligibleCompletedCount, studyStateOf, studyModulesForStrength, studyAllowedForClass,
   latestStudyActivity,
 };

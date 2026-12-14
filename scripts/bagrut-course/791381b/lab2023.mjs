@@ -7,8 +7,9 @@ import { BUILD, dev, cable, net, routerCli, switchCli, ip, ENTER, iface, linkGoa
 
 // ── 25 — ACL 20: no traffic from 192.168.1.0/24 ────────────────────────────────────────────────────────────────────────────────
 // The exam asks only for R1's line `access-list 20 deny 192.168.1.0 0.0.0.255`. To SEE it work, R1 joins four networks: PC1 and PC4
-// (on SW1) in 192.168.1.0/24 (the stopped network: two hosts, .10 and .200, so a list that stops only one host or a narrow wildcard
-// such as 0.0.0.31 / 0.0.0.63 is caught), PC2 in 192.168.2.0/24
+// (on SW1) in 192.168.1.0/24 (the stopped network: two hosts, .10 and .201, so a list that stops only one host or a narrow wildcard
+// such as 0.0.0.31 / 0.0.0.63 is caught; .201 is odd, so the non-contiguous 0.0.0.254 that matches even hosts only is caught too,
+// review RF5), PC2 in 192.168.2.0/24
 // and PC5 in 192.168.4.0/24 (two other networks, so a «permit» of one network only instead of «permit any» is caught), and PC3 in
 // 192.168.3.0/24 (the protected one). The intro gives «permit any» and the access-group on g0/2 out (near the destination, as a
 // standard list should be): the list keeps 192.168.1.0/24 out of PC3's network, and PC1 still reaches PC2.
@@ -23,7 +24,7 @@ const aclBase = (aclLines, applyOn = "g0/2", dir = "out") => [
     ...iface("g0/2", "192.168.3.1", "255.255.255.0"), ...iface("g0/3", "192.168.4.1", "255.255.255.0"),
     ...aclLines, "interface " + applyOn, "ip access-group 20 " + dir, "exit", "end"]),
   ip("pc1", "192.168.1.10", "192.168.1.1"), ip("pc2", "192.168.2.10", "192.168.2.1"), ip("pc3", "192.168.3.10", "192.168.3.1"),
-  ip("pc4", "192.168.1.200", "192.168.1.1"), ip("pc5", "192.168.4.10", "192.168.4.1"),
+  ip("pc4", "192.168.1.201", "192.168.1.1"), ip("pc5", "192.168.4.10", "192.168.4.1"),
 ];
 export const ACL20 = BUILD({
   lab: true, kinds: ["router", "switch", "pc"],
@@ -32,13 +33,13 @@ export const ACL20 = BUILD({
   intro: "السؤال بلا رسم، فهذه شبكة صغيرة تمثّله: راوتر واحد ومفتاح وخمسة حواسيب. أضف R1 أوّلًا، ثم SW1، ثم PC1 ثم PC2 ثم PC3 ثم PC4 ثم PC5. "
     + "صِل `R1 g0/0` بالمنفذ `f0/1` في SW1، وPC1 بالمنفذ `f0/2` في SW1، وPC4 بالمنفذ `f0/3` في SW1، و`R1 g0/1` بـ PC2، و`R1 g0/2` بـ PC3، و`R1 g0/3` بـ PC5. "
     + "العناوين (القناع `255.255.255.0` في كل مكان): `R1 g0/0 = 192.168.1.1`، `R1 g0/1 = 192.168.2.1`، `R1 g0/2 = 192.168.3.1`، `R1 g0/3 = 192.168.4.1`، ولا تنسَ `no shutdown` في كل منفذ؛ "
-    + "`PC1 = 192.168.1.10` و`PC4 = 192.168.1.200` وبوّابتهما `192.168.1.1` (هما في الشبكة الممنوعة `192.168.1.0/24`)، `PC2 = 192.168.2.10` وبوّابته `192.168.2.1`، `PC5 = 192.168.4.10` وبوّابته `192.168.4.1`، `PC3 = 192.168.3.10` وبوّابته `192.168.3.1` (هو الشبكة التي نحميها). "
+    + "`PC1 = 192.168.1.10` و`PC4 = 192.168.1.201` وبوّابتهما `192.168.1.1` (هما في الشبكة الممنوعة `192.168.1.0/24`)، `PC2 = 192.168.2.10` وبوّابته `192.168.2.1`، `PC5 = 192.168.4.10` وبوّابته `192.168.4.1`، `PC3 = 192.168.3.10` وبوّابته `192.168.3.1` (هو الشبكة التي نحميها). "
     + "في R1 اكتب الأمر الذي أكملته في السؤال (في المختبر يبدأ بـ `access-list 20` بدون `ip`)، ثم اكتب بعده `access-list 20 permit any`. "
     + "ثم طبّق القائمة على المنفذ نحو PC3 للخارج: `interface g0/2` ثم `ip access-group 20 out`. "
     + "القائمة المعياريّة توضع قريبًا من الهدف: على `g0/2` للخارج تمنع الشبكة `192.168.1.0/24` من الوصول إلى شبكة PC3، ويبقى PC1 يصل إلى الشبكات الأخرى (مثل PC2).",
   checks: [
     labReach("blocked", "PC1 من الشبكة `192.168.1.0/24` لا يصل إلى PC3 (`192.168.3.10`)", "pc1", "192.168.3.10", false),
-    labReach("blocked2", "PC4 (`192.168.1.200`) من الشبكة نفسها لا يصل إلى PC3 أيضًا", "pc4", "192.168.3.10", false),
+    labReach("blocked2", "PC4 (`192.168.1.201`) من الشبكة نفسها لا يصل إلى PC3 أيضًا", "pc4", "192.168.3.10", false),
     labReach("others", "PC2 ما زال يصل إلى PC3 (`192.168.3.10`)", "pc2", "192.168.3.10"),
     labReach("others2", "PC5 من الشبكة `192.168.4.0/24` ما زال يصل إلى PC3", "pc5", "192.168.3.10"),
     labReach("pc1out", "PC1 ما زال يصل إلى PC2 (`192.168.2.10`)", "pc1", "192.168.2.10"),
@@ -49,42 +50,43 @@ export const ACL20 = BUILD({
     "إذا وصل PC1 أو PC4 إلى PC3: السطر لا يطابق كل الشبكة (wildcard ضيّق، أو قناع بدل wildcard). إذا لم يصل PC2 أو PC5 إلى PC3: ينقص `access-list 20 permit any`. إذا لم يصل PC1 إلى PC2: القائمة على المنفذ الخطأ. جرّب `show access-lists`.",
   ],
   explanation: "السطر `access-list 20 deny 192.168.1.0 0.0.0.255` يقول: كل رزمة مصدرها من `192.168.1.0` حتى `192.168.1.255` تُمنع. الـ wildcard `0.0.0.255` يعني: الأقسام الثلاثة الأولى يجب أن تطابق، والأخير أيًّا كان. "
-    + "في آخر كل قائمة منع خفيّ لكل شيء، لذلك نضيف `permit any` كي يمرّ الباقون. الامتحان يطلب منع حركة الشبكة `192.168.1.0/24`؛ والقائمة المعياريّة نضعها قريبًا من الهدف، فعلى المنفذ نحو PC3 للخارج تُمنع هذه الشبكة (PC1 وPC4) من الوصول إلى شبكة PC3، وتبقى تصل إلى غيرها، والشبكات الأخرى تصل إلى PC3.",
+    + "في آخر كل قائمة منع خفيّ لكل شيء، لذلك نضيف `permit any` كي يمرّ الباقون. الامتحان يطلب منع حركة الشبكة `192.168.1.0/24`؛ والقائمة المعياريّة نضعها قريبًا من الهدف، فعلى المنفذ نحو PC3 للخارج تُمنع هذه الشبكة (PC1 وPC4) من الوصول إلى شبكة PC3، وتبقى تصل إلى غيرها، والشبكات الأخرى تصل إلى PC3. "
+    + "انتبه: المختبر يقبل أيضًا wildcard أوسع مثل `192.168.0.0 0.0.1.255` لأنّه لا حاسوب في هذه الشبكة من `192.168.0.0/24`؛ جواب السؤال هو `192.168.1.0 0.0.0.255` بالضبط.",
   solution: { config: aclNet(), actions: aclBase([ACL20_DENY, ACL20_PERMIT]) },
 });
 
 // ── 26 — OSPF in area 0 on R1 ──────────────────────────────────────────────────────────────────────────────────────────────────
-// The exam's R1 runs OSPF for 192.168.8.0/24 (answer د). To SEE it work, R2 sits on the link 10.0.0.0/24 with its own network
+// The exam's R1 runs OSPF for 192.168.8.0/24 (answer د). To SEE it work, R2 sits on the link 10.9.9.0/24 with its own network
 // 192.168.20.0/24. The intro prints no line in the options' format (review N1): R2's and R1's link lines name the ports by address
 // (wildcard 0.0.0.0), and R2 starts OSPF with the same first command the student chose, so the choice decides (option ج's
 // `router ospf` without a process ID is refused, and neither router runs OSPF). R1 also has 192.168.9.0/24 (PC3), which must stay out of
 // OSPF: option أ's 0.0.3.255 covers 192.168.8.0 – 192.168.11.255, takes g0/2 in too, and PC2 reaches PC3 (proof).
-const OSPF_R2_LINES = ["network 192.168.20.1 0.0.0.0 area 0", "network 10.0.0.2 0.0.0.0 area 0", "exit"];
-const OSPF_R1_LINK = "network 10.0.0.1 0.0.0.0 area 0";
+const OSPF_R2_LINES = ["network 192.168.20.1 0.0.0.0 area 0", "network 10.9.9.2 0.0.0.0 area 0", "exit"];
+const OSPF_R1_LINK = "network 10.9.9.1 0.0.0.0 area 0";
 const ospfNet = () => net([dev("r1", "router", 0.3, 0.15), dev("r2", "router", 0.7, 0.15), dev("pc1", "pc", 0.3, 0.85), dev("pc2", "pc", 0.7, 0.85), dev("pc3", "pc", 0.08, 0.5)],
   [cable(1, "r1", "g0/1", "r2", "g0/1"), cable(2, "r1", "g0/0", "pc1", "eth0"), cable(3, "r2", "g0/0", "pc2", "eth0"), cable(4, "r1", "g0/2", "pc3", "eth0")]);
 const ospfBase = (r1Networks, start = "router ospf 1") => [
-  ...routerCli("r1", [...ENTER, ...iface("g0/0", "192.168.8.1", "255.255.255.0"), ...iface("g0/1", "10.0.0.1", "255.255.255.0"),
+  ...routerCli("r1", [...ENTER, ...iface("g0/0", "192.168.8.1", "255.255.255.0"), ...iface("g0/1", "10.9.9.1", "255.255.255.0"),
     ...iface("g0/2", "192.168.9.1", "255.255.255.0"), start, ...r1Networks, OSPF_R1_LINK, "exit", "end"]),
-  ...routerCli("r2", [...ENTER, ...iface("g0/0", "192.168.20.1", "255.255.255.0"), ...iface("g0/1", "10.0.0.2", "255.255.255.0"), start, ...OSPF_R2_LINES, "end"]),
+  ...routerCli("r2", [...ENTER, ...iface("g0/0", "192.168.20.1", "255.255.255.0"), ...iface("g0/1", "10.9.9.2", "255.255.255.0"), start, ...OSPF_R2_LINES, "end"]),
   ip("pc1", "192.168.8.10", "192.168.8.1"), ip("pc2", "192.168.20.10", "192.168.20.1"), ip("pc3", "192.168.9.10", "192.168.9.1"),
 ];
 export const OSPF8 = BUILD({
   lab: true, kinds: ["router", "pc"],
-  title: "جرّب في المختبر: OSPF للشبكة `192.168.8.0/24` في المنطقة 0",
-  description: "ابنِ راوترين، واكتب في R1 أمرَي الإجابة التي اخترتها، ثم اضغط «تحقّق من شبكتي»: الراوتر R2 يجب أن يتعلّم الشبكة `192.168.8.0/24` بـ OSPF، ولا شبكة أخرى من R1.",
-  intro: "السؤال بلا رسم، فهذه شبكة صغيرة تمثّله: أضف R1 أوّلًا ثم R2، ثم PC1 ثم PC2 ثم PC3. صِل `R1 g0/0` بـ PC1، و`R2 g0/0` بـ PC2، و`R1 g0/1` بـ `R2 g0/1` (الرابط بين الراوترين هو الشبكة `10.0.0.0/24`)، و`R1 g0/2` بـ PC3. "
-    + "العناوين (القناع `255.255.255.0` في كل مكان): `R1 g0/0 = 192.168.8.1`، `R1 g0/1 = 10.0.0.1`، `R1 g0/2 = 192.168.9.1`، `R2 g0/1 = 10.0.0.2`، `R2 g0/0 = 192.168.20.1`؛ "
+  title: "جرّب في المختبر: تعريف OSPF في المنطقة 0",
+  description: "ابنِ راوترين، واكتب في R1 أمرَي الإجابة التي اخترتها، ثم اضغط «تحقّق من شبكتي».",
+  intro: "السؤال بلا رسم، فهذه شبكة صغيرة تمثّله: أضف R1 أوّلًا ثم R2، ثم PC1 ثم PC2 ثم PC3. صِل `R1 g0/0` بـ PC1، و`R2 g0/0` بـ PC2، و`R1 g0/1` بـ `R2 g0/1` (الرابط بين الراوترين هو الشبكة `10.9.9.0/24`)، و`R1 g0/2` بـ PC3. "
+    + "العناوين (القناع `255.255.255.0` في كل مكان): `R1 g0/0 = 192.168.8.1`، `R1 g0/1 = 10.9.9.1`، `R1 g0/2 = 192.168.9.1`، `R2 g0/1 = 10.9.9.2`، `R2 g0/0 = 192.168.20.1`؛ "
     + "`PC1 = 192.168.8.10` وبوّابته `192.168.8.1`، `PC2 = 192.168.20.10` وبوّابته `192.168.20.1`، `PC3 = 192.168.9.10` وبوّابته `192.168.9.1`. لا تنسَ `no shutdown` في كل منفذ. "
-    + "PC3 في شبكة أخرى في R1، `192.168.9.0/24`، ليست في السؤال: يجب ألّا يتعلّمها R2. "
-    + "في R2 اكتب أوّلًا نفس الأمر الأوّل الذي في الإجابة التي اخترتها (أمر تشغيل OSPF)، ثم `network 192.168.20.1 0.0.0.0 area 0` ثم `network 10.0.0.2 0.0.0.0 area 0` (هنا يضمّ كل سطر منفذًا واحدًا بعنوانه، فالـ wildcard هو `0.0.0.0`). "
-    + "في R1 اكتب أمرَي الإجابة التي اخترتها في السؤال، كما هما، وبعدهما سطرًا للرابط إلى R2: `network 10.0.0.1 0.0.0.0 area 0`.",
+    + "PC3 في شبكة أخرى في R1، `192.168.9.0/24`. "
+    + "في R2 اكتب أوّلًا نفس الأمر الأوّل الذي في الإجابة التي اخترتها (أمر تشغيل OSPF)، ثم `network 192.168.20.1 0.0.0.0 area 0` ثم `network 10.9.9.2 0.0.0.0 area 0`. "
+    + "في R1 اكتب أمرَي الإجابة التي اخترتها في السؤال، كما هما، وبعدهما سطرًا للرابط إلى R2: `network 10.9.9.1 0.0.0.0 area 0`.",
   checks: [
-    linkGoal("link", "R1 وR2 موصولان (الشبكة `10.0.0.0/24`)", "r1", "r2"),
+    linkGoal("link", "R1 وR2 موصولان (الشبكة `10.9.9.0/24`)", "r1", "r2"),
     labRoute("r2", "R2 تعلّم الشبكة `192.168.8.0/24` بـ OSPF (الحرف O)", "r2", "192.168.8.0/24", "O"),
     labRoute("r1", "R1 تعلّم الشبكة `192.168.20.0/24` بـ OSPF (الحرف O)", "r1", "192.168.20.0/24", "O"),
     labReach("ping", "PC1 يصل إلى PC2 (`192.168.20.10`)", "pc1", "192.168.20.10"),
-    labReach("pc2pc9", "PC2 لا يصل إلى PC3 (`192.168.9.10`): الشبكة `192.168.9.0/24` بقيت خارج OSPF", "pc2", "192.168.9.10", false),
+    labReach("pc2pc9", "PC2 لا يصل إلى PC3 (`192.168.9.10`)", "pc2", "192.168.9.10", false),
   ],
   hints: [
     "إذا ردّ الراوتر برسالة خطأ على أمر، فهذا الأمر ناقص أو غير صحيح، والراوتر لم ينفّذه. بعد أمر تشغيل OSPF الصحيح يصبح المؤشّر `R1(config-router)#`.",
@@ -92,7 +94,8 @@ export const OSPF8 = BUILD({
     "إذا لم يتعلّم R2 الشبكة `192.168.8.0/24`: سطر network في R1 لا يشمل المنفذ `g0/0`. إذا وصل PC2 إلى PC3: السطر يشمل المنفذ `g0/2` أيضًا. جرّب `show ip route` في R2.",
   ],
   explanation: "الأمر `router ospf 1` يشغّل عمليّة OSPF رقم 1 (بدون رقم العمليّة، كما في الخيار ج، الأمر ناقص). الأمر `network 192.168.8.0 0.0.0.255 area 0` يشغّل OSPF على منفذ R1 الذي في هذه الشبكة ويعلن عنها في المنطقة 0. "
-    + "لو كتبنا القناع `255.255.255.0` بدل الـ wildcard (الخيار ب) لما طابق أيّ منفذ، ولما تعلّم R2 الشبكة. "
+    + "في المختبر، لو كتبنا القناع `255.255.255.0` بدل الـ wildcard (الخيار ب) لما طابق أيّ منفذ، ولما تعلّم R2 الشبكة (بعض إصدارات IOS تحوّل القناع إلى wildcard من تلقاء نفسها، لكنّ الصيغة التي يطلبها الامتحان هي الـ wildcard). "
+    + "وانتبه: المختبر يقبل أيضًا wildcard أضيق ما دام يضمّ عنوان المنفذ `192.168.8.1` (مثل `0.0.0.127`، أو `192.168.8.1 0.0.0.0`)؛ جواب السؤال هو `192.168.8.0 0.0.0.255`. "
     + "والخيار أ (`0.0.3.255`) يشمل كل العناوين من `192.168.8.0` حتى `192.168.11.255`، أوسع من الشبكة المطلوبة: لذلك ضمّ أيضًا الشبكة `192.168.9.0/24` ووصل PC2 إلى PC3. الـ wildcard الدقيق لـ `/24` هو `0.0.0.255`، لذلك الجواب د. "
     + "انتبه: المختبر لا يفحص رقم المنطقة (يظهر الحرف O في كل حال)؛ في الامتحان المطلوب المنطقة 0.",
   solution: { config: ospfNet(), actions: ospfBase(["network 192.168.8.0 0.0.0.255 area 0"]) },
@@ -103,7 +106,8 @@ export const OSPF8 = BUILD({
 // gives the students their addresses (the pool of 30). One switch SW1 stands in for S1, S2 and S3: PC1 is a student (VLAN 10, DHCP),
 // PC2 a teacher (VLAN 20, a fixed address). The DNS server 10.10.0.195 is behind R2 in the drawing and is not built: the goal is that
 // PC1 receives its address in the lease. No pre-check text, hint included, prints the pool's lines or the sub-interface's lines
-// (the typed answers of 29 and 30), nor the VLAN names of 32: the student types them as completed on those pages.
+// (the typed answers of 29 and 30), nor the VLAN names of 32: the student types them as completed on those pages. The intro does not
+// say what SW1 g0/1 carries (that is the mode of 32 ب, review RF5); the hint that gives it waits for 32 too (`waitAlso`).
 const MORIM_SUB = ["interface g0/1.20", "description subinterface for morim", "encapsulation dot1Q 20", "ip address 172.31.20.1 255.255.255.0", "exit"];
 const sub10 = vlan => ["interface g0/1.10", "description subinterface for talmidim", "encapsulation dot1Q " + vlan, "ip address 172.31.10.1 255.255.255.0", "exit"];
 const POOL = ["ip dhcp pool talmidim", "network 172.31.10.0 255.255.255.0", "default-router 172.31.10.1", "dns-server 10.10.0.195", "exit"];
@@ -119,12 +123,14 @@ const schoolActions = (r1Students, pool) => [
   ip("pc2", "172.31.20.10", "172.31.20.1"),
 ];
 export const STUDENTS_DHCP = BUILD({
+  // its hints give the mode of SW1 g0/1, the answer of 32 ب two pages on: the check waits for that page too (review RF5)
+  waitAlso: ["p08"],
   kinds: ["router", "switch", "pc"],
   title: "جرّب في المختبر: منفذ فرعي وDHCP لـ VLAN التلاميذ",
   description: "ابنِ شبكة المدرسة، واكتب في R1 المنفذ الفرعي للتلاميذ (السؤال 29) ومجمّع DHCP لهم (السؤال 30)، ثم اضغط «تحقّق من شبكتي».",
   intro: "ابنِ راوترًا ومفتاحًا وحاسوبين: أضف R1 أوّلًا، ثم SW1، ثم PC1 ثم PC2. هنا المفتاح SW1 وحده يمثّل المفاتيح الثلاثة S1 وS2 وS3 من الرسم. "
     + "صِل `R1 g0/1` بالمنفذ `g0/1` في SW1 (في الامتحان منفذ R1 هو Gig 0/0/1؛ في المختبر g0/1)، وPC1 (تلميذ) بـ `f0/1`، وPC2 (معلّم) بـ `f0/2`. "
-    + "في SW1: `vlan 10` ثم `vlan 20`؛ ضع `f0/1` في VLAN 10 و`f0/2` في VLAN 20 (`switchport mode access` ثم `switchport access vlan …`)، واجعل `g0/1` نحو الراوتر Trunk (`switchport mode trunk`). "
+    + "في SW1: أنشئ VLAN 10 وVLAN 20 (`vlan` ثم رقمها)؛ ضع `f0/1` في VLAN 10 و`f0/2` في VLAN 20 (`switchport mode access` ثم `switchport access vlan …`)؛ واكتب للمنفذ `g0/1` نحو الراوتر وضعه (`switchport mode` ثم الوضع؛ يظهر في التلميحات بعد «تحقّق من شبكتي»). "
     + "في R1: `interface g0/1` ثم `no shutdown` (بلا عنوان). ثم المنفذ الفرعي للمعلّمين كما طُبع في الامتحان: `interface g0/1.20` ثم `encapsulation dot1Q 20` ثم `ip address 172.31.20.1 255.255.255.0`. "
     + "المطلوب منك في R1: أوّلًا المنفذ الفرعي للتلاميذ بأسطره الثلاثة كما أكملتها في السؤال 29 (في المختبر المنفذ `g0/1` بدل `gigabitEthernet 0/0/1`)؛ "
     + "ثانيًا المجمّع `ip dhcp pool talmidim` بأسطره كما أكملتها في السؤال 30، والسطر `default-router` بعنوان بوّابة التلاميذ. "
@@ -138,6 +144,7 @@ export const STUDENTS_DHCP = BUILD({
     reachGoal("far", "PC1 في VLAN 10 يصل إلى PC2 في VLAN 20", "pc1", "pc2"),
   ],
   hints: [
+    "المنفذ `g0/1` في SW1 نحو الراوتر يحمل الـ VLANين معًا: `interface g0/1` ثم `switchport mode trunk`.",
     "المنفذ الفرعي للتلاميذ يُكتب مثل المنفذ الفرعي للمعلّمين المطبوع في الامتحان: رقم آخر بعد النقطة، والـ VLAN التي له، وعنوان بوّابة التلاميذ من الرسم.",
     "المجمّع يحتاج ثلاثة أشياء: من أيّ شبكة يوزّع (عنوان الشبكة ثم القناع)، وأيّ بوّابة يعطي، وأيّ خادم DNS يعطي. العناوين كلّها في الرسم.",
     "إذا أخذ PC1 عنوانًا يبدأ بـ `169.254`، فطلبه لم يصل إلى المجمّع: افحص رقم الـ VLAN في المنفذ الفرعي، وأنّ الشبكة في المجمّع هي شبكة التلاميذ. جرّب `ipconfig /all` في PC1 و`show running-config` في R1.",
@@ -169,13 +176,13 @@ const lanActions = (sw1Vlans, sw2Trunk) => [
 ];
 export const VLAN_TRUNK = BUILD({
   kinds: ["router", "switch", "pc"],
-  title: "جرّب في المختبر: VLAN في SW1 والـ Trunk الاحتياطي في SW2",
+  title: "جرّب في المختبر: VLAN في SW1 والمنفذ بين المفتاحين",
   description: "ابنِ شبكة المدرسة بمفاتيحها الثلاثة، واكتب في SW1 قاعدة الـ VLAN (البند أ) وفي SW2 المنفذ الاحتياطي نحو SW3 (البند ب)، ثم اضغط «تحقّق من شبكتي».",
   intro: "أضف R1 أوّلًا، ثم SW1 ثم SW2 ثم SW3، ثم PC1 ثم PC2. PC1 تلميذ على SW3، وPC2 معلّم على SW2. "
     + "الكوابل: `R1 g0/1` بـ `SW1 g0/1`؛ `SW1 g0/2` بـ `SW2 g0/2`؛ `SW2 g0/1` بـ `SW3 g0/2` (هذا هو الرابط الاحتياطي؛ في الامتحان منفذ SW2 هو Gig 0/3، ومفتاح المختبر ليس فيه إلا g0/1 وg0/2)؛ PC1 بـ `SW3 f0/1`؛ PC2 بـ `SW2 f0/1`. "
     + "لا نبني الرابط الرئيسيّ بين S1 وS3، كأنّه انقطع: هكذا يصل التلاميذ إلى الراوتر عبر الرابط الاحتياطي فقط. "
-    + "في R1: `interface g0/1` ثم `no shutdown`؛ ثم `interface g0/1.10` و`encapsulation dot1Q 10` و`ip address 172.31.10.1 255.255.255.0`؛ ثم `interface g0/1.20` و`encapsulation dot1Q 20` و`ip address 172.31.20.1 255.255.255.0`. "
-    + "كل منفذ بين مفتاحين، والمنفذ `SW1 g0/1` نحو الراوتر، يجب أن يحمل أكثر من VLAN واحدة: اجعله في الوضع الذي أكملته في البند «ب» (`switchport mode` ثم الوضع). "
+    + "في R1: `interface g0/1` ثم `no shutdown`؛ ثم المنفذ الفرعيّ للمعلّمين كما هو مطبوع في السؤال 29: `interface g0/1.20` و`encapsulation dot1Q 20` و`ip address 172.31.20.1 255.255.255.0`؛ ثم المنفذ الفرعيّ للتلاميذ كما أكملته في السؤال 29 (في المختبر المنفذ `g0/1` مكان Gig 0/0/1). "
+    + "المنافذ `SW1 g0/1` و`SW1 g0/2` و`SW2 g0/2` و`SW3 g0/2`: اجعلها في الوضع الذي أكملته في البند «ب» (`switchport mode` ثم الوضع). "
     + "في SW1: المنفذان `g0/1` و`g0/2` في هذا الوضع. "
     + "في SW2: أنشئ الـ VLAN للتلاميذ وللمعلّمين (`vlan` ثم رقمها، الأرقام في الرسم)؛ المنفذ `g0/2` نحو SW1 في هذا الوضع؛ وضع `f0/1` في VLAN المعلّمين (`switchport mode access` ثم `switchport access vlan` ثم رقمها). "
     + "في SW3: `vlan 10`؛ المنفذ `g0/2` في هذا الوضع؛ وضع `f0/1` في VLAN 10. "
@@ -208,6 +215,8 @@ export const PROOFS = [
     network: { config: aclNet(), actions: aclBase([ACL20_DENY, ACL20_PERMIT], "g0/0", "in") }, fails: ["pc1out"] },
   { of: ACL20, why: "only PC1 denied (deny host 192.168.1.10) instead of its whole network: PC4, in the same network, still reaches PC3",
     network: { config: aclNet(), actions: aclBase(["access-list 20 deny host 192.168.1.10", ACL20_PERMIT]) }, fails: ["blocked2"] },
+  { of: ACL20, why: "the non-contiguous wildcard 0.0.0.254 (even hosts only): PC4 (.201, odd) still reaches PC3 (review RF5)",
+    network: { config: aclNet(), actions: aclBase(["access-list 20 deny 192.168.1.0 0.0.0.254", ACL20_PERMIT]) }, fails: ["blocked2"] },
   { of: ACL20, why: "a narrow wildcard 0.0.0.63 (192.168.1.0 – .63 only): PC1 (.10) is stopped, PC4 (.200) gets through",
     network: { config: aclNet(), actions: aclBase(["access-list 20 deny 192.168.1.0 0.0.0.63", ACL20_PERMIT]) }, fails: ["blocked2"] },
   { of: ACL20, why: "a narrow wildcard 0.0.0.31 (192.168.1.0 – .31 only): PC4 (.200) gets through",

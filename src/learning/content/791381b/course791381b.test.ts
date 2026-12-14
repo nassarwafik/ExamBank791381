@@ -153,7 +153,7 @@ describe("791381b — BGB3: «جرّب في المختبر»", () => {
       "m03-l03-p08 السؤال 25 ز — تعريف DHCP في الراوتر R0 → جرّب في المختبر: DHCP في الراوتر R0",
       "m03-l03-p11 السؤال 25 ي — OSPF وتوجيه ثابت في R3 → جرّب في المختبر: OSPF وتوجيه ثابت في R3",
       "m03-l03-p12 السؤال 25 ي أ — NAT overload: عناوين الرزم → جرّب في المختبر: NAT overload في Home_Router",
-      "m02-l03-p02 السؤال 23 أ — الـ trunk في المفتاح → جرّب في المختبر: Trunk واحد يحمل VLANين",
+      "m02-l03-p02 السؤال 23 أ — الـ trunk في المفتاح → جرّب في المختبر: VLAN 10 وVLAN 20 في مفتاحين",
       "m02-l03-p08 السؤال 23 ز — قائمة وصول تمنع PC2 → جرّب في المختبر: القائمة 60 تمنع PC2",
       "m02-l03-p11 السؤال 23 ي — توجيه ثابت إلى PC1 → جرّب في المختبر: توجيه ثابت إلى شبكة PC1",
       "m02-l03-p12 السؤال 23 ي أ — OSPF في Router0 → جرّب في المختبر: Router0 ينشر شبكاته في OSPF",
@@ -161,9 +161,9 @@ describe("791381b — BGB3: «جرّب في المختبر»", () => {
       "m01-l03-p15 السؤال 26 ي د — قائمة وصول ACL → جرّب في المختبر: التوجيه الثابت وقائمة الوصول 30",
       "m01-l03-p17 السؤال 26 ط ز — Router-on-a-Stick → جرّب في المختبر: Router-on-a-Stick بعد الإصلاح",
       "m04-l04-p01 السؤال 25 — منع حركة الشبكة 192.168.1.0/24 → جرّب في المختبر: قائمة الوصول 20 تمنع الشبكة ⁦192.168.1.0/24⁩",
-      "m04-l04-p02 السؤال 26 — تعريف OSPF في المنطقة 0 → جرّب في المختبر: OSPF للشبكة ⁦192.168.8.0/24⁩ في المنطقة 0",
+      "m04-l04-p02 السؤال 26 — تعريف OSPF في المنطقة 0 → جرّب في المختبر: تعريف OSPF في المنطقة 0",
       "m04-l04-p06 السؤال 30 — خادم DHCP لـ VLAN التلاميذ → جرّب في المختبر: منفذ فرعي وDHCP لـ VLAN التلاميذ",
-      "m04-l04-p08 السؤال 32 — VLAN في SW1 ومنفذ Trunk في SW2 → جرّب في المختبر: VLAN في SW1 والـ Trunk الاحتياطي في SW2",
+      "m04-l04-p08 السؤال 32 — VLAN في SW1 والمنفذ الاحتياطي في SW2 → جرّب في المختبر: VLAN في SW1 والمنفذ بين المفتاحين",
       "m05-l04-p03 السؤال 27 — تعريف OSPF في R1 → جرّب في المختبر: عناوين منافذ الراوترين وOSPF في R1",
       "m05-l04-p04 السؤال 28 — قائمة ACL معيارية في R2 → جرّب في المختبر: قائمة ACL معيارية في R2",
       "m05-l04-p06 السؤال 30 — توجيه ثابت إلى الشركة XYZ → جرّب في المختبر: توجيه ثابت من ISP إلى الشركة XYZ",
@@ -178,7 +178,7 @@ describe("791381b — BGB3: «جرّب في المختبر»", () => {
       "m08-l03-p08 السؤال 5 أ — PC0 وPC5 لا يتواصلان → جرّب في المختبر: إصلاح الخطّ بين SW1 وSW2",
       "m08-l04-p01 السؤال 7 أ — Port Security في المفتاح SW2 → جرّب في المختبر: Port Security في المفتاح SW2",
       "m08-l04-p02 السؤال 7 ب — قائمة الوصول ALLOW-HTTP → جرّب في المختبر: قائمة الوصول ALLOW-HTTP",
-      "m08-l04-p04 السؤال 7 د–هـ — كلمات المرور في المفتاح SW1 → جرّب في المختبر: كلمتا المرور وخطوط Telnet في المفتاح SW1",
+      "m08-l04-p04 السؤال 7 د–هـ — كلمات المرور في المفتاح SW1 → جرّب في المختبر: عنوان الإدارة وكلمات المرور في SW1",
       "m09-l03-p16 السؤال 6 أ — العنوان via في التوجيه الثابت → جرّب في المختبر: التوجيه الثابت والعنوان via",
       "m09-l03-p19 السؤال 6 د — قائمة التوجّه MyAccessList → جرّب في المختبر: ترتيب الأسطر في قائمة الوصول",
       "m09-l04-p01 السؤال 7 أ — تعريف المفتاح خادم VTP → جرّب في المختبر: المفتاح الرئيسي خادم VTP",
@@ -208,30 +208,43 @@ describe("791381b — BGB3: «جرّب في المختبر»", () => {
       expect(study.includes('"' + b.id + '"'), b.id).toBe(false);
     }
   });
-  it("the text the browser is given (title, description, intro, goals, fallback, and the hints of a wrong check) never prints an answer of the page's own questions", () => {
-    const check = JSON.parse(readFileSync(root(`api/src/data/learning-check/${CID}.json`), "utf8")) as { pages: Record<string, { activities: Record<string, { shown?: string; key?: { accept?: string[]; answer?: unknown }; feedback?: { hints?: string[] } }> }> };
+  it("the text the browser is given before answering never prints an answer of its exam; the hints and the explanation only those of the pages it waits for", () => {
+    const check = JSON.parse(readFileSync(root(`api/src/data/learning-check/${CID}.json`), "utf8")) as { pages: Record<string, { activities: Record<string, { shown?: string; key?: { kind?: string; accept?: string[]; answer?: unknown }; feedback?: { hints?: string[]; explanation?: string } }> }> };
     const norm = (t: unknown) => String(t ?? "").replace(/[\u2066-\u2069\u200e\u200f]/g, "").replace(/`/g, "").toLowerCase().replace(/\s+/g, " ").trim();
-    // what the exercise must say to build the network at all: the masks of its addresses, and the words VLAN 20 / Trunk of the switches
-    // it gives (the same words the page's questions ask for) — reviewed one by one (review RF1)
-    const ALLOWED = new Set(["m03-l03-p08 255.255.255.0", "m03-l03-p11 255.255.255.0", "m04-l04-p08 vlan 20", "m04-l04-p08 trunk"]);
+    // reviewed one by one (review RF1 … RF5): what an exercise must say to build its network, though it spells an answer of its exam
+    const ALLOWED = new Set([
+      // 2023 Q30 creates VLAN 20 on SW1 (its teachers' PC): «VLAN 20» is the exam's own number (dot1Q 20, `vlan 10` printed); the answer
+      // of 32 أ is the command `vlan 20` — the token is the same
+      "m04-l04-p06 vlan 20",
+      // 2022 Q30's lab-only «world» network 8.8.8.0/24 (no port of السؤال 26): its mask is the same text as an answer of 26
+      "m05-l04-p06 255.255.255.0",
+    ]);
     const leaks: string[] = [];
     for (const m of manifest.modules) {
       const served = JSON.parse(readFileSync(root(`api/src/data/learning-content/${CID}/${m.id}.json`), "utf8")) as { lessons: { pages: { id: string; blocks: Record<string, unknown>[] }[] }[] };
-      for (const page of served.lessons.flatMap(l => l.pages)) {
-        const builds = page.blocks.filter(b => b.simulationType === "network-build");
-        if (!builds.length) continue;
-        const rest = norm(JSON.stringify(page.blocks.filter(b => b.simulationType !== "network-build")));
-        for (const b of builds) {
-          const task = (b.config as { task: { intro: string; goals: { label: string }[] } }).task;
-          // the hints come back on any wrong check, before the page's questions are answered (review RF2)
-          const hints = check.pages[page.id]?.activities[b.id as string]?.feedback?.hints ?? [];
-          const text = norm([b.title, b.description, (b.fallback as { text?: string } | undefined)?.text, task.intro, ...task.goals.map(g => g.label), ...hints].join(" | "));
-          for (const e of Object.values(check.pages[page.id]?.activities ?? {})) {
-            for (const a of [e.shown, ...(e.key?.accept ?? []), typeof e.key?.answer === "string" ? e.key.answer : null].map(norm)) {
-              if (a.length < 4 || rest.includes(a) || !text.includes(a)) continue;           // shown by the page itself: the exam gives it
-              const id = page.id.slice(CID.length + 1) + " " + a;
-              if (!ALLOWED.has(id)) leaks.push(id);
-            }
+      const pages = served.lessons.flatMap(l => l.pages);
+      // what the exam itself prints anywhere in this exam (one module): not the exercises, and not the solver's callouts (a callout is
+      // the book's text, not the exam's; review RF4 — a teacher note that named the answer made the answer look «printed by the exam»)
+      const printed = norm(JSON.stringify(pages.flatMap(p => p.blocks).filter(b => b.simulationType !== "network-build" && b.type !== "callout")));
+      for (const page of pages) for (const b of page.blocks.filter(x => x.simulationType === "network-build")) {
+        // the pages the server waits for: its own, the earlier pages of its lesson (review RF4) and those it names (`waitAlso`, RF5)
+        const waited = new Set([page.id, ...((b.afterPages as string[] | undefined) ?? [])]);
+        const e = check.pages[page.id]?.activities[b.id as string];
+        const task = (b.config as { task: { intro: string; goals: { label: string }[] } }).task;
+        // before any answer: the whole exam (review RF5 — the 2019 hints gave a question of another section, the 2023 Q30 ones one two
+        // pages on: the gate stopped at the lesson, and so did this guard)
+        const before = norm([b.title, b.description, (b.fallback as { text?: string } | undefined)?.text, task.intro, ...task.goals.map(g => g.label)].join(" | "));
+        // after a check: every page it does not wait for; and the hints never answer its own page (review RF2)
+        const after = norm([...(e?.feedback?.hints ?? []), e?.feedback?.explanation].join(" | "));
+        const hints = norm((e?.feedback?.hints ?? []).join(" | "));
+        for (const q of pages) for (const [qid, a0] of Object.entries(check.pages[q.id]?.activities ?? {})) {
+          if (a0.key?.kind === "network-build") continue;
+          for (const a of [a0.shown, ...(a0.key?.accept ?? []), typeof a0.key?.answer === "string" ? a0.key.answer : null].map(norm)) {
+            if (a.length < 4 || printed.includes(a)) continue;                       // shown by the exam itself
+            const at = page.id.slice(CID.length + 1);
+            if (before.includes(a) && !ALLOWED.has(at + " " + a)) leaks.push(at + " before answering: " + qid + " «" + a + "»");
+            if (!waited.has(q.id) && after.includes(a)) leaks.push(at + " after a check, not waited: " + qid + " «" + a + "»");
+            if (q === page && hints.includes(a)) leaks.push(at + " a hint: " + qid + " «" + a + "»");
           }
         }
       }
@@ -240,10 +253,19 @@ describe("791381b — BGB3: «جرّب في المختبر»", () => {
   });
   it("…nor names an option of the page's multiple-choice question, nor prints what sets its right option apart (review RF2)", () => {
     const check = JSON.parse(readFileSync(root(`api/src/data/learning-check/${CID}.json`), "utf8")) as { pages: Record<string, { activities: Record<string, { key?: { kind?: string; correct?: string[] }; feedback?: { hints?: string[] } }> }> };
-    const norm = (t: unknown) => String(t ?? "").replace(/[⁦-⁩‎‏]/g, "").replace(/`/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+    const norm = (t: unknown) => String(t ?? "").replace(/[\u2066-\u2069\u200e\u200f]/g, "").replace(/`/g, "").toLowerCase().replace(/\s+/g, " ").trim();
     // the Latin / number tokens of a text: commands, addresses, port names, passwords
-    const toks = (t: unknown) => new Set(norm(t).split(/[\s,،؛:;()«»"'—–]+/).map(x => x.replace(/\.+$/, "")).filter(x => /[a-z0-9]/.test(x) && x.length >= 2));
-    const NAMES_AN_OPTION = /الإمكاني|الإجابة الصحيحة|كما في الجواب|هذا هو الخلل|\((?:أ|ب|ج|د|هـ|و)\)/;
+    // a port is one token however it is spelled (g0/1.20, gi0/1.20, gigabitethernet0/1.20 and 0/1.20 are the same port; review RF3)
+    const PORT_KIND = /^(?:gigabitethernet|fastethernet|ethernet|serial|gig|gi|fa)$/;     // «Fa 0/1», «gigabitEthernet 0/1.20»: the port is the number
+    const port = (x: string) => x.replace(/^(?:gigabitethernet|fastethernet|ethernet|serial|gig|gi|fa|g|f|e|s)(?=\d+\/)/, "");
+    const seq = (t: unknown) => norm(t).split(/[\s,،؛:;()«»"'—–]+/).map(x => port(x.replace(/\.+$/, ""))).filter(x => /[a-z0-9]/.test(x) && x.length >= 2 && !PORT_KIND.test(x));
+    const toks = (t: unknown) => new Set(seq(t));
+    // the lines of a text (a command per line), as their tokens in order; a text as one run of tokens, its lines cut by « | »
+    const lines = (t: unknown) => String(t ?? "").split(/\n+/).map(l => seq(l).join(" ")).filter(l => l.includes(" "));
+    const run = (parts: unknown[]) => " " + parts.map(p => seq(p).join(" ")).join(" | ") + " ";
+    const NAMES_AN_OPTION = /الإمكاني|الإجابة الصحيحة|كما في الجواب|هذا هو الخلل|القول|العبارة رقم|\((?:أ|ب|ج|د|هـ|و)\)/;
+    // a true / false statement is judged by a word, not by a token: the text never calls a statement right or wrong (review RF3)
+    const JUDGES_A_STATEMENT = /غير صحيح|ليست? صحيح|صحيح أنّ|خاطئ/;
     type Mc = { id: string; question?: { kind?: string; options?: { id: string; text: string }[] } };
     const leaks: string[] = [];
     for (const m of manifest.modules) {
@@ -253,28 +275,67 @@ describe("791381b — BGB3: «جرّب في المختبر»", () => {
         if (!builds.length) continue;
         const rest = page.blocks.filter(b => b.simulationType !== "network-build") as Mc[];
         // what the page shows anyway (its stem, figures, prompts), without the options
-        const shown = toks(JSON.stringify(rest.map(b => b.question ? { ...b, question: { ...b.question, options: undefined } } : b)));
+        const exam = rest.filter(b => (b as { type?: string }).type !== "callout");          // review RF4: callouts are not the exam
+        const shown = toks(JSON.stringify(exam.map(b => b.question ? { ...b, question: { ...b.question, options: undefined } } : b)));
+        const shownText = run(JSON.stringify(exam.map(b => b.question ? { ...b, question: { ...b.question, options: undefined } } : b)).split(/\\n|"/));
         for (const b of builds) {
           const task = (b.config as { task: { intro: string; goals: { label: string }[] } }).task;
           const raw = [b.title, b.description, task.intro, ...task.goals.map(g => g.label), ...(check.pages[page.id]?.activities[b.id as string]?.feedback?.hints ?? [])].join(" | ");
           const where = page.id.slice(CID.length + 1);
           if (NAMES_AN_OPTION.test(norm(raw))) leaks.push(where + " names an option: " + norm(raw).match(NAMES_AN_OPTION)![0]);
           const text = toks(raw);
+          const rawLines = run(raw.split(/\n+|\||`/));
           for (const q of rest) {
             const key = check.pages[page.id]?.activities[q.id]?.key;
+            if (key?.kind === "trueFalse" && JUDGES_A_STATEMENT.test(norm(raw))) leaks.push(where + " judges a statement: " + norm(raw).match(JUDGES_A_STATEMENT)![0]);
             if (key?.kind !== "multipleChoice" || !q.question?.options) continue;
             const right = q.question.options.filter(o => key.correct?.includes(o.id));
-            const wrong = new Set(q.question.options.filter(o => !key.correct?.includes(o.id)).flatMap(o => [...toks(o.text)]));
+            const wrongOpts = q.question.options.filter(o => !key.correct?.includes(o.id));
+            const wrong = new Set(wrongOpts.flatMap(o => [...toks(o.text)]));
             for (const o of right) for (const t of toks(o.text)) if (!wrong.has(t) && !shown.has(t) && text.has(t)) leaks.push(where + " " + t);
+            // a whole line of the right option (a command with its values) that no wrong option has (review RF3)
+            const wrongLines = new Set(wrongOpts.flatMap(o => lines(o.text)));
+            for (const o of right) for (const l of lines(o.text)) if (!wrongLines.has(l) && !shownText.includes(" " + l + " ") && rawLines.includes(" " + l + " ")) leaks.push(where + " line: " + l);
           }
         }
       }
     }
     expect([...new Set(leaks)]).toEqual([]);
   });
+  it("no teacher note is served on a page: it names the decided answer, so it travels with the worked solution (review RF4)", () => {
+    const check = readFileSync(root(`api/src/data/learning-check/${CID}.json`), "utf8");
+    let notes = 0;
+    for (const m of manifest.modules) {
+      const served = readFileSync(root(`api/src/data/learning-content/${CID}/${m.id}.json`), "utf8");
+      expect(served.includes("ملاحظة للمعلم"), m.id).toBe(false);
+      expect(/الإجابة المعتمدة/.test(served), m.id).toBe(false);
+    }
+    notes = (check.match(/ملاحظة للمعلم: /g) ?? []).length;
+    expect(notes).toBe(25);
+  });
+  it("each teacher note joins the answer it is about (review RF5 — a note on the last blank, about the first, gave the first away)", () => {
+    const check = JSON.parse(readFileSync(root(`api/src/data/learning-check/${CID}.json`), "utf8")) as { pages: Record<string, { activities: Record<string, { feedback?: { explanation?: string } }> }> };
+    const withNote = Object.values(check.pages).flatMap(p => Object.entries(p.activities)).filter(([, a]) => /ملاحظة للمعلم: /.test(a.feedback?.explanation ?? "")).map(([id]) => id).sort();
+    expect(withNote).toEqual([
+      "m01-l02-p04-b01", "m02-l03-p08-b04", "m02-l03-p11-b04", "m03-l02-p18-b03", "m03-l03-p11-b07", "m03-l03-p11-b11", "m03-l03-p13-b03",
+      "m04-l02-p05-b02", "m04-l03-p07-b03", "m04-l03-p07-b04", "m04-l03-p08-b05", "m04-l04-p01-b05", "m04-l04-p02-b01", "m05-l03-p08-b01",
+      "m05-l04-p03-b06", "m05-l04-p03-b07", "m05-l04-p04-b12", "m05-l04-p07-b01", "m06-l03-p11-b04", "m06-l03-p16-b01", "m07-l03-p01-b04",
+      "m07-l03-p16-b01", "m08-l02-p07-b03", "m08-l04-p03-b04", "m09-l03-p01-b02",
+    ]);
+  });
+  it("the block ids stay where they were: a dropped note keeps its number, so no recorded answer moves (review RF5)", async () => {
+    const all = buildsOf(await loadAll());
+    expect(all.map(x => x.b.id).sort()).toEqual([
+      "m01-l03-p12-b07", "m01-l03-p15-b06", "m01-l03-p17-b10", "m02-l03-p02-b05", "m02-l03-p08-b06", "m02-l03-p11-b06", "m02-l03-p12-b06",
+      "m03-l03-p08-b09", "m03-l03-p11-b13", "m03-l03-p12-b08", "m04-l04-p01-b07", "m04-l04-p02-b03", "m04-l04-p06-b08", "m04-l04-p08-b14",
+      "m05-l04-p03-b12", "m05-l04-p04-b14", "m05-l04-p06-b07", "m06-l03-p11-b07", "m06-l03-p22-b04", "m06-l03-p24-b05", "m06-l04-p01-b06",
+      "m07-l04-p01-b04", "m07-l04-p03-b04", "m07-l04-p04-b07", "m07-l04-p06-b04", "m08-l03-p08-b06", "m08-l04-p01-b08", "m08-l04-p02-b05",
+      "m08-l04-p04-b05", "m09-l03-p16-b04", "m09-l03-p19-b04", "m09-l04-p01-b08", "m09-l04-p03-b05", "m09-l04-p04-b07",
+    ]);
+  });
   it("every near-miss network misses exactly the goals it should (the real judge)", async () => {
     const all = buildsOf(await loadAll());
-    const proofs = LAB_PROOFS as { of: { title: string }; why: string; network: { config: unknown; actions: unknown[] }; fails: string[] }[];
+    const proofs = LAB_PROOFS as { of: { title: string; goalIds: Record<string, string> }; why: string; network: { config: unknown; actions: unknown[] }; fails: string[] }[];
     expect(proofs.length).toBeGreaterThanOrEqual(all.length);
     for (const { b } of all) expect(proofs.some(p => p.of.title === b.title), "a near-miss for " + b.title).toBe(true);
     for (const p of proofs) {
@@ -285,7 +346,17 @@ describe("791381b — BGB3: «جرّب في المختبر»", () => {
       expect(v.status, p.why).toBe("judged");
       if (v.status !== "judged") continue;
       expect(v.correct, p.why).toBe(false);
-      expect(Object.entries(v.parts).filter(([, ok]) => !ok).map(([id]) => id).sort(), p.why).toEqual([...p.fails].sort());
+      // a proof names the goals by their authored ids; the served ids are opaque (review RF4)
+      expect(p.fails.every(f => f in p.of.goalIds), p.why).toBe(true);
+      expect(Object.entries(v.parts).filter(([, ok]) => !ok).map(([id]) => id).sort(), p.why).toEqual(p.fails.map(f => p.of.goalIds[f]).sort());
+    }
+  });
+  it("the served goal ids are opaque: g1 … gN in order, never a word that could spell a verdict (review RF4)", async () => {
+    const all = buildsOf(await loadAll());
+    expect(all.length).toBe(34);
+    for (const { b } of all) {
+      const goals = (b.config as { task: { goals: { id: string }[] } }).task.goals;
+      expect(goals.map(g => g.id), b.title as string).toEqual(goals.map((_, i) => "g" + (i + 1)));
     }
   });
 });

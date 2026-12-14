@@ -2062,6 +2062,11 @@
       "reason": "BGB-C1 (docs/enterprise-bagrut-exam-books.md §10) — the same ninth course card «899371 حلول امتحانات بجروت» (899371b) in the library under the search panel; the page is one card taller, nothing else moves."
     },
     {
+      "page": "learning-search",
+      "viewport": "all",
+      "reason": "BGB3 Review Fix 4 — the 791381b page «السؤال 32 — VLAN في SW1 ومنفذ Trunk في SW2» is renamed «…والمنفذ الاحتياطي في SW2» (the old title named the answer of its question); the search for «VLAN» lists it, so that one hit's text changes. Nothing else on the page moves."
+    },
+    {
       "page": "learning",
       "viewport": "all",
       "reason": "BGB-D1 (docs/enterprise-bagrut-exam-book-9899271.md) — the library lists an eleventh available course, «9899271 امتحانات بجروت مبنى المعطيات» (9899271 — chapter 1, data structures, of the Bagrut exams of نموذج 899271: immediate right / wrong checks and a worked C# program per question to try in the C# editor with the book's classes, the owner's request), as its own card after «899271 حلول امتحانات بجروت», and the count chip counts one more book; the page is one card taller, nothing else on the page moves."

@@ -19,6 +19,13 @@ Not a new version of `network-lab` (that family judges a **fixed** topology give
 | `feedback` | private | right / wrong messages, hints (after a wrong check), explanation (after a right one) |
 | `solution` | private | `{ config, actions }` — a network that reaches every goal; its config is the key's `reference` |
 
+An exercise may carry `afterQuestions: true` (public, on the block and in the check index): for a **student**, the server answers a
+check with `waitForQuestions: true` and `openQuestions` (how many are still open) — no parts, no hints, no explanation, nothing
+written — while a study question of the same page, or of a page listed in `afterPages` (public: the earlier pages of the lesson, ids
+in order, then any later page or other section of the same exam the exercise names with `waitAlso` because its hints or
+explanation give that page's answer — Review Fix 5), is neither completed nor revealed; the reader folds the exercise behind «افتح التمرين» (presentation only) and shows the
+count. The Bagrut books (`791381b`, `docs/enterprise-bagrut-exam-books.md` §12.7–§12.9) set both; the modules of this document do not.
+
 Build checks: `build.device` {deviceId, deviceKind}, `build.link` {a, b} (a direct cable, any ports), `build.count` {deviceKind, min, max?}.
 
 ## 3. The judge (`src/learning/lab/networkBuildJudge.ts`, shared with the API)

@@ -754,21 +754,9 @@ const m07: ContentModule = {
                   "اربعة"
                 ],
                 "feedback": {
-                  "explanation": "في سطر الأوامر في Windows (وفي حواسيب Packet Tracer)، الأمر ping يرسل كافتراض 4 رسائل ECHO، ثم يتوقّف ويعرض الملخّص.\nلكي يرسل دون توقّف نضيف ⁦-t⁩، ولكي نغيّر العدد نضيف ⁦-n⁩."
+                  "explanation": "في سطر الأوامر في Windows (وفي حواسيب Packet Tracer)، الأمر ping يرسل كافتراض 4 رسائل ECHO، ثم يتوقّف ويعرض الملخّص.\nلكي يرسل دون توقّف نضيف ⁦-t⁩، ولكي نغيّر العدد نضيف ⁦-n⁩.\n\nملاحظة للمعلم: الأمر ping في راوتر Cisco يرسل كافتراض 5 رسائل. الإجابة المعتمدة هنا 4 (حاسوب Windows)، وهي المألوفة في المنهج."
                 }
               },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m07-l03-p01-b05",
-              "type": "callout",
-              "kind": "tip",
-              "title": "ملاحظة للمعلم",
-              "spans": [
-                {
-                  "text": "الأمر ping في راوتر Cisco يرسل كافتراض 5 رسائل. الإجابة المعتمدة هنا 4 (حاسوب Windows)، وهي المألوفة في المنهج."
-                }
-              ],
               "origin": "teacher-enrichment"
             }
           ]
@@ -1524,21 +1512,9 @@ const m07: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "Metro Ethernet يربط فروعًا كثيرة لزبون في المدينة كأنها شبكة LAN واحدة (الخدمة E-LAN).\nفي هذه الخدمة كل فرع يتّصل مباشرة بكل فرع آخر: كثيرون إلى كثيرين — Multipoint to Multipoint.\nPoint to Point (الخدمة E-Line) يربط موقعين فقط، فهو ليس «شبكة LAN» بين فروع كثيرة."
+                  "explanation": "Metro Ethernet يربط فروعًا كثيرة لزبون في المدينة كأنها شبكة LAN واحدة (الخدمة E-LAN).\nفي هذه الخدمة كل فرع يتّصل مباشرة بكل فرع آخر: كثيرون إلى كثيرين — Multipoint to Multipoint.\nPoint to Point (الخدمة E-Line) يربط موقعين فقط، فهو ليس «شبكة LAN» بين فروع كثيرة.\n\nملاحظة للمعلم: Metro Ethernet يقدّم أيضًا خدمة E-Line من نوع Point to Point. الإجابة المعتمدة هنا 4 لأن السؤال يتكلّم عن «شبكات LAN»، أي الخدمة E-LAN."
                 }
               },
-              "origin": "teacher-enrichment"
-            },
-            {
-              "id": "m07-l03-p16-b02",
-              "type": "callout",
-              "kind": "tip",
-              "title": "ملاحظة للمعلم",
-              "spans": [
-                {
-                  "text": "Metro Ethernet يقدّم أيضًا خدمة E-Line من نوع Point to Point. الإجابة المعتمدة هنا 4 لأن السؤال يتكلّم عن «شبكات LAN»، أي الخدمة E-LAN."
-                }
-              ],
               "origin": "teacher-enrichment"
             }
           ]
@@ -2022,6 +1998,7 @@ const m07: ContentModule = {
               "simulationType": "network-build",
               "version": 1,
               "studyEligible": false,
+              "afterQuestions": true,
               "title": "جرّب في المختبر: حاسوب في الشبكة ⁦192.168.10.24/29⁩",
               "description": "ابنِ شبكة صغيرة، وعرّف الحاسوب PC1 وبوّابته كما طُلب في السؤال (العنوان الأوّل، القناع، البوّابة)، ثم اضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -2037,27 +2014,27 @@ const m07: ContentModule = {
                   "intro": "في الامتحان لا يوجد رسم، لذلك نبني شبكة صغيرة بدلًا منه: راوتر R1 وحاسوبين. أضف R1 أوّلًا، ثم PC1 ثم PC2. صِل ⁦R1 g0/0⁩ بـ PC1، و⁦R1 g0/1⁩ بـ PC2. المنفذ ⁦R1 g0/0⁩ هو البوّابة الافتراضيّة للشبكة ⁦192.168.10.24/29⁩: أعطِه العنوان والقناع حسب طلبات السؤال. والمنفذ ⁦g0/1⁩ بالعنوان ⁦192.168.20.1⁩ والقناع ⁦255.255.255.0⁩. لا تنسَ ⁦no shutdown⁩ في كل منفذ. الحاسوب PC2 هو حاسوب في شبكة أخرى: ⁦PC2 = 192.168.20.10⁩، القناع ⁦255.255.255.0⁩، والبوّابة ⁦192.168.20.1⁩. المطلوب: عرّف في PC1 في نافذة ⁦IP Configuration⁩ العنوان والقناع والبوّابة حسب طلبات السؤال، كما اخترت في السؤال.",
                   "goals": [
                     {
-                      "id": "addr",
+                      "id": "g1",
                       "label": "عنوان PC1 حسب طلبات السؤال"
                     },
                     {
-                      "id": "mask",
+                      "id": "g2",
                       "label": "قناع PC1 صحيح للشبكة ⁦192.168.10.24/29⁩"
                     },
                     {
-                      "id": "gw",
+                      "id": "g3",
                       "label": "بوّابة PC1 حسب طلبات السؤال"
                     },
                     {
-                      "id": "rtr",
+                      "id": "g4",
                       "label": "R1: عنوان ⁦g0/0⁩ هو البوّابة التي في طلبات السؤال"
                     },
                     {
-                      "id": "rmask",
+                      "id": "g5",
                       "label": "R1: قناع ⁦g0/0⁩ صحيح للشبكة ⁦192.168.10.24/29⁩"
                     },
                     {
-                      "id": "far",
+                      "id": "g6",
                       "label": "PC1 يصل إلى PC2 في شبكة أخرى (عبر البوّابة)"
                     }
                   ],
@@ -2068,7 +2045,7 @@ const m07: ContentModule = {
                 },
                 "checks": [
                   {
-                    "id": "addr",
+                    "id": "g1",
                     "label": "عنوان PC1 حسب طلبات السؤال",
                     "weight": 1,
                     "kind": "host.address",
@@ -2077,7 +2054,7 @@ const m07: ContentModule = {
                     "value": "192.168.10.25"
                   },
                   {
-                    "id": "mask",
+                    "id": "g2",
                     "label": "قناع PC1 صحيح للشبكة ⁦192.168.10.24/29⁩",
                     "weight": 1,
                     "kind": "host.mask",
@@ -2086,7 +2063,7 @@ const m07: ContentModule = {
                     "value": "255.255.255.248"
                   },
                   {
-                    "id": "gw",
+                    "id": "g3",
                     "label": "بوّابة PC1 حسب طلبات السؤال",
                     "weight": 1,
                     "kind": "host.gateway",
@@ -2095,7 +2072,7 @@ const m07: ContentModule = {
                     "value": "192.168.10.30"
                   },
                   {
-                    "id": "rtr",
+                    "id": "g4",
                     "label": "R1: عنوان ⁦g0/0⁩ هو البوّابة التي في طلبات السؤال",
                     "weight": 1,
                     "kind": "router.ipAddress",
@@ -2104,7 +2081,7 @@ const m07: ContentModule = {
                     "value": "192.168.10.30"
                   },
                   {
-                    "id": "rmask",
+                    "id": "g5",
                     "label": "R1: قناع ⁦g0/0⁩ صحيح للشبكة ⁦192.168.10.24/29⁩",
                     "weight": 1,
                     "kind": "router.subnetMask",
@@ -2113,7 +2090,7 @@ const m07: ContentModule = {
                     "value": "255.255.255.248"
                   },
                   {
-                    "id": "far",
+                    "id": "g6",
                     "label": "PC1 يصل إلى PC2 في شبكة أخرى (عبر البوّابة)",
                     "weight": 1,
                     "kind": "reachability",
@@ -2259,7 +2236,8 @@ const m07: ContentModule = {
                     }
                   ]
                 }
-              }
+              },
+              "afterPages": []
             }
           ]
         },
@@ -2393,8 +2371,9 @@ const m07: ContentModule = {
               "simulationType": "network-build",
               "version": 1,
               "studyEligible": false,
+              "afterQuestions": true,
               "title": "جرّب في المختبر: الأمر ⁦ip route⁩ في الراوتر R1",
-              "description": "ابنِ راوترين، وضع خلف R2 الشبكة التي يرسل إليها الأمر، واكتب في R1 أمر التوجيه الثابت من السؤال، ثم اضغط «تحقّق من شبكتي».",
+              "description": "ابنِ راوترين، واكتب في R1 أمر التوجيه الثابت من السؤال، ثم اضغط «تحقّق من شبكتي».",
               "capabilities": {
                 "fullscreen": true,
                 "reset": true,
@@ -2405,18 +2384,18 @@ const m07: ContentModule = {
               },
               "config": {
                 "task": {
-                  "intro": "في الامتحان يوجد الأمر فقط، لذلك نبني شبكة صغيرة بدلًا من الرسم: راوتران وحاسوبان. أضف R1 أوّلًا ثم R2، ثم PC1 ثم PC2. صِل ⁦R1 g0/0⁩ بـ PC1، و⁦R2 g0/0⁩ بـ PC2، و⁦R1 g0/1⁩ بـ ⁦R2 g0/1⁩. العناوين: ⁦R1 g0/0 = 192.168.1.1/24⁩، ⁦R1 g0/1 = 200.20.20.2/24⁩، ⁦R2 g0/1 = 200.20.20.1/24⁩. ⁦PC1 = 192.168.1.10/24⁩ وبوّابته ⁦192.168.1.1⁩. خلف R2 (على ⁦R2 g0/0⁩ وPC2) الشبكة التي يرسل إليها أمر السؤال رزمها، بالقناع الذي في الأمر: اقرأها أنت من الأمر. أعطِ ⁦R2 g0/0⁩ العنوان الأوّل الممكن في هذه الشبكة، وأعطِ PC2 العنوان الأخير الممكن فيها، بنفس القناع، وبوّابته عنوان ⁦R2 g0/0⁩. لا تنسَ ⁦no shutdown⁩ في كل منفذ. في R2 اكتب طريق العودة: ⁦ip route 192.168.1.0 255.255.255.0 200.20.20.2⁩. المطلوب: في R1 اكتب الأمر من السؤال، ثم جرّب ⁦show ip route⁩.",
+                  "intro": "في الامتحان يوجد الأمر فقط، لذلك نبني شبكة صغيرة بدلًا من الرسم: راوتران وحاسوبان. أضف R1 أوّلًا ثم R2، ثم PC1 ثم PC2. صِل ⁦R1 g0/0⁩ بـ PC1، و⁦R2 g0/0⁩ بـ PC2، و⁦R1 g0/1⁩ بـ ⁦R2 g0/1⁩. العناوين: ⁦R1 g0/0 = 192.168.1.1⁩ (القناع ⁦255.255.255.0⁩)، ⁦R1 g0/1 = 200.20.20.2⁩ (القناع ⁦255.255.255.0⁩)؛ وأعطِ ⁦R2 g0/1⁩ (القناع ⁦255.255.255.0⁩) العنوان الذي يرسل إليه أمر السؤال الرزم: اقرأه أنت من الأمر. ⁦PC1 = 192.168.1.10⁩ (القناع ⁦255.255.255.0⁩) وبوّابته ⁦192.168.1.1⁩. خلف R2 (على ⁦R2 g0/0⁩ وPC2) الشبكة التي يرسل إليها أمر السؤال رزمها، بالقناع الذي في الأمر: اقرأها أنت من الأمر. أعطِ ⁦R2 g0/0⁩ العنوان الأوّل الممكن في هذه الشبكة، وأعطِ PC2 العنوان الأخير الممكن فيها، بنفس القناع، وبوّابته عنوان ⁦R2 g0/0⁩. لا تنسَ ⁦no shutdown⁩ في كل منفذ. في R2 اكتب طريق العودة: ⁦ip route 192.168.1.0 255.255.255.0 200.20.20.2⁩. المطلوب: في R1 اكتب الأمر من السؤال، ثم جرّب ⁦show ip route⁩.",
                   "goals": [
                     {
-                      "id": "link",
-                      "label": "R1 وR2 موصولان (الشبكة ⁦200.20.20.0/24⁩)"
+                      "id": "g1",
+                      "label": "R1 وR2 موصولان"
                     },
                     {
-                      "id": "route",
+                      "id": "g2",
                       "label": "في جدول R1 سطر بالحرف S كما يعطيه أمر السؤال"
                     },
                     {
-                      "id": "ping",
+                      "id": "g3",
                       "label": "PC1 يصل إلى PC2، العنوان الأخير الممكن في الشبكة التي يرسل إليها الأمر"
                     }
                   ],
@@ -2428,14 +2407,14 @@ const m07: ContentModule = {
                 },
                 "checks": [
                   {
-                    "id": "link",
-                    "label": "R1 وR2 موصولان (الشبكة ⁦200.20.20.0/24⁩)",
+                    "id": "g1",
+                    "label": "R1 وR2 موصولان",
                     "kind": "build.link",
                     "a": "r1",
                     "b": "r2"
                   },
                   {
-                    "id": "route",
+                    "id": "g2",
                     "label": "في جدول R1 سطر بالحرف S كما يعطيه أمر السؤال",
                     "kind": "lab.route",
                     "deviceId": "r1",
@@ -2444,7 +2423,7 @@ const m07: ContentModule = {
                     "via": "200.20.20.1"
                   },
                   {
-                    "id": "ping",
+                    "id": "g3",
                     "label": "PC1 يصل إلى PC2، العنوان الأخير الممكن في الشبكة التي يرسل إليها الأمر",
                     "kind": "lab.reach",
                     "source": "pc1",
@@ -2672,7 +2651,11 @@ const m07: ContentModule = {
                     }
                   ]
                 }
-              }
+              },
+              "afterPages": [
+                "791381b-m07-l04-p01",
+                "791381b-m07-l04-p02"
+              ]
             }
           ]
         },
@@ -2771,6 +2754,7 @@ const m07: ContentModule = {
               "simulationType": "network-build",
               "version": 1,
               "studyEligible": false,
+              "afterQuestions": true,
               "title": "جرّب في المختبر: port security في المفتاح SW2",
               "description": "ابنِ SW2 وحواسيبه، واكتب في SW2 أوامر port security من السؤال، ثم أرسل ping من الحاسوب على المنفذ ⁦f0/2⁩ وانظر ماذا يحدث.",
               "capabilities": {
@@ -2786,23 +2770,23 @@ const m07: ContentModule = {
                   "intro": "ابنِ مفتاحين وثلاثة حواسيب: أضف SW1 أوّلًا ثم SW2 (هكذا يحمل المفتاح الثاني الاسم SW2 كما في الرسم)، ثم PC1 ثم PC2 ثم PC3. صِل ⁦SW1 g0/1⁩ بـ ⁦SW2 g0/1⁩، وفي SW2: PC1 بـ ⁦f0/1⁩، وPC2 بـ ⁦f0/2⁩، وPC3 بـ ⁦f0/3⁩. العناوين كما في الرسم (القناع ⁦255.255.255.0⁩، بلا بوّابة): ⁦PC1 = 10.10.10.1⁩، ⁦PC2 = 10.10.10.2⁩، ⁦PC3 = 10.10.10.3⁩. لا حاجة لتعريف VLAN في هذا التمرين. انتبه: في المختبر لكل حاسوب عنوان MAC خاصّ به، وليس بينها ⁦aaaa.bbbb.cccc⁩. لذلك الحاسوب على المنفذ ⁦f0/2⁩ هنا يلعب دور الحاسوب الغريب ⁦1111.2222.3333⁩ من السؤال. المطلوب: (1) في SW2 اكتب الأوامر الخمسة من السؤال على ⁦interface f0/2⁩؛ (2) من Command Prompt في PC2 اكتب ⁦ping 10.10.10.1⁩؛ (3) في SW2 جرّب ⁦show port-security interface f0/2⁩.",
                   "goals": [
                     {
-                      "id": "ps",
+                      "id": "g1",
                       "label": "SW2: port security مفعّل على ⁦f0/2⁩"
                     },
                     {
-                      "id": "max",
-                      "label": "SW2: عنوان MAC واحد فقط مسموح على ⁦f0/2⁩ (maximum 1)"
+                      "id": "g2",
+                      "label": "SW2: الحدّ الأقصى على ⁦f0/2⁩ عنوان MAC واحد (القيمة الافتراضيّة 1 تكفي إن لم تكتب maximum)"
                     },
                     {
-                      "id": "blocked",
+                      "id": "g3",
                       "label": "إطار الحاسوب الغريب على ⁦f0/2⁩ إلى PC1 يُعامَل كما تقرّر أوامر السؤال"
                     },
                     {
-                      "id": "errdis",
+                      "id": "g4",
                       "label": "SW2: المنفذ ⁦f0/2⁩ بعد الـ ping في الحالة الصحيحة"
                     },
                     {
-                      "id": "others",
+                      "id": "g5",
                       "label": "PC1 ما زال يصل إلى PC3 (باقي المنافذ تعمل)"
                     }
                   ],
@@ -2813,7 +2797,7 @@ const m07: ContentModule = {
                 },
                 "checks": [
                   {
-                    "id": "ps",
+                    "id": "g1",
                     "label": "SW2: port security مفعّل على ⁦f0/2⁩",
                     "weight": 1,
                     "kind": "switch.portSecurity",
@@ -2822,8 +2806,8 @@ const m07: ContentModule = {
                     "value": true
                   },
                   {
-                    "id": "max",
-                    "label": "SW2: عنوان MAC واحد فقط مسموح على ⁦f0/2⁩ (maximum 1)",
+                    "id": "g2",
+                    "label": "SW2: الحدّ الأقصى على ⁦f0/2⁩ عنوان MAC واحد (القيمة الافتراضيّة 1 تكفي إن لم تكتب maximum)",
                     "weight": 1,
                     "kind": "switch.portSecurityMaximum",
                     "deviceId": "sw2",
@@ -2831,7 +2815,7 @@ const m07: ContentModule = {
                     "value": 1
                   },
                   {
-                    "id": "blocked",
+                    "id": "g3",
                     "label": "إطار الحاسوب الغريب على ⁦f0/2⁩ إلى PC1 يُعامَل كما تقرّر أوامر السؤال",
                     "weight": 1,
                     "kind": "reachability",
@@ -2840,7 +2824,7 @@ const m07: ContentModule = {
                     "value": false
                   },
                   {
-                    "id": "errdis",
+                    "id": "g4",
                     "label": "SW2: المنفذ ⁦f0/2⁩ بعد الـ ping في الحالة الصحيحة",
                     "weight": 1,
                     "kind": "switch.portErrDisabled",
@@ -2849,7 +2833,7 @@ const m07: ContentModule = {
                     "value": true
                   },
                   {
-                    "id": "others",
+                    "id": "g5",
                     "label": "PC1 ما زال يصل إلى PC3 (باقي المنافذ تعمل)",
                     "weight": 1,
                     "kind": "reachability",
@@ -3035,7 +3019,12 @@ const m07: ContentModule = {
                     }
                   ]
                 }
-              }
+              },
+              "afterPages": [
+                "791381b-m07-l04-p01",
+                "791381b-m07-l04-p02",
+                "791381b-m07-l04-p03"
+              ]
             }
           ]
         },
@@ -3170,6 +3159,7 @@ const m07: ContentModule = {
               "simulationType": "network-build",
               "version": 1,
               "studyEligible": false,
+              "afterQuestions": true,
               "title": "جرّب في المختبر: كلمات المرور في المفتاح SW1",
               "description": "اكتب في المفتاح SW1 سلسلة الأوامر من البندين «هـ» – «و»، ثم اضغط «تحقّق من شبكتي» وانظر أيّ كلمة مرور تُطلب بعد enable وأيّها عند الاتصال بـ Telnet.",
               "capabilities": {
@@ -3182,30 +3172,30 @@ const m07: ContentModule = {
               },
               "config": {
                 "task": {
-                  "intro": "أضف مفتاحًا واحدًا: SW1. المطلوب: في SW1 اكتب سلسلة الأوامر المطبوعة في البند «هـ» (الصفحة السابقة) كما هي، سطرًا سطرًا وبالترتيب نفسه، من ⁦enable⁩ حتى آخر ⁦exit⁩. بعد ذلك جرّب ⁦show running-config⁩ وابحث عن السطرين enable secret وline vty. (المختبر لا يشغّل Telnet، لذلك الأهداف تفحص تعريفات المفتاح نفسه.)",
+                  "intro": "أضف مفتاحًا واحدًا: SW1. المطلوب: في SW1 اكتب سلسلة الأوامر المطبوعة في البند «هـ» (الصفحة السابقة) كما هي، سطرًا سطرًا وبالترتيب نفسه، من ⁦enable⁩ حتى آخر ⁦exit⁩. بعد ذلك جرّب ⁦show running-config⁩ وانظر كيف تظهر فيه كلمات المرور. (المختبر لا يشغّل Telnet، لذلك الأهداف تفحص تعريفات المفتاح نفسه.)",
                   "goals": [
                     {
-                      "id": "secret",
+                      "id": "g1",
                       "label": "SW1: كلمة ⁦enable secret⁩ صحيحة"
                     },
                     {
-                      "id": "enpw",
+                      "id": "g2",
                       "label": "SW1: كلمة ⁦enable password⁩ صحيحة"
                     },
                     {
-                      "id": "vty",
+                      "id": "g3",
                       "label": "SW1: كلمة مرور خطوط vty صحيحة"
                     },
                     {
-                      "id": "vtylogin",
+                      "id": "g4",
                       "label": "SW1: ⁦login⁩ على خطوط vty"
                     },
                     {
-                      "id": "con",
+                      "id": "g5",
                       "label": "SW1: كلمة مرور خطّ الـ console صحيحة"
                     },
                     {
-                      "id": "conlogin",
+                      "id": "g6",
                       "label": "SW1: ⁦login⁩ على خطّ الـ console"
                     }
                   ],
@@ -3215,7 +3205,7 @@ const m07: ContentModule = {
                 },
                 "checks": [
                   {
-                    "id": "secret",
+                    "id": "g1",
                     "label": "SW1: كلمة ⁦enable secret⁩ صحيحة",
                     "weight": 1,
                     "kind": "switch.enableSecret",
@@ -3223,7 +3213,7 @@ const m07: ContentModule = {
                     "value": "cisco"
                   },
                   {
-                    "id": "enpw",
+                    "id": "g2",
                     "label": "SW1: كلمة ⁦enable password⁩ صحيحة",
                     "weight": 1,
                     "kind": "switch.enablePassword",
@@ -3231,7 +3221,7 @@ const m07: ContentModule = {
                     "value": "class"
                   },
                   {
-                    "id": "vty",
+                    "id": "g3",
                     "label": "SW1: كلمة مرور خطوط vty صحيحة",
                     "weight": 1,
                     "kind": "switch.vtyPassword",
@@ -3239,7 +3229,7 @@ const m07: ContentModule = {
                     "value": "class"
                   },
                   {
-                    "id": "vtylogin",
+                    "id": "g4",
                     "label": "SW1: ⁦login⁩ على خطوط vty",
                     "weight": 1,
                     "kind": "switch.vtyLogin",
@@ -3247,7 +3237,7 @@ const m07: ContentModule = {
                     "value": true
                   },
                   {
-                    "id": "con",
+                    "id": "g5",
                     "label": "SW1: كلمة مرور خطّ الـ console صحيحة",
                     "weight": 1,
                     "kind": "switch.consolePassword",
@@ -3255,7 +3245,7 @@ const m07: ContentModule = {
                     "value": "password"
                   },
                   {
-                    "id": "conlogin",
+                    "id": "g6",
                     "label": "SW1: ⁦login⁩ على خطّ الـ console",
                     "weight": 1,
                     "kind": "switch.consoleLogin",
@@ -3355,7 +3345,14 @@ const m07: ContentModule = {
                     }
                   ]
                 }
-              }
+              },
+              "afterPages": [
+                "791381b-m07-l04-p01",
+                "791381b-m07-l04-p02",
+                "791381b-m07-l04-p03",
+                "791381b-m07-l04-p04",
+                "791381b-m07-l04-p05"
+              ]
             }
           ]
         }

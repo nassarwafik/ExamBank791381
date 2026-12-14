@@ -7,7 +7,7 @@ const { getContainer, downloadJsonOrNull, mutateJsonWithRetry, StorageConflictEr
 const { normalizeClassStatus } = require("../lib/class-lifecycle");
 const { classHasLearningCourse, classCanSeeLearningModule } = require("../lib/class-learning-materials");
 const { STUDY_MODULE_MAX_POINTS, STUDY_MODULE_COUNT } = require("../lib/student-strength");
-const { studyDocName, loadStudyIndex, findStudyActivity, pageEligibleCount, normalizeStudyDoc, applyStudyCompletion, applyStudyReveal, wasRevealed, studyStateOf } = require("../lib/learning-study");
+const { studyDocName, loadStudyIndex, findStudyActivity, pageEligibleCount, normalizeStudyDoc, applyStudyCompletion, applyStudyReveal, wasRevealed, openPageQuestions, studyStateOf } = require("../lib/learning-study");
 const { listLearningModules } = require("../lib/learning-materials-registry");
 const { teacherCourseDecision, classCourseDecision, courseRefusal } = require("../lib/access/course-access");   // Tadris+ P5-A
 const { loadCheckIndex, findCheckActivity, checkResponse } = require("../lib/learning-check");
@@ -31,6 +31,10 @@ const { NETWORK_BUILD_ANSWER_BYTES } = require("../lib/learning-network-build");
 //                                                   the right answer (`reveal`) and the explanation. A student's WRONG
 //                                                   answer to a reveal study activity is recorded as `revealed`; a later
 //                                                   right answer to it is judged but never completed (`revealedBefore`).
+//                                                   BGB3 RF3: an `afterQuestions` exercise, for a student whose page questions
+//                                                   are not all settled → 200 `waitForQuestions: true`, nothing judged or written.
+//                                                   RF4: the questions of the lesson's earlier pages (`afterPages`) count too;
+//                                                   `openQuestions` says how many are still open.
 //                                                   NETWORK LABS (791381s Phase 8B): `response` = { kind: "network-lab",
 //                                                   actions } — replayed and judged on the server (learning-lab.js), a
 //                                                   verdict per check (`parts`, booleans only); a judge that cannot run
@@ -139,6 +143,18 @@ async function handler(request, deps = {}, obs = null) {
       // The gate: the page's OWN module must be published to the student's class (the same authority as the Reader
       // and Learning Practice). Teachers preview freely.
       if (actor.kind === "student" && !classCanSeeLearningModule(classroom, courseId, check.moduleId)) return UNAVAILABLE;
+      // BGB3 Review Fix 3 — an exercise that follows its page's exam question (`afterQuestions`) would give that question away: its
+      // hints, its explanation, or simply a network that passes. A STUDENT's check of it is therefore judged only once every study
+      // question of the page is settled (completed, or revealed by a wrong answer). Before that: no verdict, no goals, no feedback,
+      // nothing written — the Reader says «answer the page's question first». Teachers preview freely.
+      // Review Fix 4 — and the questions of every EARLIER page of the lesson (`afterPages`): an exercise may answer one of them too.
+      const openQuestions = actor.kind === "student" && check.afterQuestions === true
+        ? [pageId, ...check.afterPages].reduce((n, p) => n + openPageQuestions(index, studyDoc, p), 0) : 0;
+      if (openQuestions > 0) {
+        const state = studyStateOf(studyDoc, index);
+        const view = state.pages[pageId] || { completed: [], eligible: pageEligibleCount(index, pageId) };
+        return { status: 200, jsonBody: { ok: true, actor: "student", correct: false, waitForQuestions: true, openQuestions, persisted: false, alreadyCompleted: false, gained: 0, study: false, page: { pageId, moduleId: check.moduleId, completed: view.completed, eligible: view.eligible }, module: state.moduleViews[check.moduleId] || EMPTY_MODULE, totalPoints: state.totalPoints } };
+      }
       // ONLY the response is read; "correct", "points", "gained" or any other client claim is ignored.
       const verdict = checkResponse(check, body.response);
       // The judge could not run (a broken lab topology / key — never the learner's fault): a retryable error, NOTHING recorded,
