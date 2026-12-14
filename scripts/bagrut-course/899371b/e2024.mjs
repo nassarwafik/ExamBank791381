@@ -80,7 +80,7 @@ export default {
           HEAD("الحل المقترح: برنامج كامل"),
           NOTE("جرّبوا بأنفسكم", "البرنامج التالي يشغّل قطعة البرنامج على مصفوفة الامتحان وعلى مثالَي البندين ب و ج. غيّروا المصفوفات في المحرّر وشاهدوا كيف تتغيّر قيمة `count`."),
           SOLUTION(`
-            // قطعة البرنامج من الامتحان، داخل عمليّة تعيد count
+            // Count: قطعة البرنامج من الامتحان داخل عمليّة تعيد العدّاد
             static int Count(int[] arr)
             {
                 int count = 0;
@@ -99,11 +99,11 @@ export default {
                 int[] arr = { 30, 141, 324, 623, 8004, 458, 6 };
                 Console.WriteLine("أ: count = " + Count(arr));
 
-                // البند ب: مثال تبقى فيه count صفرًا
+                // البند ب: مثال يبقى فيه العدّاد صفرًا
                 int[] b = { 15, 5, 5, 5 };
                 Console.WriteLine("ب: count = " + Count(b));
 
-                // البند ج: مثال تصبح فيه count مساوية 4
+                // البند ج: مثال يصبح فيه العدّاد 4
                 int[] c = { 5, 15, 125, 1035 };
                 Console.WriteLine("ج: count = " + Count(c));
             }`, "أ: count = 2\nب: count = 0\nج: count = 4"),
@@ -138,21 +138,21 @@ export default {
           HEAD("الحل المقترح: برنامج كامل"),
           NOTE("فكرة الحل", "خطوتان: (1) نمرّ على كل الخلايا؛ إذا وجدنا كلمة السرّ نعيد `false` فورًا. (2) إذا لم نجدها: نحرّك الكلمات إلى اليمين من النهاية إلى البداية، نضع الكلمة الجديدة في الخليّة 0، ونعيد `true`. " + TRY),
           SOLUTION(`
-            // تعيد true وتضيف كلمة السرّ إذا كانت جديدة، وإلّا تعيد false ولا تغيّر المصفوفة
+            // GetPass: كلمة سرّ جديدة تُضاف في الخليّة 0 ويُعاد صحيح؛ كلمة قديمة: يُعاد خطأ ولا تتغيّر المصفوفة
             static bool GetPass(int[] arr, int password)
             {
-                // 1) هل ظهرت كلمة السرّ من قبل؟
+                // 1. هل ظهرت كلمة السرّ من قبل؟
                 for (int i = 0; i < arr.Length; i++)
                 {
                     if (arr[i] == password)
                         return false;
                 }
-                // 2) نحرّك كل كلمة خانة واحدة إلى اليمين، من النهاية إلى البداية (الأقدم في الخليّة الأخيرة يُمحى)
+                // 2. نحرّك كل كلمة خليّة واحدة إلى اليمين، من النهاية إلى البداية، فتُمحى الكلمة الأقدم
                 for (int i = arr.Length - 1; i > 0; i--)
                 {
                     arr[i] = arr[i - 1];
                 }
-                // 3) كلمة السرّ الجديدة في الخليّة 0
+                // 3. كلمة السرّ الجديدة في الخليّة 0
                 arr[0] = password;
                 return true;
             }
@@ -193,14 +193,14 @@ export default {
           HEAD("الحل المقترح: برنامج كامل"),
           NOTE("فكرة الحل", "عدّاد يبدأ من 0، وحلقة `while` حتى يصل إلى 30. في كل دورة نقترع مؤشّرين؛ إذا كانا مختلفين نبادل ونزيد العدّاد. في النهاية نطبع الخلايا. الناتج يتغيّر في كل تشغيل لأنّه عشوائي. " + TRY),
           SOLUTION(`
-            // تخلط المصفوفة: 30 قرعة ناجحة (مؤشّران مختلفان) ثم تطبع الخلايا، كل قيمة في سطر
+            // Shuffle: 30 قرعة ناجحة بمؤشّرين مختلفين، ثم طباعة الخلايا، كل قيمة في سطر
             static void Shuffle(int[] arr)
             {
                 Random rnd = new Random();
                 int count = 0;                      // عدد القرعات التي تُحسب
                 while (count < 30)
                 {
-                    int i = rnd.Next(arr.Length);   // مؤشّر سليم: من 0 حتى arr.Length - 1
+                    int i = rnd.Next(arr.Length);   // مؤشّر سليم: من 0 حتى آخر خليّة
                     int j = rnd.Next(arr.Length);
                     if (i != j)                     // مؤشّران متساويان: القرعة لا تُحسب
                     {
@@ -255,10 +255,10 @@ export default {
                 private int id;        // رقم هويّة الزبون
                 private int price;     // سعر الرزمة
                 private int maxTime;   // دقائق المكالمة في الرزمة
-                private int maxData;   // حجم البيانات في الرزمة (Giga)
+                private int maxData;   // حجم البيانات في الرزمة بالغيغا
                 private int extra;     // مبلغ الدفع مقابل التجاوز
 
-                // البند أ (1): العمليّة البنائيّة
+                // البند أ1: العمليّة البنائيّة
                 public TourPackage(int id, int price, int maxTime, int maxData)
                 {
                     this.id = id;
@@ -271,7 +271,7 @@ export default {
                 public int GetId() { return id; }
                 public int GetExtra() { return extra; }
 
-                // البند أ (2): شيكل لكل دقيقة زائدة، وشيكلان لكل Giga زائد
+                // البند أ2: شيكل لكل دقيقة زائدة، وشيكلان لكل غيغا زائد
                 public void SetExtra(int minutes, int usage)
                 {
                     if (minutes > maxTime)
@@ -283,7 +283,7 @@ export default {
 
             class Program
             {
-                // البند ب (1): كم زبونًا يجب أن يدفع مبلغًا إضافيًّا؟
+                // البند ب1: كم زبونًا يجب أن يدفع مبلغًا إضافيًّا؟
                 static int Calculate(TourPackage[] packages)
                 {
                     int count = 0;
@@ -295,11 +295,11 @@ export default {
                     return count;
                 }
 
-                // البند ب (2): مصفوفة هويّات الزبائن الذين تجاوزوا الرزمة
+                // البند ب2: مصفوفة هويّات الزبائن الذين تجاوزوا الرزمة
                 static int[] Customers(TourPackage[] packages)
                 {
                     int[] ids = new int[Calculate(packages)];
-                    int k = 0;                       // الخليّة التالية الفارغة في ids
+                    int k = 0;                       // مكان الخليّة الفارغة التالية في المصفوفة الجديدة
                     for (int i = 0; i < packages.Length; i++)
                     {
                         if (packages[i].GetExtra() > 0)
@@ -316,9 +316,9 @@ export default {
                     TourPackage p1 = new TourPackage(111, 50, 100, 5);
                     TourPackage p2 = new TourPackage(222, 80, 300, 10);
                     TourPackage p3 = new TourPackage(333, 40, 60, 3);
-                    p1.SetExtra(130, 8);    // 30 دقيقة زائدة و 3 Giga زائدة: 30 + 6
+                    p1.SetExtra(130, 8);    // 30 دقيقة زائدة و3 غيغا زائدة، المبلغ 36
                     p2.SetExtra(250, 9);    // لا تجاوز
-                    p3.SetExtra(60, 5);     // 2 Giga زائدة: 4
+                    p3.SetExtra(60, 5);     // 2 غيغا زائدة، المبلغ 4
                     TourPackage[] packages = { p1, p2, p3 };
                     Console.WriteLine(p1.GetExtra() + " " + p2.GetExtra() + " " + p3.GetExtra());
                     Console.WriteLine(Calculate(packages));
@@ -362,8 +362,8 @@ export default {
             class Lesson
             {
                 private int id;         // كود الموضوع التعليمي
-                private int hh;         // ساعة البداية (8–17)
-                private int mm;         // دقيقة البداية (0–59)
+                private int hh;         // ساعة البداية، من 8 حتى 17
+                private int mm;         // دقيقة البداية، من 0 حتى 59
                 private int duration;   // مدّة الدرس بالدقائق
 
                 public Lesson(int id, int hh, int mm, int duration)
@@ -375,7 +375,7 @@ export default {
                 public int GetMm() { return mm; }
                 public int GetDuration() { return duration; }
 
-                // البند أ (1): هل يبدأ هذا الدرس بعد الدرس other؟ نحوّل كل وقت إلى دقائق منذ بداية اليوم
+                // البند أ1: هل يبدأ هذا الدرس بعد الدرس الآخر؟ نحوّل كل وقت إلى دقائق منذ بداية اليوم
                 public bool IsLater(Lesson other)
                 {
                     int me = this.hh * 60 + this.mm;
@@ -386,7 +386,7 @@ export default {
 
             class Program
             {
-                // البند أ (2): يطبع كود الموضوع للدرس الذي بدأ آخِرًا
+                // البند أ2: يطبع كود الموضوع للدرس الذي بدأ آخِرًا
                 static void Last(Lesson[] arr)
                 {
                     Lesson last = arr[0];
@@ -398,7 +398,7 @@ export default {
                     Console.WriteLine(last.GetId());
                 }
 
-                // البند ب (1): مجموع دقائق كل دروس الموضوع id
+                // البند ب1: مجموع دقائق كل دروس الموضوع
                 static int SumDuration(Lesson[] arr, int id)
                 {
                     int sum = 0;
@@ -410,7 +410,7 @@ export default {
                     return sum;
                 }
 
-                // البند ب (2): كود الموضوع صاحب أكبر مجموع دقائق
+                // البند ب2: كود الموضوع صاحب أكبر مجموع دقائق
                 static int Longest(Lesson[] arr)
                 {
                     int bestId = arr[0].GetId();
@@ -478,7 +478,7 @@ export default {
           HEAD("الحل المقترح: برنامج كامل"),
           NOTE("فكرة الحل", "`DigitSum` و `DigitExists` معطاتان في الامتحان؛ كتبناهما هنا فقط لكي يعمل البرنامج في المحرّر. `DeepSum`: حلقة `while (num1 >= 10)`. `IsCorrect`: عدّادان من 1 حتى 999999. `InBoth`: شرطان مع `&&`. " + TRY),
           SOLUTION(`
-            // معطاة في الامتحان (يمكن استعمالها بدون تطبيقها) — كتبناها هنا لكي يعمل البرنامج في المحرّر
+            // معطاة في الامتحان، ويمكن استعمالها بدون تطبيقها؛ كتبناها هنا لكي يعمل البرنامج في المحرّر
             static int DigitSum(int num1)
             {
                 int sum = 0;
@@ -503,7 +503,7 @@ export default {
                 return false;
             }
 
-            // البند أ (1): نجمع الأرقام مرّة بعد مرّة حتى يبقى رقم واحد
+            // البند أ1: نجمع الأرقام مرّة بعد مرّة حتى يبقى رقم واحد
             static int DeepSum(int num1)
             {
                 while (num1 >= 10)
@@ -513,7 +513,7 @@ export default {
                 return num1;
             }
 
-            // البند أ (2): هل الأعداد ذات "المجموع العميق" الزوجي أكثر من ذات الفردي (من 1 حتى 999999)؟
+            // البند أ2: من 1 حتى 999999، هل الأعداد ذات المجموع العميق الزوجي أكثر؟
             static bool IsCorrect()
             {
                 int even = 0, odd = 0;
