@@ -73,3 +73,9 @@
 /* The lab's screen-reader labels (.alab-sr, position:absolute) inside the transition rows must be clipped by the row table's own scroll
    box: without a positioned ancestor they escaped it and widened the page on a phone (the browser then zoomed the whole page out). */
 .learning-machine-design .learning-autodesign-tablewrap{ position:relative; }
+
+/* BGB-A1 — REVEAL: the right machine, drawn and listed, under the verdict */
+.learning-autodesign-reveal{ margin-top:var(--eb-space-3); padding-top:var(--eb-space-3); border-top:1px solid var(--eb-border); display:grid; gap:var(--eb-space-2); }
+.learning-autodesign-revealhead{ margin:0; font-weight:700; color:var(--eb-text); }
+.learning-autodesign-revealrows{ margin:0; padding-inline-start:var(--eb-space-4); display:grid; gap:2px; color:var(--eb-text); }
+.learning-autodesign-explain{ white-space:pre-line; }

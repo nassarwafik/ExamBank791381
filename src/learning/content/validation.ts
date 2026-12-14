@@ -342,6 +342,18 @@ function checkActivity(block: ActivityBlock, add: (c: ContentIssueCode, m: strin
 }
 
 const DESIGN_CONFIG_KEYS = new Set(["task", "reference", "feedback"]);
+/**
+ * BGB-A1 (docs/enterprise-bagrut-exam-books.md §10, owner decision 2026-12-14) — a «صمّم الآلة» exercise MAY be in REVEAL mode: the
+ * server judges the learner's machine as always, and then answers every judged machine with the reference machine and the worked
+ * solution (api/src/lib/learning-check.js revealOf). Exactly `true`, and only with the explanation that is shown beside the machine.
+ * Without the flag (every exercise of the course 899271) nothing changes: the reference is judged, never shown.
+ */
+function checkDesignReveal(block: ActivityBlock, config: Record<string, unknown>, bad: (m: string) => void) {
+  if (!("reveal" in (block as object))) return;
+  if ((block as { reveal?: unknown }).reveal !== true) { bad("reveal must be exactly true"); return; }
+  const f = config.feedback as Record<string, unknown> | undefined;
+  if (!f || typeof f !== "object" || !isNonEmptyString(f.explanation)) bad("a reveal design exercise needs its explanation (shown with the right machine)");
+}
 const DESIGN_TASK_KEYS = new Set(["intro", "machine", "alphabet", "maxStates", "complete", "examples"]);
 const DESIGN_SYMBOL = /^[A-Za-z0-9#$*+@]$/;
 /**
@@ -352,11 +364,11 @@ const DESIGN_SYMBOL = /^[A-Za-z0-9#$*+@]$/;
 function checkAutomatonDesign(block: ActivityBlock, add: (c: ContentIssueCode, m: string, l?: Loc) => void, loc: Loc) {
   const bad = (m: string) => add("invalid-automaton-design", "automaton-design: " + m, loc);
   if (block.version !== AUTOMATON_DESIGN_VERSION) bad("only version " + AUTOMATON_DESIGN_VERSION + " exists");
-  if ("reveal" in (block as object)) bad("a design exercise never reveals (the reference is judged, not shown)");
   if ("serverCheck" in (block as object)) bad("serverCheck is a served-body marker, never authored");
   const config = block.config as Record<string, unknown> | undefined;
   if (!config || typeof config !== "object" || Array.isArray(config)) { bad("config must be an object"); return; }
   for (const k of Object.keys(config)) if (!DESIGN_CONFIG_KEYS.has(k)) bad("unknown config field " + k);
+  checkDesignReveal(block, config, bad);
   const task = config.task as Record<string, unknown> | undefined;
   if (!task || typeof task !== "object" || Array.isArray(task)) { bad("task is required"); return; }
   for (const k of Object.keys(task)) if (!DESIGN_TASK_KEYS.has(k)) bad("unknown task field " + k);
@@ -394,11 +406,11 @@ const MACHINE_SYMBOL = /^[A-Za-z0-9#*+@]$/;
 function checkMachineDesign(block: ActivityBlock, add: (c: ContentIssueCode, m: string, l?: Loc) => void, loc: Loc) {
   const bad = (m: string) => add("invalid-machine-design", "machine-design: " + m, loc);
   if (block.version !== MACHINE_DESIGN_VERSION) bad("only version " + MACHINE_DESIGN_VERSION + " exists");
-  if ("reveal" in (block as object)) bad("a design exercise never reveals (the reference is judged, not shown)");
   if ("serverCheck" in (block as object)) bad("serverCheck is a served-body marker, never authored");
   const config = block.config as Record<string, unknown> | undefined;
   if (!config || typeof config !== "object" || Array.isArray(config)) { bad("config must be an object"); return; }
   for (const k of Object.keys(config)) if (!DESIGN_CONFIG_KEYS.has(k)) bad("unknown config field " + k);
+  checkDesignReveal(block, config, bad);
   const task = config.task as Record<string, unknown> | undefined;
   if (!task || typeof task !== "object" || Array.isArray(task)) { bad("task is required"); return; }
   for (const k of Object.keys(task)) if (!MACHINE_TASK_KEYS.has(k)) bad("unknown task field " + k);

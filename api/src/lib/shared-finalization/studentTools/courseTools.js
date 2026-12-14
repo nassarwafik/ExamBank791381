@@ -21,6 +21,10 @@ const NETWORKS = {
         diagramEditor
     ]
 };
+const AUTOMATA = {
+    version: 1,
+    tools: [{ id: "automataLab", kinds: ["DFA", "NFA", "PDA", "TM"] }, { ...scratchPad }, { ...allBases, bases: [...allBases.bases] }, { ...calculator }]
+};
 exports.COURSE_STUDENT_TOOLS = Object.freeze({
     "791381": NETWORKS,
     "791381s": NETWORKS,
@@ -39,10 +43,7 @@ exports.COURSE_STUDENT_TOOLS = Object.freeze({
             { ...diagramEditor }
         ]
     },
-    "899271": {
-        version: 1,
-        tools: [{ id: "automataLab", kinds: ["DFA", "NFA", "PDA", "TM"] }, { ...scratchPad }, { ...allBases, bases: [...allBases.bases] }, { ...calculator }]
-    },
+    "899271": AUTOMATA,
     "899271d": {
         version: 1,
         tools: [{ ...calculator }, { ...allBases, bases: [...allBases.bases] }, { id: "bitwiseCalculator", width: 32 }, { ...scratchPad }, { ...csharpEditor }, { id: "runtimeEditor" }, { ...diagramEditor }]
@@ -54,7 +55,8 @@ exports.COURSE_STUDENT_TOOLS = Object.freeze({
     "883589w": {
         version: 1,
         tools: [{ id: "sqlEditor" }, { id: "xmlEditor" }, { id: "webEditor" }, { id: "regexEditor" }, { ...diagramEditor }, { ...scratchPad }, { ...calculator }]
-    }
+    },
+    "899271b": AUTOMATA
 });
 function courseStudentTools(courseId) {
     return Object.prototype.hasOwnProperty.call(exports.COURSE_STUDENT_TOOLS, courseId) ? exports.COURSE_STUDENT_TOOLS[courseId] : undefined;
