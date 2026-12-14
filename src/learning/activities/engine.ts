@@ -82,6 +82,8 @@ export type ActivityCheckResult = {
   /** BGB3 RF3 — an exercise that follows its page's question, checked before that question was answered: NOT judged (no verdict,
    *  no goals, no feedback). The Reader asks the learner to answer the page's question first. */
   waitForQuestions?: boolean;
+  /** BGB3 RF4 — with `waitForQuestions`: how many questions before the exercise are still open. */
+  openQuestions?: number;
   parts?: Record<string, boolean>;
   feedback?: { message?: string; hints?: string[]; explanation?: string };
   /** False for a checked-only lab (never recorded). */

@@ -8,7 +8,8 @@
 //       study,                                         // true when the block is a study activity (it is then in the study index)
 //       feedback: { correct?, incorrect?, hints?, explanation? },
 //       reveal?,                                       // true: REVEAL mode (791381s Phase 2) — see checkResponse
-//       afterQuestions? } } } } }                      // true: judged for a student only after the page's questions (BGB3 RF3)
+//       afterQuestions?,                               // true: judged for a student only after the page's questions (BGB3 RF3)
+//       afterPages? } } } } }                          // with afterQuestions: the earlier pages of the lesson it waits for too (RF4)
 // A network lab's key is { kind: "network-lab", topology, checks } (791381s Phase 8B): judged by learning-lab.js.
 // A «صمّم الآلة» key is { kind: "automaton-design", rules, reference } (AUTO-A3): judged by learning-automaton-design.js.
 // AUTO-A10 — a push-down / Turing machine «صمّم الآلة» key is { kind: "machine-design", rules, reference }: judged on every word up to a
@@ -45,6 +46,11 @@ function loadCheckIndex(courseId) {
 }
 
 /** One checkable block of one page → { moduleId, key, study, feedback }, or null (unknown page / block, or not checkable). */
+/** BGB3 RF4 — the earlier pages an `afterQuestions` exercise waits for: page ids only (a malformed list waits for none of them). */
+function afterPagesOf(entry) {
+  return Array.isArray(entry.afterPages) ? entry.afterPages.filter(p => typeof p === "string" && p.trim() !== "") : [];
+}
+
 function findCheckActivity(index, pageId, activityId) {
   const p = cleanId(pageId), a = cleanId(activityId);
   const page = index && ID.test(p) ? index.pages[p] : null;
@@ -54,7 +60,7 @@ function findCheckActivity(index, pageId, activityId) {
   const fb = entry.feedback && typeof entry.feedback === "object" ? entry.feedback : {};
   const shown = typeof entry.shown === "string" && entry.shown.trim() ? entry.shown : undefined;   // BGB1 — a reveal shortInput's answer as written
   // BGB3 RF3 — `afterQuestions`: a student's check is judged only once the page's study questions are settled (learning-study.js)
-  return { moduleId: cleanId(page.moduleId), key: entry.key, study: entry.study === true, feedback: fb, reveal: entry.reveal === true, ...(shown ? { shown } : {}), ...(entry.afterQuestions === true ? { afterQuestions: true } : {}) };
+  return { moduleId: cleanId(page.moduleId), key: entry.key, study: entry.study === true, feedback: fb, reveal: entry.reveal === true, ...(shown ? { shown } : {}), ...(entry.afterQuestions === true ? { afterQuestions: true, afterPages: afterPagesOf(entry) } : {}) };
 }
 
 const text = v => (typeof v === "string" && v.trim() ? v : undefined);

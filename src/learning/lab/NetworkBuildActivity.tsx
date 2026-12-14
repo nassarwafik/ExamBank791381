@@ -1,4 +1,4 @@
-import { lazy, Suspense, useId, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { ActivityCheckResult, LearningActivityProps } from "../activities/engine";
 import { IconCheck, IconClose } from "../../icons";
 import { networkBuildDraftKey, readNetworkBuildView } from "./labConfig";
@@ -54,12 +54,17 @@ export default function NetworkBuildActivity({ block, commands, emit, check }: L
   // question first, then opens it. Presentation only — the server is what refuses to judge it before the answer. A draft already
   // started opens it directly.
   const [opened, setOpened] = useState(() => !afterQuestions || hasDraft(draftKey));
+  // BGB3 RF4 — «افتح التمرين» leaves the page: the focus moves to the exercise's intro, never to the document body
+  const introRef = useRef<HTMLParagraphElement>(null);
+  const openedByClick = useRef(false);
+  useEffect(() => { if (opened && openedByClick.current) { openedByClick.current = false; introRef.current?.focus(); } }, [opened]);
+  const openCount = waiting && current?.kind === "done" && typeof current.result.openQuestions === "number" && current.result.openQuestions > 0 ? current.result.openQuestions : null;
 
   if (!task) return <p className="learning-lab-unavailable" role="note">تعذّر عرض هذا التمرين في هذا الإصدار.</p>;
   if (!opened) return (
     <div className="learning-lab learning-build" data-testid="network-build">
-      <p className="learning-lab-note" data-testid="network-build-after-questions">هذا التمرين بعد سؤال هذه الصفحة: أجب عن السؤال أوّلًا، ثم افتح التمرين وابنِ الشبكة. تُفحص شبكتك بعد أن تجيب.</p>
-      <button type="button" className="eb-button learning-lab-open-btn" onClick={() => setOpened(true)}>افتح التمرين</button>
+      <p className="learning-lab-note" data-testid="network-build-after-questions">هذا التمرين بعد أسئلة هذا الجزء من الامتحان حتى هذه الصفحة: أجب عنها أوّلًا، ثم افتح التمرين وابنِ الشبكة. تُفحص شبكتك بعد أن تجيب.</p>
+      <button type="button" className="eb-button learning-lab-open-btn" onClick={() => { openedByClick.current = true; setOpened(true); }}>افتح التمرين</button>
     </div>
   );
 
@@ -79,14 +84,14 @@ export default function NetworkBuildActivity({ block, commands, emit, check }: L
   const statusText = !current ? ""
     : current.kind === "pending" ? "جارٍ فحص شبكتك على الخادم…"
     : current.kind === "error" ? "تعذّر التحقق من شبكتك الآن. حاول مرة أخرى بعد قليل."
-    : waiting ? "أجب أوّلًا عن سؤال هذه الصفحة، ثم اضغط «تحقّق من شبكتي» مرة أخرى."
+    : waiting ? "أجب أوّلًا عن أسئلة هذا الجزء من الامتحان حتى هذه الصفحة" + (openCount ? " (بقي منها " + openCount + " بلا إجابة)" : "") + "، ثم اضغط «تحقّق من شبكتي» مرة أخرى."
     : current.result?.correct ? "✓ أحسنت — شبكتك تحقق كل الأهداف."
     : "✕ تحقّق " + passed + " من " + task.goals.length + " أهداف — راجع الأهداف المعلّمة ثم حاول مرة أخرى.";
   const fb = result?.feedback;
 
   return (
     <div className="learning-lab learning-build" data-testid="network-build" onCopy={copyWithoutDirectionMarks}>
-      <p className="learning-lab-intro" id={baseId + "-intro"}>{task.intro}</p>
+      <p className="learning-lab-intro" id={baseId + "-intro"} ref={introRef} tabIndex={-1}>{task.intro}</p>
       <section className="learning-lab-goals" aria-labelledby={baseId + "-goals"}>
         <p className="learning-lab-goals-title" id={baseId + "-goals"}>ابنِ شبكة تحقق الأهداف</p>
         <ol className="learning-lab-goal-list">

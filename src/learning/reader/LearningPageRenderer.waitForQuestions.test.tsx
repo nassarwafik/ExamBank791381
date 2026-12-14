@@ -23,7 +23,7 @@ const reply = (over: Partial<StudyAttemptResponse>): StudyAttemptResponse => ({ 
 
 describe("the reader passes «waitForQuestions» to a network-build exercise", () => {
   it("a check before the page's questions: «أجب أوّلًا», no marks", async () => {
-    const report = vi.fn(async () => reply({ waitForQuestions: true }));
+    const report = vi.fn(async () => reply({ waitForQuestions: true, openQuestions: 2 }));
     const study = { pageStatus: () => ({ kind: "ready", completed: new Set<string>(), eligible: 1, module: null }), report } as unknown as StudyHost;
     render(<LearningPageRenderer header={header} body={{ kind: "ready", page }} study={study} />);
     const ui = await screen.findByTestId("network-build", {}, { timeout: 4000 });
@@ -32,7 +32,7 @@ describe("the reader passes «waitForQuestions» to a network-build exercise", (
     fireEvent.click(within(lab).getByRole("button", { name: "+ سويتش" })); await tick();
     fireEvent.click(within(ui).getByRole("button", { name: "تحقّق من شبكتي" })); await tick(30);
     expect(report).toHaveBeenCalledTimes(1);
-    expect(ui.textContent).toMatch(/أجب أوّلًا عن سؤال هذه الصفحة/);
+    expect(ui.textContent).toMatch(/أجب أوّلًا عن أسئلة هذا الجزء من الامتحان حتى هذه الصفحة \(بقي منها 2 بلا إجابة\)/);
     expect(ui.querySelectorAll(".learning-lab-goal.is-right, .learning-lab-goal.is-wrong").length).toBe(0);
   });
 });

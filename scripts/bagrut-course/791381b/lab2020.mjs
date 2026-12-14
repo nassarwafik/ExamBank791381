@@ -26,7 +26,7 @@ export const TRUNK = BUILD({
     + "الامتحان لا يعطي عناوين، فخذ هذين: `PC1 = 192.168.10.1` و`PC2 = 192.168.10.2`، والقناع `255.255.255.0` (بلا بوّابة). "
     + "اكتب الإعدادات كما في المخرَج: في SW1: `interface f0/1` ثم `switchport mode trunk` ثم `exit`، ثم `interface f0/2` ثم `switchport access vlan 10` ثم `switchport mode access`. "
     + "وفي SW2: `interface f0/1` ثم `switchport mode access`، ثم `exit`، ثم `interface f0/4` ثم `switchport access vlan 10` ثم `switchport mode access`. "
-    + "جرّب `ping 192.168.10.2` من PC1: كما في السؤال، الحاسوبان لا يتواصلان. ثم أصلح الخلل كما في جوابك عن السؤال.",
+    + "جرّب من PC1 أن تصل إلى `192.168.10.2`: كما في السؤال، الحاسوبان لا يتواصلان. ثم أصلح الخلل كما في جوابك عن السؤال.",
   checks: [
     linkGoal("link", "SW1 وSW2 موصولان (الخطّ بين المفتاحين)", "sw1", "sw2"),
     check("t1", "SW1: المنفذ `f0/1` نحو SW2 في الوضع الصحيح", "switch.portMode", { deviceId: "sw1", interface: "f0/1", value: "trunk" }),
@@ -37,6 +37,7 @@ export const TRUNK = BUILD({
   ],
   hints: [
     "PC0 وPC5 كلاهما في VLAN 10، لكنّهما على مفتاحين مختلفين: الـ VLAN 10 يجب أن يعبر الخطّ بين المفتاحين.",
+    "اختبر الاتصال من PC1: `ping 192.168.10.2`.",
     "قارن طرفَي الخطّ بين المفتاحين: اكتب `show running-config` في SW1 وفي SW2، وانظر في أيّ وضع كل طرف من الخطّ.",
     "إذا لم يتحقّق هدف الوصول: افحص أنّ `f0/2` في SW1 و`f0/4` في SW2 في VLAN 10 (`show vlan brief`)، وأنّ الخطّ بين المفتاحين يستطيع أن يحمل VLAN 10.",
   ],
@@ -135,7 +136,7 @@ const pwActions = lines => [
 ];
 export const PASSWORDS = BUILD({
   kinds: ["switch", "pc"],
-  title: "جرّب في المختبر: كلمتا المرور وخطوط Telnet في المفتاح SW1",
+  title: "جرّب في المختبر: عنوان الإدارة وكلمات المرور في SW1",
   description: "اكتب في SW1 سلسلة الأوامر من السؤال، ثم اضغط «تحقّق من شبكتي»: أيّ كلمة تُطلب بعد enable، وأيّها في Telnet؟",
   intro: "ابنِ مفتاحًا SW1 وحاسوبًا PC1 (حاسوب المدير)، وصِل PC1 بـ `SW1 f0/1`. `PC1 = 10.10.10.1` والقناع `255.255.255.0`. "
     + "أعطِ SW1 عنوان إدارة (الامتحان لا يعطيه؛ إليه يتّصل المدير بـ Telnet): `interface vlan 1` ثم `ip address 10.10.10.250 255.255.255.0` ثم `no shutdown`. "

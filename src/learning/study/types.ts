@@ -36,6 +36,8 @@ export type StudyAttemptResponse = {
   ok: true; actor: "teacher" | "student"; correct: boolean; persisted: boolean; alreadyCompleted: boolean;
   /** BGB3 RF3 — an `afterQuestions` exercise checked before its page's questions were all answered: not judged, nothing written. */
   waitForQuestions?: true;
+  /** BGB3 RF4 — with `waitForQuestions`: how many study questions of the page and the lesson's earlier pages are still open. */
+  openQuestions?: number;
   /** The ACTUAL Study Strength gained by THIS completion — the server's study total after minus before through the
    *  module formula round(completed / eligible × 20) (0 for a repeat, and 0 when one more completion does not move the
    *  rounded module value yet). Never a page delta. */

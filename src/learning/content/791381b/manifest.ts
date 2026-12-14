@@ -1785,7 +1785,7 @@ const manifest: LearningCourseManifest = {
             },
             {
               "id": "791381b-m04-l04-p08",
-              "title": "السؤال 32 — VLAN في SW1 ومنفذ Trunk في SW2",
+              "title": "السؤال 32 — VLAN في SW1 والمنفذ الاحتياطي في SW2",
               "order": 8,
               "source": {
                 "kind": "book",

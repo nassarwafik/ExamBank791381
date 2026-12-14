@@ -3,7 +3,7 @@
 // The exam's words, drawings and listings are transcribed from the owner's PDF «791381 - 2024.pdf» (origin "book"); every answer and
 // worked solution was written for this book (origin "teacher-enrichment") and is marked «حل مقترح» until the owner approves it. The
 // specialisation «التطبيقات الغرافية» (السؤال 27) is left out on the owner's decision (2026-12-13).
-import { STEM, FIG, LISTING, TABLE, MC, TF, INPUT, NOTE, Q } from "../dsl.mjs";
+import { STEM, FIG, LISTING, TABLE, MC, TF, INPUT, NOTE, Q, TEACHER } from "../dsl.mjs";
 import { OSPF, STATIC_ACL, ROAS } from "./lab2024.mjs";
 
 const TFQ = "حدّدوا بالنسبة لكل واحد من الأقوال، هل هو صحيح أو غير صحيح.";
@@ -73,7 +73,7 @@ export default {
             169.254.0.0 هو عنوان الشبكة نفسها، فلا يُعطى لحاسوب.
             169.254.254.255 ينتهي بـ 255، وهذا الشكل يُستعمل في الامتحان كمُشتِّت.
             الإجابة: 169.254.0.10.`),
-          NOTE("ملاحظة للمعلم", "حسب المعيار RFC 3927 العناوين 169.254.0.x محجوزة، والعنوان 169.254.254.255 قانوني. الإجابة المعتمدة هنا هي المألوفة في منهج 791381 (169.254.0.10)."),
+          TEACHER("حسب المعيار RFC 3927 العناوين 169.254.0.x محجوزة، والعنوان 169.254.254.255 قانوني. الإجابة المعتمدة هنا هي المألوفة في منهج 791381: العنوان `169.254.0.10`."),
         ]),
         Q("السؤال 5 — تعريف اسم الراوتر", 3, [
           STEM("طُلب منكم أن تُعرّفوا (להגדיר) اسمًا للراوتر (נתב) الجديد في شركتكم. الاسم الذي يجب عليكم تعريفه هو EXAM. أكمِلوا الأمر (פקודה) التالي لتعريف اسم الراوتر."),

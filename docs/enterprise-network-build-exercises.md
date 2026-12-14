@@ -20,9 +20,10 @@ Not a new version of `network-lab` (that family judges a **fixed** topology give
 | `solution` | private | `{ config, actions }` — a network that reaches every goal; its config is the key's `reference` |
 
 An exercise may carry `afterQuestions: true` (public, on the block and in the check index): for a **student**, the server answers a
-check with `waitForQuestions: true` — no parts, no hints, no explanation, nothing written — while a study question of the same page is
-neither completed nor revealed, and the reader folds the exercise behind «افتح التمرين» (presentation only). The Bagrut books
-(`791381b`, `docs/enterprise-bagrut-exam-books.md` §12.7) set it; the modules of this document do not.
+check with `waitForQuestions: true` and `openQuestions` (how many are still open) — no parts, no hints, no explanation, nothing
+written — while a study question of the same page, or of a page listed in `afterPages` (public: the earlier pages of the lesson, ids
+in order), is neither completed nor revealed; the reader folds the exercise behind «افتح التمرين» (presentation only) and shows the
+count. The Bagrut books (`791381b`, `docs/enterprise-bagrut-exam-books.md` §12.7, §12.8) set both; the modules of this document do not.
 
 Build checks: `build.device` {deviceId, deviceKind}, `build.link` {a, b} (a direct cable, any ports), `build.count` {deviceKind, min, max?}.
 

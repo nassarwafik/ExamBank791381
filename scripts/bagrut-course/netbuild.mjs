@@ -45,14 +45,21 @@ export const BUILD = e => {
   if (!Array.isArray(e.kinds) || !e.kinds.length) throw new Error("BGB3: an exercise needs the device kinds it offers: " + e.title);
   if (!Array.isArray(e.checks) || e.checks.length < 2) throw new Error("BGB3: an exercise needs its goals: " + e.title);
   if (!e.solution?.config || !Array.isArray(e.solution.actions)) throw new Error("BGB3: an exercise needs its solution network: " + e.title);
-  return {
+  // the served goal ids are opaque, g1 … gN (review RF4: an id such as `blocked`, `errdis` or `trunk` sat in the public JSON and spelled
+  // the verdict its neutral label hides); the authored ids stay the source's names, mapped by `goalIds` (not enumerable, never served)
+  // for the near-miss proofs
+  const goalIds = Object.fromEntries(e.checks.map((c, i) => [c.id, "g" + (i + 1)]));
+  if (Object.keys(goalIds).length !== e.checks.length) throw new Error("BGB3: two goals share an id: " + e.title);
+  const checks = e.checks.map(c => ({ ...c, id: goalIds[c.id] }));
+  return Object.defineProperty({
     type: "simulation", origin: "teacher-enrichment", simulationType: "network-build", version: 1,
     // checked by the server, never counted (review RF1): as study activities inside the nine modules they would raise each module's
     // eligible count, and a student who already finished a module would lose points without doing anything. Counting them (in the
     // modules, or as a separate module like «ابنِ الشبكة») is the owner's product decision (§12.5).
     studyEligible: false,
     // the exercise follows its page's exam question and would give it away (its hints, its explanation, a network that passes):
-    // the server judges a student's check only after the page's questions are answered (review RF3, §12.7)
+    // the server judges a student's check only after the page's questions are answered (review RF3, §12.7) — and those of the
+    // earlier pages of its lesson, which the course builder lists as `afterPages` (review RF4, §12.8)
     afterQuestions: true,
     title: plain(e.title), description: plain(e.description),
     capabilities: { fullscreen: true, reset: true, interactive: true },
@@ -60,8 +67,8 @@ export const BUILD = e => {
     // page's own questions (§12.2)
     fallback: { text: FALLBACK },
     config: {
-      task: { intro: plain(e.intro), goals: e.checks.map(c => ({ id: c.id, label: c.label })), kinds: e.kinds, ...(e.lab ? { lab: true } : {}) },
-      checks: e.checks,
+      task: { intro: plain(e.intro), goals: checks.map(c => ({ id: c.id, label: c.label })), kinds: e.kinds, ...(e.lab ? { lab: true } : {}) },
+      checks,
       feedback: {
         correctFeedback: "ممتاز! بنيت شبكة السؤال وبرمجتها بنفسك، وهي تعمل كما في الامتحان.",
         incorrectFeedback: "شبكتك لا تحقّق كل الأهداف بعد. انظر إلى الأهداف المعلّمة بـ ✕.",
@@ -69,5 +76,5 @@ export const BUILD = e => {
       },
       solution: e.solution,
     },
-  };
+  }, "goalIds", { value: goalIds, enumerable: false });
 };

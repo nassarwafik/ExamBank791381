@@ -37,7 +37,7 @@ export const OSPF = BUILD({
   ],
   explanation: "كل أمر network في OSPF يقول للراوتر: شغّل OSPF على المنافذ التي في هذه الشبكة، وأعلن عنها لجيرانك. السطر الأول يعلن شبكة PC1، والثاني يشغّل OSPF على الرابط إلى R2، فيتبادلان المسارات ويظهر الحرف O في جدول التوجيه. "
     + "انتبه: المختبر لا يميّز المناطق، فلو كتبت area أخرى لشبكة PC1 لتعلّمها R2 هنا بالحرف O؛ الراوتر الحقيقي يعرضها بـ O IA. والجواب: area 0. "
-    + "ويقبل المختبر أيضًا سطرًا أوسع يضمّ عنوان المنفذ (مثل `192.168.0.0 0.0.255.255`)، لكنّ جواب السؤال هو wildcard الشبكة نفسها: `0.0.0.255`.",
+    + "ويقبل المختبر أيضًا سطرًا أوسع يضمّ عنوان المنفذ (مثل `192.168.0.0 0.0.255.255`)، أو أضيق منه ما دام يضمّه (مثل `172.16.1.0 0.0.0.255` للرابط)، لكنّ جواب السؤال هو wildcard الشبكة نفسها: `0.0.0.255` لشبكة PC1 و`0.0.255.255` للرابط.",
   solution: { config: ospfNet(), actions: ospfBase(["router ospf 1", "network 192.168.10.0 0.0.0.255 area 0", "network 172.16.0.0 0.0.255.255 area 0", "exit"]) },
 });
 
@@ -69,7 +69,7 @@ export const STATIC_ACL = BUILD({
     + "المطلوب: (1) في R2 التوجيه الثابت إلى شبكة PC-2 (جواب «ي ب»)، وكذلك إلى شبكة PC-1؛ (2) في R1 قائمة الوصول 30 التي تمنع PC-2 من الدخول إلى مقطع PC-1 (جواب «ي د»)، على المنفذ g0/0 نحو PC-1 للخارج (out).",
   checks: [
     linkGoal("wan", "R1 وR2 موصولان بالخطّ التسلسلي", "r1", "r2"),
-    labRoute("route", "R2 يعرف شبكة PC-2 `192.16.2.0/24` بتوجيه ثابت (S)", "r2", "192.16.2.0/24", "S"),
+    labRoute("route", "R2 يعرف شبكة PC-2 بتوجيه ثابت (S)", "r2", "192.16.2.0/24", "S"),
     labReach("pc3pc2", "PC3 (جهة الإنترنت) يصل إلى PC-2 (`192.16.2.1`)", "pc3", "192.16.2.1"),
     labReach("blocked", "PC-2 لا يصل إلى PC-1 (ممنوع بالقائمة 30)", "pc2", "192.16.1.1", false),
     labReach("pc3pc1", "PC3 ما زال يصل إلى PC-1 (`192.16.1.1`)", "pc3", "192.16.1.1"),
@@ -77,7 +77,7 @@ export const STATIC_ACL = BUILD({
     labReach("pc2out", "PC-2 ما زال يصل إلى PC3 (القائمة لا تمنعه من غير ذلك)", "pc2", "192.16.4.10"),
   ],
   hints: [
-    "في R2: `ip route 192.16.2.0 255.255.255.0 192.16.3.1` — الشبكة، قناعها، ثم عنوان R1 على الخطّ بينهما. وبنفس الطريقة للشبكة `192.16.1.0`.",
+    "في R2: `ip route` ثم عنوان الشبكة البعيدة (لا عنوان حاسوب فيها) وقناعها، ثم عنوان الجار الذي تمرّ عبره — R1 على الخطّ بينهما. وبنفس الطريقة لشبكة PC-1.",
     "في R1 قائمة معيارية رقمها 30 تفحص المصدر فقط: سطر يمنع عنوان PC-2 وحده (wildcard من أصفار)، ثم سطر يسمح بكل الباقي — بدونه يمنع الـ deny الخفيّ كل شيء.",
     "ثم اربط القائمة بالمنفذ الذي يقود إلى PC-1، باتّجاه الخروج (`ip access-group 30 out` داخل ذلك المنفذ). جرّب `show access-lists`.",
   ],
@@ -103,21 +103,20 @@ const roasActions = vlanOfSub15 => [
 export const ROAS = BUILD({
   kinds: ["router", "switch", "pc"],
   title: "جرّب في المختبر: Router-on-a-Stick بعد الإصلاح",
-  description: "ابنِ شبكة السؤال بالإصلاح الصحيح، ثم اضغط «تحقّق من شبكتي»: PC-1 في VLAN 10 يجب أن يصل إلى PC-2 في VLAN 20.",
+  description: "ابنِ شبكة السؤال، وأصلح فيها ما وجدته في جوابك، ثم اضغط «تحقّق من شبكتي».",
   intro: "ابنِ راوترًا R1 ومفتاحًا SW1 وحاسوبين PC1 ثم PC2. صِل `R1 g0/0` بالمنفذ `g0/1` في SW1 (في الامتحان Gi1/1)، وPC1 بـ `f0/1`، وPC2 بـ `f0/15`. "
-    + "في SW1: `vlan 10` ثم `vlan 20` (كل واحد ثم `exit`)؛ ثم `interface f0/1` و`switchport mode access` و`switchport access vlan 10`، و`interface f0/15` و`switchport mode access` و`switchport access vlan 20`؛ ثم `interface g0/1` و`switchport mode trunk` (المنفذ نحو الراوتر). "
-    + "في R1: شغّل `g0/0` (`no shutdown`، بلا عنوان)، وعرّف المنفذين الفرعيّين كما في المخرَج: `g0/0.15` بالعنوان `192.168.10.254` و`g0/0.20` بالعنوان `192.168.20.254`، كلاهما بالقناع `255.255.255.0` — لكن بالإصلاح الذي وجدته في السؤال. "
-    + "`PC1 = 192.168.10.1` وبوّابته `192.168.10.254`، `PC2 = 192.168.20.1` وبوّابته `192.168.20.254` (القناع `255.255.255.0`).",
+    + "أعِدّ SW1 كما في الرسم: PC-1 في VLAN 10 وPC-2 في VLAN 20، والمنفذ `g0/1` نحو الراوتر يحمل الـ VLANين معًا (إن لم تعرف الأوامر، تظهر في التلميحات بعد «تحقّق من شبكتي»). "
+    + "في R1 اكتب التعريفات المطبوعة في المخرَج كما هي (المنفذ `g0/0` هنا مكان GigabitEthernet0/0؛ وفي المختبر يحتاج `no shutdown`)، ثم أصلح فيها ما وجدته في جوابك عن الأقوال. "
+    + "`PC1 = 192.168.10.1` وبوّابته `192.168.10.254`، `PC2 = 192.168.20.1` وبوّابته `192.168.20.254` (القناع `255.255.255.0`). "
+    + "اكتب الأوامر كاملة، والقناع بالشكل العشري المنقّط.",
   checks: [
-    check("trunk", "SW1: المنفذ `g0/1` نحو الراوتر في وضع Trunk", "switch.portMode", { deviceId: "sw1", interface: "g0/1", value: "trunk" }),
+    check("trunk", "SW1: المنفذ `g0/1` نحو الراوتر في الوضع الصحيح", "switch.portMode", { deviceId: "sw1", interface: "g0/1", value: "trunk" }),
     check("a1", "SW1: المنفذ `f0/1` (PC-1) في VLAN 10", "switch.accessVlan", { deviceId: "sw1", interface: "f0/1", value: 10 }),
     check("a2", "SW1: المنفذ `f0/15` (PC-2) في VLAN 20", "switch.accessVlan", { deviceId: "sw1", interface: "f0/15", value: 20 }),
-    check("s15", "R1: المنفذ الفرعي `g0/0.15` (بوّابة PC-1) مربوط بالـ VLAN الصحيحة", "router.subinterfaceVlan", { deviceId: "r1", interface: "g0/0.15", value: 10 }),
-    check("s20", "R1: المنفذ الفرعي `g0/0.20` مربوط بـ VLAN 20", "router.subinterfaceVlan", { deviceId: "r1", interface: "g0/0.20", value: 20 }),
     reachGoal("far", "PC-1 في VLAN 10 يصل إلى PC-2 في VLAN 20", "pc1", "pc2"),
   ],
   hints: [
-    "في SW1: `interface g0/1` ثم `switchport mode trunk`.",
+    "في SW1: `vlan 10` ثم `exit` و`vlan 20` ثم `exit`؛ `interface f0/1` ثم `switchport mode access` ثم `switchport access vlan 10`؛ `interface f0/15` ثم `switchport mode access` ثم `switchport access vlan 20`؛ `interface g0/1` ثم `switchport mode trunk`.",
     "في R1: `interface g0/0.15` ثم `encapsulation dot1Q 10` ثم `ip address 192.168.10.254 255.255.255.0` — رقم الـ VLAN في encapsulation هو ما يهمّ، لا رقم المنفذ الفرعي.",
     "جرّب أوّلًا `encapsulation dot1Q 15` كما في الامتحان، وانظر أنّ PC-1 لا يصل؛ ثم أصلحه.",
   ],
@@ -141,5 +140,5 @@ export const PROOFS = [
   { of: STATIC_ACL, why: "the whole network denied (deny 192.16.2.1 0.0.0.255 = 192.16.2.0/24): PC4 is stopped too",
     network: { config: aclNet(), actions: aclBase(R2_ROUTES, ["access-list 30 deny 192.16.2.1 0.0.0.255", ...ACL30.slice(1)]) }, fails: ["pc4pc1"] },
   { of: ROAS, why: "the exam's own fault: dot1Q 15 on PC-1's gateway",
-    network: { config: roasNet(), actions: roasActions(15) }, fails: ["s15", "far"] },
+    network: { config: roasNet(), actions: roasActions(15) }, fails: ["far"] },
 ];

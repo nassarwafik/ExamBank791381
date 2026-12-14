@@ -33,6 +33,8 @@ const { NETWORK_BUILD_ANSWER_BYTES } = require("../lib/learning-network-build");
 //                                                   right answer to it is judged but never completed (`revealedBefore`).
 //                                                   BGB3 RF3: an `afterQuestions` exercise, for a student whose page questions
 //                                                   are not all settled → 200 `waitForQuestions: true`, nothing judged or written.
+//                                                   RF4: the questions of the lesson's earlier pages (`afterPages`) count too;
+//                                                   `openQuestions` says how many are still open.
 //                                                   NETWORK LABS (791381s Phase 8B): `response` = { kind: "network-lab",
 //                                                   actions } — replayed and judged on the server (learning-lab.js), a
 //                                                   verdict per check (`parts`, booleans only); a judge that cannot run
@@ -145,10 +147,13 @@ async function handler(request, deps = {}, obs = null) {
       // hints, its explanation, or simply a network that passes. A STUDENT's check of it is therefore judged only once every study
       // question of the page is settled (completed, or revealed by a wrong answer). Before that: no verdict, no goals, no feedback,
       // nothing written — the Reader says «answer the page's question first». Teachers preview freely.
-      if (actor.kind === "student" && check.afterQuestions === true && openPageQuestions(index, studyDoc, pageId) > 0) {
+      // Review Fix 4 — and the questions of every EARLIER page of the lesson (`afterPages`): an exercise may answer one of them too.
+      const openQuestions = actor.kind === "student" && check.afterQuestions === true
+        ? [pageId, ...check.afterPages].reduce((n, p) => n + openPageQuestions(index, studyDoc, p), 0) : 0;
+      if (openQuestions > 0) {
         const state = studyStateOf(studyDoc, index);
         const view = state.pages[pageId] || { completed: [], eligible: pageEligibleCount(index, pageId) };
-        return { status: 200, jsonBody: { ok: true, actor: "student", correct: false, waitForQuestions: true, persisted: false, alreadyCompleted: false, gained: 0, study: false, page: { pageId, moduleId: check.moduleId, completed: view.completed, eligible: view.eligible }, module: state.moduleViews[check.moduleId] || EMPTY_MODULE, totalPoints: state.totalPoints } };
+        return { status: 200, jsonBody: { ok: true, actor: "student", correct: false, waitForQuestions: true, openQuestions, persisted: false, alreadyCompleted: false, gained: 0, study: false, page: { pageId, moduleId: check.moduleId, completed: view.completed, eligible: view.eligible }, module: state.moduleViews[check.moduleId] || EMPTY_MODULE, totalPoints: state.totalPoints } };
       }
       // ONLY the response is read; "correct", "points", "gained" or any other client claim is ignored.
       const verdict = checkResponse(check, body.response);

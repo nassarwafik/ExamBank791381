@@ -4,7 +4,7 @@
 // worked solution was written for this book (origin "teacher-enrichment") and is marked «حل مقترح» until the owner approves it. The old
 // structure (owner decision D2): three chapters of questions with items «أ» – «و», one page per item. This sitting has no chapter of the
 // graphics specialisation, so nothing is left out (D1).
-import { STEM, FIG, LISTING, MC, INPUT, NOTE, TABLE, Q } from "../dsl.mjs";
+import { STEM, FIG, LISTING, MC, INPUT, NOTE, TABLE, Q, TEACHER } from "../dsl.mjs";
 import { PC29, IP_ROUTE, PORT_SECURITY, PASSWORDS } from "./lab2021b.mjs";
 
 const N = { numbered: true };
@@ -154,7 +154,7 @@ export default {
           INPUT("الفراغ (2) — عدد الرسائل التي يرسلها كافتراض:", "4", `
             في سطر الأوامر في Windows (وفي حواسيب Packet Tracer)، الأمر ping يرسل كافتراض 4 رسائل ECHO، ثم يتوقّف ويعرض الملخّص.
             لكي يرسل دون توقّف نضيف \`-t\`، ولكي نغيّر العدد نضيف \`-n\`.`, ["أربع", "اربع", "أربعة", "اربعة"]),
-          NOTE("ملاحظة للمعلم", "الأمر ping في راوتر Cisco يرسل كافتراض 5 رسائل. الإجابة المعتمدة هنا 4 (حاسوب Windows)، وهي المألوفة في المنهج."),
+          TEACHER("الأمر ping في راوتر Cisco يرسل كافتراض 5 رسائل. الإجابة المعتمدة هنا 4 (حاسوب Windows)، وهي المألوفة في المنهج."),
         ]),
         Q("السؤال 3 ب — نوع البروتوكول OSPF", 8, [
           MC("OSPF هو بروتوكول توجيه من نوع:", ["distance vector", "hybrid", "exterior", "link state"], 3, `
@@ -329,7 +329,7 @@ export default {
             Metro Ethernet يربط فروعًا كثيرة لزبون في المدينة كأنها شبكة LAN واحدة (الخدمة E-LAN).
             في هذه الخدمة كل فرع يتّصل مباشرة بكل فرع آخر: كثيرون إلى كثيرين — Multipoint to Multipoint.
             Point to Point (الخدمة E-Line) يربط موقعين فقط، فهو ليس «شبكة LAN» بين فروع كثيرة.`, N),
-          NOTE("ملاحظة للمعلم", "Metro Ethernet يقدّم أيضًا خدمة E-Line من نوع Point to Point. الإجابة المعتمدة هنا 4 لأن السؤال يتكلّم عن «شبكات LAN»، أي الخدمة E-LAN."),
+          TEACHER("Metro Ethernet يقدّم أيضًا خدمة E-Line من نوع Point to Point. الإجابة المعتمدة هنا 4 لأن السؤال يتكلّم عن «شبكات LAN»، أي الخدمة E-LAN."),
         ]),
         Q("السؤال 5 هـ — الفصل المنطقي بين الزبائن في Metro Ethernet", 14, [
           MC("الفصل المنطقيّ (לוגי) بين زبائن الشبكة التي تعمل بتكنولوجيّة Metro Ethernet يتوفّر من خلال:", ["VLAN", "PAT", "تعريفات IPv6", "NAT"], 0, `

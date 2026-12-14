@@ -30,8 +30,8 @@ export const DHCP = BUILD({
     + "في النهاية اجعل PC1 وPC2 يأخذان عنوانهما بـ DHCP (في IP Configuration اختر DHCP بدل Static).",
   checks: [
     check("net", "المجموعة MyLan توزّع العناوين من شبكة الحواسيب (سطر network)", "router.dhcpNetwork", { deviceId: "r1", pool: "MyLan", value: "192.168.1.0 255.255.255.0" }),
-    check("gw", "المجموعة MyLan تعطي البوّابة الصحيحة: عنوان منفذ الراوتر (سطر default-router)", "router.dhcpDefaultRouter", { deviceId: "r1", pool: "MyLan", value: "192.168.1.1" }),
-    check("excl", "عنوان الطابعة مستثنى من التوزيع (السطر الأخير)", "router.dhcpExcluded", { deviceId: "r1", value: "192.168.1.100" }),
+    check("gw", "المجموعة MyLan: سطر default-router صحيح", "router.dhcpDefaultRouter", { deviceId: "r1", pool: "MyLan", value: "192.168.1.1" }),
+    check("excl", "السطر الأخير كما أكملته: عنوان الطابعة وحده", "router.dhcpExcluded", { deviceId: "r1", value: "192.168.1.100" }),
     check("lease1", "PC1 (هو PC0 في الرسم) أخذ عنوانه من DHCP", "host.dhcpLease", { deviceId: "pc1", adapter: "eth0", value: true }),
     check("lease2", "PC2 (هو PC1 في الرسم) أخذ عنوانه من DHCP", "host.dhcpLease", { deviceId: "pc2", adapter: "eth0", value: true }),
     check("hostgw", "PC2 حصل من DHCP على البوّابة الصحيحة", "host.gateway", { deviceId: "pc2", adapter: "eth0", value: "192.168.1.1" }),
@@ -117,7 +117,7 @@ const natActions = (inside, outside, pat) => [
 export const NAT = BUILD({
   lab: true, kinds: ["router", "switch", "pc", "server"],
   title: "جرّب في المختبر: NAT overload في Home_Router",
-  description: "ابنِ شبكة البيت من السؤال، وشغّل في الراوتر NAT overload كما في نصّ السؤال، ثم اضغط «تحقّق من شبكتي»: الردّ من الخادم يصل إلى PC1 فقط عن طريق العنوان `100.2.3.2`.",
+  description: "ابنِ شبكة البيت من السؤال، وشغّل في الراوتر NAT overload كما في نصّ السؤال، ثم اضغط «تحقّق من شبكتي».",
   intro: "ابنِ راوترين ومفتاحًا وحاسوبين وخادمًا: أضف R1 أوّلًا (هو Home_Router)، ثم R2 (يقوم مقام سحابة الإنترنت)، ثم المفتاح SW1 (هو Switch0)، ثم PC1 ثم PC2، ثم الخادم SRV1 (هو الموقع `www.mynet.com`)؛ "
     + "وPC1 هو PC1 في الرسم (`172.16.1.100`)، وPC2 هو PC0 في الرسم (`172.16.1.200`). "
     + "الكوابل: `R1 g0/0` بالمنفذ `g0/1` في SW1 (جهة Nat Inside، في الامتحان Fa0/0)، وPC1 بـ `f0/1`، وPC2 بـ `f0/2`؛ `R1 g0/1` بـ `R2 g0/1` (جهة Nat Outside، في الامتحان Fa1/0)؛ و`R2 g0/0` بالخادم SRV1. "

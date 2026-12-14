@@ -3,7 +3,7 @@
 // The exam's words, drawings and listings are transcribed from the owner's PDF «791381 - 2025.pdf» (origin "book"); every answer and
 // worked solution was written for this book (origin "teacher-enrichment") and is marked «حل مقترح» until the owner approves it. The
 // specialisation «التطبيقات الغرافية» (السؤال 24) is left out on the owner's decision (2026-12-13); the PDF does not print it either.
-import { STEM, FIG, LISTING, TABLE, MC, TF, INPUT, NOTE, Q } from "../dsl.mjs";
+import { STEM, FIG, LISTING, TABLE, MC, TF, INPUT, NOTE, Q, TEACHER } from "../dsl.mjs";
 import { TRUNK_VLANS, ACL60_PC2, STATIC_PC1, OSPF_ROUTER0 } from "./lab2025.mjs";
 
 const TF2 = "أمامكم قولان. حدّدوا بالنسبة لكلّ واحد منهما هل هو **صحيح** أو **غير صحيح**.";
@@ -351,7 +351,7 @@ export default {
           INPUT("السطر الثاني: `access-list 60` ثم …", "permit any", `
             في نهاية كل ACL يوجد منع خفيّ لكل شيء (deny any). لكي يمرّ باقي الأجهزة بحرّية نضيف: permit any.`,
             ["permit 0.0.0.0 255.255.255.255"]),
-          NOTE("ملاحظة للمعلم", "في الامتحان مطبوع «Access Control Kist» بدل List. البند يطلب سطري القائمة فقط؛ تطبيقها على منفذ (ip access-group 60 out) غير مطلوب هنا."),
+          TEACHER("في الامتحان مطبوع «Access Control Kist» بدل List. البند يطلب سطري القائمة فقط؛ تطبيقها على منفذ (ip access-group 60 out) غير مطلوب هنا."),
           ACL60_PC2,
         ]),
         Q("السؤال 23 ح — DNS وطبقة النقل", 12, [
@@ -409,7 +409,7 @@ export default {
             ip route 192.168.2.0 255.255.255.0 fa0/4.
             ممنوع استعمال 0.0.0.0 — أي لا نكتب توجيهًا افتراضيًّا إلى 0.0.0.0، بل توجيهًا لشبكة PC1 بالضبط.`,
             ["ip route 192.168.2.0 255.255.255.0 fastethernet0/4", "ip route 192.168.2.0 255.255.255.0 fastethernet 0/4", "ip route 192.168.2.0 255.255.255.0 fa 0/4", "ip route 192.168.2.0 255.255.255.0 f0/4"]),
-          NOTE("ملاحظة للمعلم", "الرسم لا يعطي عناوين IP للمنافذ بين الراوترات، فالإجابة المعتمدة تستعمل منفذ الخروج Fa0/4. إذا كتب الطالب عنوان المنفذ Fa4/0 للراوتر Router4 كعنوان الراوتر التالي (عنوان يعرّفه هو بنفسه) فإجابته صحيحة أيضًا، ويجب فحصها يدويًّا."),
+          TEACHER("الرسم لا يعطي عناوين IP للمنافذ بين الراوترات، فالإجابة المعتمدة تستعمل منفذ الخروج Fa0/4. إذا كتب الطالب عنوان المنفذ Fa4/0 للراوتر Router4 كعنوان الراوتر التالي (عنوان يعرّفه هو بنفسه) فإجابته صحيحة أيضًا، ويجب فحصها يدويًّا."),
           STATIC_PC1,
         ]),
         Q("السؤال 23 ي أ — OSPF في Router0", 15, [

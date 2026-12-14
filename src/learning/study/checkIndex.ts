@@ -24,8 +24,9 @@ export interface CheckFeedback { correct?: string; incorrect?: string; hints?: s
 /** `reveal`: the block is in reveal mode (types.ts RevealMarker) — the server returns the right answer with every verdict (BGB-A1: also a
  *  «صمّم الآلة» exercise, whose right answer is the reference machine).
  *  `shown` (BGB1): a reveal shortInput's authored answer as written — the key holds it normalised, which is not the text to show.
- *  `afterQuestions` (BGB3 RF3): a build-the-network exercise judged for a student only after its page's questions (types.ts). */
-export interface CheckActivity { key: StudyActivityKey; study: boolean; feedback: CheckFeedback; reveal?: true; shown?: string; afterQuestions?: true }
+ *  `afterQuestions` (BGB3 RF3): a build-the-network exercise judged for a student only after its page's questions (types.ts);
+ *  `afterPages` (RF4): the earlier pages of its lesson whose questions it waits for too. */
+export interface CheckActivity { key: StudyActivityKey; study: boolean; feedback: CheckFeedback; reveal?: true; shown?: string; afterQuestions?: true; afterPages?: string[] }
 export interface CheckIndexPage { moduleId: string; activities: Record<string, CheckActivity> }
 export interface CheckIndex {
   schemaVersion: 1;
@@ -54,12 +55,18 @@ function labFeedbackOf(config: NetworkLabConfig["feedback"] | AutomatonDesignCon
   return out;
 }
 
+/** BGB3 RF4 — the earlier pages an `afterQuestions` exercise waits for (page ids only; anything else is dropped). Pure. */
+function afterPagesOf(sim: SimulationBlock): { afterPages?: string[] } {
+  const pages = Array.isArray(sim.afterPages) ? sim.afterPages.filter((p): p is string => typeof p === "string" && p.trim() !== "") : [];
+  return pages.length ? { afterPages: pages } : {};
+}
+
 /** The check entry of one block, or null when the block cannot be checked automatically. Pure. */
 export function checkActivityOf(block: ContentBlock): CheckActivity | null {
   if (isNetworkBuildBlock(block)) {
     const sim = block as SimulationBlock;
     const key = networkBuildKey(sim);
-    return key ? { key, study: studyActivityOf(sim) !== null, feedback: labFeedbackOf((sim.config as Partial<NetworkBuildConfig> | undefined)?.feedback), ...(sim.afterQuestions === true ? { afterQuestions: true as const } : {}) } : null;
+    return key ? { key, study: studyActivityOf(sim) !== null, feedback: labFeedbackOf((sim.config as Partial<NetworkBuildConfig> | undefined)?.feedback), ...(sim.afterQuestions === true ? { afterQuestions: true as const, ...afterPagesOf(sim) } : {}) } : null;
   }
   if (isMachineDesignBlock(block)) {
     const sim = block as SimulationBlock;

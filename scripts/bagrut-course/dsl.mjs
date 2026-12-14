@@ -70,6 +70,12 @@ export const INPUT = (prompt, answer, why, accept = []) => {
     question: { kind: "shortInput", prompt: plain(prompt), answer, ...(accept.length ? { accept } : {}), feedback: { explanation: solution(why) } },
   });
 };
+/**
+ * BGB3 Review Fix 4 — a note FOR THE TEACHER about the answer above it (a misprint, what is accepted, the answer decided). It names the
+ * answer, so it is never a callout on the page (visible before the student answers): the generator appends it to the worked solution
+ * of the nearest practice block before it on the same page, which the server sends only after an answer (§12.8).
+ */
+export const TEACHER = md => ({ _teacher: dedent(md) });
 /** A note of the solver beside the exam (never the exam's words): a «tip» callout. */
 export const NOTE = (title, md) => enr({ type: "callout", kind: "tip", title: plain(title), spans: spans(md) });
 

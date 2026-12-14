@@ -325,6 +325,9 @@ export interface SimulationBlock extends ActivityBlockBase, StudyEligibilityOptO
    *  question: the server judges a STUDENT's check only once every study question of the page is settled (answered right, or shown
    *  after a wrong answer); before that it answers `waitForQuestions` with no verdict and no feedback. Teachers are always judged. */
   afterQuestions?: true;
+  /** BGB3 Review Fix 4 — with `afterQuestions`: the EARLIER pages of the same lesson whose study questions must be settled too (the
+   *  exercise's hints, explanation or judge may answer one of them). Page ids; the generator writes them. */
+  afterPages?: string[];
   /** Trusted registry key (e.g. "vlan"). Resolved by the registry to a repo component — never executed as code. */
   simulationType: string;
 }
