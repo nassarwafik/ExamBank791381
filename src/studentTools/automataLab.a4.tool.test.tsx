@@ -43,7 +43,9 @@ describe("A4 — the contract", () => {
   });
   it("the automata book offers it first with the four machines; no other book does", () => {
     expect(courseStudentTools("899271")!.tools[0]).toEqual(ALL);
-    for (const id of Object.keys(COURSE_STUDENT_TOOLS)) if (id !== "899271") expect(courseStudentTools(id)!.tools.some(t => t.id === "automataLab"), id).toBe(false);
+    // BGB-A1 — «899271 حلول امتحانات بجروت» (899271b) is the automata book's Bagrut book: the very same tools
+    expect(courseStudentTools("899271b")).toBe(courseStudentTools("899271"));
+    for (const id of Object.keys(COURSE_STUDENT_TOOLS)) if (id !== "899271" && id !== "899271b") expect(courseStudentTools(id)!.tools.some(t => t.id === "automataLab"), id).toBe(false);
   });
   it("the exam risk notice names an automata question, not a networks one", () => {
     expect(questionRiskFor("automataLab", { text: "هل يقبل الأوتومات المرسوم الكلمة abba؟" })).toBe(true);

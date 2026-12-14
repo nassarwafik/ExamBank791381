@@ -6,6 +6,7 @@ import { initialFaDraft, machineOfDraft } from "./automatonDraft";
 import AutomatonBuilder from "./AutomatonBuilder";
 import type { LabDraft } from "../../studentTools/automataLab";
 import { copyDraft, useLabOpener } from "../../studentTools/automataLabHandoff";
+import RevealedMachine from "./RevealedMachine";
 import "./automatonDesign.css";
 
 /**
@@ -91,19 +92,21 @@ function Designer({ task, blockId, emit, check }: { task: DesignTask; blockId: s
         )}
       </div>
       {current?.kind === "error" && <p className="learning-autodesign-verdict is-error" role="alert">تعذّر التحقق الآن. آلتك لم تُعتبر خطأ — حاول مرة أخرى بعد قليل.</p>}
-      {result && <Verdict result={result} />}
+      {result && <Verdict result={result} ids={ids} />}
     </div>
   );
 }
 
-function Verdict({ result }: { result: ActivityCheckResult }) {
+function Verdict({ result, ids }: { result: ActivityCheckResult; ids: string }) {
   const fb = result.feedback ?? {};
   if (result.correct) {
     return (
       <div className="learning-autodesign-verdict is-right" role="status">
         <p className="learning-autodesign-verdicthead"><IconCheck size={16} aria-hidden="true" />✓ آلتك صحيحة: تقبل اللغة المطلوبة بالضبط.</p>
+        {result.revealedBefore && <p className="learning-autodesign-help">عُرضت الآلة الصحيحة لهذا التمرين من قبل، لذلك لا تُحسب له نقاط قوة.</p>}
         {fb.message && <p>{fb.message}</p>}
         {fb.explanation && <p className="learning-autodesign-explain">{fb.explanation}</p>}
+        <RevealedMachine reveal={result.reveal} ids={ids + "-rv"} correct />
       </div>
     );
   }
@@ -121,6 +124,9 @@ function Verdict({ result }: { result: ActivityCheckResult }) {
       )}
       {fb.message && <p>{fb.message}</p>}
       {fb.hints && fb.hints.length > 0 && <ul className="learning-autodesign-hints">{fb.hints.map((h, i) => <li key={i}>{h}</li>)}</ul>}
+      {/* BGB-A1 — REVEAL: the server sent the right machine and its explanation with this verdict */}
+      {result.reveal && fb.explanation && <p className="learning-autodesign-explain">{fb.explanation}</p>}
+      <RevealedMachine reveal={result.reveal} ids={ids + "-rv"} correct={false} />
     </div>
   );
 }

@@ -92,6 +92,44 @@ export const SOLUTION = (code, expect, opts = {}) => {
   return { _expect: opts.random ? null : expect, ...(opts.stdin ? { _stdin: opts.stdin } : {}), ...enr({ type: "code", language: "csharp", dir: "ltr", code: dedent(code) }) };
 };
 
+// ── BGB-A1 (899271b, الأتمتة): the machines ───────────────────────────────────────────────────────────────────────────
+// A question «ابنوا / أكمِلوا الآلة» is answered in the book's own «صمّم الآلة» exercise (AUTO-A3 for a finite automaton, AUTO-A10 for a
+// push-down automaton or a Turing machine): the SERVER judges the learner's machine against the reference, and — REVEAL, owner decision
+// 2026-12-14 — answers every judged machine with the reference machine and the worked solution. The reference never reaches the
+// browser before an answer. `lang` / `fn` (authoring only, never emitted) are the declared language / function: the course's proof test
+// checks the reference against them, the examples against them, and that the reference passes the real judge under the task's rules.
+// A machine printed in the exam may also be offered to run step by step (`TRACE`, the book's simulator «تتبّع الآلة خطوة بخطوة»).
+export { dfa, nfa, pda, tm } from "../automata-course/dsl.mjs";
+import { DESIGN, DESIGN_MACHINE, SIM, LAB_START } from "../automata-course/dsl.mjs";
+
+/** «ابنِها في مختبر الآلات»: an empty machine of the kind and alphabet in the book's lab — for a machine too big for «صمّم الآلة» (more
+ *  than 12 states); nothing is checked, the solution machine follows on its own page (TRACE). */
+export const BUILD_IN_LAB = ({ machine, alphabet, description, title }) => LAB_START({ machine, alphabet, title: title ?? "ابنِها في مختبر الآلات", description: plain(description) });
+
+/** «الكلمة w تتبع للّغة L» (صحيح / غير صحيح): `lang` (authoring only) lets the course test prove the answer on the word itself. */
+export const WORD_IN = (lang, w, answer, why, statement) =>
+  ({ ...TF(statement ?? ("الكلمة `" + (w || "ε") + "` تتبع للّغة L."), answer, why), _prove: { lang, word: w } });
+
+/** A formula printed in the exam (a language, a tape): left-to-right, untouched. */
+export const FORMULA = text => book({ type: "code", language: "text", dir: "ltr", code: dedent(text) });
+
+/** «ابنوا أوتومات منتهيًا…»: the learner builds a DFA / an NFA; `reference` a dfa()/nfa(), `lang` a predicate of the language. */
+export const BUILD_FA = ({ intro, machine, alphabet, maxStates, complete, accept = [], reject = [], reference, lang, langMax, why, hints, title }) => {
+  const b = DESIGN({ intro: plain(intro), machine, alphabet, maxStates, complete, accept, reject, reference, lang, langMax, explanation: solution(why), hints: hints?.map(plain), title: title ?? "ابنِ الآلة وافحصها" });
+  return { ...b, reveal: true };
+};
+/** «ابنوا أوتومات راصّة / آلة تورنغ…»: `reference` a pda()/tm(); `lang` (recognize) or `fn` with mode "compute". */
+/** `shallow` (authoring only): the language's shortest word is longer than the judge's bounded length, so the judge cannot tell a wrong
+ *  machine — the page must say so to the learner; the course test then checks only that the reference itself is judged right. */
+export const BUILD_MACHINE = ({ intro, reference, maxStates, mode, maxLength, accept = [], reject = [], compute = [], lang, fn, langMax, why, hints, title, shallow }) => {
+  const b = DESIGN_MACHINE({ intro: plain(intro), reference, maxStates, mode, maxLength, accept, reject, compute, lang, fn, langMax, explanation: solution(why), hints: hints?.map(plain), title: title ?? "ابنِ الآلة وافحصها" });
+  return { ...b, reveal: true, ...(shallow ? { _shallow: true } : {}) };
+};
+/** A machine of the exam to run step by step (enrichment over the exam's drawing): the simulator with a few words to try. */
+/** `tapes` (authoring only): [input, the tape after it, without ├ and the blanks at its ends] — the course test runs each one. */
+export const TRACE = (machine, { words, title, description, layout, lang, langMax, tapes } = {}) =>
+  SIM(machine, { title: title ?? "شغّل الآلة خطوة بخطوة", ...(description ? { description: plain(description) } : {}), ...(words ? { words } : {}), ...(layout ? { layout } : {}), ...(lang ? { lang, langMax } : {}), ...(tapes ? { tapes } : {}), bookOnly: true });
+
 // ── structure ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 /** One page = one question (or one item «بند» of a question). `pdf`: the page of the exam PDF that prints it. */
 export const Q = (title, pdf, blocks, opts = {}) => ({ title, pdf, blocks, ...opts });

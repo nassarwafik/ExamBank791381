@@ -21,7 +21,8 @@ import { automatonDesignKey, machineDesignKey, networkBuildKey, networkLabKey, p
 
 /** What the server says after an answer: the right / wrong message, the hint ladder (after a wrong answer), the explanation (after a right one). */
 export interface CheckFeedback { correct?: string; incorrect?: string; hints?: string[]; explanation?: string }
-/** `reveal`: the block is in reveal mode (types.ts RevealMarker) — the server returns the right answer with every verdict.
+/** `reveal`: the block is in reveal mode (types.ts RevealMarker) — the server returns the right answer with every verdict (BGB-A1: also a
+ *  «صمّم الآلة» exercise, whose right answer is the reference machine).
  *  `shown` (BGB1): a reveal shortInput's authored answer as written — the key holds it normalised, which is not the text to show. */
 export interface CheckActivity { key: StudyActivityKey; study: boolean; feedback: CheckFeedback; reveal?: true; shown?: string }
 export interface CheckIndexPage { moduleId: string; activities: Record<string, CheckActivity> }
@@ -62,12 +63,12 @@ export function checkActivityOf(block: ContentBlock): CheckActivity | null {
   if (isMachineDesignBlock(block)) {
     const sim = block as SimulationBlock;
     const key = machineDesignKey(sim);
-    return key ? { key, study: studyActivityOf(sim) !== null, feedback: labFeedbackOf((sim.config as Partial<MachineDesignConfig> | undefined)?.feedback) } : null;
+    return key ? { key, study: studyActivityOf(sim) !== null, feedback: labFeedbackOf((sim.config as Partial<MachineDesignConfig> | undefined)?.feedback), ...(sim.reveal === true ? { reveal: true as const } : {}) } : null;
   }
   if (isAutomatonDesignBlock(block)) {
     const sim = block as SimulationBlock;
     const key = automatonDesignKey(sim);
-    return key ? { key, study: studyActivityOf(sim) !== null, feedback: labFeedbackOf((sim.config as Partial<AutomatonDesignConfig> | undefined)?.feedback) } : null;
+    return key ? { key, study: studyActivityOf(sim) !== null, feedback: labFeedbackOf((sim.config as Partial<AutomatonDesignConfig> | undefined)?.feedback), ...(sim.reveal === true ? { reveal: true as const } : {}) } : null;
   }
   if (isNetworkLabBlock(block)) {
     const key = networkLabKey(block);

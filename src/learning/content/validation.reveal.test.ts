@@ -97,3 +97,28 @@ describe("structured questions", () => {
     expect(codes(withPage([q({ ...OR, feedback: {} }, { reveal: true })]))).toContain("invalid-reveal");
   });
 });
+
+// BGB-A1 (docs/enterprise-bagrut-exam-book-899271b.md) — a «صمّم الآلة» exercise may be in reveal mode, with its explanation (shown beside the
+// right machine); without the flag it is exactly as before. The flag is exactly true.
+describe("BGB-A1 — reveal on a «صمّم الآلة» exercise", () => {
+  const FA_TASK = { intro: "تنتهي بـ 1", machine: "DFA", alphabet: ["0", "1"], maxStates: 3 };
+  const REF = { states: ["q0", "q1"], start: "q0", accept: ["q1"], transitions: [["q0", "0", "q0"], ["q0", "1", "q1"], ["q1", "0", "q0"], ["q1", "1", "q1"]] };
+  const fa = (extra: Record<string, unknown>, feedback: Record<string, unknown> = { explanation: "لأن…" }) => ({
+    id: "rv-d1", type: "simulation", origin: "teacher-enrichment", simulationType: "automaton-design", version: 1, title: "صمّم",
+    capabilities: { interactive: true }, config: { task: FA_TASK, reference: REF, feedback }, ...extra,
+  }) as unknown as ContentBlock;
+  const pda = (extra: Record<string, unknown>, feedback: Record<string, unknown> = { explanation: "لأن…" }) => ({
+    id: "rv-d2", type: "simulation", origin: "teacher-enrichment", simulationType: "machine-design", version: 1, title: "صمّم",
+    capabilities: { interactive: true }, config: { task: { intro: "ab", machine: "PDA", alphabet: ["a", "b"] }, reference: { states: ["q0"], start: "q0", accept: ["q0"], transitions: [] }, feedback }, ...extra,
+  }) as unknown as ContentBlock;
+  const issues = (b: ContentBlock) => validateLearningCourseContent(withPage([b, MC], "practice")).map(i => i.message);
+  it("with the flag and an explanation: valid, as without the flag", () => {
+    for (const b of [fa({}), fa({ reveal: true }), pda({}), pda({ reveal: true })]) expect(issues(b)).toEqual([]);
+  });
+  it("the flag is exactly true, and needs the explanation shown beside the machine", () => {
+    expect(issues(fa({ reveal: "yes" })).join()).toMatch(/reveal must be exactly true/);
+    expect(issues(fa({ reveal: true }, { hints: ["x"] })).join()).toMatch(/needs its explanation/);
+    expect(issues(pda({ reveal: true }, {})).join()).toMatch(/needs its explanation/);
+    expect(issues(pda({ reveal: false })).join()).toMatch(/reveal must be exactly true/);
+  });
+});

@@ -72,7 +72,9 @@ export type StudyReveal =
   | { kind: "wordBank"; answers: Record<string, string> }
   | { kind: "matching"; pairs: Record<string, string> }
   | { kind: "ordering"; order: string[] }
-  | { kind: "classify"; assign: Record<string, string> };
+  | { kind: "classify"; assign: Record<string, string> }
+  /** BGB-A1 — a «صمّم الآلة» exercise: the reference machine (automaton-trace shape), sent with the verdict on a judged machine. */
+  | { kind: "automaton-design" | "machine-design"; machine: Record<string, unknown> };
 export type StudyFeedback = { message?: string; explanation?: string; hints?: string[] };
 
 export interface StudyClient {
