@@ -1967,6 +1967,7 @@ const m03: ContentModule = {
               "simulationType": "network-build",
               "version": 1,
               "studyEligible": false,
+              "afterQuestions": true,
               "title": "جرّب في المختبر: DHCP في الراوتر R0",
               "description": "ابنِ شبكة السؤال، واكتب في الراوتر أوامر DHCP التي أكملتها، ثم اضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -2639,6 +2640,7 @@ const m03: ContentModule = {
               "simulationType": "network-build",
               "version": 1,
               "studyEligible": false,
+              "afterQuestions": true,
               "title": "جرّب في المختبر: OSPF وتوجيه ثابت في R3",
               "description": "ابنِ مثلّث الراوترات من السؤال، واكتب في R3 أوامر OSPF والتوجيه الثابت اللذين أكملتهما، ثم اضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -3276,6 +3278,7 @@ const m03: ContentModule = {
               "simulationType": "network-build",
               "version": 1,
               "studyEligible": false,
+              "afterQuestions": true,
               "title": "جرّب في المختبر: NAT overload في Home_Router",
               "description": "ابنِ شبكة البيت من السؤال، وشغّل في الراوتر NAT overload كما في نصّ السؤال، ثم اضغط «تحقّق من شبكتي»: الردّ من الخادم يصل إلى PC1 فقط عن طريق العنوان ⁦100.2.3.2⁩.",
               "capabilities": {

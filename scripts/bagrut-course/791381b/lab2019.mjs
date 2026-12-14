@@ -25,7 +25,7 @@ export const VIA = BUILD({
   description: "ابنِ شبكة صغيرة، وضع العنوان `10.0.0.1` حيث يجب أن يكون حسب جوابك، واكتب في R1 التوجيه الثابت الذي يُظهر السطر الذي في السؤال، ثم اضغط «تحقّق من شبكتي».",
   intro: "في السؤال سطر من جدول التوجيه: `S 172.31.0.0/16 [1/0] via 10.0.0.1`. ابنِ شبكة يظهر فيها هذا السطر في R1 (الحواسيب والشبكة `192.168.1.0/24` أُضيفت لكي ترى التوجيه يعمل). "
     + "أضف R1 أوّلًا ثم R2، ثم PC1 ثم PC2. صِل `R1 g0/0` بـ PC1، و`R1 g0/1` بـ `R2 g0/1`، و`R2 g0/0` بـ PC2. "
-    + "العناوين: `R1 g0/0 = 192.168.1.1/24`، `R2 g0/0 = 172.31.0.1/16` (شبكة الهدف)؛ `PC1 = 192.168.1.10` (القناع `255.255.255.0`) وبوّابته `192.168.1.1`، `PC2 = 172.31.0.10` (القناع `255.255.0.0`) وبوّابته `172.31.0.1`. "
+    + "العناوين: `R1 g0/0 = 192.168.1.1` (القناع `255.255.255.0`)، `R2 g0/0 = 172.31.0.1` (القناع `255.255.0.0`، شبكة الهدف)؛ `PC1 = 192.168.1.10` (القناع `255.255.255.0`) وبوّابته `192.168.1.1`، `PC2 = 172.31.0.10` (القناع `255.255.0.0`) وبوّابته `172.31.0.1`. "
     + "الرابط بين `R1 g0/1` و`R2 g0/1` هو الشبكة `10.0.0.0/24`، وعليه العنوانان `10.0.0.1` و`10.0.0.2` (القناع `255.255.255.0`): قرّر أنت حسب جوابك عن السؤال أيّ راوتر يأخذ العنوان `10.0.0.1`، وأعطِ الطرف الآخر العنوان `10.0.0.2`. "
     + "لا تنسَ `no shutdown` في كل منفذ. في R2 اكتب طريق العودة إلى الشبكة `192.168.1.0/24`: `ip route 192.168.1.0 255.255.255.0` ثم عنوان R1 على الرابط. "
     + "المطلوب: في R1 اكتب التوجيه الثابت إلى الشبكة `172.31.0.0/16` الذي يُظهر السطر الذي في السؤال، ثم اكتب `show ip route` في R1 وقارن.",
@@ -40,14 +40,15 @@ export const VIA = BUILD({
     "جرّب أن تبدّل مكانَي العنوانين `10.0.0.1` و`10.0.0.2` على الرابط (ولا تنسَ أن تصلح طريق العودة في R2)، وانظر في أيّ ترتيب يصل PC1 إلى PC2.",
   ],
   explanation: "في التوجيه الثابت أنت تكتب العنوان الذي بعد via بيدك: هو عنوان منفذ الراوتر التالي (R2) على الرابط بين الراوترين. R1 يرسل إليه كل رزمة إلى `172.31.0.0/16`، وR2 يوصلها إلى شبكته. "
-    + "لو كان `10.0.0.1` على R1 نفسه لظهر السطر في الجدول، لكنّ R1 كان سيرسل الرزم إلى نفسه ولا تصل. لذلك العنوان `10.0.0.1` موجود على الراوتر التالي في الطريق إلى شبكة الهدف — الإمكانية 2.",
+    + "لو كان `10.0.0.1` على R1 نفسه لرفض الراوتر الحقيقي الأمر أصلًا (العنوان التالي هو عنوانه هو)؛ وفي المختبر يظهر السطر في الجدول لكنّ الرزم لا تصل. لذلك العنوان `10.0.0.1` موجود على الراوتر التالي في الطريق إلى شبكة الهدف — الإمكانية 2.",
   solution: { config: viaNet(), actions: viaBase([VIA_ROUTE]) },
 });
 
 // ── 6 د — the order of the lines in MyAccessList ───────────────────────────────────────────────────────────────────────────
 // The exam's list is a NAMED standard list; the lab accepts numbered lists only, so the same two lines are written as standard list 10
-// (the intro says so). PC1 is 172.16.200.200, PC2 and PC5 two other hosts of 172.16.0.0/16 (far apart, so a list that stops only PC2
-// — `deny host 172.16.1.10` + `permit any` — is caught by PC5), PC3 the protected network behind R1. The student types the exam's order
+// (the intro says so). PC1 is 172.16.200.200, PC2 and PC5 two other hosts of 172.16.0.0/16 (PC5 is 172.16.200.201, next to PC1, so a list that stops only PC2
+// — `deny host 172.16.1.10` + `permit any` — or lets PC1's whole /24 through — `permit 172.16.200.0 0.0.0.255` — is caught by PC5;
+// review RF3), PC3 the protected network behind R1. The student types the exam's order
 // and sees what happens to PC1 (the intro never says: that is the answer), then makes the list let PC1 alone through.
 // PC4 sits on a third router port (g0/2, 192.168.2.0/24): the list is right only where it stops PC2 on its way to PC3 and nowhere
 // else, so a list applied inbound on g0/0 (or one that denies everything but PC1) loses PC2 → PC4. A goal to the router's own g0/0
@@ -61,7 +62,7 @@ const aclBase = (lines, apply = ACL_OUT) => [
   ...routerCli("r1", [...ENTER, ...iface("g0/0", "172.16.0.1", "255.255.0.0"), ...iface("g0/1", "192.168.1.1", "255.255.255.0"), ...iface("g0/2", "192.168.2.1", "255.255.255.0"),
     ...lines, ...(lines.length ? apply : []), "end"]),
   ip("pc1", "172.16.200.200", "172.16.0.1", "255.255.0.0"), ip("pc2", "172.16.1.10", "172.16.0.1", "255.255.0.0"), ip("pc3", "192.168.1.10", "192.168.1.1"),
-  ip("pc4", "192.168.2.10", "192.168.2.1"), ip("pc5", "172.16.90.50", "172.16.0.1", "255.255.0.0"),
+  ip("pc4", "192.168.2.10", "192.168.2.1"), ip("pc5", "172.16.200.201", "172.16.0.1", "255.255.0.0"),
 ];
 const EXAM_ORDER = ["access-list 10 deny 172.16.0.0 0.0.255.255", "access-list 10 permit host 172.16.200.200"];
 const FIXED_ORDER = ["access-list 10 permit host 172.16.200.200", "access-list 10 deny 172.16.0.0 0.0.255.255"];
@@ -70,7 +71,7 @@ export const ACL_ORDER = BUILD({
   title: "جرّب في المختبر: ترتيب الأسطر في قائمة الوصول",
   description: "ابنِ الشبكة، جرّب قائمة الامتحان كما هي وانظر ماذا يحدث للحاسوب `172.16.200.200`، ثم اجعل القائمة تسمح له وحده من شبكته، واضغط «تحقّق من شبكتي».",
   intro: "ابنِ راوترًا ومفتاحًا وخمسة حواسيب: أضف R1 أوّلًا ثم SW1، ثم PC1 ثم PC2 ثم PC3 ثم PC4 ثم PC5. صِل `R1 g0/0` بـ SW1، وPC1 وPC2 وPC5 بـ SW1، و`R1 g0/1` بـ PC3، و`R1 g0/2` بـ PC4. "
-    + "العناوين: `R1 g0/0 = 172.16.0.1/16`، `R1 g0/1 = 192.168.1.1/24`، `R1 g0/2 = 192.168.2.1/24`؛ `PC1 = 172.16.200.200` (الحاسوب الذي في السؤال)، `PC2 = 172.16.1.10` و`PC5 = 172.16.90.50` (حاسوبان آخران في الشبكة `172.16.0.0/16`)، "
+    + "العناوين: `R1 g0/0 = 172.16.0.1` (القناع `255.255.0.0`)، `R1 g0/1 = 192.168.1.1` (القناع `255.255.255.0`)، `R1 g0/2 = 192.168.2.1` (القناع `255.255.255.0`)؛ `PC1 = 172.16.200.200` (الحاسوب الذي في السؤال)، `PC2 = 172.16.1.10` و`PC5 = 172.16.200.201` (حاسوبان آخران في الشبكة `172.16.0.0/16`)، "
     + "والقناع للثلاثة `255.255.0.0` والبوّابة `172.16.0.1`؛ `PC3 = 192.168.1.10` وبوّابته `192.168.1.1` — PC3 هو الشبكة التي يحميها المدير؛ "
     + "`PC4 = 192.168.2.10` وبوّابته `192.168.2.1` — القائمة ليست على المنفذ نحو PC4. لا تنسَ `no shutdown` في منافذ R1 الثلاثة. "
     + "في الامتحان القائمة باسم MyAccessList؛ المختبر يقبل قوائم بأرقام فقط، لذلك اكتب نفس السطرين في القائمة المعياريّة رقم 10: "
@@ -80,7 +81,7 @@ export const ACL_ORDER = BUILD({
   checks: [
     labReach("pc1", "PC1 (`172.16.200.200`) يصل إلى PC3 (`192.168.1.10`)", "pc1", "192.168.1.10"),
     labReach("blocked", "PC2 (`172.16.1.10`) لا يصل إلى PC3", "pc2", "192.168.1.10", false),
-    labReach("blocked5", "PC5 (`172.16.90.50`) لا يصل إلى PC3", "pc5", "192.168.1.10", false),
+    labReach("blocked5", "PC5 (`172.16.200.201`) لا يصل إلى PC3", "pc5", "192.168.1.10", false),
     labReach("pc2pc4", "PC2 ما زال يصل إلى PC4 (`192.168.2.10`): القائمة تمنعه من PC3 فقط", "pc2", "192.168.2.10"),
   ],
   hints: [
@@ -229,6 +230,8 @@ export const PROOFS = [
     network: { config: viaNet(), actions: viaBase(["ip route 172.31.0.0 255.255.0.0 g0/1"]) }, fails: ["route", "ping"] },
   { of: ACL_ORDER, why: "the exam's own order: the deny line matches 172.16.200.200 first",
     network: { config: aclNet(), actions: aclBase(EXAM_ORDER) }, fails: ["pc1"] },
+  { of: ACL_ORDER, why: "permit 172.16.200.0 0.0.0.255 (PC1's /24, not PC1 alone) before the deny: PC5 (172.16.200.201) gets through too",
+    network: { config: aclNet(), actions: aclBase(["access-list 10 permit 172.16.200.0 0.0.0.255", "access-list 10 deny 172.16.0.0 0.0.255.255"]) }, fails: ["blocked5"] },
   { of: ACL_ORDER, why: "no list at all: PC2 and PC5 reach PC3",
     network: { config: aclNet(), actions: aclBase([]) }, fails: ["blocked", "blocked5"] },
   { of: ACL_ORDER, why: "deny host 172.16.1.10 then permit any: only PC2 is stopped, PC5 of the same network gets through",

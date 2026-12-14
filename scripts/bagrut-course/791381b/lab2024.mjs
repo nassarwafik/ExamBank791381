@@ -112,7 +112,7 @@ export const ROAS = BUILD({
     check("trunk", "SW1: المنفذ `g0/1` نحو الراوتر في وضع Trunk", "switch.portMode", { deviceId: "sw1", interface: "g0/1", value: "trunk" }),
     check("a1", "SW1: المنفذ `f0/1` (PC-1) في VLAN 10", "switch.accessVlan", { deviceId: "sw1", interface: "f0/1", value: 10 }),
     check("a2", "SW1: المنفذ `f0/15` (PC-2) في VLAN 20", "switch.accessVlan", { deviceId: "sw1", interface: "f0/15", value: 20 }),
-    check("s15", "R1: المنفذ الفرعي `g0/0.15` (بوّابة PC-1) مربوط بـ VLAN 10", "router.subinterfaceVlan", { deviceId: "r1", interface: "g0/0.15", value: 10 }),
+    check("s15", "R1: المنفذ الفرعي `g0/0.15` (بوّابة PC-1) مربوط بالـ VLAN الصحيحة", "router.subinterfaceVlan", { deviceId: "r1", interface: "g0/0.15", value: 10 }),
     check("s20", "R1: المنفذ الفرعي `g0/0.20` مربوط بـ VLAN 20", "router.subinterfaceVlan", { deviceId: "r1", interface: "g0/0.20", value: 20 }),
     reachGoal("far", "PC-1 في VLAN 10 يصل إلى PC-2 في VLAN 20", "pc1", "pc2"),
   ],

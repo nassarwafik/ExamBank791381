@@ -51,6 +51,9 @@ export const BUILD = e => {
     // eligible count, and a student who already finished a module would lose points without doing anything. Counting them (in the
     // modules, or as a separate module like «ابنِ الشبكة») is the owner's product decision (§12.5).
     studyEligible: false,
+    // the exercise follows its page's exam question and would give it away (its hints, its explanation, a network that passes):
+    // the server judges a student's check only after the page's questions are answered (review RF3, §12.7)
+    afterQuestions: true,
     title: plain(e.title), description: plain(e.description),
     capabilities: { fullscreen: true, reset: true, interactive: true },
     // the served body's fallback (shown when the lab cannot open): never the solution's commands — they are the answers of the

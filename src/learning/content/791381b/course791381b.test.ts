@@ -163,7 +163,7 @@ describe("791381b — BGB3: «جرّب في المختبر»", () => {
       "m04-l04-p01 السؤال 25 — منع حركة الشبكة 192.168.1.0/24 → جرّب في المختبر: قائمة الوصول 20 تمنع الشبكة ⁦192.168.1.0/24⁩",
       "m04-l04-p02 السؤال 26 — تعريف OSPF في المنطقة 0 → جرّب في المختبر: OSPF للشبكة ⁦192.168.8.0/24⁩ في المنطقة 0",
       "m04-l04-p06 السؤال 30 — خادم DHCP لـ VLAN التلاميذ → جرّب في المختبر: منفذ فرعي وDHCP لـ VLAN التلاميذ",
-      "m04-l04-p08 السؤال 32 — VLAN في SW1 ومنفذ Trunk في SW2 → جرّب في المختبر: VLAN في SW1 والـ Trunk الاحتياطي في SW2",
+      "m04-l04-p08 السؤال 32 — VLAN في SW1 ومنفذ Trunk في SW2 → جرّب في المختبر: VLAN في SW1 والمنفذ بين المفتاحين",
       "m05-l04-p03 السؤال 27 — تعريف OSPF في R1 → جرّب في المختبر: عناوين منافذ الراوترين وOSPF في R1",
       "m05-l04-p04 السؤال 28 — قائمة ACL معيارية في R2 → جرّب في المختبر: قائمة ACL معيارية في R2",
       "m05-l04-p06 السؤال 30 — توجيه ثابت إلى الشركة XYZ → جرّب في المختبر: توجيه ثابت من ISP إلى الشركة XYZ",
@@ -211,9 +211,9 @@ describe("791381b — BGB3: «جرّب في المختبر»", () => {
   it("the text the browser is given (title, description, intro, goals, fallback, and the hints of a wrong check) never prints an answer of the page's own questions", () => {
     const check = JSON.parse(readFileSync(root(`api/src/data/learning-check/${CID}.json`), "utf8")) as { pages: Record<string, { activities: Record<string, { shown?: string; key?: { accept?: string[]; answer?: unknown }; feedback?: { hints?: string[] } }> }> };
     const norm = (t: unknown) => String(t ?? "").replace(/[\u2066-\u2069\u200e\u200f]/g, "").replace(/`/g, "").toLowerCase().replace(/\s+/g, " ").trim();
-    // what the exercise must say to build the network at all: the masks of its addresses, and the words VLAN 20 / Trunk of the switches
-    // it gives (the same words the page's questions ask for) — reviewed one by one (review RF1)
-    const ALLOWED = new Set(["m03-l03-p08 255.255.255.0", "m03-l03-p11 255.255.255.0", "m04-l04-p08 vlan 20", "m04-l04-p08 trunk"]);
+    // what the exercise must say to build the network at all: the masks of its addresses — reviewed one by one (review RF1; RF3 renamed
+    // the exercise of m04-l04-p08, whose title named the trunk its question asks for)
+    const ALLOWED = new Set(["m03-l03-p08 255.255.255.0", "m03-l03-p11 255.255.255.0"]);
     const leaks: string[] = [];
     for (const m of manifest.modules) {
       const served = JSON.parse(readFileSync(root(`api/src/data/learning-content/${CID}/${m.id}.json`), "utf8")) as { lessons: { pages: { id: string; blocks: Record<string, unknown>[] }[] }[] };
@@ -223,7 +223,8 @@ describe("791381b — BGB3: «جرّب في المختبر»", () => {
         const rest = norm(JSON.stringify(page.blocks.filter(b => b.simulationType !== "network-build")));
         for (const b of builds) {
           const task = (b.config as { task: { intro: string; goals: { label: string }[] } }).task;
-          // the hints come back on any wrong check, before the page's questions are answered (review RF2)
+          // the hints come back only once the page's questions are settled (review RF3: the server holds the check until then), and are
+          // still guarded: a hint is never the answer of the page (review RF2)
           const hints = check.pages[page.id]?.activities[b.id as string]?.feedback?.hints ?? [];
           const text = norm([b.title, b.description, (b.fallback as { text?: string } | undefined)?.text, task.intro, ...task.goals.map(g => g.label), ...hints].join(" | "));
           for (const e of Object.values(check.pages[page.id]?.activities ?? {})) {
@@ -240,10 +241,19 @@ describe("791381b — BGB3: «جرّب في المختبر»", () => {
   });
   it("…nor names an option of the page's multiple-choice question, nor prints what sets its right option apart (review RF2)", () => {
     const check = JSON.parse(readFileSync(root(`api/src/data/learning-check/${CID}.json`), "utf8")) as { pages: Record<string, { activities: Record<string, { key?: { kind?: string; correct?: string[] }; feedback?: { hints?: string[] } }> }> };
-    const norm = (t: unknown) => String(t ?? "").replace(/[⁦-⁩‎‏]/g, "").replace(/`/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+    const norm = (t: unknown) => String(t ?? "").replace(/[\u2066-\u2069\u200e\u200f]/g, "").replace(/`/g, "").toLowerCase().replace(/\s+/g, " ").trim();
     // the Latin / number tokens of a text: commands, addresses, port names, passwords
-    const toks = (t: unknown) => new Set(norm(t).split(/[\s,،؛:;()«»"'—–]+/).map(x => x.replace(/\.+$/, "")).filter(x => /[a-z0-9]/.test(x) && x.length >= 2));
-    const NAMES_AN_OPTION = /الإمكاني|الإجابة الصحيحة|كما في الجواب|هذا هو الخلل|\((?:أ|ب|ج|د|هـ|و)\)/;
+    // a port is one token however it is spelled (g0/1.20, gi0/1.20, gigabitethernet0/1.20 and 0/1.20 are the same port; review RF3)
+    const PORT_KIND = /^(?:gigabitethernet|fastethernet|ethernet|serial|gig|gi|fa)$/;     // «Fa 0/1», «gigabitEthernet 0/1.20»: the port is the number
+    const port = (x: string) => x.replace(/^(?:gigabitethernet|fastethernet|ethernet|serial|gig|gi|fa|g|f|e|s)(?=\d+\/)/, "");
+    const seq = (t: unknown) => norm(t).split(/[\s,،؛:;()«»"'—–]+/).map(x => port(x.replace(/\.+$/, ""))).filter(x => /[a-z0-9]/.test(x) && x.length >= 2 && !PORT_KIND.test(x));
+    const toks = (t: unknown) => new Set(seq(t));
+    // the lines of a text (a command per line), as their tokens in order; a text as one run of tokens, its lines cut by « | »
+    const lines = (t: unknown) => String(t ?? "").split(/\n+/).map(l => seq(l).join(" ")).filter(l => l.includes(" "));
+    const run = (parts: unknown[]) => " " + parts.map(p => seq(p).join(" ")).join(" | ") + " ";
+    const NAMES_AN_OPTION = /الإمكاني|الإجابة الصحيحة|كما في الجواب|هذا هو الخلل|القول|العبارة رقم|\((?:أ|ب|ج|د|هـ|و)\)/;
+    // a true / false statement is judged by a word, not by a token: the text never calls a statement right or wrong (review RF3)
+    const JUDGES_A_STATEMENT = /غير صحيح|ليست? صحيح|صحيح أنّ|خاطئ/;
     type Mc = { id: string; question?: { kind?: string; options?: { id: string; text: string }[] } };
     const leaks: string[] = [];
     for (const m of manifest.modules) {
@@ -254,18 +264,25 @@ describe("791381b — BGB3: «جرّب في المختبر»", () => {
         const rest = page.blocks.filter(b => b.simulationType !== "network-build") as Mc[];
         // what the page shows anyway (its stem, figures, prompts), without the options
         const shown = toks(JSON.stringify(rest.map(b => b.question ? { ...b, question: { ...b.question, options: undefined } } : b)));
+        const shownText = run(JSON.stringify(rest.map(b => b.question ? { ...b, question: { ...b.question, options: undefined } } : b)).split(/\\n|"/));
         for (const b of builds) {
           const task = (b.config as { task: { intro: string; goals: { label: string }[] } }).task;
           const raw = [b.title, b.description, task.intro, ...task.goals.map(g => g.label), ...(check.pages[page.id]?.activities[b.id as string]?.feedback?.hints ?? [])].join(" | ");
           const where = page.id.slice(CID.length + 1);
           if (NAMES_AN_OPTION.test(norm(raw))) leaks.push(where + " names an option: " + norm(raw).match(NAMES_AN_OPTION)![0]);
           const text = toks(raw);
+          const rawLines = run(raw.split(/\n+|\||`/));
           for (const q of rest) {
             const key = check.pages[page.id]?.activities[q.id]?.key;
+            if (key?.kind === "trueFalse" && JUDGES_A_STATEMENT.test(norm(raw))) leaks.push(where + " judges a statement: " + norm(raw).match(JUDGES_A_STATEMENT)![0]);
             if (key?.kind !== "multipleChoice" || !q.question?.options) continue;
             const right = q.question.options.filter(o => key.correct?.includes(o.id));
-            const wrong = new Set(q.question.options.filter(o => !key.correct?.includes(o.id)).flatMap(o => [...toks(o.text)]));
+            const wrongOpts = q.question.options.filter(o => !key.correct?.includes(o.id));
+            const wrong = new Set(wrongOpts.flatMap(o => [...toks(o.text)]));
             for (const o of right) for (const t of toks(o.text)) if (!wrong.has(t) && !shown.has(t) && text.has(t)) leaks.push(where + " " + t);
+            // a whole line of the right option (a command with its values) that no wrong option has (review RF3)
+            const wrongLines = new Set(wrongOpts.flatMap(o => lines(o.text)));
+            for (const o of right) for (const l of lines(o.text)) if (!wrongLines.has(l) && !shownText.includes(" " + l + " ") && rawLines.includes(" " + l + " ")) leaks.push(where + " line: " + l);
           }
         }
       }

@@ -321,6 +321,10 @@ interface ActivityBlockBase extends BlockBase {
  *  or a «صمّم الآلة» exercise (`automaton-design`, see AutomatonDesignConfig). */
 export interface SimulationBlock extends ActivityBlockBase, StudyEligibilityOptOut, ServerCheckMarker, RevealMarker {
   type: "simulation";
+  /** BGB3 Review Fix 3 (docs/enterprise-bagrut-exam-books.md §12.7) — a build-the-network exercise that follows its page's exam
+   *  question: the server judges a STUDENT's check only once every study question of the page is settled (answered right, or shown
+   *  after a wrong answer); before that it answers `waitForQuestions` with no verdict and no feedback. Teachers are always judged. */
+  afterQuestions?: true;
   /** Trusted registry key (e.g. "vlan"). Resolved by the registry to a repo component — never executed as code. */
   simulationType: string;
 }

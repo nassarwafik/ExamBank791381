@@ -1984,6 +1984,7 @@ const m01: ContentModule = {
               "simulationType": "network-build",
               "version": 1,
               "studyEligible": false,
+              "afterQuestions": true,
               "title": "جرّب في المختبر: OSPF في الراوتر R1",
               "description": "ابنِ شبكة السؤال، واكتب في R1 أمرَي network اللذين أكملتهما، ثم اضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -2519,6 +2520,7 @@ const m01: ContentModule = {
               "simulationType": "network-build",
               "version": 1,
               "studyEligible": false,
+              "afterQuestions": true,
               "title": "جرّب في المختبر: التوجيه الثابت وقائمة الوصول 30",
               "description": "ابنِ شبكة البنود «ي ب» – «ي د»: اكتب في R2 التوجيه الثابت إلى شبكة PC-2، وفي R1 قائمة الوصول 30، ثم اضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -3194,6 +3196,7 @@ const m01: ContentModule = {
               "simulationType": "network-build",
               "version": 1,
               "studyEligible": false,
+              "afterQuestions": true,
               "title": "جرّب في المختبر: Router-on-a-Stick بعد الإصلاح",
               "description": "ابنِ شبكة السؤال بالإصلاح الصحيح، ثم اضغط «تحقّق من شبكتي»: PC-1 في VLAN 10 يجب أن يصل إلى PC-2 في VLAN 20.",
               "capabilities": {
@@ -3222,7 +3225,7 @@ const m01: ContentModule = {
                     },
                     {
                       "id": "s15",
-                      "label": "R1: المنفذ الفرعي ⁦g0/0.15⁩ (بوّابة PC-1) مربوط بـ VLAN 10"
+                      "label": "R1: المنفذ الفرعي ⁦g0/0.15⁩ (بوّابة PC-1) مربوط بالـ VLAN الصحيحة"
                     },
                     {
                       "id": "s20",
@@ -3269,7 +3272,7 @@ const m01: ContentModule = {
                   },
                   {
                     "id": "s15",
-                    "label": "R1: المنفذ الفرعي ⁦g0/0.15⁩ (بوّابة PC-1) مربوط بـ VLAN 10",
+                    "label": "R1: المنفذ الفرعي ⁦g0/0.15⁩ (بوّابة PC-1) مربوط بالـ VLAN الصحيحة",
                     "weight": 1,
                     "kind": "router.subinterfaceVlan",
                     "deviceId": "r1",

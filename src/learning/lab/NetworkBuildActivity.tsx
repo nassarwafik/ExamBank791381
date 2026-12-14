@@ -21,6 +21,7 @@ import "./lab.css";
 const NetworkLabTool = lazy(() => import("../../studentTools/NetworkLabTool"));
 
 type Network = { config: Record<string, unknown>; actions: unknown[] };
+const hasDraft = (key: string): boolean => { try { return typeof localStorage !== "undefined" && localStorage.getItem(key) !== null; } catch { return false; } };
 type CheckState =
   | { kind: "idle" }
   | { kind: "pending"; stamp: string }
@@ -45,9 +46,22 @@ export default function NetworkBuildActivity({ block, commands, emit, check }: L
   const net = network && network.epoch === commands.reset ? network.net : null;
   const stamp = net ? JSON.stringify(net) : "";
   const current = state.kind !== "idle" && net && state.stamp === stamp ? state : null;
-  const result = current?.kind === "done" ? current.result : null;
+  // BGB3 RF3 — not judged: the page's question comes first. No marks, no feedback, only the request to answer it.
+  const waiting = current?.kind === "done" && current.result.waitForQuestions === true;
+  const result = current?.kind === "done" && !waiting ? current.result : null;
+  const afterQuestions = (block as { afterQuestions?: unknown }).afterQuestions === true;
+  // BGB3 RF3 — such an exercise starts FOLDED (its intro and goals describe the answer's network): the learner answers the page's
+  // question first, then opens it. Presentation only — the server is what refuses to judge it before the answer. A draft already
+  // started opens it directly.
+  const [opened, setOpened] = useState(() => !afterQuestions || hasDraft(draftKey));
 
   if (!task) return <p className="learning-lab-unavailable" role="note">تعذّر عرض هذا التمرين في هذا الإصدار.</p>;
+  if (!opened) return (
+    <div className="learning-lab learning-build" data-testid="network-build">
+      <p className="learning-lab-note" data-testid="network-build-after-questions">هذا التمرين بعد سؤال هذه الصفحة: أجب عن السؤال أوّلًا، ثم افتح التمرين وابنِ الشبكة. تُفحص شبكتك بعد أن تجيب.</p>
+      <button type="button" className="eb-button learning-lab-open-btn" onClick={() => setOpened(true)}>افتح التمرين</button>
+    </div>
+  );
 
   const empty = !net || (Array.isArray(net.config.devices) && net.config.devices.length === 0);
   const runCheck = () => {
@@ -65,7 +79,8 @@ export default function NetworkBuildActivity({ block, commands, emit, check }: L
   const statusText = !current ? ""
     : current.kind === "pending" ? "جارٍ فحص شبكتك على الخادم…"
     : current.kind === "error" ? "تعذّر التحقق من شبكتك الآن. حاول مرة أخرى بعد قليل."
-    : current.result.correct ? "✓ أحسنت — شبكتك تحقق كل الأهداف."
+    : waiting ? "أجب أوّلًا عن سؤال هذه الصفحة، ثم اضغط «تحقّق من شبكتي» مرة أخرى."
+    : current.result?.correct ? "✓ أحسنت — شبكتك تحقق كل الأهداف."
     : "✕ تحقّق " + passed + " من " + task.goals.length + " أهداف — راجع الأهداف المعلّمة ثم حاول مرة أخرى.";
   const fb = result?.feedback;
 
@@ -100,7 +115,7 @@ export default function NetworkBuildActivity({ block, commands, emit, check }: L
           <p className="learning-lab-note">ابنِ الشبكة وجرّبها بنفسك. التحقق من الشبكة متاح داخل المنصة عندما تكون الوحدة منشورة لصفك.</p>
         )}
         {check && empty && !current && <p className="learning-lab-note">ابدأ بإضافة الأجهزة وتوصيلها، ثم اضغط «تحقّق من شبكتي».</p>}
-        <p className={"learning-lab-status" + (result ? (result.correct ? " is-right" : " is-wrong") : current?.kind === "error" ? " is-error" : "")} id={baseId + "-status"} role="status" aria-live="polite">{statusText}</p>
+        <p className={"learning-lab-status" + (result ? (result.correct ? " is-right" : " is-wrong") : current?.kind === "error" ? " is-error" : waiting ? " is-waiting" : "")} id={baseId + "-status"} role="status" aria-live="polite">{statusText}</p>
         {issue && <p className="learning-lab-message" data-testid="network-build-issue">{issue}</p>}
         {fb?.message && <p className="learning-lab-message">{fb.message}</p>}
         {result && !result.correct && fb?.hints && fb.hints.length > 0 && (

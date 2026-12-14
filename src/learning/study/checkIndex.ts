@@ -23,8 +23,9 @@ import { automatonDesignKey, machineDesignKey, networkBuildKey, networkLabKey, p
 export interface CheckFeedback { correct?: string; incorrect?: string; hints?: string[]; explanation?: string }
 /** `reveal`: the block is in reveal mode (types.ts RevealMarker) — the server returns the right answer with every verdict (BGB-A1: also a
  *  «صمّم الآلة» exercise, whose right answer is the reference machine).
- *  `shown` (BGB1): a reveal shortInput's authored answer as written — the key holds it normalised, which is not the text to show. */
-export interface CheckActivity { key: StudyActivityKey; study: boolean; feedback: CheckFeedback; reveal?: true; shown?: string }
+ *  `shown` (BGB1): a reveal shortInput's authored answer as written — the key holds it normalised, which is not the text to show.
+ *  `afterQuestions` (BGB3 RF3): a build-the-network exercise judged for a student only after its page's questions (types.ts). */
+export interface CheckActivity { key: StudyActivityKey; study: boolean; feedback: CheckFeedback; reveal?: true; shown?: string; afterQuestions?: true }
 export interface CheckIndexPage { moduleId: string; activities: Record<string, CheckActivity> }
 export interface CheckIndex {
   schemaVersion: 1;
@@ -58,7 +59,7 @@ export function checkActivityOf(block: ContentBlock): CheckActivity | null {
   if (isNetworkBuildBlock(block)) {
     const sim = block as SimulationBlock;
     const key = networkBuildKey(sim);
-    return key ? { key, study: studyActivityOf(sim) !== null, feedback: labFeedbackOf((sim.config as Partial<NetworkBuildConfig> | undefined)?.feedback) } : null;
+    return key ? { key, study: studyActivityOf(sim) !== null, feedback: labFeedbackOf((sim.config as Partial<NetworkBuildConfig> | undefined)?.feedback), ...(sim.afterQuestions === true ? { afterQuestions: true as const } : {}) } : null;
   }
   if (isMachineDesignBlock(block)) {
     const sim = block as SimulationBlock;

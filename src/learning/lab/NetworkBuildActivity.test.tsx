@@ -64,6 +64,43 @@ describe("«ابنِ الشبكة» in the Reader", () => {
     expect(ui().textContent).toMatch(/تعذّر التحقق من شبكتك الآن/);
     expect(ui().querySelectorAll(".learning-lab-goal.is-wrong").length).toBe(0);
   });
+  it("an exercise after its page's question: says so, and a check before the answer shows no marks and no feedback — only «أجب أوّلًا» (review RF3)", async () => {
+    const block = { ...(BLOCK as object), afterQuestions: true } as unknown as LearningActivityProps["block"];
+    const check = vi.fn<ActivityCheck>()
+      .mockResolvedValueOnce({ correct: false, waitForQuestions: true })
+      .mockResolvedValueOnce({ correct: false, parts: { sw: true, l1: false }, feedback: { hints: ["صِل PC1 بـ SW1."] } });
+    render(<NetworkBuildActivity {...({ block, commands: { reset: 0 }, emit: vi.fn(), check } as unknown as LearningActivityProps)} />);
+    // folded: the request to answer first, no intro, no goals, no builder — until «افتح التمرين»
+    expect(screen.getByTestId("network-build-after-questions").textContent).toMatch(/أجب عن السؤال أوّلًا/);
+    expect(ui().textContent).not.toMatch(/ابنِ سويتشًا|في الشبكة سويتش SW1/);
+    expect(screen.queryByTestId("network-lab")).toBeNull();
+    await click(within(ui()).getByRole("button", { name: "افتح التمرين" }));
+    const l = await lab();
+    expect(screen.queryByTestId("network-build-after-questions")).toBeNull();
+    expect(ui().textContent).toMatch(/في الشبكة سويتش SW1/);
+    await click(within(l).getByRole("button", { name: "+ سويتش" }));
+    const btn = within(ui()).getByRole("button", { name: "تحقّق من شبكتي" });
+    await click(btn); await tick();
+    expect(ui().textContent).toMatch(/أجب أوّلًا عن سؤال هذه الصفحة/);
+    expect(ui().textContent).not.toMatch(/تحقّق 0 من 2|✕/);
+    expect(ui().querySelectorAll(".learning-lab-goal.is-right, .learning-lab-goal.is-wrong").length).toBe(0);
+    expect(ui().querySelector(".learning-lab-hints")).toBeNull();
+    await click(btn); await tick();                                         // answered meanwhile: judged
+    expect(ui().textContent).toMatch(/تحقّق 1 من 2 أهداف/);
+    expect(ui().textContent).toMatch(/صِل PC1 بـ SW1/);
+  });
+  it("an exercise after its page's question with a draft already started opens directly", async () => {
+    localStorage.setItem(networkBuildDraftKey("nb-test"), JSON.stringify({ format: "tadris-network-lab", version: 1, config: { v: 2, devices: [], links: [] }, actions: [] }));
+    const block = { ...(BLOCK as object), afterQuestions: true } as unknown as LearningActivityProps["block"];
+    render(<NetworkBuildActivity {...({ block, commands: { reset: 0 }, emit: vi.fn(), check: vi.fn() } as unknown as LearningActivityProps)} />);
+    await lab();
+    expect(screen.queryByTestId("network-build-after-questions")).toBeNull();
+  });
+  it("an exercise without the flag is never folded", async () => {
+    mount(vi.fn());
+    await lab();
+    expect(screen.queryByRole("button", { name: "افتح التمرين" })).toBeNull();
+  });
   it("explains the server's issue code", async () => {
     mount(vi.fn<ActivityCheck>().mockResolvedValue({ correct: false, parts: { sw: false, l1: false }, issue: { code: "KIND_NOT_ALLOWED" } }));
     const l = await lab();
