@@ -153,6 +153,8 @@
 
 /* 899371 P1 — a C# program panel (CodeBlockView.tsx): a bar (language · status · «نسخ الكود»), then the program with its line
    numbers in a gutter that stays in view while a long line scrolls. Only the program scrolls, never the bar. */
+/* BGB-A11Y: a cli / config / text listing's scrolling wrapper takes keyboard focus; its ring is drawn inside the rounded box. */
+.learning-reader-codewrap[tabindex]:focus-visible{ outline:2px solid var(--eb-code-type); outline-offset:-2px; }
 .learning-reader-codewrap.is-csharp{ overflow:hidden; }
 .learning-reader-code-bar{ display:flex; align-items:center; gap:var(--eb-space-2); padding-block:4px; padding-inline:var(--eb-space-3) 6px; border-block-end:1px solid var(--eb-code-line); }
 .learning-reader-code-lang{ font:600 12px/1 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing:.04em; color:var(--eb-code-type); }

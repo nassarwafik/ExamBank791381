@@ -96,6 +96,8 @@ describe("the established languages keep their markup", () => {
     const { container } = show(language, "Switch(config)# vlan 10");
     const wrap = container.querySelector(".learning-reader-codewrap") as HTMLElement;
     expect(wrap.innerHTML).toBe(`<pre class="learning-reader-code"><code dir="ltr" class="lang-${language}">Switch(config)# vlan 10</code></pre>`);
+    expect(wrap.getAttribute("role")).toBe("region");                        // BGB-A11Y: the wrapper is a focusable region (codeFocus.bgb.test.tsx)
+    expect(wrap.getAttribute("tabindex")).toBe("0");
     expect(screen.queryByRole("button", { name: "نسخ الكود" })).toBeNull();
   });
 });
