@@ -707,7 +707,10 @@ export default function LearningReader({
           <span className="learning-reader-navpos" aria-hidden="true">{position.index} / {position.total}</span>
         )}
         {/* Phase L.1 — the next page's title rides under «التالي» (normal reading); the button's name stays «التالي» and the
-            title is its description, so the control reads the same to every user and every test. */}
+            title is its description, so the control reads the same to every user and every test.
+            A11Y2 — the title is DRAWN in the button (CSS `content: attr(data-title)`), not text of it: the label a user sees as the
+            button's text is «التالي», its name (WCAG 2.5.3 label in name; axe `label-content-name-mismatch` flagged the title as
+            visible text missing from the name). The description reads the title from a hidden element beside it. */}
         <button
           type="button"
           className="eb-button learning-reader-navbtn learning-reader-navbtn-next"
@@ -718,10 +721,11 @@ export default function LearningReader({
         >
           <span className="learning-reader-navbtn-text">
             <span>التالي</span>
-            {next && !presentation && <small id="learning-reader-next-title" className="learning-reader-navbtn-sub">{next.title}</small>}
+            {next && !presentation && <small className="learning-reader-navbtn-sub" data-title={next.title} aria-hidden="true" />}
           </span>
           <IconChevronBack size={18} aria-hidden="true" />
         </button>
+        {next && !presentation && <span id="learning-reader-next-title" hidden>{next.title}</span>}
       </nav>
 
       {searchOpen && !presentation && (

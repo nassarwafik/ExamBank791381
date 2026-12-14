@@ -145,6 +145,9 @@ D1–D4 with recommendations). Each decision is recorded here so the owner can r
   - focus mode, with Escape to leave it;
   - the compact toolbar with the title block («الكتاب» + «الوحدة › الدرس») and «المزيد»;
   - «التالي» described by the next page's title;
+    - A11Y2 (2026-12-14): the title is drawn by CSS (`content: attr(data-title)`, `aria-hidden`), so the button's text is exactly its
+      name «التالي» (WCAG 2.5.3; axe `label-content-name-mismatch` flagged 47 pages of 791381b at 1440 px). The description comes
+      from a hidden element beside the button, and the page looks the same. Test: `LearningReader.nextLabel.a11y2.test.tsx`;
   - swipe handlers;
   - unit contents on unit-opener pages.
 - **New modules:**
