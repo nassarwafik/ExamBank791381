@@ -45,7 +45,9 @@ describe("every authored «ابنِ الشبكة» exercise is valid and proven 
       // 791381s m37 (owner decision 2026-11-26): seven more, a step deeper
       "m37-l01-p01-build-trunk", "m37-l01-p02-build-native", "m37-l01-p03-build-vtp", "m37-l02-p01-build-portsec", "m37-l02-p02-build-passwords", "m37-l03-p01-build-dhcp-server", "m37-l03-p02-build-dmz",
       // 791381s m38: seven more LAB-mode exercises (a three-router WAN, network-wide ACLs, static NAT, IPv6 static routing)
-      "m38-l01-p01-build-static3", "m38-l01-p02-build-ospf3", "m38-l01-p03-build-eigrp3", "m38-l02-p01-build-acl-one-network", "m38-l02-p02-build-acl-no-web", "m38-l03-p01-build-static-nat", "m38-l03-p02-build-ipv6-static"]);
+      "m38-l01-p01-build-static3", "m38-l01-p02-build-ospf3", "m38-l01-p03-build-eigrp3", "m38-l02-p01-build-acl-one-network", "m38-l02-p02-build-acl-no-web", "m38-l03-p01-build-static-nat", "m38-l03-p02-build-ipv6-static",
+      // 791381b BGB3 (docs/enterprise-bagrut-exam-books.md §11): «جرّب في المختبر» beside the exam questions (generated block ids)
+      "m01-l03-p12-b07", "m01-l03-p15-b06", "m01-l03-p17-b10"]);
     for (const b of builds) { expect(studyActivityOf(b), b.id).not.toBeNull(); expect(checkActivityOf(b)?.study, b.id).toBe(true); }
   });
   it("the empty network reaches no goal; the authored solution reaches every goal", async () => {

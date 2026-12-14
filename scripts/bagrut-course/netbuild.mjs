@@ -1,0 +1,58 @@
+// BGB3 (docs/enterprise-bagrut-exam-books.md §11) — «جرّب في المختبر»: a build-the-network exercise beside an exam question.
+//
+// The student rebuilds the exam's network in the book's network lab, at the exam's own addresses, types the commands the question asks
+// for, and «تحقّق من شبكتي» sends the network to the server, which replays it with the lab's own engine and marks every goal ✓ / ✕
+// (`simulation` / `network-build` v1, docs/enterprise-network-build-exercises.md). Goals judge behaviour, not typing: a route must
+// really be in the routing table, a ping must really arrive or really be stopped.
+//
+// These are the .mjs twins of src/learning/content/networkBuildAuthoring.ts (data only): the devices carry the builder's own ids and
+// labels (pc1 → PC1, r2 → R2), so the student's network and the authored solution name the same devices. Every solution is proven by
+// src/learning/lab/networkBuild.contract.test.ts (the empty network earns no goal, the solution reaches every goal).
+import { plain } from "./dsl.mjs";
+
+/** A device with the builder's own naming: id `sw2` → label `SW2`. */
+export const dev = (id, kind, x, y) => ({ id, kind, label: id.replace(/\d+$/, "").toUpperCase() + id.match(/\d+$/)[0], x, y });
+export const cable = (n, a, ap, b, bp) => ({ id: "l" + n, a: { deviceId: a, port: ap }, b: { deviceId: b, port: bp } });
+export const net = (devices, links) => ({ v: 2, devices, links });
+export const routerCli = (deviceId, lines) => lines.map(command => ({ type: "router.command", deviceId, command }));
+export const switchCli = (deviceId, lines) => lines.map(command => ({ type: "switch.command", deviceId, command }));
+export const ip = (deviceId, address, gateway = "", mask = "255.255.255.0") => ({ type: "host.setStatic", deviceId, adapter: "eth0", address, mask, gateway, dns: "" });
+export const ENTER = ["enable", "configure terminal"];
+/** The lines that give a router interface its address and bring it up. */
+export const iface = (name, address, mask, extra = []) => ["interface " + name, "ip address " + address + " " + mask, ...extra, "no shutdown", "exit"];
+
+// ── goals (each one is a line the student sees, then ✓ / ✕) ─────────────────────────────────────────────────────────────
+export const linkGoal = (id, label, a, b) => ({ id, label: plain(label), kind: "build.link", a, b });
+/** Plain mode: one host reaches another (by device id). */
+export const reachGoal = (id, label, source, destination, value = true) => ({ id, label: plain(label), weight: 1, kind: "reachability", source, destination, value });
+/** Lab mode: a two-way exchange from a device to an IPv4 address, through routes and ACLs. */
+export const labReach = (id, label, source, destination, value = true) => ({ id, label: plain(label), kind: "lab.reach", source, destination, value });
+/** Lab mode: the router's routing table holds the network, learned that way (S static, O OSPF, R RIP, D EIGRP). */
+export const labRoute = (id, label, deviceId, network, code) => ({ id, label: plain(label), kind: "lab.route", deviceId, network, code });
+export const check = (id, label, kind, fields) => ({ id, label: plain(label), weight: 1, kind, ...fields });
+
+/**
+ * One exercise. `lab: true` runs it in the full lab (serial links, static / OSPF routing, ACLs, NAT); without it, the plain builder
+ * (switches, VLANs, Trunk, Router-on-a-Stick, DHCP). `kinds`: the devices the builder offers. The goals are the checks' labels.
+ */
+export const BUILD = e => {
+  for (const k of ["title", "description", "intro", "fallback", "explanation"]) if (typeof e[k] !== "string" || !e[k].trim()) throw new Error("BGB3: an exercise needs its " + k);
+  if (!Array.isArray(e.checks) || e.checks.length < 2) throw new Error("BGB3: an exercise needs its goals: " + e.title);
+  if (!e.solution?.config || !Array.isArray(e.solution.actions)) throw new Error("BGB3: an exercise needs its solution network: " + e.title);
+  return {
+    type: "simulation", origin: "teacher-enrichment", simulationType: "network-build", version: 1,
+    title: plain(e.title), description: plain(e.description),
+    capabilities: { fullscreen: true, reset: true, interactive: true },
+    fallback: { text: plain(e.fallback) },
+    config: {
+      task: { intro: plain(e.intro), goals: e.checks.map(c => ({ id: c.id, label: c.label })), kinds: e.kinds, ...(e.lab ? { lab: true } : {}) },
+      checks: e.checks,
+      feedback: {
+        correctFeedback: "ممتاز! بنيت شبكة السؤال وبرمجتها بنفسك، وهي تعمل كما في الامتحان.",
+        incorrectFeedback: "شبكتك لا تحقّق كل الأهداف بعد. انظر إلى الأهداف المعلّمة بـ ✕.",
+        hints: e.hints.map(plain), explanation: plain(e.explanation),
+      },
+      solution: e.solution,
+    },
+  };
+};

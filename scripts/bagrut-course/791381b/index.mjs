@@ -11,6 +11,7 @@ import e2021 from "./e2021.mjs";
 import e2021b from "./e2021b.mjs";
 import e2020 from "./e2020.mjs";
 import e2019 from "./e2019.mjs";
+import { PROOFS as LAB2024 } from "./lab2024.mjs";
 
 export const COURSE = {
   id: "791381b",
@@ -25,3 +26,6 @@ export const COURSE = {
 };
 
 export const UNITS = [e2026, e2025, e2024, e2023, e2022, e2021, e2021b, e2020, e2019];
+
+/** BGB3 — the near-miss networks of the «جرّب في المختبر» exercises (lab*.mjs), judged by the course test with the real judge. */
+export const LAB_PROOFS = [...LAB2024];

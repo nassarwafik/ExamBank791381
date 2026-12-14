@@ -23,6 +23,11 @@ import { COURSE_STUDENT_TOOLS } from "../../../studentTools/courseTools";
 import * as apiRegistry from "../../../../api/src/lib/learning-materials-registry.js";
 // @ts-expect-error — plain ESM authoring tool; untyped on purpose.
 import { render } from "../../../../scripts/build-bagrut-course.mjs";
+// @ts-expect-error — plain ESM authoring data; untyped on purpose.
+import { LAB_PROOFS } from "../../../../scripts/bagrut-course/791381b/index.mjs";
+import type { NetworkBuildConfig, SimulationBlock } from "../types";
+import { networkBuildKey, type StudyActivityKey } from "../../study/eligibility";
+import { judgeNetworkBuild } from "../../lab/networkBuildJudge";
 
 const CID = "791381b";
 const server = apiRegistry as unknown as { listLearningModules: (c: string) => { moduleId: string; title: string; order: number }[] };
@@ -84,7 +89,7 @@ describe("791381b — the bodies", () => {
       expect(p.source.sourceId, p.id).toBe(CID);
       expect(p.source.pdfPageStart, p.id).toBeGreaterThan(0);
       for (const b of p.blocks) {
-        if (b.type === "practice" || b.type === "callout") expect(b.origin, b.id).toBe("teacher-enrichment");
+        if (b.type === "practice" || b.type === "callout" || b.type === "simulation") expect(b.origin, b.id).toBe("teacher-enrichment");   // BGB3: «جرّب في المختبر»
         else expect(b.origin, b.id).toBe("book");
       }
     }
@@ -131,6 +136,50 @@ describe("791381b — the bodies", () => {
         if (!instructions) expect(p.blocks.some(b => b.type === "practice"), p.id + " " + p.title).toBe(true);
       }
       expect(JSON.stringify(mod), mod.id).not.toMatch(/التطبيقات الغرافي|Photoshop|Illustrator|גרפיקה/);
+    }
+  });
+});
+
+// BGB3 (docs/enterprise-bagrut-exam-books.md §11): «جرّب في المختبر» — a build-the-network exercise after the answer of a question
+// whose network the student can rebuild at the exam's own addresses. Every exercise is proven by the real judge in
+// src/learning/lab/networkBuild.contract.test.ts (empty → no goal, solution → every goal); here, the place of each one, and the
+// near-miss networks: each reaches every goal but exactly the ones it should miss, so every goal tests what its label says.
+type Build = SimulationBlock & { config: NetworkBuildConfig };
+const buildsOf = (mods: ContentModule[]) => pagesOf(mods).flatMap(p => p.blocks.filter((b): b is Build => b.type === "simulation" && b.simulationType === "network-build").map(b => ({ page: p, b })));
+describe("791381b — BGB3: «جرّب في المختبر»", () => {
+  it("the exercises, by question page", async () => {
+    expect(buildsOf(await loadAll()).map(({ page, b }) => page.id.slice(CID.length + 1) + " " + page.title + " → " + b.title)).toEqual([
+      "m01-l03-p12 السؤال 26 ي أ — تعريف OSPF → جرّب في المختبر: OSPF في الراوتر R1",
+      "m01-l03-p15 السؤال 26 ي د — قائمة وصول ACL → جرّب في المختبر: التوجيه الثابت وقائمة الوصول 30",
+      "m01-l03-p17 السؤال 26 ط ز — Router-on-a-Stick → جرّب في المختبر: Router-on-a-Stick بعد الإصلاح",
+    ]);
+  });
+  it("each one comes after the question's own answer, has a unique title and a goal for every check", async () => {
+    const all = buildsOf(await loadAll());
+    expect(new Set(all.map(x => x.b.title)).size).toBe(all.length);
+    for (const { page, b } of all) {
+      expect(b.title.startsWith("جرّب في المختبر: "), b.id).toBe(true);
+      expect(b.version, b.id).toBe(1);
+      const last = page.blocks.findLastIndex(x => x.type === "practice");
+      expect(last, b.id).toBeGreaterThanOrEqual(0);
+      expect(page.blocks.indexOf(b), b.id).toBeGreaterThan(last);
+      expect(b.config.task.goals.map(g => g.id), b.id).toEqual((b.config.checks ?? []).map(c => c.id));
+    }
+  });
+  it("every near-miss network misses exactly the goals it should (the real judge)", async () => {
+    const all = buildsOf(await loadAll());
+    const proofs = LAB_PROOFS as { of: { title: string }; why: string; network: { config: unknown; actions: unknown[] }; fails: string[] }[];
+    expect(proofs.length).toBeGreaterThanOrEqual(all.length);
+    for (const { b } of all) expect(proofs.some(p => p.of.title === b.title), "a near-miss for " + b.title).toBe(true);
+    for (const p of proofs) {
+      const found = all.find(x => x.b.title === p.of.title);
+      expect(found, p.why).toBeDefined();
+      const key = networkBuildKey(found!.b) as Extract<StudyActivityKey, { kind: "network-build" }>;
+      const v = judgeNetworkBuild(key, { kind: "network-build", config: p.network.config, actions: p.network.actions });
+      expect(v.status, p.why).toBe("judged");
+      if (v.status !== "judged") continue;
+      expect(v.correct, p.why).toBe(false);
+      expect(Object.entries(v.parts).filter(([, ok]) => !ok).map(([id]) => id).sort(), p.why).toEqual([...p.fails].sort());
     }
   });
 });
