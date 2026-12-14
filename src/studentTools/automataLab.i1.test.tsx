@@ -81,10 +81,11 @@ describe("I1 — where «آلة من صورة» is", () => {
     expect(reader).not.toHaveBeenCalled();
   });
 
-  it("a book's lab that allows no finite automaton: not offered (the reading gives finite automata only)", () => {
+  // AUTO-I2 changed this on purpose: I1 read finite automata only, so such a lab did not offer it; every kind a lab opens is read now.
+  it("a book's lab that allows no finite automaton: offered too (AUTO-I2: a push-down automaton and a Turing machine are read)", () => {
     lab(answers(OK), { config: { id: "automataLab", kinds: ["PDA", "TM"] } });
     expect(screen.getByTestId("alab-files")).toBeTruthy();
-    expect(offered()).toBe(false);
+    expect(screen.getByTestId("alab-file-image")).toBeTruthy();
   });
 
   it("the teacher's book lab: a fourth action beside the file's three, and a chooser of PNG / JPEG pictures", () => {

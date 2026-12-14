@@ -185,6 +185,12 @@
 .alab-image-picture { display: block; align-self: center; max-inline-size: 100%; max-block-size: 24rem; object-fit: contain; border: 1px solid var(--eb-border); border-radius: var(--eb-r-sm); }
 .alab-image-terms, .alab-image-read { margin: 0; font-size: var(--eb-fs-14); line-height: var(--eb-lh-body); }
 .alab-image .stt-row { flex-wrap: wrap; }
+/* AUTO-I2 — «راجِع هذه أولًا»: the names of what was not read with confidence, wrapping. A name is a button where the drawing is beside
+   the panel (the studio's own target button), a plain framed name elsewhere. */
+.alab-image-marks { display: flex; flex-direction: column; gap: var(--eb-space-1); }
+.alab-image-marks .stt-label, .alab-image-marks .stt-hint { margin: 0; }
+.alab-image-marked { display: flex; flex-wrap: wrap; align-items: center; gap: var(--eb-space-1); margin: 0; font-size: var(--eb-fs-14); }
+.alab-image-mark { padding: 0 var(--eb-space-2); border: 1px solid var(--eb-border); border-radius: var(--eb-r-sm); color: var(--eb-text); }
 /* the studio: the picture has its own panel on the rail, beside the sheet — the panel's whole width, no frame of its own */
 .alab-image.is-studio { margin: 0; padding: 0; border: 0; background: transparent; }
 .alab-image.is-studio .alab-image-picture { max-block-size: none; }

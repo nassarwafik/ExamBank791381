@@ -4,6 +4,9 @@
 //   • the server's answer is UNTRUSTED: the machine in it goes through the lab's own file reader (the course's strict reader, then the
 //     lab's check — automataLabFile.ts), exactly as a file the teacher opens; the notes are plain text, a few short lines.
 // The result is a DRAFT the teacher reviews beside the picture: nothing here saves, sends or grades anything.
+// AUTO-I2 (docs/enterprise-automata-image-i2.md) — the reply may also carry the states' places (`layout`: read with the machine as a
+// file's are; places the lab refuses are left out, never the machine with them) and what to look at first (`review`: names only, each
+// checked against the draft — a state or an arrow that is not in it is not shown).
 import type { AutomatonKind, LabDraft } from "./automataLab";
 import { readLabFile } from "./automataLabFile";
 import type { LabImageReply } from "./labImageContext";
@@ -60,7 +63,10 @@ export async function prepareLabPicture(file: Blob, tools: PictureTools = browse
 }
 
 /** `again`: the same picture may be sent again (the service failed) — never after a refusal, which another press would not change. */
-export type LabImageResult = { ok: true; draft: LabDraft; notes: string[] } | { ok: false; message: string; again: boolean };
+export type LabImageResult = { ok: true; draft: LabDraft; notes: string[]; review: LabReview; placed: boolean } | { ok: false; message: string; again: boolean };
+/** AUTO-I2 — what to look at first in a draft read from a picture: states by name, arrows by their two states. */
+export type LabReview = { states: string[]; arrows: [string, string][] };
+const REVIEW_STATES_MAX = 24, REVIEW_ARROWS_MAX = 60;
 
 const isPlain = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
 const line = (v: unknown, max: number): string => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, max) : "");
@@ -77,16 +83,44 @@ export function readImageReply(reply: LabImageReply, kinds: readonly AutomatonKi
   if (reply.status !== 200) return { ok: false, message: BY_STATUS[reply.status] ?? (line(body.error, MESSAGE_CHARS) || FAILED), again: reply.status >= 500 };
   if (body.ok !== true) return { ok: false, message: line(body.message, MESSAGE_CHARS) || "لم تُقرأ آلة من هذه الصورة.", again: false };
   if (!isPlain(body.automaton)) return { ok: false, message: FAILED, again: false };
-  // the machine is read as a file is: the course's strict reader, then the lab's own check — never taken as it came
-  const read = readLabFile(JSON.stringify(body.automaton), kinds);
+  // the machine is read as a file is: the course's strict reader, then the lab's own check — never taken as it came.
+  // AUTO-I2: with the states' places when the reply has them and the lab accepts them; places it refuses never cost the machine
+  const withPlaces = isPlain(body.layout) ? readLabFile(JSON.stringify({ automaton: body.automaton, layout: body.layout }), kinds) : null;
+  const read = withPlaces?.ok ? withPlaces : readLabFile(JSON.stringify(body.automaton), kinds);
   if (!read.ok) return { ok: false, message: "ما قُرئ من الصورة ليس آلة يفتحها هذا المختبر: " + read.message, again: false };
   const notes = (Array.isArray(body.notes) ? body.notes : []).map(n => line(n, NOTE_CHARS)).filter(Boolean).slice(0, NOTES_MAX);
-  return { ok: true, draft: read.draft, notes };
+  return { ok: true, draft: read.draft, notes, review: reviewOf(body.review, read.draft), placed: !!read.draft.layout };
 }
 
-/** «3 حالات و6 انتقالات» of a draft read from a picture (finite automata only). */
+/** Whether the draft has an arrow from one state to another (any kind of machine). */
+function hasArrow(d: LabDraft, from: string, to: string): boolean {
+  if (d.kind === "PDA") return d.pda.some(r => r.from === from && r.to === to);
+  if (d.kind === "TM") return d.tm.some(r => r.from === from && r.to === to);
+  return Object.entries(d.cells).some(([key, targets]) => key.startsWith(from + "|") && targets.includes(to));
+}
+/**
+ * AUTO-I2 — what to look at first, of a reply's `review` (UNTRUSTED) or of an earlier one, for THIS draft: only states that are in it
+ * and arrows it has, each once, a bounded number. Anything else is left out — a mark never names what the teacher cannot find.
+ */
+export function reviewOf(raw: unknown, d: LabDraft): LabReview {
+  const body = isPlain(raw) ? raw : {};
+  const states: string[] = [], arrows: [string, string][] = [];
+  for (const q of Array.isArray(body.states) ? body.states : []) {
+    if (states.length >= REVIEW_STATES_MAX) break;
+    if (typeof q === "string" && d.states.includes(q) && !states.includes(q)) states.push(q);
+  }
+  for (const pair of Array.isArray(body.arrows) ? body.arrows : []) {
+    if (arrows.length >= REVIEW_ARROWS_MAX) break;
+    if (!Array.isArray(pair) || pair.length !== 2 || typeof pair[0] !== "string" || typeof pair[1] !== "string") continue;
+    const [from, to] = pair as [string, string];
+    if (d.states.includes(from) && d.states.includes(to) && hasArrow(d, from, to) && !arrows.some(a => a[0] === from && a[1] === to)) arrows.push([from, to]);
+  }
+  return { states, arrows };
+}
+
+/** «3 حالات و6 انتقالات» of a draft read from a picture. */
 export function readSummary(d: LabDraft): string {
-  const arrows = Object.values(d.cells).reduce((n, to) => n + to.length, 0);
+  const arrows = d.kind === "PDA" ? d.pda.length : d.kind === "TM" ? d.tm.length : Object.values(d.cells).reduce((n, to) => n + to.length, 0);
   const count = (n: number, one: string, two: string, few: string, many: string) => (n === 1 ? one : n === 2 ? two : n <= 10 ? n.toLocaleString("ar-EG") + " " + few : n.toLocaleString("ar-EG") + " " + many);
   return count(d.states.length, "حالة واحدة", "حالتان", "حالات", "حالة") + " و" + (arrows === 0 ? "لا انتقال" : count(arrows, "انتقال واحد", "انتقالان", "انتقالات", "انتقالًا"));
 }

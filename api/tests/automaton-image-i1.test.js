@@ -29,7 +29,8 @@ const JPEG = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 16, 0x4a, 0x46, 0x49, 0x46,
 const GIF = Buffer.from("GIF89a\u0001\u0000\u0001\u0000", "latin1");
 
 const st = (name, flags = {}) => ({ name, start: !!flags.start, accepting: !!flags.accepting, note: flags.note ?? "" });
-const arrow = (from, to, ...symbols) => ({ from, to, symbols });
+// AUTO-I2: an arrow's written labels are `labels` (a finite automaton's are its symbols)
+const arrow = (from, to, ...labels) => ({ from, to, labels });
 /** The owner's example (2026-12-11): q0 the start, q1 accepting, q2 «مصيدة». */
 const EXAMPLE = {
   diagram: "finite",
@@ -151,12 +152,13 @@ describe("I1 the machine is rebuilt from the reading", () => {
     expect(r.automaton).toEqual({ kind: "DFA", states: ["A", "B"], alphabet: ["a", "b"], start: "A", accept: ["B"], transitions: [] });
     expect(r.notes).toEqual(["لم يُقرأ أي سهم: ارسم الانتقالات في المختبر."]);
   });
-  it("not a finite automaton: a push-down automaton and a Turing machine are «not read yet», never a wrong finite machine", () => {
-    for (const [diagram, word] of [["pushdown", "أوتومات مكدّس"], ["turing", "آلة تورنغ"]]) {
+  // AUTO-I2 changed this on purpose: the two kinds were «not read yet» in I1 (KIND_NOT_READ); they are read now, as their own kind.
+  it("not a finite automaton: a push-down automaton and a Turing machine are read as THEIR kind — never as a wrong finite machine", () => {
+    for (const [diagram, kind] of [["pushdown", "PDA"], ["turing", "TM"]]) {
       const r = lib.machineFromReading({ ...EXAMPLE, diagram });
-      expect(r).toMatchObject({ ok: false, code: "KIND_NOT_READ" });
-      expect(r.message).toContain(word);
-      expect(r.automaton).toBeUndefined();
+      // the example's labels are input symbols, not moves of that kind: none becomes a transition, each is counted
+      expect(r).toMatchObject({ ok: true, automaton: { kind, states: ["q0", "q1", "q2"], transitions: [] }, counts: { arrows: 0, dropped: 5 } });
+      expect(readAutomatonConfig({ automaton: r.automaton })).not.toBeNull();
     }
     expect(lib.machineFromReading({ diagram: "none", states: [], arrows: [] })).toMatchObject({ ok: false, code: "NO_DIAGRAM" });
     expect(lib.machineFromReading({ ...EXAMPLE, diagram: "none" })).toMatchObject({ ok: false, code: "NO_DIAGRAM" });   // «none» wins over what follows it
@@ -165,7 +167,7 @@ describe("I1 the machine is rebuilt from the reading", () => {
   it("an answer that is not the shape asked for is INVALID — never read as a machine, never thrown", () => {
     const invalid = { ok: false, code: "AI_RESPONSE_INVALID" };
     for (const bad of [null, undefined, "finite", 7, [], {}, { diagram: "finite" }, { diagram: "finite", states: {}, arrows: [] }, { diagram: "finite", states: [], arrows: "x" },
-      { diagram: 1, states: [], arrows: [] }, { diagram: "regular", states: [st("A")], arrows: [] }, finite(["A"], []), finite([null], []), finite([st("A")], ["A→A"]), finite([st("A")], [{ from: "A", to: "A", symbols: "a" }])]) {
+      { diagram: 1, states: [], arrows: [] }, { diagram: "regular", states: [st("A")], arrows: [] }, finite(["A"], []), finite([null], []), finite([st("A")], ["A→A"]), finite([st("A")], [{ from: "A", to: "A", labels: "a" }]), finite([st("A")], [{ from: "A", to: "A", symbols: ["a"] }])]) {
       expect(lib.machineFromReading(bad)).toEqual(invalid);
     }
   });
@@ -178,7 +180,7 @@ describe("I1 the machine is rebuilt from the reading", () => {
     let machines = 0;
     for (let i = 0; i < 400; i++) {
       const states = Array.from({ length: rnd(30) }, () => ({ name: NAMES[rnd(NAMES.length)], start: rnd(4) === 0, accepting: rnd(3) === 0, note: NOTES[rnd(NOTES.length)] }));
-      const arrows = Array.from({ length: rnd(40) }, () => ({ from: NAMES[rnd(NAMES.length)], to: NAMES[rnd(NAMES.length)], symbols: Array.from({ length: rnd(4) }, () => SYMBOLS[rnd(SYMBOLS.length)]) }));
+      const arrows = Array.from({ length: rnd(40) }, () => ({ from: NAMES[rnd(NAMES.length)], to: NAMES[rnd(NAMES.length)], labels: Array.from({ length: rnd(4) }, () => SYMBOLS[rnd(SYMBOLS.length)]) }));
       const r = lib.machineFromReading({ diagram: "finite", states, arrows });
       if (!r.ok) { expect(["NO_DIAGRAM", "AI_RESPONSE_INVALID"]).toContain(r.code); continue; }
       machines++;
@@ -235,10 +237,10 @@ describe("I1 the route — a picture in, a draft out", () => {
     expect(r.jsonBody).toEqual({ ok: true, automaton: EXAMPLE_MACHINE, notes: [] });
     expect(calls).toHaveLength(1);
     expect(calls[0].imageBuffer.equals(PNG)).toBe(true);
-    expect(calls[0]).toMatchObject({ contentType: "image/png", schema: lib.READING_SCHEMA, schemaName: "automaton_diagram_reading", instructions: lib.READING_INSTRUCTIONS, prompt: lib.READING_PROMPT, timeoutMs: 30000 });
+    expect(calls[0]).toMatchObject({ contentType: "image/png", schema: lib.READING_SCHEMA, schemaName: "automaton_diagram_reading_v2", instructions: lib.READING_INSTRUCTIONS, prompt: lib.READING_PROMPT, timeoutMs: 30000 });
     expect(written()).toBe(false);
     // the log: counts only — no state, no symbol, no word of the picture
-    expect(logs).toEqual([{ event: "automaton.image.read", fields: { kind: "DFA", states: 3, arrows: 6, dropped: 0, notes: 0, bytes: PNG.length } }]);
+    expect(logs).toEqual([{ event: "automaton.image.read", fields: { kind: "DFA", states: 3, arrows: 6, dropped: 0, notes: 0, placed: false, marked: 0, bytes: PNG.length } }]);   // AUTO-I2: two more counts
   });
   it("the picture's type is its own bytes: a JPEG declared as PNG is sent as JPEG; a GIF, a PDF or text declared as PNG is refused (415) before any call", async () => {
     const jpeg = await ask(JPEG, { headers: { "content-type": "image/png" } });
@@ -259,12 +261,12 @@ describe("I1 the route — a picture in, a draft out", () => {
     const atLimit = await ask(Buffer.concat([PNG, Buffer.alloc(lib.IMAGE_MAX_BYTES - PNG.length)]));
     expect(atLimit.r.status).toBe(200);
   });
-  it("no finite automaton in the picture → 200 { ok: false } with why, and no machine", async () => {
+  it("no machine in the picture → 200 { ok: false } with why, and no machine (AUTO-I2: a push-down automaton is read as one)", async () => {
     const none = await ask(PNG, { reading: { diagram: "none", states: [], arrows: [] } });
     expect(none.r.status).toBe(200);
     expect(none.r.jsonBody).toEqual({ ok: false, code: "NO_DIAGRAM", message: expect.stringContaining("لم تُقرأ آلة") });
     const pda = await ask(PNG, { reading: { ...EXAMPLE, diagram: "pushdown" } });
-    expect(pda.r.jsonBody).toEqual({ ok: false, code: "KIND_NOT_READ", message: expect.stringContaining("أوتومات مكدّس") });
+    expect(pda.r.jsonBody).toMatchObject({ ok: true, automaton: { kind: "PDA", transitions: [] } });
   });
   it("the provider fails → 502, times out → 504, answers another shape → 502 — never a machine, never a 200", async () => {
     const down = await ask(PNG, { fail: Object.assign(new Error("boom"), { name: "APIError" }) });

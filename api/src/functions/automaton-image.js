@@ -11,9 +11,12 @@ const reading = require("../lib/automaton-image");
  * POST /api/automaton-image: «آلة من صورة» of the book's automata lab.
  *
  * Contract: the request body is the picture itself (PNG or JPEG bytes, at most IMAGE_MAX_BYTES) →
- *   200 { ok: true, automaton, notes }     — a finite automaton in the course's format (the lab opens it as a DRAFT to review) and
- *                                            this server's own notes on what was not read;
- *   200 { ok: false, code: "NO_DIAGRAM" | "KIND_NOT_READ", message }   — no finite automaton was read from the picture;
+ *   200 { ok: true, automaton, notes, layout?, review? }
+ *                                          — a machine in the course's format (the lab opens it as a DRAFT to review) and this server's
+ *                                            own notes on what was not read. AUTO-I2 (docs/enterprise-automata-image-i2.md): a finite
+ *                                            automaton, a push-down automaton or a Turing machine; `layout`: the drawing's grid cells of
+ *                                            every state, from their places in the picture; `review`: { states, arrows } to look at first;
+ *   200 { ok: false, code: "NO_DIAGRAM", message }                     — no machine was read from the picture;
  *   400 IMAGE_REQUIRED | 401 | 403 CAPABILITY_DENIED | 413 IMAGE_TOO_LARGE | 415 IMAGE_TYPE | 429 RATE_LIMITED |
  *   502 AI_PROVIDER_FAILED / AI_RESPONSE_INVALID | 503 | 504 AI_TIMEOUT.
  *
@@ -69,8 +72,9 @@ async function handler(request, deps = {}, obs = null) {
       return reply(502, { ok: false, code: "AI_RESPONSE_INVALID", error: "قراءة الصورة لم تُعطِ آلة سليمة؛ أعد المحاولة." });
     }
     if (!made.ok) { log("automaton.image.none", { code: made.code }); return reply(200, { ok: false, code: made.code, message: made.message }); }
-    log("automaton.image.read", { kind: made.automaton.kind, ...made.counts, notes: made.notes.length, bytes: image.length });
-    return reply(200, { ok: true, automaton: made.automaton, notes: made.notes });
+    const marked = made.review ? made.review.states.length + made.review.arrows.length : 0;
+    log("automaton.image.read", { kind: made.automaton.kind, ...made.counts, notes: made.notes.length, placed: !!made.layout, marked, bytes: image.length });
+    return reply(200, { ok: true, automaton: made.automaton, notes: made.notes, ...(made.layout ? { layout: made.layout } : {}), ...(made.review ? { review: made.review } : {}) });
   } catch (e) {
     log("automaton.image.unavailable", { reason: e && e.code ? String(e.code) : "error" });
     return reply(503, { ok: false, code: "AUTOMATON_IMAGE_UNAVAILABLE", error: "تعذّرت قراءة الصورة الآن. أعد المحاولة بعد قليل." });
