@@ -24,6 +24,8 @@ export type LearningCourse = {
   title: string;
   /** Product-facing title used on the overview, e.g. "كتاب 791381 — شبكات الاتصال". */
   productTitle: string;
+  /** BK1 — the book's number on its card («كتاب …») when it is not its id (owner decision 2026-12-14: 9899271 reads 899271). */
+  code?: string;
   /** Curriculum subject, e.g. "أنظمة محوسبة". */
   subject: string;
   /** Target grades, e.g. "الصف العاشر / الحادي عشر". */
@@ -288,7 +290,7 @@ export const LEARNING_COURSES: LearningCourse[] = [
    */
   {
     id: "899271b",
-    title: "899271 حلول امتحانات بجروت",
+    title: "899271 حلول امتحانات بجروت الموديلات الحسابية",
     productTitle: "حلول امتحانات بجروت 899271 — علم الحاسوب (الأتمتة)",
     subject: "علم الحاسوب",
     grades: "الصف الحادي عشر / الثاني عشر",
@@ -312,7 +314,9 @@ export const LEARNING_COURSES: LearningCourse[] = [
    */
   {
     id: "9899271",
-    title: "9899271 امتحانات بجروت مبنى المعطيات",
+    // BK1 (owner 2026-12-14): the card reads «كتاب 899271» — the exam's own number; the id stays 9899271 (stored progress keys on it)
+    code: "899271",
+    title: "899271 حلول امتحانات بجروت مبنى المعطيات",
     productTitle: "حلول امتحانات بجروت 899271 — مبنى المعطيات (C#)",
     subject: "علم الحاسوب",
     grades: "الصف الحادي عشر / الثاني عشر",

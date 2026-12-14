@@ -1249,8 +1249,6 @@ const m08: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
-              "studyEligible": false,
-              "afterQuestions": true,
               "title": "جرّب في المختبر: إصلاح الخطّ بين SW1 وSW2",
               "description": "ابنِ شبكة السؤال كما في المخرَج، ثم أصلح الخلل كما في جوابك، واضغط «تحقّق من شبكتي»: PC0 يجب أن يصل إلى PC5.",
               "capabilities": {
@@ -1540,16 +1538,7 @@ const m08: ContentModule = {
                     }
                   ]
                 }
-              },
-              "afterPages": [
-                "791381b-m08-l03-p01",
-                "791381b-m08-l03-p02",
-                "791381b-m08-l03-p03",
-                "791381b-m08-l03-p04",
-                "791381b-m08-l03-p05",
-                "791381b-m08-l03-p06",
-                "791381b-m08-l03-p07"
-              ]
+              }
             }
           ]
         },
@@ -2128,8 +2117,6 @@ const m08: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
-              "studyEligible": false,
-              "afterQuestions": true,
               "title": "جرّب في المختبر: Port Security في المفتاح SW2",
               "description": "ابنِ المفتاح SW2 وحواسيبه، واكتب أوامر السؤال على المنفذ ⁦f0/2⁩، ثم أرسل من PC2 وانظر ماذا يحدث، واضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -2384,8 +2371,7 @@ const m08: ContentModule = {
                     }
                   ]
                 }
-              },
-              "afterPages": []
+              }
             }
           ]
         },
@@ -2467,8 +2453,6 @@ const m08: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
-              "studyEligible": false,
-              "afterQuestions": true,
               "title": "جرّب في المختبر: قائمة الوصول ALLOW-HTTP",
               "description": "ابنِ الشبكة، واكتب في R1 سطرَي القائمة من المخرَج، ثم اضغط «تحقّق من شبكتي»: من يصل إلى خادم الـ WEB؟",
               "capabilities": {
@@ -2770,10 +2754,7 @@ const m08: ContentModule = {
                     }
                   ]
                 }
-              },
-              "afterPages": [
-                "791381b-m08-l04-p01"
-              ]
+              }
             }
           ]
         },
@@ -2943,8 +2924,6 @@ const m08: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
-              "studyEligible": false,
-              "afterQuestions": true,
               "title": "جرّب في المختبر: عنوان الإدارة وكلمات المرور في SW1",
               "description": "اكتب في SW1 سلسلة الأوامر من السؤال، ثم اضغط «تحقّق من شبكتي»: أيّ كلمة تُطلب بعد enable، وأيّها في Telnet؟",
               "capabilities": {
@@ -3187,12 +3166,7 @@ const m08: ContentModule = {
                     }
                   ]
                 }
-              },
-              "afterPages": [
-                "791381b-m08-l04-p01",
-                "791381b-m08-l04-p02",
-                "791381b-m08-l04-p03"
-              ]
+              }
             }
           ]
         }

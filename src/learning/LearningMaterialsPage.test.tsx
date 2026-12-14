@@ -47,7 +47,7 @@ describe("Learning Materials — Phase 1 library", () => {
     expect(screen.getByText(/كتب ومواد تعليمية تفاعلية/)).toBeTruthy();
     // the real course card, driven by catalog metadata (no hardcoded course-specific JSX)
     const card = screen.getByRole("article", { name: course.title });
-    expect(within(card).getByText("كتاب " + course.id)).toBeTruthy();          // "كتاب 791381"
+    expect(within(card).getByText("كتاب " + (course.code ?? course.id))).toBeTruthy();          // "كتاب 791381"
     expect(within(card).getByRole("heading", { level: 3, name: course.title })).toBeTruthy();
     expect(within(card).getByText(course.subject)).toBeTruthy();
     expect(within(card).getByText(course.grades)).toBeTruthy();

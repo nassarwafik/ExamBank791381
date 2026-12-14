@@ -1455,8 +1455,6 @@ const m02: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
-              "studyEligible": false,
-              "afterQuestions": true,
               "title": "جرّب في المختبر: VLAN 10 وVLAN 20 في مفتاحين",
               "description": "ابنِ مفتاحين، وفي كل مفتاح VLAN 10 وVLAN 20، ثم اضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -1879,10 +1877,7 @@ const m02: ContentModule = {
                     }
                   ]
                 }
-              },
-              "afterPages": [
-                "791381b-m02-l03-p01"
-              ]
+              }
             }
           ]
         },
@@ -2255,8 +2250,6 @@ const m02: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
-              "studyEligible": false,
-              "afterQuestions": true,
               "title": "جرّب في المختبر: القائمة 60 تمنع PC2",
               "description": "ابنِ شبكة البنود «و» – «ح»، واكتب في R1 (هو Router0) سطرَي القائمة 60 اللذين أكملتهما، ثم اضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -2670,16 +2663,7 @@ const m02: ContentModule = {
                     }
                   ]
                 }
-              },
-              "afterPages": [
-                "791381b-m02-l03-p01",
-                "791381b-m02-l03-p02",
-                "791381b-m02-l03-p03",
-                "791381b-m02-l03-p04",
-                "791381b-m02-l03-p05",
-                "791381b-m02-l03-p06",
-                "791381b-m02-l03-p07"
-              ]
+              }
             }
           ]
         },
@@ -2928,8 +2912,6 @@ const m02: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
-              "studyEligible": false,
-              "afterQuestions": true,
               "title": "جرّب في المختبر: توجيه ثابت إلى شبكة PC1",
               "description": "ابنِ جزءًا من شبكة السؤال، واكتب في R1 (هو Router0) التوجيه الثابت إلى شبكة PC1 بمنفذ الخروج، ثم اضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -3214,19 +3196,7 @@ const m02: ContentModule = {
                     }
                   ]
                 }
-              },
-              "afterPages": [
-                "791381b-m02-l03-p01",
-                "791381b-m02-l03-p02",
-                "791381b-m02-l03-p03",
-                "791381b-m02-l03-p04",
-                "791381b-m02-l03-p05",
-                "791381b-m02-l03-p06",
-                "791381b-m02-l03-p07",
-                "791381b-m02-l03-p08",
-                "791381b-m02-l03-p09",
-                "791381b-m02-l03-p10"
-              ]
+              }
             }
           ]
         },
@@ -3314,8 +3284,6 @@ const m02: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
-              "studyEligible": false,
-              "afterQuestions": true,
               "title": "جرّب في المختبر: Router0 ينشر شبكاته في OSPF",
               "description": "ابنِ شبكة السؤال، واكتب في R1 (هو Router0) أوامر المجموعة التي اخترتها، ثم اضغط «تحقّق من شبكتي»: هل تعلّم الراوتر المجاور شبكاته الثلاث؟",
               "capabilities": {
@@ -3690,20 +3658,7 @@ const m02: ContentModule = {
                     }
                   ]
                 }
-              },
-              "afterPages": [
-                "791381b-m02-l03-p01",
-                "791381b-m02-l03-p02",
-                "791381b-m02-l03-p03",
-                "791381b-m02-l03-p04",
-                "791381b-m02-l03-p05",
-                "791381b-m02-l03-p06",
-                "791381b-m02-l03-p07",
-                "791381b-m02-l03-p08",
-                "791381b-m02-l03-p09",
-                "791381b-m02-l03-p10",
-                "791381b-m02-l03-p11"
-              ]
+              }
             }
           ]
         },

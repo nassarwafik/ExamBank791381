@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import SectionHeader from "../ui/SectionHeader";
 import EmptyState from "../ui/EmptyState";
 import { IconBook } from "../icons";
+import { findLearningCourse } from "../learning/catalog";
 
 /** One released course as GET /api/student-learning-materials returns it (published modules only). */
 export type StudentLearningCourse = { courseId: string; title: string; modules: { moduleId: string; title: string; order: number }[]; /** T11 — the teacher's book tools (absent ⇒ built-in) */ studentTools?: unknown;
@@ -87,7 +88,7 @@ export default function StudentLearningMaterials({ token, onOpen, onCoursesChang
                     <span className="eb-sp-learning-cover" aria-hidden="true"><IconBook size={28} /></span>
                     <div className="eb-sp-learning-text">
                       <h3 id={headingId} className="eb-sp-learning-title">{course.title}</h3>
-                      <p className="eb-sp-learning-meta">كتاب {course.courseId}</p>
+                      <p className="eb-sp-learning-meta">كتاب {findLearningCourse(course.courseId)?.code ?? course.courseId}</p>
                     </div>
                   </div>
                   <p className="eb-sp-learning-count">الوحدات المتاحة الآن: <strong>{modules.length}</strong></p>

@@ -1645,8 +1645,6 @@ const m04: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
-              "studyEligible": false,
-              "afterQuestions": true,
               "title": "جرّب في المختبر: قائمة الوصول 20 تمنع الشبكة ⁦192.168.1.0/24⁩",
               "description": "ابنِ شبكة صغيرة حول R1، واكتب فيه الأمر الذي أكملته في السؤال، ثم اضغط «تحقّق من شبكتي»: الشبكة ⁦192.168.1.0/24⁩ يجب أن تُمنع من الوصول إلى شبكة PC3، والشبكات الأخرى تصل إليها.",
               "capabilities": {
@@ -2032,8 +2030,7 @@ const m04: ContentModule = {
                     }
                   ]
                 }
-              },
-              "afterPages": []
+              }
             }
           ]
         },
@@ -2086,8 +2083,6 @@ const m04: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
-              "studyEligible": false,
-              "afterQuestions": true,
               "title": "جرّب في المختبر: تعريف OSPF في المنطقة 0",
               "description": "ابنِ راوترين، واكتب في R1 أمرَي الإجابة التي اخترتها، ثم اضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -2467,10 +2462,7 @@ const m04: ContentModule = {
                     }
                   ]
                 }
-              },
-              "afterPages": [
-                "791381b-m04-l04-p01"
-              ]
+              }
             }
           ]
         },
@@ -2827,8 +2819,6 @@ const m04: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
-              "studyEligible": false,
-              "afterQuestions": true,
               "title": "جرّب في المختبر: منفذ فرعي وDHCP لـ VLAN التلاميذ",
               "description": "ابنِ شبكة المدرسة، واكتب في R1 المنفذ الفرعي للتلاميذ (السؤال 29) ومجمّع DHCP لهم (السؤال 30)، ثم اضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -3205,15 +3195,7 @@ const m04: ContentModule = {
                     }
                   ]
                 }
-              },
-              "afterPages": [
-                "791381b-m04-l04-p01",
-                "791381b-m04-l04-p02",
-                "791381b-m04-l04-p03",
-                "791381b-m04-l04-p04",
-                "791381b-m04-l04-p05",
-                "791381b-m04-l04-p08"
-              ]
+              }
             }
           ]
         },
@@ -3507,8 +3489,6 @@ const m04: ContentModule = {
               "origin": "teacher-enrichment",
               "simulationType": "network-build",
               "version": 1,
-              "studyEligible": false,
-              "afterQuestions": true,
               "title": "جرّب في المختبر: VLAN في SW1 والمنفذ بين المفتاحين",
               "description": "ابنِ شبكة المدرسة بمفاتيحها الثلاثة، واكتب في SW1 قاعدة الـ VLAN (البند أ) وفي SW2 المنفذ الاحتياطي نحو SW3 (البند ب)، ثم اضغط «تحقّق من شبكتي».",
               "capabilities": {
@@ -4005,16 +3985,7 @@ const m04: ContentModule = {
                     }
                   ]
                 }
-              },
-              "afterPages": [
-                "791381b-m04-l04-p01",
-                "791381b-m04-l04-p02",
-                "791381b-m04-l04-p03",
-                "791381b-m04-l04-p04",
-                "791381b-m04-l04-p05",
-                "791381b-m04-l04-p06",
-                "791381b-m04-l04-p07"
-              ]
+              }
             }
           ]
         }

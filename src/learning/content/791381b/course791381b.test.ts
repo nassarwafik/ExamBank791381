@@ -198,17 +198,19 @@ describe("791381b — BGB3: «جرّب في المختبر»", () => {
       expect(b.config.task.goals.map(g => g.id), b.id).toEqual((b.config.checks ?? []).map(c => c.id));
     }
   });
-  it("checked by the server, never counted in Study Strength (review RF1: the owner decides whether they count, §12.5)", async () => {
+  it("checked by the server and counted in Study Strength (owner decision 2026-12-14, §12.10; before it: never counted, RF1)", async () => {
     const all = buildsOf(await loadAll());
     const check = JSON.parse(readFileSync(root(`api/src/data/learning-check/${CID}.json`), "utf8")) as { pages: Record<string, { activities: Record<string, { study?: boolean }> }> };
     const study = readFileSync(root(`api/src/data/learning-study/${CID}.json`), "utf8");
     for (const { page, b } of all) {
-      expect(b.studyEligible, b.id).toBe(false);
-      expect(check.pages[page.id]?.activities?.[b.id]?.study, b.id).toBe(false);      // checked: in the check index, not a study one
-      expect(study.includes('"' + b.id + '"'), b.id).toBe(false);
+      expect(b.studyEligible, b.id).toBeUndefined();
+      expect(check.pages[page.id]?.activities?.[b.id]?.study, b.id).toBe(true);       // checked, and a study activity
+      expect(study.includes('"' + b.id + '"'), b.id).toBe(true);
+      expect(b.afterQuestions, b.id).toBeUndefined();                                  // judged at once (owner decision 2026-12-14)
+      expect(b.afterPages, b.id).toBeUndefined();
     }
   });
-  it("the text the browser is given before answering never prints an answer of its exam; the hints and the explanation only those of the pages it waits for", () => {
+  it("the text the browser is given before answering never prints an answer of its exam; the hints never answer the exercise's own page", () => {
     const check = JSON.parse(readFileSync(root(`api/src/data/learning-check/${CID}.json`), "utf8")) as { pages: Record<string, { activities: Record<string, { shown?: string; key?: { kind?: string; accept?: string[]; answer?: unknown }; feedback?: { hints?: string[]; explanation?: string } }> }> };
     const norm = (t: unknown) => String(t ?? "").replace(/[\u2066-\u2069\u200e\u200f]/g, "").replace(/`/g, "").toLowerCase().replace(/\s+/g, " ").trim();
     // reviewed one by one (review RF1 … RF5): what an exercise must say to build its network, though it spells an answer of its exam
@@ -227,15 +229,13 @@ describe("791381b — BGB3: «جرّب في المختبر»", () => {
       // the book's text, not the exam's; review RF4 — a teacher note that named the answer made the answer look «printed by the exam»)
       const printed = norm(JSON.stringify(pages.flatMap(p => p.blocks).filter(b => b.simulationType !== "network-build" && b.type !== "callout")));
       for (const page of pages) for (const b of page.blocks.filter(x => x.simulationType === "network-build")) {
-        // the pages the server waits for: its own, the earlier pages of its lesson (review RF4) and those it names (`waitAlso`, RF5)
-        const waited = new Set([page.id, ...((b.afterPages as string[] | undefined) ?? [])]);
         const e = check.pages[page.id]?.activities[b.id as string];
         const task = (b.config as { task: { intro: string; goals: { label: string }[] } }).task;
         // before any answer: the whole exam (review RF5 — the 2019 hints gave a question of another section, the 2023 Q30 ones one two
         // pages on: the gate stopped at the lesson, and so did this guard)
         const before = norm([b.title, b.description, (b.fallback as { text?: string } | undefined)?.text, task.intro, ...task.goals.map(g => g.label)].join(" | "));
-        // after a check: every page it does not wait for; and the hints never answer its own page (review RF2)
-        const after = norm([...(e?.feedback?.hints ?? []), e?.feedback?.explanation].join(" | "));
+        // after a check: the hints never answer its own page (review RF2). The owner chose (2026-12-14, §12.10) to judge a check at once,
+        // without waiting for the exam's questions, knowing the hints and the explanation may give an answer of another page of the exam.
         const hints = norm((e?.feedback?.hints ?? []).join(" | "));
         for (const q of pages) for (const [qid, a0] of Object.entries(check.pages[q.id]?.activities ?? {})) {
           if (a0.key?.kind === "network-build") continue;
@@ -243,7 +243,6 @@ describe("791381b — BGB3: «جرّب في المختبر»", () => {
             if (a.length < 4 || printed.includes(a)) continue;                       // shown by the exam itself
             const at = page.id.slice(CID.length + 1);
             if (before.includes(a) && !ALLOWED.has(at + " " + a)) leaks.push(at + " before answering: " + qid + " «" + a + "»");
-            if (!waited.has(q.id) && after.includes(a)) leaks.push(at + " after a check, not waited: " + qid + " «" + a + "»");
             if (q === page && hints.includes(a)) leaks.push(at + " a hint: " + qid + " «" + a + "»");
           }
         }

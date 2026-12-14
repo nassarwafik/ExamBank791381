@@ -37,7 +37,7 @@ const answer = (config: unknown, actions: unknown[] = []) => ({ kind: "network-b
 const EMPTY = { v: 2, devices: [], links: [] };
 
 describe("every authored «ابنِ الشبكة» exercise is valid and proven by the real judge", () => {
-  it("the exercises of 791381 (m29, m30), 791381s (m37, m38) and the Bagrut book 791381b (BGB3), all checked on the server; the 791381 / 791381s ones are study activities (owner decision 2026-11-26), the 791381b ones are not counted (§12.5)", async () => {
+  it("the exercises of 791381 (m29, m30), 791381s (m37, m38) and the Bagrut book 791381b (BGB3), all checked on the server; all of them study activities (791381 / 791381s: owner decision 2026-11-26; 791381b: owner decision 2026-12-14, §12.10)", async () => {
     const builds = await allBuilds();
     expect(builds.map(b => b.id)).toEqual(["m29-l01-p01-build-lan", "m29-l01-p02-build-vlan", "m29-l02-p01-build-router", "m29-l02-p02-build-roas", "m29-l03-p01-build-dhcp", "m29-l03-p02-build-wifi", "m29-l03-p03-build-web",
       // 791381 m30 (owner decision 2026-11-26): eight LAB-mode exercises (WAN, routing, ACL, NAT, IPv6)
@@ -54,10 +54,9 @@ describe("every authored «ابنِ الشبكة» exercise is valid and proven 
       "m07-l04-p01-b04", "m07-l04-p03-b04", "m07-l04-p04-b07", "m07-l04-p06-b04", "m08-l03-p08-b06", "m08-l04-p01-b08", "m08-l04-p02-b05",
       "m08-l04-p04-b05", "m09-l03-p16-b04", "m09-l03-p19-b04", "m09-l04-p01-b08", "m09-l04-p03-b05", "m09-l04-p04-b07"]);
     for (const b of builds) {
-      const counted = !/^m0\d-l\d\d-p\d\d-b\d\d$/.test(b.id);                           // the 791381b ids are generated: mNN-lNN-pNN-bNN
       expect(checkActivityOf(b), b.id).not.toBeNull();
-      if (counted) { expect(studyActivityOf(b), b.id).not.toBeNull(); expect(checkActivityOf(b)?.study, b.id).toBe(true); }
-      else { expect(studyActivityOf(b), b.id).toBeNull(); expect(checkActivityOf(b)?.study, b.id).toBe(false); }
+      expect(studyActivityOf(b), b.id).not.toBeNull();
+      expect(checkActivityOf(b)?.study, b.id).toBe(true);
     }
   });
   it("the empty network reaches no goal; the authored solution reaches every goal", async () => {

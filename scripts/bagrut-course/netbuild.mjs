@@ -54,17 +54,10 @@ export const BUILD = e => {
   const checks = e.checks.map(c => ({ ...c, id: goalIds[c.id] }));
   return Object.defineProperty({
     type: "simulation", origin: "teacher-enrichment", simulationType: "network-build", version: 1,
-    // checked by the server, never counted (review RF1): as study activities inside the nine modules they would raise each module's
-    // eligible count, and a student who already finished a module would lose points without doing anything. Counting them (in the
-    // modules, or as a separate module like «ابنِ الشبكة») is the owner's product decision (§12.5).
-    studyEligible: false,
-    // the exercise follows its page's exam question and would give it away (its hints, its explanation, a network that passes):
-    // the server judges a student's check only after the page's questions are answered (review RF3, §12.7) — and those of the
-    // earlier pages of its lesson, which the course builder lists as `afterPages` (review RF4, §12.8)
-    afterQuestions: true,
-    // Review Fix 5 — a later page or another lesson of the same exam whose answer its hints must give (never served: the builder
-    // resolves it into `afterPages`, §12.9)
-    ...(e.waitAlso ? { _waitAlso: e.waitAlso } : {}),
+    // Owner decisions 2026-12-14 (§12.10): the 34 exercises COUNT in Study Strength (they are study activities of their modules — the
+    // owner chose it knowing a module's eligible count grows), and a student's check is judged at once, never waiting for the exam's
+    // questions (the RF3–RF5 gate `afterQuestions` / `afterPages` is no longer set; the server and the reader still honour it if set).
+    // `waitAlso` is kept as authored and unused.
     title: plain(e.title), description: plain(e.description),
     capabilities: { fullscreen: true, reset: true, interactive: true },
     // the served body's fallback (shown when the lab cannot open): never the solution's commands — they are the answers of the

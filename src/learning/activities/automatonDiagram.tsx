@@ -5,13 +5,21 @@ import { firstBaseline, KIND_TEXT, LINE_H, MIN_SCALE, type Placed, type Scene } 
 // The VIEW of the state diagram (the layout is automatonScene.ts), shared by «تتبّع الآلة خطوة بخطوة» (AUTO-A1) and «صمّم الآلة»
 // (AUTO-A3): a machine the learner builds is drawn exactly like the machines of the lessons. No state, no effects.
 
-function Label({ pl, className, rtl }: { pl: Placed; className: string; rtl?: boolean }) {
+/** A PDA move «ادفع a,⏊/SAA» in right-to-left text: its operation word is Arabic, the move after the LAST space is left-to-right (it
+ *  holds no space). That part is its own isolated left-to-right run, so a «/» or «⏊» at its end stays at its end: «اسحب c,A/» was
+ *  drawn «/c,A اسحب». The text itself is unchanged (no invisible characters). */
+function Move({ line }: { line: string }) {
+  const at = line.lastIndexOf(" ");
+  return <><tspan>{line.slice(0, at + 1)}</tspan><tspan direction="ltr" unicodeBidi="isolate">{line.slice(at + 1)}</tspan></>;
+}
+
+function Label({ pl, className, rtl, move }: { pl: Placed; className: string; rtl?: boolean; move?: boolean }) {
   const y = firstBaseline(pl);
   // text-anchor follows the text's direction: in right-to-left text «start» is the RIGHT edge, so a side anchor is mirrored
   const anchor = rtl && pl.anchor !== "middle" ? (pl.anchor === "start" ? "end" : "start") : pl.anchor;
   return (
     <text className={className} x={pl.at.x} y={y} textAnchor={anchor} direction={rtl ? "rtl" : "ltr"}>
-      {pl.lines.map((l, i) => <tspan key={i} x={pl.at.x} dy={i === 0 ? 0 : LINE_H}>{l}</tspan>)}
+      {pl.lines.map((l, i) => <tspan key={i} x={pl.at.x} dy={i === 0 ? 0 : LINE_H}>{move ? <Move line={l} /> : l}</tspan>)}
     </text>
   );
 }
@@ -46,7 +54,7 @@ export function Diagram({ machine, scene, step, ids, live = true, hit = false, c
             <g key={e.key} className={"learning-automaton-arrow" + (used ? " is-used" : "")} data-edge={hit ? e.key : undefined} style={hit ? { cursor: "pointer" } : undefined}>
               {hit && <path d={d} fill="none" stroke="transparent" strokeWidth={16} pointerEvents="stroke" />}
               <path d={d} className={"learning-automaton-edge" + (used ? " is-used" : "")} markerEnd={`url(#${ids}-${used ? "u" : "a"})`} />
-              <Label pl={label} className="learning-automaton-label" rtl={machine.kind === "PDA"} />
+              <Label pl={label} className="learning-automaton-label" rtl={machine.kind === "PDA"} move={machine.kind === "PDA"} />
             </g>
           );
         })}
