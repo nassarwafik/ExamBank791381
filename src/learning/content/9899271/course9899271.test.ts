@@ -47,9 +47,11 @@ const isProgram = (b: ContentBlock): b is Code => b.type === "code" && b.origin 
 // the exams in display order: module, title, batch, the last question number of its chapter 1 (its questions are 1..n)
 const EXAMS: [string, string, string, number][] = [
   ["m03", "بجروت موعد بديل صيف 2026", "b1", 3], ["m02", "بجروت موعد بديل صيف 2025", "b1", 3], ["m01", "بجروت صيف 2024", "b1", 5],
+  ["m04", "امتحان تجريبي 1", "b2", 3], ["m05", "امتحان تجريبي 2", "b2", 3], ["m06", "امتحان تجريبي 3", "b2", 3],
+  ["m07", "امتحان تجريبي 4", "b2", 3], ["m08", "امتحان تجريبي 5", "b2", 3], ["m09", "امتحان تجريبي 6", "b2", 3], ["m10", "امتحان تجريبي 7", "b2", 3],
 ];
-const MOCKS: string[] = [];
-const ASSUMPTIONS = 4;
+const MOCKS: string[] = ["m04", "m05", "m06", "m07", "m08", "m09", "m10"];
+const ASSUMPTIONS = 8;
 
 describe("9899271 — identity and registration", () => {
   it("is a catalog course with its card: the owner's name for it", () => {

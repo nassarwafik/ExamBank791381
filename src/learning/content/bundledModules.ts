@@ -254,6 +254,13 @@ export const COURSE_MODULE_LOADERS: Record<string, Record<string, ModuleLoader>>
     "9899271-m03": () => import("./9899271/modules/m03"),
     "9899271-m02": () => import("./9899271/modules/m02"),
     "9899271-m01": () => import("./9899271/modules/m01"),
+    "9899271-m04": () => import("./9899271/modules/m04"),
+    "9899271-m05": () => import("./9899271/modules/m05"),
+    "9899271-m06": () => import("./9899271/modules/m06"),
+    "9899271-m07": () => import("./9899271/modules/m07"),
+    "9899271-m08": () => import("./9899271/modules/m08"),
+    "9899271-m09": () => import("./9899271/modules/m09"),
+    "9899271-m10": () => import("./9899271/modules/m10"),
   },
   // END 9899271
 };

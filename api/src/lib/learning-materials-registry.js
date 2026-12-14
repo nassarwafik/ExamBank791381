@@ -324,7 +324,14 @@ const COURSES = [
     modules: [
       { moduleId: "9899271-m03", title: "بجروت موعد بديل صيف 2026", order: 1 },
       { moduleId: "9899271-m02", title: "بجروت موعد بديل صيف 2025", order: 2 },
-      { moduleId: "9899271-m01", title: "بجروت صيف 2024", order: 3 }
+      { moduleId: "9899271-m01", title: "بجروت صيف 2024", order: 3 },
+      { moduleId: "9899271-m04", title: "امتحان تجريبي 1", order: 4 },
+      { moduleId: "9899271-m05", title: "امتحان تجريبي 2", order: 5 },
+      { moduleId: "9899271-m06", title: "امتحان تجريبي 3", order: 6 },
+      { moduleId: "9899271-m07", title: "امتحان تجريبي 4", order: 7 },
+      { moduleId: "9899271-m08", title: "امتحان تجريبي 5", order: 8 },
+      { moduleId: "9899271-m09", title: "امتحان تجريبي 6", order: 9 },
+      { moduleId: "9899271-m10", title: "امتحان تجريبي 7", order: 10 }
     ]
   },
   // END 9899271
