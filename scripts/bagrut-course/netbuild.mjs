@@ -48,6 +48,7 @@ export const BUILD = e => {
   // the served goal ids are opaque, g1 … gN (review RF4: an id such as `blocked`, `errdis` or `trunk` sat in the public JSON and spelled
   // the verdict its neutral label hides); the authored ids stay the source's names, mapped by `goalIds` (not enumerable, never served)
   // for the near-miss proofs
+  if (e.waitAlso !== undefined && (!Array.isArray(e.waitAlso) || !e.waitAlso.every(r => typeof r === "string"))) throw new Error("BGB3: waitAlso lists pages: " + e.title);
   const goalIds = Object.fromEntries(e.checks.map((c, i) => [c.id, "g" + (i + 1)]));
   if (Object.keys(goalIds).length !== e.checks.length) throw new Error("BGB3: two goals share an id: " + e.title);
   const checks = e.checks.map(c => ({ ...c, id: goalIds[c.id] }));
@@ -61,6 +62,9 @@ export const BUILD = e => {
     // the server judges a student's check only after the page's questions are answered (review RF3, §12.7) — and those of the
     // earlier pages of its lesson, which the course builder lists as `afterPages` (review RF4, §12.8)
     afterQuestions: true,
+    // Review Fix 5 — a later page or another lesson of the same exam whose answer its hints must give (never served: the builder
+    // resolves it into `afterPages`, §12.9)
+    ...(e.waitAlso ? { _waitAlso: e.waitAlso } : {}),
     title: plain(e.title), description: plain(e.description),
     capabilities: { fullscreen: true, reset: true, interactive: true },
     // the served body's fallback (shown when the lab cannot open): never the solution's commands — they are the answers of the

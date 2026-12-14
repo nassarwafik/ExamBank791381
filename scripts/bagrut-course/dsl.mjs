@@ -73,9 +73,17 @@ export const INPUT = (prompt, answer, why, accept = []) => {
 /**
  * BGB3 Review Fix 4 — a note FOR THE TEACHER about the answer above it (a misprint, what is accepted, the answer decided). It names the
  * answer, so it is never a callout on the page (visible before the student answers): the generator appends it to the worked solution
- * of the nearest practice block before it on the same page, which the server sends only after an answer (§12.8).
+ * of the nearest practice block before it on the same page — or of the one whose prompt starts with `to` (Review Fix 5) — which the
+ * server sends only after an answer to that block (§12.8, §12.9).
  */
-export const TEACHER = md => ({ _teacher: dedent(md) });
+export const TEACHER = (md, to) => {
+  // Review Fix 5 — a note about one answer of a question with several is aimed at that answer: `to` is the start of its prompt (a
+  // note placed after the last blank, about the first, was shown with the last one's solution: answering it first gave the first away)
+  if (to !== undefined && (typeof to !== "string" || !to.trim())) throw new Error("BGB: TEACHER aims at an answer by the start of its prompt");
+  return { _teacher: [{ md: dedent(md), ...(to !== undefined ? { to: plain(to) } : {}) }] };
+};
+/** Review Fix 5 — several notes at one place in the page (one block number), each aimed at its answer: [[to, md], …]. */
+export const TEACHERS = (...notes) => ({ _teacher: notes.map(([to, md]) => TEACHER(md, to)._teacher[0]) });
 /** A note of the solver beside the exam (never the exam's words): a «tip» callout. */
 export const NOTE = (title, md) => enr({ type: "callout", kind: "tip", title: plain(title), spans: spans(md) });
 

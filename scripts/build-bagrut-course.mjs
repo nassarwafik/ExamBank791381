@@ -57,12 +57,20 @@ export function buildCourse({ COURSE, UNITS }) {
           // The authored block is never changed: the one that takes a note is copied along its path to the explanation (a block may
           // hold a function, e.g. a language's membership test, which a deep clone refuses).
           const merged = [...p.blocks];
+          // Review Fix 5 — a note aimed at an answer (`to`, the start of its prompt) joins that answer, before or after it on the page
           merged.forEach((b, bi) => {
             if (!b || b._teacher === undefined) return;
-            const at = merged.slice(0, bi).findLastIndex(x => x && x.type === "practice");
-            if (at < 0) throw new Error("a teacher note follows no practice block: " + p.title);
-            const q = merged[at].question, fb = q.feedback;
-            merged[at] = { ...merged[at], question: { ...q, feedback: { ...fb, explanation: fb.explanation + "\n\nملاحظة للمعلم: " + plain(b._teacher) } } };
+            for (const note of b._teacher) {
+              let at;
+              if (note.to !== undefined) {
+                const hits = merged.flatMap((x, xi) => (x && x.type === "practice" && x.question.prompt.startsWith(note.to) ? [xi] : []));
+                if (hits.length !== 1) throw new Error("a teacher note aims at " + hits.length + " answers («" + note.to + "»): " + p.title);
+                at = hits[0];
+              } else at = merged.slice(0, bi).findLastIndex(x => x && x.type === "practice");
+              if (at < 0) throw new Error("a teacher note follows no practice block: " + p.title);
+              const q = merged[at].question, fb = q.feedback;
+              merged[at] = { ...merged[at], question: { ...q, feedback: { ...fb, explanation: fb.explanation + "\n\nملاحظة للمعلم: " + plain(note.md) } } };
+            }
           });
           const blocks = merged.map(b => (b && b._teacher !== undefined ? null : b)).map((b, bi) => {
             if (b === null) return null;
@@ -75,7 +83,17 @@ export function buildCourse({ COURSE, UNITS }) {
             }
             // BGB3 Review Fix 4 — an exercise that follows the exam's questions waits for EVERY earlier page of its lesson too (one part
             // of the exam): its hints, explanation and judge may answer a question of an earlier page (§12.8)
-            if (b.afterQuestions === true) return clean({ id, ...b, afterPages: l.pages.slice(0, pi).map((_, k) => COURSE.id + "-" + lid + "-p" + pad(k + 1)) });
+            // Review Fix 5 — and the later pages or other lessons of the same exam it names (`waitAlso`: "p08", "l03-p12"), when its hints
+            // must give an answer of theirs to let a weak student finish (§12.9)
+            if (b.afterQuestions === true) {
+              const also = (b._waitAlso ?? []).map(ref => {
+                const m = /^(?:l(\d{2})-)?p(\d{2})$/.exec(ref);
+                const li2 = m ? (m[1] ? Number(m[1]) - 1 : li) : -1, pi2 = m ? Number(m[2]) - 1 : -1;
+                if (!u.lessons[li2]?.pages[pi2] || (li2 === li && pi2 <= pi)) throw new Error("an exercise waits for a page that is not a later or other page of its exam: " + ref + " in " + p.title);
+                return COURSE.id + "-" + mid + "-l" + pad(li2 + 1) + "-p" + pad(pi2 + 1);
+              });
+              return clean({ id, ...b, afterPages: [...l.pages.slice(0, pi).map((_, k) => COURSE.id + "-" + lid + "-p" + pad(k + 1)), ...also] });
+            }
             return clean({ id, ...b });
           }).filter(b => b !== null);
           return {

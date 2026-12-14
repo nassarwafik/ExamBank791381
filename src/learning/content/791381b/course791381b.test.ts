@@ -208,40 +208,43 @@ describe("791381b — BGB3: «جرّب في المختبر»", () => {
       expect(study.includes('"' + b.id + '"'), b.id).toBe(false);
     }
   });
-  it("the text the browser is given (title, description, intro, goals, fallback, and the hints of a wrong check) never prints an answer of the questions it waits for (its page's and the earlier pages' of its lesson)", () => {
-    const check = JSON.parse(readFileSync(root(`api/src/data/learning-check/${CID}.json`), "utf8")) as { pages: Record<string, { activities: Record<string, { shown?: string; key?: { accept?: string[]; answer?: unknown }; feedback?: { hints?: string[] } }> }> };
+  it("the text the browser is given before answering never prints an answer of its exam; the hints and the explanation only those of the pages it waits for", () => {
+    const check = JSON.parse(readFileSync(root(`api/src/data/learning-check/${CID}.json`), "utf8")) as { pages: Record<string, { activities: Record<string, { shown?: string; key?: { kind?: string; accept?: string[]; answer?: unknown }; feedback?: { hints?: string[]; explanation?: string } }> }> };
     const norm = (t: unknown) => String(t ?? "").replace(/[\u2066-\u2069\u200e\u200f]/g, "").replace(/`/g, "").toLowerCase().replace(/\s+/g, " ").trim();
-    // what the exercise must say to build the network at all: the masks of its addresses — reviewed one by one (review RF1; RF3 renamed
-    // the exercise of m04-l04-p08, whose title named the trunk its question asks for)
-    // RF4 added the masks of the earlier pages' questions that the exercises of the same network print to build it: each one is the
-    // mask of a prefix the exam's own figure prints (/24, /16), and the exercise needs it for a PC or a port the question did not ask
-    const ALLOWED = new Set(["m03-l03-p08 255.255.255.0", "m03-l03-p11 255.255.255.0", "m03-l03-p12 255.255.255.0",
-      "m05-l04-p03 255.255.0.0", "m05-l04-p03 255.255.255.0", "m05-l04-p04 255.255.0.0", "m05-l04-p04 255.255.255.0", "m05-l04-p06 255.255.255.0"]);
+    // reviewed one by one (review RF1 … RF5): what an exercise must say to build its network, though it spells an answer of its exam
+    const ALLOWED = new Set([
+      // 2023 Q30 creates VLAN 20 on SW1 (its teachers' PC): «VLAN 20» is the exam's own number (dot1Q 20, `vlan 10` printed); the answer
+      // of 32 أ is the command `vlan 20` — the token is the same
+      "m04-l04-p06 vlan 20",
+      // 2022 Q30's lab-only «world» network 8.8.8.0/24 (no port of السؤال 26): its mask is the same text as an answer of 26
+      "m05-l04-p06 255.255.255.0",
+    ]);
     const leaks: string[] = [];
     for (const m of manifest.modules) {
       const served = JSON.parse(readFileSync(root(`api/src/data/learning-content/${CID}/${m.id}.json`), "utf8")) as { lessons: { pages: { id: string; blocks: Record<string, unknown>[] }[] }[] };
-      for (const page of served.lessons.flatMap(l => l.pages)) {
-        const builds = page.blocks.filter(b => b.simulationType === "network-build");
-        if (!builds.length) continue;
-        // the pages the exercise waits for: its own and the earlier pages of its lesson (review RF4 — an exercise printed the answer of
-        // the question one page before it; the server now holds the check until those pages are answered, and the text is guarded too)
-        const lesson = served.lessons.find(l => l.pages.includes(page))!;
-        const waited = lesson.pages.slice(0, lesson.pages.indexOf(page) + 1);
-        // what the exam itself prints on those pages: not the exercises, and not the solver's callouts (a callout is the book's text, not
-        // the exam's; review RF4 — a teacher note that named the answer made the answer look «printed by the exam»)
-        const rest = norm(JSON.stringify(waited.flatMap(p => p.blocks).filter(b => b.simulationType !== "network-build" && b.type !== "callout")));
-        for (const b of builds) {
-          const task = (b.config as { task: { intro: string; goals: { label: string }[] } }).task;
-          const hints = check.pages[page.id]?.activities[b.id as string]?.feedback?.hints ?? [];
-          const shownFirst = norm([b.title, b.description, (b.fallback as { text?: string } | undefined)?.text, task.intro, ...task.goals.map(g => g.label)].join(" | "));
-          for (const q of waited) {
-            // a hint comes back only once every waited page is settled; it is still never an answer of its own page (review RF2)
-            const text = q === page ? shownFirst + " | " + norm(hints.join(" | ")) : shownFirst;
-            for (const e of Object.values(check.pages[q.id]?.activities ?? {})) for (const a of [e.shown, ...(e.key?.accept ?? []), typeof e.key?.answer === "string" ? e.key.answer : null].map(norm)) {
-              if (a.length < 4 || rest.includes(a) || !text.includes(a)) continue;           // shown by the pages themselves: the exam gives it
-              const id = page.id.slice(CID.length + 1) + " " + a;
-              if (!ALLOWED.has(id)) leaks.push(id);
-            }
+      const pages = served.lessons.flatMap(l => l.pages);
+      // what the exam itself prints anywhere in this exam (one module): not the exercises, and not the solver's callouts (a callout is
+      // the book's text, not the exam's; review RF4 — a teacher note that named the answer made the answer look «printed by the exam»)
+      const printed = norm(JSON.stringify(pages.flatMap(p => p.blocks).filter(b => b.simulationType !== "network-build" && b.type !== "callout")));
+      for (const page of pages) for (const b of page.blocks.filter(x => x.simulationType === "network-build")) {
+        // the pages the server waits for: its own, the earlier pages of its lesson (review RF4) and those it names (`waitAlso`, RF5)
+        const waited = new Set([page.id, ...((b.afterPages as string[] | undefined) ?? [])]);
+        const e = check.pages[page.id]?.activities[b.id as string];
+        const task = (b.config as { task: { intro: string; goals: { label: string }[] } }).task;
+        // before any answer: the whole exam (review RF5 — the 2019 hints gave a question of another section, the 2023 Q30 ones one two
+        // pages on: the gate stopped at the lesson, and so did this guard)
+        const before = norm([b.title, b.description, (b.fallback as { text?: string } | undefined)?.text, task.intro, ...task.goals.map(g => g.label)].join(" | "));
+        // after a check: every page it does not wait for; and the hints never answer its own page (review RF2)
+        const after = norm([...(e?.feedback?.hints ?? []), e?.feedback?.explanation].join(" | "));
+        const hints = norm((e?.feedback?.hints ?? []).join(" | "));
+        for (const q of pages) for (const [qid, a0] of Object.entries(check.pages[q.id]?.activities ?? {})) {
+          if (a0.key?.kind === "network-build") continue;
+          for (const a of [a0.shown, ...(a0.key?.accept ?? []), typeof a0.key?.answer === "string" ? a0.key.answer : null].map(norm)) {
+            if (a.length < 4 || printed.includes(a)) continue;                       // shown by the exam itself
+            const at = page.id.slice(CID.length + 1);
+            if (before.includes(a) && !ALLOWED.has(at + " " + a)) leaks.push(at + " before answering: " + qid + " «" + a + "»");
+            if (!waited.has(q.id) && after.includes(a)) leaks.push(at + " after a check, not waited: " + qid + " «" + a + "»");
+            if (q === page && hints.includes(a)) leaks.push(at + " a hint: " + qid + " «" + a + "»");
           }
         }
       }
@@ -308,7 +311,27 @@ describe("791381b — BGB3: «جرّب في المختبر»", () => {
       expect(/الإجابة المعتمدة/.test(served), m.id).toBe(false);
     }
     notes = (check.match(/ملاحظة للمعلم: /g) ?? []).length;
-    expect(notes).toBe(22);
+    expect(notes).toBe(25);
+  });
+  it("each teacher note joins the answer it is about (review RF5 — a note on the last blank, about the first, gave the first away)", () => {
+    const check = JSON.parse(readFileSync(root(`api/src/data/learning-check/${CID}.json`), "utf8")) as { pages: Record<string, { activities: Record<string, { feedback?: { explanation?: string } }> }> };
+    const withNote = Object.values(check.pages).flatMap(p => Object.entries(p.activities)).filter(([, a]) => /ملاحظة للمعلم: /.test(a.feedback?.explanation ?? "")).map(([id]) => id).sort();
+    expect(withNote).toEqual([
+      "m01-l02-p04-b01", "m02-l03-p08-b04", "m02-l03-p11-b04", "m03-l02-p18-b03", "m03-l03-p11-b07", "m03-l03-p11-b11", "m03-l03-p13-b03",
+      "m04-l02-p05-b02", "m04-l03-p07-b03", "m04-l03-p07-b04", "m04-l03-p08-b05", "m04-l04-p01-b05", "m04-l04-p02-b01", "m05-l03-p08-b01",
+      "m05-l04-p03-b06", "m05-l04-p03-b07", "m05-l04-p04-b12", "m05-l04-p07-b01", "m06-l03-p11-b04", "m06-l03-p16-b01", "m07-l03-p01-b04",
+      "m07-l03-p16-b01", "m08-l02-p07-b03", "m08-l04-p03-b04", "m09-l03-p01-b02",
+    ]);
+  });
+  it("the block ids stay where they were: a dropped note keeps its number, so no recorded answer moves (review RF5)", async () => {
+    const all = buildsOf(await loadAll());
+    expect(all.map(x => x.b.id).sort()).toEqual([
+      "m01-l03-p12-b07", "m01-l03-p15-b06", "m01-l03-p17-b10", "m02-l03-p02-b05", "m02-l03-p08-b06", "m02-l03-p11-b06", "m02-l03-p12-b06",
+      "m03-l03-p08-b09", "m03-l03-p11-b13", "m03-l03-p12-b08", "m04-l04-p01-b07", "m04-l04-p02-b03", "m04-l04-p06-b08", "m04-l04-p08-b14",
+      "m05-l04-p03-b12", "m05-l04-p04-b14", "m05-l04-p06-b07", "m06-l03-p11-b07", "m06-l03-p22-b04", "m06-l03-p24-b05", "m06-l04-p01-b06",
+      "m07-l04-p01-b04", "m07-l04-p03-b04", "m07-l04-p04-b07", "m07-l04-p06-b04", "m08-l03-p08-b06", "m08-l04-p01-b08", "m08-l04-p02-b05",
+      "m08-l04-p04-b05", "m09-l03-p16-b04", "m09-l03-p19-b04", "m09-l04-p01-b08", "m09-l04-p03-b05", "m09-l04-p04-b07",
+    ]);
   });
   it("every near-miss network misses exactly the goals it should (the real judge)", async () => {
     const all = buildsOf(await loadAll());

@@ -8,6 +8,7 @@
 //   • a teacher is always judged (preview); an exercise without the flag (book 791381, m29) is unchanged.
 // Review Fix 4 (§12.8): an exercise may also answer a question of an EARLIER page of its lesson (2024 «ي ب» on the page of «ي د»,
 // 2023 Q29 on the page of Q30…), so it waits for every earlier page of its lesson too (`afterPages`), and says how many are open.
+// Review Fix 5 (§12.9): and for the later pages or other sections of its exam whose answers its hints or explanation must give.
 // Over the REAL generated indexes of «791381 حلول امتحانات بجروت» and the in-memory container.
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
@@ -15,6 +16,7 @@ import { handler } from "../src/functions/learning-study.js";
 import { createMemoryContainer } from "./fixtures/memory-container.js";
 import { studyDocName } from "../src/lib/learning-study.js";
 import { DHCP } from "../../scripts/bagrut-course/791381b/lab2026.mjs";
+import { STUDENTS_DHCP } from "../../scripts/bagrut-course/791381b/lab2023.mjs";
 
 const C = "791381b";
 const readJson = p => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
@@ -27,9 +29,9 @@ const EMPTY = { kind: "network-build", config: { v: 2, devices: [], links: [] },
 const SOLVED = { kind: "network-build", config: DHCP.config.solution.config, actions: DHCP.config.solution.actions };
 
 const USR = id => "platform/users/" + id + ".json", CLS = id => "platform/classes/" + id + ".json";
-const seed = () => createMemoryContainer({
+const seed = (modules = ["791381b-m03"]) => createMemoryContainer({
   [USR("u1")]: { userId: "u1", role: "student", active: true, archived: false, authVersion: 1, classId: "cA", displayName: "علي", code: "S1" },
-  [CLS("cA")]: { classId: "cA", name: "صف", active: true, status: "active", studentIds: [], learningMaterials: [{ courseId: C, visibleModuleIds: ["791381b-m03"] }] },
+  [CLS("cA")]: { classId: "cA", name: "صف", active: true, status: "active", studentIds: [], learningMaterials: [{ courseId: C, visibleModuleIds: modules }] },
 });
 const studentDeps = ctx => ({ requireBuilderAuth: () => ({ ok: false, response: { status: 401, jsonBody: { ok: false } } }), requireStudentAuth: () => ({ ok: true, user: { sub: "u1", sv: 1, role: "student" } }), container: ctx.container, getContainer: () => ctx.container });
 const teacherDeps = ctx => ({ requireBuilderAuth: () => ({ ok: true, user: { sub: "teacher-1" } }), container: ctx.container, getContainer: () => ctx.container });
@@ -59,14 +61,22 @@ describe("the generated indexes", () => {
     // RF4: each waits for every EARLIER page of its lesson too, and the pages it waits for hold at least one study question (an
     // exercise with nothing to wait for would be judged at once)
     const content = Object.fromEntries(["01", "02", "03", "04", "05", "06", "07", "08", "09"].flatMap(n => readJson(`../src/data/learning-content/791381b/791381b-m${n}.json`).lessons.map(l => [l.id, l.pages.map(p => p.id)])));
+    const named = {};
     for (const [pageId, page] of Object.entries(CHECKS.pages)) for (const [id, a] of Object.entries(page.activities)) {
       if (a.key.kind !== "network-build") continue;
       const lesson = Object.values(content).find(pages => pages.includes(pageId));
-      expect(a.afterPages ?? [], id).toEqual(lesson.slice(0, lesson.indexOf(pageId)));
+      const earlier = lesson.slice(0, lesson.indexOf(pageId));
+      expect((a.afterPages ?? []).slice(0, earlier.length), id).toEqual(earlier);
+      // RF5: and the later pages or other lessons of its exam it names (`waitAlso`) — never its own page, never another exam
+      const also = (a.afterPages ?? []).slice(earlier.length);
+      for (const p of also) expect(p.slice(0, "791381b-m00".length) === pageId.slice(0, "791381b-m00".length) && p !== pageId && !earlier.includes(p), id + " " + p).toBe(true);
+      if (also.length) named[id] = also;
       const waited = [pageId, ...(a.afterPages ?? [])].flatMap(p => Object.keys(STUDY.pages[p]?.activities ?? {}));
       expect(waited.length, id).toBeGreaterThan(0);
       expect(STUDY.pages[pageId] && Object.keys(STUDY.pages[pageId].activities).length, id + " has its own questions").toBeGreaterThan(0);
     }
+    // RF5: 2023 Q30's hints give the mode of 32 ب (two pages on); 2019 7 أ's explanation the word missing in 2 هـ (another section)
+    expect(named).toEqual({ "m04-l04-p06-b08": ["791381b-m04-l04-p08"], "m09-l04-p01-b08": ["791381b-m09-l02-p10"] });
     expect(EARLIER.length).toBeGreaterThan(0);
     const old = readJson("../src/data/learning-check/791381.json");
     for (const a of Object.values(old.pages).flatMap(p => Object.values(p.activities)).filter(a => a.key.kind === "network-build")) expect(a.afterQuestions).toBeUndefined();
@@ -141,6 +151,28 @@ describe("the earlier pages of the lesson (review RF4)", () => {
     const ctx = seed();
     const r = await attempt(studentDeps(ctx), EX, EMPTY);
     expect(r.jsonBody.openQuestions).toBe(QUESTIONS.length + EARLIER.length);
+  });
+});
+
+describe("a later page of the exam it names (review RF5)", () => {
+  // صيف 2023 السؤال 30: the hints give the mode of SW1's port to the router — the answer of 32 ب, two pages on
+  const P30 = "791381b-m04-l04-p06", EX30 = "m04-l04-p06-b08", P32 = "791381b-m04-l04-p08";
+  const SOLVED30 = { kind: "network-build", config: STUDENTS_DHCP.config.solution.config, actions: STUDENTS_DHCP.config.solution.actions };
+  const waited = CHECKS.pages[P30].activities[EX30].afterPages;
+  const before = [P30, ...waited.filter(p => p !== P32)].flatMap(p => Object.keys(STUDY.pages[p]?.activities ?? {}));
+  const later = Object.keys(STUDY.pages[P32].activities);
+  it("every page before it settled, 32 still open: waiting, with 32's questions counted; then judged", async () => {
+    expect(waited).toContain(P32);
+    expect(later.length).toBeGreaterThan(0);
+    const ctx = seed(["791381b-m04"]);
+    for (const q of before) await attempt(studentDeps(ctx), q, wrongFor(q));
+    const r = await attempt(studentDeps(ctx), EX30, SOLVED30);
+    expect(r.jsonBody).toMatchObject({ waitForQuestions: true, openQuestions: later.length, correct: false, persisted: false });
+    expect(r.jsonBody.feedback).toBeUndefined();
+    for (const q of later) await attempt(studentDeps(ctx), q, wrongFor(q));
+    const judged = await attempt(studentDeps(ctx), EX30, SOLVED30);
+    expect(judged.jsonBody).toMatchObject({ correct: true });
+    expect(judged.jsonBody.waitForQuestions).toBeUndefined();
   });
 });
 

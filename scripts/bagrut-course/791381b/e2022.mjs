@@ -3,7 +3,7 @@
 // The exam's words, drawings and listings are transcribed from the owner's PDF «791381 - 2022.pdf» (origin "book"); every answer and
 // worked solution was written for this book (origin "teacher-enrichment") and is marked «حل مقترح» until the owner approves it. This
 // sitting has three chapters (1–12, 13–24, 25–32) and no specialisation chapter, so there is nothing of «التطبيقات الغرافية» to leave out.
-import { STEM, FIG, LISTING, MC, TF, INPUT, NOTE, Q, TABLE, TEACHER } from "../dsl.mjs";
+import { STEM, FIG, LISTING, MC, TF, INPUT, NOTE, Q, TABLE, TEACHER, TEACHERS } from "../dsl.mjs";
 import { ADDR_OSPF, ACL_R2, XYZ_ROUTE } from "./lab2022.mjs";
 
 const TOPO2 = "طوبولوجيا رقم 2. الراوتر R1: المنفذ Fa0/0 بالعنوان 172.16.1.254/16 موصول بالمنفذ Fa0/1 للمفتاح Switch-S1، والمنفذ Gig6/0 بالعنوان 192.168.23.1 موصول بالمنفذ Gig7/0 للراوتر R2 بالعنوان 192.168.23.2، والشبكة بينهما Network: 192.168.23.0/24. في المفتاح Switch-S1: المنفذ Fa0/3 موصول بالحاسوب PC1 بالعنوان 172.16.1.1/16، والمنفذ Fa0/2 بالحاسوب PC2 بالعنوان 172.16.1.2/16، والشبكة Network: 172.16.1.0/16. الراوتر R2: المنفذ Fa0/0 بالعنوان 192.168.1.254/24 موصول بالمنفذ Fa0/1 للمفتاح Switch-S2. في المفتاح Switch-S2: المنفذ Fa0/2 موصول بالحاسوب PC3 بالعنوان 192.168.1.2/24، والمنفذ Fa0/3 بالحاسوب PC4 بالعنوان 192.168.1.1/24، والشبكة Network: 192.168.1.0/24.";
@@ -417,7 +417,9 @@ export default {
           INPUT("(5) قناع الفحص (wildcard) لهذه الشبكة:", "0.0.0.255", `
             القناع لـ \`/24\` هو 255.255.255.0، وعكسه — الـ wildcard — هو 0.0.0.255.
             الأمر الكامل: network 192.168.23.0 0.0.0.255 area 0.`),
-          TEACHER("رقم العملية في (1) اختياري؛ يُقبل هنا ospf 1 حتى ospf 10 وospf 100، وأيّ رقم آخر بين 1 و65535 صحيح أيضًا. في (2) يُقبل 172.16.1.0 كما كُتب في رسم الامتحان."),
+          TEACHERS(
+            ["(1) ", "رقم العملية اختياري؛ يُقبل هنا ospf 1 حتى ospf 10 وospf 100، وأيّ رقم آخر بين 1 و65535 صحيح أيضًا."],
+            ["(2) ", "يُقبل هنا 172.16.1.0 كما كُتب في رسم الامتحان."]),
           ADDR_OSPF,
         ]),
         Q("السؤال 28 — قائمة ACL معيارية في R2", 14, [
