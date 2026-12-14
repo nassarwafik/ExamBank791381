@@ -5,6 +5,7 @@
 // old structure (owner decision D2): three chapters, seven questions, five items «أ–هـ» per question of which four are answered —
 // here every item is included. This exam has no «التطبيقات الغرافية» chapter (D1), so nothing is left out.
 import { STEM, FIG, LISTING, TABLE, MC, INPUT, NOTE, Q } from "../dsl.mjs";
+import { TRUNK, PORTSEC, ACL_HTTP, PASSWORDS } from "./lab2020.mjs";
 
 export default {
   n: 8,
@@ -315,6 +316,7 @@ export default {
             الخط بين المفتاحين يجب أن يكون trunk في الطرفين لكي يحمل أكثر من VLAN واحد. في SW1 المنفذ Fa0/1 هو trunk، لكن في SW2 المنفذ Fa0/1 هو access (في VLAN 1 كافتراض)، فإطارات VLAN 10 لا تمرّ.
             الحل: تعريف Fa0/1 في SW2 كـ trunk.
             الإمكانية 1: الواجهات في SW2 كلّها access أصلًا — هذا هو الخلل. الإمكانية 3: خط access في الطرفين يحمل VLAN واحدًا فقط (VLAN 1)، وليس VLAN 10. الإمكانية 4: Fa0/3 موصول بحاسوب، ولا علاقة له بالخط بين المفتاحين.`, { numbered: true }),
+          TRUNK,
         ]),
         Q("السؤال 5 ب — التحكّم بالراوتر عن بُعد بشكل مشفّر", 12, [
           MC("أيّ بروتوكول من البروتوكولات التالية يمكّن من التحكُّم بالراوتر عن بُعد بشكل مُشفَّر؟", ["FTP", "Telnet", "HTTP", "SSH"], 3, `
@@ -443,6 +445,7 @@ export default {
             على الواجهة مسموح عنوان MAC واحد فقط (maximum 1)، وهو aaaa.bbbb.cccc. عنوان المصدر 1111.2222.3333 غير مسموح، فهذا خرق أمني (violation).
             لم يُكتب أمر switchport port-security violation، إذن يعمل الافتراض: shutdown. المفتاح لا يمرّر الإطار، ويغلق الواجهة (حالة err-disabled) حتى يعيد المدير تشغيلها.
             الإمكانية 4 (لا يمرّر والواجهة تبقى فعّالة) تصف الحالتين protect وrestrict، وهما ليستا الافتراض.`, { numbered: true }),
+          PORTSEC,
         ]),
         Q("السؤال 7 ب — قائمة الوصول ALLOW-HTTP", 18, [
           STEM("**السؤال 7 ب.** (الطوبولوجيا في البند «أ».) تمعّن في المُخرَج (output) التالي:"),
@@ -461,6 +464,7 @@ export default {
             السطر 10 يسمح (permit) بـ TCP من المصدر 10.10.10.0 مع wildcard 0.0.0.255 — أي كل الشبكة 10.10.10.0/24 — إلى الخادم host 10.10.30.100 في المنفذ www، وهو المنفذ 80 لـ HTTP.
             الشبكة 10.10.10.0/24 هي VLAN 10: PC1 وPC2 وPC3.
             السطر 20 يمنع كل شيء آخر، ومنه حواسيب VLAN 20 التي عناوينها 10.10.20.x. إذن الإجابة: للحواسيب التابعة لـ VLAN 10.`, { numbered: true }),
+          ACL_HTTP,
         ]),
         Q("السؤال 7 ج — قائمة الوصول 101 لخادم DNS", 19, [
           STEM("**السؤال 7 ج.** معطى أنّ مدير الشبكة عرّف قائمة الوصول (ACL) 101 في الراوتر R1، بحيث تُمكّن المعطيات التي مصدرها خادم الـ DNS (الموجود في العنوان 8.8.8.8) من الوصول إلى الشبكة المحلّيّة. أكمل الأمر الذي ينفّذ المطلوب:"),
@@ -496,6 +500,7 @@ export default {
             الارتباط بـ Telnet يمرّ عبر خطوط vty. في الأوامر: line vty 0 15 ثم password class ثم login.
             إذن عند الارتباط بـ Telnet يطلب المفتاح كلمة المرور class.
             (password هي كلمة خط console — الارتباط المحلّي بالكابل، وcisco تُطلب لاحقًا فقط إذا كتب المدير enable.)`, { numbered: true }),
+          PASSWORDS,
         ]),
       ],
     },

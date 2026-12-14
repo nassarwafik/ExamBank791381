@@ -5,6 +5,7 @@
 // structure (owner decision D2): three chapters of questions with items «أ» – «و», one page per item. This sitting has no chapter of the
 // graphics specialisation, so nothing is left out (D1).
 import { STEM, FIG, LISTING, MC, INPUT, NOTE, TABLE, Q } from "../dsl.mjs";
+import { PC29, IP_ROUTE, PORT_SECURITY, PASSWORDS } from "./lab2021b.mjs";
 
 const N = { numbered: true };
 
@@ -423,6 +424,7 @@ export default {
             عناوين الشبكة: من 192.168.10.24 حتى 192.168.10.31.
             24 عنوان الشبكة و31 عنوان البثّ، فلا يُعطيان لجهاز — هذا يُسقط 2.
             العنوان الأوّل الممكن 192.168.10.25 للحاسوب، والأخير الممكن 192.168.10.30 للبوّابة: الإمكانية 1.`, N),
+          PC29,
         ]),
         Q("السؤال 7 ب — show cdp neighbors في الراوتر R3", 19, [
           STEM("تمعَّن في الرسم التوضيحيّ التالي:"),
@@ -454,6 +456,7 @@ export default {
             الشبكة الهدف 172.16.10.32، والقناع 255.255.255.240 = \`/28\`، والعنوان التالي 200.20.20.1.
             إذن كل رزمة إلى الشبكة 172.16.10.32/28 تُرسل إلى 200.20.20.1.
             الإمكانيتان 1 و3 قلبتا الهدف والعنوان التالي، والإمكانية 2 كتبت شبكة أخرى: 172.16.10.0.`, N),
+          IP_ROUTE,
         ]),
         Q("السؤال 7 د — port security في المفتاح SW2", 21, [
           STEM("البنود «د» – «و» تتطرّق إلى الرسم التوضيحيّ التالي. تمعَّن في طوبولوجيا الشبكة التالية:"),
@@ -476,6 +479,7 @@ export default {
             إطار من العنوان 1111.2222.3333 هو خرق للأمان (violation)، فلا يمرّ.
             لم يُعرَّف نوع الردّ على الخرق، فيعمل الافتراض shutdown: المفتاح يغلق المنفذ (err-disabled) حتى يفتحه المدير.
             إذن: الإطار لا يُنقل، والواجهة تُغلق.`, N),
+          PORT_SECURITY,
         ]),
         Q("السؤال 7 هـ — كلمة المرور بعد enable", 22, [
           STEM("البندان «هـ» – «و» يتطرّقان إلى سلسلة الأوامر التالية. في ما يلي سلسلة الأوامر التي عُرِّفت على المفتاح SW1:"),
@@ -507,6 +511,7 @@ export default {
             الاتصال من بعيد، بـ Telnet أو SSH، يمرّ عبر خطوط vty.
             في الأوامر: line vty 0 15 ثم password class ثم login — إذن كلمة المرور للاتصال بـ Telnet هي class.
             (cisco هي كلمة enable secret، تُطلب بعد الاتصال عند الدخول إلى حالة السماح، وpassword هي كلمة الـ console.)`, N),
+          PASSWORDS,
         ]),
       ],
     },

@@ -407,6 +407,166 @@
           "accept": [
             "excluded-address 192.168.1.100"
           ]
+        },
+        "m03-l03-p08-b09": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "router",
+              "switch",
+              "pc"
+            ]
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "r1",
+                "kind": "router",
+                "label": "R1",
+                "x": 0.5,
+                "y": 0.1
+              },
+              {
+                "id": "sw1",
+                "kind": "switch",
+                "label": "SW1",
+                "x": 0.5,
+                "y": 0.45
+              },
+              {
+                "id": "pc1",
+                "kind": "pc",
+                "label": "PC1",
+                "x": 0.2,
+                "y": 0.88
+              },
+              {
+                "id": "pc2",
+                "kind": "pc",
+                "label": "PC2",
+                "x": 0.5,
+                "y": 0.88
+              },
+              {
+                "id": "pc3",
+                "kind": "pc",
+                "label": "PC3",
+                "x": 0.8,
+                "y": 0.88
+              }
+            ],
+            "links": [
+              {
+                "id": "l1",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "sw1",
+                  "port": "f0/4"
+                }
+              },
+              {
+                "id": "l2",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/1"
+                },
+                "b": {
+                  "deviceId": "pc1",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l3",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/2"
+                },
+                "b": {
+                  "deviceId": "pc2",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l4",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/3"
+                },
+                "b": {
+                  "deviceId": "pc3",
+                  "port": "eth0"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "net",
+              "label": "المجموعة MyLan توزّع من الشبكة ⁦192.168.1.0 255.255.255.0⁩",
+              "weight": 1,
+              "kind": "router.dhcpNetwork",
+              "deviceId": "r1",
+              "pool": "MyLan",
+              "value": "192.168.1.0 255.255.255.0"
+            },
+            {
+              "id": "gw",
+              "label": "المجموعة MyLan تعطي البوّابة ⁦192.168.1.1⁩",
+              "weight": 1,
+              "kind": "router.dhcpDefaultRouter",
+              "deviceId": "r1",
+              "pool": "MyLan",
+              "value": "192.168.1.1"
+            },
+            {
+              "id": "excl",
+              "label": "العنوان ⁦192.168.1.100⁩ مستثنى من التوزيع (excluded-address)",
+              "weight": 1,
+              "kind": "router.dhcpExcluded",
+              "deviceId": "r1",
+              "value": "192.168.1.100"
+            },
+            {
+              "id": "lease1",
+              "label": "PC1 (هو PC0 في الرسم) أخذ عنوانه من DHCP",
+              "weight": 1,
+              "kind": "host.dhcpLease",
+              "deviceId": "pc1",
+              "adapter": "eth0",
+              "value": true
+            },
+            {
+              "id": "lease2",
+              "label": "PC2 (هو PC1 في الرسم) أخذ عنوانه من DHCP",
+              "weight": 1,
+              "kind": "host.dhcpLease",
+              "deviceId": "pc2",
+              "adapter": "eth0",
+              "value": true
+            },
+            {
+              "id": "hostgw",
+              "label": "PC2 حصل من DHCP على البوّابة ⁦192.168.1.1⁩",
+              "weight": 1,
+              "kind": "host.gateway",
+              "deviceId": "pc2",
+              "adapter": "eth0",
+              "value": "192.168.1.1"
+            },
+            {
+              "id": "printer",
+              "label": "PC1 يصل إلى الطابعة PC3 (⁦192.168.1.100⁩)",
+              "weight": 1,
+              "kind": "reachability",
+              "source": "pc1",
+              "destination": "pc3",
+              "value": true
+            }
+          ]
         }
       }
     },
@@ -480,6 +640,162 @@
         "m03-l03-p11-b11": {
           "kind": "shortInput",
           "answer": "200.3.3.1"
+        },
+        "m03-l03-p11-b13": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "router",
+              "pc"
+            ],
+            "lab": true
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "r1",
+                "kind": "router",
+                "label": "R1",
+                "x": 0.15,
+                "y": 0.15
+              },
+              {
+                "id": "r2",
+                "kind": "router",
+                "label": "R2",
+                "x": 0.5,
+                "y": 0.5
+              },
+              {
+                "id": "r3",
+                "kind": "router",
+                "label": "R3",
+                "x": 0.85,
+                "y": 0.15
+              },
+              {
+                "id": "pc1",
+                "kind": "pc",
+                "label": "PC1",
+                "x": 0.15,
+                "y": 0.88
+              },
+              {
+                "id": "pc2",
+                "kind": "pc",
+                "label": "PC2",
+                "x": 0.85,
+                "y": 0.88
+              }
+            ],
+            "links": [
+              {
+                "id": "l1",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/1"
+                },
+                "b": {
+                  "deviceId": "r3",
+                  "port": "g0/1"
+                }
+              },
+              {
+                "id": "l2",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/2"
+                },
+                "b": {
+                  "deviceId": "r2",
+                  "port": "g0/0"
+                }
+              },
+              {
+                "id": "l3",
+                "a": {
+                  "deviceId": "r2",
+                  "port": "g0/1"
+                },
+                "b": {
+                  "deviceId": "r3",
+                  "port": "g0/2"
+                }
+              },
+              {
+                "id": "l4",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "pc1",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l5",
+                "a": {
+                  "deviceId": "r3",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "pc2",
+                  "port": "eth0"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "link",
+              "label": "R2 وR3 موصولان (الشبكة ⁦200.3.3.0/24⁩)",
+              "kind": "build.link",
+              "a": "r2",
+              "b": "r3"
+            },
+            {
+              "id": "r1o",
+              "label": "R1 تعلّم شبكة R3 ⁦192.168.2.0/24⁩ بـ OSPF (الحرف O)",
+              "kind": "lab.route",
+              "deviceId": "r1",
+              "network": "192.168.2.0/24",
+              "code": "O"
+            },
+            {
+              "id": "r2o",
+              "label": "R2 تعلّم شبكة R3 ⁦192.168.2.0/24⁩ بـ OSPF (الحرف O)",
+              "kind": "lab.route",
+              "deviceId": "r2",
+              "network": "192.168.2.0/24",
+              "code": "O"
+            },
+            {
+              "id": "r3o",
+              "label": "R3 تعلّم من جيرانه الشبكة ⁦10.8.8.0/24⁩ (بين R1 وR2) بـ OSPF",
+              "kind": "lab.route",
+              "deviceId": "r3",
+              "network": "10.8.8.0/24",
+              "code": "O"
+            },
+            {
+              "id": "r3s",
+              "label": "R3 يعرف الشبكة ⁦192.168.1.0/24⁩ بتوجيه ثابت (S)",
+              "kind": "lab.route",
+              "deviceId": "r3",
+              "network": "192.168.1.0/24",
+              "code": "S"
+            },
+            {
+              "id": "ping",
+              "label": "PC2 (هو PC1 في الرسم) يصل إلى PC1 (⁦192.168.1.10⁩)",
+              "kind": "lab.reach",
+              "source": "pc2",
+              "destination": "192.168.1.10",
+              "value": true
+            }
+          ]
         }
       }
     },
@@ -512,6 +828,172 @@
           "answer": "8.8.8.5",
           "accept": [
             "8.8.8.5/24"
+          ]
+        },
+        "m03-l03-p12-b08": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "router",
+              "switch",
+              "pc",
+              "server"
+            ],
+            "lab": true
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "r1",
+                "kind": "router",
+                "label": "R1",
+                "x": 0.3,
+                "y": 0.1
+              },
+              {
+                "id": "r2",
+                "kind": "router",
+                "label": "R2",
+                "x": 0.75,
+                "y": 0.1
+              },
+              {
+                "id": "sw1",
+                "kind": "switch",
+                "label": "SW1",
+                "x": 0.3,
+                "y": 0.45
+              },
+              {
+                "id": "pc1",
+                "kind": "pc",
+                "label": "PC1",
+                "x": 0.45,
+                "y": 0.88
+              },
+              {
+                "id": "pc2",
+                "kind": "pc",
+                "label": "PC2",
+                "x": 0.15,
+                "y": 0.88
+              },
+              {
+                "id": "srv1",
+                "kind": "server",
+                "label": "SRV1",
+                "x": 0.75,
+                "y": 0.78
+              }
+            ],
+            "links": [
+              {
+                "id": "l1",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/1"
+                },
+                "b": {
+                  "deviceId": "r2",
+                  "port": "g0/1"
+                }
+              },
+              {
+                "id": "l2",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "sw1",
+                  "port": "g0/1"
+                }
+              },
+              {
+                "id": "l3",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/1"
+                },
+                "b": {
+                  "deviceId": "pc1",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l4",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/2"
+                },
+                "b": {
+                  "deviceId": "pc2",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l5",
+                "a": {
+                  "deviceId": "r2",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "srv1",
+                  "port": "eth0"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "wan",
+              "label": "الراوتر R1 (هو Home_Router) موصول بالإنترنت R2",
+              "kind": "build.link",
+              "a": "r1",
+              "b": "r2"
+            },
+            {
+              "id": "pc1",
+              "label": "PC1 (⁦172.16.1.100⁩) يصل إلى الخادم ⁦8.8.8.5⁩",
+              "kind": "lab.reach",
+              "source": "pc1",
+              "destination": "8.8.8.5",
+              "value": true
+            },
+            {
+              "id": "web",
+              "label": "PC1 يفتح موقع الخادم (HTTP) على ⁦8.8.8.5⁩",
+              "kind": "lab.reach",
+              "source": "pc1",
+              "destination": "8.8.8.5",
+              "value": true,
+              "proto": "http"
+            },
+            {
+              "id": "pc2",
+              "label": "PC2 (هو PC0 في الرسم، ⁦172.16.1.200⁩) يصل إلى الخادم ⁦8.8.8.5⁩",
+              "kind": "lab.reach",
+              "source": "pc2",
+              "destination": "8.8.8.5",
+              "value": true
+            },
+            {
+              "id": "private",
+              "label": "الخادم لا يستطيع أن يرسل إلى العنوان الخاص ⁦172.16.1.100⁩ (هو يرى فقط ⁦100.2.3.2⁩)",
+              "kind": "lab.reach",
+              "source": "srv1",
+              "destination": "172.16.1.100",
+              "value": false
+            },
+            {
+              "id": "public",
+              "label": "الخادم يصل إلى العنوان العامّ للراوتر ⁦100.2.3.2⁩",
+              "kind": "lab.reach",
+              "source": "srv1",
+              "destination": "100.2.3.2",
+              "value": true
+            }
           ]
         }
       }
@@ -818,6 +1300,166 @@
         "m02-l03-p02-b04": {
           "kind": "trueFalse",
           "answer": false
+        },
+        "m02-l03-p02-b05": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "switch",
+              "pc"
+            ]
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "sw1",
+                "kind": "switch",
+                "label": "SW1",
+                "x": 0.3,
+                "y": 0.35
+              },
+              {
+                "id": "sw2",
+                "kind": "switch",
+                "label": "SW2",
+                "x": 0.7,
+                "y": 0.35
+              },
+              {
+                "id": "pc1",
+                "kind": "pc",
+                "label": "PC1",
+                "x": 0.15,
+                "y": 0.88
+              },
+              {
+                "id": "pc2",
+                "kind": "pc",
+                "label": "PC2",
+                "x": 0.4,
+                "y": 0.88
+              },
+              {
+                "id": "pc3",
+                "kind": "pc",
+                "label": "PC3",
+                "x": 0.6,
+                "y": 0.88
+              },
+              {
+                "id": "pc4",
+                "kind": "pc",
+                "label": "PC4",
+                "x": 0.85,
+                "y": 0.88
+              }
+            ],
+            "links": [
+              {
+                "id": "l1",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "g0/1"
+                },
+                "b": {
+                  "deviceId": "sw2",
+                  "port": "g0/1"
+                }
+              },
+              {
+                "id": "l2",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/1"
+                },
+                "b": {
+                  "deviceId": "pc1",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l3",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/2"
+                },
+                "b": {
+                  "deviceId": "pc2",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l4",
+                "a": {
+                  "deviceId": "sw2",
+                  "port": "f0/1"
+                },
+                "b": {
+                  "deviceId": "pc3",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l5",
+                "a": {
+                  "deviceId": "sw2",
+                  "port": "f0/2"
+                },
+                "b": {
+                  "deviceId": "pc4",
+                  "port": "eth0"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "t1",
+              "label": "SW1: المنفذ ⁦g0/1⁩ نحو SW2 في وضع Trunk",
+              "weight": 1,
+              "kind": "switch.portMode",
+              "deviceId": "sw1",
+              "interface": "g0/1",
+              "value": "trunk"
+            },
+            {
+              "id": "t2",
+              "label": "SW2: المنفذ ⁦g0/1⁩ نحو SW1 في وضع Trunk",
+              "weight": 1,
+              "kind": "switch.portMode",
+              "deviceId": "sw2",
+              "interface": "g0/1",
+              "value": "trunk"
+            },
+            {
+              "id": "v10",
+              "label": "PC1 يصل إلى PC3 — كلاهما في VLAN 10، عبر الـ Trunk",
+              "weight": 1,
+              "kind": "reachability",
+              "source": "pc1",
+              "destination": "pc3",
+              "value": true
+            },
+            {
+              "id": "v20",
+              "label": "PC2 يصل إلى PC4 — كلاهما في VLAN 20، عبر نفس الكابل",
+              "weight": 1,
+              "kind": "reachability",
+              "source": "pc2",
+              "destination": "pc4",
+              "value": true
+            },
+            {
+              "id": "sep",
+              "label": "PC1 في VLAN 10 لا يصل إلى PC2 في VLAN 20، مع أنّهما على نفس المفتاح",
+              "weight": 1,
+              "kind": "reachability",
+              "source": "pc1",
+              "destination": "pc2",
+              "value": false
+            }
+          ]
         }
       }
     },
@@ -898,6 +1540,155 @@
           "accept": [
             "permit 0.0.0.0 255.255.255.255"
           ]
+        },
+        "m02-l03-p08-b06": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "router",
+              "switch",
+              "pc",
+              "server"
+            ],
+            "lab": true
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "r1",
+                "kind": "router",
+                "label": "R1",
+                "x": 0.3,
+                "y": 0.15
+              },
+              {
+                "id": "r2",
+                "kind": "router",
+                "label": "R2",
+                "x": 0.75,
+                "y": 0.15
+              },
+              {
+                "id": "sw1",
+                "kind": "switch",
+                "label": "SW1",
+                "x": 0.3,
+                "y": 0.5
+              },
+              {
+                "id": "pc1",
+                "kind": "pc",
+                "label": "PC1",
+                "x": 0.15,
+                "y": 0.88
+              },
+              {
+                "id": "pc2",
+                "kind": "pc",
+                "label": "PC2",
+                "x": 0.45,
+                "y": 0.88
+              },
+              {
+                "id": "srv1",
+                "kind": "server",
+                "label": "SRV1",
+                "x": 0.75,
+                "y": 0.78
+              }
+            ],
+            "links": [
+              {
+                "id": "l1",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/1"
+                },
+                "b": {
+                  "deviceId": "r2",
+                  "port": "g0/1"
+                }
+              },
+              {
+                "id": "l2",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "sw1",
+                  "port": "g0/1"
+                }
+              },
+              {
+                "id": "l3",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/1"
+                },
+                "b": {
+                  "deviceId": "pc1",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l4",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/2"
+                },
+                "b": {
+                  "deviceId": "pc2",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l5",
+                "a": {
+                  "deviceId": "r2",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "srv1",
+                  "port": "eth0"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "link",
+              "label": "R1 وR2 موصولان (الرابط ⁦Fa4/0⁩ في الرسم)",
+              "kind": "build.link",
+              "a": "r1",
+              "b": "r2"
+            },
+            {
+              "id": "blocked",
+              "label": "PC2 (⁦192.168.1.5⁩) لا يصل إلى خادم الموقع ⁦140.18.32.14⁩ (ممنوع بالقائمة 60)",
+              "kind": "lab.reach",
+              "source": "pc2",
+              "destination": "140.18.32.14",
+              "value": false
+            },
+            {
+              "id": "pc1web",
+              "label": "PC1 (⁦192.168.1.4⁩) ما زال يصل إلى خادم الموقع ⁦140.18.32.14⁩",
+              "kind": "lab.reach",
+              "source": "pc1",
+              "destination": "140.18.32.14",
+              "value": true
+            },
+            {
+              "id": "pc2r1",
+              "label": "PC2 ما زال يصل إلى الراوتر R1 نفسه (⁦10.0.0.1⁩): القائمة تفحص ما يخرج من ⁦g0/1⁩ فقط",
+              "kind": "lab.reach",
+              "source": "pc2",
+              "destination": "10.0.0.1",
+              "value": true
+            }
+          ]
         }
       }
     },
@@ -947,6 +1738,110 @@
             "ip route 192.168.2.0 255.255.255.0 fa 0/4",
             "ip route 192.168.2.0 255.255.255.0 f0/4"
           ]
+        },
+        "m02-l03-p11-b06": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "router",
+              "pc",
+              "server"
+            ],
+            "lab": true
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "r1",
+                "kind": "router",
+                "label": "R1",
+                "x": 0.3,
+                "y": 0.15
+              },
+              {
+                "id": "r2",
+                "kind": "router",
+                "label": "R2",
+                "x": 0.75,
+                "y": 0.15
+              },
+              {
+                "id": "pc1",
+                "kind": "pc",
+                "label": "PC1",
+                "x": 0.75,
+                "y": 0.85
+              },
+              {
+                "id": "srv1",
+                "kind": "server",
+                "label": "SRV1",
+                "x": 0.3,
+                "y": 0.8
+              }
+            ],
+            "links": [
+              {
+                "id": "l1",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "s0/0/0"
+                },
+                "b": {
+                  "deviceId": "r2",
+                  "port": "s0/0/0"
+                }
+              },
+              {
+                "id": "l2",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "srv1",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l3",
+                "a": {
+                  "deviceId": "r2",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "pc1",
+                  "port": "eth0"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "wan",
+              "label": "R1 وR2 موصولان بالخطّ التسلسلي",
+              "kind": "build.link",
+              "a": "r1",
+              "b": "r2"
+            },
+            {
+              "id": "route",
+              "label": "R1 يعرف شبكة PC1 ⁦192.168.2.0/24⁩ بتوجيه ثابت (S)",
+              "kind": "lab.route",
+              "deviceId": "r1",
+              "network": "192.168.2.0/24",
+              "code": "S"
+            },
+            {
+              "id": "ping",
+              "label": "Server0 (⁦192.168.3.1⁩) يصل إلى PC1 (⁦192.168.2.1⁩)",
+              "kind": "lab.reach",
+              "source": "srv1",
+              "destination": "192.168.2.1",
+              "value": true
+            }
+          ]
         }
       }
     },
@@ -957,6 +1852,143 @@
           "kind": "multipleChoice",
           "correct": [
             "o2"
+          ]
+        },
+        "m02-l03-p12-b06": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "router",
+              "pc"
+            ],
+            "lab": true
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "r1",
+                "kind": "router",
+                "label": "R1",
+                "x": 0.45,
+                "y": 0.4
+              },
+              {
+                "id": "r2",
+                "kind": "router",
+                "label": "R2",
+                "x": 0.85,
+                "y": 0.15
+              },
+              {
+                "id": "pc1",
+                "kind": "pc",
+                "label": "PC1",
+                "x": 0.45,
+                "y": 0.9
+              },
+              {
+                "id": "pc2",
+                "kind": "pc",
+                "label": "PC2",
+                "x": 0.1,
+                "y": 0.75
+              },
+              {
+                "id": "pc3",
+                "kind": "pc",
+                "label": "PC3",
+                "x": 0.1,
+                "y": 0.15
+              }
+            ],
+            "links": [
+              {
+                "id": "l1",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/3"
+                },
+                "b": {
+                  "deviceId": "r2",
+                  "port": "g0/0"
+                }
+              },
+              {
+                "id": "l2",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/2"
+                },
+                "b": {
+                  "deviceId": "pc1",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l3",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/1"
+                },
+                "b": {
+                  "deviceId": "pc2",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l4",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "pc3",
+                  "port": "eth0"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "link",
+              "label": "R1 وR2 موصولان (الشبكة ⁦200.1.1.0/24⁩)",
+              "kind": "build.link",
+              "a": "r1",
+              "b": "r2"
+            },
+            {
+              "id": "r16",
+              "label": "R2 تعلّم الشبكة ⁦172.16.0.0/16⁩ بـ OSPF (الحرف O)",
+              "kind": "lab.route",
+              "deviceId": "r2",
+              "network": "172.16.0.0/16",
+              "code": "O"
+            },
+            {
+              "id": "r17",
+              "label": "R2 تعلّم الشبكة ⁦172.17.0.0/16⁩ بـ OSPF (الحرف O)",
+              "kind": "lab.route",
+              "deviceId": "r2",
+              "network": "172.17.0.0/16",
+              "code": "O"
+            },
+            {
+              "id": "r18",
+              "label": "R2 تعلّم الشبكة ⁦172.18.0.0/16⁩ بـ OSPF (الحرف O)",
+              "kind": "lab.route",
+              "deviceId": "r2",
+              "network": "172.18.0.0/16",
+              "code": "O"
+            },
+            {
+              "id": "ping",
+              "label": "PC1 (⁦172.18.1.10⁩) يصل إلى R2 (⁦200.1.1.2⁩)",
+              "kind": "lab.reach",
+              "source": "pc1",
+              "destination": "200.1.1.2",
+              "value": true
+            }
           ]
         }
       }
@@ -2250,6 +3282,110 @@
         "m04-l04-p01-b05": {
           "kind": "shortInput",
           "answer": "0.0.0.255"
+        },
+        "m04-l04-p01-b07": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "router",
+              "pc"
+            ],
+            "lab": true
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "r1",
+                "kind": "router",
+                "label": "R1",
+                "x": 0.5,
+                "y": 0.2
+              },
+              {
+                "id": "pc1",
+                "kind": "pc",
+                "label": "PC1",
+                "x": 0.15,
+                "y": 0.85
+              },
+              {
+                "id": "pc2",
+                "kind": "pc",
+                "label": "PC2",
+                "x": 0.5,
+                "y": 0.85
+              },
+              {
+                "id": "pc3",
+                "kind": "pc",
+                "label": "PC3",
+                "x": 0.85,
+                "y": 0.85
+              }
+            ],
+            "links": [
+              {
+                "id": "l1",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "pc1",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l2",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/1"
+                },
+                "b": {
+                  "deviceId": "pc2",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l3",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/2"
+                },
+                "b": {
+                  "deviceId": "pc3",
+                  "port": "eth0"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "blocked",
+              "label": "PC1 من الشبكة ⁦192.168.1.0/24⁩ لا يصل إلى PC3 (⁦192.168.3.10⁩)",
+              "kind": "lab.reach",
+              "source": "pc1",
+              "destination": "192.168.3.10",
+              "value": false
+            },
+            {
+              "id": "others",
+              "label": "PC2 ما زال يصل إلى PC3 (⁦192.168.3.10⁩)",
+              "kind": "lab.reach",
+              "source": "pc2",
+              "destination": "192.168.3.10",
+              "value": true
+            },
+            {
+              "id": "pc1out",
+              "label": "PC1 ما زال يصل إلى PC2 (⁦192.168.2.10⁩)",
+              "kind": "lab.reach",
+              "source": "pc1",
+              "destination": "192.168.2.10",
+              "value": true
+            }
+          ]
         }
       }
     },
@@ -2260,6 +3396,117 @@
           "kind": "multipleChoice",
           "correct": [
             "o4"
+          ]
+        },
+        "m04-l04-p02-b03": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "router",
+              "pc"
+            ],
+            "lab": true
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "r1",
+                "kind": "router",
+                "label": "R1",
+                "x": 0.3,
+                "y": 0.15
+              },
+              {
+                "id": "r2",
+                "kind": "router",
+                "label": "R2",
+                "x": 0.7,
+                "y": 0.15
+              },
+              {
+                "id": "pc1",
+                "kind": "pc",
+                "label": "PC1",
+                "x": 0.3,
+                "y": 0.85
+              },
+              {
+                "id": "pc2",
+                "kind": "pc",
+                "label": "PC2",
+                "x": 0.7,
+                "y": 0.85
+              }
+            ],
+            "links": [
+              {
+                "id": "l1",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/1"
+                },
+                "b": {
+                  "deviceId": "r2",
+                  "port": "g0/1"
+                }
+              },
+              {
+                "id": "l2",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "pc1",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l3",
+                "a": {
+                  "deviceId": "r2",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "pc2",
+                  "port": "eth0"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "link",
+              "label": "R1 وR2 موصولان (الشبكة ⁦10.0.0.0/24⁩)",
+              "kind": "build.link",
+              "a": "r1",
+              "b": "r2"
+            },
+            {
+              "id": "r2",
+              "label": "R2 تعلّم الشبكة ⁦192.168.8.0/24⁩ بـ OSPF (الحرف O)",
+              "kind": "lab.route",
+              "deviceId": "r2",
+              "network": "192.168.8.0/24",
+              "code": "O"
+            },
+            {
+              "id": "r1",
+              "label": "R1 تعلّم الشبكة ⁦192.168.20.0/24⁩ بـ OSPF (الحرف O)",
+              "kind": "lab.route",
+              "deviceId": "r1",
+              "network": "192.168.20.0/24",
+              "code": "O"
+            },
+            {
+              "id": "ping",
+              "label": "PC1 يصل إلى PC2 (⁦192.168.20.10⁩)",
+              "kind": "lab.reach",
+              "source": "pc1",
+              "destination": "192.168.20.10",
+              "value": true
+            }
           ]
         }
       }
@@ -2334,6 +3581,131 @@
           "accept": [
             "default-router 172.31.10.1"
           ]
+        },
+        "m04-l04-p06-b08": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "router",
+              "switch",
+              "pc"
+            ]
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "r1",
+                "kind": "router",
+                "label": "R1",
+                "x": 0.5,
+                "y": 0.1
+              },
+              {
+                "id": "sw1",
+                "kind": "switch",
+                "label": "SW1",
+                "x": 0.5,
+                "y": 0.45
+              },
+              {
+                "id": "pc1",
+                "kind": "pc",
+                "label": "PC1",
+                "x": 0.25,
+                "y": 0.88
+              },
+              {
+                "id": "pc2",
+                "kind": "pc",
+                "label": "PC2",
+                "x": 0.75,
+                "y": 0.88
+              }
+            ],
+            "links": [
+              {
+                "id": "l1",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/1"
+                },
+                "b": {
+                  "deviceId": "sw1",
+                  "port": "g0/1"
+                }
+              },
+              {
+                "id": "l2",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/1"
+                },
+                "b": {
+                  "deviceId": "pc1",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l3",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/2"
+                },
+                "b": {
+                  "deviceId": "pc2",
+                  "port": "eth0"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "s10",
+              "label": "R1: المنفذ الفرعي ⁦g0/1.10⁩ مربوط بـ VLAN 10",
+              "weight": 1,
+              "kind": "router.subinterfaceVlan",
+              "deviceId": "r1",
+              "interface": "g0/1.10",
+              "value": 10
+            },
+            {
+              "id": "lease",
+              "label": "PC1 (تلميذ) أخذ عنوانه من DHCP",
+              "weight": 1,
+              "kind": "host.dhcpLease",
+              "deviceId": "pc1",
+              "adapter": "eth0",
+              "value": true
+            },
+            {
+              "id": "gw",
+              "label": "بوّابة PC1 هي ⁦172.31.10.1⁩",
+              "weight": 1,
+              "kind": "host.gateway",
+              "deviceId": "pc1",
+              "adapter": "eth0",
+              "value": "172.31.10.1"
+            },
+            {
+              "id": "dns",
+              "label": "خادم DNS في PC1 هو خادم المدرسة ⁦10.10.0.195⁩",
+              "weight": 1,
+              "kind": "host.dns",
+              "deviceId": "pc1",
+              "adapter": "eth0",
+              "value": "10.10.0.195"
+            },
+            {
+              "id": "far",
+              "label": "PC1 في VLAN 10 يصل إلى PC2 في VLAN 20",
+              "weight": 1,
+              "kind": "reachability",
+              "source": "pc1",
+              "destination": "pc2",
+              "value": true
+            }
+          ]
         }
       }
     },
@@ -2396,6 +3768,158 @@
         "m04-l04-p08-b12": {
           "kind": "shortInput",
           "answer": "trunk"
+        },
+        "m04-l04-p08-b14": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "router",
+              "switch",
+              "pc"
+            ]
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "r1",
+                "kind": "router",
+                "label": "R1",
+                "x": 0.5,
+                "y": 0.08
+              },
+              {
+                "id": "sw1",
+                "kind": "switch",
+                "label": "SW1",
+                "x": 0.5,
+                "y": 0.35
+              },
+              {
+                "id": "sw2",
+                "kind": "switch",
+                "label": "SW2",
+                "x": 0.78,
+                "y": 0.6
+              },
+              {
+                "id": "sw3",
+                "kind": "switch",
+                "label": "SW3",
+                "x": 0.22,
+                "y": 0.6
+              },
+              {
+                "id": "pc1",
+                "kind": "pc",
+                "label": "PC1",
+                "x": 0.22,
+                "y": 0.9
+              },
+              {
+                "id": "pc2",
+                "kind": "pc",
+                "label": "PC2",
+                "x": 0.78,
+                "y": 0.9
+              }
+            ],
+            "links": [
+              {
+                "id": "l1",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/1"
+                },
+                "b": {
+                  "deviceId": "sw1",
+                  "port": "g0/1"
+                }
+              },
+              {
+                "id": "l2",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "g0/2"
+                },
+                "b": {
+                  "deviceId": "sw2",
+                  "port": "g0/2"
+                }
+              },
+              {
+                "id": "l3",
+                "a": {
+                  "deviceId": "sw2",
+                  "port": "g0/1"
+                },
+                "b": {
+                  "deviceId": "sw3",
+                  "port": "g0/2"
+                }
+              },
+              {
+                "id": "l4",
+                "a": {
+                  "deviceId": "sw3",
+                  "port": "f0/1"
+                },
+                "b": {
+                  "deviceId": "pc1",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l5",
+                "a": {
+                  "deviceId": "sw2",
+                  "port": "f0/1"
+                },
+                "b": {
+                  "deviceId": "pc2",
+                  "port": "eth0"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "n10",
+              "label": "SW1: الـ VLAN 10 اسمها talmidim",
+              "weight": 1,
+              "kind": "switch.vlanName",
+              "deviceId": "sw1",
+              "vlan": 10,
+              "value": "talmidim"
+            },
+            {
+              "id": "n20",
+              "label": "SW1: الـ VLAN 20 اسمها morim",
+              "weight": 1,
+              "kind": "switch.vlanName",
+              "deviceId": "sw1",
+              "vlan": 20,
+              "value": "morim"
+            },
+            {
+              "id": "trunk",
+              "label": "SW2: المنفذ ⁦g0/1⁩ نحو SW3 في وضع Trunk",
+              "weight": 1,
+              "kind": "switch.portMode",
+              "deviceId": "sw2",
+              "interface": "g0/1",
+              "value": "trunk"
+            },
+            {
+              "id": "far",
+              "label": "PC1 (تلميذ على SW3) يصل إلى PC2 (معلّم على SW2) عبر الرابط الاحتياطي والراوتر",
+              "weight": 1,
+              "kind": "reachability",
+              "source": "pc1",
+              "destination": "pc2",
+              "value": true
+            }
+          ]
         }
       }
     },
@@ -2760,6 +4284,170 @@
         "m05-l04-p03-b10": {
           "kind": "shortInput",
           "answer": "0.0.0.255"
+        },
+        "m05-l04-p03-b12": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "router",
+              "switch",
+              "pc"
+            ],
+            "lab": true
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "r1",
+                "kind": "router",
+                "label": "R1",
+                "x": 0.35,
+                "y": 0.12
+              },
+              {
+                "id": "r2",
+                "kind": "router",
+                "label": "R2",
+                "x": 0.75,
+                "y": 0.3
+              },
+              {
+                "id": "sw1",
+                "kind": "switch",
+                "label": "SW1",
+                "x": 0.2,
+                "y": 0.5
+              },
+              {
+                "id": "pc1",
+                "kind": "pc",
+                "label": "PC1",
+                "x": 0.08,
+                "y": 0.88
+              },
+              {
+                "id": "pc2",
+                "kind": "pc",
+                "label": "PC2",
+                "x": 0.32,
+                "y": 0.88
+              },
+              {
+                "id": "pc3",
+                "kind": "pc",
+                "label": "PC3",
+                "x": 0.75,
+                "y": 0.88
+              }
+            ],
+            "links": [
+              {
+                "id": "l1",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/1"
+                },
+                "b": {
+                  "deviceId": "r2",
+                  "port": "g0/1"
+                }
+              },
+              {
+                "id": "l2",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "sw1",
+                  "port": "f0/1"
+                }
+              },
+              {
+                "id": "l3",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/3"
+                },
+                "b": {
+                  "deviceId": "pc1",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l4",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/2"
+                },
+                "b": {
+                  "deviceId": "pc2",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l5",
+                "a": {
+                  "deviceId": "r2",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "pc3",
+                  "port": "eth0"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "link",
+              "label": "R1 وR2 موصولان (الشبكة ⁦192.168.23.0/24⁩)",
+              "kind": "build.link",
+              "a": "r1",
+              "b": "r2"
+            },
+            {
+              "id": "c1",
+              "label": "R1: الشبكة ⁦172.16.0.0/16⁩ موصولة مباشرة (الحرف C) — العنوان والقناع في ⁦g0/0⁩ صحيحان",
+              "kind": "lab.route",
+              "deviceId": "r1",
+              "network": "172.16.0.0/16",
+              "code": "C"
+            },
+            {
+              "id": "c2",
+              "label": "R2: الشبكة ⁦192.168.23.0/24⁩ موصولة مباشرة (الحرف C) — العنوان والقناع في ⁦g0/1⁩ صحيحان",
+              "kind": "lab.route",
+              "deviceId": "r2",
+              "network": "192.168.23.0/24",
+              "code": "C"
+            },
+            {
+              "id": "o2",
+              "label": "R2 تعلّم شبكة PC1 وPC2 ⁦172.16.0.0/16⁩ بـ OSPF (الحرف O)",
+              "kind": "lab.route",
+              "deviceId": "r2",
+              "network": "172.16.0.0/16",
+              "code": "O"
+            },
+            {
+              "id": "o1",
+              "label": "R1 تعلّم شبكة PC3 ⁦192.168.1.0/24⁩ بـ OSPF (الحرف O)",
+              "kind": "lab.route",
+              "deviceId": "r1",
+              "network": "192.168.1.0/24",
+              "code": "O"
+            },
+            {
+              "id": "ping",
+              "label": "PC1 يصل إلى PC3 (⁦192.168.1.2⁩)",
+              "kind": "lab.reach",
+              "source": "pc1",
+              "destination": "192.168.1.2",
+              "value": true
+            }
+          ]
         }
       }
     },
@@ -2770,6 +4458,154 @@
           "kind": "multipleChoice",
           "correct": [
             "o4"
+          ]
+        },
+        "m05-l04-p04-b14": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "router",
+              "switch",
+              "pc"
+            ],
+            "lab": true
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "r1",
+                "kind": "router",
+                "label": "R1",
+                "x": 0.35,
+                "y": 0.12
+              },
+              {
+                "id": "r2",
+                "kind": "router",
+                "label": "R2",
+                "x": 0.75,
+                "y": 0.3
+              },
+              {
+                "id": "sw1",
+                "kind": "switch",
+                "label": "SW1",
+                "x": 0.2,
+                "y": 0.5
+              },
+              {
+                "id": "pc1",
+                "kind": "pc",
+                "label": "PC1",
+                "x": 0.08,
+                "y": 0.88
+              },
+              {
+                "id": "pc2",
+                "kind": "pc",
+                "label": "PC2",
+                "x": 0.32,
+                "y": 0.88
+              },
+              {
+                "id": "pc3",
+                "kind": "pc",
+                "label": "PC3",
+                "x": 0.75,
+                "y": 0.88
+              }
+            ],
+            "links": [
+              {
+                "id": "l1",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/1"
+                },
+                "b": {
+                  "deviceId": "r2",
+                  "port": "g0/1"
+                }
+              },
+              {
+                "id": "l2",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "sw1",
+                  "port": "f0/1"
+                }
+              },
+              {
+                "id": "l3",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/3"
+                },
+                "b": {
+                  "deviceId": "pc1",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l4",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/2"
+                },
+                "b": {
+                  "deviceId": "pc2",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l5",
+                "a": {
+                  "deviceId": "r2",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "pc3",
+                  "port": "eth0"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "link",
+              "label": "R1 وR2 موصولان (الشبكة ⁦192.168.23.0/24⁩)",
+              "kind": "build.link",
+              "a": "r1",
+              "b": "r2"
+            },
+            {
+              "id": "blocked",
+              "label": "PC2 لا يصل إلى PC3 في الشبكة المحلّيّة لـ R2 (ممنوع بالقائمة 5)",
+              "kind": "lab.reach",
+              "source": "pc2",
+              "destination": "192.168.1.2",
+              "value": false
+            },
+            {
+              "id": "pc1",
+              "label": "PC1 ما زال يصل إلى PC3 (⁦192.168.1.2⁩)",
+              "kind": "lab.reach",
+              "source": "pc1",
+              "destination": "192.168.1.2",
+              "value": true
+            },
+            {
+              "id": "pc2r2",
+              "label": "PC2 ما زال يصل إلى R2 نفسه (⁦192.168.23.2⁩) — القائمة لا تمنعه من غير الشبكة المحلّيّة",
+              "kind": "lab.reach",
+              "source": "pc2",
+              "destination": "192.168.23.2",
+              "value": true
+            }
           ]
         }
       }
@@ -2795,6 +4631,174 @@
         "m05-l04-p06-b06": {
           "kind": "shortInput",
           "answer": "255.255.255.248"
+        },
+        "m05-l04-p06-b07": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "router",
+              "switch",
+              "pc",
+              "server"
+            ],
+            "lab": true
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "r1",
+                "kind": "router",
+                "label": "R1",
+                "x": 0.15,
+                "y": 0.15
+              },
+              {
+                "id": "r2",
+                "kind": "router",
+                "label": "R2",
+                "x": 0.45,
+                "y": 0.4
+              },
+              {
+                "id": "sw1",
+                "kind": "switch",
+                "label": "SW1",
+                "x": 0.72,
+                "y": 0.4
+              },
+              {
+                "id": "pc1",
+                "kind": "pc",
+                "label": "PC1",
+                "x": 0.15,
+                "y": 0.85
+              },
+              {
+                "id": "srv1",
+                "kind": "server",
+                "label": "SRV1",
+                "x": 0.55,
+                "y": 0.88
+              },
+              {
+                "id": "srv2",
+                "kind": "server",
+                "label": "SRV2",
+                "x": 0.72,
+                "y": 0.88
+              },
+              {
+                "id": "srv3",
+                "kind": "server",
+                "label": "SRV3",
+                "x": 0.89,
+                "y": 0.88
+              }
+            ],
+            "links": [
+              {
+                "id": "l1",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "s0/0/1"
+                },
+                "b": {
+                  "deviceId": "r2",
+                  "port": "s0/0/0"
+                }
+              },
+              {
+                "id": "l2",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "pc1",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l3",
+                "a": {
+                  "deviceId": "r2",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "sw1",
+                  "port": "f0/1"
+                }
+              },
+              {
+                "id": "l4",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/2"
+                },
+                "b": {
+                  "deviceId": "srv1",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l5",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/3"
+                },
+                "b": {
+                  "deviceId": "srv2",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l6",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/4"
+                },
+                "b": {
+                  "deviceId": "srv3",
+                  "port": "eth0"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "wan",
+              "label": "R1 (هو ISP) وR2 (هو RtrA) موصولان بالخطّ التسلسلي",
+              "kind": "build.link",
+              "a": "r1",
+              "b": "r2"
+            },
+            {
+              "id": "route",
+              "label": "R1 (هو ISP) يعرف شبكة الشركة ⁦192.135.250.0/29⁩ بتوجيه ثابت (S)",
+              "kind": "lab.route",
+              "deviceId": "r1",
+              "network": "192.135.250.0/29",
+              "code": "S"
+            },
+            {
+              "id": "web",
+              "label": "PC1 («العالم») يفتح صفحة WEB في الخادم ⁦192.135.250.1⁩ (HTTP)",
+              "kind": "lab.reach",
+              "source": "pc1",
+              "destination": "192.135.250.1",
+              "value": true,
+              "proto": "http"
+            },
+            {
+              "id": "ping",
+              "label": "PC1 («العالم») يصل إلى الخادم ⁦192.135.250.3⁩",
+              "kind": "lab.reach",
+              "source": "pc1",
+              "destination": "192.135.250.3",
+              "value": true
+            }
+          ]
         }
       }
     },
@@ -3097,6 +5101,140 @@
         "m06-l03-p11-b05": {
           "kind": "shortInput",
           "answer": "default-router"
+        },
+        "m06-l03-p11-b07": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "router",
+              "switch",
+              "pc"
+            ]
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "r1",
+                "kind": "router",
+                "label": "R1",
+                "x": 0.5,
+                "y": 0.1
+              },
+              {
+                "id": "sw1",
+                "kind": "switch",
+                "label": "SW1",
+                "x": 0.5,
+                "y": 0.45
+              },
+              {
+                "id": "pc1",
+                "kind": "pc",
+                "label": "PC1",
+                "x": 0.25,
+                "y": 0.88
+              },
+              {
+                "id": "pc2",
+                "kind": "pc",
+                "label": "PC2",
+                "x": 0.75,
+                "y": 0.88
+              }
+            ],
+            "links": [
+              {
+                "id": "l1",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "sw1",
+                  "port": "g0/1"
+                }
+              },
+              {
+                "id": "l2",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/1"
+                },
+                "b": {
+                  "deviceId": "pc1",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l3",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/2"
+                },
+                "b": {
+                  "deviceId": "pc2",
+                  "port": "eth0"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "pool",
+              "label": "في Talmid مخزن DHCP اسمه MIVHAN",
+              "weight": 1,
+              "kind": "router.dhcpPool",
+              "deviceId": "r1",
+              "pool": "MIVHAN",
+              "value": true
+            },
+            {
+              "id": "net",
+              "label": "المخزن MIVHAN يوزّع من الشبكة ⁦192.168.10.0/24⁩",
+              "weight": 1,
+              "kind": "router.dhcpNetwork",
+              "deviceId": "r1",
+              "pool": "MIVHAN",
+              "value": "192.168.10.0 255.255.255.0"
+            },
+            {
+              "id": "d1",
+              "label": "PC1 أخذ عنوانه من DHCP",
+              "weight": 1,
+              "kind": "host.dhcpLease",
+              "deviceId": "pc1",
+              "adapter": "eth0",
+              "value": true
+            },
+            {
+              "id": "gw",
+              "label": "البوّابة التي وصلت إلى PC1 هي ⁦192.168.10.254⁩",
+              "weight": 1,
+              "kind": "host.gateway",
+              "deviceId": "pc1",
+              "adapter": "eth0",
+              "value": "192.168.10.254"
+            },
+            {
+              "id": "dns",
+              "label": "خادم DNS الذي وصل إلى PC1 هو ⁦8.8.8.8⁩",
+              "weight": 1,
+              "kind": "host.dns",
+              "deviceId": "pc1",
+              "adapter": "eth0",
+              "value": "8.8.8.8"
+            },
+            {
+              "id": "d2",
+              "label": "PC2 أخذ عنوانه من DHCP",
+              "weight": 1,
+              "kind": "host.dhcpLease",
+              "deviceId": "pc2",
+              "adapter": "eth0",
+              "value": true
+            }
+          ]
         }
       }
     },
@@ -3217,6 +5355,154 @@
           "correct": [
             "o1"
           ]
+        },
+        "m06-l03-p22-b04": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "router",
+              "pc"
+            ],
+            "lab": true
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "r1",
+                "kind": "router",
+                "label": "R1",
+                "x": 0.5,
+                "y": 0.15
+              },
+              {
+                "id": "r2",
+                "kind": "router",
+                "label": "R2",
+                "x": 0.2,
+                "y": 0.45
+              },
+              {
+                "id": "r3",
+                "kind": "router",
+                "label": "R3",
+                "x": 0.8,
+                "y": 0.45
+              },
+              {
+                "id": "pc1",
+                "kind": "pc",
+                "label": "PC1",
+                "x": 0.5,
+                "y": 0.88
+              },
+              {
+                "id": "pc2",
+                "kind": "pc",
+                "label": "PC2",
+                "x": 0.2,
+                "y": 0.88
+              },
+              {
+                "id": "pc3",
+                "kind": "pc",
+                "label": "PC3",
+                "x": 0.8,
+                "y": 0.88
+              }
+            ],
+            "links": [
+              {
+                "id": "l1",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/1"
+                },
+                "b": {
+                  "deviceId": "r2",
+                  "port": "g0/1"
+                }
+              },
+              {
+                "id": "l2",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/2"
+                },
+                "b": {
+                  "deviceId": "r3",
+                  "port": "g0/1"
+                }
+              },
+              {
+                "id": "l3",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "pc1",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l4",
+                "a": {
+                  "deviceId": "r2",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "pc2",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l5",
+                "a": {
+                  "deviceId": "r3",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "pc3",
+                  "port": "eth0"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "r102",
+              "label": "R1 (أي R4) يعرف الشبكة ⁦192.168.102.0/24⁩ بتوجيه ثابت (S)",
+              "kind": "lab.route",
+              "deviceId": "r1",
+              "network": "192.168.102.0/24",
+              "code": "S"
+            },
+            {
+              "id": "r202",
+              "label": "R1 (أي R4) يعرف الشبكة ⁦192.168.202.0/24⁩ بتوجيه ثابت (S)",
+              "kind": "lab.route",
+              "deviceId": "r1",
+              "network": "192.168.202.0/24",
+              "code": "S"
+            },
+            {
+              "id": "p102",
+              "label": "PC1 يصل إلى PC2 في الشبكة ⁦192.168.102.0⁩ (⁦192.168.102.10⁩)",
+              "kind": "lab.reach",
+              "source": "pc1",
+              "destination": "192.168.102.10",
+              "value": true
+            },
+            {
+              "id": "p202",
+              "label": "PC1 يصل إلى PC3 في الشبكة ⁦192.168.202.0⁩ (⁦192.168.202.10⁩)",
+              "kind": "lab.reach",
+              "source": "pc1",
+              "destination": "192.168.202.10",
+              "value": true
+            }
+          ]
         }
       }
     },
@@ -3243,6 +5529,117 @@
         "m06-l03-p24-b04": {
           "kind": "shortInput",
           "answer": "0.0.0.255"
+        },
+        "m06-l03-p24-b05": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "router",
+              "pc"
+            ],
+            "lab": true
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "r1",
+                "kind": "router",
+                "label": "R1",
+                "x": 0.3,
+                "y": 0.15
+              },
+              {
+                "id": "r2",
+                "kind": "router",
+                "label": "R2",
+                "x": 0.7,
+                "y": 0.15
+              },
+              {
+                "id": "pc1",
+                "kind": "pc",
+                "label": "PC1",
+                "x": 0.3,
+                "y": 0.85
+              },
+              {
+                "id": "pc2",
+                "kind": "pc",
+                "label": "PC2",
+                "x": 0.7,
+                "y": 0.85
+              }
+            ],
+            "links": [
+              {
+                "id": "l1",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/1"
+                },
+                "b": {
+                  "deviceId": "r2",
+                  "port": "g0/1"
+                }
+              },
+              {
+                "id": "l2",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "pc1",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l3",
+                "a": {
+                  "deviceId": "r2",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "pc2",
+                  "port": "eth0"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "link",
+              "label": "R1 وR2 موصولان (الشبكة ⁦192.168.12.0/24⁩)",
+              "kind": "build.link",
+              "a": "r1",
+              "b": "r2"
+            },
+            {
+              "id": "r2",
+              "label": "R2 تعلّم الشبكة ⁦192.168.90.0/24⁩ بـ OSPF (الحرف O)",
+              "kind": "lab.route",
+              "deviceId": "r2",
+              "network": "192.168.90.0/24",
+              "code": "O"
+            },
+            {
+              "id": "r1",
+              "label": "R1 تعلّم الشبكة ⁦192.168.20.0/24⁩ بـ OSPF (الحرف O)",
+              "kind": "lab.route",
+              "deviceId": "r1",
+              "network": "192.168.20.0/24",
+              "code": "O"
+            },
+            {
+              "id": "ping",
+              "label": "PC2 يصل إلى PC1 في الشبكة ⁦192.168.90.0⁩ (⁦192.168.90.10⁩)",
+              "kind": "lab.reach",
+              "source": "pc2",
+              "destination": "192.168.90.10",
+              "value": true
+            }
+          ]
         }
       }
     },
@@ -4056,6 +6453,110 @@
         "m06-l04-p01-b05": {
           "kind": "shortInput",
           "answer": "0.0.255.255"
+        },
+        "m06-l04-p01-b06": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "router",
+              "pc"
+            ],
+            "lab": true
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "r1",
+                "kind": "router",
+                "label": "R1",
+                "x": 0.5,
+                "y": 0.2
+              },
+              {
+                "id": "pc1",
+                "kind": "pc",
+                "label": "PC1",
+                "x": 0.15,
+                "y": 0.85
+              },
+              {
+                "id": "pc2",
+                "kind": "pc",
+                "label": "PC2",
+                "x": 0.5,
+                "y": 0.85
+              },
+              {
+                "id": "pc3",
+                "kind": "pc",
+                "label": "PC3",
+                "x": 0.85,
+                "y": 0.85
+              }
+            ],
+            "links": [
+              {
+                "id": "l1",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "pc1",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l2",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/1"
+                },
+                "b": {
+                  "deviceId": "pc2",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l3",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/2"
+                },
+                "b": {
+                  "deviceId": "pc3",
+                  "port": "eth0"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "blocked",
+              "label": "PC1 من الشبكة ⁦172.16.0.0/16⁩ لا يصل إلى PC3 (ممنوع بالقائمة)",
+              "kind": "lab.reach",
+              "source": "pc1",
+              "destination": "192.168.2.10",
+              "value": false
+            },
+            {
+              "id": "pc2pc3",
+              "label": "PC2 ما زال يصل إلى PC3 (⁦192.168.2.10⁩)",
+              "kind": "lab.reach",
+              "source": "pc2",
+              "destination": "192.168.2.10",
+              "value": true
+            },
+            {
+              "id": "pc1pc2",
+              "label": "PC1 ما زال يصل إلى PC2 (القائمة تحمي شبكة PC3 فقط)",
+              "kind": "lab.reach",
+              "source": "pc1",
+              "destination": "192.168.1.10",
+              "value": true
+            }
+          ]
         }
       }
     },
@@ -4548,6 +7049,103 @@
           "correct": [
             "o1"
           ]
+        },
+        "m07-l04-p01-b04": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "router",
+              "pc"
+            ]
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "r1",
+                "kind": "router",
+                "label": "R1",
+                "x": 0.5,
+                "y": 0.2
+              },
+              {
+                "id": "pc1",
+                "kind": "pc",
+                "label": "PC1",
+                "x": 0.2,
+                "y": 0.85
+              },
+              {
+                "id": "pc2",
+                "kind": "pc",
+                "label": "PC2",
+                "x": 0.8,
+                "y": 0.85
+              }
+            ],
+            "links": [
+              {
+                "id": "l1",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "pc1",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l2",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/1"
+                },
+                "b": {
+                  "deviceId": "pc2",
+                  "port": "eth0"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "addr",
+              "label": "PC1 حصل على العنوان الأوّل في الشبكة: ⁦192.168.10.25⁩",
+              "weight": 1,
+              "kind": "host.address",
+              "deviceId": "pc1",
+              "adapter": "eth0",
+              "value": "192.168.10.25"
+            },
+            {
+              "id": "mask",
+              "label": "قناع PC1 هو قناع ⁦/29⁩: ⁦255.255.255.248⁩",
+              "weight": 1,
+              "kind": "host.mask",
+              "deviceId": "pc1",
+              "adapter": "eth0",
+              "value": "255.255.255.248"
+            },
+            {
+              "id": "gw",
+              "label": "بوّابة PC1 هي العنوان الأخير الممكن: ⁦192.168.10.30⁩",
+              "weight": 1,
+              "kind": "host.gateway",
+              "deviceId": "pc1",
+              "adapter": "eth0",
+              "value": "192.168.10.30"
+            },
+            {
+              "id": "far",
+              "label": "PC1 يصل إلى PC2 في شبكة أخرى (عبر البوّابة)",
+              "weight": 1,
+              "kind": "reachability",
+              "source": "pc1",
+              "destination": "pc2",
+              "value": true
+            }
+          ]
         }
       }
     },
@@ -4570,6 +7168,109 @@
           "correct": [
             "o4"
           ]
+        },
+        "m07-l04-p03-b04": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "router",
+              "pc"
+            ],
+            "lab": true
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "r1",
+                "kind": "router",
+                "label": "R1",
+                "x": 0.3,
+                "y": 0.2
+              },
+              {
+                "id": "r2",
+                "kind": "router",
+                "label": "R2",
+                "x": 0.7,
+                "y": 0.2
+              },
+              {
+                "id": "pc1",
+                "kind": "pc",
+                "label": "PC1",
+                "x": 0.3,
+                "y": 0.85
+              },
+              {
+                "id": "pc2",
+                "kind": "pc",
+                "label": "PC2",
+                "x": 0.7,
+                "y": 0.85
+              }
+            ],
+            "links": [
+              {
+                "id": "l1",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/1"
+                },
+                "b": {
+                  "deviceId": "r2",
+                  "port": "g0/1"
+                }
+              },
+              {
+                "id": "l2",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "pc1",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l3",
+                "a": {
+                  "deviceId": "r2",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "pc2",
+                  "port": "eth0"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "link",
+              "label": "R1 وR2 موصولان (الشبكة ⁦200.20.20.0/24⁩)",
+              "kind": "build.link",
+              "a": "r1",
+              "b": "r2"
+            },
+            {
+              "id": "route",
+              "label": "في جدول R1 الشبكة ⁦172.16.10.32/28⁩ بتوجيه ثابت (الحرف S)",
+              "kind": "lab.route",
+              "deviceId": "r1",
+              "network": "172.16.10.32/28",
+              "code": "S"
+            },
+            {
+              "id": "ping",
+              "label": "PC1 يصل إلى PC2 (⁦172.16.10.40⁩) في الشبكة ⁦172.16.10.32/28⁩",
+              "kind": "lab.reach",
+              "source": "pc1",
+              "destination": "172.16.10.40",
+              "value": true
+            }
+          ]
         }
       }
     },
@@ -4580,6 +7281,148 @@
           "kind": "multipleChoice",
           "correct": [
             "o3"
+          ]
+        },
+        "m07-l04-p04-b07": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "switch",
+              "pc"
+            ]
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "sw1",
+                "kind": "switch",
+                "label": "SW1",
+                "x": 0.2,
+                "y": 0.2
+              },
+              {
+                "id": "sw2",
+                "kind": "switch",
+                "label": "SW2",
+                "x": 0.6,
+                "y": 0.2
+              },
+              {
+                "id": "pc1",
+                "kind": "pc",
+                "label": "PC1",
+                "x": 0.35,
+                "y": 0.85
+              },
+              {
+                "id": "pc2",
+                "kind": "pc",
+                "label": "PC2",
+                "x": 0.6,
+                "y": 0.85
+              },
+              {
+                "id": "pc3",
+                "kind": "pc",
+                "label": "PC3",
+                "x": 0.85,
+                "y": 0.85
+              }
+            ],
+            "links": [
+              {
+                "id": "l1",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "g0/1"
+                },
+                "b": {
+                  "deviceId": "sw2",
+                  "port": "g0/1"
+                }
+              },
+              {
+                "id": "l2",
+                "a": {
+                  "deviceId": "sw2",
+                  "port": "f0/1"
+                },
+                "b": {
+                  "deviceId": "pc1",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l3",
+                "a": {
+                  "deviceId": "sw2",
+                  "port": "f0/2"
+                },
+                "b": {
+                  "deviceId": "pc2",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l4",
+                "a": {
+                  "deviceId": "sw2",
+                  "port": "f0/3"
+                },
+                "b": {
+                  "deviceId": "pc3",
+                  "port": "eth0"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "ps",
+              "label": "SW2: port security مفعّل على ⁦f0/2⁩",
+              "weight": 1,
+              "kind": "switch.portSecurity",
+              "deviceId": "sw2",
+              "interface": "f0/2",
+              "value": true
+            },
+            {
+              "id": "max",
+              "label": "SW2: عنوان MAC واحد فقط مسموح على ⁦f0/2⁩ (maximum 1)",
+              "weight": 1,
+              "kind": "switch.portSecurityMaximum",
+              "deviceId": "sw2",
+              "interface": "f0/2",
+              "value": 1
+            },
+            {
+              "id": "blocked",
+              "label": "الحاسوب الغريب على ⁦f0/2⁩ لا يصل إلى PC1 (الإطار لا يُنقل)",
+              "weight": 1,
+              "kind": "reachability",
+              "source": "pc2",
+              "destination": "pc1",
+              "value": false
+            },
+            {
+              "id": "errdis",
+              "label": "SW2: المنفذ ⁦f0/2⁩ أُغلق بعد الـ ping: حالة ⁦err-disabled⁩",
+              "weight": 1,
+              "kind": "switch.portErrDisabled",
+              "deviceId": "sw2",
+              "interface": "f0/2",
+              "value": true
+            },
+            {
+              "id": "others",
+              "label": "PC1 ما زال يصل إلى PC3 (باقي المنافذ تعمل)",
+              "weight": 1,
+              "kind": "reachability",
+              "source": "pc1",
+              "destination": "pc3",
+              "value": true
+            }
           ]
         }
       }
@@ -4602,6 +7445,61 @@
           "kind": "multipleChoice",
           "correct": [
             "o2"
+          ]
+        },
+        "m07-l04-p06-b04": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "switch"
+            ]
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "sw1",
+                "kind": "switch",
+                "label": "SW1",
+                "x": 0.5,
+                "y": 0.4
+              }
+            ],
+            "links": []
+          },
+          "checks": [
+            {
+              "id": "secret",
+              "label": "SW1: ⁦enable secret⁩ هي cisco — هي التي تُطلب بعد enable",
+              "weight": 1,
+              "kind": "switch.enableSecret",
+              "deviceId": "sw1",
+              "value": "cisco"
+            },
+            {
+              "id": "vty",
+              "label": "SW1: كلمة مرور خطوط vty (الاتصال بـ Telnet) هي class",
+              "weight": 1,
+              "kind": "switch.vtyPassword",
+              "deviceId": "sw1",
+              "value": "class"
+            },
+            {
+              "id": "vtylogin",
+              "label": "SW1: ⁦login⁩ على خطوط vty — بدونه لا تُطلب كلمة المرور",
+              "weight": 1,
+              "kind": "switch.vtyLogin",
+              "deviceId": "sw1",
+              "value": true
+            },
+            {
+              "id": "con",
+              "label": "SW1: كلمة مرور الـ console هي password",
+              "weight": 1,
+              "kind": "switch.consolePassword",
+              "deviceId": "sw1",
+              "value": "password"
+            }
           ]
         }
       }
@@ -4872,6 +7770,137 @@
           "correct": [
             "o2"
           ]
+        },
+        "m08-l03-p08-b06": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "switch",
+              "pc"
+            ]
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "sw1",
+                "kind": "switch",
+                "label": "SW1",
+                "x": 0.3,
+                "y": 0.3
+              },
+              {
+                "id": "sw2",
+                "kind": "switch",
+                "label": "SW2",
+                "x": 0.7,
+                "y": 0.3
+              },
+              {
+                "id": "pc1",
+                "kind": "pc",
+                "label": "PC1",
+                "x": 0.15,
+                "y": 0.85
+              },
+              {
+                "id": "pc2",
+                "kind": "pc",
+                "label": "PC2",
+                "x": 0.85,
+                "y": 0.85
+              }
+            ],
+            "links": [
+              {
+                "id": "l1",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/1"
+                },
+                "b": {
+                  "deviceId": "sw2",
+                  "port": "f0/1"
+                }
+              },
+              {
+                "id": "l2",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/2"
+                },
+                "b": {
+                  "deviceId": "pc1",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l3",
+                "a": {
+                  "deviceId": "sw2",
+                  "port": "f0/4"
+                },
+                "b": {
+                  "deviceId": "pc2",
+                  "port": "eth0"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "link",
+              "label": "SW1 وSW2 موصولان (الخطّ بين المفتاحين)",
+              "kind": "build.link",
+              "a": "sw1",
+              "b": "sw2"
+            },
+            {
+              "id": "t1",
+              "label": "SW1: المنفذ ⁦f0/1⁩ نحو SW2 في وضع Trunk",
+              "weight": 1,
+              "kind": "switch.portMode",
+              "deviceId": "sw1",
+              "interface": "f0/1",
+              "value": "trunk"
+            },
+            {
+              "id": "t2",
+              "label": "SW2: المنفذ ⁦f0/1⁩ نحو SW1 في وضع Trunk",
+              "weight": 1,
+              "kind": "switch.portMode",
+              "deviceId": "sw2",
+              "interface": "f0/1",
+              "value": "trunk"
+            },
+            {
+              "id": "a1",
+              "label": "SW1: المنفذ ⁦f0/2⁩ (PC0) في VLAN 10",
+              "weight": 1,
+              "kind": "switch.accessVlan",
+              "deviceId": "sw1",
+              "interface": "f0/2",
+              "value": 10
+            },
+            {
+              "id": "a2",
+              "label": "SW2: المنفذ ⁦f0/4⁩ (PC5) في VLAN 10",
+              "weight": 1,
+              "kind": "switch.accessVlan",
+              "deviceId": "sw2",
+              "interface": "f0/4",
+              "value": 10
+            },
+            {
+              "id": "far",
+              "label": "PC0 — في المختبر PC1 — يصل إلى PC5 — في المختبر PC2 — عبر المفتاحين",
+              "weight": 1,
+              "kind": "reachability",
+              "source": "pc1",
+              "destination": "pc2",
+              "value": true
+            }
+          ]
         }
       }
     },
@@ -4971,6 +8000,139 @@
           "correct": [
             "o3"
           ]
+        },
+        "m08-l04-p01-b08": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "switch",
+              "pc"
+            ]
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "sw1",
+                "kind": "switch",
+                "label": "SW1",
+                "x": 0.5,
+                "y": 0.3
+              },
+              {
+                "id": "pc1",
+                "kind": "pc",
+                "label": "PC1",
+                "x": 0.2,
+                "y": 0.85
+              },
+              {
+                "id": "pc2",
+                "kind": "pc",
+                "label": "PC2",
+                "x": 0.5,
+                "y": 0.85
+              },
+              {
+                "id": "pc3",
+                "kind": "pc",
+                "label": "PC3",
+                "x": 0.8,
+                "y": 0.85
+              }
+            ],
+            "links": [
+              {
+                "id": "l1",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/1"
+                },
+                "b": {
+                  "deviceId": "pc1",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l2",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/2"
+                },
+                "b": {
+                  "deviceId": "pc2",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l3",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/3"
+                },
+                "b": {
+                  "deviceId": "pc3",
+                  "port": "eth0"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "ps",
+              "label": "المفتاح: Port Security مفعّل على ⁦f0/2⁩",
+              "weight": 1,
+              "kind": "switch.portSecurity",
+              "deviceId": "sw1",
+              "interface": "f0/2",
+              "value": true
+            },
+            {
+              "id": "max",
+              "label": "المفتاح: عنوان MAC واحد فقط على ⁦f0/2⁩ (maximum 1)",
+              "weight": 1,
+              "kind": "switch.portSecurityMaximum",
+              "deviceId": "sw1",
+              "interface": "f0/2",
+              "value": 1
+            },
+            {
+              "id": "viol",
+              "label": "المفتاح: عند المخالفة يعمل الافتراض shutdown",
+              "weight": 1,
+              "kind": "switch.portSecurityViolation",
+              "deviceId": "sw1",
+              "interface": "f0/2",
+              "value": "shutdown"
+            },
+            {
+              "id": "errdis",
+              "label": "بعد أن أرسل PC2، المنفذ ⁦f0/2⁩ مُغلَق (err-disabled)",
+              "weight": 1,
+              "kind": "switch.portErrDisabled",
+              "deviceId": "sw1",
+              "interface": "f0/2",
+              "value": true
+            },
+            {
+              "id": "blocked",
+              "label": "PC2 لا يصل إلى PC1: إطاره لا يُنقَل",
+              "weight": 1,
+              "kind": "reachability",
+              "source": "pc2",
+              "destination": "pc1",
+              "value": false
+            },
+            {
+              "id": "others",
+              "label": "PC1 ما زال يصل إلى PC3 (المنافذ الأخرى تعمل)",
+              "weight": 1,
+              "kind": "reachability",
+              "source": "pc1",
+              "destination": "pc3",
+              "value": true
+            }
+          ]
         }
       }
     },
@@ -4981,6 +8143,128 @@
           "kind": "multipleChoice",
           "correct": [
             "o1"
+          ]
+        },
+        "m08-l04-p02-b05": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "router",
+              "pc",
+              "server"
+            ],
+            "lab": true
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "r1",
+                "kind": "router",
+                "label": "R1",
+                "x": 0.5,
+                "y": 0.15
+              },
+              {
+                "id": "pc1",
+                "kind": "pc",
+                "label": "PC1",
+                "x": 0.15,
+                "y": 0.85
+              },
+              {
+                "id": "pc2",
+                "kind": "pc",
+                "label": "PC2",
+                "x": 0.5,
+                "y": 0.85
+              },
+              {
+                "id": "srv1",
+                "kind": "server",
+                "label": "SRV1",
+                "x": 0.85,
+                "y": 0.85
+              }
+            ],
+            "links": [
+              {
+                "id": "l1",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "pc1",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l2",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/1"
+                },
+                "b": {
+                  "deviceId": "pc2",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l3",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/2"
+                },
+                "b": {
+                  "deviceId": "srv1",
+                  "port": "eth0"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "srv",
+              "label": "SRV1 (خادم الـ WEB) موصول بالراوتر R1",
+              "kind": "build.link",
+              "a": "r1",
+              "b": "srv1"
+            },
+            {
+              "id": "web10",
+              "label": "PC1 من VLAN 10 يفتح موقع الخادم (HTTP)",
+              "kind": "lab.reach",
+              "source": "pc1",
+              "destination": "10.10.30.100",
+              "value": true,
+              "proto": "http"
+            },
+            {
+              "id": "web20",
+              "label": "PC4 من VLAN 20 — في المختبر PC2 — لا يفتح موقع الخادم",
+              "kind": "lab.reach",
+              "source": "pc2",
+              "destination": "10.10.30.100",
+              "value": false,
+              "proto": "http"
+            },
+            {
+              "id": "ping10",
+              "label": "حتى PC1 لا يستطيع ping إلى الخادم (مسموح www فقط)",
+              "kind": "lab.reach",
+              "source": "pc1",
+              "destination": "10.10.30.100",
+              "value": false
+            },
+            {
+              "id": "pc4pc1",
+              "label": "PC4 ما زال يصل إلى PC1 (⁦10.10.10.1⁩): القائمة لا تمسّ غير الخادم",
+              "kind": "lab.reach",
+              "source": "pc2",
+              "destination": "10.10.10.1",
+              "value": true
+            }
           ]
         }
       }
@@ -5011,6 +8295,90 @@
           "kind": "multipleChoice",
           "correct": [
             "o2"
+          ]
+        },
+        "m08-l04-p04-b05": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "switch",
+              "pc"
+            ]
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "sw1",
+                "kind": "switch",
+                "label": "SW1",
+                "x": 0.5,
+                "y": 0.3
+              },
+              {
+                "id": "pc1",
+                "kind": "pc",
+                "label": "PC1",
+                "x": 0.5,
+                "y": 0.85
+              }
+            ],
+            "links": [
+              {
+                "id": "l1",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/1"
+                },
+                "b": {
+                  "deviceId": "pc1",
+                  "port": "eth0"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "secret",
+              "label": "SW1: كلمة enable secret هي cisco — هي التي تُطلب بعد enable",
+              "weight": 1,
+              "kind": "switch.enableSecret",
+              "deviceId": "sw1",
+              "value": "cisco"
+            },
+            {
+              "id": "enpw",
+              "label": "SW1: كلمة enable password هي class (موجودة، لكنّ secret أقوى منها)",
+              "weight": 1,
+              "kind": "switch.enablePassword",
+              "deviceId": "sw1",
+              "value": "class"
+            },
+            {
+              "id": "vty",
+              "label": "SW1: كلمة خطوط VTY، أي Telnet، هي class",
+              "weight": 1,
+              "kind": "switch.vtyPassword",
+              "deviceId": "sw1",
+              "value": "class"
+            },
+            {
+              "id": "vtylogin",
+              "label": "SW1: login على خطوط VTY — Telnet يطلب الكلمة",
+              "weight": 1,
+              "kind": "switch.vtyLogin",
+              "deviceId": "sw1",
+              "value": true
+            },
+            {
+              "id": "mgmt",
+              "label": "PC1 يصل إلى عنوان الإدارة في SW1 (⁦10.10.10.250⁩)",
+              "weight": 1,
+              "kind": "reachability",
+              "source": "pc1",
+              "destination": "sw1",
+              "value": true
+            }
           ]
         }
       }
@@ -5341,6 +8709,109 @@
           "correct": [
             "o2"
           ]
+        },
+        "m09-l03-p16-b04": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "router",
+              "pc"
+            ],
+            "lab": true
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "r1",
+                "kind": "router",
+                "label": "R1",
+                "x": 0.3,
+                "y": 0.15
+              },
+              {
+                "id": "r2",
+                "kind": "router",
+                "label": "R2",
+                "x": 0.7,
+                "y": 0.15
+              },
+              {
+                "id": "pc1",
+                "kind": "pc",
+                "label": "PC1",
+                "x": 0.3,
+                "y": 0.85
+              },
+              {
+                "id": "pc2",
+                "kind": "pc",
+                "label": "PC2",
+                "x": 0.7,
+                "y": 0.85
+              }
+            ],
+            "links": [
+              {
+                "id": "l1",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/1"
+                },
+                "b": {
+                  "deviceId": "r2",
+                  "port": "g0/1"
+                }
+              },
+              {
+                "id": "l2",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "pc1",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l3",
+                "a": {
+                  "deviceId": "r2",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "pc2",
+                  "port": "eth0"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "link",
+              "label": "R1 وR2 موصولان (الرابط ⁦10.0.0.0/24⁩)",
+              "kind": "build.link",
+              "a": "r1",
+              "b": "r2"
+            },
+            {
+              "id": "route",
+              "label": "R1 يعرف الشبكة ⁦172.31.0.0/16⁩ بتوجيه ثابت (S)",
+              "kind": "lab.route",
+              "deviceId": "r1",
+              "network": "172.31.0.0/16",
+              "code": "S"
+            },
+            {
+              "id": "ping",
+              "label": "PC1 يصل إلى PC2 (⁦172.31.0.10⁩) في شبكة الهدف",
+              "kind": "lab.reach",
+              "source": "pc1",
+              "destination": "172.31.0.10",
+              "value": true
+            }
+          ]
         }
       }
     },
@@ -5374,6 +8845,129 @@
           "correct": [
             "o3"
           ]
+        },
+        "m09-l03-p19-b04": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "router",
+              "switch",
+              "pc"
+            ],
+            "lab": true
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "r1",
+                "kind": "router",
+                "label": "R1",
+                "x": 0.5,
+                "y": 0.15
+              },
+              {
+                "id": "sw1",
+                "kind": "switch",
+                "label": "SW1",
+                "x": 0.25,
+                "y": 0.5
+              },
+              {
+                "id": "pc1",
+                "kind": "pc",
+                "label": "PC1",
+                "x": 0.1,
+                "y": 0.88
+              },
+              {
+                "id": "pc2",
+                "kind": "pc",
+                "label": "PC2",
+                "x": 0.4,
+                "y": 0.88
+              },
+              {
+                "id": "pc3",
+                "kind": "pc",
+                "label": "PC3",
+                "x": 0.8,
+                "y": 0.85
+              }
+            ],
+            "links": [
+              {
+                "id": "l1",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "sw1",
+                  "port": "g0/1"
+                }
+              },
+              {
+                "id": "l2",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/1"
+                },
+                "b": {
+                  "deviceId": "pc1",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l3",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/2"
+                },
+                "b": {
+                  "deviceId": "pc2",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l4",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/1"
+                },
+                "b": {
+                  "deviceId": "pc3",
+                  "port": "eth0"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "pc1",
+              "label": "PC1 (⁦172.16.200.200⁩) يصل إلى PC3 (⁦192.168.1.10⁩)",
+              "kind": "lab.reach",
+              "source": "pc1",
+              "destination": "192.168.1.10",
+              "value": true
+            },
+            {
+              "id": "blocked",
+              "label": "PC2 (⁦172.16.1.10⁩) لا يصل إلى PC3 (ما زالت شبكته ممنوعة)",
+              "kind": "lab.reach",
+              "source": "pc2",
+              "destination": "192.168.1.10",
+              "value": false
+            },
+            {
+              "id": "pc2gw",
+              "label": "PC2 ما زال يصل إلى بوّابته ⁦172.16.0.1⁩ (القائمة تمنعه من PC3 فقط)",
+              "kind": "lab.reach",
+              "source": "pc2",
+              "destination": "172.16.0.1",
+              "value": true
+            }
+          ]
         }
       }
     },
@@ -5398,6 +8992,126 @@
           "correct": [
             "o3"
           ]
+        },
+        "m09-l04-p01-b08": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "switch",
+              "pc"
+            ]
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "sw1",
+                "kind": "switch",
+                "label": "SW1",
+                "x": 0.3,
+                "y": 0.2
+              },
+              {
+                "id": "sw2",
+                "kind": "switch",
+                "label": "SW2",
+                "x": 0.7,
+                "y": 0.2
+              },
+              {
+                "id": "pc1",
+                "kind": "pc",
+                "label": "PC1",
+                "x": 0.3,
+                "y": 0.85
+              },
+              {
+                "id": "pc2",
+                "kind": "pc",
+                "label": "PC2",
+                "x": 0.7,
+                "y": 0.85
+              }
+            ],
+            "links": [
+              {
+                "id": "l1",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "g0/1"
+                },
+                "b": {
+                  "deviceId": "sw2",
+                  "port": "g0/1"
+                }
+              },
+              {
+                "id": "l2",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/1"
+                },
+                "b": {
+                  "deviceId": "pc1",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l3",
+                "a": {
+                  "deviceId": "sw2",
+                  "port": "f0/1"
+                },
+                "b": {
+                  "deviceId": "pc2",
+                  "port": "eth0"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "mode",
+              "label": "المفتاح الرئيسي SW1 في وضع VTP Server",
+              "weight": 1,
+              "kind": "switch.vtpMode",
+              "deviceId": "sw1",
+              "value": "server"
+            },
+            {
+              "id": "domain",
+              "label": "مجال VTP في SW1 هو Students",
+              "weight": 1,
+              "kind": "switch.vtpDomain",
+              "deviceId": "sw1",
+              "value": "Students"
+            },
+            {
+              "id": "pass",
+              "label": "كلمة مرور VTP في SW1 هي Tikshuv",
+              "weight": 1,
+              "kind": "switch.vtpPassword",
+              "deviceId": "sw1",
+              "value": "Tikshuv"
+            },
+            {
+              "id": "learned",
+              "label": "VLAN 12 وصلت إلى SW2 من الخادم",
+              "weight": 1,
+              "kind": "switch.vlanExists",
+              "deviceId": "sw2",
+              "vlan": 12
+            },
+            {
+              "id": "ping",
+              "label": "PC1 يصل إلى PC2 في VLAN 12 عبر الـ Trunk",
+              "weight": 1,
+              "kind": "reachability",
+              "source": "pc1",
+              "destination": "pc2",
+              "value": true
+            }
+          ]
         }
       }
     },
@@ -5420,6 +9134,122 @@
           "correct": [
             "o2"
           ]
+        },
+        "m09-l04-p03-b05": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "router",
+              "switch",
+              "pc"
+            ]
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "r1",
+                "kind": "router",
+                "label": "R1",
+                "x": 0.5,
+                "y": 0.1
+              },
+              {
+                "id": "sw1",
+                "kind": "switch",
+                "label": "SW1",
+                "x": 0.5,
+                "y": 0.45
+              },
+              {
+                "id": "pc1",
+                "kind": "pc",
+                "label": "PC1",
+                "x": 0.25,
+                "y": 0.88
+              },
+              {
+                "id": "pc2",
+                "kind": "pc",
+                "label": "PC2",
+                "x": 0.75,
+                "y": 0.88
+              }
+            ],
+            "links": [
+              {
+                "id": "l1",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/1"
+                },
+                "b": {
+                  "deviceId": "sw1",
+                  "port": "g0/1"
+                }
+              },
+              {
+                "id": "l2",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/1"
+                },
+                "b": {
+                  "deviceId": "pc1",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l3",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/2"
+                },
+                "b": {
+                  "deviceId": "pc2",
+                  "port": "eth0"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "trunk",
+              "label": "SW1: المنفذ ⁦g0/1⁩ نحو الراوتر في وضع Trunk",
+              "weight": 1,
+              "kind": "switch.portMode",
+              "deviceId": "sw1",
+              "interface": "g0/1",
+              "value": "trunk"
+            },
+            {
+              "id": "vlan",
+              "label": "R1: المنفذ الفرعي ⁦g0/1.20⁩ مربوط بـ VLAN 12",
+              "weight": 1,
+              "kind": "router.subinterfaceVlan",
+              "deviceId": "r1",
+              "interface": "g0/1.20",
+              "value": 12
+            },
+            {
+              "id": "addr",
+              "label": "R1: عنوان المنفذ الفرعي ⁦g0/1.20⁩ هو ⁦10.10.20.1⁩",
+              "weight": 1,
+              "kind": "router.ipAddress",
+              "deviceId": "r1",
+              "interface": "g0/1.20",
+              "value": "10.10.20.1"
+            },
+            {
+              "id": "far",
+              "label": "PC1 في VLAN10 يصل إلى PC2 في VLAN12",
+              "weight": 1,
+              "kind": "reachability",
+              "source": "pc1",
+              "destination": "pc2",
+              "value": true
+            }
+          ]
         }
       }
     },
@@ -5440,6 +9270,140 @@
         "m09-l04-p04-b06": {
           "kind": "shortInput",
           "answer": "10.20.0.254"
+        },
+        "m09-l04-p04-b07": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "router",
+              "switch",
+              "pc"
+            ]
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "r1",
+                "kind": "router",
+                "label": "R1",
+                "x": 0.5,
+                "y": 0.1
+              },
+              {
+                "id": "sw1",
+                "kind": "switch",
+                "label": "SW1",
+                "x": 0.5,
+                "y": 0.45
+              },
+              {
+                "id": "pc1",
+                "kind": "pc",
+                "label": "PC1",
+                "x": 0.2,
+                "y": 0.88
+              },
+              {
+                "id": "pc2",
+                "kind": "pc",
+                "label": "PC2",
+                "x": 0.5,
+                "y": 0.88
+              },
+              {
+                "id": "pc3",
+                "kind": "pc",
+                "label": "PC3",
+                "x": 0.8,
+                "y": 0.88
+              }
+            ],
+            "links": [
+              {
+                "id": "l1",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "sw1",
+                  "port": "g0/1"
+                }
+              },
+              {
+                "id": "l2",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/1"
+                },
+                "b": {
+                  "deviceId": "pc1",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l3",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/2"
+                },
+                "b": {
+                  "deviceId": "pc2",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l4",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/3"
+                },
+                "b": {
+                  "deviceId": "pc3",
+                  "port": "eth0"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "net",
+              "label": "المجمع Teachers يوزّع من الشبكة ⁦10.20.0.0/24⁩",
+              "weight": 1,
+              "kind": "router.dhcpNetwork",
+              "deviceId": "r1",
+              "pool": "Teachers",
+              "value": "10.20.0.0 255.255.255.0"
+            },
+            {
+              "id": "gw",
+              "label": "المجمع Teachers يعطي البوّابة ⁦10.20.0.254⁩",
+              "weight": 1,
+              "kind": "router.dhcpDefaultRouter",
+              "deviceId": "r1",
+              "pool": "Teachers",
+              "value": "10.20.0.254"
+            },
+            {
+              "id": "lease",
+              "label": "PC1 أخذ عنوانه من DHCP",
+              "weight": 1,
+              "kind": "host.dhcpLease",
+              "deviceId": "pc1",
+              "adapter": "eth0",
+              "value": true
+            },
+            {
+              "id": "pcgw",
+              "label": "بوّابة PC1 التي وصلته من DHCP هي ⁦10.20.0.254⁩",
+              "weight": 1,
+              "kind": "host.gateway",
+              "deviceId": "pc1",
+              "adapter": "eth0",
+              "value": "10.20.0.254"
+            }
+          ]
         }
       }
     },

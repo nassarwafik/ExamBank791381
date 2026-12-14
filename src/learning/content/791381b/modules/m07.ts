@@ -2014,6 +2014,225 @@ const m07: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l04-p01-b04",
+              "type": "simulation",
+              "origin": "teacher-enrichment",
+              "simulationType": "network-build",
+              "version": 1,
+              "title": "جرّب في المختبر: حاسوب في الشبكة ⁦192.168.10.24/29⁩",
+              "description": "ابنِ شبكة صغيرة، وعرّف الحاسوب PC1 كما طُلب في السؤال (العنوان الأوّل، القناع، البوّابة)، ثم اضغط «تحقّق من شبكتي».",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "fallback": {
+                "text": "PC1: العنوان ⁦192.168.10.25⁩ · القناع ⁦255.255.255.248⁩ · البوّابة ⁦192.168.10.30⁩."
+              },
+              "config": {
+                "task": {
+                  "intro": "في الامتحان لا يوجد رسم، لذلك نبني شبكة صغيرة بدلًا منه: راوتر R1 وحاسوبين. أضف R1 أوّلًا، ثم PC1 ثم PC2. صِل ⁦R1 g0/0⁩ بـ PC1، و⁦R1 g0/1⁩ بـ PC2. في R1: المنفذ ⁦g0/0⁩ بالعنوان ⁦192.168.10.30⁩ والقناع ⁦255.255.255.248⁩ (هذا العنوان الأخير الممكن في الشبكة ⁦192.168.10.24/29⁩ — بوّابة الشبكة)، والمنفذ ⁦g0/1⁩ بالعنوان ⁦192.168.20.1⁩ والقناع ⁦255.255.255.0⁩. لا تنسَ ⁦no shutdown⁩ في كل منفذ. الحاسوب PC2 هو حاسوب في شبكة أخرى: ⁦PC2 = 192.168.20.10⁩، القناع ⁦255.255.255.0⁩، والبوّابة ⁦192.168.20.1⁩. المطلوب: عرّف في PC1 في نافذة ⁦IP Configuration⁩ العنوان والقناع والبوّابة حسب طلبات السؤال — هذا هو جواب البند «أ».",
+                  "goals": [
+                    {
+                      "id": "addr",
+                      "label": "PC1 حصل على العنوان الأوّل في الشبكة: ⁦192.168.10.25⁩"
+                    },
+                    {
+                      "id": "mask",
+                      "label": "قناع PC1 هو قناع ⁦/29⁩: ⁦255.255.255.248⁩"
+                    },
+                    {
+                      "id": "gw",
+                      "label": "بوّابة PC1 هي العنوان الأخير الممكن: ⁦192.168.10.30⁩"
+                    },
+                    {
+                      "id": "far",
+                      "label": "PC1 يصل إلى PC2 في شبكة أخرى (عبر البوّابة)"
+                    }
+                  ],
+                  "kinds": [
+                    "router",
+                    "pc"
+                  ]
+                },
+                "checks": [
+                  {
+                    "id": "addr",
+                    "label": "PC1 حصل على العنوان الأوّل في الشبكة: ⁦192.168.10.25⁩",
+                    "weight": 1,
+                    "kind": "host.address",
+                    "deviceId": "pc1",
+                    "adapter": "eth0",
+                    "value": "192.168.10.25"
+                  },
+                  {
+                    "id": "mask",
+                    "label": "قناع PC1 هو قناع ⁦/29⁩: ⁦255.255.255.248⁩",
+                    "weight": 1,
+                    "kind": "host.mask",
+                    "deviceId": "pc1",
+                    "adapter": "eth0",
+                    "value": "255.255.255.248"
+                  },
+                  {
+                    "id": "gw",
+                    "label": "بوّابة PC1 هي العنوان الأخير الممكن: ⁦192.168.10.30⁩",
+                    "weight": 1,
+                    "kind": "host.gateway",
+                    "deviceId": "pc1",
+                    "adapter": "eth0",
+                    "value": "192.168.10.30"
+                  },
+                  {
+                    "id": "far",
+                    "label": "PC1 يصل إلى PC2 في شبكة أخرى (عبر البوّابة)",
+                    "weight": 1,
+                    "kind": "reachability",
+                    "source": "pc1",
+                    "destination": "pc2",
+                    "value": true
+                  }
+                ],
+                "feedback": {
+                  "correctFeedback": "ممتاز! بنيت شبكة السؤال وبرمجتها بنفسك، وهي تعمل كما في الامتحان.",
+                  "incorrectFeedback": "شبكتك لا تحقّق كل الأهداف بعد. انظر إلى الأهداف المعلّمة بـ ✕.",
+                  "hints": [
+                    "⁦/29⁩ يترك 3 بتّات للحواسيب: 8 عناوين، من ⁦192.168.10.24⁩ حتى ⁦192.168.10.31⁩. القناع ⁦255.255.255.248⁩ (لأنّ 256 − 8 = 248).",
+                    "العنوان ⁦192.168.10.24⁩ عنوان الشبكة، و⁦192.168.10.31⁩ عنوان البثّ — لا يُعطيان لجهاز.",
+                    "في PC1: العنوان ⁦192.168.10.25⁩، القناع ⁦255.255.255.248⁩، البوّابة ⁦192.168.10.30⁩."
+                  ],
+                  "explanation": "الحاسوب يأخذ العنوان الأوّل الممكن ⁦192.168.10.25⁩، والبوّابة هي العنوان الأخير الممكن ⁦192.168.10.30⁩ — وهو عنوان منفذ الراوتر في هذه الشبكة. القناع ⁦255.255.255.248⁩ يقول للحاسوب إنّ شبكته من 24 حتى 31؛ كل عنوان خارجها، مثل PC2، يُرسل إلى البوّابة، والراوتر ينقله إلى الشبكة الأخرى."
+                },
+                "solution": {
+                  "config": {
+                    "v": 2,
+                    "devices": [
+                      {
+                        "id": "r1",
+                        "kind": "router",
+                        "label": "R1",
+                        "x": 0.5,
+                        "y": 0.2
+                      },
+                      {
+                        "id": "pc1",
+                        "kind": "pc",
+                        "label": "PC1",
+                        "x": 0.2,
+                        "y": 0.85
+                      },
+                      {
+                        "id": "pc2",
+                        "kind": "pc",
+                        "label": "PC2",
+                        "x": 0.8,
+                        "y": 0.85
+                      }
+                    ],
+                    "links": [
+                      {
+                        "id": "l1",
+                        "a": {
+                          "deviceId": "r1",
+                          "port": "g0/0"
+                        },
+                        "b": {
+                          "deviceId": "pc1",
+                          "port": "eth0"
+                        }
+                      },
+                      {
+                        "id": "l2",
+                        "a": {
+                          "deviceId": "r1",
+                          "port": "g0/1"
+                        },
+                        "b": {
+                          "deviceId": "pc2",
+                          "port": "eth0"
+                        }
+                      }
+                    ]
+                  },
+                  "actions": [
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "enable"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "configure terminal"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "interface g0/0"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "ip address 192.168.10.30 255.255.255.248"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "no shutdown"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "exit"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "interface g0/1"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "ip address 192.168.20.1 255.255.255.0"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "no shutdown"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "exit"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "end"
+                    },
+                    {
+                      "type": "host.setStatic",
+                      "deviceId": "pc1",
+                      "adapter": "eth0",
+                      "address": "192.168.10.25",
+                      "mask": "255.255.255.248",
+                      "gateway": "192.168.10.30",
+                      "dns": ""
+                    },
+                    {
+                      "type": "host.setStatic",
+                      "deviceId": "pc2",
+                      "adapter": "eth0",
+                      "address": "192.168.20.10",
+                      "mask": "255.255.255.0",
+                      "gateway": "192.168.20.1",
+                      "dns": ""
+                    }
+                  ]
+                }
+              }
             }
           ]
         },
@@ -2139,6 +2358,292 @@ const m07: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l04-p03-b04",
+              "type": "simulation",
+              "origin": "teacher-enrichment",
+              "simulationType": "network-build",
+              "version": 1,
+              "title": "جرّب في المختبر: الأمر ⁦ip route⁩ في الراوتر R1",
+              "description": "ابنِ راوترين، واكتب في R1 أمر التوجيه الثابت من السؤال، ثم اضغط «تحقّق من شبكتي»: هل وصلت الرزم إلى الشبكة ⁦172.16.10.32/28⁩؟",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "fallback": {
+                "text": "R1: ⁦ip route 172.16.10.32 255.255.255.240 200.20.20.1⁩."
+              },
+              "config": {
+                "task": {
+                  "intro": "في الامتحان يوجد الأمر فقط، لذلك نبني شبكة صغيرة بدلًا من الرسم: راوتران وحاسوبان. أضف R1 أوّلًا ثم R2، ثم PC1 ثم PC2. صِل ⁦R1 g0/0⁩ بـ PC1، و⁦R2 g0/0⁩ بـ PC2، و⁦R1 g0/1⁩ بـ ⁦R2 g0/1⁩. العناوين: ⁦R1 g0/0 = 192.168.1.1/24⁩، ⁦R1 g0/1 = 200.20.20.2/24⁩، ⁦R2 g0/1 = 200.20.20.1/24⁩ (هذا العنوان ⁦200.20.20.1⁩ من السؤال)، ⁦R2 g0/0 = 172.16.10.33⁩ والقناع ⁦255.255.255.240⁩ (الشبكة ⁦172.16.10.32/28⁩). لا تنسَ ⁦no shutdown⁩ في كل منفذ. ⁦PC1 = 192.168.1.10/24⁩ وبوّابته ⁦192.168.1.1⁩؛ ⁦PC2 = 172.16.10.40⁩ والقناع ⁦255.255.255.240⁩ وبوّابته ⁦172.16.10.33⁩. في R2 اكتب طريق العودة: ⁦ip route 192.168.1.0 255.255.255.0 200.20.20.2⁩. المطلوب: في R1 اكتب الأمر من السؤال، ثم جرّب ⁦show ip route⁩.",
+                  "goals": [
+                    {
+                      "id": "link",
+                      "label": "R1 وR2 موصولان (الشبكة ⁦200.20.20.0/24⁩)"
+                    },
+                    {
+                      "id": "route",
+                      "label": "في جدول R1 الشبكة ⁦172.16.10.32/28⁩ بتوجيه ثابت (الحرف S)"
+                    },
+                    {
+                      "id": "ping",
+                      "label": "PC1 يصل إلى PC2 (⁦172.16.10.40⁩) في الشبكة ⁦172.16.10.32/28⁩"
+                    }
+                  ],
+                  "kinds": [
+                    "router",
+                    "pc"
+                  ],
+                  "lab": true
+                },
+                "checks": [
+                  {
+                    "id": "link",
+                    "label": "R1 وR2 موصولان (الشبكة ⁦200.20.20.0/24⁩)",
+                    "kind": "build.link",
+                    "a": "r1",
+                    "b": "r2"
+                  },
+                  {
+                    "id": "route",
+                    "label": "في جدول R1 الشبكة ⁦172.16.10.32/28⁩ بتوجيه ثابت (الحرف S)",
+                    "kind": "lab.route",
+                    "deviceId": "r1",
+                    "network": "172.16.10.32/28",
+                    "code": "S"
+                  },
+                  {
+                    "id": "ping",
+                    "label": "PC1 يصل إلى PC2 (⁦172.16.10.40⁩) في الشبكة ⁦172.16.10.32/28⁩",
+                    "kind": "lab.reach",
+                    "source": "pc1",
+                    "destination": "172.16.10.40",
+                    "value": true
+                  }
+                ],
+                "feedback": {
+                  "correctFeedback": "ممتاز! بنيت شبكة السؤال وبرمجتها بنفسك، وهي تعمل كما في الامتحان.",
+                  "incorrectFeedback": "شبكتك لا تحقّق كل الأهداف بعد. انظر إلى الأهداف المعلّمة بـ ✕.",
+                  "hints": [
+                    "صيغة الأمر: ⁦ip route⁩ ثم الشبكة الهدف ثم قناعها ثم عنوان الراوتر التالي.",
+                    "الشبكة الهدف ⁦172.16.10.32⁩، القناع ⁦255.255.255.240⁩ (أي ⁦/28⁩)، والراوتر التالي ⁦200.20.20.1⁩ — هو R2.",
+                    "في R1: ⁦ip route 172.16.10.32 255.255.255.240 200.20.20.1⁩. ثم في R1 ⁦show ip route⁩: يظهر ⁦S 172.16.10.32/28 via 200.20.20.1⁩."
+                  ],
+                  "explanation": "الأمر يقول لـ R1: كل رزمة إلى الشبكة ⁦172.16.10.32/28⁩ أرسلها إلى العنوان ⁦200.20.20.1⁩. هذا العنوان هو R2، وR2 موصول بهذه الشبكة مباشرة فيوصل الرزمة إلى PC2. لذلك ظهر في جدول R1 سطر بالحرف ⁦S⁩ (توجيه ثابت)، ووصل PC1 إلى PC2 — وهذا جواب البند: الإمكانيّة 4."
+                },
+                "solution": {
+                  "config": {
+                    "v": 2,
+                    "devices": [
+                      {
+                        "id": "r1",
+                        "kind": "router",
+                        "label": "R1",
+                        "x": 0.3,
+                        "y": 0.2
+                      },
+                      {
+                        "id": "r2",
+                        "kind": "router",
+                        "label": "R2",
+                        "x": 0.7,
+                        "y": 0.2
+                      },
+                      {
+                        "id": "pc1",
+                        "kind": "pc",
+                        "label": "PC1",
+                        "x": 0.3,
+                        "y": 0.85
+                      },
+                      {
+                        "id": "pc2",
+                        "kind": "pc",
+                        "label": "PC2",
+                        "x": 0.7,
+                        "y": 0.85
+                      }
+                    ],
+                    "links": [
+                      {
+                        "id": "l1",
+                        "a": {
+                          "deviceId": "r1",
+                          "port": "g0/1"
+                        },
+                        "b": {
+                          "deviceId": "r2",
+                          "port": "g0/1"
+                        }
+                      },
+                      {
+                        "id": "l2",
+                        "a": {
+                          "deviceId": "r1",
+                          "port": "g0/0"
+                        },
+                        "b": {
+                          "deviceId": "pc1",
+                          "port": "eth0"
+                        }
+                      },
+                      {
+                        "id": "l3",
+                        "a": {
+                          "deviceId": "r2",
+                          "port": "g0/0"
+                        },
+                        "b": {
+                          "deviceId": "pc2",
+                          "port": "eth0"
+                        }
+                      }
+                    ]
+                  },
+                  "actions": [
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "enable"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "configure terminal"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "interface g0/0"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "ip address 192.168.1.1 255.255.255.0"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "no shutdown"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "exit"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "interface g0/1"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "ip address 200.20.20.2 255.255.255.0"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "no shutdown"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "exit"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "ip route 172.16.10.32 255.255.255.240 200.20.20.1"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r1",
+                      "command": "end"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "enable"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "configure terminal"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "interface g0/0"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "ip address 172.16.10.33 255.255.255.240"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "no shutdown"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "exit"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "interface g0/1"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "ip address 200.20.20.1 255.255.255.0"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "no shutdown"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "exit"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "ip route 192.168.1.0 255.255.255.0 200.20.20.2"
+                    },
+                    {
+                      "type": "router.command",
+                      "deviceId": "r2",
+                      "command": "end"
+                    },
+                    {
+                      "type": "host.setStatic",
+                      "deviceId": "pc1",
+                      "adapter": "eth0",
+                      "address": "192.168.1.10",
+                      "mask": "255.255.255.0",
+                      "gateway": "192.168.1.1",
+                      "dns": ""
+                    },
+                    {
+                      "type": "host.setStatic",
+                      "deviceId": "pc2",
+                      "adapter": "eth0",
+                      "address": "172.16.10.40",
+                      "mask": "255.255.255.240",
+                      "gateway": "172.16.10.33",
+                      "dns": ""
+                    }
+                  ]
+                }
+              }
             }
           ]
         },
@@ -2229,6 +2734,278 @@ const m07: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l04-p04-b07",
+              "type": "simulation",
+              "origin": "teacher-enrichment",
+              "simulationType": "network-build",
+              "version": 1,
+              "title": "جرّب في المختبر: port security في المفتاح SW2",
+              "description": "ابنِ SW2 وحواسيبه، واكتب في SW2 أوامر port security من السؤال، ثم أرسل ping من الحاسوب على المنفذ ⁦f0/2⁩ وانظر ماذا يحدث.",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "fallback": {
+                "text": "SW2: ⁦interface f0/2⁩ · ⁦switchport mode access⁩ · ⁦switchport port-security⁩ · ⁦switchport port-security maximum 1⁩ · ⁦switchport port-security mac-address aaaa.bbbb.cccc⁩ · ثم من PC2: ⁦ping 10.10.10.1⁩."
+              },
+              "config": {
+                "task": {
+                  "intro": "ابنِ مفتاحين وثلاثة حواسيب: أضف SW1 أوّلًا ثم SW2 (هكذا يحمل المفتاح الثاني الاسم SW2 كما في الرسم)، ثم PC1 ثم PC2 ثم PC3. صِل ⁦SW1 g0/1⁩ بـ ⁦SW2 g0/1⁩، وفي SW2: PC1 بـ ⁦f0/1⁩، وPC2 بـ ⁦f0/2⁩، وPC3 بـ ⁦f0/3⁩. العناوين كما في الرسم (القناع ⁦255.255.255.0⁩، بلا بوّابة): ⁦PC1 = 10.10.10.1⁩، ⁦PC2 = 10.10.10.2⁩، ⁦PC3 = 10.10.10.3⁩. لا حاجة لتعريف VLAN في هذا التمرين. انتبه: في المختبر لكل حاسوب عنوان MAC خاصّ به، وليس بينها ⁦aaaa.bbbb.cccc⁩. لذلك الحاسوب على المنفذ ⁦f0/2⁩ هنا يلعب دور الحاسوب الغريب ⁦1111.2222.3333⁩ من السؤال. المطلوب: (1) في SW2 اكتب الأوامر الخمسة من السؤال على ⁦interface f0/2⁩؛ (2) من Command Prompt في PC2 اكتب ⁦ping 10.10.10.1⁩؛ (3) في SW2 جرّب ⁦show port-security interface f0/2⁩.",
+                  "goals": [
+                    {
+                      "id": "ps",
+                      "label": "SW2: port security مفعّل على ⁦f0/2⁩"
+                    },
+                    {
+                      "id": "max",
+                      "label": "SW2: عنوان MAC واحد فقط مسموح على ⁦f0/2⁩ (maximum 1)"
+                    },
+                    {
+                      "id": "blocked",
+                      "label": "الحاسوب الغريب على ⁦f0/2⁩ لا يصل إلى PC1 (الإطار لا يُنقل)"
+                    },
+                    {
+                      "id": "errdis",
+                      "label": "SW2: المنفذ ⁦f0/2⁩ أُغلق بعد الـ ping: حالة ⁦err-disabled⁩"
+                    },
+                    {
+                      "id": "others",
+                      "label": "PC1 ما زال يصل إلى PC3 (باقي المنافذ تعمل)"
+                    }
+                  ],
+                  "kinds": [
+                    "switch",
+                    "pc"
+                  ]
+                },
+                "checks": [
+                  {
+                    "id": "ps",
+                    "label": "SW2: port security مفعّل على ⁦f0/2⁩",
+                    "weight": 1,
+                    "kind": "switch.portSecurity",
+                    "deviceId": "sw2",
+                    "interface": "f0/2",
+                    "value": true
+                  },
+                  {
+                    "id": "max",
+                    "label": "SW2: عنوان MAC واحد فقط مسموح على ⁦f0/2⁩ (maximum 1)",
+                    "weight": 1,
+                    "kind": "switch.portSecurityMaximum",
+                    "deviceId": "sw2",
+                    "interface": "f0/2",
+                    "value": 1
+                  },
+                  {
+                    "id": "blocked",
+                    "label": "الحاسوب الغريب على ⁦f0/2⁩ لا يصل إلى PC1 (الإطار لا يُنقل)",
+                    "weight": 1,
+                    "kind": "reachability",
+                    "source": "pc2",
+                    "destination": "pc1",
+                    "value": false
+                  },
+                  {
+                    "id": "errdis",
+                    "label": "SW2: المنفذ ⁦f0/2⁩ أُغلق بعد الـ ping: حالة ⁦err-disabled⁩",
+                    "weight": 1,
+                    "kind": "switch.portErrDisabled",
+                    "deviceId": "sw2",
+                    "interface": "f0/2",
+                    "value": true
+                  },
+                  {
+                    "id": "others",
+                    "label": "PC1 ما زال يصل إلى PC3 (باقي المنافذ تعمل)",
+                    "weight": 1,
+                    "kind": "reachability",
+                    "source": "pc1",
+                    "destination": "pc3",
+                    "value": true
+                  }
+                ],
+                "feedback": {
+                  "correctFeedback": "ممتاز! بنيت شبكة السؤال وبرمجتها بنفسك، وهي تعمل كما في الامتحان.",
+                  "incorrectFeedback": "شبكتك لا تحقّق كل الأهداف بعد. انظر إلى الأهداف المعلّمة بـ ✕.",
+                  "hints": [
+                    "في SW2: ⁦interface f0/2⁩ ثم ⁦switchport mode access⁩ ثم ⁦switchport port-security⁩.",
+                    "ثم ⁦switchport port-security maximum 1⁩ و⁦switchport port-security mac-address aaaa.bbbb.cccc⁩.",
+                    "لا تنسَ: من Command Prompt في PC2 ⁦ping 10.10.10.1⁩. الـ ping يفشل، والمنفذ ينتقل إلى err-disabled — هذا ما يحدث في السؤال."
+                  ],
+                  "explanation": "على المنفذ ⁦f0/2⁩ مسموح عنوان MAC واحد فقط: ⁦aaaa.bbbb.cccc⁩. الحاسوب الذي أرسل الـ ping له عنوان آخر، فهذا خرق (violation): الإطار لا يُنقل. لم نعرّف نوع الردّ على الخرق، فيعمل الافتراض shutdown: المفتاح يغلق المنفذ (err-disabled)، وباقي المنافذ تعمل كالعادة. هذا جواب البند: الإمكانيّة 3."
+                },
+                "solution": {
+                  "config": {
+                    "v": 2,
+                    "devices": [
+                      {
+                        "id": "sw1",
+                        "kind": "switch",
+                        "label": "SW1",
+                        "x": 0.2,
+                        "y": 0.2
+                      },
+                      {
+                        "id": "sw2",
+                        "kind": "switch",
+                        "label": "SW2",
+                        "x": 0.6,
+                        "y": 0.2
+                      },
+                      {
+                        "id": "pc1",
+                        "kind": "pc",
+                        "label": "PC1",
+                        "x": 0.35,
+                        "y": 0.85
+                      },
+                      {
+                        "id": "pc2",
+                        "kind": "pc",
+                        "label": "PC2",
+                        "x": 0.6,
+                        "y": 0.85
+                      },
+                      {
+                        "id": "pc3",
+                        "kind": "pc",
+                        "label": "PC3",
+                        "x": 0.85,
+                        "y": 0.85
+                      }
+                    ],
+                    "links": [
+                      {
+                        "id": "l1",
+                        "a": {
+                          "deviceId": "sw1",
+                          "port": "g0/1"
+                        },
+                        "b": {
+                          "deviceId": "sw2",
+                          "port": "g0/1"
+                        }
+                      },
+                      {
+                        "id": "l2",
+                        "a": {
+                          "deviceId": "sw2",
+                          "port": "f0/1"
+                        },
+                        "b": {
+                          "deviceId": "pc1",
+                          "port": "eth0"
+                        }
+                      },
+                      {
+                        "id": "l3",
+                        "a": {
+                          "deviceId": "sw2",
+                          "port": "f0/2"
+                        },
+                        "b": {
+                          "deviceId": "pc2",
+                          "port": "eth0"
+                        }
+                      },
+                      {
+                        "id": "l4",
+                        "a": {
+                          "deviceId": "sw2",
+                          "port": "f0/3"
+                        },
+                        "b": {
+                          "deviceId": "pc3",
+                          "port": "eth0"
+                        }
+                      }
+                    ]
+                  },
+                  "actions": [
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw2",
+                      "command": "enable"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw2",
+                      "command": "configure terminal"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw2",
+                      "command": "interface f0/2"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw2",
+                      "command": "switchport mode access"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw2",
+                      "command": "switchport port-security"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw2",
+                      "command": "switchport port-security maximum 1"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw2",
+                      "command": "switchport port-security mac-address aaaa.bbbb.cccc"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw2",
+                      "command": "exit"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw2",
+                      "command": "end"
+                    },
+                    {
+                      "type": "host.setStatic",
+                      "deviceId": "pc1",
+                      "adapter": "eth0",
+                      "address": "10.10.10.1",
+                      "mask": "255.255.255.0",
+                      "gateway": "",
+                      "dns": ""
+                    },
+                    {
+                      "type": "host.setStatic",
+                      "deviceId": "pc2",
+                      "adapter": "eth0",
+                      "address": "10.10.10.2",
+                      "mask": "255.255.255.0",
+                      "gateway": "",
+                      "dns": ""
+                    },
+                    {
+                      "type": "host.setStatic",
+                      "deviceId": "pc3",
+                      "adapter": "eth0",
+                      "address": "10.10.10.3",
+                      "mask": "255.255.255.0",
+                      "gateway": "",
+                      "dns": ""
+                    },
+                    {
+                      "type": "host.command",
+                      "deviceId": "pc2",
+                      "command": "ping 10.10.10.1"
+                    }
+                  ]
+                }
+              }
             }
           ]
         },
@@ -2355,6 +3132,175 @@ const m07: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m07-l04-p06-b04",
+              "type": "simulation",
+              "origin": "teacher-enrichment",
+              "simulationType": "network-build",
+              "version": 1,
+              "title": "جرّب في المختبر: كلمات المرور في المفتاح SW1",
+              "description": "اكتب في المفتاح SW1 سلسلة الأوامر من البندين «هـ» – «و»، ثم اضغط «تحقّق من شبكتي» وانظر أيّ كلمة مرور تُطلب بعد enable وأيّها عند الاتصال بـ Telnet.",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "fallback": {
+                "text": "SW1: ⁦enable password class⁩ · ⁦enable secret cisco⁩ · ⁦line console 0⁩ · ⁦password password⁩ · ⁦login⁩ · ⁦exit⁩ · ⁦line vty 0 15⁩ · ⁦password class⁩ · ⁦login⁩."
+              },
+              "config": {
+                "task": {
+                  "intro": "أضف مفتاحًا واحدًا: SW1. المطلوب: في SW1 اكتب سلسلة الأوامر من السؤال كما هي: ⁦enable⁩ ثم ⁦configure terminal⁩، ثم ⁦enable password class⁩ و⁦enable secret cisco⁩، ثم ⁦line console 0⁩ و⁦password password⁩ و⁦login⁩ و⁦exit⁩، ثم ⁦line vty 0 15⁩ و⁦password class⁩ و⁦login⁩ و⁦exit⁩. بعد ذلك جرّب ⁦show running-config⁩ وابحث عن السطرين enable secret وline vty. (المختبر لا يشغّل Telnet، لذلك الأهداف تفحص تعريفات المفتاح نفسه.)",
+                  "goals": [
+                    {
+                      "id": "secret",
+                      "label": "SW1: ⁦enable secret⁩ هي cisco — هي التي تُطلب بعد enable"
+                    },
+                    {
+                      "id": "vty",
+                      "label": "SW1: كلمة مرور خطوط vty (الاتصال بـ Telnet) هي class"
+                    },
+                    {
+                      "id": "vtylogin",
+                      "label": "SW1: ⁦login⁩ على خطوط vty — بدونه لا تُطلب كلمة المرور"
+                    },
+                    {
+                      "id": "con",
+                      "label": "SW1: كلمة مرور الـ console هي password"
+                    }
+                  ],
+                  "kinds": [
+                    "switch"
+                  ]
+                },
+                "checks": [
+                  {
+                    "id": "secret",
+                    "label": "SW1: ⁦enable secret⁩ هي cisco — هي التي تُطلب بعد enable",
+                    "weight": 1,
+                    "kind": "switch.enableSecret",
+                    "deviceId": "sw1",
+                    "value": "cisco"
+                  },
+                  {
+                    "id": "vty",
+                    "label": "SW1: كلمة مرور خطوط vty (الاتصال بـ Telnet) هي class",
+                    "weight": 1,
+                    "kind": "switch.vtyPassword",
+                    "deviceId": "sw1",
+                    "value": "class"
+                  },
+                  {
+                    "id": "vtylogin",
+                    "label": "SW1: ⁦login⁩ على خطوط vty — بدونه لا تُطلب كلمة المرور",
+                    "weight": 1,
+                    "kind": "switch.vtyLogin",
+                    "deviceId": "sw1",
+                    "value": true
+                  },
+                  {
+                    "id": "con",
+                    "label": "SW1: كلمة مرور الـ console هي password",
+                    "weight": 1,
+                    "kind": "switch.consolePassword",
+                    "deviceId": "sw1",
+                    "value": "password"
+                  }
+                ],
+                "feedback": {
+                  "correctFeedback": "ممتاز! بنيت شبكة السؤال وبرمجتها بنفسك، وهي تعمل كما في الامتحان.",
+                  "incorrectFeedback": "شبكتك لا تحقّق كل الأهداف بعد. انظر إلى الأهداف المعلّمة بـ ✕.",
+                  "hints": [
+                    "الأوامر تُكتب في وضع ⁦configure terminal⁩: ⁦enable password class⁩ ثم ⁦enable secret cisco⁩.",
+                    "لخطوط Telnet: ⁦line vty 0 15⁩ ثم ⁦password class⁩ ثم ⁦login⁩ ثم ⁦exit⁩.",
+                    "عندما يوجد enable password وenable secret معًا، يطلب المفتاح enable secret فقط — أي cisco."
+                  ],
+                  "explanation": "بعد الأمر enable يطلب المفتاح كلمة enable secret (المشفّرة) — cisco — لأنّها أقوى من enable password، فكلمة class لا تُستعمل هناك (جواب «هـ»). الاتصال بـ Telnet يمرّ عبر خطوط vty، وكلمة مرورها class مع login (جواب «و»). كلمة password هي للدخول من كابل الـ console فقط."
+                },
+                "solution": {
+                  "config": {
+                    "v": 2,
+                    "devices": [
+                      {
+                        "id": "sw1",
+                        "kind": "switch",
+                        "label": "SW1",
+                        "x": 0.5,
+                        "y": 0.4
+                      }
+                    ],
+                    "links": []
+                  },
+                  "actions": [
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw1",
+                      "command": "enable"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw1",
+                      "command": "configure terminal"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw1",
+                      "command": "enable password class"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw1",
+                      "command": "enable secret cisco"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw1",
+                      "command": "line console 0"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw1",
+                      "command": "password password"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw1",
+                      "command": "login"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw1",
+                      "command": "exit"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw1",
+                      "command": "line vty 0 15"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw1",
+                      "command": "password class"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw1",
+                      "command": "login"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw1",
+                      "command": "exit"
+                    },
+                    {
+                      "type": "switch.command",
+                      "deviceId": "sw1",
+                      "command": "end"
+                    }
+                  ]
+                }
+              }
             }
           ]
         }
