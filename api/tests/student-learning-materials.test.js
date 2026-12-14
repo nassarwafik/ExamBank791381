@@ -249,6 +249,9 @@ describe("learning-materials-catalog — teacher catalog endpoint", () => {
     ] }, { courseId: "899271b", title: "899271 حلول امتحانات بجروت", subject: "علم الحاسوب", modules: [
       // BGB-A1: «899271 حلول امتحانات بجروت», generated with its content (its exact list is pinned by course899271b.test.ts)
       ...listLearningModules("899271b"),
+    ] }, { courseId: "9899271", title: "9899271 امتحانات بجروت مبنى المعطيات", subject: "علم الحاسوب", modules: [
+      // BGB-D1: «9899271 امتحانات بجروت مبنى المعطيات», generated with its content (its exact list is pinned by course9899271.test.ts)
+      ...listLearningModules("9899271"),
     ] }] });
     expect(JSON.stringify(r.jsonBody)).not.toMatch(/791381-m31|pages|lessons|blocks|answer|pdf/i);
   });

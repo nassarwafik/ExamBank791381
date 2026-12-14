@@ -41,4 +41,10 @@ describe("course library — the book's classes", () => {
     expect(keepsGeneric).not.toMatch(/public class Node\n/);
     expect(L.withCourseLibrary("791381", program, program)).toBe(program);
   });
+  it("BGB-D1: the Bagrut book of مبنى المعطيات (9899271) runs with the SAME classes; its sibling Bagrut books get none", () => {
+    expect(L.libraryClasses("9899271")).toEqual(L.libraryClasses("899271d"));
+    const program = "public class Program { static void Main() { } }\n";
+    expect(L.withCourseLibrary("9899271", program, program)).toBe(L.withCourseLibrary("899271d", program, program));
+    for (const id of ["899271b", "899371b", "791381b", "899271"]) expect(L.libraryClasses(id), id).toEqual([]);
+  });
 });
