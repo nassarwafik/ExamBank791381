@@ -3,7 +3,7 @@
 // The exam's words and drawings are transcribed from the owner's PDF «899271-2024.pdf» (origin "book"); every answer and worked solution
 // was written for this book (origin "teacher-enrichment"). Owner decision (2026-12-14): the book holds the computational-models track only
 // (here the questions 9–11, pages 13–15); chapter 1 and the two other tracks of chapter 2 are left out.
-import { STEM, FIG, FORMULA, TABLE, MC, TF, NOTE, Q, BUILD_FA, BUILD_MACHINE, TRACE, WORD_IN, dfa, pda, tm } from "../dsl.mjs";
+import { STEM, FIG, FORMULA, TABLE, MC, TF, NOTE, TEACHER, Q, BUILD_FA, BUILD_MACHINE, TRACE, WORD_IN, dfa, pda, tm } from "../dsl.mjs";
 
 // ── the machines of this exam ─────────────────────────────────────────────────────────────────────────────────────────
 /** 9 ب (2): a partial DFA — the states remember the parity of #a + #c and the last letter (after a no b, after b no c). */
@@ -206,7 +206,7 @@ export default {
               فحص: abbbb ← q0 ادفع SAA، b بلا تغيير، ثم ثلاث b تسحب A وA وS، فنصل إلى q5: مقبولة. ab وحدها تبقى في q2: مرفوضة.`,
             hints: ["كم b تحتاج كل ab؟ وكم b تحتاج كل c؟", "حتى تعرف متى تنتهي الـ b، علّم قاع الراصّة برمز خاص (مثلًا S)."],
           }),
-          NOTE("ملاحظة للمعلم", "الأوتومات هنا حتميّ وبلا انتقالات ε، كما في محرّر الكتاب. الخادم يفحص آلة الطالب على كل الكلمات حتى طول محدود (6 رموز في أبجديّة من 3 رموز)، فآلة تخطئ فقط في كلمة فيها ab مرّتين (طولها 10 على الأقل) قد تُقبل؛ الآلة الصحيحة تظهر بعد الفحص في كل الأحوال."),
+          TEACHER("الأوتومات هنا حتميّ وبلا انتقالات ε، كما في محرّر الكتاب. الخادم يفحص آلة الطالب على كل الكلمات حتى طول محدود (6 رموز في أبجديّة من 3 رموز)، فآلة تخطئ فقط في كلمة فيها ab مرّتين (طولها 10 على الأقل) قد تُقبل؛ الآلة الصحيحة تظهر بعد الفحص في كل الأحوال."),
         ]),
       ],
     },
@@ -277,7 +277,7 @@ export default {
             المدخَل \`├ #\`، أي 0 و0.
             q0 يقرأ #: يكتب $ ويتحرّك يمينًا (q8)، يقرأ ∆: يكتب $ ويصل إلى q7.
             المخرَج: \`├ $ $\` — لا شيء بين علامتي $، أي العدد 0 = 0 − 0. صحيح.`),
-          NOTE("ملاحظة للمعلم", "في الحالة 2 فرضنا ما يفرضه رسم الامتحان: علامة بداية الشريط ├ في أوّل خانة، ولا يُكتب فوقها. لو كانت قبل الكلمة خانة فارغة (∆) بدل ├ لكتبت الآلة $ فيها ووصلت إلى q7."),
+          TEACHER("في الحالة 2 فرضنا ما يفرضه رسم الامتحان: علامة بداية الشريط ├ في أوّل خانة، ولا يُكتب فوقها. لو كانت قبل الكلمة خانة فارغة (∆) بدل ├ لكتبت الآلة $ فيها ووصلت إلى q7.", "2. العدد الثاني يساوي صفرًا"),
         ]),
         Q("جرّب بنفسك: آلة تورنغ من السؤال 11", 15, [
           STEM("الآلة نفسها من السؤال 11. بعد أن تجيب، شغّلها خطوة بخطوة على الكلمات وتابِع الشريط والرأس."),

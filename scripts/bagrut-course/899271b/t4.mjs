@@ -3,7 +3,7 @@
 // A MOCK exam by GOOL בגרויות and GuyAI (not a Bagrut exam), in Hebrew: its words are TRANSLATED to Arabic for this book (owner decisions
 // 2026-12-14) and stay origin "book" (sourced to the PDF page); this track has no drawing. Every answer and worked solution was written
 // for this book (origin "teacher-enrichment"). Track «מודלים חישוביים» only: the questions 7–9, pages 10–11.
-import { STEM, FORMULA, TABLE, TF, INPUT, NOTE, Q, BUILD_MACHINE, WORD_IN, pda, tm } from "../dsl.mjs";
+import { STEM, FORMULA, TABLE, TF, INPUT, NOTE, TEACHER_TOO, Q, BUILD_MACHINE, WORD_IN, pda, tm } from "../dsl.mjs";
 
 // ── the languages and machines of this exam ────────────────────────────────────────────────────────────────────────────────
 const L1 = w => { const m = /^(b+)((?:cc)+)(a+)$/.exec(w); return !!m && m[3].length === m[1].length + m[2].length / 2 + 2; };
@@ -125,7 +125,7 @@ export default {
             \`L1 − L2 = {ab}\`، إذن الطرف الأيسر \`{ab, abb}\`.
             \`L1 · L3 = {a, ab, abb}\` و\`L2 · L3 = {a, ab}\`، والفرق \`{abb}\` فقط.
             الكلمة ab في الأيسر لا في الأيمن: نفس الكلمة تُكتب أيضًا a ثم b، وa من L2.`),
-          NOTE("ملاحظة للمعلم", "في ملف الامتحان الادّعاءات مطبوعة مقلوبة (نجوم في المكان الخطأ، وترتيب الطرفين معكوس — أثر كتابة من اليمين إلى اليسار). اعتمدنا القراءة المعروفة: (1) `L1* ∪ L2* = (L1 ∪ L2)*`، (2) `R(L1*) = (R(L1))*`، (3) `(L1 − L2) · L3 = (L1 · L3) − (L2 · L3)`."),
+          NOTE("ملاحظة عن نصّ الامتحان", "في ملف الامتحان الادّعاءات مطبوعة مقلوبة (نجوم في المكان الخطأ، وترتيب الطرفين معكوس — أثر كتابة من اليمين إلى اليسار). اعتمدنا القراءة المعروفة: (1) `L1* ∪ L2* = (L1 ∪ L2)*`، (2) `R(L1*) = (R(L1))*`، (3) `(L1 − L2) · L3 = (L1 · L3) − (L2 · L3)`."),
         ]),
         Q("السؤال 8 ب — ابنوا أوتومات راصّة", 10, [
           STEM("**ب.** معطاة اللغة `L` فوق الأبجديّة `{a, b}`:"),
@@ -173,7 +173,7 @@ export default {
               فحص: للمدخل \`aab#bba\` الشريط في النهاية \`├ X X X # X X X $ a b a b b a $\`.`,
             hints: ["اكتب $ في آخر الشريط أوّلًا، ثم انقل الحروف إلى ما بعده.", "كيف تعرف هل الدور لـ x أم لـ y؟ علّم الحرف المأخوذ من x بعلامة خاصّة حتى تأخذ زوجه من y."],
           }),
-          NOTE("ملاحظة للمعلم", "الخادم يفحص على كل مدخلات صحيحة (x#y بطول متساوٍ) حتى الطول 6، والكلمات غير الصحيحة لا تُفحص: الآلة المرجعيّة ترفضها. الحرف المكتوب في الامتحان ⊣ هو علامة البداية ├ في محاكي الكتاب."),
+          TEACHER_TOO(NOTE("ملاحظة عن نصّ الامتحان", "الحرف المكتوب في الامتحان ⊣ هو علامة البداية ├ في محاكي الكتاب."), "الخادم يفحص على كل مدخلات صحيحة (x#y بطول متساوٍ) حتى الطول 6، والكلمات غير الصحيحة لا تُفحص: الآلة المرجعيّة ترفضها."),
         ]),
       ],
     },

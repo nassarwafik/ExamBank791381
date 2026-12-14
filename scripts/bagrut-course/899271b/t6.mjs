@@ -3,7 +3,7 @@
 // A MOCK exam by GOOL בגרויות and GuyAI (not a Bagrut exam), in Hebrew: its words are TRANSLATED to Arabic for this book (owner decisions
 // 2026-12-14) and stay origin "book" (sourced to the PDF page); the drawing keeps its Hebrew words, translated beside it. Every answer and
 // worked solution was written for this book (origin "teacher-enrichment"). Track «מודלים חישוביים» only: questions 7–9, pages 10–12.
-import { STEM, FIG, FORMULA, TABLE, MC, TF, NOTE, Q, BUILD_FA, BUILD_MACHINE, TRACE, dfa, tm } from "../dsl.mjs";
+import { STEM, FIG, FORMULA, TABLE, MC, TF, NOTE, TEACHER_TOO, Q, BUILD_FA, BUILD_MACHINE, TRACE, dfa, tm } from "../dsl.mjs";
 
 // ── the languages and machines of this exam ────────────────────────────────────────────────────────────────────────────────
 const L7B = w => {
@@ -164,7 +164,7 @@ export default {
               فحص: \`10110#11100\` ← اختلاف في الزوجين الثاني والرابع، فالنتيجة \`$11$\`.`,
             hints: ["اكتب $ في آخر الشريط، وأضف 1 بعدها لكل اختلاف.", "كيف «تتذكّر» الرقم الذي أخذته من x حتى تصل إلى y؟ بحالتين مختلفتين."],
           }),
-          NOTE("ملاحظة للمعلم", "الخادم يفحص على كل مدخلات صحيحة (x#y بطول متساوٍ) حتى الطول 6، والكلمات غير الصحيحة لا تُفحص: الآلة المرجعيّة ترفضها. علامة البداية ⊣ في الامتحان هي ├ في محاكي الكتاب."),
+          TEACHER_TOO(NOTE("ملاحظة عن نصّ الامتحان", "علامة البداية ⊣ في الامتحان هي ├ في محاكي الكتاب."), "الخادم يفحص على كل مدخلات صحيحة (x#y بطول متساوٍ) حتى الطول 6، والكلمات غير الصحيحة لا تُفحص: الآلة المرجعيّة ترفضها."),
         ]),
       ],
     },

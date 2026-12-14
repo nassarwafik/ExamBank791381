@@ -5,7 +5,7 @@
 // answer and worked solution was written for this book (origin "teacher-enrichment"). Track «מודלים חישוביים» only: questions 7–9,
 // pages 11–13. The finite automaton of 7 ب needs 13 states — more than «صمّم الآلة» allows (12): it is built in the book's lab, and
 // its solution machine follows on a page of its own.
-import { STEM, FIG, FORMULA, TABLE, MC, TF, INPUT, NOTE, Q, BUILD_MACHINE, BUILD_IN_LAB, TRACE, WORD_IN, dfa, pda, tm } from "../dsl.mjs";
+import { STEM, FIG, FORMULA, TABLE, MC, TF, INPUT, NOTE, TEACHER_TOO, Q, BUILD_MACHINE, BUILD_IN_LAB, TRACE, WORD_IN, dfa, pda, tm } from "../dsl.mjs";
 
 // ── the languages and machines of this exam ────────────────────────────────────────────────────────────────────────────────
 const L7B = w => {
@@ -189,7 +189,7 @@ export default {
               فحص: aabbbc ← S، A، ثم b تسحب A وb تسحب S، ثم b تدفع S، ثم c تسحب S: q6 مقبولة.`,
             hints: ["حين n زوجيّ: عدد b = n + k. ماذا تفعل أوّل n من الـ b، وماذا تفعل الباقية؟", "حين n فرديّ: عدد c = n + m. ادفع للـ b فوق الـ a، ثم اسحب كل شيء بالـ c."],
           }),
-          NOTE("ملاحظة للمعلم", "في محرّر الكتاب كل انتقال يُكتب لرمز قمّة واحد: الانتقال 11 (b مع S أو A) والانتقال 16 (c مع B أو A) هما سهمان لكل منهما. الآلة الصحيحة تظهر بعد الفحص مع كل الانتقالات المرقّمة."),
+          TEACHER_TOO(NOTE("ملاحظة عن محرّر الكتاب", "في محرّر الكتاب كل انتقال يُكتب لرمز قمّة واحد: انتقال مرسوم لأكثر من رمز في القمّة يُبنى سهمًا لكل رمز."), "الانتقال 11 (قراءة `b` مع S أو A) والانتقال 16 (قراءة `c` مع B أو A) هما سهمان لكل منهما. الآلة الصحيحة تظهر بعد الفحص مع كل الانتقالات المرقّمة."),
         ]),
       ],
     },

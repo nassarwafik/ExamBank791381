@@ -3,7 +3,7 @@
 // The exam's words and drawings are transcribed from the owner's PDF «899271-2026.pdf» (origin "book"); every answer and worked solution
 // was written for this book (origin "teacher-enrichment"). Owner decision (2026-12-14): the computational-models track only — here the
 // questions 7–9, pages 12–14. Each «أكمِلوا الآلة» is built in the book's «صمّم الآلة»; its reference is the exam's own drawing completed.
-import { STEM, FIG, FORMULA, TABLE, MC, TF, INPUT, NOTE, Q, BUILD_FA, BUILD_MACHINE, dfa, pda, tm } from "../dsl.mjs";
+import { STEM, FIG, FORMULA, TABLE, MC, TF, INPUT, NOTE, TEACHER, Q, BUILD_FA, BUILD_MACHINE, dfa, pda, tm } from "../dsl.mjs";
 
 // ── the languages and machines of this exam ────────────────────────────────────────────────────────────────────────────────
 /** 7 ب: L = {aᶻ w₁ … wₖ dᵏ⁺¹ | z odd, wᵢ ∈ {bⁿcᵐ | n, m > 0}, k > 0} — the exam's partial push-down automaton, completed. */
@@ -125,7 +125,7 @@ export default {
               فحص: abcdd ← a إلى q1، b تدفع A، c إلى q4، d تسحب A، d مع ⏊ إلى q6: مقبولة.`,
             hints: ["كم رمزًا تدفع لكل كلمة `wᵢ`؟ ومتى؟", "عدد d هو k + 1: الـ d الأخيرة تأتي حين تكون الراصّة فارغة."],
           }),
-          NOTE("ملاحظة للمعلم", "أبجديّة اللغة 4 رموز، فيفحص الخادم الكلمات حتى الطول 5 فقط (أقصر كلمة في اللغة طولها 5)، فالحكم «تتّفق» هنا ضعيف. الآلة الصحيحة تظهر بعد الفحص في كل الأحوال، والسهم الجديد من q4 إلى q3 مسموح لأنّ السؤال يطلب «إكمال الانتقالات الناقصة»."),
+          TEACHER("أبجديّة اللغة 4 رموز، فيفحص الخادم الكلمات حتى الطول 5 فقط (أقصر كلمة في اللغة طولها 5)، فالحكم «تتّفق» هنا ضعيف. الآلة الصحيحة تظهر بعد الفحص في كل الأحوال، والسهم الجديد من q4 إلى q3 مسموح لأنّ السؤال يطلب «إكمال الانتقالات الناقصة»."),
         ]),
       ],
     },
@@ -211,7 +211,7 @@ export default {
               حالات القبول: q2 وq3 (ظهر aa فقط) وq7 وq8 (ظهر bb فقط).`,
             hints: ["ما معنى كل حالة؟ ابدأ من الأسهم المعطاة: q0 ← q1 بـ a، وq0 ← q6 بـ b.", "q5 لها سهم داخل فقط من q8: هي المصيدة."],
           }),
-          NOTE("ملاحظة للمعلم", "الخادم يحكم على اللغة (لا على أسماء الحالات)، فآلة صحيحة بأسماء أخرى تُقبل أيضًا؛ وحدّ الحالات 9 كما في الرسم، والأوتومات يجب أن يكون كاملًا."),
+          TEACHER("الخادم يحكم على اللغة (لا على أسماء الحالات)، فآلة صحيحة بأسماء أخرى تُقبل أيضًا؛ وحدّ الحالات 9 كما في الرسم، والأوتومات يجب أن يكون كاملًا."),
         ]),
         Q("السؤال 9 ب (1) — أقصر كلمة", 14, [
           STEM("**ب.** معطاة اللغة `L` فوق الأبجديّة `{a, b, c}`:"),

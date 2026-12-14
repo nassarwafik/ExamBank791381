@@ -9,9 +9,12 @@
 //   • every machine of the book is PROVEN: a «ابنِ الآلة» reference accepts exactly its declared language, its examples agree, and it passes
 //     the REAL server judge under the task's own rules (a machine that accepts everything / nothing does not); a machine to run reads in the
 //     book's engine and leaves on its tape what the solutions say;
-//   • every drawing is a protected image of this course that exists, is small, and is used.
+//   • every drawing is a protected image of this course that exists, is small, and is used;
+//   • TN1 — a teacher note (the server's limits, part of a solution) is never on a page: it joins the worked solution of the answer — or of
+//     the design activity — it is about, sent only after a check; what the student needs to read the exam stays on the page, titled as such.
 import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync, statSync } from "fs";
+import { createHash } from "crypto";
 import { fileURLToPath } from "url";
 import manifest from "./manifest";
 import { COURSE_CONTENT_MODULE_IDS, registeredCourseIds } from "../registry";
@@ -31,7 +34,9 @@ import { evaluateAutomatonDesign } from "../../../../api/src/lib/learning-automa
 // @ts-expect-error — idem.
 import { evaluateMachineDesign } from "../../../../api/src/lib/learning-machine-design.js";
 // @ts-expect-error — plain ESM authoring tool; untyped on purpose.
-import { render } from "../../../../scripts/build-bagrut-course.mjs";
+import { render, buildCourse } from "../../../../scripts/build-bagrut-course.mjs";
+// @ts-expect-error — the book's authoring helpers (untyped ESM), to build a made-up page through the real builder.
+import * as dsl from "../../../../scripts/bagrut-course/dsl.mjs";
 // @ts-expect-error — the authored exams (with their authoring-only proofs `_lang` / `_tapes`), untyped on purpose.
 import { UNITS } from "../../../../scripts/bagrut-course/899271b/index.mjs";
 
@@ -288,5 +293,71 @@ describe("899271b — the drawings", () => {
     }
     expect([...used].sort()).toEqual([...files].sort());
     for (const f of files) expect(statSync(dir + "/" + f).size, f).toBeLessThanOrEqual(150 * 1024);
+  });
+});
+
+// ── TN1 — the teacher notes ─────────────────────────────────────────────────────────────────────────────────────────────────────
+type CheckIndex = { pages: Record<string, { activities: Record<string, { key?: { kind?: string }; feedback?: { explanation?: string } }> }> };
+const servedPages = () => manifest.modules.flatMap(m => (JSON.parse(readFileSync(root(`api/src/data/learning-content/${CID}/${m.id}.json`), "utf8")) as { lessons: { pages: { id: string; blocks: { id: string; type: string; title?: string }[] }[] }[] }).lessons.flatMap(l => l.pages));
+// the seven notes that were callouts and are now only in a worked solution: their numbers stay empty
+const DROPPED = ["m01-l03-p06-b05", "m01-l04-p04-b05", "m02-l04-p01-b07", "m03-l02-p03-b05", "m03-l04-p01-b11", "m05-l04-p01-b08", "m10-l04-p01-b07"];
+
+describe("899271b — teacher notes (TN1): in the worked solution, never on the page", () => {
+  it("no page carries a «ملاحظة للمعلم»: a note that names a limit of the check or part of a solution was visible before the answer", () => {
+    for (const p of servedPages()) {
+      expect(JSON.stringify(p).includes("ملاحظة للمعلم"), p.id).toBe(false);
+      for (const b of p.blocks) if (b.type === "callout") expect(b.title, b.id).not.toMatch(/للمعلم/);
+    }
+  });
+  it("each note joins the solution of the answer or the machine it is about, once", () => {
+    const check = JSON.parse(readFileSync(root(`api/src/data/learning-check/${CID}.json`), "utf8")) as CheckIndex;
+    const withNote = Object.values(check.pages).flatMap(p => Object.entries(p.activities)).filter(([, a]) => /ملاحظة للمعلم: /.test(a.feedback?.explanation ?? ""));
+    for (const [id, a] of withNote) expect((a.feedback!.explanation!.match(/ملاحظة للمعلم: /g) ?? []).length, id).toBe(1);
+    expect(withNote.map(([id, a]) => id + " " + (a.key?.kind ?? "")).sort()).toEqual([
+      "m01-l03-p06-b04 machine-design", // 2024 Q10ب — the check's length
+      "m01-l04-p04-b03 trueFalse", // 2024 Q11د — about case 2 (not case 3, the answer before the note)
+      "m02-l03-p05-b07 automaton-design", "m02-l04-p01-b06 machine-design", "m03-l02-p03-b04 machine-design", "m03-l04-p01-b10 automaton-design",
+      "m04-l03-p03-b05 machine-design", "m05-l04-p01-b07 machine-design", "m07-l04-p01-b06 machine-design", "m08-l03-p03-b05 machine-design",
+      "m09-l03-p01-b07 machine-design",
+      "m10-l04-p01-b05 machine-design", // mock 7 Q9 — past the student's «انتبه» callout, to the machine
+    ]);
+  });
+  it("what the student needs to read the exam stays on the page, titled for the student", () => {
+    const titled = servedPages().flatMap(p => p.blocks).filter(b => b.type === "callout" && /^ملاحظة عن /.test(b.title ?? "")).map(b => b.id + " " + b.title).sort();
+    expect(titled).toEqual([
+      "m02-l03-p05-b08 ملاحظة عن نصّ الامتحان", "m04-l03-p03-b06 ملاحظة عن محرّر الكتاب", "m06-l03-p01-b07 ملاحظة عن نصّ الامتحان",
+      "m07-l03-p01-b07 ملاحظة عن نصّ الامتحان", "m07-l04-p01-b07 ملاحظة عن نصّ الامتحان", "m08-l03-p03-b06 ملاحظة عن محرّر الكتاب",
+      "m09-l03-p01-b08 ملاحظة عن نصّ الامتحان", "m10-l02-p01-b06 ملاحظة عن نصّ الامتحان", "m10-l03-p01-b10 ملاحظة عن نصّ الامتحان",
+    ]);
+    // mock 3 Q8أ: the reading of the claims, without the verdict («كلاهما غير صحيح») that the true/false answers ask for
+    const t3 = servedPages().find(p => p.id === CID + "-m06-l03-p01")!;
+    expect(JSON.stringify(t3)).not.toMatch(/كلاهما غير صحيح/);
+    // mock 1 / mock 5: the editor's rule in general, never which numbered transitions it applies to
+    for (const id of ["m04-l03-p03-b06", "m08-l03-p03-b06"]) expect(JSON.stringify(servedPages().flatMap(p => p.blocks).find(b => b.id === id))).not.toMatch(/الانتقال(ات)? \d/);
+  });
+  it("no block id moved: the dropped notes leave their numbers empty, so no recorded answer moves", () => {
+    const ids = servedPages().flatMap(p => p.blocks.map(b => b.id));
+    for (const id of DROPPED) expect(ids, id).not.toContain(id);
+    // the block ids before TN1 (main 0600277d), all of them: the served ids and the seven dropped ones
+    expect(createHash("sha256").update([...ids, ...DROPPED].sort().join("\n")).digest("hex")).toBe("11398a284f6a7d1414eb66467a9e06b4d9d71e5305f703c138f80f51713ddd30");
+  });
+  it("the builder: a note joins a checked design's solution, passes a callout and a machine to run, and TEACHER_TOO keeps its block", () => {
+    const COURSE = { id: "zz", sourceNote: "s" };
+    const practice = (prompt: string) => ({ type: "practice", question: { kind: "trueFalse", prompt, answer: true, feedback: { explanation: "P " + prompt } } });
+    const design = { type: "simulation", simulationType: "machine-design", reveal: true, config: { task: {}, feedback: { explanation: "D" } } };
+    const trace = { type: "simulation", simulationType: "automaton-trace", config: {} };
+    const blocks = [practice("أ"), design, dsl.NOTE("انتبه", "نصّ للطالب"), trace, dsl.TEACHER("عن الآلة"),
+      dsl.TEACHER_TOO(dsl.NOTE("ملاحظة عن نصّ الامتحان", "قراءة"), "عن أ", "أ"), practice("ب")];
+    const { modules } = buildCourse({ COURSE, UNITS: [{ n: 1, title: "t", lessons: [{ title: "l", pages: [{ title: "p", pdf: 1, blocks }] }] }] });
+    const out = modules[0].lessons[0].pages[0].blocks as { id: string; type: string; title?: string; question?: { feedback: { explanation: string } }; config?: { feedback?: { explanation: string } } }[];
+    expect(out.map(b => b.id.slice(-3) + " " + b.type)).toEqual(["b01 practice", "b02 simulation", "b03 callout", "b04 simulation", "b06 callout", "b07 practice"]);
+    expect(out[1].config!.feedback!.explanation).toBe("D\n\nملاحظة للمعلم: عن الآلة");
+    expect(out[0].question!.feedback.explanation).toBe("P أ\n\nملاحظة للمعلم: عن أ");
+    expect(out[4].title).toBe("ملاحظة عن نصّ الامتحان");
+    expect(JSON.stringify(out[4])).not.toMatch(/_teacher|عن أ/);
+    expect(out[3].config).toEqual({});
+    // a design the server does not check (no `reveal`) is a page block: a note never joins it
+    const open = { ...design, reveal: undefined };
+    expect(() => buildCourse({ COURSE, UNITS: [{ n: 1, title: "t", lessons: [{ title: "l", pages: [{ title: "p", pdf: 1, blocks: [open, dsl.TEACHER("x")] }] }] }] })).toThrow(/follows no practice block/);
   });
 });
