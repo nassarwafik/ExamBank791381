@@ -322,7 +322,9 @@ const COURSES = [
     title: "9899271 امتحانات بجروت مبنى المعطيات",
     subject: "علم الحاسوب",
     modules: [
-      { moduleId: "9899271-m01", title: "بجروت صيف 2024", order: 1 }
+      { moduleId: "9899271-m03", title: "بجروت موعد بديل صيف 2026", order: 1 },
+      { moduleId: "9899271-m02", title: "بجروت موعد بديل صيف 2025", order: 2 },
+      { moduleId: "9899271-m01", title: "بجروت صيف 2024", order: 3 }
     ]
   },
   // END 9899271

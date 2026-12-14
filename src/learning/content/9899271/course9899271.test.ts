@@ -46,10 +46,10 @@ const practicesOf = (mods: ContentModule[]) => pagesOf(mods).flatMap(p => p.bloc
 const isProgram = (b: ContentBlock): b is Code => b.type === "code" && b.origin === "teacher-enrichment";
 // the exams in display order: module, title, batch, the last question number of its chapter 1 (its questions are 1..n)
 const EXAMS: [string, string, string, number][] = [
-  ["m01", "بجروت صيف 2024", "b1", 5],
+  ["m03", "بجروت موعد بديل صيف 2026", "b1", 3], ["m02", "بجروت موعد بديل صيف 2025", "b1", 3], ["m01", "بجروت صيف 2024", "b1", 5],
 ];
 const MOCKS: string[] = [];
-const ASSUMPTIONS = 0;
+const ASSUMPTIONS = 4;
 
 describe("9899271 — identity and registration", () => {
   it("is a catalog course with its card: the owner's name for it", () => {

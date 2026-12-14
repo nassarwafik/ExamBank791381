@@ -2,6 +2,202 @@
   "schemaVersion": 1,
   "courseId": "9899271",
   "pages": {
+    "9899271-m03-l02-p01": {
+      "moduleId": "9899271-m03",
+      "activities": {
+        "m03-l02-p01-b12": {
+          "kind": "shortInput",
+          "answer": "2"
+        },
+        "m03-l02-p01-b13": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o3"
+          ]
+        },
+        "m03-l02-p01-b14": {
+          "kind": "shortInput",
+          "answer": "221110"
+        },
+        "m03-l02-p01-b15": {
+          "kind": "trueFalse",
+          "answer": true
+        },
+        "m03-l02-p01-b16": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        }
+      }
+    },
+    "9899271-m03-l02-p02": {
+      "moduleId": "9899271-m03",
+      "activities": {
+        "m03-l02-p02-b15": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m03-l02-p02-b16": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o3"
+          ]
+        },
+        "m03-l02-p02-b17": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        },
+        "m03-l02-p02-b18": {
+          "kind": "shortInput",
+          "answer": "3"
+        },
+        "m03-l02-p02-b19": {
+          "kind": "trueFalse",
+          "answer": false
+        }
+      }
+    },
+    "9899271-m03-l02-p03": {
+      "moduleId": "9899271-m03",
+      "activities": {
+        "m03-l02-p03-b07": {
+          "kind": "shortInput",
+          "answer": "17"
+        },
+        "m03-l02-p03-b08": {
+          "kind": "shortInput",
+          "answer": "14"
+        },
+        "m03-l02-p03-b09": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o4"
+          ]
+        },
+        "m03-l02-p03-b10": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m03-l02-p03-b14": {
+          "kind": "shortInput",
+          "answer": "24"
+        },
+        "m03-l02-p03-b15": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        }
+      }
+    },
+    "9899271-m02-l02-p01": {
+      "moduleId": "9899271-m02",
+      "activities": {
+        "m02-l02-p01-b07": {
+          "kind": "shortInput",
+          "answer": "5"
+        },
+        "m02-l02-p01-b08": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m02-l02-p01-b09": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o4"
+          ]
+        },
+        "m02-l02-p01-b10": {
+          "kind": "shortInput",
+          "answer": "null",
+          "accept": [
+            "قائمة فارغة",
+            "فارغة",
+            "lst3 → null",
+            "lst3->null",
+            "→ null",
+            "-> null",
+            "lst3 = null",
+            "null (قائمة فارغة)"
+          ]
+        }
+      }
+    },
+    "9899271-m02-l02-p02": {
+      "moduleId": "9899271-m02",
+      "activities": {
+        "m02-l02-p02-b09": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m02-l02-p02-b10": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o3"
+          ]
+        },
+        "m02-l02-p02-b11": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o4"
+          ]
+        },
+        "m02-l02-p02-b12": {
+          "kind": "shortInput",
+          "answer": "3"
+        }
+      }
+    },
+    "9899271-m02-l02-p03": {
+      "moduleId": "9899271-m02",
+      "activities": {
+        "m02-l02-p03-b07": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o4"
+          ]
+        },
+        "m02-l02-p03-b08": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o3"
+          ]
+        },
+        "m02-l02-p03-b09": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        },
+        "m02-l02-p03-b13": {
+          "kind": "shortInput",
+          "answer": "35"
+        },
+        "m02-l02-p03-b14": {
+          "kind": "shortInput",
+          "answer": "15"
+        },
+        "m02-l02-p03-b15": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        },
+        "m02-l02-p03-b16": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o3"
+          ]
+        },
+        "m02-l02-p03-b17": {
+          "kind": "trueFalse",
+          "answer": false
+        }
+      }
+    },
     "9899271-m01-l02-p01": {
       "moduleId": "9899271-m01",
       "activities": {
