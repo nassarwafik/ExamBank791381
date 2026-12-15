@@ -3,7 +3,7 @@
 // names it), asked as it was or in another form; every answer is the solver's, in REVEAL mode; a drawing stays the exam's own.
 // Its topics complete the first one: addresses and their classes, IPv6, encapsulation, ports, the configuration modes, routing (static,
 // OSPF, RIP), access lists, NAT — and the lab: static routing between two routers.
-import { ASK, FIG, MC, TF, INPUT, Q, PQ, BANK, DROPDOWNS, ORDER, SORT } from "../dsl.mjs";
+import { NET, ASK, FIG, MC, TF, INPUT, Q, PQ, BANK, DROPDOWNS, ORDER, SORT } from "../dsl.mjs";
 import { ABOUT } from "./p1.mjs";
 import e2026 from "./e2026.mjs";
 import e2025 from "./e2025.mjs";
@@ -173,6 +173,10 @@ export default {
           PC_SETTINGS,
         ]),
         PQ("السؤال 16 — رحلة رزمة إلى شبكة أخرى", e2024, "السؤال 13", 6, [
+          NET("791381b/m11/packet-to-other-network",
+            "راوتر Router في الأعلى، ومنه شبكتان. الشبكة 1 هي `192.168.1.0/24`: منفذ الراوتر فيها `192.168.1.1` (البوّابة)، والمفتاح SW1، والحاسوب PC-A بالعنوان `192.168.1.10/24`. "
+            + "الشبكة 2 هي `192.168.2.0/24`: منفذ الراوتر فيها `192.168.2.1` (البوّابة)، والمفتاح SW2، والحاسوب PC-B بالعنوان `192.168.2.20/24`.",
+            "مثال: PC-A في الشبكة 1 يرسل رزمة إلى PC-B في الشبكة 2، والراوتر بينهما."),
           ORDER("حاسوب يرسل رزمة إلى حاسوب في شبكة أخرى، وجدول ARP فيه فارغ. رتّب ما يحدث:", [
             "الحاسوب يقارن عنوان الهدف بشبكته، فيجد أنّه في شبكة أخرى",
             "الحاسوب يرسل طلب ARP ليعرف عنوان MAC للبوّابة الافتراضيّة",
@@ -199,6 +203,9 @@ export default {
             مسارات EIGRP تظهر بالحرف D، وهو ليس في القائمة.`),
         ]),
         PQ("السؤال 18 — أمر التوجيه الثابت", e2024, "السؤال 26 ي ب", 13, [
+          NET("791381b/m11/static-route-r1-r2",
+            "راوتران موصولان برابط: R1 بالعنوان `10.0.0.1` وR2 بالعنوان `10.0.0.2`. خلف R1 شبكته `192.168.10.0/24`، وخلف R2 الشبكة الهدف `192.168.20.0/24`.",
+            "الشبكة الهدف `192.168.20.0/24` خلف R2، وعنوان R2 على الرابط `10.0.0.2`."),
           INPUT("أكمل أمر التوجيه الثابت في الراوتر R1 إلى الشبكة `192.168.20.0/24`، عن طريق الراوتر الجار الذي عنوانه `10.0.0.2` (اكتب ما يأتي بعد `ip route`):",
             "192.168.20.0 255.255.255.0 10.0.0.2", `
             مبنى الأمر: ip route ثم الشبكة البعيدة، ثم قناعها، ثم عنوان الجار (next hop).

@@ -29,6 +29,7 @@ import type { NetworkBuildConfig, SimulationBlock } from "../types";
 import { networkBuildKey, type StudyActivityKey } from "../../study/eligibility";
 import { judgeNetworkBuild } from "../../lab/networkBuildJudge";
 import { courseThemeId, pageThemeFor } from "../../themes/courseTheme";
+import { resolveVisual } from "../../visuals/registry";
 
 const CID = "791381b";
 /** BGB-P1 (§15): the two practice exams built from the bank of the nine Bagrut exams. */
@@ -97,6 +98,8 @@ describe("791381b — the bodies", () => {
         // BGB-P1 (§15): the question map the generator adds to «عن الامتحان», and the stem of a practice exam's question, are the solver's
         else if (b.type === "table" && b.caption === "خريطة الأسئلة") expect(b.origin, b.id).toBe("teacher-enrichment");
         else if (b.type === "text" && practiceExam) expect(b.origin, b.id).toBe("teacher-enrichment");
+        // BGB-D1: a network drawing is the solver's, and only a practice exam has one
+        else if (b.type === "visual") { expect(practiceExam, b.id).toBe(true); expect(b.origin, b.id).toBe("teacher-enrichment"); }
         else expect(b.origin, b.id).toBe("book");
       }
     }
@@ -537,5 +540,35 @@ describe("791381b — BGB-P1: the practice exams, the exam map and the skin", ()
     expect(["m04", "m05"].map(tone)).toEqual(["b2", "b2"]);
     expect(["m06", "m07", "m08", "m09"].map(tone)).toEqual(["b3", "b3", "b3", "b3"]);
     expect(PRACTICE_EXAMS.map(tone)).toEqual(["b4", "b4"]);
+  });
+  // BGB-D1 — the network drawings of the practice exams: a trusted SVG each, on the question whose network it draws, before the answer
+  it("BGB-D1: each network drawing is a registered SVG on its question, before the answer; it takes an id of its own and moves no block id", async () => {
+    const mods = await loadAll();
+    const check = JSON.parse(readFileSync(root(`api/src/data/learning-check/${CID}.json`), "utf8")) as { pages: Record<string, { activities: Record<string, unknown> }> };
+    const drawn: [string, string][] = [];
+    for (const p of pagesOf(mods)) {
+      p.blocks.forEach((b, i) => {
+        if (b.type !== "visual") return;
+        drawn.push([p.title, b.visualId]);
+        expect(resolveVisual(b.visualId), b.visualId).not.toBeNull();
+        expect(b.visualId.startsWith(CID + "/" + p.id.split("-")[1] + "/"), b.id).toBe(true);   // the drawing of a module lives in its group
+        expect(b.alt.trim().length, b.id).toBeGreaterThan(40);                                    // it names the devices and addresses it draws
+        expect(b.id, b.id).toMatch(new RegExp("^" + p.id.slice(CID.length + 1) + "-d\\d{2}$"));
+        expect(p.blocks.slice(i + 1).some(x => x.type === "practice"), b.id).toBe(true);           // it sets the scene of a question below it
+        expect(check.pages[p.id]?.activities?.[b.id], b.id).toBeUndefined();
+      });
+      // on a page with a drawing, the page's own blocks keep their numbers b01, b02 … as before: the drawing takes none of them
+      if (p.blocks.some(b => b.type === "visual")) {
+        const nums = p.blocks.filter(b => b.type !== "visual").map(b => Number(b.id.slice(b.id.lastIndexOf("-b") + 2)));
+        expect(nums, p.id).toEqual(nums.map((_, k) => k + 1));
+      }
+    }
+    expect(drawn).toEqual([
+      ["السؤال 16 — تعريف VLAN في المفتاح", "791381b/m10/vlan-access-trunk"],
+      ["السؤال 17 — تعريف منفذ الراوتر خطوة بخطوة", "791381b/m10/router-port-lan"],
+      ["السؤال 21 — VLAN في مفتاح واحد", "791381b/m10/one-switch-two-vlans"],
+      ["السؤال 16 — رحلة رزمة إلى شبكة أخرى", "791381b/m11/packet-to-other-network"],
+      ["السؤال 18 — أمر التوجيه الثابت", "791381b/m11/static-route-r1-r2"],
+    ]);
   });
 });

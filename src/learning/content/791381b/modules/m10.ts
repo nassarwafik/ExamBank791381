@@ -1438,6 +1438,14 @@ const m10: ContentModule = {
           },
           "blocks": [
             {
+              "id": "m10-l03-p02-d01",
+              "type": "visual",
+              "visualId": "791381b/m10/vlan-access-trunk",
+              "alt": "حاسوب موصول بالمنفذ ⁦f0/5⁩ للمفتاح Switch-1، وهو في VLAN 30. المنفذ ⁦g0/1⁩ للمفتاح Switch-1 موصول بالمفتاح Switch-2 برابط Trunk يحمل كل الـ VLANs.",
+              "caption": "الشبكة في السؤال: المنفذ ⁦f0/5⁩ لحاسوب في VLAN 30، والمنفذ ⁦g0/1⁩ رابط Trunk نحو المفتاح الآخر.",
+              "origin": "teacher-enrichment"
+            },
+            {
               "id": "m10-l03-p02-b01",
               "type": "practice",
               "reveal": true,
@@ -1934,6 +1942,14 @@ const m10: ContentModule = {
           },
           "blocks": [
             {
+              "id": "m10-l03-p03-d01",
+              "type": "visual",
+              "visualId": "791381b/m10/router-port-lan",
+              "alt": "راوتر Router في الأعلى. منفذه ⁦Gig0/1⁩ بالعنوان ⁦192.168.8.254/24⁩ موصول بمفتاح Switch. إلى المفتاح موصولان الحاسوبان PC1 بالعنوان ⁦192.168.8.1⁩ وPC2 بالعنوان ⁦192.168.8.2⁩، وكلّهم في الشبكة ⁦192.168.8.0/24⁩.",
+              "caption": "المنفذ ⁦Gig0/1⁩ يواجه الشبكة ⁦192.168.8.0/24⁩، فعنوانه ⁦192.168.8.254/24⁩ من هذه الشبكة.",
+              "origin": "teacher-enrichment"
+            },
+            {
               "id": "m10-l03-p03-b01",
               "type": "practice",
               "reveal": true,
@@ -2380,6 +2396,14 @@ const m10: ContentModule = {
             "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020، السؤال 5 أ — امتحان تدريبي 1 — من مخزن الأسئلة"
           },
           "blocks": [
+            {
+              "id": "m10-l03-p07-d01",
+              "type": "visual",
+              "visualId": "791381b/m10/one-switch-two-vlans",
+              "alt": "مفتاح Switch واحد. الحاسوب PC-A موصول بالمنفذ ⁦Fa0/1⁩ وهو في VLAN 10، والحاسوب PC-B موصول بالمنفذ ⁦Fa0/2⁩ وهو في VLAN 20. بين الحاسوبين علامة سؤال: هل يتواصلان؟",
+              "caption": "حاسوبان على المفتاح نفسه، كل واحد في VLAN أخرى. ماذا يلزم ليتواصلا؟",
+              "origin": "teacher-enrichment"
+            },
             {
               "id": "m10-l03-p07-b01",
               "type": "practice",
