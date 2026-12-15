@@ -138,7 +138,7 @@
 .learning-reader-tablewrap[tabindex]:focus-visible{ outline:2px solid var(--eb-read-accent); outline-offset:2px; }
 .learning-reader-table{ border-collapse:collapse; width:100%; font-size:var(--eb-read-fs-table); line-height:1.5; }
 .learning-reader-table caption{ padding:var(--eb-space-2) var(--eb-space-3); color:var(--eb-text-secondary); font-size:var(--eb-read-fs-meta); font-weight:var(--eb-fw-semibold); text-align:start; }
-.learning-reader-table th, .learning-reader-table td{ padding:var(--eb-space-3) var(--eb-space-4); border:1px solid var(--eb-line); text-align:start; white-space:nowrap; }
+.learning-reader-table th, .learning-reader-table td{ padding:var(--eb-space-3) var(--eb-space-4); border:1px solid var(--eb-line); text-align:start; }
 .learning-reader-table th{ background:var(--eb-primary-050); color:var(--eb-primary-strong); font-weight:var(--eb-fw-bold); }
 .learning-reader-table tbody tr:nth-child(even) td{ background:var(--eb-surface-2); }
 
@@ -299,6 +299,14 @@
 /* Phase 3E — per-COLUMN direction (TableBlock.columnDirs): LTR technical cells (IP addresses, ranges, class names)
    inside an RTL table keep their digit/dot order and isolate their bidi run, while the Arabic column order stays RTL. */
 .learning-reader-table td[dir="ltr"]{ direction:ltr; unicode-bidi:isolate; text-align:start; font-variant-numeric:tabular-nums; }
+
+/* RT1 — a text cell wraps inside its column (the rule above no longer says nowrap), so a table of sentences fits the page
+   instead of hiding its last column behind a horizontal scroll. A technical value never breaks inside: a numeric table
+   (dir="ltr") and an LTR cell (an address, a range) keep one line each, and the wrapper scrolls if they do not fit. */
+.learning-reader-table[dir="ltr"] th, .learning-reader-table[dir="ltr"] td, .learning-reader-table td[dir="ltr"]{ white-space:nowrap; }
+/* …and on a phone the cells give their text more room: a three-column table that holds an address or a MAC address
+   (`192.168.10.24/29`, `FF:FF:FF:FF:FF:FF`, which never break) still fits 390px without a scroll. */
+@media (max-width: 479.98px){ .learning-reader-table th, .learning-reader-table td{ padding-inline:var(--eb-space-2); } }
 
 /* ---------- Interactive worksheet (practice-table) ----------
    Same table skeleton as a static table; answerable cells hold a native select (44px target) and, once chosen, an
