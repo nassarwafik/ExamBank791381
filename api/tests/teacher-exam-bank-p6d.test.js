@@ -42,7 +42,8 @@ const AUTOMATA4 = ["AU899271-01", "AU899271-02", "AU899271-03", "AU899271-04"];
 const THEORY6 = [1, 2, 3, 4, 5, 6].map(n => "AT899271-0" + n);
 // AUTO-A15b: the trace exams «تتبّع الآلات» (5 items) likewise
 const TRACE5 = [1, 2, 3, 4, 5].map(n => "TR899271-0" + n);
-const WHOLE_LIBRARY = [...ALL36, ...LAB11, ...AUTOMATA4, ...THEORY6, ...TRACE5];
+const GRADED2 = ["BG791381-01", "BG791381-02"];   // BGB-G1: the graded version of the 791381b practice exams
+const WHOLE_LIBRARY = [...ALL36, ...LAB11, ...AUTOMATA4, ...THEORY6, ...TRACE5, ...GRADED2];
 
 function setup({ mode = "enforce" } = {}) {
   resetRevisionCache(); resetOperatorGateCache();
@@ -86,7 +87,7 @@ describe("P6-D launch default — nobody loses anything on day one", () => {
     expect(LA.audienceOf({ items: {} }, "T31")).toMatchObject({ audience: "selected", teachers: [], stored: false });
     expect(LA.inBank({ items: {} }, "T31", SARA)).toBe(false);
     expect([...LA.LAUNCH_ITEMS]).toEqual(ALL36);
-    for (const id of [...LAB11, ...AUTOMATA4, ...THEORY6, ...TRACE5]) expect(LA.audienceOf({ items: {} }, id), id).toMatchObject({ audience: "selected", teachers: [], stored: false });
+    for (const id of [...LAB11, ...AUTOMATA4, ...THEORY6, ...TRACE5, ...GRADED2]) expect(LA.audienceOf({ items: {} }, id), id).toMatchObject({ audience: "selected", teachers: [], stored: false });
   });
 });
 
@@ -200,7 +201,7 @@ describe("P6-D the owner route", () => {
     await owner(ctx, "set-audience", { itemId: "T05", audience: "selected", teachers: [SARA] });
     const r = await ownerGet(ctx);
     expect(r.jsonBody.items.map(i => i.libraryItemId)).toEqual(WHOLE_LIBRARY);
-    for (const id of [...LAB11, ...AUTOMATA4, ...THEORY6, ...TRACE5]) expect(r.jsonBody.items.find(i => i.libraryItemId === id), id).toMatchObject({ audience: "selected", teachers: [] });
+    for (const id of [...LAB11, ...AUTOMATA4, ...THEORY6, ...TRACE5, ...GRADED2]) expect(r.jsonBody.items.find(i => i.libraryItemId === id), id).toMatchObject({ audience: "selected", teachers: [] });
     expect(r.jsonBody.items.find(i => i.libraryItemId === "T05")).toMatchObject({ audience: "selected", teachers: [SARA], decided: true });
     expect(r.jsonBody.items.find(i => i.libraryItemId === "F01")).toMatchObject({ audience: "all", teachers: [], decided: true, title: expect.any(String) });
     expect(r.jsonBody.teachers.map(t => t.accountId).sort()).toEqual([SARA, OMAR].sort());

@@ -66,6 +66,7 @@ describe("registry — the complete Learning-Practice catalog", () => {
       ...[1, 2, 3, 4].map(n => ["AU899271-0" + n, "899271", "automata-899271"]),
       ...[1, 2, 3, 4, 5, 6].map(n => ["AT899271-0" + n, "899271-theory", "theory-899271"]),   // AUTO-A14
       ...[1, 2, 3, 4, 5].map(n => ["TR899271-0" + n, "899271-trace", "trace-899271"]),   // AUTO-A15b
+      ...[1, 2].map(n => ["BG791381-0" + n, "791381b-graded", "bagrut-791381b"]),   // BGB-G1
     ]);
     for (const t of list) {
       const item = readLibraryItem(t.trainingId);

@@ -19,7 +19,7 @@ const qs = (e: { sections: { questions: Q[] }[] }) => e.sections.flatMap(s => s.
 describe("AUTO-A15b — «تتبّع الآلات» in the app", () => {
   it("the category «تتبّع الآلات · الأتمتة» comes last", () => {
     const catalog = JSON.parse(fs.readFileSync(path.join(LIB, "catalog.json"), "utf8")) as LibraryCatalogItem[];
-    expect(catalogCategories(catalog).at(-1)).toBe("trace-899271");
+    expect(catalogCategories(catalog).at(-2)).toBe("trace-899271");   // before BGB-G1's graded Bagrut exams, which come last
     expect(categoryLabel("trace-899271")).toBe("تتبّع الآلات · الأتمتة");
   });
   for (const id of IDS) it(id + ": the structured builder imports, saves and finalizes it with every machine and word exact", () => {
