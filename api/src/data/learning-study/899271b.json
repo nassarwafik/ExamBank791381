@@ -1661,11 +1661,17 @@
       "activities": {
         "m04-l03-p02-b02": {
           "kind": "shortInput",
-          "answer": "aabb"
+          "answer": "aabb",
+          "accept": [
+            "aa bb"
+          ]
         },
         "m04-l03-p02-b03": {
           "kind": "shortInput",
-          "answer": "abbc"
+          "answer": "abbc",
+          "accept": [
+            "a bb c"
+          ]
         }
       }
     },
@@ -1879,7 +1885,10 @@
       "activities": {
         "m04-l04-p01-b03": {
           "kind": "shortInput",
-          "answer": "abacc"
+          "answer": "abacc",
+          "accept": [
+            "a b a cc"
+          ]
         }
       }
     },
