@@ -241,6 +241,12 @@ const VISUALS: readonly RegisteredVisual[] = [
   visual("899271/u06/same-state-paths", () => import("./899271/groups/u06").then(g => ({ default: g.SameStatePaths })), false),
   visual("899271/u08/stack-lifo", () => import("./899271/groups/u08").then(g => ({ default: g.StackLifo })), false),
   visual("899271/u10/turing-tape", () => import("./899271/groups/u10").then(g => ({ default: g.TuringTape })), false),
+  // BGB-D1 — book 791381b «حلول امتحانات بجروت»: the network drawings of its two practice exams (m10, m11), one lazy group per module.
+  visual("791381b/m10/vlan-access-trunk", () => import("./791381b/groups/m10").then(g => ({ default: g.VlanAccessTrunk })), false),
+  visual("791381b/m10/router-port-lan", () => import("./791381b/groups/m10").then(g => ({ default: g.RouterPortLan })), false),
+  visual("791381b/m10/one-switch-two-vlans", () => import("./791381b/groups/m10").then(g => ({ default: g.OneSwitchTwoVlans })), false),
+  visual("791381b/m11/packet-to-other-network", () => import("./791381b/groups/m11").then(g => ({ default: g.PacketToOtherNetwork })), false),
+  visual("791381b/m11/static-route-r1-r2", () => import("./791381b/groups/m11").then(g => ({ default: g.StaticRouteR1R2 })), false),
 ];
 
 // Build the lookup once. A duplicate id is a programming error (a later entry silently shadowing an earlier one), so

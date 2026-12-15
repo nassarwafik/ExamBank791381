@@ -6,7 +6,7 @@
 // الناقص), a word bank (اختيار من مخزن), drop-down lists (قوائم منسدلة), ordering, sorting into groups, and the network lab (محاكي).
 // Everything here is the solver's (origin "teacher-enrichment", REVEAL mode); a drawing of the bank stays the exam's own (origin
 // "book"), on a page sourced to the exam that prints it. The answers are the same as the bank's answers where the question is the same.
-import { ASK, FIG, MC, TF, INPUT, NOTE, Q, PQ, BANK, DROPDOWNS, ORDER, SORT } from "../dsl.mjs";
+import { ASK, FIG, NET, MC, TF, INPUT, NOTE, Q, PQ, BANK, DROPDOWNS, ORDER, SORT } from "../dsl.mjs";
 import e2026 from "./e2026.mjs";
 import e2025 from "./e2025.mjs";
 import e2024 from "./e2024.mjs";
@@ -197,6 +197,9 @@ export default {
             الطالب–2 والطالب–3 في VLAN 20: لا يستقبلان، حتى الطالب–2 الموصول بالمفتاح نفسه.`),
         ]),
         PQ("السؤال 16 — تعريف VLAN في المفتاح", e2023, "السؤال 32", 17, [
+          NET("791381b/m10/vlan-access-trunk",
+            "حاسوب موصول بالمنفذ `f0/5` للمفتاح Switch-1، وهو في VLAN 30. المنفذ `g0/1` للمفتاح Switch-1 موصول بالمفتاح Switch-2 برابط Trunk يحمل كل الـ VLANs.",
+            "الشبكة في السؤال: المنفذ `f0/5` لحاسوب في VLAN\u00a030، والمنفذ `g0/1` رابط Trunk نحو المفتاح الآخر."),
           BANK("أكمل أوامر المفتاح من المخزن: الحاسوب على المنفذ `f0/5` ينتقل إلى VLAN 30، والمنفذ `g0/1` نحو المفتاح الآخر يحمل كل الـ VLANs.",
             "`interface f0/5` ثم [[`switchport mode access`]] ثم [[`switchport access vlan 30`]]؛ وبعد ذلك `interface g0/1` ثم [[`switchport mode trunk`]].",
             ["`switchport trunk vlan 30`", "`ip address 30`", "`vlan database`"], `
@@ -207,6 +210,9 @@ export default {
           TWO_SWITCH_VLANS,
         ]),
         PQ("السؤال 17 — تعريف منفذ الراوتر خطوة بخطوة", e2025, "السؤال 17", 6, [
+          NET("791381b/m10/router-port-lan",
+            "راوتر Router في الأعلى. منفذه `Gig0/1` بالعنوان `192.168.8.254/24` موصول بمفتاح Switch. إلى المفتاح موصولان الحاسوبان PC1 بالعنوان `192.168.8.1` وPC2 بالعنوان `192.168.8.2`، وكلّهم في الشبكة `192.168.8.0/24`.",
+            "المنفذ `Gig0/1` يواجه الشبكة `192.168.8.0/24`، فعنوانه `192.168.8.254/24` من هذه الشبكة."),
           ORDER("رتّب الأوامر لتعريف العنوان `192.168.8.254/24` للمنفذ `Gig0/1` في الراوتر، بدءًا من الوضع العادي `Router>`:", [
             "`enable`",
             "`configure terminal`",
@@ -258,6 +264,9 @@ export default {
             المفتاح لا ينظر إلى عناوين IP — هذا عمل الراوتر.`),
         ]),
         PQ("السؤال 21 — VLAN في مفتاح واحد", e2020, "السؤال 5 أ", 10, [
+          NET("791381b/m10/one-switch-two-vlans",
+            "مفتاح Switch واحد. الحاسوب PC-A موصول بالمنفذ `Fa0/1` وهو في VLAN 10، والحاسوب PC-B موصول بالمنفذ `Fa0/2` وهو في VLAN 20. بين الحاسوبين علامة سؤال: هل يتواصلان؟",
+            "حاسوبان على المفتاح نفسه، كل واحد في VLAN أخرى. ماذا يلزم ليتواصلا؟"),
           MC("حاسوبان موصولان بالمفتاح نفسه، لكن كل واحد منهما في VLAN مختلفة. ماذا يلزم ليتواصلا؟", [
             "أن يكونا موصولين بمنفذين متجاورين في المفتاح",
             "راوتر يوجّه الرزم بين الشبكتين",

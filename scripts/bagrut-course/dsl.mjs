@@ -24,6 +24,16 @@ const letters = ["أ", "ب", "ج", "د", "هـ", "و"];
 export const STEM = md => book({ type: "text", spans: spans(md) });
 /** A drawing of the exam: `sha` is the file name (sha256-16) of the protected image of this course, `alt` names every label. */
 export const FIG = (sha, alt) => ({ _fig: sha, ...book({ type: "diagram", alt: plain(alt) }) });
+/**
+ * BGB-D1 — a network drawing the SOLVER adds to a question of a practice exam (origin "teacher-enrichment"): `visualId` is the key of a
+ * trusted SVG of src/learning/visuals (registry.ts), `alt` names every device, port and address it draws, `caption` says what it shows.
+ * A drawing sets the scene of the question; it never draws the answer. Its block id is `…-dNN` (build-bagrut-course.mjs): the blocks after
+ * it keep their ids.
+ */
+export const NET = (visualId, alt, caption) => {
+  if (!/^[0-9a-z]+\/m\d{2}\/[a-z0-9-]+$/.test(visualId)) throw new Error("BGB-D1: a network drawing is named by its registry key: " + visualId);
+  return { _net: true, ...enr({ type: "visual", visualId, alt: plain(alt), ...(caption ? { caption: plain(caption) } : {}) }) };
+};
 /** A listing printed in the exam (router commands, an output): left-to-right, untouched. */
 export const LISTING = code => book({ type: "code", language: "cli", dir: "ltr", code: dedent(code) });
 /** A table printed in the exam (`ltr`: the indexes of its left-to-right columns). BGB-C1: `solver: true` — a table the solver adds

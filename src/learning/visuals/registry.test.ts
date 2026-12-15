@@ -179,12 +179,18 @@ describe("visuals registry", () => {
       "899271/u06/same-state-paths",
       "899271/u08/stack-lifo",
       "899271/u10/turing-tape",
+      // BGB-D1 — book 791381b «791381 حلول امتحانات بجروت»: the network drawings of its two practice exams
+      "791381b/m10/vlan-access-trunk",
+      "791381b/m10/router-port-lan",
+      "791381b/m10/one-switch-two-vlans",
+      "791381b/m11/packet-to-other-network",
+      "791381b/m11/static-route-r1-r2",
     ]);
-    expect(REGISTERED_VISUAL_IDS.length).toBe(122 + 11);
+    expect(REGISTERED_VISUAL_IDS.length).toBe(122 + 11 + 5);
   });
 
   it("every id is course/namespace scoped (reusable pattern for later chapters)", () => {
-    for (const id of REGISTERED_VISUAL_IDS) expect(id).toMatch(/^(791381\/(ch1|m\d{2})|899271\/u\d{2})\/[a-z0-9-]+$/);
+    for (const id of REGISTERED_VISUAL_IDS) expect(id).toMatch(/^(791381\/(ch1|m\d{2})|899271\/u\d{2}|791381b\/m\d{2})\/[a-z0-9-]+$/);
   });
 
   it("resolves each registered id to a lazy component + its trusted loader + a motion flag (Phase 8E-6: the component is a React.lazy chunk)", async () => {
@@ -214,10 +220,10 @@ describe("visuals registry", () => {
   // 85 visuals animate meaningfully, 37 are intentionally static (reference maps, comparison charts, port/command
   // tables, static topology anatomy). visuals.guards.test.tsx separately proves each motion:true actually animates and
   // each still frame is neutralized under reduced motion.
-  it("pins the audited motion split: 133 total = 85 motion:true + 48 motion:false (truthful flag; the 11 visuals of 899271 are static)", () => {
+  it("pins the audited motion split: 138 total = 85 motion:true + 53 motion:false (truthful flag; the 11 visuals of 899271 and the 5 of 791381b are static)", () => {
     const flags = REGISTERED_VISUAL_IDS.map(id => resolveVisual(id)!.motion);
-    expect(flags.length).toBe(133);
+    expect(flags.length).toBe(138);
     expect(flags.filter(Boolean).length).toBe(85);
-    expect(flags.filter(m => m === false).length).toBe(48);
+    expect(flags.filter(m => m === false).length).toBe(53);
   });
 });
