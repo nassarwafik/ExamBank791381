@@ -31,6 +31,16 @@ export const LESSONS: ArabicCountForms = {
   other: "{n} درس",
 };
 
+/** «قسم» agreed with its count (BC1: a book card's number of sections). */
+export const SECTIONS: ArabicCountForms = {
+  zero: "لا أقسام",
+  one: "قسم واحد",
+  two: "قسمان",
+  few: "{n} أقسام",
+  many: "{n} قسمًا",
+  other: "{n} قسم",
+};
+
 /** The phrase for `n` split around its number, so a caller can emphasise the digits («<strong>12</strong> وحدةً …»).
  *  Phrases without a number (one / two / zero: «وحدة واحدة …») come back whole in `before`, with `number` null. */
 export function arabicCountParts(n: number, forms: ArabicCountForms): { before: string; number: string | null; after: string } {
