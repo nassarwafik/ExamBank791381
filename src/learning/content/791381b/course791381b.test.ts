@@ -164,7 +164,7 @@ describe("791381b — the bodies", () => {
 type Build = SimulationBlock & { config: NetworkBuildConfig };
 const buildsOf = (mods: ContentModule[]) => pagesOf(mods).flatMap(p => p.blocks.filter((b): b is Build => b.type === "simulation" && b.simulationType === "network-build").map(b => ({ page: p, b })));
 describe("791381b — BGB3: «جرّب في المختبر»", () => {
-  it("the 34 exercises of the nine exams, by question page (BGB-P1: and one in each practice exam)", async () => {
+  it("the 34 exercises of the nine exams, by question page (BGB-P1: and the practice exams' — one in the first, four in the second)", async () => {
     expect(buildsOf(await loadAll()).map(({ page, b }) => page.id.slice(CID.length + 1) + " " + page.title + " → " + b.title)).toEqual([
       "m03-l03-p08 السؤال 25 ز — تعريف DHCP في الراوتر R0 → جرّب في المختبر: DHCP في الراوتر R0",
       "m03-l03-p11 السؤال 25 ي — OSPF وتوجيه ثابت في R3 → جرّب في المختبر: OSPF وتوجيه ثابت في R3",
@@ -201,6 +201,9 @@ describe("791381b — BGB3: «جرّب في المختبر»", () => {
       "m09-l04-p03 السؤال 7 ج — تعريف DOT1Q لـ VLAN12 → جرّب في المختبر: المنفذ الفرعي لـ VLAN12 في الراوتر SCHOOL",
       "m09-l04-p04 السؤال 7 د — خادم DHCP لشبكة Teachers → جرّب في المختبر: خادم DHCP لشبكة Teachers",
       "m10-l03-p07 السؤال 21 — VLAN في مفتاح واحد → جرّب في المختبر: VLAN 10 وVLAN 20 في مفتاح واحد",
+      "m11-l03-p01 السؤال 15 — إعدادات الحاسوب PC3 → جرّب في المختبر: إعدادات حاسوب في شبكة خلف راوتر",
+      "m11-l03-p05 السؤال 19 — OSPF وRIP → جرّب في المختبر: OSPF بين راوترين",
+      "m11-l03-p06 السؤال 20 — قوائم الوصول ACL → جرّب في المختبر: قائمة وصول معياريّة تمنع حاسوبًا واحدًا",
       "m11-l03-p08 السؤال 22 — متى نستعمل التوجيه الثابت → جرّب في المختبر: توجيه ثابت بين راوترين",
     ]);
   });
@@ -348,7 +351,7 @@ describe("791381b — BGB3: «جرّب في المختبر»", () => {
       "m05-l04-p03-b12", "m05-l04-p04-b14", "m05-l04-p06-b07", "m06-l03-p11-b07", "m06-l03-p22-b04", "m06-l03-p24-b05", "m06-l04-p01-b06",
       "m07-l04-p01-b04", "m07-l04-p03-b04", "m07-l04-p04-b07", "m07-l04-p06-b04", "m08-l03-p08-b06", "m08-l04-p01-b08", "m08-l04-p02-b05",
       "m08-l04-p04-b05", "m09-l03-p16-b04", "m09-l03-p19-b04", "m09-l04-p01-b08", "m09-l04-p03-b05", "m09-l04-p04-b07",
-      "m10-l03-p07-b02", "m11-l03-p08-b02",
+      "m10-l03-p07-b02", "m11-l03-p01-b04", "m11-l03-p05-b02", "m11-l03-p06-b05", "m11-l03-p08-b02",
     ]);
   });
   it("every near-miss network misses exactly the goals it should (the real judge)", async () => {
@@ -371,7 +374,7 @@ describe("791381b — BGB3: «جرّب في المختبر»", () => {
   });
   it("the served goal ids are opaque: g1 … gN in order, never a word that could spell a verdict (review RF4)", async () => {
     const all = buildsOf(await loadAll());
-    expect(all.length).toBe(36);   // BGB-P1: 34 + one in each practice exam
+    expect(all.length).toBe(39);   // BGB-P1: 34 + one in the first practice exam + four in the second
     for (const { b } of all) {
       const goals = (b.config as { task: { goals: { id: string }[] } }).task.goals;
       expect(goals.map(g => g.id), b.title as string).toEqual(goals.map((_, i) => "g" + (i + 1)));
@@ -426,13 +429,15 @@ type Served = { id: string; title: string; source: { sourceNote?: string; pdfPag
 const servedPages = (mid: string) => (JSON.parse(readFileSync(root(`api/src/data/learning-content/${CID}/${CID}-${mid}.json`), "utf8")) as { lessons: { title: string; pages: Served[] }[] }).lessons;
 type Key = { kind: string; order?: string[]; pairs?: Record<string, string>; assign?: Record<string, string>; answers?: Record<string, string> };
 const checkIndex = () => JSON.parse(readFileSync(root(`api/src/data/learning-check/${CID}.json`), "utf8")) as { pages: Record<string, { activities: Record<string, { key: Key; reveal?: boolean; feedback?: { explanation?: string } }> }> };
+// the simulator exercises of each practice exam: one in the first; four in the second (a PC's settings, OSPF, an ACL, static routing)
+const LABS_IN: Record<string, number> = { m10: 1, m11: 4 };
 describe("791381b — BGB-P1: the practice exams, the exam map and the skin", () => {
   it("every practice exam offers every answering form: multiple choice, true / false, a written answer, a word bank, drop-down lists, ordering, sorting — and the network lab", async () => {
     for (const m of PRACTICE_EXAMS) {
       const [mod] = (await loadAll()).filter(x => x.id === CID + "-" + m);
       const kinds = new Set(practicesOf([mod]).map(b => b.question.kind));
       expect([...kinds].sort(), m).toEqual(["classify", "matching", "multipleChoice", "ordering", "shortInput", "trueFalse", "wordBank"]);
-      expect(buildsOf([mod]).length, m).toBe(1);
+      expect(buildsOf([mod]).length, m).toBe(LABS_IN[m]);
       for (const b of practicesOf([mod])) { expect(b.reveal, b.id).toBe(true); expect(b.question.feedback?.explanation?.trim(), b.id).toBeTruthy(); }
     }
   });

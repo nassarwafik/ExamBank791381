@@ -41,9 +41,9 @@ const wrongFor = activityId => {
 const doc = ctx => ctx.getJson(studyDocName("u1"));
 
 describe("the generated indexes (owner decisions 2026-12-14)", () => {
-  it("the 36 exercises (34 in the exams + one in each practice exam, BGB-P1) wait for nothing and are study activities; the served bodies carry no wait", () => {
+  it("the 39 exercises (34 in the exams + one in the first practice exam and four in the second, BGB-P1) wait for nothing and are study activities; the served bodies carry no wait", () => {
     const builds = Object.entries(CHECKS.pages).flatMap(([p, page]) => Object.entries(page.activities).map(([id, a]) => ({ p, id, a }))).filter(x => x.a.key.kind === "network-build");
-    expect(builds).toHaveLength(36);
+    expect(builds).toHaveLength(39);
     for (const { p, id, a } of builds) {
       expect(a.afterQuestions, id).toBeUndefined();
       expect(a.afterPages, id).toBeUndefined();
