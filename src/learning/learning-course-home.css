@@ -1,0 +1,88 @@
+/* BC3 — the book's home page (the course overview) in the library card's design (owner request 2026-12-15).
+   The top of the page is a toned hero: the card's dotted band, a large round topic cover overlapping it, the number of
+   sections as a tag, the title, the description and a toned «بدء القراءة», and the details as tiles (their tile look comes
+   from learning-library-cards.css through `.eb-lm-book`). The sections list keeps its R9a single hairline card and takes the
+   book's colour: a toned edge, toned numbers, a tinted hover and a toned «فتح القسم». The tone (`--bc-*`) comes from
+   `.eb-lm-book[data-tone]` in learning-library-cards.css. Presentation only; tokens only, logical sides only. */
+
+/* ---------- The hero ---------- */
+.eb-lm-overview .eb-lm-home-hero {
+  display: flex; flex-direction: column; min-width: 0; overflow: hidden;
+  background: var(--eb-surface); border: 1px solid var(--eb-line); border-radius: var(--eb-r-xl);
+  box-shadow: var(--eb-sh-xs);
+}
+.eb-lm-overview .eb-lm-home-hero .eb-lm-book-band { block-size: 112px; }
+.eb-lm-overview .eb-lm-home-id {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: var(--eb-space-3);
+  margin-block-start: -64px; padding-inline: var(--eb-space-5); min-width: 0;
+}
+.eb-lm-overview .eb-lm-home-hero .eb-lm-cover {
+  position: relative; flex: 0 0 auto; inline-size: 124px; block-size: 124px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--bc-ink);
+  background: radial-gradient(circle at 32% 28%, var(--eb-surface) 0, var(--bc-soft) 74%);
+  border: 2px solid var(--bc-line); border-radius: 50%;
+  box-shadow: 0 0 0 6px var(--eb-surface), 0 16px 32px -14px color-mix(in srgb, var(--bc-tone) 75%, transparent);
+}
+.eb-lm-overview .eb-lm-home-hero .eb-lm-cover::after {
+  content: ""; position: absolute; inset: 9px;
+  border: 1px dashed var(--bc-line); border-radius: 50%; pointer-events: none;
+}
+.eb-lm-overview .eb-lm-home-hero .eb-lm-cover-badge { inline-size: 40px; block-size: 40px; inset-inline-end: -2px; }
+.eb-lm-overview .eb-lm-home-hero .eb-lm-card-eyebrow { align-self: flex-end; margin-block-end: var(--eb-space-3); font-weight: var(--eb-fw-semibold); }
+.eb-lm-overview .eb-lm-home-body {
+  display: flex; flex-direction: column; gap: var(--eb-space-4); min-width: 0;
+  padding: var(--eb-space-3) var(--eb-space-5) var(--eb-space-5);
+}
+.eb-lm-overview .eb-lm-home-body .eb-section-header { margin: 0; }
+
+/* «بدء القراءة»: toned and round. */
+.eb-lm-overview .eb-lm-home-hero .eb-lm-read {
+  display: inline-flex; align-items: center; gap: var(--eb-space-2);
+  border-radius: var(--eb-pill); padding-inline: var(--eb-space-5);
+}
+.eb-lm-overview .eb-lm-home-hero .eb-lm-read:not(:disabled) { background: var(--bc-ink); border-color: var(--bc-ink); color: var(--eb-surface); }
+.eb-lm-overview .eb-lm-home-hero .eb-lm-read:not(:disabled):hover {
+  background: color-mix(in srgb, var(--bc-ink) 82%, var(--eb-text-heading));
+  border-color: color-mix(in srgb, var(--bc-ink) 82%, var(--eb-text-heading));
+}
+
+/* ---------- The sections list, in the book's colour ---------- */
+.eb-lm-overview .eb-lm-batches.eb-lm-book .eb-lm-batch-list {
+  border-radius: var(--eb-r-xl); border-inline-start: 4px solid var(--bc-tone);
+}
+.eb-lm-overview .eb-lm-batches.eb-lm-book .eb-lm-batch-index {
+  inline-size: 32px; block-size: 32px;
+  background: var(--bc-soft); color: var(--bc-ink); border: 1px solid var(--bc-line);
+}
+.eb-lm-overview .eb-lm-batches.eb-lm-book .eb-lm-batch-open:hover {
+  background: color-mix(in srgb, var(--bc-soft) 70%, var(--eb-surface));
+}
+.eb-lm-overview .eb-lm-batches.eb-lm-book .eb-lm-batch-open:hover .eb-lm-batch-index {
+  background: var(--bc-ink); color: var(--eb-surface); border-color: var(--bc-ink);
+}
+.eb-lm-overview .eb-lm-batches.eb-lm-book .eb-lm-batch-action { color: var(--bc-ink); }
+
+/* ---------- Phone ---------- */
+@media (max-width: 767px) {
+  .eb-lm-overview .eb-lm-home-hero .eb-lm-book-band { block-size: 88px; }
+  .eb-lm-overview .eb-lm-home-id { margin-block-start: -50px; padding-inline: var(--eb-space-4); }
+  .eb-lm-overview .eb-lm-home-hero .eb-lm-cover { inline-size: 96px; block-size: 96px; }
+  .eb-lm-overview .eb-lm-home-body { padding: var(--eb-space-3) var(--eb-space-4) var(--eb-space-4); }
+}
+
+/* ---------- Wide: the four details on one row ---------- */
+@media (min-width: 1024px) {
+  .eb-lm-overview .eb-lm-home-hero .eb-lm-meta { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eb-lm-overview .eb-lm-batches.eb-lm-book .eb-lm-batch-open { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .eb-lm-overview .eb-lm-home-hero,
+  .eb-lm-overview .eb-lm-home-hero .eb-lm-cover,
+  .eb-lm-overview .eb-lm-batches.eb-lm-book .eb-lm-batch-index { border: 1px solid CanvasText; }
+  .eb-lm-overview .eb-lm-batches.eb-lm-book .eb-lm-batch-list { border-inline-start: 4px solid CanvasText; }
+}
