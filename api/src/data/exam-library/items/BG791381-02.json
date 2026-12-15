@@ -1,0 +1,1199 @@
+{
+  "libraryItemId": "BG791381-02",
+  "title": "امتحان تدريبي 2 بعلامة — مخزن أسئلة البجروت 791381",
+  "category": "bagrut-791381b",
+  "description": "النسخة بعلامة من «امتحان تدريبي 2 — من مخزن الأسئلة» في كتاب «791381 حلول امتحانات بجروت»: أسئلة البجروت 2019–2026 بأنواعها — اختيار من متعدد، صح أو خطأ، إجابة قصيرة، قوائم منسدلة (مطابقة)، ترتيب، تصنيف ومخزن كلمات — مع رسومات الشبكات؛ بلا تمارين المختبر، فهي تبقى تدريبًا في الكتاب.",
+  "tags": [
+    "شبكات",
+    "بجروت 791381",
+    "امتحان تدريبي",
+    "تصحيح آلي"
+  ],
+  "questionCount": 26,
+  "totalMarks": 36,
+  "pageRange": "",
+  "parserFamily": "bagrut-graded-791381b-v1",
+  "conversionStatus": "ready",
+  "publishable": true,
+  "autoGradableCount": 26,
+  "manualReviewCount": 0,
+  "libraryVersion": 1,
+  "sourceSha": "694e163744a3a7aaa18a44d1d04046eb0bfb90e845563f6fc18a330b0298d7d9",
+  "contentHash": "996c8e98074edb1040a6b3e7d819bdc3f6ad5f7753bcdbff411bf3987f05e04b",
+  "convertedAt": "2026-12-15T00:00:00.000Z",
+  "source": {
+    "repository": "791381b-graded",
+    "sourceFile": "scripts/bagrut-course/791381b/p2.mjs"
+  },
+  "schemaVersion": 1,
+  "examSnapshot": {
+    "schemaVersion": 2,
+    "examId": "LIB-BG791381-02",
+    "title": "امتحان تدريبي 2 بعلامة — مخزن أسئلة البجروت 791381",
+    "status": "final",
+    "metadata": {},
+    "coverPage": {
+      "enabled": true,
+      "activityType": "exam",
+      "subtitle": "امتحان تدريبي بعلامة — من مخزن أسئلة البجروت 791381",
+      "instructions": "أجب عن كل الأسئلة. المبنى كمبنى البجروت الجديد: القسم الأول — أساس، والقسم الثاني — البنى التحتية للاتصالات. الوقت المقترح 90 دقيقة (يحدّده المعلم عند التعيين). سؤال من بند واحد علامة واحدة، وسؤال من عدّة أجزاء (مطابقة، ترتيب، تصنيف، مخزن كلمات) علامتان تُعطيان جزءًا جزءًا. الإجابة القصيرة التي لا تطابق المفتاح حرفيًا تذهب إلى مراجعة المعلم.",
+      "showStudentName": true,
+      "showClassName": true,
+      "showExamDate": true,
+      "showDuration": true,
+      "showTotalMarks": true,
+      "showMarksDistribution": true
+    },
+    "presentation": {
+      "schemaVersion": 1,
+      "preset": "modernAcademic"
+    },
+    "sections": [
+      {
+        "id": "sec-1",
+        "title": "القسم الأول: أنظمة حوسبة — أساس",
+        "gradingPolicy": "all",
+        "questions": [
+          {
+            "examQuestionId": "BG791381-02-Q01",
+            "origin": "imported",
+            "sourceId": "BG791381-02",
+            "sourceQuestionId": "m11-l02-p01-b01",
+            "presentationType": "multipleChoice",
+            "marks": 1,
+            "text": "ما هدف البروتوكول ARP؟",
+            "options": [
+              {
+                "text": "ترجمة اسم الموقع إلى عنوان IP"
+              },
+              {
+                "text": "إيجاد عنوان MAC لجهاز معروف عنوانه IP في الشبكة المحلّيّة"
+              },
+              {
+                "text": "توزيع عناوين IP على الحواسيب تلقائيًّا"
+              },
+              {
+                "text": "تشفير الاتصال بالراوتر عن بُعد"
+              }
+            ],
+            "answer": {
+              "correctOptionIndex": 1
+            }
+          },
+          {
+            "examQuestionId": "BG791381-02-Q02",
+            "origin": "imported",
+            "sourceId": "BG791381-02",
+            "sourceQuestionId": "m11-l02-p02-b01",
+            "presentationType": "shortAnswer",
+            "marks": 1,
+            "text": "أكمل: معرّف الشبكة (عنوان الشبكة) للعنوان ⁦150.12.45.7/16⁩ هو:",
+            "answer": {
+              "text": "150.12.0.0"
+            }
+          },
+          {
+            "examQuestionId": "BG791381-02-Q03",
+            "origin": "imported",
+            "sourceId": "BG791381-02",
+            "sourceQuestionId": "m11-l02-p03-b01",
+            "presentationType": "matching",
+            "marks": 2,
+            "text": "اختر من القائمة المنسدلة صنف (Class) كل عنوان:",
+            "fields": [
+              {
+                "id": "l1",
+                "label": "⁦10.1.1.1⁩",
+                "kind": "select",
+                "options": [
+                  {
+                    "text": "Class C"
+                  },
+                  {
+                    "text": "Class B"
+                  },
+                  {
+                    "text": "Class A"
+                  },
+                  {
+                    "text": "Class D"
+                  }
+                ],
+                "correct": "Class A"
+              },
+              {
+                "id": "l2",
+                "label": "⁦150.20.3.4⁩",
+                "kind": "select",
+                "options": [
+                  {
+                    "text": "Class C"
+                  },
+                  {
+                    "text": "Class B"
+                  },
+                  {
+                    "text": "Class A"
+                  },
+                  {
+                    "text": "Class D"
+                  }
+                ],
+                "correct": "Class B"
+              },
+              {
+                "id": "l3",
+                "label": "⁦200.1.1.1⁩",
+                "kind": "select",
+                "options": [
+                  {
+                    "text": "Class C"
+                  },
+                  {
+                    "text": "Class B"
+                  },
+                  {
+                    "text": "Class A"
+                  },
+                  {
+                    "text": "Class D"
+                  }
+                ],
+                "correct": "Class C"
+              }
+            ],
+            "answer": {
+              "text": "⁦10.1.1.1⁩=Class A;⁦150.20.3.4⁩=Class B;⁦200.1.1.1⁩=Class C"
+            }
+          },
+          {
+            "examQuestionId": "BG791381-02-Q04",
+            "origin": "imported",
+            "sourceId": "BG791381-02",
+            "sourceQuestionId": "m11-l02-p04-b01",
+            "presentationType": "categorization",
+            "marks": 2,
+            "text": "صنّف كل عنوان: هل يمكن إعطاؤه لحاسوب في الشبكة ⁦192.168.1.0/24⁩؟",
+            "questionTypeVersion": 1,
+            "categorization": {
+              "categories": [
+                {
+                  "id": "g1",
+                  "label": "يمكن إعطاؤه لحاسوب في الشبكة"
+                },
+                {
+                  "id": "g2",
+                  "label": "لا يمكن إعطاؤه لحاسوب في الشبكة"
+                }
+              ],
+              "items": [
+                {
+                  "id": "i1",
+                  "label": "⁦192.168.1.255⁩"
+                },
+                {
+                  "id": "i2",
+                  "label": "⁦192.168.1.100⁩"
+                },
+                {
+                  "id": "i3",
+                  "label": "⁦192.168.1.0⁩"
+                },
+                {
+                  "id": "i4",
+                  "label": "⁦192.168.2.10⁩"
+                },
+                {
+                  "id": "i5",
+                  "label": "⁦192.168.1.254⁩"
+                },
+                {
+                  "id": "i6",
+                  "label": "⁦192.168.1.1⁩"
+                }
+              ]
+            },
+            "answer": {
+              "correctCategoryByItem": {
+                "i1": "g2",
+                "i2": "g1",
+                "i3": "g2",
+                "i4": "g2",
+                "i5": "g1",
+                "i6": "g1"
+              }
+            }
+          },
+          {
+            "examQuestionId": "BG791381-02-Q05",
+            "origin": "imported",
+            "sourceId": "BG791381-02",
+            "sourceQuestionId": "m11-l02-p05-b02",
+            "presentationType": "trueFalse",
+            "marks": 1,
+            "text": "حدّدوا بالنسبة لكل واحد من الأقوال، هل هو صحيح أو غير صحيح.\nعنوان MAC مبنيّ من 48 بتًّا.",
+            "options": [
+              {
+                "text": "صحيح"
+              },
+              {
+                "text": "غير صحيح"
+              }
+            ],
+            "answer": {
+              "correctOptionIndex": 0
+            }
+          },
+          {
+            "examQuestionId": "BG791381-02-Q06",
+            "origin": "imported",
+            "sourceId": "BG791381-02",
+            "sourceQuestionId": "m11-l02-p05-b03",
+            "presentationType": "trueFalse",
+            "marks": 1,
+            "text": "حدّدوا بالنسبة لكل واحد من الأقوال، هل هو صحيح أو غير صحيح.\nعنوان IPv6 مبنيّ من 64 بتًّا.",
+            "options": [
+              {
+                "text": "صحيح"
+              },
+              {
+                "text": "غير صحيح"
+              }
+            ],
+            "answer": {
+              "correctOptionIndex": 1
+            }
+          },
+          {
+            "examQuestionId": "BG791381-02-Q07",
+            "origin": "imported",
+            "sourceId": "BG791381-02",
+            "sourceQuestionId": "m11-l02-p05-b04",
+            "presentationType": "trueFalse",
+            "marks": 1,
+            "text": "حدّدوا بالنسبة لكل واحد من الأقوال، هل هو صحيح أو غير صحيح.\nعنوان IPv4 مبنيّ من 32 بتًّا، أي أربع خانات من 8 بتّات.",
+            "options": [
+              {
+                "text": "صحيح"
+              },
+              {
+                "text": "غير صحيح"
+              }
+            ],
+            "answer": {
+              "correctOptionIndex": 0
+            }
+          },
+          {
+            "examQuestionId": "BG791381-02-Q08",
+            "origin": "imported",
+            "sourceId": "BG791381-02",
+            "sourceQuestionId": "m11-l02-p06-b01",
+            "presentationType": "shortAnswer",
+            "marks": 1,
+            "text": "أكمل: أقصر كتابة صحيحة للعنوان ⁦2001:0db8:0000:0000:0000:0000:0000:0001⁩ هي:",
+            "answer": {
+              "text": "2001:db8::1"
+            }
+          },
+          {
+            "examQuestionId": "BG791381-02-Q09",
+            "origin": "imported",
+            "sourceId": "BG791381-02",
+            "sourceQuestionId": "m11-l02-p07-b01",
+            "presentationType": "ordering",
+            "marks": 2,
+            "text": "رتّب مراحل التغليف (Encapsulation) عند الحاسوب المُرسِل، من البرنامج حتى الكابل:",
+            "fields": [
+              {
+                "id": "o1",
+                "label": "الخطوة 1",
+                "correct": "معطيات المستخدم (Data) — طبقة التطبيق"
+              },
+              {
+                "id": "o2",
+                "label": "الخطوة 2",
+                "correct": "التقسيم إلى مقاطع (Segments) — طبقة النقل"
+              },
+              {
+                "id": "o3",
+                "label": "الخطوة 3",
+                "correct": "التقسيم إلى رزم (Packets) — طبقة الشبكة"
+              },
+              {
+                "id": "o4",
+                "label": "الخطوة 4",
+                "correct": "التقسيم إلى أُطُر (Frames) — طبقة ربط البيانات"
+              },
+              {
+                "id": "o5",
+                "label": "الخطوة 5",
+                "correct": "التحويل إلى بتّات (Bits) — الطبقة الفيزيائيّة"
+              }
+            ],
+            "wordBank": [
+              "التقسيم إلى أُطُر (Frames) — طبقة ربط البيانات",
+              "التقسيم إلى رزم (Packets) — طبقة الشبكة",
+              "التقسيم إلى مقاطع (Segments) — طبقة النقل",
+              "التحويل إلى بتّات (Bits) — الطبقة الفيزيائيّة",
+              "معطيات المستخدم (Data) — طبقة التطبيق"
+            ],
+            "answer": {
+              "mode": "exactSequence",
+              "values": [
+                "معطيات المستخدم (Data) — طبقة التطبيق",
+                "التقسيم إلى مقاطع (Segments) — طبقة النقل",
+                "التقسيم إلى رزم (Packets) — طبقة الشبكة",
+                "التقسيم إلى أُطُر (Frames) — طبقة ربط البيانات",
+                "التحويل إلى بتّات (Bits) — الطبقة الفيزيائيّة"
+              ]
+            }
+          },
+          {
+            "examQuestionId": "BG791381-02-Q10",
+            "origin": "imported",
+            "sourceId": "BG791381-02",
+            "sourceQuestionId": "m11-l02-p08-b01",
+            "presentationType": "multipleChoice",
+            "marks": 1,
+            "text": "ما وظيفة الطريقة ⁦CSMA/CD⁩ في شبكة Ethernet سلكيّة؟",
+            "options": [
+              {
+                "text": "تشفير الأطر قبل إرسالها"
+              },
+              {
+                "text": "كشف التصادم بين إطارين أُرسلا معًا، ثم الإرسال من جديد بعد وقت عشوائي"
+              },
+              {
+                "text": "توزيع عناوين IP على الأجهزة"
+              },
+              {
+                "text": "منع الحلقات (Loops) بين المفاتيح"
+              }
+            ],
+            "answer": {
+              "correctOptionIndex": 1
+            }
+          },
+          {
+            "examQuestionId": "BG791381-02-Q11",
+            "origin": "imported",
+            "sourceId": "BG791381-02",
+            "sourceQuestionId": "m11-l02-p09-b01",
+            "presentationType": "wordBank",
+            "marks": 2,
+            "text": "أكمل الفقرة من المخزن.\nالأمر ____ يفحص الاتصال بجهاز آخر، ويرسل رسائل البروتوكول ____. الأمر ____ في Windows يعرض عنوان IP للحاسوب وقناعه وبوّابته الافتراضيّة. والأمر الأول إلى العنوان ____ يفحص TCP/IP في الحاسوب نفسه، دون شبكة.",
+            "wordBank": [
+              "⁦ipconfig⁩",
+              "⁦127.0.0.1⁩",
+              "ARP",
+              "⁦ping⁩",
+              "⁦169.254.0.1⁩",
+              "ICMP",
+              "DHCP"
+            ],
+            "fields": [
+              {
+                "id": "b1",
+                "label": "الفراغ 1",
+                "correct": "⁦ping⁩"
+              },
+              {
+                "id": "b2",
+                "label": "الفراغ 2",
+                "correct": "ICMP"
+              },
+              {
+                "id": "b3",
+                "label": "الفراغ 3",
+                "correct": "⁦ipconfig⁩"
+              },
+              {
+                "id": "b4",
+                "label": "الفراغ 4",
+                "correct": "⁦127.0.0.1⁩"
+              }
+            ],
+            "answer": {
+              "values": [
+                "⁦ping⁩",
+                "ICMP",
+                "⁦ipconfig⁩",
+                "⁦127.0.0.1⁩"
+              ]
+            }
+          },
+          {
+            "examQuestionId": "BG791381-02-Q12",
+            "origin": "imported",
+            "sourceId": "BG791381-02",
+            "sourceQuestionId": "m11-l02-p10-b01",
+            "presentationType": "multipleChoice",
+            "marks": 1,
+            "text": "أيّ جهاز يقسّم الشبكة إلى مجالات بثّ (Broadcast Domains) منفصلة، فلا يمرّ البثّ من خلاله؟",
+            "options": [
+              {
+                "text": "المحور (Hub)"
+              },
+              {
+                "text": "المفتاح (Switch)"
+              },
+              {
+                "text": "الراوتر (Router)"
+              },
+              {
+                "text": "المكرّر (Repeater)"
+              }
+            ],
+            "answer": {
+              "correctOptionIndex": 2
+            }
+          },
+          {
+            "examQuestionId": "BG791381-02-Q13",
+            "origin": "imported",
+            "sourceId": "BG791381-02",
+            "sourceQuestionId": "m11-l02-p11-b01",
+            "presentationType": "matching",
+            "marks": 2,
+            "text": "اختر من القائمة المنسدلة رقم المنفذ (Port) المعروف لكل بروتوكول:",
+            "fields": [
+              {
+                "id": "l1",
+                "label": "HTTP",
+                "kind": "select",
+                "options": [
+                  {
+                    "text": "443"
+                  },
+                  {
+                    "text": "67"
+                  },
+                  {
+                    "text": "22"
+                  },
+                  {
+                    "text": "23"
+                  },
+                  {
+                    "text": "110"
+                  },
+                  {
+                    "text": "53"
+                  },
+                  {
+                    "text": "80"
+                  }
+                ],
+                "correct": "80"
+              },
+              {
+                "id": "l2",
+                "label": "HTTPS",
+                "kind": "select",
+                "options": [
+                  {
+                    "text": "443"
+                  },
+                  {
+                    "text": "67"
+                  },
+                  {
+                    "text": "22"
+                  },
+                  {
+                    "text": "23"
+                  },
+                  {
+                    "text": "110"
+                  },
+                  {
+                    "text": "53"
+                  },
+                  {
+                    "text": "80"
+                  }
+                ],
+                "correct": "443"
+              },
+              {
+                "id": "l3",
+                "label": "DNS",
+                "kind": "select",
+                "options": [
+                  {
+                    "text": "443"
+                  },
+                  {
+                    "text": "67"
+                  },
+                  {
+                    "text": "22"
+                  },
+                  {
+                    "text": "23"
+                  },
+                  {
+                    "text": "110"
+                  },
+                  {
+                    "text": "53"
+                  },
+                  {
+                    "text": "80"
+                  }
+                ],
+                "correct": "53"
+              },
+              {
+                "id": "l4",
+                "label": "SSH",
+                "kind": "select",
+                "options": [
+                  {
+                    "text": "443"
+                  },
+                  {
+                    "text": "67"
+                  },
+                  {
+                    "text": "22"
+                  },
+                  {
+                    "text": "23"
+                  },
+                  {
+                    "text": "110"
+                  },
+                  {
+                    "text": "53"
+                  },
+                  {
+                    "text": "80"
+                  }
+                ],
+                "correct": "22"
+              },
+              {
+                "id": "l5",
+                "label": "Telnet",
+                "kind": "select",
+                "options": [
+                  {
+                    "text": "443"
+                  },
+                  {
+                    "text": "67"
+                  },
+                  {
+                    "text": "22"
+                  },
+                  {
+                    "text": "23"
+                  },
+                  {
+                    "text": "110"
+                  },
+                  {
+                    "text": "53"
+                  },
+                  {
+                    "text": "80"
+                  }
+                ],
+                "correct": "23"
+              }
+            ],
+            "answer": {
+              "text": "HTTP=80;HTTPS=443;DNS=53;SSH=22;Telnet=23"
+            }
+          },
+          {
+            "examQuestionId": "BG791381-02-Q14",
+            "origin": "imported",
+            "sourceId": "BG791381-02",
+            "sourceQuestionId": "m11-l02-p12-b01",
+            "presentationType": "shortAnswer",
+            "marks": 1,
+            "text": "أكمل: قناع الشبكة ⁦/26⁩ بالشكل العشري المنقّط هو:",
+            "answer": {
+              "text": "255.255.255.192"
+            }
+          },
+          {
+            "examQuestionId": "BG791381-02-Q15",
+            "origin": "imported",
+            "sourceId": "BG791381-02",
+            "sourceQuestionId": "m11-l02-p13-b01",
+            "presentationType": "multipleChoice",
+            "marks": 1,
+            "text": "أيّ أمر يعرّف كلمة مرور مشفّرة للدخول إلى الوضع المميّز (enable)؟",
+            "options": [
+              {
+                "text": "⁦enable password cisco⁩"
+              },
+              {
+                "text": "⁦enable secret cisco⁩"
+              },
+              {
+                "text": "⁦line console 0⁩"
+              },
+              {
+                "text": "⁦login⁩"
+              }
+            ],
+            "answer": {
+              "correctOptionIndex": 1
+            }
+          },
+          {
+            "examQuestionId": "BG791381-02-Q16",
+            "origin": "imported",
+            "sourceId": "BG791381-02",
+            "sourceQuestionId": "m11-l02-p14-b01",
+            "presentationType": "categorization",
+            "marks": 2,
+            "text": "صنّف كل أمر في الراوتر أو المفتاح: هل يُكتب في وضع التعريف العامّ أم في وضع المنفذ؟",
+            "questionTypeVersion": 1,
+            "categorization": {
+              "categories": [
+                {
+                  "id": "g1",
+                  "label": "وضع التعريف العامّ ⁦(config)#⁩"
+                },
+                {
+                  "id": "g2",
+                  "label": "وضع المنفذ ⁦(config-if)#⁩"
+                }
+              ],
+              "items": [
+                {
+                  "id": "i1",
+                  "label": "⁦no shutdown⁩"
+                },
+                {
+                  "id": "i2",
+                  "label": "⁦hostname R1⁩"
+                },
+                {
+                  "id": "i3",
+                  "label": "⁦switchport mode access⁩"
+                },
+                {
+                  "id": "i4",
+                  "label": "⁦ip address 10.0.0.2 255.255.255.0⁩"
+                },
+                {
+                  "id": "i5",
+                  "label": "⁦ip route 0.0.0.0 0.0.0.0 10.0.0.1⁩"
+                },
+                {
+                  "id": "i6",
+                  "label": "⁦enable secret class⁩"
+                },
+                {
+                  "id": "i7",
+                  "label": "⁦ip access-group 10 in⁩"
+                },
+                {
+                  "id": "i8",
+                  "label": "⁦router ospf 1⁩"
+                }
+              ]
+            },
+            "answer": {
+              "correctCategoryByItem": {
+                "i1": "g2",
+                "i2": "g1",
+                "i3": "g2",
+                "i4": "g2",
+                "i5": "g1",
+                "i6": "g1",
+                "i7": "g2",
+                "i8": "g1"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "sec-2",
+        "title": "القسم الثاني: البنى التحتية للاتصالات",
+        "gradingPolicy": "all",
+        "questions": [
+          {
+            "examQuestionId": "BG791381-02-Q17",
+            "origin": "imported",
+            "sourceId": "BG791381-02",
+            "sourceQuestionId": "m11-l03-p01-b03",
+            "presentationType": "matching",
+            "marks": 2,
+            "text": "معطاة الطوبولوجيا التي أمامكم:\nاختر من القوائم المنسدلة إعدادات IP للحاسوب PC3:",
+            "image": {
+              "exists": true,
+              "visible": true,
+              "origin": "uploaded",
+              "assets": [
+                {
+                  "id": "img-0",
+                  "origin": "uploaded",
+                  "contentType": "image/png",
+                  "dataUrl": "/exam-library/assets/BG791381-02/9f151c2eb079de58.png"
+                }
+              ],
+              "prompt": null
+            },
+            "fields": [
+              {
+                "id": "l1",
+                "label": "IPv4 address",
+                "kind": "select",
+                "options": [
+                  {
+                    "text": "⁦192.168.2.1⁩"
+                  },
+                  {
+                    "text": "⁦255.255.255.0⁩"
+                  },
+                  {
+                    "text": "⁦192.168.2.0⁩"
+                  },
+                  {
+                    "text": "⁦255.255.0.0⁩"
+                  },
+                  {
+                    "text": "⁦192.168.2.254⁩"
+                  },
+                  {
+                    "text": "⁦192.168.1.254⁩"
+                  }
+                ],
+                "correct": "⁦192.168.2.1⁩"
+              },
+              {
+                "id": "l2",
+                "label": "Subnet Mask",
+                "kind": "select",
+                "options": [
+                  {
+                    "text": "⁦192.168.2.1⁩"
+                  },
+                  {
+                    "text": "⁦255.255.255.0⁩"
+                  },
+                  {
+                    "text": "⁦192.168.2.0⁩"
+                  },
+                  {
+                    "text": "⁦255.255.0.0⁩"
+                  },
+                  {
+                    "text": "⁦192.168.2.254⁩"
+                  },
+                  {
+                    "text": "⁦192.168.1.254⁩"
+                  }
+                ],
+                "correct": "⁦255.255.255.0⁩"
+              },
+              {
+                "id": "l3",
+                "label": "Default Gateway",
+                "kind": "select",
+                "options": [
+                  {
+                    "text": "⁦192.168.2.1⁩"
+                  },
+                  {
+                    "text": "⁦255.255.255.0⁩"
+                  },
+                  {
+                    "text": "⁦192.168.2.0⁩"
+                  },
+                  {
+                    "text": "⁦255.255.0.0⁩"
+                  },
+                  {
+                    "text": "⁦192.168.2.254⁩"
+                  },
+                  {
+                    "text": "⁦192.168.1.254⁩"
+                  }
+                ],
+                "correct": "⁦192.168.2.254⁩"
+              }
+            ],
+            "answer": {
+              "text": "IPv4 address=⁦192.168.2.1⁩;Subnet Mask=⁦255.255.255.0⁩;Default Gateway=⁦192.168.2.254⁩"
+            }
+          },
+          {
+            "examQuestionId": "BG791381-02-Q18",
+            "origin": "imported",
+            "sourceId": "BG791381-02",
+            "sourceQuestionId": "m11-l03-p02-b01",
+            "presentationType": "ordering",
+            "marks": 2,
+            "text": "حاسوب يرسل رزمة إلى حاسوب في شبكة أخرى، وجدول ARP فيه فارغ. رتّب ما يحدث:",
+            "image": {
+              "exists": true,
+              "visible": true,
+              "origin": "uploaded",
+              "assets": [
+                {
+                  "id": "img-0",
+                  "origin": "uploaded",
+                  "contentType": "image/png",
+                  "dataUrl": "/exam-library/assets/BG791381-02/8e6043407eb81d85.png"
+                }
+              ],
+              "prompt": null
+            },
+            "fields": [
+              {
+                "id": "o1",
+                "label": "الخطوة 1",
+                "correct": "الحاسوب يقارن عنوان الهدف بشبكته، فيجد أنّه في شبكة أخرى"
+              },
+              {
+                "id": "o2",
+                "label": "الخطوة 2",
+                "correct": "الحاسوب يرسل طلب ARP ليعرف عنوان MAC للبوّابة الافتراضيّة"
+              },
+              {
+                "id": "o3",
+                "label": "الخطوة 3",
+                "correct": "الحاسوب يرسل الإطار إلى عنوان MAC للبوّابة (الراوتر)"
+              },
+              {
+                "id": "o4",
+                "label": "الخطوة 4",
+                "correct": "الراوتر يبحث عن شبكة الهدف في جدول التوجيه"
+              },
+              {
+                "id": "o5",
+                "label": "الخطوة 5",
+                "correct": "الراوتر يرسل الرزمة من المنفذ الملائم نحو الهدف"
+              }
+            ],
+            "wordBank": [
+              "الحاسوب يرسل طلب ARP ليعرف عنوان MAC للبوّابة الافتراضيّة",
+              "الراوتر يرسل الرزمة من المنفذ الملائم نحو الهدف",
+              "الحاسوب يقارن عنوان الهدف بشبكته، فيجد أنّه في شبكة أخرى",
+              "الراوتر يبحث عن شبكة الهدف في جدول التوجيه",
+              "الحاسوب يرسل الإطار إلى عنوان MAC للبوّابة (الراوتر)"
+            ],
+            "answer": {
+              "mode": "exactSequence",
+              "values": [
+                "الحاسوب يقارن عنوان الهدف بشبكته، فيجد أنّه في شبكة أخرى",
+                "الحاسوب يرسل طلب ARP ليعرف عنوان MAC للبوّابة الافتراضيّة",
+                "الحاسوب يرسل الإطار إلى عنوان MAC للبوّابة (الراوتر)",
+                "الراوتر يبحث عن شبكة الهدف في جدول التوجيه",
+                "الراوتر يرسل الرزمة من المنفذ الملائم نحو الهدف"
+              ]
+            }
+          },
+          {
+            "examQuestionId": "BG791381-02-Q19",
+            "origin": "imported",
+            "sourceId": "BG791381-02",
+            "sourceQuestionId": "m11-l03-p03-b01",
+            "presentationType": "matching",
+            "marks": 2,
+            "text": "في مخرَج الأمر ⁦show ip route⁩ يظهر حرف أمام كل مسار. اختر من القائمة المنسدلة معنى كل حرف:",
+            "fields": [
+              {
+                "id": "l1",
+                "label": "⁦C⁩",
+                "kind": "select",
+                "options": [
+                  {
+                    "text": "شبكة موصولة مباشرة بمنفذ الراوتر"
+                  },
+                  {
+                    "text": "مسار تعلّمه الراوتر بالبروتوكول EIGRP"
+                  },
+                  {
+                    "text": "مسار ثابت (Static) عرّفه المدير"
+                  },
+                  {
+                    "text": "مسار تعلّمه الراوتر بالبروتوكول RIP"
+                  },
+                  {
+                    "text": "مسار تعلّمه الراوتر بالبروتوكول OSPF"
+                  }
+                ],
+                "correct": "شبكة موصولة مباشرة بمنفذ الراوتر"
+              },
+              {
+                "id": "l2",
+                "label": "⁦S⁩",
+                "kind": "select",
+                "options": [
+                  {
+                    "text": "شبكة موصولة مباشرة بمنفذ الراوتر"
+                  },
+                  {
+                    "text": "مسار تعلّمه الراوتر بالبروتوكول EIGRP"
+                  },
+                  {
+                    "text": "مسار ثابت (Static) عرّفه المدير"
+                  },
+                  {
+                    "text": "مسار تعلّمه الراوتر بالبروتوكول RIP"
+                  },
+                  {
+                    "text": "مسار تعلّمه الراوتر بالبروتوكول OSPF"
+                  }
+                ],
+                "correct": "مسار ثابت (Static) عرّفه المدير"
+              },
+              {
+                "id": "l3",
+                "label": "⁦O⁩",
+                "kind": "select",
+                "options": [
+                  {
+                    "text": "شبكة موصولة مباشرة بمنفذ الراوتر"
+                  },
+                  {
+                    "text": "مسار تعلّمه الراوتر بالبروتوكول EIGRP"
+                  },
+                  {
+                    "text": "مسار ثابت (Static) عرّفه المدير"
+                  },
+                  {
+                    "text": "مسار تعلّمه الراوتر بالبروتوكول RIP"
+                  },
+                  {
+                    "text": "مسار تعلّمه الراوتر بالبروتوكول OSPF"
+                  }
+                ],
+                "correct": "مسار تعلّمه الراوتر بالبروتوكول OSPF"
+              },
+              {
+                "id": "l4",
+                "label": "⁦R⁩",
+                "kind": "select",
+                "options": [
+                  {
+                    "text": "شبكة موصولة مباشرة بمنفذ الراوتر"
+                  },
+                  {
+                    "text": "مسار تعلّمه الراوتر بالبروتوكول EIGRP"
+                  },
+                  {
+                    "text": "مسار ثابت (Static) عرّفه المدير"
+                  },
+                  {
+                    "text": "مسار تعلّمه الراوتر بالبروتوكول RIP"
+                  },
+                  {
+                    "text": "مسار تعلّمه الراوتر بالبروتوكول OSPF"
+                  }
+                ],
+                "correct": "مسار تعلّمه الراوتر بالبروتوكول RIP"
+              }
+            ],
+            "answer": {
+              "text": "⁦C⁩=شبكة موصولة مباشرة بمنفذ الراوتر;⁦S⁩=مسار ثابت (Static) عرّفه المدير;⁦O⁩=مسار تعلّمه الراوتر بالبروتوكول OSPF;⁦R⁩=مسار تعلّمه الراوتر بالبروتوكول RIP"
+            }
+          },
+          {
+            "examQuestionId": "BG791381-02-Q20",
+            "origin": "imported",
+            "sourceId": "BG791381-02",
+            "sourceQuestionId": "m11-l03-p04-b01",
+            "presentationType": "shortAnswer",
+            "marks": 1,
+            "text": "أكمل أمر التوجيه الثابت في الراوتر R1 إلى الشبكة ⁦192.168.20.0/24⁩، عن طريق الراوتر الجار الذي عنوانه ⁦10.0.0.2⁩ (اكتب ما يأتي بعد ⁦ip route⁩):",
+            "image": {
+              "exists": true,
+              "visible": true,
+              "origin": "uploaded",
+              "assets": [
+                {
+                  "id": "img-0",
+                  "origin": "uploaded",
+                  "contentType": "image/png",
+                  "dataUrl": "/exam-library/assets/BG791381-02/1d6431d2d2c9a430.png"
+                }
+              ],
+              "prompt": null
+            },
+            "answer": {
+              "text": "192.168.20.0 255.255.255.0 10.0.0.2"
+            }
+          },
+          {
+            "examQuestionId": "BG791381-02-Q21",
+            "origin": "imported",
+            "sourceId": "BG791381-02",
+            "sourceQuestionId": "m11-l03-p05-b01",
+            "presentationType": "wordBank",
+            "marks": 2,
+            "text": "أكمل الفقرة من المخزن.\nالبروتوكول OSPF من نوع ____، ويختار المسار الأفضل حسب ____. أمّا RIP فمن نوع ____، ويختار المسار حسب ____. وفي أمر network في OSPF نكتب بعد عنوان الشبكة ____، ثم رقم المنطقة (area).",
+            "wordBank": [
+              "Distance-Vector",
+              "عدد القفزات (Hops)",
+              "الـ wildcard",
+              "Link-State",
+              "سرعة المعالج",
+              "الكلفة (Cost)",
+              "القناع (Mask)"
+            ],
+            "fields": [
+              {
+                "id": "b1",
+                "label": "الفراغ 1",
+                "correct": "Link-State"
+              },
+              {
+                "id": "b2",
+                "label": "الفراغ 2",
+                "correct": "الكلفة (Cost)"
+              },
+              {
+                "id": "b3",
+                "label": "الفراغ 3",
+                "correct": "Distance-Vector"
+              },
+              {
+                "id": "b4",
+                "label": "الفراغ 4",
+                "correct": "عدد القفزات (Hops)"
+              },
+              {
+                "id": "b5",
+                "label": "الفراغ 5",
+                "correct": "الـ wildcard"
+              }
+            ],
+            "answer": {
+              "values": [
+                "Link-State",
+                "الكلفة (Cost)",
+                "Distance-Vector",
+                "عدد القفزات (Hops)",
+                "الـ wildcard"
+              ]
+            }
+          },
+          {
+            "examQuestionId": "BG791381-02-Q22",
+            "origin": "imported",
+            "sourceId": "BG791381-02",
+            "sourceQuestionId": "m11-l03-p06-b02",
+            "presentationType": "trueFalse",
+            "marks": 1,
+            "text": "حدّدوا بالنسبة لكل واحد من الأقوال، هل هو صحيح أو غير صحيح.\nقائمة وصول معياريّة (الأرقام 1–99) تفحص عنوان المصدر فقط.",
+            "options": [
+              {
+                "text": "صحيح"
+              },
+              {
+                "text": "غير صحيح"
+              }
+            ],
+            "answer": {
+              "correctOptionIndex": 0
+            }
+          },
+          {
+            "examQuestionId": "BG791381-02-Q23",
+            "origin": "imported",
+            "sourceId": "BG791381-02",
+            "sourceQuestionId": "m11-l03-p06-b03",
+            "presentationType": "trueFalse",
+            "marks": 1,
+            "text": "حدّدوا بالنسبة لكل واحد من الأقوال، هل هو صحيح أو غير صحيح.\nفي نهاية كل قائمة وصول منع خفيّ: كل رزمة لم تطابق أيّ سطر تُمنع.",
+            "options": [
+              {
+                "text": "صحيح"
+              },
+              {
+                "text": "غير صحيح"
+              }
+            ],
+            "answer": {
+              "correctOptionIndex": 0
+            }
+          },
+          {
+            "examQuestionId": "BG791381-02-Q24",
+            "origin": "imported",
+            "sourceId": "BG791381-02",
+            "sourceQuestionId": "m11-l03-p06-b04",
+            "presentationType": "trueFalse",
+            "marks": 1,
+            "text": "حدّدوا بالنسبة لكل واحد من الأقوال، هل هو صحيح أو غير صحيح.\nالـ wildcard ⁦0.0.0.255⁩ يطابق عنوانًا واحدًا فقط.",
+            "options": [
+              {
+                "text": "صحيح"
+              },
+              {
+                "text": "غير صحيح"
+              }
+            ],
+            "answer": {
+              "correctOptionIndex": 1
+            }
+          },
+          {
+            "examQuestionId": "BG791381-02-Q25",
+            "origin": "imported",
+            "sourceId": "BG791381-02",
+            "sourceQuestionId": "m11-l03-p07-b01",
+            "presentationType": "multipleChoice",
+            "marks": 1,
+            "text": "ما الذي يتيحه NAT overload (يسمّى أيضًا PAT) في راوتر البيت؟",
+            "options": [
+              {
+                "text": "لكل حاسوب في البيت عنوان عامّ خاصّ به في الإنترنت"
+              },
+              {
+                "text": "حواسيب كثيرة بعناوين خاصّة تخرج إلى الإنترنت بعنوان عامّ واحد، ويميّز الراوتر بينها برقم المنفذ"
+              },
+              {
+                "text": "تشفير الاتصال بين البيت والإنترنت"
+              },
+              {
+                "text": "توزيع عناوين خاصّة على حواسيب البيت"
+              }
+            ],
+            "answer": {
+              "correctOptionIndex": 1
+            }
+          },
+          {
+            "examQuestionId": "BG791381-02-Q26",
+            "origin": "imported",
+            "sourceId": "BG791381-02",
+            "sourceQuestionId": "m11-l03-p08-b01",
+            "presentationType": "multipleChoice",
+            "marks": 1,
+            "text": "متى نفضّل التوجيه الثابت على بروتوكول توجيه ديناميكي؟",
+            "options": [
+              {
+                "text": "في شبكة كبيرة تتغيّر كثيرًا"
+              },
+              {
+                "text": "في شبكة صغيرة لا تتغيّر، فيها مسارات قليلة"
+              },
+              {
+                "text": "عندما نريد أن يجد الراوتر وحده طريقًا بديلًا عند عطل"
+              },
+              {
+                "text": "عندما يكون في الشبكة أكثر من مئة راوتر"
+              }
+            ],
+            "answer": {
+              "correctOptionIndex": 1
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

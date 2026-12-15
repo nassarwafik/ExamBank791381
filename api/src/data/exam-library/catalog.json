@@ -1672,5 +1672,61 @@
       "repository": "899271-trace",
       "sourceFile": "scripts/automata-course/u11.mjs"
     }
+  },
+  {
+    "libraryItemId": "BG791381-01",
+    "title": "امتحان تدريبي 1 بعلامة — مخزن أسئلة البجروت 791381",
+    "category": "bagrut-791381b",
+    "description": "النسخة بعلامة من «امتحان تدريبي 1 — من مخزن الأسئلة» في كتاب «791381 حلول امتحانات بجروت»: أسئلة البجروت 2019–2026 بأنواعها — اختيار من متعدد، صح أو خطأ، إجابة قصيرة، قوائم منسدلة (مطابقة)، ترتيب، تصنيف ومخزن كلمات — مع رسومات الشبكات؛ بلا تمارين المختبر، فهي تبقى تدريبًا في الكتاب.",
+    "tags": [
+      "شبكات",
+      "بجروت 791381",
+      "امتحان تدريبي",
+      "تصحيح آلي"
+    ],
+    "questionCount": 26,
+    "totalMarks": 36,
+    "pageRange": "",
+    "parserFamily": "bagrut-graded-791381b-v1",
+    "conversionStatus": "ready",
+    "publishable": true,
+    "autoGradableCount": 26,
+    "manualReviewCount": 0,
+    "libraryVersion": 1,
+    "sourceSha": "ca6bf8348f2b17b7d6abf39134cd6cb9a470efc93166c501cf02af30674c11d1",
+    "contentHash": "1b359cf6431b54c6a375bdc07bf8da3de7ae9e15d9fa0c5a00d5ea9ef7e16fa7",
+    "convertedAt": "2026-12-15T00:00:00.000Z",
+    "source": {
+      "repository": "791381b-graded",
+      "sourceFile": "scripts/bagrut-course/791381b/p1.mjs"
+    }
+  },
+  {
+    "libraryItemId": "BG791381-02",
+    "title": "امتحان تدريبي 2 بعلامة — مخزن أسئلة البجروت 791381",
+    "category": "bagrut-791381b",
+    "description": "النسخة بعلامة من «امتحان تدريبي 2 — من مخزن الأسئلة» في كتاب «791381 حلول امتحانات بجروت»: أسئلة البجروت 2019–2026 بأنواعها — اختيار من متعدد، صح أو خطأ، إجابة قصيرة، قوائم منسدلة (مطابقة)، ترتيب، تصنيف ومخزن كلمات — مع رسومات الشبكات؛ بلا تمارين المختبر، فهي تبقى تدريبًا في الكتاب.",
+    "tags": [
+      "شبكات",
+      "بجروت 791381",
+      "امتحان تدريبي",
+      "تصحيح آلي"
+    ],
+    "questionCount": 26,
+    "totalMarks": 36,
+    "pageRange": "",
+    "parserFamily": "bagrut-graded-791381b-v1",
+    "conversionStatus": "ready",
+    "publishable": true,
+    "autoGradableCount": 26,
+    "manualReviewCount": 0,
+    "libraryVersion": 1,
+    "sourceSha": "694e163744a3a7aaa18a44d1d04046eb0bfb90e845563f6fc18a330b0298d7d9",
+    "contentHash": "996c8e98074edb1040a6b3e7d819bdc3f6ad5f7753bcdbff411bf3987f05e04b",
+    "convertedAt": "2026-12-15T00:00:00.000Z",
+    "source": {
+      "repository": "791381b-graded",
+      "sourceFile": "scripts/bagrut-course/791381b/p2.mjs"
+    }
   }
 ]

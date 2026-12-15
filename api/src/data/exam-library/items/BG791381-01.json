@@ -1,0 +1,1240 @@
+{
+  "libraryItemId": "BG791381-01",
+  "title": "امتحان تدريبي 1 بعلامة — مخزن أسئلة البجروت 791381",
+  "category": "bagrut-791381b",
+  "description": "النسخة بعلامة من «امتحان تدريبي 1 — من مخزن الأسئلة» في كتاب «791381 حلول امتحانات بجروت»: أسئلة البجروت 2019–2026 بأنواعها — اختيار من متعدد، صح أو خطأ، إجابة قصيرة، قوائم منسدلة (مطابقة)، ترتيب، تصنيف ومخزن كلمات — مع رسومات الشبكات؛ بلا تمارين المختبر، فهي تبقى تدريبًا في الكتاب.",
+  "tags": [
+    "شبكات",
+    "بجروت 791381",
+    "امتحان تدريبي",
+    "تصحيح آلي"
+  ],
+  "questionCount": 26,
+  "totalMarks": 36,
+  "pageRange": "",
+  "parserFamily": "bagrut-graded-791381b-v1",
+  "conversionStatus": "ready",
+  "publishable": true,
+  "autoGradableCount": 26,
+  "manualReviewCount": 0,
+  "libraryVersion": 1,
+  "sourceSha": "ca6bf8348f2b17b7d6abf39134cd6cb9a470efc93166c501cf02af30674c11d1",
+  "contentHash": "1b359cf6431b54c6a375bdc07bf8da3de7ae9e15d9fa0c5a00d5ea9ef7e16fa7",
+  "convertedAt": "2026-12-15T00:00:00.000Z",
+  "source": {
+    "repository": "791381b-graded",
+    "sourceFile": "scripts/bagrut-course/791381b/p1.mjs"
+  },
+  "schemaVersion": 1,
+  "examSnapshot": {
+    "schemaVersion": 2,
+    "examId": "LIB-BG791381-01",
+    "title": "امتحان تدريبي 1 بعلامة — مخزن أسئلة البجروت 791381",
+    "status": "final",
+    "metadata": {},
+    "coverPage": {
+      "enabled": true,
+      "activityType": "exam",
+      "subtitle": "امتحان تدريبي بعلامة — من مخزن أسئلة البجروت 791381",
+      "instructions": "أجب عن كل الأسئلة. المبنى كمبنى البجروت الجديد: القسم الأول — أساس، والقسم الثاني — البنى التحتية للاتصالات. الوقت المقترح 90 دقيقة (يحدّده المعلم عند التعيين). سؤال من بند واحد علامة واحدة، وسؤال من عدّة أجزاء (مطابقة، ترتيب، تصنيف، مخزن كلمات) علامتان تُعطيان جزءًا جزءًا. الإجابة القصيرة التي لا تطابق المفتاح حرفيًا تذهب إلى مراجعة المعلم.",
+      "showStudentName": true,
+      "showClassName": true,
+      "showExamDate": true,
+      "showDuration": true,
+      "showTotalMarks": true,
+      "showMarksDistribution": true
+    },
+    "presentation": {
+      "schemaVersion": 1,
+      "preset": "modernAcademic"
+    },
+    "sections": [
+      {
+        "id": "sec-1",
+        "title": "القسم الأول: أنظمة حوسبة — أساس",
+        "gradingPolicy": "all",
+        "questions": [
+          {
+            "examQuestionId": "BG791381-01-Q01",
+            "origin": "imported",
+            "sourceId": "BG791381-01",
+            "sourceQuestionId": "m10-l02-p01-b01",
+            "presentationType": "multipleChoice",
+            "marks": 1,
+            "text": "أيّ جهاز-شبكة يُستخدَم كبوّابة افتراضيّة (Default Gateway) لحواسيب الشبكة المحلّيّة؟",
+            "options": [
+              {
+                "text": "مفتاح (Switch)"
+              },
+              {
+                "text": "راوتر (Router)"
+              },
+              {
+                "text": "خادم DNS"
+              },
+              {
+                "text": "نقطة وصول لاسلكيّة (Access Point)"
+              }
+            ],
+            "answer": {
+              "correctOptionIndex": 1
+            }
+          },
+          {
+            "examQuestionId": "BG791381-01-Q02",
+            "origin": "imported",
+            "sourceId": "BG791381-01",
+            "sourceQuestionId": "m10-l02-p02-b01",
+            "presentationType": "shortAnswer",
+            "marks": 1,
+            "text": "أكمل: القيمة الثنائيّة للعدد العشري 200 هي:",
+            "answer": {
+              "text": "11001000"
+            }
+          },
+          {
+            "examQuestionId": "BG791381-01-Q03",
+            "origin": "imported",
+            "sourceId": "BG791381-01",
+            "sourceQuestionId": "m10-l02-p03-b01",
+            "presentationType": "categorization",
+            "marks": 2,
+            "text": "صنّف كل عنوان: هل هو عنوان خاصّ (داخلي) أم عنوان عامّ (يُستعمل في الإنترنت)؟",
+            "questionTypeVersion": 1,
+            "categorization": {
+              "categories": [
+                {
+                  "id": "g1",
+                  "label": "عنوان خاصّ"
+                },
+                {
+                  "id": "g2",
+                  "label": "عنوان عامّ"
+                }
+              ],
+              "items": [
+                {
+                  "id": "i1",
+                  "label": "⁦8.8.8.8⁩"
+                },
+                {
+                  "id": "i2",
+                  "label": "⁦192.15.3.10⁩"
+                },
+                {
+                  "id": "i3",
+                  "label": "⁦192.168.5.4⁩"
+                },
+                {
+                  "id": "i4",
+                  "label": "⁦10.0.0.5⁩"
+                },
+                {
+                  "id": "i5",
+                  "label": "⁦172.32.0.1⁩"
+                },
+                {
+                  "id": "i6",
+                  "label": "⁦172.20.1.1⁩"
+                }
+              ]
+            },
+            "answer": {
+              "correctCategoryByItem": {
+                "i1": "g2",
+                "i2": "g2",
+                "i3": "g1",
+                "i4": "g1",
+                "i5": "g2",
+                "i6": "g1"
+              }
+            }
+          },
+          {
+            "examQuestionId": "BG791381-01-Q04",
+            "origin": "imported",
+            "sourceId": "BG791381-01",
+            "sourceQuestionId": "m10-l02-p04-b01",
+            "presentationType": "matching",
+            "marks": 2,
+            "text": "اختر من القائمة المنسدلة وظيفة كل بروتوكول:",
+            "fields": [
+              {
+                "id": "l1",
+                "label": "DHCP",
+                "kind": "select",
+                "options": [
+                  {
+                    "text": "ينقل صفحات الإنترنت ومحتواها (نصوص، صور، أفلام) إلى المتصفّح"
+                  },
+                  {
+                    "text": "يترجم اسم الموقع إلى عنوان IP"
+                  },
+                  {
+                    "text": "يتيح التحكّم بجهاز عن بُعد بشكل مشفّر"
+                  },
+                  {
+                    "text": "يجد عنوان MAC الملائم لعنوان IP في الشبكة المحلّيّة"
+                  },
+                  {
+                    "text": "يفحص الاتصال بين حاسوبين برسائل Echo"
+                  },
+                  {
+                    "text": "يوزّع عناوين IP على الحواسيب تلقائيًّا"
+                  }
+                ],
+                "correct": "يوزّع عناوين IP على الحواسيب تلقائيًّا"
+              },
+              {
+                "id": "l2",
+                "label": "DNS",
+                "kind": "select",
+                "options": [
+                  {
+                    "text": "ينقل صفحات الإنترنت ومحتواها (نصوص، صور، أفلام) إلى المتصفّح"
+                  },
+                  {
+                    "text": "يترجم اسم الموقع إلى عنوان IP"
+                  },
+                  {
+                    "text": "يتيح التحكّم بجهاز عن بُعد بشكل مشفّر"
+                  },
+                  {
+                    "text": "يجد عنوان MAC الملائم لعنوان IP في الشبكة المحلّيّة"
+                  },
+                  {
+                    "text": "يفحص الاتصال بين حاسوبين برسائل Echo"
+                  },
+                  {
+                    "text": "يوزّع عناوين IP على الحواسيب تلقائيًّا"
+                  }
+                ],
+                "correct": "يترجم اسم الموقع إلى عنوان IP"
+              },
+              {
+                "id": "l3",
+                "label": "ARP",
+                "kind": "select",
+                "options": [
+                  {
+                    "text": "ينقل صفحات الإنترنت ومحتواها (نصوص، صور، أفلام) إلى المتصفّح"
+                  },
+                  {
+                    "text": "يترجم اسم الموقع إلى عنوان IP"
+                  },
+                  {
+                    "text": "يتيح التحكّم بجهاز عن بُعد بشكل مشفّر"
+                  },
+                  {
+                    "text": "يجد عنوان MAC الملائم لعنوان IP في الشبكة المحلّيّة"
+                  },
+                  {
+                    "text": "يفحص الاتصال بين حاسوبين برسائل Echo"
+                  },
+                  {
+                    "text": "يوزّع عناوين IP على الحواسيب تلقائيًّا"
+                  }
+                ],
+                "correct": "يجد عنوان MAC الملائم لعنوان IP في الشبكة المحلّيّة"
+              },
+              {
+                "id": "l4",
+                "label": "HTTP",
+                "kind": "select",
+                "options": [
+                  {
+                    "text": "ينقل صفحات الإنترنت ومحتواها (نصوص، صور، أفلام) إلى المتصفّح"
+                  },
+                  {
+                    "text": "يترجم اسم الموقع إلى عنوان IP"
+                  },
+                  {
+                    "text": "يتيح التحكّم بجهاز عن بُعد بشكل مشفّر"
+                  },
+                  {
+                    "text": "يجد عنوان MAC الملائم لعنوان IP في الشبكة المحلّيّة"
+                  },
+                  {
+                    "text": "يفحص الاتصال بين حاسوبين برسائل Echo"
+                  },
+                  {
+                    "text": "يوزّع عناوين IP على الحواسيب تلقائيًّا"
+                  }
+                ],
+                "correct": "ينقل صفحات الإنترنت ومحتواها (نصوص، صور، أفلام) إلى المتصفّح"
+              },
+              {
+                "id": "l5",
+                "label": "SSH",
+                "kind": "select",
+                "options": [
+                  {
+                    "text": "ينقل صفحات الإنترنت ومحتواها (نصوص، صور، أفلام) إلى المتصفّح"
+                  },
+                  {
+                    "text": "يترجم اسم الموقع إلى عنوان IP"
+                  },
+                  {
+                    "text": "يتيح التحكّم بجهاز عن بُعد بشكل مشفّر"
+                  },
+                  {
+                    "text": "يجد عنوان MAC الملائم لعنوان IP في الشبكة المحلّيّة"
+                  },
+                  {
+                    "text": "يفحص الاتصال بين حاسوبين برسائل Echo"
+                  },
+                  {
+                    "text": "يوزّع عناوين IP على الحواسيب تلقائيًّا"
+                  }
+                ],
+                "correct": "يتيح التحكّم بجهاز عن بُعد بشكل مشفّر"
+              }
+            ],
+            "answer": {
+              "text": "DHCP=يوزّع عناوين IP على الحواسيب تلقائيًّا;DNS=يترجم اسم الموقع إلى عنوان IP;ARP=يجد عنوان MAC الملائم لعنوان IP في الشبكة المحلّيّة;HTTP=ينقل صفحات الإنترنت ومحتواها (نصوص، صور، أفلام) إلى المتصفّح;SSH=يتيح التحكّم بجهاز عن بُعد بشكل مشفّر"
+            }
+          },
+          {
+            "examQuestionId": "BG791381-01-Q05",
+            "origin": "imported",
+            "sourceId": "BG791381-01",
+            "sourceQuestionId": "m10-l02-p05-b02",
+            "presentationType": "trueFalse",
+            "marks": 1,
+            "text": "أمامكم أقوال تتطرّق إلى عنوان الـ IP التالي: 130.22.0.0/16. حدّدوا بالنسبة لكل واحد من الأقوال، هل هو صحيح أو غير صحيح.\nهذا العنوان هو عنوان شبكة.",
+            "options": [
+              {
+                "text": "صحيح"
+              },
+              {
+                "text": "غير صحيح"
+              }
+            ],
+            "answer": {
+              "correctOptionIndex": 0
+            }
+          },
+          {
+            "examQuestionId": "BG791381-01-Q06",
+            "origin": "imported",
+            "sourceId": "BG791381-01",
+            "sourceQuestionId": "m10-l02-p05-b03",
+            "presentationType": "trueFalse",
+            "marks": 1,
+            "text": "أمامكم أقوال تتطرّق إلى عنوان الـ IP التالي: 130.22.0.0/16. حدّدوا بالنسبة لكل واحد من الأقوال، هل هو صحيح أو غير صحيح.\nهذا العنوان تابع لِـ Class C.",
+            "options": [
+              {
+                "text": "صحيح"
+              },
+              {
+                "text": "غير صحيح"
+              }
+            ],
+            "answer": {
+              "correctOptionIndex": 1
+            }
+          },
+          {
+            "examQuestionId": "BG791381-01-Q07",
+            "origin": "imported",
+            "sourceId": "BG791381-01",
+            "sourceQuestionId": "m10-l02-p05-b04",
+            "presentationType": "trueFalse",
+            "marks": 1,
+            "text": "أمامكم أقوال تتطرّق إلى عنوان الـ IP التالي: 130.22.0.0/16. حدّدوا بالنسبة لكل واحد من الأقوال، هل هو صحيح أو غير صحيح.\nقناع الشبكة لهذا العنوان هو ⁦255.255.0.0⁩.",
+            "options": [
+              {
+                "text": "صحيح"
+              },
+              {
+                "text": "غير صحيح"
+              }
+            ],
+            "answer": {
+              "correctOptionIndex": 0
+            }
+          },
+          {
+            "examQuestionId": "BG791381-01-Q08",
+            "origin": "imported",
+            "sourceId": "BG791381-01",
+            "sourceQuestionId": "m10-l02-p05-b05",
+            "presentationType": "trueFalse",
+            "marks": 1,
+            "text": "أمامكم أقوال تتطرّق إلى عنوان الـ IP التالي: 130.22.0.0/16. حدّدوا بالنسبة لكل واحد من الأقوال، هل هو صحيح أو غير صحيح.\nهذا العنوان هو عنوان خاصّ (داخلي).",
+            "options": [
+              {
+                "text": "صحيح"
+              },
+              {
+                "text": "غير صحيح"
+              }
+            ],
+            "answer": {
+              "correctOptionIndex": 1
+            }
+          },
+          {
+            "examQuestionId": "BG791381-01-Q09",
+            "origin": "imported",
+            "sourceId": "BG791381-01",
+            "sourceQuestionId": "m10-l02-p06-b01",
+            "presentationType": "multipleChoice",
+            "marks": 1,
+            "text": "متى يأخذ الحاسوب لنفسه عنوانًا يبدأ بـ ⁦169.254⁩ (عنوان APIPA)؟",
+            "options": [
+              {
+                "text": "عندما يتصفّح موقعًا آمنًا"
+              },
+              {
+                "text": "عندما لا يجد خادم DHCP يعطيه عنوانًا"
+              },
+              {
+                "text": "عندما يكون موصولًا بكابل مستقيم"
+              },
+              {
+                "text": "عندما يعمل في شبكة Peer-To-Peer"
+              }
+            ],
+            "answer": {
+              "correctOptionIndex": 1
+            }
+          },
+          {
+            "examQuestionId": "BG791381-01-Q10",
+            "origin": "imported",
+            "sourceId": "BG791381-01",
+            "sourceQuestionId": "m10-l02-p07-b01",
+            "presentationType": "ordering",
+            "marks": 2,
+            "text": "رتّب الرسائل التي يتبادلها حاسوب جديد مع خادم DHCP حتى يحصل على عنوان IP:",
+            "fields": [
+              {
+                "id": "o1",
+                "label": "الخطوة 1",
+                "correct": "DHCP Discover — الحاسوب يبحث عن خادم DHCP (بثّ)"
+              },
+              {
+                "id": "o2",
+                "label": "الخطوة 2",
+                "correct": "DHCP Offer — الخادم يعرض على الحاسوب عنوانًا"
+              },
+              {
+                "id": "o3",
+                "label": "الخطوة 3",
+                "correct": "DHCP Request — الحاسوب يطلب العنوان المعروض"
+              },
+              {
+                "id": "o4",
+                "label": "الخطوة 4",
+                "correct": "DHCP Acknowledge — الخادم يؤكّد، والعنوان للحاسوب"
+              }
+            ],
+            "wordBank": [
+              "DHCP Offer — الخادم يعرض على الحاسوب عنوانًا",
+              "DHCP Acknowledge — الخادم يؤكّد، والعنوان للحاسوب",
+              "DHCP Discover — الحاسوب يبحث عن خادم DHCP (بثّ)",
+              "DHCP Request — الحاسوب يطلب العنوان المعروض"
+            ],
+            "answer": {
+              "mode": "exactSequence",
+              "values": [
+                "DHCP Discover — الحاسوب يبحث عن خادم DHCP (بثّ)",
+                "DHCP Offer — الخادم يعرض على الحاسوب عنوانًا",
+                "DHCP Request — الحاسوب يطلب العنوان المعروض",
+                "DHCP Acknowledge — الخادم يؤكّد، والعنوان للحاسوب"
+              ]
+            }
+          },
+          {
+            "examQuestionId": "BG791381-01-Q11",
+            "origin": "imported",
+            "sourceId": "BG791381-01",
+            "sourceQuestionId": "m10-l02-p08-b01",
+            "presentationType": "wordBank",
+            "marks": 2,
+            "text": "أكمل الفقرة من المخزن.\nالمفتاح (Switch) يعمل في طبقة ____، ويقرّر إلى أين يرسل الإطار حسب عنوان ____. الراوتر (Router) يعمل في طبقة ____، ويوجّه الرزم حسب عنوان ____. والطبقة التي تحوّل البتّات إلى إشارات في الكابل هي ____.",
+            "wordBank": [
+              "الطبقة الفيزيائيّة",
+              "النقل",
+              "IP",
+              "DNS",
+              "ربط البيانات",
+              "الشبكة",
+              "MAC",
+              "التطبيق"
+            ],
+            "fields": [
+              {
+                "id": "b1",
+                "label": "الفراغ 1",
+                "correct": "ربط البيانات"
+              },
+              {
+                "id": "b2",
+                "label": "الفراغ 2",
+                "correct": "MAC"
+              },
+              {
+                "id": "b3",
+                "label": "الفراغ 3",
+                "correct": "الشبكة"
+              },
+              {
+                "id": "b4",
+                "label": "الفراغ 4",
+                "correct": "IP"
+              },
+              {
+                "id": "b5",
+                "label": "الفراغ 5",
+                "correct": "الطبقة الفيزيائيّة"
+              }
+            ],
+            "answer": {
+              "values": [
+                "ربط البيانات",
+                "MAC",
+                "الشبكة",
+                "IP",
+                "الطبقة الفيزيائيّة"
+              ]
+            }
+          },
+          {
+            "examQuestionId": "BG791381-01-Q12",
+            "origin": "imported",
+            "sourceId": "BG791381-01",
+            "sourceQuestionId": "m10-l02-p09-b01",
+            "presentationType": "shortAnswer",
+            "marks": 1,
+            "text": "أكمل: القيمة العشريّة للعدد الست عشري ⁦A5⁩ هي:",
+            "answer": {
+              "text": "165"
+            }
+          },
+          {
+            "examQuestionId": "BG791381-01-Q13",
+            "origin": "imported",
+            "sourceId": "BG791381-01",
+            "sourceQuestionId": "m10-l02-p10-b01",
+            "presentationType": "multipleChoice",
+            "marks": 1,
+            "text": "عنوان الـ MAC للهدف في إطار هو ⁦FF:FF:FF:FF:FF:FF⁩. ماذا يعني ذلك؟",
+            "options": [
+              {
+                "text": "الإطار لحاسوب واحد معيّن"
+              },
+              {
+                "text": "الإطار بثّ لكل الأجهزة في الشبكة المحلّيّة"
+              },
+              {
+                "text": "الإطار للراوتر فقط"
+              },
+              {
+                "text": "الإطار لمجموعة حواسيب اشتركت في بثّ مجموعة (Multicast)"
+              }
+            ],
+            "answer": {
+              "correctOptionIndex": 1
+            }
+          },
+          {
+            "examQuestionId": "BG791381-01-Q14",
+            "origin": "imported",
+            "sourceId": "BG791381-01",
+            "sourceQuestionId": "m10-l02-p11-b01",
+            "presentationType": "matching",
+            "marks": 2,
+            "text": "اختر من القائمة المنسدلة الطبقة في نموذج OSI لكل بروتوكول أو مركّب:",
+            "fields": [
+              {
+                "id": "l1",
+                "label": "TCP",
+                "kind": "select",
+                "options": [
+                  {
+                    "text": "الطبقة 4 — النقل (Transport)"
+                  },
+                  {
+                    "text": "الطبقة 5 — الجلسة (Session)"
+                  },
+                  {
+                    "text": "الطبقة 3 — الشبكة (Network)"
+                  },
+                  {
+                    "text": "الطبقة 7 — التطبيق (Application)"
+                  },
+                  {
+                    "text": "الطبقة 1 — الفيزيائيّة (Physical)"
+                  },
+                  {
+                    "text": "الطبقة 2 — ربط البيانات (Data Link)"
+                  }
+                ],
+                "correct": "الطبقة 4 — النقل (Transport)"
+              },
+              {
+                "id": "l2",
+                "label": "IP",
+                "kind": "select",
+                "options": [
+                  {
+                    "text": "الطبقة 4 — النقل (Transport)"
+                  },
+                  {
+                    "text": "الطبقة 5 — الجلسة (Session)"
+                  },
+                  {
+                    "text": "الطبقة 3 — الشبكة (Network)"
+                  },
+                  {
+                    "text": "الطبقة 7 — التطبيق (Application)"
+                  },
+                  {
+                    "text": "الطبقة 1 — الفيزيائيّة (Physical)"
+                  },
+                  {
+                    "text": "الطبقة 2 — ربط البيانات (Data Link)"
+                  }
+                ],
+                "correct": "الطبقة 3 — الشبكة (Network)"
+              },
+              {
+                "id": "l3",
+                "label": "DNS",
+                "kind": "select",
+                "options": [
+                  {
+                    "text": "الطبقة 4 — النقل (Transport)"
+                  },
+                  {
+                    "text": "الطبقة 5 — الجلسة (Session)"
+                  },
+                  {
+                    "text": "الطبقة 3 — الشبكة (Network)"
+                  },
+                  {
+                    "text": "الطبقة 7 — التطبيق (Application)"
+                  },
+                  {
+                    "text": "الطبقة 1 — الفيزيائيّة (Physical)"
+                  },
+                  {
+                    "text": "الطبقة 2 — ربط البيانات (Data Link)"
+                  }
+                ],
+                "correct": "الطبقة 7 — التطبيق (Application)"
+              },
+              {
+                "id": "l4",
+                "label": "الإطارات وعناوين MAC",
+                "kind": "select",
+                "options": [
+                  {
+                    "text": "الطبقة 4 — النقل (Transport)"
+                  },
+                  {
+                    "text": "الطبقة 5 — الجلسة (Session)"
+                  },
+                  {
+                    "text": "الطبقة 3 — الشبكة (Network)"
+                  },
+                  {
+                    "text": "الطبقة 7 — التطبيق (Application)"
+                  },
+                  {
+                    "text": "الطبقة 1 — الفيزيائيّة (Physical)"
+                  },
+                  {
+                    "text": "الطبقة 2 — ربط البيانات (Data Link)"
+                  }
+                ],
+                "correct": "الطبقة 2 — ربط البيانات (Data Link)"
+              },
+              {
+                "id": "l5",
+                "label": "الكوابل والإشارات الكهربائيّة",
+                "kind": "select",
+                "options": [
+                  {
+                    "text": "الطبقة 4 — النقل (Transport)"
+                  },
+                  {
+                    "text": "الطبقة 5 — الجلسة (Session)"
+                  },
+                  {
+                    "text": "الطبقة 3 — الشبكة (Network)"
+                  },
+                  {
+                    "text": "الطبقة 7 — التطبيق (Application)"
+                  },
+                  {
+                    "text": "الطبقة 1 — الفيزيائيّة (Physical)"
+                  },
+                  {
+                    "text": "الطبقة 2 — ربط البيانات (Data Link)"
+                  }
+                ],
+                "correct": "الطبقة 1 — الفيزيائيّة (Physical)"
+              }
+            ],
+            "answer": {
+              "text": "TCP=الطبقة 4 — النقل (Transport);IP=الطبقة 3 — الشبكة (Network);DNS=الطبقة 7 — التطبيق (Application);الإطارات وعناوين MAC=الطبقة 2 — ربط البيانات (Data Link);الكوابل والإشارات الكهربائيّة=الطبقة 1 — الفيزيائيّة (Physical)"
+            }
+          },
+          {
+            "examQuestionId": "BG791381-01-Q15",
+            "origin": "imported",
+            "sourceId": "BG791381-01",
+            "sourceQuestionId": "m10-l02-p12-b01",
+            "presentationType": "categorization",
+            "marks": 2,
+            "text": "صنّف كل صفة: هل هي صفة البروتوكول TCP أم صفة البروتوكول UDP؟",
+            "questionTypeVersion": 1,
+            "categorization": {
+              "categories": [
+                {
+                  "id": "g1",
+                  "label": "TCP"
+                },
+                {
+                  "id": "g2",
+                  "label": "UDP"
+                }
+              ],
+              "items": [
+                {
+                  "id": "i1",
+                  "label": "يرتّب المقاطع عند الهدف حسب أرقامها"
+                },
+                {
+                  "id": "i2",
+                  "label": "يستعمله DHCP لتوزيع العناوين"
+                },
+                {
+                  "id": "i3",
+                  "label": "يرسل من جديد الرزم التي ضاعت"
+                },
+                {
+                  "id": "i4",
+                  "label": "يرسل بلا مصافحة وبلا تأكيد استلام"
+                },
+                {
+                  "id": "i5",
+                  "label": "يقيم اتصالًا قبل الإرسال (مصافحة ثلاثيّة)"
+                },
+                {
+                  "id": "i6",
+                  "label": "أسرع، ويلائم البثّ الحيّ والمكالمات"
+                }
+              ]
+            },
+            "answer": {
+              "correctCategoryByItem": {
+                "i1": "g1",
+                "i2": "g2",
+                "i3": "g1",
+                "i4": "g2",
+                "i5": "g1",
+                "i6": "g2"
+              }
+            }
+          },
+          {
+            "examQuestionId": "BG791381-01-Q16",
+            "origin": "imported",
+            "sourceId": "BG791381-01",
+            "sourceQuestionId": "m10-l02-p13-b01",
+            "presentationType": "shortAnswer",
+            "marks": 1,
+            "text": "أكمل: أكبر عدد من الأجهزة (عناوين للحواسيب) في شبكة قناعها ⁦255.255.255.240⁩ (أي ⁦/28⁩) هو:",
+            "answer": {
+              "text": "14"
+            }
+          },
+          {
+            "examQuestionId": "BG791381-01-Q17",
+            "origin": "imported",
+            "sourceId": "BG791381-01",
+            "sourceQuestionId": "m10-l02-p14-b01",
+            "presentationType": "multipleChoice",
+            "marks": 1,
+            "text": "أين تُحفظ التعريفات الحاليّة للراوتر (⁦running-config⁩) وهو يعمل؟",
+            "options": [
+              {
+                "text": "في الذاكرة RAM"
+              },
+              {
+                "text": "في الذاكرة NVRAM"
+              },
+              {
+                "text": "في الذاكرة ROM"
+              },
+              {
+                "text": "في ذاكرة Flash"
+              }
+            ],
+            "answer": {
+              "correctOptionIndex": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "sec-2",
+        "title": "القسم الثاني: البنى التحتية للاتصالات",
+        "gradingPolicy": "all",
+        "questions": [
+          {
+            "examQuestionId": "BG791381-01-Q18",
+            "origin": "imported",
+            "sourceId": "BG791381-01",
+            "sourceQuestionId": "m10-l03-p01-b03",
+            "presentationType": "categorization",
+            "marks": 2,
+            "text": "أمامكم طوبولوجيا. تمّ تعريف جميع الأجهزة بصورة سليمة، والارتباط بين المفتاحين مُعرَّف كـ Trunk تمرّ عبره جميع الـ VLANs.\nالحاسوب «الطالب–1» يرسل طلب ARP (بثّ). صنّف كل حاسوب: هل يستقبل الطلب أم لا؟",
+            "image": {
+              "exists": true,
+              "visible": true,
+              "origin": "uploaded",
+              "assets": [
+                {
+                  "id": "img-0",
+                  "origin": "uploaded",
+                  "contentType": "image/png",
+                  "dataUrl": "/exam-library/assets/BG791381-01/190f9b2ffee2ef50.png"
+                }
+              ],
+              "prompt": null
+            },
+            "questionTypeVersion": 1,
+            "categorization": {
+              "categories": [
+                {
+                  "id": "g1",
+                  "label": "يستقبل طلب ARP"
+                },
+                {
+                  "id": "g2",
+                  "label": "لا يستقبل طلب ARP"
+                }
+              ],
+              "items": [
+                {
+                  "id": "i1",
+                  "label": "المعلّم–1"
+                },
+                {
+                  "id": "i2",
+                  "label": "الطالب–2"
+                },
+                {
+                  "id": "i3",
+                  "label": "الطالب–3"
+                },
+                {
+                  "id": "i4",
+                  "label": "المعلّم–2"
+                }
+              ]
+            },
+            "answer": {
+              "correctCategoryByItem": {
+                "i1": "g1",
+                "i2": "g2",
+                "i3": "g2",
+                "i4": "g1"
+              }
+            }
+          },
+          {
+            "examQuestionId": "BG791381-01-Q19",
+            "origin": "imported",
+            "sourceId": "BG791381-01",
+            "sourceQuestionId": "m10-l03-p02-b01",
+            "presentationType": "wordBank",
+            "marks": 2,
+            "text": "أكمل أوامر المفتاح من المخزن: الحاسوب على المنفذ ⁦f0/5⁩ ينتقل إلى VLAN 30، والمنفذ ⁦g0/1⁩ نحو المفتاح الآخر يحمل كل الـ VLANs.\n⁦interface f0/5⁩ ثم ____ ثم ____؛ وبعد ذلك ⁦interface g0/1⁩ ثم ____.",
+            "image": {
+              "exists": true,
+              "visible": true,
+              "origin": "uploaded",
+              "assets": [
+                {
+                  "id": "img-0",
+                  "origin": "uploaded",
+                  "contentType": "image/png",
+                  "dataUrl": "/exam-library/assets/BG791381-01/b214df068642a8fb.png"
+                }
+              ],
+              "prompt": null
+            },
+            "wordBank": [
+              "⁦ip address 30⁩",
+              "⁦vlan database⁩",
+              "⁦switchport trunk vlan 30⁩",
+              "⁦switchport access vlan 30⁩",
+              "⁦switchport mode trunk⁩",
+              "⁦switchport mode access⁩"
+            ],
+            "fields": [
+              {
+                "id": "b1",
+                "label": "الفراغ 1",
+                "correct": "⁦switchport mode access⁩"
+              },
+              {
+                "id": "b2",
+                "label": "الفراغ 2",
+                "correct": "⁦switchport access vlan 30⁩"
+              },
+              {
+                "id": "b3",
+                "label": "الفراغ 3",
+                "correct": "⁦switchport mode trunk⁩"
+              }
+            ],
+            "answer": {
+              "values": [
+                "⁦switchport mode access⁩",
+                "⁦switchport access vlan 30⁩",
+                "⁦switchport mode trunk⁩"
+              ]
+            }
+          },
+          {
+            "examQuestionId": "BG791381-01-Q20",
+            "origin": "imported",
+            "sourceId": "BG791381-01",
+            "sourceQuestionId": "m10-l03-p03-b01",
+            "presentationType": "ordering",
+            "marks": 2,
+            "text": "رتّب الأوامر لتعريف العنوان ⁦192.168.8.254/24⁩ للمنفذ ⁦Gig0/1⁩ في الراوتر، بدءًا من الوضع العادي ⁦Router>⁩:",
+            "image": {
+              "exists": true,
+              "visible": true,
+              "origin": "uploaded",
+              "assets": [
+                {
+                  "id": "img-0",
+                  "origin": "uploaded",
+                  "contentType": "image/png",
+                  "dataUrl": "/exam-library/assets/BG791381-01/030ad9f1fb1d78bd.png"
+                }
+              ],
+              "prompt": null
+            },
+            "fields": [
+              {
+                "id": "o1",
+                "label": "الخطوة 1",
+                "correct": "⁦enable⁩"
+              },
+              {
+                "id": "o2",
+                "label": "الخطوة 2",
+                "correct": "⁦configure terminal⁩"
+              },
+              {
+                "id": "o3",
+                "label": "الخطوة 3",
+                "correct": "⁦interface gig0/1⁩"
+              },
+              {
+                "id": "o4",
+                "label": "الخطوة 4",
+                "correct": "⁦ip address 192.168.8.254 255.255.255.0⁩"
+              }
+            ],
+            "wordBank": [
+              "⁦configure terminal⁩",
+              "⁦ip address 192.168.8.254 255.255.255.0⁩",
+              "⁦enable⁩",
+              "⁦interface gig0/1⁩"
+            ],
+            "answer": {
+              "mode": "exactSequence",
+              "values": [
+                "⁦enable⁩",
+                "⁦configure terminal⁩",
+                "⁦interface gig0/1⁩",
+                "⁦ip address 192.168.8.254 255.255.255.0⁩"
+              ]
+            }
+          },
+          {
+            "examQuestionId": "BG791381-01-Q21",
+            "origin": "imported",
+            "sourceId": "BG791381-01",
+            "sourceQuestionId": "m10-l03-p04-b01",
+            "presentationType": "matching",
+            "marks": 2,
+            "text": "اختر من القائمة المنسدلة ما يعرضه كل أمر:",
+            "fields": [
+              {
+                "id": "l1",
+                "label": "⁦show ip route⁩",
+                "kind": "select",
+                "options": [
+                  {
+                    "text": "الـ VLANs في المفتاح ومنافذ كل واحدة منها"
+                  },
+                  {
+                    "text": "جدول ARP في الحاسوب"
+                  },
+                  {
+                    "text": "التعريفات الحاليّة (في الذاكرة RAM)"
+                  },
+                  {
+                    "text": "جدول عناوين MAC في المفتاح"
+                  },
+                  {
+                    "text": "ملخّص المنافذ: عناوينها وحالتها"
+                  },
+                  {
+                    "text": "جدول التوجيه في الراوتر"
+                  }
+                ],
+                "correct": "جدول التوجيه في الراوتر"
+              },
+              {
+                "id": "l2",
+                "label": "⁦show vlan brief⁩",
+                "kind": "select",
+                "options": [
+                  {
+                    "text": "الـ VLANs في المفتاح ومنافذ كل واحدة منها"
+                  },
+                  {
+                    "text": "جدول ARP في الحاسوب"
+                  },
+                  {
+                    "text": "التعريفات الحاليّة (في الذاكرة RAM)"
+                  },
+                  {
+                    "text": "جدول عناوين MAC في المفتاح"
+                  },
+                  {
+                    "text": "ملخّص المنافذ: عناوينها وحالتها"
+                  },
+                  {
+                    "text": "جدول التوجيه في الراوتر"
+                  }
+                ],
+                "correct": "الـ VLANs في المفتاح ومنافذ كل واحدة منها"
+              },
+              {
+                "id": "l3",
+                "label": "⁦show mac address-table⁩",
+                "kind": "select",
+                "options": [
+                  {
+                    "text": "الـ VLANs في المفتاح ومنافذ كل واحدة منها"
+                  },
+                  {
+                    "text": "جدول ARP في الحاسوب"
+                  },
+                  {
+                    "text": "التعريفات الحاليّة (في الذاكرة RAM)"
+                  },
+                  {
+                    "text": "جدول عناوين MAC في المفتاح"
+                  },
+                  {
+                    "text": "ملخّص المنافذ: عناوينها وحالتها"
+                  },
+                  {
+                    "text": "جدول التوجيه في الراوتر"
+                  }
+                ],
+                "correct": "جدول عناوين MAC في المفتاح"
+              },
+              {
+                "id": "l4",
+                "label": "⁦show running-config⁩",
+                "kind": "select",
+                "options": [
+                  {
+                    "text": "الـ VLANs في المفتاح ومنافذ كل واحدة منها"
+                  },
+                  {
+                    "text": "جدول ARP في الحاسوب"
+                  },
+                  {
+                    "text": "التعريفات الحاليّة (في الذاكرة RAM)"
+                  },
+                  {
+                    "text": "جدول عناوين MAC في المفتاح"
+                  },
+                  {
+                    "text": "ملخّص المنافذ: عناوينها وحالتها"
+                  },
+                  {
+                    "text": "جدول التوجيه في الراوتر"
+                  }
+                ],
+                "correct": "التعريفات الحاليّة (في الذاكرة RAM)"
+              },
+              {
+                "id": "l5",
+                "label": "⁦show ip interface brief⁩",
+                "kind": "select",
+                "options": [
+                  {
+                    "text": "الـ VLANs في المفتاح ومنافذ كل واحدة منها"
+                  },
+                  {
+                    "text": "جدول ARP في الحاسوب"
+                  },
+                  {
+                    "text": "التعريفات الحاليّة (في الذاكرة RAM)"
+                  },
+                  {
+                    "text": "جدول عناوين MAC في المفتاح"
+                  },
+                  {
+                    "text": "ملخّص المنافذ: عناوينها وحالتها"
+                  },
+                  {
+                    "text": "جدول التوجيه في الراوتر"
+                  }
+                ],
+                "correct": "ملخّص المنافذ: عناوينها وحالتها"
+              }
+            ],
+            "answer": {
+              "text": "⁦show ip route⁩=جدول التوجيه في الراوتر;⁦show vlan brief⁩=الـ VLANs في المفتاح ومنافذ كل واحدة منها;⁦show mac address-table⁩=جدول عناوين MAC في المفتاح;⁦show running-config⁩=التعريفات الحاليّة (في الذاكرة RAM);⁦show ip interface brief⁩=ملخّص المنافذ: عناوينها وحالتها"
+            }
+          },
+          {
+            "examQuestionId": "BG791381-01-Q22",
+            "origin": "imported",
+            "sourceId": "BG791381-01",
+            "sourceQuestionId": "m10-l03-p05-b02",
+            "presentationType": "trueFalse",
+            "marks": 1,
+            "text": "حدّدوا بالنسبة لكل واحد من الأقوال، هل هو صحيح أو غير صحيح.\nمنفذ في الوضع trunk ينقل إطارات عدّة VLANs على كابل واحد.",
+            "options": [
+              {
+                "text": "صحيح"
+              },
+              {
+                "text": "غير صحيح"
+              }
+            ],
+            "answer": {
+              "correctOptionIndex": 0
+            }
+          },
+          {
+            "examQuestionId": "BG791381-01-Q23",
+            "origin": "imported",
+            "sourceId": "BG791381-01",
+            "sourceQuestionId": "m10-l03-p05-b03",
+            "presentationType": "trueFalse",
+            "marks": 1,
+            "text": "حدّدوا بالنسبة لكل واحد من الأقوال، هل هو صحيح أو غير صحيح.\nحاسوبان في VLANين مختلفين على المفتاح نفسه يتواصلان بدون راوتر.",
+            "options": [
+              {
+                "text": "صحيح"
+              },
+              {
+                "text": "غير صحيح"
+              }
+            ],
+            "answer": {
+              "correctOptionIndex": 1
+            }
+          },
+          {
+            "examQuestionId": "BG791381-01-Q24",
+            "origin": "imported",
+            "sourceId": "BG791381-01",
+            "sourceQuestionId": "m10-l03-p05-b04",
+            "presentationType": "trueFalse",
+            "marks": 1,
+            "text": "حدّدوا بالنسبة لكل واحد من الأقوال، هل هو صحيح أو غير صحيح.\nكل VLAN هي مجال بثّ (Broadcast Domain) منفصل.",
+            "options": [
+              {
+                "text": "صحيح"
+              },
+              {
+                "text": "غير صحيح"
+              }
+            ],
+            "answer": {
+              "correctOptionIndex": 0
+            }
+          },
+          {
+            "examQuestionId": "BG791381-01-Q25",
+            "origin": "imported",
+            "sourceId": "BG791381-01",
+            "sourceQuestionId": "m10-l03-p06-b01",
+            "presentationType": "multipleChoice",
+            "marks": 1,
+            "text": "مفتاح استقبل إطارًا. متى يرسله إلى كل منافذه (ما عدا المنفذ الذي وصل منه)؟",
+            "options": [
+              {
+                "text": "عندما يكون عنوان MAC للهدف في جدول MAC"
+              },
+              {
+                "text": "عندما لا يجد عنوان MAC للهدف في جدول MAC، أو عندما يكون الإطار بثًّا"
+              },
+              {
+                "text": "عندما يكون عنوان IP للهدف في شبكة أخرى"
+              },
+              {
+                "text": "عندما يصل الإطار من منفذ trunk فقط"
+              }
+            ],
+            "answer": {
+              "correctOptionIndex": 1
+            }
+          },
+          {
+            "examQuestionId": "BG791381-01-Q26",
+            "origin": "imported",
+            "sourceId": "BG791381-01",
+            "sourceQuestionId": "m10-l03-p07-b01",
+            "presentationType": "multipleChoice",
+            "marks": 1,
+            "text": "حاسوبان موصولان بالمفتاح نفسه، لكن كل واحد منهما في VLAN مختلفة. ماذا يلزم ليتواصلا؟",
+            "image": {
+              "exists": true,
+              "visible": true,
+              "origin": "uploaded",
+              "assets": [
+                {
+                  "id": "img-0",
+                  "origin": "uploaded",
+                  "contentType": "image/png",
+                  "dataUrl": "/exam-library/assets/BG791381-01/b05b77a9de1e8c98.png"
+                }
+              ],
+              "prompt": null
+            },
+            "options": [
+              {
+                "text": "أن يكونا موصولين بمنفذين متجاورين في المفتاح"
+              },
+              {
+                "text": "راوتر يوجّه الرزم بين الشبكتين"
+              },
+              {
+                "text": "أن يكون لهما عنوانا MAC متشابهان"
+              },
+              {
+                "text": "لا شيء: المفتاح يوصل بينهما وحده"
+              }
+            ],
+            "answer": {
+              "correctOptionIndex": 1
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
