@@ -2085,6 +2085,11 @@
       "page": "learning-search",
       "viewport": "all",
       "reason": "BK1 (owner decision 2026-12-14) — the same two renamed cards (899271b, 9899271) in the library under the search panel; nothing else moves."
+    },
+    {
+      "page": "learning-search",
+      "viewport": "all",
+      "reason": "BGB-P1 (docs/enterprise-bagrut-practice-exams-791381b.md) — the book 791381b gains two practice exams (m10, m11); four of their page titles hold «VLAN» (questions 15, 16, 19 and 21 of «امتحان تدريبي 1»), so the «VLAN» search lists four more results; the page is taller, nothing else moves."
     }
   ]
 }
