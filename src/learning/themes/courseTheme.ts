@@ -30,6 +30,9 @@ const COURSE_THEMES: Readonly<Record<string, CourseThemeId>> = {
   "791283": "booklet",
   // WL — «883589W»: the same skin, a colour per main chapter.
   "883589w": "booklet",
+  // BGB-P1 (docs/enterprise-bagrut-exam-books.md §15) — «791381 حلول امتحانات بجروت»: the same skin, a colour per exam structure (b1 the
+  // new structure, b2 three chapters, b3 the old structure, b4 the practice exams). Presentation only: no word of an exam changes.
+  "791381b": "booklet",
 };
 
 /** The theme a page is drawn with: the skin and the colour of the group its module belongs to. */

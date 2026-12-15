@@ -9771,6 +9771,814 @@
           ]
         }
       }
+    },
+    "791381b-m10-l02-p01": {
+      "moduleId": "791381b-m10",
+      "activities": {
+        "m10-l02-p01-b01": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        }
+      }
+    },
+    "791381b-m10-l02-p02": {
+      "moduleId": "791381b-m10",
+      "activities": {
+        "m10-l02-p02-b01": {
+          "kind": "shortInput",
+          "answer": "11001000",
+          "accept": [
+            "1100 1000"
+          ]
+        }
+      }
+    },
+    "791381b-m10-l02-p03": {
+      "moduleId": "791381b-m10",
+      "activities": {
+        "m10-l02-p03-b01": {
+          "kind": "classify",
+          "assign": {
+            "i1": "g2",
+            "i2": "g2",
+            "i3": "g1",
+            "i4": "g1",
+            "i5": "g2",
+            "i6": "g1"
+          }
+        }
+      }
+    },
+    "791381b-m10-l02-p04": {
+      "moduleId": "791381b-m10",
+      "activities": {
+        "m10-l02-p04-b01": {
+          "kind": "matching",
+          "pairs": {
+            "l1": "r6",
+            "l2": "r2",
+            "l3": "r4",
+            "l4": "r1",
+            "l5": "r3"
+          }
+        }
+      }
+    },
+    "791381b-m10-l02-p05": {
+      "moduleId": "791381b-m10",
+      "activities": {
+        "m10-l02-p05-b02": {
+          "kind": "trueFalse",
+          "answer": true
+        },
+        "m10-l02-p05-b03": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m10-l02-p05-b04": {
+          "kind": "trueFalse",
+          "answer": true
+        },
+        "m10-l02-p05-b05": {
+          "kind": "trueFalse",
+          "answer": false
+        }
+      }
+    },
+    "791381b-m10-l02-p06": {
+      "moduleId": "791381b-m10",
+      "activities": {
+        "m10-l02-p06-b01": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        }
+      }
+    },
+    "791381b-m10-l02-p07": {
+      "moduleId": "791381b-m10",
+      "activities": {
+        "m10-l02-p07-b01": {
+          "kind": "ordering",
+          "order": [
+            "s3",
+            "s1",
+            "s4",
+            "s2"
+          ]
+        }
+      }
+    },
+    "791381b-m10-l02-p08": {
+      "moduleId": "791381b-m10",
+      "activities": {
+        "m10-l02-p08-b01": {
+          "kind": "wordBank",
+          "answers": {
+            "b1": "ربط البيانات",
+            "b2": "MAC",
+            "b3": "الشبكة",
+            "b4": "IP",
+            "b5": "الطبقة الفيزيائيّة"
+          }
+        }
+      }
+    },
+    "791381b-m10-l02-p09": {
+      "moduleId": "791381b-m10",
+      "activities": {
+        "m10-l02-p09-b01": {
+          "kind": "shortInput",
+          "answer": "165"
+        }
+      }
+    },
+    "791381b-m10-l02-p10": {
+      "moduleId": "791381b-m10",
+      "activities": {
+        "m10-l02-p10-b01": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        }
+      }
+    },
+    "791381b-m10-l02-p11": {
+      "moduleId": "791381b-m10",
+      "activities": {
+        "m10-l02-p11-b01": {
+          "kind": "matching",
+          "pairs": {
+            "l1": "r1",
+            "l2": "r3",
+            "l3": "r4",
+            "l4": "r6",
+            "l5": "r5"
+          }
+        }
+      }
+    },
+    "791381b-m10-l02-p12": {
+      "moduleId": "791381b-m10",
+      "activities": {
+        "m10-l02-p12-b01": {
+          "kind": "classify",
+          "assign": {
+            "i1": "g1",
+            "i2": "g2",
+            "i3": "g1",
+            "i4": "g2",
+            "i5": "g1",
+            "i6": "g2"
+          }
+        }
+      }
+    },
+    "791381b-m10-l02-p13": {
+      "moduleId": "791381b-m10",
+      "activities": {
+        "m10-l02-p13-b01": {
+          "kind": "shortInput",
+          "answer": "14"
+        }
+      }
+    },
+    "791381b-m10-l02-p14": {
+      "moduleId": "791381b-m10",
+      "activities": {
+        "m10-l02-p14-b01": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o1"
+          ]
+        }
+      }
+    },
+    "791381b-m10-l03-p01": {
+      "moduleId": "791381b-m10",
+      "activities": {
+        "m10-l03-p01-b03": {
+          "kind": "classify",
+          "assign": {
+            "i1": "g1",
+            "i2": "g2",
+            "i3": "g2",
+            "i4": "g1"
+          }
+        }
+      }
+    },
+    "791381b-m10-l03-p02": {
+      "moduleId": "791381b-m10",
+      "activities": {
+        "m10-l03-p02-b01": {
+          "kind": "wordBank",
+          "answers": {
+            "b1": "⁦switchport mode access⁩",
+            "b2": "⁦switchport access vlan 30⁩",
+            "b3": "⁦switchport mode trunk⁩"
+          }
+        }
+      }
+    },
+    "791381b-m10-l03-p03": {
+      "moduleId": "791381b-m10",
+      "activities": {
+        "m10-l03-p03-b01": {
+          "kind": "ordering",
+          "order": [
+            "s3",
+            "s1",
+            "s4",
+            "s2"
+          ]
+        }
+      }
+    },
+    "791381b-m10-l03-p04": {
+      "moduleId": "791381b-m10",
+      "activities": {
+        "m10-l03-p04-b01": {
+          "kind": "matching",
+          "pairs": {
+            "l1": "r6",
+            "l2": "r1",
+            "l3": "r4",
+            "l4": "r3",
+            "l5": "r5"
+          }
+        }
+      }
+    },
+    "791381b-m10-l03-p05": {
+      "moduleId": "791381b-m10",
+      "activities": {
+        "m10-l03-p05-b02": {
+          "kind": "trueFalse",
+          "answer": true
+        },
+        "m10-l03-p05-b03": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m10-l03-p05-b04": {
+          "kind": "trueFalse",
+          "answer": true
+        }
+      }
+    },
+    "791381b-m10-l03-p06": {
+      "moduleId": "791381b-m10",
+      "activities": {
+        "m10-l03-p06-b01": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        }
+      }
+    },
+    "791381b-m10-l03-p07": {
+      "moduleId": "791381b-m10",
+      "activities": {
+        "m10-l03-p07-b01": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        },
+        "m10-l03-p07-b02": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "switch",
+              "pc"
+            ]
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "sw1",
+                "kind": "switch",
+                "label": "SW1",
+                "x": 0.5,
+                "y": 0.3
+              },
+              {
+                "id": "pc1",
+                "kind": "pc",
+                "label": "PC1",
+                "x": 0.2,
+                "y": 0.85
+              },
+              {
+                "id": "pc2",
+                "kind": "pc",
+                "label": "PC2",
+                "x": 0.5,
+                "y": 0.85
+              },
+              {
+                "id": "pc3",
+                "kind": "pc",
+                "label": "PC3",
+                "x": 0.8,
+                "y": 0.85
+              }
+            ],
+            "links": [
+              {
+                "id": "l1",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/1"
+                },
+                "b": {
+                  "deviceId": "pc1",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l2",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/2"
+                },
+                "b": {
+                  "deviceId": "pc2",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l3",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/3"
+                },
+                "b": {
+                  "deviceId": "pc3",
+                  "port": "eth0"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "g1",
+              "label": "SW1: المنفذ ⁦f0/1⁩ (PC1) في VLAN 10",
+              "weight": 1,
+              "kind": "switch.accessVlan",
+              "deviceId": "sw1",
+              "interface": "f0/1",
+              "value": 10
+            },
+            {
+              "id": "g2",
+              "label": "SW1: المنفذ ⁦f0/2⁩ (PC2) في VLAN 10",
+              "weight": 1,
+              "kind": "switch.accessVlan",
+              "deviceId": "sw1",
+              "interface": "f0/2",
+              "value": 10
+            },
+            {
+              "id": "g3",
+              "label": "SW1: المنفذ ⁦f0/3⁩ (PC3) في VLAN 20",
+              "weight": 1,
+              "kind": "switch.accessVlan",
+              "deviceId": "sw1",
+              "interface": "f0/3",
+              "value": 20
+            },
+            {
+              "id": "g4",
+              "label": "PC1 يصل إلى PC2 — كلاهما في VLAN 10",
+              "weight": 1,
+              "kind": "reachability",
+              "source": "pc1",
+              "destination": "pc2",
+              "value": true
+            },
+            {
+              "id": "g5",
+              "label": "PC1 لا يصل إلى PC3 في VLAN 20، مع أنّهما على المفتاح نفسه وفي الشبكة نفسها",
+              "weight": 1,
+              "kind": "reachability",
+              "source": "pc1",
+              "destination": "pc3",
+              "value": false
+            }
+          ]
+        }
+      }
+    },
+    "791381b-m11-l02-p01": {
+      "moduleId": "791381b-m11",
+      "activities": {
+        "m11-l02-p01-b01": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        }
+      }
+    },
+    "791381b-m11-l02-p02": {
+      "moduleId": "791381b-m11",
+      "activities": {
+        "m11-l02-p02-b01": {
+          "kind": "shortInput",
+          "answer": "150.12.0.0",
+          "accept": [
+            "150.12.0.0/16"
+          ]
+        }
+      }
+    },
+    "791381b-m11-l02-p03": {
+      "moduleId": "791381b-m11",
+      "activities": {
+        "m11-l02-p03-b01": {
+          "kind": "matching",
+          "pairs": {
+            "l1": "r3",
+            "l2": "r2",
+            "l3": "r1"
+          }
+        }
+      }
+    },
+    "791381b-m11-l02-p04": {
+      "moduleId": "791381b-m11",
+      "activities": {
+        "m11-l02-p04-b01": {
+          "kind": "classify",
+          "assign": {
+            "i1": "g2",
+            "i2": "g1",
+            "i3": "g2",
+            "i4": "g2",
+            "i5": "g1",
+            "i6": "g1"
+          }
+        }
+      }
+    },
+    "791381b-m11-l02-p05": {
+      "moduleId": "791381b-m11",
+      "activities": {
+        "m11-l02-p05-b02": {
+          "kind": "trueFalse",
+          "answer": true
+        },
+        "m11-l02-p05-b03": {
+          "kind": "trueFalse",
+          "answer": false
+        },
+        "m11-l02-p05-b04": {
+          "kind": "trueFalse",
+          "answer": true
+        }
+      }
+    },
+    "791381b-m11-l02-p06": {
+      "moduleId": "791381b-m11",
+      "activities": {
+        "m11-l02-p06-b01": {
+          "kind": "shortInput",
+          "answer": "2001:db8::1"
+        }
+      }
+    },
+    "791381b-m11-l02-p07": {
+      "moduleId": "791381b-m11",
+      "activities": {
+        "m11-l02-p07-b01": {
+          "kind": "ordering",
+          "order": [
+            "s5",
+            "s3",
+            "s2",
+            "s1",
+            "s4"
+          ]
+        }
+      }
+    },
+    "791381b-m11-l02-p08": {
+      "moduleId": "791381b-m11",
+      "activities": {
+        "m11-l02-p08-b01": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        }
+      }
+    },
+    "791381b-m11-l02-p09": {
+      "moduleId": "791381b-m11",
+      "activities": {
+        "m11-l02-p09-b01": {
+          "kind": "wordBank",
+          "answers": {
+            "b1": "⁦ping⁩",
+            "b2": "ICMP",
+            "b3": "⁦ipconfig⁩",
+            "b4": "⁦127.0.0.1⁩"
+          }
+        }
+      }
+    },
+    "791381b-m11-l02-p10": {
+      "moduleId": "791381b-m11",
+      "activities": {
+        "m11-l02-p10-b01": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o3"
+          ]
+        }
+      }
+    },
+    "791381b-m11-l02-p11": {
+      "moduleId": "791381b-m11",
+      "activities": {
+        "m11-l02-p11-b01": {
+          "kind": "matching",
+          "pairs": {
+            "l1": "r7",
+            "l2": "r1",
+            "l3": "r6",
+            "l4": "r3",
+            "l5": "r4"
+          }
+        }
+      }
+    },
+    "791381b-m11-l02-p12": {
+      "moduleId": "791381b-m11",
+      "activities": {
+        "m11-l02-p12-b01": {
+          "kind": "shortInput",
+          "answer": "255.255.255.192"
+        }
+      }
+    },
+    "791381b-m11-l02-p13": {
+      "moduleId": "791381b-m11",
+      "activities": {
+        "m11-l02-p13-b01": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        }
+      }
+    },
+    "791381b-m11-l02-p14": {
+      "moduleId": "791381b-m11",
+      "activities": {
+        "m11-l02-p14-b01": {
+          "kind": "classify",
+          "assign": {
+            "i1": "g2",
+            "i2": "g1",
+            "i3": "g2",
+            "i4": "g2",
+            "i5": "g1",
+            "i6": "g1",
+            "i7": "g2",
+            "i8": "g1"
+          }
+        }
+      }
+    },
+    "791381b-m11-l03-p01": {
+      "moduleId": "791381b-m11",
+      "activities": {
+        "m11-l03-p01-b03": {
+          "kind": "matching",
+          "pairs": {
+            "l1": "r1",
+            "l2": "r2",
+            "l3": "r5"
+          }
+        }
+      }
+    },
+    "791381b-m11-l03-p02": {
+      "moduleId": "791381b-m11",
+      "activities": {
+        "m11-l03-p02-b01": {
+          "kind": "ordering",
+          "order": [
+            "s3",
+            "s1",
+            "s5",
+            "s4",
+            "s2"
+          ]
+        }
+      }
+    },
+    "791381b-m11-l03-p03": {
+      "moduleId": "791381b-m11",
+      "activities": {
+        "m11-l03-p03-b01": {
+          "kind": "matching",
+          "pairs": {
+            "l1": "r1",
+            "l2": "r3",
+            "l3": "r5",
+            "l4": "r4"
+          }
+        }
+      }
+    },
+    "791381b-m11-l03-p04": {
+      "moduleId": "791381b-m11",
+      "activities": {
+        "m11-l03-p04-b01": {
+          "kind": "shortInput",
+          "answer": "192.168.20.0 255.255.255.0 10.0.0.2",
+          "accept": [
+            "ip route 192.168.20.0 255.255.255.0 10.0.0.2"
+          ]
+        }
+      }
+    },
+    "791381b-m11-l03-p05": {
+      "moduleId": "791381b-m11",
+      "activities": {
+        "m11-l03-p05-b01": {
+          "kind": "wordBank",
+          "answers": {
+            "b1": "Link-State",
+            "b2": "الكلفة (Cost)",
+            "b3": "Distance-Vector",
+            "b4": "عدد القفزات (Hops)",
+            "b5": "الـ wildcard"
+          }
+        }
+      }
+    },
+    "791381b-m11-l03-p06": {
+      "moduleId": "791381b-m11",
+      "activities": {
+        "m11-l03-p06-b02": {
+          "kind": "trueFalse",
+          "answer": true
+        },
+        "m11-l03-p06-b03": {
+          "kind": "trueFalse",
+          "answer": true
+        },
+        "m11-l03-p06-b04": {
+          "kind": "trueFalse",
+          "answer": false
+        }
+      }
+    },
+    "791381b-m11-l03-p07": {
+      "moduleId": "791381b-m11",
+      "activities": {
+        "m11-l03-p07-b01": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        }
+      }
+    },
+    "791381b-m11-l03-p08": {
+      "moduleId": "791381b-m11",
+      "activities": {
+        "m11-l03-p08-b01": {
+          "kind": "multipleChoice",
+          "correct": [
+            "o2"
+          ]
+        },
+        "m11-l03-p08-b02": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "router",
+              "pc"
+            ],
+            "lab": true
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "r1",
+                "kind": "router",
+                "label": "R1",
+                "x": 0.3,
+                "y": 0.2
+              },
+              {
+                "id": "r2",
+                "kind": "router",
+                "label": "R2",
+                "x": 0.7,
+                "y": 0.2
+              },
+              {
+                "id": "pc1",
+                "kind": "pc",
+                "label": "PC1",
+                "x": 0.3,
+                "y": 0.85
+              },
+              {
+                "id": "pc2",
+                "kind": "pc",
+                "label": "PC2",
+                "x": 0.7,
+                "y": 0.85
+              }
+            ],
+            "links": [
+              {
+                "id": "l1",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "s0/0/0"
+                },
+                "b": {
+                  "deviceId": "r2",
+                  "port": "s0/0/0"
+                }
+              },
+              {
+                "id": "l2",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "pc1",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l3",
+                "a": {
+                  "deviceId": "r2",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "pc2",
+                  "port": "eth0"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "g1",
+              "label": "R1 وR2 موصولان بالخطّ التسلسلي",
+              "kind": "build.link",
+              "a": "r1",
+              "b": "r2"
+            },
+            {
+              "id": "g2",
+              "label": "R1 يعرف شبكة PC2 ⁦172.16.2.0/24⁩ بمسار ثابت (S) عن طريق R2",
+              "kind": "lab.route",
+              "deviceId": "r1",
+              "network": "172.16.2.0/24",
+              "code": "S",
+              "via": "10.10.10.2"
+            },
+            {
+              "id": "g3",
+              "label": "R2 يعرف شبكة PC1 ⁦172.16.1.0/24⁩ بمسار ثابت (S) عن طريق R1",
+              "kind": "lab.route",
+              "deviceId": "r2",
+              "network": "172.16.1.0/24",
+              "code": "S",
+              "via": "10.10.10.1"
+            },
+            {
+              "id": "g4",
+              "label": "PC1 يصل إلى PC2 (⁦172.16.2.10⁩)",
+              "kind": "lab.reach",
+              "source": "pc1",
+              "destination": "172.16.2.10",
+              "value": true
+            }
+          ]
+        }
+      }
     }
   }
 }

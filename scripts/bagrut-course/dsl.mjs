@@ -90,6 +90,98 @@ export const TEACHER_TOO = (block, md, to) => ({ ...block, _teacher: TEACHER(md,
 /** A note of the solver beside the exam (never the exam's words): a «tip» callout. */
 export const NOTE = (title, md) => enr({ type: "callout", kind: "tip", title: plain(title), spans: spans(md) });
 
+// ── BGB-P1 (docs/enterprise-bagrut-exam-books.md §15): the STRUCTURED kinds of the practice exams ───────────────────────────
+// The platform's structured kinds (791381s Phase 3: wordBank, matching, ordering, classify), in REVEAL mode like every answer of the
+// book: the student answers every part, «تحقّق», each part turns green or red, and the right answer of every wrong part and the worked
+// solution show at once. Nothing of the key reaches the browser before the answer (the server holds it, learning-check.js revealOf).
+// The order the parts are SHOWN in is a fixed shuffle of the authored order (seeded by the prompt), so a re-run of the generator never
+// moves anything, and the authored order — the answer order — is never the one shown.
+/** The stem of a PRACTICE exam's question (the solver's words, never the exam's): a paragraph, origin "teacher-enrichment". */
+export const ASK = md => enr({ type: "text", spans: spans(md) });
+function seededOrder(seedText, n) {
+  let h = 2166136261;
+  for (const ch of seedText) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; }
+  const next = () => { h = (h + 0x6d2b79f5) >>> 0; let t = h; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const idx = [...Array(n).keys()];
+  for (let i = n - 1; i > 0; i--) { const j = Math.floor(next() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  // never the authored order itself (an ordering shown in its answer order, a bank or a list that gives its key away by its order)
+  if (n > 1 && idx.every((v, i) => v === i)) idx.push(idx.shift());
+  return idx;
+}
+/** A fixed shuffle that also passes `ok` (the first of the seeds prompt, prompt#1, prompt#2 … whose order does): an order shown to the
+ *  student should not hint at the key — an ordering with most steps already in place, a sorting whose items are shown group by group. */
+function shownOrder(seedText, n, ok = () => true) {
+  for (let k = 0; k < 50; k++) { const o = seededOrder(k ? seedText + "#" + k : seedText, n); if (ok(o)) return o; }
+  throw new Error("BGB-P1: no shuffle passes for " + seedText);
+}
+const unique = (xs, what, prompt) => { if (new Set(xs).size !== xs.length) throw new Error("BGB-P1: " + what + " repeats a text: " + prompt); };
+
+/**
+ * «اختر من المخزن» — a passage with blanks, filled from a bank of words: `text` marks each blank as [[word]] (the right word), `extra`
+ * are the bank's distractors. Every word of the bank is used at most once, so a word is the answer of one blank only.
+ */
+export const BANK = (prompt, text, extra, why) => {
+  const segments = [], answers = {}, words = [];
+  let at = 0, m;
+  const re = /\[\[([^\]]+)\]\]/g;
+  while ((m = re.exec(text))) {
+    if (m.index > at) segments.push(plain(text.slice(at, m.index)));
+    const id = "b" + (words.length + 1), word = plain(m[1]);
+    segments.push({ blank: id });
+    answers[id] = word; words.push(word);
+    at = m.index + m[0].length;
+  }
+  if (at < text.length) segments.push(plain(text.slice(at)));
+  if (!words.length) throw new Error("BGB-P1: BANK needs at least one [[blank]]: " + prompt);
+  const all = [...words, ...extra.map(plain)];
+  unique(all, "BANK's bank", prompt);
+  const bank = seededOrder(prompt, all.length).map(i => all[i]);
+  return enr({ type: "practice", reveal: true, question: { kind: "wordBank", prompt: plain(prompt), segments, bank, answers, feedback: { explanation: solution(why) } } });
+};
+/**
+ * «اختر من القائمة المنسدلة» — every item on the right gets a drop-down list of the answers (the Reader's matching surface: one native
+ * <select> per row). `pairs` [item, its answer] in any order; `extra` more answers that fit no item. One answer per item, one item per
+ * answer.
+ */
+export const DROPDOWNS = (prompt, pairs, extra, why) => {
+  if (pairs.length < 2) throw new Error("BGB-P1: DROPDOWNS needs at least two rows: " + prompt);
+  const left = pairs.map(([l], i) => ({ id: "l" + (i + 1), text: plain(l) }));
+  const answersText = [...pairs.map(([, r]) => r), ...extra].map(plain);
+  unique(left.map(x => x.text), "DROPDOWNS' rows", prompt); unique(answersText, "DROPDOWNS' answers", prompt);
+  // the ids follow the SHOWN order (r1 is the first answer in the list), so an id never tells which row an answer belongs to
+  const shown = seededOrder(prompt, answersText.length);
+  const right = shown.map((a, k) => ({ id: "r" + (k + 1), text: answersText[a] }));
+  const keyPairs = Object.fromEntries(left.map((l, i) => [l.id, "r" + (shown.indexOf(i) + 1)]));
+  return enr({ type: "practice", reveal: true, question: { kind: "matching", prompt: plain(prompt), left, right, pairs: keyPairs, feedback: { explanation: solution(why) } } });
+};
+/** «رتّب» — `steps` in the RIGHT order (at least three); the student sees them in a fixed shuffle and moves them with ▲ / ▼. */
+export const ORDER = (prompt, steps, why) => {
+  if (steps.length < 3) throw new Error("BGB-P1: ORDER needs at least three steps: " + prompt);
+  const texts = steps.map(plain);
+  unique(texts, "ORDER's steps", prompt);
+  // the ids follow the SHOWN order (s1 is the first step shown), so the ids never spell the right order
+  // at most one step already in its place
+  const shown = shownOrder(prompt, texts.length, o => o.filter((a, k) => a === k).length <= 1);
+  const items = shown.map((a, k) => ({ id: "s" + (k + 1), text: texts[a] }));
+  const order = texts.map((_, a) => "s" + (shown.indexOf(a) + 1));
+  return enr({ type: "practice", reveal: true, question: { kind: "ordering", prompt: plain(prompt), items, order, feedback: { explanation: solution(why) } } });
+};
+/** «صنّف» — `groups` (at least two names) and `items` [text, the index of its group]; every item is sorted into one group. */
+export const SORT = (prompt, groups, items, why) => {
+  if (groups.length < 2 || items.length < 2) throw new Error("BGB-P1: SORT needs two groups and two items: " + prompt);
+  for (const [t, g] of items) if (!Number.isInteger(g) || g < 0 || g >= groups.length) throw new Error("BGB-P1: SORT item without its group: " + t);
+  const gs = groups.map((g, i) => ({ id: "g" + (i + 1), text: plain(g) }));
+  const texts = items.map(([t]) => plain(t));
+  unique(gs.map(x => x.text), "SORT's groups", prompt); unique(texts, "SORT's items", prompt);
+  // the ids follow the SHOWN order (i1 is the first item shown), so they never group the items as the key does
+  // never shown group by group (every item of a group next to the others of its group)
+  const grouped = o => o.every((a, k) => k === 0 || items[a][1] === items[o[k - 1]][1] || !o.slice(0, k - 1).some(b => items[b][1] === items[a][1]));
+  const shown = shownOrder(prompt, texts.length, o => !grouped(o));
+  const its = shown.map((a, k) => ({ id: "i" + (k + 1), text: texts[a] }));
+  const assign = Object.fromEntries(shown.map((a, k) => ["i" + (k + 1), "g" + (items[a][1] + 1)]));
+  return enr({ type: "practice", reveal: true, question: { kind: "classify", prompt: plain(prompt), groups: gs, items: its, assign, feedback: { explanation: solution(why) } } });
+};
+
 // ── BGB-C1: the programming books (899371b) ─────────────────────────────────────────────────────────────────────────────
 // A C# block of the course is a program panel in the Reader (highlighting, line numbers, «نسخ الكود») and, while the book's tool bar
 // offers the C# editor that runs, «افتح في محرر C#» — the student tries the program in the editor on the same page.
@@ -150,3 +242,13 @@ export const TRACE = (machine, { words, title, description, layout, lang, langMa
 // ── structure ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 /** One page = one question (or one item «بند» of a question). `pdf`: the page of the exam PDF that prints it. */
 export const Q = (title, pdf, blocks, opts = {}) => ({ title, pdf, blocks, ...opts });
+/**
+ * BGB-P1 — one page of a PRACTICE exam: a question of the bank (an exam of this book) asked again, often in another form. `from` is
+ * that exam (its module, imported) and `item` the question it builds on («السؤال 19»): the page is sourced to that exam's PDF page `pdf`,
+ * and its source note names both, so every practice question can be traced to the Bagrut question it comes from.
+ */
+export const PQ = (title, from, item, pdf, blocks) => {
+  if (!from?.title || !from?.pdf) throw new Error("BGB-P1: a practice question names the exam it comes from: " + title);
+  if (typeof item !== "string" || !item.trim()) throw new Error("BGB-P1: a practice question names the question it builds on: " + title);
+  return Q(title, pdf, blocks, { from: from.title + "، " + item });
+};

@@ -52,7 +52,9 @@ describe("every authored «ابنِ الشبكة» exercise is valid and proven 
       "m01-l03-p12-b07", "m01-l03-p15-b06", "m01-l03-p17-b10", "m04-l04-p01-b07", "m04-l04-p02-b03", "m04-l04-p06-b08", "m04-l04-p08-b14",
       "m05-l04-p03-b12", "m05-l04-p04-b14", "m05-l04-p06-b07", "m06-l03-p11-b07", "m06-l03-p22-b04", "m06-l03-p24-b05", "m06-l04-p01-b06",
       "m07-l04-p01-b04", "m07-l04-p03-b04", "m07-l04-p04-b07", "m07-l04-p06-b04", "m08-l03-p08-b06", "m08-l04-p01-b08", "m08-l04-p02-b05",
-      "m08-l04-p04-b05", "m09-l03-p16-b04", "m09-l03-p19-b04", "m09-l04-p01-b08", "m09-l04-p03-b05", "m09-l04-p04-b07"]);
+      "m08-l04-p04-b05", "m09-l03-p16-b04", "m09-l03-p19-b04", "m09-l04-p01-b08", "m09-l04-p03-b05", "m09-l04-p04-b07",
+      // BGB-P1 (docs/enterprise-bagrut-exam-books.md §15): one in each practice exam of the bank
+      "m10-l03-p07-b02", "m11-l03-p08-b02"]);
     for (const b of builds) {
       expect(checkActivityOf(b), b.id).not.toBeNull();
       expect(studyActivityOf(b), b.id).not.toBeNull();
