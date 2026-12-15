@@ -41,16 +41,16 @@ const wrongFor = activityId => {
 const doc = ctx => ctx.getJson(studyDocName("u1"));
 
 describe("the generated indexes (owner decisions 2026-12-14)", () => {
-  it("the 34 exercises wait for nothing and are study activities; the served bodies carry no wait", () => {
+  it("the 36 exercises (34 in the exams + one in each practice exam, BGB-P1) wait for nothing and are study activities; the served bodies carry no wait", () => {
     const builds = Object.entries(CHECKS.pages).flatMap(([p, page]) => Object.entries(page.activities).map(([id, a]) => ({ p, id, a }))).filter(x => x.a.key.kind === "network-build");
-    expect(builds).toHaveLength(34);
+    expect(builds).toHaveLength(36);
     for (const { p, id, a } of builds) {
       expect(a.afterQuestions, id).toBeUndefined();
       expect(a.afterPages, id).toBeUndefined();
       expect(a.study, id).toBe(true);
       expect(STUDY.pages[p]?.activities[id], id + " is in the study index").toBeDefined();
     }
-    for (const n of ["01", "02", "03", "04", "05", "06", "07", "08", "09"]) {
+    for (const n of ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11"]) {
       const text = readFileSync(new URL(`../src/data/learning-content/791381b/791381b-m${n}.json`, import.meta.url), "utf8");
       expect(text, n).not.toMatch(/afterQuestions|afterPages|studyEligible/);
     }
