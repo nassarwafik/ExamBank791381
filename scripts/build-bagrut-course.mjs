@@ -101,17 +101,65 @@ export function buildCourse({ COURSE, UNITS }) {
             }
             return clean({ id, ...b });
           }).filter(b => b !== null);
+          // BGB-P1 — a page of a practice exam names the Bagrut question it builds on (`from`), and the practice exam it belongs to
+          const note = p.from !== undefined ? plain(p.from) + " — " + plain(u.title) : plain(u.title);
           return {
             id: COURSE.id + "-" + pid, title: plain(p.title), order: pi + 1,
-            source: { kind: "book", sourceId: COURSE.id, pdfPageStart: p.pdf, sourceNote: COURSE.sourceNote + " — " + plain(u.title) },
+            source: { kind: "book", sourceId: COURSE.id, pdfPageStart: p.pdf, sourceNote: COURSE.sourceNote + " — " + note },
             blocks,
           };
         }),
       };
     });
+    if (COURSE.examMap) addExamMap(lessons);
     modules.push({ id: COURSE.id + "-" + mid, title: plain(u.title), ...(u.short ? { shortTitle: plain(u.short) } : {}), ...(u.description ? { description: plain(u.description) } : {}), order: ui + 1, lessons });
   });
   return { modules, figures };
+}
+
+// ── BGB-P1 (docs/enterprise-bagrut-exam-books.md §15) — «ما في هذا الامتحان» and «خريطة الأسئلة» ──────────────────────────────
+// For a course that asks for it (`COURSE.examMap`), the exam's first page («عن الامتحان») ends with what is in the exam — how many
+// answers of each kind, how many lab exercises — and a map of its question pages: the question, its topic (the page title after « — »),
+// and how it is answered. Both are DERIVED from the pages themselves (never written by hand, so they cannot drift), added after the
+// page's own blocks (no block id moves), and carry no answer: only the kinds of the questions.
+const KIND_NAMES = {
+  multipleChoice: "اختيار من متعدد", trueFalse: "صح / خطأ", shortInput: "إجابة مكتوبة", wordBank: "اختيار من مخزن",
+  matching: "قوائم منسدلة", ordering: "ترتيب", classify: "تصنيف", lab: "مختبر الشبكات",
+};
+const kindsOf = blocks => {
+  const counts = new Map();
+  for (const b of blocks) {
+    const k = b.type === "practice" ? b.question.kind : b.type === "simulation" && b.simulationType === "network-build" ? "lab" : null;
+    if (k) counts.set(k, (counts.get(k) ?? 0) + 1);
+  }
+  return counts;
+};
+const kindsText = counts => [...counts].map(([k, n]) => KIND_NAMES[k] + (n > 1 ? " (" + n + ")" : "")).join(" · ");
+function addExamMap(lessons) {
+  if (lessons[0]?.title !== "عن الامتحان") throw new Error("an exam map goes on the page «عن الامتحان», the exam's first lesson");
+  const about = lessons[0].pages[0];
+  const pages = lessons.slice(1).flatMap(l => l.pages);
+  const total = new Map();
+  for (const p of pages) for (const [k, n] of kindsOf(p.blocks)) total.set(k, (total.get(k) ?? 0) + n);
+  const answers = [...total].filter(([k]) => k !== "lab").reduce((s, [, n]) => s + n, 0);
+  const parts = [...total].filter(([k]) => k !== "lab").map(([k, n]) => KIND_NAMES[k] + ": " + n);
+  const labs = total.get("lab") ?? 0;
+  // after the page's last block number (a dropped teacher note keeps its number, so the count of blocks may be lower)
+  const at = Math.max(0, ...about.blocks.map(b => Number(b.id.slice(b.id.lastIndexOf("-b") + 2))));
+  const id = n => about.id.slice(about.id.indexOf("-") + 1) + "-b" + pad(at + n);
+  about.blocks.push(
+    { id: id(1), type: "callout", origin: "teacher-enrichment", kind: "summary", title: "ما في هذا الامتحان", spans: [
+      { text: "في هذا الامتحان " }, { text: pages.length + " صفحة أسئلة و" + answers + " إجابة تُفحص فورًا", style: "strong" },
+      { text: " — " + parts.join("، ") + (labs ? "؛ و" + (labs === 1 ? "تمرين واحد" : labs === 2 ? "تمرينان" : labs + (labs <= 10 ? " تمارين" : " تمرينًا")) + " في مختبر الشبكات" : "") + ". " },
+      { text: "في «خريطة الأسئلة» تحت هذا الصندوق تجد موضوع كل سؤال وطريقة الإجابة عنه؛ اختر موضوعًا تريد التدرّب عليه، وافتحه من فهرس الامتحان." },
+    ] },
+    { id: id(2), type: "table", origin: "teacher-enrichment", caption: "خريطة الأسئلة", headers: ["السؤال", "الموضوع", "طريقة الإجابة"],
+      rows: pages.map(p => {
+        const cut = p.title.indexOf(" — ");
+        const counts = kindsOf(p.blocks);
+        return [cut < 0 ? p.title : p.title.slice(0, cut), cut < 0 ? "—" : p.title.slice(cut + 3), counts.size ? kindsText(counts) : "تعليمات"];
+      }) },
+  );
 }
 
 const HEADER = (COURSE, what) => `// Learning Materials — «${COURSE.title}» (course ${COURSE.id}), ${what}.

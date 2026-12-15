@@ -24,12 +24,15 @@ import * as apiRegistry from "../../../../api/src/lib/learning-materials-registr
 // @ts-expect-error — plain ESM authoring tool; untyped on purpose.
 import { render } from "../../../../scripts/build-bagrut-course.mjs";
 // @ts-expect-error — plain ESM authoring data; untyped on purpose.
-import { LAB_PROOFS } from "../../../../scripts/bagrut-course/791381b/index.mjs";
+import { LAB_PROOFS, UNITS } from "../../../../scripts/bagrut-course/791381b/index.mjs";
 import type { NetworkBuildConfig, SimulationBlock } from "../types";
 import { networkBuildKey, type StudyActivityKey } from "../../study/eligibility";
 import { judgeNetworkBuild } from "../../lab/networkBuildJudge";
+import { courseThemeId, pageThemeFor } from "../../themes/courseTheme";
 
 const CID = "791381b";
+/** BGB-P1 (§15): the two practice exams built from the bank of the nine Bagrut exams. */
+const PRACTICE_EXAMS = ["m10", "m11"];
 const server = apiRegistry as unknown as { listLearningModules: (c: string) => { moduleId: string; title: string; order: number }[] };
 const root = (rel: string) => fileURLToPath(new URL("../../../../" + rel, import.meta.url));
 async function loadAll(): Promise<ContentModule[]> {
@@ -88,8 +91,12 @@ describe("791381b — the bodies", () => {
     for (const p of pagesOf(mods)) {
       expect(p.source.sourceId, p.id).toBe(CID);
       expect(p.source.pdfPageStart, p.id).toBeGreaterThan(0);
+      const practiceExam = PRACTICE_EXAMS.some(m => p.id.startsWith(CID + "-" + m + "-"));
       for (const b of p.blocks) {
         if (b.type === "practice" || b.type === "callout" || b.type === "simulation") expect(b.origin, b.id).toBe("teacher-enrichment");   // BGB3: «جرّب في المختبر»
+        // BGB-P1 (§15): the question map the generator adds to «عن الامتحان», and the stem of a practice exam's question, are the solver's
+        else if (b.type === "table" && b.caption === "خريطة الأسئلة") expect(b.origin, b.id).toBe("teacher-enrichment");
+        else if (b.type === "text" && practiceExam) expect(b.origin, b.id).toBe("teacher-enrichment");
         else expect(b.origin, b.id).toBe("book");
       }
     }
@@ -100,6 +107,13 @@ describe("791381b — the bodies", () => {
       expect(b.question.feedback?.explanation?.trim(), b.id).toBeTruthy();
       if (b.question.kind === "multipleChoice") expect(b.question.options.filter(o => o.correct === true).length, b.id).toBe(1);
       if (b.question.kind === "shortInput") expect(b.question.answer?.trim(), b.id).toBeTruthy();
+    }
+  });
+  it("BGB-P1: the exam books keep the questions of their PDFs; only the two practice exams hold the solver's own stems", async () => {
+    for (const mod of await loadAll()) {
+      const own = pagesOf([mod]).flatMap(p => p.blocks).filter(b => b.type === "text" && b.origin === "teacher-enrichment");
+      if (PRACTICE_EXAMS.some(m => mod.id === CID + "-" + m)) expect(own.length, mod.id).toBeGreaterThan(0);
+      else expect(own, mod.id).toEqual([]);
     }
   });
   it("summer 2024: questions 1–25 and the sixteen items of question 26 — never question 27 («التطبيقات الغرافية»)", async () => {
@@ -117,8 +131,10 @@ describe("791381b — the bodies", () => {
     ["m03", "بجروت صيف 2026", "b1", 24], ["m02", "بجروت صيف 2025", "b1", 22], ["m01", "بجروت صيف 2024", "b1", 25],
     ["m04", "بجروت صيف 2023", "b2", 32], ["m05", "بجروت صيف موعد خاص 2022", "b2", 32],
     ["m06", "بجروت صيف 2021", "b3", 7], ["m07", "بجروت صيف 2021 — موعد العاجزين", "b3", 7], ["m08", "بجروت صيف 2020", "b3", 7], ["m09", "بجروت صيف 2019", "b3", 7],
+    // BGB-P1 (§15): the two practice exams from the bank, after the nine Bagrut exams
+    ["m10", "امتحان تدريبي 1 — من مخزن الأسئلة", "b4", 21], ["m11", "امتحان تدريبي 2 — من مخزن الأسئلة", "b4", 22],
   ];
-  it("BGB2: nine exams, newest first, each in the batch of its structure, with every question of the exam", async () => {
+  it("BGB2: nine exams, newest first, each in the batch of its structure, with every question of the exam (BGB-P1: then the two practice exams)", async () => {
     expect(manifest.modules.map(m => m.id)).toEqual(EXAMS.map(([m]) => CID + "-" + m));
     expect(manifest.modules.map(m => m.title)).toEqual(EXAMS.map(([, t]) => t));
     for (const [m, , batch] of EXAMS) expect(manifest.batches!.find(b => b.moduleIds.includes(CID + "-" + m))?.id, m).toBe(batch);
@@ -148,7 +164,7 @@ describe("791381b — the bodies", () => {
 type Build = SimulationBlock & { config: NetworkBuildConfig };
 const buildsOf = (mods: ContentModule[]) => pagesOf(mods).flatMap(p => p.blocks.filter((b): b is Build => b.type === "simulation" && b.simulationType === "network-build").map(b => ({ page: p, b })));
 describe("791381b — BGB3: «جرّب في المختبر»", () => {
-  it("the 34 exercises of the nine exams, by question page", async () => {
+  it("the 34 exercises of the nine exams, by question page (BGB-P1: and the practice exams' — four in each)", async () => {
     expect(buildsOf(await loadAll()).map(({ page, b }) => page.id.slice(CID.length + 1) + " " + page.title + " → " + b.title)).toEqual([
       "m03-l03-p08 السؤال 25 ز — تعريف DHCP في الراوتر R0 → جرّب في المختبر: DHCP في الراوتر R0",
       "m03-l03-p11 السؤال 25 ي — OSPF وتوجيه ثابت في R3 → جرّب في المختبر: OSPF وتوجيه ثابت في R3",
@@ -184,6 +200,14 @@ describe("791381b — BGB3: «جرّب في المختبر»", () => {
       "m09-l04-p01 السؤال 7 أ — تعريف المفتاح خادم VTP → جرّب في المختبر: المفتاح الرئيسي خادم VTP",
       "m09-l04-p03 السؤال 7 ج — تعريف DOT1Q لـ VLAN12 → جرّب في المختبر: المنفذ الفرعي لـ VLAN12 في الراوتر SCHOOL",
       "m09-l04-p04 السؤال 7 د — خادم DHCP لشبكة Teachers → جرّب في المختبر: خادم DHCP لشبكة Teachers",
+      "m10-l02-p07 السؤال 7 — مراحل DHCP → جرّب في المختبر: الراوتر خادم DHCP",
+      "m10-l03-p02 السؤال 16 — تعريف VLAN في المفتاح → جرّب في المختبر: VLAN 10 وVLAN 20 تعبران بين مفتاحين",
+      "m10-l03-p03 السؤال 17 — تعريف منفذ الراوتر خطوة بخطوة → جرّب في المختبر: منفذ ثانٍ في الراوتر",
+      "m10-l03-p07 السؤال 21 — VLAN في مفتاح واحد → جرّب في المختبر: VLAN 10 وVLAN 20 في مفتاح واحد",
+      "m11-l03-p01 السؤال 15 — إعدادات الحاسوب PC3 → جرّب في المختبر: إعدادات حاسوب في شبكة خلف راوتر",
+      "m11-l03-p05 السؤال 19 — OSPF وRIP → جرّب في المختبر: OSPF بين راوترين",
+      "m11-l03-p06 السؤال 20 — قوائم الوصول ACL → جرّب في المختبر: قائمة وصول معياريّة تمنع حاسوبًا واحدًا",
+      "m11-l03-p08 السؤال 22 — متى نستعمل التوجيه الثابت → جرّب في المختبر: توجيه ثابت بين راوترين",
     ]);
   });
   it("each one comes after the question's own answer, has a unique title and a goal for every check", async () => {
@@ -330,6 +354,7 @@ describe("791381b — BGB3: «جرّب في المختبر»", () => {
       "m05-l04-p03-b12", "m05-l04-p04-b14", "m05-l04-p06-b07", "m06-l03-p11-b07", "m06-l03-p22-b04", "m06-l03-p24-b05", "m06-l04-p01-b06",
       "m07-l04-p01-b04", "m07-l04-p03-b04", "m07-l04-p04-b07", "m07-l04-p06-b04", "m08-l03-p08-b06", "m08-l04-p01-b08", "m08-l04-p02-b05",
       "m08-l04-p04-b05", "m09-l03-p16-b04", "m09-l03-p19-b04", "m09-l04-p01-b08", "m09-l04-p03-b05", "m09-l04-p04-b07",
+      "m10-l02-p07-b02", "m10-l03-p02-b02", "m10-l03-p03-b02", "m10-l03-p07-b02", "m11-l03-p01-b04", "m11-l03-p05-b02", "m11-l03-p06-b05", "m11-l03-p08-b02",
     ]);
   });
   it("every near-miss network misses exactly the goals it should (the real judge)", async () => {
@@ -352,7 +377,7 @@ describe("791381b — BGB3: «جرّب في المختبر»", () => {
   });
   it("the served goal ids are opaque: g1 … gN in order, never a word that could spell a verdict (review RF4)", async () => {
     const all = buildsOf(await loadAll());
-    expect(all.length).toBe(34);
+    expect(all.length).toBe(42);   // BGB-P1: 34 + four in each practice exam
     for (const { b } of all) {
       const goals = (b.config as { task: { goals: { id: string }[] } }).task.goals;
       expect(goals.map(g => g.id), b.title as string).toEqual(goals.map((_, i) => "g" + (i + 1)));
@@ -398,5 +423,119 @@ describe("791381b — the drawings", () => {
     }
     expect([...used].sort()).toEqual([...files].sort());
     for (const f of files) expect(statSync(dir + "/" + f).size, f).toBeLessThanOrEqual(150 * 1024);
+  });
+});
+
+// BGB-P1 (docs/enterprise-bagrut-exam-books.md §15): two practice exams from the bank, every answering form of the platform; the exam
+// map on every exam's first page; the book skin.
+type Served = { id: string; title: string; source: { sourceNote?: string; pdfPageStart: number }; blocks: (Record<string, unknown> & { id: string; type: string; question?: Record<string, unknown> & { kind: string } })[] };
+const servedPages = (mid: string) => (JSON.parse(readFileSync(root(`api/src/data/learning-content/${CID}/${CID}-${mid}.json`), "utf8")) as { lessons: { title: string; pages: Served[] }[] }).lessons;
+type Key = { kind: string; order?: string[]; pairs?: Record<string, string>; assign?: Record<string, string>; answers?: Record<string, string> };
+const checkIndex = () => JSON.parse(readFileSync(root(`api/src/data/learning-check/${CID}.json`), "utf8")) as { pages: Record<string, { activities: Record<string, { key: Key; reveal?: boolean; feedback?: { explanation?: string } }> }> };
+// the simulator exercises of each practice exam, four in each: the first — DHCP, VLANs across two switches, a router port, VLANs on one
+// switch; the second — a PC's settings, OSPF, an ACL, static routing
+const LABS_IN: Record<string, number> = { m10: 4, m11: 4 };
+describe("791381b — BGB-P1: the practice exams, the exam map and the skin", () => {
+  it("every practice exam offers every answering form: multiple choice, true / false, a written answer, a word bank, drop-down lists, ordering, sorting — and the network lab", async () => {
+    for (const m of PRACTICE_EXAMS) {
+      const [mod] = (await loadAll()).filter(x => x.id === CID + "-" + m);
+      const kinds = new Set(practicesOf([mod]).map(b => b.question.kind));
+      expect([...kinds].sort(), m).toEqual(["classify", "matching", "multipleChoice", "ordering", "shortInput", "trueFalse", "wordBank"]);
+      expect(buildsOf([mod]).length, m).toBe(LABS_IN[m]);
+      for (const b of practicesOf([mod])) { expect(b.reveal, b.id).toBe(true); expect(b.question.feedback?.explanation?.trim(), b.id).toBeTruthy(); }
+    }
+  });
+  it("each practice question names the Bagrut question it builds on: that question exists in its exam, on the PDF page the practice page is sourced to", async () => {
+    const units = UNITS as { title: string; lessons: { title: string; pages: { title: string; pdf: number; from?: string }[] }[] }[];
+    const exams = units.filter(u => !u.title.startsWith("امتحان تدريبي"));
+    const mods = await loadAll();
+    let seen = 0;
+    for (const u of units.filter(x => x.title.startsWith("امتحان تدريبي"))) {
+      for (const p of u.lessons.slice(1).flatMap(l => l.pages)) {
+        const [title, item] = (p.from ?? "").split("، ");
+        const exam = exams.find(e => e.title === title);
+        expect(exam, p.title).toBeDefined();
+        const q = exam!.lessons.flatMap(l => l.pages).find(x => x.title.startsWith(item + " — "));
+        expect(q, p.title + " ← " + p.from).toBeDefined();
+        expect(q!.pdf, p.title).toBe(p.pdf);
+        const page = pagesOf(mods).find(x => x.title === p.title.replace(/`([^`]+)`/g, "\u2066$1\u2069") && x.source.sourceNote?.endsWith(p.from + " — " + u.title));
+        expect(page, p.title).toBeDefined();
+        seen++;
+      }
+    }
+    expect(seen).toBe(21 + 22);
+  });
+  it("a structured answer's ids follow the order it is SHOWN in, so no id spells the key; the shown order hints nothing", () => {
+    const check = checkIndex();
+    let n = 0;
+    for (const m of PRACTICE_EXAMS) for (const page of servedPages(m).flatMap(l => l.pages)) for (const b of page.blocks) {
+      const q = b.question;
+      if (!q || !["wordBank", "matching", "ordering", "classify"].includes(q.kind)) continue;
+      n++;
+      const a = check.pages[page.id].activities[b.id];
+      expect(a.reveal, b.id).toBe(true);
+      expect(JSON.stringify(b), b.id).not.toMatch(/"(?:order|pairs|assign|answers)"/);           // the served body carries no key
+      if (q.kind === "ordering") {
+        const items = q.items as { id: string }[];
+        expect(items.map(x => x.id), b.id).toEqual(items.map((_, i) => "s" + (i + 1)));
+        expect(a.key.order!.filter((id, i) => id === "s" + (i + 1)).length, b.id).toBeLessThanOrEqual(1);   // at most one step in its place
+      }
+      if (q.kind === "matching") {
+        const right = q.right as { id: string }[];
+        expect(right.map(x => x.id), b.id).toEqual(right.map((_, i) => "r" + (i + 1)));
+        expect(Object.entries(a.key.pairs!).every(([l, r]) => l.slice(1) === r.slice(1)), b.id).toBe(false);
+      }
+      if (q.kind === "classify") {
+        const items = q.items as { id: string }[];
+        expect(items.map(x => x.id), b.id).toEqual(items.map((_, i) => "i" + (i + 1)));
+        const groups = items.map(x => a.key.assign![x.id]);
+        const runs = groups.filter((g, i) => i === 0 || g !== groups[i - 1]).length;
+        expect(runs, b.id + " is shown group by group").toBeGreaterThan(new Set(groups).size);
+      }
+      if (q.kind === "wordBank") {
+        const blanks = (q.segments as unknown[]).filter((x): x is { blank: string } => typeof x === "object" && x !== null).map(x => x.blank);
+        expect(Object.keys(a.key.answers!).sort(), b.id).toEqual([...blanks].sort());
+        for (const w of Object.values(a.key.answers!)) expect(q.bank as string[], b.id).toContain(w);
+      }
+    }
+    expect(n).toBe(20);   // ten in each practice exam: word banks, drop-down lists, orderings, sortings
+  });
+  it("every exam's first page ends with «ما في هذا الامتحان» and «خريطة الأسئلة», derived from its pages: no answer in them, no activity", () => {
+    const KIND = { multipleChoice: "اختيار من متعدد", trueFalse: "صح / خطأ", shortInput: "إجابة مكتوبة", wordBank: "اختيار من مخزن", matching: "قوائم منسدلة", ordering: "ترتيب", classify: "تصنيف" } as Record<string, string>;
+    const check = checkIndex();
+    for (const m of manifest.modules) {
+      const lessons = servedPages(m.id.slice(CID.length + 1));
+      expect(lessons[0].title, m.id).toBe("عن الامتحان");
+      const about = lessons[0].pages[0];
+      const [summary, map] = about.blocks.slice(-2) as unknown as [{ type: string; title: string; spans: { text: string }[] }, { type: string; caption: string; rows: string[][]; headers: string[] }];
+      expect(summary.type, m.id).toBe("callout");
+      expect(summary.title, m.id).toBe("ما في هذا الامتحان");
+      expect(map.type, m.id).toBe("table");
+      expect(map.headers, m.id).toEqual(["السؤال", "الموضوع", "طريقة الإجابة"]);
+      const pages = lessons.slice(1).flatMap(l => l.pages);
+      expect(map.rows.map(r => r[0] + (r[1] === "—" ? "" : " — " + r[1])), m.id).toEqual(pages.map(p => p.title));
+      let answers = 0;
+      pages.forEach((p, i) => {
+        const kinds = p.blocks.filter(b => b.question).map(b => KIND[b.question!.kind]);
+        answers += kinds.length;
+        const lab = p.blocks.some(b => b.simulationType === "network-build");
+        for (const k of new Set(kinds)) expect(map.rows[i][2], p.id).toContain(k);
+        expect(map.rows[i][2].includes("مختبر الشبكات"), p.id).toBe(lab);
+        if (!kinds.length && !lab) expect(map.rows[i][2], p.id).toBe("تعليمات");
+      });
+      expect(summary.spans.map(x => x.text).join(""), m.id).toContain(pages.length + " صفحة أسئلة و" + answers + " إجابة تُفحص فورًا");
+      // the map is the last two blocks, numbered after the page's own: no block id of the page moved, and they are no activity
+      const nums = about.blocks.map(b => Number(b.id.slice(b.id.lastIndexOf("-b") + 2)));
+      expect(nums, m.id).toEqual([...nums].sort((a, b) => a - b));
+      for (const b of about.blocks.slice(-2)) expect(check.pages[about.id]?.activities?.[b.id], b.id).toBeUndefined();
+    }
+  });
+  it("wears the «booklet» skin: a colour per exam structure, the practice exams their own", () => {
+    expect(courseThemeId(CID)).toBe("booklet");
+    const tone = (m: string) => pageThemeFor(CID, manifest, CID + "-" + m)?.tone;
+    expect(["m03", "m02", "m01"].map(tone)).toEqual(["b1", "b1", "b1"]);
+    expect(["m04", "m05"].map(tone)).toEqual(["b2", "b2"]);
+    expect(["m06", "m07", "m08", "m09"].map(tone)).toEqual(["b3", "b3", "b3", "b3"]);
+    expect(PRACTICE_EXAMS.map(tone)).toEqual(["b4", "b4"]);
   });
 });
