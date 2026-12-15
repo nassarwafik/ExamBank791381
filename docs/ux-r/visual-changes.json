@@ -2100,6 +2100,11 @@
       "page": "learning-search",
       "viewport": "all",
       "reason": "BC1 (owner request 2026-12-15) — the library's book cards (under the search panel) are redesigned: each book has its own colour and a round cover with its topic icon (solutions books add their subject as a small badge), a dotted band, the details as tiles, the number of sections and a coloured «فتح الكتاب»; the cards are taller, so the page is taller. Nothing outside the cards moves."
+    },
+    {
+      "page": "learning-book",
+      "viewport": "all",
+      "reason": "BC3 (owner request 2026-12-15) — the book's home page in the library card's design: the top becomes a toned hero (the book's colour, a dotted band, a large round topic cover, the number of sections as a tag, a toned «بدء القراءة», the details as tiles) and the sections list takes the book's colour (a toned edge, toned numbers and «فتح القسم»); the page is taller. The sections, «قراءة صفوفي» and everything else keep their content and place."
     }
   ]
 }

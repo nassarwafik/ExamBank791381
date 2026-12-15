@@ -17,6 +17,7 @@ import ClassReadingPanel from "./classReading/ClassReadingPanel";
 import "./learning.css";
 import "./learning-library-premium.css";
 import "./learning-library-cards.css";
+import "./learning-course-home.css";
 import { lazyWithRetry } from "../lazyWithRetry";
 import LibrarySearch from "./search/LibrarySearch";
 import { clearLearningRoute, parseLearningRoute, writeLearningRoute, type LearningRoute } from "./learningRoute";
@@ -329,24 +330,38 @@ function CourseOverview({ course, canRead, onBack, onStartReading, onOpenSection
         <IconChevronBack size={18} className="eb-flip-rtl" />
         العودة إلى المواد التعليمية
       </button>
-      <SectionHeader
-        level={2}
-        id="eb-lm-course-title"
-        title={course.productTitle}
-        description={course.description}
-        actions={canRead ? (
-          <button type="button" className="eb-button is-primary eb-lm-read" onClick={onStartReading}>
-            <IconBook size={18} aria-hidden="true" />بدء القراءة
-          </button>
-        ) : undefined}
-      />
-      <dl className="eb-lm-meta eb-lm-meta-wide">
-        <div><dt>المادة</dt><dd>{course.subject}</dd></div>
-        <div><dt>الصفوف</dt><dd>{course.grades}</dd></div>
-        {course.author && <div><dt>المؤلّف</dt><dd>{course.author}</dd></div>}
-        <div><dt>العام الدراسي</dt><dd>{course.year}</dd></div>
-      </dl>
-      <div className="eb-lm-batches">
+      {/* BC3 — the book's identity as a toned hero in the library card's design: its tone, its round topic cover (catalog
+          `tone` / `icon` / `badgeIcon`), the number of sections, the title and «بدء القراءة», and the details as tiles. */}
+      <div className="eb-lm-book eb-lm-home-hero" data-tone={course.tone}>
+        <div className="eb-lm-book-band" aria-hidden="true" />
+        <div className="eb-lm-home-id">
+          <div className="eb-lm-cover" aria-hidden="true">
+            <CourseIcon icon={course.icon} size={52} />
+            {course.badgeIcon && <span className="eb-lm-cover-badge"><CourseIcon icon={course.badgeIcon} size={18} /></span>}
+          </div>
+          <p className="eb-lm-card-eyebrow">{arabicCount(course.overviewBatches.length, SECTIONS)}</p>
+        </div>
+        <div className="eb-lm-home-body">
+          <SectionHeader
+            level={2}
+            id="eb-lm-course-title"
+            title={course.productTitle}
+            description={course.description}
+            actions={canRead ? (
+              <button type="button" className="eb-button is-primary eb-lm-read" onClick={onStartReading}>
+                <IconBook size={18} aria-hidden="true" />بدء القراءة
+              </button>
+            ) : undefined}
+          />
+          <dl className="eb-lm-meta eb-lm-meta-wide">
+            <div><dt>المادة</dt><dd>{course.subject}</dd></div>
+            <div><dt>الصفوف</dt><dd>{course.grades}</dd></div>
+            {course.author && <div><dt>المؤلّف</dt><dd>{course.author}</dd></div>}
+            <div><dt>العام الدراسي</dt><dd>{course.year}</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div className="eb-lm-batches eb-lm-book" data-tone={course.tone}>
         {/* When the book is readable the sections are a live index: each row is one control that opens the Reader at
             that section's first canonical page. When it is not (a future, unconverted course) the legacy static
             "قريبًا" list is kept unchanged. */}
