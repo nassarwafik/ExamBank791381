@@ -4,7 +4,11 @@ import SectionHeader from "../ui/SectionHeader";
 import EmptyState from "../ui/EmptyState";
 import StatusBadge from "../ui/StatusBadge";
 import Dialog from "../ui/Dialog";
-import { IconBook, IconPlus } from "../icons";
+import { IconPlus } from "../icons";
+import { findLearningCourse } from "../learning/catalog";
+import CourseIcon from "../learning/courseIcons";
+import "../learning/learning-library-cards.css";   // BC4 — the book tones (`.eb-lm-book[data-tone]`) and the cover badge
+import "./class-learning-cards.css";
 import { classLearningMaterials, classLearningReleaseSummary } from "./classLearningMaterials";
 import { SOLUTION_RELEASE_COURSES, classReleasedModuleIds } from "./classSolutionsRelease";
 import { classBookTools, bookToolsLine } from "./classBookTools";   // Phase T11
@@ -12,6 +16,23 @@ import type { StudentToolsSpecV1 } from "../studentTools/studentToolsSpec";
 const BookToolsDialog = lazy(() => import("./BookToolsDialog"));
 import type { Classroom, ClassLearningMaterial, LearningCatalogCourse } from "./types";
 import { arabicCountParts, ADDED_MATERIALS, HIDDEN_MODULES, PUBLISHED_MODULES, type ArabicCountForms } from "../learning/arabicCount";
+
+/** BC4 — a book's look and number from the static catalog: its tone, topic icon and subject badge, and its number (BK1). */
+function bookLook(courseId: string) {
+  const book = findLearningCourse(courseId);
+  return { tone: book?.tone, icon: book?.icon, badgeIcon: book?.badgeIcon, code: book?.code ?? courseId };
+}
+
+/** BC4 — the round topic cover of a book (decorative). */
+function BookCover({ courseId, size }: { courseId: string; size: number }) {
+  const look = bookLook(courseId);
+  return (
+    <span className="eb-lm-class-cover" aria-hidden="true">
+      <CourseIcon icon={look.icon} size={size} />
+      {look.badgeIcon && <span className="eb-lm-cover-badge"><CourseIcon icon={look.badgeIcon} size={Math.round(size / 2)} /></span>}
+    </span>
+  );
+}
 
 /**
  * Class Learning Materials panel (المواد التعليمية لهذا الصف) — the teacher's PROGRESSIVE RELEASE control for the
@@ -137,12 +158,12 @@ function CourseCard({ classroom, entry, course, editable, busy, onToggleModule, 
   const released = new Set(classReleasedModuleIds(classroom, entry.courseId));
   return (
     <li className="eb-lm-class-card">
-      <article aria-labelledby={headingId}>
+      <article className="eb-lm-book" data-tone={bookLook(entry.courseId).tone} aria-labelledby={headingId}>
         <div className="eb-lm-class-card-head">
-          <span className="eb-lm-class-cover" aria-hidden="true"><IconBook size={26} /></span>
+          <BookCover courseId={entry.courseId} size={28} />
           <div className="eb-lm-class-card-text">
             <h3 id={headingId} className="eb-lm-class-card-title">{course ? course.title : "مادة تعليمية"}</h3>
-            <p className="eb-lm-class-card-meta">كتاب {entry.courseId}{course?.subject ? " · " + course.subject : ""}</p>
+            <p className="eb-lm-class-card-meta">كتاب {bookLook(entry.courseId).code}{course?.subject ? " · " + course.subject : ""}</p>
           </div>
           <StatusBadge tone={published > 0 ? "success" : "neutral"}>{published > 0 ? "يرى الطلاب " + published + " من " + modules.length : "لا شيء منشور بعد"}</StatusBadge>
         </div>
@@ -226,10 +247,10 @@ function AddCourseDialog({ open, classroom, courses, busy, onClose, onAdd }: {
           {courses.map(c => {
             const id = groupId + "-course-" + c.courseId;
             return (
-              <label key={c.courseId} htmlFor={id} className={"eb-lm-add-course" + (c.courseId === courseId ? " is-on" : "")}>
+              <label key={c.courseId} htmlFor={id} className={"eb-lm-add-course eb-lm-book" + (c.courseId === courseId ? " is-on" : "")} data-tone={bookLook(c.courseId).tone}>
                 <input id={id} type="radio" name={groupId + "-course"} value={c.courseId} checked={c.courseId === courseId} onChange={() => { setCourseId(c.courseId); setPicked([]); }} />
-                <span className="eb-lm-class-cover" aria-hidden="true"><IconBook size={22} /></span>
-                <span className="eb-lm-add-course-text"><strong>{c.title}</strong><span className="eb-muted">كتاب {c.courseId} · {c.subject}</span></span>
+                <BookCover courseId={c.courseId} size={22} />
+                <span className="eb-lm-add-course-text"><strong>{c.title}</strong><span className="eb-muted">كتاب {bookLook(c.courseId).code} · {c.subject}</span></span>
               </label>
             );
           })}

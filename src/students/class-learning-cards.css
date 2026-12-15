@@ -1,0 +1,62 @@
+/* BC4 — the class materials panel («المواد التعليمية لهذا الصف») in the library card's design (owner request 2026-12-15).
+   Each book added to the class is a toned card: its head sits on the library card's dotted, tinted band with the book's round
+   topic cover (and its subject badge on a solutions book); the published units carry the book's colour. In «إضافة مادة
+   تعليمية» each book choice shows the same round cover and, when chosen, its tone. The tone (`--bc-*`) and the badge come from
+   `.eb-lm-book[data-tone]` / `.eb-lm-cover-badge` in learning-library-cards.css. Presentation only: it overrides, by
+   specificity, the panel's rules in page-parts.css (left unchanged). Tokens only, logical sides only. */
+
+/* ---------- The class card ---------- */
+.eb-lm-class-card > article.eb-lm-book {
+  gap: var(--eb-space-3); padding: 0 0 var(--eb-space-4); overflow: hidden;
+  background: var(--eb-surface); border: 1px solid var(--eb-line); border-inline-start: 4px solid var(--bc-tone);
+  border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+}
+.eb-lm-class-card > article.eb-lm-book > :not(.eb-lm-class-card-head) { margin-inline: var(--eb-space-4); }
+.eb-lm-class-card > article.eb-lm-book > .eb-lm-class-card-head {
+  padding: var(--eb-space-3) var(--eb-space-4);
+  background:
+    radial-gradient(color-mix(in srgb, var(--bc-tone) 22%, transparent) 1.2px, transparent 1.7px) 0 0 / 14px 14px,
+    linear-gradient(135deg, var(--bc-soft), color-mix(in srgb, var(--bc-soft) 30%, var(--eb-surface)));
+  border-block-end: 1px solid var(--bc-line);
+}
+.eb-lm-class-card > article.eb-lm-book .eb-lm-class-card-title { font-size: var(--eb-fs-17); }
+.eb-lm-class-card > article.eb-lm-book .eb-lm-class-card-meta { color: var(--bc-ink); font-weight: var(--eb-fw-semibold); }
+
+/* The round topic cover. */
+.eb-lm-class-card > article.eb-lm-book .eb-lm-class-cover,
+.eb-lm-add-course.eb-lm-book .eb-lm-class-cover {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  color: var(--bc-ink);
+  background: radial-gradient(circle at 32% 28%, var(--eb-surface) 0, var(--bc-soft) 74%);
+  border: 2px solid var(--bc-line); border-radius: 50%;
+}
+.eb-lm-class-card > article.eb-lm-book .eb-lm-class-cover {
+  inline-size: 60px; block-size: 60px;
+  box-shadow: 0 0 0 4px var(--eb-surface), 0 10px 20px -10px color-mix(in srgb, var(--bc-tone) 75%, transparent);
+}
+.eb-lm-add-course.eb-lm-book .eb-lm-class-cover { inline-size: 44px; block-size: 44px; }
+.eb-lm-class-card > article.eb-lm-book .eb-lm-cover-badge { inline-size: 24px; block-size: 24px; inset-inline-end: -6px; box-shadow: 0 0 0 2px var(--eb-surface); }
+.eb-lm-add-course.eb-lm-book .eb-lm-cover-badge { inline-size: 20px; block-size: 20px; inset-inline-end: -6px; box-shadow: 0 0 0 2px var(--eb-surface); }
+
+/* The units: numbered in the book's colour; a published unit carries a toned edge and tint. */
+.eb-lm-class-card > article.eb-lm-book .eb-lm-class-module-order { background: var(--bc-soft); color: var(--bc-ink); }
+.eb-lm-class-card > article.eb-lm-book .eb-lm-class-module.is-on {
+  border-color: var(--bc-line); border-inline-start: 3px solid var(--bc-tone);
+  background: color-mix(in srgb, var(--bc-soft) 45%, var(--eb-surface));
+}
+.eb-lm-class-card > article.eb-lm-book input[type="checkbox"] { accent-color: var(--bc-ink); }
+
+/* ---------- «إضافة مادة تعليمية»: a book choice ---------- */
+.eb-lm-add-course.eb-lm-book { border-radius: var(--eb-r-lg); }
+.eb-lm-add-course.eb-lm-book:hover { border-color: var(--bc-line); }
+.eb-lm-add-course.eb-lm-book.is-on { border-color: var(--bc-tone); background: var(--bc-soft); }
+.eb-lm-add-course.eb-lm-book input[type="radio"] { accent-color: var(--bc-ink); }
+
+@media (forced-colors: active) {
+  .eb-lm-class-card > article.eb-lm-book,
+  .eb-lm-class-card > article.eb-lm-book .eb-lm-class-cover,
+  .eb-lm-add-course.eb-lm-book .eb-lm-class-cover { border: 1px solid CanvasText; }
+  .eb-lm-class-card > article.eb-lm-book > .eb-lm-class-card-head { background: Canvas; border-block-end: 1px solid CanvasText; }
+  .eb-lm-class-card > article.eb-lm-book .eb-lm-cover-badge,
+  .eb-lm-add-course.eb-lm-book .eb-lm-cover-badge { background: CanvasText; color: Canvas; }
+}
