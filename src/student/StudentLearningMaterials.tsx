@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import SectionHeader from "../ui/SectionHeader";
 import EmptyState from "../ui/EmptyState";
-import { IconBook } from "../icons";
+import { IconChevronBack } from "../icons";
 import { findLearningCourse } from "../learning/catalog";
+import CourseIcon from "../learning/courseIcons";
+import "./student-learning-cards.css";
 
 /** One released course as GET /api/student-learning-materials returns it (published modules only). */
 export type StudentLearningCourse = { courseId: string; title: string; modules: { moduleId: string; title: string; order: number }[]; /** T11 — the teacher's book tools (absent ⇒ built-in) */ studentTools?: unknown;
@@ -81,31 +83,38 @@ export default function StudentLearningMaterials({ token, onOpen, onCoursesChang
           {courses.map(course => {
             const headingId = "eb-sp-learning-" + course.courseId;
             const modules = course.modules.slice().sort((a, b) => a.order - b.order);
+            // BC2 — the card's look (tone, topic icon, subject badge) comes from the static catalog, like its book number.
+            const book = findLearningCourse(course.courseId);
             return (
               <li key={course.courseId}>
-                <article className="eb-sp-learning-card" aria-labelledby={headingId}>
+                <article className="eb-sp-learning-card eb-sp-book" data-tone={book?.tone} aria-labelledby={headingId}>
+                  <div className="eb-sp-book-band" aria-hidden="true" />
                   <div className="eb-sp-learning-head">
-                    <span className="eb-sp-learning-cover" aria-hidden="true"><IconBook size={28} /></span>
-                    <div className="eb-sp-learning-text">
-                      <h3 id={headingId} className="eb-sp-learning-title">{course.title}</h3>
-                      <p className="eb-sp-learning-meta">كتاب {findLearningCourse(course.courseId)?.code ?? course.courseId}</p>
-                    </div>
+                    <span className="eb-sp-learning-cover" aria-hidden="true">
+                      <CourseIcon icon={book?.icon} size={32} />
+                      {book?.badgeIcon && <span className="eb-sp-book-badge"><CourseIcon icon={book.badgeIcon} size={13} /></span>}
+                    </span>
+                    <p className="eb-sp-learning-meta">كتاب {book?.code ?? course.courseId}</p>
                   </div>
-                  <p className="eb-sp-learning-count">الوحدات المتاحة الآن: <strong>{modules.length}</strong></p>
-                  {/* Phase L.2 — each released unit opens the Reader at that unit (re-validated like «فتح المادة»). */}
-                  <ol className="eb-sp-learning-modules" aria-label={"وحدات " + course.title}>
-                    {modules.map(m => (
-                      <li key={m.moduleId}>
-                        <button type="button" className="eb-sp-learning-module" disabled={Boolean(opening)} onClick={() => void open(course, m.moduleId)}>
-                          <span>{m.title}</span>
-                          {opening === course.courseId + "/" + m.moduleId && <span className="eb-sp-learning-module-state">جارٍ الفتح...</span>}
-                        </button>
-                      </li>
-                    ))}
-                  </ol>
-                  <button type="button" className="eb-button is-primary eb-sp-learning-open" disabled={Boolean(opening)} onClick={() => void open(course)}>
-                    {opening === course.courseId ? "جارٍ الفتح..." : "فتح المادة"}
-                  </button>
+                  <div className="eb-sp-book-body">
+                    <h3 id={headingId} className="eb-sp-learning-title">{course.title}</h3>
+                    <p className="eb-sp-learning-count">الوحدات المتاحة الآن: <strong>{modules.length}</strong></p>
+                    {/* Phase L.2 — each released unit opens the Reader at that unit (re-validated like «فتح المادة»). */}
+                    <ol className="eb-sp-learning-modules" role="list" aria-label={"وحدات " + course.title}>
+                      {modules.map(m => (
+                        <li key={m.moduleId}>
+                          <button type="button" className="eb-sp-learning-module" disabled={Boolean(opening)} onClick={() => void open(course, m.moduleId)}>
+                            <span>{m.title}</span>
+                            {opening === course.courseId + "/" + m.moduleId && <span className="eb-sp-learning-module-state">جارٍ الفتح...</span>}
+                          </button>
+                        </li>
+                      ))}
+                    </ol>
+                    <button type="button" className="eb-button is-primary eb-sp-learning-open" disabled={Boolean(opening)} onClick={() => void open(course)}>
+                      {opening === course.courseId ? "جارٍ الفتح..." : "فتح المادة"}
+                      <IconChevronBack size={16} aria-hidden="true" />
+                    </button>
+                  </div>
                 </article>
               </li>
             );
