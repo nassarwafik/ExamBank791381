@@ -2090,6 +2090,16 @@
       "page": "learning-search",
       "viewport": "all",
       "reason": "BGB-P1 (docs/enterprise-bagrut-practice-exams-791381b.md) — the book 791381b gains two practice exams (m10, m11); four of their page titles hold «VLAN» (questions 15, 16, 19 and 21 of «امتحان تدريبي 1»), so the «VLAN» search lists four more results; the page is taller, nothing else moves."
+    },
+    {
+      "page": "learning",
+      "viewport": "all",
+      "reason": "BC1 (owner request 2026-12-15) — the library's book cards are redesigned: each book has its own colour and a round cover with its topic icon (solutions books add their subject as a small badge), a dotted band, the details as tiles, the number of sections and a coloured «فتح الكتاب»; the cards are taller, so the page is taller. Nothing outside the cards moves."
+    },
+    {
+      "page": "learning-search",
+      "viewport": "all",
+      "reason": "BC1 (owner request 2026-12-15) — the library's book cards (under the search panel) are redesigned: each book has its own colour and a round cover with its topic icon (solutions books add their subject as a small badge), a dotted band, the details as tiles, the number of sections and a coloured «فتح الكتاب»; the cards are taller, so the page is taller. Nothing outside the cards moves."
     }
   ]
 }

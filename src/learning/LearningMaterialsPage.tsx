@@ -6,7 +6,8 @@ import { LEARNING_COURSES, findLearningCourse, type LearningCourse } from "./cat
 import { hasCourseContent, loadCourseManifest } from "./content/registry";
 import { batchFirstPageId, flattenPageRefs } from "./content/navigation";
 import type { LearningCourseManifest } from "./content/types";
-import { arabicCount, AVAILABLE_BOOKS, LESSONS } from "./arabicCount";
+import { arabicCount, AVAILABLE_BOOKS, LESSONS, SECTIONS } from "./arabicCount";
+import CourseIcon from "./courseIcons";
 import { createTrainingClient, teacherTrainingHeaders } from "./training/trainingClient";
 import { createStudyClient } from "./study/studyClient";
 import type { CodeRunAccess } from "./run/runClient";
@@ -15,6 +16,7 @@ import { createContentApi, registryContentApi } from "./reader/readerContentApi"
 import ClassReadingPanel from "./classReading/ClassReadingPanel";
 import "./learning.css";
 import "./learning-library-premium.css";
+import "./learning-library-cards.css";
 import { lazyWithRetry } from "../lazyWithRetry";
 import LibrarySearch from "./search/LibrarySearch";
 import { clearLearningRoute, parseLearningRoute, writeLearningRoute, type LearningRoute } from "./learningRoute";
@@ -253,27 +255,35 @@ function courseGrades(course: LearningCourse): string[] {
   return parts.map(g => (prefix && !g.startsWith(prefix) ? prefix + g : g));
 }
 
-/** One product entry in the library grid. */
+/** One product entry in the library grid. BC1: a toned card whose round cover shows the book's topic (catalog `icon`, `tone`). */
 function CourseCard({ course, onOpen }: { course: LearningCourse; onOpen: () => void }) {
   const available = course.status === "available";
   const headingId = "eb-lm-card-" + course.id;
   return (
-    <article className="eb-lm-card" aria-labelledby={headingId}>
-      <div className="eb-lm-cover" aria-hidden="true"><IconBook size={40} /></div>
+    <article className="eb-lm-card eb-lm-book" data-tone={course.tone} aria-labelledby={headingId}>
+      <div className="eb-lm-book-band" aria-hidden="true" />
+      <div className="eb-lm-book-id">
+        <div className="eb-lm-cover" aria-hidden="true">
+          <CourseIcon icon={course.icon} size={36} />
+          {course.badgeIcon && <span className="eb-lm-cover-badge"><CourseIcon icon={course.badgeIcon} size={14} /></span>}
+        </div>
+        <StatusBadge tone={available ? "success" : "neutral"} className="eb-lm-book-status">{available ? "متاح" : "قريبًا"}</StatusBadge>
+      </div>
       <div className="eb-lm-card-body">
         <p className="eb-lm-card-eyebrow">كتاب {course.code ?? course.id}</p>
         <h3 id={headingId} className="eb-lm-card-title">{course.title}</h3>
+        <p className="eb-lm-card-desc">{course.description}</p>
         <dl className="eb-lm-meta">
           <div><dt>المادة</dt><dd>{course.subject}</dd></div>
           <div><dt>الصفوف</dt><dd>{course.grades}</dd></div>
           {course.author && <div><dt>المؤلّف</dt><dd>{course.author}</dd></div>}
           <div><dt>العام الدراسي</dt><dd>{course.year}</dd></div>
         </dl>
-        <p className="eb-lm-card-desc">{course.description}</p>
         <div className="eb-lm-card-foot">
-          <StatusBadge tone={available ? "success" : "neutral"}>{available ? "متاح" : "قريبًا"}</StatusBadge>
+          <span className="eb-lm-book-sections">{arabicCount(course.overviewBatches.length, SECTIONS)}</span>
           <button type="button" className="eb-button is-primary eb-lm-cta" onClick={onOpen} disabled={!available}>
             فتح الكتاب
+            <IconChevronBack size={16} aria-hidden="true" />
           </button>
         </div>
       </div>

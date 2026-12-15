@@ -1,0 +1,146 @@
+/* BC1 — the library's book card (المواد التعليمية, owner request 2026-12-15).
+   Each book gets its own tone and a ROUND cover showing its topic (catalog `icon` / `tone` / `badgeIcon`, drawn by
+   courseIcons.tsx): a tinted dotted band, the cover overlapping it, the book number as a tinted tag, the details as tiles
+   and a toned «فتح الكتاب». Presentation only: no content loads, no API call, no permission change.
+   Scope: only the library grid's cards (`.eb-lm-book`). It supersedes, by specificity, the flat R9a card rules of
+   learning-library-premium.css for those cards; the course home and every other page are untouched.
+   Design tokens only (the book tones exist in light and dark), logical sides only. */
+
+/* ---------- Tone: the card's three colours, from the design system's book palette ---------- */
+.eb-lm-book {
+  --bc-tone: var(--eb-primary); --bc-ink: var(--eb-primary-strong); --bc-soft: var(--eb-primary-050);
+  --bc-line: color-mix(in srgb, var(--bc-tone) 30%, transparent);
+}
+.eb-lm-book[data-tone="blue"]    { --bc-tone: var(--eb-book-blue);    --bc-ink: var(--eb-book-blue-ink);    --bc-soft: var(--eb-book-blue-soft); }
+.eb-lm-book[data-tone="teal"]    { --bc-tone: var(--eb-book-teal);    --bc-ink: var(--eb-book-teal-ink);    --bc-soft: var(--eb-book-teal-soft); }
+.eb-lm-book[data-tone="violet"]  { --bc-tone: var(--eb-book-violet);  --bc-ink: var(--eb-book-violet-ink);  --bc-soft: var(--eb-book-violet-soft); }
+.eb-lm-book[data-tone="orange"]  { --bc-tone: var(--eb-book-orange);  --bc-ink: var(--eb-book-orange-ink);  --bc-soft: var(--eb-book-orange-soft); }
+.eb-lm-book[data-tone="green"]   { --bc-tone: var(--eb-book-green);   --bc-ink: var(--eb-book-green-ink);   --bc-soft: var(--eb-book-green-soft); }
+.eb-lm-book[data-tone="amber"]   { --bc-tone: var(--eb-book-amber);   --bc-ink: var(--eb-book-amber-ink);   --bc-soft: var(--eb-book-amber-soft); }
+.eb-lm-book[data-tone="rose"]    { --bc-tone: var(--eb-book-rose);    --bc-ink: var(--eb-book-rose-ink);    --bc-soft: var(--eb-book-rose-soft); }
+.eb-lm-book[data-tone="indigo"]  { --bc-tone: var(--eb-book-indigo);  --bc-ink: var(--eb-book-indigo-ink);  --bc-soft: var(--eb-book-indigo-soft); }
+.eb-lm-book[data-tone="purple"]  { --bc-tone: var(--eb-book-purple);  --bc-ink: var(--eb-book-purple-ink);  --bc-soft: var(--eb-book-purple-soft); }
+.eb-lm-book[data-tone="crimson"] { --bc-tone: var(--eb-book-crimson); --bc-ink: var(--eb-book-crimson-ink); --bc-soft: var(--eb-book-crimson-soft); }
+.eb-lm-book[data-tone="emerald"] { --bc-tone: var(--eb-book-emerald); --bc-ink: var(--eb-book-emerald-ink); --bc-soft: var(--eb-book-emerald-soft); }
+.eb-lm-book[data-tone="sky"]     { --bc-tone: var(--eb-book-sky);     --bc-ink: var(--eb-book-sky-ink);     --bc-soft: var(--eb-book-sky-soft); }
+
+/* ---------- The card: equal heights in a row, a column at every width ---------- */
+.eb-lm-premium-library .eb-lm-grid > li { display: flex; min-width: 0; }
+.eb-lm-premium-library .eb-lm-card.eb-lm-book {
+  flex: 1 1 auto; display: flex; flex-direction: column; align-items: stretch; gap: 0;
+  padding: 0; overflow: hidden;
+  background: var(--eb-surface); border: 1px solid var(--eb-line); border-radius: var(--eb-r-xl);
+  box-shadow: var(--eb-sh-xs);
+  transition: transform var(--eb-dur) var(--eb-ease), box-shadow var(--eb-dur) var(--eb-ease), border-color var(--eb-dur) var(--eb-ease);
+}
+.eb-lm-premium-library .eb-lm-card.eb-lm-book:hover,
+.eb-lm-premium-library .eb-lm-card.eb-lm-book:focus-within {
+  border-color: var(--bc-line); box-shadow: var(--eb-sh-md);
+}
+.eb-lm-premium-library .eb-lm-card.eb-lm-book:hover { transform: translateY(-3px); }
+
+/* The tinted band: a soft gradient, a dotted grid and one large faint disc. */
+.eb-lm-book-band {
+  flex: 0 0 auto; block-size: 84px;
+  background:
+    radial-gradient(circle at 14% 135%, color-mix(in srgb, var(--bc-tone) 16%, transparent) 0 62px, transparent 63px),
+    radial-gradient(color-mix(in srgb, var(--bc-tone) 24%, transparent) 1.2px, transparent 1.7px) 0 0 / 14px 14px,
+    linear-gradient(135deg, var(--bc-soft), color-mix(in srgb, var(--bc-soft) 35%, var(--eb-surface)));
+  border-block-end: 1px solid var(--bc-line);
+}
+
+/* The round topic cover overlaps the band; the status sits across from it. */
+.eb-lm-book-id {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: var(--eb-space-3);
+  margin-block-start: -46px; padding-inline: var(--eb-space-4); min-width: 0;
+}
+.eb-lm-premium-library .eb-lm-book .eb-lm-cover {
+  position: relative; flex: 0 0 auto; inline-size: 88px; block-size: 88px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--bc-ink);
+  background: radial-gradient(circle at 32% 28%, var(--eb-surface) 0, var(--bc-soft) 74%);
+  border: 2px solid var(--bc-line); border-radius: 50%;
+  box-shadow: 0 0 0 5px var(--eb-surface), 0 12px 24px -12px color-mix(in srgb, var(--bc-tone) 75%, transparent);
+}
+.eb-lm-premium-library .eb-lm-book .eb-lm-cover::after {
+  content: ""; position: absolute; inset: 7px;
+  border: 1px dashed var(--bc-line); border-radius: 50%; pointer-events: none;
+}
+.eb-lm-cover-badge {
+  position: absolute; inset-block-end: -2px; inset-inline-end: -4px;
+  display: flex; align-items: center; justify-content: center;
+  inline-size: 30px; block-size: 30px; border-radius: 50%;
+  background: var(--bc-ink); color: var(--eb-surface);
+  box-shadow: 0 0 0 3px var(--eb-surface);
+}
+.eb-lm-book-status { margin-block-end: var(--eb-space-2); }
+
+/* ---------- The text ---------- */
+.eb-lm-premium-library .eb-lm-book .eb-lm-card-body {
+  flex: 1 1 auto; display: flex; flex-direction: column; gap: var(--eb-space-2);
+  padding: var(--eb-space-3) var(--eb-space-4) var(--eb-space-4);
+}
+.eb-lm-book .eb-lm-card-eyebrow {
+  align-self: flex-start; padding-inline: var(--eb-space-2); min-block-size: 24px;
+  display: inline-flex; align-items: center;
+  background: var(--bc-soft); color: var(--bc-ink); border: 1px solid var(--bc-line); border-radius: var(--eb-pill);
+}
+.eb-lm-premium-library .eb-lm-book .eb-lm-card-title { font-size: var(--eb-fs-20); }
+
+/* The details as four tiles, each with a toned edge. */
+.eb-lm-book .eb-lm-meta {
+  grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--eb-space-2);
+  margin-block-start: var(--eb-space-1);
+}
+.eb-lm-book .eb-lm-meta > div {
+  flex-direction: column; gap: 2px; padding: var(--eb-space-2) var(--eb-space-3);
+  background: var(--eb-surface-2); border-radius: var(--eb-r); border-inline-start: 3px solid var(--bc-line);
+}
+.eb-lm-book .eb-lm-meta dt::after { content: none; }
+
+/* The foot: the number of sections and a toned, round «فتح الكتاب». */
+.eb-lm-book .eb-lm-card-foot {
+  margin-block-start: auto; padding-block-start: var(--eb-space-3);
+  justify-content: space-between; border-block-start: 1px dashed var(--eb-line);
+}
+.eb-lm-book-sections {
+  display: inline-flex; align-items: center; gap: var(--eb-space-2);
+  color: var(--eb-text-secondary); font-size: var(--eb-fs-13); font-weight: var(--eb-fw-semibold);
+}
+.eb-lm-book-sections::before {
+  content: ""; inline-size: 8px; block-size: 8px; border-radius: 50%;
+  background: var(--bc-tone); box-shadow: 0 0 0 3px var(--bc-soft);
+}
+.eb-lm-premium-library .eb-lm-book .eb-lm-cta {
+  display: inline-flex; align-items: center; gap: var(--eb-space-2);
+  border-radius: var(--eb-pill); padding-inline: var(--eb-space-5);
+}
+.eb-lm-premium-library .eb-lm-book .eb-lm-cta:not(:disabled) {
+  background: var(--bc-ink); border-color: var(--bc-ink); color: var(--eb-surface);
+}
+.eb-lm-premium-library .eb-lm-book .eb-lm-cta:not(:disabled):hover {
+  background: color-mix(in srgb, var(--bc-ink) 82%, var(--eb-text-heading));
+  border-color: color-mix(in srgb, var(--bc-ink) 82%, var(--eb-text-heading));
+}
+.eb-lm-premium-library .eb-lm-book .eb-lm-cta:focus-visible {
+  outline: var(--eb-focus-ring); outline-offset: var(--eb-focus-offset);
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 767px) {
+  .eb-lm-book-band { block-size: 72px; }
+  .eb-lm-book-id { margin-block-start: -40px; }
+  .eb-lm-premium-library .eb-lm-book .eb-lm-cover { inline-size: 76px; block-size: 76px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eb-lm-premium-library .eb-lm-card.eb-lm-book { transition: none; }
+  .eb-lm-premium-library .eb-lm-card.eb-lm-book:hover { transform: none; }
+}
+
+@media (forced-colors: active) {
+  .eb-lm-premium-library .eb-lm-card.eb-lm-book,
+  .eb-lm-premium-library .eb-lm-book .eb-lm-cover { border: 1px solid CanvasText; }
+  .eb-lm-book-band { background: Canvas; border-block-end: 1px solid CanvasText; }
+  .eb-lm-cover-badge { background: CanvasText; color: Canvas; }
+}
