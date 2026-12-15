@@ -338,8 +338,29 @@ describe("899271b — teacher notes (TN1): in the worked solution, never on the 
   it("no block id moved: the dropped notes leave their numbers empty, so no recorded answer moves", () => {
     const ids = servedPages().flatMap(p => p.blocks.map(b => b.id));
     for (const id of DROPPED) expect(ids, id).not.toContain(id);
+    // MK1 moved ONE block, and it is answered by nobody: the step-by-step run of mock 7's SOLUTION machine left the «ابنِ الآلة»
+    // page of Q9 (where it showed the answer before the check) for a page of its own after it. Mapped back, the set is unchanged.
+    const moved = servedPages().flatMap(p => p.blocks).find(b => b.id === "m10-l04-p02-b01")!;
+    expect([moved.type, (moved as { simulationType?: string }).simulationType]).toEqual(["simulation", "automaton-trace"]);
+    const before = ids.map(id => (id === "m10-l04-p02-b01" ? "m10-l04-p01-b08" : id));
     // the block ids before TN1 (main 0600277d), all of them: the served ids and the seven dropped ones
-    expect(createHash("sha256").update([...ids, ...DROPPED].sort().join("\n")).digest("hex")).toBe("11398a284f6a7d1414eb66467a9e06b4d9d71e5305f703c138f80f51713ddd30");
+    expect(createHash("sha256").update([...before, ...DROPPED].sort().join("\n")).digest("hex")).toBe("11398a284f6a7d1414eb66467a9e06b4d9d71e5305f703c138f80f51713ddd30");
+  });
+  it("MK1: no page shows a machine to build next to a run of its own answer (the solution's run is a page after it)", () => {
+    const same = (a: { transitions: unknown }, b: { transitions: unknown }) =>
+      JSON.stringify([...(a.transitions as unknown[])].map(t => JSON.stringify(t)).sort()) === JSON.stringify([...(b.transitions as unknown[])].map(t => JSON.stringify(t)).sort());
+    let pages = 0;
+    for (const { exam, page, block } of authored) {
+      if (block.type !== "simulation" || (block.simulationType !== "automaton-design" && block.simulationType !== "machine-design")) continue;
+      const answer = (block._machine ?? (block.config as { reference: { transitions: unknown } }).reference) as { transitions: unknown };
+      const runs = authored.filter(a => a.exam === exam && a.page === page && a.block.type === "simulation" && a.block.simulationType === "automaton-trace");
+      for (const r of runs) expect(same((r.block.config as { automaton: { transitions: unknown } }).automaton, answer), exam + " · " + page).toBe(false);
+      pages++;
+    }
+    expect(pages).toBeGreaterThan(20);
+    // mock 7 Q9: the solution's run is its own page, after the page that asks for the machine
+    const t7 = servedPages().filter(p => p.id.startsWith(CID + "-m10-l04-"));
+    expect(t7.map(p => p.blocks.filter(b => (b as { simulationType?: string }).simulationType === "automaton-trace").length)).toEqual([0, 1]);
   });
   it("the builder: a note joins a checked design's solution, passes a callout and a machine to run, and TEACHER_TOO keeps its block", () => {
     const COURSE = { id: "zz", sourceNote: "s" };
