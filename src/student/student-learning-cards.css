@@ -1,0 +1,144 @@
+/* BC2 — the student's «موادي التعليمية» book cards in the library's BC1 design (owner request 2026-12-15).
+   Each book keeps its tone and its round topic cover from the catalog (`tone` / `icon` / `badgeIcon`, drawn by
+   src/learning/courseIcons.tsx): a tinted dotted band, the cover overlapping it, the book number as a tinted tag, the released
+   units as numbered rows and a toned «فتح المادة». Presentation only: the card shows exactly what it showed before (the
+   released units and their count, nothing else), no request is added. Scope: `.eb-sp-book` only; it supersedes, by
+   specificity, the card rules of studentportal-pro.css. Design tokens only, logical sides only. */
+
+/* ---------- Tone: the card's three colours, from the design system's book palette ---------- */
+.eb-sp-book {
+  --bc-tone: var(--eb-primary); --bc-ink: var(--eb-primary-strong); --bc-soft: var(--eb-primary-050);
+  --bc-line: color-mix(in srgb, var(--bc-tone) 30%, transparent);
+}
+.eb-sp-book[data-tone="blue"]    { --bc-tone: var(--eb-book-blue);    --bc-ink: var(--eb-book-blue-ink);    --bc-soft: var(--eb-book-blue-soft); }
+.eb-sp-book[data-tone="teal"]    { --bc-tone: var(--eb-book-teal);    --bc-ink: var(--eb-book-teal-ink);    --bc-soft: var(--eb-book-teal-soft); }
+.eb-sp-book[data-tone="violet"]  { --bc-tone: var(--eb-book-violet);  --bc-ink: var(--eb-book-violet-ink);  --bc-soft: var(--eb-book-violet-soft); }
+.eb-sp-book[data-tone="orange"]  { --bc-tone: var(--eb-book-orange);  --bc-ink: var(--eb-book-orange-ink);  --bc-soft: var(--eb-book-orange-soft); }
+.eb-sp-book[data-tone="green"]   { --bc-tone: var(--eb-book-green);   --bc-ink: var(--eb-book-green-ink);   --bc-soft: var(--eb-book-green-soft); }
+.eb-sp-book[data-tone="amber"]   { --bc-tone: var(--eb-book-amber);   --bc-ink: var(--eb-book-amber-ink);   --bc-soft: var(--eb-book-amber-soft); }
+.eb-sp-book[data-tone="rose"]    { --bc-tone: var(--eb-book-rose);    --bc-ink: var(--eb-book-rose-ink);    --bc-soft: var(--eb-book-rose-soft); }
+.eb-sp-book[data-tone="indigo"]  { --bc-tone: var(--eb-book-indigo);  --bc-ink: var(--eb-book-indigo-ink);  --bc-soft: var(--eb-book-indigo-soft); }
+.eb-sp-book[data-tone="purple"]  { --bc-tone: var(--eb-book-purple);  --bc-ink: var(--eb-book-purple-ink);  --bc-soft: var(--eb-book-purple-soft); }
+.eb-sp-book[data-tone="crimson"] { --bc-tone: var(--eb-book-crimson); --bc-ink: var(--eb-book-crimson-ink); --bc-soft: var(--eb-book-crimson-soft); }
+.eb-sp-book[data-tone="emerald"] { --bc-tone: var(--eb-book-emerald); --bc-ink: var(--eb-book-emerald-ink); --bc-soft: var(--eb-book-emerald-soft); }
+.eb-sp-book[data-tone="sky"]     { --bc-tone: var(--eb-book-sky);     --bc-ink: var(--eb-book-sky-ink);     --bc-soft: var(--eb-book-sky-soft); }
+
+/* ---------- The card ---------- */
+.eb-sp-learning-list > li:has(> .eb-sp-book) { display: flex; min-width: 0; }
+.eb-sp-learning-card.eb-sp-book {
+  flex: 1 1 auto; gap: 0; padding: 0; overflow: hidden;
+  border: 1px solid var(--eb-line); border-radius: var(--eb-r-xl);
+  box-shadow: var(--eb-sh-xs);
+  transition: transform var(--eb-dur) var(--eb-ease), box-shadow var(--eb-dur) var(--eb-ease), border-color var(--eb-dur) var(--eb-ease);
+}
+.eb-sp-learning-card.eb-sp-book:hover,
+.eb-sp-learning-card.eb-sp-book:focus-within { border-color: var(--bc-line); box-shadow: var(--eb-sh-md); }
+.eb-sp-learning-card.eb-sp-book:hover { transform: translateY(-3px); }
+
+.eb-sp-book-band {
+  flex: 0 0 auto; block-size: 72px;
+  background:
+    radial-gradient(circle at 14% 135%, color-mix(in srgb, var(--bc-tone) 16%, transparent) 0 56px, transparent 57px),
+    radial-gradient(color-mix(in srgb, var(--bc-tone) 24%, transparent) 1.2px, transparent 1.7px) 0 0 / 14px 14px,
+    linear-gradient(135deg, var(--bc-soft), color-mix(in srgb, var(--bc-soft) 35%, var(--eb-surface)));
+  border-block-end: 1px solid var(--bc-line);
+}
+
+/* The round topic cover overlaps the band; the book number sits across from it. */
+.eb-sp-book .eb-sp-learning-head {
+  align-items: flex-end; justify-content: space-between;
+  margin-block-start: -40px; padding-inline: var(--eb-space-4);
+}
+.eb-sp-book .eb-sp-learning-cover {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  inline-size: 76px; block-size: 76px;
+  color: var(--bc-ink);
+  background: radial-gradient(circle at 32% 28%, var(--eb-surface) 0, var(--bc-soft) 74%);
+  border: 2px solid var(--bc-line); border-radius: 50%;
+  box-shadow: 0 0 0 5px var(--eb-surface), 0 12px 24px -12px color-mix(in srgb, var(--bc-tone) 75%, transparent);
+}
+.eb-sp-book .eb-sp-learning-cover::after {
+  content: ""; position: absolute; inset: 6px;
+  border: 1px dashed var(--bc-line); border-radius: 50%; pointer-events: none;
+}
+.eb-sp-book-badge {
+  position: absolute; inset-block-end: -2px; inset-inline-end: -4px;
+  display: flex; align-items: center; justify-content: center;
+  inline-size: 28px; block-size: 28px; border-radius: 50%;
+  background: var(--bc-ink); color: var(--eb-surface);
+  box-shadow: 0 0 0 3px var(--eb-surface);
+}
+.eb-sp-book .eb-sp-learning-meta {
+  margin-block-end: var(--eb-space-2); padding-inline: var(--eb-space-2); min-block-size: 24px;
+  display: inline-flex; align-items: center;
+  background: var(--bc-soft); color: var(--bc-ink); border: 1px solid var(--bc-line); border-radius: var(--eb-pill);
+  font-size: var(--eb-fs-12); font-weight: var(--eb-fw-semibold); font-variant-numeric: tabular-nums;
+}
+
+/* ---------- The text ---------- */
+.eb-sp-book-body {
+  flex: 1 1 auto; display: flex; flex-direction: column; gap: var(--eb-space-3); min-width: 0;
+  padding: var(--eb-space-3) var(--eb-space-4) var(--eb-space-4);
+}
+.eb-sp-book .eb-sp-learning-title { font-size: var(--eb-fs-20); }
+.eb-sp-book .eb-sp-learning-count {
+  display: inline-flex; align-items: center; gap: var(--eb-space-2);
+  font-weight: var(--eb-fw-semibold);
+}
+.eb-sp-book .eb-sp-learning-count::before {
+  content: ""; inline-size: 8px; block-size: 8px; border-radius: 50%;
+  background: var(--bc-tone); box-shadow: 0 0 0 3px var(--bc-soft);
+}
+
+/* The released units: numbered rows with a toned edge (each one still opens the Reader at that unit). */
+.eb-sp-book .eb-sp-learning-modules {
+  list-style: none; padding: 0; gap: var(--eb-space-2); counter-reset: eb-sp-unit;
+}
+.eb-sp-book .eb-sp-learning-modules > li { counter-increment: eb-sp-unit; min-width: 0; }
+.eb-sp-book .eb-sp-learning-module {
+  display: flex; inline-size: 100%; gap: var(--eb-space-2) var(--eb-space-3);
+  padding: var(--eb-space-1) var(--eb-space-3);
+  background: var(--eb-surface-2); color: var(--eb-text);
+  border-radius: var(--eb-r); border-inline-start: 3px solid var(--bc-line);
+  text-decoration: none;
+}
+.eb-sp-book .eb-sp-learning-module::before {
+  content: counter(eb-sp-unit); flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  inline-size: 26px; block-size: 26px; border-radius: 50%;
+  background: var(--bc-soft); color: var(--bc-ink);
+  font-size: var(--eb-fs-12); font-weight: var(--eb-fw-bold); font-variant-numeric: tabular-nums;
+}
+.eb-sp-book .eb-sp-learning-module > span:first-child { flex: 1 1 0; min-width: 0; }
+.eb-sp-book .eb-sp-learning-module:hover:not(:disabled) {
+  background: var(--bc-soft); color: var(--bc-ink); border-inline-start-color: var(--bc-tone);
+}
+.eb-sp-book .eb-sp-learning-module:focus-visible { outline: var(--eb-focus-ring); outline-offset: var(--eb-focus-offset); }
+
+/* «فتح المادة»: toned and round, at the foot of the card. */
+.eb-sp-book .eb-sp-learning-open {
+  margin-block-start: auto;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--eb-space-2);
+  border-radius: var(--eb-pill); padding-inline: var(--eb-space-5);
+}
+.eb-sp-book .eb-sp-learning-open:not(:disabled) {
+  background: var(--bc-ink); border-color: var(--bc-ink); color: var(--eb-surface);
+}
+.eb-sp-book .eb-sp-learning-open:not(:disabled):hover {
+  background: color-mix(in srgb, var(--bc-ink) 82%, var(--eb-text-heading));
+  border-color: color-mix(in srgb, var(--bc-ink) 82%, var(--eb-text-heading));
+}
+.eb-sp-book .eb-sp-learning-open:focus-visible { outline: var(--eb-focus-ring); outline-offset: var(--eb-focus-offset); }
+
+@media (prefers-reduced-motion: reduce) {
+  .eb-sp-learning-card.eb-sp-book { transition: none; }
+  .eb-sp-learning-card.eb-sp-book:hover { transform: none; }
+}
+
+@media (forced-colors: active) {
+  .eb-sp-learning-card.eb-sp-book,
+  .eb-sp-book .eb-sp-learning-cover,
+  .eb-sp-book .eb-sp-learning-module { border: 1px solid CanvasText; }
+  .eb-sp-book-band { background: Canvas; border-block-end: 1px solid CanvasText; }
+  .eb-sp-book-badge { background: CanvasText; color: Canvas; }
+}
