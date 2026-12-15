@@ -123,11 +123,11 @@ const m01: ContentModule = {
                   "text": " والشرح. الحلول "
                 },
                 {
-                  "text": "حل مقترح",
+                  "text": "حلول مقترحة",
                   "style": "strong"
                 },
                 {
-                  "text": " أعدّه المعلم."
+                  "text": " أعدّها المعلم."
                 }
               ],
               "origin": "teacher-enrichment"

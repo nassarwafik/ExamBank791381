@@ -1045,7 +1045,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271b-m07-l04-p01",
-              "title": "السؤال 9 — آلة تورنغ: الشزيرة",
+              "title": "السؤال 9 — آلة تورنغ: تضفير كلمتين",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -1454,7 +1454,7 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "899271b-m10-l03-p01",
-              "title": "السؤال 8 أ — عمليّات على لغات منتهية",
+              "title": "السؤال 8 أ — عمليّات على لغات",
               "order": 1,
               "source": {
                 "kind": "book",
@@ -1485,6 +1485,17 @@ const manifest: LearningCourseManifest = {
               "id": "899271b-m10-l04-p01",
               "title": "السؤال 9 — آلة تورنغ: من ثنائيّ إلى أوناريّ",
               "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "899271b",
+                "pdfPageStart": 11,
+                "sourceNote": "امتحان بجروت نموذج 899271 (الترجمة إلى العربية)، مسار «موديلات حسابية» — امتحان تجريبي 7"
+              }
+            },
+            {
+              "id": "899271b-m10-l04-p02",
+              "title": "حلّ السؤال 9: آلة الحل",
+              "order": 2,
               "source": {
                 "kind": "book",
                 "sourceId": "899271b",
