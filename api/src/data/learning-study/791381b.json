@@ -9869,6 +9869,140 @@
             "s4",
             "s2"
           ]
+        },
+        "m10-l02-p07-b02": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "router",
+              "switch",
+              "pc"
+            ]
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "r1",
+                "kind": "router",
+                "label": "R1",
+                "x": 0.5,
+                "y": 0.1
+              },
+              {
+                "id": "sw1",
+                "kind": "switch",
+                "label": "SW1",
+                "x": 0.5,
+                "y": 0.45
+              },
+              {
+                "id": "pc1",
+                "kind": "pc",
+                "label": "PC1",
+                "x": 0.25,
+                "y": 0.88
+              },
+              {
+                "id": "pc2",
+                "kind": "pc",
+                "label": "PC2",
+                "x": 0.75,
+                "y": 0.88
+              }
+            ],
+            "links": [
+              {
+                "id": "l1",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "sw1",
+                  "port": "g0/1"
+                }
+              },
+              {
+                "id": "l2",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/1"
+                },
+                "b": {
+                  "deviceId": "pc1",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l3",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/2"
+                },
+                "b": {
+                  "deviceId": "pc2",
+                  "port": "eth0"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "g1",
+              "label": "المجموعة CLASS توزّع عناوين من الشبكة ⁦10.1.1.0/24⁩",
+              "weight": 1,
+              "kind": "router.dhcpNetwork",
+              "deviceId": "r1",
+              "pool": "CLASS",
+              "value": "10.1.1.0 255.255.255.0"
+            },
+            {
+              "id": "g2",
+              "label": "المجموعة CLASS تعطي البوّابة ⁦10.1.1.1⁩",
+              "weight": 1,
+              "kind": "router.dhcpDefaultRouter",
+              "deviceId": "r1",
+              "pool": "CLASS",
+              "value": "10.1.1.1"
+            },
+            {
+              "id": "g3",
+              "label": "PC1 أخذ عنوانه من DHCP",
+              "weight": 1,
+              "kind": "host.dhcpLease",
+              "deviceId": "pc1",
+              "adapter": "eth0",
+              "value": true
+            },
+            {
+              "id": "g4",
+              "label": "PC2 أخذ عنوانه من DHCP",
+              "weight": 1,
+              "kind": "host.dhcpLease",
+              "deviceId": "pc2",
+              "adapter": "eth0",
+              "value": true
+            },
+            {
+              "id": "g5",
+              "label": "PC1 حصل من DHCP على البوّابة ⁦10.1.1.1⁩",
+              "weight": 1,
+              "kind": "host.gateway",
+              "deviceId": "pc1",
+              "adapter": "eth0",
+              "value": "10.1.1.1"
+            },
+            {
+              "id": "g6",
+              "label": "PC1 يصل إلى PC2",
+              "weight": 1,
+              "kind": "reachability",
+              "source": "pc1",
+              "destination": "pc2",
+              "value": true
+            }
+          ]
         }
       }
     },
@@ -9982,6 +10116,175 @@
             "b2": "⁦switchport access vlan 30⁩",
             "b3": "⁦switchport mode trunk⁩"
           }
+        },
+        "m10-l03-p02-b02": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "switch",
+              "pc"
+            ]
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "sw1",
+                "kind": "switch",
+                "label": "SW1",
+                "x": 0.25,
+                "y": 0.3
+              },
+              {
+                "id": "sw2",
+                "kind": "switch",
+                "label": "SW2",
+                "x": 0.75,
+                "y": 0.3
+              },
+              {
+                "id": "pc1",
+                "kind": "pc",
+                "label": "PC1",
+                "x": 0.1,
+                "y": 0.88
+              },
+              {
+                "id": "pc2",
+                "kind": "pc",
+                "label": "PC2",
+                "x": 0.4,
+                "y": 0.88
+              },
+              {
+                "id": "pc3",
+                "kind": "pc",
+                "label": "PC3",
+                "x": 0.6,
+                "y": 0.88
+              },
+              {
+                "id": "pc4",
+                "kind": "pc",
+                "label": "PC4",
+                "x": 0.9,
+                "y": 0.88
+              }
+            ],
+            "links": [
+              {
+                "id": "l1",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "g0/1"
+                },
+                "b": {
+                  "deviceId": "sw2",
+                  "port": "g0/1"
+                }
+              },
+              {
+                "id": "l2",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/1"
+                },
+                "b": {
+                  "deviceId": "pc1",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l3",
+                "a": {
+                  "deviceId": "sw1",
+                  "port": "f0/2"
+                },
+                "b": {
+                  "deviceId": "pc2",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l4",
+                "a": {
+                  "deviceId": "sw2",
+                  "port": "f0/1"
+                },
+                "b": {
+                  "deviceId": "pc3",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l5",
+                "a": {
+                  "deviceId": "sw2",
+                  "port": "f0/2"
+                },
+                "b": {
+                  "deviceId": "pc4",
+                  "port": "eth0"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "g1",
+              "label": "SW1: منفذ PC1 (⁦f0/1⁩) في VLAN 10",
+              "weight": 1,
+              "kind": "switch.accessVlan",
+              "deviceId": "sw1",
+              "interface": "f0/1",
+              "value": 10
+            },
+            {
+              "id": "g2",
+              "label": "SW1: منفذ PC2 (⁦f0/2⁩) في VLAN 20",
+              "weight": 1,
+              "kind": "switch.accessVlan",
+              "deviceId": "sw1",
+              "interface": "f0/2",
+              "value": 20
+            },
+            {
+              "id": "g3",
+              "label": "SW2: منفذ PC3 (⁦f0/1⁩) في VLAN 10",
+              "weight": 1,
+              "kind": "switch.accessVlan",
+              "deviceId": "sw2",
+              "interface": "f0/1",
+              "value": 10
+            },
+            {
+              "id": "g4",
+              "label": "SW2: منفذ PC4 (⁦f0/2⁩) في VLAN 20",
+              "weight": 1,
+              "kind": "switch.accessVlan",
+              "deviceId": "sw2",
+              "interface": "f0/2",
+              "value": 20
+            },
+            {
+              "id": "g5",
+              "label": "PC1 يصل إلى PC3 في VLAN 10 على المفتاح الآخر",
+              "weight": 1,
+              "kind": "reachability",
+              "source": "pc1",
+              "destination": "pc3",
+              "value": true
+            },
+            {
+              "id": "g6",
+              "label": "PC2 يصل إلى PC4 في VLAN 20 على المفتاح الآخر",
+              "weight": 1,
+              "kind": "reachability",
+              "source": "pc2",
+              "destination": "pc4",
+              "value": true
+            }
+          ]
         }
       }
     },
@@ -9995,6 +10298,94 @@
             "s1",
             "s4",
             "s2"
+          ]
+        },
+        "m10-l03-p03-b02": {
+          "kind": "network-build",
+          "rules": {
+            "kinds": [
+              "router",
+              "pc"
+            ]
+          },
+          "reference": {
+            "v": 2,
+            "devices": [
+              {
+                "id": "r1",
+                "kind": "router",
+                "label": "R1",
+                "x": 0.5,
+                "y": 0.2
+              },
+              {
+                "id": "pc1",
+                "kind": "pc",
+                "label": "PC1",
+                "x": 0.2,
+                "y": 0.85
+              },
+              {
+                "id": "pc2",
+                "kind": "pc",
+                "label": "PC2",
+                "x": 0.8,
+                "y": 0.85
+              }
+            ],
+            "links": [
+              {
+                "id": "l1",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/0"
+                },
+                "b": {
+                  "deviceId": "pc1",
+                  "port": "eth0"
+                }
+              },
+              {
+                "id": "l2",
+                "a": {
+                  "deviceId": "r1",
+                  "port": "g0/1"
+                },
+                "b": {
+                  "deviceId": "pc2",
+                  "port": "eth0"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "g1",
+              "label": "R1: عنوان ⁦g0/1⁩ هو ⁦192.168.40.254⁩",
+              "weight": 1,
+              "kind": "router.ipAddress",
+              "deviceId": "r1",
+              "interface": "g0/1",
+              "value": "192.168.40.254"
+            },
+            {
+              "id": "g2",
+              "label": "R1: قناع ⁦g0/1⁩ ملائم لـ ⁦/24⁩",
+              "weight": 1,
+              "kind": "router.subnetMask",
+              "deviceId": "r1",
+              "interface": "g0/1",
+              "value": "255.255.255.0"
+            },
+            {
+              "id": "g3",
+              "label": "PC1 يصل إلى PC2 في الشبكة الأخرى (عبر R1)",
+              "weight": 1,
+              "kind": "reachability",
+              "source": "pc1",
+              "destination": "pc2",
+              "value": true
+            }
           ]
         }
       }

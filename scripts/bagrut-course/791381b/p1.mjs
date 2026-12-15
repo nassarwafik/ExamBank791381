@@ -13,7 +13,7 @@ import e2024 from "./e2024.mjs";
 import e2023 from "./e2023.mjs";
 import e2022 from "./e2022.mjs";
 import e2020 from "./e2020.mjs";
-import { VLAN_ONE_SWITCH } from "./labp1.mjs";
+import { VLAN_ONE_SWITCH, DHCP_POOL, TWO_SWITCH_VLANS, ROUTER_PORT } from "./labp1.mjs";
 
 const TFQ = "حدّدوا بالنسبة لكل واحد من الأقوال، هل هو صحيح أو غير صحيح.";
 
@@ -117,6 +117,7 @@ export default {
             2. Offer: الخادم يعرض عنوانًا متاحًا.
             3. Request: الحاسوب يطلب هذا العنوان.
             4. Acknowledge: الخادم يؤكّد، ومنذ الآن العنوان للحاسوب.`),
+          DHCP_POOL,
         ]),
         PQ("السؤال 8 — المفتاح والراوتر في نموذج OSI", e2026, "السؤال 23", 11, [
           BANK("أكمل الفقرة من المخزن: اضغط فراغًا، ثم الكلمة التي تلائمه.",
@@ -203,6 +204,7 @@ export default {
             (إذا لم تكن VLAN 30 موجودة، المفتاح ينشئها بهذا الأمر؛ ويمكن إنشاؤها قبل ذلك بالأمر vlan 30.)
             المنفذ بين مفتاحين يحمل إطارات كل الـ VLANs: switchport mode trunk.
             «switchport trunk vlan» ليس أمرًا، و«ip address» يعطي عنوانًا لا VLAN، و«vlan database» طريقة قديمة لإنشاء VLANs لا لضمّ منفذ.`),
+          TWO_SWITCH_VLANS,
         ]),
         PQ("السؤال 17 — تعريف منفذ الراوتر خطوة بخطوة", e2025, "السؤال 17", 6, [
           ORDER("رتّب الأوامر لتعريف العنوان `192.168.8.254/24` للمنفذ `Gig0/1` في الراوتر، بدءًا من الوضع العادي `Router>`:", [
@@ -216,6 +218,7 @@ export default {
             interface gig0/1: إلى وضع المنفذ \`Router(config-if)#\`.
             ip address 192.168.8.254 255.255.255.0: العنوان والقناع، و\`/24\` = 255.255.255.0.
             وبعده (أو قبله) no shutdown لتشغيل المنفذ.`),
+          ROUTER_PORT,
         ]),
         PQ("السؤال 18 — أوامر show ومخرجاتها", e2023, "السؤال 23", 11, [
           DROPDOWNS("اختر من القائمة المنسدلة ما يعرضه كل أمر:", [
