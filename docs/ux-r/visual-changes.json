@@ -2125,6 +2125,66 @@
       "page": "review-pending",
       "viewport": "all",
       "reason": "Assignments home P1 (owner request 2026-12-16) — the assignment page behind the review dialog (pending filter) keeps the new head row («إنشاء واجب» and the more-actions menu) above the toolbar, so the page is 12 px taller; the review dialog itself is unchanged."
+    },
+    {
+      "page": "students",
+      "viewport": "all",
+      "reason": "Roster polish R1 (owner request 2026-12-16) — the selected class's student table: one name column (the first name in bold, then the family name; its header sorts by «الاسم» or «العائلة») replaces the two name columns; identity numbers are masked («••••000») with «إظهار أرقام الهوية» in the toolbar; each letter avatar has its own colour; the person-icon details button is gone (the name opens the details). The page height and everything outside the table and its toolbar are unchanged."
+    },
+    {
+      "page": "state-focus-field",
+      "viewport": "all",
+      "reason": "Roster polish R1 (owner request 2026-12-16) — the selected class's student table: one name column (the first name in bold, then the family name; its header sorts by «الاسم» or «العائلة») replaces the two name columns; identity numbers are masked («••••000») with «إظهار أرقام الهوية» in the toolbar; each letter avatar has its own colour; the person-icon details button is gone (the name opens the details). The page height and everything outside the table and its toolbar are unchanged. The focus / hover / menu scenes are captured on this page, so they show the same table."
+    },
+    {
+      "page": "state-focus-nav",
+      "viewport": "all",
+      "reason": "Roster polish R1 (owner request 2026-12-16) — the selected class's student table: one name column (the first name in bold, then the family name; its header sorts by «الاسم» or «العائلة») replaces the two name columns; identity numbers are masked («••••000») with «إظهار أرقام الهوية» in the toolbar; each letter avatar has its own colour; the person-icon details button is gone (the name opens the details). The page height and everything outside the table and its toolbar are unchanged. The focus / hover / menu scenes are captured on this page, so they show the same table."
+    },
+    {
+      "page": "state-focus-row-action",
+      "viewport": "all",
+      "reason": "Roster polish R1 (owner request 2026-12-16) — the selected class's student table: one name column (the first name in bold, then the family name; its header sorts by «الاسم» or «العائلة») replaces the two name columns; identity numbers are masked («••••000») with «إظهار أرقام الهوية» in the toolbar; each letter avatar has its own colour; the person-icon details button is gone (the name opens the details). The page height and everything outside the table and its toolbar are unchanged. The focus / hover / menu scenes are captured on this page, so they show the same table."
+    },
+    {
+      "page": "state-hover-row",
+      "viewport": "all",
+      "reason": "Roster polish R1 (owner request 2026-12-16) — the selected class's student table: one name column (the first name in bold, then the family name; its header sorts by «الاسم» or «العائلة») replaces the two name columns; identity numbers are masked («••••000») with «إظهار أرقام الهوية» in the toolbar; each letter avatar has its own colour; the person-icon details button is gone (the name opens the details). The page height and everything outside the table and its toolbar are unchanged. The focus / hover / menu scenes are captured on this page, so they show the same table."
+    },
+    {
+      "page": "state-menu-open",
+      "viewport": "all",
+      "reason": "Roster polish R1 (owner request 2026-12-16) — the selected class's student table: one name column (the first name in bold, then the family name; its header sorts by «الاسم» or «العائلة») replaces the two name columns; identity numbers are masked («••••000») with «إظهار أرقام الهوية» in the toolbar; each letter avatar has its own colour; the person-icon details button is gone (the name opens the details). The page height and everything outside the table and its toolbar are unchanged. The focus / hover / menu scenes are captured on this page, so they show the same table."
+    },
+    {
+      "page": "students",
+      "viewport": "all",
+      "reason": "Roster polish R2 (owner request 2026-12-16) — the selected class's summary figures and toolbar: the chosen figure is underlined in its tone, a zero figure is muted and the «لم يدخلوا بعد» number shows in its tone; the «الحالة» list is removed from the toolbar (a chosen status is named there with «عرض الجميع»); when students of the class never logged in, a toned notice with «تحديد الذين لم يدخلوا» and «إخفاء» appears above the table, so the page grows by that notice. The class bar and the table rows are unchanged."
+    },
+    {
+      "page": "state-focus-field",
+      "viewport": "all",
+      "reason": "Roster polish R2 (owner request 2026-12-16) — the selected class's summary figures and toolbar: the chosen figure is underlined in its tone, a zero figure is muted and the «لم يدخلوا بعد» number shows in its tone; the «الحالة» list is removed from the toolbar (a chosen status is named there with «عرض الجميع»); when students of the class never logged in, a toned notice with «تحديد الذين لم يدخلوا» and «إخفاء» appears above the table, so the page grows by that notice. The class bar and the table rows are unchanged. The focus / hover / menu scenes are captured on this page, so they show the same strip, toolbar and notice."
+    },
+    {
+      "page": "state-focus-nav",
+      "viewport": "all",
+      "reason": "Roster polish R2 (owner request 2026-12-16) — the selected class's summary figures and toolbar: the chosen figure is underlined in its tone, a zero figure is muted and the «لم يدخلوا بعد» number shows in its tone; the «الحالة» list is removed from the toolbar (a chosen status is named there with «عرض الجميع»); when students of the class never logged in, a toned notice with «تحديد الذين لم يدخلوا» and «إخفاء» appears above the table, so the page grows by that notice. The class bar and the table rows are unchanged. The focus / hover / menu scenes are captured on this page, so they show the same strip, toolbar and notice."
+    },
+    {
+      "page": "state-focus-row-action",
+      "viewport": "all",
+      "reason": "Roster polish R2 (owner request 2026-12-16) — the selected class's summary figures and toolbar: the chosen figure is underlined in its tone, a zero figure is muted and the «لم يدخلوا بعد» number shows in its tone; the «الحالة» list is removed from the toolbar (a chosen status is named there with «عرض الجميع»); when students of the class never logged in, a toned notice with «تحديد الذين لم يدخلوا» and «إخفاء» appears above the table, so the page grows by that notice. The class bar and the table rows are unchanged. The focus / hover / menu scenes are captured on this page, so they show the same strip, toolbar and notice."
+    },
+    {
+      "page": "state-hover-row",
+      "viewport": "all",
+      "reason": "Roster polish R2 (owner request 2026-12-16) — the selected class's summary figures and toolbar: the chosen figure is underlined in its tone, a zero figure is muted and the «لم يدخلوا بعد» number shows in its tone; the «الحالة» list is removed from the toolbar (a chosen status is named there with «عرض الجميع»); when students of the class never logged in, a toned notice with «تحديد الذين لم يدخلوا» and «إخفاء» appears above the table, so the page grows by that notice. The class bar and the table rows are unchanged. The focus / hover / menu scenes are captured on this page, so they show the same strip, toolbar and notice."
+    },
+    {
+      "page": "state-menu-open",
+      "viewport": "all",
+      "reason": "Roster polish R2 (owner request 2026-12-16) — the selected class's summary figures and toolbar: the chosen figure is underlined in its tone, a zero figure is muted and the «لم يدخلوا بعد» number shows in its tone; the «الحالة» list is removed from the toolbar (a chosen status is named there with «عرض الجميع»); when students of the class never logged in, a toned notice with «تحديد الذين لم يدخلوا» and «إخفاء» appears above the table, so the page grows by that notice. The class bar and the table rows are unchanged. The focus / hover / menu scenes are captured on this page, so they show the same strip, toolbar and notice."
     }
   ]
 }
