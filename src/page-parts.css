@@ -64,6 +64,13 @@
    overrode: the card is a row (the "⋯" trigger in its top corner), and an archived card stays fully legible. */
 .class-row.eb-class-row{ flex-direction:row; }
 .class-row.eb-class-row.archived{ opacity:1; }
+/* Roster polish R3 — «قائمة الصفوف» folds the class bar to one line: the selected class, its details and «تغيير الصف». The arrow
+   points up while the list is open (pressing folds it) and down while folded. */
+.eb-classes-fold svg{ transition:transform var(--eb-dur) var(--eb-ease); }
+.eb-classes-fold[aria-expanded="true"] svg{ transform:rotate(180deg); }
+.eb-class-folded{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-2) var(--eb-space-3); min-width:0; }
+.eb-class-folded-name{ color:var(--eb-text-heading); font-weight:var(--eb-fw-bold); overflow-wrap:anywhere; }
+.eb-class-folded .eb-button{ margin-inline-start:auto; }
 /* Summary strip: compact figures that double as the status filter. UX-R5 — ONE hairline strip (the cells sit on a 1 px gap
    over the hairline colour, see .eb-roster-stats); the pressed figure is a grey cell, its tone a small dot before the label
    (the label names it; the dot is decoration). */
@@ -347,6 +354,9 @@
   .eb-class-select{ padding:var(--eb-space-2); }
   /* U.1 — phone class bar: one sideways strip of cards (snap), the filter on a full row of its own */
   .eb-classes-pane{ padding:var(--eb-space-3); }
+  /* R3 — the phone header keeps its two-button width: «قائمة الصفوف» is an icon there (its name stays, visually hidden) */
+  .eb-classes-fold .eb-classes-fold-label{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+  .eb-classes-fold{ min-width:44px; justify-content:center; padding-inline:var(--eb-space-2); }
   .eb-class-toolbar .eb-segmented{ inline-size:100%; }
   .eb-class-toolbar .eb-class-filter{ flex-basis:100%; max-inline-size:none; }
   .eb-class-list{ grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:minmax(200px,78%); max-block-size:none; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x proximity; }
@@ -400,6 +410,7 @@
 @media (prefers-reduced-motion: reduce){
   .class-row,.eb-class-row,.eb-segmented > button,.eb-menu-trigger,.eb-search-field{ transition:none; }
   .eb-roster-stat,.eb-skeleton-dot,.eb-skeleton-bar{ transition:none; animation:none; }
+  .eb-classes-fold svg{ transition:none; }
 }
 @media print{
   .eb-classes-pane,.eb-roster-toolbar,.eb-bulk-bar,.eb-menu-trigger,.eb-section-actions,.eb-credential-box{ display:none !important; }
