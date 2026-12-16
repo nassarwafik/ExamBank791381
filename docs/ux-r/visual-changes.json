@@ -2105,6 +2105,36 @@
       "page": "learning-book",
       "viewport": "all",
       "reason": "BC3 (owner request 2026-12-15) — the book's home page in the library card's design: the top becomes a toned hero (the book's colour, a dotted band, a large round topic cover, the number of sections as a tag, a toned «بدء القراءة», the details as tiles) and the sections list takes the book's colour (a toned edge, toned numbers and «فتح القسم»); the page is taller. The sections, «قراءة صفوفي» and everything else keep their content and place."
+    },
+    {
+      "page": "students",
+      "viewport": "all",
+      "reason": "Roster polish R1 (owner request 2026-12-16) — the selected class's student table: one name column (the first name in bold, then the family name; its header sorts by «الاسم» or «العائلة») replaces the two name columns; identity numbers are masked («••••000») with «إظهار أرقام الهوية» in the toolbar; each letter avatar has its own colour; the person-icon details button is gone (the name opens the details). The page height and everything outside the table and its toolbar are unchanged."
+    },
+    {
+      "page": "state-focus-field",
+      "viewport": "all",
+      "reason": "Roster polish R1 (owner request 2026-12-16) — the selected class's student table: one name column (the first name in bold, then the family name; its header sorts by «الاسم» or «العائلة») replaces the two name columns; identity numbers are masked («••••000») with «إظهار أرقام الهوية» in the toolbar; each letter avatar has its own colour; the person-icon details button is gone (the name opens the details). The page height and everything outside the table and its toolbar are unchanged. The focus / hover / menu scenes are captured on this page, so they show the same table."
+    },
+    {
+      "page": "state-focus-nav",
+      "viewport": "all",
+      "reason": "Roster polish R1 (owner request 2026-12-16) — the selected class's student table: one name column (the first name in bold, then the family name; its header sorts by «الاسم» or «العائلة») replaces the two name columns; identity numbers are masked («••••000») with «إظهار أرقام الهوية» in the toolbar; each letter avatar has its own colour; the person-icon details button is gone (the name opens the details). The page height and everything outside the table and its toolbar are unchanged. The focus / hover / menu scenes are captured on this page, so they show the same table."
+    },
+    {
+      "page": "state-focus-row-action",
+      "viewport": "all",
+      "reason": "Roster polish R1 (owner request 2026-12-16) — the selected class's student table: one name column (the first name in bold, then the family name; its header sorts by «الاسم» or «العائلة») replaces the two name columns; identity numbers are masked («••••000») with «إظهار أرقام الهوية» in the toolbar; each letter avatar has its own colour; the person-icon details button is gone (the name opens the details). The page height and everything outside the table and its toolbar are unchanged. The focus / hover / menu scenes are captured on this page, so they show the same table."
+    },
+    {
+      "page": "state-hover-row",
+      "viewport": "all",
+      "reason": "Roster polish R1 (owner request 2026-12-16) — the selected class's student table: one name column (the first name in bold, then the family name; its header sorts by «الاسم» or «العائلة») replaces the two name columns; identity numbers are masked («••••000») with «إظهار أرقام الهوية» in the toolbar; each letter avatar has its own colour; the person-icon details button is gone (the name opens the details). The page height and everything outside the table and its toolbar are unchanged. The focus / hover / menu scenes are captured on this page, so they show the same table."
+    },
+    {
+      "page": "state-menu-open",
+      "viewport": "all",
+      "reason": "Roster polish R1 (owner request 2026-12-16) — the selected class's student table: one name column (the first name in bold, then the family name; its header sorts by «الاسم» or «العائلة») replaces the two name columns; identity numbers are masked («••••000») with «إظهار أرقام الهوية» in the toolbar; each letter avatar has its own colour; the person-icon details button is gone (the name opens the details). The page height and everything outside the table and its toolbar are unchanged. The focus / hover / menu scenes are captured on this page, so they show the same table."
     }
   ]
 }
