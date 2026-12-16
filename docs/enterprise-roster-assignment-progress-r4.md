@@ -48,7 +48,7 @@ Counted assignments that are not handed in and not yet due. They appear in the t
 
 A **shared** student (P11-A) is not asked for work that fell due before `sharedClasses[].addedAt`.
 
-A home student moved into the class is asked for every assignment of the class. No move date is recorded today. Recording one is decision 4, deferred to a later phase.
+A home student moved into the class was asked for every assignment of the class, because no move date was recorded. Recording one was decision 4, deferred to a later phase. **R5** now records it (`classJoinedAt`; `docs/enterprise-roster-move-date-missed-r5.md`), and a record without it still counts every assignment.
 
 ### Fail closed
 

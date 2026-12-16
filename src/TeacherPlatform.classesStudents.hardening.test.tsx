@@ -446,3 +446,66 @@ describe("roster polish R4 — «الواجبات» sorts by the share handed in
     } finally { ROSTERS.c1 = saved; }
   });
 });
+
+describe("roster polish R5 — «فاتهم واجب» counts and filters the students who missed one", () => {
+  const prog = (due: number, submitted: number) => ({ due, submitted, missing: due - submitted, inLateWindow: 0, lateUntil: "", openNow: 0, incomplete: false });
+  const strip = () => screen.getByRole("group", { name: /ملخص الصف/ });
+  const order = () => [...document.querySelectorAll(".eb-roster-table tbody td.eb-col-name strong")].map(n => n.textContent);
+
+  it("the figure counts current students with at least one missed; pressing it shows only them, pressing again shows everyone", async () => {
+    const saved = ROSTERS.c1;
+    ROSTERS.c1 = [
+      S1,                                                                                        // no counts: never «missed»
+      stu("p1", "أمل", "أ", "100000001", "c1", { assignmentProgress: prog(4, 4) } as Partial<Student>),
+      stu("p2", "باسل", "ب", "100000002", "c1", { assignmentProgress: prog(4, 1) } as Partial<Student>),
+      stu("p3", "تالا", "ت", "100000003", "c1", { assignmentProgress: prog(2, 1) } as Partial<Student>),
+      stu("p4", "ثامر", "ث", "100000004", "c1", { archived: true, active: false, assignmentProgress: prog(3, 0) } as Partial<Student>)
+    ];
+    try {
+      await mount();
+      const tile = () => within(strip()).getByRole("button", { name: /^فاتهم واجب/ });
+      expect(tile().textContent).toContain("2");                                                // p2, p3 (not the archived p4)
+      fireEvent.click(tile());
+      await waitFor(() => expect(tile().getAttribute("aria-pressed")).toBe("true"));
+      expect(order()).toEqual(["باسل", "تالا"]);
+      expect(document.querySelector(".eb-roster-filter-chip")?.textContent).toContain("فاتهم واجب");
+      expect(JSON.parse(localStorage.getItem("examBankViewPref:roster.status")!)).toBe("missedAssignment");
+      fireEvent.click(tile());
+      await waitFor(() => expect(order()).toEqual(["أمل", "باسل", "تالا", "ثامر", "علي"]));   // everyone again, the archived row too
+    } finally { ROSTERS.c1 = saved; }
+  });
+
+  it("a remembered «فاتهم واجب» comes back on this device: the page opens filtered to the students who missed one", async () => {
+    const saved = ROSTERS.c1;
+    localStorage.setItem("examBankViewPref:roster.status", JSON.stringify("missedAssignment"));
+    ROSTERS.c1 = [
+      { ...S1, assignmentProgress: prog(3, 2) } as Student,                                     // shown: the mount waits for «علي»
+      stu("p1", "أمل", "أ", "100000001", "c1", { assignmentProgress: prog(4, 4) } as Partial<Student>),
+      stu("p2", "باسل", "ب", "100000002", "c1", { assignmentProgress: prog(4, 1) } as Partial<Student>)
+    ];
+    try {
+      await mount();
+      await waitFor(() => expect(order()).toEqual(["باسل", "علي"]));   // «أمل» handed everything in: filtered out from the start
+      expect(within(strip()).getByRole("button", { name: /^فاتهم واجب/ }).getAttribute("aria-pressed")).toBe("true");
+    } finally { ROSTERS.c1 = saved; }
+  });
+
+  it("a class whose counts were unavailable has no such figure (never a «0» it cannot vouch for)", async () => {
+    const saved = ROSTERS.c1;
+    ROSTERS.c1 = [S1, stu("p1", "أمل", "أ", "100000001", "c1", { assignmentProgress: { unavailable: true } } as Partial<Student>)];
+    try {
+      await mount();
+      expect(within(strip()).queryByRole("button", { name: /^فاتهم واجب/ })).toBeNull();
+      expect(within(strip()).getAllByRole("button")).toHaveLength(5);
+    } finally { ROSTERS.c1 = saved; }
+  });
+
+  it("without counts there is no such figure, and a remembered «فاتهم واجب» shows everyone (never an empty list)", async () => {
+    localStorage.setItem("examBankViewPref:roster.status", JSON.stringify("missedAssignment"));
+    await mount();
+    expect(within(strip()).queryByRole("button", { name: /^فاتهم واجب/ })).toBeNull();
+    expect(within(strip()).getAllByRole("button")).toHaveLength(5);
+    expect(order()).toContain("علي");
+    expect(document.querySelector(".eb-roster-filter-chip")).toBeNull();
+  });
+});

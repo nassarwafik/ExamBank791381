@@ -31,6 +31,10 @@
 // student i of a class handed in i mod 5 of the past ones):
 //  14. «الواجبات» says «س / م» in <bdi> with a bar toned by what was missed and one sentence («سلّم …») for its tooltip and a screen
 //      reader; sorting by it puts the lowest share first; axe on the page with the column.
+// R5, at every width (the same seed):
+//  15. the summary strip's sixth figure «فاتهم واجب» counts the students with something missed (one row of six; three columns on a
+//      tablet, two on a phone; no label wraps);
+//      pressing it shows only them and names the filter; axe and (touch) 44 px targets with it pressed; pressing again shows all.
 // S.4, once at 1024 px after the widths above (it deletes and archives, so it runs last):
 //  11. one term for assignments («الواجبات», never «الوظائف») on the page and in the student sheet; the roster table is named
 //      «طلاب <class>»; each row's details button names its student; an assignments cell of a class with nothing due reads
@@ -308,6 +312,33 @@ for (const vp of VIEWPORTS) {
   if (vp.touch) await touchCheck(page, ".eb-roster-table", "assignments column", at);
   await page.getByRole("button", { name: /^العائلة/ }).first().click();   // back to the default order (family name) for the checks below
   await page.waitForTimeout(200);
+  // 15. Roster polish R5 — «فاتهم واجب»: the figure, then the filter it is
+  const missedWanted = parsed.filter(c => c && c.s < c.d).length;
+  const tile = page.getByRole("group", { name: /ملخص الصف/ }).getByRole("button", { name: /^فاتهم واجب/ });
+  const tileText = (await tile.count()) ? await tile.textContent() : "";
+  check("missed figure " + at, tileText === "فاتهم واجب" + missedWanted, "the strip's sixth figure «فاتهم واجب» counts the students who missed one (" + JSON.stringify(tileText) + ", wanted " + missedWanted + ")");
+  const strip = await page.evaluate(() => {
+    const el = document.querySelector(".eb-roster-stats");
+    const wrapped = [...el.querySelectorAll(".eb-roster-stat-label")].filter(l => l.getBoundingClientRect().height > 1.6 * parseFloat(getComputedStyle(l).lineHeight || "20")).map(l => l.textContent);
+    return { cols: getComputedStyle(el).gridTemplateColumns.split(" ").length, wrapped };
+  });
+  const wantCols = vp.width < 768 ? 2 : vp.width < 1024 ? 3 : 6;
+  check("missed figure " + at, strip.cols === wantCols, "the strip lays its six figures in " + strip.cols + " columns (wanted " + wantCols + ": two on a phone, three on a tablet, one row above)");
+  check("missed figure " + at, strip.wrapped.length === 0, "no figure's label wraps to a second line" + (strip.wrapped.length ? " (" + strip.wrapped.join(", ") + ")" : ""));
+  if (tileText) {
+    await tile.click();
+    await page.waitForTimeout(300);
+    const filtered = (await cellsOf()).map(c => /^(\d+) \/ (\d+)$/.exec(c.figure)).map(m2 => (m2 ? +m2[2] - +m2[1] : -1));
+    const chip = await page.locator(".eb-roster-filter-chip").textContent().catch(() => "");
+    check("missed figure " + at, filtered.length === missedWanted && filtered.every(n => n > 0) && (await tile.getAttribute("aria-pressed")) === "true" && /فاتهم واجب/.test(chip || ""),
+      "pressing it shows only those " + missedWanted + " students (" + filtered.length + " rows) and names the filter in the chip");
+    await page.screenshot({ path: path.join(out, "missed-" + vp.width + ".png"), fullPage: vp.width === 390 });
+    await axe(page, "missed figure " + at);
+    if (vp.touch) await touchCheck(page, ".eb-roster-stats", "missed figure", at);
+    await tile.click();
+    await page.waitForTimeout(300);
+    check("missed figure " + at, (await page.locator(".eb-roster-table tbody tr").count()) === 12, "pressing it again shows everyone");
+  }
   // 9. the archive view
   await page.getByRole("button", { name: /^الأرشيف/ }).click();
   await page.waitForTimeout(600);

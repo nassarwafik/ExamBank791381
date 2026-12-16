@@ -20,7 +20,7 @@ export type RosterPaneProps = {
   classActive: boolean;
   students: Student[];
   visibleStudents: Student[];
-  stats: { total: number; active: number; disabled: number; archived: number; neverLogged: number };
+  stats: { total: number; active: number; disabled: number; archived: number; neverLogged: number; missedAssignment?: number };
   /** The selected class's roster is not loaded yet (or, with no class selected, the classes are still loading). */
   loading: boolean;
   /** A read of the already loaded roster is in flight (the rows stay; only «تحديث» waits). */
@@ -62,7 +62,9 @@ const STAT_FILTERS: Array<{ key: keyof RosterPaneProps["stats"]; filter: StatusF
   { key: "active", filter: "active", label: "فعّال", tone: "success" },
   { key: "disabled", filter: "disabled", label: "معطّل", tone: "attention" },
   { key: "archived", filter: "archived", label: "مؤرشف", tone: "neutral" },
-  { key: "neverLogged", filter: "neverLogged", label: "لم يدخلوا بعد", tone: "info" }
+  { key: "neverLogged", filter: "neverLogged", label: "لم يدخلوا بعد", tone: "info" },
+  // Roster polish R5 (decision 7) — present only when the server sent assignment counts (stats.missedAssignment is then a number).
+  { key: "missedAssignment", filter: "missedAssignment", label: "فاتهم واجب", tone: "danger" }
 ];
 const SKELETON_ROWS = 5;
 
@@ -141,7 +143,8 @@ export default function RosterPane(p: RosterPaneProps) {
   const neverLoggedIds = p.students.filter(s => !s.archived && !s.lastLoginAt && !s.shared).map(s => s.userId);
   const neverLoggedPicked = neverLoggedIds.length > 0 && neverLoggedIds.every(id => p.selectedIds.includes(id));
   const showNudge = ready && p.classActive && p.stats.neverLogged > 0 && !p.credentialBatch && !nudgeHidden.has(classroom.classId);
-  const activeFilter = p.statusFilter === "all" ? null : STAT_FILTERS.find(f => f.filter === p.statusFilter) ?? null;
+  const statFilters = STAT_FILTERS.filter(f => p.stats[f.key] !== undefined);
+  const activeFilter = p.statusFilter === "all" ? null : statFilters.find(f => f.filter === p.statusFilter) ?? null;
   const statusTone = (s: Student) => s.archived ? "neutral" : s.active ? "success" : "warn";
   let tableBody: ReactNode;
   if (p.loadError) tableBody = (
@@ -177,10 +180,10 @@ export default function RosterPane(p: RosterPaneProps) {
 
       {p.credentialBox && <CredentialBox key={p.credentialBox.password} box={p.credentialBox} onCopy={p.onCopyCredentialBox} onHide={p.onHideCredentialBox} />}
 
-      <div className="student-admin-stats eb-roster-stats" role="group" aria-label="ملخص الصف — اختر رقمًا لعرض طلابه" aria-busy={!ready || undefined}>
-        {STAT_FILTERS.map(f => (
+      <div className={"student-admin-stats eb-roster-stats" + (statFilters.length > 5 ? " has-six" : "")} role="group" aria-label="ملخص الصف — اختر رقمًا لعرض طلابه" aria-busy={!ready || undefined}>
+        {statFilters.map(f => (
           <button key={f.key} type="button" className={"eb-roster-stat tone-" + f.tone + (ready && p.stats[f.key] === 0 ? " is-zero" : "")} aria-pressed={p.statusFilter === f.filter} onClick={() => p.onStatusFilter(p.statusFilter === f.filter ? "all" : f.filter)}>
-            <span className="eb-roster-stat-label">{f.label}</span><strong className="eb-roster-stat-value">{shown(p.stats[f.key])}</strong>
+            <span className="eb-roster-stat-label">{f.label}</span><strong className="eb-roster-stat-value">{shown(p.stats[f.key] ?? 0)}</strong>
           </button>
         ))}
       </div>
