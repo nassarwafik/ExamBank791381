@@ -1,0 +1,195 @@
+/* PC5 — the student's «مشاريعي» in the projects' card design (owner request 2026-12-16), the same look as the teacher's
+   project cards (PC1) and the learning library's book cards (BC1).
+   - The project cards (several projects): a tinted dotted band, the project's round topic cover overlapping it with the rank
+     artwork beside it, a slim progress line, the facts as tiles and a toned, round «فتح المشروع».
+   - One project: the rank hero on the project's toned dotted band with its topic cover, the next step as a toned card with a
+     round «أنجزتها», the diagrams card as a soft tile, each group as a rounded card, and each stage with a status edge
+     (approved green, waiting blue, in progress / marked by the student amber). A finished project (100%) turns the hero and
+     the cover green.
+   Presentation only: names, texts, roles, buttons and requests are unchanged; the cover, band and progress line are
+   decorative (`aria-hidden`, no text). The look comes from projectLook.ts. Scope: `.eb-pc-sp*` only; it supersedes, by
+   specificity, the flat card rules of studentportal-pro.css and student-portal-v2.css. Design tokens only, logical sides
+   only, light and dark. */
+
+/* ---------- Tone: the project's three colours, from the design system's book palette ---------- */
+.eb-pc-sp-card, .eb-pc-sp {
+  --pcs-tone: var(--eb-primary); --pcs-ink: var(--eb-primary-strong); --pcs-soft: var(--eb-primary-050);
+  --pcs-line: color-mix(in srgb, var(--pcs-tone) 30%, transparent);
+}
+.eb-pc-sp-card[data-tone="blue"],  .eb-pc-sp[data-tone="blue"]  { --pcs-tone: var(--eb-book-blue);  --pcs-ink: var(--eb-book-blue-ink);  --pcs-soft: var(--eb-book-blue-soft); }
+.eb-pc-sp-card[data-tone="rose"],  .eb-pc-sp[data-tone="rose"]  { --pcs-tone: var(--eb-book-rose);  --pcs-ink: var(--eb-book-rose-ink);  --pcs-soft: var(--eb-book-rose-soft); }
+.eb-pc-sp-card[data-tone="amber"], .eb-pc-sp[data-tone="amber"] { --pcs-tone: var(--eb-book-amber); --pcs-ink: var(--eb-book-amber-ink); --pcs-soft: var(--eb-book-amber-soft); }
+
+/* The round topic cover (card and hero). */
+.eb-pc-sp-cover {
+  position: relative; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  inline-size: 72px; block-size: 72px; border-radius: 50%;
+  color: var(--pcs-ink);
+  background: radial-gradient(circle at 32% 28%, var(--eb-surface) 0, var(--pcs-soft) 74%);
+  border: 2px solid var(--pcs-line);
+  box-shadow: 0 0 0 5px var(--eb-surface), 0 12px 24px -12px color-mix(in srgb, var(--pcs-tone) 75%, transparent);
+}
+.eb-pc-sp-cover::after {
+  content: ""; position: absolute; inset: 6px;
+  border: 1px dashed var(--pcs-line); border-radius: 50%; pointer-events: none;
+}
+
+/* ================= The project cards ================= */
+.eb-sp-project-cards > li:has(> .eb-pc-sp-card) { display: flex; min-width: 0; }
+.eb-sp-project-card.eb-pc-sp-card {
+  flex: 1 1 auto; flex-direction: column; align-items: stretch; gap: 0; padding: 0; overflow: hidden;
+  border: 1px solid var(--eb-line); border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+  transition: transform var(--eb-dur) var(--eb-ease), box-shadow var(--eb-dur) var(--eb-ease), border-color var(--eb-dur) var(--eb-ease);
+}
+.eb-sp-project-card.eb-pc-sp-card:hover,
+.eb-sp-project-card.eb-pc-sp-card:focus-within { border-color: var(--pcs-line); box-shadow: var(--eb-sh-md); }
+.eb-sp-project-card.eb-pc-sp-card:hover { transform: translateY(-3px); }
+
+.eb-pc-sp-band {
+  flex: 0 0 auto; block-size: 72px;
+  background:
+    radial-gradient(circle at 14% 135%, color-mix(in srgb, var(--pcs-tone) 16%, transparent) 0 56px, transparent 57px),
+    radial-gradient(color-mix(in srgb, var(--pcs-tone) 24%, transparent) 1.2px, transparent 1.7px) 0 0 / 14px 14px,
+    linear-gradient(135deg, var(--pcs-soft), color-mix(in srgb, var(--pcs-soft) 35%, var(--eb-surface)));
+  border-block-end: 1px solid var(--pcs-line);
+}
+.eb-pc-sp-card-head {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: var(--eb-space-3);
+  margin-block-start: -40px; padding-inline: var(--eb-space-4);
+}
+.eb-pc-sp-card .eb-sp-project-card-art { margin-block-end: var(--eb-space-1); }
+
+.eb-pc-sp-card .eb-sp-project-card-body {
+  flex: 1 1 auto; gap: var(--eb-space-3); padding: var(--eb-space-3) var(--eb-space-4) var(--eb-space-4);
+}
+.eb-pc-sp-card .eb-sp-project-card-title { font-size: var(--eb-fs-20); }
+
+/* A slim progress line (decorative: the figure is in the facts). */
+.eb-pc-sp-meter { block-size: 8px; border-radius: var(--eb-pill); background: var(--eb-chrome-active); overflow: hidden; }
+.eb-pc-sp-meter > span { display: block; block-size: 100%; border-radius: inherit; background: var(--pcs-tone); }
+
+/* The facts as tiles with a toned edge. */
+.eb-pc-sp-card .eb-sp-project-card-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--eb-space-2); }
+.eb-pc-sp-card .eb-sp-project-card-facts > div {
+  flex-direction: column; gap: 2px; padding: var(--eb-space-2) var(--eb-space-3);
+  background: var(--eb-surface-2); border-radius: var(--eb-r); border-inline-start: 3px solid var(--pcs-line);
+}
+.eb-pc-sp-card .eb-sp-project-card-facts dt { font-size: var(--eb-fs-12); }
+.eb-pc-sp-card .eb-sp-project-card-facts dt::after { content: none; }
+
+/* «فتح المشروع»: toned and round, at the foot. */
+.eb-pc-sp-card .eb-sp-project-card-body > .eb-button {
+  margin-block-start: auto; align-self: stretch;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--eb-space-2);
+  min-block-size: 44px; border-radius: var(--eb-pill);
+}
+.eb-pc-sp-card .eb-sp-project-card-body > .eb-button.is-primary { background: var(--pcs-ink); border-color: var(--pcs-ink); color: var(--eb-surface); }
+.eb-pc-sp-card .eb-sp-project-card-body > .eb-button.is-primary:hover {
+  background: color-mix(in srgb, var(--pcs-ink) 82%, var(--eb-text-heading));
+  border-color: color-mix(in srgb, var(--pcs-ink) 82%, var(--eb-text-heading));
+}
+.eb-pc-sp-card .eb-sp-project-card-body > .eb-button:focus-visible { outline: var(--eb-focus-ring); outline-offset: var(--eb-focus-offset); }
+
+/* A finished project (100%): its card and its page take the success colours instead of the project's tone — band, cover,
+   line, tiles and buttons — so it stands apart from the projects still in progress. */
+.eb-pc-sp-card[data-complete], .eb-pc-sp[data-complete] {
+  --pcs-tone: var(--eb-success); --pcs-ink: var(--eb-success-tx); --pcs-soft: var(--eb-success-bg);
+}
+.eb-sp-project-card.eb-pc-sp-card[data-complete] { border-color: color-mix(in srgb, var(--eb-success) 55%, transparent); }
+.eb-pc-sp-card[data-complete] .eb-pc-sp-meter > span { background: var(--eb-success); }
+.eb-pc-sp-card[data-complete] .eb-pc-sp-cover { background: var(--eb-success); color: var(--eb-surface); border-color: var(--eb-success); }
+.eb-pc-sp-card[data-complete] .eb-pc-sp-cover::after { border-color: color-mix(in srgb, var(--eb-surface) 60%, transparent); }
+
+/* ================= One project ================= */
+/* The hero on the toned, dotted band, the topic cover as a medallion centred on its top edge. */
+.eb-pc-sp-hero { position: relative; min-width: 0; margin-block-start: 26px; }
+.eb-pc-sp-hero > .eb-pc-sp-cover {
+  position: absolute; z-index: 1; inset-block-start: -26px; inset-inline: 0; margin-inline: auto;
+  inline-size: 52px; block-size: 52px; box-shadow: 0 0 0 4px var(--eb-surface);
+}
+.eb-pc-sp-hero > .eb-pc-sp-cover::after { inset: 4px; }
+.eb-sp-project.eb-pc-sp .eb-pc-sp-hero .eb-prh,
+.eb-sp-project.eb-pc-sp .eb-pc-sp-hero > .eb-progress {
+  border: 1px solid var(--pcs-line); border-radius: var(--eb-r-xl);
+  background:
+    radial-gradient(color-mix(in srgb, var(--pcs-tone) 20%, transparent) 1.2px, transparent 1.7px) 0 0 / 14px 14px,
+    linear-gradient(160deg, var(--pcs-soft), var(--eb-surface) 65%);
+}
+.eb-sp-project.eb-pc-sp .eb-pc-sp-hero .eb-prh { padding-block-start: calc(var(--eb-space-4) + 24px); }
+.eb-sp-project.eb-pc-sp .eb-pc-sp-hero > .eb-progress { padding: calc(var(--eb-space-4) + 24px) var(--eb-space-4) var(--eb-space-4); }
+.eb-sp-project.eb-pc-sp .eb-pc-sp-hero .eb-ppc-fill { stroke: var(--pcs-tone); }
+
+/* The next step: a toned card with a round «أنجزتها». */
+.eb-sp-project.eb-pc-sp .eb-sp-next-card {
+  padding: var(--eb-space-3) var(--eb-space-4);
+  background: var(--pcs-soft); border: 1px solid var(--pcs-line); border-inline-start: 4px solid var(--pcs-tone); border-radius: var(--eb-r-lg);
+}
+.eb-sp-project.eb-pc-sp .eb-sp-next-card p { color: var(--pcs-ink); font-weight: var(--eb-fw-semibold); }
+.eb-sp-project.eb-pc-sp .eb-sp-next-card p strong { color: var(--eb-text-heading); }
+.eb-sp-project.eb-pc-sp .eb-sp-next-card .eb-button.is-primary { border-radius: var(--eb-pill); background: var(--pcs-ink); border-color: var(--pcs-ink); color: var(--eb-surface); padding-inline: var(--eb-space-4); }
+.eb-sp-project.eb-pc-sp .eb-sp-next-card .eb-button.is-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--pcs-ink) 82%, var(--eb-text-heading)); border-color: color-mix(in srgb, var(--pcs-ink) 82%, var(--eb-text-heading));
+}
+
+/* The evaluation card and the diagrams card as rounded soft tiles. */
+.eb-sp-project.eb-pc-sp .eb-eval-card { border-radius: var(--eb-r-xl); }
+.eb-sp-project.eb-pc-sp .eb-eval-bar > span { background: var(--pcs-tone); }
+.eb-sp-project.eb-pc-sp .eb-sp-diagrams-card {
+  padding: var(--eb-space-3) var(--eb-space-4);
+  background: var(--eb-surface-2); border: 1px dashed var(--pcs-line); border-radius: var(--eb-r-lg);
+}
+.eb-sp-project.eb-pc-sp .eb-sp-diagrams-card .eb-button { border-radius: var(--eb-pill); border-color: var(--pcs-line); color: var(--pcs-ink); }
+
+/* Each group as a rounded card; its count chip in the tone. */
+.eb-sp-project.eb-pc-sp .eb-sp-project-group {
+  padding: var(--eb-space-2) var(--eb-space-3) var(--eb-space-3);
+  background: var(--eb-surface); border: 1px solid var(--eb-line); border-radius: var(--eb-r-xl);
+}
+.eb-sp-project.eb-pc-sp .eb-sp-group-count { background: var(--pcs-soft); color: var(--pcs-ink); }
+.eb-sp-project.eb-pc-sp .eb-sp-group-count.is-done { background: var(--eb-success-bg); color: var(--eb-success-tx); }
+
+/* Each stage: a rounded row with a status edge; «أنجزتها» round. */
+.eb-sp-project.eb-pc-sp .eb-sp-stage { border-radius: var(--eb-r-lg); border-inline-start: 4px solid var(--eb-line-2); }
+.eb-sp-project.eb-pc-sp .eb-sp-stage.is-approved { border-inline-start-color: var(--eb-success); }
+.eb-sp-project.eb-pc-sp .eb-sp-stage.is-ready { border-inline-start-color: var(--eb-info); }
+.eb-sp-project.eb-pc-sp .eb-sp-stage.is-in-progress,
+.eb-sp-project.eb-pc-sp .eb-sp-stage.is-self-reported { border-inline-start-color: var(--eb-warn); }
+.eb-sp-project.eb-pc-sp .eb-sp-stage .eb-button.eb-sp-done-btn { border-radius: var(--eb-pill); border-color: var(--pcs-line); color: var(--pcs-ink); padding-inline: var(--eb-space-3); }
+.eb-sp-project.eb-pc-sp .eb-sp-stage .eb-button.eb-sp-done-btn:hover:not(:disabled) { background: var(--pcs-soft); }
+.eb-sp-project.eb-pc-sp .eb-sp-stage-note { padding: var(--eb-space-1) var(--eb-space-2); background: var(--eb-info-bg); border-radius: var(--eb-r); }
+
+/* A finished project: the hero and the cover turn green. */
+.eb-sp-project.eb-pc-sp[data-complete] .eb-pc-sp-hero .eb-prh,
+.eb-sp-project.eb-pc-sp[data-complete] .eb-pc-sp-hero > .eb-progress {
+  border-color: color-mix(in srgb, var(--eb-success) 55%, transparent);
+  background:
+    radial-gradient(color-mix(in srgb, var(--eb-success) 20%, transparent) 1.2px, transparent 1.7px) 0 0 / 14px 14px,
+    linear-gradient(160deg, var(--eb-success-bg), var(--eb-surface) 65%);
+}
+.eb-sp-project.eb-pc-sp[data-complete] .eb-pc-sp-hero .eb-ppc-fill { stroke: var(--eb-success); }
+.eb-sp-project.eb-pc-sp[data-complete] .eb-pc-sp-hero > .eb-pc-sp-cover { background: var(--eb-success); color: var(--eb-surface); border-color: var(--eb-success); }
+.eb-sp-project.eb-pc-sp[data-complete] .eb-pc-sp-hero > .eb-pc-sp-cover::after { border-color: color-mix(in srgb, var(--eb-surface) 60%, transparent); }
+
+/* ---------- Phone ---------- */
+@media (max-width: 767px) {
+  .eb-pc-sp-band { block-size: 64px; }
+  .eb-pc-sp-card-head { margin-block-start: -36px; }
+  .eb-pc-sp-card .eb-pc-sp-cover { inline-size: 64px; block-size: 64px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eb-sp-project-card.eb-pc-sp-card { transition: none; }
+  .eb-sp-project-card.eb-pc-sp-card:hover { transform: none; }
+}
+
+@media (forced-colors: active) {
+  .eb-sp-project-card.eb-pc-sp-card, .eb-pc-sp-cover,
+  .eb-sp-project.eb-pc-sp .eb-sp-project-group, .eb-sp-project.eb-pc-sp .eb-sp-next-card { border: 1px solid CanvasText; }
+  .eb-pc-sp-band, .eb-pc-sp-meter { background: Canvas; border: 1px solid CanvasText; }
+  .eb-pc-sp-meter > span { background: CanvasText; }
+}
+
+@media print {
+  .eb-pc-sp-band, .eb-pc-sp-hero > .eb-pc-sp-cover { display: none; }
+  .eb-pc-sp-card-head { margin-block-start: 0; }
+}

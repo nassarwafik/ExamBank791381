@@ -22,6 +22,9 @@ import type { ExamFormSummary } from "./examForm/types";
 import DiagramAttachPanel from "./examForm/DiagramAttachPanel";
 import { lazyWithRetry } from "../lazyWithRetry";
 import ToolDockBoundary from "../studentTools/ToolDockBoundary";
+import { projectLook } from "./projectLook";
+import ProjectIcon from "./projectIcons";
+import "./student-project-cards.css";
 
 // DG1 (docs/enterprise-diagram-editor-design.md) — «محرّر المخططات» on the project page: the student draws the project book's diagrams
 // (UML, ERD, DSD, DFD, the network topology) and saves them as pictures. Its own chunk, loaded when the student opens it; nothing is sent.
@@ -61,11 +64,19 @@ function ProjectCard({ project, contribution, onOpen }: { project: StudentProjec
   const evaluation = normalizeProjectEvaluation(project.evaluation);
   const rank = perf ? projectRankVisual(perf.tier) : null;
   const headingId = "eb-sp-project-card-" + project.projectCode;
+  // PC5 — the card's look (tone, topic icon) from the same static table as the teacher's project cards; decorative only.
+  const look = projectLook(project.projectCode);
+  const done = project.summary.complete || project.summary.overallProgress >= 100;
   return (
-    <article className="eb-sp-project-card" aria-labelledby={headingId}>
-      {rank && <img className="eb-sp-project-card-art" {...visualImgProps(rank.images, 48)} alt="" aria-hidden="true" width={48} height={48} loading="lazy" decoding="async" />}
+    <article className="eb-sp-project-card eb-pc-sp-card" data-tone={look.tone} data-complete={done ? "" : undefined} aria-labelledby={headingId}>
+      <div className="eb-pc-sp-band" aria-hidden="true" />
+      <div className="eb-pc-sp-card-head">
+        <span className="eb-pc-sp-cover" aria-hidden="true"><ProjectIcon icon={look.icon} size={30} /></span>
+        {rank && <img className="eb-sp-project-card-art" {...visualImgProps(rank.images, 48)} alt="" aria-hidden="true" width={48} height={48} loading="lazy" decoding="async" />}
+      </div>
       <div className="eb-sp-project-card-body">
         <h3 id={headingId} className="eb-sp-project-card-title">{project.title}</h3>
+        <div className="eb-pc-sp-meter" aria-hidden="true"><span style={{ inlineSize: clampPercent(project.summary.overallProgress) + "%" }} /></div>
         <dl className="eb-sp-project-card-facts">
           {project.className && <div><dt>الصف</dt><dd data-testid="project-class">{project.className}</dd></div>}
           <div><dt>التقدم</dt><dd dir="ltr">{project.summary.overallProgress}%</dd></div>
@@ -74,7 +85,7 @@ function ProjectCard({ project, contribution, onOpen }: { project: StudentProjec
           {rank && <div><dt>القوة</dt><dd>{rank.title}</dd></div>}
         </dl>
         {contribution && <p className="eb-sp-project-strength">يضيف إلى قوتك العامة: <strong dir="ltr">{contribution.strengthPoints} / {PROJECT_MAX_STRENGTH_POINTS}</strong></p>}
-        <button type="button" className="eb-button is-primary is-small" onClick={onOpen}>فتح المشروع</button>
+        <button type="button" className="eb-button is-primary is-small" onClick={onOpen}>فتح المشروع<IconChevronBack size={14} aria-hidden="true" /></button>
       </div>
     </article>
   );
@@ -119,6 +130,8 @@ function OneProject({ project, contribution, onBack, token, onChanged, readOnly 
   const s = project.summary;
   const next = project.nextStages ? project.nextStages[track] : null;
   const trackMeta = project.tracks.find(t => t.trackId === track);
+  const look = projectLook(project.projectCode);                                   // PC5 — decorative tone and topic icon
+  const projectDone = s.complete || s.overallProgress >= 100;
   const [pending, setPending] = useState<Set<string>>(() => new Set());           // stage ids in flight: their buttons are disabled
   const [message, setMessage] = useState<{ tone: "ok" | "error"; text: string } | null>(null);
   const [filter, setFilter] = useState<StageFilter>(() => openingFilter(project, project.tracks[0]?.trackId || ""));
@@ -192,9 +205,13 @@ function OneProject({ project, contribution, onBack, token, onChanged, readOnly 
   );
 
   return (
-    <div className="eb-sp-project" data-project-code={project.projectCode}>
+    <div className="eb-sp-project eb-pc-sp" data-project-code={project.projectCode} data-tone={look.tone} data-complete={projectDone ? "" : undefined}>
       {onBack && <button type="button" className="eb-button is-quiet is-small eb-sp-project-back" onClick={onBack}><IconChevronBack size={18} className="eb-flip-rtl" aria-hidden="true" />العودة إلى المشاريع</button>}
-      {perf ? <ProjectRankHero title={project.title} performance={perf} audience="student" /> : <ProgressBar label="التقدم العام" value={s.overallProgress} />}
+      {/* PC5 — the hero sits on the project's toned, dotted band with its round topic cover (decorative; no text added). */}
+      <div className="eb-pc-sp-hero">
+        <span className="eb-pc-sp-cover" aria-hidden="true"><ProjectIcon icon={look.icon} size={26} /></span>
+        {perf ? <ProjectRankHero title={project.title} performance={perf} audience="student" /> : <ProgressBar label="التقدم العام" value={s.overallProgress} />}
+      </div>
       {/* This project's share of the GLOBAL Strength as the SERVER derived it (round(overallProgress × 4), ≤ 400) —
           distinct from the project rank (/600) in the hero. Rendered, never computed here. UX-S4: the progress is the
           hero's circle, so this line names only what the project adds to the student's general Strength. */}
