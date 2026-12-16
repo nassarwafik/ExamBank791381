@@ -1,5 +1,6 @@
 
 import {useEffect,useMemo,useRef,useState,useCallback,Suspense,lazy,type ReactNode} from "react";
+import {assignmentTypeLabel} from "./assignments/assignmentType";
 import {RevisionBanner,RevisionQuestionNote} from "./student/exam/RevisionNotes";
 import {isLockedInRevision,type RevisionView} from "./student/exam/revisionView";   // Tadris+ TU3 — a task returned for revision
 import ToolDockBoundary from "./studentTools/ToolDockBoundary";
@@ -67,7 +68,7 @@ import type {SaveStateKind} from "./studentSaveState";
 import {NETWORK_ERROR_TEXT,UNEXPECTED_RESPONSE_TEXT,safeJson,userFacingMessage} from "./userFacingErrors";
 
 type ExamBody={presentation?:unknown;title?:string;metadata?:{school?:string;subject?:string;grade?:string;className?:string;generalInstructions?:string};presentationTheme?:string;coverPage?:ExamCoverPage;questions?:Question[];sections?:ExamSection[];studentTools?:unknown};
-type Assignment={assignmentId:string;title:string;instructions:string;openAt:string;dueAt:string;effectiveDueAt?:string;maxAttempts:number;questionCount:number;totalMarks:number;durationMinutes?:number;requiresStart?:boolean;timed?:boolean;attemptPolicy?:string;marksDistribution?:MarksDistribution;exam:ExamBody};
+type Assignment={assignmentId:string;title:string;assignmentType?:string;instructions:string;openAt:string;dueAt:string;effectiveDueAt?:string;maxAttempts:number;questionCount:number;totalMarks:number;durationMinutes?:number;requiresStart?:boolean;timed?:boolean;attemptPolicy?:string;marksDistribution?:MarksDistribution;exam:ExamBody};
 type Answers=Record<string,Answer>;
 type Result={resultsVisible?:boolean;resultsVisibility?:string;resultsVisibleAt?:string;autoGradingPending?:boolean;autoGradingStatus?:string;technicalHolds?:number;attemptNumber:number;submittedAt:string;score:number;totalMarks:number;percentage:number;manualReviewMarks:number;finalized:boolean;gradingStatus?:GradingStatus;teacherFeedback?:string;timedOut?:boolean;startedAt?:string;endedAt?:string;endReason?:string;questionGrades?:Array<{questionId:string;score:number;maxMarks:number;correct:boolean;manualReview:boolean}>;questionBreakdown?:QuestionBreakdown;late?:unknown;rawScore?:number;latePenalty?:number};
 // Grading status is server-authoritative (result.gradingStatus). For an older cached result the SHARED
@@ -958,7 +959,7 @@ export default function StudentExamPage({token,assignment,studentName,className,
   }
   return shell(<div className="iex-wrap">
    {error&&<div className="platform-error iex-error">{error}</div>}
-   <section className="iex-start-card"><span className="iex-eyebrow">{timed?"محاولة مؤقتة":"محاولة"}</span><h1>{assignment.title}</h1><p>{assignment.instructions}</p><LateWindowNotice lateWindow={state?.lateWindow}/>
+   <section className="iex-start-card"><span className="iex-eyebrow">{assignmentTypeLabel(assignment.assignmentType)?assignmentTypeLabel(assignment.assignmentType)+" · ":""}{timed?"محاولة مؤقتة":"محاولة"}</span><h1>{assignment.title}</h1><p>{assignment.instructions}</p><LateWindowNotice lateWindow={state?.lateWindow}/>
     {strictWarning}
     {toolsNotice}
     <div className="iex-start-meta">{timed&&<span>مدة المحاولة: <strong>{dur}</strong></span>}<span>{assignment.questionCount} سؤال · {assignment.totalMarks} علامة</span><span>المحاولة {(state?.attemptsUsed||0)+1} / {state?.allowedAttempts||assignment.maxAttempts}</span></div>

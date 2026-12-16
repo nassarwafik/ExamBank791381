@@ -7,6 +7,8 @@ const {sanitizeExamForStudent,sanitizeCoverForStudent}=require("../lib/student-e
 const {projectPresentationForStudent}=require("../lib/shared-finalization/presentation/presentationModel");
 const {projectStudentToolsForPreStart,studentToolsForContext}=require("../lib/shared-finalization/studentTools/studentToolsSpec");   // Phase T1 / T5 (sheet content withheld pre-start); WL-X (tools that are not for an exam)
 const {examActivityContext}=require("../lib/shared-finalization/assessmentActivityPolicy");
+const {assignmentTypeOf}=require("../lib/assignment-type");   // P4 — the optional type label, shown only when the assignment has one
+const typeField=a=>assignmentTypeOf(a)?{assignmentType:assignmentTypeOf(a)}:{};
 // WL-X — the tools the start screen announces: the pre-start projection, through the SAME context rule as the started exam (the
 // assignment's server-stamped "training" / "exam" wins; otherwise the exam's own cover decides), so it never announces a tool the
 // started exam will not carry.
@@ -55,7 +57,7 @@ function preStartAssignment(a,timed,attemptPolicy){
  return {assignmentId:a.assignmentId,title:a.title,instructions:a.instructions,openAt:a.openAt||"",dueAt:a.dueAt||"",
   effectiveDueAt:"",maxAttempts:Math.max(1,Number(a.maxAttempts||1)),durationMinutes:timed?Number(a.durationMinutes||0):0,
   sourceExamTitle:a.sourceExamTitle||"",questionCount:Number(a.questionCount||0),totalMarks:Number(a.totalMarks||0),
-  requiresStart:true,timed:!!timed,attemptPolicy:attemptPolicy||"continuous",marksDistribution:safeMarksDistribution(snap),
+  requiresStart:true,timed:!!timed,attemptPolicy:attemptPolicy||"continuous",...typeField(a),marksDistribution:safeMarksDistribution(snap),
   exam:{title:snap.title||a.title,metadata:snap.metadata||{},presentationTheme:snap.presentationTheme||"",coverPage:snap.coverPage?sanitizeCoverForStudent(preStartCover(snap.coverPage))||null:null,   // 20D.1: the strict cover allow-list (rich instructions projected)
    // Phase 20D.1 — the strictly projected enterprise presentation (canonical copy or absent) so the cover / start screen is themed.
    ...(presentationForPreStart(snap.presentation)?{presentation:presentationForPreStart(snap.presentation)}:{}),
@@ -90,7 +92,7 @@ async function handler(request,deps={},obs=null){
   // (requiresStart false) keeps its historical behavior and receives the full exam immediately.
   if(ts.requiresStart&&(!ts.activeAttempt||ts.activeAttempt.status==="paused")){return {status:200,jsonBody:{ok:true,assignment:preStartAssignment(a,ts.timed,ts.attemptPolicy)}}}
   const effectiveDueAt=av.effectiveDueAt;
-  return {status:200,jsonBody:{ok:true,assignment:{assignmentId:a.assignmentId,title:a.title,instructions:a.instructions,openAt:a.openAt||"",dueAt:a.dueAt||"",effectiveDueAt,maxAttempts:Math.max(1,Number(a.maxAttempts||1)),durationMinutes:Number(a.durationMinutes||0),sourceExamTitle:a.sourceExamTitle||"",questionCount:Number(a.questionCount||0),totalMarks:Number(a.totalMarks||0),attemptPolicy:ts.attemptPolicy,exam:studentExam(a.examSnapshot,deliveryGeneration(id,student.userId,s,ts),a)}}};
+  return {status:200,jsonBody:{ok:true,assignment:{assignmentId:a.assignmentId,title:a.title,instructions:a.instructions,openAt:a.openAt||"",dueAt:a.dueAt||"",effectiveDueAt,maxAttempts:Math.max(1,Number(a.maxAttempts||1)),durationMinutes:Number(a.durationMinutes||0),sourceExamTitle:a.sourceExamTitle||"",questionCount:Number(a.questionCount||0),totalMarks:Number(a.totalMarks||0),attemptPolicy:ts.attemptPolicy,...typeField(a),exam:studentExam(a.examSnapshot,deliveryGeneration(id,student.userId,s,ts),a)}}};
  }catch(e){obs?.logError("student.assignment.error",e);return {status:500,jsonBody:{ok:false,error:"تعذر فتح الواجب حاليًا."}}}
 }
 app.http("studentAssignment",{methods:["GET"],authLevel:"anonymous",route:"student-assignment/{assignmentId}",handler:withObservability("student-assignment",handler)});

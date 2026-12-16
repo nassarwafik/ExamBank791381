@@ -3,6 +3,7 @@
 // (class, title, instructions, window, attempts, duration, policy, publish). The create request itself stays with the workspace
 // controller, which owns the list and the busy state.
 import { useEffect, useMemo, useRef, useState } from "react";
+import { TYPE_SUGGESTIONS, type AssignmentType } from "./assignmentType";
 import type { AttemptPolicy } from "./attemptPolicy";
 import type { ResultsRelease } from "./resultsRelease";
 import type { LatePolicy } from "./latePolicy";
@@ -34,6 +35,15 @@ export function useAssignmentComposer({ api, current, active, onCopyLibraryExamT
   const [openAt, setOpenAt] = useState(localDate(0)), [dueAt, setDueAt] = useState(localDate(72));
   const [maxAttempts, setMaxAttempts] = useState(1), [durationMinutes, setDurationMinutes] = useState(0), [attemptPolicy, setAttemptPolicy] = useState<AttemptPolicy>("continuous"), [resultsRelease, setResultsRelease] = useState<ResultsRelease>("immediate");
   const [publish, setPublish] = useState(false);
+  // P4 — the optional type; picking one applies its suggested settings to the form (owner decision: «اختبار» → one attempt, results
+  // after the due date). The note says what changed; the teacher can change any of it in the later steps.
+  const [assignmentType, setAssignmentTypeState] = useState<AssignmentType | "">(""), [typeNote, setTypeNote] = useState("");
+  function setAssignmentType(v: AssignmentType | "") {
+    setAssignmentTypeState(v);
+    const s = v ? TYPE_SUGGESTIONS[v] : undefined;
+    if (s) { setMaxAttempts(s.maxAttempts); setResultsRelease(s.resultsRelease); }
+    setTypeNote(s ? s.note : "");
+  }
   const [latePolicy, setLatePolicy] = useState<LatePolicy | null>(null);   // D5 (item 10) — off by default
   const [savedExams, setSavedExams] = useState<SavedExam[]>([]), [examSource, setExamSource] = useState(current ? "current" : ""), [savedExam, setSavedExam] = useState<Exam | null>(null), [examLoading, setExamLoading] = useState(false);
   const [sourceMode, setSourceMode] = useState<SourceMode>("mine");
@@ -110,7 +120,7 @@ export function useAssignmentComposer({ api, current, active, onCopyLibraryExamT
   const windowIssues = assignmentWindowIssues(openAt, dueAt);
 
   return {
-    fields: { classIds, setClassIds, toggleClass, setAllClasses, title, setTitle, instructions, setInstructions, openAt, setOpenAt, dueAt, setDueAt, maxAttempts, setMaxAttempts, durationMinutes, setDurationMinutes, attemptPolicy, setAttemptPolicy, resultsRelease, setResultsRelease, latePolicy, setLatePolicy, publish, setPublish },
+    fields: { classIds, setClassIds, toggleClass, setAllClasses, title, setTitle, instructions, setInstructions, openAt, setOpenAt, dueAt, setDueAt, maxAttempts, setMaxAttempts, durationMinutes, setDurationMinutes, attemptPolicy, setAttemptPolicy, resultsRelease, setResultsRelease, latePolicy, setLatePolicy, publish, setPublish, assignmentType, setAssignmentType, typeNote },
     source: { sourceMode, switchSourceMode, sources, sourceExam, sourceCount, current, hasCurrent: !!(current && examHasQuestions(current)), savedExams, examSource, chooseExam, examLoading, loadSavedExams },
     library: { libraryLoading, libraryFiltered, libraryCats, librarySearch, setLibrarySearch, libraryCategory, setLibraryCategory, librarySelectedId, chooseLibraryItem, openPreview, previewBusyId, copyLibraryItem: onCopyLibraryExamToBuilder ? copyLibraryItem : undefined, copyBusyId },
     preview, closePreview: () => setPreview(null),
