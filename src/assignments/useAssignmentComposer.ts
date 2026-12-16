@@ -5,6 +5,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { TYPE_SUGGESTIONS, type AssignmentType } from "./assignmentType";
 import { libraryAssignmentType, libraryTypeNote } from "./libraryAssignmentType";
+import { BUILTIN_TEMPLATES, appliedTemplateNote, teacherTemplateOf, templateFromForm, type AssignmentTemplate } from "./assignmentTemplates";
 import type { AttemptPolicy } from "./attemptPolicy";
 import type { ResultsRelease } from "./resultsRelease";
 import type { LatePolicy } from "./latePolicy";
@@ -57,6 +58,50 @@ export function useAssignmentComposer({ api, current, active, onCopyLibraryExamT
   }
   function leaveLibraryType() { if (typeOrigin.current === "library") { typeOrigin.current = ""; applyType(""); } }
   const [latePolicy, setLatePolicy] = useState<LatePolicy | null>(null);   // D5 (item 10) — off by default
+  // P5 — «ابدأ من قالب»: the built-in templates and the teacher's own (read once, when the create form first opens). Applying one
+  // sets the type (as the teacher's choice: a library item never replaces it) and every setting and the instructions; the content,
+  // the classes and the title are never touched.
+  const [teacherTemplates, setTeacherTemplates] = useState<AssignmentTemplate[]>([]), [templatesState, setTemplatesState] = useState<"idle" | "loading" | "ready" | "error">("idle");
+  const [templateMax, setTemplateMax] = useState(30), [templateBusy, setTemplateBusy] = useState(""), [appliedTemplateId, setAppliedTemplateId] = useState(""), [templateNote, setTemplateNote] = useState("");
+  async function loadTemplates() {
+    if (templatesState === "loading" || templatesState === "ready") return;
+    setTemplatesState("loading");
+    try {
+      const r = await api<{ items?: unknown[]; max?: number }>("/api/assignment-templates", { method: "POST", body: JSON.stringify({ action: "list" }) });
+      setTeacherTemplates((r.items || []).map(teacherTemplateOf).filter((t): t is AssignmentTemplate => !!t));
+      if (typeof r.max === "number" && r.max > 0) setTemplateMax(r.max);
+      setTemplatesState("ready");
+    } catch { setTemplatesState("error"); }
+  }
+  function applyTemplate(t: AssignmentTemplate) {
+    typeOrigin.current = "teacher"; setAssignmentTypeState(t.assignmentType); setTypeNote("");
+    setOpenAt(localDate(0)); setDueAt(t.dueAfterHours ? localDate(t.dueAfterHours) : "");
+    setMaxAttempts(t.maxAttempts); setDurationMinutes(t.durationMinutes); setAttemptPolicy(t.attemptPolicy); setResultsRelease(t.resultsRelease);
+    setLatePolicy(t.dueAfterHours ? t.latePolicy : null); setInstructions(t.instructions);
+    setAppliedTemplateId(t.id); setTemplateNote(appliedTemplateNote(t));
+  }
+  async function saveTemplate(name: string): Promise<boolean> {
+    if (templateBusy || !name.trim()) return false;
+    setTemplateBusy("save"); setError(""); setNotice("");
+    try {
+      const template = templateFromForm(name, { assignmentType, openAt, dueAt, maxAttempts, durationMinutes, attemptPolicy, resultsRelease, latePolicy, instructions });
+      const r = await api<{ item?: unknown }>("/api/assignment-templates", { method: "POST", body: JSON.stringify({ action: "create", template }) });
+      const saved = teacherTemplateOf(r.item);
+      if (saved) setTeacherTemplates(x => [saved, ...x.filter(y => y.id !== saved.id)]);
+      setNotice("✓ حُفظ القالب «" + template.name + "». ستجده في «ابدأ من قالب» عند إنشاء واجب جديد.");
+      return true;
+    } catch (e) { setError(e instanceof Error ? e.message : "تعذر حفظ القالب."); return false; } finally { setTemplateBusy(""); }
+  }
+  async function deleteTemplate(t: AssignmentTemplate) {
+    if (templateBusy || t.builtin) return;
+    setTemplateBusy(t.id); setError(""); setNotice("");
+    try {
+      await api("/api/assignment-templates", { method: "POST", body: JSON.stringify({ action: "delete", templateId: t.id }) });
+      setTeacherTemplates(x => x.filter(y => y.id !== t.id));
+      if (appliedTemplateId === t.id) setAppliedTemplateId("");
+      setNotice("✓ حُذف القالب «" + t.name + "».");
+    } catch (e) { setError(e instanceof Error ? e.message : "تعذر حذف القالب."); } finally { setTemplateBusy(""); }
+  }
   const [savedExams, setSavedExams] = useState<SavedExam[]>([]), [examSource, setExamSource] = useState(current ? "current" : ""), [savedExam, setSavedExam] = useState<Exam | null>(null), [examLoading, setExamLoading] = useState(false);
   const [sourceMode, setSourceMode] = useState<SourceMode>("mine");
   const [libraryCatalog, setLibraryCatalog] = useState<LibraryCatalogItem[]>([]), [libraryLoading, setLibraryLoading] = useState(false), [librarySearch, setLibrarySearch] = useState(""), [libraryCategory, setLibraryCategory] = useState(""), [librarySelectedId, setLibrarySelectedId] = useState(""), [libraryExam, setLibraryExam] = useState<Exam | null>(null);
@@ -137,6 +182,7 @@ export function useAssignmentComposer({ api, current, active, onCopyLibraryExamT
     fields: { classIds, setClassIds, toggleClass, setAllClasses, title, setTitle, instructions, setInstructions, openAt, setOpenAt, dueAt, setDueAt, maxAttempts, setMaxAttempts, durationMinutes, setDurationMinutes, attemptPolicy, setAttemptPolicy, resultsRelease, setResultsRelease, latePolicy, setLatePolicy, publish, setPublish, assignmentType, setAssignmentType, typeNote },
     source: { sourceMode, switchSourceMode, sources, sourceExam, sourceCount, current, hasCurrent: !!(current && examHasQuestions(current)), savedExams, examSource, chooseExam, examLoading, loadSavedExams },
     library: { libraryLoading, libraryFiltered, libraryCats, librarySearch, setLibrarySearch, libraryCategory, setLibraryCategory, librarySelectedId, chooseLibraryItem, openPreview, previewBusyId, copyLibraryItem: onCopyLibraryExamToBuilder ? copyLibraryItem : undefined, copyBusyId },
+    templates: { builtin: BUILTIN_TEMPLATES, mine: teacherTemplates, state: templatesState, max: templateMax, busy: templateBusy, appliedId: appliedTemplateId, note: templateNote, load: loadTemplates, apply: applyTemplate, save: saveTemplate, remove: deleteTemplate },
     preview, closePreview: () => setPreview(null),
     // The chosen content, previewed by the ONE faithful renderer (ExamPreview scrubs every grading secret).
     previewSelected: () => { if (sourceExam) setPreview({ title: String(sourceExam.title || title), exam: sourceExam }); },

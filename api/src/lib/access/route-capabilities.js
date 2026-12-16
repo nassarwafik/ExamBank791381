@@ -106,6 +106,9 @@ const ROUTE_CAPABILITIES = Object.freeze({
     "*": "assignments.assignment.create"
   },
   "assignment-progress.js": { "*": "assignments.assignment.view" },
+  // Assignment templates P5 — the teacher's own templates serve only the create form: reading, saving and deleting them is creating
+  // assignments (the same two capabilities as manage-assignments create; no new capability, so no teacher gains or loses anything).
+  "assignment-templates.js": { "*": ["assignments.assignment.create", "assignments.ready.assign"] },
   "assignment-item-analysis.js": { "*": "assignments.assignment.view" },
   "assignment-results.js": { GET: "assignments.assignment.view", "*": "assignments.schedule.set" },
   // Class gradebook GB2 (owner decision O1, 2026-11-18): the assignment capabilities, no new ones — reading the gradebook is seeing

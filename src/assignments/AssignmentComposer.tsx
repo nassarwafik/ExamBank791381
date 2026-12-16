@@ -10,6 +10,7 @@ import EmptyState from "../ui/EmptyState";
 import { IconClose, IconEye, IconBuilder, IconPlus, IconChevronBack } from "../icons";
 import { WIZARD_STEPS, stepIssues, canReachStep, stepIndex, reviewRows, copiesCount, type WizardStep } from "./assignmentWizard";
 import { categoryLabel, type LibraryCatalogItem } from "../examLibrary";
+import { AssignmentTemplateBar, AssignmentTemplateSave, type TemplatesProps } from "./AssignmentTemplateBar";
 import type { Classroom, Exam, SavedExam, SourceMode } from "./types";
 
 export type AssignmentComposerProps = {
@@ -55,6 +56,8 @@ export type AssignmentComposerProps = {
   /** Phase 21G.0 — the opening time / deadline issues, shown at their field. */
   windowIssues?: readonly WindowIssue[];
   canCreate: boolean; onCreate: () => void;
+  /** P5 — «ابدأ من قالب» (first step) and «احفظ هذه الإعدادات كقالب» (review step); absent → neither is shown. */
+  templates?: TemplatesProps;
   /** Tadris+ TU6 — the lesson this task will join once created (the wizard opened from «مهمة جديدة لهذه الحصة»). */
   lessonNote?: string;
 };
@@ -98,6 +101,7 @@ export default function AssignmentComposer({ headingRef, ...p }: AssignmentCompo
       <p className="eb-muted eb-wizard-hint">{WIZARD_STEPS[at].hint}</p>
 
       {step === "content" && (<>
+      {p.templates && <AssignmentTemplateBar templates={p.templates} />}
       <div className="eb-composer-section">
         <h3 className="eb-subheading" ref={stepHeadingRef} tabIndex={-1}>مصدر الواجب</h3>
         <div className="eb-segmented" role="group" aria-label="مصدر محتوى الواجب">
@@ -240,6 +244,7 @@ export default function AssignmentComposer({ headingRef, ...p }: AssignmentCompo
           </dl>
           {p.onPreviewContent && p.sourceExam && <button type="button" className="eb-button is-small" onClick={p.onPreviewContent}><IconEye size={16} />معاينة المحتوى</button>}
           {stepIssues("review", wizardInput).length === 0 && !p.canCreate && <p className="eb-muted" role="status">لا يمكن الإنشاء الآن؛ راجع الخطوات السابقة.</p>}
+          {p.templates && <AssignmentTemplateSave templates={p.templates} />}
         </div>
       )}
 
