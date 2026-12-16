@@ -286,7 +286,7 @@ describe("new: credential hand-outs, filters and notices", () => {
   });
   it("«لم يدخلوا بعد» filters the roster to students who never logged in", async () => {
     await mount();
-    fireEvent.change(screen.getByLabelText("الحالة"), { target: { value: "neverLogged" } });
+    fireEvent.click(within(screen.getByRole("group", { name: /ملخص الصف/ })).getByRole("button", { name: /^لم يدخلوا بعد/ }));
     await waitFor(() => expect(screen.queryByText("علي")).toBeNull());
     expect(screen.getByText("بسمة")).toBeTruthy();
   });
@@ -316,7 +316,8 @@ describe("visual pass: roster presentation", () => {
     await waitFor(() => expect(screen.queryByText("علي")).toBeNull());
     expect(screen.getByText("بسمة")).toBeTruthy();
     expect(never.getAttribute("aria-pressed")).toBe("true");
-    expect((screen.getByLabelText("الحالة") as HTMLSelectElement).value).toBe("neverLogged");
+    expect(document.querySelector(".eb-roster-filter-chip")?.textContent).toContain("لم يدخلوا بعد");   // R2: the chosen filter is named
+    expect(screen.queryByLabelText("الحالة")).toBeNull();                                                  // R2: no duplicate status list
     fireEvent.click(never);
     expect(await screen.findByText("علي")).toBeTruthy();
     expect(within(strip).getByRole("button", { name: /إجمالي/ }).getAttribute("aria-pressed")).toBe("true");
@@ -349,7 +350,7 @@ describe("visual pass: roster presentation", () => {
     expect(rowOf("علي").className).toContain("is-selected");
     expect(rowOf("بسمة").className).not.toContain("is-selected");
     expect(within(rowOf("علي")).getByRole("button", { name: /^تفاصيل / })).toBeTruthy();
-    expect(Array.from(rowOf("علي").querySelectorAll("td[data-label]")).map(td => td.getAttribute("data-label"))).toEqual(["الاسم", "اسم العائلة", "رقم الهوية", "الحالة", "آخر دخول", "الواجبات"]);
+    expect(Array.from(rowOf("علي").querySelectorAll("td[data-label]")).map(td => td.getAttribute("data-label"))).toEqual(["الاسم", "رقم الهوية", "الحالة", "آخر دخول", "الواجبات"]);   // roster polish R1: one name column
   });
   it("while the roster loads, a skeleton with one status line is shown", async () => {
     const roster = deferred<Response>();
@@ -376,5 +377,45 @@ describe("visual pass: style contract (page-parts.css)", () => {
   it("class cards are rows again and archived cards keep full opacity", () => {
     expect(css).toContain(".class-row.eb-class-row{ flex-direction:row; }");
     expect(css).toContain(".class-row.eb-class-row.archived{ opacity:1; }");
+  });
+});
+
+describe("roster polish R2 — «تحديد الذين لم يدخلوا» on the page", () => {
+  it("selects exactly the class's never-logged students, shows only them with the search cleared, and opens the bulk bar; nothing is sent", async () => {
+    await mount();
+    fireEvent.change(screen.getByLabelText("ابحث بالاسم، العائلة أو رقم الهوية"), { target: { value: "علي" } });
+    const notice = screen.getByRole("region", { name: "طلاب لم يدخلوا بعد" });
+    expect(notice.querySelector("strong")?.textContent).toBe("طالب واحد من 3 لم يدخل المنصة بعد.");
+    const button = within(notice).getByRole("button", { name: "تحديد الذين لم يدخلوا" });
+    button.focus();
+    fireEvent.click(button);
+    await waitFor(() => expect(screen.queryByText("علي")).toBeNull());
+    expect((screen.getByLabelText("ابحث بالاسم، العائلة أو رقم الهوية") as HTMLInputElement).value).toBe("");
+    expect((within(rowOf("بسمة")).getByRole("checkbox") as HTMLInputElement).checked).toBe(true);
+    expect(within(screen.getByRole("group", { name: /ملخص الصف/ })).getByRole("button", { name: /^لم يدخلوا بعد/ }).getAttribute("aria-pressed")).toBe("true");
+    expect(bulkBar().textContent).toContain("طالب واحد محدد");
+    expect(within(bulkBar()).getByRole("button", { name: "كلمات مرور جديدة" })).toBeTruthy();
+    expect(button.getAttribute("aria-pressed")).toBe("true");
+    expect(document.activeElement).toBe(button);                                  // the toggle stays; focus is not lost
+    expect(calls.filter(c => c.method === "POST")).toEqual([]);                  // selecting changes nothing on the server
+    fireEvent.click(button);                                                      // pressed again: the selection is cleared
+    await waitFor(() => expect(screen.queryByRole("region", { name: "إجراءات جماعية" })).toBeNull());
+    expect(button.getAttribute("aria-pressed")).toBe("false");
+  });
+  it("never selects a shared student (another teacher's account) or an archived one", async () => {
+    const saved = ROSTERS.c1;
+    ROSTERS.c1 = [...saved, stu("x1", "سلمى", "مشتركة", "555555555", "c1", { lastLoginAt: "", shared: true } as Partial<Student>), stu("x2", "رامي", "مؤرشف", "666666666", "c1", { lastLoginAt: "", archived: true })];
+    try {
+      await mount();
+      fireEvent.click(within(screen.getByRole("region", { name: "طلاب لم يدخلوا بعد" })).getByRole("button", { name: "تحديد الذين لم يدخلوا" }));
+      await waitFor(() => expect(screen.queryByText("علي")).toBeNull());
+      expect(bulkBar().textContent).toContain("طالب واحد محدد");                // only بسمة
+      expect((within(rowOf("سلمى")).getByRole("checkbox") as HTMLInputElement).checked).toBe(false);
+      expect(screen.queryByText("رامي")).toBeNull();                              // archived: not in «لم يدخلوا بعد»
+      fireEvent.click(within(screen.getByRole("group", { name: /ملخص الصف/ })).getByRole("button", { name: /^إجمالي/ }));
+      expect(await screen.findByText("رامي")).toBeTruthy();                        // back to everyone: the archived row is shown…
+      expect((within(rowOf("رامي")).getByRole("checkbox") as HTMLInputElement).checked).toBe(false);   // …and was never selected
+      expect(bulkBar().textContent).toContain("طالب واحد محدد");
+    } finally { ROSTERS.c1 = saved; }
   });
 });

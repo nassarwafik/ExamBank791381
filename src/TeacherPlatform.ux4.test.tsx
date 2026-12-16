@@ -94,7 +94,10 @@ async function confirmDialog(answer: "confirm" | "cancel" = "confirm") {
 const confirmEl = () => waitFor(() => { const el = document.querySelector('.eb-confirm[role="dialog"]') as HTMLElement | null; if (!el) throw new Error("no confirm dialog yet"); return el; });
 const roster = () => screen.getByRole("heading", { level: 2, name: "الحادي عشر 3" }).closest("section") as HTMLElement;
 const rowNames = () => Array.from(roster().querySelectorAll("tbody tr td:nth-child(2) strong")).map(x => x.textContent);
-const th = (label: string) => screen.getByRole("button", { name: new RegExp("^" + label) }).closest("th") as HTMLElement;
+const sortButton = (label: string) => screen.getByRole("button", { name: new RegExp("^" + label) });
+const th = (label: string) => sortButton(label).closest("th") as HTMLElement;
+// roster polish R2 — the summary figures ARE the status filter (the duplicate «الحالة» list is gone)
+const statTile = (label: string) => within(screen.getByRole("group", { name: /ملخص الصف/ })).getByRole("button", { name: new RegExp("^" + label) });   // roster polish R1: «الاسم» and «العائلة» share the name column
 
 describe("UX-4 request parity — classrooms", () => {
   it("create class (dialog) → POST /api/classrooms {action:create,name,grade,schoolYear}", async () => {
@@ -370,22 +373,25 @@ describe("UX-4 roster — search / filter / sort / selection / states", () => {
   it("default order familyName asc; header buttons sort with aria-sort; toggling flips direction; other keys work", async () => {
     await mount();
     expect(rowNames()).toEqual(["بسمة", "علي", "خالد"]);
-    expect(th("اسم العائلة").getAttribute("aria-sort")).toBe("ascending");
-    fireEvent.click(within(th("اسم العائلة")).getByRole("button"));
-    expect(th("اسم العائلة").getAttribute("aria-sort")).toBe("descending");
+    expect(th("العائلة").getAttribute("aria-sort")).toBe("ascending");
+    expect(sortButton("العائلة").className).toContain("is-active");
+    fireEvent.click(sortButton("العائلة"));
+    expect(th("العائلة").getAttribute("aria-sort")).toBe("descending");
     expect(rowNames()).toEqual(["خالد", "علي", "بسمة"]);
-    fireEvent.click(within(th("الاسم")).getByRole("button"));
-    expect(th("الاسم").getAttribute("aria-sort")).toBe("ascending"); expect(th("اسم العائلة").getAttribute("aria-sort")).toBeNull();
+    fireEvent.click(sortButton("الاسم"));
+    expect(th("الاسم").getAttribute("aria-sort")).toBe("ascending");
+    expect(sortButton("الاسم").className).toContain("is-active"); expect(sortButton("العائلة").className).not.toContain("is-active");
     expect(rowNames()).toEqual(["بسمة", "خالد", "علي"]);
     fireEvent.click(within(th("الحالة")).getByRole("button"));
     expect(rowNames()).toEqual(["علي", "خالد", "بسمة"]);                                    // فعّال < مؤرشف < معطّل under localeCompare("ar")
   });
-  it("search narrows by name/family/identity; status filter has a real label; no-match empty state", async () => {
+  it("search narrows by name/family/identity; the status filter is a named, pressed figure; no-match empty state", async () => {
     await mount();
     fireEvent.change(screen.getByLabelText("ابحث بالاسم، العائلة أو رقم الهوية"), { target: { value: "2222" } });
     expect(rowNames()).toEqual(["بسمة"]);
     fireEvent.change(screen.getByLabelText("ابحث بالاسم، العائلة أو رقم الهوية"), { target: { value: "" } });
-    fireEvent.change(screen.getByLabelText("الحالة"), { target: { value: "archived" } });
+    fireEvent.click(statTile("مؤرشف"));
+    expect(statTile("مؤرشف").getAttribute("aria-pressed")).toBe("true");
     expect(rowNames()).toEqual(["خالد"]);
     fireEvent.change(screen.getByLabelText("ابحث بالاسم، العائلة أو رقم الهوية"), { target: { value: "غير موجود" } });
     expect(screen.getByText("لا توجد نتائج مطابقة.")).toBeTruthy();
@@ -520,16 +526,16 @@ describe("UX-4 accessibility source guards", () => {
 describe("P8-B2b — the roster remembers its filter and sort on this device", () => {
   it("chosen, then the page opens again: the same status filter and order; the search starts empty; only the choice is stored", async () => {
     await mount();
-    fireEvent.change(screen.getByLabelText("الحالة"), { target: { value: "active" } });
-    fireEvent.click(within(th("الاسم")).getByRole("button"));
-    fireEvent.click(within(th("الاسم")).getByRole("button"));
+    fireEvent.click(statTile("فعّال"));
+    fireEvent.click(sortButton("الاسم"));
+    fireEvent.click(sortButton("الاسم"));
     fireEvent.change(screen.getByLabelText("ابحث بالاسم، العائلة أو رقم الهوية"), { target: { value: "علي" } });
     expect(JSON.parse(localStorage.getItem("examBankViewPref:roster.status")!)).toBe("active");
     expect(JSON.parse(localStorage.getItem("examBankViewPref:roster.sort")!)).toEqual({ key: "firstName", asc: false });
     expect(Object.keys(localStorage).filter(k => k.startsWith("examBankViewPref:")).map(k => localStorage.getItem(k)).join("|")).not.toMatch(/علي/);
     cleanup();
     await mount();
-    expect((screen.getByLabelText("الحالة") as HTMLSelectElement).value).toBe("active");
+    expect(statTile("فعّال").getAttribute("aria-pressed")).toBe("true");
     expect(th("الاسم").getAttribute("aria-sort")).toBe("descending");
     expect((screen.getByLabelText("ابحث بالاسم، العائلة أو رقم الهوية") as HTMLInputElement).value).toBe("");
   });
@@ -537,10 +543,11 @@ describe("P8-B2b — the roster remembers its filter and sort on this device", (
     localStorage.setItem("examBankViewPref:roster.status", JSON.stringify("everyone"));
     localStorage.setItem("examBankViewPref:roster.sort", JSON.stringify({ key: "password", asc: true }));
     await mount();
-    expect((screen.getByLabelText("الحالة") as HTMLSelectElement).value).toBe("all");
-    expect(th("اسم العائلة").getAttribute("aria-sort")).toBe("ascending");
-    fireEvent.change(screen.getByLabelText("الحالة"), { target: { value: "archived" } });
-    fireEvent.change(screen.getByLabelText("الحالة"), { target: { value: "all" } });
+    expect(statTile("إجمالي").getAttribute("aria-pressed")).toBe("true");
+    expect(th("العائلة").getAttribute("aria-sort")).toBe("ascending");
+    expect(sortButton("العائلة").className).toContain("is-active");
+    fireEvent.click(statTile("مؤرشف"));
+    fireEvent.click(statTile("إجمالي"));
     expect(localStorage.getItem("examBankViewPref:roster.status")).toBeNull();
   });
 });

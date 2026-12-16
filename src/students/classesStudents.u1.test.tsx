@@ -5,7 +5,7 @@
 //     stays a centred dialog; the student dialog opens as the sheet and its two history tables are focusable scroll regions;
 //   - the class bar: the view switch and the filter share one toolbar row; the selected card is kept in view by scrolling the
 //     LIST (down / up in the grid, sideways in the RTL phone strip, aligned to the strip's start), never the page;
-//   - the roster row carries what the compact phone card needs (family name on the name, per-column classes);
+//   - the roster row carries what the compact phone card needs (the full name in the name cell, per-column classes);
 //   - the stylesheet: one column, no sticky class column, single-line search fields, the phone strip and cards, the sheet.
 import { describe, it, expect, afterEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
@@ -126,7 +126,7 @@ describe("U.1 — the class bar", () => {
 });
 
 describe("U.1 — the roster row carries the compact phone card", () => {
-  it("the name carries the family name for the card; the family / status / login / tasks cells are classed", () => {
+  it("the name cell carries the full name for the card (R1: one name column); the status / login / tasks cells are classed", () => {
     const student = { userId: "u1", code: "S1", identityNumber: "123456789", firstName: "ليان", familyName: "خالد", displayName: "ليان خالد", classId: "c1", active: true, archived: false, createdAt: "", updatedAt: "", lastLoginAt: "", submittedAssignmentsCount: 2, likesCount: 0 };
     const noop = () => {};
     const props = {
@@ -140,10 +140,10 @@ describe("U.1 — the roster row carries the compact phone card", () => {
     } as unknown as RosterPaneProps;
     render(<RosterPane {...props} />);
     const row = document.querySelector(".eb-roster-table tbody tr") as HTMLElement;
-    const name = row.querySelector("td.eb-col-name strong") as HTMLElement;
-    expect(name.textContent).toBe("ليان");                               // the DOM text stays the first name (desktop column)
-    expect(name.getAttribute("data-family")).toBe("خالد");               // the phone card appends it (CSS ::after)
-    expect(row.querySelector("td.eb-col-family")?.textContent).toBe("خالد");
+    const name = row.querySelector("td.eb-col-name .eb-name-button") as HTMLElement;
+    expect(name.querySelector("strong")?.textContent).toBe("ليان");     // roster polish R1: one name column — the first name in bold,
+    expect(name.querySelector(".eb-name-family")?.textContent).toBe("خالد");   // then the family name, in the same cell
+    expect(row.querySelector("td.eb-col-family")).toBeNull();            // no separate family-name column any more
     expect(row.querySelector("td.eb-col-status")?.textContent).toBe("فعّال");
     expect(row.querySelector("td.eb-col-login")?.textContent).toBe("لم يدخل بعد");
     expect(row.querySelector("td.eb-col-tasks")?.textContent).toContain("الواجبات (2)");
@@ -167,12 +167,10 @@ describe("U.1 — style contract", () => {
     expect(list).toContain("display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr));");
     expect(list).toContain("max-block-size:180px; overflow:auto;");
   });
-  it("phone: the class strip, a single-line roster search and the compact card (family name, hidden family column, actions in the corner)", () => {
+  it("phone: the class strip, a single-line roster search and the compact card (actions in the corner)", () => {
     expect(phone).toContain(".eb-class-list{ grid-template-columns:none; grid-auto-flow:column;");
     expect(phone).toContain("scroll-snap-type:x proximity;");
     expect(phone).toContain(".eb-roster-toolbar .eb-search-field{ flex:0 0 auto; min-width:0; }");
-    expect(phone).toContain(".eb-roster-table tbody td.eb-col-name strong[data-family]::after{ content:\" \" attr(data-family); }");
-    expect(phone).toContain(".eb-roster-table tbody td.eb-col-family{ display:none; }");
     expect(phone).toMatch(/\.eb-roster-table tbody td\.eb-col-actions\{ position:absolute;/);
   });
   it("the side sheet: inline end, full height; a bottom sheet on a phone", () => {
