@@ -12,7 +12,8 @@ import { bulkRetryNotice } from "./codingRecovery";
 import { deviceGradeNotice, DeviceGradingError, gradeAllOnDevice, gradeStudentOnDevice, type DeviceGradeProgress, type DeviceGradeSummary } from "../coding/deviceGrading";
 import { assignmentsApi, toLocalInput } from "./assignmentsApi";
 import { matchesMasterScope, normalizeQuery, gradebookRows, rowGrading, sortAnalysisQuestions, summarizeAnalysis, drillViewFor, type MasterScope } from "./assignmentsView";
-import { homeKpis, timeFilterCounts, type ProgressState, type TimeFilter } from "./assignmentsHome";
+import { homeKpis, timeFilterCounts, assignmentsLabel, type ProgressState, type TimeFilter } from "./assignmentsHome";
+import { TeacherHttpError } from "../teacherFetch";
 import { studentsCount, type PageTab } from "./assignmentPage";
 import { copiesCount } from "./assignmentWizard";
 import { useAssignmentComposer } from "./useAssignmentComposer";
@@ -100,6 +101,9 @@ export function useAssignmentsController({ token, classes, currentExam, onCopyLi
   const [lessonTarget, setLessonTarget] = useState<LessonComposeTarget | null>(null);
   const appliedLessonSeq = useRef(0);
   const { confirm, cancelPending, confirmDialog } = useConfirm();
+  // Assignments home P3 — the teacher's multi-selection in the list (assignment ids). Only the ids still in the current list count:
+  // the list's selection bar intersects them with the rows it shows, so a filter that hides a row also drops it from the bulk actions.
+  const [picked, setPicked] = useState<Set<string>>(() => new Set());
   // Roadmap #34: a class is offered as an assignment target only through the canonical lifecycle helper (status "archived" OR
   // active:false ⇒ archived), never the raw compatibility `active` flag.
   const active = useMemo(() => classes.filter(x => normalizeClassStatus(x) === "active"), [classes]);
@@ -503,6 +507,67 @@ export function useAssignmentsController({ token, classes, currentExam, onCopyLi
   }
   // Phase 21G.7 — «تذكير»: a personal reminder to the students who have not submitted and can still submit (the server decides who;
   // at most one per student per day). studentIds = the ticked rows, or none for every eligible student of the class.
+  // Assignments home P3 — «تذكير من لم يسلّم» for one or several assignments from the list: ONE confirmation, then the SAME
+  // remindStudents request as the gradebook's, once per assignment, one after another (the server reminds a student at most once a
+  // day and never one who submitted or is closed out). The notice adds the server's own counts; an assignment whose request failed
+  // is counted, never hidden; an expired session stops the run.
+  async function remindAssignments(list: Item[]) {
+    if (!list.length || busy) return;
+    const one = list.length === 1;
+    const who = one ? "كل من لم يسلّم «" + list[0].title + "» بعد" : "كل من لم يسلّم بعد في " + assignmentsLabel(list.length);
+    if (!(await confirm({ title: "تذكير الطلاب", message: "سيصل إشعار «تذكير من المعلم» إلى " + who + " ممن لا يزال بإمكانهم التسليم. يُرسل تذكير واحد على الأكثر لكل طالب في اليوم.", confirmLabel: "إرسال التذكير" }))) return;
+    setBusy(true); setError(""); setNotice("");
+    let reminded = 0, alreadyToday = 0, notNeeded = 0, failedStudents = 0, failedAssignments = 0, stopped = "";
+    try {
+      for (const item of list) {
+        try {
+          const r = await api<{ reminded: number; alreadyToday: number; notNeeded: number; failed: number }>("/api/assignment-results", { method: "POST", body: JSON.stringify({ action: "remindStudents", assignmentId: item.assignmentId }) });
+          reminded += r.reminded || 0; alreadyToday += r.alreadyToday || 0; notNeeded += r.notNeeded || 0; failedStudents += r.failed || 0;
+        } catch (e) { if (e instanceof TeacherHttpError && e.status === 401) { stopped = e.message; break; } failedAssignments++; }
+      }
+      const parts = [reminded ? "✓ أُرسل التذكير إلى " + studentsCount(reminded) + "." : "لم يُرسل تذكير جديد."];
+      if (alreadyToday) parts.push(studentsCount(alreadyToday) + " ذُكّر اليوم مسبقًا.");
+      if (notNeeded) parts.push(studentsCount(notNeeded) + " لا يحتاج تذكيرًا (سلّم أو أُغلق عليه الواجب).");
+      setNotice(parts.join(" "));
+      const errs = [];
+      if (failedAssignments) errs.push("تعذر إرسال التذكير في " + assignmentsLabel(failedAssignments) + "؛ أعد المحاولة لاحقًا.");
+      if (failedStudents) errs.push("تعذر إرسال التذكير إلى " + studentsCount(failedStudents) + "؛ أعد المحاولة لاحقًا.");
+      if (stopped) errs.push(stopped);
+      if (errs.length) setError(errs.join(" "));
+      if (!one) setPicked(new Set());
+    } finally { setBusy(false); }
+  }
+  // Assignments home P3 — «أرشفة» of the selected assignments: ONE confirmation, then the SAME archive request as the row's, one after
+  // another, WITHOUT confirmActiveAttempts: the server refuses (409, under its lifecycle lock) an assignment with students in an
+  // active attempt, and that one is left as it is and named — it can be archived alone, with its own confirmation. Each archived
+  // row is reconciled like a single archive; a failure is counted, never hidden; an expired session stops the run.
+  async function archiveMany(list: Item[]) {
+    if (!list.length || busy) return;
+    if (!(await confirm({ title: "أرشفة " + assignmentsLabel(list.length), message: "ستُخفى عن الطلاب مع الاحتفاظ بجميع التسليمات والنتائج، ويمكن استعادتها في أي وقت. الواجب الذي فيه طلاب في محاولة جارية لا يُؤرشف هنا؛ أرشفه وحده لتأكيد ذلك.", confirmLabel: "أرشفة" }))) return;
+    setBusy(true); setError(""); setNotice("");
+    let archived = 0, failed = 0, stopped = "";
+    const active: string[] = [];
+    try {
+      for (const item of list) {
+        try {
+          const r = await api<{ assignment: Item }>("/api/assignments", { method: "POST", body: JSON.stringify({ action: "archive", assignmentId: item.assignmentId }) });
+          reconcileMutated(r.assignment); archived++;
+          if (resultsFor?.assignmentId === item.assignmentId) { setDeadlineFor(null); setReopenFor(null); setExtendFor(null); }
+        } catch (e) {
+          if (e instanceof TeacherHttpError && e.status === 409) { active.push(item.title); continue; }
+          if (e instanceof TeacherHttpError && e.status === 401) { stopped = e.message; break; }
+          failed++;
+        }
+      }
+      if (archived) { void loadProgress(); setNotice("✓ تمت أرشفة " + assignmentsLabel(archived) + "."); }
+      const errs = [];
+      if (active.length) errs.push("لم يُؤرشف " + (active.length === 1 ? "«" + active[0] + "»" : assignmentsLabel(active.length) + " («" + active.join("»، «") + "»)") + " لأن فيه طلابًا في محاولة جارية؛ أرشفه وحده لتأكيد ذلك.");
+      if (failed) errs.push("تعذرت أرشفة " + assignmentsLabel(failed) + "؛ أعد المحاولة لاحقًا.");
+      if (stopped) errs.push(stopped);
+      if (errs.length) setError(errs.join(" "));
+      setPicked(new Set());
+    } finally { setBusy(false); }
+  }
   async function remindStudents(studentIds?: string[]) {
     const item = resultsFor;
     if (!item || busy) return;
@@ -557,7 +622,15 @@ export function useAssignmentsController({ token, classes, currentExam, onCopyLi
     list: { visible, hasAnyInScope: scoped.length > 0, selectedId: mode === "list" && resultsFor ? resultsFor.assignmentId : "", open: (item: Item, trigger: HTMLElement | null) => void loadResults(item, trigger),
       // Assignments home P2 — «صحّح (N)»: the SAME results read as «فتح», with the gradebook's own «بانتظار التصحيح» filter applied
       // through the drill view (Phase 12B); seq 0 = a local intent, never an App drill to consume.
-      review: (item: Item, trigger: HTMLElement | null) => void loadResults(item, trigger, { assignmentId: item.assignmentId, mode: "pendingReview", seq: 0 }), publish: (item: Item) => void action(item, { action: "setStatus", status: "published" }), unpublish: (item: Item) => void action(item, { action: "setStatus", status: "draft" }), editAttempts: setAttemptsFor, editTiming: setTimingFor, editDetails: setDetailsFor, archive: (item: Item) => void archiveItem(item), restore: (item: Item) => void restoreItem(item), purge: (item: Item) => void openPurge(item), setLatePolicy: (item: Item, value: LatePolicy | null) => void setLatePolicy(item, value), setResultsRelease: (item: Item, mode: ResultsRelease) => void setResultsRelease(item, mode), setSolutionReplays: (item: Item, on: boolean) => void setSolutionReplays(item, on), releaseResults: (item: Item, released: boolean) => void releaseResults(item, released) },
+      review: (item: Item, trigger: HTMLElement | null) => void loadResults(item, trigger, { assignmentId: item.assignmentId, mode: "pendingReview", seq: 0 }),
+      // Assignments home P3 — the selection, the bulk actions and the row reminder. The list's selection bar acts only on the ids
+      // still in the current list (a filter that hides a row drops it from the bulk actions).
+      picked,
+      togglePick: (id: string) => setPicked(x => { const n = new Set(x); if (n.has(id)) n.delete(id); else n.add(id); return n; }),
+      pickAll: (ids: string[], on: boolean) => setPicked(x => { const n = new Set(x); for (const id of ids) { if (on) n.add(id); else n.delete(id); } return n; }),
+      clearPicked: () => setPicked(new Set()),
+      remind: (list: Item[]) => void remindAssignments(list),
+      archiveMany: (list: Item[]) => void archiveMany(list), publish: (item: Item) => void action(item, { action: "setStatus", status: "published" }), unpublish: (item: Item) => void action(item, { action: "setStatus", status: "draft" }), editAttempts: setAttemptsFor, editTiming: setTimingFor, editDetails: setDetailsFor, archive: (item: Item) => void archiveItem(item), restore: (item: Item) => void restoreItem(item), purge: (item: Item) => void openPurge(item), setLatePolicy: (item: Item, value: LatePolicy | null) => void setLatePolicy(item, value), setResultsRelease: (item: Item, mode: ResultsRelease) => void setResultsRelease(item, mode), setSolutionReplays: (item: Item, on: boolean) => void setSolutionReplays(item, on), releaseResults: (item: Item, released: boolean) => void releaseResults(item, released) },
     composer: { ...composer, close: closeComposer, create: () => void create(), canCreate, lessonTarget },
     detail: { item: resultsFor, stats, close: closeDetail, analysis, analysisBusy, analysisSort, setAnalysisSort, tab: pageTab, selectTab: selectPageTab, sortedQuestions, analysisSummary, reload: () => void loadResults(resultsFor) },
     gradebook: { rows: visibleResults, results, moved: movedStudents, focusStudentId: drillFocus && resultsFor && drillFocus.assignmentId === resultsFor.assignmentId ? drillFocus.studentId : undefined, search: gbSearch, setSearch: (v: string) => { setGbSearch(v); clearSelection(); }, filter: gbFilter, setFilter: (v: GradebookFilter) => { setGbFilter(v); clearSelection(); }, sort: gbSort, setSort: setGbSort, codingSummary, codingTotals, bulkCodingRetry: () => void bulkCodingRetry(), deviceGradeAll: () => void deviceGrade(null), deviceGradeStudent: (s: StudentResult) => void deviceGrade(s), review: openReview, grant: (s: StudentResult) => void grantAttempt(s), reopen: openReopen, extend: openExtend, deadline: openDeadline, endAttempt: (s: StudentResult) => void endAttempt(s), lateWaiver: (s: StudentResult, waived: boolean) => void lateWaiver(s, waived),

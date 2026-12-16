@@ -35,6 +35,46 @@
 .eb-stat-link::after{ content:""; position:absolute; inset:0; }
 .eb-stat-link:focus-visible{ outline:2px solid var(--eb-primary); outline-offset:2px; }
 .eb-assign-kpis .eb-stat-card:has(.eb-stat-link):hover{ background:var(--eb-surface-2); }
+/* Assignments home P3 — the selection (a checkbox at the row's start, the bar over the list) and the month calendar. */
+.eb-assign-pick{ flex:0 0 auto; inline-size:18px; block-size:18px; margin-block-start:3px; accent-color:var(--eb-primary); }
+.eb-assign-row.is-picked{ background:var(--eb-primary-050); }
+.eb-assign-selection{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-2) var(--eb-space-3); padding:var(--eb-space-2) var(--eb-space-3); border:1px solid var(--eb-line); border-radius:var(--eb-r); background:var(--eb-surface); }
+.eb-assign-selection.is-active{ border-color:var(--eb-primary); background:var(--eb-primary-050); }
+.eb-assign-select-all{ display:inline-flex; align-items:center; gap:var(--eb-space-2); font-size:var(--eb-fs-13); color:var(--eb-text-heading); }
+.eb-assign-select-all input{ inline-size:18px; block-size:18px; accent-color:var(--eb-primary); }
+.eb-assign-selection-n{ font-size:var(--eb-fs-13); color:var(--eb-text-heading); }
+.eb-assign-calendar{ display:flex; flex-direction:column; gap:var(--eb-space-3); min-width:0; }
+.eb-assign-calendar[hidden]{ display:none; }   /* kept mounted while an assignment page is open */
+.eb-cal-head{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--eb-space-2); }
+.eb-cal-title{ margin:0; font-size:var(--eb-fs-16); color:var(--eb-text-heading); }
+.eb-cal-nav{ display:flex; flex-wrap:wrap; gap:var(--eb-space-2); }
+.eb-cal-grid{ inline-size:100%; border-collapse:collapse; table-layout:fixed; background:var(--eb-surface); border:1px solid var(--eb-line); }
+.eb-cal-grid th{ padding:var(--eb-space-2); font-size:var(--eb-fs-12); font-weight:var(--eb-fw-semibold); color:var(--eb-muted); background:var(--eb-surface-2); border-block-end:1px solid var(--eb-line); }
+.eb-cal-day{ vertical-align:top; block-size:96px; padding:var(--eb-space-1); border:1px solid var(--eb-line); }
+.eb-cal-day.is-outside{ background:var(--eb-surface-2); }
+.eb-cal-day.is-outside .eb-cal-daynum{ color:var(--eb-muted); }
+.eb-cal-day.is-today{ box-shadow:inset 0 0 0 2px var(--eb-primary); }
+.eb-cal-daynum{ display:block; font-size:var(--eb-fs-12); font-weight:var(--eb-fw-semibold); color:var(--eb-text-heading); }
+.eb-cal-day.is-today .eb-cal-daynum{ color:var(--eb-primary); }
+.eb-cal-items{ list-style:none; margin:var(--eb-space-1) 0 0; padding:0; display:flex; flex-direction:column; gap:2px; }
+.eb-cal-item{ display:flex; flex-direction:column; align-items:flex-start; inline-size:100%; padding:2px 6px; border:0; border-inline-start:3px solid var(--eb-line-2); border-radius:var(--eb-r-sm); background:var(--eb-surface-2); color:var(--eb-text); font:inherit; text-align:start; cursor:pointer; }
+.eb-cal-item:hover{ background:var(--eb-chrome-active); }
+.eb-cal-item:focus-visible{ outline:2px solid var(--eb-primary); outline-offset:1px; }
+.eb-cal-item.tone-success{ border-inline-start-color:var(--eb-success-tx); }
+.eb-cal-item.tone-warn{ border-inline-start-color:var(--eb-warn-tx); }
+.eb-cal-item.tone-info{ border-inline-start-color:var(--eb-info-tx); }
+.eb-cal-item-title{ font-size:var(--eb-fs-12); font-weight:var(--eb-fw-semibold); color:var(--eb-text-heading); overflow-wrap:anywhere; }
+.eb-cal-item-meta{ font-size:var(--eb-fs-12); color:var(--eb-muted); }
+.eb-cal-undated h3{ margin:0 0 var(--eb-space-1); font-size:var(--eb-fs-13); color:var(--eb-text-heading); }
+.eb-cal-elsewhere{ margin:0; font-size:var(--eb-fs-12); }
+@media (max-width: 767px) {
+  /* On a phone the month is a list of the days that have something due (seven columns would be unreadable). */
+  .eb-cal-grid, .eb-cal-grid tbody, .eb-cal-grid tr, .eb-cal-grid td{ display:block; }
+  .eb-cal-grid thead{ display:none; }
+  .eb-cal-grid{ border:0; background:transparent; }
+  .eb-cal-day{ block-size:auto; border:0; border-block-end:1px solid var(--eb-line); }
+  .eb-cal-day:not(.has-items){ display:none; }
+}
 .eb-assign-progress-notice{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--eb-space-2) var(--eb-space-3); }
 
 /* ---------- Layout: list + detail / composer ---------- */
@@ -173,7 +213,7 @@
   .eb-assign-row,.gradebook-chip,.library-cat-chip,.library-item{ transition:none; }
 }
 @media print{
-  .eb-assign-toolbar,.eb-assign-head,.eb-assign-progress-notice,.eb-assign-group-more,.eb-stat-link,.eb-assign-row-actions,.eb-assign-detail-actions,.eb-gradebook-controls,.eb-col-actions,.eb-assign-composer{ display:none !important; }
+  .eb-assign-toolbar,.eb-assign-head,.eb-assign-progress-notice,.eb-assign-group-more,.eb-stat-link,.eb-assign-selection,.eb-assign-pick,.eb-cal-nav,.eb-assign-row-actions,.eb-assign-detail-actions,.eb-gradebook-controls,.eb-col-actions,.eb-assign-composer{ display:none !important; }
   .eb-assign-layout.has-detail{ grid-template-columns:minmax(0,1fr); }
 }
 
