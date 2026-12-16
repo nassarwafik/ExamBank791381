@@ -120,7 +120,7 @@ describe("UX-5 workspace — toolbar, filter, search, archive switch, requests",
     expect(screen.queryByRole("tablist")).toBeNull();
     expect(screen.queryByRole("heading", { level: 1 })).toBeNull();
     expect(document.body.textContent).not.toMatch(/الواجبات، التصحيح وسجل العلامات|Phase 2\.0E|Assignments · /);
-    expect(rowTitles()).toEqual(["اختبار الكسور", "واجب الجبر", "اختبار الهندسة"]);   // 21G.2: every class by default
+    expect(rowTitles()).toEqual(["واجب الجبر", "اختبار الكسور", "اختبار الهندسة"]);   // 21G.2: every class by default · P2: grouped — «مسودات» before «مغلقة»
     // Assignments home P1 — ONE lifecycle badge (a published assignment past its due date reads «مغلق», not «منشور») and counted Arabic.
     expect(within(rowOf("اختبار الكسور")).getByText("مغلق")).toBeTruthy(); expect(within(rowOf("واجب الجبر")).getByText("مسودة")).toBeTruthy();
     expect(rowOf("اختبار الكسور").textContent).toContain("5 أسئلة · 100 علامة · 3 محاولات · 90 دقيقة");
@@ -133,7 +133,7 @@ describe("UX-5 workspace — toolbar, filter, search, archive switch, requests",
     await mount(); calls = [];
     const toolbar = screen.getByRole("region", { name: "أدوات الواجبات" });
     fireEvent.change(within(toolbar).getByLabelText("الصف"), { target: { value: "" } });
-    expect(rowTitles()).toEqual(["اختبار الكسور", "واجب الجبر", "اختبار الهندسة"]);
+    expect(rowTitles()).toEqual(["واجب الجبر", "اختبار الكسور", "اختبار الهندسة"]);
     fireEvent.change(within(toolbar).getByLabelText("الصف"), { target: { value: "c2" } });
     expect(rowTitles()).toEqual(["اختبار الهندسة"]);
     fireEvent.change(within(toolbar).getByLabelText("الصف"), { target: { value: "" } });
@@ -172,7 +172,7 @@ describe("UX-5 composer — non-modal, both sources, exact create body", () => {
     const composer = await screen.findByRole("region", { name: "إنشاء واجب جديد" });
     expect(document.activeElement).toBe(within(composer).getByRole("heading", { level: 2, name: "إنشاء واجب جديد" }));
     expect(screen.queryByRole("dialog")).toBeNull();                                                  // NOT a dialog
-    expect(rowTitles()).toEqual(["اختبار الكسور", "واجب الجبر", "اختبار الهندسة"]);   // 21G.2: every class by default                                     // list still visible
+    expect(rowTitles()).toEqual(["واجب الجبر", "اختبار الكسور", "اختبار الهندسة"]);   // 21G.2: every class by default                                     // list still visible
     expect(within(composer).getByRole("button", { name: "امتحاناتي" }).getAttribute("aria-pressed")).toBe("true");
     // Phase 21G.6 — the wizard: «التالي» waits for the step's content; the stepper and its hint name where the teacher is.
     expect(within(composer).getByRole("button", { name: /المحتوى/ }).getAttribute("aria-current")).toBe("step");
@@ -592,7 +592,7 @@ describe("UX-5 master-scope invariant — a visible AssignmentDetail always belo
     expect(document.activeElement).toBe(input);
     expect(input.value).toBe("الجبر");
     fireEvent.change(input, { target: { value: "" } });                                              // clearing never re-opens or re-fetches
-    expect(rowTitles()).toEqual(["اختبار الكسور", "واجب الجبر", "اختبار الهندسة"]);   // 21G.2: every class by default
+    expect(rowTitles()).toEqual(["واجب الجبر", "اختبار الكسور", "اختبار الهندسة"]);   // 21G.2: every class by default
     detailGone();
     expect(document.activeElement).toBe(input);
     expect(gets("/api/assignment-results")).toHaveLength(1);
@@ -603,7 +603,7 @@ describe("UX-5 master-scope invariant — a visible AssignmentDetail always belo
     await openDetail();
     const select = within(toolbar()).getByLabelText("الصف") as HTMLSelectElement;
     fireEvent.change(select, { target: { value: "" } });
-    expect(rowTitles()).toEqual(["اختبار الكسور", "واجب الجبر", "اختبار الهندسة"]);
+    expect(rowTitles()).toEqual(["واجب الجبر", "اختبار الكسور", "اختبار الهندسة"]);
     expect(screen.getByRole("region", { name: "اختبار الكسور" })).toBeTruthy();
     fireEvent.change(within(toolbar()).getByLabelText("بحث"), { target: { value: "الكسور" } });
     expect(rowTitles()).toEqual(["اختبار الكسور"]);

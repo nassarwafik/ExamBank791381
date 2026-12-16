@@ -2245,6 +2245,16 @@
       "page": "state-menu-open",
       "viewport": "all",
       "reason": "Roster polish R4 (owner decisions 2026-12-16) — the roster «الواجبات» column says «سلّم س من م»: the figure (left to right, «2 / 4») and a short bar toned by what was missed, or «لا مستحقّ بعد» when nothing is due (the screenshot data has no assignment, so each row reads «لا مستحقّ بعد» where it read «—»); its header becomes a sort button, and on a phone the card names the cell «الواجبات» and the sort buttons wrap to a second line instead of widening the page. The focus / hover / menu scenes are captured on this page, so they show the same column."
+    },
+    {
+      "page": "assignments",
+      "viewport": "all",
+      "reason": "Assignments home P2 (owner request 2026-12-16) — in the «الكل» view the rows are grouped under headings in the order of what the teacher has to do («يحتاج انتباهك» on a warm band, then «مفتوحة»، «مجدولة»، «مسودات»، «مغلقة»), the closed group shows its first five rows and «عرض كل المغلقة (N)»; a row with submissions waiting for grading gets «صحّح (N)» beside «فتح»; the «مفتوحة الآن» and «بانتظار التصحيح» KPI cards carry a link («عرض المفتوحة»، «اذهب إلى التصحيح») and the whole card is clickable."
+    },
+    {
+      "page": "state-focus-primary",
+      "viewport": "all",
+      "reason": "Assignments home P2 (owner request 2026-12-16) — the focused «إنشاء واجب» is unchanged, but the assignments page under it now shows the grouped list, the «صحّح (N)» buttons and the KPI card links of the assignments home P2 change."
     }
   ]
 }

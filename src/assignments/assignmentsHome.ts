@@ -66,6 +66,31 @@ export function lifecycleOf(x: Item, now: number): { status: TimeStatus; badge: 
   return { status, badge: late ? "تسليم متأخر" : "مغلق", tone: late ? "warn" : "neutral", detail: late ? t.label.replace(/^انتهى الموعد · تسليم متأخر/, "يقبل التسليم المتأخر") : t.label, detailTone: t.tone };
 }
 
+/**
+ * Assignments home P2 — the «الكل» view is grouped by what the teacher has to do, in this order: «يحتاج انتباهك» (submissions waiting
+ * for grading, or closing within 48 hours, or inside a late window), «مفتوحة», «مجدولة», «مسودات», «مغلقة». Every row is in exactly
+ * one group; within a group the list keeps its own order. Without progress (loading / failed) only the time decides «يحتاج انتباهك»:
+ * nothing is guessed. Empty groups are left out.
+ */
+export type GroupKey = "attention" | "open" | "scheduled" | "draft" | "closed";
+export const GROUP_LABELS: Record<GroupKey, string> = { attention: "يحتاج انتباهك", open: "مفتوحة", scheduled: "مجدولة", draft: "مسودات", closed: "مغلقة" };
+const GROUP_ORDER: GroupKey[] = ["attention", "open", "scheduled", "draft", "closed"];
+/** How many closed rows the grouped view shows before «عرض كل المغلقة». */
+export const CLOSED_PREVIEW = 5;
+export function groupOf(x: Item, progress: ReadonlyMap<string, AssignmentProgress> | null | undefined, now: number): GroupKey {
+  const life = lifecycleOf(x, now), pending = x.status === "published" ? progress?.get(x.assignmentId)?.pendingReview ?? 0 : 0;
+  if (life.status === "draft") return "draft";
+  if (life.status === "archived") return "closed";
+  if (pending > 0 || life.status === "closingSoon" || (life.status === "closed" && life.tone === "warn")) return "attention";
+  if (life.status === "scheduled") return "scheduled";
+  return life.status === "open" ? "open" : "closed";
+}
+export function groupAssignments(items: readonly Item[], progress: ReadonlyMap<string, AssignmentProgress> | null | undefined, now: number): { key: GroupKey; label: string; items: Item[] }[] {
+  const by = new Map<GroupKey, Item[]>(GROUP_ORDER.map(k => [k, []]));
+  for (const x of items) by.get(groupOf(x, progress, now))!.push(x);
+  return GROUP_ORDER.filter(k => by.get(k)!.length > 0).map(k => ({ key: k, label: GROUP_LABELS[k], items: by.get(k)! }));
+}
+
 /** Assignments home P1 — the progress read's state: still loading, answered, or failed (null progress alone cannot tell). */
 export type ProgressState = "loading" | "ready" | "failed";
 
