@@ -35,6 +35,9 @@
 //  15. the summary strip's sixth figure «فاتهم واجب» counts the students with something missed (one row of six; three columns on a
 //      tablet, two on a phone; no label wraps);
 //      pressing it shows only them and names the filter; axe and (touch) 44 px targets with it pressed; pressing again shows all.
+// R6, once at 1024 px after S.4:
+//  16. a student created in a class after its assignments fell due is not asked for them («لا مستحقّ بعد»), while a student of the
+//      class from the start of the year still is (the seeded accounts are dated 30 days back).
 // S.4, once at 1024 px after the widths above (it deletes and archives, so it runs last):
 //  11. one term for assignments («الواجبات», never «الوظائف») on the page and in the student sheet; the roster table is named
 //      «طلاب <class>»; each row's details button names its student; an assignments cell of a class with nothing due reads
@@ -106,6 +109,12 @@ async function seedAssignments(classId) {
     api.mem.setJson("platform/assignments/" + classId + "-" + d.id + ".json", { assignmentId: classId + "-" + d.id, classId, status: "published", title: "واجب " + d.id, publishedAt: new Date(NOW - 20 * DAY).toISOString(), dueAt: d.dueAt, ...(d.latePolicy ? { latePolicy: d.latePolicy } : {}), maxAttempts: 1, totalMarks: 10, examSnapshot: { questions: [] } });
   }
   const roster = (await call("GET", "/api/students?classId=" + classId)).json.students;
+  // R6 — the seeded students were in the class from the start of the year: their accounts are dated before the assignments (a
+  // student created after an assignment fell due is not asked for it; check 16 covers that case).
+  for (const st of roster) {
+    const name = "platform/users/" + st.userId + ".json";
+    api.mem.setJson(name, { ...api.mem.getJson(name), createdAt: new Date(NOW - 30 * DAY).toISOString() });
+  }
   roster.forEach((st, i) => {
     for (const d of docs.slice(0, i % 5)) {
       api.mem.setJson("platform/submissions/" + classId + "-" + d.id + "/" + st.userId + ".json", { assignmentId: classId + "-" + d.id, studentId: st.userId, classId, attempts: [{ attemptNumber: 1, submittedAt: new Date(NOW - 10 * DAY).toISOString(), score: 7, percentage: 70, finalized: true }], activeAttempt: null });
@@ -116,7 +125,8 @@ for (const [name, grade, count] of [["الصف التجريبي 2", "الحاد�
 await seedClass("العاشر 1", "العاشر", 3);
 for (const n of ["أرشيف 2023", "أرشيف 2024", "أرشيف 2025"]) await seedClass(n, "العاشر", 2, true);
 const SAME_FAMILY = [10, 2, 12, 1, 7, 11, 3, 9, 5, 4, 8, 6].map(n => "طالب" + n);
-await seedAssignments(await seedClass("صف الأسماء", "التاسع", SAME_FAMILY.length, false, SAME_FAMILY));
+const namesClassId = await seedClass("صف الأسماء", "التاسع", SAME_FAMILY.length, false, SAME_FAMILY);
+await seedAssignments(namesClassId);
 
 const MIME = { ".js": "text/javascript", ".html": "text/html; charset=utf-8", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".png": "image/png", ".webp": "image/webp", ".json": "application/json", ".webmanifest": "application/manifest+json", ".ico": "image/x-icon" };
 const server = http.createServer((req, res) => {
@@ -423,6 +433,24 @@ for (const vp of VIEWPORTS) {
   await page.waitForTimeout(300);
   const afterBulk = await focused();
   check("focus " + at, afterBulk.startsWith("eb-roster-title"), "after a bulk archive focus is on the roster heading (" + afterBulk + ")");
+  await ctx.close();
+}
+
+// ── R6: a student created mid-year (runs after the widths above: it adds a 13th student to «صف الأسماء») ─────────────────────────
+{
+  const at = "@1024 (R6)";
+  const created = await call("POST", "/api/students", { action: "create", classId: namesClassId, firstName: "منضمّ", familyName: "حديثًا", identityNumber: String(identity++) });
+  check("new student " + at, created.status === 200, "a student is created in «صف الأسماء» after its assignments fell due (" + created.status + ")");
+  const { ctx, page } = await openStudents({ width: 1024, height: 800, touch: false });
+  await page.locator(".eb-class-row", { hasText: "صف الأسماء" }).locator(".eb-class-select").click();
+  await page.waitForFunction(() => /صف الأسماء/.test(document.querySelector(".eb-roster-pane h2")?.textContent || "") && document.querySelectorAll(".eb-roster-table tbody tr").length === 13, null, { timeout: 10000 }).catch(() => {});
+  const cellOf = name => page.locator(".eb-roster-table tbody tr", { hasText: name }).locator("td.eb-col-tasks");
+  const fresh = await cellOf("منضمّ").innerText().catch(() => "");
+  const freshTitle = await cellOf("منضمّ").locator("[title]").first().getAttribute("title").catch(() => "");
+  check("new student " + at, /لا مستحقّ بعد/.test(fresh) && /^لا واجبات مستحقّة بعد/.test(freshTitle || ""), "the new student is not asked for what fell due before they existed: «لا مستحقّ بعد» (" + JSON.stringify(freshTitle) + ")");
+  const older = await cellOf(/طالب1(?!\d)/).locator("bdi.eb-roster-progress-figure").textContent().catch(() => "");
+  check("new student " + at, /^\d+ \/ 4$/.test(older || ""), "a student of the class from the start of the year is still asked for all four («" + older + "»)");
+  await axe(page, "new student " + at);
   await ctx.close();
 }
 

@@ -169,6 +169,12 @@ async function getClassroom(container, classId) {
 // every mutation below still asks studentOk, which a shared class never satisfies. The profile photo is not offered (its route serves
 // the home teacher only), and «الواجبات (N)» counts the submissions of the LISTED class only — never the other teacher's.
 const sharedRow = (student, classId) => ({ ...publicStudent(student), classId, archived: false, shared: true, profilePhoto: null });
+// Roster polish R6 — the later of two ISO times, ignoring a missing or unreadable one; "" when neither is a time.
+function laterIso(...values) {
+  const times = values.map(v => Date.parse(String(v || ""))).filter(Number.isFinite);
+  return times.length ? new Date(Math.max(...times)).toISOString() : "";
+}
+
 async function listStudents(container, classId, includeArchived = false, obs = null, canSee = null, withSubmissions = true, sharedVisible = null, opts = {}) {
   const result = [];
   const joinedAtOf = new Map();   // R4 — a shared student's addedAt in the listed class (the only reliable join time)
@@ -188,8 +194,13 @@ async function listStudents(container, classId, includeArchived = false, obs = n
       continue;
     }
     if (classId && String(student.classId || "") !== classId) continue;
-    // Roster polish R5 (decision 4) — a home student's move date, recorded from R5 on; absent on older records = unknown (no migration).
-    if (classId && student.classJoinedAt) joinedAtOf.set(String(student.userId || ""), String(student.classJoinedAt));
+    // A home student is asked only for what fell due after they were in this class: the later of their move into it (R5, decision 4:
+    // `classJoinedAt`, recorded from R5 on) and their account's creation (R6: a student created mid-year was not there before). Either
+    // may be absent or unreadable (unknown); with neither, every assignment of the class counts. No migration.
+    if (classId) {
+      const joined = laterIso(student.classJoinedAt, student.createdAt);
+      if (joined) joinedAtOf.set(String(student.userId || ""), joined);
+    }
     if (canSee && !canSee(student)) {
       // every class of the viewer: a student who is theirs only through a shared class is listed once, in the first such class
       const sharedId = !classId && sharedVisible ? sharedClassIds(student).find(id => sharedVisible(id)) : "";
