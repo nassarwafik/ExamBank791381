@@ -17,6 +17,24 @@
 .eb-assign-actions{ display:flex; flex-wrap:wrap; gap:var(--eb-space-2); }
 /* Assignments home P1 — the page's main action in its head (end side, above the KPI strip), and the ONE progress notice. */
 .eb-assign-head{ display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:var(--eb-space-2); }
+/* Assignments home P2 — the grouped list: one hairline card, each group a quiet heading band over its rows; a clickable KPI card
+   (its one button stretched over the card). */
+.eb-assign-rows.is-grouped > .eb-assign-group{ display:flex; flex-direction:column; min-width:0; }
+.eb-assign-rows.is-grouped > .eb-assign-group + .eb-assign-group{ border-block-start:1px solid var(--eb-line); }
+.eb-assign-group-head{ display:flex; align-items:center; gap:var(--eb-space-2); margin:0; padding:var(--eb-space-2) var(--eb-space-5); background:var(--eb-surface-2); color:var(--eb-text-heading); font-size:var(--eb-fs-13); font-weight:var(--eb-fw-bold); }
+.eb-assign-group.is-attention > .eb-assign-group-head{ background:var(--eb-warn-bg); color:var(--eb-warn-tx); }
+.eb-assign-group-head:focus-visible{ outline:2px solid var(--eb-primary); outline-offset:-2px; }
+.eb-assign-group-n{ color:var(--eb-muted); font-weight:var(--eb-fw-semibold); }
+.eb-assign-group.is-attention .eb-assign-group-n{ color:inherit; }
+.eb-assign-group-rows{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; }
+.eb-assign-group-rows > .eb-assign-row{ border-block-start:1px solid var(--eb-line); }
+.eb-assign-group-rows > .eb-assign-row:first-child{ border-block-start:0; }
+.eb-assign-group-more{ align-self:flex-start; margin:var(--eb-space-2) var(--eb-space-5) var(--eb-space-3); }
+.eb-assign-kpis .eb-stat-card{ position:relative; }
+.eb-stat-link{ padding:0; border:0; background:none; color:var(--eb-primary); font:inherit; font-weight:var(--eb-fw-semibold); text-decoration:underline; cursor:pointer; }
+.eb-stat-link::after{ content:""; position:absolute; inset:0; }
+.eb-stat-link:focus-visible{ outline:2px solid var(--eb-primary); outline-offset:2px; }
+.eb-assign-kpis .eb-stat-card:has(.eb-stat-link):hover{ background:var(--eb-surface-2); }
 .eb-assign-progress-notice{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--eb-space-2) var(--eb-space-3); }
 
 /* ---------- Layout: list + detail / composer ---------- */
@@ -155,7 +173,7 @@
   .eb-assign-row,.gradebook-chip,.library-cat-chip,.library-item{ transition:none; }
 }
 @media print{
-  .eb-assign-toolbar,.eb-assign-head,.eb-assign-progress-notice,.eb-assign-row-actions,.eb-assign-detail-actions,.eb-gradebook-controls,.eb-col-actions,.eb-assign-composer{ display:none !important; }
+  .eb-assign-toolbar,.eb-assign-head,.eb-assign-progress-notice,.eb-assign-group-more,.eb-stat-link,.eb-assign-row-actions,.eb-assign-detail-actions,.eb-gradebook-controls,.eb-col-actions,.eb-assign-composer{ display:none !important; }
   .eb-assign-layout.has-detail{ grid-template-columns:minmax(0,1fr); }
 }
 

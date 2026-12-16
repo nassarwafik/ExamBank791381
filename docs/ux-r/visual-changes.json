@@ -2215,6 +2215,16 @@
       "page": "state-menu-open",
       "viewport": "all",
       "reason": "Roster polish R3 (owner request 2026-12-16) — the class bar can be folded: a quiet «قائمة الصفوف» button with a chevron appears in the class bar header beside «إنشاء صف» (an icon only on a phone), shown only when a class is selected. The bar stays open by default, so the class list, its search and the cards are unchanged; only the header gains that button. The focus / hover / menu scenes are captured on this page, so they show the same header."
+    },
+    {
+      "page": "assignments",
+      "viewport": "all",
+      "reason": "Assignments home P2 (owner request 2026-12-16) — in the «الكل» view the rows are grouped under headings in the order of what the teacher has to do («يحتاج انتباهك» on a warm band, then «مفتوحة»، «مجدولة»، «مسودات»، «مغلقة»), the closed group shows its first five rows and «عرض كل المغلقة (N)»; a row with submissions waiting for grading gets «صحّح (N)» beside «فتح»; the «مفتوحة الآن» and «بانتظار التصحيح» KPI cards carry a link («عرض المفتوحة»، «اذهب إلى التصحيح») and the whole card is clickable."
+    },
+    {
+      "page": "state-focus-primary",
+      "viewport": "all",
+      "reason": "Assignments home P2 (owner request 2026-12-16) — the focused «إنشاء واجب» is unchanged, but the assignments page under it now shows the grouped list, the «صحّح (N)» buttons and the KPI card links of the assignments home P2 change."
     }
   ]
 }

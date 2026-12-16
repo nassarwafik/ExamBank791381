@@ -7,7 +7,7 @@ import Dialog from "../ui/Dialog";
 import { IconUpload, IconEyeOff, IconEdit, IconArchive, IconRestore, IconTrash, IconHistory } from "../icons";
 import ProgressBar from "../ui/ProgressBar";
 import { STATUS_LABEL, type AssignmentProgress, type Item } from "./types";
-import { lifecycleOf, questionsLabel, marksLabel, attemptsLabel, minutesLabel, shortDate } from "./assignmentsHome";
+import { lifecycleOf, questionsLabel, marksLabel, attemptsLabel, minutesLabel, shortDate, groupAssignments, CLOSED_PREVIEW } from "./assignmentsHome";
 import { SAVE_LABELS } from "../teacher/saveLabels";
 import { useCan } from "../shell/teacherAccessContext";
 import { ASSIGNMENT_ACTION_CAPS, ASSIGNMENT_CREATE_CAPS } from "./assignmentCaps";
@@ -43,6 +43,10 @@ export type AssignmentListProps = {
   hidden?: boolean;
   /** Tadris+ P8-B2b — «بطاقات» (default, the look before) or «قائمة مضغوطة» (the teacher's choice on this device). */
   view?: ListView;
+  /** Assignments home P2 — group the rows by what the teacher has to do (the «الكل» view of current assignments). */
+  grouped?: boolean;
+  /** Assignments home P2 — open the assignment with its gradebook filtered to «بانتظار التصحيح» (absent → not offered). */
+  onReview?: (item: Item, trigger: HTMLElement | null) => void;
 };
 
 /** The actions one assignment offers (status, edits, archive / restore / purge). */
@@ -83,6 +87,34 @@ export function AssignmentActionMenu({ item, actions: p }: { item: Item; actions
 
 export default function AssignmentList(p: AssignmentListProps) {
   const can = useCan();
+  const [showAllClosed, setShowAllClosed] = useState(false);
+  const grade = can("assignments.grading.grade");   // presentation only: the gradebook's own capability for «تصحيح الآن»
+  function renderRow(item: Item) {
+    const selected = item.assignmentId === p.selectedId;
+    const archived = item.status === "archived";
+    // Assignments home P1 — ONE lifecycle badge (مسودة / مجدول / مفتوح / يُغلق قريبًا / مغلق / تسليم متأخر / مؤرشف), counted
+    // Arabic wording and a date without seconds. Without the home clock the row keeps the stored status and the full date.
+    const life = p.now !== undefined ? lifecycleOf(item, p.now) : null;
+    const date = (v: string) => (p.now !== undefined ? shortDate(v, p.now) : p.fmt(v));
+    const prog = p.progress?.get(item.assignmentId) || null;
+    // Assignments home P2 — «صحّح (N)»: the server's pending count of a published assignment, for a teacher who may grade.
+    const pending = !archived && item.status === "published" && prog ? prog.pendingReview : 0;
+    return (
+      <li key={item.assignmentId} className={"assignment-row eb-assign-row" + (selected ? " selected" : "") + (archived ? " archived" : "")}>
+        <div className="eb-assign-row-main">
+          <div className="eb-assign-row-title"><strong>{item.title}</strong><StatusBadge tone={life ? life.tone : item.status === "published" ? "success" : item.status === "archived" ? "neutral" : "warn"} className={"assignment-status " + item.status}>{life ? life.badge : STATUS_LABEL[item.status]}</StatusBadge></div>
+          <span className="eb-assign-row-meta">{item.className}{item.className ? " · " : ""}{questionsLabel(item.questionCount)} · {marksLabel(item.totalMarks)} · {attemptsLabel(item.maxAttempts || 1)} · {item.durationMinutes ? minutesLabel(item.durationMinutes) : "بدون مؤقت"}{item.attemptPolicy && item.attemptPolicy !== "continuous" ? " · " + attemptPolicyLabel(item.attemptPolicy) : ""}</span>
+          <small className="eb-assign-row-due">التسليم: {date(item.dueAt)}{archived && item.archivedAt ? " · أُرشف: " + date(item.archivedAt) : ""}</small>
+          {life && <RowProgress life={life} progress={prog} />}
+        </div>
+        <div className="eb-assign-row-actions">
+          {pending > 0 && grade && p.onReview && <button type="button" className="eb-button is-small is-primary eb-assign-review" onClick={e => p.onReview?.(item, e.currentTarget)} disabled={p.busy}>صحّح ({pending})</button>}
+          <button type="button" className="eb-button is-small" aria-pressed={selected} onClick={e => p.onOpen(item, e.currentTarget)} disabled={p.busy}>فتح</button>
+          <AssignmentActionMenu item={item} actions={p} />
+        </div>
+      </li>
+    );
+  }
   let empty: React.ReactNode = null;
   if (!p.loading && p.items.length === 0) {
     if (p.showArchived) empty = <EmptyState compact title="لا توجد واجبات مؤرشفة." description="الواجبات المؤرشفة تحتفظ بكل التسليمات والنتائج ويمكن استعادتها في أي وقت." />;
@@ -93,30 +125,23 @@ export default function AssignmentList(p: AssignmentListProps) {
     <section className="eb-assign-list" aria-labelledby="eb-assign-list-title" hidden={p.hidden}>
       <h2 id="eb-assign-list-title" className="eb-visually-hidden">{p.showArchived ? "الواجبات المؤرشفة" : "الواجبات الحالية"}</h2>
       {p.loading && p.items.length === 0 && <div className="platform-loading" role="status">جارٍ تحميل الواجبات...</div>}
-      <ul className={"assignment-list eb-assign-rows" + (p.view === "compact" ? " is-compact" : "")}>
-        {p.items.map(item => {
-          const selected = item.assignmentId === p.selectedId;
-          const archived = item.status === "archived";
-          // Assignments home P1 — ONE lifecycle badge (مسودة / مجدول / مفتوح / يُغلق قريبًا / مغلق / تسليم متأخر / مؤرشف), counted
-          // Arabic wording and a date without seconds. Without the home clock the row keeps the stored status and the full date.
-          const life = p.now !== undefined ? lifecycleOf(item, p.now) : null;
-          const date = (v: string) => (p.now !== undefined ? shortDate(v, p.now) : p.fmt(v));
-          return (
-            <li key={item.assignmentId} className={"assignment-row eb-assign-row" + (selected ? " selected" : "") + (archived ? " archived" : "")}>
-              <div className="eb-assign-row-main">
-                <div className="eb-assign-row-title"><strong>{item.title}</strong><StatusBadge tone={life ? life.tone : item.status === "published" ? "success" : item.status === "archived" ? "neutral" : "warn"} className={"assignment-status " + item.status}>{life ? life.badge : STATUS_LABEL[item.status]}</StatusBadge></div>
-                <span className="eb-assign-row-meta">{item.className}{item.className ? " · " : ""}{questionsLabel(item.questionCount)} · {marksLabel(item.totalMarks)} · {attemptsLabel(item.maxAttempts || 1)} · {item.durationMinutes ? minutesLabel(item.durationMinutes) : "بدون مؤقت"}{item.attemptPolicy && item.attemptPolicy !== "continuous" ? " · " + attemptPolicyLabel(item.attemptPolicy) : ""}</span>
-                <small className="eb-assign-row-due">التسليم: {date(item.dueAt)}{archived && item.archivedAt ? " · أُرشف: " + date(item.archivedAt) : ""}</small>
-                {life && <RowProgress life={life} progress={p.progress?.get(item.assignmentId) || null} />}
-              </div>
-              <div className="eb-assign-row-actions">
-                <button type="button" className="eb-button is-small" aria-pressed={selected} onClick={e => p.onOpen(item, e.currentTarget)} disabled={p.busy}>فتح</button>
-                <AssignmentActionMenu item={item} actions={p} />
-              </div>
-            </li>
-          );
-        })}
-      </ul>
+      {p.grouped && p.now !== undefined
+        ? <ul className={"assignment-list eb-assign-rows is-grouped" + (p.view === "compact" ? " is-compact" : "")}>
+            {groupAssignments(p.items, p.progress, p.now).map(g => {
+              // The closed group is the long tail: its first rows, then «عرض كل المغلقة» (always all when the open row is further down).
+              const selectedAt = g.items.findIndex(x => x.assignmentId === p.selectedId);
+              const all = g.key !== "closed" || showAllClosed || g.items.length <= CLOSED_PREVIEW || selectedAt >= CLOSED_PREVIEW;
+              const shown = all ? g.items : g.items.slice(0, CLOSED_PREVIEW);
+              return (
+                <li key={g.key} className={"eb-assign-group is-" + g.key}>
+                  <h3 id={"eb-assign-group-" + g.key} className="eb-assign-group-head" tabIndex={-1}>{g.label} <span className="eb-assign-group-n">{g.items.length}</span></h3>
+                  <ul className="eb-assign-group-rows">{shown.map(renderRow)}</ul>
+                  {!all && <button type="button" className="eb-button is-small eb-assign-group-more" onClick={() => setShowAllClosed(true)}>عرض كل المغلقة ({g.items.length})</button>}
+                </li>
+              );
+            })}
+          </ul>
+        : <ul className={"assignment-list eb-assign-rows" + (p.view === "compact" ? " is-compact" : "")}>{p.items.map(renderRow)}</ul>}
       {empty}
     </section>
   );

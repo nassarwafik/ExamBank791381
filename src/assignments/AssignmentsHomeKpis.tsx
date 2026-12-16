@@ -8,14 +8,18 @@ const assignmentsCount = (n: number) => (n === 1 ? "واجب واحد" : n === 2
  * server progress read show «—» when it is unavailable, never a zero that is not known. Assignments home P1: while the read is still
  * loading they say so («…», «جارٍ التحميل»), never «failed»; a failure is explained ONCE by ProgressNotice, not on every card.
  */
-export default function AssignmentsHomeKpis({ kpis: k, progressState = "ready" }: { kpis: HomeKpis; progressState?: ProgressState }) {
+export default function AssignmentsHomeKpis({ kpis: k, progressState = "ready", onShowOpen, onShowPending }: { kpis: HomeKpis; progressState?: ProgressState; onShowOpen?: () => void; onShowPending?: () => void }) {
+  // Assignments home P2 — a card with something to act on is clickable: its ONE button stretches over the card (CSS), so the whole
+  // card answers a click and the keyboard / screen reader see one named button. «مفتوحة الآن» filters the list to the open ones;
+  // «بانتظار التصحيح» goes to the «يحتاج انتباهك» group.
+  const link = (label: string, onClick?: () => void) => (onClick ? <> <button type="button" className="eb-stat-link" onClick={onClick}>{label}</button></> : null);
   const loading = progressState === "loading" && !k.progressKnown;
   const unknown = loading ? "…" : "—", why = loading ? "جارٍ التحميل" : "غير متاح الآن";
   return (
     <section className="eb-assign-kpis" aria-label="ملخص الواجبات">
       <div className="eb-stat-grid is-primary">
-        <StatCard primary label="مفتوحة الآن" value={k.open} tone={k.closingSoon > 0 ? "attention" : "neutral"} hint={k.closingSoon === 1 ? "واحد منها يُغلق خلال 48 ساعة" : k.closingSoon > 1 ? k.closingSoon + " منها تُغلق خلال 48 ساعة" : "لا شيء يُغلق خلال 48 ساعة"} />
-        <StatCard primary label="بانتظار التصحيح" value={k.progressKnown ? k.pendingReview : unknown} tone={k.progressKnown && k.pendingReview > 0 ? "attention" : "neutral"} hint={!k.progressKnown ? why : k.pendingReview > 0 ? "في " + assignmentsCount(k.pendingAssignments) : "لا شيء بانتظارك"} />
+        <StatCard primary label="مفتوحة الآن" value={k.open} tone={k.closingSoon > 0 ? "attention" : "neutral"} hint={<>{k.closingSoon === 1 ? "واحد منها يُغلق خلال 48 ساعة" : k.closingSoon > 1 ? k.closingSoon + " منها تُغلق خلال 48 ساعة" : "لا شيء يُغلق خلال 48 ساعة"}{k.open > 0 && link("عرض المفتوحة", onShowOpen)}</>} />
+        <StatCard primary label="بانتظار التصحيح" value={k.progressKnown ? k.pendingReview : unknown} tone={k.progressKnown && k.pendingReview > 0 ? "attention" : "neutral"} hint={!k.progressKnown ? why : k.pendingReview > 0 ? <>{"في " + assignmentsCount(k.pendingAssignments)}{link("اذهب إلى التصحيح", onShowPending)}</> : "لا شيء بانتظارك"} />
         <StatCard primary label="يحاولون الآن" value={k.progressKnown ? k.active : unknown} tone={k.progressKnown && k.active > 0 ? "info" : "neutral"} hint={!k.progressKnown ? why : "طلاب في محاولة جارية"} />
         <StatCard primary label="نسبة التسليم" value={!k.progressKnown ? unknown : k.completion === null ? unknown : k.completion + "%"} tone={k.completion !== null && k.completion >= 80 ? "success" : "neutral"} hint={!k.progressKnown ? why : k.expected ? k.submitted + " من " + k.expected + " في الواجبات المفتوحة" : "لا توجد واجبات مفتوحة"} />
       </div>
