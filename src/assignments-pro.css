@@ -543,6 +543,25 @@
 .eb-type-field { display: flex; flex-direction: column; gap: var(--eb-space-1); }
 .eb-type-note { margin: 0; color: var(--eb-text-secondary); font-size: var(--eb-fs-12); }
 
+/* P5 — «ابدأ من قالب»: a wrapping grid of template cards (the applied one carries a primary border and aria-pressed; its text,
+   never colour alone, says what it sets), the teacher's delete confirmation and the review step's «حفظ كقالب». */
+.eb-template-lead { margin: 0 0 var(--eb-space-2); }
+.eb-template-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--eb-space-2); }
+.eb-template-card { position: relative; display: flex; align-items: stretch; border: 1px solid var(--eb-line); border-radius: var(--eb-r); background: var(--eb-surface); }
+.eb-template-card.is-applied { border-color: var(--eb-primary); background: var(--eb-primary-050); }
+.eb-template-apply { flex: 1; display: flex; flex-direction: column; gap: var(--eb-space-1); min-width: 0; padding: var(--eb-space-3); border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; border-radius: var(--eb-r); }
+.eb-template-apply:disabled { cursor: default; }
+.eb-template-head { display: flex; align-items: center; justify-content: space-between; gap: var(--eb-space-2); }
+.eb-template-type { padding: 0 var(--eb-space-2); border: 1px solid var(--eb-border-strong); border-radius: var(--eb-r-xl); color: var(--eb-text-secondary); font-size: var(--eb-fs-12); line-height: var(--eb-lh-body); white-space: nowrap; }
+.eb-template-summary { color: var(--eb-text-secondary); font-size: var(--eb-fs-12); line-height: var(--eb-lh-body); }
+.eb-template-remove { align-self: flex-start; margin: var(--eb-space-1); }
+.eb-template-group { margin: var(--eb-space-3) 0 var(--eb-space-2); font-size: var(--eb-fs-14); }
+.eb-template-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: var(--eb-space-2); margin-block-start: var(--eb-space-2); padding: var(--eb-space-2) var(--eb-space-3); border: 1px solid var(--eb-border-strong); border-radius: var(--eb-r); }
+.eb-template-note { margin: var(--eb-space-2) 0 0; color: var(--eb-text-secondary); font-size: var(--eb-fs-12); }
+.eb-template-save { margin: var(--eb-space-4) 0 0; padding: var(--eb-space-3); border: 1px solid var(--eb-line); border-radius: var(--eb-r); }
+.eb-template-save-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--eb-space-2); }
+.eb-template-save-row label { display: flex; flex-direction: column; gap: var(--eb-space-1); flex: 1 1 220px; }
+
 /* UX-R6b — the assignment page (overview, gradebook, question analysis) in the reference look (docs/enterprise-ux-r0-redesign-
    foundation.md §3.2). Presentation only: no grading, status or release logic, markup, names or order changes; every pinned rule
    above is unchanged and these rules come last (they win by order at the same specificity). No stacking-context property, no

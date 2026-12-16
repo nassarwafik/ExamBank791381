@@ -33,7 +33,7 @@ const REGISTRY = {
   },
   teacherOwned: {
     "manage-saved-exams.js": /examOwnerOf\(/, "save-exam-artifact.js": /examOwnerOf\([\s\S]*tenantOf\(|tenantOf\([\s\S]*examOwnerOf\(/,
-    "manage-templates.js": TENANT, "assessment-presets.js": /ownerId = String\(auth\.user\.sub\)/, "simulators.js": /ownerHashOf\(auth\.user\.sub\)/,
+    "manage-templates.js": TENANT, "assessment-presets.js": /ownerId = String\(auth\.user\.sub\)/, "assignment-templates.js": /ownerId = String\(auth\.user\.sub\)/, "simulators.js": /ownerHashOf\(auth\.user\.sub\)/,
     "mesh-assets.js": /ownerHashOf\(auth\.user\.sub\)/, "teacher-profile.js": /profileDocName\(sub\)/, "game-live-challenge.js": /teacherId = String\(sess\.user/,
     "audit-history.js": TENANT, "bank-questions.js": TENANT, "bank-question-select.js": TENANT, "question-bank-action.js": TENANT,
     "generate-exam.js": TENANT, "bank-summary.js": TENANT, "bank-import-action.js": TENANT, "exam-question-availability.js": TENANT,
