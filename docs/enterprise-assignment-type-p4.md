@@ -22,7 +22,8 @@ writes ordinary form values (`maxAttempts`, `resultsRelease`) **in the browser, 
 what the teacher submits and never derives a setting from the type.
 
 It is also independent of `activityContext` (`training` / `exam`), which the server stamps from a library item and which does
-govern the student tools and solution replays. The two are not linked in this phase.
+govern the student tools and solution replays. The only link is in the create form (§4, owner request 2026-12-16): a library
+item **pre-selects** a type there; the server still stores only what the teacher submits and never derives one.
 
 ## 3. Data and API
 
@@ -45,6 +46,13 @@ govern the student tools and solution replays. The two are not linked in this ph
 
 - Create form, first step: «نوع الواجب» (`بدون نوع` + the four). Picking «اختبار» sets one attempt and «بعد الموعد النهائي» and
   shows a status line saying so; the other types suggest nothing. No type → the create request carries no `assignmentType` key.
+- **Library items set the type** (owner request 2026-12-16, `src/assignments/libraryAssignmentType.ts`). Choosing a library item
+  pre-selects the type it is delivered as, read through the platform's own rule `examActivityContext` (the library record's
+  `activityType` first, else the exam's cover): «امتحان» → «اختبار» (with its suggested settings), «تدريب» → «تدريب», neither →
+  «واجب بيتي». A status line says «حُدّد النوع «…» تلقائيًا لأن عنصر المكتبة …، ويمكنك تغييره.». The teacher's own choice always
+  wins, also «بدون نوع»: an item never replaces it. Moving to «امتحاناتي» (or choosing one of the teacher's exams) clears a type the
+  library set; coming back to the library restores the selected item's type. In the bundled library (64 items) 17 covers say
+  «امتحان» and 47 have no type (→ «واجب بيتي»); imported items may carry the record's own `activityType`.
 - Details dialog («تعديل العنوان والتعليمات»): a «نوع الواجب» select. The type is sent only when it changed, so a title-only edit
   sends the same request as before. The success notice is now «✓ تم تحديث بيانات الواجب.».
 - List row: an outlined label with the type's name beside the title (its text names the type; colour is never the only signal).
@@ -69,11 +77,12 @@ govern the student tools and solution replays. The two are not linked in this ph
   an untyped assignment sends no field. `assignment-summary-cache-21g2` pins `summaryVersion: 5`.
 - Front end: `src/assignments/assignmentType.p4.test.tsx` (rules, the composer's suggestion and create body, the student card)
   and `src/AssignmentsPanel.type.p4.test.tsx` (row label, filter, calendar, details dialog), and
-  `src/StudentExamPage.type.p4.test.tsx` (the structured cover on both paths, the start card, untyped, the teacher's preview). `AssignmentsPanel.ux5` pins the new
+  `src/StudentExamPage.type.p4.test.tsx` (the structured cover on both paths, the start card, untyped, the teacher's preview), and
+  `src/assignments/libraryAssignmentType.p4.test.tsx` (the rule, an item's type and note, the teacher's choice wins, leaving and
+  returning to the library). `AssignmentsPanel.ux5` pins the new
   success notice.
-- Mutations: 16 planted (6 API, 6 teacher interface, 4 student cover), all KILLED; see the pull request.
+- Mutations: 23 planted (6 API, 6 teacher interface, 4 student cover, 7 library link), all KILLED; see the pull request.
 
 ## 7. Limits and follow-ups
 
 - The type is not used by reports, the teacher's «اليوم» page or notifications.
-- A library item stamped `activityContext: "exam"` does not pre-select «اختبار»; that link is left for the owner to decide.
