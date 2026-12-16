@@ -12,6 +12,7 @@ import { arabicCount, arabicCountParts, STUDENTS, STUDENTS_AFTER_DIGITS } from "
 import { IconSearch, IconDownload, IconUpload, IconPlus, IconRefresh, IconEdit, IconCopy, IconTrash, IconArchive, IconRestore, IconHistory, IconHeart, IconSort, IconChevronDown, IconClose, IconChevronUp, IconPrint, IconKey, IconCheck } from "../icons";
 import { type CredentialBatch } from "../credentialBatch";
 import { PasswordText, RevealToggle } from "./MaskedPassword";
+import { isReady, progressSentence, progressTone } from "./assignmentProgress";
 import type { BulkError, BulkOperation, Classroom, Credential, SortKey, StatusFilter, Student } from "./types";
 
 export type RosterPaneProps = {
@@ -102,6 +103,31 @@ export default function RosterPane(p: RosterPaneProps) {
     <button key={key} type="button" className={"eb-th-sort" + (p.sortKey === key ? " is-active" : "")} onClick={() => p.onSort(key)}>{label}<IconSort size={14} aria-hidden="true" />{p.sortKey === key && <VisuallyHidden>{p.sortAsc ? "، مرتّب تصاعديًا" : "، مرتّب تنازليًا"}</VisuallyHidden>}</button>
   );
   const nameSorted = NAME_SORTS.some(n => n.key === p.sortKey);
+  // Roster polish R4 — «الواجبات» sorts only when the server sent counts (a teacher without assignment access sees the old column).
+  const hasProgress = p.students.some(s => isReady(s.assignmentProgress));
+  const tasksCell = (student: Student) => {
+    const progress = student.assignmentProgress;
+    const history = student.submittedAssignmentsCount > 0;
+    if (progress && progress.unavailable === true) {
+      return <span className="eb-muted" title="تعذّر حساب الواجبات الآن — «تحديث» يعيد المحاولة">تعذّر الحساب</span>;
+    }
+    if (isReady(progress)) {
+      const sentence = progressSentence(progress, p.fmtDate);
+      const share = progress.due > 0 ? Math.round((progress.submitted / progress.due) * 100) : 0;
+      const body = progress.due === 0
+        ? <span className="eb-roster-progress-none" aria-hidden="true">لا مستحقّ بعد</span>
+        : <span className={"eb-roster-progress is-" + progressTone(progress)} aria-hidden="true">
+            <bdi dir="ltr" className="eb-roster-progress-figure">{progress.submitted} / {progress.due}</bdi>
+            <span className="eb-roster-progress-track"><span className="eb-roster-progress-fill" style={{ inlineSize: share + "%" }} /></span>
+          </span>;
+      return history
+        ? <button type="button" className="eb-link-button eb-roster-progress-button" onClick={() => p.onOpenHistory(student)} disabled={p.busy} title={sentence}>{body}<VisuallyHidden>{sentence} — سجلّ واجبات {student.displayName}</VisuallyHidden></button>
+        : <span className="eb-roster-progress-cell" title={sentence}>{body}<VisuallyHidden>{sentence}</VisuallyHidden></span>;
+    }
+    return history
+      ? <button type="button" className="eb-link-button" onClick={() => p.onOpenHistory(student)} disabled={p.busy}><IconHistory size={14} />الواجبات ({student.submittedAssignmentsCount})<VisuallyHidden> — {student.displayName}</VisuallyHidden></button>
+      : <span className="eb-muted"><span aria-hidden="true">—</span><VisuallyHidden>لا واجبات مسلّمة</VisuallyHidden></span>;
+  };
   // A click on the row's empty space opens the student's details, like the name button. Never a click on a control in the row,
   // nor one that reaches the row through a portal (the action menu's panel lives outside the row), nor a text selection.
   const onRowClick = (e: MouseEvent<HTMLTableRowElement>, student: Student) => {
@@ -190,7 +216,7 @@ export default function RosterPane(p: RosterPaneProps) {
             <th scope="col" className="eb-col-select"><label className="eb-check-hit"><input type="checkbox" checked={allVisibleSelected} onChange={p.onToggleSelectVisible} aria-label="تحديد الكل" /></label></th>
             <th scope="col" className="eb-col-name" aria-sort={nameSorted ? (p.sortAsc ? "ascending" : "descending") : undefined}><span className="eb-th-sort-group">{NAME_SORTS.map(n => sortButton(n.key, n.label))}</span></th>
             {SORT_COLUMNS.map(c => sortTh(c.key, c.label))}
-            <th scope="col">آخر دخول</th><th scope="col">الواجبات</th><th scope="col" className="eb-col-actions"><VisuallyHidden>الإجراءات</VisuallyHidden></th>
+            <th scope="col">آخر دخول</th>{hasProgress ? sortTh("assignments", "الواجبات") : <th scope="col">الواجبات</th>}<th scope="col" className="eb-col-actions"><VisuallyHidden>الإجراءات</VisuallyHidden></th>
           </tr></thead>
           <tbody>{p.visibleStudents.map(student => {
             const selected = p.selectedIds.includes(student.userId);
@@ -204,7 +230,7 @@ export default function RosterPane(p: RosterPaneProps) {
             <td dir="ltr" data-label="رقم الهوية" className="eb-col-identity">{!identity ? "يحتاج تحديث" : showIdentity ? identity : <span title="مخفي — «إظهار أرقام الهوية» يعرضه">{maskIdentity(identity)}<VisuallyHidden> (مخفي)</VisuallyHidden></span>}</td>
             <td data-label="الحالة" className="eb-col-status"><StatusBadge tone={statusTone(student)}>{p.statusLabel(student)}</StatusBadge>{student.shared && <>{" "}<StatusBadge tone="info">من معلم آخر</StatusBadge></>}</td>
             <td data-label="آخر دخول" className="eb-col-login">{lastLogin ? <time dateTime={student.lastLoginAt} title={lastLogin.full}>{lastLogin.label}</time> : <span className="never-login">لم يدخل بعد</span>}</td>
-            <td data-label="الواجبات" className="eb-col-tasks">{student.submittedAssignmentsCount > 0 ? <button type="button" className="eb-link-button" onClick={() => p.onOpenHistory(student)} disabled={p.busy}><IconHistory size={14} />الواجبات ({student.submittedAssignmentsCount})<VisuallyHidden> — {student.displayName}</VisuallyHidden></button> : <span className="eb-muted"><span aria-hidden="true">—</span><VisuallyHidden>لا واجبات مسلّمة</VisuallyHidden></span>}</td>
+            <td data-label="الواجبات" className="eb-col-tasks">{tasksCell(student)}</td>
             <td className="eb-col-actions"><div className="eb-row-actions">
               {student.shared ? <ActionMenu label={"إجراءات " + student.displayName}>
                 <button type="button" className="eb-menu-item" onClick={() => p.onCopyIdentity(student)}><IconCopy size={16} />نسخ رقم الهوية</button>

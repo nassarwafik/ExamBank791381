@@ -2,6 +2,7 @@
 // shapes and callbacks from TeacherPlatform, which remains the single owner of state, API handlers,
 // mutations, authoritative reload decisions and lifecycle semantics.
 import type { GradingStatus } from "../gradingStatus";
+import type { AssignmentProgress } from "./assignmentProgress";
 
 export type ClassArchiveView = "active" | "archived";
 // Class Learning Materials — an INDEPENDENT domain from projects (programCodes) and from exam assignments.
@@ -19,7 +20,7 @@ export type Classroom = { classId: string; name: string; grade: string; schoolYe
 export type ProjectOption = { projectCode: string; title: string };
 /** Photo METADATA only (the bytes are served by /api/student-profile-photo on demand); null = no photo. */
 export type ProfilePhotoMeta = { version: number; updatedAt: string };
-export type Student = { userId: string; code: string; identityNumber: string; firstName: string; familyName: string; displayName: string; classId: string; active: boolean; archived: boolean; createdAt: string; updatedAt: string; lastLoginAt: string; submittedAssignmentsCount: number; likesCount: number; profilePhoto?: ProfilePhotoMeta | null; avatarId?: string; /** QA-7 — the teacher-edit version the server reported (asserted on update). */ profileRevision?: number; /** Tadris+ P11-A — added to this class by the owner from ANOTHER teacher's class: the account is managed by the first teacher; here the student can only be removed from the class. */ shared?: boolean };
+export type Student = { userId: string; code: string; identityNumber: string; firstName: string; familyName: string; displayName: string; classId: string; active: boolean; archived: boolean; createdAt: string; updatedAt: string; lastLoginAt: string; submittedAssignmentsCount: number; likesCount: number; profilePhoto?: ProfilePhotoMeta | null; avatarId?: string; /** QA-7 — the teacher-edit version the server reported (asserted on update). */ profileRevision?: number; /** Tadris+ P11-A — added to this class by the owner from ANOTHER teacher's class: the account is managed by the first teacher; here the student can only be removed from the class. */ shared?: boolean; /** Roster polish R4 — «سلّم س من م» in the listed class, counted by the server; absent without assignment access, for an archived row or a row added since the last read. */ assignmentProgress?: AssignmentProgress };
 export type Credential = { userId?: string; firstName?: string; familyName?: string; displayName?: string; code: string; identityNumber?: string; password: string };
 export type BulkStudent = { firstName: string; familyName: string; identityNumber: string };
 export type BulkError = { index?: number; firstName?: string; familyName?: string; identityNumber?: string; displayName?: string; code?: string; error: string; userId?: string };
@@ -39,7 +40,7 @@ export type StudentProfile = {
   /** Tadris+ P7-A1 — parts the teacher's access does not include, not computed by the server (["assignments"]); absent = none. */
   withheld?: string[];
 };
-export type SortKey = "firstName" | "familyName" | "identityNumber" | "status";
+export type SortKey = "firstName" | "familyName" | "identityNumber" | "status" | "assignments";
 export type StatusFilter = "all" | "active" | "disabled" | "archived" | "neverLogged";
 export type BulkOperation = "activate" | "deactivate" | "archive" | "unarchive" | "move" | "resetpasswords" | "delete";
 export type ProfileSection = "summary" | "history";

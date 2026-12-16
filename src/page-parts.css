@@ -106,6 +106,19 @@
 .eb-roster-nudge-icon{ display:inline-flex; flex:0 0 auto; color:var(--eb-info-tx); }
 .eb-roster-nudge-text{ display:flex; flex-direction:column; gap:2px; flex:1 1 260px; min-width:0; font-size:var(--eb-fs-13); }
 .eb-roster-nudge-text strong{ color:var(--eb-info-tx); font-size:var(--eb-fs-14); }
+/* Roster polish R4 — «سلّم س من م»: the figure and a short bar toned by what was MISSED (0 calm, 1 attention, 2+ danger). */
+.eb-roster-progress{ display:inline-flex; align-items:center; gap:var(--eb-space-2); font-variant-numeric:tabular-nums; }
+.eb-roster-progress-figure{ min-inline-size:3.2em; font-weight:var(--eb-fw-semibold); color:var(--eb-text); }
+.eb-roster-progress-track{ position:relative; display:inline-block; inline-size:56px; block-size:6px; border-radius:999px; background:var(--eb-surface-2); box-shadow:inset 0 0 0 1px var(--eb-line); overflow:hidden; }
+.eb-roster-progress-fill{ position:absolute; inset-block:0; inset-inline-start:0; border-radius:inherit; background:var(--eb-muted); }
+.eb-roster-progress.is-calm .eb-roster-progress-fill{ background:var(--eb-success); }
+.eb-roster-progress.is-attention .eb-roster-progress-figure{ color:var(--eb-warn-tx); }
+.eb-roster-progress.is-attention .eb-roster-progress-fill{ background:var(--eb-warn); }
+.eb-roster-progress.is-danger .eb-roster-progress-figure{ color:var(--eb-danger-tx); }
+.eb-roster-progress.is-danger .eb-roster-progress-fill{ background:var(--eb-danger); }
+.eb-roster-progress-none{ color:var(--eb-muted); font-size:var(--eb-fs-12); }
+.eb-roster-progress-button{ text-decoration:none; }
+.eb-roster-progress-button:hover .eb-roster-progress-figure{ text-decoration:underline; }
 /* Roster table: header stays visible while scrolling a long class; the row actions column is pinned to the inline end so
    "⋯" is always reachable without horizontal scrolling; selected rows are tinted. */
 .eb-roster-table-wrap{ max-height:min(72vh, 760px); }
@@ -366,7 +379,7 @@
   /* Phone: each roster row is a card (labelled fields, actions in its corner) instead of a sideways-scrolling table. */
   .eb-roster-table-wrap{ max-height:none; overflow:visible; border:0; background:transparent; }
   .eb-roster-table,.eb-roster-table tbody{ display:block; inline-size:100%; min-inline-size:0; } /* .students-table sets min-width: 620px */
-  .eb-roster-table thead{ display:flex; align-items:center; gap:var(--eb-space-2); padding:0 var(--eb-space-2) var(--eb-space-2); }
+  .eb-roster-table thead{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-2); padding:0 var(--eb-space-2) var(--eb-space-2); }   /* R4: five sort buttons wrap instead of widening the page */
   .eb-roster-table thead tr{ display:contents; }
   .eb-roster-table thead th{ position:static; background:transparent; padding:0; }
   .eb-roster-table thead th.eb-col-actions,.eb-roster-table thead th:not(:has(button,input)){ display:none; }
@@ -385,6 +398,10 @@
   .eb-roster-table tbody td.eb-col-name{ flex:1 1 100%; min-block-size:44px; display:flex; align-items:center; margin-inline-end:96px; font-size:var(--eb-fs-14); }
   .eb-roster-table tbody td.eb-col-name::before,.eb-roster-table tbody td.eb-col-status::before,.eb-roster-table tbody td.eb-col-tasks::before{ display:none; }
   .eb-roster-table tbody td.eb-col-name strong{ overflow-wrap:anywhere; }
+  /* R4 — the card hides the column's data-label for the history link; «2 / 4» alone would be unnamed, so it says «الواجبات» */
+  /* R4 — the cell's link keeps its 44 px target (touch rule below) without growing the card: the target overlaps the card's gap */
+  .eb-roster-table tbody td.eb-col-tasks .eb-link-button{ margin-block:-8px; }
+  .eb-roster-table tbody td.eb-col-tasks .eb-roster-progress::before,.eb-roster-table tbody td.eb-col-tasks .eb-roster-progress-none::before{ content:"الواجبات"; margin-inline-end:var(--eb-space-1); color:var(--eb-muted); font-size:var(--eb-fs-12); font-weight:var(--eb-fw-regular); }
   .eb-roster-table tbody td.eb-col-identity{ direction:rtl; }
   .eb-roster-table tbody td.eb-col-select{ position:absolute; inset-block-start:var(--eb-space-2); inset-inline-start:var(--eb-space-1); display:flex; align-items:center; justify-content:center; inline-size:40px; block-size:44px; }
   .eb-roster-table tbody td.eb-col-actions{ position:absolute; inset-block-start:var(--eb-space-2); inset-inline-end:var(--eb-space-2); border:0; }
@@ -402,6 +419,7 @@
   .eb-students-workspace .eb-segmented > button,.eb-student-dialog .eb-dialog-nav button,.eb-menu-panel .eb-menu-item{ min-height:44px; }
   .eb-students-workspace .eb-th-sort{ min-height:44px; padding-inline:var(--eb-space-1); }
   .eb-students-workspace .eb-name-button{ display:inline-flex; flex-wrap:wrap; align-items:center; column-gap:0.3em; min-height:44px; }
+  .eb-students-workspace .eb-roster-progress-button{ display:inline-flex; align-items:center; min-height:44px; }
   .eb-students-workspace .eb-search-field{ min-height:44px; }
   .eb-students-workspace .eb-check-hit{ min-width:44px; min-height:44px; margin:-8px; }
   .eb-students-workspace .eb-check-hit input{ width:18px; height:18px; margin:0; }

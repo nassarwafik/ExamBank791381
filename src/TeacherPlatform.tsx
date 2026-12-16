@@ -31,6 +31,7 @@ import {classLearningMaterials} from "./students/classLearningMaterials";
 import StudentDialog from "./students/StudentDialog";
 import {CreateClassDialog,EditClassDialog,AddStudentDialog,ImportStudentsDialog,EditStudentDialog} from "./students/StudentForms";
 import {identityDigits,matchesSearch,isTwelfthGrade,defaultSchoolYear,safeFileName} from "./students/rosterText";
+import {progressSortKey} from "./students/assignmentProgress";
 import {buildCredentialsCsv,buildCredentialCardsHtml,printHtmlDocument} from "./students/credentialSheets";
 import type {ClassArchiveView,ClassType,Classroom,ClassLearningMaterial,LearningCatalogCourse,ProjectOption,Student,Credential,BulkStudent,BulkError,ImportPreviewRow,SubmittedAssignment,StudentProfile,SortKey,StatusFilter,ProfileSection} from "./students/types";
 import {type CredentialBatch,openCredentialBatch,toggleCredentialBatchCollapsed,credentialBatchVisible,buildCredentialsDownload,markCredentialBatchSaved,credentialBatchUnsaved} from "./credentialBatch";
@@ -41,7 +42,7 @@ import {arabicCount,STUDENTS_GENITIVE} from "./learning/arabicCount";
 import {useDevicePref,oneOf} from "./ui/devicePrefs";   // Tadris+ P8-B2b
 type RosterSort={key:SortKey;asc:boolean};
 const ROSTER_STATUS=oneOf<StatusFilter>(["all","active","disabled","archived","neverLogged"]);
-const ROSTER_SORT_KEYS=oneOf<SortKey>(["firstName","familyName","identityNumber","status"]);
+const ROSTER_SORT_KEYS=oneOf<SortKey>(["firstName","familyName","identityNumber","status","assignments"]);
 const ROSTER_SORT_DEFAULT:RosterSort={key:"familyName",asc:true};
 const parseRosterSort=(v:unknown):RosterSort|null=>{const o=v&&typeof v==="object"?v as Record<string,unknown>:null;const key=o?ROSTER_SORT_KEYS(o.key):null;return key&&typeof o!.asc==="boolean"?{key,asc:o!.asc as boolean}:null};
 const sameRosterSort=(a:RosterSort,b:RosterSort)=>a.key===b.key&&a.asc===b.asc;
@@ -237,6 +238,12 @@ function TeacherPlatform(props:TeacherPlatformProps){
 
   const factor=sortAsc?1:-1;
   return [...filtered].sort((a,b)=>{
+   if(sortKey==="assignments"){
+    // Roster polish R4 — the lowest share handed in first (ties: more missed first); rows without counts stay last both ways.
+    const ka=progressSortKey(a.assignmentProgress),kb=progressSortKey(b.assignmentProgress);
+    if(!ka||!kb)return ka===kb?tieBreak(a,b):ka?-1:1;
+    return ((ka.share-kb.share)||(kb.missing-ka.missing)||tieBreak(a,b))*factor;
+   }
    let av="",bv="";
    if(sortKey==="status"){av=statusLabel(a);bv=statusLabel(b)}
    else {av=String(a[sortKey]||"");bv=String(b[sortKey]||"")}
