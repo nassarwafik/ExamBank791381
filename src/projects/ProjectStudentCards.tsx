@@ -6,8 +6,11 @@ import ProgressBar from "../ui/ProgressBar";
 import StatusBadge from "../ui/StatusBadge";
 import EmptyState from "../ui/EmptyState";
 import VisuallyHidden from "../ui/VisuallyHidden";
+import { IconChevronBack } from "../icons";
 import { cardState, isStalled, sortStudentCards, STUDENT_SORTS, type StudentSort } from "./studentCardsView";
 import "./studentCards.css";
+import "./projects-cards.css";
+import { nameInitials } from "./projectLook";
 import { fmtGrade, projectRankVisual } from "./projectPerformance";
 import type { StudentCard, StudentFilter, TrackMeta } from "./types";
 import { useDevicePref, oneOf } from "../ui/devicePrefs";   // Tadris+ P8-B2b
@@ -20,6 +23,8 @@ type Props = {
   onOpenStudent: (studentId: string, trigger: HTMLElement) => void;
   /** Phase P4 — the students as currently shown (filter + search applied, in order): the profile's «السابق / التالي». */
   onVisibleChange?: (students: { studentId: string; displayName: string }[]) => void;
+  /** PC6 — the filter the list opens on (a dashboard figure); the teacher's chips change it as usual. */
+  initialFilter?: StudentFilter;
 };
 
 const FILTERS: { key: StudentFilter; label: string }[] = [
@@ -38,13 +43,13 @@ const STUDENTS_VIEWS = oneOf<StudentsView>(["cards", "table"]);
 // The class's student cards for one project: ONE `students` read per class/project (and per explicit reload);
 // search and filters are client-side over the already-loaded cards (zero requests). Card values are the
 // exact API fields; nothing is recomputed here.
-export default function ProjectStudentCards({ token, projectCode, classId, tracks, reloadNonce = 0, headingRef, onOpenStudent, onVisibleChange }: Props) {
+export default function ProjectStudentCards({ token, projectCode, classId, tracks, reloadNonce = 0, headingRef, onOpenStudent, onVisibleChange, initialFilter = "all" }: Props) {
   const [cards, setCards] = useState<StudentCard[]>([]);
   const [lateThreshold, setLateThreshold] = useState(DEFAULT_LATE_THRESHOLD);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState<StudentFilter>("all");
+  const [filter, setFilter] = useState<StudentFilter>(initialFilter);
   // Phase P-5 — the teacher's order and view (cards or a compact table); both apply to the same filtered list.
   const [sort, setSort] = useState<StudentSort>("name");
   const [view, setView] = useDevicePref<StudentsView>("view.projectStudents", "cards", STUDENTS_VIEWS);   // Tadris+ P8-B2b — on this device
@@ -123,30 +128,40 @@ export default function ProjectStudentCards({ token, projectCode, classId, track
             </div>
           ) : visible.length ? (
             <ul className="eb-student-cards">
-              {visible.map(c => (
-                <li key={c.studentId} className={"eb-student-card" + (c.complete ? " is-complete" : "") + (isStalled(c) ? " is-stale" : "")}>
+              {visible.map(c => {
+                const state = cardState(c);
+                // PC2 — one tone per card, from the same reading as its badge (plus «ready» when stages wait for review).
+                const look = c.complete ? "complete" : isStalled(c) ? "stale" : state ? "not-started" : c.readyForReviewCount > 0 ? "ready" : "progress";
+                return (
+                <li key={c.studentId} className={"eb-student-card eb-pc-student" + (c.complete ? " is-complete" : "") + (isStalled(c) ? " is-stale" : "")} data-state={look}>
                   <div className="eb-student-card-head">
+                    <span className="eb-pc-avatar" aria-hidden="true">{nameInitials(c.displayName)}</span>
                     <div className="eb-student-card-name"><strong>{c.displayName}</strong>{c.code ? <span className="eb-muted">{c.code}</span> : null}</div>
-                    {(() => { const state = cardState(c); return state ? <StatusBadge tone={state.tone}>{state.label}</StatusBadge> : null; })()}
+                    {state ? <StatusBadge tone={state.tone}>{state.label}</StatusBadge> : null}
                   </div>
-                  <ProgressBar label="التقدم العام" value={c.overallProgress} tone="primary" size="sm" />
-                  {tracks.map((t, i) => <ProgressBar key={t.trackId} label={t.title} value={c.trackProgress[t.trackId] || 0} tone={toneForTrack(i)} size="sm" />)}
+                  <div className="eb-pc-progress">
+                    <ProgressBar label="التقدم العام" value={c.overallProgress} tone="primary" size="sm" className="eb-pc-overall" />
+                    <div className="eb-pc-tracks">
+                      {tracks.map((t, i) => <ProgressBar key={t.trackId} label={t.title} value={c.trackProgress[t.trackId] || 0} tone={toneForTrack(i)} size="sm" />)}
+                    </div>
+                  </div>
                   {typeof c.grade === "number" && c.projectTier && (
                     <p className="eb-student-card-perf"><span>العلامة: <strong dir="ltr">{fmtGrade(c.grade)}</strong></span><span>قوة المشروع: <strong>{projectRankVisual(c.projectTier).title}</strong></span></p>
                   )}
                   <p className="eb-student-card-counts">
-                    <span>{stageStatusLabel("approved")} {c.counts.approved}</span>
-                    <span>{stageStatusLabel("ready_for_review")} {c.readyForReviewCount}</span>
-                    {(c.selfReportedCount || 0) > 0 && <span className="eb-student-card-self">حدّدها الطالب {c.selfReportedCount}</span>}
-                    <span>{stageStatusLabel("in_progress")} {c.counts.in_progress}</span>
-                    <span>{stageStatusLabel("not_started")} {c.counts.not_started}</span>
+                    <span data-kind="approved" data-zero={c.counts.approved ? undefined : ""}>{stageStatusLabel("approved")} {c.counts.approved}</span>
+                    <span data-kind="ready" data-zero={c.readyForReviewCount ? undefined : ""}>{stageStatusLabel("ready_for_review")} {c.readyForReviewCount}</span>
+                    {(c.selfReportedCount || 0) > 0 && <span className="eb-student-card-self" data-kind="self">حدّدها الطالب {c.selfReportedCount}</span>}
+                    <span data-kind="progress" data-zero={c.counts.in_progress ? undefined : ""}>{stageStatusLabel("in_progress")} {c.counts.in_progress}</span>
+                    <span data-kind="todo" data-zero={c.counts.not_started ? undefined : ""}>{stageStatusLabel("not_started")} {c.counts.not_started}</span>
                   </p>
                   <div className="eb-student-card-foot">
                     <small className="eb-muted">آخر تحديث: {fmtDate(c.updatedAt)}</small>
-                    <button type="button" className="eb-button is-primary is-small" onClick={e => onOpenStudent(c.studentId, e.currentTarget)}>فتح ملف الطالب</button>
+                    <button type="button" className="eb-button is-primary is-small" onClick={e => onOpenStudent(c.studentId, e.currentTarget)}>فتح ملف الطالب<IconChevronBack size={14} aria-hidden="true" /></button>
                   </div>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           ) : <EmptyState compact title="لا يوجد طلاب مطابقون للتصفية." description="جرّب تصنيفًا آخر أو امسح كلمة البحث." />}
         </>

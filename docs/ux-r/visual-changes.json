@@ -2257,6 +2257,46 @@
       "reason": "Assignments home P2 (owner request 2026-12-16) — the focused «إنشاء واجب» is unchanged, but the assignments page under it now shows the grouped list, the «صحّح (N)» buttons and the KPI card links of the assignments home P2 change."
     },
     {
+      "page": "projects",
+      "viewport": "all",
+      "reason": "Project cards PC1 (owner request 2026-12-16) — each project in «المشاريع» is a toned card in the learning library's book-card design: a tinted dotted band, a round topic cover overlapping it (network / database / web), the project code as a tinted tag, the topic under the name, the tracks as chips, a warm foot when stages wait and a toned, round «فتح المشروع». Names, texts and the button are unchanged; the cards are taller."
+    },
+    {
+      "page": "project-students",
+      "viewport": "all",
+      "reason": "Student cards PC2 (owner request 2026-12-16) — each student card has an initials avatar, a coloured top edge for its state (complete / no update / not started / waiting for review / in progress), the progress bars in one soft panel, the stage counts as coloured chips (a zero count only faded) and a round «فتح ملف الطالب»; a finished student's card (100%, «مكتمل») is tinted green as a whole with green bars, a ticked avatar and a green button. The workspace header shows the project's round topic cover (PC3). Texts and actions are unchanged."
+    },
+    {
+      "page": "project-dashboard",
+      "viewport": "all",
+      "reason": "Project header PC3 (owner request 2026-12-16) — the workspace header shows the project's round topic cover in its tone beside the unchanged name, and the project code as a tinted tag; the rest of the page is unchanged."
+    },
+    {
+      "page": "project-profile",
+      "viewport": "all",
+      "reason": "Project header PC3 (owner request 2026-12-16) — the workspace header shows the project's round topic cover in its tone beside the unchanged name, and the project code as a tinted tag; the rest of the page is unchanged."
+    },
+    {
+      "page": "project-analytics",
+      "viewport": "all",
+      "reason": "Project header PC3 (owner request 2026-12-16) — the workspace header shows the project's round topic cover in its tone beside the unchanged name, and the project code as a tinted tag; the rest of the page is unchanged."
+    },
+    {
+      "page": "project-settings",
+      "viewport": "all",
+      "reason": "Project header PC3 (owner request 2026-12-16) — the workspace header shows the project's round topic cover in its tone beside the unchanged name, and the project code as a tinted tag; the rest of the page is unchanged."
+    },
+    {
+      "page": "project-matrix",
+      "viewport": "all",
+      "reason": "Project header PC3 (owner request 2026-12-16) — the workspace header shows the project's round topic cover in its tone beside the unchanged name, and the project code as a tinted tag; the rest of the page is unchanged."
+    },
+    {
+      "page": "project-profile",
+      "viewport": "all",
+      "reason": "Student project file PC4 (owner request 2026-12-16) — an initials avatar in the student's state colour beside the unchanged heading, the rank hero on a soft dotted band, the progress bars in one soft panel, and «الخطوة التالية» as a heading over one tile per track (same text; a «قيّم الآن» button that focuses that stage's score field; a finished track is a green tile with a tick). A finished student's (100%) summary turns green as a whole. The stage table, the save bar and the evaluation card are unchanged."
+    },
+    {
       "page": "students",
       "viewport": "all",
       "reason": "Roster polish R5 (owner decisions 2026-12-16) — the roster summary strip gains a sixth figure «فاتهم واجب» (the students who missed at least one assignment, by the R4 count; toned danger, a quiet zero when nobody missed — the screenshot data has no assignment due, so it reads «0»), shown only where the server sent assignment counts; like the other figures it filters the roster. The strip lays six figures in one row, three columns on a tablet (two rows) and two on a phone. The focus / hover / menu scenes are captured on this page, so they show the same strip."
@@ -2335,6 +2375,11 @@
       "page": "review-pending",
       "viewport": "all",
       "reason": "Assignment type P4 (owner decision 2026-12-16) — the assignment page behind the review dialog (pending filter) keeps the assignments toolbar, which gains the «النوع» filter and can wrap onto one more line on narrow widths; the review dialog itself is unchanged."
+    },
+    {
+      "page": "project-dashboard",
+      "viewport": "all",
+      "reason": "Dashboard figures PC6 (owner request 2026-12-16) — each figure of «لوحة المشروع» opens the list it counts: the number carries a small round chevron (the tile is one button over the unchanged label and hint), and the «بلا تحديث» count in its hint is a small tinted button. Labels, numbers, hints, tones and the layout are unchanged."
     }
   ]
 }

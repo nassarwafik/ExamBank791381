@@ -22,6 +22,9 @@ import type { Board } from "./ProjectBulkReview";
 import type { StudentDetail, ProjectStage, StudentCard, StageProgressEntry, HistoryEvent, BalanceInsight, TrackMeta, ProjectPerformance, ProjectEvaluation, StageStatus } from "./types";
 import type { ProjectEvaluationQueueView } from "./drillTarget";
 import { useCan } from "../shell/teacherAccessContext";
+import { nameInitials } from "./projectLook";
+import { cardState, isStalled } from "./studentCardsView";
+import "./projects-cards.css";
 
 type Props = {
   token: string; projectCode: string; classId: string; studentId: string; tracks: TrackMeta[];
@@ -201,7 +204,7 @@ export default function ProjectStudentDetail({ token, projectCode, classId, stud
   const detailIsCurrent = !!detail && loadedContextKey === contextKey;
   const evaluation = useMemo(() => (loadedContextKey === contextKey ? normalizeProjectEvaluation(detail?.evaluation) : null), [detail, loadedContextKey, contextKey]);
   /** Select the stage's track and request the focus of its score input (rendered next). */
-  function focusStage(stage: ProjectEvaluation["stages"][number]) {
+  function focusStage(stage: Pick<ProjectEvaluation["stages"][number], "track" | "stageId">) {
     setTrack(stage.track);
     setFocusStageId(stage.stageId);
   }
@@ -413,6 +416,7 @@ export default function ProjectStudentDetail({ token, projectCode, classId, stud
   const head = (
     <div className="eb-student-profile-head">
       {backButton}
+      {detail && <span className="eb-pc-avatar" aria-hidden="true">{nameInitials(name)}</span>}
       <div className="eb-student-profile-heading">
         <h2 id="eb-student-profile-title" className="eb-subheading" ref={headingRef} tabIndex={-1}>{detail ? "ملف المشروع: " + name : "ملف المشروع"}</h2>
         {detail && <p className="eb-muted">{detail.student.code ? "الكود " + detail.student.code + " · " : ""}آخر تحديث: {fmtDate(detail.summary.updatedAt)}</p>}
@@ -441,17 +445,21 @@ export default function ProjectStudentDetail({ token, projectCode, classId, stud
   const detailsNote = detailsStage ? (noteDrafts[detailsStage.stageId] ?? (detailsEntry?.note || "")) : "";
   const detailsNoteBusy = !!detailsStage && !!pending[detailsStage.stageId + ":note"];
 
+  // PC4 — the profile carries the student's state (the same reading as the student cards) for its tones.
+  const profileState = s.complete ? "complete" : isStalled(s) ? "stale" : cardState(s) ? "not-started" : s.readyForReviewCount > 0 ? "ready" : "progress";
   return (
-    <section className="eb-student-profile" aria-labelledby="eb-student-profile-title">
+    <section className="eb-student-profile eb-pc-profile" data-state={profileState} aria-labelledby="eb-student-profile-title">
       {head}
       {error && <div className="platform-error assignment-inline-message" role="alert">{error}</div>}
       {notice && <div className="platform-notice assignment-inline-message" role="status" aria-live="polite">{notice}</div>}
 
       {perf && <ProjectRankHero title={detail.student.displayName || name} performance={perf} compact />}
       <div className="eb-student-profile-summary">
-        <ProgressBar label="التقدم العام" value={s.overallProgress} tone="primary" />
-        <div className="eb-project-track-bars">
-          {tracks.map((t, i) => <ProgressBar key={t.trackId} label={t.title} value={s.trackProgress[t.trackId] || 0} tone={toneForTrack(i)} size="sm" />)}
+        <div className="eb-pc-progress">
+          <ProgressBar label="التقدم العام" value={s.overallProgress} tone="primary" className="eb-pc-overall" />
+          <div className="eb-pc-tracks">
+            {tracks.map((t, i) => <ProgressBar key={t.trackId} label={t.title} value={s.trackProgress[t.trackId] || 0} tone={toneForTrack(i)} size="sm" />)}
+          </div>
         </div>
         <p className="eb-student-profile-counts">
           {STAGE_STATUS_ORDER.slice().reverse().map(st => <StatusBadge key={st} tone={STAGE_STATUS_TONE[st]}>{stageStatusLabel(st)} {s.counts[st]}</StatusBadge>)}
@@ -459,13 +467,24 @@ export default function ProjectStudentDetail({ token, projectCode, classId, stud
         {detail.balance && (
           <p className="platform-warning assignment-inline-message" role="status">{detail.balance.leadingTrackTitle} متقدّم على {detail.balance.laggingTrackTitle} بـ {detail.balance.diff}%</p>
         )}
-        <p className="eb-student-profile-next">
-          <span className="eb-muted">الخطوة التالية:</span>
-          {tracks.map(t => {
-            const n = detail.nextStages[t.trackId];
-            return <StatusBadge key={t.trackId} tone={n ? "info" : "success"}>{t.title}: {n ? n.stageId + " — " + n.title : "مكتمل"}</StatusBadge>;
-          })}
-        </p>
+        {/* PC4 — the next step of each track as its own tile; «قيّم الآن» opens that track and puts the cursor in the stage's
+            score field (the same focus as the evaluation mode; nothing is written until «حفظ التغييرات»). */}
+        <div className="eb-student-profile-next eb-pc-next" role="group" aria-labelledby="eb-pc-next-title">
+          <h3 id="eb-pc-next-title" className="eb-pc-next-title">الخطوة التالية</h3>
+          <ul className="eb-pc-next-list">
+            {tracks.map((t, i) => {
+              const n = detail.nextStages[t.trackId];
+              return (
+                <li key={t.trackId} className={"eb-pc-next-item" + (n ? "" : " is-done")} data-track-index={i % 4}>
+                  <span className="eb-pc-next-text">{t.title}: {n ? n.stageId + " — " + n.title : "مكتمل"}</span>
+                  {n && !readOnly && (
+                    <button type="button" className="eb-button is-small eb-pc-next-go" onClick={() => focusStage({ track: t.trackId, stageId: n.stageId })} aria-label={"قيّم الآن: " + n.stageId + " — " + n.title}>قيّم الآن</button>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </div>
 
       {evaluation && <ProjectEvaluationCard id="eb-student-profile-eval" variant="teacher" evaluation={evaluation} />}

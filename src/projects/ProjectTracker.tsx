@@ -11,11 +11,14 @@ import EmptyState from "../ui/EmptyState";
 import { useConfirm } from "../ui/useConfirm";
 import StatusBadge from "../ui/StatusBadge";
 import { IconDashboard, IconStudents, IconReports, IconEdit, IconRefresh, IconLock, IconCheck } from "../icons";
-import type { ProjectClass, TrackMeta } from "./types";
+import type { ProjectClass, StudentFilter, TrackMeta } from "./types";
 import type { ClassAttention } from "./projectAttention";
 import type { BulkMode } from "./ProjectBulkReview";
 import type { ProjectDrillTarget, ProjectEvaluationQueueView, ProjectStudentRef } from "./drillTarget";
 import "../projects-pro.css";
+import "./projects-cards.css";
+import { projectLook } from "./projectLook";
+import ProjectIcon from "./projectIcons";
 import { useCan } from "../shell/teacherAccessContext";
 
 export type ProjectView = "dashboard" | "students" | "bulk" | "analytics" | "settings";
@@ -79,6 +82,9 @@ export default function ProjectTracker({ token, projectCode, onReadyChanged, dri
   const [view, setView] = useState<ProjectView>("dashboard");
   // Phase P6 — the review mode «التقييم الجماعي» opens on when reached from a dashboard shortcut (else its own default).
   const [bulkMode, setBulkMode] = useState<BulkMode | null>(null);
+  // PC6 — the filter «تقدّم الطلاب» opens on when reached from a dashboard figure (else «الكل», as before).
+  const [studentsFilter, setStudentsFilter] = useState<StudentFilter>("all");
+  const focusStudentsOnOpen = useRef(false);
   const [title, setTitle] = useState("");
   const [tracks, setTracks] = useState<TrackMeta[]>([]);
   const [loading, setLoading] = useState(false);
@@ -158,9 +164,16 @@ export default function ProjectTracker({ token, projectCode, onReadyChanged, dri
   // 9E/9F — leaving the drill flow by hand: no focus mode for what follows, and App ends the evaluation session.
   function leaveFocusFlow() { if (evaluationFocusSeq) onEvaluationFocusExit?.(); setEvaluationFocusSeq(0); }
   function changeClass(next: string) { setClassId(next); setOpenStudentId(""); setBulkMode(null); leaveFocusFlow(); studentsDirty.current = false; }
-  function changeView(next: ProjectView) { setView(next); setOpenStudentId(""); setBulkMode(null); leaveFocusFlow(); studentsDirty.current = false; }
+  function changeView(next: ProjectView) { setView(next); setOpenStudentId(""); setBulkMode(null); setStudentsFilter("all"); leaveFocusFlow(); studentsDirty.current = false; }
   // Phase P6 — a dashboard shortcut: «التقييم الجماعي» on the list that waits (ready stages, or the students' own marks).
   function openBulk(mode: BulkMode) { changeView("bulk"); setBulkMode(mode); }
+  // PC6 — a dashboard figure: «تقدّم الطلاب» on the list it counts; focus lands on the list's heading (a forward transition).
+  function openStudentsFiltered(filter: StudentFilter) { changeView("students"); setStudentsFilter(filter); focusStudentsOnOpen.current = true; }
+  useEffect(() => {
+    if (view !== "students" || !focusStudentsOnOpen.current) return;
+    focusStudentsOnOpen.current = false;
+    studentsHeadingRef.current?.focus();
+  }, [view]);
   function openStudent(studentId: string, trigger?: HTMLElement | null) {
     studentOpener.current = trigger instanceof HTMLElement ? trigger : null;
     studentsDirty.current = false;
@@ -202,15 +215,20 @@ export default function ProjectTracker({ token, projectCode, onReadyChanged, dri
   const views = manage ? VIEWS : VIEWS.filter(v => v.key !== "bulk" && v.key !== "settings");
   const locked = readOnly || !manage;
   const trackNames = tracks.map(t => t.title).join(" · ");
+  const look = projectLook(projectCode);
   const selectedAttention = attentionByClass[classId];
   const classWaiting = selectedAttention && !readOnly ? selectedAttention.ready + selectedAttention.selfReported : 0;
 
   return (
     <section className="eb-project-workspace">
       <div className="eb-project-toolbar" role="region" aria-label="مساحة عمل المشروع" ref={contextRef} tabIndex={-1}>
-        <div className="eb-project-context">
-          <p className="eb-project-context-title"><strong>{title || "مشروع " + projectCode}</strong><span className="eb-project-context-code">الرمز {projectCode}</span></p>
-          {trackNames && <p className="eb-project-context-tracks">{trackNames}</p>}
+        {/* PC3 — the project's round topic cover in its tone (the hub card's look); the text is unchanged. */}
+        <div className="eb-project-context eb-pc-context" data-tone={look.tone}>
+          <span className="eb-pc-context-cover" aria-hidden="true"><ProjectIcon icon={look.icon} size={22} /></span>
+          <div className="eb-pc-context-text">
+            <p className="eb-project-context-title"><strong>{title || "مشروع " + projectCode}</strong><span className="eb-project-context-code">الرمز {projectCode}</span></p>
+            {trackNames && <p className="eb-project-context-tracks">{trackNames}</p>}
+          </div>
         </div>
         <div className="eb-project-toolbar-controls">
           <label className="eb-field-inline eb-project-class-field">الصف
@@ -247,11 +265,11 @@ export default function ProjectTracker({ token, projectCode, onReadyChanged, dri
         <EmptyState title="لا يوجد صف مرتبط بهذا المشروع بعد." description={"فعّل المشروع (" + projectCode + ") للصف من صفحة «الصفوف والطلاب»."} />
       ) : classId && tracks.length > 0 ? (
         <div className="eb-project-body" key={viewNonce}>
-          {view === "dashboard" && <ProjectDashboard token={token} projectCode={projectCode} classId={classId} tracks={tracks} readOnly={locked} onOpenBulk={openBulk} />}
+          {view === "dashboard" && <ProjectDashboard token={token} projectCode={projectCode} classId={classId} tracks={tracks} readOnly={locked} onOpenBulk={openBulk} onOpenStudents={openStudentsFiltered} />}
           {view === "students" && (
             <>
               <div hidden={!!openStudentId}>
-                <ProjectStudentCards token={token} projectCode={projectCode} classId={classId} tracks={tracks} reloadNonce={studentsNonce} headingRef={studentsHeadingRef} onOpenStudent={openStudent} onVisibleChange={onListedStudents} />
+                <ProjectStudentCards token={token} projectCode={projectCode} classId={classId} tracks={tracks} initialFilter={studentsFilter} reloadNonce={studentsNonce} headingRef={studentsHeadingRef} onOpenStudent={openStudent} onVisibleChange={onListedStudents} />
               </div>
               {openStudentId && (
                 <ProjectStudentDetail token={token} projectCode={projectCode} classId={classId} studentId={openStudentId} tracks={tracks}

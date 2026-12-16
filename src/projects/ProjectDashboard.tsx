@@ -4,8 +4,8 @@ import ProgressBar from "../ui/ProgressBar";
 import { toneForTrack } from "./teacherPresentation";
 import StatCard from "../ui/StatCard";
 import EmptyState from "../ui/EmptyState";
-import { IconCheck } from "../icons";
-import type { ClassSummary, TrackMeta } from "./types";
+import { IconCheck, IconChevronBack } from "../icons";
+import type { ClassSummary, StudentFilter, TrackMeta } from "./types";
 import type { BulkMode } from "./ProjectBulkReview";
 import ProjectExamFormControl from "./ProjectExamFormControl";
 
@@ -15,12 +15,14 @@ type Props = {
   readOnly?: boolean;
   /** Phase P6 — open «التقييم الجماعي» on the list that waits (ready stages, or the students' own marks). */
   onOpenBulk?: (mode: BulkMode) => void;
+  /** PC6 — open «تقدّم الطلاب» on the list a figure counts (the same filter chips the teacher can press there). */
+  onOpenStudents?: (filter: StudentFilter) => void;
 };
 
 // Overview of one class in one project: exactly the existing `summary` payload, presented as the shared
 // StatCards (four primary operational counts + stale hint, plus «لم يبدأوا» (P-5c) and the students' own marks (P6) when there
 // are any) and semantic progress bars. Nothing is recomputed.
-export default function ProjectDashboard({ token, projectCode, classId, tracks, readOnly = false, onOpenBulk }: Props) {
+export default function ProjectDashboard({ token, projectCode, classId, tracks, readOnly = false, onOpenBulk, onOpenStudents }: Props) {
   const [summary, setSummary] = useState<ClassSummary | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -47,17 +49,35 @@ export default function ProjectDashboard({ token, projectCode, classId, tracks, 
   const selfStages = summary.totalSelfReportedStages || 0, selfStudents = summary.studentsSelfReported || 0;
   const notStarted = summary.notStartedCount || 0;                       // Phase P-5c — the server's count (P-5b rule)
   const shortcuts = !readOnly && onOpenBulk && (summary.totalReadyStages > 0 || selfStages > 0);
+  // PC6 — each figure opens the list it counts: a student count opens «تقدّم الطلاب» on the matching filter, a stage count opens
+  // «التقييم الجماعي» on its list when the teacher may review (else the students it belongs to). The figure itself becomes ONE
+  // button stretched over its tile (CSS), so the label and hint keep their text; the number is the button's visible text and its
+  // accessible name says where it goes. Navigation only: nothing is read or written here.
+  const canBulk = !readOnly && !!onOpenBulk;
+  const go = (value: number, label: string, target: string, open?: () => void) => open
+    ? <button type="button" className="eb-pc-stat-go" aria-label={label + ": " + value + " — " + target} onClick={open}>{value}<IconChevronBack size={14} aria-hidden="true" /></button>
+    : value;
+  const toStudents = (f: StudentFilter) => onOpenStudents ? () => onOpenStudents(f) : undefined;
+  const STUDENTS = "اعرضهم في «تقدّم الطلاب»";
+  const readyTarget = canBulk ? "افحصها في «التقييم الجماعي»" : STUDENTS;
+  const openReady = canBulk ? () => onOpenBulk!("ready") : toStudents("ready");
+  const openSelf = canBulk ? () => onOpenBulk!("self") : toStudents("self");
+  const selfTarget = canBulk ? "أكّدها في «التقييم الجماعي»" : STUDENTS;
+  // The «بلا تحديث» count in the hint opens its own filter; the hint's text is unchanged (the number is the button's text).
+  const staleHint = onOpenStudents && summary.staleCount > 0
+    ? <>{"بلا تحديث " + summary.staleDays + "+ أيام: "}<button type="button" className="eb-pc-stat-sub" aria-label={"بلا تحديث " + summary.staleDays + "+ أيام: " + summary.staleCount + " — " + STUDENTS} onClick={toStudents("stale")}>{summary.staleCount}</button></>
+    : "بلا تحديث " + summary.staleDays + "+ أيام: " + summary.staleCount;
 
   return (
     <section className="eb-project-overview" aria-labelledby="eb-project-overview-title">
       <h2 id="eb-project-overview-title" className="eb-subheading">لوحة المشروع</h2>
-      <div className="eb-stat-grid is-primary eb-project-stats">
-        <StatCard primary label="الطلاب" value={summary.studentCount} />
-        <StatCard primary label="مكتملون" value={summary.completedCount} tone="success" />
-        <StatCard primary label="ينتظرون الفحص" value={summary.studentsReadyForReview} tone={summary.studentsReadyForReview > 0 ? "attention" : "neutral"} />
-        <StatCard primary label="مراحل جاهزة للفحص" value={summary.totalReadyStages} tone="info" hint={"بلا تحديث " + summary.staleDays + "+ أيام: " + summary.staleCount} />
-        {notStarted > 0 && <StatCard primary label="لم يبدأوا" value={notStarted} tone="attention" hint="لم يبدأ أي مرحلة بعد" />}
-        {selfStages > 0 && <StatCard primary label="حدّدها الطلاب" value={selfStages} tone="attention" hint={"من " + selfStudents + " طالب — بانتظار تأكيدك"} />}
+      <div className="eb-stat-grid is-primary eb-project-stats eb-pc-stats">
+        <StatCard primary label="الطلاب" value={go(summary.studentCount, "الطلاب", STUDENTS, toStudents("all"))} />
+        <StatCard primary label="مكتملون" value={go(summary.completedCount, "مكتملون", STUDENTS, toStudents("complete"))} tone="success" />
+        <StatCard primary label="ينتظرون الفحص" value={go(summary.studentsReadyForReview, "ينتظرون الفحص", STUDENTS, toStudents("ready"))} tone={summary.studentsReadyForReview > 0 ? "attention" : "neutral"} />
+        <StatCard primary label="مراحل جاهزة للفحص" value={go(summary.totalReadyStages, "مراحل جاهزة للفحص", readyTarget, openReady)} tone="info" hint={staleHint} />
+        {notStarted > 0 && <StatCard primary label="لم يبدأوا" value={go(notStarted, "لم يبدأوا", STUDENTS, toStudents("not_started"))} tone="attention" hint="لم يبدأ أي مرحلة بعد" />}
+        {selfStages > 0 && <StatCard primary label="حدّدها الطلاب" value={go(selfStages, "حدّدها الطلاب", selfTarget, openSelf)} tone="attention" hint={"من " + selfStudents + " طالب — بانتظار تأكيدك"} />}
       </div>
       {shortcuts && (
         <div className="eb-project-review-shortcuts" role="group" aria-label="ما ينتظرك">
