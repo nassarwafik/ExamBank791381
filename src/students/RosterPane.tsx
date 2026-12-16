@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useState, type MouseEvent, type ReactNode } from "react";
 import { useCan } from "../shell/teacherAccessContext";   // Tadris+ P8-B1
 import SectionHeader from "../ui/SectionHeader";
 import StatusBadge from "../ui/StatusBadge";
@@ -7,9 +7,9 @@ import VisuallyHidden from "../ui/VisuallyHidden";
 import ActionMenu from "../ui/ActionMenu";
 import BulkActionBar from "./BulkActionBar";
 import StudentAvatar from "./StudentAvatar";
-import { relativeTime } from "./rosterText";
+import { relativeTime, maskIdentity } from "./rosterText";
 import { arabicCount, arabicCountParts, STUDENTS, STUDENTS_AFTER_DIGITS } from "../learning/arabicCount";
-import { IconSearch, IconDownload, IconUpload, IconPlus, IconRefresh, IconUser, IconEdit, IconCopy, IconTrash, IconArchive, IconRestore, IconHistory, IconHeart, IconSort, IconChevronDown, IconClose, IconChevronUp, IconPrint } from "../icons";
+import { IconSearch, IconDownload, IconUpload, IconPlus, IconRefresh, IconEdit, IconCopy, IconTrash, IconArchive, IconRestore, IconHistory, IconHeart, IconSort, IconChevronDown, IconClose, IconChevronUp, IconPrint } from "../icons";
 import { type CredentialBatch } from "../credentialBatch";
 import { PasswordText, RevealToggle } from "./MaskedPassword";
 import type { BulkError, BulkOperation, Classroom, Credential, SortKey, StatusFilter, Student } from "./types";
@@ -62,12 +62,17 @@ const STAT_FILTERS: Array<{ key: keyof RosterPaneProps["stats"]; filter: StatusF
 ];
 const SKELETON_ROWS = 5;
 
-const SORT_COLUMNS: Array<{ key: SortKey; label: string }> = [
-  { key: "firstName", label: "الاسم" }, { key: "familyName", label: "اسم العائلة" }, { key: "identityNumber", label: "رقم الهوية" }, { key: "status", label: "الحالة" }
-];
+// Roster polish R1 — ONE name column (first + family name); its header sorts by either, so the family-name column is gone.
+const NAME_SORTS: Array<{ key: SortKey; label: string }> = [{ key: "firstName", label: "الاسم" }, { key: "familyName", label: "العائلة" }];
+const SORT_COLUMNS: Array<{ key: SortKey; label: string }> = [{ key: "identityNumber", label: "رقم الهوية" }, { key: "status", label: "الحالة" }];
+// A click on these inside a row is the control's own; only a click on the row's empty space opens the student.
+const ROW_CONTROLS = "button, a, input, select, textarea, label";
 
 export default function RosterPane(p: RosterPaneProps) {
   const can = useCan();   // Tadris+ P8-B1 — only the tools the teacher's access allows
+  // Roster polish R1 — identity numbers are masked on screen until the teacher asks (a projector, a shared screen); search, copy
+  // and export keep the real value. Not remembered: the roster opens masked again.
+  const [showIdentity, setShowIdentity] = useState(false);
   const { classroom } = p;
   if (!classroom) {
     return (
@@ -88,6 +93,18 @@ export default function RosterPane(p: RosterPaneProps) {
       <button type="button" className={"eb-th-sort" + (p.sortKey === key ? " is-active" : "")} onClick={() => p.onSort(key)}>{label}<IconSort size={14} aria-hidden="true" />{p.sortKey === key && <VisuallyHidden>{p.sortAsc ? "، مرتّب تصاعديًا" : "، مرتّب تنازليًا"}</VisuallyHidden>}</button>
     </th>
   );
+  const sortButton = (key: SortKey, label: string) => (
+    <button key={key} type="button" className={"eb-th-sort" + (p.sortKey === key ? " is-active" : "")} onClick={() => p.onSort(key)}>{label}<IconSort size={14} aria-hidden="true" />{p.sortKey === key && <VisuallyHidden>{p.sortAsc ? "، مرتّب تصاعديًا" : "، مرتّب تنازليًا"}</VisuallyHidden>}</button>
+  );
+  const nameSorted = NAME_SORTS.some(n => n.key === p.sortKey);
+  // A click on the row's empty space opens the student's details, like the name button. Never a click on a control in the row,
+  // nor one that reaches the row through a portal (the action menu's panel lives outside the row), nor a text selection.
+  const onRowClick = (e: MouseEvent<HTMLTableRowElement>, student: Student) => {
+    const target = e.target as Element;
+    if (p.busy || !e.currentTarget.contains(target) || target.closest(ROW_CONTROLS)) return;
+    if (typeof window !== "undefined" && window.getSelection?.()?.toString()) return;
+    p.onOpenProfile(student);
+  };
   const statusTone = (s: Student) => s.archived ? "neutral" : s.active ? "success" : "warn";
   let tableBody: ReactNode;
   if (p.loadError) tableBody = (
@@ -110,7 +127,7 @@ export default function RosterPane(p: RosterPaneProps) {
         level={2}
         id="eb-roster-title"
         title={classroom.name}
-        description={<><span className="student-count-badge">{shown(p.stats.total - p.stats.archived)}</span>{ready ? arabicCountParts(p.stats.total - p.stats.archived, STUDENTS_AFTER_DIGITS).after : " طالب"}{ready && p.stats.archived > 0 ? <> · {p.stats.archived} مؤرشف</> : ""} · {classroom.grade || "—"}{classroom.schoolYear ? <> · <bdi dir="ltr">{classroom.schoolYear}</bdi></> : ""} · <StatusBadge tone={p.classActive ? "success" : "neutral"}>{p.classActive ? "فعّال" : "مؤرشف"}</StatusBadge></>}
+        description={<><span className="student-count-badge">{shown(p.stats.total - p.stats.archived)}</span>{ready ? arabicCountParts(p.stats.total - p.stats.archived, STUDENTS_AFTER_DIGITS).after : " طالب"}{ready && p.stats.archived > 0 ? <> · {p.stats.archived} مؤرشف</> : ""} · <bdi>{classroom.grade || "—"}</bdi>{classroom.schoolYear ? <> · <bdi dir="ltr">{classroom.schoolYear}</bdi></> : ""} · <StatusBadge tone={p.classActive ? "success" : "neutral"}>{p.classActive ? "فعّال" : "مؤرشف"}</StatusBadge></>}
         actions={<>
           {can("students.student.create") && <button type="button" className="eb-button is-primary" onClick={p.onAddStudent} disabled={p.busy || !p.classActive}><IconPlus size={16} />إضافة طالب</button>}
           {can("students.student.import") && <button type="button" className="eb-button" onClick={p.onImport} disabled={p.busy || !p.classActive}><IconUpload size={16} />استيراد</button>}
@@ -139,6 +156,7 @@ export default function RosterPane(p: RosterPaneProps) {
         <label className="eb-field-inline">الحالة<select className="student-status-select" value={p.statusFilter} onChange={e => p.onStatusFilter(e.target.value as StatusFilter)}>
           <option value="all">كل الحالات</option><option value="active">فعّال</option><option value="disabled">معطّل</option><option value="archived">مؤرشف</option><option value="neverLogged">لم يدخلوا بعد</option>
         </select></label>
+        <RevealToggle label="إظهار أرقام الهوية" shown={showIdentity} onToggle={() => setShowIdentity(x => !x)} />
       </div>
 
       {!p.classActive && <div className="platform-warning" role="status">الصف مؤرشف؛ فعّله قبل إضافة أو استعادة الطلاب.</div>}
@@ -153,6 +171,7 @@ export default function RosterPane(p: RosterPaneProps) {
         <div className="students-table-wrap eb-roster-table-wrap"><table className="students-table students-table-pro eb-roster-table" aria-label={"طلاب " + classroom.name}>
           <thead><tr>
             <th scope="col" className="eb-col-select"><label className="eb-check-hit"><input type="checkbox" checked={allVisibleSelected} onChange={p.onToggleSelectVisible} aria-label="تحديد الكل" /></label></th>
+            <th scope="col" className="eb-col-name" aria-sort={nameSorted ? (p.sortAsc ? "ascending" : "descending") : undefined}><span className="eb-th-sort-group">{NAME_SORTS.map(n => sortButton(n.key, n.label))}</span></th>
             {SORT_COLUMNS.map(c => sortTh(c.key, c.label))}
             <th scope="col">آخر دخول</th><th scope="col">الواجبات</th><th scope="col" className="eb-col-actions"><VisuallyHidden>الإجراءات</VisuallyHidden></th>
           </tr></thead>
@@ -160,17 +179,16 @@ export default function RosterPane(p: RosterPaneProps) {
             const selected = p.selectedIds.includes(student.userId);
             const firstName = student.firstName || p.splitName(student.displayName).firstName;
             const familyName = student.familyName || p.splitName(student.displayName).familyName || "";
+            const identity = student.identityNumber || student.code;
             const lastLogin = relativeTime(student.lastLoginAt);
-            return <tr key={student.userId} className={[student.archived ? "student-row-archived" : "", selected ? "is-selected" : ""].filter(Boolean).join(" ")}>
+            return <tr key={student.userId} className={["is-clickable", student.archived ? "student-row-archived" : "", selected ? "is-selected" : ""].filter(Boolean).join(" ")} onClick={e => onRowClick(e, student)}>
             <td className="eb-col-select"><label className="eb-check-hit"><input type="checkbox" checked={selected && !student.shared} disabled={!!student.shared} onChange={() => p.onToggleSelected(student.userId)} aria-label={"تحديد " + student.displayName} /></label></td>
-            <td className="eb-col-name" data-label="الاسم"><span className="eb-name-cell"><StudentAvatar token={p.token} studentId={student.userId} name={student.displayName} avatarId={student.avatarId} profilePhoto={student.profilePhoto} /><strong data-family={familyName || undefined}>{firstName}</strong>{student.likesCount > 0 && <span className="student-likes-badge" title={student.likesCount + " ردّ فعل على إنجازاته"}><IconHeart size={12} aria-hidden="true" /> {student.likesCount}<VisuallyHidden> ردود فعل على إنجازاته</VisuallyHidden></span>}</span></td>
-            <td data-label="اسم العائلة" className="eb-col-family">{familyName || "—"}</td>
-            <td dir="ltr" data-label="رقم الهوية" className="eb-col-identity">{student.identityNumber || student.code || "يحتاج تحديث"}</td>
+            <td className="eb-col-name" data-label="الاسم"><span className="eb-name-cell"><StudentAvatar token={p.token} studentId={student.userId} name={student.displayName} avatarId={student.avatarId} profilePhoto={student.profilePhoto} /><button type="button" className="eb-name-button" onClick={() => p.onOpenProfile(student)} disabled={p.busy}><VisuallyHidden>تفاصيل </VisuallyHidden><strong>{firstName || student.displayName}</strong>{firstName && familyName && <> <span className="eb-name-family">{familyName}</span></>}</button>{student.likesCount > 0 && <span className="student-likes-badge" title={student.likesCount + " ردّ فعل على إنجازاته"}><IconHeart size={12} aria-hidden="true" /> {student.likesCount}<VisuallyHidden> ردود فعل على إنجازاته</VisuallyHidden></span>}</span></td>
+            <td dir="ltr" data-label="رقم الهوية" className="eb-col-identity">{!identity ? "يحتاج تحديث" : showIdentity ? identity : <span title="مخفي — «إظهار أرقام الهوية» يعرضه">{maskIdentity(identity)}<VisuallyHidden> (مخفي)</VisuallyHidden></span>}</td>
             <td data-label="الحالة" className="eb-col-status"><StatusBadge tone={statusTone(student)}>{p.statusLabel(student)}</StatusBadge>{student.shared && <>{" "}<StatusBadge tone="info">من معلم آخر</StatusBadge></>}</td>
             <td data-label="آخر دخول" className="eb-col-login">{lastLogin ? <time dateTime={student.lastLoginAt} title={lastLogin.full}>{lastLogin.label}</time> : <span className="never-login">لم يدخل بعد</span>}</td>
             <td data-label="الواجبات" className="eb-col-tasks">{student.submittedAssignmentsCount > 0 ? <button type="button" className="eb-link-button" onClick={() => p.onOpenHistory(student)} disabled={p.busy}><IconHistory size={14} />الواجبات ({student.submittedAssignmentsCount})<VisuallyHidden> — {student.displayName}</VisuallyHidden></button> : <span className="eb-muted"><span aria-hidden="true">—</span><VisuallyHidden>لا واجبات مسلّمة</VisuallyHidden></span>}</td>
             <td className="eb-col-actions"><div className="eb-row-actions">
-              <button type="button" className="eb-button is-quiet is-small eb-icon-action" title={"تفاصيل " + student.displayName} onClick={() => p.onOpenProfile(student)} disabled={p.busy}><IconUser size={16} aria-hidden="true" /><VisuallyHidden>{"تفاصيل " + student.displayName}</VisuallyHidden></button>
               {student.shared ? <ActionMenu label={"إجراءات " + student.displayName}>
                 <button type="button" className="eb-menu-item" onClick={() => p.onCopyIdentity(student)}><IconCopy size={16} />نسخ رقم الهوية</button>
                 {p.onUnenroll && can("students.student.archive") && <><hr className="eb-menu-sep" />

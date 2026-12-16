@@ -349,7 +349,7 @@ describe("visual pass: roster presentation", () => {
     expect(rowOf("علي").className).toContain("is-selected");
     expect(rowOf("بسمة").className).not.toContain("is-selected");
     expect(within(rowOf("علي")).getByRole("button", { name: /^تفاصيل / })).toBeTruthy();
-    expect(Array.from(rowOf("علي").querySelectorAll("td[data-label]")).map(td => td.getAttribute("data-label"))).toEqual(["الاسم", "اسم العائلة", "رقم الهوية", "الحالة", "آخر دخول", "الواجبات"]);
+    expect(Array.from(rowOf("علي").querySelectorAll("td[data-label]")).map(td => td.getAttribute("data-label"))).toEqual(["الاسم", "رقم الهوية", "الحالة", "آخر دخول", "الواجبات"]);   // roster polish R1: one name column
   });
   it("while the roster loads, a skeleton with one status line is shown", async () => {
     const roster = deferred<Response>();

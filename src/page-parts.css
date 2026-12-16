@@ -91,6 +91,14 @@
 .eb-roster-table tbody tr.is-selected td{ background:var(--eb-primary-050); }
 .eb-roster-table tbody tr.student-row-archived > td{ background:var(--eb-surface-2); }
 .eb-name-cell{ display:inline-flex; align-items:center; gap:var(--eb-space-2); }
+/* Roster polish R1 — the row opens the student (the name is its button; the row's empty space follows it). */
+.eb-roster-table tbody tr.is-clickable{ cursor:pointer; }
+@media (hover:hover){ .eb-roster-table tbody tr.is-clickable:not(.is-selected):hover > td{ background:var(--eb-surface-2); } }
+.eb-name-button{ display:inline; border:0; background:transparent; padding:0; color:var(--eb-text-heading); font:inherit; text-align:start; cursor:pointer; border-radius:var(--eb-r-xs); }
+.eb-name-button:not(:disabled):hover strong,.eb-name-button:not(:disabled):hover .eb-name-family{ color:var(--eb-primary-strong); text-decoration:underline; text-underline-offset:3px; }
+.eb-name-button:disabled{ cursor:default; }
+.eb-name-family{ color:var(--eb-text); font-weight:var(--eb-fw-regular); }
+.eb-th-sort-group{ display:inline-flex; align-items:center; gap:var(--eb-space-3); }
 .eb-row-avatar{ display:inline-flex; flex:0 0 auto; }
 .eb-col-identity{ font-variant-numeric:tabular-nums; }
 .eb-icon-action{ min-width:34px; padding-inline:var(--eb-space-2); justify-content:center; }
@@ -350,8 +358,6 @@
   .eb-roster-table tbody td.eb-col-name{ flex:1 1 100%; min-block-size:44px; display:flex; align-items:center; margin-inline-end:96px; font-size:var(--eb-fs-14); }
   .eb-roster-table tbody td.eb-col-name::before,.eb-roster-table tbody td.eb-col-status::before,.eb-roster-table tbody td.eb-col-tasks::before{ display:none; }
   .eb-roster-table tbody td.eb-col-name strong{ overflow-wrap:anywhere; }
-  .eb-roster-table tbody td.eb-col-name strong[data-family]::after{ content:" " attr(data-family); }
-  .eb-roster-table tbody td.eb-col-family{ display:none; }
   .eb-roster-table tbody td.eb-col-identity{ direction:rtl; }
   .eb-roster-table tbody td.eb-col-select{ position:absolute; inset-block-start:var(--eb-space-2); inset-inline-start:var(--eb-space-1); display:flex; align-items:center; justify-content:center; inline-size:40px; block-size:44px; }
   .eb-roster-table tbody td.eb-col-actions{ position:absolute; inset-block-start:var(--eb-space-2); inset-inline-end:var(--eb-space-2); border:0; }
@@ -368,6 +374,7 @@
   .eb-students-workspace .eb-icon-action{ min-width:44px; }
   .eb-students-workspace .eb-segmented > button,.eb-student-dialog .eb-dialog-nav button,.eb-menu-panel .eb-menu-item{ min-height:44px; }
   .eb-students-workspace .eb-th-sort{ min-height:44px; padding-inline:var(--eb-space-1); }
+  .eb-students-workspace .eb-name-button{ display:inline-flex; flex-wrap:wrap; align-items:center; column-gap:0.3em; min-height:44px; }
   .eb-students-workspace .eb-search-field{ min-height:44px; }
   .eb-students-workspace .eb-check-hit{ min-width:44px; min-height:44px; margin:-8px; }
   .eb-students-workspace .eb-check-hit input{ width:18px; height:18px; margin:0; }

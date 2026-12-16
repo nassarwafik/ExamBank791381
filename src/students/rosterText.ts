@@ -86,3 +86,14 @@ export function relativeTime(value: string, now: Date = new Date()): { label: st
   }
   return { label: date.toLocaleDateString(LATIN_AR, { dateStyle: "medium" }), full };
 }
+
+/**
+ * Roster polish R1 — the identity number as the roster SHOWS it until the teacher asks to see it (a projector, a shared screen):
+ * the last three characters behind a fixed-length mask, so the mask never tells the number's length. Only the display is masked;
+ * search, copy and export keep the real value. Empty stays empty.
+ */
+export function maskIdentity(value: string): string {
+  const text = String(value ?? "").trim();
+  if (!text) return "";
+  return "••••" + (text.length > 3 ? text.slice(-3) : "");
+}

@@ -12,7 +12,7 @@
 //   3. from 834 px: the class bar sits ABOVE the roster and the roster takes ≥ 90 % of the workspace width; the bar is at most
 //      340 px tall, so the roster starts near the top of the page;
 //   4. at 390 px: the classes are one sideways strip (≤ 170 px tall); a card selected while half outside the strip is scrolled
-//      fully into view; each student card is ≤ 132 px tall and shows the full name (the family name follows the first name);
+//      fully into view; each student card is ≤ 132 px tall and shows the full name (the family name follows the first name, R1: in the name cell);
 //   5. «تفاصيل <student>» opens the student dialog as a full-height side sheet at the inline end (the left edge in RTL) from 834 px and
 //      as a bottom sheet at 390 px; Escape closes it and focus returns to that button;
 //   6. axe-core (WCAG 2.1 A/AA): no serious or critical violation; no horizontal overflow of the page.
@@ -150,14 +150,17 @@ const MEASURE = () => {
     if (!inside(k) || (own && !inside(own))) clipped.push((card.querySelector(".eb-class-name")?.textContent || "?") + " / " + chip.textContent);
   }
   const rows = [...document.querySelectorAll(".eb-roster-table tbody tr")].slice(0, 6).map(tr => Math.round(tr.getBoundingClientRect().height));
+  // roster polish R1 — one name column: the first name (bold) and then the family name, both drawn in the name cell
   const strong = document.querySelector(".eb-roster-table tbody td.eb-col-name strong");
-  const family = strong ? getComputedStyle(strong, "::after").content : "";
-  const familyCell = document.querySelector(".eb-roster-table tbody td.eb-col-family")?.textContent || "";
+  const familyEl = document.querySelector(".eb-roster-table tbody td.eb-col-name .eb-name-family");
+  const familyBox = familyEl ? familyEl.getBoundingClientRect() : null;
+  const familyText = familyEl?.textContent || "";
+  const familyShown = !!familyBox && familyBox.width > 0 && familyBox.height > 0;
   return {
     filter: box(document.querySelector(".eb-class-filter")), search: box(document.querySelector(".eb-roster-toolbar .eb-search-field")),
     layout: box(layout), classes: box(classes), roster: box(roster), list: box(list),
     listScroll: list ? { sw: list.scrollWidth, cw: list.clientWidth, sh: list.scrollHeight, ch: list.clientHeight } : null,
-    clipped, rows, nameText: strong ? strong.textContent : "", familyAfter: family, familyCell, overflow: document.documentElement.scrollWidth - innerWidth,
+    clipped, rows, nameText: strong ? strong.textContent : "", familyText, familyShown, overflow: document.documentElement.scrollWidth - innerWidth,
   };
 };
 
@@ -212,7 +215,7 @@ for (const vp of VIEWPORTS) {
     check("class strip " + at, !!m.listScroll && m.listScroll.sw > m.listScroll.cw && m.list.height <= 170, "the classes are one sideways strip (" + (m.list ? Math.round(m.list.height) : "?") + " px tall, scroll " + (m.listScroll ? m.listScroll.sw + "/" + m.listScroll.cw : "?") + ")");
     const tallest = Math.max(...m.rows);
     check("student cards " + at, tallest <= 132, "student cards are " + m.rows.join(", ") + " px tall (≤ 132)");
-    check("student cards " + at, !!m.familyCell && m.familyAfter === JSON.stringify(" " + m.familyCell), "the card shows the full name («" + m.nameText + "» + " + (m.familyAfter || "none") + ", family «" + m.familyCell + "»)");
+    check("student cards " + at, !!m.familyText && m.familyShown, "the card shows the full name («" + m.nameText + "» + «" + m.familyText + "», family drawn: " + m.familyShown + ")");
     // a card half outside the strip, selected → scrolled fully into view (the list scrolls, the page does not)
     const partial = await page.evaluate(() => {
       const l = document.querySelector(".eb-class-list").getBoundingClientRect();
