@@ -21,6 +21,7 @@ import {rowGrading} from "./assignments/assignmentsView";
 import {fmt} from "./assignments/assignmentsApi";
 import AssignmentsHomeKpis,{ProgressNotice} from "./assignments/AssignmentsHomeKpis";
 import AssignmentOverview from "./assignments/AssignmentOverview";
+import AssignmentCalendar from "./assignments/AssignmentCalendar";
 import {TIME_FILTERS} from "./assignments/assignmentsHome";
 import {downloadCsv} from "./reports/csv";
 import {downloadXlsx} from "./reports/xlsx";
@@ -34,13 +35,18 @@ import {gradebookCsvRows,gradebookPrintReport,exportFilename,GRADEBOOK_HEADER_RO
 type Props=AssignmentsControllerProps;
 
 const ASSIGNMENT_VIEWS=oneOf<ListView>(LIST_VIEWS);
+// Assignments home P3 — the list or the month calendar of the same assignments (the teacher's choice on this device).
+type Layout="list"|"calendar";
+const LAYOUTS=oneOf<Layout>(["list","calendar"]);
 
 export default function AssignmentsPanel(props:Props){
  const toolbarRef=useRef<HTMLDivElement|null>(null),composerHeadingRef=useRef<HTMLHeadingElement>(null),detailHeadingRef=useRef<HTMLHeadingElement>(null);
  const c=useAssignmentsController(props,{toolbarRef,composerHeadingRef,detailHeadingRef});
  const can=useCan();   // Tadris+ P8-B1 — presentation only (the server enforces every action)
  const [listView,setListView]=useDevicePref<ListView>("view.assignments","cards",ASSIGNMENT_VIEWS);   // Tadris+ P8-B2b — on this device
+ const [layout,setLayout]=useDevicePref<Layout>("view.assignments.layout","list",LAYOUTS);
  const {toolbar:t,list:l,composer:k,detail:d,gradebook:g,dialogs:x}=c;
+ const calendarShown=layout==="calendar"&&!t.showArchived;
  const showDetailArea=c.mode==="composer"||d.item!==null;
  // Phase 21G.3 — an open assignment is a FULL-WIDTH page: the list (kept mounted, so focus returns to its «فتح») and the KPI strip wait.
  const pageOpen=c.mode==="list"&&d.item!==null;
@@ -63,7 +69,11 @@ export default function AssignmentsPanel(props:Props){
      <button type="button" aria-pressed={!t.showArchived} onClick={()=>t.changeScope({showArchived:false})}>الواجبات الحالية</button>
      <button type="button" aria-pressed={t.showArchived} onClick={()=>t.changeScope({showArchived:true})}>المؤرشفة{t.archivedCount?" ("+t.archivedCount+")":""}</button>
     </div>
-    <ListViewSwitch value={listView} onChange={setListView} label="طريقة عرض الواجبات"/>
+    {!t.showArchived&&<div className="eb-segmented eb-assign-layout-switch" role="group" aria-label="القائمة أو التقويم">
+     <button type="button" aria-pressed={layout==="list"} onClick={()=>setLayout("list")}>القائمة</button>
+     <button type="button" aria-pressed={layout==="calendar"} onClick={()=>setLayout("calendar")}>التقويم</button>
+    </div>}
+    {!calendarShown&&<ListViewSwitch value={listView} onChange={setListView} label="طريقة عرض الواجبات"/>}
     <label className="eb-field-inline eb-assign-search">بحث<input type="search" value={t.search} onChange={e=>t.changeScope({search:e.target.value})} placeholder="بحث بعنوان الواجب أو الصف"/></label>
     {!t.showArchived&&<div className="eb-chip-group eb-assign-time-filters" role="group" aria-label="تصفية حسب الوقت">
      {TIME_FILTERS.filter(f=>f.key==="all"||t.timeCounts[f.key]>0||t.timeFilter===f.key).map(f=><button key={f.key} type="button" className="eb-filter-chip" aria-pressed={t.timeFilter===f.key} onClick={()=>t.changeScope({timeFilter:f.key})}>{f.label} <span className="eb-filter-chip-n">{t.timeCounts[f.key]}</span></button>)}
@@ -73,9 +83,11 @@ export default function AssignmentsPanel(props:Props){
   {c.error&&<div className="platform-error assignment-inline-message" role="alert">{c.error}</div>}{c.notice&&<div className="platform-notice assignment-inline-message" role="status" aria-live="polite">{c.notice}</div>}
 
   <div className={"eb-assign-layout"+(pageOpen?" is-page":showDetailArea?" has-detail":"")}>
-   <AssignmentList hidden={pageOpen} items={l.visible} showArchived={t.showArchived} hasAnyInScope={l.hasAnyInScope} selectedId={l.selectedId} busy={c.busy} loading={c.loading}
+   {calendarShown&&<AssignmentCalendar items={l.visible} now={c.home.now} onOpen={l.open} busy={c.busy} hidden={pageOpen}/>}
+   <AssignmentList hidden={pageOpen||calendarShown} items={l.visible} showArchived={t.showArchived} hasAnyInScope={l.hasAnyInScope} selectedId={l.selectedId} busy={c.busy} loading={c.loading}
     onOpen={l.open} onPublish={l.publish} onUnpublish={l.unpublish}
-    onEditAttempts={l.editAttempts} onEditTiming={l.editTiming} onEditDetails={l.editDetails} onArchive={l.archive} onRestore={l.restore} onPurge={l.purge} onCreate={t.openComposer} fmt={fmt} progress={c.home.progress} now={c.home.now} view={listView} grouped={!t.showArchived&&t.timeFilter==="all"} onReview={l.review}/>
+    onEditAttempts={l.editAttempts} onEditTiming={l.editTiming} onEditDetails={l.editDetails} onArchive={l.archive} onRestore={l.restore} onPurge={l.purge} onCreate={t.openComposer} fmt={fmt} progress={c.home.progress} now={c.home.now} view={listView} grouped={!t.showArchived&&t.timeFilter==="all"} onReview={l.review}
+    selection={{picked:l.picked,onToggle:l.togglePick,onAll:l.pickAll,onClear:l.clearPicked,onRemind:l.remind,onArchive:l.archiveMany}}/>
    {c.mode==="composer"&&<AssignmentComposer headingRef={composerHeadingRef} onClose={k.close} lessonNote={k.lessonTarget?lessonComposeNote(k.lessonTarget):undefined} busy={c.busy} examLoading={k.source.examLoading}
     sourceMode={k.source.sourceMode} sources={k.source.sources} onSourceMode={m=>void k.source.switchSourceMode(m)} sourceExam={k.source.sourceExam} sourceCount={k.source.sourceCount} currentExam={k.source.current} hasCurrent={k.source.hasCurrent}
     savedExams={k.source.savedExams} examSource={k.source.examSource} onChooseExam={v=>void k.source.chooseExam(v)}

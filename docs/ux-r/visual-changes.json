@@ -2295,6 +2295,36 @@
       "page": "project-profile",
       "viewport": "all",
       "reason": "Student project file PC4 (owner request 2026-12-16) — an initials avatar in the student's state colour beside the unchanged heading, the rank hero on a soft dotted band, the progress bars in one soft panel, and «الخطوة التالية» as a heading over one tile per track (same text; a «قيّم الآن» button that focuses that stage's score field; a finished track is a green tile with a tick). A finished student's (100%) summary turns green as a whole. The stage table, the save bar and the evaluation card are unchanged."
+    },
+    {
+      "page": "assignments",
+      "viewport": "all",
+      "reason": "Assignments home P3 (owner request 2026-12-16) — a selection bar («تحديد الكل (N)», then the count, «تذكير من لم يسلّم (N)», «أرشفة (N)» and «إلغاء التحديد») sits over the list and each row starts with its own checkbox, for a teacher who may schedule assignments; the toolbar gains the «القائمة / التقويم» switch (the list stays the default)."
+    },
+    {
+      "page": "state-focus-primary",
+      "viewport": "all",
+      "reason": "Assignments home P3 (owner request 2026-12-16) — the focused «إنشاء واجب» is unchanged, but the assignments page under it now shows the selection bar, the row checkboxes and the «القائمة / التقويم» switch of the assignments home P3 change."
+    },
+    {
+      "page": "review-workspace",
+      "viewport": "phone",
+      "reason": "Assignments home P3 (owner request 2026-12-16) — the assignment page behind the review dialog keeps the assignments toolbar, which now has the «القائمة / التقويم» switch beside «طريقة عرض الواجبات»; on this width the toolbar wraps onto one more line, so the page is about 55 px taller (phone 3158 → 3216, tablet 1590 → 1642). The review dialog itself is unchanged; on desktop the toolbar still fits on one line."
+    },
+    {
+      "page": "review-workspace",
+      "viewport": "tablet",
+      "reason": "Assignments home P3 (owner request 2026-12-16) — the assignment page behind the review dialog keeps the assignments toolbar, which now has the «القائمة / التقويم» switch beside «طريقة عرض الواجبات»; on this width the toolbar wraps onto one more line, so the page is about 55 px taller (phone 3158 → 3216, tablet 1590 → 1642). The review dialog itself is unchanged; on desktop the toolbar still fits on one line."
+    },
+    {
+      "page": "review-pending",
+      "viewport": "phone",
+      "reason": "Assignments home P3 (owner request 2026-12-16) — the assignment page behind the review dialog keeps the assignments toolbar, which now has the «القائمة / التقويم» switch beside «طريقة عرض الواجبات»; on this width the toolbar wraps onto one more line, so the page is about 55 px taller (phone 3158 → 3216, tablet 1590 → 1642). The review dialog itself is unchanged; on desktop the toolbar still fits on one line."
+    },
+    {
+      "page": "review-pending",
+      "viewport": "tablet",
+      "reason": "Assignments home P3 (owner request 2026-12-16) — the assignment page behind the review dialog keeps the assignments toolbar, which now has the «القائمة / التقويم» switch beside «طريقة عرض الواجبات»; on this width the toolbar wraps onto one more line, so the page is about 55 px taller (phone 3158 → 3216, tablet 1590 → 1642). The review dialog itself is unchanged; on desktop the toolbar still fits on one line."
     }
   ]
 }
