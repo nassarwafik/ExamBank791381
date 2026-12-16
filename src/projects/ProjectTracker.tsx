@@ -16,6 +16,9 @@ import type { ClassAttention } from "./projectAttention";
 import type { BulkMode } from "./ProjectBulkReview";
 import type { ProjectDrillTarget, ProjectEvaluationQueueView, ProjectStudentRef } from "./drillTarget";
 import "../projects-pro.css";
+import "./projects-cards.css";
+import { projectLook } from "./projectLook";
+import ProjectIcon from "./projectIcons";
 import { useCan } from "../shell/teacherAccessContext";
 
 export type ProjectView = "dashboard" | "students" | "bulk" | "analytics" | "settings";
@@ -202,15 +205,20 @@ export default function ProjectTracker({ token, projectCode, onReadyChanged, dri
   const views = manage ? VIEWS : VIEWS.filter(v => v.key !== "bulk" && v.key !== "settings");
   const locked = readOnly || !manage;
   const trackNames = tracks.map(t => t.title).join(" · ");
+  const look = projectLook(projectCode);
   const selectedAttention = attentionByClass[classId];
   const classWaiting = selectedAttention && !readOnly ? selectedAttention.ready + selectedAttention.selfReported : 0;
 
   return (
     <section className="eb-project-workspace">
       <div className="eb-project-toolbar" role="region" aria-label="مساحة عمل المشروع" ref={contextRef} tabIndex={-1}>
-        <div className="eb-project-context">
-          <p className="eb-project-context-title"><strong>{title || "مشروع " + projectCode}</strong><span className="eb-project-context-code">الرمز {projectCode}</span></p>
-          {trackNames && <p className="eb-project-context-tracks">{trackNames}</p>}
+        {/* PC3 — the project's round topic cover in its tone (the hub card's look); the text is unchanged. */}
+        <div className="eb-project-context eb-pc-context" data-tone={look.tone}>
+          <span className="eb-pc-context-cover" aria-hidden="true"><ProjectIcon icon={look.icon} size={22} /></span>
+          <div className="eb-pc-context-text">
+            <p className="eb-project-context-title"><strong>{title || "مشروع " + projectCode}</strong><span className="eb-project-context-code">الرمز {projectCode}</span></p>
+            {trackNames && <p className="eb-project-context-tracks">{trackNames}</p>}
+          </div>
         </div>
         <div className="eb-project-toolbar-controls">
           <label className="eb-field-inline eb-project-class-field">الصف

@@ -1,8 +1,11 @@
 import EmptyState from "../ui/EmptyState";
 import StatusBadge from "../ui/StatusBadge";
-import { IconProjects } from "../icons";
+import { IconChevronBack } from "../icons";
 import type { ProjectMeta } from "./types";
+import { projectLook } from "./projectLook";
+import ProjectIcon from "./projectIcons";
 import "../projects-pro.css";
+import "./projects-cards.css";
 
 type Props = {
   /** The registry catalog already loaded by App at teacher boot (one read); the hub never re-fetches it. */
@@ -41,14 +44,19 @@ export default function ProjectHub({ projects, status, readyByProject, selfRepor
         {projects.map(p => {
           const ready = Number(readyByProject[p.projectCode]) || 0;
           const self = Number(selfReportedByProject[p.projectCode]) || 0;
+          // PC1 — the card's look (tone, topic icon) comes from a static table keyed by the project code; the content is unchanged.
+          const look = projectLook(p.projectCode);
+          const waiting = ready > 0 || self > 0;
           return (
-            <li key={p.projectCode} className="eb-project-card">
+            <li key={p.projectCode} className={"eb-project-card eb-pc-hub" + (waiting ? " is-waiting" : "")} data-tone={look.tone}>
+              <div className="eb-pc-band" aria-hidden="true" />
               <div className="eb-project-card-head">
-                <span className="eb-project-card-icon" aria-hidden="true"><IconProjects size={20} /></span>
-                <div className="eb-project-card-text">
-                  <h2 className="eb-project-card-title">{p.title}</h2>
-                  <p className="eb-project-card-meta">الرمز {p.projectCode}</p>
-                </div>
+                <span className="eb-project-card-icon eb-pc-cover" aria-hidden="true"><ProjectIcon icon={look.icon} size={34} /></span>
+                <p className="eb-project-card-meta eb-pc-code">الرمز {p.projectCode}</p>
+              </div>
+              <div className="eb-project-card-text">
+                <h2 className="eb-project-card-title">{p.title}</h2>
+                {look.topic && <p className="eb-pc-topic">{look.topic}</p>}
               </div>
               <ul className="eb-project-card-tracks" aria-label={"مسارات " + p.title}>
                 {p.tracks.map(t => <li key={t.trackId}><StatusBadge tone="neutral">{t.title}</StatusBadge></li>)}
@@ -60,7 +68,7 @@ export default function ProjectHub({ projects, status, readyByProject, selfRepor
                     : <span className="eb-muted eb-project-card-quiet">لا مراحل بانتظار الفحص</span>}
                   {self > 0 && <StatusBadge tone="warn">{self} حدّدها الطلاب بانتظار تأكيدك</StatusBadge>}
                 </span>
-                <button type="button" className="eb-button is-primary" onClick={() => onOpenProject(p.projectCode)}>فتح المشروع</button>
+                <button type="button" className="eb-button is-primary" onClick={() => onOpenProject(p.projectCode)}>فتح المشروع<IconChevronBack size={16} aria-hidden="true" /></button>
               </div>
             </li>
           );

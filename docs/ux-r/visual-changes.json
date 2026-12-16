@@ -2225,6 +2225,41 @@
       "page": "state-focus-primary",
       "viewport": "all",
       "reason": "Assignments home P2 (owner request 2026-12-16) — the focused «إنشاء واجب» is unchanged, but the assignments page under it now shows the grouped list, the «صحّح (N)» buttons and the KPI card links of the assignments home P2 change."
+    },
+    {
+      "page": "projects",
+      "viewport": "all",
+      "reason": "Project cards PC1 (owner request 2026-12-16) — each project in «المشاريع» is a toned card in the learning library's book-card design: a tinted dotted band, a round topic cover overlapping it (network / database / web), the project code as a tinted tag, the topic under the name, the tracks as chips, a warm foot when stages wait and a toned, round «فتح المشروع». Names, texts and the button are unchanged; the cards are taller."
+    },
+    {
+      "page": "project-students",
+      "viewport": "all",
+      "reason": "Student cards PC2 (owner request 2026-12-16) — each student card has an initials avatar, a coloured top edge for its state (complete / no update / not started / waiting for review / in progress), the progress bars in one soft panel, the stage counts as coloured chips (a zero count only faded) and a round «فتح ملف الطالب»; a finished student's card (100%, «مكتمل») is tinted green as a whole with green bars, a ticked avatar and a green button. The workspace header shows the project's round topic cover (PC3). Texts and actions are unchanged."
+    },
+    {
+      "page": "project-dashboard",
+      "viewport": "all",
+      "reason": "Project header PC3 (owner request 2026-12-16) — the workspace header shows the project's round topic cover in its tone beside the unchanged name, and the project code as a tinted tag; the rest of the page is unchanged."
+    },
+    {
+      "page": "project-profile",
+      "viewport": "all",
+      "reason": "Project header PC3 (owner request 2026-12-16) — the workspace header shows the project's round topic cover in its tone beside the unchanged name, and the project code as a tinted tag; the rest of the page is unchanged."
+    },
+    {
+      "page": "project-analytics",
+      "viewport": "all",
+      "reason": "Project header PC3 (owner request 2026-12-16) — the workspace header shows the project's round topic cover in its tone beside the unchanged name, and the project code as a tinted tag; the rest of the page is unchanged."
+    },
+    {
+      "page": "project-settings",
+      "viewport": "all",
+      "reason": "Project header PC3 (owner request 2026-12-16) — the workspace header shows the project's round topic cover in its tone beside the unchanged name, and the project code as a tinted tag; the rest of the page is unchanged."
+    },
+    {
+      "page": "project-matrix",
+      "viewport": "all",
+      "reason": "Project header PC3 (owner request 2026-12-16) — the workspace header shows the project's round topic cover in its tone beside the unchanged name, and the project code as a tinted tag; the rest of the page is unchanged."
     }
   ]
 }

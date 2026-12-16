@@ -1,0 +1,263 @@
+/* PC1–PC3 — the projects pages in the learning library's card design (owner request 2026-12-16).
+   PC1: each project in «المشاريع» is a toned card (a tinted dotted band, a round topic cover overlapping it, the project code
+        as a tinted tag, the tracks as chips, what waits on a warm strip and a toned, round «فتح المشروع»).
+   PC2: each student in «تقدّم الطلاب» is a card with an initials avatar, a state edge (complete / no update / not started /
+        waiting for review / in progress), the progress bars in one soft panel and the stage counts as coloured chips.
+   PC3: the workspace header shows the project's round topic cover in its tone.
+   Presentation only: names, texts, roles, buttons and requests are unchanged. The look comes from projectLook.ts (a static
+   table keyed by the project code). Scope: `.eb-pc-*` only; it supersedes, by specificity, the flat UX-R10 card rules of
+   projects-pro.css for these cards. Design tokens only, logical sides only, light and dark. */
+
+/* ---------- Tone: the card's three colours, from the design system's book palette ---------- */
+.eb-pc-hub, .eb-pc-context {
+  --pc-tone: var(--eb-primary); --pc-ink: var(--eb-primary-strong); --pc-soft: var(--eb-primary-050);
+  --pc-line: color-mix(in srgb, var(--pc-tone) 30%, transparent);
+}
+.eb-pc-hub[data-tone="blue"],  .eb-pc-context[data-tone="blue"]  { --pc-tone: var(--eb-book-blue);  --pc-ink: var(--eb-book-blue-ink);  --pc-soft: var(--eb-book-blue-soft); }
+.eb-pc-hub[data-tone="rose"],  .eb-pc-context[data-tone="rose"]  { --pc-tone: var(--eb-book-rose);  --pc-ink: var(--eb-book-rose-ink);  --pc-soft: var(--eb-book-rose-soft); }
+.eb-pc-hub[data-tone="amber"], .eb-pc-context[data-tone="amber"] { --pc-tone: var(--eb-book-amber); --pc-ink: var(--eb-book-amber-ink); --pc-soft: var(--eb-book-amber-soft); }
+
+/* ================= PC1 — the project card in «المشاريع» ================= */
+.eb-projects-hub .eb-project-cards:has(> .eb-pc-hub) { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--eb-space-4); }
+.eb-projects-hub .eb-project-card.eb-pc-hub {
+  gap: var(--eb-space-3); padding: 0; overflow: hidden;
+  border: 1px solid var(--eb-line); border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+  transition: transform var(--eb-dur) var(--eb-ease), box-shadow var(--eb-dur) var(--eb-ease), border-color var(--eb-dur) var(--eb-ease);
+}
+.eb-projects-hub .eb-project-card.eb-pc-hub:hover,
+.eb-projects-hub .eb-project-card.eb-pc-hub:focus-within { border-color: var(--pc-line); box-shadow: var(--eb-sh-md); }
+.eb-projects-hub .eb-project-card.eb-pc-hub:hover { transform: translateY(-3px); }
+
+/* The tinted band: a soft gradient, a dotted grid and one large faint disc. */
+.eb-pc-band {
+  flex: 0 0 auto; block-size: 84px;
+  background:
+    radial-gradient(circle at 14% 135%, color-mix(in srgb, var(--pc-tone) 16%, transparent) 0 62px, transparent 63px),
+    radial-gradient(color-mix(in srgb, var(--pc-tone) 24%, transparent) 1.2px, transparent 1.7px) 0 0 / 14px 14px,
+    linear-gradient(135deg, var(--pc-soft), color-mix(in srgb, var(--pc-soft) 35%, var(--eb-surface)));
+  border-block-end: 1px solid var(--pc-line);
+}
+
+/* The round topic cover overlaps the band; the project code sits across from it. */
+.eb-projects-hub .eb-pc-hub .eb-project-card-head {
+  align-items: flex-end; justify-content: space-between;
+  margin-block-start: calc(-1 * var(--eb-space-3) - 44px); padding-inline: var(--eb-space-4);
+}
+.eb-projects-hub .eb-pc-hub .eb-pc-cover {
+  position: relative; inline-size: 84px; block-size: 84px;
+  color: var(--pc-ink);
+  background: radial-gradient(circle at 32% 28%, var(--eb-surface) 0, var(--pc-soft) 74%);
+  border: 2px solid var(--pc-line); border-radius: 50%;
+  box-shadow: 0 0 0 5px var(--eb-surface), 0 12px 24px -12px color-mix(in srgb, var(--pc-tone) 75%, transparent);
+}
+.eb-projects-hub .eb-pc-hub .eb-pc-cover::after {
+  content: ""; position: absolute; inset: 7px;
+  border: 1px dashed var(--pc-line); border-radius: 50%; pointer-events: none;
+}
+.eb-projects-hub .eb-pc-hub .eb-pc-code {
+  margin: 0 0 var(--eb-space-2); padding-inline: var(--eb-space-2); min-block-size: 24px;
+  display: inline-flex; align-items: center;
+  background: var(--pc-soft); color: var(--pc-ink); border: 1px solid var(--pc-line); border-radius: var(--eb-pill);
+  font-size: var(--eb-fs-12); font-weight: var(--eb-fw-semibold); font-variant-numeric: tabular-nums;
+}
+
+/* The text and the tracks. */
+.eb-projects-hub .eb-pc-hub .eb-project-card-text { padding-inline: var(--eb-space-4); }
+.eb-projects-hub .eb-pc-hub .eb-project-card-title { font-size: var(--eb-fs-20); }
+.eb-pc-topic {
+  margin: 2px 0 0; display: inline-flex; align-items: center; gap: var(--eb-space-2);
+  color: var(--eb-text-secondary); font-size: var(--eb-fs-13); font-weight: var(--eb-fw-semibold);
+}
+.eb-pc-topic::before {
+  content: ""; inline-size: 8px; block-size: 8px; border-radius: 50%;
+  background: var(--pc-tone); box-shadow: 0 0 0 3px var(--pc-soft);
+}
+.eb-projects-hub .eb-pc-hub .eb-project-card-tracks { padding-inline: var(--eb-space-4); gap: var(--eb-space-2); }
+.eb-projects-hub .eb-pc-hub .eb-project-card-tracks .eb-badge {
+  display: inline-flex; align-items: center; gap: var(--eb-space-1);
+  background: var(--eb-surface-2); border-color: var(--eb-line); color: var(--eb-text-heading);
+}
+.eb-projects-hub .eb-pc-hub .eb-project-card-tracks .eb-badge::before {
+  content: ""; inline-size: 6px; block-size: 6px; border-radius: 50%; background: var(--pc-tone);
+}
+
+/* The foot: what waits (a warm strip when something does) and a toned, round «فتح المشروع». */
+.eb-projects-hub .eb-pc-hub .eb-project-card-foot {
+  margin-block-start: auto; padding: var(--eb-space-3) var(--eb-space-4) var(--eb-space-4);
+  border-block-start: 1px dashed var(--eb-line);
+}
+.eb-projects-hub .eb-pc-hub .eb-project-card-attention { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--eb-space-1); min-width: 0; }
+.eb-projects-hub .eb-pc-hub.is-waiting .eb-project-card-foot { background: color-mix(in srgb, var(--eb-warn-bg) 60%, var(--eb-surface)); }
+.eb-projects-hub .eb-pc-hub .eb-project-card-quiet { display: inline-flex; align-items: center; gap: var(--eb-space-2); }
+.eb-projects-hub .eb-pc-hub .eb-project-card-quiet::before {
+  content: ""; inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--eb-success);
+}
+.eb-projects-hub .eb-pc-hub .eb-project-card-foot .eb-button.is-primary {
+  display: inline-flex; align-items: center; gap: var(--eb-space-2);
+  border-radius: var(--eb-pill); padding-inline: var(--eb-space-5);
+  background: var(--pc-ink); border-color: var(--pc-ink); color: var(--eb-surface);
+}
+.eb-projects-hub .eb-pc-hub .eb-project-card-foot .eb-button.is-primary:hover {
+  background: color-mix(in srgb, var(--pc-ink) 82%, var(--eb-text-heading));
+  border-color: color-mix(in srgb, var(--pc-ink) 82%, var(--eb-text-heading));
+  color: var(--eb-surface);
+}
+.eb-projects-hub .eb-pc-hub .eb-project-card-foot .eb-button:focus-visible { outline: var(--eb-focus-ring); outline-offset: var(--eb-focus-offset); }
+
+/* ================= PC2 — the student card in «تقدّم الطلاب» ================= */
+.eb-pc-student {
+  --pc-state: var(--eb-primary); --pc-state-soft: var(--eb-primary-050); --pc-state-ink: var(--eb-primary-strong);
+}
+.eb-pc-student[data-state="complete"]    { --pc-state: var(--eb-success); --pc-state-soft: var(--eb-success-bg); --pc-state-ink: var(--eb-success-tx); }
+.eb-pc-student[data-state="stale"]       { --pc-state: var(--eb-warn);    --pc-state-soft: var(--eb-warn-bg);    --pc-state-ink: var(--eb-warn-tx); }
+.eb-pc-student[data-state="ready"]       { --pc-state: var(--eb-info);    --pc-state-soft: var(--eb-info-bg);    --pc-state-ink: var(--eb-info-tx); }
+.eb-pc-student[data-state="not-started"] { --pc-state: var(--eb-line-2);  --pc-state-soft: var(--eb-surface-2);  --pc-state-ink: var(--eb-muted); }
+
+.eb-project-students .eb-student-card.eb-pc-student {
+  gap: var(--eb-space-3); padding: var(--eb-space-4);
+  border: 1px solid var(--eb-line); border-block-start: 4px solid var(--pc-state);
+  border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+  transition: transform var(--eb-dur) var(--eb-ease), box-shadow var(--eb-dur) var(--eb-ease);
+}
+.eb-project-students .eb-student-card.eb-pc-student:hover,
+.eb-project-students .eb-student-card.eb-pc-student:focus-within { box-shadow: var(--eb-sh-md); }
+.eb-project-students .eb-student-card.eb-pc-student:hover { transform: translateY(-2px); }
+
+/* A finished student (100%, «مكتمل») stands apart from the rest (owner request 2026-12-16): the whole card is tinted green with a
+   green frame, its bars fill green, and the avatar carries a tick. */
+.eb-project-students .eb-student-card.eb-pc-student[data-state="complete"] {
+  border-color: color-mix(in srgb, var(--eb-success) 55%, transparent); border-block-start-color: var(--eb-success);
+  background:
+    radial-gradient(circle at 12% 0, color-mix(in srgb, var(--eb-success) 14%, transparent) 0 90px, transparent 91px),
+    linear-gradient(160deg, var(--eb-success-bg), var(--eb-surface) 70%);
+}
+.eb-pc-student[data-state="complete"] .eb-pc-progress { background: color-mix(in srgb, var(--eb-success-bg) 70%, var(--eb-surface)); }
+.eb-pc-student[data-state="complete"] .eb-progress-fill { background: var(--eb-success); }
+.eb-pc-student[data-state="complete"] .eb-student-card-name strong { color: var(--eb-success-tx); }
+.eb-pc-student[data-state="complete"] .eb-pc-avatar { position: relative; background: var(--eb-success); color: var(--eb-surface); border-color: var(--eb-success); }
+.eb-pc-student[data-state="complete"] .eb-pc-avatar::after {
+  content: "\2713"; position: absolute; inset-block-end: -4px; inset-inline-end: -4px;
+  display: inline-flex; align-items: center; justify-content: center;
+  inline-size: 20px; block-size: 20px; border-radius: 50%;
+  background: var(--eb-surface); color: var(--eb-success-tx); box-shadow: 0 0 0 2px var(--eb-success);
+  font-size: var(--eb-fs-12); font-weight: var(--eb-fw-bold);
+}
+.eb-project-students .eb-pc-student[data-state="complete"] .eb-student-card-foot .eb-button.is-primary {
+  background: var(--eb-success-tx); border-color: var(--eb-success-tx); color: var(--eb-surface);
+}
+.eb-project-students .eb-pc-student[data-state="complete"] .eb-student-card-foot .eb-button.is-primary:hover {
+  background: color-mix(in srgb, var(--eb-success-tx) 82%, var(--eb-text-heading)); border-color: var(--eb-success-tx); color: var(--eb-surface);
+}
+
+/* The head: initials avatar, name and code, the state badge at the end. */
+.eb-pc-student .eb-student-card-head { align-items: center; gap: var(--eb-space-3); }
+.eb-pc-avatar {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  inline-size: 44px; block-size: 44px; border-radius: 50%;
+  background: var(--pc-state-soft); color: var(--pc-state-ink);
+  border: 2px solid color-mix(in srgb, var(--pc-state) 45%, transparent);
+  font-size: var(--eb-fs-15); font-weight: var(--eb-fw-bold);
+}
+.eb-pc-student .eb-student-card-name { flex: 1 1 auto; }
+.eb-pc-student .eb-student-card-name strong { font-size: var(--eb-fs-15); }
+.eb-pc-student .eb-student-card-name .eb-muted { font-variant-numeric: tabular-nums; }
+
+/* The progress: the overall bar first and bolder, the tracks side by side under it, in one soft panel. */
+.eb-pc-progress {
+  display: flex; flex-direction: column; gap: var(--eb-space-2);
+  padding: var(--eb-space-3); background: var(--eb-surface-2); border-radius: var(--eb-r-lg);
+}
+.eb-pc-progress .eb-pc-overall .eb-progress-head { font-size: var(--eb-fs-13); color: var(--eb-text-heading); }
+.eb-pc-progress .eb-pc-overall .eb-progress-track { block-size: 10px; }
+.eb-pc-tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: var(--eb-space-2) var(--eb-space-3); }
+
+/* The grade and the project strength as two small tiles. */
+.eb-pc-student .eb-student-card-perf { gap: var(--eb-space-2); }
+.eb-pc-student .eb-student-card-perf > span {
+  flex: 1 1 0; min-width: 0; padding: var(--eb-space-1) var(--eb-space-2);
+  border: 1px solid var(--eb-line); border-radius: var(--eb-r);
+}
+
+/* The stage counts as chips; a zero count fades. */
+.eb-pc-student .eb-student-card-counts { gap: var(--eb-space-1); }
+.eb-pc-student .eb-student-card-counts > span {
+  display: inline-flex; align-items: center; gap: var(--eb-space-1);
+  min-block-size: 26px; padding-inline: var(--eb-space-2);
+  background: var(--eb-surface-2); color: var(--eb-text-heading); border-radius: var(--eb-pill);
+  font-variant-numeric: tabular-nums;
+}
+.eb-pc-student .eb-student-card-counts > span::before {
+  content: ""; inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--eb-line-2);
+}
+.eb-pc-student .eb-student-card-counts > [data-kind="approved"] { background: var(--eb-success-bg); color: var(--eb-success-tx); }
+.eb-pc-student .eb-student-card-counts > [data-kind="approved"]::before { background: var(--eb-success); }
+.eb-pc-student .eb-student-card-counts > [data-kind="ready"] { background: var(--eb-info-bg); color: var(--eb-info-tx); }
+.eb-pc-student .eb-student-card-counts > [data-kind="ready"]::before { background: var(--eb-info); }
+.eb-pc-student .eb-student-card-counts > [data-kind="self"],
+.eb-pc-student .eb-student-card-counts > [data-kind="progress"] { background: var(--eb-warn-bg); color: var(--eb-warn-tx); }
+.eb-pc-student .eb-student-card-counts > [data-kind="self"]::before,
+.eb-pc-student .eb-student-card-counts > [data-kind="progress"]::before { background: var(--eb-warn); }
+.eb-pc-student .eb-student-card-counts > [data-zero] { background: transparent; color: var(--eb-muted); box-shadow: inset 0 0 0 1px var(--eb-line); }
+.eb-pc-student .eb-student-card-counts > [data-zero]::before { background: var(--eb-line-2); }
+
+/* The foot: the last update and a round «فتح ملف الطالب» in the state's colour. */
+.eb-pc-student .eb-student-card-foot { padding-block-start: var(--eb-space-3); border-block-start: 1px dashed var(--eb-line); }
+.eb-project-students .eb-pc-student .eb-student-card-foot .eb-button {
+  display: inline-flex; align-items: center; gap: var(--eb-space-1);
+  border-radius: var(--eb-pill); padding-inline: var(--eb-space-4);
+}
+.eb-project-students .eb-pc-student .eb-student-card-foot .eb-button.is-primary {
+  background: var(--eb-surface); border-color: var(--eb-primary); color: var(--eb-primary-strong);
+}
+.eb-project-students .eb-pc-student .eb-student-card-foot .eb-button.is-primary:hover {
+  background: var(--eb-primary-050); border-color: var(--eb-primary); color: var(--eb-primary-strong);
+}
+.eb-project-students .eb-pc-student .eb-student-card-foot .eb-button:focus-visible { outline: var(--eb-focus-ring); outline-offset: var(--eb-focus-offset); }
+
+/* ================= PC3 — the workspace header's project cover ================= */
+.eb-project-context.eb-pc-context { display: flex; align-items: center; gap: var(--eb-space-3); }
+.eb-pc-context-cover {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  inline-size: 44px; block-size: 44px; border-radius: 50%;
+  color: var(--pc-ink); background: var(--pc-soft); border: 2px solid var(--pc-line);
+}
+.eb-pc-context-text { min-width: 0; }
+.eb-pc-context .eb-project-context-title { font-size: var(--eb-fs-15); }
+.eb-pc-context .eb-project-context-code {
+  padding-inline: var(--eb-space-2); background: var(--pc-soft); color: var(--pc-ink);
+  border: 1px solid var(--pc-line); border-radius: var(--eb-pill); font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 767px) {
+  .eb-projects-hub .eb-project-cards:has(> .eb-pc-hub) { grid-template-columns: minmax(0, 1fr); }
+  .eb-pc-band { block-size: 72px; }
+  .eb-projects-hub .eb-pc-hub .eb-project-card-head { margin-block-start: calc(-1 * var(--eb-space-3) - 38px); }
+  .eb-projects-hub .eb-pc-hub .eb-pc-cover { inline-size: 72px; block-size: 72px; }
+}
+@media (max-width: 767px), (pointer: coarse) {
+  .eb-projects-hub .eb-pc-hub .eb-project-card-foot .eb-button,
+  .eb-project-students .eb-pc-student .eb-student-card-foot .eb-button { min-block-size: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eb-projects-hub .eb-project-card.eb-pc-hub,
+  .eb-project-students .eb-student-card.eb-pc-student { transition: none; }
+  .eb-projects-hub .eb-project-card.eb-pc-hub:hover,
+  .eb-project-students .eb-student-card.eb-pc-student:hover { transform: none; }
+}
+
+@media (forced-colors: active) {
+  .eb-projects-hub .eb-project-card.eb-pc-hub,
+  .eb-projects-hub .eb-pc-hub .eb-pc-cover,
+  .eb-project-students .eb-student-card.eb-pc-student,
+  .eb-pc-avatar, .eb-pc-context-cover { border: 1px solid CanvasText; }
+  .eb-pc-band { background: Canvas; border-block-end: 1px solid CanvasText; }
+  .eb-pc-student .eb-student-card-counts > span { border: 1px solid CanvasText; }
+  .eb-project-students .eb-student-card.eb-pc-student[data-state="complete"] { border: 3px double CanvasText; }
+}
+
+@media print {
+  .eb-pc-band { display: none; }
+  .eb-projects-hub .eb-pc-hub .eb-project-card-head { margin-block-start: 0; }
+}
