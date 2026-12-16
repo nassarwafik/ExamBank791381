@@ -2125,6 +2125,16 @@
       "page": "review-pending",
       "viewport": "all",
       "reason": "Assignments home P1 (owner request 2026-12-16) — the assignment page behind the review dialog (pending filter) keeps the new head row («إنشاء واجب» and the more-actions menu) above the toolbar, so the page is 12 px taller; the review dialog itself is unchanged."
+    },
+    {
+      "page": "assignments",
+      "viewport": "all",
+      "reason": "Assignments home P2 (owner request 2026-12-16) — in the «الكل» view the rows are grouped under headings in the order of what the teacher has to do («يحتاج انتباهك» on a warm band, then «مفتوحة»، «مجدولة»، «مسودات»، «مغلقة»), the closed group shows its first five rows and «عرض كل المغلقة (N)»; a row with submissions waiting for grading gets «صحّح (N)» beside «فتح»; the «مفتوحة الآن» and «بانتظار التصحيح» KPI cards carry a link («عرض المفتوحة»، «اذهب إلى التصحيح») and the whole card is clickable."
+    },
+    {
+      "page": "state-focus-primary",
+      "viewport": "all",
+      "reason": "Assignments home P2 (owner request 2026-12-16) — the focused «إنشاء واجب» is unchanged, but the assignments page under it now shows the grouped list, the «صحّح (N)» buttons and the KPI card links of the assignments home P2 change."
     }
   ]
 }

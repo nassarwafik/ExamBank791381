@@ -55,7 +55,7 @@ export default function AssignmentsPanel(props:Props){
    </ActionMenu>
   </div>
   {!t.showArchived&&!pageOpen&&<ProgressNotice state={c.home.progressState} onRetry={c.home.retryProgress}/>}
-  {!t.showArchived&&!pageOpen&&<AssignmentsHomeKpis kpis={c.home.kpis} progressState={c.home.progressState}/>}
+  {!t.showArchived&&!pageOpen&&<AssignmentsHomeKpis kpis={c.home.kpis} progressState={c.home.progressState} onShowOpen={()=>t.changeScope({timeFilter:"open"})} onShowPending={()=>{t.changeScope({timeFilter:"all"});requestAnimationFrame(()=>document.getElementById("eb-assign-group-attention")?.focus())}}/>}
   <div className="eb-assign-toolbar" role="region" aria-label="أدوات الواجبات" ref={toolbarRef} tabIndex={-1}>
    <div className="eb-assign-filters">
     <label className="eb-field-inline">الصف<select value={t.effectiveFilter} onChange={e=>t.changeScope({filterClassId:e.target.value})}><option value="">كل الصفوف</option>{t.active.map(cl=><option value={cl.classId} key={cl.classId}>{cl.name}{cl.grade?" · "+cl.grade:""}</option>)}</select></label>
@@ -75,7 +75,7 @@ export default function AssignmentsPanel(props:Props){
   <div className={"eb-assign-layout"+(pageOpen?" is-page":showDetailArea?" has-detail":"")}>
    <AssignmentList hidden={pageOpen} items={l.visible} showArchived={t.showArchived} hasAnyInScope={l.hasAnyInScope} selectedId={l.selectedId} busy={c.busy} loading={c.loading}
     onOpen={l.open} onPublish={l.publish} onUnpublish={l.unpublish}
-    onEditAttempts={l.editAttempts} onEditTiming={l.editTiming} onEditDetails={l.editDetails} onArchive={l.archive} onRestore={l.restore} onPurge={l.purge} onCreate={t.openComposer} fmt={fmt} progress={c.home.progress} now={c.home.now} view={listView}/>
+    onEditAttempts={l.editAttempts} onEditTiming={l.editTiming} onEditDetails={l.editDetails} onArchive={l.archive} onRestore={l.restore} onPurge={l.purge} onCreate={t.openComposer} fmt={fmt} progress={c.home.progress} now={c.home.now} view={listView} grouped={!t.showArchived&&t.timeFilter==="all"} onReview={l.review}/>
    {c.mode==="composer"&&<AssignmentComposer headingRef={composerHeadingRef} onClose={k.close} lessonNote={k.lessonTarget?lessonComposeNote(k.lessonTarget):undefined} busy={c.busy} examLoading={k.source.examLoading}
     sourceMode={k.source.sourceMode} sources={k.source.sources} onSourceMode={m=>void k.source.switchSourceMode(m)} sourceExam={k.source.sourceExam} sourceCount={k.source.sourceCount} currentExam={k.source.current} hasCurrent={k.source.hasCurrent}
     savedExams={k.source.savedExams} examSource={k.source.examSource} onChooseExam={v=>void k.source.chooseExam(v)}
