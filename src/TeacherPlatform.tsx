@@ -31,7 +31,7 @@ import {classLearningMaterials} from "./students/classLearningMaterials";
 import StudentDialog from "./students/StudentDialog";
 import {CreateClassDialog,EditClassDialog,AddStudentDialog,ImportStudentsDialog,EditStudentDialog} from "./students/StudentForms";
 import {identityDigits,matchesSearch,isTwelfthGrade,defaultSchoolYear,safeFileName} from "./students/rosterText";
-import {progressSortKey} from "./students/assignmentProgress";
+import {hasMissed,isReady,progressSortKey} from "./students/assignmentProgress";
 import {buildCredentialsCsv,buildCredentialCardsHtml,printHtmlDocument} from "./students/credentialSheets";
 import type {ClassArchiveView,ClassType,Classroom,ClassLearningMaterial,LearningCatalogCourse,ProjectOption,Student,Credential,BulkStudent,BulkError,ImportPreviewRow,SubmittedAssignment,StudentProfile,SortKey,StatusFilter,ProfileSection} from "./students/types";
 import {type CredentialBatch,openCredentialBatch,toggleCredentialBatchCollapsed,credentialBatchVisible,buildCredentialsDownload,markCredentialBatchSaved,credentialBatchUnsaved} from "./credentialBatch";
@@ -41,7 +41,7 @@ import {csvCell} from "./reports/csv";
 import {arabicCount,STUDENTS_GENITIVE} from "./learning/arabicCount";
 import {useDevicePref,oneOf} from "./ui/devicePrefs";   // Tadris+ P8-B2b
 type RosterSort={key:SortKey;asc:boolean};
-const ROSTER_STATUS=oneOf<StatusFilter>(["all","active","disabled","archived","neverLogged"]);
+const ROSTER_STATUS=oneOf<StatusFilter>(["all","active","disabled","archived","neverLogged","missedAssignment"]);
 const ROSTER_SORT_KEYS=oneOf<SortKey>(["firstName","familyName","identityNumber","status","assignments"]);
 const ROSTER_SORT_DEFAULT:RosterSort={key:"familyName",asc:true};
 const parseRosterSort=(v:unknown):RosterSort|null=>{const o=v&&typeof v==="object"?v as Record<string,unknown>:null;const key=o?ROSTER_SORT_KEYS(o.key):null;return key&&typeof o!.asc==="boolean"?{key,asc:o!.asc as boolean}:null};
@@ -210,6 +210,7 @@ function TeacherPlatform(props:TeacherPlatformProps){
  const rosterError=rosterLoad.classId===selectedClassId&&rosterLoad.status==="error"?rosterLoad.error:"";
  // Only the selected class's loaded roster is ever shown or acted on (see rosterLoad).
  const rosterStudents=useMemo(()=>rosterReady?students:NO_STUDENTS,[rosterReady,students]);
+ const progressShown=useMemo(()=>rosterStudents.some(s=>isReady(s.assignmentProgress)),[rosterStudents]);
  const stats=useMemo(()=>{
   const current=rosterStudents.filter(s=>!s.archived);
   return {
@@ -217,9 +218,14 @@ function TeacherPlatform(props:TeacherPlatformProps){
    active:current.filter(s=>s.active).length,
    disabled:current.filter(s=>!s.active).length,
    archived:rosterStudents.filter(s=>s.archived).length,
-   neverLogged:rosterStudents.filter(s=>!s.archived&&!s.lastLoginAt).length
+   neverLogged:rosterStudents.filter(s=>!s.archived&&!s.lastLoginAt).length,
+   // Roster polish R5 (decision 7) — «فاتهم واجب» exists only where the server sent counts (the teacher sees submissions and
+   // the class's counts could be read); otherwise there is no figure and no such filter.
+   missedAssignment:progressShown?current.filter(s=>hasMissed(s.assignmentProgress)).length:undefined
   };
- },[rosterStudents]);
+ },[rosterStudents,progressShown]);
+ // A remembered «فاتهم واجب» on a class without counts shows everyone (never an empty list that counts nothing).
+ const rosterFilter:StatusFilter=statusFilter==="missedAssignment"&&!progressShown?"all":statusFilter;
 
  const visibleStudents=useMemo(()=>{
   const tieBreak=(a:Student,b:Student)=>{
@@ -229,10 +235,11 @@ function TeacherPlatform(props:TeacherPlatformProps){
   // Arabic-aware search: hamza / taa-marbuta / alef-maqsura variants, diacritics and Arabic digits fold together, and
   // every typed word must match ("احمد علي" finds "أحمد العلي").
   const filtered=rosterStudents.filter(student=>{
-   if(statusFilter==="active"&&(student.archived||!student.active))return false;
-   if(statusFilter==="disabled"&&(student.archived||student.active))return false;
-   if(statusFilter==="archived"&&!student.archived)return false;
-   if(statusFilter==="neverLogged"&&(student.archived||student.lastLoginAt))return false;
+   if(rosterFilter==="active"&&(student.archived||!student.active))return false;
+   if(rosterFilter==="disabled"&&(student.archived||student.active))return false;
+   if(rosterFilter==="archived"&&!student.archived)return false;
+   if(rosterFilter==="neverLogged"&&(student.archived||student.lastLoginAt))return false;
+   if(rosterFilter==="missedAssignment"&&(student.archived||!hasMissed(student.assignmentProgress)))return false;
    return matchesSearch([student.firstName,student.familyName,student.displayName,student.identityNumber,student.code],searchText);
   });
 
@@ -251,7 +258,7 @@ function TeacherPlatform(props:TeacherPlatformProps){
    // numeric order («طالب2» before «طالب10»), so ties never keep the server's listing order.
    return (av.localeCompare(bv,"ar",{numeric:true})||tieBreak(a,b))*factor;
   });
- },[rosterStudents,searchText,statusFilter,sortKey,sortAsc]);
+ },[rosterStudents,searchText,rosterFilter,sortKey,sortAsc]);
 
  // A bulk action applies only to students the teacher can SEE: rows hidden by the search / status filter are never part
  // of the effective selection (a hidden selected row could otherwise be deleted without being visible).
@@ -1066,7 +1073,7 @@ function TeacherPlatform(props:TeacherPlatformProps){
     loading={selectedClass?!rosterReady&&!rosterError:classesLoad.status==="loading"} refreshing={rosterLoad.busy}
     loadError={selectedClass?rosterError:""} onRetry={()=>void loadStudents(selectedClassId)}
     busy={actionBusy}
-    searchText={searchText} onSearch={setSearchText} statusFilter={statusFilter} onStatusFilter={setStatusFilter}
+    searchText={searchText} onSearch={setSearchText} statusFilter={rosterFilter} onStatusFilter={setStatusFilter}
     sortKey={sortKey} sortAsc={sortAsc} onSort={toggleSort}
     selectedIds={visibleSelectedIds} onToggleSelected={toggleSelected} onToggleSelectVisible={toggleSelectVisible} onClearSelection={()=>setSelectedIds([])}
     onAddStudent={()=>{setError("");setDialog("addStudent")}} onImport={openImportDialog} onRefresh={()=>void reloadAuthoritative(selectedClassId)} onExportCsv={exportCsv}

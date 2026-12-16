@@ -188,6 +188,8 @@ async function listStudents(container, classId, includeArchived = false, obs = n
       continue;
     }
     if (classId && String(student.classId || "") !== classId) continue;
+    // Roster polish R5 (decision 4) — a home student's move date, recorded from R5 on; absent on older records = unknown (no migration).
+    if (classId && student.classJoinedAt) joinedAtOf.set(String(student.userId || ""), String(student.classJoinedAt));
     if (canSee && !canSee(student)) {
       // every class of the viewer: a student who is theirs only through a shared class is listed once, in the first such class
       const sharedId = !classId && sharedVisible ? sharedClassIds(student).find(id => sharedVisible(id)) : "";
@@ -649,6 +651,7 @@ async function moveStudent(container, student, targetClassId, obs = null) {
       current.classId = targetClassId;
       current.profileRevision = profileRevisionOf(current) + 1;   // QA2-10: an edit form opened before the move is stale (409), never moves the student back
       current.updatedAt = new Date().toISOString();
+      current.classJoinedAt = current.updatedAt;   // Roster polish R5 (decision 4) — when the student entered this home class
       return current;
     });
   } catch (e) {
@@ -1229,6 +1232,7 @@ async function updateStudentProfile(container, userId, student, body, { newClass
         if (newPassword) c.authVersion = normalizeAuthVersion(c.authVersion) + 1;
         updatedStudentVersion = normalizeAuthVersion(c.authVersion);
         c.updatedAt = new Date().toISOString();
+        if (newClassId !== oldClassId) c.classJoinedAt = c.updatedAt;   // Roster polish R5 (decision 4) — a move through the edit form
         return c;
       });
     } catch (e) {
