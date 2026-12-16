@@ -48,6 +48,46 @@ export function timeLabel(x: Item, now: number): { status: TimeStatus; label: st
   return null;
 }
 
+/**
+ * Assignments home P1 — the ONE lifecycle badge of a row (it replaces «منشور» beside a separate time chip, which could read
+ * «منشور» and «أُغلق منذ 20 يومًا» at once) and the time detail beside it, which never repeats the badge's word. Derived from
+ * timeStatusOf / timeLabel only: no new rule.
+ */
+export type LifecycleTone = "success" | "neutral" | "warn" | "info";
+export function lifecycleOf(x: Item, now: number): { status: TimeStatus; badge: string; tone: LifecycleTone; detail: string; detailTone: "info" | "attention" | "neutral" | "success" } {
+  const status = timeStatusOf(x, now);
+  if (status === "draft") return { status, badge: "مسودة", tone: "warn", detail: "", detailTone: "neutral" };
+  if (status === "archived") return { status, badge: "مؤرشف", tone: "neutral", detail: "", detailTone: "neutral" };
+  const t = timeLabel(x, now)!;
+  if (status === "scheduled") return { status, badge: "مجدول", tone: "info", detail: t.label, detailTone: t.tone };
+  if (status === "closingSoon") return { status, badge: "يُغلق قريبًا", tone: "warn", detail: t.label, detailTone: t.tone };
+  if (status === "open") return { status, badge: "مفتوح", tone: "success", detail: ms(x.dueAt) === null ? "بلا موعد نهائي" : t.label.replace(/^مفتوح · /, ""), detailTone: t.tone };
+  const late = t.tone === "attention";
+  return { status, badge: late ? "تسليم متأخر" : "مغلق", tone: late ? "warn" : "neutral", detail: late ? t.label.replace(/^انتهى الموعد · تسليم متأخر/, "يقبل التسليم المتأخر") : t.label, detailTone: t.tone };
+}
+
+/** Assignments home P1 — the progress read's state: still loading, answered, or failed (null progress alone cannot tell). */
+export type ProgressState = "loading" | "ready" | "failed";
+
+// Arabic counted nouns standing alone (nominative dual: «سؤالان», not «سؤالين»). Whole numbers only; a fraction keeps the
+// singular after the number («17.5 علامة»).
+const countedNominative = (n: number, one: string, two: string, few: string, many: string) => (!Number.isInteger(n) ? n + " " + many : counted(n, one, two, few, many));
+export const questionsLabel = (n: number) => countedNominative(n, "سؤال واحد", "سؤالان", "أسئلة", "سؤالًا");
+export const marksLabel = (n: number) => countedNominative(n, "علامة واحدة", "علامتان", "علامات", "علامة");
+export const attemptsLabel = (n: number) => countedNominative(n, "محاولة واحدة", "محاولتان", "محاولات", "محاولة");
+export const minutesLabel = (n: number) => countedNominative(n, "دقيقة واحدة", "دقيقتان", "دقائق", "دقيقة");
+
+/**
+ * Assignments home P1 — a list row's date: day, month name and minutes, never seconds; the year only when it is not `now`'s.
+ * Empty / invalid → «بدون موعد» (the wording the rows used before).
+ */
+export function shortDate(value: string, now: number): string {
+  const t = ms(value);
+  if (t === null) return "بدون موعد";
+  const d = new Date(t), sameYear = d.getFullYear() === new Date(now).getFullYear();
+  return d.toLocaleString("ar", { day: "numeric", month: "long", ...(sameYear ? {} : { year: "numeric" }), hour: "numeric", minute: "2-digit" });
+}
+
 export const TIME_FILTERS: { key: TimeFilter; label: string }[] = [
   { key: "all", label: "الكل" }, { key: "open", label: "مفتوحة" }, { key: "closingSoon", label: "تُغلق قريبًا" },
   { key: "scheduled", label: "مجدولة" }, { key: "closed", label: "مغلقة" }, { key: "draft", label: "مسودات" }
