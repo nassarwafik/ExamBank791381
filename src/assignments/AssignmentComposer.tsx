@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { ATTEMPT_POLICY_OPTIONS, type AttemptPolicy } from "./attemptPolicy";
 import { RESULTS_RELEASE_OPTIONS, type ResultsRelease } from "./resultsRelease";
+import { ASSIGNMENT_TYPE_OPTIONS, normalizeAssignmentType, type AssignmentType } from "./assignmentType";
 import LatePolicyFields from "./LatePolicyFields";
 import type { LatePolicy } from "./latePolicy";
 import type { WindowField, WindowIssue } from "./assignmentWindow";
@@ -39,6 +40,8 @@ export type AssignmentComposerProps = {
   /** The step the wizard opens on (default: the first). */
   initialStep?: WizardStep;
   title: string; onTitle: (v: string) => void;
+  /** P4 — the optional type (a label) and the note about the settings its choice suggested. */
+  assignmentType?: AssignmentType | ""; onAssignmentType?: (v: AssignmentType | "") => void; typeNote?: string;
   instructions: string; onInstructions: (v: string) => void;
   openAt: string; onOpenAt: (v: string) => void;
   dueAt: string; onDueAt: (v: string) => void;
@@ -149,6 +152,10 @@ export default function AssignmentComposer({ headingRef, ...p }: AssignmentCompo
         <h3 className="eb-subheading">عنوان الواجب وتعليماته</h3>
         <div className="assignment-create-grid eb-form-grid eb-form-grid-2">
           <label>عنوان الواجب<input value={p.title} onChange={e => p.onTitle(e.target.value)} /></label>
+          {p.onAssignmentType && <div className="eb-type-field">
+            <label>نوع الواجب<select value={p.assignmentType ?? ""} onChange={e => p.onAssignmentType?.(normalizeAssignmentType(e.target.value))} aria-describedby={p.typeNote ? "eb-composer-type-note" : undefined}><option value="">بدون نوع</option>{ASSIGNMENT_TYPE_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}</select></label>
+            {p.typeNote && <p id="eb-composer-type-note" className="eb-type-note" role="status">{p.typeNote}</p>}
+          </div>}
           <label className="assignment-wide-field eb-span-2">تعليمات<textarea value={p.instructions} onChange={e => p.onInstructions(e.target.value)} /></label>
         </div>
       </div>

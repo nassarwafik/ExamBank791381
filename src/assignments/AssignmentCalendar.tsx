@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { Item } from "./types";
 import { calendarMonth, monthAt, WEEKDAYS } from "./assignmentsCalendar";
 import { lifecycleOf, assignmentsLabel } from "./assignmentsHome";
+import { assignmentTypeLabel } from "./assignmentType";
 import EmptyState from "../ui/EmptyState";
 
 /**
@@ -21,7 +22,7 @@ export default function AssignmentCalendar({ items, now, onOpen, busy, hidden }:
       <li key={x.assignmentId}>
         <button type="button" className={"eb-cal-item tone-" + life.tone} onClick={e => onOpen(x, e.currentTarget)} disabled={busy}>
           <span className="eb-cal-item-title">{x.title}</span>
-          <span className="eb-cal-item-meta">{life.badge}{time ? " · " + time : ""}{x.className ? " · " + x.className : ""}</span>
+          <span className="eb-cal-item-meta">{assignmentTypeLabel(x.assignmentType) ? assignmentTypeLabel(x.assignmentType) + " · " : ""}{life.badge}{time ? " · " + time : ""}{x.className ? " · " + x.className : ""}</span>
         </button>
       </li>
     );
