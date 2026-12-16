@@ -24,6 +24,8 @@ export type CoverRuntime = {
   className?: string;
   examDate?: string;
   duration?: string;
+  /** P4 — the assignment's type label («اختبار» …), shown first in the info panel; absent = no row. Never in preview. */
+  typeLabel?: string;
 };
 
 type Props = {
@@ -61,6 +63,7 @@ export default function StructuredExamCover({ cover, title, distribution, runtim
   const duration = runtime?.duration || "";
 
   const infoRows: { label: string; value: string }[] = [];
+  if (!preview && runtime?.typeLabel) infoRows.push({ label: "النوع", value: runtime.typeLabel });
   if (cover.showStudentName) infoRows.push({ label: "الطالب", value: studentName || (preview ? PLACEHOLDER_NAME : "__________") });
   if (cover.showClassName && (className || preview)) infoRows.push({ label: "الصف", value: className || PLACEHOLDER_CLASS });
   if (cover.showExamDate && examDate) infoRows.push({ label: "التاريخ", value: examDate });

@@ -56,6 +56,10 @@ govern the student tools and solution replays. The two are not linked in this ph
 
 - Assignment card: «النوع: …» as the first item of its details list.
 - Start screen: the eyebrow reads «اختبار · محاولة مؤقتة» (type first) when the assignment has a type.
+- Structured exam cover (owner request 2026-12-16, shown instead of the start card when the exam has a cover page — the start
+  gate and the legacy untimed cover): «النوع» is the first row of the cover's info panel, whatever rows the cover template turns
+  on. It is passed as a runtime value (`CoverRuntime.typeLabel`), like the student's name; the teacher's cover preview never
+  shows it.
 
 ## 6. Evidence
 
@@ -64,12 +68,12 @@ govern the student tools and solution replays. The two are not linked in this ph
   started, keeps it when the key is absent (audit unchanged), rejects unknown values without writing; students see the type, and
   an untyped assignment sends no field. `assignment-summary-cache-21g2` pins `summaryVersion: 5`.
 - Front end: `src/assignments/assignmentType.p4.test.tsx` (rules, the composer's suggestion and create body, the student card)
-  and `src/AssignmentsPanel.type.p4.test.tsx` (row label, filter, calendar, details dialog). `AssignmentsPanel.ux5` pins the new
+  and `src/AssignmentsPanel.type.p4.test.tsx` (row label, filter, calendar, details dialog), and
+  `src/StudentExamPage.type.p4.test.tsx` (the structured cover on both paths, the start card, untyped, the teacher's preview). `AssignmentsPanel.ux5` pins the new
   success notice.
-- Mutations: 12 planted (6 API, 6 front end), all KILLED; see the pull request.
+- Mutations: 16 planted (6 API, 6 teacher interface, 4 student cover), all KILLED; see the pull request.
 
 ## 7. Limits and follow-ups
 
-- The structured-exam cover (shown instead of the start card when the exam has a cover page) does not show the type yet.
 - The type is not used by reports, the teacher's «اليوم» page or notifications.
 - A library item stamped `activityContext: "exam"` does not pre-select «اختبار»; that link is left for the owner to decide.

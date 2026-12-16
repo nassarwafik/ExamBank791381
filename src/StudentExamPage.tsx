@@ -953,7 +953,7 @@ export default function StudentExamPage({token,assignment,studentName,className,
     {strictWarning}
     {toolsNotice}
     <StructuredExamCover cover={cover} title={assignment.title||exam.title||"امتحان"} distribution={coverDistribution}
-     runtime={{studentName,className:className||exam.metadata?.className||"",examDate,duration:timed?dur:""}}
+     runtime={{studentName,className:className||exam.metadata?.className||"",examDate,duration:timed?dur:"",typeLabel:assignmentTypeLabel(assignment.assignmentType)}}
      starting={starting} onStart={()=>{void startTimedAttempt()}}/>
    </div>);
   }
@@ -976,7 +976,7 @@ export default function StudentExamPage({token,assignment,studentName,className,
   const examDate=formatDateLatn(rawDate);
   return shell(<div className="iex-wrap">
    <StructuredExamCover cover={cover} title={assignment.title||exam.title||"امتحان"} distribution={coverDistribution}
-    runtime={{studentName,className:className||exam.metadata?.className||"",examDate}}
+    runtime={{studentName,className:className||exam.metadata?.className||"",examDate,typeLabel:assignmentTypeLabel(assignment.assignmentType)}}
     onStart={()=>{setCoverStarted(true);scrollTop()}}/>
   </div>);
  }
