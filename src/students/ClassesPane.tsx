@@ -5,7 +5,7 @@ import IconButton from "../ui/IconButton";
 import EmptyState from "../ui/EmptyState";
 import StatusBadge from "../ui/StatusBadge";
 import ActionMenu from "../ui/ActionMenu";
-import { IconPlus, IconRefresh, IconArchive, IconRestore, IconGraduation, IconEdit, IconSearch } from "../icons";
+import { IconPlus, IconRefresh, IconArchive, IconRestore, IconGraduation, IconEdit, IconSearch, IconChevronDown } from "../icons";
 import { matchesSearch } from "./rosterText";
 import { normalizeClassStatus } from "../classLifecycle";
 import { getClassProgramCodes } from "../projects/classPrograms";
@@ -47,10 +47,23 @@ export type ClassesPaneProps = {
 const CLASS_FILTER_THRESHOLD = 7;
 
 const CLASS_VIEWS = oneOf<ListView>(LIST_VIEWS);
+const isBool = (v: unknown): boolean | null => (typeof v === "boolean" ? v : null);
+
+/** The class's details line («grade · N students · year»), shared by the card and the folded bar. */
+function ClassMeta({ classroom }: { classroom: Classroom }) {
+  return <span className="eb-class-meta"><bdi>{classroom.grade || "—"}</bdi> · {arabicCount(classroom.studentCount, STUDENTS)}{classroom.schoolYear ? <> · <bdi dir="ltr">{classroom.schoolYear}</bdi></> : ""}</span>;
+}
 
 export default function ClassesPane(p: ClassesPaneProps) {
   const can = useCan();   // Tadris+ P8-B1 — only the tools the teacher's access allows
   const [listView, setListView] = useDevicePref<ListView>("view.classes", "cards", CLASS_VIEWS);   // Tadris+ P8-B2b — on this device
+  // Roster polish R3 (owner decision 2026-12-16: a fold the device remembers, open by default) — «قائمة الصفوف» folds the class bar
+  // to one line (the selected class and «تغيير الصف») so the roster starts near the top. Never folded while no class is selected
+  // (there would be nothing to show and no way to choose one).
+  const [foldPref, setFold] = useDevicePref<boolean>("classes.folded", false, isBool);
+  const selectedRow = p.classes.find(c => c.classId === p.selectedClassId) ?? null;
+  const folded = foldPref && !!selectedRow;
+  const focusSelectedCard = useRef(false);   // «تغيير الصف» unmounts its own button: focus goes to the selected card instead
   const isActive = (c: Classroom) => normalizeClassStatus(c) === "active";
   const [query, setQuery] = useState("");
   const showFilter = p.activeCount + p.archivedCount >= CLASS_FILTER_THRESHOLD;
@@ -68,7 +81,8 @@ export default function ClassesPane(p: ClassesPaneProps) {
     // so the snapping does not pull the strip back
     const rtl = getComputedStyle(list).direction === "rtl";
     if (c.left < l.left || c.right > l.right) list.scrollLeft += rtl ? c.right - l.right : c.left - l.left;
-  }, [p.selectedClassId, p.view, rows.length]);
+    if (focusSelectedCard.current) { focusSelectedCard.current = false; card.querySelector<HTMLElement>(".eb-class-select")?.focus(); }
+  }, [p.selectedClassId, p.view, rows.length, folded]);
   return (
     <section className="eb-classes-pane" aria-labelledby="eb-classes-title">
       <SectionHeader
@@ -77,11 +91,19 @@ export default function ClassesPane(p: ClassesPaneProps) {
         title="الصفوف"
         description={`${p.activeCount} نشطة · ${p.archivedCount} في الأرشيف`}
         actions={<>
+          {selectedRow && <button type="button" className="eb-button is-small is-quiet eb-classes-fold" aria-expanded={!folded} aria-controls={folded ? undefined : "eb-class-list"} onClick={() => setFold(!folded)}><IconChevronDown size={16} aria-hidden="true" /><span className="eb-classes-fold-label">قائمة الصفوف</span></button>}
           {can("classes.class.create") && <button type="button" className="eb-button is-primary is-small" onClick={p.onCreate}><IconPlus size={16} />إنشاء صف</button>}
           <IconButton label="تحديث" icon={<IconRefresh size={18} />} onClick={p.onRefresh} disabled={p.loading} />
         </>}
       />
-      <div className="eb-class-toolbar">
+      {folded && selectedRow && (
+        <div className="eb-class-folded" role="group" aria-label="الصف المختار">
+          <span className="eb-class-folded-name">{selectedRow.name}</span>
+          <ClassMeta classroom={selectedRow} />
+          <button type="button" className="eb-button is-small" onClick={() => { focusSelectedCard.current = true; setFold(false); }}>تغيير الصف</button>
+        </div>
+      )}
+      {!folded && <div className="eb-class-toolbar">
         <div className="eb-segmented" role="group" aria-label="عرض الصفوف">
           <button type="button" aria-pressed={p.view === "active"} onClick={() => p.onViewChange("active")}>الصفوف النشطة<span className="eb-segmented-count">{p.activeCount}</span></button>
           <button type="button" aria-pressed={p.view === "archived"} onClick={() => p.onViewChange("archived")}>الأرشيف<span className="eb-segmented-count">{p.archivedCount}</span></button>
@@ -93,9 +115,9 @@ export default function ClassesPane(p: ClassesPaneProps) {
             <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="تصفية الصفوف بالاسم أو المرحلة أو السنة" aria-label="تصفية الصفوف" />
           </label>
         )}
-      </div>
+      </div>}
       {p.loading && p.classes.length === 0 && <div className="platform-loading" role="status">جارٍ التحميل...</div>}
-      <ul ref={listRef} className={"class-list eb-class-list" + (listView === "compact" ? " is-compact" : "")}>
+      {!folded && <ul ref={listRef} id="eb-class-list" className={"class-list eb-class-list" + (listView === "compact" ? " is-compact" : "")}>
         {rows.map(classroom => {
           const active = isActive(classroom);
           const codes = getClassProgramCodes(classroom);
@@ -104,7 +126,7 @@ export default function ClassesPane(p: ClassesPaneProps) {
             <li key={classroom.classId} className={"class-row eb-class-row" + (selected ? " selected" : "") + (active ? "" : " archived")}>
               <button type="button" className="eb-class-select" aria-pressed={selected} onClick={() => p.onSelect(classroom.classId)}>
                 <span className="eb-class-name">{classroom.name}</span>
-                <span className="eb-class-meta"><bdi>{classroom.grade || "—"}</bdi> · {arabicCount(classroom.studentCount, STUDENTS)}{classroom.schoolYear ? <> · <bdi dir="ltr">{classroom.schoolYear}</bdi></> : ""}</span>
+                <ClassMeta classroom={classroom} />
                 <span className="eb-class-chips">
                   {classroom.classType === "tutoring" && <span className="eb-chip is-tutoring">تعليم فردي</span>}
                   {codes.length ? codes.map(code => <span key={code} className="eb-chip">{p.projectTitle(code)}</span>) : <span className="eb-chip is-muted">بدون مشروع</span>}
@@ -133,8 +155,8 @@ export default function ClassesPane(p: ClassesPaneProps) {
             </li>
           );
         })}
-      </ul>
-      {showFilter && query.trim() && p.classes.length > 0 && rows.length === 0 && <p className="eb-muted">لا توجد صفوف مطابقة للتصفية.</p>}
+      </ul>}
+      {!folded && showFilter && query.trim() && p.classes.length > 0 && rows.length === 0 && <p className="eb-muted">لا توجد صفوف مطابقة للتصفية.</p>}
       {p.loadError && p.classes.length === 0 && (
         <div className="eb-classes-load-error" role="alert">
           <EmptyState compact title="تعذر تحميل الصفوف." description={p.loadError} action={p.onRetry ? <button type="button" className="eb-button is-small" onClick={p.onRetry}><IconRefresh size={16} />إعادة المحاولة</button> : undefined} />

@@ -2185,6 +2185,36 @@
       "page": "state-menu-open",
       "viewport": "all",
       "reason": "Roster polish R2 (owner request 2026-12-16) — the selected class's summary figures and toolbar: the chosen figure is underlined in its tone, a zero figure is muted and the «لم يدخلوا بعد» number shows in its tone; the «الحالة» list is removed from the toolbar (a chosen status is named there with «عرض الجميع»); when students of the class never logged in, a toned notice with «تحديد الذين لم يدخلوا» and «إخفاء» appears above the table, so the page grows by that notice. The class bar and the table rows are unchanged. The focus / hover / menu scenes are captured on this page, so they show the same strip, toolbar and notice."
+    },
+    {
+      "page": "students",
+      "viewport": "all",
+      "reason": "Roster polish R3 (owner request 2026-12-16) — the class bar can be folded: a quiet «قائمة الصفوف» button with a chevron appears in the class bar header beside «إنشاء صف» (an icon only on a phone), shown only when a class is selected. The bar stays open by default, so the class list, its search and the cards are unchanged; only the header gains that button. The focus / hover / menu scenes are captured on this page, so they show the same header."
+    },
+    {
+      "page": "state-focus-field",
+      "viewport": "all",
+      "reason": "Roster polish R3 (owner request 2026-12-16) — the class bar can be folded: a quiet «قائمة الصفوف» button with a chevron appears in the class bar header beside «إنشاء صف» (an icon only on a phone), shown only when a class is selected. The bar stays open by default, so the class list, its search and the cards are unchanged; only the header gains that button. The focus / hover / menu scenes are captured on this page, so they show the same header."
+    },
+    {
+      "page": "state-focus-nav",
+      "viewport": "all",
+      "reason": "Roster polish R3 (owner request 2026-12-16) — the class bar can be folded: a quiet «قائمة الصفوف» button with a chevron appears in the class bar header beside «إنشاء صف» (an icon only on a phone), shown only when a class is selected. The bar stays open by default, so the class list, its search and the cards are unchanged; only the header gains that button. The focus / hover / menu scenes are captured on this page, so they show the same header."
+    },
+    {
+      "page": "state-focus-row-action",
+      "viewport": "all",
+      "reason": "Roster polish R3 (owner request 2026-12-16) — the class bar can be folded: a quiet «قائمة الصفوف» button with a chevron appears in the class bar header beside «إنشاء صف» (an icon only on a phone), shown only when a class is selected. The bar stays open by default, so the class list, its search and the cards are unchanged; only the header gains that button. The focus / hover / menu scenes are captured on this page, so they show the same header."
+    },
+    {
+      "page": "state-hover-row",
+      "viewport": "all",
+      "reason": "Roster polish R3 (owner request 2026-12-16) — the class bar can be folded: a quiet «قائمة الصفوف» button with a chevron appears in the class bar header beside «إنشاء صف» (an icon only on a phone), shown only when a class is selected. The bar stays open by default, so the class list, its search and the cards are unchanged; only the header gains that button. The focus / hover / menu scenes are captured on this page, so they show the same header."
+    },
+    {
+      "page": "state-menu-open",
+      "viewport": "all",
+      "reason": "Roster polish R3 (owner request 2026-12-16) — the class bar can be folded: a quiet «قائمة الصفوف» button with a chevron appears in the class bar header beside «إنشاء صف» (an icon only on a phone), shown only when a class is selected. The bar stays open by default, so the class list, its search and the cards are unchanged; only the header gains that button. The focus / hover / menu scenes are captured on this page, so they show the same header."
     }
   ]
 }
