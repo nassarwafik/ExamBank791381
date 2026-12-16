@@ -19,7 +19,7 @@ import {studentsCount} from "./assignments/assignmentPage";
 import {useAssignmentsController,type AssignmentsControllerProps} from "./assignments/useAssignmentsController";
 import {rowGrading} from "./assignments/assignmentsView";
 import {fmt} from "./assignments/assignmentsApi";
-import AssignmentsHomeKpis from "./assignments/AssignmentsHomeKpis";
+import AssignmentsHomeKpis,{ProgressNotice} from "./assignments/AssignmentsHomeKpis";
 import AssignmentOverview from "./assignments/AssignmentOverview";
 import {TIME_FILTERS} from "./assignments/assignmentsHome";
 import {downloadCsv} from "./reports/csv";
@@ -45,8 +45,17 @@ export default function AssignmentsPanel(props:Props){
  // Phase 21G.3 — an open assignment is a FULL-WIDTH page: the list (kept mounted, so focus returns to its «فتح») and the KPI strip wait.
  const pageOpen=c.mode==="list"&&d.item!==null;
 
+ // Assignments home P1 — the page's main action sits in its head, above the KPI strip (it used to wrap below the filters); like the
+ // toolbar it stays while an assignment page is open, so «إنشاء واجب» is always one click away.
  return <section className="assignments-panel eb-assignments">
-  {!t.showArchived&&!pageOpen&&<AssignmentsHomeKpis kpis={c.home.kpis}/>}
+  <div className="eb-assign-head">
+   {can(ASSIGNMENT_CREATE_CAPS)&&<button type="button" className="eb-button is-primary" onClick={t.openComposer} disabled={c.mode==="composer"}><IconPlus size={16}/>إنشاء واجب</button>}
+   <ActionMenu label="المزيد من إجراءات الواجبات">
+    <button type="button" className="eb-menu-item" onClick={t.refresh} disabled={c.loading||k.source.examLoading}><IconRefresh size={16}/>تحديث</button>
+   </ActionMenu>
+  </div>
+  {!t.showArchived&&!pageOpen&&<ProgressNotice state={c.home.progressState} onRetry={c.home.retryProgress}/>}
+  {!t.showArchived&&!pageOpen&&<AssignmentsHomeKpis kpis={c.home.kpis} progressState={c.home.progressState}/>}
   <div className="eb-assign-toolbar" role="region" aria-label="أدوات الواجبات" ref={toolbarRef} tabIndex={-1}>
    <div className="eb-assign-filters">
     <label className="eb-field-inline">الصف<select value={t.effectiveFilter} onChange={e=>t.changeScope({filterClassId:e.target.value})}><option value="">كل الصفوف</option>{t.active.map(cl=><option value={cl.classId} key={cl.classId}>{cl.name}{cl.grade?" · "+cl.grade:""}</option>)}</select></label>
@@ -59,12 +68,6 @@ export default function AssignmentsPanel(props:Props){
     {!t.showArchived&&<div className="eb-chip-group eb-assign-time-filters" role="group" aria-label="تصفية حسب الوقت">
      {TIME_FILTERS.filter(f=>f.key==="all"||t.timeCounts[f.key]>0||t.timeFilter===f.key).map(f=><button key={f.key} type="button" className="eb-filter-chip" aria-pressed={t.timeFilter===f.key} onClick={()=>t.changeScope({timeFilter:f.key})}>{f.label} <span className="eb-filter-chip-n">{t.timeCounts[f.key]}</span></button>)}
     </div>}
-   </div>
-   <div className="eb-assign-actions">
-    {can(ASSIGNMENT_CREATE_CAPS)&&<button type="button" className="eb-button is-primary" onClick={t.openComposer} disabled={c.mode==="composer"}><IconPlus size={16}/>إنشاء واجب</button>}
-    <ActionMenu label="المزيد من إجراءات الواجبات">
-     <button type="button" className="eb-menu-item" onClick={t.refresh} disabled={c.loading||k.source.examLoading}><IconRefresh size={16}/>تحديث</button>
-    </ActionMenu>
    </div>
   </div>
   {c.error&&<div className="platform-error assignment-inline-message" role="alert">{c.error}</div>}{c.notice&&<div className="platform-notice assignment-inline-message" role="status" aria-live="polite">{c.notice}</div>}
