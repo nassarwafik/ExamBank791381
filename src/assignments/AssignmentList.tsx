@@ -9,6 +9,7 @@ import ProgressBar from "../ui/ProgressBar";
 import { STATUS_LABEL, type AssignmentProgress, type Item } from "./types";
 import { lifecycleOf, questionsLabel, marksLabel, attemptsLabel, minutesLabel, shortDate, groupAssignments, CLOSED_PREVIEW, canRemind, assignmentsLabel } from "./assignmentsHome";
 import { SAVE_LABELS } from "../teacher/saveLabels";
+import { ASSIGNMENT_TYPE_OPTIONS, assignmentTypeLabel, normalizeAssignmentType, type AssignmentType } from "./assignmentType";
 import { useCan } from "../shell/teacherAccessContext";
 import { ASSIGNMENT_ACTION_CAPS, ASSIGNMENT_CREATE_CAPS } from "./assignmentCaps";
 import type { ListView } from "../ui/devicePrefs";
@@ -110,7 +111,7 @@ export default function AssignmentList(p: AssignmentListProps) {
       <li key={item.assignmentId} className={"assignment-row eb-assign-row" + (selected ? " selected" : "") + (archived ? " archived" : "") + (sel ? " has-pick" : "") + (sel?.picked.has(item.assignmentId) ? " is-picked" : "")}>
         {sel && <input type="checkbox" className="eb-assign-pick" aria-label={"تحديد «" + item.title + "»"} checked={sel.picked.has(item.assignmentId)} onChange={() => sel.onToggle(item.assignmentId)} disabled={p.busy} />}
         <div className="eb-assign-row-main">
-          <div className="eb-assign-row-title"><strong>{item.title}</strong><StatusBadge tone={life ? life.tone : item.status === "published" ? "success" : item.status === "archived" ? "neutral" : "warn"} className={"assignment-status " + item.status}>{life ? life.badge : STATUS_LABEL[item.status]}</StatusBadge></div>
+          <div className="eb-assign-row-title"><strong>{item.title}</strong>{assignmentTypeLabel(item.assignmentType) && <span className={"eb-assign-type is-" + normalizeAssignmentType(item.assignmentType)}>{assignmentTypeLabel(item.assignmentType)}</span>}<StatusBadge tone={life ? life.tone : item.status === "published" ? "success" : item.status === "archived" ? "neutral" : "warn"} className={"assignment-status " + item.status}>{life ? life.badge : STATUS_LABEL[item.status]}</StatusBadge></div>
           <span className="eb-assign-row-meta">{item.className}{item.className ? " · " : ""}{questionsLabel(item.questionCount)} · {marksLabel(item.totalMarks)} · {attemptsLabel(item.maxAttempts || 1)} · {item.durationMinutes ? minutesLabel(item.durationMinutes) : "بدون مؤقت"}{item.attemptPolicy && item.attemptPolicy !== "continuous" ? " · " + attemptPolicyLabel(item.attemptPolicy) : ""}</span>
           <small className="eb-assign-row-due">التسليم: {date(item.dueAt)}{archived && item.archivedAt ? " · أُرشف: " + date(item.archivedAt) : ""}</small>
           {life && <RowProgress life={life} progress={prog} />}
@@ -274,32 +275,34 @@ function AssignmentTimingForm({ item, busy, onSave, onClose, fmt }: { item: Item
  */
 export const MAX_ASSIGNMENT_TITLE = 200;
 export const MAX_ASSIGNMENT_INSTRUCTIONS = 5000;
-export function AssignmentDetailsDialog({ item, busy, onSave, onClose }: { item: Item | null; busy: boolean; onSave: (item: Item, title: string, instructions: string) => void; onClose: () => void }) {
+export function AssignmentDetailsDialog({ item, busy, onSave, onClose }: { item: Item | null; busy: boolean; onSave: (item: Item, title: string, instructions: string, assignmentType: AssignmentType | "") => void; onClose: () => void }) {
   return (
     <Dialog open={item !== null} title="تعديل العنوان والتعليمات" onClose={onClose} size="sm" hideClose>
       {item && <AssignmentDetailsForm key={item.assignmentId} item={item} busy={busy} onSave={onSave} onClose={onClose} />}
     </Dialog>
   );
 }
-function AssignmentDetailsForm({ item, busy, onSave, onClose }: { item: Item; busy: boolean; onSave: (item: Item, title: string, instructions: string) => void; onClose: () => void }) {
+function AssignmentDetailsForm({ item, busy, onSave, onClose }: { item: Item; busy: boolean; onSave: (item: Item, title: string, instructions: string, assignmentType: AssignmentType | "") => void; onClose: () => void }) {
   const [title, setTitle] = useState(item.title || "");
   const [instructions, setInstructions] = useState(item.instructions || "");
+  const [type, setType] = useState<AssignmentType | "">(normalizeAssignmentType(item.assignmentType));   // P4 — a label, editable at any time
   const cleanTitle = title.trim(), cleanInstructions = instructions.trim();
   const titleError = !cleanTitle ? "عنوان الواجب مطلوب." : cleanTitle.length > MAX_ASSIGNMENT_TITLE ? "عنوان الواجب أطول من " + MAX_ASSIGNMENT_TITLE + " حرفًا." : "";
   const instructionsError = cleanInstructions.length > MAX_ASSIGNMENT_INSTRUCTIONS ? "التعليمات أطول من " + MAX_ASSIGNMENT_INSTRUCTIONS + " حرف." : "";
-  const unchanged = cleanTitle === (item.title || "").trim() && cleanInstructions === (item.instructions || "").trim();
+  const unchanged = cleanTitle === (item.title || "").trim() && cleanInstructions === (item.instructions || "").trim() && type === normalizeAssignmentType(item.assignmentType);
   return (
     <>
-      <p className="eb-dialog-lead">يمكن تعديل العنوان والتعليمات في أي وقت؛ لا يتغير شيء في الأسئلة أو العلامات أو المحاولات.</p>
+      <p className="eb-dialog-lead">يمكن تعديل العنوان والنوع والتعليمات في أي وقت؛ لا يتغير شيء في الأسئلة أو العلامات أو المحاولات.</p>
       <div className="eb-form-grid">
         <label>عنوان الواجب<input value={title} onChange={e => setTitle(e.target.value)} aria-invalid={titleError ? true : undefined} aria-describedby={titleError ? "eb-details-title-error" : undefined} /></label>
         {titleError && <p id="eb-details-title-error" className="eb-field-error" role="alert">{titleError}</p>}
+        <label>نوع الواجب<select value={type} onChange={e => setType(normalizeAssignmentType(e.target.value))}><option value="">بدون نوع</option>{ASSIGNMENT_TYPE_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}</select></label>
         <label>التعليمات<textarea value={instructions} onChange={e => setInstructions(e.target.value)} rows={5} aria-invalid={instructionsError ? true : undefined} aria-describedby={instructionsError ? "eb-details-instructions-error" : undefined} /></label>
         {instructionsError && <p id="eb-details-instructions-error" className="eb-field-error" role="alert">{instructionsError}</p>}
       </div>
       <div className="eb-dialog-foot eb-dialog-foot-inline">
         <button type="button" className="eb-button" onClick={onClose}>إلغاء</button>
-        <button type="button" className="eb-button is-primary" onClick={() => onSave(item, cleanTitle, cleanInstructions)} disabled={busy || unchanged || !!titleError || !!instructionsError}>{SAVE_LABELS.saveChanges}</button>
+        <button type="button" className="eb-button is-primary" onClick={() => onSave(item, cleanTitle, cleanInstructions, type)} disabled={busy || unchanged || !!titleError || !!instructionsError}>{SAVE_LABELS.saveChanges}</button>
       </div>
     </>
   );

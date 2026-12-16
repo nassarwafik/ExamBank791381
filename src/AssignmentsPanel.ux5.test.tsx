@@ -687,7 +687,7 @@ describe("21G.0 edit an assignment's title and instructions", () => {
     fireEvent.change(within(d).getByLabelText("التعليمات"), { target: { value: "اقرأ كل سؤال." } });
     fireEvent.click(save());
     await waitFor(() => expect(posts("/api/assignments").filter(b => b.action === "updateDetails")).toEqual([{ action: "updateDetails", assignmentId: "a1", title: "اختبار الكسور — مراجعة", instructions: "اقرأ كل سؤال." }]));
-    await screen.findByText("✓ تم تحديث عنوان الواجب وتعليماته.");
+    await screen.findByText("✓ تم تحديث بيانات الواجب.");
     expect(rowTitles()).toContain("اختبار الكسور — مراجعة");
     expect(screen.queryByRole("dialog")).toBeNull();
   });

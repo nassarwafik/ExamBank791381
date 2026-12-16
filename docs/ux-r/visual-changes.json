@@ -2315,6 +2315,26 @@
       "page": "review-pending",
       "viewport": "tablet",
       "reason": "Assignments home P3 (owner request 2026-12-16) — the assignment page behind the review dialog keeps the assignments toolbar, which now has the «القائمة / التقويم» switch beside «طريقة عرض الواجبات»; on this width the toolbar wraps onto one more line, so the page is about 55 px taller (phone 3158 → 3216, tablet 1590 → 1642). The review dialog itself is unchanged; on desktop the toolbar still fits on one line."
+    },
+    {
+      "page": "assignments",
+      "viewport": "all",
+      "reason": "Assignment type P4 (owner decision 2026-12-16) — the assignments toolbar gains the «النوع» filter (كل الأنواع / واجب بيتي / اختبار قصير / اختبار / تدريب / بلا نوع) after «الصف», so on narrow widths the toolbar can wrap onto one more line; a typed assignment shows its type as an outlined label beside its title (the captured assignments have no type, so no label appears there)."
+    },
+    {
+      "page": "state-focus-primary",
+      "viewport": "all",
+      "reason": "Assignment type P4 (owner decision 2026-12-16) — the focused «إنشاء واجب» is unchanged, but the assignments page under it shows the toolbar's new «النوع» filter, which can wrap the toolbar onto one more line on narrow widths."
+    },
+    {
+      "page": "review-workspace",
+      "viewport": "all",
+      "reason": "Assignment type P4 (owner decision 2026-12-16) — the assignment page behind the review dialog keeps the assignments toolbar, which gains the «النوع» filter and can wrap onto one more line on narrow widths; the review dialog itself is unchanged."
+    },
+    {
+      "page": "review-pending",
+      "viewport": "all",
+      "reason": "Assignment type P4 (owner decision 2026-12-16) — the assignment page behind the review dialog (pending filter) keeps the assignments toolbar, which gains the «النوع» filter and can wrap onto one more line on narrow widths; the review dialog itself is unchanged."
     }
   ]
 }

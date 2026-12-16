@@ -3,6 +3,8 @@
 // (class, title, instructions, window, attempts, duration, policy, publish). The create request itself stays with the workspace
 // controller, which owns the list and the busy state.
 import { useEffect, useMemo, useRef, useState } from "react";
+import { TYPE_SUGGESTIONS, type AssignmentType } from "./assignmentType";
+import { libraryAssignmentType, libraryTypeNote } from "./libraryAssignmentType";
 import type { AttemptPolicy } from "./attemptPolicy";
 import type { ResultsRelease } from "./resultsRelease";
 import type { LatePolicy } from "./latePolicy";
@@ -34,6 +36,26 @@ export function useAssignmentComposer({ api, current, active, onCopyLibraryExamT
   const [openAt, setOpenAt] = useState(localDate(0)), [dueAt, setDueAt] = useState(localDate(72));
   const [maxAttempts, setMaxAttempts] = useState(1), [durationMinutes, setDurationMinutes] = useState(0), [attemptPolicy, setAttemptPolicy] = useState<AttemptPolicy>("continuous"), [resultsRelease, setResultsRelease] = useState<ResultsRelease>("immediate");
   const [publish, setPublish] = useState(false);
+  // P4 — the optional type; picking one applies its suggested settings to the form (owner decision: «اختبار» → one attempt, results
+  // after the due date). The note says what changed; the teacher can change any of it in the later steps.
+  const [assignmentType, setAssignmentTypeState] = useState<AssignmentType | "">(""), [typeNote, setTypeNote] = useState("");
+  // P4 (owner request: link the type to library items) — where the type came from: the teacher's own choice always wins (also
+  // «بدون نوع»); a library item sets it only while the teacher has not chosen, and moving to the teacher's own content clears it.
+  const typeOrigin = useRef<"" | "teacher" | "library">(""), libraryType = useRef<AssignmentType | "">("");
+  function applyType(v: AssignmentType | "", why = "") {
+    setAssignmentTypeState(v);
+    const s = v ? TYPE_SUGGESTIONS[v] : undefined;
+    if (s) { setMaxAttempts(s.maxAttempts); setResultsRelease(s.resultsRelease); }
+    setTypeNote([why, s ? s.note : ""].filter(Boolean).join(" "));
+  }
+  function setAssignmentType(v: AssignmentType | "") { typeOrigin.current = "teacher"; applyType(v); }
+  function typeFromLibrary(v: AssignmentType | "") {
+    libraryType.current = v;
+    if (typeOrigin.current === "teacher") return;
+    if (v) { typeOrigin.current = "library"; applyType(v, libraryTypeNote(v)); }
+    else if (typeOrigin.current === "library") { typeOrigin.current = ""; applyType(""); }
+  }
+  function leaveLibraryType() { if (typeOrigin.current === "library") { typeOrigin.current = ""; applyType(""); } }
   const [latePolicy, setLatePolicy] = useState<LatePolicy | null>(null);   // D5 (item 10) — off by default
   const [savedExams, setSavedExams] = useState<SavedExam[]>([]), [examSource, setExamSource] = useState(current ? "current" : ""), [savedExam, setSavedExam] = useState<Exam | null>(null), [examLoading, setExamLoading] = useState(false);
   const [sourceMode, setSourceMode] = useState<SourceMode>("mine");
@@ -52,7 +74,7 @@ export function useAssignmentComposer({ api, current, active, onCopyLibraryExamT
     try { const r = await api<{ exams: SavedExam[] }>("/api/saved-exams"); setSavedExams(r.exams || []); } catch (e) { setError(e instanceof Error ? e.message : "تعذر تحميل الامتحانات المحفوظة."); }
   }
   async function chooseExam(value: string) {
-    setExamSource(value); setSavedExam(null); setError(""); setNotice("");
+    setExamSource(value); setSavedExam(null); setError(""); setNotice(""); leaveLibraryType();
     if (!value) { return; }
     if (value === "current") {
       if (current?.title) setTitle(current.title);
@@ -67,6 +89,7 @@ export function useAssignmentComposer({ api, current, active, onCopyLibraryExamT
   }
   async function switchSourceMode(mode: SourceMode) {
     setSourceMode(mode); setError(""); setNotice("");
+    if (mode === "library") { if (librarySelectedId && libraryType.current) typeFromLibrary(libraryType.current); } else leaveLibraryType();
     if (mode === "library" && !libraryCatalog.length && !libraryLoading) {
       setLibraryLoading(true);
       try { const r = await api<{ catalog: LibraryCatalogItem[] }>("/api/exam-library"); setLibraryCatalog(r.catalog || []); }
@@ -79,9 +102,10 @@ export function useAssignmentComposer({ api, current, active, onCopyLibraryExamT
     setLibrarySelectedId(it.libraryItemId); setLibraryExam(null); setError(""); setNotice("");
     setExamLoading(true);
     try {
-      const r = await api<{ item: { examSnapshot: Exam } }>("/api/exam-library/" + encodeURIComponent(it.libraryItemId));
+      const r = await api<{ item: { examSnapshot: Exam; activityType?: string } }>("/api/exam-library/" + encodeURIComponent(it.libraryItemId));
       setLibraryExam(r.item?.examSnapshot || null); setTitle(String(r.item?.examSnapshot?.title || it.title || "")); setNotice("✓ تم اختيار «" + it.title + "» من المكتبة الرسمية.");
-    } catch (e) { setLibrarySelectedId(""); setError(e instanceof Error ? e.message : "تعذر فتح عنصر المكتبة."); } finally { setExamLoading(false); }
+      typeFromLibrary(r.item?.examSnapshot ? libraryAssignmentType(r.item) : "");
+    } catch (e) { setLibrarySelectedId(""); typeFromLibrary(""); setError(e instanceof Error ? e.message : "تعذر فتح عنصر المكتبة."); } finally { setExamLoading(false); }
   }
   // Preview reuses the ONE faithful renderer (ExamPreview), whose toSafePreviewExam() deep-scrubs every grading secret from the
   // whole exam (sections / cover / parts / fields / options) — so previewing any item (including needs_review ones) is safe and never
@@ -110,7 +134,7 @@ export function useAssignmentComposer({ api, current, active, onCopyLibraryExamT
   const windowIssues = assignmentWindowIssues(openAt, dueAt);
 
   return {
-    fields: { classIds, setClassIds, toggleClass, setAllClasses, title, setTitle, instructions, setInstructions, openAt, setOpenAt, dueAt, setDueAt, maxAttempts, setMaxAttempts, durationMinutes, setDurationMinutes, attemptPolicy, setAttemptPolicy, resultsRelease, setResultsRelease, latePolicy, setLatePolicy, publish, setPublish },
+    fields: { classIds, setClassIds, toggleClass, setAllClasses, title, setTitle, instructions, setInstructions, openAt, setOpenAt, dueAt, setDueAt, maxAttempts, setMaxAttempts, durationMinutes, setDurationMinutes, attemptPolicy, setAttemptPolicy, resultsRelease, setResultsRelease, latePolicy, setLatePolicy, publish, setPublish, assignmentType, setAssignmentType, typeNote },
     source: { sourceMode, switchSourceMode, sources, sourceExam, sourceCount, current, hasCurrent: !!(current && examHasQuestions(current)), savedExams, examSource, chooseExam, examLoading, loadSavedExams },
     library: { libraryLoading, libraryFiltered, libraryCats, librarySearch, setLibrarySearch, libraryCategory, setLibraryCategory, librarySelectedId, chooseLibraryItem, openPreview, previewBusyId, copyLibraryItem: onCopyLibraryExamToBuilder ? copyLibraryItem : undefined, copyBusyId },
     preview, closePreview: () => setPreview(null),

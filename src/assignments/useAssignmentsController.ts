@@ -13,6 +13,7 @@ import { deviceGradeNotice, DeviceGradingError, gradeAllOnDevice, gradeStudentOn
 import { assignmentsApi, toLocalInput } from "./assignmentsApi";
 import { matchesMasterScope, normalizeQuery, gradebookRows, rowGrading, sortAnalysisQuestions, summarizeAnalysis, drillViewFor, type MasterScope } from "./assignmentsView";
 import { homeKpis, timeFilterCounts, assignmentsLabel, type ProgressState, type TimeFilter } from "./assignmentsHome";
+import { normalizeAssignmentType, type AssignmentType, type TypeFilter } from "./assignmentType";
 import { TeacherHttpError } from "../teacherFetch";
 import { studentsCount, type PageTab } from "./assignmentPage";
 import { copiesCount } from "./assignmentWizard";
@@ -81,6 +82,7 @@ export function useAssignmentsController({ token, classes, currentExam, onCopyLi
   // Phase 21G.2 — the home: every class by default (the teacher narrows it), a time filter, the server progress (null = not
   // loaded / unavailable: the figures that need it are shown as unknown, never as zero), and a minute clock for the time chips.
   // Assignments home P1 — progressState tells «still loading» from «failed»: a pending read is never reported as a failure.
+  const [typeFilter, setTypeFilter] = useState<TypeFilter>("");   // P4
   const [timeFilter, setTimeFilter] = useState<TimeFilter>("all"), [progress, setProgress] = useState<Map<string, AssignmentProgress> | null>(null), [progressState, setProgressState] = useState<ProgressState>("loading"), [now, setNow] = useState(() => Date.now());
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 60000); return () => clearInterval(t); }, []);
   const [filterClassId, setFilterClassId] = useState(""), [search, setSearch] = useState(""), [mode, setMode] = useState<WorkspaceMode>("list"), [attemptsFor, setAttemptsFor] = useState<Item | null>(null), [timingFor, setTimingFor] = useState<Item | null>(null);
@@ -186,7 +188,7 @@ export function useAssignmentsController({ token, classes, currentExam, onCopyLi
     // Tadris+ P6-C (owner decision D8) — a library item is assigned BY REFERENCE: the server builds the snapshot from its own frozen
     // copy (with the answer keys a preview-only teacher never receives); any other source sends the exam as before.
     const libraryOrSnapshot = composer.source.sourceMode === "library" && composer.library.librarySelectedId ? { libraryRef: { itemId: composer.library.librarySelectedId } } : { examSnapshot: sourceExam };
-    const body = (classId: string) => JSON.stringify({ action: "create", classId, title: f.title.trim(), instructions: f.instructions.trim(), openAt: f.openAt ? new Date(f.openAt).toISOString() : "", dueAt: f.dueAt ? new Date(f.dueAt).toISOString() : "", maxAttempts: f.maxAttempts, durationMinutes: f.durationMinutes, attemptPolicy: f.attemptPolicy, resultsRelease: f.resultsRelease, ...(f.latePolicy && f.dueAt ? { latePolicy: f.latePolicy } : {}), publish: f.publish, ...libraryOrSnapshot });
+    const body = (classId: string) => JSON.stringify({ action: "create", classId, title: f.title.trim(), instructions: f.instructions.trim(), openAt: f.openAt ? new Date(f.openAt).toISOString() : "", dueAt: f.dueAt ? new Date(f.dueAt).toISOString() : "", maxAttempts: f.maxAttempts, durationMinutes: f.durationMinutes, attemptPolicy: f.attemptPolicy, resultsRelease: f.resultsRelease, ...(f.assignmentType ? { assignmentType: f.assignmentType } : {}), ...(f.latePolicy && f.dueAt ? { latePolicy: f.latePolicy } : {}), publish: f.publish, ...libraryOrSnapshot });
     setBusy(true); setError(""); setNotice("");
     const created: Item[] = [], failed: { id: string; error: string }[] = [];
     try {
@@ -244,11 +246,13 @@ export function useAssignmentsController({ token, classes, currentExam, onCopyLi
   }
   async function saveMaxAttempts(item: Item, value: number) { await action(item, { action: "setMaxAttempts", maxAttempts: value }); setAttemptsFor(null); }
   // Phase 21G.0 — title / instructions edit: one authoritative request, the returned summary reconciles the row and the detail.
-  async function saveDetails(item: Item, title: string, instructions: string) {
+  // P4 — the type travels with them, sent only when the teacher changed it ("" removes it), so a title-only edit stays as before.
+  async function saveDetails(item: Item, title: string, instructions: string, assignmentType?: AssignmentType | "") {
     setBusy(true); setError(""); setNotice("");
+    const typeChanged = assignmentType !== undefined && assignmentType !== normalizeAssignmentType(item.assignmentType);
     try {
-      const r = await api<{ assignment: Item }>("/api/assignments", { method: "POST", body: JSON.stringify({ action: "updateDetails", assignmentId: item.assignmentId, title, instructions }) });
-      reconcileMutated(r.assignment); setDetailsFor(null); setNotice("✓ تم تحديث عنوان الواجب وتعليماته.");
+      const r = await api<{ assignment: Item }>("/api/assignments", { method: "POST", body: JSON.stringify({ action: "updateDetails", assignmentId: item.assignmentId, title, instructions, ...(typeChanged ? { assignmentType } : {}) }) });
+      reconcileMutated(r.assignment); setDetailsFor(null); setNotice("✓ تم تحديث بيانات الواجب.");
     } catch (e) { setError(e instanceof Error ? e.message : "تعذر تحديث بيانات الواجب."); } finally { setBusy(false); }
   }
   // Phase 5A — class-wide time & deadline update. One authoritative request; reconcile the returned summary into the list (and the
@@ -335,8 +339,8 @@ export function useAssignmentsController({ token, classes, currentExam, onCopyLi
       setError(""); setNotice("تعذر فتح الواجب المطلوب لأنه لم يعد متاحًا (ربما أُرشف أو حُذف). تُعرض قائمة الواجبات.");
       return;
     }
-    const scope: MasterScope = { classId: item.classId, showArchived: false, q: "", time: "all", now };
-    scopeRef.current = scope; setFilterClassId(item.classId); setShowArchived(false); setSearch(""); setTimeFilter("all");
+    const scope: MasterScope = { classId: item.classId, showArchived: false, q: "", time: "all", now, type: "" };
+    scopeRef.current = scope; setFilterClassId(item.classId); setShowArchived(false); setSearch(""); setTimeFilter("all"); setTypeFilter("");
     setError(""); setNotice("");
     void loadResults(item, null, d);
   }
@@ -367,10 +371,11 @@ export function useAssignmentsController({ token, classes, currentExam, onCopyLi
   function closeDetail() { clearDetail({ restoreFocus: true }); }
   // Master controls: apply the change, then enforce the invariant against the resulting scope. The composer is never closed here (its
   // target class is intentionally independent of the list filter).
-  function changeScope(patch: { filterClassId?: string; showArchived?: boolean; search?: string; timeFilter?: TimeFilter }) {
-    const next: MasterScope = { classId: patch.filterClassId !== undefined ? patch.filterClassId : effectiveFilter, showArchived: patch.showArchived !== undefined ? patch.showArchived : showArchived, q: normalizeQuery(patch.search !== undefined ? patch.search : search), time: patch.timeFilter !== undefined ? patch.timeFilter : timeFilter, now };
+  function changeScope(patch: { filterClassId?: string; showArchived?: boolean; search?: string; timeFilter?: TimeFilter; typeFilter?: TypeFilter }) {
+    const next: MasterScope = { classId: patch.filterClassId !== undefined ? patch.filterClassId : effectiveFilter, showArchived: patch.showArchived !== undefined ? patch.showArchived : showArchived, q: normalizeQuery(patch.search !== undefined ? patch.search : search), time: patch.timeFilter !== undefined ? patch.timeFilter : timeFilter, now, type: patch.typeFilter !== undefined ? patch.typeFilter : typeFilter };
     scopeRef.current = next;
     if (patch.timeFilter !== undefined) setTimeFilter(patch.timeFilter);
+    if (patch.typeFilter !== undefined) setTypeFilter(patch.typeFilter);
     if (patch.filterClassId !== undefined) setFilterClassId(patch.filterClassId);
     if (patch.showArchived !== undefined) setShowArchived(patch.showArchived);
     if (patch.search !== undefined) setSearch(patch.search);
@@ -600,10 +605,11 @@ export function useAssignmentsController({ token, classes, currentExam, onCopyLi
   // Review opens above the NON-MODAL detail; row-editor dialogs and the pending confirm never stay open beneath it.
   function openReview(s: StudentResult) { if (!s.latestResult) return; setDeadlineFor(null); setReopenFor(null); setExtendFor(null); setAttemptsFor(null); setPurgeFor(null); cancelPending(); setReview({ studentId: s.studentId, attemptNumber: s.latestResult.attemptNumber }); }
 
-  const masterScope: MasterScope = { classId: effectiveFilter, showArchived, q: normalizeQuery(search), time: timeFilter, now };
+  const masterScope: MasterScope = { classId: effectiveFilter, showArchived, q: normalizeQuery(search), time: timeFilter, now, type: typeFilter };
   useEffect(() => { scopeRef.current = masterScope; });
   const archivedCount = items.filter(x => matchesMasterScope(x, { classId: effectiveFilter, showArchived: true, q: "" })).length;
-  const scoped = items.filter(x => matchesMasterScope(x, { ...masterScope, q: "", time: "all" }));
+  // The home figures and the time chips describe the class scope: search, the time and the type filters narrow the list only.
+  const scoped = items.filter(x => matchesMasterScope(x, { ...masterScope, q: "", time: "all", type: "" }));
   const visible = items.filter(x => matchesMasterScope(x, masterScope));
   const sortedQuestions = useMemo(() => sortAnalysisQuestions(analysis, analysisSort), [analysis, analysisSort]);
   const analysisSummary = useMemo(() => summarizeAnalysis(analysis), [analysis]);
@@ -617,7 +623,7 @@ export function useAssignmentsController({ token, classes, currentExam, onCopyLi
 
   return {
     token, busy, loading, error, notice, mode, reportError: (message: string) => { setNotice(""); setError(message); },
-    toolbar: { active, effectiveFilter, showArchived, search, archivedCount, changeScope, openComposer, refresh, timeFilter, timeCounts: timeFilterCounts(scoped, now) },
+    toolbar: { active, effectiveFilter, showArchived, search, archivedCount, changeScope, openComposer, refresh, timeFilter, typeFilter, timeCounts: timeFilterCounts(scoped, now) },
     home: { kpis: homeKpis(scoped, progress, now), progress, progressState, retryProgress: () => void loadProgress(), now },
     list: { visible, hasAnyInScope: scoped.length > 0, selectedId: mode === "list" && resultsFor ? resultsFor.assignmentId : "", open: (item: Item, trigger: HTMLElement | null) => void loadResults(item, trigger),
       // Assignments home P2 — «صحّح (N)»: the SAME results read as «فتح», with the gradebook's own «بانتظار التصحيح» filter applied
@@ -641,7 +647,7 @@ export function useAssignmentsController({ token, classes, currentExam, onCopyLi
       bulkDeadline: { open: bulkDeadlineOpen, count: visibleResults.filter(s => selected.has(s.studentId)).length, value: bulkDeadlineValue, setValue: setBulkDeadlineValue, close: () => setBulkDeadlineOpen(false), save: () => void saveBulkDeadline() } },
     dialogs: {
       attemptsFor, closeAttempts: () => setAttemptsFor(null), saveMaxAttempts: (item: Item, value: number) => void saveMaxAttempts(item, value),
-      detailsFor, closeDetails: () => setDetailsFor(null), saveDetails: (item: Item, title: string, instructions: string) => void saveDetails(item, title, instructions),
+      detailsFor, closeDetails: () => setDetailsFor(null), saveDetails: (item: Item, title: string, instructions: string, assignmentType?: AssignmentType | "") => void saveDetails(item, title, instructions, assignmentType),
       timingFor, closeTiming: () => setTimingFor(null), saveTiming: (item: Item, dueAtIso: string, durationMinutes: number) => void saveTiming(item, dueAtIso, durationMinutes),
       deadlineStudent, deadlineValue, setDeadlineValue, closeDeadline: () => setDeadlineFor(null), saveDeadline: (s: StudentResult) => void saveDeadline(s), clearDeadline: (s: StudentResult) => void clearDeadline(s),
       reopenStudent, reopenValue, setReopenValue, closeReopen: () => setReopenFor(null), saveReopen: (s: StudentResult) => void saveReopen(s),
