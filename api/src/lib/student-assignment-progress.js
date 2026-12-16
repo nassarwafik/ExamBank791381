@@ -13,8 +13,9 @@
 //     missing    — due − submitted; `inLateWindow` of them can still be handed in (decision 3), the earliest until `lateUntil`;
 //     openNow    — counted, not handed in, not yet due (shown in the tooltip, never in the ratio).
 //   A shared student (P11-A) is not asked for what fell due before the owner added them to the class (`joinedAt`); nor is a home
-//   student moved into the class, from R5 on (decision 4: the move records `classJoinedAt`). A record without that date (created in
-//   the class, or moved before R5) is asked for every assignment of the class: an unknown date changes nothing, and nothing is migrated.
+//   student for what fell due before the later of their move into the class (R5, decision 4: `classJoinedAt`) and their account's
+//   creation (R6: a student created mid-year). A record with neither date is asked for every assignment of the class: an unknown date
+//   changes nothing, and nothing is migrated. Work handed in is counted whatever its date.
 //
 // PURE and read-only: it never reads storage, never writes, never sees a mark, and decides nothing about grading. FAIL CLOSED: an
 // assignment whose submission document could not be read is left out of every count and sets `incomplete` — a storage fault never
