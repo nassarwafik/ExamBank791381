@@ -2135,6 +2135,16 @@
       "page": "state-focus-primary",
       "viewport": "all",
       "reason": "Assignments home P2 (owner request 2026-12-16) — the focused «إنشاء واجب» is unchanged, but the assignments page under it now shows the grouped list, the «صحّح (N)» buttons and the KPI card links of the assignments home P2 change."
+    },
+    {
+      "page": "assignments",
+      "viewport": "all",
+      "reason": "Assignments home P3 (owner request 2026-12-16) — a selection bar («تحديد الكل (N)», then the count, «تذكير من لم يسلّم (N)», «أرشفة (N)» and «إلغاء التحديد») sits over the list and each row starts with its own checkbox, for a teacher who may schedule assignments; the toolbar gains the «القائمة / التقويم» switch (the list stays the default)."
+    },
+    {
+      "page": "state-focus-primary",
+      "viewport": "all",
+      "reason": "Assignments home P3 (owner request 2026-12-16) — the focused «إنشاء واجب» is unchanged, but the assignments page under it now shows the selection bar, the row checkboxes and the «القائمة / التقويم» switch of the assignments home P3 change."
     }
   ]
 }

@@ -91,6 +91,20 @@ export function groupAssignments(items: readonly Item[], progress: ReadonlyMap<s
   return GROUP_ORDER.filter(k => by.get(k)!.length > 0).map(k => ({ key: k, label: GROUP_LABELS[k], items: by.get(k)! }));
 }
 
+/**
+ * Assignments home P3 — whether «تذكير من لم يسلّم» is offered for an assignment: published, still accepting submissions (open,
+ * closing soon, or inside its late window), and — when the server's progress is known — someone has not submitted yet. The
+ * server still decides who is reminded (at most once a day per student, never one who submitted or is closed out).
+ */
+export function canRemind(x: Item, progress: ReadonlyMap<string, AssignmentProgress> | null | undefined, now: number): boolean {
+  if (x.status !== "published") return false;
+  const life = lifecycleOf(x, now);
+  const accepting = life.status === "open" || life.status === "closingSoon" || (life.status === "closed" && life.tone === "warn");
+  if (!accepting) return false;
+  const p = progress?.get(x.assignmentId);
+  return !p || p.notSubmitted > 0;
+}
+
 /** Assignments home P1 — the progress read's state: still loading, answered, or failed (null progress alone cannot tell). */
 export type ProgressState = "loading" | "ready" | "failed";
 
@@ -100,6 +114,7 @@ const countedNominative = (n: number, one: string, two: string, few: string, man
 export const questionsLabel = (n: number) => countedNominative(n, "سؤال واحد", "سؤالان", "أسئلة", "سؤالًا");
 export const marksLabel = (n: number) => countedNominative(n, "علامة واحدة", "علامتان", "علامات", "علامة");
 export const attemptsLabel = (n: number) => countedNominative(n, "محاولة واحدة", "محاولتان", "محاولات", "محاولة");
+export const assignmentsLabel = (n: number) => countedNominative(n, "واجب واحد", "واجبان", "واجبات", "واجبًا");
 export const minutesLabel = (n: number) => countedNominative(n, "دقيقة واحدة", "دقيقتان", "دقائق", "دقيقة");
 
 /**
