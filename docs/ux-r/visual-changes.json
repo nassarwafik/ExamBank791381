@@ -2107,6 +2107,26 @@
       "reason": "BC3 (owner request 2026-12-15) — the book's home page in the library card's design: the top becomes a toned hero (the book's colour, a dotted band, a large round topic cover, the number of sections as a tag, a toned «بدء القراءة», the details as tiles) and the sections list takes the book's colour (a toned edge, toned numbers and «فتح القسم»); the page is taller. The sections, «قراءة صفوفي» and everything else keep their content and place."
     },
     {
+      "page": "assignments",
+      "viewport": "all",
+      "reason": "Assignments home P1 (owner request 2026-12-16) — the assignments home: «إنشاء واجب» and the more-actions menu move from the end of the filter toolbar to a head row above the KPI strip; each row shows ONE lifecycle badge (مفتوح / مغلق / مسودة / مجدول …) instead of «منشور» beside the time chip, whose text no longer repeats the badge; the row details use Arabic counted nouns («سؤالان»، «3 محاولات») and the date has no seconds. The KPI cards say «جارٍ التحميل» while the progress read is pending."
+    },
+    {
+      "page": "state-focus-primary",
+      "viewport": "all",
+      "reason": "Assignments home P1 (owner request 2026-12-16) — the first primary button on the assignments page is now «إنشاء واجب» in the new head row above the KPI strip, so the focused button and the page under it move with the assignments home change."
+    },
+    {
+      "page": "review-workspace",
+      "viewport": "all",
+      "reason": "Assignments home P1 (owner request 2026-12-16) — the assignment page behind the review dialog keeps the new head row («إنشاء واجب» and the more-actions menu) above the toolbar, so the page is 12 px taller; the review dialog itself is unchanged."
+    },
+    {
+      "page": "review-pending",
+      "viewport": "all",
+      "reason": "Assignments home P1 (owner request 2026-12-16) — the assignment page behind the review dialog (pending filter) keeps the new head row («إنشاء واجب» and the more-actions menu) above the toolbar, so the page is 12 px taller; the review dialog itself is unchanged."
+    },
+    {
       "page": "students",
       "viewport": "all",
       "reason": "Roster polish R1 (owner request 2026-12-16) — the selected class's student table: one name column (the first name in bold, then the family name; its header sorts by «الاسم» or «العائلة») replaces the two name columns; identity numbers are masked («••••000») with «إظهار أرقام الهوية» in the toolbar; each letter avatar has its own colour; the person-icon details button is gone (the name opens the details). The page height and everything outside the table and its toolbar are unchanged."
