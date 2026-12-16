@@ -7,7 +7,7 @@ import Dialog from "../ui/Dialog";
 import { IconUpload, IconEyeOff, IconEdit, IconArchive, IconRestore, IconTrash, IconHistory } from "../icons";
 import ProgressBar from "../ui/ProgressBar";
 import { STATUS_LABEL, type AssignmentProgress, type Item } from "./types";
-import { timeLabel } from "./assignmentsHome";
+import { lifecycleOf, questionsLabel, marksLabel, attemptsLabel, minutesLabel, shortDate } from "./assignmentsHome";
 import { SAVE_LABELS } from "../teacher/saveLabels";
 import { useCan } from "../shell/teacherAccessContext";
 import { ASSIGNMENT_ACTION_CAPS, ASSIGNMENT_CREATE_CAPS } from "./assignmentCaps";
@@ -97,13 +97,17 @@ export default function AssignmentList(p: AssignmentListProps) {
         {p.items.map(item => {
           const selected = item.assignmentId === p.selectedId;
           const archived = item.status === "archived";
+          // Assignments home P1 — ONE lifecycle badge (مسودة / مجدول / مفتوح / يُغلق قريبًا / مغلق / تسليم متأخر / مؤرشف), counted
+          // Arabic wording and a date without seconds. Without the home clock the row keeps the stored status and the full date.
+          const life = p.now !== undefined ? lifecycleOf(item, p.now) : null;
+          const date = (v: string) => (p.now !== undefined ? shortDate(v, p.now) : p.fmt(v));
           return (
             <li key={item.assignmentId} className={"assignment-row eb-assign-row" + (selected ? " selected" : "") + (archived ? " archived" : "")}>
               <div className="eb-assign-row-main">
-                <div className="eb-assign-row-title"><strong>{item.title}</strong><StatusBadge tone={item.status === "published" ? "success" : item.status === "archived" ? "neutral" : "warn"} className={"assignment-status " + item.status}>{STATUS_LABEL[item.status]}</StatusBadge></div>
-                <span className="eb-assign-row-meta">{item.className}{item.className ? " · " : ""}{item.questionCount} سؤال · {item.totalMarks} علامة · {item.maxAttempts || 1} محاولة · {item.durationMinutes ? item.durationMinutes + " دقيقة" : "بدون مؤقت"}{item.attemptPolicy && item.attemptPolicy !== "continuous" ? " · " + attemptPolicyLabel(item.attemptPolicy) : ""}</span>
-                <small className="eb-assign-row-due">التسليم: {p.fmt(item.dueAt)}{archived && item.archivedAt ? " · أُرشف: " + p.fmt(item.archivedAt) : ""}</small>
-                {p.now !== undefined && <RowProgress item={item} progress={p.progress?.get(item.assignmentId) || null} known={p.progress !== null && p.progress !== undefined} now={p.now} />}
+                <div className="eb-assign-row-title"><strong>{item.title}</strong><StatusBadge tone={life ? life.tone : item.status === "published" ? "success" : item.status === "archived" ? "neutral" : "warn"} className={"assignment-status " + item.status}>{life ? life.badge : STATUS_LABEL[item.status]}</StatusBadge></div>
+                <span className="eb-assign-row-meta">{item.className}{item.className ? " · " : ""}{questionsLabel(item.questionCount)} · {marksLabel(item.totalMarks)} · {attemptsLabel(item.maxAttempts || 1)} · {item.durationMinutes ? minutesLabel(item.durationMinutes) : "بدون مؤقت"}{item.attemptPolicy && item.attemptPolicy !== "continuous" ? " · " + attemptPolicyLabel(item.attemptPolicy) : ""}</span>
+                <small className="eb-assign-row-due">التسليم: {date(item.dueAt)}{archived && item.archivedAt ? " · أُرشف: " + date(item.archivedAt) : ""}</small>
+                {life && <RowProgress life={life} progress={p.progress?.get(item.assignmentId) || null} />}
               </div>
               <div className="eb-assign-row-actions">
                 <button type="button" className="eb-button is-small" aria-pressed={selected} onClick={e => p.onOpen(item, e.currentTarget)} disabled={p.busy}>فتح</button>
@@ -119,24 +123,23 @@ export default function AssignmentList(p: AssignmentListProps) {
 }
 
 /**
- * Phase 21G.2 — a row's time status and progress: the time chip (published only; a draft / archived row's badge already says it),
+ * Phase 21G.2 — a row's time detail and progress: the time chip (published only; a draft / archived row's badge already says it),
  * «بانتظار التصحيح» / «يحاولون الآن» counts when there are any, and the submission bar (submitted of the class's students). Every
- * figure is the server's (GET /api/assignment-progress, the gradebook's own rules); when progress is unavailable nothing is guessed.
+ * figure is the server's (GET /api/assignment-progress, the gradebook's own rules); when progress is unavailable nothing is guessed
+ * and nothing is repeated on the row (assignments home P1: the page says it ONCE, with a retry).
  */
-function RowProgress({ item, progress: g, known, now }: { item: Item; progress: AssignmentProgress | null; known: boolean; now: number }) {
-  const t = timeLabel(item, now);
-  if (!t) return null;
+function RowProgress({ life, progress: g }: { life: ReturnType<typeof lifecycleOf>; progress: AssignmentProgress | null }) {
+  if (!life.detail) return null;
   return (
     <div className="eb-assign-row-progress">
       <div className="eb-assign-row-chips">
-        <span className={"eb-time-chip tone-" + t.tone} data-time={t.status}>{t.label}</span>
+        <span className={"eb-time-chip tone-" + life.detailTone} data-time={life.status}>{life.detail}</span>
         {g && g.pendingReview > 0 && <span className="eb-count-chip tone-attention">بانتظار التصحيح: {g.pendingReview}</span>}
         {g && g.active > 0 && <span className="eb-count-chip tone-info">يحاولون الآن: {g.active}</span>}
       </div>
-      {g ? (g.expected > 0
+      {g && (g.expected > 0
         ? <ProgressBar value={g.submitted / g.expected * 100} label={"سلّم " + g.submitted + " من " + g.expected} size="sm" tone={g.submitted === g.expected ? "success" : "primary"} />
-        : <small className="eb-muted">لا يوجد طلاب في هذا الصف بعد.</small>)
-        : known ? null : <small className="eb-muted">تقدم التسليم غير متاح حاليًا.</small>}
+        : <small className="eb-muted">لا يوجد طلاب في هذا الصف بعد.</small>)}
     </div>
   );
 }

@@ -12,7 +12,7 @@ import { bulkRetryNotice } from "./codingRecovery";
 import { deviceGradeNotice, DeviceGradingError, gradeAllOnDevice, gradeStudentOnDevice, type DeviceGradeProgress, type DeviceGradeSummary } from "../coding/deviceGrading";
 import { assignmentsApi, toLocalInput } from "./assignmentsApi";
 import { matchesMasterScope, normalizeQuery, gradebookRows, rowGrading, sortAnalysisQuestions, summarizeAnalysis, drillViewFor, type MasterScope } from "./assignmentsView";
-import { homeKpis, timeFilterCounts, type TimeFilter } from "./assignmentsHome";
+import { homeKpis, timeFilterCounts, type ProgressState, type TimeFilter } from "./assignmentsHome";
 import { studentsCount, type PageTab } from "./assignmentPage";
 import { copiesCount } from "./assignmentWizard";
 import { useAssignmentComposer } from "./useAssignmentComposer";
@@ -79,7 +79,8 @@ export function useAssignmentsController({ token, classes, currentExam, onCopyLi
   // UX-5 workspace state: list filter (separate from the composer's target class), search, mode, explicit attempts / timing editors.
   // Phase 21G.2 — the home: every class by default (the teacher narrows it), a time filter, the server progress (null = not
   // loaded / unavailable: the figures that need it are shown as unknown, never as zero), and a minute clock for the time chips.
-  const [timeFilter, setTimeFilter] = useState<TimeFilter>("all"), [progress, setProgress] = useState<Map<string, AssignmentProgress> | null>(null), [now, setNow] = useState(() => Date.now());
+  // Assignments home P1 — progressState tells «still loading» from «failed»: a pending read is never reported as a failure.
+  const [timeFilter, setTimeFilter] = useState<TimeFilter>("all"), [progress, setProgress] = useState<Map<string, AssignmentProgress> | null>(null), [progressState, setProgressState] = useState<ProgressState>("loading"), [now, setNow] = useState(() => Date.now());
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 60000); return () => clearInterval(t); }, []);
   const [filterClassId, setFilterClassId] = useState(""), [search, setSearch] = useState(""), [mode, setMode] = useState<WorkspaceMode>("list"), [attemptsFor, setAttemptsFor] = useState<Item | null>(null), [timingFor, setTimingFor] = useState<Item | null>(null);
   const openerFocusPending = useRef<HTMLElement | null>(null);
@@ -114,7 +115,15 @@ export function useAssignmentsController({ token, classes, currentExam, onCopyLi
 
   async function load() { setLoading(true); try { const r = await api<{ assignments: Item[] }>("/api/assignments"); setItems(r.assignments || []); setListReady(true); setNow(Date.now()); } catch (e) { setError(e instanceof Error ? e.message : "تعذر تحميل الواجبات."); } finally { setLoading(false); } }
   // Phase 21G.2 — progress is secondary: a failed read leaves the list working and the progress figures «غير متاح».
-  async function loadProgress() { try { const r = await api<{ progress: AssignmentProgress[] }>("/api/assignment-progress"); setProgress(new Map((Array.isArray(r.progress) ? r.progress : []).map(p => [p.assignmentId, p]))); } catch { setProgress(null); } }
+  // A re-read keeps the figures already shown until it answers; only the newest read may apply (an older one that resolves later is
+  // dropped), so a retry can never be overwritten by the failure it replaced.
+  const progressSeq = useRef(0);
+  async function loadProgress() {
+    const seq = ++progressSeq.current;
+    setProgressState(s => (s === "ready" ? "ready" : "loading"));
+    try { const r = await api<{ progress: AssignmentProgress[] }>("/api/assignment-progress"); if (seq !== progressSeq.current) return; setProgress(new Map((Array.isArray(r.progress) ? r.progress : []).map(p => [p.assignmentId, p]))); setProgressState("ready"); }
+    catch { if (seq !== progressSeq.current) return; setProgress(null); setProgressState("failed"); }
+  }
   useEffect(() => { void load(); void loadProgress(); void composer.source.loadSavedExams(); }, []);
   function refresh() { void load(); void loadProgress(); void composer.source.loadSavedExams(); }
 
@@ -544,7 +553,7 @@ export function useAssignmentsController({ token, classes, currentExam, onCopyLi
   return {
     token, busy, loading, error, notice, mode, reportError: (message: string) => { setNotice(""); setError(message); },
     toolbar: { active, effectiveFilter, showArchived, search, archivedCount, changeScope, openComposer, refresh, timeFilter, timeCounts: timeFilterCounts(scoped, now) },
-    home: { kpis: homeKpis(scoped, progress, now), progress, now },
+    home: { kpis: homeKpis(scoped, progress, now), progress, progressState, retryProgress: () => void loadProgress(), now },
     list: { visible, hasAnyInScope: scoped.length > 0, selectedId: mode === "list" && resultsFor ? resultsFor.assignmentId : "", open: (item: Item, trigger: HTMLElement | null) => void loadResults(item, trigger), publish: (item: Item) => void action(item, { action: "setStatus", status: "published" }), unpublish: (item: Item) => void action(item, { action: "setStatus", status: "draft" }), editAttempts: setAttemptsFor, editTiming: setTimingFor, editDetails: setDetailsFor, archive: (item: Item) => void archiveItem(item), restore: (item: Item) => void restoreItem(item), purge: (item: Item) => void openPurge(item), setLatePolicy: (item: Item, value: LatePolicy | null) => void setLatePolicy(item, value), setResultsRelease: (item: Item, mode: ResultsRelease) => void setResultsRelease(item, mode), setSolutionReplays: (item: Item, on: boolean) => void setSolutionReplays(item, on), releaseResults: (item: Item, released: boolean) => void releaseResults(item, released) },
     composer: { ...composer, close: closeComposer, create: () => void create(), canCreate, lessonTarget },
     detail: { item: resultsFor, stats, close: closeDetail, analysis, analysisBusy, analysisSort, setAnalysisSort, tab: pageTab, selectTab: selectPageTab, sortedQuestions, analysisSummary, reload: () => void loadResults(resultsFor) },

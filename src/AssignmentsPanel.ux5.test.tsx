@@ -116,14 +116,15 @@ describe("UX-5 workspace — toolbar, filter, search, archive switch, requests",
     expect((within(toolbar).getByLabelText("الصف") as HTMLSelectElement).value).toBe("");                 // Phase 21G.2 — scope defaults to every class
     expect(within(toolbar).getByRole("button", { name: "الواجبات الحالية" }).getAttribute("aria-pressed")).toBe("true");
     expect(within(toolbar).getByLabelText("بحث")).toBeTruthy();
-    expect(within(toolbar).getByRole("button", { name: "إنشاء واجب" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "إنشاء واجب" })).toBeTruthy();                       // assignments home P1: in the page head, above the KPIs
     expect(screen.queryByRole("tablist")).toBeNull();
     expect(screen.queryByRole("heading", { level: 1 })).toBeNull();
     expect(document.body.textContent).not.toMatch(/الواجبات، التصحيح وسجل العلامات|Phase 2\.0E|Assignments · /);
     expect(rowTitles()).toEqual(["اختبار الكسور", "واجب الجبر", "اختبار الهندسة"]);   // 21G.2: every class by default
-    expect(within(rowOf("اختبار الكسور")).getByText("منشور")).toBeTruthy(); expect(within(rowOf("واجب الجبر")).getByText("مسودة")).toBeTruthy();
-    expect(rowOf("اختبار الكسور").textContent).toContain("5 سؤال · 100 علامة · 3 محاولة · 90 دقيقة");
-    fireEvent.click(within(toolbar).getByRole("button", { name: "المزيد من إجراءات الواجبات" }));
+    // Assignments home P1 — ONE lifecycle badge (a published assignment past its due date reads «مغلق», not «منشور») and counted Arabic.
+    expect(within(rowOf("اختبار الكسور")).getByText("مغلق")).toBeTruthy(); expect(within(rowOf("واجب الجبر")).getByText("مسودة")).toBeTruthy();
+    expect(rowOf("اختبار الكسور").textContent).toContain("5 أسئلة · 100 علامة · 3 محاولات · 90 دقيقة");
+    fireEvent.click(screen.getByRole("button", { name: "المزيد من إجراءات الواجبات" }));
     fireEvent.click(within(await screen.findByRole("group", { name: "المزيد من إجراءات الواجبات" })).getByRole("button", { name: "تحديث" }));
     await waitFor(() => expect(gets("/api/assignments")).toHaveLength(2));
     expect(gets("/api/saved-exams")).toHaveLength(2);
@@ -267,7 +268,8 @@ describe("UX-5 list actions — exact bodies, explicit attempts save, confirm ga
     await mount();
     await assignmentAction("واجب الجبر", "نشر");
     await waitFor(() => expect(posts("/api/assignments")).toEqual([{ assignmentId: "a2", action: "setStatus", status: "published" }]));
-    await waitFor(() => expect(within(rowOf("واجب الجبر")).getByText("منشور")).toBeTruthy());
+    await waitFor(() => expect(within(rowOf("واجب الجبر")).getByText("مغلق")).toBeTruthy());           // P1: published, past its due date
+    expect(within(rowOf("واجب الجبر")).queryByText("مسودة")).toBeNull();
     await assignmentAction("اختبار الكسور", "إيقاف النشر");
     await waitFor(() => expect(posts("/api/assignments").at(-1)).toEqual({ assignmentId: "a1", action: "setStatus", status: "draft" }));
     await assignmentAction("اختبار الكسور", "تعديل عدد المحاولات");
@@ -282,7 +284,7 @@ describe("UX-5 list actions — exact bodies, explicit attempts save, confirm ga
     fireEvent.click(within(d).getByRole("button", { name: "حفظ التغييرات" }));
     await waitFor(() => expect(posts("/api/assignments").filter(b => b.action === "setMaxAttempts")).toEqual([{ assignmentId: "a1", action: "setMaxAttempts", maxAttempts: 5 }]));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
-    expect(rowOf("اختبار الكسور").textContent).toContain("5 محاولة");
+    expect(rowOf("اختبار الكسور").textContent).toContain("5 محاولات");   // P1: counted Arabic
   });
   it("archive: deleteImpact → confirm (exact text) → archive; cancel sends nothing; active attempts add confirmActiveAttempts:true", async () => {
     await mount();

@@ -54,7 +54,8 @@ describe("21G.2 assignments home", () => {
     expect(kpi("يحاولون الآن").value).toBe("2");
     expect(kpi("نسبة التسليم")).toEqual({ value: "50%", hint: "10 من 20 في الواجبات المفتوحة" });
     const open = rowOf("واجب مفتوح");
-    expect(within(open).getByText("مفتوح · يُغلق خلال 5 أيام")).toBeTruthy();
+    expect(within(open).getByText("مفتوح")).toBeTruthy();                                    // P1: the badge says «مفتوح», the chip the time
+    expect(within(open).getByText("يُغلق خلال 5 أيام")).toBeTruthy();
     expect(within(open).getByText("بانتظار التصحيح: 1")).toBeTruthy();
     expect(within(open).getByText("يحاولون الآن: 2")).toBeTruthy();
     expect(within(open).getByRole("progressbar", { name: "سلّم 4 من 10" }).getAttribute("aria-valuenow")).toBe("40");
@@ -86,10 +87,13 @@ describe("21G.2 assignments home", () => {
   it("an unavailable progress read is shown as unknown, never as zero, and the list keeps working", async () => {
     progressFails = true;
     await mount();
-    await waitFor(() => expect(kpi("بانتظار التصحيح")).toEqual({ value: "—", hint: "تعذر تحميل التقدم" }));
+    await waitFor(() => expect(kpi("بانتظار التصحيح")).toEqual({ value: "—", hint: "غير متاح الآن" }));
     expect(kpi("نسبة التسليم").value).toBe("—");
     expect(kpi("مفتوحة الآن").value).toBe("2");                                              // needs no progress
-    expect(within(rowOf("واجب مفتوح")).getByText("تقدم التسليم غير متاح حاليًا.")).toBeTruthy();
+    // Assignments home P1 — the failure is said ONCE (a polite status with a retry), not on every row.
+    expect(screen.getByRole("status", { name: "إحصاءات التسليم" })).toBeTruthy();
+    expect(within(rowOf("واجب مفتوح")).queryByRole("progressbar")).toBeNull();
+    expect(rowOf("واجب مفتوح").textContent).not.toContain("غير متاح");
     expect(screen.queryByRole("alert")).toBeNull();
   });
 

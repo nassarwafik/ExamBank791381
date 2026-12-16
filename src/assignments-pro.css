@@ -15,6 +15,9 @@
 .eb-assign-search{ flex:1 1 220px; }
 .eb-assign-search input{ width:100%; min-width:0; }
 .eb-assign-actions{ display:flex; flex-wrap:wrap; gap:var(--eb-space-2); }
+/* Assignments home P1 — the page's main action in its head (end side, above the KPI strip), and the ONE progress notice. */
+.eb-assign-head{ display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:var(--eb-space-2); }
+.eb-assign-progress-notice{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--eb-space-2) var(--eb-space-3); }
 
 /* ---------- Layout: list + detail / composer ---------- */
 .eb-assign-layout{ display:grid; grid-template-columns:minmax(0,1fr); gap:var(--eb-space-4); align-items:start; }
@@ -141,7 +144,7 @@
   /* UX-8a — phone touch targets (≥ 44 px); desktop density unchanged */
   .gradebook-chip,.library-cat-chip{ min-height:44px; }
   .eb-assign-toolbar,.eb-assign-filters{ flex-direction:column; align-items:stretch; }
-  .eb-assign-actions .eb-button{ flex:1 1 auto; }
+  .eb-assign-actions .eb-button,.eb-assign-head > .eb-button{ flex:1 1 auto; }
   .eb-form-grid-2{ grid-template-columns:minmax(0,1fr); }
   .eb-form-grid-2 .eb-span-2{ grid-column:auto; }
   .eb-assign-stats .eb-stat-grid.is-primary,.eb-stat-grid.is-secondary{ grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -152,7 +155,7 @@
   .eb-assign-row,.gradebook-chip,.library-cat-chip,.library-item{ transition:none; }
 }
 @media print{
-  .eb-assign-toolbar,.eb-assign-row-actions,.eb-assign-detail-actions,.eb-gradebook-controls,.eb-col-actions,.eb-assign-composer{ display:none !important; }
+  .eb-assign-toolbar,.eb-assign-head,.eb-assign-progress-notice,.eb-assign-row-actions,.eb-assign-detail-actions,.eb-gradebook-controls,.eb-col-actions,.eb-assign-composer{ display:none !important; }
   .eb-assign-layout.has-detail{ grid-template-columns:minmax(0,1fr); }
 }
 
