@@ -41,7 +41,8 @@ const MAX_TITLE=200,MAX_INSTRUCTIONS=5000;
 // Phase 21G.2 — bump SUMMARY_VERSION whenever summary() changes shape: every cached summary is then recomputed once.
 const {solutionReplayCount}=require("../lib/solution-replays");   // SIM-2
 const {examActivityContext}=require("../lib/shared-finalization/assessmentActivityPolicy");   // SIM-2
-const SUMMARY_VERSION=4;   // 2: + resultsRelease / resultsReleasedAt (21G.5); 3: + latePolicy (D5); 4: + showSolutionReplays / solutionReplayCount (SIM-2)
+const SUMMARY_VERSION=5;   // 2: + resultsRelease / resultsReleasedAt (21G.5); 3: + latePolicy (D5); 4: + showSolutionReplays / solutionReplayCount (SIM-2); 5: + assignmentType (P4)
+const {assignmentTypeOf,parseAssignmentTypeInput}=require("../lib/assignment-type");   // P4 — the optional assignment type (a label)
 const {loadAssignmentSummaries}=require("../lib/assignment-summary-cache");
 // Read-only impact of deleting/archiving an assignment (Roadmap #7). submissionDocuments is the count of
 // stored submission blobs (authoritative for purge-blocking); the rest are derived from the parsed docs.
@@ -70,7 +71,7 @@ function parseDurationMinutes(v){
  if(n<1||n>1440)return {ok:false};
  return {ok:true,value:n};
 }
-function summary(a){return {assignmentId:a.assignmentId,classId:a.classId,className:a.className,title:a.title,instructions:a.instructions,status:a.status,openAt:a.openAt||"",dueAt:a.dueAt||"",sourceExamId:a.sourceExamId||"",sourceExamTitle:a.sourceExamTitle||"",questionCount:Number(a.questionCount||0),totalMarks:Number(a.totalMarks||0),maxAttempts:Math.max(1,Number(a.maxAttempts||1)),durationMinutes:Number(a.durationMinutes||0),attemptModelVersion:Number(a.attemptModelVersion||0),attemptPolicy:attemptPolicyOf(a),resultsRelease:releaseMode(a),resultsReleasedAt:String(a.resultsReleasedAt||""),latePolicy:latePolicyOf(a),showSolutionReplays:a.showSolutionReplays===true,solutionReplayCount:solutionReplayCount(a.examSnapshot),...(a.source&&typeof a.source==="object"?{source:a.source}:{}),archivedAt:String(a.archivedAt||""),archivedBy:String(a.archivedBy||""),archivedFromStatus:String(a.archivedFromStatus||""),archiveReason:String(a.archiveReason||""),createdAt:a.createdAt||"",updatedAt:a.updatedAt||""}}
+function summary(a){return {assignmentId:a.assignmentId,classId:a.classId,className:a.className,title:a.title,instructions:a.instructions,status:a.status,openAt:a.openAt||"",dueAt:a.dueAt||"",sourceExamId:a.sourceExamId||"",sourceExamTitle:a.sourceExamTitle||"",questionCount:Number(a.questionCount||0),totalMarks:Number(a.totalMarks||0),maxAttempts:Math.max(1,Number(a.maxAttempts||1)),durationMinutes:Number(a.durationMinutes||0),attemptModelVersion:Number(a.attemptModelVersion||0),attemptPolicy:attemptPolicyOf(a),resultsRelease:releaseMode(a),resultsReleasedAt:String(a.resultsReleasedAt||""),latePolicy:latePolicyOf(a),assignmentType:assignmentTypeOf(a),showSolutionReplays:a.showSolutionReplays===true,solutionReplayCount:solutionReplayCount(a.examSnapshot),...(a.source&&typeof a.source==="object"?{source:a.source}:{}),archivedAt:String(a.archivedAt||""),archivedBy:String(a.archivedBy||""),archivedFromStatus:String(a.archivedFromStatus||""),archiveReason:String(a.archiveReason||""),createdAt:a.createdAt||"",updatedAt:a.updatedAt||""}}
 // `deps` is an optional dependency-injection seam for unit tests (production passes nothing, so the
 // real implementations are used). It does not change runtime behavior.
 async function handler(request,deps={},obs=null){
@@ -162,6 +163,9 @@ async function handler(request,deps={},obs=null){
    const late=parseLatePolicyInput(b.latePolicy);
    if(!late.ok)return {status:400,jsonBody:{ok:false,error:late.error}};
    if(late.value&&!String(b.dueAt||"").trim())return {status:400,jsonBody:{ok:false,error:"التسليم المتأخر يحتاج إلى موعد تسليم."}};
+   // P4 — the optional type (a label only). Omitted → none; anything that is not one of the four values is REJECTED.
+   const type=parseAssignmentTypeInput(b.assignmentType);
+   if(!type.ok)return {status:400,jsonBody:{ok:false,error:type.error}};
    const classroom=await dl(c,CLASS_PREFIX+classId+".json");if(!classroom||!canAccessDocument(classroom,tenant)||normalizeClassStatus(classroom)==="archived")return {status:400,jsonBody:{ok:false,error:"الصف غير موجود أو مؤرشف."}};
    const openAt=iso(b.openAt),dueAt=iso(b.dueAt);if(openAt&&dueAt&&new Date(dueAt)<new Date(openAt))return {status:400,jsonBody:{ok:false,error:"موعد التسليم يجب أن يكون بعد موعد الفتح."}};
    const now=new Date().toISOString(),assignmentId=crypto.randomUUID(),maxAttempts=Math.min(10,Math.max(1,Number(b.maxAttempts||1)));
@@ -172,7 +176,7 @@ async function handler(request,deps={},obs=null){
    // Phase 7A: strict / pausable attempts need the per-attempt epoch → attemptModelVersion 3. A continuous assignment
    // stays on model 2, i.e. EXACTLY the pre-7A lifecycle. The policy is persisted on the document and never changed
    // afterwards (there is no edit action — historical assignments keep theirs).
-   const a={schemaVersion:2,attemptModelVersion:attemptPolicy==="continuous"?2:3,attemptPolicy,resultsRelease,...(activityContext?{activityContext}:{}),...(late.value?{latePolicy:late.value}:{}),assignmentId,classId,className:String(classroom.name||""),title,instructions,status:b.publish===true?"published":"draft",...(b.publish===true?{publishedAt:now}:{}),openAt,dueAt,maxAttempts,durationMinutes:dur.value,sourceExamId:String(exam.examId||""),sourceExamTitle:String(exam.title||title),questionCount:stats.questionCount,totalMarks:stats.totalMarks,examSnapshot:exam,...(source?{source}:{}),createdBy:String(auth.user?.sub||"teacher"),createdAt:now,updatedAt:now};
+   const a={schemaVersion:2,attemptModelVersion:attemptPolicy==="continuous"?2:3,attemptPolicy,resultsRelease,...(activityContext?{activityContext}:{}),...(late.value?{latePolicy:late.value}:{}),...(type.value?{assignmentType:type.value}:{}),assignmentId,classId,className:String(classroom.name||""),title,instructions,status:b.publish===true?"published":"draft",...(b.publish===true?{publishedAt:now}:{}),openAt,dueAt,maxAttempts,durationMinutes:dur.value,sourceExamId:String(exam.examId||""),sourceExamTitle:String(exam.title||title),questionCount:stats.questionCount,totalMarks:stats.totalMarks,examSnapshot:exam,...(source?{source}:{}),createdBy:String(auth.user?.sub||"teacher"),createdAt:now,updatedAt:now};
    // Phase 12E-B — STRICT: the published pointer exists BEFORE the published document does. If the index cannot be
    // updated the assignment is NOT created (retryable); a later failure of the upload below only leaves a harmless
    // stale pointer (readers ignore a missing document). A draft is never indexed.
@@ -255,20 +259,25 @@ async function handler(request,deps={},obs=null){
   // default duration affects only FUTURE attempts: an already-started attempt keeps its stored
   // startedAt/endsAt/extendedEndsAt (timerState never recomputes a live attempt from the new duration). ──
   // Phase 21G.0 — edit the title and instructions at any time (also after students started): they are presentation, never
-  // grading. The questions, marks, policy, attempts and submissions are untouched; an archived assignment is read-only.
+  // grading. P4: the optional assignment type travels with them (also a label). The questions, marks, policy, attempts and submissions are untouched; an archived assignment is read-only.
   if(action==="updatedetails"){
    const id=String(b.assignmentId||"");if(!id)return {status:400,jsonBody:{ok:false,error:"assignmentId is required."}};
    const title=typeof b.title==="string"?b.title.trim():"",instructions=typeof b.instructions==="string"?b.instructions.trim():null;
    if(!title)return {status:400,jsonBody:{ok:false,error:"عنوان الواجب مطلوب."}};
    if(title.length>MAX_TITLE)return {status:400,jsonBody:{ok:false,error:"عنوان الواجب أطول من "+MAX_TITLE+" حرفًا."}};
    if(instructions!==null&&instructions.length>MAX_INSTRUCTIONS)return {status:400,jsonBody:{ok:false,error:"التعليمات أطول من "+MAX_INSTRUCTIONS+" حرف."}};
+   // P4 — the type is a label, editable at any time like the title. A request WITHOUT the key leaves it as it is (an older
+   // client); "" / null removes it; anything that is not one of the four values is REJECTED.
+   const typeGiven=Object.prototype.hasOwnProperty.call(b,"assignmentType"),type=typeGiven?parseAssignmentTypeInput(b.assignmentType):{ok:true,value:""};
+   if(!type.ok)return {status:400,jsonBody:{ok:false,error:type.error}};
    let previous=null,updated=null;
    try{
     updated=await mut(c,PREFIX+id+".json",current=>{
      if(!current){const err=new Error("الواجب غير موجود.");err.httpStatus=404;throw err}
      if(normalizeAssignmentStatus(current)==="archived"){const err=new Error("الواجب مؤرشف. استعده أولًا قبل تعديل بياناته.");err.httpStatus=409;throw err}
-     previous={title:String(current.title||""),instructions:String(current.instructions||"")};
+     previous={title:String(current.title||""),instructions:String(current.instructions||""),assignmentType:assignmentTypeOf(current)};
      current.title=title;if(instructions!==null)current.instructions=instructions;
+     if(typeGiven){if(type.value)current.assignmentType=type.value;else delete current.assignmentType}
      current.updatedAt=new Date().toISOString();
      return current;   // examSnapshot / status / timing / attempts / submissions intentionally untouched
     });
@@ -277,7 +286,7 @@ async function handler(request,deps={},obs=null){
     if(e?.httpStatus)return {status:e.httpStatus,jsonBody:{ok:false,error:e.message}};
     throw e;
    }
-   await rec(c,{actor:auth.user?.sub,action:"assignment.updateDetails",targetType:"assignment",targetId:id,targetLabel:updated.title,details:{assignmentId:id,titleChanged:previous.title!==updated.title,instructionsChanged:previous.instructions!==String(updated.instructions||"")}});
+   await rec(c,{actor:auth.user?.sub,action:"assignment.updateDetails",targetType:"assignment",targetId:id,targetLabel:updated.title,details:{assignmentId:id,titleChanged:previous.title!==updated.title,instructionsChanged:previous.instructions!==String(updated.instructions||""),...(typeGiven?{typeChanged:previous.assignmentType!==assignmentTypeOf(updated),assignmentType:assignmentTypeOf(updated)}:{})}});
    return {status:200,jsonBody:{ok:true,assignment:summary(updated)}};
   }
   // Phase 21G.5 (D2) — the results release, editable at any time (it decides what students SEE, never a grade or an attempt):

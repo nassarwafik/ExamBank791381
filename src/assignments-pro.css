@@ -537,6 +537,12 @@
 .eb-solution-replays { display: flex; align-items: flex-start; gap: var(--eb-space-2); margin-block-start: var(--eb-space-3); }
 .eb-solution-replays small { display: block; margin-block-start: var(--eb-space-1); }
 
+/* P4 — the assignment type: a quiet outlined label beside the title (its text names the type; colour is never the only signal). */
+.eb-assign-type { display: inline-flex; align-items: center; padding: 0 var(--eb-space-2); border: 1px solid var(--eb-border-strong); border-radius: var(--eb-r-xl); color: var(--eb-text-secondary); font-size: var(--eb-fs-12); line-height: var(--eb-lh-body); white-space: nowrap; }
+.eb-assign-type.is-exam, .eb-assign-type.is-quiz { border-color: var(--eb-primary); color: var(--eb-primary); }
+.eb-type-field { display: flex; flex-direction: column; gap: var(--eb-space-1); }
+.eb-type-note { margin: 0; color: var(--eb-text-secondary); font-size: var(--eb-fs-12); }
+
 /* UX-R6b — the assignment page (overview, gradebook, question analysis) in the reference look (docs/enterprise-ux-r0-redesign-
    foundation.md §3.2). Presentation only: no grading, status or release logic, markup, names or order changes; every pinned rule
    above is unchanged and these rules come last (they win by order at the same specificity). No stacking-context property, no

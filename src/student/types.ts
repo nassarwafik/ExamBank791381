@@ -7,7 +7,7 @@ export type LatestResult = { attemptNumber: number; score: number; totalMarks: n
   /** Phase 21G.5 — false while the teacher has not released the results (the server then sends no score, percentage or feedback). */
   resultsVisible?: boolean; resultsVisibility?: string; resultsVisibleAt?: string };
 export type Summary = {
-  assignmentId: string; title: string; instructions: string; openAt: string; dueAt: string; effectiveDueAt?: string; questionCount: number; totalMarks: number; durationMinutes?: number;
+  assignmentId: string; title: string; /** P4 — the teacher's optional type label (absent = none). */ assignmentType?: string; instructions: string; openAt: string; dueAt: string; effectiveDueAt?: string; questionCount: number; totalMarks: number; durationMinutes?: number;
   availability: "scheduled" | "open" | "closed"; dashboardState?: DashboardState;
   /** D5 (item 10) — the assignment's due date has passed but the teacher's late window is still open (until lateUntil). */
   inLateWindow?: boolean; lateUntil?: string; lateDeductionPercent?: number; gradingStatus?: GradingStatus; attemptsUsed: number; allowedAttempts: number; canAttempt: boolean;
