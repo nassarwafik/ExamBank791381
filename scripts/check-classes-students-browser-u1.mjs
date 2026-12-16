@@ -24,6 +24,9 @@
 //      «مؤرشف» + «في <day>» — no time, no leading «·»;
 //  10. at 390 and 834 px (touch): every visible control on the page, with the bulk bar open, in an open row menu and in the
 //      student sheet is at least 44 × 44 px (a checkbox counts with the label around it; WCAG 2.5.8 / the L.8 rule).
+// R3, at every width:
+//  13. «قائمة الصفوف» folds the class bar to one line naming the selected class (no list; ≤ 140 px, ≤ 200 px on a phone) and the
+//      roster rises ≥ 100 px; axe and (touch) 44 px targets on the folded bar; «تغيير الصف» opens it with focus on the selected card.
 // S.4, once at 1024 px after the widths above (it deletes and archives, so it runs last):
 //  11. one term for assignments («الواجبات», never «الوظائف») on the page and in the student sheet; the roster table is named
 //      «طلاب <class>»; each row's details button names its student; an empty assignments cell reads «لا واجبات مسلّمة»;
@@ -291,7 +294,25 @@ for (const vp of VIEWPORTS) {
   await panel.waitFor({ state: "detached", timeout: 5000 }).catch(() => {});
   const focus = await page.evaluate(() => ({ open: !!document.querySelector(".eb-student-dialog"), label: document.activeElement?.getAttribute("title") || document.activeElement?.textContent || "" }));
   check("student dialog " + at, !focus.open && /تفاصيل/.test(focus.label), "Escape closes it and focus returns to «تفاصيل <student>» (" + (focus.open ? "still open" : focus.label.trim().slice(0, 30)) + ")");
-  record.screens.push({ width: vp.width, measures: m, dialog: d, violations });
+  // 13. Roster polish R3 — «قائمة الصفوف» folds the class bar to one line and the roster rises; «تغيير الصف» opens it again and
+  //     focus lands on the selected class's card (never <body>)
+  const top = () => page.evaluate(() => { const c = document.querySelector(".eb-classes-pane").getBoundingClientRect(), r = document.querySelector(".eb-roster-pane").getBoundingClientRect(); return { bar: c.height, roster: r.top + scrollY }; });
+  await page.evaluate(() => scrollTo(0, 0));
+  const open = await top();
+  await page.getByRole("button", { name: "قائمة الصفوف" }).click();
+  await page.locator(".eb-class-folded").waitFor({ timeout: 5000 });
+  const shut = await top();
+  const foldedState = await page.evaluate(() => ({ expanded: document.querySelector(".eb-classes-fold")?.getAttribute("aria-expanded"), list: !!document.querySelector(".eb-class-list"), name: document.querySelector(".eb-class-folded-name")?.textContent || "", heading: document.querySelector(".eb-roster-pane h2")?.textContent || "" }));
+  check("class fold " + at, foldedState.expanded === "false" && !foldedState.list && foldedState.name === foldedState.heading, "folded: one line naming the selected class («" + foldedState.name + "», roster «" + foldedState.heading + "»), no list, aria-expanded " + foldedState.expanded);
+  check("class fold " + at, shut.bar <= (vp.width < 768 ? 200 : 140) && open.roster - shut.roster >= 100, "the bar is " + Math.round(shut.bar) + " px tall (was " + Math.round(open.bar) + "); the roster rises " + Math.round(open.roster - shut.roster) + " px (≥ 100)");
+  await page.screenshot({ path: path.join(out, "folded-" + vp.width + ".png") });
+  await axe(page, "class fold " + at);
+  if (vp.touch) await touchCheck(page, ".eb-classes-pane", "folded class bar", at);
+  await page.getByRole("button", { name: "تغيير الصف" }).click();
+  await page.locator(".eb-class-list").waitFor({ timeout: 5000 });
+  const reopened = await page.evaluate(() => ({ focusOnCard: !!document.activeElement?.closest(".eb-class-row.selected") && document.activeElement.classList.contains("eb-class-select"), stored: localStorage.getItem("examBankViewPref:classes.folded") }));
+  check("class fold " + at, reopened.focusOnCard && reopened.stored === null, "«تغيير الصف» opens the list, focus is on the selected card (" + reopened.focusOnCard + "), the default is stored as no key (" + reopened.stored + ")");
+  record.screens.push({ width: vp.width, measures: m, dialog: d, violations, fold: { open, shut } });
   await ctx.close();
 }
 
