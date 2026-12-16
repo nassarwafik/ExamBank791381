@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // P4 — the type a library item sets in the create form (owner request 2026-12-16), through the REAL AssignmentsPanel: the item's
-// own activityType first, else its exam's cover («امتحان» → «اختبار», «تدريب» → «تدريب», neither → «واجب بيتي»); the teacher's own
+// own activityType first, else its exam's cover («امتحان» → «اختبار», «تدريب» → «تدريب», neither → no type); the teacher's own
 // choice always wins; moving to the teacher's own content clears it and coming back restores it.
 import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
 import { render, cleanup, screen, fireEvent, waitFor, within } from "@testing-library/react";
@@ -48,11 +48,12 @@ async function openLibrary() {
 
 describe("P4 library items set the type", () => {
   it("the rule: the library record first, else the exam's cover", () => {
-    expect(libraryAssignmentType(ITEMS.L1 as never)).toBe("homework");
+    expect(libraryAssignmentType(ITEMS.L1 as never)).toBe("");
     expect(libraryAssignmentType(ITEMS.L2 as never)).toBe("exam");
     expect(libraryAssignmentType(ITEMS.L3 as never)).toBe("practice");
     expect(libraryAssignmentType({ activityType: "exam", examSnapshot: exam("x") })).toBe("exam");
     expect(libraryTypeNote("exam")).toBe("حُدّد النوع «اختبار» تلقائيًا لأن عنصر المكتبة امتحان، ويمكنك تغييره.");
+    expect(libraryTypeNote("practice")).toBe("حُدّد النوع «تدريب» تلقائيًا لأن عنصر المكتبة تدريب، ويمكنك تغييره.");
   });
 
   it("choosing an item sets its type (with the exam suggestions and a note) and the create sends it with the libraryRef", async () => {
@@ -65,12 +66,15 @@ describe("P4 library items set the type", () => {
     expect(note.textContent).toContain("محاولة واحدة");
     await choose("L3", "تدريب مستورد");
     expect(type().value).toBe("practice");
-    await choose("L1", "بلا غلاف");
-    expect(type().value).toBe("homework");
+    await choose("L1", "بلا غلاف");                                       // an item without a type leaves the form without one
+    expect(type().value).toBe("");
+    expect(document.getElementById("eb-composer-type-note")).toBeNull();
     for (let i = 0; i < 4; i++) fireEvent.click(within(composer).getByRole("button", { name: "التالي" }));
     fireEvent.click(within(composer).getByRole("button", { name: "إنشاء الواجب" }));
     await waitFor(() => expect(calls.filter(c => c.method === "POST" && c.body.action === "create")).toHaveLength(1));
-    expect(calls.find(c => c.body.action === "create")!.body).toMatchObject({ libraryRef: { itemId: "L1" }, assignmentType: "homework" });
+    const created = calls.find(c => c.body.action === "create")!.body;
+    expect(created).toMatchObject({ libraryRef: { itemId: "L1" } });
+    expect("assignmentType" in created).toBe(false);
   });
 
   it("the teacher's own choice wins — also «بدون نوع» — and is never replaced by an item", async () => {

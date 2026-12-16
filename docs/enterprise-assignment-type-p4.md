@@ -49,10 +49,10 @@ item **pre-selects** a type there; the server still stores only what the teacher
 - **Library items set the type** (owner request 2026-12-16, `src/assignments/libraryAssignmentType.ts`). Choosing a library item
   pre-selects the type it is delivered as, read through the platform's own rule `examActivityContext` (the library record's
   `activityType` first, else the exam's cover): «امتحان» → «اختبار» (with its suggested settings), «تدريب» → «تدريب», neither →
-  «واجب بيتي». A status line says «حُدّد النوع «…» تلقائيًا لأن عنصر المكتبة …، ويمكنك تغييره.». The teacher's own choice always
+  no type (owner decision 2026-12-16: «اجعل عناصر المكتبة بلا نوع تبقى بلا نوع»). A status line says «حُدّد النوع «…» تلقائيًا لأن عنصر المكتبة …، ويمكنك تغييره.». The teacher's own choice always
   wins, also «بدون نوع»: an item never replaces it. Moving to «امتحاناتي» (or choosing one of the teacher's exams) clears a type the
   library set; coming back to the library restores the selected item's type. In the bundled library (64 items) 17 covers say
-  «امتحان» and 47 have no type (→ «واجب بيتي»); imported items may carry the record's own `activityType`.
+  «امتحان» and 47 have no type (they stay «بدون نوع», with no status line); imported items may carry the record's own `activityType`.
 - Details dialog («تعديل العنوان والتعليمات»): a «نوع الواجب» select. The type is sent only when it changed, so a title-only edit
   sends the same request as before. The success notice is now «✓ تم تحديث بيانات الواجب.».
 - List row: an outlined label with the type's name beside the title (its text names the type; colour is never the only signal).
@@ -81,7 +81,7 @@ item **pre-selects** a type there; the server still stores only what the teacher
   `src/assignments/libraryAssignmentType.p4.test.tsx` (the rule, an item's type and note, the teacher's choice wins, leaving and
   returning to the library). `AssignmentsPanel.ux5` pins the new
   success notice.
-- Mutations: 23 planted (6 API, 6 teacher interface, 4 student cover, 7 library link), all KILLED; see the pull request.
+- Mutations: 25 planted (6 API, 6 teacher interface, 4 student cover, 9 library link), all KILLED; see the pull request.
 
 ## 7. Limits and follow-ups
 
