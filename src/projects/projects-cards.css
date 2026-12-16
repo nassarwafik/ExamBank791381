@@ -4,7 +4,11 @@
    PC2: each student in «تقدّم الطلاب» is a card with an initials avatar, a state edge (complete / no update / not started /
         waiting for review / in progress), the progress bars in one soft panel and the stage counts as coloured chips.
    PC3: the workspace header shows the project's round topic cover in its tone.
-   Presentation only: names, texts, roles, buttons and requests are unchanged. The look comes from projectLook.ts (a static
+   PC4: the student's project file: an initials avatar in the state's colour, the rank hero on a soft band, the progress in
+        one soft panel and the next step of each track as a tile with «قيّم الآن»;
+        the whole top turns green once the student finished (100%).
+   Presentation only: names, texts, roles, buttons and requests are unchanged; PC4 adds one navigation button per track
+   («قيّم الآن» focuses that stage's score field, as the evaluation mode already does; it writes nothing). The look comes from projectLook.ts (a static
    table keyed by the project code). Scope: `.eb-pc-*` only; it supersedes, by specificity, the flat UX-R10 card rules of
    projects-pro.css for these cards. Design tokens only, logical sides only, light and dark. */
 
@@ -105,13 +109,13 @@
 .eb-projects-hub .eb-pc-hub .eb-project-card-foot .eb-button:focus-visible { outline: var(--eb-focus-ring); outline-offset: var(--eb-focus-offset); }
 
 /* ================= PC2 — the student card in «تقدّم الطلاب» ================= */
-.eb-pc-student {
+.eb-pc-student, .eb-pc-profile {
   --pc-state: var(--eb-primary); --pc-state-soft: var(--eb-primary-050); --pc-state-ink: var(--eb-primary-strong);
 }
-.eb-pc-student[data-state="complete"]    { --pc-state: var(--eb-success); --pc-state-soft: var(--eb-success-bg); --pc-state-ink: var(--eb-success-tx); }
-.eb-pc-student[data-state="stale"]       { --pc-state: var(--eb-warn);    --pc-state-soft: var(--eb-warn-bg);    --pc-state-ink: var(--eb-warn-tx); }
-.eb-pc-student[data-state="ready"]       { --pc-state: var(--eb-info);    --pc-state-soft: var(--eb-info-bg);    --pc-state-ink: var(--eb-info-tx); }
-.eb-pc-student[data-state="not-started"] { --pc-state: var(--eb-line-2);  --pc-state-soft: var(--eb-surface-2);  --pc-state-ink: var(--eb-muted); }
+.eb-pc-student[data-state="complete"], .eb-pc-profile[data-state="complete"] { --pc-state: var(--eb-success); --pc-state-soft: var(--eb-success-bg); --pc-state-ink: var(--eb-success-tx); }
+.eb-pc-student[data-state="stale"], .eb-pc-profile[data-state="stale"] { --pc-state: var(--eb-warn);    --pc-state-soft: var(--eb-warn-bg);    --pc-state-ink: var(--eb-warn-tx); }
+.eb-pc-student[data-state="ready"], .eb-pc-profile[data-state="ready"] { --pc-state: var(--eb-info);    --pc-state-soft: var(--eb-info-bg);    --pc-state-ink: var(--eb-info-tx); }
+.eb-pc-student[data-state="not-started"], .eb-pc-profile[data-state="not-started"] { --pc-state: var(--eb-line-2);  --pc-state-soft: var(--eb-surface-2);  --pc-state-ink: var(--eb-muted); }
 
 .eb-project-students .eb-student-card.eb-pc-student {
   gap: var(--eb-space-3); padding: var(--eb-space-4);
@@ -135,7 +139,8 @@
 .eb-pc-student[data-state="complete"] .eb-progress-fill { background: var(--eb-success); }
 .eb-pc-student[data-state="complete"] .eb-student-card-name strong { color: var(--eb-success-tx); }
 .eb-pc-student[data-state="complete"] .eb-pc-avatar { position: relative; background: var(--eb-success); color: var(--eb-surface); border-color: var(--eb-success); }
-.eb-pc-student[data-state="complete"] .eb-pc-avatar::after {
+.eb-pc-student[data-state="complete"] .eb-pc-avatar::after,
+.eb-student-profile.eb-pc-profile[data-state="complete"] .eb-pc-avatar::after {
   content: "\2713"; position: absolute; inset-block-end: -4px; inset-inline-end: -4px;
   display: inline-flex; align-items: center; justify-content: center;
   inline-size: 20px; block-size: 20px; border-radius: 50%;
@@ -228,6 +233,58 @@
   border: 1px solid var(--pc-line); border-radius: var(--eb-pill); font-variant-numeric: tabular-nums;
 }
 
+/* ================= PC4 — the student's project file ================= */
+.eb-student-profile.eb-pc-profile .eb-student-profile-head { gap: var(--eb-space-3); }
+.eb-student-profile.eb-pc-profile .eb-pc-avatar { inline-size: 48px; block-size: 48px; font-size: var(--eb-fs-17); }
+
+/* The rank hero on a soft band, and the summary as one rounded card. */
+.eb-student-profile.eb-pc-profile .eb-prh {
+  border-radius: var(--eb-r-xl); border-color: var(--eb-line);
+  background:
+    radial-gradient(color-mix(in srgb, var(--pc-state) 18%, transparent) 1.2px, transparent 1.7px) 0 0 / 14px 14px,
+    linear-gradient(160deg, var(--pc-state-soft), var(--eb-surface) 62%);
+}
+.eb-student-profile.eb-pc-profile .eb-student-profile-summary { gap: var(--eb-space-3); border-radius: var(--eb-r-xl); }
+.eb-student-profile.eb-pc-profile .eb-student-profile-counts { gap: var(--eb-space-1); }
+
+/* The next step of each track: a tile with the track's edge and «قيّم الآن»; a finished track is a green tile. */
+.eb-student-profile.eb-pc-profile .eb-pc-next { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: var(--eb-space-2); }
+.eb-pc-next-title { margin: 0; color: var(--eb-text-heading); font-size: var(--eb-fs-14); font-weight: var(--eb-fw-semibold); }
+.eb-pc-next-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--eb-space-2); }
+.eb-pc-next-item {
+  --pc-track: var(--eb-primary);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--eb-space-2) var(--eb-space-3); min-width: 0;
+  padding: var(--eb-space-2) var(--eb-space-3);
+  background: var(--eb-info-bg); color: var(--eb-info-tx);
+  border: 1px solid color-mix(in srgb, var(--eb-info) 35%, transparent); border-inline-start: 4px solid var(--pc-track);
+  border-radius: var(--eb-r-lg);
+}
+.eb-pc-next-item[data-track-index="1"] { --pc-track: var(--eb-primary-300); }
+.eb-pc-next-item[data-track-index="2"] { --pc-track: var(--eb-warn); }
+.eb-pc-next-item[data-track-index="3"] { --pc-track: var(--eb-success); }
+.eb-pc-next-text { flex: 1 1 auto; min-width: 0; font-size: var(--eb-fs-13); font-weight: var(--eb-fw-semibold); overflow-wrap: anywhere; }
+.eb-pc-next-item.is-done {
+  background: var(--eb-success-bg); color: var(--eb-success-tx);
+  border-color: color-mix(in srgb, var(--eb-success) 35%, transparent); border-inline-start-color: var(--eb-success);
+}
+.eb-pc-next-item.is-done .eb-pc-next-text::before { content: "\2713"; margin-inline-end: var(--eb-space-1); font-weight: var(--eb-fw-bold); }
+.eb-student-profile.eb-pc-profile .eb-pc-next-go {
+  flex: 0 0 auto; border-radius: var(--eb-pill); padding-inline: var(--eb-space-4);
+  background: var(--eb-surface); border-color: var(--eb-info); color: var(--eb-info-tx);
+}
+.eb-student-profile.eb-pc-profile .eb-pc-next-go:hover { background: var(--eb-info); border-color: var(--eb-info); color: var(--eb-surface); }
+.eb-student-profile.eb-pc-profile .eb-pc-next-go:focus-visible { outline: var(--eb-focus-ring); outline-offset: var(--eb-focus-offset); }
+
+/* A finished student: the top of the file turns green as a whole. */
+.eb-student-profile.eb-pc-profile[data-state="complete"] .eb-student-profile-summary {
+  border-color: color-mix(in srgb, var(--eb-success) 55%, transparent);
+  background: linear-gradient(160deg, var(--eb-success-bg), var(--eb-surface) 70%);
+}
+.eb-student-profile.eb-pc-profile[data-state="complete"] .eb-student-profile-summary .eb-progress-fill { background: var(--eb-success); }
+.eb-student-profile.eb-pc-profile[data-state="complete"] .eb-pc-progress { background: color-mix(in srgb, var(--eb-success-bg) 70%, var(--eb-surface)); }
+.eb-student-profile.eb-pc-profile[data-state="complete"] .eb-prh { border-color: color-mix(in srgb, var(--eb-success) 55%, transparent); }
+.eb-student-profile.eb-pc-profile[data-state="complete"] .eb-pc-avatar { position: relative; background: var(--eb-success); color: var(--eb-surface); border-color: var(--eb-success); }
+
 /* ---------- Phone ---------- */
 @media (max-width: 767px) {
   .eb-projects-hub .eb-project-cards:has(> .eb-pc-hub) { grid-template-columns: minmax(0, 1fr); }
@@ -237,7 +294,8 @@
 }
 @media (max-width: 767px), (pointer: coarse) {
   .eb-projects-hub .eb-pc-hub .eb-project-card-foot .eb-button,
-  .eb-project-students .eb-pc-student .eb-student-card-foot .eb-button { min-block-size: 44px; }
+  .eb-project-students .eb-pc-student .eb-student-card-foot .eb-button,
+  .eb-student-profile.eb-pc-profile .eb-pc-next-go { min-block-size: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -251,7 +309,7 @@
   .eb-projects-hub .eb-project-card.eb-pc-hub,
   .eb-projects-hub .eb-pc-hub .eb-pc-cover,
   .eb-project-students .eb-student-card.eb-pc-student,
-  .eb-pc-avatar, .eb-pc-context-cover { border: 1px solid CanvasText; }
+  .eb-pc-avatar, .eb-pc-context-cover, .eb-pc-next-item { border: 1px solid CanvasText; }
   .eb-pc-band { background: Canvas; border-block-end: 1px solid CanvasText; }
   .eb-pc-student .eb-student-card-counts > span { border: 1px solid CanvasText; }
   .eb-project-students .eb-student-card.eb-pc-student[data-state="complete"] { border: 3px double CanvasText; }

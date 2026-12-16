@@ -2260,6 +2260,11 @@
       "page": "project-matrix",
       "viewport": "all",
       "reason": "Project header PC3 (owner request 2026-12-16) — the workspace header shows the project's round topic cover in its tone beside the unchanged name, and the project code as a tinted tag; the rest of the page is unchanged."
+    },
+    {
+      "page": "project-profile",
+      "viewport": "all",
+      "reason": "Student project file PC4 (owner request 2026-12-16) — an initials avatar in the student's state colour beside the unchanged heading, the rank hero on a soft dotted band, the progress bars in one soft panel, and «الخطوة التالية» as a heading over one tile per track (same text; a «قيّم الآن» button that focuses that stage's score field; a finished track is a green tile with a tick). A finished student's (100%) summary turns green as a whole. The stage table, the save bar and the evaluation card are unchanged."
     }
   ]
 }

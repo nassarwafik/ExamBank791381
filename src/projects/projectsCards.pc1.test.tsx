@@ -128,7 +128,7 @@ describe("PC — the sheet", () => {
     const rule = (sel: string) => { const i = flat.indexOf(sel + " {"); expect(i, sel).toBeGreaterThan(-1); return flat.slice(i, flat.indexOf("}", i)); };
     expect(rule('.eb-project-students .eb-student-card.eb-pc-student[data-state="complete"]')).toMatch(/background:[\s\S]*var\(--eb-success-bg\)/);
     expect(rule('.eb-pc-student[data-state="complete"] .eb-progress-fill')).toContain("var(--eb-success)");
-    expect(rule('.eb-pc-student[data-state="complete"] .eb-pc-avatar::after')).toContain('content: "\\2713"');
+    expect(flat).toMatch(/\.eb-pc-student\[data-state="complete"\] \.eb-pc-avatar::after,\s*\.eb-student-profile\.eb-pc-profile\[data-state="complete"\] \.eb-pc-avatar::after \{[^}]*content: "\\2713"/);
     expect(flat).toContain('.eb-project-students .eb-student-card.eb-pc-student[data-state="complete"] { border: 3px double CanvasText; }');
   });
   it("has a tone rule for every tone the look table uses, from the book palette", () => {
@@ -139,7 +139,7 @@ describe("PC — the sheet", () => {
   });
   it("is scoped to the PC parts of the projects pages", () => {
     for (const sel of css.replace(/\/\*[\s\S]*?\*\//g, "").match(/^[^{}@\n][^{}\n]*(?=\{)/gm) || []) {
-      for (const part of sel.split(",")) expect(part.trim()).toMatch(/^\.eb-(pc-|projects-hub \.eb-(pc-|project-c)|project-students \.eb-(pc-|student-card\.eb-pc)|project-context\.eb-pc)/);
+      for (const part of sel.split(",")) expect(part.trim()).toMatch(/^\.eb-(pc-|projects-hub \.eb-(pc-|project-c)|project-students \.eb-(pc-|student-card\.eb-pc)|project-context\.eb-pc|student-profile\.eb-pc-profile)/);
     }
   });
 });
