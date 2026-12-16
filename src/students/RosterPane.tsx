@@ -9,7 +9,7 @@ import BulkActionBar from "./BulkActionBar";
 import StudentAvatar from "./StudentAvatar";
 import { relativeTime, maskIdentity } from "./rosterText";
 import { arabicCount, arabicCountParts, STUDENTS, STUDENTS_AFTER_DIGITS } from "../learning/arabicCount";
-import { IconSearch, IconDownload, IconUpload, IconPlus, IconRefresh, IconEdit, IconCopy, IconTrash, IconArchive, IconRestore, IconHistory, IconHeart, IconSort, IconChevronDown, IconClose, IconChevronUp, IconPrint } from "../icons";
+import { IconSearch, IconDownload, IconUpload, IconPlus, IconRefresh, IconEdit, IconCopy, IconTrash, IconArchive, IconRestore, IconHistory, IconHeart, IconSort, IconChevronDown, IconClose, IconChevronUp, IconPrint, IconKey, IconCheck } from "../icons";
 import { type CredentialBatch } from "../credentialBatch";
 import { PasswordText, RevealToggle } from "./MaskedPassword";
 import type { BulkError, BulkOperation, Classroom, Credential, SortKey, StatusFilter, Student } from "./types";
@@ -37,6 +37,9 @@ export type RosterPaneProps = {
   onCopyIdentity: (student: Student) => void; onToggleActive: (student: Student) => void; onArchive: (student: Student) => void; onDelete: (student: Student) => void;
   /** Tadris+ P11-A — «إزالة من صفي» for a student shared from another teacher (the only change this teacher may make to that student). */
   onUnenroll?: (student: Student) => void;
+  /** Roster polish R2 — select every student of this class who never logged in (not archived, not shared), show only them and
+   *  clear the search, so the bulk bar's «كلمات مرور جديدة» → «طباعة بطاقات الدخول» reaches exactly them. Omitted → no button. */
+  onSelectNeverLogged?: () => void;
   bulk: { targetClasses: Classroom[]; targetClassId: string; onTargetChange: (id: string) => void; onAction: (operation: BulkOperation) => void };
   credentialBox: { name: string; identityNumber: string; password: string } | null;
   onCopyCredentialBox: () => void; onHideCredentialBox: () => void;
@@ -73,6 +76,8 @@ export default function RosterPane(p: RosterPaneProps) {
   // Roster polish R1 — identity numbers are masked on screen until the teacher asks (a projector, a shared screen); search, copy
   // and export keep the real value. Not remembered: the roster opens masked again.
   const [showIdentity, setShowIdentity] = useState(false);
+  // Roster polish R2 — the «لم يدخلوا بعد» notice can be hidden for a class until the page is opened again.
+  const [nudgeHidden, setNudgeHidden] = useState<ReadonlySet<string>>(() => new Set());
   const { classroom } = p;
   if (!classroom) {
     return (
@@ -105,6 +110,12 @@ export default function RosterPane(p: RosterPaneProps) {
     if (typeof window !== "undefined" && window.getSelection?.()?.toString()) return;
     p.onOpenProfile(student);
   };
+  // Roster polish R2 — the students who never logged in, as the notice counts and selects them (a shared student's account is
+  // not this teacher's to change, so it is counted but never selected).
+  const neverLoggedIds = p.students.filter(s => !s.archived && !s.lastLoginAt && !s.shared).map(s => s.userId);
+  const neverLoggedPicked = neverLoggedIds.length > 0 && neverLoggedIds.every(id => p.selectedIds.includes(id));
+  const showNudge = ready && p.classActive && p.stats.neverLogged > 0 && !p.credentialBatch && !nudgeHidden.has(classroom.classId);
+  const activeFilter = p.statusFilter === "all" ? null : STAT_FILTERS.find(f => f.filter === p.statusFilter) ?? null;
   const statusTone = (s: Student) => s.archived ? "neutral" : s.active ? "success" : "warn";
   let tableBody: ReactNode;
   if (p.loadError) tableBody = (
@@ -142,7 +153,7 @@ export default function RosterPane(p: RosterPaneProps) {
 
       <div className="student-admin-stats eb-roster-stats" role="group" aria-label="ملخص الصف — اختر رقمًا لعرض طلابه" aria-busy={!ready || undefined}>
         {STAT_FILTERS.map(f => (
-          <button key={f.key} type="button" className={"eb-roster-stat tone-" + f.tone} aria-pressed={p.statusFilter === f.filter} onClick={() => p.onStatusFilter(p.statusFilter === f.filter ? "all" : f.filter)}>
+          <button key={f.key} type="button" className={"eb-roster-stat tone-" + f.tone + (ready && p.stats[f.key] === 0 ? " is-zero" : "")} aria-pressed={p.statusFilter === f.filter} onClick={() => p.onStatusFilter(p.statusFilter === f.filter ? "all" : f.filter)}>
             <span className="eb-roster-stat-label">{f.label}</span><strong className="eb-roster-stat-value">{shown(p.stats[f.key])}</strong>
           </button>
         ))}
@@ -153,13 +164,19 @@ export default function RosterPane(p: RosterPaneProps) {
           <IconSearch size={16} aria-hidden="true" />
           <input value={p.searchText} onChange={e => p.onSearch(e.target.value)} placeholder="ابحث بالاسم، العائلة أو رقم الهوية" aria-label="ابحث بالاسم، العائلة أو رقم الهوية" />
         </label>
-        <label className="eb-field-inline">الحالة<select className="student-status-select" value={p.statusFilter} onChange={e => p.onStatusFilter(e.target.value as StatusFilter)}>
-          <option value="all">كل الحالات</option><option value="active">فعّال</option><option value="disabled">معطّل</option><option value="archived">مؤرشف</option><option value="neverLogged">لم يدخلوا بعد</option>
-        </select></label>
+        {/* Roster polish R2 — the figures above ARE the status filter (the duplicate «الحالة» list is gone); a chosen filter is
+            named here with a way back to everyone. */}
+        {activeFilter && <span className="eb-roster-filter-chip" role="status">المعروض: <strong>{activeFilter.label}</strong>
+          <button type="button" className="eb-link-button" onClick={() => p.onStatusFilter("all")}><IconClose size={14} aria-hidden="true" />عرض الجميع</button></span>}
         <RevealToggle label="إظهار أرقام الهوية" shown={showIdentity} onToggle={() => setShowIdentity(x => !x)} />
       </div>
 
       {!p.classActive && <div className="platform-warning" role="status">الصف مؤرشف؛ فعّله قبل إضافة أو استعادة الطلاب.</div>}
+
+      {showNudge && <NeverLoggedNotice count={p.stats.neverLogged} total={p.stats.total - p.stats.archived}
+        canSelect={!!p.onSelectNeverLogged && neverLoggedIds.length > 0 && can("students.credential.reset")} picked={neverLoggedPicked}
+        onSelect={() => (neverLoggedPicked ? p.onClearSelection() : p.onSelectNeverLogged?.())}
+        onHide={() => setNudgeHidden(prev => new Set(prev).add(classroom.classId))} busy={p.busy} />}
 
       {p.selectedIds.length > 0 && <BulkActionBar count={p.selectedIds.length} busy={p.busy} targetClasses={p.bulk.targetClasses} targetClassId={p.bulk.targetClassId} onTargetChange={p.bulk.onTargetChange} onAction={p.bulk.onAction} onClear={p.onClearSelection} />}
 
@@ -207,6 +224,33 @@ export default function RosterPane(p: RosterPaneProps) {
         </table></div>
       )}
       {tableBody}
+    </section>
+  );
+}
+
+// Roster polish R2 — most of a class that never logged in usually means the login cards never reached the students. The notice
+// says how many, and selects them so the bulk bar's «كلمات مرور جديدة» then «طباعة بطاقات الدخول» reach exactly them. Selecting
+// changes nothing on the server; the new passwords are made only by the bulk action and its own confirmation. The button is a
+// toggle with a constant name (aria-pressed: a second press clears the selection), so it stays where it is and focus never
+// falls to <body>.
+function NeverLoggedNotice({ count, total, canSelect, picked, onSelect, onHide, busy }: {
+  count: number; total: number; canSelect: boolean; picked: boolean; onSelect: () => void; onHide: () => void; busy: boolean;
+}) {
+  const verb = count === 1 ? "لم يدخل" : count === 2 ? "لم يدخلا" : "لم يدخلوا";
+  const subject = count === total ? (count === 1 ? "الطالب الوحيد في الصف" : count === 2 ? "طالبا الصف" : "كل طلاب الصف") : arabicCount(count, STUDENTS) + " من " + total;
+  return (
+    <section className="eb-roster-nudge" aria-label="طلاب لم يدخلوا بعد">
+      <span className="eb-roster-nudge-icon" aria-hidden="true"><IconKey size={18} /></span>
+      <div className="eb-roster-nudge-text">
+        <strong>{subject} {verb} المنصة بعد.</strong>
+        <span>{canSelect
+          ? (picked ? "حُدِّدوا: اختر «كلمات مرور جديدة» في الإجراءات الجماعية، ثم «طباعة بطاقات الدخول»." : "إن لم تصلهم بطاقات الدخول، حدّدهم ثم اختر «كلمات مرور جديدة» واطبع بطاقاتهم.")
+          : "تأكّد من أن بطاقات الدخول وصلتهم."}</span>
+      </div>
+      <div className="eb-inline-actions">
+        {canSelect && <button type="button" className="eb-button is-small is-primary" aria-pressed={picked} onClick={onSelect} disabled={busy}>{picked && <IconCheck size={14} aria-hidden="true" />}تحديد الذين لم يدخلوا</button>}
+        <button type="button" className="eb-button is-small is-quiet" onClick={onHide}>إخفاء<VisuallyHidden> التنبيه</VisuallyHidden></button>
+      </div>
     </section>
   );
 }

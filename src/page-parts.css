@@ -82,6 +82,23 @@
 .eb-roster-stat-label{ color:var(--eb-muted); font-size:var(--eb-fs-13); font-weight:var(--eb-fw-semibold); }
 .eb-roster-stat[aria-pressed="true"] .eb-roster-stat-label{ color:var(--eb-text-heading); }
 .eb-roster-stat-value{ color:var(--eb-text-heading); font-size:var(--eb-fs-20); font-variant-numeric:tabular-nums; }
+/* Roster polish R2 — the figures read as the filter they are: the chosen one is underlined in its tone (on top of the R5 grey
+   cell), a zero is quiet, and «لم يدخلوا بعد» with students in it shows its number in its tone. */
+.eb-roster-stat[aria-pressed="true"]{ box-shadow:inset 0 -3px 0 var(--eb-primary); }
+.eb-roster-stat.tone-success[aria-pressed="true"]{ box-shadow:inset 0 -3px 0 var(--eb-success); }
+.eb-roster-stat.tone-attention[aria-pressed="true"]{ box-shadow:inset 0 -3px 0 var(--eb-warn); }
+.eb-roster-stat.tone-info[aria-pressed="true"]{ box-shadow:inset 0 -3px 0 var(--eb-info); }
+.eb-roster-stat.is-zero .eb-roster-stat-value{ color:var(--eb-muted); font-weight:var(--eb-fw-regular); }
+.eb-roster-stat.tone-info:not(.is-zero) .eb-roster-stat-value{ color:var(--eb-info-tx); }
+.eb-roster-stat:focus-visible{ outline:var(--eb-focus-ring); outline-offset:-4px; }
+/* Roster polish R2 — the chosen status, named in the toolbar with «عرض الجميع». */
+.eb-roster-filter-chip{ display:inline-flex; align-items:center; gap:var(--eb-space-2); min-height:36px; padding:0 var(--eb-space-3); border:1px solid var(--eb-line-2); border-radius:var(--eb-pill); background:var(--eb-surface-2); color:var(--eb-text); font-size:var(--eb-fs-13); }
+.eb-roster-filter-chip strong{ color:var(--eb-text-heading); }
+/* Roster polish R2 — «لم يدخلوا بعد»: a toned notice with its two actions. */
+.eb-roster-nudge{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-3); padding:var(--eb-space-3) var(--eb-space-4); border:1px solid var(--eb-line); border-inline-start:4px solid var(--eb-info); border-radius:var(--eb-r); background:var(--eb-info-bg); color:var(--eb-text); }
+.eb-roster-nudge-icon{ display:inline-flex; flex:0 0 auto; color:var(--eb-info-tx); }
+.eb-roster-nudge-text{ display:flex; flex-direction:column; gap:2px; flex:1 1 260px; min-width:0; font-size:var(--eb-fs-13); }
+.eb-roster-nudge-text strong{ color:var(--eb-info-tx); font-size:var(--eb-fs-14); }
 /* Roster table: header stays visible while scrolling a long class; the row actions column is pinned to the inline end so
    "⋯" is always reachable without horizontal scrolling; selected rows are tinted. */
 .eb-roster-table-wrap{ max-height:min(72vh, 760px); }
