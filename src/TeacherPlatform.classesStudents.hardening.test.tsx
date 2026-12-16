@@ -419,3 +419,30 @@ describe("roster polish R2 — «تحديد الذين لم يدخلوا» on th
     } finally { ROSTERS.c1 = saved; }
   });
 });
+
+describe("roster polish R4 — «الواجبات» sorts by the share handed in", () => {
+  it("lowest share first (ties: more missed first); rows without counts stay last in both directions", async () => {
+    const saved = ROSTERS.c1;
+    const prog = (due: number, submitted: number) => ({ due, submitted, missing: due - submitted, inLateWindow: 0, lateUntil: "", openNow: 0, incomplete: false });
+    ROSTERS.c1 = [
+      S1,                                                                          // no counts (as before R4): kept last
+      stu("p1", "أمل", "أ", "100000001", "c1", { assignmentProgress: prog(4, 4) } as Partial<Student>),
+      stu("p2", "باسل", "ب", "100000002", "c1", { assignmentProgress: prog(4, 1) } as Partial<Student>),
+      stu("p3", "تالا", "ت", "100000003", "c1", { assignmentProgress: prog(2, 1) } as Partial<Student>),
+      stu("p4", "ثامر", "ث", "100000004", "c1", { assignmentProgress: prog(4, 2) } as Partial<Student>),
+      stu("p5", "جود", "ج", "100000005", "c1", { assignmentProgress: { unavailable: true } } as Partial<Student>),
+      stu("p6", "حلا", "ح", "100000006", "c1", { assignmentProgress: prog(0, 0) } as Partial<Student>)
+    ];
+    try {
+      await mount();
+      const order = () => [...document.querySelectorAll(".eb-roster-table tbody td.eb-col-name strong")].map(n => n.textContent);
+      const header = () => screen.getByRole("columnheader", { name: /^الواجبات/ });
+      fireEvent.click(within(header()).getByRole("button"));
+      await waitFor(() => expect(header().getAttribute("aria-sort")).toBe("ascending"));
+      expect(order()).toEqual(["باسل", "ثامر", "تالا", "أمل", "حلا", "جود", "علي"]);   // 25 %, 50 % (2 missed), 50 % (1 missed), 100 %, none due, then no counts
+      fireEvent.click(within(header()).getByRole("button"));
+      await waitFor(() => expect(header().getAttribute("aria-sort")).toBe("descending"));
+      expect(order()).toEqual(["حلا", "أمل", "تالا", "ثامر", "باسل", "جود", "علي"]);   // reversed; rows without counts still last
+    } finally { ROSTERS.c1 = saved; }
+  });
+});

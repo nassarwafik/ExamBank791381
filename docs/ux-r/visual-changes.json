@@ -2215,6 +2215,36 @@
       "page": "state-menu-open",
       "viewport": "all",
       "reason": "Roster polish R3 (owner request 2026-12-16) — the class bar can be folded: a quiet «قائمة الصفوف» button with a chevron appears in the class bar header beside «إنشاء صف» (an icon only on a phone), shown only when a class is selected. The bar stays open by default, so the class list, its search and the cards are unchanged; only the header gains that button. The focus / hover / menu scenes are captured on this page, so they show the same header."
+    },
+    {
+      "page": "students",
+      "viewport": "all",
+      "reason": "Roster polish R4 (owner decisions 2026-12-16) — the roster «الواجبات» column says «سلّم س من م»: the figure (left to right, «2 / 4») and a short bar toned by what was missed, or «لا مستحقّ بعد» when nothing is due (the screenshot data has no assignment, so each row reads «لا مستحقّ بعد» where it read «—»); its header becomes a sort button, and on a phone the card names the cell «الواجبات» and the sort buttons wrap to a second line instead of widening the page. The focus / hover / menu scenes are captured on this page, so they show the same column."
+    },
+    {
+      "page": "state-focus-field",
+      "viewport": "all",
+      "reason": "Roster polish R4 (owner decisions 2026-12-16) — the roster «الواجبات» column says «سلّم س من م»: the figure (left to right, «2 / 4») and a short bar toned by what was missed, or «لا مستحقّ بعد» when nothing is due (the screenshot data has no assignment, so each row reads «لا مستحقّ بعد» where it read «—»); its header becomes a sort button, and on a phone the card names the cell «الواجبات» and the sort buttons wrap to a second line instead of widening the page. The focus / hover / menu scenes are captured on this page, so they show the same column."
+    },
+    {
+      "page": "state-focus-nav",
+      "viewport": "all",
+      "reason": "Roster polish R4 (owner decisions 2026-12-16) — the roster «الواجبات» column says «سلّم س من م»: the figure (left to right, «2 / 4») and a short bar toned by what was missed, or «لا مستحقّ بعد» when nothing is due (the screenshot data has no assignment, so each row reads «لا مستحقّ بعد» where it read «—»); its header becomes a sort button, and on a phone the card names the cell «الواجبات» and the sort buttons wrap to a second line instead of widening the page. The focus / hover / menu scenes are captured on this page, so they show the same column."
+    },
+    {
+      "page": "state-focus-row-action",
+      "viewport": "all",
+      "reason": "Roster polish R4 (owner decisions 2026-12-16) — the roster «الواجبات» column says «سلّم س من م»: the figure (left to right, «2 / 4») and a short bar toned by what was missed, or «لا مستحقّ بعد» when nothing is due (the screenshot data has no assignment, so each row reads «لا مستحقّ بعد» where it read «—»); its header becomes a sort button, and on a phone the card names the cell «الواجبات» and the sort buttons wrap to a second line instead of widening the page. The focus / hover / menu scenes are captured on this page, so they show the same column."
+    },
+    {
+      "page": "state-hover-row",
+      "viewport": "all",
+      "reason": "Roster polish R4 (owner decisions 2026-12-16) — the roster «الواجبات» column says «سلّم س من م»: the figure (left to right, «2 / 4») and a short bar toned by what was missed, or «لا مستحقّ بعد» when nothing is due (the screenshot data has no assignment, so each row reads «لا مستحقّ بعد» where it read «—»); its header becomes a sort button, and on a phone the card names the cell «الواجبات» and the sort buttons wrap to a second line instead of widening the page. The focus / hover / menu scenes are captured on this page, so they show the same column."
+    },
+    {
+      "page": "state-menu-open",
+      "viewport": "all",
+      "reason": "Roster polish R4 (owner decisions 2026-12-16) — the roster «الواجبات» column says «سلّم س من م»: the figure (left to right, «2 / 4») and a short bar toned by what was missed, or «لا مستحقّ بعد» when nothing is due (the screenshot data has no assignment, so each row reads «لا مستحقّ بعد» where it read «—»); its header becomes a sort button, and on a phone the card names the cell «الواجبات» and the sort buttons wrap to a second line instead of widening the page. The focus / hover / menu scenes are captured on this page, so they show the same column."
     }
   ]
 }

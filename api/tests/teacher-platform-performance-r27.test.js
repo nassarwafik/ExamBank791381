@@ -7,6 +7,7 @@ import { handler as reportsHandler } from "../src/functions/reports.js";
 import { computeTeacherAnalytics } from "../src/lib/teacher-analytics-core.js";
 import { listJson, mapConcurrent, downloadManyJson, setReadConcurrency, getReadConcurrency } from "../src/lib/platform-storage.js";
 import { createMemoryContainer } from "./fixtures/memory-container.js";
+import { activateAssignmentIndex, loadPublishedAssignmentsForClasses } from "../src/lib/class-assignment-index.js";
 
 // Roadmap #27 — Teacher Platform Performance & Loading Optimization.
 //
@@ -162,13 +163,32 @@ describe("R27 B — roster load (GET /api/students?classId=)", () => {
     expect(likes).toEqual({ stu_7: 1, s9: 2 });
     expect(st.downloads).not.toContain("platform/feed/c1/other_zz.json");   // clearly-foreign post still skipped
   });
-  it("B4 scalability: downloads are exactly users + roster submissions + roster posts (+1 class read for the R25 index) — no O(N²)", async () => {
+  it("B4 scalability: downloads are exactly users + roster submissions + roster posts (+1 class read for the R25 index) + the R4 «الواجبات» reads — no O(N²)", async () => {
     const ctx = createMemoryContainer(seed(LARGE));
     const st = instrument(ctx);
     await roster(ctx);
     const users = ctx.names("platform/users/").length, subs = ctx.names("platform/submissions/").filter(n => /\/s(1|[2-9]|1\d|2[0-5])\.json$/.test(n)).length, posts = ctx.names("platform/feed/c1/").length;
-    expect(st.downloads.length).toBe(users + subs + posts + 1);
+    // Roster polish R4 — «سلّم س من م» reads, per CLASS (never per student): the assignment-index control document, the class's
+    // published assignments (here the index is not authoritative, so the loader's legacy scan reads every assignment document —
+    // the same fallback as «متابعة الواجبات»; B5 pins the authoritative path) and the class gradebook's scheme + entries.
+    const r4 = st.downloads.filter(n => /^platform\/(assignment-index|assignments|gradebooks)\//.test(n)).sort();
+    expect(r4).toEqual(["platform/assignment-index/control.json", ...ctx.names("platform/assignments/"), "platform/gradebooks/c1/entries.json", "platform/gradebooks/c1/scheme.json"].sort());
+    expect(st.downloads.length).toBe(users + subs + posts + 1 + r4.length);
     expect(st.lists.filter(p => p === "platform/users/")).toHaveLength(1);
+  });
+  it("B5 R4 with the assignment index authoritative: only the class's own published assignments are read, whatever the roster size", async () => {
+    for (const perClass of [25, 60]) {
+      const ctx = createMemoryContainer(seed({ classes: 4, perClass, assignmentsPerClass: 6 }));
+      await activateAssignmentIndex(ctx.container);
+      await loadPublishedAssignmentsForClasses(ctx.container, ["c1"]);   // reconcile c1's index once (as the first reader would)
+      const st = instrument(ctx);
+      const r = await roster(ctx);
+      const r4 = st.downloads.filter(n => /^platform\/(assignment-index|assignments|gradebooks)\//.test(n)).sort();
+      // the control document twice: the loader's own authority check reads it before its pass and again to confirm it held
+      expect(r4).toEqual(["platform/assignment-index/classes/c1.json", "platform/assignment-index/control.json", "platform/assignment-index/control.json", ...ctx.names("platform/assignments/a1x"), "platform/gradebooks/c1/entries.json", "platform/gradebooks/c1/scheme.json"].sort());
+      expect(r.jsonBody.students.every(s => s.assignmentProgress && s.assignmentProgress.due >= 0)).toBe(true);
+      expect(st.uploads).toBe(0);
+    }
   });
 });
 

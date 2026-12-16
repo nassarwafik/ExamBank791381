@@ -27,9 +27,14 @@
 // R3, at every width:
 //  13. «قائمة الصفوف» folds the class bar to one line naming the selected class (no list; ≤ 140 px, ≤ 200 px on a phone) and the
 //      roster rises ≥ 100 px; axe and (touch) 44 px targets on the folded bar; «تغيير الصف» opens it with focus on the selected card.
+// R4, at every width (the active classes but «العاشر 1» are seeded with 4 assignments past due — one in its late window — and 1 open;
+// student i of a class handed in i mod 5 of the past ones):
+//  14. «الواجبات» says «س / م» in <bdi> with a bar toned by what was missed and one sentence («سلّم …») for its tooltip and a screen
+//      reader; sorting by it puts the lowest share first; axe on the page with the column.
 // S.4, once at 1024 px after the widths above (it deletes and archives, so it runs last):
 //  11. one term for assignments («الواجبات», never «الوظائف») on the page and in the student sheet; the roster table is named
-//      «طلاب <class>»; each row's details button names its student; an empty assignments cell reads «لا واجبات مسلّمة»;
+//      «طلاب <class>»; each row's details button names its student; an assignments cell of a class with nothing due reads
+//      «لا واجبات مستحقّة بعد» (R4; «لا واجبات مسلّمة» before R4, and still without assignment access);
 //  12. focus never falls to <body>: after a single delete from a row menu and after a bulk archive, focus is on the roster heading.
 //
 // Tools are measuring instruments, not project dependencies: PLAYWRIGHT_CORE_DIR and AXE_CORE_DIR each name a directory whose
@@ -82,15 +87,32 @@ async function seedClass(name, grade, count, archive, names) {
     if (s.status !== 200) throw new Error("seed student: " + JSON.stringify(s.json));
   }
   if (archive && (await call("POST", "/api/classrooms", { action: "archive", classId })).status !== 200) throw new Error("seed archive");
+  return classId;
 }
-await seedClass("الصف التجريبي 2", "الحادي عشر", 5);
-await seedClass("الحادي عشر 7", "الحادي عشر", 29);
-await seedClass("الثاني عشر 2", "الثاني عشر", 16);
-await seedClass("الثاني عشر 8", "الثاني عشر", 24);
+// R4 — assignments and submissions for «الواجبات» (written straight into the API's storage: a published assignment is plain data)
+const NOW = Date.now(), DAY = 86400000;
+async function seedAssignments(classId) {
+  const due = [-9, -6, -3].map(d => new Date(NOW + d * DAY).toISOString());
+  const docs = [
+    ...due.map((dueAt, i) => ({ id: "past" + i, dueAt })),
+    { id: "late", dueAt: new Date(NOW - 2 * 3600000).toISOString(), latePolicy: { windowHours: 72, deductionPercent: 10 } },
+    { id: "open", dueAt: new Date(NOW + 5 * DAY).toISOString() }
+  ];
+  for (const d of docs) {
+    api.mem.setJson("platform/assignments/" + classId + "-" + d.id + ".json", { assignmentId: classId + "-" + d.id, classId, status: "published", title: "واجب " + d.id, publishedAt: new Date(NOW - 20 * DAY).toISOString(), dueAt: d.dueAt, ...(d.latePolicy ? { latePolicy: d.latePolicy } : {}), maxAttempts: 1, totalMarks: 10, examSnapshot: { questions: [] } });
+  }
+  const roster = (await call("GET", "/api/students?classId=" + classId)).json.students;
+  roster.forEach((st, i) => {
+    for (const d of docs.slice(0, i % 5)) {
+      api.mem.setJson("platform/submissions/" + classId + "-" + d.id + "/" + st.userId + ".json", { assignmentId: classId + "-" + d.id, studentId: st.userId, classId, attempts: [{ attemptNumber: 1, submittedAt: new Date(NOW - 10 * DAY).toISOString(), score: 7, percentage: 70, finalized: true }], activeAttempt: null });
+    }
+  });
+}
+for (const [name, grade, count] of [["الصف التجريبي 2", "الحادي عشر", 5], ["الحادي عشر 7", "الحادي عشر", 29], ["الثاني عشر 2", "الثاني عشر", 16], ["الثاني عشر 8", "الثاني عشر", 24]]) await seedAssignments(await seedClass(name, grade, count));
 await seedClass("العاشر 1", "العاشر", 3);
 for (const n of ["أرشيف 2023", "أرشيف 2024", "أرشيف 2025"]) await seedClass(n, "العاشر", 2, true);
 const SAME_FAMILY = [10, 2, 12, 1, 7, 11, 3, 9, 5, 4, 8, 6].map(n => "طالب" + n);
-await seedClass("صف الأسماء", "التاسع", SAME_FAMILY.length, false, SAME_FAMILY);
+await seedAssignments(await seedClass("صف الأسماء", "التاسع", SAME_FAMILY.length, false, SAME_FAMILY));
 
 const MIME = { ".js": "text/javascript", ".html": "text/html; charset=utf-8", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".png": "image/png", ".webp": "image/webp", ".json": "application/json", ".webmanifest": "application/manifest+json", ".ico": "image/x-icon" };
 const server = http.createServer((req, res) => {
@@ -265,6 +287,27 @@ for (const vp of VIEWPORTS) {
   const order = await page.evaluate(() => [...document.querySelectorAll(".eb-roster-table tbody td.eb-col-name strong")].map(s => s.textContent));
   const wanted = Array.from({ length: 12 }, (_, i) => "طالب" + (i + 1));
   check("name order " + at, order.join(",") === wanted.join(","), "same family name → first names in numeric order (" + order.join(" ") + ")");
+  // 14. Roster polish R4 — «سلّم س من م»
+  const cellsOf = () => page.evaluate(() => [...document.querySelectorAll(".eb-roster-table tbody td.eb-col-tasks")].map(td => {
+    const fig = td.querySelector("bdi.eb-roster-progress-figure"), bar = td.querySelector(".eb-roster-progress-fill"), tone = td.querySelector(".eb-roster-progress");
+    const box = bar ? bar.getBoundingClientRect() : null;
+    return { figure: fig ? fig.textContent : "", bar: !!box && box.height > 0, tone: tone ? (tone.className.match(/is-(calm|attention|danger)/) || [])[1] : "", title: td.querySelector("[title]")?.getAttribute("title") || "" };
+  }));
+  const cells = await cellsOf();
+  const parsed = cells.map(c => { const m2 = /^(\d+) \/ (\d+)$/.exec(c.figure); return m2 ? { s: +m2[1], d: +m2[2], ...c } : null; });
+  check("assignments column " + at, parsed.length === 12 && parsed.every(c => c && c.d === 4 && c.bar && /^سلّم \d+ من 4 واجبات/.test(c.title)), "every row shows «س / 4» with a bar and a «سلّم …» sentence (" + cells.slice(0, 5).map(c => c.figure).join(", ") + " …)");
+  const toneOk = parsed.every(c => c && c.tone === (c.d - c.s >= 2 ? "danger" : c.d - c.s === 1 ? "attention" : "calm"));
+  check("assignments column " + at, toneOk, "the tone follows what was missed (0 calm, 1 attention, 2+ danger): " + [...new Set(parsed.map(c => c && c.tone))].join(" · "));
+  check("assignments column " + at, parsed.some(c => c && /منها واحد يمكنه تسليمه حتى/.test(c.title)), "the assignment still in its late window is named («منها واحد يمكنه تسليمه حتى …»)");
+  await page.getByRole("columnheader", { name: /^الواجبات/ }).getByRole("button").click();
+  await page.waitForTimeout(300);
+  const sorted = (await cellsOf()).map(c => { const m2 = /^(\d+) \/ (\d+)$/.exec(c.figure); return m2 ? +m2[1] / +m2[2] : 9; });
+  check("assignments column " + at, sorted.every((v, i) => i === 0 || sorted[i - 1] <= v) && sorted[0] < sorted[sorted.length - 1], "sorting by «الواجبات» puts the lowest share first (" + sorted.map(v => Math.round(v * 100) + "%").join(" ") + ")");
+  await page.screenshot({ path: path.join(out, "assignments-" + vp.width + ".png"), fullPage: vp.width === 390 });
+  await axe(page, "assignments column " + at);
+  if (vp.touch) await touchCheck(page, ".eb-roster-table", "assignments column", at);
+  await page.getByRole("button", { name: /^العائلة/ }).first().click();   // back to the default order (family name) for the checks below
+  await page.waitForTimeout(200);
   // 9. the archive view
   await page.getByRole("button", { name: /^الأرشيف/ }).click();
   await page.waitForTimeout(600);
@@ -326,7 +369,7 @@ for (const vp of VIEWPORTS) {
   check("terms " + at, !/الوظائف/.test(await page.locator(".eb-students-workspace").innerText()), "the page never says «الوظائف» (one term: «الواجبات»)");
   check("names " + at, aria.includes('table "طلاب العاشر 1"'), "the roster table is named «طلاب العاشر 1»");
   check("names " + at, /button "تفاصيل طالب1 العائلة\d+"/.test(aria), "each row's details button names its student («تفاصيل طالب1 …»)");
-  check("names " + at, aria.includes('cell "لا واجبات مسلّمة"'), "an empty assignments cell reads «لا واجبات مسلّمة» (not «—»)");
+  check("names " + at, aria.includes('cell "لا واجبات مستحقّة بعد"'), "the assignments cell of a class with nothing due reads «لا واجبات مستحقّة بعد» (not «—»)");
   await page.getByRole("button", { name: /^تفاصيل / }).first().click();
   await page.locator(".eb-student-dialog").waitFor({ timeout: 10000 });
   check("terms " + at, !/الوظائف/.test(await page.locator(".eb-student-dialog").innerText()), "the student sheet never says «الوظائف»");
