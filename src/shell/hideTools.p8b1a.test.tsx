@@ -136,7 +136,7 @@ describe("P8-B1a — the assignments page shows only the actions the teacher's a
     fireEvent.click(rowMenu(r)!);
     const menu = await r.findByRole("group", { name: /^إجراءات الواجب/ });
     const labels = within(menu).getAllByRole("button").map(b => b.textContent);
-    expect(labels).toEqual(["إيقاف النشر", "تعديل عدد المحاولات", "تعديل الوقت والموعد", "أرشفة"]);
+    expect(labels).toEqual(["إيقاف النشر", "تذكير من لم يسلّم", "تعديل عدد المحاولات", "تعديل الوقت والموعد", "أرشفة"]);   // P3: the reminder needs the schedule capability
   });
   it("content edit without schedule: the menu holds only «تعديل العنوان والتعليمات»", async () => {
     const r = await mountAssignments([...BASE, "assignments.assignment.view", "assignments.content.edit"], false);

@@ -4,10 +4,10 @@ import ActionMenu from "../ui/ActionMenu";
 import StatusBadge from "../ui/StatusBadge";
 import EmptyState from "../ui/EmptyState";
 import Dialog from "../ui/Dialog";
-import { IconUpload, IconEyeOff, IconEdit, IconArchive, IconRestore, IconTrash, IconHistory } from "../icons";
+import { IconUpload, IconEyeOff, IconEdit, IconArchive, IconRestore, IconTrash, IconHistory, IconBell } from "../icons";
 import ProgressBar from "../ui/ProgressBar";
 import { STATUS_LABEL, type AssignmentProgress, type Item } from "./types";
-import { lifecycleOf, questionsLabel, marksLabel, attemptsLabel, minutesLabel, shortDate, groupAssignments, CLOSED_PREVIEW } from "./assignmentsHome";
+import { lifecycleOf, questionsLabel, marksLabel, attemptsLabel, minutesLabel, shortDate, groupAssignments, CLOSED_PREVIEW, canRemind, assignmentsLabel } from "./assignmentsHome";
 import { SAVE_LABELS } from "../teacher/saveLabels";
 import { useCan } from "../shell/teacherAccessContext";
 import { ASSIGNMENT_ACTION_CAPS, ASSIGNMENT_CREATE_CAPS } from "./assignmentCaps";
@@ -47,6 +47,8 @@ export type AssignmentListProps = {
   grouped?: boolean;
   /** Assignments home P2 — open the assignment with its gradebook filtered to «بانتظار التصحيح» (absent → not offered). */
   onReview?: (item: Item, trigger: HTMLElement | null) => void;
+  /** Assignments home P3 — the multi-selection and its bulk actions (current view only; absent → no checkboxes). */
+  selection?: { picked: ReadonlySet<string>; onToggle: (id: string) => void; onAll: (ids: string[], on: boolean) => void; onClear: () => void; onRemind: (list: Item[]) => void; onArchive: (list: Item[]) => void };
 };
 
 /** The actions one assignment offers (status, edits, archive / restore / purge). */
@@ -56,7 +58,7 @@ export type AssignmentActions = Pick<AssignmentListProps, "busy" | "onPublish" |
  * The assignment's action menu — the SAME menu on its list row and (Phase 21G.3) in its full-width page header, so an open
  * page offers every action the hidden row did. Each button calls the workspace's own handler; nothing is decided here.
  */
-export function AssignmentActionMenu({ item, actions: p }: { item: Item; actions: AssignmentActions }) {
+export function AssignmentActionMenu({ item, actions: p, onRemind }: { item: Item; actions: AssignmentActions; /** P3 — «تذكير من لم يسلّم» (absent → not offered). */ onRemind?: () => void }) {
   const can = useCan();
   const archived = item.status === "archived";
   // Tadris+ P8-B1 — only the actions the teacher's access allows (presentation only: the server refuses the others anyway); a
@@ -73,6 +75,7 @@ export function AssignmentActionMenu({ item, actions: p }: { item: Item; actions
         {schedule && (item.status !== "published"
           ? <button type="button" className="eb-menu-item" onClick={() => p.onPublish(item)} disabled={p.busy}><IconUpload size={16} />نشر</button>
           : <button type="button" className="eb-menu-item" onClick={() => p.onUnpublish(item)} disabled={p.busy}><IconEyeOff size={16} />إيقاف النشر</button>)}
+        {schedule && onRemind && <button type="button" className="eb-menu-item" onClick={onRemind} disabled={p.busy}><IconBell size={16} />تذكير من لم يسلّم</button>}
         {details && <button type="button" className="eb-menu-item" onClick={() => p.onEditDetails?.(item)} disabled={p.busy}><IconEdit size={16} />تعديل العنوان والتعليمات</button>}
         {schedule && <>
           <button type="button" className="eb-menu-item" onClick={() => p.onEditAttempts(item)} disabled={p.busy}><IconEdit size={16} />تعديل عدد المحاولات</button>
@@ -89,6 +92,10 @@ export default function AssignmentList(p: AssignmentListProps) {
   const can = useCan();
   const [showAllClosed, setShowAllClosed] = useState(false);
   const grade = can("assignments.grading.grade");   // presentation only: the gradebook's own capability for «تصحيح الآن»
+  // Assignments home P3 — selection and reminders need the schedule capability (the server's own for both requests).
+  const schedule = can(ASSIGNMENT_ACTION_CAPS.schedule);
+  const sel = !p.showArchived && schedule ? p.selection : undefined;
+  const remindable = (item: Item) => p.now !== undefined && canRemind(item, p.progress, p.now);
   function renderRow(item: Item) {
     const selected = item.assignmentId === p.selectedId;
     const archived = item.status === "archived";
@@ -100,7 +107,8 @@ export default function AssignmentList(p: AssignmentListProps) {
     // Assignments home P2 — «صحّح (N)»: the server's pending count of a published assignment, for a teacher who may grade.
     const pending = !archived && item.status === "published" && prog ? prog.pendingReview : 0;
     return (
-      <li key={item.assignmentId} className={"assignment-row eb-assign-row" + (selected ? " selected" : "") + (archived ? " archived" : "")}>
+      <li key={item.assignmentId} className={"assignment-row eb-assign-row" + (selected ? " selected" : "") + (archived ? " archived" : "") + (sel ? " has-pick" : "") + (sel?.picked.has(item.assignmentId) ? " is-picked" : "")}>
+        {sel && <input type="checkbox" className="eb-assign-pick" aria-label={"تحديد «" + item.title + "»"} checked={sel.picked.has(item.assignmentId)} onChange={() => sel.onToggle(item.assignmentId)} disabled={p.busy} />}
         <div className="eb-assign-row-main">
           <div className="eb-assign-row-title"><strong>{item.title}</strong><StatusBadge tone={life ? life.tone : item.status === "published" ? "success" : item.status === "archived" ? "neutral" : "warn"} className={"assignment-status " + item.status}>{life ? life.badge : STATUS_LABEL[item.status]}</StatusBadge></div>
           <span className="eb-assign-row-meta">{item.className}{item.className ? " · " : ""}{questionsLabel(item.questionCount)} · {marksLabel(item.totalMarks)} · {attemptsLabel(item.maxAttempts || 1)} · {item.durationMinutes ? minutesLabel(item.durationMinutes) : "بدون مؤقت"}{item.attemptPolicy && item.attemptPolicy !== "continuous" ? " · " + attemptPolicyLabel(item.attemptPolicy) : ""}</span>
@@ -110,7 +118,7 @@ export default function AssignmentList(p: AssignmentListProps) {
         <div className="eb-assign-row-actions">
           {pending > 0 && grade && p.onReview && <button type="button" className="eb-button is-small is-primary eb-assign-review" onClick={e => p.onReview?.(item, e.currentTarget)} disabled={p.busy}>صحّح ({pending})</button>}
           <button type="button" className="eb-button is-small" aria-pressed={selected} onClick={e => p.onOpen(item, e.currentTarget)} disabled={p.busy}>فتح</button>
-          <AssignmentActionMenu item={item} actions={p} />
+          <AssignmentActionMenu item={item} actions={p} onRemind={p.selection && remindable(item) ? () => p.selection?.onRemind([item]) : undefined} />
         </div>
       </li>
     );
@@ -125,6 +133,7 @@ export default function AssignmentList(p: AssignmentListProps) {
     <section className="eb-assign-list" aria-labelledby="eb-assign-list-title" hidden={p.hidden}>
       <h2 id="eb-assign-list-title" className="eb-visually-hidden">{p.showArchived ? "الواجبات المؤرشفة" : "الواجبات الحالية"}</h2>
       {p.loading && p.items.length === 0 && <div className="platform-loading" role="status">جارٍ تحميل الواجبات...</div>}
+      {sel && p.items.length > 0 && <SelectionBar items={p.items} sel={sel} busy={p.busy} remindable={remindable} />}
       {p.grouped && p.now !== undefined
         ? <ul className={"assignment-list eb-assign-rows is-grouped" + (p.view === "compact" ? " is-compact" : "")}>
             {groupAssignments(p.items, p.progress, p.now).map(g => {
@@ -144,6 +153,30 @@ export default function AssignmentList(p: AssignmentListProps) {
         : <ul className={"assignment-list eb-assign-rows" + (p.view === "compact" ? " is-compact" : "")}>{p.items.map(renderRow)}</ul>}
       {empty}
     </section>
+  );
+}
+
+/**
+ * Assignments home P3 — the selection bar over the list: «تحديد الكل (N)» (every assignment of the current list, also the closed
+ * ones a grouped view shortens), then — once something is selected — the count and the bulk actions. «تذكير» counts only the
+ * selected assignments still accepting submissions; «أرشفة» takes them all (the server keeps one with an active attempt).
+ */
+function SelectionBar({ items, sel, busy, remindable }: { items: Item[]; sel: NonNullable<AssignmentListProps["selection"]>; busy: boolean; remindable: (item: Item) => boolean }) {
+  const chosen = items.filter(x => sel.picked.has(x.assignmentId)), toRemind = chosen.filter(remindable);
+  const all = chosen.length === items.length, some = chosen.length > 0 && !all;
+  return (
+    <div className={"eb-assign-selection" + (chosen.length ? " is-active" : "")} role="group" aria-label="تحديد الواجبات">
+      <label className="eb-assign-select-all">
+        <input type="checkbox" checked={all} ref={el => { if (el) el.indeterminate = some; }} onChange={() => sel.onAll(items.map(x => x.assignmentId), !all)} disabled={busy} />
+        تحديد الكل ({items.length})
+      </label>
+      {chosen.length > 0 && <>
+        <strong className="eb-assign-selection-n" role="status">محدد: {assignmentsLabel(chosen.length)}</strong>
+        <button type="button" className="eb-button is-small" onClick={() => sel.onRemind(toRemind)} disabled={busy || toRemind.length === 0}><IconBell size={16} />تذكير من لم يسلّم ({toRemind.length})</button>
+        <button type="button" className="eb-button is-small" onClick={() => sel.onArchive(chosen)} disabled={busy}><IconArchive size={16} />أرشفة ({chosen.length})</button>
+        <button type="button" className="eb-button is-small is-quiet" onClick={sel.onClear} disabled={busy}>إلغاء التحديد</button>
+      </>}
+    </div>
   );
 }
 
