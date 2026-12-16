@@ -2,6 +2,7 @@
 // alone and reused by the 21G.2+ pages: the master-list scope, the gradebook rows (search · filter · sort), the item-analysis order
 // and summary, and the drill-in gradebook view. No React, no requests.
 import { resolveGradingStatus, type GradingStatus } from "../gradingStatus";
+import { matchesTypeFilter, type TypeFilter } from "./assignmentType";
 import { gradebookFilterFor, drillStudentId, type AssignmentDrill } from "./drillTarget";
 import type { Item, StudentResult, GradebookFilter, GradebookSort, ItemAnalysis, AnalysisSort, QuestionStat } from "./types";
 import { matchesTimeFilter, type TimeFilter } from "./assignmentsHome";
@@ -18,11 +19,12 @@ export const rowGrading = (s: StudentResult): GradingStatus => (s.gradingStatus 
  * invariant "a visible AssignmentDetail belongs to the current master-list scope", so the two can never disagree. `q` is already
  * trimmed + lowercased (normalizeQuery).
  */
-export type MasterScope = { classId: string; showArchived: boolean; q: string; /** Phase 21G.2 — the home's time filter (current view only), judged at `now`. */ time?: TimeFilter; now?: number };
+export type MasterScope = { classId: string; showArchived: boolean; q: string; /** Phase 21G.2 — the home's time filter (current view only), judged at `now`. */ time?: TimeFilter; now?: number; /** P4 — the type filter ("" = every type, "none" = untyped). */ type?: TypeFilter };
 export function matchesMasterScope(x: Item, s: MasterScope): boolean {
   if (s.classId && x.classId !== s.classId) return false;
   if (s.showArchived ? x.status !== "archived" : x.status === "archived") return false;
   if (!s.showArchived && s.time && s.time !== "all" && !matchesTimeFilter(x, s.time, s.now ?? 0)) return false;
+  if (!matchesTypeFilter(x, s.type)) return false;
   if (s.q && ![x.title, x.className].join(" ").toLocaleLowerCase("ar").includes(s.q)) return false;
   return true;
 }
