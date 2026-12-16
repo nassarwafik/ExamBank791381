@@ -2345,6 +2345,11 @@
       "page": "review-pending",
       "viewport": "all",
       "reason": "Assignment type P4 (owner decision 2026-12-16) — the assignment page behind the review dialog (pending filter) keeps the assignments toolbar, which gains the «النوع» filter and can wrap onto one more line on narrow widths; the review dialog itself is unchanged."
+    },
+    {
+      "page": "project-dashboard",
+      "viewport": "all",
+      "reason": "Dashboard figures PC6 (owner request 2026-12-16) — each figure of «لوحة المشروع» opens the list it counts: the number carries a small round chevron (the tile is one button over the unchanged label and hint), and the «بلا تحديث» count in its hint is a small tinted button. Labels, numbers, hints, tones and the layout are unchanged."
     }
   ]
 }

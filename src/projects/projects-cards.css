@@ -1,4 +1,4 @@
-/* PC1–PC3 — the projects pages in the learning library's card design (owner request 2026-12-16).
+/* PC1–PC6 — the projects pages in the learning library's card design (owner request 2026-12-16).
    PC1: each project in «المشاريع» is a toned card (a tinted dotted band, a round topic cover overlapping it, the project code
         as a tinted tag, the tracks as chips, what waits on a warm strip and a toned, round «فتح المشروع»).
    PC2: each student in «تقدّم الطلاب» is a card with an initials avatar, a state edge (complete / no update / not started /
@@ -7,6 +7,7 @@
    PC4: the student's project file: an initials avatar in the state's colour, the rank hero on a soft band, the progress in
         one soft panel and the next step of each track as a tile with «قيّم الآن»;
         the whole top turns green once the student finished (100%).
+   PC6: each figure of «لوحة المشروع» opens the list it counts (a tile-wide button over the unchanged label and hint).
    Presentation only: names, texts, roles, buttons and requests are unchanged; PC4 adds one navigation button per track
    («قيّم الآن» focuses that stage's score field, as the evaluation mode already does; it writes nothing). The look comes from projectLook.ts (a static
    table keyed by the project code). Scope: `.eb-pc-*` only; it supersedes, by specificity, the flat UX-R10 card rules of
@@ -285,6 +286,33 @@
 .eb-student-profile.eb-pc-profile[data-state="complete"] .eb-prh { border-color: color-mix(in srgb, var(--eb-success) 55%, transparent); }
 .eb-student-profile.eb-pc-profile[data-state="complete"] .eb-pc-avatar { position: relative; background: var(--eb-success); color: var(--eb-surface); border-color: var(--eb-success); }
 
+/* ================= PC6 — the dashboard's figures open their list ================= */
+/* The figure is ONE button whose ::after stretches over its tile, so the whole tile answers a click (the assignments KPIs' pattern);
+   the «بلا تحديث» count in a hint is its own button above that layer. A small chevron says the tile leads somewhere. */
+.eb-pc-stats .eb-stat-card:has(.eb-pc-stat-go) { cursor: pointer; transition: background-color var(--eb-dur) var(--eb-ease), box-shadow var(--eb-dur) var(--eb-ease); }
+.eb-pc-stats .eb-stat-card:has(.eb-pc-stat-go):hover { background: color-mix(in srgb, var(--eb-stat-accent) 7%, var(--eb-surface)); }
+.eb-pc-stats .eb-stat-card:has(.eb-pc-stat-go:focus-visible) { background: color-mix(in srgb, var(--eb-stat-accent) 7%, var(--eb-surface)); }
+.eb-pc-stat-go {
+  display: inline-flex; align-items: center; gap: var(--eb-space-1); padding: 0; border: 0; background: none;
+  color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer;
+}
+.eb-pc-stat-go::after { content: ""; position: absolute; inset: 0; }
+.eb-pc-stat-go:focus-visible { outline: var(--eb-focus-ring); outline-offset: var(--eb-focus-offset); border-radius: var(--eb-r-sm); }
+.eb-pc-stat-go > svg {
+  inline-size: 22px; block-size: 22px; padding: 4px; border-radius: 50%;
+  color: var(--eb-stat-ink); background: color-mix(in srgb, var(--eb-stat-accent) 12%, var(--eb-surface));
+  opacity: 0.75; transition: opacity var(--eb-dur) var(--eb-ease), transform var(--eb-dur) var(--eb-ease);
+}
+.eb-pc-stats .eb-stat-card:has(.eb-pc-stat-go):hover .eb-pc-stat-go > svg,
+.eb-pc-stat-go:focus-visible > svg { opacity: 1; transform: translateX(-3px); }
+.eb-pc-stat-sub {
+  position: relative; z-index: 1; padding: 0 var(--eb-space-1); border: 0; border-radius: var(--eb-r-sm);
+  background: color-mix(in srgb, var(--eb-stat-accent) 12%, var(--eb-surface)); color: var(--eb-stat-ink);
+  font: inherit; font-weight: var(--eb-fw-bold); text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
+}
+.eb-pc-stat-sub:hover { background: color-mix(in srgb, var(--eb-stat-accent) 22%, var(--eb-surface)); }
+.eb-pc-stat-sub:focus-visible { outline: var(--eb-focus-ring); outline-offset: var(--eb-focus-offset); }
+
 /* ---------- Phone ---------- */
 @media (max-width: 767px) {
   .eb-projects-hub .eb-project-cards:has(> .eb-pc-hub) { grid-template-columns: minmax(0, 1fr); }
@@ -303,6 +331,8 @@
   .eb-project-students .eb-student-card.eb-pc-student { transition: none; }
   .eb-projects-hub .eb-project-card.eb-pc-hub:hover,
   .eb-project-students .eb-student-card.eb-pc-student:hover { transform: none; }
+  .eb-pc-stats .eb-stat-card:has(.eb-pc-stat-go), .eb-pc-stat-go > svg { transition: none; }
+  .eb-pc-stats .eb-stat-card:has(.eb-pc-stat-go):hover .eb-pc-stat-go > svg, .eb-pc-stat-go:focus-visible > svg { transform: none; }
 }
 
 @media (forced-colors: active) {
@@ -313,9 +343,10 @@
   .eb-pc-band { background: Canvas; border-block-end: 1px solid CanvasText; }
   .eb-pc-student .eb-student-card-counts > span { border: 1px solid CanvasText; }
   .eb-project-students .eb-student-card.eb-pc-student[data-state="complete"] { border: 3px double CanvasText; }
+  .eb-pc-stat-sub { border: 1px solid ButtonText; }
 }
 
 @media print {
-  .eb-pc-band { display: none; }
+  .eb-pc-band, .eb-pc-stat-go > svg { display: none; }
   .eb-projects-hub .eb-pc-hub .eb-project-card-head { margin-block-start: 0; }
 }

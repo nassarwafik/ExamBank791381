@@ -23,6 +23,8 @@ type Props = {
   onOpenStudent: (studentId: string, trigger: HTMLElement) => void;
   /** Phase P4 — the students as currently shown (filter + search applied, in order): the profile's «السابق / التالي». */
   onVisibleChange?: (students: { studentId: string; displayName: string }[]) => void;
+  /** PC6 — the filter the list opens on (a dashboard figure); the teacher's chips change it as usual. */
+  initialFilter?: StudentFilter;
 };
 
 const FILTERS: { key: StudentFilter; label: string }[] = [
@@ -41,13 +43,13 @@ const STUDENTS_VIEWS = oneOf<StudentsView>(["cards", "table"]);
 // The class's student cards for one project: ONE `students` read per class/project (and per explicit reload);
 // search and filters are client-side over the already-loaded cards (zero requests). Card values are the
 // exact API fields; nothing is recomputed here.
-export default function ProjectStudentCards({ token, projectCode, classId, tracks, reloadNonce = 0, headingRef, onOpenStudent, onVisibleChange }: Props) {
+export default function ProjectStudentCards({ token, projectCode, classId, tracks, reloadNonce = 0, headingRef, onOpenStudent, onVisibleChange, initialFilter = "all" }: Props) {
   const [cards, setCards] = useState<StudentCard[]>([]);
   const [lateThreshold, setLateThreshold] = useState(DEFAULT_LATE_THRESHOLD);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState<StudentFilter>("all");
+  const [filter, setFilter] = useState<StudentFilter>(initialFilter);
   // Phase P-5 — the teacher's order and view (cards or a compact table); both apply to the same filtered list.
   const [sort, setSort] = useState<StudentSort>("name");
   const [view, setView] = useDevicePref<StudentsView>("view.projectStudents", "cards", STUDENTS_VIEWS);   // Tadris+ P8-B2b — on this device
