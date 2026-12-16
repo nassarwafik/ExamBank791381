@@ -104,7 +104,7 @@ export default function ClassesPane(p: ClassesPaneProps) {
             <li key={classroom.classId} className={"class-row eb-class-row" + (selected ? " selected" : "") + (active ? "" : " archived")}>
               <button type="button" className="eb-class-select" aria-pressed={selected} onClick={() => p.onSelect(classroom.classId)}>
                 <span className="eb-class-name">{classroom.name}</span>
-                <span className="eb-class-meta">{classroom.grade || "—"} · {arabicCount(classroom.studentCount, STUDENTS)}{classroom.schoolYear ? <> · <bdi dir="ltr">{classroom.schoolYear}</bdi></> : ""}</span>
+                <span className="eb-class-meta"><bdi>{classroom.grade || "—"}</bdi> · {arabicCount(classroom.studentCount, STUDENTS)}{classroom.schoolYear ? <> · <bdi dir="ltr">{classroom.schoolYear}</bdi></> : ""}</span>
                 <span className="eb-class-chips">
                   {classroom.classType === "tutoring" && <span className="eb-chip is-tutoring">تعليم فردي</span>}
                   {codes.length ? codes.map(code => <span key={code} className="eb-chip">{p.projectTitle(code)}</span>) : <span className="eb-chip is-muted">بدون مشروع</span>}

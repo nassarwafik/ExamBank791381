@@ -948,6 +948,14 @@ function TeacherPlatform(props:TeacherPlatformProps){
   setSelectedIds(prev=>prev.includes(id)?prev.filter(x=>x!==id):[...prev,id]);
  }
 
+ // Roster polish R2 — «تحديد الذين لم يدخلوا»: every student of the class who never logged in (not archived; a shared student's
+ // account is not this teacher's to change), shown on their own and with the search cleared so the whole selection is visible
+ // (a bulk action applies only to visible rows). Selecting changes nothing on the server.
+ function selectNeverLogged(){
+  setStatusFilter("neverLogged");setSearchText("");
+  setSelectedIds(rosterStudents.filter(s=>!s.archived&&!s.lastLoginAt&&!s.shared).map(s=>s.userId));
+ }
+
  function toggleSelectVisible(){
   const visibleIds=visibleStudents.filter(s=>!s.shared).map(s=>s.userId);   // Tadris+ P11-A: a shared student's account is not this teacher's to change
   const allSelected=visibleIds.length>0&&visibleIds.every(id=>selectedIds.includes(id));
@@ -1058,7 +1066,7 @@ function TeacherPlatform(props:TeacherPlatformProps){
     onOpenProfile={student=>void openProfile(student)} onOpenHistory={student=>void openHistory(student.userId)} onEdit={startEdit}
     onCopyIdentity={student=>void copyText(student.identityNumber||student.code,"✓ تم نسخ رقم الهوية.")}
     onToggleActive={student=>void toggleStudent(student)} onArchive={student=>void archiveStudent(student)} onDelete={student=>void deleteStudent(student)}
-    onUnenroll={student=>void unenrollStudent(student)}
+    onUnenroll={student=>void unenrollStudent(student)} onSelectNeverLogged={selectNeverLogged}
     bulk={{targetClasses:classes.filter(c=>isActiveClass(c)&&c.classId!==selectedClassId),targetClassId:bulkTargetClassId,onTargetChange:setBulkTargetClassId,onAction:operation=>void runBulkAction(operation)}}
     credentialBox={credentialBox}
     onCopyCredentialBox={()=>{if(credentialBox)void copyText(credentialText(credentialBox.name,credentialBox.identityNumber,credentialBox.password),"✓ تم نسخ بيانات الدخول.")}}

@@ -235,6 +235,9 @@ describe("R32 — edit", () => {
     fireEvent.click(within(modal).getByRole("button", { name: "حفظ التغييرات" }));
     await screen.findByText("✓ تم حفظ تعديلات الطالب.");
     const row = rowOf("عليّ");
+    expect(within(row).queryByText("555555555")).toBeNull();                                 // roster polish R1: masked on screen…
+    expect(row.querySelector("td.eb-col-identity")?.textContent).toContain("••••555");
+    fireEvent.click(screen.getByRole("button", { name: "إظهار أرقام الهوية" }));             // …until the teacher asks
     expect(within(row).getByText("555555555")).toBeTruthy();
     expect(likes("عليّ")).toBe("2");
     expect(within(row).getByRole("button", { name: /^الواجبات \(3\)/ })).toBeTruthy();
