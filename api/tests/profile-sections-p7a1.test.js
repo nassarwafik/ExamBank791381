@@ -96,9 +96,18 @@ describe("P7-A1 — the roster's submitted-assignments count", () => {
     expect(r.jsonBody.students.every(x => x.submittedAssignmentsCount === 0)).toBe(true);
     expect(st.lists.filter(p => p.startsWith(SUB))).toEqual([]);
   });
+  it("R4 — learning-only: no «سلّم س من م» either (the field is absent, not zero)", async () => {
+    const r = await rosterOf(setup());
+    expect(r.status).toBe(200);
+    expect(r.jsonBody.students.every(x => !("assignmentProgress" in x))).toBe(true);
+  });
   it("full-teaching: the counts as before", async () => {
     const r = await rosterOf(setup({ preset: "full-teaching", version: 2 }));
     expect(r.jsonBody.students.find(x => x.userId === "s01").submittedAssignmentsCount).toBeGreaterThan(0);
+  });
+  it("R4 — full-teaching: each active row carries assignmentProgress", async () => {
+    const r = await rosterOf(setup({ preset: "full-teaching", version: 2 }));
+    expect(r.jsonBody.students.filter(x => !x.archived).every(x => x.assignmentProgress && typeof x.assignmentProgress === "object")).toBe(true);
   });
 });
 void NOW;

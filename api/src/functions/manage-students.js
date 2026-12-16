@@ -49,6 +49,9 @@ const { unenrollStudent, EnrollmentRefusal, pendingInSharedClasses, sharedPendin
 const { isSafeId, normalizeIdentityNumber, cleanText, LIMITS } = require("../lib/roster-input");
 const { createPendingGradingReader, pendingGradingMessage } = require("../lib/pending-grading");
 const { loadDocs, loadEntries, listEntries } = require("../lib/classes-students-read-cache");
+// Roster polish R4 — the roster's «الواجبات» column: «سلّم س من م» per student of the listed class (owner decisions 2026-12-16).
+const { loadPublishedAssignmentsForClasses } = require("../lib/class-assignment-index");
+const { deriveStudentAssignmentProgress, excusedAssignments } = require("../lib/student-assignment-progress");
 
 // Thrown from inside a mutateJsonWithRetry callback to mean "nothing to do" (target document is
 // missing, or already in the desired state) — caught at each call site and treated as a silent
@@ -166,8 +169,9 @@ async function getClassroom(container, classId) {
 // every mutation below still asks studentOk, which a shared class never satisfies. The profile photo is not offered (its route serves
 // the home teacher only), and «الواجبات (N)» counts the submissions of the LISTED class only — never the other teacher's.
 const sharedRow = (student, classId) => ({ ...publicStudent(student), classId, archived: false, shared: true, profilePhoto: null });
-async function listStudents(container, classId, includeArchived = false, obs = null, canSee = null, withSubmissions = true, sharedVisible = null) {
+async function listStudents(container, classId, includeArchived = false, obs = null, canSee = null, withSubmissions = true, sharedVisible = null, opts = {}) {
   const result = [];
+  const joinedAtOf = new Map();   // R4 — a shared student's addedAt in the listed class (the only reliable join time)
   // Roadmap #25: this scan already yields the AUTHORITATIVE member set of the class, so the roster index is
   // reconciled here for free (zero extra list operations / downloads; at most one class write when drifted).
   const scanStartedAt = Date.now();
@@ -178,7 +182,11 @@ async function listStudents(container, classId, includeArchived = false, obs = n
   for (const student of userDocs) {
     if (!student || student.role !== "student") continue;
     if (classId && isStudentInClass(student, classId)) memberIds.push(String(student.userId || ""));
-    if (classId && isStudentSharedIn(student, classId)) { result.push(sharedRow(student, classId)); continue; }
+    if (classId && isStudentSharedIn(student, classId)) {
+      result.push(sharedRow(student, classId));
+      joinedAtOf.set(String(student.userId || ""), (sharedClassEntries(student).find(e => e.classId === classId) || {}).addedAt || "");
+      continue;
+    }
     if (classId && String(student.classId || "") !== classId) continue;
     if (canSee && !canSee(student)) {
       // every class of the viewer: a student who is theirs only through a shared class is listed once, in the first such class
@@ -208,6 +216,8 @@ async function listStudents(container, classId, includeArchived = false, obs = n
   const idSet = new Set(result.map(s => s.userId));
   const sharedClassOf = new Map(result.filter(s => s.shared === true).map(s => [s.userId, s.classId]));   // P11-A
   const submittedSets = new Map(); // studentId -> Set<assignmentId>
+  const classSubs = new Map();     // R4: studentId -> Map<assignmentId, submission> of the listed class's assignments
+  const classUnreadable = new Map(); // R4: studentId -> Set<assignmentId> whose submission was listed but could not be read
   if (idSet.size && withSubmissions) {   // Tadris+ P7-A1: without assignments.assignment.view no submission is read (count 0)
     // Roadmap #27: select the roster students' submission blobs by NAME, then download them concurrently (S.2: through the
     // ETag-verified cache, with the ETag this same listing reports).
@@ -224,6 +234,16 @@ async function listStudents(container, classId, includeArchived = false, obs = n
     }
     const submissions = await loadEntries(container, candidates);
     candidates.forEach((cand, i) => {
+      if (classId) {
+        const doc = submissions[i];
+        if (doc && typeof doc === "object" && String(doc.studentId || "") === cand.studentId && String(doc.assignmentId || "") === cand.assignmentId) {
+          if (!classSubs.has(cand.studentId)) classSubs.set(cand.studentId, new Map());
+          classSubs.get(cand.studentId).set(cand.assignmentId, doc);
+        } else {
+          if (!classUnreadable.has(cand.studentId)) classUnreadable.set(cand.studentId, new Set());
+          classUnreadable.get(cand.studentId).add(cand.assignmentId);
+        }
+      }
       const attempts = Array.isArray(submissions[i]?.attempts) ? submissions[i].attempts : [];
       if (!attempts.length) return;
       // P11-A — a shared row counts the work handed in to the listed class only (the submission carries its assignment's class)
@@ -238,10 +258,35 @@ async function listStudents(container, classId, includeArchived = false, obs = n
   // aggregateRecognition, name-selected posts, never a full scan) also feeds the student dashboard's recognition.
   const recognition = idSet.size ? await aggregateRecognition(container, [...idSet]) : new Map();
 
+  // R4 — «سلّم س من م» for the listed class, only for a viewer who may see assignments (the field is absent otherwise). Read-only;
+  // a fault reading the class's assignments or gradebook marks the column unavailable for the class — never a count it cannot vouch for.
+  let progressOf = null;
+  if (classId && idSet.size && withSubmissions) {
+    try {
+      const idx = await loadPublishedAssignmentsForClasses(container, [classId], opts.deps || {}, obs);
+      const assignments = idx.byClass.get(classId) || [];
+      const [scheme, entries] = await Promise.all([
+        downloadJsonOrNull(container, "platform/gradebooks/" + classId + "/scheme.json"),
+        downloadJsonOrNull(container, "platform/gradebooks/" + classId + "/entries.json")
+      ]);
+      const excused = excusedAssignments(scheme, entries);
+      const nowMs = typeof opts.nowMs === "number" ? opts.nowMs : Date.now();
+      progressOf = userId => deriveStudentAssignmentProgress({
+        classId, assignments, nowMs,
+        submissions: classSubs.get(userId), unreadable: classUnreadable.get(userId), excused: excused.get(userId),
+        joinedAt: joinedAtOf.get(userId) || ""
+      });
+    } catch (error) {
+      obs?.logWarn?.("students.assignmentProgress.unavailable", { classId, retryable: true, error: String(error?.message || error) });
+      progressOf = () => ({ unavailable: true });
+    }
+  }
+
   return result.map(student => ({
     ...student,
     submittedAssignmentsCount: submittedSets.get(student.userId)?.size || 0,
-    likesCount: recognition.get(student.userId)?.receivedReactionCount || 0
+    likesCount: recognition.get(student.userId)?.receivedReactionCount || 0,
+    ...(progressOf && !student.archived ? { assignmentProgress: progressOf(student.userId) } : {})
   }));
 }
 
@@ -1332,7 +1377,7 @@ async function manageStudentsHandler(request, deps = {}, obs = null) {
         return {
           status: 200,
           headers: NO_STORE,
-          jsonBody: { ok: true, students: await listStudents(container, classId, includeArchived, obs, canSee, grants.has(ASSIGNMENTS_CAPABILITY), tenant ? id => classIdAllowed(allowedClasses, id) : null) }
+          jsonBody: { ok: true, students: await listStudents(container, classId, includeArchived, obs, canSee, grants.has(ASSIGNMENTS_CAPABILITY), tenant ? id => classIdAllowed(allowedClasses, id) : null, { nowMs: deps.nowMs }) }
         };
       }
 
