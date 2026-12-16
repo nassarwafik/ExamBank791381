@@ -41,6 +41,6 @@ export type StudentProfile = {
   withheld?: string[];
 };
 export type SortKey = "firstName" | "familyName" | "identityNumber" | "status" | "assignments";
-export type StatusFilter = "all" | "active" | "disabled" | "archived" | "neverLogged";
+export type StatusFilter = "all" | "active" | "disabled" | "archived" | "neverLogged" | "missedAssignment";
 export type BulkOperation = "activate" | "deactivate" | "archive" | "unarchive" | "move" | "resetpasswords" | "delete";
 export type ProfileSection = "summary" | "history";

@@ -41,6 +41,11 @@ export function progressTone(p: ReadyProgress): "calm" | "attention" | "danger" 
   return p.missing >= 2 ? "danger" : p.missing === 1 ? "attention" : "calm";
 }
 
+/** Roster polish R5 (decision 7) — the «فاتهم واجب» figure and filter: a current count that says at least one was missed. */
+export function hasMissed(p: AssignmentProgress | undefined | null): boolean {
+  return isReady(p) && p.missing > 0;
+}
+
 /** The «الواجبات» sort: ascending puts the lowest share handed in first (ties: more missed first); «لا واجبات مستحقّة» after 100 %.
  *  A row without counts (archived, no access, unavailable) is not comparable: null, and the caller keeps it last in both directions. */
 export function progressSortKey(p: AssignmentProgress | undefined | null): { share: number; missing: number } | null {

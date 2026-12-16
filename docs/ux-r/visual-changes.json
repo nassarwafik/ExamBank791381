@@ -2297,6 +2297,36 @@
       "reason": "Student project file PC4 (owner request 2026-12-16) — an initials avatar in the student's state colour beside the unchanged heading, the rank hero on a soft dotted band, the progress bars in one soft panel, and «الخطوة التالية» as a heading over one tile per track (same text; a «قيّم الآن» button that focuses that stage's score field; a finished track is a green tile with a tick). A finished student's (100%) summary turns green as a whole. The stage table, the save bar and the evaluation card are unchanged."
     },
     {
+      "page": "students",
+      "viewport": "all",
+      "reason": "Roster polish R5 (owner decisions 2026-12-16) — the roster summary strip gains a sixth figure «فاتهم واجب» (the students who missed at least one assignment, by the R4 count; toned danger, a quiet zero when nobody missed — the screenshot data has no assignment due, so it reads «0»), shown only where the server sent assignment counts; like the other figures it filters the roster. The strip lays six figures in one row, three columns on a tablet (two rows) and two on a phone. The focus / hover / menu scenes are captured on this page, so they show the same strip."
+    },
+    {
+      "page": "state-focus-field",
+      "viewport": "all",
+      "reason": "Roster polish R5 (owner decisions 2026-12-16) — the roster summary strip gains a sixth figure «فاتهم واجب» (the students who missed at least one assignment, by the R4 count; toned danger, a quiet zero when nobody missed — the screenshot data has no assignment due, so it reads «0»), shown only where the server sent assignment counts; like the other figures it filters the roster. The strip lays six figures in one row, three columns on a tablet (two rows) and two on a phone. The focus / hover / menu scenes are captured on this page, so they show the same strip."
+    },
+    {
+      "page": "state-focus-nav",
+      "viewport": "all",
+      "reason": "Roster polish R5 (owner decisions 2026-12-16) — the roster summary strip gains a sixth figure «فاتهم واجب» (the students who missed at least one assignment, by the R4 count; toned danger, a quiet zero when nobody missed — the screenshot data has no assignment due, so it reads «0»), shown only where the server sent assignment counts; like the other figures it filters the roster. The strip lays six figures in one row, three columns on a tablet (two rows) and two on a phone. The focus / hover / menu scenes are captured on this page, so they show the same strip."
+    },
+    {
+      "page": "state-focus-row-action",
+      "viewport": "all",
+      "reason": "Roster polish R5 (owner decisions 2026-12-16) — the roster summary strip gains a sixth figure «فاتهم واجب» (the students who missed at least one assignment, by the R4 count; toned danger, a quiet zero when nobody missed — the screenshot data has no assignment due, so it reads «0»), shown only where the server sent assignment counts; like the other figures it filters the roster. The strip lays six figures in one row, three columns on a tablet (two rows) and two on a phone. The focus / hover / menu scenes are captured on this page, so they show the same strip."
+    },
+    {
+      "page": "state-hover-row",
+      "viewport": "all",
+      "reason": "Roster polish R5 (owner decisions 2026-12-16) — the roster summary strip gains a sixth figure «فاتهم واجب» (the students who missed at least one assignment, by the R4 count; toned danger, a quiet zero when nobody missed — the screenshot data has no assignment due, so it reads «0»), shown only where the server sent assignment counts; like the other figures it filters the roster. The strip lays six figures in one row, three columns on a tablet (two rows) and two on a phone. The focus / hover / menu scenes are captured on this page, so they show the same strip."
+    },
+    {
+      "page": "state-menu-open",
+      "viewport": "all",
+      "reason": "Roster polish R5 (owner decisions 2026-12-16) — the roster summary strip gains a sixth figure «فاتهم واجب» (the students who missed at least one assignment, by the R4 count; toned danger, a quiet zero when nobody missed — the screenshot data has no assignment due, so it reads «0»), shown only where the server sent assignment counts; like the other figures it filters the roster. The strip lays six figures in one row, three columns on a tablet (two rows) and two on a phone. The focus / hover / menu scenes are captured on this page, so they show the same strip."
+    },
+    {
       "page": "assignments",
       "viewport": "all",
       "reason": "Assignments home P3 (owner request 2026-12-16) — a selection bar («تحديد الكل (N)», then the count, «تذكير من لم يسلّم (N)», «أرشفة (N)» and «إلغاء التحديد») sits over the list and each row starts with its own checkbox, for a teacher who may schedule assignments; the toolbar gains the «القائمة / التقويم» switch (the list stays the default)."
