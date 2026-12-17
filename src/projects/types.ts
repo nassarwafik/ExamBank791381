@@ -58,6 +58,8 @@ export type ClassSummary = {
   avgOverall: number;
   trackAverages: Record<string, number>;
   completedCount: number;
+  /** Additive (present only when the class's exam form was opened): every stage done AND the form handed in. */
+  completedWithFormCount?: number;
   studentsReadyForReview: number;
   totalReadyStages: number;
   /** Phase P6 — additive (absent on older payloads): the students' own marks awaiting the teacher's confirmation. */

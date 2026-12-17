@@ -117,6 +117,8 @@
 .eb-pc-student[data-state="stale"], .eb-pc-profile[data-state="stale"] { --pc-state: var(--eb-warn);    --pc-state-soft: var(--eb-warn-bg);    --pc-state-ink: var(--eb-warn-tx); }
 .eb-pc-student[data-state="ready"], .eb-pc-profile[data-state="ready"] { --pc-state: var(--eb-info);    --pc-state-soft: var(--eb-info-bg);    --pc-state-ink: var(--eb-info-tx); }
 .eb-pc-student[data-state="not-started"], .eb-pc-profile[data-state="not-started"] { --pc-state: var(--eb-line-2);  --pc-state-soft: var(--eb-surface-2);  --pc-state-ink: var(--eb-muted); }
+/* Every stage done, the exam form not handed in yet (owner request 2026-12-17): its own colour, never the finished green. */
+.eb-pc-student[data-state="form-pending"] { --pc-state: var(--eb-book-orange); --pc-state-soft: var(--eb-book-orange-soft); --pc-state-ink: var(--eb-book-orange-ink); }
 
 .eb-project-students .eb-student-card.eb-pc-student {
   gap: var(--eb-space-3); padding: var(--eb-space-4);
@@ -176,6 +178,28 @@
 .eb-pc-progress .eb-pc-overall .eb-progress-head { font-size: var(--eb-fs-13); color: var(--eb-text-heading); }
 .eb-pc-progress .eb-pc-overall .eb-progress-track { block-size: 10px; }
 .eb-pc-tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: var(--eb-space-2) var(--eb-space-3); }
+
+/* «form-pending» — tinted like the finished card, in orange: the stages are done, the form is what is left. */
+.eb-project-students .eb-student-card.eb-pc-student[data-state="form-pending"] {
+  border-color: color-mix(in srgb, var(--eb-book-orange) 45%, transparent); border-block-start-color: var(--eb-book-orange);
+  background: linear-gradient(160deg, var(--eb-book-orange-soft), var(--eb-surface) 70%);
+}
+.eb-pc-student[data-state="form-pending"] .eb-pc-progress { background: color-mix(in srgb, var(--eb-book-orange-soft) 70%, var(--eb-surface)); }
+.eb-pc-student[data-state="form-pending"] .eb-student-card-name strong { color: var(--eb-book-orange-ink); }
+
+/* The exam form's fill as a small ring beside its state (owner request 2026-12-17); green once it is handed in. */
+.eb-pc-form {
+  display: flex; align-items: center; gap: var(--eb-space-3);
+  padding: var(--eb-space-2) var(--eb-space-3); border: 1px solid var(--eb-line); border-radius: var(--eb-r-lg);
+}
+.eb-pc-form .eb-ring-label { display: none; }
+.eb-pc-form .eb-ring-value { font-size: var(--eb-fs-12); }
+.eb-pc-form-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.eb-pc-form-text strong { font-size: var(--eb-fs-13); color: var(--eb-text-heading); }
+.eb-pc-form-text span { font-size: var(--eb-fs-12); color: var(--eb-muted); }
+.eb-pc-form:not([data-done]) .eb-ring-fill { stroke: var(--pc-state); }
+.eb-pc-form[data-done] { border-color: color-mix(in srgb, var(--eb-success) 40%, transparent); }
+.eb-pc-form[data-done] .eb-pc-form-text span { color: var(--eb-success-tx); }
 
 /* The grade and the project strength as two small tiles. */
 .eb-pc-student .eb-student-card-perf { gap: var(--eb-space-2); }

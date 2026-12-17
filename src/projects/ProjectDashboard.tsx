@@ -47,6 +47,11 @@ export default function ProjectDashboard({ token, projectCode, classId, tracks, 
   if (!summary) return null;
   if (!summary.studentCount) return <EmptyState title="لا يوجد طلاب في هذا الصف بعد." description="أضف طلابًا إلى الصف من صفحة «الصفوف والطلاب» ليظهر تقدّمهم هنا." />;
   const selfStages = summary.totalSelfReportedStages || 0, selfStudents = summary.studentsSelfReported || 0;
+  // «مكتملون» = every stage done and the exam form handed in, where the class has a form (the same reading as the green card
+  // and the «مكتملون» filter); the students who finished the stages but not the form are named in the hint.
+  const withForm = typeof summary.completedWithFormCount === "number";
+  const completed = withForm ? summary.completedWithFormCount! : summary.completedCount;
+  const formPending = withForm ? Math.max(0, summary.completedCount - completed) : 0;
   const notStarted = summary.notStartedCount || 0;                       // Phase P-5c — the server's count (P-5b rule)
   const shortcuts = !readOnly && onOpenBulk && (summary.totalReadyStages > 0 || selfStages > 0);
   // PC6 — each figure opens the list it counts: a student count opens «تقدّم الطلاب» on the matching filter, a stage count opens
@@ -73,7 +78,7 @@ export default function ProjectDashboard({ token, projectCode, classId, tracks, 
       <h2 id="eb-project-overview-title" className="eb-subheading">لوحة المشروع</h2>
       <div className="eb-stat-grid is-primary eb-project-stats eb-pc-stats">
         <StatCard primary label="الطلاب" value={go(summary.studentCount, "الطلاب", STUDENTS, toStudents("all"))} />
-        <StatCard primary label="مكتملون" value={go(summary.completedCount, "مكتملون", STUDENTS, toStudents("complete"))} tone="success" />
+        <StatCard primary label="مكتملون" value={go(completed, "مكتملون", STUDENTS, toStudents("complete"))} tone="success" hint={withForm ? (formPending > 0 ? "بانتظار الاستمارة: " + formPending : "المراحل والاستمارة") : undefined} />
         <StatCard primary label="ينتظرون الفحص" value={go(summary.studentsReadyForReview, "ينتظرون الفحص", STUDENTS, toStudents("ready"))} tone={summary.studentsReadyForReview > 0 ? "attention" : "neutral"} />
         <StatCard primary label="مراحل جاهزة للفحص" value={go(summary.totalReadyStages, "مراحل جاهزة للفحص", readyTarget, openReady)} tone="info" hint={staleHint} />
         {notStarted > 0 && <StatCard primary label="لم يبدأوا" value={go(notStarted, "لم يبدأوا", STUDENTS, toStudents("not_started"))} tone="attention" hint="لم يبدأ أي مرحلة بعد" />}

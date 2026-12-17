@@ -51,3 +51,49 @@ export function sortStudentCards(cards: StudentCard[], sort: StudentSort): Stude
   };
   return [...cards].sort((a, b) => key[sort](a, b) || byName(a, b));
 }
+
+/**
+ * The exam form («الاستمارة») of one student, as the class's form list (`exam-form-students`) reports it: how much of it is
+ * filled (answered of total, as a percentage) and its state. `done` = handed in (submitted or approved) — a draft, even a
+ * full one, or a form the teacher returned, is not done. Presentation only: the API's own fields, nothing recomputed.
+ */
+export type CardFormStatus = "not_started" | "draft" | "submitted" | "returned" | "approved";
+export type CardForm = { percent: number; status: CardFormStatus; done: boolean };
+type FormRow = { studentId?: unknown; status?: unknown; answered?: unknown; total?: unknown };
+const FORM_STATUSES: readonly CardFormStatus[] = ["not_started", "draft", "submitted", "returned", "approved"];
+
+/** The class's form list → one entry per student. Anything unreadable (no list, a row without a student) is left out. */
+export function formsByStudent(list: { students?: unknown } | null | undefined): Map<string, CardForm> {
+  const out = new Map<string, CardForm>();
+  if (!list || !Array.isArray(list.students)) return out;
+  for (const row of list.students as FormRow[]) {
+    if (!row || typeof row.studentId !== "string" || !row.studentId) continue;
+    const status = FORM_STATUSES.includes(row.status as CardFormStatus) ? (row.status as CardFormStatus) : "not_started";
+    const total = Number(row.total), answered = Number(row.answered);
+    const percent = Number.isFinite(total) && total > 0 && Number.isFinite(answered) ? Math.max(0, Math.min(100, Math.round((answered / total) * 100))) : 0;
+    out.set(row.studentId, { percent, status, done: status === "submitted" || status === "approved" });
+  }
+  return out;
+}
+
+export const FORM_STATUS_TEXT: Record<CardFormStatus, string> = {
+  not_started: "لم تبدأ", draft: "قيد التعبئة", submitted: "سُلّمت", returned: "أُعيدت للطالب", approved: "اعتُمدت"
+};
+
+/**
+ * The card's one tone. Green («complete») is for a student who finished EVERYTHING: every stage and — where the class has a
+ * form — the form handed in (owner request 2026-12-17). Every stage done but the form not handed in yet is «form-pending»,
+ * its own colour. A class without a form (no entry) keeps the stages-only reading.
+ */
+export function cardLook(card: StudentCard, form?: CardForm): "complete" | "form-pending" | "stale" | "not-started" | "ready" | "progress" {
+  if (card.complete) return form && !form.done ? "form-pending" : "complete";
+  if (isStalled(card)) return "stale";
+  if (cardState(card)) return "not-started";
+  return card.readyForReviewCount > 0 ? "ready" : "progress";
+}
+
+/** The card / table badge with the form taken into account: every stage done but the form not handed in → «بانتظار الاستمارة». */
+export function cardStateWithForm(card: StudentCard, form?: CardForm): ReturnType<typeof cardState> {
+  if (card.complete && form && !form.done) return { label: "بانتظار الاستمارة", tone: "warn" };
+  return cardState(card);
+}
