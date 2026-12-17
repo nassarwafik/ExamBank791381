@@ -2570,6 +2570,11 @@
       "page": "studio-setup",
       "viewport": "all",
       "reason": "Builder setup ST1 (owner request 2026-12-17) — «أدوات الطالب» in the setup step: the tools sit on a grid of cards (three to a row on a wide panel, one on a phone) instead of one long column, each with a softly dotted face and a lift on hover; a switched-on tool takes the primary tone with a start edge. The reading order, checkboxes, names, descriptions, options and warnings are unchanged."
+    },
+    {
+      "page": "state-classic-builder",
+      "viewport": "all",
+      "reason": "Builder setup ST1 (owner request 2026-12-17) — the classic builder shows the same «أدوات الطالب» panel as the Studio setup step: the tools sit on a grid of cards with a softly dotted face instead of one long column. The builder's header, error summary, cover panel and every control are unchanged."
     }
   ]
 }
