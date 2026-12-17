@@ -5,9 +5,10 @@
 //   - every stage done but the form not handed in → «form-pending», its own colour and badge, never green;
 //   - a class whose form was never opened (the list is refused) keeps the stages-only reading: no ring, green as before.
 import { describe, it, expect, afterEach, vi } from "vitest";
-import { render, cleanup, screen, within } from "@testing-library/react";
+import { render, cleanup, screen, within, fireEvent } from "@testing-library/react";
 import ProjectStudentCards from "./ProjectStudentCards";
 import { cardLook, formsByStudent } from "./studentCardsView";
+import { filterStudentCards } from "./helpers";
 import type { StudentCard, TrackMeta } from "./types";
 
 const TRACKS: TrackMeta[] = [{ trackId: "book", title: "الكتاب" }] as TrackMeta[];
@@ -45,6 +46,12 @@ describe("student cards — the exam form ring and the finished colour", () => {
     expect(cardLook(FORM_LEFT, { percent: 100, status: "returned", done: false })).toBe("form-pending");
     expect(cardLook(FORM_LEFT, undefined)).toBe("complete");
     expect(cardLook(WORKING, forms.get("a"))).toBe("progress");
+    // «مكتملون»: every stage done AND the form handed in; without a form entry, the stages alone (as before).
+    const ids = (f?: Map<string, never> | ReturnType<typeof formsByStudent>) => filterStudentCards([ALL_DONE, FORM_LEFT, WORKING], "complete", "", 40, f).map(c => c.studentId);
+    expect(ids(formsByStudent({ students: [row("a", "submitted", 20), row("b", "draft", 20), row("c", "draft", 3)] }))).toEqual(["a"]);
+    expect(ids(formsByStudent({ students: [row("a", "approved", 20), row("b", "returned", 20)] }))).toEqual(["a"]);
+    expect(ids(formsByStudent({ students: [row("a", "submitted", 20)] }))).toEqual(["a", "b"]);   // no entry for b: stages only
+    expect(ids(undefined)).toEqual(["a", "b"]);
     expect(formsByStudent(null).size).toBe(0);
     expect(formsByStudent({}).size).toBe(0);
   });
@@ -66,6 +73,9 @@ describe("student cards — the exam form ring and the finished colour", () => {
     expect(cardOf("طارق").textContent).toContain("بانتظار الاستمارة");
     expect(cardOf("طارق").textContent).toContain("قيد التعبئة");
     expect(cardOf("سعيد").dataset.state).toBe("progress");
+    // «مكتملون» lists only the student who finished everything, the form included.
+    fireEvent.click(within(screen.getByRole("group", { name: "تصفية الطلاب" })).getByRole("button", { name: "مكتملون" }));
+    expect(Array.from(document.querySelectorAll(".eb-student-card-name strong")).map(x => x.textContent)).toEqual(["سيرين"]);
   });
 
   it("a class whose form was never opened: no ring, and a student with every stage done stays green", async () => {
@@ -75,5 +85,7 @@ describe("student cards — the exam form ring and the finished colour", () => {
     expect(document.querySelector(".eb-pc-form")).toBeNull();
     expect(cardOf("سيرين").dataset.state).toBe("complete");
     expect(cardOf("طارق").dataset.state).toBe("complete");
+    fireEvent.click(within(screen.getByRole("group", { name: "تصفية الطلاب" })).getByRole("button", { name: "مكتملون" }));
+    expect(Array.from(document.querySelectorAll(".eb-student-card-name strong")).map(x => x.textContent).sort()).toEqual(["سيرين", "طارق"].sort());
   });
 });

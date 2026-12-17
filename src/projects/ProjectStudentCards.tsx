@@ -82,7 +82,7 @@ export default function ProjectStudentCards({ token, projectCode, classId, track
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { void load(); }, [classId, projectCode, reloadNonce]);
 
-  const visible = useMemo(() => sortStudentCards(filterStudentCards(cards, filter, search, lateThreshold), sort), [cards, filter, search, lateThreshold, sort]);
+  const visible = useMemo(() => sortStudentCards(filterStudentCards(cards, filter, search, lateThreshold, forms), sort), [cards, filter, search, lateThreshold, sort, forms]);
   useEffect(() => { onVisibleChange?.(visible.map(c => ({ studentId: c.studentId, displayName: c.displayName }))); }, [visible, onVisibleChange]);
 
   return (
