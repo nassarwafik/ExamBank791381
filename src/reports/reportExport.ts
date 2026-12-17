@@ -157,13 +157,13 @@ export function assignmentsExport(data: AssignmentsExportData, ctx: ExportContex
 
 export type ProjectExportData = {
   tracks: TrackMeta[]; class: { name: string };
-  summary: { avgOverall: number; trackAverages: Record<string, number>; completedCount: number; studentsReadyForReview: number; staleCount: number; studentCount: number; notStartedCount?: number };
+  summary: { avgOverall: number; trackAverages: Record<string, number>; completedCount: number; completedWithFormCount?: number; studentsReadyForReview: number; staleCount: number; studentCount: number; notStartedCount?: number };
   analytics?: { perStudent: { name: string; overall: number; trackProgress: Record<string, number> }[] };
 };
 export function projectExport(data: ProjectExportData, project: string): ReportExport {
   const sections: ExportSection[] = [{ title: "المؤشرات", columns: ["المؤشر", "القيمة"], rows: [
     ["عدد الطلاب", data.summary.studentCount], ["التقدم العام %", data.summary.avgOverall], ...data.tracks.map(t => [t.title + " %", data.summary.trackAverages[t.trackId] || 0] as ExportCell[]),
-    ["مكتملون", data.summary.completedCount], ["ينتظرون الفحص", data.summary.studentsReadyForReview], ["بلا تحديث", data.summary.staleCount],
+    ["مكتملون", data.summary.completedWithFormCount ?? data.summary.completedCount], ["ينتظرون الفحص", data.summary.studentsReadyForReview], ["بلا تحديث", data.summary.staleCount],
     ...(data.summary.notStartedCount ? [["لم يبدأوا", data.summary.notStartedCount] as ExportCell[]] : [])] }];
   if (data.analytics && data.analytics.perStudent.length) sections.push({
     title: "تقدّم الطلاب", columns: ["الطالب", "التقدم العام %", ...data.tracks.map(t => t.title + " %")],
