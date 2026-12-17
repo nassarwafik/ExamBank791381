@@ -6,7 +6,7 @@
 // The teacher view carries the WHOLE frozen template, answer keys included: it is served only behind the teacher route's
 // capability and tenancy checks (api/src/functions/project-tracker.js).
 const { downloadJsonOrNull, listJson, mutateJsonWithRetry } = require("../platform-storage");
-const { getStorageNamespace } = require("./registry");
+const { getStorageNamespace, getExamFormTemplate } = require("./registry");
 const { formProgress } = require("./exam-form-answers");
 const { loadClassForm, trustedTemplate, rulesOf } = require("./exam-form-service");
 const review = require("./exam-form-review");
@@ -52,6 +52,18 @@ async function classFormStudents(container, projectCode, classId, students) {
     };
   });
   return { state: classForm.state === "open" ? "open" : "closed", formVersion: template.formVersion, title: template.title, counts, students: rows };
+}
+
+/**
+ * The students of the class whose form is handed in (submitted or approved), for the dashboard's «مكتملون» (owner request
+ * 2026-12-17). null when the project has no form or the class's form was never opened: the caller then counts stages only.
+ * Reads only; no template is needed (the state is the document's own).
+ */
+async function handedInStudentIds(container, projectCode, classId) {
+  if (!getExamFormTemplate(projectCode)) return null;
+  if (!(await loadClassForm(container, projectCode, classId))) return null;
+  const docs = await listJson(container, getStorageNamespace(projectCode).examFormAnswersPrefix(classId));
+  return new Set(docs.filter(d => d && d.studentId && (d.status === "submitted" || d.status === "approved")).map(d => String(d.studentId)));
 }
 
 function teacherBody(classForm, template, student, doc) {
@@ -112,4 +124,4 @@ const approveForm = (container, projectCode, classId, studentId, input) =>
 const unapproveForm = (container, projectCode, classId, studentId, input) =>
   reviewWrite(container, projectCode, classId, studentId, current => review.applyUnapprove(current, input));
 
-module.exports = { classFormStudents, teacherStudentForm, saveReview, returnForm, approveForm, unapproveForm };
+module.exports = { classFormStudents, handedInStudentIds, teacherStudentForm, saveReview, returnForm, approveForm, unapproveForm };

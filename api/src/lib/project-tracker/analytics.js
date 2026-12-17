@@ -14,8 +14,16 @@ function selfReportedTotals(summaries) {
   return total ? { studentsSelfReported: summaries.filter(s => s.selfReportedCount > 0).length, totalSelfReportedStages: total } : {};
 }
 
+// The students who finished EVERYTHING: every stage and the class's exam form handed in (owner request 2026-12-17). Present only
+// when the caller passes the handed-in set (the class's form was opened), so a class without a form keeps a byte-identical summary.
+function completedWithFormTotals(entries, summaries, handedIn) {
+  if (!(handedIn instanceof Set)) return {};
+  return { completedWithFormCount: summaries.filter((s, i) => s.complete && handedIn.has(String(entries[i].studentId))).length };
+}
+
 // entries: [{ studentId, displayName, progress }]
-function buildClassSummary(definition, entries, now) {
+// opts.handedIn (optional): a Set of the studentIds whose exam form is handed in (submitted or approved).
+function buildClassSummary(definition, entries, now, opts = {}) {
   const summaries = entries.map(e => core.buildStudentSummary(definition, e.progress, now));
   const n = summaries.length;
   const avg = pick => (n ? Math.round(summaries.reduce((s, x) => s + pick(x), 0) / n) : 0);
@@ -33,7 +41,8 @@ function buildClassSummary(definition, entries, now) {
     staleDays: definition.config ? definition.config.staleDays : 7,
     // Phase P6 — the students' own marks (P2) awaiting the teacher's confirmation; present only when there are any.
     ...selfReportedTotals(summaries),
-    ...notStartedTotals(summaries)
+    ...notStartedTotals(summaries),
+    ...completedWithFormTotals(entries, summaries, opts.handedIn)
   };
 }
 
