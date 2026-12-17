@@ -98,7 +98,7 @@ describe("P7 — the teacher's profile after the conversion", () => {
     fireEvent.click(within(row("BK01")!).getByRole("button", { name: "BK01: منجز" }));                   // «منجز» approves the merged stage on save
     fireEvent.click(within(screen.getByRole("region", { name: "حفظ تغييرات الطالب" })).getByRole("button", { name: /^حفظ التغييرات/ }));
     await waitFor(() => expect(ctx.getJson(NS.progressName("c1", "s1")).stages.BK01.status).toBe("approved"));
-    expect(posts).toEqual([{ projectCode: CODE, action: "progress.bulk", classId: "c1", items: [{ studentId: "s1", stageId: "BK01" }], status: "approved" }]);
+    expect(posts).toEqual([{ projectCode: CODE, action: "changes.bulk", classId: "c1", items: [{ studentId: "s1", stageId: "BK01", status: "approved" }] }]);
     expect(ctx.getJson(NS.progressName("c1", "s1")).condensedFrom.stages.B01).toMatchObject({ status: "approved", score: 90 });   // archived, never lost
   });
 });

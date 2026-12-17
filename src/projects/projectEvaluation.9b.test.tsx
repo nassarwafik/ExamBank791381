@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 /// <reference types="node" />
 // Phase 9B — Project Performance Foundation (frontend). The evaluation presentation helpers, the teacher's summary card
-// over the REAL project-tracker handler (Phase G2: the table's save bar writes score.bulk through the in-memory container and
+// over the REAL project-tracker handler (Phase G2 / PF2: the table's save bar writes changes.bulk through the in-memory container and
 // re-reads the profile once: 0 is a grade, clear keeps the other stages, a failed save keeps the drafts and shows the error,
 // every cell rides one write),
 // the student's read-only evaluation block («لم تُقيّم بعد», 0 displayed as «0 / 100», no controls, project isolation,
@@ -17,7 +17,7 @@ import { evaluationBriefs, evaluationSummaryText, fmtProjectScore, mutationBody,
 import { NOT_GRADED_LABEL } from "./projectPerformance";
 import type { ProjectEvaluation, TrackMeta } from "./types";
 // Phase P8 — these tests pin the switch-OFF contract of «اعتماد المرحلة عند حفظ العلامة» (a score save never changes the
-// status: score.bulk only); the default-ON behaviour is pinned by src/projects/ProjectApproveOnSave.p8.test.tsx.
+// status: the save carries the score only); the default-ON behaviour is pinned by src/projects/ProjectApproveOnSave.p8.test.tsx.
 beforeEach(() => { try { window.localStorage.setItem("eb.projects.approveOnSave", "0"); } catch { /* no storage: tests below fail loudly */ } });
 
 const nodeRequire = createRequire(import.meta.url);
@@ -57,7 +57,7 @@ async function mountTeacher(code = "899373", studentId = "s1") {
 const row = (stageId: string) => document.querySelector('[data-stage-id="' + stageId + '"]') as HTMLElement;
 const scoreInput = (stageId: string) => within(row(stageId)).getByRole("textbox") as HTMLInputElement;
 const saveBtn = () => within(screen.getByRole("region", { name: "حفظ تغييرات الطالب" })).getByRole("button", { name: /^(حفظ التغييرات|جارٍ الحفظ)/ }) as HTMLButtonElement;
-const bulk = (items: Body[]) => ({ projectCode: "899373", action: "score.bulk", classId: "c1", items });
+const bulk = (items: Body[]) => ({ projectCode: "899373", action: "changes.bulk", classId: "c1", items });
 async function menu(stageId: string, label: string) {
   fireEvent.click(within(row(stageId)).getByRole("button", { name: "إجراءات المرحلة " + stageId }));
   const panel = await screen.findByRole("group", { name: "إجراءات المرحلة " + stageId });
@@ -214,7 +214,7 @@ describe("9B teacher editor — the summary card over the real handler", () => {
     await menu("BK01", "مسح العلامة");
     fireEvent.click(saveBtn());
     await waitFor(() => expect(fact("المراحل المقيّمة")).toContain("0 /"));
-    expect(srv.posts.at(-1)).toMatchObject({ action: "score.bulk", items: [{ stageId: "BK01", score: null, expected: 64 }] });
+    expect(srv.posts.at(-1)).toMatchObject({ action: "changes.bulk", items: [{ stageId: "BK01", score: null, expected: 64 }] });
     expect(fact("التقييم العام")).toBe(NOT_GRADED_LABEL);
     expect(card().textContent).toContain("آخر تحديث للتقييم:");
     expect(card().textContent).not.toContain("لم يُسجَّل أي تقييم بعد.");

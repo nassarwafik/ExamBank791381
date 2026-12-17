@@ -423,12 +423,14 @@ async function updateStudentProgress(container, projectCode, classroom, update) 
   return { ok: true, config, workDef: workingDefinition(projectCode, config), stage, student: membership.student, shareAchievements: membership.shareAchievements, written, previous, outcome };
 }
 
-// Phase PF1 — the bulk writers' pipeline (score.bulk / progress.bulk) for MANY stages of ONE student: the same steps as
+// Phase PF1 — the bulk writers' pipeline (score.bulk / progress.bulk / changes.bulk) for MANY stages of ONE student: the same steps as
 // updateStudentProgress (membership → snapshot → active stage → CAS mutation), done ONCE for the student, with the pairs
 // applied in the request's order, in memory, inside ONE compare-and-set round of the student's document. Each pair keeps the
 // outcome it had as a round of its own:
 //   • `expectedScore` is compared with the document as the previous pairs left it (STALE_SCORE refuses that pair only);
 //   • NO_CHANGE, an invalid value or any engine error is that pair's `error`; the other pairs still apply;
+//   • `dependsOn` (Phase PF2: a stage's status after its score) — the position of an earlier update that must have been
+//     stored or changed nothing; otherwise this one is skipped (`error.code` SKIPPED) and never applied;
 //   • `before` / `after` are the documents around that pair (the milestone comparison), and the history events are appended
 //     in the same order with the same `now`.
 // A retried round (another writer between the read and the write) applies every pair again to the fresh document. When no
@@ -453,10 +455,18 @@ async function updateStudentProgressMany(container, projectCode, classroom, { st
       await mutateJsonWithRetry(container, getStorageNamespace(projectCode).progressName(classId, studentId), current => {
         assertWritable(config, current);
         let doc = current || null, changed = false;
-        items = updates.map(u => {
+        const round = [];
+        items = round;
+        updates.forEach(u => round.push((() => {
           const stage = active.get(u.stageId);
           if (!stage) return inactive(u);
           try {
+            // Phase PF2 — a write that needs an earlier one (a status after its stage's score) is skipped unless that one was
+            // stored or changed nothing.
+            if (u.dependsOn !== undefined) {
+              const dep = round[u.dependsOn];
+              if (!dep || !(dep.ok || (dep.error && dep.error.code === "NO_CHANGE"))) { const e = new Error("skipped"); e.code = "SKIPPED"; throw e; }
+            }
             if (u.expectedScore !== undefined) {
               const stored = normalizeScore(doc && doc.stages && doc.stages[u.stageId] ? doc.stages[u.stageId].score : null);
               if (stored !== u.expectedScore) { const e = new Error("stale score"); e.code = "STALE_SCORE"; e.currentScore = stored; throw e; }
@@ -468,7 +478,7 @@ async function updateStudentProgressMany(container, projectCode, classroom, { st
           } catch (error) {
             return { stageId: u.stageId, ok: false, stage, error };
           }
-        });
+        })()));
         if (!changed) throw NOTHING_TO_WRITE;
         return doc;
       });

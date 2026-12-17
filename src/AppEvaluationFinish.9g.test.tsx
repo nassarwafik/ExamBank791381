@@ -10,7 +10,7 @@ import { render, cleanup, screen, fireEvent, waitFor, within, act, configure } f
 configure({ asyncUtilTimeout: 5000 });
 import App from "./App";
 // Phase P8 — these tests pin the switch-OFF contract of «اعتماد المرحلة عند حفظ العلامة» (a score save never changes the
-// status: score.bulk only); the default-ON behaviour is pinned by src/projects/ProjectApproveOnSave.p8.test.tsx.
+// status: the save carries the score only); the default-ON behaviour is pinned by src/projects/ProjectApproveOnSave.p8.test.tsx.
 beforeEach(() => { try { window.localStorage.setItem("eb.projects.approveOnSave", "0"); } catch { /* no storage: tests below fail loudly */ } });
 
 const TRACKS = [{ trackId: "book", title: "الكتاب", icon: "📘" }];
@@ -59,10 +59,10 @@ function installFetch() {
     if (url.includes("/api/project-tracker")) {
       const u = new URL(url, "http://x"), resource = u.searchParams.get("resource"), code = u.searchParams.get("projectCode") || "";
       if (method === "POST") {
-        if (body?.action === "score.bulk") {                                                            // Phase G2: the table's save bar
-          const items = (body.items as { studentId: string; stageId: string }[]) || [];
+        if (body?.action === "changes.bulk") {                                                          // Phase G2 / PF2: the table's save bar
+          const items = (body.items as { studentId: string; stageId: string; score?: number | null; status?: string }[]) || [];
           for (const it of items) fullyGraded.add(String(it.studentId));
-          return res(200, { ok: true, results: items.map(it => ({ ...it, ok: true, changed: true })), totals: { requested: items.length, changed: items.length, unchanged: 0, failed: 0 } });
+          return res(200, { ok: true, results: items.map(it => ({ studentId: it.studentId, stageId: it.stageId, ok: true, parts: { ...("score" in it ? { score: { ok: true, changed: true, score: it.score } } : {}), ...("status" in it ? { status: { ok: true, changed: true, status: it.status } } : {}) } })) });
         }
         return res(400, { ok: false, error: "x" });
       }

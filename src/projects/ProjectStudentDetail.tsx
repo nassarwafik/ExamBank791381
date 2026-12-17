@@ -67,9 +67,10 @@ type UpdateResponse = {
   balance?: BalanceInsight;
   history: HistoryEvent[];
 };
-type ScoreBulkResult = { studentId: string; stageId: string; ok: boolean; changed?: boolean; error?: string; score?: number | null };
-type ScoreBulkResponse = { results: ScoreBulkResult[]; totals: { requested: number; changed: number; unchanged: number; failed: number } };
-type StatusBulkResponse = { readyChanged?: boolean; results: { studentId: string; stageId: string; ok: boolean; changed?: boolean; error?: string }[] };
+// Phase PF2 — the profile's single save request and its per-stage answer (each part shaped like score.bulk / progress.bulk).
+type ChangesBulkItem = { studentId: string; stageId: string; score?: number | null; expected?: number | null; status?: StageStatus };
+type ChangesBulkPart = { ok: boolean; changed?: boolean; error?: string; score?: number | null; status?: string };
+type ChangesBulkResponse = { readyChanged?: boolean; results: { studentId: string; stageId: string; ok: boolean; parts: { score?: ChangesBulkPart; status?: ChangesBulkPart } }[] };
 
 type Patch = StagePatch;
 const dropKeys = <T,>(map: Record<string, T>, keys: Iterable<string>): Record<string, T> => {
@@ -80,7 +81,7 @@ const dropKeys = <T,>(map: Record<string, T>, keys: Iterable<string>): Record<st
 // Phase P8 — the operations a single write carries (a note or a workflow status), for the busy / double-submit state of the row.
 // The remembered switch lives in approveOnSave.ts (shared with the class matrix, Phase G1).
 const patchKinds = (patch: Patch): string[] => [patch.score !== undefined ? "score" : "", patch.status !== undefined ? "status" : "", patch.note !== undefined ? "note" : ""].filter(Boolean);
-const CHUNK = 300;                                                              // the server's score.bulk / progress.bulk limit
+const CHUNK = 300;                                                              // the server's changes.bulk limit
 /** The statuses the row menu writes at once (approved and in_progress are the «منجز» toggle's, saved with the scores). */
 const MENU_STATUSES: StageStatus[] = STAGE_STATUS_ORDER.filter(st => st !== "approved" && st !== "in_progress");
 const errorText = (r: { error?: string; score?: number | null }) =>
@@ -101,9 +102,10 @@ const errorText = (r: { error?: string; score?: number | null }) =>
  *     marks the stage done or reopens it; with «اعتماد المرحلة عند حفظ العلامة» on, a typed score approves the stage too
  *     (a student's unconfirmed mark is confirmed), never a cleared one; off, a score never changes a status.
  *   • Enter moves to the next stage's field (Shift+Enter back), Escape restores the row; nothing is written until
- *     «حفظ التغييرات»: `score.bulk` (each score with the value the row showed as the stale guard), then `progress.bulk`
- *     for the approvals and the reopenings — never for a stage whose score failed — then the profile is re-read, so the
- *     weighted values, the grade and the evaluation are the server's.
+ *     «حفظ التغييرات»: ONE `changes.bulk` (Phase PF2; before, `score.bulk` then `progress.bulk`) — each score with the value
+ *     the row showed as the stale guard, and the approvals and the reopenings, which the server writes after their stage's
+ *     score and never for a stage whose score failed — then the profile is re-read, so the weighted values, the grade and
+ *     the evaluation are the server's.
  *   • The row menu: the details and the teacher's note (a dialog; the note is its own `progress.update`), «مسح العلامة»
  *     (an unsaved change the save bar carries), and the two workflow statuses the toggle does not cover, written at once.
  *   • Drafts are keyed by stage, cleared whenever the project, class or student changes, and confirmed before moving to a
@@ -305,21 +307,25 @@ export default function ProjectStudentDetail({ token, projectCode, classId, stud
     const savedScoreKeys: string[] = [], savedStatusKeys: string[] = [];
     let changed = 0, unchanged = 0, approved = 0, reopened = 0, statusWritten = false;
     try {
-      for (let i = 0; i < pendingScores.length; i += CHUNK) {
-        const items = pendingScores.slice(i, i + CHUNK).map(c => ({ studentId: c.studentId, stageId: c.stageId, score: c.score, expected: c.expected }));
-        const r = await trackerPost<ScoreBulkResponse>(token, projectCode, { action: "score.bulk", classId, items });
-        for (const x of r.results) { if (x.ok) savedScoreKeys.push(keyOf(x.stageId)); else failed[x.stageId] = errorText(x); }
-        changed += r.totals.changed; unchanged += r.totals.unchanged;
-      }
-      // Status decisions after the scores; a stage whose score failed keeps its whole change for the retry.
-      for (const to of ["approved", "in_progress"] as const) {
-        const list = statusChanges.filter(c => c.to === to && !(c.stageId in failed));
-        for (let i = 0; i < list.length; i += CHUNK) {
-          const items = list.slice(i, i + CHUNK).map(c => ({ studentId: c.studentId, stageId: c.stageId }));
-          const r = await trackerPost<StatusBulkResponse>(token, projectCode, { action: "progress.bulk", classId, items, status: to });
-          for (const x of r.results) {
-            if (x.ok) { savedStatusKeys.push(keyOf(x.stageId)); if (to === "approved") approved++; else reopened++; statusWritten = true; }
-            else failed[x.stageId] = errorText(x);
+      // Phase PF2 — ONE request (`changes.bulk`): each stage's score and its approval / reopening together. The server writes
+      // the score first and never the status of a stage whose score it refused (`skipped`): that stage keeps its whole change
+      // for the retry, as when the scores and the statuses were two requests.
+      const byStage = new Map<string, ChangesBulkItem>();
+      for (const c of pendingScores) byStage.set(c.stageId, { studentId: c.studentId, stageId: c.stageId, score: c.score, expected: c.expected });
+      for (const c of statusChanges) byStage.set(c.stageId, { ...(byStage.get(c.stageId) || { studentId: c.studentId, stageId: c.stageId }), status: c.to });
+      const all = [...byStage.values()];
+      for (let i = 0; i < all.length; i += CHUNK) {
+        const items = all.slice(i, i + CHUNK);
+        const r = await trackerPost<ChangesBulkResponse>(token, projectCode, { action: "changes.bulk", classId, items });
+        for (const x of r.results) {
+          const score = x.parts.score, status = x.parts.status;
+          if (score) {
+            if (score.ok) { savedScoreKeys.push(keyOf(x.stageId)); if (score.changed) changed++; else unchanged++; }
+            else failed[x.stageId] = errorText(score);
+          }
+          if (status) {
+            if (status.ok) { savedStatusKeys.push(keyOf(x.stageId)); if (byStage.get(x.stageId)?.status === "approved") approved++; else reopened++; statusWritten = true; }
+            else if (!(x.stageId in failed)) failed[x.stageId] = errorText(status);
           }
         }
       }
