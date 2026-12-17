@@ -423,6 +423,62 @@ async function updateStudentProgress(container, projectCode, classroom, update) 
   return { ok: true, config, workDef: workingDefinition(projectCode, config), stage, student: membership.student, shareAchievements: membership.shareAchievements, written, previous, outcome };
 }
 
+// Phase PF1 — the bulk writers' pipeline (score.bulk / progress.bulk) for MANY stages of ONE student: the same steps as
+// updateStudentProgress (membership → snapshot → active stage → CAS mutation), done ONCE for the student, with the pairs
+// applied in the request's order, in memory, inside ONE compare-and-set round of the student's document. Each pair keeps the
+// outcome it had as a round of its own:
+//   • `expectedScore` is compared with the document as the previous pairs left it (STALE_SCORE refuses that pair only);
+//   • NO_CHANGE, an invalid value or any engine error is that pair's `error`; the other pairs still apply;
+//   • `before` / `after` are the documents around that pair (the milestone comparison), and the history events are appended
+//     in the same order with the same `now`.
+// A retried round (another writer between the read and the write) applies every pair again to the fresh document. When no
+// pair changes anything, nothing is written. Not a member → { ok:false, reason:"not_member" }. A stage not active in the
+// snapshot is `stage_inactive` and never applied. A failure of the round itself (the conversion lock, the CAS retry budget,
+// storage) becomes the `error` of every active pair, exactly as each pair's own round would have failed; membership and
+// snapshot read failures propagate.
+// Returns { ok:true, config, workDef, student, shareAchievements, items } with `items` aligned with `updates`:
+//   { stageId, ok:true, stage, outcome, before, after } | { stageId, ok:false, reason:"stage_inactive" } | { stageId, ok:false, stage, error }.
+const NOTHING_TO_WRITE = new Error("no pair changed the document");
+async function updateStudentProgressMany(container, projectCode, classroom, { studentId, updates, actor, now }) {
+  const classId = classroom.classId;
+  const membership = await requireStudentInClass(container, studentId, classId);
+  if (!membership.ok) return { ok: false, reason: "not_member" };
+  const config = await ensureClassConfig(container, projectCode, classroom);
+  const active = new Map((config.stages || []).filter(s => s && s.active === true).map(s => [s.stageId, s]));
+  const inactive = u => ({ stageId: u.stageId, ok: false, reason: "stage_inactive" });
+  let items = updates.map(u => (active.has(u.stageId) ? null : inactive(u)));
+  if (items.some(x => x === null)) {
+    try {
+      assertWritable(config, null);
+      await mutateJsonWithRetry(container, getStorageNamespace(projectCode).progressName(classId, studentId), current => {
+        assertWritable(config, current);
+        let doc = current || null, changed = false;
+        items = updates.map(u => {
+          const stage = active.get(u.stageId);
+          if (!stage) return inactive(u);
+          try {
+            if (u.expectedScore !== undefined) {
+              const stored = normalizeScore(doc && doc.stages && doc.stages[u.stageId] ? doc.stages[u.stageId].score : null);
+              if (stored !== u.expectedScore) { const e = new Error("stale score"); e.code = "STALE_SCORE"; e.currentScore = stored; throw e; }
+            }
+            const outcome = applyProgressUpdate(doc, { stageId: u.stageId, status: u.status, note: u.note, score: u.score, actor, now, programCode: projectCode, classId, studentId });
+            const before = doc;
+            doc = outcome.doc; changed = true;
+            return { stageId: u.stageId, ok: true, stage, outcome, before, after: doc };
+          } catch (error) {
+            return { stageId: u.stageId, ok: false, stage, error };
+          }
+        });
+        if (!changed) throw NOTHING_TO_WRITE;
+        return doc;
+      });
+    } catch (e) {
+      if (e !== NOTHING_TO_WRITE) items = updates.map(u => (active.has(u.stageId) ? { stageId: u.stageId, ok: false, stage: active.get(u.stageId), error: e } : inactive(u)));
+    }
+  }
+  return { ok: true, config, workDef: workingDefinition(projectCode, config), student: membership.student, shareAchievements: membership.shareAchievements, items };
+}
+
 // Phase P2 — the student's own self-report write: canonical membership → snapshot → only stages ACTIVE in the snapshot
 // → ONE CAS round applying the decision to every requested stage (self-report.applySelfReport). Inactive / unknown ids
 // are reported as stage_inactive and never written. NO_CHANGE (nothing changed) propagates with its per-stage results.
@@ -496,6 +552,6 @@ module.exports = {
   CLASS_PREFIX, USER_PREFIX,
   buildClassSnapshot, workingDefinition, loadClassroom, ensureClassConfig, readClassConfig, readClassView,
   listClassStudents, listClassStudentsForReadViews, loadStudentUser, studentBelongsToClass, requireStudentInClass, loadProgressEntries, loadStudentProgress,
-  listProjectClasses, updateStudentProgress, selfReportStages, resetProject, updateTemplate,
+  listProjectClasses, updateStudentProgress, updateStudentProgressMany, selfReportStages, resetProject, updateTemplate,
   shouldUpgradeSnapshot, condenseClass, resolveStoredClass
 };
