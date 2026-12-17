@@ -2510,6 +2510,36 @@
       "page": "games",
       "viewport": "all",
       "reason": "Games GC1 (owner request 2026-12-17) — the teacher's «الألعاب التعليمية»: each game is a toned card (solo violet, live sky) with a tinted dotted band, a round cover, the highlights as a soft list and the action on a dashed foot; the card lifts on hover. Texts and actions are unchanged; the student games hub is unchanged."
+    },
+    {
+      "page": "students",
+      "viewport": "all",
+      "reason": "Classes and students CS1 (owner request 2026-12-17) — «الصفوف والطلاب»: each class is a toned card (its own stable tone, a softly tinted dotted face, a round cover; the selected class a toned card with a filled cover), the roster's title carries the selected class's tone, the summary figures are separate soft cards whose pressed figure takes its tone, and the roster table is a rounded card with a tinted head. Names, buttons, the selection area, the «⋯» menu, the compact list and the phone strip's behaviour are unchanged."
+    },
+    {
+      "page": "state-focus-field",
+      "viewport": "all",
+      "reason": "Classes and students CS1 (owner request 2026-12-17) — this state is captured on «الصفوف والطلاب»: the class cards, the roster's toned title, the summary figure cards and the rounded roster table (a hovered row takes the selected class's soft tone) change as on the page itself. The state's own focus ring, hover and open menu are unchanged."
+    },
+    {
+      "page": "state-focus-nav",
+      "viewport": "all",
+      "reason": "Classes and students CS1 (owner request 2026-12-17) — this state is captured on «الصفوف والطلاب»: the class cards, the roster's toned title, the summary figure cards and the rounded roster table (a hovered row takes the selected class's soft tone) change as on the page itself. The state's own focus ring, hover and open menu are unchanged."
+    },
+    {
+      "page": "state-focus-row-action",
+      "viewport": "all",
+      "reason": "Classes and students CS1 (owner request 2026-12-17) — this state is captured on «الصفوف والطلاب»: the class cards, the roster's toned title, the summary figure cards and the rounded roster table (a hovered row takes the selected class's soft tone) change as on the page itself. The state's own focus ring, hover and open menu are unchanged."
+    },
+    {
+      "page": "state-hover-row",
+      "viewport": "all",
+      "reason": "Classes and students CS1 (owner request 2026-12-17) — this state is captured on «الصفوف والطلاب»: the class cards, the roster's toned title, the summary figure cards and the rounded roster table (a hovered row takes the selected class's soft tone) change as on the page itself. The state's own focus ring, hover and open menu are unchanged."
+    },
+    {
+      "page": "state-menu-open",
+      "viewport": "all",
+      "reason": "Classes and students CS1 (owner request 2026-12-17) — this state is captured on «الصفوف والطلاب»: the class cards, the roster's toned title, the summary figure cards and the rounded roster table (a hovered row takes the selected class's soft tone) change as on the page itself. The state's own focus ring, hover and open menu are unchanged."
     }
   ]
 }

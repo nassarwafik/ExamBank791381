@@ -1,0 +1,141 @@
+/* CS1 — «الصفوف والطلاب» in the toned card design of the projects, the library and the other teacher pages (owner request
+   2026-12-17). Each class card has its own stable tone (`data-tone`, src/students/classTone.ts): a softly tinted dotted face, a
+   round cover (the class's icon), a lift and a toned edge on hover, and the selected class a toned card with a filled cover. The
+   roster of the selected class carries the same tone (a toned mark before its title), and the summary figures are separate soft
+   cards whose pressed figure takes its own tone. The cards view only: «قائمة مضغوطة» keeps its plain list (no cover).
+   Presentation only: names, buttons, the stretched selection area and the «⋯» menu are unchanged. Design tokens only, logical
+   sides only, light and dark; reduced motion and forced colours fall back. */
+
+/* ---------- tones ---------- */
+.eb-classes-pane [data-tone], .eb-roster-pane[data-tone] {
+  --cs-tone: var(--eb-book-indigo); --cs-ink: var(--eb-book-indigo-ink); --cs-soft: var(--eb-book-indigo-soft);
+  --cs-line: color-mix(in srgb, var(--cs-tone) 32%, transparent);
+}
+.eb-classes-pane [data-tone="teal"], .eb-roster-pane[data-tone="teal"] { --cs-tone: var(--eb-book-teal); --cs-ink: var(--eb-book-teal-ink); --cs-soft: var(--eb-book-teal-soft); }
+.eb-classes-pane [data-tone="orange"], .eb-roster-pane[data-tone="orange"] { --cs-tone: var(--eb-book-orange); --cs-ink: var(--eb-book-orange-ink); --cs-soft: var(--eb-book-orange-soft); }
+.eb-classes-pane [data-tone="violet"], .eb-roster-pane[data-tone="violet"] { --cs-tone: var(--eb-book-violet); --cs-ink: var(--eb-book-violet-ink); --cs-soft: var(--eb-book-violet-soft); }
+.eb-classes-pane [data-tone="sky"], .eb-roster-pane[data-tone="sky"] { --cs-tone: var(--eb-book-sky); --cs-ink: var(--eb-book-sky-ink); --cs-soft: var(--eb-book-sky-soft); }
+.eb-classes-pane [data-tone="green"], .eb-roster-pane[data-tone="green"] { --cs-tone: var(--eb-book-green); --cs-ink: var(--eb-book-green-ink); --cs-soft: var(--eb-book-green-soft); }
+.eb-classes-pane [data-tone="rose"], .eb-roster-pane[data-tone="rose"] { --cs-tone: var(--eb-book-rose); --cs-ink: var(--eb-book-rose-ink); --cs-soft: var(--eb-book-rose-soft); }
+.eb-classes-pane [data-tone="amber"], .eb-roster-pane[data-tone="amber"] { --cs-tone: var(--eb-book-amber); --cs-ink: var(--eb-book-amber-ink); --cs-soft: var(--eb-book-amber-soft); }
+/* an archived class is grey whatever its tone */
+.eb-classes-pane .eb-class-row.archived { --cs-tone: var(--eb-book-slate); --cs-ink: var(--eb-book-slate-ink); --cs-soft: var(--eb-book-slate-soft); }
+
+/* ---------- class cards (the cards view) ---------- */
+.eb-classes-pane .eb-class-list:not(.is-compact) { gap: var(--eb-space-3); padding: var(--eb-space-1) var(--eb-space-1) var(--eb-space-2); }
+/* two rows of the taller cards stay in view on a wide screen (the phone keeps its sideways strip, page-parts.css) */
+@media (min-width: 768px) {
+  .eb-classes-pane .eb-class-list:not(.is-compact) { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); max-block-size: 232px; }
+}
+.eb-classes-pane .eb-class-list:not(.is-compact) > .eb-class-row {
+  align-items: center; gap: var(--eb-space-3); padding: var(--eb-space-3); padding-inline-end: var(--eb-space-1);
+  border: 1px solid var(--eb-line); border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+  background:
+    radial-gradient(color-mix(in srgb, var(--cs-tone) 16%, transparent) 1px, transparent 1.5px) 0 0 / 12px 12px,
+    linear-gradient(135deg, color-mix(in srgb, var(--cs-soft) 75%, var(--eb-surface)), var(--eb-surface) 62%);
+  transition: transform var(--eb-dur) var(--eb-ease), box-shadow var(--eb-dur) var(--eb-ease), border-color var(--eb-dur) var(--eb-ease), background-color var(--eb-dur) var(--eb-ease);
+}
+.eb-classes-pane .eb-class-list:not(.is-compact) > .eb-class-row:hover {
+  border-color: var(--cs-line); box-shadow: var(--eb-sh-md); transform: translateY(-2px);
+}
+.eb-classes-pane .eb-class-list:not(.is-compact) > .eb-class-row:focus-within { border-color: var(--cs-line); }
+.eb-classes-pane .eb-class-list:not(.is-compact) > .eb-class-row.selected {
+  border-color: var(--cs-tone);
+  background:
+    radial-gradient(color-mix(in srgb, var(--cs-tone) 22%, transparent) 1px, transparent 1.5px) 0 0 / 12px 12px,
+    linear-gradient(135deg, var(--cs-soft), color-mix(in srgb, var(--cs-soft) 45%, var(--eb-surface)));
+  border-inline-start-width: 4px; padding-inline-start: calc(var(--eb-space-3) - 3px); box-shadow: var(--eb-sh-sm);
+}
+.eb-classes-pane .eb-class-list:not(.is-compact) > .eb-class-row.selected .eb-class-name { color: var(--cs-ink); }
+
+.eb-class-cover {
+  position: relative; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  inline-size: 46px; block-size: 46px; border-radius: 50%;
+  color: var(--cs-ink); background: radial-gradient(circle at 32% 28%, var(--eb-surface) 0, var(--cs-soft) 78%);
+  border: 2px solid var(--cs-line);
+  box-shadow: 0 0 0 3px var(--eb-surface), 0 8px 18px -10px color-mix(in srgb, var(--cs-tone) 80%, transparent);
+  transition: background var(--eb-dur) var(--eb-ease), color var(--eb-dur) var(--eb-ease), transform var(--eb-dur) var(--eb-ease);
+}
+.eb-class-cover::after { content: ""; position: absolute; inset: 4px; border: 1px dashed var(--cs-line); border-radius: 50%; pointer-events: none; }
+.eb-classes-pane .eb-class-row:hover .eb-class-cover { transform: rotate(-6deg) scale(1.04); }
+.eb-classes-pane .eb-class-row.selected .eb-class-cover { background: var(--cs-ink); color: var(--eb-surface); border-color: var(--cs-ink); }
+.eb-classes-pane .eb-class-row.selected .eb-class-cover::after { border-color: color-mix(in srgb, var(--eb-surface) 55%, transparent); }
+/* the plain list keeps its quiet rows */
+.eb-classes-pane .eb-class-list.is-compact .eb-class-cover { display: none; }
+
+/* the card's texts: the name a little larger, the facts and chips quieter, the project chips in the class's tone */
+.eb-classes-pane .eb-class-list:not(.is-compact) .eb-class-select { padding: 0; gap: var(--eb-space-1) var(--eb-space-2); }
+.eb-classes-pane .eb-class-list:not(.is-compact) .eb-class-name { font-size: var(--eb-fs-16); font-weight: var(--eb-fw-bold); }
+.eb-classes-pane .eb-class-list:not(.is-compact) .eb-class-row:not(.archived) .eb-chip:not(.is-muted):not(.is-tutoring) {
+  background: color-mix(in srgb, var(--cs-soft) 70%, var(--eb-surface)); color: var(--cs-ink); box-shadow: inset 0 0 0 1px var(--cs-line);
+}
+.eb-classes-pane .eb-class-list:not(.is-compact) .eb-chip.is-muted { background: var(--eb-surface); box-shadow: inset 0 0 0 1px var(--eb-line); }
+/* the «⋯» sits on the tinted card: a round quiet button */
+.eb-classes-pane .eb-class-list:not(.is-compact) .eb-class-menu { align-self: flex-start; }
+.eb-classes-pane .eb-class-list:not(.is-compact) .eb-class-menu .eb-menu-trigger { border-radius: 50%; }
+
+/* ---------- the roster of the selected class ---------- */
+/* a toned mark before the class name ties the roster to its card above */
+.eb-roster-pane[data-tone] > .eb-section-header .eb-section-title { display: inline-flex; align-items: center; gap: var(--eb-space-2); }
+.eb-roster-pane[data-tone] > .eb-section-header .eb-section-title::before {
+  content: ""; flex: 0 0 auto; inline-size: 12px; block-size: 12px; border-radius: 50%;
+  background: var(--cs-tone); box-shadow: 0 0 0 4px var(--cs-soft), 0 0 0 5px var(--cs-line);
+}
+.eb-roster-pane[data-tone] .student-count-badge { background: var(--cs-soft); color: var(--cs-ink); box-shadow: inset 0 0 0 1px var(--cs-line); }
+
+/* the summary figures: separate soft cards (they stay the status filter: one press shows those students) */
+.eb-roster-pane .eb-roster-stats.eb-roster-stats { gap: var(--eb-space-3); background: transparent; border: 0; border-radius: 0; overflow: visible; }
+.eb-roster-pane .eb-roster-stats .eb-roster-stat {
+  --st-tone: var(--eb-primary); --st-soft: var(--eb-primary-050); --st-ink: var(--eb-primary-strong);
+  position: relative; overflow: hidden; min-height: 64px; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--eb-space-1);
+  padding: var(--eb-space-3) var(--eb-space-4); border: 1px solid var(--eb-line); border-radius: var(--eb-r-xl);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--st-soft) 70%, var(--eb-surface)), var(--eb-surface) 70%);
+  box-shadow: var(--eb-sh-xs);
+  transition: transform var(--eb-dur) var(--eb-ease), box-shadow var(--eb-dur) var(--eb-ease), border-color var(--eb-dur) var(--eb-ease);
+}
+.eb-roster-pane .eb-roster-stats .eb-roster-stat.tone-success { --st-tone: var(--eb-success); --st-soft: var(--eb-success-bg); --st-ink: var(--eb-success-tx); }
+.eb-roster-pane .eb-roster-stats .eb-roster-stat.tone-attention { --st-tone: var(--eb-warn); --st-soft: var(--eb-warn-bg); --st-ink: var(--eb-warn-tx); }
+.eb-roster-pane .eb-roster-stats .eb-roster-stat.tone-info { --st-tone: var(--eb-info); --st-soft: var(--eb-info-bg); --st-ink: var(--eb-info-tx); }
+.eb-roster-pane .eb-roster-stats .eb-roster-stat.tone-danger { --st-tone: var(--eb-danger); --st-soft: var(--eb-danger-bg); --st-ink: var(--eb-danger-tx); }
+.eb-roster-pane .eb-roster-stats .eb-roster-stat:hover { transform: translateY(-2px); box-shadow: var(--eb-sh-md); border-color: color-mix(in srgb, var(--st-tone) 40%, transparent); background-color: transparent; }
+.eb-roster-pane .eb-roster-stats .eb-roster-stat[aria-pressed="true"] {
+  border-color: var(--st-tone); background: linear-gradient(135deg, var(--st-soft), color-mix(in srgb, var(--st-soft) 40%, var(--eb-surface)));
+  box-shadow: inset 0 -3px 0 var(--st-tone), var(--eb-sh-sm);
+}
+.eb-roster-pane .eb-roster-stats .eb-roster-stat-label::before { inline-size: 10px; block-size: 10px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--st-soft) 80%, transparent); }
+.eb-roster-pane .eb-roster-stats .eb-roster-stat-value { font-size: var(--eb-fs-24); line-height: var(--eb-lh-tight); }
+.eb-roster-pane .eb-roster-stats .eb-roster-stat:not(.is-zero) .eb-roster-stat-value { color: var(--st-ink); }
+.eb-roster-pane .eb-roster-stats .eb-roster-stat[aria-pressed="true"] .eb-roster-stat-label { color: var(--st-ink); }
+
+/* the roster table: the rounded card of the other pages, the selected class's tone on a hovered row */
+@media (min-width: 768px) {
+  .eb-roster-pane .eb-roster-table-wrap { border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs); }
+  .eb-roster-pane .eb-roster-table thead th { background: color-mix(in srgb, var(--cs-soft, var(--eb-surface-2)) 55%, var(--eb-surface)); }
+}
+@media (hover: hover) {
+  .eb-roster-pane[data-tone] .eb-roster-table tbody tr.is-clickable:not(.is-selected):hover > td { background: color-mix(in srgb, var(--cs-soft) 70%, var(--eb-surface)); }
+}
+
+/* ---------- phone ---------- */
+@media (max-width: 767px) {
+  /* the sideways strip: a little wider cards (one and a bit in view) and a smaller cover, so the facts stay on their lines */
+  .eb-classes-pane .eb-class-list:not(.is-compact) { grid-auto-columns: minmax(250px, 86%); }
+  .eb-classes-pane .eb-class-list:not(.is-compact) > .eb-class-row { gap: var(--eb-space-2); padding: var(--eb-space-2) var(--eb-space-3); padding-inline-end: 0; }
+  .eb-classes-pane .eb-class-list:not(.is-compact) > .eb-class-row.selected { padding-inline-start: calc(var(--eb-space-3) - 3px); }
+  .eb-class-cover { inline-size: 36px; block-size: 36px; box-shadow: 0 0 0 2px var(--eb-surface); }
+  .eb-class-cover svg { inline-size: 18px; block-size: 18px; }
+  .eb-classes-pane .eb-class-list:not(.is-compact) .eb-chip { white-space: nowrap; }
+  .eb-roster-pane .eb-roster-stats .eb-roster-stat { min-height: 56px; }
+  .eb-roster-pane .eb-roster-stats .eb-roster-stat-value { font-size: var(--eb-fs-20); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eb-classes-pane .eb-class-list > .eb-class-row, .eb-class-cover, .eb-roster-pane .eb-roster-stats .eb-roster-stat { transition: none; }
+  .eb-classes-pane .eb-class-list > .eb-class-row:hover, .eb-classes-pane .eb-class-row:hover .eb-class-cover,
+  .eb-roster-pane .eb-roster-stats .eb-roster-stat:hover { transform: none; }
+}
+@media (forced-colors: active) {
+  .eb-classes-pane .eb-class-list:not(.is-compact) > .eb-class-row, .eb-roster-pane .eb-roster-stats .eb-roster-stat { border: 1px solid CanvasText; background: Canvas; }
+  .eb-classes-pane .eb-class-list:not(.is-compact) > .eb-class-row.selected, .eb-roster-pane .eb-roster-stats .eb-roster-stat[aria-pressed="true"] { border: 2px solid Highlight; }
+  .eb-class-cover { border: 1px solid CanvasText; background: Canvas; color: CanvasText; }
+}
