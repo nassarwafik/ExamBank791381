@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { IconPlus, IconSearch, IconRefresh, IconCopy, IconUpload, IconSparkles, IconBuilder, IconTrash, IconWarning, IconCheck } from "../icons";
 import { HOME_FILTERS, filterHomeExams, homeCounts, type HomeExam, type HomeFilter } from "./studioHome";
 import "./studio.css";
+import "./studio-home-cards.css";
 
 // Phase 21F.7 — «امتحاناتي»: the Exam Studio's home, in place of the builder page's access bar. The saved exams as cards (status,
 // readiness, size, last save), a search, status filters, and the four ways to start an exam (blank, academic preset, import, the AI
@@ -41,10 +42,10 @@ export default function StudioExamsHome(p: Props) {
   const counts = homeCounts(p.exams);
   const visible = filterHomeExams(p.exams, filter, query);
   const creators = [
-    { key: "blank", label: "امتحان فارغ", note: "ابدأ بقسم واحد وأضف أسئلتك.", icon: <IconPlus size={20} />, run: p.onCreateBlank },
-    { key: "preset", label: "من قالب أكاديمي", note: "تصميم محفوظ: المواضيع والأهداف والأقسام.", icon: <IconCopy size={20} />, run: p.onCreateFromPreset },
-    { key: "import", label: "استيراد ملف", note: "امتحان منظّم من ملف JSON أو HTML.", icon: <IconUpload size={20} />, run: p.onImport },
-    { key: "compose", label: "المؤلف الذكي", note: "صِف الامتحان ودع الذكاء الاصطناعي يقترحه.", icon: <IconSparkles size={20} />, run: p.onCompose }
+    { key: "blank", tone: "indigo", label: "امتحان فارغ", note: "ابدأ بقسم واحد وأضف أسئلتك.", icon: <IconPlus size={22} />, run: p.onCreateBlank },
+    { key: "preset", tone: "teal", label: "من قالب أكاديمي", note: "تصميم محفوظ: المواضيع والأهداف والأقسام.", icon: <IconCopy size={22} />, run: p.onCreateFromPreset },
+    { key: "import", tone: "amber", label: "استيراد ملف", note: "امتحان منظّم من ملف JSON أو HTML.", icon: <IconUpload size={22} />, run: p.onImport },
+    { key: "compose", tone: "violet", label: "المؤلف الذكي", note: "صِف الامتحان ودع الذكاء الاصطناعي يقترحه.", icon: <IconSparkles size={22} />, run: p.onCompose }
   ].filter((c): c is typeof c & { run: () => void } => !!c.run);
 
   return (
@@ -69,7 +70,8 @@ export default function StudioExamsHome(p: Props) {
       <ul className="st-home-create" aria-label="إنشاء امتحان">
         {creators.map(c => (
           <li key={c.key}>
-            <button type="button" className={"st-create" + (c.key === "compose" ? " is-ai" : "")} onClick={c.run} data-create={c.key}>
+            <button type="button" className={"st-create" + (c.key === "compose" ? " is-ai" : "")} onClick={c.run} data-create={c.key} data-tone={c.tone}>
+              <span className="st-create-band" aria-hidden="true" />
               <span className="st-create-ic" aria-hidden="true">{c.icon}</span>
               <b>{c.label}</b>
               <span>{c.note}</span>
@@ -110,15 +112,20 @@ function ExamCard({ exam: e, onOpen, onDelete, onConvert }: { exam: HomeExam; on
   const r = legacy ? null : e.readiness;
   const titleId = "st-exam-" + e.blobName.replace(/[^a-zA-Z0-9_-]/g, "");
   return (
-    <li className={"st-exam-card" + (final ? " is-final" : "")} data-exam-id={e.examId} aria-labelledby={titleId}>
+    <li className={"st-exam-card" + (final ? " is-final" : "")} data-exam-id={e.examId} aria-labelledby={titleId}
+      data-state={legacy ? "legacy" : final ? "final" : r && !r.canFinalize ? "fix" : "draft"}>
+      {/* SC1 — a tinted band with the exam's round cover (decorative); the state colours both. */}
+      <span className="st-exam-band" aria-hidden="true" />
+      <span className="st-exam-cover" aria-hidden="true">{final ? <IconCheck size={20} /> : legacy ? <IconWarning size={20} /> : <IconBuilder size={20} />}</span>
       <div className="st-exam-tags">
         <span className={"st-chip" + (final ? " is-teal" : "")}>{legacy ? "امتحان قديم (غير منظّم)" : final ? "معتمد نهائيًا" : "مسودة"}</span>
         {r && !final && (r.canFinalize
           ? <span className="st-chip is-teal"><IconCheck size={12} aria-hidden="true" />جاهز للاعتماد</span>
           : <span className="st-chip is-error"><IconWarning size={12} aria-hidden="true" />{r.blockers === 1 ? "عائق واحد" : r.blockers + " عوائق"}</span>)}
       </div>
-      <h3 id={titleId}>{e.title}</h3>
-      <p className="st-exam-meta">{qCount(e.questionCount)} · {mCount(e.totalMarks)}</p>
+      {/* SC1 — ease of use: the title of a structured exam opens it too (the same handler as «فتح»). */}
+      <h3 id={titleId}>{legacy ? e.title : <button type="button" className="st-exam-title-open" onClick={onOpen}>{e.title}</button>}</h3>
+      <p className="st-exam-meta"><span className="st-exam-fact">{qCount(e.questionCount)}</span><span className="st-exam-sep" aria-hidden="true"> · </span><span className="st-exam-fact">{mCount(e.totalMarks)}</span></p>
       <p className="st-exam-date">آخر حفظ: {fmtDate(e.savedAt)}</p>
       <div className="st-exam-actions">
         {legacy && onConvert

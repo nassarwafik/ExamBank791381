@@ -1,0 +1,78 @@
+/* AC1 — «سجل النشاط» in the toned card design of the projects and the library (owner request 2026-12-17).
+   - The header is a soft tinted, dotted card with a round cover beside the unchanged title and text, and «تحديث» as a round button.
+   - The records panel is rounded; the search and filters sit on a soft strip; the table header stays put while the list scrolls
+     inside its region, rows tint on hover, and each record's action reads as a chip toned by what it did (create / approve /
+     restore in green, archive in amber, delete / purge in red, the rest in the primary colour) and its type as a quiet chip.
+   Presentation only: texts, filters and the table are unchanged. Scope: `.eb-audit-page`. Design tokens only, logical sides
+   only, light and dark. */
+
+.eb-audit-page .teacher-platform-inner > .platform-hero {
+  justify-content: flex-start; gap: var(--eb-space-4);
+  padding: var(--eb-space-5) var(--eb-space-6);
+  border: 1px solid var(--eb-line); border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+  background:
+    radial-gradient(circle at 4% 135%, color-mix(in srgb, var(--eb-primary) 12%, transparent) 0 90px, transparent 91px),
+    radial-gradient(color-mix(in srgb, var(--eb-primary) 12%, transparent) 1.1px, transparent 1.6px) 0 0 / 16px 16px,
+    linear-gradient(135deg, var(--eb-primary-050), var(--eb-surface) 75%);
+}
+.eb-audit-page .teacher-platform-inner > .platform-hero > div { flex: 1 1 auto; min-width: 0; }
+.eb-audit-page .teacher-platform-inner > .platform-hero > button {
+  border-radius: var(--eb-pill); padding-inline: var(--eb-space-4); box-shadow: var(--eb-sh-xs);
+}
+.eb-audit-page .teacher-platform-inner > .platform-hero > button:hover:not(:disabled) {
+  background: var(--eb-primary-strong); border-color: var(--eb-primary-strong); color: var(--eb-surface);
+}
+.eb-audit-cover {
+  position: relative; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  inline-size: 64px; block-size: 64px; border-radius: 50%;
+  color: var(--eb-primary-strong); background: radial-gradient(circle at 32% 28%, var(--eb-surface) 0, var(--eb-primary-050) 74%);
+  border: 2px solid var(--eb-primary-100);
+  box-shadow: 0 0 0 5px var(--eb-surface), 0 12px 24px -12px var(--eb-primary);
+}
+.eb-audit-cover::after { content: ""; position: absolute; inset: 6px; border: 1px dashed var(--eb-primary-200); border-radius: 50%; pointer-events: none; }
+
+.eb-audit-page .teacher-platform-inner > .platform-card:has(.audit-history-table) { border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs); }
+.eb-audit-page .student-toolbar-pro {
+  padding: var(--eb-space-3); border-radius: var(--eb-r-lg);
+  background: color-mix(in srgb, var(--eb-primary-050) 60%, var(--eb-surface)); border: 1px solid var(--eb-line);
+}
+.eb-audit-page .students-table-wrap { max-block-size: 70vh; overflow: auto; border-radius: var(--eb-r-lg); }
+.eb-audit-page .audit-history-table thead th { position: sticky; inset-block-start: 0; z-index: 1; box-shadow: 0 1px 0 var(--eb-line); }
+.eb-audit-page .audit-history-table tbody tr { transition: background var(--eb-dur) var(--eb-ease); }
+.eb-audit-page .audit-history-table tbody tr:hover { background: color-mix(in srgb, var(--eb-primary-050) 70%, var(--eb-surface)); }
+
+.eb-audit-action, .eb-audit-type {
+  display: inline-flex; align-items: center; gap: var(--eb-space-1); min-block-size: 24px; padding-inline: var(--eb-space-2);
+  border-radius: var(--eb-pill); font-size: var(--eb-fs-12); font-weight: var(--eb-fw-semibold); white-space: nowrap;
+}
+.eb-audit-action {
+  --ac-tone: var(--eb-primary); --ac-ink: var(--eb-primary-strong); --ac-soft: var(--eb-primary-050);
+  background: var(--ac-soft); color: var(--ac-ink); border: 1px solid color-mix(in srgb, var(--ac-tone) 30%, transparent);
+}
+.eb-audit-action::before { content: ""; inline-size: 7px; block-size: 7px; border-radius: 50%; background: var(--ac-tone); }
+.eb-audit-action[data-action$=".create"], .eb-audit-action[data-action$=".approve"], .eb-audit-action[data-action$=".restore"],
+.eb-audit-action[data-action$=".unarchive"], .eb-audit-action[data-action$=".bulkImport"] {
+  --ac-tone: var(--eb-success); --ac-ink: var(--eb-success-tx); --ac-soft: var(--eb-success-bg);
+}
+.eb-audit-action[data-action$=".archive"], .eb-audit-action[data-action$=".graduate"] {
+  --ac-tone: var(--eb-warn); --ac-ink: var(--eb-warn-tx); --ac-soft: var(--eb-warn-bg);
+}
+.eb-audit-action[data-action$=".delete"], .eb-audit-action[data-action$=".purge"], .eb-audit-action[data-action^="owner."] {
+  --ac-tone: var(--eb-danger); --ac-ink: var(--eb-danger-tx); --ac-soft: var(--eb-danger-bg);
+}
+.eb-audit-type { background: var(--eb-surface-2); color: var(--eb-text-heading); border: 1px solid var(--eb-line); }
+
+@media (max-width: 599px) {
+  .eb-audit-page .teacher-platform-inner > .platform-hero { flex-wrap: wrap; padding: var(--eb-space-4); }
+  .eb-audit-cover { inline-size: 52px; block-size: 52px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eb-audit-page .audit-history-table tbody tr { transition: none; }
+}
+@media (forced-colors: active) {
+  .eb-audit-cover, .eb-audit-action, .eb-audit-type { border: 1px solid CanvasText; }
+}
+@media print {
+  .eb-audit-cover { display: none; }
+  .eb-audit-page .students-table-wrap { max-block-size: none; overflow: visible; }
+}

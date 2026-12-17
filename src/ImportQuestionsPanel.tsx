@@ -3,6 +3,8 @@ import { QuestionTextBlock, parseTable, promptText } from "./questionContent";
 import type { ExamQuestion, QuestionOption, TopicOption } from "./App";
 import { difficultyNames, typeNames } from "./App";
 import { teacherFetchJson } from "./teacherFetch";
+import { IconUpload } from "./icons";
+import "./import-cards.css";
 
 
 type FileStatus = "uploading" | "analyzing" | "partial" | "done" | "failed";
@@ -699,7 +701,7 @@ export default function ImportQuestionsPanel({
   }
 
   return (
-    <section className="builder-content">
+    <section className="builder-content eb-import-page">
       <div className="builder-card">
         <div className="builder-heading">
           <div>
@@ -716,9 +718,17 @@ export default function ImportQuestionsPanel({
           onDragOver={event => { event.preventDefault(); setDragOver(true); }}
           onDragLeave={() => setDragOver(false)}
           onDrop={handleDrop}
+          onClick={event => {
+            // IC1 (owner request 2026-12-17) — «أو اضغط لاختيار الملفات»: a click anywhere on the zone opens the file picker,
+            // as its text says (the button and the hidden input handle their own clicks; keyboard users keep the button).
+            if ((event.target as HTMLElement).closest("button, input")) return;
+            fileInputRef.current?.click();
+          }}
         >
+          <span className="import-drop-cover" aria-hidden="true"><IconUpload size={26} /></span>
           <p>اسحب ملفات PDF / Word / HTML إلى هنا</p>
           <p>أو اضغط لاختيار الملفات</p>
+          <span className="import-drop-types" aria-hidden="true"><span>PDF</span><span>DOCX</span><span>HTML</span></span>
           <button type="button" onClick={() => fileInputRef.current?.click()}>
             اختيار ملفات
           </button>

@@ -5,6 +5,8 @@ import { listGames } from "./gameCatalog";
 import LiveChallengeGenerator from "./liveChallenge/LiveChallengeGenerator";
 import TeacherNumberConversionPreview from "./numberConversion/TeacherNumberConversionPreview";
 import "./games.css";
+import "./games-cards.css";
+import { IconMedal } from "../icons";
 import { useCan } from "../shell/teacherAccessContext";
 
 /**
@@ -45,6 +47,7 @@ export default function TeacherGamesPage({ token, openGames }: { token: string; 
           <li key={g.id}>
             <GameCard
               game={g}
+              cover={g.id === "number-conversion" ? <span className="eb-game-cover-digits" dir="ltr">01</span> : <IconMedal size={28} />}
               teacherAction={
                 g.id === "live-challenge" && mayAuthor ? { label: "إنشاء تحدٍّ", onClick: () => setView("live-authoring") }
                 : g.id === "number-conversion" ? { label: "معاينة اللعبة", onClick: () => setView("nc-preview") }

@@ -16,6 +16,12 @@ import { REPORT_CARDS, CATEGORIES, GROUPS, PERIODS, TIME_AWARE, type Category, t
 import { readRememberedFilters, rememberFilters, activeFilterChips } from "./filterMemory";
 import type { AssignmentDrillTarget } from "../assignments/drillTarget";
 import "../reports-pro.css";
+import "./reports-cards.css";
+
+// RP1 (owner request 2026-12-17) — each report card's tone (the design system's book palette); presentation only.
+const REPORT_TONES: Record<string, string> = {
+  class: "indigo", student: "teal", assignments: "orange", project: "violet", track: "sky", ready: "green", delayed: "rose", timeline: "amber"
+};
 
 // The report views (with Chart.js) are code-split so the charts only load when a report is opened.
 const ReportView = lazy(lazyWithRetry(() => import("./ReportViews"), "teacher-report-views"));   // Phase 11D — one-shot deploy recovery
@@ -251,7 +257,8 @@ export default function ReportsCenter({ token, onOpenProject, onOpenAssignment, 
               <div className="eb-reports-group-head"><h2 id={titleId} className="eb-subheading">{g.title}</h2><p className="eb-muted">{g.description}</p></div>
               <ul className="eb-report-cards">
                 {cards.map(c => (
-                  <li key={c.type} className="eb-report-card">
+                  <li key={c.type} className="eb-report-card" data-tone={REPORT_TONES[c.type]}>
+                    <span className="eb-report-card-band" aria-hidden="true" />
                     <span className="eb-report-card-icon" aria-hidden="true">{c.icon}</span>
                     <div className="eb-report-card-text"><h3 className="eb-report-card-title">{c.title}</h3><p className="eb-report-card-desc">{c.desc}</p></div>
                     <button type="button" className="eb-button is-primary is-small" ref={el => { cardButtons.current[c.type] = el; }} onClick={() => openReport(c.type)}>فتح التقرير<VisuallyHidden>{c.title}</VisuallyHidden></button>

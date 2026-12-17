@@ -2380,6 +2380,136 @@
       "page": "project-dashboard",
       "viewport": "all",
       "reason": "Dashboard figures PC6 (owner request 2026-12-16) — each figure of «لوحة المشروع» opens the list it counts: the number carries a small round chevron (the tile is one button over the unchanged label and hint), and the «بلا تحديث» count in its hint is a small tinted button. Labels, numbers, hints, tones and the layout are unchanged."
+    },
+    {
+      "page": "dashboard",
+      "viewport": "all",
+      "reason": "Dashboard cards DC1 (owner request 2026-12-17) — the four primary figures are separate soft cards (a tinted corner, a round toned icon); «بانتظار التصحيح»، «نسبة التسليم» and «يحتاجون متابعة» carry a small round chevron (each leads to the list it counts on the page); each «يحتاج إلى انتباهك» card has a tinted dotted head with a round icon in its tone (a green tick when nothing waits), a filled count and rounded corners. Texts and layout order are unchanged; the page is a little taller."
+    },
+    {
+      "page": "appearance-ocean",
+      "viewport": "all",
+      "reason": "Dashboard cards DC1 (owner request 2026-12-17) — the four primary figures are separate soft cards (a tinted corner, a round toned icon); «بانتظار التصحيح»، «نسبة التسليم» and «يحتاجون متابعة» carry a small round chevron (each leads to the list it counts on the page); each «يحتاج إلى انتباهك» card has a tinted dotted head with a round icon in its tone (a green tick when nothing waits), a filled count and rounded corners. Texts and layout order are unchanged; the page is a little taller."
+    },
+    {
+      "page": "appearance-forest",
+      "viewport": "all",
+      "reason": "Dashboard cards DC1 (owner request 2026-12-17) — the four primary figures are separate soft cards (a tinted corner, a round toned icon); «بانتظار التصحيح»، «نسبة التسليم» and «يحتاجون متابعة» carry a small round chevron (each leads to the list it counts on the page); each «يحتاج إلى انتباهك» card has a tinted dotted head with a round icon in its tone (a green tick when nothing waits), a filled count and rounded corners. Texts and layout order are unchanged; the page is a little taller."
+    },
+    {
+      "page": "appearance-sand",
+      "viewport": "all",
+      "reason": "Dashboard cards DC1 (owner request 2026-12-17) — the four primary figures are separate soft cards (a tinted corner, a round toned icon); «بانتظار التصحيح»، «نسبة التسليم» and «يحتاجون متابعة» carry a small round chevron (each leads to the list it counts on the page); each «يحتاج إلى انتباهك» card has a tinted dotted head with a round icon in its tone (a green tick when nothing waits), a filled count and rounded corners. Texts and layout order are unchanged; the page is a little taller."
+    },
+    {
+      "page": "appearance-compact",
+      "viewport": "all",
+      "reason": "Dashboard cards DC1 (owner request 2026-12-17) — the four primary figures are separate soft cards (a tinted corner, a round toned icon); «بانتظار التصحيح»، «نسبة التسليم» and «يحتاجون متابعة» carry a small round chevron (each leads to the list it counts on the page); each «يحتاج إلى انتباهك» card has a tinted dotted head with a round icon in its tone (a green tick when nothing waits), a filled count and rounded corners. Texts and layout order are unchanged; the page is a little taller."
+    },
+    {
+      "page": "studio-home",
+      "viewport": "all",
+      "reason": "Builder home cards SC1 (owner request 2026-12-17) — in «امتحاناتي» the four ways to start are toned cards (a tinted dotted band, a round icon cover overlapping it), and each saved exam is a card coloured by its state with a tinted band, a round cover, the question and mark counts as chips and the actions on a dashed foot; a structured exam's title is a link-styled button that opens it. Texts and actions are unchanged; the home is taller."
+    },
+    {
+      "page": "studio-setup",
+      "viewport": "all",
+      "reason": "Builder home cards SC1 (owner request 2026-12-17) — in «امتحاناتي» the four ways to start are toned cards (a tinted dotted band, a round icon cover overlapping it), and each saved exam is a card coloured by its state with a tinted band, a round cover, the question and mark counts as chips and the actions on a dashed foot; a structured exam's title is a link-styled button that opens it. Texts and actions are unchanged; the home is taller."
+    },
+    {
+      "page": "studio-content",
+      "viewport": "all",
+      "reason": "Builder home cards SC1 (owner request 2026-12-17) — in «امتحاناتي» the four ways to start are toned cards (a tinted dotted band, a round icon cover overlapping it), and each saved exam is a card coloured by its state with a tinted band, a round cover, the question and mark counts as chips and the actions on a dashed foot; a structured exam's title is a link-styled button that opens it. Texts and actions are unchanged; the home is taller."
+    },
+    {
+      "page": "studio-review",
+      "viewport": "all",
+      "reason": "Builder home cards SC1 (owner request 2026-12-17) — in «امتحاناتي» the four ways to start are toned cards (a tinted dotted band, a round icon cover overlapping it), and each saved exam is a card coloured by its state with a tinted band, a round cover, the question and mark counts as chips and the actions on a dashed foot; a structured exam's title is a link-styled button that opens it. Texts and actions are unchanged; the home is taller."
+    },
+    {
+      "page": "studio-publish",
+      "viewport": "all",
+      "reason": "Builder home cards SC1 (owner request 2026-12-17) — in «امتحاناتي» the four ways to start are toned cards (a tinted dotted band, a round icon cover overlapping it), and each saved exam is a card coloured by its state with a tinted band, a round cover, the question and mark counts as chips and the actions on a dashed foot; a structured exam's title is a link-styled button that opens it. Texts and actions are unchanged; the home is taller."
+    },
+    {
+      "page": "state-studio-title-focus",
+      "viewport": "all",
+      "reason": "Builder home cards SC1 (owner request 2026-12-17) — in «امتحاناتي» the four ways to start are toned cards (a tinted dotted band, a round icon cover overlapping it), and each saved exam is a card coloured by its state with a tinted band, a round cover, the question and mark counts as chips and the actions on a dashed foot; a structured exam's title is a link-styled button that opens it. Texts and actions are unchanged; the home is taller."
+    },
+    {
+      "page": "state-question-types",
+      "viewport": "all",
+      "reason": "Builder home cards SC1 (owner request 2026-12-17) — in «امتحاناتي» the four ways to start are toned cards (a tinted dotted band, a round icon cover overlapping it), and each saved exam is a card coloured by its state with a tinted band, a round cover, the question and mark counts as chips and the actions on a dashed foot; a structured exam's title is a link-styled button that opens it. Texts and actions are unchanged; the home is taller."
+    },
+    {
+      "page": "state-governance",
+      "viewport": "all",
+      "reason": "Builder home cards SC1 (owner request 2026-12-17) — in «امتحاناتي» the four ways to start are toned cards (a tinted dotted band, a round icon cover overlapping it), and each saved exam is a card coloured by its state with a tinted band, a round cover, the question and mark counts as chips and the actions on a dashed foot; a structured exam's title is a link-styled button that opens it. Texts and actions are unchanged; the home is taller."
+    },
+    {
+      "page": "state-ai-composer",
+      "viewport": "all",
+      "reason": "Builder home cards SC1 (owner request 2026-12-17) — in «امتحاناتي» the four ways to start are toned cards (a tinted dotted band, a round icon cover overlapping it), and each saved exam is a card coloured by its state with a tinted band, a round cover, the question and mark counts as chips and the actions on a dashed foot; a structured exam's title is a link-styled button that opens it. Texts and actions are unchanged; the home is taller."
+    },
+    {
+      "page": "bank",
+      "viewport": "all",
+      "reason": "Bank cards BK1 (owner request 2026-12-17) — the section switch is a soft pill bar; on «نظرة عامة» the figures are separate soft cards and the distribution cards are rounded with a toned dot; saved and library exams are cards in a grid (a tinted dotted band, a round cover, the facts and the actions on a dashed foot), a saved exam's title opening it in the builder; the questions table is rounded. Texts and actions are unchanged."
+    },
+    {
+      "page": "bank-questions",
+      "viewport": "all",
+      "reason": "Bank cards BK1 (owner request 2026-12-17) — the section switch is a soft pill bar; on «نظرة عامة» the figures are separate soft cards and the distribution cards are rounded with a toned dot; saved and library exams are cards in a grid (a tinted dotted band, a round cover, the facts and the actions on a dashed foot), a saved exam's title opening it in the builder; the questions table is rounded. Texts and actions are unchanged."
+    },
+    {
+      "page": "bank-exams",
+      "viewport": "all",
+      "reason": "Bank cards BK1 (owner request 2026-12-17) — the section switch is a soft pill bar; on «نظرة عامة» the figures are separate soft cards and the distribution cards are rounded with a toned dot; saved and library exams are cards in a grid (a tinted dotted band, a round cover, the facts and the actions on a dashed foot), a saved exam's title opening it in the builder; the questions table is rounded. Texts and actions are unchanged."
+    },
+    {
+      "page": "messages",
+      "viewport": "all",
+      "reason": "Messages MC1 (owner request 2026-12-17) — before a class is chosen the start panel is softly tinted and every active class is a toned card (its grade on a round cover, the name, the student count as a chip) instead of a small button; texts and names are unchanged."
+    },
+    {
+      "page": "messages-thread",
+      "viewport": "all",
+      "reason": "Messages MC1 (owner request 2026-12-17) — the students list: the avatars carry a thin ring (the chosen student's in the primary colour, a student with unread replies in amber) and the chosen row a toned edge; nothing else on the page moves."
+    },
+    {
+      "page": "reports",
+      "viewport": "all",
+      "reason": "Reports RP1 (owner request 2026-12-17) — the category switch is a soft pill bar; «نظرة عامة»: the figures are separate soft cards, the charts and the submissions bar rounded, «يحتاج انتباهك» items warm chips and each class a small card; the report catalogue is a grid of toned cards (a tinted dotted band, a round icon cover, «فتح التقرير» on a dashed foot). Texts, buttons and print output are unchanged; the page is taller."
+    },
+    {
+      "page": "report-class",
+      "viewport": "all",
+      "reason": "Reports RP1 (owner request 2026-12-17) — an opened report: the filters sit on a softly tinted panel, the active filters are toned chips, the figures are separate soft cards and the charts, bars and project cards are rounded. Texts, data, buttons and print output are unchanged."
+    },
+    {
+      "page": "report-student",
+      "viewport": "all",
+      "reason": "Reports RP1 (owner request 2026-12-17) — an opened report: the filters sit on a softly tinted panel, the active filters are toned chips, the figures are separate soft cards and the charts, bars and project cards are rounded. Texts, data, buttons and print output are unchanged."
+    },
+    {
+      "page": "report-assignments",
+      "viewport": "all",
+      "reason": "Reports RP1 (owner request 2026-12-17) — an opened report: the filters sit on a softly tinted panel, the active filters are toned chips, the figures are separate soft cards and the charts, bars and project cards are rounded. Texts, data, buttons and print output are unchanged."
+    },
+    {
+      "page": "import",
+      "viewport": "all",
+      "reason": "Import IC1 (owner request 2026-12-17) — «استيراد من ملف»: the drop zone is a softly tinted dotted panel with a round upload cover and the accepted types (PDF, DOCX, HTML) as chips, and a click anywhere on it opens the file picker as its text says; the two link-import panels are rounded toned cards. Texts, buttons and the import flow are unchanged."
+    },
+    {
+      "page": "audit",
+      "viewport": "all",
+      "reason": "Activity log AC1 (owner request 2026-12-17) — «سجل النشاط»: the header is a softly tinted panel with a round cover, the filters sit on a tinted panel, the table is rounded with a sticky head and row hover, and each action and record type reads as a toned chip. Texts, data and filters are unchanged."
+    },
+    {
+      "page": "games",
+      "viewport": "all",
+      "reason": "Games GC1 (owner request 2026-12-17) — the teacher's «الألعاب التعليمية»: each game is a toned card (solo violet, live sky) with a tinted dotted band, a round cover, the highlights as a soft list and the action on a dashed foot; the card lifts on hover. Texts and actions are unchanged; the student games hub is unchanged."
     }
   ]
 }

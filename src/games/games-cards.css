@@ -1,0 +1,77 @@
+/* GC1 — the teacher's «الألعاب التعليمية» in the toned card design of the projects and the library (owner request 2026-12-17).
+   Each game is a toned card (solo games violet, live games sky): a tinted dotted band, a round cover overlapping it, the badges,
+   the texts and the highlights as a soft list, and the action as a round toned button on a dashed foot; the card lifts and fills
+   its cover on hover. Only cards given a cover (`.has-cover`, the teacher page) change: the student hub's cards are unchanged.
+   Presentation only. Scope: `.eb-games-page--teacher`. Design tokens only, logical sides only, light and dark. */
+
+.eb-games-page--teacher .eb-game-cards { gap: var(--eb-space-4); }
+@media (min-width: 768px) { .eb-games-page--teacher .eb-game-cards { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); } }
+
+.eb-games-page--teacher .eb-game-card.has-cover {
+  --gc-tone: var(--eb-book-violet); --gc-ink: var(--eb-book-violet-ink); --gc-soft: var(--eb-book-violet-soft);
+  --gc-line: color-mix(in srgb, var(--gc-tone) 30%, transparent);
+  position: relative; overflow: hidden; block-size: 100%;
+  padding: 0 var(--eb-space-5) 0; border: 1px solid var(--eb-line); border-inline-start: 1px solid var(--eb-line);
+  border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+  transition: transform var(--eb-dur) var(--eb-ease), box-shadow var(--eb-dur) var(--eb-ease), border-color var(--eb-dur) var(--eb-ease);
+}
+.eb-games-page--teacher .eb-game-card.has-cover.is-mode-live { --gc-tone: var(--eb-book-sky); --gc-ink: var(--eb-book-sky-ink); --gc-soft: var(--eb-book-sky-soft); }
+.eb-games-page--teacher .eb-game-cards > li { display: flex; }
+.eb-games-page--teacher .eb-game-cards > li > .eb-game-card { flex: 1 1 auto; }
+.eb-games-page--teacher .eb-game-card.has-cover:hover,
+.eb-games-page--teacher .eb-game-card.has-cover:focus-within { border-color: var(--gc-line); box-shadow: var(--eb-sh-md); }
+.eb-games-page--teacher .eb-game-card.has-cover:hover { transform: translateY(-3px); }
+
+.eb-game-card-band {
+  display: block; margin-inline: calc(var(--eb-space-5) * -1); block-size: 72px;
+  background:
+    radial-gradient(circle at 12% 150%, color-mix(in srgb, var(--gc-tone) 16%, transparent) 0 60px, transparent 61px),
+    radial-gradient(color-mix(in srgb, var(--gc-tone) 24%, transparent) 1.2px, transparent 1.7px) 0 0 / 14px 14px,
+    linear-gradient(135deg, var(--gc-soft), color-mix(in srgb, var(--gc-soft) 35%, var(--eb-surface)));
+  border-block-end: 1px solid var(--gc-line);
+}
+.eb-game-card-cover {
+  position: relative; align-self: flex-start; display: inline-flex; align-items: center; justify-content: center;
+  inline-size: 68px; block-size: 68px; margin-block-start: -42px; border-radius: 50%;
+  color: var(--gc-ink); background: radial-gradient(circle at 32% 28%, var(--eb-surface) 0, var(--gc-soft) 74%);
+  border: 2px solid var(--gc-line);
+  box-shadow: 0 0 0 5px var(--eb-surface), 0 12px 24px -12px color-mix(in srgb, var(--gc-tone) 75%, transparent);
+  transition: background var(--eb-dur) var(--eb-ease), color var(--eb-dur) var(--eb-ease), transform var(--eb-dur) var(--eb-ease);
+}
+.eb-game-card-cover::after { content: ""; position: absolute; inset: 6px; border: 1px dashed var(--gc-line); border-radius: 50%; pointer-events: none; }
+.eb-game-cover-digits { font-size: var(--eb-fs-20); font-weight: var(--eb-fw-bold); font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+.eb-games-page--teacher .eb-game-card.has-cover:hover .eb-game-card-cover { background: var(--gc-ink); color: var(--eb-surface); transform: rotate(-6deg) scale(1.05); }
+
+.eb-games-page--teacher .eb-game-card.has-cover .eb-game-card-head { margin-block-start: calc(var(--eb-space-1) * -1); }
+.eb-games-page--teacher .eb-game-card.has-cover .eb-game-card-title { font-size: var(--eb-fs-20); }
+.eb-games-page--teacher .eb-game-card.has-cover .eb-game-card-topic {
+  display: inline-flex; align-items: center; gap: var(--eb-space-2); color: var(--gc-ink);
+}
+.eb-games-page--teacher .eb-game-card.has-cover .eb-game-card-topic::before {
+  content: ""; flex: 0 0 auto; inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--gc-tone); box-shadow: 0 0 0 3px var(--gc-soft);
+}
+.eb-games-page--teacher .eb-game-card.has-cover .eb-game-card-highlights {
+  list-style: none; padding: var(--eb-space-2) var(--eb-space-3); border-radius: var(--eb-r);
+  background: color-mix(in srgb, var(--gc-soft) 60%, var(--eb-surface)); color: var(--eb-text-secondary);
+}
+.eb-games-page--teacher .eb-game-card.has-cover .eb-game-card-highlights li { display: flex; align-items: baseline; gap: var(--eb-space-2); }
+.eb-games-page--teacher .eb-game-card.has-cover .eb-game-card-highlights li::before { content: "✓"; color: var(--gc-ink); font-weight: var(--eb-fw-bold); }
+.eb-games-page--teacher .eb-game-card.has-cover .eb-game-card-action {
+  align-self: stretch; justify-content: center; margin-block-start: auto; margin-inline: calc(var(--eb-space-5) * -1);
+  min-block-size: 46px; border: 0; border-block-start: 1px dashed var(--eb-line); border-radius: 0;
+}
+.eb-games-page--teacher .eb-game-card.has-cover .eb-game-card-action.eb-button.is-primary {
+  background: transparent; color: var(--gc-ink); font-weight: var(--eb-fw-bold);
+}
+.eb-games-page--teacher .eb-game-card.has-cover:hover .eb-game-card-action.eb-button.is-primary:not(:disabled),
+.eb-games-page--teacher .eb-game-card.has-cover .eb-game-card-action.eb-button.is-primary:focus-visible {
+  background: var(--gc-ink); color: var(--eb-surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eb-games-page--teacher .eb-game-card.has-cover, .eb-game-card-cover { transition: none; }
+  .eb-games-page--teacher .eb-game-card.has-cover:hover, .eb-games-page--teacher .eb-game-card.has-cover:hover .eb-game-card-cover { transform: none; }
+}
+@media (forced-colors: active) {
+  .eb-game-card-cover { border: 1px solid CanvasText; }
+}

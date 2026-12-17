@@ -1,0 +1,77 @@
+/* IC1 — «استيراد من ملف» in the toned card design of the projects and the library (owner request 2026-12-17).
+   - The drop zone is a soft tinted, dotted panel with a round upload cover and the accepted types as chips; the whole zone answers
+     a click (as its text says) and it tints and its cover fills on hover and while a file is dragged over it.
+   - The two link imports are toned cards (HTML in blue, Google Form in violet) with a tinted top edge and round «استيراد».
+   Presentation only (plus the zone's click, which opens the same file picker as «اختيار ملفات»). Scope: `.eb-import-page`.
+   Design tokens only, logical sides only, light and dark. */
+
+.eb-import-page .builder-card:first-child { border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs); }
+
+/* ---------- The drop zone ---------- */
+.eb-import-page .import-drop-zone {
+  display: flex; flex-direction: column; align-items: center; gap: var(--eb-space-1);
+  padding: var(--eb-space-6) var(--eb-space-5); cursor: pointer;
+  border: 2px dashed color-mix(in srgb, var(--eb-primary) 35%, transparent); border-radius: var(--eb-r-xl);
+  background:
+    radial-gradient(color-mix(in srgb, var(--eb-primary) 12%, transparent) 1.1px, transparent 1.6px) 0 0 / 16px 16px,
+    linear-gradient(180deg, var(--eb-primary-050), var(--eb-surface) 85%);
+  transition: border-color var(--eb-dur) var(--eb-ease), background-color var(--eb-dur) var(--eb-ease), box-shadow var(--eb-dur) var(--eb-ease);
+}
+.eb-import-page .import-drop-zone p { margin: 0; }
+.eb-import-page .import-drop-zone p:first-of-type { color: var(--eb-text-heading); font-size: var(--eb-fs-17); font-weight: var(--eb-fw-bold); }
+.eb-import-page .import-drop-zone:hover, .eb-import-page .import-drop-zone.drag-over {
+  border-color: var(--eb-primary); box-shadow: 0 0 0 4px var(--eb-primary-050);
+}
+.import-drop-cover {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  inline-size: 68px; block-size: 68px; margin-block-end: var(--eb-space-2); border-radius: 50%;
+  color: var(--eb-primary-strong); background: radial-gradient(circle at 32% 28%, var(--eb-surface) 0, var(--eb-primary-050) 74%);
+  border: 2px solid var(--eb-primary-100);
+  box-shadow: 0 0 0 5px var(--eb-surface), 0 12px 24px -12px var(--eb-primary);
+  transition: background var(--eb-dur) var(--eb-ease), color var(--eb-dur) var(--eb-ease), transform var(--eb-dur) var(--eb-ease);
+}
+.import-drop-cover::after { content: ""; position: absolute; inset: 6px; border: 1px dashed var(--eb-primary-200); border-radius: 50%; pointer-events: none; }
+.eb-import-page .import-drop-zone:hover .import-drop-cover, .eb-import-page .import-drop-zone.drag-over .import-drop-cover {
+  background: var(--eb-primary-strong); color: var(--eb-surface); transform: translateY(-3px);
+}
+.import-drop-types { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: var(--eb-space-1); margin-block-start: var(--eb-space-2); }
+.import-drop-types > span {
+  min-block-size: 22px; padding-inline: var(--eb-space-2); display: inline-flex; align-items: center;
+  border-radius: var(--eb-pill); background: var(--eb-surface); border: 1px solid var(--eb-line-2);
+  color: var(--eb-text-heading); font-size: var(--eb-fs-12); font-weight: var(--eb-fw-semibold); letter-spacing: 0.03em;
+}
+.eb-import-page .import-drop-zone button {
+  margin-block-start: var(--eb-space-2); border-radius: var(--eb-pill); padding-inline: var(--eb-space-5);
+  background: var(--eb-primary-strong); border-color: var(--eb-primary-strong); color: var(--eb-surface);
+}
+.eb-import-page .import-drop-zone button:hover { background: color-mix(in srgb, var(--eb-primary-strong) 82%, var(--eb-text-heading)); }
+
+/* ---------- The link imports ---------- */
+.eb-import-page .import-url-forms { gap: var(--eb-space-4); }
+.eb-import-page .import-url-form {
+  --ic-tone: var(--eb-book-blue); --ic-ink: var(--eb-book-blue-ink);
+  position: relative; overflow: hidden; padding-block-start: var(--eb-space-5);
+  border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+  transition: box-shadow var(--eb-dur) var(--eb-ease), border-color var(--eb-dur) var(--eb-ease);
+}
+.eb-import-page .import-url-form + .import-url-form { --ic-tone: var(--eb-book-violet); --ic-ink: var(--eb-book-violet-ink); }
+.eb-import-page .import-url-form::before {
+  content: ""; position: absolute; inset-inline: 0; inset-block-start: 0; block-size: 6px;
+  background: linear-gradient(90deg, var(--ic-tone), color-mix(in srgb, var(--ic-tone) 40%, var(--eb-surface)));
+}
+.eb-import-page .import-url-form:hover, .eb-import-page .import-url-form:focus-within {
+  border-color: color-mix(in srgb, var(--ic-tone) 35%, transparent); box-shadow: var(--eb-sh-md);
+}
+.eb-import-page .import-url-form label { color: var(--ic-ink); font-size: var(--eb-fs-14); }
+.eb-import-page .import-url-row button[type="submit"] {
+  border-radius: var(--eb-pill); background: var(--ic-ink); border-color: var(--ic-ink); color: var(--eb-surface);
+}
+.eb-import-page .import-url-warning { border-radius: var(--eb-r); }
+
+@media (prefers-reduced-motion: reduce) {
+  .eb-import-page .import-drop-zone, .import-drop-cover, .eb-import-page .import-url-form { transition: none; }
+  .eb-import-page .import-drop-zone:hover .import-drop-cover, .eb-import-page .import-drop-zone.drag-over .import-drop-cover { transform: none; }
+}
+@media (forced-colors: active) {
+  .import-drop-cover, .import-drop-types > span { border: 1px solid CanvasText; }
+}
