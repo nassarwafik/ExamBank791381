@@ -2575,6 +2575,11 @@
       "page": "state-classic-builder",
       "viewport": "all",
       "reason": "Builder setup ST1 (owner request 2026-12-17) — the classic builder shows the same «أدوات الطالب» panel as the Studio setup step: the tools sit on a grid of cards with a softly dotted face instead of one long column. The builder's header, error summary, cover panel and every control are unchanged."
+    },
+    {
+      "page": "student-progress",
+      "viewport": "all",
+      "reason": "Student progress SP2 (owner request 2026-12-17) — «التقدّم»: the final average is a soft green card beside the Strength path (as tall as the path), the path is a violet card with a softly dotted face and its five point sources are small cards in the same order, the empty notes (no medals, path unavailable, no recognition) are soft dashed notes, the recognition tiles are toned (medals amber, reactions rose, achievements violet) with round icons, and every class-feed post is a toned card by its kind (the student's own post stays green). Texts, values, the rings and their accessible values, the order and the next step are unchanged."
     }
   ]
 }

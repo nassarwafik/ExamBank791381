@@ -1,0 +1,96 @@
+/* SP2 — the student's «التقدّم» page in the toned card design of the rest of the site (owner request 2026-12-17).
+   CSS only — the section's markup, texts, values, ring semantics, order and next step are unchanged:
+   - «المعدل النهائي»: a soft green card beside the path, as tall as the path (no longer floating in a blank column);
+   - the Strength path: a violet card with a softly dotted face; «من أين جاءت نقاطك؟» shows its five sources as small
+     soft cards (same order) instead of ruled rows;
+   - the medals hint, the path's unavailable note and the zero-recognition line: one soft dashed note each;
+   - the recognition tiles: medals amber, reactions rose, achievements violet, each with a round icon and a lift on hover;
+   - «إنجازات الصف»: every post is a toned card by its kind (medal amber, stage / project step violet, project complete
+     teal) with a dotted face; the student's own post stays green, the highlighted post keeps its primary ring.
+   Scope: `.eb-sp-v2 .eb-sp-progress`, `.eb-sp-v2 .eb-sp-feed`. Design tokens only, logical sides only, light and dark;
+   reduced motion and forced colours fall back. student-portal-v2.css and studentportal-pro.css are unchanged. */
+
+/* ---------- the row: the average beside the path ---------- */
+.eb-sp-v2 .eb-sp-progress .eb-sp-progress-row { align-items: stretch; }
+.eb-sp-v2 .eb-sp-progress .eb-sp-average.eb-sp-average {
+  justify-content: center; min-inline-size: 172px; padding: var(--eb-space-4) var(--eb-space-3);
+  border: 1px solid color-mix(in srgb, var(--eb-book-green) 28%, var(--eb-line)); border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+  background:
+    radial-gradient(color-mix(in srgb, var(--eb-book-green) 12%, transparent) 1px, transparent 1.5px) 0 0 / 14px 14px,
+    linear-gradient(160deg, color-mix(in srgb, var(--eb-book-green-soft) 80%, var(--eb-surface)), var(--eb-surface) 70%);
+}
+
+/* ---------- the Strength path ---------- */
+.eb-sp-v2 .eb-sp-progress .eb-sp-rank-progress.eb-sp-stage {
+  gap: var(--eb-space-3); padding: var(--eb-space-4);
+  border: 1px solid color-mix(in srgb, var(--eb-book-violet) 26%, var(--eb-line)); border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+  background:
+    radial-gradient(color-mix(in srgb, var(--eb-book-violet) 12%, transparent) 1px, transparent 1.5px) 0 0 / 14px 14px,
+    linear-gradient(110deg, color-mix(in srgb, var(--eb-book-violet-soft) 80%, var(--eb-surface)), var(--eb-surface) 60%);
+}
+.eb-sp-v2 .eb-sp-progress .eb-sp-stage .eb-sp-stage-group { background: color-mix(in srgb, var(--eb-book-violet) 14%, var(--eb-surface)); color: var(--eb-book-violet-ink); }
+.eb-sp-v2 .eb-sp-progress .eb-sp-stage .eb-sp-rank-next-art { border-radius: 50%; box-shadow: 0 0 0 2px var(--eb-surface), 0 4px 10px -6px var(--eb-book-violet); }
+.eb-sp-v2 .eb-sp-progress .eb-sp-strength-breakdown.eb-sp-strength-breakdown {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: var(--eb-space-2); margin-block-start: var(--eb-space-2);
+}
+.eb-sp-v2 .eb-sp-progress .eb-sp-strength-breakdown.eb-sp-strength-breakdown > li {
+  align-items: center; padding: var(--eb-space-2) var(--eb-space-3);
+  border: 1px solid var(--eb-line); border-radius: var(--eb-r-lg); background: var(--eb-surface);
+}
+.eb-sp-v2 .eb-sp-progress .eb-sp-strength-breakdown > li > strong { color: var(--eb-book-violet-ink); }
+
+/* ---------- notes: no medals yet, the path unavailable, no recognition yet ---------- */
+.eb-sp-v2 .eb-sp-progress .eb-sp-progression > .eb-sp-rank-hint,
+.eb-sp-v2 .eb-sp-progress .eb-sp-recognition-empty.eb-sp-recognition-empty {
+  padding: var(--eb-space-2) var(--eb-space-3);
+  border: 1px dashed var(--eb-line); border-radius: var(--eb-r-lg); background: var(--eb-surface-2);
+}
+
+/* ---------- recognition tiles ---------- */
+.eb-sp-v2 .eb-sp-progress .eb-sp-recognition-tile { --rc-tone: var(--eb-book-indigo); --rc-ink: var(--eb-book-indigo-ink); }
+.eb-sp-v2 .eb-sp-progress .eb-sp-recognition-tile:has(.is-medal) { --rc-tone: var(--eb-book-amber); --rc-ink: var(--eb-book-amber-ink); }
+.eb-sp-v2 .eb-sp-progress .eb-sp-recognition-tile:has(.is-reaction) { --rc-tone: var(--eb-book-rose); --rc-ink: var(--eb-book-rose-ink); }
+.eb-sp-v2 .eb-sp-progress .eb-sp-recognition-tile:has(.is-achievement) { --rc-tone: var(--eb-book-violet); --rc-ink: var(--eb-book-violet-ink); }
+.eb-sp-v2 .eb-sp-progress .eb-sp-recognition-tile.eb-sp-recognition-tile {
+  gap: var(--eb-space-1); border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+  border-color: color-mix(in srgb, var(--rc-tone) 26%, var(--eb-line));
+  background:
+    radial-gradient(color-mix(in srgb, var(--rc-tone) 11%, transparent) 1px, transparent 1.5px) 0 0 / 14px 14px,
+    linear-gradient(180deg, color-mix(in srgb, var(--rc-tone) 8%, var(--eb-surface)), var(--eb-surface) 70%);
+  transition: transform var(--eb-dur) var(--eb-ease), box-shadow var(--eb-dur) var(--eb-ease);
+}
+.eb-sp-v2 .eb-sp-progress .eb-sp-recognition-tile.eb-sp-recognition-tile:hover { box-shadow: var(--eb-sh-md); transform: translateY(-2px); }
+.eb-sp-v2 .eb-sp-progress .eb-sp-recognition-tile .eb-sp-recognition-icon.eb-sp-recognition-icon {
+  box-sizing: content-box; padding: 9px; border-radius: 50%; color: var(--rc-ink);
+  background: color-mix(in srgb, var(--rc-tone) 16%, var(--eb-surface));
+  box-shadow: 0 0 0 3px var(--eb-surface), 0 6px 14px -8px var(--rc-tone);
+}
+.eb-sp-v2 .eb-sp-progress .eb-sp-recognition-tile .eb-sp-recognition-count { color: var(--rc-ink); }
+
+/* ---------- «إنجازات الصف» ---------- */
+.eb-sp-v2 .eb-sp-feed .eb-sp-feed-item { --fd-tone: var(--eb-book-indigo); }
+.eb-sp-v2 .eb-sp-feed .eb-sp-feed-item.is-medal { --fd-tone: var(--eb-book-amber); }
+.eb-sp-v2 .eb-sp-feed .eb-sp-feed-item:is(.is-global_rank_up, .is-project_rank_up) { --fd-tone: var(--eb-book-violet); }
+.eb-sp-v2 .eb-sp-feed .eb-sp-feed-item.is-project_complete { --fd-tone: var(--eb-book-teal); }
+.eb-sp-v2 .eb-sp-feed .eb-sp-feed-item.is-own { --fd-tone: var(--eb-success); }
+.eb-sp-v2 .eb-sp-feed .eb-sp-feed-item.eb-sp-feed-item {
+  border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+  border-color: color-mix(in srgb, var(--fd-tone) 28%, var(--eb-line));
+  background:
+    radial-gradient(color-mix(in srgb, var(--fd-tone) 11%, transparent) 1px, transparent 1.5px) 0 0 / 14px 14px,
+    linear-gradient(110deg, color-mix(in srgb, var(--fd-tone) 9%, var(--eb-surface)), var(--eb-surface) 60%);
+}
+.eb-sp-v2 .eb-sp-feed .eb-sp-feed-item.eb-sp-feed-item.is-highlighted { border-color: var(--eb-primary); box-shadow: 0 0 0 2px var(--eb-primary-050); }
+.eb-sp-v2 .eb-sp-feed .eb-sp-feed-item .eb-sp-medal-icon { box-shadow: 0 0 0 3px color-mix(in srgb, var(--fd-tone) 18%, transparent); }
+.eb-sp-v2 .eb-sp-feed .eb-sp-feed-item .eb-sp-feed-note { border-radius: var(--eb-r-lg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .eb-sp-v2 .eb-sp-progress .eb-sp-recognition-tile.eb-sp-recognition-tile { transition: none; }
+  .eb-sp-v2 .eb-sp-progress .eb-sp-recognition-tile.eb-sp-recognition-tile:hover { transform: none; }
+}
+@media (forced-colors: active) {
+  .eb-sp-v2 .eb-sp-progress .eb-sp-average.eb-sp-average,
+  .eb-sp-v2 .eb-sp-progress .eb-sp-rank-progress.eb-sp-stage,
+  .eb-sp-v2 .eb-sp-progress .eb-sp-recognition-tile.eb-sp-recognition-tile,
+  .eb-sp-v2 .eb-sp-feed .eb-sp-feed-item.eb-sp-feed-item { border-color: CanvasText; background: Canvas; }
+}
