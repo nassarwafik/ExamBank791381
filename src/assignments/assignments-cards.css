@@ -1,0 +1,153 @@
+/* AS1 — «الواجبات» in the toned card design of the other teacher pages (owner request 2026-12-17).
+   - The four headline figures are separate soft cards with a round toned icon (StatCard's own aria-hidden icon); a figure that
+     leads somewhere keeps its ONE stretched link and lifts on hover.
+   - The time filters are pills; the pressed one is tinted.
+   - In the cards view, each assignment is a toned card by its state (`data-state`: open green, closing soon orange, scheduled
+     sky, draft amber, closed / archived grey) with a softly tinted dotted face and a round cover showing the state; it lifts on
+     hover; the opened one is a toned card with a filled cover. The groups are headed by a soft label with its count; «يحتاج
+     انتباهك» is warm. The title opens the assignment (the same handler as «فتح»).
+   - «قائمة مضغوطة» keeps its plain hairline list (no cover).
+   Presentation only. Scope: `.eb-assign-kpis`, `.eb-assignments`, `.eb-assign-list`. Design tokens only, logical sides only, light
+   and dark; reduced motion, forced colours and print fall back. */
+
+/* ---------- headline figures ---------- */
+.eb-assign-kpis .eb-stat-grid.is-primary.is-primary {
+  gap: var(--eb-space-4); background: transparent; border: 0; border-radius: 0; overflow: visible;
+}
+.eb-assign-kpis .eb-stat-grid.is-primary .eb-stat-card.eb-stat-card {
+  padding: var(--eb-space-4) var(--eb-space-5);
+  border: 1px solid var(--eb-line); border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+  background:
+    radial-gradient(circle at 0 0, color-mix(in srgb, var(--eb-stat-accent) 8%, transparent) 0 58px, transparent 59px),
+    var(--eb-surface);
+  transition: transform var(--eb-dur) var(--eb-ease), box-shadow var(--eb-dur) var(--eb-ease), border-color var(--eb-dur) var(--eb-ease);
+}
+.eb-assign-kpis .eb-stat-grid.is-primary .eb-stat-icon {
+  inline-size: 36px; block-size: 36px; border-radius: 50%;
+  background: color-mix(in srgb, var(--eb-stat-accent) 14%, var(--eb-surface)); color: var(--eb-stat-ink);
+  box-shadow: 0 0 0 3px var(--eb-surface), 0 6px 14px -8px var(--eb-stat-accent);
+}
+.eb-assign-kpis .eb-stat-grid.is-primary .eb-stat-icon svg { inline-size: 18px; block-size: 18px; }
+.eb-assign-kpis .eb-stat-grid.is-primary .eb-stat-value { font-size: var(--eb-fs-28); }
+.eb-assign-kpis .eb-stat-card:has(.eb-stat-link):hover,
+.eb-assign-kpis .eb-stat-card:has(.eb-stat-link:focus-visible) {
+  background-color: transparent; border-color: color-mix(in srgb, var(--eb-stat-accent) 40%, transparent);
+  box-shadow: var(--eb-sh-md); transform: translateY(-2px);
+}
+
+/* ---------- time filters ---------- */
+.eb-assignments .eb-filter-chip { border-radius: var(--eb-pill); padding-inline: var(--eb-space-3); }
+.eb-assignments .eb-filter-chip[aria-pressed="true"] { background: var(--eb-primary-050); color: var(--eb-primary-strong); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--eb-primary) 30%, transparent); }
+.eb-assignments .eb-filter-chip[aria-pressed="true"] .eb-filter-chip-n { color: inherit; }
+
+/* ---------- tones by state ---------- */
+.eb-assign-list .eb-assign-row {
+  --as-tone: var(--eb-book-indigo); --as-ink: var(--eb-book-indigo-ink); --as-soft: var(--eb-book-indigo-soft);
+  --as-line: color-mix(in srgb, var(--as-tone) 30%, transparent);
+}
+.eb-assign-list .eb-assign-row[data-state="open"] { --as-tone: var(--eb-book-green); --as-ink: var(--eb-book-green-ink); --as-soft: var(--eb-book-green-soft); }
+.eb-assign-list .eb-assign-row[data-state="closingSoon"] { --as-tone: var(--eb-book-orange); --as-ink: var(--eb-book-orange-ink); --as-soft: var(--eb-book-orange-soft); }
+.eb-assign-list .eb-assign-row[data-state="scheduled"] { --as-tone: var(--eb-book-sky); --as-ink: var(--eb-book-sky-ink); --as-soft: var(--eb-book-sky-soft); }
+.eb-assign-list .eb-assign-row[data-state="draft"] { --as-tone: var(--eb-book-amber); --as-ink: var(--eb-book-amber-ink); --as-soft: var(--eb-book-amber-soft); }
+.eb-assign-list .eb-assign-row:is([data-state="closed"], [data-state="archived"]) { --as-tone: var(--eb-book-slate); --as-ink: var(--eb-book-slate-ink); --as-soft: var(--eb-book-slate-soft); }
+
+/* ---------- the cards view ---------- */
+.eb-assign-list .eb-assign-rows:not(.is-compact) { gap: var(--eb-space-3); background: transparent; border: 0; border-radius: 0; overflow: visible; }
+.eb-assign-list .eb-assign-rows:not(.is-compact) .eb-assign-group-rows { gap: var(--eb-space-3); }
+.eb-assign-list .eb-assign-rows:not(.is-compact) .eb-assign-row.eb-assign-row {
+  align-items: center; gap: var(--eb-space-4); padding: var(--eb-space-4) var(--eb-space-5);
+  border: 1px solid var(--eb-line); border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+  background:
+    radial-gradient(color-mix(in srgb, var(--as-tone) 14%, transparent) 1px, transparent 1.5px) 0 0 / 14px 14px,
+    linear-gradient(100deg, color-mix(in srgb, var(--as-soft) 80%, var(--eb-surface)), var(--eb-surface) 40%);
+  transition: transform var(--eb-dur) var(--eb-ease), box-shadow var(--eb-dur) var(--eb-ease), border-color var(--eb-dur) var(--eb-ease);
+}
+.eb-assign-list .eb-assign-rows:not(.is-compact) .eb-assign-row.eb-assign-row:hover {
+  border-color: var(--as-line); box-shadow: var(--eb-sh-md); transform: translateY(-2px);
+}
+.eb-assign-list .eb-assign-rows:not(.is-compact) .eb-assign-row.eb-assign-row:focus-within { border-color: var(--as-line); }
+.eb-assign-list .eb-assign-rows:not(.is-compact) .eb-assign-row.eb-assign-row.selected {
+  border-color: var(--as-tone); border-inline-start-width: 4px; padding-inline-start: calc(var(--eb-space-5) - 3px);
+  background:
+    radial-gradient(color-mix(in srgb, var(--as-tone) 20%, transparent) 1px, transparent 1.5px) 0 0 / 14px 14px,
+    linear-gradient(100deg, var(--as-soft), color-mix(in srgb, var(--as-soft) 40%, var(--eb-surface)) 60%);
+  box-shadow: var(--eb-sh-sm);
+}
+.eb-assign-list .eb-assign-rows:not(.is-compact) .eb-assign-row.eb-assign-row.is-picked { border-color: var(--eb-primary); box-shadow: 0 0 0 1px var(--eb-primary), var(--eb-sh-xs); }
+.eb-assign-list .eb-assign-rows:not(.is-compact) .eb-assign-row.eb-assign-row.archived { background: color-mix(in srgb, var(--eb-surface-2) 70%, var(--eb-surface)); }
+
+.eb-assign-cover {
+  position: relative; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  inline-size: 46px; block-size: 46px; border-radius: 50%;
+  color: var(--as-ink); background: radial-gradient(circle at 32% 28%, var(--eb-surface) 0, var(--as-soft) 78%);
+  border: 2px solid var(--as-line);
+  box-shadow: 0 0 0 3px var(--eb-surface), 0 8px 18px -10px color-mix(in srgb, var(--as-tone) 80%, transparent);
+  transition: background var(--eb-dur) var(--eb-ease), color var(--eb-dur) var(--eb-ease), transform var(--eb-dur) var(--eb-ease);
+}
+.eb-assign-cover::after { content: ""; position: absolute; inset: 4px; border: 1px dashed var(--as-line); border-radius: 50%; pointer-events: none; }
+.eb-assign-list .eb-assign-row:hover .eb-assign-cover { transform: rotate(-6deg) scale(1.04); }
+.eb-assign-list .eb-assign-row.selected .eb-assign-cover { background: var(--as-ink); color: var(--eb-surface); border-color: var(--as-ink); }
+.eb-assign-list .eb-assign-row.selected .eb-assign-cover::after { border-color: color-mix(in srgb, var(--eb-surface) 55%, transparent); }
+.eb-assign-list .eb-assign-rows.is-compact .eb-assign-cover { display: none; }
+
+/* the title opens the assignment */
+.eb-assign-title-open {
+  padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: start; cursor: pointer;
+  border-radius: var(--eb-r-xs); overflow-wrap: anywhere;
+}
+.eb-assign-title-open:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 3px; }
+.eb-assign-title-open:hover:not(:disabled) strong { color: var(--as-ink, var(--eb-primary-strong)); }
+.eb-assign-title-open:focus-visible { outline: var(--eb-focus-ring); outline-offset: var(--eb-focus-offset); }
+.eb-assign-title-open:disabled { cursor: default; }
+.eb-assign-list .eb-assign-rows:not(.is-compact) .eb-assign-row-title strong { font-size: var(--eb-fs-16); font-weight: var(--eb-fw-bold); }
+
+/* the groups: a soft label with its count above the group's cards */
+.eb-assign-list .eb-assign-rows.is-grouped:not(.is-compact) { gap: var(--eb-space-5); }
+.eb-assign-list .eb-assign-rows.is-grouped:not(.is-compact) > .eb-assign-group { gap: var(--eb-space-3); }
+.eb-assign-list .eb-assign-rows.is-grouped:not(.is-compact) > .eb-assign-group + .eb-assign-group { border-block-start: 0; }
+.eb-assign-list .eb-assign-rows:not(.is-compact) .eb-assign-group-head {
+  align-self: flex-start; padding: var(--eb-space-1) var(--eb-space-3); border-radius: var(--eb-pill);
+  background: var(--eb-surface-2); box-shadow: inset 0 0 0 1px var(--eb-line);
+}
+.eb-assign-list .eb-assign-rows:not(.is-compact) .eb-assign-group.is-attention > .eb-assign-group-head { background: var(--eb-warn-bg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--eb-warn) 30%, transparent); }
+.eb-assign-list .eb-assign-rows:not(.is-compact) .eb-assign-group-n {
+  display: inline-flex; align-items: center; justify-content: center; min-inline-size: 22px; block-size: 22px; padding-inline: 6px;
+  border-radius: var(--eb-pill); background: var(--eb-surface); color: var(--eb-text-heading); font-size: var(--eb-fs-12);
+}
+.eb-assign-list .eb-assign-rows:not(.is-compact) .eb-assign-group.is-attention .eb-assign-group-n { color: var(--eb-warn-tx); }
+.eb-assign-list .eb-assign-rows:not(.is-compact) .eb-assign-group-rows > .eb-assign-row { border-block-start-width: 1px; }
+.eb-assign-list .eb-assign-rows:not(.is-compact) .eb-assign-group-more { margin-inline: 0; }
+
+/* the selection bar: the rounded card of the list */
+.eb-assign-list .eb-assign-selection { border-radius: var(--eb-r-xl); }
+
+/* ---------- narrower screens: the cover stays beside the texts, the actions go under them ---------- */
+@media (max-width: 1023px) {
+  .eb-assign-list .eb-assign-rows:not(.is-compact) .eb-assign-row.eb-assign-row { flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: var(--eb-space-3); }
+  .eb-assign-list .eb-assign-rows:not(.is-compact) .eb-assign-row-main { flex: 1 1 0; }
+  .eb-assign-list .eb-assign-rows:not(.is-compact) .eb-assign-row-actions { flex-basis: 100%; }
+}
+@media (max-width: 767px) {
+  .eb-assign-list .eb-assign-rows:not(.is-compact) .eb-assign-row.eb-assign-row { padding: var(--eb-space-3) var(--eb-space-4); }
+  .eb-assign-list .eb-assign-rows:not(.is-compact) .eb-assign-row.eb-assign-row.selected { padding-inline-start: calc(var(--eb-space-4) - 3px); }
+  .eb-assign-cover { inline-size: 38px; block-size: 38px; }
+  .eb-assign-cover svg { inline-size: 18px; block-size: 18px; }
+  .eb-assign-kpis .eb-stat-grid.is-primary.is-primary { gap: var(--eb-space-3); }
+  .eb-assign-kpis .eb-stat-grid.is-primary .eb-stat-card.eb-stat-card { padding: var(--eb-space-3) var(--eb-space-4); }
+  .eb-assign-kpis .eb-stat-grid.is-primary .eb-stat-value { font-size: var(--eb-fs-24); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eb-assign-list .eb-assign-row, .eb-assign-cover, .eb-assign-kpis .eb-stat-card { transition: none; }
+  .eb-assign-list .eb-assign-rows .eb-assign-row.eb-assign-row:hover, .eb-assign-list .eb-assign-row:hover .eb-assign-cover,
+  .eb-assign-kpis .eb-stat-card:has(.eb-stat-link):hover { transform: none; }
+}
+@media (forced-colors: active) {
+  .eb-assign-list .eb-assign-rows:not(.is-compact) .eb-assign-row.eb-assign-row, .eb-assign-kpis .eb-stat-grid.is-primary .eb-stat-card.eb-stat-card { border: 1px solid CanvasText; background: Canvas; }
+  .eb-assign-list .eb-assign-rows:not(.is-compact) .eb-assign-row.eb-assign-row.selected { border: 2px solid Highlight; }
+  .eb-assign-cover { border: 1px solid CanvasText; background: Canvas; color: CanvasText; }
+}
+@media print {
+  .eb-assign-cover { display: none; }
+  .eb-assign-list .eb-assign-rows .eb-assign-row.eb-assign-row { box-shadow: none; background: none; transform: none; }
+}
