@@ -24,6 +24,7 @@ const { isSupportedProject, getProjectDefinition, getStorageNamespace, getProjec
 const svc = require("../lib/project-tracker/service");
 const core = require("../lib/project-tracker/core");
 const analytics = require("../lib/project-tracker/analytics");
+const { handedInStudentIds } = require("../lib/project-tracker/exam-form-review-service");   // «مكتملون» counts the exam form (2026-12-17)
 const agg = require("../lib/reports/aggregate");
 // Phase R-5a — the chart series of the class / student reports (`insights`): pure shaping over the SAME outcomes as the KPIs.
 const ins = require("../lib/reports/insights");
@@ -240,7 +241,9 @@ async function handler(request, deps = {}, obs = null) {
         const projectDelays = [];   // Phase R-5c — who is late in each project, by the «المتأخرون» rule (from the same entries)
         if (projectsAllowed) for (const pCode of getSupportedClassProgramCodes(c)) {
           const ctx = await projectContext(container, pCode, c, reads);
-          const sum = analytics.buildClassSummary(ctx.workDef, ctx.entries, now);
+          // «مكتملون» = every stage done AND the exam form handed in where the class's form was opened (owner request 2026-12-17),
+          // the same count as the project dashboard; a class without an opened form keeps the stages-only count.
+          const sum = analytics.buildClassSummary(ctx.workDef, ctx.entries, now, { handedIn: await handedInStudentIds(container, pCode, String(c.classId)) });
           const byStudent = new Map();
           for (const e of ctx.entries) {
             const late = followUp.projectDelayReasons(core.buildStudentSummary(ctx.workDef, e.progress, now), ctx.config.config || {}).reasons;
@@ -248,7 +251,7 @@ async function handler(request, deps = {}, obs = null) {
           }
           projectDelays.push({ projectCode: pCode, title: getProjectDefinition(pCode).title, byStudent });
           // Phase P-5d — «لم يبدأوا» (P-5c count) only when some students have not started; every other section is unchanged.
-          projects.push({ projectCode: pCode, title: getProjectDefinition(pCode).title, tracks: getProjectDefinition(pCode).tracks, avgOverall: sum.avgOverall, trackAverages: sum.trackAverages, completedCount: sum.completedCount, ...(sum.notStartedCount ? { notStartedCount: sum.notStartedCount } : {}),
+          projects.push({ projectCode: pCode, title: getProjectDefinition(pCode).title, tracks: getProjectDefinition(pCode).tracks, avgOverall: sum.avgOverall, trackAverages: sum.trackAverages, completedCount: analytics.completedFigure(sum), ...(sum.notStartedCount ? { notStartedCount: sum.notStartedCount } : {}),
             studentCount: sum.studentCount });   // Phase R-5a — the population the two counts are out of (the students-by-state bar)
         }
         // Phase R-5a — `insights`: the series the class report charts (per-assessment trend, each student's standing, the cells by
@@ -378,7 +381,7 @@ async function handler(request, deps = {}, obs = null) {
 
         if (type === "project") {
           return { status: 200, jsonBody: { ok: true, type, projectCode, tracks, class: classMeta(c),
-            summary: analytics.buildClassSummary(workDef, entries, now), analytics: analytics.buildAnalytics(workDef, entries, now) } };
+            summary: analytics.buildClassSummary(workDef, entries, now, { handedIn: await handedInStudentIds(container, projectCode, classId) }), analytics: analytics.buildAnalytics(workDef, entries, now) } };
         }
         if (type === "track") {
           const activeTrack = track || (tracks[0] && tracks[0].trackId);

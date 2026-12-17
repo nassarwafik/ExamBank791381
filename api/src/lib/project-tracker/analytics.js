@@ -123,4 +123,9 @@ function buildWeeklyTrend(definition, entries, now) {
   return points;
 }
 
-module.exports = { buildClassSummary, buildAnalytics, buildWeeklyTrend };
+/** «مكتملون» as every view shows it: the form-aware count where the class's form was opened, else the stages-only count. */
+function completedFigure(summary) {
+  return typeof summary.completedWithFormCount === "number" ? summary.completedWithFormCount : summary.completedCount;
+}
+
+module.exports = { buildClassSummary, buildAnalytics, buildWeeklyTrend, completedFigure };

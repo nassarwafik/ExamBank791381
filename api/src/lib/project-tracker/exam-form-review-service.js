@@ -66,6 +66,11 @@ async function handedInStudentIds(container, projectCode, classId) {
   return new Set(docs.filter(d => d && d.studentId && (d.status === "submitted" || d.status === "approved")).map(d => String(d.studentId)));
 }
 
+/** The same, for a count that must never fail its view: any read error is «unknown» (null) and the stages-only count is shown. */
+async function handedInOrNull(container, projectCode, classId) {
+  try { return await handedInStudentIds(container, projectCode, classId); } catch { return null; }
+}
+
 function teacherBody(classForm, template, student, doc) {
   const answers = doc && doc.answers && typeof doc.answers === "object" ? doc.answers : {};
   const evidence = review.autoEvidence(template, answers);
@@ -124,4 +129,4 @@ const approveForm = (container, projectCode, classId, studentId, input) =>
 const unapproveForm = (container, projectCode, classId, studentId, input) =>
   reviewWrite(container, projectCode, classId, studentId, current => review.applyUnapprove(current, input));
 
-module.exports = { classFormStudents, handedInStudentIds, teacherStudentForm, saveReview, returnForm, approveForm, unapproveForm };
+module.exports = { classFormStudents, handedInStudentIds, handedInOrNull, teacherStudentForm, saveReview, returnForm, approveForm, unapproveForm };

@@ -391,7 +391,7 @@ function AssignmentsReport({ token, filters, onOpenAssignment }: { token: string
 /* ---------------- Project (generic) ---------------- */
 
 function ProjectReport({ token, filters, onOpenProject }: { token: string; filters: Filters; onOpenProject?: (projectCode: string) => void }) {
-  type Resp = { tracks: TrackMeta[]; class: { name: string }; summary: { avgOverall: number; trackAverages: Record<string, number>; completedCount: number; studentsReadyForReview: number; staleCount: number; studentCount: number; notStartedCount?: number }; analytics?: AnalyticsData };
+  type Resp = { tracks: TrackMeta[]; class: { name: string }; summary: { avgOverall: number; trackAverages: Record<string, number>; completedCount: number; completedWithFormCount?: number; studentsReadyForReview: number; staleCount: number; studentCount: number; notStartedCount?: number }; analytics?: AnalyticsData };
   const params = filters.projectCode && filters.classId ? { type: "project", projectCode: filters.projectCode, classId: filters.classId } : null;
   const { data, loading, error, reload } = useReport<Resp>(token, params);
   const [stageTrack, setStageTrack] = useState("");
@@ -407,7 +407,7 @@ function ProjectReport({ token, filters, onOpenProject }: { token: string; filte
       </ReportHeader>
       <div className="eb-stat-grid is-primary eb-report-stats">
         <StatCard primary label="الطلاب" value={data.summary.studentCount} />
-        <StatCard primary label="مكتملون" value={data.summary.completedCount} tone="success" />
+        <StatCard primary label="مكتملون" value={data.summary.completedWithFormCount ?? data.summary.completedCount} tone="success" />
         <StatCard primary label="ينتظرون الفحص" value={data.summary.studentsReadyForReview} tone={data.summary.studentsReadyForReview > 0 ? "attention" : "neutral"} />
         <StatCard primary label="بلا تحديث" value={data.summary.staleCount} tone={data.summary.staleCount > 0 ? "danger" : "neutral"} hint="متأخرون حسب إعداد الصف" />
         {(data.summary.notStartedCount || 0) > 0 && <StatCard primary label="لم يبدأوا" value={data.summary.notStartedCount} tone="attention" hint="لم يبدأ أي مرحلة بعد" />}

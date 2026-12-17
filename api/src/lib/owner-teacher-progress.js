@@ -9,6 +9,7 @@ const { getClassProgramCodes } = require("./project-tracker/class-programs");
 const { isSupportedProject, getProjectMeta } = require("./project-tracker/registry");
 const svc = require("./project-tracker/service");
 const analytics = require("./project-tracker/analytics");
+const { handedInStudentIds } = require("./project-tracker/exam-form-review-service");   // «مكتملون» counts the exam form (2026-12-17)
 
 // Owner teacher dashboard, phase 4 — how far ONE teacher's students have got in the LEARNING MATERIALS and the PROJECTS, per class.
 // Scope: the teacher's own classes (canAccessDocument with the teacher's tenant — the same rule as every teacher route), ACTIVE ones
@@ -54,10 +55,12 @@ async function computeTeacherProgress(container, { tenant, classId = "" }, deps 
     const workDef = svc.workingDefinition(code, config);
     const students = await svc.listClassStudentsForReadViews(container, String(c.classId));
     const entries = await svc.loadProgressEntries(container, code, String(c.classId), students, view);
-    const s = analytics.buildClassSummary(workDef, entries, now);
+    // «مكتملون» as on the project dashboard: the exam form handed in too, where the class's form was opened. A failed form read
+    // throws like every other read here (503, never a partial figure).
+    const s = analytics.buildClassSummary(workDef, entries, now, { handedIn: await handedInStudentIds(container, code, String(c.classId)) });
     return {
       classId: String(c.classId), className: String(c.name || ""), projectCode: code, title: getProjectMeta(code).title,
-      studentCount: s.studentCount, avgOverall: s.avgOverall, completedCount: s.completedCount, studentsReadyForReview: s.studentsReadyForReview,
+      studentCount: s.studentCount, avgOverall: s.avgOverall, completedCount: analytics.completedFigure(s), studentsReadyForReview: s.studentsReadyForReview,
       totalReadyStages: s.totalReadyStages, staleCount: s.staleCount
     };
   });

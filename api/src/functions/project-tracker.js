@@ -486,8 +486,7 @@ async function handler(request, deps = {}, obs = null) {
           const entries = await svc.loadProgressEntries(container, projectCode, classId, students, view);
           // The dashboard's «مكتملون» counts the form too (owner request 2026-12-17): `completedWithFormCount`, present only when
           // the class's form was opened. A failed form read leaves it out (the dashboard then shows the stages-only count).
-          let handedIn = null;
-          try { handedIn = await examReview.handedInStudentIds(container, projectCode, classId); } catch { handedIn = null; }
+          const handedIn = await examReview.handedInOrNull(container, projectCode, classId);
           const summary = analytics.buildClassSummary(workDef, entries, now, { handedIn });
           return { status: 200, jsonBody: { ok: true, projectCode, summary, tracks: definition.tracks, readOnly, className: classroom.name, schoolYear: classroom.schoolYear } };
         }
