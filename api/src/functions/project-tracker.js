@@ -179,6 +179,62 @@ function boardBody(projectCode, config, readOnly, entries, workDef, now, names =
 
 // `deps` is an optional dependency-injection seam for unit tests (production passes nothing, so the real
 // implementations are used). It does not change runtime behavior.
+// Phase PF1 — the shared executor of score.bulk and progress.bulk. Before, every (student, stage) pair was its own
+// read-modify-write round (the student's account, the class snapshot and the progress blob read, the blob written, then the
+// audit records written one by one): ~6 storage round trips per pair, one after another, so saving 20 stages of one student
+// took ~20 s. Now the pairs of ONE student go through svc.updateStudentProgressMany (one read of each document, one CAS write;
+// each pair keeps its own outcome), students run 4 at a time, the milestones are compared pair by pair from the same
+// before / after documents as before, and the audit records of the student's changes — one per change, as before — are
+// written AUDIT_CONCURRENCY at a time. The per-pair results, their order and their error codes are unchanged.
+const BULK_STUDENT_CONCURRENCY = 4;
+const AUDIT_CONCURRENCY = 8;
+async function runBulkByStudent(items, ctx) {
+  const { container, projectCode, classroom, actor, now, obs, deps, rec, projectTitle, logKey } = ctx;
+  const classId = classroom.classId;
+  const byStudent = new Map();
+  items.forEach((item, index) => { if (!byStudent.has(item.studentId)) byStudent.set(item.studentId, []); byStudent.get(item.studentId).push({ ...item, index }); });
+  const results = new Array(items.length);
+  const failure = (item, e) => {
+    const base = { studentId: item.studentId, stageId: item.stageId };
+    if (e && e.code === "NO_CHANGE") return { ...base, ...ctx.unchanged(item) };
+    if (e && e.code === "STALE_SCORE") return { ...base, ok: false, error: "stale", score: e.currentScore };
+    if (e instanceof StorageConflictError) return { ...base, ok: false, error: "conflict" };
+    if (e && e.httpStatus) return { ...base, ok: false, error: "invalid" };
+    obs?.logError(logKey, e);
+    return { ...base, ok: false, error: "failed" };
+  };
+  await mapConcurrent([...byStudent.values()], BULK_STUDENT_CONCURRENCY, async group => {
+    const studentId = group[0].studentId;
+    let result;
+    try {
+      result = await svc.updateStudentProgressMany(container, projectCode, classroom, { studentId, actor, now, updates: group.map(item => ({ stageId: item.stageId, ...ctx.update(item) })) });
+    } catch (e) {
+      for (const item of group) results[item.index] = failure(item, e);
+      return;
+    }
+    if (!result.ok) {
+      for (const item of group) results[item.index] = { studentId, stageId: item.stageId, ok: false, error: "not_member" };
+      return;
+    }
+    const auditEvents = [];
+    for (let k = 0; k < group.length; k++) {
+      const item = group[k], applied = result.items[k];
+      if (!applied.ok) { results[item.index] = applied.reason === "stage_inactive" ? { studentId, stageId: item.stageId, ok: false, error: "stage_inactive" } : failure(item, applied.error); continue; }
+      try {
+        await (deps.recordProjectMilestones || recordProjectMilestones)(container, { classId, student: { ...result.student, shareAchievements: result.shareAchievements }, projectCode, projectTitle, workDef: result.workDef, before: applied.before, after: applied.after, now });
+      } catch (e) { obs?.logError(logKey, e); }   // recognition bookkeeping never fails a stored change
+      auditEvents.push(...ctx.audits(applied, projectCode + "/" + classId + "/" + studentId + "/" + item.stageId, { studentId, stageId: item.stageId }));
+      const entry = applied.after.stages[item.stageId] || {};
+      results[item.index] = { studentId, stageId: item.stageId, ok: true, changed: true, status: entry.status, score: normalizeScore(entry.score) };
+    }
+    // The change is stored; its records are written concurrently (each record is its own blob, best-effort as before).
+    await mapConcurrent(auditEvents, AUDIT_CONCURRENCY, async event => {
+      try { await rec(container, event); } catch (e) { obs?.logError(logKey, e); }
+    });
+  });
+  return results;
+}
+
 async function handler(request, deps = {}, obs = null) {
     const rec = deps.recordAuditEvent || recordAuditEvent;
     try {
@@ -592,38 +648,24 @@ async function handler(request, deps = {}, obs = null) {
       if (action === "progress.bulk") {
         const input = bulkInput(body);
         if (input.error) return { status: 400, jsonBody: { ok: false, error: input.error } };
-        // Pairs of the SAME student share one progress blob: they run in order (one CAS writer per blob); different
-        // students run with bounded concurrency. Results keep the request order.
-        const byStudent = new Map();
-        input.items.forEach((item, index) => { if (!byStudent.has(item.studentId)) byStudent.set(item.studentId, []); byStudent.get(item.studentId).push({ ...item, index }); });
-        const results = new Array(input.items.length);
+        // Phase PF1 — the pairs of ONE student are applied in ONE CAS round of that student's blob (in the request's order);
+        // different students run with bounded concurrency. Results keep the request order.
         let readyChanged = false;
-        await mapConcurrent([...byStudent.values()], 4, async group => {
-          for (const { studentId, stageId, index } of group) {
-            const base = { studentId, stageId };
-            try {
-              const result = await svc.updateStudentProgress(container, projectCode, classroom, { studentId, stageId, status: input.status, score: input.score, actor: auth.user?.sub, now });
-              if (!result.ok) { results[index] = { ...base, ok: false, error: result.reason === "not_member" ? "not_member" : "stage_inactive" }; continue; }
-              const { workDef, stage, written, previous, outcome } = result;
-              await (deps.recordProjectMilestones || recordProjectMilestones)(container, { classId, student: { ...result.student, shareAchievements: result.shareAchievements }, projectCode, projectTitle: definition.title, workDef, before: previous, after: written, now });
-              const targetId = projectCode + "/" + classId + "/" + studentId + "/" + stageId;
-              // Phase P6 — confirming a student's own mark changes the teacher's attention counts (P2 self-reports) too.
-              if (outcome.statusChanged || outcome.verified) readyChanged = true;
-              if (outcome.statusChanged || outcome.verified) {
-                await rec(container, { actor: auth.user?.sub, action: outcome.toStatus === "approved" ? "project.stage.approve" : "project.stage.status_change", targetType: "project-stage", targetId, targetLabel: stage.title, details: { projectCode, fromStatus: outcome.fromStatus, toStatus: outcome.toStatus, via: "progress.bulk", ...(outcome.verified ? { verifiedSelfReport: true } : {}) } });
-              }
-              if (outcome.scoreChanged) {
-                await rec(container, { actor: auth.user?.sub, action: "project.stage.score", targetType: "project-stage", targetId, targetLabel: stage.title, details: { projectCode, classId, studentId, stageId, oldScore: outcome.fromScore, newScore: outcome.toScore, via: "progress.bulk" } });
-              }
-              const entry = written.stages[stageId] || {};
-              results[index] = { ...base, ok: true, changed: true, status: entry.status, score: normalizeScore(entry.score) };
-            } catch (e) {
-              if (e && e.code === "NO_CHANGE") { results[index] = { ...base, ok: true, changed: false }; continue; }
-              if (e instanceof StorageConflictError) { results[index] = { ...base, ok: false, error: "conflict" }; continue; }
-              if (e && e.httpStatus) { results[index] = { ...base, ok: false, error: "invalid" }; continue; }
-              obs?.logError("project.tracker.bulk.item", e);
-              results[index] = { ...base, ok: false, error: "failed" };
+        const results = await runBulkByStudent(input.items, {
+          container, projectCode, classroom, actor: auth.user?.sub, now, obs, deps, rec, projectTitle: definition.title, logKey: "project.tracker.bulk.item",
+          update: () => ({ status: input.status, score: input.score }),
+          unchanged: () => ({ ok: true, changed: false }),
+          audits: ({ stage, outcome }, targetId, { studentId, stageId }) => {
+            const out = [];
+            // Phase P6 — confirming a student's own mark changes the teacher's attention counts (P2 self-reports) too.
+            if (outcome.statusChanged || outcome.verified) {
+              readyChanged = true;
+              out.push({ actor: auth.user?.sub, action: outcome.toStatus === "approved" ? "project.stage.approve" : "project.stage.status_change", targetType: "project-stage", targetId, targetLabel: stage.title, details: { projectCode, fromStatus: outcome.fromStatus, toStatus: outcome.toStatus, via: "progress.bulk", ...(outcome.verified ? { verifiedSelfReport: true } : {}) } });
             }
+            if (outcome.scoreChanged) {
+              out.push({ actor: auth.user?.sub, action: "project.stage.score", targetType: "project-stage", targetId, targetLabel: stage.title, details: { projectCode, classId, studentId, stageId, oldScore: outcome.fromScore, newScore: outcome.toScore, via: "progress.bulk" } });
+            }
+            return out;
           }
         });
         const changed = results.filter(r => r.ok && r.changed).length, failed = results.filter(r => !r.ok).length;
@@ -633,30 +675,14 @@ async function handler(request, deps = {}, obs = null) {
       if (action === "score.bulk") {
         const input = scoreBulkInput(body);
         if (input.error) return { status: 400, jsonBody: { ok: false, error: input.error } };
-        // Same execution model as progress.bulk: one CAS writer per student blob (in order), students concurrently.
-        const byStudent = new Map();
-        input.items.forEach((item, index) => { if (!byStudent.has(item.studentId)) byStudent.set(item.studentId, []); byStudent.get(item.studentId).push({ ...item, index }); });
-        const results = new Array(input.items.length);
-        await mapConcurrent([...byStudent.values()], 4, async group => {
-          for (const { studentId, stageId, score, expected, index } of group) {
-            const base = { studentId, stageId };
-            try {
-              const result = await svc.updateStudentProgress(container, projectCode, classroom, { studentId, stageId, score, expectedScore: expected, actor: auth.user?.sub, now });
-              if (!result.ok) { results[index] = { ...base, ok: false, error: result.reason === "not_member" ? "not_member" : "stage_inactive" }; continue; }
-              const { workDef, stage, written, previous, outcome } = result;
-              await (deps.recordProjectMilestones || recordProjectMilestones)(container, { classId, student: { ...result.student, shareAchievements: result.shareAchievements }, projectCode, projectTitle: definition.title, workDef, before: previous, after: written, now });
-              await rec(container, { actor: auth.user?.sub, action: "project.stage.score", targetType: "project-stage", targetId: projectCode + "/" + classId + "/" + studentId + "/" + stageId, targetLabel: stage.title, details: { projectCode, classId, studentId, stageId, oldScore: outcome.fromScore, newScore: outcome.toScore, via: "score.bulk" } });
-              const entry = written.stages[stageId] || {};
-              results[index] = { ...base, ok: true, changed: true, status: entry.status, score: normalizeScore(entry.score) };
-            } catch (e) {
-              if (e && e.code === "NO_CHANGE") { results[index] = { ...base, ok: true, changed: false, score }; continue; }
-              if (e && e.code === "STALE_SCORE") { results[index] = { ...base, ok: false, error: "stale", score: e.currentScore }; continue; }
-              if (e instanceof StorageConflictError) { results[index] = { ...base, ok: false, error: "conflict" }; continue; }
-              if (e && e.httpStatus) { results[index] = { ...base, ok: false, error: "invalid" }; continue; }
-              obs?.logError("project.tracker.score-bulk.item", e);
-              results[index] = { ...base, ok: false, error: "failed" };
-            }
-          }
+        // Same execution model as progress.bulk: one CAS round per student blob (pairs in order), students concurrently.
+        const results = await runBulkByStudent(input.items, {
+          container, projectCode, classroom, actor: auth.user?.sub, now, obs, deps, rec, projectTitle: definition.title, logKey: "project.tracker.score-bulk.item",
+          update: item => ({ score: item.score, expectedScore: item.expected }),
+          unchanged: item => ({ ok: true, changed: false, score: item.score }),
+          audits: ({ stage, outcome }, targetId, { studentId, stageId }) => [
+            { actor: auth.user?.sub, action: "project.stage.score", targetType: "project-stage", targetId, targetLabel: stage.title, details: { projectCode, classId, studentId, stageId, oldScore: outcome.fromScore, newScore: outcome.toScore, via: "score.bulk" } }
+          ]
         });
         const changed = results.filter(r => r.ok && r.changed).length, failed = results.filter(r => !r.ok).length;
         return { status: 200, jsonBody: { ok: true, projectCode, results, totals: { requested: results.length, changed, unchanged: results.length - changed - failed, failed } } };
