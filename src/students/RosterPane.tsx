@@ -13,6 +13,7 @@ import { IconSearch, IconDownload, IconUpload, IconPlus, IconRefresh, IconEdit, 
 import { type CredentialBatch } from "../credentialBatch";
 import { PasswordText, RevealToggle } from "./MaskedPassword";
 import { isReady, progressSentence, progressTone } from "./assignmentProgress";
+import { classTone } from "./classTone";
 import type { BulkError, BulkOperation, Classroom, Credential, SortKey, StatusFilter, Student } from "./types";
 
 export type RosterPaneProps = {
@@ -162,7 +163,7 @@ export default function RosterPane(p: RosterPaneProps) {
   else if (p.visibleStudents.length === 0) tableBody = <EmptyState compact title="لا توجد نتائج مطابقة." description="جرّب كلمة بحث أخرى أو غيّر مرشح الحالة." />;
 
   return (
-    <section className="eb-roster-pane" aria-labelledby="eb-roster-title">
+    <section className="eb-roster-pane" aria-labelledby="eb-roster-title" data-tone={classTone(classroom.classId)}>{/* CS1 — data-tone: the selected class's tone (classTone) */}
       <SectionHeader
         level={2}
         id="eb-roster-title"

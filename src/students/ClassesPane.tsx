@@ -5,7 +5,7 @@ import IconButton from "../ui/IconButton";
 import EmptyState from "../ui/EmptyState";
 import StatusBadge from "../ui/StatusBadge";
 import ActionMenu from "../ui/ActionMenu";
-import { IconPlus, IconRefresh, IconArchive, IconRestore, IconGraduation, IconEdit, IconSearch, IconChevronDown } from "../icons";
+import { IconPlus, IconRefresh, IconArchive, IconRestore, IconGraduation, IconEdit, IconSearch, IconChevronDown, IconStudents, IconUser } from "../icons";
 import { matchesSearch } from "./rosterText";
 import { normalizeClassStatus } from "../classLifecycle";
 import { getClassProgramCodes } from "../projects/classPrograms";
@@ -13,6 +13,8 @@ import { arabicCount, STUDENTS } from "../learning/arabicCount";
 import type { Classroom, ClassArchiveView, ProjectOption } from "./types";
 import { useDevicePref, oneOf, LIST_VIEWS, type ListView } from "../ui/devicePrefs";   // Tadris+ P8-B2b
 import ListViewSwitch from "../ui/ListViewSwitch";
+import { classTone } from "./classTone";
+import "./classes-cards.css";   // CS1 — the toned class cards and roster figures (owner request 2026-12-17)
 
 export type ClassesPaneProps = {
   classes: Classroom[];              // the rows for the current view (active or archived), already filtered by TeacherPlatform
@@ -123,7 +125,10 @@ export default function ClassesPane(p: ClassesPaneProps) {
           const codes = getClassProgramCodes(classroom);
           const selected = classroom.classId === p.selectedClassId;
           return (
-            <li key={classroom.classId} className={"class-row eb-class-row" + (selected ? " selected" : "") + (active ? "" : " archived")}>
+            <li key={classroom.classId} className={"class-row eb-class-row" + (selected ? " selected" : "") + (active ? "" : " archived")} data-tone={classTone(classroom.classId)}>
+              {/* CS1 — the card's round cover (decoration: the select button's stretched hit area lies over it, so a click on it
+                  selects the class like the rest of the card) */}
+              <span className="eb-class-cover" aria-hidden="true">{!active ? <IconArchive size={20} /> : classroom.classType === "tutoring" ? <IconUser size={20} /> : <IconStudents size={20} />}</span>
               <button type="button" className="eb-class-select" aria-pressed={selected} onClick={() => p.onSelect(classroom.classId)}>
                 <span className="eb-class-name">{classroom.name}</span>
                 <ClassMeta classroom={classroom} />
