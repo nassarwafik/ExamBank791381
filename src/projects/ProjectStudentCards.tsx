@@ -3,11 +3,12 @@ import { trackerGet } from "./api";
 import { filterStudentCards, fmtDate } from "./helpers";
 import { stageStatusLabel, toneForTrack } from "./teacherPresentation";
 import ProgressBar from "../ui/ProgressBar";
+import ProgressRing from "../ui/ProgressRing";
 import StatusBadge from "../ui/StatusBadge";
 import EmptyState from "../ui/EmptyState";
 import VisuallyHidden from "../ui/VisuallyHidden";
 import { IconChevronBack } from "../icons";
-import { cardState, isStalled, sortStudentCards, STUDENT_SORTS, type StudentSort } from "./studentCardsView";
+import { cardLook, cardStateWithForm, formsByStudent, FORM_STATUS_TEXT, isStalled, sortStudentCards, STUDENT_SORTS, type CardForm, type StudentSort } from "./studentCardsView";
 import "./studentCards.css";
 import "./projects-cards.css";
 import { nameInitials } from "./projectLook";
@@ -45,6 +46,9 @@ const STUDENTS_VIEWS = oneOf<StudentsView>(["cards", "table"]);
 // exact API fields; nothing is recomputed here.
 export default function ProjectStudentCards({ token, projectCode, classId, tracks, reloadNonce = 0, headingRef, onOpenStudent, onVisibleChange, initialFilter = "all" }: Props) {
   const [cards, setCards] = useState<StudentCard[]>([]);
+  // The class's exam form per student (owner request 2026-12-17): empty when the project has no form, the class's form was
+  // never opened, or the list could not be read — then the cards read exactly as before (stages only).
+  const [forms, setForms] = useState<Map<string, CardForm>>(() => new Map());
   const [lateThreshold, setLateThreshold] = useState(DEFAULT_LATE_THRESHOLD);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -61,16 +65,20 @@ export default function ProjectStudentCards({ token, projectCode, classId, track
     setLoading(true); setError("");
     try {
       // The students response carries the class config so the "late" threshold is never hard-coded.
+      // The form list is read alongside and never blocks the cards: a refusal (no form, not opened) or a failure is «no form».
+      const formList = trackerGet<{ students?: unknown }>(token, projectCode, "exam-form-students", { classId }).catch(() => null);
       const r = await trackerGet<{ students: StudentCard[]; config?: { lateThreshold?: number } }>(token, projectCode, "students", { classId });
+      const formRows = await formList;
       if (mine !== seq.current) return;
       setCards(r.students || []);
+      setForms(formsByStudent(formRows));
       if (r.config && Number.isFinite(Number(r.config.lateThreshold))) setLateThreshold(Number(r.config.lateThreshold));
     } catch (e) { if (mine === seq.current) setError(e instanceof Error ? e.message : "تعذر تحميل الطلاب."); }
     finally { if (mine === seq.current) setLoading(false); }
   }
   // A new class / project starts with no cards (never the previous class's students); a reload keeps them until it lands.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => { setCards([]); }, [classId, projectCode]);
+  useEffect(() => { setCards([]); setForms(new Map()); }, [classId, projectCode]);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { void load(); }, [classId, projectCode, reloadNonce]);
 
@@ -107,16 +115,19 @@ export default function ProjectStudentCards({ token, projectCode, classId, track
                 <thead><tr>
                   <th scope="col">الطالب</th><th scope="col">التقدم العام</th>
                   {tracks.map(t => <th key={t.trackId} scope="col">{t.title}</th>)}
+                  {forms.size > 0 && <th scope="col">الاستمارة</th>}
                   <th scope="col">{stageStatusLabel("ready_for_review")}</th><th scope="col">{stageStatusLabel("in_progress")}</th><th scope="col">{stageStatusLabel("approved")}</th>
                   <th scope="col">الحالة</th><th scope="col">آخر تحديث</th><th scope="col"><VisuallyHidden>الإجراء</VisuallyHidden></th>
                 </tr></thead>
                 <tbody>{visible.map(c => {
-                  const state = cardState(c);
+                  const form = forms.get(c.studentId);
+                  const state = cardStateWithForm(c, form);
                   return (
                     <tr key={c.studentId} className={isStalled(c) ? "is-stale" : undefined}>
                       <th scope="row"><strong>{c.displayName}</strong>{c.code ? <span className="eb-muted"> {c.code}</span> : null}</th>
                       <td dir="ltr">{c.overallProgress}%</td>
                       {tracks.map(t => <td key={t.trackId} dir="ltr">{c.trackProgress[t.trackId] || 0}%</td>)}
+                      {forms.size > 0 && <td>{form ? <><span dir="ltr">{form.percent}%</span> <span className="eb-muted">{FORM_STATUS_TEXT[form.status]}</span></> : "—"}</td>}
                       <td>{c.readyForReviewCount}</td><td>{c.counts.in_progress}</td><td>{c.counts.approved}</td>
                       <td>{state ? <StatusBadge tone={state.tone}>{state.label}</StatusBadge> : <span className="eb-muted">قيد التنفيذ</span>}</td>
                       <td>{fmtDate(c.updatedAt)}</td>
@@ -129,11 +140,13 @@ export default function ProjectStudentCards({ token, projectCode, classId, track
           ) : visible.length ? (
             <ul className="eb-student-cards">
               {visible.map(c => {
-                const state = cardState(c);
+                const form = forms.get(c.studentId);
+                const state = cardStateWithForm(c, form);
                 // PC2 — one tone per card, from the same reading as its badge (plus «ready» when stages wait for review).
-                const look = c.complete ? "complete" : isStalled(c) ? "stale" : state ? "not-started" : c.readyForReviewCount > 0 ? "ready" : "progress";
+                // Green only when everything is done, the form included; every stage done but the form not handed in → its own tone.
+                const look = cardLook(c, form);
                 return (
-                <li key={c.studentId} className={"eb-student-card eb-pc-student" + (c.complete ? " is-complete" : "") + (isStalled(c) ? " is-stale" : "")} data-state={look}>
+                <li key={c.studentId} className={"eb-student-card eb-pc-student" + (look === "complete" ? " is-complete" : "") + (isStalled(c) ? " is-stale" : "")} data-state={look}>
                   <div className="eb-student-card-head">
                     <span className="eb-pc-avatar" aria-hidden="true">{nameInitials(c.displayName)}</span>
                     <div className="eb-student-card-name"><strong>{c.displayName}</strong>{c.code ? <span className="eb-muted">{c.code}</span> : null}</div>
@@ -145,6 +158,12 @@ export default function ProjectStudentCards({ token, projectCode, classId, track
                       {tracks.map((t, i) => <ProgressBar key={t.trackId} label={t.title} value={c.trackProgress[t.trackId] || 0} tone={toneForTrack(i)} size="sm" />)}
                     </div>
                   </div>
+                  {form && (
+                    <div className="eb-pc-form" data-form={form.status} data-done={form.done ? "" : undefined}>
+                      <ProgressRing value={form.percent} label="تعبئة الاستمارة" size={52} tone={form.done ? "success" : "primary"} />
+                      <span className="eb-pc-form-text"><strong>الاستمارة</strong><span>{FORM_STATUS_TEXT[form.status]}</span></span>
+                    </div>
+                  )}
                   {typeof c.grade === "number" && c.projectTier && (
                     <p className="eb-student-card-perf"><span>العلامة: <strong dir="ltr">{fmtGrade(c.grade)}</strong></span><span>قوة المشروع: <strong>{projectRankVisual(c.projectTier).title}</strong></span></p>
                   )}
