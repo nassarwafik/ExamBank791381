@@ -2540,6 +2540,16 @@
       "page": "state-menu-open",
       "viewport": "all",
       "reason": "Classes and students CS1 (owner request 2026-12-17) — this state is captured on «الصفوف والطلاب»: the class cards, the roster's toned title, the summary figure cards and the rounded roster table (a hovered row takes the selected class's soft tone) change as on the page itself. The state's own focus ring, hover and open menu are unchanged."
+    },
+    {
+      "page": "assignments",
+      "viewport": "all",
+      "reason": "Assignments AS1 (owner request 2026-12-17) — «الواجبات»: the four headline figures are separate soft cards with a round toned icon, the time filters are pills, and in the cards view each assignment is a toned card by its state (open green, closing soon orange, scheduled sky, draft amber, closed grey) with a round cover and a lift on hover; the groups are headed by a soft label with its count, and the title opens the assignment like «فتح». Texts, badges, chips, actions and the compact list are unchanged."
+    },
+    {
+      "page": "state-focus-primary",
+      "viewport": "all",
+      "reason": "Assignments AS1 (owner request 2026-12-17) — this state is captured on «الواجبات»: the headline figure cards, the time filter pills and the toned assignment cards change as on the page itself. The focus ring on «إنشاء واجب» is unchanged."
     }
   ]
 }

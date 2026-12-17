@@ -4,7 +4,7 @@ import ActionMenu from "../ui/ActionMenu";
 import StatusBadge from "../ui/StatusBadge";
 import EmptyState from "../ui/EmptyState";
 import Dialog from "../ui/Dialog";
-import { IconUpload, IconEyeOff, IconEdit, IconArchive, IconRestore, IconTrash, IconHistory, IconBell } from "../icons";
+import { IconUpload, IconEyeOff, IconEdit, IconArchive, IconRestore, IconTrash, IconHistory, IconBell, IconAssignments, IconWarning, IconCheck } from "../icons";
 import ProgressBar from "../ui/ProgressBar";
 import { STATUS_LABEL, type AssignmentProgress, type Item } from "./types";
 import { lifecycleOf, questionsLabel, marksLabel, attemptsLabel, minutesLabel, shortDate, groupAssignments, CLOSED_PREVIEW, canRemind, assignmentsLabel } from "./assignmentsHome";
@@ -14,6 +14,7 @@ import { useCan } from "../shell/teacherAccessContext";
 import { ASSIGNMENT_ACTION_CAPS, ASSIGNMENT_CREATE_CAPS } from "./assignmentCaps";
 import type { ListView } from "../ui/devicePrefs";
 import "../ui/list-views.css";
+import "./assignments-cards.css";   // AS1 — the toned assignment cards and summary (owner request 2026-12-17)
 
 // ISO → <input type="datetime-local"> value (local wall-clock). Empty/invalid → "" (no crash).
 const toLocalInput = (iso: string) => { if (!iso) return ""; const d = new Date(iso); if (Number.isNaN(d.getTime())) return ""; return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16); };
@@ -89,6 +90,12 @@ export function AssignmentActionMenu({ item, actions: p, onRemind }: { item: Ite
   );
 }
 
+/** AS1 — the card's decorative cover: the assignment's state at a glance (its badge and chips still say it in words). */
+const COVER_ICON: Record<string, (size: number) => React.ReactNode> = {
+  open: n => <IconAssignments size={n} />, published: n => <IconAssignments size={n} />, closingSoon: n => <IconWarning size={n} />,
+  scheduled: n => <IconHistory size={n} />, draft: n => <IconEdit size={n} />, closed: n => <IconCheck size={n} />, archived: n => <IconArchive size={n} />,
+};
+
 export default function AssignmentList(p: AssignmentListProps) {
   const can = useCan();
   const [showAllClosed, setShowAllClosed] = useState(false);
@@ -107,11 +114,14 @@ export default function AssignmentList(p: AssignmentListProps) {
     const prog = p.progress?.get(item.assignmentId) || null;
     // Assignments home P2 — «صحّح (N)»: the server's pending count of a published assignment, for a teacher who may grade.
     const pending = !archived && item.status === "published" && prog ? prog.pendingReview : 0;
+    const state = life ? life.status : item.status;   // AS1 — the card's tone (data-state) and cover
     return (
-      <li key={item.assignmentId} className={"assignment-row eb-assign-row" + (selected ? " selected" : "") + (archived ? " archived" : "") + (sel ? " has-pick" : "") + (sel?.picked.has(item.assignmentId) ? " is-picked" : "")}>
+      <li key={item.assignmentId} className={"assignment-row eb-assign-row" + (selected ? " selected" : "") + (archived ? " archived" : "") + (sel ? " has-pick" : "") + (sel?.picked.has(item.assignmentId) ? " is-picked" : "")} data-state={state}>
         {sel && <input type="checkbox" className="eb-assign-pick" aria-label={"تحديد «" + item.title + "»"} checked={sel.picked.has(item.assignmentId)} onChange={() => sel.onToggle(item.assignmentId)} disabled={p.busy} />}
+        <span className="eb-assign-cover" aria-hidden="true">{(COVER_ICON[state] || COVER_ICON.published)(20)}</span>
         <div className="eb-assign-row-main">
-          <div className="eb-assign-row-title"><strong>{item.title}</strong>{assignmentTypeLabel(item.assignmentType) && <span className={"eb-assign-type is-" + normalizeAssignmentType(item.assignmentType)}>{assignmentTypeLabel(item.assignmentType)}</span>}<StatusBadge tone={life ? life.tone : item.status === "published" ? "success" : item.status === "archived" ? "neutral" : "warn"} className={"assignment-status " + item.status}>{life ? life.badge : STATUS_LABEL[item.status]}</StatusBadge></div>
+          {/* AS1 — the title opens the assignment, as «فتح» does (the same handler; «فتح» stays the row's named action) */}
+          <div className="eb-assign-row-title"><button type="button" className="eb-assign-title-open" onClick={e => p.onOpen(item, e.currentTarget)} disabled={p.busy}><strong>{item.title}</strong></button>{assignmentTypeLabel(item.assignmentType) && <span className={"eb-assign-type is-" + normalizeAssignmentType(item.assignmentType)}>{assignmentTypeLabel(item.assignmentType)}</span>}<StatusBadge tone={life ? life.tone : item.status === "published" ? "success" : item.status === "archived" ? "neutral" : "warn"} className={"assignment-status " + item.status}>{life ? life.badge : STATUS_LABEL[item.status]}</StatusBadge></div>
           <span className="eb-assign-row-meta">{item.className}{item.className ? " · " : ""}{questionsLabel(item.questionCount)} · {marksLabel(item.totalMarks)} · {attemptsLabel(item.maxAttempts || 1)} · {item.durationMinutes ? minutesLabel(item.durationMinutes) : "بدون مؤقت"}{item.attemptPolicy && item.attemptPolicy !== "continuous" ? " · " + attemptPolicyLabel(item.attemptPolicy) : ""}</span>
           <small className="eb-assign-row-due">التسليم: {date(item.dueAt)}{archived && item.archivedAt ? " · أُرشف: " + date(item.archivedAt) : ""}</small>
           {life && <RowProgress life={life} progress={prog} />}
