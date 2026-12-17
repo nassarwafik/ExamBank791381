@@ -12,6 +12,7 @@ import VisuallyHidden from "../ui/VisuallyHidden";
 import { isRecent } from "./portalPresentation";
 import { FEED_PAGE, visiblePostCount } from "./achievementFeedPaging";
 import { visualImgProps } from "../studentVisualSizes";
+import "./student-progress-cards.css";   // SP2 — the toned class feed cards (owner request 2026-12-17)
 
 /**
  * Class achievement feed (UX-7): newest first (server order), "جديد" for posts of the last 7 days, the student's

@@ -8,6 +8,7 @@ import { countMedals } from "./portalPresentation";
 import { REACTIONS } from "../achievements";
 import type { StudentRecognition, StudentStrength } from "./types";
 import { visualImgProps, type VisualImageSet } from "../studentVisualSizes";
+import "./student-progress-cards.css";   // SP2 — the toned progress cards (owner request 2026-12-17)
 
 /**
  * "تقدّمي" (UX-7a; UX-S4 docs/enterprise-ux-student-s4.md §2.1 — no task-count cards, the stage sentence as headline, the
