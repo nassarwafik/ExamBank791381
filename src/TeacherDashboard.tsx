@@ -3,7 +3,8 @@ import { chartPalette } from "./projects/chartPalette";
 import {TodaySlot} from "./teacher/todaySlot";
 import {Chart as ChartJS,CategoryScale,LinearScale,PointElement,LineElement,BarElement,ArcElement,Tooltip,Legend,Filler,type ChartOptions} from "chart.js";
 import {Line,Doughnut,Bar} from "react-chartjs-2";
-import {IconMedal,IconRefresh,IconDownload,IconPrint,IconSparkles,IconCheck,IconWarning,IconInfo,IconGraduation,IconAssignments,IconUser} from "./icons";
+import {IconMedal,IconRefresh,IconDownload,IconPrint,IconSparkles,IconCheck,IconWarning,IconInfo,IconGraduation,IconAssignments,IconUser,IconChevronBack,IconLogout} from "./icons";
+import "./dashboard-cards.css";
 import {MEDAL_COLORS,MEDAL_LABELS} from "./medals";
 import {QuestionTextBlock} from "./questionContent";
 import {REACTIONS,eventTypeOf,feedEventParts,type ReactionId,type FeedMedal,type FeedRank,type FeedProject,type FeedStage} from "./achievements";
@@ -193,7 +194,9 @@ function DashboardDrillPanel({kind,title,subtitle,onClose,children}:{kind:DrillK
    the backend, so a category can have a positive count with no listed rows).
    The locked empty string is therefore shown only when the count is zero;
    a positive count without rows renders a truthful partial-details note. */
-function AttentionCard({id,title,count,tone,items,empty}:{id:string;title:string;count:number;tone:"danger"|"attention"|"info";items:Array<{key:string;label:string;meta:string;onOpen:()=>void}>;empty:string}){
+// DC1 (owner request 2026-12-17) — each attention card carries a round icon in its tone (decorative); with nothing waiting the
+// icon turns into a green tick. The heading takes focus when a KPI figure jumps to it (jumpTo below).
+function AttentionCard({id,title,count,tone,items,empty,icon}:{id:string;title:string;count:number;tone:"danger"|"attention"|"info";items:Array<{key:string;label:string;meta:string;onOpen:()=>void}>;empty:string;icon:ReactNode}){
  const shown=items.slice(0,ATTENTION_PREVIEW);
  const rest=items.length-shown.length;
  let body:ReactNode;
@@ -202,7 +205,7 @@ function AttentionCard({id,title,count,tone,items,empty}:{id:string;title:string
  else body=<p className="eb-attention-partial">توجد {count} حالات ضمن النطاق الحالي، لكن تفاصيلها ليست ضمن قائمة المتابعة المختصرة.</p>;
  // Phase 21H.0 — nothing waiting → no alarm colour.
  return <article className={"eb-attention-card tone-"+(count>0?tone:"neutral")} aria-labelledby={id}>
-  <h3 id={id} className="eb-attention-title"><span>{title}</span><span className="eb-attention-count">{count}</span></h3>
+  <h3 id={id} tabIndex={-1} className="eb-attention-title"><span>{title}</span><span className="eb-attention-icon" aria-hidden="true">{count>0?icon:<IconCheck size={18}/>}</span><span className="eb-attention-count">{count}</span></h3>
   {body}
   {rest>0&&<p className="eb-attention-more">و{rest} أخرى ضمن النطاق الحالي</p>}
  </article>;
@@ -491,6 +494,20 @@ function TeacherDashboard({token}:DashboardProps){
  const missingItems=data.assignmentTrend.filter(item=>item.missing>0).map(item=>({key:item.assignmentId,label:item.title,meta:isStudent?`لم يُسلّم · ${item.className}`:`${item.missing} لم يُسلّموا · ${item.className}`,onOpen:()=>void openAssignment(item)}));
  const neverLoggedItems=data.followUp.filter(item=>!item.lastLoginAt).map(item=>({key:item.userId,label:item.displayName,meta:item.className,onOpen:()=>void openProfile(item.userId)}));
 
+ // DC1 — a KPI figure leads to the list it counts on this page: the figure is ONE button stretched over its tile (CSS, the
+ // project dashboard's PC6 pattern); it scrolls to that card or section, focuses its heading and flashes it briefly. Navigation
+ // within the page only: nothing is read or written.
+ const jumpTo=(headingId:string)=>{
+  const h=document.getElementById(headingId);if(!h)return;
+  const box=h.closest(".eb-attention-card,.eb-dash-section") as HTMLElement|null;
+  const reduce=typeof window.matchMedia==="function"&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  (box||h).scrollIntoView?.({block:"start",behavior:reduce?"auto":"smooth"});
+  if(!h.hasAttribute("tabindex"))h.setAttribute("tabindex","-1");
+  h.focus({preventScroll:true});
+  if(box){box.classList.remove("is-flash");void box.offsetWidth;box.classList.add("is-flash");window.setTimeout(()=>box.classList.remove("is-flash"),1600);}
+ };
+ const kpiGo=(value:ReactNode,label:string,target:string,headingId:string)=><button type="button" className="eb-dc-stat-go" aria-label={label+": "+String(value)+" — "+target} onClick={()=>jumpTo(headingId)}>{value}<IconChevronBack size={14} aria-hidden="true"/></button>;
+ const followUpShown=!isStudent&&shows("students.followUp");
  const rangeButton=(value:RangeKey,label:string)=><button type="button" className={range===value?"active":""} aria-pressed={range===value} onClick={()=>selectRange(value)}>{label}</button>;
  const insightIcon=(tone:Insight["tone"])=>tone==="success"?<IconCheck size={16}/>:tone==="warning"?<IconWarning size={16}/>:<IconInfo size={16}/>;
  const adviceBlock=(text:string)=><div className="analytics-ai-advice">{text.split(/\n+/).filter(Boolean).map((line,index)=><p key={index}>{line}</p>)}</div>;
@@ -528,11 +545,11 @@ function TeacherDashboard({token}:DashboardProps){
    <h2 id="eb-kpis-title" className="eb-visually-hidden">المؤشرات الرئيسية</h2>
    <div className="eb-stat-grid is-primary">
     {scores&&<StatCard primary label={isStudent?"معدل الطالب":"متوسط العلامات"} value={fmtPct(k.average)} hint={k.highest===null?"لا توجد نتائج":"أعلى "+fmtPct(k.highest)+" · أدنى "+fmtPct(k.lowest)} icon={<IconGraduation size={18}/>}/>}
-    {scores&&<StatCard primary label="نسبة التسليم" value={fmtPct(k.completionRate)} hint={`${k.submissions} من ${k.expectedSubmissions} حالة متوقعة`} tone="info" icon={<IconCheck size={18}/>}/>}
+    {scores&&<StatCard primary label="نسبة التسليم" value={kpiGo(fmtPct(k.completionRate),"نسبة التسليم","اعرض التسليمات الناقصة","eb-attention-missing")} hint={`${k.submissions} من ${k.expectedSubmissions} حالة متوقعة`} tone="info" icon={<IconCheck size={18}/>}/>}
     {isStudent
      ?<StatCard primary label="يحتاج متابعة" value={k.followUpStudents?"نعم":"لا"} hint={k.neverLogged?"لم يسجل الدخول بعد":"سجّل الدخول"} tone="attention" icon={<IconUser size={18}/>}/>
-     :<StatCard primary label="يحتاجون متابعة" value={k.followUpStudents} hint={`${k.neverLogged} لم يسجلوا الدخول`} tone="attention" icon={<IconUser size={18}/>}/>}
-    {scores&&<StatCard primary label="بانتظار التصحيح" value={k.pendingReview} hint={`من ${k.submissions} تسليمًا`} tone="danger" icon={<IconAssignments size={18}/>}/>}
+     :<StatCard primary label="يحتاجون متابعة" value={kpiGo(k.followUpStudents,"يحتاجون متابعة",followUpShown?"اعرض قائمة المتابعة":"اعرض الحالات العاجلة",followUpShown?"eb-followup-title":"eb-attention-urgent")} hint={`${k.neverLogged} لم يسجلوا الدخول`} tone="attention" icon={<IconUser size={18}/>}/>}
+    {scores&&<StatCard primary label="بانتظار التصحيح" value={kpiGo(k.pendingReview,"بانتظار التصحيح","اعرض ما ينتظر التصحيح","eb-attention-pending")} hint={`من ${k.submissions} تسليمًا`} tone="danger" icon={<IconAssignments size={18}/>}/>}
    </div>
    <div className="eb-stat-grid is-secondary">
     <StatCard label="الطلاب الفعّالون" value={k.activeStudents} hint={mode==="global"?k.activeClasses+" صفوف فعّالة":mode==="class"?"في الصف المختار":"الطالب المختار فقط"}/>
@@ -544,10 +561,10 @@ function TeacherDashboard({token}:DashboardProps){
   <section className="eb-dash-section" aria-labelledby="eb-attention-title">
    <SectionHeader level={2} id="eb-attention-title" title="يحتاج إلى انتباهك" description="من نتائج الصف والفترة المحددين أعلاه · أربع فئات مرتّبة حسب الأولوية"/>
    <div className="eb-attention-grid">
-    {scores&&<AttentionCard id="eb-attention-pending" title="بانتظار التصحيح" count={k.pendingReview} tone="danger" items={pendingItems} empty="لا توجد تسليمات بانتظار التصحيح"/>}
-    <AttentionCard id="eb-attention-urgent" title={isStudent?"حالة عاجلة":"طلاب في حالة عاجلة"} count={urgentItems.length} tone="danger" items={urgentItems} empty="لا توجد حالات عاجلة"/>
-    {scores&&<AttentionCard id="eb-attention-missing" title="تسليمات ناقصة" count={k.missingSubmissions} tone="attention" items={missingItems} empty="لا توجد تسليمات ناقصة"/>}
-    <AttentionCard id="eb-attention-never" title={isStudent?"لم يسجّل الدخول":"لم يسجّلوا الدخول"} count={k.neverLogged} tone="info" items={neverLoggedItems} empty={isStudent?"سجّل الطالب الدخول":"جميع الطلاب سجّلوا الدخول"}/>
+    {scores&&<AttentionCard id="eb-attention-pending" title="بانتظار التصحيح" count={k.pendingReview} tone="danger" icon={<IconAssignments size={18}/>} items={pendingItems} empty="لا توجد تسليمات بانتظار التصحيح"/>}
+    <AttentionCard id="eb-attention-urgent" title={isStudent?"حالة عاجلة":"طلاب في حالة عاجلة"} count={urgentItems.length} tone="danger" icon={<IconWarning size={18}/>} items={urgentItems} empty="لا توجد حالات عاجلة"/>
+    {scores&&<AttentionCard id="eb-attention-missing" title="تسليمات ناقصة" count={k.missingSubmissions} tone="attention" icon={<IconInfo size={18}/>} items={missingItems} empty="لا توجد تسليمات ناقصة"/>}
+    <AttentionCard id="eb-attention-never" title={isStudent?"لم يسجّل الدخول":"لم يسجّلوا الدخول"} count={k.neverLogged} tone="info" icon={<IconLogout size={18}/>} items={neverLoggedItems} empty={isStudent?"سجّل الطالب الدخول":"جميع الطلاب سجّلوا الدخول"}/>
    </div>
   </section>
 
@@ -562,7 +579,7 @@ function TeacherDashboard({token}:DashboardProps){
    </div>
   </section>}
 
-  {!isStudent&&shows("students.followUp")&&<section className="eb-dash-section" aria-labelledby="eb-followup-title">
+  {followUpShown&&<section className="eb-dash-section" aria-labelledby="eb-followup-title">
    <SectionHeader level={2} id="eb-followup-title" title="طلاب يحتاجون متابعة" count={data.followUp.length} description="عاجل: يحتاج تدخلًا فوريًا · متابعة: يحتاج مراقبة"/>
    <div className="eb-followup-grid">
     <article className="analytics-card is-flush eb-span-2"><div className="students-table-wrap"><table className="students-table analytics-table"><thead><tr><th>الطالب</th><th>الصف</th><th>المعدل</th><th>غير مسلّم</th><th>الاتجاه</th><th>السبب</th><th>الحالة</th></tr></thead><tbody>{data.followUp.map(item=><tr key={item.userId}><td><button type="button" className="analytics-link" onClick={()=>void openProfile(item.userId)}>{item.displayName}</button><small>{maskIdentity(item.identityNumber)}</small></td><td>{item.className}</td><td>{fmtPct(item.average)}</td><td>{item.missing}</td><td><span className={"analytics-trend-badge "+item.trend}>{trendIcon(item.trendDelta)} {trendText(item.trendDelta)} {item.trendDelta?Math.abs(item.trendDelta)+"%":""}</span></td><td>{item.reasons.join("، ")}</td><td><span className={"analytics-risk "+item.severity}>{item.severity==="high"?"عاجل":"متابعة"}</span></td></tr>)}{!data.followUp.length&&<tr><td colSpan={7}>لا توجد حالات متابعة بارزة ضمن النطاق الحالي.</td></tr>}</tbody></table></div></article>

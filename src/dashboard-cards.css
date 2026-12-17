@@ -1,0 +1,129 @@
+/* DC1 — «لوحة المتابعة» in the toned card design of the projects and the library (owner request 2026-12-17).
+   - The four primary figures are separate soft cards (a tinted corner, a round toned icon); a figure that leads somewhere is ONE
+     button stretched over its tile (the project dashboard's PC6 pattern) with a small round chevron, and the tile tints on hover.
+   - «يحتاج إلى انتباهك»: each card has a soft tinted, dotted head with a round icon in its tone (a green tick when nothing waits),
+     a filled count, rows that tint in the card's tone on hover with a chevron that nudges forward, and the card lifts on hover.
+     A card or section reached from a figure flashes once (`.is-flash`).
+   Presentation only. Scope: `.eb-dash` only. Design tokens only, logical sides only, light and dark. */
+
+/* ---------- The primary figures ---------- */
+.eb-dash .eb-dash-kpis .eb-stat-grid.is-primary {
+  gap: var(--eb-space-4); background: transparent; border: 0; border-radius: 0; overflow: visible;
+}
+.eb-dash .eb-dash-kpis .eb-stat-grid.is-primary .eb-stat-card {
+  padding: var(--eb-space-4) var(--eb-space-5);
+  border: 1px solid var(--eb-line); border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+  background:
+    radial-gradient(circle at 0 0, color-mix(in srgb, var(--eb-stat-accent) 14%, transparent) 0 70px, transparent 71px),
+    var(--eb-surface);
+  transition: transform var(--eb-dur) var(--eb-ease), box-shadow var(--eb-dur) var(--eb-ease), border-color var(--eb-dur) var(--eb-ease);
+}
+.eb-dash .eb-dash-kpis .eb-stat-grid.is-primary .eb-stat-icon {
+  inline-size: 36px; block-size: 36px; border-radius: 50%;
+  background: color-mix(in srgb, var(--eb-stat-accent) 14%, var(--eb-surface)); color: var(--eb-stat-ink);
+  box-shadow: 0 0 0 3px var(--eb-surface), 0 6px 14px -8px var(--eb-stat-accent);
+}
+.eb-dash .eb-dash-kpis .eb-stat-grid.is-primary .eb-stat-icon svg { inline-size: 18px; block-size: 18px; }
+.eb-dash .eb-dash-kpis .eb-stat-grid.is-primary .eb-stat-value { font-size: var(--eb-fs-28); }
+
+.eb-dash .eb-dash-kpis .eb-stat-card:has(.eb-dc-stat-go) { cursor: pointer; }
+.eb-dash .eb-dash-kpis .eb-stat-card:has(.eb-dc-stat-go):hover,
+.eb-dash .eb-dash-kpis .eb-stat-card:has(.eb-dc-stat-go:focus-visible) {
+  border-color: color-mix(in srgb, var(--eb-stat-accent) 40%, transparent); box-shadow: var(--eb-sh-md); transform: translateY(-2px);
+}
+.eb-dc-stat-go {
+  display: inline-flex; align-items: center; gap: var(--eb-space-2); padding: 0; border: 0; background: none;
+  color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer;
+}
+.eb-dc-stat-go::after { content: ""; position: absolute; inset: 0; }
+.eb-dc-stat-go:focus-visible { outline: var(--eb-focus-ring); outline-offset: var(--eb-focus-offset); border-radius: var(--eb-r-sm); }
+.eb-dc-stat-go > svg {
+  inline-size: 22px; block-size: 22px; padding: 4px; border-radius: 50%;
+  color: var(--eb-stat-ink); background: color-mix(in srgb, var(--eb-stat-accent) 12%, var(--eb-surface));
+  transition: transform var(--eb-dur) var(--eb-ease), background var(--eb-dur) var(--eb-ease), color var(--eb-dur) var(--eb-ease);
+}
+.eb-stat-card:hover .eb-dc-stat-go > svg, .eb-dc-stat-go:focus-visible > svg {
+  background: var(--eb-stat-ink); color: var(--eb-surface); transform: translateX(-2px);
+}
+
+/* ---------- «يحتاج إلى انتباهك» ---------- */
+.eb-dash .eb-attention-card { --dc-tone: var(--eb-success); --dc-soft: var(--eb-success-bg); --dc-ink: var(--eb-success-tx); }
+.eb-dash .eb-attention-card.tone-danger { --dc-tone: var(--eb-danger); --dc-soft: var(--eb-danger-bg); --dc-ink: var(--eb-danger-tx); }
+.eb-dash .eb-attention-card.tone-attention { --dc-tone: var(--eb-warn); --dc-soft: var(--eb-warn-bg); --dc-ink: var(--eb-warn-tx); }
+.eb-dash .eb-attention-card.tone-info { --dc-tone: var(--eb-info); --dc-soft: var(--eb-info-bg); --dc-ink: var(--eb-info-tx); }
+
+.eb-dash .eb-attention-card {
+  padding-block-start: 0; border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+  transition: transform var(--eb-dur) var(--eb-ease), box-shadow var(--eb-dur) var(--eb-ease), border-color var(--eb-dur) var(--eb-ease);
+}
+.eb-dash .eb-attention-card::before { block-size: 4px; height: 4px; }
+.eb-dash .eb-attention-card:hover, .eb-dash .eb-attention-card:focus-within {
+  border-color: color-mix(in srgb, var(--dc-tone) 35%, transparent); box-shadow: var(--eb-sh-md);
+}
+.eb-dash .eb-attention-card:hover { transform: translateY(-2px); }
+
+/* The head: a soft tinted, dotted strip edge to edge. */
+.eb-dash .eb-attention-title {
+  margin-inline: calc(var(--eb-space-5) * -1); padding: var(--eb-space-5) var(--eb-space-5) var(--eb-space-3);
+  justify-content: flex-start;
+  background:
+    radial-gradient(color-mix(in srgb, var(--dc-tone) 20%, transparent) 1.1px, transparent 1.6px) 0 0 / 14px 14px,
+    linear-gradient(180deg, color-mix(in srgb, var(--dc-soft) 80%, var(--eb-surface)), var(--eb-surface));
+}
+.eb-dash .eb-attention-title:focus-visible { outline: var(--eb-focus-ring); outline-offset: -3px; }
+.eb-dash .eb-attention-title > span:first-child { flex: 1 1 auto; min-width: 0; }
+.eb-attention-icon {
+  order: -1; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  inline-size: 38px; block-size: 38px; border-radius: 50%;
+  color: var(--dc-ink); background: radial-gradient(circle at 32% 28%, var(--eb-surface) 0, var(--dc-soft) 74%);
+  border: 2px solid color-mix(in srgb, var(--dc-tone) 30%, transparent);
+  box-shadow: 0 0 0 3px var(--eb-surface), 0 8px 16px -10px var(--dc-tone);
+  transition: transform var(--eb-dur) var(--eb-ease), background var(--eb-dur) var(--eb-ease), color var(--eb-dur) var(--eb-ease);
+}
+.eb-dash .eb-attention-card:hover .eb-attention-icon { background: var(--dc-ink); color: var(--eb-surface); transform: rotate(-6deg) scale(1.05); }
+.eb-dash .eb-attention-card .eb-attention-count {
+  min-inline-size: 30px; block-size: 26px; height: 26px; font-size: var(--eb-fs-13);
+  background: var(--dc-ink); color: var(--eb-surface);
+}
+.eb-dash .eb-attention-card.tone-neutral .eb-attention-count { background: var(--eb-success-bg); color: var(--eb-success-tx); }
+
+/* The rows tint in the card's tone; the chevron takes the tone and nudges forward. */
+.eb-dash .eb-attention-item { transition: background var(--eb-dur) var(--eb-ease), padding var(--eb-dur) var(--eb-ease); }
+.eb-dash .eb-attention-item::after { transition: transform var(--eb-dur) var(--eb-ease), border-color var(--eb-dur) var(--eb-ease); }
+.eb-dash .eb-attention-item:hover, .eb-dash .eb-attention-item:focus-visible {
+  background: color-mix(in srgb, var(--dc-soft) 70%, var(--eb-surface));
+}
+.eb-dash .eb-attention-item:hover::after, .eb-dash .eb-attention-item:focus-visible::after {
+  border-color: var(--dc-ink); transform: translateX(-3px) rotate(45deg);
+}
+.eb-dash .eb-attention-item:hover .eb-attention-item-label { color: var(--dc-ink); }
+.eb-dash .eb-attention-empty {
+  display: flex; align-items: center; gap: var(--eb-space-2); border-radius: var(--eb-r);
+  padding: var(--eb-space-3);
+}
+
+/* A card or section reached from a figure flashes once. */
+@keyframes eb-dc-flash {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--dc-tone, var(--eb-primary)) 55%, transparent); }
+  100% { box-shadow: 0 0 0 14px transparent; }
+}
+.eb-dash .is-flash { animation: eb-dc-flash 1.2s var(--eb-ease) 2; }
+.eb-dash .eb-dash-section.is-flash { border-radius: var(--eb-r-xl); }
+
+@media (max-width: 1023px) {
+  .eb-dash .eb-dash-kpis .eb-stat-grid.is-primary .eb-stat-value { font-size: var(--eb-fs-24); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eb-dash .eb-dash-kpis .eb-stat-grid.is-primary .eb-stat-card, .eb-dash .eb-attention-card, .eb-attention-icon,
+  .eb-dash .eb-attention-item, .eb-dash .eb-attention-item::after, .eb-dc-stat-go > svg { transition: none; }
+  .eb-dash .eb-attention-card:hover, .eb-dash .eb-attention-card:hover .eb-attention-icon,
+  .eb-dash .eb-dash-kpis .eb-stat-card:has(.eb-dc-stat-go):hover, .eb-stat-card:hover .eb-dc-stat-go > svg { transform: none; }
+  .eb-dash .eb-attention-item:hover::after, .eb-dash .eb-attention-item:focus-visible::after { transform: rotate(45deg); }
+  .eb-dash .is-flash { animation: none; outline: var(--eb-focus-ring); }
+}
+@media (forced-colors: active) {
+  .eb-attention-icon, .eb-dc-stat-go > svg { border: 1px solid CanvasText; }
+}
+@media print {
+  .eb-dc-stat-go > svg, .eb-attention-icon { display: none; }
+}

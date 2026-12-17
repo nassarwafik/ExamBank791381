@@ -51,3 +51,16 @@ describe("AuditHistoryPanel", () => {
     expect(within(tbody(container)).getByText("استيراد طلاب")).toBeTruthy();
   });
 });
+
+describe("AC1 — the activity log's toned look", () => {
+  it("each record's action and type read as chips carrying the raw action / type for their tone; the cover is decoration", async () => {
+    const { container } = render(<AuditHistoryPanel token="t" />);
+    await screen.findByText("علي حسن");
+    const chips = Array.from(tbody(container).querySelectorAll(".eb-audit-action")).map(c => [c.getAttribute("data-action"), c.textContent]);
+    expect(chips).toEqual(expect.arrayContaining([["class.create", "إنشاء صف"], ["student.archive", "أرشفة طالب"]]));
+    const types = Array.from(tbody(container).querySelectorAll(".eb-audit-type")).map(c => c.getAttribute("data-type"));
+    expect(types).toEqual(expect.arrayContaining(["class", "student"]));
+    expect(container.querySelector(".eb-audit-cover")?.getAttribute("aria-hidden")).toBe("true");
+    expect(container.querySelector(".eb-audit-page")).toBeTruthy();
+  });
+});

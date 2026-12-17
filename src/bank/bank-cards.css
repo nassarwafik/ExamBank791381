@@ -1,0 +1,109 @@
+/* BK1 — «بنك الامتحانات» in the toned card design of the projects and the library (owner request 2026-12-17).
+   - «نظرة عامة»: the figures are separate soft cards with a tinted corner; the distribution cards are rounded, with a toned dot
+     before each heading and rows that tint on hover.
+   - «الامتحانات المحفوظة» and «المكتبة الرسمية»: each exam is a card (a tinted dotted band, a round cover — the builder for a
+     saved exam, a lock for a read-only library exam —, the title, the facts and the actions on a dashed foot); the card lifts on
+     hover. A saved exam's title opens it in the builder (the same handler as «فتح في الباني»).
+   - The section switch is a soft pill bar; the questions table is rounded with a tinted hover row.
+   Presentation only. Scope: `section.eb-bank` (one element more specific than bank-pro.css, which it supersedes for these
+   parts). Design tokens only, logical sides only, light and dark. */
+
+/* ---------- The section switch ---------- */
+section.eb-bank .eb-segmented {
+  gap: var(--eb-space-1); padding: var(--eb-space-1); align-self: flex-start;
+  background: var(--eb-surface-2); border: 1px solid var(--eb-line); border-radius: var(--eb-pill);
+}
+section.eb-bank .eb-segmented > button { border: 0; border-radius: var(--eb-pill); }
+section.eb-bank .eb-segmented > button:hover:not([aria-pressed="true"]) { background: var(--eb-surface); }
+section.eb-bank .eb-segmented > button[aria-pressed="true"] {
+  background: var(--eb-surface); color: var(--eb-primary-strong); box-shadow: var(--eb-sh-sm);
+}
+
+/* ---------- «نظرة عامة» ---------- */
+section.eb-bank .eb-bank-stats { gap: var(--eb-space-4); background: transparent; border: 0; border-radius: 0; overflow: visible; }
+section.eb-bank .eb-bank-stats .eb-stat-card {
+  border: 1px solid var(--eb-line); border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+  background:
+    radial-gradient(circle at 0 0, color-mix(in srgb, var(--eb-stat-accent) 14%, transparent) 0 64px, transparent 65px),
+    var(--eb-surface);
+  transition: transform var(--eb-dur) var(--eb-ease), box-shadow var(--eb-dur) var(--eb-ease);
+}
+section.eb-bank .eb-bank-stats .eb-stat-card:hover { transform: translateY(-2px); box-shadow: var(--eb-sh-md); }
+section.eb-bank .eb-bank-dist-card { border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs); padding: var(--eb-space-4) var(--eb-space-5); }
+section.eb-bank .eb-bank-dist-card h3 { display: flex; align-items: center; gap: var(--eb-space-2); font-size: var(--eb-fs-14); }
+section.eb-bank .eb-bank-dist-card h3::before {
+  content: ""; inline-size: 10px; block-size: 10px; border-radius: 50%;
+  background: var(--eb-primary); box-shadow: 0 0 0 4px var(--eb-primary-050);
+}
+section.eb-bank .eb-bank-dist-card:nth-child(4n+2) h3::before { background: var(--eb-book-teal); box-shadow: 0 0 0 4px var(--eb-book-teal-soft); }
+section.eb-bank .eb-bank-dist-card:nth-child(4n+3) h3::before { background: var(--eb-book-orange); box-shadow: 0 0 0 4px var(--eb-book-orange-soft); }
+section.eb-bank .eb-bank-dist-card:nth-child(4n+4) h3::before { background: var(--eb-book-violet); box-shadow: 0 0 0 4px var(--eb-book-violet-soft); }
+section.eb-bank .eb-bank-dl { row-gap: 0; }
+section.eb-bank .eb-bank-dl dt, section.eb-bank .eb-bank-dl dd { padding-block: 5px; border-block-end: 1px dashed var(--eb-line); }
+section.eb-bank .eb-bank-dl dd { min-inline-size: 2.5em; text-align: end; }
+
+/* ---------- The questions table ---------- */
+section.eb-bank .eb-bank-table-wrap { border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs); }
+section.eb-bank .eb-bank-table tbody tr { transition: background var(--eb-dur) var(--eb-ease); }
+section.eb-bank .eb-bank-table tbody tr:hover { background: color-mix(in srgb, var(--eb-primary-050) 70%, var(--eb-surface)); }
+
+/* ---------- The exam cards ---------- */
+section.eb-bank .eb-bank-exam-list {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--eb-space-4);
+  background: transparent; border: 0; border-radius: 0; overflow: visible;
+}
+section.eb-bank .eb-bank-exam-row {
+  --bk-tone: var(--eb-primary); --bk-ink: var(--eb-primary-strong); --bk-soft: var(--eb-primary-050);
+  --bk-line: color-mix(in srgb, var(--bk-tone) 30%, transparent);
+  position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: stretch; gap: var(--eb-space-2);
+  padding: 0 var(--eb-space-4); border: 1px solid var(--eb-line); border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+  background: var(--eb-surface);
+  transition: transform var(--eb-dur) var(--eb-ease), box-shadow var(--eb-dur) var(--eb-ease), border-color var(--eb-dur) var(--eb-ease);
+}
+section.eb-bank .eb-bank-exam-row:first-child { border-block-start: 1px solid var(--eb-line); }
+section.eb-bank .eb-bank-exam-row[data-kind="library"] { --bk-tone: var(--eb-book-teal); --bk-ink: var(--eb-book-teal-ink); --bk-soft: var(--eb-book-teal-soft); }
+section.eb-bank .eb-bank-exam-row:hover, section.eb-bank .eb-bank-exam-row:focus-within { border-color: var(--bk-line); box-shadow: var(--eb-sh-md); }
+section.eb-bank .eb-bank-exam-row:hover { transform: translateY(-3px); }
+.eb-bank-exam-band {
+  display: block; margin-inline: calc(var(--eb-space-4) * -1); block-size: 46px;
+  background:
+    radial-gradient(color-mix(in srgb, var(--bk-tone) 24%, transparent) 1.2px, transparent 1.7px) 0 0 / 14px 14px,
+    linear-gradient(135deg, var(--bk-soft), color-mix(in srgb, var(--bk-soft) 35%, var(--eb-surface)));
+  border-block-end: 1px solid var(--bk-line);
+}
+.eb-bank-exam-cover {
+  display: inline-flex; align-items: center; justify-content: center; align-self: flex-start;
+  inline-size: 46px; block-size: 46px; margin-block-start: -30px; border-radius: 50%;
+  color: var(--bk-ink); background: radial-gradient(circle at 32% 28%, var(--eb-surface) 0, var(--bk-soft) 74%);
+  border: 2px solid var(--bk-line); box-shadow: 0 0 0 4px var(--eb-surface);
+  transition: background var(--eb-dur) var(--eb-ease), color var(--eb-dur) var(--eb-ease);
+}
+section.eb-bank .eb-bank-exam-row:hover .eb-bank-exam-cover { background: var(--bk-ink); color: var(--eb-surface); }
+section.eb-bank .eb-bank-exam-main { flex: 0 0 auto; gap: var(--eb-space-1); }
+section.eb-bank .eb-bank-exam-title { font-size: var(--eb-fs-16); font-weight: var(--eb-fw-bold); }
+.eb-bank-exam-open {
+  padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: start; cursor: pointer;
+  text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px;
+  transition: color var(--eb-dur) var(--eb-ease), text-decoration-color var(--eb-dur) var(--eb-ease);
+}
+.eb-bank-exam-open:hover:not(:disabled) { color: var(--bk-ink); text-decoration-color: currentColor; }
+.eb-bank-exam-open:disabled { cursor: default; }
+.eb-bank-exam-open:focus-visible { outline: var(--eb-focus-ring); outline-offset: var(--eb-focus-offset); border-radius: var(--eb-r-sm); }
+section.eb-bank .eb-bank-exam-meta { font-size: var(--eb-fs-13); }
+section.eb-bank .eb-bank-exam-row > .eb-bank-meta { display: flex; flex-wrap: wrap; gap: var(--eb-space-1); }
+section.eb-bank .eb-bank-exam-actions {
+  margin-block-start: auto; margin-inline: calc(var(--eb-space-4) * -1);
+  padding: var(--eb-space-3) var(--eb-space-4); border-block-start: 1px dashed var(--eb-line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  section.eb-bank .eb-bank-exam-row, section.eb-bank .eb-bank-stats .eb-stat-card, .eb-bank-exam-cover, .eb-bank-exam-open,
+  section.eb-bank .eb-bank-table tbody tr { transition: none; }
+  section.eb-bank .eb-bank-exam-row:hover, section.eb-bank .eb-bank-stats .eb-stat-card:hover { transform: none; }
+}
+@media (forced-colors: active) {
+  .eb-bank-exam-cover { border: 1px solid CanvasText; }
+}
+@media print {
+  .eb-bank-exam-band, .eb-bank-exam-cover { display: none; }
+}

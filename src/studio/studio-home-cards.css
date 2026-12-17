@@ -1,0 +1,104 @@
+/* SC1 — «امتحاناتي» (the exam builder's home) in the toned card design of the projects and the library (owner request
+   2026-12-17).
+   - The four ways to start are toned cards: a tinted dotted band, a round icon cover overlapping it, the name and the note; the
+     card lifts, takes its tone and fills its cover on hover.
+   - Each saved exam is a card coloured by its state (draft / ready / needs a fix / final / legacy): a tinted band, a round cover,
+     the question and mark counts as chips, and the actions on a dashed foot. The title of a structured exam opens it (the same
+     handler as «فتح»).
+   Presentation only. Scope: `.st-home` only. Design tokens only, logical sides only, light and dark. */
+
+/* ---------- The ways to start ---------- */
+.st-home .st-create {
+  --sc-tone: var(--eb-primary); --sc-ink: var(--eb-primary-strong); --sc-soft: var(--eb-primary-050);
+  --sc-line: color-mix(in srgb, var(--sc-tone) 30%, transparent);
+  position: relative; overflow: hidden; align-content: start; gap: 6px;
+  padding: 0 var(--eb-space-4) var(--eb-space-4); border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+  transition: transform var(--eb-dur) var(--eb-ease), box-shadow var(--eb-dur) var(--eb-ease), border-color var(--eb-dur) var(--eb-ease);
+}
+.st-home .st-create[data-tone="indigo"] { --sc-tone: var(--eb-book-indigo); --sc-ink: var(--eb-book-indigo-ink); --sc-soft: var(--eb-book-indigo-soft); }
+.st-home .st-create[data-tone="teal"]   { --sc-tone: var(--eb-book-teal);   --sc-ink: var(--eb-book-teal-ink);   --sc-soft: var(--eb-book-teal-soft); }
+.st-home .st-create[data-tone="amber"]  { --sc-tone: var(--eb-book-amber);  --sc-ink: var(--eb-book-amber-ink);  --sc-soft: var(--eb-book-amber-soft); }
+.st-home .st-create[data-tone="violet"] { --sc-tone: var(--eb-book-violet); --sc-ink: var(--eb-book-violet-ink); --sc-soft: var(--eb-book-violet-soft); }
+.st-home .st-create:hover, .st-home .st-create:focus-visible { border-color: var(--sc-line); box-shadow: var(--eb-sh-md); }
+.st-home .st-create:hover { transform: translateY(-3px); }
+.st-home .st-create-band {
+  display: block; justify-self: stretch; margin-inline: calc(var(--eb-space-4) * -1); block-size: 52px;
+  background:
+    radial-gradient(circle at 12% 150%, color-mix(in srgb, var(--sc-tone) 16%, transparent) 0 46px, transparent 47px),
+    radial-gradient(color-mix(in srgb, var(--sc-tone) 24%, transparent) 1.2px, transparent 1.7px) 0 0 / 14px 14px,
+    linear-gradient(135deg, var(--sc-soft), color-mix(in srgb, var(--sc-soft) 35%, var(--eb-surface)));
+  border-block-end: 1px solid var(--sc-line);
+}
+.st-home .st-create .st-create-ic,
+.st-home .st-create.is-ai .st-create-ic {
+  position: relative; inline-size: 52px; block-size: 52px; margin-block: -28px 4px; border-radius: 50%;
+  color: var(--sc-ink); background: radial-gradient(circle at 32% 28%, var(--eb-surface) 0, var(--sc-soft) 74%);
+  border: 2px solid var(--sc-line);
+  box-shadow: 0 0 0 4px var(--eb-surface), 0 10px 20px -10px color-mix(in srgb, var(--sc-tone) 75%, transparent);
+  transition: background var(--eb-dur) var(--eb-ease), color var(--eb-dur) var(--eb-ease), transform var(--eb-dur) var(--eb-ease);
+}
+.st-home .st-create:hover .st-create-ic, .st-home .st-create:focus-visible .st-create-ic {
+  background: var(--sc-ink); color: var(--eb-surface); transform: rotate(-6deg) scale(1.05);
+}
+.st-home .st-create b { font-size: var(--eb-fs-17); }
+
+/* ---------- The saved exams ---------- */
+.st-home .st-exam-grid { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: var(--eb-space-4); }
+.st-home .st-exam-card {
+  --sx-tone: var(--eb-primary); --sx-ink: var(--eb-primary-strong); --sx-soft: var(--eb-primary-050);
+  --sx-line: color-mix(in srgb, var(--sx-tone) 30%, transparent);
+  position: relative; overflow: hidden; gap: var(--eb-space-2);
+  padding: 0 var(--eb-space-4) 0; border: 1px solid var(--eb-line); border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+  transition: transform var(--eb-dur) var(--eb-ease), box-shadow var(--eb-dur) var(--eb-ease), border-color var(--eb-dur) var(--eb-ease);
+}
+.st-home .st-exam-card[data-state="final"]  { --sx-tone: var(--eb-success); --sx-ink: var(--eb-success-tx); --sx-soft: var(--eb-success-bg); }
+.st-home .st-exam-card[data-state="fix"]    { --sx-tone: var(--eb-danger);  --sx-ink: var(--eb-danger-tx);  --sx-soft: var(--eb-danger-bg); }
+.st-home .st-exam-card[data-state="legacy"] { --sx-tone: var(--eb-book-slate); --sx-ink: var(--eb-book-slate-ink); --sx-soft: var(--eb-book-slate-soft); }
+.st-home .st-exam-card:hover, .st-home .st-exam-card:focus-within { border-color: var(--sx-line); box-shadow: var(--eb-sh-md); }
+.st-home .st-exam-card:hover { transform: translateY(-3px); }
+.st-home .st-exam-band {
+  display: block; margin-inline: calc(var(--eb-space-4) * -1); block-size: 46px;
+  background:
+    radial-gradient(color-mix(in srgb, var(--sx-tone) 24%, transparent) 1.2px, transparent 1.7px) 0 0 / 14px 14px,
+    linear-gradient(135deg, var(--sx-soft), color-mix(in srgb, var(--sx-soft) 35%, var(--eb-surface)));
+  border-block-end: 1px solid var(--sx-line);
+}
+.st-home .st-exam-cover {
+  display: inline-flex; align-items: center; justify-content: center; justify-self: start;
+  inline-size: 46px; block-size: 46px; margin-block-start: -30px; border-radius: 50%;
+  color: var(--sx-ink); background: radial-gradient(circle at 32% 28%, var(--eb-surface) 0, var(--sx-soft) 74%);
+  border: 2px solid var(--sx-line); box-shadow: 0 0 0 4px var(--eb-surface);
+  transition: background var(--eb-dur) var(--eb-ease), color var(--eb-dur) var(--eb-ease);
+}
+.st-home .st-exam-card:hover .st-exam-cover { background: var(--sx-ink); color: var(--eb-surface); }
+.st-home .st-exam-card h3 { font-size: var(--eb-fs-17); line-height: var(--eb-lh-tight); }
+.st-home .st-exam-title-open {
+  padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: start; cursor: pointer;
+  text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px;
+  transition: color var(--eb-dur) var(--eb-ease), text-decoration-color var(--eb-dur) var(--eb-ease);
+}
+.st-home .st-exam-title-open:hover { color: var(--sx-ink); text-decoration-color: currentColor; }
+.st-home .st-exam-meta { display: flex; flex-wrap: wrap; gap: var(--eb-space-1); }
+.st-home .st-exam-sep { display: none; }
+.st-home .st-exam-fact {
+  display: inline-flex; align-items: center; min-block-size: 24px; padding-inline: var(--eb-space-2);
+  border-radius: var(--eb-pill); background: var(--eb-surface-2); border: 1px solid var(--eb-line);
+  font-size: var(--eb-fs-12); font-weight: var(--eb-fw-semibold); color: var(--eb-text-heading); font-variant-numeric: tabular-nums;
+}
+.st-home .st-exam-actions {
+  flex-wrap: wrap; margin-block-start: auto; margin-inline: calc(var(--eb-space-4) * -1);
+  padding: var(--eb-space-3) var(--eb-space-4); border-block-start: 1px dashed var(--eb-line);
+}
+
+@media (max-width: 599px) {
+  .st-home .st-create { padding: 0 var(--eb-space-3) var(--eb-space-3); }
+  .st-home .st-create-band { margin-inline: calc(var(--eb-space-3) * -1); block-size: 40px; }
+  .st-home .st-create .st-create-ic, .st-home .st-create.is-ai .st-create-ic { inline-size: 42px; block-size: 42px; margin-block-start: -22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-home .st-create, .st-home .st-create-ic, .st-home .st-exam-card, .st-home .st-exam-cover, .st-home .st-exam-title-open { transition: none; }
+  .st-home .st-create:hover, .st-home .st-exam-card:hover, .st-home .st-create:hover .st-create-ic, .st-home .st-create:focus-visible .st-create-ic { transform: none; }
+}
+@media (forced-colors: active) {
+  .st-home .st-create-ic, .st-home .st-exam-cover { border: 1px solid CanvasText; }
+}

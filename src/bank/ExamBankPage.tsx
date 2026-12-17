@@ -15,6 +15,7 @@ import {
   structureForType, newField, newRequestKey, parseWordBank
 } from "./bankQuestionModel";
 import "../bank-pro.css";
+import "./bank-cards.css";
 import { SAVE_LABELS } from "../teacher/saveLabels";
 import { useCan } from "../shell/teacherAccessContext";
 import { useDevicePref } from "../ui/devicePrefs";   // Tadris+ P8-B2b
@@ -355,9 +356,12 @@ export default function ExamBankPage({ token, onOpenBuilder, onOpenImport, onOpe
           {savedExams !== null && savedExams.length > 0 && (
             <ul className="eb-bank-exam-list">
               {savedExams.map(item => (
-                <li key={item.blobName} className="eb-bank-exam-row">
+                <li key={item.blobName} className="eb-bank-exam-row" data-kind="saved">
+                  <span className="eb-bank-exam-band" aria-hidden="true" />
+                  <span className="eb-bank-exam-cover" aria-hidden="true"><IconBuilder size={20} /></span>
                   <div className="eb-bank-exam-main">
-                    <h3 className="eb-bank-exam-title">{item.title}</h3>
+                    {/* BK1 (owner request 2026-12-17) — ease of use: the title opens the exam in the builder too (the same handler). */}
+                    <h3 className="eb-bank-exam-title"><button type="button" className="eb-bank-exam-open" onClick={() => void onOpenSavedExam(item)} disabled={busy}>{item.title}</button></h3>
                     <p className="eb-bank-exam-meta">{item.questionCount} سؤال · {item.totalMarks} علامة · آخر حفظ: {fmtDate(item.savedAt)}</p>
                     <SubmissionStatus s={submissions ? latestSubmission(item.blobName) : null} />
                   </div>
@@ -384,7 +388,9 @@ export default function ExamBankPage({ token, onOpenBuilder, onOpenImport, onOpe
           {catalog !== null && catalog.length > 0 && (
             <ul className="eb-bank-exam-list">
               {catalog.map(item => (
-                <li key={item.libraryItemId} className="eb-bank-exam-row">
+                <li key={item.libraryItemId} className="eb-bank-exam-row" data-kind="library">
+                  <span className="eb-bank-exam-band" aria-hidden="true" />
+                  <span className="eb-bank-exam-cover" aria-hidden="true"><IconLock size={18} /></span>
                   <div className="eb-bank-exam-main">
                     <h3 className="eb-bank-exam-title">{item.title}</h3>
                     <p className="eb-bank-exam-meta">{item.questionCount} سؤال · {item.totalMarks} علامة</p>

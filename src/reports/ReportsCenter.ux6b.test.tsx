@@ -481,3 +481,16 @@ describe("UX-6b source guards", () => {
     expect(CSS["../reports-pro.css"]).not.toMatch(/outline\s*:\s*(none|0)/);
   });
 });
+
+describe("RP1 — the report catalogue's toned cards", () => {
+  it("each offered report card carries its own tone and a decorative band; its button keeps its name", async () => {
+    await mount();
+    const cards = Array.from(document.querySelectorAll(".eb-report-card"));
+    expect(cards.length).toBeGreaterThan(0);
+    const tones = cards.map(c => c.getAttribute("data-tone"));
+    expect(tones.every(Boolean)).toBe(true);
+    expect(new Set(tones).size).toBe(tones.length);
+    for (const c of cards) expect(c.querySelector(".eb-report-card-band")?.getAttribute("aria-hidden")).toBe("true");
+    expect(cardButton("تقرير الصف").closest(".eb-report-card")?.getAttribute("data-tone")).toBe("indigo");
+  });
+});

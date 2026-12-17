@@ -13,6 +13,7 @@ import {
 import { isConversationVisible, messagesPane, useWideLayout, type NarrowPane } from "./messagesLayout";
 import { rosterView, type RosterFilter } from "./threadLayout";
 import "./messages.css";
+import "./messages-cards.css";
 import { useCan } from "../shell/teacherAccessContext";
 
 /**
@@ -70,6 +71,13 @@ function studentStatus(s: Student): { label: string; code: "active" | "disabled"
   if (s.archived) return { label: "مؤرشف", code: "archived" };
   if (s.active === false) return { label: "معطّل", code: "disabled" };
   return { label: "نشط", code: "active" };
+}
+
+// MC1 — the class cards' tones (the design system's book palette) and the student count under each name.
+const CLASS_TONES = ["indigo", "teal", "orange", "violet", "sky", "rose", "green", "amber"] as const;
+function studentCountLabel(n: number): string {
+  const k = Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+  return k === 0 ? "لا طلاب بعد" : k === 1 ? "طالب واحد" : k === 2 ? "طالبان" : k <= 10 ? k + " طلاب" : k + " طالبًا";
 }
 
 export default function TeacherMessagesPage({ token, client: injected, onUnreadChanged }: { token: string; client?: TeacherMessagesClient; onUnreadChanged?: () => void }) {
@@ -400,8 +408,13 @@ export default function TeacherMessagesPage({ token, client: injected, onUnreadC
           >
             {activeClasses.length > 0 && (
               <div className="eb-msg-class-picks" role="group" aria-label="صفوفك">
-                {activeClasses.slice(0, 8).map(c => (
-                  <button key={c.classId} type="button" className="eb-msg-class-pick" onClick={() => selectClass(c.classId)}>{c.name}</button>
+                {/* MC1 (owner request 2026-12-17) — every active class is a toned card (its grade on a round cover, its student
+                    count under the name); both are drawn from data-* attributes by CSS, so the button's text and name stay the
+                    class name. */}
+                {activeClasses.map((c, i) => (
+                  <button key={c.classId} type="button" className="eb-msg-class-pick" data-tone={CLASS_TONES[i % CLASS_TONES.length]}
+                    data-cover={(c.grade || "").trim().slice(0, 3) || "•"} data-meta={studentCountLabel(c.studentCount)}
+                    onClick={() => selectClass(c.classId)}>{c.name}</button>
                 ))}
               </div>
             )}

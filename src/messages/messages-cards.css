@@ -1,0 +1,97 @@
+/* MC1 — «الرسائل» in the toned card design of the projects and the library (owner request 2026-12-17).
+   - Before a class is chosen, every active class is a toned card: a tinted dotted band, the class's grade on a round cover that
+     overlaps it, the name, the student count, and a round «افتح» arrow; the card lifts and fills its cover on hover. The cover
+     and the count come from the button's data-* attributes, so its text and accessible name stay the class name.
+   - The start card and the students list: a soft tinted start panel, roster rows that tint on hover, and the chosen student
+     marked with a toned edge.
+   Presentation only. Scope: `.eb-msg-page` only. Design tokens only, logical sides only, light and dark. */
+
+/* ---------- The start state ---------- */
+.eb-msg-page .eb-msg-workspace.is-start {
+  background:
+    radial-gradient(color-mix(in srgb, var(--eb-primary) 12%, transparent) 1.1px, transparent 1.6px) 0 0 / 16px 16px,
+    linear-gradient(180deg, var(--eb-primary-050), var(--eb-surface) 55%);
+  border-radius: var(--eb-r-xl);
+}
+.eb-msg-page .eb-msg-workspace.is-start .eb-msg-placeholder { inline-size: 100%; padding: var(--eb-space-6) var(--eb-space-5); }
+.eb-msg-page .eb-msg-workspace.is-start .eb-msg-placeholder-icon {
+  background: var(--eb-surface); box-shadow: 0 0 0 6px var(--eb-primary-050), var(--eb-sh-sm);
+}
+
+/* ---------- The class cards ---------- */
+.eb-msg-page .eb-msg-class-picks {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--eb-space-4);
+  inline-size: 100%; max-width: 980px; margin-block-start: var(--eb-space-5);
+}
+.eb-msg-page .eb-msg-class-pick {
+  --mc-tone: var(--eb-primary); --mc-ink: var(--eb-primary-strong); --mc-soft: var(--eb-primary-050);
+  --mc-line: color-mix(in srgb, var(--mc-tone) 30%, transparent);
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: var(--eb-space-1);
+  min-block-size: 168px; padding: 92px var(--eb-space-3) var(--eb-space-4);
+  border: 1px solid var(--eb-line); border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+  background:
+    radial-gradient(color-mix(in srgb, var(--mc-tone) 24%, transparent) 1.2px, transparent 1.7px) 0 0 / 14px 14px no-repeat,
+    linear-gradient(135deg, var(--mc-soft), color-mix(in srgb, var(--mc-soft) 35%, var(--eb-surface))) 0 0 / 100% 52px no-repeat,
+    var(--eb-surface);
+  background-size: 100% 52px, 100% 52px, auto;
+  font-size: var(--eb-fs-16); font-weight: var(--eb-fw-bold); color: var(--eb-text-heading); text-align: center;
+  transition: transform var(--eb-dur) var(--eb-ease), box-shadow var(--eb-dur) var(--eb-ease), border-color var(--eb-dur) var(--eb-ease);
+}
+.eb-msg-page .eb-msg-class-pick[data-tone="indigo"] { --mc-tone: var(--eb-book-indigo); --mc-ink: var(--eb-book-indigo-ink); --mc-soft: var(--eb-book-indigo-soft); }
+.eb-msg-page .eb-msg-class-pick[data-tone="teal"]   { --mc-tone: var(--eb-book-teal);   --mc-ink: var(--eb-book-teal-ink);   --mc-soft: var(--eb-book-teal-soft); }
+.eb-msg-page .eb-msg-class-pick[data-tone="orange"] { --mc-tone: var(--eb-book-orange); --mc-ink: var(--eb-book-orange-ink); --mc-soft: var(--eb-book-orange-soft); }
+.eb-msg-page .eb-msg-class-pick[data-tone="violet"] { --mc-tone: var(--eb-book-violet); --mc-ink: var(--eb-book-violet-ink); --mc-soft: var(--eb-book-violet-soft); }
+.eb-msg-page .eb-msg-class-pick[data-tone="sky"]    { --mc-tone: var(--eb-book-sky);    --mc-ink: var(--eb-book-sky-ink);    --mc-soft: var(--eb-book-sky-soft); }
+.eb-msg-page .eb-msg-class-pick[data-tone="rose"]   { --mc-tone: var(--eb-book-rose);   --mc-ink: var(--eb-book-rose-ink);   --mc-soft: var(--eb-book-rose-soft); }
+.eb-msg-page .eb-msg-class-pick[data-tone="green"]  { --mc-tone: var(--eb-book-green);  --mc-ink: var(--eb-book-green-ink);  --mc-soft: var(--eb-book-green-soft); }
+.eb-msg-page .eb-msg-class-pick[data-tone="amber"]  { --mc-tone: var(--eb-book-amber);  --mc-ink: var(--eb-book-amber-ink);  --mc-soft: var(--eb-book-amber-soft); }
+
+/* The grade on a round cover overlapping the band. */
+.eb-msg-page .eb-msg-class-pick::before {
+  content: attr(data-cover);
+  position: absolute; inset-block-start: 20px; inset-inline-start: 50%; transform: translateX(50%);
+  display: flex; align-items: center; justify-content: center;
+  inline-size: 60px; block-size: 60px; border-radius: 50%;
+  font-size: var(--eb-fs-20); font-weight: var(--eb-fw-bold); font-variant-numeric: tabular-nums; color: var(--mc-ink);
+  background: radial-gradient(circle at 32% 28%, var(--eb-surface) 0, var(--mc-soft) 74%);
+  border: 2px solid var(--mc-line);
+  box-shadow: 0 0 0 4px var(--eb-surface), 0 10px 20px -10px color-mix(in srgb, var(--mc-tone) 75%, transparent);
+  transition: background var(--eb-dur) var(--eb-ease), color var(--eb-dur) var(--eb-ease);
+}
+.eb-msg-page .eb-msg-class-pick:dir(ltr)::before { transform: translateX(-50%); }
+/* The student count under the name. */
+.eb-msg-page .eb-msg-class-pick::after {
+  content: attr(data-meta);
+  display: inline-flex; align-items: center; min-block-size: 22px; padding-inline: var(--eb-space-2);
+  border-radius: var(--eb-pill); background: var(--mc-soft); color: var(--mc-ink); border: 1px solid var(--mc-line);
+  font-size: var(--eb-fs-12); font-weight: var(--eb-fw-semibold);
+}
+.eb-msg-page .eb-msg-class-pick:hover, .eb-msg-page .eb-msg-class-pick:focus-visible {
+  border-color: var(--mc-line); background-color: var(--eb-surface); box-shadow: var(--eb-sh-md);
+}
+.eb-msg-page .eb-msg-class-pick:hover { transform: translateY(-3px); }
+.eb-msg-page .eb-msg-class-pick:hover::before, .eb-msg-page .eb-msg-class-pick:focus-visible::before { background: var(--mc-ink); color: var(--eb-surface); }
+.eb-msg-page .eb-msg-class-pick:focus-visible { outline: var(--eb-focus-ring); outline-offset: var(--eb-focus-offset); }
+
+/* ---------- The students list ---------- */
+.eb-msg-page .eb-msg-roster-item { transition: background var(--eb-dur) var(--eb-ease); }
+.eb-msg-page .eb-msg-roster-item:hover:not(:disabled) { background: color-mix(in srgb, var(--eb-primary-050) 70%, var(--eb-surface)); }
+.eb-msg-page .eb-msg-roster-item .eb-msg-avatar { box-shadow: 0 0 0 2px var(--eb-surface), 0 0 0 3px var(--eb-line); }
+.eb-msg-page .eb-msg-roster-item[aria-pressed="true"] { background: var(--eb-primary-050); }
+.eb-msg-page .eb-msg-roster-item[aria-pressed="true"]::before {
+  content: ""; position: absolute; inset-block: var(--eb-space-2); inset-inline-start: 0; inline-size: 3px;
+  border-radius: var(--eb-pill); background: var(--eb-primary);
+}
+.eb-msg-page .eb-msg-roster-item[aria-pressed="true"] .eb-msg-avatar { box-shadow: 0 0 0 2px var(--eb-surface), 0 0 0 4px var(--eb-primary); }
+.eb-msg-page .eb-msg-roster-item.has-unread .eb-msg-avatar { box-shadow: 0 0 0 2px var(--eb-surface), 0 0 0 4px var(--eb-warn); }
+
+@media (max-width: 599px) {
+  .eb-msg-page .eb-msg-class-picks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--eb-space-3); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eb-msg-page .eb-msg-class-pick, .eb-msg-page .eb-msg-class-pick::before, .eb-msg-page .eb-msg-roster-item { transition: none; }
+  .eb-msg-page .eb-msg-class-pick:hover { transform: none; }
+}
+@media (forced-colors: active) {
+  .eb-msg-page .eb-msg-class-pick, .eb-msg-page .eb-msg-class-pick::before { border: 1px solid CanvasText; }
+}

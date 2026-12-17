@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { IconSearch } from "./icons";
+import { IconAudit, IconSearch } from "./icons";
+import "./audit-cards.css";
 import { type AuditEvent, AUDIT_VISIBLE_LIMIT, auditActionLabel, auditTargetTypeLabel, filterAuditEvents, newestAuditEvents } from "./auditLog";
 import { teacherFetchJson } from "./teacherFetch";
 
@@ -81,8 +82,10 @@ function AuditHistoryPanel({ token }: Props) {
   function resetWindow() { focusRow.current = null; setRequested(AUDIT_VISIBLE_LIMIT); }
 
   return (
-    <section className="teacher-platform" dir="rtl"><div className="teacher-platform-inner">
+    <section className="teacher-platform eb-audit-page" dir="rtl"><div className="teacher-platform-inner">
       <section className="platform-hero">
+        {/* AC1 (owner request 2026-12-17) — a decorative round cover in the hero; the rows' action and type read as toned chips. */}
+        <span className="eb-audit-cover" aria-hidden="true"><IconAudit size={26} /></span>
         <div><span className="platform-eyebrow">Audit</span><h2>سجل النشاط</h2><p>أحدث العمليات الحساسة على الصفوف والطلاب والواجبات (يُعرض أحدث {AUDIT_VISIBLE_LIMIT} سجلًا).</p></div>
         <button onClick={() => void load()} disabled={loading}>↻ تحديث</button>
       </section>
@@ -116,8 +119,8 @@ function AuditHistoryPanel({ token }: Props) {
               {visible.map(ev => (
                 <tr key={ev.eventId} tabIndex={-1}>
                   <td dir="ltr">{fmtDate(ev.timestamp)}</td>
-                  <td>{auditActionLabel(ev.action)}</td>
-                  <td>{auditTargetTypeLabel(ev.targetType)}</td>
+                  <td><span className="eb-audit-action" data-action={ev.action}>{auditActionLabel(ev.action)}</span></td>
+                  <td><span className="eb-audit-type" data-type={ev.targetType}>{auditTargetTypeLabel(ev.targetType)}</span></td>
                   <td>{ev.targetLabel || ev.targetId || "—"}</td>
                   <td>{describeDetails(ev) || "—"}</td>
                 </tr>

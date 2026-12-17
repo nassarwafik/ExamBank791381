@@ -13,19 +13,22 @@ import "./teacherHome.css";
 // ONLY: it fetches nothing and holds no state; every card is a shortcut to an existing destination, offered only when the shell
 // would offer it (navAllowed — the server still decides on every route).
 
-type Feature = { id: TeacherNavId; icon: (p: { size?: number }) => ReactNode; text: string };
+// HC1 (owner request 2026-12-17): the cards follow the sidebar's order (teaching, then follow-up and activities, then the exams),
+// and each has its own tone from the design system's book palette (the projects' and the library's card design) — presentation only.
+type FeatureTone = "indigo" | "blue" | "teal" | "orange" | "sky" | "violet" | "green" | "rose" | "amber" | "purple";
+type Feature = { id: TeacherNavId; icon: (p: { size?: number }) => ReactNode; text: string; tone: FeatureTone };
 
 const FEATURES: Feature[] = [
-  { id: "dashboard", icon: IconDashboard, text: "صورة يومية لصفوفك: ما ينتظر التصحيح، والواجبات المفتوحة، ومن يحتاج متابعة." },
-  { id: "learning", icon: IconBook, text: "مواد ودروس تفاعلية منظمة حسب المادة والوحدة، جاهزة للعرض في الصف." },
-  { id: "students", icon: IconStudents, text: "إدارة الصفوف والطلاب وحساباتهم في مكان واحد." },
-  { id: "assignments", icon: IconAssignments, text: "إسناد الواجبات والامتحانات، ومتابعة التسليم والتصحيح وسجل العلامات." },
-  { id: "builder", icon: IconBuilder, text: "بناء امتحان كامل بمساعدة الذكاء الاصطناعي أو من مخزن الأسئلة، ومراجعته قبل الحفظ." },
-  { id: "bank", icon: IconBank, text: "امتحاناتك المحفوظة ومكتبة الأسئلة المصنّفة، جاهزة لإعادة الاستخدام." },
-  { id: "projects", icon: IconProjects, text: "متابعة مراحل مشاريع الطلاب وتقييمها خطوة بخطوة." },
-  { id: "reports", icon: IconReports, text: "تقارير الأداء على مستوى الصف والطالب والسؤال لاتخاذ قرارات أدق." },
-  { id: "messages", icon: IconMail, text: "تواصل مباشر مع الطلاب وإعلانات للصفوف." },
-  { id: "games", icon: IconSparkles, text: "ألعاب تعليمية تنافسية تحوّل المراجعة إلى نشاط ممتع." }
+  { id: "dashboard", icon: IconDashboard, tone: "indigo", text: "صورة يومية لصفوفك: ما ينتظر التصحيح، والواجبات المفتوحة، ومن يحتاج متابعة." },
+  { id: "learning", icon: IconBook, tone: "blue", text: "مواد ودروس تفاعلية منظمة حسب المادة والوحدة، جاهزة للعرض في الصف." },
+  { id: "students", icon: IconStudents, tone: "teal", text: "إدارة الصفوف والطلاب وحساباتهم في مكان واحد." },
+  { id: "assignments", icon: IconAssignments, tone: "orange", text: "إسناد الواجبات والامتحانات، ومتابعة التسليم والتصحيح وسجل العلامات." },
+  { id: "messages", icon: IconMail, tone: "sky", text: "تواصل مباشر مع الطلاب وإعلانات للصفوف." },
+  { id: "projects", icon: IconProjects, tone: "violet", text: "متابعة مراحل مشاريع الطلاب وتقييمها خطوة بخطوة." },
+  { id: "reports", icon: IconReports, tone: "green", text: "تقارير الأداء على مستوى الصف والطالب والسؤال لاتخاذ قرارات أدق." },
+  { id: "games", icon: IconSparkles, tone: "rose", text: "ألعاب تعليمية تنافسية تحوّل المراجعة إلى نشاط ممتع." },
+  { id: "bank", icon: IconBank, tone: "purple", text: "امتحاناتك المحفوظة ومكتبة الأسئلة المصنّفة، جاهزة لإعادة الاستخدام." },
+  { id: "builder", icon: IconBuilder, tone: "amber", text: "بناء امتحان كامل بمساعدة الذكاء الاصطناعي أو من مخزن الأسئلة، ومراجعته قبل الحفظ." }
 ];
 
 const STEPS: { title: string; text: string }[] = [
@@ -80,20 +83,23 @@ export default function TeacherHome({ displayName, schoolName = null, access = n
       </section>
 
       {features.length > 0 && (
-        <section className="eb-home-section" aria-labelledby="eb-home-features">
+        <section className="eb-home-section eb-home-features" aria-labelledby="eb-home-features">
           <h2 id="eb-home-features" className="eb-home-section-title">ماذا تقدّم لك المنصة</h2>
           <ul className="eb-home-grid">
             {features.map(f => {
               const Icon = f.icon;
               return (
                 <li key={f.id}>
-                  <button type="button" className="eb-home-card" onClick={() => onNavigate(f.id)}>
-                    <span className="eb-home-card-icon" aria-hidden="true"><Icon size={22} /></span>
+                  <button type="button" className="eb-home-card" data-tone={f.tone} onClick={() => onNavigate(f.id)}>
+                    <span className="eb-home-card-band" aria-hidden="true" />
+                    <span className="eb-home-card-icon" aria-hidden="true"><Icon size={26} /></span>
                     <span className="eb-home-card-body">
                       <span className="eb-home-card-title">{NAV_LABELS[f.id]}</span>
                       <span className="eb-home-card-text">{f.text}</span>
                     </span>
-                    <span className="eb-home-card-go" aria-hidden="true"><IconChevronBack size={16} /></span>
+                    <span className="eb-home-card-foot" aria-hidden="true">
+                      <span className="eb-home-card-go">افتح<IconChevronBack size={16} /></span>
+                    </span>
                   </button>
                 </li>
               );

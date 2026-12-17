@@ -424,3 +424,23 @@ describe("saved exams and official library", () => {
     expect(gets("/api/bank-questions")).toBe(2);
   });
 });
+
+describe("BK1 — the exam cards", () => {
+  it("a saved exam's title opens it in the builder (the same handler as «فتح في الباني»); band and cover are decoration", async () => {
+    await mount(); openTab("الامتحانات المحفوظة");
+    const item = screen.getByText("امتحان الفصل الأول").closest("li") as HTMLElement;
+    expect(item.getAttribute("data-kind")).toBe("saved");
+    expect(item.querySelector(".eb-bank-exam-band")?.getAttribute("aria-hidden")).toBe("true");
+    expect(item.querySelector(".eb-bank-exam-cover")?.getAttribute("aria-hidden")).toBe("true");
+    expect(within(item).getByRole("heading", { level: 3, name: "امتحان الفصل الأول" })).toBeTruthy();
+    fireEvent.click(within(item).getByRole("button", { name: "امتحان الفصل الأول" }));
+    expect(props.onOpenSavedExam).toHaveBeenCalledWith(EXAMS[0]);
+  });
+  it("a library exam is a read-only card: its title is not a button", async () => {
+    await mount(); openTab("المكتبة الرسمية");
+    const title = await screen.findByRole("heading", { level: 3, name: CATALOG[0].title });
+    const item = title.closest("li") as HTMLElement;
+    expect(item.getAttribute("data-kind")).toBe("library");
+    expect(within(title).queryByRole("button")).toBeNull();
+  });
+});

@@ -1,0 +1,163 @@
+/* RP1 — «التقارير» and every report it opens, in the toned card design of the projects and the library (owner request 2026-12-17).
+   - The category switch is a soft pill bar.
+   - «نظرة عامة»: the figures are separate soft cards with a tinted corner; the submissions bar, the charts and the notes sit on
+     rounded cards; «يحتاج انتباهك» items are warm chips; each class is a small card that opens its report.
+   - The report catalogue: each report is a toned card in a grid (a tinted dotted band, a round icon cover overlapping it, the
+     title and the description, «فتح التقرير» on a dashed foot). The whole card already answers a click (reports-pro.css: the
+     button's ::after covers it); on hover it lifts, takes its tone and fills its cover.
+   - An opened report: the filters on a soft tinted panel, the active filters as toned chips, the figures as soft cards, the
+     charts, tables and project cards rounded, the table rows tinting on hover.
+   Presentation only: texts, buttons, requests and print output are unchanged (print keeps the flat look). Scope:
+   `section.eb-reports-hub` and `section.eb-report-workspace` (one element more specific than reports-pro.css, which it
+   supersedes for these parts). Design tokens only, logical sides only, light and dark. */
+
+@media screen {
+/* ---------- The category switch ---------- */
+section.eb-reports-hub .eb-reports-categories {
+  align-self: flex-start; gap: var(--eb-space-1); padding: var(--eb-space-1);
+  background: var(--eb-surface-2); border: 1px solid var(--eb-line); border-radius: var(--eb-pill);
+}
+section.eb-reports-hub .eb-reports-categories .eb-chip-button { border: 0; border-radius: var(--eb-pill); padding-inline: var(--eb-space-4); }
+section.eb-reports-hub .eb-reports-categories .eb-chip-button:hover:not([aria-pressed="true"]) { background: var(--eb-surface); }
+section.eb-reports-hub .eb-reports-categories .eb-chip-button[aria-pressed="true"] {
+  background: var(--eb-surface); color: var(--eb-primary-strong); box-shadow: var(--eb-sh-sm);
+}
+
+/* ---------- The figures (overview and every report) ---------- */
+section.eb-reports-hub .eb-report-stats.eb-stat-grid,
+section.eb-report-workspace .eb-report-stats.eb-stat-grid {
+  gap: var(--eb-space-4); background: transparent; border: 0; border-radius: 0; overflow: visible;
+}
+section.eb-reports-hub .eb-report-stats .eb-stat-card,
+section.eb-report-workspace .eb-report-stats .eb-stat-card {
+  border: 1px solid var(--eb-line); border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+  background:
+    radial-gradient(circle at 0 0, color-mix(in srgb, var(--eb-stat-accent) 14%, transparent) 0 64px, transparent 65px),
+    var(--eb-surface);
+  transition: transform var(--eb-dur) var(--eb-ease), box-shadow var(--eb-dur) var(--eb-ease);
+}
+section.eb-reports-hub .eb-report-stats .eb-stat-card:hover,
+section.eb-report-workspace .eb-report-stats .eb-stat-card:hover { transform: translateY(-2px); box-shadow: var(--eb-sh-md); }
+
+/* ---------- Charts, bars, notes, tables, project cards ---------- */
+section.eb-reports-hub .eb-chart-card, section.eb-report-workspace .eb-chart-card,
+section.eb-reports-hub .eb-seg, section.eb-report-workspace .eb-seg,
+section.eb-report-workspace .eb-report-project {
+  border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+  transition: box-shadow var(--eb-dur) var(--eb-ease), border-color var(--eb-dur) var(--eb-ease);
+}
+section.eb-reports-hub .eb-chart-card:hover, section.eb-report-workspace .eb-chart-card:hover,
+section.eb-report-workspace .eb-report-project:hover { box-shadow: var(--eb-sh-md); border-color: var(--eb-primary-100); }
+section.eb-report-workspace .eb-report-project .eb-seg { box-shadow: none; border-radius: 0; }
+section.eb-reports-hub .eb-report-note, section.eb-report-workspace .eb-report-note { border-radius: var(--eb-r); }
+section.eb-report-workspace .eb-report-table tbody tr { transition: background var(--eb-dur) var(--eb-ease); }
+section.eb-report-workspace .eb-report-table tbody tr:hover { background: color-mix(in srgb, var(--eb-primary-050) 70%, var(--eb-surface)); }
+
+/* ---------- «يحتاج انتباهك» and the classes (overview) ---------- */
+section.eb-reports-hub .eb-overview-attention-list .eb-button {
+  border: 1px solid color-mix(in srgb, var(--eb-warn) 40%, transparent); border-radius: var(--eb-pill);
+  background: color-mix(in srgb, var(--eb-warn-bg) 70%, var(--eb-surface)); color: var(--eb-warn-tx);
+  transition: transform var(--eb-dur) var(--eb-ease), box-shadow var(--eb-dur) var(--eb-ease);
+}
+section.eb-reports-hub .eb-overview-attention-list .eb-button:hover { transform: translateY(-1px); box-shadow: var(--eb-sh-sm); }
+section.eb-reports-hub .eb-overview-attention-class { color: var(--eb-warn-tx); }
+section.eb-reports-hub .eb-overview-classes {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: var(--eb-space-3);
+}
+section.eb-reports-hub .eb-overview-classes .eb-button {
+  inline-size: 100%; justify-content: flex-start; min-block-size: 48px; padding-inline: var(--eb-space-3);
+  border: 1px solid var(--eb-line); border-inline-start: 1px solid var(--eb-line); border-radius: var(--eb-r-lg);
+  background: linear-gradient(135deg, var(--eb-primary-050), var(--eb-surface) 70%); box-shadow: var(--eb-sh-xs);
+  color: var(--eb-text-heading); font-weight: var(--eb-fw-semibold);
+  transition: transform var(--eb-dur) var(--eb-ease), box-shadow var(--eb-dur) var(--eb-ease), border-color var(--eb-dur) var(--eb-ease);
+}
+section.eb-reports-hub .eb-overview-classes .eb-button::before {
+  content: ""; flex: 0 0 auto; inline-size: 10px; block-size: 10px; border-radius: 50%;
+  background: var(--eb-primary); box-shadow: 0 0 0 4px var(--eb-primary-100);
+}
+section.eb-reports-hub .eb-overview-classes .eb-button:hover { transform: translateY(-2px); box-shadow: var(--eb-sh-md); border-color: var(--eb-primary-200); }
+
+/* ---------- The report catalogue ---------- */
+section.eb-reports-hub .eb-report-cards {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--eb-space-4);
+  background: transparent; border: 0; border-radius: 0; overflow: visible;
+}
+section.eb-reports-hub .eb-report-card {
+  --rc-tone: var(--eb-primary); --rc-ink: var(--eb-primary-strong); --rc-soft: var(--eb-primary-050);
+  --rc-line: color-mix(in srgb, var(--rc-tone) 30%, transparent);
+  flex-direction: column; align-items: stretch; gap: var(--eb-space-2); overflow: hidden;
+  padding: 0 var(--eb-space-4); background: var(--eb-surface);
+  border: 1px solid var(--eb-line); border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+  transition: transform var(--eb-dur) var(--eb-ease), box-shadow var(--eb-dur) var(--eb-ease), border-color var(--eb-dur) var(--eb-ease);
+}
+section.eb-reports-hub .eb-report-card:first-child { border-block-start: 1px solid var(--eb-line); }
+section.eb-reports-hub .eb-report-card[data-tone="indigo"] { --rc-tone: var(--eb-book-indigo); --rc-ink: var(--eb-book-indigo-ink); --rc-soft: var(--eb-book-indigo-soft); }
+section.eb-reports-hub .eb-report-card[data-tone="teal"]   { --rc-tone: var(--eb-book-teal);   --rc-ink: var(--eb-book-teal-ink);   --rc-soft: var(--eb-book-teal-soft); }
+section.eb-reports-hub .eb-report-card[data-tone="orange"] { --rc-tone: var(--eb-book-orange); --rc-ink: var(--eb-book-orange-ink); --rc-soft: var(--eb-book-orange-soft); }
+section.eb-reports-hub .eb-report-card[data-tone="violet"] { --rc-tone: var(--eb-book-violet); --rc-ink: var(--eb-book-violet-ink); --rc-soft: var(--eb-book-violet-soft); }
+section.eb-reports-hub .eb-report-card[data-tone="sky"]    { --rc-tone: var(--eb-book-sky);    --rc-ink: var(--eb-book-sky-ink);    --rc-soft: var(--eb-book-sky-soft); }
+section.eb-reports-hub .eb-report-card[data-tone="green"]  { --rc-tone: var(--eb-book-green);  --rc-ink: var(--eb-book-green-ink);  --rc-soft: var(--eb-book-green-soft); }
+section.eb-reports-hub .eb-report-card[data-tone="rose"]   { --rc-tone: var(--eb-book-rose);   --rc-ink: var(--eb-book-rose-ink);   --rc-soft: var(--eb-book-rose-soft); }
+section.eb-reports-hub .eb-report-card[data-tone="amber"]  { --rc-tone: var(--eb-book-amber);  --rc-ink: var(--eb-book-amber-ink);  --rc-soft: var(--eb-book-amber-soft); }
+section.eb-reports-hub .eb-report-card:hover, section.eb-reports-hub .eb-report-card:focus-within {
+  background: var(--eb-surface); border-color: var(--rc-line); box-shadow: var(--eb-sh-md);
+}
+section.eb-reports-hub .eb-report-card:hover { transform: translateY(-3px); }
+.eb-report-card-band {
+  display: block; margin-inline: calc(var(--eb-space-4) * -1); block-size: 52px;
+  background:
+    radial-gradient(circle at 12% 150%, color-mix(in srgb, var(--rc-tone) 16%, transparent) 0 46px, transparent 47px),
+    radial-gradient(color-mix(in srgb, var(--rc-tone) 24%, transparent) 1.2px, transparent 1.7px) 0 0 / 14px 14px,
+    linear-gradient(135deg, var(--rc-soft), color-mix(in srgb, var(--rc-soft) 35%, var(--eb-surface)));
+  border-block-end: 1px solid var(--rc-line);
+}
+section.eb-reports-hub .eb-report-card .eb-report-card-icon {
+  align-self: flex-start; inline-size: 52px; block-size: 52px; width: 52px; height: 52px; margin-block-start: -32px; border-radius: 50%;
+  color: var(--rc-ink); background: radial-gradient(circle at 32% 28%, var(--eb-surface) 0, var(--rc-soft) 74%);
+  border: 2px solid var(--rc-line);
+  box-shadow: 0 0 0 4px var(--eb-surface), 0 10px 20px -10px color-mix(in srgb, var(--rc-tone) 75%, transparent);
+  transition: background var(--eb-dur) var(--eb-ease), color var(--eb-dur) var(--eb-ease), transform var(--eb-dur) var(--eb-ease);
+}
+section.eb-reports-hub .eb-report-card:hover .eb-report-card-icon,
+section.eb-reports-hub .eb-report-card:focus-within .eb-report-card-icon { background: var(--rc-ink); color: var(--eb-surface); transform: rotate(-6deg) scale(1.05); }
+section.eb-reports-hub .eb-report-card-text { flex: 1 1 auto; }
+section.eb-reports-hub .eb-report-card-title { font-size: var(--eb-fs-16); font-weight: var(--eb-fw-bold); }
+section.eb-reports-hub .eb-report-card .eb-button {
+  align-self: stretch; justify-content: center; margin-inline: calc(var(--eb-space-4) * -1); margin-block-start: var(--eb-space-1);
+  min-block-size: 44px; border: 0; border-block-start: 1px dashed var(--eb-line); border-radius: 0;
+}
+section.eb-reports-hub .eb-report-card .eb-button.is-primary { background: transparent; color: var(--rc-ink); font-weight: var(--eb-fw-bold); }
+section.eb-reports-hub .eb-report-card:hover .eb-button.is-primary,
+section.eb-reports-hub .eb-report-card .eb-button.is-primary:focus-visible { background: var(--rc-ink); color: var(--eb-surface); border-color: var(--rc-ink); }
+
+/* ---------- An opened report ---------- */
+section.eb-report-workspace .eb-report-filters {
+  border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+  background:
+    radial-gradient(color-mix(in srgb, var(--eb-primary) 10%, transparent) 1.1px, transparent 1.6px) 0 0 / 16px 16px,
+    linear-gradient(180deg, var(--eb-primary-050), var(--eb-surface) 80%);
+}
+section.eb-report-workspace .eb-report-chip {
+  border-color: var(--eb-primary-200); background: var(--eb-surface); color: var(--eb-primary-strong); font-weight: var(--eb-fw-semibold);
+}
+}
+
+@media screen and (max-width: 599px) {
+  section.eb-reports-hub .eb-report-cards { grid-template-columns: minmax(0, 1fr); }
+  section.eb-reports-hub .eb-overview-classes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  section.eb-reports-hub .eb-report-card, section.eb-reports-hub .eb-report-card .eb-report-card-icon,
+  section.eb-reports-hub .eb-report-stats .eb-stat-card, section.eb-report-workspace .eb-report-stats .eb-stat-card,
+  section.eb-reports-hub .eb-overview-classes .eb-button, section.eb-reports-hub .eb-overview-attention-list .eb-button { transition: none; }
+  section.eb-reports-hub .eb-report-card:hover, section.eb-reports-hub .eb-report-card:hover .eb-report-card-icon,
+  section.eb-reports-hub .eb-report-card:focus-within .eb-report-card-icon,
+  section.eb-reports-hub .eb-report-stats .eb-stat-card:hover, section.eb-report-workspace .eb-report-stats .eb-stat-card:hover,
+  section.eb-reports-hub .eb-overview-classes .eb-button:hover, section.eb-reports-hub .eb-overview-attention-list .eb-button:hover { transform: none; }
+}
+@media (forced-colors: active) {
+  section.eb-reports-hub .eb-report-card .eb-report-card-icon { border: 1px solid CanvasText; }
+}
+@media print {
+  .eb-report-card-band { display: none; }
+}
