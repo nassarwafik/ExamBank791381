@@ -51,29 +51,109 @@
 .eb-home-section { display: flex; flex-direction: column; gap: var(--eb-space-4); min-width: 0; }
 .eb-home-section-title { margin: 0; font-size: var(--eb-fs-20); font-weight: var(--eb-fw-bold); color: var(--eb-text-heading); }
 
+/* HC1 — the feature cards in the projects' and the library's toned card design (owner request 2026-12-17): in the sidebar's
+   order, each card with its own tone, a tinted dotted band, a round icon cover overlapping it, and a foot «افتح»; on hover the
+   card lifts, its frame takes the tone, the cover fills with the tone and the «افتح» pill fills and nudges forward. */
+/* Ten cards in an even grid: five a row when the page is wide (two full rows), two on a tablet, one on a phone — never a lone card
+   on its own row. */
+.eb-home-features { container-type: inline-size; }
 .eb-home-grid {
   list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--eb-space-4);
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--eb-space-4);
 }
+@container (min-width: 560px) { .eb-home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (min-width: 1100px) { .eb-home-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .eb-home-grid > li { display: flex; min-width: 0; }
+
+/* The card's three colours, from the design system's book palette. */
+.eb-home-card { --hc-tone: var(--eb-primary); --hc-ink: var(--eb-primary-strong); --hc-soft: var(--eb-primary-050); }
+.eb-home-card[data-tone="indigo"] { --hc-tone: var(--eb-book-indigo); --hc-ink: var(--eb-book-indigo-ink); --hc-soft: var(--eb-book-indigo-soft); }
+.eb-home-card[data-tone="blue"]   { --hc-tone: var(--eb-book-blue);   --hc-ink: var(--eb-book-blue-ink);   --hc-soft: var(--eb-book-blue-soft); }
+.eb-home-card[data-tone="teal"]   { --hc-tone: var(--eb-book-teal);   --hc-ink: var(--eb-book-teal-ink);   --hc-soft: var(--eb-book-teal-soft); }
+.eb-home-card[data-tone="orange"] { --hc-tone: var(--eb-book-orange); --hc-ink: var(--eb-book-orange-ink); --hc-soft: var(--eb-book-orange-soft); }
+.eb-home-card[data-tone="sky"]    { --hc-tone: var(--eb-book-sky);    --hc-ink: var(--eb-book-sky-ink);    --hc-soft: var(--eb-book-sky-soft); }
+.eb-home-card[data-tone="violet"] { --hc-tone: var(--eb-book-violet); --hc-ink: var(--eb-book-violet-ink); --hc-soft: var(--eb-book-violet-soft); }
+.eb-home-card[data-tone="green"]  { --hc-tone: var(--eb-book-green);  --hc-ink: var(--eb-book-green-ink);  --hc-soft: var(--eb-book-green-soft); }
+.eb-home-card[data-tone="rose"]   { --hc-tone: var(--eb-book-rose);   --hc-ink: var(--eb-book-rose-ink);   --hc-soft: var(--eb-book-rose-soft); }
+.eb-home-card[data-tone="amber"]  { --hc-tone: var(--eb-book-amber);  --hc-ink: var(--eb-book-amber-ink);  --hc-soft: var(--eb-book-amber-soft); }
+.eb-home-card[data-tone="purple"] { --hc-tone: var(--eb-book-purple); --hc-ink: var(--eb-book-purple-ink); --hc-soft: var(--eb-book-purple-soft); }
+
 .eb-home-card {
-  flex: 1 1 auto; display: flex; align-items: flex-start; gap: var(--eb-space-3); min-width: 0;
-  padding: var(--eb-space-4) var(--eb-space-5);
-  background: var(--eb-surface); border: 1px solid var(--eb-line); border-radius: var(--eb-r-lg);
+  --hc-line: color-mix(in srgb, var(--hc-tone) 30%, transparent);
+  position: relative; flex: 1 1 auto; display: flex; flex-direction: column; align-items: stretch; min-width: 0; overflow: hidden;
+  padding: 0;
+  background: var(--eb-surface); border: 1px solid var(--eb-line); border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
   color: inherit; font: inherit; text-align: start; cursor: pointer;
-  transition: border-color var(--eb-dur) var(--eb-ease), box-shadow var(--eb-dur) var(--eb-ease);
+  transition: transform var(--eb-dur) var(--eb-ease), border-color var(--eb-dur) var(--eb-ease), box-shadow var(--eb-dur) var(--eb-ease);
 }
-.eb-home-card:hover { border-color: var(--eb-primary-200); box-shadow: var(--eb-sh-md); }
+.eb-home-card:hover, .eb-home-card:focus-visible { border-color: var(--hc-line); box-shadow: var(--eb-sh-lg); }
+.eb-home-card:hover { transform: translateY(-4px); }
+.eb-home-card:active { transform: translateY(-1px); }
 .eb-home-card:focus-visible { outline: var(--eb-focus-ring); outline-offset: var(--eb-focus-offset); }
-.eb-home-card-icon {
-  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
-  inline-size: 44px; block-size: 44px; border-radius: var(--eb-r);
-  background: var(--eb-primary-050); color: var(--eb-primary);
+
+/* The tinted band: a soft gradient, a dotted grid and one large faint disc. */
+.eb-home-card-band {
+  flex: 0 0 auto; block-size: 64px;
+  background:
+    radial-gradient(circle at 12% 140%, color-mix(in srgb, var(--hc-tone) 16%, transparent) 0 54px, transparent 55px),
+    radial-gradient(color-mix(in srgb, var(--hc-tone) 24%, transparent) 1.2px, transparent 1.7px) 0 0 / 14px 14px,
+    linear-gradient(135deg, var(--hc-soft), color-mix(in srgb, var(--hc-soft) 35%, var(--eb-surface)));
+  border-block-end: 1px solid var(--hc-line);
+  transition: background-position calc(var(--eb-dur) * 4) var(--eb-ease);
 }
-.eb-home-card-body { flex: 1 1 auto; display: flex; flex-direction: column; gap: var(--eb-space-1); min-width: 0; }
-.eb-home-card-title { font-size: var(--eb-fs-16); font-weight: var(--eb-fw-bold); color: var(--eb-text-heading); }
+.eb-home-card:hover .eb-home-card-band { background-position: 0 0, 7px 7px, 0 0; }
+
+/* The round icon cover overlaps the band. */
+.eb-home-card-icon {
+  position: relative; flex: 0 0 auto; align-self: flex-start;
+  display: inline-flex; align-items: center; justify-content: center;
+  inline-size: 60px; block-size: 60px; margin-block-start: -32px; margin-inline-start: var(--eb-space-4);
+  color: var(--hc-ink);
+  background: radial-gradient(circle at 32% 28%, var(--eb-surface) 0, var(--hc-soft) 74%);
+  border: 2px solid var(--hc-line); border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--eb-surface), 0 10px 20px -10px color-mix(in srgb, var(--hc-tone) 75%, transparent);
+  transition: transform var(--eb-dur) var(--eb-ease), background var(--eb-dur) var(--eb-ease), color var(--eb-dur) var(--eb-ease);
+}
+.eb-home-card-icon::after {
+  content: ""; position: absolute; inset: 5px;
+  border: 1px dashed var(--hc-line); border-radius: 50%; pointer-events: none;
+}
+.eb-home-card:hover .eb-home-card-icon, .eb-home-card:focus-visible .eb-home-card-icon {
+  background: var(--hc-ink); color: var(--eb-surface); transform: scale(1.06) rotate(-4deg);
+}
+.eb-home-card:hover .eb-home-card-icon::after { border-color: color-mix(in srgb, var(--eb-surface) 55%, transparent); }
+
+.eb-home-card-body {
+  flex: 1 1 auto; display: flex; flex-direction: column; gap: var(--eb-space-1); min-width: 0;
+  padding: var(--eb-space-3) var(--eb-space-4) var(--eb-space-3);
+}
+.eb-home-card-title { font-size: var(--eb-fs-17); font-weight: var(--eb-fw-bold); color: var(--eb-text-heading); }
+.eb-home-card-title::after {
+  content: ""; display: block; inline-size: 28px; block-size: 3px; margin-block-start: var(--eb-space-1);
+  border-radius: var(--eb-pill); background: var(--hc-tone); opacity: 0.55;
+  transition: inline-size var(--eb-dur) var(--eb-ease), opacity var(--eb-dur) var(--eb-ease);
+}
+.eb-home-card:hover .eb-home-card-title::after { inline-size: 48px; opacity: 1; }
 .eb-home-card-text { font-size: var(--eb-fs-14); line-height: var(--eb-lh-body); color: var(--eb-text-secondary); }
-.eb-home-card-go { flex: 0 0 auto; display: inline-flex; align-self: center; color: var(--eb-muted); }
+
+/* The foot: a toned, round «افتح» that fills on hover and nudges forward. */
+.eb-home-card-foot {
+  display: flex; justify-content: flex-end;
+  padding: var(--eb-space-3) var(--eb-space-4) var(--eb-space-4);
+  border-block-start: 1px dashed var(--eb-line);
+}
+.eb-home-card-go {
+  display: inline-flex; align-items: center; gap: var(--eb-space-1);
+  min-block-size: 30px; padding-inline: var(--eb-space-3);
+  background: var(--hc-soft); color: var(--hc-ink); border: 1px solid var(--hc-line); border-radius: var(--eb-pill);
+  font-size: var(--eb-fs-13); font-weight: var(--eb-fw-semibold);
+  transition: background var(--eb-dur) var(--eb-ease), color var(--eb-dur) var(--eb-ease), border-color var(--eb-dur) var(--eb-ease);
+}
+.eb-home-card-go svg { transition: transform var(--eb-dur) var(--eb-ease); }
+.eb-home-card:hover .eb-home-card-go, .eb-home-card:focus-visible .eb-home-card-go {
+  background: var(--hc-ink); border-color: var(--hc-ink); color: var(--eb-surface);
+}
+.eb-home-card:hover .eb-home-card-go svg { transform: translateX(-3px); } /* the chevron points back (left), as RTL reads forward */
 
 .eb-home-steps {
   list-style: none; margin: 0; padding: 0;
@@ -100,6 +180,14 @@
 @media (max-width: 599px) {
   .eb-home-title { font-size: var(--eb-fs-24); }
   .eb-home-actions .eb-button { flex: 1 1 auto; }
-  .eb-home-grid { grid-template-columns: minmax(0, 1fr); }
+  .eb-home-card-band { block-size: 48px; }
+  .eb-home-card-icon { inline-size: 52px; block-size: 52px; margin-block-start: -28px; }
+  .eb-home-card-foot { padding-block: var(--eb-space-2) var(--eb-space-3); }
 }
-@media (prefers-reduced-motion: reduce) { .eb-home-card { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .eb-home-card, .eb-home-card-band, .eb-home-card-icon, .eb-home-card-title::after, .eb-home-card-go, .eb-home-card-go svg { transition: none; }
+  .eb-home-card:hover, .eb-home-card:active, .eb-home-card:hover .eb-home-card-icon, .eb-home-card:hover .eb-home-card-go svg { transform: none; }
+}
+@media (forced-colors: active) {
+  .eb-home-card, .eb-home-card-icon, .eb-home-card-go { border: 1px solid CanvasText; }
+}

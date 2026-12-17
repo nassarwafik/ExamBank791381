@@ -44,6 +44,29 @@ describe("TeacherHome — the welcome page", () => {
   });
 });
 
+describe("HC1 — the feature cards in the toned card design", () => {
+  it("lists the cards in the sidebar's order (teaching, then follow-up and activities, then the exams)", () => {
+    const { container } = render(<TeacherHome displayName="م" onNavigate={() => {}} />);
+    expect([...container.querySelectorAll(".eb-home-card-title")].map(t => t.textContent)).toEqual([
+      "لوحة المتابعة", "المواد التعليمية", "الصفوف والطلاب", "الواجبات", "الرسائل",
+      "المشاريع", "التقارير", "الألعاب التعليمية", "بنك الامتحانات", "باني الامتحان"
+    ]);
+  });
+  it("every card carries its own tone, and its band, cover and «افتح» are decoration only", () => {
+    const { container } = render(<TeacherHome displayName="م" onNavigate={() => {}} />);
+    const cards = [...container.querySelectorAll(".eb-home-card")];
+    expect(cards).toHaveLength(10);
+    const tones = cards.map(c => c.getAttribute("data-tone"));
+    expect(tones.every(Boolean)).toBe(true);
+    expect(new Set(tones).size).toBe(10);
+    for (const c of cards) for (const sel of [".eb-home-card-band", ".eb-home-card-icon", ".eb-home-card-foot"]) {
+      expect(c.querySelector(sel)?.getAttribute("aria-hidden")).toBe("true");
+    }
+    // the card's name is its title and text only — the decorative «افتح» is not read out
+    expect(screen.getByRole("button", { name: /^التقارير.*أدق\.$/ })).toBeTruthy();
+  });
+});
+
 describe("the home destination in the shell", () => {
   it("is open to every resolved access, closed when the access is unavailable", () => {
     expect(navAllowed("home", null)).toBe(true);
