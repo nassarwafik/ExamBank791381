@@ -11,6 +11,8 @@ import {
 // must load their sheet too, or the buttons and the heading render unstyled until the builder or the import wizard is opened.
 import "../structured-builder.css";
 import "./reviewInbox.css";
+import "./review-inbox-cards.css";   // RV1 — the toned task cards (owner request 2026-12-17)
+import { IconEye, IconCheck, IconUpload } from "../icons";
 
 // Phase 14B Part J — «مراجعات النشر»: the GLOBAL Review Inbox of the signed-in teacher (reviewer / approver / publisher).
 // Lists MY live tasks from the server index (validated against the manifests there), grouped by stage; opening a task loads
@@ -122,9 +124,12 @@ export default function ReviewInboxPage({ token, client: injected }: Props) {
         {loading ? <p className="sb-hint" role="status">جارٍ تحميل المهام…</p> : items.length === 0 ? <p className="gov-empty">لا مهام في «{STAGE_LABEL[stage]}» حاليًا.</p> : (
           <ul className="gov-inbox-list" aria-label={STAGE_LABEL[stage]}>
             {items.map(t => (
-              <li key={t.examId + ":" + t.cycleId + ":" + t.stage} className="gov-task" data-testid="inbox-task" data-exam-id={t.examId}>
+              <li key={t.examId + ":" + t.cycleId + ":" + t.stage} className="gov-task" data-testid="inbox-task" data-exam-id={t.examId} data-stage={t.stage}>
+                {/* RV1 — the stage at a glance (decoration: the stage pill below says it in words) */}
+                <span className="gov-task-cover" aria-hidden="true">{t.stage === "publish" ? <IconUpload size={20} /> : t.stage === "approve" ? <IconCheck size={20} /> : <IconEye size={20} />}</span>
                 <div className="gov-task-main">
-                  <span className="gov-task-title">{t.title || t.examId}</span>
+                  {/* RV1 — the title opens the task, as «فتح المهمة» does (the same handler) */}
+                  <button type="button" className="gov-task-title gov-task-title-open" onClick={() => void openTask(t)} disabled={busy}>{t.title || t.examId}</button>
                   <div className="gov-task-meta">
                     <span>الإصدار {t.revisionNumber ?? "—"} <code>{shortId(t.revisionId)}</code></span>
                     <span>المؤلف: {name(t.authorId)}</span>

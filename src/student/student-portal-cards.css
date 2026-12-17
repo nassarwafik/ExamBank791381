@@ -1,0 +1,74 @@
+/* SP1 — the student portal in the toned card design of the teacher pages (owner request 2026-12-17: every page of the site).
+   CSS only — the student's markup, names, actions and flows are unchanged:
+   - «ملخص سريع»: four separate soft cards, each in its own tone (مطلوب الآن warm, بانتظار التصحيح sky, معدّلي green, مرحلة
+     القوة violet) with a round icon, a tinted corner and a lift on hover (each is still ONE button to its section);
+   - «ماذا عليّ أن أفعل الآن؟» and the task cards: a toned card by the task's state (the `dash-*` class the portal already sets)
+     with a softly tinted dotted face and a lift on hover; the status edge stays;
+   - the task filter: pills, the pressed one tinted.
+   Loaded after student-portal-v2.css (whose last coarse-pointer block a reader guard reads, so this lives in its own sheet).
+   Scope: `.eb-sp-kpis`, `.eb-sp-v2`. Design tokens only, logical sides only, light and dark; reduced motion and forced colours
+   fall back. */
+
+/* ---------- tones ---------- */
+.eb-sp-kpi { --sk-tone: var(--eb-book-indigo); --sk-ink: var(--eb-book-indigo-ink); }
+.eb-sp-kpi.is-now { --sk-tone: var(--eb-book-orange); --sk-ink: var(--eb-book-orange-ink); }
+.eb-sp-kpi.is-review { --sk-tone: var(--eb-book-sky); --sk-ink: var(--eb-book-sky-ink); }
+.eb-sp-kpi.is-average { --sk-tone: var(--eb-book-green); --sk-ink: var(--eb-book-green-ink); }
+.eb-sp-kpi.is-stage { --sk-tone: var(--eb-book-violet); --sk-ink: var(--eb-book-violet-ink); }
+
+.eb-sp-v2 :is(.eb-sp-now-item, .eb-sp-task) { --st-tone: var(--eb-book-indigo); --st-soft: var(--eb-book-indigo-soft); }
+.eb-sp-v2 :is(.eb-sp-now-item, .eb-sp-task).dash-inProgress { --st-tone: var(--eb-book-orange); --st-soft: var(--eb-book-orange-soft); }
+.eb-sp-v2 :is(.eb-sp-now-item, .eb-sp-task).dash-awaitingReview { --st-tone: var(--eb-book-sky); --st-soft: var(--eb-book-sky-soft); }
+.eb-sp-v2 :is(.eb-sp-now-item, .eb-sp-task).dash-completed { --st-tone: var(--eb-book-green); --st-soft: var(--eb-book-green-soft); }
+.eb-sp-v2 :is(.eb-sp-now-item, .eb-sp-task).dash-scheduled { --st-tone: var(--eb-book-slate); --st-soft: var(--eb-book-slate-soft); }
+.eb-sp-v2 :is(.eb-sp-now-item, .eb-sp-task).dash-closedUnsubmitted { --st-tone: var(--eb-book-rose); --st-soft: var(--eb-book-rose-soft); }
+
+/* ---------- «ملخص سريع» ---------- */
+.eb-sp-kpis.eb-sp-kpis { gap: var(--eb-space-3); background: transparent; border: 0; border-radius: 0; overflow: visible; }
+.eb-sp-kpis .eb-sp-kpi.eb-sp-kpi {
+  border: 1px solid var(--eb-line); border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+  background:
+    radial-gradient(circle at 0 0, color-mix(in srgb, var(--sk-tone) 8%, transparent) 0 58px, transparent 59px),
+    var(--eb-surface);
+}
+.eb-sp-kpis .eb-sp-kpi.eb-sp-kpi:hover {
+  border-color: color-mix(in srgb, var(--sk-tone) 40%, transparent); box-shadow: var(--eb-sh-md); transform: translateY(-2px);
+  background:
+    radial-gradient(circle at 0 0, color-mix(in srgb, var(--sk-tone) 12%, transparent) 0 58px, transparent 59px),
+    var(--eb-surface);
+}
+.eb-sp-kpis .eb-sp-kpi.eb-sp-kpi:focus-visible { outline-offset: var(--eb-focus-offset); }
+.eb-sp-kpis .eb-sp-kpi .eb-sp-kpi-icon.eb-sp-kpi-icon {
+  border-radius: 50%; background: color-mix(in srgb, var(--sk-tone) 14%, var(--eb-surface)); color: var(--sk-ink);
+  box-shadow: 0 0 0 3px var(--eb-surface), 0 6px 14px -8px var(--sk-tone);
+}
+.eb-sp-kpis .eb-sp-kpi .eb-sp-kpi-value { color: var(--sk-ink); }
+
+/* ---------- «ماذا عليّ أن أفعل الآن؟» and the task cards ---------- */
+.eb-sp-v2 .eb-sp-now-item.eb-sp-now-item, .eb-sp-v2 .eb-sp-task.eb-sp-task {
+  border-radius: var(--eb-r-xl); border-color: var(--eb-line); border-inline-start-color: var(--st-tone); box-shadow: var(--eb-sh-xs);
+  background:
+    radial-gradient(color-mix(in srgb, var(--st-tone) 13%, transparent) 1px, transparent 1.5px) 0 0 / 14px 14px,
+    linear-gradient(110deg, color-mix(in srgb, var(--st-soft) 85%, var(--eb-surface)), var(--eb-surface) 55%);
+  transition: transform var(--eb-dur) var(--eb-ease), box-shadow var(--eb-dur) var(--eb-ease), border-color var(--eb-dur) var(--eb-ease);
+}
+.eb-sp-v2 .eb-sp-now-item.eb-sp-now-item:hover, .eb-sp-v2 .eb-sp-task.eb-sp-task:hover {
+  border-color: color-mix(in srgb, var(--st-tone) 35%, transparent); border-inline-start-color: var(--st-tone);
+  box-shadow: var(--eb-sh-md); transform: translateY(-2px);
+}
+.eb-sp-v2 .eb-sp-task .eb-sp-task-meta > li { background: var(--eb-surface); }
+
+/* ---------- the task filter ---------- */
+.eb-sp-v2 .eb-sp-filters .eb-chip-button { border-radius: var(--eb-pill); }
+.eb-sp-v2 .eb-sp-filters .eb-chip-button[aria-pressed="true"] {
+  background: var(--eb-primary-050); color: var(--eb-primary-strong);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--eb-primary) 30%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eb-sp-kpis .eb-sp-kpi.eb-sp-kpi, .eb-sp-v2 .eb-sp-now-item.eb-sp-now-item, .eb-sp-v2 .eb-sp-task.eb-sp-task { transition: none; }
+  .eb-sp-kpis .eb-sp-kpi.eb-sp-kpi:hover, .eb-sp-v2 .eb-sp-now-item.eb-sp-now-item:hover, .eb-sp-v2 .eb-sp-task.eb-sp-task:hover { transform: none; }
+}
+@media (forced-colors: active) {
+  .eb-sp-kpis .eb-sp-kpi.eb-sp-kpi, .eb-sp-v2 .eb-sp-now-item.eb-sp-now-item, .eb-sp-v2 .eb-sp-task.eb-sp-task { border-color: CanvasText; background: Canvas; }
+}

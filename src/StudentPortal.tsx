@@ -17,6 +17,7 @@ import { usePrefersReducedMotion } from "./ui/usePrefersReducedMotion";
 import StudentIdentityCard from "./student/StudentIdentityCard";
 import StudentKpiStrip from "./student/StudentKpiStrip";
 import "./student/student-portal-v2.css";
+import "./student/student-portal-cards.css";   // SP1 — the toned student cards (owner request 2026-12-17)
 import NowSection from "./student/NowSection";
 import StudentProgressSection from "./student/StudentProgressSection";
 import StudentGradebook from "./student/StudentGradebook";

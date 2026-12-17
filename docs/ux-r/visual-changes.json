@@ -2550,6 +2550,26 @@
       "page": "state-focus-primary",
       "viewport": "all",
       "reason": "Assignments AS1 (owner request 2026-12-17) — this state is captured on «الواجبات»: the headline figure cards, the time filter pills and the toned assignment cards change as on the page itself. The focus ring on «إنشاء واجب» is unchanged."
+    },
+    {
+      "page": "reviews",
+      "viewport": "all",
+      "reason": "Reviews RV1 (owner request 2026-12-17) — «مراجعات النشر»: the stage tabs are pills (the selected one tinted), and each task is a toned card by its stage (review orange, approve indigo, publish green) with a softly dotted face, a round decorative cover and a lift on hover; the title opens the task like «فتح المهمة». Texts, the stage pill, the revision, the author and the open button are unchanged; on a phone the open button takes the card's full width."
+    },
+    {
+      "page": "student-portal",
+      "viewport": "all",
+      "reason": "Student portal SP1 (owner request 2026-12-17) — «اليوم»: the four quick figures are separate soft cards, each in its own tone (required now warm, awaiting grading sky, average green, strength stage violet) with a round icon and a light tinted corner; the «what now» items are toned cards by the task's state with a softly dotted face and a lift on hover. Texts, status edges, badges and actions are unchanged."
+    },
+    {
+      "page": "student-tasks",
+      "viewport": "all",
+      "reason": "Student portal SP1 (owner request 2026-12-17) — «الواجبات»: the filter chips are pills (the pressed one tinted) and each task is a toned card by its state with a softly dotted face and a lift on hover. Texts, status edges, meta chips and actions are unchanged."
+    },
+    {
+      "page": "studio-setup",
+      "viewport": "all",
+      "reason": "Builder setup ST1 (owner request 2026-12-17) — «أدوات الطالب» in the setup step: the tools sit on a grid of cards (three to a row on a wide panel, one on a phone) instead of one long column, each with a softly dotted face and a lift on hover; a switched-on tool takes the primary tone with a start edge. The reading order, checkboxes, names, descriptions, options and warnings are unchanged."
     }
   ]
 }

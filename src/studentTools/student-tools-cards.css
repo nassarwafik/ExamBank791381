@@ -1,0 +1,41 @@
+/* ST1 — «أدوات الطالب» (the builder's setup step and a class book's tool dialog) in the toned card design of the other pages
+   (owner request 2026-12-17: every page of the site). CSS only — the list, its checkboxes, names, descriptions, options and
+   warnings are unchanged:
+   - the tools sit on a grid of cards (two or three to a row on a wide panel, one on a narrow one) instead of one long column;
+     DOM order is the reading order, so nothing is reordered (no dense packing); the formula sheet's editor takes the full row;
+   - each card has a softly dotted face and a lift on hover; a tool that is switched on takes the primary tone with a start
+     edge, so the chosen tools are seen at a glance.
+   Scope: `.sb-student-tools`. Design tokens only, logical sides only, light and dark; reduced motion and forced colours
+   fall back. */
+
+.sb-student-tools .sb-tools-list.sb-tools-list {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--eb-space-3);
+}
+.sb-student-tools .sb-tools-list > .sb-tool.sb-tool {
+  min-inline-size: 0; padding: var(--eb-space-3); border-color: var(--eb-line); border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+  background:
+    radial-gradient(color-mix(in srgb, var(--eb-primary) 9%, transparent) 1px, transparent 1.5px) 0 0 / 14px 14px,
+    linear-gradient(110deg, var(--eb-surface-2), var(--eb-surface) 60%);
+  transition: transform var(--eb-dur) var(--eb-ease), box-shadow var(--eb-dur) var(--eb-ease), border-color var(--eb-dur) var(--eb-ease);
+}
+.sb-student-tools .sb-tools-list > .sb-tool.sb-tool:hover {
+  border-color: color-mix(in srgb, var(--eb-primary) 35%, transparent); box-shadow: var(--eb-sh-md); transform: translateY(-2px);
+}
+.sb-student-tools .sb-tools-list > .sb-tool.sb-tool.is-on {
+  border-color: color-mix(in srgb, var(--eb-primary) 40%, transparent);
+  border-inline-start: 4px solid var(--eb-primary); padding-inline-start: calc(var(--eb-space-3) - 3px);
+  background:
+    radial-gradient(color-mix(in srgb, var(--eb-primary) 14%, transparent) 1px, transparent 1.5px) 0 0 / 14px 14px,
+    linear-gradient(110deg, var(--eb-primary-050), var(--eb-surface) 70%);
+}
+.sb-student-tools .sb-tools-list > .sb-tool.sb-tool:has(.sb-tool-sheet) { grid-column: 1 / -1; }
+.sb-student-tools .sb-tool > .sb-check { font-weight: var(--eb-fw-semibold); }
+.sb-student-tools .sb-tool.is-on > .sb-check { color: var(--eb-primary-strong); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-student-tools .sb-tools-list > .sb-tool.sb-tool { transition: none; }
+  .sb-student-tools .sb-tools-list > .sb-tool.sb-tool:hover { transform: none; }
+}
+@media (forced-colors: active) {
+  .sb-student-tools .sb-tools-list > .sb-tool.sb-tool { border-color: CanvasText; background: Canvas; }
+}
