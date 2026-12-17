@@ -1,0 +1,69 @@
+/* RV1 — «مراجعات النشر» in the toned card design of the other teacher pages (owner request 2026-12-17).
+   The stage tabs are pills (the selected one tinted); each task is a toned card by its stage (`data-stage`: review orange,
+   approve indigo, publish green) with a softly tinted dotted face, a round cover showing the stage and a lift on hover; its
+   title opens the task (the same handler as «فتح المهمة»). Scoped to the inbox page (.gov-inbox): the governance panel inside
+   the builder keeps its look. Presentation only; design tokens only, logical sides only, light and dark. */
+
+.gov-inbox .gov-inbox-tab { border-radius: var(--eb-pill); padding-inline: var(--eb-space-4); }
+.gov-inbox .gov-inbox-tab[aria-selected="true"] {
+  background: var(--eb-primary-050); color: var(--eb-primary-strong);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--eb-primary) 30%, transparent);
+}
+.gov-inbox .gov-inbox-tab[aria-selected="true"] .gov-count { background: var(--eb-surface); color: var(--eb-primary-strong); }
+
+.gov-inbox .gov-task {
+  --rv-tone: var(--eb-book-orange); --rv-ink: var(--eb-book-orange-ink); --rv-soft: var(--eb-book-orange-soft);
+  --rv-line: color-mix(in srgb, var(--rv-tone) 30%, transparent);
+}
+.gov-inbox .gov-task[data-stage="approve"] { --rv-tone: var(--eb-book-indigo); --rv-ink: var(--eb-book-indigo-ink); --rv-soft: var(--eb-book-indigo-soft); }
+.gov-inbox .gov-task[data-stage="publish"] { --rv-tone: var(--eb-book-green); --rv-ink: var(--eb-book-green-ink); --rv-soft: var(--eb-book-green-soft); }
+
+.gov-inbox .gov-inbox-list { gap: var(--eb-space-3); background: transparent; border: 0; border-radius: 0; overflow: visible; }
+.gov-inbox .gov-task.gov-task {
+  grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--eb-space-2) var(--eb-space-4);
+  padding: var(--eb-space-4) var(--eb-space-5);
+  border: 1px solid var(--eb-line); border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+  background:
+    radial-gradient(color-mix(in srgb, var(--rv-tone) 14%, transparent) 1px, transparent 1.5px) 0 0 / 14px 14px,
+    linear-gradient(100deg, color-mix(in srgb, var(--rv-soft) 80%, var(--eb-surface)), var(--eb-surface) 45%);
+  transition: transform var(--eb-dur) var(--eb-ease), box-shadow var(--eb-dur) var(--eb-ease), border-color var(--eb-dur) var(--eb-ease);
+}
+.gov-inbox .gov-task.gov-task:hover { border-color: var(--rv-line); box-shadow: var(--eb-sh-md); transform: translateY(-2px); }
+.gov-inbox .gov-task.gov-task:focus-within { border-color: var(--rv-line); }
+
+.gov-task-cover {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  inline-size: 46px; block-size: 46px; border-radius: 50%;
+  color: var(--rv-ink); background: radial-gradient(circle at 32% 28%, var(--eb-surface) 0, var(--rv-soft) 78%);
+  border: 2px solid var(--rv-line);
+  box-shadow: 0 0 0 3px var(--eb-surface), 0 8px 18px -10px color-mix(in srgb, var(--rv-tone) 80%, transparent);
+  transition: transform var(--eb-dur) var(--eb-ease), background var(--eb-dur) var(--eb-ease), color var(--eb-dur) var(--eb-ease);
+}
+.gov-task-cover::after { content: ""; position: absolute; inset: 4px; border: 1px dashed var(--rv-line); border-radius: 50%; pointer-events: none; }
+.gov-inbox .gov-task:hover .gov-task-cover { transform: rotate(-6deg) scale(1.04); background: var(--rv-ink); color: var(--eb-surface); border-color: var(--rv-ink); }
+
+.gov-task-title-open {
+  align-self: flex-start; padding: 0; border: 0; background: none; color: var(--eb-text-heading); font: inherit;
+  font-size: var(--eb-fs-16); font-weight: var(--eb-fw-bold); text-align: start; cursor: pointer; border-radius: var(--eb-r-xs);
+}
+.gov-task-title-open:hover:not(:disabled) { color: var(--rv-ink); text-decoration: underline; text-underline-offset: 3px; }
+.gov-task-title-open:focus-visible { outline: var(--eb-focus-ring); outline-offset: var(--eb-focus-offset); }
+.gov-task-title-open:disabled { cursor: default; }
+.gov-inbox .gov-task-open.sb-btn-primary { border-radius: var(--eb-pill); padding-inline: var(--eb-space-4); }
+.gov-inbox .gov-task-open.sb-btn-primary:hover { border-color: var(--rv-tone); color: var(--rv-ink); }
+
+.gov-inbox .gov-empty { border-radius: var(--eb-r-xl); background: color-mix(in srgb, var(--eb-surface-2) 60%, var(--eb-surface)); }
+
+@media (max-width: 640px) {
+  .gov-inbox .gov-task.gov-task { grid-template-columns: auto minmax(0, 1fr); padding: var(--eb-space-3) var(--eb-space-4); }
+  .gov-inbox .gov-task.gov-task > .gov-task-open { grid-column: 1 / -1; }
+  .gov-task-cover { inline-size: 38px; block-size: 38px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gov-inbox .gov-task.gov-task, .gov-task-cover { transition: none; }
+  .gov-inbox .gov-task.gov-task:hover, .gov-inbox .gov-task:hover .gov-task-cover { transform: none; }
+}
+@media (forced-colors: active) {
+  .gov-inbox .gov-task.gov-task { border: 1px solid CanvasText; background: Canvas; }
+  .gov-task-cover { border: 1px solid CanvasText; background: Canvas; color: CanvasText; }
+}

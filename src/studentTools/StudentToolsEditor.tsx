@@ -15,6 +15,7 @@ import type { RichContentV1 } from "../richContent/richContentModel";
 
 const MAX_RISK_LABELS = 5;
 // Phase T5 — the formula sheet is authored with the platform's rich-content editor (lazy: builder-only, like the cover's rich instructions).
+import "./student-tools-cards.css";   // ST1 — the tools as toned cards (owner request 2026-12-17)
 const RichContentEditor = lazy(() => import("../richContent/RichContentEditor"));
 
 // Phase T2 — Builder panel «أدوات الطالب»: which tools the student may open during this exam, their options, and the sections where a
