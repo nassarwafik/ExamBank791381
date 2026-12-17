@@ -22,13 +22,14 @@
 .eb-classes-pane .eb-class-row.archived { --cs-tone: var(--eb-book-slate); --cs-ink: var(--eb-book-slate-ink); --cs-soft: var(--eb-book-slate-soft); }
 
 /* ---------- class cards (the cards view) ---------- */
-.eb-classes-pane .eb-class-list:not(.is-compact) { gap: var(--eb-space-3); padding: var(--eb-space-1) var(--eb-space-1) var(--eb-space-2); }
-/* two rows of the taller cards stay in view on a wide screen (the phone keeps its sideways strip, page-parts.css) */
+.eb-classes-pane .eb-class-list:not(.is-compact) { gap: var(--eb-space-2) var(--eb-space-3); padding: var(--eb-space-1) var(--eb-space-1) var(--eb-space-2); }
+/* on a wide screen the bar stays as tall as before (the U.1 limit: the class bar ≤ 340 px, so the roster starts near the top) —
+   two rows of cards in view, more scroll inside the bar; the phone keeps its sideways strip (page-parts.css) */
 @media (min-width: 768px) {
-  .eb-classes-pane .eb-class-list:not(.is-compact) { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); max-block-size: 232px; }
+  .eb-classes-pane .eb-class-list:not(.is-compact) { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); max-block-size: 188px; }
 }
 .eb-classes-pane .eb-class-list:not(.is-compact) > .eb-class-row {
-  align-items: center; gap: var(--eb-space-3); padding: var(--eb-space-3); padding-inline-end: var(--eb-space-1);
+  align-items: center; gap: var(--eb-space-3); padding: var(--eb-space-2) var(--eb-space-3); padding-inline-end: var(--eb-space-1);
   border: 1px solid var(--eb-line); border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
   background:
     radial-gradient(color-mix(in srgb, var(--cs-tone) 16%, transparent) 1px, transparent 1.5px) 0 0 / 12px 12px,
@@ -50,7 +51,7 @@
 
 .eb-class-cover {
   position: relative; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
-  inline-size: 46px; block-size: 46px; border-radius: 50%;
+  inline-size: 42px; block-size: 42px; border-radius: 50%;
   color: var(--cs-ink); background: radial-gradient(circle at 32% 28%, var(--eb-surface) 0, var(--cs-soft) 78%);
   border: 2px solid var(--cs-line);
   box-shadow: 0 0 0 3px var(--eb-surface), 0 8px 18px -10px color-mix(in srgb, var(--cs-tone) 80%, transparent);
@@ -64,7 +65,7 @@
 .eb-classes-pane .eb-class-list.is-compact .eb-class-cover { display: none; }
 
 /* the card's texts: the name a little larger, the facts and chips quieter, the project chips in the class's tone */
-.eb-classes-pane .eb-class-list:not(.is-compact) .eb-class-select { padding: 0; gap: var(--eb-space-1) var(--eb-space-2); }
+.eb-classes-pane .eb-class-list:not(.is-compact) .eb-class-select { padding: 0; gap: 2px var(--eb-space-2); }
 .eb-classes-pane .eb-class-list:not(.is-compact) .eb-class-name { font-size: var(--eb-fs-16); font-weight: var(--eb-fw-bold); }
 .eb-classes-pane .eb-class-list:not(.is-compact) .eb-class-row:not(.archived) .eb-chip:not(.is-muted):not(.is-tutoring) {
   background: color-mix(in srgb, var(--cs-soft) 70%, var(--eb-surface)); color: var(--cs-ink); box-shadow: inset 0 0 0 1px var(--cs-line);
