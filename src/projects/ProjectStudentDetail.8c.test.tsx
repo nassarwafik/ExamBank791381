@@ -2,8 +2,9 @@
 /// <reference types="node" />
 // Phase 8C — fast inline project stage grading, migrated to the Phase G2 table (owner decisions D2 / D4 of 2026-10-23):
 // every stage row of ProjectStudentDetail is directly gradeable (score field + «منجز» toggle + the row menu + the stage
-// value) with no stage disclosure; drafts are per stage; ONE save bar writes the scores (`score.bulk`, stale-guarded) and
-// then the approvals / reopenings (`progress.bulk`), after which the profile is re-read; a note or another workflow status
+// value) with no stage disclosure; drafts are per stage; ONE save bar writes the scores (stale-guarded) and
+// the approvals / reopenings in ONE `changes.bulk` (Phase PF2; was `score.bulk` then `progress.bulk`), after which the
+// profile is re-read; a note or another workflow status
 // stays the canonical single `progress.update`, serialized and bound to the (project, class, student) it was made for.
 // The browser talks to the REAL project-tracker handler (in-memory container), so the server keeps its full authority:
 // score validation, status transitions, recomputed summary / performance / stage values and history.
@@ -17,7 +18,7 @@ import ProjectStudentDetail from "./ProjectStudentDetail";
 import { fmtContribution } from "./projectPerformance";
 import type { TrackMeta } from "./types";
 // Phase P8 — these tests pin the switch-OFF contract of «اعتماد المرحلة عند حفظ العلامة» (a score save never changes the
-// status: score.bulk only); the default-ON behaviour is pinned by src/projects/ProjectApproveOnSave.p8.test.tsx.
+// status: the save carries the score only); the default-ON behaviour is pinned by src/projects/ProjectApproveOnSave.p8.test.tsx.
 beforeEach(() => { try { window.localStorage.setItem("eb.projects.approveOnSave", "0"); } catch { /* no storage: tests below fail loudly */ } });
 
 const nodeRequire = createRequire(import.meta.url);
@@ -99,8 +100,7 @@ async function openDetails(stageId: string) {
   const dialog = await screen.findByRole("dialog");
   return { dialog, panel: document.getElementById("eb-stage-" + stageId) as HTMLElement };
 }
-const saveBulk = (code: string, items: Body[]) => ({ projectCode: code, action: "score.bulk", classId: "c1", items });
-const statusBulk = (code: string, stageIds: string[], status: string) => ({ projectCode: code, action: "progress.bulk", classId: "c1", items: stageIds.map(stageId => ({ studentId: "s1", stageId })), status });
+const saveBulk = (code: string, items: Body[]) => ({ projectCode: code, action: "changes.bulk", classId: "c1", items });
 
 beforeEach(() => {
   window.matchMedia = ((q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {}, onchange: null, addListener() {}, removeListener() {}, dispatchEvent: () => false })) as unknown as typeof window.matchMedia;
@@ -142,7 +142,7 @@ describe("8C-1 the Access project (899373) — every row is gradeable without op
       expect(rows.length, t.trackId).toBe(expected.length);
     }
   });
-  it("saving stage A sends exactly one score.bulk with the changed cell (Escape dropped B's draft); the server's value, summary and history show after the re-read", async () => {
+  it("saving stage A sends exactly one changes.bulk with the changed cell (Escape dropped B's draft); the server's value, summary and history show after the re-read", async () => {
     const srv = server();
     const spies = await mount("899373");
     type("BK02", "70");                                                               // a draft on BK02…
@@ -167,7 +167,7 @@ describe("8C-1 the Access project (899373) — every row is gradeable without op
     expect(spies.onReadyChanged).not.toHaveBeenCalled();                                 // score-only → no global ready refresh
     expect(within(saveBar()).getByRole("status").textContent).toBe("لا توجد تغييرات");
   });
-  it("«منجز» sends ONLY the status (progress.bulk, no score); the server-recomputed contribution, progress and ready callback update", async () => {
+  it("«منجز» sends ONLY the status (changes.bulk, no score); the server-recomputed contribution, progress and ready callback update", async () => {
     const srv = server();
     const spies = await mount("899373");
     type("BK01", "90");
@@ -178,7 +178,7 @@ describe("8C-1 the Access project (899373) — every row is gradeable without op
     expect(saveBtn().textContent).toBe("حفظ التغييرات (1)");
     fireEvent.click(saveBtn());
     await screen.findByText("اعتُمدت 1 مرحلة.");
-    expect(srv.posts[1]).toEqual(statusBulk("899373", ["BK01"], "approved"));
+    expect(srv.posts[1]).toEqual(saveBulk("899373", [{ studentId: "s1", stageId: "BK01", status: "approved" }]));
     expect(JSON.stringify(srv.posts[1])).not.toContain("score");
     const saved = await srv.progressOf("899373", "s1");
     const v = saved.performance.stageValues.BK01;
@@ -205,7 +205,7 @@ describe("8C-1 the Access project (899373) — every row is gradeable without op
     expect(spies.onReadyChanged).toHaveBeenCalledTimes(1);
     expect(row("BK03").textContent).toContain("جاهز للفحص");
   });
-  it("Enter in a score field moves focus to the next stage's field WITHOUT writing; the save bar then sends every draft in ONE score.bulk, in table order", async () => {
+  it("Enter in a score field moves focus to the next stage's field WITHOUT writing; the save bar then sends every draft in ONE changes.bulk, in table order", async () => {
     const srv = server();
     await mount("899373");
     scoreInput("BK01").focus();
@@ -243,7 +243,7 @@ describe("8C-1 the Access project (899373) — every row is gradeable without op
     fireEvent.click(doneBtn("AC01"));
     fireEvent.click(saveBtn());
     await screen.findByText("حُفظت 1 علامة، اعتُمدت 1 مرحلة.");
-    expect(srv.posts).toEqual([saveBulk("899373", [{ studentId: "s1", stageId: "AC01", score: 95, expected: null }]), statusBulk("899373", ["AC01"], "approved")]);
+    expect(srv.posts).toEqual([saveBulk("899373", [{ studentId: "s1", stageId: "AC01", score: 95, expected: null, status: "approved" }])]);
     expect((await srv.progressOf("899373", "s1")).progress.AC01).toMatchObject({ status: "approved", score: 95 });
   });
 });
@@ -531,7 +531,7 @@ describe("8C-5 structurally different projects use the SAME generic component", 
     fireEvent.click(doneBtn("VS02"));
     fireEvent.click(saveBtn());
     await screen.findByText("حُفظت 1 علامة، اعتُمدت 1 مرحلة.");
-    expect(srv.posts).toEqual([saveBulk("883589", [{ studentId: "s1", stageId: "VS02", score: 64, expected: null }]), statusBulk("883589", ["VS02"], "approved")]);
+    expect(srv.posts).toEqual([saveBulk("883589", [{ studentId: "s1", stageId: "VS02", score: 64, expected: null, status: "approved" }])]);
     expect((await srv.progressOf("883589", "s1")).progress.VS02).toMatchObject({ status: "approved", score: 64 });
   });
   it("794589 (legacy storage, الكتاب + Packet Tracer): every row gradeable, counts match", async () => {
@@ -554,11 +554,11 @@ describe("8C-6 source / CSS guards", () => {
     const src = read("./ProjectStudentDetail.tsx").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
     for (const literal of ["899373", "883589", "794589", "\"book\"", "\"access\"", "\"packetTracer\"", "\"visualStudio\"", "\"BK01\"", "\"AC01\"", "_g1"]) expect(src, literal).not.toContain(literal);
     // Phase 9B: the single-write bodies are built by ONE helper (projectEvaluation.mutationBody): status / note stay progress.update,
-    // a score is the narrow score.set / score.clear; the table's bulk writes are the two bulk actions and nothing else.
+    // a score is the narrow score.set / score.clear; the table's save is the one bulk action (Phase PF2) and nothing else.
     const bodies = read("./projectEvaluation.ts");
     expect(bodies).toContain('action: "progress.update"'); expect(bodies).toContain('action: "score.set"'); expect(bodies).toContain('action: "score.clear"');
     expect(src).toContain("mutationBody(");
-    expect(src.match(/action: "[a-z.]+"/g)!.sort()).toEqual(['action: "progress.bulk"', 'action: "score.bulk"']);
+    expect(src.match(/action: "[a-z.]+"/g)!.sort()).toEqual(['action: "changes.bulk"']);
     expect(src).not.toMatch(/projectGrade|calculate[A-Z]\w*\(/);                          // no browser-side grading formulas
   });
   it("the stage table styles: logical properties only, tokens only, a card below 768px with 44px targets and no overflow-prone fixed widths", () => {

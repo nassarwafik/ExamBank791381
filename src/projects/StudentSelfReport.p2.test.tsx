@@ -133,7 +133,7 @@ describe("P2 teacher — confirm the students' marks", () => {
     fireEvent.change(within(row).getByRole("textbox"), { target: { value: "80" } });
     fireEvent.click(within(screen.getByRole("region", { name: "حفظ تغييرات الطالب" })).getByRole("button", { name: /^حفظ التغييرات/ }));
     await screen.findByText("حُفظت 1 علامة، اعتُمدت 1 مرحلة.");
-    expect(s.posts.map(p => p.action)).toEqual(["score.bulk", "progress.bulk"]);
+    expect(s.posts.map(p => [p.action, p.items])).toEqual([["changes.bulk", [{ studentId: "s1", stageId: B1.stageId, score: 80, expected: null, status: "approved" }]]]);
     expect(s.doc().stages[B1.stageId]).toMatchObject({ status: "approved", score: 80 });
     expect(s.doc().stages[B1.stageId].selfReportedAt).toBeUndefined();
     const after = document.querySelector('[data-stage-id="' + B1.stageId + '"]') as HTMLElement;

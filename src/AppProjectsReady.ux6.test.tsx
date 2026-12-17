@@ -37,11 +37,11 @@ function installFetch() {
           if (body.status !== undefined) ready -= 1;                                                 // server-side truth after the approval
           return res(200, { ok: true, summary: { ...CARD, readyForReviewCount: 0 }, stage: { stageId: "B01", status: body.status ?? "ready_for_review", note: body.note ?? "", updatedAt: "2026-03-05T10:00:00.000Z" }, nextStages: { book: null }, balance: null, history: [] });
         }
-        if (body?.action === "progress.bulk") {                                                          // Phase G2: «منجز» + the save bar
+        if (body?.action === "changes.bulk") {                                                          // Phase G2 / PF2: «منجز» + the save bar
           if (failProgress) return res(503, { ok: false, error: "تعارض مؤقت." });
-          const items = (body.items as { studentId: string; stageId: string }[]) || [];
-          ready -= items.length;
-          return res(200, { ok: true, readyChanged: true, results: items.map(it => ({ ...it, ok: true, changed: true })) });
+          const items = (body.items as { studentId: string; stageId: string; status?: string }[]) || [];
+          ready -= items.filter(it => it.status !== undefined).length;
+          return res(200, { ok: true, readyChanged: true, results: items.map(it => ({ studentId: it.studentId, stageId: it.stageId, ok: true, parts: { status: { ok: true, changed: true, status: it.status } } })) });
         }
         if (body?.action === "template.update") { return res(200, { ok: true, template: TEMPLATE }); }
         if (body?.action === "project.reset") { ready = 0; return res(200, { ok: true, deletedProgressCount: 1 }); }
@@ -123,7 +123,7 @@ describe("UX-6a review — App-owned ready summary invalidation", () => {
     const base = summaryReads();
     expect(base).toBe(2);
     approveB01(panel);
-    await waitFor(() => expect(posts()).toEqual([{ projectCode: "794589", action: "progress.bulk", classId: "c1", items: [{ studentId: "s1", stageId: "B01" }], status: "approved" }]));
+    await waitFor(() => expect(posts()).toEqual([{ projectCode: "794589", action: "changes.bulk", classId: "c1", items: [{ studentId: "s1", stageId: "B01", status: "approved" }] }]));
     await waitFor(() => expect(summaryReads()).toBe(base + 1));                                       // exactly one refresh
     await waitFor(() => expect(projectsNav().textContent).toMatch(/1\s*مراحل بانتظار الفحص/));         // sidebar badge updated
     backToHub();

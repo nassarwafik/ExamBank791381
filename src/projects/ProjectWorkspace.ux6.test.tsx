@@ -90,9 +90,9 @@ function route(url: string, init?: RequestInit): Promise<Response> {
     const st = (body?.status as string) || "ready_for_review";
     return json({ ok: true, projectCode: "794589", summary: { ...STUDENTS[0], overallProgress: 50 }, stage: { stageId: body?.stageId, status: st, note: (body?.note as string) ?? "راجع القسم 2", updatedAt: "2026-03-05T10:00:00.000Z" }, nextStages: { book: STAGES[1], packetTracer: null }, balance: null, history: [{ eventId: "e3", stageId: body?.stageId, type: body?.note !== undefined ? "note" : "status", toStatus: st, actor: "t", createdAt: "2026-03-05T10:00:00.000Z" }] });
   }
-  if (action === "progress.bulk") {                                                                  // Phase G2: the table's «منجز» write
-    const items = (body?.items as { studentId: string; stageId: string }[]) || [];
-    return json({ ok: true, readyChanged: true, results: items.map(i => ({ ...i, ok: true, changed: true })) });
+  if (action === "changes.bulk") {                                                                  // Phase G2 / PF2: the table's «منجز» write
+    const items = (body?.items as { studentId: string; stageId: string; status?: string }[]) || [];
+    return json({ ok: true, readyChanged: true, results: items.map(i => ({ studentId: i.studentId, stageId: i.stageId, ok: true, parts: { status: { ok: true, changed: true, status: i.status } } })) });
   }
   if (action === "template.update") return json({ ok: true, projectCode: "794589", template: TEMPLATE });
   if (action === "project.reset") return json({ ok: true, projectCode: "794589", deletedProgressCount: 2 });
@@ -267,7 +267,7 @@ describe("UX-6a students view — cards, labelled search, aria-pressed filters, 
 });
 
 describe("UX-6a student profile — non-modal, focus, disclosures, actions, exact payloads", () => {
-  it("opens with focus on the heading, one student read, the stage table with its group sections, «منجز» + the row menu, exact progress.update / progress.bulk bodies, notice, timeline; back returns focus to the opener without re-reading the list when nothing changed", async () => {
+  it("opens with focus on the heading, one student read, the stage table with its group sections, «منجز» + the row menu, exact progress.update / changes.bulk bodies, notice, timeline; back returns focus to the opener without re-reading the list when nothing changed", async () => {
     await mountTracker();
     await openStudents();
     const { opener, heading, profile } = await openStudent();
@@ -317,14 +317,14 @@ describe("UX-6a student profile — non-modal, focus, disclosures, actions, exac
     await waitFor(() => expect(posts()).toEqual([{ projectCode: "794589", action: "progress.update", classId: "c1", studentId: "s1", stageId: "B01", status: "not_started" }]));
     await screen.findByText("تم تحديث حالة المرحلة.");
     await waitFor(() => expect(within(profile).getByRole("progressbar", { name: "التقدم العام" }).getAttribute("aria-valuenow")).toBe("50"));
-    // approve = «منجز» + the save bar (progress.bulk, then the profile is re-read)
+    // approve = «منجز» + the save bar (changes.bulk, then the profile is re-read)
     const done = within(panel).getByRole("button", { name: "B01: منجز" });
     expect(done.getAttribute("aria-pressed")).toBe("false");
     fireEvent.click(done);
     expect(within(panel).getByRole("button", { name: "B01: منجز" }).getAttribute("aria-pressed")).toBe("true");
     fireEvent.click(within(within(profile).getByRole("region", { name: "حفظ تغييرات الطالب" })).getByRole("button", { name: "حفظ التغييرات (1)" }));
     await waitFor(() => expect(posts()).toHaveLength(2));
-    expect(posts()[1]).toEqual({ projectCode: "794589", action: "progress.bulk", classId: "c1", items: [{ studentId: "s1", stageId: "B01" }], status: "approved" });
+    expect(posts()[1]).toEqual({ projectCode: "794589", action: "changes.bulk", classId: "c1", items: [{ studentId: "s1", stageId: "B01", status: "approved" }] });
     await screen.findByText("اعتُمدت 1 مرحلة.");
     await waitFor(() => expect(gets("student")).toHaveLength(2));                                        // the re-read
     // note save (exact body) in the details dialog
