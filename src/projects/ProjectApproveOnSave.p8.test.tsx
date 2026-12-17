@@ -2,9 +2,10 @@
 /// <reference types="node" />
 // Phase P8 — «اعتماد المرحلة عند حفظ العلامة» in the student profile, over the REAL project-tracker handler (in-memory
 // container). Owner decision (b): a visible switch, ON by default and remembered on this device. Under the Phase G2 table
-// (one save bar, owner decision D2) the save writes the scores (`score.bulk`) and then, with the switch on, approves every
-// stage that got a score and is not yet approved by the teacher — or still the student's own unconfirmed mark — in ONE
-// `progress.bulk` (the server records the approvals and the scores). An approved stage, a cleared score and the switch
+// (one save bar, owner decision D2) the save writes the scores and, with the switch on, approves every stage that got a
+// score and is not yet approved by the teacher — or still the student's own unconfirmed mark. Phase PF2: both ride ONE
+// `changes.bulk` (each item its score and, when approved by the save, `status: "approved"`; before, `score.bulk` then
+// `progress.bulk`); the server records the approvals and the scores. An approved stage, a cleared score and the switch
 // turned off keep the 8C / 9B rule: a score write never changes the status.
 // Fail-first (P8): run against b253a3df (no switch; a save is always score only). G2: the same invariants over the table.
 import { createRequire } from "node:module";
@@ -63,8 +64,7 @@ const done = (id: string) => within(row(id)).getByRole("button", { name: id + ":
 const type = (id: string, v: string) => fireEvent.change(input(id), { target: { value: v } });
 const toggle = () => screen.getByRole("switch", { name: "اعتماد المرحلة عند حفظ العلامة" }) as HTMLInputElement;
 const saveBtn = () => within(screen.getByRole("region", { name: "حفظ تغييرات الطالب" })).getByRole("button", { name: /^(حفظ التغييرات|جارٍ الحفظ)/ }) as HTMLButtonElement;
-const scoreBulk = (items: Body[]) => ({ projectCode: CODE, action: "score.bulk", classId: "c1", items });
-const approveBulk = (ids: string[]) => ({ projectCode: CODE, action: "progress.bulk", classId: "c1", items: ids.map(stageId => ({ studentId: "s1", stageId })), status: "approved" });
+const changesBulk = (items: Body[]) => ({ projectCode: CODE, action: "changes.bulk", classId: "c1", items });
 async function clearViaMenu(id: string) {
   fireEvent.click(within(row(id)).getByRole("button", { name: "إجراءات المرحلة " + id }));
   const panel = await screen.findByRole("group", { name: "إجراءات المرحلة " + id });
@@ -78,7 +78,7 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
 describe("P8 — the switch, ON by default", () => {
-  it("is visible and on; a typed score shows the row as «منجز»; the save writes the score AND approves the stage (score.bulk, then progress.bulk)", async () => {
+  it("is visible and on; a typed score shows the row as «منجز»; the save writes the score AND approves the stage (one changes.bulk)", async () => {
     const s = server();
     const { onReadyChanged } = await mount();
     expect(toggle().checked).toBe(true);
@@ -88,7 +88,7 @@ describe("P8 — the switch, ON by default", () => {
     expect(saveBtn().textContent).toBe("حفظ التغييرات (1)");                               // one cell, one change
     fireEvent.click(saveBtn());
     await screen.findByText("حُفظت 1 علامة، اعتُمدت 1 مرحلة.");
-    expect(s.posts).toEqual([scoreBulk([{ studentId: "s1", stageId: "BK01", score: 85, expected: null }]), approveBulk(["BK01"])]);
+    expect(s.posts).toEqual([changesBulk([{ studentId: "s1", stageId: "BK01", score: 85, expected: null, status: "approved" }])]);
     expect(s.entry("BK01")).toMatchObject({ status: "approved", score: 85, approvedBy: "teacher-1" });
     expect(s.audits.map(a => a.action).sort()).toEqual(["project.stage.approve", "project.stage.score"]);
     expect(onReadyChanged).toHaveBeenCalled();
@@ -97,8 +97,8 @@ describe("P8 — the switch, ON by default", () => {
     type("BK01", "90");
     fireEvent.click(saveBtn());
     await screen.findByText("حُفظت 1 علامة.");
-    expect(s.posts).toHaveLength(3);
-    expect(s.posts[2]).toEqual(scoreBulk([{ studentId: "s1", stageId: "BK01", score: 90, expected: 85 }]));
+    expect(s.posts).toHaveLength(2);
+    expect(s.posts[1]).toEqual(changesBulk([{ studentId: "s1", stageId: "BK01", score: 90, expected: 85 }]));
   });
 
   it("a stage waiting for review gets the score and the approval in the same save; Enter only moves to the next field", async () => {
@@ -110,8 +110,7 @@ describe("P8 — the switch, ON by default", () => {
     expect(document.activeElement).toBe(input("BK03"));
     fireEvent.click(saveBtn());
     await waitFor(() => expect(s.entry("BK02")).toMatchObject({ status: "approved", score: 70 }));
-    expect(s.posts).toHaveLength(2);
-    expect(s.posts[1]).toMatchObject({ action: "progress.bulk", status: "approved", items: [{ studentId: "s1", stageId: "BK02" }] });
+    expect(s.posts).toEqual([changesBulk([{ studentId: "s1", stageId: "BK02", score: 70, expected: null, status: "approved" }])]);
   });
 
   it("a stage the student marked (unconfirmed) is confirmed by the save; a teacher-approved one gets the score only", async () => {
@@ -126,7 +125,7 @@ describe("P8 — the switch, ON by default", () => {
     expect(s.entry("BK01").status).toBe("approved");
     expect(s.entry("BK01").selfReportedAt).toBeUndefined();                    // confirmed by the teacher
     expect(s.entry("BK02")).toMatchObject({ status: "approved", score: 60, approvedBy: "teacher-1" });
-    expect(s.posts).toEqual([scoreBulk([{ studentId: "s1", stageId: "BK01", score: 90, expected: null }, { studentId: "s1", stageId: "BK02", score: 60, expected: null }]), approveBulk(["BK01"])]);
+    expect(s.posts).toEqual([changesBulk([{ studentId: "s1", stageId: "BK01", score: 90, expected: null, status: "approved" }, { studentId: "s1", stageId: "BK02", score: 60, expected: null }])]);
     await waitFor(() => expect(within(row("BK01")).queryByText("حدّدها الطالب")).toBeNull());
   });
 
@@ -138,7 +137,7 @@ describe("P8 — the switch, ON by default", () => {
     expect(done("BK01").getAttribute("aria-pressed")).toBe("false");
     fireEvent.click(saveBtn());
     await waitFor(() => expect(s.entry("BK01").score).toBeUndefined());
-    expect(s.posts).toEqual([scoreBulk([{ studentId: "s1", stageId: "BK01", score: null, expected: 40 }])]);
+    expect(s.posts).toEqual([changesBulk([{ studentId: "s1", stageId: "BK01", score: null, expected: 40 }])]);
     expect(s.entry("BK01").status).toBe("in_progress");
   });
 
@@ -157,13 +156,12 @@ describe("P8 — the switch, ON by default", () => {
     expect(save.textContent).toBe("جارٍ الحفظ…");
     s.control.release();
     await screen.findByText("حُفظت 1 علامة، اعتُمدت 1 مرحلة.");
-    expect(s.posts).toHaveLength(2);                                            // the score write, then the approval
-    expect(s.posts.filter(p => p.action === "score.bulk")).toHaveLength(1);
+    expect(s.posts).toEqual([changesBulk([{ studentId: "s1", stageId: "BK01", score: 77, expected: null, status: "approved" }])]);   // ONE request: the score and its approval
   });
 });
 
 describe("P8 — the switch OFF, remembered on this device", () => {
-  it("turned off: the save is score.bulk only and the status stays; the choice survives a new profile", async () => {
+  it("turned off: the save carries the score only and the status stays; the choice survives a new profile", async () => {
     const s = server();
     await mount();
     fireEvent.click(toggle());
@@ -174,7 +172,7 @@ describe("P8 — the switch OFF, remembered on this device", () => {
     expect(done("BK01").getAttribute("aria-pressed")).toBe("false");
     fireEvent.click(saveBtn());
     await screen.findByText("حُفظت 1 علامة.");
-    expect(s.posts).toEqual([scoreBulk([{ studentId: "s1", stageId: "BK01", score: 85, expected: null }])]);
+    expect(s.posts).toEqual([changesBulk([{ studentId: "s1", stageId: "BK01", score: 85, expected: null }])]);
     expect(s.entry("BK01").status ?? "not_started").toBe("not_started");
     cleanup();
     server();
@@ -197,7 +195,7 @@ describe("P8 — the switch OFF, remembered on this device", () => {
       type("BK01", "50");
       fireEvent.click(saveBtn());
       await screen.findByText("حُفظت 1 علامة.");
-      expect(s.posts.map(p => p.action)).toEqual(["score.bulk"]);
+      expect(s.posts).toEqual([changesBulk([{ studentId: "s1", stageId: "BK01", score: 50, expected: null }])]);
     } finally { if (real) Object.defineProperty(window, "localStorage", real); else delete (window as unknown as { localStorage?: Storage }).localStorage; }
   });
 

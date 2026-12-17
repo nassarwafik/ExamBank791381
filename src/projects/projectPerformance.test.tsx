@@ -2,7 +2,7 @@
 // Project Performance (frontend): presentation helpers over the server's `performance`, the grade/progress circle,
 // the student project cards → detail (hero + stage scores, read-only) with multi-project switching that never shows
 // a previous project's values, the legacy payload without `performance`, and the teacher's score control through
-// the table's save bar (Phase G2: score.bulk, then a re-read of the profile) (plus the stale-selection guard on the teacher detail).
+// the table's save bar (Phase G2 / PF2: changes.bulk, then a re-read of the profile) (plus the stale-selection guard on the teacher detail).
 import { describe, it, expect, afterEach, vi } from "vitest";
 import { render, cleanup, screen, fireEvent, within, waitFor } from "@testing-library/react";
 import { fmtContribution, fmtGrade, fmtStageScore, normalizeProjectPerformance, projectRankVisual } from "./projectPerformance";
@@ -113,7 +113,7 @@ describe("StudentProjectPanel — cards → detail, multi-project switching, leg
   });
 });
 
-describe("ProjectStudentDetail (teacher) — hero, score control through score.bulk + re-read, stale-selection guard", () => {
+describe("ProjectStudentDetail (teacher) — hero, score control through changes.bulk + re-read, stale-selection guard", () => {
   const detail = (studentId: string, perf: unknown, overall: number, score?: number) => ({
     ok: true, readOnly: false, projectCode: "AQ", student: { studentId, displayName: studentId === "s1" ? "ليان" : "كريم", code: studentId.toUpperCase() },
     tracks: TRACKS, summary: { ...summary(overall), studentId }, stages: STAGES, groups: GROUPS, trackWeights: { book: 50, lab: 50 }, config: { staleDays: 7, lateThreshold: 40, balanceWarningThreshold: 30 },
@@ -131,21 +131,21 @@ describe("ProjectStudentDetail (teacher) — hero, score control through score.b
         const score = item.score;
         const perf = score === null ? initial : { ...perfA, projectStrength: 450, tier: "diamond", level: 5 };
         current = { ...current, performance: perf, progress: { S01: { status: "approved", ...(score === null ? {} : { score }) } }, history: [{ eventId: "h1", stageId: "S01", type: "score", fromScore: null, toScore: score, actor: "t", createdAt: "2026-03-02T10:00:00.000Z" }] };
-        return { ok: true, status: 200, json: async () => ({ ok: true, results: [{ studentId: "s1", stageId: "S01", ok: true, changed: true }], totals: { requested: 1, changed: 1, unchanged: 0, failed: 0 } }) } as Response;
+        return { ok: true, status: 200, json: async () => ({ ok: true, results: [{ studentId: "s1", stageId: "S01", ok: true, parts: { score: { ok: true, changed: true, score } } }], totals: { requested: 1, failed: 0, scores: { requested: 1, changed: 1, unchanged: 0, failed: 0 }, statuses: { requested: 0, changed: 0, unchanged: 0, failed: 0 } } }) } as Response;
       }
       return { ok: true, status: 200, json: async () => current } as Response;
     }) as unknown as typeof fetch;
     render(<ProjectStudentDetail token="t" projectCode="AQ" classId="c1" studentId="s1" tracks={TRACKS} onBack={() => {}} />);
     await screen.findByRole("heading", { level: 2, name: "ملف المشروع: ليان" });
     expect(strengthLine()).toBe("قوة المشروع: 240 / 600");
-    // Phase G2: the score field is on the stage row itself; the save bar writes it (score.bulk) and the profile is re-read
+    // Phase G2: the score field is on the stage row itself; the save bar writes it (changes.bulk) and the profile is re-read
     const input = screen.getByRole("textbox", { name: "علامة المرحلة S01 — المقدمة من 100" }) as HTMLInputElement;
     expect(input.value).toBe("");
     fireEvent.change(input, { target: { value: "85" } });
     const saveBtn = () => within(screen.getByRole("region", { name: "حفظ تغييرات الطالب" })).getByRole("button", { name: /^حفظ التغييرات/ });
     fireEvent.click(saveBtn());
     await screen.findByText("حُفظت 1 علامة.");
-    expect(calls.filter(c => c.body).at(-1)?.body).toEqual({ action: "score.bulk", projectCode: "AQ", classId: "c1", items: [{ studentId: "s1", stageId: "S01", score: 85, expected: null }] });
+    expect(calls.filter(c => c.body).at(-1)?.body).toEqual({ action: "changes.bulk", projectCode: "AQ", classId: "c1", items: [{ studentId: "s1", stageId: "S01", score: 85, expected: null }] });
     expect(strengthLine()).toBe("قوة المشروع: 450 / 600");
     expect(screen.getByRole("img", { name: "رتبة المشروع: تنين النار — المستوى 5" })).toBeTruthy();
     const menu = async (label: string) => { fireEvent.click(screen.getByRole("button", { name: "إجراءات المرحلة S01" })); fireEvent.click(within(await screen.findByRole("group", { name: "إجراءات المرحلة S01" })).getByRole("button", { name: label })); };
@@ -160,7 +160,7 @@ describe("ProjectStudentDetail (teacher) — hero, score control through score.b
     expect(input.value).toBe("");
     fireEvent.click(saveBtn());
     await waitFor(() => expect(calls.filter(c => c.body).length).toBe(2));
-    expect(calls.filter(c => c.body).at(-1)?.body).toEqual({ action: "score.bulk", projectCode: "AQ", classId: "c1", items: [{ studentId: "s1", stageId: "S01", score: null, expected: 85 }] });
+    expect(calls.filter(c => c.body).at(-1)?.body).toEqual({ action: "changes.bulk", projectCode: "AQ", classId: "c1", items: [{ studentId: "s1", stageId: "S01", score: null, expected: 85 }] });
     await waitFor(() => expect(strengthLine()).toBe("قوة المشروع: 240 / 600"));
   });
   it("read-only (archived) shows the score and value as text with no input", async () => {

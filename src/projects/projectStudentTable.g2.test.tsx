@@ -7,7 +7,8 @@
 //   • every row is a score AND a «منجز» decision, as a matrix cell (Phase G1): Enter moves to the next topic without writing, the
 //     switch «اعتماد المرحلة عند حفظ العلامة» (default ON, shared) approves a typed score on save, a cleared score never does, an
 //     explicit decision wins, a student's unconfirmed mark is confirmed by a typed score (the P8 rule);
-//   • one save bar writes score.bulk (stale-guarded) THEN progress.bulk, never a status for a stage whose score failed, then
+//   • one save bar writes ONE changes.bulk (Phase PF2; was score.bulk THEN progress.bulk): each score stale-guarded with its
+//     stage's status, which the server never writes for a stage whose score failed, then
 //     re-reads the profile; the row menu carries the details / note dialog, «مسح العلامة» and the two other workflow statuses;
 //   • drafts are per stage, cleared on a selection change, confirmed before moving to a sibling; archived shows no control.
 import { createRequire } from "node:module";
@@ -122,7 +123,7 @@ describe("G2 — the student's stage table", () => {
     expect(row(A1)).toBeTruthy(); expect(row(B1)).toBeNull();
   });
 
-  it("switch ON (default): typing scores, Enter moves to the next topic without writing; «حفظ التغييرات» sends score.bulk THEN progress.bulk and re-reads the profile", async () => {
+  it("switch ON (default): typing scores, Enter moves to the next topic without writing; «حفظ التغييرات» sends ONE changes.bulk (the score and its approval) and re-reads the profile", async () => {
     const s = server();
     const onChanged = vi.fn(), onReadyChanged = vi.fn();
     await mount({ onChanged, onReadyChanged });
@@ -136,9 +137,8 @@ describe("G2 — the student's stage table", () => {
     const getsBefore = s.gets.length;
     fireEvent.click(saveBtn());
     await screen.findByText(/حُفظت 1 علامة، اعتُمدت 1 مرحلة/);
-    expect(s.posts.map(p => p.action)).toEqual(["score.bulk", "progress.bulk"]);
-    expect(s.posts[0]).toEqual({ action: "score.bulk", projectCode: CODE, classId: "c1", items: [{ studentId: "s1", stageId: B2, score: 70, expected: null }] });
-    expect(s.posts[1]).toEqual({ action: "progress.bulk", projectCode: CODE, classId: "c1", status: "approved", items: [{ studentId: "s1", stageId: B2 }] });
+    expect(s.posts.map(p => p.action)).toEqual(["changes.bulk"]);
+    expect(s.posts[0]).toEqual({ action: "changes.bulk", projectCode: CODE, classId: "c1", items: [{ studentId: "s1", stageId: B2, score: 70, expected: null, status: "approved" }] });
     expect(s.read("s1").stages[B2]).toMatchObject({ status: "approved", score: 70 });
     expect(s.gets.length).toBe(getsBefore + 1);                                                           // one re-read of the profile
     expect(onChanged).toHaveBeenCalledTimes(1); expect(onReadyChanged).toHaveBeenCalledTimes(1);
@@ -146,7 +146,7 @@ describe("G2 — the student's stage table", () => {
     expect(saveBtn().textContent).toBe("حفظ التغييرات");                                                 // nothing left to save
   });
 
-  it("a score typed on the stage the student marked confirms it (one progress.bulk); a cleared score never approves; an explicit «not done» wins", async () => {
+  it("a score typed on the stage the student marked confirms it (the only status in the save); a cleared score never approves; an explicit «not done» wins", async () => {
     const s = server();
     await mount();
     type(B3, "90");                                                                                        // student-marked → confirmation implied
@@ -156,7 +156,8 @@ describe("G2 — the student's stage table", () => {
     expect(saveBtn().textContent).toBe("حفظ التغييرات (3)");
     fireEvent.click(saveBtn());
     await screen.findByText(/حُفظت 3 علامة، اعتُمدت 1 مرحلة/);
-    expect(s.posted("progress.bulk")).toEqual([{ action: "progress.bulk", projectCode: CODE, classId: "c1", status: "approved", items: [{ studentId: "s1", stageId: B3 }] }]);
+    expect(s.posted("changes.bulk")).toHaveLength(1);
+    expect((s.posted("changes.bulk")[0].items as Body[]).filter(i => i.status !== undefined).map(i => [i.stageId, i.status])).toEqual([[B3, "approved"]]);
     expect(s.read("s1").stages[B3]).toMatchObject({ status: "approved", score: 90 });
     expect(s.read("s1").stages[B3].selfReportedAt).toBeUndefined();                                       // confirmed by the teacher
     expect(s.read("s1").stages[B1].status).toBe("approved");
@@ -164,7 +165,7 @@ describe("G2 — the student's stage table", () => {
     expect(s.read("s1").stages[B2]).toMatchObject({ status: "ready_for_review", score: 55 });
   });
 
-  it("switch OFF: Space marks a stage done without a score (progress.bulk only, no zero written); the toggle reopens an approved stage", async () => {
+  it("switch OFF: Space marks a stage done without a score (a status only, no zero written); the toggle reopens an approved stage", async () => {
     try { window.localStorage.setItem("eb.projects.approveOnSave", "0"); } catch { /* */ }
     const s = server();
     const onReadyChanged = vi.fn();
@@ -176,8 +177,7 @@ describe("G2 — the student's stage table", () => {
     expect(saveBtn().textContent).toBe("حفظ التغييرات (2)");
     fireEvent.click(saveBtn());
     await screen.findByText(/اعتُمدت 1 مرحلة، أُعيدت 1 مرحلة إلى قيد التنفيذ/);
-    expect(s.posted("score.bulk")).toHaveLength(0);
-    expect(s.posted("progress.bulk").map(p => [p.status, p.items])).toEqual([["approved", [{ studentId: "s1", stageId: B2 }]], ["in_progress", [{ studentId: "s1", stageId: B1 }]]]);
+    expect(s.posted("changes.bulk").map(p => p.items)).toEqual([[{ studentId: "s1", stageId: B1, status: "in_progress" }, { studentId: "s1", stageId: B2, status: "approved" }]]);
     expect(s.read("s1").stages[B2]).toMatchObject({ status: "approved" });
     expect(s.read("s1").stages[B2].score ?? null).toBeNull();
     expect(s.read("s1").stages[B1]).toMatchObject({ status: "in_progress", score: 40 });
@@ -187,7 +187,7 @@ describe("G2 — the student's stage table", () => {
     expect(saveBtn().textContent).toBe("حفظ التغييرات (1)");
     fireEvent.click(saveBtn());
     await screen.findByText(/حُفظت 1 علامة\./);
-    expect(s.posted("progress.bulk")).toHaveLength(2);
+    expect(s.posted("changes.bulk").map(p => p.items)[1]).toEqual([{ studentId: "s1", stageId: B2, score: 60, expected: null }]);   // no status
   });
 
   it("a score that fails (stale) keeps its draft, shows the server's value on the row and sends no status for that stage; the other stage saves", async () => {
@@ -200,8 +200,8 @@ describe("G2 — the student's stage table", () => {
     s.ctx.setJson(docKey("c1", "s1"), { ...s.read("s1"), stages: { ...s.read("s1").stages, [B1]: { status: "approved", score: 77, approvedAt: NOW, updatedAt: NOW } } });
     fireEvent.click(saveBtn());
     await screen.findByText(/وتعذر حفظ 1/);
-    expect(s.posts[0]).toMatchObject({ action: "score.bulk", items: [{ studentId: "s1", stageId: B1, score: 45, expected: 40 }, { studentId: "s1", stageId: B2, score: 70, expected: null }] });
-    expect(s.posted("progress.bulk")).toEqual([{ action: "progress.bulk", projectCode: CODE, classId: "c1", status: "approved", items: [{ studentId: "s1", stageId: B2 }] }]);   // no in_progress write for B1
+    expect(s.posts).toEqual([{ action: "changes.bulk", projectCode: CODE, classId: "c1", items: [{ studentId: "s1", stageId: B1, score: 45, expected: 40, status: "in_progress" }, { studentId: "s1", stageId: B2, score: 70, expected: null, status: "approved" }] }]);
+    // the server skipped B1's reopening because its score was refused (B1 stays approved below)
     expect(within(row(B1)).getByRole("alert").textContent).toContain("تغيّرت العلامة على الخادم إلى 77");
     expect(cell(B1).value).toBe("45");                                                                     // the draft stays for the retry
     expect(done(B1).getAttribute("aria-pressed")).toBe("false");                                            // and so does the decision
