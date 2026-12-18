@@ -624,11 +624,16 @@ const flushLocal = page => page.waitForTimeout(400);
   const dialog = page.getByRole("dialog", { name: "حصة جديدة" });
   await dialog.waitFor({ timeout: 15000 });
   await dialog.getByLabel("عنوان الحصة").fill(TITLE7);
-  await dialog.getByLabel("الموعد").fill("2026-12-10T17:00");
+  // The series starts two days from now at 17:00 local time, so its lessons 2 and 3 are always in the future when TU11 runs: the
+  // panel offers «نقل هذه الحصة وما بعدها» only for a lesson still to come. (A fixed date stopped working once it had passed.)
+  const first = new Date(Date.now() + 2 * 864e5); first.setHours(17, 0, 0, 0);
+  const lastMonth = new Date(first.getTime() + 14 * 864e5).toLocaleString("ar", { month: "long" });
+  const pad2 = n => String(n).padStart(2, "0");
+  await dialog.getByLabel("الموعد").fill(first.getFullYear() + "-" + pad2(first.getMonth() + 1) + "-" + pad2(first.getDate()) + "T17:00");
   await dialog.getByLabel("تتكرر أسبوعيًا").check();
   await dialog.getByLabel("عدد الحصص").fill("3");
   const hint = (await dialog.getByTestId("lesson-repeat-hint").innerText()).trim();
-  check("series " + at, /^تُنشأ 3 حصص، كل أسبوع في اليوم والساعة نفسيهما، آخرها .+ديسمبر/.test(hint), "the dialog says how many lessons and the last one («" + hint.slice(0, 90) + "»)");
+  check("series " + at, hint.startsWith("تُنشأ 3 حصص، كل أسبوع في اليوم والساعة نفسيهما، آخرها ") && hint.includes(" " + lastMonth + " "), "the dialog says how many lessons and the last one, in " + lastMonth + " («" + hint.slice(0, 90) + "»)");
   await shot(page, "teacher-series-dialog-" + deepVp.key);
   await screen(page, deepVp, "series dialog " + at, ".eb-dialog");
   await dialog.getByRole("button", { name: "إنشاء 3 حصص" }).click();
