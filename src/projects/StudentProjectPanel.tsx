@@ -52,7 +52,12 @@ type StudentProject = {
   /** Tadris+ P11-C — a student of several classes: the class that runs this project, and whether it is read-only there. */
   className?: string;
   readOnly?: boolean;
+  /** Owner decision 2026-12-18 — the server withheld every mark (grade, rank, evaluation, stage scores) until the student hands
+   *  in the project's exam form. The page only says why; the marks are not in the response at all. */
+  marksWithheld?: boolean;
 };
+/** Shown where the marks would be while the server withholds them. */
+const MARKS_WITHHELD_TEXT = "تظهر علاماتك في هذا المشروع، وعلامة كل جزء صُحّح منه، بعد أن تسلّم استمارة امتحان المشروع.";
 type ProjectData = { ok: true; enrolled: boolean; className?: string; projects?: StudentProject[]; /** QA-16 — archived class: a read-only record */ readOnly?: boolean };
 
 /** The per-project ceiling of the GLOBAL Strength contribution (display only; the policy lives on the server). */
@@ -85,6 +90,7 @@ function ProjectCard({ project, contribution, onOpen }: { project: StudentProjec
           {rank && <div><dt>القوة</dt><dd>{rank.title}</dd></div>}
         </dl>
         {contribution && <p className="eb-sp-project-strength">يضيف إلى قوتك العامة: <strong dir="ltr">{contribution.strengthPoints} / {PROJECT_MAX_STRENGTH_POINTS}</strong></p>}
+        {project.marksWithheld && <p className="eb-muted" data-testid="project-marks-withheld">{MARKS_WITHHELD_TEXT}</p>}
         <button type="button" className="eb-button is-primary is-small" onClick={onOpen}>فتح المشروع<IconChevronBack size={14} aria-hidden="true" /></button>
       </div>
     </article>
@@ -228,6 +234,7 @@ function OneProject({ project, contribution, onBack, token, onChanged, readOnly 
       )}
       {/* Phase 9B — the EVALUATION axis (graded / ungraded stages, average of graded scores), read-only, server-derived. */}
       {evaluation && <ProjectEvaluationCard id={"eb-sp-eval-" + project.projectCode} variant="student" evaluation={evaluation} />}
+      {project.marksWithheld && <p className="platform-notice assignment-inline-message" role="note" data-testid="project-marks-withheld">{MARKS_WITHHELD_TEXT}</p>}
       {project.examForm && <StudentExamFormCard summary={project.examForm} readOnly={readOnly} onOpen={() => setFormOpen(true)} />}
       <div className="eb-sp-diagrams-card">
         <p><strong>مخططات المشروع</strong>: ارسم مخططات كتابك (UML و ERD و DSD و DFD وطوبولوجيا الشبكة ومخطط التدفّق) واحفظها صورًا تدرجها فيه.</p>
