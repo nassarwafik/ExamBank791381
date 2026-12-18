@@ -26,13 +26,14 @@ function serve(project: unknown) {
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
 describe("project marks before and after the exam form is handed in", () => {
-  it("withheld: the page says why and shows no mark; progress and the teacher's note stay", async () => {
-    serve(base({ marksWithheld: true, performance: null, evaluation: null, progress: { BK01: { status: "approved", note: "أحسنت" } } }));
+  it("withheld: the page says why (marks and the teacher's notes) and shows no mark", async () => {
+    serve(base({ marksWithheld: true, performance: null, evaluation: null, progress: { BK01: { status: "approved" } } }));
     render(<StudentProjectPanel token="t1" />);
     await waitFor(() => expect(screen.getByTestId("project-marks-withheld")).toBeTruthy());
     expect(document.body.textContent).not.toMatch(/96/);
     expect(document.querySelector(".eb-sp-stage-score")).toBeNull();
-    expect(document.body.textContent).toContain("ملاحظة من المعلم: أحسنت");
+    expect(screen.getByTestId("project-marks-withheld").textContent).toContain("ملاحظات معلمك");
+    expect(document.querySelector(".eb-sp-stage-note")).toBeNull();
   });
 
   it("handed in: the marks show and the notice is gone", async () => {

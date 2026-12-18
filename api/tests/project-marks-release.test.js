@@ -9,7 +9,8 @@ import { recordProjectMilestones } from "../src/lib/achievement-milestones.js";
 
 // Owner decision (2026-12-18) — a project's marks reach the student only once they hand in the project's exam form. Until then
 // the student tracker response carries no grade, rank, evaluation or stage score (the server withholds them: hiding them in the
-// page would not be protection). Progress, statuses and the teacher's notes stay. No form opened → nothing changes.
+// page would not be protection), nor the teacher's notes on the stages (owner decision, same day). Progress and statuses stay.
+// No form opened → nothing changes.
 
 const NOW = "2026-12-18T10:00:00.000Z";
 const user = (id, cid) => ({ userId: id, role: "student", active: true, archived: false, authVersion: 1, classId: cid, displayName: "طالب " + id, code: "C" + id });
@@ -46,9 +47,10 @@ describe("project marks are withheld until the student hands in the exam form", 
     expect(p.performance).toBeTruthy();
     expect(p.evaluation).toBeTruthy();
     expect(p.progress[stageId].score).toBe(90);
+    expect(p.progress[stageId].note).toBe("أحسنت");
   });
 
-  it("form opened, not handed in: no grade, rank, evaluation or stage score; status and note stay", async () => {
+  it("form opened, not handed in: no grade, rank, evaluation, stage score or teacher's note; the status stays", async () => {
     const t = setup();
     const stageId = firstStage(await t.project("794589"));
     await t.grade("794589", stageId, 90);
@@ -57,9 +59,9 @@ describe("project marks are withheld until the student hands in the exam form", 
     expect(p.marksWithheld).toBe(true);
     expect(p.performance).toBeNull();
     expect(p.evaluation).toBeNull();
-    expect(p.progress[stageId]).toMatchObject({ status: "approved", note: "أحسنت" });
+    expect(p.progress[stageId]).toMatchObject({ status: "approved" });
     const keys = keysDeep(p);
-    for (const k of ["score", "grade", "gradePrecise", "projectStrength", "tier", "projectScore", "stageValues"]) expect(keys.has(k)).toBe(false);
+    for (const k of ["score", "note", "grade", "gradePrecise", "projectStrength", "tier", "projectScore", "stageValues"]) expect(keys.has(k)).toBe(false);
     expect(p.examForm).toMatchObject({ status: "draft" });
     expect(p.summary.overallProgress).toBeGreaterThan(0);                  // progress is not a mark: it stays
   });
@@ -84,6 +86,7 @@ describe("project marks are withheld until the student hands in the exam form", 
       expect(p.performance.grade).toBeGreaterThan(0);
       expect(p.evaluation).toBeTruthy();
       expect(p.progress[stageId].score).toBe(90);
+      expect(p.progress[stageId].note).toBe("أحسنت");
     });
   }
 
@@ -129,9 +132,10 @@ describe("marks-release (pure)", () => {
   it("withholds without touching the input", () => {
     const input = { projectCode: "x", performance: { grade: 9 }, evaluation: { projectScore: 9 }, progress: { A: { status: "approved", score: 9, note: "n" } } };
     const out = withholdMarks(input);
-    expect(out).toMatchObject({ performance: null, evaluation: null, marksWithheld: true, progress: { A: { status: "approved", note: "n" } } });
+    expect(out).toMatchObject({ performance: null, evaluation: null, marksWithheld: true, progress: { A: { status: "approved" } } });
     expect("score" in out.progress.A).toBe(false);
-    expect(input.progress.A.score).toBe(9);
+    expect("note" in out.progress.A).toBe(false);
+    expect(input.progress.A).toEqual({ status: "approved", score: 9, note: "n" });
   });
 });
 
