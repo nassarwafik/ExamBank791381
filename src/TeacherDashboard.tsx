@@ -81,6 +81,8 @@ function AchievementIcon({post}:{post:AchievementPost}){
  if(type==="medal"){const tier=post.medal?.tier||post.tier||"bronze";return <IconMedal size={22} style={{color:MEDAL_COLORS[tier]}}/>;}
  const stageNumber=Number(post.stage?.stageNumber);
  if(type==="global_rank_up"&&Number.isInteger(stageNumber)&&stageNumber>=1) return <img className="achievement-rank-art is-stage" {...visualImgProps(stageVisual(stageNumber).images,32)} alt="" aria-hidden="true" width={32} height={32} loading="lazy" decoding="async"/>;
+ // Owner decision 2026-12-18 — a project completed before its exam form was handed in carries no project rank: a neutral check.
+ if(type==="project_complete"&&!post.project?.tier) return <IconCheck size={22} aria-hidden="true"/>;
  const tier=(type==="global_rank_up"?post.rank?.tier:post.project?.tier)||"beginner";
  return <img className="achievement-rank-art" {...visualImgProps((RANK_VISUALS[tier as RankTier]||RANK_VISUALS.beginner).images,32)} alt="" aria-hidden="true" width={32} height={32} loading="lazy" decoding="async"/>;
 }

@@ -6,6 +6,8 @@
 import { describe, it, expect, afterEach, vi } from "vitest";
 import { render, cleanup, screen, waitFor } from "@testing-library/react";
 import StudentProjectPanel from "./StudentProjectPanel";
+import AchievementFeed from "../student/AchievementFeed";
+import type { FeedPost } from "../achievements";
 
 const base = (extra: Record<string, unknown> = {}) => ({
   projectCode: "P1", title: "مشروع الشبكة", tracks: [{ trackId: "book", title: "الكتاب", icon: "" }],
@@ -39,5 +41,22 @@ describe("project marks before and after the exam form is handed in", () => {
     await waitFor(() => expect(document.querySelector(".eb-sp-stage-score")).not.toBeNull());
     expect(screen.queryByTestId("project-marks-withheld")).toBeNull();
     expect(document.querySelector(".eb-sp-stage-score")?.textContent).toContain("96");
+  });
+});
+
+// The class feed: a project completed before the form was handed in is recorded without the rank — a neutral check, never a
+// rank picture; a completion with its rank keeps the rank artwork.
+const post = (project: FeedPost["project"]): FeedPost => ({ postId: "pc", eventType: "project_complete", studentDisplayName: "أحمد", assignmentTitle: "", createdAt: "2026-12-18T00:00:00.000Z", isOwnPost: false, reactionCounts: { heart: 0, clap: 0, cheer: 0, fire: 0 }, myReaction: null, teacherReaction: null, teacherNote: "", project } as FeedPost);
+const feedProps = { error: "", shareOn: true, shareSaving: false, now: Date.parse("2026-12-19T00:00:00.000Z"), onToggleShare: () => {}, onReact: () => {} };
+describe("the class feed's project completion without a rank", () => {
+  it("no rank → a neutral check and no rank artwork", () => {
+    render(<AchievementFeed posts={[post({ projectCode: "P1", title: "مشروع الشبكة", tier: null, level: 0, projectStrength: 0 })]} {...feedProps} />);
+    expect(screen.getByTestId("feed-complete-no-rank")).toBeTruthy();
+    expect(document.querySelector(".eb-sp-feed-rank-art")).toBeNull();
+  });
+  it("with its rank → the rank artwork as before", () => {
+    render(<AchievementFeed posts={[post({ projectCode: "P1", title: "مشروع الشبكة", tier: "legendary", level: 6, projectStrength: 600 })]} {...feedProps} />);
+    expect(screen.queryByTestId("feed-complete-no-rank")).toBeNull();
+    expect(document.querySelector(".eb-sp-feed-rank-art")).not.toBeNull();
   });
 });

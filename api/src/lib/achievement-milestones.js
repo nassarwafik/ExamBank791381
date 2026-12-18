@@ -11,10 +11,15 @@
 //                      and stored events stay readable; the legacy tier never decides the milestone.
 //   project_rank_up  : ONE project's Strength (/600) tier rose in a real progress mutation (before vs after docs).
 //   project_complete : the first not-complete → complete transition of a project.
+// Owner decision (2026-12-18) — a project's rank is a mark (project-tracker/marks-release.js): while the student has not handed in
+// the project's exam form, no project_rank_up is recorded, and a project_complete is recorded WITHOUT the rank (tier, level,
+// projectStrength). A form that cannot be read counts as not handed in (fail closed). Read only when an event is due.
 // A jump over several tiers records ONE event for the final tier; a decrease (reset / correction) records nothing.
 const { downloadJsonOrNull, uploadJson } = require("./platform-storage");
 const { recordAchievementEvent } = require("./achievement-feed");
 const perf = require("./project-tracker/performance");
+const { studentFormSummary } = require("./project-tracker/exam-form-service");
+const { marksReleased } = require("./project-tracker/marks-release");
 
 const RECOGNITION_PREFIX = "platform/recognition/";
 const recognitionDocName = studentId => RECOGNITION_PREFIX + String(studentId) + ".json";
@@ -58,7 +63,7 @@ async function recordGlobalRankMilestone(container, { student, classId, strength
 }
 
 /** Project milestones from a real mutation: [ "rank" | "complete" ] events created now. Best-effort. */
-async function recordProjectMilestones(container, { classId, student, projectCode, projectTitle, workDef, before, after, now }) {
+async function recordProjectMilestones(container, { classId, student, projectCode, projectTitle, workDef, before, after, now }, deps = {}) {
   const created = [];
   try {
     const studentId = String(student && student.studentId || student && student.userId || "");
@@ -66,17 +71,22 @@ async function recordProjectMilestones(container, { classId, student, projectCod
     const b = perf.buildProjectPerformanceSummary(workDef, before || null, now);
     const a = perf.buildProjectPerformanceSummary(workDef, after || null, now);
     const base = { classId, studentId, studentDisplayName: student.displayName, shareWithClass: student.shareAchievements !== false, now };
-    if (tierIndex(perf.RANK_ORDER, a.tier) > tierIndex(perf.RANK_ORDER, b.tier)) {
+    const rankUp = tierIndex(perf.RANK_ORDER, a.tier) > tierIndex(perf.RANK_ORDER, b.tier);
+    const complete = !b.complete && a.complete;
+    if (!rankUp && !complete) return created;
+    const summary = deps.studentFormSummary || studentFormSummary;
+    const released = marksReleased(await summary(container, String(projectCode), classId, studentId).then(s => ({ summary: s }), () => ({ summary: null, unreadable: true })));
+    if (rankUp && released) {
       const ok = await recordAchievementEvent(container, {
         ...base, eventType: "project_rank_up", postId: "project_" + projectCode + "_rank_" + a.tier + "_" + studentId,
         project: { projectCode: String(projectCode), title: String(projectTitle || ""), tier: a.tier, level: a.level, projectStrength: a.projectStrength }
       });
       if (ok) created.push("rank");
     }
-    if (!b.complete && a.complete) {
+    if (complete) {
       const ok = await recordAchievementEvent(container, {
         ...base, eventType: "project_complete", postId: "project_" + projectCode + "_complete_" + studentId,
-        project: { projectCode: String(projectCode), title: String(projectTitle || ""), tier: a.tier, level: a.level, projectStrength: a.projectStrength }
+        project: { projectCode: String(projectCode), title: String(projectTitle || ""), ...(released ? { tier: a.tier, level: a.level, projectStrength: a.projectStrength } : {}) }
       });
       if (ok) created.push("complete");
     }

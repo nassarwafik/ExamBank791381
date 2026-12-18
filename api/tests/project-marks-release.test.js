@@ -1,9 +1,11 @@
 import { describe, it, expect } from "vitest";
 import { handler as studentTracker } from "../src/functions/student-project-tracker.js";
 import { handler as tracker } from "../src/functions/project-tracker.js";
-import { getStorageNamespace } from "../src/lib/project-tracker/registry.js";
+import { getStorageNamespace, getProjectDefinition } from "../src/lib/project-tracker/registry.js";
 import { marksReleased, withholdMarks } from "../src/lib/project-tracker/marks-release.js";
 import { createMemoryContainer } from "./fixtures/memory-container.js";
+import { FEED_PREFIX, publicPost } from "../src/lib/achievement-feed.js";
+import { recordProjectMilestones } from "../src/lib/achievement-milestones.js";
 
 // Owner decision (2026-12-18) — a project's marks reach the student only once they hand in the project's exam form. Until then
 // the student tracker response carries no grade, rank, evaluation or stage score (the server withholds them: hiding them in the
@@ -130,5 +132,58 @@ describe("marks-release (pure)", () => {
     expect(out).toMatchObject({ performance: null, evaluation: null, marksWithheld: true, progress: { A: { status: "approved", note: "n" } } });
     expect("score" in out.progress.A).toBe(false);
     expect(input.progress.A.score).toBe(9);
+  });
+});
+
+// The class feed — a project rank is a mark: before the form is handed in, no project_rank_up is posted, and the one-time
+// project_complete is posted without the rank. Milestones run for real here (not stubbed).
+function feedSetup() {
+  const ctx = createMemoryContainer({ "platform/classes/c1.json": room("c1", ["794589"]), "platform/users/s1.json": user("s1", "c1") });
+  const deps = { container: ctx.container, getContainer: () => ctx.container, recordAuditEvent: async () => {}, requireBuilderAuth: () => ({ ok: true, user: { sub: "teacher-1" } }) };
+  const teacher = body => tracker({ method: "POST", url: "https://x/api/project-tracker", json: async () => ({ projectCode: "794589", classId: "c1", ...body }) }, deps);
+  const stages = getProjectDefinitionStages();
+  const finishAll = async () => { for (const stageId of stages) expect((await teacher({ action: "progress.update", studentId: "s1", stageId, status: "approved", score: 100 })).status).toBe(200); };
+  const posts = () => ctx.names(FEED_PREFIX).map(n => ctx.getJson(n));
+  const handIn = status => ctx.setJson(getStorageNamespace("794589").examFormAnswersName("c1", "s1"), { schemaVersion: 1, projectCode: "794589", classId: "c1", studentId: "s1", status, revision: 2, answers: {} });
+  return { ctx, teacher, finishAll, posts, handIn };
+}
+function getProjectDefinitionStages() { return getProjectDefinition("794589").stages.filter(s => s.active !== false && s.required).map(s => s.stageId); }
+
+describe("the class feed's project rank waits for the exam form too", () => {
+  it("no form opened: rank-ups and the completion with its rank, as before", async () => {
+    const t = feedSetup();
+    await t.finishAll();
+    expect(t.posts().some(p => p.eventType === "project_rank_up")).toBe(true);
+    expect(t.posts().find(p => p.eventType === "project_complete").project).toMatchObject({ tier: "legendary", projectStrength: 600 });
+  });
+
+  it("form opened, not handed in: no rank-up; the completion is posted without the rank", async () => {
+    const t = feedSetup();
+    expect((await t.teacher({ action: "examForm.open" })).status).toBe(200);
+    await t.finishAll();
+    expect(t.posts().some(p => p.eventType === "project_rank_up")).toBe(false);
+    const done = t.posts().find(p => p.eventType === "project_complete");
+    expect(done.project).toEqual({ projectCode: "794589", title: expect.any(String) });
+    expect(publicPost(done).project).toMatchObject({ tier: null, level: 0, projectStrength: 0 });
+  });
+
+  it("handed in: rank-ups and the completion with its rank", async () => {
+    const t = feedSetup();
+    await t.teacher({ action: "examForm.open" });
+    t.handIn("submitted");
+    await t.finishAll();
+    expect(t.posts().some(p => p.eventType === "project_rank_up")).toBe(true);
+    expect(t.posts().find(p => p.eventType === "project_complete").project).toMatchObject({ tier: "legendary" });
+  });
+
+  it("a form that cannot be read: no rank-up, the completion without the rank (fail closed)", async () => {
+    const t = feedSetup();
+    const def = getProjectDefinition("794589");
+    const workDef = { ...def, stages: def.stages };
+    const after = { stages: Object.fromEntries(getProjectDefinitionStages().map(id => [id, { status: "approved", score: 100 }])) };
+    const created = await recordProjectMilestones(t.ctx.container, { classId: "c1", student: { userId: "s1", displayName: "طالب s1" }, projectCode: "794589", projectTitle: "x", workDef, before: null, after, now: NOW },
+      { studentFormSummary: async () => { throw new Error("storage down"); } });
+    expect(created).toEqual(["complete"]);
+    expect(t.posts().find(p => p.eventType === "project_complete").project.tier).toBeUndefined();
   });
 });

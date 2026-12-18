@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { REACTIONS, eventTypeOf, feedEventParts, type FeedPost, type ReactionId } from "../achievements";
-import { IconMedal } from "../icons";
+import { IconCheck, IconMedal } from "../icons";
 import { MEDAL_LABELS } from "../medals";
 import { RANK_LABELS, type RankTier } from "../studentRank";
 import { RANK_VISUALS } from "../studentRankVisuals";
@@ -41,6 +41,9 @@ function EventIcon({ post }: { post: FeedPost }) {
   if (type === "global_rank_up" && Number.isInteger(stageNumber) && stageNumber >= 1) {
     return <img className="eb-sp-feed-rank-art is-global_rank_up is-stage" {...visualImgProps(stageVisual(stageNumber).images, 40)} alt="" aria-hidden="true" width={40} height={40} loading="lazy" decoding="async" />;
   }
+  // Owner decision 2026-12-18 — a project completed before its exam form was handed in is recorded without the project rank
+  // (a rank is a mark): a neutral check, never the lowest rank's picture.
+  if (type === "project_complete" && !post.project?.tier) return <span className="eb-sp-medal-icon" aria-hidden="true" data-testid="feed-complete-no-rank"><IconCheck size={26} /></span>;
   const tier = (type === "global_rank_up" ? post.rank?.tier : post.project?.tier) || "beginner";
   const v = RANK_VISUALS[tier as RankTier] || RANK_VISUALS.beginner;
   return <img className={"eb-sp-feed-rank-art is-" + type} {...visualImgProps(v.images, 40)} alt="" aria-hidden="true" width={40} height={40} loading="lazy" decoding="async" />;
