@@ -1,0 +1,357 @@
+/* PC7–PC8 — «التقييم الجماعي» and «إعداد المراحل» of every project in the projects' toned card design (owner request 2026-12-18).
+   The project's tone comes from projectLook.ts (networks blue, web rose, databases amber; any other project the primary colour),
+   so the same sheet dresses every project.
+   PC7 «التقييم الجماعي»: a toned head with a round cover; the view switches are pills whose counts are small pills (the brackets
+        stay in the text, hidden from sight); the stage picker is one soft panel with where the chosen stage stands across the
+        class (a meter and four status chips, read only); the action bar is a toned card whose counter fills once something is
+        selected; every row is a card with an initials avatar and a start edge in its stage status's colour; a selected row
+        takes the project's tone; every waiting group is a card with an avatar (by student) or a stage tag (by stage).
+   PC8 «إعداد المراحل»: the same head; the tool bar stays in view while the list scrolls and says when changes are unsaved;
+        every group is a card with a toned head, its count and its weight (the active stages' weights together); every stage is
+        a row card with its code as a tag, a start edge (required: the project's tone, optional: grey), «إلزامية» and «مفعّلة»
+        as pill toggles; a switched-off stage is dashed and faded; the danger zone has a warning cover.
+   Presentation only: requests, bodies, selection rules, confirmations and texts of every control are unchanged. Scope:
+   `.eb-pc-bulk`, `.eb-pc-settings`. Design tokens only, logical sides only, light and dark; reduced motion, forced colours. */
+
+/* ---------- Tone ---------- */
+.eb-pc-bulk, .eb-pc-settings {
+  --pc-tone: var(--eb-primary); --pc-ink: var(--eb-primary-strong); --pc-soft: var(--eb-primary-050);
+  --pc-line: color-mix(in srgb, var(--pc-tone) 30%, transparent);
+}
+.eb-pc-bulk[data-tone="blue"],  .eb-pc-settings[data-tone="blue"]  { --pc-tone: var(--eb-book-blue);  --pc-ink: var(--eb-book-blue-ink);  --pc-soft: var(--eb-book-blue-soft); }
+.eb-pc-bulk[data-tone="rose"],  .eb-pc-settings[data-tone="rose"]  { --pc-tone: var(--eb-book-rose);  --pc-ink: var(--eb-book-rose-ink);  --pc-soft: var(--eb-book-rose-soft); }
+.eb-pc-bulk[data-tone="amber"], .eb-pc-settings[data-tone="amber"] { --pc-tone: var(--eb-book-amber); --pc-ink: var(--eb-book-amber-ink); --pc-soft: var(--eb-book-amber-soft); }
+.eb-pc-bulk.eb-bulk-review, .eb-pc-settings.eb-stage-settings { gap: var(--eb-space-4); }
+
+/* ---------- The head: a toned band with a round cover ---------- */
+.eb-pc-bulk .eb-pc-section-head, .eb-pc-settings .eb-pc-section-head {
+  display: flex; align-items: center; gap: var(--eb-space-4);
+  padding: var(--eb-space-4) var(--eb-space-5);
+  border: 1px solid var(--pc-line); border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+  background:
+    radial-gradient(circle at 4% 150%, color-mix(in srgb, var(--pc-tone) 14%, transparent) 0 70px, transparent 71px),
+    radial-gradient(color-mix(in srgb, var(--pc-tone) 18%, transparent) 1.2px, transparent 1.7px) 0 0 / 14px 14px,
+    linear-gradient(110deg, var(--pc-soft), color-mix(in srgb, var(--pc-soft) 30%, var(--eb-surface)) 65%);
+}
+.eb-pc-bulk .eb-pc-section-cover, .eb-pc-settings .eb-pc-section-cover {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  inline-size: 52px; block-size: 52px; border-radius: 50%;
+  color: var(--pc-ink); background: radial-gradient(circle at 32% 28%, var(--eb-surface) 0, var(--pc-soft) 78%);
+  border: 2px solid var(--pc-line);
+  box-shadow: 0 0 0 4px var(--eb-surface), 0 10px 20px -12px color-mix(in srgb, var(--pc-tone) 80%, transparent);
+}
+.eb-pc-bulk .eb-pc-section-text, .eb-pc-settings .eb-pc-section-text { display: flex; flex-direction: column; gap: var(--eb-space-1); min-width: 0; }
+.eb-pc-bulk .eb-pc-section-text > h2, .eb-pc-settings .eb-pc-section-text > h2 { margin: 0; color: var(--pc-ink); }
+.eb-pc-bulk .eb-pc-section-text > p, .eb-pc-settings .eb-pc-section-text > p { margin: 0; font-size: var(--eb-fs-13); line-height: 1.7; }
+
+/* ---------- Pill switches and chips (view, track, grouping) ---------- */
+.eb-project-workspace .eb-pc-bulk .eb-segmented,
+.eb-project-workspace .eb-pc-settings .eb-segmented {
+  display: inline-flex; flex-wrap: wrap; gap: var(--eb-space-1); padding: var(--eb-space-1);
+  background: var(--eb-surface-2); border: 1px solid var(--eb-line); border-radius: var(--eb-pill); overflow: visible;
+}
+.eb-project-workspace .eb-pc-bulk .eb-segmented > button,
+.eb-project-workspace .eb-pc-settings .eb-segmented > button {
+  display: inline-flex; align-items: center; gap: var(--eb-space-2);
+  border: 0; border-radius: var(--eb-pill); padding-inline: var(--eb-space-4);
+  background: transparent; color: var(--eb-text-secondary); font-weight: var(--eb-fw-semibold);
+}
+.eb-project-workspace .eb-pc-bulk .eb-segmented > button:hover,
+.eb-project-workspace .eb-pc-settings .eb-segmented > button:hover { background: var(--eb-surface); color: var(--eb-text-heading); }
+.eb-project-workspace .eb-pc-bulk .eb-segmented > button[aria-pressed="true"],
+.eb-project-workspace .eb-pc-settings .eb-segmented > button[aria-pressed="true"] {
+  background: var(--eb-surface); color: var(--pc-ink); font-weight: var(--eb-fw-bold);
+  box-shadow: inset 0 0 0 1px var(--pc-line), var(--eb-sh-xs);
+}
+.eb-project-workspace .eb-pc-bulk .eb-segmented > button:focus-visible,
+.eb-project-workspace .eb-pc-settings .eb-segmented > button:focus-visible { outline: var(--eb-focus-ring); outline-offset: var(--eb-focus-offset); }
+.eb-project-workspace .eb-pc-bulk .eb-chip-button {
+  display: inline-flex; align-items: center; gap: var(--eb-space-2);
+  border: 1px solid var(--eb-line); border-radius: var(--eb-pill); padding-inline: var(--eb-space-3);
+  background: var(--eb-surface); color: var(--eb-text-heading);
+}
+.eb-project-workspace .eb-pc-bulk .eb-chip-button:hover { background: var(--eb-surface-2); border-color: var(--eb-line-2); }
+.eb-project-workspace .eb-pc-bulk .eb-chip-button[aria-pressed="true"] { background: var(--pc-soft); border-color: var(--pc-line); color: var(--pc-ink); font-weight: var(--eb-fw-bold); }
+
+/* A count as a small pill: toned when something waits, quiet at zero. Its text «(n)» stays for reading and copying; only the
+   number is drawn, with an empty alternative text so a screen reader does not read it twice. */
+.eb-pc-bulk .eb-pc-count {
+  display: inline-flex; align-items: center; justify-content: center; min-inline-size: 22px; block-size: 22px; padding-inline: 6px;
+  border-radius: var(--eb-pill); background: var(--pc-soft); color: var(--pc-ink);
+  font-size: 0; font-weight: var(--eb-fw-bold); font-variant-numeric: tabular-nums;
+}
+.eb-pc-bulk .eb-pc-count::before { content: attr(data-n); content: attr(data-n) / ""; font-size: var(--eb-fs-12); line-height: 1; }
+.eb-pc-bulk .eb-pc-count[data-zero] { background: var(--eb-surface); color: var(--eb-muted); box-shadow: inset 0 0 0 1px var(--eb-line); }
+.eb-pc-bulk [aria-pressed="true"] > .eb-pc-count:not([data-zero]) { background: var(--pc-ink); color: var(--eb-surface); }
+
+/* ================= PC7 — «التقييم الجماعي» ================= */
+/* The stage picker: one soft panel; where the chosen stage stands takes the full row under it. */
+.eb-pc-bulk .eb-bulk-stage-picker {
+  gap: var(--eb-space-3) var(--eb-space-4); padding: var(--eb-space-4);
+  background: var(--eb-surface); border: 1px solid var(--eb-line); border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+}
+.eb-pc-bulk .eb-bulk-stage-picker .eb-field-inline { flex: 1 1 320px; min-width: 0; }
+.eb-pc-bulk .eb-bulk-stage-picker select { flex: 1 1 auto; max-width: none; min-width: 0; min-block-size: 40px; border-radius: var(--eb-r-lg); }
+.eb-pc-bulk .eb-pc-stage-summary {
+  flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: var(--eb-space-2) var(--eb-space-4);
+  padding-block-start: var(--eb-space-3); border-block-start: 1px dashed var(--eb-line);
+}
+.eb-pc-bulk .eb-pc-stage-summary-text { margin: 0; color: var(--eb-text-secondary); font-size: var(--eb-fs-13); }
+.eb-pc-bulk .eb-pc-stage-summary-text strong { color: var(--eb-success-tx); font-size: var(--eb-fs-15); font-variant-numeric: tabular-nums; }
+.eb-pc-bulk .eb-pc-stage-meter {
+  flex: 1 1 140px; max-inline-size: 260px; block-size: 8px; overflow: hidden;
+  background: var(--eb-surface-2); border-radius: var(--eb-pill); box-shadow: inset 0 0 0 1px var(--eb-line);
+}
+.eb-pc-bulk .eb-pc-stage-meter > span { display: block; block-size: 100%; background: var(--eb-success); border-radius: var(--eb-pill); }
+.eb-pc-bulk .eb-pc-stage-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--eb-space-1); margin-inline-start: auto; }
+.eb-pc-bulk .eb-pc-stage-chips > li {
+  display: inline-flex; align-items: center; gap: var(--eb-space-1); min-block-size: 26px; padding-inline: var(--eb-space-2);
+  border-radius: var(--eb-pill); background: var(--eb-surface-2); color: var(--eb-text-heading); font-size: var(--eb-fs-12);
+}
+.eb-pc-bulk .eb-pc-stage-chips > li::before { content: ""; inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--eb-line-2); }
+.eb-pc-bulk .eb-pc-stage-chips > li strong { font-variant-numeric: tabular-nums; }
+.eb-pc-bulk .eb-pc-stage-chips > [data-status="approved"] { background: var(--eb-success-bg); color: var(--eb-success-tx); }
+.eb-pc-bulk .eb-pc-stage-chips > [data-status="approved"]::before { background: var(--eb-success); }
+.eb-pc-bulk .eb-pc-stage-chips > [data-status="ready_for_review"] { background: var(--eb-info-bg); color: var(--eb-info-tx); }
+.eb-pc-bulk .eb-pc-stage-chips > [data-status="ready_for_review"]::before { background: var(--eb-info); }
+.eb-pc-bulk .eb-pc-stage-chips > [data-status="in_progress"] { background: var(--eb-warn-bg); color: var(--eb-warn-tx); }
+.eb-pc-bulk .eb-pc-stage-chips > [data-status="in_progress"]::before { background: var(--eb-warn); }
+.eb-pc-bulk .eb-pc-stage-chips > [data-zero] { background: transparent; color: var(--eb-muted); box-shadow: inset 0 0 0 1px var(--eb-line); }
+
+/* The action bar: a toned card; its counter fills once something is selected. */
+.eb-pc-bulk .eb-bulk-bar.eb-bulk-review-bar {
+  gap: var(--eb-space-3) var(--eb-space-4); padding: var(--eb-space-3) var(--eb-space-4);
+  background: color-mix(in srgb, var(--pc-soft) 55%, var(--eb-surface));
+  border: 1px solid var(--pc-line); border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-sm);
+  transition: border-color var(--eb-dur) var(--eb-ease), box-shadow var(--eb-dur) var(--eb-ease);
+}
+.eb-pc-bulk .eb-bulk-review-bar[data-selected] { border-color: var(--pc-tone); box-shadow: var(--eb-sh-md); }
+.eb-pc-bulk .eb-bulk-review-bar .eb-bulk-summary {
+  min-block-size: 34px; padding-inline: var(--eb-space-3); border-radius: var(--eb-pill);
+  background: var(--eb-surface); color: var(--pc-ink); box-shadow: inset 0 0 0 1px var(--pc-line);
+  font-weight: var(--eb-fw-bold); font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.eb-pc-bulk .eb-bulk-review-bar[data-selected] .eb-bulk-summary { background: var(--pc-ink); color: var(--eb-surface); box-shadow: none; }
+.eb-pc-bulk .eb-bulk-review-bar .eb-bulk-group { border-inline-end-color: var(--pc-line); }
+.eb-pc-bulk .eb-bulk-review-bar .eb-button,
+.eb-pc-bulk .eb-review-group-head .eb-button { border-radius: var(--eb-pill); padding-inline: var(--eb-space-3); }
+.eb-pc-bulk .eb-bulk-review-bar .eb-button:not(.is-primary) { background: var(--eb-surface); }
+.eb-pc-bulk .eb-bulk-review-bar .eb-button.is-primary,
+.eb-pc-bulk .eb-review-group-head .eb-button {
+  display: inline-flex; align-items: center; gap: var(--eb-space-1);
+}
+.eb-pc-bulk .eb-bulk-review-bar .eb-button.is-primary { background: var(--pc-ink); border-color: var(--pc-ink); color: var(--eb-surface); }
+.eb-pc-bulk .eb-bulk-review-bar .eb-button.is-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--pc-ink) 82%, var(--eb-text-heading)); border-color: color-mix(in srgb, var(--pc-ink) 82%, var(--eb-text-heading));
+}
+.eb-pc-bulk .eb-bulk-review-bar .eb-bulk-score input { border-radius: var(--eb-pill); text-align: center; background: var(--eb-surface); }
+
+/* Every row is a card: an initials avatar, a start edge in its stage status's colour, a lift on hover; selected takes the tone. */
+.eb-pc-bulk .eb-bulk-list { gap: var(--eb-space-2); }
+.eb-pc-bulk .eb-bulk-row {
+  --pc-row: var(--eb-line-2);
+  gap: var(--eb-space-2) var(--eb-space-3); min-block-size: 56px; padding: var(--eb-space-2) var(--eb-space-4);
+  background: var(--eb-surface); border: 1px solid var(--eb-line); border-inline-start: 4px solid var(--pc-row);
+  border-radius: var(--eb-r-lg); box-shadow: var(--eb-sh-xs);
+  transition: transform var(--eb-dur) var(--eb-ease), box-shadow var(--eb-dur) var(--eb-ease), border-color var(--eb-dur) var(--eb-ease), background-color var(--eb-dur) var(--eb-ease);
+}
+.eb-pc-bulk .eb-bulk-row[data-status="approved"] { --pc-row: var(--eb-success); }
+.eb-pc-bulk .eb-bulk-row[data-status="ready_for_review"] { --pc-row: var(--eb-info); }
+.eb-pc-bulk .eb-bulk-row[data-status="in_progress"] { --pc-row: var(--eb-warn); }
+.eb-pc-bulk .eb-bulk-row:hover { border-color: var(--pc-line); border-inline-start-color: var(--pc-row); box-shadow: var(--eb-sh-md); transform: translateY(-1px); }
+.eb-pc-bulk .eb-bulk-row.is-selected {
+  background: linear-gradient(100deg, var(--pc-soft), color-mix(in srgb, var(--pc-soft) 30%, var(--eb-surface)) 70%);
+  border-color: var(--pc-tone); border-inline-start-color: var(--pc-row);
+}
+.eb-pc-bulk .eb-bulk-row:focus-within { border-color: var(--pc-tone); border-inline-start-color: var(--pc-row); }
+.eb-pc-bulk .eb-bulk-row-main { gap: var(--eb-space-3); }
+.eb-pc-bulk .eb-bulk-row-main input[type="checkbox"] { inline-size: 20px; block-size: 20px; accent-color: var(--pc-ink); }
+.eb-pc-bulk .eb-bulk-row-main strong { color: var(--eb-text-heading); font-size: var(--eb-fs-15); }
+.eb-pc-bulk .eb-bulk-row.is-selected .eb-bulk-row-main strong { color: var(--pc-ink); }
+.eb-pc-bulk .eb-pc-row-code { font-variant-numeric: tabular-nums; font-size: var(--eb-fs-13); }
+.eb-pc-bulk .eb-bulk-row-main .eb-stage-code,
+.eb-pc-bulk .eb-pc-stage-tag {
+  display: inline-flex; align-items: center; min-block-size: 24px; padding-inline: var(--eb-space-2);
+  background: var(--pc-soft); color: var(--pc-ink); border: 1px solid var(--pc-line); border-radius: var(--eb-pill);
+  font-size: var(--eb-fs-12); font-weight: var(--eb-fw-bold);
+}
+.eb-pc-bulk .eb-pc-row-avatar {
+  inline-size: 36px; block-size: 36px; font-size: var(--eb-fs-13);
+  background: var(--pc-soft); color: var(--pc-ink); border: 2px solid var(--pc-line);
+}
+.eb-pc-bulk .eb-bulk-row.is-selected .eb-pc-row-avatar { background: var(--pc-ink); color: var(--eb-surface); border-color: var(--pc-ink); }
+.eb-pc-bulk .eb-bulk-cell { flex-wrap: wrap; justify-content: flex-end; }
+.eb-pc-bulk .eb-pc-score {
+  display: inline-flex; align-items: center; min-block-size: 24px; padding-inline: var(--eb-space-2);
+  border-radius: var(--eb-pill); background: var(--eb-surface-2); color: var(--eb-text-heading);
+  font-weight: var(--eb-fw-semibold); font-variant-numeric: tabular-nums;
+}
+
+/* The waiting lists: every group is a card with an avatar (by student) or a stage tag (by stage). */
+.eb-pc-bulk .eb-review-list-controls {
+  margin-block: 0; padding: var(--eb-space-2) var(--eb-space-3);
+  background: var(--eb-surface); border: 1px solid var(--eb-line); border-radius: var(--eb-r-xl);
+}
+.eb-pc-bulk .eb-review-groups { gap: var(--eb-space-4); }
+.eb-pc-bulk .eb-review-group {
+  gap: var(--eb-space-3); padding: var(--eb-space-3) var(--eb-space-4) var(--eb-space-4);
+  background:
+    radial-gradient(color-mix(in srgb, var(--pc-tone) 10%, transparent) 1px, transparent 1.5px) 0 0 / 14px 14px,
+    linear-gradient(180deg, color-mix(in srgb, var(--pc-soft) 55%, var(--eb-surface)), var(--eb-surface) 90px);
+  border: 1px solid var(--eb-line); border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+}
+.eb-pc-bulk .eb-review-group-head { justify-content: flex-start; gap: var(--eb-space-3); }
+.eb-pc-bulk .eb-review-group-head > .eb-review-group-title { flex: 1 1 auto; min-width: 0; font-size: var(--eb-fs-15); }
+.eb-pc-bulk .eb-review-group-head > .eb-pc-row-avatar { inline-size: 40px; block-size: 40px; }
+.eb-pc-bulk .eb-review-group-count { font-weight: var(--eb-fw-semibold); }
+.eb-pc-bulk .eb-review-group-head .eb-button { background: var(--eb-surface); border-color: var(--pc-line); color: var(--pc-ink); }
+.eb-pc-bulk .eb-review-group-head .eb-button:hover:not(:disabled) { background: var(--pc-ink); border-color: var(--pc-ink); color: var(--eb-surface); }
+
+/* ================= PC8 — «إعداد المراحل» ================= */
+/* The tool bar stays in view while the list scrolls; it says when changes are unsaved. */
+.eb-project-workspace .eb-pc-settings .eb-stage-settings-bar {
+  position: sticky; inset-block-start: var(--eb-space-2); z-index: 2;
+  gap: var(--eb-space-3) var(--eb-space-4); padding: var(--eb-space-3) var(--eb-space-4);
+  border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-md);
+}
+.eb-pc-settings .eb-stage-settings-bar select,
+.eb-pc-settings .eb-stage-settings-bar input[type="search"] { min-block-size: 40px; border-radius: var(--eb-pill); padding-inline: var(--eb-space-3); }
+.eb-pc-settings .eb-pc-save { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--eb-space-2); margin-inline-start: auto; }
+.eb-pc-settings .eb-pc-save .eb-button.is-primary { border-radius: var(--eb-pill); padding-inline: var(--eb-space-5); }
+.eb-pc-settings .eb-pc-dirty {
+  display: inline-flex; align-items: center; gap: var(--eb-space-1); min-block-size: 28px; padding-inline: var(--eb-space-3);
+  border-radius: var(--eb-pill); background: var(--eb-warn-bg); color: var(--eb-warn-tx);
+  font-size: var(--eb-fs-12); font-weight: var(--eb-fw-bold);
+}
+.eb-pc-settings .eb-pc-dirty::before { content: ""; inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--eb-warn); }
+
+/* Every group is a card with a toned head. */
+.eb-project-workspace .eb-pc-settings .eb-stage-settings-group {
+  gap: 0; padding: 0; overflow: hidden;
+  border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+}
+.eb-pc-settings .eb-stage-settings-group > .eb-section-header {
+  flex-wrap: wrap; gap: var(--eb-space-2) var(--eb-space-3); margin: 0; padding: var(--eb-space-3) var(--eb-space-4);
+  border-block-end: 1px solid var(--pc-line);
+  background:
+    radial-gradient(color-mix(in srgb, var(--pc-tone) 16%, transparent) 1.2px, transparent 1.7px) 0 0 / 14px 14px,
+    linear-gradient(110deg, var(--pc-soft), color-mix(in srgb, var(--pc-soft) 25%, var(--eb-surface)) 70%);
+}
+.eb-pc-settings .eb-stage-settings-group > .eb-section-header .eb-section-title { display: inline-flex; align-items: center; gap: var(--eb-space-2); color: var(--eb-text-heading); }
+.eb-pc-settings .eb-stage-settings-group > .eb-section-header .eb-section-count { background: var(--pc-ink); color: var(--eb-surface); }
+.eb-pc-settings .eb-stage-settings-group > .eb-section-header .eb-section-actions { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--eb-space-2); }
+.eb-pc-settings .eb-stage-settings-group > .eb-section-header .eb-button {
+  display: inline-flex; align-items: center; gap: var(--eb-space-1);
+  border-radius: var(--eb-pill); padding-inline: var(--eb-space-3); background: var(--eb-surface); border-color: var(--pc-line); color: var(--pc-ink);
+}
+.eb-pc-settings .eb-stage-settings-group > .eb-section-header .eb-button:hover { background: var(--pc-ink); border-color: var(--pc-ink); color: var(--eb-surface); }
+.eb-pc-settings .eb-pc-weight-sum {
+  display: inline-flex; align-items: center; gap: var(--eb-space-1); min-block-size: 28px; padding-inline: var(--eb-space-3);
+  border-radius: var(--eb-pill); background: var(--eb-surface); color: var(--eb-text-secondary); box-shadow: inset 0 0 0 1px var(--eb-line);
+  font-size: var(--eb-fs-12); font-weight: var(--eb-fw-semibold);
+}
+.eb-pc-settings .eb-pc-weight-sum strong { color: var(--pc-ink); font-variant-numeric: tabular-nums; }
+.eb-pc-settings .eb-stage-settings-group > .eb-stage-form-list,
+.eb-pc-settings .eb-stage-settings-group > :not(.eb-section-header) { margin: var(--eb-space-3) var(--eb-space-4) var(--eb-space-4); }
+
+/* Every stage is a row card: its code as a tag, a start edge (required: the tone, optional: grey), pill toggles. */
+.eb-pc-settings .eb-stage-form-row {
+  gap: var(--eb-space-2) var(--eb-space-4); padding: var(--eb-space-3) var(--eb-space-4);
+  background: var(--eb-surface); border: 1px solid var(--eb-line); border-inline-start: 4px solid var(--eb-line-2);
+  border-radius: var(--eb-r-lg);
+  transition: border-color var(--eb-dur) var(--eb-ease), box-shadow var(--eb-dur) var(--eb-ease);
+}
+.eb-pc-settings .eb-stage-form-row[data-required] { border-inline-start-color: var(--pc-tone); }
+.eb-pc-settings .eb-stage-form-row:hover { border-color: var(--pc-line); border-inline-start-color: var(--pc-tone); box-shadow: var(--eb-sh-sm); }
+.eb-pc-settings .eb-stage-form-row:not([data-required]):hover { border-inline-start-color: var(--eb-line-2); }
+.eb-pc-settings .eb-stage-form-row:focus-within { border-color: var(--pc-tone); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pc-tone) 14%, transparent); }
+.eb-pc-settings .eb-stage-form-row .eb-stage-code {
+  display: inline-flex; align-items: center; justify-content: center; min-inline-size: 52px; min-block-size: 28px; padding-inline: var(--eb-space-2);
+  background: var(--pc-soft); color: var(--pc-ink); border: 1px solid var(--pc-line); border-radius: var(--eb-pill);
+  font-size: var(--eb-fs-12); font-weight: var(--eb-fw-bold);
+}
+.eb-pc-settings .eb-stage-form-title input { min-block-size: 42px; border-radius: var(--eb-r-lg); font-weight: var(--eb-fw-semibold); color: var(--eb-text-heading); }
+.eb-pc-settings .eb-stage-form-num input { min-block-size: 38px; border-radius: var(--eb-r-lg); text-align: center; font-variant-numeric: tabular-nums; }
+.eb-pc-settings :is(.eb-stage-form-title, .eb-stage-form-num) input:focus-visible { outline: 0; border-color: var(--pc-tone); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pc-tone) 20%, transparent); }
+.eb-pc-settings .eb-stage-form-check {
+  min-block-size: 36px; padding-inline: var(--eb-space-3); gap: var(--eb-space-2);
+  border: 1px solid var(--eb-line); border-radius: var(--eb-pill); background: var(--eb-surface-2); color: var(--eb-text-secondary); cursor: pointer;
+  transition: background-color var(--eb-dur) var(--eb-ease), border-color var(--eb-dur) var(--eb-ease), color var(--eb-dur) var(--eb-ease);
+}
+.eb-pc-settings .eb-stage-form-check:has(input:checked) { background: var(--pc-soft); border-color: var(--pc-line); color: var(--pc-ink); }
+.eb-pc-settings .eb-stage-form-check:has(input:focus-visible) { outline: var(--eb-focus-ring); outline-offset: var(--eb-focus-offset); }
+.eb-pc-settings .eb-stage-form-check input { accent-color: var(--pc-ink); }
+.eb-pc-settings .eb-stage-form-check:has(input:disabled) { cursor: default; }
+
+/* A switched-off stage: dashed and faded, still readable. */
+.eb-pc-settings .eb-stage-form-row.is-inactive {
+  opacity: 0.75; background: var(--eb-surface-2); border-style: dashed; border-inline-start-style: solid; border-inline-start-color: var(--eb-line-2);
+}
+.eb-pc-settings .eb-stage-form-row.is-inactive .eb-stage-code { background: var(--eb-surface); color: var(--eb-muted); border-color: var(--eb-line); }
+
+/* The danger zone: a warning cover beside its text. */
+.eb-pc-settings .eb-stage-danger-zone {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--eb-space-3) var(--eb-space-4);
+  padding: var(--eb-space-4) var(--eb-space-5); border-radius: var(--eb-r-xl);
+}
+.eb-pc-settings .eb-stage-danger-zone > .eb-section-header { margin: 0; }
+.eb-pc-settings .eb-stage-danger-zone > .eb-button { grid-column: 2; justify-self: start; border-radius: var(--eb-pill); padding-inline: var(--eb-space-5); }
+.eb-pc-settings .eb-pc-danger-cover {
+  display: inline-flex; align-items: center; justify-content: center; inline-size: 44px; block-size: 44px; border-radius: 50%;
+  background: var(--eb-surface); color: var(--eb-danger-tx); border: 2px solid color-mix(in srgb, var(--eb-danger) 40%, transparent);
+}
+
+/* ---------- Phone and touch ---------- */
+@media (max-width: 767px) {
+  .eb-pc-bulk .eb-pc-section-head, .eb-pc-settings .eb-pc-section-head { padding: var(--eb-space-3) var(--eb-space-4); gap: var(--eb-space-3); }
+  .eb-pc-bulk .eb-pc-section-cover, .eb-pc-settings .eb-pc-section-cover { inline-size: 44px; block-size: 44px; }
+  .eb-project-workspace .eb-pc-bulk .eb-segmented,
+  .eb-project-workspace .eb-pc-settings .eb-segmented { display: flex; border-radius: var(--eb-r-xl); }
+  .eb-project-workspace .eb-pc-bulk .eb-segmented > button,
+  .eb-project-workspace .eb-pc-settings .eb-segmented > button { flex: 1 1 40%; justify-content: center; }
+  .eb-pc-bulk .eb-pc-stage-chips { margin-inline-start: 0; }
+  .eb-pc-bulk .eb-pc-stage-meter { max-inline-size: none; }
+  .eb-pc-bulk .eb-bulk-row { padding-inline: var(--eb-space-3); }
+  .eb-project-workspace .eb-pc-settings .eb-stage-settings-bar { position: static; box-shadow: var(--eb-sh-xs); }
+  .eb-pc-settings .eb-pc-save { margin-inline-start: 0; inline-size: 100%; }
+  .eb-pc-settings .eb-pc-save .eb-button.is-primary { flex: 1 1 auto; }
+  .eb-pc-settings .eb-stage-settings-group > :not(.eb-section-header) { margin-inline: var(--eb-space-3); }
+  /* A stage on a phone: code and title on top, weight beside order, the two toggles side by side. */
+  .eb-pc-settings .eb-stage-form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
+  .eb-pc-settings .eb-stage-form-row > :is(.eb-stage-code, .eb-stage-form-title) { grid-column: 1 / -1; }
+  .eb-pc-settings .eb-stage-form-row .eb-stage-code { justify-self: start; }
+  .eb-pc-settings .eb-stage-form-check { justify-content: center; }
+  .eb-pc-settings .eb-stage-danger-zone { grid-template-columns: minmax(0, 1fr); }
+  .eb-pc-settings .eb-pc-danger-cover { display: none; }
+  .eb-pc-settings .eb-stage-danger-zone > .eb-button { grid-column: auto; }
+}
+@media (max-width: 767px), (pointer: coarse) {
+  .eb-project-workspace .eb-pc-bulk .eb-segmented > button,
+  .eb-project-workspace .eb-pc-settings .eb-segmented > button,
+  .eb-project-workspace .eb-pc-bulk .eb-chip-button,
+  .eb-pc-bulk .eb-bulk-review-bar .eb-button,
+  .eb-pc-bulk .eb-review-group-head .eb-button,
+  .eb-pc-settings .eb-stage-settings-group > .eb-section-header .eb-button,
+  .eb-pc-settings .eb-stage-form-check { min-block-size: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eb-pc-bulk .eb-bulk-row, .eb-pc-bulk .eb-bulk-bar.eb-bulk-review-bar,
+  .eb-pc-settings .eb-stage-form-row, .eb-pc-settings .eb-stage-form-check { transition: none; }
+  .eb-pc-bulk .eb-bulk-row:hover { transform: none; }
+}
+
+@media (forced-colors: active) {
+  .eb-pc-bulk .eb-pc-section-head, .eb-pc-settings .eb-pc-section-head,
+  .eb-pc-bulk .eb-pc-section-cover, .eb-pc-settings .eb-pc-section-cover,
+  .eb-pc-bulk .eb-bulk-row, .eb-pc-bulk .eb-review-group, .eb-pc-bulk .eb-pc-count, .eb-pc-bulk .eb-pc-stage-chips > li,
+  .eb-pc-settings .eb-stage-form-row, .eb-pc-settings .eb-stage-form-check, .eb-pc-settings .eb-pc-dirty, .eb-pc-settings .eb-pc-weight-sum { border: 1px solid CanvasText; }
+  .eb-pc-bulk .eb-pc-section-head, .eb-pc-settings .eb-pc-section-head,
+  .eb-pc-bulk .eb-review-group, .eb-pc-settings .eb-stage-settings-group > .eb-section-header { background: Canvas; }
+  .eb-pc-bulk .eb-bulk-row.is-selected { border: 3px double Highlight; }
+  .eb-pc-bulk .eb-pc-stage-meter > span { background: Highlight; }
+}
+
+@media print {
+  .eb-pc-bulk .eb-pc-section-cover, .eb-pc-settings .eb-pc-section-cover, .eb-pc-settings .eb-pc-danger-cover { display: none; }
+}
