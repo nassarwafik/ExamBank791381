@@ -52,12 +52,12 @@ type StudentProject = {
   /** Tadris+ P11-C — a student of several classes: the class that runs this project, and whether it is read-only there. */
   className?: string;
   readOnly?: boolean;
-  /** Owner decision 2026-12-18 — the server withheld every mark (grade, rank, evaluation, stage scores) until the student hands
+  /** Owner decision 2026-12-18 — the server withheld every mark (grade, rank, evaluation, stage scores, the teacher's stage notes) until the student hands
    *  in the project's exam form. The page only says why; the marks are not in the response at all. */
   marksWithheld?: boolean;
 };
 /** Shown where the marks would be while the server withholds them. */
-const MARKS_WITHHELD_TEXT = "تظهر علاماتك في هذا المشروع، وعلامة كل جزء صُحّح منه، بعد أن تسلّم استمارة امتحان المشروع.";
+const MARKS_WITHHELD_TEXT = "تظهر علاماتك في هذا المشروع، وعلامة كل جزء صُحّح منه وملاحظات معلمك عليه، بعد أن تسلّم استمارة امتحان المشروع.";
 type ProjectData = { ok: true; enrolled: boolean; className?: string; projects?: StudentProject[]; /** QA-16 — archived class: a read-only record */ readOnly?: boolean };
 
 /** The per-project ceiling of the GLOBAL Strength contribution (display only; the policy lives on the server). */
