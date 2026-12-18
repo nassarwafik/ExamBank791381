@@ -2595,6 +2595,46 @@
       "page": "project-bulk",
       "viewport": "all",
       "reason": "Projects PC7 (owner request 2026-12-18) — new capture of «التقييم الجماعي» → «حسب المرحلة» with the ready students selected: the stage picker is one soft panel with where the stage stands across the class (approved of all, a meter, four status chips); the action bar is a toned card whose counter fills once something is selected; every student is a row card with an initials avatar and a start edge in its stage status's colour, and a selected row takes the project's tone."
+    },
+    {
+      "page": "dashboard",
+      "viewport": "all",
+      "reason": "Dashboard DC2 (owner request 2026-12-18) — «لوحة المتابعة»'s long lists are shortened: «طلاب يحتاجون متابعة» and «متابعة الواجبات» show their first six rows with «عرض المزيد» / «عرض الكل» / «عرض أقل» (every row stays in the document, so print and CSV keep the whole list) and a pill filter (الكل / عاجل / متابعة; الكل / تنتظر المراجعة / لم يكتمل التسليم); student rows have an initials avatar and a start edge in their severity's colour, scores a small meter, counts toned pills; «أفضل تحسن» has medals for the first three; «آخر نشاط في صفوفك» is a toned card with a clock cover and count, its events a short timeline of row cards (avatar and start edge by the event's kind), five shown before «عرض المزيد». Texts, data, links and the CSV are unchanged."
+    },
+    {
+      "page": "appearance-compact",
+      "viewport": "all",
+      "reason": "The dashboard in the «compact» appearance: Dashboard DC2 (owner request 2026-12-18) — «لوحة المتابعة»'s long lists are shortened: «طلاب يحتاجون متابعة» and «متابعة الواجبات» show their first six rows with «عرض المزيد» / «عرض الكل» / «عرض أقل» (every row stays in the document, so print and CSV keep the whole list) and a pill filter (الكل / عاجل / متابعة; الكل / تنتظر المراجعة / لم يكتمل التسليم); student rows have an initials avatar and a start edge in their severity's colour, scores a small meter, counts toned pills; «أفضل تحسن» has medals for the first three; «آخر نشاط في صفوفك» is a toned card with a clock cover and count, its events a short timeline of row cards (avatar and start edge by the event's kind), five shown before «عرض المزيد». Texts, data, links and the CSV are unchanged."
+    },
+    {
+      "page": "appearance-forest",
+      "viewport": "all",
+      "reason": "The dashboard in the «forest» appearance: Dashboard DC2 (owner request 2026-12-18) — «لوحة المتابعة»'s long lists are shortened: «طلاب يحتاجون متابعة» and «متابعة الواجبات» show their first six rows with «عرض المزيد» / «عرض الكل» / «عرض أقل» (every row stays in the document, so print and CSV keep the whole list) and a pill filter (الكل / عاجل / متابعة; الكل / تنتظر المراجعة / لم يكتمل التسليم); student rows have an initials avatar and a start edge in their severity's colour, scores a small meter, counts toned pills; «أفضل تحسن» has medals for the first three; «آخر نشاط في صفوفك» is a toned card with a clock cover and count, its events a short timeline of row cards (avatar and start edge by the event's kind), five shown before «عرض المزيد». Texts, data, links and the CSV are unchanged."
+    },
+    {
+      "page": "appearance-ocean",
+      "viewport": "all",
+      "reason": "The dashboard in the «ocean» appearance: Dashboard DC2 (owner request 2026-12-18) — «لوحة المتابعة»'s long lists are shortened: «طلاب يحتاجون متابعة» and «متابعة الواجبات» show their first six rows with «عرض المزيد» / «عرض الكل» / «عرض أقل» (every row stays in the document, so print and CSV keep the whole list) and a pill filter (الكل / عاجل / متابعة; الكل / تنتظر المراجعة / لم يكتمل التسليم); student rows have an initials avatar and a start edge in their severity's colour, scores a small meter, counts toned pills; «أفضل تحسن» has medals for the first three; «آخر نشاط في صفوفك» is a toned card with a clock cover and count, its events a short timeline of row cards (avatar and start edge by the event's kind), five shown before «عرض المزيد». Texts, data, links and the CSV are unchanged."
+    },
+    {
+      "page": "appearance-sand",
+      "viewport": "all",
+      "reason": "The dashboard in the «sand» appearance: Dashboard DC2 (owner request 2026-12-18) — «لوحة المتابعة»'s long lists are shortened: «طلاب يحتاجون متابعة» and «متابعة الواجبات» show their first six rows with «عرض المزيد» / «عرض الكل» / «عرض أقل» (every row stays in the document, so print and CSV keep the whole list) and a pill filter (الكل / عاجل / متابعة; الكل / تنتظر المراجعة / لم يكتمل التسليم); student rows have an initials avatar and a start edge in their severity's colour, scores a small meter, counts toned pills; «أفضل تحسن» has medals for the first three; «آخر نشاط في صفوفك» is a toned card with a clock cover and count, its events a short timeline of row cards (avatar and start edge by the event's kind), five shown before «عرض المزيد». Texts, data, links and the CSV are unchanged."
+    },
+    {
+      "page": "project-dashboard",
+      "viewport": "all",
+      "reason": "Projects PD1 (owner request 2026-12-18) — «لوحة المشروع» of every project in the project's tone (projectLook): a toned, dotted head with a round cover and one line on what the page does; the figures are separate soft cards with a tinted corner and a round icon (still one button per tile, PC6); the exam form is a toned card with a round cover; the progress card has a toned top edge and the track averages are small cards. Figures, texts and targets are unchanged."
+    },
+    {
+      "page": "project-analytics",
+      "viewport": "all",
+      "reason": "Projects PS1 (owner request 2026-12-18) — «الإحصائيات» of every project in the project's tone: the head with a round cover around the unchanged live bar; the exam form's head is a soft strip and its figures soft cards; every chart card and the heat map are rounded cards with a tinted, dotted title strip; «تقدّم المراحل» is a divider with a round icon. Charts, data and the live refresh are unchanged."
+    },
+    {
+      "page": "reviews",
+      "viewport": "all",
+      "reason": "Reviews RV2 (owner request 2026-12-18) — «مراجعات النشر»: a toned, dotted head with a round cover around the unchanged heading and hint; each stage tab carries its stage's tone as a dot and the selected tab takes it; an empty stage is a soft card with the stage's round cover and a line on when tasks arrive. Tasks and decisions are unchanged."
     }
   ]
 }

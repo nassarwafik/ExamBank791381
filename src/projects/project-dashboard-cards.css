@@ -1,0 +1,163 @@
+/* PD1 / PS1 — «لوحة المشروع» and «الإحصائيات» of every project in the projects' toned card design (owner request 2026-12-18).
+   The tone comes from projectLook.ts (networks blue, web rose, databases amber; any other project the primary colour).
+   PD1 «لوحة المشروع»: a toned, dotted head with a round cover and one line on what the page does; the figures are separate soft
+        cards with a tinted corner and a round icon in their tone (each still ONE button stretched over its tile, PC6); the exam
+        form is a toned card with a round cover; the progress card has a toned head and thicker bars.
+   PS1 «الإحصائيات»: the same head around the live bar (its controls and texts unchanged); the form's head is a soft strip; its
+        figures are soft cards; every chart card and the heat map are rounded cards with a tinted, dotted title strip;
+        «تقدّم المراحل» is a divider with a round icon.
+   Presentation only: figures, texts, targets, requests and the live refresh are unchanged. Scope: `.eb-pc-dash`. Design tokens only,
+   logical sides only, light and dark; reduced motion, forced colours, print. */
+
+/* ---------- Tone ---------- */
+.eb-pc-dash {
+  --pc-tone: var(--eb-primary); --pc-ink: var(--eb-primary-strong); --pc-soft: var(--eb-primary-050);
+  --pc-line: color-mix(in srgb, var(--pc-tone) 30%, transparent);
+}
+.eb-pc-dash[data-tone="blue"]  { --pc-tone: var(--eb-book-blue);  --pc-ink: var(--eb-book-blue-ink);  --pc-soft: var(--eb-book-blue-soft); }
+.eb-pc-dash[data-tone="rose"]  { --pc-tone: var(--eb-book-rose);  --pc-ink: var(--eb-book-rose-ink);  --pc-soft: var(--eb-book-rose-soft); }
+.eb-pc-dash[data-tone="amber"] { --pc-tone: var(--eb-book-amber); --pc-ink: var(--eb-book-amber-ink); --pc-soft: var(--eb-book-amber-soft); }
+
+/* ---------- The head (both pages) ---------- */
+.eb-pc-dash .eb-pc-dash-head,
+.eb-pc-dash .eb-analytics-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: var(--eb-space-3) var(--eb-space-4);
+  padding: var(--eb-space-4) var(--eb-space-5);
+  border: 1px solid var(--pc-line); border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+  background:
+    radial-gradient(circle at 4% 150%, color-mix(in srgb, var(--pc-tone) 14%, transparent) 0 70px, transparent 71px),
+    radial-gradient(color-mix(in srgb, var(--pc-tone) 18%, transparent) 1.2px, transparent 1.7px) 0 0 / 14px 14px,
+    linear-gradient(110deg, var(--pc-soft), color-mix(in srgb, var(--pc-soft) 30%, var(--eb-surface)) 65%);
+}
+.eb-pc-dash .eb-pc-dash-cover {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  inline-size: 52px; block-size: 52px; border-radius: 50%;
+  color: var(--pc-ink); background: radial-gradient(circle at 32% 28%, var(--eb-surface) 0, var(--pc-soft) 78%);
+  border: 2px solid var(--pc-line);
+  box-shadow: 0 0 0 4px var(--eb-surface), 0 10px 20px -12px color-mix(in srgb, var(--pc-tone) 80%, transparent);
+}
+.eb-pc-dash .eb-pc-dash-head-text { display: flex; flex-direction: column; gap: var(--eb-space-1); min-inline-size: 0; }
+.eb-pc-dash .eb-pc-dash-head h2, .eb-pc-dash .eb-analytics-head h2 { margin: 0; color: var(--pc-ink); }
+.eb-pc-dash .eb-pc-dash-head-text > p { margin: 0; font-size: var(--eb-fs-13); color: var(--eb-text-secondary); line-height: 1.7; }
+.eb-pc-dash .eb-analytics-head .eb-live-bar { margin-inline-start: auto; }
+.eb-pc-dash .eb-analytics-head .eb-live-button { border-radius: var(--eb-pill); background: var(--eb-surface); }
+.eb-pc-dash .eb-analytics-head .eb-live-meta { font-size: var(--eb-fs-12); }
+.eb-project-analytics.eb-pc-dash.is-fullscreen .eb-analytics-head { border-radius: 0; border-inline: 0; border-block-start: 0; }
+.eb-project-analytics.eb-pc-dash.is-fullscreen .eb-pc-dash-cover { inline-size: 40px; block-size: 40px; }
+
+/* ---------- The figures: separate soft cards ---------- */
+.eb-pc-dash .eb-stat-grid.is-primary.eb-pc-stats,
+.eb-pc-dash .eb-form-stats-kpis {
+  gap: var(--eb-space-3); background: transparent; border: 0; border-radius: 0; overflow: visible;
+}
+.eb-pc-dash .eb-pc-stats .eb-stat-card,
+.eb-pc-dash .eb-form-stats-kpis .eb-stat-card {
+  padding: var(--eb-space-4) var(--eb-space-5);
+  border: 1px solid var(--eb-line); border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+  background:
+    radial-gradient(circle at 0 0, color-mix(in srgb, var(--eb-stat-accent) 14%, transparent) 0 64px, transparent 65px),
+    var(--eb-surface);
+  transition: transform var(--eb-dur) var(--eb-ease), box-shadow var(--eb-dur) var(--eb-ease), border-color var(--eb-dur) var(--eb-ease);
+}
+.eb-pc-dash .eb-pc-stats .eb-stat-card.tone-neutral { --eb-stat-accent: var(--pc-tone); --eb-stat-ink: var(--pc-ink); }
+.eb-pc-dash .eb-pc-stats .eb-stat-icon {
+  inline-size: 34px; block-size: 34px; border-radius: 50%;
+  background: color-mix(in srgb, var(--eb-stat-accent) 14%, var(--eb-surface)); color: var(--eb-stat-ink);
+  box-shadow: 0 0 0 3px var(--eb-surface), 0 6px 14px -8px var(--eb-stat-accent);
+}
+.eb-pc-dash .eb-pc-stats .eb-stat-icon svg { inline-size: 18px; block-size: 18px; }
+.eb-pc-dash .eb-pc-stats .eb-stat-card:has(.eb-pc-stat-go):hover,
+.eb-pc-dash .eb-pc-stats .eb-stat-card:has(.eb-pc-stat-go:focus-visible) {
+  border-color: color-mix(in srgb, var(--eb-stat-accent) 40%, transparent); box-shadow: var(--eb-sh-md); transform: translateY(-2px);
+  background:
+    radial-gradient(circle at 0 0, color-mix(in srgb, var(--eb-stat-accent) 18%, transparent) 0 64px, transparent 65px),
+    color-mix(in srgb, var(--eb-stat-accent) 5%, var(--eb-surface));
+}
+.eb-pc-dash .eb-pc-stat-go > svg { opacity: 1; }
+.eb-pc-dash .eb-pc-stats .eb-stat-card:has(.eb-pc-stat-go):hover .eb-pc-stat-go > svg,
+.eb-pc-dash .eb-pc-stat-go:focus-visible > svg { background: var(--eb-stat-ink); color: var(--eb-surface); }
+
+/* ---------- The exam form: a toned card with a round cover ---------- */
+.eb-pc-dash .eb-project-exam-form {
+  gap: var(--eb-space-3) var(--eb-space-4); margin-block-end: 0; padding: var(--eb-space-4) var(--eb-space-5);
+  border: 1px solid var(--pc-line); border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+  background:
+    radial-gradient(color-mix(in srgb, var(--pc-tone) 12%, transparent) 1px, transparent 1.5px) 0 0 / 14px 14px,
+    linear-gradient(100deg, color-mix(in srgb, var(--pc-soft) 80%, var(--eb-surface)), var(--eb-surface) 55%);
+}
+.eb-project-exam-form-cover {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  inline-size: 44px; block-size: 44px; border-radius: 50%;
+  color: var(--pc-ink, var(--eb-primary-strong));
+  background: radial-gradient(circle at 32% 28%, var(--eb-surface) 0, var(--pc-soft, var(--eb-primary-050)) 78%);
+  border: 2px solid var(--pc-line, var(--eb-line));
+  box-shadow: 0 0 0 3px var(--eb-surface);
+}
+.eb-pc-dash .eb-project-exam-form-title strong { color: var(--pc-ink); }
+.eb-pc-dash .eb-project-exam-form-actions .eb-button { border-radius: var(--eb-pill); }
+
+/* ---------- The progress card ---------- */
+.eb-project-workspace .eb-pc-dash .eb-project-progress-card {
+  gap: var(--eb-space-4); padding: var(--eb-space-5);
+  border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+  border-block-start: 4px solid var(--pc-tone);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--pc-soft) 55%, var(--eb-surface)), var(--eb-surface) 45%);
+}
+.eb-pc-dash .eb-project-progress-card .eb-progress-track { block-size: 12px; border-radius: var(--eb-pill); }
+.eb-pc-dash .eb-project-track-bars { gap: var(--eb-space-4); }
+.eb-pc-dash .eb-project-track-bars > * {
+  padding: var(--eb-space-3); border: 1px solid var(--eb-line); border-radius: var(--eb-r-lg); background: var(--eb-surface);
+}
+
+/* ---------- «الإحصائيات»: the form, the charts and the divider ---------- */
+.eb-pc-dash .eb-form-stats-head {
+  padding: var(--eb-space-3) var(--eb-space-4); border-radius: var(--eb-r-xl);
+  background: color-mix(in srgb, var(--pc-soft) 60%, var(--eb-surface)); border: 1px solid var(--pc-line);
+}
+.eb-pc-dash .eb-form-stats-head .eb-subheading { margin: 0; color: var(--pc-ink); }
+.eb-pc-dash .eb-form-stats-head > .eb-muted {
+  margin-inline-start: auto; padding: 2px var(--eb-space-3); border-radius: var(--eb-pill); background: var(--eb-surface);
+}
+.eb-pc-dash .eb-form-stats-kpis .eb-stat-value { font-size: var(--eb-fs-28); }
+
+.eb-pc-dash .eb-chart-card,
+.eb-project-workspace .eb-pc-dash .eb-heatmap-card {
+  overflow: hidden; border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+  transition: box-shadow var(--eb-dur) var(--eb-ease), border-color var(--eb-dur) var(--eb-ease);
+}
+.eb-pc-dash .eb-chart-card:hover { box-shadow: var(--eb-sh-md); border-color: var(--pc-line); }
+.eb-pc-dash .eb-chart-card-head {
+  margin: calc(var(--eb-space-4) * -1) calc(var(--eb-space-5) * -1) 0;
+  padding: var(--eb-space-4) var(--eb-space-5); border-block-end: 1px solid var(--eb-line);
+  background:
+    radial-gradient(color-mix(in srgb, var(--pc-tone) 16%, transparent) 1px, transparent 1.5px) 0 0 / 14px 14px,
+    linear-gradient(180deg, color-mix(in srgb, var(--pc-soft) 80%, var(--eb-surface)), var(--eb-surface));
+}
+.eb-pc-dash .eb-chart-card-title { color: var(--pc-ink); }
+.eb-pc-dash .eb-chart-card-foot .eb-button { border-radius: var(--eb-pill); }
+
+.eb-pc-dash .eb-pc-divider {
+  display: flex; align-items: center; gap: var(--eb-space-3); margin-block: var(--eb-space-2) 0; color: var(--pc-ink);
+}
+.eb-pc-dash .eb-pc-divider::after { content: ""; flex: 1 1 auto; block-size: 2px; border-radius: var(--eb-pill); background: var(--pc-line); }
+.eb-pc-divider-icon {
+  display: inline-flex; align-items: center; justify-content: center; inline-size: 32px; block-size: 32px; border-radius: 50%;
+  background: var(--pc-soft); border: 2px solid var(--pc-line); color: var(--pc-ink);
+}
+
+@media (max-width: 639px) {
+  .eb-pc-dash .eb-pc-dash-cover { inline-size: 42px; block-size: 42px; }
+  .eb-pc-dash .eb-analytics-head .eb-live-bar { margin-inline-start: 0; inline-size: 100%; }
+  .eb-pc-dash .eb-form-stats-head > .eb-muted { margin-inline-start: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eb-pc-dash .eb-pc-stats .eb-stat-card, .eb-pc-dash .eb-form-stats-kpis .eb-stat-card, .eb-pc-dash .eb-chart-card { transition: none; }
+  .eb-pc-dash .eb-pc-stats .eb-stat-card:has(.eb-pc-stat-go):hover,
+  .eb-pc-dash .eb-pc-stats .eb-stat-card:has(.eb-pc-stat-go:focus-visible) { transform: none; }
+}
+@media (forced-colors: active) {
+  .eb-pc-dash-cover, .eb-project-exam-form-cover, .eb-pc-divider-icon, .eb-pc-dash .eb-pc-stats .eb-stat-icon { border: 1px solid CanvasText; }
+}
+@media print {
+  .eb-pc-dash-cover, .eb-project-exam-form-cover, .eb-pc-divider-icon { display: none; }
+}
