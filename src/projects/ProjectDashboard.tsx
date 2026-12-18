@@ -4,7 +4,9 @@ import ProgressBar from "../ui/ProgressBar";
 import { toneForTrack } from "./teacherPresentation";
 import StatCard from "../ui/StatCard";
 import EmptyState from "../ui/EmptyState";
-import { IconCheck, IconChevronBack } from "../icons";
+import { IconCheck, IconChevronBack, IconDashboard, IconStudents, IconEye, IconLayers, IconFlag, IconUser } from "../icons";
+import { projectLook } from "./projectLook";
+import "./project-dashboard-cards.css";
 import type { ClassSummary, StudentFilter, TrackMeta } from "./types";
 import type { BulkMode } from "./ProjectBulkReview";
 import ProjectExamFormControl from "./ProjectExamFormControl";
@@ -73,16 +75,25 @@ export default function ProjectDashboard({ token, projectCode, classId, tracks, 
     ? <>{"بلا تحديث " + summary.staleDays + "+ أيام: "}<button type="button" className="eb-pc-stat-sub" aria-label={"بلا تحديث " + summary.staleDays + "+ أيام: " + summary.staleCount + " — " + STUDENTS} onClick={toStudents("stale")}>{summary.staleCount}</button></>
     : "بلا تحديث " + summary.staleDays + "+ أيام: " + summary.staleCount;
 
+  // PD1 (owner request 2026-12-18) — the project's toned head (projectLook: networks blue, web rose, databases amber, any other the
+  // primary colour), a round icon on every figure and toned cards below; the figures, texts and targets are unchanged.
+  const look = projectLook(projectCode);
   return (
-    <section className="eb-project-overview" aria-labelledby="eb-project-overview-title">
-      <h2 id="eb-project-overview-title" className="eb-subheading">لوحة المشروع</h2>
+    <section className="eb-project-overview eb-pc-dash" data-tone={look.tone} aria-labelledby="eb-project-overview-title">
+      <div className="eb-pc-dash-head">
+        <span className="eb-pc-dash-cover" aria-hidden="true"><IconDashboard size={22} /></span>
+        <div className="eb-pc-dash-head-text">
+          <h2 id="eb-project-overview-title" className="eb-subheading">لوحة المشروع</h2>
+          <p>تقدّم الصف في المشروع. اضغط أي رقم لفتح قائمته.</p>
+        </div>
+      </div>
       <div className="eb-stat-grid is-primary eb-project-stats eb-pc-stats">
-        <StatCard primary label="الطلاب" value={go(summary.studentCount, "الطلاب", STUDENTS, toStudents("all"))} />
-        <StatCard primary label="مكتملون" value={go(completed, "مكتملون", STUDENTS, toStudents("complete"))} tone="success" hint={withForm ? (formPending > 0 ? "بانتظار الاستمارة: " + formPending : "المراحل والاستمارة") : undefined} />
-        <StatCard primary label="ينتظرون الفحص" value={go(summary.studentsReadyForReview, "ينتظرون الفحص", STUDENTS, toStudents("ready"))} tone={summary.studentsReadyForReview > 0 ? "attention" : "neutral"} />
-        <StatCard primary label="مراحل جاهزة للفحص" value={go(summary.totalReadyStages, "مراحل جاهزة للفحص", readyTarget, openReady)} tone="info" hint={staleHint} />
-        {notStarted > 0 && <StatCard primary label="لم يبدأوا" value={go(notStarted, "لم يبدأوا", STUDENTS, toStudents("not_started"))} tone="attention" hint="لم يبدأ أي مرحلة بعد" />}
-        {selfStages > 0 && <StatCard primary label="حدّدها الطلاب" value={go(selfStages, "حدّدها الطلاب", selfTarget, openSelf)} tone="attention" hint={"من " + selfStudents + " طالب — بانتظار تأكيدك"} />}
+        <StatCard primary label="الطلاب" value={go(summary.studentCount, "الطلاب", STUDENTS, toStudents("all"))} icon={<IconStudents size={18} />} />
+        <StatCard primary label="مكتملون" value={go(completed, "مكتملون", STUDENTS, toStudents("complete"))} tone="success" hint={withForm ? (formPending > 0 ? "بانتظار الاستمارة: " + formPending : "المراحل والاستمارة") : undefined} icon={<IconCheck size={18} />} />
+        <StatCard primary label="ينتظرون الفحص" value={go(summary.studentsReadyForReview, "ينتظرون الفحص", STUDENTS, toStudents("ready"))} tone={summary.studentsReadyForReview > 0 ? "attention" : "neutral"} icon={<IconEye size={18} />} />
+        <StatCard primary label="مراحل جاهزة للفحص" value={go(summary.totalReadyStages, "مراحل جاهزة للفحص", readyTarget, openReady)} tone="info" hint={staleHint} icon={<IconLayers size={18} />} />
+        {notStarted > 0 && <StatCard primary label="لم يبدأوا" value={go(notStarted, "لم يبدأوا", STUDENTS, toStudents("not_started"))} tone="attention" hint="لم يبدأ أي مرحلة بعد" icon={<IconFlag size={18} />} />}
+        {selfStages > 0 && <StatCard primary label="حدّدها الطلاب" value={go(selfStages, "حدّدها الطلاب", selfTarget, openSelf)} tone="attention" hint={"من " + selfStudents + " طالب — بانتظار تأكيدك"} icon={<IconUser size={18} />} />}
       </div>
       {shortcuts && (
         <div className="eb-project-review-shortcuts" role="group" aria-label="ما ينتظرك">

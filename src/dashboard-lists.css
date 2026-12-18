@@ -1,0 +1,128 @@
+/* DC2 — «لوحة المتابعة»'s long lists in the toned card design (owner request 2026-12-18).
+   - «طلاب يحتاجون متابعة» and «متابعة الواجبات»: a pill filter on a soft tinted strip (the count is a small pill); the table shows
+     its first six rows and «عرض المزيد» (src/ui/useShowMore.tsx) — every row stays in the document, so print and CSV keep the
+     whole list; each student row has an initials avatar (drawn from `data-initials`, aria-hidden) and a start edge in its
+     severity's colour; a score has a small meter in its band's colour; zero counts are quiet, others are toned pills.
+   - «أفضل تحسن»: the first three are a gold, silver and bronze medal; the gain is a green pill.
+   Presentation only: texts, data, links and the CSV are unchanged. Scope: `.eb-dash`. Design tokens only, logical sides only,
+   light and dark; reduced motion, forced colours, print. */
+
+/* ---------- One list: the filter strip, the table card and the bar read as one card ----------
+   (the table card itself stays table-only, UX-R4; the strip and the bar sit on its top and bottom edges). */
+.eb-dash .eb-dc-list { display: flex; flex-direction: column; min-inline-size: 0; border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs); }
+.eb-dash .eb-dc-list > .eb-dc-list-card { overflow: hidden; border-radius: var(--eb-r-xl); }
+.eb-dash .eb-dc-list > .eb-dc-list-tools + .eb-dc-list-card { border-start-start-radius: 0; border-start-end-radius: 0; border-block-start: 0; }
+.eb-dash .eb-dc-list > .eb-dc-list-card:has(+ .eb-show-more) { border-end-start-radius: 0; border-end-end-radius: 0; }
+.eb-dash .eb-dc-list > .eb-show-more {
+  border: 1px solid var(--eb-line); border-block-start-style: dashed;
+  border-end-start-radius: var(--eb-r-xl); border-end-end-radius: var(--eb-r-xl);
+}
+.eb-dash .eb-dc-list-tools {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--eb-space-2);
+  padding: var(--eb-space-3) var(--eb-space-4);
+  border: 1px solid var(--eb-line); border-start-start-radius: var(--eb-r-xl); border-start-end-radius: var(--eb-r-xl);
+  background:
+    radial-gradient(color-mix(in srgb, var(--eb-primary) 14%, transparent) 1px, transparent 1.5px) 0 0 / 14px 14px,
+    linear-gradient(180deg, color-mix(in srgb, var(--eb-primary-050) 70%, var(--eb-surface)), var(--eb-surface));
+}
+.eb-dc-filter {
+  display: inline-flex; flex-wrap: wrap; gap: var(--eb-space-1); padding: var(--eb-space-1);
+  background: var(--eb-surface); border: 1px solid var(--eb-line); border-radius: var(--eb-pill);
+}
+.eb-dc-filter > button {
+  --f-tone: var(--eb-primary); --f-ink: var(--eb-primary-strong); --f-soft: var(--eb-primary-050);
+  display: inline-flex; align-items: center; gap: var(--eb-space-2); min-block-size: 32px;
+  padding-inline: var(--eb-space-3) var(--eb-space-2); border: 0; border-radius: var(--eb-pill);
+  background: transparent; color: var(--eb-text-secondary); font: inherit; font-size: var(--eb-fs-13);
+  font-weight: var(--eb-fw-semibold); cursor: pointer;
+  transition: background var(--eb-dur) var(--eb-ease), color var(--eb-dur) var(--eb-ease);
+}
+.eb-dc-filter > button[data-tone="danger"] { --f-tone: var(--eb-danger); --f-ink: var(--eb-danger-tx); --f-soft: var(--eb-danger-bg); }
+.eb-dc-filter > button[data-tone="attention"] { --f-tone: var(--eb-warn); --f-ink: var(--eb-warn-tx); --f-soft: var(--eb-warn-bg); }
+.eb-dc-filter > button:hover { background: var(--eb-surface-2); color: var(--eb-text-heading); }
+.eb-dc-filter > button[aria-pressed="true"] {
+  background: var(--f-soft); color: var(--f-ink); font-weight: var(--eb-fw-bold);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--f-tone) 30%, transparent);
+}
+.eb-dc-filter > button:focus-visible { outline: var(--eb-focus-ring); outline-offset: var(--eb-focus-offset); }
+.eb-dc-filter-count {
+  display: inline-flex; align-items: center; justify-content: center; min-inline-size: 22px; block-size: 22px; padding-inline: 6px;
+  border-radius: var(--eb-pill); background: var(--eb-surface-2); color: var(--eb-text-heading);
+  font-size: var(--eb-fs-12); font-variant-numeric: tabular-nums;
+}
+.eb-dc-filter > button[aria-pressed="true"] .eb-dc-filter-count { background: var(--f-ink); color: var(--eb-surface); }
+
+/* ---------- The rows ---------- */
+.eb-dash .eb-dc-table tbody tr.eb-dc-row { transition: background var(--eb-dur) var(--eb-ease); }
+.eb-dash .eb-dc-table tbody tr.eb-dc-row:hover { background: color-mix(in srgb, var(--eb-primary-050) 70%, var(--eb-surface)); }
+/* The start edge in the row's tone (severity, or a waiting review). */
+.eb-dash .eb-dc-table tbody tr.eb-dc-row > td:first-child { position: relative; }
+.eb-dash .eb-dc-table tbody tr.eb-dc-row > td:first-child::before {
+  content: ""; position: absolute; inset-block: 8px; inset-inline-start: 4px; inline-size: 4px;
+  border-radius: var(--eb-pill); background: transparent;
+}
+.eb-dash .eb-dc-table tbody tr[data-severity="high"] > td:first-child::before { background: var(--eb-danger); }
+.eb-dash .eb-dc-table tbody tr[data-severity="medium"] > td:first-child::before { background: var(--eb-warn); }
+.eb-dash .eb-dc-table tbody tr[data-review] > td:first-child::before { background: var(--eb-info); }
+
+.eb-dc-person { display: flex; align-items: center; gap: var(--eb-space-3); min-inline-size: 0; }
+.eb-dc-person-text { display: flex; flex-direction: column; min-inline-size: 0; }
+.eb-dc-avatar {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  inline-size: 34px; block-size: 34px; border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, var(--eb-surface) 0, var(--eb-primary-050) 78%);
+  border: 2px solid color-mix(in srgb, var(--eb-primary) 25%, transparent);
+  color: var(--eb-primary-strong); font-size: var(--eb-fs-12); font-weight: var(--eb-fw-bold);
+}
+.eb-dc-avatar::before { content: attr(data-initials); }
+tr[data-severity="high"] .eb-dc-avatar {
+  background: radial-gradient(circle at 32% 28%, var(--eb-surface) 0, var(--eb-danger-bg) 78%);
+  border-color: color-mix(in srgb, var(--eb-danger) 30%, transparent); color: var(--eb-danger-tx);
+}
+tr[data-severity="medium"] .eb-dc-avatar {
+  background: radial-gradient(circle at 32% 28%, var(--eb-surface) 0, var(--eb-warn-bg) 78%);
+  border-color: color-mix(in srgb, var(--eb-warn) 30%, transparent); color: var(--eb-warn-tx);
+}
+
+/* A score with its meter. */
+.eb-dc-score { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 4px; font-variant-numeric: tabular-nums; }
+.eb-dc-meter { display: block; inline-size: 64px; block-size: 5px; border-radius: var(--eb-pill); background: var(--eb-surface-2); overflow: hidden; }
+.eb-dc-meter > span { display: block; block-size: 100%; border-radius: inherit; background: var(--eb-success); }
+.eb-dc-meter[data-level="mid"] > span { background: var(--eb-warn); }
+.eb-dc-meter[data-level="low"] > span { background: var(--eb-danger); }
+
+/* A count: a toned pill, quiet at zero. */
+.eb-dc-missing, .eb-dc-review {
+  display: inline-flex; align-items: center; justify-content: center; min-inline-size: 28px; block-size: 24px; padding-inline: 8px;
+  border-radius: var(--eb-pill); font-weight: var(--eb-fw-bold); font-variant-numeric: tabular-nums;
+  background: var(--eb-warn-bg); color: var(--eb-warn-tx);
+}
+.eb-dc-review { background: var(--eb-info-bg); color: var(--eb-info-tx); }
+.eb-dc-missing[data-zero], .eb-dc-review[data-zero] { background: transparent; color: var(--eb-muted); font-weight: var(--eb-fw-regular); }
+.eb-dash .eb-dc-date { color: var(--eb-text-secondary); font-size: var(--eb-fs-12); white-space: nowrap; }
+
+/* ---------- «أفضل تحسن» ---------- */
+.eb-dash .eb-dc-improvers { border-radius: var(--eb-r-xl); }
+.eb-dash .eb-dc-improvers .analytics-improvers > button { transition: background var(--eb-dur) var(--eb-ease); border-radius: var(--eb-r); }
+.eb-dash .eb-dc-improvers .analytics-improvers > button:hover { background: color-mix(in srgb, var(--eb-success-bg) 70%, var(--eb-surface)); }
+.eb-dash .eb-dc-improvers .analytics-rank { border-radius: 50%; }
+.eb-dash .eb-dc-improvers [data-rank] .analytics-rank { color: var(--eb-text-heading); box-shadow: 0 0 0 2px var(--eb-surface), 0 6px 12px -8px var(--eb-text-heading); }
+.eb-dash .eb-dc-improvers [data-rank="1"] .analytics-rank { background: linear-gradient(135deg, var(--eb-book-amber-soft), color-mix(in srgb, var(--eb-book-amber) 45%, var(--eb-surface))); color: var(--eb-book-amber-ink); }
+.eb-dash .eb-dc-improvers [data-rank="2"] .analytics-rank { background: linear-gradient(135deg, var(--eb-surface), var(--eb-line-2)); }
+.eb-dash .eb-dc-improvers [data-rank="3"] .analytics-rank { background: linear-gradient(135deg, var(--eb-book-orange-soft), color-mix(in srgb, var(--eb-book-orange) 35%, var(--eb-surface))); color: var(--eb-book-orange-ink); }
+.eb-dash .eb-dc-improvers .analytics-improvers > button > b {
+  padding: 2px var(--eb-space-2); border-radius: var(--eb-pill); background: var(--eb-success-bg); color: var(--eb-success-tx);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eb-dc-filter > button, .eb-dash .eb-dc-table tbody tr.eb-dc-row, .eb-dash .eb-dc-improvers .analytics-improvers > button { transition: none; }
+}
+@media (forced-colors: active) {
+  .eb-dc-filter > button[aria-pressed="true"] { outline: 2px solid Highlight; }
+  .eb-dc-avatar, .eb-dc-meter { border: 1px solid CanvasText; }
+  .eb-dc-meter > span { background: Highlight; }
+}
+@media print {
+  .eb-dash .eb-dc-list-tools, .eb-dc-meter, .eb-dc-avatar { display: none; }
+}

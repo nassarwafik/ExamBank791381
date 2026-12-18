@@ -5,6 +5,10 @@ import {Chart as ChartJS,CategoryScale,LinearScale,PointElement,LineElement,BarE
 import {Line,Doughnut,Bar} from "react-chartjs-2";
 import {IconMedal,IconRefresh,IconDownload,IconPrint,IconSparkles,IconCheck,IconWarning,IconInfo,IconGraduation,IconAssignments,IconUser,IconChevronBack,IconLogout} from "./icons";
 import "./dashboard-cards.css";
+import "./dashboard-lists.css";
+import {useShowMore} from "./ui/useShowMore";
+import {ShowMoreBar} from "./ui/ShowMoreBar";
+import {nameInitials} from "./projects/projectLook";
 import {MEDAL_COLORS,MEDAL_LABELS} from "./medals";
 import {QuestionTextBlock} from "./questionContent";
 import {REACTIONS,eventTypeOf,feedEventParts,type ReactionId,type FeedMedal,type FeedRank,type FeedProject,type FeedStage} from "./achievements";
@@ -25,6 +29,17 @@ import {useCan} from "./shell/teacherAccessContext";
 ChartJS.register(CategoryScale,LinearScale,PointElement,LineElement,BarElement,ArcElement,Tooltip,Legend,Filler);
 
 type DashboardProps={token:string};
+/** DC2 — the quick filters of «طلاب يحتاجون متابعة» and «متابعة الواجبات», and how many rows each shows at first. */
+type FollowFilter="all"|"high"|"medium";
+type AssignFilter="all"|"review"|"missing";
+const LIST_STEP=6;
+/** A score's band for the small meter beside it (presentation only). */
+const scoreLevel=(value:number|null)=>value===null?"none":value<50?"low":value<75?"mid":"high";
+const cellMeter=(value:number|null)=><span className="eb-dc-meter" data-level={scoreLevel(value)} aria-hidden="true"><span style={{inlineSize:Math.max(0,Math.min(100,Number(value)||0))+"%"}}/></span>;
+/** A pill filter: the count is part of the button's text, so its accessible name says it too. */
+function FilterPills<T extends string>({label,value,options,onChange}:{label:string;value:T;options:{key:T;text:string;count:number;tone?:string}[];onChange:(v:T)=>void}){
+ return <div className="eb-dc-filter" role="group" aria-label={label}>{options.map(o=><button key={o.key} type="button" aria-pressed={value===o.key} data-tone={o.tone} onClick={()=>onChange(o.key)}>{o.text}<span className="eb-dc-filter-count">{o.count}</span></button>)}</div>;
+}
 /** Phase 8A — the ONE analytics scope of the dashboard: GLOBAL (no class), CLASS (class only), STUDENT (class + student). */
 type ScopeMode="global"|"class"|"student";
 type ClassItem={classId:string;name:string;grade:string;schoolYear:string;active:boolean;studentCount:number};
@@ -463,6 +478,16 @@ function TeacherDashboard({token}:DashboardProps){
   a.href=url;a.download="TadrisPlus-Teacher-Analytics.csv";a.click();URL.revokeObjectURL(url);
  }
 
+ // DC2 (owner request 2026-12-18) — the two long tables show their first rows, a quick filter and «عرض المزيد»; every row stays in the
+ // document (print, CSV and search see the whole list). Hooks sit before the early returns; they read the same payload arrays.
+ const [followFilter,setFollowFilter]=useState<FollowFilter>("all");
+ const [assignFilter,setAssignFilter]=useState<AssignFilter>("all");
+ const followRows=(data?.followUp||[]).filter(item=>followFilter==="all"||item.severity===followFilter);
+ const assignRows=[...(data?.assignmentTrend||[])].reverse().filter(item=>mode==="student"||assignFilter==="all"||(assignFilter==="review"?item.pendingReview>0:item.missing>0));
+ const followMore=useShowMore(followRows.length,LIST_STEP,scopeKey+"|"+followFilter);
+ const assignMore=useShowMore(assignRows.length,LIST_STEP,scopeKey+"|"+assignFilter);
+ const backTo=(headingId:string)=>()=>{const h=document.getElementById(headingId);h?.scrollIntoView?.({block:"start"});};
+
  // The live hub never waits for (or depends on) the analytics read: it renders in every state of this page.
  // Same parent and the same key in every state, so the hub is never remounted (and never re-read) when the analytics land.
  const today=renderToday?<Fragment key="today">{renderToday({classId,refreshSignal})}</Fragment>:null;
@@ -581,17 +606,25 @@ function TeacherDashboard({token}:DashboardProps){
    </div>
   </section>}
 
-  {followUpShown&&<section className="eb-dash-section" aria-labelledby="eb-followup-title">
+  {followUpShown&&<section className="eb-dash-section eb-dc-follow" aria-labelledby="eb-followup-title">
    <SectionHeader level={2} id="eb-followup-title" title="طلاب يحتاجون متابعة" count={data.followUp.length} description="عاجل: يحتاج تدخلًا فوريًا · متابعة: يحتاج مراقبة"/>
    <div className="eb-followup-grid">
-    <article className="analytics-card is-flush eb-span-2"><div className="students-table-wrap"><table className="students-table analytics-table"><thead><tr><th>الطالب</th><th>الصف</th><th>المعدل</th><th>غير مسلّم</th><th>الاتجاه</th><th>السبب</th><th>الحالة</th></tr></thead><tbody>{data.followUp.map(item=><tr key={item.userId}><td><button type="button" className="analytics-link" onClick={()=>void openProfile(item.userId)}>{item.displayName}</button><small>{maskIdentity(item.identityNumber)}</small></td><td>{item.className}</td><td>{fmtPct(item.average)}</td><td>{item.missing}</td><td><span className={"analytics-trend-badge "+item.trend}>{trendIcon(item.trendDelta)} {trendText(item.trendDelta)} {item.trendDelta?Math.abs(item.trendDelta)+"%":""}</span></td><td>{item.reasons.join("، ")}</td><td><span className={"analytics-risk "+item.severity}>{item.severity==="high"?"عاجل":"متابعة"}</span></td></tr>)}{!data.followUp.length&&<tr><td colSpan={7}>لا توجد حالات متابعة بارزة ضمن النطاق الحالي.</td></tr>}</tbody></table></div></article>
-    {shows("students.improvers")&&<article className="analytics-card"><SectionHeader level={3} title="أفضل تحسن"/><div className="analytics-improvers">{data.topImprovers.map((item,index)=><button type="button" key={item.userId} onClick={()=>void openProfile(item.userId)}><span className="analytics-rank">{index+1}</span><div><strong>{item.displayName}</strong><small>{item.className}</small></div><b>↑ {item.trendDelta}%</b></button>)}{!data.topImprovers.length&&<div className="analytics-empty-chart">نحتاج نتائج متتابعة أكثر لقياس التحسن.</div>}</div></article>}
+    <div className="eb-span-2 eb-dc-list">
+     {data.followUp.length>0&&<div className="eb-dc-list-tools"><FilterPills label="تصفية طلاب المتابعة" value={followFilter} onChange={setFollowFilter} options={[{key:"all",text:"الكل",count:data.followUp.length},{key:"high",text:"عاجل",count:data.followUp.filter(item=>item.severity==="high").length,tone:"danger"},{key:"medium",text:"متابعة",count:data.followUp.filter(item=>item.severity==="medium").length,tone:"attention"}]}/></div>}
+     <article className="analytics-card is-flush eb-dc-list-card"><div className="students-table-wrap"><table id="eb-followup-table" className="students-table analytics-table eb-dc-table"><thead><tr><th>الطالب</th><th>الصف</th><th>المعدل</th><th>غير مسلّم</th><th>الاتجاه</th><th>السبب</th><th>الحالة</th></tr></thead><tbody>{followRows.map((item,index)=><tr key={item.userId} className={"eb-dc-row"+followMore.beyondClass(index)} data-severity={item.severity}><td><div className="eb-dc-person"><span className="eb-dc-avatar" aria-hidden="true" data-initials={nameInitials(item.displayName)}/><div className="eb-dc-person-text"><button type="button" className="analytics-link" onClick={()=>void openProfile(item.userId)}>{item.displayName}</button><small>{maskIdentity(item.identityNumber)}</small></div></div></td><td>{item.className}</td><td><span className="eb-dc-score">{fmtPct(item.average)}{item.average!==null&&cellMeter(item.average)}</span></td><td><span className="eb-dc-missing" data-zero={item.missing===0||undefined}>{item.missing}</span></td><td><span className={"analytics-trend-badge "+item.trend}>{trendIcon(item.trendDelta)} {trendText(item.trendDelta)} {item.trendDelta?Math.abs(item.trendDelta)+"%":""}</span></td><td>{item.reasons.join("، ")}</td><td><span className={"analytics-risk "+item.severity}>{item.severity==="high"?"عاجل":"متابعة"}</span></td></tr>)}{!data.followUp.length&&<tr><td colSpan={7}>لا توجد حالات متابعة بارزة ضمن النطاق الحالي.</td></tr>}{data.followUp.length>0&&!followRows.length&&<tr><td colSpan={7}>لا يوجد طلاب في هذا التصنيف ضمن النطاق الحالي.</td></tr>}</tbody></table></div></article>
+     <ShowMoreBar state={followMore} label="طلاب يحتاجون متابعة" controls="eb-followup-table" noun="طالبًا" onCollapse={backTo("eb-followup-title")}/>
+    </div>
+    {shows("students.improvers")&&<article className="analytics-card eb-dc-improvers"><SectionHeader level={3} title="أفضل تحسن"/><div className="analytics-improvers">{data.topImprovers.map((item,index)=><button type="button" key={item.userId} data-rank={index<3?index+1:undefined} onClick={()=>void openProfile(item.userId)}><span className="analytics-rank">{index+1}</span><div><strong>{item.displayName}</strong><small>{item.className}</small></div><b>↑ {item.trendDelta}%</b></button>)}{!data.topImprovers.length&&<div className="analytics-empty-chart">نحتاج نتائج متتابعة أكثر لقياس التحسن.</div>}</div></article>}
    </div>
   </section>}
 
-  {trendShown&&<section className="eb-dash-section eb-dash-panel" aria-labelledby="eb-assignments-title">
+  {trendShown&&<section className="eb-dash-section eb-dash-panel eb-dc-assign" aria-labelledby="eb-assignments-title">
    <SectionHeader level={2} id="eb-assignments-title" title={isStudent?"واجبات الطالب":"متابعة الواجبات"} description={isStudent?"افتح أي واجب لعرض نتيجة الطالب ومحاولاته":"افتح أي واجب لعرض نتائج طلابه ومحاولاتهم"}/>
-   <article className="analytics-card is-flush"><div className="students-table-wrap"><table className="students-table analytics-table"><thead><tr><th>الواجب</th><th>الصف</th><th>{isStudent?"العلامة":"المتوسط"}</th><th>{isStudent?"الحالة":"التسليم"}</th>{!isStudent&&<th>غير مسلّم</th>}<th>مراجعة</th><th>الموعد</th></tr></thead><tbody>{[...data.assignmentTrend].reverse().map(item=><tr key={item.assignmentId}><td><button type="button" className="analytics-link" onClick={()=>void openAssignment(item)}>{item.title}</button></td><td>{item.className}</td><td>{fmtPct(item.average)}</td><td>{isStudent?(item.submitted?"تم التسليم":"لم يُسلّم"):fmtPct(item.completionRate)}</td>{!isStudent&&<td>{item.missing}</td>}<td>{isStudent?(item.pendingReview?"بانتظار التصحيح":"—"):item.pendingReview}</td><td>{item.dueAt?fmtDate(item.dueAt):"—"}</td></tr>)}{!data.assignmentTrend.length&&<tr><td colSpan={isStudent?6:7}>لا توجد واجبات منشورة ضمن النطاق الحالي.</td></tr>}</tbody></table></div></article>
+   <div className="eb-dc-list">
+    {!isStudent&&data.assignmentTrend.length>0&&<div className="eb-dc-list-tools"><FilterPills label="تصفية الواجبات" value={assignFilter} onChange={setAssignFilter} options={[{key:"all",text:"الكل",count:data.assignmentTrend.length},{key:"review",text:"تنتظر المراجعة",count:data.assignmentTrend.filter(item=>item.pendingReview>0).length,tone:"danger"},{key:"missing",text:"لم يكتمل التسليم",count:data.assignmentTrend.filter(item=>item.missing>0).length,tone:"attention"}]}/></div>}
+    <article className="analytics-card is-flush eb-dc-list-card"><div className="students-table-wrap"><table id="eb-assignments-table" className="students-table analytics-table eb-dc-table"><thead><tr><th>الواجب</th><th>الصف</th><th>{isStudent?"العلامة":"المتوسط"}</th><th>{isStudent?"الحالة":"التسليم"}</th>{!isStudent&&<th>غير مسلّم</th>}<th>مراجعة</th><th>الموعد</th></tr></thead><tbody>{assignRows.map((item,index)=><tr key={item.assignmentId} className={"eb-dc-row"+assignMore.beyondClass(index)} data-review={item.pendingReview>0||undefined}><td><button type="button" className="analytics-link" onClick={()=>void openAssignment(item)}>{item.title}</button></td><td>{item.className}</td><td><span className="eb-dc-score">{fmtPct(item.average)}{item.average!==null&&cellMeter(item.average)}</span></td><td>{isStudent?(item.submitted?"تم التسليم":"لم يُسلّم"):<span className="eb-dc-score">{fmtPct(item.completionRate)}{cellMeter(item.completionRate)}</span>}</td>{!isStudent&&<td><span className="eb-dc-missing" data-zero={item.missing===0||undefined}>{item.missing}</span></td>}<td>{isStudent?(item.pendingReview?"بانتظار التصحيح":"—"):<span className="eb-dc-review" data-zero={item.pendingReview===0||undefined}>{item.pendingReview}</span>}</td><td className="eb-dc-date">{item.dueAt?fmtDate(item.dueAt):"—"}</td></tr>)}{!data.assignmentTrend.length&&<tr><td colSpan={isStudent?6:7}>لا توجد واجبات منشورة ضمن النطاق الحالي.</td></tr>}{data.assignmentTrend.length>0&&!assignRows.length&&<tr><td colSpan={isStudent?6:7}>لا توجد واجبات في هذا التصنيف ضمن النطاق الحالي.</td></tr>}</tbody></table></div></article>
+    <ShowMoreBar state={assignMore} label={isStudent?"واجبات الطالب":"متابعة الواجبات"} controls="eb-assignments-table" noun="واجبًا" onCollapse={backTo("eb-assignments-title")}/>
+   </div>
   </section>}
 
   {shows("insights")&&<section className="eb-dash-section eb-dash-panel" aria-labelledby="eb-insights-title">

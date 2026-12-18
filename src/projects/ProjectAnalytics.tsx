@@ -5,7 +5,9 @@ import ExamFormStatsCharts, { clockOf } from "./examForm/ExamFormStatsCharts";
 import type { FormStats, FormStatsTrendPoint } from "./examForm/teacherTypes";
 import { useAutoRefresh } from "../ui/useAutoRefresh";
 import { useFullscreenOverlay } from "../ui/useFullscreenOverlay";
-import { IconMaximize, IconMinimize } from "../icons";
+import { IconMaximize, IconMinimize, IconReports, IconLayers } from "../icons";
+import { projectLook } from "./projectLook";
+import "./project-dashboard-cards.css";
 import type { ProjectAnalytics as AnalyticsData, ProjectGroup, TrackMeta } from "./types";
 
 type Props = { token: string; projectCode: string; classId: string; tracks: TrackMeta[] };
@@ -102,9 +104,11 @@ export default function ProjectAnalytics({ token, projectCode, classId, tracks }
   if (!data) return null;
 
   return (
-    <section ref={rootRef} className={"eb-project-analytics" + (fullscreen.active ? " is-fullscreen" : "")} aria-labelledby="eb-project-analytics-title"
+    <section ref={rootRef} className={"eb-project-analytics eb-pc-dash" + (fullscreen.active ? " is-fullscreen" : "")} data-tone={projectLook(projectCode).tone} aria-labelledby="eb-project-analytics-title"
       role={fullscreen.active ? "dialog" : undefined} aria-modal={fullscreen.active || undefined}>
       <div className="eb-analytics-head">
+        {/* PS1 — the project's toned head with a round cover (as «لوحة المشروع»); the live bar keeps its controls and texts. */}
+        <span className="eb-pc-dash-cover" aria-hidden="true"><IconReports size={22} /></span>
         <h2 id="eb-project-analytics-title" className="eb-subheading">الإحصائيات</h2>
         <div className="eb-live-bar">
           <span className="eb-muted eb-live-meta" data-testid="analytics-live-meta">
@@ -123,7 +127,7 @@ export default function ProjectAnalytics({ token, projectCode, classId, tracks }
       </div>
       <p className="eb-live-status" role="status">{notice}</p>
       {formStats && <ExamFormStatsCharts stats={formStats} trend={trend} live={live} />}
-      {formStats && <h3 className="eb-subheading">تقدّم المراحل</h3>}
+      {formStats && <h3 className="eb-subheading eb-pc-divider"><span className="eb-pc-divider-icon" aria-hidden="true"><IconLayers size={16} /></span>تقدّم المراحل</h3>}
       <ProjectAnalyticsCharts analytics={data} tracks={tracks} groups={groups} stageTrack={stageTrack} onStageTrack={setStageTrack} />
     </section>
   );

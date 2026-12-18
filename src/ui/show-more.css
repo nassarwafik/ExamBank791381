@@ -1,0 +1,56 @@
+/* DC2 — a long list's first rows and the bar that shows the rest (owner request 2026-12-18; src/ui/useShowMore.tsx).
+   A row past the limit stays in the document and is drawn only in print (and when the teacher asks for it), so the printed
+   page and the CSV keep the whole list. Design tokens only, logical sides only, light and dark. */
+@media screen {
+  .eb-list-beyond { display: none !important; }
+}
+
+.eb-show-more {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--eb-space-2) var(--eb-space-3);
+  padding: var(--eb-space-3) var(--eb-space-4);
+  border-block-start: 1px dashed var(--eb-line);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--eb-surface-2) 60%, var(--eb-surface)), var(--eb-surface));
+  font-size: var(--eb-fs-13);
+}
+.eb-show-more-status { color: var(--eb-text-secondary); }
+.eb-show-more-status b { color: var(--eb-text-heading); font-variant-numeric: tabular-nums; }
+.eb-show-more-meter {
+  flex: 0 1 120px; min-inline-size: 60px; block-size: 6px; border-radius: var(--eb-pill);
+  background: var(--eb-surface-2); overflow: hidden;
+}
+.eb-show-more-meter > span {
+  display: block; block-size: 100%; border-radius: inherit; background: var(--eb-primary);
+  transition: inline-size var(--eb-dur) var(--eb-ease);
+}
+.eb-show-more-actions { display: inline-flex; flex-wrap: wrap; gap: var(--eb-space-2); margin-inline-start: auto; }
+.eb-show-more-button {
+  display: inline-flex; align-items: center; gap: var(--eb-space-1); min-block-size: 34px;
+  padding-inline: var(--eb-space-4); border-radius: var(--eb-pill);
+  border: 1px solid var(--eb-line); background: var(--eb-surface); color: var(--eb-text-heading);
+  font: inherit; font-weight: var(--eb-fw-semibold); cursor: pointer;
+  transition: background var(--eb-dur) var(--eb-ease), border-color var(--eb-dur) var(--eb-ease), color var(--eb-dur) var(--eb-ease);
+}
+.eb-show-more-button:hover { background: var(--eb-surface-2); border-color: var(--eb-line-2); }
+.eb-show-more-button.is-toggle {
+  background: var(--eb-primary-050); color: var(--eb-primary-strong);
+  border-color: color-mix(in srgb, var(--eb-primary) 30%, transparent);
+}
+.eb-show-more-button.is-toggle:hover { background: var(--eb-primary); color: var(--eb-surface); }
+.eb-show-more-button:focus-visible { outline: var(--eb-focus-ring); outline-offset: var(--eb-focus-offset); }
+
+@media (max-width: 639px) {
+  .eb-show-more-meter { display: none; }
+  .eb-show-more-actions { inline-size: 100%; margin-inline-start: 0; }
+  .eb-show-more-button { flex: 1 1 0; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eb-show-more-meter > span, .eb-show-more-button { transition: none; }
+}
+@media (forced-colors: active) {
+  .eb-show-more-button { border: 1px solid ButtonText; }
+  .eb-show-more-meter { border: 1px solid CanvasText; }
+  .eb-show-more-meter > span { background: Highlight; }
+}
+@media print {
+  .eb-show-more { display: none; }
+}

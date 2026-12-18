@@ -75,3 +75,32 @@ describe("RV1 — toned task cards", () => {
     expect(css).toMatch(/forced-colors/);
   });
 });
+
+// RV2 (owner request 2026-12-18) — the page's head is a toned band with a decorative cover around the unchanged heading and hint;
+// each stage tab carries its stage; an empty stage is a card with that stage's cover and the same sentence as before.
+describe("RV2 — the head, the tabs and the empty state", () => {
+  it("the heading and hint sit in the head beside an aria-hidden cover; every tab names its stage", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const { client } = fakeClient({});
+    render(<ReviewInboxPage token="t" client={client} />);
+    await tick();
+    const heading = screen.getByRole("heading", { level: 2, name: "مراجعات النشر" });
+    const head = heading.closest(".gov-inbox-head") as HTMLElement;
+    expect(head.querySelector(".gov-inbox-cover")?.getAttribute("aria-hidden")).toBe("true");
+    expect(head.querySelector(".sb-hint")?.textContent).toMatch(/^مهامك في دورات المراجعة المعيَّنة/);
+    expect(screen.getAllByRole("tab").map(t => t.getAttribute("data-stage"))).toEqual(["review", "approve", "publish"]);
+  });
+  it("an empty stage: a card with the stage's cover, the same sentence, and a line on when tasks arrive", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const { client } = fakeClient({});
+    render(<ReviewInboxPage token="t" client={client} />);
+    await tick();
+    const card = document.querySelector(".gov-empty-card") as HTMLElement;
+    expect(card.getAttribute("data-stage")).toBe("review");
+    expect(card.querySelector(".gov-empty-cover")?.getAttribute("aria-hidden")).toBe("true");
+    expect(card.querySelector("p")?.textContent).toBe("لا مهام في «بانتظار مراجعتي» حاليًا.");
+    fireEvent.click(screen.getByRole("tab", { name: /بانتظار النشر/ }));
+    await tick();
+    expect((document.querySelector(".gov-empty-card") as HTMLElement).getAttribute("data-stage")).toBe("publish");
+  });
+});

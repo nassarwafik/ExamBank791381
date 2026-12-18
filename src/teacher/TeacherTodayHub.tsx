@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
-import { IconMail, IconAssignments, IconStudents, IconReports, IconProjects, IconMedal, IconRefresh } from "../icons";
+import { IconMail, IconAssignments, IconStudents, IconReports, IconProjects, IconMedal, IconRefresh, IconHistory } from "../icons";
 import SectionHeader from "../ui/SectionHeader";
 import { useAutoRefresh } from "../ui/useAutoRefresh";
 import type { TeacherNavId } from "../shell/teacherNav";
@@ -11,6 +11,10 @@ import { useConfirm } from "../ui/useConfirm";
 import { useCan } from "../shell/teacherAccessContext";
 import { ARRANGEABLE, arrangeSlots, parseLayout, type DashboardLayout } from "./todayLayout";   // Tadris+ P7-A2
 import "./teacherToday.css";
+import "./today-recent-cards.css";
+import { useShowMore } from "../ui/useShowMore";
+import { ShowMoreBar } from "../ui/ShowMoreBar";
+import { nameInitials } from "../projects/projectLook";
 export type { ProjectEvaluationAttention, ProjectEvaluationAttentionRow } from "./teacherTodayEvaluation";
 
 /**
@@ -81,6 +85,10 @@ const activityText = (i: AttemptItem, nowIso: string) => {
   const since = sinceText(i.lastActivityAt || i.startedAt, nowIso);
   return since ? "آخر نشاط " + since : (STATUS[i.status] || "");
 };
+/** DC2 — the tone of a recent event's avatar and start edge (presentation only; an unknown kind stays neutral). */
+const KIND_TONE: Record<string, string> = { submitted: "success", started: "info", timedOut: "attention", integrityExit: "danger", teacherEnded: "neutral" };
+/** DC2 — how many recent events show before «عرض المزيد». */
+const RECENT_STEP = 5;
 const KIND: Record<string, string> = { submitted: "سلّم", started: "بدأ محاولة", timedOut: "انتهى وقته", integrityExit: "خرج من الامتحان", teacherEnded: "أنهى المعلم محاولته" };
 
 /** An optional additive block: kept only when it has the {count, items[]} shape (a malformed one renders no card). */
@@ -299,6 +307,7 @@ export default function TeacherTodayHub({ token, onNavigate, onOpenProject, onOp
   }, [token]);
   const arrange = (slots: [string, ReactNode][]) => arrangeSlots(slots.filter(([, node]) => !!node), layout).map(([id, node], i) => <Fragment key={id + ":" + i}>{node}</Fragment>);
   const recentHidden = !!layout && layout.hidden.includes("activity.recent");
+  const recentMore = useShowMore(data?.recent.length || 0, RECENT_STEP);
   const anyAssignments = ["grading.pending", "assignments.deadlines", "assignments.notStarted", "results.unreleased", "attempts.live", "activity.recent"].some(shows);
   const a = data?.attention;
   const projectEval = data?.projectEvaluation;                                 // undefined = older payload (no card)
@@ -412,19 +421,28 @@ export default function TeacherTodayHub({ token, onNavigate, onOpenProject, onOp
       </div>
       {data && shows("activity.recent") && !recentHidden && data.recent.length > 0 && (
         <section className="eb-today-recent" aria-labelledby="eb-today-recent-title">
-          <h3 id="eb-today-recent-title" className="eb-subheading">آخر نشاط في صفوفك</h3>
-          <ul className="eb-today-recent-list">
+          {/* DC2 — a toned head with a clock cover and the count; the first five events, then «عرض المزيد» (every row stays in the
+              document). Each row has an initials avatar and a start edge in its kind's tone (aria-hidden, from data attributes). */}
+          <div className="eb-today-recent-head">
+            <span className="eb-today-recent-cover" aria-hidden="true"><IconHistory size={18} /></span>
+            <h3 id="eb-today-recent-title" className="eb-subheading">آخر نشاط في صفوفك</h3>
+            <span className="eb-today-recent-count" aria-hidden="true">{data.recent.length}</span>
+          </div>
+          <ul id="eb-today-recent-list" className="eb-today-recent-list">
             {data.recent.map((e, i) => {
               const key = e.kind + ":" + e.assignmentId + ":" + e.studentId + ":" + e.at + ":" + i;
+              const avatar = <span className="eb-today-recent-avatar" aria-hidden="true" data-initials={nameInitials(e.studentName)} />;
               const text = <span className="eb-today-recent-text"><strong>{e.studentName}</strong> {KIND[e.kind] || e.kind} «{e.title}»{typeof e.percentage === "number" ? " · " + Math.round(e.percentage) + "%" : ""} · {e.className}</span>;
               const time = <time className="eb-today-recent-time" dateTime={e.at} title={exactTime(e.at)}>{sinceText(e.at, now) || fmt(e.at)}</time>;
               const target = openAssignment ? recentActivityTarget(e) : null;
+              const tone = KIND_TONE[e.kind] || "neutral";
               // Phase 12B — same text and timestamp; with a safe target the row becomes ONE button (text + time inside).
               return target && openAssignment
-                ? <li key={key} className="eb-today-recent-entry"><button type="button" className="eb-today-recent-item eb-today-recent-action" onClick={openAssignment(target)} aria-label={"افتح واجب " + e.title + " — " + e.studentName + " " + (KIND[e.kind] || e.kind)}>{text}{time}</button></li>
-                : <li key={key} className="eb-today-recent-item">{text}{time}</li>;
+                ? <li key={key} className={"eb-today-recent-entry" + recentMore.beyondClass(i)} data-kind-tone={tone}><button type="button" className="eb-today-recent-item eb-today-recent-action" onClick={openAssignment(target)} aria-label={"افتح واجب " + e.title + " — " + e.studentName + " " + (KIND[e.kind] || e.kind)}>{avatar}{text}{time}</button></li>
+                : <li key={key} className={"eb-today-recent-item" + recentMore.beyondClass(i)} data-kind-tone={tone}>{avatar}{text}{time}</li>;
             })}
           </ul>
+          <ShowMoreBar state={recentMore} label="آخر نشاط في صفوفك" controls="eb-today-recent-list" noun="نشاطات" />
         </section>
       )}
     </section>

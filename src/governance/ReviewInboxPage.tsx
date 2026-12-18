@@ -113,15 +113,21 @@ export default function ReviewInboxPage({ token, client: injected }: Props) {
   const responsible = workflowResponsible(open?.status.manifest ?? null);
   return (
     <section className="gov-inbox" aria-labelledby="gov-inbox-h" dir="rtl">
-      <h2 id="gov-inbox-h" className="sb-bp-h">مراجعات النشر</h2>
-      <p className="sb-hint">مهامك في دورات المراجعة المعيَّنة: يعرض الخادم فقط المهام الحيّة المسندة إليك بهويتك المصادَق عليها، ويُتحقق من كل قرار على الخادم مقابل الإصدار غير القابل للتغيير ورقم الحالة.</p>
+      {/* RV2 — a toned head with a round cover; the heading and the hint keep their text. */}
+      <div className="gov-inbox-head">
+        <span className="gov-inbox-cover" aria-hidden="true"><IconCheck size={22} /></span>
+        <div className="gov-inbox-head-text">
+          <h2 id="gov-inbox-h" className="sb-bp-h">مراجعات النشر</h2>
+          <p className="sb-hint">مهامك في دورات المراجعة المعيَّنة: يعرض الخادم فقط المهام الحيّة المسندة إليك بهويتك المصادَق عليها، ويُتحقق من كل قرار على الخادم مقابل الإصدار غير القابل للتغيير ورقم الحالة.</p>
+        </div>
+      </div>
       <div role="tablist" aria-label="مراحل المراجعة" className="gov-inbox-tabs">
-        {STAGES.map(s => <button key={s} type="button" role="tab" id={"gov-tab-" + s} aria-selected={stage === s} aria-controls="gov-inbox-panel" className="gov-inbox-tab" onClick={() => selectStage(s)} disabled={busy}>{STAGE_LABEL[s]} <span className="gov-count" aria-label={"عدد المهام: " + counts[s]}>{counts[s]}</span></button>)}
+        {STAGES.map(s => <button key={s} type="button" role="tab" id={"gov-tab-" + s} aria-selected={stage === s} aria-controls="gov-inbox-panel" className="gov-inbox-tab" data-stage={s} onClick={() => selectStage(s)} disabled={busy}>{STAGE_LABEL[s]} <span className="gov-count" aria-label={"عدد المهام: " + counts[s]}>{counts[s]}</span></button>)}
       </div>
       <div role="status" aria-live="polite" className="sb-hint">{busy ? "جارٍ التنفيذ…" : notice}</div>
       {error && <div className="sb-banner sb-banner-error" role="alert">{error}</div>}
       <div id="gov-inbox-panel" role="tabpanel" aria-labelledby={"gov-tab-" + stage}>
-        {loading ? <p className="sb-hint" role="status">جارٍ تحميل المهام…</p> : items.length === 0 ? <p className="gov-empty">لا مهام في «{STAGE_LABEL[stage]}» حاليًا.</p> : (
+        {loading ? <p className="sb-hint" role="status">جارٍ تحميل المهام…</p> : items.length === 0 ? <div className="gov-empty gov-empty-card" data-stage={stage}><span className="gov-empty-cover" aria-hidden="true">{stage === "publish" ? <IconUpload size={22} /> : stage === "approve" ? <IconCheck size={22} /> : <IconEye size={22} />}</span><p>لا مهام في «{STAGE_LABEL[stage]}» حاليًا.</p><small>تصل المهام إلى هنا عندما تُسنَد إليك في دورة مراجعة.</small></div> : (
           <ul className="gov-inbox-list" aria-label={STAGE_LABEL[stage]}>
             {items.map(t => (
               <li key={t.examId + ":" + t.cycleId + ":" + t.stage} className="gov-task" data-testid="inbox-task" data-exam-id={t.examId} data-stage={t.stage}>

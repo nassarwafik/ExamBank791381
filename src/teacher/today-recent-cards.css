@@ -1,0 +1,93 @@
+/* DC2 — «آخر نشاط في صفوفك» in the toned card design (owner request 2026-12-18).
+   A soft tinted, dotted head with a round clock cover and the count; the events are a short timeline of row cards: an initials
+   avatar and a start edge in the event's tone (`data-kind-tone`: handed in green, started blue, timed out amber, left the exam
+   red, ended by the teacher grey), the time as a quiet pill. The first five show, then «عرض المزيد» (src/ui/useShowMore.tsx).
+   Presentation only: texts, times, targets and labels are unchanged. Loaded after teacherToday.css, which is unchanged.
+   Design tokens only, logical sides only, light and dark; reduced motion, forced colours, print. */
+
+.eb-today-recent.eb-today-recent {
+  gap: 0; padding: 0; overflow: hidden; border-radius: var(--eb-r-xl); box-shadow: var(--eb-sh-xs);
+}
+.eb-today-recent-head {
+  display: flex; align-items: center; gap: var(--eb-space-3);
+  padding: var(--eb-space-4) var(--eb-space-5) var(--eb-space-3);
+  background:
+    radial-gradient(color-mix(in srgb, var(--eb-primary) 16%, transparent) 1.1px, transparent 1.6px) 0 0 / 14px 14px,
+    linear-gradient(180deg, color-mix(in srgb, var(--eb-primary-050) 85%, var(--eb-surface)), var(--eb-surface));
+}
+.eb-today-recent-head > .eb-subheading { margin: 0; flex: 1 1 auto; min-inline-size: 0; }
+.eb-today-recent-cover {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  inline-size: 38px; block-size: 38px; border-radius: 50%;
+  color: var(--eb-primary-strong); background: radial-gradient(circle at 32% 28%, var(--eb-surface) 0, var(--eb-primary-050) 74%);
+  border: 2px solid color-mix(in srgb, var(--eb-primary) 28%, transparent);
+  box-shadow: 0 0 0 3px var(--eb-surface), 0 8px 16px -10px var(--eb-primary);
+}
+.eb-today-recent-count {
+  display: inline-flex; align-items: center; justify-content: center; min-inline-size: 30px; block-size: 26px; padding-inline: 8px;
+  border-radius: var(--eb-pill); background: var(--eb-primary-strong); color: var(--eb-surface);
+  font-size: var(--eb-fs-13); font-weight: var(--eb-fw-bold); font-variant-numeric: tabular-nums;
+}
+
+/* The timeline: row cards with a gap (no row borders, so a list cut short never ends on a line). */
+.eb-today-recent .eb-today-recent-list { gap: var(--eb-space-2); padding: var(--eb-space-2) var(--eb-space-4) var(--eb-space-4); }
+.eb-today-recent-list > li {
+  --rk-tone: var(--eb-line-2); --rk-ink: var(--eb-text-secondary); --rk-soft: var(--eb-surface-2);
+}
+.eb-today-recent-list > li[data-kind-tone="success"] { --rk-tone: var(--eb-success); --rk-ink: var(--eb-success-tx); --rk-soft: var(--eb-success-bg); }
+.eb-today-recent-list > li[data-kind-tone="info"] { --rk-tone: var(--eb-info); --rk-ink: var(--eb-info-tx); --rk-soft: var(--eb-info-bg); }
+.eb-today-recent-list > li[data-kind-tone="attention"] { --rk-tone: var(--eb-warn); --rk-ink: var(--eb-warn-tx); --rk-soft: var(--eb-warn-bg); }
+.eb-today-recent-list > li[data-kind-tone="danger"] { --rk-tone: var(--eb-danger); --rk-ink: var(--eb-danger-tx); --rk-soft: var(--eb-danger-bg); }
+
+.eb-today-recent .eb-today-recent-item,
+.eb-today-recent .eb-today-recent-action {
+  position: relative; flex-wrap: nowrap; gap: var(--eb-space-3);
+  padding: var(--eb-space-2) var(--eb-space-3); padding-inline-start: calc(var(--eb-space-3) + 10px);
+  border: 1px solid var(--eb-line); border-radius: var(--eb-r-lg); background: var(--eb-surface);
+  transition: background var(--eb-dur) var(--eb-ease), border-color var(--eb-dur) var(--eb-ease), transform var(--eb-dur) var(--eb-ease);
+}
+.eb-today-recent .eb-today-recent-item:last-child,
+.eb-today-recent .eb-today-recent-entry:last-child .eb-today-recent-action { border-block-end: 1px solid var(--eb-line); }
+.eb-today-recent .eb-today-recent-item::before,
+.eb-today-recent .eb-today-recent-action::before {
+  content: ""; position: absolute; inset-block: 8px; inset-inline-start: 5px; inline-size: 4px;
+  border-radius: var(--eb-pill); background: var(--rk-tone);
+}
+.eb-today-recent .eb-today-recent-action:hover,
+.eb-today-recent .eb-today-recent-action:focus-visible {
+  background: color-mix(in srgb, var(--rk-soft) 70%, var(--eb-surface));
+  border-color: color-mix(in srgb, var(--rk-tone) 35%, transparent);
+  transform: translateX(-2px);
+}
+.eb-today-recent-avatar {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  inline-size: 32px; block-size: 32px; border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, var(--eb-surface) 0, var(--rk-soft) 78%);
+  border: 2px solid color-mix(in srgb, var(--rk-tone) 35%, transparent);
+  color: var(--rk-ink); font-size: var(--eb-fs-12); font-weight: var(--eb-fw-bold);
+}
+.eb-today-recent-avatar::before { content: attr(data-initials); }
+.eb-today-recent .eb-today-recent-text { flex: 1 1 auto; line-height: 1.7; }
+.eb-today-recent .eb-today-recent-text strong { color: var(--rk-ink); }
+.eb-today-recent .eb-today-recent-time {
+  padding: 2px var(--eb-space-2); border-radius: var(--eb-pill); background: var(--eb-surface-2);
+  white-space: nowrap;
+}
+.eb-today-recent .eb-show-more { border-block-start-style: solid; }
+
+@media (max-width: 639px) {
+  .eb-today-recent .eb-today-recent-item, .eb-today-recent .eb-today-recent-action { flex-wrap: wrap; }
+  .eb-today-recent .eb-today-recent-text { flex-basis: calc(100% - 48px); }
+  .eb-today-recent .eb-today-recent-time { margin-inline-start: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eb-today-recent .eb-today-recent-item, .eb-today-recent .eb-today-recent-action { transition: none; }
+  .eb-today-recent .eb-today-recent-action:hover, .eb-today-recent .eb-today-recent-action:focus-visible { transform: none; }
+}
+@media (forced-colors: active) {
+  .eb-today-recent-cover, .eb-today-recent-avatar { border: 1px solid CanvasText; }
+  .eb-today-recent .eb-today-recent-item::before, .eb-today-recent .eb-today-recent-action::before { background: CanvasText; }
+}
+@media print {
+  .eb-today-recent-cover, .eb-today-recent-avatar { display: none; }
+}

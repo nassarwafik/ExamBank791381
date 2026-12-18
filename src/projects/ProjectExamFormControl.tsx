@@ -10,6 +10,7 @@
 import { useEffect, useRef, useState } from "react";
 import { trackerGet, trackerPost } from "./api";
 import StatusBadge from "../ui/StatusBadge";
+import { IconFile } from "../icons";
 import { useConfirm } from "../ui/useConfirm";
 import ExamFormHidePicker from "./examForm/ExamFormHidePicker";
 import TeacherExamFormList from "./examForm/TeacherExamFormList";
@@ -110,6 +111,8 @@ export default function ProjectExamFormControl({ token, projectCode, classId, re
 
   return (
     <div className="eb-project-exam-form" data-testid="project-exam-form">
+      {/* PD1 — a round, decorative cover in the project's tone (project-dashboard-cards.css). */}
+      <span className="eb-project-exam-form-cover" aria-hidden="true"><IconFile size={20} /></span>
       <div className="eb-project-exam-form-text">
         <p className="eb-project-exam-form-title"><strong>استمارة امتحان المشروع</strong> <StatusBadge tone={badge.tone}>{badge.text}</StatusBadge></p>
         <p className="eb-muted">
