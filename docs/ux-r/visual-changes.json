@@ -2580,6 +2580,21 @@
       "page": "student-progress",
       "viewport": "all",
       "reason": "Student progress SP2 (owner request 2026-12-17) — «التقدّم»: the final average is a soft green card beside the Strength path (as tall as the path), the path is a violet card with a softly dotted face and its five point sources are small cards in the same order, the empty notes (no medals, path unavailable, no recognition) are soft dashed notes, the recognition tiles are toned (medals amber, reactions rose, achievements violet) with round icons, and every class-feed post is a toned card by its kind (the student's own post stays green). Texts, values, the rings and their accessible values, the order and the next step are unchanged."
+    },
+    {
+      "page": "project-settings",
+      "viewport": "all",
+      "reason": "Projects PC8 (owner request 2026-12-18) — «إعداد المراحل» in the projects' toned card design, in the project's tone: a toned head with a round cover and one line on how the editor works; pill track switch; the tool bar stays in view while the list scrolls and says «تغييرات غير محفوظة» when there are; every group is a card with a toned head, its count and «وزن المجموعة» (its active stages' weights); every stage is a row card with its code as a tag, a start edge (required: the project's tone, optional: grey) and «إلزامية» / «مفعّلة» as pill toggles (on a phone weight beside order and the toggles side by side); a switched-off stage is dashed; the danger zone has a warning cover. Requests, bodies and confirmations are unchanged."
+    },
+    {
+      "page": "project-matrix",
+      "viewport": "all",
+      "reason": "Projects PC7 (owner request 2026-12-18) — «التقييم الجماعي»: a toned head with a round cover; the view switch is a pill group whose counts are small pills (the text and accessible name stay «… (n)»); «جدول العلامات»'s controls sit on one soft panel and its save bar is a toned card that lights up once a change waits. The grid, its cells, keys and saving are unchanged."
+    },
+    {
+      "page": "project-bulk",
+      "viewport": "all",
+      "reason": "Projects PC7 (owner request 2026-12-18) — new capture of «التقييم الجماعي» → «حسب المرحلة» with the ready students selected: the stage picker is one soft panel with where the stage stands across the class (approved of all, a meter, four status chips); the action bar is a toned card whose counter fills once something is selected; every student is a row card with an initials avatar and a start edge in its stage status's colour, and a selected row takes the project's tone."
     }
   ]
 }

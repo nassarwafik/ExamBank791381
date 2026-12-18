@@ -601,7 +601,7 @@ const SCRIPTED = [
   } })),
   // UX-R10 — the project tracker: its dashboard, the student cards, a student profile, the analytics (charts measured like the
   // report chart) and the stage settings.
-  ...[["project-dashboard", null], ["project-students", /تقدّم الطلاب/], ["project-profile", /تقدّم الطلاب/], ["project-analytics", /الإحصائيات/], ["project-settings", /إعداد/], ["project-matrix", /التقييم الجماعي/]].map(([id, view]) => ({
+  ...[["project-dashboard", null], ["project-students", /تقدّم الطلاب/], ["project-profile", /تقدّم الطلاب/], ["project-analytics", /الإحصائيات/], ["project-settings", /إعداد/], ["project-matrix", /التقييم الجماعي/], ["project-bulk", /التقييم الجماعي/]].map(([id, view]) => ({
     id, role: "teacher", nav: "المشاريع", chartSel: id === "project-analytics" ? ".eb-project-analytics .eb-chart-canvas" : null, run: async page => {
       await page.getByRole("button", { name: "فتح المشروع" }).first().click({ timeout: 15000 });
       await page.getByRole("group", { name: "أقسام المشروع" }).waitFor({ timeout: 15000 });
@@ -612,6 +612,10 @@ const SCRIPTED = [
         await page.locator("#eb-student-profile-title").waitFor({ timeout: 15000 });
       }
       if (id === "project-analytics") await page.locator(".eb-heatmap").waitFor({ timeout: 15000 });
+      if (id === "project-bulk") {                                               // PC7 — one stage for the class, its ready students selected
+        await page.getByRole("button", { name: "حسب المرحلة" }).click({ timeout: 15000 });
+        await page.getByRole("button", { name: "تحديد الجاهزين" }).click({ timeout: 15000 });
+      }
       if (id === "project-matrix") {                                             // Phase G1 — the class matrix
         await page.getByRole("button", { name: "جدول العلامات" }).click({ timeout: 15000 });
         await page.locator(".eb-score-grid-table").waitFor({ timeout: 15000 });

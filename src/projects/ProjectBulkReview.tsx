@@ -8,6 +8,8 @@ import { useConfirm } from "../ui/useConfirm";
 import { IconCheck } from "../icons";
 import { bulkNoticeText, type BulkTotals } from "./bulkReview";
 import ProjectScoreGrid from "./ProjectScoreGrid";
+import { projectLook, nameInitials } from "./projectLook";
+import "./project-review-cards.css";
 import type { ProjectGroup, StageStatus, TrackMeta } from "./types";
 
 type Props = {
@@ -41,6 +43,12 @@ const cellOf = (s: BoardStudent, stageId: string): BoardCell => {
 };
 const keyOf = (studentId: string, stageId: string) => studentId + "|" + stageId;
 const parseKey = (key: string) => { const i = key.indexOf("|"); return { studentId: key.slice(0, i), stageId: key.slice(i + 1) }; };
+/** PC7 — a count as a small pill. The text and the accessible name stay «(n)»; the sheet draws only the number (its drawn copy
+ * carries an empty alternative text, so it is never read twice). */
+const CountPill = ({ n }: { n: number }) => (
+  <span className="eb-pc-count" data-n={n} data-zero={n === 0 || undefined}>({n})</span>
+);
+const STATUS_ORDER: StageStatus[] = ["approved", "ready_for_review", "in_progress", "not_started"];
 const ERROR_TEXT: Record<string, string> = { not_member: "الطالب لم يعد في الصف", stage_inactive: "المرحلة غير مفعّلة", conflict: "تعارض مؤقت", invalid: "قيمة غير صحيحة", failed: "تعذر الحفظ" };
 
 /**
@@ -143,6 +151,12 @@ export default function ProjectBulkReview({ token, projectCode, classId, tracks,
     ? pairs.map(p => keyOf(p.student.studentId, p.stage.stageId))
     : stage && board ? board.students.map(s => keyOf(s.studentId, stage.stageId)) : [];
   const selectedVisible = visibleKeys.filter(k => selected.has(k));
+  // PC7 — where the chosen stage stands across the class (read only; the selection buttons below act on it).
+  const stageCounts = useMemo(() => {
+    const m: Record<StageStatus, number> = { approved: 0, ready_for_review: 0, in_progress: 0, not_started: 0 };
+    if (stage && board) for (const s of board.students) m[cellOf(s, stage.stageId).status]++;
+    return m;
+  }, [stage, board]);
   const allVisibleSelected = visibleKeys.length > 0 && selectedVisible.length === visibleKeys.length;
 
   function toggle(key: string) {
@@ -198,10 +212,21 @@ export default function ProjectBulkReview({ token, projectCode, classId, tracks,
     if (ok) await apply("approved", self ? "تم تأكيد" : "تم اعتماد", keys);
   }
 
+  const look = projectLook(projectCode);
+  const head = (
+    <div className="eb-pc-section-head">
+      <span className="eb-pc-section-cover" aria-hidden="true"><IconCheck size={22} /></span>
+      <div className="eb-pc-section-text">
+        <h2 id="eb-bulk-review-title" className="eb-subheading">التقييم الجماعي</h2>
+        {board && <p className="eb-muted">حدّد الطلاب والمراحل ثم اعتمدها دفعة واحدة. الاعتماد لا يحتاج علامة، ويمكن إضافة علامة موحّدة اختياريًا.</p>}
+      </div>
+    </div>
+  );
+
   if (!board) {
     return (
-      <section className="eb-bulk-review" aria-labelledby="eb-bulk-review-title">
-        <h2 id="eb-bulk-review-title" className="eb-subheading">التقييم الجماعي</h2>
+      <section className="eb-bulk-review eb-pc-bulk" data-tone={look.tone} aria-labelledby="eb-bulk-review-title">
+        {head}
         {loading && <p className="eb-muted" role="status">جارٍ تحميل بيانات الصف...</p>}
         {!loading && error && <div className="platform-error assignment-inline-message" role="alert">{error} <button type="button" className="eb-button is-small" onClick={() => void load()}>إعادة المحاولة</button></div>}
       </section>
@@ -215,21 +240,20 @@ export default function ProjectBulkReview({ token, projectCode, classId, tracks,
     <span className="eb-bulk-cell">
       <StatusBadge tone={STAGE_STATUS_TONE[cell.status]}>{stageStatusLabel(cell.status)}</StatusBadge>
       {cell.selfReported && <StatusBadge tone="warn">حدّدها الطالب</StatusBadge>}
-      {cell.score !== null && <span className="eb-muted" dir="ltr">{fmtContribution(cell.score)} / 100</span>}
+      {cell.score !== null && <span className="eb-muted eb-pc-score" dir="ltr">{fmtContribution(cell.score)} / 100</span>}
     </span>
   );
 
   return (
-    <section className="eb-bulk-review" aria-labelledby="eb-bulk-review-title">
-      <h2 id="eb-bulk-review-title" className="eb-subheading">التقييم الجماعي</h2>
-      <p className="eb-muted">حدّد الطلاب والمراحل ثم اعتمدها دفعة واحدة. الاعتماد لا يحتاج علامة، ويمكن إضافة علامة موحّدة اختياريًا.</p>
+    <section className="eb-bulk-review eb-pc-bulk" data-tone={look.tone} aria-labelledby="eb-bulk-review-title">
+      {head}
       {locked && <p className="platform-warning assignment-inline-message" role="status">الصف مؤرشف — للقراءة فقط.</p>}
       {error && <div className="platform-error assignment-inline-message" role="alert">{error}</div>}
       {notice && <div className="platform-notice assignment-inline-message" role="status" aria-live="polite">{notice}</div>}
 
       <div className="eb-segmented eb-bulk-modes" role="group" aria-label="طريقة العرض">
-        <button type="button" aria-pressed={mode === "ready"} onClick={() => changeMode("ready")}>بانتظار الاعتماد ({readyPairs.length})</button>
-        <button type="button" aria-pressed={mode === "self"} onClick={() => changeMode("self")}>حدّدها الطلاب ({selfPairs.length})</button>
+        <button type="button" aria-pressed={mode === "ready"} onClick={() => changeMode("ready")}>بانتظار الاعتماد <CountPill n={readyPairs.length} /></button>
+        <button type="button" aria-pressed={mode === "self"} onClick={() => changeMode("self")}>حدّدها الطلاب <CountPill n={selfPairs.length} /></button>
         <button type="button" aria-pressed={mode === "stage"} onClick={() => changeMode("stage")}>حسب المرحلة</button>
         <button type="button" aria-pressed={mode === "grid"} onClick={() => changeMode("grid")}>جدول العلامات</button>
       </div>
@@ -251,11 +275,24 @@ export default function ProjectBulkReview({ token, projectCode, classId, tracks,
               ))}
             </select>
           </label>
+          {stage && board.students.length > 0 && (
+            <div className="eb-pc-stage-summary">
+              <p className="eb-pc-stage-summary-text">
+                اعتُمدت لـ <strong>{stageCounts.approved}</strong> من {board.students.length} طالب
+              </p>
+              <span className="eb-pc-stage-meter" aria-hidden="true"><span style={{ inlineSize: Math.round(stageCounts.approved / board.students.length * 100) + "%" }} /></span>
+              <ul className="eb-pc-stage-chips" aria-label={"حالة المرحلة " + stage.stageId + " في الصف"}>
+                {STATUS_ORDER.map(st => (
+                  <li key={st} data-status={st} data-zero={stageCounts[st] === 0 || undefined}>{stageStatusLabel(st)} <strong>{stageCounts[st]}</strong></li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       )}
 
       {mode !== "grid" && !locked && visibleKeys.length > 0 && (
-        <div className="eb-bulk-bar eb-bulk-review-bar" role="region" aria-label="إجراءات التقييم الجماعي">
+        <div className="eb-bulk-bar eb-bulk-review-bar" role="region" aria-label="إجراءات التقييم الجماعي" data-selected={selectedVisible.length > 0 || undefined}>
           <span className="eb-bulk-summary" role="status">{selectedVisible.length} محدد من {visibleKeys.length}</span>
           <div className="eb-bulk-groups">
             <div className="eb-bulk-group">
@@ -298,7 +335,7 @@ export default function ProjectBulkReview({ token, projectCode, classId, tracks,
             <div className="eb-chip-group" role="group" aria-label="مسار القائمة">
               {[{ trackId: "all", title: "كل المسارات" }, ...tracks].map(t => {
                 const n = t.trackId === "all" ? modePairs.length : modePairs.filter(p => p.stage.track === t.trackId).length;
-                return <button key={t.trackId} type="button" className="eb-chip-button" aria-pressed={listTrack === t.trackId} onClick={() => { setListTrack(t.trackId); setSelected(new Set()); setItemErrors({}); }}>{t.title} ({n})</button>;
+                return <button key={t.trackId} type="button" className="eb-chip-button" aria-pressed={listTrack === t.trackId} onClick={() => { setListTrack(t.trackId); setSelected(new Set()); setItemErrors({}); }}>{t.title} <CountPill n={n} /></button>;
               })}
             </div>
           )}
@@ -314,6 +351,9 @@ export default function ProjectBulkReview({ token, projectCode, classId, tracks,
               return (
                 <li key={g.key} className="eb-review-group">
                   <div className="eb-review-group-head">
+                    {groupBy === "student"
+                      ? <span className="eb-pc-avatar eb-pc-row-avatar" aria-hidden="true">{nameInitials(g.title)}</span>
+                      : <span className="eb-pc-stage-tag" aria-hidden="true">{g.pairs[0].stage.stageId}</span>}
                     <h3 className="eb-review-group-title">{g.title}{g.code ? <span className="eb-muted"> {g.code}</span> : null} <span className="eb-review-group-count">({g.pairs.length})</span></h3>
                     {!locked && (
                       <button type="button" className="eb-button is-small" disabled={busy || scoreInvalid} onClick={() => void apply("approved", mode === "self" ? "تم تأكيد" : "تم اعتماد", keys)}>
@@ -325,9 +365,10 @@ export default function ProjectBulkReview({ token, projectCode, classId, tracks,
                     {g.pairs.map(({ student, stage: st }) => {
                       const key = keyOf(student.studentId, st.stageId);
                       return (
-                        <li key={key} className={"eb-bulk-row" + (selected.has(key) ? " is-selected" : "")}>
+                        <li key={key} className={"eb-bulk-row" + (selected.has(key) ? " is-selected" : "")} data-status={cellOf(student, st.stageId).status}>
                           <label className="eb-bulk-row-main">
                             {!locked && checkbox(key, student.displayName + " — " + st.stageId)}
+                            {groupBy === "stage" && <span className="eb-pc-avatar eb-pc-row-avatar" aria-hidden="true">{nameInitials(student.displayName)}</span>}
                             {groupBy === "stage" ? <strong>{student.displayName}</strong> : <span className="eb-stage-code">{st.stageId}</span>}
                             {groupBy === "student" && <span>{st.title}</span>}
                             {groupBy === "student" && <span className="eb-muted">{tracks.find(t => t.trackId === st.track)?.title || st.track}</span>}
@@ -355,11 +396,12 @@ export default function ProjectBulkReview({ token, projectCode, classId, tracks,
             {board.students.map(student => {
               const key = keyOf(student.studentId, stage.stageId);
               return (
-                <li key={key} className={"eb-bulk-row" + (selected.has(key) ? " is-selected" : "")}>
+                <li key={key} className={"eb-bulk-row" + (selected.has(key) ? " is-selected" : "")} data-status={cellOf(student, stage.stageId).status}>
                   <label className="eb-bulk-row-main">
                     {!locked && checkbox(key, student.displayName)}
+                    <span className="eb-pc-avatar eb-pc-row-avatar" aria-hidden="true">{nameInitials(student.displayName)}</span>
                     <strong>{student.displayName}</strong>
-                    {student.code ? <span className="eb-muted">{student.code}</span> : null}
+                    {student.code ? <span className="eb-muted eb-pc-row-code">{student.code}</span> : null}
                   </label>
                   {cellBadge(cellOf(student, stage.stageId))}
                   {itemErrors[key] && <small className="eb-stage-row-error" role="alert">{itemErrors[key]}</small>}

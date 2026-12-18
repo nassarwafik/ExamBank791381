@@ -6,9 +6,11 @@ import { useConfirm } from "../ui/useConfirm";
 import SectionHeader from "../ui/SectionHeader";
 import EmptyState from "../ui/EmptyState";
 import VisuallyHidden from "../ui/VisuallyHidden";
-import { IconPlus } from "../icons";
+import { IconPlus, IconSliders, IconWarning } from "../icons";
+import { projectLook } from "./projectLook";
+import "./project-review-cards.css";
 import type { ProjectStage, ProjectGroup, TrackMeta } from "./types";
-import { SAVE_LABELS } from "../teacher/saveLabels";
+import { SAVE_LABELS, SAVE_STATE_LABELS } from "../teacher/saveLabels";
 
 type Template = { stages: ProjectStage[]; groups: ProjectGroup[]; trackWeights: Record<string, number>; config: Record<string, number>; templateRevision?: number };
 type Props = {
@@ -137,10 +139,19 @@ export default function ProjectStageSettings({ token, projectCode, classId, trac
   const visibleGroups = groups.filter(g => !groupFilter || g.groupId === groupFilter);
   const rowsFor = (groupId: string) => ((byGroup.get(groupId) || []) as ProjectStage[]).filter(st => !term || st.title.toLowerCase().includes(term) || st.stageId.toLowerCase().includes(term));
   const anyRows = visibleGroups.some(g => rowsFor(g.groupId).length > 0);
+  const look = projectLook(projectCode);
+  // PC8 — a group's weight: what its active stages weigh together inside the track (the stages the grade counts).
+  const groupWeight = (groupId: string) => ((byGroup.get(groupId) || []) as ProjectStage[]).filter(st => st.active !== false).reduce((sum, st) => sum + (Number.isFinite(st.weight) ? (st.weight as number) : 1), 0);
 
   return (
-    <section className="eb-stage-settings" aria-labelledby="eb-stage-settings-title">
-      <h2 id="eb-stage-settings-title" className="eb-subheading">إعداد المراحل</h2>
+    <section className="eb-stage-settings eb-pc-settings" data-tone={look.tone} aria-labelledby="eb-stage-settings-title">
+      <div className="eb-pc-section-head">
+        <span className="eb-pc-section-cover" aria-hidden="true"><IconSliders size={22} /></span>
+        <div className="eb-pc-section-text">
+          <h2 id="eb-stage-settings-title" className="eb-subheading">إعداد المراحل</h2>
+          <p className="eb-muted">لكل مسار مجموعاته ومراحله: عدّل العنوان والوزن والترتيب، وحدّد هل المرحلة إلزامية ومفعّلة. لا يُطبَّق شيء قبل «{SAVE_LABELS.saveChanges}».</p>
+        </div>
+      </div>
       {readOnly && <p className="platform-warning assignment-inline-message" role="status">الصف مؤرشف — الإعداد للقراءة فقط.</p>}
       {error && <div className="platform-error assignment-inline-message" role="alert">{error}</div>}
       {notice && <div className="platform-notice assignment-inline-message" role="status" aria-live="polite">{notice}</div>}
@@ -155,7 +166,12 @@ export default function ProjectStageSettings({ token, projectCode, classId, trac
           </select>
         </label>
         <label className="eb-field-inline eb-project-search">بحث<input type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="ابحث عن مرحلة..." /></label>
-        {!readOnly && <button type="button" className="eb-button is-primary" disabled={busy} onClick={() => void save()}>{SAVE_LABELS.saveChanges}</button>}
+        {!readOnly && (
+          <div className="eb-pc-save">
+            {dirty && <span className="eb-pc-dirty">{SAVE_STATE_LABELS.dirty}</span>}
+            <button type="button" className="eb-button is-primary" disabled={busy} onClick={() => void save()}>{SAVE_LABELS.saveChanges}</button>
+          </div>
+        )}
       </div>
 
       {!groups.length && <EmptyState compact title="لا توجد مجموعات مراحل في هذا المسار." />}
@@ -165,11 +181,14 @@ export default function ProjectStageSettings({ token, projectCode, classId, trac
         if (term && !rows.length) return null;
         return (
           <section key={g.groupId} className="eb-stage-settings-group" aria-label={g.title}>
-            <SectionHeader level={3} title={g.title} count={rows.length} actions={!readOnly && <button type="button" className="eb-button is-small" onClick={() => addStage(g.groupId)}><IconPlus size={16} />إضافة مرحلة</button>} />
+            <SectionHeader level={3} title={g.title} count={rows.length} actions={<>
+              <span className="eb-pc-weight-sum">وزن المجموعة <strong>{groupWeight(g.groupId)}</strong></span>
+              {!readOnly && <button type="button" className="eb-button is-small" onClick={() => addStage(g.groupId)}><IconPlus size={16} />إضافة مرحلة</button>}
+            </>} />
             {rows.length ? (
               <ul className="eb-stage-form-list">
                 {rows.map(stage => (
-                  <li key={stage.stageId} className={"eb-stage-form-row" + (stage.active === false ? " is-inactive" : "")}>
+                  <li key={stage.stageId} className={"eb-stage-form-row" + (stage.active === false ? " is-inactive" : "")} data-required={stage.required !== false || undefined}>
                     <span className="eb-stage-code">{stage.stageId}</span>
                     <label className="eb-stage-form-title"><VisuallyHidden>عنوان المرحلة {stage.stageId}</VisuallyHidden><input value={stage.title} disabled={readOnly} onChange={e => editStage(stage.stageId, { title: e.target.value })} /></label>
                     <label className="eb-stage-form-num">الوزن<input type="number" min={0.5} step={0.5} value={stage.weight ?? 1} disabled={readOnly} onChange={e => editStage(stage.stageId, { weight: Number(e.target.value) })} /></label>
@@ -186,6 +205,7 @@ export default function ProjectStageSettings({ token, projectCode, classId, trac
 
       {!readOnly && (
         <section className="eb-stage-danger-zone" aria-labelledby="eb-stage-danger-title">
+          <span className="eb-pc-danger-cover" aria-hidden="true"><IconWarning size={20} /></span>
           <SectionHeader level={3} id="eb-stage-danger-title" title="تصفير المشروع للصف" description={<>يحذف كل تقدّم الطلاب وملاحظاتهم في هذا المشروع لهذا الصف ويعيد المراحل إلى النسخة الجديدة. <strong>الصف وحسابات الطلاب لا تُحذف.</strong> لا يمكن التراجع.</>} />
           <button type="button" className="eb-button is-danger" disabled={busy} onClick={() => void resetProject()}>{busy ? "جارٍ التصفير…" : "تصفير المشروع…"}</button>
         </section>

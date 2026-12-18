@@ -339,7 +339,7 @@ export default function ProjectScoreGrid({ token, projectCode, classId, tracks, 
       </div>
 
       {!locked && (
-        <div className="eb-bulk-bar eb-bulk-review-bar eb-score-grid-bar" role="region" aria-label="حفظ العلامات">
+        <div className="eb-bulk-bar eb-bulk-review-bar eb-score-grid-bar" role="region" aria-label="حفظ العلامات" data-selected={pendingCount > 0 || undefined}>
           <span className="eb-bulk-summary" role="status">{pendingCount || invalid ? pendingCount + " تغيير جاهز للحفظ" + (invalid ? " · " + invalid + " غير صحيحة" : "") : "لا توجد تغييرات"}</span>
           <div className="eb-bulk-group">
             <button type="button" className="eb-button is-primary is-small" disabled={busy || !pendingCount || invalid > 0} onClick={() => void save()}>{busy ? SAVE_LABELS.saving : "حفظ العلامات" + (pendingCount ? " (" + pendingCount + ")" : "")}</button>
