@@ -119,7 +119,27 @@ export type MessageView = {
   editableUntil?: string;
   canDelete?: boolean;
   deletableUntil?: string;
+  /** Phase PN1 — an automatic message of the platform (a project reminder or congratulation), sent in the teacher's name. */
+  automated?: boolean;
+  /** Phase PN1 — where the automatic message leads: the project's form, its stages, or the project itself (identifiers only). */
+  projectLink?: ProjectLink;
 };
+
+/** Phase PN1 — the link of an automatic project message. */
+export type ProjectLinkTarget = "form" | "stages" | "project";
+export type ProjectLink = { projectCode: string; target: ProjectLinkTarget };
+/** The button text of a project link. */
+export function projectLinkLabel(link: ProjectLink): string {
+  return link.target === "form" ? "افتح الاستمارة" : "افتح المشروع";
+}
+/** A server project link, or undefined when malformed (never a half-built button). */
+export function projectLinkOf(v: unknown): ProjectLink | undefined {
+  if (!v || typeof v !== "object") return undefined;
+  const o = v as Record<string, unknown>;
+  const code = typeof o.projectCode === "string" && /^[A-Za-z0-9_-]{1,128}$/.test(o.projectCode) ? o.projectCode : "";
+  const target = o.target === "form" || o.target === "stages" || o.target === "project" ? o.target : null;
+  return code && target ? { projectCode: code, target } : undefined;
+}
 
 /** M.5 — whether the reader may still edit / delete `m` at `now` (ms), from the server's hints. */
 export function canEditMessage(m: MessageView, now: number): boolean {

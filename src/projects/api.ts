@@ -22,3 +22,10 @@ export function trackerGetBlob(token: string, projectCode: string, resource: str
 export function trackerPost<T>(token: string, projectCode: string, body: Record<string, unknown>): Promise<T> {
   return projectApi<T>(token, "/api/project-tracker", { method: "POST", body: JSON.stringify({ projectCode, ...body }) });
 }
+
+// Phase PN1 — the teacher's project reminder (docs/enterprise-project-notices-pn1.md): no list = the whole class; the answer
+// carries counts only. One helper for the class toolbar's «ذكّر الطلاب» and the profile's «ذكّر بالمشروع».
+export type RemindCounts = { sent?: number; nothing?: number; alreadySent?: number; notMember?: number; failed?: number };
+export function remindStudents(token: string, projectCode: string, classId: string, studentIds?: string[] | null): Promise<RemindCounts> {
+  return trackerPost<RemindCounts>(token, projectCode, { action: "students.remind", classId, ...(studentIds ? { studentIds } : {}) });
+}

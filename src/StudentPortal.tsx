@@ -6,7 +6,7 @@ import StudentMobileNav from "./shell/StudentMobileNav";
 import { scrollToStudentSection } from "./shell/studentQuickNav";
 import SubNav from "./ui/SubNav";
 import { studentViews, viewFromHash, viewHash, viewHeading, isStudentViewHash, type StudentView } from "./student/portalViews";
-import type { StudentProjectDrill, StudentProjectDrillOutcome } from "./projects/studentProjectDrill";
+import type { StudentProjectDrill, StudentProjectDrillOutcome, StudentProjectTarget } from "./projects/studentProjectDrill";
 import StudentProjectPanel from "./projects/StudentProjectPanel";
 import type { ProjectEvaluationBrief } from "./projects/projectEvaluation";
 import type { FeedPost, ReactionId } from "./achievements";
@@ -34,7 +34,7 @@ import InstallAppCard from "./pwa/InstallAppCard";
 import MessagePushCard from "./pwa/MessagePushCard";
 import StudentGamesPage from "./games/StudentGamesPage";
 import StudentMessagesPage, { type StudentMessagesTab } from "./messages/StudentMessagesPage";
-import { fetchNotificationCenter, fetchNotificationCounts, markNotificationEventRead, isMessageNotification, isAssignmentRoute, type NotificationItem, type NotificationCounts } from "./notifications/notificationsClient";
+import { fetchNotificationCenter, fetchNotificationCounts, markNotificationEventRead, isMessageNotification, isAssignmentRoute, isProjectNotification, projectNoticeTarget, type NotificationItem, type NotificationCounts } from "./notifications/notificationsClient";
 import type { NotificationCounts as BellCounts } from "./notifications/NotificationBell";
 import { FILTERS, groupTasks, matchesFilter, medalsFor, nowItems, sortTaskFirst, type PortalFilter } from "./student/portalPresentation";
 import { normalizeStrength } from "./student/strengthPresentation";
@@ -289,9 +289,9 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
     }
   }
   /** Phase 12D — ask the (already mounted) project panel to open `projectCode` from its OWN response. No read here. */
-  function routeProject(projectCode: string) {
+  function routeProject(projectCode: string, target?: StudentProjectTarget) {
     goView("projects", null);                                                         // UX-S2: the view first; the drill places focus
-    setProjectDrill({ seq: ++projectDrillSeq.current, projectCode });
+    setProjectDrill({ seq: ++projectDrillSeq.current, projectCode, ...(target ? { target } : {}) });
   }
   /** The panel resolved drill `seq`. Only the newest request acts (an older report is ignored). */
   function projectDrillConsumed(seq: number, outcome: StudentProjectDrillOutcome) {
@@ -339,6 +339,7 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
     if (item.unread) void acknowledgeEvent(item.id);
     if (item.type === "learning_module_published") { void routeMaterial(item.courseId, item.moduleId); return; }
     if (item.type === "teacher_reaction" || item.type === "teacher_note") { routeRecognition(item.postId); return; }
+    if (isProjectNotification(item)) { routeProject(item.projectCode, projectNoticeTarget(item)); return; }   // Phase PN1
     if (item.type === "lesson_reminder" || item.type === "lesson_changed") { goView("tasks", null); return; }   // TU11: a change, too   // Tadris+ TU7 — «حصصي» lives in «الواجبات»
     if (isAssignmentRoute(item)) routeAssignment(item.assignmentId);
   }
@@ -473,7 +474,8 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
   // /api/student-dashboard refresh stays the only session authority when the student comes back.
   // Phase 6C — the Messages view's counts (its own polls and mark responses) are fresher than anything the portal
   // started before: they take a new sequence number, so an older in-flight portal read can never overwrite them.
-  if (messagesOpen) return <StudentMessagesPage token={token} initialTab={messagesTab} onUnreadChange={u => applyUnread(++unreadSeq.current, { total: u.totalUnread, capped: u.totalCapped })} onBack={() => { setMessagesOpen(false); invalidateNotifications(); void loadMessagesUnread(); window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" }); }} />;
+  if (messagesOpen) return <StudentMessagesPage token={token} initialTab={messagesTab}
+    onOpenProject={link => { setMessagesOpen(false); invalidateNotifications(); void loadMessagesUnread(); routeProject(link.projectCode, link.target === "form" ? "form" : "project"); }} onUnreadChange={u => applyUnread(++unreadSeq.current, { total: u.totalUnread, capped: u.totalCapped })} onBack={() => { setMessagesOpen(false); invalidateNotifications(); void loadMessagesUnread(); window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" }); }} />;
   if (gamesOpen) return <StudentGamesPage token={token} openGames={openGames ?? undefined} onBack={() => { setGamesOpen(false); window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" }); }} />;
 
   const stats = data?.stats;

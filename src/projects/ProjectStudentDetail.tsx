@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { trackerGet, trackerPost } from "./api";
+import { trackerGet, trackerPost, remindStudents } from "./api";
 import { fmtDate, stagesByGroup } from "./helpers";
 import { STAGE_STATUS_ORDER, STAGE_STATUS_TONE, STAGE_STATUS_CLASS, stageStatusLabel, normalizeStageStatus, toneForTrack } from "./teacherPresentation";
 import ProgressBar from "../ui/ProgressBar";
@@ -405,6 +405,20 @@ export default function ProjectStudentDetail({ token, projectCode, classId, stud
   // Phase P4 — moving to another student (or another track's view is unaffected) drops this profile's drafts, so unsaved
   // scores, decisions or notes are confirmed first.
   const { confirm, confirmDialog } = useConfirm();
+  // Phase PN1 — «ذكّر بالمشروع»: this student's reminder (bell + an automatic message in their conversation with the teacher). The
+  // server sends it only when the student still has work left, at most once an hour; the notice says which.
+  const [reminding, setReminding] = useState(false);
+  async function remindStudent() {
+    setReminding(true); setError(""); setNotice("");
+    try {
+      const r = await remindStudents(token, projectCode, classId, [studentId]);
+      setNotice(r.sent ? "أُرسل التذكير إلى الطالب: إشعار ورسالة تلقائية فيها تقدّمه وما بقي له ورابط الاستمارة."
+        : r.alreadySent ? "ذُكّر هذا الطالب خلال الساعة الأخيرة."
+          : r.nothing ? "لا ينقص هذا الطالب شيء: أنهى المراحل وسلّم الاستمارة."
+            : "تعذر إرسال التذكير.");
+    } catch (e) { setError(e instanceof Error && e.message ? e.message : "تعذر إرسال التذكير."); }
+    finally { setReminding(false); }
+  }
   function goToSibling(target: SiblingRef) {
     if (!unsavedDrafts) { onOpenSibling?.(target.studentId); return; }
     void confirm({ title: "تغييرات لم تُحفظ", message: "في ملف هذا الطالب " + (pendingCount || "") + (pendingCount ? " تغيير" : "ملاحظة") + " لم يُحفظ بعد. هل تريد تجاهله والانتقال إلى " + target.displayName + "؟", confirmLabel: "تجاهل والانتقال", cancelLabel: "البقاء هنا", tone: "danger" })
@@ -428,6 +442,7 @@ export default function ProjectStudentDetail({ token, projectCode, classId, stud
         {detail && <p className="eb-muted">{detail.student.code ? "الكود " + detail.student.code + " · " : ""}آخر تحديث: {fmtDate(detail.summary.updatedAt)}</p>}
       </div>
       {detail?.readOnly && <StatusBadge tone="warn">مؤرشف — للقراءة فقط</StatusBadge>}
+      {detail && !detail.readOnly && <button type="button" className="eb-button is-small eb-student-remind" disabled={reminding} onClick={() => void remindStudent()}>{reminding ? "جارٍ إرسال التذكير…" : "ذكّر بالمشروع"}</button>}
       {siblingNav}
       {confirmDialog}
     </div>

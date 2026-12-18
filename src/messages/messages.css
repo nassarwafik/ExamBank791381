@@ -344,6 +344,10 @@
 .eb-msg.is-mine .eb-msg-action:focus-visible{ outline-color:var(--eb-surface); }
 .eb-msg-thread.is-feed .eb-msg .eb-msg-action{ color:var(--eb-text-secondary); }
 .eb-msg-thread.is-feed .eb-msg .eb-msg-action:hover{ background:var(--eb-surface-2); color:var(--eb-text-heading); }
+/* Phase PN1 — an automatic message of the platform: a quiet tag, and the button to the project it is about. */
+.eb-msg-automated{ font-size:11px; line-height:1.4; color:var(--eb-muted); font-weight:var(--eb-fw-semibold); }
+.eb-msg.is-mine .eb-msg-automated{ color:var(--eb-primary-050); }
+.eb-msg-project-link{ margin-block-start:var(--eb-space-2); }
 .eb-msg-edited{ font-size:11px; line-height:1.4; color:var(--eb-muted); font-style:italic; }
 .eb-msg.is-mine .eb-msg-edited{ color:var(--eb-primary-050); }
 .eb-msg-thread.is-feed .eb-msg .eb-msg-edited{ color:var(--eb-muted); }

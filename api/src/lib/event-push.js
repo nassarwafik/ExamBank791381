@@ -18,6 +18,7 @@ const { resultsReleased } = require("./results-release");
 const { isTutoringClass } = require("./class-type");
 const { normalizeClassStatus } = require("./class-lifecycle");
 const { isLessonDocument, lessonBlobName, lessonChangeStillTrue } = require("./tutoring-lessons");
+const { classHasProject } = require("./project-tracker/class-programs");   // Phase PN1
 
 const AP = "platform/assignments/", UP = "platform/users/", SP = "platform/submissions/";
 const SEND_CONCURRENCY = 8;
@@ -51,6 +52,14 @@ async function pushForEvent(container, event, deps = {}, log = null) {
       const [lesson, classroom, u] = await Promise.all([dl(container, lessonBlobName(classId, lessonId)), dl(container, "platform/classes/" + classId + ".json"), dl(container, UP + String(event.studentId || "") + ".json")]);
       const stillTrue = event.type === "lesson_changed" ? lessonChangeStillTrue(lesson, { change: event.data.change, scheduledAt: event.data.scheduledAt }) : lesson && lesson.status === "planned";
       if (!isLessonDocument(lesson, classId) || !stillTrue || !classroom || !isTutoringClass(classroom) || normalizeClassStatus(classroom) === "archived") return { status: "hidden" };
+      return recipientOk(u, classId) ? await sendAll(container, [String(u.userId)], event.type, deps, log) : { status: "sent", recipients: 0, delivered: 0 };
+    }
+    // Phase PN1 — a project notice: the class must still be open and run the project, and the student still a member of it.
+    if (event.type === "project_reminder" || event.type === "project_form_submitted" || event.type === "project_completed") {
+      const classId = String((event.data && event.data.classId) || ""), projectCode = String((event.data && event.data.projectCode) || "");
+      if (event.scope !== "student" || !classId || !projectCode) return { status: "hidden" };
+      const [classroom, u] = await Promise.all([dl(container, "platform/classes/" + classId + ".json"), dl(container, UP + String(event.studentId || "") + ".json")]);
+      if (!classroom || normalizeClassStatus(classroom) === "archived" || !classHasProject(classroom, projectCode)) return { status: "hidden" };
       return recipientOk(u, classId) ? await sendAll(container, [String(u.userId)], event.type, deps, log) : { status: "sent", recipients: 0, delivered: 0 };
     }
     const assignmentId = String((event.data && event.data.assignmentId) || "");

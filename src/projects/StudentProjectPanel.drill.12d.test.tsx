@@ -253,3 +253,32 @@ describe("12D review fix — a stale drill never auto-opens the ONLY remaining p
     expect(urls.map(u => u.split(" ")[1])).toEqual(["old", "new"]);
   });
 });
+
+// Phase PN1 — a reminder's link names the target too: «form» opens that project's exam form (its own read), once; the student's own
+// navigation afterwards (back, a card) opens the project, never the form again.
+describe("PN1 panel — a link to the project's form", () => {
+  const withForm = (p: ReturnType<typeof project>) => ({ ...p, examForm: { title: "الاستمارة", state: "open", status: "draft", started: false, answered: 0, total: 30 } });
+  const TWO_FORMS = { ...TWO, projects: [withForm(project("P1", "مشروع الكتاب")), withForm(project("P2", "مشروع الشبكة"))] };
+  const formReads = () => urls.filter(u => u.includes("/api/student-project-exam-form")).length;
+  it("target «form» opens P2's form (its own read), once", async () => {
+    const { rerender } = render(<Panel />);
+    await settle(0, 200, TWO_FORMS);
+    rerender(<Panel drill={{ seq: 1, projectCode: "P2", target: "form" }} />);
+    await act(async () => { await Promise.resolve(); await Promise.resolve(); });
+    expect(consumed).toEqual([[1, "opened"]]);
+    expect(urls.some(u => u.includes("/api/student-project-exam-form?projectCode=P2"))).toBe(true);   // the form asked for P2's own data
+    expect(openCode()).toBeNull();                                           // the form replaces the project view
+    rerender(<Panel drill={null} />);
+    expect(formReads()).toBe(1);
+  });
+  it("without a target the project opens as before; back then a card opens a project, never the form", async () => {
+    const { rerender } = render(<Panel />);
+    await settle(0, 200, TWO_FORMS);
+    rerender(<Panel drill={{ seq: 1, projectCode: "P2" }} />);
+    expect(openCode()).toBe("P2");
+    expect(formReads()).toBe(0);
+    fireEvent.click(screen.getByRole("button", { name: /العودة إلى المشاريع/ }));
+    fireEvent.click(within(document.querySelectorAll(".eb-sp-project-card")[0] as HTMLElement).getAllByRole("button")[0] ?? document.querySelectorAll(".eb-sp-project-card")[0]);
+    expect(formReads()).toBe(0);
+  });
+});

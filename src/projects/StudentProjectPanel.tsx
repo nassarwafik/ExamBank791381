@@ -121,9 +121,9 @@ function openingFilter(project: StudentProject, trackId: string): StageFilter {
   return project.stages.some(st => st.active !== false && st.track === trackId && stageKind(project.progress ? project.progress[st.stageId] : undefined) === "remaining") ? "remaining" : "all";
 }
 
-function OneProject({ project, contribution, onBack, token, onChanged, readOnly = false }: { project: StudentProject; contribution: ProjectStrength | null; onBack: (() => void) | null; token: string; onChanged: () => void; readOnly?: boolean }) {
+function OneProject({ project, contribution, onBack, token, onChanged, readOnly = false, openForm = false }: { project: StudentProject; contribution: ProjectStrength | null; onBack: (() => void) | null; token: string; onChanged: () => void; readOnly?: boolean; /** PN1 — open on the form (a reminder's link) */ openForm?: boolean }) {
   const [track, setTrack] = useState<string>(project.tracks[0]?.trackId || "");
-  const [formOpen, setFormOpen] = useState(false);                               // Phase F2-UI: the exam form replaces the project view while open
+  const [formOpen, setFormOpen] = useState(() => openForm && !!project.examForm);                               // Phase F2-UI: the exam form replaces the project view while open
   const [diagramsOpen, setDiagramsOpen] = useState(false);
   const [attach, setAttach] = useState<{ picture: Blob; title: string; seq: number } | null>(null);
   // DG19 — from an image question of the form to the editor, on the template its teacher chose; the attach panel then offers that
@@ -339,6 +339,10 @@ export default function StudentProjectPanel({ token, contributions = [], onEvalu
   const [reloadNonce, setReloadNonce] = useState(0);                            // P2: re-read after the student's own write
   const [openCode, setOpenCode] = useState<string>("");
   const [consumed, setConsumed] = useState<{ seq: number; outcome: StudentProjectDrillOutcome } | null>(null);
+  // Phase PN1 — the drill that opened the shown project, when it asked for the form: the detail is re-created for it (its key), so a
+  // second link to the same project opens the form again.
+  // The student's own navigation (back, a card) clears it: only the link itself opens the form.
+  const [landing, setLanding] = useState<{ seq: number; form: boolean; code: string }>({ seq: 0, form: false, code: "" });
   // A drill that resolved as NOT available must not fall back to the legacy single-project auto-open (that would show
   // ANOTHER project's detail): the list is shown instead until the student opens a project or a valid drill arrives.
   // Scoped to the session it was set in (the token), so it can never leak into a new session.
@@ -371,6 +375,7 @@ export default function StudentProjectPanel({ token, contributions = [], onEvalu
     const list = data && data.enrolled && data.projects ? data.projects : [];
     const hit = list.some(p => p.projectCode === drill.projectCode);
     setOpenCode(hit ? drill.projectCode : "");                                    // a missing code opens nothing else
+    setLanding({ seq: drill.seq, form: hit && drill.target === "form", code: drill.projectCode });
     setListOnlyFor(hit ? null : token);                                            // …not even the only remaining project
     setConsumed({ seq: drill.seq, outcome: hit ? "opened" : current.status === "failed" ? "failed" : "unavailable" });
   }
@@ -393,10 +398,10 @@ export default function StudentProjectPanel({ token, contributions = [], onEvalu
     <section className="eb-sp-panel eb-sp-projects" aria-labelledby="eb-sp-projects-title">
       <SectionHeader level={2} id="eb-sp-projects-title" title="مشاريعي" count={projects.length > 1 ? projects.length : undefined} description="تقدّمك وعلاماتك في مشاريع صفك. اضغط «أنجزتها» على كل مرحلة تنهيها لتظهر لمعلمك." />
       {open ? (
-        <OneProject key={open.projectCode} project={open} contribution={contributionOf(open.projectCode)} onBack={projects.length > 1 ? () => setOpenCode("") : null} token={token} onChanged={() => setReloadNonce(n => n + 1)} readOnly={!!(load?.data?.readOnly || open.readOnly)} />
+        <OneProject key={open.projectCode + ":" + landing.seq} openForm={landing.form && landing.code === open.projectCode} project={open} contribution={contributionOf(open.projectCode)} onBack={projects.length > 1 ? () => { setLanding(l => ({ ...l, form: false })); setOpenCode(""); } : null} token={token} onChanged={() => setReloadNonce(n => n + 1)} readOnly={!!(load?.data?.readOnly || open.readOnly)} />
       ) : (
         <ul className="eb-sp-project-cards" aria-label="المشاريع">
-          {projects.map(p => <li key={p.projectCode}><ProjectCard project={p} contribution={contributionOf(p.projectCode)} onOpen={() => { setListOnlyFor(null); setOpenCode(p.projectCode); }} /></li>)}
+          {projects.map(p => <li key={p.projectCode}><ProjectCard project={p} contribution={contributionOf(p.projectCode)} onOpen={() => { setListOnlyFor(null); setLanding(l => ({ ...l, form: false })); setOpenCode(p.projectCode); }} /></li>)}
         </ul>
       )}
     </section>

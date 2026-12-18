@@ -10,6 +10,7 @@ const { getContainer } = require("../lib/platform-storage");
 const { resolveReminderKey, verifyReminderRequest, REMINDER_HEADERS } = require("../lib/reminder-sweep-protocol");
 const { runReminderSweep, MAX_REMINDERS_PER_RUN } = require("../lib/assignment-reminder-sweep");
 const { runLessonReminderSweep } = require("../lib/tutoring-lesson-reminder");   // Tadris+ TU7 — the lesson reminder rides the same sweep
+const { runProjectReminderSweep } = require("../lib/project-tracker/project-notices");   // Phase PN1 — and the weekly project reminder
 
 const MAX_BYTES = 1024;
 const NO_STORE = { "Cache-Control": "no-store" };
@@ -39,7 +40,11 @@ async function handler(request, _azureContext, obs, deps = {}) {
     const budget = Math.max(0, MAX_REMINDERS_PER_RUN - Number(result.reminded || 0));
     const lessons = await (deps.runLessonReminderSweep || runLessonReminderSweep)(container, { nowMs, deps, obs, maxReminders: budget });
     obs?.logInfo?.("reminders.lessons.completed", { count: lessons.reminded, outcome: lessons.truncated ? "truncated" : "complete", attempts: lessons.considered });
-    return reply(200, { ok: true, ...result, lessons });
+    // Phase PN1 — then the weekly project reminder (the afternoon window only; outside it nothing is read), within what is left.
+    const left = Math.max(0, budget - Number(lessons.reminded || 0));
+    const projects = await (deps.runProjectReminderSweep || runProjectReminderSweep)(container, { nowMs, deps, obs, maxReminders: left });
+    obs?.logInfo?.("reminders.projects.completed", { count: projects.reminded, outcome: projects.skipped ? "outside-window" : projects.truncated ? "truncated" : "complete", attempts: projects.considered });
+    return reply(200, { ok: true, ...result, lessons, projects });
   } catch (e) {
     obs?.logError?.("reminders.sweep.failed", e);
     return reply(503, { ok: false, code: "REMINDERS_UNAVAILABLE", error: "Reminder sweep failed; the next run retries." });

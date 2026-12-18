@@ -23,7 +23,14 @@ export type RecognitionNotification =
 export type LessonReminderNotification = Common & { type: "lesson_reminder"; lessonId: string; lessonTitle: string; scheduledAt: string };
 /** Tadris+ TU11 — a lesson cancelled or moved (`count` later lessons of its series with it); the lesson's CURRENT title and time. */
 export type LessonChangedNotification = Common & { type: "lesson_changed"; lessonId: string; lessonTitle: string; scheduledAt: string; change: "cancelled" | "moved"; count: number };
-export type NotificationItem = MessageNotification | AssignmentNotification | LearningMaterialNotification | ReviewNotification | RecognitionNotification | LessonReminderNotification | LessonChangedNotification;
+/** Phase PN1 — the student's project notices. A reminder carries no mark; the two later ones carry the student's OWN marks (after the hand-in). */
+export type ProjectFormState = "none" | "not_started" | "draft" | "returned" | "closed" | "handed_in";
+export type ProjectTrackGap = { trackId: string; title: string; progress: number; missing: number; titles: string[] };
+export type ProjectReminderNotification = Common & { type: "project_reminder"; projectCode: string; projectTitle: string; source: "weekly" | "teacher"; overallProgress: number; formState: ProjectFormState; answered: number; total: number; tracks: ProjectTrackGap[] };
+export type ProjectSubmittedNotification = Common & { type: "project_form_submitted"; projectCode: string; projectTitle: string; grade: number | null; remaining: number };
+export type ProjectCompletedNotification = Common & { type: "project_completed"; projectCode: string; projectTitle: string; formMark: number | null; formOutOf: number | null; grade: number | null; remaining: number };
+export type ProjectNotification = ProjectReminderNotification | ProjectSubmittedNotification | ProjectCompletedNotification;
+export type NotificationItem = MessageNotification | AssignmentNotification | LearningMaterialNotification | ReviewNotification | RecognitionNotification | LessonReminderNotification | LessonChangedNotification | ProjectNotification;
 export type EventNotification = Exclude<NotificationItem, MessageNotification>;
 
 /** Tadris+ P7-B1 — `services.messages: false`: the student's teacher offers no messaging (the portal hides the entry). Absent on an
@@ -34,6 +41,13 @@ export type NotificationCenterData = { items: NotificationItem[]; counts: Notifi
 export function isMessageNotification(item: NotificationItem): item is MessageNotification {
   return item.type === "direct" || item.type === "announcement";
 }
+export function isProjectNotification(item: NotificationItem): item is ProjectNotification {
+  return item.type === "project_reminder" || item.type === "project_form_submitted" || item.type === "project_completed";
+}
+/** Where a project notice leads: the form while it still needs the student's work, else the project. */
+export function projectNoticeTarget(item: ProjectNotification): "form" | "project" {
+  return item.type === "project_reminder" && (item.formState === "not_started" || item.formState === "draft" || item.formState === "returned") ? "form" : "project";
+}
 export function isAssignmentRoute(item: NotificationItem): item is AssignmentNotification | ReviewNotification {
   return "assignmentId" in item;
 }
@@ -41,6 +55,9 @@ export function isAssignmentRoute(item: NotificationItem): item is AssignmentNot
 const ASSIGNMENT_TYPES: ReadonlySet<string> = new Set(["assignment_published", "assignment_deadline_extended", "assignment_reopened", "assignment_retry_granted", "attempt_time_extended", "assignment_reminder", "assignment_returned"]);
 const REACTIONS: ReadonlySet<string> = new Set(["heart", "clap", "cheer", "fire"]);
 const str = (v: unknown) => (typeof v === "string" ? v : "");
+const FORM_STATES: ReadonlySet<string> = new Set(["none", "not_started", "draft", "returned", "closed", "handed_in"]);
+const count = (v: unknown) => (typeof v === "number" && Number.isFinite(v) && v >= 0 ? Math.round(v) : 0);
+const mark = (v: unknown) => (typeof v === "number" && Number.isFinite(v) && v >= 0 ? v : null);
 
 /** One server item → a typed union member, or null when it is malformed/unknown (dropped, never shown half-built). */
 export function notificationItemOf(v: unknown): NotificationItem | null {
@@ -65,6 +82,22 @@ export function notificationItemOf(v: unknown): NotificationItem | null {
   if (type === "teacher_reaction") return str(o.postId) && REACTIONS.has(str(o.reaction)) ? { ...common, type, postId: str(o.postId), reaction: str(o.reaction) as ReactionId } : null;
   if (type === "teacher_note") return str(o.postId) ? { ...common, type, postId: str(o.postId), notePreview: str(o.notePreview) } : null;
   if (type === "lesson_reminder") return str(o.lessonId) ? { ...common, type, lessonId: str(o.lessonId), lessonTitle: str(o.lessonTitle), scheduledAt: str(o.scheduledAt) } : null;
+  if (type === "project_reminder" || type === "project_form_submitted" || type === "project_completed") {
+    const projectCode = str(o.projectCode);
+    if (!/^[A-Za-z0-9_-]{1,128}$/.test(projectCode)) return null;
+    const project = { projectCode, projectTitle: str(o.projectTitle) };
+    if (type === "project_reminder") {
+      const formState = (FORM_STATES.has(str(o.formState)) ? str(o.formState) : "none") as ProjectFormState;
+      const tracks = (Array.isArray(o.tracks) ? o.tracks : []).flatMap((t): ProjectTrackGap[] => {
+        if (!t || typeof t !== "object") return [];
+        const x = t as Record<string, unknown>;
+        return str(x.trackId) ? [{ trackId: str(x.trackId), title: str(x.title), progress: count(x.progress), missing: count(x.missing), titles: Array.isArray(x.titles) ? x.titles.filter((v): v is string => typeof v === "string") : [] }] : [];
+      });
+      return { ...common, type, ...project, source: o.source === "teacher" ? "teacher" : "weekly", overallProgress: count(o.overallProgress), formState, answered: count(o.answered), total: count(o.total), tracks };
+    }
+    if (type === "project_form_submitted") return { ...common, type, ...project, grade: mark(o.grade), remaining: count(o.remaining) };
+    return { ...common, type, ...project, formMark: mark(o.formMark), formOutOf: mark(o.formOutOf), grade: mark(o.grade), remaining: count(o.remaining) };
+  }
   if (type === "lesson_changed") {
     const change = o.change === "cancelled" || o.change === "moved" ? o.change : null;
     const count = typeof o.count === "number" && Number.isInteger(o.count) && o.count >= 0 && o.count <= 15 ? o.count : 0;

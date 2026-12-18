@@ -20,7 +20,8 @@ const { isSupportedProject, getProjectDefinition, getStorageNamespace, getProjec
 const svc = require("../lib/project-tracker/service");
 const examForms = require("../lib/project-tracker/exam-form-service");   // Phase F2
 const examReview = require("../lib/project-tracker/exam-form-review-service");   // Phase F3
-const examStats = require("../lib/project-tracker/exam-form-stats");   // the form's class statistics (numbers only)
+const examStats = require("../lib/project-tracker/exam-form-stats");
+const notices = require("../lib/project-tracker/project-notices");   // Phase PN1 — the student's project notices   // the form's class statistics (numbers only)
 const core = require("../lib/project-tracker/core");
 const performance = require("../lib/project-tracker/performance");
 const { buildProjectEvaluation } = require("../lib/project-tracker/evaluation");
@@ -590,12 +591,36 @@ async function handler(request, deps = {}, obs = null) {
               details: { projectCode, classId, formVersion: r.body.form.formVersion, ...(action === "examform.approve" ? { mark: r.body.result.mark } : {}) }
             });
           }
+          // Phase PN1 — the approval completes the student's project: «مبارك! أنهيت مشروعك» with the form's and the project's marks, in
+          // the bell and the conversation. Secondary (never fails the approval) and once per approval (its marker).
+          if (r.changed && action === "examform.approve") {
+            await (deps.notifyProjectCompleted || notices.notifyProjectCompleted)(container, { projectCode, classroom, studentId, result: r.body.result, approvedAt: r.body.approvedAt, nowMs: Date.parse(now) }, deps, obs);
+          }
           return { status: 200, jsonBody: { ok: true, projectCode, classId, changed: r.changed, ...r.body } };
         } catch (e) {
           if (e instanceof StorageConflictError) return { status: 503, jsonBody: { ok: false, error: "حدث تعارض مؤقت أثناء الحفظ. حاول مرة أخرى." } };
           if (e && e.httpStatus) return { status: e.httpStatus, jsonBody: { ok: false, error: e.message, ...(e.code ? { code: e.code } : {}), ...(Array.isArray(e.missing) ? { missing: e.missing } : {}) } };
           throw e;
         }
+      }
+
+      // Phase PN1 — the teacher's «ذكّر»: a reminder (bell + an automatic message in the student's conversation) to `studentIds`, or to
+      // every member of the class when absent. Each student gets it only when they still have work left, and at most once an hour.
+      // Audited with counts only.
+      if (action === "students.remind") {
+        const ids = body.studentIds;
+        if (ids !== undefined && (!Array.isArray(ids) || !ids.length || ids.length > notices.MAX_TEACHER_BATCH || ids.some(id => typeof id !== "string"))) {
+          return { status: 400, jsonBody: { ok: false, error: "قائمة الطلاب غير صحيحة." } };
+        }
+        const r = await (deps.remindClassStudents || notices.remindClassStudents)(container, { projectCode, classroom, studentIds: ids, nowMs: Date.parse(now) }, deps, obs);
+        if (r.sent) {
+          await rec(container, {
+            actor: auth.user?.sub, action: "project.reminder.send",
+            targetType: "project-tracker", targetId: projectCode + "/" + classId, targetLabel: classroom.name || "",
+            details: { projectCode, classId, sent: r.sent, messages: r.messages, ...(Array.isArray(ids) && ids.length === 1 ? { studentId: ids[0] } : {}) }
+          });
+        }
+        return { status: 200, jsonBody: { ok: true, projectCode, classId, ...r } };
       }
 
       if (action === "program.activate") {
