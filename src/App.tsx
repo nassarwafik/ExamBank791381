@@ -86,7 +86,7 @@ import { queueItemKey, queueNeighbour, queueView, type ProjectDrillTarget, type 
 import type { AssignmentDrill, AssignmentDrillTarget } from "./assignments/drillTarget";
 import type { LessonCompose, LessonComposeTarget } from "./tutoring/lessonCompose";
 import { QuestionTextBlock, parseTable } from "./questionContent";
-import { buildQualityIssues, type QualityIssue, type QualityIssueCode } from "./examQuality";
+import { buildQualityIssues, questionHasAnswer, type QualityIssue, type QualityIssueCode } from "./examDraftQualityChecks";
 export { buildQualityIssues, type QualityIssue, type QualityIssueCode };
 import { normalizeExamTheme, EXAM_THEMES, THEME_LABELS } from "./examTheme";
 import type { ExamTheme } from "./examTheme";

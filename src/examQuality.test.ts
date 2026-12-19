@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ExamDraft } from "./App";
-import { buildQualityIssues } from "./examQuality";
+import { buildQualityIssues } from "./examDraftQualityChecks";
 
 const choice = { text: "اختر الإجابة", marks: 5, presentationType: "multipleChoice", options: ["أ", "ب"], answer: { correctOptionIndex: 0 } };
 function check(questions: unknown[], totalMarks = 5, totalQuestions = questions.length) {
