@@ -33,7 +33,6 @@ type DashboardProps={token:string};
 type FollowFilter="all"|"high"|"medium";
 type AssignFilter="all"|"review"|"missing";
 const LIST_STEP=6;
-const FOLLOW_UP_STEP=20;
 /** A score's band for the small meter beside it (presentation only). */
 const scoreLevel=(value:number|null)=>value===null?"none":value<50?"low":value<75?"mid":"high";
 const cellMeter=(value:number|null)=><span className="eb-dc-meter" data-level={scoreLevel(value)} aria-hidden="true"><span style={{inlineSize:Math.max(0,Math.min(100,Number(value)||0))+"%"}}/></span>;
@@ -485,7 +484,7 @@ function TeacherDashboard({token}:DashboardProps){
  const [assignFilter,setAssignFilter]=useState<AssignFilter>("all");
  const followRows=(data?.followUp||[]).filter(item=>followFilter==="all"||item.severity===followFilter);
  const assignRows=[...(data?.assignmentTrend||[])].reverse().filter(item=>mode==="student"||assignFilter==="all"||(assignFilter==="review"?item.pendingReview>0:item.missing>0));
- const followMore=useShowMore(followRows.length,FOLLOW_UP_STEP,scopeKey+"|"+followFilter);
+ const followMore=useShowMore(followRows.length,LIST_STEP,scopeKey+"|"+followFilter);
  const assignMore=useShowMore(assignRows.length,LIST_STEP,scopeKey+"|"+assignFilter);
  const backTo=(headingId:string)=>()=>{const h=document.getElementById(headingId);h?.scrollIntoView?.({block:"start"});};
 

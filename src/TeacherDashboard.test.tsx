@@ -252,13 +252,13 @@ describe("UX-3 dashboard — charts (react-chartjs-2 mocked)", () => {
 });
 
 describe("UX-3 dashboard — CSV, AI, achievements (payload parity)", () => {
-  it("keeps all 35 follow-up rows in CSV while previewing 20, then expands the table", async () => {
+  it("keeps all 35 follow-up rows in CSV while previewing six, then expands the table", async () => {
     const f = analyticsFixture();
     f.followUp = Array.from({ length: 35 }, (_, i) => ({ ...f.followUp[1], userId: "case-" + i, displayName: "Case-" + i }));
     f.kpis.followUpStudents = 35;
     await mount({ analytics: () => f });
     const visible = () => document.querySelectorAll("#eb-followup-table tbody tr:not(.eb-list-beyond)").length;
-    expect(visible()).toBe(20);
+    expect(visible()).toBe(6);
     let captured: Blob | null = null;
     URL.createObjectURL = vi.fn((b: Blob) => { captured = b; return "blob:x"; }) as unknown as typeof URL.createObjectURL;
     URL.revokeObjectURL = vi.fn();

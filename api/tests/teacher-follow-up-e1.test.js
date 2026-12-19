@@ -1,6 +1,6 @@
-const test = require("node:test");
-const assert = require("node:assert/strict");
-const { computeTeacherAnalytics } = require("../src/lib/teacher-analytics-core");
+import { test } from "vitest";
+import assert from "node:assert/strict";
+import { computeTeacherAnalytics } from "../src/lib/teacher-analytics-core.js";
 
 function roster(size, shared = false) {
   const docs = new Map();
