@@ -271,6 +271,20 @@ describe("PN1 panel — a link to the project's form", () => {
     rerender(<Panel drill={null} />);
     expect(formReads()).toBe(1);
   });
+  it("N3 + N4 — from the form: back to the project, back to the list, then the same card: the project opens, never the form again", async () => {
+    const { rerender } = render(<Panel />);
+    await settle(0, 200, TWO_FORMS);
+    rerender(<Panel drill={{ seq: 1, projectCode: "P2", target: "form" }} />);
+    await act(async () => { await Promise.resolve(); await Promise.resolve(); });
+    expect(formReads()).toBe(1);
+    fireEvent.click(document.querySelector(".eb-sp-form-back") as HTMLElement);
+    expect(openCode()).toBe("P2");
+    fireEvent.click(screen.getByRole("button", { name: /العودة إلى المشاريع/ }));
+    const p2 = document.querySelectorAll(".eb-sp-project-card")[1] as HTMLElement;
+    fireEvent.click(within(p2).queryAllByRole("button")[0] ?? p2);
+    expect(openCode()).toBe("P2");
+    expect(formReads()).toBe(1);
+  });
   it("without a target the project opens as before; back then a card opens a project, never the form", async () => {
     const { rerender } = render(<Panel />);
     await settle(0, 200, TWO_FORMS);
