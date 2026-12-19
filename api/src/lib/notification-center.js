@@ -163,6 +163,9 @@ async function projectEvent(container, ctx, stream, ev, unread, deps) {
     if (ev.type === "project_form_submitted") return { ...base, ...project, grade: ev.grade, remaining: ev.remaining };
     const answers = await (deps.downloadJsonOrNull || downloadJsonOrNull)(container, getStorageNamespace(ev.projectCode).examFormAnswersName(ev.classId, ctx.studentId)).catch(() => null);
     if (!answers || answers.status !== "approved") return null;
+    // Only the CURRENT approval's congratulation: after a take-back and a new approval, the earlier one (its marks may be stale) stays
+    // hidden. A congratulation recorded before it carried its approval time keeps the earlier rule (shown while approved).
+    if (ev.approvedAt && ev.approvedAt !== String(answers.approvedAt || "")) return null;
     return { ...base, ...project, formMark: ev.formMark, formOutOf: ev.formOutOf, grade: ev.grade, remaining: ev.remaining };
   }
   // Recognition events belong to the post's owner (their personal stream); they are not assignment events.

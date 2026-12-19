@@ -364,7 +364,7 @@ async function notifyProjectCompleted(container, { projectCode, classroom, stude
       formMark: result && typeof result.mark === "number" ? result.mark : null, formOutOf: result && typeof result.outOf === "number" ? result.outOf : null,
       grade: projectGradeOf(state, now), remaining
     };
-    const ev = await (deps.recordEventSafely || recordEventSafely)(container, { scope: "student", studentId, type: "project_completed", dedupeKey: key, data: { projectCode, classId: String(classroom.classId), ...facts } }, deps, obs);
+    const ev = await (deps.recordEventSafely || recordEventSafely)(container, { scope: "student", studentId, type: "project_completed", dedupeKey: key, data: { projectCode, classId: String(classroom.classId), ...facts, approvedAt: String(approvedAt || "") } }, deps, obs);
     const student = await (deps.downloadJsonOrNull || downloadJsonOrNull)(container, USER_PREFIX + studentId + ".json");
     const conv = student ? await conversationFor(container, student, classroom, deps) : null;
     const message = conv ? await publishAutomatic(container, conv, completedMessage(state.definition.title, facts), { projectCode, target: "project" }, deps, obs) : false;
