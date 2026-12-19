@@ -71,6 +71,13 @@ After a committed **approval** of the form, two things are sent:
 If stages are still left, both say so. An approve that changes nothing sends nothing. If the teacher takes the approval
 back, the bell hides the congratulation. A new approval is a new congratulation.
 
+- **One congratulation per standing approval** (fixed after the mutation campaign below). Each congratulation records the
+  approval it belongs to (`approvedAt`). The bell shows it only while the form is approved **and** that approval still
+  stands. Before the fix, a take-back followed by a new approval showed two congratulations; the older one could carry
+  stale marks.
+  - A congratulation stored before the fix has no `approvedAt`. It keeps the earlier rule: shown while the form is approved.
+  - The conversation keeps both automatic messages, because messages are history.
+
 ### 4. The automatic message
 
 The message is written to the conversation the student already has with the class's teacher:
@@ -143,3 +150,31 @@ target }`.
   summary line; the profile's «ذكّر بالمشروع» through the real handler: that student only, then "already sent this hour").
 - `src/projects/StudentProjectPanel.drill.12d.test.tsx` (PN1 block): a link with the target «form» opens that project's
   form, and the student's own navigation afterwards never reopens it.
+- `api/tests/project-notices-pn1.test.js`, block "PN1 rules proven by mutation": one test per rule that the first campaign
+  let through (see below).
+
+## Mutation proof
+
+`node scripts/mutate-pn1.mjs` plants 32 defects, one at a time, and runs the PN1 suites (`api/tests/project-notices-pn1.test.js`,
+`src/projects/projectNotices.pn1.test.tsx`, `api/tests/assignment-push-d4.test.js`). It follows `AGENTS.md` §9:
+- every mutated file is restored byte-for-byte, verified by sha256;
+- a timeout is not a kill;
+- the verdict is read from vitest's JSON report.
+
+| Group | Mutants | What is planted |
+|---|---|---|
+| Once only | R1–R7, F1–F3 | a taken marker counted as free; a reminder or congratulation that ignores its marker; the teacher's key per minute; the weekly key per day; no dedupe key; every approval's congratulation shown; the approval time not recorded or not stored |
+| The weekly window | W1–W7 | any hour; the end hour included; the start hour excluded; UTC instead of the school's zone; a closed form; login-disabled students; archived classes |
+| No mark before the hand-in | P1–P4 | a mark in the reminder event, in the stored event or in the message; the congratulation kept after a take-back |
+| Authority | A1–A7 | a class that does not serve the project; an id outside the class; messaging that is not offered; any number of ids; the bell, the push or the message for a class that is archived or no longer runs the project |
+| Content and secondary | P5, N1, N2, S1 | no hand-in notice; a reminder with nothing left; the wrong link; a failed congratulation failing the approval |
+
+**First campaign** on `f4833598`: 15 of 29 killed. The 14 survivors also survived the wider suites (`api/tests`,
+`src/projects`, `src/notifications`, `src/messages`: 627 files, 8,204 tests). Each survivor received a test in the block
+"PN1 rules proven by mutation".
+
+One of those tests found a real defect, the double congratulation after a re-approval. It failed first on `f4833598` at
+`api/tests/project-notices-pn1.test.js:311` (`expected [ …, … ] to have a length of 1 but got 2`), and passes after the fix.
+The fix added mutants F1–F3. P4 then needed one more test, for a congratulation stored before the fix.
+
+**Final campaign:** 32 of 32 killed; no survivor, timeout or invalid mutant.

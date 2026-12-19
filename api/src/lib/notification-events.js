@@ -186,7 +186,8 @@ function projectFields(type, s) {
     return { ...base, source: s.source === "teacher" ? "teacher" : "weekly", overallProgress: cleanPct(s.overallProgress), formState, answered: cleanInt(s.answered), total: cleanInt(s.total), tracks };
   }
   if (type === "project_form_submitted") return { ...base, grade: cleanScore(s.grade), remaining: cleanInt(s.remaining) };
-  return { ...base, formMark: cleanScore(s.formMark), formOutOf: cleanScore(s.formOutOf), grade: cleanScore(s.grade), remaining: cleanInt(s.remaining) };
+  // The approval it congratulates (PN1 mutation follow-up): the bell shows it only while THAT approval stands.
+  return { ...base, formMark: cleanScore(s.formMark), formOutOf: cleanScore(s.formOutOf), grade: cleanScore(s.grade), remaining: cleanInt(s.remaining), approvedAt: cleanIso(s.approvedAt) };
 }
 
 /** A stored event document, validated for THIS stream (`scope`, and the id it is stored under); else null. */

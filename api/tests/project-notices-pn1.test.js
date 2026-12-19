@@ -8,6 +8,8 @@ import { getExamFormTemplate } from "../src/lib/project-tracker/registry.js";
 import { DEFERRED_KINDS } from "../src/lib/project-tracker/exam-form-answers.js";
 import { directPrefix, sharedDirectPrefix } from "../src/lib/message-store.js";
 import * as notices from "../src/lib/project-tracker/project-notices.js";
+import { recordEventSafely, eventFields } from "../src/lib/notification-events.js";
+import { pushForEvent } from "../src/lib/event-push.js";
 import { createMemoryContainer } from "./fixtures/memory-container.js";
 
 // Phase PN1 — the student's project notices (docs/enterprise-project-notices-pn1.md), certified through the REAL handlers on ONE
@@ -271,5 +273,139 @@ describe("PN1 the hand-in and the approval", () => {
     const edit = await tMsg({ action: "editMessage", studentId: S1, messageId: msg.messageId, body: "نص آخر" });
     expect([403, 404]).toContain(edit.status);
     expect(t.stored(directPrefix(S1))[0].body).toBe(msg.body);
+  });
+});
+
+// Phase PN1 — mutation follow-up: each test below kills a planted defect that the first campaign let survive (the mutant id is in
+// the test's name; the campaign and its table are in docs/enterprise-project-notices-pn1.md, "Mutation proof").
+describe("PN1 rules proven by mutation", () => {
+  it("R3 — the teacher's reminder: once in a clock hour, again in the next one", async () => {
+    const t = setup();
+    await t.tPost({ action: "examForm.open" });
+    const classroom = t.ctx.getJson("platform/classes/c1.json");
+    const at = ms => notices.remindClassStudents(t.ctx.container, { projectCode: CODE, classroom, studentIds: [S1], nowMs: ms }, t.common, t.obs);
+    const T0 = Date.parse("2026-12-20T09:05:00Z");
+    expect(await at(T0)).toMatchObject({ sent: 1 });
+    expect(await at(T0 + 50 * 60e3)).toMatchObject({ sent: 0, alreadySent: 1 });          // 09:55 — the same hour
+    expect(await at(T0 + 60 * 60e3)).toMatchObject({ sent: 1 });                          // 10:05 — the next hour
+    expect((await t.inbox(S1)).direct).toHaveLength(2);
+  });
+
+  it("R5 / R6 — the congratulation: once per approval; after a take-back, a new approval congratulates once more and the bell shows only the current one", async () => {
+    const t = setup();
+    await t.tPost({ action: "examForm.open" });
+    await submitAll(t);
+    const first = await approve(t);
+    const classroom = t.ctx.getJson("platform/classes/c1.json");
+    const replay = await notices.notifyProjectCompleted(t.ctx.container, { projectCode: CODE, classroom, studentId: S1, result: first.result, approvedAt: first.approvedAt }, t.common, t.obs);
+    expect(replay).toEqual({ status: "already" });                                         // a replayed approval sends nothing
+    expect((await t.inbox(S1)).direct).toHaveLength(1);
+    const back = await t.tPost({ action: "examForm.unapprove", studentId: S1, expectedRevision: first.revision });
+    expect(back.status, JSON.stringify(back.jsonBody)).toBe(200);
+    await new Promise(r => setTimeout(r, 5));                                               // a later approval time
+    const again = await t.tPost({ action: "examForm.approve", studentId: S1, expectedRevision: back.jsonBody.revision });
+    expect(again.status, JSON.stringify(again.jsonBody)).toBe(200);
+    expect(again.jsonBody.approvedAt).not.toBe(first.approvedAt);
+    expect((await t.inbox(S1)).direct).toHaveLength(2);                                    // the new approval's message
+    const done = (await t.projectItems(S1)).filter(i => i.type === "project_completed");
+    expect(done).toHaveLength(1);                                                           // the old approval's notice stays hidden
+    expect(done[0]).toMatchObject({ formMark: again.jsonBody.result.mark, formOutOf: again.jsonBody.result.outOf });
+  });
+
+  it("P4 — a congratulation stored before it carried its approval time: shown while the form is approved, hidden once taken back", async () => {
+    const t = setup();
+    await t.tPost({ action: "examForm.open" });
+    await submitAll(t);
+    const approved = await approve(t);
+    await recordEventSafely(t.ctx.container, { scope: "student", studentId: S1, type: "project_completed", dedupeKey: "legacy-congratulation", data: { projectCode: CODE, classId: "c1", formMark: 1, formOutOf: 2, grade: null, remaining: 0 } }, t.common, t.obs);
+    expect((await t.projectItems(S1)).filter(i => i.type === "project_completed" && i.formMark === 1)).toHaveLength(1);
+    const back = await t.tPost({ action: "examForm.unapprove", studentId: S1, expectedRevision: approved.revision });
+    expect(back.status, JSON.stringify(back.jsonBody)).toBe(200);
+    expect((await t.projectItems(S1)).filter(i => i.type === "project_completed")).toHaveLength(0);
+  });
+
+  it("W2 / W3 — the weekly window starts at 16:00 and ends before 20:00, school time", () => {
+    // December: the school's zone is UTC+2.
+    expect(notices.inWeeklyWindow(Date.parse("2026-12-20T13:59:59Z"))).toBe(false);       // 15:59
+    expect(notices.inWeeklyWindow(Date.parse("2026-12-20T14:00:00Z"))).toBe(true);         // 16:00
+    expect(notices.inWeeklyWindow(Date.parse("2026-12-20T17:59:59Z"))).toBe(true);         // 19:59
+    expect(notices.inWeeklyWindow(Date.parse("2026-12-20T18:00:00Z"))).toBe(false);        // 20:00
+  });
+
+  it("W6 / W7 — the weekly sweep skips a login-disabled student and an archived class, even with its form open", async () => {
+    const t = setup({ "platform/users/s4.json": user("s4", "c1", { active: false }) });
+    await t.tPost({ action: "examForm.open" });
+    await t.tPost({ action: "examForm.open" }, "c2");
+    t.ctx.setJson("platform/classes/c2.json", room("c2", { status: "archived", active: false }));
+    const r = await notices.runProjectReminderSweep(t.ctx.container, { nowMs: Date.parse("2026-12-20T14:30:00Z"), deps: t.common });
+    expect(r).toMatchObject({ classes: 1, considered: 2, reminded: 2, failed: 0 });
+  });
+
+  it("P1 / P3 — a reminder carries no mark: the event it records, and its message is exactly the reminder's text", async () => {
+    const events = [];
+    const t = setup({}, { recordEventSafely: async (c, ev, d, o) => { events.push(ev); return recordEventSafely(c, ev, d, o); } });
+    await t.tPost({ action: "examForm.open" });
+    await t.tPost({ action: "students.remind", studentIds: [S1] });
+    const ev = events.find(e => e.type === "project_reminder");
+    for (const k of ["grade", "score", "mark", "formMark", "formOutOf", "result"]) expect(keysDeep(ev.data).has(k), k).toBe(false);
+    const [msg] = t.stored(directPrefix(S1));
+    expect(msg.body).toBe(notices.reminderMessage("مشروع 794589", ev.data, "teacher"));
+  });
+
+  it("P2 — the stored reminder keeps no mark, whatever the caller passed", () => {
+    const f = eventFields("project_reminder", { projectCode: CODE, classId: "c1", source: "teacher", overallProgress: 40, formState: "draft", answered: 1, total: 9, tracks: [], grade: 95, formMark: 8, score: 7, mark: 6 });
+    expect(f).toMatchObject({ projectCode: CODE, classId: "c1", overallProgress: 40 });
+    for (const k of ["grade", "score", "mark", "formMark", "formOutOf"]) expect(Object.prototype.hasOwnProperty.call(f, k), k).toBe(false);
+  });
+
+  it("A1 — a class that does not serve the student's project sends nothing (the student follows the project in their home class)", async () => {
+    const t = setup({ ["platform/users/" + S3 + ".json"]: user(S3, "c2", { sharedClasses: [{ classId: "c1", addedAt: "2026-01-01T00:00:00.000Z" }] }) });
+    await t.tPost({ action: "examForm.open" });
+    const r = await t.tPost({ action: "students.remind", studentIds: [S3] });
+    expect(r.jsonBody).toMatchObject({ sent: 0, messages: 0 });
+    expect(await t.projectItems(S3)).toHaveLength(0);
+    expect(t.stored(sharedDirectPrefix("c1", S3))).toHaveLength(0);
+  });
+
+  it("A4 — at most 200 ids in one request", async () => {
+    const t = setup();
+    await t.tPost({ action: "examForm.open" });
+    const ids = n => [S1, ...Array.from({ length: n - 1 }, (_, i) => "x" + i)];
+    expect((await t.tPost({ action: "students.remind", studentIds: ids(201) })).status).toBe(400);
+    const ok = await t.tPost({ action: "students.remind", studentIds: ids(200) });
+    expect(ok.status).toBe(200);
+    expect(ok.jsonBody).toMatchObject({ sent: 1, notMember: 199 });
+  });
+
+  it("A5 — the bell hides a project notice once its class is archived or no longer runs the project", async () => {
+    const t = setup();
+    await t.tPost({ action: "examForm.open" });
+    await t.tPost({ action: "students.remind", studentIds: [S1] });
+    expect(await t.projectItems(S1)).toHaveLength(1);
+    t.ctx.setJson("platform/classes/c1.json", room("c1", { programCodes: [] }));
+    expect(await t.projectItems(S1)).toHaveLength(0);
+    t.ctx.setJson("platform/classes/c1.json", room("c1", { status: "archived", active: false }));
+    expect(await t.projectItems(S1)).toHaveLength(0);
+  });
+
+  it("A6 — a project notice is pushed only while its class is open, runs the project and still has the student", async () => {
+    const t = setup();
+    const calls = [];
+    const deps = { pushConfig: () => ({ available: true, publicKey: "p", privateKey: "k", subject: "mailto:a@b.c" }), notifyStudentOfAssignmentEvent: async (_c, id, type) => { calls.push([id, type]); return { status: "sent", delivered: 1 }; } };
+    const ev = { scope: "student", studentId: S1, type: "project_reminder", data: { projectCode: CODE, classId: "c1" } };
+    expect((await pushForEvent(t.ctx.container, ev, deps)).status).toBe("sent");
+    expect(calls).toEqual([[S1, "project_reminder"]]);
+    t.ctx.setJson("platform/classes/c1.json", room("c1", { status: "archived", active: false }));
+    expect((await pushForEvent(t.ctx.container, ev, deps)).status).toBe("hidden");
+    t.ctx.setJson("platform/classes/c1.json", room("c1", { programCodes: [] }));
+    expect((await pushForEvent(t.ctx.container, ev, deps)).status).toBe("hidden");
+    expect(calls).toHaveLength(1);
+  });
+
+  it("A7 — no automatic message into an archived class's conversation", async () => {
+    const t = setup();
+    const student = t.ctx.getJson("platform/users/" + S1 + ".json");
+    expect(await notices.conversationFor(t.ctx.container, student, room("c1"), t.common)).toMatchObject({ studentId: S1, classId: "c1" });
+    expect(await notices.conversationFor(t.ctx.container, student, room("c1", { status: "archived", active: false }), t.common)).toBeNull();
   });
 });
