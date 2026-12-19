@@ -485,13 +485,13 @@ async function computeTeacherAnalytics(container, { classId: requestedClassId = 
     };
   });
 
+  // Keep the complete scoped list for totals, insights and CSV. Only the dashboard limits visible rows.
   const followUp = studentSummaries
     .filter(item => item.needsFollowUp)
     .sort((a, b) => {
       const severity = { high: 2, medium: 1, low: 0 };
       return (severity[b.severity] - severity[a.severity]) || (b.missing - a.missing) || ((a.average ?? 101) - (b.average ?? 101));
-    })
-    .slice(0, 20);
+    });
 
   // A multi-student ranking is not meaningful for one student (and must never list classmates).
   const topImprovers = mode === "student" ? [] : studentSummaries

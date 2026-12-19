@@ -33,6 +33,7 @@ type DashboardProps={token:string};
 type FollowFilter="all"|"high"|"medium";
 type AssignFilter="all"|"review"|"missing";
 const LIST_STEP=6;
+const FOLLOW_UP_STEP=20;
 /** A score's band for the small meter beside it (presentation only). */
 const scoreLevel=(value:number|null)=>value===null?"none":value<50?"low":value<75?"mid":"high";
 const cellMeter=(value:number|null)=><span className="eb-dc-meter" data-level={scoreLevel(value)} aria-hidden="true"><span style={{inlineSize:Math.max(0,Math.min(100,Number(value)||0))+"%"}}/></span>;
@@ -207,8 +208,8 @@ function DashboardDrillPanel({kind,title,subtitle,onClose,children}:{kind:DrillK
 }
 
 /* The `count` is the authoritative KPI value for the category; `items` are the
-   rows the payload happens to carry for it (followUp is sorted and cut to 20 by
-   the backend, so a category can have a positive count with no listed rows).
+   available details (e.g. hiding the follow-up widget can leave the
+   independent never-logged count positive without listed names).
    The locked empty string is therefore shown only when the count is zero;
    a positive count without rows renders a truthful partial-details note. */
 // DC1 (owner request 2026-12-17) — each attention card carries a round icon in its tone (decorative); with nothing waiting the
@@ -484,7 +485,7 @@ function TeacherDashboard({token}:DashboardProps){
  const [assignFilter,setAssignFilter]=useState<AssignFilter>("all");
  const followRows=(data?.followUp||[]).filter(item=>followFilter==="all"||item.severity===followFilter);
  const assignRows=[...(data?.assignmentTrend||[])].reverse().filter(item=>mode==="student"||assignFilter==="all"||(assignFilter==="review"?item.pendingReview>0:item.missing>0));
- const followMore=useShowMore(followRows.length,LIST_STEP,scopeKey+"|"+followFilter);
+ const followMore=useShowMore(followRows.length,FOLLOW_UP_STEP,scopeKey+"|"+followFilter);
  const assignMore=useShowMore(assignRows.length,LIST_STEP,scopeKey+"|"+assignFilter);
  const backTo=(headingId:string)=>()=>{const h=document.getElementById(headingId);h?.scrollIntoView?.({block:"start"});};
 
