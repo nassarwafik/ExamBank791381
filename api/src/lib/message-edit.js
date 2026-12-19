@@ -30,6 +30,7 @@ class NoChange extends Error { constructor(doc) { super("no-change"); this.name 
 const MSG = {
   notFound: "الرسالة غير موجودة.",
   notOwnEdit: "لا يمكنك تعديل هذه الرسالة.",
+  automated: "هذه رسالة تلقائية من المنصة: لا تُعدَّل، ويمكنك حذفها.",
   notOwnDelete: "لا يمكنك حذف هذه الرسالة.",
   editClosed: "انتهت مهلة تعديل الرسالة (15 دقيقة من إرسالها).",
   deleteClosed: "انتهت مهلة حذف الرسالة (15 دقيقة من إرسالها).",
@@ -60,7 +61,7 @@ function messageActions(doc, actor, { canSend, now = Date.now() } = {}) {
   const out = {};
   const own = isOwn(doc, actor);
   const open = withinWindow(doc, now);
-  if (own && canSend && open) out.editableUntil = windowEnd(doc);
+  if (own && canSend && open && doc.automated !== true) out.editableUntil = windowEnd(doc);   // PN1: an automatic message is never edited
   if (actor.role === "teacher" && (own || doc.senderRole === "student")) out.canDelete = true;
   else if (actor.role === "student" && own && canSend && open) { out.canDelete = true; out.deletableUntil = windowEnd(doc); }
   return out;
@@ -70,6 +71,7 @@ function messageActions(doc, actor, { canSend, now = Date.now() } = {}) {
 function editDecision(doc, actor, body, { canSend, now }) {
   if (doc.deleted === true) throw new MessageChangeError(409, "MESSAGE_DELETED", MSG.deleted);
   if (!isOwn(doc, actor)) throw new MessageChangeError(403, "NOT_OWN_MESSAGE", MSG.notOwnEdit);
+  if (doc.automated === true) throw new MessageChangeError(403, "AUTOMATED_MESSAGE", MSG.automated);   // Phase PN1: delete it instead
   if (!canSend) throw new MessageChangeError(403, "READ_ONLY", MSG.readOnly);
   if (!withinWindow(doc, now)) throw new MessageChangeError(403, "EDIT_WINDOW_CLOSED", MSG.editClosed);
   if (doc.body === body) return null;

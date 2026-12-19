@@ -5,7 +5,9 @@
 // carries identifiers only — never a title, a score, a stage, a grade, a progress value or any server payload.
 
 /** «Open this exact project». `seq` makes every request observable (the same project twice) and never re-applied. */
-export type StudentProjectDrill = { seq: number; projectCode: string };
+export type StudentProjectDrill = { seq: number; projectCode: string; /** Phase PN1 — open its exam form directly (a reminder's link). */ target?: StudentProjectTarget };
+/** Phase PN1 — where the drill lands inside the project: its exam form, or the project itself (its stages and marks). */
+export type StudentProjectTarget = "form" | "project";
 
 /** How the panel resolved a drill against its own authoritative response. */
 export type StudentProjectDrillOutcome =

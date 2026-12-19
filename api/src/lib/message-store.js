@@ -415,6 +415,13 @@ function messageView(doc, options = {}) {
   };
   if (deleted) { view.deleted = true; view.deletedBy = doc.deletedByRole === "student" ? "student" : "teacher"; }
   else if (typeof doc.editedAt === "string" && doc.editedAt) view.editedAt = doc.editedAt;
+  // Phase PN1 — an AUTOMATIC message of the platform (lib/project-tracker/project-notices.js), sent in the name of the class's teacher:
+  // marked so both sides can show it as such, with the project link the student's page turns into a button (identifiers only).
+  if (doc.automated === true) {
+    view.automated = true;
+    const link = doc.projectLink && typeof doc.projectLink === "object" ? doc.projectLink : null;
+    if (!deleted && link && isSafeId(String(link.projectCode || "")) && ["form", "stages", "project"].includes(link.target)) view.projectLink = { projectCode: String(link.projectCode), target: link.target };
+  }
   if (options.includeStudentId && doc.kind === "direct") view.studentId = String(doc.studentId);
   if (options.includeClassId && doc.kind === "announcement") view.classId = String(doc.classId);
   if (typeof options.actions === "function" && !deleted) Object.assign(view, options.actions(doc));

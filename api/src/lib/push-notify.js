@@ -54,7 +54,11 @@ const ASSIGNMENT_NOTIFICATIONS = Object.freeze({
   // Tadris+ TU7 — about an hour before a planned lesson; the same rule: no lesson title, no time, no name on a lock screen
   lesson_reminder: Object.freeze({ type: "lesson_reminder", title: "تذكير بحصة", body: "لديك حصة بعد قليل. افتح المنصة لمعرفة موعدها.", url: "./", tag: "eb-lesson" }),
   // Tadris+ TU11 — a lesson cancelled or moved; the same rule: which lesson and its new time are in the bell, never on a lock screen
-  lesson_changed: Object.freeze({ type: "lesson_changed", title: "تغيير في حصة", body: "أُلغيت إحدى حصصك أو تغيّر موعدها. افتح المنصة لمعرفة التفاصيل.", url: "./", tag: "eb-lesson" })
+  lesson_changed: Object.freeze({ type: "lesson_changed", title: "تغيير في حصة", body: "أُلغيت إحدى حصصك أو تغيّر موعدها. افتح المنصة لمعرفة التفاصيل.", url: "./", tag: "eb-lesson" }),
+  // Phase PN1 — the project notices; the same rule: no project's numbers, no stage and no mark on a lock screen
+  project_reminder: Object.freeze({ type: "project_reminder", title: "تذكير بمشروعك", body: "بقي لك عمل في مشروعك. افتح المنصة لترى ما ينقصك.", url: "./", tag: "eb-project" }),
+  project_form_submitted: Object.freeze({ type: "project_form_submitted", title: "سلّمت استمارة المشروع", body: "وصلت استمارتك إلى معلمك. افتح المنصة لترى علامتك.", url: "./", tag: "eb-project" }),
+  project_completed: Object.freeze({ type: "project_completed", title: "مبارك! أنهيت مشروعك", body: "اعتمد معلمك استمارة مشروعك. افتح المنصة لترى علامتك النهائية.", url: "./", tag: "eb-project" })
 });
 
 function b64urlBytes(value) {

@@ -1,7 +1,7 @@
 import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import VisuallyHidden from "../ui/VisuallyHidden";
 import { SAVE_LABELS } from "../teacher/saveLabels";
-import { MAX_MESSAGE_LENGTH, canDeleteMessage, canEditMessage, deletedMessageText, formatMessageTime, type MessageView } from "./messagesClient";
+import { MAX_MESSAGE_LENGTH, canDeleteMessage, canEditMessage, deletedMessageText, formatMessageTime, projectLinkLabel, projectLinkOf, type MessageView, type ProjectLink } from "./messagesClient";
 import { isNearBottom, shouldScrollToNewest, useActionClock, useTodayStart } from "./messagesLayout";
 import { avatarTone, initialsOf, layoutThread, messageClock } from "./threadLayout";
 
@@ -36,6 +36,8 @@ type ThreadProps = {
   nowMs?: number;
   /** M.5 — edit / delete callbacks (each resolves once the server stored the change, or rejects with its error). */
   actions?: MessageActions;
+  /** Phase PN1 — opens the project an automatic message links to (the student's page only; without it no button is shown). */
+  onProjectLink?: (link: ProjectLink) => void;
 };
 
 export type MessageActions = {
@@ -47,7 +49,7 @@ export type MessageActions = {
 
 const errorOf = (e: unknown, fallback: string) => (e instanceof Error && e.message ? e.message : fallback);
 
-export function MessageThread({ messages, labelFor, isMine, emptyText, ariaLabel, followKey, variant = "chat", nowMs, actions }: ThreadProps) {
+export function MessageThread({ messages, labelFor, isMine, emptyText, ariaLabel, followKey, variant = "chat", nowMs, actions, onProjectLink }: ThreadProps) {
   const listRef = useRef<HTMLOListElement>(null);
   // M.5 — at most one message is being edited or confirmed for deletion at a time; `busy` while its request runs.
   const [editing, setEditing] = useState<{ id: string; draft: string } | null>(null);
@@ -148,6 +150,10 @@ export function MessageThread({ messages, labelFor, isMine, emptyText, ariaLabel
                     </form>
                   )
                   : <p className="eb-msg-body">{m.body}</p>}
+              {!m.deleted && !isEditing && onProjectLink && (() => {
+                const link = projectLinkOf(m.projectLink);
+                return link ? <button type="button" className="eb-button is-primary is-small eb-msg-project-link" onClick={() => onProjectLink(link)}>{projectLinkLabel(link)}</button> : null;
+              })()}
               <div className="eb-msg-foot">
                 {(mayEdit || mayDelete) && !isEditing && !isConfirming && (
                   <span className="eb-msg-actions">
@@ -155,6 +161,7 @@ export function MessageThread({ messages, labelFor, isMine, emptyText, ariaLabel
                     {mayDelete && <button type="button" className="eb-msg-action is-danger" disabled={!!busy} aria-label="حذف الرسالة" onClick={() => { setEditing(null); setRowError(null); setConfirming(m.messageId); }}>حذف</button>}
                   </span>
                 )}
+                {m.automated && !m.deleted && <span className="eb-msg-automated" title="أرسلتها المنصة تلقائيًا باسم المعلم">رسالة تلقائية</span>}
                 {m.editedAt && !m.deleted && <span className="eb-msg-edited" title={"عُدّلت " + formatMessageTime(m.editedAt)}>مُعدّلة</span>}
                 <time className="eb-msg-time" dateTime={m.createdAt} title={formatMessageTime(m.createdAt)}>{messageClock(m.createdAt)}</time>
               </div>

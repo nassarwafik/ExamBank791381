@@ -18,6 +18,23 @@ function laterLessons(n: number): string {
   return n <= 10 ? n + " حصص" : n + " حصة";
 }
 
+/** «مرحلة واحدة» · «مرحلتان» · «3 مراحل» · «11 مرحلة». */
+function stagesWord(n: number): string {
+  if (n === 1) return "مرحلة واحدة";
+  if (n === 2) return "مرحلتان";
+  return n <= 10 ? n + " مراحل" : n + " مرحلة";
+}
+/** Phase PN1 — the exam form's line of a project reminder. */
+function projectFormText(state: string, answered: number, total: number): string {
+  switch (state) {
+    case "not_started": return "لم تبدأ الاستمارة بعد";
+    case "draft": return "الاستمارة: أجبت عن " + answered + " من " + total;
+    case "returned": return "أُعيدت الاستمارة إليك للتعديل";
+    case "closed": return "الاستمارة مغلقة";
+    default: return "";
+  }
+}
+
 function formatDue(iso: string | undefined): string {
   if (!iso) return "";
   const d = new Date(iso);
@@ -69,6 +86,24 @@ export function presentNotification(item: NotificationItem): NotificationPresent
       return item.change === "cancelled"
         ? { title: item.count > 0 ? "أُلغيت حصص" : "أُلغيت حصة", preview: lesson + (at ? " · " + at : "") + more, icon: "deadline" }
         : { title: item.count > 0 ? "تغيّر موعد حصص" : "تغيّر موعد حصة", preview: lesson + more + (at ? " · الموعد الجديد " + at : ""), icon: "deadline" };
+    }
+    // Phase PN1 — the project notices: the reminder says what is left (no mark); the hand-in and the approval carry the student's own marks.
+    case "project_reminder": {
+      const parts = [quoted(item.projectTitle), "تقدّمك " + item.overallProgress + "%"];
+      for (const t of item.tracks) if (t.missing > 0) parts.push(t.title + ": بقيت " + stagesWord(t.missing));
+      const form = projectFormText(item.formState, item.answered, item.total);
+      if (form) parts.push(form);
+      return { title: item.source === "teacher" ? "تذكير من المعلم بمشروعك" : "تذكير بمشروعك", preview: parts.filter(Boolean).join(" · "), icon: "deadline" };
+    }
+    case "project_form_submitted": {
+      const grade = typeof item.grade === "number" ? fmtMark(item.grade) + "/100" : "";
+      return { title: "سلّمت استمارة المشروع", preview: [quoted(item.projectTitle), "وصلت استمارتك إلى معلمك", grade ? "علامتك في المشروع " + grade : ""].filter(Boolean).join(" · "), icon: "review", ...(grade ? { grade } : {}) };
+    }
+    case "project_completed": {
+      const form = typeof item.formMark === "number" && typeof item.formOutOf === "number" ? fmtMark(item.formMark) + "/" + fmtMark(item.formOutOf) : "";
+      const grade = typeof item.grade === "number" ? fmtMark(item.grade) + "/100" : "";
+      const parts = [quoted(item.projectTitle), form ? "علامة الاستمارة " + form : "", grade ? "علامتك النهائية في المشروع " + grade : "", item.remaining > 0 ? "بقيت لك " + stagesWord(item.remaining) : ""];
+      return { title: "مبارك! أنهيت مشروعك 🎉", preview: parts.filter(Boolean).join(" · "), icon: "review", ...(grade || form ? { grade: grade || form } : {}) };
     }
     case "learning_module_published":
       return { title: "مادة تعليمية جديدة", preview: item.moduleTitle + (item.courseTitle ? " — " + item.courseTitle : ""), icon: "material" };

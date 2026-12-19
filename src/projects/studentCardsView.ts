@@ -97,3 +97,16 @@ export function cardStateWithForm(card: StudentCard, form?: CardForm): ReturnTyp
   if (card.complete && form && !form.done) return { label: "بانتظار الاستمارة", tone: "warn" };
   return cardState(card);
 }
+
+// Phase PN1 — the teacher's «ذكّر».
+// `subject`: the nominative of two («طالبان») where the count is the sentence's subject; «إلى طالبين» otherwise.
+const studentsWord = (n: number, subject = false) => (n === 1 ? "طالب واحد" : n === 2 ? (subject ? "طالبان" : "طالبين") : n <= 10 ? n + " طلاب" : n + " طالبًا");
+/** What one «ذكّر» did, in one line. */
+export function remindSummary(r: { sent: number; nothing: number; alreadySent: number; failed: number }): string {
+  const parts: string[] = [];
+  if (r.sent) parts.push("أُرسل التذكير إلى " + studentsWord(r.sent) + ".");
+  if (r.nothing) parts.push(studentsWord(r.nothing, true) + (r.nothing === 1 ? " لا ينقصه" : " لا ينقصهم") + " شيء.");
+  if (r.alreadySent) parts.push(studentsWord(r.alreadySent, true) + " ذُكّر" + (r.alreadySent === 1 ? "" : "وا") + " خلال الساعة الأخيرة.");
+  if (r.failed) parts.push("تعذر الإرسال إلى " + studentsWord(r.failed) + ".");
+  return parts.join(" ") || "لم يُرسل أي تذكير.";
+}

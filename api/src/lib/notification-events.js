@@ -45,7 +45,11 @@ const EVENT_TYPES = Object.freeze([
   "assignment_reminder",   // Phase 21G.7 — the teacher's «تذكير» to a student who has not submitted yet (personal)
   "assignment_returned",   // Tadris+ TU3 — «أُرجعت مهمتك للتعديل» (tutoring class, personal)
   "lesson_reminder",       // Tadris+ TU7 — «حصتك بعد قليل», about an hour before a planned lesson (tutoring class, personal)
-  "lesson_changed"         // Tadris+ TU11 — «أُلغيت حصة» / «تغيّر موعد حصة» (and, for a series, «و n حصص بعدها»), personal
+  "lesson_changed",        // Tadris+ TU11 — «أُلغيت حصة» / «تغيّر موعد حصة» (and, for a series, «و n حصص بعدها»), personal
+  // Phase PN1 — the student's project notices (lib/project-tracker/project-notices.js), personal
+  "project_reminder",      // «تذكير بمشروعك»: progress, what is left per track, the exam form (weekly, or the teacher's «ذكّر»)
+  "project_form_submitted",// «سلّمت استمارتك»: the form handed in, the project's mark released
+  "project_completed"      // «مبارك! أنهيت مشروعك»: the teacher approved the form — the form's mark and the project's mark
 ]);
 // Which scope each type may be stored in (a class-wide deadline extension is class scope; a per-student one is personal).
 const TYPE_SCOPES = Object.freeze({
@@ -61,7 +65,10 @@ const TYPE_SCOPES = Object.freeze({
   assignment_reminder: ["student"],
   assignment_returned: ["student"],
   lesson_reminder: ["student"],
-  lesson_changed: ["student"]
+  lesson_changed: ["student"],
+  project_reminder: ["student"],
+  project_form_submitted: ["student"],
+  project_completed: ["student"]
 });
 const REACTION_IDS = Object.freeze(["heart", "clap", "cheer", "fire"]);
 const DEDUPE_WINDOW = 20;
@@ -152,9 +159,34 @@ function eventFields(type, src) {
       const count = Number.isInteger(s.count) && s.count >= 0 && s.count <= 15 ? s.count : 0;
       return isSafeId(classId) && isSafeId(lessonId) && (change === "cancelled" || change === "moved") ? { classId, lessonId, change, scheduledAt: cleanIso(s.scheduledAt), count } : null;
     }
+    case "project_reminder":
+    case "project_form_submitted":
+    case "project_completed":
+      return projectFields(type, s);
     default:
       return null;
   }
+}
+
+// Phase PN1 — the project notices: identifiers, the student's OWN numbers and the titles of the stages still to do (the class's own
+// stage titles). Never another student's data, never an answer or a key. A mark exists only on the two notices sent after the
+// hand-in (submitted / completed); a reminder carries none.
+const PROJECT_FORM_STATES = ["none", "not_started", "draft", "returned", "closed", "handed_in"];
+const cleanPct = value => { const n = Number(value); return Number.isFinite(n) ? Math.max(0, Math.min(100, Math.round(n))) : 0; };
+function projectFields(type, s) {
+  const projectCode = String(s.projectCode || ""), classId = String(s.classId || "");
+  if (!isSafeId(projectCode) || !isSafeId(classId)) return null;
+  const base = { projectCode, classId };
+  if (type === "project_reminder") {
+    const formState = PROJECT_FORM_STATES.includes(s.formState) ? s.formState : "none";
+    const tracks = (Array.isArray(s.tracks) ? s.tracks : []).slice(0, 4).filter(t => t && isSafeId(String(t.trackId || ""))).map(t => ({
+      trackId: String(t.trackId), title: cleanText(t.title, 60), progress: cleanPct(t.progress), missing: cleanInt(t.missing),
+      titles: (Array.isArray(t.titles) ? t.titles : []).slice(0, 5).map(x => cleanText(x, TITLE_LENGTH)).filter(Boolean)
+    }));
+    return { ...base, source: s.source === "teacher" ? "teacher" : "weekly", overallProgress: cleanPct(s.overallProgress), formState, answered: cleanInt(s.answered), total: cleanInt(s.total), tracks };
+  }
+  if (type === "project_form_submitted") return { ...base, grade: cleanScore(s.grade), remaining: cleanInt(s.remaining) };
+  return { ...base, formMark: cleanScore(s.formMark), formOutOf: cleanScore(s.formOutOf), grade: cleanScore(s.grade), remaining: cleanInt(s.remaining) };
 }
 
 /** A stored event document, validated for THIS stream (`scope`, and the id it is stored under); else null. */

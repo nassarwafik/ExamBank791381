@@ -31,6 +31,8 @@ const { offersCourse } = require("./student-classes");
 const { isTutoringClass } = require("./class-type");
 const { isLessonDocument, lessonBlobName, lessonChangeStillTrue } = require("./tutoring-lessons");
 const registry = require("./learning-materials-registry");
+const { isSupportedProject, getProjectMeta, getStorageNamespace } = require("./project-tracker/registry");   // Phase PN1
+const { classHasProject } = require("./project-tracker/class-programs");
 const { normalizeClassStatus } = require("./class-lifecycle");
 const { recentNotifications, studentStreams, loadStreamMarkers, unreadSummary } = require("./student-notifications");
 const { studentSharedStreams } = require("./shared-conversations");   // Tadris+ P11-B
@@ -146,6 +148,22 @@ async function projectEvent(container, ctx, stream, ev, unread, deps) {
     const lesson = await (deps.downloadJsonOrNull || downloadJsonOrNull)(container, lessonBlobName(ev.classId, ev.lessonId)).catch(() => null);
     if (!isLessonDocument(lesson, ev.classId) || !lessonChangeStillTrue(lesson, ev)) return null;
     return { ...base, lessonId: ev.lessonId, lessonTitle: String(lesson.title || ""), scheduledAt: String(lesson.scheduledAt || ""), change: ev.change, count: ev.count };
+  }
+  // Phase PN1 — a project notice is shown only while its class is one of the student's OPEN classes and still runs the project; the
+  // project's title is the registry's. A congratulation is shown only while the form is still APPROVED (an approval the teacher took
+  // back no longer congratulates; the newer state is on the project page).
+  if (ev.type === "project_reminder" || ev.type === "project_form_submitted" || ev.type === "project_completed") {
+    if (stream.scope !== "student") return null;
+    const open = ctx.openClasses.find(c => c.classId === ev.classId);
+    if (!open || !classHasProject(open.classroom, ev.projectCode)) return null;
+    if (!isSupportedProject(ev.projectCode)) return null;
+    const definition = getProjectMeta(ev.projectCode);
+    const project = { projectCode: ev.projectCode, projectTitle: String(definition.title || "") };
+    if (ev.type === "project_reminder") return { ...base, ...project, source: ev.source, overallProgress: ev.overallProgress, formState: ev.formState, answered: ev.answered, total: ev.total, tracks: ev.tracks };
+    if (ev.type === "project_form_submitted") return { ...base, ...project, grade: ev.grade, remaining: ev.remaining };
+    const answers = await (deps.downloadJsonOrNull || downloadJsonOrNull)(container, getStorageNamespace(ev.projectCode).examFormAnswersName(ev.classId, ctx.studentId)).catch(() => null);
+    if (!answers || answers.status !== "approved") return null;
+    return { ...base, ...project, formMark: ev.formMark, formOutOf: ev.formOutOf, grade: ev.grade, remaining: ev.remaining };
   }
   // Recognition events belong to the post's owner (their personal stream); they are not assignment events.
   if (ev.type === "teacher_reaction") return { ...base, postId: ev.postId, reaction: ev.reaction };

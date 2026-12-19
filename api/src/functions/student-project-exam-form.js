@@ -20,6 +20,7 @@ const { normalizeClassStatus } = require("../lib/class-lifecycle");
 const { recordAuditEvent } = require("../lib/audit-log");
 const { resolveStudentProjectClasses } = require("../lib/project-tracker/student-project-classes");
 const forms = require("../lib/project-tracker/exam-form-service");
+const notices = require("../lib/project-tracker/project-notices");   // Phase PN1
 
 const NOT_AVAILABLE = "المشروع غير متاح لصفك.";
 const CONFLICT = "حدث تعارض مؤقت أثناء الحفظ. حاول مرة أخرى.";
@@ -79,6 +80,8 @@ async function handler(request, deps = {}, obs = null) {
         targetType: "project-student", targetId: projectCode + "/" + classId + "/" + studentId, targetLabel: r.student.displayName || "",
         details: { projectCode, classId, formVersion: r.body.form.formVersion, answered: r.body.progress.answered, total: r.body.progress.total }
       });
+      // Phase PN1 — «سلّمت استمارتك»: the bell notice of the hand-in (the project's mark is released now). Secondary: never fails the submit.
+      await (deps.notifyFormSubmitted || notices.notifyFormSubmitted)(container, { projectCode, classroom, studentId, submittedAt: r.body.submittedAt, nowMs: Date.parse(now) }, deps, obs);
       return { status: 200, jsonBody: { ok: true, projectCode, changed: true, ...r.body } };
     } catch (e) {
       // A technical conflict is retryable and never loses what was saved before it.

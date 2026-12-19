@@ -11,3 +11,6 @@
 @media (max-width:767px), (pointer:coarse){
   .eb-project-students-tools .eb-field-inline select,.eb-project-students-tools .eb-segmented > button{ min-height:44px; }
 }
+
+/* Phase PN1 — the line that says what the teacher's «ذكّر» sent. */
+.eb-project-remind-note{ margin-block:var(--eb-space-2) 0; }

@@ -2635,6 +2635,16 @@
       "page": "reviews",
       "viewport": "all",
       "reason": "Reviews RV2 (owner request 2026-12-18) — «مراجعات النشر»: a toned, dotted head with a round cover around the unchanged heading and hint; each stage tab carries its stage's tone as a dot and the selected tab takes it; an empty stage is a soft card with the stage's round cover and a line on when tasks arrive. Tasks and decisions are unchanged."
+    },
+    {
+      "page": "project-students",
+      "viewport": "all",
+      "reason": "Project notices PN1 (owner request 2026-12-18) — the students toolbar gains «ذكّر الطلاب» (a reminder to the students shown, after a confirmation) beside the sort; on a phone it takes the sort's row and the view toggle moves one row down. The cards and their one action are unchanged."
+    },
+    {
+      "page": "project-profile",
+      "viewport": "all",
+      "reason": "Project notices PN1 (owner request 2026-12-18) — the student profile's head gains «ذكّر بالمشروع» (this student's reminder) before the previous / next student navigation; nothing else on the page moves."
     }
   ]
 }

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
-import { trackerGet } from "./api";
+import { trackerGet, remindStudents } from "./api";
+import { useConfirm } from "../ui/useConfirm";
 import { filterStudentCards, fmtDate } from "./helpers";
 import { stageStatusLabel, toneForTrack } from "./teacherPresentation";
 import ProgressBar from "../ui/ProgressBar";
@@ -8,7 +9,7 @@ import StatusBadge from "../ui/StatusBadge";
 import EmptyState from "../ui/EmptyState";
 import VisuallyHidden from "../ui/VisuallyHidden";
 import { IconChevronBack } from "../icons";
-import { cardLook, cardStateWithForm, formsByStudent, FORM_STATUS_TEXT, isStalled, sortStudentCards, STUDENT_SORTS, type CardForm, type StudentSort } from "./studentCardsView";
+import { cardLook, cardStateWithForm, formsByStudent, FORM_STATUS_TEXT, isStalled, remindSummary, sortStudentCards, STUDENT_SORTS, type CardForm, type StudentSort } from "./studentCardsView";
 import "./studentCards.css";
 import "./projects-cards.css";
 import { nameInitials } from "./projectLook";
@@ -38,6 +39,9 @@ const FILTERS: { key: StudentFilter; label: string }[] = [
   { key: "stale", label: "بلا تحديث" }
 ];
 const DEFAULT_LATE_THRESHOLD = 40;
+// Phase PN1 — the server's limit of student ids per «ذكّر» request.
+const REMIND_BATCH = 200;
+
 type StudentsView = "cards" | "table";
 const STUDENTS_VIEWS = oneOf<StudentsView>(["cards", "table"]);
 
@@ -59,6 +63,13 @@ export default function ProjectStudentCards({ token, projectCode, classId, track
   const [view, setView] = useDevicePref<StudentsView>("view.projectStudents", "cards", STUDENTS_VIEWS);   // Tadris+ P8-B2b — on this device
   // Phase P-1 — only the LATEST read may populate the cards: a slower response for a previously selected class is dropped.
   const seq = useRef(0);
+  // Phase PN1 — the teacher's «ذكّر الطلاب»: a reminder (bell + an automatic message in the student's conversation) to the students
+  // shown (one student is reminded from their profile, so each card keeps its one action). The server sends it only to a student who still has work left, at most once an hour; `remindNote` says
+  // what happened. Not offered on a read-only (archived) class.
+  const [readOnly, setReadOnly] = useState(false);
+  const [reminding, setReminding] = useState("");
+  const [remindNote, setRemindNote] = useState<{ tone: "ok" | "error"; text: string } | null>(null);
+  const { confirm, confirmDialog } = useConfirm();
 
   async function load() {
     const mine = ++seq.current;
@@ -67,10 +78,11 @@ export default function ProjectStudentCards({ token, projectCode, classId, track
       // The students response carries the class config so the "late" threshold is never hard-coded.
       // The form list is read alongside and never blocks the cards: a refusal (no form, not opened) or a failure is «no form».
       const formList = trackerGet<{ students?: unknown }>(token, projectCode, "exam-form-students", { classId }).catch(() => null);
-      const r = await trackerGet<{ students: StudentCard[]; config?: { lateThreshold?: number } }>(token, projectCode, "students", { classId });
+      const r = await trackerGet<{ students: StudentCard[]; config?: { lateThreshold?: number }; readOnly?: boolean }>(token, projectCode, "students", { classId });
       const formRows = await formList;
       if (mine !== seq.current) return;
       setCards(r.students || []);
+      setReadOnly(r.readOnly === true);
       setForms(formsByStudent(formRows));
       if (r.config && Number.isFinite(Number(r.config.lateThreshold))) setLateThreshold(Number(r.config.lateThreshold));
     } catch (e) { if (mine === seq.current) setError(e instanceof Error ? e.message : "تعذر تحميل الطلاب."); }
@@ -78,15 +90,40 @@ export default function ProjectStudentCards({ token, projectCode, classId, track
   }
   // A new class / project starts with no cards (never the previous class's students); a reload keeps them until it lands.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => { setCards([]); setForms(new Map()); }, [classId, projectCode]);
+  useEffect(() => { setCards([]); setForms(new Map()); setRemindNote(null); }, [classId, projectCode]);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { void load(); }, [classId, projectCode, reloadNonce]);
 
   const visible = useMemo(() => sortStudentCards(filterStudentCards(cards, filter, search, lateThreshold, forms), sort), [cards, filter, search, lateThreshold, sort, forms]);
   useEffect(() => { onVisibleChange?.(visible.map(c => ({ studentId: c.studentId, displayName: c.displayName }))); }, [visible, onVisibleChange]);
 
+  async function remind(studentIds: string[] | null) {
+    setReminding("all"); setRemindNote(null);
+    const total = { sent: 0, nothing: 0, alreadySent: 0, failed: 0 };
+    try {
+      // The whole class in one request; a filtered list in batches the server accepts (at most REMIND_BATCH ids each).
+      const batches = studentIds ? Array.from({ length: Math.ceil(studentIds.length / REMIND_BATCH) }, (_, i) => studentIds.slice(i * REMIND_BATCH, (i + 1) * REMIND_BATCH)) : [null];
+      for (const ids of batches) {
+        const r = await remindStudents(token, projectCode, classId, ids);
+        total.sent += r.sent || 0; total.nothing += r.nothing || 0; total.alreadySent += r.alreadySent || 0; total.failed += r.failed || 0;
+      }
+      setRemindNote({ tone: total.failed && !total.sent ? "error" : "ok", text: remindSummary(total) });
+    } catch (e) { setRemindNote({ tone: "error", text: e instanceof Error && e.message ? e.message : "تعذر إرسال التذكير." }); }
+    finally { setReminding(""); }
+  }
+  async function remindShown() {
+    const whole = filter === "all" && !search.trim();
+    const ok = await confirm({
+      title: "تذكير الطلاب بالمشروع",
+      message: "يصل كل طالب من " + (whole ? "طلاب الصف" : "الطلاب الظاهرين (" + visible.length + ")") + " ما زال له عمل في المشروع إشعارٌ ورسالة تلقائية في محادثته معك: نسبة تقدّمه، وما بقي له في كل مسار، وحالة الاستمارة مع رابط لإكمالها. لا يصل الطالبَ تذكيرٌ ثانٍ خلال ساعة.",
+      confirmLabel: "أرسل التذكير"
+    });
+    if (ok) await remind(whole ? null : visible.map(c => c.studentId));
+  }
+
   return (
     <section className="eb-project-students" aria-labelledby="eb-project-students-title">
+      {confirmDialog}
       <h2 id="eb-project-students-title" className="eb-subheading" ref={headingRef} tabIndex={-1}>تقدّم الطلاب</h2>
       {loading && !cards.length && !error && <p className="eb-muted" role="status">جارٍ تحميل الطلاب...</p>}
       {error && <div className="platform-error assignment-inline-message" role="alert">{error} <button type="button" className="eb-button is-small" onClick={() => void load()}>إعادة المحاولة</button></div>}
@@ -104,11 +141,15 @@ export default function ProjectStudentCards({ token, projectCode, classId, track
             <label className="eb-field-inline">الترتيب<select value={sort} onChange={e => setSort(e.target.value as StudentSort)}>
               {STUDENT_SORTS.map(o => <option key={o.key} value={o.key}>{o.label}</option>)}
             </select></label>
+            {!readOnly && visible.length > 0 && (
+              <button type="button" className="eb-button is-small eb-project-remind" disabled={!!reminding} onClick={() => void remindShown()}>{reminding === "all" ? "جارٍ إرسال التذكير…" : "ذكّر الطلاب"}</button>
+            )}
             <div className="eb-segmented" role="group" aria-label="طريقة العرض">
               <button type="button" aria-pressed={view === "cards"} onClick={() => setView("cards")}>بطاقات</button>
               <button type="button" aria-pressed={view === "table"} onClick={() => setView("table")}>جدول</button>
             </div>
           </div>
+          {remindNote && <p className={remindNote.tone === "error" ? "platform-error assignment-inline-message" : "eb-muted eb-project-remind-note"} role={remindNote.tone === "error" ? "alert" : "status"}>{remindNote.text}</p>}
           {visible.length && view === "table" ? (
             <div className="students-table-wrap eb-project-students-table" role="region" aria-label="جدول تقدّم الطلاب" tabIndex={0}>
               <table className="students-table">

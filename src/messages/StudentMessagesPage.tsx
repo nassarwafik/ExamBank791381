@@ -4,7 +4,7 @@ import { useAutoRefresh } from "../ui/useAutoRefresh";
 import { MessageComposer, MessageThread, NewerMessagesNote, OlderMessagesBar, type MessageActions } from "./MessageParts";
 import {
   MESSAGES_POLL_MS, UNREAD_POLL_MS, MessagesHttpError, createStudentMessagesClient, mergeMessage, replaceMessage, formatUnread, readAckFromSnapshot, ackKey, sendKeyFor,
-  type MessageView, type StudentConversation, type StudentMessagesClient, type StudentMessagesData, type StudentUnread
+  type MessageView, type ProjectLink, type StudentConversation, type StudentMessagesClient, type StudentMessagesData, type StudentUnread
 } from "./messagesClient";
 import "./messages.css";
 
@@ -48,7 +48,9 @@ import "./messages.css";
 export type StudentMessagesTab = "direct" | "announcements";
 type Tab = StudentMessagesTab;
 
-type PageProps = { token: string; onBack: () => void; client?: StudentMessagesClient; onUnreadChange?: (u: StudentUnread) => void; initialTab?: StudentMessagesTab };
+type PageProps = { token: string; onBack: () => void; client?: StudentMessagesClient; onUnreadChange?: (u: StudentUnread) => void; initialTab?: StudentMessagesTab;
+  /** Phase PN1 — the button of an automatic project message: opens that project (its form or its stages). */
+  onOpenProject?: (link: ProjectLink) => void };
 type ViewProps = PageProps & { conversation: string; conversations: StudentConversation[]; onConversations: (list: StudentConversation[]) => void; onSelectConversation: (id: string) => void };
 
 /** The names of the list last loaded with the conversation (the unread poll's list carries the counts only). */
@@ -64,7 +66,7 @@ export default function StudentMessagesPage(props: PageProps) {
     onConversations={list => setConversations(prev => { const next = mergeConversations(prev, list); return JSON.stringify(next) === JSON.stringify(prev) ? prev : next; })} onSelectConversation={setConversation} />;
 }
 
-function StudentMessagesView({ token, onBack, client: injected, onUnreadChange, initialTab = "direct", conversation, conversations, onConversations, onSelectConversation }: ViewProps) {
+function StudentMessagesView({ token, onBack, client: injected, onUnreadChange, initialTab = "direct", conversation, conversations, onConversations, onSelectConversation, onOpenProject }: ViewProps) {
   const client = useMemo(() => injected || createStudentMessagesClient(token, conversation), [injected, token, conversation]);
   const [data, setData] = useState<StudentMessagesData | null>(null);
   const [error, setError] = useState("");
@@ -293,6 +295,7 @@ function StudentMessagesView({ token, onBack, client: injected, onUnreadChange, 
                 isMine={m => m.senderRole === "student"}
                 labelFor={m => (m.senderRole === "student" ? "أنت" : "المعلم" + (m.senderDisplayName && m.senderDisplayName !== "المعلم" ? " — " + m.senderDisplayName : ""))}
                 actions={directActions()}
+                onProjectLink={onOpenProject}
               />
               {data.directHasNewer && <NewerMessagesNote />}
               </div>
