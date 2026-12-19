@@ -152,6 +152,13 @@ target }`.
   form, and the student's own navigation afterwards never reopens it.
 - `api/tests/project-notices-pn1.test.js`, block "PN1 rules proven by mutation": one test per rule that the first campaign
   let through (see below).
+- The interface's rules proven by mutation (see "Mutation proof — the interface"):
+  - `src/projects/projectNotices.pn1.test.tsx`, blocks "PN1 interface rules proven by mutation" and "the teacher's
+    «ذكّر الطلاب» proven by mutation", plus one test in the profile block (a failed send says so);
+  - `src/notifications/projectNoticeRouting.pn1.test.tsx`: the real portal, from the bell and from the message's
+    «افتح الاستمارة» to the form or the project;
+  - `src/projects/StudentProjectPanel.drill.12d.test.tsx`: from the form back to the list and into the same card, the
+    project opens, never the form.
 
 ## Mutation proof
 
@@ -178,3 +185,33 @@ One of those tests found a real defect, the double congratulation after a re-app
 The fix added mutants F1–F3. P4 then needed one more test, for a congratulation stored before the fix.
 
 **Final campaign:** 32 of 32 killed; no survivor, timeout or invalid mutant.
+
+## Mutation proof — the interface
+
+`node scripts/mutate-pn1-ui.mjs` plants defects in the student's and the teacher's screens, one at a time, with the same
+engine and rules as the server campaign. It runs 29 test files (293 tests at the start): the PN1 interface tests, the
+bell, the messages, the project panel's links, the portal's routing and the teacher's student cards and profile.
+
+| Group | Mutants | What is planted |
+|---|---|---|
+| Bell: reading and target | B1–B11 | a malformed code or form state kept; an unknown source read as the teacher's; a mark not validated or negative; a bad track kept; a returned or unstarted form leading to the project; the congratulation not a project notice |
+| Wording | W1–W10 | a finished track listed; the titles swapped; answered and total swapped; an empty line for a returned or unstarted form; «2 مراحل»; a missing mark shown; the congratulation losing the form's mark, what is left or its mark badge |
+| Message | M1–M8 | every link reading «افتح المشروع»; a malformed code or an unknown target making a button; a button with no handler; a deleted message keeping its button or tag; no «رسالة تلقائية» tag; the messages page dropping the link handler |
+| Routing | R1–R4 | a notice ignoring where it leads; a message's form link opening the project; the drill dropping its target; the messages page left open |
+| Project panel | N1, N2, N34 | every link opening the form; the form never opening from a link; the form opened again after the student left it |
+| Teacher | T1–T13 | the whole class sent as a list; a filtered list reminding everyone; a cancelled confirmation sending; batches over 200; «ذكّر» on a read-only class; a failure read as success; the summary losing a count; the profile's button on a read-only class, reminding the whole class, saying «sent» whatever happened or «nothing left» after a failure; the request always carrying a list |
+
+**First campaign** on `1c5b6383`: 19 of 51 killed. No survivor was a defect in the product: every one was a rule no test
+checked. Each received a test, listed under "Tests" above; all of them passed on the unchanged code, so they are **pins**,
+not fail-first evidence.
+
+Four mutants are **equivalent** and are listed in the script's `EQUIVALENT`, not run:
+- B10: only a reminder carries a form state, so a hand-in or a congratulation leads to the project with or without the type
+  check.
+- N3 and N4: both ways out of a project («العودة إلى المشاريع» and a card's «افتح») clear the landing on the form, so
+  dropping one alone changes nothing. Dropping both is mutant N34, which is run and killed.
+- N5: the landing's code always equals the opened project's code while the landing is on the form, so the comparison adds
+  no reachable case; it stays as a guard.
+
+**Final campaign:** 48 of 48 killed (the 47 that are not equivalent, plus N34); no survivor, timeout or invalid mutant.
+Every mutated file was restored byte-for-byte, and `git status` showed only this phase's own files.
