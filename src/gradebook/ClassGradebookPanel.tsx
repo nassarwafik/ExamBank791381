@@ -7,6 +7,7 @@ import EmptyState from "../ui/EmptyState";
 import { IconEdit, IconPlus } from "../icons";
 import { approve, loadGradebook, reopen, saveEntries } from "./gradebookApi";
 import { type EntriesDraft, afterSave, applyColumnAction, invalidEdits, rebase, setDecision, setScoreText, toItems } from "./entriesDraft";
+import SchemeRepair from "./SchemeRepair";
 import SchemeBuilderDialog from "./SchemeBuilderDialog";
 import GradebookTable from "./GradebookTable";
 import GradebookApprovals from "./GradebookApprovals";
@@ -30,7 +31,7 @@ import "./gradebook.css";
  * reason; after either the gradebook is read again. An approved part's columns are not editable in the table, and an approved final
  * opens the scheme read-only. The server enforces every one of these on its own (assignments.results.release, 409 PART_APPROVED …).
  */
-type Load = { classId: string; status: "loading" } | { classId: string; status: "ready"; data: GbGradebook } | { classId: string; status: "error"; error: string };
+type Load = { classId: string; status: "loading" } | { classId: string; status: "ready"; data: GbGradebook } | { classId: string; status: "error"; error: string; duplicate: boolean };
 
 export default function ClassGradebookPanel({ token, classroom, classActive, onOpenAssignment }: { token: string; classroom: { classId: string; name: string } | null; classActive: boolean; onOpenAssignment?: (target: AssignmentDrillTarget) => void }) {
   const can = useCan();
@@ -64,7 +65,7 @@ export default function ClassGradebookPanel({ token, classroom, classActive, onO
     let live = true;
     loadGradebook(token, id)
       .then(data => { if (live) setLoad({ classId: id, status: "ready", data }); })
-      .catch(e => { if (live) setLoad({ classId: id, status: "error", error: e instanceof Error ? e.message : "تعذر تحميل سجل العلامات." }); });
+      .catch(e => { if (live) setLoad({ classId: id, status: "error", duplicate: e instanceof TeacherHttpError && e.code === "GRADEBOOK_CATEGORY_DUPLICATE", error: e instanceof Error ? e.message : "تعذر تحميل سجل العلامات." }); });
     return () => { live = false; };
   }, [token]);
   const refresh = (id: string) => { setLoad({ classId: id, status: "loading" }); fetchGradebook(id); };
@@ -162,7 +163,13 @@ export default function ClassGradebookPanel({ token, classroom, classActive, onO
       {current && current.status === "error" && (
         <div className="platform-error" role="alert">
           {current.error}
-          <button type="button" className="eb-button is-quiet is-small" onClick={() => refresh(classId)}>إعادة المحاولة</button>
+          {current.duplicate && editable && (
+            <SchemeRepair key={classId} token={token} classId={classId} onSaved={() => {
+              setNoticeFor({ classId, text: "حُفظ إصلاح المعرّفات. راجع النتائج قبل الاعتماد." });
+              refresh(classId);
+            }} />
+          )}
+          <button type="button" className="eb-button is-quiet is-small" onClick={() => refresh(classId)}>{current.duplicate ? "تحديث السجل" : "إعادة المحاولة"}</button>
         </div>
       )}
       {data && !scheme && (

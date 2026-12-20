@@ -18,7 +18,7 @@
 // Weights are never rescaled to fix a sum (invariant 3): a category whose item weights do not add up to 100 has no value, and a scheme
 // whose sums are not all 100 has no final mark. Values are full precision; roundForDisplay gives the one decimal the UI shows (D6).
 const { isSafeId } = require("../roster-input");
-const { normalizeWeight, sumsTo100, SOURCE_KINDS } = require("./scheme");
+const { validCategoryId, normalizeWeight, sumsTo100, SOURCE_KINDS } = require("./scheme");
 const { manualEvidence } = require("./evidence");
 
 const DECISIONS = Object.freeze(["excused", "zero"]);
@@ -38,7 +38,7 @@ function structurallyValid(scheme) {
   const ids = new Set();
   const categoryIds = new Set();
   for (const c of scheme.categories) {
-    if (!isPlainObject(c) || !isSafeId(c.categoryId) || normalizeWeight(c.weight) === null || !Array.isArray(c.items) || !c.items.length) return false;
+    if (!isPlainObject(c) || !validCategoryId(c.categoryId) || normalizeWeight(c.weight) === null || !Array.isArray(c.items) || !c.items.length) return false;
     // Both completeness and per-student values are keyed by categoryId. A duplicate
     // would overwrite the earlier category and count the later mark twice.
     if (categoryIds.has(c.categoryId)) return false;
