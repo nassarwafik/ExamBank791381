@@ -1,32 +1,30 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { QuestionTextBlock, promptText } from "./questionContent";
+import { QuestionTextBlock } from "./questionContent";
 
 describe("E4 question visibility in RTL views", () => {
   it("keeps a logical OR continuation and the following question", () => {
     const text = "if (vlan == 10\n|| vlan == 20)\nمتى يتحقق الشرط؟";
-    expect(promptText(text)).toBe(text);
     expect(renderToStaticMarkup(<QuestionTextBlock text={text} />)).toContain(text);
   });
 
   it("preserves a Cisco filter in CRLF input", () => {
     const text = "show ip interface brief\r\n| include up\r\nما المنافذ المعروضة؟";
-    expect(promptText(text)).toBe(text);
+    expect(renderToStaticMarkup(<QuestionTextBlock text={text} />)).toBe(`<p>${text}</p>`);
   });
 
   it("keeps a single pipe-delimited example when there is no table body", () => {
     const text = "فسّر هذا السطر\n| VLAN | Port |\nثم اكتب الأمر";
-    expect(promptText(text)).toBe(text);
+    expect(renderToStaticMarkup(<QuestionTextBlock text={text} />)).toBe(`<p>${text}</p>`);
   });
 
   it("keeps the filter before a real table without repeating the table in prose", () => {
     const text = "show vlan brief\n| include 20\nأكمل الجدول\n| VLAN | الحالة |\n| 20 | active |";
-    expect(promptText(text)).toBe("show vlan brief\n| include 20\nأكمل الجدول");
+    expect(renderToStaticMarkup(<QuestionTextBlock text={text} />)).toContain("<p>show vlan brief\n| include 20\nأكمل الجدول</p>");
   });
 
   it("does not duplicate a leading table header as a paragraph", () => {
     const text = "| الأمر | الإجابة |\n| show vlan brief | |";
-    expect(promptText(text)).toBe("");
     expect(renderToStaticMarkup(<QuestionTextBlock text={text} />)).not.toContain("<p>");
   });
 

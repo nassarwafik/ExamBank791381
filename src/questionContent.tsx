@@ -2,7 +2,7 @@
 // here so other read-only views (Exam Builder draft, Manual Review, Analytics drill-down, exam
 // question preview) can render the same markdown-style "| ... |" tables embedded in a question's
 // `text` field instead of dumping the raw text (which looks garbled once it contains a table).
-// Keep non-table pipe continuations visible in both interactive and read-only prompts.
+// Keep the legacy interactive prompt contract separate from read-only formatting.
 
 // Phase 20G.3 — the table parsing / row-option authority now lives in the pure legacyTableSemantics module (shared with the server grader);
 // re-exported here unchanged so every existing importer keeps working.
@@ -11,9 +11,16 @@ export type { ParsedTable, RowOption, RowField, TableRowOptionsSource } from "./
 import { parseTable } from "./legacyTableSemantics";
 
 export function promptText(text: string): string {
+  const p = text.indexOf("\n|");
+  return p >= 0 ? text.slice(0, p).trim() : text;
+}
+
+// Read-only views have no answer controls. Keep the legacy prompt splitter above
+// unchanged for delivered exams and use the table already parsed by this view.
+function readOnlyProse(text: string, table: ReturnType<typeof parseTable>): string {
   // A line starting with a pipe can also be a CLI filter or a logical OR.
   // Only split when the shared parser will actually supply a table.
-  if (!text.includes("|") || !parseTable(text)) return text;
+  if (!table) return text;
   const lines = text.split(/\r?\n/);
   const firstRow = lines.findIndex(line => {
     const row = line.trim();
@@ -27,7 +34,7 @@ export function promptText(text: string): string {
 // StudentExamPage.tsx keeps its own interactive table markup (with editable cells) untouched.
 export function QuestionTextBlock({ text }: { text: string }) {
   const table = parseTable(text || "");
-  const prose = promptText(text || "");
+  const prose = readOnlyProse(text || "", table);
   return (
     <>
       {prose && <p>{prose}</p>}
