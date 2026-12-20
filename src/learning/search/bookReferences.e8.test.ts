@@ -113,3 +113,12 @@ test("unreleased and unknown pages stay absent", () => {
   assert.deepEqual(lookup(baseHit, { ...source, allowedModuleIds: new Set<string>() }), []);
   assert.deepEqual(lookup({ ...baseHit, pageId: "missing" }), []);
 });
+
+test("a missing manifest cannot crash search, reach a provider, or suppress valid courses", () => {
+  const absent = { ...source, manifest: undefined } as unknown as SearchSource;
+  const invalid = { courseId: undefined, manifest: undefined } as unknown as SearchSource;
+  const prepared = prepareSources([absent, invalid, source]);
+  assert.equal(prepared.length, 1);
+  assert.deepEqual(searchGrouped(prepared, "VLAN"), searchGrouped(prepareSources([source]), "VLAN"));
+  assert.deepEqual(prepareSources([absent], () => assert.fail("provider built for absent manifest")), []);
+});

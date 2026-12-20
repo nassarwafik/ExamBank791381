@@ -41,7 +41,7 @@ type PreparedSource = {
 
 /** Index each source once (titles and keywords only). */
 export function prepareSources(sources: readonly SearchSource[], factory: SearchProviderFactory = defaultSearchProviderFactory): PreparedSource[] {
-  return sources.filter(source => source.courseId === source.manifest.courseId).map(source => {
+  return sources.filter(source => source?.manifest && source.courseId === source.manifest.courseId).map(source => {
     const entries = buildSearchIndex(source.manifest);
     const refs = flattenPageRefs(source.manifest);
     return {
