@@ -50,3 +50,27 @@ describe("E6 confirmed time during save recovery", () => {
     expect(container.textContent).not.toContain("آخر حفظ مؤكّد");
   });
 });
+
+describe("confirmed recovery time requires an actual server instant", () => {
+  it.each(["0", "2026-02-30T08:00:00Z", "2026-01-01", "2026-01-02T10:00:00", "2026-01-01T24:00:00Z"])("does not confirm %s", lastSavedAt => {
+    const { container } = render(<SaveStatus kind="error" lastSavedAt={lastSavedAt} onRetry={vi.fn()} />);
+    expect(container.textContent).not.toContain("آخر حفظ مؤكّد");
+    expect(container.textContent).toContain(saveStateHint("error"));
+  });
+
+  it("distinguishes yesterday from today at local midnight, including leap day", () => {
+    vi.useFakeTimers();
+    try {
+      vi.setSystemTime(new Date(2024, 2, 1, 0, 1));
+      const yesterday = new Date(2024, 1, 29, 23, 59).toISOString();
+      const { container, rerender } = render(<SaveStatus kind="offline" lastSavedAt={yesterday} onRetry={vi.fn()} />);
+      expect(container.textContent).toContain("2024-02-29");
+      expect(container.textContent).toContain("23:59:00");
+      rerender(<SaveStatus kind="offline" lastSavedAt={new Date(2024, 2, 1, 0, 0).toISOString()} onRetry={vi.fn()} />);
+      expect(container.textContent).toContain("00:00:00");
+      expect(container.textContent).not.toContain("2024-");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});

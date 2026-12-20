@@ -11,8 +11,21 @@ import { canManualRetry, formatLastSaved, saveStateHint, saveStateLabel, type Sa
  */
 type Props = { kind: SaveStateKind; lastSavedAt: string; onRetry: () => void };
 
+// Never label a permissively parsed date (e.g. "0" or February 30) as a
+// confirmed server instant. The server writes UTC ISO with optional milliseconds.
+function recoveryStamp(value: string) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(value)) return null;
+  const instant = new Date(value);
+  if (!Number.isFinite(instant.getTime()) || instant.toISOString() !== value.replace(/(\d{2}:\d{2}:\d{2})Z$/, "$1.000Z")) return null;
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const date = instant.toDateString() === new Date().toDateString() ? ""
+    : instant.getFullYear() + "-" + pad(instant.getMonth() + 1) + "-" + pad(instant.getDate());
+  return { time: formatLastSaved(value), date };
+}
+
 export default function SaveStatus({ kind, lastSavedAt, onRetry }: Props) {
-  const savedTime = formatLastSaved(lastSavedAt);
+  const recovery = kind === "offline" || kind === "error" ? recoveryStamp(lastSavedAt) : null;
+  const savedTime = kind === "saved" || kind === "pending" ? formatLastSaved(lastSavedAt) : "";
   const hint = saveStateHint(kind);
   const showRetry = canManualRetry(kind);
   const Icon = kind === "saved" ? IconCheck : kind === "saving" || kind === "retrying" ? IconRefresh : kind === "offline" || kind === "error" ? IconWarning : null;
@@ -20,13 +33,13 @@ export default function SaveStatus({ kind, lastSavedAt, onRetry }: Props) {
     <div className={"iex-save iex-save-" + kind}>
       <span className={"iex-save-state iex-save-" + kind}>
         {Icon && <Icon size={14} aria-hidden="true" />}
-        {saveStateLabel(kind)}{savedTime && (kind === "saved" || kind === "pending") ? " · آخر حفظ: " + savedTime : ""}
+        {saveStateLabel(kind)}{savedTime ? " · آخر حفظ: " + savedTime : ""}
       </span>
       {hint && (
         <em className="iex-save-hint">
           {hint}
-          {savedTime && (kind === "offline" || kind === "error") && (
-            <span> آخر حفظ مؤكّد: <bdi dir="ltr">{savedTime}</bdi></span>
+          {recovery && (
+            <span> آخر حفظ مؤكّد: <bdi dir="ltr">{recovery.time}</bdi>{recovery.date && <> بتاريخ <bdi dir="ltr">{recovery.date}</bdi></>}</span>
           )}
         </em>
       )}
