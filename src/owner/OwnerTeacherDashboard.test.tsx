@@ -175,3 +175,22 @@ describe("the full-screen page", () => {
     expect(rangeFrom("90", NOW)).toBe(new Date(NOW - 90 * 86400e3).toISOString());
   });
 });
+
+it("limits owner follow-up to six rows on screen and keeps all 35 available for print and expansion", async () => {
+  const followUp = Array.from({ length: 35 }, (_, i) => ({
+    userId: "test-" + i, displayName: "Test " + i, classId: "c1", className: "Test",
+    severity: "medium", trend: "stable", reasons: [], average: null, completionRate: 0, assigned: 0, completed: 0
+  }));
+  respond = () => ({ status: 200, body: answer({ followUp }) });
+  mount();
+  const table = await screen.findByRole("table", { name: "طلاب يحتاجون متابعة" });
+  const shown = () => table.querySelectorAll("tbody tr:not(.eb-list-beyond)").length;
+  expect(table.querySelectorAll("tbody tr")).toHaveLength(35);
+  expect(shown()).toBe(6);
+  fireEvent.click(screen.getByText("عرض 6 أخرى"));
+  expect(shown()).toBe(12);
+  fireEvent.click(screen.getByText("عرض الكل (35)"));
+  expect(shown()).toBe(35);
+  fireEvent.click(screen.getByText("عرض أقل"));
+  expect(shown()).toBe(6);
+});

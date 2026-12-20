@@ -148,6 +148,13 @@ function trendLabel(delta) {
   return "stable";
 }
 
+// The summary lists need only a disambiguating suffix, including when
+// a legacy student code is the identity number. Do not send the full value.
+function summaryIdentity(student) {
+  const value = String(student.identityNumber || student.code || "").trim();
+  return value.length > 4 ? "•••••" + value.slice(-4) : "";
+}
+
 function studentName(student) {
   return String(student?.displayName || [student?.firstName, student?.familyName].filter(Boolean).join(" ") || "طالب");
 }
@@ -422,7 +429,7 @@ async function computeTeacherAnalytics(container, { classId: requestedClassId = 
     studentMap.set(String(student.userId), {
       userId: String(student.userId),
       displayName: studentName(student),
-      identityNumber: String(student.identityNumber || student.code || ""),
+      identityNumber: summaryIdentity(student),
       classId: String(student.classId || ""),
       className: classMap.get(String(student.classId || ""))?.name || "",
       active: student.active !== false,
