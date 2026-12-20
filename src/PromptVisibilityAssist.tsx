@@ -10,7 +10,9 @@ export default function PromptVisibilityAssist({ text, disabled, apply }: Props)
     <div className="sb-hint rc-host-note">
       <p role="status">
         قد يختفي نص من السطر {advice.line} عند عرض السؤال للطالب بالنص العادي.
-        ضع التعليمات قبل الجدول، وأبقِ الأمر أو الشرط في سطر واحد.
+        {next === null
+          ? " راجع ترتيب الأسطر يدويًا وتحقق من معاينة الطالب قبل الحفظ."
+          : " راجع الاقتراح وتأكد من بقاء معنى السؤال قبل تطبيقه."}
       </p>
       {next !== null && (
         <details>

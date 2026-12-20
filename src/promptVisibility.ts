@@ -17,7 +17,10 @@ export function promptVisibility(text: string): Advice | null {
   if (!table) {
     // Join just one continuation, with its preceding line visible for teacher review.
     const part = lines[cut];
-    if (!lines[cut - 1].trim() || lines.slice(cut + 1).some(s => s.startsWith("|"))) return manual;
+    // Joining a line after a comment can silently turn the continuation into a comment.
+    const previous = lines[cut - 1];
+    if (previous.includes("//") || previous.includes("#") || previous.trimStart().startsWith("!")) return manual;
+    if (!previous.trim() || lines.slice(cut + 1).some(s => s.startsWith("|"))) return manual;
     if (!/^\|(?:\||[ \t]*(?:include|exclude|section|begin)\b)/i.test(part) && !row(part)) return manual;
     replacement = text.replace(/\r?\n\|/, " |");
   } else {

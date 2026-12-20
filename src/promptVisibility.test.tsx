@@ -42,6 +42,12 @@ test("ambiguous or interleaved input gets a warning without a rewrite", () => {
   }
 });
 
+test("never joins code into an end-of-line comment", () => {
+  for (const text of ["if (a // first flag\n|| b)", "if (a # note\r\n|| b)", "! comment\n| include up"]) {
+    expect(promptVisibility(text)?.replacement).toBeNull();
+  }
+});
+
 test("only a deliberate teacher action applies the reviewed text", () => {
   const apply = vi.fn();
   const [text, expected] = cases[1];
