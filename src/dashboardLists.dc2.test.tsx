@@ -78,6 +78,22 @@ describe("DC2 — «طلاب يحتاجون متابعة» is cut to six rows wi
     fireEvent.click(less);
     expect(shownRows(table)).toHaveLength(6);
   });
+  it("returning from a short filter resets the preview without removing rows or moving focus", async () => {
+    await mountDashboard();
+    const table = document.getElementById("eb-followup-table") as HTMLElement;
+    const filter = within(screen.getByRole("group", { name: "تصفية طلاب المتابعة" }));
+    fireEvent.click(screen.getByRole("button", { name: "عرض الكل (14)" }));
+    expect(shownRows(table)).toHaveLength(14);
+    fireEvent.click(filter.getByRole("button", { name: /^متابعة/ }));
+    expect(shownRows(table)).toHaveLength(5);
+    const all = filter.getByRole("button", { name: /^الكل/ });
+    all.focus();
+    fireEvent.click(all);
+    expect(document.activeElement).toBe(all);
+    expect(table.querySelectorAll("tbody tr")).toHaveLength(14);
+    expect(shownRows(table)).toHaveLength(6);
+    expect(screen.getByRole("button", { name: "عرض الكل (14)" }).getAttribute("aria-expanded")).toBe("false");
+  });
   it("the filter pills count each severity and show only its rows; the list starts again at six", async () => {
     await mountDashboard();
     const filter = screen.getByRole("group", { name: "تصفية طلاب المتابعة" });
@@ -156,6 +172,8 @@ describe("useShowMore — the hook on its own", () => {
     fireEvent.click(screen.getByRole("button", { name: "عرض الكل (8)" }));
     expect(container.querySelectorAll(".eb-list-beyond")).toHaveLength(0);
     rerender(<Probe total={8} keyName="b" />);
+    expect(container.querySelectorAll(".eb-list-beyond")).toHaveLength(5);
+    rerender(<Probe total={8} keyName="a" />);
     expect(container.querySelectorAll(".eb-list-beyond")).toHaveLength(5);
   });
 });
