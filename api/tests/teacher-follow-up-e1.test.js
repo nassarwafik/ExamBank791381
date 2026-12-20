@@ -89,3 +89,28 @@ test("neither an identity number nor its code fallback is sent in full in analyt
     for (const row of r.followUp) assert.equal(row.identityNumber, "•••••" + row.userId.slice(1).padStart(4, "0"));
   }
 });
+
+// E1 Review Fix 2 — a value of four characters or fewer is withheld, never sent whole: the code fallback is the student's sign-in code
+// (manage-students.js hashes it for sign-in), so a short one must not reach the analytics payload in any form.
+test("a short identity number or code fallback is withheld entirely", async () => {
+  const docs = new Map([["platform/classes/a.json", { classId: "a", name: "a", status: "active" }]]);
+  const values = ["7", "q2", "Zk9", "W4x8", "V5y7a"];
+  values.forEach((value, i) => docs.set("platform/users/s" + i + ".json", {
+    role: "student", classId: "a", userId: "s" + i, displayName: "Short " + i, [i % 2 ? "identityNumber" : "code"]: value
+  }));
+  const container = {
+    async *listBlobsFlat({ prefix }) { for (const name of docs.keys()) if (name.startsWith(prefix)) yield { name }; },
+    getBlobClient(name) { return { async download() { return { readableStreamBody: [Buffer.from(JSON.stringify(docs.get(name)))] }; } }; }
+  };
+  for (const scope of [{}, { classId: "a" }, { classId: "a", studentId: "s3" }]) {
+    const r = await computeTeacherAnalytics(container, scope);
+    const body = JSON.stringify(r);
+    for (const value of ["q2", "Zk9", "W4x8"]) assert.ok(!body.includes(value), value + " reached the payload");
+    for (const row of [...r.followUp, ...r.students]) {
+      const expected = row.userId === "s4" ? "•••••5y7a" : "";
+      if ("identityNumber" in row) assert.equal(row.identityNumber, expected, row.userId);
+    }
+  }
+  const all = await computeTeacherAnalytics(container, {});
+  assert.deepEqual(all.followUp.map(row => [row.userId, row.identityNumber]).sort(), [["s0", ""], ["s1", ""], ["s2", ""], ["s3", ""], ["s4", "•••••5y7a"]]);
+});
