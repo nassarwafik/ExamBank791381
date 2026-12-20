@@ -85,6 +85,15 @@ describe("E4 review — distinguish the legacy student prompt from extra teacher
     });
   }
 
+  it("does not repeat an indented table row in the note (" + "rows are classified after trimming" + ")", () => {
+    for (const eol of ["\n", "\r\n"]) {
+      const text = ["أكمل", "| س | ص |", "  | أ | ب |", "\t| ج | د |", "ثم اشرح"].join(eol);
+      const html = renderToStaticMarkup(<QuestionTextBlock text={text} />);
+      expect(html).toContain("<strong>لا يظهر للطالب في نص السؤال القديم</strong><p>ثم اشرح</p>");
+      expect(html.match(/ج/g)).toHaveLength(1);
+    }
+  });
+
   it("does not flag a complete ordinary table as missing prose", () => {
     const text = "أكمل\n| س | ص |\n| أ | ب |";
     expect(renderToStaticMarkup(<QuestionTextBlock text={text} />)).not.toContain("لا يظهر للطالب");
