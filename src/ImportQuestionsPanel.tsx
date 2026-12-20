@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { QuestionTextBlock, parseTable, promptText } from "./questionContent";
+import { parseTable, promptText } from "./questionContent";
+import QuestionTextBlock from "./QuestionTextBlock";
 import type { ExamQuestion, QuestionOption, TopicOption } from "./App";
 import { difficultyNames, typeNames } from "./App";
 import { teacherFetchJson } from "./teacherFetch";

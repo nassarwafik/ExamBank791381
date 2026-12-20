@@ -10,7 +10,7 @@ import {useShowMore} from "./ui/useShowMore";
 import {ShowMoreBar} from "./ui/ShowMoreBar";
 import {nameInitials} from "./projects/projectLook";
 import {MEDAL_COLORS,MEDAL_LABELS} from "./medals";
-import {QuestionTextBlock} from "./questionContent";
+import QuestionTextBlock from "./QuestionTextBlock";
 import {REACTIONS,eventTypeOf,feedEventParts,type ReactionId,type FeedMedal,type FeedRank,type FeedProject,type FeedStage} from "./achievements";
 import {RANK_VISUALS} from "./studentRankVisuals";
 // Phase 11A — the ONE trusted CSV cell encoder (quotes + formula-injection guard), shared with the Reports Center.

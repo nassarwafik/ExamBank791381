@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { QuestionTextBlock, promptText } from "./questionContent";
+import { promptText } from "./questionContent";
+import QuestionTextBlock from "./QuestionTextBlock";
 
 // The old single-paragraph snapshots now require two exact regions and the warning.
 function splitMarkup(first: string, rest: string) {

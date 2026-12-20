@@ -13,7 +13,7 @@ import "./review-workspace.css";
 import {useConfirm} from "./ui/useConfirm";
 import {IconClose,IconCheck} from "./icons";
 import type {ReviewNav,ReviewTarget} from "./assignments/reviewNav";
-import {QuestionTextBlock} from "./questionContent";
+import QuestionTextBlock from "./QuestionTextBlock";
 import {gradingClass,resolveGradingStatus,type GradingStatus} from "./gradingStatus";
 import {extractRequestId} from "./lib/requestTrace";
 import {toolUsageSummaryText} from "./studentTools/toolUsageSummary";   // Phase T8 — the student tools the student opened (information only)
