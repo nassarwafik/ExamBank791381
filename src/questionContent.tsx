@@ -2,7 +2,7 @@
 // here so other read-only views (Exam Builder draft, Manual Review, Analytics drill-down, exam
 // question preview) can render the same markdown-style "| ... |" tables embedded in a question's
 // `text` field instead of dumping the raw text (which looks garbled once it contains a table).
-// Logic is unchanged from the original — only moved and exported.
+// Keep non-table pipe continuations visible in both interactive and read-only prompts.
 
 // Phase 20G.3 — the table parsing / row-option authority now lives in the pure legacyTableSemantics module (shared with the server grader);
 // re-exported here unchanged so every existing importer keeps working.
@@ -11,8 +11,15 @@ export type { ParsedTable, RowOption, RowField, TableRowOptionsSource } from "./
 import { parseTable } from "./legacyTableSemantics";
 
 export function promptText(text: string): string {
-  const p = text.indexOf("\n|");
-  return p >= 0 ? text.slice(0, p).trim() : text;
+  // A line starting with a pipe can also be a CLI filter or a logical OR.
+  // Only split when the shared parser will actually supply a table.
+  if (!text.includes("|") || !parseTable(text)) return text;
+  const lines = text.split(/\r?\n/);
+  const firstRow = lines.findIndex(line => {
+    const row = line.trim();
+    return row.startsWith("|") && row.endsWith("|");
+  });
+  return firstRow < 0 ? text : lines.slice(0, firstRow).join("\n").trim();
 }
 
 // Read-only rendering (no input fields) for views that only display a question, never let the
@@ -28,11 +35,11 @@ export function QuestionTextBlock({ text }: { text: string }) {
         <div className="question-table-wrap">
           <table>
             <thead>
-              <tr>{table.headers.map((h, i) => <th key={i}>{h}</th>)}</tr>
+              <tr>{table.headers.map((h, i) => <th key={i} scope="col"><bdi dir="auto">{h}</bdi></th>)}</tr>
             </thead>
             <tbody>
               {table.rows.map((row, i) => (
-                <tr key={i}>{row.map((cell, j) => <td key={j}>{cell}</td>)}</tr>
+                <tr key={i}>{row.map((cell, j) => <td key={j}><bdi dir="auto">{cell}</bdi></td>)}</tr>
               ))}
             </tbody>
           </table>
