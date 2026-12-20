@@ -15,18 +15,23 @@ export function promptText(text: string): string {
   return p >= 0 ? text.slice(0, p).trim() : text;
 }
 
-// Read-only views have no answer controls. Keep the legacy prompt splitter above
-// unchanged for delivered exams and use the table already parsed by this view.
-function readOnlyProse(text: string, table: ReturnType<typeof parseTable>): string {
-  // A line starting with a pipe can also be a CLI filter or a logical OR.
-  // Only split when the shared parser will actually supply a table.
-  if (!table) return text;
-  const lines = text.split(/\r?\n/);
-  const firstRow = lines.findIndex(line => {
-    const row = line.trim();
-    return row.startsWith("|") && row.endsWith("|");
-  });
-  return firstRow < 0 ? text : lines.slice(0, firstRow).join("\n").trim();
+// Classify lines before trimming: an indented row is parsed as a table but
+// does not cut the legacy prompt. Only remove lines actually used by the
+// shared table parser. Instructions can also occur between or after rows.
+function readOnlyProse(text: string, table: ReturnType<typeof parseTable>) {
+  const cut = text.indexOf("\n|");
+  const prose = (part: string) => {
+    if (!table) return part;
+    const eol = text.includes("\r\n") ? "\r\n" : "\n";
+    return part.split(/\r?\n/).filter(line => {
+      const row = line.trim();
+      return !(row.startsWith("|") && row.endsWith("|"));
+    }).join(eol).trim();
+  };
+  return {
+    visible: prose(promptText(text)),
+    hidden: cut < 0 ? "" : prose(text.slice(cut + 1)),
+  };
 }
 
 // Read-only rendering (no input fields) for views that only display a question, never let the
@@ -34,10 +39,10 @@ function readOnlyProse(text: string, table: ReturnType<typeof parseTable>): stri
 // StudentExamPage.tsx keeps its own interactive table markup (with editable cells) untouched.
 export function QuestionTextBlock({ text }: { text: string }) {
   const table = parseTable(text || "");
-  const prose = readOnlyProse(text || "", table);
+  const { visible, hidden } = readOnlyProse(text || "", table);
   return (
     <>
-      {prose && <p>{prose}</p>}
+      {visible && <div style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}><p>{visible}</p></div>}
       {table && (
         <div className="question-table-wrap">
           <table>
@@ -50,6 +55,12 @@ export function QuestionTextBlock({ text }: { text: string }) {
               ))}
             </tbody>
           </table>
+        </div>
+      )}
+      {hidden && (
+        <div role="note" style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere", borderInlineStart: "3px solid currentColor", paddingInlineStart: "0.75em" }}>
+          <strong>لا يظهر للطالب في نص السؤال القديم</strong>
+          <p>{hidden}</p>
         </div>
       )}
     </>
