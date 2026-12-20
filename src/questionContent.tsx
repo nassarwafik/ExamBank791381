@@ -30,24 +30,15 @@ function readOnlyProse(text: string, table: ReturnType<typeof parseTable>) {
   return { visible: promptText(text), hidden: rest.join(eol).trim() };
 }
 
-/** What the student card shows instead of the legacy text: a rich stem, unless the node is generated per attempt (RichPrompt.tsx). */
-type StemSource = { richContent?: unknown; parametric?: unknown; presentationType?: unknown; richStem?: boolean };
-function mayShowRichStem(question: StemSource | undefined): boolean {
-  if (question?.richStem === true) return true;   // the review payload's server-side answer (assignment-review.js)
-  if (!question || !question.richContent || typeof question.richContent !== "object") return false;
-  return question.parametric === undefined && String(question.presentationType ?? "") !== "parametricNumeric";
-}
-
 // Read-only rendering (no input fields) for views that only display a question, never let the
 // student answer it — e.g. the teacher's Exam Builder draft, Manual Review, Analytics drill-down.
 // StudentExamPage.tsx keeps its own interactive table markup (with editable cells) untouched.
-// `question` (optional): when it carries a rich stem the student sees that stem, and the legacy text is only its fallback — the note
-// says so instead of claiming the student never sees those lines. Whether the stored stem is valid is decided lazily on the student
-// side (RichPrompt.tsx), so the note names both outcomes.
-export function QuestionTextBlock({ text, question }: { text: string; question?: StemSource }) {
+// The note is one fixed sentence, true with or without a rich stem: the student never sees these lines in the legacy text, and a
+// question can show a rich stem instead (RichPrompt.tsx decides that lazily). One sentence, not a per-question check: this module is
+// in the initial bundle, whose budget is the owner's (scripts/check-bundle-budget.mjs).
+export function QuestionTextBlock({ text }: { text: string }) {
   const table = parseTable(text || "");
   const { visible, hidden } = readOnlyProse(text || "", table);
-  const rich = mayShowRichStem(question);
   return (
     <>
       {visible && <div style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}><p>{visible}</p></div>}
@@ -67,7 +58,7 @@ export function QuestionTextBlock({ text, question }: { text: string; question?:
       )}
       {hidden && (
         <div role="note" style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere", borderInlineStart: "3px solid currentColor", paddingInlineStart: "0.75em" }}>
-          <strong>{rich ? "للسؤال نص منسّق يُعرض للطالب؛ لا يظهر هذا الجزء في النص الاحتياطي إن تعذّر عرضه" : "لا يظهر للطالب في نص السؤال القديم"}</strong>
+          <strong>لا يظهر للطالب في نص السؤال القديم، وقد يُعرض له نص منسّق بدلًا منه</strong>
           <p>{hidden}</p>
         </div>
       )}

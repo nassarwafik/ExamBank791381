@@ -4,7 +4,7 @@ import { QuestionTextBlock, promptText } from "./questionContent";
 
 // The old single-paragraph snapshots now require two exact regions and the warning.
 function splitMarkup(first: string, rest: string) {
-  return `<div style="white-space:pre-wrap;overflow-wrap:anywhere"><p>${first}</p></div><div role="note" style="white-space:pre-wrap;overflow-wrap:anywhere;border-inline-start:3px solid currentColor;padding-inline-start:0.75em"><strong>لا يظهر للطالب في نص السؤال القديم</strong><p>${rest}</p></div>`;
+  return `<div style="white-space:pre-wrap;overflow-wrap:anywhere"><p>${first}</p></div><div role="note" style="white-space:pre-wrap;overflow-wrap:anywhere;border-inline-start:3px solid currentColor;padding-inline-start:0.75em"><strong>لا يظهر للطالب في نص السؤال القديم، وقد يُعرض له نص منسّق بدلًا منه</strong><p>${rest}</p></div>`;
 }
 
 describe("E4 question visibility in RTL views", () => {
@@ -27,7 +27,7 @@ describe("E4 question visibility in RTL views", () => {
     const text = "show vlan brief\n| include 20\nأكمل الجدول\n| VLAN | الحالة |\n| 20 | active |";
     const html = renderToStaticMarkup(<QuestionTextBlock text={text} />);
     expect(html).toContain("<p>show vlan brief</p>");
-    expect(html).toContain("<strong>لا يظهر للطالب في نص السؤال القديم</strong><p>| include 20\nأكمل الجدول</p>");
+    expect(html).toContain("<strong>لا يظهر للطالب في نص السؤال القديم، وقد يُعرض له نص منسّق بدلًا منه</strong><p>| include 20\nأكمل الجدول</p>");
     expect(html.match(/active/g)).toHaveLength(1);
   });
 
@@ -60,7 +60,7 @@ describe("E4 review — distinguish the legacy student prompt from extra teacher
       expect(promptText(text)).toBe(start);
       const html = renderToStaticMarkup(<QuestionTextBlock text={text} />);
       expect(html).toContain("<p>" + start + "</p>");
-      expect(html).toContain("<strong>لا يظهر للطالب في نص السؤال القديم</strong><p>" + next + eol + end + "</p>");
+      expect(html).toContain("<strong>لا يظهر للطالب في نص السؤال القديم، وقد يُعرض له نص منسّق بدلًا منه</strong><p>" + next + eol + end + "</p>");
       expect(html.match(/white-space:pre-wrap/g)).toBeTruthy();
     });
 
@@ -89,7 +89,7 @@ describe("E4 review — distinguish the legacy student prompt from extra teacher
     for (const eol of ["\n", "\r\n"]) {
       const text = ["أكمل", "| س | ص |", "  | أ | ب |", "\t| ج | د |", "ثم اشرح"].join(eol);
       const html = renderToStaticMarkup(<QuestionTextBlock text={text} />);
-      expect(html).toContain("<strong>لا يظهر للطالب في نص السؤال القديم</strong><p>ثم اشرح</p>");
+      expect(html).toContain("<strong>لا يظهر للطالب في نص السؤال القديم، وقد يُعرض له نص منسّق بدلًا منه</strong><p>ثم اشرح</p>");
       expect(html.match(/ج/g)).toHaveLength(1);
     }
   });
@@ -123,28 +123,11 @@ describe("E4 review fix 2 — the teacher's paragraph is exactly the student's l
   }
 });
 
-describe("E4 review fix 2 — a rich stem is what the student sees, so the legacy warning must not claim otherwise", () => {
+describe("E4 review fix 2 — the note never claims the student cannot see lines a rich stem may show", () => {
   const text = "show vlan brief\n| include 20\nثم اشرح الناتج";
-  const rich = { schemaVersion: 1, blocks: [{ type: "paragraph", runs: [{ text: "show vlan brief | include 20 ثم اشرح الناتج" }] }] };
-
-  it("keeps the exact legacy warning when there is no rich stem", () => {
-    expect(renderToStaticMarkup(<QuestionTextBlock text={text} question={{ presentationType: "shortAnswer" }} />)).toContain("<strong>لا يظهر للطالب في نص السؤال القديم</strong>");
-  });
-
-  it("names the fallback instead of claiming the student never sees the lines", () => {
-    const html = renderToStaticMarkup(<QuestionTextBlock text={text} question={{ presentationType: "shortAnswer", richContent: rich }} />);
-    expect(html).not.toContain("لا يظهر للطالب في نص السؤال القديم");
-    expect(html).toContain("<strong>للسؤال نص منسّق يُعرض للطالب؛ لا يظهر هذا الجزء في النص الاحتياطي إن تعذّر عرضه</strong><p>| include 20\nثم اشرح الناتج</p>");
-  });
-
-  it("uses the review payload's server-side marker (manual review and analytics carry no stem)", () => {
-    expect(renderToStaticMarkup(<QuestionTextBlock text={text} question={{ richStem: true }} />)).toContain("<strong>للسؤال نص منسّق يُعرض للطالب؛ لا يظهر هذا الجزء في النص الاحتياطي إن تعذّر عرضه</strong>");
-    expect(renderToStaticMarkup(<QuestionTextBlock text={text} question={{ richStem: false }} />)).toContain("<strong>لا يظهر للطالب في نص السؤال القديم</strong>");
-  });
-
-  it("keeps the legacy warning for a generated stem, which never shows its authored rich template", () => {
-    for (const question of [{ presentationType: "parametricNumeric", richContent: rich }, { presentationType: "shortAnswer", parametric: {}, richContent: rich }]) {
-      expect(renderToStaticMarkup(<QuestionTextBlock text={text} question={question} />)).toContain("<strong>لا يظهر للطالب في نص السؤال القديم</strong>");
-    }
+  it("names the possible rich stem in the one fixed note", () => {
+    const html = renderToStaticMarkup(<QuestionTextBlock text={text} />);
+    expect(html).toContain("<strong>لا يظهر للطالب في نص السؤال القديم، وقد يُعرض له نص منسّق بدلًا منه</strong><p>| include 20\nثم اشرح الناتج</p>");
+    expect(html).not.toContain("<strong>لا يظهر للطالب في نص السؤال القديم</strong>");
   });
 });

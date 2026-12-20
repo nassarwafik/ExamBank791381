@@ -7388,7 +7388,7 @@ function App() {
                     <div className="question-content">
                     <div className="question-text-panel">
                       <div className="question-text">
-                        <QuestionTextBlock text={question.text} question={question} />
+                        <QuestionTextBlock text={question.text} />
                       </div>
                     </div>
 
