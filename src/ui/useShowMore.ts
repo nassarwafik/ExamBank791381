@@ -9,8 +9,10 @@ import { useState } from "react";
  * `resetKey` puts the list back to its first rows (a new filter, a new scope).
  */
 export function useShowMore(total: number, step: number, resetKey: string = "") {
-  // The limit belongs to the key it was set under: a new key reads as the first step again, with no effect and no extra render.
+  // Forget the old limit even if the next list fits on one page and nobody clicks its controls.
+  // Otherwise a trip from A to B and back to A silently restores A's expanded list.
   const [saved, setSaved] = useState({ key: resetKey, limit: step });
+  if (saved.key !== resetKey) setSaved({ key: resetKey, limit: step });
   const limit = saved.key === resetKey ? saved.limit : step;
   const setLimit = (next: number) => setSaved({ key: resetKey, limit: next });
   const shown = Math.min(total, limit);
