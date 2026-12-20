@@ -402,13 +402,27 @@ async function computeTeacherAnalytics(container, { classId: requestedClassId = 
     if (assignmentId && studentId) submissionMap.set(assignmentId + "|" + studentId, submission);
   }
 
+  // Index only this request's scoped data. Preserve membership order and group by
+  // the same string ids used by the trend calculation, including legacy numeric ids.
+  const membersByClass = new Map();
+  for (const student of scopedStudents) {
+    const id = String(student.classId || "");
+    if (!membersByClass.has(id)) membersByClass.set(id, []);
+    membersByClass.get(id).push(student);
+  }
   const records = [];
+  const recordsByAssignment = new Map();
   for (const assignment of scopedAssignments) {
-    const classStudents = scopedStudents.filter(student => String(student.classId || "") === String(assignment.classId || ""));
+    const classStudents = membersByClass.get(String(assignment.classId || "")) || [];
+    const id = String(assignment.assignmentId);
+    if (!recordsByAssignment.has(id)) recordsByAssignment.set(id, []);
+    const group = recordsByAssignment.get(id);
     for (const student of classStudents) {
       const submission = submissionMap.get(String(assignment.assignmentId) + "|" + String(student.userId));
       const attempt = latestAttempt(submission);
-      records.push({ assignment, student, submission, attempt });
+      const record = { assignment, student, submission, attempt };
+      records.push(record);
+      group.push(record);
     }
   }
 
@@ -521,7 +535,7 @@ async function computeTeacherAnalytics(container, { classId: requestedClassId = 
 
   const assignmentTrend = scopedAssignments
     .map(assignment => {
-      const assignmentRecords = records.filter(record => String(record.assignment.assignmentId) === String(assignment.assignmentId));
+      const assignmentRecords = recordsByAssignment.get(String(assignment.assignmentId));
       const assignmentSubmitted = assignmentRecords.filter(record => record.attempt);
       const assignmentPercentages = assignmentSubmitted.filter(scored).map(record => number(record.attempt.percentage));
       return {

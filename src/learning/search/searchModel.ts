@@ -35,20 +35,23 @@ type PreparedSource = {
   source: SearchSource;
   provider: SearchProvider;
   keywordsByPage: Map<string, string[]>;
-  order: Map<string, { ordinal: number; moduleTitle: string; lessonTitle: string }>;
+  order: Map<string, { ordinal: number; moduleId: string; lessonId: string; title: string; moduleTitle: string; lessonTitle: string }>;
   total: number;
 };
 
 /** Index each source once (titles and keywords only). */
 export function prepareSources(sources: readonly SearchSource[], factory: SearchProviderFactory = defaultSearchProviderFactory): PreparedSource[] {
-  return sources.map(source => {
+  return sources.filter(source => source?.manifest && source.courseId === source.manifest.courseId).map(source => {
     const entries = buildSearchIndex(source.manifest);
     const refs = flattenPageRefs(source.manifest);
     return {
       source,
       provider: factory(entries),
       keywordsByPage: new Map(entries.map(e => [e.pageId, e.keywords])),
-      order: new Map(refs.map(r => [r.page.id, { ordinal: r.index + 1, moduleTitle: r.module.title, lessonTitle: r.lesson.title }])),
+      order: new Map(refs.map(r => [r.page.id, {
+        ordinal: r.index + 1, moduleId: r.module.id, lessonId: r.lesson.id,
+        title: r.page.title, moduleTitle: r.module.title, lessonTitle: r.lesson.title,
+      }])),
       total: refs.length,
     };
   });
@@ -66,10 +69,12 @@ export function searchGrouped(prepared: readonly PreparedSource[], query: string
     for (const r of raw) {
       const at = p.order.get(r.pageId);
       if (!at || r.courseId !== p.source.courseId) continue;
+      // A page may have moved since the provider built its index. Never join a stale path to a current title.
+      if (r.moduleId !== at.moduleId || r.lessonId !== at.lessonId) continue;
       const allowed = p.source.allowedModuleIds;
       if (allowed !== "all" && !(allowed instanceof Set && allowed.has(r.moduleId))) continue;   // defence in depth
       const keyword = r.matchedField === "keyword" ? (p.keywordsByPage.get(r.pageId) ?? []).find(k => terms.some(t => normalizeSearchText(k).includes(t))) : undefined;
-      hits.push({ ...r, ordinal: at.ordinal, total: p.total, keyword });
+      hits.push({ ...r, title: at.title, ordinal: at.ordinal, total: p.total, keyword });
     }
     hits.sort((a, b) => a.ordinal - b.ordinal);
     const modules: ModuleGroup[] = [];
