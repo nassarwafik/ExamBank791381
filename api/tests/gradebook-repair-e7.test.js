@@ -129,3 +129,18 @@ it("does not reveal a project proposal when project access is withheld", async (
   expect(r.jsonBody).not.toHaveProperty("scheme");
   expect(s.uploadJsonConditional).not.toHaveBeenCalled();
 });
+
+// E7 Review Fix 2 — a stored scheme that names another class is a corrupt document: no repair is proposed from it (503), nothing is
+// written, and the reply carries no category of it.
+it("refuses to propose a repair from a stored scheme that names another class", async () => {
+  const s = fixture();
+  const foreign = { classId: "other-room", revision: 7, categories: s.categories };
+  s.deps.downloadJsonWithEtagOrNull = async (_c, name) => name.endsWith("/scheme.json")
+    ? { value: foreign, etag: "v7" } : { value: { cells: {} }, etag: "cells" };
+  const r = await s.call("scheme-repair");
+  expect(r.status).toBe(503);
+  expect(r.jsonBody).not.toHaveProperty("scheme");
+  expect(JSON.stringify(r.jsonBody)).not.toMatch(/Part \d/);
+  expect(s.uploadJsonConditional).not.toHaveBeenCalled();
+  expect(s.recordAuditEvent).not.toHaveBeenCalled();
+});

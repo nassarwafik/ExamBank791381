@@ -54,3 +54,13 @@ test("valid weighted grades match independent integer arithmetic without interme
     }
   }
 });
+
+// E7 Review Fix 2 — the computation keeps its own guard for inherited object keys, so a caller that skips the validator (any future
+// caller of computeGradebook) can never key a category's marks by a prototype name.
+for (const id of ["constructor", "__proto__", "toString", "hasOwnProperty", "valueOf"]) {
+  test("the computation alone refuses the inherited key " + id + " as a category ID", () => {
+    const input = fixture();
+    input.scheme.categories[1].categoryId = id;
+    assert.deepEqual(computeGradebook(input), { ok: false, code: "SCHEME_INVALID" });
+  });
+}
