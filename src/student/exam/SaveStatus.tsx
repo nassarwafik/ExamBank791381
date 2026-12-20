@@ -22,7 +22,14 @@ export default function SaveStatus({ kind, lastSavedAt, onRetry }: Props) {
         {Icon && <Icon size={14} aria-hidden="true" />}
         {saveStateLabel(kind)}{savedTime && (kind === "saved" || kind === "pending") ? " · آخر حفظ: " + savedTime : ""}
       </span>
-      {hint && <em className="iex-save-hint">{hint}</em>}
+      {hint && (
+        <em className="iex-save-hint">
+          {hint}
+          {savedTime && (kind === "offline" || kind === "error") && (
+            <span> آخر حفظ مؤكّد: <bdi dir="ltr">{savedTime}</bdi></span>
+          )}
+        </em>
+      )}
       {showRetry && <button type="button" className="eb-button is-small iex-retry-save" onClick={onRetry}>إعادة محاولة الحفظ</button>}
     </div>
   );
