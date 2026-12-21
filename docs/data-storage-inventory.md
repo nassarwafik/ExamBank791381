@@ -1,0 +1,189 @@
+# Data storage inventory and logical ERD (reference)
+
+This is a **reference of what the code stores today**, written from the code at `main` a37fd35b. It changes nothing: no new
+storage, no migration, no new index. It exists because the only other descriptions are partial:
+
+- `README.md` («Architecture») names four example paths.
+- `docs/enterprise-three-tier-p0-blueprint.md` §6 is the P0 **proposal**. Several paths it proposes were never built, or were
+  built differently (see §6 below). Read it for the reasoning, and this file for what exists.
+
+Every relationship below cites the code that creates it. A line that is an inference, not a direct reading, is marked
+**(assumption)**. When the code and this file disagree, the code wins; fix this file in the same PR that changes the code.
+
+## 1. Containers
+
+| Container | Holds | Written by |
+|---|---|---|
+| `bank` | every platform document (`platform/…`), the question bank (`sources/`, `index/`), saved exams (`exams/`, `templates/`), exam governance (`exam-governance/`), presets, smart simulations, mesh assets | the API (`api/src/lib/platform-storage.js`, one container constant `bank`) |
+| `assets` | question images of the generated bank | bank build and generation routes (`api/src/functions/build-bank-2025.js`, `generate-exam.js`) |
+| `raw` | uploaded import files | import / inspection routes (`api/src/functions/inspect-html.js`, `storage-status.js`) |
+
+The bundled Exam Library (`api/src/data/exam-library/`) is part of the deployment, read from disk, never from storage
+(`api/src/lib/exam-library-store.js:1-10`). Course content is in the repository too (`api/src/data/learning-content/`).
+
+## 2. The isolation key is the teacher, not the school
+
+- **Tenant = the teacher account.** A class carries `ownerId`; everything bound to a class (students, assignments,
+  submissions, messages, projects, reports) follows the class (`api/src/lib/teacher-tenancy.js:7-11`, `canAccessDocument`).
+- A student carries a copy of its home class's `ownerId` at creation (`api/src/functions/manage-students.js:456-458`). An
+  assignment has **no** `ownerId`; its owner is its class's owner (`manage-assignments.js:85`, `:179`).
+- **A school is presentation only** (name and logo): «it grants nothing, it is never an authority»
+  (`api/src/lib/schools.js:9-18`). A teacher account carries `schoolId` (`api/src/lib/identity/teacher-accounts.js:220`);
+  classes, students, assignments and submissions carry **no** school key. `organizationId` is a reserved constant `"default"`
+  (`api/src/functions/owner-teachers.js:186`).
+- Unowned (pre-tenancy) documents follow `LEGACY_DATA_OWNER` or stay shared, and are assigned only by the owner's ledgered
+  decision (`api/src/lib/migrations/legacy-ownership.js`).
+
+Consequence: separating two schools' data today means separating their teachers. A school-level isolation key does not exist.
+
+## 3. Logical ERD
+
+Embedded entities (an attempt inside its submission, a shared enrolment inside the student) are drawn as entities because
+they are first-class in the domain; their storage is the parent document.
+
+```mermaid
+erDiagram
+  SCHOOL ||--o{ TEACHER_ACCOUNT : "schoolId (display only)"
+  TEACHER_ACCOUNT ||--|| ACCESS_REVISION : "accessRevisionId (current)"
+  ACCESS_REVISION |o--o| ACCESS_REVISION : "parentRevisionId"
+  TEACHER_ACCOUNT ||--o| TEACHER_PROFILE : "sub"
+  TEACHER_ACCOUNT ||--o{ CLASS : "class.ownerId"
+  CLASS ||--o{ STUDENT : "student.classId (home)"
+  STUDENT }o--o{ CLASS : "sharedClasses[] (owner-added)"
+  STUDENT ||--|| STUDENT_AUTH : "auth name = sha256(identity)"
+  CLASS ||--o{ ASSIGNMENT : "assignment.classId"
+  CLASS ||--o| CLASS_ASSIGNMENT_INDEX : "published pointers"
+  ASSIGNMENT }o--o| SAVED_EXAM : "sourceExamId (snapshot copied)"
+  ASSIGNMENT }o--o| GOVERNANCE_REVISION : "source governed-revision"
+  ASSIGNMENT }o--o| LIBRARY_ITEM : "source library itemId"
+  SAVED_EXAM ||--o| GOVERNANCE_MANIFEST : "examId"
+  GOVERNANCE_MANIFEST ||--o{ GOVERNANCE_REVISION : "revisions (create-only)"
+  GOVERNANCE_MANIFEST ||--o{ GOVERNANCE_DECISION : "decisions / events (create-only)"
+  ASSIGNMENT ||--o{ SUBMISSION : "assignmentId"
+  STUDENT ||--o{ SUBMISSION : "studentId"
+  SUBMISSION ||--o{ ATTEMPT : "attempts[] (embedded)"
+  ATTEMPT ||--o{ CODING_GRADING_JOB : "jobId = hash(assignment, student, attempt, target, revision)"
+  CLASS ||--o| GRADEBOOK : "scheme / entries / approvals"
+  GRADEBOOK }o--o{ ASSIGNMENT : "parts read assignment results"
+  BANK_SOURCE ||--o{ BANK_INDEX_ENTRY : "sourceId"
+  TEACHER_ACCOUNT ||--o{ BANK_SOURCE : "ownerId (non-official)"
+  TEACHER_ACCOUNT ||--o{ SAVED_EXAM : "ownerId"
+  AUDIT_EVENT ||--o{ AUDIT_INDEX_POINTER : "per teacher (actor, forTeacher)"
+  CLASS ||--o{ TRANSFER_LEDGER : "class moved between teachers"
+  STUDENT ||--o{ MESSAGE : "direct / shared"
+  CLASS ||--o{ MESSAGE : "announcements"
+  CLASS ||--o{ NOTIFICATION_EVENT : "class stream"
+  STUDENT ||--o{ NOTIFICATION_EVENT : "personal stream"
+  STUDENT ||--o| LEARNING_PROGRESS : "studentId"
+  CLASS ||--o{ TUTORING_LESSON : "classId"
+  BAGRUT_COHORT }o--o{ CLASS : "homerooms"
+```
+
+### Evidence for each relationship
+
+| Relationship | Code |
+|---|---|
+| school → teacher account | `api/src/lib/schools.js:9-18`, `api/src/lib/identity/teacher-accounts.js:220` |
+| teacher account → current access revision; revision → parent | `api/src/lib/access/revisions.js:11-17`, `api/src/lib/access/resolver.js:33` |
+| teacher → class (`ownerId`) | `api/src/functions/manage-classrooms.js:158-162`, `api/src/lib/teacher-tenancy.js:7-11` |
+| class → student (home), owner copied | `api/src/functions/manage-students.js:456-458` |
+| student ↔ shared class | `api/src/lib/shared-enrollment.js:8-12`, `:71`; `api/src/lib/class-membership.js` |
+| student → auth document | `api/src/functions/manage-students.js:474`, `:492-516` |
+| class → assignment | `api/src/functions/manage-assignments.js:179` |
+| assignment → saved exam / governed revision / library item | `manage-assignments.js:179` (`sourceExamId`, `examSnapshot`), `:131-132`, `:113` |
+| saved exam → governance | `api/src/lib/exam-governance.js:11-14`, `api/src/lib/exam-governance-model.js:33-39` |
+| assignment + student → submission | `api/src/functions/student-submission.js:70` |
+| submission → attempts (embedded) | `student-submission.js:289`, `:338` |
+| attempt → coding grading job | `api/src/lib/coding/official-grading.js:10-13`, `:93`, `:101-102` |
+| class → gradebook | `api/src/functions/class-gradebook.js:56-58`, `api/src/lib/gradebook/approval.js:1-11` |
+| class → published-assignment index | `api/src/lib/class-assignment-index.js:1-3`, `:49` |
+| bank source → index entries; owner stamp | `api/src/lib/bank-index-writes.js:1-17`, `api/src/lib/bank-tenancy.js:1-4` |
+| saved exam → owner | `api/src/lib/saved-exam-access.js:21-35`, `:55-85` |
+| audit event → per-teacher pointer | `api/src/lib/audit-log.js:9-15` |
+| class → transfer ledger | `api/src/lib/teacher-transfer.js:13-27` |
+| messages, notifications | `api/src/lib/message-store.js:4-5`, `:43`; `api/src/lib/notification-events.js:10-12` |
+| learning progress, tutoring lessons, bagrut cohorts | `api/src/lib/learning-progress.js:3`, `api/src/lib/tutoring-lessons.js:4`, `api/src/lib/bagrut/cohorts.js:8-20` |
+
+## 4. Collections
+
+Legend — **SoT**: source of truth. **CAS**: ETag compare-and-swap (`mutateJsonWithRetry`, at most 5 attempts, no delay
+between them, `platform-storage.js:61`, `:117`). **create-only**: `If-None-Match: *` (`uploadJsonConditional(…, null)`,
+`:97`). **overwrite**: unconditional `uploadJson`. **Isolation** is the key a request is checked against.
+
+| Collection | Path | SoT | Isolation | Concurrency | Retention / deletion |
+|---|---|---|---|---|---|
+| Teacher account | `platform/accounts/teachers/<id>.json` | yes | owner only | create-only; CAS | never deleted by a teacher |
+| Username reservation | `platform/accounts/usernames/<hash>.json` | yes (uniqueness) | — | create-only | — |
+| Owner account, sessions | `platform/accounts/owners/`, `platform/sessions/owners/` | yes | owner | create-only; CAS | — |
+| Access revision | `platform/access/revisions/<revisionId>.json` | yes | owner | create-only, immutable | kept (history) |
+| School | `platform/schools/<sch_…>.json` | yes | owner | create-only; CAS | — |
+| Class | `platform/classes/<classId>.json` | yes | `ownerId` | create-only with request key (D3), CAS | archive / graduate; no delete action (`manage-classrooms.js:680`) |
+| Student (user) | `platform/users/<uuid>.json` | yes (membership) | `ownerId`, home `classId` | CAS | hard delete leaves submissions (§7) |
+| Student auth | `platform/auth/<sha256(identity)>.json` | yes (login) | — | create-only, compensated | deleted with the student |
+| Roster index | `classroom.studentIds` (in the class) | **no** — display count | — | CAS, repairable | — |
+| Assignment | `platform/assignments/<uuid>.json` | yes (incl. `examSnapshot`) | class `ownerId` | overwrite on create; CAS + per-assignment lease for lifecycle | archive / purge |
+| Published-assignment index | `platform/assignment-index/classes/<classId>.json`, `control.json` | **no** — pointers, trusted only when the control is authoritative and epochs match | class | CAS union | — |
+| Assignment list cache | `platform/assignment-index/summary-cache.json` | **no** — ETag-verified | — | conditional, best effort | — |
+| Submission (+ attempts, draft) | `platform/submissions/<assignmentId>/<studentId>.json` | yes (answers, grades) | class of the assignment | CAS; lease for state-creating writes; `submitKey`; `draftRevision` | stays after student delete |
+| Assignment lock | `platform/locks/assignment-<id>.lock` | no data | — | blob lease 30 s | — |
+| Coding grading job | `platform/coding-grading-jobs/<jobId>.json` | yes (delivery state) | — | CAS + delivery lease; hash-derived id | — |
+| Gradebook | `platform/gradebooks/<classId>/{scheme,entries,approvals}.json` | yes (scheme, decisions, frozen approvals) | class | CAS, `revision` | — |
+| Question bank | `sources/<id>.json`, `index/questions-index.json` | sources yes; index derived | `ownerId` (non-official) | CAS (B4); create with request key | — |
+| Saved exam | `exams/<examId>.json`, `templates/<day>/…` | yes | `ownerId` | create-only / CAS (`baseEtag` optional) | — |
+| Exam governance | `exam-governance/<examId>/{manifest,revisions/,revision-meta/,events/,decisions/}` | manifest + immutable revisions | saved exam owner / manifest creator | manifest CAS; the rest create-only | immutable |
+| Teacher audit | `platform/audit/<ISO>-<rand>.json`, `platform/audit-index/<teacher>/…` | yes | actor / `forTeacher` | unique name, overwrite-free in practice | **≥ 400 days, never deleted** (D17) |
+| Owner audit | `platform/owner-audit/…` | yes | owner | as above; strict for D14 | **≥ 400 days, never deleted** |
+| Messages | `platform/messages/{direct,announcements,shared}/…` | yes | class / student | create-only sequence; edit by CAS | purge on student delete |
+| Notifications | `platform/notifications/{class,student,read-state}/…` | yes | class / student | create-only sequence; read state CAS | — |
+| Learning progress etc. | `platform/learning-{progress,practice,study,annotations}/<studentId>…` | yes | student → class | CAS | — |
+| Transfers / legacy ledger | `platform/transfers/<id>.json`, `platform/migrations/<id>.json` | yes (records) | owner | create-only ledger first | kept |
+| Throttles, locks | `platform/throttle/…`, `platform/locks/…` | operational | — | CAS / lease | — |
+
+Other prefixes found in the code (projects, games, recognition, feed, push, reminders, tutoring, bagrut, volunteer, catalog,
+`platform/system/…`) follow the same primitives; `grep -rhoE "[\"'\`]platform/[A-Za-z0-9_-]+" api/src | sort -u` lists 43
+top-level `platform/` prefixes at a37fd35b.
+
+## 5. Write-consistency patterns (cross-document)
+
+Blob storage has no multi-document transaction. Every cross-document operation is ordered so that an interruption leaves a
+harmless, repairable state:
+
+| Operation | Order | Interrupted state |
+|---|---|---|
+| Create student | auth create-only → user document; compensation deletes the auth (`manage-students.js:492-516`) | an orphan auth, reclaimed later |
+| Change access | revision create-only → account CAS (`access/revisions.js:11-14`) | an unreferenced revision |
+| Publish assignment | index pointer first → assignment document (`manage-assignments.js:183-187`) | a stale pointer, ignored by readers |
+| Governance step | decision / revision create-only → manifest CAS (`api/src/lib/exam-governance.js:11-14`, `:39-41`) | a discarded record |
+| Start / submit attempt | per-assignment lease around state-creating writes (`assignment-lock.js`, `student-submission.js:146-149`) | lease expires in 30 s |
+| Coding grading | plan inside the attempt CAS → job upsert → dispatch → callback re-derives authority (`official-grading.js:5-24`) | `retryable`, recovery sweep |
+| Transfer a class | class CAS → each student CAS → ledger (`teacher-transfer.js:13-27`) | reported in the ledger |
+| Legacy ownership | ledger create-only first, then conditional writes (`migrations/legacy-ownership.js:7-9`, `:266`) | ledger shows what applied |
+
+## 6. Where the P0 blueprint (§6.1, §6.4) differs from the code
+
+| Blueprint proposal | Today |
+|---|---|
+| `platform/owner-index/<sub>.json` per-teacher class index | not built; teacher routes list `platform/classes/` |
+| `platform/audit-by-actor/…` | built as `platform/audit-index/<teacher>/…` (O4) |
+| `platform/accounts/index.json` | not built |
+| `platform/access/presets/…` in storage | presets are code (`api/src/lib/access/presets.js`) |
+| `platform/access/revisions/<account>/<revId>.json` | flat `platform/access/revisions/<revisionId>.json` |
+| `platform/catalog/bank-collections/`, `platform/assignment-library/` | not built; library items are bundled or under `platform/catalog/exam-library-*` |
+| `organizationId` reserved | still the constant `"default"`; schools are display only (§2) |
+
+## 7. Known structural limits (from the code; measurements in the cited documents)
+
+- **Whole-prefix reads.** Several teacher routes list a whole prefix and filter in memory. Measured cold reads for one teacher
+  grow linearly with every other teacher's data: the gradebook 58 / 108 / 258 downloads at 0 / 5 / 20 other teachers
+  (`docs/read-cost-baseline-perf1.md`, guard `api/tests/read-cost-tenancy-noise-p1.test.js`, re-run at a37fd35b with the same
+  numbers). Teacher Today still lists classes, users and submission folders on every request (`docs/read-cost-baseline-12e.md`).
+- **Global single-blob documents** take every writer of their kind: `index/questions-index.json`,
+  `platform/assignment-index/summary-cache.json`, `platform/system/access-control.json`. CAS retries five times without delay.
+- **Assignment create has no request key.** A retry after a lost response can create a second copy in the same class
+  (`manage-assignments.js:171`, `src/assignments/useAssignmentsController.ts:191-196`) **(assumption: not reproduced; read from
+  the code)**. Class create has one (`docs/data-integrity-b4.md` D3).
+- **Personal data is denormalized.** The student document keeps the identity number (`code`, `identityNumber`), and each
+  submission copies it as `studentCode` with `studentName` (`student-submission.js:70`). A hard-deleted student's
+  submissions stay (`docs/enterprise-classes-students-hardening.md`, known limitations).
+- **Backups** depend on Azure settings the owner turns on (`docs/operations-backup-restore.md`); the repository cannot tell
+  whether they are on.
