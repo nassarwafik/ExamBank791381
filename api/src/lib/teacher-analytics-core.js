@@ -1,4 +1,13 @@
-const { listJson, listBlobNames, downloadManyJson, mapConcurrent, getReadConcurrency } = require("./platform-storage");
+const { listBlobNames, downloadManyJson, mapConcurrent, getReadConcurrency } = require("./platform-storage");
+// Phase A (read cost) — the class, user and assignment documents are read through the shared ETag-verified document cache of
+// «الصفوف والطلاب» (classes-students-read-cache → etag-doc-cache, the same cache as the roster, the Reports Center and the
+// gradebook): every request still LISTS the three prefixes, and a document is reused only when that listing reports, right
+// now, the ETag of the copy kept (any change by any writer is downloaded again; a blob listed without an ETag is always
+// downloaded; a storage error rejects the request, never a kept copy). Only raw stored documents are kept — keyed by the
+// storage URL and blob name, never by teacher — and the tenancy, membership and scope rules below run on every request
+// exactly as before, so no figure, no permission and no report is reused across requests or teachers. The submission reads
+// are unchanged (R28 / 8E-3 below).
+const { loadDocs } = require("./classes-students-read-cache");
 const { canAccessDocument } = require("./teacher-tenancy");
 // Roadmap #23 — teacher analytics must interpret grading state through the ONE canonical R14 helper
 // (deriveGradingStatus), never a raw `finalized === false` check, so its pending-review counts agree with
@@ -301,6 +310,9 @@ function buildInsights({ mode, className, performanceChange, trendCount, topicAn
 // run the exact same pipeline with the prefilter disabled (download every listed submission = the pre-R28 scan);
 // `scopedSubmissionReads: false` (Phase 8E-3) runs a CLASS / STUDENT scope through the GLOBAL read path (one
 // whole-prefix listing + candidate prefilter = the pre-8E-3 pipeline) so the scoped reads can be proven equivalent.
+// Phase A — `readDocs(container, prefix)` reads the class / user / assignment documents (default: the ETag-verified cache,
+// `loadDocs`); the equivalence tests pass platform-storage's `listJson` (download everything = the pre-phase read) to prove the
+// cached read changes no result.
 // Tadris+ P7-A1 — `assignments: false` (a teacher without assignments.assignment.view, while the owner enforces access): no
 // assignment document, folder or submission is listed or read, so every assignment-derived figure is empty BY CONSTRUCTION (no
 // submissions, no marks, no trend, no topics) and the follow-up / insights can only come from the class and student figures.
@@ -309,6 +321,7 @@ function buildInsights({ mode, className, performanceChange, trendCount, topicAn
 // hidden topic, trend, follow-up or submission figure). Default: every widget.
 async function computeTeacherAnalytics(container, { classId: requestedClassId = "", studentId: requestedStudentId = "", fromMs = 0, toMs = 0, tenant = null, assignments: withAssignments = true, shows = () => true } = {}, deps = {}) {
   const selectNames = deps.selectSubmissionNames || selectSubmissionNames;
+  const readDocs = deps.readDocs || loadDocs;
   // Phase 8A — ONE authoritative analytics scope per request (validated below, once the users are loaded).
   const mode = requestedStudentId ? "student" : requestedClassId ? "class" : "global";
   // Phase 8E-3 — which submission READ path serves this request (see listScopedSubmissionNames above).
@@ -316,9 +329,10 @@ async function computeTeacherAnalytics(container, { classId: requestedClassId = 
   // Roadmap #28: in the GLOBAL path the submissions prefix is LISTED once (as before) but downloaded only after the
   // candidate assignment population is known, so the assignment documents are read first (with the submission
   // listing), and the selected submission downloads then overlap the classes/users reads. Classes/users/assignments
-  // are still read in full (users remain the sole membership authority; the roster index is never consulted).
+  // are still listed and read in full on every request (users remain the sole membership authority; the roster index is
+  // never consulted) — Phase A: through the ETag-verified cache, so an unchanged document is not downloaded again.
   const [assignmentsRaw, submissionNames] = await Promise.all([
-    withAssignments ? listJson(container, ASSIGNMENT_PREFIX) : Promise.resolve([]),
+    withAssignments ? readDocs(container, ASSIGNMENT_PREFIX) : Promise.resolve([]),
     globalReads ? listBlobNames(container, SUBMISSION_PREFIX) : Promise.resolve([])
   ]);
   const publishedAll = assignmentsRaw.filter(item => item?.assignmentId && normalizeAssignmentStatus(item) === "published");
@@ -333,8 +347,8 @@ async function computeTeacherAnalytics(container, { classId: requestedClassId = 
   // listed and downloaded — overlapping the classes/users reads exactly like the global path's downloads.
   const classCandidates = requestedClassId ? scopedByDate.filter(item => String(item.classId || "") === requestedClassId) : [];
   const [classesRaw, usersRaw, submissionDocsEarly] = await Promise.all([
-    listJson(container, CLASS_PREFIX),
-    listJson(container, USER_PREFIX),
+    readDocs(container, CLASS_PREFIX),
+    readDocs(container, USER_PREFIX),
     globalReads ? downloadManyJson(container, selectNames(submissionNames, candidateAssignmentIds))
       : !withAssignments ? Promise.resolve([])
       : mode === "class" ? listScopedSubmissionNames(container, classCandidates).then(names => downloadManyJson(container, names))
