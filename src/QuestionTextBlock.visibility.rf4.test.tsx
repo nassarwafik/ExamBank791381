@@ -5,7 +5,8 @@
 // registered renderer, or an unsupported stored identity. All data is synthetic.
 import { describe, it, expect, afterEach } from "vitest";
 import { render, cleanup } from "@testing-library/react";
-import QuestionTextBlock, { studentTableVisibility, studentViewFactsOf, type StudentViewFacts } from "./QuestionTextBlock";
+import QuestionTextBlock from "./QuestionTextBlock";
+import { studentTableVisibility, studentViewFactsOf, type StudentViewFacts } from "./questionTextVisibility";
 import StudentQuestionCard, { isFieldType } from "./StudentQuestionCard";
 import { resolveStudentRenderer, studentUnsupported } from "./questionTypes/studentRegistry";
 import { QUESTION_TYPE_CATALOG } from "./questionTypeCatalog";

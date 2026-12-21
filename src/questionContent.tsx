@@ -8,7 +8,7 @@
 // re-exported here unchanged so every existing importer keeps working.
 import { lazy, Suspense } from "react";
 import { lazyWithRetry } from "./lazyWithRetry";
-import type { QuestionTextBlockProps } from "./QuestionTextBlock";
+import type { QuestionTextBlockProps } from "./questionTextVisibility";
 export { parseTable, resolveTableRowOptions } from "./legacyTableSemantics";
 export type { ParsedTable, RowOption, RowField, TableRowOptionsSource } from "./legacyTableSemantics";
 
