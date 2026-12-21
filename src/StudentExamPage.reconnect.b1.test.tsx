@@ -476,6 +476,7 @@ describe("B1 review fix — the reconnect check is retried automatically", () =>
     goOffline(); goOnline();                                            // the connection flaps: check B (read 3) fails, waits 1 s
     await waitFor(() => expect(readCount).toBe(3));
     await vi.advanceTimersByTimeAsync(600);                             // A's back-off ended (B's has not)
+    await act(async () => {});                                          // whatever A did is drawn before the label is read
     expect(readCount).toBe(3);                                          // A, superseded, did not read again
     expect(saveLabel(r)).toContain("تتم إعادة المحاولة");             // nor cleared B's retrying state
     expect(saves.length).toBe(0);
