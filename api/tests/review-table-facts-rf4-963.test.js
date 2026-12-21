@@ -39,5 +39,10 @@ describe("RF4-963-1 — the review route sends the student-view facts of each qu
     expect(byId("tf2")).not.toHaveProperty("structuredTable");
     for (const q of r.jsonBody.questions) { expect(q).not.toHaveProperty("tableHeaders"); expect(q).not.toHaveProperty("tableRows"); }
     expect(JSON.stringify(byId("tf1"))).not.toContain(CANARY);
+    // Only the two display facts are added: the same question shape with and without them differs by exactly that key.
+    const extra = (a, b) => Object.keys(byId(a)).filter(k => !Object.prototype.hasOwnProperty.call(byId(b), k));
+    expect(extra("tf1", "tf2")).toEqual(["structuredTable"]);
+    expect(extra("sv1", "sa1")).toEqual(["questionTypeVersion"]);
+    expect(extra("tf2", "sa1")).toEqual([]);
   });
 });

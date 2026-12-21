@@ -9,6 +9,7 @@ import { studentTableVisibility, studentViewFactsOf, type QuestionTextBlockProps
 const TABLE_NOTE = {
   hidden: "لا يرى الطالب هذا الجدول: نوع هذا السؤال لا يعرض الجدول المكتوب في نصه",
   unknown: "قد لا يرى الطالب هذا الجدول: يتوقف عرضه على شكل سؤال إكمال الجدول",
+  fields: "لا يرى الطالب هذا الجدول: يتحوّل إلى حقول إجابة عند إضافة السؤال",
 } as const;
 const noteStyle = { whiteSpace: "pre-wrap", overflowWrap: "anywhere", borderInlineStart: "3px solid currentColor", paddingInlineStart: "0.75em" } as const;
 

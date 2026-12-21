@@ -173,6 +173,13 @@ export function distributeMarks(totalMarks: number, count: number): number[] {
 // "never LEGACY / never guess" hard rule the teacher asked for applies specifically to what gets
 // permanently written to the Question Bank (see bank-import-action.js's partitionQuestionsBySectionValidity),
 // not to a transient, freely-editable exam draft. A best-effort fallback here is acceptable.
+// The ONE condition under which adding an imported question turns the table in its text into answer fields (toExamQuestion below):
+// the exam question's text then holds no table, which the read-only preview tells the teacher (QuestionTextBlock, RF4-963-1).
+function importTableBecomesFields(question: Pick<ImportedQuestion, "presentationType" | "text">): boolean {
+  const t = question.presentationType;
+  return (t === "wordBank" || t === "matching" || t === "ordering") && convertTableRowsToWordBankFields(question.text) !== null;
+}
+
 export function toExamQuestion(question: ImportedQuestion, index: number, marks: number): ExamQuestion {
   const imageAssets = question.images.map(image => ({
     id: image.id,
@@ -188,8 +195,7 @@ export function toExamQuestion(question: ImportedQuestion, index: number, marks:
   // since "matching" and "ordering" also just need one field per row/item. Only how each type's
   // options/wordBank get filled in differs below. Falls back to the original text/no-fields if
   // there's no table to convert (nothing to do).
-  const needsFieldConversion = question.presentationType === "wordBank" || question.presentationType === "matching" || question.presentationType === "ordering";
-  const wordBankConversion = needsFieldConversion ? convertTableRowsToWordBankFields(question.text) : null;
+  const wordBankConversion = importTableBecomesFields(question) ? convertTableRowsToWordBankFields(question.text) : null;
 
   // Matching: every row shares the exact same teacher-typed pool of right-hand terms as its
   // dropdown options - resolveTableRowOptions() (StudentExamPage's existing table-dropdown
@@ -959,7 +965,7 @@ export default function ImportQuestionsPanel({
                     </label>
                   </div>
 
-                  <QuestionTextBlock text={question.text} stored={question} />
+                  <QuestionTextBlock text={question.text} question={{ type: defaultPresentationType(question), structuredTable: false, becomesFields: importTableBecomesFields(question) }} />
 
                   {(question.presentationType === "wordBank" || question.presentationType === "matching" || question.presentationType === "ordering") && (() => {
                     const converted = convertTableRowsToWordBankFields(question.text);
