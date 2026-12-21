@@ -8,6 +8,7 @@
 // re-exported here unchanged so every existing importer keeps working.
 import { lazy, Suspense } from "react";
 import { lazyWithRetry } from "./lazyWithRetry";
+import type { QuestionTextBlockProps } from "./QuestionTextBlock";
 export { parseTable, resolveTableRowOptions } from "./legacyTableSemantics";
 export type { ParsedTable, RowOption, RowField, TableRowOptionsSource } from "./legacyTableSemantics";
 
@@ -21,6 +22,6 @@ export function promptText(text: string): string {
 // and availability preview) and loads it with the one-shot stale-chunk recovery; until it arrives the caller shows the student's
 // legacy prompt as is. Views that are lazy chunks already import ./QuestionTextBlock directly.
 const QuestionTextBlockView = lazy(lazyWithRetry(() => import("./QuestionTextBlock"), "teacher-question-text"));
-export function QuestionTextBlock({ text }: { text: string }) {
-  return <Suspense fallback={<p>{promptText(text || "")}</p>}><QuestionTextBlockView text={text} /></Suspense>;
+export function QuestionTextBlock(props: QuestionTextBlockProps) {
+  return <Suspense fallback={<p>{promptText(props.text || "")}</p>}><QuestionTextBlockView {...props} /></Suspense>;
 }

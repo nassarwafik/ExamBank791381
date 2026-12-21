@@ -65,7 +65,7 @@ const REVIEW = { ok: true, assignment: { assignmentId: "a1", title: "واجب 1"
 
 type Call = { url: string; init?: RequestInit };
 const res = (status: number, body: unknown) => Promise.resolve({ status, ok: status >= 200 && status < 300, json: async () => body } as Response);
-function installFetch(overrides: { analytics?: () => unknown; analyticsStatus?: number; feed?: unknown; feedGet?: (url: string) => Promise<Response> } = {}) {
+function installFetch(overrides: { analytics?: () => unknown; analyticsStatus?: number; feed?: unknown; feedGet?: (url: string) => Promise<Response>; review?: unknown } = {}) {
   const calls: Call[] = [];
   const fn = vi.fn((input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input); calls.push({ url, init });
@@ -78,7 +78,7 @@ function installFetch(overrides: { analytics?: () => unknown; analyticsStatus?: 
     }
     if (url.startsWith("/api/assignment-results")) { const id = new URL("http://x" + url).searchParams.get("assignmentId") || "a1"; return res(200, { ...RESULTS, assignment: { ...RESULTS.assignment, assignmentId: id, title: "واجب " + id.slice(1) } }); }
     if (url.startsWith("/api/students")) return res(200, PROFILE);
-    if (url.startsWith("/api/assignment-review")) return res(200, REVIEW);
+    if (url.startsWith("/api/assignment-review")) return res(200, overrides.review ?? REVIEW);
     return res(404, { ok: false, error: "unexpected " + url });
   });
   globalThis.fetch = fn as unknown as typeof fetch;
@@ -579,5 +579,24 @@ describe("achievements follow the dashboard scope (class / class + student), ser
     await waitFor(() => expect(calls.filter(c => c.init?.method === "POST")).toHaveLength(2));
     expect(feedGets(calls)).toHaveLength(gets);                          // no reload after react / note
     expect(names()).toEqual(["سارة خالد", "عمر سعيد"]);
+  });
+});
+
+// Review fix 4 (#963, RF4-963-1) — the attempt drill-down hands the review route's facts to the read-only text view, so a question whose
+// student card draws no text table (cliFill, a structured tableFill) says so; an ordinary question does not. Synthetic data.
+describe("RF4-963-1 — the attempt drill-down says whether the student saw each text table", () => {
+  it("cliFill and a structured tableFill carry the note; a short answer and a plain tableFill do not", async () => {
+    const TEXT = "اقرأ الجدول\n| جهاز | منفذ |\n| R77 | G0/1 |";
+    const row = (id: string, n: number, over: Record<string, unknown>) => ({ ...REVIEW.questions[0], questionId: id, questionNumber: n, text: TEXT, type: "shortAnswer", ...over });
+    await mount({ review: { ...REVIEW, questions: [row("q1", 1, {}), row("q2", 2, { type: "cliFill" }), row("q3", 3, { type: "tableFill", structuredTable: true }), row("q4", 4, { type: "tableFill" })] } });
+    fireEvent.click(within(heading2("متابعة الواجبات").closest("section")!.querySelector("table")!).getByRole("button", { name: "واجب 1" }));
+    const panel = await screen.findByRole("complementary", { name: "واجب 1" });
+    fireEvent.click(within(panel).getByRole("button", { name: "#1 · 65%" }));
+    const review = await screen.findByRole("complementary", { name: /المحاولة #1/ });
+    const cells = [...review.querySelectorAll(".analytics-question-text")];
+    expect(cells).toHaveLength(4);
+    const notes = cells.map(c => { expect(c.textContent).toContain("R77"); return [...c.querySelectorAll('[role="note"] strong')].map(s => s.textContent); });
+    const HIDDEN = "لا يرى الطالب هذا الجدول: نوع هذا السؤال لا يعرض الجدول المكتوب في نصه";
+    expect(notes).toEqual([[], [HIDDEN], [HIDDEN], []]);
   });
 });

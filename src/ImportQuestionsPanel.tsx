@@ -959,7 +959,7 @@ export default function ImportQuestionsPanel({
                     </label>
                   </div>
 
-                  <QuestionTextBlock text={question.text} />
+                  <QuestionTextBlock text={question.text} stored={question} />
 
                   {(question.presentationType === "wordBank" || question.presentationType === "matching" || question.presentationType === "ordering") && (() => {
                     const converted = convertTableRowsToWordBankFields(question.text);

@@ -6248,7 +6248,7 @@ function App() {
               <div className="availability-preview-list">
                 {availability.preview.map(item => (
                   <article key={item.id} className="availability-preview-item">
-                    <QuestionTextBlock text={item.text} />
+                    <QuestionTextBlock text={item.text} question={{ type: item.type }} />
                     <small>
                       {topicsCatalog.find(t => t.code === item.topic)?.name || item.topic}
                       {" · "}
@@ -7245,7 +7245,7 @@ function App() {
                     <div className="question-content">
                     <div className="question-text-panel">
                       <div className="question-text">
-                        <QuestionTextBlock text={question.text} />
+                        <QuestionTextBlock text={question.text} stored={question} />
                       </div>
                     </div>
 
