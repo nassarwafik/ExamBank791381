@@ -191,8 +191,16 @@ and about 16 s for every open of the assignments page.
 
 ## 4. Client bundle (from the existing bundle guard, budget unchanged)
 
-`npm run build` on the head of this phase (no client change since `9b652ba4`): see the PR body / handoff report for the exact
-`check:bundle` line; the budget (`INITIAL_JS_GZIP_BUDGET_KB = 125`) is not touched by this phase.
+`npm run build` on `c8d91d91` (no client change in this phase; the client is that of `57f7303e`), `check:bundle` output:
+
+| Measure | Value |
+|---|---|
+| Initial JS graph | 5 files, **124.9 KB gzip** (budget `INITIAL_JS_GZIP_BUDGET_KB = 125`), 417 547 bytes before compression |
+| Initial CSS | 2 files, 53.0 KB gzip |
+| Student portal chunk (lazy) | 268.4 kB, 73.4 kB gzip (+ 10.7 kB gzip CSS) |
+
+The initial graph is **0.1 KB under its budget**: the next change that adds anything to the first load will fail the guard. That is a
+budget decision for the owner (raise it, or move code out of the initial graph first); this phase changes neither.
 
 ## How to re-run
 
