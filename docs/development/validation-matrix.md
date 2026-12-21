@@ -414,13 +414,18 @@ find role="dialog" and name "إضافة سؤال"», and passed when re-run alon
 **Root cause.** The authoring path opens three lazy modules: the add-question palette (`src/questionTypes/QuestionTypePalette`),
 the smartSim editor (`editors/SmartSimEditor`) and the networkTopology@2 editor (`src/networkTopology2/Net2Editor`). The test
 runner transforms a lazily imported module graph on first use, inside whichever test reaches it first. Here that is the first
-authoring test: run alone, its dialog opens after 485 ms, against 124 ms in the second test. On a loaded runner the shared
-transformer is slow:
+authoring test. On a quiet host the cost is small: the independent review measured 12–53 ms per module, about 70–120 ms for the
+three, under a tenth of the test. When the shared transformer is slow, the cost has no bound:
 - a late palette misses `findByRole`'s default 1 s wait (the local failure);
 - late editors push the test past its 5 s limit (the CI failure).
 
-Plain CPU contention alone did not reproduce it: with the file pinned to one core next to four busy loops, the test stayed at
-4.0–4.6 s.
+That a slow transformer is what happened on CI is an inference, not a proof. The forced delay below shows the mechanism is enough to
+produce both symptoms, and the failing CI log fits it: the same file's student tests took 180–369 ms and the second authoring test
+1192 ms, so the runner was not slow in general.
+
+The first authoring test also opens the dialog more slowly than the second (485 ms against 124 ms in the author's run; 360–430 ms
+on `main` and 360–400 ms with the fix in the review's). That gap is the dialog's first execution, not a transformation, and the
+preload does not remove it (see «What is left»).
 
 **Proof (forced delay).** A scratch copy of the test delays each of the three modules by `vi.mock(…, async o => { await delay;
 return o(); })`, as a slow transformer would:
@@ -440,6 +445,15 @@ takes 3.1 s; without both, it times out.
 transformer. The lazy boundaries still load through `React.lazy`. No assertion, wait or timeout changed. The application code is
 unchanged.
 
-**What is left.** With the preload, the first authoring test is still about 0.35 s slower than the second when run alone. That
-is the dialog's first execution (its 32 type cards rendered for the first time), not a transformation, and it scales with CPU like
-the rest of the test. The file is no longer timing-sensitive: a failure there is real (`AGENTS.md` §12).
+**What is left.**
+- **Quiet host:** the preload does not make the file measurably faster (review, three runs each: `main` 1122–1215 ms, fixed
+  1196–1241 ms). The first authoring test is still about 0.35 s slower than the second: the dialog's first execution, its 32 type
+  cards rendered for the first time, which scales with CPU like the rest of the test.
+- **Heavy CPU contention:** the fix removes the transformer's share, not the test's own work. In the review, with the whole run
+  pinned to one core next to four busy loops on a host already loaded by other jobs, `main`'s file failed one run of four
+  (`Test timed out in 5000ms`, 5163 ms; the other runs 4540–4904 ms). The fixed file passed four of four at 3897–4650 ms, which is
+  78–93 % of the limit. An earlier run of the author's, under a lighter load, stayed at 4.0–4.6 s on `main`. So the test keeps a
+  margin, not an immunity, on a starved machine.
+- **A fourth lazy module:** the path also starts loading the version-1 `NetworkTopologyEditor` (the default smartSim plugin), which
+  is not preloaded. Delaying it by 2–4 s changed nothing, because Suspense moves on to the version-2 editor.
+- **If it fails again:** treat the failure as real (`AGENTS.md` §12). Measure where the test's time goes; never widen its timeout.
