@@ -7,8 +7,9 @@ import QuestionTextBlock from "./QuestionTextBlock";
 const OPEN = { type: "open", structuredTable: false };
 
 // The old single-paragraph snapshots now require two exact regions and the warning.
+// Review fix 5 (RF5-963-2): each paragraph carries unicode-bidi: plaintext, so every line takes its own direction; the text is unchanged.
 function splitMarkup(first: string, rest: string) {
-  return `<div style="white-space:pre-wrap;overflow-wrap:anywhere"><p>${first}</p></div><div role="note" style="white-space:pre-wrap;overflow-wrap:anywhere;border-inline-start:3px solid currentColor;padding-inline-start:0.75em"><strong>لا يظهر للطالب في نص السؤال القديم، وقد يُعرض له نص منسّق بدلًا منه</strong><p>${rest}</p></div>`;
+  return `<div style="white-space:pre-wrap;overflow-wrap:anywhere"><p style="unicode-bidi:plaintext">${first}</p></div><div role="note" style="white-space:pre-wrap;overflow-wrap:anywhere;border-inline-start:3px solid currentColor;padding-inline-start:0.75em"><strong>لا يظهر للطالب في نص السؤال القديم، وقد يُعرض له نص منسّق بدلًا منه</strong><p style="unicode-bidi:plaintext">${rest}</p></div>`;
 }
 
 describe("E4 question visibility in RTL views", () => {
@@ -30,8 +31,8 @@ describe("E4 question visibility in RTL views", () => {
   it("keeps the filter before a real table without repeating the table in prose", () => {
     const text = "show vlan brief\n| include 20\nأكمل الجدول\n| VLAN | الحالة |\n| 20 | active |";
     const html = renderToStaticMarkup(<QuestionTextBlock text={text} question={OPEN} />);
-    expect(html).toContain("<p>show vlan brief</p>");
-    expect(html).toContain("<strong>لا يظهر للطالب في نص السؤال القديم، وقد يُعرض له نص منسّق بدلًا منه</strong><p>| include 20\nأكمل الجدول</p>");
+    expect(html).toContain("<p style=\"unicode-bidi:plaintext\">show vlan brief</p>");
+    expect(html).toContain("<strong>لا يظهر للطالب في نص السؤال القديم، وقد يُعرض له نص منسّق بدلًا منه</strong><p style=\"unicode-bidi:plaintext\">| include 20\nأكمل الجدول</p>");
     expect(html.match(/active/g)).toHaveLength(1);
   });
 
@@ -40,7 +41,7 @@ describe("E4 question visibility in RTL views", () => {
     const text = "| الأمر | الإجابة |\n| show vlan brief | |";
     expect(promptText(text)).toBe("| الأمر | الإجابة |");
     const html = renderToStaticMarkup(<QuestionTextBlock text={text} question={OPEN} />);
-    expect(html).toContain("<p>| الأمر | الإجابة |</p>");
+    expect(html).toContain("<p style=\"unicode-bidi:plaintext\">| الأمر | الإجابة |</p>");
     expect(html).not.toContain("لا يظهر للطالب");
   });
 
@@ -63,8 +64,8 @@ describe("E4 review — distinguish the legacy student prompt from extra teacher
       const text = [start, next, end].join(eol);
       expect(promptText(text)).toBe(start);
       const html = renderToStaticMarkup(<QuestionTextBlock text={text} question={OPEN} />);
-      expect(html).toContain("<p>" + start + "</p>");
-      expect(html).toContain("<strong>لا يظهر للطالب في نص السؤال القديم، وقد يُعرض له نص منسّق بدلًا منه</strong><p>" + next + eol + end + "</p>");
+      expect(html).toContain("<p style=\"unicode-bidi:plaintext\">" + start + "</p>");
+      expect(html).toContain("<strong>لا يظهر للطالب في نص السؤال القديم، وقد يُعرض له نص منسّق بدلًا منه</strong><p style=\"unicode-bidi:plaintext\">" + next + eol + end + "</p>");
       expect(html.match(/white-space:pre-wrap/g)).toBeTruthy();
     });
 
@@ -72,7 +73,7 @@ describe("E4 review — distinguish the legacy student prompt from extra teacher
       const text = ["أكمل", "| س | ص |", "اقرأ", "| أ | ب |", "ثم اشرح"].join(eol);
       const html = renderToStaticMarkup(<QuestionTextBlock text={text} question={OPEN} />);
       expect(html).toContain("لا يظهر للطالب");
-      expect(html).toContain("<p>اقرأ" + eol + "ثم اشرح</p>");
+      expect(html).toContain("<p style=\"unicode-bidi:plaintext\">اقرأ" + eol + "ثم اشرح</p>");
       expect(html.match(/ثم اشرح/g)).toHaveLength(1);
       expect(html.match(/<table>/g)).toHaveLength(1);
     });
@@ -83,7 +84,7 @@ describe("E4 review — distinguish the legacy student prompt from extra teacher
       expect(promptText(text)).toBe(text);
       // The student prompt keeps the indented rows as text (promptText cuts only at a line that starts with «|»), so the teacher's
       // paragraph is the same text, rows included (review fix 2).
-      expect(html).toContain("<p>" + text + "</p>");
+      expect(html).toContain("<p style=\"unicode-bidi:plaintext\">" + text + "</p>");
       expect(html).not.toContain("لا يظهر للطالب");
       expect(html.match(/<table>/g)).toHaveLength(1);
     });
@@ -93,7 +94,7 @@ describe("E4 review — distinguish the legacy student prompt from extra teacher
     for (const eol of ["\n", "\r\n"]) {
       const text = ["أكمل", "| س | ص |", "  | أ | ب |", "\t| ج | د |", "ثم اشرح"].join(eol);
       const html = renderToStaticMarkup(<QuestionTextBlock text={text} question={OPEN} />);
-      expect(html).toContain("<strong>لا يظهر للطالب في نص السؤال القديم، وقد يُعرض له نص منسّق بدلًا منه</strong><p>ثم اشرح</p>");
+      expect(html).toContain("<strong>لا يظهر للطالب في نص السؤال القديم، وقد يُعرض له نص منسّق بدلًا منه</strong><p style=\"unicode-bidi:plaintext\">ثم اشرح</p>");
       expect(html.match(/ج/g)).toHaveLength(1);
     }
   });
@@ -106,7 +107,7 @@ describe("E4 review — distinguish the legacy student prompt from extra teacher
 
 describe("E4 review fix 2 — the teacher's paragraph is exactly the student's legacy prompt", () => {
   const paragraph = (html: string) => {
-    const m = html.match(/^<div style="white-space:pre-wrap;overflow-wrap:anywhere"><p>([\s\S]*?)<\/p><\/div>/);
+    const m = html.match(/^<div style="white-space:pre-wrap;overflow-wrap:anywhere"><p style="unicode-bidi:plaintext">([\s\S]*?)<\/p><\/div>/);
     return m ? m[1] : "";
   };
   const decode = (s: string) => s.replace(/&quot;/g, "\"").replace(/&#x27;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
@@ -131,7 +132,7 @@ describe("E4 review fix 2 — the note never claims the student cannot see lines
   const text = "show vlan brief\n| include 20\nثم اشرح الناتج";
   it("names the possible rich stem in the one fixed note", () => {
     const html = renderToStaticMarkup(<QuestionTextBlock text={text} question={OPEN} />);
-    expect(html).toContain("<strong>لا يظهر للطالب في نص السؤال القديم، وقد يُعرض له نص منسّق بدلًا منه</strong><p>| include 20\nثم اشرح الناتج</p>");
+    expect(html).toContain("<strong>لا يظهر للطالب في نص السؤال القديم، وقد يُعرض له نص منسّق بدلًا منه</strong><p style=\"unicode-bidi:plaintext\">| include 20\nثم اشرح الناتج</p>");
     expect(html).not.toContain("<strong>لا يظهر للطالب في نص السؤال القديم</strong>");
   });
 });

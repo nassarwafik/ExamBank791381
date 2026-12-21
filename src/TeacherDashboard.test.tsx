@@ -600,20 +600,21 @@ describe("achievements follow the dashboard scope (class / class + student), ser
 });
 
 // Review fix 4 (#963, RF4-963-1) — the attempt drill-down hands the review route's facts to the read-only text view, so a question whose
-// student card draws no text table (cliFill, a structured tableFill) says so; an ordinary question does not. Synthetic data.
+// student card draws no text table (cliFill, a structured tableFill, a type stored under a version the card does not support — RF5-963-3,
+// which also proves the version is handed on) says so; an ordinary question does not. Synthetic data.
 describe("RF4-963-1 — the attempt drill-down says whether the student saw each text table", () => {
-  it("cliFill and a structured tableFill carry the note; a short answer and a plain tableFill do not", async () => {
+  it("cliFill, a structured tableFill and a short answer stored under an unsupported version (9) carry the note; a short answer and a plain tableFill do not", async () => {
     const TEXT = "اقرأ الجدول\n| جهاز | منفذ |\n| R77 | G0/1 |";
     const row = (id: string, n: number, over: Record<string, unknown>) => ({ ...REVIEW.questions[0], questionId: id, questionNumber: n, text: TEXT, type: "shortAnswer", ...over });
-    await mount({ review: { ...REVIEW, questions: [row("q1", 1, {}), row("q2", 2, { type: "cliFill" }), row("q3", 3, { type: "tableFill", structuredTable: true }), row("q4", 4, { type: "tableFill" })] } });
+    await mount({ review: { ...REVIEW, questions: [row("q1", 1, {}), row("q2", 2, { type: "cliFill" }), row("q3", 3, { type: "tableFill", structuredTable: true }), row("q4", 4, { type: "tableFill" }), row("q5", 5, { questionTypeVersion: 9 })] } });
     fireEvent.click(within(heading2("متابعة الواجبات").closest("section")!.querySelector("table")!).getByRole("button", { name: "واجب 1" }));
     const panel = await screen.findByRole("complementary", { name: "واجب 1" });
     fireEvent.click(within(panel).getByRole("button", { name: "#1 · 65%" }));
     const review = await screen.findByRole("complementary", { name: /المحاولة #1/ });
     const cells = [...review.querySelectorAll(".analytics-question-text")];
-    expect(cells).toHaveLength(4);
+    expect(cells).toHaveLength(5);
     const notes = cells.map(c => { expect(c.textContent).toContain("R77"); return [...c.querySelectorAll('[role="note"] strong')].map(s => s.textContent); });
     const HIDDEN = "لا يرى الطالب هذا الجدول: نوع هذا السؤال لا يعرض الجدول المكتوب في نصه";
-    expect(notes).toEqual([[], [HIDDEN], [HIDDEN], []]);
+    expect(notes).toEqual([[], [HIDDEN], [HIDDEN], [], [HIDDEN]]);
   });
 });

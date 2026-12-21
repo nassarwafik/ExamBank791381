@@ -12,6 +12,11 @@ const TABLE_NOTE = {
   fields: "لا يرى الطالب هذا الجدول: يتحوّل إلى حقول إجابة عند إضافة السؤال",
 } as const;
 const noteStyle = { whiteSpace: "pre-wrap", overflowWrap: "anywhere", borderInlineStart: "3px solid currentColor", paddingInlineStart: "0.75em" } as const;
+// RF5-963-2: question text mixes Arabic lines with command and code lines ("show run | include up", "|| vlan == 20)"). Inherited RTL
+// draws a code line's leading "|" or "||" on the wrong side of its words. Each line of these paragraphs takes its own direction
+// from its first strong character (unicode-bidi: plaintext; under pre-wrap every line break ends a bidi paragraph), so a code line
+// reads left to right and the Arabic line after it stays right to left. Only these two paragraphs; the stored text is unchanged.
+const lineDirection = { unicodeBidi: "plaintext" } as const;
 
 // The teacher's read-only paragraph is EXACTLY the student's legacy prompt (promptText) — including a leading header line or indented
 // rows, which the student card prints as text (review fix 2). Only the continuation the student never sees is shown apart, without the
@@ -55,7 +60,7 @@ export default function QuestionTextBlock({ text, question, stored }: QuestionTe
   );
   return (
     <>
-      {visible && <div style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}><p>{visible}</p></div>}
+      {visible && <div style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}><p style={lineDirection}>{visible}</p></div>}
       {table && visibility === "shown" && tableView}
       {table && visibility !== "shown" && (
         <div role="note" style={noteStyle}>
@@ -66,7 +71,7 @@ export default function QuestionTextBlock({ text, question, stored }: QuestionTe
       {hidden && (
         <div role="note" style={noteStyle}>
           <strong>لا يظهر للطالب في نص السؤال القديم، وقد يُعرض له نص منسّق بدلًا منه</strong>
-          <p>{hidden}</p>
+          <p style={lineDirection}>{hidden}</p>
         </div>
       )}
     </>

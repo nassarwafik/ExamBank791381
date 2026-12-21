@@ -143,3 +143,6 @@ python-lab-report/
 artifacts/bagrut-mutations/
 # BGR28 — the «بجروتي+» real-Chromium gate (pictures and the record of a run)
 .harness-bgr28/
+
+# Review fix 5 (#963, RF5-963-2) — real-Chromium line-direction check output (scripts/check-question-text-bidi-browser-rf5.mjs), produced per run
+.harness-question-text-bidi-rf5/
