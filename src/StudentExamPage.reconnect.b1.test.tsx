@@ -7,10 +7,11 @@ import StudentExamPage from "./StudentExamPage";
 // saves the latest answers only while the server still reports the same writable attempt (#8). These tests drive the real page with
 // a scripted fetch whose every read and write can be held, failed or answered late, and check the requests (count and content), the
 // simulated server draft and what the student sees:
-// - a failed reconnect check (the read) with unsaved answers offers «إعادة محاولة الحفظ»; it sends nothing, and the retry saves the
-//   latest answer once (before: the page stayed on «تغييرات غير محفوظة» with no retry and no automatic save);
-// - a reconnect before the autosave debounce fired: the debounced write composed offline is not sent before the check answers
-//   (before: it was sent unchecked, and a successful check sent the same answers a second time);
+// - a failed reconnect check (the read) with unsaved answers is retried automatically (1 s, 2 s, 4 s); while every retry fails it sends
+//   nothing, and once they are exhausted it offers «إعادة محاولة الحفظ», which saves the latest answer once (before: the page stayed
+//   on «تغييرات غير محفوظة» with no retry and no automatic save);
+// - a reconnect before the autosave debounce fired: the snapshot composed offline is not sent before the check answers (before: it was
+//   sent unchecked, and a successful check sent the same answers a second time);
 // - an answer changed while the check is in flight is saved once, at its newest value (before: twice);
 // - a failure of a superseded check, or of a check whose attempt context was replaced, never shows the retry;
 // - "online" alone never shows «تم الحفظ».
@@ -49,9 +50,10 @@ const outage = () => new TypeError("synthetic outage");
 // The simulated server: one draft with a revision; reads and writes are scripted per call.
 let server: Record<string, unknown>;
 let reads: Array<"ok" | "fail" | Deferred> = [], readCount = 0, saves: Array<Record<string, unknown>> = [], log: string[] = [];
+let writes: Array<"ok" | "fail"> = [], finalized: Record<string, unknown> | null = null;
 const serverRead = () => response(200, { ok: true, state: server });
 function installFetch() {
-  reads = []; readCount = 0; saves = []; log = [];
+  reads = []; readCount = 0; saves = []; log = []; writes = []; finalized = null;
   (globalThis as { fetch?: unknown }).fetch = vi.fn((url: string, init?: RequestInit) => {
     const method = (init && init.method) || "GET";
     if (!url.includes("/api/student-submission/")) return Promise.resolve(response(404, { ok: false, error: "nf" }));
@@ -63,7 +65,15 @@ function installFetch() {
       return next.promise;
     }
     const b = JSON.parse(String(init?.body || "{}")) as Record<string, unknown>;
+    if (b.action === "finalizeTimedOutAttempt") {
+      // The time-up finalize grades the SERVER draft (the page never uploads answers after the deadline).
+      log.push("finalize"); finalized = server.draftAnswers as Record<string, unknown>;
+      const result = { attemptNumber: 1, submittedAt: SERVER_NOW, score: 0, totalMarks: 10, percentage: 0, manualReviewMarks: 10, finalized: false, timedOut: true };
+      server = { ...server, activeAttempt: null, canWrite: false, attemptsUsed: 1, draftAnswers: {}, latestResult: result, attempts: [result] };
+      return Promise.resolve(response(200, { ok: true, result, state: server }));
+    }
     if (b.action !== "saveDraft") return Promise.resolve(response(400, { ok: false, error: "unexpected" }));
+    if (writes.shift() === "fail") { log.push("save-fail"); return Promise.reject(outage()); }
     saves.push(b); log.push("save:" + JSON.stringify(b.answers));
     const revision = Number(server.draftRevision) + 1;
     server = { ...server, draftAnswers: b.answers, draftRevision: revision, draftSavedAt: "2026-01-01T10:31:0" + Math.min(saves.length, 9) + ".000Z" };
@@ -80,7 +90,22 @@ function mount(mode: Mode) {
 type Mounted = ReturnType<typeof mount>;
 const area = (r: Mounted) => r.container.querySelector("textarea") as HTMLTextAreaElement;
 const saveLabel = (r: Mounted) => r.container.querySelector(".iex-progress .iex-save-state")?.textContent || "";
-const retryButton = (r: Mounted) => r.container.querySelector(".iex-progress .iex-retry-save") as HTMLButtonElement | null;
+// The page's one retry button is in the sticky bar's save chip (B1 review fix); the card's status keeps the label.
+const retryButton = (r: Mounted) => r.container.querySelector(".iex-retry-save") as HTMLButtonElement | null;
+const barChip = (r: Mounted) => r.container.querySelector("header.iex-topbar [data-testid='topbar-save']") as HTMLElement | null;
+// A positive record of everything the page showed (instead of a short sleep before a "never shown" assertion): every node added
+// and every text change is inspected as it happens, so a retry button or an error that appears and disappears is still caught.
+function watchPage(r: Mounted) {
+  const seen = { retryButton: false, texts: [] as string[] };
+  const inspect = (n: Node) => {
+    if (n instanceof Element && (n.matches(".iex-retry-save") || n.querySelector(".iex-retry-save"))) seen.retryButton = true;
+    if (n.textContent) seen.texts.push(n.textContent);
+  };
+  const mo = new MutationObserver(records => records.forEach(rec => { rec.addedNodes.forEach(inspect); if (rec.type === "characterData") inspect(rec.target); }));
+  mo.observe(r.container, { subtree: true, childList: true, characterData: true });
+  return { seen, stop: () => { mo.takeRecords().forEach(rec => rec.addedNodes.forEach(inspect)); mo.disconnect(); return seen; },
+    showed: (text: string) => seen.texts.some(t => t.includes(text)) };
+}
 const savedValues = () => saves.map(s => ((s.answers as Record<string, { value?: string }>).q1 || {}).value);
 async function ready(mode: Mode) {
   const r = mount(mode);
@@ -108,16 +133,29 @@ beforeEach(() => {
 });
 afterEach(() => { cleanup(); vi.restoreAllMocks(); setNavigatorOnline(true); });
 
+// The automatic retries of the check are driven by a faked clock (it advances on its own; the back-off is skipped over explicitly).
+const useClock = () => vi.useFakeTimers({ shouldAdvanceTime: true, toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "performance"] });
+// The check fails on every automatic retry too (1 s, 2 s, 4 s): only then is the error and its button shown.
+async function exhaustChecks(r: Mounted, readsBefore: number) {
+  await waitFor(() => expect(readCount).toBe(readsBefore + 1));
+  for (const [i, ms] of [1000, 2000, 4000].entries()) {
+    expect(retryButton(r)).toBeNull();
+    await vi.advanceTimersByTimeAsync(ms);
+    await waitFor(() => expect(readCount).toBe(readsBefore + 2 + i));
+  }
+  await waitFor(() => expect(retryButton(r)).not.toBeNull());
+}
 describe("B1 — a failed reconnect check offers the retry and never writes", () => {
+  afterEach(() => { vi.useRealTimers(); });
   for (const mode of MODES) {
-    it(mode + ": the retry appears, nothing is sent, the answer stays; the retry checks then saves the latest answer once", async () => {
+    it(mode + ": after the automatic retries fail, the retry appears, nothing is sent, the answer stays; the retry checks then saves the latest answer once", async () => {
+      useClock();
       server = stateFor(mode);
       const r = await ready(mode);
       await typeOffline(r, "إجابة 42");
-      reads.push("fail");
+      reads.push("fail", "fail", "fail", "fail");
       goOnline();
-      await waitFor(() => expect(readCount).toBe(2));
-      await waitFor(() => expect(retryButton(r)).not.toBeNull());
+      await exhaustChecks(r, 1);
       expect(saveLabel(r)).toContain("تعذر حفظ التغييرات");
       expect(saveLabel(r)).not.toContain("تم الحفظ");                 // "online" is never proof of a save
       expect(saves.length).toBe(0);
@@ -133,16 +171,18 @@ describe("B1 — a failed reconnect check offers the retry and never writes", ()
     });
   }
 
-  it("a second failed check keeps the retry and still sends nothing", async () => {
+  it("a manual retry whose checks fail again is retried automatically again, keeps the answer and still sends nothing", async () => {
+    useClock();
     server = stateFor("untimed");
     const r = await ready("untimed");
     await typeOffline(r, "مسودة");
-    reads.push("fail", "fail");
+    reads.push(...Array<"fail">(8).fill("fail"));
     goOnline();
-    await waitFor(() => expect(retryButton(r)).not.toBeNull());
+    await exhaustChecks(r, 1);
     fireEvent.click(retryButton(r)!);
-    await waitFor(() => expect(readCount).toBe(3));
-    await waitFor(() => expect(retryButton(r)).not.toBeNull());
+    await waitFor(() => expect(saveLabel(r)).toContain("تتم إعادة المحاولة"));
+    await exhaustChecks(r, 5);
+    expect(readCount).toBe(9);
     expect(saves.length).toBe(0);
     expect(area(r).value).toBe("مسودة");
   });
@@ -152,18 +192,19 @@ describe("B1 — a failed check without anything to recover", () => {
   it("nothing unsaved: no error, and a later edit is plain «تغييرات غير محفوظة» (no retry) until its own save", async () => {
     server = stateFor("untimed");
     const r = await ready("untimed");
+    const page = watchPage(r);
     goOffline();
     reads.push("fail");
     goOnline();
     await waitFor(() => expect(readCount).toBe(2));
-    await sleep(50);
-    expect(retryButton(r)).toBeNull();
     fireEvent.change(area(r), { target: { value: "بعد" } });
-    await sleep(50);
     expect(saveLabel(r)).toContain("تغييرات غير محفوظة");
-    expect(retryButton(r)).toBeNull();
     await waitFor(() => expect(saveLabel(r)).toContain("تم الحفظ"));
     expect(savedValues()).toEqual(["بعد"]);
+    expect(readCount).toBe(2);                                          // a failed check with nothing unsaved is not retried
+    page.stop();
+    expect(page.seen.retryButton).toBe(false);                          // never, at any moment
+    expect(page.showed("تعذر")).toBe(false);
   });
 
   it("a check that fails after the connection dropped again stays offline; the next reconnect starts without a stale error", async () => {
@@ -172,33 +213,42 @@ describe("B1 — a failed check without anything to recover", () => {
     await typeOffline(r, "متقطع");
     const first = deferred(), second = deferred();
     reads.push(first, second);
+    const page = watchPage(r);
     goOnline();
     await waitFor(() => expect(readCount).toBe(2));
     goOffline();
     first.reject(outage());
-    await sleep(50);
-    expect(saveLabel(r)).toContain("غير متصل");
+    await waitFor(() => expect(saveLabel(r)).toContain("غير متصل"));
     goOnline();
     await waitFor(() => expect(readCount).toBe(3));
-    await sleep(50);
-    expect(retryButton(r)).toBeNull();                                  // the new check is running: no error from the old one
     second.resolve(serverRead());
     await waitFor(() => expect(saveLabel(r)).toContain("تم الحفظ"));
     expect(savedValues()).toEqual(["متقطع"]);
+    expect(readCount).toBe(3);                                          // the old check's failure scheduled no retry
+    page.stop();
+    expect(page.seen.retryButton).toBe(false);                          // no error from the old check, at any moment
+    expect(page.showed("تعذر")).toBe(false);
   });
 });
 
 describe("B1 — a reconnect before the autosave debounce", () => {
+  afterEach(() => { vi.useRealTimers(); });
   for (const mode of MODES) {
-    it(mode + ": a failed check: the debounced write composed offline is not sent; the retry is offered", async () => {
+    it(mode + ": a transient check failure: the snapshot composed offline is not sent before a successful check; the automatic retry saves it once, without a click", async () => {
+      useClock();
       server = stateFor(mode);
       const r = await ready(mode);
       await typeOffline(r, "سريع", false);                            // the debounce has not fired yet
       reads.push("fail");
       goOnline();
-      await sleep(1000);                                                // past the debounce
+      await waitFor(() => expect(readCount).toBe(2));
+      await vi.advanceTimersByTimeAsync(900);                           // past the debounce, before the check's first retry
       expect(saves.length).toBe(0);
-      expect(retryButton(r)).not.toBeNull();
+      expect(saveLabel(r)).toContain("تتم إعادة المحاولة");
+      await vi.advanceTimersByTimeAsync(200);
+      await waitFor(() => expect(saveLabel(r)).toContain("تم الحفظ"));
+      expect(log.slice(1)).toEqual(["get", "get", "save:" + JSON.stringify({ q1: { kind: "text", value: "سريع" } })]);
+      expect(retryButton(r)).toBeNull();
     });
 
     it(mode + ": a successful check: exactly ONE save of the answer", async () => {
@@ -258,14 +308,15 @@ describe("B1 — stale outcomes of the reconnect check", () => {
     await waitFor(() => expect(readCount).toBe(2));
     goOffline(); goOnline();                                            // the connection flaps: a second check starts
     await waitFor(() => expect(readCount).toBe(3));
+    const page = watchPage(r);
     older.reject(outage());
-    await sleep(50);
-    expect(retryButton(r)).toBeNull();                                  // the newer check decides
-    expect(saves.length).toBe(0);
     newer.resolve(serverRead());
     await waitFor(() => expect(saveLabel(r)).toContain("تم الحفظ"));
     expect(savedValues()).toEqual(["أولى"]);
-    expect(retryButton(r)).toBeNull();
+    expect(readCount).toBe(3);                                          // the superseded failure scheduled no retry
+    page.stop();
+    expect(page.seen.retryButton).toBe(false);                          // the newer check decides
+    expect(page.showed("تعذر")).toBe(false);
   });
 
   it("a check overtaken by a newer read (a visibility resync answered first) still saves, on that newer state", async () => {
@@ -278,7 +329,7 @@ describe("B1 — stale outcomes of the reconnect check", () => {
     await waitFor(() => expect(readCount).toBe(2));
     document.dispatchEvent(new Event("visibilitychange"));             // a newer read, answered at once and applied
     await waitFor(() => expect(readCount).toBe(3));
-    await sleep(50);
+    await sleep(50);                                                    // an ordering point (the newer read is applied first), not a wait before a negative assertion
     check.resolve(serverRead());                                        // the older check answers last: dropped as stale
     await waitFor(() => expect(saveLabel(r)).toContain("تم الحفظ"));
     expect(savedValues()).toEqual(["متأخر"]);
@@ -296,12 +347,142 @@ describe("B1 — stale outcomes of the reconnect check", () => {
     server = { ...stateFor("untimed", 2, "2026-01-01T12:00:00.000Z"), attemptsUsed: 1, draftAnswers: { q1: { kind: "text", value: "خادم 2" } } };
     document.dispatchEvent(new Event("visibilitychange"));
     await waitFor(() => expect(area(r).value).toBe("خادم 2"));
+    const page = watchPage(r);
     fireEvent.change(area(r), { target: { value: "تعديل 2" } });       // unsaved work on attempt 2, its own autosave pending
     check.reject(outage());
-    await sleep(50);
-    expect(retryButton(r)).toBeNull();
     await waitFor(() => expect(saveLabel(r)).toContain("تم الحفظ"));
     expect(savedValues()).toEqual(["تعديل 2"]);
     expect(saves[0].expectedAttemptNumber).toBe(2);
+    expect(readCount).toBe(3);                                          // the old context's failure scheduled no retry
+    page.stop();
+    expect(page.seen.retryButton).toBe(false);
+    expect(page.showed("تعذر")).toBe(false);
   });
+});
+
+// Review fix 1 — a failed reconnect check is retried AUTOMATICALLY (1 s, 2 s, 4 s) before the error and its button appear, so a
+// transient failure right after the connection returns never leaves the answers unsaved (before: only the button, and a timed
+// attempt that ended before the student pressed it was finalized without them). The clock is faked (and advances on its own) so the
+// back-off and the deadline are reached without waiting for them.
+describe("B1 review fix — the reconnect check is retried automatically", () => {
+  afterEach(() => { vi.useRealTimers(); });
+
+  it("timed: reconnect inside the debounce, ONE transient check failure, no click: the answer is saved and is in the finalized draft", async () => {
+    useClock();
+    const ends = new Date(Date.parse(SERVER_NOW) + 6000).toISOString();
+    server = { ...stateFor("timed"), activeAttempt: { attemptNumber: 1, startedAt: START, endsAt: ends, status: "started", attemptEpoch: 1 }, effectiveAttemptEndsAt: ends };
+    const r = await ready("timed");
+    await typeOffline(r, "سريع", false);
+    reads.push("fail");
+    goOnline();
+    await vi.advanceTimersByTimeAsync(1100);                            // the first automatic retry of the check
+    await vi.advanceTimersByTimeAsync(7000);                            // past the deadline; nobody pressed anything
+    await waitFor(() => expect(log).toContain("finalize"));
+    expect(finalized).toEqual({ q1: { kind: "text", value: "سريع" } });   // graded WITH the answer typed offline
+    expect(log.slice(1)).toEqual(["get", "get", "save:" + JSON.stringify({ q1: { kind: "text", value: "سريع" } }), "finalize"]);
+    expect(savedValues()).toEqual(["سريع"]);
+  });
+
+  it("untimed, flaky: the check fails once and the first write fails too: saved without a click, never written before a successful check", async () => {
+    useClock();
+    server = stateFor("untimed");
+    const r = await ready("untimed");
+    await typeOffline(r, "متذبذب", false);
+    reads.push("fail");
+    writes.push("fail");
+    goOnline();
+    await waitFor(() => expect(log.slice(1)).toEqual(["get"]));
+    expect(saveLabel(r)).not.toContain("تم الحفظ");
+    await vi.advanceTimersByTimeAsync(1100);                            // check retried → ok → write fails → the write's own retry
+    await vi.advanceTimersByTimeAsync(1100);
+    await waitFor(() => expect(saveLabel(r)).toContain("تم الحفظ"));
+    expect(log.slice(1)).toEqual(["get", "get", "save-fail", "save:" + JSON.stringify({ q1: { kind: "text", value: "متذبذب" } })]);
+    expect((server.draftAnswers as Record<string, { value: string }>).q1.value).toBe("متذبذب");
+    expect(retryButton(r)).toBeNull();
+  });
+
+  it("the check keeps failing: «تعذر الحفظ — تتم إعادة المحاولة...» while it is retried 3 times (1 s, 2 s, 4 s); only then the error and its button", async () => {
+    useClock();
+    server = stateFor("legacy");
+    const r = await ready("legacy");
+    await typeOffline(r, "مستمر", false);
+    reads.push("fail", "fail", "fail", "fail");
+    goOnline();
+    await waitFor(() => expect(readCount).toBe(2));
+    await waitFor(() => expect(saveLabel(r)).toContain("تتم إعادة المحاولة"));
+    expect(retryButton(r)).toBeNull();
+    await vi.advanceTimersByTimeAsync(1000); await waitFor(() => expect(readCount).toBe(3));
+    expect(retryButton(r)).toBeNull();
+    await vi.advanceTimersByTimeAsync(2000); await waitFor(() => expect(readCount).toBe(4));
+    expect(retryButton(r)).toBeNull();
+    await vi.advanceTimersByTimeAsync(4000); await waitFor(() => expect(readCount).toBe(5));
+    await waitFor(() => expect(retryButton(r)).not.toBeNull());
+    expect(saveLabel(r)).toContain("تعذر حفظ التغييرات");
+    await vi.advanceTimersByTimeAsync(20000);
+    expect(readCount).toBe(5);                                          // bounded: nothing more until the student acts
+    expect(saves.length).toBe(0);
+    fireEvent.click(retryButton(r)!);
+    await waitFor(() => expect(saveLabel(r)).toContain("تم الحفظ"));
+    expect(savedValues()).toEqual(["مستمر"]);
+  });
+
+  it("no automatic retry continues after the connection drops again, nor after another attempt was adopted", async () => {
+    useClock();
+    server = stateFor("untimed");
+    const r = await ready("untimed");
+    await typeOffline(r, "أ", false);
+    reads.push("fail");
+    goOnline();
+    await waitFor(() => expect(saveLabel(r)).toContain("تتم إعادة المحاولة"));
+    goOffline();
+    await vi.advanceTimersByTimeAsync(10000);
+    expect(readCount).toBe(2);                                          // the pending retry stopped offline
+    expect(saveLabel(r)).toContain("غير متصل");
+    reads.push("fail");
+    goOnline();                                                         // a new recovery: fails, schedules its own retry
+    await waitFor(() => expect(readCount).toBe(3));
+    await waitFor(() => expect(saveLabel(r)).toContain("تتم إعادة المحاولة"));
+    server = { ...stateFor("untimed", 2, "2026-01-01T12:00:00.000Z"), attemptsUsed: 1, draftAnswers: { q1: { kind: "text", value: "خادم 2" } } };
+    document.dispatchEvent(new Event("visibilitychange"));             // attempt 2 adopted (a new save context)
+    await waitFor(() => expect(area(r).value).toBe("خادم 2"));
+    await vi.advanceTimersByTimeAsync(10000);
+    expect(readCount).toBe(4);                                          // only the visibility read: the old context's retry stopped
+    expect(saves.length).toBe(0);
+    expect(saveLabel(r)).toContain("تم الحفظ");
+    expect(retryButton(r)).toBeNull();
+  });
+});
+
+// B1 review fix (Phase E defect 1) — the save problem stays in view: the sticky bar carries a chip with the canonical label while
+// answers are not reaching the server, and the page's ONE retry button once the automatic retries are exhausted.
+describe("B1 review fix — the save problem is shown in the sticky bar", () => {
+  afterEach(() => { vi.useRealTimers(); });
+  for (const mode of MODES) {
+    it(mode + ": offline → retrying → error (with the one retry button) → saved (no chip)", async () => {
+      useClock();
+      server = stateFor(mode);
+      const r = await ready(mode);
+      expect(barChip(r)).toBeNull();                                    // nothing while everything is saved
+      await typeOffline(r, "شريط", false);
+      await waitFor(() => expect(barChip(r)?.textContent).toBe("غير متصل — توجد تغييرات لم تصل إلى الخادم"));
+      expect(barChip(r)!.className).toContain("is-offline");
+      expect(retryButton(r)).toBeNull();                                // no doomed button offline
+      reads.push("fail", "fail", "fail", "fail");
+      goOnline();
+      await waitFor(() => expect(barChip(r)?.textContent).toBe("تعذر الحفظ — تتم إعادة المحاولة..."));
+      expect(barChip(r)!.className).toContain("is-retrying");
+      await exhaustChecks(r, 1);
+      expect(barChip(r)!.className).toContain("is-error");
+      expect(barChip(r)!.textContent).toContain("تعذر حفظ التغييرات");
+      expect(r.container.querySelectorAll(".iex-retry-save").length).toBe(1);   // moved, never doubled
+      expect(barChip(r)!.contains(retryButton(r))).toBe(true);
+      expect(r.getAllByRole("button", { name: "إعادة محاولة الحفظ" })).toHaveLength(1);
+      expect(barChip(r)!.hasAttribute("aria-live")).toBe(false);       // the page's single announcer speaks, not the chip
+      expect(r.container.querySelectorAll(".iex-save-state").length).toBe(1);   // the card keeps the one save-state rendering
+      fireEvent.click(retryButton(r)!);
+      await waitFor(() => expect(saveLabel(r)).toContain("تم الحفظ"));
+      expect(barChip(r)).toBeNull();
+      expect(savedValues()).toEqual(["شريط"]);
+    });
+  }
 });

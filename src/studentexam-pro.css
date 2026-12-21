@@ -36,6 +36,17 @@
 .iex-countdown.warn{ border-color:var(--eb-warn); background:var(--eb-warn-bg); color:var(--eb-warn-tx); }
 .iex-countdown.danger{ border-color:var(--eb-danger); background:var(--eb-danger-bg); color:var(--eb-danger-tx); animation:iex-pulse 1s ease-in-out infinite; }
 @keyframes iex-pulse{ 0%,100%{ box-shadow:0 0 0 0 var(--eb-danger-bg); } 50%{ box-shadow:0 0 0 6px var(--eb-danger-bg); } }
+/* B1 review fix — the save problem chip (offline / retrying / exhausted) stays in view in the sticky bar. On a phone it takes its own
+   second row (the bar wraps; the title keeps a zero basis so the countdown never leaves the first row); from 768px it sits inline. */
+.iex-topbar{ flex-wrap:wrap; }
+.iex-topbar-text{ flex-basis:0; }
+.iex-topbar-save{
+  flex:1 0 100%; order:10; display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-2); min-width:0;
+  padding:var(--eb-space-1) var(--eb-space-2); border-radius:var(--eb-r); font-size:var(--eb-fs-12); font-weight:var(--eb-fw-semibold);
+  background:var(--eb-danger-bg); color:var(--eb-danger-tx);
+}
+.iex-topbar-save.is-retrying{ background:var(--eb-info-bg); color:var(--eb-info-tx); }
+.iex-topbar-save-label{ display:inline-flex; align-items:center; gap:var(--eb-space-1); min-width:0; overflow-wrap:anywhere; }
 
 /* ---------- Position + progress row + the single save-status live region ---------- */
 .iex-progress{
@@ -314,6 +325,7 @@
   .interactive-exam-page{ padding:var(--eb-space-4) var(--eb-space-5) var(--eb-space-7); }
   .iex-topbar, .iex-foot{ margin-inline:0; border-radius:var(--eb-r-lg); border:1px solid var(--eb-line); }
   .iex-topbar{ inset-block-start:var(--eb-space-2); }
+  .iex-topbar-save{ flex:0 1 auto; order:0; border-radius:var(--eb-pill); }
   .iex-topbar-title{ font-size:var(--eb-fs-17); }
   .iex-q{ grid-template-columns:40px minmax(0,1fr); gap:var(--eb-space-3); }
   .iex-node{ width:40px; height:40px; }
