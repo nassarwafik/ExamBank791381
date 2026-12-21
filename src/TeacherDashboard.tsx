@@ -207,8 +207,8 @@ function DashboardDrillPanel({kind,title,subtitle,onClose,children}:{kind:DrillK
 }
 
 /* The `count` is the authoritative KPI value for the category; `items` are the
-   rows the payload happens to carry for it (followUp is sorted and cut to 20 by
-   the backend, so a category can have a positive count with no listed rows).
+   available details (e.g. hiding the follow-up widget can leave the
+   independent never-logged count positive without listed names).
    The locked empty string is therefore shown only when the count is zero;
    a positive count without rows renders a truthful partial-details note. */
 // DC1 (owner request 2026-12-17) — each attention card carries a round icon in its tone (decorative); with nothing waiting the

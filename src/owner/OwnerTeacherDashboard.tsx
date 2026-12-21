@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { IconWarning, IconRefresh, IconChevronBack, IconPrint } from "../icons";
+import { ShowMoreBar } from "../ui/ShowMoreBar";
+import { useShowMore } from "../ui/useShowMore";
 import KpiStrip from "../ui/KpiStrip";
 import { ownerDashboardApi, type OwnerTeacherDashboard as Dashboard, type DashboardStudent } from "./ownerApi";
 import { DashboardCharts } from "./OwnerDashboardCharts";
@@ -161,7 +163,7 @@ export default function OwnerTeacherDashboard({ token, accountId, onBack, onSign
             {!detail && data.classes.length > 0 && <OwnerDashboardProgress token={token} accountId={accountId} classId={classId} onSignedOut={onSignedOut} />}
             {!detail && (data.followUp.length > 0 || data.topImprovers.length > 0) && (
               <div className="eb-owner-dash-grid">
-                <StudentList title="طلاب يحتاجون متابعة" id="dash-follow" items={data.followUp} reasons onPick={pickStudent} />
+                <StudentList key={JSON.stringify([accountId, classId, range])} title="طلاب يحتاجون متابعة" id="dash-follow" items={data.followUp} reasons onPick={pickStudent} />
                 <StudentList title="الأكثر تحسنًا" id="dash-improvers" items={data.topImprovers} onPick={pickStudent} />
               </div>
             )}
@@ -178,17 +180,18 @@ const SEVERITY: Record<DashboardStudent["severity"], string> = { high: "عالي
 
 /** A list of students (follow-up or improvers): each name opens that student's detail (the server's student scope). */
 function StudentList({ title, id, items, reasons = false, onPick }: { title: string; id: string; items: DashboardStudent[]; reasons?: boolean; onPick: (s: DashboardStudent) => void }) {
+  const more = useShowMore(items.length, 6);
   return (
     <section className="eb-owner-dash-card" aria-labelledby={id}>
       <h2 id={id}>{title} <small className="eb-owner-muted">({items.length})</small></h2>
       {items.length === 0 ? <p className="eb-owner-hint">لا أحد حاليًا.</p> : (
         <div className="eb-owner-dash-scroll">
-          <table className="eb-owner-dash-table">
+          <table id={id + "-table"} className="eb-owner-dash-table">
             <caption className="eb-visually-hidden">{title}</caption>
             <thead><tr><th scope="col">الطالب</th><th scope="col">الصف</th><th scope="col">المعدل</th><th scope="col">التسليم</th><th scope="col">الاتجاه</th>{reasons && <th scope="col">السبب</th>}</tr></thead>
             <tbody>
-              {items.map(st => (
-                <tr key={st.userId} className={reasons ? "is-severity-" + st.severity : undefined}>
+              {items.map((st, index) => (
+                <tr key={st.userId} className={reasons ? "is-severity-" + st.severity + more.beyondClass(index) : undefined}>
                   <th scope="row"><button type="button" className="eb-owner-link" onClick={() => onPick(st)} aria-label={"تفاصيل " + st.displayName}><bdi>{st.displayName}</bdi></button></th>
                   <td><bdi>{st.className}</bdi></td>
                   <td>{pct(st.average)}</td>
@@ -201,6 +204,7 @@ function StudentList({ title, id, items, reasons = false, onPick }: { title: str
           </table>
         </div>
       )}
+      {reasons && <ShowMoreBar state={more} label={title} controls={id + "-table"} noun="طالبًا" />}
     </section>
   );
 }
