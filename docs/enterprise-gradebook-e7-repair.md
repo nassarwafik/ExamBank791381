@@ -30,3 +30,54 @@ Weights 30/50/10/10 with marks 80/90/100/90 give 88 after explicit confirmation.
 second teacher, an intervening approval, refused edits, cancel and an unavailable storage backend. Inherited object
 keys are rejected as category IDs at validation and computation because they can be mistaken for existing approvals.
 The in-memory tests do not simulate a distributed transaction across the scheme and approvals blobs.
+
+## Approved marks and the release decision (E7 review fix 3, RF2-960-3)
+
+The independent review held this PR for one release risk: a class whose stored scheme repeats a category ID **and** already has
+approved marks. This section records what happens to such a class, on synthetic documents only
+(`api/tests/gradebook-approved-duplicates-e7.test.js`, through the real teacher and student routes and one in-memory store). No real
+record was read, counted or changed; whether any such class exists is unknown.
+
+### What the merge changes
+
+On the current `main` code (10ff08a7) the same stored scheme (marks 80/90/100/90, weights 30/50/10/10) is computed as **91** instead of
+88, and the teacher can approve every part and the final mark: 91 is frozen and shown to the student. With this PR the computation is
+refused, so no part or final can be approved while the IDs repeat: **no new wrong mark can be frozen**. Holding the PR keeps that path
+open; merging it changes no approval that already exists.
+
+### A class with a partial or a final approval
+
+| Who | What they see after the merge |
+|---|---|
+| Teacher, gradebook | 409 `GRADEBOOK_CATEGORY_DUPLICATE`: «تكرّر معرّف قسم في مخطط العلامات. أوقفنا الحساب حتى يراجع المعلّم المخطط.» No table, no computed value. |
+| Teacher, «معاينة إصلاح المعرّفات» | 409 `SCHEME_REPAIR_LOCKED`: «توجد علامات معتمدة. يلزم فحصها يدويًا قبل أي إصلاح. لم تتغير العلامات.» No proposal. |
+| Teacher, a hand-made scheme save | 409 `SCHEME_REPAIR_LOCKED` (partial approval) or `FINAL_APPROVED` (final approval). Nothing written. |
+| Teacher, cell edits, part or final approval | 409 `GRADEBOOK_CATEGORY_DUPLICATE`. Nothing written. |
+| Student, «علاماتي» | Exactly the frozen approved snapshot, unchanged (it may hold a value computed under the defect). |
+
+No route writes the approvals document in these cases and no audit event is recorded: the frozen marks stay as stored.
+
+### Stale preview and intervening approval
+
+- A save after another save of the scheme is refused with `STALE_SCHEME`; a new preview carries the new version.
+- An approval that appears after the preview (for example written by an instance still running the old code during a deployment) makes
+  the save refuse with `SCHEME_REPAIR_LOCKED` before any write; the approval is untouched.
+
+### Limit: separate documents, no transaction
+
+The scheme and the approvals are separate blobs. The save reads the approvals for its lock check and then writes the scheme with a
+conditional (ETag) upload; an approval written by another writer between those two steps is not seen by that save, which then succeeds.
+The test shows it and shows that the approval is still not rewritten or dropped. With this PR deployed, the route itself cannot create
+that approval (approval refuses a scheme with repeated IDs), so the window concerns other writers only, such as an old instance during
+the swap.
+
+### Escalation and the gaps that remain
+
+- The teacher reports the class to the owner. There is no in-app path in this state: the approvals panel is not shown while the
+  gradebook is refused, and the repair preview is locked.
+- `part.reopen` / `final.reopen` (with a written reason, audited) exist in the API, but reopening **removes the frozen snapshot** from
+  the approvals document: the history keeps the action, time, actor and reason, and the audit event keeps only the previous approval
+  time and scheme revision. Reopening is therefore the owner's explicit decision per class, never automatic, and only after the frozen
+  values have been recorded outside the application.
+- Not provided by this PR, by decision: an inventory of real records, a migration, an automatic reopen, a teacher view or an export of
+  the frozen snapshot in this state, and a transaction across the two documents.
