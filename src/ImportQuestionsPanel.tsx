@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { QuestionTextBlock, parseTable, promptText } from "./questionContent";
+import { parseTable, promptText } from "./questionContent";
+import QuestionTextBlock from "./QuestionTextBlock";
 import type { ExamQuestion, QuestionOption, TopicOption } from "./App";
 import { difficultyNames, typeNames } from "./App";
 import { teacherFetchJson } from "./teacherFetch";
@@ -172,6 +173,43 @@ export function distributeMarks(totalMarks: number, count: number): number[] {
 // "never LEGACY / never guess" hard rule the teacher asked for applies specifically to what gets
 // permanently written to the Question Bank (see bank-import-action.js's partitionQuestionsBySectionValidity),
 // not to a transient, freely-editable exam draft. A best-effort fallback here is acceptable.
+// The ONE condition under which adding an imported question turns the table in its text into answer fields (toExamQuestion below).
+function importTableBecomesFields(question: Pick<ImportedQuestion, "presentationType" | "text">): boolean {
+  const t = question.presentationType;
+  return (t === "wordBank" || t === "matching" || t === "ordering") && convertTableRowsToWordBankFields(question.text) !== null;
+}
+
+// A line the shared table parser reads as a row (legacyTableSemantics.parseTable): after trimming it starts AND ends with "|". A Cisco
+// filter ("| include up") or a logical OR ("|| vlan == 20)") starts with "|" but is not a row (RF6-963-2).
+function isTableRowLine(line: string): boolean {
+  const row = line.trim();
+  return row.startsWith("|") && row.endsWith("|");
+}
+
+// What the read-only preview shows (RF4-963-1, RF5-963-1, RF6-963-1). The conversion keeps promptText(text) as the question's text, and
+// promptText cuts only at a line break followed directly by "|": indented rows, or a table on the first line, stay in that text in whole
+// or in part, and the student card draws or prints them next to the new answer fields. So the decision is made on the text the
+// conversion really keeps:
+// - no table row stays in it: the table became fields only; the preview shows the original text, whose rows QuestionTextBlock puts in a
+//   note saying so (and the continuation after them in its own note, as before);
+// - a row stays (even a lone header): the preview shows that kept text itself, as the student gets it, with a warning — and the lines
+//   after the cut that are not rows (instructions, a filter, a question) in a note of their own: the student never gets them, and the
+//   rows there became fields.
+// toExamQuestion's output is unchanged.
+function importPreviewText(question: Pick<ImportedQuestion, "presentationType" | "text">): { text: string; becomesFields: boolean; rowsKept: boolean; dropped: string } {
+  const converted = importTableBecomesFields(question) ? convertTableRowsToWordBankFields(question.text) : null;
+  if (converted && converted.prose.split(/\r?\n/).some(isTableRowLine)) {
+    const cut = question.text.indexOf("\n|");
+    const eol = question.text.includes("\r\n") ? "\r\n" : "\n";
+    const dropped = cut < 0 ? "" : question.text.slice(cut + 1).split(/\r?\n/).filter(line => !isTableRowLine(line)).join(eol).trim();
+    return { text: converted.prose, becomesFields: false, rowsKept: true, dropped };
+  }
+  return { text: question.text, becomesFields: converted !== null, rowsKept: false, dropped: "" };
+}
+const ROWS_KEPT_WARNING = "تنبيه: يبقى الجدول أو جزء منه في نص السؤال بعد تحويله إلى حقول، فيراه الطالب كما يظهر هنا إضافةً إلى حقول الإجابة.";
+const DROPPED_NOTE = "لا يصل هذا إلى الطالب: يُحذف من نص السؤال عند تحويل الجدول إلى حقول";
+const droppedNoteStyle = { whiteSpace: "pre-wrap", overflowWrap: "anywhere", borderInlineStart: "3px solid currentColor", paddingInlineStart: "0.75em" } as const;
+
 export function toExamQuestion(question: ImportedQuestion, index: number, marks: number): ExamQuestion {
   const imageAssets = question.images.map(image => ({
     id: image.id,
@@ -187,8 +225,7 @@ export function toExamQuestion(question: ImportedQuestion, index: number, marks:
   // since "matching" and "ordering" also just need one field per row/item. Only how each type's
   // options/wordBank get filled in differs below. Falls back to the original text/no-fields if
   // there's no table to convert (nothing to do).
-  const needsFieldConversion = question.presentationType === "wordBank" || question.presentationType === "matching" || question.presentationType === "ordering";
-  const wordBankConversion = needsFieldConversion ? convertTableRowsToWordBankFields(question.text) : null;
+  const wordBankConversion = importTableBecomesFields(question) ? convertTableRowsToWordBankFields(question.text) : null;
 
   // Matching: every row shares the exact same teacher-typed pool of right-hand terms as its
   // dropdown options - resolveTableRowOptions() (StudentExamPage's existing table-dropdown
@@ -958,7 +995,21 @@ export default function ImportQuestionsPanel({
                     </label>
                   </div>
 
-                  <QuestionTextBlock text={question.text} />
+                  {(() => {
+                    const preview = importPreviewText(question);
+                    return (
+                      <>
+                        {preview.rowsKept && <p className="platform-error">{ROWS_KEPT_WARNING}</p>}
+                        <QuestionTextBlock text={preview.text} question={{ type: defaultPresentationType(question), structuredTable: false, becomesFields: preview.becomesFields }} />
+                        {preview.dropped && (
+                          <div role="note" style={droppedNoteStyle}>
+                            <strong>{DROPPED_NOTE}</strong>
+                            <p style={{ unicodeBidi: "plaintext" }}>{preview.dropped}</p>
+                          </div>
+                        )}
+                      </>
+                    );
+                  })()}
 
                   {(question.presentationType === "wordBank" || question.presentationType === "matching" || question.presentationType === "ordering") && (() => {
                     const converted = convertTableRowsToWordBankFields(question.text);

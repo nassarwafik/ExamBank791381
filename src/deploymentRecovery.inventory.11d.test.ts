@@ -5,7 +5,7 @@
 // changing its key, or reusing a key fails here by name.
 import { describe, it, expect } from "vitest";
 
-const RAW = import.meta.glob(["./App.tsx", "./teacher/TeacherIdentity.tsx", "./AssignmentReview.tsx", "./TeacherPlatform.tsx", "./gradebook/LazyClassGradebook.tsx", "./tutoring/LazyTutoringLessons.tsx", "./StudentPortal.tsx", "./projects/StudentProjectPanel.tsx", "./projects/examForm/ExamFormDiagramStarts.tsx", "./reports/ReportsCenter.tsx", "./learning/LearningMaterialsPage.tsx", "./learning/training/LearningReaderWithTraining.tsx", "./ui/useDeferredConfirm.tsx", "./learning/reader/LearningReader.tsx", "./learning/search/LibrarySearch.tsx", "./owner/OwnerEntry.tsx", "./owner/OwnerApp.tsx", "./owner/OwnerBagrut.tsx", "./owner/OwnerLibrary.tsx", "./owner/OwnerLibrarySubmissions.tsx", "./invite/InviteEntry.tsx", "./handoff/HandoffEntry.tsx", "./qrLogin/QrEntry.tsx", "./qrLogin/QrSignInEntry.tsx", "./pwa/DeferredInstallGuidanceDialog.tsx"], { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+const RAW = import.meta.glob(["./App.tsx", "./questionContent.tsx", "./teacher/TeacherIdentity.tsx", "./AssignmentReview.tsx", "./TeacherPlatform.tsx", "./gradebook/LazyClassGradebook.tsx", "./tutoring/LazyTutoringLessons.tsx", "./StudentPortal.tsx", "./projects/StudentProjectPanel.tsx", "./projects/examForm/ExamFormDiagramStarts.tsx", "./reports/ReportsCenter.tsx", "./learning/LearningMaterialsPage.tsx", "./learning/training/LearningReaderWithTraining.tsx", "./ui/useDeferredConfirm.tsx", "./learning/reader/LearningReader.tsx", "./learning/search/LibrarySearch.tsx", "./owner/OwnerEntry.tsx", "./owner/OwnerApp.tsx", "./owner/OwnerBagrut.tsx", "./owner/OwnerLibrary.tsx", "./owner/OwnerLibrarySubmissions.tsx", "./invite/InviteEntry.tsx", "./handoff/HandoffEntry.tsx", "./qrLogin/QrEntry.tsx", "./qrLogin/QrSignInEntry.tsx", "./pwa/DeferredInstallGuidanceDialog.tsx"], { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 const ALL = import.meta.glob(["./**/*.ts", "./**/*.tsx", "!./**/*.test.ts", "!./**/*.test.tsx"], { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 
 /** [file, component, module path, stable key] — the protected lazy views. */
@@ -34,6 +34,9 @@ const PROTECTED: [string, string, string, string][] = [
   ["./App.tsx", "StudioExamsHome", "./studio/StudioExamsHome", "studio-exams-home"],
   ["./App.tsx", "ExamRouteCard", "./ExamRouteCard", "exam-route-card"],   // Phase 21I
   ["./App.tsx", "HomePresetLibrary", "./presets/PresetLibraryPanel", "studio-home-presets"],
+  // E4 — the teacher's read-only question text (App.tsx's builder draft and availability preview, through questionContent's
+  // wrapper) loads on demand: it left the initial graph (bundle relief)
+  ["./questionContent.tsx", "QuestionTextBlockView", "./QuestionTextBlock", "teacher-question-text"],
   // Phase 19E bundle relief — the question import destination and the teacher profile dialog load on demand
   ["./App.tsx", "ImportQuestionsPanel", "./ImportQuestionsPanel", "teacher-import-questions"],
   ["./teacher/TeacherIdentity.tsx", "TeacherProfileDialog", "./TeacherProfileDialog", "teacher-profile-dialog"],

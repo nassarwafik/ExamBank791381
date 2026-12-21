@@ -10,7 +10,7 @@ import {useShowMore} from "./ui/useShowMore";
 import {ShowMoreBar} from "./ui/ShowMoreBar";
 import {nameInitials} from "./projects/projectLook";
 import {MEDAL_COLORS,MEDAL_LABELS} from "./medals";
-import {QuestionTextBlock} from "./questionContent";
+import QuestionTextBlock from "./QuestionTextBlock";
 import {REACTIONS,eventTypeOf,feedEventParts,type ReactionId,type FeedMedal,type FeedRank,type FeedProject,type FeedStage} from "./achievements";
 import {RANK_VISUALS} from "./studentRankVisuals";
 // Phase 11A — the ONE trusted CSV cell encoder (quotes + formula-injection guard), shared with the Reports Center.
@@ -84,7 +84,7 @@ type AttemptReview={
  student:{studentId:string;studentName:string;studentCode:string};
  attempt:{attemptNumber:number;submittedAt:string;score:number;totalMarks:number;percentage:number;manualReviewMarks:number;gradingStatus?:GradingStatus;finalized:boolean;teacherFeedback:string};
  attempts:Array<{attemptNumber:number;submittedAt:string;score:number;totalMarks:number;percentage:number;manualReviewMarks:number;gradingStatus?:GradingStatus;finalized:boolean}>;
- questions:Array<{questionId:string;questionNumber:number;text:string;marks:number;type:string;autoGrade:{score:number;maxMarks:number;correct:boolean;manualReview:boolean;reviewed?:boolean}|null;manualScore:number|null;teacherComment:string}>;
+ questions:Array<{questionId:string;questionNumber:number;text:string;marks:number;type:string;questionTypeVersion?:unknown;structuredTable?:boolean;autoGrade:{score:number;maxMarks:number;correct:boolean;manualReview:boolean;reviewed?:boolean}|null;manualScore:number|null;teacherComment:string}>;
 };
 type RangeKey="all"|"30"|"90"|"365";
 type AchievementPost={postId:string;eventType?:string;classId:string;className:string;studentDisplayName:string;assignmentTitle:string;tier?:"gold"|"silver"|"bronze";medal?:FeedMedal|null;rank?:FeedRank|null;stage?:FeedStage|null;project?:FeedProject|null;createdAt:string;reactionCounts:Record<ReactionId,number>;teacherReaction:ReactionId|null;teacherNote:string};
@@ -672,7 +672,7 @@ function TeacherDashboard({token}:DashboardProps){
    {reviewBusy&&<div className="analytics-loading" role="status">جارٍ فتح تفاصيل المحاولة...</div>}
    {review&&<DashboardDrillPanel kind="review" title={review.student.studentName+" · المحاولة #"+review.attempt.attemptNumber} subtitle={review.assignment.title+" · "+fmtPct(review.attempt.percentage)+" · "+(resolveGradingStatus(review.attempt)==="final"?"مصححة بالكامل":"تحتاج مراجعة")} onClose={closeReview}>
     <div className="analytics-attempt-buttons analytics-attempt-switcher">{review.attempts.map(attempt=><button type="button" className={attempt.attemptNumber===review.attempt.attemptNumber?"active":""} aria-pressed={attempt.attemptNumber===review.attempt.attemptNumber} key={attempt.attemptNumber} onClick={()=>void openAttempt(review.assignment.assignmentId,review.student.studentId,attempt.attemptNumber)}>محاولة #{attempt.attemptNumber} · {fmtPct(attempt.percentage)}</button>)}</div>
-    <div className="students-table-wrap"><table className="students-table analytics-table"><thead><tr><th>#</th><th>السؤال</th><th>النوع</th><th>العلامة</th><th>الحالة</th></tr></thead><tbody>{review.questions.map(question=>{const score=question.manualScore??question.autoGrade?.score??0;const max=question.autoGrade?.maxMarks??question.marks;const pending=question.autoGrade?.manualReview===true&&question.autoGrade?.reviewed!==true&&question.manualScore===null;return <tr key={question.questionId}><td>{question.questionNumber}</td><td className="analytics-question-text"><QuestionTextBlock text={question.text}/></td><td>{question.type||"—"}</td><td>{score}/{max}</td><td>{pending?<span className="analytics-risk high">مراجعة</span>:<span className="status-active">مصحح</span>}</td></tr>})}</tbody></table></div>
+    <div className="students-table-wrap"><table className="students-table analytics-table"><thead><tr><th>#</th><th>السؤال</th><th>النوع</th><th>العلامة</th><th>الحالة</th></tr></thead><tbody>{review.questions.map(question=>{const score=question.manualScore??question.autoGrade?.score??0;const max=question.autoGrade?.maxMarks??question.marks;const pending=question.autoGrade?.manualReview===true&&question.autoGrade?.reviewed!==true&&question.manualScore===null;return <tr key={question.questionId}><td>{question.questionNumber}</td><td className="analytics-question-text"><QuestionTextBlock text={question.text} question={{type:question.type,questionTypeVersion:question.questionTypeVersion,structuredTable:question.structuredTable===true}}/></td><td>{question.type||"—"}</td><td>{score}/{max}</td><td>{pending?<span className="analytics-risk high">مراجعة</span>:<span className="status-active">مصحح</span>}</td></tr>})}</tbody></table></div>
     {review.attempt.teacherFeedback&&<div className="analytics-feedback"><strong>ملاحظة المعلم:</strong> {review.attempt.teacherFeedback}</div>}
    </DashboardDrillPanel>}
   </div>}
