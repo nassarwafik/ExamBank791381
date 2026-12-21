@@ -46,14 +46,17 @@ and two «واجب جديد» class notifications.
 
 - A repeat that arrives after its assignment was **purged** (archived and deleted with no student work) finds nothing and creates it
   again. A retry is sent seconds after the failure, so this needs a purge in between.
-- A repeat after the class was archived, or after the teacher lost the capability, is refused like any create, although the first
-  request succeeded: the teacher sees the refusal, and the assignment already made is in the list.
+- A repeat after the class was archived or moved to another teacher, or after the teacher lost the capability, is refused like any
+  create (nothing of the assignment is returned), although the first request succeeded: the teacher sees the refusal, and the
+  assignment already made is in the list (while the class is still theirs).
+- The class notification is secondary: if the process stops after the write and before the notification, a repeat answers
+  `duplicate` and sends none.
 
 ## Tests
 
 | File | What |
 |---|---|
-| `api/tests/assignment-create-idempotent.test.js` (10) | A sequential repeat, a concurrent repeat, and a forced race where both requests read before either writes: one assignment, one notification; the same key in another class and another teacher's identical key in a shared class are other assignments; other values → 409; a library item by reference; malformed keys → 400; no key → a new assignment each time (pin); another teacher's class stays refused (pin) |
+| `api/tests/assignment-create-idempotent.test.js` (25) | A sequential repeat, a concurrent repeat, a forced race where both requests read before either writes, and the same race with two different creation times: one assignment, one notification; the same key in another class and another teacher's identical key in a shared class are other assignments; each value of the request digest changed alone → 409 that returns nothing of the assignment (12 cases); a snapshot with reordered keys is the same request (pin); a library item by reference; a true replay after the class was archived or moved to another teacher → 400 with nothing returned; malformed keys → 400; no key → a new assignment each time (pin); another teacher's class stays refused (pin) |
 | `src/AssignmentsPanel.createKey.test.tsx` (4, real `AssignmentsPanel`) | One key for every class of a submission; a retry after a lost response sends the same key; a new submission and a wizard opened again get new keys; a `409` reads the list again; a second click while a create is in flight sends nothing (pin: the existing `busy` guard) |
 
 **Updated deliberately:** `src/AssignmentsPanel.ux5.test.tsx` — the exact create body now includes `requestKey`.

@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { handler as manage } from "../src/functions/manage-assignments.js";
 import { classEventPrefix } from "../src/lib/notification-events.js";
 import { readLibraryCatalog } from "../src/lib/exam-library-store.js";
@@ -75,6 +75,36 @@ describe("assignment create — one submission creates one assignment per class"
     expect(published(ctx)).toBe(1);
   });
 
+  it("a race whose two requests carry different creation times still notifies the class once (the notification follows the winning write)", async () => {
+    const ctx = world();
+    // The class notification's dedupe key holds the creation time, so two requests created in the same millisecond would merge two
+    // notifications into one by accident. Here the second request starts only once the first is held at its read of the assignment
+    // (its creation time already taken), with the clock one second later: a notification sent by a request that did not create the
+    // assignment would be a second one.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      vi.setSystemTime(new Date("2027-01-05T08:00:00.000Z"));
+      const base = ctx.container, held = [];
+      let reads = 0, firstHeld;
+      const firstArrived = new Promise(r => { firstHeld = r; });
+      const container = { ...base, getBlobClient(name) {
+        const blob = base.getBlobClient(name);
+        if (!name.startsWith(AP) || ++reads > 2) return blob;
+        return { ...blob, async download() { await new Promise(release => { held.push(release); if (held.length === 1) firstHeld(); if (held.length === 2) held.forEach(r => r()); }); return blob.download(); } };
+      } };
+      const racing = { ...deps(ctx, "teacher-a"), getContainer: () => container, container };
+      const send = () => manage({ method: "POST", url: "https://x/api/assignments", json: async () => ({ action: "create", classId: "c1", title: "واجب الأسبوع", examSnapshot: EXAM, publish: true, requestKey: KEY }) }, racing);
+      const a = send();
+      await firstArrived;
+      vi.setSystemTime(new Date("2027-01-05T08:00:01.000Z"));
+      const [ra, rb] = await Promise.all([a, send()]);
+      expect([ra.status, rb.status]).toEqual([200, 200]);
+      expect([ra.jsonBody.duplicate, rb.jsonBody.duplicate].filter(Boolean)).toEqual([true]);
+      expect(assignments(ctx, "c1")).toHaveLength(1);
+      expect(published(ctx)).toBe(1);
+    } finally { vi.useRealTimers(); }
+  });
+
   it("the same key for another class (one wizard submission, one copy per class) is another assignment", async () => {
     const ctx = world();
     const a = await create(ctx, { requestKey: KEY });
@@ -98,20 +128,46 @@ describe("assignment create — one submission creates one assignment per class"
     expect(assignments(ctx, "shared")).toHaveLength(2);
   });
 
-  it("the same key with different values is refused (409 REQUEST_KEY_CONFLICT): nothing is created or changed", async () => {
+  // Every value the request digest covers (manage-assignments.js create): one change each. The class and the library item are covered
+  // by the scope and library cases. A 409 never carries the existing assignment (nothing of it leaves the server).
+  const FIRST = { requestKey: KEY, dueAt: "2027-01-10T10:00:00.000Z" };
+  const CHANGES = [
+    ["title", { title: "عنوان آخر" }],
+    ["instructions", { instructions: "اقرأ الأسئلة جيدًا" }],
+    ["openAt", { openAt: "2027-01-01T10:00:00.000Z" }],
+    ["dueAt", { dueAt: "2027-01-11T10:00:00.000Z" }],
+    ["maxAttempts", { maxAttempts: 3 }],
+    ["durationMinutes", { durationMinutes: 30 }],
+    ["attemptPolicy", { attemptPolicy: "strict" }],
+    ["resultsRelease", { resultsRelease: "manual" }],
+    ["latePolicy", { latePolicy: { windowHours: 24, deductionPercent: 10 } }],
+    ["assignmentType", { assignmentType: "quiz" }],
+    ["publish", { publish: false }],
+    ["examSnapshot", { examSnapshot: { ...EXAM, sections: [{ id: "s1", gradingPolicy: "all", questions: [{ marks: 5 }] }] } }]
+  ];
+  it.each(CHANGES)("the same key with another %s is refused (409 REQUEST_KEY_CONFLICT): nothing is created, changed or disclosed", async (_field, change) => {
     const ctx = world();
-    const first = await create(ctx, { requestKey: KEY });
+    const first = await create(ctx, FIRST);
+    expect(first.status).toBe(200);
     const id = first.jsonBody.assignment.assignmentId;
     const stored = JSON.stringify(ctx.getJson(AP + id + ".json"));
-    for (const change of [{ title: "عنوان آخر" }, { publish: false }, { maxAttempts: 3 }, { dueAt: "2027-01-10T10:00:00.000Z" }, { examSnapshot: { ...EXAM, sections: [{ id: "s1", gradingPolicy: "all", questions: [{ marks: 5 }] }] } }]) {
-      const r = await create(ctx, { requestKey: KEY, ...change });
-      expect(r.status, JSON.stringify(change)).toBe(409);
-      expect(r.jsonBody.code).toBe("REQUEST_KEY_CONFLICT");
-      expect(r.jsonBody.ok).toBe(false);
-    }
+    const r = await create(ctx, { ...FIRST, ...change });
+    expect(r.status, JSON.stringify(r.jsonBody)).toBe(409);
+    expect(r.jsonBody).toEqual({ ok: false, code: "REQUEST_KEY_CONFLICT", error: expect.any(String) });
+    expect(JSON.stringify(r.jsonBody)).not.toContain(id);
     expect(assignments(ctx)).toHaveLength(1);
     expect(JSON.stringify(ctx.getJson(AP + id + ".json"))).toBe(stored);
     expect(published(ctx)).toBe(1);
+  });
+
+  it("a repeat whose exam snapshot arrives with its keys in another order is the same request (pin)", async () => {
+    const ctx = world();
+    const first = await create(ctx, FIRST);
+    const reordered = { sections: [{ questions: [{ marks: 10 }], gradingPolicy: "all", id: "s1" }], title: "امتحان" };
+    const again = await create(ctx, { ...FIRST, examSnapshot: reordered });
+    expect(again.status).toBe(200);
+    expect(again.jsonBody.duplicate).toBe(true);
+    expect(again.jsonBody.assignment.assignmentId).toBe(first.jsonBody.assignment.assignmentId);
   });
 
   it("a library assignment (by reference) is the same request only for the same library item", async () => {
@@ -130,7 +186,34 @@ describe("assignment create — one submission creates one assignment per class"
     expect(assignments(ctx, "shared")).toHaveLength(1);
   });
 
-  it("a replay is refused like any request where the teacher may not act: another teacher's class stays «not found» (pin)", async () => {
+  it("a true replay after the class was archived is refused like any create (400), and nothing of the assignment is returned", async () => {
+    const ctx = world();
+    const first = await create(ctx, { requestKey: KEY });
+    expect(first.status).toBe(200);
+    ctx.setJson("platform/classes/c1.json", { ...ctx.getJson("platform/classes/c1.json"), status: "archived", active: false });
+    const r = await create(ctx, { requestKey: KEY });
+    expect(r.status).toBe(400);
+    expect(r.jsonBody.ok).toBe(false);
+    expect(r.jsonBody.assignment).toBeUndefined();
+    expect(r.jsonBody.duplicate).toBeUndefined();
+    expect(JSON.stringify(r.jsonBody)).not.toContain(first.jsonBody.assignment.assignmentId);
+    expect(assignments(ctx, "c1")).toHaveLength(1);
+  });
+
+  it("a true replay after the class moved to another teacher is refused like any create (400), and nothing of the assignment is returned", async () => {
+    const ctx = world();
+    const first = await create(ctx, { requestKey: KEY });
+    expect(first.status).toBe(200);
+    ctx.setJson("platform/classes/c1.json", { ...ctx.getJson("platform/classes/c1.json"), ownerId: "teacher-c" });
+    const r = await create(ctx, { requestKey: KEY });
+    expect(r.status).toBe(400);
+    expect(r.jsonBody.assignment).toBeUndefined();
+    expect(r.jsonBody.duplicate).toBeUndefined();
+    expect(JSON.stringify(r.jsonBody)).not.toContain(first.jsonBody.assignment.assignmentId);
+    expect(assignments(ctx, "c1")).toHaveLength(1);
+  });
+
+  it("the same key sent by another teacher for a class that is not theirs is refused «not found» like any create (pin)", async () => {
     const ctx = world();
     await create(ctx, { requestKey: KEY, classId: "cb" }, "teacher-b");
     const r = await create(ctx, { requestKey: KEY, classId: "cb" }, "teacher-a");
