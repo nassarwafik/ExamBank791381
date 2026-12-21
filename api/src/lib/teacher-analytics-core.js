@@ -92,6 +92,29 @@ class AnalyticsScopeError extends Error {
   constructor(status, message) { super(message); this.name = "AnalyticsScopeError"; this.httpStatus = status; }
 }
 
+// Phase 21G.0 / Roadmap #34 / Phase A2 — the CLASS scope of one request, decided ONCE from the class documents of this request:
+// only the teacher's own classes exist (another teacher's class answers like a missing one); with no classId the scope is every
+// canonical-active own class (archived classes contribute nothing); an explicit own class — archived or not — is a historical view.
+// `inScope(classId)` is the one predicate every figure uses (records, KPIs, trend, follow-up, the class comparison), and in the
+// GLOBAL read path it also chooses which submission folders are downloaded (Phase A2), so the download set and the answer can never
+// disagree on which classes count.
+function analyticsClassScope(classesRaw, tenant, requestedClassId) {
+  const ownClassesRaw = classesRaw.filter(item => item?.classId && canAccessDocument(item, tenant));
+  if (requestedClassId && !ownClassesRaw.some(item => String(item.classId) === requestedClassId)) throw new AnalyticsScopeError(404, "الصف غير موجود.");
+  const classes = ownClassesRaw
+    .map(item => ({
+      classId: String(item.classId),
+      name: String(item.name || ""),
+      grade: String(item.grade || ""),
+      schoolYear: String(item.schoolYear || ""),
+      active: normalizeClassStatus(item) === "active"
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name, "ar", { numeric: true }));
+  const activeClassIds = new Set(classes.filter(item => item.active).map(item => item.classId));
+  const inScope = classId => requestedClassId ? classId === requestedClassId : activeClassIds.has(classId);
+  return { classes, inScope };
+}
+
 /** Arabic count phrase for "N unsubmitted assignments" (1 / 2 / 3–10 / 11+), used by student-scope insights. */
 function missingAssignmentsPhrase(n) {
   if (n === 1) return "واجب واحد غير مسلّم";
@@ -313,6 +336,8 @@ function buildInsights({ mode, className, performanceChange, trendCount, topicAn
 // Phase A — `readDocs(container, prefix)` reads the class / user / assignment documents (default: the ETag-verified cache,
 // `loadDocs`); the equivalence tests pass platform-storage's `listJson` (download everything = the pre-phase read) to prove the
 // cached read changes no result.
+// Phase A2 — `scopedGlobalReads: false` runs the GLOBAL scope with the pre-A2 candidate set (the folders of every published,
+// in-range assignment on the platform, any class, any teacher), so the narrowed downloads can be proven equivalent.
 // Tadris+ P7-A1 — `assignments: false` (a teacher without assignments.assignment.view, while the owner enforces access): no
 // assignment document, folder or submission is listed or read, so every assignment-derived figure is empty BY CONSTRUCTION (no
 // submissions, no marks, no trend, no topics) and the follow-up / insights can only come from the class and student figures.
@@ -326,28 +351,40 @@ async function computeTeacherAnalytics(container, { classId: requestedClassId = 
   const mode = requestedStudentId ? "student" : requestedClassId ? "class" : "global";
   // Phase 8E-3 — which submission READ path serves this request (see listScopedSubmissionNames above).
   const globalReads = withAssignments && (mode === "global" || deps.scopedSubmissionReads === false);
+  // Phase A2 — the GLOBAL scope downloads only its own classes' submissions (below). `scopedGlobalReads: false` is the test seam
+  // for the pre-A2 pipeline (every published, in-range assignment's folder); the pre-8E-3 seam above keeps that pipeline too.
+  const scopedGlobal = globalReads && mode === "global" && deps.scopedGlobalReads !== false;
   // Roadmap #28: in the GLOBAL path the submissions prefix is LISTED once (as before) but downloaded only after the
   // candidate assignment population is known, so the assignment documents are read first (with the submission
-  // listing), and the selected submission downloads then overlap the classes/users reads. Classes/users/assignments
-  // are still listed and read in full on every request (users remain the sole membership authority; the roster index is
-  // never consulted) — Phase A: through the ETag-verified cache, so an unchanged document is not downloaded again.
-  const [assignmentsRaw, submissionNames] = await Promise.all([
+  // listing), and the selected submission downloads then overlap the users read. Classes/users/assignments are still
+  // listed and read in full on every request (users remain the sole membership authority; the roster index is never
+  // consulted) — Phase A: through the ETag-verified cache, so an unchanged document is not downloaded again.
+  // Phase A2: in the GLOBAL scope the class documents are read in this first stage too, so the class scope of THIS request
+  // (tenancy + canonical lifecycle, `analyticsClassScope`) is known before any submission is downloaded.
+  const [assignmentsRaw, submissionNames, classesEarly] = await Promise.all([
     withAssignments ? readDocs(container, ASSIGNMENT_PREFIX) : Promise.resolve([]),
-    globalReads ? listBlobNames(container, SUBMISSION_PREFIX) : Promise.resolve([])
+    globalReads ? listBlobNames(container, SUBMISSION_PREFIX) : Promise.resolve([]),
+    scopedGlobal ? readDocs(container, CLASS_PREFIX) : Promise.resolve(null)
   ]);
   const publishedAll = assignmentsRaw.filter(item => item?.assignmentId && normalizeAssignmentStatus(item) === "published");
   const scopedByDate = publishedAll.filter(item => inRange(assignmentDate(item), fromMs, toMs));
-  // The submission map below is only ever queried for assignments in `scopedByDate` (records use its class-scoped
-  // subset; classComparison uses all of it), so those ids are the candidate folders. Listing order is preserved
-  // (a subsequence of the single listing), so last-write-wins for duplicate keys is unchanged, and the same
-  // null/404 and error semantics as listJson apply (first failure rejects; nothing partial is returned).
-  const candidateAssignmentIds = new Set(scopedByDate.map(item => String(item.assignmentId)));
+  const earlyScope = classesEarly !== null ? analyticsClassScope(classesEarly, tenant, requestedClassId) : null;
+  // Phase A2 — the submission map below is only ever queried for assignments of `scopedByDate` whose class is IN SCOPE:
+  // the records use `scopedAssignments` (scopedByDate ∩ inScope) and the class comparison only the canonical-active own
+  // classes (= inScope of the global scope). So the candidate folders are exactly those assignments — never another
+  // teacher's class, never an archived class of the global scope — decided by the same `inScope` the answer uses, from the
+  // class documents of this request (no index, no kept answer). The ONE whole-prefix listing is unchanged and authoritative
+  // (it is the storage itself); its order is preserved (a subsequence of the single listing), so last-write-wins for
+  // duplicate keys is unchanged, and the same null/404 and error semantics as listJson apply (first failure rejects;
+  // nothing partial is returned). Unparseable names are still downloaded (R28 rule: over-inclusion is harmless).
+  const candidateAssignmentIds = new Set((earlyScope ? scopedByDate.filter(item => earlyScope.inScope(String(item.classId || ""))) : scopedByDate)
+    .map(item => String(item.assignmentId)));
   // Phase 8E-3 (CLASS): the selected class's candidate assignments are known from the assignment documents alone
   // (the same canonical publication / date / class rules as `scopedAssignments` below), so only their folders are
   // listed and downloaded — overlapping the classes/users reads exactly like the global path's downloads.
   const classCandidates = requestedClassId ? scopedByDate.filter(item => String(item.classId || "") === requestedClassId) : [];
   const [classesRaw, usersRaw, submissionDocsEarly] = await Promise.all([
-    readDocs(container, CLASS_PREFIX),
+    classesEarly !== null ? Promise.resolve(classesEarly) : readDocs(container, CLASS_PREFIX),
     readDocs(container, USER_PREFIX),
     globalReads ? downloadManyJson(container, selectNames(submissionNames, candidateAssignmentIds))
       : !withAssignments ? Promise.resolve([])
@@ -356,18 +393,8 @@ async function computeTeacherAnalytics(container, { classId: requestedClassId = 
   ]);
 
   // Phase 21G.0 — teacher tenancy: only the teacher's own classes exist for these analytics (another teacher's class answers
-  // like a missing one).
-  const ownClassesRaw = classesRaw.filter(item => item?.classId && canAccessDocument(item, tenant));
-  if (requestedClassId && !ownClassesRaw.some(item => String(item.classId) === requestedClassId)) throw new AnalyticsScopeError(404, "الصف غير موجود.");
-  const classes = ownClassesRaw
-    .map(item => ({
-      classId: String(item.classId),
-      name: String(item.name || ""),
-      grade: String(item.grade || ""),
-      schoolYear: String(item.schoolYear || ""),
-      active: normalizeClassStatus(item) === "active"
-    }))
-    .sort((a, b) => a.name.localeCompare(b.name, "ar", { numeric: true }));
+  // like a missing one). One class scope per request: the global path decided it before its downloads, from the same documents.
+  const { classes, inScope } = earlyScope || analyticsClassScope(classesRaw, tenant, requestedClassId);
 
   const classMap = new Map(classes.map(item => [item.classId, item]));
   const students = usersRaw.filter(item => item?.role === "student");
@@ -381,8 +408,8 @@ async function computeTeacherAnalytics(container, { classId: requestedClassId = 
     ...sharedClassIds(item).map(classId => ({ ...item, classId, archived: false, shared: true }))
   ]);
   // Roadmap #34 (C1): the GLOBAL scope is current/operational — only canonical-active classes populate it. An explicit
-  // classId keeps the historical class-scoped behavior (an archived class requested on purpose is still served).
-  const activeClassIds = new Set(classes.filter(item => item.active).map(item => item.classId));
+  // classId keeps the historical class-scoped behavior (an archived class requested on purpose is still served). (`inScope`,
+  // from analyticsClassScope above.)
   // Phase 8A — the effective scope. GLOBAL: no class, no student → every canonical-active class. CLASS: one class (an
   // explicitly requested archived class stays a historical view, R34). STUDENT: exactly ONE student who must be a
   // current canonical member of the requested class. EVERY figure below derives from this one population.
@@ -394,7 +421,6 @@ async function computeTeacherAnalytics(container, { classId: requestedClassId = 
     targetStudent = activeStudents.find(item => String(item.userId || "") === requestedStudentId && String(item.classId || "") === requestedClassId) || null;
     if (!targetStudent) throw new AnalyticsScopeError(400, "الطالب المحدد لا ينتمي إلى الصف المحدد.");
   }
-  const inScope = classId => requestedClassId ? classId === requestedClassId : activeClassIds.has(classId);
   const scopedAssignments = scopedByDate.filter(item => inScope(String(item.classId || "")));
   // Phase 8E-3 (STUDENT): the scope is validated (a rejected student never widens to the class), so exactly one
   // canonical blob per scoped assignment is requested — bounded concurrency, missing = null = not submitted.
