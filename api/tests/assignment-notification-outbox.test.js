@@ -127,6 +127,18 @@ describe("assignment notification outbox — a stop at each step", () => {
     expect(outbox(ctx)).toEqual([]);
   });
 
+  it("a stop after the published-index pointer and before the outbox record leaves no record and no assignment; the retry creates and notifies once", async () => {
+    const ctx = world();
+    await createThatStops(ctx, ({ op, name }) => op === "upload" && name.startsWith("platform/assignment-index/classes/"));
+    expect(assignments(ctx)).toHaveLength(0);
+    expect(outbox(ctx)).toEqual([]);
+    const again = await create(ctx);
+    expect(again.status).toBe(200);
+    expect(assignments(ctx)).toHaveLength(1);
+    expect(events(ctx)).toHaveLength(1);
+    expect(outbox(ctx)).toEqual([]);
+  });
+
   it("the outbox record is written before the assignment: a stop between them leaves a record and no assignment, and the retry creates and notifies once", async () => {
     const ctx = world();
     await createThatStops(ctx, ({ op, name }) => op === "upload" && name.startsWith(OUT));
