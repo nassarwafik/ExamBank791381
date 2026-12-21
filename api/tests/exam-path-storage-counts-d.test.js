@@ -73,12 +73,17 @@ const COST = {
 const sum = (parts) => {
   const out = { lists: 0, downloads: { users: 0, classes: 0, assignments: 0, submissions: 0, feed: 0 }, uploads: { submissions: 0, locks: 0, feed: 0 } };
   for (const [cost, times] of parts) { out.lists += cost.lists * times; for (const k in out.downloads) out.downloads[k] += cost.downloads[k] * times; for (const k in out.uploads) out.uploads[k] += cost.uploads[k] * times; }
+  // every write of the step is one of the three prefixes above (no write anywhere else), and nothing is deleted
+  out.uploadsTotal = Object.values(out.uploads).reduce((x, y) => x + y, 0);
+  out.deletes = 0;
   return out;
 };
 const measured = rc => ({
   lists: rc.snapshot().lists,
   downloads: { users: rc.downloadsOf(UP), classes: rc.downloadsOf(CP), assignments: rc.downloadsOf(AP), submissions: rc.downloadsOf(SP), feed: rc.downloadsOf(FP) },
-  uploads: { submissions: rc.uploadsOf(SP), locks: rc.uploadsOf(LP), feed: rc.uploadsOf(FP) }
+  uploads: { submissions: rc.uploadsOf(SP), locks: rc.uploadsOf(LP), feed: rc.uploadsOf(FP) },
+  uploadsTotal: rc.snapshot().uploads,
+  deletes: rc.snapshot().deletes
 });
 
 async function classRun(students, others) {
@@ -115,7 +120,8 @@ async function classRun(students, others) {
     expect(r.jsonBody.result.finalized).toBe(s % 2 === 0);
   }), "submit").toEqual(sum([[COST.submitFinal, finals], [COST.submitReview, reviews]]));
 
-  // answer integrity: one attempt, number 1, the stored answers are exactly what was sent, nothing left open, nothing written elsewhere
+  // answer integrity: one attempt, number 1, the stored answers are exactly what was sent, nothing left open, no other exam document
+  // (writes outside the counted prefixes and deletes are refused by every phase above: uploadsTotal / deletes)
   ids.forEach((sid, s) => {
     const doc = ctx.getJson(SP + EXAM + "/" + sid + ".json");
     expect(doc.attempts.map(a => a.attemptNumber), sid).toEqual([1]);

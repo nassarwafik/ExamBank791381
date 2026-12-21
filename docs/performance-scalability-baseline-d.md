@@ -12,7 +12,8 @@ production, no Azure resource, no PR preview of this content, no load against an
   `57f7303e` as well. The count guard (below) runs on that head.
 - Teacher analytics is deliberately **not** re-measured here (see `read-cost-baseline-perf1.md`, Phase A section).
 - Guard: `api/tests/exam-path-storage-counts-d.test.js` pins the per-request storage counts of the student exam path for 1 and
-  10 concurrent students (and 10 with five other teachers' data). It is a **BASELINE** in the same sense as PERF-1: a phase that
+  10 concurrent students (and 10 with five other teachers' data): downloads and writes by prefix, the total number of writes (no
+  write outside the counted prefixes) and zero deletes, plus answer integrity. It is a **BASELINE** in the same sense as PERF-1: a phase that
   changes the cost of this path replaces those expectations together with its change and proof.
 
 ## Method
@@ -31,7 +32,7 @@ writes, 409 / 412 conflicts, bytes) are **deterministic** and are the primary ev
 repetitions and at every class size.
 
 **Data.** Teacher A: one class of N students, one published timed exam (60 minutes, one attempt, 20 questions: 10 multiple choice,
-5 short answer, 5 table fill; the assignment document is 14.4 kB of JSON as stored) and, for the teacher reads, 4 published
+5 short answer, 5 table fill; the assignment document is 14 305 bytes of JSON as stored) and, for the teacher reads, 4 published
 assignments with a finished submission of every student. Each **other** teacher has the same shape (N students, 4 assignments, all
 submitted; 10 students on the student-path runs). Even-numbered students submit an all-correct exam (auto-graded and finalized,
 so the medal path runs); odd-numbered students submit free text (held for the teacher's review).
@@ -54,16 +55,19 @@ recorded; medians with their range. They are not production latencies.
 1. *Latency.* The fixture answers in microseconds. A fixed delay before every storage call (5, 10 or 20 ms, plus 0–5 ms seeded
    jitter) gives operations the time to interleave as they would against Blob Storage.
 2. *Lease.* The fixture's lease **queues** waiters (FIFO). An Azure blob lease **refuses** a second holder at once
-   (409 `LeaseAlreadyPresent`); `withAssignmentLock` then retries with capped exponential backoff (8 attempts, 60 ms × 2^i + jitter,
-   about 7.6 s in total) and answers 503 «الواجب قيد عملية أخرى» when the budget runs out. The Azure-like model reproduces that
-   refusal; the FIFO model is the ideal queue for comparison. A student who gets a 503 is modelled as pressing again after 500 ms
+   (409 `LeaseAlreadyPresent`); `withAssignmentLock` then retries with exponential backoff, not capped (8 lease attempts, 7 sleeps
+   of 60 ms × 2^i plus 0–60 ms jitter: 7 620–8 040 ms of sleep, about 7.8–8.2 s with the lease calls), then throws its busy error.
+   `student-submission.js` turns that error into a 503 whose text is `CONFLICT_MESSAGE` (defined at its line 37):
+   «حدث تعارض مؤقت أثناء حفظ البيانات. حاول مرة أخرى.». The client shows the server's Arabic text as it is
+   (`src/userFacingErrors.ts`) and does not retry the start by itself. The Azure-like model reproduces the refusal; the FIFO model is
+   the ideal queue for comparison. A student who gets a 503 is modelled as pressing again after 500 ms
    (at most 5 times).
 
 ## 1. Student exam path: storage cost per request (deterministic)
 
 | Step | Downloads (of which 404) | Listings | Writes | Read per request | Written per request |
 |---|---|---|---|---|---|
-| Open: exam document before start (`GET student-assignment`) | 4 (1) | 0 | 0 | 14.4 kB | – |
+| Open: exam document before start (`GET student-assignment`) | 4 (1) | 0 | 0 | 14.4 kB (user + class + assignment; KiB) | – |
 | Open: state (`GET student-submission`) | 4 (1) | 0 | 0 | 14.4 kB | – |
 | `startAttempt` | 8 (2) | 0 | 2 | 28.7 kB | 0.5 kB |
 | Exam body after start (`GET student-assignment`) | 4 | 0 | 0 | 14.9 kB | – |
@@ -111,7 +115,9 @@ With 20 other teachers in storage (N = 1 / 10 / 50): same counts, flow 8 / 37 / 
 | 50 | 3 834 ms | 1 626 / 3 036 | 89 / 95 | 138 / 144 | 0 |
 
 Saves and submits of different students write different documents: their time does not move with N. Only `startAttempt`
-serializes, because a first start is state-creating and takes the per-assignment lock.
+serializes: **every** `startAttempt` takes the per-assignment lock (`needLock`, `student-submission.js` line 148), including an
+idempotent repeat on a live attempt, a second press after a 503 and a press after reloading the page (the idempotent answer is
+decided inside the lock, line 170).
 
 ### 2c. MODEL — Azure-like lease (refused while held), N students start at the same moment
 
@@ -128,12 +134,18 @@ serializes, because a first start is state-creating and takes the per-assignment
 | 20 ms | 50 | 8 095 / 8 203 | 71, 70, 67, 68, 69 | 36–39 of 50 | 4 | 0 / 0 |
 
 At 10 ms and N = 50 a start makes 6.1 lease attempts on average, 5.5 of them refused. A refused start waits the whole backoff
-budget (about 8 s, the p95 column) before its 503. **Correctness held in every run:** the 503 is retryable, `startAttempt` is
-idempotent, the timer starts only at the successful start, and every student ended with one attempt numbered 1 and the answers
-sent. The effect is the student's experience at the bell: in this model, between about one student in ten (25 students,
-5 ms) and three in four (50 students, 20 ms) wait about 8 s and receive «الواجب قيد عملية أخرى» at least once.
-This is a model, not a production measurement; the real share depends on the real per-call latency and on how simultaneous the
-starts are.
+budget (about 7.8–8.2 s, the p95 column) before its 503. **The wait reaches more students than the 503 count:** at 10 ms and
+N = 50 the median start takes about 7.9 s, and already at N = 10 the p95 is about 8 s with zero or one 503.
+**Correctness held in every run:** the 503 is retryable, `startAttempt` is idempotent, the timer starts only at the successful
+start, and every student ended with one attempt numbered 1 and the answers sent. The effect is the student's experience at the
+bell: in this model, between about one student in ten (25 students, 5 ms) and three in four (50 students, 20 ms) wait about 8 s
+and then read «حدث تعارض مؤقت أثناء حفظ البيانات. حاول مرة أخرى.», a message about saving data shown when starting the exam,
+at least once. Pressing «ابدأ» again is the only way on (no automatic retry), and that press takes the same lock.
+
+Starts that all land in the same instant are the worst case. **Reviewer-measured** (independent review, same harness and head,
+50 students, 10 ms, 3 runs each): presses spread at random over 2 s gave 9, 9 and 12 students with a 503; over 5 s, 7, 10 and 12.
+Even a realistic spread leaves about a fifth of the class waiting about 8 s for the error. This is a model, not a production
+measurement; the real share depends on the real per-call latency and on how simultaneous the starts are.
 
 ### 2d. One student, two tabs, the same attempt
 
@@ -153,6 +165,15 @@ No retry budget was exhausted.
 
 ## 3. Teacher class reads as the class and the platform grow
 
+**Assignment index state.** The fixture has no assignment-index control document, so the class-assignment index
+(12E-B, `read-cost-baseline-12e.md`) is in its default **migrating** state: `loadPublishedAssignmentsForClasses`
+(`api/src/lib/class-assignment-index.js`) scans every assignment of the platform for the roster and the assignments page. Every
+number in this section is of that state. When the owner activates the index (authoritative), only the class's indexed assignments
+are downloaded. **Reviewer-measured** with the index authoritative (50 students, each route primed once; 0 / 5 / 20 other
+teachers): roster cold 262 / 517 / 1 282, warm **11 for every O** (instead of 9 / 29 / 89); assignments progress 259 / 514 / 1 279
+(instead of 257 / 532 / 1 357); results 102 / 352 / 1 102, unchanged. Which state production is in is the owner's information;
+this phase does not know it.
+
 Cold = a new container object (empty ETag-verified document cache), warm = the next request on it. Before measuring, the roster
 was opened once: the first roster read after the seed reconciles the class's roster index (Roadmap #25) and writes the class
 document once; every row below is the steady state. Every count was identical in all 5 repetitions.
@@ -171,7 +192,8 @@ document once; every row below is the steady state. Every count was identical in
 
 Load average during the teacher batch: 0.07–0.27. Bodies were identical across 0 / 5 / 20 other teachers and cold / warm.
 
-**Measured formulas** (N = teacher A's class size, O = other teachers, each with N students and 4 assignments, as in this fixture):
+**Measured formulas** (N = teacher A's class size, O = other teachers, each with N students and 4 assignments, as in this fixture;
+index **migrating**: the `(5 + 4O)` assignment terms and the roster's warm `9 + 4O` hold only in that state):
 
 | Route | Cold downloads | Warm downloads | Whole prefixes read |
 |---|---|---|---|
@@ -180,14 +202,16 @@ Load average during the teacher batch: 0.07–0.27. Bodies were identical across
 | Assignments progress | N·(1 + O) users + 4N own submissions + (5 + 4O) assignments + (1 + O) classes + 1 | = cold (no document cache) | users, classes |
 
 So the term that dominates all three is **every student document on the platform**: the roster avoids re-downloading it when warm
-(ETag-verified cache), the results list and the assignments page download it again on **every** open. The roster also downloads
-every assignment document on every request, warm included.
+(ETag-verified cache), the results list and the assignments page download it again on **every** open, in either index state
+(the whole user prefix is read at `assignment-results.js` line 101 and `assignment-progress.js` line 42). In the migrating index
+state the roster also downloads every assignment document on every request, warm included.
 
 **MODEL — what these counts cost with storage latency.** With 10 ms per call (reads run 8 at a time, `READ_CONCURRENCY`), measured
 for N = 50 and 200 with O = 0 and 5: roster cold 452 / 797 / 1 415 / 2 743 ms, warm 99–145 ms; results 179 / 505 / 555 / 1 850 ms
-cold and warm; progress 206 / 560 / 576 / 1 905 ms cold and warm. The measured time is between about 0.75× and 1.4× of
-`downloads × 10 ms / 8`. Extrapolated by that rule (not measured): at N = 500 with 20 other teachers, about 14 s for every open of the results list
-and about 16 s for every open of the assignments page.
+cold and warm; progress 206 / 560 / 576 / 1 905 ms cold and warm. The measured time is between about 0.46× and 1.4× of
+`downloads × 10 ms / 8` (the assignments page is the low end: it reads its submission folders 8 at a time, each folder's
+documents 8 at a time). Extrapolated (not measured): at N = 500 with 20 other teachers, about 14 s for every open of the results
+list and about 14 s for every open of the assignments page (its 10 500 user documents alone are about 13 s).
 
 ## 4. Client bundle (from the existing bundle guard, budget unchanged)
 
@@ -215,7 +239,7 @@ budget decision for the owner (raise it, or move code out of the initial graph f
 
 - In-process, one Node event loop, no HTTP layer, no Functions host, no cold start, no network. Production runs several instances
   and real Blob latencies; the latency and lease figures are models, the counts are exact.
-- The synthetic exam has 20 simple questions (14.4 kB). Exams with large snapshots, images or coding questions make every step
+- The synthetic exam has 20 simple questions (assignment document 14 305 bytes). Exams with large snapshots, images or coding questions make every step
   that reads the assignment proportionally heavier; coding grading dispatch was not exercised (no coding question).
 - Other teachers are given as many students as teacher A in §3 (PERF-1 used 10); the formulas give any other mix.
 - Not measured: the student dashboard and teacher Today (12E-B, `read-cost-baseline-12e.md`), teacher analytics (PERF-1 / Phase A),
@@ -223,17 +247,21 @@ budget decision for the owner (raise it, or move code out of the initial graph f
 
 ## Findings and recommended follow-ups (each its own reviewed phase; ranked by expected impact)
 
-1. **Exam start at the bell (§2c).** All of a class's first starts take the same per-assignment lease; under an Azure-like lease the
-   backoff budget is exhausted for a large share of a 25–50 class, each such student waits about 8 s and gets a retryable 503.
-   Before any change: measure the real `startAttempt` latency and 503 rate in production telemetry
-   (`student.submission.failed` with `errorClass: "conflict"` already exists). Options for a design phase: a longer or adaptive
-   acquire budget, a client-side automatic retry of the idempotent start, or a first start that does not need the lock (the
-   archive/start race is already handled for classes by the write-then-re-check pattern of QA2-8). The lock's purpose (Roadmap #7)
-   must be preserved; this is an owner decision.
-2. **Results list and assignments page download every student on the platform on every open (§3).** Same fix family as PERF-1
+1. **Exam start at the bell (§2c).** Every start of a class's students (first starts, repeats and re-presses alike) takes the same
+   per-assignment lease. Under an Azure-like lease many starts wait about 8 s, and for a large share of a 25–50 class the backoff
+   budget runs out: the student gets a retryable 503 that reads «حدث تعارض مؤقت أثناء حفظ البيانات. حاول مرة أخرى.» — a message
+   about saving, shown while starting, with no automatic retry. Before any change: measure the real `startAttempt` latency and 503
+   rate in production telemetry (`student.submission.failed` with `errorClass: "conflict"` already exists). Options for a design
+   phase: a longer or adaptive acquire budget; a client-side automatic retry of the idempotent start; an idempotent repeat on a live
+   attempt answered without the lock; a first start that does not need the lock (the archive/start race is already handled for
+   classes by the write-then-re-check pattern of QA2-8); a start-specific message. The lock's purpose (Roadmap #7) must be
+   preserved; this is an owner decision.
+2. **Results list and assignments page download every student on the platform on every open (§3), in either index state.** Same fix family as PERF-1
    recommendation 2 (a membership-safe class roster read) and the document cache that the roster already uses (#969 did it for
    analytics).
-3. **Roster downloads every assignment on every request, warm included (§3, `9 + 4O`).**
+3. **In the migrating index state, the roster downloads every assignment on every request, warm included (§3, `9 + 4O`).**
+   Activating the index (an owner action, `read-cost-baseline-12e.md`) already makes that term constant (11 warm, reviewer-measured);
+   the recommendation applies only while the index is not authoritative.
 4. **Read amplification of saves (§1):** the assignment document is read twice per save; a smaller "status only" re-check would cut
    a save's reads by about half for large exams. The re-check itself is a safety rule and stays.
 5. Minor: `startAttempt` attempts to create the lock blob on every call (one refused write per start after the first).
