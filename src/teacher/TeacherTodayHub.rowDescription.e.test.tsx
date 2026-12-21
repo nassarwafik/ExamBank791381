@@ -22,14 +22,18 @@ const SUMMARY: TeacherToday = {
       { assignmentId: "P3", title: "Lab 2: show ip route", className: "صف 2", pendingReview: 2 }] },
     unreadMessages: { total: 0, capped: false }
   },
+  // Two recent rows of the same assignment title in two classes (row 0 is the other class), so a shared or misdirected id is seen.
   recent: [
+    { kind: "submitted", at: "2026-03-10T10:00:00.000Z", assignmentId: "P3", title: "Lab 2: show ip route", className: "صف 2", studentId: "s07", studentName: "طالب s07", percentage: 70 },
     { kind: "submitted", at: "2026-03-10T10:00:00.000Z", assignmentId: "P1", title: "Lab 2: show ip route", className: "صف 1", studentId: "s01", studentName: "طالب s01", percentage: 92 }],
   partial: []
 };
 const PE: ProjectEvaluationAttention = {
-  studentsWithUngradedStages: 1, totalUngradedStages: 2, attentionTotal: 1, capped: false,
-  projects: [{ projectCode: "899373", title: "AquaSense", studentsWithUngradedStages: 1, totalUngradedStages: 2 }],
-  attention: [{ studentId: "s9", displayName: "ليان", classId: "c1", className: "صف c1", projectCode: "899373", projectTitle: "AquaSense", gradedStages: 5, totalStages: 7, ungradedStages: 2, evaluationProgress: 71 }]
+  studentsWithUngradedStages: 2, totalUngradedStages: 6, attentionTotal: 2, capped: false,
+  projects: [{ projectCode: "899373", title: "AquaSense", studentsWithUngradedStages: 2, totalUngradedStages: 6 }],
+  // Two rows of the same project in two classes; row 0 is the other class, so a row described by row 0's text is seen.
+  attention: [{ studentId: "s8", displayName: "سامي", classId: "c2", className: "صف c2", projectCode: "899373", projectTitle: "AquaSense", gradedStages: 3, totalStages: 7, ungradedStages: 4, evaluationProgress: 43 },
+    { studentId: "s9", displayName: "ليان", classId: "c1", className: "صف c1", projectCode: "899373", projectTitle: "AquaSense", gradedStages: 5, totalStages: 7, ungradedStages: 2, evaluationProgress: 71 }]
 };
 let projectEvaluation: unknown = PE;
 beforeEach(() => {
@@ -84,7 +88,7 @@ describe("Phase E — a Today Hub row's visible details are its accessible descr
   });
 
   it("a project-review row is described by its ready stages and class", async () => {
-    projectEvaluation = { ...PE, review: { studentsAwaitingReview: 1, totalReadyStages: 2, attentionTotal: 1, capped: false, attention: [{ ...PE.attention[0], readyStages: 2 }] } };
+    projectEvaluation = { ...PE, review: { studentsAwaitingReview: 2, totalReadyStages: 3, attentionTotal: 2, capped: false, attention: [{ ...PE.attention[0], readyStages: 1 }, { ...PE.attention[1], readyStages: 2 }] } };
     await mount();
     screen.getByRole("button", { name: /^افتح مشروع AquaSense لمراجعة ليان/, description: /بانتظار المراجعة · .* · صف c1/ });
   });
