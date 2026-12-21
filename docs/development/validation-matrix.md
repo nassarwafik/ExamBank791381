@@ -402,3 +402,44 @@ it; `ciQualityGate` now also pins what the typecheck step is.
   default heap; `npm run typecheck` is the form that does not abort.
 - The amount of types was not reduced (no `skipLibCheck` change, no project split): that would be a different, larger change.
 - If the typecheck ever aborts at 4096 MB, that is a new finding (measure as above), not a reason to raise the number silently.
+
+## 11. `networkTopology2.20c` authoring — cold lazy modules inside a timed test (fixed at the root)
+
+**The failure.** The Quality Gate on `main` `a37fd35b` (run 50813622826, attempt 1) failed one test of 24,729:
+`src/questionTypes/networkTopology2.20c.test.tsx` › «adds every device kind and a cable…», `Test timed out in 5000ms` (5052 ms).
+The owner's re-run of the same commit passed (attempt 2, 1574 ms). The same test took 1170–1631 ms on four earlier Quality Gate
+runs. In an independent reviewer's local four-worker full run, both authoring tests of the file failed instead with «Unable to
+find role="dialog" and name "إضافة سؤال"», and passed when re-run alone.
+
+**Root cause.** The authoring path opens three lazy modules: the add-question palette (`src/questionTypes/QuestionTypePalette`),
+the smartSim editor (`editors/SmartSimEditor`) and the networkTopology@2 editor (`src/networkTopology2/Net2Editor`). The test
+runner transforms a lazily imported module graph on first use, inside whichever test reaches it first. Here that is the first
+authoring test: run alone, its dialog opens after 485 ms, against 124 ms in the second test. On a loaded runner the shared
+transformer is slow:
+- a late palette misses `findByRole`'s default 1 s wait (the local failure);
+- late editors push the test past its 5 s limit (the CI failure).
+
+Plain CPU contention alone did not reproduce it: with the file pinned to one core next to four busy loops, the test stayed at
+4.0–4.6 s.
+
+**Proof (forced delay).** A scratch copy of the test delays each of the three modules by `vi.mock(…, async o => { await delay;
+return o(); })`, as a slow transformer would:
+
+| Delay per module | Test file on `main` | Fixed test file |
+|---|---|---|
+| 0 | passes, 1.10 s | passes, 1.11 s |
+| 0.4 s | passes, 1.96 s | passes, 1.07 s |
+| 1.2 s | fails: «Unable to find role="dialog" … إضافة سؤال» | passes, 1.10 s |
+| 2 s, without the two editor preloads | — | fails: `Test timed out in 5000ms` (5086 ms) |
+
+Each preload is needed. Without the palette's at 1.2 s, the dialog failure returns. Without either editor's at 2 s, the test
+takes 3.1 s; without both, it times out.
+
+**The fix.** The test file only. The authoring `describe` loads the three modules once in `beforeAll`, as
+`composite.20d`, `functionGraphFailFirst.21a2` and `autosave.21f8` already do. Every test now waits for React, never for the
+transformer. The lazy boundaries still load through `React.lazy`. No assertion, wait or timeout changed. The application code is
+unchanged.
+
+**What is left.** With the preload, the first authoring test is still about 0.35 s slower than the second when run alone. That
+is the dialog's first execution (its 32 type cards rendered for the first time), not a transformation, and it scales with CPU like
+the rest of the test. The file is no longer timing-sensitive: a failure there is real (`AGENTS.md` §12).

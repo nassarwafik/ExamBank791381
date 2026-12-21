@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
+import { describe, it, expect, afterEach, beforeAll, beforeEach, vi } from "vitest";
 import { useEffect, useRef, useState } from "react";
 import { render, cleanup, fireEvent, screen, act, within } from "@testing-library/react";
 import fs from "node:fs";
@@ -143,6 +143,13 @@ describe("networkTopology@2 — student workspace (immutable topology, device su
 });
 
 describe("networkTopology@2 — authoring (teacher is the only topology authority)", () => {
+  // The add-question palette, the smartSim editor and the networkTopology@2 editor are LAZY. The test runner transforms a lazily imported
+  // module graph on first use, inside whichever test reaches it first: here the first authoring test, which paid it (about a third of its time
+  // when run alone) next to its own work. On a loaded runner the transformer is shared and slow, so that test timed out once at 5 s on main
+  // a37fd35b (1.2–1.6 s on every other run) and the palette's dialog missed findByRole's wait in a local four-worker run — not a behavioural
+  // cause. Loading the three modules once up front leaves every test waiting for React, never for the transformer; the lazy boundaries
+  // themselves still load through React.lazy, and every assertion and wait is unchanged.
+  beforeAll(async () => { await Promise.all([import("./QuestionTypePalette"), import("./editors/SmartSimEditor"), import("../networkTopology2/Net2Editor")]); });
   const addSmartSimV2 = async () => {
     let hist!: Hist;
     render(<Host initial={baseExam([newQuestion("multipleChoice", { examQuestionId: "q1", text: "س" })])} onHistory={h => { hist = h; }} />); await tick(30);
