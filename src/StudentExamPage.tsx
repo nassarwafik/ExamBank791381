@@ -264,8 +264,12 @@ export default function StudentExamPage({token,assignment,studentName,className,
   return j.assignment.exam;
  }
  async function saveDraftSnapshot(snapshot:Answers,myRevision:number,attemptCtx:AttemptCtx,epoch:number){
+  // B1 — duplicate-send guard: the server already confirmed this revision (or a newer one) of this context and the report the page
+  // holds, so the same answers are never sent twice (a reconnect recovery and an edit's debounce queued for the same revision).
+  const confirmed=()=>myRevision<=savedRevision.current&&failureSyncRef.current===reportKey(failureReportRef.current);
   if(myRevision<latestTargetRevision.current)return;
   if(epoch!==saveEpoch.current)return; // an authoritative hydration replaced the context before we started
+  if(confirmed())return;
   // Offline before we even start: don't fire a doomed request; leave the revision dirty for reconnect (#7).
   if(!onlineRef.current){if(mountedRef.current){setSaving(false);setRetrying(false)}return}
   if(mountedRef.current)setSaveError(false);
@@ -277,6 +281,7 @@ export default function StudentExamPage({token,assignment,studentName,className,
     if(myRevision<latestTargetRevision.current)return;
     if(epoch!==saveEpoch.current)return; // authoritative hydration replaced the context → drop silently
     if(!onlineRef.current){if(mountedRef.current){setSaving(false);setRetrying(false)}return}
+    if(confirmed())return;
     if(mountedRef.current){setSaving(true);setRetrying(false)} // B1: SAVING = a request is actually in flight
     try{
      const sentKey=reportKey(failureReportRef.current);
@@ -449,12 +454,22 @@ export default function StudentExamPage({token,assignment,studentName,className,
  const codingPoll=useCodingGradingPoll(shouldPollCodingGrading(codingStatus)&&!starting,result?result.attemptNumber+"|"+result.submittedAt:"",pollCodingGrading);
  // Reconnect recovery (#8): server authority FIRST (resync — which also finalizes an expired attempt and
  // adopts a changed one), THEN save the latest dirty snapshot ONLY if the server still reports the SAME
- // attempt writable. A failed resync does nothing (never save/finalize on stale state).
+ // attempt writable. A failed resync never saves or finalizes on stale state.
+ // B1 — a failed check with unsaved answers shows the save error and its «إعادة محاولة الحفظ» (manualSave runs this again); before,
+ // the page stayed on «تغييرات غير محفوظة» with no retry and nothing scheduled. Each recovery takes a ticket: only the LATEST one
+ // decides (a superseded check's late failure or success is dropped), and only for the save context it started in (saveEpoch).
+ // A check overtaken by a newer applied read ("skipped") decides on that newer authoritative state instead of giving up.
+ const recoverSeq=useRef(0);
  const recoverAndSave=useCallback(async()=>{
   if(!mountedRef.current||submittingRef.current)return;
-  const st=await resync();
-  if(!st)return;                                   // resync failed → never act on stale state
-  if(revision.current<=savedRevision.current&&failureSyncRef.current===reportKey(failureReportRef.current))return; // nothing unsaved (answers or report)
+  const mine=++recoverSeq.current,epoch=saveEpoch.current;
+  const read=await readAndAdopt();
+  if(!mountedRef.current||submittingRef.current||finalizingRef.current||mine!==recoverSeq.current)return;   // a newer recovery decides
+  const unsaved=()=>revision.current>savedRevision.current||failureSyncRef.current!==reportKey(failureReportRef.current);
+  if(read==="failed"){if(epoch===saveEpoch.current&&onlineRef.current&&unsaved())setSaveError(true);return}
+  const st=read==="skipped"?stateRef.current:read.st;
+  if(!st)return;
+  if(!unsaved())return; // nothing unsaved (answers or report)
   const rs=!!st.timed||Number(st.attemptModelVersion||0)>=2||!!st.requiresStart;
   // MODERN: only save when the SAME live attempt is still writable (identity match). LEGACY: activeAttempt may
   // be null (server creates it lazily on the first saveDraft), so gate on canWrite + the SAME generation
@@ -466,10 +481,12 @@ export default function StudentExamPage({token,assignment,studentName,className,
    const myRevision=revision.current,snapshot=answersRef.current,ctx=attemptId(st),epoch=saveEpoch.current;
    saveQueue.current=saveQueue.current.catch(()=>{}).then(()=>saveDraftSnapshot(snapshot,myRevision,ctx,epoch));
   }
- },[resync]);
+ },[readAndAdopt]);
  useEffect(()=>{
   // Update the ref synchronously (event handlers/submit read it immediately, before the state re-render commits).
-  const handleOnline=()=>{onlineRef.current=true;finalizeRetryAt.current=0;finalizeFailures.current=0;if(mountedRef.current)setOnline(true);void recoverAndSave()};
+  // B1 — an autosave debounce scheduled while offline is cancelled on reconnect: the recovery above saves the LATEST answers once the
+  // server confirmed the attempt, so the snapshot composed offline is never written unchecked (nor a second time).
+  const handleOnline=()=>{if(!onlineRef.current&&timer.current){window.clearTimeout(timer.current);timer.current=null}onlineRef.current=true;finalizeRetryAt.current=0;finalizeFailures.current=0;if(mountedRef.current)setOnline(true);void recoverAndSave()};
   const handleOffline=()=>{onlineRef.current=false;if(mountedRef.current)setOnline(false)};
   window.addEventListener("online",handleOnline);
   window.addEventListener("offline",handleOffline);
