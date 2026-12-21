@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
-import { render, cleanup, fireEvent, waitFor } from "@testing-library/react";
+import { render, cleanup, fireEvent, waitFor, act } from "@testing-library/react";
 import StudentExamPage from "./StudentExamPage";
 
 // B1 — recovering unsaved exam answers when the connection returns. The reconnect recovery reads the AUTHORITATIVE state first and
@@ -50,10 +50,10 @@ const outage = () => new TypeError("synthetic outage");
 // The simulated server: one draft with a revision; reads and writes are scripted per call.
 let server: Record<string, unknown>;
 let reads: Array<"ok" | "fail" | Deferred> = [], readCount = 0, saves: Array<Record<string, unknown>> = [], log: string[] = [];
-let writes: Array<"ok" | "fail"> = [], finalized: Record<string, unknown> | null = null;
+let writes: Array<"ok" | "fail"> = [], finalized: Record<string, unknown> | null = null, finalizeGate: Deferred | null = null;
 const serverRead = () => response(200, { ok: true, state: server });
 function installFetch() {
-  reads = []; readCount = 0; saves = []; log = []; writes = []; finalized = null;
+  reads = []; readCount = 0; saves = []; log = []; writes = []; finalized = null; finalizeGate = null;
   (globalThis as { fetch?: unknown }).fetch = vi.fn((url: string, init?: RequestInit) => {
     const method = (init && init.method) || "GET";
     if (!url.includes("/api/student-submission/")) return Promise.resolve(response(404, { ok: false, error: "nf" }));
@@ -70,7 +70,8 @@ function installFetch() {
       log.push("finalize"); finalized = server.draftAnswers as Record<string, unknown>;
       const result = { attemptNumber: 1, submittedAt: SERVER_NOW, score: 0, totalMarks: 10, percentage: 0, manualReviewMarks: 10, finalized: false, timedOut: true };
       server = { ...server, activeAttempt: null, canWrite: false, attemptsUsed: 1, draftAnswers: {}, latestResult: result, attempts: [result] };
-      return Promise.resolve(response(200, { ok: true, result, state: server }));
+      const answer = response(200, { ok: true, result, state: server });
+      return finalizeGate ? finalizeGate.promise.then(() => answer) : Promise.resolve(answer);   // a test may hold the finalize
     }
     if (b.action !== "saveDraft") return Promise.resolve(response(400, { ok: false, error: "unexpected" }));
     if (writes.shift() === "fail") { log.push("save-fail"); return Promise.reject(outage()); }
@@ -229,6 +230,41 @@ describe("B1 — a failed check without anything to recover", () => {
     expect(page.seen.retryButton).toBe(false);                          // no error from the old check, at any moment
     expect(page.showed("تعذر")).toBe(false);
   });
+});
+
+// Review fix 1 (found by repetition of the test above: about 1 run in 60 stayed on «تغييرات غير محفوظة» after a successful check) —
+// the online flag the save path reads (onlineRef) was ALSO written by an effect from the rendered `online` state. When the connection
+// returned right after the offline state was rendered, that render's effect ran after the "online" event and set the flag back to
+// offline; a save started in that window returned as if offline — no write, no retry. Here the window is hit on purpose: the
+// "online" event is sent the moment the offline label is committed (a MutationObserver callback, before that render's effects), and
+// the check is answered only after React's next task.
+describe("B1 review fix — the online flag is never overwritten by an older render", () => {
+  for (const mode of MODES) {
+    it(mode + ": reconnect the moment the offline state is shown: the successful check saves the answer", async () => {
+      server = stateFor(mode);
+      const r = await ready(mode);
+      await typeOffline(r, "نافذة");
+      const first = deferred(), second = deferred();
+      reads.push(first, second);
+      goOnline();                                                       // check A, held
+      await waitFor(() => expect(saveLabel(r)).toContain("تغييرات غير محفوظة"));
+      await act(async () => {});                                        // the online render's effects have run
+      let reconnected = false;
+      const mo = new MutationObserver(() => {
+        if (reconnected || !saveLabel(r).includes("غير متصل")) return;
+        reconnected = true;
+        goOnline();                                                     // check B, before the offline render's effects
+        setImmediate(() => second.resolve(serverRead()));               // answered after React's next task
+      });
+      mo.observe(r.container, { subtree: true, childList: true, characterData: true });
+      goOffline();
+      first.reject(outage());
+      await waitFor(() => expect(reconnected).toBe(true));
+      mo.disconnect();
+      await waitFor(() => expect(saveLabel(r)).toContain("تم الحفظ"), { timeout: 3000 });
+      expect(savedValues()).toEqual(["نافذة"]);
+    });
+  }
 });
 
 describe("B1 — a reconnect before the autosave debounce", () => {
@@ -399,6 +435,8 @@ describe("B1 review fix — the reconnect check is retried automatically", () =>
     expect(log.slice(1)).toEqual(["get", "get", "save-fail", "save:" + JSON.stringify({ q1: { kind: "text", value: "متذبذب" } })]);
     expect((server.draftAnswers as Record<string, { value: string }>).q1.value).toBe("متذبذب");
     expect(retryButton(r)).toBeNull();
+    fireEvent.change(area(r), { target: { value: "بعدها" } });        // the check's retrying state ended with it:
+    expect(saveLabel(r)).toContain("تغييرات غير محفوظة");             // a new edit is plain pending, not «تتم إعادة المحاولة»
   });
 
   it("the check keeps failing: «تعذر الحفظ — تتم إعادة المحاولة...» while it is retried 3 times (1 s, 2 s, 4 s); only then the error and its button", async () => {
@@ -424,6 +462,50 @@ describe("B1 review fix — the reconnect check is retried automatically", () =>
     fireEvent.click(retryButton(r)!);
     await waitFor(() => expect(saveLabel(r)).toContain("تم الحفظ"));
     expect(savedValues()).toEqual(["مستمر"]);
+  });
+
+  it("a superseded recovery's pending retry stops, and never clears the newer recovery's «تتم إعادة المحاولة»", async () => {
+    useClock();
+    server = stateFor("untimed");
+    const r = await ready("untimed");
+    await typeOffline(r, "متتابع", false);
+    reads.push("fail", "fail");                                        // check A fails, then check B fails; B's retry succeeds
+    goOnline();                                                         // check A (read 2): fails, its retry waits 1 s
+    await waitFor(() => expect(saveLabel(r)).toContain("تتم إعادة المحاولة"));
+    await vi.advanceTimersByTimeAsync(500);
+    goOffline(); goOnline();                                            // the connection flaps: check B (read 3) fails, waits 1 s
+    await waitFor(() => expect(readCount).toBe(3));
+    await vi.advanceTimersByTimeAsync(600);                             // A's back-off ended (B's has not)
+    expect(readCount).toBe(3);                                          // A, superseded, did not read again
+    expect(saveLabel(r)).toContain("تتم إعادة المحاولة");             // nor cleared B's retrying state
+    expect(saves.length).toBe(0);
+    await vi.advanceTimersByTimeAsync(500);                             // B's retry (read 4) succeeds and saves once
+    await waitFor(() => expect(saveLabel(r)).toContain("تم الحفظ"));
+    expect(readCount).toBe(4);
+    expect(savedValues()).toEqual(["متتابع"]);
+  });
+
+  it("timed: the deadline passes while the check waits for its retry: the retry stops during the time-up finalize (no read while it runs)", async () => {
+    useClock();
+    const ends = new Date(Date.parse(SERVER_NOW) + 1500).toISOString();
+    server = { ...stateFor("timed"), activeAttempt: { attemptNumber: 1, startedAt: START, endsAt: ends, status: "started", attemptEpoch: 1 }, effectiveAttemptEndsAt: ends };
+    const r = await ready("timed");
+    finalizeGate = deferred();                                          // the finalize request is held until released below
+    await typeOffline(r, "متأخر جدًا", false);
+    reads.push("fail", "fail", "fail", "fail");
+    goOnline();                                                         // the check fails; retries at 1 s and 3 s
+    await waitFor(() => expect(readCount).toBe(2));
+    await vi.advanceTimersByTimeAsync(1100);                            // the first retry (read 3) fails too
+    await waitFor(() => expect(readCount).toBe(3));
+    await vi.advanceTimersByTimeAsync(1000);                            // past the deadline: the time-up finalize starts and is held
+    await waitFor(() => expect(log).toContain("finalize"));
+    const readsAtFinalize = readCount;
+    await vi.advanceTimersByTimeAsync(3000);                            // the check's second retry was due meanwhile
+    expect(readCount).toBe(readsAtFinalize);                            // it did not run while the attempt was being finalized
+    expect(saves.length).toBe(0);                                       // and nothing was written after the deadline
+    finalizeGate.resolve(response(200, {}));
+    await waitFor(() => expect(r.container.querySelector("textarea")).toBeNull());
+    expect(readCount).toBe(readsAtFinalize);
   });
 
   it("no automatic retry continues after the connection drops again, nor after another attempt was adopted", async () => {

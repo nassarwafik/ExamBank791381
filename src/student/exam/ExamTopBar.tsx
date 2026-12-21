@@ -1,3 +1,4 @@
+import "./topbar-save.css";
 import IconButton from "../../ui/IconButton";
 import { IconChevronBack, IconHistory, IconRefresh, IconWarning } from "../../icons";
 import { formatCountdown } from "../../examTimer";

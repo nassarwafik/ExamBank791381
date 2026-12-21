@@ -351,7 +351,10 @@ export default function StudentExamPage({token,assignment,studentName,className,
   return true;
  }
  // Keep refs current for use inside window event handlers / async loops without re-subscribing.
- useEffect(()=>{onlineRef.current=online},[online]);
+ // B1 review fix — onlineRef is written ONLY by the online / offline handlers (synchronously, the latest event wins). It was also copied
+ // from the rendered `online` state by an effect: when the connection returned right after the offline state rendered, that render's
+ // effect ran after the "online" event and set the ref back to offline, and a save started then returned as if offline (no write,
+ // no retry). The handlers are the only places `online` changes, so the copy added nothing but that stale write.
  useEffect(()=>{stateRef.current=state},[state]);
  useEffect(()=>{answersRef.current=answers},[answers]);
  useEffect(()=>{let cancelled=false;(async()=>{setLoading(true);try{const r=await api<{state:State}>();if(cancelled)return;const st=r.state;const journal=readJournal<Answer>(journalKeyRef.current.studentId,journalKeyRef.current.assignmentId);applyServerAttemptState(st);anchorClock(st);
