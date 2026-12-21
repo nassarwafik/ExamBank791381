@@ -84,23 +84,35 @@ describe("question import — the real panel's note against the student card on 
   });
 });
 
-// RF5-963-1 — the conversion keeps promptText(text) as the question's text; indented rows, or a table on the first line, stay in it in
-// whole or in part. The preview must decide on THAT text: the "fields" note only when no row stays, else the kept text itself and a
-// warning. Each case is checked against the real student card on the real toExamQuestion, LF and CRLF, for the three converting types.
-describe("RF5-963-1 — the import preview decides on the text the conversion keeps", () => {
+// RF5-963-1, RF6-963-1, RF6-963-2 — the conversion keeps promptText(text) as the question's text; indented rows, or a table on the first
+// line, stay in it in whole or in part. The preview must decide on THAT text, by complete rows (a line that starts AND ends with "|", as
+// parseTable reads rows — never a bare "|": a Cisco filter or a logical OR is not a row): the "fields" note with the original table when
+// no row stays; else the kept text itself, a warning, and the lines the student loses in a note of their own. Each layout's outcome is
+// fixed by hand, then checked against the real student card on the real toExamQuestion, LF and CRLF, for the three converting types.
+describe("RF5-963-1 / RF6-963 — the import preview decides on the text the conversion keeps", () => {
   const WARNING = "تنبيه: يبقى الجدول أو جزء منه في نص السؤال بعد تحويله إلى حقول، فيراه الطالب كما يظهر هنا إضافةً إلى حقول الإجابة.";
-  const LAYOUTS: Record<string, string[]> = {
-    plain: ["اقرأ الجدول", "| جهاز | منفذ |", "| R77 | G0/1 |"],
-    spaces: ["اقرأ الجدول", "  | جهاز | منفذ |", "  | R77 | G0/1 |"],
-    tab: ["اقرأ الجدول", "\t| جهاز | منفذ |", "\t| R77 | G0/1 |"],
-    "mixed: indented header, plain row": ["اقرأ الجدول", "  | جهاز | منفذ |", "| R77 | G0/1 |"],
-    "mixed: plain header, indented row": ["اقرأ الجدول", "| جهاز | منفذ |", "  | R77 | G0/1 |"],
-    "a plain row after indented rows": ["اقرأ الجدول", "  | جهاز | منفذ |", "  | R77 | G0/1 |", "| R78 | G0/2 |"],
-    "table on the first line": ["| جهاز | منفذ |", "| R77 | G0/1 |", "اكتب المنفذ"],
-  };
-  const cases = Object.entries(LAYOUTS).flatMap(([layout, lines]) => ["\n", "\r\n"].flatMap(eol =>
-    (["wordBank", "matching", "ordering"] as const).map(type => ({ layout, eol, type, text: lines.join(eol) }))));
-  it("the note, the warning and the drawn text match the student card in every layout", async () => {
+  const DROPPED = "لا يصل هذا إلى الطالب: يُحذف من نص السؤال عند تحويل الجدول إلى حقول";
+  const H = "| جهاز | منفذ |", R = "| R77 | G0/1 |";
+  // keeps: a complete row stays in the student's text; dropped: the lines the student loses (none when absent)
+  const LAYOUTS: Array<{ name: string; lines: string[]; keeps: boolean; dropped?: string[] }> = [
+    { name: "plain", lines: ["اقرأ الجدول", H, R], keeps: false },
+    { name: "spaces", lines: ["اقرأ الجدول", "  " + H, "  " + R], keeps: true },
+    { name: "tab", lines: ["اقرأ الجدول", "\t" + H, "\t" + R], keeps: true },
+    { name: "non-breaking spaces", lines: ["اقرأ الجدول", "\u00a0\u00a0" + H, "\u00a0\u00a0" + R], keeps: true },
+    { name: "mixed: indented header (a lone kept header), plain row", lines: ["اقرأ الجدول", "  " + H, R], keeps: true },
+    { name: "mixed: plain header, indented row", lines: ["اقرأ الجدول", H, "  " + R], keeps: false },
+    { name: "a plain row after indented rows", lines: ["اقرأ الجدول", "  " + H, "  " + R, "| R78 | G0/2 |"], keeps: true },
+    { name: "table on the first line", lines: [H, R, "اكتب المنفذ"], keeps: true, dropped: ["اكتب المنفذ"] },
+    { name: "RF6-963-1: indented rows, a plain row, a filter and a question", lines: ["اقرأ الجدول", "  " + H, "  " + R, "| R78 | G0/2 |", "| include up", "ما المنافذ المعروضة؟"], keeps: true, dropped: ["| include up", "ما المنافذ المعروضة؟"] },
+    { name: "RF6-963-2: an indented Cisco filter before the table", lines: ["show ip interface brief", "  | include up", H, R], keeps: false },
+    { name: "RF6-963-2: an indented logical OR before the table", lines: ["if (vlan == 10", "  || vlan == 20)", H, R], keeps: false },
+    { name: "RF6-963-2: a filter on the first line", lines: ["| include up", H, R], keeps: false },
+  ];
+  const cases = LAYOUTS.flatMap(layout => ["\n", "\r\n"].flatMap(eol =>
+    (["wordBank", "matching", "ordering"] as const).map(type => ({ ...layout, eol, type, text: layout.lines.join(eol) }))));
+  const isRow = (line: string) => { const row = line.trim(); return row.startsWith("|") && row.endsWith("|"); };
+  const tableOf = (t: Element) => ({ headers: [...t.querySelectorAll("thead th")].map(c => c.textContent), firstColumn: [...t.querySelectorAll("tbody tr")].map(r => r.firstElementChild?.textContent) });
+  it("the notes, the warning, the drawn text and the lost lines match the student card in every layout", async () => {
     const pool: ImportedQuestion[] = cases.map((c, i) => ({
       importedQuestionId: "r" + i, importJobId: "job", sourceFileName: "rf5-" + i + ".pdf", pageNumbers: [], questionNumberGuess: "", topic: null,
       difficulty: null, presentationType: c.type, confidence: 1, text: c.text, options: [], hasVisibleAnswer: false, answerText: "", requiresManualReview: false,
@@ -112,39 +124,46 @@ describe("RF5-963-1 — the import preview decides on the text the conversion ke
     await screen.findAllByText("rf5-0.pdf");
     const items = [...container.querySelectorAll(".import-question-item")];
     expect(items).toHaveLength(cases.length);
-    const teacher = items.map(item => ({
-      notes: [...item.querySelectorAll('[role="note"] strong')].map(s => s.textContent),
-      warned: [...item.querySelectorAll("p")].some(p => p.textContent === WARNING),
-      // a table drawn as the student's (outside any note), and every paragraph's text
-      table: [...item.querySelectorAll("table")].filter(t => !t.closest('[role="note"]')).map(t => ({
-        headers: [...t.querySelectorAll("thead th")].map(c => c.textContent), firstColumn: [...t.querySelectorAll("tbody tr")].map(r => r.firstElementChild?.textContent) })),
-      paragraphs: [...item.querySelectorAll("p")].map(p => p.textContent),
-    }));
+    const teacher = items.map(item => {
+      const notes = [...item.querySelectorAll('[role="note"]')];
+      return {
+        notes: notes.map(n => n.querySelector("strong")?.textContent),
+        warned: [...item.querySelectorAll("p")].some(p => p.textContent === WARNING),
+        // a table drawn as the student's (outside any note), the table inside the "fields" note, every paragraph's text
+        table: [...item.querySelectorAll("table")].filter(t => !t.closest('[role="note"]')).map(tableOf),
+        noteTable: notes.flatMap(n => [...n.querySelectorAll("table")]).map(tableOf),
+        paragraphs: [...item.querySelectorAll("p")].map(p => p.textContent),
+        dropped: notes.filter(n => n.querySelector("strong")?.textContent === DROPPED).map(n => n.querySelector("p")?.textContent),
+      };
+    });
     cleanup();
     cases.forEach((c, i) => {
-      const label = c.layout + " / " + JSON.stringify(c.eol) + " / " + c.type;
+      const label = c.name + " / " + JSON.stringify(c.eol) + " / " + c.type;
       const q = toExamQuestion(pool[i], i, 1) as unknown as Record<string, unknown>;
       expect((q.fields as unknown[]).length, label).toBeGreaterThan(0); // the conversion happened in every case
       const { container: card } = render(<StudentQuestionCard q={{ examQuestionId: "q1", marks: 1, ...q } as never} index={0} id="q1" answer={undefined}
         onChoice={() => {}} onSeq={() => {}} onTable={() => {}} onText={() => {}} onField={() => {}} />);
       const cardText = card.querySelector(".iex-qtext")?.textContent ?? "";
-      const cardTable = [...card.querySelectorAll(".iex-table-wrap table")].map(t => ({
-        headers: [...t.querySelectorAll("thead th")].map(c => c.textContent), firstColumn: [...t.querySelectorAll("tbody tr")].map(r => r.firstElementChild?.textContent) }));
+      const cardTable = [...card.querySelectorAll(".iex-table-wrap table")].map(tableOf);
       cleanup();
-      const studentSeesRows = cardText.includes("|") || cardTable.length > 0;
-      // the expected outcome, fixed by hand: rows become fields alone only when the first row is unindented and below the prose
-      // (promptText cuts there and drops every line after it, the indented ones included)
-      expect(studentSeesRows, label).toBe(!["plain", "mixed: plain header, indented row"].includes(c.layout));
-      if (studentSeesRows) {
-        expect(teacher[i].notes, label).toEqual([]);
+      // the student sees a row when the card draws a table or prints a complete row line — a bare "|" (a filter, an OR) is not a row
+      expect(cardTable.length > 0 || cardText.split(/\r?\n/).some(isRow), label).toBe(c.keeps);
+      // the teacher's visible paragraph is exactly the student's prompt
+      expect(teacher[i].paragraphs, label).toContain(cardText);
+      if (c.keeps) {
         expect(teacher[i].warned, label).toBe(true);
-        expect(teacher[i].paragraphs, label).toContain(cardText);
-        // the same table the card draws (its headers and its row labels), drawn as visible — or none when the card draws none
-        expect(teacher[i].table, label).toEqual(cardTable);
+        expect(teacher[i].table, label).toEqual(cardTable); // the same table the card draws, or none
+        expect(teacher[i].notes, label).toEqual(c.dropped ? [DROPPED] : []);
+        if (c.dropped) {
+          expect(teacher[i].dropped, label).toEqual([c.dropped.join(c.eol)]); // shown once, in its own note
+          for (const line of c.dropped) expect(cardText, label).not.toContain(line); // and the student never gets it
+        }
       } else {
-        expect(teacher[i].notes, label).toEqual([NOTES.fields]);
         expect(teacher[i].warned, label).toBe(false);
         expect(teacher[i].table, label).toEqual([]);
+        expect(teacher[i].notes, label).toEqual([NOTES.fields]);
+        expect(teacher[i].noteTable, label).toEqual([{ headers: ["جهاز", "منفذ"], firstColumn: ["R77"] }]); // the original table, in the note
+        expect(cardTable, label).toEqual([]);
       }
     });
   });

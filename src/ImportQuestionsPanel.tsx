@@ -179,20 +179,36 @@ function importTableBecomesFields(question: Pick<ImportedQuestion, "presentation
   return (t === "wordBank" || t === "matching" || t === "ordering") && convertTableRowsToWordBankFields(question.text) !== null;
 }
 
-// What the read-only preview shows (RF4-963-1, RF5-963-1). The conversion keeps promptText(text) as the question's text, and promptText
-// cuts only at a line break followed directly by "|": indented rows, or a table on the first line, stay in that text in whole or in part,
-// and the student card draws or prints them next to the new answer fields. So the decision is made on the text the conversion really
-// keeps: when no line of it starts with "|" (after trimming, as parseTable reads rows) the table became fields only, and the preview
-// shows the original rows in a note saying so; otherwise the preview shows that kept text itself, as the student will get it, with a
-// warning. toExamQuestion's output is unchanged.
-function importPreviewText(question: Pick<ImportedQuestion, "presentationType" | "text">): { text: string; becomesFields: boolean; rowsKept: boolean } {
+// A line the shared table parser reads as a row (legacyTableSemantics.parseTable): after trimming it starts AND ends with "|". A Cisco
+// filter ("| include up") or a logical OR ("|| vlan == 20)") starts with "|" but is not a row (RF6-963-2).
+function isTableRowLine(line: string): boolean {
+  const row = line.trim();
+  return row.startsWith("|") && row.endsWith("|");
+}
+
+// What the read-only preview shows (RF4-963-1, RF5-963-1, RF6-963-1). The conversion keeps promptText(text) as the question's text, and
+// promptText cuts only at a line break followed directly by "|": indented rows, or a table on the first line, stay in that text in whole
+// or in part, and the student card draws or prints them next to the new answer fields. So the decision is made on the text the
+// conversion really keeps:
+// - no table row stays in it: the table became fields only; the preview shows the original text, whose rows QuestionTextBlock puts in a
+//   note saying so (and the continuation after them in its own note, as before);
+// - a row stays (even a lone header): the preview shows that kept text itself, as the student gets it, with a warning — and the lines
+//   after the cut that are not rows (instructions, a filter, a question) in a note of their own: the student never gets them, and the
+//   rows there became fields.
+// toExamQuestion's output is unchanged.
+function importPreviewText(question: Pick<ImportedQuestion, "presentationType" | "text">): { text: string; becomesFields: boolean; rowsKept: boolean; dropped: string } {
   const converted = importTableBecomesFields(question) ? convertTableRowsToWordBankFields(question.text) : null;
-  if (converted && converted.prose.split(/\r?\n/).some(line => line.trim().startsWith("|"))) {
-    return { text: converted.prose, becomesFields: false, rowsKept: true };
+  if (converted && converted.prose.split(/\r?\n/).some(isTableRowLine)) {
+    const cut = question.text.indexOf("\n|");
+    const eol = question.text.includes("\r\n") ? "\r\n" : "\n";
+    const dropped = cut < 0 ? "" : question.text.slice(cut + 1).split(/\r?\n/).filter(line => !isTableRowLine(line)).join(eol).trim();
+    return { text: converted.prose, becomesFields: false, rowsKept: true, dropped };
   }
-  return { text: question.text, becomesFields: converted !== null, rowsKept: false };
+  return { text: question.text, becomesFields: converted !== null, rowsKept: false, dropped: "" };
 }
 const ROWS_KEPT_WARNING = "تنبيه: يبقى الجدول أو جزء منه في نص السؤال بعد تحويله إلى حقول، فيراه الطالب كما يظهر هنا إضافةً إلى حقول الإجابة.";
+const DROPPED_NOTE = "لا يصل هذا إلى الطالب: يُحذف من نص السؤال عند تحويل الجدول إلى حقول";
+const droppedNoteStyle = { whiteSpace: "pre-wrap", overflowWrap: "anywhere", borderInlineStart: "3px solid currentColor", paddingInlineStart: "0.75em" } as const;
 
 export function toExamQuestion(question: ImportedQuestion, index: number, marks: number): ExamQuestion {
   const imageAssets = question.images.map(image => ({
@@ -985,6 +1001,12 @@ export default function ImportQuestionsPanel({
                       <>
                         {preview.rowsKept && <p className="platform-error">{ROWS_KEPT_WARNING}</p>}
                         <QuestionTextBlock text={preview.text} question={{ type: defaultPresentationType(question), structuredTable: false, becomesFields: preview.becomesFields }} />
+                        {preview.dropped && (
+                          <div role="note" style={droppedNoteStyle}>
+                            <strong>{DROPPED_NOTE}</strong>
+                            <p style={{ unicodeBidi: "plaintext" }}>{preview.dropped}</p>
+                          </div>
+                        )}
                       </>
                     );
                   })()}
