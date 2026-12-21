@@ -126,6 +126,10 @@ describe("RF5-963-1 / RF6-963 — the import preview decides on the text the con
     expect(items).toHaveLength(cases.length);
     const teacher = items.map(item => {
       const notes = [...item.querySelectorAll('[role="note"]')];
+      for (const note of notes.filter(n => n.querySelector("strong")?.textContent === DROPPED)) {
+        expect(note.querySelector("p")?.style.unicodeBidi).toBe("plaintext");
+        expect((note as HTMLElement).style.whiteSpace).toBe("pre-wrap");
+      }
       return {
         notes: notes.map(n => n.querySelector("strong")?.textContent),
         warned: [...item.querySelectorAll("p")].some(p => p.textContent === WARNING),
