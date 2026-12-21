@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { handler as manage } from "../src/functions/manage-assignments.js";
-import { classEventPrefix } from "../src/lib/notification-events.js";
+import { classEventPrefix, dedupeHash } from "../src/lib/notification-events.js";
 import { createMemoryContainer } from "./fixtures/memory-container.js";
 
 // «واجب جديد» after a create that stopped half-way. An assignment created as published notifies its class once. The notification is
@@ -326,6 +326,16 @@ describe("assignment notification outbox — concurrency and compatibility", () 
     expect(assignments(ctx)).toHaveLength(1);
     expect(events(ctx)).toHaveLength(1);
     expect(outbox(ctx)).toEqual([]);
+  });
+
+  it("a delivered or repaired notification keeps the dedupe key the create always gave it (the assignment id and its stored creation time)", async () => {
+    const ctx = world();
+    await create(ctx, { requestKey: "first-key-0001" });
+    await createThatStops(ctx, atAssignmentWrite, { requestKey: "second-key-0002", title: "واجب ثان" });
+    await create(ctx, { requestKey: "second-key-0002", title: "واجب ثان" });
+    const stored = assignments(ctx);
+    expect(stored).toHaveLength(2);
+    expect(events(ctx).map(e => e.dedupeKey).sort()).toEqual(stored.map(a => dedupeHash("published:create:" + a.assignmentId + ":" + a.createdAt)).sort());
   });
 
   it("a draft create writes no outbox record and no notification (pin)", async () => {
