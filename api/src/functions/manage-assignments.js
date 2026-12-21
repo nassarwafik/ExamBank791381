@@ -202,7 +202,8 @@ async function handler(request,deps={},obs=null){
    // afterwards (there is no edit action — historical assignments keep theirs).
    const a={schemaVersion:2,attemptModelVersion:attemptPolicy==="continuous"?2:3,attemptPolicy,resultsRelease,...(activityContext?{activityContext}:{}),...(late.value?{latePolicy:late.value}:{}),...(type.value?{assignmentType:type.value}:{}),assignmentId,classId,className:String(classroom.name||""),title,instructions,status:b.publish===true?"published":"draft",...(b.publish===true?{publishedAt:now}:{}),openAt,dueAt,maxAttempts,durationMinutes:dur.value,sourceExamId:String(exam.examId||""),sourceExamTitle:String(exam.title||title),questionCount:stats.questionCount,totalMarks:stats.totalMarks,examSnapshot:exam,...(source?{source}:{}),createdBy:String(auth.user?.sub||"teacher"),createdAt:now,updatedAt:now};
    // A keyed create: the digest of what was asked is stored with the assignment, so a repeat of the same request is told from another
-   // request that reuses its key. Answering a repeat writes, indexes and notifies nothing.
+   // request that reuses its key. Answering a repeat writes and indexes nothing; it only delivers the class notification the first
+   // request may still owe (the outbox below), never a second one.
    const name=PREFIX+assignmentId+".json";
    let answerRepeat=null,repeat=null;
    if(idFor.keyed){
