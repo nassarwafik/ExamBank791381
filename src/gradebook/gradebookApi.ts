@@ -55,3 +55,14 @@ export function proposeSchemeWithAi(token: string, classId: string, description:
 export function editSchemeWithAi(token: string, classId: string, description: string, current: GbAiCurrent): Promise<GbAiEditReply> {
   return teacherFetchJson<GbAiEditReply>(token, "/api/gradebook-scheme-ai", { method: "POST", body: JSON.stringify({ classId, description, mode: "edit", current }) }, "تعذر تعديل المخطط بالذكاء الاصطناعي.");
 }
+
+export type GbSchemeRepair = {
+  classId: string;
+  etag: string;
+  changes: { index: number; code: "CATEGORY_ID_DUPLICATE" }[];
+  scheme: { categories: GbCategory[] };
+};
+
+export function previewSchemeRepair(token: string, classId: string): Promise<GbSchemeRepair> {
+  return teacherFetchJson<GbSchemeRepair>(token, URL_BASE + "?classId=" + encodeURIComponent(classId) + "&resource=scheme-repair", {}, "تعذّرت معاينة الإصلاح.");
+}

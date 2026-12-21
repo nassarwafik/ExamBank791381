@@ -1,6 +1,7 @@
 // Class gradebook GB2 (docs/enterprise-class-gradebook-gb.md §4.1, §4.5) — «سجل العلامات الصفي», teacher only.
 //
 //   GET  /api/class-gradebook?classId=…                    the scheme, the columns, the rows (computed by lib/gradebook/compute.js)
+//   GET  /api/class-gradebook?classId=…&resource=scheme-repair   preview duplicate category ID repairs, never write
 //   GET  /api/class-gradebook?classId=…&resource=sources   the class's assignments and projects a scheme may pick
 //   GET  /api/class-gradebook?classId=…&resource=copy-classes          GB8: this teacher's other classes that have a scheme
 //   GET  /api/class-gradebook?classId=…&resource=copy&from=<classId>   GB8: that class's scheme proposed for this class (nothing saved)
@@ -37,7 +38,7 @@ const { recordAuditEvent } = require("../lib/audit-log");
 const { getSupportedClassProgramCodes, classHasProject } = require("../lib/project-tracker/class-programs");
 const { isSupportedProject, getProjectMeta } = require("../lib/project-tracker/registry");
 const svc = require("../lib/project-tracker/service");
-const { validateScheme } = require("../lib/gradebook/scheme");
+const { validateScheme, LIMITS } = require("../lib/gradebook/scheme");
 const { proposeCopy } = require("../lib/gradebook/copy");
 const { listClassSources } = require("../lib/gradebook/class-sources");
 const { assignmentEvidence, MISSING_SOURCE, UNCLASSIFIED } = require("../lib/gradebook/evidence");
@@ -99,6 +100,26 @@ function withDisplay(rows) {
   }));
 }
 
+// Do not use a category ID as a key until it is unambiguous. The computation
+// has its own guard, including for callers outside this route.
+function repeatedCategories(categories) {
+  const seen = new Set();
+  const repeated = [];
+  categories.forEach((cat, index) => {
+    if (!isPlainObject(cat) || !isSafeId(cat.categoryId)) return;
+    if (seen.has(cat.categoryId)) repeated.push(index);
+    seen.add(cat.categoryId);
+  });
+  return repeated;
+}
+
+function requireDistinctCategories(scheme) {
+  if (repeatedCategories(scheme.categories).length) {
+    throw new Refusal(reply(409, { ok: false, code: "GRADEBOOK_CATEGORY_DUPLICATE",
+      error: "تكرّر معرّف قسم في مخطط العلامات. أوقفنا الحساب حتى يراجع المعلّم المخطط." }));
+  }
+}
+
 // ------------------------------------------------------------------------------------------------------------------- GET
 /**
  * The ONE computation of a class's gradebook as this teacher sees it, shared by the read and by the approvals (GB6): what is approved is
@@ -117,6 +138,7 @@ async function buildGradebook(c, classroom, grants, deps) {
 
   const scheme = schemeDoc.value;
   if (!isPlainObject(scheme) || !Array.isArray(scheme.categories)) throw new Refusal(unavailable());
+  requireDistinctCategories(scheme);
   const items = scheme.categories.flatMap(cat => (isPlainObject(cat) && Array.isArray(cat.items) ? cat.items : []));
   const ids = students.map(s => s.studentId);
   const evidence = new Map();     // itemId → Map(studentId → evidence)
@@ -276,8 +298,54 @@ async function readSources(c, classroom, grants, deps) {
 }
 
 // ------------------------------------------------------------------------------------------------------------------- scheme.save
-async function saveScheme(c, classroom, body, auth, grants, deps) {
+// Preview and save use the same class sources, project permission and normalizing validator.
+async function checkedScheme(c, classroom, input, grants, deps) {
   const dl = deps.downloadJsonOrNull || storage.downloadJsonOrNull;
+  const classId = classroom.classId;
+  const rawItems = input.categories.flatMap(cat => (isPlainObject(cat) && Array.isArray(cat.items) ? cat.items : []));
+  const sources = rawItems.map(i => (isPlainObject(i) && isPlainObject(i.source) ? i.source : {}));
+  if (sources.some(s => s.kind === "project") && !grants.has(PROJECTS_CAPABILITY)) {
+    throw new Refusal(reply(403, { ok: false, code: "CAPABILITY_DENIED", error: "أعمدة المشاريع تحتاج صلاحية «رؤية متابعة المشاريع».", capability: PROJECTS_CAPABILITY }));
+  }
+  const assignmentIds = [...new Set(sources.filter(s => s.kind === "assignment" && isSafeId(s.assignmentId)).map(s => s.assignmentId))].slice(0, 400);
+  const docs = await (deps.mapConcurrent || storage.mapConcurrent)(assignmentIds, (deps.getReadConcurrency || storage.getReadConcurrency)(), id => dl(c, ASSIGN_PREFIX + id + ".json"));
+  const context = { classId, assignments: new Map(assignmentIds.map((id, i) => [id, docs[i]]).filter(([, d]) => d)), projectCodes: getSupportedClassProgramCodes(classroom) };
+  const v = validateScheme(input, context);
+  if (!v.ok) throw new Refusal(bad("مخطط العلامات غير صالح.", "SCHEME_INVALID", { errors: v.errors }));
+  return v;
+}
+
+const staleSchemePreview = () => reply(409, { ok: false, code: "STALE_SCHEME", error: "تغيّر المخطط. أعد تحميل السجل لمراجعة النسخة الحالية." });
+
+// Read-only. Never guess which part an approval belongs to, or edit a stored
+// object in place. Reserve every ID up front, including those in later rows.
+async function previewSchemeRepair(c, classroom, grants, deps) {
+  if (!grants.has("assignments.grading.grade")) return reply(403, { ok: false, code: "CAPABILITY_DENIED", error: "يتطلب الإصلاح صلاحية تعديل العلامات." });
+  if (normalizeClassStatus(classroom) === "archived") return reply(409, { ok: false, code: "CLASS_ARCHIVED", error: "الصف مؤرشف وللقراءة فقط." });
+  const locked = await approvalLock(c, classroom.classId, deps);
+  if (locked.final || Object.keys(locked.parts).length) {
+    return reply(409, { ok: false, code: "SCHEME_REPAIR_LOCKED", error: "توجد علامات معتمدة. يلزم فحصها يدويًا قبل أي إصلاح. لم تتغير العلامات." });
+  }
+  const { value, etag } = await (deps.downloadJsonWithEtagOrNull || storage.downloadJsonWithEtagOrNull)(c, schemeName(classroom.classId));
+  if (!value) return staleSchemePreview();
+  if (!etag || !Array.isArray(value.categories) || value.categories.length > LIMITS.categories ||
+      (value.classId !== undefined && value.classId !== classroom.classId)) throw new Refusal(unavailable());
+  const repeated = repeatedCategories(value.categories);
+  if (!repeated.length) return staleSchemePreview();
+  const categories = value.categories.slice();
+  const reserved = new Set(categories.map(cat => cat?.categoryId));
+  let next = 1;
+  const changes = repeated.map(index => {
+    while (reserved.has("repair-" + next)) next++;
+    const categoryId = "repair-" + next++;
+    categories[index] = { ...categories[index], categoryId };
+    return { index, code: "CATEGORY_ID_DUPLICATE" };
+  });
+  const v = await checkedScheme(c, classroom, { categories }, grants, deps);
+  return reply(200, { ok: true, classId: classroom.classId, etag, changes, scheme: v.scheme });
+}
+
+async function saveScheme(c, classroom, body, auth, grants, deps) {
   const withEtag = deps.downloadJsonWithEtagOrNull || storage.downloadJsonWithEtagOrNull;
   const upload = deps.uploadJsonConditional || storage.uploadJsonConditional;
   const classId = classroom.classId;
@@ -286,16 +354,7 @@ async function saveScheme(c, classroom, body, auth, grants, deps) {
   }
   const input = body.scheme;
   if (!isPlainObject(input) || !Array.isArray(input.categories)) return bad("مخطط العلامات غير صالح.", "SCHEME_INVALID");
-  const rawItems = input.categories.flatMap(cat => (isPlainObject(cat) && Array.isArray(cat.items) ? cat.items : []));
-  const sources = rawItems.map(i => (isPlainObject(i) && isPlainObject(i.source) ? i.source : {}));
-  if (sources.some(s => s.kind === "project") && !grants.has(PROJECTS_CAPABILITY)) {
-    return reply(403, { ok: false, code: "CAPABILITY_DENIED", error: "أعمدة المشاريع تحتاج صلاحية «رؤية متابعة المشاريع».", capability: PROJECTS_CAPABILITY });
-  }
-  const assignmentIds = [...new Set(sources.filter(s => s.kind === "assignment" && isSafeId(s.assignmentId)).map(s => s.assignmentId))].slice(0, 400);
-  const docs = await (deps.mapConcurrent || storage.mapConcurrent)(assignmentIds, (deps.getReadConcurrency || storage.getReadConcurrency)(), id => dl(c, ASSIGN_PREFIX + id + ".json"));
-  const context = { classId, assignments: new Map(assignmentIds.map((id, i) => [id, docs[i]]).filter(([, d]) => d)), projectCodes: getSupportedClassProgramCodes(classroom) };
-  const v = validateScheme(input, context);
-  if (!v.ok) return bad("مخطط العلامات غير صالح.", "SCHEME_INVALID", { errors: v.errors });
+  const v = await checkedScheme(c, classroom, input, grants, deps);
   const locked = await approvalLock(c, classId, deps);
   if (locked.final) return reply(409, { ok: false, code: "FINAL_APPROVED", error: "العلامة النهائية معتمدة؛ أعد فتحها قبل تعديل المخطط." });
   const changed = Object.entries(locked.parts).filter(([categoryId, part]) => {
@@ -306,6 +365,11 @@ async function saveScheme(c, classroom, body, auth, grants, deps) {
 
   const current = await withEtag(c, schemeName(classId));
   if ((current.etag || null) !== body.etag) return reply(409, { ok: false, code: "STALE_SCHEME", error: "عُدّل المخطط في مكان آخر بعد أن فتحته. أعد التحميل ثم احفظ.", etag: current.etag });
+  // A lock on the first occurrence says nothing about which duplicate
+  // was approved. Do not let a stale preview or direct save choose one.
+  if (Object.keys(locked.parts).length && Array.isArray(current.value?.categories) && repeatedCategories(current.value.categories).length) {
+    return reply(409, { ok: false, code: "SCHEME_REPAIR_LOCKED", error: "يلزم فحص العلامات المعتمدة قبل إصلاح المخطط." });
+  }
   const revision = (current.value && Number(current.value.revision)) || 0;
   const doc = { ...v.scheme, classId, revision: revision + 1, status: v.status, updatedAt: new Date().toISOString(), updatedBy: String(auth.user && auth.user.sub || "") };
   let etag;
@@ -362,6 +426,7 @@ async function saveEntries(c, classroom, body, auth, grants, deps) {
   if (!Array.isArray(items) || !items.length || items.length > MAX_ENTRY_ITEMS) return bad("يجب إرسال من 1 إلى " + MAX_ENTRY_ITEMS + " تعديلًا.");
   const scheme = await dl(c, schemeName(classId));
   if (!isPlainObject(scheme) || !Array.isArray(scheme.categories)) return reply(409, { ok: false, code: "NO_SCHEME", error: "احفظ مخطط العلامات أولًا." });
+  requireDistinctCategories(scheme);
   const itemsById = new Map(scheme.categories.flatMap(cat => (isPlainObject(cat) && Array.isArray(cat.items) ? cat.items : [])).filter(i => isPlainObject(i) && isPlainObject(i.source)).map(i => [i.itemId, i]));
   const roster = new Set((await loadRoster(c, classId, deps)).map(s => s.studentId));
   const projectsAllowed = grants.has(PROJECTS_CAPABILITY);
@@ -535,6 +600,7 @@ async function handler(request, deps = {}, obs = null) {
 
     if (isGet) {
       const resource = params.get("resource");
+      if (resource === "scheme-repair") return await previewSchemeRepair(c, classroom, grants, deps);
       if (resource === "sources") return await readSources(c, classroom, grants, deps);
       if (resource === "copy-classes") return await readCopyClasses(c, classroom, auth, deps);
       if (resource === "copy") return await readCopy(c, classroom, auth, grants, String(params.get("from") || ""), deps);
@@ -546,7 +612,12 @@ async function handler(request, deps = {}, obs = null) {
     if (action === "part.reopen" || action === "final.reopen") return await reopen(c, classroom, body, auth, deps, action);
     return await saveEntries(c, classroom, body, auth, grants, deps);
   } catch (e) {
-    if (e instanceof Refusal) return e.response;
+    if (e instanceof Refusal) {
+      if (e.response.jsonBody.code === "GRADEBOOK_CATEGORY_DUPLICATE") {
+        obs?.logWarn?.("gradebook.scheme.invalid", { reason: "CATEGORY_ID_DUPLICATE" });
+      }
+      return e.response;
+    }
     obs?.logWarn?.("gradebook.unavailable", { reason: e && e.code ? String(e.code) : "error" });
     return unavailable();
   }
