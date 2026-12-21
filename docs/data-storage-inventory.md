@@ -129,7 +129,7 @@ between them, `platform-storage.js:61`, `:117`). **create-only**: `If-None-Match
 | Student (user) | `platform/users/<uuid>.json` | yes (membership) | `ownerId`, home `classId` | CAS | hard delete leaves submissions (§7) |
 | Student auth | `platform/auth/<sha256(identity)>.json` | yes (login) | — | create-only, compensated | deleted with the student |
 | Roster index | `classroom.studentIds` (in the class) | **no** — display count | — | CAS, repairable | — |
-| Assignment | `platform/assignments/<uuid>.json` | yes (incl. `examSnapshot`) | class `ownerId` | overwrite on create; CAS + per-assignment lease for lifecycle | archive / purge |
+| Assignment | `platform/assignments/<uuid>.json` | yes (incl. `examSnapshot`) | class `ownerId` | create-only with request key (`docs/data-integrity-assignment-create.md`), a plain write without one (older clients); CAS + per-assignment lease for lifecycle | archive / purge |
 | Published-assignment index | `platform/assignment-index/classes/<classId>.json`, `control.json` | **no** — pointers, trusted only when the control is authoritative and epochs match | class | CAS union | — |
 | Assignment list cache | `platform/assignment-index/summary-cache.json` | **no** — ETag-verified | — | conditional, best effort | — |
 | Submission (+ attempts, draft) | `platform/submissions/<assignmentId>/<studentId>.json` | yes (answers, grades) | class of the assignment | CAS; lease for state-creating writes; `submitKey`; `draftRevision` | stays after student delete |
@@ -192,9 +192,9 @@ harmless, repairable state:
   numbers). Teacher Today still lists classes, users and submission folders on every request (`docs/read-cost-baseline-12e.md`).
 - **Global single-blob documents** take every writer of their kind: `index/questions-index.json`,
   `platform/assignment-index/summary-cache.json`, `platform/system/access-control.json`. CAS retries five times without delay.
-- **Assignment create has no request key.** A retry after a lost response can create a second copy in the same class
-  (`manage-assignments.js:171`, `src/assignments/useAssignmentsController.ts:191-196`) **(assumption: not reproduced; read from
-  the code)**. Class create has one (`docs/data-integrity-b4.md` D3).
+- **Assignment create had no request key** at a37fd35b: a retry after a lost response created a second copy in the same class
+  (`manage-assignments.js:171`, `src/assignments/useAssignmentsController.ts:191-196`). Reproduced and fixed with the class-create
+  pattern (`docs/data-integrity-assignment-create.md`); a client without a key still gets the old behaviour.
 - **Personal data is denormalized.** The student document keeps the identity number (`code`, `identityNumber`), and each
   submission copies it as `studentCode` with `studentName` (`student-submission.js:70`). A hard-deleted student's
   submissions stay (`docs/enterprise-classes-students-hardening.md`, known limitations).
