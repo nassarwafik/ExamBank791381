@@ -53,6 +53,28 @@ describe("assignment create — one submission creates one assignment per class"
     expect(published(ctx)).toBe(1);
   });
 
+  it("two concurrent requests that both find no assignment before either writes it still create one (the create-only write decides)", async () => {
+    const ctx = world();
+    // Both requests' first read of the assignment is held until the other has made it too: neither sees the other's write, so only
+    // the create-only write can keep the second one from replacing the first.
+    const base = ctx.container, held = [];
+    let reads = 0;
+    const container = { ...base, getBlobClient(name) {
+      const blob = base.getBlobClient(name);
+      if (!name.startsWith(AP) || ++reads > 2) return blob;
+      return { ...blob, async download() { await new Promise(release => { held.push(release); if (held.length === 2) held.forEach(r => r()); }); return blob.download(); } };
+    } };
+    const racing = { ...deps(ctx, "teacher-a"), getContainer: () => container, container };
+    const send = () => manage({ method: "POST", url: "https://x/api/assignments", json: async () => ({ action: "create", classId: "c1", title: "واجب الأسبوع", examSnapshot: EXAM, publish: true, requestKey: KEY }) }, racing);
+    const [a, b] = await Promise.all([send(), send()]);
+    expect(reads).toBeGreaterThanOrEqual(2);
+    expect([a.status, b.status]).toEqual([200, 200]);
+    expect(a.jsonBody.assignment.assignmentId).toBe(b.jsonBody.assignment.assignmentId);
+    expect([a.jsonBody.duplicate, b.jsonBody.duplicate].filter(Boolean)).toEqual([true]);   // exactly one of them created it
+    expect(assignments(ctx, "c1")).toHaveLength(1);
+    expect(published(ctx)).toBe(1);
+  });
+
   it("the same key for another class (one wizard submission, one copy per class) is another assignment", async () => {
     const ctx = world();
     const a = await create(ctx, { requestKey: KEY });
