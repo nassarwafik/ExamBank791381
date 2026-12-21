@@ -41,6 +41,11 @@ const MESSAGES = Object.freeze({
 
 const isPlainObject = v => !!v && typeof v === "object" && !Array.isArray(v);
 
+// Approval and result maps use ordinary objects. An inherited key cannot name a part.
+function validCategoryId(id) {
+  return isSafeId(id) && !Object.prototype.hasOwnProperty.call(Object.prototype, id);
+}
+
 /** A weight: a finite number in (0, 100] with at most two decimals; else null (never coerced). */
 function normalizeWeight(value) {
   if (typeof value !== "number" || !Number.isFinite(value)) return null;
@@ -131,7 +136,7 @@ function validateScheme(input, context) {
     const cPath = "categories." + ci;
     if (!isPlainObject(rawCategory)) { fail(cPath, "SCHEME_SHAPE"); return; }
     const categoryId = rawCategory.categoryId;
-    if (!isSafeId(categoryId)) fail(cPath + ".categoryId", "CATEGORY_ID");
+    if (!validCategoryId(categoryId)) fail(cPath + ".categoryId", "CATEGORY_ID");
     else if (categoryIds.has(categoryId)) fail(cPath + ".categoryId", "CATEGORY_ID_DUPLICATE");
     else categoryIds.add(categoryId);
     const title = normalizeTitle(rawCategory.title, LIMITS.categoryTitle);
@@ -166,4 +171,4 @@ function validateScheme(input, context) {
   return { ok: true, scheme, status: issues.length ? "draft" : "active", sumIssues: issues };
 }
 
-module.exports = { SCHEMA_VERSION, LIMITS, SUM_TOLERANCE, SOURCE_KINDS, MESSAGES, validateScheme, sumIssues, sumsTo100, normalizeWeight };
+module.exports = { SCHEMA_VERSION, LIMITS, SUM_TOLERANCE, SOURCE_KINDS, MESSAGES, validCategoryId, validateScheme, sumIssues, sumsTo100, normalizeWeight };
