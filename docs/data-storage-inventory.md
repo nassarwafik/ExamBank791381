@@ -15,8 +15,8 @@ Every relationship below cites the code that creates it. A line that is an infer
 | Container | Holds | Written by |
 |---|---|---|
 | `bank` | every platform document (`platform/…`), the question bank (`sources/`, `index/`), saved exams (`exams/`, `templates/`), exam governance (`exam-governance/`), presets, smart simulations, mesh assets | the API (`api/src/lib/platform-storage.js`, one container constant `bank`) |
-| `assets` | question images of the generated bank | bank build and generation routes (`api/src/functions/build-bank-2025.js`, `generate-exam.js`) |
-| `raw` | uploaded import files | import / inspection routes (`api/src/functions/inspect-html.js`, `storage-status.js`) |
+| `assets` | question images of the bank | written by `api/src/functions/build-bank-2025.js`, `bank-import-action.js`, `import-html-exam.js`; read by `question-image.js` and the classification routes |
+| `raw` | uploaded import files and import state | written by `api/src/functions/import-upload.js`, `import-fetch-url.js`, `import-analyze.js`, `import-html-exam.js`, `build-bank-2025.js`; read by `inspect-html.js`, `storage-status.js` |
 
 The bundled Exam Library (`api/src/data/exam-library/`) is part of the deployment, read from disk, never from storage
 (`api/src/lib/exam-library-store.js:1-10`). Course content is in the repository too (`api/src/data/learning-content/`).
@@ -39,15 +39,23 @@ Consequence: separating two schools' data today means separating their teachers.
 ## 3. Logical ERD
 
 Embedded entities (an attempt inside its submission, a shared enrolment inside the student) are drawn as entities because
-they are first-class in the domain; their storage is the parent document.
+they are first-class in the domain; their storage is the parent document. Optional ends (`o`) follow the code:
+
+- a teacher account may have **no school** (`schoolId` null or absent, `api/src/lib/schools.js:18`);
+- a teacher account may have **no access revision**. Then a managed (console) account resolves to no capabilities
+  (`source: "unassigned"`), and the imported shared workspace `t_legacy` and `BUILDER_USERS` sessions resolve to the legacy full
+  preset (`api/src/lib/access/resolver.js:29-40`, `api/src/lib/identity/teacher-accounts.js:217-218`);
+- a class may have **no owner account**: a pre-tenancy class has no `ownerId`, and an `ownerId` may be a `BUILDER_USERS` subject
+  rather than a stored account (`api/src/lib/teacher-tenancy.js:4-11`);
+- a class is the homeroom of **at most one** Bagrut cohort: a create-only pointer per class (`api/src/lib/bagrut/cohorts.js:20-22`).
 
 ```mermaid
 erDiagram
-  SCHOOL ||--o{ TEACHER_ACCOUNT : "schoolId (display only)"
-  TEACHER_ACCOUNT ||--|| ACCESS_REVISION : "accessRevisionId (current)"
+  SCHOOL |o--o{ TEACHER_ACCOUNT : "schoolId (display only, optional)"
+  TEACHER_ACCOUNT ||--o| ACCESS_REVISION : "accessRevisionId (current, optional)"
   ACCESS_REVISION |o--o| ACCESS_REVISION : "parentRevisionId"
   TEACHER_ACCOUNT ||--o| TEACHER_PROFILE : "sub"
-  TEACHER_ACCOUNT ||--o{ CLASS : "class.ownerId"
+  TEACHER_ACCOUNT |o--o{ CLASS : "class.ownerId (absent for legacy)"
   CLASS ||--o{ STUDENT : "student.classId (home)"
   STUDENT }o--o{ CLASS : "sharedClasses[] (owner-added)"
   STUDENT ||--|| STUDENT_AUTH : "auth name = sha256(identity)"
@@ -69,14 +77,14 @@ erDiagram
   TEACHER_ACCOUNT ||--o{ BANK_SOURCE : "ownerId (non-official)"
   TEACHER_ACCOUNT ||--o{ SAVED_EXAM : "ownerId"
   AUDIT_EVENT ||--o{ AUDIT_INDEX_POINTER : "per teacher (actor, forTeacher)"
-  CLASS ||--o{ TRANSFER_LEDGER : "class moved between teachers"
+  CLASS ||--o{ TRANSFER_RECORD : "class moved between teachers (record written last)"
   STUDENT ||--o{ MESSAGE : "direct / shared"
   CLASS ||--o{ MESSAGE : "announcements"
   CLASS ||--o{ NOTIFICATION_EVENT : "class stream"
   STUDENT ||--o{ NOTIFICATION_EVENT : "personal stream"
   STUDENT ||--o| LEARNING_PROGRESS : "studentId"
   CLASS ||--o{ TUTORING_LESSON : "classId"
-  BAGRUT_COHORT }o--o{ CLASS : "homerooms"
+  BAGRUT_COHORT |o--o{ CLASS : "homerooms (one cohort per class)"
 ```
 
 ### Evidence for each relationship
@@ -100,7 +108,7 @@ erDiagram
 | bank source → index entries; owner stamp | `api/src/lib/bank-index-writes.js:1-17`, `api/src/lib/bank-tenancy.js:1-4` |
 | saved exam → owner | `api/src/lib/saved-exam-access.js:21-35`, `:55-85` |
 | audit event → per-teacher pointer | `api/src/lib/audit-log.js:9-15` |
-| class → transfer ledger | `api/src/lib/teacher-transfer.js:13-27` |
+| class → transfer record | `api/src/lib/teacher-transfer.js:13-27`, `:103-110` |
 | messages, notifications | `api/src/lib/message-store.js:4-5`, `:43`; `api/src/lib/notification-events.js:10-12` |
 | learning progress, tutoring lessons, bagrut cohorts | `api/src/lib/learning-progress.js:3`, `api/src/lib/tutoring-lessons.js:4`, `api/src/lib/bagrut/cohorts.js:8-20` |
 
@@ -136,7 +144,8 @@ between them, `platform-storage.js:61`, `:117`). **create-only**: `If-None-Match
 | Messages | `platform/messages/{direct,announcements,shared}/…` | yes | class / student | create-only sequence; edit by CAS | purge on student delete |
 | Notifications | `platform/notifications/{class,student,read-state}/…` | yes | class / student | create-only sequence; read state CAS | — |
 | Learning progress etc. | `platform/learning-{progress,practice,study,annotations}/<studentId>…` | yes | student → class | CAS | — |
-| Transfers / legacy ledger | `platform/transfers/<id>.json`, `platform/migrations/<id>.json` | yes (records) | owner | create-only ledger first | kept |
+| Class transfer record | `platform/transfers/<id>.json` | yes (record of a completed run) | owner | create-only, written **last** (`teacher-transfer.js:103-110`) | kept |
+| Legacy ownership ledger | `platform/migrations/<id>.json` | yes (ledger) | owner | create-only, written **first**, completed at the end (`migrations/legacy-ownership.js:7-10`, `:170`) | kept |
 | Throttles, locks | `platform/throttle/…`, `platform/locks/…` | operational | — | CAS / lease | — |
 
 Other prefixes found in the code (projects, games, recognition, feed, push, reminders, tutoring, bagrut, volunteer, catalog,
@@ -156,10 +165,10 @@ harmless, repairable state:
 | Governance step | decision / revision create-only → manifest CAS (`api/src/lib/exam-governance.js:11-14`, `:39-41`) | a discarded record |
 | Start / submit attempt | per-assignment lease around state-creating writes (`assignment-lock.js`, `student-submission.js:146-149`) | lease expires in 30 s |
 | Coding grading | plan inside the attempt CAS → job upsert → dispatch → callback re-derives authority (`official-grading.js:5-24`) | `retryable`, recovery sweep |
-| Transfer a class | class CAS → each student CAS → ledger (`teacher-transfer.js:13-27`) | reported in the ledger |
-| Legacy ownership | ledger create-only first, then conditional writes (`migrations/legacy-ownership.js:7-9`, `:266`) | ledger shows what applied |
+| Transfer a class | class CAS (with an `ownerHistory` entry) → each student CAS → transfer record last (`teacher-transfer.js:69-81`, `:83-101`, `:103-110`) | the class is with the new teacher, some students still carry the previous `ownerId`, and **no transfer record exists**; the previous teacher keeps seeing those students (a student's own `ownerId` decides first, `:13-14`) until the same transfer is run again, which resumes it (`:21-23`). A failure of single students inside a completed run is listed in the record (`failedStudentIds`) |
+| Legacy ownership | ledger create-only first, then each change by CAS, then the ledger is completed (`migrations/legacy-ownership.js:7-12`, `apply` `:150-222`, ledger at `:170`); `undo` checks every document before writing back (`:236`, `:266`) | the ledger shows what applied; the same request key resumes it |
 
-## 6. Where the P0 blueprint (§6.1, §6.4) differs from the code
+## 6. Where the P0 blueprint (§6) differs from the code
 
 | Blueprint proposal | Today |
 |---|---|
@@ -170,6 +179,10 @@ harmless, repairable state:
 | `platform/access/revisions/<account>/<revId>.json` | flat `platform/access/revisions/<revisionId>.json` |
 | `platform/catalog/bank-collections/`, `platform/assignment-library/` | not built; library items are bundled or under `platform/catalog/exam-library-*` |
 | `organizationId` reserved | still the constant `"default"`; schools are display only (§2) |
+| `platform/system/features.json` (§6.1) | not built |
+| `platform/catalog/exam-library-collections/` (§6.1) | not built; only `platform/catalog/exam-library-items/`, `-audience`, `-imported` |
+| §6.5 assignment fields `ownerId`, `origin`, `libraryRef { itemId, version }`, `sourceExamOwnerId` | not built; an assignment stores `source { kind, itemId, etag }` or `source { kind: "governed-revision", … }` (`manage-assignments.js:113`, `:131-132`) |
+| §6.5 «origin teacher: the server reads the saved exam and never accepts a client snapshot» | not built: the server still accepts the exam copy sent by the browser (`manage-assignments.js:97`). Library items are assigned by reference only (P6-C), a governed exam's published revision replaces the sent copy (`:124-132`), and a restricted managed teacher gets `READY_ASSIGNMENTS_ONLY` (`:118-121`) |
 
 ## 7. Known structural limits (from the code; measurements in the cited documents)
 
