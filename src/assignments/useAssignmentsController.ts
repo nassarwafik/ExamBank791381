@@ -17,6 +17,7 @@ import { normalizeAssignmentType, type AssignmentType, type TypeFilter } from ".
 import { TeacherHttpError } from "../teacherFetch";
 import { studentsCount, type PageTab } from "./assignmentPage";
 import { copiesCount } from "./assignmentWizard";
+import { newRequestKey } from "../bank/bankQuestionModel";
 import { useAssignmentComposer } from "./useAssignmentComposer";
 import { useCan } from "../shell/teacherAccessContext";
 import { useDevicePref, oneOf } from "../ui/devicePrefs";   // Tadris+ P8-B2b
@@ -178,26 +179,36 @@ export function useAssignmentsController({ token, classes, currentExam, onCopyLi
   }, [mode, composerHeadingRef]);
   useEffect(() => { if (mode === "list" && resultsFor && focusDetailPending.current) { focusDetailPending.current = false; detailHeadingRef.current?.focus(); } }, [mode, resultsFor, detailHeadingRef]);
 
+  // One request key per wizard submission (the class-creation pattern, D3): sent with every class's create, kept for a retry while the
+  // wizard stays open, renewed once every class succeeded or the wizard is left. The server derives the assignment id from (teacher,
+  // class, key), so a retry after a lost response, or a second click, answers with the copy already made instead of a second one.
+  const createKeyRef = useRef("");
+  useEffect(() => { if (mode !== "composer") createKeyRef.current = ""; }, [mode]);
   // Phase 21G.6 (D4) — one copy of the assignment per chosen class: the SAME create request as before, once per class, one after the
   // other. Every class is reported; a class that failed stays chosen (a class that succeeded is removed from the selection, so a
   // retry can never create a second copy there) and the wizard stays open on its review step.
   async function create() {
     const f = composer.fields, sourceExam = composer.source.sourceExam, ids = [...f.classIds];
     if (busy || !ids.length || !f.title.trim() || !sourceExam || !examHasQuestions(sourceExam) || windowBlocks(assignmentWindowIssues(f.openAt, f.dueAt))) return;
+    if (!createKeyRef.current) createKeyRef.current = newRequestKey();
+    const requestKey = createKeyRef.current;
     const nameOf = (id: string) => active.find(c => c.classId === id)?.name || id;
     // Tadris+ P6-C (owner decision D8) — a library item is assigned BY REFERENCE: the server builds the snapshot from its own frozen
     // copy (with the answer keys a preview-only teacher never receives); any other source sends the exam as before.
     const libraryOrSnapshot = composer.source.sourceMode === "library" && composer.library.librarySelectedId ? { libraryRef: { itemId: composer.library.librarySelectedId } } : { examSnapshot: sourceExam };
-    const body = (classId: string) => JSON.stringify({ action: "create", classId, title: f.title.trim(), instructions: f.instructions.trim(), openAt: f.openAt ? new Date(f.openAt).toISOString() : "", dueAt: f.dueAt ? new Date(f.dueAt).toISOString() : "", maxAttempts: f.maxAttempts, durationMinutes: f.durationMinutes, attemptPolicy: f.attemptPolicy, resultsRelease: f.resultsRelease, ...(f.assignmentType ? { assignmentType: f.assignmentType } : {}), ...(f.latePolicy && f.dueAt ? { latePolicy: f.latePolicy } : {}), publish: f.publish, ...libraryOrSnapshot });
+    const body = (classId: string) => JSON.stringify({ action: "create", classId, title: f.title.trim(), instructions: f.instructions.trim(), openAt: f.openAt ? new Date(f.openAt).toISOString() : "", dueAt: f.dueAt ? new Date(f.dueAt).toISOString() : "", maxAttempts: f.maxAttempts, durationMinutes: f.durationMinutes, attemptPolicy: f.attemptPolicy, resultsRelease: f.resultsRelease, ...(f.assignmentType ? { assignmentType: f.assignmentType } : {}), ...(f.latePolicy && f.dueAt ? { latePolicy: f.latePolicy } : {}), publish: f.publish, ...libraryOrSnapshot, requestKey });
     setBusy(true); setError(""); setNotice("");
-    const created: Item[] = [], failed: { id: string; error: string }[] = [];
+    const created: Item[] = [], failed: { id: string; error: string; code: string }[] = [];
     try {
       for (const id of ids) {
-        try { const r = await api<{ assignment: Item }>("/api/assignments", { method: "POST", body: body(id) }); created.push(r.assignment); setItems(x => [r.assignment, ...x]); f.setClassIds(x => x.filter(y => y !== id)); }
-        catch (e) { failed.push({ id, error: e instanceof Error ? e.message : "تعذر إنشاء الواجب." }); }
+        try { const r = await api<{ assignment: Item }>("/api/assignments", { method: "POST", body: body(id) }); created.push(r.assignment); setItems(x => [r.assignment, ...x.filter(y => y.assignmentId !== r.assignment.assignmentId)]); f.setClassIds(x => x.filter(y => y !== id)); }
+        catch (e) { failed.push({ id, error: e instanceof Error ? e.message : "تعذر إنشاء الواجب.", code: e instanceof TeacherHttpError ? e.code : "" }); }
       }
     } finally { setBusy(false); }
+    if (!failed.length) createKeyRef.current = "";                       // a new submission gets a new key
     if (created.length) void loadProgress();
+    // The same key already created a copy in a class with other values: that copy is shown (the list is read again), never a second one.
+    if (failed.some(x => x.code === "REQUEST_KEY_CONFLICT")) void load();
     // Tadris+ TU6 — the task joins the lesson the wizard was opened for (never a lost task: a failed link says so and keeps the task).
     const lessonResult = created.length && lessonTarget ? await linkToLesson(lessonTarget, created) : null;
     if (lessonResult) {

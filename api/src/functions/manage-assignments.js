@@ -1,9 +1,11 @@
 
-const {app}=require("@azure/functions"),crypto=require("crypto");
+const {app}=require("@azure/functions");
 const {withObservability}=require("../lib/observability");
 const { requireTeacherSession } = require("../lib/teacher-session");
 const { requireCapability } = require("../lib/access/require-capability");   // Tadris+ P3-B
-const {getContainer,downloadJsonOrNull,uploadJson,listJson,listBlobNames,deleteBlob,mutateJsonWithRetry,StorageConflictError}=require("../lib/platform-storage");
+const {getContainer,downloadJsonOrNull,uploadJson,uploadJsonConditional,isConcurrencyConflict,listJson,listBlobNames,deleteBlob,mutateJsonWithRetry,StorageConflictError}=require("../lib/platform-storage");
+// A create request may carry the wizard's requestKey: the same submission names the same assignment per class (no duplicate on a retry).
+const {assignmentIdFor,createRequestDigest,canonical}=require("../lib/assignment-create-key");
 const {recordAuditEvent}=require("../lib/audit-log");
 const {examOfficialStats}=require("../lib/exam-structure");
 const {validateStudentTools}=require("../lib/shared-finalization/studentTools/studentToolsSpec");   // Phase T1
@@ -96,6 +98,12 @@ async function handler(request,deps={},obs=null){
   if(action==="create"){
    const classId=String(b.classId||"").trim(),title=String(b.title||"").trim(),instructions=String(b.instructions||"").trim();let exam=cleanExam(b.examSnapshot),source=null,activityContext="";
    if(!classId||!title)return {status:400,jsonBody:{ok:false,error:"الصف وعنوان الواجب مطلوبان."}};
+   // The request key (lib/assignment-create-key.js): absent → a random id, exactly as before; present but malformed → refused.
+   const idFor=assignmentIdFor(b.requestKey,tenant,classId);
+   if(!idFor.ok)return {status:400,jsonBody:{ok:false,code:"REQUEST_KEY_INVALID",error:"مفتاح الطلب غير صالح."}};
+   // What this request names as its content, read BEFORE the server replaces it (a library item, a governed revision): a library item
+   // by its id, any other exam by the snapshot the browser sent.
+   const requestedContent=!idFor.keyed?null:(b.libraryRef!==undefined&&b.libraryRef!==null)?{libraryItemId:String(b.libraryRef&&b.libraryRef.itemId||"").trim()}:{examSnapshot:canonical(exam)};
    // Tadris+ P6-C — `libraryRef: { itemId }` (owner decision D8): the snapshot is the SERVER's frozen library item, answer keys
    // included, so a teacher never needs (or sees) the keys to assign it and grading is exactly what it was. Any examSnapshot the
    // browser sends alongside is ignored. Without it, a teacher who may only assign READY assignments (assignments.ready.assign,
@@ -168,7 +176,7 @@ async function handler(request,deps={},obs=null){
    if(!type.ok)return {status:400,jsonBody:{ok:false,error:type.error}};
    const classroom=await dl(c,CLASS_PREFIX+classId+".json");if(!classroom||!canAccessDocument(classroom,tenant)||normalizeClassStatus(classroom)==="archived")return {status:400,jsonBody:{ok:false,error:"الصف غير موجود أو مؤرشف."}};
    const openAt=iso(b.openAt),dueAt=iso(b.dueAt);if(openAt&&dueAt&&new Date(dueAt)<new Date(openAt))return {status:400,jsonBody:{ok:false,error:"موعد التسليم يجب أن يكون بعد موعد الفتح."}};
-   const now=new Date().toISOString(),assignmentId=crypto.randomUUID(),maxAttempts=Math.min(10,Math.max(1,Number(b.maxAttempts||1)));
+   const now=new Date().toISOString(),assignmentId=idFor.value,maxAttempts=Math.min(10,Math.max(1,Number(b.maxAttempts||1)));
    // attemptModelVersion:2 (B2A) marks this assignment as using the UNIFIED attempt lifecycle: even an
    // UNTIMED assignment now requires an explicit server startAttempt (opening != starting). Assignments
    // created before B2A lack this flag and are treated as LEGACY (version 0) — there is NO bulk migration
@@ -177,6 +185,20 @@ async function handler(request,deps={},obs=null){
    // stays on model 2, i.e. EXACTLY the pre-7A lifecycle. The policy is persisted on the document and never changed
    // afterwards (there is no edit action — historical assignments keep theirs).
    const a={schemaVersion:2,attemptModelVersion:attemptPolicy==="continuous"?2:3,attemptPolicy,resultsRelease,...(activityContext?{activityContext}:{}),...(late.value?{latePolicy:late.value}:{}),...(type.value?{assignmentType:type.value}:{}),assignmentId,classId,className:String(classroom.name||""),title,instructions,status:b.publish===true?"published":"draft",...(b.publish===true?{publishedAt:now}:{}),openAt,dueAt,maxAttempts,durationMinutes:dur.value,sourceExamId:String(exam.examId||""),sourceExamTitle:String(exam.title||title),questionCount:stats.questionCount,totalMarks:stats.totalMarks,examSnapshot:exam,...(source?{source}:{}),createdBy:String(auth.user?.sub||"teacher"),createdAt:now,updatedAt:now};
+   // A keyed create: the digest of what was asked is stored with the assignment, so a repeat of the same request is told from another
+   // request that reuses its key. Answering a repeat writes, indexes and notifies nothing.
+   const name=PREFIX+assignmentId+".json";
+   let answerRepeat=null;
+   if(idFor.keyed){
+    a.createRequestDigest=createRequestDigest({classId,title,instructions,openAt,dueAt,maxAttempts,durationMinutes:dur.value,attemptPolicy,resultsRelease,latePolicy:late.value||null,assignmentType:type.value||null,publish:b.publish===true,content:requestedContent});
+    answerRepeat=existing=>{
+     // Fail closed: only the assignment this very request created (same class, same request) is answered; anything else is refused.
+     if(!existing||String(existing.classId||"")!==classId||existing.createRequestDigest!==a.createRequestDigest)return {status:409,jsonBody:{ok:false,code:"REQUEST_KEY_CONFLICT",error:"أُنشئ هذا الواجب في هذا الصف من قبل بقيم مختلفة، ولم يُنشأ مرة ثانية. راجع قائمة الواجبات."}};
+     return {status:200,jsonBody:{ok:true,duplicate:true,assignment:summary(existing)}};
+    };
+    const existing=await dl(c,name);
+    if(existing)return answerRepeat(existing);
+   }
    // Phase 12E-B — STRICT: the published pointer exists BEFORE the published document does. If the index cannot be
    // updated the assignment is NOT created (retryable); a later failure of the upload below only leaves a harmless
    // stale pointer (readers ignore a missing document). A draft is never indexed.
@@ -184,7 +206,11 @@ async function handler(request,deps={},obs=null){
     try{await ensureIdx(c,classId,assignmentId,deps)}
     catch(e){obs?.logWarn("assignment.index.ensure_failed",{action:"create",retryable:true});if(e instanceof StorageConflictError)return {status:503,jsonBody:{ok:false,error:CONFLICT_MESSAGE}};throw e}
    }
-   await up(c,PREFIX+assignmentId+".json",a);
+   if(idFor.keyed){
+    try{await (deps.uploadJsonConditional||uploadJsonConditional)(c,name,a,null)}   // create-only: a concurrent repeat cannot overwrite it
+    catch(e){if(!isConcurrencyConflict(e))throw e;const existing=await dl(c,name);if(!existing)throw e;return answerRepeat(existing)}
+   }
+   else await up(c,name,a);
    // Phase 6D — a NEW assignment created directly as published is a real publication → one class notification
    // (secondary: a notification failure never fails the create). A draft notifies nothing until it is published.
    if(a.status==="published")await recordEventSafely(c,{scope:"class",classId,type:"assignment_published",dedupeKey:"published:create:"+assignmentId+":"+a.createdAt,data:{assignmentId,assignmentTitle:title}},deps,obs);
