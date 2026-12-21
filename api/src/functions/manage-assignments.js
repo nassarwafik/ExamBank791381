@@ -14,6 +14,10 @@ const {normalizeClassStatus}=require("../lib/class-lifecycle");
 const {activeAttemptOf,attemptPolicyOf,ATTEMPT_POLICIES}=require("../lib/assignment-availability");
 const {withAssignmentLock,AssignmentLockBusyError}=require("../lib/assignment-lock");
 const {recordEventSafely}=require("../lib/notification-events");
+// The «واجب جديد» of a create as published goes through an outbox record (written before the assignment), so a stop after the
+// assignment was saved is repaired by a retry with the same key or by the teacher's next list (docs/data-integrity-assignment-notifications.md).
+const {recordAssignmentNotificationOwed,deliverAssignmentPublished,repairOwedAssignmentNotifications}=require("../lib/assignment-notification-outbox");
+const {capabilityFor}=require("../lib/access/route-capabilities");
 const {pushResultsReleased}=require("../lib/event-push");const {notifyWithTimeout}=require("../lib/push-notify");   // D4
 // Phase 12E-B — the per-class PUBLISHED-assignment index (hot-path discovery). Invariant: a pointer is STRICTLY ensured
 // BEFORE any transition to "published" commits (create-as-published, draft→published, restore-to-published) and removed
@@ -84,7 +88,19 @@ async function handler(request,deps={},obs=null){
   const tenant=tenantOf(auth.user);
   // Phase 21G.2 — the LIGHT list: summaries from the ETag-verified cache; only new / changed documents are downloaded.
   if(request.method==="GET"){const capabilityDenial=await requireCapability(auth,"manage-assignments.js","GET",deps,obs);if(capabilityDenial)return capabilityDenial;const u=new URL(request.url),classId=String(u.searchParams.get("classId")||"");const loaded=await (deps.loadAssignmentSummaries||loadAssignmentSummaries)(c,{prefix:PREFIX,summarize:summary,summaryVersion:SUMMARY_VERSION},{...(deps.summaryCacheDeps||{}),onCacheError:()=>obs?.logWarn?.("assignment.summary_cache.failed",{retryable:true})});let list=loaded.summaries;if(classId)list=list.filter(x=>x.classId===classId);
-   if(tenant){const allowed=accessibleClassIds(await ls(c,CLASS_PREFIX),tenant);list=list.filter(x=>classIdAllowed(allowed,x.classId))}list.sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));return {status:200,jsonBody:{ok:true,assignments:list}}}
+   const allowed=tenant?accessibleClassIds(await ls(c,CLASS_PREFIX),tenant):null;if(tenant)list=list.filter(x=>classIdAllowed(allowed,x.classId));list.sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
+   // A class notification still owed by one of this teacher's creates (the create stopped after saving the assignment) is delivered
+   // now: only for the teacher who created it, in a class of their space, while they may still create assignments (fail closed:
+   // «would deny» and «could not decide» repair nothing). Secondary: never changes or fails the list.
+   let mayCreate=null;
+   const mayRepair=async a=>{
+    if(tenant&&String(a&&a.createdBy||"")!==tenant)return false;
+    if(!(auth.user&&auth.user.am==="managed"))return true;
+    if(mayCreate===null){try{const r=await authorize(auth.user,capabilityFor("manage-assignments.js","create"),{...deps,container:c},obs);mayCreate=r.allowed===true&&r.decision!=="would-deny"&&r.decision!=="unavailable"}catch{mayCreate=false}}
+    return mayCreate;
+   };
+   await (deps.repairOwedAssignmentNotifications||repairOwedAssignmentNotifications)(c,{classAllowed:id=>classIdAllowed(allowed,id),allow:mayRepair},deps,obs);
+   return {status:200,jsonBody:{ok:true,assignments:list}}}
   let b={};try{b=await request.json()}catch{}
   const action=String(b.action||"create").toLowerCase();
   const capabilityDenial=await requireCapability(auth,"manage-assignments.js",action,deps,obs);if(capabilityDenial)return capabilityDenial;   // Tadris+ P3-B
@@ -188,7 +204,7 @@ async function handler(request,deps={},obs=null){
    // A keyed create: the digest of what was asked is stored with the assignment, so a repeat of the same request is told from another
    // request that reuses its key. Answering a repeat writes, indexes and notifies nothing.
    const name=PREFIX+assignmentId+".json";
-   let answerRepeat=null;
+   let answerRepeat=null,repeat=null;
    if(idFor.keyed){
     a.createRequestDigest=createRequestDigest({classId,title,instructions,openAt,dueAt,maxAttempts,durationMinutes:dur.value,attemptPolicy,resultsRelease,latePolicy:late.value||null,assignmentType:type.value||null,publish:b.publish===true,content:requestedContent});
     answerRepeat=existing=>{
@@ -196,8 +212,15 @@ async function handler(request,deps={},obs=null){
      if(!existing||String(existing.classId||"")!==classId||existing.createRequestDigest!==a.createRequestDigest)return {status:409,jsonBody:{ok:false,code:"REQUEST_KEY_CONFLICT",error:"أُنشئ هذا الواجب في هذا الصف من قبل بقيم مختلفة، ولم يُنشأ مرة ثانية. راجع قائمة الواجبات."}};
      return {status:200,jsonBody:{ok:true,duplicate:true,assignment:summary(existing)}};
     };
+    // A repeat of a create that stopped after saving the assignment delivers the class notification it still owes (once: the outbox
+    // record is claimed, everything is checked again, and the class's notifications are searched first).
+    repeat=async existing=>{
+     const r=answerRepeat(existing);
+     if(r.status===200&&normalizeAssignmentStatus(existing)==="published")await deliverAssignmentPublished(c,{classId,assignmentId},{repair:true},deps,obs);
+     return r;
+    };
     const existing=await dl(c,name);
-    if(existing)return answerRepeat(existing);
+    if(existing)return repeat(existing);
    }
    // Phase 12E-B — STRICT: the published pointer exists BEFORE the published document does. If the index cannot be
    // updated the assignment is NOT created (retryable); a later failure of the upload below only leaves a harmless
@@ -205,15 +228,20 @@ async function handler(request,deps={},obs=null){
    if(a.status==="published"){
     try{await ensureIdx(c,classId,assignmentId,deps)}
     catch(e){obs?.logWarn("assignment.index.ensure_failed",{action:"create",retryable:true});if(e instanceof StorageConflictError)return {status:503,jsonBody:{ok:false,error:CONFLICT_MESSAGE}};throw e}
+    // The notification this create owes is recorded BEFORE the assignment exists (like the pointer above): a stop after the write
+    // below leaves it owed, never lost. If it cannot be recorded the assignment is NOT created (retryable).
+    try{await (deps.recordAssignmentNotificationOwed||recordAssignmentNotificationOwed)(c,{classId,assignmentId,classOwnerId:classroom.ownerId},deps)}
+    catch(e){obs?.logWarn("assignment.notification.outbox",{outcome:"record_failed",retryable:true});if(e instanceof StorageConflictError)return {status:503,jsonBody:{ok:false,error:CONFLICT_MESSAGE}};throw e}
    }
    if(idFor.keyed){
     try{await (deps.uploadJsonConditional||uploadJsonConditional)(c,name,a,null)}   // create-only: a concurrent repeat cannot overwrite it
-    catch(e){if(!isConcurrencyConflict(e))throw e;const existing=await dl(c,name);if(!existing)throw e;return answerRepeat(existing)}
+    catch(e){if(!isConcurrencyConflict(e))throw e;const existing=await dl(c,name);if(!existing)throw e;return repeat(existing)}
    }
    else await up(c,name,a);
    // Phase 6D — a NEW assignment created directly as published is a real publication → one class notification
-   // (secondary: a notification failure never fails the create). A draft notifies nothing until it is published.
-   if(a.status==="published")await recordEventSafely(c,{scope:"class",classId,type:"assignment_published",dedupeKey:"published:create:"+assignmentId+":"+a.createdAt,data:{assignmentId,assignmentTitle:title}},deps,obs);
+   // (secondary: a notification failure never fails the create — it stays owed in the outbox for a retry or the next list).
+   // A draft notifies nothing until it is published. The dedupe key is unchanged: "published:create:<id>:<createdAt>".
+   if(a.status==="published")await deliverAssignmentPublished(c,{classId,assignmentId},{repair:false},deps,obs);
    return {status:200,jsonBody:{ok:true,assignment:summary(a)}};
   }
   if(action==="setstatus"||action==="setmaxattempts"){
