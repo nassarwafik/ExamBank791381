@@ -3,6 +3,7 @@ import { createMemoryContainer } from "./fixtures/memory-container.js";
 import { instrumentReadCost } from "./helpers/read-cost.js";
 import { computeTeacherAnalytics } from "../src/lib/teacher-analytics-core.js";
 import { handler as analyticsHandler } from "../src/functions/teacher-analytics.js";
+import { assignmentIdFor, createRequestDigest } from "../src/lib/assignment-create-key.js";
 
 // Phase A2 — the «all classes» (GLOBAL) scope of the teacher analytics downloads only the submissions it needs: those of the
 // published, in-range assignments of the teacher's OWN canonical-active classes (the same `inScope` the answer is built from).
@@ -194,6 +195,30 @@ describe("Phase A2 — answers unchanged", () => {
     expect(c1a2).toEqual(full.body.assignmentTrend.find(a => a.assignmentId === "c1a2"));
     expect(c1a1.students).toBe(5 + 1);                                    // c1's 5 members + the shared c2s1
     expect(out.body.classComparison.map(c => c.classId).sort()).toEqual(["42", "c1", "c3", "cL"]);
+  });
+});
+
+describe("Phase A2 — assignments created with a request key (#970)", () => {
+  it("a keyed assignment (derived id, createRequestDigest) is read and counted exactly like any other, and only by its class's teacher", async () => {
+    const s = seed();
+    const keyed = (tenant, cid) => {
+      const id = assignmentIdFor("wizard-key-0001", tenant, cid);
+      expect(id.keyed).toBe(true);
+      const aid = id.value;
+      s[A(aid)] = { assignmentId: aid, classId: cid, ownerId: tenant, status: "published", title: "واجب بمفتاح " + cid, dueAt: "2026-03-15T07:00:00.000Z", totalMarks: 10, createRequestDigest: createRequestDigest({ classId: cid, title: "واجب بمفتاح " + cid }), examSnapshot: { questions: [{ id: "q1", text: "R1# show ip interface brief", topic: "التوجيه", marks: 10 }] } };
+      for (const i of [1, 2, 4]) s[SUB + aid + "/" + cid + "s" + i + ".json"] = { assignmentId: aid, studentId: cid + "s" + i, classId: cid, attempts: [{ attemptNumber: 1, submittedAt: "2026-03-15T06:00:00.000Z", score: 6 + i / 2, totalMarks: 10, percentage: 60 + i * 5, manualReviewMarks: 0, finalized: true }] };
+      return aid;
+    };
+    const mine = keyed(T1, "c1"), theirs = keyed(T2, "c2");
+    expect(mine).not.toBe(theirs);
+    const ctx = createMemoryContainer(s);
+    const { out, subs } = await measured(ctx, { tenant: T1 });
+    expect(subs).toEqual(oracle(ctx, T1));
+    expect(subs.filter(n => n.startsWith(SUB + mine + "/"))).toHaveLength(3);
+    expect(subs.filter(n => n.startsWith(SUB + theirs + "/"))).toEqual([]);
+    expect(out.body.assignmentTrend.find(a => a.assignmentId === mine)).toMatchObject({ submitted: 3, classId: "c1" });
+    expect(out).toEqual(await answer({ ...ctx.container }, { tenant: T1 }, FULL_SCAN));
+    expect(out).toEqual(await answer({ ...ctx.container }, { tenant: T1 }, PRE_A2));
   });
 });
 
