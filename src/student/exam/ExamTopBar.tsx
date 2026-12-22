@@ -30,13 +30,14 @@ const showsTopBarSave = (kind: SaveStateKind) => SAVE_PROBLEM_KINDS.has(kind);
 
 // UX-S3 (docs/enterprise-ux-student-s3.md §2.3) — the result page reuses this bar: there the page's own <h1> is the result heading,
 // so the title renders as text (`titleAs="p"`), and its back control is named «رجوع» (the page keeps its «العودة إلى المهام» button).
-export default function ExamTopBar({ title, context, onBack, timer, titleAs = "h1", backLabel = "العودة إلى المهام", save = null }: { title: string; context: string; onBack: () => void; timer: TopBarTimer | null; titleAs?: "h1" | "p"; backLabel?: string; save?: TopBarSave | null }) {
+// B2 Review Fix 2 — `backDisabled`: the page disables the back control while a strict exit saves and ends the attempt.
+export default function ExamTopBar({ title, context, onBack, timer, titleAs = "h1", backLabel = "العودة إلى المهام", save = null, backDisabled = false }: { title: string; context: string; onBack: () => void; timer: TopBarTimer | null; titleAs?: "h1" | "p"; backLabel?: string; save?: TopBarSave | null; backDisabled?: boolean }) {
   const Title = titleAs;
   const saveProblem = save && showsTopBarSave(save.kind) ? save : null;
   const SaveIcon = saveProblem?.kind === "retrying" ? IconRefresh : IconWarning;
   return (
     <header className="iex-topbar">
-      <IconButton label={backLabel} icon={<IconChevronBack size={18} className="eb-flip-rtl" />} onClick={onBack} className="iex-topbar-back" />
+      <IconButton label={backLabel} icon={<IconChevronBack size={18} className="eb-flip-rtl" />} onClick={onBack} className="iex-topbar-back" disabled={backDisabled} />
       <div className="iex-topbar-text">
         <Title className="iex-topbar-title">{title}</Title>
         {context && <p className="iex-topbar-context">{context}</p>}

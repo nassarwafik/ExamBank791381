@@ -62,3 +62,19 @@ export function actionSaveRetryDelay(failures: number, remainingMs: number | nul
   if (!(room > 0)) return null;
   return Math.min(delay, room);
 }
+
+/**
+ * Review Fix 2 (Q8) — an automatic retry is scheduled this much ahead of the margin before the end (or the closing time), and none is
+ * SENT once the margin is reached: `retryTooLate` is checked again just before each retry goes out, on the server-anchored clock. The
+ * lead lets a retry whose timer fires a little late (the browser) still find the margin intact; without it a retry moved to the
+ * margin would always be refused by that check.
+ */
+export const SAVE_SEND_LEAD_MS = 250;
+/** The time left that the retry schedules use: the time left less the lead; null when there is no end. */
+export function leadRemaining(remainingMs: number | null): number | null {
+  return remainingMs === null ? null : remainingMs - SAVE_SEND_LEAD_MS;
+}
+/** True when a retry may no longer be sent: at or after the end (or closing time) less the margin. Null (no end): never. */
+export function retryTooLate(remainingMs: number | null): boolean {
+  return remainingMs !== null && remainingMs <= SAVE_DEADLINE_MARGIN_MS;
+}
