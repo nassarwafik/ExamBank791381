@@ -172,9 +172,9 @@ Limits per sweep run (`SWEEP_LIMITS` in `api/src/lib/coding/grading-recovery.js`
 | | Runs per day | Re-dispatches per day (× 12) | Submission files scanned per day (× 200) |
 |---|---|---|---|
 | As scheduled (every 10 min) | 144 | about 1,728 | about 28,800 |
-| As measured (29–30 runs in 7 days) | about 4 | about 48–51 | about 800–860 |
+| As measured (29–30 runs in 7 days) | about 4.1–4.3 | about 50 (49.7–51.4) | about 830–860 (829–857) |
 
-Two consequences:
+These are maximum capacities, not the number of dispatches that actually happened. Two consequences:
 
 - **One full pass is slow.** The sweep walks *every* file under `platform/submissions/` with a durable cursor, 200 per run. A
   full pass over N files needs at least N / 200 runs. For example, 2,000 files need 10 runs: about 100 minutes as scheduled,
@@ -200,7 +200,12 @@ In the assignment's gradebook, the coding summary card shows counts:
 A student sees the answer as still being graded (or delayed), never as zero.
 
 **Rule of thumb:** a coding result normally completes within minutes of submission. If `بحاجة لإعادة محاولة` or `متأخر` is
-above zero, or `قيد التصحيح` stays above zero for more than an hour, use the bulk retry.
+above zero, or `قيد التصحيح` stays above zero for more than an hour:
+
+1. if the button `إعادة محاولة التصحيح البرمجي` is shown, use it (7.4);
+2. if it is not shown, the open targets are only never-dispatched `pending` ones (the gap in 7.4). Then use the teacher's
+   on-device grading, `صحّح جميع الطلاب على جهازي`, for C# and Python answers on a desktop computer; for other languages, or
+   when that is not possible, ask the owner for a manual dispatch of the recovery workflow (7.4).
 
 ### 7.4 Bulk retry (the fallback)
 
@@ -214,11 +219,40 @@ In the gradebook of the assignment: **`إعادة محاولة التصحيح ا
 - If more remains, the notice says so (`أعد تنفيذ الإجراء لمتابعتها`). Click again until it reports nothing left; the server
   keeps the place between clicks. A target retried less than 2 minutes ago is skipped, and two clicks at once get
   `BULK_RETRY_BUSY`. Both are normal.
-- **Known gap (not changed here):** the button is shown only when a target is *retryable* or *stale* (`needsCodingRetry` in
-  `src/assignments/codingRecovery.ts`). A target that stayed `pending` (never dispatched) counts only under `قيد التصحيح`, and the
-  button does not appear for it alone, although the API would accept it. If `قيد التصحيح` stays above zero for hours with no
-  button, the **owner** can start one sweep by hand: GitHub → Actions → *Coding Grading Recovery* → **Run workflow**. That runs
-  the workflow as it is and changes nothing. This is the owner's action, never an agent's.
+- **Known product gap (found in O1; not fixed here, left for a later owner decision):** the bulk retry button is shown only when
+  a target is *retryable* or *stale* (`needsCodingRetry`, `src/assignments/codingRecovery.ts:8-10`; `src/assignments/Gradebook.tsx:115`).
+  A target that stayed `pending` (never dispatched) counts only under `قيد التصحيح`, so the button does not appear for it alone,
+  although the API would accept it (`bulkEligible`, `api/src/lib/coding/grading-recovery.js:451-455`). This happens only when the
+  host stopped between saving the attempt and dispatching it. The two ways out follow.
+
+**Teacher's way out for C# and Python: `صحّح جميع الطلاب على جهازي`.** The gradebook shows this button whenever any coding target
+is open, `pending` included (`assignmentCodingOpen`, `src/assignments/codingRecovery.ts:30-32`; `src/assignments/Gradebook.tsx:116`).
+The server accepts `pending`, `dispatched` and `retryable` targets for it (`ACTIVE_STATES`, `api/src/lib/coding/official-grading.js:68`,
+used at `api/src/lib/coding/device-grading.js:61`). Limits:
+
+- C# and Python answers only (`DEVICE_LANGUAGES`, `api/src/lib/coding/device-grading.js:51-52`);
+- on a desktop computer only (`isDesktopViewport`, `src/assignments/Gradebook.tsx:77`, `:116`);
+- the device reports raw evidence and the API decides the mark (`AGENTS.md` §1, §10).
+
+**Owner's way out for any language: a manual dispatch of the recovery workflow.** GitHub → Actions → *Coding Grading Recovery*
+→ **Run workflow**. This is the owner's action, never an agent's. What it does:
+
+- **It changes no configuration:** not the schedule, the URL, the key or the limits.
+- **It acts on production data.** It re-sends due `pending`, stale `dispatched` and `retryable` targets to the Runner, and flags
+  targets whose automatic attempts are used up as *exhausted*.
+- **It never re-grades or zeroes anything.**
+  - It re-sends the **same** revision with the **same** deterministic job id and grading key, and the Runner deduplicates them
+    (`api/src/lib/coding/grading-recovery.js:9-10`).
+  - Each re-send is first claimed with a compare-and-set on the submission. A teacher retry, a callback or an override that
+    lands in between wins (`:14-17`, `:140`).
+  - Complete targets are never touched (`:13`, `:62`).
+  - A repeated callback never changes a mark already applied (`AGENTS.md` §10).
+- **One run is not one full pass.** Each run continues from the durable cursor over **all** submission files and advances it
+  by at most 200 files (`SWEEP_LIMITS`, `:33`). It can stop sooner, at 12 re-dispatches or 25 seconds. The cursor then stays
+  before the page it did not finish, so the next run resumes there (`:200-239`; `:233`).
+- **Repeat the dispatch until the stuck count clears, or until the run's summary shows `cycleCompleted: true`** (7.5). A full
+  pass needs about N / 200 runs for N submission files: about 10 runs for 2,000 files. Wait for each run to finish: two at
+  once are serialised (one gets `SWEEP_BUSY`).
 
 ### 7.5 What the owner can read
 
@@ -266,7 +300,10 @@ Agents never configure Azure (`AGENTS.md` §2, §11). Every step below is the ow
 >   stay with the GitHub probe (`production-health.yml`);
 > - **one** test location, every **10 or 15 minutes**, retries on;
 > - an **email** alert to the owner through an action group (free at this volume: 8.2);
-> - about **USD 1.5–3 a month** (8.2);
+> - about **USD 1.5–3 a month** (8.2). That range holds **only in the regions listed in 8.2**: East US, East US 2, West US 2,
+>   West US 3, North Europe, West Europe, UAE North and Qatar Central. Some regions cost more at a 10-minute interval: West India
+>   about USD 3.02, Japan East 3.18, UAE Central 3.77, Brazil South 4.38, Brazil Southeast about 5.04. **Pick a region from
+>   that list, or re-check the cost before configuring** (open point 2 below);
 > - configured **by the owner** with the steps in 8.5. The owner checks the actual cost in Cost Management after the first day
 >   (8.5, step 7).
 >
@@ -431,6 +468,13 @@ This was the alternative if the owner accepted no cost. It applies again only if
 - Section 8, follow-up: the owner's choice of 2026-12-22 is recorded: the cheapest paid probe (one standard test of
   `/api/health`, one location, every 10 or 15 minutes, email alert, about USD 1.5–3 a month), as an explicit exception to the
   earlier "no new paid service" condition. The steps now follow that setup; the other options stay as alternatives.
+- Review fix 1:
+  - 7.3 and 7.4 say what a manual sweep dispatch really does: it repeats until `cycleCompleted: true`, and it re-sends
+    targets in production idempotently.
+  - They add the teacher's on-device grading for never-dispatched targets (C# and Python, desktop only).
+  - They record the hidden-button gap for a later owner decision.
+  - The decision 16 cost range is conditioned on the region.
+  - The daily capacity is corrected to about 50 (49.7–51.4).
 - Section 1: the production health row now points to the measured cadence.
 - **Not changed:** no workflow, script, setting, Azure resource or scorecard status. OP-08 and OP-11 stay `PARTIAL`. OP-08 is
   revisited only after the owner has configured a probe.
