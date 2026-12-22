@@ -267,16 +267,22 @@ describe("8A-6 AI — the prompt is the server's recomputation of exactly the re
     expect(r.status).toBe(200);
     expect(r.jsonBody).toMatchObject({ ok: true, advice: "نصيحة", scope: { mode: "global", classId: "", studentId: "" } });
     expect(h.prompts[0]).toContain("كل الصفوف · جميع الطلاب");
-    expect(h.prompts[0]).toContain("الصف أ"); expect(h.prompts[0]).toContain("الصف ب");
-    expect(h.prompts[0]).not.toContain("صف مؤرشف");
+    // Phase I1 (owner decision 2026-12-22): the two current classes are compared under codes; no class name leaves the server.
+    expect(h.prompts[0]).toMatch(/مقارنة الصفوف:\n- «صف أ»: [^\n]*\n- «صف ب»: /);
+    for (const name of ["الصف أ", "الصف ب", "صف مؤرشف"]) expect(h.prompts[0]).not.toContain(name);
     expect(h.prompts[0]).toContain("متوسط العلامات: 60%");
+  });
+  it("global: the teacher reads the real class names in the comparison order (Phase I1 restoration)", async () => {
+    const r = await aiHarness(school(), "قارن «صف أ» مع «صف ب».").post({});
+    expect(r.jsonBody.advice).toBe("قارن الصف أ مع الصف ب.");
   });
   it("class: only that class — no other class name, student or comparison", async () => {
     const h = aiHarness();
     const r = await h.post({ classId: "A" });
     expect(r.jsonBody.scope).toEqual({ mode: "class", classId: "A", studentId: "" });
     const p = h.prompts[0];
-    expect(p).toContain("الصف الصف أ · جميع طلاب الصف");
+    expect(p).toContain("الصف «صف أ» · جميع طلاب الصف");   // Phase I1: the class is a code
+    expect(p).not.toContain("الصف أ");
     expect(p).toContain("متوسط العلامات: 62%");
     for (const foreign of ["الصف ب", NAMES.B1, "مقارنة الصفوف", "الإحصاء"]) expect(p).not.toContain(foreign);
   });
@@ -285,9 +291,14 @@ describe("8A-6 AI — the prompt is the server's recomputation of exactly the re
     const r = await h.post({ classId: "A", studentId: "S1" });
     expect(r.jsonBody.scope).toEqual({ mode: "student", classId: "A", studentId: "S1" });
     const p = h.prompts[0];
-    expect(p).toContain(NAMES.S1);
+    expect(p).toContain("اسم الطالب: «طالب ١»");   // Phase I1: the student is a code; the name never leaves the server
+    expect(p).not.toContain(NAMES.S1);
     expect(p).toContain("المعدل العام: 90%");
     for (const foreign of [NAMES.S2, NAMES.S3, NAMES.B1, "20%", "62%", "55%"]) expect(p).not.toContain(foreign);
+  });
+  it("student: the teacher reads the student's real name (Phase I1 restoration)", async () => {
+    const r = await aiHarness(school(), "«طالب ١» يحتاج مراجعة.").post({ classId: "A", studentId: "S1" });
+    expect(r.jsonBody.advice).toBe(NAMES.S1 + " يحتاج مراجعة.");
   });
   it("the date range narrows the AI scope exactly like the dashboard", async () => {
     const h = aiHarness();
