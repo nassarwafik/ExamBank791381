@@ -72,14 +72,22 @@ describe("P2 — the session-check screen waits for the teacher's shell", () => 
   }, 15000);
 
   it("a failed preload does not hold the screen: the gate's lazy path loads the shell (status line, then the shell)", async () => {
-    control.gate = Promise.resolve();
-    control.failures = 2;                                             // the preload at App's module start, then the effect's (a stale chunk)
+    let release: () => void = () => {};
+    control.gate = new Promise<void>(r => { release = r; });          // the chunk fails only after the session is validated
+    control.failures = 1;                                             // one attempt in flight (App's module start; the effect finds it)
     const { App, preload } = await freshApp();
     const watch = watchLoading();
     render(<App />);
+    await vi.waitFor(() => expect(vi.mocked(fetch).mock.calls.some(c => String(c[0]).includes("/api/platform-session"))).toBe(true));
+    await new Promise(r => setTimeout(r, 50));
+    expect(screen.getByText(CHECKING)).toBeTruthy();                  // held while the chunk is on its way
+    const t0 = Date.now();
+    release();
+    await vi.waitFor(() => expect(screen.queryByText(CHECKING)).toBeNull());
+    expect(Date.now() - t0).toBeLessThan(capOf(preload) / 2);        // released by the failure itself, not by the cap
     expect(await screen.findByRole("complementary", { name: "التنقل الرئيسي" })).toBeTruthy();
     watch.stop();
-    expect(control.imports).toBe(3);                                  // two failed preloads, then the gate's own lazy import
+    expect(control.imports).toBe(2);                                  // the failed preload, then the gate's own lazy import
     expect(watch.seen.loading).toBe(true);                            // the lazy path's status line was shown meanwhile
     expect(preload.teacherAppShellPreloadState()).toBe("failed");     // the preload itself is not retried by the gate
   }, 15000);
