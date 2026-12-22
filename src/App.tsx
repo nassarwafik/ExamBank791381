@@ -33,7 +33,7 @@ const VolunteerPage = lazy(lazyWithRetry(() => import("./volunteerScreens/Volunt
 const StructuredExamBuilder = lazy(lazyWithRetry(() => import("./StructuredExamBuilder"), "structured-exam-builder"));
 const SmartStructuredExamImportWizard = lazy(lazyWithRetry(() => import("./SmartStructuredExamImportWizard"), "smart-structured-import"));
 import { withTrackingCode } from "./lib/requestTrace";
-import { isStructuredExam } from "./examTypes";
+import { isStructuredExam } from "./examShape";   // P2 — not ./examTypes: that module carries the question type catalog
 import type { StructuredExam, BuilderImageAsset } from "./examTypes";
 import { useAutoRefresh } from "./ui/useAutoRefresh";
 import { SAVE_LABELS } from "./teacher/saveLabels";
@@ -71,7 +71,17 @@ import { createEmptyImportSession } from "./importSession";
 import type { ImportSessionState } from "./ImportQuestionsPanel";
 import { IconUser, IconLock, IconWarning, IconChevronDown, IconImage, IconSparkles, IconGraduation, IconAssignments, IconProjects, IconBook, IconHeart } from "./icons";
 import BrandMark from "./ui/BrandMark";
-import TeacherAppShell from "./shell/TeacherAppShell";
+// P2 — the teacher's app shell loads as its own chunk (./shell/TeacherAppShellGate, ./shell/teacherAppShellPreload: preloaded once a
+// teacher is known, rendered directly when ready). Its stylesheets stay HERE, at the shell's former place in the import order, so
+// the stylesheet cascade is unchanged (src/startupBundle.p2.test.ts).
+import "./ui/schoolBadge.css";
+import "./ui/ui.css";
+import "./ui/kit.css";
+import "./shell.css";
+import "./shell/teacher-nav-21e.css";
+import "./shell/bottom-bar.css";
+import TeacherAppShell from "./shell/TeacherAppShellGate";
+import { preloadTeacherAppShell } from "./shell/teacherAppShellPreload";
 import { parseTeacherAccess, type TeacherAccessView } from "./shell/teacherAccess";
 import { useBagrutEntry } from "./bagrutScreens/bagrutEntry";
 import { useVolunteerEntry } from "./volunteerScreens/volunteerEntry";
@@ -470,6 +480,10 @@ function App() {
   // starts in the "checking" state when a token is already stored (a fresh visitor sees the login form
   // immediately). sessionStorage remains the token store — nothing moves to localStorage.
   const [sessionChecking, setSessionChecking] = useState(() => Boolean(getStoredToken()));
+  // P2 — the teacher's app shell is its own chunk: it starts loading as soon as a teacher session is known (a stored one while the
+  // server validates it, a role the server establishes), so the shell usually renders directly, without a loading step. Loading the
+  // shell's code is not a teacher request: nothing is sent to the API and nothing is rendered from the (still unverified) stored role.
+  useEffect(() => { if (token && sessionRole === "teacher") void preloadTeacherAppShell(); }, [token, sessionRole]);
 
   // PROD HOTFIX §2 — a session is "validated" ONLY once /api/platform-session has AUTHORITATIVELY returned a role
   // (a 200 with ok:true + role), or a fresh login just established one. A stored token whose validation is currently
@@ -1163,6 +1177,10 @@ function App() {
           withTrackingCode(data.error || "تعذر تسجيل الدخول.", response.status, response)
         );
       }
+
+      // P2 — a teacher enters once the shell's chunk has loaded (or failed: the gate's lazy path then loads it with the one-shot
+      // recovery), so the workspace appears directly; the button keeps «جارٍ الدخول...» meanwhile. preloadTeacherAppShell never rejects.
+      if ((data.role || "teacher") === "teacher") await preloadTeacherAppShell();
 
       sessionStorage.setItem(
         "examBankBuilderToken",

@@ -12,8 +12,8 @@ exports.GRADING_POLICY_LABELS = {
     capScore: "تصحيح الإجابات مع سقف للعلامة",
     firstNAnswered: "تصحيح أول عدد محدد من الإجابات"
 };
-const isStructuredExam = (exam) => !!exam && typeof exam === "object" && Array.isArray(exam.sections);
-exports.isStructuredExam = isStructuredExam;
+var examShape_1 = require("./examShape");
+Object.defineProperty(exports, "isStructuredExam", { enumerable: true, get: function () { return examShape_1.isStructuredExam; } });
 function examQuestionCount(exam) {
     if (!exam || typeof exam !== "object")
         return 0;
