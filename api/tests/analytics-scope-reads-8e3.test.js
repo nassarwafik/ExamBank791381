@@ -231,7 +231,9 @@ describe("E. AI reuse — one canonical computation, no independent submission s
     let prompt = "";
     const deps = { requireBuilderAuth: () => ({ ok: true }), container: ctx.container, createAiClient: async () => ({ chat: { completions: { create: async ({ messages }) => { prompt = messages[1].content; return { choices: [{ message: { content: "نصيحة" } }] }; } } } }) };
     const r = await handler({ method: "POST", url: "https://x/api/teacher-analytics-ai", json: async () => ({ classId: "c1", studentId: "s01" }) }, deps);
-    expect(r.status).toBe(200); expect(prompt).toContain("طالب s01"); expect(prompt).not.toMatch(/s02|s03|s04|f001/);
+    expect(r.status).toBe(200); expect(prompt).not.toMatch(/s02|s03|s04|f001/);
+    // Phase I1 (owner decision 2026-12-22): the analysed student and the class reach the provider as codes, never by name.
+    expect(prompt).toContain("اسم الطالب: «طالب ١»"); expect(prompt).toContain("الصف: «صف أ»"); expect(prompt).not.toMatch(/s01|صف 1/);
     expect(st.subLists()).toEqual([]); expect(st.subs()).toEqual([P("P1", "s01"), P("P2", "s01"), P("P_old", "s01")]);
   });
 });

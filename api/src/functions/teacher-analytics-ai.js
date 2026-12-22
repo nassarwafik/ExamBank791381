@@ -10,6 +10,8 @@ const { ASSIGNMENTS_CAPABILITY, widgetsOf, widgetDenied } = require("../lib/dash
 const { tenantOf } = require("../lib/teacher-tenancy");
 const { getContainer } = require("../lib/platform-storage");
 const { computeTeacherAnalytics, AnalyticsScopeError } = require("../lib/teacher-analytics-core");
+// Phase I1 — no student or class name reaches the provider: per-request codes, restored in the answer on the server.
+const { createPseudonyms } = require("../lib/ai-pseudonyms");
 
 // Same default provider (GLM via the Z.ai-compatible endpoint) already used by
 // interpret-exam-request.js for teacher-facing AI features in this project.
@@ -35,22 +37,23 @@ function timestamp(value) {
 // Phase 8A — the prompt is built ONLY from the scoped result the dashboard shows for the same request. GLOBAL: every
 // current class (the class comparison exists only here). CLASS: that class alone (no other class appears anywhere).
 // STUDENT: buildStudentPrompt over the one student's records — no classmate name or figure can reach the model.
-function buildScopePrompt(data) {
+// Phase I1 — every name field goes through `names` (a placeholder, a code once sealed) and every free text through names.text().
+function buildScopePrompt(data, names) {
   const k = data.kpis;
   const isClass = data.scope.mode === "class";
   const topics = data.topicAnalytics.slice(0, 8)
-    .map(t => "- " + t.topic + ": " + pct(t.average) + " (" + t.gradedQuestions + " إجابة مصححة)")
+    .map(t => "- " + names.text(t.topic) + ": " + pct(t.average) + " (" + t.gradedQuestions + " إجابة مصححة)")
     .join("\n") || "لا توجد بيانات موضوعات كافية بعد.";
   const classes = isClass ? "" : data.classComparison
-    .map(c => "- " + c.name + ": المتوسط " + pct(c.average) + "، نسبة التسليم " + c.completionRate + "%")
+    .map(c => "- " + names.cls(c.classId, c.name) + ": المتوسط " + pct(c.average) + "، نسبة التسليم " + c.completionRate + "%")
     .join("\n") || "لا توجد بيانات صفوف كافية.";
   const followUp = data.followUp.slice(0, 10)
-    .map(f => "- " + f.displayName + ": المعدل " + pct(f.average) + "، الأسباب: " + (f.reasons.join("، ") || "—"))
+    .map(f => "- " + names.student(f.userId, f.displayName) + ": المعدل " + pct(f.average) + "، الأسباب: " + (f.reasons.map(names.text).join("، ") || "—"))
     .join("\n") || "لا يوجد طلاب بحاجة متابعة حاليًا.";
 
   return (isClass
     ? "أنت مساعد تربوي يحلل بيانات أداء صف دراسي واحد في منصة اختبارات إلكترونية اسمها Tadris+، وتقدّم نصائح عملية للمعلم باللغة العربية.\n\n" +
-      "نطاق التحليل: الصف " + data.scope.className + " · جميع طلاب الصف\n"
+      "نطاق التحليل: الصف " + names.cls(data.scope.classId, data.scope.className) + " · جميع طلاب الصف\n"
     : "أنت مساعد تربوي يحلل بيانات الأداء العامة لجميع الصفوف الحالية في منصة اختبارات إلكترونية اسمها Tadris+، وتقدّم نصائح عملية للمعلم باللغة العربية.\n\n" +
       "نطاق التحليل: كل الصفوف · جميع الطلاب\n") +
     "عدد الطلاب: " + k.activeStudents + "، عدد الواجبات المنشورة: " + k.publishedAssignments + "\n" +
@@ -68,22 +71,22 @@ function buildScopePrompt(data) {
     "اكتب الرد كفقرات قصيرة واضحة بالعربية، دون عناوين أو تنسيق برمجي، بأسلوب مباشر وعملي لا يتجاوز 200 كلمة.";
 }
 
-function buildStudentPrompt(detail) {
+function buildStudentPrompt(detail, names) {
   const topics = detail.topicAnalytics.slice(0, 8)
-    .map(t => "- " + t.topic + ": " + pct(t.average))
+    .map(t => "- " + names.text(t.topic) + ": " + pct(t.average))
     .join("\n") || "لا توجد بيانات موضوعات كافية بعد لهذا الطالب.";
   const trend = detail.scoreTrend.slice(-6)
-    .map(p => "- " + p.title + ": " + p.percentage + "%")
+    .map(p => "- " + names.text(p.title) + ": " + p.percentage + "%")
     .join("\n") || "لا توجد نتائج كافية لرسم اتجاه.";
 
   return "أنت مساعد تربوي يحلل أداء طالب واحد في منصة اختبارات إلكترونية اسمها Tadris+، وتقدّم نصائح شخصية للمعلم بخصوص هذا الطالب تحديدًا باللغة العربية.\n\n" +
-    "اسم الطالب: " + detail.displayName + "\n" +
-    "الصف: " + (detail.className || "—") + "\n" +
+    "اسم الطالب: " + names.student(detail.userId, detail.displayName) + "\n" +
+    "الصف: " + (detail.className ? names.cls(detail.classId, detail.className) : "—") + "\n" +
     "المعدل العام: " + pct(detail.average) + "\n" +
     "عدد الواجبات المكتملة: " + detail.completed + " من " + detail.assigned + "\n" +
     "عدد الواجبات غير المسلّمة: " + detail.missing + "\n" +
     "اتجاه الأداء: " + (detail.trend === "improving" ? "تحسّن" : detail.trend === "declining" ? "تراجع" : "مستقر") + " (" + detail.trendDelta + "%)\n" +
-    "آخر تسجيل دخول: " + (detail.lastLoginAt || "لم يسجل الدخول بعد") + "\n\n" +
+    "آخر تسجيل دخول: " + (detail.lastLoginAt ? names.text(detail.lastLoginAt) : "لم يسجل الدخول بعد") + "\n\n" +
     "أداء الموضوعات لهذا الطالب:\n" + topics + "\n\n" +
     "تطور آخر الدرجات:\n" + trend + "\n\n" +
     "المطلوب منك:\n" +
@@ -126,15 +129,23 @@ async function handler(request, deps = {}, obs = null) {
       if (mode === "student" && !data.studentDetail) {
         return { status: 404, jsonBody: { ok: false, error: "لا توجد بيانات كافية لهذا الطالب ضمن هذا النطاق." } };
       }
-      const prompt = mode === "student" ? buildStudentPrompt(data.studentDetail) : buildScopePrompt(data);
+      // Phase I1 — the codes follow the existing order: the analysed student (or the follow-up list) first, then the scope's roster;
+      // the scope's class (or the comparison) first, then the teacher's classes. Every known name is searched in the free text.
+      const detail = data.studentDetail;
+      const names = createPseudonyms({
+        students: [...(mode === "student" ? [detail] : data.followUp.slice(0, 10)), ...data.students].map(s => ({ key: s.userId, name: s.displayName })),
+        classes: [...(mode === "student" ? [{ classId: detail.classId, name: detail.className }] : mode === "class" ? [{ classId: data.scope.classId, name: data.scope.className }] : data.classComparison), ...data.classes]
+          .map(c => ({ key: c.classId, name: c.name }))
+      });
+      const sealed = names.seal(mode === "student" ? buildStudentPrompt(detail, names) : buildScopePrompt(data, names));
 
       const zai = await (deps.createAiClient || createZaiClient)();
       const model = process.env.ZAI_MODEL || "glm-5.3-flash";
       const response = await zai.chat.completions.create({
         model,
         messages: [
-          { role: "system", content: "أنت مساعد تربوي محترف، ردودك مباشرة وعملية وباللغة العربية الفصحى فقط، بدون أي تنسيق Markdown أو JSON." },
-          { role: "user", content: prompt }
+          { role: "system", content: "أنت مساعد تربوي محترف، ردودك مباشرة وعملية وباللغة العربية الفصحى فقط، بدون أي تنسيق Markdown أو JSON. أسماء الطلاب والصفوف في البيانات مستبدلة برموز بين «»؛ عند الإشارة إلى طالب أو صف اكتب رمزه كما ورد تمامًا." },
+          { role: "user", content: sealed.text }
         ],
         temperature: 0.4,
         max_tokens: 700
@@ -145,7 +156,7 @@ async function handler(request, deps = {}, obs = null) {
 
       return {
         status: 200,
-        jsonBody: { ok: true, advice: String(advice).trim(), scope: { mode, classId: data.scope.classId, studentId: data.scope.studentId } }
+        jsonBody: { ok: true, advice: sealed.restore(String(advice)).trim(), scope: { mode, classId: data.scope.classId, studentId: data.scope.studentId } }
       };
     } catch (e) {
       if (e instanceof AnalyticsScopeError) return { status: e.httpStatus, jsonBody: { ok: false, error: e.message } };
