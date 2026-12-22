@@ -36,8 +36,9 @@ const approved = Array.isArray(data.approved_phases) ? data.approved_phases : []
 const merged = Array.isArray(data.merged_phases) ? data.merged_phases : [];
 /** Evidence that only says «nothing» — a dash, «لا يوجد», «لا شيء», N/A — is no evidence. */
 const PLACEHOLDER = /^(?:[-–—_.…\s]*|لا يوجد|لا شيء|لا دليل|n\/?a|none|tbd)$/i;
-/** Evidence must point at something checkable: a code span (a path, a SHA, a workflow), a run id, or a named report. */
-const POINTS_AT_SOMETHING = /`[^`]+`|\b\d{8,}\b|تقرير/;
+/** Evidence must point at something checkable: a code span (a path, a SHA, a workflow), a run id, or a NAMED phase report
+ *  («تقرير المرحلة E …», «تقرير D …»). The bare word «تقرير» names nothing and is not evidence. */
+const POINTS_AT_SOMETHING = /`[^`]+`|\b\d{8,}\b|تقرير (?:المرحلة )?[A-Z][A-Z0-9-]*(?![A-Za-z])/;
 const hasEvidence = text => { const t = String(text || "").trim(); return !PLACEHOLDER.test(t) && POINTS_AT_SOMETHING.test(t); };
 
 const count = (rows, key, status) => rows.filter(r => r[key] === status).length;
