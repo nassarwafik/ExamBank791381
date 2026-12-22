@@ -76,6 +76,19 @@ const isTerminalState = s => s === "complete" || s === "reviewRequired";
 // Phase 17D-A — a "dispatched" target older than this has most likely lost its callback (the Recovery Engine re-dispatches the
 // SAME revision; the gradebook counts it as stale). Shared by the recovery policy and the gradebook status.
 const STALE_DISPATCHED_MS = 30 * 60 * 1000;
+// Phase R1 (owner decision 2026-12-22) — a "pending" target that has waited this long WITHOUT a dispatch: the host most likely
+// stopped between committing the attempt and dispatching it (the normal dispatch runs right after the commit). The gradebook counts
+// it as stale, so the teacher's bulk retry is offered, and the bulk retry takes a pending target only from this age, so it never
+// races the normal post-commit dispatch. Shared by the gradebook status and the bulk retry selection (overdueTarget).
+const STUCK_PENDING_MS = 10 * 60 * 1000;
+/** Whether an OPEN target has waited too long for its next step: dispatched without a result for more than STALE_DISPATCHED_MS,
+ *  or pending (never dispatched) for STUCK_PENDING_MS or more — measured from its server-set updatedAt (a force regrade resets it;
+ *  createdAt is not reset). No readable timestamp = old (as the recovery policy). Any other state → false. */
+function overdueTarget(t, nowMs) {
+  if (!isObj(t) || (t.state !== "dispatched" && t.state !== "pending")) return false;
+  const at = typeof t.updatedAt === "string" ? Date.parse(t.updatedAt) : NaN, age = nowMs - (Number.isFinite(at) ? at : 0);
+  return t.state === "dispatched" ? age > STALE_DISPATCHED_MS : age >= STUCK_PENDING_MS;
+}
 // Phase 17D-B2 — the delivery lease: longer than one dispatch (DISPATCH_TIMEOUT_MS) plus its storage round trips, short enough that
 // a crashed dispatcher delays a retry by seconds; a stored expiry further than maxFutureMs ahead is treated as invalid.
 const DELIVERY_LEASE = Object.freeze({ ttlMs: 30 * 1000, maxFutureMs: 2 * 60 * 1000, claimAttempts: 4 });
@@ -302,8 +315,9 @@ function planCodingGrading(exam, attempt, { assignmentId, studentId, now } = {})
 
 /**
  * Phase 17D-A — the teacher-facing AGGREGATE coding grading status of one attempt: { pending, retryable, stale } counts (pending
- * includes a freshly dispatched target; stale = dispatched longer than STALE_DISPATCHED_MS ago), or null when nothing is open.
- * Never a technical code, job id, grading key or recovery internals.
+ * includes a freshly dispatched target; stale = dispatched longer than STALE_DISPATCHED_MS ago, or — Phase R1 — pending without a
+ * dispatch for STUCK_PENDING_MS or more: overdueTarget), or null when nothing is open. The teacher's bulk retry applies the same
+ * per-target rule (bulkEligible). Never a technical code, job id, grading key, timestamp or recovery internals.
  */
 function codingGradingStatus(attempt, nowMs = Date.now()) {
   const t = attempt && attempt.codingGrading && isObj(attempt.codingGrading.targets) ? attempt.codingGrading.targets : null;
@@ -312,7 +326,7 @@ function codingGradingStatus(attempt, nowMs = Date.now()) {
   for (const x of Object.values(t)) {
     if (!isObj(x) || isTerminalState(x.state)) continue;
     if (x.state === "retryable") out.retryable++;
-    else if (x.state === "dispatched" && nowMs - (Number.isFinite(Date.parse(x.updatedAt)) ? Date.parse(x.updatedAt) : 0) > STALE_DISPATCHED_MS) out.stale++;   // no timestamp = old (as the recovery policy)
+    else if (overdueTarget(x, nowMs)) out.stale++;                                          // no timestamp = old (as the recovery policy)
     else out.pending++;
   }
   return out.pending + out.retryable + out.stale > 0 ? out : null;
@@ -945,7 +959,7 @@ function teacherCodingSummary(attempt) {
 }
 
 module.exports = {
-  JOB_PREFIX, OFFICIAL_PATH, ENGINE, ACTIVE_STATES, TERMINAL_STATES, STALE_DISPATCHED_MS, legacyAutoGradingWithhold, reviewRequiredTarget, DELIVERY_LEASE, officialJobId, officialTargetRef, officialLimits, targetAuthority, planCodingGrading, autoGradingPending, questionAutoGradingPending, codingGradingStatus, studentCodingGradingStatus, buildOfficialRunnerJob,
+  JOB_PREFIX, OFFICIAL_PATH, ENGINE, ACTIVE_STATES, TERMINAL_STATES, STALE_DISPATCHED_MS, STUCK_PENDING_MS, overdueTarget, legacyAutoGradingWithhold, reviewRequiredTarget, DELIVERY_LEASE, officialJobId, officialTargetRef, officialLimits, targetAuthority, planCodingGrading, autoGradingPending, questionAutoGradingPending, codingGradingStatus, studentCodingGradingStatus, buildOfficialRunnerJob,
   dispatchOfficialJob, ensureCodingGradingJobs, dispatchPlannedGrading, regradeTarget, validateCallbackBody, applyOfficialCallback, teacherCodingEvidence, teacherCodingSummary, overrideScoreOf, mutateTarget, manualRecovery, resolveCodingTarget,
   // Teacher-device grading (device-grading.js) — the SAME scoring, job-state and final side effects as the Runner callback
   scoreCompleteEvidence, isTerminalState, setJobState, finalSideEffects

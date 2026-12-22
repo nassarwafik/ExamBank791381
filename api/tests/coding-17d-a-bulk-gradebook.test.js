@@ -31,7 +31,8 @@ function classroom(situations) {
     const studentId = X.sid(i + 1);
     addStudent(ctx, studentId);
     X.commitAttempt(ctx, { studentId, ...(s === "no-answer" ? { answers: {} } : {}) });
-    if (s === "pending" || s === "no-answer") return;
+    if (s === "pending" || s === "no-answer") return;                                         // pending: saved 60 minutes ago, never dispatched
+    if (s === "queued") X.age(ctx, { studentId, state: "pending", minutesAgo: 1 });               // Phase R1: saved a minute ago (still «in grading»)
     if (s === "fresh") X.age(ctx, { studentId, state: "dispatched", minutesAgo: 5 });
     else if (s === "stale") X.age(ctx, { studentId, state: "dispatched", minutesAgo: 45 });
     else if (s === "complete") X.age(ctx, { studentId, state: "complete", minutesAgo: 30 });
@@ -126,7 +127,9 @@ describe("R30 — Gradebook aggregate coding status; student payload unchanged",
   });
 
   it("R30b the teacher GET carries per-attempt status + an assignment summary — never codes, job ids, keys or recovery internals", async () => {
-    const ctx = classroom(["pending", "retryable", "stale", "complete", "exhausted"]);
+    // Phase R1: the first row is a pending target saved a minute ago. A pending target saved 60 minutes ago without a dispatch is
+    // now stale (owner decision 2026-12-22; api/tests/coding-retry-stuck-pending-r1.test.js).
+    const ctx = classroom(["queued", "retryable", "stale", "complete", "exhausted"]);
     const res = await results().handler(F.teacherRequest("/api/assignment-results?assignmentId=" + F.AID, null, "GET"), { requireBuilderAuth: teacherAuth, getContainer: () => ctx.container }, null);
     expect(res.status).toBe(200);
     const rows = Object.fromEntries(res.jsonBody.students.map(s => [s.studentId, s]));

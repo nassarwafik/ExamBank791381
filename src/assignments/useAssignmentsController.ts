@@ -415,7 +415,7 @@ export function useAssignmentsController({ token, classes, currentExam, onCopyLi
   async function bulkCodingRetry() {
     if (!resultsFor) return;
     const item = resultsFor;
-    if (!(await confirm({ message: "سيُعاد إرسال الأسئلة البرمجية التي لم يكتمل تصحيحها الآلي إلى خادم التنفيذ بنفس الإصدار. لن تتغير الإجابات أو المراجعات اليدوية.", title: "إعادة محاولة التصحيح البرمجي", confirmLabel: "إعادة المحاولة" }))) return;
+    if (!(await confirm({ message: "سيُعاد إرسال الأسئلة البرمجية المتعثرة إلى خادم التنفيذ بنفس الإصدار: ما تعذّر إرساله أو تنفيذه، وما بقي عشر دقائق دون إرسال، وما لم يصل ردّه منذ نصف ساعة. لن تتغير الإجابات أو المراجعات اليدوية.", title: "إعادة محاولة التصحيح البرمجي", confirmLabel: "إعادة المحاولة" }))) return;
     setBusy(true); setError(""); setNotice("");
     let r: { scheduled: number; hasMore: boolean } | null = null;
     try { r = await api<{ scheduled: number; hasMore: boolean }>("/api/coding/bulk-retry", { method: "POST", body: JSON.stringify({ assignmentId: item.assignmentId }) }); }

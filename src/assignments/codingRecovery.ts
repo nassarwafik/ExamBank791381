@@ -4,7 +4,8 @@ import type { Attempt, CodingEvidenceTotals, CodingGradingStatus } from "./types
 
 export type CodingBadge = { tone: "info" | "warn"; label: string };
 
-/** Something needs a teacher retry (a retryable or a stale dispatched target). */
+/** Something needs a teacher retry: a retryable target, or a stale one — dispatched without a result for over 30 minutes, or (Phase R1,
+ *  owner decision 2026-12-22) never dispatched for 10 minutes or more. The SERVER classifies stale; this only reads its counts. */
 export function needsCodingRetry(s?: CodingGradingStatus | null): boolean {
   return !!s && (s.retryable > 0 || s.stale > 0);
 }
