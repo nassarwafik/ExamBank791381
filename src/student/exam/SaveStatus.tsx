@@ -9,7 +9,8 @@ import { canManualRetry, formatLastSaved, saveStateHint, saveStateLabel, type Sa
  * Phase 21E.3 — the label is no longer a live region (it announced every pending → saving → saved cycle of every edit). The
  * page's single polite announcer says only the changes that matter (examAnnouncements.saveAnnouncement).
  */
-type Props = { kind: SaveStateKind; lastSavedAt: string; onRetry: () => void };
+// B1 review fix — `retryButton={false}` when the page shows its one retry button elsewhere (the running exam's sticky bar, ExamTopBar).
+type Props = { kind: SaveStateKind; lastSavedAt: string; onRetry: () => void; retryButton?: boolean };
 
 // Never label a permissively parsed date (e.g. "0" or February 30) as a
 // confirmed server instant. The server writes UTC ISO with optional milliseconds.
@@ -23,11 +24,11 @@ function recoveryStamp(value: string) {
   return { time: formatLastSaved(value), date };
 }
 
-export default function SaveStatus({ kind, lastSavedAt, onRetry }: Props) {
+export default function SaveStatus({ kind, lastSavedAt, onRetry, retryButton = true }: Props) {
   const recovery = kind === "offline" || kind === "error" ? recoveryStamp(lastSavedAt) : null;
   const savedTime = kind === "saved" || kind === "pending" ? formatLastSaved(lastSavedAt) : "";
   const hint = saveStateHint(kind);
-  const showRetry = canManualRetry(kind);
+  const showRetry = retryButton && canManualRetry(kind);
   const Icon = kind === "saved" ? IconCheck : kind === "saving" || kind === "retrying" ? IconRefresh : kind === "offline" || kind === "error" ? IconWarning : null;
   return (
     <div className={"iex-save iex-save-" + kind}>

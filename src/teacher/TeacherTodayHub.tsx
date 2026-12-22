@@ -127,11 +127,11 @@ function ProjectEvaluationCard({ data, onOpen, onOpenAll }: { data: ProjectEvalu
     <>
       <p className="eb-today-note">{studentsNeeding(data.studentsWithUngradedStages)} · {stagesWaiting(data.totalUngradedStages)}</p>
       <ul className="eb-attention-list" aria-label="طلاب بانتظار تقييم مراحل المشروع">
-        {data.attention.slice(0, PREVIEW * 2).map(r => (
+        {data.attention.slice(0, PREVIEW * 2).map((r, n) => (
           <li key={r.studentId + ":" + r.projectCode}>
-            <button type="button" className="eb-attention-item" onClick={() => onOpen(r)} aria-label={"افتح مشروع " + r.projectTitle + " لتقييم " + r.displayName + " — " + stagesText(r)}>
+            <button type="button" className="eb-attention-item" onClick={() => onOpen(r)} aria-label={"افتح مشروع " + r.projectTitle + " لتقييم " + r.displayName + " — " + stagesText(r)} aria-describedby={id + "-meta-" + n}>
               <span className="eb-attention-item-label">{r.displayName} — {r.projectTitle}</span>
-              <span className="eb-attention-item-meta" dir="auto">{stagesText(r)}{r.className ? " · " + r.className : ""}</span>
+              <span className="eb-attention-item-meta" dir="auto" id={id + "-meta-" + n}>{stagesText(r)}{r.className ? " · " + r.className : ""}</span>
             </button>
           </li>
         ))}
@@ -162,11 +162,11 @@ function ProjectReviewCard({ review, onOpen, onOpenAll }: { review: ProjectRevie
         <>
           <p className="eb-today-note">{count(n, STAGES)} {count(review.studentsAwaitingReview, FROM_STUDENTS)}</p>
           <ul className="eb-attention-list" aria-label="طلاب سلّموا مراحل مشروع للمراجعة">
-            {shown.map(r => (
+            {shown.map((r, i) => (
               <li key={r.studentId + ":" + r.projectCode}>
-                <button type="button" className="eb-attention-item" onClick={() => onOpen(r)} aria-label={"افتح مشروع " + r.projectTitle + " لمراجعة " + r.displayName + " — " + count(r.readyStages, STAGES) + " بانتظار المراجعة"}>
+                <button type="button" className="eb-attention-item" onClick={() => onOpen(r)} aria-label={"افتح مشروع " + r.projectTitle + " لمراجعة " + r.displayName + " — " + count(r.readyStages, STAGES) + " بانتظار المراجعة"} aria-describedby={id + "-meta-" + i}>
                   <span className="eb-attention-item-label">{r.displayName} — {r.projectTitle}</span>
-                  <span className="eb-attention-item-meta" dir="auto">{count(r.readyStages, STAGES)} بانتظار المراجعة · {stagesText(r)}{r.className ? " · " + r.className : ""}</span>
+                  <span className="eb-attention-item-meta" dir="auto" id={id + "-meta-" + i}>{count(r.readyStages, STAGES)} بانتظار المراجعة · {stagesText(r)}{r.className ? " · " + r.className : ""}</span>
                 </button>
               </li>
             ))}
@@ -190,10 +190,13 @@ function Card({ id, title, count, tone, items, empty, actionLabel, onAction, sum
   let body: ReactNode;
   if (shown.length) body = (
     <ul className="eb-attention-list">
-      {shown.map(i => {
+      {shown.map((i, n) => {
+        // Phase E — the aria-label replaces the row's visible text for assistive technology, so the visible second line (class,
+        // counts, due date) is the row's description: two rows of one title in two classes stay distinguishable.
+        const metaId = id + "-meta-" + n;
         const action = i.action && <button type="button" className="eb-button is-quiet is-small eb-today-row-secondary" onClick={i.action.onClick} disabled={i.action.disabled} aria-label={i.action.ariaLabel}>{i.action.label}</button>;
         return i.onOpen
-          ? <li key={i.key} className={"eb-today-row-item" + (action ? " has-action" : "")}><button type="button" className="eb-attention-item eb-today-row-action" onClick={i.onOpen} aria-label={i.ariaLabel}><span className="eb-attention-item-label">{i.label}</span><span className="eb-attention-item-meta">{i.meta}</span></button>{action}</li>
+          ? <li key={i.key} className={"eb-today-row-item" + (action ? " has-action" : "")}><button type="button" className="eb-attention-item eb-today-row-action" onClick={i.onOpen} aria-label={i.ariaLabel} aria-describedby={i.ariaLabel ? metaId : undefined}><span className="eb-attention-item-label">{i.label}</span><span className="eb-attention-item-meta" id={metaId}>{i.meta}</span></button>{action}</li>
           : <li key={i.key} className={"eb-today-row" + (action ? " has-action" : "")}><span className="eb-attention-item-label">{i.label}</span><span className="eb-attention-item-meta">{i.meta}</span>{action}</li>;
       })}
     </ul>
@@ -432,13 +435,15 @@ export default function TeacherTodayHub({ token, onNavigate, onOpenProject, onOp
             {data.recent.map((e, i) => {
               const key = e.kind + ":" + e.assignmentId + ":" + e.studentId + ":" + e.at + ":" + i;
               const avatar = <span className="eb-today-recent-avatar" aria-hidden="true" data-initials={nameInitials(e.studentName)} />;
-              const text = <span className="eb-today-recent-text"><strong>{e.studentName}</strong> {KIND[e.kind] || e.kind} «{e.title}»{typeof e.percentage === "number" ? " · " + Math.round(e.percentage) + "%" : ""} · {e.className}</span>;
-              const time = <time className="eb-today-recent-time" dateTime={e.at} title={exactTime(e.at)}>{sinceText(e.at, now) || fmt(e.at)}</time>;
+              // Phase E — the row button's aria-label drops the score, the class and the time shown on screen: they are its description.
+              const textId = "eb-today-recent-text-" + i, timeId = "eb-today-recent-time-" + i;
+              const text = <span className="eb-today-recent-text" id={textId}><strong>{e.studentName}</strong> {KIND[e.kind] || e.kind} «{e.title}»{typeof e.percentage === "number" ? " · " + Math.round(e.percentage) + "%" : ""} · {e.className}</span>;
+              const time = <time className="eb-today-recent-time" id={timeId} dateTime={e.at} title={exactTime(e.at)}>{sinceText(e.at, now) || fmt(e.at)}</time>;
               const target = openAssignment ? recentActivityTarget(e) : null;
               const tone = KIND_TONE[e.kind] || "neutral";
               // Phase 12B — same text and timestamp; with a safe target the row becomes ONE button (text + time inside).
               return target && openAssignment
-                ? <li key={key} className={"eb-today-recent-entry" + recentMore.beyondClass(i)} data-kind-tone={tone}><button type="button" className="eb-today-recent-item eb-today-recent-action" onClick={openAssignment(target)} aria-label={"افتح واجب " + e.title + " — " + e.studentName + " " + (KIND[e.kind] || e.kind)}>{avatar}{text}{time}</button></li>
+                ? <li key={key} className={"eb-today-recent-entry" + recentMore.beyondClass(i)} data-kind-tone={tone}><button type="button" className="eb-today-recent-item eb-today-recent-action" onClick={openAssignment(target)} aria-label={"افتح واجب " + e.title + " — " + e.studentName + " " + (KIND[e.kind] || e.kind)} aria-describedby={textId + " " + timeId}>{avatar}{text}{time}</button></li>
                 : <li key={key} className={"eb-today-recent-item" + recentMore.beyondClass(i)} data-kind-tone={tone}>{avatar}{text}{time}</li>;
             })}
           </ul>

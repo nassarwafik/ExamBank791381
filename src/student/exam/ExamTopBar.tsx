@@ -1,6 +1,8 @@
+import "./topbar-save.css";
 import IconButton from "../../ui/IconButton";
-import { IconChevronBack, IconHistory } from "../../icons";
+import { IconChevronBack, IconHistory, IconRefresh, IconWarning } from "../../icons";
 import { formatCountdown } from "../../examTimer";
+import { canManualRetry, saveStateLabel, type SaveStateKind } from "../../studentSaveState";
 
 /** The tone vocabulary of examTimer.countdownTone (kept local so examTimer.ts stays untouched). */
 export type CountdownTone = "" | "warn" | "danger";
@@ -13,10 +15,23 @@ export type CountdownTone = "" | "warn" | "danger";
  */
 export type TopBarTimer = { remainingMs: number; tone: CountdownTone };
 
+/**
+ * B1 review fix (Phase E defect 1) — while answers are NOT reaching the server (offline, an automatic retry, retries exhausted) the
+ * sticky bar also carries the save state: the page's save-status card scrolls out of view on a phone and on a desktop, so a sighted
+ * student would otherwise see nothing. The chip shows the canonical label of the derived kind (studentSaveState.ts, unchanged) and,
+ * for the exhausted state only, the page's ONE «إعادة محاولة الحفظ» button (moved here from the card, so it is never doubled). It is
+ * not a live region: the page's single polite announcer already says these changes. Nothing is shown for saved / pending / saving.
+ */
+export type TopBarSave = { kind: SaveStateKind; onRetry: () => void };
+const SAVE_PROBLEM_KINDS: ReadonlySet<SaveStateKind> = new Set<SaveStateKind>(["offline", "retrying", "error"]);
+const showsTopBarSave = (kind: SaveStateKind) => SAVE_PROBLEM_KINDS.has(kind);
+
 // UX-S3 (docs/enterprise-ux-student-s3.md §2.3) — the result page reuses this bar: there the page's own <h1> is the result heading,
 // so the title renders as text (`titleAs="p"`), and its back control is named «رجوع» (the page keeps its «العودة إلى المهام» button).
-export default function ExamTopBar({ title, context, onBack, timer, titleAs = "h1", backLabel = "العودة إلى المهام" }: { title: string; context: string; onBack: () => void; timer: TopBarTimer | null; titleAs?: "h1" | "p"; backLabel?: string }) {
+export default function ExamTopBar({ title, context, onBack, timer, titleAs = "h1", backLabel = "العودة إلى المهام", save = null }: { title: string; context: string; onBack: () => void; timer: TopBarTimer | null; titleAs?: "h1" | "p"; backLabel?: string; save?: TopBarSave | null }) {
   const Title = titleAs;
+  const saveProblem = save && showsTopBarSave(save.kind) ? save : null;
+  const SaveIcon = saveProblem?.kind === "retrying" ? IconRefresh : IconWarning;
   return (
     <header className="iex-topbar">
       <IconButton label={backLabel} icon={<IconChevronBack size={18} className="eb-flip-rtl" />} onClick={onBack} className="iex-topbar-back" />
@@ -28,6 +43,12 @@ export default function ExamTopBar({ title, context, onBack, timer, titleAs = "h
         <div className={"iex-countdown " + timer.tone} role="timer" aria-label="الوقت المتبقي">
           <IconHistory size={16} aria-hidden="true" />
           <strong className="iex-countdown-clock">{formatCountdown(timer.remainingMs)}</strong>
+        </div>
+      )}
+      {saveProblem && (
+        <div className={"iex-topbar-save is-" + saveProblem.kind} data-testid="topbar-save">
+          <span className="iex-topbar-save-label"><SaveIcon size={14} aria-hidden="true" />{saveStateLabel(saveProblem.kind)}</span>
+          {canManualRetry(saveProblem.kind) && <button type="button" className="eb-button is-small iex-retry-save" onClick={saveProblem.onRetry}>إعادة محاولة الحفظ</button>}
         </div>
       )}
     </header>
