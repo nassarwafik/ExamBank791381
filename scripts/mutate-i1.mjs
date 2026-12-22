@@ -15,6 +15,8 @@ const TESTS = ["api/tests/ai-analytics-pseudonyms-i1.test.js", "api/tests/ai-pse
 const AI = "api/src/functions/teacher-analytics-ai.js";
 const LIB = "api/src/lib/ai-pseudonyms.js";
 
+// `equivalent` (as in scripts/mutate-21e3.mjs): the reason a mutant cannot change behaviour (AGENTS.md §9). It is still planted
+// and run; if it survives it is reported as EQUIVALENT with that reason, never silently, and if it is killed the reason was wrong.
 export const MUTANTS = [
   { id: "I1-M1", what: "the comparison sends the class name (name field not mapped)", edits: [{ file: AI, find: "\"- \" + names.cls(c.classId, c.name) + \": المتوسط \"", replace: "\"- \" + c.name + \": المتوسط \"" }] },
   { id: "I1-M2", what: "the follow-up list sends the student name", edits: [{ file: AI, find: "\"- \" + names.student(f.userId, f.displayName) + \": المعدل \"", replace: "\"- \" + f.displayName + \": المعدل \"" }] },
@@ -24,7 +26,7 @@ export const MUTANTS = [
   { id: "I1-M6", what: "scope topics bypass names.text (raw teacher text)", edits: [{ file: AI, find: ".map(t => \"- \" + names.text(t.topic) + \": \" + pct(t.average) + \" (\"", replace: ".map(t => \"- \" + t.topic + \": \" + pct(t.average) + \" (\"" }] },
   { id: "I1-M7", what: "student topics bypass names.text", edits: [{ file: AI, find: ".map(t => \"- \" + names.text(t.topic) + \": \" + pct(t.average))", replace: ".map(t => \"- \" + t.topic + \": \" + pct(t.average))" }] },
   { id: "I1-M8", what: "assignment titles bypass names.text", edits: [{ file: AI, find: "\"- \" + names.text(p.title) + \": \"", replace: "\"- \" + p.title + \": \"" }] },
-  { id: "I1-M9", what: "follow-up reasons bypass names.text", edits: [{ file: AI, find: "f.reasons.map(names.text).join(\"، \")", replace: "f.reasons.join(\"، \")" }] },
+  { id: "I1-M9", what: "follow-up reasons bypass names.text", equivalent: "the reasons are fixed phrases and numbers built by teacher-analytics-core.js (no teacher text, no stored text), and seal() masks the whole draft again", edits: [{ file: AI, find: "f.reasons.map(names.text).join(\"، \")", replace: "f.reasons.join(\"، \")" }] },
   { id: "I1-M10", what: "last login bypasses names.text", edits: [{ file: AI, find: "names.text(detail.lastLoginAt)", replace: "detail.lastLoginAt" }] },
   { id: "I1-M11", what: "the scope roster is not registered (classmates in titles not searched)", edits: [{ file: AI, find: "...data.students].map(s =>", replace: "].map(s =>" }] },
   { id: "I1-M12", what: "the teacher's other classes are not registered", edits: [{ file: AI, find: "...data.classes]\n", replace: "]\n" }] },
@@ -76,7 +78,7 @@ for (const m of MUTANTS.filter(x => !only || only.has(x.id))) {
     for (const [file, text] of next) writeFileSync(path.join(root, file), text);
     const run = spawnSync("npx", ["vitest", "run", ...TESTS], { cwd: root, encoding: "utf8", timeout: 600000 });
     if (run.error && run.error.code === "ETIMEDOUT") verdict = "TIMEOUT";
-    else if (run.status === 0) verdict = "SURVIVED";
+    else if (run.status === 0) verdict = m.equivalent ? "EQUIVALENT (" + m.equivalent + ")" : "SURVIVED";
     else {
       const out = (run.stdout || "") + (run.stderr || "");
       const failed = out.match(/FAIL\s+(\S+)\s+>\s+([^\n]+)/);
@@ -95,5 +97,5 @@ for (const m of MUTANTS.filter(x => !only || only.has(x.id))) {
 }
 const git = spawnSync("git", ["status", "--porcelain"], { cwd: root, encoding: "utf8" });
 const status = git.stdout.trim();
-console.log("\nI1: " + results.filter(r => r.verdict === "KILLED").length + "/" + results.length + " KILLED; every mutated file restored byte-for-byte (sha256 verified); git status: " + (status ? "\n" + status : "clean"));
-if (results.some(r => r.verdict !== "KILLED")) process.exitCode = 1;
+console.log("\nI1: " + results.filter(r => r.verdict === "KILLED").length + "/" + results.length + " KILLED, " + results.filter(r => r.verdict.startsWith("EQUIVALENT")).length + " EQUIVALENT; every mutated file restored byte-for-byte (sha256 verified); git status: " + (status ? "\n" + status : "clean"));
+if (results.some(r => r.verdict !== "KILLED" && !r.verdict.startsWith("EQUIVALENT"))) process.exitCode = 1;
