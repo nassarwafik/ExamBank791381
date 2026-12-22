@@ -1199,3 +1199,52 @@ describe("B2 Review Fix 1 — the short chain belongs to the action only", () =>
     expect(reqs.find(x => x.kind === "exit")!.values).toEqual({ q1: "الأحدث" });
   });
 });
+
+describe("B2 Review Fix 1 — the closing time checked again just before a retry is sent (M2)", () => {
+  it("untimed: a read while a retry waits shows the server's clock already past the due date: the retry is not sent; the error and its button", async () => {
+    const due = Date.parse(SERVER_NOW) + 10000;
+    server = { ...stateFor("untimed"), effectiveDueAt: new Date(due).toISOString() };
+    const r = await ready("untimed");
+    writes.push(503, 503);
+    await typeAndSend(r, "قبل الموعد");                                  // fails; its retry is due 2 s later, well before the due date
+    const late = deferred();
+    late.resolve(response(200, { ok: true, state: { ...server, serverNow: new Date(due + 500).toISOString() } }));   // the device clock was behind
+    reads.push(late);
+    Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "visible" });
+    document.dispatchEvent(new Event("visibilitychange"));
+    await waitFor(() => expect(reqs.filter(x => x.kind === "get").length).toBeGreaterThanOrEqual(2));
+    await advance(5000);
+    expect(writesSent().length).toBe(1);
+    await waitFor(() => expect(saveLabel(r)).toContain(ERROR));
+    expect(retryButton(r)).not.toBeNull();
+  });
+});
+
+describe("B2 Review Fix 1 — a strict exit refused because another attempt is live (409)", () => {
+  it("the page goes on: «إعادة محاولة الحفظ» is offered again while a failed save waits, and the usual schedule (2 s) is back", async () => {
+    server = { ...stateFor("untimed"), attemptPolicy: "strict" };
+    const r = await ready("untimed");
+    await typeAndSend(r, "محفوظة");
+    await waitFor(() => expect(saveLabel(r)).toContain(SAVED));
+    holds.exit = deferred();
+    await exitBack(r);
+    await waitFor(() => expect(reqs.some(x => x.kind === "exit")).toBe(true));
+    holds.exit.resolve(response(409, { ok: false, error: "تم بدء محاولة جديدة." }));
+    delete holds.exit;
+    await waitFor(() => expect(reqs.filter(x => x.kind === "get").length).toBeGreaterThanOrEqual(2));   // the page re-reads the state
+    await act(async () => {});
+    writes.push(503, 503);
+    type(r, "بعد الرفض");
+    await advance(900);
+    await waitFor(() => expect(writesSent().length).toBe(2));
+    const failedAt = writesSent()[1].at;
+    await act(async () => {});
+    expect(saveLabel(r)).toContain(RETRYING);
+    expect(retryButton(r)).not.toBeNull();
+    await advance(1500);
+    expect(writesSent().length).toBe(2);                                 // not the exit's short chain (1 s)
+    await advance(800);
+    await waitFor(() => expect(writesSent().length).toBe(3));
+    expect(writesSent()[2].at - failedAt).toBeGreaterThan(1900);
+  });
+});
