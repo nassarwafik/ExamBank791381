@@ -5,10 +5,33 @@
 // before any student read, cross-class and cross-project through App's existing project navigation) and re-run the 9E
 // focus with a fresh seq; a student the server reports fully graded shows the CTA and is skipped by later moves; nothing
 // ever navigates automatically; a manual student open or ordinary Projects navigation ends the session.
-import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
-import { render, cleanup, screen, fireEvent, waitFor, within, act, configure } from "@testing-library/react";
-configure({ asyncUtilTimeout: 5000 });
+import { describe, it, expect, afterEach, beforeAll, beforeEach, vi } from "vitest";
+import { render, cleanup, screen, fireEvent, waitFor, within, act, configure, getConfig } from "@testing-library/react";
 import App from "./App";
+// A step ends with the test that started it (docs/development/validation-matrix.md §12). Vitest aborts the running test's signal
+// when the test runs out of time, but it cannot stop the test's code: without this, a timed-out test ran on into the next tests.
+// Inside `settle` it held React's act scope open, and an act scope that is still open does not commit the next test's
+// `render(<App />)`, so the next seven tests failed at once («Unable to fire a "change" event»). Waiting in `waitFor` / `findBy*`,
+// it could find the next test's page and press on it. Now the step in flight rejects as soon as its test's signal aborts: its act
+// scope closes and its test's code stops there. A step of a test that has not timed out is unchanged.
+let testSignal: AbortSignal = new AbortController().signal;
+beforeEach(({ signal }) => { testSignal = signal; });
+function ownStep<T>(step: () => Promise<T>, signal: AbortSignal = testSignal): Promise<T> {
+  if (signal.aborted) return Promise.reject(signal.reason);
+  return new Promise<T>((resolve, reject) => {
+    const stop = () => reject(signal.reason);
+    signal.addEventListener("abort", stop, { once: true });
+    step().then(v => { signal.removeEventListener("abort", stop); resolve(v); }, e => { signal.removeEventListener("abort", stop); reject(e); });
+  });
+}
+const libraryWrapper = getConfig().asyncWrapper;
+configure({ asyncUtilTimeout: 5000, asyncWrapper: cb => libraryWrapper(() => ownStep(cb)) });
+// The first test used to load the App's lazy pages inside its own 5 s: the teacher's home (`TeacherHome`), the platform and its
+// dashboard, the shared confirm dialog and the project tracker — about 1.2 s of its 2.4 s on a quiet host, far more on a loaded one
+// (validation-matrix.md §12). They are loaded once here; the lazy boundaries still load through `React.lazy`.
+beforeAll(async () => {
+  await Promise.all([import("./teacher/TeacherHome"), import("./TeacherPlatform"), import("./TeacherDashboard"), import("./ui/ConfirmDialog"), import("./projects/ProjectTracker")]);
+});
 // Phase P8 — these tests pin the switch-OFF contract of «اعتماد المرحلة عند حفظ العلامة» (a score save never changes the
 // status: the save carries the score only); the default-ON behaviour is pinned by src/projects/ProjectApproveOnSave.p8.test.tsx.
 beforeEach(() => { try { window.localStorage.setItem("eb.projects.approveOnSave", "0"); } catch { /* no storage: tests below fail loudly */ } });
@@ -88,7 +111,7 @@ const allStudentReads = () => calls.filter(c => c.method === "GET" && c.url.incl
 // read for the OLD student under the NEW project (documented in 9D; discarded by the detail's own guard) — it never
 // names a valid (project, class, student) of this school, so it is excluded here.
 const studentReads = () => allStudentReads().filter(k => { const sid = k.split("/")[2]; return k === HOME[sid] + "/" + sid; });
-const settle = () => act(async () => { await new Promise(r => setTimeout(r, 120)); });
+const settle = (signal?: AbortSignal) => act(() => ownStep(() => new Promise<void>(r => { setTimeout(r, 120); }), signal));
 const sidebar = () => screen.getByRole("complementary", { name: "التنقل الرئيسي" });
 const navButton = (label: string) => within(sidebar()).getByRole("button", { name: new RegExp("^" + label) });
 const banner = () => document.querySelector(".eb-eval-focus") as HTMLElement | null;
@@ -276,5 +299,28 @@ describe("9G App — a queue move right after the CTA keeps the completion the p
     await waitFor(() => expect(finish()).toBeTruthy());
     expect(finish()!.getAttribute("data-completed")).toBe("2");
     expect(finish()!.textContent).toContain("تم تقييم 2 من 4 طلاب في هذه الجلسة.");
+  });
+});
+
+// The containment above, pinned without timing anything out: the test's own controller stands in for the signal Vitest aborts on a
+// timeout. Once it aborts, a `settle` in flight rejects and its act scope is closed (the next render commits at once), and a
+// `findBy*` in flight rejects even though the text it waits for appears right after.
+describe("9G — a step ends with the test that started it", () => {
+  it("a settle and a wait in flight both reject once their test's signal aborts; nothing after them runs", async ({ signal }) => {
+    expect(testSignal).toBe(signal);                                                                     // each test's own signal
+    const timedOut = new AbortController();
+    testSignal = timedOut.signal;
+    const outcome = (p: PromiseLike<unknown>) => Promise.resolve(p).then(() => "resolved", () => "rejected");   // act returns a thenable
+    const late = () => new Promise(r => { setTimeout(() => r("still waiting"), 50); });
+    const waiting = outcome(screen.findByText("بعد انتهاء المهلة"));
+    const settling = outcome(settle(timedOut.signal));
+    testSignal = signal;
+    timedOut.abort(new Error("timed out"));
+    await new Promise(r => { setTimeout(r, 0); });                                                       // as Vitest moves on to the hooks: far less than settle's 120 ms
+    render(<p>بعد انتهاء المهلة</p>);
+    expect(document.body.textContent).toContain("بعد انتهاء المهلة");                                    // committed: no act scope left open
+    expect(await Promise.race([settling, late()])).toBe("rejected");
+    expect(await Promise.race([waiting, late()])).toBe("rejected");
+    expect(await Promise.race([outcome(settle(timedOut.signal)), late()])).toBe("rejected");             // and a step its test starts afterwards never runs
   });
 });
