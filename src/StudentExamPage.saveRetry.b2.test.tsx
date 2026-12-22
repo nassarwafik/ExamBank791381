@@ -1540,8 +1540,8 @@ async function reopenAs(token: string) {
   const at = performance.now();
   textareaShown = false;                                                 // whether any answer field appears at any moment on this page
   reopenWatch?.disconnect();
-  reopenWatch = new MutationObserver(rs => rs.forEach(rec => rec.addedNodes.forEach(n => { if (n instanceof Element && (n.matches("textarea") || n.querySelector("textarea"))) textareaShown = true; })))
-    .observe(document.body, { subtree: true, childList: true });
+  reopenWatch = new MutationObserver(rs => rs.forEach(rec => rec.addedNodes.forEach(n => { if (n instanceof Element && (n.matches("textarea") || n.querySelector("textarea"))) textareaShown = true; })));
+  reopenWatch.observe(document.body, { subtree: true, childList: true });
   const r = mount("untimed", { token });
   await waitFor(() => expect(reqs.filter(x => x.kind === "get" && x.at >= at).length).toBeGreaterThanOrEqual(1));
   return { r, at };
