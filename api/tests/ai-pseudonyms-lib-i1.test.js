@@ -98,18 +98,17 @@ describe("I1-L3 collision guard — a code never equals text the teacher already
 
 describe("I1-L4 restoring the provider's answer", () => {
   const sealed = () => { const p = make(); return p.seal(p.student("s1", SARA) + p.student("s2", LINA) + p.cls("c1", "عاشر 2") + p.cls("c2", "Grade 10 Blue")); };
-  it("tolerates Latin / Arabic / Persian digits, spacing, diacritics, tatweel and joiners inside «», and an article without «»", () => {
+  it("tolerates Latin / Arabic / Persian digits, spacing and joiners inside «», and the alef forms of a class letter", () => {
     const r = sealed().restore;
-    // Review Fix 1 (N3): a student code is restored only inside «», or with the article / a glued preposition.
-    for (const variant of ["«طالب ١»", "«طالب 1»", "«طالب١»", "« طالب ١ »", "«طالبٌ ١»", "«طالـب 1»", "«طالب ۱»", "«طالب\u200f ١»", "«طالب ٠١»", "الطالب ١", "الطالبُ 1", "لطالب ١"])
-      expect([variant, r(variant)]).toEqual([variant, (variant === "لطالب ١" ? "ل" : "") + SARA]);
-    for (const variant of ["«صف أ»", "صف ا", "صف إ", "«صفُ أ»", "صـف أ"]) expect([variant, r(variant)]).toEqual([variant, "عاشر 2"]);
+    // Review Fix 2 (M3): a code is restored only in its bracketed form «طالب ١» / «صف أ»; the spacing inside «» may vary.
+    for (const variant of ["«طالب ١»", "«طالب 1»", "«طالب١»", "« طالب ١ »", "«طالب ۱»", "«طالب\u200f ١»", "«طالب\u00A0١»", "«طالب ٠١»"])
+      expect([variant, r(variant)]).toEqual([variant, SARA]);
+    for (const variant of ["«صف أ»", "«صف ا»", "«صف إ»", "«صفأ»", "« صف  أ »"]) expect([variant, r(variant)]).toEqual([variant, "عاشر 2"]);
     expect(r("«صف ب»")).toBe("Grade 10 Blue");
   });
-  it("an article is absorbed and a glued preposition is kept", () => {
+  it("only the bracketed code is replaced: a glued conjunction or preposition before «» is kept as written", () => {
     const r = sealed().restore;
-    expect(r("الطالب ١ و«الطالب ٢»")).toBe(SARA + " و" + LINA);
-    expect(r("للطالب ١، والطالب ٢، بالصف أ، ل«طالب ٢»، فالصف ب")).toBe("ل" + SARA + "، و" + LINA + "، بعاشر 2، ل" + LINA + "، فGrade 10 Blue");
+    expect(r("ل«طالب ١»، و«طالب ٢»، ب«صف أ»، ف«صف ب»")).toBe("ل" + SARA + "، و" + LINA + "، بعاشر 2، فGrade 10 Blue");
   });
   it("unknown, partial or malformed codes are left exactly as written (no guessed name)", () => {
     const r = sealed().restore;
@@ -151,13 +150,13 @@ describe("I1-RF1 restoration never shows a wrong name", () => {
     const s = p.seal(classes.map(c => p.cls(c.key, c.name)).join(" "));
     const text = "حصل بعض الطلاب على صفر وعلامة الصفر تتكرر؛ اجعل الطلاب صفًا واحدًا عند الصفا، صفي وصفك وصفأ.";
     expect(s.restore(text)).toBe(text);
-    expect(s.restore("صف أ و«صف ر»")).toBe("صف رقم 0 وصف رقم 9");   // with a space or «», still a code
+    expect(s.restore("صف أ و«صف ر»")).toBe("صف أ وصف رقم 9");   // Review Fix 2: only inside «» is it a code
   });
   it("N3: a bare «طالب» + number is ordinary text and stays as written", () => {
     const p = createPseudonyms({ students: [1, 2, 3].map(n => ({ key: "s" + n, name: "اسم " + n })) });
     const s = p.seal(["s1", "s2", "s3"].map(k => p.student(k, "x")).join(" "));
     for (const text of ["خصّص لكل طالب 3 تمارين إضافية.", "أعطِ كل طالب ٢ مهمة.", "طالب 1 من كل 5 لم يسلّم.", "اختر طالب ١ وطالبة ٢.", "طالب ٣"]) expect([text, s.restore(text)]).toEqual([text, text]);
-    expect(s.restore("«طالب ٣» والطالب ٢ ولطالب ١")).toBe("اسم 3 واسم 2 ولاسم 1");
+    expect(s.restore("«طالب ٣» والطالب ٢ ولطالب ١")).toBe("اسم 3 والطالب ٢ ولطالب ١");   // Review Fix 2: only inside «»
   });
   it("N4: compound names are found with and without the space after «عبد» / «أبو»", () => {
     const p = createPseudonyms({ students: [{ key: "a", name: "عبد الرحمن خالد" }, { key: "b", name: "عبدالله يوسف" }, { key: "c", name: "أبو بكر سالم" }] });
@@ -175,5 +174,67 @@ describe("I1-RF1 restoration never shows a wrong name", () => {
   });
   it("seal() drops a private-use character the draft holds outside a placeholder", () => {
     expect(createPseudonyms().seal("x\uE123y\uF8FF").text).toBe("xy");
+  });
+});
+
+// Review Fix 2 — the re-review's findings: two names equal once the spaces are dropped (M1), a student or class code restored only
+// in its bracketed form (M3), and the guards the reviewer's surviving mutants showed untested (M2).
+describe("I1-RF2 every registered name is searched, and a code is restored only inside «»", () => {
+  const NOOR_GLUED = "نورالدين خالد", NOOR_SPACED = "نور الدين خالد";
+  it("M1: two names that differ only by a space are BOTH masked, whichever is registered first", () => {
+    for (const order of [[NOOR_GLUED, NOOR_SPACED], [NOOR_SPACED, NOOR_GLUED]]) {
+      const p = createPseudonyms({ students: order.map((name, i) => ({ key: "s" + i, name })) });
+      const s = p.seal(p.text("مشروع مشترك مع " + NOOR_SPACED + " وتقرير " + NOOR_GLUED));
+      for (const name of [NOOR_GLUED, NOOR_SPACED, "نور الدين", "نورالدين"]) expect([order[0], name, s.text.includes(name)]).toEqual([order[0], name, false]);
+      // each spelling takes the code of the student who holds exactly that spelling, so the teacher reads it back unchanged
+      expect(s.restore(s.text)).toBe("مشروع مشترك مع " + NOOR_SPACED + " وتقرير " + NOOR_GLUED);
+    }
+  });
+  it("M1: a spelling that matches two different students only through the dropped spaces is masked and restored as its code", () => {
+    const p = createPseudonyms({ students: [{ key: "a", name: NOOR_GLUED }, { key: "b", name: NOOR_SPACED }] });
+    const s = p.seal(p.student("a", NOOR_GLUED) + " " + p.student("b", NOOR_SPACED) + " | " + p.text("مع نور الدينخالد"));
+    expect(s.text).toBe("«طالب ١» «طالب ٢» | مع «طالب ٣»");
+    expect(s.restore(s.text)).toBe(NOOR_GLUED + " " + NOOR_SPACED + " | مع «طالب ٣»");   // ambiguous: the code shows, never a guess
+  });
+  it("M1: the same name spelled the same way by two students still reads as that name", () => {
+    const p = createPseudonyms({ students: [{ key: "a", name: NOOR_SPACED }, { key: "b", name: NOOR_SPACED }] });
+    const s = p.seal(p.text("مع نورالدين خالد"));
+    expect(s.text).toBe("مع «طالب ١»");
+    expect(s.restore(s.text)).toBe("مع " + NOOR_SPACED);
+  });
+  it("M3: a student or class code outside «» is ordinary text and stays exactly as the provider wrote it", () => {
+    const p = createPseudonyms({ students: [1, 2, 3].map(n => ({ key: "s" + n, name: "اسم " + n })), classes: [{ key: "a", name: "العاشر" }, { key: "b", name: "التاسع" }] });
+    const s = p.seal(["s1", "s2", "s3"].map(k => p.student(k, "x")).join(" ") + " " + p.cls("a", "x") + " " + p.cls("b", "x"));
+    for (const text of ["حاول الطالب 3 مرات.", "سلّم الطالب 1 من 3 واجبات.", "خصّص لطالب 3 أسئلة إضافية.", "الطالب ٢", "للطالب ١", "بطالب ٢", "والطالب ١",
+      "طالب ١", "الصف ب", "صف أ", "بالصف أ", "صف ب يحتاج دعمًا", "«الطالب ٢»", "«لطالب ٢»", "«طالبٌ ١»", "«طالـب ١»", "«صـف أ»", "«الصف أ»"])
+      expect([text, s.restore(text)]).toEqual([text, text]);
+  });
+  it("M3: inside «» the code is restored with any digit family and any spacing; what is outside «» is kept as written", () => {
+    const p = createPseudonyms({ students: [1, 2, 3].map(n => ({ key: "s" + n, name: "اسم " + n })), classes: [{ key: "a", name: "العاشر" }, { key: "b", name: "التاسع" }] });
+    const s = p.seal(["s1", "s2", "s3"].map(k => p.student(k, "x")).join(" ") + " " + p.cls("a", "x") + " " + p.cls("b", "x"));
+    expect(s.restore("«طالب ٣» و«طالب 2» ول«طالب ۱» و« طالب\u00A03 » و«طالب١» في «صف ب» وب«صفأ» و«  صف أ »")).toBe("اسم 3 واسم 2 ولاسم 1 واسم 3 واسم 1 في التاسع وبالعاشر والعاشر");
+  });
+  it("K9: a compound name stored glued after «أبو» is found spaced, and stored spaced is found glued", () => {
+    for (const [stored, written] of [["أبوبكر سالم", "أبو بكر سالم"], ["أبو بكر سالم", "أبوبكر سالم"], ["عبدالله يوسف", "عبد الله يوسف"]]) {
+      const p = createPseudonyms({ students: [{ key: "a", name: stored }] });
+      expect([stored, p.seal(p.text("عرض " + written)).text]).toEqual([stored, "عرض «طالب ١»"]);
+    }
+  });
+  it("K10: an invisible joiner between the words of a name does not let it through", () => {
+    const p = createPseudonyms({ students: [{ key: "a", name: "سارة الأولى" }] });
+    for (const gap of ["\u200c", "\u200f ", "\u2066", "\uFEFF", " \u200b"]) expect([gap.codePointAt(0), p.seal(p.text("مع سارة" + gap + "الأولى")).text]).toEqual([gap.codePointAt(0), "مع «طالب ١»"]);
+  });
+  it("K11: the collision read is broader than restoration — a teacher's «صفب» takes ب out of use and comes back as written", () => {
+    const p = createPseudonyms({ classes: [{ key: "a", name: "العاشر" }, { key: "b", name: "التاسع" }] });
+    const s = p.seal(p.text("مراجعة «صفب» و«طالب١»") + "\n" + p.cls("a", "x") + " " + p.cls("b", "x"));
+    expect(s.text.split("\n")[1]).toBe("«صف أ» «صف ت»");
+    expect(s.restore(s.text)).toBe("مراجعة «صفب» و«طالب١»\nالعاشر التاسع");
+  });
+  it("K14: a tatweel is not a separator in a class code («صفـر» stays a word, inside «» too)", () => {
+    const classes = Array.from({ length: 30 }, (_, i) => ({ key: "k" + i, name: "صف رقم " + i }));
+    const p = createPseudonyms({ classes });
+    const s = p.seal(classes.map(c => p.cls(c.key, c.name)).join(" "));
+    for (const text of ["صفـر", "«صفـر»", "«صف ـر»", "«صفـ ر»"]) expect([text, s.restore(text)]).toEqual([text, text]);
+    expect(s.restore("«صف ر»")).toBe("صف رقم 9");
   });
 });

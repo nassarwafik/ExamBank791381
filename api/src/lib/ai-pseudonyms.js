@@ -11,19 +11,16 @@
 //   2. seal() masks the whole draft once more, reads which code-like words the teacher's own text already holds (a title
 //      «طالب 1»), gives each named entity the next code that does not collide with them (in the order the entities were
 //      registered, i.e. the existing order of the data) and returns the outgoing text and a restore() for the answer;
-//   3. restore() replaces each code of THIS request by the stored name, in ONE pass (an inserted name is never read again).
-//      It is tolerant of Latin / Arabic / Persian digits, spacing, diacritics, tatweel and an article or a glued preposition,
-//      but only where the code cannot be ordinary text (Review Fix 1): a student code inside «», or with the article or a
-//      glued preposition («الطالب ١», «لطالب ١») — never a bare «طالب 3»; a class code inside «» or separated from its
-//      letter by a space — never «صفر» or «الصفا». Anything else, and a code it does not know, is left exactly as written:
-//      a code may show, a wrong name never.
+//   3. restore() replaces each code of THIS request by the stored name, in ONE pass (an inserted name is never read again),
+//      ONLY in its bracketed form (Review Fix 2): «طالب ١» / «صف أ», with Latin / Arabic / Persian digits and any spacing
+//      inside «». Everything outside «» stays exactly as the provider wrote it — «حاول الطالب 3 مرات», «لطالب 1», «الصف ب»
+//      and «صفر» are ordinary text — and so does a code it does not know: a code may show, a wrong name never.
 
 const MARKS = "\\u064B-\\u065F\\u0670\\u0640\\u06D6-\\u06ED\\u0300-\\u036F";   // Arabic diacritics, tatweel, Quranic marks, Latin combining marks
 const MARK_RUN = "[" + MARKS + "]*";
 const JOINERS = "\\u200B-\\u200F\\u061C\\u2066-\\u2069\\uFEFF";
 const NAME_GAP = "[\\s\\u00A0" + JOINERS + "]+";
 const CODE_GAP = "[ \\t\\u00A0" + JOINERS + "_\\-\\u0640]*";
-const CODE_SPACE = "[ \\t\\u00A0_\\-]" + CODE_GAP;   // at least one visible separator (an un-bracketed class code)
 const NAME_GAP_OPT = "[\\s\\u00A0" + JOINERS + "]*";
 const BEFORE = "(?<![\\p{L}\\p{M}\\p{N}])";
 const AFTER = "(?![\\p{L}\\p{M}\\p{N}])";
@@ -58,7 +55,9 @@ function canonicalKey(text) {
 }
 
 // Review Fix 1 (N4): the words of a name may be written with or without the space between them, and «عبد» / «أبو» may be
-// glued to the next word («عبدالرحمن» = «عبد الرحمن»); the lookup key ignores spaces (compactKey) so both find the entity.
+// glued to the next word («عبدالرحمن» = «عبد الرحمن»). Review Fix 2 (M1): EVERY registered spelling is searched (two names
+// that differ only by a space are two patterns); a match finds the students holding exactly that spelling, else those whose
+// spelling is the same once the spaces are dropped (compactKey).
 const COMPOUND_HEADS = new Set(["عبد", "ابو"]);
 const compactKey = key => key.replace(/ /g, "");
 function namePattern(key) {
@@ -94,23 +93,14 @@ const CLASS_ID = "[\\u0621-\\u063A\\u0641-\\u064A\\u0671][" + MARKS + "]*[" + DI
 const STUDENT_CODE = () => codePattern(STUDENT_LABEL, STUDENT_ID);
 const CLASS_CODE = () => codePattern(CLASS_LABEL, CLASS_ID);
 
-// Review Fix 1 — the STRICT pattern restore() uses: one alternation for both kinds, read in one pass. Each alternative has two
-// groups: the glued conjunction / preposition kept before the name, and the id. The article («ال», or the second lam of «لل»)
-// is dropped. Alternatives 0–3 are student codes, 4–5 class codes.
+// Review Fix 2 (M3) — the STRICT pattern restore() uses, one alternation read in one pass: a code is restored only in its
+// bracketed form, the label exactly as the server wrote it, any spacing (never a tatweel, «_» or «-») inside «». Group 1 is a
+// student number, group 2 a class letter. The collision read above stays broader: whatever this restores, it reserved.
+const BRACKET_SPACE = "[ \\t\\u00A0" + JOINERS + "]*";
+const CLASS_LETTER_ID = "[\\u0621-\\u063A\\u0641-\\u064A\\u0671][" + DIGITS + "]*";
 function restorePattern() {
-  const S = labelPattern(STUDENT_LABEL), C = labelPattern(CLASS_LABEL);
-  const open = "«" + CODE_GAP, close = CODE_GAP + "»", optOpen = "(?:" + open + ")?", optClose = "(?:" + close + ")?";
-  const alternatives = [
-    "([وف]?[بكل]?)" + open + "(?:ال)?" + S + CODE_GAP + "(" + STUDENT_ID + ")" + AFTER + close,           // «طالب ١»، ل«الطالب ١»
-    optOpen + "([وف]?[بك]?)ال" + S + CODE_GAP + "(" + STUDENT_ID + ")" + AFTER + optClose,                // الطالب ١، والطالب ١
-    optOpen + "([وف]?ل)ل" + S + CODE_GAP + "(" + STUDENT_ID + ")" + AFTER + optClose,                    // للطالب ١
-    "([وف]?[بكل])" + S + CODE_GAP + "(" + STUDENT_ID + ")" + AFTER + optClose,                            // لطالب ١، بطالب ١
-    "([وف]?[بكل]?)" + open + "(?:ال)?" + C + CODE_GAP + "(" + CLASS_ID + ")" + AFTER + close,             // «صف أ»
-    optOpen + "([وف]?[بكل]?)(?:ال|ل)?" + C + CODE_SPACE + "(" + CLASS_ID + ")" + AFTER + optClose        // صف أ، الصف أ (space required)
-  ];
-  return new RegExp(BEFORE + "(?:" + alternatives.join("|") + ")", "gu");
+  return new RegExp("«" + BRACKET_SPACE + "(?:" + STUDENT_LABEL + BRACKET_SPACE + "([" + DIGITS + "]+)|" + CLASS_LABEL + BRACKET_SPACE + "(" + CLASS_LETTER_ID + "))" + BRACKET_SPACE + "»", "gu");
 }
-const RESTORE_KINDS = ["student", "student", "student", "student", "class", "class"];
 
 const studentId = raw => String(Number(canonicalKey(raw)));
 const classId = raw => canonicalKey(raw);
@@ -134,7 +124,8 @@ const placeholderIndex = (hi, lo) => (hi.charCodeAt(0) - 0xE100) * 0x700 + (lo.c
 function createPseudonyms({ students = [], classes = [] } = {}) {
   const entities = [];
   const byKind = { student: new Map(), class: new Map() };
-  const byName = new Map();
+  const byKey = new Map(), byCompact = new Map();   // spelling → entities holding it; spelling without spaces → entities
+  const add = (map, key, entity) => { if (!map.has(key)) map.set(key, []); map.get(key).push(entity); };
   const register = (kind, key, name) => {
     const id = kind + "|" + String(key ?? "");
     if (byKind[kind].has(id)) return byKind[kind].get(id);
@@ -142,8 +133,24 @@ function createPseudonyms({ students = [], classes = [] } = {}) {
     entities.push(entity);
     byKind[kind].set(id, entity);
     const nameKey = canonicalKey(sanitize(entity.name));
-    if (searchable(nameKey) && !byName.has(compactKey(nameKey))) byName.set(compactKey(nameKey), { entity, key: nameKey });
+    if (searchable(nameKey)) { add(byKey, nameKey, entity); add(byCompact, compactKey(nameKey), entity); }
     return entity;
+  };
+  // A matched spelling names the first entity holding it — unless the candidates carry different names (they match only once the
+  // spaces are dropped, or through an equivalent letter): then the match gets a code of its own that restore() never fills, so
+  // the teacher reads the code, never a guessed name.
+  const ambiguous = new Map();
+  const resolve = matched => {
+    const key = canonicalKey(matched);
+    const candidates = byKey.get(key) || byCompact.get(compactKey(key));
+    if (!candidates) return null;
+    if (candidates.every(e => e.name === candidates[0].name)) return candidates[0];
+    if (!ambiguous.has(key)) {
+      const entity = { kind: candidates[0].kind, name: "", index: entities.length, ambiguous: true };
+      entities.push(entity);
+      ambiguous.set(key, entity);
+    }
+    return ambiguous.get(key);
   };
   for (const s of students) register("student", s.key, s.name);
   for (const c of classes) register("class", c.key, c.name);
@@ -151,13 +158,13 @@ function createPseudonyms({ students = [], classes = [] } = {}) {
   let matcher = null;
   const nameMatcher = () => {
     if (matcher) return matcher;
-    const keys = [...byName.values()].map(v => v.key).sort((a, b) => compactKey(b).length - compactKey(a).length);
+    const keys = [...byKey.keys()].sort((a, b) => compactKey(b).length - compactKey(a).length);
     matcher = keys.length ? new RegExp(BEFORE + "([وف]?[بلك]?)(" + keys.map(namePattern).join("|") + ")" + AFTER, "giu") : null;
     return matcher;
   };
   const mask = text => {
     const re = nameMatcher();
-    return re ? text.replace(re, (whole, pre, name) => { const e = byName.get(compactKey(canonicalKey(name))); return e ? pre + placeholder(e.entity.index) : whole; }) : text;
+    return re ? text.replace(re, (whole, pre, name) => { const e = resolve(name); return e ? pre + placeholder(e.index) : whole; }) : text;
   };
 
   return {
@@ -183,13 +190,13 @@ function createPseudonyms({ students = [], classes = [] } = {}) {
         if (entity.kind === "student") {
           while (taken.student.has(String(nextStudent))) nextStudent += 1;
           codeOf.set(entity.index, "«" + STUDENT_LABEL + " " + toArabicDigits(nextStudent) + "»");
-          nameOf.student.set(String(nextStudent), entity.name);
+          if (!entity.ambiguous) nameOf.student.set(String(nextStudent), entity.name);
           nextStudent += 1;
         } else {
           while (taken.class.has(classId(classLetter(nextClass)))) nextClass += 1;
           const letter = classLetter(nextClass);
           codeOf.set(entity.index, "«" + CLASS_LABEL + " " + letter + "»");
-          nameOf.class.set(classId(letter), entity.name);
+          if (!entity.ambiguous) nameOf.class.set(classId(letter), entity.name);
           nextClass += 1;
         }
       }
@@ -197,12 +204,9 @@ function createPseudonyms({ students = [], classes = [] } = {}) {
 
       return {
         text,
-        restore: answer => String(answer).replace(restorePattern(), (whole, ...groups) => {
-          const at = RESTORE_KINDS.findIndex((_, i) => groups[2 * i + 1] !== undefined);
-          if (at < 0) return whole;
-          const kind = RESTORE_KINDS[at];
-          const name = nameOf[kind].get(kind === "student" ? studentId(groups[2 * at + 1]) : classId(groups[2 * at + 1]));
-          return name === undefined ? whole : (groups[2 * at] ?? "") + name;
+        restore: answer => String(answer).replace(restorePattern(), (whole, number, letter) => {
+          const name = number !== undefined ? nameOf.student.get(studentId(number)) : nameOf.class.get(classId(letter));
+          return name === undefined ? whole : name;
         })
       };
     }

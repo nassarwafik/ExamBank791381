@@ -60,11 +60,11 @@ function school() {
 }
 
 // echo: the stub "analyses" by returning the user prompt it received — so the restored answer must read like the real data.
-// variant: the provider's spelling drifts (no «», Latin digits, an article, a diacritic and a tatweel on the label).
+// variant: the provider's spelling drifts inside «» (Latin digits, extra or no spacing) — Review Fix 2: only the bracketed form is a code.
 const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
 const variant = text => text
-  .replace(/«طالب ([٠-٩]+)»/g, (_, n) => "الطالبُ " + [...n].map(d => ARABIC_DIGITS.indexOf(d)).join(""))
-  .replace(/«صف ([^»]+)»/g, (_, x) => "صـف " + x);
+  .replace(/«طالب ([٠-٩]+)»/g, (_, n) => "« طالب " + [...n].map(d => ARABIC_DIGITS.indexOf(d)).join("") + " »")
+  .replace(/«صف ([^»]+)»/g, (_, x) => "«صف" + x + " »");
 
 function harness({ reply = "echo", container = school() } = {}) {
   const requests = [];
@@ -171,14 +171,14 @@ describe("I1-2 the teacher reads the real names (restored on the server)", () =>
     expect(h.user()).not.toContain("«طالب ١»");                    // the code skips the number the teacher's text already uses
     expect(r.jsonBody.advice).toContain("- تمرين " + S2 + " — طالب 1: 90%");
   });
-  it("the provider's spelling variants (no «», Latin digits, article, diacritic, tatweel) are restored", async () => {
+  it("the provider's spelling variants inside «» (Latin digits, spacing) are restored", async () => {
     for (const scope of [{}, { classId: "A" }, { classId: "A", studentId: "S1" }]) {
       const r = await harness({ reply: "variant" }).post(scope);
       expect(r.status).toBe(200);
-      expect(r.jsonBody.advice).not.toMatch(/الطالبُ [0-9]|صـف /);
+      expect(r.jsonBody.advice).not.toMatch(/«/);
     }
     const s = await harness({ reply: "variant" }).post({ classId: "A", studentId: "S2" });
-    expect(s.jsonBody.advice).toContain("اسم الطالب: " + S2);      // «طالب n» → «الطالبُ n» → the article is absorbed into the name
+    expect(s.jsonBody.advice).toContain("اسم الطالب: " + S2 + "\nالصف: " + CLASS_A + "\n");   // «طالب n» → « طالب n » → the name
   });
   it("an unknown or malformed code is shown as written, never guessed", async () => {
     const r = await harness({ reply: () => "راجع «طالب ٩٩» و«صف ظظ» مع «طالب ١٢٣»." }).post({ classId: "A" });
@@ -227,5 +227,27 @@ describe("I1-4 review fix: never a wrong name, compound names never leave", () =
     for (const name of ["عبد الرحمن", "عبدالرحمن", "عبدالله", "عبد الله"]) expect([name, h.body().includes(name)]).toEqual([name, false]);
     expect(r.jsonBody.advice).toContain("- مشروع عبد الرحمن خالد: 30%");
     expect(r.jsonBody.advice).toContain("- تقرير عبدالله يوسف: 30%");   // the stored spelling comes back
+  });
+});
+
+// Review Fix 2 — the re-review's probes through the real handler.
+describe("I1-5 review fix 2: every registered name is searched; codes are restored only inside «»", () => {
+  it("M1: two classmates whose names differ only by a space never reach the provider, whoever is analysed", async () => {
+    const students = [["S1", "نورالدين خالد"], ["S2", "نور الدين خالد"]];
+    for (const scope of [{ classId: "A", studentId: "S1" }, { classId: "A", studentId: "S2" }, { classId: "A" }, {}]) {
+      const h = harness({ container: miniSchool(students, ["مشروع مشترك مع نور الدين خالد", "تقرير نورالدين خالد"]) });
+      const r = await h.post(scope);
+      expect(r.status).toBe(200);
+      for (const name of ["نورالدين", "نور الدين"]) expect([scope, name, h.body().includes(name)]).toEqual([scope, name, false]);
+      if (scope.studentId) {
+        expect(r.jsonBody.advice).toContain("- مشروع مشترك مع نور الدين خالد: ");
+        expect(r.jsonBody.advice).toContain("- تقرير نورالدين خالد: ");
+      }
+    }
+  });
+  it("M3: «حاول الطالب 3 مرات», «لطالب 1» and «الصف أ» stay as the provider wrote them in a class of three", async () => {
+    const reply = "حاول الطالب 3 مرات، وخصّص لطالب 1 أسئلة إضافية، والصف أ متقدم؛ أما «طالب ٢» ففي «صف أ».";
+    const r = await harness({ container: miniSchool([["S1", "سارة علي"], ["S2", "ليلى علي"], ["S3", "منى علي"]]), reply: () => reply }).post({ classId: "A" });
+    expect(r.jsonBody.advice).toBe("حاول الطالب 3 مرات، وخصّص لطالب 1 أسئلة إضافية، والصف أ متقدم؛ أما ليلى علي ففي العاشر.");
   });
 });
