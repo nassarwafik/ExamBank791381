@@ -23,7 +23,7 @@ const SEVERITIES = ["حرجة", "عالية", "متوسطة", "منخفضة"];
 const HIGH = new Set(["حرجة", "عالية"]);
 const PRIORITIES = ["P0", "P1", "P2", "P3", "—"];
 const PER_DOMAIN = 20;
-const BASELINE = "cd225bc590c5efec97d041a3455d8af9c38e5572";
+const BASELINE = "d394eae077653b65b4b9a416360b54402ad8f0e3";
 
 const dataText = read(DATA_FILE);
 const md = read(MD_FILE);
@@ -34,6 +34,7 @@ const raw = Array.isArray(data.rows) ? data.rows : [];
 const records = raw.map(r => Object.fromEntries(HEADER.map(h => [h, typeof r?.[h] === "string" ? r[h] : undefined])));
 const approved = Array.isArray(data.approved_phases) ? data.approved_phases : [];
 const merged = Array.isArray(data.merged_phases) ? data.merged_phases : [];
+const inReview = Array.isArray(data.in_review_phases) ? data.in_review_phases : [];
 /** Evidence that only says «nothing» — a dash, «لا يوجد», «لا شيء», N/A — is no evidence. */
 const PLACEHOLDER = /^(?:[-–—_.…\s]*|لا يوجد|لا شيء|لا دليل|n\/?a|none|tbd)$/i;
 /** Evidence must point at something checkable: a code span (a path, a SHA, a workflow), a run id, or a NAMED phase report
@@ -111,7 +112,9 @@ describe("Phase G scorecard — the data table", () => {
   });
 
   it("the approved phases are reviewed CLEAN and unmerged; the merged ones are named with their pull request", () => {
-    expect(approved.length, "approved_phases").toBeGreaterThan(0);
+    // The list may be empty (every approved phase merged): then no status may change after the fix (next test).
+    expect(Array.isArray(data.approved_phases), "approved_phases is a list").toBe(true);
+    expect(merged.length, "merged_phases").toBeGreaterThan(0);
     const bad = approved.filter(p => !/^[A-Z][A-Z0-9]*$/.test(String(p.phase)) || !/^review-[A-Za-z0-9-]+\.md$/.test(String(p.review))
       || p.verdict !== "نظيف" || !/^[0-9a-f]{8,40}$/.test(String(p.head)) || !/^[0-9a-f]{8,40}$/.test(String(p.reviewed_head)));
     expect(bad.map(p => p.phase), "approved phases without a phase id, a review file, a CLEAN verdict or heads").toEqual([]);
@@ -121,7 +124,16 @@ describe("Phase G scorecard — the data table", () => {
     expect(both, "a phase cannot be both approved-unmerged and merged").toEqual([]);
   });
 
-  it("a status that changes after the approved phases names an approved phase AND its CLEAN review report", () => {
+  it("phases still in review are named with their review report, are not CLEAN, and are neither approved nor merged", () => {
+    expect(Array.isArray(data.in_review_phases), "in_review_phases is a list").toBe(true);
+    const bad = inReview.filter(p => !/^[A-Z][A-Z0-9]*$/.test(String(p.phase)) || !/^review-[A-Za-z0-9-]+\.md$/.test(String(p.review))
+      || p.verdict === "نظيف" || !String(p.verdict || "").trim() || !/^[0-9a-f]{8,40}$/.test(String(p.head)));
+    expect(bad.map(p => p.phase), "in-review phases without a phase id, a review file, a verdict that is not CLEAN or a head").toEqual([]);
+    const elsewhere = inReview.map(p => p.phase).filter(id => approved.some(p => p.phase === id) || merged.some(p => p.phase === id));
+    expect(elsewhere, "a phase in review cannot also be approved or merged").toEqual([]);
+  });
+
+  it("a status that changes after the approved phases names an approved phase AND its CLEAN review report (a merged or in-review phase lifts nothing)", () => {
     const named = r => approved.some(p => new RegExp("المرحلة " + p.phase + "(?![A-Za-z0-9])").test(r.fix_reference || "")
       && (r.fix_reference || "").includes(p.review) && (r.fix_reference || "").includes(p.verdict));
     const unnamed = records.filter(r => r.status_after_fix !== r.status_main && !named(r));
@@ -178,14 +190,15 @@ describe("Phase G scorecard — the markdown agrees with the table", () => {
     expect(idsIn(block("scorecard-high-after"))).toEqual(want);
   });
 
-  it("the markdown lists exactly the approved phases with their review reports, and the merged ones with their pull requests", () => {
+  it("the markdown lists exactly the approved and in-review phases with their review reports, and the merged ones with their pull request and merge", () => {
     const text = block("scorecard-approved");
     const rows = text.split("\n").map(l => l.trim()).filter(l => l.startsWith("|"))
       .map(l => l.split("|").slice(1, -1).map(c => c.trim())).filter(c => /^`[A-Z][A-Z0-9]*`$/.test(c[0] || ""));
     const listed = rows.map(c => c[0].replace(/`/g, "")).sort();
-    expect(listed).toEqual([...approved.map(p => p.phase), ...merged.map(p => p.phase)].sort());
-    for (const p of approved) expect(rows.find(c => c[0] === "`" + p.phase + "`")?.join(" ") || "", p.phase).toContain(p.review);
+    expect(listed).toEqual([...approved.map(p => p.phase), ...merged.map(p => p.phase), ...inReview.map(p => p.phase)].sort());
+    for (const p of [...approved, ...inReview]) expect(rows.find(c => c[0] === "`" + p.phase + "`")?.join(" ") || "", p.phase).toContain(p.review);
     for (const p of merged) expect(rows.find(c => c[0] === "`" + p.phase + "`")?.join(" ") || "", p.phase).toContain(String(p.pr));
+    for (const p of merged) expect(rows.find(c => c[0] === "`" + p.phase + "`")?.join(" ") || "", p.phase).toContain(p.merge.slice(0, 8));
   });
 
   it("the list of critical / high criteria still NOT TESTED on main is exact", () => {

@@ -1,40 +1,7 @@
 {
   "phase": "G",
-  "baseline": "cd225bc590c5efec97d041a3455d8af9c38e5572",
-  "approved_phases": [
-    {
-      "phase": "F2",
-      "pr": 974,
-      "head": "ac7d69ef",
-      "reviewed_head": "0fc75277",
-      "review": "review-F2-rr1.md",
-      "verdict": "نظيف"
-    },
-    {
-      "phase": "T1",
-      "pr": 975,
-      "head": "11d49a6e",
-      "reviewed_head": "ef9058a6",
-      "review": "review-T1.md",
-      "verdict": "نظيف"
-    },
-    {
-      "phase": "D",
-      "pr": null,
-      "head": "ce2d7ab0",
-      "reviewed_head": "ce2d7ab0",
-      "review": "review-D-rr1.md",
-      "verdict": "نظيف"
-    },
-    {
-      "phase": "H",
-      "pr": null,
-      "head": "ba6c37c6",
-      "reviewed_head": "ba6c37c6",
-      "review": "review-H-rr2.md",
-      "verdict": "نظيف"
-    }
-  ],
+  "baseline": "d394eae077653b65b4b9a416360b54402ad8f0e3",
+  "approved_phases": [],
   "merged_phases": [
     {
       "phase": "A2",
@@ -50,6 +17,40 @@
       "phase": "B",
       "pr": 973,
       "merge": "cd225bc590c5efec97d041a3455d8af9c38e5572"
+    },
+    {
+      "phase": "F2",
+      "pr": 974,
+      "merge": "76371e4145250755546962febe0240f9ae16fadf"
+    },
+    {
+      "phase": "T1",
+      "pr": 975,
+      "merge": "b81abb235bc00a390669b2fb485800d5274fb51e"
+    },
+    {
+      "phase": "D",
+      "pr": 976,
+      "merge": "0af1f461ba54c5f52404338c53325f482dacf35f"
+    },
+    {
+      "phase": "H",
+      "pr": 977,
+      "merge": "d394eae077653b65b4b9a416360b54402ad8f0e3"
+    }
+  ],
+  "in_review_phases": [
+    {
+      "phase": "I1",
+      "head": "40bf23d1",
+      "review": "review-I1.md",
+      "verdict": "غير جاهز"
+    },
+    {
+      "phase": "B2",
+      "head": "1926bac7",
+      "review": "review-B2.md",
+      "verdict": "غير جاهز"
     }
   ],
   "fields": [
@@ -285,21 +286,21 @@
       "measurement_method": "استدعاء المعالجات الحقيقية لعدد 1 و5 و10 و25 و50 طالبًا متزامنًا مع فحص المسودة المخزنة بعد كل تشغيل، واختبارات التزامن.",
       "pass_condition": "كل حفظ مؤكد يطابق المخزن، ولكل طالب محاولة واحدة رقمها 1.",
       "status_main": "PASS",
-      "evidence": "تقرير المرحلة D (قياس شيفرة `main` نفسها): «لم يُكتشف أي عيب» في أي تشغيل؛ `api/tests/assignment-lifecycle-concurrency.test.js`؛ `api/tests/student-dashboard-concurrency-r30.test.js`",
-      "improvement_needed": "دمج المرحلة D يضيف اختبار عدّ ثابتًا لمسار الطالب.",
-      "priority": "P3",
+      "evidence": "`docs/performance-scalability-baseline-d.md:269`: «No defect was found» في أي تشغيل حتى 50 طالبًا متزامنًا؛ `api/tests/exam-path-storage-counts-d.test.js:136` و`:137` (عشرة طلاب معًا، والإجابات سليمة)؛ `api/tests/assignment-lifecycle-concurrency.test.js`؛ `api/tests/student-dashboard-concurrency-r30.test.js`. المرحلة D مدموجة في `0af1f461` (الطلب 976).",
+      "improvement_needed": "—",
+      "priority": "—",
       "status_after_fix": "PASS",
-      "fix_reference": "المرحلة D، الفرع `feature/perf-scalability-baseline` الرأس `ce2d7ab0`؛ المراجعة `review-D-rr1.md`: نظيف"
+      "fix_reference": "—"
     },
     {
       "id": "EX-17",
       "domain": "EX",
       "description": "بدء الامتحان لصف كامل في اللحظة نفسها لا يعرض رسالة «تعارض أثناء حفظ البيانات»، ويعيد المحاولة تلقائيًا.",
       "severity": "متوسطة",
-      "measurement_method": "قراءة الشيفرة ونموذج القفل في المرحلة D.",
+      "measurement_method": "قراءة الشيفرة ونموذج القفل في المرحلة D (`docs/performance-scalability-baseline-d.md` §2c).",
       "pass_condition": "رسالة خاصة بالبدء، وإعادة محاولة تلقائية، ولا محاولة مكررة.",
       "status_main": "FAIL",
-      "evidence": "`api/src/functions/student-submission.js:37` و`:193`: الرد `503` بنص الحفظ عند انشغال قفل الواجب أثناء البدء، والواجهة لا تعيد المحاولة (تقرير D، الخلاصة).",
+      "evidence": "`api/src/functions/student-submission.js:37` و`:193`: الرد `503` بنص الحفظ عند انشغال قفل الواجب أثناء البدء، والواجهة لا تعيد المحاولة (`docs/performance-scalability-baseline-d.md:251`).",
       "improvement_needed": "مرحلة البدء عند الجرس (H4-2 في خطة H): رد التكرار دون قفل، وإعادة محاولة، ورسالة خاصة.",
       "priority": "P1",
       "status_after_fix": "FAIL",
@@ -326,12 +327,12 @@
       "severity": "متوسطة",
       "measurement_method": "اختبار توقف عند كل خطوة بين كتابة الواجب والإشعار.",
       "pass_condition": "يُسلَّم الإشعار مرة واحدة عند الإعادة أو عند فتح قائمة المعلم.",
-      "status_main": "FAIL",
-      "evidence": "`docs/data-integrity-assignment-create.md` (حدود المرحلة F: توقف بين الكتابة والإشعار يضيّع الإشعار الثانوي عند الإعادة)؛ تقرير F2 (الخلاصة).",
-      "improvement_needed": "دمج المرحلة F2.",
-      "priority": "P2",
+      "status_main": "PASS",
+      "evidence": "`api/tests/assignment-notification-outbox.test.js:80` (توقف بعد كتابة الواجب: الإعادة بالمفتاح نفسه تُشعر الصف مرة واحدة)، و`:95` (فشل كتابة الإشعار)، و`:109` (قائمة المعلم التالية تسلّمه مرة واحدة)، و`:318` (إعادتان متزامنتان)؛ `api/src/lib/assignment-notification-outbox.js`؛ `docs/data-integrity-assignment-notifications.md`؛ `docs/data-integrity-assignment-create.md:53` (الحد القديم مشطوب). المرحلة F2 مدموجة في `76371e41` (الطلب 974).",
+      "improvement_needed": "—",
+      "priority": "—",
       "status_after_fix": "PASS",
-      "fix_reference": "المرحلة F2، الطلب 974، الرأس `ac7d69ef`؛ المراجعة `review-F2-rr1.md`: نظيف على `0fc75277`، وتغيير المرحلة مطابق بايتًا ببايت"
+      "fix_reference": "—"
     },
     {
       "id": "EX-20",
@@ -664,10 +665,10 @@
       "pass_condition": "رفض أي وصول أو تسجيل مشترك أو نقل عبر مدرستين دون قرار صريح.",
       "status_main": "FAIL",
       "evidence": "`docs/data-storage-inventory.md:24-37`: المدرسة اسم وشعار للعرض فقط، ولا مفتاح مدرسة على الصف أو الطالب أو الواجب أو التسليم؛ `docs/operations-school-recovery-e9.md`: «School labels alone provide no evidence of authorization».",
-      "improvement_needed": "قرار المالك ثم مرحلة عزل منطقي بمفتاح مدرسة (H8): مراقبة ثم فرض.",
+      "improvement_needed": "قرار المالك في 2026-12-22 (القرار 3): عزل منطقي بمفتاح مدرسة، بوضع مراقبة أولًا، والفرض يحوّله المالك. التصميم في `docs/enterprise-h8-multi-school-architecture.md` (المرحلة H مدموجة في `d394eae0` (الطلب 977))، ولا تنفيذ بعد.",
       "priority": "P1",
       "status_after_fix": "FAIL",
-      "fix_reference": "المرحلة H، الفرع `docs/h-architecture-plan` الرأس `ba6c37c6`؛ المراجعة `review-H-rr2.md`: نظيف (تصميم فقط، لا يغير الحالة)"
+      "fix_reference": "—"
     },
     {
       "id": "PR-04",
@@ -846,7 +847,7 @@
       "pass_condition": "رموز مستعارة تُعاد إلى الأسماء داخل الخادم، أو قبول مخاطر مكتوب من المالك.",
       "status_main": "FAIL",
       "evidence": "`api/src/functions/teacher-analytics-ai.js:45` (أسماء الصفوف ومتوسطاتها)، و`:48` (أسماء الطلاب ومعدلاتهم)، و`:53` (اسم الصف)، و`:76` (عناوين الواجبات ونسبها)، و`:80-86` (اسم الطالب وصفه ووقت آخر دخوله)؛ القدرة `reports.ai.use` (`api/src/lib/access/route-capabilities.js:141`) لا تُفرض إلا في وضع الفرض.",
-      "improvement_needed": "قرار المالك (التوصية: رموز مستعارة) ثم مرحلة H6-1.",
+      "improvement_needed": "قرار المالك في 2026-12-22 (القرار 1): رموز مستعارة بدل الأسماء. التنفيذ المرحلة I1، وهي قيد المراجعة المستقلة وغير معتمدة (`review-I1.md`: غير جاهز)، فلا تغيّر الحالة.",
       "priority": "P0",
       "status_after_fix": "FAIL",
       "fix_reference": "—"
@@ -915,7 +916,7 @@
       "measurement_method": "حارس الحزمة ضمن `npm run build`.",
       "pass_condition": "الحارس ينجح.",
       "status_main": "PASS",
-      "evidence": "`scripts/check-bundle-budget.mjs` ضمن `npm run build` (124.9 من 125 ك.ب على هذا الرأس)",
+      "evidence": "`scripts/check-bundle-budget.mjs` ضمن `npm run build` (124.9 من 125 ك.ب في «Quality Gate» على `d394eae0`، التشغيل 51032311101، المحاولة 1)",
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
@@ -929,7 +930,7 @@
       "measurement_method": "قياس الرسم الأولي في البناء.",
       "pass_condition": "الهامش 2 ك.ب أو أكثر دون رفع الميزانية.",
       "status_main": "FAIL",
-      "evidence": "الرسم الأولي 124.9 من 125 ك.ب في `npm run build` على رأس هذا الفرع بعد دمج B: الهامش نحو 0.1 ك.ب (تقرير B: 127861 من 128000 بايت).",
+      "evidence": "الرسم الأولي 124.9 من 125 ك.ب في `npm run build` على `d394eae0` («Quality Gate»، التشغيل 51032311101، المحاولة 1؛ ولم يتغير في `src/` منذ دمج B إلا ملفا اختبار): الهامش نحو 0.1 ك.ب (تقرير B: 127861 من 128000 بايت).",
       "improvement_needed": "مرحلة نقل لا رفع: إخراج أجزاء من `src/App.tsx` من الرسم الأولي (H2).",
       "priority": "P1",
       "status_after_fix": "FAIL",
@@ -985,7 +986,7 @@
       "measurement_method": "قراءة الشيفرة وعدّ التنزيلات عند 500 طالب و20 معلمًا آخر.",
       "pass_condition": "القراءة بمفتاح الصف والمعلم، والكلفة لا تنمو ببيانات الآخرين.",
       "status_main": "FAIL",
-      "evidence": "`api/src/functions/assignment-results.js:101` و`:144`؛ `api/src/functions/assignment-progress.js:42`؛ `api/src/functions/manage-students.js:187`؛ `api/src/functions/assignment-item-analysis.js:33`؛ `api/src/functions/manage-classrooms.js:215` و`:238` و`:668`؛ تقرير D: 11002 و12607 و12610 تنزيلًا عند 500 طالب.",
+      "evidence": "`api/src/functions/assignment-results.js:101` و`:144`؛ `api/src/functions/assignment-progress.js:42`؛ `api/src/functions/manage-students.js:187`؛ `api/src/functions/assignment-item-analysis.js:33`؛ `api/src/functions/manage-classrooms.js:215` و`:238` و`:668`؛ `docs/performance-scalability-baseline-d.md:185-191` (المرحلة D مدموجة في `0af1f461` (الطلب 976)): 12610 و11002 و12607 تنزيلًا عند 500 طالب و20 معلمًا آخر.",
       "improvement_needed": "تخفيف بالذاكرة المؤقتة ثم فهرس أعضاء بلا نتائج سلبية خاطئة (H1-1 وH1-3) بقرار المالك، يشمل كل المواضع السبعة المذكورة.",
       "priority": "P1",
       "status_after_fix": "FAIL",
@@ -999,11 +1000,11 @@
       "measurement_method": "عدّ عمليات التخزين لكل طلب عند 1 و10 طلاب مع خمسة معلمين آخرين.",
       "pass_condition": "صفر سرد لبادئة كاملة وأعداد ثابتة.",
       "status_main": "PASS",
-      "evidence": "تقرير D §1 (قياس شيفرة `main`): أعداد ثابتة عند 1 و5 و10 و25 و50 ومع عشرين معلمًا آخر؛ `api/tests/read-cost-student-dashboard-12e.test.js`؛ `api/tests/read-cost-tenancy-noise-p1.test.js`",
-      "improvement_needed": "دمج المرحلة D يثبت الأعداد باختبار.",
-      "priority": "P3",
+      "evidence": "`api/tests/exam-path-storage-counts-d.test.js:135` (طالب واحد: لا سرد، وتنزيلات وكتابات ثابتة لكل طلب) و`:137` (عشرة طلاب مع خمسة معلمين آخرين: الأعداد نفسها)؛ `docs/performance-scalability-baseline-d.md` §1؛ `api/tests/read-cost-student-dashboard-12e.test.js`؛ `api/tests/read-cost-tenancy-noise-p1.test.js`. المرحلة D مدموجة في `0af1f461` (الطلب 976).",
+      "improvement_needed": "—",
+      "priority": "—",
       "status_after_fix": "PASS",
-      "fix_reference": "المرحلة D، الفرع `feature/perf-scalability-baseline` الرأس `ce2d7ab0`؛ المراجعة `review-D-rr1.md`: نظيف"
+      "fix_reference": "—"
     },
     {
       "id": "PF-08",
@@ -1013,7 +1014,7 @@
       "measurement_method": "عدّ القراءات لكل حفظ.",
       "pass_condition": "قراءة واحدة لمستند الواجب.",
       "status_main": "FAIL",
-      "evidence": "تقرير D §1: الحفظ يقرأ 30.5 ك.ب ليكتب 1.6 ك.ب لأنه ينزّل مستند الواجب كاملًا مرتين.",
+      "evidence": "`docs/performance-scalability-baseline-d.md:91`: الحفظ يقرأ 30.5 ك.ب ليكتب 1.6 ك.ب لأنه ينزّل مستند الواجب كاملًا مرتين.",
       "improvement_needed": "تحسين صغير بعد المرحلة B (صفحة الامتحان أولًا).",
       "priority": "P3",
       "status_after_fix": "FAIL",
@@ -1054,12 +1055,12 @@
       "severity": "عالية",
       "measurement_method": "عُدّة حمل قابلة للإعادة على بيئة غير الإنتاج.",
       "pass_condition": "تقرير لكل حمل بالأزمنة والأخطاء والكلفة.",
-      "status_main": "NOT TESTED",
-      "evidence": "لا تقرير حمل بهذه الأحجام في المستودع.",
+      "status_main": "PARTIAL",
+      "evidence": "الجزء المتحقق: خط أساس محلي قابل للإعادة حتى 50 طالبًا متزامنًا بالأزمنة والأخطاء وعدد عمليات التخزين (`docs/performance-scalability-baseline-d.md` §2 و§1، وطريقة الإعادة فيه؛ `api/tests/exam-path-storage-counts-d.test.js`). المرحلة D مدموجة في `0af1f461` (الطلب 976). الناقص: لا 150 ولا 500، ولا بيئة غير الإنتاج بقفل التخزين الحقيقي، ولا كلفة.",
       "improvement_needed": "قياس E2 على بيئة معزولة بعد قرار المالك في الحمل المعتمد.",
       "priority": "P1",
       "status_after_fix": "PARTIAL",
-      "fix_reference": "المرحلة D، الفرع `feature/perf-scalability-baseline` الرأس `ce2d7ab0`؛ المراجعة `review-D-rr1.md`: نظيف (خط أساس محلي حتى 50 طالبًا متزامنًا، لا 150 ولا 500)"
+      "fix_reference": "—"
     },
     {
       "id": "PF-12",
@@ -1097,7 +1098,7 @@
       "measurement_method": "قياس في الإنتاج أو بيئة تشبهه بقفل التخزين الحقيقي.",
       "pass_condition": "صفر `503` ظاهر والمئين 95 أقل من 3 ثوانٍ.",
       "status_main": "NOT TESTED",
-      "evidence": "لا قياس حقيقي؛ نموذج المرحلة D (ليس قياس إنتاج) يتوقع انتظار نحو 8 ثوانٍ وردود `503` لجزء من الطلاب.",
+      "evidence": "لا قياس حقيقي؛ نموذج المرحلة D (`docs/performance-scalability-baseline-d.md` §2c، ليس قياس إنتاج) يتوقع انتظار نحو 8 ثوانٍ وردود `503` لجزء من الطلاب.",
       "improvement_needed": "قياس في الإنتاج بإذن المالك ثم مرحلة البدء دون قفل (H4-2د).",
       "priority": "P1",
       "status_after_fix": "NOT TESTED",
@@ -1111,7 +1112,7 @@
       "measurement_method": "اختبارات المشغّل وسير عمل الأمان.",
       "pass_condition": "رفض آمن عند الحد، بلا صفر.",
       "status_main": "PASS",
-      "evidence": "سير العمل `coding-runner-security.yml` نجح على `cd225bc5` (التشغيل 50978809448، المحاولة 1)؛ `docs/enterprise-coding-assessment-17f-b10-certification.md:26`؛ `api/tests/coding-17d-a-bulk-bounded.test.js`",
+      "evidence": "سير العمل `coding-runner-security.yml` نجح على `d394eae0` (التشغيل 51032311172، المحاولة 1)؛ `docs/enterprise-coding-assessment-17f-b10-certification.md:26`؛ `api/tests/coding-17d-a-bulk-bounded.test.js`",
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
@@ -1153,7 +1154,7 @@
       "measurement_method": "قراءة مستند التحكم في الإنتاج.",
       "pass_condition": "الحالة «معتمد» في مستند التحكم.",
       "status_main": "NOT TESTED",
-      "evidence": "`docs/data-storage-inventory.md:133`: الفهرس موثوق فقط عندما يكون مستند التحكم معتمدًا؛ حالته في الإنتاج غير معروفة من المستودع (تقرير C).",
+      "evidence": "`docs/data-storage-inventory.md:134`: الفهرس موثوق فقط عندما يكون مستند التحكم معتمدًا؛ حالته في الإنتاج غير معروفة من المستودع (تقرير C).",
       "improvement_needed": "المالك يقرأ الحالة ويقرر التفعيل.",
       "priority": "P2",
       "status_after_fix": "NOT TESTED",
@@ -1755,7 +1756,7 @@
       "measurement_method": "سير عمل الأمان بالحاويات الحقيقية.",
       "pass_condition": "سير العمل ناجح على الرأس.",
       "status_main": "PASS",
-      "evidence": "سير العمل `coding-runner-security.yml` نجح على `cd225bc5` (التشغيل 50978809448، المحاولة 1)",
+      "evidence": "سير العمل `coding-runner-security.yml` نجح على `d394eae0` (التشغيل 51032311172، المحاولة 1)",
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
@@ -1797,7 +1798,7 @@
       "measurement_method": "بوابة متصفح للمختبر.",
       "pass_condition": "البوابة ناجحة.",
       "status_main": "PASS",
-      "evidence": "سير العمل `csharp-lab-spike.yml`: آخر تشغيل ناجح 50057878412 (المحاولة 1) على `a6ad2946`، وكل مسارات مرشّحه مطابقة بين ذلك الرأس و`cd225bc5`؛ `scripts/check-csharp-lab-browser.mjs`",
+      "evidence": "سير العمل `csharp-lab-spike.yml`: آخر تشغيل ناجح 50057878412 (المحاولة 1) على `a6ad2946`، وكل مسارات مرشّحه مطابقة بين ذلك الرأس و`d394eae0`؛ `scripts/check-csharp-lab-browser.mjs`",
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
@@ -1811,7 +1812,7 @@
       "measurement_method": "قراءة أداة الجلب وبوابة المتصفح.",
       "pass_condition": "رفض أي ملف لا تطابق بصمته.",
       "status_main": "PASS",
-      "evidence": "`tools/python-lab/pyodide.json`؛ `tools/python-lab/fetch-pyodide.mjs`؛ سير العمل `python-lab-spike.yml`: آخر تشغيل ناجح 45230054874 (المحاولة 1) على `9d845f91`، وكل مسارات مرشّحه مطابقة بين ذلك الرأس و`cd225bc5`",
+      "evidence": "`tools/python-lab/pyodide.json`؛ `tools/python-lab/fetch-pyodide.mjs`؛ سير العمل `python-lab-spike.yml`: آخر تشغيل ناجح 45230054874 (المحاولة 1) على `9d845f91`، وكل مسارات مرشّحه مطابقة بين ذلك الرأس و`d394eae0`",
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
@@ -1966,7 +1967,7 @@
       "pass_condition": "48 إجابة على الأقل صحيحة المحتوى والمصدر.",
       "status_main": "FAIL",
       "evidence": "غير منفّذ: لا مسار طالب يصل إلى مزوّد ذكاء اصطناعي (كل مسارات الذكاء الاصطناعي مسارات معلم في `api/src/lib/access/route-capabilities.js`).",
-      "improvement_needed": "قرار المالك في نطاق الإطلاق؛ إن بقي فمرحلة E8 بتصميم H7.",
+      "improvement_needed": "قرار المالك في 2026-12-22: تجربة في التدريب فقط، بتصميم H7 (`docs/enterprise-h7-ai-educational-assistant.md`)، في مرحلة مستقلة لم تبدأ.",
       "priority": "P3",
       "status_after_fix": "FAIL",
       "fix_reference": "—"
@@ -2035,7 +2036,7 @@
       "measurement_method": "سير العمل على الرأس.",
       "pass_condition": "نجاح على الرأس.",
       "status_main": "PASS",
-      "evidence": "«Quality Gate — Tests & Build» في `azure-static-web-apps-white-grass-0ce642c10.yml` نجح على `cd225bc5` (التشغيل 50978809159، المحاولة 1)",
+      "evidence": "«Quality Gate — Tests & Build» في `azure-static-web-apps-white-grass-0ce642c10.yml` نجح على `d394eae0` (التشغيل 51032311101، المحاولة 1)",
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
@@ -2049,7 +2050,7 @@
       "measurement_method": "`npx vitest run` محليًا.",
       "pass_condition": "صفر فشل.",
       "status_main": "PASS",
-      "evidence": "التشغيل الكامل محليًا على رأس الفرع `docs/g-quality-scorecard` (الفرق عن `cd225bc5` ثلاثة ملفات: وثيقتان واختبار واحد)؛ الأعداد في تقرير التسليم وجسم طلب الدمج (`docs/development/quality-scorecard-g.md` §8)",
+      "evidence": "«Quality Gate — Tests & Build» في `azure-static-web-apps-white-grass-0ce642c10.yml` يشغّل `npm test` (المجموعة الكاملة) ونجح على الفرع الرئيسي `d394eae0` (التشغيل 51032311101، المحاولة 1: 2056 ملف اختبار و24916 اختبارًا، صفر فشل). والفرق بين رأس هذه المرحلة و`d394eae0` ثلاثة ملفات (وثيقتان واختبار واحد) تُفحص وحدها (`docs/development/quality-scorecard-g.md` §8)، والتكامل المستمر يعيد المجموعة الكاملة على الرأس المقترح للدمج",
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
@@ -2063,7 +2064,7 @@
       "measurement_method": "`npm run lint`.",
       "pass_condition": "صفر أخطاء.",
       "status_main": "PASS",
-      "evidence": "`npm run lint`: صفر أخطاء على رأس هذه المرحلة",
+      "evidence": "«Quality Gate — Tests & Build» يشغّل `npm run lint` (خطوة «Lint» تفشل عند أي خطأ) ونجح على `d394eae0` (التشغيل 51032311101، المحاولة 1)؛ و`npx oxlint scripts/quality-scorecard-g.test.mjs` بلا خطأ على رأس هذه المرحلة",
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
@@ -2134,7 +2135,7 @@
       "pass_condition": "آخر تشغيل ناجح، وتشغيل فعلي بالتواتر المجدول تقريبًا.",
       "status_main": "PARTIAL",
       "evidence": "الجزء المتحقق: `production-health.yml` مجدول `13,43 * * * *` (`.github/workflows/production-health.yml:11`)، وآخر تشغيل مجدول نجح (التشغيل 50943896941، المحاولة 1)؛ `docs/operations-monitoring.md`. الناقص: في النافذة من `2026-12-15T05:51Z` إلى `2026-12-22T05:51Z` كان المتوقع نحو 336 تشغيلًا، والفعلي 28 (نحو 8٪)، كلها نجحت؛ الفاصل الوسيط 5.3 ساعات وأكبر فجوة 17.8 ساعة (منصة التشغيل المجدول تؤخر التشغيلات أو تسقطها). فقد لا يُكتشف تعطل الإنتاج لساعات.",
-      "improvement_needed": "قرار المالك (القرار 15): مسبار توفر خارجي بفاصل ثابت (أداة مراقبة متاحة في الاشتراك، لا بنية جديدة)، أو قبول الفاصل الفعلي وتوثيقه.",
+      "improvement_needed": "قرار المالك في 2026-12-22 (القرار 15): قبول الفاصل الفعلي وتوثيقه، بلا تغيير في سير العمل، وإعادة القياس شهريًا. الباقي: كتابة الفاصل الفعلي في `docs/operations-monitoring.md`. يبقى المعيار `PARTIAL` لأن شرطه تواتر قريب من المجدول، والقرار يقبل الفجوة ولا يغلقها.",
       "priority": "P1",
       "status_after_fix": "PARTIAL",
       "fix_reference": "—"
@@ -2161,7 +2162,7 @@
       "measurement_method": "سير العمل على الرأس.",
       "pass_condition": "نجاح.",
       "status_main": "PASS",
-      "evidence": "`dependency-audit.yml` نجح على `cd225bc5` (التشغيل 50978809126، المحاولة 1)",
+      "evidence": "`dependency-audit.yml` نجح على `d394eae0` (التشغيل 51032311166، المحاولة 1)",
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
@@ -2176,7 +2177,7 @@
       "pass_condition": "آخر تشغيل ناجح، وتشغيل فعلي بالتواتر المجدول تقريبًا.",
       "status_main": "PARTIAL",
       "evidence": "الجزء المتحقق: `coding-grading-recovery.yml` مجدول كل 10 دقائق (`.github/workflows/coding-grading-recovery.yml:13`)، وآخر تشغيل مجدول نجح (التشغيل 50945117154، المحاولة 1). الناقص: في النافذة من `2026-12-15T05:51Z` إلى `2026-12-22T05:51Z` كان المتوقع نحو 1008 تشغيلات، والفعلي 29 (نحو 3٪)، كلها نجحت؛ الفاصل الوسيط 5.1 ساعات وأكبر فجوة 17.4 ساعة. وكل مسح محدود عمدًا (`api/src/lib/coding/grading-recovery.js:33`: 200 تسليم مفحوص، و12 إعادة إرسال، و25 ثانية)، فالقدرة الفعلية نحو 48 إعادة إرسال و800 تسليم مفحوص في اليوم، بدل نحو 1728 و28800. الأثر تأخير فقط، لا صفر ولا علامة خاطئة: الهدف يبقى معلقًا حتى يُعاد إرساله، والحالة التقنية المعلقة لا تدخل المتوسطات (GR-10)، وللمعلم «إعادة المحاولة الجماعية» (`api/src/functions/coding-grading-recovery.js:74`).",
-      "improvement_needed": "قرار المالك (القرار 15). تغيير جدولة `coding-grading-recovery.yml` أو عنوانه أو مفتاحه، أو نقل تشغيله إلى مُشغِّل خارجي، يحتاج تفويض المالك الصريح المكتوب (`AGENTS.md` §11). البديل الآمن: قبول الفاصل الفعلي وتوثيقه مع الاعتماد على «إعادة المحاولة الجماعية».",
+      "improvement_needed": "قرار المالك في 2026-12-22 (القرار 15): قبول الفاصل الفعلي وتوثيقه، و«إعادة المحاولة الجماعية» للمعلم هي البديل، وإعادة القياس شهريًا، ولا تغيير في `coding-grading-recovery.yml`. الباقي: كتابة الفاصل الفعلي وحدود المسح في `docs/operations-monitoring.md`. يبقى المعيار `PARTIAL` لأن شرطه تواتر قريب من المجدول.",
       "priority": "P1",
       "status_after_fix": "PARTIAL",
       "fix_reference": "—"
@@ -2202,12 +2203,12 @@
       "severity": "متوسطة",
       "measurement_method": "تشغيل تحت حمل وتحليل السبب.",
       "pass_condition": "صفر تجاوز مهلة متكرر.",
-      "status_main": "FAIL",
-      "evidence": "تقرير T1: `src/learning/activities/simulatorToEditor.csb4.test.tsx` يقارب مهلته، و`src/AppEvaluationFinish.9g.test.tsx` يتجاوزها تحت الحمل ويجر سبعة اختبارات بعده.",
-      "improvement_needed": "دمج المرحلة T1.",
-      "priority": "P2",
+      "status_main": "PASS",
+      "evidence": "`docs/development/validation-matrix.md:461` (§12: سبب الاختبارين اللذين تجاوزا مهلتهما تحت الحمل، وإصلاحه من الجذر)؛ `src/learning/activities/simulatorToEditor.csb4.test.tsx:197` (اختبار لكل نوع ووحدة بدل اختبار واحد للمحاكيات الـ257)؛ `src/AppEvaluationFinish.9g.test.tsx:19` (خطوة الاختبار تتوقف عند انتهاء مهلته فلا تجر ما بعده). المرحلة T1 مدموجة في `b81abb23` (الطلب 975).",
+      "improvement_needed": "—",
+      "priority": "—",
       "status_after_fix": "PASS",
-      "fix_reference": "المرحلة T1، الطلب 975، الرأس `11d49a6e`؛ المراجعة `review-T1.md`: نظيف على `ef9058a6`، وتغيير المرحلة مطابق بايتًا ببايت"
+      "fix_reference": "—"
     },
     {
       "id": "OP-14",
@@ -2258,12 +2259,12 @@
       "severity": "متوسطة",
       "measurement_method": "قراءة الوثائق.",
       "pass_condition": "خطة مراجعة مستقلة في المستودع.",
-      "status_main": "FAIL",
-      "evidence": "على الفرع الرئيسي: لا وثيقة خطة جامعة. بعد الدمج: `docs/enterprise-h-architecture-plan.md` وثماني وثائق `docs/enterprise-h1-…` إلى `docs/enterprise-h8-…` على الرأس `ba6c37c6` (تقرير H)، ومراجعتها نظيفة.",
-      "improvement_needed": "دمج المرحلة H.",
-      "priority": "P2",
+      "status_main": "PASS",
+      "evidence": "`docs/enterprise-h-architecture-plan.md` وثماني وثائق من `docs/enterprise-h1-database-architecture.md` إلى `docs/enterprise-h8-multi-school-architecture.md` على الفرع الرئيسي؛ المراجعة المستقلة `review-H-rr2.md`: نظيف. المرحلة H مدموجة في `d394eae0` (الطلب 977).",
+      "improvement_needed": "—",
+      "priority": "—",
       "status_after_fix": "PASS",
-      "fix_reference": "المرحلة H، الفرع `docs/h-architecture-plan` الرأس `ba6c37c6`؛ المراجعة `review-H-rr2.md`: نظيف"
+      "fix_reference": "—"
     },
     {
       "id": "OP-18",
