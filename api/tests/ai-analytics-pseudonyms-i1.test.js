@@ -36,7 +36,7 @@ function school() {
     [CP + "B.json"]: cls("B", CLASS_B),
     [CP + "Z.json"]: cls("Z", CLASS_Z, { active: false, status: "archived" }),
     [CP + "D.json"]: cls("D", CLASS_D),
-    [UP + "D1.json"]: usr("D1", "D", D1),
+    [UP + "D1.json"]: usr("D1", "D", D1, { lastLoginAt: "2026-01-21T08:00:00.000Z" + FORGED }),   // a damaged record field
     [AP + "d1.json"]: asg("d1", "D", "واجب قصير", "2026-02-16T00:00:00.000Z", QB),
     [SP + "d1/D1.json"]: sub("d1", "D1", "D", 45, QB),
     [UP + "S1.json"]: usr("S1", "A", S1),
@@ -149,6 +149,7 @@ describe("I1-2 the teacher reads the real names (restored on the server)", () =>
     expect((await harness().post({ classId: "D" })).jsonBody.advice).toContain("نطاق التحليل: الصف " + CLASS_D + " · جميع طلاب الصف");
     const advice = (await harness().post({ classId: "D", studentId: "D1" })).jsonBody.advice;
     expect(advice).toContain("اسم الطالب: " + D1 + "\nالصف: " + CLASS_D + "\n");
+    expect(advice).toContain("آخر تسجيل دخول: 2026-01-21T08:00:00.000Z\n");   // a forged placeholder in a record field never becomes a name
   });
   it("codes follow the existing order: the analysed student, the follow-up list, the class comparison", async () => {
     const h = harness();
@@ -156,7 +157,8 @@ describe("I1-2 the teacher reads the real names (restored on the server)", () =>
     expect(h.user()).toMatch(/طلاب يحتاجون متابعة \(عيّنة\):\n- «طالب ١»: [^\n]*\n- «طالب ٢»: /);
     await h.post({});
     expect(h.user()).toMatch(/مقارنة الصفوف:\n- «صف أ»: [^\n]*\n- «صف ب»: [^\n]*\n- «صف ت»: /);
-    for (const [scope, line] of [[{ classId: "B", studentId: "B1" }, "اسم الطالب: «طالب ١»"], [{ classId: "D", studentId: "D1" }, "اسم الطالب: «طالب ١»\nالصف: «صف أ»"]]) {
+    // S2 (Latin) sorts after its classmates in the roster, yet is the analysed student: ٢ because a title already holds «طالب 1».
+    for (const [scope, line] of [[{ classId: "B", studentId: "B1" }, "اسم الطالب: «طالب ١»"], [{ classId: "A", studentId: "S2" }, "اسم الطالب: «طالب ٢»"], [{ classId: "D", studentId: "D1" }, "اسم الطالب: «طالب ١»\nالصف: «صف أ»"]]) {
       await h.post(scope);
       expect(h.user()).toContain(line);
     }
