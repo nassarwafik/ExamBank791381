@@ -250,4 +250,9 @@ describe("I1-5 review fix 2: every registered name is searched; codes are restor
     const r = await harness({ container: miniSchool([["S1", "سارة علي"], ["S2", "ليلى علي"], ["S3", "منى علي"]]), reply: () => reply }).post({ classId: "A" });
     expect(r.jsonBody.advice).toBe("حاول الطالب 3 مرات، وخصّص لطالب 1 أسئلة إضافية، والصف أ متقدم؛ أما ليلى علي ففي العاشر.");
   });
+  it("M3: the system message asks the provider to write each code exactly as given (in «»)", async () => {
+    const h = harness();
+    await h.post({ classId: "A" });
+    expect(h.requests[0].messages.find(m => m.role === "system").content).toContain("أسماء الطلاب والصفوف في البيانات مستبدلة برموز بين «»؛ عند الإشارة إلى طالب أو صف اكتب رمزه كما ورد تمامًا.");
+  });
 });
