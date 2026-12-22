@@ -1516,3 +1516,293 @@ describe("B2 Review Fix 2 — no retry once the margin before the closing time i
     expect(retryButton(r)).not.toBeNull();
   });
 });
+
+// ── Review Fix 3 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+// M4: a confirmed strict exit is finished even when the page is left inside the app (back, the task list) during its save; after a
+// sign-out nothing is sent; a durable marker (student + assignment + attempt) makes the next open finish it (save, then exit).
+const tokenFor = (sub: string) => btoa(JSON.stringify({ ver: 2, role: "student", sub, sv: 1 })).replace(/=+$/, "") + ".sig";
+const TOKEN_A = tokenFor("student-a"), TOKEN_B = tokenFor("student-b");
+const SESSION_KEY = "examBankBuilderToken";
+const durableMarker = (sub: string) => localStorage.getItem("examBankStrictExit:v1:" + sub + ":asg1");
+const endedResult = { attemptNumber: 1, submittedAt: SERVER_NOW, score: 0, totalMarks: 10, percentage: 0, manualReviewMarks: 10, finalized: false };
+async function strictExitStarted(writesFirst: WriteOutcome[]) {
+  server = { ...stateFor("untimed"), attemptPolicy: "strict" };
+  sessionStorage.setItem(SESSION_KEY, TOKEN_A);                          // the tab's platform session (signed in as A)
+  const r = await ready("untimed", { token: TOKEN_A });
+  await strictWithLatestUnsaved(r);
+  writes.push(...writesFirst);
+  const at = await exitBack(r);
+  await waitFor(() => expect(writesSent().length).toBe(2));
+  return { r, at };
+}
+let textareaShown = false, reopenWatch: MutationObserver | null = null;
+async function reopenAs(token: string) {
+  const at = performance.now();
+  textareaShown = false;                                                 // whether any answer field appears at any moment on this page
+  reopenWatch?.disconnect();
+  reopenWatch = new MutationObserver(rs => rs.forEach(rec => rec.addedNodes.forEach(n => { if (n instanceof Element && (n.matches("textarea") || n.querySelector("textarea"))) textareaShown = true; })))
+    .observe(document.body, { subtree: true, childList: true });
+  const r = mount("untimed", { token });
+  await waitFor(() => expect(reqs.filter(x => x.kind === "get" && x.at >= at).length).toBeGreaterThanOrEqual(1));
+  return { r, at };
+}
+
+describe("B2 Review Fix 3 — the page left inside the app during the exit's save (M4)", () => {
+  it("online: the exit's save waits for its retry when the student leaves the page; the retry and then the exit are still sent — nothing else", async () => {
+    const { r, at } = await strictExitStarted([503]);
+    expect(JSON.parse(durableMarker("student-a")!)).toMatchObject({ attemptNumber: 1, startedAt: START, studentId: "student-a" });
+    r.unmount();                                                         // the browser's back / the task list: the page is unmounted
+    const leftAt = performance.now();
+    for (let i = 0; i < 10 && !exitOf(); i++) await advance(1000);
+    await waitFor(() => expect(exitOf()).toBeTruthy());
+    await advance(5000);
+    expect(since(leftAt)).toEqual(["save", "exit"]);                    // only the flow's own save and the exit, nothing else
+    expect(since(at)).toEqual(["save-503", "save", "exit"]);
+    expect(exitOf()!.values).toEqual({ q1: "الأحدث" });
+    expect(exitOf()!.token).toBe(TOKEN_A);
+    expect(server.activeAttempt).toBeNull();                             // the strict attempt is ended
+    expect(durableMarker("student-a")).toBeNull();                      // and its marker removed once the exit is confirmed
+  });
+
+  it("online: the exit's save is in flight when the student leaves; it succeeds, then the exit is sent", async () => {
+    const held = deferred();
+    const { r, at } = await strictExitStarted([held]);
+    r.unmount();
+    await act(async () => { held.resolve(apply({ answers: { q1: { kind: "text", value: "الأحدث" } } })); });
+    for (let i = 0; i < 5 && !exitOf(); i++) await advance(1000);
+    await waitFor(() => expect(exitOf()).toBeTruthy());
+    expect(since(at)).toEqual(["save-held", "exit"]);
+    expect(exitOf()!.values).toEqual({ q1: "الأحدث" });
+    expect(server.activeAttempt).toBeNull();
+  });
+
+  it("offline: the student leaves the page during the outage; nothing is sent while offline; after the reconnect the save, then the exit", async () => {
+    const { r, at } = await strictExitStarted(["fail"]);
+    await act(async () => { goOffline(); });
+    r.unmount();
+    const leftAt = performance.now();
+    await advance(30000);
+    expect(reqs.filter(x => x.at >= leftAt)).toEqual([]);
+    const backAt = performance.now();
+    await act(async () => { goOnline(); });
+    for (let i = 0; i < 10 && !exitOf(); i++) await advance(1000);
+    await waitFor(() => expect(exitOf()).toBeTruthy());
+    expect(since(at)).toEqual(["save-fail", "save", "exit"]);
+    expect(writesSent()[2].at - backAt).toBeLessThan(500);
+    expect(exitOf()!.values).toEqual({ q1: "الأحدث" });
+    expect(server.activeAttempt).toBeNull();
+  });
+
+  it("sign-out during the exit's save: nothing is sent with A's session afterwards; A's marker stays; A signs in again and opens the exam: no edit — the save, then the exit", async () => {
+    const { r } = await strictExitStarted([503]);
+    sessionStorage.removeItem(SESSION_KEY);                              // «تسجيل الخروج»: the session leaves the tab, then the page closes
+    r.unmount();
+    const outAt = performance.now();
+    await advance(30000);
+    expect(reqs.filter(x => x.at >= outAt)).toEqual([]);
+    expect(server.activeAttempt).not.toBeNull();
+    expect(durableMarker("student-a")).not.toBeNull();
+    sessionStorage.setItem(SESSION_KEY, TOKEN_A);
+    const { r: again, at } = await reopenAs(TOKEN_A);
+    for (let i = 0; i < 10 && !exitOf(); i++) await advance(1000);
+    await waitFor(() => expect(exitOf()).toBeTruthy());
+    expect(since(at)).toEqual(["get", "save", "exit"]);
+    expect(writesSent()[writesSent().length - 1].value).toBe("الأحدث");
+    expect(exitOf()!.values).toEqual({ q1: "الأحدث" });
+    expect(textareaShown).toBe(false);                                   // never the questions again
+    expect(again.container.querySelector("textarea")).toBeNull();
+    expect(server.activeAttempt).toBeNull();
+    expect(durableMarker("student-a")).toBeNull();
+  });
+});
+
+describe("B2 Review Fix 3 — reopening an attempt whose strict exit is pending", () => {
+  async function closeTabDuringExitSave() {
+    const held = deferred();
+    const { r } = await strictExitStarted([held]);
+    sessionStorage.clear();                                              // the tab is gone: its session storage with it
+    window.dispatchEvent(new Event("pagehide"));
+    r.unmount();
+    const closedAt = performance.now();
+    await act(async () => { held.reject(outage()); });                   // the request in flight dies with the tab
+    await advance(10000);
+    expect(reqs.filter(x => x.at >= closedAt)).toEqual([]);
+    expect(exitOf()).toBeUndefined();
+  }
+
+  it("a tab closed during the exit's save, then the exam opened again (new tab, same student): no edit — the newest device copy is saved, then the exit", async () => {
+    await closeTabDuringExitSave();
+    sessionStorage.setItem(SESSION_KEY, TOKEN_A);
+    const { r, at } = await reopenAs(TOKEN_A);
+    for (let i = 0; i < 10 && !exitOf(); i++) await advance(1000);
+    await waitFor(() => expect(exitOf()).toBeTruthy());
+    expect(since(at)).toEqual(["get", "save", "exit"]);
+    expect(exitOf()!.values).toEqual({ q1: "الأحدث" });
+    expect(exitOf()!.attempt).toBe(1);
+    expect(textareaShown).toBe(false);                                   // the questions were never shown again
+    expect(r.container.textContent).toContain("النتيجة");
+    expect(durableMarker("student-a")).toBeNull();
+  });
+
+  it("the exam opened again after the server already ended the attempt: the ended state only — no save, no exit; the marker is removed", async () => {
+    await closeTabDuringExitSave();
+    server = { ...server, activeAttempt: null, canWrite: false, attemptsUsed: 1, latestResult: endedResult, attempts: [endedResult] };
+    sessionStorage.setItem(SESSION_KEY, TOKEN_A);
+    const { r, at } = await reopenAs(TOKEN_A);
+    await advance(5000);
+    expect(since(at)).toEqual(["get"]);
+    expect(r.container.querySelector("textarea")).toBeNull();
+    expect(durableMarker("student-a")).toBeNull();
+  });
+
+  it("a reload with the marker while the exit's save waits (same tab): no edit — the save, then the exit", async () => {
+    const { r } = await strictExitStarted([503]);
+    sessionStorage.removeItem(SESSION_KEY);                              // a reload ends this page's JavaScript: nothing more from it
+    r.unmount();
+    sessionStorage.setItem(SESSION_KEY, TOKEN_A);
+    const { r: again, at } = await reopenAs(TOKEN_A);
+    for (let i = 0; i < 10 && !exitOf(); i++) await advance(1000);
+    await waitFor(() => expect(exitOf()).toBeTruthy());
+    expect(since(at)).toEqual(["get", "save", "exit"]);
+    expect(exitOf()!.values).toEqual({ q1: "الأحدث" });
+    expect(textareaShown).toBe(false);
+    expect(again.container.querySelector("textarea")).toBeNull();
+  });
+
+  it("another student on the same device: A's pending exit (lost while A's page was hidden) is ignored — B's attempt is not ended and nothing of A's is sent", async () => {
+    server = { ...stateFor("untimed"), attemptPolicy: "strict" };
+    sessionStorage.setItem(SESSION_KEY, TOKEN_A);
+    const a = await ready("untimed", { token: TOKEN_A });
+    await typeAndSend(a, "إجابة أ");
+    await waitFor(() => expect(saveLabel(a)).toContain(SAVED));
+    type(a, "إجابة أ الأحدث");
+    holds.exit = deferred();                                             // A's keepalive exit never arrives
+    Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "hidden" });
+    await act(async () => { document.dispatchEvent(new Event("visibilitychange")); });
+    await waitFor(() => expect(exitOf()).toBeTruthy());
+    Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "visible" });
+    sessionStorage.removeItem(SESSION_KEY);
+    a.unmount();
+    delete holds.exit;
+    server = { ...stateFor("untimed"), attemptPolicy: "strict" };        // B's own live attempt (the same attempt number and start)
+    sessionStorage.setItem(SESSION_KEY, TOKEN_B);
+    const { r: b, at } = await reopenAs(TOKEN_B);
+    await b.findByPlaceholderText("اكتب إجابتك هنا...");
+    await advance(3000);
+    expect(area(b).disabled).toBe(false);
+    expect(area(b).value).toBe("");
+    expect(reqs.filter(x => x.at >= at && (x.kind === "exit" || x.token === TOKEN_A))).toEqual([]);
+    expect(writesSent().filter(w => w.at >= at)).toEqual([]);
+    expect(server.activeAttempt).not.toBeNull();
+  });
+});
+
+describe("B2 Review Fix 3 — the exit's saves: coalesced reconnects (L7), a merge read that fails (L8)", () => {
+  it("ten reconnects while the exit's save keeps failing: one exit save at a time — its short chain (4 tries), then the exit; nothing after it", async () => {
+    server = { ...stateFor("untimed"), attemptPolicy: "strict" };
+    const r = await ready("untimed");
+    await strictWithLatestUnsaved(r);
+    for (let i = 0; i < 60; i++) writes.push(503);
+    const at = await exitBack(r);
+    for (let i = 0; i < 10; i++) {
+      await advance(300);
+      await act(async () => { goOffline(); });
+      await advance(200);
+      await act(async () => { goOnline(); });
+    }
+    for (let i = 0; i < 30 && !exitOf(); i++) await advance(1000);
+    await waitFor(() => expect(exitOf()).toBeTruthy());
+    await advance(5000);
+    const ex = exitOf()!;
+    expect(writesSent().filter(w => w.at >= at && w.at <= ex.at).length).toBe(4);
+    expect(writesSent().filter(w => w.at > ex.at)).toEqual([]);
+  });
+
+  it("DRAFT_STALE on the exit's save and the merge read fails once: the read is tried again within the exit's chain; the merged draft is saved, then the exit", async () => {
+    server = { ...stateFor("untimed"), attemptPolicy: "strict" };
+    const r = await ready("untimed", { two: true });
+    await strictWithLatestUnsaved(r);
+    server = { ...server, draftRevision: Number(server.draftRevision) + 1, draftAnswers: { q1: { kind: "text", value: "محفوظة" }, q2: { kind: "text", value: "من تبويب آخر" } } };
+    reads.push("fail");
+    const at = await exitBack(r);
+    for (let i = 0; i < 10 && !exitOf(); i++) await advance(1000);
+    await waitFor(() => expect(exitOf()).toBeTruthy());
+    expect(since(at).filter(k => k !== "get")).toEqual(["save-stale", "save-stale", "save", "exit"]);
+    expect(exitOf()!.values).toEqual({ q1: "الأحدث", q2: "من تبويب آخر" });
+  });
+
+  it("DRAFT_STALE on the exit's save, the connection drops before the merged save: nothing while offline; after the reconnect the merged save, then the exit", async () => {
+    server = { ...stateFor("untimed"), attemptPolicy: "strict" };
+    const r = await ready("untimed", { two: true });
+    await strictWithLatestUnsaved(r);
+    server = { ...server, draftRevision: Number(server.draftRevision) + 1, draftAnswers: { q1: { kind: "text", value: "محفوظة" }, q2: { kind: "text", value: "من تبويب آخر" } } };
+    const held = deferred();
+    reads.push(held);                                                    // the merge read is held
+    const at = await exitBack(r);
+    await advance(200);
+    await act(async () => { goOffline(); });
+    const offAt = performance.now();
+    await act(async () => { held.resolve(response(200, { ok: true, state: server })); });
+    await advance(15000);
+    expect(reqs.filter(x => x.at > offAt)).toEqual([]);
+    await act(async () => { goOnline(); });
+    for (let i = 0; i < 10 && !exitOf(); i++) await advance(1000);
+    await waitFor(() => expect(exitOf()).toBeTruthy());
+    expect(since(at).filter(k => k !== "get")).toEqual(["save-stale", "save", "exit"]);
+    expect(exitOf()!.values).toEqual({ q1: "الأحدث", q2: "من تبويب آخر" });
+  });
+});
+
+describe("B2 Review Fix 3 — the margin and the end, pinned (L6)", () => {
+  it("timed: an answer typed 1.6 s before the end is sent (a first send is not held back by the retry margin)", async () => {
+    server = { ...stateFor("timed", 4000) };
+    const r = await ready("timed");
+    await advanceTo(t0 + 2400);
+    type(r, "اللحظة الأخيرة");
+    await advance(1000);
+    expect(writesSent().map(w => w.value)).toEqual(["اللحظة الأخيرة"]);
+  });
+
+  it("untimed with a due date: an answer typed 1.6 s before the due date is sent", async () => {
+    server = { ...stateFor("untimed"), effectiveDueAt: new Date(Date.parse(SERVER_NOW) + 4000).toISOString() };
+    const r = await ready("untimed");
+    await advanceTo(t0 + 2400);
+    type(r, "قبل الموعد");
+    await advance(1000);
+    expect(writesSent().map(w => w.value)).toEqual(["قبل الموعد"]);
+  });
+
+  for (const [leftMs, sentAgain] of [[900, false], [1150, true]] as const) {
+    it(`untimed: the server clock shows ${leftMs} ms left before the due date when a retry is due: ${sentAgain ? "it is sent (more than the 1 s margin)" : "it is not sent (within the 1 s margin)"}`, async () => {
+      const due = Date.parse(SERVER_NOW) + 20000;
+      server = { ...stateFor("untimed"), effectiveDueAt: new Date(due).toISOString() };
+      const r = await ready("untimed");
+      writes.push(503);
+      await typeAndSend(r, "قرب الموعد");
+      const retryAt = writesSent()[0].at + 2000;
+      const late = deferred();
+      late.resolve(response(200, { ok: true, state: { ...server, serverNow: new Date(due - leftMs - (retryAt - performance.now())).toISOString() } }));
+      reads.push(late);
+      Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "visible" });
+      document.dispatchEvent(new Event("visibilitychange"));
+      await waitFor(() => expect(reqs.filter(x => x.kind === "get").length).toBeGreaterThanOrEqual(2));
+      await advance(5000);
+      expect(writesSent().length).toBe(sentAgain ? 2 : 1);
+      if (!sentAgain) await waitFor(() => expect(saveLabel(r)).toContain(ERROR));
+    });
+  }
+
+  it("timed, strict: the exit's chain is bounded by the end — its last retry is moved before the end, and the exit is sent before the end", async () => {
+    server = { ...stateFor("timed", 5200), attemptPolicy: "strict" };
+    const r = await ready("timed");
+    await strictWithLatestUnsaved(r);
+    writes.push(503, 503, 503);
+    const at = await exitBack(r);
+    const end = t0 + 5200;
+    for (let i = 0; i < 10 && !exitOf(); i++) await advance(1000);
+    await waitFor(() => expect(exitOf()).toBeTruthy());
+    expect(exitOf()!.at).toBeLessThan(end);
+    expect(writesSent().filter(w => w.at >= at).every(w => end - w.at >= 1000)).toBe(true);
+    expect(writesSent().filter(w => w.at >= at).length).toBe(3);
+  });
+});

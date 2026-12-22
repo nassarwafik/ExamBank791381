@@ -43,7 +43,7 @@ import {codingGradingStatusOf,shouldPollCodingGrading,scoreWithheld,withheldScor
 import {useCodingGradingPoll,type PollOutcome} from "./useCodingGradingPoll";
 import CodingGradingStatusPanel from "./student/CodingGradingStatusPanel";
 import {normalizeAttemptPolicy,formatRemaining} from "./assignments/attemptPolicy";
-import {rememberStrictExit,pendingStrictExit,clearStrictExit} from "./student/exam/strictExitMarker";
+import {rememberStrictExit,pendingStrictExit,clearStrictExit,sessionStillHolds} from "./student/exam/strictExitMarker";
 // Phase 20D.1 — the enterprise presentation engine (opt-in by a delivered `presentation` object; absent ⇒ the legacy themed page, unchanged).
 import PresentationRoot,{SectionPresentationScope} from "./presentation/PresentationRoot";
 import SolutionReplayList,{type SolutionReplayItem} from "./SolutionReplayList";   // Phase SIM-2 — «شاهد الحل يتحرك»
@@ -84,6 +84,8 @@ type Props={token:string;assignment:Assignment;studentName:string;className:stri
 // Phase 7A: a model-3 attempt also carries its EPOCH (pause/resume boundary). A snapshot produced before a pause is a
 // DIFFERENT context from the resumed attempt even though number and startedAt are equal.
 type AttemptCtx={attemptNumber:number;startedAt:string;attemptEpoch?:number}|null;
+// Review Fix 3 — the strict exit flows running on this device (a page left inside the app may still be finishing one).
+const runningStrictExits=new Map<string,Promise<void>>();
 const attemptId=(st:State|null):AttemptCtx=>st&&st.activeAttempt?{attemptNumber:Number(st.activeAttempt.attemptNumber),startedAt:String(st.activeAttempt.startedAt||""),...(typeof st.activeAttempt.attemptEpoch==="number"?{attemptEpoch:st.activeAttempt.attemptEpoch}:{})}:null;
 const sameAttempt=(a:AttemptCtx,b:AttemptCtx):boolean=>!!a&&!!b&&a.attemptNumber===b.attemptNumber&&a.startedAt===b.startedAt&&a.attemptEpoch===b.attemptEpoch;
 // The identity a write/lifecycle request asserts (the server re-checks every field against the live attempt).
@@ -161,7 +163,7 @@ export default function StudentExamPage({token,assignment,studentName,className,
  const [starting,setStarting]=useState(false),[expired,setExpired]=useState(false),[remainingMs,setRemainingMs]=useState<number|null>(null);
  // Phase 7A — pausable «حفظ مؤقت والخروج» in flight; strict attempt ended because the student left the page.
  const [pausing,setPausing]=useState(false),[strictEnded,setStrictEnded]=useState(false),[leaving,setLeaving]=useState(false);   // leaving: a strict exit is saving, then ending the attempt
- const exitSentRef=useRef(false),strictArmedRef=useRef(false),pendingExitRef=useRef<AttemptCtx>(null);
+ const exitSentRef=useRef(false),strictArmedRef=useRef(false);
  // UX-7b-1 — shared confirmation (replaces window.confirm with identical texts/gating) and reduced-motion aware scrolling.
  const {confirm,confirmDialog}=useConfirm();
  const reducedMotion=usePrefersReducedMotion();
@@ -292,17 +294,25 @@ export default function StudentExamPage({token,assignment,studentName,className,
  // resetSaveBackoff cancels (a second back press, going offline, coming back, a reconnect, a new back-off), and it waits for the
  // connection instead of giving up offline (`onlineWaits`). The exit is sent only once that save is confirmed, its short chain is
  // exhausted or the server refused it. Only closing the page ends these waits — and then nothing is sent, the exit included.
- const exitSaving=useRef(false),exitFailures=useRef(0),exitGate=useRef(0);
+ const exitSaving=useRef(false),exitFailures=useRef(0),exitGate=useRef(0),exitMergeFailures=useRef(0),exitInFlight=useRef(0);
  const exitWaits=useRef(new Set<(go:boolean)=>void>()),onlineWaits=useRef(new Set<(go:boolean)=>void>());
+ // Review Fix 3 (M4) — the strict exit FLOW (from the confirmation, or from reopening an attempt whose exit is pending, until the exit
+ // is answered) is not ended by leaving the page inside the app: its own saves and the exit itself are still sent after the unmount —
+ // and nothing else — while the tab's platform session is still the one it started with (`exitToken`). After a sign-out or another
+ // account's sign-in nothing more is sent; the durable marker (rememberStrictExit) keeps the exit for that student's next open.
+ const mergeReadFailed=useRef(false),exitFlow=useRef(false),exitToken=useRef(""),exitFlowEnded=useRef<()=>void>(()=>{});
+ // Once the flow finds the page closed without that session it is abandoned for good (`exitFlow` cleared): a session that comes back
+ // later never lets this page send an exit whose save was cut short.
+ const exitFlowAlive=useCallback(()=>{if(!exitFlow.current)return false;if(mountedRef.current||sessionStillHolds(exitToken.current))return true;exitFlow.current=false;return false},[]);
  const retryWait=useCallback((ms:number,exitOwned=false)=>new Promise<boolean>(resolve=>{
-  if(!mountedRef.current){resolve(false);return}   // the page closed: no new wait, no write after it
+  if(!mountedRef.current&&!(exitOwned&&exitFlowAlive())){resolve(false);return}   // the page closed: no new wait, no write after it (but the exit flow's)
   const set=exitOwned?exitWaits.current:retryWaits.current;
   const done=(go:boolean)=>{window.clearTimeout(t);set.delete(done);resolve(go)};
   const t=window.setTimeout(()=>done(true),ms);set.add(done);
- }),[]);
- // The exit's save waits here while the browser is offline: true once it is back, false if the page closed.
+ }),[exitFlowAlive]);
+ // The exit's save waits here while the browser is offline: true once it is back, false if the page closed (outside the exit flow).
  const onlineWait=()=>new Promise<boolean>(resolve=>{
-  if(!mountedRef.current){resolve(false);return}
+  if(!mountedRef.current&&!exitFlowAlive()){resolve(false);return}
   if(onlineRef.current){resolve(true);return}
   const done=(go:boolean)=>{onlineWaits.current.delete(done);resolve(go)};
   onlineWaits.current.add(done);
@@ -324,6 +334,7 @@ export default function StudentExamPage({token,assignment,studentName,className,
   if(confirmed())return;
   // Review Fix 2 — a save that starts while the strict exit is saving is the exit's save (see exitSaving).
   const owned=exitSaving.current;
+  if(owned)exitInFlight.current+=1;   // Review Fix 3 (L7): a reconnect queues no second exit save while one runs
   // Offline before we even start: don't fire a doomed request; leave the revision dirty for reconnect (#7). The exit's save waits for
   // the connection instead (below), so the exit never goes out before it.
   if(!onlineRef.current&&!owned){if(mountedRef.current){setSaving(false);setRetrying(false)}return}
@@ -352,7 +363,8 @@ export default function StudentExamPage({token,assignment,studentName,className,
     if(retry&&retryTooLate(retryRemainingMs())){if(mountedRef.current){setSaveFailed(true);setSaveError(true)}return}
     // Review Fix 1 (L1) — the page closed (or the student signed out): nothing is sent with this session afterwards, not even a
     // write that was queued behind a request still in flight at the close. The device copy (D1) keeps the answers.
-    if(!mountedRef.current)return;
+    // Review Fix 3 (M4): except the strict exit flow's own save after an in-app leave, while the session is still the same.
+    if(!mountedRef.current&&!(owned&&exitFlowAlive()))return;
     // (No second duplicate-send check here: every write runs through the serial saveQueue, so nothing else can confirm this revision
     // during this write's back-off — submit queues behind it, and the paths that reset the counters bump the epoch, checked above.)
     if(mountedRef.current){setSaving(true);setRetrying(false)} // B1: SAVING = a request is actually in flight
@@ -395,6 +407,13 @@ export default function StudentExamPage({token,assignment,studentName,className,
      if(e instanceof ApiError&&e.status===409){
       if(mountedRef.current){setSaving(false);setRetrying(false)}
       if(isDraftStale(e)&&await mergeAfterStaleDraft())return;   // QA-8: merged per question; the merged draft is queued against the new base
+      // Review Fix 3 (L8): the exit's save was refused DRAFT_STALE and the merge could not read the server's draft (no answer): the
+      // read is tried again inside the exit's own short chain (by sending the save again: refused again, then read). Exhausted → as
+      // before: the exit follows and grades the server's draft; the device copy keeps this device's answers.
+      if(owned&&isDraftStale(e)&&mergeReadFailed.current){
+       const n=actionSaveRetryDelay(exitMergeFailures.current,leadRemaining(retryRemainingMs()));exitMergeFailures.current+=1;
+       if(n!==null){exitGate.current=monotonicMs()+n;retry=true;continue}
+      }
       if(requiresStart){const res=await reconcileTimed409();if(res!=="other")return}
       else{void resync()}
       if(epoch!==saveEpoch.current)return; // reconcile adopted a new context → don't stamp the old 409 message on it
@@ -415,12 +434,20 @@ export default function StudentExamPage({token,assignment,studentName,className,
     }
    }
   }finally{
+   if(owned)exitInFlight.current-=1;
    // Only clear the in-flight indicators if THIS context still owns them (a stale save must not reset the
    // new attempt's saving/retrying state).
    if(mountedRef.current&&epoch===saveEpoch.current){setSaving(false);setRetrying(false)}
   }
  }
- useEffect(()=>{mountedRef.current=true;pruneExpiredJournals();const waits=retryWaits.current,exitW=exitWaits.current,onlineW=onlineWaits.current;return()=>{mountedRef.current=false;for(const done of [...waits,...exitW,...onlineW])done(false)}},[]);   // B2: closing the page ends every pending retry
+ useEffect(()=>{mountedRef.current=true;pruneExpiredJournals();const waits=retryWaits.current,exitW=exitWaits.current,onlineW=onlineWaits.current;return()=>{
+  mountedRef.current=false;for(const done of [...waits])done(false);
+  // Review Fix 3 (M4): a strict exit flow still running goes on after an in-app leave — its waits stay, and the connection is followed
+  // here (the page's own online / offline handlers are gone) until the flow ends. Otherwise every wait ends: nothing is sent.
+  if(exitFlowAlive()){const on=()=>{onlineRef.current=true;for(const done of [...onlineW])done(true)},off=()=>{onlineRef.current=false};
+   window.addEventListener("online",on);window.addEventListener("offline",off);
+   exitFlowEnded.current=()=>{window.removeEventListener("online",on);window.removeEventListener("offline",off)};return}
+  for(const done of [...exitW,...onlineW])done(false)}},[exitFlowAlive]);   // B2: closing the page ends every pending retry
  // D1 — the initial load found a device copy of unsent answers for THIS live writable attempt (the caller checked the identity /
  // legacy generation against authoritative state). Merge it per question onto the server draft exactly like a stale-draft merge
  // (questions changed on this device since the copy's base win; everything else is the server's), show it, and queue ONE ordinary
@@ -449,16 +476,18 @@ export default function StudentExamPage({token,assignment,studentName,className,
     // attempt 2 active while attempt 1 already has a result). Otherwise the stale result would silently
     // suppress the countdown, timeout firing and resync during the active attempt.
     setResult(null);setStarted(true);
-    if(st.attemptExpired){void triggerTimeout()}   // timed, paused, or (QA2-2) untimed past the due date
+    if(st.attemptExpired){clearStrictExit(assignment.assignmentId,journalKeyRef.current.studentId);void triggerTimeout()}   // timed, paused, or (QA2-2) untimed past the due date: the server ends it
     else{
      setExpired(false);
      // Phase 7A strict: an exit that was sent while this page went away (possibly lost) is completed now, before any
-     // question is shown again — the same attempt is never continued. Only for the SAME attempt identity.
-     const pending=pendingStrictExit(assignment.assignmentId);
-     if(normalizeAttemptPolicy(st.attemptPolicy)==="strict"&&pending&&sameAttempt(pending,attemptId(st))){pendingExitRef.current=pending;exitSentRef.current=true;setStrictEnded(true)}
-     else{if(pending)clearStrictExit(assignment.assignmentId);if(journalLive(st,journal))restoreJournal(st,journal)}
+     // question is shown again — the same attempt is never continued. Only for the SAME attempt identity (and the same student).
+     // Review Fix 3 — also an exit confirmed but not answered (the page left inside the app, a tab closed, a sign-out, a long outage):
+     // no answer can be edited; the newest device copy is saved first (the exit's own save), then the exit is sent.
+     const sid=journalKeyRef.current.studentId,pending=pendingStrictExit(assignment.assignmentId,sid);
+     if(normalizeAttemptPolicy(st.attemptPolicy)==="strict"&&pending&&sameAttempt(pending,attemptId(st))){exitSentRef.current=true;setStrictEnded(true);void resumeStrictExit(pending,st,journal)}
+     else{if(pending)clearStrictExit(assignment.assignmentId,sid);if(journalLive(st,journal))restoreJournal(st,journal)}
     }
-   }else{setResult(st.latestResult);setStarted(false);clearStrictExit(assignment.assignmentId)}
+   }else{setResult(st.latestResult);setStarted(false);clearStrictExit(assignment.assignmentId,journalKeyRef.current.studentId)}
   }else{setResult(st.latestResult);const restored=journalLive(st,journal)&&restoreJournal(st,journal);setStarted(restored||st.attemptsUsed===0||Object.keys(st.draftAnswers||{}).length>0)}
   loaded.current=true}catch(e){if(!cancelled)setError(e instanceof Error?e.message:"تعذر تحميل المحاولة.")}finally{if(!cancelled)setLoading(false)}})();return()=>{cancelled=true;if(timer.current)window.clearTimeout(timer.current)}},[assignment.assignmentId,token]);
  useEffect(()=>{if(!loaded.current||!started||!writable||!examBodyLoaded||submittingRef.current)return;if(answers===hydrationRef.current)return;/* server hydration, not a user edit */revision.current+=1;latestTargetRevision.current=revision.current;setDirty(true);const myRevision=revision.current,snapshot=answers,ctx=attemptId(stateRef.current),epoch=saveEpoch.current;dirtyAttemptRef.current=ctx;dirtyGenerationRef.current=Number(stateRef.current?.attemptsUsed||0);syncJournal(true);if(timer.current)window.clearTimeout(timer.current);timer.current=window.setTimeout(()=>{if(submittingRef.current)return;if(epoch!==saveEpoch.current)return;/* context replaced before debounce fired */saveQueue.current=saveQueue.current.catch(()=>{}).then(()=>saveDraftSnapshot(snapshot,myRevision,ctx,epoch))},800);return()=>{if(timer.current)window.clearTimeout(timer.current)}},[answers,started,writable]);
@@ -588,6 +617,7 @@ export default function StudentExamPage({token,assignment,studentName,className,
    ? (st.canWrite&&!st.attemptExpired&&!!st.activeAttempt&&sameAttempt(attemptId(st),dirtyAttemptRef.current)&&sameAttempt(attemptId(st),boundAttempt))
    : (st.canWrite&&Number(st.attemptsUsed||0)===dirtyGenerationRef.current&&dirtyGenerationRef.current===boundGeneration);
   if(canSave){
+   if(exitSaving.current&&exitInFlight.current>0)return;   // Review Fix 3 (L7): the exit's save in progress already carries the answers
    const myRevision=revision.current,snapshot=answersRef.current,ctx=attemptId(st),epoch=saveEpoch.current;
    saveQueue.current=saveQueue.current.catch(()=>{}).then(()=>saveDraftSnapshot(snapshot,myRevision,ctx,epoch));
   }
@@ -664,8 +694,9 @@ export default function StudentExamPage({token,assignment,studentName,className,
  // newer draft plus only the questions this page changed since its base — adopt the new base and queue ONE save of the merged
  // draft. Returns false when the attempt changed or closed (the caller's ordinary 409 reconciliation then applies).
  async function mergeAfterStaleDraft():Promise<boolean>{
-  let st:State;try{st=(await api<{state:State}>()).state}catch{return false}
-  if(!mountedRef.current||typeof st.draftRevision!=="number")return false;
+  mergeReadFailed.current=false;
+  let st:State;try{st=(await api<{state:State}>()).state}catch(e){mergeReadFailed.current=!(e instanceof ApiError)||e.status>=500;return false}
+  if((!mountedRef.current&&!(exitSaving.current&&exitFlowAlive()))||typeof st.draftRevision!=="number")return false;
   const rs=!!st.timed||Number(st.attemptModelVersion||0)>=2||!!st.requiresStart;
   const live=rs?(st.canWrite&&!st.attemptExpired&&!!st.activeAttempt&&sameAttempt(attemptId(st),dirtyAttemptRef.current)):(st.canWrite&&Number(st.attemptsUsed||0)===dirtyGenerationRef.current);
   if(!live)return false;
@@ -762,25 +793,29 @@ export default function StudentExamPage({token,assignment,studentName,className,
  function sendIntegrityExitBeacon(){
   if(exitSentRef.current||!strictArmedRef.current||submittingRef.current||finalizingRef.current)return;
   const ctx=attemptId(stateRef.current);if(!ctx)return;
-  exitSentRef.current=true;resetSaveBackoff();rememberStrictExit(assignment.assignmentId,ctx);   // Review Fix 1 (L3): a pending retry ends with the exit
+  exitSentRef.current=true;resetSaveBackoff();rememberStrictExit(assignment.assignmentId,ctx,journalKeyRef.current.studentId);   // Review Fix 1 (L3): a pending retry ends with the exit
   if(mountedRef.current)setStrictEnded(true);
   // The page's single authenticated submission client, with keepalive so the request outlives the page.
   void api<{result?:Result|null;state?:State}>({method:"POST",keepalive:true,body:JSON.stringify({action:"finalizeIntegrityExit",...failureField(),...usageField(),...identityOf(ctx)})})
-   .then(j=>{clearStrictExit(assignment.assignmentId);if(mountedRef.current&&j.state){applyServerAttemptState(j.state);setResult(j.result||j.state.latestResult);setStarted(false)}})
-   .catch(e=>{if(e instanceof ApiError&&e.status===409)clearStrictExit(assignment.assignmentId)/* else: best effort — completed on return (confirmStrictExit) */});
+   .then(j=>{clearStrictExit(assignment.assignmentId,journalKeyRef.current.studentId);if(mountedRef.current&&j.state){applyServerAttemptState(j.state);setResult(j.result||j.state.latestResult);setStarted(false)}})
+   .catch(e=>{if(e instanceof ApiError&&e.status===409)clearStrictExit(assignment.assignmentId,journalKeyRef.current.studentId)/* else: best effort — completed on return (confirmStrictExit) */});
  }
  // The awaited form (explicit back, return to a visible page, next load with a pending marker). Idempotent on the server.
- async function confirmStrictExit(target?:AttemptCtx){
-  const ctx=target||attemptId(stateRef.current)||pendingStrictExit(assignment.assignmentId);
+ // Review Fix 3 — while the exit flow still saves, only the flow itself sends the exit (`fromFlow`): the ended screen's «عرض النتيجة»
+ // and its visibility / reconnect listeners wait for it, so the exit never overtakes the flow's save.
+ async function confirmStrictExit(target?:AttemptCtx,fromFlow=false){
+  if(exitFlow.current&&!fromFlow)return;
+  const sid=journalKeyRef.current.studentId;
+  const ctx=target||attemptId(stateRef.current)||pendingStrictExit(assignment.assignmentId,sid);
   if(!ctx)return;
   exitSentRef.current=true;if(mountedRef.current)setStrictEnded(true);
   try{
    const r=await api<{result:Result|null;state:State}>({method:"POST",body:JSON.stringify({action:"finalizeIntegrityExit",...failureField(),...usageField(),...identityOf(ctx)})});
-   clearStrictExit(assignment.assignmentId);
+   clearStrictExit(assignment.assignmentId,sid);
    if(mountedRef.current){applyServerAttemptState(r.state);setResult(r.result||r.state.latestResult);setStarted(false);setError("")}
   }catch(e){
    // 409 = that attempt is not the live one any more (a newer attempt): never end it — adopt the server state instead.
-   if(e instanceof ApiError&&e.status===409){clearStrictExit(assignment.assignmentId);exitSentRef.current=false;if(mountedRef.current){setStrictEnded(false);setLeaving(false);void resync()}return}
+   if(e instanceof ApiError&&e.status===409){clearStrictExit(assignment.assignmentId,sid);exitSentRef.current=false;if(mountedRef.current){setStrictEnded(false);setLeaving(false);void resync()}return}
    if(mountedRef.current)setError(errText(e,"تعذر تأكيد إنهاء المحاولة. سيُعاد إرسال الطلب عند عودة الاتصال."));
   }
  }
@@ -799,8 +834,6 @@ export default function StudentExamPage({token,assignment,studentName,className,
  // Back on the page after an exit was sent: make sure the server has it (idempotent) and show the result.
  useEffect(()=>{
   if(!strictEnded||result)return;
-  // An exit remembered from a previous page (lost keepalive) is completed right away, for that exact identity.
-  if(pendingExitRef.current){const target=pendingExitRef.current;pendingExitRef.current=null;void confirmExitRef.current(target)}
   const onVis=()=>{if(document.visibilityState==="visible")void confirmExitRef.current()};
   document.addEventListener("visibilitychange",onVis);window.addEventListener("online",onVis);
   return()=>{document.removeEventListener("visibilitychange",onVis);window.removeEventListener("online",onVis)};
@@ -1019,6 +1052,34 @@ export default function StudentExamPage({token,assignment,studentName,className,
   dirtyAttemptRef.current=null;dirtyGenerationRef.current=Number(state.attemptsUsed||0);dropJournal();
   setLastSavedAt("");setSaveError(false);setRetrying(false);setSaving(false);setDirty(false);setError("");
   setResult(state.latestResult);setStarted(true);setCoverStarted(false);resetPager();scrollTop()}
+ // Review Fix 2 / 3 — the strict exit flow: the exit's own save (exitSaving: own back-off and waits, waits for the connection), every
+ // save queued meanwhile (the merged draft after DRAFT_STALE, a reconnect's), then the exit for the confirmed attempt. It goes on
+ // after an in-app leave while the session holds (exitFlowAlive); one flow per student and assignment on this device at a time
+ // (a page opened again while an earlier page's flow still runs waits for it first).
+ async function runStrictExit(target:AttemptCtx,queueFirst:()=>void){
+  const sid=journalKeyRef.current.studentId,key=sid+":"+assignment.assignmentId,prior=runningStrictExits.get(key);
+  exitFlow.current=true;exitToken.current=token;
+  const run=(async()=>{
+   if(prior){await prior;if(!pendingStrictExit(assignment.assignmentId,sid))queueFirst=()=>{}}   // the earlier flow's exit was answered
+   exitSaving.current=true;exitFailures.current=0;exitGate.current=0;exitMergeFailures.current=0;
+   try{
+    queueFirst();
+    for(let round=0;round<8;round++){const q=saveQueue.current;await q.catch(()=>{});if(q===saveQueue.current)break}
+   }finally{exitSaving.current=false;exitFailures.current=0;exitGate.current=0}   // saved, refused, or its short chain ended
+   // The page was left inside the app and the session ended meanwhile (a sign-out, another account): nothing is sent; the marker
+   // keeps the exit for that student's next open.
+   if(!exitFlowAlive())return;
+   await confirmStrictExit(target||undefined,true);
+  })();
+  runningStrictExits.set(key,run);
+  try{await run}finally{if(runningStrictExits.get(key)===run)runningStrictExits.delete(key);exitFlow.current=false;exitFlowEnded.current();exitFlowEnded.current=()=>{}}
+ }
+ // Review Fix 3 — reopening an attempt whose strict exit is pending (same student, same attempt): the answers stay closed (the ended
+ // screen), the newest device copy for this live attempt is saved as the exit's own save, then the exit is sent. The server's deadline
+ // still decides (no save once the attempt's time is over; the server ends it).
+ async function resumeStrictExit(target:AttemptCtx,st:State,journal:AnswerJournal<Answer>|null){
+  await runStrictExit(target,()=>{const j=readJournal<Answer>(journalKeyRef.current.studentId,assignment.assignmentId)||journal;if(j&&journalLive(st,j))restoreJournal(st,j)});
+ }
  async function backWithoutSubmit(){
   // Phase 7A strict: the explicit back action ends the running attempt — after a clear confirmation, the latest edit is
   // saved, then the attempt is closed on the server and its result shown (never continued).
@@ -1029,14 +1090,12 @@ export default function StudentExamPage({token,assignment,studentName,className,
    if(!(await confirm({title:"مغادرة الامتحان",message:"هذا امتحان بوضع صارم: مغادرة صفحة الامتحان تنهي هذه المحاولة وتُصحَّح إجاباتك المحفوظة، ولا يمكن متابعتها. هل تريد المغادرة؟",confirmLabel:"إنهاء المحاولة والمغادرة",cancelLabel:"البقاء",tone:"danger"})))return;
    if(exitSentRef.current)return;   // another confirmation already started the exit
    const target=attemptId(stateRef.current);   // the exit ends the attempt it was confirmed for, never one adopted meanwhile
-   exitSentRef.current=true;setLeaving(true);resetSaveBackoff();exitSaving.current=true;exitFailures.current=0;exitGate.current=0;   // B2: the exit saves the latest answers now (short chain)
+   exitSentRef.current=true;setLeaving(true);resetSaveBackoff();   // B2: the exit saves the latest answers now (short chain)
+   // Review Fix 3 (M4) — the confirmed exit is remembered on the device for this student and attempt before anything is sent: if
+   // the exit is not answered (the page left, the tab closed, a sign-out, an outage), the next open of that attempt finishes it.
+   rememberStrictExit(assignment.assignmentId,target,journalKeyRef.current.studentId);
    if(timer.current){window.clearTimeout(timer.current);timer.current=null}
-   if(revision.current>savedRevision.current){const snap=answersRef.current,rev=revision.current,ctx=attemptId(stateRef.current),ep=saveEpoch.current;saveQueue.current=saveQueue.current.catch(()=>{}).then(()=>saveDraftSnapshot(snap,rev,ctx,ep))}
-   // Every save queued meanwhile runs first: the merged draft after a DRAFT_STALE refusal, the reconnect's save (bounded rounds).
-   for(let round=0;round<8;round++){const q=saveQueue.current;await q.catch(()=>{});if(q===saveQueue.current)break}
-   exitSaving.current=false;exitFailures.current=0;exitGate.current=0;   // saved, refused, or its short chain ended
-   if(!mountedRef.current)return;   // the page closed during the exit's save: nothing is sent after the close, the exit included
-   await confirmStrictExit(target||undefined);
+   await runStrictExit(target,()=>{if(revision.current>savedRevision.current){const snap=answersRef.current,rev=revision.current,ctx=attemptId(stateRef.current),ep=saveEpoch.current;saveQueue.current=saveQueue.current.catch(()=>{}).then(()=>saveDraftSnapshot(snap,rev,ctx,ep))}});
    return;
   }
   if(revision.current>savedRevision.current&&!(await confirm({title:"مغادرة بدون تسليم",message:"توجد إجابات لم تُحفظ بعد. هل تريد المغادرة على أي حال؟",confirmLabel:"المغادرة",cancelLabel:"البقاء",tone:"danger"})))return;onBack()}
