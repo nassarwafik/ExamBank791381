@@ -23,7 +23,7 @@ const SEVERITIES = ["حرجة", "عالية", "متوسطة", "منخفضة"];
 const HIGH = new Set(["حرجة", "عالية"]);
 const PRIORITIES = ["P0", "P1", "P2", "P3", "—"];
 const PER_DOMAIN = 20;
-const BASELINE = "d36241187bb9a45bcd6321b2655c8412604cc424";
+const BASELINE = "17649d18f101e6608975607f6be67930efc00f3c";
 
 const dataText = read(DATA_FILE);
 const md = read(MD_FILE);

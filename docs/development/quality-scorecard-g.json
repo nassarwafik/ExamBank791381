@@ -1,6 +1,6 @@
 {
   "phase": "G",
-  "baseline": "d36241187bb9a45bcd6321b2655c8412604cc424",
+  "baseline": "17649d18f101e6608975607f6be67930efc00f3c",
   "fields": [
     "id",
     "domain",
@@ -1185,12 +1185,12 @@
       "severity": "متوسطة",
       "measurement_method": "شجرة الوصول في كروميوم وأداة `axe-core`.",
       "pass_condition": "كل زر صف له وصف بالنص المرئي، ولا مخالفة `label-content-name-mismatch`.",
-      "status_main": "FAIL",
-      "evidence": "تقرير المرحلة E §4 العيب 2: 7 أزرار بلا وصف على الأساس؛ `src/teacher/TeacherTodayHub.tsx:132` و`:167` و`:196` و`:441`.",
-      "improvement_needed": "دمج E، ثم قرار المالك في صياغة الأسماء لتبدأ بالنص المرئي.",
+      "status_main": "PARTIAL",
+      "evidence": "الجزء المتحقق: المرحلة E مدموجة في `17649d18` (الطلب 972)، وكل زر صف موصوف بنصه المرئي: `src/teacher/TeacherTodayHub.tsx:132` و`:167` و`:199` و`:446` (`aria-describedby`)، واختبار `src/teacher/TeacherTodayHub.rowDescription.e.test.tsx:58` و`:71` و`:96`. الباقي: الاسم المسموع لا يبدأ بالنص المرئي، فتبقى قاعدة `label-content-name-mismatch` في `axe-core` 4.14.1 (تقرير المرحلة E §4 العيب 2).",
+      "improvement_needed": "قرار المالك في صياغة الأسماء لتبدأ بالنص المرئي.",
       "priority": "P2",
       "status_after_fix": "PARTIAL",
-      "fix_reference": "المرحلة E، الطلب 972، الرأس `681ed97a`؛ المراجعة `review-E-rr1.md`: نظيف (الوصف 7 من 7، وتبقى القاعدة في `axe-core` 4.14.1 بقرار صياغة)"
+      "fix_reference": "—"
     },
     {
       "id": "TE-05",
