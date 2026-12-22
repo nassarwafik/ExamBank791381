@@ -1,9 +1,12 @@
 // @vitest-environment happy-dom
 //
 // P2 (initial bundle headroom) — the REAL App with the teacher's app shell as its own chunk:
-//  - a teacher's sign-in waits for the shell's chunk, so the workspace appears without a loading step (PIN: unchanged behaviour);
-//  - a stored teacher session starts loading the shell while the server validates it (before the validation answer arrives);
-//  - a student never loads the teacher's shell.
+//  - a teacher's sign-in waits for the shell's chunk (requested together with the sign-in), so the workspace appears without a loading
+//    step (PIN: unchanged behaviour);
+//  - a stored teacher session starts loading the shell (and the home page's chunk) while the server validates it (before the
+//    validation answer arrives);
+//  - the sign-in screen preloads it once the browser is idle;
+//  - a student never sees the teacher's shell, and a stored student session never loads it.
 // Each test starts from a fresh module registry (a fresh page: nothing preloaded).
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { render, cleanup, screen, fireEvent, configure } from "@testing-library/react";
@@ -49,7 +52,7 @@ beforeEach(() => {
   window.matchMedia = ((q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, onchange: null, dispatchEvent: () => true })) as unknown as typeof window.matchMedia;
   (window as unknown as { scrollTo: unknown }).scrollTo = () => {};
 });
-afterEach(() => { cleanup(); vi.restoreAllMocks(); });
+afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.doUnmock("../teacher/TeacherHome"); });
 
 describe("P2 — the teacher's app shell in the real App", () => {
   it("PIN: a teacher's sign-in shows the workspace without a loading step", async () => {
@@ -70,24 +73,56 @@ describe("P2 — the teacher's app shell in the real App", () => {
     let answer: (r: Response) => void = () => {};
     installFetch("teacher", new Promise<Response>(resolve => { answer = resolve; }));
     const { App, gate } = await freshApp();
+    let homeImported = false;                                          // the home page's chunk is warmed with it (home is the landing view)
+    vi.doMock("../teacher/TeacherHome", async (importOriginal: () => Promise<unknown>) => { homeImported = true; return importOriginal(); });
     render(<App />);
     expect(screen.getByText("جارٍ التحقق من الجلسة…")).toBeTruthy();
     await vi.waitFor(() => expect(gate.isTeacherAppShellReady()).toBe(true), { timeout: 5000 });
+    await vi.waitFor(() => expect(homeImported).toBe(true), { timeout: 5000 });
     expect(screen.getByText("جارٍ التحقق من الجلسة…")).toBeTruthy();   // the validation has not answered yet
     const watch = watchLoading();
     answer({ status: 200, ok: true, json: async () => ({ ok: true, role: "teacher", displayName: "اسم" }) } as Response);
     expect(await screen.findByRole("complementary", { name: "التنقل الرئيسي" })).toBeTruthy();
     watch.stop();
     expect(watch.seen.loading).toBe(false);
+  }, 15000);   // above the 5 s wait for the preload: a missing preload fails that assertion, never the test's own time limit
+
+  it("the sign-in screen preloads the shell once the browser is idle (never before, and only there)", async () => {
+    installFetch("teacher");
+    const idle: Array<() => void> = [];
+    const w = window as unknown as { requestIdleCallback?: unknown; cancelIdleCallback?: unknown };
+    const saved = { ric: w.requestIdleCallback, cic: w.cancelIdleCallback };
+    w.requestIdleCallback = (cb: () => void) => idle.push(cb);
+    w.cancelIdleCallback = () => {};
+    try {
+      const { App, gate } = await freshApp();
+      render(<App />);
+      expect(document.querySelector("form.auth-form")).toBeTruthy();
+      expect(idle.length).toBe(1);
+      expect(gate.teacherAppShellPreloadState()).toBe("idle");          // nothing before the browser is idle
+      idle[0]();
+      await vi.waitFor(() => expect(gate.isTeacherAppShellReady()).toBe(true));
+      expect(screen.queryByRole("complementary", { name: "التنقل الرئيسي" })).toBeNull();   // loaded, never rendered without a session
+    } finally { w.requestIdleCallback = saved.ric; w.cancelIdleCallback = saved.cic; }
   });
 
-  it("a student's sign-in never loads the teacher's shell", async () => {
+  it("a student's sign-in shows the portal, never the teacher's shell (the shell's code may load meanwhile, it is never rendered)", async () => {
     installFetch("student");
-    const { App, gate } = await freshApp();
+    const { App } = await freshApp();
     render(<App />);
     login();
     await vi.waitFor(() => expect(document.querySelector("main.student-portal header.student-topbar")).toBeTruthy(), { timeout: 5000 });
     expect(screen.queryByRole("complementary", { name: "التنقل الرئيسي" })).toBeNull();
-    expect(gate.isTeacherAppShellReady()).toBe(false);
+  });
+
+  it("a stored student session never loads the teacher's shell", async () => {
+    sessionStorage.setItem("examBankBuilderToken", "student-token");
+    sessionStorage.setItem("examBankSessionRole", "student");
+    installFetch("student", res(200, { ok: true, role: "student", displayName: "اسم" }));
+    const { App, gate } = await freshApp();
+    render(<App />);
+    await vi.waitFor(() => expect(document.querySelector("main.student-portal header.student-topbar")).toBeTruthy(), { timeout: 5000 });
+    expect(screen.queryByRole("complementary", { name: "التنقل الرئيسي" })).toBeNull();
+    expect(gate.teacherAppShellPreloadState()).toBe("idle");
   });
 });

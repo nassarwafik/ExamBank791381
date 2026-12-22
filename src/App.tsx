@@ -81,7 +81,7 @@ import "./shell.css";
 import "./shell/teacher-nav-21e.css";
 import "./shell/bottom-bar.css";
 import TeacherAppShell from "./shell/TeacherAppShellGate";
-import { preloadTeacherAppShell } from "./shell/teacherAppShellPreload";
+import { preloadTeacherAppShell, subscribeTeacherAppShellPreload, teacherAppShellPreloadState } from "./shell/teacherAppShellPreload";
 import { parseTeacherAccess, type TeacherAccessView } from "./shell/teacherAccess";
 import { useBagrutEntry } from "./bagrutScreens/bagrutEntry";
 import { useVolunteerEntry } from "./volunteerScreens/volunteerEntry";
@@ -480,10 +480,33 @@ function App() {
   // starts in the "checking" state when a token is already stored (a fresh visitor sees the login form
   // immediately). sessionStorage remains the token store — nothing moves to localStorage.
   const [sessionChecking, setSessionChecking] = useState(() => Boolean(getStoredToken()));
-  // P2 — the teacher's app shell is its own chunk: it starts loading as soon as a teacher session is known (a stored one while the
-  // server validates it, a role the server establishes), so the shell usually renders directly, without a loading step. Loading the
-  // shell's code is not a teacher request: nothing is sent to the API and nothing is rendered from the (still unverified) stored role.
-  useEffect(() => { if (token && sessionRole === "teacher") void preloadTeacherAppShell(); }, [token, sessionRole]);
+  // P2 — the teacher's app shell is its own chunk. It starts loading as soon as a teacher session is known (a stored one while the
+  // server validates it), on the sign-in screen once the browser is idle (the bytes the initial JavaScript carried before P2, now
+  // after the first paint), and at the sign-in submit, so the shell renders directly, without a loading step. Loading the shell's
+  // code is not a teacher request: nothing is sent to the API and nothing is rendered from the (still unverified) stored role.
+  // The preload's changes re-render App as a normal update (a subscription, not useSyncExternalStore, whose synchronous render would
+  // commit the home page's own Suspense fallback before its chunk can answer, then hold the page for React's reveal throttle).
+  const [, setTeacherShellPreloadTick] = useState(0);
+  useEffect(() => subscribeTeacherAppShellPreload(() => setTeacherShellPreloadTick(n => n + 1)), []);
+  const teacherShellPreload = teacherAppShellPreloadState();
+  useEffect(() => {
+    if (!token || sessionRole !== "teacher") return;
+    void preloadTeacherAppShell();
+    // The home page's chunk comes with it when home is the landing view (teacherView's own default): the shell and the home page then
+    // appear together, as when the shell was in the initial JavaScript. A warm-up only: a failure is ignored (TeacherHome's lazy
+    // component loads it again, with its one-shot recovery).
+    if (!isLearningLocation() && !isBagrutLocation()) import("./teacher/TeacherHome").catch(() => undefined);
+  }, [token, sessionRole]);
+  useEffect(() => {
+    if (token) return undefined;                                   // the sign-in screen only (App renders nothing else without a token)
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+    if (typeof w.requestIdleCallback === "function") {
+      const id = w.requestIdleCallback(() => { void preloadTeacherAppShell(); }, { timeout: 3000 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const t = window.setTimeout(() => { void preloadTeacherAppShell(); }, 1500);
+    return () => window.clearTimeout(t);
+  }, [token]);
 
   // PROD HOTFIX §2 — a session is "validated" ONLY once /api/platform-session has AUTHORITATIVELY returned a role
   // (a 200 with ok:true + role), or a fresh login just established one. A stored token whose validation is currently
@@ -1144,6 +1167,10 @@ function App() {
     setLoginFieldErrors({ userCode: false, password: false });
     setLoginBusy(true);
     setLoginError("");
+    // P2 — if the sign-in screen's idle preload has not started yet, the teacher's app shell chunk loads WHILE the sign-in request is
+    // answered (the role is not known yet; for a student it is a few KB of public code that is never rendered), so a teacher enters
+    // without waiting for one more round trip afterwards. A no-op when it is already loading or loaded.
+    const shellPreload = preloadTeacherAppShell();
 
     try {
       const response = await fetch("/api/platform-login", {
@@ -1179,8 +1206,8 @@ function App() {
       }
 
       // P2 — a teacher enters once the shell's chunk has loaded (or failed: the gate's lazy path then loads it with the one-shot
-      // recovery), so the workspace appears directly; the button keeps «جارٍ الدخول...» meanwhile. preloadTeacherAppShell never rejects.
-      if ((data.role || "teacher") === "teacher") await preloadTeacherAppShell();
+      // recovery), so the workspace appears directly; the button keeps «جارٍ الدخول...» meanwhile. The preload never rejects.
+      if ((data.role || "teacher") === "teacher") await shellPreload;
 
       sessionStorage.setItem(
         "examBankBuilderToken",
@@ -5681,7 +5708,11 @@ function App() {
 
   // §13 — while a stored session is being validated, show a small existing-style loading state instead of
   // rendering an authenticated (teacher or student) app from stale sessionStorage metadata.
-  if (sessionChecking && loggedIn) {
+  // P2 — a validated teacher session keeps this screen while the shell's chunk is still on its way (idle until the preload effect
+  // above starts it, then loading), so the shell then renders directly: no loading step and no Suspense fallback. A failed preload
+  // does not hold it: the gate's lazy path then loads the shell with its one-shot recovery.
+  const teacherShellPending = loggedIn && sessionValidated && sessionRole === "teacher" && (teacherShellPreload === "idle" || teacherShellPreload === "loading");
+  if ((sessionChecking && loggedIn) || teacherShellPending) {
     return (
       <main className="auth" dir="rtl">
         <div className="auth-form-wrap">
