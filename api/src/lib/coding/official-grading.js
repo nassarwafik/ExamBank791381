@@ -316,8 +316,8 @@ function planCodingGrading(exam, attempt, { assignmentId, studentId, now } = {})
 /**
  * Phase 17D-A — the teacher-facing AGGREGATE coding grading status of one attempt: { pending, retryable, stale } counts (pending
  * includes a freshly dispatched target; stale = dispatched longer than STALE_DISPATCHED_MS ago, or — Phase R1 — pending without a
- * dispatch for STUCK_PENDING_MS or more: overdueTarget), or null when nothing is open. retryable + stale is the selection the
- * teacher's bulk retry re-dispatches (bulkEligible). Never a technical code, job id, grading key, timestamp or recovery internals.
+ * dispatch for STUCK_PENDING_MS or more: overdueTarget), or null when nothing is open. The teacher's bulk retry applies the same
+ * per-target rule (bulkEligible). Never a technical code, job id, grading key, timestamp or recovery internals.
  */
 function codingGradingStatus(attempt, nowMs = Date.now()) {
   const t = attempt && attempt.codingGrading && isObj(attempt.codingGrading.targets) ? attempt.codingGrading.targets : null;

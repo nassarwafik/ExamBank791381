@@ -202,8 +202,13 @@ The server classifies every target (`overdueTarget` and `codingGradingStatus`, `
 `:322-333`); the gradebook only shows its counts. A student sees the answer as still being graded (or delayed), never as zero.
 
 **Rule of thumb:** a coding result normally completes within minutes of submission. If `بحاجة لإعادة محاولة` or `متأخر` is
-above zero, the button `إعادة محاولة التصحيح البرمجي` is shown: use it (7.4). It is shown for every stuck target, a
-never-dispatched one included, at most 10 minutes (pending) or 30 minutes (dispatched) after the target stopped moving.
+above zero, the button `إعادة محاولة التصحيح البرمجي` is shown: use it (7.4). Once the gradebook is reloaded, it is shown for
+every stuck target, a never-dispatched one included, at most 10 minutes (pending) or 30 minutes (dispatched) after the target
+stopped moving. Two more conditions apply: the teacher holds the grading capability (`assignments.grading.grade`), and the
+assignment is not archived.
+
+The row badge may still read `التصحيح البرمجي جارٍ` for a target the card counts under `بحاجة لإعادة محاولة`. This was already
+so for a target dispatched more than 30 minutes ago; aligning the badge is left for an owner decision.
 
 If the retries keep failing (the Runner is down), or `قيد التصحيح` stays above zero for more than an hour with no button:
 
@@ -223,9 +228,14 @@ In the gradebook of the assignment: **`إعادة محاولة التصحيح ا
   keeps the place between clicks. A target retried less than 2 minutes ago is skipped, and two clicks at once get
   `BULK_RETRY_BUSY`. Both are normal.
 - **Which targets one click re-sends:** retryable ones, dispatched ones with no result for more than 30 minutes, and `pending` ones
-  never dispatched for 10 minutes or more (`bulkEligible`, `api/src/lib/coding/grading-recovery.js:450-457`). These are exactly the
-  targets the gradebook counts under `بحاجة لإعادة محاولة` and `متأخر`. A target saved or dispatched more recently is left to the
-  normal dispatch, so the button never races it.
+  never dispatched for 10 minutes or more (`bulkEligible`, `api/src/lib/coding/grading-recovery.js:450-459`). This is the same
+  rule, per target, as the gradebook's `بحاجة لإعادة محاولة` and `متأخر`, down to the 10-minute boundary. A target saved or
+  dispatched more recently is left to the normal dispatch, so the button never races it.
+- **Where the click and the card can differ (all of these predate R1):**
+  - the click also re-sends targets of students moved out of the class, which the card does not count;
+  - the card counts a corrupt target (no job id or revision), which the click skips;
+  - the click skips a target retried less than 2 minutes ago (the cooldown below);
+  - one click handles at most 12 targets and 100 submission files, so a large backlog needs several clicks.
 - **Gap closed (Phase R1, owner decision 2026-12-22).** O1 found that the button was hidden when the only open targets were
   never-dispatched `pending` ones (the host stopped between saving the attempt and dispatching it), although the API accepted
   them. The server now counts such a target as stale once it has waited 10 minutes (`STUCK_PENDING_MS`, `overdueTarget`,

@@ -448,8 +448,10 @@ async function bulkRetryAssignment(container, { assignmentId, actor } = {}, deps
   return { status: 200, ...summary, skipped: r.skipped };
 }
 /** Bulk retry selection: retryable, or overdue — dispatched for longer than the stale threshold, or (Phase R1) pending without a
- *  dispatch for STUCK_PENDING_MS or more, so the button never races the normal post-commit dispatch. Never complete. Exactly what
- *  the gradebook counts as retryable + stale (codingGradingStatus). */
+ *  dispatch for STUCK_PENDING_MS or more, so the button never races the normal post-commit dispatch. Never complete. The same rule
+ *  per target as the gradebook's retryable + stale (codingGradingStatus); the two sets differ only where they always did: bulk retry
+ *  also scans submissions of students no longer in the class, skips a corrupt target (no job id / revision) that the summary
+ *  counts, skips a target in the manual cooldown, and works within its per-call limits. */
 function bulkEligible(t, nowMs) {
   if (!isObj(t) || typeof t.jobId !== "string" || !t.jobId || !Number.isInteger(t.revision)) return false;
   if (t.state === "retryable") return true;

@@ -152,6 +152,24 @@ describe("R1-B — bulk retry re-dispatches exactly what the gradebook offers", 
     expect(fetch.jobs()).toHaveLength(1);
   });
 
+  it("B3b at the boundary the summary and the bulk retry agree, to the millisecond: 10 min − 1 ms → 0 and 0; exactly 10 min → 1 and 1", async () => {
+    // Review Fix 1 (RF-1): the stamp and the clock are both fixed, so a bulk retry that reads the clock (or the threshold)
+    // even a second apart from the gradebook summary fails here.
+    const T0 = Date.parse("2026-12-22T12:00:00.000Z");
+    for (const [dt, want] of [[10 * MIN - 1, 0], [10 * MIN, 1]]) {
+      const ctx = classroom(["stuck"]);
+      const name = X.subName(F.AID, X.sid(1)), doc = ctx.getJson(name);
+      doc.attempts[0].codingGrading.targets.auto1.updatedAt = new Date(T0).toISOString();
+      ctx.setJson(name, doc);
+      const summary = official().codingGradingStatus(ctx.getJson(name).attempts[0], T0 + dt);
+      const fetch = F.runnerFetch();
+      const r = await bulk(ctx, { fetch, now: () => T0 + dt });
+      expect([summary.stale, r.scheduled], "at +" + dt + " ms").toEqual([want, want]);
+      expect(fetch.jobs()).toHaveLength(want);
+      expect(summary.pending + summary.stale).toBe(1);
+    }
+  });
+
   it("B4 the number the gradebook offers equals the number one bulk retry schedules (no button without work, no work without the button)", async () => {
     const ctx = classroom(["stuck", "queued", "fresh", "stale", "retryable", "complete", "stuck"]);
     const offered = (await gradebook(ctx)).codingSummary;

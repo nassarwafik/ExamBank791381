@@ -601,8 +601,11 @@ Owner decision 2026-12-22 (question window, recommended option). The gap was rec
 - **Bulk retry guard.** Before R1, `bulkEligible` took every `pending` target, also one saved seconds ago whose normal post-commit
   dispatch was still in flight. That was not unsafe: the delivery lease, the deterministic job id and the Runner's dedupe keep it to
   one run, and one application of the result. But it meant the button could race the normal dispatch. `bulkEligible` now takes a
-  pending target only when `overdueTarget` holds. Its selection is therefore exactly what the gradebook counts as `retryable +
-  stale` (test B4), apart from the existing manual cooldown. Everything else is unchanged: the CAS claim re-checks eligibility, the
+  pending target only when `overdueTarget` holds. It applies the same per-target rule as the gradebook's `retryable + stale`,
+  to the millisecond at the 10-minute boundary (tests B3b and B4). The two sets still differ where they always did: the bulk
+  retry also scans submissions of students moved out of the class (the summary counts current members only), skips a corrupt
+  target without a valid job id or revision (the summary counts it), skips a target in the 2-minute manual cooldown, and stops at
+  its per-call limits (12 dispatches, 100 files, 20 seconds). Everything else is unchanged: the CAS claim re-checks eligibility, the
   same revision, job id and grading key are re-sent, a complete or review-required target is never touched, and a fresh
   dispatched target is left alone.
 - **Not changed.** The recovery sweep and its policy (pending grace 2 minutes, §4); the single-target retry and force regrade
