@@ -454,13 +454,16 @@ describe("assignment notification outbox — Review Fix 1", () => {
     const ctx = world();
     for (let i = 0; i < 3; i++) await createThatStops(ctx, atAssignmentWrite, { requestKey: "hanging-push-" + i, title: "واجب " + i });
     const pushes = [];
-    const started = Date.now();
-    const r = await list(ctx, "teacher-a", { pushForEvent: event => { pushes.push(event); return new Promise(() => {}); } });
-    const elapsed = Date.now() - started;
+    const bound = 3500;                                    // the list's push budget (2 s, below) plus 1.5 s for everything else
+    let timer;
+    const late = new Promise(resolve => { timer = setTimeout(() => resolve("late"), bound); });
+    const r = await Promise.race([list(ctx, "teacher-a", { pushForEvent: event => { pushes.push(event); return new Promise(() => {}); } }), late]);
+    clearTimeout(timer);
+    expect(r, "the list did not answer within " + bound + " ms (before: up to 8 s per delivery, 24 s for these three)").not.toBe("late");
     expect(r.status).toBe(200);
     expect(pushes).toHaveLength(3);                        // every push was started
-    expect(elapsed).toBeLessThan(LIST_PUSH_BUDGET_MS + 1500);   // before: up to 8 s per delivery (24 s for these three)
     expect(events(ctx)).toHaveLength(3);
     expect(outbox(ctx)).toEqual([]);
+    expect(LIST_PUSH_BUDGET_MS).toBeLessThanOrEqual(2000);
   }, 20000);
 });
