@@ -457,3 +457,80 @@ unchanged.
 - **A fourth lazy module:** the path also starts loading the version-1 `NetworkTopologyEditor` (the default smartSim plugin), which
   is not preloaded. Delaying it by 2–4 s changed nothing, because Suspense moves on to the version-2 editor.
 - **If it fails again:** treat the failure as real (`AGENTS.md` §12). Measure where the test's time goes; never widen its timeout.
+
+## 12. `simulatorToEditor.csb4` and `AppEvaluationFinish.9g` — two UI tests that timed out under host load (fixed at the root)
+
+**The failures.** Both tests passed alone and on re-runs, and failed in full local runs on a host loaded by parallel jobs:
+- `src/learning/activities/simulatorToEditor.csb4.test.tsx` › «the two books: 22 + 152 + 68 + 15 simulators…» took 5348 ms and
+  5061 ms in two runs. It took 4.6–4.9 s alone on a loaded host.
+- `src/AppEvaluationFinish.9g.test.tsx` › «G3/G5…», the first test of the file, took 5013 ms in one run and timed out in another
+  (5027 ms). In that second run, the seven other tests of the file failed right after it, all within 30 ms, with «Unable to fire a
+  "change" event - please provide a DOM element» at the first line of `login()`.
+
+The two tests have three different causes.
+
+**Cause 1: `csb4` — one test did the work of 257 tests.** The test renders every simulator of the two books (22 + 152 + 68 + 15). It
+presses each simulator's «افتح في محرر C#» and asks the server's index about the place handed. Each simulator is a real render,
+about 10 ms in this environment. On a quiet host the test took 2441–2495 ms (4 runs), half of its 5 s, and it grew with the load
+and with the books' content.
+
+A CPU profile of one run of the test (2.6 s) shows no slow path in the product. Self time by source:
+- happy-dom: 1.1 s;
+- React's development build: 0.84 s;
+- garbage collection: 0.45 s;
+- the simulators' own code (`src/learning/activities/ds.ts`, the trace view, the drawing) and the server's index: about 0.15 s.
+
+Timed apart in another run, Testing Library's role queries took 0.45 s of the test; most of that is happy-dom time counted above.
+
+**Cause 2: `9g` — cold lazy modules inside the first test.** This is the cause of §11. The first test of the file pays for the App's
+lazy pages: `src/teacher/TeacherHome.tsx`, `src/TeacherPlatform.tsx` (813 ms by itself), `src/TeacherDashboard.tsx`,
+`src/ui/ConfirmDialog.tsx` and `src/projects/ProjectTracker.tsx`. Their loads together took about 1.2 s. In an instrumented run on a quiet host the test
+took 1951 ms; the same steps, repeated right after it in the same file, took 642 ms.
+
+**Cause 3: `9g` — a timed-out test ran on into the next tests.** Vitest aborts a test's signal when the test times out. It cannot
+stop the test's code. The file's `settle()` waits 120 ms inside `act(async …)`. If the time ran out during that wait, the act scope
+stayed open while the next tests started. React commits only when the outermost act scope closes, so the next test's
+`render(<App />)` was never committed. The login field was missing, which gives the error above. The same chain held for every test
+that started inside those 120 ms.
+
+Reproduced on `main` `57f7303e` with a scratch copy whose first `settle()` waits 6 s instead of 120 ms: **8 of 8 tests failed**, the
+first by timeout and the seven others in 1–2 ms with the same error. The same injection on the fixed file: the first test fails, and
+the other **7 pass**.
+
+**The fixes.** Test files only. No assertion, wait or timeout changed, and the application code is unchanged.
+- **`csb4`.** The test is split into one test per kind and module (32 tests). Each test runs the same loop with the same two
+  assertions, so the largest test now renders 28 simulators. A first test keeps the counts (22, 152, 68 and 15). It also proves that
+  the split covers each of the 257 simulators exactly once.
+- **`9g`, the lazy modules.** The five modules are loaded once, in a `beforeAll`, as in §11. The lazy boundaries still load through
+  `React.lazy`.
+- **`9g`, the isolation.** Each test step is bound to the test that started it (`ownStep`). This covers `settle()` and every
+  `waitFor` / `findBy*`, through Testing Library's `asyncWrapper`. When the test's signal aborts, the step in flight rejects at once.
+  Its act scope closes, and the timed-out test stops there. It can no longer click on the next test's page. A step of a test that
+  has not timed out is unchanged.
+
+  A new test pins this behaviour without a real timeout: it uses its own controller in place of the test's signal. Mutants on the
+  binding: `settle` without it; the waits without it; no abort listener; the signal never captured; a step started after the abort
+  still running. All 5 KILLED. Mutants on the `csb4` split: one simulator per module dropped; a whole kind dropped; the server
+  asked about the wrong book. All 3 KILLED. Two product mutants were also KILLED by the split tests: the server refusing a lab's
+  place, and a traced solution handing no place.
+
+**Measurements.** Each condition: 4 runs of the two files together, under the shared lock. Contention is N CPU-burning processes
+(`node -e 'for(;;){}'`) on the 4-core host, beside the run.
+
+| Condition | `9g` «G3/G5» on `main` | `9g` «G3/G5» fixed | «the two books» on `main` | Fixed: largest of the 32 tests (sum of the 32) |
+|---|---|---|---|---|
+| no burner | 2384–2401 ms (first run 3999), 4/4 pass | 895–918 ms, 4/4 pass | 2441–2495 ms, 4/4 pass | 241–253 ms (2341–2539 ms), all pass |
+| 3 burners | 3664–4906 ms, 4/4 pass | 1193–1464 ms, 4/4 pass | **4/4 fail**: `Test timed out in 5000ms` (5322–6216 ms) | 310–390 ms (3117–3435 ms), all pass |
+| 7 burners | **4/4 fail**: `Test timed out in 5000ms` (5040–5089 ms) | 1672–2048 ms, 4/4 pass | **4/4 fail** (9722–11784 ms) | 536–596 ms (5296–6495 ms), all pass |
+
+With the fix, every run passed: 56 of 56 tests in each of the 12 runs.
+
+**What is left.**
+- **`9g`: a margin, not an immunity.** «G3/G5» is no longer an outlier: it takes as long as «G6» (943–1020 ms on a quiet host).
+  Every test of the file is still a whole App flow of about 0.5–1.1 s. On a host about five times slower than the 7-burner case,
+  any of them could reach 5 s.
+- **`csb4`: the total work is unchanged.** Under 7 burners, the 257 renders take 5.3–6.5 s in all, which a single test could no
+  longer hold. The split bounds each test by one module's simulators. A module that grows past a few hundred simulators would bring
+  the problem back to that test.
+- **If either fails again:** treat the failure as real (`AGENTS.md` §12). Measure where the test's time goes, as above. Never widen
+  its timeout, add a retry or skip it.
