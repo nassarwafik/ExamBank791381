@@ -252,22 +252,33 @@ it also checks the Content-Security-Policy and the security headers, which an av
 
 Agents never configure Azure (`AGENTS.md` §2, §11). Every step below is the owner's.
 
-> ### ⚠ The owner must confirm before configuring
+> ### Owner's choice (2026-12-22): the cheapest paid probe
 >
-> The decision was taken on the understanding that no new paid service would be added. The research below shows:
+> The research below showed that every probe option not being retired is billed. An Application Insights *standard* availability
+> test is charged per test execution, with no free allowance. The only free kind, the classic URL ping test, is deprecated, and
+> existing ping tests are removed on 30 September 2028. Azure Static Web Apps has no built-in availability probe.
 >
-> - **Every option that is not being retired is billed.** An Application Insights *standard* availability test is charged per test
->   execution. There is no free allowance for standard tests.
-> - The only test kind priced **free** is the *classic URL ping test*. It is deprecated, and existing ping tests are removed on
->   **30 September 2028**.
-> - Every option needs a **workspace-based Application Insights resource**. If the subscription does not have one yet (section 2),
->   creating it adds a new resource, with its Log Analytics workspace. The resource has no fixed fee; its data is billed per GB
->   after a free allowance.
-> - Azure Static Web Apps has **no built-in availability probe**.
+> On **2026-12-22**, through the question window, the owner chose the recommended option: **the cheapest paid probe**. This is the
+> owner's acceptance of a small paid probe, an **explicit exception, granted by the owner, to the earlier "no new paid service"
+> condition** of decision 16. The exception covers this setup only:
 >
-> The owner chooses one of: **(A)** the cheapest standard test, about **USD 1.5–3 a month** (8.2); **(B)** a classic URL ping test,
-> free but deprecated, if the portal still offers it (8.2, 8.5); **(C)** accept the measured cadence and document it, with OP-08 staying
-> `PARTIAL` (8.6). Microsoft's recommended setup (5 locations) costs more: about **USD 7–57 a month** (8.2).
+> - **one** Application Insights *standard* availability test of **`/api/health` only**: the home page's shell, policy and headers
+>   stay with the GitHub probe (`production-health.yml`);
+> - **one** test location, every **10 or 15 minutes**, retries on;
+> - an **email** alert to the owner through an action group (free at this volume: 8.2);
+> - about **USD 1.5–3 a month** (8.2);
+> - configured **by the owner** with the steps in 8.5. The owner checks the actual cost in Cost Management after the first day
+>   (8.5, step 7).
+>
+> **Open points the owner checks while configuring** (8.5, step 1):
+>
+> 1. whether a workspace-based Application Insights resource already exists (section 2), or must be created, with its Log
+>    Analytics workspace. Creating one adds a resource with no fixed fee; its data is billed per GB after a free allowance;
+> 2. the region of that resource, which sets the price per execution [M4], [M6] and where results are stored;
+> 3. the assumption that each location's request is one billed execution (8.2), confirmed in Cost Management after the first day.
+>
+> Anything beyond this setup (more locations, a shorter interval, a second test for the home page, SMS) is a new cost that needs
+> the owner's own decision. The other options in 8.2 and the fallback in 8.6 stay documented as alternatives.
 
 ### 8.1 Sources (official Microsoft documentation, read 2026-12-22)
 
@@ -287,8 +298,8 @@ Agents never configure Azure (`AGENTS.md` §2, §11). Every step below is the ow
 
 | Option | What it is | Cost | Needs | Status |
 |---|---|---|---|---|
-| **A. Standard availability test** (recommended if billing is accepted) | Application Insights → Availability → *Add Standard test*. One HTTPS request per interval from each chosen location, with retries, status and content checks, and TLS certificate checks [M1]. | **Billed per test execution** [M3], [M5]. Retail price per execution [M4]: **USD 0.0005** (East US, East US 2, West US 2, West US 3, the lowest), USD 0.0006 (North Europe), USD 0.000645 (West Europe, UAE North, Qatar Central and most of Europe), up to USD 0.00115 (Brazil Southeast). The meter is regional [M6]. | A workspace-based Application Insights resource [M1] | Current |
-| **B. Classic URL ping test** | Application Insights → Availability → *Add Classic Test* → SKU *URL ping* [M2] | **Free** ("Ping web tests: Free" [M3]) | The same resource | **Deprecated.** "On September 30, 2028, existing URL ping tests are removed from your resources" [M1]. [M2] still shows the earlier 2026 date; [M1] is newer. Microsoft does not say whether new ping tests can still be created; check that *Add Classic Test* is offered. |
+| **A. Standard availability test** (**chosen 2026-12-22**, the cheapest setup below) | Application Insights → Availability → *Add Standard test*. One HTTPS request per interval from each chosen location, with retries, status and content checks, and TLS certificate checks [M1]. | **Billed per test execution** [M3], [M5]. Retail price per execution [M4]: **USD 0.0005** (East US, East US 2, West US 2, West US 3, the lowest), USD 0.0006 (North Europe), USD 0.000645 (West Europe, UAE North, Qatar Central and most of Europe), up to USD 0.00115 (Brazil Southeast). The meter is regional [M6]. | A workspace-based Application Insights resource [M1] | Current |
+| **B. Classic URL ping test** (alternative, not chosen) | Application Insights → Availability → *Add Classic Test* → SKU *URL ping* [M2] | **Free** ("Ping web tests: Free" [M3]) | The same resource | **Deprecated.** "On September 30, 2028, existing URL ping tests are removed from your resources" [M1]. [M2] still shows the earlier 2026 date; [M1] is newer. Microsoft does not say whether new ping tests can still be created; check that *Add Classic Test* is offered. |
 | Multi-step web test | Recorded multi-request test | USD 10 per test per month [M4] | the same | Deprecated [M5]; not needed for one GET |
 | Azure Static Web Apps | — | — | — | No built-in availability probe. Its monitoring page only enables Application Insights, which "has an independent pricing model" [M7]. |
 | Azure Monitor Activity log / Service Health alert | Alert on Azure's own incident notices | No charge for Activity log alerting [M5] | — | Not a probe: it reports Azure platform incidents, not whether this site answers. An optional free complement. |
@@ -315,11 +326,11 @@ Other charges, normally zero at this size:
   billing account are free [M3], then USD 2.30 per GB in East US [M4]. Measure the real volume (8.5, step 7) rather than guess it;
 - retries run only after a failure (up to three attempts [M1]), so they add executions only during an outage.
 
-**Cheapest compliant setup (if the owner accepts a small bill):** one standard test of `/api/health`, 1 location, every 10 or
-15 minutes, retries on: about **USD 1.46–2.83 a month** in the regions above. `/api/health` is served through the same Static
+**The chosen setup (owner, 2026-12-22): the cheapest one.** One standard test of `/api/health`, 1 location, every 10 or
+15 minutes, retries on: about **USD 1.46–2.83 a month** in the regions above (first row of the table). `/api/health` is served through the same Static
 Web App host as the home page, so it fails when the site is down. The home page's shell, policy and headers stay with the
 GitHub probe. With one location, a network problem at that location alone can raise a false alarm; retries reduce that [M1].
-Microsoft's recommended 5 locations with an alert at 3 of 5 [M1] costs about five times more.
+Microsoft's recommended 5 locations with an alert at 3 of 5 [M1] costs about five times more; it is an alternative, not chosen.
 
 ### 8.3 The probe stays read-only
 
@@ -333,32 +344,35 @@ Configure every test as follows. These settings are part of the decision, not su
 
 ### 8.4 Settings
 
-| Setting | `/api/health` (required) | Home page (optional, doubles the cost) |
+| Setting | `/api/health`: the chosen setup | Home page (alternative, not chosen: doubles the cost) |
 |---|---|---|
 | Test name | `tadris-api-health` | `tadris-home` |
 | URL | `https://<your site>/api/health` | `https://<your site>/` |
 | Parse dependent requests | off | off |
 | Enable retries for availability test failures | on | on |
 | Enable SSL certificate validity | on | on |
-| Test frequency | 5, 10 or 15 minutes (the owner's choice; 8.2) | same |
-| Test locations | 1 (minimum) or 5 (recommended) | same |
+| Test frequency | **10 or 15 minutes** (5 minutes is an alternative at two to three times the cost; 8.2) | same |
+| Test locations | **1** (5 is Microsoft's recommendation, an alternative at five times the cost) | same |
 | HTTP request verb | GET | GET |
 | Request body / custom headers | none | none |
 | Test timeout | 30 seconds | 30 seconds |
 | HTTP response | 200 | 200 |
 | Content match | `"ok":true` | `<div id="root"></div>` |
-| Alert location threshold | 1 of 1, or 3 of 5 [M1] | same |
+| Alert location threshold | **1 of 1** (3 of 5 only with 5 locations [M1]) | same |
 
 `<your site>` is the production host shown in Azure Portal → the Static Web App → **Overview → URL**.
 
 ### 8.5 Step by step (the owner, in the Azure Portal)
 
-1. **Decide** the option and the setup (8.2), and confirm the monthly cost against the "no new paid service" condition.
+These steps follow the chosen setup (the callout above, 8.4). The alternatives come after them.
+
+1. **Check the open points** from the callout above: whether an Application Insights resource exists, its region, and the
+   per-location execution count (confirmed at step 7).
 2. **Application Insights resource.** If section 2 was done, reuse that resource. It must be *workspace-based* [M1]: its Overview
    shows a linked Log Analytics workspace. Otherwise: **Create a resource → Application Insights** → resource mode *workspace-based*
    → region (it sets the price per execution [M4], [M6] and where results are stored) → **Create**.
-3. **Create the test.** Application Insights → **Availability → Add Standard test** [M1] (option B: **Add Classic Test**, SKU
-   **URL ping** [M2]). Enter the settings from 8.4 → **Create**.
+3. **Create the test.** Application Insights → **Availability → Add Standard test** [M1]. Enter the settings from the
+   `/api/health` column of 8.4 → **Create**.
 4. **Email route.** Monitor → **Alerts → Action groups → Create** (or reuse the one from section 3) → *Notifications*: **Email** to
    the owner's address. Do not add SMS or voice (billed per message).
 5. **Attach the alert.** In **Availability**, open the test's context menu → **Open Rules (Alerts) page** → open the rule →
@@ -382,12 +396,13 @@ Configure every test as follows. These settings are part of the decision, not su
 **Pause or remove.** Availability → the test's context menu → **Edit** (disable) or **Delete**. A test may run once more after it
 is disabled [M9]. During planned maintenance, disable the alert rule rather than the test [M1].
 
-**Option B note.** A classic URL ping test is removed on 30 September 2028 [M1]. Before then, replace it with a standard test
-(after an approved cost) or fall back to 8.6. [M1] gives a migration procedure.
+**Alternative B (not chosen).** A classic URL ping test is created at step 3 with **Add Classic Test**, SKU **URL ping** [M2],
+if the portal still offers it. It is free but removed on 30 September 2028 [M1]; [M1] gives a migration procedure to a
+standard test.
 
-### 8.6 Fallback: accept and document (if no option is approved)
+### 8.6 Fallback (alternative, not chosen): accept and document
 
-If the owner does not accept a cost and the classic test cannot be created, no external probe is added. Then:
+This was the alternative if the owner accepted no cost. It applies again only if the probe is removed. Then:
 
 - the GitHub probe stays the only availability check, at the cadence measured in section 6 (median gap 5.3 hours, largest 17.8
   hours in the first window);
@@ -413,6 +428,9 @@ If the owner does not accept a cost and the classic test cannot be created, no e
 - Section 8: decision 16. The options for an external availability probe, with official sources, prices and costs, the owner's
   steps, and the fallback. It replaces the earlier "Availability test (recommended)" note in section 3, which gave no cost and
   used 3 locations against Microsoft's recommended 5.
+- Section 8, follow-up: the owner's choice of 2026-12-22 is recorded: the cheapest paid probe (one standard test of
+  `/api/health`, one location, every 10 or 15 minutes, email alert, about USD 1.5–3 a month), as an explicit exception to the
+  earlier "no new paid service" condition. The steps now follow that setup; the other options stay as alternatives.
 - Section 1: the production health row now points to the measured cadence.
 - **Not changed:** no workflow, script, setting, Azure resource or scorecard status. OP-08 and OP-11 stay `PARTIAL`. OP-08 is
   revisited only after the owner has configured a probe.
