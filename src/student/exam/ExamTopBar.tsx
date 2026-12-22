@@ -21,8 +21,10 @@ export type TopBarTimer = { remainingMs: number; tone: CountdownTone };
  * student would otherwise see nothing. The chip shows the canonical label of the derived kind (studentSaveState.ts, unchanged) and,
  * for the exhausted state only, the page's ONE «إعادة محاولة الحفظ» button (moved here from the card, so it is never doubled). It is
  * not a live region: the page's single polite announcer already says these changes. Nothing is shown for saved / pending / saving.
+ * B2 — `retry`, when given, decides whether the button is offered (the page also offers it while a failed save waits for its
+ * automatic retry, and withholds it while a submit or the time-up finalize runs); absent, the exhausted state alone offers it.
  */
-export type TopBarSave = { kind: SaveStateKind; onRetry: () => void };
+export type TopBarSave = { kind: SaveStateKind; onRetry: () => void; retry?: boolean };
 const SAVE_PROBLEM_KINDS: ReadonlySet<SaveStateKind> = new Set<SaveStateKind>(["offline", "retrying", "error"]);
 const showsTopBarSave = (kind: SaveStateKind) => SAVE_PROBLEM_KINDS.has(kind);
 
@@ -48,7 +50,7 @@ export default function ExamTopBar({ title, context, onBack, timer, titleAs = "h
       {saveProblem && (
         <div className={"iex-topbar-save is-" + saveProblem.kind} data-testid="topbar-save">
           <span className="iex-topbar-save-label"><SaveIcon size={14} aria-hidden="true" />{saveStateLabel(saveProblem.kind)}</span>
-          {canManualRetry(saveProblem.kind) && <button type="button" className="eb-button is-small iex-retry-save" onClick={saveProblem.onRetry}>إعادة محاولة الحفظ</button>}
+          {(saveProblem.retry ?? canManualRetry(saveProblem.kind)) && <button type="button" className="eb-button is-small iex-retry-save" onClick={saveProblem.onRetry}>إعادة محاولة الحفظ</button>}
         </div>
       )}
     </header>

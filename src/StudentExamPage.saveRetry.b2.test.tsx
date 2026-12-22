@@ -1,0 +1,612 @@
+// @vitest-environment happy-dom
+import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
+import { render, cleanup, fireEvent, waitFor, act, within } from "@testing-library/react";
+import StudentExamPage from "./StudentExamPage";
+
+// B2 — automatic retry of a failed answer save (docs/enterprise-exam-save-auto-retry-b2.md). The real page against a scripted fetch
+// whose every write can fail on the network, answer 5xx / 409, be applied with its response lost, or be held. The clock is faked
+// (it advances on its own; the back-offs are skipped over explicitly) and Math.random is pinned to 0.5, so the jitter is zero and
+// the retries come exactly 2 s, 5 s, 10 s and 20 s after the failure they follow (saveRetry.b2.test.ts covers the jitter bounds).
+// Each test checks the requests (count, order, time, content), the simulated server draft and what the student sees.
+
+const START = "2026-01-01T10:00:00.000Z";
+const SERVER_NOW = "2026-01-01T10:30:00.000Z";
+const base = {
+  attemptsUsed: 0, allowedAttempts: 2, canAttempt: true, dueClosed: false, availability: "open", openAt: "", effectiveDueAt: "",
+  durationMinutes: 0, timed: false, attemptModelVersion: 0, requiresStart: false, serverNow: SERVER_NOW,
+  activeAttempt: null as null | Record<string, unknown>, effectiveAttemptEndsAt: "", attemptExpired: false,
+  canStartAttempt: false, canWrite: true, draftAnswers: {}, draftSavedAt: "", draftRevision: 0, latestResult: null, attempts: []
+};
+type Mode = "legacy" | "untimed" | "timed";
+const MODES: Mode[] = ["legacy", "untimed", "timed"];
+function stateFor(mode: Mode, endsInMs = 3600000): Record<string, unknown> {
+  if (mode === "legacy") return { ...base };
+  const timed = mode === "timed", ends = timed ? new Date(Date.parse(SERVER_NOW) + endsInMs).toISOString() : "";
+  return { ...base, attemptModelVersion: 2, requiresStart: true, timed, durationMinutes: timed ? 60 : 0,
+    activeAttempt: { attemptNumber: 1, startedAt: START, endsAt: ends, status: "started", attemptEpoch: 1 }, effectiveAttemptEndsAt: ends };
+}
+const q = (id: string, text: string) => ({ examQuestionId: id, presentationType: "shortAnswer", text, marks: 10 });
+const examOf = (two: boolean) => ({ title: "امتحان", metadata: {}, presentationTheme: "classic",
+  sections: [{ id: "s1", title: "القسم", gradingPolicy: "all", questions: two ? [q("q1", "السؤال الأول"), q("q2", "السؤال الثاني")] : [q("q1", "السؤال")] }] });
+const assignmentFor = (mode: Mode, two = false) => ({ assignmentId: "asg1", title: "واجب", instructions: "", openAt: "", dueAt: "", effectiveDueAt: "", maxAttempts: 2,
+  durationMinutes: mode === "timed" ? 60 : 0, requiresStart: false, timed: false, questionCount: two ? 2 : 1, totalMarks: two ? 20 : 10, exam: examOf(two) });
+
+type Deferred = { promise: Promise<Response>; resolve: (r: Response) => void; reject: (e: unknown) => void };
+function deferred(): Deferred {
+  let resolve: (r: Response) => void = () => {}, reject: (e: unknown) => void = () => {};
+  const promise = new Promise<Response>((res, rej) => { resolve = res; reject = rej; });
+  return { promise, resolve, reject };
+}
+const response = (status: number, body: unknown) => ({ ok: status >= 200 && status < 300, status, json: async () => body, headers: { get: () => "" } }) as unknown as Response;
+const outage = () => new TypeError("synthetic outage");
+
+// The simulated server: one draft with a revision (QA-8: a write composed from an older revision is refused 409 DRAFT_STALE).
+// A write outcome: "ok" | "fail" (no answer: the network) | "lost" (applied, then the response is lost) | an HTTP status (5xx: the
+// server failed; 409: the attempt changed) | a Deferred (held). With nothing scripted a write is applied.
+type WriteOutcome = "ok" | "fail" | "lost" | number | Deferred;
+type Req = { kind: string; at: number; token: string; value?: string; values?: Record<string, string | undefined> };
+let server: Record<string, unknown>;
+let reads: Array<"ok" | "fail" | Deferred> = [], writes: WriteOutcome[] = [], reqs: Req[] = [], finalized: Record<string, unknown> | null = null;
+let submitted: Record<string, unknown> | null = null;
+const valuesOf = (answers: unknown) => Object.fromEntries(Object.entries((answers || {}) as Record<string, { value?: string }>).map(([k, v]) => [k, v && v.value]));
+function apply(b: Record<string, unknown>) {
+  const revision = Number(server.draftRevision) + 1;
+  server = { ...server, draftAnswers: b.answers, draftRevision: revision, draftSavedAt: "2026-01-01T10:3" + Math.min(revision, 9) + ":0" + Math.min(revision, 9) + ".000Z" };
+  return response(200, { ok: true, savedAt: server.draftSavedAt, draftRevision: revision, serverNow: SERVER_NOW });
+}
+function installFetch() {
+  reads = []; writes = []; reqs = []; finalized = null; submitted = null;
+  (globalThis as { fetch?: unknown }).fetch = vi.fn((url: string, init?: RequestInit) => {
+    const method = (init && init.method) || "GET", at = performance.now(), token = new Headers(init?.headers || {}).get("x-student-token") || "";
+    if (!url.includes("/api/student-submission/")) return Promise.resolve(response(404, { ok: false, error: "nf" }));
+    if (method === "GET") {
+      reqs.push({ kind: "get", at, token });
+      const next = reads.shift() ?? "ok";
+      if (next === "ok") return Promise.resolve(response(200, { ok: true, state: server }));
+      if (next === "fail") return Promise.reject(outage());
+      return next.promise;
+    }
+    const b = JSON.parse(String(init?.body || "{}")) as Record<string, unknown>;
+    if (b.action === "finalizeTimedOutAttempt") {
+      reqs.push({ kind: "finalize", at, token });
+      finalized = server.draftAnswers as Record<string, unknown>;   // the time-up finalize grades the SERVER draft
+      const result = { attemptNumber: 1, submittedAt: SERVER_NOW, score: 0, totalMarks: 10, percentage: 0, manualReviewMarks: 10, finalized: false, timedOut: true };
+      server = { ...server, activeAttempt: null, canWrite: false, attemptsUsed: 1, draftAnswers: {}, latestResult: result, attempts: [result] };
+      return Promise.resolve(response(200, { ok: true, result, state: server }));
+    }
+    if (b.action === "submit") {
+      reqs.push({ kind: "submit", at, token, values: valuesOf(b.answers) });
+      submitted = b.answers as Record<string, unknown>;
+      const result = { attemptNumber: 1, submittedAt: SERVER_NOW, score: 0, totalMarks: 10, percentage: 0, manualReviewMarks: 10, finalized: false };
+      server = { ...server, activeAttempt: null, canWrite: server.attemptModelVersion ? false : true, attemptsUsed: 1, draftAnswers: {}, latestResult: result, attempts: [result] };
+      return Promise.resolve(response(200, { ok: true, result, state: server }));
+    }
+    if (b.action !== "saveDraft") return Promise.resolve(response(400, { ok: false, error: "unexpected" }));
+    const values = valuesOf(b.answers), value = values.q1, rec: Req = { kind: "save", at, token, value, values };
+    reqs.push(rec);
+    const next = writes.shift() ?? "ok";
+    if (next === "fail") { rec.kind = "save-fail"; return Promise.reject(outage()); }
+    if (typeof next === "number") { rec.kind = "save-" + next; return Promise.resolve(response(next, { ok: false, error: next === 409 ? "تم بدء محاولة جديدة لهذا الواجب. حدّث الصفحة." : "تعذر الحفظ التلقائي." })); }
+    if (typeof next === "object") { rec.kind = "save-held"; return next.promise; }
+    if (b.expectedDraftRevision !== undefined && b.expectedDraftRevision !== server.draftRevision) {
+      rec.kind = "save-stale"; return Promise.resolve(response(409, { ok: false, code: "DRAFT_STALE", error: "حُفظت إجابات أحدث لهذه المحاولة من جهاز أو نافذة أخرى." }));
+    }
+    const ok = apply(b);
+    if (next === "lost") { rec.kind = "save-lost"; return Promise.reject(outage()); }
+    return Promise.resolve(ok);
+  }) as unknown as typeof fetch;
+}
+const setNavigatorOnline = (v: boolean) => Object.defineProperty(navigator, "onLine", { configurable: true, value: v });
+const goOffline = () => { setNavigatorOnline(false); window.dispatchEvent(new Event("offline")); };
+const goOnline = () => { setNavigatorOnline(true); window.dispatchEvent(new Event("online")); };
+const useClock = () => vi.useFakeTimers({ shouldAdvanceTime: true, toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "performance"] });
+const advance = (ms: number) => act(async () => { await vi.advanceTimersByTimeAsync(ms); });
+const advanceTo = (at: number) => advance(Math.max(0, at - performance.now()));   // to a moment on the faked clock
+const onLogout = vi.fn();
+function mount(mode: Mode, opts: { token?: string; two?: boolean } = {}) {
+  return render(<StudentExamPage token={opts.token || "t"} assignment={assignmentFor(mode, opts.two) as never} studentName="أحمد" className="ص" onBack={() => {}} onLogout={onLogout} />);
+}
+type Mounted = ReturnType<typeof mount>;
+const area = (r: Mounted) => r.container.querySelector("textarea") as HTMLTextAreaElement;
+const type = (r: Mounted, value: string) => fireEvent.change(area(r), { target: { value } });
+const saveLabel = (r: Mounted) => r.container.querySelector(".iex-progress .iex-save-state")?.textContent || "";
+const saveCard = (r: Mounted) => r.container.querySelector(".iex-progress .iex-save")?.textContent || "";
+const retryButton = (r: Mounted) => r.container.querySelector("header.iex-topbar .iex-retry-save") as HTMLButtonElement | null;
+const writesSent = () => reqs.filter(x => x.kind.startsWith("save"));
+const kinds = (since = 0) => reqs.filter(x => x.at >= since).map(x => x.kind);
+// Everything the page showed at any moment (MutationObserver), so "never shown" is checked positively, not after a short sleep.
+function watchPage(r: Mounted) {
+  const texts: string[] = [];
+  const mo = new MutationObserver(records => records.forEach(rec => { rec.addedNodes.forEach(n => { if (n.textContent) texts.push(n.textContent); }); if (rec.type === "characterData" && rec.target.textContent) texts.push(rec.target.textContent); }));
+  mo.observe(r.container, { subtree: true, childList: true, characterData: true });
+  return { showed: (t: string) => { mo.takeRecords().forEach(rec => rec.addedNodes.forEach(n => { if (n.textContent) texts.push(n.textContent); })); return texts.some(x => x.includes(t)); }, stop: () => mo.disconnect() };
+}
+let t0 = 0;
+async function ready(mode: Mode, opts: { token?: string; two?: boolean } = {}) {
+  const r = mount(mode, opts);
+  await r.findAllByPlaceholderText("اكتب إجابتك هنا...");
+  await waitFor(() => expect(reqs.filter(x => x.kind === "get").length).toBeGreaterThanOrEqual(1));
+  t0 = performance.now();
+  return r;
+}
+// The student types; the 800 ms debounce fires and the first write goes out (and fails as scripted).
+async function typeAndSend(r: Mounted, value: string) {
+  const before = writesSent().length;
+  type(r, value);
+  await advance(850);
+  await waitFor(() => expect(writesSent().length).toBe(before + 1));
+  await act(async () => {});
+  return performance.now();
+}
+const SAVED = "تم الحفظ", RETRYING = "تتم إعادة المحاولة", ERROR = "تعذر حفظ التغييرات";
+
+beforeEach(() => {
+  (window as unknown as { scrollTo: () => void }).scrollTo = () => {};
+  setNavigatorOnline(true);
+  installFetch();
+  onLogout.mockReset();
+  vi.spyOn(Math, "random").mockReturnValue(0.5);   // no jitter: the retries come exactly 2 s, 5 s, 10 s and 20 s after each failure
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  localStorage.clear();
+  useClock();
+});
+afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); setNavigatorOnline(true); localStorage.clear(); });
+
+describe("B2 — the schedule: about 2 s, 5 s, 10 s, 20 s, then the error and its button", () => {
+  for (const mode of MODES) {
+    it(mode + ": 503 (busy) once: the retry comes 2 s later, not sooner; «تم الحفظ» only after the server confirmed it", async () => {
+      server = stateFor(mode);
+      const r = await ready(mode);
+      const page = watchPage(r);
+      writes.push(503);
+      await typeAndSend(r, "مشغول");
+      const failedAt = writesSent()[0].at;
+      expect(kinds()).toEqual(["get", "save-503"]);
+      await waitFor(() => expect(saveLabel(r)).toContain(RETRYING));
+      await advance(1850);
+      expect(writesSent().length).toBe(1);                                // nothing sooner than the back-off
+      expect(page.showed(SAVED)).toBe(false);
+      await advance(300);
+      await waitFor(() => expect(saveLabel(r)).toContain(SAVED));
+      const retry = writesSent()[1];
+      expect(retry.kind).toBe("save");
+      expect(retry.at - failedAt).toBeGreaterThanOrEqual(1990);
+      expect(retry.at - failedAt).toBeLessThan(2400);
+      expect(retry.value).toBe("مشغول");
+      expect((server.draftAnswers as Record<string, { value: string }>).q1.value).toBe("مشغول");
+      page.stop();
+    });
+  }
+
+  for (const mode of MODES) {
+    it(mode + ": a repeated outage (5xx four times): retried after 2, 5, 10 and 20 s without a click, then saved; never the error meanwhile", async () => {
+      server = stateFor(mode);
+      const r = await ready(mode);
+      const page = watchPage(r);
+      writes.push(500, 503, "fail", 500);
+      await typeAndSend(r, "صامد");
+      const gaps: number[] = [];
+      for (const ms of [2000, 5000, 10000, 20000]) {
+        const n = writesSent().length, last = writesSent()[n - 1].at;
+        expect(saveLabel(r)).toContain(RETRYING);
+        expect(retryButton(r)).not.toBeNull();                          // the manual retry is offered while it waits
+        await advanceTo(last + ms - 150);
+        expect(writesSent().length).toBe(n);
+        await advanceTo(last + ms + 150);
+        await waitFor(() => expect(writesSent().length).toBe(n + 1));
+        gaps.push(Math.round((writesSent()[n].at - last) / 100) * 100);
+        await act(async () => {});
+      }
+      expect(gaps).toEqual([2000, 5000, 10000, 20000]);
+      await waitFor(() => expect(saveLabel(r)).toContain(SAVED));
+      expect(page.showed(ERROR)).toBe(false);
+      expect(writesSent().map(w => w.kind)).toEqual(["save-500", "save-503", "save-fail", "save-500", "save"]);
+      expect(writesSent().every(w => w.value === "صامد")).toBe(true);
+      expect(retryButton(r)).toBeNull();
+      page.stop();
+    });
+  }
+
+  it("five failures: the error, «إعادة محاولة الحفظ» and the last confirmed time; nothing more is sent until the student acts (no storm)", async () => {
+    server = stateFor("untimed");
+    const r = await ready("untimed");
+    await typeAndSend(r, "أول");
+    await waitFor(() => expect(saveLabel(r)).toContain(SAVED));
+    writes.push(500, 500, 500, 500, 500);
+    await typeAndSend(r, "ثانٍ");
+    for (const ms of [2000, 5000, 10000, 20000]) await advance(ms + 100);
+    await waitFor(() => expect(saveLabel(r)).toContain(ERROR));
+    expect(writesSent().length).toBe(6);
+    expect(retryButton(r)).not.toBeNull();
+    expect(saveCard(r)).toContain("آخر حفظ مؤكّد");
+    await advance(120000);                                               // two minutes: no automatic request
+    expect(writesSent().length).toBe(6);
+    expect(reqs.filter(x => x.kind === "get").length).toBe(1);
+    fireEvent.click(retryButton(r)!);                                    // the check, then one save of the latest answer
+    await waitFor(() => expect(saveLabel(r)).toContain(SAVED));
+    expect(kinds().slice(-2)).toEqual(["get", "save"]);
+    expect(writesSent().at(-1)!.value).toBe("ثانٍ");
+  });
+});
+
+describe("B2 — what the student sees while it retries", () => {
+  it("the last time the server confirmed is shown while a failed save waits for its retry, and replaced when it is confirmed", async () => {
+    server = stateFor("untimed");
+    const r = await ready("untimed");
+    await typeAndSend(r, "محفوظة");
+    await waitFor(() => expect(saveLabel(r)).toContain(SAVED));
+    const confirmedTime = saveLabel(r).split("آخر حفظ: ")[1];
+    expect(confirmedTime).toMatch(/^\d\d:\d\d:\d\d$/);
+    writes.push(503);
+    await typeAndSend(r, "جديدة");
+    await waitFor(() => expect(saveLabel(r)).toContain(RETRYING));
+    expect(saveCard(r)).toContain("آخر حفظ مؤكّد: " + confirmedTime);
+    expect(r.container.querySelector("header.iex-topbar [data-testid='topbar-save']")?.textContent).toContain(RETRYING);   // in the sticky bar too
+    await advance(2100);
+    await waitFor(() => expect(saveLabel(r)).toContain(SAVED));
+    expect(saveCard(r)).not.toContain("آخر حفظ مؤكّد");
+    expect(saveLabel(r)).not.toContain(confirmedTime);
+  });
+
+  it("the reconnect check's own short retries (B1) keep their behaviour: no button until they are exhausted", async () => {
+    server = stateFor("legacy");
+    const r = await ready("legacy");
+    goOffline();
+    type(r, "دون اتصال");
+    await advance(900);
+    reads.push("fail", "fail");
+    goOnline();
+    await waitFor(() => expect(saveLabel(r)).toContain(RETRYING));
+    expect(retryButton(r)).toBeNull();
+    await advance(1100);
+    expect(retryButton(r)).toBeNull();
+    await advance(2100);
+    await waitFor(() => expect(saveLabel(r)).toContain(SAVED));
+    expect(writesSent().map(w => w.kind)).toEqual(["save"]);
+  });
+});
+
+describe("B2 — «إعادة محاولة الحفظ» replaces the pending automatic retry", () => {
+  for (const mode of MODES) {
+    it(mode + ": pressed while a failed save waits: one check, one save of the latest answer at once; the pending retry never fires", async () => {
+      server = stateFor(mode);
+      const r = await ready(mode);
+      writes.push(503, 503);
+      await typeAndSend(r, "يدوي");
+      await advance(2100);                                               // the first retry fails too; the next waits 5 s
+      await waitFor(() => expect(writesSent().length).toBe(2));
+      await act(async () => {});
+      expect(retryButton(r)).not.toBeNull();
+      const pressedAt = performance.now();
+      fireEvent.click(retryButton(r)!);
+      await waitFor(() => expect(saveLabel(r)).toContain(SAVED));
+      expect(kinds(pressedAt)).toEqual(["get", "save"]);
+      expect(writesSent().at(-1)!.at - pressedAt).toBeLessThan(500);
+      await advance(60000);                                              // the cancelled automatic retry (due at 5 s) never runs
+      expect(kinds(pressedAt)).toEqual(["get", "save"]);
+      expect(writesSent().length).toBe(3);
+    });
+  }
+
+  it("pressed twice quickly: still one check and one save", async () => {
+    server = stateFor("legacy");
+    const r = await ready("legacy");
+    writes.push(503);
+    await typeAndSend(r, "مرتين");
+    await waitFor(() => expect(retryButton(r)).not.toBeNull());
+    const pressedAt = performance.now(), held = deferred();
+    reads.push(held);
+    fireEvent.click(retryButton(r)!);
+    const again = retryButton(r);
+    if (again) fireEvent.click(again);
+    held.resolve(response(200, { ok: true, state: server }));
+    await waitFor(() => expect(saveLabel(r)).toContain(SAVED));
+    await advance(30000);
+    expect(writesSent().filter(w => w.at >= pressedAt).length).toBe(1);
+  });
+});
+
+describe("B2 — no retry storm, never an older answer over a newer one", () => {
+  for (const mode of MODES) {
+    it(mode + ": typing every second during a 40 s outage sends one write per back-off step, each with the newest answer; the newest is saved", async () => {
+      server = stateFor(mode);
+      const r = await ready(mode);
+      const page = watchPage(r);
+      writes.push(503, 503, 503, 503);                                   // the server is back for the fifth try (~38 s)
+      const start = performance.now();
+      for (let i = 1; i <= 40; i++) { type(r, "نص " + i); await advance(1000); }
+      await advance(25000);
+      await waitFor(() => expect(saveLabel(r)).toContain(SAVED));
+      const sent = writesSent();
+      // Each edit's debounce fires (a second apart), but every write waits for the back-off of the last failure: ~0.8, 2.8, 7.8,
+      // 17.8 and 37.8 s, then the last edits once the server is back — not ~40 writes.
+      expect(sent.slice(0, 5).map(w => w.kind)).toEqual(["save-503", "save-503", "save-503", "save-503", "save"]);
+      expect(sent.length).toBeLessThanOrEqual(7);
+      const n = (w: Req) => Number(String(w.value).split(" ")[1]);
+      for (let i = 1; i < sent.length; i++) expect(n(sent[i])).toBeGreaterThanOrEqual(n(sent[i - 1]));   // never an older answer after a newer one
+      expect(sent.at(-1)!.value).toBe("نص 40");
+      expect((server.draftAnswers as Record<string, { value: string }>).q1.value).toBe("نص 40");
+      expect(sent[0].at - start).toBeGreaterThan(0);
+      expect(page.showed(ERROR)).toBe(false);
+      page.stop();
+    });
+  }
+
+  for (const mode of MODES) {
+    it(mode + ": edits while a failed save waits for its retry: sent once, at the retry time (not sooner), the newest only", async () => {
+      server = stateFor(mode);
+      const r = await ready(mode);
+      writes.push(503);
+      await typeAndSend(r, "قديم");
+      const failedAt = writesSent()[0].at;
+      await advance(300);
+      type(r, "أحدث");                                                   // its debounce (800 ms) ends long before the 2 s retry
+      await advance(1000);
+      expect(writesSent().length).toBe(1);                              // waits for the back-off
+      await advance(900);
+      await waitFor(() => expect(saveLabel(r)).toContain(SAVED));
+      expect(writesSent().map(w => [w.kind, w.value])).toEqual([["save-503", "قديم"], ["save", "أحدث"]]);
+      expect(writesSent()[1].at - failedAt).toBeGreaterThanOrEqual(1990);
+      await advance(30000);
+      expect(writesSent().length).toBe(2);
+    });
+  }
+
+  it("an edit while the write is in flight and that write fails: the newer answer is the one retried; the older one is never sent again", async () => {
+    server = stateFor("untimed");
+    const r = await ready("untimed");
+    const held = deferred();
+    writes.push(held);
+    await typeAndSend(r, "أولى");
+    type(r, "ثانية");
+    await advance(900);                                                  // the second edit's save queues behind the held write
+    held.reject(outage());
+    await advance(2100);
+    await waitFor(() => expect(saveLabel(r)).toContain(SAVED));
+    expect(writesSent().map(w => [w.kind, w.value])).toEqual([["save-held", "أولى"], ["save", "ثانية"]]);
+    expect(area(r).value).toBe("ثانية");
+  });
+});
+
+describe("B2 — a lost response (the write reached the server, the answer did not reach the page)", () => {
+  for (const mode of MODES) {
+    it(mode + ": the retry is refused as stale, merged and saved once more; the server holds the newest answer; «تم الحفظ» only after a confirmed write", async () => {
+      server = stateFor(mode);
+      const r = await ready(mode);
+      const page = watchPage(r);
+      writes.push("lost");
+      await typeAndSend(r, "وصلت");
+      expect((server.draftAnswers as Record<string, { value: string }>).q1.value).toBe("وصلت");   // applied on the server…
+      expect(saveLabel(r)).not.toContain(SAVED);                        // …but the page was never told
+      expect(page.showed(SAVED)).toBe(false);
+      await advance(2100);
+      await waitFor(() => expect(saveLabel(r)).toContain(SAVED));
+      expect(writesSent().map(w => w.kind)).toEqual(["save-lost", "save-stale", "save"]);
+      expect(writesSent().every(w => w.value === "وصلت")).toBe(true);
+      expect((server.draftAnswers as Record<string, { value: string }>).q1.value).toBe("وصلت");
+      expect(area(r).value).toBe("وصلت");
+      page.stop();
+    });
+  }
+});
+
+describe("B2 — another tab, a refresh, another account", () => {
+  it("two tabs of the same attempt: tab A's save fails and waits while tab B saves another answer; A's retry merges, the server holds both", async () => {
+    server = stateFor("untimed");
+    const a = await ready("untimed", { two: true });
+    const b = mount("untimed", { two: true });
+    await b.findAllByPlaceholderText("اكتب إجابتك هنا...");
+    await waitFor(() => expect(reqs.filter(x => x.kind === "get").length).toBe(2));
+    writes.push(503);
+    await typeAndSend(a, "من أ");                                        // q1 in tab A: refused 503, waits for its retry
+    fireEvent.click(within(b.container).getByRole("button", { name: "التالي" }));
+    await within(b.container).findByText("السؤال الثاني");
+    type(b, "من ب");                                                     // q2 in tab B: saved at once
+    await advance(900);
+    await waitFor(() => expect(writesSent().at(-1)!.kind).toBe("save"));
+    await advance(1300);                                                 // A's retry: refused as stale, merged, saved
+    await waitFor(() => expect(saveLabel(a)).toContain(SAVED));
+    expect(writesSent().map(w => w.kind)).toEqual(["save-503", "save", "save-stale", "save"]);
+    expect(valuesOf(server.draftAnswers)).toEqual({ q1: "من أ", q2: "من ب" });
+  });
+
+  it("a refresh while a retry waits: the closed page sends nothing more; the reopened one restores the unsent answer and saves it once", async () => {
+    const token = btoa(JSON.stringify({ ver: 2, role: "student", sub: "student-a", sv: 1 })).replace(/=+$/, "") + ".sig";
+    server = stateFor("untimed");
+    const r = await ready("untimed", { token });
+    writes.push(503);
+    await typeAndSend(r, "قبل التحديث");
+    r.unmount();                                                         // the page goes away with its pending retry
+    const closedAt = performance.now();
+    await advance(40000);
+    expect(writesSent().filter(w => w.at >= closedAt)).toEqual([]);
+    const again = mount("untimed", { token });
+    await again.findByPlaceholderText("اكتب إجابتك هنا...");
+    await advance(1000);
+    await waitFor(() => expect(saveLabel(again)).toContain(SAVED));
+    expect(area(again).value).toBe("قبل التحديث");
+    expect(writesSent().filter(w => w.at >= closedAt).map(w => [w.kind, w.value])).toEqual([["save", "قبل التحديث"]]);
+  });
+
+  it("another account: student A signs out while a retry waits; nothing is sent with A's session afterwards, and B's page shows nothing of A's", async () => {
+    const tokenOf = (sub: string) => btoa(JSON.stringify({ ver: 2, role: "student", sub, sv: 1 })).replace(/=+$/, "") + ".sig";
+    server = stateFor("untimed");
+    const a = await ready("untimed", { token: tokenOf("student-a") });
+    writes.push(503);
+    await typeAndSend(a, "إجابة أ");
+    a.unmount();                                                         // «تسجيل الخروج»: the portal closes the exam page
+    const outAt = performance.now();
+    server = stateFor("untimed");                                        // B's own (empty) attempt
+    const b = mount("untimed", { token: tokenOf("student-b") });
+    await b.findByPlaceholderText("اكتب إجابتك هنا...");
+    await advance(40000);
+    expect(reqs.filter(x => x.at >= outAt && x.token === tokenOf("student-a"))).toEqual([]);
+    expect(area(b).value).toBe("");
+    expect(writesSent().filter(w => w.at >= outAt)).toEqual([]);
+  });
+
+  it("the session ended (401) during the retries: signed out once, nothing more is retried", async () => {
+    server = stateFor("untimed");
+    const r = await ready("untimed");
+    writes.push(503, 401);
+    await typeAndSend(r, "انتهت");
+    await advance(2100);
+    await waitFor(() => expect(onLogout).toHaveBeenCalledTimes(1));
+    await advance(60000);
+    expect(writesSent().map(w => w.kind)).toEqual(["save-503", "save-401"]);
+    expect(onLogout).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("B2 — a submit while a retry waits", () => {
+  for (const mode of MODES) {
+    it(mode + ": the submit saves the latest answer at once (not after the back-off), once, then submits; no automatic retry afterwards", async () => {
+      server = stateFor(mode);
+      const r = await ready(mode);
+      writes.push(503, 503, 503);
+      await typeAndSend(r, "للتسليم");
+      await advance(2100);
+      await advance(5100);
+      await waitFor(() => expect(writesSent().length).toBe(3));          // the next retry would come 10 s later
+      await act(async () => {});
+      fireEvent.click(await r.findByRole("button", { name: "مراجعة الإجابات" }));
+      fireEvent.click(await r.findByRole("button", { name: "تسليم الامتحان" }));
+      const confirmedAt = performance.now();
+      fireEvent.click(await r.findByRole("button", { name: "تسليم الآن" }));
+      await waitFor(() => expect(reqs.some(x => x.kind === "submit")).toBe(true));
+      const after = reqs.filter(x => x.at >= confirmedAt);
+      expect(after.map(x => x.kind)).toEqual(["save", "submit"]);
+      expect(after[1].at - confirmedAt).toBeLessThan(1000);
+      expect(valuesOf(submitted)).toEqual({ q1: "للتسليم" });
+      await advance(60000);
+      expect(writesSent().length).toBe(4);
+    });
+  }
+});
+
+describe("B2 — the attempt's end", () => {
+  it("timed: a retry that would come after the end is moved to 1 s before it; the server is back by then: the answer is saved and graded", async () => {
+    server = stateFor("timed", 30000);                                   // the attempt ends 30 s from now
+    const r = await ready("timed");
+    writes.push(503, 503, 503, 503);                                     // the server fails until ~25 s
+    const firstAt = await typeAndSend(r, "قبل النهاية");                 // ~0.9 s
+    await advance(2100); await advance(5100); await advance(10100);       // retries at ~3 s, ~8 s, ~18 s fail
+    await waitFor(() => expect(writesSent().length).toBe(4));
+    await act(async () => {});
+    const end = reqs[0].at + 30000;                                      // the end on the page's server-anchored clock (first read)
+    await advanceTo(end - 1000 - 300);                                   // up to just before the moved retry (20 s after ~18 s would be ~38 s)
+    expect(writesSent().length).toBe(4);
+    await advanceTo(end - 1000 + 300);
+    await waitFor(() => expect(writesSent().length).toBe(5));
+    expect(writesSent()[4].kind).toBe("save");
+    expect(end - writesSent()[4].at).toBeGreaterThan(500);               // sent before the end
+    await advance(5000);
+    await waitFor(() => expect(reqs.some(x => x.kind === "finalize")).toBe(true));
+    expect(valuesOf(finalized)).toEqual({ q1: "قبل النهاية" });
+    expect(firstAt).toBeGreaterThan(t0);
+  });
+
+  it("timed: the retries are exhausted near the end; an answer typed when the server is back is still sent before the end and graded", async () => {
+    server = stateFor("timed", 45000);                                   // the attempt ends 45 s from now
+    const r = await ready("timed");
+    const end = reqs[0].at + 45000;
+    writes.push(503, 503, 503, 503, 503);                                // tries at ~0.8, 2.8, 7.8, 17.8 and 37.8 s all fail
+    await typeAndSend(r, "أولى");
+    for (let i = 0; i < 8 && writesSent().length < 5; i++) await advance(5000);
+    await waitFor(() => expect(writesSent().length).toBe(5));
+    await waitFor(() => expect(saveLabel(r)).toContain(ERROR));
+    await advanceTo(end - 5000);                                         // the server is back; the student types once more
+    type(r, "الأخيرة");
+    await advanceTo(end - 1000 + 200);                                   // the gap after the error (20 s) is cut to 1 s before the end
+    await waitFor(() => expect(writesSent().length).toBe(6));
+    expect(writesSent()[5]).toMatchObject({ kind: "save", value: "الأخيرة" });
+    expect(end - writesSent()[5].at).toBeGreaterThan(500);
+    await advance(3000);
+    await waitFor(() => expect(reqs.some(x => x.kind === "finalize")).toBe(true));
+    expect(valuesOf(finalized)).toEqual({ q1: "الأخيرة" });
+  });
+
+  it("timed: the server keeps failing; no write is sent after the end, and the time-up finalize is not held back by a pending retry", async () => {
+    server = stateFor("timed", 6000);                                    // the attempt ends 6 s from now
+    const r = await ready("timed");
+    for (let i = 0; i < 8; i++) writes.push(500);
+    await typeAndSend(r, "متأخر");
+    await advance(8000);
+    await waitFor(() => expect(reqs.some(x => x.kind === "finalize")).toBe(true));
+    const finalizeAt = reqs.find(x => x.kind === "finalize")!.at;
+    expect(writesSent().filter(w => w.at >= t0 + 6000)).toEqual([]);     // nothing after the end
+    expect(finalizeAt - (t0 + 6000)).toBeLessThan(1200);                 // the finalize starts at the end (the countdown tick)
+    expect(reqs.slice(reqs.findIndex(x => x.kind === "finalize")).filter(x => x.kind.startsWith("save"))).toEqual([]);
+    await advance(60000);
+    expect(writesSent().filter(w => w.at >= t0 + 6000)).toEqual([]);
+    void r;
+  });
+});
+
+describe("B2 — 409 conflicts during the retries", () => {
+  for (const mode of MODES) {
+    it(mode + ": another device saved meanwhile (DRAFT_STALE): the retry is merged and saved at once; the back-off restarts", async () => {
+      server = stateFor(mode, 3600000);
+      const r = await ready(mode, { two: true });
+      writes.push(503);
+      await typeAndSend(r, "هنا");
+      server = { ...server, draftAnswers: { q2: { kind: "text", value: "هناك" } }, draftRevision: Number(server.draftRevision) + 1 };   // another device
+      await advance(2100);
+      await waitFor(() => expect(saveLabel(r)).toContain(SAVED));
+      expect(writesSent().map(w => w.kind)).toEqual(["save-503", "save-stale", "save"]);
+      expect(writesSent()[2].at - writesSent()[1].at).toBeLessThan(500);   // merged and sent at once, not after another back-off
+      expect(valuesOf(server.draftAnswers)).toEqual({ q1: "هنا", q2: "هناك" });
+    });
+  }
+
+  for (const mode of ["untimed", "timed"] as Mode[]) {
+    it(mode + ": the attempt changed meanwhile (409): no blind retry; the page reconciles and nothing is written into the new attempt", async () => {
+      server = stateFor(mode);
+      const r = await ready(mode);
+      writes.push(503, 409);
+      await typeAndSend(r, "قديمة");
+      server = { ...stateFor(mode), activeAttempt: { attemptNumber: 2, startedAt: "2026-01-01T10:29:00.000Z", endsAt: (stateFor(mode).activeAttempt as { endsAt: string }).endsAt, status: "started", attemptEpoch: 1 }, attemptsUsed: 1, draftAnswers: { q1: { kind: "text", value: "الجديدة" } }, draftRevision: 7 };
+      await advance(2100);
+      await waitFor(() => expect(area(r).value).toBe("الجديدة"));
+      await advance(60000);
+      expect(writesSent().map(w => w.kind)).toEqual(["save-503", "save-409"]);
+      expect(valuesOf(server.draftAnswers)).toEqual({ q1: "الجديدة" });
+    });
+  }
+});
+
+describe("B2 — the connection drops during the back-off", () => {
+  it("offline while a retry waits: nothing is sent offline; on reconnect the check runs and the answer is saved at once (the old back-off does not delay it)", async () => {
+    server = stateFor("untimed");
+    const r = await ready("untimed");
+    writes.push(503, 503);
+    await typeAndSend(r, "انقطاع");
+    await advance(2100);                                                 // the second try fails; the next would come 5 s later
+    await waitFor(() => expect(writesSent().length).toBe(2));
+    await act(async () => { goOffline(); });
+    await advance(60000);
+    expect(writesSent().length).toBe(2);
+    const backAt = performance.now();
+    await act(async () => { goOnline(); });
+    await waitFor(() => expect(saveLabel(r)).toContain(SAVED));
+    expect(kinds(backAt)).toEqual(["get", "save"]);
+    expect(writesSent().at(-1)!.at - backAt).toBeLessThan(500);
+  });
+
+  it("a slow reconnect (the check answers after 3 s): nothing is written before it answers, then once", async () => {
+    server = stateFor("timed");
+    const r = await ready("timed");
+    writes.push("fail");
+    await typeAndSend(r, "بطيء");
+    await act(async () => { goOffline(); });
+    const held = deferred();
+    reads.push(held);
+    const backAt = performance.now();
+    await act(async () => { goOnline(); });
+    await advance(3000);
+    expect(writesSent().filter(w => w.at >= backAt)).toEqual([]);
+    held.resolve(response(200, { ok: true, state: server }));
+    await waitFor(() => expect(saveLabel(r)).toContain(SAVED));
+    expect(writesSent().filter(w => w.at >= backAt).map(w => w.kind)).toEqual(["save"]);
+  });
+});

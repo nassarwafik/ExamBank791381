@@ -57,6 +57,7 @@ import {timerAnnouncement,timerNoticeKey,readTimerNotices,writeTimerNotices,save
 import {createExamAnnouncer} from "./student/exam/examAnnouncer";
 import {installKeyboardReveal,revealDelta} from "./student/exam/keyboardReveal";
 import {mergeStaleDraft} from "./student/exam/draftMerge";
+import {saveRetryDelay,exhaustedSaveGap} from "./student/exam/saveRetry";   // B2 — automatic retry of a failed save
 import ResultBreakdown,{type QuestionBreakdown} from "./student/exam/ResultBreakdown";
 import {LateWindowNotice,LateResultNote,type LateWindow} from "./student/exam/LateNotice";   // D5 (item 10)
 import {studentIdFromToken,readJournal,writeJournal,clearJournal,pruneExpiredJournals,type AnswerJournal} from "./student/exam/answerJournal";
@@ -265,6 +266,26 @@ export default function StudentExamPage({token,assignment,studentName,className,
   if(j.assignment?.requiresStart||!j.assignment?.exam||(!j.assignment.exam.questions&&!j.assignment.exam.sections))throw new ApiError(409,"تعذر تحميل الأسئلة بعد بدء المحاولة. حاول مرة أخرى.");
   return j.assignment.exam;
  }
+ // B2 — automatic retry of a failed save (student/exam/saveRetry.ts; docs/enterprise-exam-save-auto-retry-b2.md). A transient failure
+ // (the network while the browser still says online, or a 5xx such as 503 "busy") is retried after about 2 s, 5 s, 10 s and 20 s
+ // (±20 %), never later than 1 s before the attempt's end. The back-off belongs to the SAVE CONTEXT, not to one write: `saveGate` is
+ // the earliest time the next write of this context may be sent, so a newer edit typed during an outage waits for it too (one
+ // request per back-off step, never one per edit). `saveFailures` counts the transient failures since the last answer from the
+ // server. Both restart on a confirmed save or any other answer of the server, a reconnect, a manual retry, a submit / pause / strict
+ // exit, and a new save context (applyServerAttemptState).
+ // Every pending automatic retry (this back-off and the reconnect check's, below) is a cancellable wait. Cancelling it ends the
+ // write or check that was waiting WITHOUT sending anything: «إعادة محاولة الحفظ», a submit, a pause, a strict exit, the time-up
+ // finalize, going offline, a new save context and closing the page each cancel it, so an automatic retry never runs beside (or
+ // after) the action that replaced it.
+ const retryWaits=useRef(new Set<(go:boolean)=>void>()),saveFailures=useRef(0),saveGate=useRef(0);
+ const retryWait=useCallback((ms:number)=>new Promise<boolean>(resolve=>{
+  if(!mountedRef.current){resolve(false);return}   // the page closed: no new wait, no write after it
+  const done=(go:boolean)=>{window.clearTimeout(t);retryWaits.current.delete(done);resolve(go)};
+  const t=window.setTimeout(()=>done(true),ms);retryWaits.current.add(done);
+ }),[]);
+ const resetSaveBackoff=useCallback(()=>{saveFailures.current=0;saveGate.current=0;for(const done of [...retryWaits.current])done(false)},[]);
+ // The attempt's time left on the server-anchored clock (anchorClock), or null when the attempt has no end (legacy untimed).
+ const attemptRemainingMs=():number|null=>stateRef.current?.effectiveAttemptEndsAt&&effEndMs.current?effEndMs.current-(serverAnchorMs.current+(monotonicMs()-perfAnchor.current)):null;
  async function saveDraftSnapshot(snapshot:Answers,myRevision:number,attemptCtx:AttemptCtx,epoch:number){
   // B1 — duplicate-send guard: the server already confirmed this revision (or a newer one) of this context and the report the page
   // holds, so the same answers are never sent twice (a reconnect recovery and an edit's debounce queued for the same revision).
@@ -279,10 +300,20 @@ export default function StudentExamPage({token,assignment,studentName,className,
   // write that would land on a DIFFERENT (newer) attempt (stale-attempt guard).
   const identity=attemptCtx?{expectedAttemptNumber:attemptCtx.attemptNumber,expectedStartedAt:attemptCtx.startedAt,...(typeof attemptCtx.attemptEpoch==="number"?{expectedAttemptEpoch:attemptCtx.attemptEpoch}:{})}:{};
   try{
-   for(let attempt=0;attempt<=3;attempt++){
+   for(;;){
+    // B2 — the back-off of this save context: wait until the time the last failure set. «تتم إعادة المحاولة» meanwhile.
+    const wait=saveGate.current-monotonicMs();
+    if(wait>0){
+     if(mountedRef.current){setSaving(false);setRetrying(true)}
+     if(!(await retryWait(wait)))return;   // cancelled: the action that cancelled it decides (nothing is sent from here)
+    }
     if(myRevision<latestTargetRevision.current)return;
     if(epoch!==saveEpoch.current)return; // authoritative hydration replaced the context → drop silently
     if(!onlineRef.current){if(mountedRef.current){setSaving(false);setRetrying(false)}return}
+    // B2 — never a write once the time-up finalize runs or the attempt's end has passed: the finalize grades the server's draft.
+    if(finalizingRef.current)return;
+    const remaining=attemptRemainingMs();
+    if(remaining!==null&&remaining<=0)return;
     // (No second duplicate-send check here: every write runs through the serial saveQueue, so nothing else can confirm this revision
     // during this write's back-off — submit queues behind it, and the paths that reset the counters bump the epoch, checked above.)
     if(mountedRef.current){setSaving(true);setRetrying(false)} // B1: SAVING = a request is actually in flight
@@ -293,6 +324,7 @@ export default function StudentExamPage({token,assignment,studentName,className,
      // attempt / this one closed), this 200 belongs to the OLD attempt — never advance savedRevision or claim
      // a saved time for the new context. The server-side guard already refused any real cross-attempt write.
      if(epoch!==saveEpoch.current)return;
+     saveFailures.current=0;saveGate.current=0;   // B2: the server answered — the back-off restarts
      savedRevision.current=Math.max(savedRevision.current,myRevision);failureSyncRef.current=sentKey;
      if(resp&&typeof resp.draftRevision==="number"){draftRevisionRef.current=resp.draftRevision;draftBaseRef.current=snapshot}   // QA-8: the new base
      syncJournal(revision.current>savedRevision.current);   // D1: nothing unsent → removed; newer edits → rebased on the confirmed draft
@@ -300,10 +332,19 @@ export default function StudentExamPage({token,assignment,studentName,className,
      if(mountedRef.current){if(resp&&resp.savedAt)setLastSavedAt(String(resp.savedAt));setSaveFailed(false);setSaveError(false);setRetrying(false);setError("");setDirty(revision.current>savedRevision.current)}
      return;
     }catch(e){
-     if(myRevision<latestTargetRevision.current)return;
      // STALE-ERROR GUARD: a failure of a superseded context must not reconcile, show an error/tracking code,
-     // or retry for the new attempt.
+     // or retry for the new attempt (nor touch its back-off).
      if(epoch!==saveEpoch.current)return;
+     // B2 — a transient failure (no answer from the server, or a 5xx) moves the back-off of this context forward, even when a newer
+     // edit has superseded this write: that edit's save waits for it too. Any other answer of the server restarts the back-off.
+     const transient=!(e instanceof ApiError)||e.status>=500;
+     let next:number|null=null;
+     if(transient&&onlineRef.current){
+      const remaining=attemptRemainingMs();
+      next=saveRetryDelay(saveFailures.current,Math.random(),remaining);saveFailures.current+=1;
+      saveGate.current=monotonicMs()+(next??exhaustedSaveGap(Math.random(),remaining));
+     }else if(!transient){saveFailures.current=0;saveGate.current=0}
+     if(myRevision<latestTargetRevision.current)return;
      // A 409 (start-gated expiry, a stale autosave after another tab finalized/started a new attempt, or a
      // stale-attempt guard rejection) is NEVER blindly retried: reconcile against AUTHORITATIVE server state.
      if(e instanceof ApiError&&e.status===409){
@@ -318,16 +359,14 @@ export default function StudentExamPage({token,assignment,studentName,className,
      // A network TypeError while the browser has since gone offline → pause here; the reconnect flow resyncs
      // then re-saves the LATEST snapshot. No endless retry storm while offline (#9).
      if(!onlineRef.current){if(mountedRef.current){setSaving(false);setRetrying(false)}return}
-     const retryable=!(e instanceof ApiError)||e.status>=500;
-     if(!retryable||attempt===3){
+     // Not transient, or no automatic retry left (the four retries were used, or the attempt's end is too close): the error and
+     // «إعادة محاولة الحفظ». A later edit or the button saves again; nothing more is scheduled from here.
+     if(!transient||next===null){
       if(mountedRef.current){setError(errText(e,"تعذر الحفظ التلقائي."));setSaveFailed(true);setSaveError(true);setSaving(false);setRetrying(false)}
       return;
      }
-     // B1: during backoff we are NOT in flight → RETRYING (never masked by SAVING).
+     // B1: during backoff we are NOT in flight → RETRYING (never masked by SAVING). The wait itself is at the top of the loop.
      if(mountedRef.current){setSaving(false);setRetrying(true)}
-     await new Promise(resolve=>window.setTimeout(resolve,[1000,2000,4000][attempt]));
-     if(epoch!==saveEpoch.current)return; // context replaced during backoff → abandon silently
-     if(!onlineRef.current){if(mountedRef.current){setSaving(false);setRetrying(false)}return} // went offline mid-backoff
     }
    }
   }finally{
@@ -336,7 +375,7 @@ export default function StudentExamPage({token,assignment,studentName,className,
    if(mountedRef.current&&epoch===saveEpoch.current){setSaving(false);setRetrying(false)}
   }
  }
- useEffect(()=>{mountedRef.current=true;pruneExpiredJournals();return()=>{mountedRef.current=false}},[]);
+ useEffect(()=>{mountedRef.current=true;pruneExpiredJournals();const waits=retryWaits.current;return()=>{mountedRef.current=false;for(const done of [...waits])done(false)}},[]);   // B2: closing the page ends every pending retry
  // D1 — the initial load found a device copy of unsent answers for THIS live writable attempt (the caller checked the identity /
  // legacy generation against authoritative state). Merge it per question onto the server draft exactly like a stale-draft merge
  // (questions changed on this device since the copy's base win; everything else is the server's), show it, and queue ONE ordinary
@@ -413,7 +452,7 @@ export default function StudentExamPage({token,assignment,studentName,className,
   const draft=st.draftAnswers||{};
   // Bump the save epoch FIRST: any in-flight save (and its pending retry/error/reconcile) is now stale and
   // will be dropped silently, and cancel any queued autosave debounce so an obsolete snapshot is not even sent.
-  saveEpoch.current+=1;
+  saveEpoch.current+=1;resetSaveBackoff();   // B2: a pending automatic retry belongs to the replaced context — it ends without a write
   if(timer.current){window.clearTimeout(timer.current);timer.current=null}
   stateRef.current=st;setState(st);
   answersRef.current=draft;hydrationRef.current=draft;setAnswers(draft);
@@ -422,7 +461,7 @@ export default function StudentExamPage({token,assignment,studentName,className,
   dirtyAttemptRef.current=attemptId(st);dirtyGenerationRef.current=Number(st.attemptsUsed||0);
   setLastSavedAt(String(st.draftSavedAt||""));setSaveError(false);setRetrying(false);setSaving(false);setDirty(false);
   clearJournal(journalKeyRef.current.studentId,journalKeyRef.current.assignmentId);   // D1: the server draft replaces the local answers (an unsent copy is restored only on the initial load, read before this)
- },[]);
+ },[resetSaveBackoff]);
  // For an authoritative resync/reconcile that returns a LIVE active attempt, decide clean-vs-dirty. The SERVER
  // wins whenever this tab has no unsaved work: a DIFFERENT attempt, OR the SAME attempt while this tab is clean
  // (revision<=savedRevision) — another tab saved a newer draft, so adopt it via applyServerAttemptState (fresh
@@ -487,7 +526,7 @@ export default function StudentExamPage({token,assignment,studentName,className,
     if(!mayRetry())return;
     if(attempt>=RECOVER_RETRY_MS.length){setSaveError(true);return}
     setCheckRetrying(true);
-    await new Promise(r=>window.setTimeout(r,RECOVER_RETRY_MS[attempt]));
+    if(!(await retryWait(RECOVER_RETRY_MS[attempt])))return;   // B2: a cancelled wait (manual retry, offline, time up, page closed) ends it
     if(!mayRetry())return;
    }
   }finally{
@@ -507,19 +546,21 @@ export default function StudentExamPage({token,assignment,studentName,className,
    const myRevision=revision.current,snapshot=answersRef.current,ctx=attemptId(st),epoch=saveEpoch.current;
    saveQueue.current=saveQueue.current.catch(()=>{}).then(()=>saveDraftSnapshot(snapshot,myRevision,ctx,epoch));
   }
- },[readAndAdopt]);
+ },[readAndAdopt,retryWait]);
  useEffect(()=>{
   // Update the ref synchronously (event handlers/submit read it immediately, before the state re-render commits).
   // B1 — an autosave debounce scheduled while offline is cancelled on reconnect: the recovery above saves the LATEST answers once the
   // server confirmed the attempt, so the snapshot composed offline is never written unchecked (nor a second time).
-  const handleOnline=()=>{if(!onlineRef.current&&timer.current){window.clearTimeout(timer.current);timer.current=null}onlineRef.current=true;finalizeRetryAt.current=0;finalizeFailures.current=0;if(mountedRef.current)setOnline(true);void recoverAndSave()};
-  const handleOffline=()=>{onlineRef.current=false;if(mountedRef.current)setOnline(false)};
+  // B2 — a reconnect starts the save back-off afresh (the recovery checks, then saves at once); going offline ends a pending automatic
+  // retry (nothing is sent offline; the reconnect recovery takes over).
+  const handleOnline=()=>{if(!onlineRef.current&&timer.current){window.clearTimeout(timer.current);timer.current=null}onlineRef.current=true;finalizeRetryAt.current=0;finalizeFailures.current=0;resetSaveBackoff();if(mountedRef.current)setOnline(true);void recoverAndSave()};
+  const handleOffline=()=>{onlineRef.current=false;resetSaveBackoff();if(mountedRef.current)setOnline(false)};
   window.addEventListener("online",handleOnline);
   window.addEventListener("offline",handleOffline);
   const onVis=()=>{if(document.visibilityState==="visible")void resync()};
   document.addEventListener("visibilitychange",onVis);
   return()=>{window.removeEventListener("online",handleOnline);window.removeEventListener("offline",handleOffline);document.removeEventListener("visibilitychange",onVis)};
- },[recoverAndSave,resync]);
+ },[recoverAndSave,resync,resetSaveBackoff]);
  // Local 1s countdown between server syncs, anchored to performance.now() (device wall-clock changes
  // cannot reset it). Fires timeout finalization exactly once when it reaches zero.
  useEffect(()=>{
@@ -618,6 +659,7 @@ export default function StudentExamPage({token,assignment,studentName,className,
   if(!onlineRef.current){if(mountedRef.current)setExpired(true);return}
   if(monotonicMs()<finalizeRetryAt.current){if(mountedRef.current)setExpired(true);return}   // F3: backing off after a failure
   finalizingRef.current=true;setExpired(true);submittingRef.current=true;
+  resetSaveBackoff();   // B2: a pending automatic retry ends here — nothing is sent once the time is up
   try{
    await saveQueue.current.catch(()=>{});
    const r=await api<{result:Result;state:State}>({method:"POST",body:JSON.stringify({action:"finalizeTimedOutAttempt",...failureField(),...usageField()})});
@@ -726,7 +768,7 @@ export default function StudentExamPage({token,assignment,studentName,className,
   if(!onlineRef.current){setError("لا يمكن الحفظ المؤقت دون اتصال بالإنترنت. تحقق من الاتصال وحاول مرة أخرى.");return}
   const ok=await confirm({title:"حفظ مؤقت والخروج",message:timed?"سيتم حفظ إجاباتك وإيقاف المؤقت. يمكنك متابعة المحاولة نفسها لاحقًا بالوقت المتبقي، قبل آخر موعد للواجب.":"سيتم حفظ إجاباتك. يمكنك متابعة المحاولة نفسها لاحقًا قبل آخر موعد للواجب.",confirmLabel:"حفظ والخروج",cancelLabel:"متابعة الحل"});
   if(!ok)return;
-  submittingRef.current=true;setPausing(true);setError("");
+  submittingRef.current=true;setPausing(true);setError("");resetSaveBackoff();   // B2: the pause request carries the answers itself
   if(timer.current){window.clearTimeout(timer.current);timer.current=null}
   try{
    await saveQueue.current.catch(()=>{});
@@ -890,11 +932,13 @@ export default function StudentExamPage({token,assignment,studentName,className,
  }
  // A manual "retry save" (#12): resync authoritative state first, then save the LATEST snapshot if the server
  // still allows writing — never creating a new revision merely by retrying.
- async function manualSave(){setError("");setSaveError(false);await recoverAndSave()}
+ // B2 — it replaces a pending automatic retry (cancelled, never sent beside it) and starts the back-off afresh. Not while a submit, a
+ // pause or the time-up finalize owns the save queue (the bar does not offer it then).
+ async function manualSave(){if(submittingRef.current||finalizingRef.current)return;resetSaveBackoff();setError("");setSaveError(false);await recoverAndSave()}
  async function submit(){if(!writable||submitBusy)return;
   // Offline submit guard (#11): never send a final submit while offline — the latest answers may be unsaved.
   if(!onlineRef.current){setError("لا يمكن تسليم الامتحان قبل حفظ التغييرات. تحقق من الاتصال بالإنترنت.");return}
-  if(!(await confirmSubmit()))return;submittingRef.current=true;setSubmitBusy(true);setError("");draftMergedRef.current=false;if(timer.current)window.clearTimeout(timer.current);const submitSnapshot=answers,submitRevision=revision.current,submitCtx=attemptId(stateRef.current),submitEpoch=saveEpoch.current;if(submitRevision>savedRevision.current){saveQueue.current=saveQueue.current.catch(()=>{}).then(()=>saveDraftSnapshot(submitSnapshot,submitRevision,submitCtx,submitEpoch))}try{await saveQueue.current;
+  if(!(await confirmSubmit()))return;submittingRef.current=true;setSubmitBusy(true);setError("");draftMergedRef.current=false;resetSaveBackoff()/* B2: the student's submit saves now, not after a pending back-off */;if(timer.current)window.clearTimeout(timer.current);const submitSnapshot=answers,submitRevision=revision.current,submitCtx=attemptId(stateRef.current),submitEpoch=saveEpoch.current;if(submitRevision>savedRevision.current){saveQueue.current=saveQueue.current.catch(()=>{}).then(()=>saveDraftSnapshot(submitSnapshot,submitRevision,submitCtx,submitEpoch))}try{await saveQueue.current;
   // If the pre-submit save hit a stale-attempt 409 and reconciliation adopted a DIFFERENT attempt / a closed
   // result, the epoch changed: leave that authoritative reconciled UI intact — do NOT submit attempt 1's
   // answers and do NOT stamp a stale "couldn't save" message onto the new context.
@@ -922,7 +966,7 @@ export default function StudentExamPage({token,assignment,studentName,className,
   // attempt N+1 inherits NOTHING (revision/savedRevision/lastSavedAt/flags), no autosave fires from the reset
   // (empty answers marked as hydration), the epoch is refreshed and any pending debounce cleared, and the
   // legacy generation is bound to the current attemptsUsed. Only a real student edit schedules the first save.
-  saveEpoch.current+=1;invalidateReads();if(timer.current){window.clearTimeout(timer.current);timer.current=null}
+  saveEpoch.current+=1;resetSaveBackoff();invalidateReads();if(timer.current){window.clearTimeout(timer.current);timer.current=null}
   const empty:Answers={};answersRef.current=empty;hydrationRef.current=empty;setAnswers(empty);resetRenderFailures();
   revision.current=0;savedRevision.current=0;latestTargetRevision.current=0;
   dirtyAttemptRef.current=null;dirtyGenerationRef.current=Number(state.attemptsUsed||0);dropJournal();
@@ -933,7 +977,7 @@ export default function StudentExamPage({token,assignment,studentName,className,
   // saved, then the attempt is closed on the server and its result shown (never continued).
   if(strictArmedRef.current){
    if(!(await confirm({title:"مغادرة الامتحان",message:"هذا امتحان بوضع صارم: مغادرة صفحة الامتحان تنهي هذه المحاولة وتُصحَّح إجاباتك المحفوظة، ولا يمكن متابعتها. هل تريد المغادرة؟",confirmLabel:"إنهاء المحاولة والمغادرة",cancelLabel:"البقاء",tone:"danger"})))return;
-   exitSentRef.current=true;
+   exitSentRef.current=true;resetSaveBackoff();   // B2: the exit saves the latest answers now
    if(timer.current){window.clearTimeout(timer.current);timer.current=null}
    if(revision.current>savedRevision.current){const snap=answersRef.current,rev=revision.current,ctx=attemptId(stateRef.current),ep=saveEpoch.current;saveQueue.current=saveQueue.current.catch(()=>{}).then(()=>saveDraftSnapshot(snap,rev,ctx,ep))}
    await saveQueue.current.catch(()=>{});
@@ -1031,6 +1075,10 @@ export default function StudentExamPage({token,assignment,studentName,className,
  const inputsDisabled=submitBusy||expired||strictEnded||pausing;
  // Roadmap #10/#11 — ONE authoritative derived save state for rendering; server-confirmed lastSavedAt only.
  const saveKind=liveSaveKind;
+ // B2 — «إعادة محاولة الحفظ» is offered once the automatic retries are exhausted (as before) AND while a failed SAVE waits for its
+ // automatic retry (up to 20 s): pressing it cancels that retry and checks, then saves at once. Not while the reconnect check waits
+ // for its own short retry (B1: 1 s, 2 s, 4 s), nor while a submit, a pause or the time-up finalize runs.
+ const retryOffered=!submitBusy&&!pausing&&!expired&&(saveKind==="error"||(saveKind==="retrying"&&writeRetrying&&!checkRetrying));
  const attemptLine="المحاولة "+((state?.attemptsUsed||0)+1)+" / "+(state?.allowedAttempts||assignment.maxAttempts);
  const classLine=className||exam.metadata?.className||"الصف";
  const hasGeneralInstructions=!!String(exam.metadata?.generalInstructions||"").trim();
@@ -1049,7 +1097,7 @@ export default function StudentExamPage({token,assignment,studentName,className,
   <p className="eb-visually-hidden iex-announcer" role="status" aria-live="polite" aria-atomic="true" data-testid="exam-announcer" ref={attachAnnouncer}/>
   {/* Phase 21E.3 — an error anywhere below stays inside the page: StudentExamPage (answers, autosave, timer, strict state) stays mounted. */}
   <QuestionErrorBoundary variant="exam">
-  <ExamTopBar title={assignment.title} context={classLine+" · "+attemptLine} onBack={()=>{void backWithoutSubmit()}} timer={timed&&hasActive&&remainingMs!==null?{remainingMs,tone:countdownTone(remainingMs)}:null} save={{kind:saveKind,onRetry:()=>{void manualSave()}}}/>
+  <ExamTopBar title={assignment.title} context={classLine+" · "+attemptLine} onBack={()=>{void backWithoutSubmit()}} timer={timed&&hasActive&&remainingMs!==null?{remainingMs,tone:countdownTone(remainingMs)}:null} save={{kind:saveKind,onRetry:()=>{void manualSave()},retry:retryOffered}}/>
   {error&&<div className="platform-error iex-error" role="alert">{error}</div>}
   {policy==="strict"&&hasActive&&<div className="iex-strict-badge" role="note"><strong>وضع صارم</strong><span>مغادرة هذه الصفحة أو التبديل إلى تطبيق أو تبويب آخر تنهي المحاولة.</span></div>}
   {journalRestored&&writable&&<div className="platform-notice" role="status" data-testid="journal-restored">{JOURNAL_RESTORED_TEXT}</div>}

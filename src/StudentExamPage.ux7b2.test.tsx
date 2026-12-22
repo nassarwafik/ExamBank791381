@@ -525,7 +525,7 @@ describe("UX-7b-2 — source and authority guards", () => {
     expect(p.match(/setInterval\(/g)?.length).toBe(1);                                                   // the single pre-existing countdown tick
     expect(p.match(/Date\.now\(\)/g)?.length).toBe(1);                                                   // the pre-existing serverNow fallback only
     expect(p).toContain("const est=serverAnchorMs.current+elapsed;const rem=effEndMs.current-est;");
-    expect(p).toContain("},800);"); expect(p).toContain("[1000,2000,4000][attempt]");
+    expect(p).toContain("},800);"); expect(p).toContain("next=saveRetryDelay(saveFailures.current,Math.random(),remaining)");   // B2: the retry policy (saveRetry.ts)
     expect(p).toContain("saveQueue.current=saveQueue.current.catch(()=>{}).then(()=>saveDraftSnapshot(");
     expect(p).toContain("expectedAttemptNumber:attemptCtx.attemptNumber,expectedStartedAt:attemptCtx.startedAt");
     expect(p).toContain("deriveSaveState({localRevision:revision.current,savedRevision:savedRevision.current,saving,retrying,errorExhausted:saveError,online})");

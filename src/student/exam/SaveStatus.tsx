@@ -25,7 +25,8 @@ function recoveryStamp(value: string) {
 }
 
 export default function SaveStatus({ kind, lastSavedAt, onRetry, retryButton = true }: Props) {
-  const recovery = kind === "offline" || kind === "error" ? recoveryStamp(lastSavedAt) : null;
+  // B2 — also while a failed save waits for its automatic retry (up to 20 s): the student sees which answers the server holds.
+  const recovery = kind === "offline" || kind === "error" || kind === "retrying" ? recoveryStamp(lastSavedAt) : null;
   const savedTime = kind === "saved" || kind === "pending" ? formatLastSaved(lastSavedAt) : "";
   const hint = saveStateHint(kind);
   const showRetry = retryButton && canManualRetry(kind);
@@ -36,7 +37,7 @@ export default function SaveStatus({ kind, lastSavedAt, onRetry, retryButton = t
         {Icon && <Icon size={14} aria-hidden="true" />}
         {saveStateLabel(kind)}{savedTime ? " · آخر حفظ: " + savedTime : ""}
       </span>
-      {hint && (
+      {(hint || recovery) && (
         <em className="iex-save-hint">
           {hint}
           {recovery && (
