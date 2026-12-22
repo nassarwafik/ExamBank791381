@@ -1593,6 +1593,44 @@ describe("B2 Review Fix 3 — the page left inside the app during the exit's sav
     expect(server.activeAttempt).toBeNull();
   });
 
+  it("the exit's save in flight fails after the student left the page: its retry is still sent, then the exit", async () => {
+    const held = deferred();
+    const { r, at } = await strictExitStarted([held]);
+    r.unmount();
+    await act(async () => { held.resolve(response(503, { ok: false, error: "تعذر الحفظ التلقائي." })); });
+    for (let i = 0; i < 10 && !exitOf(); i++) await advance(1000);
+    await waitFor(() => expect(exitOf()).toBeTruthy());
+    expect(since(at)).toEqual(["save-held", "save", "exit"]);
+    expect(exitOf()!.values).toEqual({ q1: "الأحدث" });
+  });
+
+  it("DRAFT_STALE on the exit's save after the student left the page: the server's draft is still read and merged, the merged draft saved, then the exit", async () => {
+    const { r, at } = await strictExitStarted([503]);
+    server = { ...server, draftRevision: Number(server.draftRevision) + 1, draftAnswers: { q1: { kind: "text", value: "من جهاز آخر" } } };
+    r.unmount();
+    for (let i = 0; i < 10 && !exitOf(); i++) await advance(1000);
+    await waitFor(() => expect(exitOf()).toBeTruthy());
+    expect(since(at).filter(k => k !== "get")).toEqual(["save-503", "save-stale", "save", "exit"]);
+    expect(exitOf()!.values).toEqual({ q1: "الأحدث" });
+  });
+
+  it("the left page's exit flow leaves no connection listener behind once it ends", async () => {
+    const added: EventListenerOrEventListenerObject[] = [], removed: EventListenerOrEventListenerObject[] = [];
+    const add = vi.spyOn(window, "addEventListener"), rem = vi.spyOn(window, "removeEventListener");
+    try {
+      const { r } = await strictExitStarted([503]);
+      add.mockClear(); rem.mockClear();
+      r.unmount();
+      for (let i = 0; i < 10 && !exitOf(); i++) await advance(1000);
+      await waitFor(() => expect(exitOf()).toBeTruthy());
+      await advance(2000);
+      for (const [t, h] of add.mock.calls) if (t === "online" || t === "offline") added.push(h as EventListenerOrEventListenerObject);
+      for (const [t, h] of rem.mock.calls) if (t === "online" || t === "offline") removed.push(h as EventListenerOrEventListenerObject);
+      expect(added.length).toBeGreaterThan(0);                           // the flow followed the connection after the unmount …
+      expect(added.filter(h => !removed.includes(h))).toEqual([]);       // … and removed every listener it added
+    } finally { add.mockRestore(); rem.mockRestore(); }
+  });
+
   it("sign-out while an earlier save is in flight and the exit's save waits behind it: that save and the exit are never sent", async () => {
     server = { ...stateFor("untimed"), attemptPolicy: "strict" };
     sessionStorage.setItem(SESSION_KEY, TOKEN_A);
