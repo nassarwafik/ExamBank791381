@@ -7,7 +7,7 @@ What the platform reports by itself, and the alert rules the **repository owner*
 
 | Signal | Where | What it tells you |
 |---|---|---|
-| **Production health probe** | GitHub → Actions → *Production health* (`production-health.yml`, every 30 min) | The API answers `/api/health`; the home page is served with the app shell, the Content-Security-Policy and the security headers. A failed run means the site is down, or a deployment lost the policy or headers. |
+| **Production health probe** | GitHub → Actions → *Production health* (`production-health.yml`, scheduled every 30 min; it actually runs far less often, see section 6) | The API answers `/api/health`; the home page is served with the app shell, the Content-Security-Policy and the security headers. A failed run means the site is down, or a deployment lost the policy or headers. |
 | **API request events** | API logs: one JSON line per request (`http.request.completed` / `http.request.failed`, with `route`, `status`, `durationMs`, `requestId`) | Errors and slow routes. Every response carries `X-Request-ID`, so a teacher's error report can be matched to its log line. |
 | **Client errors** | API logs: `client.error` (kind `runtime` / `rejection` / `render` / `chunk`) | A crash in a teacher's or student's browser. Each event has the error class, the code location in the bundle, the UI area (`app`, `exam-question`, `global`) and the build id. It never contains a message, a stack, a URL query, an answer or a name. |
 | **CSP violations** | API logs: `client.csp_violation` | The browser blocked something under the D2 policy (`directive`, `blocked` origin or keyword). After a deployment this means a feature needs a policy source, or something tried to inject a script. |
@@ -49,15 +49,8 @@ Create one **action group** first (Alerts → Action groups → Create): an emai
 | AI abuse or a runaway loop | `\| where tostring(e.event) == "ai.rate_limited"` | count > 10 in 1 h |
 | AI limiter storage failing | `\| where tostring(e.event) == "ai.rate_limit.unavailable"` | count > 0 in 15 min |
 
-**Availability test (recommended):** Application Insights → **Availability → Add Standard test**:
-
-- URL: `https://<your site>/api/health`;
-- frequency: 5 minutes;
-- test locations: 3;
-- success criteria: HTTP 200;
-- alert when 2 or more locations fail.
-
-This catches an outage within minutes. The GitHub probe catches it within 30 minutes.
+**Availability test:** see section 8. It gives the options, what each costs, and the owner's step-by-step guide. The GitHub
+probe is scheduled every 30 minutes, but its measured cadence is hours (section 6).
 
 ## 4. Useful queries
 
@@ -98,3 +91,328 @@ traces | extend e = parse_json(message) | where tostring(e.requestId) == "<id>"
 The events carry pseudonymous references (`userref`, a truncated SHA-256), never names, answers, prompts, tokens or messages.
 That is enforced by the API's redaction (`api/src/lib/observability.js`) and by the client report allowlists
 (`api/src/functions/client-error-report.js`). Application Insights retention is the owner's choice (default 90 days).
+
+## 6. Measured cadence of the scheduled workflows (O1)
+
+Two workflows run on a GitHub Actions schedule. GitHub does not guarantee that schedule: "The `schedule` event can be delayed
+during periods of high loads of GitHub Actions workflow runs. High load times include the start of every hour. If the load is
+sufficiently high enough, some queued jobs may be dropped" ([GitHub Docs, events that trigger workflows → `schedule`][gh-schedule],
+read 2026-12-22). The measurements below show how far the real cadence is from the schedule in this repository.
+
+**Method.** Read only: the GitHub REST API lists the runs of each workflow with `event=schedule` created inside a 7-day window.
+The expected count is the window length divided by the scheduled interval. A gap is the time between two consecutive scheduled runs.
+Manual runs (`workflow_dispatch`) are not counted. Nothing is triggered, re-run or edited.
+
+**Command** (from a clone of the repository, with the GitHub CLI signed in; it only reads; change `FROM` and `TO`):
+
+```bash
+FROM=2026-12-15T05:51:00Z TO=2026-12-22T05:51:00Z
+for WF in production-health.yml:30 coding-grading-recovery.yml:10; do
+  gh api --paginate "repos/{owner}/{repo}/actions/workflows/${WF%%:*}/runs?event=schedule&created=$FROM..$TO&per_page=100" \
+    --jq '.workflow_runs[] | [.created_at, .conclusion] | @tsv' |
+  node -e '
+    const [wf, every, from, to] = process.argv.slice(1);
+    const rows = require("fs").readFileSync(0, "utf8").trim().split("\n").filter(Boolean).map(l => l.split("\t")).sort();
+    const t = rows.map(r => Date.parse(r[0]));
+    const gaps = t.slice(1).map((x, i) => (x - t[i]) / 36e5).sort((a, b) => a - b);
+    const mid = gaps.length / 2, median = gaps.length % 2 ? gaps[Math.floor(mid)] : (gaps[mid - 1] + gaps[mid]) / 2;
+    const failed = rows.filter(r => r[1] !== "success").length;
+    console.log(wf, "runs", rows.length, "of about", (Date.parse(to) - Date.parse(from)) / 6e4 / every,
+      "| not successful", failed, "| median gap h", median.toFixed(1), "| largest gap h", Math.max(...gaps).toFixed(1));
+  ' "${WF%%:*}" "${WF##*:}" "$FROM" "$TO"
+done
+```
+
+**Results.**
+
+| Workflow | Schedule | Window (UTC) | Runs / expected | Successful | Median gap | Largest gap between runs |
+|---|---|---|---|---|---|---|
+| Production health (`production-health.yml`) | `13,43 * * * *` (every 30 min) | 2026-12-15 05:51 → 2026-12-22 05:51 | 28 / 336 (8 %) | 28 | 5.3 h | 17.8 h |
+| Production health | same | 2026-12-15 11:41 → 2026-12-22 11:41 | 28 / 336 (8 %) | 28 | 5.3 h | 10.8 h (plus 17.5 h with no run at the start of the window) |
+| Coding Grading Recovery (`coding-grading-recovery.yml`) | `7,17,27,37,47,57 * * * *` (every 10 min) | 2026-12-15 05:51 → 2026-12-22 05:51 | 29 / 1008 (3 %) | 29 | 5.0 h | 17.4 h |
+| Coding Grading Recovery | same | 2026-12-15 11:41 → 2026-12-22 11:41 | 30 / 1008 (3 %) | 30 | 5.1 h | 17.4 h |
+
+The first window is the one in the quality scorecard (`docs/development/quality-scorecard-g.md`, OP-08 and OP-11). The scorecard
+gives the recovery median as 5.1 h. The command above gives 5.0 h (5.02 h) for that window; the difference comes from the median
+method and is under 0.1 h. Every run that did happen succeeded: the problem is how often they run, not that they fail.
+
+**What a missed run means.**
+
+- *Production health*: a missed run is a missed check, not an alert. An outage that starts after a run is noticed only at the
+  next run that happens: at the measured cadence that is typically hours later, and up to about 18 hours. Section 8 adds an
+  external probe on a fixed interval for this reason (decision 16).
+- *Coding Grading Recovery*: a missed run delays the automatic recovery of a coding answer whose grading chain was interrupted.
+  It never produces a zero or a wrong mark (section 7).
+
+Re-measure **once a month** with the command (new `FROM`/`TO`) and add a row to the table above in a documentation pull request.
+
+[gh-schedule]: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+
+## 7. Coding grading recovery at the measured cadence — runbook (decision 15)
+
+**Owner decision 15 (2026-12-22):** accept the actual cadence of the recovery sweep and document it. No workflow change. The
+teacher's bulk retry is the fallback. Re-measure monthly (section 6).
+
+**Changing the sweep needs the owner's written authorisation.** `AGENTS.md` §11: "do not edit [`coding-grading-recovery.yml`'s]
+schedule, URL or key handling without owner authorization". The same applies to its secret, its repository variable and the
+sweep limits in `api/src/lib/coding/grading-recovery.js`. An agent never triggers or re-runs the workflow.
+
+### 7.1 What the sweep is for
+
+A coding answer is normally graded **without the sweep**: the API dispatches it to the Runner right after the attempt is
+committed, and applies the Runner's signed callback. The sweep only repairs an interrupted chain: the function host stopped
+between the commit and the dispatch, the Runner was down, or a callback was lost. Then the target stays `pending`, `dispatched`
+or `retryable` until a sweep or a teacher retry dispatches it again.
+
+### 7.2 Real capacity
+
+Limits per sweep run (`SWEEP_LIMITS` in `api/src/lib/coding/grading-recovery.js`): at most 200 submission files scanned (pages of
+100), 12 dispatches, 4 in flight, a 25-second deadline, one sweep at a time (a 3-minute lease).
+
+| | Runs per day | Re-dispatches per day (× 12) | Submission files scanned per day (× 200) |
+|---|---|---|---|
+| As scheduled (every 10 min) | 144 | about 1,728 | about 28,800 |
+| As measured (29–30 runs in 7 days) | about 4 | about 48–51 | about 800–860 |
+
+Two consequences:
+
+- **One full pass is slow.** The sweep walks *every* file under `platform/submissions/` with a durable cursor, 200 per run. A
+  full pass over N files needs at least N / 200 runs. For example, 2,000 files need 10 runs: about 100 minutes as scheduled,
+  about 2.4 days at the measured cadence. A stuck answer waits until the cursor reaches it.
+- **Retries are spaced by the runs, not the policy.** The policy re-dispatches a `pending` target after 2 minutes, a
+  `dispatched` target after 30 minutes without a result, and a `retryable` target after 5, 10, 20, 40, then 60 minutes, at most
+  8 automatic times. At the measured cadence the time between runs (median about 5 hours) dominates. After 8 automatic attempts
+  the target is flagged *exhausted*: it stays open for the teacher, never a zero.
+
+**Effect on marks: delay only.** A target that is not complete keeps the answer open. Technical-pending results are left out of
+averages (scorecard GR-10). No zero, no wrong mark, no lost answer. A repeated or late callback never changes a mark already
+applied.
+
+### 7.3 How a teacher notices a stuck coding result
+
+In the assignment's gradebook, the coding summary card shows counts:
+
+- `قيد التصحيح` (in grading): pending, or dispatched less than 30 minutes ago;
+- `بحاجة لإعادة محاولة` (needs a retry): retryable, or dispatched more than 30 minutes ago without a result;
+- `متأخر` (delayed): automatic recovery exhausted;
+- each student's row carries the badge `التصحيح البرمجي يحتاج إعادة محاولة` or `تصحيح برمجي جارٍ`.
+
+A student sees the answer as still being graded (or delayed), never as zero.
+
+**Rule of thumb:** a coding result normally completes within minutes of submission. If `بحاجة لإعادة محاولة` or `متأخر` is
+above zero, or `قيد التصحيح` stays above zero for more than an hour, use the bulk retry.
+
+### 7.4 Bulk retry (the fallback)
+
+In the gradebook of the assignment: **`إعادة محاولة التصحيح البرمجي`**. It calls `POST /api/coding/bulk-retry` with
+`{ "assignmentId": ... }`.
+
+- Who: a teacher with the grading capability (`assignments.grading.grade`) for that class. The server checks it; hiding the
+  button is presentation only. The button is not shown on an archived assignment.
+- What one click does: at most 100 submission files read, 12 targets re-dispatched, 4 in flight, a 20-second deadline. The same
+  revision and job are re-sent (the Runner deduplicates). It never re-grades a completed answer and never decides a mark.
+- If more remains, the notice says so (`أعد تنفيذ الإجراء لمتابعتها`). Click again until it reports nothing left; the server
+  keeps the place between clicks. A target retried less than 2 minutes ago is skipped, and two clicks at once get
+  `BULK_RETRY_BUSY`. Both are normal.
+- **Known gap (not changed here):** the button is shown only when a target is *retryable* or *stale* (`needsCodingRetry` in
+  `src/assignments/codingRecovery.ts`). A target that stayed `pending` (never dispatched) counts only under `قيد التصحيح`, and the
+  button does not appear for it alone, although the API would accept it. If `قيد التصحيح` stays above zero for hours with no
+  button, the **owner** can start one sweep by hand: GitHub → Actions → *Coding Grading Recovery* → **Run workflow**. That runs
+  the workflow as it is and changes nothing. This is the owner's action, never an agent's.
+
+### 7.5 What the owner can read
+
+- GitHub → Actions → *Coding Grading Recovery*: each run prints aggregate counts (`scanned`, `dispatched`, `retryable`,
+  `exhausted`, `stoppedBy`, `cycleCompleted`). `stoppedBy: "scan-budget"` means the pass is not finished. `cycleCompleted: true`
+  means it reached the end of the submissions.
+- With Application Insights on (section 2), the same counts are in the log:
+
+```kusto
+traces
+| where timestamp > ago(7d)
+| extend e = parse_json(message)
+| where tostring(e.event) in ("coding.autoGrade.recovery.completed", "coding.autoGrade.bulkRetry")
+| project timestamp, event = tostring(e.event), scanned = toint(e.scanned), dispatched = toint(e.dispatched),
+    exhausted = toint(e.exhausted), stoppedBy = tostring(e.stoppedBy), cycleCompleted = tobool(e.cycleCompleted)
+| order by timestamp desc
+```
+
+### 7.6 Monthly re-measure
+
+1. Run the command in section 6 for the last 7 days.
+2. Add a row to the table in section 6.
+3. If the median gap grows well beyond the 5-hour baseline, or teachers report stuck coding results, raise it with the owner.
+   Any change to the schedule, the scheduler or the limits is a new phase, with the owner's written authorisation.
+
+## 8. External availability probe — options and the owner's guide (decision 16)
+
+**Owner decision 16 (2026-12-22):** add an external, fixed-interval availability probe of `/api/health` and the home page, from a
+monitoring tool already available in the Azure subscription, configured **by the owner**. `production-health.yml` stays as it is:
+it also checks the Content-Security-Policy and the security headers, which an availability test does not.
+
+Agents never configure Azure (`AGENTS.md` §2, §11). Every step below is the owner's.
+
+> ### ⚠ The owner must confirm before configuring
+>
+> The decision was taken on the understanding that no new paid service would be added. The research below shows:
+>
+> - **Every option that is not being retired is billed.** An Application Insights *standard* availability test is charged per test
+>   execution. There is no free allowance for standard tests.
+> - The only test kind priced **free** is the *classic URL ping test*. It is deprecated, and existing ping tests are removed on
+>   **30 September 2028**.
+> - Every option needs a **workspace-based Application Insights resource**. If the subscription does not have one yet (section 2),
+>   creating it adds a new resource, with its Log Analytics workspace. The resource has no fixed fee; its data is billed per GB
+>   after a free allowance.
+> - Azure Static Web Apps has **no built-in availability probe**.
+>
+> The owner chooses one of: **(A)** the cheapest standard test, about **USD 1.5–3 a month** (8.2); **(B)** a classic URL ping test,
+> free but deprecated, if the portal still offers it (8.3); **(C)** accept the measured cadence and document it, with OP-08 staying
+> `PARTIAL` (8.6). Microsoft's recommended setup (5 locations) costs more: about **USD 7–57 a month** (8.2).
+
+### 8.1 Sources (official Microsoft documentation, read 2026-12-22)
+
+| Ref | Page | Last updated | Used for |
+|---|---|---|---|
+| [M1] | [Application Insights availability tests][ms-availability] | 2026-09-28 | Test types, settings, alerts, URL ping retirement |
+| [M2] | [Monitor availability with URL ping tests (previous versions)][ms-ping] | 2024-07-16 | Classic test steps (the retirement date on this page is out of date) |
+| [M3] | [Azure Monitor pricing][ms-pricing] | — | "Standard web tests: per scheduled test execution"; "Ping web tests: Free"; 10 metric alert time series and 1,000 emails a month free; first 5 GB of logs a month per billing account free. The page hides amounts, so prices come from [M4]. |
+| [M4] | [Azure Retail Prices REST API][ms-retail-api] (`https://prices.azure.com/api/retail/prices`) | 2026-01-06 | Retail USD prices per meter and region |
+| [M5] | [Azure Monitor cost and usage][ms-cost-usage] | 2026-09-22 | "There's a cost for standard web tests"; Activity log alerting has no charge |
+| [M6] | [Azure Monitor billing meter names][ms-cost-meters] | 2026-11-18 | Meter `Standard Web Test Execution` (regional) |
+| [M7] | [Monitor Azure Static Web Apps][ms-swa-monitor] | 2026-03-25 | Static Web Apps monitoring is Application Insights, with its own pricing |
+| [M8] | [`Microsoft.Insights/webtests` template reference][ms-webtests-arm] | 2026-07-20 | One location is valid; frequency is in seconds (default 300) |
+| [M9] | [Availability monitoring common issues FAQ][ms-availability-faq] | 2026-01-15 | A disabled test may run once more |
+
+### 8.2 Options compared
+
+| Option | What it is | Cost | Needs | Status |
+|---|---|---|---|---|
+| **A. Standard availability test** (recommended if billing is accepted) | Application Insights → Availability → *Add Standard test*. One HTTPS request per interval from each chosen location, with retries, status and content checks, and TLS certificate checks [M1]. | **Billed per test execution** [M3], [M5]. Retail price per execution [M4]: **USD 0.0005** (East US, East US 2, West US 2, West US 3, the lowest), USD 0.0006 (North Europe), USD 0.000645 (West Europe, UAE North, Qatar Central and most of Europe), up to USD 0.00115 (Brazil Southeast). The meter is regional [M6]. | A workspace-based Application Insights resource [M1] | Current |
+| **B. Classic URL ping test** | Application Insights → Availability → *Add Classic Test* → SKU *URL ping* [M2] | **Free** ("Ping web tests: Free" [M3]) | The same resource | **Deprecated.** "On September 30, 2028, existing URL ping tests are removed from your resources" [M1]. [M2] still shows the earlier 2026 date; [M1] is newer. Microsoft does not say whether new ping tests can still be created; check that *Add Classic Test* is offered. |
+| Multi-step web test | Recorded multi-request test | USD 10 per test per month [M4] | the same | Deprecated [M5]; not needed for one GET |
+| Azure Static Web Apps | — | — | — | No built-in availability probe. Its monitoring page only enables Application Insights, which "has an independent pricing model" [M7]. |
+| Azure Monitor Activity log / Service Health alert | Alert on Azure's own incident notices | No charge for Activity log alerting [M5] | — | Not a probe: it reports Azure platform incidents, not whether this site answers. An optional free complement. |
+
+**Monthly cost estimate for option A.** One month is 730 hours (43,800 minutes). The interval applies to each location: "Sets
+how often the test is run from each test location" [M1]. This guide therefore assumes each location's request is one billed
+execution, so executions = locations × 43,800 ÷ interval in minutes. Microsoft does not state the per-location count in words;
+the owner confirms it in the Azure pricing calculator, or in Cost Management after the first day (8.5, step 7). These are retail
+prices in USD, before tax and before any agreement discount [M4]. One URL is one test; testing both URLs doubles the cost.
+
+| Setup | Executions a month (5 / 10 / 15 min) | At USD 0.0005: 5 / 10 / 15 min | At USD 0.000645: 5 / 10 / 15 min |
+|---|---|---|---|
+| 1 location, `/api/health` only (**the minimum**) | 8,760 / 4,380 / 2,920 | **4.38 / 2.19 / 1.46** | **5.65 / 2.83 / 1.88** |
+| 1 location, `/api/health` and the home page | 17,520 / 8,760 / 5,840 | 8.76 / 4.38 / 2.92 | 11.30 / 5.65 / 3.77 |
+| 5 locations (Microsoft's recommended minimum [M1]), `/api/health` only | 43,800 / 21,900 / 14,600 | 21.90 / 10.95 / 7.30 | 28.25 / 14.13 / 9.42 |
+| 5 locations, both URLs | 87,600 / 43,800 / 29,200 | 43.80 / 21.90 / 14.60 | 56.50 / 28.25 / 18.83 |
+
+Other charges, normally zero at this size:
+
+- the alert rule created with the test is a metric alert: 10 monitored time series a month are free [M3], then USD 0.10 per time
+  series a month [M4];
+- email from an action group: 1,000 a month are free [M3], then USD 0.00002 each [M4]; SMS is billed per message, so use email;
+- results are stored as one row per execution (`AppAvailabilityResults`) in the Log Analytics workspace: the first 5 GB a month per
+  billing account are free [M3], then USD 2.30 per GB in East US [M4]. Measure the real volume (8.5, step 7) rather than guess it;
+- retries run only after a failure (up to three attempts [M1]), so they add executions only during an outage.
+
+**Cheapest compliant setup (if the owner accepts a small bill):** one standard test of `/api/health`, 1 location, every 10 or
+15 minutes, retries on: about **USD 1.46–2.83 a month** in the regions above. `/api/health` is served through the same Static
+Web App host as the home page, so it fails when the site is down. The home page's shell, policy and headers stay with the
+GitHub probe. With one location, a network problem at that location alone can raise a false alarm; retries reduce that [M1].
+Microsoft's recommended 5 locations with an alert at 3 of 5 [M1] costs about five times more.
+
+### 8.3 The probe stays read-only
+
+Configure every test as follows. These settings are part of the decision, not suggestions:
+
+- verb **GET**, **no request body**, **no custom headers**: never a token, cookie, key or connection string;
+- **Parse dependent requests: off**. The test loads only the one URL, not the page's scripts and images;
+- `/api/health` performs no storage read or write (`api/src/functions/health.js`): one request per interval per location is
+  negligible load;
+- never point a test at a route that signs in, writes or grades, and never at the Runner.
+
+### 8.4 Settings
+
+| Setting | `/api/health` (required) | Home page (optional, doubles the cost) |
+|---|---|---|
+| Test name | `tadris-api-health` | `tadris-home` |
+| URL | `https://<your site>/api/health` | `https://<your site>/` |
+| Parse dependent requests | off | off |
+| Enable retries for availability test failures | on | on |
+| Enable SSL certificate validity | on | on |
+| Test frequency | 5, 10 or 15 minutes (the owner's choice; 8.2) | same |
+| Test locations | 1 (minimum) or 5 (recommended) | same |
+| HTTP request verb | GET | GET |
+| Request body / custom headers | none | none |
+| Test timeout | 30 seconds | 30 seconds |
+| HTTP response | 200 | 200 |
+| Content match | `"ok":true` | `<div id="root"></div>` |
+| Alert location threshold | 1 of 1, or 3 of 5 [M1] | same |
+
+`<your site>` is the production host shown in Azure Portal → the Static Web App → **Overview → URL**.
+
+### 8.5 Step by step (the owner, in the Azure Portal)
+
+1. **Decide** the option and the setup (8.2), and confirm the monthly cost against the "no new paid service" condition.
+2. **Application Insights resource.** If section 2 was done, reuse that resource. It must be *workspace-based* [M1]: its Overview
+   shows a linked Log Analytics workspace. Otherwise: **Create a resource → Application Insights** → resource mode *workspace-based*
+   → region (it sets the price per execution [M4], [M6] and where results are stored) → **Create**.
+3. **Create the test.** Application Insights → **Availability → Add Standard test** [M1] (option B: **Add Classic Test**, SKU
+   **URL ping** [M2]). Enter the settings from 8.4 → **Create**.
+4. **Email route.** Monitor → **Alerts → Action groups → Create** (or reuse the one from section 3) → *Notifications*: **Email** to
+   the owner's address. Do not add SMS or voice (billed per message).
+5. **Attach the alert.** In **Availability**, open the test's context menu → **Open Rules (Alerts) page** → open the rule →
+   **Edit** → set the severity, the location threshold (8.4) and the action group from step 4 → **Save**. Without this step the
+   alert appears only in the portal [M1]. The rule sends one email when the site goes down and one when it is back [M1].
+6. **Check it runs.** Configuration can take up to 20 minutes to reach every test agent [M1]. Then **Availability** shows a green
+   result per location and interval. Do not take the site down to test the alert.
+7. **Check the cost after one day.** Cost Management → **Cost analysis** → group by **Meter** → `Standard Web Test Execution`
+   [M5], [M6]. In the workspace's **Logs**:
+
+   ```kusto
+   AppAvailabilityResults
+   | where TimeGenerated > ago(1d)
+   | summarize executions = count(), billedMB = sum(_BilledSize) / 1048576.0 by Name, Location
+   ```
+
+   Executions × the price in 8.2 must match the cost shown. If they do not, stop and review.
+8. **Tell the programme** that the probe exists: the test name, interval and locations, never a key or an address. The scorecard
+   (OP-08) is updated in its own documentation phase only after that.
+
+**Pause or remove.** Availability → the test's context menu → **Edit** (disable) or **Delete**. A test may run once more after it
+is disabled [M9]. During planned maintenance, disable the alert rule rather than the test [M1].
+
+**Option B note.** A classic URL ping test is removed on 30 September 2028 [M1]. Before then, replace it with a standard test
+(after an approved cost) or fall back to 8.6. [M1] gives a migration procedure.
+
+### 8.6 Fallback: accept and document (if no option is approved)
+
+If the owner does not accept a cost and the classic test cannot be created, no external probe is added. Then:
+
+- the GitHub probe stays the only availability check, at the cadence measured in section 6 (median gap 5.3 hours, largest 17.8
+  hours in the first window);
+- the owner keeps GitHub's failed-workflow notifications on (section 1);
+- the cadence is re-measured monthly (section 6, 7.6);
+- the scorecard criterion OP-08 stays `PARTIAL`.
+
+[ms-availability]: https://learn.microsoft.com/en-us/azure/azure-monitor/app/availability
+[ms-ping]: https://learn.microsoft.com/en-us/previous-versions/azure/azure-monitor/app/monitor-web-app-availability
+[ms-pricing]: https://azure.microsoft.com/en-us/pricing/details/monitor/
+[ms-retail-api]: https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices
+[ms-cost-usage]: https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/cost-usage
+[ms-cost-meters]: https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/cost-meters
+[ms-swa-monitor]: https://learn.microsoft.com/en-us/azure/static-web-apps/monitor
+[ms-webtests-arm]: https://learn.microsoft.com/en-us/azure/templates/microsoft.insights/webtests
+[ms-availability-faq]: https://learn.microsoft.com/en-us/troubleshoot/azure/azure-monitor/app-insights/availability/availability-monitoring-common-issues-faq
+
+## 9. What changed (O1, 2026-12-22)
+
+- Section 6: the measured cadence of both scheduled workflows, with the read-only command to re-measure them.
+- Section 7: decision 15. The recovery sweep's real capacity, how a stuck coding result shows, the bulk retry, the monthly
+  re-measure, and the rule that changing the sweep needs the owner's written authorisation.
+- Section 8: decision 16. The options for an external availability probe, with official sources, prices and costs, the owner's
+  steps, and the fallback. It replaces the earlier "Availability test (recommended)" note in section 3, which gave no cost and
+  used 3 locations against Microsoft's recommended 5.
+- Section 1: the production health row now points to the measured cadence.
+- **Not changed:** no workflow, script, setting, Azure resource or scorecard status. OP-08 and OP-11 stay `PARTIAL`. OP-08 is
+  revisited only after the owner has configured a probe.
