@@ -157,6 +157,7 @@ describe("I1-2 the teacher reads the real names (restored on the server)", () =>
     expect(h.user()).toMatch(/طلاب يحتاجون متابعة \(عيّنة\):\n- «طالب ١»: [^\n]*\n- «طالب ٢»: /);
     await h.post({});
     expect(h.user()).toMatch(/مقارنة الصفوف:\n- «صف أ»: [^\n]*\n- «صف ب»: [^\n]*\n- «صف ت»: /);
+    expect(h.user()).toMatch(/طلاب يحتاجون متابعة \(عيّنة\):\n- «طالب ١»: [^\n]*\n- «طالب ٢»: [^\n]*\n- «طالب ٣»: /);
     // S2 (Latin) sorts after its classmates in the roster, yet is the analysed student: ٢ because a title already holds «طالب 1».
     for (const [scope, line] of [[{ classId: "B", studentId: "B1" }, "اسم الطالب: «طالب ١»"], [{ classId: "A", studentId: "S2" }, "اسم الطالب: «طالب ٢»"], [{ classId: "D", studentId: "D1" }, "اسم الطالب: «طالب ١»\nالصف: «صف أ»"]]) {
       await h.post(scope);
@@ -197,5 +198,34 @@ describe("I1-3 the map is never logged, stored or sent", () => {
     const logged = inspect([h.logs, failing.logs, spies.map(s => s.mock.calls)], { depth: 12, maxArrayLength: null, maxStringLength: null });   // Maps / Sets included
     for (const name of ALL_NAMES) expect([name, logged.includes(name)]).toEqual([name, false]);
     expect(JSON.stringify([...h.container.store.keys()].sort())).toBe(before);
+  });
+});
+
+// Review Fix 1 — the reviewer's end-to-end probes through the real handler.
+function miniSchool(students, titles = ["واجب"]) {
+  const Q = [{ id: "q1", text: "س", marks: 10, topic: "الجبر" }];
+  const seed = { [CP + "A.json"]: cls("A", "العاشر") };
+  titles.forEach((title, i) => { seed[AP + "m" + i + ".json"] = asg("m" + i, "A", title, "2026-02-1" + i + "T00:00:00.000Z", Q); });
+  students.forEach(([id, name], j) => {
+    seed[UP + id + ".json"] = usr(id, "A", name);
+    titles.forEach((_, i) => { seed[SP + "m" + i + "/" + id + ".json"] = sub("m" + i, id, "A", 30 + j, Q); });
+  });
+  return createMemoryContainer(seed);
+}
+describe("I1-4 review fix: never a wrong name, compound names never leave", () => {
+  it("N1: «صفا خالد» in «العاشر» reads «صفا خالد … العاشر», not a class name inside the student's name", async () => {
+    const r = await harness({ container: miniSchool([["S1", "صفا خالد"]]), reply: () => "«طالب ١» تحتاج مراجعة الجبر مع «صف أ»." }).post({ classId: "A", studentId: "S1" });
+    expect(r.jsonBody.advice).toBe("صفا خالد تحتاج مراجعة الجبر مع العاشر.");
+  });
+  it("N3: «لكل طالب 3» stays ordinary text in a class with three follow-up students", async () => {
+    const r = await harness({ container: miniSchool([["S1", "سارة علي"], ["S2", "ليلى علي"], ["S3", "منى علي"]]), reply: () => "خصّص لكل طالب 3 تمارين إضافية." }).post({ classId: "A" });
+    expect(r.jsonBody.advice).toBe("خصّص لكل طالب 3 تمارين إضافية.");
+  });
+  it("N4: a compound name typed with or without the space never reaches the provider", async () => {
+    const h = harness({ container: miniSchool([["S1", "عبد الرحمن خالد"], ["S2", "عبدالله يوسف"]], ["مشروع عبدالرحمن خالد", "تقرير عبد الله يوسف"]) });
+    const r = await h.post({ classId: "A", studentId: "S1" });
+    for (const name of ["عبد الرحمن", "عبدالرحمن", "عبدالله", "عبد الله"]) expect([name, h.body().includes(name)]).toEqual([name, false]);
+    expect(r.jsonBody.advice).toContain("- مشروع عبد الرحمن خالد: 30%");
+    expect(r.jsonBody.advice).toContain("- تقرير عبدالله يوسف: 30%");   // the stored spelling comes back
   });
 });

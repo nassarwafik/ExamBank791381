@@ -98,9 +98,11 @@ describe("I1-L3 collision guard — a code never equals text the teacher already
 
 describe("I1-L4 restoring the provider's answer", () => {
   const sealed = () => { const p = make(); return p.seal(p.student("s1", SARA) + p.student("s2", LINA) + p.cls("c1", "عاشر 2") + p.cls("c2", "Grade 10 Blue")); };
-  it("tolerates «» or none, Latin / Arabic / Persian digits, spacing, diacritics, tatweel and joiners", () => {
+  it("tolerates Latin / Arabic / Persian digits, spacing, diacritics, tatweel and joiners inside «», and an article without «»", () => {
     const r = sealed().restore;
-    for (const variant of ["«طالب ١»", "«طالب 1»", "«طالب١»", "« طالب ١ »", "طالب ١", "طالبٌ ١", "طالـب 1", "طالب ۱", "طالب\u200f ١", "«طالب ٠١»"]) expect([variant, r(variant)]).toEqual([variant, SARA]);
+    // Review Fix 1 (N3): a student code is restored only inside «», or with the article / a glued preposition.
+    for (const variant of ["«طالب ١»", "«طالب 1»", "«طالب١»", "« طالب ١ »", "«طالبٌ ١»", "«طالـب 1»", "«طالب ۱»", "«طالب\u200f ١»", "«طالب ٠١»", "الطالب ١", "الطالبُ 1", "لطالب ١"])
+      expect([variant, r(variant)]).toEqual([variant, (variant === "لطالب ١" ? "ل" : "") + SARA]);
     for (const variant of ["«صف أ»", "صف ا", "صف إ", "«صفُ أ»", "صـف أ"]) expect([variant, r(variant)]).toEqual([variant, "عاشر 2"]);
     expect(r("«صف ب»")).toBe("Grade 10 Blue");
   });
@@ -111,7 +113,7 @@ describe("I1-L4 restoring the provider's answer", () => {
   });
   it("unknown, partial or malformed codes are left exactly as written (no guessed name)", () => {
     const r = sealed().restore;
-    for (const text of ["«طالب ٣»", "طالب ١٠", "«طالب ١٢٣»", "طالبين ١", "الطلاب ١ و٢ و٣", "«صف ج»", "صف بشكل جيد", "الصف الأول", "صف أ٢", "x«طالب»"]) expect([text, r(text)]).toEqual([text, text]);
+    for (const text of ["«طالب ٣»", "الطالب ١٠", "«طالب ١٢٣»", "طالبين ١", "الطلاب ١ و٢ و٣", "«صف ج»", "صف بشكل جيد", "الصف الأول", "صف أ٢", "x«طالب»"]) expect([text, r(text)]).toEqual([text, text]);
     expect(r("الطلاب ١ و«طالب ٢»")).toBe("الطلاب ١ و" + LINA);
   });
   it("two students with the same name keep two codes and both read as that name", () => {
@@ -126,5 +128,52 @@ describe("I1-L4 restoring the provider's answer", () => {
     const visible = JSON.stringify([p, s, Object.keys(p), Object.keys(s)]);
     for (const { name } of [...STUDENTS, ...CLASSES]) expect([name, visible.includes(name)]).toEqual([name, false]);
     expect(Object.keys(s).sort()).toEqual(["restore", "text"]);
+  });
+});
+
+// Review Fix 1 — restoration must never show a WRONG name (the owner decision): one pass, no code glued to a word, no bare
+// student code, compound names, and the equivalences the record promises.
+describe("I1-RF1 restoration never shows a wrong name", () => {
+  it("N1: a restored student name that looks like a class code is never re-read («صفا خالد» stays «صفا خالد»)", () => {
+    const p = createPseudonyms({ students: [{ key: "s", name: "صفا خالد" }], classes: [{ key: "c", name: "العاشر" }] });
+    const s = p.seal(p.student("s", "صفا خالد") + " " + p.cls("c", "العاشر"));
+    expect(s.text).toBe("«طالب ١» «صف أ»");
+    expect(s.restore("«طالب ١» تحتاج مراجعة الجبر مع «صف أ».")).toBe("صفا خالد تحتاج مراجعة الجبر مع العاشر.");
+  });
+  it("N1 (reverse): a restored class name that looks like a student code is never re-read", () => {
+    const p = createPseudonyms({ students: [{ key: "a", name: "سارة" }, { key: "b", name: "منى" }], classes: [{ key: "c", name: "الطالب ٢" }] });
+    const s = p.seal(p.cls("c", "x") + p.student("a", "سارة") + p.student("b", "منى"));
+    expect(s.restore("«صف أ» ثم «طالب ١» ثم «طالب ٢»")).toBe("الطالب ٢ ثم سارة ثم منى");
+  });
+  it("N2: a class code glued to the next letters is an ordinary word («صفر», «الصفر», «صفًا», «الصفا», «صفي», «صفك»), even with 26+ classes", () => {
+    const classes = Array.from({ length: 30 }, (_, i) => ({ key: "k" + i, name: "صف رقم " + i }));
+    const p = createPseudonyms({ classes });
+    const s = p.seal(classes.map(c => p.cls(c.key, c.name)).join(" "));
+    const text = "حصل بعض الطلاب على صفر وعلامة الصفر تتكرر؛ اجعل الطلاب صفًا واحدًا عند الصفا، صفي وصفك وصفأ.";
+    expect(s.restore(text)).toBe(text);
+    expect(s.restore("صف أ و«صف ر»")).toBe("صف رقم 0 وصف رقم 9");   // with a space or «», still a code
+  });
+  it("N3: a bare «طالب» + number is ordinary text and stays as written", () => {
+    const p = createPseudonyms({ students: [1, 2, 3].map(n => ({ key: "s" + n, name: "اسم " + n })) });
+    const s = p.seal(["s1", "s2", "s3"].map(k => p.student(k, "x")).join(" "));
+    for (const text of ["خصّص لكل طالب 3 تمارين إضافية.", "أعطِ كل طالب ٢ مهمة.", "طالب 1 من كل 5 لم يسلّم.", "اختر طالب ١ وطالبة ٢.", "طالب ٣"]) expect([text, s.restore(text)]).toEqual([text, text]);
+    expect(s.restore("«طالب ٣» والطالب ٢ ولطالب ١")).toBe("اسم 3 واسم 2 ولاسم 1");
+  });
+  it("N4: compound names are found with and without the space after «عبد» / «أبو»", () => {
+    const p = createPseudonyms({ students: [{ key: "a", name: "عبد الرحمن خالد" }, { key: "b", name: "عبدالله يوسف" }, { key: "c", name: "أبو بكر سالم" }] });
+    const s = p.seal(p.text("مشروع عبدالرحمن خالد وتقرير عبد الله يوسف وعرض ابوبكر سالم"));
+    expect(s.text).toBe("مشروع «طالب ١» وتقرير «طالب ٢» وعرض «طالب ٣»");
+  });
+  it("N5: ta marbuta / ha and alef maqsura / ya are the same letter when searching a name", () => {
+    const p = createPseudonyms({ students: [{ key: "a", name: "سارة" }, { key: "b", name: "منى" }] });
+    expect(p.seal(p.text("ساره ومني")).text).toBe("«طالب ١» و«طالب ٢»");
+  });
+  it("N5: a code is never read inside a longer word (start-of-word boundary)", () => {
+    const p = createPseudonyms({ students: [{ key: "a", name: "سارة" }], classes: [{ key: "c", name: "العاشر" }] });
+    const s = p.seal(p.student("a", "سارة") + p.cls("c", "العاشر"));
+    for (const text of ["مطالب ١", "يصف أ", "تصف أ"]) expect([text, s.restore(text)]).toEqual([text, text]);
+  });
+  it("seal() drops a private-use character the draft holds outside a placeholder", () => {
+    expect(createPseudonyms().seal("x\uE123y\uF8FF").text).toBe("xy");
   });
 });
