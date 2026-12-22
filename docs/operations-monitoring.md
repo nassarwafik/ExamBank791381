@@ -266,7 +266,7 @@ Agents never configure Azure (`AGENTS.md` §2, §11). Every step below is the ow
 > - Azure Static Web Apps has **no built-in availability probe**.
 >
 > The owner chooses one of: **(A)** the cheapest standard test, about **USD 1.5–3 a month** (8.2); **(B)** a classic URL ping test,
-> free but deprecated, if the portal still offers it (8.3); **(C)** accept the measured cadence and document it, with OP-08 staying
+> free but deprecated, if the portal still offers it (8.2, 8.5); **(C)** accept the measured cadence and document it, with OP-08 staying
 > `PARTIAL` (8.6). Microsoft's recommended setup (5 locations) costs more: about **USD 7–57 a month** (8.2).
 
 ### 8.1 Sources (official Microsoft documentation, read 2026-12-22)
