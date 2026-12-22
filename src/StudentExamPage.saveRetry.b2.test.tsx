@@ -1376,6 +1376,67 @@ describe("B2 Review Fix 2 — the connection drops while the exit's save waits (
   });
 });
 
+describe("B2 Review Fix 2 — the connection and the exit's save, other orders (M3)", () => {
+  it("the exit's save is in flight when the connection drops and fails offline: it waits for the connection, then the save, then the exit", async () => {
+    server = { ...stateFor("untimed"), attemptPolicy: "strict" };
+    const r = await ready("untimed");
+    await strictWithLatestUnsaved(r);
+    const held = deferred();
+    writes.push(held);
+    const at = await exitBack(r);
+    await waitFor(() => expect(writesSent().length).toBe(2));
+    await act(async () => { goOffline(); });
+    const offAt = performance.now();
+    await act(async () => { held.reject(outage()); });
+    await advance(15000);
+    expect(reqs.filter(x => x.at >= offAt)).toEqual([]);
+    const backAt = performance.now();
+    await act(async () => { goOnline(); });
+    for (let i = 0; i < 10 && !exitOf(); i++) await advance(1000);
+    await waitFor(() => expect(exitOf()).toBeTruthy());
+    expect(since(at).filter(k => k !== "get")).toEqual(["save-held", "save", "exit"]);
+    expect(writesSent()[2].at - backAt).toBeLessThan(500);
+    expect(exitOf()!.values).toEqual({ q1: "الأحدث" });
+  });
+
+  it("the exit is confirmed while offline: nothing is sent until the connection returns; then the save, then the exit", async () => {
+    server = { ...stateFor("untimed"), attemptPolicy: "strict" };
+    const r = await ready("untimed");
+    await typeAndSend(r, "محفوظة");
+    await waitFor(() => expect(saveLabel(r)).toContain(SAVED));
+    await act(async () => { goOffline(); });
+    type(r, "الأحدث");
+    await advance(1000);
+    const offAt = performance.now();
+    await exitBack(r);
+    await advance(15000);
+    expect(reqs.filter(x => x.at >= offAt)).toEqual([]);
+    await act(async () => { goOnline(); });
+    for (let i = 0; i < 10 && !exitOf(); i++) await advance(1000);
+    await waitFor(() => expect(exitOf()).toBeTruthy());
+    expect(since(offAt).filter(k => k !== "get")).toEqual(["save", "exit"]);
+    expect(exitOf()!.values).toEqual({ q1: "الأحدث" });
+  });
+
+  it("a quick offline / online while the exit's save is in flight, then it fails (503): it is retried on its own chain before the exit", async () => {
+    server = { ...stateFor("untimed"), attemptPolicy: "strict" };
+    const r = await ready("untimed");
+    await strictWithLatestUnsaved(r);
+    const held = deferred(), read = deferred();
+    writes.push(held);
+    const at = await exitBack(r);
+    await waitFor(() => expect(writesSent().length).toBe(2));
+    reads.push(read);                                                    // the reconnect's check is slow
+    await act(async () => { goOffline(); goOnline(); });
+    await act(async () => { held.resolve(response(503, { ok: false, error: "busy" })); });
+    for (let i = 0; i < 10 && !exitOf(); i++) await advance(1000);   // the reconnect's check is still pending: the exit does not wait for it
+    await waitFor(() => expect(exitOf()).toBeTruthy());
+    expect(since(at).filter(k => k !== "get")).toEqual(["save-held", "save", "exit"]);
+    expect(exitOf()!.values).toEqual({ q1: "الأحدث" });
+    await act(async () => { read.resolve(response(200, { ok: true, state: server })); });
+  });
+});
+
 describe("B2 Review Fix 2 — the exit after a refusal, a merge, a close, an adopted attempt", () => {
   it("the exit refused (409, the attempt is still live): the student can go on — «تسليم الآن» submits", async () => {
     server = { ...stateFor("untimed"), attemptPolicy: "strict" };
