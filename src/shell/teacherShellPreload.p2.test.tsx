@@ -38,10 +38,15 @@ function login() {
   fireEvent.change(document.querySelector('input[type="password"]') as HTMLInputElement, { target: { value: "pw" } });
   fireEvent.submit(document.querySelector("form.auth-form") as HTMLFormElement);
 }
-/** Records whether the shell's loading line was EVER in the document (a MutationObserver sees every committed DOM change). */
+/** Records whether the shell's loading line / the session-check screen was EVER in the document (a MutationObserver sees every
+ *  committed DOM change). */
 function watchLoading() {
-  const seen = { loading: false };
-  const check = () => { if ((document.body.textContent || "").includes(LOADING)) seen.loading = true; };
+  const seen = { loading: false, checking: false };
+  const check = () => {
+    const text = document.body.textContent || "";
+    if (text.includes(LOADING)) seen.loading = true;
+    if (text.includes("جارٍ التحقق من الجلسة…")) seen.checking = true;
+  };
   const mo = new MutationObserver(check);
   mo.observe(document.body, { childList: true, subtree: true, characterData: true });
   return { seen, stop: () => { check(); mo.disconnect(); } };
@@ -65,6 +70,7 @@ describe("P2 — the teacher's app shell in the real App", () => {
     watch.stop();
     expect(gate.isTeacherAppShellReady()).toBe(true);
     expect(watch.seen.loading).toBe(false);
+    expect(watch.seen.checking).toBe(false);   // the sign-in button waits («جارٍ الدخول...»): never the session-check screen
   });
 
   it("a stored teacher session loads the shell while the server is still validating it", async () => {
