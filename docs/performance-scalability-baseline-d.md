@@ -227,8 +227,9 @@ The initial graph is **0.1 KB under its budget**: the next change that adds anyt
 budget decision for the owner (raise it, or move code out of the initial graph first); this phase changes neither.
 
 **Update (Phase P2, `docs/performance-initial-bundle-p2.md`):** code moved out of the initial graph, budget unchanged. On `907658d6`
-the initial graph was 127,871 B gzip (129 B of headroom); after P2 it is **121,095 B (118.3 KB), 6,905 B of headroom**: the teacher's
-app shell is its own preloaded chunk and the Question Type Catalog no longer loads at startup. CSS is byte-identical.
+the initial graph was 127,871 B gzip (129 B of headroom); after P2 it is **121,765 B (118.9 KB), 6,235 B of headroom**: the teacher's
+app shell is its own preloaded chunk and the Question Type Catalog no longer loads at startup. CSS is byte-identical. Every other
+budget keeps its headroom within a few bytes; the Learning Reader's first load has 721 B left (739 B before), see that document.
 
 ## How to re-run
 
