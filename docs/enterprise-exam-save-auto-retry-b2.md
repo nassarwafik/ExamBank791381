@@ -15,8 +15,8 @@ no grading rule, official timing, API contract, stored data, service worker or d
 |---|---|---|
 | Automatic retries of a failed save | about **2 s, 5 s, 10 s, 20 s** after the failure each one follows; four retries, five tries in all | `SAVE_RETRY_MS`, `src/student/exam/saveRetry.ts` |
 | Jitter | each delay × [0.8, 1.2] (`Math.random`), so students who lost the server together do not return together | `SAVE_RETRY_JITTER` |
-| Deadline bound | a retry that would come after the attempt's end is moved to **1 s before** it; none once less than 1 s is left | `SAVE_DEADLINE_MARGIN_MS`, `saveRetryDelay` |
-| The save a submit or a strict exit waits for (Review Fix 1) | **1 s, 2 s, 4 s**, no jitter (the chain the page always used for it: 7 s in all), with the same deadline bound | `ACTION_SAVE_RETRY_MS`, `actionSaveRetryDelay` |
+| Deadline bound | a retry that would come after the attempt's end is moved to **1.25 s before** it (the 1 s margin plus a 0.25 s lead, Review Fix 2); none is **sent** once 1 s or less is left, checked again on the server-anchored clock just before it goes out | `SAVE_DEADLINE_MARGIN_MS`, `SAVE_SEND_LEAD_MS`, `saveRetryDelay`, `retryTooLate` |
+| The save a submit or a strict exit waits for (Review Fix 1) | **1 s, 2 s, 4 s**, no jitter (the chain the page always used for it: 7 s in all), with the same deadline bound; the strict exit's has its own counters and waits (Review Fix 2, §1.4) | `ACTION_SAVE_RETRY_MS`, `actionSaveRetryDelay` |
 | Gap after the retries are exhausted | a later edit still saves itself, but not sooner than ~20 s (jittered) after the last failure; near the end the gap shrinks to the time left less 1 s (at least 0) | `exhaustedSaveGap` |
 | Reconnect check (B1, unchanged) | 1 s, 2 s, 4 s | `RECOVER_RETRY_MS` |
 | Autosave debounce (unchanged) | 800 ms | the edit effect |
@@ -77,6 +77,24 @@ the error, and «تم حفظ إجاباتك على الخادم.» after one of 
 - **The save a submit or a strict exit waits for** is retried on the short chain (1 / 2 / 4 s, bounded by the end) and the normal
   schedule returns when the action ends (`endActionSave`). The strict exit is sent only after its save is confirmed or its last try
   failed: save first, then the exit, as before B2.
+- **The strict exit's own save (Review Fix 2, H1b, M3; the coordinator's root principle).** Once a strict exit is confirmed,
+  nothing may shorten or cancel the wait of the exit's own save. From the confirmation until the exit is sent every save runs as
+  the exit's save (`exitSaving`, captured when the save starts): its own back-off (`exitFailures`, `exitGate`, the short chain
+  1 / 2 / 4 s, bounded by the end), its own waits (`exitWaits`), which `resetSaveBackoff` never cancels, and no generation guard
+  (its failures always count on its own chain). While the browser is offline it does not give up: it waits for the connection
+  (`onlineWait`, woken by the reconnect) and then continues with its own gate, so a short outage keeps the original retry time and a
+  long one saves at once after the reconnect. The exit waits for every save queued meanwhile (the merged draft after a
+  `DRAFT_STALE` refusal, the reconnect's own save; at most 8 rounds) and is sent only once the save is confirmed, its chain is
+  exhausted or the server refused it, and it names the attempt it was confirmed for. Audit of `resetSaveBackoff`'s callers: a
+  second back press (now refused, below), going offline, coming back online, the manual retry and the submit (both refused during
+  an exit), the pause (not offered during an exit), the hidden-page exit signal (not sent once the exit is in progress), a new save
+  context (the exit's save then ends on its epoch check and the exit is refused by the server for an older attempt, never graded
+  for the new one) and the time-up finalize (the server grades its draft; the exit's save sees `finalizingRef` and stops): none of
+  them can cut the exit's save short any more. Only closing the page ends these waits — and then nothing is sent after the close,
+  the exit included (§4).
+- **One strict exit at a time (Review Fix 2, H1b).** `backWithoutSubmit` returns at once while an exit is in progress
+  (`exitSentRef`, checked before and after the confirmation), and the back control is disabled while the exit saves and ends the
+  attempt (`leaving`); the answers are read-only then.
 - **Nothing during a strict exit (Review Fix 1, H1).** While the exit saves and ends the attempt (`leaving`, then `strictEnded`)
   the bar offers no «إعادة محاولة الحفظ», and `manualSave` and `submit` refuse while an exit is in progress (`exitSentRef`),
   whatever the bar shows; a 409 on the exit (another attempt is live) clears this state with the rest.
@@ -90,7 +108,8 @@ the error, and «تم حفظ إجاباتك على الخادم.» after one of 
   and the newest is sent. The B1 duplicate-send guard (a confirmed revision is never sent again) is unchanged.
 - **Nothing after the end.** Before every write: not while the time-up finalize runs (`finalizingRef` — this also covers an
   untimed attempt the server closed at its due date, which has no countdown), and not once the server-anchored time left is ≤ 0
-  (this covers the up to 1 s between the end and the next countdown tick). The time-up finalize cancels a pending retry, so it is
+  (this covers the up to 1 s between the end and the next countdown tick). An automatic retry is also not sent once 1 s or less
+  is left before the end or the closing time (Review Fix 2, Q8: before, the re-check allowed a retry up to the end itself). The time-up finalize cancels a pending retry, so it is
   never held back by a back-off; it grades the server's draft as before. The server's own refusal after the end (409) is unchanged.
 - **«تم الحفظ» only on confirmation.** Unchanged: `savedRevision` advances only on a 2xx for the same save context; a lost response
   leaves the answer unsaved until the retry's merged save is confirmed.
@@ -119,7 +138,7 @@ See §3 for the numbers; the test files are in the repository, the browser matri
 
 - `src/student/exam/saveRetry.b2.test.ts` (new module: schedule, jitter bounds, deadline bound, gap; the short chain of a submit or
   a strict exit — 9 tests).
-- `src/StudentExamPage.saveRetry.b2.test.tsx` (74 tests; the real page against a scripted fetch, faked clock, `Math.random`
+- `src/StudentExamPage.saveRetry.b2.test.tsx` (86 tests; the real page against a scripted fetch, faked clock, `Math.random`
   pinned): schedule and repeated outages, 5xx / 503, the error and no storm after it, the confirmed time while retrying, the manual
   retry replacing the pending one, typing during an outage, edits during a wait and during a write, a superseded write's failure,
   a lost response, two tabs, a refresh, another account, a 401, closing the page with a write in flight, a submit during a wait (and
@@ -132,7 +151,10 @@ See §3 for the numbers; the test files are in the repository, the browser matri
   and server busy); the normal schedule after a failed submit; untimed attempts with a due date, a late window, a server clock
   past the due date, and no due date; a queued save after the page closes; a quick offline / online during a write; the hidden
   page's exit signal with a retry pending; a replaced attempt's failing request; the manual retry restarting the count; no button
-  once the time is up (finalize refused) or while pausing.
+  once the time is up (finalize refused) or while pausing. Review Fix 2 added 12: a second back press while the exit's save waits (and in its
+  second wait); outages shorter than 1 s and longer than the chain during the exit's save; the save failing offline in flight; the
+  exit confirmed offline; a quick offline / online then 503; a refused exit then a submit; `DRAFT_STALE` on the exit's save; the page
+  closed during the exit's save; another attempt adopted during it; a retry within the margin before the due date.
 - Existing tests whose setup ran the old 1/2/4 s chain to exhaustion in real time now skip the longer chain on a faked clock
   (`StudentExamPage.save.test.tsx` K / Q, `StudentExamPage.observability.test.tsx` C, the setup of
   `StudentExamPage.reconnect.b1.report.test.tsx`); one B1 test advances past the write's new ~2 s retry instead of relying on real
@@ -222,6 +244,44 @@ date). On the head the pause, the exit and the submit are sent 7–41 ms after t
 
 **Bundle, Review Fix 1:** initial JavaScript 127,869 B (unchanged); the student portal chunk 73,794 → 74,075 B (+281 B).
 
+### 3.2 Review Fix 2 (independent re-review of `cb94305f`: H1b, M3, Q2, Q8 and two older defects)
+
+| Finding | Fix | Fail-first |
+|---|---|---|
+| **H1b** (high, a regression against `cd225bc5`): a second confirmed back press during the exit reset the back-off and cancelled the exit's waiting save; the exit went out ~40 ms after the first failure with the older draft | the exit's own save (§1.4) that no reset cancels; one exit at a time; the back control disabled and the answers read-only during the exit | both tests fail on `cb94305f` (`expected false to be true`: the control enabled; `expected { kind: 'exit', … } to be undefined`); the first fails on `cd225bc5` too (the control enabled during the exit), the second passes there |
+| **M3** (medium, a regression): going offline during the exit's save cancelled its wait and sent the exit at once; on reconnect the exit overtook the save | the exit's save waits for the connection; nothing is sent offline; on reconnect the save first, then the exit | 0.5 s outage: fails on `cb94305f` (`expected [ { kind: 'exit', … } ] to deeply equal []`), passes on `cd225bc5`; 15 s outage: fails on both. Three more orders (the save failing offline in flight, the exit confirmed offline, a quick offline / online then 503): fail on `cb94305f`; the first two fail on `cd225bc5` too |
+| **Q2**: no test pressed anything after a refused exit (409) | a test submits after the refusal (the code already cleared the state) | pin (passes on both) |
+| **Q8**: the re-check before a retry allowed a send up to the closing time itself | none is sent with 1 s or less left (`retryTooLate`); the schedules keep a 0.25 s lead (`leadRemaining`) | fails on `cb94305f` (`expected 2 to be 1`) and on `cd225bc5` (`expected 3 to be 1`) |
+| `DRAFT_STALE` on the exit's save (older than B2): the exit went out before the merged save | the exit waits for every save queued meanwhile | fails on both (`[ 'save-stale', 'exit', 'save' ]`) |
+| The exit named the attempt current when it was sent, not the one confirmed (older than B2) | the confirmed attempt is passed to `confirmStrictExit` | fails on both (`expected 2 to be 1`) |
+| Closing the page during the exit's save (older than B2) | nothing is sent after the close, the exit included; the tab-close case is documented (§4) | the "nothing after the close" test fails on both |
+
+One existing test changed its setup, not its assertions: the late-window test's window grows from 4 s to 5 s so that its 2 s
+retry still fits before the new lead.
+
+**Mutation, Review Fix 2** (the same runner, the strict-policy and B1 suites in its set; each mutant waits for the shared lock;
+files restored and SHA-256 checked, `git status` clean after each run): **31 mutants** — 19 on the exit's own save and its guards,
+Q8 as the reviewer planted it and at the closing time, the lead (2), the reviewer's Q2, and the earlier guards whose code changed
+(the generation guard, the re-check, the button and `manualSave` during the exit, the submit guard, `leaving`, the 409 path).
+**28 killed, 3 survive, all equivalent or redundant with a killed pair:**
+
+- E7 (no re-entry guard at the start of `backWithoutSubmit`): the back control is disabled during the exit (E8, killed), and once
+  the exit is sent the ended screen replaces the bar. E7 with E8 is killed by the second-press test.
+- E9 (no guard after the confirmation): the page's confirmation helper settles an earlier pending confirmation when a new one opens,
+  so two confirmations cannot both resolve true.
+- E18 (a confirmed exit save does not restart the exit's own back-off): the counters are reset when the exit starts and when its
+  save ends, and a second exit save after a confirmed one needs an unsaved answer, which the read-only answers prevent.
+- E16 (closing the page does not end the exit's waits) survived the first run as P13 did: the open-page check before every send
+  stops it; E16 with that check dropped is killed by two tests.
+
+**Browser, Review Fix 2** (the matrix above plus 3 scenarios on the strict policy: a second back press while the exit's save waits
+for its second retry, and a 0.5 s and a 15 s outage while it waits): 87 cases. Head 87 / 87 twice; `cb94305f` 81 / 87 (the back
+control enabled during the exit; the exit attempted while offline, in both outages); `cd225bc5`, the new scenarios only, 4 / 9
+(the same failures, except the 0.5 s outage on the timed attempt). On the head the second press opens no confirmation, the order is
+`503, 503, save, exit` and the latest answer is graded; after an outage the save goes ~0.1 s after the reconnect, then the exit.
+
+**Bundle, Review Fix 2:** see the implementer's report (the initial JavaScript budget, 128,000 B, unchanged).
+
 ## 4. Limitations
 
 - Answers that never reached the server before the end are not graded (unchanged): the time-up finalize grades the server's
@@ -229,8 +289,13 @@ date). On the head the pause, the exit and the submit are sent 7–41 ms after t
 - A submit whose pre-submit save keeps failing waits for that save's short chain (up to 7 s, as before B2, never past the end)
   before it reports «تعذر حفظ إجاباتك بسبب مشكلة في الاتصال…» (decision 5). A strict exit whose save keeps failing is sent after
   the same 7 s and grades the server's draft, as before B2.
-- An edit typed after the strict exit was confirmed (while its save runs) is not part of that save and can be lost; this was so
-  before B2 too.
+- Closing the tab (or the page) while the strict exit's save waits leaves the attempt without an exit: nothing is sent after the
+  close (L1), and the strict-exit marker (`rememberStrictExit`) is written only by the hidden-page signal, which is not sent once
+  the exit is in progress. The attempt stays open (paused by the server's own rules, or ended at its time) and the device copy keeps
+  the answers. This was so before B2 (`cd225bc5`). Writing the marker at the confirmation would make the next opening end the attempt
+  with the server's (older) draft, so it is not done here; it is a separate owner decision.
+- During the strict exit the answers are read-only (Review Fix 2); before, an edit typed then was not part of the exit's save and
+  could be lost.
 - The closing-time bound of an untimed attempt (M2) is the one the page last received from the server; a due date moved later by
   the teacher is seen at the next read. A first send is never bounded by it.
 - Across devices the per-question merge of QA-8 is unchanged: when the same question was changed on two devices, the device
