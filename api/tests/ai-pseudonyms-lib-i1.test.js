@@ -214,6 +214,11 @@ describe("I1-RF2 every registered name is searched, and a code is restored only 
     const s = p.seal(["s1", "s2", "s3"].map(k => p.student(k, "x")).join(" ") + " " + p.cls("a", "x") + " " + p.cls("b", "x"));
     expect(s.restore("«طالب ٣» و«طالب 2» ول«طالب ۱» و« طالب\u00A03 » و«طالب١» في «صف ب» وب«صفأ» و«  صف أ »")).toBe("اسم 3 واسم 2 ولاسم 1 واسم 3 واسم 1 في التاسع وبالعاشر والعاشر");
   });
+  it("one pass: a restored name that itself holds a bracketed code is never read again", () => {
+    const p = createPseudonyms({ students: [{ key: "a", name: "سارة" }, { key: "b", name: "منى «صف أ»" }], classes: [{ key: "c", name: "مجموعة «طالب ٢»" }] });
+    const s = p.seal(p.cls("c", "x") + p.student("a", "x") + p.student("b", "x"));
+    expect(s.restore("«صف أ» ثم «طالب ١» ثم «طالب ٢»")).toBe("مجموعة «طالب ٢» ثم سارة ثم منى «صف أ»");
+  });
   it("K9: a compound name stored glued after «أبو» is found spaced, and stored spaced is found glued", () => {
     for (const [stored, written] of [["أبوبكر سالم", "أبو بكر سالم"], ["أبو بكر سالم", "أبوبكر سالم"], ["عبدالله يوسف", "عبد الله يوسف"]]) {
       const p = createPseudonyms({ students: [{ key: "a", name: stored }] });
