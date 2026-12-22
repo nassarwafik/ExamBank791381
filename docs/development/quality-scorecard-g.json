@@ -1,6 +1,6 @@
 {
   "phase": "G",
-  "baseline": "57f7303ee9a06fed52f3a7f251963c82e12aff13",
+  "baseline": "d36241187bb9a45bcd6321b2655c8412604cc424",
   "fields": [
     "id",
     "domain",
@@ -919,12 +919,12 @@
       "severity": "متوسطة",
       "measurement_method": "عدّ التنزيلات عند 1000 طالب اصطناعي.",
       "pass_condition": "لا تنزيل لتسليمات معلم آخر أو صف مؤرشف.",
-      "status_main": "FAIL",
-      "evidence": "`docs/read-cost-baseline-perf1.md:93` و`:106-110`: 5120 تنزيلًا في كل طلب عند 1000 طالب، 3379 منها لصفوف معلمين آخرين و52 لصف مؤرشف.",
-      "improvement_needed": "دمج المرحلة A2.",
-      "priority": "P1",
+      "status_main": "PASS",
+      "evidence": "`api/tests/analytics-global-scope-reads-a2.test.js:91` و`:109` (المجموعة المنزلة تساوي مجموعة المرجع، ولا تنزيل لتسليمات صفوف المعلم الآخر)؛ `docs/read-cost-baseline-perf1.md:154`: عند 1000 طالب من 5120 تنزيلًا إلى 1689، وسقط 3379 لمعلمين آخرين و52 لصف مؤرشف. المرحلة A2 مدموجة في `d3624118`.",
+      "improvement_needed": "—",
+      "priority": "—",
       "status_after_fix": "PASS",
-      "fix_reference": "المرحلة A2، الطلب 971، الرأس `19dd71e6`؛ المراجعة `review-A2.md`: نظيف"
+      "fix_reference": "—"
     },
     {
       "id": "PF-06",
@@ -1998,7 +1998,7 @@
       "measurement_method": "`npx vitest run` محليًا.",
       "pass_condition": "صفر فشل.",
       "status_main": "PASS",
-      "evidence": "التشغيل الكامل محليًا على رأس الفرع `docs/g-quality-scorecard` (الفرق عن `57f7303e` ثلاثة ملفات: وثيقتان واختبار واحد)؛ الأعداد في تقرير التسليم وجسم طلب الدمج (`docs/development/quality-scorecard-g.md` §8)",
+      "evidence": "التشغيل الكامل محليًا على رأس الفرع `docs/g-quality-scorecard` (الفرق عن `d3624118` ثلاثة ملفات: وثيقتان واختبار واحد)؛ الأعداد في تقرير التسليم وجسم طلب الدمج (`docs/development/quality-scorecard-g.md` §8)",
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
