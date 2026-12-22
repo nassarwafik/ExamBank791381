@@ -366,6 +366,24 @@ describe("B2 — no retry storm, never an older answer over a newer one", () => 
     expect(writesSent().map(w => [w.kind, w.value])).toEqual([["save-held", "أولى"], ["save", "ثانية"]]);
     expect(area(r).value).toBe("ثانية");
   });
+
+  it("a write that fails after a newer edit superseded it still starts the back-off: the newer answer waits ~2 s, it is not sent at once", async () => {
+    server = stateFor("untimed");
+    const r = await ready("untimed");
+    const held = deferred();
+    writes.push(held, 503);
+    await typeAndSend(r, "أولى");
+    type(r, "ثانية");
+    await advance(900);                                                  // the newer edit's save waits behind the held write
+    const failedAt = performance.now();
+    held.resolve(response(503, { ok: false, error: "تعذر الحفظ التلقائي." }));   // the superseded write fails: the server is busy
+    await advance(1500);
+    expect(writesSent().length).toBe(1);                                 // the newer answer is not sent into the busy server at once
+    await advance(700);
+    await waitFor(() => expect(writesSent().length).toBe(2));
+    expect(writesSent()[1].value).toBe("ثانية");
+    expect(writesSent()[1].at - failedAt).toBeGreaterThanOrEqual(1990);
+  });
 });
 
 describe("B2 — a lost response (the write reached the server, the answer did not reach the page)", () => {
@@ -540,6 +558,19 @@ describe("B2 — the attempt's end", () => {
     await advance(60000);
     expect(writesSent().filter(w => w.at >= t0 + 6000)).toEqual([]);
     void r;
+  });
+
+  it("timed: an edit whose save comes due after the end but before the countdown notices it is not sent (the page's own clock is checked before every write)", async () => {
+    server = stateFor("timed", 6050);                                    // the end falls just after a countdown tick: the next tick is ~1 s later
+    const r = await ready("timed");
+    const end = reqs[0].at + 6050;
+    await advanceTo(end - 700);
+    type(r, "في اللحظة الأخيرة");                                        // its save comes due ~0.1 s after the end
+    await advanceTo(end + 400);
+    expect(writesSent()).toEqual([]);
+    await advance(2000);
+    await waitFor(() => expect(reqs.some(x => x.kind === "finalize")).toBe(true));
+    expect(writesSent()).toEqual([]);                                    // nothing was written after the end
   });
 });
 
