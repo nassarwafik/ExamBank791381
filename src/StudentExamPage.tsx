@@ -467,10 +467,14 @@ export default function StudentExamPage({token,assignment,studentName,className,
  // Each recovery takes a ticket: only the LATEST one decides (a superseded check's late failure or success is dropped, and its
  // pending retry stops), and only for the save context it started in (saveEpoch), only while online and only while something is
  // unsaved. A check overtaken by a newer applied read ("skipped") decides on that newer authoritative state instead of giving up.
+ // B1 review fix 2 — a recovery writes ONLY into the attempt it started for: the legacy generation / the attempt identity the unsaved
+ // work belongs to is taken when it starts, and a read that adopted another one (submitted here or elsewhere, a next attempt) ends it
+ // without a write. Before, adoption re-bound the page to the next attempt and an unconfirmed render-failure report of the previous
+ // one was written into it (an empty draft that pre-created the next legacy attempt with a stale report).
  const recoverSeq=useRef(0);
  const recoverAndSave=useCallback(async()=>{
   if(!mountedRef.current||submittingRef.current)return;
-  const mine=++recoverSeq.current,epoch=saveEpoch.current;
+  const mine=++recoverSeq.current,epoch=saveEpoch.current,boundGeneration=dirtyGenerationRef.current,boundAttempt=dirtyAttemptRef.current;
   const live=()=>mountedRef.current&&!submittingRef.current&&!finalizingRef.current&&mine===recoverSeq.current;   // a newer recovery decides
   const unsaved=()=>revision.current>savedRevision.current||failureSyncRef.current!==reportKey(failureReportRef.current);
   const mayRetry=()=>live()&&epoch===saveEpoch.current&&onlineRef.current&&unsaved();
@@ -497,8 +501,8 @@ export default function StudentExamPage({token,assignment,studentName,className,
   // be null (server creates it lazily on the first saveDraft), so gate on canWrite + the SAME generation
   // (attemptsUsed) the snapshot was composed under — never upload an old-generation snapshot as a new attempt.
   const canSave=rs
-   ? (st.canWrite&&!st.attemptExpired&&!!st.activeAttempt&&sameAttempt(attemptId(st),dirtyAttemptRef.current))
-   : (st.canWrite&&Number(st.attemptsUsed||0)===dirtyGenerationRef.current);
+   ? (st.canWrite&&!st.attemptExpired&&!!st.activeAttempt&&sameAttempt(attemptId(st),dirtyAttemptRef.current)&&sameAttempt(attemptId(st),boundAttempt))
+   : (st.canWrite&&Number(st.attemptsUsed||0)===dirtyGenerationRef.current&&dirtyGenerationRef.current===boundGeneration);
   if(canSave){
    const myRevision=revision.current,snapshot=answersRef.current,ctx=attemptId(st),epoch=saveEpoch.current;
    saveQueue.current=saveQueue.current.catch(()=>{}).then(()=>saveDraftSnapshot(snapshot,myRevision,ctx,epoch));
@@ -896,12 +900,14 @@ export default function StudentExamPage({token,assignment,studentName,className,
   // answers and do NOT stamp a stale "couldn't save" message onto the new context.
   if(submitEpoch!==saveEpoch.current)return;
   if(draftMergedRef.current){await settleMergedDraft();return}   // QA-8: another device's answers were merged in — the student reviews before submitting
-  if(savedRevision.current<submitRevision){setError("تعذر حفظ إجاباتك بسبب مشكلة في الاتصال. تحقق من الإنترنت وحاول التسليم مرة أخرى.");return}const identity=identityOf(submitCtx);if(submitEpoch!==saveEpoch.current)return;const submitKey=submitKeyFor(JSON.stringify(submitCtx)+"|"+submitRevision+"|"+Number(stateRef.current?.attemptsUsed||0));const r=await api<{result:Result;state:State}>({method:"POST",body:JSON.stringify({action:"submit",answers:submitSnapshot,...failureField(),...usageField(),...identity,...draftBaseField(),submitKey})});
+  if(savedRevision.current<submitRevision){setError("تعذر حفظ إجاباتك بسبب مشكلة في الاتصال. تحقق من الإنترنت وحاول التسليم مرة أخرى.");return}const identity=identityOf(submitCtx);if(submitEpoch!==saveEpoch.current)return;const submitKey=submitKeyFor(JSON.stringify(submitCtx)+"|"+submitRevision+"|"+Number(stateRef.current?.attemptsUsed||0));const sentReport=reportKey(failureReportRef.current);const r=await api<{result:Result;state:State}>({method:"POST",body:JSON.stringify({action:"submit",answers:submitSnapshot,...failureField(),...usageField(),...identity,...draftBaseField(),submitKey})});
   // The attempt is over on the server. Disarm the strict exit NOW, not at the next render: `submittingRef` is released
   // in `finally` below, before React re-renders, and a hide in that instant would send an exit for a submitted attempt.
   strictArmedRef.current=false;
   // B1 review fix (M-2): the ref follows at once, so a reconnect check overtaken by this answer decides on the submitted state.
-  invalidateReads();setResult(r.result);stateRef.current=r.state;setState(r.state);setStarted(false);setAnswers({});savedRevision.current=revision.current;dropJournal();scrollTop()}catch(e){
+  // B1 review fix 2: the server confirmed the submit WITH the render-failure report it carried, so that report is confirmed too (as
+  // the answers are): nothing of the submitted attempt is left unsaved, and no reconnect check keeps retrying for it.
+  invalidateReads();setResult(r.result);stateRef.current=r.state;setState(r.state);setStarted(false);setAnswers({});savedRevision.current=revision.current;failureSyncRef.current=sentReport;dropJournal();scrollTop()}catch(e){
   // Race at the deadline: a 409 may be an expired attempt (duration OR due-clipped => finalize) or a
   // still-live one (=> resume). Decide from AUTHORITATIVE server state, not the Arabic message text.
   if(isDraftStale(e)){submittingRef.current=false;if(await mergeAfterStaleDraft()){await settleMergedDraft();return}}
