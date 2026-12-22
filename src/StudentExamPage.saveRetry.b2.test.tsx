@@ -81,6 +81,13 @@ function installFetch() {
       server = { ...server, activeAttempt: null, canWrite: server.attemptModelVersion ? false : true, attemptsUsed: 1, draftAnswers: {}, latestResult: result, attempts: [result] };
       return Promise.resolve(response(200, { ok: true, result, state: server }));
     }
+    if (b.action === "pauseAttempt" || b.action === "finalizeIntegrityExit") {
+      reqs.push({ kind: b.action === "pauseAttempt" ? "pause" : "exit", at, token, values: valuesOf(b.answers) });
+      const result = { attemptNumber: 1, submittedAt: SERVER_NOW, score: 0, totalMarks: 10, percentage: 0, manualReviewMarks: 10, finalized: false };
+      server = b.action === "pauseAttempt" ? { ...server, activeAttempt: { ...(server.activeAttempt as Record<string, unknown>), status: "paused" } }
+        : { ...server, activeAttempt: null, canWrite: false, attemptsUsed: 1, draftAnswers: {}, latestResult: result, attempts: [result] };
+      return Promise.resolve(response(200, { ok: true, result, state: server }));
+    }
     if (b.action !== "saveDraft") return Promise.resolve(response(400, { ok: false, error: "unexpected" }));
     const values = valuesOf(b.answers), value = values.q1, rec: Req = { kind: "save", at, token, value, values };
     reqs.push(rec);
@@ -572,6 +579,46 @@ describe("B2 — the attempt's end", () => {
     await waitFor(() => expect(reqs.some(x => x.kind === "finalize")).toBe(true));
     expect(writesSent()).toEqual([]);                                    // nothing was written after the end
   });
+
+  it("timed: the server reports the attempt over (a visibility check) while a retry waits: the finalize starts at once, not after the back-off; nothing more is written", async () => {
+    server = stateFor("timed");
+    const r = await ready("timed");
+    writes.push(503);
+    await typeAndSend(r, "قبل الإنهاء");
+    const failedAt = performance.now();
+    await advance(300);                                                  // the retry would come ~2 s after the failure
+    server = { ...server, attemptExpired: true, canWrite: false, effectiveAttemptEndsAt: SERVER_NOW,
+      activeAttempt: { ...(server.activeAttempt as Record<string, unknown>), endsAt: SERVER_NOW } };   // the teacher ended it / the server's time is up
+    const before = reqs.length;
+    Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "visible" });
+    document.dispatchEvent(new Event("visibilitychange"));
+    await waitFor(() => expect(reqs.some(x => x.kind === "finalize")).toBe(true));
+    const finalizeAt = reqs.find(x => x.kind === "finalize")!.at;
+    expect(finalizeAt - failedAt).toBeLessThan(1500);                    // not held back by the pending retry (~2 s)
+    await advance(30000);
+    expect(reqs.slice(before).filter(x => x.kind.startsWith("save"))).toEqual([]);
+    expect(writesSent().length).toBe(1);
+    void r;
+  });
+
+  it("untimed: a save refused because the attempt is over (409) while a newer edit's save waits in the queue: that save is not sent; the finalize grades the server draft", async () => {
+    server = stateFor("untimed");
+    const r = await ready("untimed");
+    const held = deferred(), check = deferred();
+    writes.push(held);
+    await typeAndSend(r, "أولى");
+    server = { ...server, attemptExpired: true, canWrite: false };      // the due date passed (QA2-2): the server closes the attempt
+    reads.push(check);
+    held.resolve(response(409, { ok: false, error: "انتهى وقت المحاولة." }));
+    await waitFor(() => expect(reqs.filter(x => x.kind === "get").length).toBe(2));   // the reconcile check is in flight
+    type(r, "ثانية");
+    await advance(900);                                                  // the newer edit's save is queued behind the refused one
+    check.resolve(response(200, { ok: true, state: server }));
+    await waitFor(() => expect(reqs.some(x => x.kind === "finalize")).toBe(true));
+    await advance(30000);
+    expect(writesSent().map(w => [w.kind, w.value])).toEqual([["save-held", "أولى"]]);   // nothing written into the closed attempt
+    void r;
+  });
 });
 
 describe("B2 — 409 conflicts during the retries", () => {
@@ -639,5 +686,135 @@ describe("B2 — the connection drops during the back-off", () => {
     held.resolve(response(200, { ok: true, state: server }));
     await waitFor(() => expect(saveLabel(r)).toContain(SAVED));
     expect(writesSent().filter(w => w.at >= backAt).map(w => w.kind)).toEqual(["save"]);
+  });
+});
+
+describe("B2 — the back-off restarts with the server's answer and ends with its save context", () => {
+  it("after a confirmed save the back-off starts again from 2 s: a later failure is retried 2 s after it, not 5 s", async () => {
+    server = stateFor("untimed");
+    const r = await ready("untimed");
+    writes.push(503);
+    await typeAndSend(r, "أولى");
+    await advance(2100);
+    await waitFor(() => expect(saveLabel(r)).toContain(SAVED));          // the retry was confirmed
+    writes.push(503);
+    const failedAt = await typeAndSend(r, "ثانية");                      // a later failure
+    await advance(1700);
+    expect(writesSent().length).toBe(3);
+    await advance(500);
+    await waitFor(() => expect(writesSent().length).toBe(4));
+    expect(writesSent()[3].at - failedAt).toBeLessThan(2600);
+    await waitFor(() => expect(saveLabel(r)).toContain(SAVED));
+  });
+
+  it("a 409 answer (another device saved: DRAFT_STALE) restarts the back-off: the merged save's failure is retried 2 s after it, not 5 s", async () => {
+    server = stateFor("untimed");
+    const r = await ready("untimed");
+    writes.push(503, "ok", 503);
+    const firstFail = await typeAndSend(r, "من هنا");
+    server = { ...server, draftAnswers: { q2: { kind: "text", value: "من جهاز آخر" } }, draftRevision: Number(server.draftRevision) + 1 };   // another device saved meanwhile
+    await advanceTo(firstFail + 2100);
+    await waitFor(() => expect(writesSent().length).toBe(3));             // the retry was refused as stale; the merged save failed (503)
+    expect(writesSent().map(w => w.kind)).toEqual(["save-503", "save-stale", "save-503"]);
+    const mergedFail = performance.now();
+    await advance(1700);
+    expect(writesSent().length).toBe(3);
+    await advance(600);
+    await waitFor(() => expect(writesSent().length).toBe(4));
+    expect(writesSent()[3].at - mergedFail).toBeLessThan(2600);
+    await waitFor(() => expect(saveLabel(r)).toContain(SAVED));
+  });
+
+  it("another attempt is adopted while a failed save of the old one waits: the old retry is dropped, and the new attempt's first save goes after the usual 0.8 s", async () => {
+    server = stateFor("untimed");
+    const r = await ready("untimed");
+    writes.push(503, 503);
+    const firstFail = await typeAndSend(r, "في المحاولة الأولى");
+    await advanceTo(firstFail + 2100);
+    await waitFor(() => expect(writesSent().length).toBe(2));            // the next retry would come 5 s later
+    await act(async () => {});
+    server = { ...stateFor("untimed"), activeAttempt: { attemptNumber: 2, startedAt: "2026-01-01T10:29:00.000Z", endsAt: "", status: "started", attemptEpoch: 1 }, attemptsUsed: 1 };   // another tab started attempt 2
+    Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "visible" });
+    document.dispatchEvent(new Event("visibilitychange"));
+    await waitFor(() => expect(area(r).value).toBe(""));                 // attempt 2's (empty) draft is shown
+    type(r, "في المحاولة الثانية");
+    const typedAt = performance.now();
+    await advance(1000);
+    await waitFor(() => expect(writesSent().length).toBe(3));
+    expect(writesSent()[2]).toMatchObject({ kind: "save", value: "في المحاولة الثانية" });
+    expect(writesSent()[2].at - typedAt).toBeLessThan(1500);             // not after the old attempt's back-off
+    await advance(30000);
+    expect(writesSent().filter(w => w.value === "في المحاولة الأولى").length).toBe(2);   // the old attempt's answer was never sent again
+  });
+
+  it("«حفظ مؤقت والخروج» while a failed save waits: the pause (which carries the answers) is sent at once, not after the back-off", async () => {
+    server = { ...stateFor("untimed"), attemptPolicy: "pausable" };
+    const r = await ready("untimed");
+    writes.push(503, 503);
+    const firstFail = await typeAndSend(r, "قبل الإيقاف");
+    await advanceTo(firstFail + 2100);
+    await waitFor(() => expect(writesSent().length).toBe(2));            // the next retry would come 5 s later
+    await act(async () => {});
+    fireEvent.click(r.getByRole("button", { name: "حفظ مؤقت والخروج" }));
+    fireEvent.click(await r.findByRole("button", { name: "حفظ والخروج" }));
+    const confirmedAt = performance.now();
+    await waitFor(() => expect(reqs.some(x => x.kind === "pause")).toBe(true));
+    const pause = reqs.find(x => x.kind === "pause")!;
+    expect(pause.at - confirmedAt).toBeLessThan(1500);
+    expect(pause.values).toEqual({ q1: "قبل الإيقاف" });
+    await advance(30000);
+    expect(writesSent().length).toBe(2);                                 // the pending retry never fired
+  });
+
+  it("strict: «إنهاء المحاولة والمغادرة» while a failed save waits: the latest answer is saved at once, then the exit; the pending retry never fires", async () => {
+    server = { ...stateFor("untimed"), attemptPolicy: "strict" };
+    const r = await ready("untimed");
+    writes.push(503, 503);
+    const firstFail = await typeAndSend(r, "قبل المغادرة");
+    await advanceTo(firstFail + 2100);
+    await waitFor(() => expect(writesSent().length).toBe(2));            // the next retry would come 5 s later
+    await act(async () => {});
+    fireEvent.click(r.getAllByRole("button", { name: /العودة|رجوع/ })[0]);
+    fireEvent.click(await r.findByRole("button", { name: "إنهاء المحاولة والمغادرة" }));
+    const confirmedAt = performance.now();
+    await waitFor(() => expect(reqs.some(x => x.kind === "exit")).toBe(true));
+    const after = reqs.filter(x => x.at >= confirmedAt).map(x => x.kind);
+    expect(after).toEqual(["save", "exit"]);
+    expect(reqs.find(x => x.kind === "exit")!.at - confirmedAt).toBeLessThan(1500);
+    expect(server.draftAnswers).toEqual({});                             // closed by the exit (its result shown)
+    await advance(30000);
+    expect(writesSent().length).toBe(3);
+  });
+
+  it("no «إعادة محاولة الحفظ» while the submit is in progress, even when its save is retried", async () => {
+    server = stateFor("untimed");
+    const r = await ready("untimed");
+    await typeAndSend(r, "محفوظة");
+    await waitFor(() => expect(saveLabel(r)).toContain(SAVED));
+    type(r, "قبل التسليم");
+    writes.push(503);
+    fireEvent.click(await r.findByRole("button", { name: "مراجعة الإجابات" }));
+    fireEvent.click(await r.findByRole("button", { name: "تسليم الامتحان" }));
+    fireEvent.click(await r.findByRole("button", { name: "تسليم الآن" }));
+    await waitFor(() => expect(writesSent().length).toBe(2));
+    await waitFor(() => expect(saveLabel(r)).toContain(RETRYING));       // the submit's save failed and waits for its retry
+    expect(retryButton(r)).toBeNull();                                   // the submit is in progress: no second save path
+    await advance(2200);
+    await waitFor(() => expect(reqs.some(x => x.kind === "submit")).toBe(true));
+    expect(valuesOf(submitted)).toEqual({ q1: "قبل التسليم" });
+  });
+});
+
+describe("B2 — closing the page", () => {
+  it("the page closes while a write is in flight; that write fails afterwards: no retry is sent", async () => {
+    server = stateFor("untimed");
+    const r = await ready("untimed");
+    const held = deferred();
+    writes.push(held);
+    await typeAndSend(r, "عند الإغلاق");
+    r.unmount();
+    held.reject(outage());
+    await advance(60000);
+    expect(writesSent().length).toBe(1);
   });
 });
