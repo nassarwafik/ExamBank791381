@@ -30,10 +30,10 @@ import { SUB, FROM, TO, school, instrument, strip, folders } from "./fixtures/an
 const FULL_SCAN = { selectSubmissionNames: names => names, scopedSubmissionReads: false };
 afterEach(() => { setReadConcurrency(8); });
 // Runs the same scope twice on identical data: full scan (prefilter disabled) and R28; returns both + counters.
-async function compare(seed, scope) {
+async function compare(seed, scope, deps = undefined) {
   const ref = await computeTeacherAnalytics(createMemoryContainer(seed).container, scope, FULL_SCAN);
   const ctx = createMemoryContainer(seed); const st = instrument(ctx);
-  const out = await computeTeacherAnalytics(ctx.container, scope);
+  const out = await computeTeacherAnalytics(ctx.container, scope, deps);
   return { ref: strip(ref), out: strip(out), st };
 }
 const SCOPES = { global: {}, class: { classId: "c1" }, student: { classId: "c1", studentId: "s02" }, range: { fromMs: FROM, toMs: TO }, rangeClass: { classId: "c2", fromMs: FROM, toMs: TO }, studentRange: { classId: "c2", studentId: "s11", fromMs: FROM, toMs: TO } };  // Phase 8A: a studentId always carries its classId
@@ -89,21 +89,24 @@ describe("C. operation counts — one submissions list, downloads only under can
     expect(st.lists.sort()).toEqual(["platform/assignments/", "platform/classes/", SUB, "platform/users/"]);
     expect(st.uploads).toBe(0); expect(st.dups()).toBe(0);
   });
-  it("C2 global scope downloads exactly the blobs of published assignments (all classes) — never draft/archived/history folders", async () => {
+  it("C2 global scope downloads exactly the blobs of published assignments of its canonical-active classes — never draft/archived/history folders, never an archived class's (Phase A2)", async () => {
     const { st } = await compare(school({ history: 5 }), {});
-    expect(folders(st.subs())).toEqual(["P1", "P2", "P3", "P4", "P_old"]);
-    expect(st.subs()).toHaveLength(4 + 3 + 2 + 2 + 1);
+    // Phase A2: P4 (published in the archived class c3, which contributes nothing to the global answer) is no longer downloaded
+    expect(folders(st.subs())).toEqual(["P1", "P2", "P3", "P_old"]);
+    expect(st.subs()).toHaveLength(4 + 3 + 2 + 2);
+    const pre = await compare(school({ history: 5 }), {}, { scopedGlobalReads: false });                 // the pre-A2 set
+    expect(folders(pre.st.subs())).toEqual(["P1", "P2", "P3", "P4", "P_old"]); expect(pre.out).toEqual(pre.ref);
     // users/classes/assignments are still read in full (membership authority = user documents)
     expect(st.downloads.filter(n => n.startsWith("platform/users/"))).toHaveLength(9);
     expect(st.downloads.filter(n => n.startsWith("platform/assignments/"))).toHaveLength(9 + 5);
   });
   it("C3 date-range scope downloads only in-range published assignment folders", async () => {
     const { st } = await compare(school({ history: 5 }), { fromMs: FROM, toMs: TO });
-    expect(folders(st.subs())).toEqual(["P1", "P2", "P3", "P4"]);
+    expect(folders(st.subs())).toEqual(["P1", "P2", "P3"]);                                              // Phase A2: not P4 (archived class c3)
   });
   it("C4 (superseded by Phase 8E-3) class scope no longer downloads the global set: only the selected class's candidate folders are listed and downloaded, never the whole prefix", async () => {
     const g = await compare(school({ history: 5 }), {}); const c = await compare(school({ history: 5 }), { classId: "c1" });
-    expect(g.st.subs()).toHaveLength(12); expect(folders(g.st.subs())).toEqual(["P1", "P2", "P3", "P4", "P_old"]);   // global: unchanged
+    expect(g.st.subs()).toHaveLength(11); expect(folders(g.st.subs())).toEqual(["P1", "P2", "P3", "P_old"]);   // global (Phase A2: not the archived class c3's P4)
     expect(c.st.subs()).toHaveLength(9); expect(folders(c.st.subs())).toEqual(["P1", "P2", "P_old"]);                // class c1: its published work only
     expect(c.st.lists).not.toContain(SUB); expect(c.st.subLists().sort()).toEqual([SUB + "P1/", SUB + "P2/", SUB + "P_old/"]);
     expect(c.out).toEqual(c.ref);
@@ -172,7 +175,7 @@ describe("G. scalability — archived history no longer drives current-scope dow
   it("G1 the current-scope submission download set is identical with 0, 20 and 200 archived assignments of history", async () => {
     const a = await compare(school({ history: 0 }), {}); const b = await compare(school({ history: 20 }), {}); const c = await compare(school({ history: 200 }), {});
     expect(b.st.subs()).toEqual(a.st.subs()); expect(c.st.subs()).toEqual(a.st.subs());
-    expect(c.st.subs()).toHaveLength(12);
+    expect(c.st.subs()).toHaveLength(11);                                                                // Phase A2: 12 before (incl. the archived class c3's P4)
     // the full scan would have downloaded the history too (the pre-R28 cost)
     expect(Object.keys(school({ history: 200 })).filter(n => n.startsWith(SUB))).toHaveLength(12 + 5 + 800);
     for (const r of [a, b, c]) { expect(r.out).toEqual(r.ref); expect(r.st.lists.filter(p => p === SUB)).toHaveLength(1); }
