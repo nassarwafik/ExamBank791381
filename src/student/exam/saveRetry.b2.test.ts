@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SAVE_DEADLINE_MARGIN_MS, SAVE_RETRY_JITTER, SAVE_RETRY_MS, exhaustedSaveGap, jittered, saveRetryDelay } from "./saveRetry";
+import { ACTION_SAVE_RETRY_MS, SAVE_DEADLINE_MARGIN_MS, SAVE_RETRY_JITTER, SAVE_RETRY_MS, actionSaveRetryDelay, exhaustedSaveGap, jittered, saveRetryDelay } from "./saveRetry";
 
 // B2 — the schedule of the automatic retries of a failed save (docs/enterprise-exam-save-auto-retry-b2.md §2).
 describe("B2 — saveRetryDelay: about 2 s, 5 s, 10 s, 20 s, ±20 %, bounded by the attempt's time left", () => {
@@ -70,5 +70,20 @@ describe("B2 — saveRetryDelay: about 2 s, 5 s, 10 s, 20 s, ±20 %, bounded by 
       expect(gap).toBeGreaterThanOrEqual(0);
       expect(gap).toBeLessThanOrEqual(Math.max(0, remaining - 1000));
     }
+  });
+});
+
+describe("B2 Review Fix 1 — actionSaveRetryDelay: the save a submit or a strict exit waits for (1 s, 2 s, 4 s, as before B2)", () => {
+  it("the short chain exactly, no jitter, then none", () => {
+    expect(ACTION_SAVE_RETRY_MS).toEqual([1000, 2000, 4000]);
+    expect([0, 1, 2, 3].map(n => actionSaveRetryDelay(n, null))).toEqual([1000, 2000, 4000, null]);
+    expect(actionSaveRetryDelay(-1, null)).toBeNull();
+    expect(actionSaveRetryDelay(0.5, null)).toBeNull();
+  });
+  it("bounded by the time left like every retry: moved to the margin before the end, none once it has passed", () => {
+    expect(actionSaveRetryDelay(2, 3000)).toBe(2000);
+    expect(actionSaveRetryDelay(0, 1500)).toBe(500);
+    expect(actionSaveRetryDelay(0, SAVE_DEADLINE_MARGIN_MS)).toBeNull();
+    expect(actionSaveRetryDelay(0, 0)).toBeNull();
   });
 });

@@ -23,7 +23,8 @@ export function jittered(base: number, random: number): number {
 /**
  * The delay before the next automatic retry, or null when there is none: `failures` is the number of failed tries already counted
  * before this one (0 → the first retry, ~2 s); after the fourth retry there is no other. `remainingMs` is the attempt's time left
- * on the server-anchored clock (null: the attempt has no end, e.g. a legacy untimed draft).
+ * on the server-anchored clock: the attempt's end when it is timed, else the assignment's closing time (the due date, or the end of
+ * the late window) when it has one; null when it has neither (an untimed attempt with no due date).
  */
 export function saveRetryDelay(failures: number, random: number, remainingMs: number | null): number | null {
   if (!Number.isInteger(failures) || failures < 0 || failures >= SAVE_RETRY_MS.length) return null;
@@ -45,4 +46,19 @@ export function exhaustedSaveGap(random: number, remainingMs: number | null): nu
   if (remainingMs === null) return gap;
   const room = remainingMs - SAVE_DEADLINE_MARGIN_MS;
   return room > 0 ? Math.min(gap, room) : 0;
+}
+
+/**
+ * The save that a submit or a strict exit waits for before it is sent (Review Fix 1, M1). It is retried on the short chain the page
+ * always used for it — 1 s, 2 s, 4 s, no jitter: the student is waiting for it, and its total (7 s) stays at the behaviour before
+ * B2. The same deadline bound applies. Null when no retry is left.
+ */
+export const ACTION_SAVE_RETRY_MS = [1000, 2000, 4000] as const;
+export function actionSaveRetryDelay(failures: number, remainingMs: number | null): number | null {
+  if (!Number.isInteger(failures) || failures < 0 || failures >= ACTION_SAVE_RETRY_MS.length) return null;
+  const delay: number = ACTION_SAVE_RETRY_MS[failures];
+  if (remainingMs === null) return delay;
+  const room = remainingMs - SAVE_DEADLINE_MARGIN_MS;
+  if (!(room > 0)) return null;
+  return Math.min(delay, room);
 }

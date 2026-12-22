@@ -48,6 +48,8 @@ type Req = { kind: string; at: number; token: string; value?: string; values?: R
 let server: Record<string, unknown>;
 let reads: Array<"ok" | "fail" | Deferred> = [], writes: WriteOutcome[] = [], reqs: Req[] = [], finalized: Record<string, unknown> | null = null;
 let submitted: Record<string, unknown> | null = null;
+// Review Fix 1: a request of this kind may be held (pause / exit / submit), and the time-up finalize may be refused (5xx).
+let holds: Record<string, Deferred> = {}, finalizeStatuses: number[] = [];
 const valuesOf = (answers: unknown) => Object.fromEntries(Object.entries((answers || {}) as Record<string, { value?: string }>).map(([k, v]) => [k, v && v.value]));
 function apply(b: Record<string, unknown>) {
   const revision = Number(server.draftRevision) + 1;
@@ -55,7 +57,7 @@ function apply(b: Record<string, unknown>) {
   return response(200, { ok: true, savedAt: server.draftSavedAt, draftRevision: revision, serverNow: SERVER_NOW });
 }
 function installFetch() {
-  reads = []; writes = []; reqs = []; finalized = null; submitted = null;
+  reads = []; writes = []; reqs = []; finalized = null; submitted = null; holds = {}; finalizeStatuses = [];
   (globalThis as { fetch?: unknown }).fetch = vi.fn((url: string, init?: RequestInit) => {
     const method = (init && init.method) || "GET", at = performance.now(), token = new Headers(init?.headers || {}).get("x-student-token") || "";
     if (!url.includes("/api/student-submission/")) return Promise.resolve(response(404, { ok: false, error: "nf" }));
@@ -69,6 +71,8 @@ function installFetch() {
     const b = JSON.parse(String(init?.body || "{}")) as Record<string, unknown>;
     if (b.action === "finalizeTimedOutAttempt") {
       reqs.push({ kind: "finalize", at, token });
+      const refused = finalizeStatuses.shift();
+      if (refused) return Promise.resolve(response(refused, { ok: false, error: "تعذر إنهاء المحاولة." }));
       finalized = server.draftAnswers as Record<string, unknown>;   // the time-up finalize grades the SERVER draft
       const result = { attemptNumber: 1, submittedAt: SERVER_NOW, score: 0, totalMarks: 10, percentage: 0, manualReviewMarks: 10, finalized: false, timedOut: true };
       server = { ...server, activeAttempt: null, canWrite: false, attemptsUsed: 1, draftAnswers: {}, latestResult: result, attempts: [result] };
@@ -76,13 +80,17 @@ function installFetch() {
     }
     if (b.action === "submit") {
       reqs.push({ kind: "submit", at, token, values: valuesOf(b.answers) });
+      if (holds.submit) return holds.submit.promise;
       submitted = b.answers as Record<string, unknown>;
       const result = { attemptNumber: 1, submittedAt: SERVER_NOW, score: 0, totalMarks: 10, percentage: 0, manualReviewMarks: 10, finalized: false };
       server = { ...server, activeAttempt: null, canWrite: server.attemptModelVersion ? false : true, attemptsUsed: 1, draftAnswers: {}, latestResult: result, attempts: [result] };
       return Promise.resolve(response(200, { ok: true, result, state: server }));
     }
     if (b.action === "pauseAttempt" || b.action === "finalizeIntegrityExit") {
-      reqs.push({ kind: b.action === "pauseAttempt" ? "pause" : "exit", at, token, values: valuesOf(b.answers) });
+      // a pause carries the answers; an exit grades the SERVER draft, recorded as it was when the exit arrived
+      reqs.push({ kind: b.action === "pauseAttempt" ? "pause" : "exit", at, token, values: valuesOf(b.action === "pauseAttempt" ? b.answers : server.draftAnswers) });
+      const hold = holds[b.action === "pauseAttempt" ? "pause" : "exit"];
+      if (hold) return hold.promise;
       const result = { attemptNumber: 1, submittedAt: SERVER_NOW, score: 0, totalMarks: 10, percentage: 0, manualReviewMarks: 10, finalized: false };
       server = b.action === "pauseAttempt" ? { ...server, activeAttempt: { ...(server.activeAttempt as Record<string, unknown>), status: "paused" } }
         : { ...server, activeAttempt: null, canWrite: false, attemptsUsed: 1, draftAnswers: {}, latestResult: result, attempts: [result] };
@@ -836,5 +844,358 @@ describe("B2 — closing the page", () => {
     held.reject(outage());
     await advance(60000);
     expect(writesSent().length).toBe(1);
+  });
+});
+
+// ── Review Fix 1 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+const exitBack = async (r: Mounted) => {
+  fireEvent.click(r.getAllByRole("button", { name: /العودة|رجوع/ })[0]);
+  fireEvent.click(await r.findByRole("button", { name: "إنهاء المحاولة والمغادرة" }));
+  return performance.now();
+};
+const submitNow = async (r: Mounted) => {
+  fireEvent.click(await r.findByRole("button", { name: "مراجعة الإجابات" }));
+  fireEvent.click(await r.findByRole("button", { name: "تسليم الامتحان" }));
+  fireEvent.click(await r.findByRole("button", { name: "تسليم الآن" }));
+  return performance.now();
+};
+const pauseNow = async (r: Mounted) => {
+  fireEvent.click(r.getByRole("button", { name: "حفظ مؤقت والخروج" }));
+  fireEvent.click(await r.findByRole("button", { name: "حفظ والخروج" }));
+  return performance.now();
+};
+const since = (at: number) => reqs.filter(x => x.at >= at).map(x => x.kind);
+async function exhaust(r: Mounted, value: string) {                     // five failed tries: the error and its button
+  writes.push(500, 500, 500, 500, 500);
+  await typeAndSend(r, value);
+  for (let i = 0; i < 10 && writesSent().length < 5; i++) await advance(5000);
+  await waitFor(() => expect(writesSent().length).toBe(5));
+  await waitFor(() => expect(saveLabel(r)).toContain(ERROR));
+  expect(retryButton(r)).not.toBeNull();
+}
+
+describe("B2 Review Fix 1 — the strict exit's save (H1)", () => {
+  it("strict: the exit's save fails and waits: no «إعادة محاولة الحفظ»; the save is retried, confirmed, and only then the exit is sent — it grades the latest answer", async () => {
+    server = { ...stateFor("untimed"), attemptPolicy: "strict" };
+    const r = await ready("untimed");
+    await typeAndSend(r, "محفوظة");
+    await waitFor(() => expect(saveLabel(r)).toContain(SAVED));
+    type(r, "الأحدث");
+    writes.push(503);
+    const at = await exitBack(r);
+    await waitFor(() => expect(writesSent().length).toBe(2));            // the exit's save failed (503) and waits for its retry
+    await act(async () => {});
+    expect(retryButton(r)).toBeNull();                                   // no second save path while the exit owns the queue
+    await advance(1100);
+    await waitFor(() => expect(reqs.some(x => x.kind === "exit")).toBe(true));
+    expect(since(at)).toEqual(["save-503", "save", "exit"]);             // save first, then the exit — as before B2
+    expect(reqs.find(x => x.kind === "exit")!.values).toEqual({ q1: "الأحدث" });   // the exit graded the latest answer
+  });
+
+  it("strict: the exit's save keeps failing: the short chain (1 s, 2 s, 4 s) ends, then the exit — never before its save's last try", async () => {
+    server = { ...stateFor("untimed"), attemptPolicy: "strict" };
+    const r = await ready("untimed");
+    await typeAndSend(r, "محفوظة");
+    await waitFor(() => expect(saveLabel(r)).toContain(SAVED));
+    type(r, "الأحدث");
+    writes.push(503, 503, 503, 503);
+    const at = await exitBack(r);
+    for (let i = 0; i < 12 && !reqs.some(x => x.kind === "exit"); i++) { expect(retryButton(r)).toBeNull(); await advance(1000); }
+    await waitFor(() => expect(reqs.some(x => x.kind === "exit")).toBe(true));
+    expect(since(at)).toEqual(["save-503", "save-503", "save-503", "save-503", "exit"]);
+    const ex = reqs.find(x => x.kind === "exit")!, lastSave = writesSent()[writesSent().length - 1];
+    expect(ex.at).toBeGreaterThanOrEqual(lastSave.at);
+    expect(ex.at - at).toBeLessThanOrEqual(7500);                        // the chain before B2 took 7 s
+  });
+});
+
+describe("B2 Review Fix 1 — a request in flight when the student submits, pauses or exits (M1)", () => {
+  it("pause: the request in flight fails after the click: no new chain — the pause (which carries the answers) is sent at once", async () => {
+    server = { ...stateFor("untimed"), attemptPolicy: "pausable" };
+    const r = await ready("untimed");
+    const held = deferred();
+    writes.push(held, 503, 503, 503);
+    await typeAndSend(r, "أثناء الطلب");
+    const at = await pauseNow(r);
+    const failedAt = performance.now();
+    held.resolve(response(503, { ok: false, error: "busy" }));
+    await waitFor(() => expect(reqs.some(x => x.kind === "pause")).toBe(true));
+    const pause = reqs.find(x => x.kind === "pause")!;
+    expect(pause.at - failedAt).toBeLessThan(500);
+    expect(pause.values).toEqual({ q1: "أثناء الطلب" });
+    await advance(60000);
+    expect(since(at)).toEqual(["pause"]);                                // the failed request was never retried
+  });
+
+  it("strict exit: the request in flight fails after the click: the exit's own save goes at once on the short chain; the exit follows within 7 s", async () => {
+    server = { ...stateFor("untimed"), attemptPolicy: "strict" };
+    const r = await ready("untimed");
+    const held = deferred();
+    writes.push(held, 503, 503, 503, 503);
+    await typeAndSend(r, "أثناء الطلب");
+    await exitBack(r);
+    const failedAt = performance.now();
+    held.resolve(response(503, { ok: false, error: "busy" }));
+    for (let i = 0; i < 10 && !reqs.some(x => x.kind === "exit"); i++) await advance(1000);
+    await waitFor(() => expect(reqs.some(x => x.kind === "exit")).toBe(true));
+    const after = reqs.filter(x => x.at >= failedAt);
+    expect(after.map(x => x.kind)).toEqual(["save-503", "save-503", "save-503", "save-503", "exit"]);
+    expect(after[0].at - failedAt).toBeLessThan(500);                    // at once, not after a back-off
+    expect(after[4].at - failedAt).toBeLessThanOrEqual(7500);            // before B2: 7 s
+  });
+
+  it("submit: the request in flight fails after the click and the server stays busy: the submit's save goes at once, the short chain ends within 7 s with «تعذر حفظ إجاباتك…»; nothing is submitted or retried afterwards", async () => {
+    server = stateFor("timed");
+    const r = await ready("timed");
+    const held = deferred();
+    writes.push(held, 503, 503, 503, 503, 503, 503);
+    await typeAndSend(r, "أثناء الطلب");
+    await submitNow(r);
+    const failedAt = performance.now();
+    held.resolve(response(503, { ok: false, error: "busy" }));
+    for (let i = 0; i < 10 && !(r.container.textContent || "").includes("تعذر حفظ إجاباتك"); i++) await advance(1000);
+    await waitFor(() => expect(r.container.textContent).toContain("تعذر حفظ إجاباتك"));
+    const after = reqs.filter(x => x.at >= failedAt);
+    expect(after.map(x => x.kind)).toEqual(["save-503", "save-503", "save-503", "save-503"]);
+    expect(after[0].at - failedAt).toBeLessThan(500);
+    expect(performance.now() - failedAt).toBeLessThanOrEqual(8000);       // before B2: about 14 s
+    await advance(60000);
+    expect(reqs.filter(x => x.at >= failedAt).length).toBe(4);
+  });
+
+  it("submit: the request in flight fails after the click, the server is back: the submit's save goes at once, then the submit", async () => {
+    server = stateFor("untimed");
+    const r = await ready("untimed");
+    const held = deferred();
+    writes.push(held);
+    await typeAndSend(r, "أثناء الطلب");
+    await submitNow(r);
+    const failedAt = performance.now();
+    held.resolve(response(503, { ok: false, error: "busy" }));
+    await waitFor(() => expect(reqs.some(x => x.kind === "submit")).toBe(true));
+    expect(reqs.filter(x => x.at >= failedAt).map(x => x.kind)).toEqual(["save", "submit"]);
+    expect(reqs.find(x => x.kind === "submit")!.at - failedAt).toBeLessThan(500);
+    expect(valuesOf(submitted)).toEqual({ q1: "أثناء الطلب" });
+  });
+});
+
+describe("B2 Review Fix 1 — an untimed attempt with a due date (M2)", () => {
+  const dueIn = (ms: number) => new Date(Date.parse(SERVER_NOW) + ms).toISOString();
+  it("the retries are bounded by the due date (1 s before it, server-anchored): none at or after it — the error and its button instead", async () => {
+    server = { ...stateFor("untimed"), effectiveDueAt: dueIn(3000) };
+    const r = await ready("untimed");
+    const due = reqs[0].at + 3000;
+    writes.push(503, 503, 503);
+    await typeAndSend(r, "قبل الموعد");                                  // fails at ~0.85 s
+    await advance(20000);
+    const sent = writesSent();
+    expect(sent.length).toBe(2);                                         // the 2 s retry was moved to 1 s before the due date; no other
+    expect(due - sent[1].at).toBeGreaterThanOrEqual(900);
+    expect(sent.filter(w => w.at >= due)).toEqual([]);
+    expect(saveLabel(r)).toContain(ERROR);
+    expect(retryButton(r)).not.toBeNull();
+  });
+
+  it("a late window: the bound is its end, not the due date", async () => {
+    server = { ...stateFor("untimed"), effectiveDueAt: dueIn(-60000), lateWindow: { active: true, until: dueIn(4000), deductionPercent: 10 } };
+    const r = await ready("untimed");
+    const until = reqs[0].at + 4000;
+    writes.push(503, 503, 503);
+    await typeAndSend(r, "في نافذة التأخير");
+    await advance(20000);
+    const sent = writesSent();
+    expect(sent.length).toBe(3);                                         // 2 s fits; the 5 s one is moved to 1 s before the window's end
+    expect(sent[1].at - sent[0].at).toBeGreaterThan(1900);
+    expect(until - sent[2].at).toBeGreaterThanOrEqual(900);
+    expect(sent.filter(w => w.at >= until)).toEqual([]);
+    expect(saveLabel(r)).toContain(ERROR);
+  });
+
+  it("no due date: an untimed attempt stays unbounded (the four retries run)", async () => {
+    server = stateFor("untimed");
+    const r = await ready("untimed");
+    writes.push(503, 503, 503, 503);
+    await typeAndSend(r, "بلا موعد");
+    for (let i = 0; i < 10 && writesSent().length < 5; i++) await advance(5000);
+    await waitFor(() => expect(writesSent().length).toBe(5));
+    await waitFor(() => expect(saveLabel(r)).toContain(SAVED));
+  });
+});
+
+describe("B2 Review Fix 1 — after the page closes, a flapping connection, a hidden strict page (L1, L2, L3)", () => {
+  it("a save queued behind a request in flight is not sent after the page closes, even when that request succeeds", async () => {
+    server = stateFor("untimed");
+    const r = await ready("untimed");
+    const held = deferred();
+    writes.push(held);
+    await typeAndSend(r, "أولى");
+    type(r, "ثانية");
+    await advance(900);                                                  // the newer edit's save is queued behind the held one
+    r.unmount();
+    const closedAt = performance.now();
+    held.resolve(response(200, { ok: true, savedAt: "2026-01-01T10:31:01.000Z", draftRevision: 1 }));
+    await advance(30000);
+    expect(reqs.filter(x => x.at >= closedAt)).toEqual([]);
+  });
+
+  it("offline and back while a request is in flight; it fails after the return: nothing is written before the reconnect check answers, then once", async () => {
+    server = stateFor("timed");
+    const r = await ready("timed");
+    const held = deferred(), check = deferred();
+    writes.push(held);
+    await typeAndSend(r, "تذبذب");
+    reads.push(check);
+    await act(async () => { goOffline(); });
+    const backAt = performance.now();
+    await act(async () => { goOnline(); });
+    held.reject(outage());
+    await advance(6000);
+    expect(writesSent().filter(w => w.at >= backAt)).toEqual([]);
+    check.resolve(response(200, { ok: true, state: server }));
+    await waitFor(() => expect(saveLabel(r)).toContain(SAVED));
+    await advance(3000);
+    expect(writesSent().filter(w => w.at >= backAt).map(w => w.kind)).toEqual(["save"]);
+  });
+
+  it("strict: the page is hidden (the exit is signalled) while a failed save waits: that retry is not sent after the exit", async () => {
+    server = { ...stateFor("untimed"), attemptPolicy: "strict" };
+    const r = await ready("untimed");
+    holds.exit = deferred();                                             // the page has not yet applied the closed state
+    writes.push(503);
+    await typeAndSend(r, "قبل الإخفاء");
+    Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "hidden" });
+    document.dispatchEvent(new Event("visibilitychange"));
+    const hiddenAt = performance.now();
+    await advance(10000);
+    Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "visible" });
+    expect(since(hiddenAt)).toEqual(["exit"]);
+    void r;
+  });
+});
+
+describe("B2 Review Fix 1 — the back-off's own state (reviewer's survivors R1, R5, R6, R7, R11)", () => {
+  it("a request of the replaced attempt fails after another attempt was adopted: the new attempt's first save is not delayed, and its own failure is retried after 2 s", async () => {
+    server = stateFor("untimed");
+    const r = await ready("untimed");
+    const held = deferred();
+    writes.push(held);
+    await typeAndSend(r, "في المحاولة الأولى");
+    server = { ...stateFor("untimed"), activeAttempt: { attemptNumber: 2, startedAt: "2026-01-01T10:29:00.000Z", endsAt: "", status: "started", attemptEpoch: 1 }, attemptsUsed: 1 };
+    Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "visible" });
+    document.dispatchEvent(new Event("visibilitychange"));
+    await waitFor(() => expect(area(r).value).toBe(""));
+    held.resolve(response(503, { ok: false, error: "busy" }));          // the old attempt's request fails now
+    await act(async () => {});
+    writes.push(503);
+    type(r, "في المحاولة الثانية");
+    const typedAt = performance.now();
+    await advance(1000);
+    await waitFor(() => expect(writesSent().length).toBe(2));
+    expect(writesSent()[1].at - typedAt).toBeLessThan(1500);            // not delayed by the old attempt's failure
+    const failedAt = writesSent()[1].at;
+    await advance(1700);
+    expect(writesSent().length).toBe(2);
+    await advance(600);
+    await waitFor(() => expect(writesSent().length).toBe(3));            // the new attempt's first retry: 2 s (its count starts at 0)
+    expect(writesSent()[2].at - failedAt).toBeLessThan(2600);
+  });
+
+  it("«إعادة محاولة الحفظ» after four failures starts the count again: a failure after it is retried after 2 s, not shown as the error at once", async () => {
+    server = stateFor("untimed");
+    const r = await ready("untimed");
+    writes.push(503, 503, 503, 503);
+    await typeAndSend(r, "بعد الزر");
+    for (let i = 0; i < 6 && writesSent().length < 4; i++) await advance(5000);
+    await waitFor(() => expect(writesSent().length).toBe(4));            // the fourth retry would come 20 s later
+    await act(async () => {});
+    await waitFor(() => expect(retryButton(r)).not.toBeNull());
+    writes.push(503);
+    fireEvent.click(retryButton(r)!);
+    await waitFor(() => expect(writesSent().length).toBe(5));            // check, then save → 503
+    const failedAt = writesSent()[4].at;
+    await act(async () => {});
+    expect(saveLabel(r)).toContain(RETRYING);
+    expect(saveLabel(r)).not.toContain(ERROR);
+    await advance(2200);
+    await waitFor(() => expect(writesSent().length).toBe(6));
+    expect(writesSent()[5].at - failedAt).toBeLessThan(2600);
+    await waitFor(() => expect(saveLabel(r)).toContain(SAVED));
+  });
+
+  it("timed: the time-up finalize is refused (5xx) and waits for its retry: no «إعادة محاولة الحفظ» once the time is up, though the save error stays", async () => {
+    server = stateFor("timed", 6000);
+    const r = await ready("timed");
+    writes.push(500, 500, 500, 500, 500);
+    finalizeStatuses.push(503);
+    await typeAndSend(r, "قبل النهاية");
+    await advance(4500);
+    await waitFor(() => expect(saveLabel(r)).toContain(ERROR));          // near the end no retry is left: the error and its button
+    expect(retryButton(r)).not.toBeNull();
+    await advance(2000);
+    await waitFor(() => expect(reqs.some(x => x.kind === "finalize")).toBe(true));
+    await act(async () => {});
+    expect(retryButton(r)).toBeNull();
+  });
+
+  it("the error, then «حفظ مؤقت والخروج» (its request held): no «إعادة محاولة الحفظ» while pausing", async () => {
+    server = { ...stateFor("untimed"), attemptPolicy: "pausable" };
+    const r = await ready("untimed");
+    await exhaust(r, "قبل الإيقاف");
+    holds.pause = deferred();
+    await pauseNow(r);
+    await waitFor(() => expect(reqs.some(x => x.kind === "pause")).toBe(true));
+    await act(async () => {});
+    expect(retryButton(r)).toBeNull();
+    holds.pause.resolve(response(200, { ok: true, state: server }));
+  });
+});
+
+describe("B2 Review Fix 1 — the short chain belongs to the action only", () => {
+  it("a submit whose save failed (short chain): a later edit's failure is retried on the usual schedule again (2 s), not shown as the error at once", async () => {
+    server = stateFor("untimed");
+    const r = await ready("untimed");
+    await typeAndSend(r, "محفوظة");
+    await waitFor(() => expect(saveLabel(r)).toContain(SAVED));
+    type(r, "قبل التسليم");
+    writes.push(503, 503, 503, 503);
+    await submitNow(r);
+    for (let i = 0; i < 12 && !(r.container.textContent || "").includes("تعذر حفظ إجاباتك"); i++) await advance(1000);
+    await waitFor(() => expect(r.container.textContent).toContain("تعذر حفظ إجاباتك"));
+    expect(reqs.some(x => x.kind === "submit")).toBe(false);
+    fireEvent.click(r.getByRole("button", { name: "العودة للحل" }));     // back to the questions
+    writes.push(503);
+    const before = writesSent().length;
+    type(r, "بعد التسليم الفاشل");
+    await advance(900);
+    await waitFor(() => expect(writesSent().length).toBe(before + 1));
+    const failedAt = writesSent()[before].at;
+    await act(async () => {});
+    expect(saveLabel(r)).toContain(RETRYING);
+    await advance(1700);
+    expect(writesSent().length).toBe(before + 1);                         // not the short chain's 1 s
+    await advance(600);
+    await waitFor(() => expect(writesSent().length).toBe(before + 2));
+    expect(writesSent()[before + 1].at - failedAt).toBeLessThan(2600);
+  });
+
+  it("strict: while the exit's save waits for its retry, «تسليم الآن» sends nothing: the exit follows its own save", async () => {
+    server = { ...stateFor("untimed"), attemptPolicy: "strict" };
+    const r = await ready("untimed");
+    await typeAndSend(r, "محفوظة");
+    await waitFor(() => expect(saveLabel(r)).toContain(SAVED));
+    type(r, "الأحدث");
+    writes.push(503, 503);
+    const at = await exitBack(r);
+    await waitFor(() => expect(writesSent().length).toBe(2));
+    fireEvent.click(await r.findByRole("button", { name: "مراجعة الإجابات" }));
+    fireEvent.click(await r.findByRole("button", { name: "تسليم الامتحان" }));
+    await act(async () => {});
+    const confirmSubmit = r.queryByRole("button", { name: "تسليم الآن" });
+    if (confirmSubmit) fireEvent.click(confirmSubmit);                   // (offered only if the submit did not refuse)
+    expect(confirmSubmit).toBeNull();
+    for (let i = 0; i < 10 && !reqs.some(x => x.kind === "exit"); i++) await advance(1000);
+    await waitFor(() => expect(reqs.some(x => x.kind === "exit")).toBe(true));
+    expect(since(at)).toEqual(["save-503", "save-503", "save", "exit"]);
+    expect(reqs.find(x => x.kind === "exit")!.values).toEqual({ q1: "الأحدث" });
   });
 });
