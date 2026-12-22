@@ -181,20 +181,30 @@ describe("CS-B4 — the page id reaches the activity from the book's reader only
 });
 
 describe("CS-B4 — what the page hands and what the server accepts are the same places", () => {
-  it("the two books: 22 + 152 + 68 + 15 simulators, each handing a place the server finds in its own module", () => {
+  // One test per kind and module, not one for the 257: each simulator is a real render (about 10 ms on a quiet host), so a single test of
+  // the two books took about 2.5 s of its 5 s there and crossed the limit on a loaded host (docs/development/validation-matrix.md §12).
+  // Every simulator is still pressed and checked, with the same assertions; the first test proves the split leaves none out.
+  const BY_MODULE = KINDS.flatMap(([name, Comp, blocks, window]) => modulesOf(blocks).map(moduleId =>
+    [name, moduleId, Comp, blocks.filter(p => p.moduleId === moduleId), window, blocks === CS_TRACES ? CS : DS] as const));
+
+  it("the two books: 22 + 152 + 68 + 15 simulators, every one of them in exactly one of the tests below", () => {
     expect([CS_TRACES.length, DS_TRACES.length, DS_TRACED_SOLUTIONS.length, DS_LABS.length]).toEqual([22, 152, 68, 15]);
-    for (const [, Comp, blocks, window] of KINDS) {
-      const book = blocks === CS_TRACES ? CS : DS;
-      for (const p of blocks) {
-        const opened = vi.fn();
-        provide(opened);
-        const r = press(Comp, p, p.pageId, window);
-        const handed = opened.mock.calls[0][0] as BookProgram;
-        expect(handed.example, p.key).toEqual({ pageId: p.pageId, blockId: p.block.id });
-        expect(server.csharpExampleModule(p.moduleId.split("-")[0], modulesOf(book), exampleKey(handed.example!)), p.key).toBe(p.moduleId);
-        r.unmount();
-        act(() => { withdraw?.(); withdraw = null; });
-      }
+    const covered = BY_MODULE.flatMap(([, , , blocks]) => blocks.map(p => p.key));
+    expect(covered.length).toBe(22 + 152 + 68 + 15);
+    expect(new Set(covered)).toEqual(new Set([...CS_TRACES, ...DS_TRACES, ...DS_TRACED_SOLUTIONS, ...DS_LABS].map(p => p.key)));
+  });
+
+  it.each(BY_MODULE)("the two books, %s in %s: each simulator hands a place the server finds in its own module", (_name, _module, Comp, blocks, window, book) => {
+    expect(blocks.length).toBeGreaterThan(0);
+    for (const p of blocks) {
+      const opened = vi.fn();
+      provide(opened);
+      const r = press(Comp, p, p.pageId, window);
+      const handed = opened.mock.calls[0][0] as BookProgram;
+      expect(handed.example, p.key).toEqual({ pageId: p.pageId, blockId: p.block.id });
+      expect(server.csharpExampleModule(p.moduleId.split("-")[0], modulesOf(book), exampleKey(handed.example!)), p.key).toBe(p.moduleId);
+      r.unmount();
+      act(() => { withdraw?.(); withdraw = null; });
     }
   });
 
