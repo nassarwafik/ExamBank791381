@@ -21,7 +21,8 @@ function makeDeps() {
       listJson: async () => [],
       mutateJsonWithRetry: async () => { throw new Error("not used"); },
       recordAuditEvent: async () => {},
-      ensurePublishedAssignmentIndexed: async () => {}   // Phase 12E-B index authority (covered by its own suites)
+      ensurePublishedAssignmentIndexed: async () => {},   // Phase 12E-B index authority (covered by its own suites)
+      recordAssignmentNotificationOwed: async () => {}   // the notification outbox record (covered by assignment-notification-outbox*.test.js)
     }
   };
 }

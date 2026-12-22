@@ -110,6 +110,7 @@ erDiagram
 | audit event → per-teacher pointer | `api/src/lib/audit-log.js:9-15` |
 | class → transfer record | `api/src/lib/teacher-transfer.js:13-27`, `:103-110` |
 | messages, notifications | `api/src/lib/message-store.js:4-5`, `:43`; `api/src/lib/notification-events.js:10-12` |
+| assignment → owed class notification (outbox) | `api/src/lib/assignment-notification-outbox.js` (record name, `recordAssignmentNotificationOwed`, `deliverAssignmentPublished`) |
 | learning progress, tutoring lessons, bagrut cohorts | `api/src/lib/learning-progress.js:3`, `api/src/lib/tutoring-lessons.js:4`, `api/src/lib/bagrut/cohorts.js:8-20` |
 
 ## 4. Collections
@@ -143,6 +144,7 @@ between them, `platform-storage.js:61`, `:117`). **create-only**: `If-None-Match
 | Owner audit | `platform/owner-audit/…` | yes | owner | as above; strict for D14 | **≥ 400 days, never deleted** |
 | Messages | `platform/messages/{direct,announcements,shared}/…` | yes | class / student | create-only sequence; edit by CAS | purge on student delete |
 | Notifications | `platform/notifications/{class,student,read-state}/…` | yes | class / student | create-only sequence; read state CAS | — |
+| Assignment notification outbox | `platform/assignment-notification-outbox/<classId>/<assignmentId>.json` | yes (a class notification still owed; identifiers only) | class (repaired only by the creating teacher, in their space) | create-only before the assignment; claim by CAS (30 s); removed ETag-conditionally once delivered or no longer owed (`assignment-notification-outbox.js`, `docs/data-integrity-assignment-notifications.md`) | removed when delivered / cancelled; an orphan after 10 min |
 | Learning progress etc. | `platform/learning-{progress,practice,study,annotations}/<studentId>…` | yes | student → class | CAS | — |
 | Class transfer record | `platform/transfers/<id>.json` | yes (record of a completed run) | owner | create-only, written **last** (`teacher-transfer.js:103-110`) | kept |
 | Legacy ownership ledger | `platform/migrations/<id>.json` | yes (ledger) | owner | create-only, written **first**, completed at the end (`migrations/legacy-ownership.js:7-10`, `:170`) | kept |
@@ -150,7 +152,7 @@ between them, `platform-storage.js:61`, `:117`). **create-only**: `If-None-Match
 
 Other prefixes found in the code (projects, games, recognition, feed, push, reminders, tutoring, bagrut, volunteer, catalog,
 `platform/system/…`) follow the same primitives; `grep -rhoE "[\"'\`]platform/[A-Za-z0-9_-]+" api/src | sort -u` lists 43
-top-level `platform/` prefixes at a37fd35b.
+top-level `platform/` prefixes at a37fd35b, 44 at 57f7303e and 45 with `platform/assignment-notification-outbox` (Phase F2).
 
 ## 5. Write-consistency patterns (cross-document)
 
@@ -162,6 +164,7 @@ harmless, repairable state:
 | Create student | auth create-only → user document; compensation deletes the auth (`manage-students.js:492-516`) | an orphan auth, reclaimed later |
 | Change access | revision create-only → account CAS (`access/revisions.js:11-14`) | an unreferenced revision |
 | Publish assignment | index pointer first → assignment document (`manage-assignments.js:183-187`) | a stale pointer, ignored by readers |
+| Create assignment as published (its class notification) | index pointer → outbox record create-only → assignment create-only → claim the record (CAS) → re-check → class event → record removed → push (`manage-assignments.js` create, `assignment-notification-outbox.js`) | a pending or claimed record: delivered once by the retry with the same key or the teacher's next list (the class's stream is searched first); a record without an assignment is removed after 10 min (`docs/data-integrity-assignment-notifications.md`) |
 | Governance step | decision / revision create-only → manifest CAS (`api/src/lib/exam-governance.js:11-14`, `:39-41`) | a discarded record |
 | Start / submit attempt | per-assignment lease around state-creating writes (`assignment-lock.js`, `student-submission.js:146-149`) | lease expires in 30 s |
 | Coding grading | plan inside the attempt CAS → job upsert → dispatch → callback re-derives authority (`official-grading.js:5-24`) | `retryable`, recovery sweep |
