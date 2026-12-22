@@ -1,15 +1,17 @@
 // Phase G — quality scorecard consistency check (docs/development/quality-scorecard-g.md and its data table
-// docs/development/quality-scorecard-g.csv). Dependency-free: Node fs + Vitest only, reading the real files (no fixtures).
-// It fails BY NAME when the table loses a row or a field, carries a status outside the four allowed ones, scores a PASS
-// without evidence, changes a status after an approved phase without naming the phase, or when the totals and the lists of
-// open critical / high items written in the markdown no longer match the table. NOT TESTED is never counted as a pass.
+// docs/development/quality-scorecard-g.json). Dependency-free: Node fs + Vitest only, reading the real files (no fixtures).
+// The table is JSON, not a spreadsheet file: api/tests/bagrut-fixture-bgr1.test.js keeps every spreadsheet format out
+// of the repository. It fails BY NAME when the table loses a row or a field, carries a status outside the four allowed
+// ones, scores a PASS without evidence, changes a status after an approved phase without naming the phase, or when the
+// totals and the lists of open critical / high items written in the markdown no longer match the table.
+// NOT TESTED is never counted as a pass.
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const CSV_FILE = "docs/development/quality-scorecard-g.csv";
+const DATA_FILE = "docs/development/quality-scorecard-g.json";
 const MD_FILE = "docs/development/quality-scorecard-g.md";
 const read = rel => (fs.existsSync(path.join(ROOT, rel)) ? fs.readFileSync(path.join(ROOT, rel), "utf8") : "");
 
@@ -21,36 +23,15 @@ const SEVERITIES = ["حرجة", "عالية", "متوسطة", "منخفضة"];
 const HIGH = new Set(["حرجة", "عالية"]);
 const PRIORITIES = ["P0", "P1", "P2", "P3", "—"];
 const PER_DOMAIN = 20;
+const BASELINE = "57f7303ee9a06fed52f3a7f251963c82e12aff13";
 
-/** RFC 4180 subset: comma separator, double-quoted fields with "" escapes, LF or CRLF records, optional BOM. */
-function parseCsv(text) {
-  const rows = [];
-  let row = [], field = "", quoted = false, i = 0;
-  const src = text.replace(/^\uFEFF/, "");
-  while (i < src.length) {
-    const ch = src[i];
-    if (quoted) {
-      if (ch === '"' && src[i + 1] === '"') { field += '"'; i += 2; continue; }
-      if (ch === '"') { quoted = false; i++; continue; }
-      field += ch; i++; continue;
-    }
-    if (ch === '"' && field === "") { quoted = true; i++; continue; }
-    if (ch === ",") { row.push(field); field = ""; i++; continue; }
-    if (ch === "\r" && src[i + 1] === "\n") { i++; continue; }
-    if (ch === "\n") { row.push(field); rows.push(row); row = []; field = ""; i++; continue; }
-    field += ch; i++;
-  }
-  if (quoted) throw new Error("unterminated quoted field");
-  if (field !== "" || row.length) { row.push(field); rows.push(row); }
-  return rows;
-}
-
-const csvText = read(CSV_FILE);
+const dataText = read(DATA_FILE);
 const md = read(MD_FILE);
-const parsed = csvText ? parseCsv(csvText) : [];
-const header = parsed[0] || [];
-const records = parsed.slice(1).map(cells => Object.fromEntries(HEADER.map((h, k) => [h, cells[k]])));
-const rawWidths = parsed.slice(1).map(cells => cells.length);
+let data = {}, parseError = "";
+try { data = dataText ? JSON.parse(dataText) : {}; } catch (e) { parseError = String(e && e.message); }
+const header = Array.isArray(data.fields) ? data.fields : [];
+const raw = Array.isArray(data.rows) ? data.rows : [];
+const records = raw.map(r => Object.fromEntries(HEADER.map(h => [h, typeof r?.[h] === "string" ? r[h] : undefined])));
 
 const count = (rows, key, status) => rows.filter(r => r[key] === status).length;
 const score = passes => passes * 0.5; // the roadmap's rule: each passing, documented criterion is worth half a point
@@ -63,18 +44,24 @@ function block(name) {
 const idsIn = text => [...new Set(text.match(/\b(?:EX|GR|PR|PF|TE|ST|LB|OP)-\d{2}\b/g) || [])].sort();
 
 describe("Phase G scorecard — the data table", () => {
-  it("both files exist", () => {
-    expect(csvText.length, CSV_FILE + " is missing or empty").toBeGreaterThan(0);
+  it("both files exist, the table is valid JSON and names its baseline", () => {
+    expect(dataText.length, DATA_FILE + " is missing or empty").toBeGreaterThan(0);
     expect(md.length, MD_FILE + " is missing or empty").toBeGreaterThan(0);
+    expect(parseError, "JSON parse error").toBe("");
+    expect(data.phase).toBe("G");
+    expect(data.baseline).toBe(BASELINE);
+    expect(md).toContain(BASELINE);
   });
 
-  it("the header names the ten owner fields plus domain and fix reference, in order", () => {
+  it("the field list names the ten owner fields plus domain and fix reference, in order", () => {
     expect(header).toEqual(HEADER);
   });
 
-  it("every record has exactly the header's number of fields", () => {
-    const bad = rawWidths.map((w, k) => [k + 2, w]).filter(([, w]) => w !== HEADER.length);
-    expect(bad, "CSV lines with a wrong field count [line, fields]").toEqual([]);
+  it("every row has exactly those fields, each a string", () => {
+    const bad = raw.map((r, k) => [k, r && typeof r === "object" ? Object.keys(r) : []])
+      .filter(([k, keys]) => keys.join() !== HEADER.join() || HEADER.some(h => typeof raw[k][h] !== "string"))
+      .map(([k]) => (raw[k] && raw[k].id) || "#" + k);
+    expect(bad, "rows with missing, extra, reordered or non-string fields").toEqual([]);
   });
 
   it("160 rows with unique ids, 8 domains × 20, ids numbered 01–20 inside their domain", () => {
