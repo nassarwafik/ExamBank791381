@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Phase I1 — mutation proof for pseudonymous names in the teacher's AI analytics (docs/enterprise-ai-analytics-pseudonyms-i1.md):
 // each name field mapped to a code, the free-text search (titles, topics), the two masking layers, the collision guard, the
-// tolerant restoration and its ambiguity guard, and no logging of names or of the map. Same engine and rules as
+// tolerant restoration and its ambiguity guard, and no logging of names or of the map; Review Fix 1 adds the one-pass and strict
+// restoration (M30-M32, M38), compound names (M33-M35), the letter equivalences (M36-M37), seal()'s strip (M39), order (M40). Same engine and rules as
 // scripts/mutate-p7a1.mjs: one mutant at a time, every file restored byte for byte (sha256 verified), git status checked at the end.
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -42,11 +43,22 @@ export const MUTANTS = [
   { id: "I1-M22", what: "digit-only names are searched (figures get masked)", edits: [{ file: LIB, find: "const searchable = key => key && /\\p{L}/u.test(key) && !GENERIC_NAMES.has(key);", replace: "const searchable = key => key && !GENERIC_NAMES.has(key);" }] },
   { id: "I1-M23", what: "student collision guard removed", edits: [{ file: LIB, find: "          while (taken.student.has(String(nextStudent))) nextStudent += 1;\n", replace: "" }] },
   { id: "I1-M24", what: "class collision guard removed", edits: [{ file: LIB, find: "          while (taken.class.has(classId(classLetter(nextClass)))) nextClass += 1;\n", replace: "" }] },
-  { id: "I1-M25", what: "restore() returns the answer unchanged", edits: [{ file: LIB, find: "restore: answer => restoreKind(restoreKind(String(answer), STUDENT_CODE(), nameOf.student, studentId), CLASS_CODE(), nameOf.class, classId)", replace: "restore: answer => String(answer)" }] },
-  { id: "I1-M26", what: "an unknown code is guessed as some known name (ambiguity guard removed)", edits: [{ file: LIB, find: "const name = names.get(normalize(rawId));", replace: "const name = names.get(normalize(rawId)) ?? [...names.values()][0];" }] },
+  { id: "I1-M25", what: "restore() returns the answer unchanged", edits: [{ file: LIB, find: "        restore: answer => String(answer).replace(restorePattern(), (whole, ...groups) => {", replace: "        restore: answer => String(answer) || String(answer).replace(restorePattern(), (whole, ...groups) => {" }] },
+  { id: "I1-M26", what: "an unknown code is guessed as some known name (ambiguity guard removed)", edits: [{ file: LIB, find: "          return name === undefined ? whole : (groups[2 * at] ?? \"\") + name;", replace: "          return name === undefined ? (groups[2 * at] ?? \"\") + [...nameOf[kind].values()][0] : (groups[2 * at] ?? \"\") + name;" }] },
   { id: "I1-M27", what: "restoration intolerant of diacritics / tatweel in the label", edits: [{ file: LIB, find: "  return [...label].map(ch => escapeRegExp(ch) + MARK_RUN).join(\"\");", replace: "  return [...label].map(ch => escapeRegExp(ch)).join(\"\");" }] },
   { id: "I1-M28", what: "restoration intolerant of Arabic digits", edits: [{ file: LIB, find: "const studentId = raw => String(Number(canonicalKey(raw)));", replace: "const studentId = raw => String(Number(raw));" }] },
-  { id: "I1-M29", what: "the map is logged to the console", edits: [{ file: LIB, find: "      const text = masked.replace(PLACEHOLDER,", replace: "      console.info(\"pseudonyms\", nameOf);\n      const text = masked.replace(PLACEHOLDER," }] }
+  { id: "I1-M29", what: "the map is logged to the console", edits: [{ file: LIB, find: "      const text = masked.replace(PLACEHOLDER,", replace: "      console.info(\"pseudonyms\", nameOf);\n      const text = masked.replace(PLACEHOLDER," }] },
+  { id: "I1-M30", what: "restoration runs twice (an inserted name is read again)", edits: [{ file: LIB, find: "        restore: answer => String(answer).replace(restorePattern(), (whole, ...groups) => {", replace: "        restore: answer => [0, 1].reduce(t => t.replace(restorePattern(), (whole, ...groups) => {" }, { file: LIB, find: "          return name === undefined ? whole : (groups[2 * at] ?? \"\") + name;\n        })\n", replace: "          return name === undefined ? whole : (groups[2 * at] ?? \"\") + name;\n        }), String(answer))\n" }] },
+  { id: "I1-M31", what: "an un-bracketed class code may be glued to the next letters («صفر»)", edits: [{ file: LIB, find: "C + CODE_SPACE + \"(\"", replace: "C + CODE_GAP + \"(\"" }] },
+  { id: "I1-M32", what: "a bare student code («لكل طالب 3») is restored", edits: [{ file: LIB, find: "    \"([وف]?[بكل])\" + S + CODE_GAP", replace: "    \"([وف]?[بكل]?)\" + S + CODE_GAP" }] },
+  { id: "I1-M33", what: "«عبد» / «أبو» must be followed by a space", edits: [{ file: LIB, find: "    if (COMPOUND_HEADS.has(word)) out += NAME_GAP_OPT;\n", replace: "" }] },
+  { id: "I1-M34", what: "the space between the words of a name is mandatory again", edits: [{ file: LIB, find: "    if (ch === \" \") { if (word) out += NAME_GAP_OPT; word = \"\"; continue; }", replace: "    if (ch === \" \") { if (word) out += NAME_GAP; word = \"\"; continue; }" }] },
+  { id: "I1-M35", what: "the lookup key keeps the spaces (a glued compound finds no entity)", edits: [{ file: LIB, find: "byName.get(compactKey(canonicalKey(name)))", replace: "byName.get(canonicalKey(name))" }] },
+  { id: "I1-M36", what: "ta marbuta / ha are no longer equivalent", edits: [{ file: LIB, find: "const EQUIVALENT = [\"اأإآٱ\", \"هة\", \"يى\"];", replace: "const EQUIVALENT = [\"اأإآٱ\", \"يى\"];" }] },
+  { id: "I1-M37", what: "alef maqsura / ya are no longer equivalent", edits: [{ file: LIB, find: "const EQUIVALENT = [\"اأإآٱ\", \"هة\", \"يى\"];", replace: "const EQUIVALENT = [\"اأإآٱ\", \"هة\"];" }] },
+  { id: "I1-M38", what: "restoration ignores the start-of-word boundary", edits: [{ file: LIB, find: "  return new RegExp(BEFORE + \"(?:\" + alternatives.join(\"|\") + \")\", \"gu\");", replace: "  return new RegExp(\"(?:\" + alternatives.join(\"|\") + \")\", \"gu\");" }] },
+  { id: "I1-M39", what: "seal() keeps a stray private-use character", edits: [{ file: LIB, find: "codeOf.get(placeholderIndex(hi, lo)) || \"\").replace(PRIVATE_USE, \"\");", replace: "codeOf.get(placeholderIndex(hi, lo)) || \"\");" }] },
+  { id: "I1-M40", what: "the follow-up list is not registered first (codes in roster order)", edits: [{ file: AI, find: "[...(mode === \"student\" ? [detail] : data.followUp.slice(0, 10)), ...data.students]", replace: "[...(mode === \"student\" ? [detail] : []), ...data.students]" }] }
 ];
 
 const originals = new Map();
