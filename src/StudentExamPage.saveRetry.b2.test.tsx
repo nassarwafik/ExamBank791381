@@ -786,6 +786,26 @@ describe("B2 — the back-off restarts with the server's answer and ends with it
     expect(writesSent().length).toBe(3);
   });
 
+  it("strict: the exit while the reconnect check (B1) waits for its retry: the check ends there — the exit's save and the exit only, no further check", async () => {
+    server = { ...stateFor("untimed"), attemptPolicy: "strict" };
+    const r = await ready("untimed");
+    goOffline();
+    type(r, "دون اتصال");
+    await advance(900);
+    expect(writesSent()).toEqual([]);
+    reads.push("fail");
+    goOnline();
+    await waitFor(() => expect(reqs.filter(x => x.kind === "get").length).toBe(2));   // the check failed; its retry would come 1 s later
+    await waitFor(() => expect(saveLabel(r)).toContain(RETRYING));
+    fireEvent.click(r.getAllByRole("button", { name: /العودة|رجوع/ })[0]);
+    fireEvent.click(await r.findByRole("button", { name: "إنهاء المحاولة والمغادرة" }));
+    const confirmedAt = performance.now();
+    await waitFor(() => expect(reqs.some(x => x.kind === "exit")).toBe(true));
+    await advance(10000);
+    expect(reqs.filter(x => x.at >= confirmedAt).map(x => x.kind)).toEqual(["save", "exit"]);
+    expect(writesSent().map(w => w.value)).toEqual(["دون اتصال"]);
+  });
+
   it("no «إعادة محاولة الحفظ» while the submit is in progress, even when its save is retried", async () => {
     server = stateFor("untimed");
     const r = await ready("untimed");
