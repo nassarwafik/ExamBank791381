@@ -49,6 +49,8 @@ const MAX_DELIVERY_AGE_MS = 7 * 24 * 60 * 60 * 1000; // «a new assignment» is 
 const SCAN_LIMIT = 200, SCAN_BATCH = 20;             // how far back a repair looks in the class's notification stream
 const CLOCK_MARGIN_MS = 5 * 60 * 1000;               // events are dated by the server that wrote them
 const MAX_REPAIRS_PER_LIST = 3;                      // a list repairs a few records; the next list continues
+const MAX_EXAMINED_PER_LIST = 10;                    // records of the teacher's classes a list reads at most (others: the next list)
+const LIST_PUSH_BUDGET_MS = 2000;                    // what one list waits for device pushes in total (the bell event is already stored)
 const RECORD_ATTEMPTS = 4;
 
 // deps.now may answer milliseconds or an ISO time (both conventions exist among the handlers' dependencies).
@@ -135,10 +137,11 @@ async function findPublication(container, classId, assignment, deps = {}) {
 
 /**
  * Deliver the notification one record owes. `repair` = this is not the create's own first delivery (a retry, a list): the stream is
- * searched first. `allow(assignment)` (optional) = the repairing teacher may still act for it. Never throws.
+ * searched first. `allow(assignment)` (optional) = the repairing teacher may still act for it. `pushWaitMs` (optional) = how long to
+ * wait for the device push (default: the push's own budget); the event is stored and the record removed before it. Never throws.
  * → { status: "delivered" | "already_delivered" | "cancelled" | "in_progress" | "waiting" | "not_allowed" | "none" | "invalid" | "failed", reason? }
  */
-async function deliverAssignmentPublished(container, { classId, assignmentId }, { repair = false, allow = null } = {}, deps = {}, obs = null) {
+async function deliverAssignmentPublished(container, { classId, assignmentId }, { repair = false, allow = null, pushWaitMs } = {}, deps = {}, obs = null) {
   const upload = deps.uploadJsonConditional || uploadJsonConditional;
   const read = deps.downloadJsonWithEtagOrNull || downloadJsonWithEtagOrNull;
   const dl = deps.downloadJsonOrNull || downloadJsonOrNull;
@@ -190,7 +193,12 @@ async function deliverAssignmentPublished(container, { classId, assignmentId }, 
     }
     await complete();
     // The students' devices (generic text, visibility re-checked, bounded in time, never thrown) — only for a newly written event.
-    if (result && result.recorded && PUSH_EVENT_TYPES.includes(KIND)) await notifyWithTimeout((deps.pushForEvent || pushForEvent)(container, event, deps, obs));
+    // A push not finished within `pushWaitMs` goes on without being waited for (it may be cut off with the request; the bell has it).
+    if (result && result.recorded && PUSH_EVENT_TYPES.includes(KIND)) {
+      const push = (deps.pushForEvent || pushForEvent)(container, event, deps, obs);
+      if (typeof pushWaitMs === "number") await notifyWithTimeout(push, Math.max(0, pushWaitMs));
+      else await notifyWithTimeout(push);
+    }
     return { status: result && result.recorded ? "delivered" : "already_delivered" };
   } catch (e) {
     log("failed", e && e.name ? String(e.name) : "Error");
@@ -200,28 +208,39 @@ async function deliverAssignmentPublished(container, { classId, assignmentId }, 
 
 /**
  * The teacher's list repairs the records it may: `classAllowed(classId)` = the class is in the teacher's space, `allow(assignment)` =
- * the teacher may still act for this assignment. Bounded (MAX_REPAIRS_PER_LIST deliveries attempted); never throws.
+ * the teacher may still act for this assignment. Bounded; never throws:
+ *   - at most MAX_EXAMINED_PER_LIST records of the teacher's classes are read, starting at a random place among them (records the
+ *     teacher may not repair — another teacher's in a shared class — cannot keep one of theirs from ever being reached);
+ *   - at most MAX_REPAIRS_PER_LIST deliveries are attempted;
+ *   - the device pushes of all of them are waited for LIST_PUSH_BUDGET_MS in total, not each its own budget: the list answers after
+ *     every event is stored and every record removed, and a push service that does not answer cannot hold the teacher's list.
+ *     (Work after the response is not guaranteed to run in Azure Functions, so the wait is bounded rather than dropped.)
  */
 async function repairOwedAssignmentNotifications(container, { classAllowed, allow }, deps = {}, obs = null) {
   let names;
   try { names = await (deps.listBlobNames || listBlobNames)(container, OUTBOX_PREFIX); }
   catch { try { obs?.logWarn?.("assignment.notification.outbox", { outcome: "list_failed" }); } catch { /* best-effort */ } return { attempted: 0 }; }
   const dl = deps.downloadJsonOrNull || downloadJsonOrNull;
-  let attempted = 0;
-  for (const r of names.map(parseOutboxName).filter(r => r && classAllowed(r.classId))) {
+  const clock = typeof deps.clockMs === "function" ? deps.clockMs : Date.now;   // real elapsed time (deps.now may be a test's fixed time)
+  const candidates = names.map(parseOutboxName).filter(r => r && classAllowed(r.classId));
+  const start = candidates.length ? Math.floor((typeof deps.random === "function" ? deps.random() : Math.random()) * candidates.length) % candidates.length : 0;
+  let attempted = 0, pushDeadline = null;
+  for (let i = 0; i < Math.min(candidates.length, MAX_EXAMINED_PER_LIST); i++) {
     if (attempted >= MAX_REPAIRS_PER_LIST) break;
+    const r = candidates[(start + i) % candidates.length];
     // Another teacher's record in a shared class is left alone without claiming it (the delivery asks `allow` again after its claim).
     let assignment = null;
     try { assignment = await dl(container, ASSIGNMENT_PREFIX + r.assignmentId + ".json"); } catch { continue; }
     try { if (assignment && !(await allow(assignment))) continue; } catch { continue; }
     attempted += 1;
-    await deliverAssignmentPublished(container, r, { repair: true, allow }, deps, obs);
+    if (pushDeadline === null) pushDeadline = clock() + LIST_PUSH_BUDGET_MS;
+    await deliverAssignmentPublished(container, r, { repair: true, allow, pushWaitMs: pushDeadline - clock() }, deps, obs);
   }
   return { attempted };
 }
 
 module.exports = {
-  OUTBOX_PREFIX, CLAIM_TTL_MS, ORPHAN_AFTER_MS, MAX_DELIVERY_AGE_MS, SCAN_LIMIT, MAX_REPAIRS_PER_LIST,
+  OUTBOX_PREFIX, CLAIM_TTL_MS, ORPHAN_AFTER_MS, MAX_DELIVERY_AGE_MS, SCAN_LIMIT, MAX_REPAIRS_PER_LIST, MAX_EXAMINED_PER_LIST, LIST_PUSH_BUDGET_MS,
   outboxName, parseOutboxName, publishedCreateKey, recordAssignmentNotificationOwed, deliverAssignmentPublished,
   repairOwedAssignmentNotifications, findPublication
 };

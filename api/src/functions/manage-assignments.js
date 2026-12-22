@@ -91,12 +91,13 @@ async function handler(request,deps={},obs=null){
    const allowed=tenant?accessibleClassIds(await ls(c,CLASS_PREFIX),tenant):null;if(tenant)list=list.filter(x=>classIdAllowed(allowed,x.classId));list.sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
    // A class notification still owed by one of this teacher's creates (the create stopped after saving the assignment) is delivered
    // now: only for the teacher who created it, in a class of their space, while they may still create assignments (fail closed:
-   // «would deny» and «could not decide» repair nothing). Secondary: never changes or fails the list.
+   // «would deny» and «could not decide» repair nothing). Secondary: never changes or fails the list. The capability question is
+   // asked without a logger: it is not the teacher's request being refused, so it writes no access.denied / would_deny line.
    let mayCreate=null;
    const mayRepair=async a=>{
     if(tenant&&String(a&&a.createdBy||"")!==tenant)return false;
     if(!(auth.user&&auth.user.am==="managed"))return true;
-    if(mayCreate===null){try{const r=await authorize(auth.user,capabilityFor("manage-assignments.js","create"),{...deps,container:c},obs);mayCreate=r.allowed===true&&r.decision!=="would-deny"&&r.decision!=="unavailable"}catch{mayCreate=false}}
+    if(mayCreate===null){try{const r=await authorize(auth.user,capabilityFor("manage-assignments.js","create"),{...deps,container:c},null);mayCreate=r.allowed===true&&r.decision!=="would-deny"&&r.decision!=="unavailable"}catch{mayCreate=false}}
     return mayCreate;
    };
    await (deps.repairOwedAssignmentNotifications||repairOwedAssignmentNotifications)(c,{classAllowed:id=>classIdAllowed(allowed,id),allow:mayRepair},deps,obs);

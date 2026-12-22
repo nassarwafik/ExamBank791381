@@ -68,9 +68,9 @@ const outbox = ctx => ctx.names(OUT).filter(n => n.endsWith(".json"));
 const later = ms => ({ now: () => Date.now() + ms });
 
 /** Creates with a request that dies right after `when`; returns the stopped request's state. */
-async function createThatStops(ctx, when, body = {}) {
+async function createThatStops(ctx, when, body = {}, sub = "teacher-a") {
   const m = mortal(ctx, when);
-  await createWith(depsFor(m.container), body).catch(() => null);   // the response is lost with the process
+  await createWith(depsFor(m.container, sub), body).catch(() => null);   // the response is lost with the process
   expect(m.dead).toBe(true);
   return m;
 }
@@ -384,4 +384,83 @@ describe("assignment notification outbox — concurrency and compatibility", () 
     expect(r.jsonBody.assignments).toHaveLength(1);
     expect(events(ctx)).toHaveLength(0);
   });
+});
+
+// Review Fix 1 — rules the first campaign did not pin.
+describe("assignment notification outbox — Review Fix 1", () => {
+  it("the outbox record cannot be written (a storage error): the create is refused (500, the Arabic retry message) and nothing is created; the retry creates and notifies once", async () => {
+    const ctx = world();
+    const { uploadJsonConditional } = await import("../src/lib/platform-storage.js");
+    let fail = true;
+    const flaky = { uploadJsonConditional: async (c, name, value, etag) => { if (fail && name.startsWith(OUT)) { fail = false; throw Object.assign(new Error("server busy"), { statusCode: 503 }); } return uploadJsonConditional(c, name, value, etag); } };
+    const r = await create(ctx, {}, "teacher-a", flaky);
+    expect(r.status).toBe(500);
+    expect(r.jsonBody).toEqual({ ok: false, error: "تعذر تنفيذ إجراء الواجب حاليًا." });
+    expect(assignments(ctx)).toHaveLength(0);
+    expect(events(ctx)).toHaveLength(0);
+    expect(outbox(ctx)).toEqual([]);
+    const again = await create(ctx);
+    expect(again.status).toBe(200);
+    expect(again.jsonBody.duplicate).toBeUndefined();
+    expect(assignments(ctx)).toHaveLength(1);
+    expect(events(ctx)).toHaveLength(1);
+  });
+
+  it("the outbox record stays contended: the create is refused (503, the Arabic conflict message) and no assignment is written", async () => {
+    const ctx = world();
+    const { uploadJsonConditional } = await import("../src/lib/platform-storage.js");
+    // Every write of the record meets another writer (create-only and compare-and-set alike), and the record it reads is old.
+    const contended = {
+      uploadJsonConditional: async (c, name, value, etag) => { if (name.startsWith(OUT)) throw Object.assign(new Error("exists"), { statusCode: 409, code: "BlobAlreadyExists" }); return uploadJsonConditional(c, name, value, etag); },
+      downloadJsonWithEtagOrNull: async () => ({ value: { recordedAt: new Date(Date.now() - 60 * 60 * 1000).toISOString() }, etag: "etag-other" })
+    };
+    const r = await create(ctx, {}, "teacher-a", contended);
+    expect(r.status).toBe(503);
+    expect(r.jsonBody).toEqual({ ok: false, error: "حدث تعارض مؤقت أثناء حفظ البيانات. حاول مرة أخرى." });
+    expect(assignments(ctx)).toHaveLength(0);
+    expect(events(ctx)).toHaveLength(0);
+  });
+
+  it("a shared class later given to another teacher by the server's legacy owner setting is out of the creator's space: neither list sends", async () => {
+    const ctx = world();
+    await createThatStops(ctx, atAssignmentWrite, { classId: "shared" }, "teacher-b");
+    expect(assignments(ctx, "shared")).toHaveLength(1);
+    const previous = process.env.LEGACY_DATA_OWNER;
+    process.env.LEGACY_DATA_OWNER = "teacher-a";
+    try {
+      await list(ctx, "teacher-b");
+      await list(ctx, "teacher-a");
+    } finally {
+      if (previous === undefined) delete process.env.LEGACY_DATA_OWNER; else process.env.LEGACY_DATA_OWNER = previous;
+    }
+    expect(events(ctx, "shared")).toHaveLength(0);
+    expect(outbox(ctx)).toHaveLength(1);
+  });
+
+  it("one list delivers at most three owed notifications; the next list continues, each exactly once", async () => {
+    const ctx = world();
+    for (let i = 0; i < 5; i++) await createThatStops(ctx, atAssignmentWrite, { requestKey: "bounded-key-" + i, title: "واجب " + i });
+    expect(assignments(ctx)).toHaveLength(5);
+    await list(ctx);
+    expect(events(ctx)).toHaveLength(3);
+    await list(ctx);
+    expect(events(ctx)).toHaveLength(5);
+    expect(new Set(events(ctx).map(e => e.assignmentId)).size).toBe(5);
+    expect(outbox(ctx)).toEqual([]);
+  });
+
+  it("a push service that never answers holds the teacher's list for the list's push budget, not per delivery; the events are stored first", async () => {
+    const { LIST_PUSH_BUDGET_MS } = await import("../src/lib/assignment-notification-outbox.js");
+    const ctx = world();
+    for (let i = 0; i < 3; i++) await createThatStops(ctx, atAssignmentWrite, { requestKey: "hanging-push-" + i, title: "واجب " + i });
+    const pushes = [];
+    const started = Date.now();
+    const r = await list(ctx, "teacher-a", { pushForEvent: event => { pushes.push(event); return new Promise(() => {}); } });
+    const elapsed = Date.now() - started;
+    expect(r.status).toBe(200);
+    expect(pushes).toHaveLength(3);                        // every push was started
+    expect(elapsed).toBeLessThan(LIST_PUSH_BUDGET_MS + 1500);   // before: up to 8 s per delivery (24 s for these three)
+    expect(events(ctx)).toHaveLength(3);
+    expect(outbox(ctx)).toEqual([]);
+  }, 20000);
 });

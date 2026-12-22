@@ -80,7 +80,21 @@ A draft writes no record and notifies nothing (unchanged: it notifies when it is
 5. **Remove** the record (ETag-conditional on the claim). A failure leaves it `delivering`; the next repair after the claim expires
    finds the event (step 3) and removes it.
 6. **Push** to the students' devices (unchanged: only for a newly written event, generic text, visibility re-checked, bounded in
-   time). The push comes after the record is removed, so the claim covers only the event write.
+   time). The push comes after the record is removed, so the claim covers only the event write. How long the request waits for it
+   depends on the path (below, «Waiting for the device push»).
+
+### Waiting for the device push
+
+- **The teacher's list** waits for the pushes of all its deliveries `LIST_PUSH_BUDGET_MS` (2 s) **in total**. Every event is stored
+  and every record removed before the list answers, exactly as before; only the wait for the push service is bounded. A push not
+  finished by then goes on unawaited: Azure Functions does not guarantee work after the response, so it may be cut off — the
+  notification is in the bell regardless, only the device alert may be missing. A bounded wait was chosen over not waiting at all
+  for that reason (a push started and never awaited could be cut off every time). Before this, each delivery waited the push's
+  own 8 s budget: three owed records and a push service that did not answer held the list 24 s
+  (`assignment-notification-outbox.test.js`, «a push service that never answers…»: within the budget plus 1.5 s; it timed out at
+  20 s on `c12f6b81`).
+- **The create and a repeat of it** keep the push's own budget (8 s, `NOTIFY_TIME_BUDGET_MS`), as the create always had: they
+  deliver one notification, and the teacher is already waiting for that request.
 
 ### Who delivers
 
@@ -88,7 +102,7 @@ A draft writes no record and notifies nothing (unchanged: it notifies when it is
 |---|---|---|
 | the create itself, right after its write | the creating request | — (it was validated in the same request; the class and the assignment are still read again) |
 | a repeat of the create with the same request key that finds its published assignment (`duplicate: true`) | the same teacher (the id is derived from the teacher, the class and the key) | the repeat passed the whole create validation first: capability, class access, class not archived — a repeat after the class was archived or moved is refused (`400`) and repairs nothing |
-| the teacher's list of assignments (`GET /api/assignments`) | at most `MAX_REPAIRS_PER_LIST` (3) records per list, of classes in the teacher's space | only the teacher **who created** the assignment (in multi-user / managed mode); a managed session only while it may create assignments (`authorize` on the create capabilities, read-only: «would deny» and «could not decide» repair nothing, nothing is recorded as an observation) |
+| the teacher's list of assignments (`GET /api/assignments`) | records of classes in the teacher's space only; at most `MAX_EXAMINED_PER_LIST` (10) of them read per list, starting at a random place among them; at most `MAX_REPAIRS_PER_LIST` (3) deliveries per list | only the teacher **who created** the assignment (in multi-user / managed mode); a managed session only while it may create assignments (`authorize` on the create capabilities: «would deny» and «could not decide» repair nothing — in the enforce mode and in the observe mode alike, where both still answer `allowed`; nothing is recorded as an observation, and the question is asked without a logger, so a list that was not refused writes no `access.denied` / `access.observe.would_deny` line) |
 
 No route, capability or access rule changes: `GET` keeps `assignments.assignment.view`, `create` keeps its two capabilities.
 The list's repair never changes or fails the list (an unreadable outbox is logged and skipped).
@@ -127,9 +141,12 @@ notification; the earlier forced races of `assignment-create-idempotent.test.js`
 ## Remaining cases (stated, not hidden)
 
 1. **No retry and no list.** An owed notification waits for its teacher's next retry or list. A teacher who neither retries nor
-   opens the assignments page within 7 days leaves it undelivered (the record is removed by the first repair after that).
-2. **A deliverer that stalls longer than the 30 s claim** while another one takes over: both may write before either sees the
-   other's event (the search runs just before the write). A second notification is then possible. Writing one event takes
+   opens the assignments page within 7 days leaves it undelivered (the record is removed by that teacher's first list after that,
+   and stays while there is none — case 6).
+2. **A deliverer that stalls longer than the 30 s claim** while another one takes over: a second notification needs more than the
+   stall. `recordEvent` itself checks the newest 20 class events for the same dedupe key just before it writes, so the stalled
+   deliverer writes again only if it had **already passed that check** (it stalled between the check and its write) when the other
+   one wrote; a deliverer stalled earlier finds the other's event and answers «already delivered». Writing one event takes
    milliseconds; the push is outside the claim.
 3. **More than 200 newer class notifications** before the repair: nothing is sent (cannot be proven unsent).
 4. **A request that stalls more than 10 minutes between its record and its assignment write**, while a list removes the record as
@@ -138,8 +155,12 @@ notification; the earlier forced races of `assignment-create-idempotent.test.js`
 5. **The class moved to another teacher, the class was archived, the assignment was unpublished, archived or deleted** before the
    repair: by design nothing is sent. An unpublished assignment that is published again notifies through `setstatus` (its own
    path); the repair then finds that notification and adds nothing.
-6. **A managed teacher who lost the right to create assignments** repairs nothing from the list; the record stays owed until they
-   may again, or the 7 days pass.
+6. **A record nobody may repair stays for ever.** A managed teacher who lost the right to create assignments repairs nothing from
+   the list, and the list leaves the record before reaching the 7-day check, so passing 7 days removes nothing: the record stays
+   until that teacher may again (then a list removes it as too late, or delivers it within the 7 days). The same holds for the
+   records of a teacher who never opens the list again, and of another teacher's assignment in a class no one else may repair. They
+   cost nothing beyond the listing (and at most 10 reads per list of a teacher whose classes hold them). Removing them needs the
+   sweep below — an owner decision.
 7. **Other notifications keep the previous best-effort behaviour**: `setstatus` draft → published, a deadline extension and the
    other producers of `recordEventSafely` are unchanged (a stop between their write and their notification still loses it). Only
    the create-as-published path goes through the outbox.
@@ -161,8 +182,16 @@ and a production route — a governance change, so it is left to the owner.
 - A published create: one record write before the assignment; the delivery reads the record, claims it (one write), reads the
   assignment and the class, writes the event (as before), removes the record (one delete). A repeat that finds its assignment:
   one record read (nothing more when it was already delivered).
-- A teacher's list: one listing of `platform/assignment-notification-outbox/` (normally empty or nearly), plus, only when something
-  is owed in the teacher's classes, the delivery of at most three records.
+- A teacher's list: one listing of `platform/assignment-notification-outbox/` (normally empty or nearly), then, only for records in
+  the teacher's classes:
+  - one read of the assignment for each record examined, **at most `MAX_EXAMINED_PER_LIST` (10) per list**, whoever may repair
+    them. Before Review Fix 1 this was unbounded: the reviewer measured 10 reads per list for 10 records of another teacher in a
+    shared class, and 50 for 50, on every list. Bounded now (`assignment-notification-outbox-lib.test.js`: 50 such records → 10
+    reads); the place a list starts moves at random, so a teacher's own record behind many others is still reached by a later list;
+  - for at most three of them, a delivery: record read, claim (one write), assignment and class reads, the event (when sent), the
+    record's removal (one delete) — or, for a record younger than 10 minutes whose assignment does not exist yet, a claim and a
+    release (two writes) on every list until it is 10 minutes old;
+  - the wait for device pushes: at most 2 s in total.
 
 ## Backward compatibility
 
@@ -173,8 +202,8 @@ and a production route — a governance change, so it is left to the owner.
 
 | File | What |
 |---|---|
-| `api/tests/assignment-notification-outbox.test.js` (28) | fail-first (3); a stop at each step (9); the checks at delivery time: class archived, assignment unpublished then republished, draft, archived, deleted, class moved, another teacher in a shared class, too late (8); concurrency and compatibility: concurrent retries, a retry with lists, a double click, the dedupe key after a delivery and a repair, a draft (pin), a create without a key, an assignment from before the outbox (pin), an unreadable outbox (8) |
-| `api/tests/assignment-notification-outbox-lib.test.js` (14) | the record holds identifiers only; deliver once; owner changed; archived class (both flags); missing class; class mismatch; a teacher not allowed keeps it owed; a fresh claim respected, an expired one taken over; an invalid record left alone; more than 200 newer events; a failed write keeps it owed; an existing record never reset; a managed teacher with and without the create capability (enforce mode) |
+| `api/tests/assignment-notification-outbox.test.js` (33) | fail-first (3); a stop at each step (9); the checks at delivery time: class archived, assignment unpublished then republished, draft, archived, deleted, class moved, another teacher in a shared class, too late (8); concurrency and compatibility: concurrent retries, a retry with lists, a double click, the dedupe key after a delivery and a repair, a draft (pin), a create without a key, an assignment from before the outbox (pin), an unreadable outbox (8); Review Fix 1 (5): a record that cannot be written refuses the create (500 with its Arabic message, nothing written; the retry creates and notifies once), a contended record (503 with its Arabic message), a shared class given to another teacher by the legacy owner setting (neither list sends), three deliveries per list, a push service that never answers (the list answers within its 2 s budget, the events stored) |
+| `api/tests/assignment-notification-outbox-lib.test.js` (23) | the record holds identifiers only; deliver once; owner changed; archived class (both flags); missing class; class mismatch; a teacher not allowed keeps it owed; a fresh claim respected, an expired one taken over; an invalid record left alone; more than 200 newer events; a failed write keeps it owed; an existing record never reset; a managed teacher with and without the create capability (enforce mode); Review Fix 1 (9): observe mode — «would deny» and «could not decide» repair nothing, allowed repairs, no access warning from the repair's question; exactly 200 newer events still sends once; renewal of a record older than 5 minutes (a younger one untouched); no device push for an event already written; at most 10 reads per list; the moving start reaches a teacher's record behind 30 others |
 
 **Updated deliberately:** four tests that drive the create through stubbed storage (`attempt-lifecycle-b2a`, `manage-assignments-total-marks`,
 `student-tools-t1`, `scenario-19g`) get a stub for the new record step (`recordAssignmentNotificationOwed: async () => {}`), exactly as they

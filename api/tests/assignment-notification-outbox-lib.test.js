@@ -16,7 +16,7 @@ delete process.env.BUILDER_SESSION_VERSION;
 delete process.env.LEGACY_DATA_OWNER;
 
 const outboxLib = await import("../src/lib/assignment-notification-outbox.js");
-const { recordAssignmentNotificationOwed, deliverAssignmentPublished, outboxName, CLAIM_TTL_MS, SCAN_LIMIT } = outboxLib;
+const { recordAssignmentNotificationOwed, deliverAssignmentPublished, repairOwedAssignmentNotifications, outboxName, publishedCreateKey, CLAIM_TTL_MS, ORPHAN_AFTER_MS, SCAN_LIMIT, MAX_EXAMINED_PER_LIST } = outboxLib;
 const { recordEvent, classEventPrefix } = await import("../src/lib/notification-events.js");
 const { handler: manage } = await import("../src/functions/manage-assignments.js");
 const { teacherAccountName } = await import("../src/lib/identity/teacher-accounts.js");
@@ -150,17 +150,19 @@ describe("assignment notification outbox — delivery rules", () => {
 // The list's repair for a MANAGED teacher (the owner's accounts) is evaluated like the create itself: a teacher who may no longer
 // create assignments repairs nothing, even their own (fail closed), while enforcing.
 const SARA = "t_00112233445566aa";
-function managed({ denies = [] } = {}) {
+function managed({ denies = [], mode = "enforce" } = {}) {
   resetRevisionCache(); resetOperatorGateCache();
   const mem = world({ assignment: { createdBy: SARA }, classroom: { ownerId: SARA } });
   const { revision } = buildRevision({ accountId: SARA, presetId: "full-teaching", presetVersion: 1, denies, createdBy: "owner:x" });
   mem.setJson(revisionName(revision.revisionId), revision);
   mem.setJson(teacherAccountName(SARA), { schemaVersion: 1, accountId: SARA, role: "teacher", username: "t.sara", displayName: "سارة", status: "active", credential: { algo: "scrypt" }, authVersion: 1, revokedSessions: [], accessRevisionId: revision.revisionId, accessPreset: { id: "full-teaching", version: 1 } });
-  mem.setJson(ACCESS_CONTROL_DOC, { schemaVersion: 1, mode: "enforce" });
+  mem.setJson(ACCESS_CONTROL_DOC, { schemaVersion: 1, mode });
   const token = recordedManagedToken(mem, { accountId: SARA, sid: newTeacherSessionId(), authVersion: 1 }, { nowMs: Date.now() }).token;
   const headers = { "x-builder-token": token };
-  const list = () => manage({ method: "GET", url: "https://x/api/assignments", params: {}, headers: { get: k => headers[String(k).toLowerCase()] ?? null } }, { getContainer: () => mem.container, recordAuditEvent: async () => {} });
-  return { mem, list };
+  const warnings = [];
+  const obs = { logWarn: (name, data) => warnings.push({ name, data }), logInfo() {}, logError() {} };
+  const list = () => manage({ method: "GET", url: "https://x/api/assignments", params: {}, headers: { get: k => headers[String(k).toLowerCase()] ?? null } }, { getContainer: () => mem.container, recordAuditEvent: async () => {} }, obs);
+  return { mem, list, warnings, revisionId: revision.revisionId };
 }
 
 describe("assignment notification outbox — the list of a managed teacher", () => {
@@ -179,5 +181,116 @@ describe("assignment notification outbox — the list of a managed teacher", () 
     expect(r.status).toBe(200);
     expect(events(mem)).toHaveLength(0);
     expect(mem.getJson(NAME).state).toBe("pending");
+  });
+});
+
+// Review Fix 1 — the list's capability question fails closed in OBSERVE mode too: there «would deny» and «could not decide» still
+// answer allowed:true (the request itself is never refused while observing), so only the decision tells them apart.
+describe("assignment notification outbox — the list of a managed teacher while the access mode only observes", () => {
+  it("«would deny» (the create capabilities withdrawn, observe mode): the list answers 200, sends nothing, and the record stays owed", async () => {
+    const { mem, list } = managed({ mode: "observe", denies: ["assignments.assignment.create", "assignments.ready.assign"] });
+    await recordAssignmentNotificationOwed(mem.container, { classId: "c1", assignmentId: AID, classOwnerId: SARA });
+    const r = await list();
+    expect(r.status).toBe(200);
+    expect(events(mem)).toHaveLength(0);
+    expect(mem.getJson(NAME).state).toBe("pending");
+  });
+
+  it("«could not decide» (the teacher's access revision cannot be read, observe mode): sends nothing, the record stays owed", async () => {
+    const { mem, list, revisionId } = managed({ mode: "observe" });
+    mem.store.delete(revisionName(revisionId));
+    resetRevisionCache();
+    await recordAssignmentNotificationOwed(mem.container, { classId: "c1", assignmentId: AID, classOwnerId: SARA });
+    const r = await list();
+    expect(r.status).toBe(200);
+    expect(events(mem)).toHaveLength(0);
+    expect(mem.getJson(NAME).state).toBe("pending");
+  });
+
+  it("allowed in observe mode: the list repairs", async () => {
+    const { mem, list } = managed({ mode: "observe" });
+    await recordAssignmentNotificationOwed(mem.container, { classId: "c1", assignmentId: AID, classOwnerId: SARA });
+    expect((await list()).status).toBe(200);
+    expect(events(mem)).toHaveLength(1);
+  });
+
+  it("the repair's capability question writes no access warning for a list that was not refused", async () => {
+    const { mem, list, warnings } = managed({ mode: "observe", denies: ["assignments.assignment.create", "assignments.ready.assign"] });
+    await recordAssignmentNotificationOwed(mem.container, { classId: "c1", assignmentId: AID, classOwnerId: SARA });
+    await list();
+    const before = warnings.filter(w => w.name.startsWith("access."));
+    // The GET's own capability (assignments.assignment.view) is granted: any access warning would come from the repair's question.
+    expect(before).toEqual([]);
+  });
+});
+
+describe("assignment notification outbox — Review Fix 1 boundaries", () => {
+  it("exactly SCAN_LIMIT newer class notifications: the whole stream was searched, so the owed notification is sent once", async () => {
+    const ctx = world();
+    await owe(ctx);
+    for (let i = 0; i < SCAN_LIMIT; i++) await recordEvent(ctx.container, { scope: "class", classId: "c1", type: "learning_module_published", dedupeKey: "x" + i, data: { courseId: "course1", moduleId: "m" + i } });
+    expect((await deliver(ctx)).status).toBe("delivered");
+    expect(events(ctx).filter(e => e.type === "assignment_published")).toHaveLength(1);
+  });
+
+  it("a record older than half the orphan window is renewed when its create is sent again; a younger one is left as it is", async () => {
+    const ctx = world();
+    await owe(ctx);
+    const old = new Date(Date.now() - (ORPHAN_AFTER_MS / 2 + 60 * 1000)).toISOString();
+    ctx.setJson(NAME, { ...ctx.getJson(NAME), recordedAt: old });
+    expect(await owe(ctx)).toEqual({ created: false });
+    expect(Date.parse(ctx.getJson(NAME).recordedAt)).toBeGreaterThan(Date.parse(old));
+    const young = new Date(Date.now() - 60 * 1000).toISOString();
+    ctx.setJson(NAME, { ...ctx.getJson(NAME), recordedAt: young });
+    expect(await owe(ctx)).toEqual({ created: false });
+    expect(ctx.getJson(NAME).recordedAt).toBe(young);
+  });
+
+  it("the device push follows only a newly written event: a delivery that finds its event already written pushes nothing", async () => {
+    const pushes = [];
+    const deps = { pushForEvent: async (_c, event) => { pushes.push(event); return { status: "sent" }; } };
+    const ctx = world();
+    await owe(ctx);
+    const assignment = ctx.getJson("platform/assignments/" + AID + ".json");
+    await recordEvent(ctx.container, { scope: "class", classId: "c1", type: "assignment_published", dedupeKey: publishedCreateKey(assignment), data: { assignmentId: AID, assignmentTitle: "واجب" } });
+    expect((await deliver(ctx, { repair: false }, deps)).status).toBe("already_delivered");
+    expect(pushes).toEqual([]);
+    expect(events(ctx)).toHaveLength(1);
+    const fresh = world();
+    await owe(fresh);
+    expect((await deliver(fresh, { repair: false }, deps)).status).toBe("delivered");
+    expect(pushes).toHaveLength(1);
+  });
+
+  it("a list reads at most MAX_EXAMINED_PER_LIST records it may not repair (another teacher's in a shared class), on every list", async () => {
+    const ctx = createMemoryContainer({ "platform/classes/shared.json": { classId: "shared", name: "صف مشترك", status: "active", active: true } });
+    for (let i = 0; i < 50; i++) {
+      const id = "aaaaaaaa-0000-4000-8000-" + String(i).padStart(12, "0");
+      ctx.setJson("platform/assignments/" + id + ".json", { assignmentId: id, classId: "shared", title: "و", status: "published", createdBy: "teacher-b", createdAt: new Date().toISOString() });
+      await recordAssignmentNotificationOwed(ctx.container, { classId: "shared", assignmentId: id, classOwnerId: "" });
+    }
+    let reads = 0;
+    const { downloadJsonOrNull } = await import("../src/lib/platform-storage.js");
+    const deps = { downloadJsonOrNull: async (c, name) => { if (name.startsWith("platform/assignments/")) reads += 1; return downloadJsonOrNull(c, name); } };
+    const r = await repairOwedAssignmentNotifications(ctx.container, { classAllowed: () => true, allow: async a => a.createdBy === "teacher-a" }, deps);
+    expect(r.attempted).toBe(0);
+    expect(reads).toBe(MAX_EXAMINED_PER_LIST);
+    expect(events(ctx, "shared")).toHaveLength(0);
+  });
+
+  it("the place a list starts at moves, so the teacher's own record behind many others is reached by a later list", async () => {
+    const ctx = createMemoryContainer({ "platform/classes/shared.json": { classId: "shared", name: "صف مشترك", status: "active", active: true } });
+    const seed = (id, createdBy) => {
+      ctx.setJson("platform/assignments/" + id + ".json", { assignmentId: id, classId: "shared", title: "و", status: "published", createdBy, createdAt: new Date().toISOString() });
+      return recordAssignmentNotificationOwed(ctx.container, { classId: "shared", assignmentId: id, classOwnerId: "" });
+    };
+    for (let i = 0; i < 30; i++) await seed("aaaaaaaa-0000-4000-8000-" + String(i).padStart(12, "0"), "teacher-b");
+    await seed("ffffffff-0000-4000-8000-000000000000", "teacher-a");
+    const repairAs = random => repairOwedAssignmentNotifications(ctx.container, { classAllowed: () => true, allow: async a => a.createdBy === "teacher-a" }, { random: () => random });
+    await repairAs(0);                                   // starts at the first record: ten of teacher-b's, none of teacher-a's
+    expect(events(ctx, "shared")).toHaveLength(0);
+    await repairAs(0.99);                                // starts at the last record: teacher-a's
+    expect(events(ctx, "shared")).toHaveLength(1);
+    expect(events(ctx, "shared")[0].assignmentId).toBe("ffffffff-0000-4000-8000-000000000000");
   });
 });
