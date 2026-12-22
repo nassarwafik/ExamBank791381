@@ -1669,6 +1669,20 @@ describe("B2 Review Fix 3 — reopening an attempt whose strict exit is pending"
     expect(again.container.querySelector("textarea")).toBeNull();
   });
 
+  it("the exam opened again inside the app while the left page's exit flow still waits: one flow at a time — its save, then the exit; nothing is saved after the exit", async () => {
+    const { r, at } = await strictExitStarted([503]);
+    r.unmount();                                                         // back to the task list (the flow goes on) …
+    await reopenAs(TOKEN_A);                                             // … and straight back into the exam
+    for (let i = 0; i < 10 && !exitOf(); i++) await advance(1000);
+    await waitFor(() => expect(exitOf()).toBeTruthy());
+    await advance(10000);
+    const ex = exitOf()!;
+    expect(writesSent().filter(w => w.at > ex.at)).toEqual([]);
+    expect(since(at).filter(k => k !== "get" && k !== "exit")).toEqual(["save-503", "save"]);
+    expect(ex.values).toEqual({ q1: "الأحدث" });
+    expect(textareaShown).toBe(false);
+  });
+
   it("another student on the same device: A's pending exit (lost while A's page was hidden) is ignored — B's attempt is not ended and nothing of A's is sent", async () => {
     server = { ...stateFor("untimed"), attemptPolicy: "strict" };
     sessionStorage.setItem(SESSION_KEY, TOKEN_A);
