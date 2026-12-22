@@ -114,3 +114,116 @@ like R28 / 8E-3.
 bytes, so Arabic text can take up to about 64 MB per storage URL; a connection string with a shared access signature (SAS) puts
 the signature in the storage URL, so each rotation leaves an old slot that is never released; the kept user documents hold every
 field of the stored user document, as they already did for the student-management routes.
+
+## Phase A2 — «all classes» downloads only the teacher's own current classes' submissions
+
+This phase closes the finding above. In the scope «all classes» (no class, no student requested),
+`api/src/lib/teacher-analytics-core.js` used to download the submissions of every published, in-range assignment on the
+platform and filter them out afterwards. It now downloads only the submissions of the published, in-range assignments of the
+classes that the answer is built from: the teacher's **own** classes (the same tenancy rule, `canAccessDocument`) that are
+**canonical-active** (the same lifecycle rule, `normalizeClassStatus`).
+
+How it works:
+
+- The class documents are read in the first stage of the global path, together with the assignments and the one listing of the
+  submissions prefix. The read still goes through the same ETag-verified cache, and the prefix is still listed **once** per request.
+- The class scope of the request is decided **once**, by `analyticsClassScope` (tenancy, the 404 of a foreign class, the canonical
+  lifecycle). Its `inScope` predicate both chooses the submission folders to download and builds every figure (records, KPIs, trend,
+  follow-up, class comparison). The download set and the answer therefore cannot disagree on which classes count.
+- **No index is used.** The candidate set comes from the class and assignment documents of this request. The single listing of
+  `platform/submissions/` is the storage itself, not an index. Nothing is kept between requests: no scope, no candidate set,
+  no answer.
+- Unchanged: the one whole-prefix listing and its order (the download list is a subsequence of it, so last-write-wins on duplicate
+  keys is unchanged), the R28 rule that a name with no assignment folder is still downloaded, the 404-is-missing and
+  first-failure-rejects semantics, the read concurrency, the class and student scopes (8E-3), and the explicit archived class
+  (a historical view, read through the class path as before).
+
+### Measured (synthetic school, exact counts)
+
+The method and the synthetic school are those of Phase A: classes of 30 students, three teachers in turn, every eleventh class
+archived, 8 assignments per class of which 6 are published. The data, the listing order and the clock are fixed, and every request
+uses its own storage client. «Requests» = listing pages (at most 5 000 names per page) + downloads. Measured teacher: `teacher-one`.
+
+| Students | Scope «all classes» | Submissions downloaded per request, before → after | Of the «before»: other teachers' / own archived class | Requests per warm request, before → after | KiB downloaded per warm request, before → after |
+|---:|---|---:|---|---:|---:|
+| 30 | teacher-one | 150 → 150 | 0 / 0 | 154 → 154 | 449 → 449 |
+| 30 | teacher-two (no class at this size) | 150 → 0 | 150 / 0 | 154 → 4 | 449 → 0 |
+| 150 | teacher-one | 777 → 311 | 466 / 0 | 781 → 315 | 2 391 → 945 |
+| 500 | teacher-one | 2 533 → 920 | 1 613 / 0 | 2 537 → 924 | 7 869 → 2 862 |
+| 500 | teacher-three | 2 533 → 600 | 1 780 / 153 | 2 537 → 604 | 7 869 → 1 847 |
+| 1 000 | teacher-one | 5 120 → 1 689 | 3 379 / 52 | 5 125 → 1 694 | 15 909 → 5 269 |
+| 1 000 | teacher-two | 5 120 → 1 533 | 3 432 / 155 | 5 125 → 1 538 | 15 909 → 4 745 |
+| 1 000 | teacher-one, date range | 2 545 → 827 | 1 693 / 25 | 2 550 → 832 | 7 906 → 2 605 |
+| 1 000 | single-tenant mode (no tenant) | 5 120 → 4 759 | — / 361 | 5 125 → 4 764 | 15 909 → 14 805 |
+
+After the change, the submissions downloaded are exactly the teacher's own current ones in every row (0 other teachers', 0 archived
+class's, 0 unparseable). On a cold instance the class, user and assignment documents add the same downloads as before
+(1 309 at 1 000 students): cold totals 6 429 → 2 998 for teacher-one at 1 000. The listings are unchanged: 4 per request, and 5
+listing pages at 1 000 students. The listed names are unchanged too (6 808 submission names at 1 000), because the submission
+listing still covers the whole prefix (see the limits below). The class and student scopes are unchanged.
+
+### Time and memory (secondary evidence)
+
+These were measured on a shared 4-core host (load average 0.3–1.0 during the runs) with the benchmark kept outside the repository.
+*Compute* = zero simulated storage latency (the CPU of the analytics, the parsing and the mock). *Modeled* = 15 ms per listing page and
+4 ms per download at the library's read concurrency of 8. This is a **model**, not Azure. Each cell gives the median and p95 in ms.
+There were 15–30 compute repetitions and 7 modeled ones, so p99 is the slowest run of the sample and is not quoted. Medians under
+about 10 ms, or differences under about 5 %, are noise.
+
+| Students | «All classes», teacher-one | Compute before → after | Modeled before → after |
+|---:|---|---:|---:|
+| 150 | cold | 17.8 / 27.0 → 10.6 / 17.5 | 461 / 469 → 215 / 218 |
+| 150 | warm | 17.8 / 21.0 → 7.8 / 10.9 | 438 / 446 → 187 / 194 |
+| 500 | cold | 68.5 / 83.9 → 34.9 / 39.2 | 1 466 / 1 476 → 604 / 613 |
+| 500 | warm | 53.8 / 61.3 → 24.6 / 28.0 | 1 381 / 1 384 → 520 / 526 |
+| 1 000 | cold | 122 / 155 → 74 / 113 | 2 947 / 2 960 → 1 117 / 1 127 |
+| 1 000 | warm | 95 / 112 → 51 / 58 | 2 809 / 2 829 → 969 / 979 |
+
+At 30 students (one class, the measured teacher's) nothing changes. The class and student scopes are unchanged within noise at
+every size, and their download counts are identical. Ten simultaneous mixed requests (three teachers, every scope) at 1 000 students:
+cold 34 127 → 16 508 downloads, modeled batch 3 333 → 1 399 ms; warm 26 222 → 8 603 downloads, 3 151 → 1 183 ms. Ten simultaneous
+cold «all classes» requests at 1 000: modeled batch median 3 588 / 3 586 → 1 529 / 1 454 ms (two rounds, 9 repetitions each). Every
+concurrent answer equals the sequential answer (0 mismatches). Peak heap during one cold «all classes» request at 1 000 students:
+20.0 → 14.4 MB (warm 17.7 → 13.6 MB). Memory retained by the cache is unchanged (same 1 309 documents, 1.33 MB UTF-8), because
+submissions are not cached.
+
+### Parity rule
+
+The answer is deep-equal to the pre-A2 pipeline (test seam `scopedGlobalReads: false`) and to the full scan (every listed
+submission downloaded) for every scope. `api/tests/analytics-global-scope-reads-a2.test.js` checks this for 10 scopes through 18 kinds
+of change: class archived (both archived forms) and restored, class transferred and transferred back, a legacy unowned class
+assigned, an assignment unpublished, published or moved between teachers' classes, submissions added or regraded, a membership
+removed, a student moved, a class deleted. At each step the downloaded names of the global scopes equal an independent oracle
+computed from the stored documents. The benchmark answers (SHA-256 under a fixed clock) are identical before and after: 7 queries ×
+4 sizes, cold and warm. In a 35-step change scenario with 13 queries, at 150, 500 and 1 000 students, 447 of 455 answers are
+byte-identical. All 8 differences are the out-of-scope storage failures described below (HTTP 500 before; after, the same answer as
+once the failure is cleared).
+
+The only differences are deliberate and safer:
+
+- **A storage failure on a submission outside the scope** (another teacher's class, an archived class) no longer fails the request
+  (HTTP 500 before), because that blob is no longer read. A failure on an in-scope submission, a failing listing or a failing class
+  read still fails the request. The class read fails before any submission is downloaded.
+- **Hand-edited data only:** a blob stored under another teacher's (or an archived class's) assignment folder, whose document claims
+  one of this teacher's assignments, is no longer read. No writer of the platform produces such a blob, because every submission is
+  stored at `platform/submissions/{its assignmentId}/{studentId}.json`. The R28 rule already treats the name as a prefilter. A2
+  applies it to the narrower set. The test pins the answer as equal to the full scan of the store without that blob.
+
+### Tenancy bound
+
+A teacher's «all classes» request downloads **no** submission of another teacher's class. It downloads a submission outside its own
+current classes only when the blob name has no assignment folder (unparseable, kept by the R28 over-inclusion rule). No writer
+produces such a name, and in the synthetic school there are none. The legacy unowned classes are visible to every teacher
+that is not an owner-created account (owner decision D7). Their submissions are read by each such teacher exactly as their figures
+were already shown.
+
+### Limits
+
+- **The submission listing still covers the whole prefix.** Each «all classes» request still lists every submission name on the
+  platform (names only, no document). At 1 000 synthetic students this is 6 808 names in 2 pages. The listing grows with the
+  platform, not with the teacher. Listing only the teacher's candidate folders (as the class scope does since 8E-3) would make it
+  bounded, at the cost of one listing per candidate assignment (66 at 1 000 students for teacher-one) and of the flat-name rule.
+  This is a separate decision with its own proof.
+- In the global scope the class documents are now read in the first stage, before the submission downloads start. With a warm cache
+  this read is a listing only. Cold, it overlaps the assignment read and the submission listing. The time tables above include it.
+- Per-instance cache, freshness window and the limits of the shared cache: unchanged from Phase A.
