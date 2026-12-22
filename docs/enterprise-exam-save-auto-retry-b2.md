@@ -90,8 +90,35 @@ the error, and «تم حفظ إجاباتك على الخادم.» after one of 
   an exit), the pause (not offered during an exit), the hidden-page exit signal (not sent once the exit is in progress), a new save
   context (the exit's save then ends on its epoch check and the exit is refused by the server for an older attempt, never graded
   for the new one) and the time-up finalize (the server grades its draft; the exit's save sees `finalizingRef` and stops): none of
-  them can cut the exit's save short any more. Only closing the page ends these waits — and then nothing is sent after the close,
-  the exit included (§4).
+  them can cut the exit's save short any more. Leaving the page is covered below (Review Fix 3).
+- **The exit flow survives an in-app leave; a durable marker; resume on reopen (Review Fix 3, M4; the coordinator's decision).**
+  Review Fix 2 ended the exit's waits when the page unmounted and sent nothing afterwards, so leaving the page inside the app during
+  the exit's save (the browser's back, the task list, a sign-out) left the strict attempt open and resumable. Now:
+  - **The marker.** As soon as the exit is confirmed (and when the hidden-page signal is sent), `rememberStrictExit` records it in a
+    durable copy (`localStorage`) bound to the student id of the device answer copy (`studentIdFromToken`), the assignment and the
+    attempt, besides the per-tab Phase 7A copy (whose shape is unchanged; it is never read for another student). It holds no
+    answers and survives a sign-out. It is removed once the exit is answered (confirmed, or refused because that attempt is not live)
+    or the server reports the attempt over (no live attempt, or its time is up).
+  - **An in-app leave.** The exit flow (`runStrictExit`: the exit's own save, every save queued meanwhile, then the exit for the
+    confirmed attempt) goes on after the page unmounts. Only its own saves and the exit are sent — every other path still stops at
+    the open-page check — and only while the tab's platform session is the one the flow started with (`sessionStillHolds`). The
+    connection is followed after the unmount until the flow ends, so an outage keeps the order: nothing offline, then the save, then
+    the exit.
+  - **A sign-out or another account.** Nothing more is sent with the old session; the flow is abandoned for good (a session that
+    comes back never lets this page send an exit whose save was cut short). The marker stays bound to that student.
+  - **Reopening an attempt whose exit is pending** (same student, same attempt; after an in-app leave, a reload, a tab close, a
+    sign-out or a long outage): the ended screen at once (no answer field, no edit); the newest device copy for this live attempt is
+    restored and saved as the exit's own save (confirmed, or its short chain exhausted, or refused), then the exit is sent. The ended
+    screen's «عرض النتيجة» and its visibility / reconnect listeners wait for the flow, so the exit never overtakes the save. If the
+    server already ended the attempt, only the ended state is shown. One flow per student and assignment on the device at a time:
+    a page opened again while the left page's flow still runs waits for it (and then only confirms the exit, idempotently, if that
+    flow answered it). If the student never reopens, the server's deadline governs, as before.
+  - **Coalesced reconnects (L7).** A reconnect during the exit queues no save while the exit's save is in progress (ten reconnects:
+    the chain's four tries, not fourteen requests).
+  - **A failed merge read (L8, older than B2).** When the exit's save is refused `DRAFT_STALE` and the read of the server's draft
+    fails (no answer, 5xx), the read is tried again within the exit's own short chain (the save is sent again, refused again, read).
+    If that chain is exhausted the exit follows and grades the server's draft, as before; the device copy is kept, but it is not
+    restored into an ended attempt.
 - **One strict exit at a time (Review Fix 2, H1b).** `backWithoutSubmit` returns at once while an exit is in progress
   (`exitSentRef`, checked before and after the confirmation), and the back control is disabled while the exit saves and ends the
   attempt (`leaving`); the answers are read-only then.
@@ -284,6 +311,37 @@ control enabled during the exit; the exit attempted while offline, in both outag
 
 **Bundle, Review Fix 2:** see the implementer's report (the initial JavaScript budget, 128,000 B, unchanged).
 
+### 3.3 Review Fix 3 (independent re-review of `b40d05fa`: M4, L6, L7, L8)
+
+| Finding | Fix | Fail-first |
+|---|---|---|
+| **M4** (medium, a regression of Review Fix 2): leaving the page inside the app during the exit's save sent nothing — no save, no exit, no marker; the strict attempt stayed open and writable | the durable marker, the exit flow that goes on after an in-app leave while the session holds, nothing after a sign-out, the resume on reopen (§1.4) | in-app leave online (waiting / in flight), offline, sign-out, tab close + reopen, reload, reopen during the left page's flow, a reconnect / «عرض النتيجة» during the resumed save, a sign-out with the exit's save queued behind a save in flight, the retry and the merge read after the leave, no listener left: all fail on `b40d05fa`. On `cd225bc5` all fail but two (the save in flight, and its retry, after the leave: before Review Fix 2 the exit followed its save); the online case with a waiting save fails there at its first check, the durable marker (its browser scenario, which does not look at the marker, passes there) |
+| Reopen after the server ended the attempt / after its time is up | the ended state only; the marker removed | the ended case fails on `cd225bc5` (an exit sent); both pass on `b40d05fa` (no marker existed there): pins |
+| Another student on the same device | the marker is read only for its student | fails on both (B's page never shows the questions: A's per-tab marker is acted on for B) |
+| **L6** (tests): a first send within the margin (X9), the margin at 900 / 1150 ms (X8a), the exit's chain bounded by the end (X20), the merged save across an outage (X14) | tests only | X9 and the 1150 ms case: pins on both; 900 ms, X20, X14: pins on `b40d05fa`, fail on `cd225bc5` |
+| **L7**: every reconnect during the exit queued another save | no save is queued while the exit's save runs | fails on both (14 and 1 requests instead of 4) |
+| **L8** (older than B2): `DRAFT_STALE` with a failed merge read sent the exit at once | the read is tried again within the exit's chain | fails on both (`[ 'save-stale', 'exit' ]`) |
+
+Totals: 23 new page tests and 5 unit tests of the marker; on `b40d05fa` 15 and 3 fail, on `cd225bc5` 18 and 3 fail; the rest
+are pins. No existing test changed.
+
+**Mutation, Review Fix 3** (the B2 page and unit suites, the marker's unit tests, the strict-policy, B1 and D1 suites; files
+restored and SHA-256 checked, `git status` clean after each run): **39 mutants** — 29 on the marker, the flow after the unmount,
+the session check, the resume, one flow at a time, L7 and L8 (F1–F29), the reviewer's X8a, X9, X14 and X20, and seven earlier
+exit mutants whose code moved (E1, E7E8, E10, E12–E14). The first run left F5, F9, F15, F21, F25 and F29 alive; six tests were
+added (a sign-out with the exit's save queued behind a save in flight; a reconnect, a visible page and «عرض النتيجة» during the
+resumed save; the marker removed when the time is up; the exit's save failing in flight after the leave; `DRAFT_STALE` after the
+leave; no listener left) and kill them. **39 killed, none survive.**
+
+**Browser, Review Fix 3** (5 scenarios on the strict policy, every mode: in-app leave online and offline, a reload with the marker,
+a tab close and a new tab, a sign-out then a sign-in; the legacy mode has no attempt policy and is skipped): 102 cases, 97 run and
+5 skipped. Head 102 / 102 twice; on every new case the order is the save, then the exit, with the latest answer graded; offline,
+nothing is sent until the reconnect, and the save goes ~0.1 s after it; after a sign-out nothing is sent until the student opens
+the attempt again; on a reload, a new tab and a sign-in, no answer field is shown. On `b40d05fa` all ten modern new cases fail; on
+`cd225bc5` eight fail (the in-app leave online passes there). The B1 matrix on the head: see the implementer's report.
+
+**Bundle, Review Fix 3:** see the implementer's report (the initial JavaScript budget, 128,000 B, unchanged).
+
 ## 4. Limitations
 
 - Answers that never reached the server before the end are not graded (unchanged): the time-up finalize grades the server's
@@ -291,11 +349,16 @@ control enabled during the exit; the exit attempted while offline, in both outag
 - A submit whose pre-submit save keeps failing waits for that save's short chain (up to 7 s, as before B2, never past the end)
   before it reports «تعذر حفظ إجاباتك بسبب مشكلة في الاتصال…» (decision 5). A strict exit whose save keeps failing is sent after
   the same 7 s and grades the server's draft, as before B2.
-- Closing the tab (or the page) while the strict exit's save waits leaves the attempt without an exit: nothing is sent after the
-  close (L1), and the strict-exit marker (`rememberStrictExit`) is written only by the hidden-page signal, which is not sent once
-  the exit is in progress. The attempt stays open (paused by the server's own rules, or ended at its time) and the device copy keeps
-  the answers. This was so before B2 (`cd225bc5`). Writing the marker at the confirmation would make the next opening end the attempt
-  with the server's (older) draft, so it is not done here; it is a separate owner decision.
+- Closing the tab (or the browser) while the strict exit's save waits sends nothing more from that tab: its JavaScript ends. This
+  was so before B2 (`cd225bc5`) for a real tab close only; leaving the page inside the app was not affected before B2 (the exit
+  followed its save), and Review Fix 2's regression there (M4) is fixed by Review Fix 3. Since Review Fix 3 the durable marker
+  settles the tab close too: the next open of that attempt by the same student on this device saves the device copy, then ends the
+  attempt (no older draft graded, nothing reopened for writing). Until then the attempt stays open on the server and its deadline
+  governs; if the student never reopens on this device, the server's deadline ends it, as before. A reopen on another device does
+  not see this device's marker.
+- After a sign-out during the exit's save, nothing more is sent until the same student opens the attempt again on this device.
+  A sign-out from the student's own menu also removes the device answer copies (D1, unchanged), so the exit on return grades the
+  answers the server confirmed before the sign-out.
 - During the strict exit the answers are read-only (Review Fix 2); before, an edit typed then was not part of the exit's save and
   could be lost.
 - The closing-time bound of an untimed attempt (M2) is the one the page last received from the server; a due date moved later by
