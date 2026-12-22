@@ -23,7 +23,7 @@
 const crypto = require("crypto");
 const storage = require("../platform-storage");
 const { recordAuditEvent } = require("../audit-log");
-const { ensureCodingGradingJobs, mutateTarget, manualRecovery, STALE_DISPATCHED_MS } = require("./official-grading");
+const { ensureCodingGradingJobs, mutateTarget, manualRecovery, overdueTarget, STALE_DISPATCHED_MS } = require("./official-grading");
 
 const MIN = 60 * 1000;
 const AP = "platform/assignments/", SP = "platform/submissions/";
@@ -362,8 +362,8 @@ function bulkItemsOf(name, doc, assignmentId, after, nowMs, handledKeys) {
 }
 
 /**
- * Teacher bulk retry of ONE assignment: re-dispatches pending, retryable (incl. exhausted) and STALE dispatched coding targets —
- * never complete or freshly dispatched — at the SAME revision, resetting automatic backoff / exhaustion (manualRecovery). One call
+ * Teacher bulk retry of ONE assignment: re-dispatches retryable (incl. exhausted), STALE dispatched and STUCK pending (Phase R1)
+ * coding targets — never complete, freshly dispatched or freshly saved — at the SAME revision, resetting automatic backoff / exhaustion (manualRecovery). One call
  * does at most BULK_RETRY_MAX_SCANNED listed names, BULK_RETRY_LIMIT dispatches, BULK_RETRY_CONCURRENCY in flight and stops
  * starting work at BULK_RETRY_DEADLINE_MS; `hasMore` = this operation has assignment space it has not processed yet. ONE audit
  * event per call. → { status: 200, scheduled, dispatched, retryable, skipped, hasMore } | { status: 404 | 409, code }
@@ -447,11 +447,15 @@ async function bulkRetryAssignment(container, { assignmentId, actor } = {}, deps
   obs?.logInfo?.("coding.autoGrade.bulkRetry", { ...summary, skipped: r.skipped, scanned });
   return { status: 200, ...summary, skipped: r.skipped };
 }
-/** Bulk retry selection: pending, retryable, or dispatched for longer than the stale threshold (never complete). */
+/** Bulk retry selection: retryable, or overdue — dispatched for longer than the stale threshold, or (Phase R1) pending without a
+ *  dispatch for STUCK_PENDING_MS or more, so the button never races the normal post-commit dispatch. Never complete. The same rule
+ *  per target as the gradebook's retryable + stale (codingGradingStatus); the two sets differ only where they always did: bulk retry
+ *  also scans submissions of students no longer in the class, skips a corrupt target (no job id / revision) that the summary
+ *  counts, skips a target in the manual cooldown, and works within its per-call limits. */
 function bulkEligible(t, nowMs) {
   if (!isObj(t) || typeof t.jobId !== "string" || !t.jobId || !Number.isInteger(t.revision)) return false;
-  if (t.state === "pending" || t.state === "retryable") return true;
-  return t.state === "dispatched" && nowMs - timeOf(t.updatedAt) > RECOVERY_POLICY.staleDispatchedMs;
+  if (t.state === "retryable") return true;
+  return overdueTarget(t, nowMs);
 }
 
 module.exports = {
