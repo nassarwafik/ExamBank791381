@@ -1248,3 +1248,36 @@ describe("B2 Review Fix 1 — a strict exit refused because another attempt is l
     expect(writesSent()[2].at - failedAt).toBeGreaterThan(1900);
   });
 });
+
+describe("B2 Review Fix 1 — the strict exit's guards hold on their own", () => {
+  it("strict: even if «إعادة محاولة الحفظ» were pressed during the exit's save, the exit still follows that save (manualSave refuses)", async () => {
+    server = { ...stateFor("untimed"), attemptPolicy: "strict" };
+    const r = await ready("untimed");
+    await typeAndSend(r, "محفوظة");
+    await waitFor(() => expect(saveLabel(r)).toContain(SAVED));
+    type(r, "الأحدث");
+    writes.push(503);
+    const at = await exitBack(r);
+    await waitFor(() => expect(writesSent().length).toBe(2));
+    await act(async () => {});
+    const btn = retryButton(r);                                          // hidden on this page; a press is tried when it is not
+    if (btn) { const check = deferred(); reads.push(check); fireEvent.click(btn); await advance(500); check.resolve(response(200, { ok: true, state: server })); }
+    await advance(5000);
+    await waitFor(() => expect(reqs.some(x => x.kind === "exit")).toBe(true));
+    expect(since(at).filter(k => k !== "get")).toEqual(["save-503", "save", "exit"]);
+    expect(reqs.find(x => x.kind === "exit")!.values).toEqual({ q1: "الأحدث" });
+  });
+
+  it("strict: the page is hidden while the save error is shown: once the attempt is ended there, «إعادة محاولة الحفظ» is gone", async () => {
+    server = { ...stateFor("untimed"), attemptPolicy: "strict" };
+    const r = await ready("untimed");
+    await exhaust(r, "قبل الإخفاء");
+    holds.exit = deferred();
+    Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "hidden" });
+    document.dispatchEvent(new Event("visibilitychange"));
+    await waitFor(() => expect(reqs.some(x => x.kind === "exit")).toBe(true));
+    await act(async () => {});
+    expect(retryButton(r)).toBeNull();
+    Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "visible" });
+  });
+});
