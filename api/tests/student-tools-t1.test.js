@@ -95,7 +95,8 @@ describe("T1 — assignment creation freezes the tools with the snapshot", () =>
       listJson: async () => [],
       mutateJsonWithRetry: async () => { throw new Error("not used"); },
       recordAuditEvent: async () => {},
-      ensurePublishedAssignmentIndexed: async () => {}
+      ensurePublishedAssignmentIndexed: async () => {},
+      recordAssignmentNotificationOwed: async () => {}   // the notification outbox record (covered by assignment-notification-outbox*.test.js)
     };
   });
   const create = examSnapshot => handler({ method: "POST", url: "http://x/assignments", params: {}, json: async () => ({ action: "create", classId: "c1", title: "واجب", examSnapshot, publish: true }) }, deps);
