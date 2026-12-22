@@ -109,6 +109,17 @@ describe("P2 — the teacher's app shell in the real App", () => {
     expect(gate.teacherAppShellPreloadState()).not.toBe("idle");
   });
 
+  it("a stored session whose stored role the server corrects to teacher starts the shell's chunk then (App's effect)", async () => {
+    sessionStorage.setItem("examBankBuilderToken", "teacher-token");
+    sessionStorage.setItem("examBankSessionRole", "student");          // stale stored role: the module start does not preload
+    installFetch("teacher", res(200, { ok: true, role: "teacher", displayName: "اسم" }));
+    const { App, gate } = await freshApp();
+    expect(gate.teacherAppShellPreloadState()).toBe("idle");
+    render(<App />);
+    expect(await screen.findByRole("complementary", { name: "التنقل الرئيسي" }, { timeout: 8000 })).toBeTruthy();
+    expect(gate.isTeacherAppShellReady()).toBe(true);                 // the effect's preload (the gate renders it directly)
+  }, 15000);
+
   it("the sign-in screen preloads the shell once the browser is idle (never before, and only there)", async () => {
     installFetch("teacher");
     const idle: Array<() => void> = [];
