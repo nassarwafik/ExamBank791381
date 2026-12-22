@@ -49,8 +49,10 @@ and two «واجب جديد» class notifications.
 - A repeat after the class was archived or moved to another teacher, or after the teacher lost the capability, is refused like any
   create (nothing of the assignment is returned), although the first request succeeded: the teacher sees the refusal, and the
   assignment already made is in the list (while the class is still theirs).
-- The class notification is secondary: if the process stops after the write and before the notification, a repeat answers
-  `duplicate` and sends none.
+- ~~The class notification is secondary: if the process stops after the write and before the notification, a repeat answers
+  `duplicate` and sends none.~~ Fixed by Phase F2: the notification a published create owes is recorded in an outbox record before the
+  assignment is written, and a repeat (or the teacher's next list) delivers it at least once and writes it at most once
+  (`docs/data-integrity-assignment-notifications.md`, with its remaining cases).
 
 ## Tests
 
