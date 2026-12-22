@@ -1,0 +1,199 @@
+import { describe, it, expect, vi, afterEach } from "vitest";
+import { handler as aiHandler } from "../src/functions/teacher-analytics-ai.js";
+import { createMemoryContainer } from "./fixtures/memory-container.js";
+import { inspect } from "node:util";
+
+// Phase I1 (owner decision 2026-12-22) — «تحليل بالذكاء الاصطناعي» sends NO student name and NO class name to the external
+// provider: the server sends per-request codes («طالب ١», «صف أ») and restores the real names in the text the teacher sees.
+// The provider is stubbed; every assertion reads the EXACT request object handed to it. All names below are synthetic.
+
+const CP = "platform/classes/", UP = "platform/users/", AP = "platform/assignments/", SP = "platform/submissions/";
+const LOGIN = "2026-01-20T08:00:00.000Z";
+const CLASS_A = "الصف أ";               // a real class name that LOOKS like a code (collision on the real side)
+const CLASS_B = "Grade 10 Blue";          // Latin class name
+const CLASS_Z = "صف التقوية القديم";      // archived class (an explicit historical view)
+const S1 = "سارة الأولى", S2 = "Lina Haddad", S3 = "سامي الثاني", B1 = "باسل النجار", Z1 = "Omar Khoury";
+const S1_DIACRITIC = "سَارة الأولى";      // S1 typed with a diacritic inside an assignment title
+const CLASS_D = "١٠٣", D1 = "٩٠٨٧";        // names made only of digits: replaced in their own fields (never searched in free text)
+const ALL_NAMES = [CLASS_A, CLASS_B, CLASS_Z, CLASS_D, S1, S2, S3, B1, Z1, D1, S1_DIACRITIC];
+
+const cls = (classId, name, over = {}) => ({ classId, name, grade: "10", schoolYear: "2026", active: true, status: "active", studentIds: [], ...over });
+const usr = (userId, classId, name, over = {}) => ({ userId, role: "student", classId, displayName: name, code: "C" + userId, active: true, archived: false, lastLoginAt: LOGIN, ...over });
+const FORGED = "\uE000\uE100\uE100\uE001";   // teacher text shaped like the server's internal placeholder: dropped, never a name
+const QA = [{ id: "q1", text: "س1", marks: 10, topic: "الجبر" }, { id: "q2", text: "س2", marks: 10, topic: "مشروع " + S2 + FORGED }];
+const QB = [{ id: "q1", text: "س", marks: 10, topic: "الإحصاء في " + CLASS_B }];
+const QZ = [{ id: "q1", text: "س", marks: 10, topic: "تقوية " + CLASS_Z }];
+const asg = (assignmentId, classId, title, dueAt, questions) => ({ assignmentId, classId, title, status: "published", dueAt, createdAt: "2026-01-01T00:00:00.000Z", totalMarks: 20, maxAttempts: 1, examSnapshot: { questions } });
+const sub = (assignmentId, studentId, classId, pct, questions, submittedAt = "2026-02-01T10:00:00.000Z") => ({
+  assignmentId, studentId, classId, activeAttempt: null,
+  attempts: [{ attemptNumber: 1, submittedAt, score: pct / 5, totalMarks: 20, percentage: pct, finalized: true, manualReviewMarks: 0,
+    questionGrades: questions.map(q => ({ questionId: q.id, score: pct / 10, maxMarks: 10, correct: pct >= 50 })) }]
+});
+
+function school() {
+  return createMemoryContainer({
+    [CP + "A.json"]: cls("A", CLASS_A),
+    [CP + "B.json"]: cls("B", CLASS_B),
+    [CP + "Z.json"]: cls("Z", CLASS_Z, { active: false, status: "archived" }),
+    [CP + "D.json"]: cls("D", CLASS_D),
+    [UP + "D1.json"]: usr("D1", "D", D1),
+    [AP + "d1.json"]: asg("d1", "D", "واجب قصير", "2026-02-16T00:00:00.000Z", QB),
+    [SP + "d1/D1.json"]: sub("d1", "D1", "D", 45, QB),
+    [UP + "S1.json"]: usr("S1", "A", S1),
+    [UP + "S2.json"]: usr("S2", "A", S2),
+    [UP + "S3.json"]: usr("S3", "A", S3, { lastLoginAt: "" }),
+    [UP + "B1.json"]: usr("B1", "B", B1),
+    [UP + "Z1.json"]: usr("Z1", "Z", Z1),
+    [AP + "a1.json"]: asg("a1", "A", "مراجعة " + S3, "2026-02-10T00:00:00.000Z", QA),
+    [AP + "a2.json"]: asg("a2", "A", "تمرين " + S2 + " — طالب 1" + FORGED, "2026-02-20T00:00:00.000Z", QA),   // + a code-like literal
+    [AP + "a3.json"]: asg("a3", "A", "اختبار " + S1_DIACRITIC + " مع " + CLASS_B, "2026-03-10T00:00:00.000Z", QA),   // another class's name
+    [AP + "b1.json"]: asg("b1", "B", "واجب " + CLASS_B, "2026-02-15T00:00:00.000Z", QB),
+    [AP + "z1.json"]: asg("z1", "Z", "واجب " + CLASS_Z, "2026-02-12T00:00:00.000Z", QZ),
+    [SP + "a1/S1.json"]: sub("a1", "S1", "A", 90, QA),
+    [SP + "a2/S1.json"]: sub("a2", "S1", "A", 90, QA),
+    [SP + "a3/S1.json"]: sub("a3", "S1", "A", 90, QA),
+    [SP + "a1/S2.json"]: sub("a1", "S2", "A", 20, QA),
+    [SP + "a2/S2.json"]: sub("a2", "S2", "A", 30, QA),
+    [SP + "b1/B1.json"]: sub("b1", "B1", "B", 40, QB),
+    [SP + "z1/Z1.json"]: sub("z1", "Z1", "Z", 35, QZ)
+  });
+}
+
+// echo: the stub "analyses" by returning the user prompt it received — so the restored answer must read like the real data.
+// variant: the provider's spelling drifts (no «», Latin digits, an article, a diacritic and a tatweel on the label).
+const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+const variant = text => text
+  .replace(/«طالب ([٠-٩]+)»/g, (_, n) => "الطالبُ " + [...n].map(d => ARABIC_DIGITS.indexOf(d)).join(""))
+  .replace(/«صف ([^»]+)»/g, (_, x) => "صـف " + x);
+
+function harness({ reply = "echo", container = school() } = {}) {
+  const requests = [];
+  const logs = [];
+  const obs = new Proxy({}, { get: (_, key) => (...args) => { logs.push([String(key), args]); } });
+  const deps = {
+    requireBuilderAuth: () => ({ ok: true }),
+    container: container.container,
+    createAiClient: async () => ({ chat: { completions: { create: async req => {
+      requests.push(req);
+      const user = req.messages.find(m => m.role === "user").content;
+      const content = reply === "echo" ? user : reply === "variant" ? variant(user) : reply(user);
+      return { choices: [{ message: { content } }] };
+    } } } })
+  };
+  const post = body => aiHandler({ method: "POST", url: "https://x/api/teacher-analytics-ai", json: async () => body }, deps, obs);
+  return { post, requests, logs, container, body: () => JSON.stringify(requests.at(-1)), user: () => requests.at(-1).messages.find(m => m.role === "user").content };
+}
+
+const SCOPES = [
+  ["global", {}],
+  ["class (active)", { classId: "A" }],
+  ["class (archived, historical view)", { classId: "Z" }],
+  ["student (Arabic name)", { classId: "A", studentId: "S1" }],
+  ["student (Latin name)", { classId: "A", studentId: "S2" }],
+  ["student (other class)", { classId: "B", studentId: "B1" }],
+  ["class (digit-only name)", { classId: "D" }],
+  ["student (digit-only name and class)", { classId: "D", studentId: "D1" }]
+];
+
+afterEach(() => vi.restoreAllMocks());
+
+describe("I1-1 the exact outgoing request carries no student or class name, in every scope", () => {
+  for (const [label, scope] of SCOPES) {
+    it(label + ": no fixture name (Arabic, Latin, embedded in a title or a topic, with a diacritic) in the request body", async () => {
+      const h = harness();
+      const r = await h.post(scope);
+      expect(r.status).toBe(200);
+      expect(h.requests).toHaveLength(1);
+      const body = h.body();
+      for (const name of ALL_NAMES) expect([label, name, body.includes(name)]).toEqual([label, name, false]);
+      expect(body).toMatch(/«طالب [٠-٩]+»|«صف [^»]+»/);   // the references are codes, not dropped
+    });
+  }
+  it("every scope still sends the same figures (the analysis itself is unchanged)", async () => {
+    const h = harness();
+    await h.post({ classId: "A", studentId: "S1" });
+    const p = h.user();
+    for (const line of ["المعدل العام: 90%", "عدد الواجبات المكتملة: 3 من 3", "آخر تسجيل دخول: " + LOGIN, "- الجبر: 90%"]) expect(p).toContain(line);
+    await h.post({});
+    expect(h.user()).toContain("مقارنة الصفوف:");
+    expect(h.user()).toContain("طلاب يحتاجون متابعة (عيّنة):");
+  });
+});
+
+describe("I1-2 the teacher reads the real names (restored on the server)", () => {
+  it("global: class comparison, follow-up and topic lines read with the real names", async () => {
+    const h = harness();
+    const r = await h.post({});
+    const advice = r.jsonBody.advice;
+    for (const line of ["- " + CLASS_A + ": المتوسط", "- " + CLASS_B + ": المتوسط", "- " + S2 + ": المعدل", "- " + S3 + ": المعدل", "- " + B1 + ": المعدل", "- " + CLASS_D + ": المتوسط", "- " + D1 + ": المعدل", "- مشروع " + S2 + ":", "- الإحصاء في " + CLASS_B + ":"]) expect(advice).toContain(line);
+    expect(advice).not.toMatch(/«طالب|«صف/);
+  });
+  it("class: the scope line and the follow-up list", async () => {
+    const r = await harness().post({ classId: "A" });
+    expect(r.jsonBody.advice).toContain("نطاق التحليل: الصف " + CLASS_A + " · جميع طلاب الصف");
+    expect(r.jsonBody.advice).toContain("- " + S2 + ": المعدل");
+    expect(r.jsonBody.advice).toContain("- " + S3 + ": المعدل");
+  });
+  it("archived class: the historical scope line", async () => {
+    const r = await harness().post({ classId: "Z" });
+    expect(r.jsonBody.advice).toContain("نطاق التحليل: الصف " + CLASS_Z + " · جميع طلاب الصف");
+    expect(r.jsonBody.advice).toContain("- تقوية " + CLASS_Z + ":");
+  });
+  it("student: the name, the class and the assignment titles that embed names", async () => {
+    const r = await harness().post({ classId: "A", studentId: "S1" });
+    const advice = r.jsonBody.advice;
+    for (const line of ["اسم الطالب: " + S1, "الصف: " + CLASS_A, "- مراجعة " + S3 + ": 90%", "- اختبار " + S1 + " مع " + CLASS_B + ": 90%", "- مشروع " + S2 + ": 90%"]) expect(advice).toContain(line);
+    expect(r.jsonBody).toEqual({ ok: true, advice, scope: { mode: "student", classId: "A", studentId: "S1" } });   // same response shape
+  });
+  it("digit-only names: the class scope line, the student's name and class", async () => {
+    expect((await harness().post({ classId: "D" })).jsonBody.advice).toContain("نطاق التحليل: الصف " + CLASS_D + " · جميع طلاب الصف");
+    const advice = (await harness().post({ classId: "D", studentId: "D1" })).jsonBody.advice;
+    expect(advice).toContain("اسم الطالب: " + D1 + "\nالصف: " + CLASS_D + "\n");
+  });
+  it("codes follow the existing order: the analysed student, the follow-up list, the class comparison", async () => {
+    const h = harness();
+    await h.post({ classId: "A" });
+    expect(h.user()).toMatch(/طلاب يحتاجون متابعة \(عيّنة\):\n- «طالب ١»: [^\n]*\n- «طالب ٢»: /);
+    await h.post({});
+    expect(h.user()).toMatch(/مقارنة الصفوف:\n- «صف أ»: [^\n]*\n- «صف ب»: [^\n]*\n- «صف ت»: /);
+    for (const [scope, line] of [[{ classId: "B", studentId: "B1" }, "اسم الطالب: «طالب ١»"], [{ classId: "D", studentId: "D1" }, "اسم الطالب: «طالب ١»\nالصف: «صف أ»"]]) {
+      await h.post(scope);
+      expect(h.user()).toContain(line);
+    }
+  });
+  it("a teacher's literal «طالب 1» in a title is never turned into a student (collision guard)", async () => {
+    const h = harness();
+    const r = await h.post({ classId: "A", studentId: "S1" });
+    expect(h.user()).toContain("— طالب 1");
+    expect(h.user()).not.toContain("«طالب ١»");                    // the code skips the number the teacher's text already uses
+    expect(r.jsonBody.advice).toContain("- تمرين " + S2 + " — طالب 1: 90%");
+  });
+  it("the provider's spelling variants (no «», Latin digits, article, diacritic, tatweel) are restored", async () => {
+    for (const scope of [{}, { classId: "A" }, { classId: "A", studentId: "S1" }]) {
+      const r = await harness({ reply: "variant" }).post(scope);
+      expect(r.status).toBe(200);
+      expect(r.jsonBody.advice).not.toMatch(/الطالبُ [0-9]|صـف /);
+    }
+    const s = await harness({ reply: "variant" }).post({ classId: "A", studentId: "S2" });
+    expect(s.jsonBody.advice).toContain("اسم الطالب: " + S2);      // «طالب n» → «الطالبُ n» → the article is absorbed into the name
+  });
+  it("an unknown or malformed code is shown as written, never guessed", async () => {
+    const r = await harness({ reply: () => "راجع «طالب ٩٩» و«صف ظظ» مع «طالب ١٢٣»." }).post({ classId: "A" });
+    expect(r.jsonBody.advice).toBe("راجع «طالب ٩٩» و«صف ظظ» مع «طالب ١٢٣».");
+  });
+});
+
+describe("I1-3 the map is never logged, stored or sent", () => {
+  it("no name or code→name pair reaches a log line, the console or storage, on success and on a provider failure", async () => {
+    const spies = ["log", "info", "warn", "error", "debug"].map(k => vi.spyOn(console, k).mockImplementation(() => {}));
+    const h = harness();
+    const before = JSON.stringify([...h.container.store.keys()].sort());
+    await h.post({ classId: "A", studentId: "S1" });
+    await h.post({});
+    const failing = harness({ reply: () => { throw new Error("provider failure"); } });
+    expect((await failing.post({ classId: "A" })).status).toBe(500);
+    const logged = inspect([h.logs, failing.logs, spies.map(s => s.mock.calls)], { depth: 12, maxArrayLength: null, maxStringLength: null });   // Maps / Sets included
+    for (const name of ALL_NAMES) expect([name, logged.includes(name)]).toEqual([name, false]);
+    expect(JSON.stringify([...h.container.store.keys()].sort())).toBe(before);
+  });
+});

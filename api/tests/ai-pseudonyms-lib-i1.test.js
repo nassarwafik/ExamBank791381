@@ -1,0 +1,130 @@
+import { describe, it, expect } from "vitest";
+import { createRequire } from "node:module";
+
+// Phase I1 — the per-request pseudonym map (api/src/lib/ai-pseudonyms.js): masking, collision-free codes, tolerant restoration.
+// All names are synthetic.
+const require = createRequire(import.meta.url);
+const { createPseudonyms } = require("../src/lib/ai-pseudonyms.js");
+
+const SARA = "سارة الأولى", LINA = "Lina Haddad", IMAN = "إيمان العلي", ALI = "علي", DANA = "Dana (K.) Saleh";
+const STUDENTS = [{ key: "s1", name: SARA }, { key: "s2", name: LINA }, { key: "s3", name: IMAN }, { key: "s4", name: ALI }, { key: "s5", name: DANA }];
+const CLASSES = [{ key: "c1", name: "عاشر 2" }, { key: "c2", name: "Grade 10 Blue" }, { key: "c3", name: "١٠٣" }];
+const make = (over = {}) => createPseudonyms({ students: STUDENTS, classes: CLASSES, ...over });
+// Seal a draft that mentions every registered entity once, in registration order, then the given free text.
+const sealAll = (p, free = "") => p.seal([...STUDENTS.map(s => p.student(s.key, s.name)), ...CLASSES.map(c => p.cls(c.key, c.name))].join(" / ") + "\n" + p.text(free));
+
+describe("I1-L1 codes: per request, deterministic, in the existing order", () => {
+  it("each entity gets the next code in registration order, whatever order the draft uses; the same entity keeps its code", () => {
+    const p = make();
+    const draft = p.cls("c2", "Grade 10 Blue") + " " + p.student("s3", IMAN) + " " + p.student("s1", SARA) + " " + p.student("s3", IMAN);
+    expect(p.seal(draft).text).toBe("«صف أ» «طالب ٢» «طالب ١» «طالب ٢»");
+  });
+  it("only entities that appear are numbered (an unused roster entry takes no number)", () => {
+    const p = make();
+    expect(p.seal(p.student("s4", ALI) + " " + p.cls("c3", "١٠٣")).text).toBe("«طالب ١» «صف أ»");
+  });
+  it("two requests build two independent maps", () => {
+    const a = make(), b = createPseudonyms({ students: [{ key: "s3", name: IMAN }] });
+    expect(a.seal(a.student("s1", SARA)).text).toBe("«طالب ١»");
+    expect(b.seal(b.student("s3", IMAN)).text).toBe("«طالب ١»");
+    expect(b.seal(b.student("s3", IMAN)).restore("«طالب ١»")).toBe(IMAN);
+  });
+  it("more classes than letters continue with a numbered round (أ٢ …), never reusing a code", () => {
+    const classes = Array.from({ length: 30 }, (_, i) => ({ key: "k" + i, name: "صف رقم " + i }));
+    const p = createPseudonyms({ classes });
+    const sealed = p.seal(classes.map(c => p.cls(c.key, c.name)).join("\n"));
+    const codes = sealed.text.split("\n");
+    expect(new Set(codes).size).toBe(30);
+    expect(codes.slice(0, 2)).toEqual(["«صف أ»", "«صف ب»"]);
+    expect(codes[26]).toBe("«صف أ٢»");
+    expect(sealed.restore("«صف أ٢» و«صف أ»")).toBe("صف رقم 26 وصف رقم 0");
+  });
+});
+
+describe("I1-L2 masking the free text (titles, topics, reasons)", () => {
+  const masked = free => sealAll(make(), free).text.split("\n")[1];
+  it("every known name is replaced: Arabic, Latin (any case), glued preposition, diacritics, tatweel, alef form, spacing, digit family", () => {
+    const out = masked("مراجعة لسَارة  الأولى وLINA HADDAD مع ايمان العلي وســارة الأولى في عاشر ٢ و grade 10 blue، وDana (K.) Saleh");
+    for (const name of [SARA, "سَارة", "ســارة", "LINA", "Lina", "ايمان", IMAN, "عاشر", "grade 10", "Grade 10", "Dana"]) expect([name, out.includes(name)]).toEqual([name, false]);
+    expect(out).toBe("مراجعة ل«طالب ١» و«طالب ٢» مع «طالب ٣» و«طالب ١» في «صف أ» و «صف ب»، و«طالب ٥»");
+  });
+  it("text() masks on its own, and seal() masks a name the draft holds unwrapped (two layers)", () => {
+    const p = make();
+    const t = p.text("مراجعة " + SARA + " مع Grade 10 Blue");
+    expect(t).not.toContain(SARA); expect(t).not.toContain("Grade");
+    expect(p.seal("نص خام " + SARA + " / " + LINA).text).toBe("نص خام «طالب ١» / «طالب ٢»");
+  });
+  it("a name inside a longer word is not a name (no false match in ordinary words)", () => {
+    expect(masked("فعلية العلية تعليمي العلي")).toBe("فعلية العلية تعليمي العلي");
+    expect(masked("قال علي: علي.")).toBe("قال «طالب ٤»: «طالب ٤».");
+  });
+  it("a name made only of digits is replaced in its own field but never searched (the figures stay intact)", () => {
+    const p = make();
+    const sealed = p.seal(p.cls("c3", "١٠٣") + " | " + p.text("عدد الطلاب: 103، والصف ١٠٣"));
+    expect(sealed.text).toBe("«صف أ» | عدد الطلاب: 103، والصف ١٠٣");
+  });
+  it("the generic fallback «طالب» (a record without a name) is never searched in text", () => {
+    const p = createPseudonyms({ students: [{ key: "x", name: "طالب" }] });
+    expect(p.seal(p.student("x", "طالب") + " — " + p.text("أداء طالب واحد")).text).toBe("«طالب ١» — أداء طالب واحد");
+  });
+  it("the longest name wins when one name contains another", () => {
+    const p = createPseudonyms({ students: [{ key: "a", name: "سارة" }, { key: "b", name: "سارة الأولى" }] });
+    expect(p.seal(p.text("سارة الأولى ثم سارة")).text).toBe("«طالب ٢» ثم «طالب ١»");   // codes follow registration, not appearance
+  });
+  it("teacher text cannot forge an internal placeholder (private-use characters are dropped)", () => {
+    const p = make();
+    const sealed = p.seal(p.text("عنوان \uE000\uE100\uE100\uE001 x\uF8FF"));
+    expect(sealed.text).toBe("عنوان  x");
+    expect(sealed.text).not.toMatch(/[\uE000-\uF8FF]/);
+  });
+});
+
+describe("I1-L3 collision guard — a code never equals text the teacher already wrote", () => {
+  it("numbers and letters already used by code-like words in the outgoing text are skipped", () => {
+    const p = make();
+    const draft = p.text("مراجعة طالب 1 والطالب ٢ و«طالب 3» مع صف أ وصف ب") + "\n" + p.student("s1", SARA) + " " + p.cls("c1", "عاشر 2");
+    const sealed = p.seal(draft);
+    expect(sealed.text.split("\n")[1]).toBe("«طالب ٤» «صف ت»");
+    // the teacher's own words come back as written, never as a student or a class
+    expect(sealed.restore(sealed.text)).toBe("مراجعة طالب 1 والطالب ٢ و«طالب 3» مع صف أ وصف ب\n" + SARA + " عاشر 2");
+  });
+  it("a real name that looks like a code is masked first, so it neither leaks nor blocks a code", () => {
+    const p = createPseudonyms({ classes: [{ key: "a", name: "الصف أ" }, { key: "b", name: "صف 1" }] });
+    const sealed = p.seal("الصف " + p.cls("b", "صف 1") + " / " + p.cls("a", "الصف أ") + " / " + p.text("واجب الصف أ"));
+    expect(sealed.text).toBe("الصف «صف ب» / «صف أ» / واجب «صف أ»");
+    expect(sealed.restore(sealed.text)).toBe("الصف صف 1 / الصف أ / واجب الصف أ");
+  });
+});
+
+describe("I1-L4 restoring the provider's answer", () => {
+  const sealed = () => { const p = make(); return p.seal(p.student("s1", SARA) + p.student("s2", LINA) + p.cls("c1", "عاشر 2") + p.cls("c2", "Grade 10 Blue")); };
+  it("tolerates «» or none, Latin / Arabic / Persian digits, spacing, diacritics, tatweel and joiners", () => {
+    const r = sealed().restore;
+    for (const variant of ["«طالب ١»", "«طالب 1»", "«طالب١»", "« طالب ١ »", "طالب ١", "طالبٌ ١", "طالـب 1", "طالب ۱", "طالب\u200f ١", "«طالب ٠١»"]) expect([variant, r(variant)]).toEqual([variant, SARA]);
+    for (const variant of ["«صف أ»", "صف ا", "صف إ", "«صفُ أ»", "صـف أ"]) expect([variant, r(variant)]).toEqual([variant, "عاشر 2"]);
+    expect(r("«صف ب»")).toBe("Grade 10 Blue");
+  });
+  it("an article is absorbed and a glued preposition is kept", () => {
+    const r = sealed().restore;
+    expect(r("الطالب ١ و«الطالب ٢»")).toBe(SARA + " و" + LINA);
+    expect(r("للطالب ١، والطالب ٢، بالصف أ، ل«طالب ٢»، فالصف ب")).toBe("ل" + SARA + "، و" + LINA + "، بعاشر 2، ل" + LINA + "، فGrade 10 Blue");
+  });
+  it("unknown, partial or malformed codes are left exactly as written (no guessed name)", () => {
+    const r = sealed().restore;
+    for (const text of ["«طالب ٣»", "طالب ١٠", "«طالب ١٢٣»", "طالبين ١", "الطلاب ١ و٢ و٣", "«صف ج»", "صف بشكل جيد", "الصف الأول", "صف أ٢", "x«طالب»"]) expect([text, r(text)]).toEqual([text, text]);
+    expect(r("الطلاب ١ و«طالب ٢»")).toBe("الطلاب ١ و" + LINA);
+  });
+  it("two students with the same name keep two codes and both read as that name", () => {
+    const p = createPseudonyms({ students: [{ key: "a", name: SARA }, { key: "b", name: SARA }] });
+    const s = p.seal(p.student("a", SARA) + " " + p.student("b", SARA) + " " + p.text(SARA));
+    expect(s.text).toBe("«طالب ١» «طالب ٢» «طالب ١»");
+    expect(s.restore(s.text)).toBe([SARA, SARA, SARA].join(" "));
+  });
+  it("the map is not reachable from what is returned (only functions and the outgoing text)", () => {
+    const p = make();
+    const s = sealAll(p, "x");
+    const visible = JSON.stringify([p, s, Object.keys(p), Object.keys(s)]);
+    for (const { name } of [...STUDENTS, ...CLASSES]) expect([name, visible.includes(name)]).toEqual([name, false]);
+    expect(Object.keys(s).sort()).toEqual(["restore", "text"]);
+  });
+});
