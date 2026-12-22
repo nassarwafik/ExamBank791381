@@ -1593,6 +1593,26 @@ describe("B2 Review Fix 3 — the page left inside the app during the exit's sav
     expect(server.activeAttempt).toBeNull();
   });
 
+  it("sign-out while an earlier save is in flight and the exit's save waits behind it: that save and the exit are never sent", async () => {
+    server = { ...stateFor("untimed"), attemptPolicy: "strict" };
+    sessionStorage.setItem(SESSION_KEY, TOKEN_A);
+    const r = await ready("untimed", { token: TOKEN_A });
+    const held = deferred();
+    writes.push(held);
+    await typeAndSend(r, "محفوظة");                                      // in flight
+    type(r, "الأحدث");
+    await exitBack(r);                                                   // the exit's save is queued behind it
+    await act(async () => {});
+    sessionStorage.removeItem(SESSION_KEY);
+    r.unmount();
+    const outAt = performance.now();
+    await act(async () => { held.resolve(apply({ answers: { q1: { kind: "text", value: "محفوظة" } } })); });
+    await advance(30000);
+    expect(reqs.filter(x => x.at >= outAt)).toEqual([]);
+    expect(writesSent().map(w => w.kind)).toEqual(["save-held"]);
+    expect(durableMarker("student-a")).not.toBeNull();
+  });
+
   it("sign-out during the exit's save: nothing is sent with A's session afterwards; A's marker stays; A signs in again and opens the exam: no edit — the save, then the exit", async () => {
     const { r } = await strictExitStarted([503]);
     sessionStorage.removeItem(SESSION_KEY);                              // «تسجيل الخروج»: the session leaves the tab, then the page closes
@@ -1653,6 +1673,38 @@ describe("B2 Review Fix 3 — reopening an attempt whose strict exit is pending"
     expect(since(at)).toEqual(["get"]);
     expect(r.container.querySelector("textarea")).toBeNull();
     expect(durableMarker("student-a")).toBeNull();
+  });
+
+  it("the exam opened again after the attempt's time is up: no save, no exit; the marker is removed (the server's time-up governs)", async () => {
+    await closeTabDuringExitSave();
+    server = { ...server, attemptExpired: true, canWrite: false };
+    sessionStorage.setItem(SESSION_KEY, TOKEN_A);
+    const { at } = await reopenAs(TOKEN_A);
+    await advance(5000);
+    expect(since(at).filter(k => k.startsWith("save") || k === "exit")).toEqual([]);
+    expect(durableMarker("student-a")).toBeNull();
+  });
+
+  it("while the reopened page's save is in flight, a reconnect, a visible page and «عرض النتيجة» send no exit: the exit follows the save", async () => {
+    await closeTabDuringExitSave();
+    const held = deferred();
+    writes.push(held);
+    sessionStorage.setItem(SESSION_KEY, TOKEN_A);
+    const { r, at } = await reopenAs(TOKEN_A);
+    await waitFor(() => expect(since(at)).toEqual(["get", "save-held"]));
+    await act(async () => { goOnline(); });
+    Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "visible" });
+    await act(async () => { document.dispatchEvent(new Event("visibilitychange")); });
+    const show = r.queryByRole("button", { name: "عرض النتيجة" });
+    if (show) await act(async () => { fireEvent.click(show); });
+    await advance(3000);
+    expect(exitOf()).toBeUndefined();
+    await act(async () => { held.resolve(apply({ answers: { q1: { kind: "text", value: "الأحدث" } } })); });
+    for (let i = 0; i < 5 && !exitOf(); i++) await advance(1000);
+    await waitFor(() => expect(exitOf()).toBeTruthy());
+    await advance(3000);
+    expect(since(at).filter(k => k !== "get")).toEqual(["save-held", "exit"]);   // a read on the reconnect is harmless
+    expect(show).not.toBeNull();
   });
 
   it("a reload with the marker while the exit's save waits (same tab): no edit — the save, then the exit", async () => {
