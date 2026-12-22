@@ -14,6 +14,8 @@ import { render, cleanup, screen, fireEvent, configure } from "@testing-library/
 configure({ asyncUtilTimeout: 5000 });   // the first lazy import in a cold worker transforms whole module trees (see AppShell.test.tsx)
 
 const LOADING = "جارٍ تحميل مساحة المعلم...";
+/** The preload's wait cap (2000 ms where the module predates it — the fail-first run of these tests on 282c190b). */
+const capOf = (m: { TEACHER_SHELL_WAIT_MS?: number }) => m.TEACHER_SHELL_WAIT_MS ?? 2000;
 const res = (status: number, body: unknown) => Promise.resolve({ status, ok: status >= 200 && status < 300, json: async () => body } as Response);
 
 function installFetch(role: "teacher" | "student", session?: Promise<Response>) {
@@ -32,6 +34,12 @@ async function freshApp() {
   const { default: App } = await import("../App");
   const gate = await import("./teacherAppShellPreload");
   return { App, gate };
+}
+/** A fresh page whose shell module answers only when `gate` resolves (never, for a hung chunk). */
+async function freshAppWithShellGate(gate: Promise<void>) {
+  vi.resetModules();
+  vi.doMock("./TeacherAppShell", async (importOriginal: () => Promise<unknown>) => { await gate; return importOriginal(); });
+  return freshApp();
 }
 function login() {
   fireEvent.change(document.querySelector('input[autocomplete="username"]') as HTMLInputElement, { target: { value: "U" } });
@@ -57,7 +65,7 @@ beforeEach(() => {
   window.matchMedia = ((q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, onchange: null, dispatchEvent: () => true })) as unknown as typeof window.matchMedia;
   (window as unknown as { scrollTo: unknown }).scrollTo = () => {};
 });
-afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.doUnmock("../teacher/TeacherHome"); });
+afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.doUnmock("../teacher/TeacherHome"); vi.doUnmock("./TeacherAppShell"); });
 
 describe("P2 — the teacher's app shell in the real App", () => {
   it("PIN: a teacher's sign-in shows the workspace without a loading step", async () => {
@@ -93,6 +101,14 @@ describe("P2 — the teacher's app shell in the real App", () => {
     expect(watch.seen.loading).toBe(false);
   }, 15000);   // above the 5 s wait for the preload: a missing preload fails that assertion, never the test's own time limit
 
+  it("a stored teacher session starts the shell's chunk as soon as App's module runs, before its first render (review fix 1, M5)", async () => {
+    sessionStorage.setItem("examBankBuilderToken", "teacher-token");
+    sessionStorage.setItem("examBankSessionRole", "teacher");
+    installFetch("teacher");
+    const { gate } = await freshApp();                                 // imported, never rendered
+    expect(gate.teacherAppShellPreloadState()).not.toBe("idle");
+  });
+
   it("the sign-in screen preloads the shell once the browser is idle (never before, and only there)", async () => {
     installFetch("teacher");
     const idle: Array<() => void> = [];
@@ -111,6 +127,31 @@ describe("P2 — the teacher's app shell in the real App", () => {
       expect(screen.queryByRole("complementary", { name: "التنقل الرئيسي" })).toBeNull();   // loaded, never rendered without a session
     } finally { w.requestIdleCallback = saved.ric; w.cancelIdleCallback = saved.cic; }
   });
+
+  it("a hung shell chunk never holds a teacher's sign-in past the cap; the session is stored at once (review fix 1, M2)", async () => {
+    installFetch("teacher");
+    const { App, gate } = await freshAppWithShellGate(new Promise<void>(() => {}));
+    render(<App />);
+    login();
+    await vi.waitFor(() => expect(sessionStorage.getItem("examBankBuilderToken")).toBe("teacher-token"));   // before any wait
+    const t0 = Date.now();
+    await vi.waitFor(() => expect(screen.getByText(LOADING)).toBeTruthy(), { timeout: capOf(gate) + 2500 });
+    expect(Date.now() - t0).toBeLessThan(capOf(gate) + 1500);
+    expect(document.querySelector("form.auth-form")).toBeNull();      // signed in: the gate's lazy path, exactly as without a preload
+    expect(screen.queryByText("جارٍ التحقق من الجلسة…")).toBeNull();
+  }, 15000);
+
+  it("a slow shell chunk at sign-in (answering after the cap): the status line after the cap, then the workspace", async () => {
+    installFetch("teacher");
+    let release: () => void = () => {};
+    const { App, gate } = await freshAppWithShellGate(new Promise<void>(r => { release = r; }));
+    render(<App />);
+    login();
+    await vi.waitFor(() => expect(screen.getByText(LOADING)).toBeTruthy(), { timeout: capOf(gate) + 2500 });
+    release();
+    expect(await screen.findByRole("complementary", { name: "التنقل الرئيسي" })).toBeTruthy();
+    expect(screen.queryByText(LOADING)).toBeNull();
+  }, 15000);
 
   it("a student's sign-in shows the portal, never the teacher's shell (the shell's code may load meanwhile, it is never rendered)", async () => {
     installFetch("student");

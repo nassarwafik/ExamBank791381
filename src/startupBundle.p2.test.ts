@@ -41,4 +41,11 @@ describe("P2 — startup modules keep the teacher's shell and the question type 
     expect(runtimeImportsOf(read("examShape.ts"))).toEqual([]);                    // the shape test needs nothing at runtime
     expect(read("examTypes.ts")).toMatch(/export \{ isStructuredExam \} from "\.\/examShape";/);   // every other caller is unchanged
   });
+
+  it("App.tsx keeps useFocusTrap and IconButton in the initial graph (review fix 1: the Reader's first-load headroom)", () => {
+    // As chunks of their own, the Learning Reader's first load (budget LEARNING_BUDGETS_KB.readerFirstLoad) paid for useFocusTrap
+    // alone: its headroom fell from 739 to 106 B. The budget itself would not notice their removal, so the reason is pinned here.
+    expect(runtimeImportsOf(app)).toContain("./ui/useFocusTrap");
+    expect(runtimeImportsOf(app)).toContain("./ui/IconButton");
+  });
 });

@@ -8,9 +8,14 @@ export type TeacherAppShellProps = ComponentProps<typeof TeacherAppShellComponen
 /** idle: never asked; loading: the chunk is on its way; ready: loaded; failed: the last attempt failed (a later call tries again). */
 export type TeacherAppShellPreloadState = "idle" | "loading" | "ready" | "failed";
 
+/** The longest a teacher's sign-in, or a validated teacher session, waits for the shell's chunk before going on exactly as without
+ *  a preload (the gate's lazy path: «جارٍ تحميل مساحة المعلم...», then the shell, with the one-shot recovery). */
+export const TEACHER_SHELL_WAIT_MS = 2000;
+
 let loadedShell: ComponentType<TeacherAppShellProps> | null = null;
 let preloading: Promise<void> | null = null;
 let state: TeacherAppShellPreloadState = "idle";
+let settledOnce = false;   // some attempt has loaded or failed: App's session-check hold is over for this page, whatever comes later
 const listeners = new Set<() => void>();
 const setState = (next: TeacherAppShellPreloadState) => { state = next; listeners.forEach(l => l()); };
 
@@ -21,11 +26,23 @@ const setState = (next: TeacherAppShellPreloadState) => { state = next; listener
 export function preloadTeacherAppShell(load: () => Promise<{ default: ComponentType<TeacherAppShellProps> }> = () => import("./TeacherAppShell")): Promise<void> {
   if (loadedShell) return Promise.resolve();
   if (!preloading) {
-    preloading = load().then(m => { loadedShell = m.default; setState("ready"); }, () => { preloading = null; setState("failed"); });
+    preloading = load().then(m => { loadedShell = m.default; settledOnce = true; setState("ready"); }, () => { preloading = null; settledOnce = true; setState("failed"); });
     setState("loading");
   }
   return preloading;
 }
+
+/** Resolves when `preload` settles or after `ms`, whichever comes first (never rejects): a slow or hung chunk never holds the caller
+ *  longer than the cap. */
+export function withinTeacherShellWait(preload: Promise<void>, ms: number = TEACHER_SHELL_WAIT_MS): Promise<void> {
+  return new Promise<void>(resolve => {
+    const timer = setTimeout(resolve, ms);
+    void preload.then(() => { clearTimeout(timer); resolve(); });
+  });
+}
+
+/** True once some preload attempt has loaded or failed; a later attempt (after a failure) never brings the session-check hold back. */
+export const teacherAppShellPreloadSettled = () => settledOnce;
 
 /** The loaded shell component, or null while it is not loaded. */
 export const loadedTeacherAppShell = () => loadedShell;

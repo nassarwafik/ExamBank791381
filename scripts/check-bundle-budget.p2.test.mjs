@@ -1,9 +1,11 @@
 // P2 (initial bundle headroom, docs/performance-initial-bundle-p2.md) — the bundle guard keeps the teacher's app shell and the Question
 // Type Catalog out of the initial graph (startupHeadroomFailures, pure). Fail-first: the guard run on the dist of main 907658d6 reported
 // "no TeacherAppShell-*.js lazy chunk", the shell's class names in index-*.js and 32/32 catalog labels in registerServiceWorker-*.js.
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
+import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { startupHeadroomFailures, catalogLabelsOf, TEACHER_SHELL_SIGNATURES } from "./check-bundle-budget.mjs";
 
@@ -83,5 +85,47 @@ describe("P2 — startupHeadroomFailures", () => {
     expect(run(missing, ["index-aaaaaaaa.js"])).toEqual(["no chunk carries every Question Type Catalog label — the label reader is stale"]);
     const out = startupHeadroomFailures({ initial: ["index-aaaaaaaa.js"], all: Object.keys(good()), read: f => good()[f], catalogLabels: LABELS.slice(0, 3) });
     expect(out).toEqual(["only 3 Question Type Catalog labels could be read from src/questionTypeCatalog.ts — the label reader is stale"]);
+  });
+});
+
+// Review fix 1 (M3) — the guard's main() reports these failures: a build whose initial graph carries the shell and the catalog fails
+// `node scripts/check-bundle-budget.mjs <dist>` with item 20's own messages (the pure function alone cannot show the wiring). The
+// whole guard runs (about 5 s here), so both synthetic builds are checked once, concurrently, before the cases.
+describe("P2 — the guard script reports item 20 (main() wiring)", () => {
+  const temps = [];
+  const runs = {};
+  function guardOn(chunks) {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "p2-guard-"));
+    temps.push(root);
+    fs.mkdirSync(path.join(root, "assets"), { recursive: true });
+    fs.writeFileSync(path.join(root, "index.html"), '<!doctype html><html><head><script type="module" crossorigin src="/assets/index-aaaaaaaa.js"></script></head><body></body></html>');
+    for (const [file, text] of Object.entries(chunks)) fs.writeFileSync(path.join(root, "assets", file), text);
+    return new Promise(resolve => {
+      const child = spawn(process.execPath, [path.join(ROOT, "scripts", "check-bundle-budget.mjs"), root]);
+      let out = "";
+      child.stdout.on("data", d => { out += d; });
+      child.stderr.on("data", d => { out += d; });
+      child.on("close", status => resolve({ status, out }));
+    });
+  }
+  beforeAll(async () => {
+    [runs.initial, runs.lazy] = await Promise.all([
+      guardOn({ "index-aaaaaaaa.js": SHELL + CATALOG }),
+      guardOn({ "index-aaaaaaaa.js": 'import("./TeacherAppShell-bbbbbbbb.js");import("./questionTypeCatalog-cccccccc.js");', "TeacherAppShell-bbbbbbbb.js": SHELL, "questionTypeCatalog-cccccccc.js": CATALOG }),
+    ]);
+  }, 60000);
+  afterAll(() => { for (const t of temps) fs.rmSync(t, { recursive: true, force: true }); });
+  it("fails, naming the shell and the catalog in the initial graph", () => {
+    expect(runs.initial.status).toBe(1);
+    expect(runs.initial.out).toContain("no TeacherAppShell-*.js lazy chunk was emitted");
+    expect(runs.initial.out).toContain("index-aaaaaaaa.js (initial) contains the teacher's app shell");
+    expect(runs.initial.out).toContain("index-aaaaaaaa.js (initial) contains the Question Type Catalog");
+  });
+  it("reports neither once both are lazy chunks of their own (other, unrelated findings of a synthetic build aside)", () => {
+    expect(runs.lazy.out).toContain("Teacher app shell chunk: TeacherAppShell-bbbbbbbb.js");   // it ran to item 20
+    expect(runs.lazy.out).not.toContain("TeacherAppShell-*.js lazy chunk");
+    expect(runs.lazy.out).not.toContain("contains the teacher's app shell");
+    expect(runs.lazy.out).not.toContain("contains the Question Type Catalog");
+    expect(runs.lazy.out).not.toContain("Question Type Catalog label");
   });
 });
