@@ -234,7 +234,8 @@ All replies are `Cache-Control: no-store`.
 Builder auth. Body exactly `{ "assignmentId": "<id>" }`; anything else → 400; unknown assignment → 404 `NOT_FOUND`.
 
 * **Selection:** pending, retryable (including exhausted) and *stale* dispatched targets of every attempt of the assignment.
-  Never `complete`, never a freshly dispatched target, never a no-answer.
+  Never `complete`, never a freshly dispatched target, never a no-answer. Since Phase R1 (§24), a pending target only once it
+  has waited 10 minutes without a dispatch.
 * **Same revision:** each target is reset by a CAS (`recovery = { automaticAttempts: 0, exhausted: false, manualRetryAt }`,
   same revision, job id and grading key), then dispatched via `ensureCodingGradingJobs(..., expect)`.
 * **Bounded in every dimension (Review Fix 1, §20):** per call at most `BULK_RETRY_MAX_SCANNED = 100` blob names listed (and
@@ -252,7 +253,7 @@ audited revision) are unchanged (R31). The single retry additionally resets an e
 ## 13. Gradebook and student payload
 
 * `codingGradingStatus(attempt, nowMs)` gives `{ pending, retryable, stale }`, or `null` when nothing is open. `pending`
-  includes a fresh dispatched target. It is added to every gradebook attempt and `latestResult` as `codingGrading` (only while
+  includes a fresh dispatched target. Since Phase R1 (§24), `stale` also counts a pending target never dispatched for 10 minutes. It is added to every gradebook attempt and `latestResult` as `codingGrading` (only while
   open), and the GET reply gains `codingSummary` (the sum over all attempts). No technical code, job id, grading key or recovery
   internal is ever included (R30b).
 * UI (lazy teacher chunk only):
@@ -577,3 +578,42 @@ Finding #11 of the post-merge QA of `main` (`c244cbab`).
   the 3 behavioural tests failed (the code missing from the attempt and from the draft, the template answer dropped); the 3 pins
   passed. Mutations A14 (guard removed) and A15 (binding skipped for every coding question) KILLED; A15 first SURVIVED and was killed
   after the pin used a registered language the question does not allow.
+
+## 24. Phase R1 — the bulk retry for a never-dispatched pending target
+
+Owner decision 2026-12-22 (question window, recommended option). The gap was recorded by O1 in `docs/operations-monitoring.md`
+§7.4.
+
+- **Defect.** The gradebook's bulk retry button appears only when the server reports a `retryable` or `stale` target
+  (`needsCodingRetry`). A target that stayed `pending` because the host stopped between committing the attempt and dispatching it
+  was always counted as `pending` («قيد التصحيح»), at any age. The button stayed hidden although the API accepted the target. The
+  teacher waited for the recovery sweep, whose measured cadence leaves gaps of up to about 17 hours.
+- **Decision.** Also offer the bulk retry when a coding target has stayed `pending` without a dispatch for 10 minutes. Grading,
+  marks and the server's authority do not change.
+- **Fix — the server decides.** `official-grading.js` adds `STUCK_PENDING_MS` (10 minutes) and `overdueTarget(t, nowMs)`, the one
+  predicate for "waited too long": dispatched for more than `STALE_DISPATCHED_MS` (unchanged, strictly more than 30 minutes), or
+  pending for `STUCK_PENDING_MS` or more. `codingGradingStatus` counts such a pending target as `stale`. So the gradebook, the
+  summary card («بحاجة لإعادة محاولة») and an older cached client all offer the retry with no new field.
+- **Timestamp.** The target's `updatedAt`. The server sets it when it builds the target, at submission (`planCodingGrading`,
+  `now` from the server clock) or at a force regrade (`buildTarget`). `createdAt` is kept across revisions, so it would make a
+  force-regraded target look stuck at once. A missing or unreadable `updatedAt` counts as old, as in the recovery policy (§4). A
+  timestamp in the future counts as fresh.
+- **Bulk retry guard.** Before R1, `bulkEligible` took every `pending` target, also one saved seconds ago whose normal post-commit
+  dispatch was still in flight. That was not unsafe: the delivery lease, the deterministic job id and the Runner's dedupe keep it to
+  one run, and one application of the result. But it meant the button could race the normal dispatch. `bulkEligible` now takes a
+  pending target only when `overdueTarget` holds. Its selection is therefore exactly what the gradebook counts as `retryable +
+  stale` (test B4), apart from the existing manual cooldown. Everything else is unchanged: the CAS claim re-checks eligibility, the
+  same revision, job id and grading key are re-sent, a complete or review-required target is never touched, and a fresh
+  dispatched target is left alone.
+- **Not changed.** The recovery sweep and its policy (pending grace 2 minutes, §4); the single-target retry and force regrade
+  (§12, R31); the route, its body and its capability `assignments.grading.grade`; target revision authority, `reviewRequired`,
+  `409 STALE_RESULT`; the student payload; the row badges.
+- **UI.** Presentation only. The button keeps its label and gains an Arabic explanation (`title`): «يعيد إرسال الإجابات البرمجية
+  المتعثرة إلى التصحيح الآلي، ومنها ما بقي عشر دقائق دون إرسال. لا تتغير الإجابات ولا العلامات المكتملة.». The confirmation now
+  names the three kinds of stuck answers it re-sends.
+- **Existing test updated.** `api/tests/coding-17d-a-bulk-gradebook.test.js` R30b used a pending target saved 60 minutes ago as
+  its example of «قيد التصحيح». That is the defect itself, so its first row is now a pending target saved a minute ago. Every
+  expected value is unchanged.
+- **Evidence.** `api/tests/coding-retry-stuck-pending-r1.test.js` (14 tests: status, gradebook GET, bulk retry, idempotency,
+  capability) and `src/assignments/codingRetryStuckPending.r1.test.tsx` (6 tests: shown, hidden, mixed, capability, Arabic
+  label, confirmation). Fail-first on `3f947d1f`, mutations and validation counts: see the PR.

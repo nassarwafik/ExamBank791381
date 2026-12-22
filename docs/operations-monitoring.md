@@ -192,20 +192,23 @@ applied.
 
 In the assignment's gradebook, the coding summary card shows counts:
 
-- `قيد التصحيح` (in grading): pending, or dispatched less than 30 minutes ago;
-- `بحاجة لإعادة محاولة` (needs a retry): retryable, or dispatched more than 30 minutes ago without a result;
+- `قيد التصحيح` (in grading): pending (not yet dispatched) for less than 10 minutes, or dispatched less than 30 minutes ago;
+- `بحاجة لإعادة محاولة` (needs a retry): retryable, dispatched more than 30 minutes ago without a result, or pending without a
+  dispatch for 10 minutes or more (Phase R1, owner decision 2026-12-22);
 - `متأخر` (delayed): automatic recovery exhausted;
-- each student's row carries the badge `التصحيح البرمجي يحتاج إعادة محاولة` or `تصحيح برمجي جارٍ`.
+- each student's row carries a badge, for example `التصحيح البرمجي جارٍ` or `إعادة المحاولة جارية`.
 
-A student sees the answer as still being graded (or delayed), never as zero.
+The server classifies every target (`overdueTarget` and `codingGradingStatus`, `api/src/lib/coding/official-grading.js:83-91`,
+`:322-333`); the gradebook only shows its counts. A student sees the answer as still being graded (or delayed), never as zero.
 
 **Rule of thumb:** a coding result normally completes within minutes of submission. If `بحاجة لإعادة محاولة` or `متأخر` is
-above zero, or `قيد التصحيح` stays above zero for more than an hour:
+above zero, the button `إعادة محاولة التصحيح البرمجي` is shown: use it (7.4). It is shown for every stuck target, a
+never-dispatched one included, at most 10 minutes (pending) or 30 minutes (dispatched) after the target stopped moving.
 
-1. if the button `إعادة محاولة التصحيح البرمجي` is shown, use it (7.4);
-2. if it is not shown, the open targets are only never-dispatched `pending` ones (the gap in 7.4). Then use the teacher's
-   on-device grading, `صحّح جميع الطلاب على جهازي`, for C# and Python answers on a desktop computer; for other languages, or
-   when that is not possible, ask the owner for a manual dispatch of the recovery workflow (7.4).
+If the retries keep failing (the Runner is down), or `قيد التصحيح` stays above zero for more than an hour with no button:
+
+1. for C# and Python answers on a desktop computer, use the teacher's on-device grading, `صحّح جميع الطلاب على جهازي` (7.4);
+2. for other languages, or when that is not possible, ask the owner for a manual dispatch of the recovery workflow (7.4).
 
 ### 7.4 Bulk retry (the fallback)
 
@@ -219,14 +222,21 @@ In the gradebook of the assignment: **`إعادة محاولة التصحيح ا
 - If more remains, the notice says so (`أعد تنفيذ الإجراء لمتابعتها`). Click again until it reports nothing left; the server
   keeps the place between clicks. A target retried less than 2 minutes ago is skipped, and two clicks at once get
   `BULK_RETRY_BUSY`. Both are normal.
-- **Known product gap (found in O1; not fixed here, left for a later owner decision):** the bulk retry button is shown only when
-  a target is *retryable* or *stale* (`needsCodingRetry`, `src/assignments/codingRecovery.ts:8-10`; `src/assignments/Gradebook.tsx:115`).
-  A target that stayed `pending` (never dispatched) counts only under `قيد التصحيح`, so the button does not appear for it alone,
-  although the API would accept it (`bulkEligible`, `api/src/lib/coding/grading-recovery.js:451-455`). This happens only when the
-  host stopped between saving the attempt and dispatching it. The two ways out follow.
+- **Which targets one click re-sends:** retryable ones, dispatched ones with no result for more than 30 minutes, and `pending` ones
+  never dispatched for 10 minutes or more (`bulkEligible`, `api/src/lib/coding/grading-recovery.js:450-457`). These are exactly the
+  targets the gradebook counts under `بحاجة لإعادة محاولة` and `متأخر`. A target saved or dispatched more recently is left to the
+  normal dispatch, so the button never races it.
+- **Gap closed (Phase R1, owner decision 2026-12-22).** O1 found that the button was hidden when the only open targets were
+  never-dispatched `pending` ones (the host stopped between saving the attempt and dispatching it), although the API accepted
+  them. The server now counts such a target as stale once it has waited 10 minutes (`STUCK_PENDING_MS`, `overdueTarget`,
+  `api/src/lib/coding/official-grading.js:83-91`), so the button appears (`needsCodingRetry`, `src/assignments/codingRecovery.ts:9-11`;
+  `src/assignments/Gradebook.tsx:115`). The age is read from the target's server-set `updatedAt`. Grading, marks and the server's
+  authority are unchanged. Design record: `docs/enterprise-coding-assessment-17d-a.md` §24.
+
+The two ways out below remain for retries that keep failing, for example while the Runner is down.
 
 **Teacher's way out for C# and Python: `صحّح جميع الطلاب على جهازي`.** The gradebook shows this button whenever any coding target
-is open, `pending` included (`assignmentCodingOpen`, `src/assignments/codingRecovery.ts:30-32`; `src/assignments/Gradebook.tsx:116`).
+is open, `pending` included (`assignmentCodingOpen`, `src/assignments/codingRecovery.ts:31-33`; `src/assignments/Gradebook.tsx:116`).
 The server accepts `pending`, `dispatched` and `retryable` targets for it (`ACTIVE_STATES`, `api/src/lib/coding/official-grading.js:68`,
 used at `api/src/lib/coding/device-grading.js:61`). Limits:
 
@@ -478,3 +488,10 @@ This was the alternative if the owner accepted no cost. It applies again only if
 - Section 1: the production health row now points to the measured cadence.
 - **Not changed:** no workflow, script, setting, Azure resource or scorecard status. OP-08 and OP-11 stay `PARTIAL`. OP-08 is
   revisited only after the owner has configured a probe.
+
+## 10. What changed (Phase R1, 2026-12-22)
+
+- 7.3 and 7.4: the hidden-button gap recorded in O1 is fixed. A coding target that stayed `pending` without a dispatch for 10
+  minutes or more is counted under `بحاجة لإعادة محاولة`, and the bulk retry button appears for it. Bulk retry takes a `pending`
+  target only from that age. The on-device grading and the manual sweep dispatch stay as the ways out when retries keep failing.
+- **Not changed:** the recovery sweep, its workflow, schedule, key and limits; grading, marks, revisions and job ids.
