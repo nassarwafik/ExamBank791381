@@ -1,6 +1,57 @@
 {
   "phase": "G",
-  "baseline": "17649d18f101e6608975607f6be67930efc00f3c",
+  "baseline": "cd225bc590c5efec97d041a3455d8af9c38e5572",
+  "approved_phases": [
+    {
+      "phase": "F2",
+      "pr": 974,
+      "head": "ac7d69ef",
+      "reviewed_head": "0fc75277",
+      "review": "review-F2-rr1.md",
+      "verdict": "نظيف"
+    },
+    {
+      "phase": "T1",
+      "pr": 975,
+      "head": "11d49a6e",
+      "reviewed_head": "ef9058a6",
+      "review": "review-T1.md",
+      "verdict": "نظيف"
+    },
+    {
+      "phase": "D",
+      "pr": null,
+      "head": "ce2d7ab0",
+      "reviewed_head": "ce2d7ab0",
+      "review": "review-D-rr1.md",
+      "verdict": "نظيف"
+    },
+    {
+      "phase": "H",
+      "pr": null,
+      "head": "ba6c37c6",
+      "reviewed_head": "ba6c37c6",
+      "review": "review-H-rr2.md",
+      "verdict": "نظيف"
+    }
+  ],
+  "merged_phases": [
+    {
+      "phase": "A2",
+      "pr": 971,
+      "merge": "d36241187bb9a45bcd6321b2655c8412604cc424"
+    },
+    {
+      "phase": "E",
+      "pr": 972,
+      "merge": "17649d18f101e6608975607f6be67930efc00f3c"
+    },
+    {
+      "phase": "B",
+      "pr": 973,
+      "merge": "cd225bc590c5efec97d041a3455d8af9c38e5572"
+    }
+  ],
   "fields": [
     "id",
     "domain",
@@ -108,7 +159,7 @@
       "measurement_method": "اختبارات الصفحة لحالة الحفظ (الطلب 959).",
       "pass_condition": "الوقت المعروض هو وقت الخادم، ويظهر عند الانقطاع وفشل الحفظ.",
       "status_main": "PASS",
-      "evidence": "`src/student/exam/saveRecoveryTime.e6.test.tsx`؛ `src/StudentExamPage.save.test.tsx` (الحالتان A وC)",
+      "evidence": "`src/student/exam/saveRecoveryTime.e6.test.tsx`؛ `src/StudentExamPage.save.test.tsx` (الحالتان A وC). ظهور الحالة في الجزء المرئي بعد التمرير يُقاس في EX-13",
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
@@ -135,12 +186,12 @@
       "severity": "عالية",
       "measurement_method": "مصفوفة متصفح حقيقي (كروميوم) بثلاثة أوضاع وثلاثة أنواع إجابات وثلاثة مقاسات مع واجهة تسليم محاكاة، واختبارات الصفحة.",
       "pass_condition": "كل حالات الإعادة السريعة والقراءة البطيئة وتغيير الإجابة أثناء التحقق تنجح.",
-      "status_main": "FAIL",
-      "evidence": "تقرير المرحلة B §5: صفحة `a37fd35b` (مطابقة لصفحة `main`، لا تغيير في `src/StudentExamPage.tsx` بينهما) تنجح في 87 من 186 حالة؛ `fastFail` صفر من 18 و`fastDirect` و`slowRead` و`changeDuringCheck` صفر من 9 لكل منها (كتابة قبل تحقق ناجح أو كتابة مكررة).",
-      "improvement_needed": "دمج المرحلة B.",
-      "priority": "P0",
+      "status_main": "PASS",
+      "evidence": "`src/StudentExamPage.reconnect.b1.test.tsx:270`-`:316` (لا كتابة للقطة الانقطاع قبل تحقق ناجح، وحفظ واحد)، و`:318`-`:334` (تغيّر الإجابة أثناء التحقق: الأحدث مرة واحدة)، و`:336`-`:397` (نتائج التحقق القديمة)؛ `docs/enterprise-exam-reconnect-recovery-b1.md:15-17` (العيوب 2 و3 و4)؛ تقرير المرحلة B §0.6: مصفوفة المتصفح 186 من 186 على `cb3d3964` (ملفات الصفحة مطابقة لما دُمج)، وكانت 87 على الأساس.",
+      "improvement_needed": "—",
+      "priority": "—",
       "status_after_fix": "PASS",
-      "fix_reference": "المرحلة B، الفرع `feature/exam-reconnect-recovery` الرأس `cb3d3964`؛ المراجعة المستقلة `review-B-rr2.md`: نظيف"
+      "fix_reference": "المرحلة B مدموجة في `cd225bc5` (الطلب 973، رأسه `bbc24f08`)؛ المراجعة `review-B-rr2.md`: نظيف على `cb3d3964`، والفرق بينهما التزاما دمج للفرع الرئيسي فقط"
     },
     {
       "id": "EX-10",
@@ -149,12 +200,12 @@
       "severity": "عالية",
       "measurement_method": "مصفوفة المتصفح نفسها: سيناريوهات `failRetryReload` و`timeUpLate`.",
       "pass_condition": "إعادة تلقائية محدودة ثم الزر، والإنهاء يحمل الإجابة.",
-      "status_main": "FAIL",
-      "evidence": "تقرير المرحلة B §5: على `a37fd35b` `failRetryReload` صفر من 27 و`timeUpLate` صفر من 9 (أُنهيت المحاولة دون الإجابة المكتوبة بلا اتصال).",
-      "improvement_needed": "دمج المرحلة B.",
-      "priority": "P0",
+      "status_main": "PASS",
+      "evidence": "`src/StudentExamPage.reconnect.b1.test.tsx:149`-`:190` (فشل التحقق ثم الزر، ولا كتابة)، و`:403`-`:537` (إعادة تلقائية 1 و2 و4 ثوانٍ؛ `:406` المحاولة المؤقتة تُنهى والإجابة المكتوبة بلا اتصال في مسودتها)؛ `docs/enterprise-exam-reconnect-recovery-b1.md:14` (العيب 1) و`:27-38`؛ تقرير المرحلة B §0.6: مصفوفة المتصفح 186 من 186 على `cb3d3964` (ملفات الصفحة مطابقة لما دُمج) (منها `failRetryReload` و`timeUpLate`).",
+      "improvement_needed": "—",
+      "priority": "—",
       "status_after_fix": "PASS",
-      "fix_reference": "المرحلة B، الفرع `feature/exam-reconnect-recovery` الرأس `cb3d3964`؛ المراجعة المستقلة `review-B-rr2.md`: نظيف"
+      "fix_reference": "المرحلة B مدموجة في `cd225bc5` (الطلب 973، رأسه `bbc24f08`)؛ المراجعة `review-B-rr2.md`: نظيف على `cb3d3964`، والفرق بينهما التزاما دمج للفرع الرئيسي فقط"
     },
     {
       "id": "EX-11",
@@ -163,12 +214,12 @@
       "severity": "عالية",
       "measurement_method": "اختبار حتمي يرسل حدث الاتصال عند التزام عرض حالة الانقطاع، ومسبار تكرار 160 تشغيلًا.",
       "pass_condition": "صفر حالات عالقة في 160 تشغيلًا، والاختبار الحتمي ينجح.",
-      "status_main": "FAIL",
-      "evidence": "تقرير المرحلة B §2 (العيب 5، خطورة عالية): 3 حالات عالقة من 160 على الأساس، والاختبار الحتمي يفشل في الأوضاع الثلاثة على `a37fd35b`.",
-      "improvement_needed": "دمج المرحلة B.",
-      "priority": "P0",
+      "status_main": "PASS",
+      "evidence": "`src/StudentExamPage.reconnect.b1.test.tsx:241`-`:268` (الاختبار الحتمي في الأوضاع الثلاثة)؛ `docs/enterprise-exam-reconnect-recovery-b1.md:80-84` (مسبار التكرار من 3 عالقة في 160 إلى 0 في 160).",
+      "improvement_needed": "—",
+      "priority": "—",
       "status_after_fix": "PASS",
-      "fix_reference": "المرحلة B، الفرع `feature/exam-reconnect-recovery` الرأس `cb3d3964`؛ المراجعة المستقلة `review-B-rr2.md`: نظيف"
+      "fix_reference": "المرحلة B مدموجة في `cd225bc5` (الطلب 973، رأسه `bbc24f08`)؛ المراجعة `review-B-rr2.md`: نظيف على `cb3d3964`، والفرق بينهما التزاما دمج للفرع الرئيسي فقط"
     },
     {
       "id": "EX-12",
@@ -177,12 +228,12 @@
       "severity": "متوسطة",
       "measurement_method": "ستة اختبارات صفحة للتسليم والتبني من جهاز آخر.",
       "pass_condition": "صفر كتابات بعد التسليم أو التبني.",
-      "status_main": "FAIL",
-      "evidence": "تقرير المرحلة B §0.2: 3 من 6 اختبارات تفشل على صفحة `a37fd35b` (شاشة النتيجة، وجهاز آخر سلّم أو بدأ المحاولة التالية).",
-      "improvement_needed": "دمج المرحلة B.",
-      "priority": "P1",
+      "status_main": "PASS",
+      "evidence": "`src/StudentExamPage.reconnect.b1.report.test.tsx:154` و`:219` (ستة اختبارات في مجموعتين: لا كتابة بعد التسليم أو التبني أو أثناء الإنهاء)؛ `docs/enterprise-exam-reconnect-recovery-b1.md:19` (العيب 6).",
+      "improvement_needed": "—",
+      "priority": "—",
       "status_after_fix": "PASS",
-      "fix_reference": "المرحلة B، الفرع `feature/exam-reconnect-recovery` الرأس `cb3d3964`؛ المراجعة المستقلة `review-B-rr2.md`: نظيف"
+      "fix_reference": "المرحلة B مدموجة في `cd225bc5` (الطلب 973، رأسه `bbc24f08`)؛ المراجعة `review-B-rr2.md`: نظيف على `cb3d3964`، والفرق بينهما التزاما دمج للفرع الرئيسي فقط"
     },
     {
       "id": "EX-13",
@@ -191,12 +242,12 @@
       "severity": "عالية",
       "measurement_method": "قياس موضع عنصر الحالة في كروميوم بعد التمرير على 360 و1366 بكسل.",
       "pass_condition": "حالة الخطأ وزر إعادة المحاولة داخل الجزء المرئي في كل المقاسات.",
-      "status_main": "FAIL",
-      "evidence": "تقرير المرحلة E §4 العيب 1 (عالية): العنصر فوق حافة الشاشة (‎-85 بكسل على الهاتف و‎-74 على الحاسوب) وغير ملتصق؛ `src/StudentExamPage.tsx:1018`.",
-      "improvement_needed": "دمج المرحلة B (شارة الحفظ في الشريط الملتصق؛ `stickyChip` 9 من 9).",
-      "priority": "P0",
+      "status_main": "PASS",
+      "evidence": "شارة الحالة وزر «إعادة محاولة الحفظ» الوحيد في شريط الامتحان: `src/student/exam/ExamTopBar.tsx:48-51`، والشريط ملتصق (`src/studentexam-pro.css:18-19`)، وتمريره من الصفحة `src/StudentExamPage.tsx:1052` وبطاقة الحالة بلا زر `:1066`؛ الاختبار `src/StudentExamPage.reconnect.b1.test.tsx:541`-`:571`؛ تقرير المرحلة B: حالة `stickyChip` 9 من 9 في الجزء المرئي بعد التمرير على 360 و820 و1280 بكسل (كروميوم، `cb3d3964`)، وكانت 0 من 9 على الأساس (عيب المرحلة E رقم 1).",
+      "improvement_needed": "—",
+      "priority": "—",
       "status_after_fix": "PASS",
-      "fix_reference": "المرحلة B، الفرع `feature/exam-reconnect-recovery` الرأس `cb3d3964`؛ المراجعة المستقلة `review-B-rr2.md`: نظيف"
+      "fix_reference": "المرحلة B مدموجة في `cd225bc5` (الطلب 973، رأسه `bbc24f08`)؛ المراجعة `review-B-rr2.md`: نظيف على `cb3d3964`، والفرق بينهما التزاما دمج للفرع الرئيسي فقط"
     },
     {
       "id": "EX-14",
@@ -280,7 +331,7 @@
       "improvement_needed": "دمج المرحلة F2.",
       "priority": "P2",
       "status_after_fix": "PASS",
-      "fix_reference": "المرحلة F2، الفرع `feature/assignment-notification-outbox` الرأس `0fc75277`؛ المراجعة `review-F2-rr1.md`: نظيف"
+      "fix_reference": "المرحلة F2، الطلب 974، الرأس `ac7d69ef`؛ المراجعة `review-F2-rr1.md`: نظيف على `0fc75277`، وتغيير المرحلة مطابق بايتًا ببايت"
     },
     {
       "id": "EX-20",
@@ -539,13 +590,13 @@
       "domain": "GR",
       "description": "تحليل جودة السؤال للمعلم: الصعوبة ومعامل التمييز وتوزيع البدائل.",
       "severity": "متوسطة",
-      "measurement_method": "بحث في الشيفرة واختبارات التحليلات.",
+      "measurement_method": "قراءة الشيفرة واختبارات التحليلات.",
       "pass_condition": "لكل سؤال صعوبة وتمييز وتوزيع بدائل بحد أدنى للمحاولات.",
-      "status_main": "FAIL",
-      "evidence": "`api/tests/question-breakdown-d4.test.js` يغطي تفصيل علامة الطالب لكل سؤال فقط؛ البحث عن `discrimination` و`distractor` في `api/src` لا يجد شيئًا، وفي `src` لا يظهر إلا في منشئ الامتحانات.",
-      "improvement_needed": "مرحلة تحليلات تعليمية (H6 في خطة H)، بحد أدنى 10 محاولات.",
+      "status_main": "PARTIAL",
+      "evidence": "الجزء المتحقق: `api/src/functions/assignment-item-analysis.js` يحسب لكل سؤال نسبة الإجابة الصحيحة ومتوسط العلامة والصعوبة (`:18` و`:78`)، وتعرضها `src/assignments/AssignmentDetail.tsx:35` و`:92-93` و`:101` («الأصعب أولًا» وشارة سهل أو متوسط أو صعب). الناقص: معامل التمييز، وتوزيع البدائل، والحد الأدنى للمحاولات قبل عرض الحكم.",
+      "improvement_needed": "مرحلة تحليلات تعليمية (H6 في خطة H): معامل التمييز وتوزيع البدائل بحد أدنى 10 محاولات.",
       "priority": "P2",
-      "status_after_fix": "FAIL",
+      "status_after_fix": "PARTIAL",
       "fix_reference": "—"
     },
     {
@@ -724,7 +775,7 @@
       "measurement_method": "فحص البناء، والمسبار الدوري للإنتاج.",
       "pass_condition": "الفحص ينجح في البناء، والمسبار يجد الرؤوس في الإنتاج.",
       "status_main": "PASS",
-      "evidence": "`scripts/check-csp-meta.mjs` ضمن `npm run build`؛ `scripts/production-health-check.mjs:40-41`؛ سير العمل `production-health.yml` نجح على `57f7303e` (التشغيل 50943896941، المحاولة 1)",
+      "evidence": "`scripts/check-csp-meta.mjs` ضمن `npm run build`؛ `scripts/production-health-check.mjs:40-41`؛ سير العمل `production-health.yml`: آخر تشغيل مجدول نجح (التشغيل 50943896941، المحاولة 1، 22 ديسمبر 2026)",
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
@@ -878,7 +929,7 @@
       "measurement_method": "قياس الرسم الأولي في البناء.",
       "pass_condition": "الهامش 2 ك.ب أو أكثر دون رفع الميزانية.",
       "status_main": "FAIL",
-      "evidence": "الرسم الأولي 124.9 من 125 ك.ب: الهامش 0.1 ك.ب؛ بعد المرحلة B يصبح 127861 من 128000 بايت (تقرير B، جدول الاختبارات).",
+      "evidence": "الرسم الأولي 124.9 من 125 ك.ب في `npm run build` على رأس هذا الفرع بعد دمج B: الهامش نحو 0.1 ك.ب (تقرير B: 127861 من 128000 بايت).",
       "improvement_needed": "مرحلة نقل لا رفع: إخراج أجزاء من `src/App.tsx` من الرسم الأولي (H2).",
       "priority": "P1",
       "status_after_fix": "FAIL",
@@ -934,8 +985,8 @@
       "measurement_method": "قراءة الشيفرة وعدّ التنزيلات عند 500 طالب و20 معلمًا آخر.",
       "pass_condition": "القراءة بمفتاح الصف والمعلم، والكلفة لا تنمو ببيانات الآخرين.",
       "status_main": "FAIL",
-      "evidence": "`api/src/functions/assignment-results.js:101`؛ `api/src/functions/assignment-progress.js:42`؛ `api/src/functions/manage-students.js:187`؛ تقرير D: 11002 و12607 و12610 تنزيلًا عند 500 طالب.",
-      "improvement_needed": "تخفيف بالذاكرة المؤقتة ثم فهرس أعضاء بلا نتائج سلبية خاطئة (H1-1 وH1-3) بقرار المالك.",
+      "evidence": "`api/src/functions/assignment-results.js:101` و`:144`؛ `api/src/functions/assignment-progress.js:42`؛ `api/src/functions/manage-students.js:187`؛ `api/src/functions/assignment-item-analysis.js:33`؛ `api/src/functions/manage-classrooms.js:215` و`:238` و`:668`؛ تقرير D: 11002 و12607 و12610 تنزيلًا عند 500 طالب.",
+      "improvement_needed": "تخفيف بالذاكرة المؤقتة ثم فهرس أعضاء بلا نتائج سلبية خاطئة (H1-1 وH1-3) بقرار المالك، يشمل كل المواضع السبعة المذكورة.",
       "priority": "P1",
       "status_after_fix": "FAIL",
       "fix_reference": "—"
@@ -1060,7 +1111,7 @@
       "measurement_method": "اختبارات المشغّل وسير عمل الأمان.",
       "pass_condition": "رفض آمن عند الحد، بلا صفر.",
       "status_main": "PASS",
-      "evidence": "سير العمل `coding-runner-security.yml` نجح على `57f7303e` (التشغيل 50889751334، المحاولة 1)؛ `docs/enterprise-coding-assessment-17f-b10-certification.md:26`؛ `api/tests/coding-17d-a-bulk-bounded.test.js`",
+      "evidence": "سير العمل `coding-runner-security.yml` نجح على `cd225bc5` (التشغيل 50978809448، المحاولة 1)؛ `docs/enterprise-coding-assessment-17f-b10-certification.md:26`؛ `api/tests/coding-17d-a-bulk-bounded.test.js`",
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
@@ -1354,7 +1405,7 @@
       "measurement_method": "لقطات وقياس الفيض في كروميوم.",
       "pass_condition": "صفر فيض وصفر أخطاء صفحة.",
       "status_main": "PASS",
-      "evidence": "تقرير المرحلة E §3 (قياس لصفحات `main` غير المتغيرة): 36 لقطة نظيفة؛ `scripts/capture-visual-baseline-ux-r.mjs:865` في سير العمل `ux-visual-regression-r19b.yml` بثلاثة مقاسات وسمتين",
+      "evidence": "تقرير المرحلة E §3 (قياس لصفحات `main` غير المتغيرة): 36 لقطة نظيفة؛ `scripts/capture-visual-baseline-ux-r.mjs:865` في سير العمل `ux-visual-regression-r19b.yml` بثلاثة مقاسات (390 و1024 و1440 بكسل، `:732`) وسمتين؛ المقاسات المطلوبة قيست في تقرير E وحده (خارج المستودع، ومراجَع)",
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
@@ -1368,7 +1419,7 @@
       "measurement_method": "جولة لوحة مفاتيح في كروميوم.",
       "pass_condition": "صفر محطة بلا مؤشر.",
       "status_main": "PASS",
-      "evidence": "تقرير المرحلة E §3: صفر محطات بلا مؤشر، ورابط التجاوز أولًا، والدرج يحصر التركيز 40 ضغطة ويغلق بالهروب",
+      "evidence": "تقرير المرحلة E §3: صفر محطات بلا مؤشر، ورابط التجاوز أولًا، والدرج يحصر التركيز 40 ضغطة ويغلق بالهروب. الدليل خارج المستودع ولا يُعاد إنتاجه منه؛ مراجعته `review-E-rr1.md` نظيفة",
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
@@ -1508,7 +1559,7 @@
       "measurement_method": "عُدة الالتقاط البصري تسجل الفيض لكل صفحة ومقاس، وتفشل الفحص عنده.",
       "pass_condition": "صفر فيض.",
       "status_main": "PASS",
-      "evidence": "`scripts/capture-visual-baseline-ux-r.mjs:5` و`:819-820` و`:865` (الفيض يفشل الفحص) في سير العمل `ux-visual-regression-r19b.yml` (آخر تشغيل نجح على `681ed97a`)؛ تقرير E §3",
+      "evidence": "`scripts/capture-visual-baseline-ux-r.mjs:5` و`:819-820` و`:865` (الفيض يفشل الفحص) في سير العمل `ux-visual-regression-r19b.yml` (آخر تشغيل نجح على `681ed97a`)، وهذه البوابة تقيس على 390 و1024 و1440 بكسل (`scripts/capture-visual-baseline-ux-r.mjs:732`)؛ المقاسات المطلوبة 360 و768 و1366 قيست في تقرير المرحلة E §3 وحده (محليًا، خارج المستودع، ومراجعته `review-E-rr1.md` نظيفة)",
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
@@ -1536,7 +1587,7 @@
       "measurement_method": "قياس الأبعاد في كروميوم.",
       "pass_condition": "صفر هدف أصغر من 24 بكسل.",
       "status_main": "PASS",
-      "evidence": "تقرير المرحلة E §3",
+      "evidence": "تقرير المرحلة E §3: عُدّته قاست أهداف اللمس في كل صفحة وصلتها، ومنها صفحات الطالب والامتحان. الدليل خارج المستودع ولا يُعاد إنتاجه منه؛ مراجعته `review-E-rr1.md` نظيفة",
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
@@ -1687,14 +1738,14 @@
       "domain": "ST",
       "description": "الطالب يرى بوضوح ما لم يصل إلى الخادم وكيف يستعيده (زر واحد، ونص الخطوة).",
       "severity": "متوسطة",
-      "measurement_method": "اختبارات الصفحة.",
-      "pass_condition": "نص الخطوة وزر واحد لإعادة المحاولة عند الخطأ.",
+      "measurement_method": "اختبارات الصفحة، وقياس الظهور بعد التمرير في كروميوم.",
+      "pass_condition": "نص الخطوة وزر واحد لإعادة المحاولة عند الخطأ، ظاهران أثناء الإجابة.",
       "status_main": "PASS",
-      "evidence": "`src/StudentExamPage.save.test.tsx` (K وQ)؛ `src/StudentExamPage.reliability.test.tsx:92`",
+      "evidence": "`src/StudentExamPage.reconnect.b1.test.tsx:541`-`:571` (النص المعتمد لكل حالة في الشريط الملتصق، وزر واحد لا يتكرر، وليس منطقة إعلان حي)؛ `src/student/exam/ExamTopBar.tsx:48-51`؛ `src/StudentExamPage.save.test.tsx` (K وQ)؛ `src/StudentExamPage.reliability.test.tsx:92`؛ الظهور: تقرير المرحلة B، `stickyChip` 9 من 9 (انظر EX-13). على `17649d18`، قبل دمج B، كان المعيار جزئيًا: النص والزر موجودان، لكن خارج الجزء المرئي بعد التمرير.",
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
-      "fix_reference": "—"
+      "fix_reference": "المرحلة B مدموجة في `cd225bc5` (الطلب 973، رأسه `bbc24f08`)؛ المراجعة `review-B-rr2.md`: نظيف على `cb3d3964`، والفرق بينهما التزاما دمج للفرع الرئيسي فقط"
     },
     {
       "id": "LB-01",
@@ -1704,7 +1755,7 @@
       "measurement_method": "سير عمل الأمان بالحاويات الحقيقية.",
       "pass_condition": "سير العمل ناجح على الرأس.",
       "status_main": "PASS",
-      "evidence": "سير العمل `coding-runner-security.yml` نجح على `57f7303e` (التشغيل 50889751334، المحاولة 1)",
+      "evidence": "سير العمل `coding-runner-security.yml` نجح على `cd225bc5` (التشغيل 50978809448، المحاولة 1)",
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
@@ -1746,7 +1797,7 @@
       "measurement_method": "بوابة متصفح للمختبر.",
       "pass_condition": "البوابة ناجحة.",
       "status_main": "PASS",
-      "evidence": "سير العمل `csharp-lab-spike.yml` (آخر تشغيل ناجح)؛ `scripts/check-csharp-lab-browser.mjs`",
+      "evidence": "سير العمل `csharp-lab-spike.yml`: آخر تشغيل ناجح 50057878412 (المحاولة 1) على `a6ad2946`، وكل مسارات مرشّحه مطابقة بين ذلك الرأس و`cd225bc5`؛ `scripts/check-csharp-lab-browser.mjs`",
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
@@ -1760,7 +1811,7 @@
       "measurement_method": "قراءة أداة الجلب وبوابة المتصفح.",
       "pass_condition": "رفض أي ملف لا تطابق بصمته.",
       "status_main": "PASS",
-      "evidence": "`tools/python-lab/pyodide.json`؛ `tools/python-lab/fetch-pyodide.mjs`؛ سير العمل `python-lab-spike.yml` (آخر تشغيل ناجح)",
+      "evidence": "`tools/python-lab/pyodide.json`؛ `tools/python-lab/fetch-pyodide.mjs`؛ سير العمل `python-lab-spike.yml`: آخر تشغيل ناجح 45230054874 (المحاولة 1) على `9d845f91`، وكل مسارات مرشّحه مطابقة بين ذلك الرأس و`cd225bc5`",
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
@@ -1984,7 +2035,7 @@
       "measurement_method": "سير العمل على الرأس.",
       "pass_condition": "نجاح على الرأس.",
       "status_main": "PASS",
-      "evidence": "«Quality Gate — Tests & Build» في `azure-static-web-apps-white-grass-0ce642c10.yml` نجح على `57f7303e` (التشغيل 50889751123، المحاولة 1)",
+      "evidence": "«Quality Gate — Tests & Build» في `azure-static-web-apps-white-grass-0ce642c10.yml` نجح على `cd225bc5` (التشغيل 50978809159، المحاولة 1)",
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
@@ -1998,7 +2049,7 @@
       "measurement_method": "`npx vitest run` محليًا.",
       "pass_condition": "صفر فشل.",
       "status_main": "PASS",
-      "evidence": "التشغيل الكامل محليًا على رأس الفرع `docs/g-quality-scorecard` (الفرق عن `d3624118` ثلاثة ملفات: وثيقتان واختبار واحد)؛ الأعداد في تقرير التسليم وجسم طلب الدمج (`docs/development/quality-scorecard-g.md` §8)",
+      "evidence": "التشغيل الكامل محليًا على رأس الفرع `docs/g-quality-scorecard` (الفرق عن `cd225bc5` ثلاثة ملفات: وثيقتان واختبار واحد)؛ الأعداد في تقرير التسليم وجسم طلب الدمج (`docs/development/quality-scorecard-g.md` §8)",
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
@@ -2079,13 +2130,13 @@
       "domain": "OP",
       "description": "مراقبة صحة الإنتاج كل 30 دقيقة.",
       "severity": "عالية",
-      "measurement_method": "سير العمل المجدول.",
-      "pass_condition": "آخر تشغيل ناجح.",
-      "status_main": "PASS",
-      "evidence": "`production-health.yml` نجح على `57f7303e` (التشغيل 50943896941، المحاولة 1)؛ `docs/operations-monitoring.md`",
-      "improvement_needed": "—",
-      "priority": "—",
-      "status_after_fix": "PASS",
+      "measurement_method": "سير العمل المجدول، وعدد تشغيلاته الفعلية في أسبوع.",
+      "pass_condition": "آخر تشغيل ناجح، وتشغيل فعلي كل 30 دقيقة تقريبًا.",
+      "status_main": "PARTIAL",
+      "evidence": "الجزء المتحقق: `production-health.yml` مجدول `13,43 * * * *` (`.github/workflows/production-health.yml:11`)، وآخر تشغيل مجدول نجح (التشغيل 50943896941، المحاولة 1)، وكل التشغيلات الـ 27 منذ 15 ديسمبر 2026 نجحت؛ `docs/operations-monitoring.md`. الناقص: 27 تشغيلًا في 7 أيام بدل 336 تقريبًا، وفجوات تصل إلى 10.5 ساعات (منصة التشغيل المجدول تؤخر أو تسقط التشغيلات)، فقد لا يُكتشف تعطل الإنتاج لساعات.",
+      "improvement_needed": "قرار المالك: مسبار توفر خارجي بفاصل ثابت (أداة مراقبة موجودة في الاشتراك، لا بنية جديدة)، أو قبول الفاصل الفعلي وتوثيقه.",
+      "priority": "P1",
+      "status_after_fix": "PARTIAL",
       "fix_reference": "—"
     },
     {
@@ -2110,7 +2161,7 @@
       "measurement_method": "سير العمل على الرأس.",
       "pass_condition": "نجاح.",
       "status_main": "PASS",
-      "evidence": "`dependency-audit.yml` نجح على `57f7303e` (التشغيل 50889751381، المحاولة 1)",
+      "evidence": "`dependency-audit.yml` نجح على `cd225bc5` (التشغيل 50978809126، المحاولة 1)",
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
@@ -2124,7 +2175,7 @@
       "measurement_method": "سير العمل المجدول.",
       "pass_condition": "آخر تشغيل ناجح.",
       "status_main": "PASS",
-      "evidence": "`coding-grading-recovery.yml` نجح (التشغيل 50945117154، المحاولة 1)",
+      "evidence": "`coding-grading-recovery.yml` نجح في آخر تشغيل مجدول (التشغيل 50945117154، المحاولة 1). ملاحظة: الجدولة كل 10 دقائق (`.github/workflows/coding-grading-recovery.yml:13`)، والتشغيلات الفعلية 28 في 7 أيام؛ التأخير يؤخر التطبيق ولا يصنع صفرًا (`AGENTS.md` §10)",
       "improvement_needed": "—",
       "priority": "—",
       "status_after_fix": "PASS",
@@ -2156,7 +2207,7 @@
       "improvement_needed": "دمج المرحلة T1.",
       "priority": "P2",
       "status_after_fix": "PASS",
-      "fix_reference": "المرحلة T1، الفرع `fix/load-sensitive-ui-tests` الرأس `ef9058a6`؛ المراجعة `review-T1.md`: نظيف"
+      "fix_reference": "المرحلة T1، الطلب 975، الرأس `11d49a6e`؛ المراجعة `review-T1.md`: نظيف على `ef9058a6`، وتغيير المرحلة مطابق بايتًا ببايت"
     },
     {
       "id": "OP-14",
@@ -2208,7 +2259,7 @@
       "measurement_method": "قراءة الوثائق.",
       "pass_condition": "خطة مراجعة مستقلة في المستودع.",
       "status_main": "FAIL",
-      "evidence": "لا وثيقة خطة جامعة على الفرع الرئيسي.",
+      "evidence": "على الفرع الرئيسي: لا وثيقة خطة جامعة. بعد الدمج: `docs/enterprise-h-architecture-plan.md` وثماني وثائق `docs/enterprise-h1-…` إلى `docs/enterprise-h8-…` على الرأس `ba6c37c6` (تقرير H)، ومراجعتها نظيفة.",
       "improvement_needed": "دمج المرحلة H.",
       "priority": "P2",
       "status_after_fix": "PASS",
