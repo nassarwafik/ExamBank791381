@@ -260,10 +260,12 @@ One existing test changed its setup, not its assertions: the late-window test's 
 retry still fits before the new lead.
 
 **Mutation, Review Fix 2** (the same runner, the strict-policy and B1 suites in its set; each mutant waits for the shared lock;
-files restored and SHA-256 checked, `git status` clean after each run): **31 mutants** — 19 on the exit's own save and its guards,
-Q8 as the reviewer planted it and at the closing time, the lead (2), the reviewer's Q2, and the earlier guards whose code changed
-(the generation guard, the re-check, the button and `manualSave` during the exit, the submit guard, `leaving`, the 409 path).
-**28 killed, 3 survive, all equivalent or redundant with a killed pair:**
+files restored and SHA-256 checked, `git status` clean after each run): **31 mutants** — 19 on the exit's own save and its guards
+(E1–E18 and the pair E7E8), Q8 as the reviewer planted it and at the closing time, the lead (2), the reviewer's Q2, the earlier
+guards whose code changed (the generation guard, the re-check, the button and `manualSave` during the exit, the submit guard,
+`leaving`, the 409 path) and the pair E16N3. The first run left E3, E4 and E5 alive; three tests were added (the exit's save failing
+offline in flight, the exit confirmed offline, a quick offline / online then 503) and kill them. **27 killed, 4 survive, all
+equivalent or redundant with a killed pair:**
 
 - E7 (no re-entry guard at the start of `backWithoutSubmit`): the back control is disabled during the exit (E8, killed), and once
   the exit is sent the ended screen replaces the bar. E7 with E8 is killed by the second-press test.
@@ -271,8 +273,8 @@ Q8 as the reviewer planted it and at the closing time, the lead (2), the reviewe
   so two confirmations cannot both resolve true.
 - E18 (a confirmed exit save does not restart the exit's own back-off): the counters are reset when the exit starts and when its
   save ends, and a second exit save after a confirmed one needs an unsaved answer, which the read-only answers prevent.
-- E16 (closing the page does not end the exit's waits) survived the first run as P13 did: the open-page check before every send
-  stops it; E16 with that check dropped is killed by two tests.
+- E16 (closing the page does not end the exit's waits), as P13: the open-page check before every send stops it; E16 with that
+  check dropped (E16N3) is killed by two tests.
 
 **Browser, Review Fix 2** (the matrix above plus 3 scenarios on the strict policy: a second back press while the exit's save waits
 for its second retry, and a 0.5 s and a 15 s outage while it waits): 87 cases. Head 87 / 87 twice; `cb94305f` 81 / 87 (the back
