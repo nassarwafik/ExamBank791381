@@ -47,6 +47,7 @@ export default function StudentShell({ studentName, className, sessionToken = ""
   // longer needed are removed (a sign-in on a school computer finds none of an earlier student's finished attempts).
   // B4 (docs/enterprise-student-device-data-b4.md) — the student's other data on the device (project diagram drafts, «✓ حُلَّ» marks,
   // visited marks, reader position) leaves with the same sign-out; it asks first, too, when a project diagram draft holds a drawing.
+  // B5 (docs/enterprise-student-network-lab-draft-b5.md) — so does the student's network-lab draft, asked about when it holds a network.
   // Tadris+ QR-3 — the session also ends on the server (it leaves «الأجهزة المرتبطة» and its token is refused from then on).
   const { confirm, confirmDialog } = useConfirm();
   useEffect(() => { pruneSharedDeviceCopies(); }, []);
