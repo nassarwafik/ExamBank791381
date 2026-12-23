@@ -22,6 +22,7 @@ import PlaceValueBoxesTool from "./PlaceValueBoxesTool";
 import HexBinaryTableTool from "./HexBinaryTableTool";
 import { useFullscreenOverlay } from "../ui/useFullscreenOverlay";
 import { IconMaximize, IconMinimize } from "../icons";
+import { toolBarNetworkLabDraftKey } from "./networkLabDraftName";
 import "./studentTools.css";
 // Phase T4 — the plotter carries the graph engine: its own chunk, fetched the first time the student opens it.
 const GraphPlotterTool = lazy(() => import("./GraphPlotterTool"));
@@ -47,9 +48,7 @@ const RuntimeEditorTool = lazy(() => import("./RuntimeEditorTool"));
 const BookDiagramAttach = lazy(() => import("../projects/examForm/BookDiagramAttach"));
 /** DG1 — the diagram editor keeps a draft (the last diagram of each kind) in a BOOK only. */
 const DIAGRAM_DRAFT_KEY = "eb.diagramEditor.draft.v1";
-/** N1 — the network lab keeps a draft in the browser only in a BOOK (an exam page never keeps one). This device-wide name is the
- *  TEACHER's book (CE5); B5 — a STUDENT's book gives its own name (`networkLabDraftKey`), never this one. */
-const NETWORK_LAB_DRAFT_KEY = "eb.networkLab.draft.v1";
+// N1 — the network lab keeps a draft in the browser only in a BOOK (an exam page never keeps one). B5 — which name: networkLabDraftName.ts.
 
 // Phase T2 — the student's tool bar inside a running exam.
 //
@@ -162,8 +161,9 @@ export default function StudentToolDock({ studentTools, sectionId, onToolOpen, c
   const csharp = useMemo<CSharpRun>(() => ({ ...(csharpRunner && csharpRunAllowedInBook(spec) ? { runner: csharpRunner } : {}), ...(labHandoff && csharpDraftKey ? { draftKey: csharpDraftKey } : {}),
     ...(labHandoff && csharpKeeper ? { keeper: csharpKeeper } : {}), ...(labHandoff && csharpBookColumns ? { bookColumns: csharpBookColumns } : {}) }),
     [csharpRunner, spec, labHandoff, csharpDraftKey, csharpKeeper, csharpBookColumns]);
-  // B5 — the network lab's draft in a book: the student's own name, none without one (""), the device-wide name in a teacher's book
-  const labDraftKey = networkLabDraftKey === undefined ? NETWORK_LAB_DRAFT_KEY : networkLabDraftKey || undefined;
+  // B5 — the network lab's draft: in a book only (an exam holds no name at all); the student's own name, none without one (""),
+  // the device-wide name in a teacher's book. The `book ?` guards below stay as a second line.
+  const labDraftKey = toolBarNetworkLabDraftKey(labHandoff, networkLabDraftKey);
   const all = useMemo(() => (spec ? spec.tools.filter(t => studentToolHasUi(t.id)) : []), [spec]);
   const enabled = useMemo(() => enabledToolsForSection(spec, sectionId).filter(t => studentToolHasUi(t.id)), [spec, sectionId]);
   const [menuOpen, setMenuOpen] = useState(false);

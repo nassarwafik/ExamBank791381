@@ -4,6 +4,7 @@
 import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
 import { render, cleanup, screen, fireEvent, act, waitFor, within } from "@testing-library/react";
 import StudentToolDock from "./StudentToolDock";
+import { toolBarNetworkLabDraftKey, DEVICE_NETWORK_LAB_DRAFT_KEY } from "./networkLabDraftName";
 import StudentShell from "../shell/StudentShell";
 import LearningReaderWithTraining from "../learning/training/LearningReaderWithTraining";
 import { networkLabDraftKey, deviceDataOwner, solvedMarkKey, BOOK_NETWORK_LAB_DRAFT_KEY } from "../student/deviceData";
@@ -76,6 +77,31 @@ describe("B5 — the book tool bar's network-lab draft name", () => {
     await addPc();
     expect(Object.keys(localStorage)).toEqual([]);
   });
+  it("an exam's tool bar (no book): «محرّر المخططات» → «من مختبر الشبكات» offers nothing — not the device-wide draft, not the student's own", async () => {
+    for (const name of [KEY_A, undefined]) {
+      localStorage.setItem(BOOK_NETWORK_LAB_DRAFT_KEY, labFile(3));
+      localStorage.setItem(KEY_A, labFile(2));
+      const { unmount } = render(<StudentToolDock studentTools={TOOLS} {...(name === undefined ? {} : { networkLabDraftKey: name })} />);
+      expect(await diagramFromLab()).toBeNull();
+      expect(screen.queryByText(/في المختبر على هذا الجهاز شبكة/)).toBeNull();
+      expect(Object.keys(localStorage).sort()).toEqual([BOOK_NETWORK_LAB_DRAFT_KEY, KEY_A].sort());
+      unmount();
+      localStorage.clear();
+    }
+  });
+  it("an exam's tool bar holds no name: a name given, or changed, never reaches its lab (no remount, nothing kept)", async () => {
+    const { rerender } = render(<StudentToolDock studentTools={TOOLS} networkLabDraftKey={KEY_A} />);
+    await openLab();
+    await addPc();
+    expect(labDevices()).toBe(1);
+    rerender(<StudentToolDock studentTools={TOOLS} networkLabDraftKey={KEY_B} />);
+    await tick();
+    expect(labDevices()).toBe(1);
+    rerender(<StudentToolDock studentTools={TOOLS} />);
+    await tick();
+    expect(labDevices()).toBe(1);
+    expect(Object.keys(localStorage)).toEqual([]);
+  });
   it("the name changes while the lab is open (another student, same tab): the lab reopens with that student's draft, never carrying A's", async () => {
     localStorage.setItem(KEY_B, labFile(1));
     const r = render(<StudentToolDock studentTools={TOOLS} labHandoff networkLabDraftKey={KEY_A} />);
@@ -87,6 +113,18 @@ describe("B5 — the book tool bar's network-lab draft name", () => {
     await addPc();
     expect(JSON.parse(localStorage.getItem(KEY_B)!).config.devices).toHaveLength(2);
     expect(JSON.parse(localStorage.getItem(KEY_A)!).config.devices).toHaveLength(3);
+  });
+});
+
+describe("B5 Review Fix 1 — the name is decided at the source: an exam's tool bar holds none", () => {
+  it("outside a book: no name, whatever name is given (a student's, none, empty, the device-wide one)", () => {
+    for (const given of [KEY_A, undefined, "", BOOK_NETWORK_LAB_DRAFT_KEY]) expect(toolBarNetworkLabDraftKey(false, given)).toBeUndefined();
+  });
+  it("in a book: the student's own name, none for an empty one, the device-wide name only when none is given (the teacher's book)", () => {
+    expect(toolBarNetworkLabDraftKey(true, KEY_A)).toBe(KEY_A);
+    expect(toolBarNetworkLabDraftKey(true, "")).toBeUndefined();
+    expect(toolBarNetworkLabDraftKey(true, undefined)).toBe(BOOK_NETWORK_LAB_DRAFT_KEY);
+    expect(DEVICE_NETWORK_LAB_DRAFT_KEY).toBe(BOOK_NETWORK_LAB_DRAFT_KEY);
   });
 });
 

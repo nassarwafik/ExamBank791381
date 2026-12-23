@@ -105,7 +105,7 @@ describe("B5 — a student's network in a book's «مختبر الشبكات» i
     expect(await projectLabPanel(TOKEN_B)).toBeNull();
   }, T);
 
-  it("A's own project editor still offers A's network («من مختبر الشبكات»)", async () => {
+  it("PIN: A's own project editor still offers A's network («من مختبر الشبكات»)", async () => {
     await studentBookLab(TOKEN_A, SID_A);
     await buildAndLeave(2);
     expect(await projectLabPanel(TOKEN_A)).toMatch(/شبكة فيها 2 أجهزة/);
