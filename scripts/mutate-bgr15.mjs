@@ -29,7 +29,7 @@ export const MUTANTS = [
   one(5, "hiding the magen cells drops the magens typed", TABLE, "onChange={e => setMagen(e.target.checked)}", "onChange={e => { if (!e.target.checked) onDrafts(Object.fromEntries(Object.entries(drafts).filter(([k]) => !k.endsWith(\"|magen\")))); setMagen(e.target.checked); }}"),
   one(6, "the magen switch is offered where no subject has a magen", TABLE, "        {magenInView && (", "        {compiled && ("),
   // The short heads.
-  one(7, "two questionnaires of a kind are not numbered", TABLE, "const short = same.length > 1 ? word + \" \" + (same.indexOf(col) + 1) : word;", "const short = word;"),
+  one(7, "two questionnaires of a kind are not numbered", TABLE, "return same.length > 1 ? word + \" \" + (same.indexOf(col) + 1) : word;", "return word;"),
   one(8, "the numbering counts every questionnaire of the subject, not those of the same kind", TABLE, "x.kind === \"questionnaire\" && kindOf(x) === kindOf(col)", "x.kind === \"questionnaire\""),
   one(9, "the title loses the questionnaire number", TABLE, "const title = [name, code, ", "const title = [name, "),
   one(10, "a screen reader hears the short word instead of the full name", TABLE, "<span aria-hidden=\"true\">{short}</span>", "<span>{short}</span>"),
