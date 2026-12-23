@@ -298,7 +298,7 @@ for (const [width, theme] of [[1440, "light"], [390, "dark"], [390, "light"]]) {
       await page.getByLabel("اسم المستخدم (بالإنجليزية)").fill("bgr44.new");
       await page.getByRole("form", { name: "معلم جديد" }).getByRole("button").click();
       await page.getByRole("group", { name: "رابط الدعوة" }).waitFor({ timeout: 15000 });
-      await page.getByLabel("اسم الصف").fill("يب 03 تجريبي");
+      await page.getByRole("form", { name: "صف جديد" }).getByLabel("اسم الصف").fill("يب 03 تجريبي");
       await page.getByRole("form", { name: "صف جديد" }).getByRole("button").click();
       await page.getByRole("region", { name: "إدارة يب 03 تجريبي" }).waitFor({ timeout: 15000 });
       check("7 created", mem.getJson("platform/bagrut/cohorts/" + cohortId + ".json").homerooms.length === 3, "a new teacher and his class are in the layer");
