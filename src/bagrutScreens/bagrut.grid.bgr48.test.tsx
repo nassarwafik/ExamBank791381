@@ -86,6 +86,7 @@ describe("BGR48 a block pasted from Excel", () => {
     expect(screen.getByRole("region", { name: "نتيجة اللصق" }).textContent).toContain(S102 + ": لا يتعلّم هذا الموضوع");
     expect(cell(S101, CSE).value).toBe("80");
     fireEvent.click(screen.getByLabelText(/^كل طلاب الصف/));
+    expect(screen.getByRole("region", { name: "نتيجة اللصق" }).textContent).not.toContain("انزاحت");   // that one went by the names
     paste(cell(S101, CSE), "81\n71\n");
     expect([cell(S101, CSE).value, cell(S102, CSE).value]).toEqual(["81", "71"]);
   });

@@ -50,7 +50,7 @@ export const MUTANTS = [
   one(36, "«تجاهل غير المحفوظ» cannot be undone", TABLE, "onClick={() => { replaceDrafts({});", "onClick={() => { onDrafts({});"),
   one(37, "the whole class's cells refuse a paste they can be typed in", TABLE, "open: s => (entry && everyone) || entryTakes(", "open: s => entryTakes("),
   one(38, "a status word erases a magen in silence", GRID, " out.magens.push(where + \": مجين \" + cell.magenShown);", " void 0;"),
-  one(39, "headings that contradict the columns are thrown away", GRID, "if (x ? !known.some(k => foldName(k) === foldName(x)) : over && width > 1)", "if (false)"),
+  one(39, "headings that contradict the columns are thrown away", GRID, "if (x ? !known.includes(foldName(x)) : over && width > 1)", "if (false)"),
   one(40, "a column with values and no heading passes", GRID, " : over && width > 1)", " : false)"),
   one(41, "a magen beside its grade goes to the next questionnaire", GRID, "  if (magen) out.problems.push(", "  if (false) out.problems.push("),
   one(42, "a list's own numbers pass for grades", GRID, "if (run.length > 1 &&", "if (false &&"),
@@ -69,6 +69,8 @@ export const MUTANTS = [
   one(56, "a cleared cell joins the cell before", TABLE, "after.past.length < steps.past.length ? null : key", "key"),
   one(57, "a line under the students is read as headings", GRID, "if (!rowOf.some(Boolean) && !at.students", "if (!at.students"),
   one(58, "a column the first student has nothing in is not named", GRID, "      if (!out.sample.some(x => x.name === name(col))) out", "      if (touched.length === 1) out"),
+  one(59, "a second table with other columns is read as the first", GRID, "      if (values[i].some((x, j) => x && columns.some(", "      if (false && values[i].some((x, j) => x && columns.some("),
+  one(60, "nothing says that students are not on the screen", GRID, "partial: !byName && at.partial && block.length > 1", "partial: false"),
   one(53, "the cell shows a magen its status word will erase", TABLE, "{erased && !typedMagen ?", "{false ?")
 ];
 

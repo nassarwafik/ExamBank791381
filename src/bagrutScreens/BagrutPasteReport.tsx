@@ -19,6 +19,7 @@ export default function BagrutPasteReport({ result, onHide }: { result: PasteRes
           </p>
           <p>{result.byName ? "بحسب أسماء الطلاب" : "بحسب ترتيب الجدول"}: من <bdi>{result.first}</bdi> إلى <bdi>{result.last}</bdi>.</p>
           <p>أول قيمة تحت كل عمود: {result.sample.map((x, i) => <span key={i}>{i > 0 && "، "}<bdi>{x.name}</bdi> = <bdi>{x.value}</bdi> (<bdi>{x.student}</bdi>)</span>)}.</p>
+          {result.partial && <p className="eb-bg-warning">الجدول لا يعرض من لا يتعلّم هذا الموضوع. إن كان في المنسوخ سطر لأحدهم فالعلامات بعده انزاحت: قارن آخر طالب، أو الصق مع عمود الأسماء.</p>}
           {result.magens.length > 0 && <><p className="eb-bg-warning">كلمة الحالة تمحو المجين المحفوظ عند الحفظ:</p><List items={result.magens} /></>}
         </div>
       )}

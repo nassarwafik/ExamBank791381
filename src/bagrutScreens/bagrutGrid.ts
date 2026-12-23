@@ -71,6 +71,8 @@ export type PasteResult = {
   unchanged: number;
   /** Stored or typed magens that a pasted status word will erase. */
   magens: string[];
+  /** By position, several rows, while students who do not learn the subject are not on the screen: nothing shows a grade of one of them in the file. */
+  partial: boolean;
   /** What the teacher checks at a glance: the first student and the last, and the first value under each questionnaire. */
   first: string; last: string; sample: { name: string; student: string; value: string }[];
 };
@@ -78,7 +80,7 @@ export type PasteResult = {
 export function applyPaste(c: CompiledRules, text: string, at: PasteTarget, drafts: Drafts): PasteResult {
   const block = text.length > PASTE_MAX_CHARS ? [] : parseBlock(text);
   const byName = hasNames(block);
-  const out: PasteResult = { drafts: null, problems: [], skipped: [], byName, cells: 0, students: 0, replaced: 0, unchanged: 0, magens: [], first: "", last: "", sample: [] };
+  const out: PasteResult = { drafts: null, problems: [], skipped: [], byName, cells: 0, students: 0, replaced: 0, unchanged: 0, magens: [], partial: !byName && at.partial && block.length > 1, first: "", last: "", sample: [] };
   if (text.length > PASTE_MAX_CHARS) { out.problems.push("المنسوخ أكبر من جدول صف واحد"); return out; }
   if (!block.length) { out.problems.push("لا قيمة في المنسوخ"); return out; }
 
@@ -99,6 +101,7 @@ export function applyPaste(c: CompiledRules, text: string, at: PasteTarget, draf
   // Which student each row is.
   const rowOf: (BagrutStudent | null)[] = [];
   let headed = false;
+  const headings = (col: EntryColumn | undefined, j: number): string[] => { const q = col && col.kind === "questionnaire" ? c.questionnaire.get(col.key) : null; return col && q ? [name(col), at.heads[j], q.key, ...q.codes].map(foldName) : []; };
   if (byName) {
     const times = new Map<string, number>();
     for (const r of block) if (r[0]) times.set(foldName(r[0]), (times.get(foldName(r[0])) || 0) + 1);
@@ -106,14 +109,18 @@ export function applyPaste(c: CompiledRules, text: string, at: PasteTarget, draf
       // A row above the students that is none of theirs and holds words is the headings: each must be the column it stands over.
       if (!rowOf.some(Boolean) && !at.students.some(s => foldName(s.displayName) === foldName(r[0])) && values[i].some(x => x && parseCell(x).kind === "invalid")) {
         for (const [j, x] of values[i].entries()) {
-          const col = columns[at.column + j], q = col.kind === "questionnaire" ? c.questionnaire.get(col.key) : null;
-          const known = q ? [name(col), at.heads[at.column + j], q.key, ...q.codes] : [];
+          const col = columns[at.column + j], known = headings(col, at.column + j);
           const over = values.some((v, k) => k !== i && v[j]);
-          if (x ? !known.some(k => foldName(k) === foldName(x)) : over && width > 1) out.problems.push("السطر " + (i + 1) + ": عنوان العمود «" + (x.slice(0, 40) || "فارغ") + "» لا يطابق «" + name(col) + "»");
+          if (x ? !known.includes(foldName(x)) : over && width > 1) out.problems.push("السطر " + (i + 1) + ": عنوان العمود «" + (x.slice(0, 40) || "فارغ") + "» لا يطابق «" + name(col) + "»");
         }
         headed = true;
         rowOf.push(null);
         continue;
+      }
+      // Headings again under the students: a second table, whose columns may stand in another order.
+      if (values[i].some((x, j) => x && columns.some((col, k) => k !== at.column + j && headings(col, k).includes(foldName(x))) && !headings(columns[at.column + j], at.column + j).includes(foldName(x)))) {
+        out.problems.push("السطر " + (i + 1) + ": عناوين جدول ثانٍ بترتيب آخر. الصق كل جدول وحده");
+        return out;
       }
       const same = r[0] ? at.students.filter(s => foldName(s.displayName) === foldName(r[0])) : [];
       const why = !r[0] ? (values[i].some(Boolean) ? "السطر " + (i + 1) + ": علامات بلا اسم" : "")

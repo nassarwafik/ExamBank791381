@@ -97,7 +97,8 @@ describe("BGR48 a paste by position", () => {
   it("while students who do not learn the subject are not shown, a column with gaps is not followed; one without is", () => {
     const omar = student("o", "عمر تجريبي"), shown = { rows: [A, D, omar], students: [...CLASS, omar], partial: true };
     expect(applyPaste(C, "80\n\n70\n\n", at(shown), {})).toMatchObject({ drafts: null, problems: [expect.stringContaining("أسطر فارغة")] });
-    expect(applyPaste(C, "80\n70\n60\n", at(shown), {}).cells).toBe(3);
+    expect(applyPaste(C, "80\n70\n60\n", at(shown), {})).toMatchObject({ cells: 3, partial: true });
+    expect(applyPaste(C, "80\n", at(shown), {}).partial).toBe(false);
     expect(applyPaste(C, "أحمد تجريبي\t80\n\t\nعمر تجريبي\t70", at(shown), {}).drafts).toEqual({ [k("a", "history.ext1")]: "80", [k("o", "history.ext1")]: "70" });
   });
   it("the report names every column filled, whoever its first value is; an invalid magen typed before is named for what it is", () => {
@@ -134,6 +135,10 @@ describe("BGR48 a paste by the students' names", () => {
     expect(go("الاسم\tالمجموع\tبديل").drafts).toBeNull();
     // a line under the students (an average) is no heading: it is left out
     expect(applyPaste(C, "أحمد تجريبي\t90\nالمعدل\t85.5", at(), {})).toMatchObject({ cells: 1, skipped: [expect.stringContaining("المعدل")] });
+    // a second table under the first, its columns in another order: refused; in the same order: read on
+    const two = (heads: string) => applyPaste(C, "الاسم\tخارجي 1\tخارجي 2\nأحمد تجريبي\t90\t50\nالاسم\t" + heads + "\nدينا تجريبي\t70\t60", at(), {});
+    expect(two("خارجي 2\tخارجي 1")).toMatchObject({ drafts: null, problems: [expect.stringContaining("جدول ثانٍ")] });
+    expect(two("خارجي 1\tخارجي 2").cells).toBe(4);
   });
   it("a name of two students, or a name written twice, gets nothing", () => {
     const twin = student("a2", "أحمد تجريبي");
