@@ -1,4 +1,4 @@
-import { Fragment, useMemo, useState, type ChangeEvent, type Dispatch, type KeyboardEvent, type SetStateAction } from "react";
+import { Fragment, useMemo, useRef, useState, type ChangeEvent, type ClipboardEvent, type Dispatch, type KeyboardEvent, type SetStateAction } from "react";
 import { errorText } from "../userFacingErrors";
 import StatusBadge from "../ui/StatusBadge";
 import type { CompiledRules, StudentGrades } from "../bagrut/engine";
@@ -6,6 +6,8 @@ import { bagrutApi, type BagrutHomeroom, type BagrutScopeRef, type SaveItem, typ
 import { CERTIFICATE_LABEL, CERTIFICATE_TONE, questionnaireCode, questionnaireName, requiredText, subjectCode, subjectName } from "./bagrutText";
 import BagrutClassSubjects from "./BagrutClassSubjects";
 import { GRADES_JSON_MAX_BYTES, applyGradesJson, gradesTemplate, issueText, parseGradesJson, type GradesApplied } from "./bagrutJsonGrades";
+import BagrutPasteReport from "./BagrutPasteReport";
+import { NO_STEPS, applyPaste, arrowLeaves, changedKey, isBlock, missingCells, redoStep, sortStudents, stepTo, undoStep, type PasteResult, type SortBy, type Steps } from "./bagrutGrid";
 import { draftKey, entryCell, partName, entryTakes, sheetColumns, studentDraft, studentTakes, subjectCell, subjectsInUse, weightText, type Drafts, type EntryColumn } from "./bagrutView";
 
 /**
@@ -43,6 +45,10 @@ import { draftKey, entryCell, partName, entryTakes, sheetColumns, studentDraft, 
  * only FILLS the sheet's unsaved cells, as typing them would (bagrutJsonGrades.ts); the teacher sees them and saves them with the same
  * save bar. What the file holds that cannot be applied is listed, never guessed. «تنزيل قالب JSON» gives the class as a file to fill.
  *
+ * BGR48 — the table used like a sheet (owner request 2026-12-23, design record §60; the rules are in bagrutGrid.ts): a block copied from
+ * Excel is pasted into the unsaved cells, whole or not at all; the arrows move between the cells; undo and redo of what is not saved
+ * yet; the order of the students; and «الناقص فقط» — which never hides a student with something unsaved or refused.
+ *
  * A questionnaire that holds several attempts is not edited here: the cell says so and opens the student's card. An emptied cell
  * changes nothing (a grade is removed in the card, by the coordinator). Nothing here writes a zero for a missing grade.
  */
@@ -75,6 +81,12 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
   const [only, setOnly] = useState<string | null>(null);
   // BGR18: what the last JSON file put in the sheet, and what it could not
   const [fromJson, setFromJson] = useState<(GradesApplied & { file: string }) | null>(null);
+  // BGR48: what the last paste did; the steps of undo; the order of the students; only those with something missing
+  const [pasted, setPasted] = useState<PasteResult | null>(null);
+  const [steps, setSteps] = useState<Steps>(NO_STEPS);
+  const typing = useRef<string | null>(null);   // the cell being typed in: its letters are one step
+  const [sort, setSort] = useState<SortBy>("list");
+  const [missingOnly, setMissingOnly] = useState(false);
   const room = homerooms.find(h => h.classId === classId) || homerooms[0] || null;
   const students = useMemo(() => (room ? room.students : []), [room]);
   const subjects = useMemo(() => (compiled ? subjectsInUse(compiled, students) : []), [compiled, students]);
@@ -94,16 +106,61 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
   function type(key: string, text: string) {
     const next = { ...drafts };
     if (text === "") delete next[key]; else next[key] = text;
+    setSteps(stepTo(steps, drafts, next, typing.current === key && steps.at === drafts));
+    typing.current = key;
     onDrafts(next);
     setNotice("");
   }
-  // Enter: the same cell of the next student who has it (a student who does not learn the subject is skipped); Shift+Enter: back up.
-  function onKey(e: KeyboardEvent<HTMLInputElement>) {
-    if (e.key !== "Enter") return;
+  /** A change of many cells at once (a paste, a file, «تجاهل غير المحفوظ»): one step. */
+  function replaceDrafts(next: Drafts) {
+    if (changedKey(drafts, next) === null) return;
+    typing.current = null;
+    setSteps(stepTo(steps, drafts, next));
+    onDrafts(next);
+  }
+  function travel(to: Steps | null, focus: boolean) {
+    if (busy || !to || !to.at) return;
+    const key = changedKey(drafts, to.at);
+    typing.current = null;
+    setSteps(to); onDrafts(to.at);
+    setNotice(""); setFromJson(null); setPasted(null);   // what they say is in the table may not be there any more
+    if (focus && key) Array.from(document.querySelectorAll<HTMLInputElement>("input.eb-bg-input[data-cell]")).find(i => i.dataset.cell === key)?.focus();
+  }
+  // Ctrl+Z / Ctrl+Y / Ctrl+Shift+Z anywhere in the table. The letter's KEY when the keyboard writes Arabic or Hebrew.
+  function onUndoKey(e: KeyboardEvent<HTMLDivElement>) {
+    if (!(e.ctrlKey || e.metaKey) || e.altKey || !(entry || onSheet)) return;
+    const letter = /^[a-z]$/i.test(e.key) ? e.key.toLowerCase() : e.code === "KeyZ" ? "z" : e.code === "KeyY" ? "y" : "";
+    if (letter !== "z" && letter !== "y") return;
     e.preventDefault();
-    const { col } = e.currentTarget.dataset;
+    travel(letter === "y" || e.shiftKey ? redoStep(steps, drafts) : undoStep(steps, drafts), true);
+  }
+  // A block of cells (Excel) goes to the table; one value without a line break is the browser's own paste into the cell.
+  function onPaste(e: ClipboardEvent<HTMLInputElement>, studentId: string, subjectId: string, column: number, field: "exam" | "magen") {
+    const text = e.clipboardData.getData("text/plain");
+    if (!compiled || busy || !isBlock(text)) return;
+    e.preventDefault();
+    const result = applyPaste(compiled, text, { subjectId, rows: visible, studentId, column, field, students, open: s => (entry && everyone) || entryTakes(compiled, s.record, subjectId) }, drafts);
+    setError(""); setNotice(""); setFromJson(null); setPasted(result);
+    if (result.drafts) replaceDrafts(result.drafts);
+  }
+  // Enter: the same cell of the next student who has it (a student who does not learn the subject is skipped); Shift+Enter: back up.
+  // BGR48: ↓ and ↑ are the same two; ← and → go along the student's row.
+  function onKey(e: KeyboardEvent<HTMLInputElement>) {
+    if (e.nativeEvent.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+    const input = e.currentTarget, { col } = input.dataset;
+    if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && !e.shiftKey) {
+      // the page is right to left: the next cell of the row is on the left. A grade cell goes to grade cells, a magen to magens.
+      if (!arrowLeaves(e.key, input.value, input.selectionStart, input.selectionEnd)) return;
+      const row = Array.from(input.closest("tr")?.querySelectorAll<HTMLInputElement>("input.eb-bg-input[data-col]") || []).filter(i => (i.dataset.col || "").slice(-2) === (col || "").slice(-2));
+      const beside = row[row.indexOf(input) + (e.key === "ArrowLeft" ? 1 : -1)];
+      if (beside) { e.preventDefault(); beside.focus(); beside.select(); }
+      return;
+    }
+    const arrow = (e.key === "ArrowUp" || e.key === "ArrowDown") && !e.shiftKey;
+    if (e.key !== "Enter" && !arrow) return;
+    e.preventDefault();
     const same = Array.from(document.querySelectorAll<HTMLInputElement>("input.eb-bg-input[data-col]")).filter(i => i.dataset.col === col);
-    const next = same[same.indexOf(e.currentTarget) + (e.shiftKey ? -1 : 1)];
+    const next = same[same.indexOf(input) + (e.shiftKey || e.key === "ArrowUp" ? -1 : 1)];
     if (next) { next.focus(); next.select(); }
   }
 
@@ -112,14 +169,14 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
     const chosen = event.target.files && event.target.files[0];
     event.target.value = "";
     if (!chosen || !compiled || busy) return;
-    setError(""); setNotice(""); setFromJson(null);
+    setError(""); setNotice(""); setFromJson(null); setPasted(null);
     if (chosen.size > GRADES_JSON_MAX_BYTES) { setError("الملف أكبر من الحد المسموح (1 ميغابايت)."); return; }
     let text = "";
     try { text = await chosen.text(); } catch { setError("تعذّرت قراءة الملف."); return; }
     const parsed = parseGradesJson(text);
     if (!parsed.ok) { setError(parsed.error); return; }
     const applied = applyGradesJson(compiled, students, parsed.students, drafts);
-    onDrafts(applied.drafts);
+    replaceDrafts(applied.drafts);
     setFromJson({ ...applied, file: chosen.name });
   }
   function downloadTemplate() {
@@ -147,10 +204,10 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
     // A saved student's cells leave the draft; a refused student's stay, with the reason beside her name.
     const saved = new Set(results.filter(r => r.ok).map(r => r.studentId));
     // Only what THIS save sent leaves: a cell typed since (the table was left and opened again meanwhile) stays.
-    onDrafts(now => Object.fromEntries(Object.entries(now).filter(([key, text]) => !(saved.has(key.split("|")[0]) && drafts[key] === text))));
+    if (saved.size) onDrafts(now => Object.fromEntries(Object.entries(now).filter(([key, text]) => !(saved.has(key.split("|")[0]) && drafts[key] === text))));
     setRefused(Object.fromEntries(results.filter(r => !r.ok).map(r => [r.studentId, REFUSAL[r.code || ""] || "تعذّر الحفظ"])));
     if (saved.size) setNotice("حُفظت علامات " + saved.size + (saved.size === 1 ? " طالب." : " طلاب."));
-    if (saved.size) setFromJson(null);   // BGR18: what the file put in the sheet is saved (or refused, beside the student)
+    if (saved.size) { setFromJson(null); setPasted(null); }   // BGR18: what the file put in the sheet is saved (or refused, beside the student)
     setBusy(false);
   }
 
@@ -158,6 +215,16 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
   const columns = compiled && entry ? sheetColumns(compiled, view) : [];
   // A subject's entry: the students who learn it, have a grade in it, or have no subject chosen yet; «كل طلاب الصف» shows all.
   const rows = compiled && entry && !everyone ? students.filter(s => entryTakes(compiled, s.record, view)) : students;
+  const onSheet = compiled !== null && sheet && view === "overview" && students.length > 0;
+  // BGR15: the subjects the sheet shows — one when a subject button is pressed (and still a subject of the class), else all.
+  const shown = only !== null && subjects.includes(only) ? [only] : subjects;
+  // BGR48: the rows on screen. An order that has no meaning here (finals of several subjects) is the class's own.
+  const inView = entry ? [view] : onSheet ? shown : [];
+  const sortNow: SortBy = (sort === "low" || sort === "high") && inView.length !== 1 ? "list" : sort === "missing" && !inView.length ? "list" : sort;
+  const lacking = compiled && inView.length ? rows.filter(s => missingCells(compiled, s, inView) > 0) : [];
+  const kept = new Set([...lacking.map(s => s.userId), ...pending.map(x => x.student.userId), ...Object.keys(refused)]);
+  const visible = sortStudents(compiled, missingOnly && inView.length ? rows.filter(s => kept.has(s.userId)) : rows, sortNow, inView);
+  const undo = undoStep(steps, drafts), redo = redoStep(steps, drafts);
   const codeOf = (code: string) => (code ? <span className="eb-bg-code" dir="ltr">{code}</span> : null);
   const columnKey = (col: EntryColumn) => (col.via ? col.via + ">" : "") + (col.kind === "questionnaire" ? col.key : "s:" + col.subjectId);
   /**
@@ -185,7 +252,8 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
     );
   };
   /** One component of one student: the cells typed into (exam, and magen where the rule has one), or what stands there. */
-  const componentCell = (c: CompiledRules, s: (typeof students)[number], col: EntryColumn, dataCol: string) => {
+  const componentCell = (c: CompiledRules, s: (typeof students)[number], col: EntryColumn, subjectId: string, column: number) => {
+    const dataCol = subjectId + ":" + columnKey(col);
     if (col.kind === "subject") { const source = subjectCell(c, s.record.grades as StudentGrades, col.subjectId); return <td key={columnKey(col)} className={"eb-bg-cell is-" + source.tone}>{source.text}</td>; }
     const cell = entryCell(c, s.record, col.key);
     const name = questionnaireName(c, col.key);
@@ -195,10 +263,10 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
     return (
       <td key={columnKey(col)} className={"eb-bg-cell is-edit" + (typed || typedMagen ? " is-dirty" : "") + (invalid.has(examKey) || invalid.has(magenKey) ? " is-invalid" : "")}>
         <input type="text" className="eb-bg-input" dir="auto" inputMode="text" autoComplete="off" aria-label={"علامة " + s.displayName + " في «" + name + "»"} aria-invalid={invalid.has(examKey) || undefined}
-          data-col={dataCol + ":e"} value={typed ? drafts[examKey] : cell.shown} disabled={busy} onChange={e => type(examKey, e.target.value === cell.shown ? "" : e.target.value)} onKeyDown={onKey} />
+          data-col={dataCol + ":e"} data-cell={examKey} onFocus={() => { typing.current = null; }} onPaste={e => onPaste(e, s.userId, subjectId, column, "exam")} value={typed ? drafts[examKey] : cell.shown} disabled={busy} onChange={e => type(examKey, e.target.value === cell.shown ? "" : e.target.value)} onKeyDown={onKey} />
         {col.hasMagen && (magen || invalid.has(magenKey)) ? (
           <input type="text" className="eb-bg-input is-magen" dir="auto" inputMode="numeric" autoComplete="off" placeholder="مجين" aria-label={"مجين " + s.displayName + " في «" + name + "»"} aria-invalid={invalid.has(magenKey) || undefined}
-            data-col={dataCol + ":m"} value={typedMagen ? drafts[magenKey] : cell.magenShown} disabled={busy} onChange={e => type(magenKey, e.target.value === cell.magenShown ? "" : e.target.value)} onKeyDown={onKey} />
+            data-col={dataCol + ":m"} data-cell={magenKey} onFocus={() => { typing.current = null; }} onPaste={e => onPaste(e, s.userId, subjectId, column, "magen")} value={typedMagen ? drafts[magenKey] : cell.magenShown} disabled={busy} onChange={e => type(magenKey, e.target.value === cell.magenShown ? "" : e.target.value)} onKeyDown={onKey} />
         ) : col.hasMagen && (typedMagen ? drafts[magenKey] : cell.magenShown) ? (
           // hidden, never dropped: a stored or typed magen stays in the grade and says so
           <span className="eb-bg-cell-note">مجين {typedMagen ? drafts[magenKey] : cell.magenShown}</span>
@@ -220,16 +288,13 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
       {refused[s.userId] && <span className="eb-bg-cell-note is-error" role="alert">لم يُحفظ: {refused[s.userId]}</span>}
     </th>
   );
-  const onSheet = compiled !== null && sheet && view === "overview" && students.length > 0;
-  // BGR15: the subjects the sheet shows — one when a subject button is pressed (and still a subject of the class), else all.
-  const shown = only !== null && subjects.includes(only) ? [only] : subjects;
   const magenInView = compiled !== null && (entry ? columns : onSheet ? shown.flatMap(id => sheetColumns(compiled, id)) : []).some(col => col.kind === "questionnaire" && col.hasMagen);
   return (
-    <div className="eb-bg-table-wrap">
+    <div className="eb-bg-table-wrap" onKeyDown={onUndoKey}>
       <div className="eb-bg-tools">
         {homerooms.length > 1 && (
           <label className="eb-bg-field is-inline"><span>الصف</span>
-            <select value={room.classId} onChange={e => setClassId(e.target.value)}>{homerooms.map(h => <option key={h.classId} value={h.classId}>{h.name} ({h.students.length})</option>)}</select>
+            <select value={room.classId} onChange={e => { setClassId(e.target.value); setSteps(NO_STEPS); setPasted(null); }}>{homerooms.map(h => <option key={h.classId} value={h.classId}>{h.name} ({h.students.length})</option>)}</select>
           </label>
         )}
         <label className="eb-bg-field is-inline"><span>العرض</span>
@@ -243,7 +308,7 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
           <button type="button" className={"eb-button" + (sheet ? "" : " is-primary")} aria-pressed={sheet} onClick={() => setSheet(!sheet)}>{sheet ? "عرض النهائيات فقط" : "إدخال العلامات في الجدول"}</button>
         )}
         {magenInView && (
-          <label className="eb-bg-field is-inline"><input type="checkbox" checked={magen} onChange={e => setMagen(e.target.checked)} /> <span>إظهار خانات المجين</span></label>
+          <label className="eb-bg-check"><input type="checkbox" checked={magen} onChange={e => setMagen(e.target.checked)} /> <span>إظهار خانات المجين</span></label>
         )}
         {compiled && (entry || onSheet) && (
           <>
@@ -253,8 +318,28 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
             <button type="button" className="eb-button" onClick={downloadTemplate}>تنزيل قالب JSON</button>
           </>
         )}
+        {students.length > 1 && view !== CLASS_SUBJECTS && (
+          <label className="eb-bg-field is-inline"><span>الترتيب</span>
+            <select value={sortNow} onChange={e => setSort(e.target.value as SortBy)}>
+              <option value="list">كما في القائمة</option>
+              <option value="name">بالاسم</option>
+              {compiled && <option value="status">بحالة الشهادة</option>}
+              {inView.length > 0 && <option value="missing">الأكثر نقصًا أولًا</option>}
+              {inView.length === 1 && <><option value="low">النهائي: الأدنى أولًا</option><option value="high">النهائي: الأعلى أولًا</option></>}
+            </select>
+          </label>
+        )}
+        {inView.length > 0 && (
+          <label className="eb-bg-check"><input type="checkbox" checked={missingOnly} onChange={e => setMissingOnly(e.target.checked)} /> <span>الناقص فقط ({lacking.length})</span></label>
+        )}
+        {inView.length > 0 && (
+          <div className="eb-bg-steps" role="group" aria-label="التراجع عمّا لم يُحفظ">
+            <button type="button" className="eb-button" disabled={busy || !undo} title="Ctrl+Z" onClick={() => travel(undo, false)}>تراجع</button>
+            <button type="button" className="eb-button" disabled={busy || !redo} title="Ctrl+Y" onClick={() => travel(redo, false)}>إعادة</button>
+          </div>
+        )}
         {entry && (
-          <label className="eb-bg-field is-inline"><input type="checkbox" checked={everyone} onChange={e => setEveryone(e.target.checked)} /> <span>كل طلاب الصف{!everyone && rows.length < students.length ? " (" + (students.length - rows.length) + " لا يتعلّمون هذا الموضوع)" : ""}</span></label>
+          <label className="eb-bg-check"><input type="checkbox" checked={everyone} onChange={e => setEveryone(e.target.checked)} /> <span>كل طلاب الصف{!everyone && rows.length < students.length ? " (" + (students.length - rows.length) + " لا يتعلّمون هذا الموضوع)" : ""}</span></label>
         )}
       </div>
       {!compiled && <p className="eb-bg-warning" role="status">لم تُفعَّل قواعد لهذه الطبقة بعد، فلا تُحسب نتائج ولا تُدخَل علامات. يفعّلها مركّز الطبقة من «القواعد والمواعيد».</p>}
@@ -263,7 +348,7 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
         <div className="eb-bg-savebar" role="region" aria-label="حفظ العلامات">
           <p>{invalid.size ? invalid.size + " خانة غير صالحة: تُقبل علامة صحيحة من 0 إلى 100 أو كلمة حالة." : cells ? cells + " خانة غير محفوظة لـ" + changed.length + (changed.length === 1 ? " طالب." : " طلاب.") : "ما كتبته يطابق المحفوظ."}</p>
           <button type="button" className="eb-button is-primary" disabled={busy || !cells || invalid.size > 0} onClick={() => void save()}>حفظ العلامات ({cells})</button>
-          <button type="button" className="eb-button" disabled={busy} onClick={() => { onDrafts({}); setRefused({}); }}>تجاهل غير المحفوظ</button>
+          <button type="button" className="eb-button" disabled={busy} onClick={() => { replaceDrafts({}); setRefused({}); setPasted(null); setFromJson(null); }}>تجاهل غير المحفوظ</button>
         </div>
       )}
       {notice && <p className="eb-bg-done" role="status">{notice}</p>}
@@ -289,7 +374,9 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
           </div>
         );
       })()}
+      {pasted && <BagrutPasteReport result={pasted} onHide={() => setPasted(null)} />}
       {error && <p className="eb-bg-error" role="alert">{error}</p>}
+      {missingOnly && inView.length > 0 && visible.length === 0 && <p className="eb-bg-done" role="status">لا علامة ناقصة: كل الخانات المعروضة مكتملة.</p>}
 
       {compiled && view === CLASS_SUBJECTS ? (
         <BagrutClassSubjects token={token} scopeRef={scopeRef} compiled={compiled} room={room} busy={busy} onBusy={setBusy} onSaved={onSaved} />
@@ -319,7 +406,7 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
               </tr>
             </thead>
             <tbody>
-              {students.map(s => (
+              {visible.map(s => (
                 <tr key={s.userId}>
                   {studentHead(s)}
                   {shown.map(id => {
@@ -327,7 +414,7 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
                     if (!entryTakes(compiled, s.record, id)) return <td key={id} colSpan={columns.length + 1} className="eb-bg-cell is-none" aria-label={"لا يتعلّم «" + subjectName(compiled, id) + "»"} />;
                     return (
                       <Fragment key={id}>
-                        {columns.map(col => componentCell(compiled, s, col, id + ":" + columnKey(col)))}
+                        {columns.map((col, i) => componentCell(compiled, s, col, id, i))}
                         {finalCell(compiled, s, id).td}
                       </Fragment>
                     );
@@ -348,7 +435,7 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
               {compiled && subjects.map(id => <th key={id} scope="col"><bdi>{subjectName(compiled, id)}</bdi>{codeOf(subjectCode(compiled, id))}</th>)}
             </tr></thead>
             <tbody>
-              {students.map(s => (
+              {visible.map(s => (
                 <tr key={s.userId}>
                   <th scope="row" className="eb-bg-sticky"><button type="button" className="eb-bg-student" onClick={() => onOpenStudent(s.userId)}><bdi>{s.displayName}</bdi></button></th>
                   <td>{s.results ? <StatusBadge tone={CERTIFICATE_TONE[s.results.certificate.status]}>{CERTIFICATE_LABEL[s.results.certificate.status]}</StatusBadge> : "—"}</td>
@@ -373,12 +460,12 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
               <th scope="col">المطلوب</th>
             </tr></thead>
             <tbody>
-              {rows.map(s => {
+              {visible.map(s => {
                 const { saved, after } = finalCell(compiled, s, view);
                 return (
                   <tr key={s.userId}>
                     {studentHead(s)}
-                    {columns.map(col => componentCell(compiled, s, col, view + ":" + columnKey(col)))}
+                    {columns.map((col, i) => componentCell(compiled, s, col, view, i))}
                     <td className={"eb-bg-cell is-final is-" + saved.tone}>{saved.text}{after && after.text !== saved.text ? <span className="eb-bg-cell-note">بعد الحفظ: {after.text}</span> : null}</td>
                     <td className="eb-bg-cell is-required">{requiredText((after || saved).required)}</td>
                   </tr>
@@ -388,7 +475,7 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
           </table>
         </div>
       )}
-      {(entry || onSheet) && <p className="eb-bg-hint">اكتب العلامة (0–100) أو كلمة الحالة: <bdi>חסם</bdi> / محجوب، <bdi>חשד</bdi> / اشتباه، غائب، معفى. مفتاح Enter ينتقل إلى الطالب التالي (Shift+Enter إلى السابق)، ومفتاح Tab إلى الخانة التالية للطالب نفسه. مرّر المؤشر على رأس العمود لترى اسم الاستمارة ورقمها ووزنها. الخانة الفارغة لا تُحسب صفرًا، والمحفوظ يُرسَل بزر «حفظ العلامات» مرة واحدة لكل الصف.</p>}
+      {(entry || onSheet) && <p className="eb-bg-hint">اكتب العلامة (0–100) أو كلمة الحالة: <bdi>חסם</bdi> / محجوب، <bdi>חשד</bdi> / اشتباه، غائب، معفى. مفتاح Enter ينتقل إلى الطالب التالي (Shift+Enter إلى السابق)، ومفتاح Tab إلى الخانة التالية للطالب نفسه، والأسهم بين الخانات. للصق من إكسل: انسخ خانات موضوع واحد (ويجوز معها عمود الأسماء أولًا) والصقها في أول خانة. Ctrl+Z يتراجع عمّا لم يُحفظ. مرّر المؤشر على رأس العمود لترى اسم الاستمارة ورقمها ووزنها. الخانة الفارغة لا تُحسب صفرًا، والمحفوظ يُرسَل بزر «حفظ العلامات» مرة واحدة لكل الصف.</p>}
     </div>
   );
 }

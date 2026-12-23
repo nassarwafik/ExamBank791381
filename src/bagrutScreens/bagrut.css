@@ -251,3 +251,10 @@
 .eb-bg-build-class{ display:grid; grid-template-columns:minmax(0,1fr); gap:var(--eb-space-3); margin-block:var(--eb-space-2) var(--eb-space-4); padding:var(--eb-space-3); border:1px solid var(--eb-line); border-radius:var(--eb-r); }
 .eb-bg-build-class > .eb-bg-subhead{ margin-block-start:var(--eb-space-2); }
 .eb-bg-secret{ display:block; overflow-wrap:anywhere; user-select:all; }
+
+/* BGR48 — the grade table used like a sheet: undo beside redo, and a cell the arrows reach is never under the fixed head or names */
+.eb-bg-steps{ display:flex; gap:var(--eb-space-1); }
+.eb-bg-json > .eb-button{ align-self:flex-start; }
+.eb-bg-scroll.is-sheet{ scroll-padding-block-start:7em; }
+@media (min-width: 641px){ .eb-bg-scroll:has(.is-entry){ scroll-padding-inline-start:14em; } }
+.eb-bg-table.is-entry .eb-bg-input{ scroll-margin-block:5em 7em; }   /* nor under the save bar, nor the phone's bottom bar */
