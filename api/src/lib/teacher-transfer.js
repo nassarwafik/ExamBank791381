@@ -185,9 +185,7 @@ async function transferStudent(container, { userId, fromClassId, toClassId, from
   });
 
   // QA2-8 pattern: an attempt started in the old class between the check and the write is seen now → the move is withdrawn
-  const after = await pendingOf(container, fromClassId, userId, deps);
-  if (after > 0) {
-    await mut(container, blob, cur => {
+  const withdraw = () => mut(container, blob, cur => {
       const history = Array.isArray(cur && cur.transferHistory) ? cur.transferHistory : [];
       const last = history[history.length - 1];
       if (!cur || !last || last.at !== at || String(cur.classId || "") !== toClassId) return cur;   // changed since: leave it
@@ -197,6 +195,11 @@ async function transferStudent(container, { userId, fromClassId, toClassId, from
       if (previous.sharedClasses !== undefined) next.sharedClasses = previous.sharedClasses; else delete next.sharedClasses;
       return next;
     });
+  let after;
+  // The check that cannot run is not a check passed: the move is withdrawn then too.
+  try { after = await pendingOf(container, fromClassId, userId, deps); } catch (e) { await withdraw().catch(x => deps.obs?.logError?.("transfer.withdraw.error", x)); throw e; }
+  if (after > 0) {
+    await withdraw();
     throw new TransferRefusal(409, "PENDING_GRADING", pendingGradingMessage ? pendingGradingMessage("move", after) : "لدى الطالب عمل بانتظار التصحيح.");
   }
 
@@ -208,7 +211,9 @@ async function transferStudent(container, { userId, fromClassId, toClassId, from
 
   const transferId = "tr-" + nowMs.toString(36) + "-" + crypto.randomBytes(6).toString("hex");
   const ledger = { schemaVersion: 1, transferId, kind: "student", userId, fromClassId, toClassId, from, to, at, by: actor, ...(note ? { reason: note } : {}), rosterSynced: roster.removed && roster.added, readMarker, complete: true };
-  await (deps.uploadJsonConditional || storage.uploadJsonConditional)(container, LEDGER_PREFIX + transferId + ".json", ledger, null);
+  try {
+    await (deps.uploadJsonConditional || storage.uploadJsonConditional)(container, LEDGER_PREFIX + transferId + ".json", ledger, null);
+  } catch (e) { throw Object.assign(new Error("transfer record not written", { cause: e }), { onlyLedgerFailed: true }); }   // moved, checked, rosters done
   return { ledger };
 }
 

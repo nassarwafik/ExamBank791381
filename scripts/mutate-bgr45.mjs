@@ -9,6 +9,7 @@ import { isMain, runCampaign } from "./lib/bagrut-mutation-runner.mjs";
 
 const TESTS = ["api/tests/bagrut-build-bgr45.test.js", "src/bagrutScreens/bagrut.build.bgr45.test.tsx"];
 const ROUTE = "api/src/functions/bagrut-build.js", COHORTS = "api/src/lib/bagrut/cohorts.js", OWNER = "api/src/functions/owner-bagrut.js";
+const TRANSFER = "api/src/lib/teacher-transfer.js";
 const STUDENTS = "api/src/functions/manage-students.js", MISSING = "src/bagrutScreens/BagrutBuildMissing.tsx";
 const PAGE = "src/bagrutScreens/BagrutPage.tsx", BUILD = "src/bagrutScreens/BagrutBuild.tsx", LAYER = "src/bagrutScreens/BagrutLayerImport.tsx";
 const one = (id, what, file, find, replace) => ({ id: "BGR45-M" + id, what, edits: [{ file, find, replace }] });
@@ -41,18 +42,31 @@ export const MUTANTS = [
   one(25, "the browser's Back drops what is shown once", PAGE, "if (!secretsShown.current) { go(); return; }", "go(); return;"),
   one(26, "a changed class form keeps its key", BUILD, "if (classKey.current.form !== form) classKey", "if (!classKey.current.key) classKey"),
   one(27, "a number written in two classes is created in both", LAYER, "(classesOf.get(r.identityNumber)?.size || 0) > 1", "false"),
-  one(28, "a link for a teacher who leads a layer", ROUTE, "!canReinvite(account) || (await listCohorts(container)).some(leads)", "!canReinvite(account)"),
+  one(28, "a link for a teacher who leads a layer", ROUTE, "has(c.coordinators) || has(principalsOf(c)) || (c.cohortId", "(c.cohortId"),
   one(29, "an import that cannot ask loses the passwords it made", STUDENTS, "stopped = await proceed().then(go => !go, e => { obs?.logError?.(\"student.import.stopped\", e); return true; });", "stopped = !(await proceed());"),
   one(30, "an unrecorded look-up withholds the students it created", ROUTE, "    if (told === answer || !answer.jsonBody.imported) return told;", "    return told;"),
   one(31, "a cancel refused at its last step leaves the class archived", ROUTE, "          if (archivedNow) await restore()", "          if (false) await restore()"),
   one(32, "a full account is told apart", ROUTE, "e.code === \"SHARED_LIMIT\" || e.code === \"STUDENT_ARCHIVED\" ? NOT_FROM_HERE : e.error", "e.error"),
   one(33, "a move writes old names back", ROUTE, "obs, moveOnly: true }", "obs }"),
-  one(34, "a move that happened is told as failed", ROUTE, "if (!last || String(now.classId) !== to.classId", "if (true || String(now.classId) !== to.classId"),
+  one(34, "a move that happened is told as failed", ROUTE, "if (!e || e.onlyLedgerFailed !== true) throw e;", "throw e;"),
   one(35, "a class taken out keeps the mark that brings it back", OWNER, "if (marked && marked.value && marked.value.bagrutBuild)", "if (false)"),
   one(36, "a refused creation takes the claim of its finished repeat", ROUTE, "            if (gone && pointed) await", "            if (pointed) await"),
   one(37, "a request cancelled meanwhile still brings its class in", OWNER, "late = Boolean(requestId) && !answers(c);", "late = false;"),
   one(38, "«عرض آخر التغييرات» drops what is shown once", PAGE, "onClick={() => void selectTab(\"changes\")}", "onClick={() => { setFresh(null); setTab(\"changes\"); }}"),
   one(39, "a student counted twice is not named", MISSING, "...twice.map(", "...[].map("),
+  one(41, "a link for an account that opens more than this layer", ROUTE, "if (!canReinvite(account) || await opensMore()) return", "if (!canReinvite(account)) return"),
+  one(42, "what it opens is not looked at again before the write", ROUTE, "        if (await opensMore()) throw changed();\n", ""),
+  one(43, "a link for a teacher of another layer", ROUTE, "a.createdForCohort.cohortId === cohortId && a.createdForCohort", "a.createdForCohort"),
+  one(44, "a link for an account already used once", ROUTE, " && a.authVersion === 1\n", "\n"),
+  one(45, "a move whose checks did not finish is told as done", ROUTE, "if (!e || e.onlyLedgerFailed !== true) throw e;", ""),
+  one(46, "a move that could not be checked again stays", TRANSFER, "catch (e) { await withdraw().catch(x => deps.obs?.logError?.(\"transfer.withdraw.error\", x)); throw e; }", "catch (e) { throw e; }"),
+  one(47, "a cancelled approval takes a claim it did not write", OWNER, "const now = pointed ? await readCohort(container, cohortId) : null;", "const now = await readCohort(container, cohortId);"),
+  one(48, "a cancelled class keeps the mark that brings it back", ROUTE, "const { bagrutBuild: _built, ...rest } = c; return { ...rest, bagrutCancelled: { cohortId } };", "return { ...c, bagrutCancelled: { cohortId } };"),
+  one(49, "a finished move of one teacher is told as failed", ROUTE, "if (!now || !isStudentClassMember(now, to.classId)) throw e;", "throw e;"),
+  one(50, "a move does not look at the class he leaves again", ROUTE, "[classId, to.classId]);", "to.classId);"),
+  one(51, "a class taken back from here blocks its teacher's link", ROUTE, " && !cancelledHere(c));", ");"),
+  one(52, "a refused creation whose layer cannot be read is told as a failure", ROUTE, "const now = await readCohort(container, cohortId).catch(() => null);", "const now = await readCohort(container, cohortId);"),
+  one(53, "a student in an archived class is told to be removed by the coordinator", MISSING, "t.classes.every(c => rooms.some(r => r.classId === c.classId)) ?", "true ?"),
   one(40, "the finished classes of a stopped import are not shown", LAYER, "finished.current.size > before) onChanged();", "false) onChanged();")
 ];
 

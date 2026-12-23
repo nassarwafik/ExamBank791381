@@ -14,6 +14,7 @@ import { SecondFactorGate } from "./BagrutSecondFactor";
 import BagrutStudentCard from "./BagrutStudentCard";
 import BagrutSubjectSheet from "./BagrutSubjectSheet";
 import BagrutSummary from "./BagrutSummary";
+import type { StudentTwice } from "./BagrutBuildMissing";
 import type { Drafts } from "./bagrutView";
 import { clearBagrutRoute, readBagrutRoute, writeBagrutRoute, type BagrutRoute } from "./bagrutRoute";
 import { ONCE_SHOWN_LEAVE } from "./onceShown";
@@ -215,8 +216,8 @@ export default function BagrutPage({ token, onSecretsPending }: { token: string;
   // BGR45: the classes whose students take no subject yet («ما ينقص الطبقة»).
   const withoutSubjects = roster.homerooms.filter(h => h.students.length > 0 && h.students.every(s => s.record.plan.subjects.length === 0)).map(h => h.classId);
   // … and the students counted in two of its classes (an account that joined one, whose own class came in later).
-  const classesOf = new Map<string, { name: string; classes: string[] }>();
-  for (const h of roster.homerooms) for (const s of h.students) { const seen = classesOf.get(s.userId) || { name: s.displayName, classes: [] }; seen.classes.push(h.name); classesOf.set(s.userId, seen); }
+  const classesOf = new Map<string, StudentTwice>();
+  for (const h of roster.homerooms) for (const s of h.students) { const seen = classesOf.get(s.userId) || { name: s.displayName, classes: [] }; seen.classes.push({ classId: h.classId, name: h.name }); classesOf.set(s.userId, seen); }
   const twice = [...classesOf.values()].filter(x => x.classes.length > 1);
   const table = <BagrutClassTable token={token} scopeRef={scopeRef} compiled={compiled} homerooms={roster.homerooms} drafts={drafts} onDrafts={setDrafts} onSaved={reload} onOpenStudent={openStudent} />;
   const dashboard = <BagrutDashboard compiled={compiled} homerooms={roster.homerooms} onOpenStudent={openStudent} />;

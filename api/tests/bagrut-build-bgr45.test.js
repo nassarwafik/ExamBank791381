@@ -405,3 +405,104 @@ describe("BGR45 review of BGR45", () => {
     expect(p.mem.names(homeroomPointerName("cOut"))).toEqual([]);
   });
 });
+
+// The independent review of pull request 989: each of these failed on 576f4a04, except where a comment says it pins what already held.
+describe("BGR45 second review", () => {
+  const wrap = (kind, match, method, f) => {
+    const real = p.mem.container[kind].bind(p.mem.container);
+    p.mem.container[kind] = name => { const b = real(name); return match(name) ? Object.assign(Object.create(b), { [method]: (...a) => f(() => b[method](...a), name) }) : b; };
+    return () => { p.mem.container[kind] = real; };
+  };
+  const onWrite = (match, f) => wrap("getBlockBlobClient", match, "upload", f);
+  const down = () => { throw new Error("storage down"); };
+  const teacher = async () => (await call("create-teacher", { username: "second.review", displayName: "معلّم" })).jsonBody.teacher.accountId;
+  const other = extra => { const id = "bc_00000000000000ff"; p.mem.setJson(cohortDocName(id), { ...cohort(), cohortId: id, label: "طبقة أخرى", homerooms: [], coordinators: [], classRequests: [], ...extra }); };
+  const outside = ownerId => p.mem.setJson("platform/classes/cOut.json", { ...klass("cOut"), ownerId });
+
+  it("no link once the account opens a class or a subject of another place; this layer's own are the normal case", async () => {
+    const id = await teacher();
+    const again = (deps = {}) => call("reinvite-teacher", { accountId: id }, CARMEL, deps);
+    await newClass(id);
+    p.mem.setJson(cohortDocName(cohortId), { ...cohort(), subjectTeachers: [{ accountId: id, subjectIds: ["ict"], addedAt: "2026-12-01T00:00:00.000Z", addedBy: CARMEL }] });
+    expect((await again()).status).toBe(200);
+    const mistake = await newClass(id, "bgr45-key-0002-0003");
+    expect((await call("cancel-class", { classId: mistake })).status).toBe(200);
+    expect((await again()).status).toBe(200);   // a class taken back from here is nobody's reason to refuse
+    outside(id);
+    const said = events().length;
+    expect(out(await again())).toEqual([409, "REINVITE_REFUSED"]);
+    expect(events()).toHaveLength(said);   // refused before anything is recorded
+    outside(DANA);
+    other({ subjectTeachers: [{ accountId: id, subjectIds: ["ict"], addedAt: "2026-12-01T00:00:00.000Z", addedBy: "owner:x" }] });
+    expect(out(await again())).toEqual([409, "REINVITE_REFUSED"]);
+    other({ subjectTeachers: [] });
+    const account = JSON.stringify(p.mem.getJson(teacherAccountName(id)));
+    expect(out(await again({ recordOwnerAuditEvent: async (c, ev) => { if (ev.action === "bagrut.build.teacher-reinvited") outside(id); } }))).toEqual([409, "REINVITE_REFUSED"]);
+    expect(JSON.stringify(p.mem.getJson(teacherAccountName(id)))).toBe(account);
+  });
+  it("a teacher made in another layer, or an account used once, gets none (pins)", async () => {
+    const id = await teacher(), a = p.mem.getJson(teacherAccountName(id)), far = "bc_00000000000000ff";
+    for (const change of [{ createdForCohort: { ...a.createdForCohort, cohortId: far } }, { invitation: { ...a.invitation, issuedForCohort: far } }, { authVersion: 2 }]) {
+      p.mem.setJson(teacherAccountName(id), { ...a, ...change });
+      expect(out(await call("reinvite-teacher", { accountId: id }))).toEqual([409, "REINVITE_REFUSED"]);
+    }
+  });
+  it("a move that could not be checked again is withdrawn and told as not done", async () => {
+    const before = user("s101").classId;
+    let written = false;
+    onWrite(n => n === "platform/users/s101.json", async real => { const r = await real(); written = true; return r; });
+    const list = p.mem.container.listBlobsFlat.bind(p.mem.container);
+    p.mem.container.listBlobsFlat = (...a) => (written ? down() : list(...a));
+    const r = await call("move-student", { classId: "cA", toClassId: "cB", userId: "s101" });
+    p.mem.container.listBlobsFlat = list;
+    expect([written, r.status, user("s101").classId, user("s101").ownerId]).toEqual([true, 503, before, ALIA]);
+    expect(user("s101").transferHistory || []).toEqual([]);
+  });
+  it("a move between one teacher's classes that stops after the write is finished: his class, both lists, the answer", async () => {
+    const classId = await newClass(ALIA);
+    let written = false;
+    onWrite(n => n === "platform/users/s101.json", async real => { const r = await real(); written = true; return r; });
+    onWrite(n => n.startsWith("platform/auth/"), async real => { if (written) { written = false; down(); } return real(); });
+    const r = await call("move-student", { classId: "cA", toClassId: classId, userId: "s101" });
+    expect([r.status, user("s101").classId]).toEqual([200, classId]);
+    expect(klass(classId).studentIds).toContain("s101");
+    expect(klass("cA").studentIds).not.toContain("s101");
+  });
+  it("a cancel whose second look fails leaves the class open; one that finishes leaves nothing an old request can use", async () => {
+    const classId = await newClass();
+    let archived = false;
+    const undo = onWrite(n => n === "platform/classes/" + classId + ".json", async real => { const r = await real(); archived = klass(classId).status === "archived"; return r; });
+    const list = p.mem.container.listBlobsFlat.bind(p.mem.container);
+    p.mem.container.listBlobsFlat = (...a) => (archived ? down() : list(...a));
+    expect((await call("cancel-class", { classId })).status).toBe(503);
+    p.mem.container.listBlobsFlat = list; undo();
+    expect(klass(classId).status).toBe("active");
+    p.mem.setJson("platform/classes/" + classId + ".json", { ...klass(classId), bagrutBuild: { cohortId } });
+    expect((await call("cancel-class", { classId })).status).toBe(200);
+    expect(out(await call("create-class", { accountId: BASIL, name: "يب 09 تجريبي", grade: "12", schoolYear: "2026", requestKey: "bgr45-key-0001-0001" }))).toEqual([409, "CLASS_REQUEST_USED"]);
+  });
+  it("a creation refused while the layer cannot be read deletes nothing and names the refusal", async () => {
+    let stage = 0;
+    onWrite(n => n.startsWith("platform/bagrut/") && n.includes("cls-"), async real => { const r = await real(); p.mem.setJson(cohortDocName(cohortId), { ...cohort(), coordinatorBuild: false }); stage = 1; return r; });
+    const undo = wrap("getBlobClient", n => n === cohortDocName(cohortId), "download", async real => { if (stage === 2) down(); if (stage === 1) stage = 2; return real(); });
+    const r = await call("create-class", { accountId: BASIL, name: "صف", requestKey: "bgr45-key-0011-0011" });
+    undo();
+    expect([stage, ...out(r)]).toEqual([2, 403, "BAGRUT_BUILD_OFF"]);
+    expect(p.mem.names("platform/classes/cls-")).toHaveLength(1);
+  });
+  it("a cancelled approval leaves the claim another request wrote", async () => {
+    await call("request-class", { accountId: DANA, className: "صف قائم" });
+    const { requestId } = (await view()).classRequests[0];
+    p.mem.setJson(homeroomPointerName("cOut"), { schemaVersion: 1, classId: "cOut", cohortId });
+    onWrite(n => n === homeroomPointerName("cOut"), async real => { p.mem.setJson(cohortDocName(cohortId), { ...cohort(), classRequests: [] }); return real(); });
+    expect(out(await own(p, "add-homeroom", { cohortId, classId: "cOut", requestId }))).toEqual([409, "BAGRUT_REQUEST_STALE"]);
+    expect(p.mem.names(homeroomPointerName("cOut"))).toHaveLength(1);
+  });
+  it("a move stops when the class he leaves is out of the layer by then (pin); a number found is recorded as looked up, not as refused", async () => {
+    const r = await call("move-student", { classId: "cA", toClassId: "cB", userId: "s101" }, CARMEL, { recordOwnerAuditEvent: async (c, ev) => { if (ev.action === "bagrut.build.student-moved") p.mem.setJson(cohortDocName(cohortId), { ...cohort(), homerooms: cohort().homerooms.filter(h => h.classId !== "cA") }); } });
+    expect([r.status, user("s101").classId]).toEqual([403, "cA"]);
+    p.mem.setJson(cohortDocName(cohortId), { ...cohort(), homerooms: [{ classId: "cA", addedAt: "2026-12-01T00:00:00.000Z", addedBy: "owner:x" }, ...cohort().homerooms] });
+    expect((await call("add-student", { classId: "cA", firstName: "أ", familyName: "ب", identityNumber: "000000999" })).status).toBe(409);
+    expect(events().filter(e => e.startsWith("bagrut.build.students-looked-up"))).toEqual(["bagrut.build.students-looked-up"]);
+  });
+});
