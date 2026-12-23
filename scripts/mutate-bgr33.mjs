@@ -20,7 +20,7 @@ export const MUTANTS = [
   one(3, "the first visit counts every student", PAGE, "setFresh(before ? { scopeKey: key, students: changedSince(before, now) } : null);", "setFresh({ scopeKey: key, students: changedSince(before || {}, now) });"),
   one(4, "only the first reading is remembered (her own saves become «new»)", PAGE, "    }\n    writeSeen(scopeRef, now);\n  }, [scopeRef]);", "      writeSeen(scopeRef, now);\n    }\n  }, [scopeRef]);"),
   one(5, "the layer and a class share what was seen", SEEN, "(ref.scope === \"layer\" ? \"layer\" : \"class:\" + (ref.classId || \"\"))", "\"scope\""),
-  one(6, "opening the log keeps the line", PAGE, "onClick={() => { setFresh(null); setTab(\"changes\"); }}", "onClick={() => { setTab(\"changes\"); }}"),
+  one(6, "opening the log keeps the line", PAGE, "    if (t === \"changes\") setFresh(null);\n", ""),
   one(7, "a map larger than the bound is trusted", SEEN, "if (entries.length > MAX_SEEN) return null;", "")
 ];
 

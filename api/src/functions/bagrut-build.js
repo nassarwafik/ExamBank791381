@@ -6,7 +6,7 @@ const storage = require("../lib/platform-storage");
 const { writeGuardedContainer, recordAuditEvent, recordOwnerAuditEventStrict, recordOwnerChange, recordOwnerChangeAtWrite } = require("../lib/audit-log");
 const { resolveBagrutScope, NO_STORE } = require("../lib/bagrut/scope");
 const { SENSITIVE_WINDOW_MS, issueEnrolment } = require("../lib/identity/teacher-mfa");
-const { MAX_HOMEROOMS, MAX_SUBJECT_TEACHERS, validSubjectIds, MAX_CLASS_REQUESTS, classRequestsOf, newClassRequestId, normalizeCohortLabel, coordinatorBuild, isCoordinatorAccountId, isCoordinatorOf, readCohort, subjectTeachersOf, homeroomPointerName, mutateCohort } = require("../lib/bagrut/cohorts");
+const { MAX_HOMEROOMS, MAX_SUBJECT_TEACHERS, validSubjectIds, MAX_CLASS_REQUESTS, classRequestsOf, newClassRequestId, normalizeCohortLabel, coordinatorBuild, isCoordinatorAccountId, isCoordinatorOf, readCohort, listCohorts, principalsOf, subjectTeachersOf, homeroomPointerName, mutateCohort } = require("../lib/bagrut/cohorts");
 const { activeRules } = require("../lib/bagrut/rulesets");
 const { newTeacherAccountId, readTeacherAccount, listTeacherAccounts, usernameAvailable, createTeacherAccount, newInvitation, writeInvitationPointer, deleteInvitationPointer, mutateTeacherAccount, trialEnded } = require("../lib/identity/teacher-accounts");
 const { buildRevision, writeRevision } = require("../lib/access/revisions");
@@ -132,9 +132,13 @@ async function handler(request, deps = {}, obs = null) {
       return doc && doc.role === "student" && String(doc.userId || "") === userId && isStudentClassMember(doc, classroom.classId) && ownerOfStudent(doc, classroom) === classroom.ownerId ? doc : null;
     };
     const entryOf = classId => cohort.homerooms.find(h => h.classId === classId);
-    // A teacher made here carries the layer he was made for; one made before BGR45 has only who made him.
-    const madeHere = a => a.createdForCohort === cohortId || (a.createdForCohort === undefined && a.createdBy === actor);
-    const canReinvite = a => Boolean(a && a.role === "teacher" && a.status === "invited" && !a.credential && madeHere(a));
+    // A new link opens the account, so only an account nobody but this layer's building has touched: its CURRENT invitation was issued
+    // here (a reset, a link or a reactivation by the owner is not), its access is the revision it was created with, and nothing was added.
+    const canReinvite = a => Boolean(a && a.role === "teacher" && a.status === "invited" && !a.credential && a.authVersion === 1
+      && a.createdForCohort && a.createdForCohort.cohortId === cohortId && a.createdForCohort.revisionId === a.accessRevisionId
+      && a.accessPreset && a.accessPreset.id === TEACHER_PRESET.id && !a.accessGrants && !a.accessDenies
+      && a.invitation && a.invitation.issuedForCohort === cohortId);
+    const issuedHere = inv => ({ ...inv.record, issuedForCohort: cohortId });
 
     if (reading && !action) {
       const accounts = await listTeacherAccounts(container);
@@ -174,7 +178,7 @@ async function handler(request, deps = {}, obs = null) {
     const note = async ev => { try { await (deps.recordAuditEvent || recordAuditEvent)(container, ev); } catch { /* the strict record is the owner's */ } };
     // The switch, the role, the layer — and, for one class, its place in the layer — are read AGAIN between the record and the first
     // write, and before each student of a list: turned off or removed meanwhile, nothing further is written.
-    const stillMay = async (classId = "") => { const c = await readCohort(container, cohortId); return Boolean(c && mayBuild(c, actor) && (!classId || c.homerooms.some(h => h.classId === classId))); };
+    const stillMay = async (classIds = []) => { const c = await readCohort(container, cohortId); return Boolean(c && mayBuild(c, actor) && [classIds].flat().every(id => c.homerooms.some(h => h.classId === id))); };
     const demand = async classId => { if (!(await stillMay(classId))) throw new BuildRefusal(buildOff()); };
     const change = (ev, apply) => recordOwnerChange(container, ev, async () => { await demand(); const r = await apply(); if (r.status < 300 && !r.notApplied) await note(ev); return r; }, { write });
     const atWrite = (ev, apply, classId) => {
@@ -196,7 +200,7 @@ async function handler(request, deps = {}, obs = null) {
       const inv = newInvitation("invite", nowMs);
       const account = {
         schemaVersion: 1, accountId, role: "teacher", organizationId: "default", username: name.username, displayName, fullName: "", email: "", phone: "", subjects: [], adminNotes: "",
-        status: "invited", credential: null, invitation: inv.record, authVersion: 1, sessions: [], createdForCohort: cohortId,
+        status: "invited", credential: null, invitation: issuedHere(inv), authVersion: 1, sessions: [], createdForCohort: { cohortId, revisionId: revision.revisionId },
         accessRevisionId: revision.revisionId, accessPreset: { ...revision.preset }, accessGrants: 0, accessDenies: 0, createdAt: iso, createdBy: actor, updatedAt: iso
       };
       return await change(event("teacher-created", { targetType: "teacher-account", targetId: accountId, targetLabel: name.username }, { preset: revision.preset }), async () => {
@@ -211,12 +215,13 @@ async function handler(request, deps = {}, obs = null) {
     if (action === "reinvite-teacher") {
       const accountId = param("accountId");
       const account = isCoordinatorAccountId(accountId) ? await readTeacherAccount(container, accountId) : null;
-      if (!canReinvite(account)) return reply(409, { ok: false, code: "REINVITE_REFUSED", error: "لا يصدر رابط جديد من هنا إلا لمعلم أُنشئ من هذه الطبقة ولم يضع كلمة مروره بعد. غير ذلك يتم من المالك." });
+      const leads = c => c.coordinators.some(x => x.accountId === accountId) || principalsOf(c).some(x => x.accountId === accountId);
+      if (!canReinvite(account) || (await listCohorts(container)).some(leads)) return reply(409, { ok: false, code: "REINVITE_REFUSED", error: "لا يصدر رابط جديد من هنا إلا لمعلم أُنشئ من هذه الطبقة ولم يضع كلمة مروره ولم يغيّر المالك حسابه بعدها. غير ذلك يتم من المالك." });
       const inv = newInvitation("invite", nowMs);
       return await change(event("teacher-reinvited", { targetType: "teacher-account", targetId: accountId, targetLabel: account.username }), async () => {
         await mutateTeacherAccount(container, accountId, a => {
-          if (!canReinvite(a)) throw new BuildRefusal(reply(409, { ok: false, code: "REINVITE_REFUSED", error: "وضع المعلم كلمة مروره للتو، فلا حاجة إلى رابط." }));
-          return { ...a, invitation: inv.record, updatedAt: iso };
+          if (!canReinvite(a)) throw new BuildRefusal(reply(409, { ok: false, code: "REINVITE_REFUSED", error: "تغيّر حساب المعلم للتو. حدّث الصفحة." }));
+          return { ...a, invitation: issuedHere(inv), updatedAt: iso };
         });
         await writeInvitationPointer(container, inv.token, accountId);
         return reply(200, { ok: true, teacher: { accountId, username: String(account.username || ""), displayName: String(account.displayName || "") }, invitation: { invitationPath: "#/invite/" + inv.token, expiresAt: new Date(inv.record.expiresAtMs).toISOString() } });
@@ -282,8 +287,11 @@ async function handler(request, deps = {}, obs = null) {
         } catch (e) {
           // Refused: what THIS request created a moment ago, and nobody changed since, goes with it — «not applied» is then true.
           if (e instanceof BuildRefusal && created) {
-            if (pointed) await storage.deleteBlob(container, homeroomPointerName(classId));
-            await storage.deleteBlobConditional(container, CLASS_PREFIX + classId + ".json", typeof created === "string" ? created : null);
+            // … unless a repeat of the same request finished it meanwhile: the class changed since, or the layer lists it.
+            const now = await readCohort(container, cohortId);
+            const gone = typeof created === "string" && now && !now.homerooms.some(h => h.classId === classId)
+              && await storage.deleteBlobConditional(container, CLASS_PREFIX + classId + ".json", created).then(r => !r || r.succeeded !== false, () => false);
+            if (gone && pointed) await storage.deleteBlob(container, homeroomPointerName(classId));
           }
           throw e;
         }
@@ -338,16 +346,23 @@ async function handler(request, deps = {}, obs = null) {
       const occupied = async () => (await storage.listJson(container, USER_PREFIX)).some(u => u && u.role === "student" && (String(u.classId || "") === classId || isStudentSharedIn(u, classId)));
       if (await occupied()) return notEmpty();
       return await change(event("class-cancelled", target), async () => {
-        if (normalizeClassStatus(classroom) !== "archived") {
+        const archivedNow = normalizeClassStatus(classroom) !== "archived";
+        const restore = () => storage.mutateJsonWithRetry(container, CLASS_PREFIX + classId + ".json", c => (c && c.archivedBy === actor ? applyClassLifecycleAction(c, "unarchive", { actor, now: iso }) : c));
+        if (archivedNow) {
           const r = await changeClassLifecycle(container, classId, "archive", { mut: storage.mutateJsonWithRetry, ls: storage.listJson, record: () => {}, actor });
           if (r.status !== 200) return withHeaders(r);
         }
         // A student added between the look and the archive is seen now: the class goes back as it was.
         if (await occupied()) {
-          await storage.mutateJsonWithRetry(container, CLASS_PREFIX + classId + ".json", c => (c && c.archivedBy === actor ? applyClassLifecycleAction(c, "unarchive", { actor, now: iso }) : c));
+          await restore();
           return notEmpty();
         }
-        await mutateAsBuilder(container, cohortId, actor, c => ({ ...c, homerooms: c.homerooms.filter(h => h.classId !== classId), updatedAt: iso }));
+        try {
+          await mutateAsBuilder(container, cohortId, actor, c => ({ ...c, homerooms: c.homerooms.filter(h => h.classId !== classId), updatedAt: iso }));
+        } catch (e) {
+          if (archivedNow) await restore().catch(x => obs?.logError?.("bagrut.build.restore", x));   // it stays in the layer, so it stays open; if this fails too, repeating the cancel finishes it
+          throw e;
+        }
         const pointer = await dl(homeroomPointerName(classId));
         if (pointer && pointer.cohortId === cohortId) await storage.deleteBlob(container, homeroomPointerName(classId));
         return reply(200, { ok: true });
@@ -379,18 +394,22 @@ async function handler(request, deps = {}, obs = null) {
       }
       return await atWrite(event("student-moved", { targetType: "student", targetId: student.userId, targetLabel: student.userId }, { fromClassId: classId, toClassId: to.classId }), async guarded => {
         if (to.ownerId === classroom.ownerId) {   // the same teacher: his own move
-          const r = await updateStudentProfile(guarded, student.userId, student, {}, { newClassId: to.classId, actor, rec: (_c, ev) => record(ev), obs });
+          const r = await updateStudentProfile(guarded, student.userId, student, {}, { newClassId: to.classId, actor, rec: (_c, ev) => record(ev), obs, moveOnly: true });
           return r.status === 200 ? reply(200, { ok: true }) : withHeaders(r);
         }
         try {
           await transferStudent(guarded, { userId: student.userId, fromClassId: classId, toClassId: to.classId, from: classroom.ownerId, to: to.ownerId, actor, nowMs }, { obs });
         } catch (e) {
           if (e instanceof TransferRefusal) return reply(e.status, { ok: false, code: e.code, error: e.message });
-          throw e;
+          // He moved and only the transfer's own record failed: the answer says what is true (the owner audit already holds the move).
+          const now = await dl(USER_PREFIX + student.userId + ".json").catch(() => null);
+          const last = now && Array.isArray(now.transferHistory) ? now.transferHistory[now.transferHistory.length - 1] : null;
+          if (!last || String(now.classId) !== to.classId || last.by !== actor || last.at !== iso) throw e;
+          obs?.logError?.("bagrut.build.transferRecord", e);
         }
         await record({ action: "student.transfer", targetType: "student", targetId: student.userId, targetLabel: student.userId, details: { fromClassId: classId, toClassId: to.classId } });
         return reply(200, { ok: true });
-      }, to.classId);
+      }, [classId, to.classId]);
     }
 
     if (action === "unenroll-student") {
@@ -445,12 +464,12 @@ async function handler(request, deps = {}, obs = null) {
       const found = rows.filter(r => r.status === "existing");
       const refused = rows.filter(r => r.status !== "existing").map(r => ({ identityNumber: r.identityNumber, error: r.status === "valid" ? "لا حساب لهذا الرقم." : r.existingStudent ? coordinatorRow(r).error : r.error }));
       if (!found.length) return await lookedUp({ other: rows.filter(r => r.existingStudent).length }, () => reply(200, { ok: true, enrolled: 0, errors: refused }));
-      return await atWrite(event("students-enrolled", target, { rows: found.length }), async guarded => {
+      return await lookedUp({ existing: found.length, other: rows.filter(r => r.existingStudent).length - found.length }, () => atWrite(event("students-enrolled", target, { rows: found.length }), async guarded => {
         const r = await enrollStudents(guarded, classroom, found.map(x => x.existingStudent.userId), { actor, nowMs, obs, proceed });
         if (r.enrolled.length) await record({ action: "student.enroll", ...target, details: { classId, enrolledCount: r.enrolled.length, failedCount: r.errors.length } });
         const identityOf = id => found.find(x => x.existingStudent.userId === id)?.identityNumber || "";
-        return reply(200, { ok: true, enrolled: r.enrolled.length, rosterSynced: r.rosterSynced, errors: [...refused, ...r.errors.map(e => ({ identityNumber: identityOf(e.userId), error: e.error }))] });
-      }, classId);
+        return reply(200, { ok: true, enrolled: r.enrolled.length, rosterSynced: r.rosterSynced, errors: [...refused, ...r.errors.map(e => ({ identityNumber: identityOf(e.userId), error: e.code === "SHARED_LIMIT" || e.code === "STUDENT_ARCHIVED" ? NOT_FROM_HERE : e.error }))] });
+      }, classId));
     }
 
     const students = normalizeBulkStudents(body.students);
@@ -466,7 +485,10 @@ async function handler(request, deps = {}, obs = null) {
     const answer = await atWrite(event("students-imported", target, { rows: students.length }), async guarded =>
       withHeaders(await importStudentsToClass(guarded, classroom, students, { importId: body.importId, visible: async () => false, record, obs, proceed })), classId);
     const taken = answer.status === 200 ? answer.jsonBody.errors.filter(e => e.duplicate).length : 0;
-    return await lookedUp({ other: taken }, () => answer);
+    const told = await lookedUp({ other: taken }, () => answer);
+    if (told === answer || !answer.jsonBody.imported) return told;
+    // Students were created and only the look-up's record failed: their passwords are handed over, and which number is in use is not told.
+    return { ...answer, jsonBody: { ...answer.jsonBody, duplicates: 0, errors: answer.jsonBody.errors.map(e => ({ ...e, duplicate: false, error: "تعذّر إنشاء هذا الطالب. أعد المحاولة." })) } };
   } catch (e) {
     if (e instanceof BuildRefusal) return e.response;
     if (e?.code === "COHORT_NOT_FOUND") return notFound();

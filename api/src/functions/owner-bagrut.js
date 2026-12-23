@@ -5,6 +5,7 @@ const { requireOwnerSession, stepUpDenial, NO_STORE } = require("../lib/identity
 const { readTeacherAccount } = require("../lib/identity/teacher-accounts");
 const { downloadJsonOrNull, listJson, uploadJsonConditional, isConcurrencyConflict, deleteBlob } = require("../lib/platform-storage");
 const { isSafeId } = require("../lib/roster-input");
+const { downloadJsonWithEtagOrNull } = require("../lib/platform-storage");
 const { normalizeClassStatus } = require("../lib/class-lifecycle");
 const { isSchoolId, readSchool } = require("../lib/schools");
 const {
@@ -324,17 +325,27 @@ async function handler(request, deps = {}, obs = null) {
             const existing = await downloadJsonOrNull(container, pointerName);
             if (!existing || existing.cohortId !== cohortId) return reply(409, { ok: false, code: "BAGRUT_CLASS_IN_ANOTHER_COHORT", error: "هذا الصف صف تربوي في طبقة أخرى." });
           }
-          let added = false;
+          let added = false, late = false;
           await mutateCohort(container, cohortId, c => {
+            late = Boolean(requestId) && !answers(c);   // cancelled between the look and the write
+            if (late) return c;
             added = !c.homerooms.some(h => h.classId === classId);
             const next = requestId ? { ...c, classRequests: classRequestsOf(c).filter(r => r.requestId !== requestId) } : c;
             return added ? { ...next, homerooms: [...c.homerooms, { classId, addedAt: iso, addedBy: actor }], updatedAt: iso } : next;
           });
+          if (late) {
+            const now = await readCohort(container, cohortId);
+            if (now && !now.homerooms.some(h => h.classId === classId)) await deleteBlob(container, pointerName);
+            return stale();
+          }
           return { ...reply(200, { ok: true, cohortId, classId }), ...(added ? {} : { notApplied: "already-a-homeroom" }) };
         }, { write });
       }
       return await recordOwnerChange(container, event("homeroom-removed", { details: { classId } }), async () => {
         let removed = false;
+        // BGR45: a class still marked «being built» would let its old request bring it back: the mark goes first.
+        const marked = await downloadJsonWithEtagOrNull(container, CLASS_PREFIX + classId + ".json");
+        if (marked && marked.value && marked.value.bagrutBuild) { const { bagrutBuild: _built, ...rest } = marked.value; await uploadJsonConditional(container, CLASS_PREFIX + classId + ".json", rest, marked.etag); }
         await mutateCohort(container, cohortId, c => {
           removed = c.homerooms.some(h => h.classId === classId);
           return removed ? { ...c, homerooms: c.homerooms.filter(h => h.classId !== classId), updatedAt: iso } : c;

@@ -13,11 +13,12 @@ import { download, rowName } from "./buildText";
 type Part = { room: BuildClass; importId: string; rows: BuildPreviewRow[] };
 const plain = (text: string) => text.trim().replace(/\s+/g, " ").toLowerCase();
 
-export default function BagrutLayerImport({ token, cohortId, rooms, busy, act, onPasswords, onDone }: {
-  token: string; cohortId: string; rooms: BuildClass[]; busy: boolean; act: Run; onPasswords: (room: BuildClass, list: CredentialLite[]) => void; onDone: (text: string) => void;
+export default function BagrutLayerImport({ token, cohortId, rooms, busy, act, onPasswords, onChanged, onDone }: {
+  token: string; cohortId: string; rooms: BuildClass[]; busy: boolean; act: Run; onPasswords: (room: BuildClass, list: CredentialLite[]) => void; onChanged: () => void; onDone: (text: string) => void;
 }) {
   const [parts, setParts] = useState<Part[] | null>(null);
   const [problems, setProblems] = useState<string[]>([]);
+  const totals = useRef({ valid: 0, existing: 0 });   // over every attempt of this file
   const finished = useRef(new Set<string>());   // the requests of this file that already answered: a second factor asked midway repeats none
   const count = (status: BuildPreviewRow["status"]) => (parts || []).reduce((n, p) => n + p.rows.filter(r => r.status === status).length, 0);
 
@@ -50,13 +51,13 @@ export default function BagrutLayerImport({ token, cohortId, rooms, busy, act, o
         out.push({ room, importId: "bgr45-" + crypto.randomUUID(), rows: d.preview });
       }
       return out;
-    }, out => { finished.current = new Set(); setParts(out); }, "تعذّرت معاينة الملف.");
+    }, out => { finished.current = new Set(); totals.current = { valid: 0, existing: 0 }; setParts(out); }, "تعذّرت معاينة الملف.");
   }
 
   /** Class by class: what a class answered is shown at once, so a class that fails later loses nothing of the ones before it. */
   const send = (status: "valid" | "existing") => {
-    const said: string[] = [];
-    let total = 0;
+    const said: string[] = [], before = finished.current.size;
+    let complete = false;
     return act(async () => {
       for (const p of parts || []) {
         const list = p.rows.filter(r => r.status === status), key = status + p.room.classId;
@@ -64,17 +65,20 @@ export default function BagrutLayerImport({ token, cohortId, rooms, busy, act, o
         if (status === "valid") {
           const d = await bagrutBuildApi.importStudents(token, cohortId, p.room.classId, list.map(({ firstName, familyName, identityNumber }) => ({ firstName, familyName, identityNumber })), p.importId);
           if (d.credentials.length) onPasswords(p.room, d.credentials);
-          total += d.imported; said.push(...d.errors.map(x => p.room.name + " · " + x.displayName + ": " + x.error));
+          totals.current.valid += d.imported; said.push(...d.errors.map(x => p.room.name + " · " + x.displayName + ": " + x.error));
         } else {
           const d = await bagrutBuildApi.enrollStudents(token, cohortId, p.room.classId, list.map(r => r.identityNumber));
-          total += d.enrolled; said.push(...d.errors.map(x => p.room.name + " · " + x.identityNumber + ": " + x.error));
+          totals.current.existing += d.enrolled; said.push(...d.errors.map(x => p.room.name + " · " + x.identityNumber + ": " + x.error));
         }
         finished.current.add(key);
         setParts(all => (all || []).map(x => (x.room.classId === p.room.classId ? { ...x, rows: x.rows.filter(r => r.status !== status) } : x)));
       }
       return true;
-    }, () => onDone(status === "valid" ? "استُورد " + total + " طالبًا إلى صفوف الطبقة." : "أُضيف " + total + " طالبًا بحساباتهم نفسها."),
-    "توقف العمل قبل آخر صف. ما اكتمل محفوظ، وما بقي ظاهر في المعاينة: أعد المحاولة.", status === "valid").then(() => setProblems(said));
+    }, () => { complete = true; onDone(status === "valid" ? "استُورد " + totals.current.valid + " طالبًا إلى صفوف الطبقة." : "أُضيف " + totals.current.existing + " طالبًا بحساباتهم نفسها."); },
+    "توقف العمل قبل آخر صف. ما اكتمل محفوظ، وما بقي ظاهر في المعاينة: أعد المحاولة.", status === "valid").then(() => {
+      if (said.length) setProblems(list => [...list, ...said]);   // what the file itself left out stays said
+      if (!complete && finished.current.size > before) onChanged();   // the classes that did finish
+    });
   };
 
   const fresh = count("valid"), existing = count("existing");
