@@ -25,7 +25,7 @@ import ToolDockBoundary from "../studentTools/ToolDockBoundary";
 import { projectLook } from "./projectLook";
 import ProjectIcon from "./projectIcons";
 import { studentIdFromToken } from "../student/exam/answerJournal";
-import { PROJECT_DIAGRAMS_BUTTON, projectDiagramDraftKey } from "../student/deviceData";
+import { PROJECT_DIAGRAMS_BUTTON, networkLabDraftKey, projectDiagramDraftKey } from "../student/deviceData";
 import "./student-project-cards.css";
 
 // DG1 (docs/enterprise-diagram-editor-design.md) — «محرّر المخططات» on the project page: the student draws the project book's diagrams
@@ -36,8 +36,10 @@ const DiagramEditorTool = lazy(lazyWithRetry(() => import("../studentTools/Diagr
 // removes it (after asking). Before B4 the project page used the books' device-wide draft (`eb.diagramEditor.draft.v1`, per device by
 // CE5 §6-2); that draft is never read here any more (its owner cannot be known) and is left to the books' tool bar, unchanged. An
 // unreadable session keeps no draft.
-/** DG7 — «مختبر الشبكات»'s draft on this device (kept by a book's tool bar): «من مختبر الشبكات» draws it. */
-const NETWORK_LAB_DRAFT_KEY = "eb.networkLab.draft.v1";
+// B5 (docs/enterprise-student-network-lab-draft-b5.md) — DG7's «من مختبر الشبكات» draws the network the student built in a book's
+// «مختبر الشبكات»: since B5 only THIS student's lab draft (networkLabDraftKey, the name the student's book keeps it under), never the
+// device-wide one (before B5 every learner's of the device, and a teacher's book's: a previous student's network could be drawn into
+// this student's project). An unreadable session reads none; a lab file can still be opened.
 
 type StudentProject = {
   projectCode: string;
@@ -202,7 +204,9 @@ function OneProject({ project, contribution, onBack, token, onChanged, readOnly 
       setFormOpen(false); setAttach(null); setDiagramsOpen(true);
     }} />;
   if (diagramsOpen) {
-    const draftKey = projectDiagramDraftKey(studentIdFromToken(token), project.projectCode) || undefined;
+    const student = studentIdFromToken(token);
+    const draftKey = projectDiagramDraftKey(student, project.projectCode) || undefined;
+    const labDraftKey = networkLabDraftKey(student) || undefined;
     return (
       <div className="eb-sp-project eb-sp-diagrams" data-testid="project-diagrams">
         <button type="button" className="eb-button is-quiet is-small eb-sp-project-back" onClick={() => { setDiagramsOpen(false); setDrawFor(null); }}><IconChevronBack size={18} className="eb-flip-rtl" aria-hidden="true" />العودة إلى المشروع</button>
@@ -210,7 +214,7 @@ function OneProject({ project, contribution, onBack, token, onChanged, readOnly 
         {attach && <DiagramAttachPanel key={attach.seq} token={token} projectCode={project.projectCode} picture={attach.picture} title={attach.title}
           preferQuestionId={drawFor?.questionId} onClose={() => setAttach(null)} onAttached={onChanged} />}
         <ToolDockBoundary>
-          <Suspense fallback={<p className="eb-muted" role="status">جارٍ تحميل محرّر المخططات…</p>}><DiagramEditorTool key={draftKey ?? "no-draft"} draftKey={draftKey} keepOnClose labDraftKey={NETWORK_LAB_DRAFT_KEY}
+          <Suspense fallback={<p className="eb-muted" role="status">جارٍ تحميل محرّر المخططات…</p>}><DiagramEditorTool key={draftKey ?? "no-draft"} draftKey={draftKey} keepOnClose labDraftKey={labDraftKey}
             startTemplate={drawFor ? { id: drawFor.templateId, seq: drawFor.seq } : null}
             onAttachPicture={project.examForm && !readOnly ? (picture, title) => setAttach(a => ({ picture, title, seq: (a?.seq ?? 0) + 1 })) : undefined} /></Suspense>
         </ToolDockBoundary>

@@ -5,10 +5,12 @@
 // the project diagram drafts, the «✓ حُلَّ» marks, the visited marks and the reader position leave with their student's own sign-out
 // (the sign-out asks first when a project diagram draft holds a drawing, as for unsent answers), and the housekeeping moves the
 // entries written before B4 out of the names that held a student id.
+// B5 (docs/enterprise-student-network-lab-draft-b5.md) — the student's network-lab draft (kept by a book's «مختبر الشبكات» under the
+// student's opaque owner) leaves with their own sign-out too; when it holds a network the sign-out asks first, as for a drawing.
 import { studentIdFromToken, unsentJournalCount, clearJournalsAtSignOut } from "./answerJournal";
 import { pruneDeviceCopies } from "./strictExitMarker";
 import {
-  clearStudentDeviceData, PROJECT_DIAGRAM_DRAFT_PREFIX, PROJECT_DIAGRAMS_BUTTON, solvedMarkCount, tidyLegacyDeviceData, unsavedProjectDiagramCount,
+  clearStudentDeviceData, PROJECT_DIAGRAM_DRAFT_PREFIX, PROJECT_DIAGRAMS_BUTTON, solvedMarkCount, tidyLegacyDeviceData, unsavedNetworkLab, unsavedProjectDiagramCount,
 } from "../deviceData";
 import { dropPendingDrafts, flushPendingDrafts } from "../../studentTools/pendingDrafts";
 
@@ -26,6 +28,9 @@ export function pruneSharedDeviceCopies(): void { pruneDeviceCopies(); tidyLegac
 export function unsentCopiesOfSession(token = ""): number { return unsentJournalCount(sessionStudentId(token)); }
 /** B4 — how many of the signed-in student's project diagram drafts on this device hold a drawing (the sign-out asks first). */
 export function unsavedDraftsOfSession(token = ""): number { return unsavedProjectDiagramCount(sessionStudentId(token)); }
+
+/** B5 — whether the signed-in student's network-lab draft on this device holds a network (the sign-out asks first). */
+export function unsavedNetworkOfSession(token = ""): boolean { return unsavedNetworkLab(sessionStudentId(token)); }
 
 /**
  * At the student's own sign-out: their answer copies leave with them, with every copy no longer needed; another student's copy that
@@ -52,15 +57,28 @@ export const SIGN_OUT_DIAGRAM_TEXT = `على هذا الجهاز مسودة مخ
 export const SIGN_OUT_UNSENT_AND_DIAGRAM_TEXT = "على هذا الجهاز إجابات لك لم تصل إلى الخادم بعد، ومسودة مخطط مشروع لك. افتح الواجب واتصل بالإنترنت ليُرسل الإجابات."
   + ` وإن أردت الاحتفاظ بالمخطط ف${KEEP_DIAGRAM}. إذا خرجت الآن فستُحذف كلها من هذا الجهاز.`;
 
+/** B5 — how to keep the lab's network, by the labels the student sees: the book's tool bar button, the tool's name in its menu, and
+ *  the lab's own button (StudentToolDock.tsx, studentToolsCatalog.ts, NetworkLabTool.tsx; a test ties each to the rendered label). */
+export const BOOK_TOOLS_BUTTON = "الأدوات", NETWORK_LAB_TOOL = "مختبر الشبكات", NETWORK_SAVE_FILE_BUTTON = "احفظ في ملف";
+const KEEP_NETWORK = `افتح «${BOOK_TOOLS_BUTTON}» في الكتاب، ثم «${NETWORK_LAB_TOOL}»، واضغط «${NETWORK_SAVE_FILE_BUTTON}»`;
+/** B5 — the student's network-lab draft holds a network (on this device only), and nothing else is asked about. */
+export const SIGN_OUT_NETWORK_TEXT = `على هذا الجهاز شبكة لك في «${NETWORK_LAB_TOOL}». إن أردت الاحتفاظ بها ف${KEEP_NETWORK}. إذا خرجت الآن فستُحذف من هذا الجهاز.`;
+/** B5 — the same, as one more line of a question asked anyway (unsent answers, a project drawing). */
+export const SIGN_OUT_NETWORK_LINE = `وستُحذف أيضًا شبكتك في «${NETWORK_LAB_TOOL}»؛ إن أردت الاحتفاظ بها ف${KEEP_NETWORK} قبل الخروج.`;
+
 /** B4 — owner decision of 2026-12-23 (B4-Q3): the sign-out removes the student's «✓ حُلَّ» marks on this device, their own device
  *  included (the marks exist only there). When a question is asked anyway, it says so; it never makes a question of its own. */
 export const SIGN_OUT_MARKS_LINE = "وستُحذف أيضًا علامات «✓ حُلَّ» التي لك على هذا الجهاز.";
 
 /** The sign-out's question for the signed-in student ("" = nothing unsent of theirs: they sign out at once, as before). B4 — an open
- *  project editor first writes the change it has not written yet (0.4 s after a change), so a drawing made a moment ago is asked about. */
+ *  project editor first writes the change it has not written yet (0.4 s after a change), so a drawing made a moment ago is asked about.
+ *  (The network lab writes its draft at every change: nothing of it is pending.) */
 export function signOutQuestionOfSession(token = ""): string {
   flushPendingDrafts(PROJECT_DIAGRAM_DRAFT_PREFIX);
   const answers = unsentCopiesOfSession(token) > 0, drafts = unsavedDraftsOfSession(token) > 0;
-  const question = answers && drafts ? SIGN_OUT_UNSENT_AND_DIAGRAM_TEXT : answers ? SIGN_OUT_UNSENT_TEXT : drafts ? SIGN_OUT_DIAGRAM_TEXT : "";
+  const asked = answers && drafts ? SIGN_OUT_UNSENT_AND_DIAGRAM_TEXT : answers ? SIGN_OUT_UNSENT_TEXT : drafts ? SIGN_OUT_DIAGRAM_TEXT : "";
+  // B5 — a network in the student's lab: its own question, or one more line of the question asked anyway
+  const network = unsavedNetworkOfSession(token);
+  const question = asked ? (network ? asked + " " + SIGN_OUT_NETWORK_LINE : asked) : network ? SIGN_OUT_NETWORK_TEXT : "";
   return question && solvedMarkCount(sessionStudentId(token)) > 0 ? question + " " + SIGN_OUT_MARKS_LINE : question;
 }

@@ -9,7 +9,7 @@ import type { SearchHit } from "../learning/search/searchModel";
 import { fetchReleasedModuleIds } from "./learningRelease";
 import { createProgressClient, type ProgressClient } from "../learning/progress/progressClient";
 import { mergeVisited } from "../learning/reader/visitedPages";
-import { deviceDataOwner } from "./deviceData";
+import { deviceDataOwner, networkLabDraftKey } from "./deviceData";
 import { createAnnotationsClient, type AnnotationsClient } from "../learning/annotations/annotationsClient";
 
 /** Phase L.3 — how long the Reader waits for the server's «last page» before opening at the beginning anyway. */
@@ -63,6 +63,9 @@ export default function StudentReader({ courseId, bookTools, bookColumns, allowe
   const owner = studentId && studentId.trim() ? deviceDataOwner(studentId.trim()) : "";
   // 899371 P8 — «جرّب الكود»: the server decides which programs this student may run (published units only).
   const codeRun = useMemo<CodeRunAccess>(() => ({ headers: studentTrainingHeaders(token), ...(owner ? { learner: owner } : {}) }), [token, owner]);
+  // B5 — the book's «مختبر الشبكات» keeps its draft under the same opaque owner (the project editor's «من مختبر الشبكات» reads it there);
+  // no id → "" → the lab keeps and reads no draft (never the device-wide one).
+  const labDraft = studentId && studentId.trim() ? networkLabDraftKey(studentId.trim()) : "";
   // Phase 21E L3-B — in-book search is scoped to EXACTLY the released module ids this Reader was opened with (from the
   // authenticated release list the portal re-read on open) — never "all". Opening a result re-reads that list: a
   // module that is no longer released, or an entitlement that cannot be established, does not open.
@@ -123,6 +126,7 @@ export default function StudentReader({ courseId, bookTools, bookColumns, allowe
       searchScope={searchScope}
       onSearchOpen={onSearchOpen}
       annotations={annotations}
+      networkLabDraftKey={labDraft}
     />
   );
 }
