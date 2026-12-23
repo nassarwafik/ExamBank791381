@@ -45,6 +45,9 @@
 //      course manifest chunk(s) (the table of contents: course page ids), each learning visual group chunk and all visuals together;
 //  19. (React 19.3) the Structured Exam Builder's conversion / preset helpers (examBuilderState) reach the initial graph (signatures,
 //      each required to exist): they load with the builder; the shell keeps only examIds / structuredExamReconcile.
+//  20. (P2, initial bundle headroom) the teacher's app shell is not emitted as its own lazy chunk (TeacherAppShell-*.js outside the
+//      initial graph) or any initial file carries its class names; or an initial file carries the Question Type Catalog (more than half
+//      of its production labels, read from src/questionTypeCatalog.ts) — see startupHeadroomFailures.
 //   7. (Phase 11C) the student rank / stage artwork breaks its image-weight guard (scripts/check-student-visual-assets.mjs):
 //      a missing / oversized / stale sized derivative, a source import of an owner master, or a master shipped in dist.
 // No hashed filename is hard-coded: chunks are recognised by their un-hashed stem and by content signatures that
@@ -259,6 +262,38 @@ export function findModuleBodyChunks(distDir) {
   return fs.readdirSync(dir).filter(f => f.endsWith(".js") && MODULE_BODY_SIGNATURE.test(fs.readFileSync(path.join(dir, f), "utf8"))).sort();
 }
 
+// P2 (initial bundle headroom, docs/performance-initial-bundle-p2.md) — two startup modules left the initial graph and must stay out:
+//  (a) the teacher's app shell (sidebar, header, bottom bar): its own lazy TeacherAppShell-*.js chunk, loaded through
+//      src/shell/TeacherAppShellGate.tsx — never in the initial graph, its class names (used nowhere else in src/) in no initial file, and
+//      each found in some chunk (a missing one means the list is stale);
+//  (b) the Question Type Catalog (src/questionTypeCatalog.ts; examTypes builds its frozen snapshots from it at module load, so one
+//      startup import of examTypes kept it all): no initial file carries more than half of its production labels (App.tsx imports
+//      isStructuredExam from src/examShape.ts), and some chunk carries every one (the labels are read from the source, so a renamed or
+//      added row can never empty the check).
+export const TEACHER_SHELL_SIGNATURES = ["eb-bottom-bar", "eb-drawer-backdrop", "app-sidebar-logout"];
+/** The labels of the catalog's production rows (`["key", "label", …]`) in the source of src/questionTypeCatalog.ts. */
+export const catalogLabelsOf = source => [...source.matchAll(/^\s*\["[A-Za-z0-9]+", "([^"]+)"/gm)].map(m => m[1]);
+/** The P2 failures (pure): `initial` / `all` are chunk file names, `read(file)` their text, `catalogLabels` from catalogLabelsOf. */
+export function startupHeadroomFailures({ initial, all, read, catalogLabels }) {
+  const out = [];
+  const shellChunks = all.filter(f => /^TeacherAppShell-[^.]+\.js$/.test(f));
+  if (!shellChunks.length) out.push("no TeacherAppShell-*.js lazy chunk was emitted (is the teacher's app shell imported statically again? App.tsx loads it through src/shell/TeacherAppShellGate.tsx)");
+  for (const f of shellChunks) if (initial.includes(f)) out.push(`${f} (the teacher's app shell) is part of the initial graph`);
+  for (const sig of TEACHER_SHELL_SIGNATURES) if (!all.some(f => read(f).includes(sig))) out.push(`the teacher shell signature "${sig}" was not found in any chunk — the signature list is stale`);
+  for (const f of initial) {
+    const hit = TEACHER_SHELL_SIGNATURES.filter(sig => read(f).includes(sig));
+    if (hit.length) out.push(`${f} (initial) contains the teacher's app shell (${hit.join(", ")}) — it must stay lazy`);
+  }
+  if (catalogLabels.length < 10) { out.push(`only ${catalogLabels.length} Question Type Catalog labels could be read from src/questionTypeCatalog.ts — the label reader is stale`); return out; }
+  const carried = f => catalogLabels.filter(label => read(f).includes(label)).length;
+  if (!all.some(f => carried(f) === catalogLabels.length)) out.push("no chunk carries every Question Type Catalog label — the label reader is stale");
+  for (const f of initial) {
+    const n = carried(f);
+    if (n * 2 > catalogLabels.length) out.push(`${f} (initial) contains the Question Type Catalog (${n}/${catalogLabels.length} production labels) — startup modules import isStructuredExam from src/examShape.ts, never examTypes`);
+  }
+  return out;
+}
+
 export function dynamicEdges(distDir, file) {
   const source = fs.readFileSync(path.join(distDir, "assets", file), "utf8");
   return [...new Set([...source.matchAll(/import\([`"']\.\/([^`"']+\.js)[`"']\)/g)].map(m => m[1]))];
@@ -409,6 +444,11 @@ function main() {
   const platformChunks = all.filter(f => /^TeacherPlatform-[^.]+\.js$/.test(f));
   if (!platformChunks.length) failures.push("no TeacherPlatform-*.js lazy chunk was emitted (is TeacherPlatform imported statically again in App.tsx?)");
   for (const f of platformChunks) if (initial.includes(f)) failures.push(`${f} is part of the initial graph`);
+  // P2 — the teacher's app shell and the Question Type Catalog stay out of the initial graph.
+  const catalogLabels = catalogLabelsOf(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "src", "questionTypeCatalog.ts"), "utf8"));
+  const startupFailures = startupHeadroomFailures({ initial, all, read, catalogLabels });
+  failures.push(...startupFailures);
+  console.log(`Teacher app shell chunk: ${all.filter(f => /^TeacherAppShell-[^.]+\.js$/.test(f)).join(", ") || "(none)"}; Question Type Catalog (${catalogLabels.length} labels): ${startupFailures.length ? "SEE FAILURES" : "outside the initial graph"}`);
   const ownerChunks = all.filter(f => /^OwnerApp-[^.]+\.js$/.test(f));
   if (!ownerChunks.length) failures.push("no OwnerApp-*.js lazy chunk was emitted (is the owner area imported statically in main.tsx?)");
   for (const f of ownerChunks) if (initial.includes(f)) failures.push(`${f} is part of the initial graph`);

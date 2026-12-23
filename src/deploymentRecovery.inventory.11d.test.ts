@@ -5,13 +5,15 @@
 // changing its key, or reusing a key fails here by name.
 import { describe, it, expect } from "vitest";
 
-const RAW = import.meta.glob(["./App.tsx", "./questionContent.tsx", "./teacher/TeacherIdentity.tsx", "./AssignmentReview.tsx", "./TeacherPlatform.tsx", "./gradebook/LazyClassGradebook.tsx", "./tutoring/LazyTutoringLessons.tsx", "./StudentPortal.tsx", "./projects/StudentProjectPanel.tsx", "./projects/examForm/ExamFormDiagramStarts.tsx", "./reports/ReportsCenter.tsx", "./learning/LearningMaterialsPage.tsx", "./learning/training/LearningReaderWithTraining.tsx", "./ui/useDeferredConfirm.tsx", "./learning/reader/LearningReader.tsx", "./learning/search/LibrarySearch.tsx", "./owner/OwnerEntry.tsx", "./owner/OwnerApp.tsx", "./owner/OwnerBagrut.tsx", "./owner/OwnerLibrary.tsx", "./owner/OwnerLibrarySubmissions.tsx", "./invite/InviteEntry.tsx", "./handoff/HandoffEntry.tsx", "./qrLogin/QrEntry.tsx", "./qrLogin/QrSignInEntry.tsx", "./pwa/DeferredInstallGuidanceDialog.tsx"], { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+const RAW = import.meta.glob(["./App.tsx", "./shell/TeacherAppShellGate.tsx", "./questionContent.tsx", "./teacher/TeacherIdentity.tsx", "./AssignmentReview.tsx", "./TeacherPlatform.tsx", "./gradebook/LazyClassGradebook.tsx", "./tutoring/LazyTutoringLessons.tsx", "./StudentPortal.tsx", "./projects/StudentProjectPanel.tsx", "./projects/examForm/ExamFormDiagramStarts.tsx", "./reports/ReportsCenter.tsx", "./learning/LearningMaterialsPage.tsx", "./learning/training/LearningReaderWithTraining.tsx", "./ui/useDeferredConfirm.tsx", "./learning/reader/LearningReader.tsx", "./learning/search/LibrarySearch.tsx", "./owner/OwnerEntry.tsx", "./owner/OwnerApp.tsx", "./owner/OwnerBagrut.tsx", "./owner/OwnerLibrary.tsx", "./owner/OwnerLibrarySubmissions.tsx", "./invite/InviteEntry.tsx", "./handoff/HandoffEntry.tsx", "./qrLogin/QrEntry.tsx", "./qrLogin/QrSignInEntry.tsx", "./pwa/DeferredInstallGuidanceDialog.tsx"], { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 const ALL = import.meta.glob(["./**/*.ts", "./**/*.tsx", "!./**/*.test.ts", "!./**/*.test.tsx"], { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 
 /** [file, component, module path, stable key] — the protected lazy views. */
 const PROTECTED: [string, string, string, string][] = [
   // App.tsx — role gates and teacher / builder destinations
   ["./App.tsx", "StudentPortal", "./StudentPortal", "student-portal"],
+  // P2 (initial bundle headroom) — the teacher's app shell: its own chunk behind the gate, which renders it directly once preloaded.
+  ["./shell/TeacherAppShellGate.tsx", "TeacherAppShell", "./TeacherAppShell", "teacher-app-shell"],
   ["./App.tsx", "TeacherPlatform", "./TeacherPlatform", "teacher-platform"],
   ["./App.tsx", "ProjectTracker", "./projects/ProjectTracker", "teacher-project-tracker"],
   ["./App.tsx", "ProjectHub", "./projects/ProjectHub", "teacher-project-hub"],

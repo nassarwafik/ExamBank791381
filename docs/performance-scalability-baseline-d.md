@@ -226,6 +226,11 @@ list and about 14 s for every open of the assignments page (its 10 500 user docu
 The initial graph is **0.1 KB under its budget**: the next change that adds anything to the first load will fail the guard. That is a
 budget decision for the owner (raise it, or move code out of the initial graph first); this phase changes neither.
 
+**Update (Phase P2, `docs/performance-initial-bundle-p2.md`):** code moved out of the initial graph, budget unchanged. On `907658d6`
+the initial graph was 127,871 B gzip (129 B of headroom); after P2 it is **121,765 B (118.9 KB), 6,235 B of headroom**: the teacher's
+app shell is its own preloaded chunk and the Question Type Catalog no longer loads at startup. CSS is byte-identical. Every other
+budget keeps its headroom within a few bytes; the Learning Reader's first load has 721 B left (739 B before), see that document.
+
 ## How to re-run
 
 - Counts of the student exam path (deterministic, in CI): `npx vitest run api/tests/exam-path-storage-counts-d.test.js`.
