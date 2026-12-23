@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { createHash } from "node:crypto";
-import { sha256Hex, copyBinding, copyOwner, mayStillBeNeeded, END_GRACE_MS } from "./deviceBinding";
+import { sha256Hex, copyBinding, copyOwner, mayStillBeNeeded, END_GRACE_MS, NO_END_BACKSTOP_MS } from "./deviceBinding";
 import { writeJournal, readJournal, pruneJournals, unsentJournalCount, clearJournalsAtSignOut } from "./answerJournal";
 import { rememberStrictExit, pendingStrictExit, clearStrictExit, pruneStrictExitMarkers } from "./strictExitMarker";
 import { clearCopiesAtSignOut, unsentCopiesOfSession } from "./sharedDevice";
@@ -36,13 +36,23 @@ describe("sha256Hex / the opaque binding", () => {
     expect(copyOwner("s1")).not.toBe(copyOwner("s2"));
     expect(copyOwner("")).toBe("");
   });
-  it("mayStillBeNeeded: until the attempt's end + 3 days; no known end → always", () => {
+  it("mayStillBeNeeded: until the attempt's end + 3 days; no known end → 30 days after the last edit (a marker: always)", () => {
     const now = 100 * DAY;
     expect(mayStillBeNeeded(now - 10 * DAY, now + 1, now)).toBe(true);
     expect(mayStillBeNeeded(now - 10 * DAY, now - END_GRACE_MS + 1, now)).toBe(true);
     expect(mayStillBeNeeded(now - 10 * DAY, now - END_GRACE_MS, now)).toBe(false);
     expect(mayStillBeNeeded(now - 1, now - 5 * DAY, now)).toBe(true);           // written after that end: counted from the write
-    expect(mayStillBeNeeded(now - 400 * DAY, 0, now)).toBe(true);
+    expect(NO_END_BACKSTOP_MS).toBe(30 * DAY);
+    expect(mayStillBeNeeded(now - 30 * DAY + 3600000, 0, now)).toBe(true);             // 29 d 23 h after the last edit: kept
+    expect(mayStillBeNeeded(now - 30 * DAY + 1, 0, now)).toBe(true);
+    expect(mayStillBeNeeded(now - 30 * DAY, 0, now)).toBe(false);                      // 30 d: removed
+    expect(mayStillBeNeeded(now - 400 * DAY, 0, now)).toBe(false);
+    expect(mayStillBeNeeded(now - 400 * DAY, 0, now, Infinity)).toBe(true);            // a marker has no backstop
+    // the backstop never touches a copy whose end is known: written 35 days ago, its attempt ends in 5 days → kept; and 2 days
+    // after that end (37 days after the write) → still kept; 3 days after it → removed
+    expect(mayStillBeNeeded(now - 35 * DAY, now + 5 * DAY, now)).toBe(true);
+    expect(mayStillBeNeeded(now - 37 * DAY, now - 2 * DAY, now)).toBe(true);
+    expect(mayStillBeNeeded(now - 38 * DAY, now - END_GRACE_MS, now)).toBe(false);
   });
 });
 
@@ -75,6 +85,48 @@ describe("answer copies: the copy written before B3 (v1, ids in its name)", () =
     clearJournalsAtSignOut("s1");
     expect(localStorage.getItem("examBankAnswerJournal:v1:s1:a1")).toBeNull();
     expect(readJournal("s2", "a1")).not.toBeNull();
+  });
+});
+
+describe("answer copies: the 30-day backstop for a copy with no known end (owner decision O3, 2026-12-23)", () => {
+  const writtenAgo = (ms: number, sid: string, aid: string, endsInMs: number | null = null) => {
+    const clock = vi.spyOn(Date, "now").mockReturnValue(Date.now() - ms);
+    writeJournal(entry(sid, aid, endsInMs));
+    clock.mockRestore();
+  };
+  it("no known end: kept (read, counted, not pruned) 29 d 23 h after the last edit; removed at 30 days", () => {
+    writtenAgo(30 * DAY - 3600000, "s1", "a1");
+    writtenAgo(30 * DAY, "s1", "a2");
+    expect(unsentJournalCount("s1")).toBe(1);
+    pruneJournals();
+    expect(readJournal("s1", "a1")).not.toBeNull();
+    expect(readJournal("s1", "a2")).toBeNull();
+    expect(Object.keys(localStorage)).toEqual(["examBankAnswerJournal:v2:" + copyBinding("s1", "a1")]);
+  });
+  it("a known end beyond 30 days is never cut by the backstop: written 35 days ago for an attempt ending in 5 days → kept", () => {
+    writtenAgo(35 * DAY, "s1", "a1", 40 * DAY);
+    pruneJournals();
+    expect(readJournal("s1", "a1")).not.toBeNull();
+    expect(unsentJournalCount("s1")).toBe(1);
+  });
+  it("a known end passed less than 3 days ago, written 32 days ago: still within its grace → kept", () => {
+    writtenAgo(32 * DAY, "s1", "a1", 30 * DAY);                                        // ended 2 days ago
+    pruneJournals();
+    expect(readJournal("s1", "a1")).not.toBeNull();
+  });
+  it("each edit restarts the 30 days (the backstop counts from the last edit)", () => {
+    writtenAgo(40 * DAY, "s1", "a1");
+    writtenAgo(29 * DAY, "s1", "a1");                                                  // edited again 29 days ago
+    pruneJournals();
+    expect(readJournal("s1", "a1")).not.toBeNull();
+  });
+  it("a strict-exit marker with no known end has no backstop: kept 31 days after it was written", () => {
+    const clock = vi.spyOn(Date, "now").mockReturnValue(Date.now() - 31 * DAY);
+    rememberStrictExit("a1", ID, "s1");
+    clock.mockRestore();
+    sessionStorage.clear();
+    pruneStrictExitMarkers();
+    expect(pendingStrictExit("a1", "s1")).toEqual(ID);
   });
 });
 

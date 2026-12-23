@@ -12,8 +12,8 @@
 // - the copy is stored under an OPAQUE name (deviceBinding.ts: a digest of the student and the assignment) and holds neither id;
 //   a copy written by an earlier version (v1, ids in its name) is still read for its own student and moved to the opaque name when
 //   it is next read or written (it keeps its 3-day lifetime; the housekeeping removes it after that) — never lost at the update;
-// - it is kept while its attempt may still accept it (its last known end + 3 days; no known end → not removed by age), so a
-//   cleanup never deletes answers that could still be sent;
+// - it is kept while its attempt may still accept it (its last known end + 3 days; no known end → 30 days after its last edit,
+//   owner decision 2026-12-23), so a cleanup never deletes answers whose attempt is known to still accept them;
 // - a sign-out removes the student's OWN copies (after the page asked, when some are unsent) and every copy no longer needed;
 //   another student's copy that may still be sent is kept for that student.
 import { copyBinding, copyOwner, mayStillBeNeeded } from "./deviceBinding";

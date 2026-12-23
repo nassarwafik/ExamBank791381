@@ -240,12 +240,20 @@ describe("B3 — the cleanup never removes answers that may still be sent", () =
     await waitFor(() => expect(writesSent().some(w => w.value === "قبل العطلة")).toBe(true));
   });
 
-  it("untimed with no due date: the copy is still restored 10 days later (no known end: not removed by age)", async () => {
+  it("untimed with no due date: the copy is still restored 10 days later (no known end: kept 30 days after its last edit)", async () => {
     server = stateFor("untimed");
     await typeOfflineAndClose(TOKEN_A, "واجب مفتوح");
     deviceClockAhead(10 * DAY);
     const a = await ready("untimed", { token: TOKEN_A });
     await waitFor(() => expect(area(a).value).toBe("واجب مفتوح"));
+  });
+
+  it("untimed with no due date, 30 days after the last edit (owner backstop, 2026-12-23): any exam page opening removes the copy", async () => {
+    server = stateFor("untimed");
+    await typeOfflineAndClose(TOKEN_A, "منذ شهر");
+    deviceClockAhead(30 * DAY + 60000);
+    await ready("untimed", { token: TOKEN_B });
+    expect(Object.keys(localStorage).filter(k => k.startsWith("examBankAnswerJournal"))).toEqual([]);
   });
 
   it("PIN: timed, the attempt ended more than 3 days ago: the copy is removed when any exam page opens on the device", async () => {

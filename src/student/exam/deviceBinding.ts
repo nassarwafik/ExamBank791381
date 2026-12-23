@@ -58,9 +58,13 @@ export const copyOwner = (studentId: string): string => studentId ? digest("tadr
 // A copy is useful only while its attempt may still accept it. The page records the attempt's last known end (`until`, on the device
 // clock: the server's end translated with the server-anchored clock) and a copy is removed once that end is past by END_GRACE_MS (the
 // D1 lifetime, 3 days, now counted from the attempt's end instead of the last edit, so a later due date or a teacher's extension
-// within those days still finds it). A copy whose attempt has no known end (untimed, no due date) is not removed by age: only when the
-// server reports the attempt over, by its student's own sign-out, or when it is sent. Owner decisions (§6) may shorten both.
+// within those days still finds it). A copy whose attempt has no known end (untimed, no due date) is kept for NO_END_BACKSTOP_MS
+// after its last edit (owner decision O3, 2026-12-23: 30 days), unless it is sent, the server reports the attempt over, or its student
+// signs out. The backstop never shortens the life of a copy whose end is known (until > 0): that one always lives to its end + 3 days.
+// The strict-exit marker passes no backstop (Infinity): it holds no answer and no id, and it is what keeps an exited strict attempt
+// from being continued (design record §5).
 export const END_GRACE_MS = 3 * 24 * 60 * 60 * 1000;
-/** Whether a copy written at `at` for an attempt whose last known end is `until` (0 = none known) may still be needed at `now`. */
-export const mayStillBeNeeded = (at: number, until: number, now: number): boolean =>
-  until > 0 ? now < Math.max(at, until) + END_GRACE_MS : true;
+export const NO_END_BACKSTOP_MS = 30 * 24 * 60 * 60 * 1000;
+/** Whether a copy last written at `at` for an attempt whose last known end is `until` (0 = none known) may still be needed at `now`. */
+export const mayStillBeNeeded = (at: number, until: number, now: number, noEndBackstopMs: number = NO_END_BACKSTOP_MS): boolean =>
+  until > 0 ? now < Math.max(at, until) + END_GRACE_MS : now < at + noEndBackstopMs;

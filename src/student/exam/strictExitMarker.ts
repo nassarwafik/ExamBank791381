@@ -130,7 +130,7 @@ export function pruneStrictExitMarkers(now = Date.now()): void {
         continue;
       }
       const ok = !!v && typeof v.binding === "string" && k === durableKey(v.binding) && typeof v.owner === "string";
-      if (!ok || !mayStillBeNeeded(v!.at ?? now, v!.until ?? 0, now)) localStorage.removeItem(k);
+      if (!ok || !mayStillBeNeeded(v!.at ?? now, v!.until ?? 0, now, Infinity)) localStorage.removeItem(k);   // no backstop for a marker
     }
   } catch { /* ignore */ }
 }

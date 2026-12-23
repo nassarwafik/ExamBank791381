@@ -81,11 +81,14 @@ and came back on Thursday, before the due date, found nothing. B3 keeps a copy w
   page itself still reads the device clock only for its pre-existing `serverNow` fallback (source guard).
 - `mayStillBeNeeded(at, until, now)`: with a known end, kept until `max(at, until) + 3 days` (`END_GRACE_MS`, D1's 3 days, now
   counted from the end — a teacher's extension or a late window within those days still finds the copy); **with no known end
-  (untimed, no due date) it is not removed by age at all** — only when it is sent, when the server reports the attempt over and
-  the page adopts the server's state, or by the student's own sign-out.
+  (untimed, no due date) it is kept 30 days after its last edit** (`NO_END_BACKSTOP_MS`, owner decision O3 of 2026-12-23; each
+  edit restarts the 30 days), unless it is sent first, the server reports the attempt over and the page adopts the server's
+  state, or its student signs out. **The backstop never applies to a copy whose end is known**: such a copy always lives to its
+  end + 3 days, however long after its last edit that is.
+- The strict-exit marker passes no backstop: a marker with no known end is kept until its exit is answered (§5, L11).
 - **Housekeeping** (`pruneDeviceCopies`) runs when an exam page opens, when a student's pages open (StudentShell, i.e. after a
-  sign-in or a reload) and at every sign-out. It removes, for any student, every copy past its end + 3 days and every copy that
-  cannot be read or whose name does not match its content.
+  sign-in or a reload) and at every sign-out. It removes, for any student, every copy past its end + 3 days, every copy with no
+  known end 30 days after its last edit, and every copy that cannot be read or whose name does not match its content.
 
 The housekeeping is presentation only: the server never relies on it, and a copy kept longer is never restored into an attempt
 the server does not report live and writable. The D1 removals are unchanged: a copy leaves as soon as nothing is unsent, and when
@@ -114,7 +117,9 @@ end + 3 days rule is for copies left behind by a closed tab, a lost connection o
 The durable marker is now stored under the opaque name with the opaque owner (§2) and records the attempt's last known end; the
 housekeeping removes it 3 days after that end (the server ended that attempt by its deadline long before). A marker with **no**
 known end (untimed, no due date) is kept until its exit is answered or the server reports the attempt over, because it is what
-keeps an exited strict attempt from being continued — the safe side. It still survives the sign-out (§4.3).
+keeps an exited strict attempt from being continued — the safe side. The 30-day backstop of the answer copies (O3) is not applied
+to markers for that reason: a marker holds no answer and no id, and removing it could let an exited strict attempt with no due
+date be continued if its exit never reached the server. It still survives the sign-out (§4.3).
 
 ### L10 — the marker's attempt identity and another attempt's marker
 
@@ -139,17 +144,29 @@ the attempt editable on the next open. Options considered:
 A marker that cannot be **read** (or is corrupt) still lets the page open the attempt (fail-open as before): the server remains
 the authority and refuses a stale write with 409; this never grades an older draft.
 
-## 6. Owner decisions (B3 implements the option that loses no answer)
+## 6. Owner decisions
+
+The owner answered O1–O4 and O7 on **2026-12-23**, choosing the recommended option each time; O5 and O6 stay as documented below.
+
+| # | Owner decision (2026-12-23) | In B3 |
+|---|---|---|
+| O1 | the student's own copies + every copy no longer needed, asking first | implemented (§4) |
+| O2 + O3 | 3 days after the attempt's end, **plus a 30-day backstop**: a copy with no known end is removed 30 days after its last edit | implemented (§3); the backstop never shortens a copy whose end is known; markers excluded (§5) |
+| O4 | a school lab mode with a **per-class teacher toggle** | **a later, separate phase approved by the owner** — not in B3 |
+| O7 | bind the other per-device student data (project diagram draft, solved marks, reader position) to the student | **a small later phase approved by the owner** — not in B3 |
+| O5, O6 | not decided | documented below, unchanged |
+
+The options as they were put to the owner:
 
 | # | Decision | Options | Implemented / recommended |
 |---|---|---|---|
-| O1 | What «تسجيل الخروج» removes | (a) the student's own copies + every copy no longer needed, asking first when own unsent answers exist; (b) every student's copies (D1); (c) nothing | **(a)**, recommended: (b) deletes another student's unsent answers; (c) leaves a student's answers on a lab computer after they chose to leave |
-| O2 | Grace after the attempt's end | (a) 3 days (D1's length); (b) 1 day; (c) at once | **(a)**, recommended for now: an extension or a late window granted the next school day still finds the copy. (c) suits a lab mode (O4) |
-| O3 | A copy with no known end (untimed, no due date) | (a) never removed by age; (b) a 30-day backstop; (c) 3 days after the last edit (D1) | **(a)**, recommended: (c) is the loss this phase fixes; (b) is acceptable if the owner wants a ceiling — the copy is then lost only after 30 days without opening the assignment |
-| O4 | A "school lab" mode | (a) a per-class teacher toggle; (b) per school, by the owner; (c) a device-wide switch on the sign-in page. In lab mode: copies only in `sessionStorage` (gone with the tab), a short grace (O2 c), the sign-out always removes | **not built** (it is a product choice and needs a server-side setting for (a)/(b)); recommended **(a)**, delivered with the class settings |
+| O1 | What «تسجيل الخروج» removes | (a) the student's own copies + every copy no longer needed, asking first when own unsent answers exist; (b) every student's copies (D1); (c) nothing | **owner: (a)** (2026-12-23): (b) deletes another student's unsent answers; (c) leaves a student's answers on a lab computer after they chose to leave |
+| O2 | Grace after the attempt's end | (a) 3 days (D1's length); (b) 1 day; (c) at once | **owner: (a)** (2026-12-23): an extension or a late window granted the next school day still finds the copy. (c) suits a lab mode (O4) |
+| O3 | A copy with no known end (untimed, no due date) | (a) never removed by age; (b) a 30-day backstop; (c) 3 days after the last edit (D1) | **owner: (b)** (2026-12-23) — the copy is removed only after 30 days without an edit; (c) is the loss this phase fixes |
+| O4 | A "school lab" mode | (a) a per-class teacher toggle; (b) per school, by the owner; (c) a device-wide switch on the sign-in page. In lab mode: copies only in `sessionStorage` (gone with the tab), a short grace (O2 c), the sign-out always removes | **owner: (a), in a later separate phase** (2026-12-23); not built in B3 (it needs a server-side class setting) |
 | O5 | Encrypt the copies with a key only the server holds | (a) not now (binding + opaque names); (b) a per-session key from the API, the copy unreadable after sign-out | **(a)**; (b) needs an API change and loses the copy when the key cannot be fetched offline — recommended only together with O4 |
 | O6 | L9's last gap (a tab closed by force during the exit's save with storage refusing the marker) | (a) the question before closing + keepalive exit (now); (b) an exit request carrying the answers, saved then graded atomically by the server | **(a)**; recommended **(b)** as a small API phase (the server stays the authority, no older draft can be graded) |
-| O7 | Other student data on the device (§1.2): book tool drafts, the project diagram draft, solved marks, reader position | (a) unchanged (CE5 §6-2: per device, book practice only); (b) bind each to the student (opaque owner, as here) and clear the student's at sign-out | **(a)** in B3 (out of the exam scope); recommended **(b)** for the project diagram draft and the solved marks first |
+| O7 | Other student data on the device (§1.2): book tool drafts, the project diagram draft, solved marks, reader position | (a) unchanged (CE5 §6-2: per device, book practice only); (b) bind each to the student (opaque owner, as here) and clear the student's at sign-out | **owner: (b), in a small later phase** (2026-12-23); unchanged in B3 (out of the exam scope) |
 
 ## 7. Files
 
@@ -197,9 +214,15 @@ markers.
 pass): **Y13 KILLED**, **Y19 KILLED** (by "another attempt number: the live attempt stays editable, no exit is sent, the marker is
 removed"). The same mutants on the head (P6, P7 below): KILLED.
 
+The backstop follow-up (O3, 2026-12-23) added one page test ("no due date, 30 days after the last edit: removed"); it is not a
+fail-first test — the baseline already removed every copy 3 days after its last edit — it pins the new ceiling. The page file now
+has 17 tests.
+
 ### 8.2 Unit tests
 
-`src/student/exam/deviceCopies.b3.test.ts` (20): SHA-256 against FIPS vectors and Node `crypto` (1–2 blocks, 1000 bytes, Arabic);
+`src/student/exam/deviceCopies.b3.test.ts` (25; 5 of them for the 30-day backstop: 29 d 23 h kept / 30 d removed, a known end
+beyond 30 days kept, a known end within its grace written 32 days ago kept, each edit restarts the 30 days, a marker has no
+backstop): SHA-256 against FIPS vectors and Node `crypto` (1–2 blocks, 1000 bytes, Arabic);
 distinct names; `mayStillBeNeeded` boundaries; the v1 copy (read for its student only, moved, 3-day lifetime, sign-out); retention
 and the sign-out scope; moved or forged records; the marker's stored answer (stored / no student / blocked / accepted but not kept
 / full then freed); B2 markers (honoured for their student, moved); prune boundaries; the shell helpers.
@@ -256,6 +279,19 @@ TIMEOUT**. Harness: `run.cjs` (exact-text mutants, `--bail=1`, a timeout is neve
 | P7 | StudentExamPage | Y19 (another attempt's marker kept) | KILLED | L10 another attempt number |
 | P8 | StudentExamPage | the `pagehide` exit's marker records no end | SURVIVED → **KILLED** | timed `pagehide` exit, marker pruned |
 | P9 | StudentExamPage | the hold is never released | KILLED | L9 refused |
+
+**Backstop follow-up (O3, 2026-12-23)** — 8 mutants on the backstop, same harness: **8/8 KILLED, 0 TIMEOUT**.
+
+| Id | Planted defect | Outcome | Killed by |
+|---|---|---|---|
+| K1 | no backstop (no known end kept forever) | KILLED | page: no due date, 30 days after the last edit, removed |
+| K2 | the backstop also cuts copies whose end is known | KILLED | `mayStillBeNeeded` boundaries (known end beyond 30 days kept) |
+| K3 | kept at exactly 30 days (`<=`) | KILLED | `mayStillBeNeeded` boundaries |
+| K4 | backstop 31 days | KILLED | `mayStillBeNeeded` boundaries |
+| K5 | backstop 29 days | KILLED | `mayStillBeNeeded` boundaries |
+| K6 | backstop counted from the end slot, not the last edit | KILLED | `mayStillBeNeeded` boundaries |
+| K7 | the marker gets the backstop too | KILLED | a marker with no known end kept 31 days |
+| K8 | known end: no grace | KILLED | `mayStillBeNeeded` boundaries |
 
 ### 8.4 Tests whose expectation changed (deliberately, with the behaviour)
 
