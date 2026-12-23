@@ -27,6 +27,10 @@ Found by searching every `localStorage`, `sessionStorage`, `indexedDB`, `caches`
 
 ### 1.2 Other student data on the device (reported, not changed by B3)
 
+**B4** (`docs/enterprise-student-device-data-b4.md`, owner decision O7) bound the project diagram draft, the «✓ حُلَّ» marks, the reader
+position and the visited marks to their student under opaque names and clears them at the student's own sign-out; the course-book tool
+drafts stay per device (CE5). The table below is the state B3 found.
+
 | Data | Where | Note |
 |---|---|---|
 | Session token, role, display name | per tab: `examBankBuilderToken`, `examBankSessionRole`, `examBankSessionDisplayName` | removed by the sign-out; never in `localStorage`; never written by B3 |
@@ -70,7 +74,8 @@ needs an API change (owner decision **O5**). No password and no token is ever st
 record they are keyed by the exam's question ids (`answers: {<examQuestionId>: …}`). A classmate who uses the same device after a
 student, opens the browser's developer tools and recognises the question ids (for example because they sit the same exam) can read
 that student's unsent answers for as long as the copy is kept (§3: until it is sent, the student signs out, or its attempt's end
-+ 3 days / the 30-day backstop). The app never shows them, and a sign-out by their owner removes them (§4). This is accepted under
++ 3 days / the 30-day backstop — or, with a strict exit still pending and no known end, as long as that exit's marker stays on this
+device: the R11 exemption of §3). The app never shows them, and a sign-out by their owner removes them (§4). This is accepted under
 the owner's decisions O1–O4 of 2026-12-23: the copies that only `sessionStorage` would hold (gone with the tab) and the shorter
 grace belong to the school lab mode, a later phase (O4), and encryption with a server-held key is O5.
 
@@ -184,7 +189,7 @@ The owner answered O1–O4 and O7 on **2026-12-23**, choosing the recommended op
 | O1 | the student's own copies + every copy no longer needed, asking first | implemented (§4) |
 | O2 + O3 | 3 days after the attempt's end, **plus a 30-day backstop**: a copy with no known end is removed 30 days after its last edit | implemented (§3); the backstop never shortens a copy whose end is known; markers excluded (§5); **a copy whose attempt has a pending strict exit (live marker) is exempt (Review Fix 1, R11)**: without it, 30 days on, the marker remained and the resumed exit was graded without the newest answers |
 | O4 | a school lab mode with a **per-class teacher toggle** | **a later, separate phase approved by the owner** — not in B3 |
-| O7 | bind the other per-device student data (project diagram draft, solved marks, reader position) to the student | **a small later phase approved by the owner** — not in B3 |
+| O7 | bind the other per-device student data (project diagram draft, solved marks, reader position) to the student | **a small later phase approved by the owner** — not in B3; done in **B4** (`docs/enterprise-student-device-data-b4.md`) |
 | O5, O6 | not decided | documented below, unchanged |
 
 The options as they were put to the owner:
