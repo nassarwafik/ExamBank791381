@@ -21,7 +21,7 @@ tests).
 | `StudentReader` (student portal) | a student's book | — | gives the student's name to the Reader (§2) |
 | `LearningMaterialsPage` (teacher's library and preview) | a teacher's book | the device-wide name | unchanged |
 | `StudentExamPage`, `ExamPreview` | an exam's tool bar (no `labHandoff`) | no draft | unchanged: no draft, whatever name is given; since Review Fix 1 the tool bar holds **no lab name at all** outside a book, so neither the exam's lab nor its «محرّر المخططات» «من مختبر الشبكات» can reach a draft (§2, §10) |
-| `NetworkBuildActivity` («ابنِ الشبكة» exercises) | the book's pages | its own `eb.networkBuild.v1.<blockId>`, never this name | unchanged (§5, F2) |
+| `NetworkBuildActivity` («ابنِ الشبكة» exercises) | the book's pages | its own `eb.networkBuild.v1.<blockId>`, never this name | unchanged (§5, F2); **resolved by B6** (`docs/enterprise-student-book-drafts-b6.md`): a student's own draft |
 | `scripts/check-network-lab-browser.mjs` | the **teacher's** book in Chromium (certification only, not in a workflow) | restores the device-wide draft after a reload | unchanged; passes on the head (§6.5) |
 
 ## 2. Binding
@@ -237,6 +237,7 @@ restores the network from the draft» — the device-wide draft of the teacher's
 
 **Findings outside this phase's scope** (reported, not changed — the phase binds the network lab only). **Owner decision of 2026-12-23**
 (question window): F1 and F2 become **phase B6, right after B5**, with the teacher unchanged; B5 writes no code for either.
+**Both resolved by B6** (`docs/enterprise-student-book-drafts-b6.md`).
 
 - **F1 — the book's diagram editor → a project's exam form. Severity: HIGH** (the same class as the leak B5 closes, into another
   student's project exam form). A student's book tool bar offers «أرفق بالاستمارة» in «محرّر المخططات» (DG21, `StudentToolDock`
@@ -249,6 +250,9 @@ restores the network from the draft» — the device-wide draft of the teacher's
   for both students (A builds 3 PCs in the book's lab and presses «ارسمها في محرّر المخططات»; B opens the book's «محرّر المخططات»: A's
   topology PC1–PC3 and «أرفق بالاستمارة»). Identical on the baseline: pre-existing, not made worse by B5. B5 only stops that draft from
   receiving **another** student's network through «من مختبر الشبكات».
+  **Resolved by B6** (`docs/enterprise-student-book-drafts-b6.md` §2, §5): in a student's book the diagram draft is the student's own
+  (`eb.diagramEditor.draft.v2:<owner>`), none without a readable student; the student's sign-out removes it, asking first; the device-wide
+  draft stays the teacher's and is never read for a student.
 - **F2 — «ابنِ الشبكة» drafts.** `eb.networkBuild.v1.<blockId>` (`labConfig.ts`) is per device. A student opening the same exercise sees
   the previous student's network, and «تحقّق من شبكتي» sends it to the server, which may record a Study-Practice result for it
   (`NetworkBuildActivity`: «لا يُحسب في نقاط القوة» only when the server says `study: false`). It never reaches a project. B4 listed it
@@ -256,7 +260,9 @@ restores the network from the draft» — the device-wide draft of the teacher's
   (practice integrity and privacy; no official grade). The independent review also showed that A's draft **unfolds an exercise marked
   `afterQuestions`** for B (`NetworkBuildActivity` `hasDraft`): the folding that keeps the answer's network hidden until the page's
   questions are answered does not apply to B, B sees A's two devices, and B's «تحقّق من شبكتي» sends A's network. Identical on the
-  baseline.
+  baseline. **Resolved by B6** (`docs/enterprise-student-book-drafts-b6.md` §2, §5): each exercise's draft is the student's own
+  (`eb.networkBuild.v2:<owner>:<digest>`), `afterQuestions` follows the student's own draft only, and the sign-out removes them, asking
+  first; the device-wide drafts stay the teacher's.
 
 ## 8. Files
 
@@ -282,7 +288,8 @@ restores the network from the draft» — the device-wide draft of the teacher's
 - **Pre-B5 networks** are not shown to their student again (§3, B5-Q1).
 - **Retention** as B4: until the student's own sign-out; a lab computer where students only close the tab keeps each student's network,
   bound and never shown to another student, until the school lab mode (B3's O4).
-- **F1 and F2** (§7) are outside this phase: phase B6, right after B5 (owner decision 2026-12-23).
+- **F1 and F2** (§7) are outside this phase: phase B6, right after B5 (owner decision 2026-12-23) — resolved by B6
+  (`docs/enterprise-student-book-drafts-b6.md`).
 
 ## 10. Review Fix 1 (independent review of `2b38d22d`: NOT READY, one mandatory finding)
 
