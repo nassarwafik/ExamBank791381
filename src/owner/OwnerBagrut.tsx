@@ -240,6 +240,10 @@ export default function OwnerBagrut({ token, onSignedOut }: { token: string; onS
                 setNotice(on ? "صار تطبيق الاستيراد في الطبقة يحتاج موافقة مركّز ثانٍ." : "صار مركّز واحد يطبّق الاستيراد في الطبقة.");
                 reload();
               })}
+              onBuild={on => send(() => ownerBagrutApi.coordinatorBuild(token, c.cohortId, on), () => {
+                setNotice(on ? "صار مركّز الطبقة يبنيها: ينشئ الصفوف والمعلمين ويضيف الطلاب ومعلّمي المواد." : "توقف بناء المركّز للطبقة. ما أنشأه يبقى كما هو.");
+                reload();
+              })}
               onAsk={setPending} onExport={() => void exportCohort(c.cohortId)} onDelete={confirmLabel => deleteCohort(c.cohortId, confirmLabel)} />
           ))}
         </ul>
@@ -248,11 +252,11 @@ export default function OwnerBagrut({ token, onSignedOut }: { token: string; onS
   );
 }
 
-function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSignedOut, onRename, onAddHomeroom, onAddCoordinator, onAddPrincipal, onAddSubjectTeacher, onArchive, onTwoPerson, onTwoPersonImport, onAsk, onExport, onDelete }: {
+function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSignedOut, onRename, onAddHomeroom, onAddCoordinator, onAddPrincipal, onAddSubjectTeacher, onArchive, onTwoPerson, onTwoPersonImport, onBuild, onAsk, onExport, onDelete }: {
   cohort: BagrutCohort; token: string; teachers: ManagedTeacher[]; busy: boolean; school: string; teacherName: (accountId: string) => string; onSignedOut: () => void;
   onRename: (name: string) => void; onAddHomeroom: (classId: string) => void; onAddCoordinator: (accountId: string, name: string) => void;
   onAddPrincipal: (accountId: string, name: string) => void; onAddSubjectTeacher: (accountId: string, subjectIds: string[], name: string) => void; onAsk: (p: Pending) => void;
-  onArchive: (archived: boolean) => void; onTwoPerson: (on: boolean) => void; onTwoPersonImport: (on: boolean) => void; onExport: () => void; onDelete: (confirmLabel: string) => void;
+  onArchive: (archived: boolean) => void; onTwoPerson: (on: boolean) => void; onTwoPersonImport: (on: boolean) => void; onBuild: (on: boolean) => void; onExport: () => void; onDelete: (confirmLabel: string) => void;
 }) {
   const [deleting, setDeleting] = useState(false);
   const [typed, setTyped] = useState("");
@@ -293,6 +297,7 @@ function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSign
   const archived = cohort.status === "archived";
   const twoPerson = cohort.twoPersonActivation === true;   // BGR37
   const twoPersonImport = cohort.twoPersonImport === true;   // BGR41
+  const build = cohort.coordinatorBuild === true;   // BGR44
 
   return (
     <li className="eb-owner-teacher" aria-label={cohort.label}>
@@ -421,6 +426,16 @@ function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSign
         {twoPersonImport
           ? <button type="button" className="eb-owner-secondary" disabled={busy} onClick={() => onTwoPersonImport(false)} aria-label={"إيقاف الموافقة الثانية على الاستيراد في " + who}>إيقاف الموافقة الثانية</button>
           : !archived && <button type="button" className="eb-owner-secondary" disabled={busy || cohort.coordinators.length < 2} onClick={() => onTwoPersonImport(true)} aria-label={"تشغيل الموافقة الثانية على الاستيراد في " + who}>تشغيل الموافقة الثانية</button>}
+      </div>
+
+      <h3 className="eb-owner-h3">المركّز يبني الطبقة</h3>
+      <p className="eb-owner-hint">{build
+        ? "مفعّل: ينشئ مركّز الطبقة صفوفًا جديدة وحسابات مربّيها، ويضيف الطلاب، ويعيّن معلّمي المواد، بعد التحقق بخطوتين. كل عملية تُسجَّل في سجلّك باسمه."
+        : "غير مفعّل: أنت وحدك تنشئ الصفوف والمعلمين وتضيف الطلاب. عند التشغيل يرى المركّز أسماء معلمي المنصة ليختار منهم، واسم طالب له حساب سابق إذا كتب رقم هويته."}</p>
+      <div className="eb-owner-actions">
+        {build
+          ? <button type="button" className="eb-owner-secondary" disabled={busy} onClick={() => onBuild(false)} aria-label={"إيقاف بناء المركّز للطبقة " + who}>إيقاف بناء المركّز</button>
+          : !archived && <button type="button" className="eb-owner-secondary" disabled={busy} onClick={() => onBuild(true)} aria-label={"تشغيل بناء المركّز للطبقة " + who}>تشغيل بناء المركّز</button>}
       </div>
 
       <h3 className="eb-owner-h3">المديرون (أعداد فقط)</h3>

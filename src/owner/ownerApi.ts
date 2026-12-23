@@ -466,7 +466,7 @@ export type BagrutCohortHomeroom = { classId: string; name: string; teacherId: s
 export type BagrutCohortCoordinator = { accountId: string; username: string; displayName: string; enrolled: boolean };
 /** BGR38 — the owner's retention period for archived layers (null: no layer is ever due). */
 export type BagrutRetention = { rev: number; keepYears: number | null };
-export type BagrutCohort = { cohortId: string; label: string; graduationYear: number; schoolId: string | null; status?: "active" | "archived"; archivedAt?: string | null; twoPersonActivation?: boolean; twoPersonImport?: boolean; retentionDueAt?: string | null; retentionDue?: boolean; homerooms: BagrutCohortHomeroom[]; coordinators: BagrutCohortCoordinator[]; principals?: BagrutCohortCoordinator[]; subjectTeachers?: (BagrutCohortCoordinator & { subjectIds: string[] })[]; subjects?: { subjectId: string; label: string }[] };
+export type BagrutCohort = { cohortId: string; label: string; graduationYear: number; schoolId: string | null; status?: "active" | "archived"; archivedAt?: string | null; twoPersonActivation?: boolean; twoPersonImport?: boolean; coordinatorBuild?: boolean; retentionDueAt?: string | null; retentionDue?: boolean; homerooms: BagrutCohortHomeroom[]; coordinators: BagrutCohortCoordinator[]; principals?: BagrutCohortCoordinator[]; subjectTeachers?: (BagrutCohortCoordinator & { subjectIds: string[] })[]; subjects?: { subjectId: string; label: string }[] };
 /** BGR9 — a layer whose deletion started and did not finish: hidden from every reader until the owner finishes it. */
 export type BagrutUnfinishedDeletion = { cohortId: string; label: string; graduationYear: number };
 export type BagrutArchiveResult = { ok: true; cohortId: string; status: "active" | "archived"; changed: boolean };
@@ -497,6 +497,8 @@ export const ownerBagrutApi = {
   twoPerson: (token: string, cohortId: string, on: boolean) => bagrutPost<{ ok: true; cohortId: string; twoPersonActivation: boolean; changed: boolean }>(token, "two-person", { cohortId, on }),
   // BGR41 — applying an import batch needs a second coordinator's approval in this layer.
   twoPersonImport: (token: string, cohortId: string, on: boolean) => bagrutPost<{ ok: true; cohortId: string; twoPersonImport: boolean; changed: boolean }>(token, "two-person-import", { cohortId, on }),
+  // BGR44 — the layer's coordinators may build it: classes, teachers, students and subject teachers.
+  coordinatorBuild: (token: string, cohortId: string, on: boolean) => bagrutPost<{ ok: true; cohortId: string; coordinatorBuild: boolean; changed: boolean }>(token, "coordinator-build", { cohortId, on }),
   // BGR9 — deletes an EMPTY layer (the server refuses one with a homeroom or a coordinator, and a name that is not the layer's).
   deleteCohort: (token: string, cohortId: string, confirmLabel: string) => bagrutPost<{ ok: true; cohortId: string }>(token, "delete-cohort", { cohortId, confirmLabel }),
   /** BGR7 — the layer's report, read only (owner decision 3): a recent second-factor check; no identity number, no staff note. */

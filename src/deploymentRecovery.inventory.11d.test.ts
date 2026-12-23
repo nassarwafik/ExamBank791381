@@ -5,7 +5,7 @@
 // changing its key, or reusing a key fails here by name.
 import { describe, it, expect } from "vitest";
 
-const RAW = import.meta.glob(["./App.tsx", "./shell/TeacherAppShellGate.tsx", "./questionContent.tsx", "./teacher/TeacherIdentity.tsx", "./AssignmentReview.tsx", "./TeacherPlatform.tsx", "./gradebook/LazyClassGradebook.tsx", "./tutoring/LazyTutoringLessons.tsx", "./StudentPortal.tsx", "./projects/StudentProjectPanel.tsx", "./projects/examForm/ExamFormDiagramStarts.tsx", "./reports/ReportsCenter.tsx", "./learning/LearningMaterialsPage.tsx", "./learning/training/LearningReaderWithTraining.tsx", "./ui/useDeferredConfirm.tsx", "./learning/reader/LearningReader.tsx", "./learning/search/LibrarySearch.tsx", "./owner/OwnerEntry.tsx", "./owner/OwnerApp.tsx", "./owner/OwnerBagrut.tsx", "./owner/OwnerLibrary.tsx", "./owner/OwnerLibrarySubmissions.tsx", "./invite/InviteEntry.tsx", "./handoff/HandoffEntry.tsx", "./qrLogin/QrEntry.tsx", "./qrLogin/QrSignInEntry.tsx", "./pwa/DeferredInstallGuidanceDialog.tsx"], { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+const RAW = import.meta.glob(["./App.tsx", "./bagrutScreens/BagrutPage.tsx", "./shell/TeacherAppShellGate.tsx", "./questionContent.tsx", "./teacher/TeacherIdentity.tsx", "./AssignmentReview.tsx", "./TeacherPlatform.tsx", "./gradebook/LazyClassGradebook.tsx", "./tutoring/LazyTutoringLessons.tsx", "./StudentPortal.tsx", "./projects/StudentProjectPanel.tsx", "./projects/examForm/ExamFormDiagramStarts.tsx", "./reports/ReportsCenter.tsx", "./learning/LearningMaterialsPage.tsx", "./learning/training/LearningReaderWithTraining.tsx", "./ui/useDeferredConfirm.tsx", "./learning/reader/LearningReader.tsx", "./learning/search/LibrarySearch.tsx", "./owner/OwnerEntry.tsx", "./owner/OwnerApp.tsx", "./owner/OwnerBagrut.tsx", "./owner/OwnerLibrary.tsx", "./owner/OwnerLibrarySubmissions.tsx", "./invite/InviteEntry.tsx", "./handoff/HandoffEntry.tsx", "./qrLogin/QrEntry.tsx", "./qrLogin/QrSignInEntry.tsx", "./pwa/DeferredInstallGuidanceDialog.tsx"], { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 const ALL = import.meta.glob(["./**/*.ts", "./**/*.tsx", "!./**/*.test.ts", "!./**/*.test.tsx"], { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 
 /** [file, component, module path, stable key] — the protected lazy views. */
@@ -24,6 +24,8 @@ const PROTECTED: [string, string, string, string][] = [
   ["./App.tsx", "TeacherGamesPage", "./games/TeacherGamesPage", "teacher-games"],
   // BGR5 — «بجروتي+»: the screens of the Bagrut follow-up load only when a teacher with a layer or a homeroom class opens them.
   ["./App.tsx", "BagrutPage", "./bagrutScreens/BagrutPage", "teacher-bagrut"],
+  // BGR44 — «بناء الطبقة»: only the coordinator of a layer the owner opened loads it.
+  ["./bagrutScreens/BagrutPage.tsx", "BagrutBuild", "./BagrutBuild", "bagrut-build"],
   // TV9 — «تطوعي+»: the teacher's «التطوع» screens load only when an account with a scope in the module opens them.
   ["./App.tsx", "VolunteerPage", "./volunteerScreens/VolunteerPage", "teacher-volunteer"],
   ["./App.tsx", "TeacherMessagesPage", "./messages/TeacherMessagesPage", "teacher-messages"],

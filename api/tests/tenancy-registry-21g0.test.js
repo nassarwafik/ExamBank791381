@@ -79,6 +79,8 @@ const REGISTRY = {
     "bagrut-import.js": /scope: "layer" \}, \{ container, nowMs, deps[\s\S]*if \(!scope\.ok\) return scope\.response;/,
     // BGR7 — the reports: the scope before a student is read; the export is the layer's, with a fresh second factor.
     "bagrut-reports.js": /wanted = \{ cohortId, scope: "layer" \};[\s\S]*await resolveBagrutScope\(auth\.user, wanted, \{ container, nowMs, deps, \.\.\.\(exporting \? \{ window: SENSITIVE_WINDOW_MS \} : \{\}\), write: snapshotting, summary: !exporting && !snapshotting \}\);\s*if \(!scope\.ok\) return scope\.response;\s*const principal = scope\.via === \"principal\";[^\n]*\n\s*if \(principal && \(onlyClass \|\| cards\)\) return NOT_FOUND\(\);[\s\S]*readScopeRoster\(container, read,/,
+    // BGR44 — building the layer: the LAYER scope, then the owner's switch, before a class, an account or a student is read.
+    "bagrut-build.js": /scope: "layer" \}, \{ container, nowMs, deps,[^\n]*write: true \}\);\s*if \(!scope\.ok\) return scope\.response;\s*if \(!coordinatorBuild\(scope\.cohort\)\) return buildOff\(\);[\s\S]*if \(!scope\.classIds\.includes\(classId\)\) return null;/,
     "bagrut-rules.js": /await resolveBagrutScope\(auth\.user,[\s\S]*if \(!scope\.ok\) return scope\.response;[\s\S]*scope: "layer" \}, \{ container, nowMs, deps,[\s\S]*if \(!scope\.ok\) return scope\.response;/ },
   // TV1–TV8 — «تطوعي+»: a scope of its own BESIDE tenancy (docs/enterprise-volunteer-tv-plan.md §5.1). Every route resolves the
   // module's ONE scope authority and returns its refusal before anything is read; students only through the scope (readScopeRoster,
