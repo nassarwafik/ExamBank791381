@@ -513,7 +513,7 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
   const viewProps = (v: StudentView) => ({ className: "eb-sp-view is-" + v, "data-view": v, hidden: shown !== v });
 
   return (
-    <StudentShell quickNav={quickNav} school={school} studentName={data?.student.displayName || displayName} className={data?.classroom?.name || ""} onLogout={onLogout} onOpenGames={openGames && openGames.length === 0 ? undefined : () => { setGamesOpen(true); window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" }); }} onOpenMessages={messagesService ? () => openMessages("direct") : undefined} messagesUnread={messagesService ? messagesUnread : undefined} notifications={{
+    <StudentShell quickNav={quickNav} school={school} sessionToken={token} studentName={data?.student.displayName || displayName} className={data?.classroom?.name || ""} onLogout={onLogout} onOpenGames={openGames && openGames.length === 0 ? undefined : () => { setGamesOpen(true); window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" }); }} onOpenMessages={messagesService ? () => openMessages("direct") : undefined} messagesUnread={messagesService ? messagesUnread : undefined} notifications={{
       items: notif.items, counts: bellCounts, loading: notif.loading, error: notif.error,
       onOpenChange: next => { setNotifOpen(next); if (next) void loadNotifications(); },
       onSelect: selectNotification,

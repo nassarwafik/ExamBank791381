@@ -43,7 +43,7 @@ import {codingGradingStatusOf,shouldPollCodingGrading,scoreWithheld,withheldScor
 import {useCodingGradingPoll,type PollOutcome} from "./useCodingGradingPoll";
 import CodingGradingStatusPanel from "./student/CodingGradingStatusPanel";
 import {normalizeAttemptPolicy,formatRemaining} from "./assignments/attemptPolicy";
-import {rememberStrictExit,pendingStrictExit,clearStrictExit,sessionStillHolds} from "./student/exam/strictExitMarker";
+import {rememberStrictExit,pendingStrictExit,clearStrictExit,sessionStillHolds,pruneDeviceCopies} from "./student/exam/strictExitMarker";
 // Phase 20D.1 — the enterprise presentation engine (opt-in by a delivered `presentation` object; absent ⇒ the legacy themed page, unchanged).
 import PresentationRoot,{SectionPresentationScope} from "./presentation/PresentationRoot";
 import SolutionReplayList,{type SolutionReplayItem} from "./SolutionReplayList";   // Phase SIM-2 — «شاهد الحل يتحرك»
@@ -60,7 +60,7 @@ import {mergeStaleDraft} from "./student/exam/draftMerge";
 import {saveRetryDelay,exhaustedSaveGap,actionSaveRetryDelay,leadRemaining,retryTooLate} from "./student/exam/saveRetry";   // B2 — automatic retry of a failed save
 import ResultBreakdown,{type QuestionBreakdown} from "./student/exam/ResultBreakdown";
 import {LateWindowNotice,LateResultNote,type LateWindow} from "./student/exam/LateNotice";   // D5 (item 10)
-import {studentIdFromToken,readJournal,writeJournal,clearJournal,pruneExpiredJournals,type AnswerJournal} from "./student/exam/answerJournal";
+import {studentIdFromToken,readJournal,writeJournal,clearJournal,type AnswerJournal} from "./student/exam/answerJournal";
 // Phase 21E.3 — assessment integrity: the record of questions whose renderer could not recover (see student/exam/renderFailures.ts).
 // Phase T8 — the attempt's count of tool openings rides with every save / pause / submit (the teacher's information only).
 import {bumpToolUsage,serverToolUsage,maxToolUsage,toolUsageRequestField,type ToolUsageCounts} from "./studentTools/toolUsage";
@@ -196,8 +196,12 @@ export default function StudentExamPage({token,assignment,studentName,className,
  // attempt identity, not expired; legacy untimed = the same generation.
  const journalLive=(st:State,j:AnswerJournal<Answer>|null):j is AnswerJournal<Answer>=>{if(!j||!st.canWrite)return false;const rs=!!st.timed||Number(st.attemptModelVersion||0)>=2||!!st.requiresStart;
   return rs?(!st.attemptExpired&&!!st.activeAttempt&&sameAttempt(attemptId(st),j.attempt)):Number(st.attemptsUsed||0)===j.generation};
+ // B3 — the time left before the attempt's last known end (the timed end, else the assignment's closing time, on the server-anchored
+ // clock; null = none known): the device copies record that end and are kept until it + 3 days (deviceBinding.ts), never by the
+ // edit's age alone. The page itself never reads the device clock for it.
+ const knownEndIn=()=>retryRemainingMs();
  const syncJournal=(unsent:boolean)=>{if(!unsent){dropJournal();return}
-  writeJournal<Answer>({...journalKeyRef.current,attempt:dirtyAttemptRef.current,generation:dirtyGenerationRef.current,base:draftBaseRef.current,answers:answersRef.current})};
+  writeJournal<Answer>({...journalKeyRef.current,attempt:dirtyAttemptRef.current,generation:dirtyGenerationRef.current,base:draftBaseRef.current,answers:answersRef.current,endsInMs:knownEndIn()})};
  // QA-14 — one key per submit of one draft (attempt context + revision + generation): a retry of the SAME submit (a lost response)
  // re-sends the same key, so the server returns that submit's result instead of recording a second attempt.
  const submitKeyRef=useRef<{sig:string;key:string}|null>(null);
@@ -301,6 +305,8 @@ export default function StudentExamPage({token,assignment,studentName,className,
  // and nothing else — while the tab's platform session is still the one it started with (`exitToken`). After a sign-out or another
  // account's sign-in nothing more is sent; the durable marker (rememberStrictExit) keeps the exit for that student's next open.
  const mergeReadFailed=useRef(false),exitFlow=useRef(false),exitToken=useRef(""),exitFlowEnded=useRef<()=>void>(()=>{});
+ // B3 (L9) — whether the durable marker of the exit in progress is really stored on this device (rememberStrictExit's answer).
+ const markerDurable=useRef(true);
  // Once the flow finds the page closed without that session it is abandoned for good (`exitFlow` cleared): a session that comes back
  // later never lets this page send an exit whose save was cut short.
  const exitFlowAlive=useCallback(()=>{if(!exitFlow.current)return false;if(mountedRef.current||sessionStillHolds(exitToken.current))return true;exitFlow.current=false;return false},[]);
@@ -440,7 +446,7 @@ export default function StudentExamPage({token,assignment,studentName,className,
    if(mountedRef.current&&epoch===saveEpoch.current){setSaving(false);setRetrying(false)}
   }
  }
- useEffect(()=>{mountedRef.current=true;pruneExpiredJournals();const waits=retryWaits.current,exitW=exitWaits.current,onlineW=onlineWaits.current;return()=>{
+ useEffect(()=>{mountedRef.current=true;pruneDeviceCopies();const waits=retryWaits.current,exitW=exitWaits.current,onlineW=onlineWaits.current;return()=>{
   mountedRef.current=false;for(const done of [...waits])done(false);
   // Review Fix 3 (M4): a strict exit flow still running goes on after an in-app leave — its waits stay, and the connection is followed
   // here (the page's own online / offline handlers are gone) until the flow ends. Otherwise every wait ends: nothing is sent.
@@ -534,7 +540,7 @@ export default function StudentExamPage({token,assignment,studentName,className,
   revision.current=0;savedRevision.current=0;latestTargetRevision.current=0;
   dirtyAttemptRef.current=attemptId(st);dirtyGenerationRef.current=Number(st.attemptsUsed||0);
   setLastSavedAt(String(st.draftSavedAt||""));setSaveError(false);setRetrying(false);setSaving(false);setDirty(false);
-  clearJournal(journalKeyRef.current.studentId,journalKeyRef.current.assignmentId);   // D1: the server draft replaces the local answers (an unsent copy is restored only on the initial load, read before this)
+  clearJournal(journalKeyRef.current.studentId,journalKeyRef.current.assignmentId,false);   // D1: the server draft replaces the local answers (an unsent copy is restored only on the initial load, read before this); B3 RF1: nothing was sent, so an earlier version's copy stays until restored and stored again
  },[resetSaveBackoff]);
  // For an authoritative resync/reconcile that returns a LIVE active attempt, decide clean-vs-dirty. The SERVER
  // wins whenever this tab has no unsaved work: a DIFFERENT attempt, OR the SAME attempt while this tab is clean
@@ -793,7 +799,7 @@ export default function StudentExamPage({token,assignment,studentName,className,
  function sendIntegrityExitBeacon(){
   if(exitSentRef.current||!strictArmedRef.current||submittingRef.current||finalizingRef.current)return;
   const ctx=attemptId(stateRef.current);if(!ctx)return;
-  exitSentRef.current=true;resetSaveBackoff();rememberStrictExit(assignment.assignmentId,ctx,journalKeyRef.current.studentId);   // Review Fix 1 (L3): a pending retry ends with the exit
+  exitSentRef.current=true;resetSaveBackoff();markerDurable.current=rememberStrictExit(assignment.assignmentId,ctx,journalKeyRef.current.studentId,knownEndIn());   // Review Fix 1 (L3): a pending retry ends with the exit
   if(mountedRef.current)setStrictEnded(true);
   // The page's single authenticated submission client, with keepalive so the request outlives the page.
   void api<{result?:Result|null;state?:State}>({method:"POST",keepalive:true,body:JSON.stringify({action:"finalizeIntegrityExit",...failureField(),...usageField(),...identityOf(ctx)})})
@@ -810,7 +816,8 @@ export default function StudentExamPage({token,assignment,studentName,className,
   if(!ctx)return;
   exitSentRef.current=true;if(mountedRef.current)setStrictEnded(true);
   try{
-   const r=await api<{result:Result|null;state:State}>({method:"POST",body:JSON.stringify({action:"finalizeIntegrityExit",...failureField(),...usageField(),...identityOf(ctx)})});
+   // B3 (L9) — keepalive: an exit already sent is delivered even when the tab closes before its answer (with or without the marker).
+   const r=await api<{result:Result|null;state:State}>({method:"POST",keepalive:true,body:JSON.stringify({action:"finalizeIntegrityExit",...failureField(),...usageField(),...identityOf(ctx)})});
    clearStrictExit(assignment.assignmentId,sid);
    if(mountedRef.current){applyServerAttemptState(r.state);setResult(r.result||r.state.latestResult);setStarted(false);setError("")}
   }catch(e){
@@ -1059,6 +1066,11 @@ export default function StudentExamPage({token,assignment,studentName,className,
  async function runStrictExit(target:AttemptCtx,queueFirst:()=>void){
   const sid=journalKeyRef.current.studentId,key=sid+":"+assignment.assignmentId,prior=runningStrictExits.get(key);
   exitFlow.current=true;exitToken.current=token;
+  // B3 (L9) — the marker could not be stored on this device (storage full, blocked or failing): closing the tab now would leave the
+  // attempt open with nothing to finish it on the next open, so the browser asks before the tab closes while the flow runs. Nothing
+  // is sent from the closing page except the exit request itself once the flow sent it (keepalive): never an exit before its save.
+  const holdTab=(e:BeforeUnloadEvent)=>{e.preventDefault();e.returnValue=""};
+  const unheld=!markerDurable.current;if(unheld)window.addEventListener("beforeunload",holdTab);
   const run=(async()=>{
    if(prior){await prior;if(!pendingStrictExit(assignment.assignmentId,sid))queueFirst=()=>{}}   // the earlier flow's exit was answered
    exitSaving.current=true;exitFailures.current=0;exitGate.current=0;exitMergeFailures.current=0;
@@ -1072,12 +1084,13 @@ export default function StudentExamPage({token,assignment,studentName,className,
    await confirmStrictExit(target||undefined,true);
   })();
   runningStrictExits.set(key,run);
-  try{await run}finally{if(runningStrictExits.get(key)===run)runningStrictExits.delete(key);exitFlow.current=false;exitFlowEnded.current();exitFlowEnded.current=()=>{}}
+  try{await run}finally{if(unheld)window.removeEventListener("beforeunload",holdTab);if(runningStrictExits.get(key)===run)runningStrictExits.delete(key);exitFlow.current=false;exitFlowEnded.current();exitFlowEnded.current=()=>{}}
  }
  // Review Fix 3 — reopening an attempt whose strict exit is pending (same student, same attempt): the answers stay closed (the ended
  // screen), the newest device copy for this live attempt is saved as the exit's own save, then the exit is sent. The server's deadline
  // still decides (no save once the attempt's time is over; the server ends it).
  async function resumeStrictExit(target:AttemptCtx,st:State,journal:AnswerJournal<Answer>|null){
+  markerDurable.current=rememberStrictExit(assignment.assignmentId,target,journalKeyRef.current.studentId,knownEndIn());   // B3: refreshed (its end, its durability)
   await runStrictExit(target,()=>{const j=readJournal<Answer>(journalKeyRef.current.studentId,assignment.assignmentId)||journal;if(j&&journalLive(st,j))restoreJournal(st,j)});
  }
  async function backWithoutSubmit(){
@@ -1093,7 +1106,7 @@ export default function StudentExamPage({token,assignment,studentName,className,
    exitSentRef.current=true;setLeaving(true);resetSaveBackoff();   // B2: the exit saves the latest answers now (short chain)
    // Review Fix 3 (M4) — the confirmed exit is remembered on the device for this student and attempt before anything is sent: if
    // the exit is not answered (the page left, the tab closed, a sign-out, an outage), the next open of that attempt finishes it.
-   rememberStrictExit(assignment.assignmentId,target,journalKeyRef.current.studentId);
+   markerDurable.current=rememberStrictExit(assignment.assignmentId,target,journalKeyRef.current.studentId,knownEndIn());
    if(timer.current){window.clearTimeout(timer.current);timer.current=null}
    await runStrictExit(target,()=>{if(revision.current>savedRevision.current){const snap=answersRef.current,rev=revision.current,ctx=attemptId(stateRef.current),ep=saveEpoch.current;saveQueue.current=saveQueue.current.catch(()=>{}).then(()=>saveDraftSnapshot(snap,rev,ctx,ep))}});
    return;

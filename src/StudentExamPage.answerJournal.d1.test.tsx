@@ -223,10 +223,15 @@ describe("D1 — the copy follows the page's own merges and hydrations", () => {
   });
 });
 
-describe("D1 — the explicit logout removes every device copy", () => {
-  it("«تسجيل الخروج» in the portal clears all students' copies and still logs out", async () => {
+// B3 (docs/enterprise-shared-device-protection-b3.md §3.3, owner decision §6 O1) — the explicit logout removes the student's OWN copies
+// (after asking, since one is unsent) and every copy no longer needed; another student's copy that may still be sent stays for them.
+describe("D1 / B3 — the explicit logout removes the student's device copies", () => {
+  it("«تسجيل الخروج» in the portal asks first, then clears this student's copies and the ended ones, keeps another student's live copy, and logs out", async () => {
     writeJournal({ studentId: "stu-1", assignmentId: "asg1", attempt: null, generation: 0, base: {}, answers: { q1: text("أ") } });
     writeJournal({ studentId: "stu-2", assignmentId: "asg9", attempt: null, generation: 0, base: {}, answers: { q1: text("ب") } });
+    const day = 24 * 3600 * 1000, now = Date.now(), clock = vi.spyOn(Date, "now").mockReturnValue(now - 5 * day);
+    writeJournal({ studentId: "stu-3", assignmentId: "asg9", attempt: null, generation: 0, base: {}, answers: { q1: text("ج") }, endsInMs: day });
+    clock.mockRestore();                                                 // written 5 days ago for an attempt that ended 4 days ago
     localStorage.setItem("unrelated", "kept");
     window.matchMedia = ((q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {}, onchange: null, addListener() {}, removeListener() {}, dispatchEvent: () => false })) as unknown as typeof window.matchMedia;
     globalThis.fetch = vi.fn((input: RequestInfo | URL) => {
@@ -237,9 +242,14 @@ describe("D1 — the explicit logout removes every device copy", () => {
     const onLogout = vi.fn();
     render(<StudentPortal token={S1} displayName="أحمد" onLogout={onLogout} />);
     fireEvent.click(await screen.findByRole("button", { name: /تسجيل الخروج/ }, { timeout: 8000 }));
-    expect(onLogout).toHaveBeenCalledTimes(1);
+    expect(await screen.findByText(/إجابات لك لم تصل إلى الخادم بعد/)).toBeTruthy();
+    expect(onLogout).not.toHaveBeenCalled();
+    expect(readJournal("stu-1", "asg1")).not.toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "الخروج وحذفها" }));
+    await waitFor(() => expect(onLogout).toHaveBeenCalledTimes(1));
     expect(readJournal("stu-1", "asg1")).toBeNull();
-    expect(readJournal("stu-2", "asg9")).toBeNull();
+    expect(readJournal("stu-2", "asg9")).not.toBeNull();                 // another student's copy that may still be sent
+    expect(readJournal("stu-3", "asg9")).toBeNull();                     // its attempt ended (+ the grace) before: no longer needed
     expect(localStorage.getItem("unrelated")).toBe("kept");
   }, 20000);
 });
