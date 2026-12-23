@@ -7,6 +7,12 @@ phase, approved by the owner, makes that retry longer and safer. B1 (`docs/enter
 the reconnect check (a read after the connection returns); B2 is about a failed **write** while online. Nothing else changes:
 no grading rule, official timing, API contract, stored data, service worker or device storage change.
 
+> **Superseded in part by B3** (`docs/enterprise-shared-device-protection-b3.md`). The durable strict-exit marker of Review Fix 3
+> (§1.4) is now stored under an opaque name holding no student or assignment id (`examBankStrictExit:v2:<binding>`; B2's
+> `examBankStrictExit:v1:<studentId>:<assignmentId>` is still honoured for its own student and moved), records its attempt's last
+> known end and is removed 3 days after it (L11), and `rememberStrictExit` reports whether it is really stored (L9: the page asks
+> before the tab closes and keeps the exit request alive when it is not). The rest of this record is unchanged.
+
 ## 1. Design
 
 ### 1.1 Timers

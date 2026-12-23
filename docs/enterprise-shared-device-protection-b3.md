@@ -66,9 +66,35 @@ answers themselves are readable in the browser's storage by someone with the dev
 already knows a student's internal id and an assignment id can compute the name. Encrypting with a key only the server holds
 needs an API change (owner decision **O5**). No password and no token is ever stored by these copies.
 
+**Content readability (a known, accepted limitation — Review Fix 1).** The answers in a copy are **not encrypted**, and inside the
+record they are keyed by the exam's question ids (`answers: {<examQuestionId>: …}`). A classmate who uses the same device after a
+student, opens the browser's developer tools and recognises the question ids (for example because they sit the same exam) can read
+that student's unsent answers for as long as the copy is kept (§3: until it is sent, the student signs out, or its attempt's end
++ 3 days / the 30-day backstop). The app never shows them, and a sign-out by their owner removes them (§4). This is accepted under
+the owner's decisions O1–O4 of 2026-12-23: the copies that only `sessionStorage` would hold (gone with the tab) and the shorter
+grace belong to the school lab mode, a later phase (O4), and encryption with a server-held key is O5.
+
 **Earlier copies.** A D1 copy (`v1`, ids in its name) is still read for its own student only, then moved to the opaque name on
 its first read or write, and keeps its old 3-day lifetime (the housekeeping removes it after that); a B2 marker (`v1`) is honoured for its own student, and the
 housekeeping moves it to the opaque name. Nothing is lost when the update arrives.
+
+**Review Fix 1 (F1).** The first head moved a v1 copy inside the same `try` that returned it: on a full storage the move threw,
+the read answered "no copy", and the page's adoption of the server draft then removed the v1 copy — the answers were lost
+unseen. Now the move is tried on its own and the record read is **always returned**; the v1 copy is removed **only** once the
+moved copy reads back exactly as written (`storeCopy`, also used by every later write), or once its answers were sent
+(`clearJournal(…, answersSent = true)`: a confirmed save with nothing left unsent, a submit, an ended attempt). The page's
+adoption of the server draft passes `answersSent = false`: the v1 copy stays until the restored answers are stored again or sent.
+A v1 copy that cannot be read, names another student or is past its 3 days is still removed (there is nothing to send).
+
+### 2.1 The update window: a tab still running the earlier client (R3, accepted)
+
+While the update rolls out, one student could have the **same assignment** open in **two tabs on the same device**, one still
+running the client before B3 and one running B3. If the old tab then writes a v1 copy newer than the v2 copy the new tab wrote,
+`readJournal` prefers the v2 copy (the older answers), and the next v2 write removes the newer v1 copy. This needs the same
+student, the same assignment, two tabs on two client versions, and an unsent edit in the old one; it ends when the old tab is
+reloaded. It is accepted and documented rather than handled: preferring the newer copy by `at` would trust two device clocks
+writing in two formats, and the server's own revision check (QA-8, `DRAFT_STALE`) still refuses any write composed from an older
+draft revision, so no older answer can silently replace a newer one **on the server**.
 
 ## 3. Retention: by the attempt's end, never by the edit's age alone
 
@@ -86,6 +112,11 @@ and came back on Thursday, before the due date, found nothing. B3 keeps a copy w
   state, or its student signs out. **The backstop never applies to a copy whose end is known**: such a copy always lives to its
   end + 3 days, however long after its last edit that is.
 - The strict-exit marker passes no backstop: a marker with no known end is kept until its exit is answered (§5, L11).
+- **A copy whose attempt still has a pending strict exit on the device is exempt from the 30-day backstop** (Review Fix 1, R11):
+  when the durable marker of the **same** binding, owner and attempt identity (number, start time, epoch) is still within its own
+  retention, the copy is kept as long as that marker. The resumed exit saves the newest copy before it ends the attempt (B2), so
+  removing the copy first would have the exit graded without the student's last answers. A known end still applies to both, and
+  the student's own sign-out still removes the copy (O1, after asking).
 - **Housekeeping** (`pruneDeviceCopies`) runs when an exam page opens, when a student's pages open (StudentShell, i.e. after a
   sign-in or a reload) and at every sign-out. It removes, for any student, every copy past its end + 3 days, every copy with no
   known end 30 days after its last edit, and every copy that cannot be read or whose name does not match its content.
@@ -151,7 +182,7 @@ The owner answered O1–O4 and O7 on **2026-12-23**, choosing the recommended op
 | # | Owner decision (2026-12-23) | In B3 |
 |---|---|---|
 | O1 | the student's own copies + every copy no longer needed, asking first | implemented (§4) |
-| O2 + O3 | 3 days after the attempt's end, **plus a 30-day backstop**: a copy with no known end is removed 30 days after its last edit | implemented (§3); the backstop never shortens a copy whose end is known; markers excluded (§5) |
+| O2 + O3 | 3 days after the attempt's end, **plus a 30-day backstop**: a copy with no known end is removed 30 days after its last edit | implemented (§3); the backstop never shortens a copy whose end is known; markers excluded (§5); **a copy whose attempt has a pending strict exit (live marker) is exempt (Review Fix 1, R11)**: without it, 30 days on, the marker remained and the resumed exit was graded without the newest answers |
 | O4 | a school lab mode with a **per-class teacher toggle** | **a later, separate phase approved by the owner** — not in B3 |
 | O7 | bind the other per-device student data (project diagram draft, solved marks, reader position) to the student | **a small later phase approved by the owner** — not in B3 |
 | O5, O6 | not decided | documented below, unchanged |
@@ -172,14 +203,14 @@ The options as they were put to the owner:
 
 | File | Change |
 |---|---|
-| `src/student/exam/deviceBinding.ts` | new: synchronous SHA-256, opaque name and owner, `END_GRACE_MS`, `mayStillBeNeeded` |
-| `src/student/exam/answerJournal.ts` | v2 record (opaque, `until`), v1 read-through and move, `pruneJournals`, `unsentJournalCount`, `clearJournalsAtSignOut` (replaces `clearAllJournals`) |
+| `src/student/exam/deviceBinding.ts` | new: synchronous SHA-256, opaque name and owner, `END_GRACE_MS`, `NO_END_BACKSTOP_MS`, `mayStillBeNeeded`, the marker's name prefix (`STRICT_EXIT_DURABLE_PREFIX`, RF1) |
+| `src/student/exam/answerJournal.ts` | v2 record (opaque, `until`), v1 read-through and move (RF1: `storeCopy`, read back before the v1 copy goes; `clearJournal(…, answersSent)`), the pending-exit exemption (RF1, R11), `pruneJournals`, `unsentJournalCount`, `clearJournalsAtSignOut` (replaces `clearAllJournals`) |
 | `src/student/exam/strictExitMarker.ts` | v2 opaque marker with its end; `rememberStrictExit` returns whether it is stored (write, read back, housekeeping retry); `pruneStrictExitMarkers`, `pruneDeviceCopies` |
 | `src/student/exam/sharedDevice.ts` | new: the shell's sign-out and sign-in housekeeping |
 | `src/shell/StudentShell.tsx`, `src/StudentPortal.tsx` | the sign-out question and scope; the housekeeping when a student's pages open; the portal passes the session token |
-| `src/StudentExamPage.tsx` | records the attempt's end with each copy and marker; the housekeeping at mount; L9 (stored-marker answer, `beforeunload` question, keepalive exit) |
+| `src/StudentExamPage.tsx` | records the attempt's end with each copy and marker; the housekeeping at mount; L9 (stored-marker answer, `beforeunload` question, keepalive exit); RF1: the adoption of the server draft keeps a v1 copy (`clearJournal(…, false)`) |
 | tests | `src/StudentExamPage.sharedDevice.b3.test.tsx`, `src/shell/StudentShell.signOut.b3.test.tsx`, `src/student/exam/deviceCopies.b3.test.ts` (new); D1/B2/S1 tests updated for the opaque names and the new sign-out scope (§8.4) |
-| docs | this record; notes in `docs/enterprise-data-protection-d1.md` and `docs/enterprise-ux-student-s1.md` |
+| docs | this record; notes in `docs/enterprise-data-protection-d1.md`, `docs/enterprise-ux-student-s1.md` and `docs/enterprise-exam-save-auto-retry-b2.md` (RF1) |
 
 ## 8. Evidence
 
@@ -321,3 +352,52 @@ answers; untimed and timed: **16/16** (14 run, 2 timed-only cases skipped in unt
 
 The harness cannot prove the browser's delivery of a `keepalive` request after the page is gone (Playwright answers intercepted
 requests itself); the flag on the request is checked.
+
+## 9. Review Fix 1 (independent review of `fc9eba4c`: NOT READY)
+
+| Finding | Fix | Test |
+|---|---|---|
+| **F1** (defect): a D1 (v1) copy on a full storage was read as "no copy", then deleted unseen when the page adopted the server draft | §2 "Review Fix 1 (F1)": the move in its own `try`, the record always returned, the v1 copy removed only after the read-back or once sent; the adoption keeps it | page RVP1 (the reviewer's probe) and "full storage and the save fails"; unit: full storage, dropped write, new edit on a full storage, `clearJournal(…, false)` |
+| **R11**: 30 days on, the copy left while the marker stayed; the resumed exit was graded without the newest answers | §3: a copy with a live marker of the same binding, owner and attempt is exempt from the backstop | page "R11 … reopened 31 days later"; unit: kept, cleared marker, another attempt / owner / assignment, marker past its retention, known end, sign-out |
+| **RM4** survivor: the retry on a full storage could free live copies | (code was right) | unit "RM4": only the expired copy is freed; another student's copies (known end, no end) and marker stay |
+| **RP6** survivor: an earlier recorded end went unnoticed | (code was right) | page: due in 7 days, opened 1 h before due + 3 days (restored) and 1 h after (removed) |
+| **RJ7** survivor: the moved copy's 3-day lifetime | (kept at 3 days) | unit "RJ7": kept 2 d 23 h 59 min after its last edit, removed after 3 days |
+| **RM2** survivor: the marker read-back's identity check | (the check compares the attempt identity) | unit "RM2": a dropped write with an older marker of another attempt under the same name → not stored |
+| **RM6** survivor: B2's marker moved without its student check | (the check compares the student) | unit "RM6": B2's marker naming another student than its name is removed, never moved |
+| **RP3** survivor: the resumed exit's durability answer | (the resume refreshes `markerDurable`) | page "RP3": the resumed exit cannot store its marker → the tab asks before closing until the exit is answered |
+| **R3**, content readability | documented: §2.1, §2 | — |
+| B2 record, D1 test comment | the "superseded in part by B3" note; the comment names `deviceCopies.b3.test.ts` | — |
+
+**Fail-first** (the new tests copied into a detached worktree of `fc9eba4c`, nothing else changed): **7 fail**, 54 pass. Failing:
+RVP1 (`expected { shown: '', sentOrKept: false } to deeply equal { shown: 'قبل التحديث', … }`), "full storage and the save fails"
+(`expected false to be true`), R11 page (`expected [] to include 'الأحدث'`), unit full storage (`expected undefined to deeply
+equal { q1: … }`), unit dropped write and unit `clearJournal(…, false)` (`expected null not to be null`), unit R11 kept
+(`expected +0 to be 1`). The tests for RM4, RP6, RJ7, RM2, RM6 and RP3 pass there: they pin behaviour that was already right and
+are mutation killers, not fail-first. On the head all pass.
+
+**Mutation campaign** (`run.cjs`, the same rules as §8.3: one exact replacement, SHA-256 restore after every run, `--bail=1`, a
+timeout never a kill; the focused suite unmutated first: 20 files, 318 tests passed; `git status` of the source unchanged
+afterwards): **23 / 23 KILLED**.
+
+| Id | Planted | Verdict | Killed by |
+|---|---|---|---|
+| F1a | the reviewed defect: the move shares the returning `try` | KILLED | RVP1 |
+| F1b | read-back skipped | KILLED | unit: dropped write |
+| F1c | v1 removed before the new copy is written | KILLED | unit: full storage |
+| F1d | the record returned only when moved | KILLED | unit: full storage |
+| F1e | `clearJournal` ignores `answersSent` | KILLED | unit: `clearJournal(…, false)` |
+| F1f | the page's adoption clears as if sent | KILLED | page: full storage and the save fails |
+| F1g | `answersSent` defaults to false | KILLED | page: full storage and the save fails |
+| R1 | no exemption for a pending exit | KILLED | page: R11 |
+| R2 / R3 / R4 | exemption: attempt number / start / epoch not compared | KILLED ×3 | unit: another attempt |
+| R5 | exemption: owner not compared | KILLED | unit: another owner |
+| R6 | exemption: the marker's binding not compared | KILLED | unit: another assignment's marker |
+| R7 | exemption: the marker's own retention ignored | KILLED | unit: marker past its retention |
+| R8 / R9 | exemption missing in the housekeeping scan / in the read | KILLED ×2 | unit: R11 kept |
+| R10 | every copy exempt | KILLED | unit: the 30-day backstop |
+| RJ7 | (review) migrated copy `until: 0` | KILLED | unit: RJ7 |
+| RM2 | (review) read-back ignores the identity | KILLED | unit: RM2 |
+| RM4 | (review) retry frees live copies | KILLED | unit: RM4 |
+| RM6 | (review) B2 marker moved without the student check | KILLED | unit: RM6 |
+| RP3 | (review) resume does not refresh `markerDurable` | KILLED | page: RP3 |
+| RP6 | (review) the recorded end 4 days early | KILLED | page: due in 7 days, 1 h before due + 3 days |

@@ -2,7 +2,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { createHash } from "node:crypto";
 import { sha256Hex, copyBinding, copyOwner, mayStillBeNeeded, END_GRACE_MS, NO_END_BACKSTOP_MS } from "./deviceBinding";
-import { writeJournal, readJournal, pruneJournals, unsentJournalCount, clearJournalsAtSignOut } from "./answerJournal";
+import { writeJournal, readJournal, clearJournal, pruneJournals, unsentJournalCount, clearJournalsAtSignOut } from "./answerJournal";
 import { rememberStrictExit, pendingStrictExit, clearStrictExit, pruneStrictExitMarkers } from "./strictExitMarker";
 import { clearCopiesAtSignOut, unsentCopiesOfSession } from "./sharedDevice";
 
@@ -265,5 +265,155 @@ describe("sharedDevice (the shell's sign-out)", () => {
     clearCopiesAtSignOut(tokenFor("s1"));
     expect(pendingStrictExit("a9", "s9")).toBeNull();
     expect(localStorage.length).toBe(0);
+  });
+});
+
+// ── Review Fix 1 (the independent review of the first B3 head) ─────────────────────────────────────────────────────────────────
+// A storage stub over the real one: `refuse(key)` → that write throws (full); `drop(key)` → that write is accepted but not kept.
+function stubStorage(opts: { refuse?: (k: string) => boolean; drop?: (k: string) => boolean }) {
+  const real = localStorage;
+  vi.stubGlobal("localStorage", { get length() { return real.length; }, key: (i: number) => real.key(i), getItem: (k: string) => real.getItem(k),
+    removeItem: (k: string) => real.removeItem(k), clear: () => real.clear(),
+    setItem: (k: string, v: string) => { if (opts.refuse?.(k)) throw new DOMException("full", "QuotaExceededError"); if (!opts.drop?.(k)) real.setItem(k, v); } });
+  return real;
+}
+const V1 = "examBankAnswerJournal:v1:s1:a1";
+const v1Copy = (at: number) => JSON.stringify({ v: 1, ...entry("s1", "a1"), at });
+const ATTEMPT = { attemptNumber: 1, startedAt: ID.startedAt };   // the attempt identity entry() writes
+
+describe("Review Fix 1 (F1) — the copy written before B3 is never lost while it is moved", () => {
+  it("full storage: the v1 copy is still returned to its student, and stays on the device (not moved, not removed)", () => {
+    localStorage.setItem(V1, v1Copy(Date.now() - DAY));
+    const real = stubStorage({ refuse: k => k.startsWith("examBankAnswerJournal") });
+    expect(readJournal("s1", "a1")?.answers).toEqual({ q1: { kind: "text", value: "ج" } });
+    expect(real.getItem(V1)).not.toBeNull();
+    expect(Object.keys(real).filter(k => k.startsWith("examBankAnswerJournal:v2:"))).toEqual([]);
+  });
+  it("a storage that accepts the moved copy but does not keep it: the v1 copy stays (removed only after the read-back)", () => {
+    localStorage.setItem(V1, v1Copy(Date.now() - DAY));
+    const real = stubStorage({ drop: k => k.startsWith("examBankAnswerJournal:v2:") });
+    expect(readJournal("s1", "a1")).not.toBeNull();
+    expect(real.getItem(V1)).not.toBeNull();
+    writeJournal(entry("s1", "a1"));                                   // a new edit, dropped the same way
+    expect(real.getItem(V1)).not.toBeNull();
+  });
+  it("a new edit on a full storage leaves the v1 copy in place; once a write is kept, the v1 copy goes", () => {
+    localStorage.setItem(V1, v1Copy(Date.now() - DAY));
+    const real = stubStorage({ refuse: k => k.startsWith("examBankAnswerJournal:v2:") });
+    writeJournal(entry("s1", "a1"));
+    expect(real.getItem(V1)).not.toBeNull();
+    vi.unstubAllGlobals();
+    writeJournal(entry("s1", "a1"));
+    expect(localStorage.getItem(V1)).toBeNull();
+    expect(readJournal("s1", "a1")).not.toBeNull();
+  });
+  it("the page's adoption of the server draft (clearJournal(…, false)) keeps the v1 copy; a sent copy (the default) removes it", () => {
+    localStorage.setItem(V1, v1Copy(Date.now() - DAY));
+    clearJournal("s1", "a1", false);
+    expect(localStorage.getItem(V1)).not.toBeNull();
+    clearJournal("s1", "a1");
+    expect(localStorage.getItem(V1)).toBeNull();
+  });
+  it("RJ7: the moved copy keeps the v1 copy's 3-day lifetime (not the 30-day backstop): read 1 day later, gone after 3 days", () => {
+    const now = Date.now();
+    localStorage.setItem(V1, v1Copy(now - DAY));
+    expect(readJournal("s1", "a1")!.until).toBe(now - DAY);
+    expect(localStorage.getItem(V1)).toBeNull();                      // moved (read back intact)
+    const clock = vi.spyOn(Date, "now").mockReturnValue(now - DAY + END_GRACE_MS - 60000);
+    expect(readJournal("s1", "a1")).not.toBeNull();                   // 2 d 23 h 59 min after its last edit: still kept
+    clock.mockReturnValue(now - DAY + END_GRACE_MS + 60000);
+    pruneJournals();
+    expect(Object.keys(localStorage)).toEqual([]);                     // 3 days after its last edit: removed, as D1 did
+  });
+});
+
+describe("Review Fix 1 (R11) — a copy whose strict exit is still pending is exempt from the 30-day backstop", () => {
+  const writtenAgo = (ms: number, fn: () => void) => { const clock = vi.spyOn(Date, "now").mockReturnValue(Date.now() - ms); fn(); clock.mockRestore(); };
+  it("no known end, 31 days after the last edit, the same attempt's exit pending: kept (read, counted, not pruned)", () => {
+    writtenAgo(31 * DAY, () => { writeJournal(entry("s1", "a1")); rememberStrictExit("a1", ATTEMPT, "s1"); });
+    pruneJournals();
+    expect(unsentJournalCount("s1")).toBe(1);
+    expect(readJournal("s1", "a1")?.answers).toEqual({ q1: { kind: "text", value: "ج" } });
+  });
+  it("once the exit is answered (marker cleared) the backstop applies again: removed", () => {
+    writtenAgo(31 * DAY, () => { writeJournal(entry("s1", "a1")); rememberStrictExit("a1", ATTEMPT, "s1"); });
+    clearStrictExit("a1", "s1");
+    pruneJournals();
+    expect(readJournal("s1", "a1")).toBeNull();
+  });
+  it("a marker of ANOTHER attempt (number, start or epoch), or one whose content names another owner, gives no exemption", () => {
+    for (const other of [{ ...ATTEMPT, attemptNumber: 2 }, { ...ATTEMPT, startedAt: "2026-01-01T09:00:00.000Z" }, { ...ATTEMPT, attemptEpoch: 3 }]) {
+      localStorage.clear();
+      writtenAgo(31 * DAY, () => { writeJournal(entry("s1", "a1")); rememberStrictExit("a1", other, "s1"); });
+      pruneJournals();
+      expect(readJournal("s1", "a1")).toBeNull();
+    }
+    localStorage.clear();
+    writtenAgo(31 * DAY, () => { writeJournal(entry("s1", "a1")); rememberStrictExit("a1", ATTEMPT, "s2"); });
+    const theirs = JSON.parse(localStorage.getItem("examBankStrictExit:v2:" + copyBinding("s2", "a1"))!);
+    localStorage.setItem("examBankStrictExit:v2:" + copyBinding("s1", "a1"), JSON.stringify({ ...theirs, binding: copyBinding("s1", "a1") }));
+    pruneJournals();
+    expect(readJournal("s1", "a1")).toBeNull();
+    localStorage.clear();                                                        // the same student's marker of ANOTHER assignment, renamed
+    writtenAgo(31 * DAY, () => { writeJournal(entry("s1", "a1")); rememberStrictExit("a2", ATTEMPT, "s1"); });
+    localStorage.setItem("examBankStrictExit:v2:" + copyBinding("s1", "a1"), localStorage.getItem("examBankStrictExit:v2:" + copyBinding("s1", "a2"))!);
+    pruneJournals();
+    expect(readJournal("s1", "a1")).toBeNull();
+  });
+  it("a marker past its own retention (its attempt ended more than 3 days ago) gives no exemption", () => {
+    writtenAgo(31 * DAY, () => writeJournal(entry("s1", "a1")));                // no known end when the answers were written
+    writtenAgo(10 * DAY, () => rememberStrictExit("a1", ATTEMPT, "s1", 5 * DAY));   // the exit knew an end: 5 days ago
+    pruneJournals();
+    expect(readJournal("s1", "a1")).toBeNull();
+  });
+  it("a known end still applies with the exit pending: copy and marker both leave 3 days after it", () => {
+    writtenAgo(10 * DAY, () => { writeJournal(entry("s1", "a1", DAY)); rememberStrictExit("a1", ATTEMPT, "s1", DAY); });   // ended 9 days ago
+    pruneJournals();
+    pruneStrictExitMarkers();
+    sessionStorage.clear();
+    expect(readJournal("s1", "a1")).toBeNull();
+    expect(pendingStrictExit("a1", "s1")).toBeNull();
+  });
+  it("the student's own sign-out still removes it (owner decision O1: after the page asked)", () => {
+    writtenAgo(31 * DAY, () => { writeJournal(entry("s1", "a1")); rememberStrictExit("a1", ATTEMPT, "s1"); });
+    clearJournalsAtSignOut("s1");
+    expect(readJournal("s1", "a1")).toBeNull();
+  });
+});
+
+describe("Review Fix 1 — the marker's survivors of the review campaign", () => {
+  it("RM4: full storage → the retry frees ONLY expired copies; another student's live copies (known end, no end) and live marker stay", () => {
+    const now = Date.now();
+    vi.spyOn(Date, "now").mockReturnValue(now - 6 * DAY);
+    writeJournal(entry("s9", "a9", DAY));                                         // ended 5 days ago → expired
+    vi.spyOn(Date, "now").mockReturnValue(now - DAY);
+    writeJournal(entry("s2", "a1", 5 * DAY));                                     // B's copy, its attempt ends in 4 days
+    writeJournal(entry("s2", "a2"));                                              // B's copy, no known end, a day old
+    rememberStrictExit("a3", ATTEMPT, "s2", 5 * DAY);                             // B's pending exit, its attempt ends in 4 days
+    vi.restoreAllMocks();
+    sessionStorage.clear();
+    const expired = "examBankAnswerJournal:v2:" + copyBinding("s9", "a9");
+    const real = stubStorage({ refuse: () => localStorage.getItem(expired) !== null });   // full until something is freed
+    expect(rememberStrictExit("a1", ID, "s1")).toBe(true);
+    expect(real.getItem(expired)).toBeNull();
+    vi.unstubAllGlobals();
+    expect(readJournal("s2", "a1")).not.toBeNull();
+    expect(readJournal("s2", "a2")).not.toBeNull();
+    expect(pendingStrictExit("a3", "s2")).toEqual(ATTEMPT);
+    expect(pendingStrictExit("a1", "s1")).toEqual(ID);
+  });
+  it("RM2: a write the storage drops while an OLDER marker of another attempt sits under the same name → not stored", () => {
+    rememberStrictExit("a1", { ...ID, attemptNumber: 1, attemptEpoch: 1 }, "s1");
+    stubStorage({ drop: k => k.startsWith("examBankStrictExit:v") });
+    expect(rememberStrictExit("a1", { ...ID, attemptEpoch: 2 }, "s1")).toBe(false);          // only epoch 1 is on the device
+    expect(rememberStrictExit("a1", { ...ID, attemptNumber: 2 }, "s1")).toBe(false);
+    expect(rememberStrictExit("a1", ID, "s1")).toBe(true);                                   // the same attempt is really there
+  });
+  it("RM6: the housekeeping never moves B2's marker whose content names another student than its name: removed", () => {
+    localStorage.setItem("examBankStrictExit:v1:s1:a1", JSON.stringify({ ...ID, studentId: "s2" }));
+    pruneStrictExitMarkers();
+    expect(localStorage.length).toBe(0);
+    expect(pendingStrictExit("a1", "s1")).toBeNull();
+    expect(pendingStrictExit("a1", "s2")).toBeNull();
   });
 });

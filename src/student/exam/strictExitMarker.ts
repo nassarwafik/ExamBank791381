@@ -16,13 +16,13 @@
 // - it is pruned once its attempt's last known end + 3 days is past (L11): the server has ended that attempt by then;
 // - `rememberStrictExit` reports whether the durable copy is really stored (L9): when it is not, the page keeps the exit flow's
 //   requests alive past a tab close and asks before the tab closes (StudentExamPage).
-import { copyBinding, copyOwner, mayStillBeNeeded } from "./deviceBinding";
+import { copyBinding, copyOwner, mayStillBeNeeded, STRICT_EXIT_DURABLE_PREFIX } from "./deviceBinding";
 import { pruneJournals } from "./answerJournal";
 
 export type StrictExitIdentity = { attemptNumber: number; startedAt: string; attemptEpoch?: number };
 
 const KEY = "examBankStrictExit:";                 // per tab: KEY + assignmentId
-const DURABLE = "examBankStrictExit:v2:";          // + opaque binding
+const DURABLE = STRICT_EXIT_DURABLE_PREFIX;        // "examBankStrictExit:v2:" + opaque binding
 const LEGACY_DURABLE = "examBankStrictExit:v1:";   // B2: + studentId + ":" + assignmentId (read, then moved or removed)
 const durableKey = (binding: string) => DURABLE + binding;
 const legacyKey = (studentId: string, assignmentId: string) => LEGACY_DURABLE + studentId + ":" + assignmentId;

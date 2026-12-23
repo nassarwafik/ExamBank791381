@@ -68,3 +68,6 @@ export const NO_END_BACKSTOP_MS = 30 * 24 * 60 * 60 * 1000;
 /** Whether a copy last written at `at` for an attempt whose last known end is `until` (0 = none known) may still be needed at `now`. */
 export const mayStillBeNeeded = (at: number, until: number, now: number, noEndBackstopMs: number = NO_END_BACKSTOP_MS): boolean =>
   until > 0 ? now < Math.max(at, until) + END_GRACE_MS : now < at + noEndBackstopMs;
+// The durable strict-exit marker's name prefix (strictExitMarker.ts, + the binding). The answer copy reads the marker of its own
+// binding: a copy whose attempt still has a pending strict exit is kept as long as that marker (Review Fix 1, R11; §3 of the record).
+export const STRICT_EXIT_DURABLE_PREFIX = "examBankStrictExit:v2:";

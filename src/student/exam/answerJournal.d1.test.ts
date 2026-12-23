@@ -6,8 +6,8 @@ import { copyBinding, END_GRACE_MS } from "./deviceBinding";
 // D1 — the device copy of unsent exam answers: keyed per student + assignment, validated on read, expired after a bounded time,
 // removed by an explicit logout. Storage failures never throw into the exam page.
 // B3 (docs/enterprise-shared-device-protection-b3.md): the key is the opaque binding (no id in clear), the expiry is counted from the
-// attempt's last known end (a copy without a known end is not expired by age), and a sign-out removes the student's own copies and
-// those no longer needed — the B3 cases are in answerJournal.b3.test.ts; the cases below changed only where B3 changed the rule.
+// attempt's last known end (a copy without a known end: 30 days after its last edit), and a sign-out removes the student's own copies and
+// those no longer needed — the B3 cases are in deviceCopies.b3.test.ts; the cases below changed only where B3 changed the rule.
 
 const b64url = (s: string) => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const entry = (over: Record<string, unknown> = {}) => ({ studentId: "s1", assignmentId: "a1", attempt: { attemptNumber: 1, startedAt: "2026-01-01T00:00:00.000Z" }, generation: 0, base: {}, answers: { q1: { kind: "text", value: "x" } }, ...over });

@@ -540,7 +540,7 @@ export default function StudentExamPage({token,assignment,studentName,className,
   revision.current=0;savedRevision.current=0;latestTargetRevision.current=0;
   dirtyAttemptRef.current=attemptId(st);dirtyGenerationRef.current=Number(st.attemptsUsed||0);
   setLastSavedAt(String(st.draftSavedAt||""));setSaveError(false);setRetrying(false);setSaving(false);setDirty(false);
-  clearJournal(journalKeyRef.current.studentId,journalKeyRef.current.assignmentId);   // D1: the server draft replaces the local answers (an unsent copy is restored only on the initial load, read before this)
+  clearJournal(journalKeyRef.current.studentId,journalKeyRef.current.assignmentId,false);   // D1: the server draft replaces the local answers (an unsent copy is restored only on the initial load, read before this); B3 RF1: nothing was sent, so an earlier version's copy stays until restored and stored again
  },[resetSaveBackoff]);
  // For an authoritative resync/reconcile that returns a LIVE active attempt, decide clean-vs-dirty. The SERVER
  // wins whenever this tab has no unsaved work: a DIFFERENT attempt, OR the SAME attempt while this tab is clean

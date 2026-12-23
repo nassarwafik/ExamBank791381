@@ -429,3 +429,115 @@ describe("B3 (L9) — the marker cannot be stored on this device", () => {
     await act(async () => { holds.exit.resolve(response(200, endedState())); });
   });
 });
+
+// ── Review Fix 1 (the independent review of the first B3 head) ─────────────────────────────────────────────────────────────────
+// The device storage refuses (throws) the writes whose name `refused` accepts; everything else is stored as usual.
+function refuseWrites(refused: (k: string) => boolean) {
+  const real = localStorage;
+  vi.stubGlobal("localStorage", { get length() { return real.length; }, key: (i: number) => real.key(i), getItem: (k: string) => real.getItem(k),
+    removeItem: (k: string) => real.removeItem(k), clear: () => real.clear(),
+    setItem: (k: string, v: string) => { if (refused(k)) throw new DOMException("full", "QuotaExceededError"); real.setItem(k, v); } });
+  onTestFinished(() => { vi.unstubAllGlobals(); });
+  return real;
+}
+const V1_A = "examBankAnswerJournal:v1:student-a:asg1";
+// The copy left by the version before B3 (D1's v1 shape, ids in its name): written by the page, then turned into that shape.
+async function v1CopyOf(value: string) {
+  await typeOfflineAndClose(TOKEN_A, value);
+  const v2k = Object.keys(localStorage).find(k => k.startsWith("examBankAnswerJournal:v2:"));
+  if (v2k) {
+    const j = JSON.parse(localStorage.getItem(v2k)!);
+    localStorage.removeItem(v2k);
+    localStorage.setItem(V1_A, JSON.stringify({ v: 1, studentId: "student-a", assignmentId: "asg1", attempt: j.attempt, generation: j.generation, base: j.base, answers: j.answers, at: j.at }));
+  }
+  expect(localStorage.getItem(V1_A)).not.toBeNull();
+}
+
+describe("B3 Review Fix 1 (F1) — the copy left before the update is never deleted unseen", () => {
+  it("RVP1: a v1 copy opened on a device whose storage is full: restored and sent (or kept), never deleted unseen", async () => {
+    server = stateFor("untimed");
+    await v1CopyOf("قبل التحديث");
+    const real = refuseWrites(k => k.startsWith("examBankAnswerJournal"));
+    const a = await ready("untimed", { token: TOKEN_A });
+    await advance(1500);
+    const shown = area(a).value, sent = writesSent().some(w => w.kind === "save" && w.value === "قبل التحديث"), left = real.getItem(V1_A) !== null;
+    expect({ shown, sentOrKept: sent || left }).toEqual({ shown: "قبل التحديث", sentOrKept: true });
+  });
+
+  it("full storage and the save fails: the v1 copy is shown and stays on the device until a save is confirmed, then it goes", async () => {
+    server = stateFor("untimed");
+    await v1CopyOf("ما زالت غير مرسلة");
+    const real = refuseWrites(k => k.startsWith("examBankAnswerJournal"));
+    writes.push("fail");                                                 // the restored answers' save gets no answer (the network)
+    const a = await ready("untimed", { token: TOKEN_A });
+    await waitFor(() => expect(writesSent().some(w => w.kind === "save-fail")).toBe(true));
+    await advance(1000);                                                 // before its retry (2 s)
+    expect(area(a).value).toBe("ما زالت غير مرسلة");
+    expect(real.getItem(V1_A)).not.toBeNull();                           // the page adopted the server draft, but nothing was sent
+    await advance(2000);                                                 // the retry is confirmed: now it may go
+    await waitFor(() => expect(writesSent().some(w => w.kind === "save" && w.value === "ما زالت غير مرسلة")).toBe(true));
+    await waitFor(() => expect(real.getItem(V1_A)).toBeNull());
+  });
+});
+
+describe("B3 Review Fix 1 (RP6) — the copy records the attempt's TRUE end (never an earlier one)", () => {
+  const dueIn7Days = () => ({ ...stateFor("untimed"), effectiveDueAt: new Date(Date.parse(SERVER_NOW) + 7 * DAY).toISOString() });
+  it("untimed, due in 7 days: opened 1 hour before due + 3 days, the copy is still restored", async () => {
+    server = dueIn7Days();
+    await typeOfflineAndClose(TOKEN_A, "قبل نهاية المهلة");
+    deviceClockAhead(10 * DAY - 3600000);
+    const a = await ready("untimed", { token: TOKEN_A });
+    await waitFor(() => expect(area(a).value).toBe("قبل نهاية المهلة"));
+  });
+  it("untimed, due in 7 days: opened 1 hour after due + 3 days, the copy is gone (its end is recorded, not the 30-day backstop)", async () => {
+    server = dueIn7Days();
+    await typeOfflineAndClose(TOKEN_A, "بعد نهاية المهلة");
+    deviceClockAhead(10 * DAY + 3600000);
+    const a = await ready("untimed", { token: TOKEN_A });
+    await advance(1000);
+    expect(area(a).value).toBe("");
+    expect(Object.keys(localStorage).filter(k => k.startsWith("examBankAnswerJournal"))).toEqual([]);
+  });
+});
+
+describe("B3 Review Fix 1 (R11, RP3) — a resumed strict exit", () => {
+  it("R11: an exit left unanswered, no known end, reopened 31 days later: the newest copy is still there and saved before the exit", async () => {
+    server = { ...stateFor("untimed"), attemptPolicy: "strict" };
+    sessionStorage.setItem(SESSION_KEY, TOKEN_A);
+    const r = await ready("untimed", { token: TOKEN_A });
+    await typeAndSend(r, "محفوظة");
+    type(r, "الأحدث");
+    writes.push(503);
+    await exitBack(r);
+    await waitFor(() => expect(writesSent().length).toBe(2));
+    sessionStorage.removeItem(SESSION_KEY);                              // «تسجيل الخروج» during the exit's save: the flow is abandoned
+    r.unmount();
+    await advance(10000);
+    expect(exitOf()).toBeUndefined();
+    sessionStorage.clear();
+    deviceClockAhead(31 * DAY);
+    sessionStorage.setItem(SESSION_KEY, TOKEN_A);
+    const before = reqs.length;
+    mount("untimed", { token: TOKEN_A });
+    await waitFor(() => expect(exitOf()).toBeTruthy());
+    const after = reqs.slice(before), exitAt = after.findIndex(x => x.kind === "exit");
+    expect(after.slice(0, exitAt).filter(x => x.kind === "save").map(x => x.value)).toContain("الأحدث");
+    expect(exitOf()!.values!.q1).toBe("الأحدث");                         // the exit grades the server draft: the newest answer
+  });
+
+  it("RP3: the resumed exit cannot store its durable marker: the tab asks before closing until the exit is answered", async () => {
+    server = { ...stateFor("untimed"), attemptPolicy: "strict" };
+    refuseWrites(k => k.startsWith("examBankStrictExit:v"));
+    rememberStrictExit("asg1", { attemptNumber: 1, startedAt: START, attemptEpoch: 1 }, "student-a");   // this tab's copy only
+    expect(Object.keys(localStorage).filter(k => k.startsWith("examBankStrictExit"))).toEqual([]);
+    sessionStorage.setItem(SESSION_KEY, TOKEN_A);
+    holds.exit = deferred();
+    mount("untimed", { token: TOKEN_A });                                 // reloaded: the exit is resumed before any question
+    await waitFor(() => expect(exitOf()).toBeTruthy());
+    expect(exitOf()!.keepalive).toBe(true);
+    expect(beforeUnloadHeld()).toBe(true);
+    await act(async () => { holds.exit.resolve(response(200, endedState())); });
+    await advance(100);
+    expect(beforeUnloadHeld()).toBe(false);
+  });
+});
