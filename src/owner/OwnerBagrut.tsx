@@ -3,7 +3,7 @@ import type { FormEvent } from "react";
 import { IconPlus, IconWarning } from "../icons";
 import {
   ownerBagrutApi, ownerClassesApi, ownerSchoolsApi, ownerTeachersApi,
-  type ApiResult, type BagrutCohort, type BagrutRetention, type BagrutUnfinishedDeletion, type ManagedSchool, type ManagedTeacher, type OwnerClass
+  type ApiResult, type BagrutClassRequest, type BagrutCohort, type BagrutRetention, type BagrutUnfinishedDeletion, type ManagedSchool, type ManagedTeacher, type OwnerClass
 } from "./ownerApi";
 import StepUpPrompt from "./StepUpPrompt";
 import OwnerBagrutRetention from "./OwnerBagrutRetention";
@@ -215,6 +215,8 @@ export default function OwnerBagrut({ token, onSignedOut }: { token: string; onS
           {cohorts.map(c => (
             <CohortCard key={c.cohortId} cohort={c} token={token} teachers={teachers} busy={busy} school={schoolName(c.schoolId)} teacherName={teacherName} onSignedOut={onSignedOut}
               onRename={name => send(() => ownerBagrutApi.rename(token, c.cohortId, name), () => { setNotice("حُفظ اسم الطبقة."); reload(); })}
+              onApproveClass={(classId, requestId) => send(() => ownerBagrutApi.addHomeroom(token, c.cohortId, classId, requestId), () => { setNotice("ضُمّ الصف إلى الطبقة. يراه المركّز الآن مع طلابه."); reload(); })}
+              onDeclineClass={requestId => send(() => ownerBagrutApi.declineClassRequest(token, c.cohortId, requestId), () => { setNotice("رُفض الطلب. يظهر الرفض للمركّز."); reload(); })}
               onAddHomeroom={classId => send(() => ownerBagrutApi.addHomeroom(token, c.cohortId, classId), () => { setNotice("أُضيف الصف التربوي."); reload(); })}
               onAddCoordinator={(accountId, name) => send(() => ownerBagrutApi.addCoordinator(token, c.cohortId, accountId), d => {
                 if (d.enrolmentCode) setIssued({ name, code: d.enrolmentCode }); else setNotice("أُضيف المركّز. حسابه مسجَّل في التحقق بخطوتين من قبل.");
@@ -252,9 +254,29 @@ export default function OwnerBagrut({ token, onSignedOut }: { token: string; onS
   );
 }
 
-function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSignedOut, onRename, onAddHomeroom, onAddCoordinator, onAddPrincipal, onAddSubjectTeacher, onArchive, onTwoPerson, onTwoPersonImport, onBuild, onAsk, onExport, onDelete }: {
+/** BGR45 — a coordinator's request: the class he named, or — when no class of that teacher has the name — the owner's choice of one. */
+function ClassRequest({ request, teacher, busy, onApprove, onDecline }: { request: BagrutClassRequest; teacher: string; busy: boolean; onApprove: (classId: string, requestId: string) => void; onDecline: (requestId: string) => void }) {
+  const plain = (text: string) => text.trim().replace(/\s+/g, " ");
+  const named = request.classes.filter(k => plain(k.name) === plain(request.className));
+  const [chosen, setChosen] = useState("");
+  const classId = named.length === 1 ? named[0].classId : chosen;
+  return (
+    <li>
+      <span>يطلب المركّز ضمّ الصف <strong><bdi>{request.className}</bdi></strong> للمعلّم <bdi>{teacher || "—"}</bdi><small className="eb-owner-hint"> — بعد الموافقة يرى المركّز طلابه وعلاماتهم في «بجروتي+».</small></span>
+      <span className="eb-owner-actions">
+        {named.length !== 1 && (request.classes.length === 0 ? <small className="eb-owner-hint">لا صف متاح لهذا المعلّم.</small> : (
+          <select aria-label={"صف الطلب " + request.className} value={chosen} onChange={e => setChosen(e.target.value)}><option value="">اختر الصف المقصود</option>{request.classes.map(k => <option key={k.classId} value={k.classId}>{k.name}</option>)}</select>
+        ))}
+        <button type="button" className="eb-owner-secondary" disabled={busy || !classId} onClick={() => onApprove(classId, request.requestId)} aria-label={"موافقة على ضمّ " + request.className}>موافقة وضمّ</button>
+        <button type="button" className="eb-owner-secondary eb-owner-danger" disabled={busy} onClick={() => onDecline(request.requestId)} aria-label={"رفض ضمّ " + request.className}>رفض</button>
+      </span>
+    </li>
+  );
+}
+
+function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSignedOut, onRename, onAddHomeroom, onApproveClass, onDeclineClass, onAddCoordinator, onAddPrincipal, onAddSubjectTeacher, onArchive, onTwoPerson, onTwoPersonImport, onBuild, onAsk, onExport, onDelete }: {
   cohort: BagrutCohort; token: string; teachers: ManagedTeacher[]; busy: boolean; school: string; teacherName: (accountId: string) => string; onSignedOut: () => void;
-  onRename: (name: string) => void; onAddHomeroom: (classId: string) => void; onAddCoordinator: (accountId: string, name: string) => void;
+  onRename: (name: string) => void; onAddHomeroom: (classId: string) => void; onApproveClass: (classId: string, requestId: string) => void; onDeclineClass: (requestId: string) => void; onAddCoordinator: (accountId: string, name: string) => void;
   onAddPrincipal: (accountId: string, name: string) => void; onAddSubjectTeacher: (accountId: string, subjectIds: string[], name: string) => void; onAsk: (p: Pending) => void;
   onArchive: (archived: boolean) => void; onTwoPerson: (on: boolean) => void; onTwoPersonImport: (on: boolean) => void; onBuild: (on: boolean) => void; onExport: () => void; onDelete: (confirmLabel: string) => void;
 }) {
@@ -362,6 +384,11 @@ function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSign
           ))}
         </ul>
       )}
+      {(cohort.classRequests || []).length > 0 && (
+        <ul className="eb-owner-bagrut-list" aria-label={"طلبات ضمّ صفوف إلى " + who}>
+          {(cohort.classRequests || []).map(r => <ClassRequest key={r.requestId} request={r} teacher={teacherName(r.accountId)} busy={busy} onApprove={onApproveClass} onDecline={onDeclineClass} />)}
+        </ul>
+      )}
       {!archived && (
       <form className="eb-owner-actions" aria-label={"إضافة صف تربوي إلى " + who} onSubmit={e => { e.preventDefault(); if (classId && !busy) { onAddHomeroom(classId); setClassId(""); } }}>
         <label className="auth-field"><span>المربّي</span>
@@ -430,7 +457,7 @@ function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSign
 
       <h3 className="eb-owner-h3">المركّز يبني الطبقة</h3>
       <p className="eb-owner-hint">{build
-        ? "مفعّل: ينشئ مركّز الطبقة صفوفًا جديدة وحسابات مربّيها، ويضيف الطلاب، ويعيّن معلّمي المواد، بعد التحقق بخطوتين. كل عملية تُسجَّل في سجلّك باسمه."
+        ? "مفعّل: ينشئ مركّز الطبقة صفوفًا جديدة وحسابات مربّيها، ويضيف الطلاب وينقلهم بين صفوف الطبقة، ويعيّن معلّمي المواد، بعد التحقق بخطوتين. ضمّ صف قائم يحتاج موافقتك. كل عملية تُسجَّل في سجلّك باسمه."
         : "غير مفعّل: أنت وحدك تنشئ الصفوف والمعلمين وتضيف الطلاب. عند التشغيل يرى المركّز أسماء معلمي المنصة ليختار منهم، واسم طالب له حساب سابق إذا كتب رقم هويته."}</p>
       <div className="eb-owner-actions">
         {build

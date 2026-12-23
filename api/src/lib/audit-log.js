@@ -187,4 +187,4 @@ async function recordOwnerChangeAtWrite(container, event, apply, { write = recor
   return response;
 }
 
-module.exports = { recordAuditEvent, recordOwnerAuditEvent, recordAuditEventStrict, recordOwnerAuditEventStrict, recordOwnerChange, recordOwnerChangeAtWrite, AuditUnavailableError, auditUnavailable, AUDIT_UNAVAILABLE_ERROR, OP_ID_RE, AUDIT_PREFIX, AUDIT_INDEX_PREFIX, indexableId, indexEntryName, eventKeyFromIndexName, OWNER_AUDIT_PREFIX };
+module.exports = { writeGuardedContainer, recordAuditEvent, recordOwnerAuditEvent, recordAuditEventStrict, recordOwnerAuditEventStrict, recordOwnerChange, recordOwnerChangeAtWrite, AuditUnavailableError, auditUnavailable, AUDIT_UNAVAILABLE_ERROR, OP_ID_RE, AUDIT_PREFIX, AUDIT_INDEX_PREFIX, indexableId, indexEntryName, eventKeyFromIndexName, OWNER_AUDIT_PREFIX };

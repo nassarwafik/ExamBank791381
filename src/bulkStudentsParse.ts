@@ -124,8 +124,11 @@ function rowsFromJson(json: unknown): ParsedBulkStudent[] {
   });
 }
 
-function rowsFromCsv(text: string): ParsedBulkStudent[] {
-  const rows = parseCsvRows(text);
+const CLASS_HEADERS = new Set(["classname", "class", "الصف", "اسمالصف", "الشعبة", "כיתה", "שםכיתה"].map(normalizeHeader));
+
+const rowsFromCsv = (text: string): ParsedBulkStudent[] => studentsFromRows(parseCsvRows(text));
+/** One student per row after the header row, in the same order. */
+function studentsFromRows(rows: string[][]): ParsedBulkStudent[] {
   if (!rows.length) return [];
   const header = rows[0].map(normalizeHeader);
   let iFirst = -1, iFamily = -1, iIdentity = -1, iStudentNumber = -1, iWeakIdentity = -1, iFull = -1;
@@ -181,6 +184,17 @@ export async function readImportFileText(file: Blob): Promise<string> {
  * a BOM so Excel opens the Arabic headers correctly.
  */
 export const IMPORT_TEMPLATE_CSV = "\uFEFF" + "الاسم,اسم العائلة,رقم الهوية\r\n";
+
+/** BGR45 — one CSV for a whole «بجروتي+» layer: the same columns and a class-name column, which must be there. */
+export const LAYER_TEMPLATE_CSV = "\uFEFF" + "الصف,الاسم,اسم العائلة,رقم الهوية\r\n";
+export function parseLayerStudents(text: string): (ParsedBulkStudent & { className: string })[] {
+  const rows = parseCsvRows(text);
+  const at = rows.length ? rows[0].map(normalizeHeader).findIndex(h => CLASS_HEADERS.has(h)) : -1;
+  if (at < 0) throw new Error("لا عمود باسم «الصف» في الملف. نزّل النموذج واملأه.");
+  return studentsFromRows(rows.map(r => r.filter((_, i) => i !== at)))
+    .map((s, i) => ({ ...s, className: String(rows[i + 1][at] ?? "").trim().replace(/\s+/g, " ") }))
+    .filter(s => s.firstName || s.familyName || s.identityNumber);
+}
 
 // Parse a picked file's text into normalized rows, dropping fully-empty rows. Throws a friendly (Arabic)
 // error for malformed input; the empty-result case is left to the caller to message.

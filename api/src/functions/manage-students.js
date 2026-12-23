@@ -976,7 +976,7 @@ async function addStudentToClass(container, classroom, input, { visible = null, 
   return { status: 200, headers: NO_STORE, jsonBody: { ok: true, ...result, rosterSynced: sync.synced } };
 }
 
-async function importStudentsToClass(container, classroom, students, { importId: rawImportId = "", visible = null, record, obs = null }) {
+async function importStudentsToClass(container, classroom, students, { importId: rawImportId = "", visible = null, record, obs = null, proceed = null }) {
   const credentials = [];
   const errors = [];
   const createdIds = [];
@@ -1006,7 +1006,13 @@ async function importStudentsToClass(container, classroom, students, { importId:
   // Phase S.3 recovery: a recovery would match the account the earlier row created moments ago and reset its password
   // (the printed credential stops working) while the later row's student is never created nor reported.
   const seenInBatch = new Set();
+  let stopped = false;   // BGR45 — `proceed` (optional): asked before each row; once it says no, no later row is created
   for (const item of students) {
+    if (proceed && !stopped) stopped = !(await proceed());
+    if (stopped) {
+      errors.push({ index: item.index, firstName: item.firstName, familyName: item.familyName, identityNumber: item.identityNumber, displayName: [item.firstName, item.familyName].filter(Boolean).join(" "), code: item.identityNumber || "", duplicate: false, error: "توقف الاستيراد قبل هذا الطالب." });
+      continue;
+    }
     const batchIdentity = identityFromInput(item);
     if (batchIdentity && seenInBatch.has(batchIdentity)) {
       duplicates += 1;

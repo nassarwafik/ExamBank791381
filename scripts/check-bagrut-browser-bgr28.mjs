@@ -302,7 +302,12 @@ for (const [width, theme] of [[1440, "light"], [390, "dark"], [390, "light"]]) {
       await page.getByRole("form", { name: "صف جديد" }).getByRole("button").click();
       await page.getByRole("region", { name: "إدارة يب 03 تجريبي" }).waitFor({ timeout: 15000 });
       check("7 created", mem.getJson("platform/bagrut/cohorts/" + cohortId + ".json").homerooms.length === 3, "a new teacher and his class are in the layer");
-    } else await page.getByRole("button", { name: "إدارة الصف يب 01 تجريبي" }).click();
+    } else {   // BGR45: the student's move and the layer's file beside the rest, measured with everything open
+      await page.getByRole("button", { name: "إدارة الصف يب 01 تجريبي" }).click();
+      await page.getByRole("button", { name: "نقل " + S101 }).click({ timeout: 15000 });
+      await page.getByRole("form", { name: "نقل " + S101 }).waitFor({ timeout: 15000 });
+    }
+    check(where + " complete", await page.getByRole("heading", { name: "ما ينقص الطبقة" }).isVisible() && await page.getByLabel("ملف الطبقة").isVisible() && await page.getByRole("form", { name: "طلب ضمّ صف قائم" }).isVisible(), "what the layer lacks, its file and the request for a class are there");
     await page.getByRole("form", { name: "إضافة طالب" }).waitFor({ timeout: 15000 });
     const o = await overflow(page);
     check(where + " overflow", o <= 0, o > 0 ? "horizontal overflow " + o + " px" : "no horizontal overflow");
