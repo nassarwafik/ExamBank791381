@@ -80,6 +80,13 @@ export function unsavedProjectDiagramCount(studentId: string): number {
   try { return keysWith(s, PROJECT_DIAGRAM_DRAFT_PREFIX + owner + ":").filter(k => holdsDrawing(s.getItem(k))).length; } catch { return 0; }
 }
 
+/** How many «✓ حُلَّ» marks of this student are on the device (the sign-out's question says they go too; owner decision B4-Q3). */
+export function solvedMarkCount(studentId: string): number {
+  const owner = deviceDataOwner(studentId), s = store();
+  if (!owner || !s) return 0;
+  try { return keysWith(s, SOLVED_MARK_PREFIX + owner + ":").length; } catch { return 0; }
+}
+
 /**
  * At the student's own sign-out: their project diagram drafts, «✓ حُلَّ» marks, visited marks and reader position leave the device
  * with them (with any copy of them still under a name from before B4). Another learner's data is never touched.

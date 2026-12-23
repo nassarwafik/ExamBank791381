@@ -7,7 +7,8 @@ import { render, cleanup, screen, fireEvent, act, waitFor, type RenderResult } f
 import StudentProjectPanel from "./StudentProjectPanel";
 import StudentShell from "../shell/StudentShell";
 import DiagramEditorTool from "../studentTools/DiagramEditorTool";
-import { clearCopiesAtSignOut, SIGN_OUT_DIAGRAM_TEXT, SIGN_OUT_UNSENT_AND_DIAGRAM_TEXT } from "../student/exam/sharedDevice";
+import { clearCopiesAtSignOut, SIGN_OUT_DIAGRAM_TEXT, SIGN_OUT_MARKS_LINE, SIGN_OUT_UNSENT_AND_DIAGRAM_TEXT } from "../student/exam/sharedDevice";
+import { deviceDataOwner, solvedMarkKey } from "../student/deviceData";
 
 const tokenFor = (sub: string) => btoa(JSON.stringify({ ver: 2, role: "student", sub, sv: 1 })).replace(/=+$/, "") + ".sig";
 const TOKEN_A = tokenFor("student-a"), TOKEN_B = tokenFor("student-b");
@@ -217,6 +218,25 @@ describe("B4 Review Fix 1 — the sign-out's words and a drawing made a moment b
     await screen.findByTestId("diagram-editor", {}, { timeout: 4000 });
     await tick();
     expect(nodes()).toBe(1);
+  });
+
+  it("owner decision B4-Q3: the dialog adds one line about the «✓ حُلَّ» marks when A has some, and none when A has none", async () => {
+    localStorage.setItem(solvedMarkKey(deviceDataOwner("student-a"), "899371", "c02-p-q3"), "1");
+    let onLogout = await pageWithShell(TOKEN_A);
+    fireEvent.click(screen.getByTestId("diagram-add-actor"));
+    fireEvent.click(logoutButton());
+    const message = await screen.findByText(/مسودة مخطط مشروع لك/);
+    expect(message.textContent).toBe(SIGN_OUT_DIAGRAM_TEXT + " " + SIGN_OUT_MARKS_LINE);
+    expect(message.closest("[role=dialog]")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "الخروج وحذفها" }));
+    await waitFor(() => expect(onLogout).toHaveBeenCalledTimes(1));
+    expect(Object.keys(localStorage).filter(k => k.startsWith("eb.learning.solved."))).toEqual([]);
+    cleanup();
+    onLogout = await pageWithShell(TOKEN_A);                                    // A again, no marks left
+    fireEvent.click(screen.getByTestId("diagram-add-actor"));
+    fireEvent.click(logoutButton());
+    expect((await screen.findByText(/مسودة مخطط مشروع لك/)).textContent).toBe(SIGN_OUT_DIAGRAM_TEXT);
+    expect(screen.queryByText(/علامات «✓ حُلَّ»/)).toBeNull();
   });
 
   it("PIN: a book's tool bar draft (CE5) is unchanged — a change closed within 0.4 s is not written, as before B4", async () => {

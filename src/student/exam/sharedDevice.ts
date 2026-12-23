@@ -7,7 +7,9 @@
 // entries written before B4 out of the names that held a student id.
 import { studentIdFromToken, unsentJournalCount, clearJournalsAtSignOut } from "./answerJournal";
 import { pruneDeviceCopies } from "./strictExitMarker";
-import { clearStudentDeviceData, PROJECT_DIAGRAM_DRAFT_PREFIX, PROJECT_DIAGRAMS_BUTTON, tidyLegacyDeviceData, unsavedProjectDiagramCount } from "../deviceData";
+import {
+  clearStudentDeviceData, PROJECT_DIAGRAM_DRAFT_PREFIX, PROJECT_DIAGRAMS_BUTTON, solvedMarkCount, tidyLegacyDeviceData, unsavedProjectDiagramCount,
+} from "../deviceData";
 import { dropPendingDrafts, flushPendingDrafts } from "../../studentTools/pendingDrafts";
 
 // The student of the signed-in session: the portal's token, else this tab's stored session (the same token).
@@ -50,10 +52,15 @@ export const SIGN_OUT_DIAGRAM_TEXT = `على هذا الجهاز مسودة مخ
 export const SIGN_OUT_UNSENT_AND_DIAGRAM_TEXT = "على هذا الجهاز إجابات لك لم تصل إلى الخادم بعد، ومسودة مخطط مشروع لك. افتح الواجب واتصل بالإنترنت ليُرسل الإجابات."
   + ` وإن أردت الاحتفاظ بالمخطط ف${KEEP_DIAGRAM}. إذا خرجت الآن فستُحذف كلها من هذا الجهاز.`;
 
+/** B4 — owner decision of 2026-12-23 (B4-Q3): the sign-out removes the student's «✓ حُلَّ» marks on this device, their own device
+ *  included (the marks exist only there). When a question is asked anyway, it says so; it never makes a question of its own. */
+export const SIGN_OUT_MARKS_LINE = "وستُحذف أيضًا علامات «✓ حُلَّ» التي لك على هذا الجهاز.";
+
 /** The sign-out's question for the signed-in student ("" = nothing unsent of theirs: they sign out at once, as before). B4 — an open
  *  project editor first writes the change it has not written yet (0.4 s after a change), so a drawing made a moment ago is asked about. */
 export function signOutQuestionOfSession(token = ""): string {
   flushPendingDrafts(PROJECT_DIAGRAM_DRAFT_PREFIX);
   const answers = unsentCopiesOfSession(token) > 0, drafts = unsavedDraftsOfSession(token) > 0;
-  return answers && drafts ? SIGN_OUT_UNSENT_AND_DIAGRAM_TEXT : answers ? SIGN_OUT_UNSENT_TEXT : drafts ? SIGN_OUT_DIAGRAM_TEXT : "";
+  const question = answers && drafts ? SIGN_OUT_UNSENT_AND_DIAGRAM_TEXT : answers ? SIGN_OUT_UNSENT_TEXT : drafts ? SIGN_OUT_DIAGRAM_TEXT : "";
+  return question && solvedMarkCount(sessionStudentId(token)) > 0 ? question + " " + SIGN_OUT_MARKS_LINE : question;
 }

@@ -13,7 +13,7 @@ import { loadVisitedPages, recordVisited } from "../learning/reader/visitedPages
 import { loadReaderPosition, saveReaderPosition } from "./today/readerPosition";
 import {
   clearCopiesAtSignOut, pruneSharedDeviceCopies, signOutQuestionOfSession, unsavedDraftsOfSession, SIGN_OUT_DIAGRAM_TEXT, SIGN_OUT_UNSENT_AND_DIAGRAM_TEXT,
-  SIGN_OUT_UNSENT_TEXT,
+  SIGN_OUT_UNSENT_TEXT, SIGN_OUT_MARKS_LINE,
 } from "./exam/sharedDevice";
 
 const tokenFor = (sub: string) => btoa(JSON.stringify({ sub })).replace(/=+$/, "") + ".sig";
@@ -130,6 +130,21 @@ describe("the sign-out: the student's own data only", () => {
     expect(signOutQuestionOfSession(tokenFor(A))).toBe(SIGN_OUT_DIAGRAM_TEXT);
     sessionStorage.setItem("examBankBuilderToken", tokenFor(A));            // no portal token: this tab's session
     expect(signOutQuestionOfSession()).toBe(SIGN_OUT_DIAGRAM_TEXT);
+  });
+  it("owner decision B4-Q3: a question asked anyway says the student's «✓ حُلَّ» marks go too; marks alone never ask", () => {
+    const journal = (sid: string) => writeJournal({ studentId: sid, assignmentId: "asg1", attempt: { attemptNumber: 1, startedAt: AT }, generation: 0, base: {}, answers: { q1: "x" } });
+    localStorage.setItem(solvedMarkKey(OA, "c1", "q1"), "1");
+    expect(signOutQuestionOfSession(tokenFor(A))).toBe("");                         // marks only: no dialog, as before
+    localStorage.setItem(projectDiagramDraftKey(A, "p1"), drawing());
+    expect(signOutQuestionOfSession(tokenFor(A))).toBe(SIGN_OUT_DIAGRAM_TEXT + " " + SIGN_OUT_MARKS_LINE);
+    journal(A);
+    expect(signOutQuestionOfSession(tokenFor(A))).toBe(SIGN_OUT_UNSENT_AND_DIAGRAM_TEXT + " " + SIGN_OUT_MARKS_LINE);
+    localStorage.removeItem(projectDiagramDraftKey(A, "p1"));
+    expect(signOutQuestionOfSession(tokenFor(A))).toBe(SIGN_OUT_UNSENT_TEXT + " " + SIGN_OUT_MARKS_LINE);
+    localStorage.removeItem(solvedMarkKey(OA, "c1", "q1"));
+    localStorage.setItem(solvedMarkKey(OB, "c1", "q1"), "1");                     // B's marks are not A's
+    expect(signOutQuestionOfSession(tokenFor(A))).toBe(SIGN_OUT_UNSENT_TEXT);
+    expect(SIGN_OUT_MARKS_LINE).toContain("«✓ حُلَّ»");
   });
   it("clearCopiesAtSignOut (the shell's sign-out) removes the student's other data and moves the others' entries from before B4", () => {
     seed();
