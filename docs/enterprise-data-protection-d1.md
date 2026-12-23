@@ -11,6 +11,11 @@ Two gaps found by the project survey, closed together because both are about not
 
 Module `src/student/exam/answerJournal.ts`, wired in `src/StudentExamPage.tsx`.
 
+> **Superseded in part by B3** (`docs/enterprise-shared-device-protection-b3.md`): the key and the record no longer hold the
+> student id or the assignment id (an opaque SHA-256 name and owner), a copy is kept until its attempt's last known end + 3 days
+> instead of 3 days after the last edit, and «تسجيل الخروج» removes the signing-out student's own copies (and every copy no longer
+> needed), after asking, instead of every student's. The restore rules below are unchanged.
+
 - **Key:** `examBankAnswerJournal:v1:<studentId>:<assignmentId>` in `localStorage`. The student id is the `sub` of the
   session token, decoded on the device **only** to separate students on a shared device; the server still verifies the
   token on every request. A token whose id cannot be read keeps no copy.

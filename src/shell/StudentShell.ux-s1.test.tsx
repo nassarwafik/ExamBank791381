@@ -8,7 +8,8 @@ import { resolve } from "node:path";
 // with «تسجيل الخروج» off-screen: games / install / logout are also offered in the shared ActionMenu «المزيد» (CSS shows the menu
 // only ≤ 720px and the wide group only above it). Logout is the SAME action from both places; the install dialog outlives the menu.
 const order: string[] = [];
-vi.mock("../student/exam/answerJournal", () => ({ clearAllJournals: () => { order.push("clearJournals"); } }));
+// B3: the sign-out's device-copy step now lives in sharedDevice.ts (own copies + those no longer needed; it asks first when unsent).
+vi.mock("../student/exam/sharedDevice", () => ({ clearCopiesAtSignOut: () => { order.push("clearJournals"); }, unsentCopiesOfSession: () => 0, pruneSharedDeviceCopies: () => {}, SIGN_OUT_UNSENT_TEXT: "" }));
 import StudentShell from "./StudentShell";
 
 afterEach(() => { cleanup(); order.length = 0; });

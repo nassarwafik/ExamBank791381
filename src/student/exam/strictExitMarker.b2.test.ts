@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { describe, it, expect, beforeEach } from "vitest";
 import { rememberStrictExit, pendingStrictExit, clearStrictExit, sessionStillHolds } from "./strictExitMarker";
+import { copyBinding, copyOwner } from "./deviceBinding";
 
 // B2 Review Fix 3 — the strict-exit marker: a per-tab copy (Phase 7A, unchanged shape for an unreadable student id) and a durable copy
 // bound to the student and the assignment (the key of the device answer copy), never read for another student.
@@ -21,7 +22,8 @@ describe("strictExitMarker (B2 Review Fix 3)", () => {
     rememberStrictExit("a1", ID, "s-a");
     sessionStorage.clear();
     expect(pendingStrictExit("a1", "s-a")).toEqual(ID);
-    expect(JSON.parse(localStorage.getItem("examBankStrictExit:v1:s-a:a1")!)).toEqual({ ...ID, studentId: "s-a" });
+    // B3 (L11): the opaque name and the opaque owner, never the student id.
+    expect(JSON.parse(localStorage.getItem("examBankStrictExit:v2:" + copyBinding("s-a", "a1"))!)).toMatchObject({ ...ID, owner: copyOwner("s-a"), binding: copyBinding("s-a", "a1") });
     clearStrictExit("a1", "s-a");
     expect(pendingStrictExit("a1", "s-a")).toBeNull();
     expect(localStorage.length).toBe(0);
@@ -37,6 +39,7 @@ describe("strictExitMarker (B2 Review Fix 3)", () => {
   });
 
   it("an unreadable or partial entry is no marker", () => {
+    localStorage.setItem("examBankStrictExit:v2:" + copyBinding("s-a", "a1"), "{");
     localStorage.setItem("examBankStrictExit:v1:s-a:a1", "{");
     sessionStorage.setItem("examBankStrictExit:a1", JSON.stringify({ startedAt: "x" }));
     expect(pendingStrictExit("a1", "s-a")).toBeNull();

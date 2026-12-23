@@ -1,5 +1,5 @@
 import { BRAND_NAME, BRAND_TAGLINE } from "../brand";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import BrandMark from "../ui/BrandMark";
 import { IconDownload, IconLogout, IconMail, IconSparkles } from "../icons";
 import VisuallyHidden from "../ui/VisuallyHidden";
@@ -9,7 +9,8 @@ import "../pwa/pwa.css";
 import ActionMenu from "../ui/ActionMenu";
 import ThemeSwitch from "../ui/ThemeSwitch";
 import { DARK_MODE_RELEASED } from "../ui/themePreference";
-import { clearAllJournals } from "../student/exam/answerJournal";
+import { clearCopiesAtSignOut, pruneSharedDeviceCopies, unsentCopiesOfSession, SIGN_OUT_UNSENT_TEXT } from "../student/exam/sharedDevice";   // B3
+import { useConfirm } from "../ui/useConfirm";
 import "../ui/ui.css";
 import "../ui/kit.css";
 import "../shell.css";
@@ -35,13 +36,22 @@ import { endStudentServerSession } from "../student/studentServerLogout";   // T
 // theme · notifications · messages stay, and «الألعاب التعليمية» / «تثبيت التطبيق» / «تسجيل الخروج» move into the shared ActionMenu
 // «المزيد». The desktop bar is unchanged (CSS decides which of the two is shown). Logout is the SAME action from both places, and the
 // install dialog lives here (useInstallEntry) so it survives the menu closing.
-type Props = { studentName: string; className?: string; onLogout: () => void; onOpenGames?: () => void; onOpenMessages?: () => void; messagesUnread?: { total: number; capped: boolean }; notifications?: NotificationCenterProps; quickNav?: ReactNode; school?: SchoolBadgeView | null; children: ReactNode };
+type Props = { studentName: string; className?: string; sessionToken?: string; onLogout: () => void; onOpenGames?: () => void; onOpenMessages?: () => void; messagesUnread?: { total: number; capped: boolean }; notifications?: NotificationCenterProps; quickNav?: ReactNode; school?: SchoolBadgeView | null; children: ReactNode };
 
-export default function StudentShell({ studentName, className, onLogout, onOpenGames, onOpenMessages, messagesUnread, notifications, quickNav, school = null, children }: Props) {
+export default function StudentShell({ studentName, className, sessionToken = "", onLogout, onOpenGames, onOpenMessages, messagesUnread, notifications, quickNav, school = null, children }: Props) {
   const install = useInstallEntry();
-  // D1 — the explicit logout removes every device copy of unsent exam answers (a 401 keeps them for the next sign-in).
+  // D1 — the explicit logout removes the device copies of unsent exam answers (a 401 keeps them for the next sign-in).
+  // B3 (docs/enterprise-shared-device-protection-b3.md §3.3) — on a shared device: the student's OWN copies leave with them, and the
+  // sign-out asks first when some still hold answers the server has not received (never a silent loss); every copy no longer needed
+  // leaves too; another student's copy that may still be sent stays for that student. When the student's pages open, the copies no
+  // longer needed are removed (a sign-in on a school computer finds none of an earlier student's finished attempts).
   // Tadris+ QR-3 — the session also ends on the server (it leaves «الأجهزة المرتبطة» and its token is refused from then on).
-  const logout = () => { clearAllJournals(); endStudentServerSession(); onLogout(); };
+  const { confirm, confirmDialog } = useConfirm();
+  useEffect(() => { pruneSharedDeviceCopies(); }, []);
+  const logout = async () => {
+    if (unsentCopiesOfSession(sessionToken) > 0 && !(await confirm({ title: "تسجيل الخروج", message: SIGN_OUT_UNSENT_TEXT, confirmLabel: "الخروج وحذفها", cancelLabel: "البقاء", tone: "danger" }))) return;
+    clearCopiesAtSignOut(sessionToken); endStudentServerSession(); onLogout();
+  };
   // Tadris+ QR-2 — «ربط جهاز آخر بالباركود»: this tab's student session approves a sign-in on another device (the QR page, its own surface).
   const openQrScan = () => { window.location.hash = QR_SCAN_HASH; };
   return (
@@ -80,7 +90,7 @@ export default function StudentShell({ studentName, className, onLogout, onOpenG
             {onOpenGames && <button type="button" className="eb-menu-item" onClick={onOpenGames}><IconSparkles size={16} />الألعاب التعليمية</button>}
             {install.visible && <button type="button" className="eb-menu-item" disabled={install.busy} onClick={install.start}><IconDownload size={16} />تثبيت التطبيق</button>}
             <button type="button" className="eb-menu-item" onClick={openQrScan}>ربط جهاز آخر بالباركود</button>
-            <button type="button" className="eb-menu-item is-danger" onClick={logout}><IconLogout size={16} />تسجيل الخروج</button>
+            <button type="button" className="eb-menu-item is-danger" onClick={() => { void logout(); }}><IconLogout size={16} />تسجيل الخروج</button>
           </ActionMenu>
           <span className="student-topbar-wide">
             {onOpenGames && (
@@ -94,10 +104,11 @@ export default function StudentShell({ studentName, className, onLogout, onOpenG
               </button>
             )}
             <button type="button" className="student-topbar-link eb-student-qr-entry" onClick={openQrScan}>ربط جهاز آخر بالباركود</button>
-            <button type="button" className="student-logout" onClick={logout}><IconLogout size={16} />تسجيل الخروج</button>
+            <button type="button" className="student-logout" onClick={() => { void logout(); }}><IconLogout size={16} />تسجيل الخروج</button>
           </span>
         </div>
         {install.dialog}
+        {confirmDialog}
       </header>
       <section className="student-shell">{children}</section>
       {quickNav}

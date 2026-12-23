@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
+import { copyBinding, copyOwner } from "./student/exam/deviceBinding";
 import { render, cleanup, fireEvent, waitFor, act, within } from "@testing-library/react";
 import StudentExamPage from "./StudentExamPage";
 
@@ -1523,7 +1524,8 @@ describe("B2 Review Fix 2 — no retry once the margin before the closing time i
 const tokenFor = (sub: string) => btoa(JSON.stringify({ ver: 2, role: "student", sub, sv: 1 })).replace(/=+$/, "") + ".sig";
 const TOKEN_A = tokenFor("student-a"), TOKEN_B = tokenFor("student-b");
 const SESSION_KEY = "examBankBuilderToken";
-const durableMarker = (sub: string) => localStorage.getItem("examBankStrictExit:v1:" + sub + ":asg1");
+// B3 (L11): the durable marker is stored under an opaque name (deviceBinding.ts) and names its student only by the opaque owner.
+const durableMarker = (sub: string) => localStorage.getItem("examBankStrictExit:v2:" + copyBinding(sub, "asg1"));
 const endedResult = { attemptNumber: 1, submittedAt: SERVER_NOW, score: 0, totalMarks: 10, percentage: 0, manualReviewMarks: 10, finalized: false };
 async function strictExitStarted(writesFirst: WriteOutcome[]) {
   server = { ...stateFor("untimed"), attemptPolicy: "strict" };
@@ -1550,7 +1552,7 @@ async function reopenAs(token: string) {
 describe("B2 Review Fix 3 — the page left inside the app during the exit's save (M4)", () => {
   it("online: the exit's save waits for its retry when the student leaves the page; the retry and then the exit are still sent — nothing else", async () => {
     const { r, at } = await strictExitStarted([503]);
-    expect(JSON.parse(durableMarker("student-a")!)).toMatchObject({ attemptNumber: 1, startedAt: START, studentId: "student-a" });
+    expect(JSON.parse(durableMarker("student-a")!)).toMatchObject({ attemptNumber: 1, startedAt: START, owner: copyOwner("student-a") });
     r.unmount();                                                         // the browser's back / the task list: the page is unmounted
     const leftAt = performance.now();
     for (let i = 0; i < 10 && !exitOf(); i++) await advance(1000);
