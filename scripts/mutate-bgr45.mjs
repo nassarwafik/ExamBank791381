@@ -9,12 +9,13 @@ import { isMain, runCampaign } from "./lib/bagrut-mutation-runner.mjs";
 
 const TESTS = ["api/tests/bagrut-build-bgr45.test.js", "src/bagrutScreens/bagrut.build.bgr45.test.tsx"];
 const ROUTE = "api/src/functions/bagrut-build.js", COHORTS = "api/src/lib/bagrut/cohorts.js", OWNER = "api/src/functions/owner-bagrut.js";
+const STUDENTS = "api/src/functions/manage-students.js", MISSING = "src/bagrutScreens/BagrutBuildMissing.tsx";
 const PAGE = "src/bagrutScreens/BagrutPage.tsx", BUILD = "src/bagrutScreens/BagrutBuild.tsx", LAYER = "src/bagrutScreens/BagrutLayerImport.tsx";
 const one = (id, what, file, find, replace) => ({ id: "BGR45-M" + id, what, edits: [{ file, find, replace }] });
 
 export const MUTANTS = [
-  one(1, "a link for a teacher who already has a password", ROUTE, "a.status === \"invited\" && !a.credential && madeHere(a)", "madeHere(a)"),
-  one(2, "a link for a teacher of another layer", ROUTE, "a.createdForCohort === cohortId || (a.createdForCohort === undefined && a.createdBy === actor)", "true"),
+  one(1, "a link for a teacher whose access the owner changed", ROUTE, " && a.createdForCohort.revisionId === a.accessRevisionId\n      && a.accessPreset && a.accessPreset.id === TEACHER_PRESET.id && !a.accessGrants && !a.accessDenies\n", "\n"),
+  one(2, "a link after the owner issued his own", ROUTE, "      && a.invitation && a.invitation.issuedForCohort === cohortId);", "      );"),
   one(3, "a class joins without its request naming its teacher", OWNER, " && r.accountId === classroom.ownerId);", ");"),
   one(4, "a declined request can still be approved", OWNER, "r.requestId === requestId && !r.declinedAt && r.accountId", "r.requestId === requestId && r.accountId"),
   one(5, "an approved request stays", OWNER, "const next = requestId ? { ...c, classRequests: classRequestsOf(c).filter(r => r.requestId !== requestId) } : c;", "const next = c;"),
@@ -39,7 +40,20 @@ export const MUTANTS = [
   one(24, "leaving while the request runs asks nothing", BUILD, "guarded = secrets || awaited;", "guarded = secrets;"),
   one(25, "the browser's Back drops what is shown once", PAGE, "if (!secretsShown.current) { go(); return; }", "go(); return;"),
   one(26, "a changed class form keeps its key", BUILD, "if (classKey.current.form !== form) classKey", "if (!classKey.current.key) classKey"),
-  one(27, "a number written in two classes is created in both", LAYER, "(classesOf.get(r.identityNumber)?.size || 0) > 1", "false")
+  one(27, "a number written in two classes is created in both", LAYER, "(classesOf.get(r.identityNumber)?.size || 0) > 1", "false"),
+  one(28, "a link for a teacher who leads a layer", ROUTE, "!canReinvite(account) || (await listCohorts(container)).some(leads)", "!canReinvite(account)"),
+  one(29, "an import that cannot ask loses the passwords it made", STUDENTS, "stopped = await proceed().then(go => !go, e => { obs?.logError?.(\"student.import.stopped\", e); return true; });", "stopped = !(await proceed());"),
+  one(30, "an unrecorded look-up withholds the students it created", ROUTE, "    if (told === answer || !answer.jsonBody.imported) return told;", "    return told;"),
+  one(31, "a cancel refused at its last step leaves the class archived", ROUTE, "          if (archivedNow) await restore()", "          if (false) await restore()"),
+  one(32, "a full account is told apart", ROUTE, "e.code === \"SHARED_LIMIT\" || e.code === \"STUDENT_ARCHIVED\" ? NOT_FROM_HERE : e.error", "e.error"),
+  one(33, "a move writes old names back", ROUTE, "obs, moveOnly: true }", "obs }"),
+  one(34, "a move that happened is told as failed", ROUTE, "if (!last || String(now.classId) !== to.classId", "if (true || String(now.classId) !== to.classId"),
+  one(35, "a class taken out keeps the mark that brings it back", OWNER, "if (marked && marked.value && marked.value.bagrutBuild)", "if (false)"),
+  one(36, "a refused creation takes the claim of its finished repeat", ROUTE, "            if (gone && pointed) await", "            if (pointed) await"),
+  one(37, "a request cancelled meanwhile still brings its class in", OWNER, "late = Boolean(requestId) && !answers(c);", "late = false;"),
+  one(38, "«عرض آخر التغييرات» drops what is shown once", PAGE, "onClick={() => void selectTab(\"changes\")}", "onClick={() => { setFresh(null); setTab(\"changes\"); }}"),
+  one(39, "a student counted twice is not named", MISSING, "...twice.map(", "...[].map("),
+  one(40, "the finished classes of a stopped import are not shown", LAYER, "finished.current.size > before) onChanged();", "false) onChanged();")
 ];
 
 if (isMain(import.meta.url)) runCampaign({ name: "bgr45", title: "BGR45 completing the coordinator's building", tests: TESTS, mutants: MUTANTS });

@@ -1008,7 +1008,7 @@ async function importStudentsToClass(container, classroom, students, { importId:
   const seenInBatch = new Set();
   let stopped = false;   // BGR45 — `proceed` (optional): asked before each row; once it says no, no later row is created
   for (const item of students) {
-    if (proceed && !stopped) stopped = !(await proceed());
+    if (proceed && !stopped) stopped = await proceed().then(go => !go, e => { obs?.logError?.("student.import.stopped", e); return true; });   // cannot be asked: stop, and hand over what was created
     if (stopped) {
       errors.push({ index: item.index, firstName: item.firstName, familyName: item.familyName, identityNumber: item.identityNumber, displayName: [item.firstName, item.familyName].filter(Boolean).join(" "), code: item.identityNumber || "", duplicate: false, error: "توقف الاستيراد قبل هذا الطالب." });
       continue;
@@ -1125,7 +1125,7 @@ async function assertNoPendingGrading(reader, student, operation) {
  * `newClassId` is the class the student will be in (the current one for an edit that does not move); the new password is
  * `body.password` (empty = unchanged). → the route's reply.
  */
-async function updateStudentProfile(container, userId, student, body, { newClassId, actor, rec, obs = null }) {
+async function updateStudentProfile(container, userId, student, body, { newClassId, actor, rec, obs = null, moveOnly = false }) {   // moveOnly (BGR45): the class alone; the names stay whatever they are at the write
   const studentBlobName = USER_PREFIX + userId + ".json";
   if (profileStale(student, body)) return { status: 409, jsonBody: { ok: false, code: "STUDENT_STALE", error: STUDENT_STALE } };   // QA-7 (before anything is written)
   const newPassword = String(body?.password || "");
@@ -1139,7 +1139,7 @@ async function updateStudentProfile(container, userId, student, body, { newClass
     (/^\d{9}$/.test(String(student.code || "")) ? student.code : "")
   );
   const newCode = identityNumber;
-  if (!firstName || !familyName) {
+  if (!moveOnly && (!firstName || !familyName)) {
     return { status: 400, jsonBody: { ok: false, error: "يجب إدخال الاسم الشخصي واسم العائلة." } };
   }
   if (namesTooLong(firstName, familyName)) return { status: 400, jsonBody: { ok: false, error: NAME_TOO_LONG } };
@@ -1239,9 +1239,11 @@ async function updateStudentProfile(container, userId, student, body, { newClass
         if (profileStale(c, body)) throw new StudentActionError(409, STUDENT_STALE, "STUDENT_STALE");   // QA-7 (the committing version)
         c.profileRevision = profileRevisionOf(c) + 1;
         c.schemaVersion = 3;
-        c.firstName = firstName;
-        c.familyName = familyName;
-        c.displayName = firstName + " " + familyName;
+        if (!moveOnly) {
+          c.firstName = firstName;
+          c.familyName = familyName;
+          c.displayName = firstName + " " + familyName;
+        }
         c.identityNumber = identityNumber;
         c.code = newCode;
         dropSharedClass(c, newClassId);

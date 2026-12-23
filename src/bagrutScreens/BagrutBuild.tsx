@@ -6,7 +6,7 @@ import { IMPORT_TEMPLATE_CSV, parseBulkStudents, readImportFileText } from "../b
 import { openCredentialBatch, type CredentialBatch, type CredentialLite } from "../credentialBatch";
 import { buildCredentialCardsHtml, buildCredentialsCsv, printHtmlDocument } from "../students/credentialSheets";
 import { SecondFactorCancelled, bagrutBuildApi, type BuildClass, type BuildInvitation, type BuildPreviewRow, type BuildStudent, type BuildStudentRow, type BuildView } from "./bagrutApi";
-import BagrutBuildMissing, { type MissingPlace } from "./BagrutBuildMissing";
+import BagrutBuildMissing, { type MissingPlace, type StudentTwice } from "./BagrutBuildMissing";
 import BagrutBuildStudent from "./BagrutBuildStudent";
 import BagrutLayerImport from "./BagrutLayerImport";
 import PreviewRefusals from "./BagrutPreviewRefusals";
@@ -21,12 +21,12 @@ import { useSecondFactorRetry } from "./useSecondFactorRetry";
  * BGR45 (§59): what the layer lacks, a new link for a teacher who has not started, a request for an existing class, an empty class
  * taken back, a student moved or renamed, and one file for the whole layer.
  */
-type Props = { token: string; cohortId: string; withoutSubjects: readonly string[]; onChanged: (here: boolean) => void; onOpenTab: (tab: string) => void; onSecrets: (shown: boolean) => void };
+type Props = { token: string; cohortId: string; withoutSubjects: readonly string[]; twice: readonly StudentTwice[]; onChanged: (here: boolean) => void; onOpenTab: (tab: string) => void; onSecrets: (shown: boolean) => void };
 /** `once`: the answer holds something shown once — leaving before it arrives asks first. */
 export type Run = <T>(call: () => Promise<T>, onOk: (data: T) => void, fallback: string, once?: boolean) => Promise<void>;
 
 const newKey = () => "bgr44-" + crypto.randomUUID();
-export default function BagrutBuild({ token, cohortId, withoutSubjects, onChanged, onOpenTab, onSecrets }: Props) {
+export default function BagrutBuild({ token, cohortId, withoutSubjects, twice, onChanged, onOpenTab, onSecrets }: Props) {
   const [view, setView] = useState<BuildView | null>(null);
   const [nonce, setNonce] = useState(0);
   const [busy, setBusy] = useState(false);
@@ -178,7 +178,7 @@ export default function BagrutBuild({ token, cohortId, withoutSubjects, onChange
 
       {!view ? !error && <p className="eb-muted" role="status">جارٍ التحميل...</p> : (
         <>
-          <BagrutBuildMissing view={view} withoutSubjects={withoutSubjects} onGo={go} />
+          <BagrutBuildMissing view={view} withoutSubjects={withoutSubjects} twice={twice} onGo={go} />
           <section className="eb-bg-section" aria-labelledby="eb-bg-build-subjects">
             <h3 id="eb-bg-build-subjects">1. المواضيع التعليمية</h3>
             <p className="eb-bg-hint">{view.subjects.length
@@ -240,7 +240,7 @@ export default function BagrutBuild({ token, cohortId, withoutSubjects, onChange
             )}
           </section>
 
-          {view.homerooms.some(c => !c.archived) && <BagrutLayerImport token={token} cohortId={cohortId} rooms={view.homerooms} busy={busy} act={act} onPasswords={addPasswords} onDone={text => { changed(); setNotice(text); }} />}
+          {view.homerooms.some(c => !c.archived) && <BagrutLayerImport token={token} cohortId={cohortId} rooms={view.homerooms} busy={busy} act={act} onPasswords={addPasswords} onChanged={changed} onDone={text => { changed(); setNotice(text); }} />}
 
           <section className="eb-bg-section" aria-labelledby="eb-bg-build-subject-teachers">
             <h3 id="eb-bg-build-subject-teachers">4. معلّمو المواد</h3>
@@ -337,7 +337,8 @@ function ClassPanel({ token, cohortId, room, classes, busy, act, onNotice, onCha
     await act(() => bagrutBuildApi.cancelClass(token, cohortId, classId), () => { onNotice("أُلغي الصف «" + room.name + "»."); onChanged(); }, "تعذّر إلغاء الصف.");
   }
 
-  if (room.archived) return <p className="eb-bg-hint">الصف مؤرشف، فلا يُعدَّل من هنا.</p>;
+  const cancel = room.mine && students !== null && students.length === 0 && <div className="eb-bg-actions"><button type="button" className="eb-button is-small" disabled={busy} onClick={() => void cancelClass()}>إلغاء هذا الصف</button></div>;
+  if (room.archived) return <><p className="eb-bg-hint">الصف مؤرشف، فلا يُعدَّل من هنا.</p>{cancel}{confirmDialog}</>;
   return (
     <div className="eb-bg-build-class" role="region" aria-label={"إدارة " + room.name}>
       <form className="eb-bg-build-form" aria-label="بيانات الصف" onSubmit={e => { e.preventDefault(); void act(() => bagrutBuildApi.updateClass(token, cohortId, classId, labels), () => done("حُفظت بيانات الصف."), "تعذّر حفظ بيانات الصف."); }}>
@@ -382,7 +383,7 @@ function ClassPanel({ token, cohortId, room, classes, busy, act, onNotice, onCha
         </ul>
       )}
       <p className="eb-bg-hint">رقم الهوية وكلمة المرور يغيّرهما المربّي أو المالك.</p>
-      {room.mine && students !== null && students.length === 0 && <div className="eb-bg-actions"><button type="button" className="eb-button is-small" disabled={busy} onClick={() => void cancelClass()}>إلغاء هذا الصف</button></div>}
+      {cancel}
       {confirmDialog}
     </div>
   );
