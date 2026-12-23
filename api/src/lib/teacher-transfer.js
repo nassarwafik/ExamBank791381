@@ -197,7 +197,7 @@ async function transferStudent(container, { userId, fromClassId, toClassId, from
     });
   let after;
   // The check that cannot run is not a check passed: the move is withdrawn then too.
-  try { after = await pendingOf(container, fromClassId, userId, deps); } catch (e) { await withdraw(); throw e; }
+  try { after = await pendingOf(container, fromClassId, userId, deps); } catch (e) { await withdraw().catch(x => deps.obs?.logError?.("transfer.withdraw.error", x)); throw e; }
   if (after > 0) {
     await withdraw();
     throw new TransferRefusal(409, "PENDING_GRADING", pendingGradingMessage ? pendingGradingMessage("move", after) : "لدى الطالب عمل بانتظار التصحيح.");

@@ -221,7 +221,7 @@ async function handler(request, deps = {}, obs = null) {
       const cancelledHere = c => c.bagrutCancelled?.cohortId === cohortId && normalizeClassStatus(c) === "archived" && !(c.studentIds || []).length;   // taken back from here, empty
       const opensMore = async () => (await listCohorts(container)).some(c => has(c.coordinators) || has(principalsOf(c)) || (c.cohortId !== cohortId && has(subjectTeachersOf(c))))
         || (await storage.listJson(container, CLASS_PREFIX)).some(c => c && c.ownerId === accountId && !scope.classIds.includes(c.classId) && !cancelledHere(c));
-      if (!canReinvite(account) || await opensMore()) return reply(409, { ok: false, code: "REINVITE_REFUSED", error: "لا يصدر رابط جديد من هنا إلا لمعلم أُنشئ من هذه الطبقة ولم يضع كلمة مروره ولم يغيّر المالك حسابه بعدها. غير ذلك يتم من المالك." });
+      if (!canReinvite(account) || await opensMore()) return reply(409, { ok: false, code: "REINVITE_REFUSED", error: "لا يصدر رابط جديد من هنا إلا لمعلم أُنشئ من هذه الطبقة ولم يضع كلمة مروره ولم يغيّر المالك حسابه بعدها، ولا صف له خارجها. غير ذلك يتم من المالك." });
       const inv = newInvitation("invite", nowMs);
       return await change(event("teacher-reinvited", { targetType: "teacher-account", targetId: accountId, targetLabel: account.username }), async () => {
         const changed = () => new BuildRefusal(reply(409, { ok: false, code: "REINVITE_REFUSED", error: "تغيّر حساب المعلم للتو. حدّث الصفحة." }));

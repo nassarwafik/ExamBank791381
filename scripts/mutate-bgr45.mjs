@@ -59,12 +59,14 @@ export const MUTANTS = [
   one(43, "a link for a teacher of another layer", ROUTE, "a.createdForCohort.cohortId === cohortId && a.createdForCohort", "a.createdForCohort"),
   one(44, "a link for an account already used once", ROUTE, " && a.authVersion === 1\n", "\n"),
   one(45, "a move whose checks did not finish is told as done", ROUTE, "if (!e || e.onlyLedgerFailed !== true) throw e;", ""),
-  one(46, "a move that could not be checked again stays", TRANSFER, "catch (e) { await withdraw(); throw e; }", "catch (e) { throw e; }"),
+  one(46, "a move that could not be checked again stays", TRANSFER, "catch (e) { await withdraw().catch(x => deps.obs?.logError?.(\"transfer.withdraw.error\", x)); throw e; }", "catch (e) { throw e; }"),
   one(47, "a cancelled approval takes a claim it did not write", OWNER, "const now = pointed ? await readCohort(container, cohortId) : null;", "const now = await readCohort(container, cohortId);"),
   one(48, "a cancelled class keeps the mark that brings it back", ROUTE, "const { bagrutBuild: _built, ...rest } = c; return { ...rest, bagrutCancelled: { cohortId } };", "return { ...c, bagrutCancelled: { cohortId } };"),
   one(49, "a finished move of one teacher is told as failed", ROUTE, "if (!now || !isStudentClassMember(now, to.classId)) throw e;", "throw e;"),
   one(50, "a move does not look at the class he leaves again", ROUTE, "[classId, to.classId]);", "to.classId);"),
   one(51, "a class taken back from here blocks its teacher's link", ROUTE, " && !cancelledHere(c));", ");"),
+  one(52, "a refused creation whose layer cannot be read is told as a failure", ROUTE, "const now = await readCohort(container, cohortId).catch(() => null);", "const now = await readCohort(container, cohortId);"),
+  one(53, "a student in an archived class is told to be removed by the coordinator", MISSING, "t.classes.every(c => rooms.some(r => r.classId === c.classId)) ?", "true ?"),
   one(40, "the finished classes of a stopped import are not shown", LAYER, "finished.current.size > before) onChanged();", "false) onChanged();")
 ];
 

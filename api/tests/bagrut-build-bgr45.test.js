@@ -429,7 +429,9 @@ describe("BGR45 second review", () => {
     expect((await call("cancel-class", { classId: mistake })).status).toBe(200);
     expect((await again()).status).toBe(200);   // a class taken back from here is nobody's reason to refuse
     outside(id);
+    const said = events().length;
     expect(out(await again())).toEqual([409, "REINVITE_REFUSED"]);
+    expect(events()).toHaveLength(said);   // refused before anything is recorded
     outside(DANA);
     other({ subjectTeachers: [{ accountId: id, subjectIds: ["ict"], addedAt: "2026-12-01T00:00:00.000Z", addedBy: "owner:x" }] });
     expect(out(await again())).toEqual([409, "REINVITE_REFUSED"]);
@@ -478,6 +480,15 @@ describe("BGR45 second review", () => {
     p.mem.setJson("platform/classes/" + classId + ".json", { ...klass(classId), bagrutBuild: { cohortId } });
     expect((await call("cancel-class", { classId })).status).toBe(200);
     expect(out(await call("create-class", { accountId: BASIL, name: "يب 09 تجريبي", grade: "12", schoolYear: "2026", requestKey: "bgr45-key-0001-0001" }))).toEqual([409, "CLASS_REQUEST_USED"]);
+  });
+  it("a creation refused while the layer cannot be read deletes nothing and names the refusal", async () => {
+    let stage = 0;
+    onWrite(n => n.startsWith("platform/bagrut/") && n.includes("cls-"), async real => { const r = await real(); p.mem.setJson(cohortDocName(cohortId), { ...cohort(), coordinatorBuild: false }); stage = 1; return r; });
+    const undo = wrap("getBlobClient", n => n === cohortDocName(cohortId), "download", async real => { if (stage === 2) down(); if (stage === 1) stage = 2; return real(); });
+    const r = await call("create-class", { accountId: BASIL, name: "صف", requestKey: "bgr45-key-0011-0011" });
+    undo();
+    expect([stage, ...out(r)]).toEqual([2, 403, "BAGRUT_BUILD_OFF"]);
+    expect(p.mem.names("platform/classes/cls-")).toHaveLength(1);
   });
   it("a cancelled approval leaves the claim another request wrote", async () => {
     await call("request-class", { accountId: DANA, className: "صف قائم" });
