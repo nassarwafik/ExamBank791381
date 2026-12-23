@@ -89,6 +89,13 @@ describe("BGR47 the numbers", () => {
     expect(holds.map(h => [h.label, Boolean(h.waiting)])).toEqual([["وحدات من مواد لم تكتمل", true]]);
   });
 
+  it("a subject that stands in two requirements brings its units once", () => {
+    const major = SEED_RULE_SET.tracks[0].slots.find(s => s.slotId === "major")!;
+    const twice = compileRuleSet({ ...SEED_RULE_SET, eligibility: { ...SEED_RULE_SET.eligibility, minUnits: 27, minFiveUnitSubjects: 2 }, tracks: SEED_RULE_SET.tracks.map(t => ({ ...t, slots: [...t.slots, { ...major, slotId: "major2", labels: { he: "מגמה 2", ar: "التخصّص الثاني" } }] })) });
+    for (const s of [real(without("cs5"), undefined, undefined, twice), real(PLAN, set("cs5", "graded", 10), undefined, twice), real(PLAN, set("cs5", "not_taken", null), undefined, twice)])
+      expect(labels(s, twice).slice(2)).toEqual(["الوحدات الممكن بلوغها أقل من المطلوب", "مواد 5 وحدات الممكن بلوغها أقل من المطلوب"]);
+  });
+
   it("no track: that is the hold, the units are not judged, and nobody is told that nothing else holds him", () => {
     const s = real(without("cs5"), undefined, null), [hold, ...more] = holdsOf(C, dashboardRows([{ ...A, students: [s] }]));
     expect([hold.label, hold.students, hold.only, more]).toEqual(["لم يُحدَّد المسار", ["r"], [], []]);
@@ -120,6 +127,7 @@ describe("BGR47 the screen", () => {
     expect(counts()).toEqual(["5كل الطلاب"]);
     expect(screen.getAllByRole("columnheader").map(h => h.textContent)).toEqual(["الصف", "الطلاب"]);
     expect(screen.queryByRole("heading", { name: "ما يعيق الاستحقاق" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "يب 01" })).toBeNull();                         // no student is drawn, so there is nothing to open
   });
 
   it("a pressed count shows its students; pressed again, or «عرض كل الطلاب», shows everyone", () => {

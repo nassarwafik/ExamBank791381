@@ -133,7 +133,7 @@ export default function BagrutDashboard({ compiled, homerooms, onOpenStudent, fi
                 const c = statusCounts(dashboardRows([h])), here = filter.classId === h.classId, n = h.students.length;
                 return (
                   <tr key={h.classId} className={here ? "is-picked" : undefined}>
-                    <th scope="row" className="eb-bg-sticky">{n ? <button type="button" className="eb-bg-link" aria-pressed={here && !filter.pick} onClick={() => cell(h.classId, null)}><bdi>{h.name}</bdi></button> : <bdi>{h.name}</bdi>}</th>
+                    <th scope="row" className="eb-bg-sticky">{n && compiled ? <button type="button" className="eb-bg-link" aria-pressed={here && !filter.pick} onClick={() => cell(h.classId, null)}><bdi>{h.name}</bdi></button> : <bdi>{h.name}</bdi>}</th>
                     <td>{n}</td>
                     {columns.map(s => <td key={s}>{c[s] ? <button type="button" className="eb-bg-link" aria-label={h.name + "، " + CERTIFICATE_LABEL[s] + ": " + c[s] + " (" + shareText(c[s], n) + ")"} aria-pressed={here && samePick(filter.pick, { status: s })} onClick={() => cell(h.classId, { status: s })}>{c[s]} <span className="eb-muted">({shareText(c[s], n)})</span></button> : 0}</td>)}
                   </tr>

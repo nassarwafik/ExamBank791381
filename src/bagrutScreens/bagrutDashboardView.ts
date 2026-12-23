@@ -33,22 +33,30 @@ function settled(c: CompiledRules, student: BagrutStudent, openOnly: boolean): {
   const groupOf = (id: string) => { const slot = slots.find(s => s.anyOf.includes(id)); return slot ? "slot:" + slot.slotId : "subject:" + id; };
   const unitsOf = (id: string) => c.subject.get(id)?.units ?? 0;
   const gain = new Map<string, number>();
-  const add = (group: string, units: number) => gain.set(group, Math.max(gain.get(group) || 0, units));
+  const has = (group: string) => Math.max(0, ...plan.subjects.filter(id => groupOf(id) === group && standings[id]?.standing === "passed").map(unitsOf));
+  const add = (id: string) => gain.set(groupOf(id), Math.max(gain.get(groupOf(id)) || 0, unitsOf(id)));
+  // One subject settles a requirement: of those that can, the one that adds the most (a subject may stand in two requirements, and counts once).
+  const one = (ids: readonly string[]) => {
+    const more = (id: string) => unitsOf(id) - Math.max(gain.get(groupOf(id)) || 0, has(groupOf(id)));
+    if (ids.length) add(ids.reduce((a, b) => (more(b) > more(a) ? b : a)));
+  };
+  const reasons = student.results?.certificate.reasons || [];
   let unknown = false;
-  for (const r of student.results?.certificate.reasons || []) {
-    if (r.kind === "slotOpen") for (const id of [r.subjectId, ...plan.subjects.filter(x => groupOf(x) === "slot:" + r.slotId && standings[x]?.standing === "open")]) add("slot:" + r.slotId, unitsOf(id));
+  for (const r of reasons) {
+    if (r.kind === "slotOpen") for (const id of [r.subjectId, ...plan.subjects.filter(x => slots.find(s => s.slotId === r.slotId)?.anyOf.includes(x) && standings[x]?.standing === "open")]) add(id);
     if (openOnly) continue;
     if (r.kind === "trackNotChosen" || r.kind === "trackUnknown" || r.kind === "subjectUnknown" || r.kind === "unitsUnknown") unknown = true;
-    if (r.kind === "slotNotChosen") for (const id of slots.find(s => s.slotId === r.slotId)?.anyOf || []) add("slot:" + r.slotId, unitsOf(id));
-    if (r.kind === "slotUnreachable") for (const id of r.subjectIds) add("slot:" + r.slotId, unitsOf(id));
-    if (r.kind === "subjectNeedsDecision" || r.kind === "subjectInvalid") add(groupOf(r.subjectId), unitsOf(r.subjectId));
+    if (r.kind === "subjectNeedsDecision" || r.kind === "subjectInvalid") add(r.subjectId);
+  }
+  if (!openOnly) for (const r of reasons) {
+    if (r.kind === "slotNotChosen") one(slots.find(s => s.slotId === r.slotId)?.anyOf || []);
+    if (r.kind === "slotUnreachable") one(r.subjectIds);
   }
   if (unknown) return { units: Infinity, fives: Infinity };
   let units = 0, fives = 0;
   for (const [group, best] of gain) {
-    const has = Math.max(0, ...plan.subjects.filter(id => groupOf(id) === group && standings[id]?.standing === "passed").map(unitsOf));
-    units += Math.max(0, best - has);
-    if (best >= 5 && has < 5) fives++;
+    units += Math.max(0, best - has(group));
+    if (best >= 5 && has(group) < 5) fives++;
   }
   return { units, fives };
 }
