@@ -13,14 +13,14 @@
 // server's answer, refused like any other request. Ids are validated; anything malformed is «no route», never a crash. No name and
 // no identity number is ever written: internal ids only.
 
-export type BagrutTab = "dashboard" | "table" | "reports" | "changes" | "rules" | "import";
+export type BagrutTab = "dashboard" | "table" | "reports" | "changes" | "rules" | "import" | "build";
 type RouteScope = "layer" | "homeroom" | "principal" | "subject";
 export type BagrutRoute = { cohortId: string; scope: RouteScope; classId?: string; tab?: BagrutTab; studentId?: string } | { module: true };
 
 const PREFIX = "#/bagrut";
 const COHORT = /^bc_[a-f0-9]{16}$/;
 const ID = /^[A-Za-z0-9_-]{1,80}$/;
-const TABS: readonly BagrutTab[] = ["dashboard", "table", "reports", "changes", "rules", "import"];
+const TABS: readonly BagrutTab[] = ["dashboard", "table", "reports", "changes", "rules", "import", "build"];
 
 /** The route a fragment names, or null when the fragment is not a (well-formed) «بجروتي+» route. */
 export function parseBagrutRoute(hash: string): BagrutRoute | null {

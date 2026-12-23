@@ -235,20 +235,29 @@ export const bagrutApi = {
 };
 
 // BGR44 — «بناء الطبقة» (/api/bagrut-build): the coordinator's own route, only on a layer the owner opened for it.
-export type BuildClass = { classId: string; name: string; grade: string; schoolYear: string; archived: boolean; teacherId: string; teacherName: string; students: number };
-export type BuildView = { ok: true; homerooms: BuildClass[]; teachers: { accountId: string; displayName: string }[]; subjectTeachers: { accountId: string; displayName: string; subjectIds: string[] }[]; subjects: { subjectId: string; label: string }[] };
-export type BuildStudent = { userId: string; displayName: string; shared: boolean };
+export type BuildClass = { classId: string; name: string; grade: string; schoolYear: string; archived: boolean; teacherId: string; teacherName: string; teacherPending: boolean; students: number; mine: boolean };
+export type BuildView = { ok: true; homerooms: BuildClass[]; teachers: { accountId: string; displayName: string; reinvite?: boolean }[]; classRequests: { requestId: string; teacherName: string; className: string; declined: boolean }[]; subjectTeachers: { accountId: string; displayName: string; subjectIds: string[] }[]; subjects: { subjectId: string; label: string }[] };
+export type BuildStudent = { userId: string; displayName: string; shared: boolean; firstName?: string; familyName?: string; profileRevision?: number };
+export type BuildInvitation = { ok: true; teacher: { accountId: string; username: string; displayName: string }; invitation: { invitationPath: string; expiresAt: string } };
 export type BuildStudentRow = { firstName: string; familyName: string; identityNumber: string };
 export type BuildPreviewRow = BuildStudentRow & { status: "valid" | "existing" | "duplicate" | "invalid"; error?: string; message?: string };
 type BuildCredential = { userId: string; displayName: string; firstName: string; familyName: string; identityNumber: string; code: string };
 const buildQuery = (params: Record<string, string>) => "?" + new URLSearchParams(params).toString();
 const buildPost = <T>(token: string, action: string, body: unknown, fallback: string) => teacherFetchJson<T>(token, "/api/bagrut-build/" + action, post(body), fallback);
 export const bagrutBuildApi = {
+  // BGR45
+  reinviteTeacher: (token: string, cohortId: string, accountId: string) => buildPost<BuildInvitation>(token, "reinvite-teacher", { cohortId, accountId }, "تعذّر إصدار رابط جديد."),
+  requestClass: (token: string, cohortId: string, accountId: string, className: string) => buildPost<{ ok: true }>(token, "request-class", { cohortId, accountId, className }, "تعذّر إرسال الطلب."),
+  cancelClassRequest: (token: string, cohortId: string, requestId: string) => buildPost<{ ok: true }>(token, "cancel-class-request", { cohortId, requestId }, "تعذّر إلغاء الطلب."),
+  cancelClass: (token: string, cohortId: string, classId: string) => buildPost<{ ok: true }>(token, "cancel-class", { cohortId, classId }, "تعذّر إلغاء الصف."),
+  movePreview: (token: string, cohortId: string, classId: string, toClassId: string, userId: string) => teacherFetchJson<{ ok: true; displayName: string; pendingGrading: number }>(token, "/api/bagrut-build/move-preview" + buildQuery({ cohortId, classId, toClassId, userId }), {}, "تعذّرت معاينة النقل."),
+  moveStudent: (token: string, cohortId: string, classId: string, toClassId: string, userId: string) => buildPost<{ ok: true }>(token, "move-student", { cohortId, classId, toClassId, userId }, "تعذّر نقل الطالب."),
+  renameStudent: (token: string, cohortId: string, classId: string, body: { userId: string; firstName: string; familyName: string; expectedProfileRevision: number }) => buildPost<{ ok: true }>(token, "rename-student", { cohortId, classId, ...body }, "تعذّر تصحيح الاسم."),
   view: (token: string, cohortId: string) => teacherFetchJson<BuildView>(token, "/api/bagrut-build" + buildQuery({ cohortId }), {}, "تعذّر تحميل بناء الطبقة."),
   students: (token: string, cohortId: string, classId: string) => teacherFetchJson<{ ok: true; students: BuildStudent[] }>(token, "/api/bagrut-build/students" + buildQuery({ cohortId, classId }), {}, "تعذّر تحميل طلاب الصف."),
   createTeacher: (token: string, cohortId: string, body: { displayName: string; username: string }) =>
-    buildPost<{ ok: true; teacher: { accountId: string; username: string; displayName: string }; invitation: { invitationPath: string; expiresAt: string } }>(token, "create-teacher", { cohortId, ...body }, "تعذّر إنشاء حساب المعلم."),
-  createClass: (token: string, cohortId: string, body: { accountId: string; name: string; grade: string; schoolYear: string; requestKey: string }) => buildPost<{ ok: true; classId: string }>(token, "create-class", { cohortId, ...body }, "تعذّر إنشاء الصف."),
+    buildPost<BuildInvitation>(token, "create-teacher", { cohortId, ...body }, "تعذّر إنشاء حساب المعلم."),
+  createClass: (token: string, cohortId: string, body: { accountId: string; name: string; grade: string; schoolYear: string; requestKey: string }) => buildPost<{ ok: true; classId: string; name: string }>(token, "create-class", { cohortId, ...body }, "تعذّر إنشاء الصف."),
   updateClass: (token: string, cohortId: string, classId: string, body: { name: string; grade: string; schoolYear: string }) => buildPost<{ ok: true }>(token, "update-class", { cohortId, classId, ...body }, "تعذّر حفظ بيانات الصف."),
   addStudent: (token: string, cohortId: string, classId: string, body: BuildStudentRow) => buildPost<{ ok: true; student: BuildCredential; temporaryPassword: string }>(token, "add-student", { cohortId, classId, ...body }, "تعذّرت إضافة الطالب."),
   previewImport: (token: string, cohortId: string, classId: string, students: BuildStudentRow[]) => buildPost<{ ok: true; preview: BuildPreviewRow[] }>(token, "preview-import", { cohortId, classId, students }, "تعذّرت معاينة القائمة."),

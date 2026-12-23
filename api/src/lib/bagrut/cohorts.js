@@ -35,8 +35,9 @@ const BAGRUT_PREFIX = "platform/bagrut/";
 const COHORT_PREFIX = BAGRUT_PREFIX + "cohorts/";
 const HOMEROOM_PREFIX = BAGRUT_PREFIX + "homerooms/";
 const COHORT_ID_RE = /^bc_[a-f0-9]{16}$/;
+const CLASS_REQUEST_ID_RE = /^cr_[a-f0-9]{16}$/;
 const COHORT_STATUSES = ["active", "archived"];
-const MAX_LABEL = 80, MAX_HOMEROOMS = 40, MAX_COORDINATORS = 10, MAX_PRINCIPALS = 5, MAX_SUBJECT_TEACHERS = 30, MAX_TEACHER_SUBJECTS = 10, MIN_YEAR = 2020, MAX_YEAR = 2100;
+const MAX_LABEL = 80, MAX_HOMEROOMS = 40, MAX_COORDINATORS = 10, MAX_PRINCIPALS = 5, MAX_SUBJECT_TEACHERS = 30, MAX_TEACHER_SUBJECTS = 10, MAX_CLASS_REQUESTS = 20, MIN_YEAR = 2020, MAX_YEAR = 2100;
 
 const isCohortId = id => typeof id === "string" && COHORT_ID_RE.test(id);
 /** A coordinator is an account the Owner Console issued ("t_" + 16 hex): never the imported shared workspace, never a legacy id. */
@@ -58,6 +59,13 @@ function validCohort(doc, id) {
   const classes = doc.homerooms.map(h => h && h.classId), accounts = doc.coordinators.map(c => c && c.accountId);
   if (!classes.every(isSafeId) || new Set(classes).size !== classes.length) return false;
   if (!accounts.every(isCoordinatorAccountId) || new Set(accounts).size !== accounts.length) return false;
+  // BGR45: the coordinators' requests to bring an EXISTING class into the layer; the owner alone answers them.
+  if (doc.classRequests !== undefined) {
+    if (!Array.isArray(doc.classRequests) || doc.classRequests.length > MAX_CLASS_REQUESTS) return false;
+    const requests = doc.classRequests.map(r => r && r.requestId);
+    if (!requests.every(id => typeof id === "string" && CLASS_REQUEST_ID_RE.test(id)) || new Set(requests).size !== requests.length) return false;
+    if (!doc.classRequests.every(r => isCoordinatorAccountId(r.accountId) && typeof r.className === "string" && r.className)) return false;
+  }
   // BGR35: the principals are optional (a cohort written before them has none); a list this code does not understand makes the whole
   // cohort unreadable — never «no principal» and never «any principal».
   if (doc.principals !== undefined) {
@@ -110,6 +118,9 @@ const twoPersonActivation = cohort => cohort.twoPersonActivation === true;
 const twoPersonImport = cohort => cohort.twoPersonImport === true;
 /** BGR44: whether the layer's coordinators may build it (off unless the owner turned it on). */
 const coordinatorBuild = cohort => cohort.coordinatorBuild === true;
+/** BGR45: the requests to bring an existing class into the layer (none in a cohort written before them). */
+const classRequestsOf = cohort => (Array.isArray(cohort.classRequests) ? cohort.classRequests : []);
+const newClassRequestId = () => "cr_" + crypto.randomBytes(8).toString("hex");
 const subjectTeacherOf = (cohort, accountId) => (isCoordinatorAccountId(accountId) && subjectTeachersOf(cohort).find(c => c.accountId === accountId)) || null;
 
 function mutateCohort(container, id, mutate) {
@@ -120,6 +131,6 @@ function mutateCohort(container, id, mutate) {
 }
 
 module.exports = {
-  COHORT_STATUSES, BAGRUT_PREFIX, COHORT_PREFIX, HOMEROOM_PREFIX, COHORT_ID_RE, MAX_HOMEROOMS, MAX_COORDINATORS, MAX_PRINCIPALS, MAX_SUBJECT_TEACHERS, MAX_TEACHER_SUBJECTS, validSubjectIds, isCohortId, isCoordinatorAccountId, cohortDocName,
+  MAX_CLASS_REQUESTS, classRequestsOf, newClassRequestId, COHORT_STATUSES, BAGRUT_PREFIX, COHORT_PREFIX, HOMEROOM_PREFIX, COHORT_ID_RE, MAX_HOMEROOMS, MAX_COORDINATORS, MAX_PRINCIPALS, MAX_SUBJECT_TEACHERS, MAX_TEACHER_SUBJECTS, validSubjectIds, isCohortId, isCoordinatorAccountId, cohortDocName,
   homeroomPointerName, newCohortId, normalizeCohortLabel, validGraduationYear, validCohort, readCohort, listCohorts, isHomeroomOf, isCoordinatorOf, isPrincipalOf, principalsOf, subjectTeachersOf, subjectTeacherOf, twoPersonActivation, twoPersonImport, coordinatorBuild, mutateCohort
 };

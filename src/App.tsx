@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, lazy, Suspense } from "react";
 import type { FormEvent } from "react";
+import { ONCE_SHOWN_LEAVE } from "./bagrutScreens/onceShown";
 import { lazyWithRetry } from "./lazyWithRetry";
 // Phase 8E-5 — the STUDENT PORTAL is a LAZY chunk: the login page, the session-validation boot and every teacher
 // session never download it. It is rendered — and therefore fetched — only once the session is AUTHORITATIVELY
@@ -686,14 +687,15 @@ function App() {
     openProjectStudent(evaluationQueue.items[index]);
   }
 
+  // BGR45 — «بناء الطبقة» in «بجروتي+» reports the same (a link, a code or passwords shown once, or a request that will show one).
   // Phase S.3 — TeacherPlatform reports an open credential batch never downloaded or printed (its generated passwords live
   // only in that workspace). A navigation that unmounts the workspace, or a logout, asks first; moving between its own tabs
   // (dashboard / students / assignments / audit) keeps it mounted and asks nothing. An expired session is never held back.
   const credentialsPendingRef = useRef(false);
   const reportCredentialsPending = useCallback((pending: boolean) => { credentialsPendingRef.current = pending; }, []);
   function leavePlatformThen(action: () => void) {
-    if (teacherView !== "platform" || !credentialsPendingRef.current) { action(); return; }
-    void confirm({
+    if ((teacherView !== "platform" && teacherView !== "bagrut") || !credentialsPendingRef.current) { action(); return; }
+    void confirm(teacherView === "bagrut" ? ONCE_SHOWN_LEAVE : {
       tone: "danger",
       title: "كلمات مرور لم تُحفظ",
       message: "لديك قائمة كلمات مرور جديدة لم تُنزَّل أو تُطبع بعد. إذا غادرت الآن فلن تتمكن من عرضها مرة أخرى، وسيلزم إنشاء كلمات مرور جديدة للطلاب.",
@@ -709,7 +711,8 @@ function App() {
   // UX-2 — the shell asks for a destination by id; every id maps onto the EXISTING setters above
   // (teacherView / workspaceTab / projectCode stay the only navigation authority).
   function navigateTeacher(id: TeacherNavId) {
-    if (id === "dashboard" || id === "students" || id === "assignments" || id === "audit") { navigateTeacherNow(id); return; }
+    const workspace = id === "dashboard" || id === "students" || id === "assignments" || id === "audit";
+    if ((workspace && teacherView !== "bagrut") || (id === "bagrut" && teacherView === "bagrut")) { navigateTeacherNow(id); return; }   // the page shown stays mounted
     leavePlatformThen(() => navigateTeacherNow(id));
   }
   function navigateTeacherNow(id: TeacherNavId) {
@@ -6082,7 +6085,7 @@ function App() {
 
       {teacherView === "bagrut" && (
         <Suspense fallback={<p className="eb-muted" role="status">جارٍ التحميل...</p>}>
-          <BagrutPage token={token} />
+          <BagrutPage token={token} onSecretsPending={reportCredentialsPending} />
         </Suspense>
       )}
 
