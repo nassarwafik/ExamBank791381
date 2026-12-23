@@ -10,6 +10,7 @@ import path from "node:path";
 import { openStudentView } from "./student/portalViews.testkit";
 import StudentPortal from "./StudentPortal";
 import { saveReaderPosition } from "./student/today/readerPosition";
+import { deviceDataOwner, readerPositionKey } from "./student/deviceData";
 
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 beforeEach(() => { window.localStorage.clear(); });
@@ -85,8 +86,10 @@ describe("9A Student Today Hub — the hero's one continuation", () => {
     await waitFor(() => expect(jump.value).toBe("791381-m01-l01-p02"));
     // Moving to another page updates the marker for THIS student only.
     fireEvent.change(jump, { target: { value: "791381-m02-l00-p01" } });
-    await waitFor(() => expect(JSON.parse(window.localStorage.getItem("examBankReaderPosition:v1:u1") || "{}").pageId).toBe("791381-m02-l00-p01"));
-    expect(window.localStorage.getItem("examBankReaderPosition:v1:u2")).toBeNull();
+    // B4: the marker is stored under the student's opaque owner (no id in the name).
+    await waitFor(() => expect(JSON.parse(window.localStorage.getItem(readerPositionKey(deviceDataOwner("u1"))) || "{}").pageId).toBe("791381-m02-l00-p01"));
+    expect(window.localStorage.getItem(readerPositionKey(deviceDataOwner("u2")))).toBeNull();
+    expect(Object.keys(window.localStorage).join("|")).not.toMatch(/:u1\b|:u2\b/);
     // A silent refresh trigger while the Reader is open changes nothing: no dashboard re-read, Reader stays.
     const before = m.gets("/api/student-dashboard");
     window.dispatchEvent(new Event("focus"));

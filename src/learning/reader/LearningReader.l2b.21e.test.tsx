@@ -16,8 +16,11 @@ import LearningReader from "./LearningReader";
 import LearningReaderWithTraining from "../training/LearningReaderWithTraining";
 import { makeImmediateApi, makeDeferredApi, readerBodies } from "./readerFixtures";
 import { createRestrictedReaderContentApi } from "./restrictedContentApi";
+import { visitedKey } from "../../student/deviceDataNames";
 
-const KEY = (scope: string, course = "791381") => "eb.learning.visited.v1:" + scope + ":" + course;
+// B4 (docs/enterprise-student-device-data-b4.md): the stored name is the scope and the course (deviceDataNames.ts visitedKey);
+// the student portal's scope is the student's opaque owner. The scopes below are plain test strings: the Reader treats any scope alike.
+const KEY = (scope: string, course = "791381") => visitedKey(scope, course);
 afterEach(() => { cleanup(); vi.restoreAllMocks(); try { localStorage.clear(); } catch { /* ignore */ } });
 
 function mount(props: Partial<Parameters<typeof LearningReader>[0]> = {}) {
@@ -112,13 +115,19 @@ describe("21E L2-B — «انتقل إلى صفحة» in the index", () => {
 
 describe("21E L2-B — visited marks (device-local, students only) — security", () => {
   it("without a scope nothing is read or written and no mark is shown", async () => {
-    const get = vi.spyOn(Storage.prototype, "getItem"), set = vi.spyOn(Storage.prototype, "setItem");
+    // B4 Review Fix 1 (R4) — checked on the storage itself, not with a spy on Storage.prototype: in this test environment such a spy
+    // sees the localStorage calls only in the first test of a file that spies (later spies record nothing), so it passed here
+    // whatever the Reader did. And since B4 a name made of no scope is the EMPTY name "", which the old "eb.learning.visited" filter
+    // could not see: marks seeded there would be shown (a read) and changed (a write) by a Reader that ignored the missing scope.
+    localStorage.setItem("", JSON.stringify(["p1", "p2"]));
+    localStorage.setItem(KEY("student:u9"), JSON.stringify(["p1"]));
+    const before = JSON.stringify(Object.keys(localStorage).sort().map(k => [k, localStorage.getItem(k)]));
     mount();
-    await heading("صفحة غنية");
-    fireEvent.click(nextBtn()); await heading("صفحة ٢");
-    const touched = [...get.mock.calls, ...set.mock.calls].map(c => String(c[0])).filter(k => k.startsWith("eb.learning.visited"));
-    expect(touched).toEqual([]);
+    await heading("صفحة غنية"); await contentReady();
+    fireEvent.click(nextBtn()); await heading("صفحة ٢"); await contentReady();
     expect(seenTitles()).toEqual([]);
+    const visitedNow = Object.keys(localStorage).filter(k => k === "" || k.startsWith("eb.learning.visited")).sort().map(k => [k, localStorage.getItem(k)]);
+    expect(JSON.stringify(visitedNow)).toBe(before);
   });
 
   it("marks read pages for this student and course, persists them, and never shows them to another student or course", async () => {

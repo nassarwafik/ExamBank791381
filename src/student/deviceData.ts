@@ -1,0 +1,148 @@
+// B4 — a student's OTHER data on a shared device (docs/enterprise-student-device-data-b4.md; owner decision O7 of B3, 2026-12-23).
+// B3 bound the exam copies to their student (deviceBinding.ts). The same device also keeps, outside the exam:
+//   • the PROJECT diagram draft (StudentProjectPanel → «محرّر المخططات»), the student's own unsent work;
+//   • the «✓ حُلَّ» marks of «حلّ وافحص» in the book (SolvePanel; nothing on the server, decision D3);
+//   • the reader's «أكمل من حيث توقفت» position (readerPosition.ts) and the index's "visited" marks (visitedPages.ts).
+// Each is now stored under an OPAQUE name: the owner (a SHA-256 digest of the learner's server-issued id) and, for a project draft
+// and a «✓ حُلَّ» mark, a digest of what it belongs to (the project; the course and question). No name holds a student id, a project
+// code or a question; a visited marks' name holds its course, which its value lists in clear anyway (deviceDataNames.ts). So the next
+// person using the device neither reads whose data it is nor ever sees it in the app; the student's own explicit sign-out
+// removes all of it (StudentShell, sharedDevice.ts — after asking when a project diagram draft holds a drawing). The course-book tool
+// drafts stay per device (owner decision CE5 §6-2) and are not touched here.
+//
+// It is a binding and a privacy measure, not encryption (as B3): the values stay readable in the browser storage, and the server
+// decides nothing from them.
+import { sha256Hex } from "./exam/deviceBinding";
+
+const memo = new Map<string, string>();
+const digest = (text: string): string => {
+  let v = memo.get(text);
+  if (v === undefined) { v = sha256Hex(text).slice(0, 32); if (memo.size > 128) memo.clear(); memo.set(text, v); }
+  return v;
+};
+// Every id is written with its length, so two different pairs of ids can never give the same text to digest.
+const part = (id: string) => id.length + ":" + id;
+
+/** The opaque owner of ONE learner's device data ("" without an id, or a blank one: nothing is kept then). Never the id itself. */
+export const deviceDataOwner = (learnerId: string): string =>
+  (String(learnerId || "").trim() ? digest("tadris-device-data-owner|v1|" + part(learnerId)) : "");
+const itemName = (owner: string, kind: string, ids: string[]) => digest("tadris-device-data|v1|" + kind + "|" + part(owner) + "|" + ids.map(part).join("|"));
+
+export const PROJECT_DIAGRAM_DRAFT_PREFIX = "eb.projectDiagram.draft.v1:";
+export const SOLVED_MARK_PREFIX = "eb.learning.solved.v2:";
+// The visited marks' name, as deviceDataNames.ts writes it for the Reader (kept apart there so that the Reader's first load carries
+// no digest code; a test pins the two equal).
+export const VISITED_PREFIX = "eb.learning.visited.v2:";
+export const READER_POSITION_PREFIX = "examBankReaderPosition:v2:";
+// The names before B4: the solved marks of every learner of the device under one name per question; the reader position and the
+// visited marks with the student id in clear.
+export const LEGACY_SOLVED_MARK_PREFIX = "eb.learning.solved.v1.";
+export const LEGACY_VISITED_PREFIX = "eb.learning.visited.v1:";
+export const LEGACY_READER_POSITION_PREFIX = "examBankReaderPosition:v1:";
+/** The project page's button that opens the project's diagram editor; the sign-out's question names it (sharedDevice.ts). */
+export const PROJECT_DIAGRAMS_BUTTON = "افتح محرّر المخططات";
+/** The diagram draft of the books' tool bar (per device, CE5 §6-2). Before B4 the project page used it too; B4 never reads it there. */
+export const BOOK_DIAGRAM_DRAFT_KEY = "eb.diagramEditor.draft.v1";
+
+/** The draft of ONE student's diagrams for ONE project ("" without either: the editor then keeps no draft). */
+export function projectDiagramDraftKey(studentId: string, projectCode: string): string {
+  const owner = deviceDataOwner(studentId);
+  return owner && projectCode ? PROJECT_DIAGRAM_DRAFT_PREFIX + owner + ":" + itemName(owner, "project-diagram", [projectCode]) : "";
+}
+/** The visited marks of ONE learner (opaque owner) in one course ("" without either); the course in clear (deviceDataNames.ts). */
+export const visitedKey = (owner: string, courseId: string): string => (owner && courseId ? VISITED_PREFIX + owner + ":" + courseId : "");
+/** The reader position of ONE learner (opaque owner). */
+export const readerPositionKey = (owner: string): string => (owner ? READER_POSITION_PREFIX + owner : "");
+/** The «✓ حُلَّ» mark of ONE learner (opaque owner) for one question of one course ("" without any of them: nothing is kept). */
+export const solvedMarkKey = (owner: string, courseId: string, questionId: string): string =>
+  owner && courseId && questionId ? SOLVED_MARK_PREFIX + owner + ":" + itemName(owner, "solved", [courseId, questionId]) : "";
+
+const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
+const store = (): Storage | null => { try { return typeof localStorage === "undefined" ? null : localStorage; } catch { return null; } };
+const keysWith = (s: Storage, prefix: string): string[] => {
+  const keys: string[] = [];
+  for (let i = 0; i < s.length; i++) { const k = s.key(i); if (k && k.startsWith(prefix)) keys.push(k); }
+  return keys;
+};
+
+/** Whether a stored diagram draft holds a drawing (a component on any of its sheets). Unreadable → no drawing. */
+function holdsDrawing(raw: string | null): boolean {
+  try {
+    const d = JSON.parse(raw || "null") as unknown;
+    return isRecord(d) && isRecord(d.docs) && Object.values(d.docs).some(doc => isRecord(doc) && Array.isArray(doc.nodes) && doc.nodes.length > 0);
+  } catch { return false; }
+}
+
+/** How many of this student's project diagram drafts on the device hold a drawing (the sign-out asks before removing them). */
+export function unsavedProjectDiagramCount(studentId: string): number {
+  const owner = deviceDataOwner(studentId), s = store();
+  if (!owner || !s) return 0;
+  try { return keysWith(s, PROJECT_DIAGRAM_DRAFT_PREFIX + owner + ":").filter(k => holdsDrawing(s.getItem(k))).length; } catch { return 0; }
+}
+
+/** How many «✓ حُلَّ» marks of this student are on the device (the sign-out's question says they go too; owner decision B4-Q3). */
+export function solvedMarkCount(studentId: string): number {
+  const owner = deviceDataOwner(studentId), s = store();
+  if (!owner || !s) return 0;
+  try { return keysWith(s, SOLVED_MARK_PREFIX + owner + ":").length; } catch { return 0; }
+}
+
+/**
+ * At the student's own sign-out: their project diagram drafts, «✓ حُلَّ» marks, visited marks and reader position leave the device
+ * with them (with any copy of them still under a name from before B4). Another learner's data is never touched.
+ */
+export function clearStudentDeviceData(studentId: string): void {
+  const owner = deviceDataOwner(studentId), s = store();
+  if (!owner || !s) return;
+  try {
+    const own = [PROJECT_DIAGRAM_DRAFT_PREFIX, SOLVED_MARK_PREFIX, VISITED_PREFIX].flatMap(p => keysWith(s, p + owner + ":"))
+      .concat(keysWith(s, LEGACY_VISITED_PREFIX + "student:" + studentId + ":"));
+    for (const k of own) s.removeItem(k);
+    s.removeItem(readerPositionKey(owner));
+    s.removeItem(LEGACY_READER_POSITION_PREFIX + studentId);
+  } catch { /* storage blocked: nothing more to do */ }
+}
+
+/** Writes `value` under `key` and, only once it reads back exactly as written, removes `legacy` (never a loss on a full storage). */
+function moveTo(s: Storage, key: string, value: string, legacy: string): void {
+  try {
+    s.setItem(key, value);
+    if (s.getItem(key) === value) s.removeItem(legacy);
+  } catch { /* full or blocked: the earlier entry stays where it is */ }
+}
+const stringList = (raw: string | null): string[] => {
+  try { const v = JSON.parse(raw || "null") as unknown; return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string" && x.length > 0) : []; } catch { return []; }
+};
+const MAX_VISITED = 2000;   // visitedPages.ts keeps at most this many ids per course
+
+/**
+ * Housekeeping (any learner of the device; when a student's pages open and at every sign-out): the entries written before B4 leave
+ * their names. A reader position or visited marks named by a student id move to that student's opaque name (nothing lost: an entry
+ * moves only once its new copy reads back, and visited marks already there are joined, not replaced). The «✓ حُلَّ» marks before B4
+ * were one per question for every learner of the device: they cannot be given back to their learner, so they are removed (a mark is
+ * a convenience only, never a score — decision D3 of «حلّ وافحص»). The book's own diagram draft (CE5) is left as it is.
+ */
+export function tidyLegacyDeviceData(): void {
+  const s = store();
+  if (!s) return;
+  try {
+    for (const k of keysWith(s, LEGACY_SOLVED_MARK_PREFIX)) s.removeItem(k);
+    for (const k of keysWith(s, LEGACY_READER_POSITION_PREFIX)) {
+      const id = k.slice(LEGACY_READER_POSITION_PREFIX.length).trim(), raw = s.getItem(k);
+      let v: unknown = null;
+      try { v = JSON.parse(raw || "null"); } catch { v = null; }
+      const readable = isRecord(v) && typeof v.courseId === "string" && !!v.courseId && typeof v.pageId === "string" && !!v.pageId;
+      if (!id || !readable) { s.removeItem(k); continue; }                       // names no one, or nothing to reopen
+      const key = readerPositionKey(deviceDataOwner(id));
+      if (s.getItem(key) !== null) s.removeItem(k);                              // the position written since B4 is the newer one
+      else moveTo(s, key, raw as string, k);
+    }
+    for (const k of keysWith(s, LEGACY_VISITED_PREFIX)) {
+      const m = /^student:([^:]+):(.+)$/.exec(k.slice(LEGACY_VISITED_PREFIX.length));
+      if (!m) continue;                                                         // not a student's scope: not ours to move
+      const key = visitedKey(deviceDataOwner(m[1]), m[2]);
+      const ids = [...new Set([...stringList(s.getItem(key)), ...stringList(s.getItem(k))])].slice(-MAX_VISITED);
+      moveTo(s, key, JSON.stringify(ids), k);
+    }
+  } catch { /* storage blocked: tried again at the next sign-in */ }
+}

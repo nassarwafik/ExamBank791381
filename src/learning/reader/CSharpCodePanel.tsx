@@ -128,7 +128,7 @@ export default function CSharpCodePanel({ code, run, place }: { code: string; ru
       {panel}
       {solving && solve && run && (
         <Suspense fallback={<p className="learning-run-loading" role="status">جارٍ فتح المحرر…</p>}>
-          <SolvePanel id={solvePanelId} courseId={run.courseId} view={solve.view} available={solve.available}
+          <SolvePanel id={solvePanelId} courseId={run.courseId} view={solve.view} available={solve.available} learner={run.access.learner}
             run={(a, stdin) => solveRun(run.access, run.courseId, solve.view.questionId, a, stdin)}
             check={a => solveCheck(run.access, run.courseId, solve.view.questionId, a)}
             solution={() => solveSolution(run.access, run.courseId, solve.view.questionId)} />

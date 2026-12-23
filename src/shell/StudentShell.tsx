@@ -9,7 +9,7 @@ import "../pwa/pwa.css";
 import ActionMenu from "../ui/ActionMenu";
 import ThemeSwitch from "../ui/ThemeSwitch";
 import { DARK_MODE_RELEASED } from "../ui/themePreference";
-import { clearCopiesAtSignOut, pruneSharedDeviceCopies, unsentCopiesOfSession, SIGN_OUT_UNSENT_TEXT } from "../student/exam/sharedDevice";   // B3
+import { clearCopiesAtSignOut, pruneSharedDeviceCopies, signOutQuestionOfSession } from "../student/exam/sharedDevice";   // B3, B4
 import { useConfirm } from "../ui/useConfirm";
 import "../ui/ui.css";
 import "../ui/kit.css";
@@ -45,11 +45,14 @@ export default function StudentShell({ studentName, className, sessionToken = ""
   // sign-out asks first when some still hold answers the server has not received (never a silent loss); every copy no longer needed
   // leaves too; another student's copy that may still be sent stays for that student. When the student's pages open, the copies no
   // longer needed are removed (a sign-in on a school computer finds none of an earlier student's finished attempts).
+  // B4 (docs/enterprise-student-device-data-b4.md) — the student's other data on the device (project diagram drafts, «✓ حُلَّ» marks,
+  // visited marks, reader position) leaves with the same sign-out; it asks first, too, when a project diagram draft holds a drawing.
   // Tadris+ QR-3 — the session also ends on the server (it leaves «الأجهزة المرتبطة» and its token is refused from then on).
   const { confirm, confirmDialog } = useConfirm();
   useEffect(() => { pruneSharedDeviceCopies(); }, []);
   const logout = async () => {
-    if (unsentCopiesOfSession(sessionToken) > 0 && !(await confirm({ title: "تسجيل الخروج", message: SIGN_OUT_UNSENT_TEXT, confirmLabel: "الخروج وحذفها", cancelLabel: "البقاء", tone: "danger" }))) return;
+    const question = signOutQuestionOfSession(sessionToken);
+    if (question && !(await confirm({ title: "تسجيل الخروج", message: question, confirmLabel: "الخروج وحذفها", cancelLabel: "البقاء", tone: "danger" }))) return;
     clearCopiesAtSignOut(sessionToken); endStudentServerSession(); onLogout();
   };
   // Tadris+ QR-2 — «ربط جهاز آخر بالباركود»: this tab's student session approves a sign-in on another device (the QR page, its own surface).

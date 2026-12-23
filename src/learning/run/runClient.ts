@@ -7,7 +7,12 @@ export type RunBlocksResponse = { ok: true; actor: "student" | "teacher"; availa
 export type RunResponse = { ok: true; result: CodeExecutionResult };
 /** What a host hands the Reader: the session's auth headers only. The transport itself is created inside the lazy C# panel, so this
  *  module never joins the Reader's first-load graph (budget 40 KB). One object per session (the host memoizes it). */
-export type CodeRunAccess = { headers: Record<string, string> };
+export type CodeRunAccess = {
+  headers: Record<string, string>;
+  /** B4 (docs/enterprise-student-device-data-b4.md) — the learner's OPAQUE owner on this device (deviceData.ts): «✓ حُلَّ» marks are kept
+   *  under it, so one learner's marks are never shown to another. Absent / empty → a mark is shown for this visit only, never stored. */
+  learner?: string;
+};
 export type CodeRunClient = {
   blocks(courseId: string): Promise<RunBlocksResponse>;
   run(courseId: string, pageId: string, blockId: string, source: string, stdin: string): Promise<RunResponse>;

@@ -24,13 +24,18 @@ import { lazyWithRetry } from "../lazyWithRetry";
 import ToolDockBoundary from "../studentTools/ToolDockBoundary";
 import { projectLook } from "./projectLook";
 import ProjectIcon from "./projectIcons";
+import { studentIdFromToken } from "../student/exam/answerJournal";
+import { PROJECT_DIAGRAMS_BUTTON, projectDiagramDraftKey } from "../student/deviceData";
 import "./student-project-cards.css";
 
 // DG1 (docs/enterprise-diagram-editor-design.md) — «محرّر المخططات» on the project page: the student draws the project book's diagrams
 // (UML, ERD, DSD, DFD, the network topology) and saves them as pictures. Its own chunk, loaded when the student opens it; nothing is sent.
 const DiagramEditorTool = lazy(lazyWithRetry(() => import("../studentTools/DiagramEditorTool"), "student-diagram-editor"));
-/** The same draft as the books' tool bar: one learner, one set of diagrams on this browser. */
-const DIAGRAM_DRAFT_KEY = "eb.diagramEditor.draft.v1";
+// B4 (docs/enterprise-student-device-data-b4.md; owner decision O7 of B3) — the project's diagram draft is bound to the STUDENT and
+// the PROJECT under an opaque name (deviceData.ts): the next student on a shared computer never opens it, and the student's own sign-out
+// removes it (after asking). Before B4 the project page used the books' device-wide draft (`eb.diagramEditor.draft.v1`, per device by
+// CE5 §6-2); that draft is never read here any more (its owner cannot be known) and is left to the books' tool bar, unchanged. An
+// unreadable session keeps no draft.
 /** DG7 — «مختبر الشبكات»'s draft on this device (kept by a book's tool bar): «من مختبر الشبكات» draws it. */
 const NETWORK_LAB_DRAFT_KEY = "eb.networkLab.draft.v1";
 
@@ -196,19 +201,22 @@ function OneProject({ project, contribution, onBack, token, onChanged, readOnly 
       setDrawFor(d => ({ questionId, templateId, seq: (d?.seq ?? 0) + 1 }));
       setFormOpen(false); setAttach(null); setDiagramsOpen(true);
     }} />;
-  if (diagramsOpen) return (
-    <div className="eb-sp-project eb-sp-diagrams" data-testid="project-diagrams">
-      <button type="button" className="eb-button is-quiet is-small eb-sp-project-back" onClick={() => { setDiagramsOpen(false); setDrawFor(null); }}><IconChevronBack size={18} className="eb-flip-rtl" aria-hidden="true" />العودة إلى المشروع</button>
-      <h2 className="eb-sp-diagrams-title">مخططات المشروع</h2>
-      {attach && <DiagramAttachPanel key={attach.seq} token={token} projectCode={project.projectCode} picture={attach.picture} title={attach.title}
-        preferQuestionId={drawFor?.questionId} onClose={() => setAttach(null)} onAttached={onChanged} />}
-      <ToolDockBoundary>
-        <Suspense fallback={<p className="eb-muted" role="status">جارٍ تحميل محرّر المخططات…</p>}><DiagramEditorTool draftKey={DIAGRAM_DRAFT_KEY} labDraftKey={NETWORK_LAB_DRAFT_KEY}
-          startTemplate={drawFor ? { id: drawFor.templateId, seq: drawFor.seq } : null}
-          onAttachPicture={project.examForm && !readOnly ? (picture, title) => setAttach(a => ({ picture, title, seq: (a?.seq ?? 0) + 1 })) : undefined} /></Suspense>
-      </ToolDockBoundary>
-    </div>
-  );
+  if (diagramsOpen) {
+    const draftKey = projectDiagramDraftKey(studentIdFromToken(token), project.projectCode) || undefined;
+    return (
+      <div className="eb-sp-project eb-sp-diagrams" data-testid="project-diagrams">
+        <button type="button" className="eb-button is-quiet is-small eb-sp-project-back" onClick={() => { setDiagramsOpen(false); setDrawFor(null); }}><IconChevronBack size={18} className="eb-flip-rtl" aria-hidden="true" />العودة إلى المشروع</button>
+        <h2 className="eb-sp-diagrams-title">مخططات المشروع</h2>
+        {attach && <DiagramAttachPanel key={attach.seq} token={token} projectCode={project.projectCode} picture={attach.picture} title={attach.title}
+          preferQuestionId={drawFor?.questionId} onClose={() => setAttach(null)} onAttached={onChanged} />}
+        <ToolDockBoundary>
+          <Suspense fallback={<p className="eb-muted" role="status">جارٍ تحميل محرّر المخططات…</p>}><DiagramEditorTool key={draftKey ?? "no-draft"} draftKey={draftKey} keepOnClose labDraftKey={NETWORK_LAB_DRAFT_KEY}
+            startTemplate={drawFor ? { id: drawFor.templateId, seq: drawFor.seq } : null}
+            onAttachPicture={project.examForm && !readOnly ? (picture, title) => setAttach(a => ({ picture, title, seq: (a?.seq ?? 0) + 1 })) : undefined} /></Suspense>
+        </ToolDockBoundary>
+      </div>
+    );
+  }
 
   return (
     <div className="eb-sp-project eb-pc-sp" data-project-code={project.projectCode} data-tone={look.tone} data-complete={projectDone ? "" : undefined}>
@@ -238,7 +246,7 @@ function OneProject({ project, contribution, onBack, token, onChanged, readOnly 
       {project.examForm && <StudentExamFormCard summary={project.examForm} readOnly={readOnly} onOpen={() => setFormOpen(true)} />}
       <div className="eb-sp-diagrams-card">
         <p><strong>مخططات المشروع</strong>: ارسم مخططات كتابك (UML و ERD و DSD و DFD وطوبولوجيا الشبكة ومخطط التدفّق) واحفظها صورًا تدرجها فيه.</p>
-        <button type="button" className="eb-button is-small" onClick={() => setDiagramsOpen(true)} data-testid="open-diagram-editor">افتح محرّر المخططات</button>
+        <button type="button" className="eb-button is-small" onClick={() => setDiagramsOpen(true)} data-testid="open-diagram-editor">{PROJECT_DIAGRAMS_BUTTON}</button>
       </div>
       {/* UX-S4 — one control per track: several tracks are buttons that carry their own progress; one track is one bar. */}
       {project.tracks.length > 1 ? (

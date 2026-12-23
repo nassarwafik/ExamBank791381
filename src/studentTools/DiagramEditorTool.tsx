@@ -22,6 +22,7 @@ import type { NetLab } from "./networkLab";
 import { findIcons, iconOf, ICON_GROUPS } from "./diagramIconSet";
 import { IconGlyph } from "./diagramIcons";
 import { addAssistant, addReport, MEMBERS, REPORT_TYPES, REPORTS, REPORTS_DOTTED, reportStyle, treeLayout } from "./orgChart";
+import { holdPendingDraft } from "./pendingDrafts";
 import { findTemplates, TEMPLATE_PROJECTS, TEMPLATES, templatesOf, type DiagramTemplate } from "./diagramTemplates";
 import "./diagramEditor.css";
 
@@ -436,8 +437,11 @@ const nodeName = (doc: DiagramDoc, id: string) => {
   return (spec?.label ?? "") + (t ? ": " + t : "");
 };
 
-export default function DiagramEditorTool({ draftKey, labDraftKey, incomingLab, onAttachPicture, startTemplate }: {
+export default function DiagramEditorTool({ draftKey, keepOnClose = false, labDraftKey, incomingLab, onAttachPicture, startTemplate }: {
   draftKey?: string;
+  /** B4 — a PROJECT's draft (docs/enterprise-student-device-data-b4.md §4): a change not yet written is written when the editor
+   *  closes, and written at once before the sign-out asks (pendingDrafts.ts). A book's draft (CE5) keeps its earlier behaviour. */
+  keepOnClose?: boolean;
   /** DG8 — the project page offers «أرفق بالاستمارة»: the editor makes the picture and hands it over with what was drawn. */
   onAttachPicture?: (picture: Blob, title: string) => void;
   /** DG7 — where «مختبر الشبكات» keeps its draft on this device (a book), so «من مختبر الشبكات» can draw it. */
@@ -489,16 +493,26 @@ export default function DiagramEditorTool({ draftKey, labDraftKey, incomingLab, 
     setHist(h => (same ? preview(h, next) : commit(h, next)));
   }, [setHist]);
 
-  // the draft (a book only): the last diagram of each kind, a moment after each change
+  // the draft (a book; a project): the last diagram of each kind, a moment after each change
+  const unwrittenDraft = useRef<(() => void) | null>(null);
   useEffect(() => {
     if (!draftKey) return;
-    const t = setTimeout(() => {
+    let release = () => {};
+    const write = () => {
+      clearTimeout(t); release(); unwrittenDraft.current = null;
       const docs: Partial<Record<DiagramKind, DiagramDoc>> = {};
       for (const [k, h] of Object.entries(store.hist)) if (h) docs[k as DiagramKind] = h.present;
       try { localStorage.setItem(draftKey, serializeDraft({ current: store.kind, docs })); } catch { /* storage full or off: the file still works */ }
-    }, 400);
-    return () => clearTimeout(t);
-  }, [draftKey, store]);
+    };
+    const t = setTimeout(write, 400);
+    if (keepOnClose) {
+      // B4 — a project's draft: written when the editor closes (below) or at once before the sign-out asks; dropped by its clean-up
+      unwrittenDraft.current = write;
+      release = holdPendingDraft({ key: draftKey, write, drop: () => { clearTimeout(t); release(); unwrittenDraft.current = null; } });
+    }
+    return () => { clearTimeout(t); release(); };                              // a newer change replaces it (or the close writes it)
+  }, [draftKey, keepOnClose, store]);
+  useEffect(() => () => { unwrittenDraft.current?.(); }, []);
 
   const boxes = useMemo(() => {
     const m = new Map<string, NodeBox>();

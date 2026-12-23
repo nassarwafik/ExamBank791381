@@ -9,6 +9,7 @@ import type { SearchHit } from "../learning/search/searchModel";
 import { fetchReleasedModuleIds } from "./learningRelease";
 import { createProgressClient, type ProgressClient } from "../learning/progress/progressClient";
 import { mergeVisited } from "../learning/reader/visitedPages";
+import { deviceDataOwner } from "./deviceData";
 import { createAnnotationsClient, type AnnotationsClient } from "../learning/annotations/annotationsClient";
 
 /** Phase L.3 — how long the Reader waits for the server's «last page» before opening at the beginning anyway. */
@@ -57,8 +58,11 @@ export default function StudentReader({ courseId, bookTools, bookColumns, allowe
   const api = useMemo(() => createRestrictedReaderContentApi(courseId, allowedModuleIds, createContentApi(studentTrainingHeaders(token))), [courseId, key, token]);   // eslint-disable-line react-hooks/exhaustive-deps
   const client = useMemo(() => createTrainingClient(studentTrainingHeaders(token)), [token]);
   const study = useMemo(() => createStudyClient(studentTrainingHeaders(token)), [token]);
+  // B4 — the student's OPAQUE owner on this device (deviceData.ts): the "visited" marks and the «✓ حُلَّ» marks are kept under it, so
+  // neither the student's id nor another student's marks are ever in play on a shared device. No id → nothing is kept.
+  const owner = studentId && studentId.trim() ? deviceDataOwner(studentId.trim()) : "";
   // 899371 P8 — «جرّب الكود»: the server decides which programs this student may run (published units only).
-  const codeRun = useMemo<CodeRunAccess>(() => ({ headers: studentTrainingHeaders(token) }), [token]);
+  const codeRun = useMemo<CodeRunAccess>(() => ({ headers: studentTrainingHeaders(token), ...(owner ? { learner: owner } : {}) }), [token, owner]);
   // Phase 21E L3-B — in-book search is scoped to EXACTLY the released module ids this Reader was opened with (from the
   // authenticated release list the portal re-read on open) — never "all". Opening a result re-reads that list: a
   // module that is no longer released, or an entitlement that cannot be established, does not open.
@@ -72,7 +76,7 @@ export default function StudentReader({ courseId, bookTools, bookColumns, allowe
   // Opening the book without a chosen page or unit resumes at the student's last page; the server's read marks join this
   // device's; a page the student stays on for READ_DWELL_MS is recorded as read and as the new resume point. Every
   // failure is quiet: the Reader opens at the beginning and keeps this device's own marks.
-  const visitedScope = studentId && studentId.trim() ? "student:" + studentId.trim() : undefined;
+  const visitedScope = owner || undefined;
   const progress = useMemo(() => progressClient ?? createProgressClient(studentTrainingHeaders(token)), [progressClient, token]);
   // Phase L.5 — bookmarks, private notes and highlights, kept on the server for this student only (any device).
   const annotations = useMemo(() => annotationsClient ?? createAnnotationsClient(studentTrainingHeaders(token)), [annotationsClient, token]);
