@@ -214,6 +214,10 @@ export default function BagrutPage({ token, onSecretsPending }: { token: string;
   const layer = door.scope === "layer";
   // BGR45: the classes whose students take no subject yet («ما ينقص الطبقة»).
   const withoutSubjects = roster.homerooms.filter(h => h.students.length > 0 && h.students.every(s => s.record.plan.subjects.length === 0)).map(h => h.classId);
+  // … and the students counted in two of its classes (an account that joined one, whose own class came in later).
+  const classesOf = new Map<string, { name: string; classes: string[] }>();
+  for (const h of roster.homerooms) for (const s of h.students) { const seen = classesOf.get(s.userId) || { name: s.displayName, classes: [] }; seen.classes.push(h.name); classesOf.set(s.userId, seen); }
+  const twice = [...classesOf.values()].filter(x => x.classes.length > 1);
   const table = <BagrutClassTable token={token} scopeRef={scopeRef} compiled={compiled} homerooms={roster.homerooms} drafts={drafts} onDrafts={setDrafts} onSaved={reload} onOpenStudent={openStudent} />;
   const dashboard = <BagrutDashboard compiled={compiled} homerooms={roster.homerooms} onOpenStudent={openStudent} />;
   const changes = <BagrutChanges token={token} scopeRef={scopeRef} compiled={compiled} homerooms={roster.homerooms} canRevert={layer} onChanged={reload} onOpenStudent={openStudent} />;
@@ -222,7 +226,7 @@ export default function BagrutPage({ token, onSecretsPending }: { token: string;
   const tabs: TabItem[] = layer
     ? [{ id: "dashboard", label: "لوحة الطبقة", content: dashboard }, { id: "table", label: "الصفوف والعلامات", content: table }, { id: "reports", label: "التقارير", content: reports }, { id: "changes", label: "آخر التغييرات", content: changes },
        { id: "rules", label: "القواعد والمواعيد", content: rulesTab }, { id: "import", label: "الاستيراد من Excel", content: <BagrutImport token={token} cohortId={door.cohortId} compiled={compiled} onChanged={reload} /> },
-       ...(door.build ? [{ id: "build", label: "بناء الطبقة", content: <Suspense fallback={<p className="eb-muted" role="status">جارٍ التحميل...</p>}><BagrutBuild key={door.cohortId} token={token} cohortId={door.cohortId} withoutSubjects={withoutSubjects} onChanged={here => { if (here) setTab("build"); void reload(); }} onOpenTab={t => void selectTab(t)} onSecrets={noteSecrets} /></Suspense> }] : [])]
+       ...(door.build ? [{ id: "build", label: "بناء الطبقة", content: <Suspense fallback={<p className="eb-muted" role="status">جارٍ التحميل...</p>}><BagrutBuild key={door.cohortId} token={token} cohortId={door.cohortId} withoutSubjects={withoutSubjects} twice={twice} onChanged={here => { if (here) setTab("build"); void reload(); }} onOpenTab={t => void selectTab(t)} onSecrets={noteSecrets} /></Suspense> }] : [])]
     : [{ id: "table", label: "جدول الصف", content: table }, { id: "dashboard", label: "متابعة الصف", content: dashboard }, { id: "reports", label: "تقارير الصف", content: reports }, { id: "changes", label: "آخر التغييرات", content: changes }, { id: "rules", label: "القواعد والمواعيد", content: rulesTab }];
   const selected = tabs.some(t => t.id === tab) ? tab : door.build && roster.homerooms.length === 0 ? "build" : tabs[0].id;   // BGR44: an empty layer opens on its building
 
@@ -233,7 +237,7 @@ export default function BagrutPage({ token, onSecretsPending }: { token: string;
       {fresh && fresh.scopeKey === seenKey(scopeRef) && fresh.students.length > 0 && !cardStudent && (
         <p className="eb-bg-fresh">
           منذ زيارتك السابقة على هذا الجهاز تغيّر سجل {fresh.students.length === 1 ? "طالب واحد" : <><bdi>{fresh.students.length}</bdi> طلاب</>}.{" "}
-          <button type="button" className="eb-bg-link" onClick={() => { setFresh(null); setTab("changes"); }}>عرض آخر التغييرات</button>{" "}
+          <button type="button" className="eb-bg-link" onClick={() => void selectTab("changes")}>عرض آخر التغييرات</button>{" "}
           <button type="button" className="eb-bg-link" onClick={() => setFresh(null)}>إخفاء</button>
         </p>
       )}

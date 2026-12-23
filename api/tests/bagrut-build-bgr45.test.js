@@ -8,6 +8,8 @@ import { ALIA, BASIL, CARMEL, DANA, platform, req, own, cohortWithCoordinator, s
 const cjs = createRequire(import.meta.url);
 const { handler: build } = await import("../src/functions/bagrut-build.js");
 const { handler: classrooms } = await import("../src/functions/manage-classrooms.js");
+const { handler: ownerTeachers } = await import("../src/functions/owner-teachers.js");
+const { handler: ownerAccess } = await import("../src/functions/owner-access.js");
 const { AUDIT_PREFIX, OWNER_AUDIT_PREFIX } = await import("../src/lib/audit-log.js");
 const { studentCodeHash } = await import("../src/lib/student-auth.js");
 const { teacherAccountName, resolveInvitation } = await import("../src/lib/identity/teacher-accounts.js");
@@ -279,5 +281,127 @@ describe("BGR45 review of BGR44", () => {
     await call("enroll-students", { classId: "cA", identityNumbers: ["000000999"] });
     p.mem.setJson("platform/classes/cA.json", { ...klass("cA"), status: "archived", active: false });
     expect(out(await call("unenroll-student", { classId: "cA", userId: "s999" }))).toEqual([400, "CLASS_ARCHIVED"]);
+  });
+});
+
+// The independent review of BGR45 itself (pull request 988): each of these failed on b1e74b47.
+describe("BGR45 review of BGR45", () => {
+  const off = () => p.mem.setJson(cohortDocName(cohortId), { ...cohort(), coordinatorBuild: false });
+  const rows = [1, 2, 3].map(n => ({ firstName: "طالب", familyName: "رقم " + n, identityNumber: "00000060" + n }));
+  const authOf = n => "platform/auth/" + studentCodeHash(n) + ".json";
+  /** Runs `after` once a write of a blob whose name matches has succeeded; `before` may throw instead of it. */
+  const onWrite = (match, { before = () => {}, after = () => {} }) => {
+    const real = p.mem.container.getBlockBlobClient.bind(p.mem.container);
+    p.mem.container.getBlockBlobClient = name => { const b = real(name); if (!match(name)) return b; return Object.assign(Object.create(b), { upload: async (...a) => { before(name); const r = await b.upload(...a); after(name); return r; } }); };
+    return () => { p.mem.container.getBlockBlobClient = real; };
+  };
+  const readFails = match => {
+    const real = p.mem.container.getBlobClient.bind(p.mem.container);
+    p.mem.container.getBlobClient = name => { const b = real(name); return match(name) ? Object.assign(Object.create(b), { download: async () => { throw new Error("storage down"); } }) : b; };
+    return () => { p.mem.container.getBlobClient = real; };
+  };
+
+  it("no link for an account the owner touched: more access, his own link, a reset, a layer to lead", async () => {
+    const id = (await call("create-teacher", { username: "touched", displayName: "معلّم" })).jsonBody.teacher.accountId;
+    const fresh = p.mem.getJson(teacherAccountName(id));
+    const teachers = (action, body = {}) => ownerTeachers(req({ method: "POST", action, body: { accountId: id, ...body }, owner: p.owner }), p.deps);
+    const access = () => ownerAccess(req({ method: "POST", action: "assign", body: { accountId: id, expectedRevisionId: p.mem.getJson(teacherAccountName(id)).accessRevisionId, presetId: "legacy-full", presetVersion: 1, grants: [], denies: [], reason: "اختبار" }, owner: p.owner }), p.deps);
+    const steps = {
+      access: async () => expect((await access()).status).toBe(200),
+      ownerLink: async () => expect((await teachers("reinvite")).status).toBe(200),
+      reset: async () => { p.mem.setJson(teacherAccountName(id), { ...fresh, status: "active", credential: { algo: "scrypt" } }); for (const a of ["reset", "suspend", "reactivate"]) expect([a, (await teachers(a)).status]).toEqual([a, 200]); },
+      coordinator: async () => expect((await own(p, "add-coordinator", { cohortId, accountId: id })).status).toBe(200)
+    };
+    for (const [name, step] of Object.entries(steps)) {
+      p.mem.setJson(teacherAccountName(id), fresh);
+      expect([name, (await call("reinvite-teacher", { accountId: id })).status]).toEqual([name, 200]);
+      await step();
+      const account = JSON.stringify(p.mem.getJson(teacherAccountName(id)));
+      expect([name, ...out(await call("reinvite-teacher", { accountId: id }))]).toEqual([name, 409, "REINVITE_REFUSED"]);
+      expect(JSON.stringify(p.mem.getJson(teacherAccountName(id)))).toBe(account);
+    }
+  });
+  it("an import whose check cannot be read midway hands over the passwords of those it created", async () => {
+    let undo = () => {};
+    onWrite(n => n === authOf(rows[0].identityNumber), { after: () => { undo = readFails(n => n === cohortDocName(cohortId)); } });
+    const r = await call("import-students", { classId: "cA", students: rows, importId: "bgr45-import-9" });
+    undo();
+    expect([r.status, r.jsonBody.imported, r.jsonBody.failed]).toEqual([200, 1, 2]);
+    expect(JSON.stringify(r.jsonBody)).toContain(rows[0].identityNumber);
+    expect((await get("students", { classId: "cA" })).jsonBody.students.map(s => s.displayName)).toContain("طالب رقم 1");
+  });
+  it("students created beside a number in use are handed over even when the look-up cannot be recorded; the number stays untold", async () => {
+    const deps = { recordOwnerAuditEvent: async (c, ev) => { if (ev.action === "bagrut.build.students-looked-up") throw new Error("audit down"); } };
+    const r = await call("import-students", { classId: "cA", students: [rows[0], { firstName: "أ", familyName: "ب", identityNumber: "000000999" }], importId: "bgr45-import-8" }, CARMEL, deps);
+    expect([r.status, r.jsonBody.imported, r.jsonBody.duplicates]).toEqual([200, 1, 0]);
+    expect(r.jsonBody.errors.map(e => [e.duplicate, e.error])).toEqual([[false, "تعذّر إنشاء هذا الطالب. أعد المحاولة."]]);
+  });
+  it("a cancel stopped after the archive leaves the class open in the layer", async () => {
+    const classId = await newClass();
+    const undo = onWrite(n => n === "platform/classes/" + classId + ".json", { after: () => { if (klass(classId).status === "archived") off(); } });
+    expect(out(await call("cancel-class", { classId }))).toEqual([403, "BAGRUT_BUILD_OFF"]);
+    undo();
+    expect(klass(classId).status).toBe("active");
+    expect(cohort().homerooms.map(h => h.classId)).toContain(classId);
+  });
+  it("adding by number: every account found is recorded, and a full or archived one is told alike", async () => {
+    const looked = () => p.mem.names(OWNER_AUDIT_PREFIX).map(n => p.mem.getJson(n)).filter(e => e.action === "bagrut.build.students-looked-up").map(e => e.details);
+    p.mem.setJson("platform/users/s999.json", { ...user("s999"), sharedClasses: Array.from({ length: 8 }, (_, i) => ({ classId: "cx" + i, addedAt: "2026-12-01T00:00:00.000Z" })) });
+    const r = await call("enroll-students", { classId: "cA", identityNumbers: ["000000999"] });
+    expect(r.jsonBody.errors.map(e => e.error)).toEqual(["لا يُضاف هذا الحساب من هنا. راجع مالك المنصة."]);
+    expect(looked()).toHaveLength(1);
+    expect(looked()[0]).toMatchObject({ existing: 1 });
+  });
+  it("a move between two classes of one teacher changes the class alone", async () => {
+    const classId = await newClass(ALIA);
+    p.mem.setJson("platform/users/s102.json", { ...user("s102"), displayName: "مفرد" });
+    expect((await call("move-student", { classId: "cA", toClassId: classId, userId: "s102" })).status).toBe(200);
+    expect(user("s102")).toMatchObject({ classId, displayName: "مفرد" });
+    const renamed = async (c, ev) => { if (ev.action === "bagrut.build.student-moved") p.mem.setJson("platform/users/s101.json", { ...user("s101"), firstName: "اسم", familyName: "مصحّح", displayName: "اسم مصحّح" }); };
+    expect((await call("move-student", { classId: "cA", toClassId: classId, userId: "s101" }, CARMEL, { recordOwnerAuditEvent: renamed })).status).toBe(200);
+    expect(user("s101")).toMatchObject({ classId, displayName: "اسم مصحّح" });
+  });
+  it("a move whose own record fails is still told as done; one that did not happen is not", async () => {
+    const undo = onWrite(n => /\/tr-[^/]+\.json$/.test(n), { before: () => { throw new Error("storage down"); } });
+    expect((await call("move-student", { classId: "cA", toClassId: "cB", userId: "s101" })).status).toBe(200);
+    expect(user("s101").classId).toBe("cB");
+    undo();
+    onWrite(n => n === "platform/users/s102.json", { before: () => { throw new Error("storage down"); } });
+    expect((await call("move-student", { classId: "cA", toClassId: "cB", userId: "s102" })).status).toBe(503);
+    expect(user("s102").classId).toBe("cA");
+  });
+  it("a class whose last step failed does not come back once the owner took it out", async () => {
+    let writes = 0;
+    const undo = onWrite(n => n.startsWith("platform/classes/cls-"), { before: () => { if (++writes > 1) throw new Error("storage down"); } });
+    expect((await call("create-class", { accountId: BASIL, name: "صف", requestKey: "bgr45-key-0009-0009" })).status).toBe(503);
+    undo();
+    const { classId } = cohort().homerooms.at(-1);
+    expect(klass(classId).bagrutBuild).toBeTruthy();
+    expect((await own(p, "remove-homeroom", { cohortId, classId })).status).toBe(200);
+    expect(out(await call("create-class", { accountId: BASIL, name: "صف", requestKey: "bgr45-key-0009-0009" }))).toEqual([409, "CLASS_REQUEST_USED"]);
+  });
+  it("a refused creation removes nothing its repeat has finished meanwhile", async () => {
+    const body = { accountId: BASIL, name: "صف", requestKey: "bgr45-key-0010-0010" };
+    let repeat = null, once = false;
+    const undo = onWrite(n => n.startsWith("platform/bagrut/") && n.includes("cls-"), { after: () => { once = true; } });
+    // the first request stops right after its claim is written: its repeat completes, then the switch goes off
+    const realBlob = p.mem.container.getBlobClient.bind(p.mem.container);
+    p.mem.container.getBlobClient = name => { const b = realBlob(name); if (!once || repeat || name !== cohortDocName(cohortId)) return b; return Object.assign(Object.create(b), { download: async () => { if (!repeat) { repeat = "running"; repeat = await call("create-class", body); off(); } return b.download(); } }); };
+    const first = await call("create-class", body);
+    undo();
+    expect([200, 201]).toContain(repeat.status);
+    expect(first.status).toBe(403);
+    const { classId } = repeat.jsonBody;
+    expect(cohort().homerooms.map(h => h.classId)).toContain(classId);
+    expect(klass(classId)).toBeTruthy();
+    expect(p.mem.names(homeroomPointerName(classId))).toHaveLength(1);
+  });
+  it("a request cancelled between the owner's look and the write brings nothing in", async () => {
+    await call("request-class", { accountId: DANA, className: "صف قائم" });
+    const { requestId } = (await view()).classRequests[0];
+    onWrite(n => n === homeroomPointerName("cOut"), { after: () => p.mem.setJson(cohortDocName(cohortId), { ...cohort(), classRequests: [] }) });
+    expect(out(await own(p, "add-homeroom", { cohortId, classId: "cOut", requestId }))).toEqual([409, "BAGRUT_REQUEST_STALE"]);
+    expect(cohort().homerooms.map(h => h.classId)).toEqual(["cA", "cB"]);
+    expect(p.mem.names(homeroomPointerName("cOut"))).toEqual([]);
   });
 });

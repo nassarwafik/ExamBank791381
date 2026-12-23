@@ -8,14 +8,14 @@ export default function BagrutBuildStudent({ token, cohortId, room, classes, stu
   confirm: (ask: { title: string; message: string; confirmLabel: string }) => Promise<boolean>; onDone: (text: string) => void;
 }) {
   const [open, setOpen] = useState<"" | "name" | "move">("");
-  const [name, setName] = useState({ firstName: "", familyName: "" });
+  const [name, setName] = useState({ firstName: "", familyName: "", expectedProfileRevision: 0 });   // the version is the one these names were read at
   const [to, setTo] = useState("");
   const targets = classes.filter(c => c.classId !== room.classId && !c.archived);
-  const s = student, show = (what: "name" | "move") => { setName({ firstName: s.firstName || "", familyName: s.familyName || "" }); setTo(""); setOpen(open === what ? "" : what); };
+  const s = student, show = (what: "name" | "move") => { setName({ firstName: s.firstName || "", familyName: s.familyName || "", expectedProfileRevision: s.profileRevision ?? 0 }); setTo(""); setOpen(open === what ? "" : what); };
 
   function rename(e: FormEvent) {
     e.preventDefault();
-    void act(() => bagrutBuildApi.renameStudent(token, cohortId, room.classId, { userId: s.userId, ...name, expectedProfileRevision: s.profileRevision ?? 0 }), () => { setOpen(""); onDone("صُحّح الاسم."); }, "تعذّر تصحيح الاسم.");
+    void act(() => bagrutBuildApi.renameStudent(token, cohortId, room.classId, { userId: s.userId, ...name }), () => { setOpen(""); onDone("صُحّح الاسم."); }, "تعذّر تصحيح الاسم.");
   }
   async function move(e: FormEvent) {
     e.preventDefault();

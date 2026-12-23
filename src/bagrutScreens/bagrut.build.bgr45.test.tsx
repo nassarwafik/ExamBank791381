@@ -10,9 +10,9 @@ import { buildCredentialsCsv } from "../students/credentialSheets";
 import { openCredentialBatch } from "../credentialBatch";
 import { parseLayerStudents } from "../bulkStudentsParse";
 import { parseBagrutRoute } from "./bagrutRoute";
-import { fx, request, routeFetch, type Call, type Platform } from "./testing/bagrutServer";
+import { enterGrade, fx, request, routeFetch, type Call, type Platform } from "./testing/bagrutServer";
 
-const { CARMEL, DANA, BASIL } = fx;
+const { ALIA, CARMEL, DANA, BASIL } = fx;
 let p: Platform, cohortId: string, calls: Call[] = [];
 const posts = () => calls.filter(c => c.method === "POST").map(c => [c.path.replace("/api/bagrut-build/", ""), c.status]);
 const type = (root: HTMLElement, label: string, value: string) => fireEvent.change(within(root).getByLabelText(label), { target: { value } });
@@ -167,6 +167,58 @@ describe("BGR45 the coordinator completes his layer", () => {
     cleanup();
     await openBuild();
     expect((await screen.findByRole("list", { name: "طلبات ضمّ الصفوف" })).textContent).toContain("رفضه المالك");
+  });
+});
+
+// The independent review of BGR45 itself (pull request 988).
+describe("BGR45 review of BGR45: the screens", () => {
+  it("«عرض آخر التغييرات» asks too while a link is shown", async () => {
+    await fx.activateSeedRules(p, cohortId);
+    render(<BagrutPage token={p.token[CARMEL]} onSecretsPending={secretsPending} />);
+    await screen.findByRole("tab", { name: "بناء الطبقة" });
+    cleanup();
+    await enterGrade(p, ALIA, cohortId, { scope: "homeroom", classId: "cA" }, "s101", "history.ext1", 77);   // the homeroom teacher, meanwhile
+    await openBuild();
+    makeTeacher();
+    await screen.findByRole("group", { name: "رابط الدعوة" });
+    fireEvent.click(await screen.findByRole("button", { name: "عرض آخر التغييرات" }));
+    fireEvent.click(await screen.findByRole("button", { name: "البقاء" }));
+    expect(screen.getByRole("group", { name: "رابط الدعوة" })).toBeTruthy();
+    expect(selected("بناء الطبقة")).toBe(true);
+  });
+  it("a class of his left archived in the layer can still be taken back; a student counted twice is named", async () => {
+    await openBuild();
+    const form = screen.getByRole("form", { name: "صف جديد" });
+    type(form, "المربّي", BASIL); type(form, "اسم الصف", "صف بالخطأ"); fireEvent.submit(form);
+    await screen.findByRole("region", { name: "إدارة صف بالخطأ" });
+    cleanup();
+    const { classId } = cohort().homerooms[2], name = "platform/classes/" + classId + ".json";
+    p.mem.setJson(name, { ...(p.mem.getJson(name) as object), status: "archived", active: false, archivedBy: CARMEL });
+    p.mem.setJson("platform/users/s201.json", { ...(p.mem.getJson("platform/users/s201.json") as object), sharedClasses: [{ classId: "cA", addedAt: "2026-12-01T00:00:00.000Z" }] });
+    p.mem.setJson("platform/classes/cA.json", { ...(p.mem.getJson("platform/classes/cA.json") as object), studentIds: ["s101", "s102", "s201"] });
+    await openBuild();
+    await waitFor(() => expect(screen.getByRole("list", { name: "ما ينقص الطبقة" }).textContent).toContain("طالب تجريبي 201 في أكثر من صف"));
+    fireEvent.click(screen.getByRole("button", { name: "إدارة الصف صف بالخطأ" }));
+    fireEvent.click(await screen.findByRole("button", { name: "إلغاء هذا الصف" }));
+    fireEvent.click(await screen.findByRole("button", { name: "إلغاء الصف" }));
+    await waitFor(() => expect(cohort().homerooms.map(h => h.classId)).toEqual(["cA", "cB"]));
+  });
+  it("a layer import that stops at a class says all of it once finished, and keeps what the file left out", async () => {
+    await openBuild();
+    const real = globalThis.fetch;
+    let failed = false;
+    globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => { if (!failed && String(input).includes("/import-students") && String(init?.body).includes("cB")) { failed = true; throw new TypeError("network"); } return real(input, init); }) as typeof fetch;
+    const file = new File(["الصف,الاسم,اسم العائلة,رقم الهوية\r\nيب 01 تجريبي,أول,طالب,000000501\r\nيب 02 تجريبي,ثان,طالب,000000502\r\nصف مجهول,ثالث,طالب,000000503\r\n"], "layer.csv", { type: "text/csv" });
+    fireEvent.change(screen.getByLabelText("ملف الطبقة"), { target: { files: [file] } });
+    const preview = await screen.findByRole("group", { name: "معاينة ملف الطبقة" });
+    fireEvent.click(within(preview).getByRole("button", { name: "إنشاء 2 طالبًا جديدًا في صفوفهم" }));
+    await waitFor(() => expect(failed).toBe(true));
+    await waitFor(() => expect(screen.getByRole("button", { name: "إدارة الصف يب 01 تجريبي" }).closest("li")?.textContent).toContain("3"));
+    const again = await screen.findByRole("button", { name: /^إنشاء \d+ طالبًا جديدًا في صفوفهم$/ });
+    await waitFor(() => expect((again as HTMLButtonElement).disabled).toBe(false));
+    fireEvent.click(again);
+    expect(await screen.findByText("استُورد 2 طالبًا إلى صفوف الطبقة.")).toBeTruthy();
+    expect(document.body.textContent).toContain("«صف مجهول»: لا صف بهذا الاسم في الطبقة");
   });
 });
 
