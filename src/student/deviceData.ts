@@ -3,9 +3,10 @@
 //   • the PROJECT diagram draft (StudentProjectPanel → «محرّر المخططات»), the student's own unsent work;
 //   • the «✓ حُلَّ» marks of «حلّ وافحص» in the book (SolvePanel; nothing on the server, decision D3);
 //   • the reader's «أكمل من حيث توقفت» position (readerPosition.ts) and the index's "visited" marks (visitedPages.ts).
-// Each is now stored under an OPAQUE name: the owner (a SHA-256 digest of the learner's server-issued id) and a digest of what it
-// belongs to (the project, the course and question, the course). No name holds a student id, a project code, a course or a question,
-// so the next person using the device neither reads whose data it is nor ever sees it in the app; the student's own explicit sign-out
+// Each is now stored under an OPAQUE name: the owner (a SHA-256 digest of the learner's server-issued id) and, for a project draft
+// and a «✓ حُلَّ» mark, a digest of what it belongs to (the project; the course and question). No name holds a student id, a project
+// code or a question; a visited marks' name holds its course, which its value lists in clear anyway (deviceDataNames.ts). So the next
+// person using the device neither reads whose data it is nor ever sees it in the app; the student's own explicit sign-out
 // removes all of it (StudentShell, sharedDevice.ts — after asking when a project diagram draft holds a drawing). The course-book tool
 // drafts stay per device (owner decision CE5 §6-2) and are not touched here.
 //
@@ -28,6 +29,8 @@ const itemName = (owner: string, kind: string, ids: string[]) => digest("tadris-
 
 export const PROJECT_DIAGRAM_DRAFT_PREFIX = "eb.projectDiagram.draft.v1:";
 export const SOLVED_MARK_PREFIX = "eb.learning.solved.v2:";
+// The visited marks' name, as deviceDataNames.ts writes it for the Reader (kept apart there so that the Reader's first load carries
+// no digest code; a test pins the two equal).
 export const VISITED_PREFIX = "eb.learning.visited.v2:";
 export const READER_POSITION_PREFIX = "examBankReaderPosition:v2:";
 // The names before B4: the solved marks of every learner of the device under one name per question; the reader position and the
@@ -43,14 +46,13 @@ export function projectDiagramDraftKey(studentId: string, projectCode: string): 
   const owner = deviceDataOwner(studentId);
   return owner && projectCode ? PROJECT_DIAGRAM_DRAFT_PREFIX + owner + ":" + itemName(owner, "project-diagram", [projectCode]) : "";
 }
+/** The visited marks of ONE learner (opaque owner) in one course ("" without either); the course in clear (deviceDataNames.ts). */
+export const visitedKey = (owner: string, courseId: string): string => (owner && courseId ? VISITED_PREFIX + owner + ":" + courseId : "");
+/** The reader position of ONE learner (opaque owner). */
+export const readerPositionKey = (owner: string): string => (owner ? READER_POSITION_PREFIX + owner : "");
 /** The «✓ حُلَّ» mark of ONE learner (opaque owner) for one question of one course ("" without any of them: nothing is kept). */
 export const solvedMarkKey = (owner: string, courseId: string, questionId: string): string =>
   owner && courseId && questionId ? SOLVED_MARK_PREFIX + owner + ":" + itemName(owner, "solved", [courseId, questionId]) : "";
-/** The visited marks of ONE learner (opaque owner, the reader's scope) in one course ("" without either). */
-export const visitedKey = (owner: string, courseId: string): string =>
-  owner && courseId ? VISITED_PREFIX + owner + ":" + itemName(owner, "visited", [courseId]) : "";
-/** The reader position of ONE learner (opaque owner). */
-export const readerPositionKey = (owner: string): string => (owner ? READER_POSITION_PREFIX + owner : "");
 
 const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
 const store = (): Storage | null => { try { return typeof localStorage === "undefined" ? null : localStorage; } catch { return null; } };

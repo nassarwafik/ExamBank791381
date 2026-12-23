@@ -13,9 +13,9 @@
 // and a failure simply means "no marks".
 //
 // B4 (docs/enterprise-student-device-data-b4.md) — the student portal's scope is now the student's OPAQUE owner (deviceData.ts),
-// and the name is that owner plus a digest of the course: no student id and no course in the name. The marks written before B4
+// and the name is that owner and the course (deviceDataNames.ts, no hashing in the Reader's first load): no student id in the name. The marks written before B4
 // (the id in the name) are moved by the housekeeping when a student's pages open; the student's own sign-out removes them.
-import { visitedKey } from "../../student/deviceData";
+import { visitedKey } from "../../student/deviceDataNames";
 
 const MAX_IDS = 2000;
 const MAX_ID_LENGTH = 160;

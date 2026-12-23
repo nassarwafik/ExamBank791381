@@ -4,8 +4,9 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import {
   deviceDataOwner, projectDiagramDraftKey, solvedMarkKey, visitedKey, readerPositionKey, unsavedProjectDiagramCount, clearStudentDeviceData,
-  tidyLegacyDeviceData, BOOK_DIAGRAM_DRAFT_KEY,
+  tidyLegacyDeviceData, BOOK_DIAGRAM_DRAFT_KEY, VISITED_PREFIX,
 } from "./deviceData";
+import * as readerNames from "./deviceDataNames";
 import { copyOwner } from "./exam/deviceBinding";
 import { writeJournal } from "./exam/answerJournal";
 import { loadVisitedPages, recordVisited } from "../learning/reader/visitedPages";
@@ -39,10 +40,15 @@ describe("the opaque names", () => {
       solvedMarkKey(OA, "c1", "q1"), solvedMarkKey(OA, "c1", "q2"), solvedMarkKey(OB, "c1", "q1"), solvedMarkKey(OA, "c1q", "1"), solvedMarkKey(OA, "c", "1q1"), solvedMarkKey(OA, "c|1", "q"), solvedMarkKey(OA, "c", "1|q"),
       visitedKey(OA, "c1"), visitedKey(OA, "c2"), visitedKey(OB, "c1"), readerPositionKey(OA), readerPositionKey(OB)];
     expect(new Set(names).size).toBe(names.length);
+    // the Reader writes the visited marks' name itself (deviceDataNames.ts, no digest code at its first load): the same name
+    expect(readerNames.VISITED_PREFIX).toBe(VISITED_PREFIX);
+    for (const [o, c] of [[OA, "c1"], [OB, "899371"], [OA, "c:2"], ["", "c1"], [OA, ""]]) expect(readerNames.visitedKey(o, c)).toBe(visitedKey(o, c));
+    // the visited marks' name holds its course (its value lists the course's page ids in clear anyway), never a student id
+    expect(visitedKey(OA, "c1")).toBe("eb.learning.visited.v2:" + OA + ":c1");
     expect(projectDiagramDraftKey(A, "p1")).toBe("eb.projectDiagram.draft.v1:" + OA + ":" + projectDiagramDraftKey(A, "p1").split(":")[2]);
     expect(solvedMarkKey(OA, "c1", "q1").startsWith("eb.learning.solved.v2:" + OA + ":")).toBe(true);
-    expect(visitedKey(OA, "c1").startsWith("eb.learning.visited.v2:" + OA + ":")).toBe(true);
-    expect(names.join("|")).not.toMatch(/student-|p1|p2|c1|q1/);
+    expect(names.filter(k => !k.startsWith("eb.learning.visited.v2:")).join("|")).not.toMatch(/student-|p1|p2|c1|q1/);
+    expect(names.join("|")).not.toMatch(/student-/);
     for (const k of [projectDiagramDraftKey("", "p1"), projectDiagramDraftKey(A, ""), solvedMarkKey("", "c1", "q1"), solvedMarkKey(OA, "", "q1"),
       solvedMarkKey(OA, "c1", ""), visitedKey("", "c1"), visitedKey(OA, ""), readerPositionKey("")]) expect(k).toBe("");
   });
