@@ -37,12 +37,18 @@ describe("E6 confirmed time during save recovery", () => {
     });
   }
 
-  it("clears the recovery time while retrying and replaces it on confirmation", () => {
+  // B2 (docs/enterprise-exam-save-auto-retry-b2.md): a failed save can now wait up to 20 s for its automatic retry, so the last
+  // confirmed server time stays in view while retrying too (before B2 it was cleared there).
+  it("keeps the recovery time while retrying and replaces it on confirmation", () => {
     const retry = vi.fn();
     const { container, rerender } = render(<SaveStatus kind="offline" lastSavedAt={stamp} onRetry={retry} />);
     expect(container.textContent).toContain(clock);
     rerender(<SaveStatus kind="retrying" lastSavedAt={stamp} onRetry={retry} />);
-    expect(container.textContent).not.toContain(clock);
+    expect(container.textContent).toContain(saveStateLabel("retrying"));
+    expect(container.textContent).toContain("آخر حفظ مؤكّد");
+    expect(container.querySelector('bdi[dir="ltr"]')?.textContent).toBe(clock);
+    rerender(<SaveStatus kind="retrying" lastSavedAt="" onRetry={retry} />);
+    expect(container.textContent).not.toContain("آخر حفظ");
     const next = "2026-12-19T16:34:22Z";
     rerender(<SaveStatus kind="saved" lastSavedAt={next} onRetry={retry} />);
     expect(container.textContent).toContain(formatLastSaved(next));

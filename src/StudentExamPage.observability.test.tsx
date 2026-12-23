@@ -112,15 +112,19 @@ describe("R9 frontend correlation — StudentExamPage", () => {
   });
 
   it("TEST C: an autosave that ultimately fails 5xx appends the tracking code after retry exhaustion", async () => {
-    // Real timers: the autosave debounce (800ms) + 3 backoff waits (1000/2000/4000) run to exhaustion, so
-    // this test allows up to ~15s.
-    subGetHandler = () => json(200, { ok: true, state: startedState }); // active, writable
-    saveHandler = () => jsonH(500, { ok: false, error: "تعذر الحفظ التلقائي." }, "save-500-id");
-    const r = mount(fullAssignment);
-    const ta = (await r.findByPlaceholderText("اكتب إجابتك هنا...")) as HTMLTextAreaElement;
-    fireEvent.change(ta, { target: { value: "إجابة الطالب" } });   // schedules the debounced autosave
-    await waitFor(() => expect(saveCalls).toBeGreaterThanOrEqual(4), { timeout: 12000 }); // retried to exhaustion
-    await waitFor(() => expect(r.container.querySelector(".iex-error")?.textContent || "").toContain("رمز التتبع: save-500-id"), { timeout: 3000 });
+    // B2: the autosave debounce (800 ms) + 4 automatic retries (about 2 s, 5 s, 10 s, 20 s) run to exhaustion on a faked clock
+    // that advances on its own (the back-offs are skipped over).
+    vi.useFakeTimers({ shouldAdvanceTime: true, toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "performance"] });
+    try {
+      subGetHandler = () => json(200, { ok: true, state: startedState }); // active, writable
+      saveHandler = () => jsonH(500, { ok: false, error: "تعذر الحفظ التلقائي." }, "save-500-id");
+      const r = mount(fullAssignment);
+      const ta = (await r.findByPlaceholderText("اكتب إجابتك هنا...")) as HTMLTextAreaElement;
+      fireEvent.change(ta, { target: { value: "إجابة الطالب" } });   // schedules the debounced autosave
+      for (let i = 0; i < 20 && saveCalls < 5; i++) await vi.advanceTimersByTimeAsync(5000);
+      await waitFor(() => expect(saveCalls).toBe(5));                   // retried to exhaustion: the first try + 4 retries
+      await waitFor(() => expect(r.container.querySelector(".iex-error")?.textContent || "").toContain("رمز التتبع: save-500-id"), { timeout: 3000 });
+    } finally { vi.useRealTimers(); }
   }, 20000);
 
   it("TEST D: an expected 409 shows the normal Arabic message with NO tracking code", async () => {
