@@ -39,6 +39,8 @@ export type ActivityRenderContext = {
   bookPages?: { title: (pageId: string) => string | null; open: (pageId: string) => void };
   /** The id of the page being rendered (set only for a ready body) — what an exercise reports against. */
   pageId?: string;
+  /** B6 — a STUDENT's opaque owner for the book's drafts ("" = none); absent (the teacher's book) = the device-wide ones. */
+  bookDraftOwner?: string;
   /** The course's visual skin for this page (null/absent → the established Reader look, unchanged DOM). */
   theme?: PageTheme | null;
   /** A practice page's running score: each exercise reports the verdict on screen (absent elsewhere). */
@@ -77,7 +79,7 @@ export type ReaderPageBody =
  * are wrapped in a clearly-labelled (non-color-only) enrichment surface. Blocks render in EXACT authored order —
  * nothing is regrouped. No answer key reaches the DOM before the student answers (see PracticeBlockView).
  */
-export default function LearningPageRenderer({ header, body, activity, training, examItems, study, codeRun, bookPages }: {
+export default function LearningPageRenderer({ header, body, activity, training, examItems, study, codeRun, bookPages, bookDraftOwner }: {
   header: ReaderPageHeader;
   body: ReaderPageBody;
   /** Optional activity-engine injection. Omitted in production → the production allowlist registry + no-op sink. */
@@ -91,8 +93,9 @@ export default function LearningPageRenderer({ header, body, activity, training,
   codeRun?: CodeRunAccess;
   /** 899371 P9 — title / open of the book's pages (the exercises' «راجع في الكتاب»). Absent → no link. */
   bookPages?: ActivityRenderContext["bookPages"];
+  bookDraftOwner?: string;
 }) {
-  const ctx: ActivityRenderContext = { courseId: header.courseId, registry: activity?.registry, emit: activity?.emit, training, examItems, study, codeRun, bookPages, pageId: body.kind === "ready" ? body.page.id : undefined, theme: header.theme };
+  const ctx: ActivityRenderContext = { courseId: header.courseId, registry: activity?.registry, emit: activity?.emit, training, examItems, study, codeRun, bookPages, pageId: body.kind === "ready" ? body.page.id : undefined, theme: header.theme, bookDraftOwner };
   // Undefined attributes are omitted by React, so an unthemed course renders exactly the markup it always had.
   const themeAttrs = { "data-course-theme": header.theme?.id, "data-theme-tone": header.theme?.tone };
 
@@ -469,7 +472,7 @@ function renderBlock(block: ContentBlock, ctx: ActivityRenderContext): ReactNode
     case "animation":
     case "guided":
     case "interactive-diagram":
-      return <LearningActivityHost block={block} courseId={ctx.courseId} registry={ctx.registry} emit={ctx.emit} check={labCheckOf(block, ctx)} pageId={ctx.pageId} />;
+      return <LearningActivityHost block={block} courseId={ctx.courseId} registry={ctx.registry} emit={ctx.emit} check={labCheckOf(block, ctx)} pageId={ctx.pageId} bookDraftOwner={ctx.bookDraftOwner} />;
   }
 }
 

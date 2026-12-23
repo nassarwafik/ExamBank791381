@@ -74,6 +74,10 @@ export interface LearningActivityProps {
   /** 791381s Phase 8B / AUTO-A3 — ONLY for a served server-judged simulation (`serverCheck`: a network lab or «صمّم الآلة») inside a study host: send the learner's answer to the
    *  server and get its verdict. Absent → the activity offers no check (explore only). The renderer never fetches itself. */
   check?: ActivityCheck;
+  /** B6 (docs/enterprise-student-book-drafts-b6.md) — a STUDENT's book reader: the student's opaque owner, under which an activity keeps
+   *  its draft on this device ("" = no readable student: none kept or read). Absent (a teacher's book) = the device-wide drafts, as
+   *  before. An exam's host passes "" (no draft). No student identity: a digest only. */
+  bookDraftOwner?: string;
 }
 
 /** The server's verdict on a lab answer, as the host relays it (booleans per goal; feedback by verdict). */

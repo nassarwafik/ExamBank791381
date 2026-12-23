@@ -1,7 +1,8 @@
 import { lazy, Suspense, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { ActivityCheckResult, LearningActivityProps } from "../activities/engine";
 import { IconCheck, IconClose } from "../../icons";
-import { networkBuildDraftKey, readNetworkBuildView } from "./labConfig";
+import { readNetworkBuildView } from "./labConfig";
+import { networkBuildDraftName } from "./networkBuildDraftName";
 import type { LabDeviceKind } from "../../studentTools/networkLab";
 import { copyWithoutDirectionMarks } from "./copyPlain";
 import "./lab.css";
@@ -11,6 +12,7 @@ import "./lab.css";
 // device kinds the task offers, networkTopology@2's ports and replay), adds the devices, connects the cables and configures them.
 //
 //   • The network is kept as a draft in this browser (per exercise) so a reload loses nothing; the shell's «إعادة تعيين» empties it.
+//     B6 — in a student's book the draft is the student's own (networkBuildDraftName.ts); without a readable student none is kept.
 //   • «تحقّق من شبكتي» sends the network ({ config, actions }) through the HOST's `check` seam; the SERVER validates, replays and judges
 //     it goal by goal. The reply carries a verdict per goal (booleans), the message and — after a wrong check — the hints, after a right
 //     one the explanation. The browser holds no check, no expected value and no solution.
@@ -21,7 +23,7 @@ import "./lab.css";
 const NetworkLabTool = lazy(() => import("../../studentTools/NetworkLabTool"));
 
 type Network = { config: Record<string, unknown>; actions: unknown[] };
-const hasDraft = (key: string): boolean => { try { return typeof localStorage !== "undefined" && localStorage.getItem(key) !== null; } catch { return false; } };
+const hasDraft = (key: string | undefined): boolean => { try { return !!key && typeof localStorage !== "undefined" && localStorage.getItem(key) !== null; } catch { return false; } };
 type CheckState =
   | { kind: "idle" }
   | { kind: "pending"; stamp: string }
@@ -34,9 +36,9 @@ const ISSUE_TEXT: Readonly<Record<string, string>> = {
   ACTIONS_INVALID: "بعض إعدادات الأجهزة لا تنطبق على شبكتك الحالية (ربما حذفت جهازًا ثم أضفته). امسح إعدادات الأجهزة وأعد برمجتها.",
 };
 
-export default function NetworkBuildActivity({ block, commands, emit, check }: LearningActivityProps) {
+export default function NetworkBuildActivity({ block, commands, emit, check, bookDraftOwner }: LearningActivityProps) {
   const task = useMemo(() => readNetworkBuildView(block.config), [block.config]);
-  const draftKey = networkBuildDraftKey(block.id);
+  const draftKey = networkBuildDraftName(block.id, bookDraftOwner);
   // after the shell's reset the builder starts FRESH: an empty network, and this exercise's draft is removed
   const [firstReset] = useState(commands.reset);
   const [network, setNetwork] = useState<{ net: Network; epoch: number } | null>(null);
@@ -52,7 +54,7 @@ export default function NetworkBuildActivity({ block, commands, emit, check }: L
   const afterQuestions = (block as { afterQuestions?: unknown }).afterQuestions === true;
   // BGB3 RF3 — such an exercise starts FOLDED (its intro and goals describe the answer's network): the learner answers the page's
   // question first, then opens it. Presentation only — the server is what refuses to judge it before the answer. A draft already
-  // started opens it directly.
+  // started opens it directly (B6: the learner's own draft only — another student's never opens it).
   const [opened, setOpened] = useState(() => !afterQuestions || hasDraft(draftKey));
   // BGB3 RF4 — «افتح التمرين» leaves the page: the focus moves to the exercise's intro, never to the document body
   const introRef = useRef<HTMLParagraphElement>(null);
@@ -107,7 +109,7 @@ export default function NetworkBuildActivity({ block, commands, emit, check }: L
       </section>
       <div className="learning-lab-stage learning-build-stage">
         <Suspense fallback={<p className="learning-lab-note" role="status">جارٍ تحميل مختبر الشبكات…</p>}>
-          <NetworkLabTool key={commands.reset} draftKey={draftKey} fresh={commands.reset !== firstReset} exercise={{ kinds: task.kinds as LabDeviceKind[], lab: task.lab }}
+          <NetworkLabTool key={(draftKey ?? "") + "|" + commands.reset} draftKey={draftKey} fresh={commands.reset !== firstReset} exercise={{ kinds: task.kinds as LabDeviceKind[], lab: task.lab }}
             onLabChange={lab => setNetwork({ net: { config: lab.config as unknown as Record<string, unknown>, actions: lab.actions }, epoch: commands.reset })} />
         </Suspense>
       </div>

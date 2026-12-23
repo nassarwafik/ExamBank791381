@@ -66,6 +66,7 @@ export default function StudentReader({ courseId, bookTools, bookColumns, allowe
   // B5 — the book's «مختبر الشبكات» keeps its draft under the same opaque owner (the project editor's «من مختبر الشبكات» reads it there);
   // no id → "" → the lab keeps and reads no draft (never the device-wide one).
   const labDraft = studentId && studentId.trim() ? networkLabDraftKey(studentId.trim()) : "";
+  // B6 — the book's «محرّر المخططات» and «ابنِ الشبكة» keep their drafts under the same opaque owner; no id → "" → none kept or read.
   // Phase 21E L3-B — in-book search is scoped to EXACTLY the released module ids this Reader was opened with (from the
   // authenticated release list the portal re-read on open) — never "all". Opening a result re-reads that list: a
   // module that is no longer released, or an entitlement that cannot be established, does not open.
@@ -127,6 +128,7 @@ export default function StudentReader({ courseId, bookTools, bookColumns, allowe
       onSearchOpen={onSearchOpen}
       annotations={annotations}
       networkLabDraftKey={labDraft}
+      bookDraftOwner={owner}
     />
   );
 }
