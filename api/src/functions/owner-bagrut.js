@@ -320,8 +320,10 @@ async function handler(request, deps = {}, obs = null) {
         if (requestId && !answers(cohort)) return stale();
         return await recordOwnerChange(container, event("homeroom-added", { details: { classId, className: String(classroom.name || ""), teacherId: classroom.ownerId, ...(requestId ? { requestId } : {}) } }), async () => {
           // The pointer first (create-only): it is what makes a class the homeroom of ONE cohort, whatever races.
+          let pointed = true;
           try { await uploadJsonConditional(container, pointerName, { schemaVersion: 1, classId, cohortId }, null); } catch (e) {
             if (!isConcurrencyConflict(e)) throw e;
+            pointed = false;
             const existing = await downloadJsonOrNull(container, pointerName);
             if (!existing || existing.cohortId !== cohortId) return reply(409, { ok: false, code: "BAGRUT_CLASS_IN_ANOTHER_COHORT", error: "هذا الصف صف تربوي في طبقة أخرى." });
           }
@@ -334,7 +336,7 @@ async function handler(request, deps = {}, obs = null) {
             return added ? { ...next, homerooms: [...c.homerooms, { classId, addedAt: iso, addedBy: actor }], updatedAt: iso } : next;
           });
           if (late) {
-            const now = await readCohort(container, cohortId);
+            const now = pointed ? await readCohort(container, cohortId) : null;   // only the claim this request wrote
             if (now && !now.homerooms.some(h => h.classId === classId)) await deleteBlob(container, pointerName);
             return stale();
           }
