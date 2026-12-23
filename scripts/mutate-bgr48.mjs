@@ -12,7 +12,7 @@ const GRID = "src/bagrutScreens/bagrutGrid.ts", TABLE = "src/bagrutScreens/Bagru
 const one = (id, what, file, find, replace) => ({ id: "BGR48-M" + id, what, edits: [{ file, find, replace }] });
 
 export const MUTANTS = [
-  one(1, "a paste with a problem is applied in part", GRID, "  if (out.problems.length) return { ...out, cells: 0, replaced: 0, unchanged: 0 };\n", ""),
+  one(1, "a paste with a problem is applied in part", GRID, "  if (out.problems.length) return { ...out, cells: 0, replaced: 0, unchanged: 0, magens: [], sample: [] };\n", ""),
   one(2, "a block wider than the subject goes on", GRID, "  if (at.column + width > columns.length) {", "  if (false) {"),
   one(3, "rows past the last student are dropped in silence", GRID, "if (!s && r.some(Boolean)) {", "if (false) {"),
   one(4, "names are never recognised", GRID, "  const byName = hasNames(block);", "  const byName = false;"),
@@ -45,10 +45,26 @@ export const MUTANTS = [
   one(31, "a save that fails whole takes the steps", TABLE, "    if (saved.size) onDrafts(now =>", "    onDrafts(now =>"),
   one(32, "the finals of several subjects are an order", GRID, " && subjectIds.length === 1) {", ") {"),
   one(33, "the left arrow goes right", TABLE, "e.key === \"ArrowLeft\" ? 1 : -1", "e.key === \"ArrowLeft\" ? -1 : 1"),
-  one(34, "a report stays after what it tells was undone", TABLE, "setNotice(\"\"); setFromJson(null); setPasted(null);   // what", "setNotice(\"\");   // what"),
-  one(35, "undo by the keyboard does not show the cell", TABLE, "    if (focus && key) Array", "    if (false) Array"),
+  one(34, "a report stays after what it tells was undone", TABLE, "    setFromJson(null); setPasted(null);   // what", "    // what"),
+  one(35, "undo by the keyboard does not show the cell", TABLE, "    if (focus) Array", "    if (false) Array"),
   one(36, "«تجاهل غير المحفوظ» cannot be undone", TABLE, "onClick={() => { replaceDrafts({});", "onClick={() => { onDrafts({});"),
-  one(37, "the whole class's cells refuse a paste they can be typed in", TABLE, "open: s => (entry && everyone) || entryTakes(", "open: s => entryTakes(")
+  one(37, "the whole class's cells refuse a paste they can be typed in", TABLE, "open: s => (entry && everyone) || entryTakes(", "open: s => entryTakes("),
+  one(38, "a status word erases a magen in silence", GRID, " out.magens.push(where + \": مجين \" + cell.magenShown);", " void 0;"),
+  one(39, "headings that contradict the columns are thrown away", GRID, "if (x ? !known.some(k => foldName(k) === foldName(x)) : over && width > 1)", "if (false)"),
+  one(40, "a column with values and no heading passes", GRID, " : over && width > 1)", " : false)"),
+  one(41, "a magen beside its grade goes to the next questionnaire", GRID, "  if (magen) out.problems.push(", "  if (false) out.problems.push("),
+  one(42, "a list's own numbers pass for grades", GRID, "if (run.length > 1 &&", "if (false &&"),
+  one(43, "rows are followed while a filter hides students", GRID, "    if (at.filtered && block.length > 1) {", "    if (false) {"),
+  one(44, "a magen beside a stored «absent» is pasted and blocks the save", GRID, "    if (invalid.length) out.problems.push(", "    if (false) out.problems.push("),
+  one(45, "another word of the stored status is a change", GRID, " === read.status;", " === read.status && false;"),
+  one(46, "an appeal's own grade is a change", GRID, " || now.status === \"appeal\")", ")"),
+  one(47, "a row goes away while it is typed in", TABLE, "...held, ...pending", "...pending"),
+  one(48, "«الناقص فقط» hides a refused student", TABLE, "...pending.map(x => x.student.userId), ...Object.keys(refused)]", "...pending.map(x => x.student.userId)]"),
+  one(49, "undo in another subject says nothing", TABLE, "    setNotice((back ?", "    if (false) setNotice((back ?"),
+  one(50, "undo crosses to another class", TABLE, "setClassId(e.target.value); setSteps(NO_STEPS);", "setClassId(e.target.value);"),
+  one(51, "undo while a save runs", TABLE, "    if (busy || !to ||", "    if (!to ||"),
+  one(52, "typing back to what it was is a step", GRID, "if (joined && before && !changedKeys(before, next).length) return", "if (false) return"),
+  one(53, "the cell shows a magen its status word will erase", TABLE, "{erased && !typedMagen ?", "{false ?")
 ];
 
 if (isMain(import.meta.url)) runCampaign({ name: "bgr48", title: "BGR48 the grade table used like a sheet", tests: TESTS, mutants: MUTANTS });

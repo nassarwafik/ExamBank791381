@@ -43,7 +43,7 @@ describe("BGR48 a block pasted from Excel", () => {
     expect(paste(cell(S101, H1), "80\t70\t90\r\n60\tغائب\t\r\n")).toBe(false);              // the browser's own paste is stopped
     expect([cell(S101, H1).value, cell(S101, H2).value, cell(S101, HA).value, cell(S102, H1).value, cell(S102, H2).value, cell(S102, HA).value]).toEqual(["80", "70", "90", "60", "غائب", ""]);
     const report = screen.getByRole("region", { name: "نتيجة اللصق" });
-    expect(report.textContent).toContain("لُصقت 5 خانة لـ2 طلاب، غير محفوظة بعد");
+    expect(report.textContent).toContain("لُصق في الجدول ولم يُحفظ بعد: الخانات 5، الطلاب 2");
     expect(report.textContent).toContain("من " + S101 + " إلى " + S102);
     expect(saves()).toBe(before);
     expect(grades("s101")["history.ext1"]).toBeUndefined();
@@ -70,7 +70,7 @@ describe("BGR48 a block pasted from Excel", () => {
     await openSheet();
     paste(cell(S101, H1), S102 + "\t61\n" + S101 + "\t81\nغريب\t10\n");
     expect([cell(S101, H1).value, cell(S102, H1).value]).toEqual(["81", "61"]);
-    expect(screen.getByRole("region", { name: "نتيجة اللصق" }).textContent).toMatch(/1 منها تحلّ محلّ علامة محفوظة.*بحسب أسماء الطلاب.*غريب/);
+    expect(screen.getByRole("region", { name: "نتيجة اللصق" }).textContent).toMatch(/تحلّ محلّ محفوظ: 1.*بحسب أسماء الطلاب.*غريب/);
     fireEvent.click(button("היסטוריה"));
     fireEvent.change(screen.getByLabelText("الترتيب"), { target: { value: "low" } });
     expect(names()).toEqual([S102, S101]);
@@ -90,6 +90,30 @@ describe("BGR48 a block pasted from Excel", () => {
 });
 
 describe("BGR48 undo and redo", () => {
+  it("names the cell it changed, on the screen or not; another class starts anew; nothing while a save runs", async () => {
+    await openSheet();
+    type(cell(S101, H1), "80");
+    fireEvent.click(button("מדעי המחשב 5 יח\"ל"));
+    fireEvent.click(button("تراجع"));
+    expect(screen.getByText("تراجع: " + S101 + " · " + H1)).toBeTruthy();
+    fireEvent.click(button("إعادة"));
+    fireEvent.click(button("كل المواضيع"));
+    fireEvent.click(button("حفظ العلامات (1)"));
+    fireEvent.keyDown(cell(S101, H1), { key: "z", code: "KeyZ", ctrlKey: true });             // the save is on its way
+    expect(cell(S101, H1).value).toBe("80");
+    expect(await screen.findByText("حُفظت علامات 1 طالب.")).toBeTruthy();
+    expect(cell(S101, H1).value).toBe("80");
+  });
+  it("the coordinator who opens another class has nothing of the class before to undo; what was typed there stays", async () => {
+    render(<BagrutPage token={p.token[fx.CARMEL]} />);
+    fireEvent.click(await screen.findByRole("tab", { name: "الصفوف والعلامات" }));
+    type(cell(S101, H1), "80");
+    const room = screen.getByLabelText("الصف") as HTMLSelectElement;
+    fireEvent.change(room, { target: { value: "cB" } });
+    expect(button("تراجع").disabled).toBe(true);
+    fireEvent.change(room, { target: { value: "cA" } });
+    expect(cell(S101, H1).value).toBe("80");
+  });
   it("typing in a cell is one step, a paste is one, «تجاهل غير المحفوظ» comes back; by the keyboard too, on an Arabic keyboard", async () => {
     await openSheet();
     fireEvent.focus(cell(S101, H1));
@@ -173,6 +197,33 @@ describe("BGR48 the order, and «الناقص فقط»", () => {
     expect(names()).toEqual([S101, S102]);
     fireEvent.click(button("تجاهل غير المحفوظ"));
     expect(names()).toEqual([S101]);
+  });
+  it("«الناقص فقط» keeps the row being typed in when its cell is emptied, and a student whose save was refused", async () => {
+    await save("s102", 1, [grade("history.ext1", 90), grade("history.ext2", 90), grade("history.alt", 90)]);
+    await openSheet();
+    fireEvent.click(screen.getByLabelText(/^الناقص فقط/));
+    expect(names()).toEqual([S101]);
+    fireEvent.click(screen.getByLabelText(/^الناقص فقط/));
+    type(cell(S102, H1), "95");
+    fireEvent.click(screen.getByLabelText(/^الناقص فقط/));
+    type(cell(S102, H1), "90");                                                                  // what is stored: nothing unsaved
+    expect(names()).toEqual([S101, S102]);
+    type(cell(S102, H1), "95");
+    await save("s102", 2, [grade("history.ext2", 91)]);                                          // moved elsewhere
+    type(cell(S101, H1), "70");
+    fireEvent.click(button("حفظ العلامات (2)"));
+    expect(await screen.findByText(/لم يُحفظ: تغيّر سجله/)).toBeTruthy();
+    type(cell(S102, H1), "90"); fireEvent.click(screen.getByLabelText(/^الناقص فقط/)); fireEvent.click(screen.getByLabelText(/^الناقص فقط/));
+    expect(screen.queryAllByRole("rowheader").some(th => (th.textContent || "").includes(S102))).toBe(true);
+  });
+  it("a status word typed over a stored magen says the magen goes", async () => {
+    await save("s101", 1, [{ kind: "grade.set", questionnaire: "cs.ext5", status: "graded", exam: 70, magen: 85, sessionId: null }]);
+    await openSheet();
+    const input = cell(S101, "מדעי המחשב 5 יח\"ל (הערכה חיצונית)"), td = input.closest("td") as HTMLElement;
+    expect(td.textContent).toBe("مجين 85");
+    paste(input, "غائب\n");
+    expect(td.textContent).toBe("يُمحى المجين 85");
+    expect(screen.getByRole("region", { name: "نتيجة اللصق" }).textContent).toContain("تمحو المجين المحفوظ");
   });
   it("the finals' view keeps an order, and has nothing of the entry", async () => {
     await openSheet();

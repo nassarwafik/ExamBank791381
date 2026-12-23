@@ -5,12 +5,12 @@
 // A paste is read by POSITION (row under row, column beside column, from the cell it is pasted in) or, when its first column is the
 // students' NAMES, by name. A grade in the wrong student's row looks like any other grade, so a paste that does not fit is not applied
 // in part: one value that is not a grade, one that falls outside the subject's cells — nothing is pasted, and the screen says why.
-// By name, a student who cannot be found (or does not learn the subject) is left out alone and listed. An empty pasted cell changes
-// nothing, and nothing here writes a zero.
+// By name, a student who cannot be found (or does not learn the subject) is left out alone and listed; a row of headings is read, and
+// one that is not the column under it stops the paste. An empty pasted cell changes nothing, and nothing here writes a zero.
 import type { CompiledRules, StudentGrades } from "../bagrut/engine";
 import type { BagrutStudent } from "./bagrutApi";
 import { questionnaireName, subjectName } from "./bagrutText";
-import { SECTION_ORDER, draftKey, entryCell, entryTakes, foldName, parseCell, sheetColumns, subjectCell, type Drafts, type EntryColumn } from "./bagrutView";
+import { SECTION_ORDER, draftKey, entryCell, entryTakes, foldName, parseCell, sheetColumns, studentDraft, subjectCell, type Drafts, type EntryColumn } from "./bagrutView";
 
 // ── The clipboard ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 export const PASTE_MAX_CHARS = 200_000;
@@ -51,6 +51,10 @@ export type PasteTarget = {
   students: readonly BagrutStudent[];
   /** Whether the student's cells of this subject are open on this screen. */
   open: (s: BagrutStudent) => boolean;
+  /** The short head of each of the subject's columns, as the screen writes it: a heading a copied block may carry. */
+  heads: readonly string[];
+  /** Whether a filter hides students who are otherwise in the table: rows then cannot be followed one under another. */
+  filtered: boolean;
 };
 export type PasteResult = {
   /** The table's drafts with the pasted cells, or null: nothing was pasted (`problems` says why). */
@@ -63,14 +67,16 @@ export type PasteResult = {
   /** Cells that stand in place of a stored grade or status. */
   replaced: number;
   unchanged: number;
-  /** What the teacher checks at a glance: the questionnaires in order, the first student and the last. */
-  columns: string[]; first: string; last: string;
+  /** Stored or typed magens that a pasted status word will erase. */
+  magens: string[];
+  /** What the teacher checks at a glance: the first student and the last, and what went under each questionnaire for the first. */
+  first: string; last: string; sample: { name: string; value: string }[];
 };
 
 export function applyPaste(c: CompiledRules, text: string, at: PasteTarget, drafts: Drafts): PasteResult {
   const block = text.length > PASTE_MAX_CHARS ? [] : parseBlock(text);
   const byName = hasNames(block);
-  const out: PasteResult = { drafts: null, problems: [], skipped: [], byName, cells: 0, students: 0, replaced: 0, unchanged: 0, columns: [], first: "", last: "" };
+  const out: PasteResult = { drafts: null, problems: [], skipped: [], byName, cells: 0, students: 0, replaced: 0, unchanged: 0, magens: [], first: "", last: "", sample: [] };
   if (text.length > PASTE_MAX_CHARS) { out.problems.push("المنسوخ أكبر من جدول صف واحد"); return out; }
   if (!block.length) { out.problems.push("لا قيمة في المنسوخ"); return out; }
 
@@ -79,16 +85,34 @@ export function applyPaste(c: CompiledRules, text: string, at: PasteTarget, draf
   const values = byName ? block.map(r => r.slice(1)) : block;
   const width = values[0].length;
   if (at.column + width > columns.length) {
-    out.problems.push("في المنسوخ " + width + (width === 1 ? " عمود" : " أعمدة") + "، ومن هذه الخانة إلى آخر خانات «" + subjectName(c, at.subjectId) + "» " + (columns.length - at.column) + ". الصق خانات موضوع واحد في كل مرة، بلا عمود النهائي");
+    out.problems.push("أعمدة المنسوخ: " + width + "، والخانات من هنا إلى آخر «" + subjectName(c, at.subjectId) + "»: " + (columns.length - at.column) + ". الصق خانات موضوع واحد في كل مرة، بلا عمود النهائي");
     return out;
+  }
+  // A list's own numbers (1, 2, 3 …) beside the grades would pass for grades.
+  for (let j = 0; j < width && width > 1; j++) {
+    const run = values.map(r => r[j]).filter(x => parseCell(x).kind === "grade");
+    if (run.length > 1 && run.every((x, i) => parseCell(x).kind === "grade" && Number((parseCell(x) as { value: number }).value) === i + 1)) out.problems.push("العمود " + (j + 1 + (byName ? 1 : 0)) + ": أرقام متسلسلة (1، 2…) لا علامات");
   }
 
   // Which student each row is.
   const rowOf: (BagrutStudent | null)[] = [];
+  let headed = false;
   if (byName) {
     const times = new Map<string, number>();
     for (const r of block) if (r[0]) times.set(foldName(r[0]), (times.get(foldName(r[0])) || 0) + 1);
     for (const [i, r] of block.entries()) {
+      // A row that is no student's and holds words is the headings: each must be the column it stands over.
+      if (!at.students.some(s => foldName(s.displayName) === foldName(r[0])) && values[i].some(x => x && parseCell(x).kind === "invalid")) {
+        for (const [j, x] of values[i].entries()) {
+          const col = columns[at.column + j], q = col.kind === "questionnaire" ? c.questionnaire.get(col.key) : null;
+          const known = q ? [name(col), at.heads[at.column + j], q.key, ...q.codes] : [];
+          const over = values.some((v, k) => k !== i && v[j]);
+          if (x ? !known.some(k => foldName(k) === foldName(x)) : over && width > 1) out.problems.push("السطر " + (i + 1) + ": عنوان العمود «" + (x.slice(0, 40) || "فارغ") + "» لا يطابق «" + name(col) + "»");
+        }
+        headed = true;
+        rowOf.push(null);
+        continue;
+      }
       const same = r[0] ? at.students.filter(s => foldName(s.displayName) === foldName(r[0])) : [];
       const why = !r[0] ? (values[i].some(Boolean) ? "السطر " + (i + 1) + ": علامات بلا اسم" : "")
         : !same.length ? "«" + r[0] + "»: لا يوجد طالب بهذا الاسم في هذا الصف"
@@ -99,16 +123,21 @@ export function applyPaste(c: CompiledRules, text: string, at: PasteTarget, draf
       rowOf.push(why || !same.length ? null : same[0]);
     }
   } else {
+    if (at.filtered && block.length > 1) { out.problems.push("الجدول لا يعرض كل الطلاب («الناقص فقط»)، فلا يُعرف لمن كل سطر. أطفئه، أو انسخ عمود الأسماء مع العلامات"); return out; }
     const start = at.rows.findIndex(s => s.userId === at.studentId);
     for (const [i, r] of block.entries()) {
       const s = start < 0 ? undefined : at.rows[start + i];
-      if (!s && r.some(Boolean)) { out.problems.push("في المنسوخ " + block.length + " أسطر، ومن هذا الطالب إلى آخر الجدول " + (at.rows.length - Math.max(start, 0))); return out; }
+      if (!s && r.some(Boolean)) { out.problems.push("أسطر المنسوخ: " + block.length + "، والطلاب من هنا إلى آخر الجدول: " + (at.rows.length - Math.max(start, 0))); return out; }
       rowOf.push(s || null);
     }
   }
 
+  // A magen is written beside its grade: a value after a questionnaire that has one may be either, unless the headings said so.
+  const magen = !headed && columns.slice(at.column, at.column + width - 1).find(col => col.kind === "questionnaire" && col.hasMagen);
+  if (magen) out.problems.push("«" + name(magen) + "» لها مجين، فلا يُعرف هل العمود التالي مجينها أم علامة أخرى. الصق كل عمود وحده، أو انسخ عمود الأسماء وسطر العناوين معه");
+
   const next: Record<string, string> = { ...drafts };
-  const touched: string[] = [], used = new Set<number>();
+  const touched: BagrutStudent[] = [], put: { key: string; magenKey: string; s: BagrutStudent; q: string; where: string }[] = [];
   for (const [i, s] of rowOf.entries()) {
     if (!s) continue;
     for (const [j, value] of values[i].entries()) {
@@ -121,17 +150,27 @@ export function applyPaste(c: CompiledRules, text: string, at: PasteTarget, draf
       if (at.field === "magen" && !col.hasMagen) { out.problems.push(where + ": لا مجين لهذه الاستمارة"); continue; }
       if (!cell.editable) { (byName ? out.skipped : out.problems).push(where + ": فيها أكثر من محاولة؛ تُعدَّل من بطاقة الطالب"); continue; }
       const key = draftKey(s.userId, col.key, at.field), shown = at.field === "exam" ? cell.shown : cell.magenShown;
-      const put = read.kind === "grade" ? String(read.value) : value;
-      used.add(at.column + j);
-      if (!touched.includes(s.displayName)) touched.push(s.displayName);
-      if (put === shown) { delete next[key]; out.unchanged++; continue; }
-      next[key] = put; out.cells++;
+      const now = cell.attempt, counted = now !== null && (now.status === "graded" || now.status === "appeal");
+      if (!touched.includes(s)) touched.push(s);
+      if (touched.length === 1) out.sample.push({ name: name(col), value });
+      // the same MEANING as what is stored («80» over an appeal's 80, two words of one status) is nothing to save
+      const same = read.kind === "grade" ? (at.field === "exam" ? counted && now.exam === read.value : now !== null && now.magen === read.value) : read.kind === "status" && (now ? now.status : "not_taken") === read.status;
+      if (same) { delete next[key]; out.unchanged++; continue; }
+      next[key] = read.kind === "grade" ? String(read.value) : value; out.cells++;
       if (shown) out.replaced++;
+      const magenKey = draftKey(s.userId, col.key, "magen");
+      put.push({ key, magenKey, s, q: col.key, where });
+      if (at.field === "exam" && read.kind === "status" && cell.magenShown && !Object.prototype.hasOwnProperty.call(next, magenKey)) out.magens.push(where + ": مجين " + cell.magenShown);
     }
   }
-  if (out.problems.length) return { ...out, cells: 0, replaced: 0, unchanged: 0 };
+  // What the table itself would refuse to save (a magen beside «absent») is not pasted.
+  for (const x of put) {
+    const { invalid } = studentDraft(c, x.s.userId, x.s.record, next, [x.q]);
+    if (invalid.length) out.problems.push(x.where + ": مجين بجانب كلمة حالة غير مقبول");
+  }
+  if (out.problems.length) return { ...out, cells: 0, replaced: 0, unchanged: 0, magens: [], sample: [] };
   if (!out.cells && !out.unchanged) return { ...out, problems: ["لا علامة لطالب من هذا الصف في المنسوخ"] };
-  return { ...out, drafts: next, students: touched.length, columns: [...used].sort((a, b) => a - b).map(j => name(columns[j])), first: touched[0], last: touched[touched.length - 1] };
+  return { ...out, drafts: next, students: touched.length, first: touched[0].displayName, last: touched[touched.length - 1].displayName };
 }
 
 // ── What is missing, and the order of the students ────────────────────────────────────────────────────────────────────────────────
@@ -172,7 +211,8 @@ const STEPS_MAX = 100;
 const live = (steps: Steps, now: Drafts): Steps => (steps.at === now ? steps : NO_STEPS);
 /** `joined`: the change goes on typing in the same cell, so it is part of the step before it. */
 export function stepTo(steps: Steps, now: Drafts, next: Drafts, joined = false): Steps {
-  const s = live(steps, now);
+  const s = live(steps, now), before = s.past[s.past.length - 1];
+  if (joined && before && !changedKeys(before, next).length) return { at: next, past: s.past.slice(0, -1), future: [] };   // back to what it was
   return { at: next, past: joined && s.past.length ? s.past : [...s.past, now].slice(-STEPS_MAX), future: [] };
 }
 export function undoStep(steps: Steps, now: Drafts): Steps | null {
@@ -183,8 +223,8 @@ export function redoStep(steps: Steps, now: Drafts): Steps | null {
   const s = live(steps, now), at = s.future[0];
   return at ? { at, past: [...s.past, now], future: s.future.slice(1) } : null;
 }
-/** The first cell two states of the drafts differ in. */
-export const changedKey = (a: Drafts, b: Drafts): string | null => [...new Set([...Object.keys(a), ...Object.keys(b)])].find(k => a[k] !== b[k]) || null;
+/** The cells two states of the drafts differ in. */
+export const changedKeys = (a: Drafts, b: Drafts): string[] => [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(k => a[k] !== b[k]);
 
 // ── The arrows ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 /**

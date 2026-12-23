@@ -12,7 +12,7 @@ const student = (userId: string, displayName: string, subjects = ["history"], gr
   ({ userId, displayName, record: { rev: 0, plan: { trackId: null, subjects, schoolItemsDone: [] }, grades }, results: status ? { certificate: { status, reasons: [] }, subjects: {} } : null }) as unknown as BagrutStudent;
 const A = student("a", "أحمد تجريبي"), B = student("b", "بدر تجريبي", ["cs5"]), D = student("d", "دينا تجريبي");
 const CLASS = [A, B, D];
-const at = (over: Partial<PasteTarget> = {}): PasteTarget => ({ subjectId: "history", rows: CLASS, studentId: "a", column: 0, field: "exam", students: CLASS, open: s => s.record.plan.subjects.includes("history"), ...over });
+const at = (over: Partial<PasteTarget> = {}): PasteTarget => ({ subjectId: "history", rows: CLASS, studentId: "a", column: 0, field: "exam", students: CLASS, open: s => s.record.plan.subjects.includes("history"), heads: ["خارجي 1", "خارجي 2", "بديل"], filtered: false, ...over });
 const k = (id: string, q: string, f = "exam") => id + "|" + q + "|" + f;
 
 describe("BGR48 the clipboard", () => {
@@ -36,7 +36,7 @@ describe("BGR48 a paste by position", () => {
   it("fills the unsaved cells row under row; an empty cell changes nothing; a student without the subject keeps his row", () => {
     const r = applyPaste(C, "80\tغائب\n\t\n٧٠\t60\n", at(), { "x|y|exam": "1" });
     expect(r.drafts).toEqual({ "x|y|exam": "1", [k("a", "history.ext1")]: "80", [k("a", "history.ext2")]: "غائب", [k("d", "history.ext1")]: "70", [k("d", "history.ext2")]: "60" });
-    expect([r.cells, r.students, r.first, r.last, r.byName, r.columns.length]).toEqual([4, 2, A.displayName, D.displayName, false, 2]);
+    expect([r.cells, r.students, r.first, r.last, r.byName, r.sample.map(x => x.value)]).toEqual([4, 2, A.displayName, D.displayName, false, ["80", "غائب"]]);
   });
   it("starts at the cell pasted into, in the order on the screen", () => {
     const r = applyPaste(C, "55\n66", at({ rows: [D, A], studentId: "d", column: 2 }), {});
@@ -48,6 +48,7 @@ describe("BGR48 a paste by position", () => {
     ["a decimal", "82.5\n", "ليست علامة"],
     ["a value beside a student who does not learn the subject", "80\n70\n60", "لا يتعلّم هذا الموضوع"],
     ["more rows than students", "80\n\n60\n50", "أسطر"],
+    ["the list's own numbers beside the grades", "1\t80\n\t\n2\t70", "أرقام متسلسلة"],
     ["the final's column too", "80\t70\t60\t71", "بلا عمود النهائي"]
   ])("pastes NOTHING when it does not fit: %s", (_what, text, why) => {
     const r = applyPaste(C, text, at(), {});
@@ -66,14 +67,38 @@ describe("BGR48 a paste by position", () => {
     expect(applyPaste(C, "85\n", at({ rows: [two], students: [two] }), {})).toMatchObject({ drafts: null, problems: [expect.stringContaining("أكثر من محاولة")] });
     const cs = { subjectId: "cs5", rows: [B], students: [B], studentId: "b", open: () => true };
     expect(applyPaste(C, "85\n", at({ ...cs, column: 2, field: "magen" }), {}).drafts).toEqual({ [k("b", "cs.ext5", "magen")]: "85" });
-    expect(applyPaste(C, "غائب\n", at({ ...cs, column: 2, field: "magen" }), {}).drafts).toBeNull();
+    expect(applyPaste(C, "غائب\n", at({ ...cs, column: 2, field: "magen" }), {})).toMatchObject({ drafts: null, problems: [expect.stringContaining("ليست علامة 0–100")] });
     expect(applyPaste(C, "85\n", at({ field: "magen" }), {}).problems.join()).toContain("لا مجين");
+  });
+  it("a magen beside its grade is not taken for the next questionnaire's grade: column by column, or with the headings", () => {
+    // synthetic: history with a magen on its first questionnaire
+    const M = compileRuleSet({ ...SEED_RULE_SET, questionnaires: SEED_RULE_SET.questionnaires.map(q => (q.key === "history.ext1" ? { ...q, magen: SEED_RULE_SET.questionnaires.find(x => x.key === "cs.ext5")!.magen } : q)) });
+    expect(applyPaste(M, "80\t95", at(), {})).toMatchObject({ drafts: null, problems: [expect.stringContaining("لها مجين")] });
+    expect(applyPaste(M, "أحمد تجريبي\t80\t95", at(), {}).drafts).toBeNull();
+    expect(applyPaste(M, "80\t95", at({ column: 1 }), {}).cells).toBe(2);
+    expect(applyPaste(M, "الاسم\tخارجي 1\tخارجي 2\nأحمد تجريبي\t80\t95", at(), {}).cells).toBe(2);
+  });
+  it("a status word over a stored magen says the magen goes; a magen beside a stored «غائب» is not pasted", () => {
+    const s = (status: string, magen: number | null) => student("b", "بدر تجريبي", ["cs5"], { "cs.ext5": [{ attemptId: "a", status, exam: null, magen }] });
+    const cs = (x: BagrutStudent) => at({ subjectId: "cs5", rows: [x], students: [x], studentId: "b", column: 2, open: () => true });
+    expect(applyPaste(C, "غائب\n", cs(s("not_taken", 85)), {})).toMatchObject({ cells: 1, magens: [expect.stringContaining("مجين 85")] });
+    expect(applyPaste(C, "70\n", cs(s("not_taken", 85)), {}).magens).toEqual([]);
+    expect(applyPaste(C, "85\n", { ...cs(s("absent", null)), field: "magen" }, {})).toMatchObject({ drafts: null, problems: [expect.stringContaining("بجانب كلمة حالة")] });
+  });
+  it("the same meaning as what is stored is nothing to save: an appeal's grade, another word of the status", () => {
+    const s = student("a", "أحمد تجريبي", ["history"], { "history.ext1": [{ attemptId: "a", status: "appeal", exam: 80 }], "history.ext2": [{ attemptId: "a", status: "blocked", exam: null }] });
+    for (const word of ["חסם", "محجوب"]) expect(applyPaste(C, "80\t" + word, at({ rows: [s], students: [s] }), {})).toMatchObject({ drafts: {}, cells: 0, unchanged: 2, replaced: 0 });
+  });
+  it("while a filter hides students, rows are not followed one under another; one value and names are", () => {
+    expect(applyPaste(C, "80\n\n70", at({ filtered: true }), {}).problems.join()).toContain("الناقص فقط");
+    expect(applyPaste(C, "80\n", at({ filtered: true }), {}).cells).toBe(1);
+    expect(applyPaste(C, "أحمد تجريبي\t80\nدينا تجريبي\t70", at({ filtered: true }), {}).cells).toBe(2);
   });
   it("a final of a lower level is computed, never pasted over", () => {
     const X = compileRuleSet({ ...SEED_RULE_SET, subjects: [...SEED_RULE_SET.subjects, { subjectId: "csb", labels: { he: "בנוי" }, units: 5, components: [{ fromSubject: "cs", weightPermille: 600 }, { questionnaire: "cs.ext5", weightPermille: 400 }] }] });
     const t = at({ subjectId: "csb", open: () => true });
     expect(applyPaste(X, "80\t70\t76\t60", t, {}).problems.join()).toContain("يُحسب ولا يُكتب");
-    expect(Object.keys(applyPaste(X, "80\t70\t\t60", t, {}).drafts || {})).toEqual([k("a", "cs.ext"), k("a", "cs.alt"), k("a", "cs.ext5")]);
+    expect(Object.keys(applyPaste(X, "\tcs.ext\tcs.alt\t\tcs.ext5\nأحمد تجريبي\t80\t70\t\t60", t, {}).drafts || {})).toEqual([k("a", "cs.ext"), k("a", "cs.alt"), k("a", "cs.ext5")]);
   });
   it("nothing or too much in the clipboard says so", () => {
     expect(applyPaste(C, "\n\n", at(), {}).problems).toEqual(["لا قيمة في المنسوخ"]);
@@ -83,11 +108,19 @@ describe("BGR48 a paste by position", () => {
 
 describe("BGR48 a paste by the students' names", () => {
   it("each grade goes to its student whatever the order; who is not found is left out alone and listed", () => {
-    const text = "الاسم\tخارجي\nدينا تجريبي\t90\nاحمد تجريبي\t80\nغريب\t70\nبدر تجريبي\t60\n";
+    const text = "الاسم\tخارجي 1\nدينا تجريبي\t90\nاحمد تجريبي\t80\nغريب\t70\nبدر تجريبي\t60\n";
     const r = applyPaste(C, text, at({ rows: [A], studentId: "a" }), {});               // «دينا» is not on the screen (a filter): still hers
     expect(r.drafts).toEqual({ [k("a", "history.ext1")]: "80", [k("d", "history.ext1")]: "90" });
     expect(r.byName).toBe(true);
-    expect(r.skipped).toEqual([expect.stringContaining("الاسم"), expect.stringContaining("غريب"), expect.stringContaining("لا يتعلّم")]);
+    expect(r.skipped).toEqual([expect.stringContaining("غريب"), expect.stringContaining("لا يتعلّم")]);
+  });
+  it("headings are read: by name, number or short word; one that is not its column, or is missing over values, stops the paste", () => {
+    const go = (heads: string) => applyPaste(C, heads + "\nأحمد تجريبي\t90\t50", at({ column: 1 }), {});
+    const alt = C.rules.questionnaires.find(q => q.key === "history.alt")!;
+    for (const h of ["الاسم\tخارجي 2\tبديل", "\tخارجي 2\t" + alt.codes[0], "الاسم\thistory.ext2\t" + alt.labels.he]) expect(go(h).cells).toBe(2);
+    expect(go("الاسم\tبديل\tخارجي 2").problems).toHaveLength(2);
+    expect(go("الاسم\tخارجي 2\t").problems.join()).toContain("فارغ");
+    expect(go("الاسم\tالمجموع\tبديل").drafts).toBeNull();
   });
   it("a name of two students, or a name written twice, gets nothing", () => {
     const twin = student("a2", "أحمد تجريبي");
@@ -135,6 +168,8 @@ describe("BGR48 undo", () => {
     expect(redoStep(s, d3)).toBeNull();
     const other = { c: "1" };
     expect(redoStep(stepTo(undoStep(s, d3)!, d2, other), other)).toBeNull();
+    const back = {};                                                                        // typed, then typed back: no step
+    expect(undoStep(stepTo(stepTo(NO_STEPS, d0, d1), d1, back, true), back)).toBeNull();
   });
   it("drafts the steps do not lead to (cells saved meanwhile) have nothing to undo", () => {
     const d1 = { a: "8" }, s = stepTo(NO_STEPS, {}, d1);

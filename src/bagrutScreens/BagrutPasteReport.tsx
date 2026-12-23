@@ -13,14 +13,15 @@ export default function BagrutPasteReport({ result, onHide }: { result: PasteRes
       ) : (
         <div role="status">
           <p>
-            {result.cells ? "لُصقت " + result.cells + " خانة لـ" + result.students + (result.students === 1 ? " طالب" : " طلاب") + "، غير محفوظة بعد: راجعها ثم اضغط «حفظ العلامات»." : "كل ما لُصق يطابق المحفوظ."}
-            {result.replaced > 0 && <strong> {result.replaced} منها تحلّ محلّ علامة محفوظة.</strong>}
-            {result.cells > 0 && result.unchanged > 0 && " " + result.unchanged + " خانة تطابق المحفوظ."}
+            {result.cells ? <>لُصق في الجدول ولم يُحفظ بعد: الخانات {result.cells}، الطلاب {result.students}. راجعها ثم اضغط «حفظ العلامات».</> : "كل ما لُصق يطابق المحفوظ."}
+            {result.replaced > 0 && <strong> خانات تحلّ محلّ محفوظ: {result.replaced}.</strong>}
+            {result.cells > 0 && result.unchanged > 0 && " خانات تطابق المحفوظ: " + result.unchanged + "."}
           </p>
-          <p>{result.byName ? "بحسب أسماء الطلاب" : "بحسب ترتيب الجدول"}: من <bdi>{result.first}</bdi> إلى <bdi>{result.last}</bdi>. الأعمدة: {result.columns.map((n, i) => <span key={i}>{i > 0 && "، "}<bdi>{n}</bdi></span>)}.</p>
+          <p>{result.byName ? "بحسب أسماء الطلاب" : "بحسب ترتيب الجدول"}: من <bdi>{result.first}</bdi> إلى <bdi>{result.last}</bdi>. للطالب <bdi>{result.first}</bdi>: {result.sample.map((x, i) => <span key={i}>{i > 0 && "، "}<bdi>{x.name}</bdi> = <bdi>{x.value}</bdi></span>)}.</p>
+          {result.magens.length > 0 && <><p className="eb-bg-warning">كلمة الحالة تمحو المجين المحفوظ عند الحفظ:</p><List items={result.magens} /></>}
         </div>
       )}
-      {result.skipped.length > 0 && <details open><summary>{result.drafts ? "لم يُلصق" : "ولم يُعرف مكانه"} ({result.skipped.length})</summary><List items={result.skipped} /></details>}
+      {result.skipped.length > 0 && <details open><summary>لم يُلصق ({result.skipped.length})</summary><List items={result.skipped} /></details>}
       <button type="button" className="eb-button" onClick={onHide}>إخفاء</button>
     </div>
   );
