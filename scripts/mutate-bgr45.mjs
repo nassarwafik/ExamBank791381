@@ -42,7 +42,7 @@ export const MUTANTS = [
   one(25, "the browser's Back drops what is shown once", PAGE, "if (!secretsShown.current) { go(); return; }", "go(); return;"),
   one(26, "a changed class form keeps its key", BUILD, "if (classKey.current.form !== form) classKey", "if (!classKey.current.key) classKey"),
   one(27, "a number written in two classes is created in both", LAYER, "(classesOf.get(r.identityNumber)?.size || 0) > 1", "false"),
-  one(28, "a link for a teacher who leads a layer", ROUTE, "!canReinvite(account) || (await listCohorts(container)).some(leads)", "!canReinvite(account)"),
+  one(28, "a link for a teacher who leads a layer", ROUTE, "has(c.coordinators) || has(principalsOf(c)) || (c.cohortId", "(c.cohortId"),
   one(29, "an import that cannot ask loses the passwords it made", STUDENTS, "stopped = await proceed().then(go => !go, e => { obs?.logError?.(\"student.import.stopped\", e); return true; });", "stopped = !(await proceed());"),
   one(30, "an unrecorded look-up withholds the students it created", ROUTE, "    if (told === answer || !answer.jsonBody.imported) return told;", "    return told;"),
   one(31, "a cancel refused at its last step leaves the class archived", ROUTE, "          if (archivedNow) await restore()", "          if (false) await restore()"),
