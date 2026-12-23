@@ -33,7 +33,7 @@ const VolunteerPage = lazy(lazyWithRetry(() => import("./volunteerScreens/Volunt
 const StructuredExamBuilder = lazy(lazyWithRetry(() => import("./StructuredExamBuilder"), "structured-exam-builder"));
 const SmartStructuredExamImportWizard = lazy(lazyWithRetry(() => import("./SmartStructuredExamImportWizard"), "smart-structured-import"));
 import { withTrackingCode } from "./lib/requestTrace";
-import { isStructuredExam } from "./examTypes";
+import { isStructuredExam } from "./examShape";   // P2 — not ./examTypes: that module carries the question type catalog
 import type { StructuredExam, BuilderImageAsset } from "./examTypes";
 import { useAutoRefresh } from "./ui/useAutoRefresh";
 import { SAVE_LABELS } from "./teacher/saveLabels";
@@ -71,7 +71,23 @@ import { createEmptyImportSession } from "./importSession";
 import type { ImportSessionState } from "./ImportQuestionsPanel";
 import { IconUser, IconLock, IconWarning, IconChevronDown, IconImage, IconSparkles, IconGraduation, IconAssignments, IconProjects, IconBook, IconHeart } from "./icons";
 import BrandMark from "./ui/BrandMark";
-import TeacherAppShell from "./shell/TeacherAppShell";
+// P2 — the teacher's app shell loads as its own chunk (./shell/TeacherAppShellGate, ./shell/teacherAppShellPreload: preloaded once a
+// teacher is known, rendered directly when ready). Its stylesheets stay HERE, at the shell's former place in the import order, so
+// the stylesheet cascade is unchanged (src/startupBundle.p2.test.ts).
+import "./ui/schoolBadge.css";
+import "./ui/ui.css";
+import "./ui/kit.css";
+import "./shell.css";
+import "./shell/teacher-nav-21e.css";
+import "./shell/bottom-bar.css";
+// P2 review fix 1 — two small modules the shell brought into the initial JavaScript stay there: useFocusTrap (the Learning Reader's
+// first load, every dialog) and IconButton. As chunks of their own the Reader's first load paid for them alone (its headroom under
+// LEARNING_BUDGETS_KB.readerFirstLoad fell from 739 to 106 B); here they cost the initial graph about 600 B
+// (docs/performance-initial-bundle-p2.md).
+import "./ui/useFocusTrap";
+import "./ui/IconButton";
+import TeacherAppShell from "./shell/TeacherAppShellGate";
+import { preloadTeacherAppShell, subscribeTeacherAppShellPreload, teacherAppShellPreloadSettled, withinTeacherShellWait, TEACHER_SHELL_WAIT_MS } from "./shell/teacherAppShellPreload";
 import { parseTeacherAccess, type TeacherAccessView } from "./shell/teacherAccess";
 import { useBagrutEntry } from "./bagrutScreens/bagrutEntry";
 import { useVolunteerEntry } from "./volunteerScreens/volunteerEntry";
@@ -421,6 +437,11 @@ function getStoredRole():
   }
 }
 
+// P2 review fix 1 — a stored teacher session starts loading the teacher's app shell as soon as this module runs, before React's first
+// render (the useEffect below starts it otherwise): the shell then arrives as early as it can. Code only: nothing is sent to the API
+// and nothing is rendered from the (still unverified) stored role.
+if (typeof window !== "undefined" && getStoredToken() && getStoredRole() === "teacher") void preloadTeacherAppShell();
+
 function getStoredDisplayName() {
   try {
     return sessionStorage
@@ -470,6 +491,32 @@ function App() {
   // starts in the "checking" state when a token is already stored (a fresh visitor sees the login form
   // immediately). sessionStorage remains the token store — nothing moves to localStorage.
   const [sessionChecking, setSessionChecking] = useState(() => Boolean(getStoredToken()));
+  // P2 — the teacher's app shell is its own chunk. It starts loading as soon as a teacher session is known (a stored one while the
+  // server validates it), on the sign-in screen once the browser is idle (the bytes the initial JavaScript carried before P2, now
+  // after the first paint), and at the sign-in submit, so the shell renders directly, without a loading step. Loading the shell's
+  // code is not a teacher request: nothing is sent to the API and nothing is rendered from the (still unverified) stored role.
+  // The preload's changes re-render App as a normal update (a subscription, not useSyncExternalStore, whose synchronous render would
+  // commit the home page's own Suspense fallback before its chunk can answer, then hold the page for React's reveal throttle).
+  const [, setTeacherShellPreloadTick] = useState(0);
+  useEffect(() => subscribeTeacherAppShellPreload(() => setTeacherShellPreloadTick(n => n + 1)), []);
+  useEffect(() => {
+    if (!token || sessionRole !== "teacher") return;
+    void preloadTeacherAppShell();
+    // The home page's chunk comes with it when home is the landing view (teacherView's own default): the shell and the home page then
+    // appear together, as when the shell was in the initial JavaScript. A warm-up only: a failure is ignored (TeacherHome's lazy
+    // component loads it again, with its one-shot recovery).
+    if (!isLearningLocation() && !isBagrutLocation()) import("./teacher/TeacherHome").catch(() => undefined);
+  }, [token, sessionRole]);
+  useEffect(() => {
+    if (token) return undefined;                                   // the sign-in screen only (App renders nothing else without a token)
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+    if (typeof w.requestIdleCallback === "function") {
+      const id = w.requestIdleCallback(() => { void preloadTeacherAppShell(); }, { timeout: 3000 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const t = window.setTimeout(() => { void preloadTeacherAppShell(); }, 1500);
+    return () => window.clearTimeout(t);
+  }, [token]);
 
   // PROD HOTFIX §2 — a session is "validated" ONLY once /api/platform-session has AUTHORITATIVELY returned a role
   // (a 200 with ok:true + role), or a fresh login just established one. A stored token whose validation is currently
@@ -479,6 +526,14 @@ function App() {
   // a student token → 401 → logout → the valid student session is destroyed). Until an authoritative role is
   // established we hold a controlled retry state (see the render branch) instead of entering the app on a stale role.
   const [sessionValidated, setSessionValidated] = useState(false);
+  // P2 — the session-check hold for the teacher's shell (see teacherShellPending below) lasts at most TEACHER_SHELL_WAIT_MS.
+  const [teacherShellHoldTimedOut, setTeacherShellHoldTimedOut] = useState(false);
+  const teacherShellHoldWanted = Boolean(token) && sessionValidated && sessionRole === "teacher" && !teacherAppShellPreloadSettled();
+  useEffect(() => {
+    if (!teacherShellHoldWanted || teacherShellHoldTimedOut) return undefined;
+    const timer = window.setTimeout(() => setTeacherShellHoldTimedOut(true), TEACHER_SHELL_WAIT_MS);
+    return () => window.clearTimeout(timer);
+  }, [teacherShellHoldWanted, teacherShellHoldTimedOut]);
   // Bumped by the manual "retry" action to re-run the boot validation probe below.
   const [sessionProbeNonce, setSessionProbeNonce] = useState(0);
   const [teacherAccess, setTeacherAccess] = useState<TeacherAccessView | null>(null);   // Tadris+ P3-C
@@ -1130,6 +1185,10 @@ function App() {
     setLoginFieldErrors({ userCode: false, password: false });
     setLoginBusy(true);
     setLoginError("");
+    // P2 — if the sign-in screen's idle preload has not started yet, the teacher's app shell chunk loads WHILE the sign-in request is
+    // answered (the role is not known yet; for a student it is a few KB of public code that is never rendered), so a teacher enters
+    // without waiting for one more round trip afterwards. A no-op when it is already loading or loaded.
+    const shellPreload = preloadTeacherAppShell();
 
     try {
       const response = await fetch("/api/platform-login", {
@@ -1183,6 +1242,11 @@ function App() {
         data.displayName ||
         ""
       );
+
+      // P2 — a teacher enters once the shell's chunk has loaded, so the workspace appears directly (the button keeps «جارٍ الدخول...»
+      // meanwhile) — but never waits longer than TEACHER_SHELL_WAIT_MS: a slow, hung or failed chunk goes on exactly as without the
+      // preload (the gate's lazy path, with its status line and one-shot recovery). The session is stored before this wait.
+      if (resolvedRole === "teacher") { await withinTeacherShellWait(shellPreload); setTeacherShellHoldTimedOut(true); }   // waited once: no hold after it
 
       setSessionRole(
         resolvedRole
@@ -5663,7 +5727,13 @@ function App() {
 
   // §13 — while a stored session is being validated, show a small existing-style loading state instead of
   // rendering an authenticated (teacher or student) app from stale sessionStorage metadata.
-  if (sessionChecking && loggedIn) {
+  // P2 — a validated teacher session keeps this screen while the shell's chunk is still on its way (idle until the preload effect
+  // above starts it, then loading), so the shell then renders directly: no loading step and no Suspense fallback. A failed preload
+  // does not hold it: the gate's lazy path then loads the shell with its one-shot recovery.
+  // At most TEACHER_SHELL_WAIT_MS, and only until the first attempt settles: a slow or hung chunk then goes on exactly as without the
+  // preload (the gate's lazy path), and a later attempt (after a failure) never brings this screen back over the workspace.
+  const teacherShellPending = teacherShellHoldWanted && !teacherShellHoldTimedOut;
+  if ((sessionChecking && loggedIn) || teacherShellPending) {
     return (
       <main className="auth" dir="rtl">
         <div className="auth-form-wrap">

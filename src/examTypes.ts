@@ -316,10 +316,9 @@ export type StructuredExam = {
   [key: string]: unknown;
 };
 
-// A structured exam is any exam object carrying a `sections` array. A legacy flat exam (questions[]
-// only) returns false and keeps its existing editor.
-export const isStructuredExam = (exam: unknown): exam is StructuredExam =>
-  !!exam && typeof exam === "object" && Array.isArray((exam as { sections?: unknown }).sections);
+// A structured exam is any exam object carrying a `sections` array (src/examShape.ts; re-exported here so every caller is
+// unchanged — the app shell imports it from there, without this module's catalog snapshots).
+export { isStructuredExam } from "./examShape";
 
 // Question count that works for BOTH exam shapes (used wherever the UI previously read
 // exam.questions.length — assignment source guard, source count display, etc.). Structured exams count
