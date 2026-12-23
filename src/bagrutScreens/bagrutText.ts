@@ -40,9 +40,14 @@ export const STATUS_SHORT: Record<GradeStatus, string> = { graded: "", not_taken
 
 export const ESTIMATE_LABEL: Record<ManualEstimate, string> = { eligible: "مستحق (זכאי)", chance: "له فرصة (יש סיכוי)", slim: "فرصة ضعيفة (סיכוי קלוש)" };
 
+/** A requirement of a track, by its name in the rules. */
+export function slotName(c: CompiledRules, slotId: string): string {
+  for (const t of c.rules.tracks) for (const s of t.slots) if (s.slotId === slotId) return labelOf(s.labels, slotId);
+  return slotId;
+}
 /** One reason the certificate is not «eligible», in words. */
 export function reasonText(c: CompiledRules, reason: CertificateReason): string {
-  const slot = (slotId: string) => { for (const t of c.rules.tracks) for (const s of t.slots) if (s.slotId === slotId) return labelOf(s.labels, slotId); return slotId; };
+  const slot = (slotId: string) => slotName(c, slotId);
   switch (reason.kind) {
     case "trackNotChosen": return "لم يُحدَّد مسار الطالب بعد.";
     case "trackUnknown": return "مسار الطالب غير موجود في قواعد الطبقة.";

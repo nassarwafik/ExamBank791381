@@ -353,6 +353,30 @@ for (const [width, theme] of [[1440, "light"], [390, "dark"]]) {
   });
 }
 
+// ── 9: the dashboard's numbers (BGR47) ──────────────────────────────────────────────────────────────────────────────────────────────
+console.log("9 CARMEL presses a reason and a count of the dashboard");
+for (const [width, theme] of [[1440, "light"], [390, "dark"]]) {
+  const where = "9 at " + width + " " + theme;
+  await attempt(where, async () => {
+    const { ctx, page } = await open(token[CARMEL], { width, height: width < 600 ? 844 : 900, hash: "#/bagrut/" + cohortId + "/layer/dashboard" });
+    await page.evaluate(t => document.documentElement.setAttribute("data-theme", t), theme);
+    const holds = page.getByRole("region", { name: "ما يعيق الاستحقاق" });
+    await holds.waitFor({ timeout: 20000 });
+    await page.waitForTimeout(500);   // the colours of the theme settle
+    const o = await overflow(page);
+    check(where + " overflow", o <= 0, o > 0 ? "horizontal overflow " + o + " px" : "no horizontal overflow");
+    const first = holds.getByRole("listitem").first(), said = Number(await first.locator("strong").innerText());
+    await first.getByRole("button").first().click();
+    await page.waitForTimeout(400);
+    const tiles = page.locator(".eb-bg-status-section .eb-bg-tile"), shown = await tiles.count();
+    const box = await page.getByRole("button", { name: "عرض كل الطلاب" }).evaluate(el => { const r = el.getBoundingClientRect(), top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return top === el; });
+    check(where + " reason", said > 0 && shown === said && box, "a reason of " + said + " shows " + shown + " students" + (box ? ", in view" : ", NOT in view"));
+    await axe(page, where);
+    await page.screenshot({ path: path.join(out, "9-dashboard-" + width + "-" + theme + ".png"), fullPage: true });
+    await ctx.close();
+  });
+}
+
 await browser.close();
 server.close();
 fs.writeFileSync(path.join(out, "record.json"), JSON.stringify({ ...record, api: apiLog }, null, 2));
