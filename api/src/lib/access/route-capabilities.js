@@ -154,6 +154,8 @@ const ROUTE_CAPABILITIES = Object.freeze({
   "bagrut-import.js": { GET: "bagrut.import.use", preview: "bagrut.import.use", apply: "bagrut.import.use", approve: "bagrut.import.use", cancel: "bagrut.import.use", revert: "bagrut.import.use", "revert-approve": "bagrut.import.use", "revert-cancel": "bagrut.import.use", "*": "bagrut.import.use" },
   // BGR7 — the reports: reading one, and the layer coordinator's export with identity numbers (the scope and a fresh factor decide that).
   "bagrut-reports.js": { GET: "bagrut.reports.view", export: "bagrut.reports.view", snapshot: "bagrut.reports.view", "*": "bagrut.reports.view" },
+  // BGR44 — building the layer: the coordinator's own capability. The grant itself is the owner's switch on the layer (bagrut-build.js).
+  "bagrut-build.js": { GET: "bagrut.rules.manage", "create-teacher": "bagrut.rules.manage", "create-class": "bagrut.rules.manage", "update-class": "bagrut.rules.manage", "add-student": "bagrut.rules.manage", "preview-import": "bagrut.rules.manage", "import-students": "bagrut.rules.manage", "enroll-students": "bagrut.rules.manage", "unenroll-student": "bagrut.rules.manage", "set-subject-teacher": "bagrut.rules.manage", "remove-subject-teacher": "bagrut.rules.manage", "*": "bagrut.rules.manage" },
   "bagrut-rules.js": { GET: "bagrut.grades.view", "draft-create": "bagrut.rules.manage", "draft-save": "bagrut.rules.manage", publish: "bagrut.rules.manage", activate: "bagrut.rules.manage", approve: "bagrut.rules.manage", cancel: "bagrut.rules.manage", "sessions-save": "bagrut.rules.manage", impact: "bagrut.rules.manage", "*": "bagrut.rules.manage" },
 
   // TV1–TV8 — «تطوعي+» (docs/enterprise-volunteer-tv-plan.md §5.2, §6). As for «بجروتي+», the capability is the coarse «is the tool on

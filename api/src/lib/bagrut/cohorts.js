@@ -14,6 +14,7 @@ const { ACCOUNT_ID_RE } = require("../identity/teacher-token");
 //                                                         // subjects' questionnaires only, for every student of the layer
 //     twoPersonActivation?: boolean,                      // BGR37: activating a rule set needs a SECOND coordinator's approval
 //     twoPersonImport?: boolean,                          // BGR41: applying an import batch needs a SECOND coordinator's approval
+//     coordinatorBuild?: boolean,                         // BGR44: the layer's coordinators may build it (functions/bagrut-build.js)
 //     status: "active" | "archived", createdAt, createdBy, updatedAt, archivedAt?, archivedBy? }
 //   BGR30: an ARCHIVED cohort (a layer that graduated) is read as before and written by nobody: every teacher write is refused
 //   (lib/bagrut/scope.js, `write`). Nothing is deleted. Only the owner archives and restores it (functions/owner-bagrut.js).
@@ -21,7 +22,9 @@ const { ACCOUNT_ID_RE } = require("../identity/teacher-token");
 //     CREATE-ONLY pointer: a class is the homeroom of at most ONE cohort by construction (two owners' requests cannot both win).
 //     A homeroom counts only when the cohort lists it AND its pointer names that cohort.
 //
-// ONLY THE OWNER writes these documents (functions/owner-bagrut.js: owner session, recent step-up, strict audit before the write).
+// THE OWNER writes these documents (functions/owner-bagrut.js: owner session, recent step-up, strict audit before the write). BGR44:
+// where the owner turned `coordinatorBuild` on, a coordinator of that layer adds a NEW homeroom class and sets its subject teachers
+// (functions/bagrut-build.js) — never the switch itself, the coordinators, the principals or the layer's status.
 // They are read on every request, so removing a coordinator or a homeroom takes effect on the next request. Nothing about the scope
 // lives in a session token, in a teacher account or in a class document: the class and student documents keep their exact shape.
 //
@@ -51,6 +54,7 @@ function validCohort(doc, id) {
   if (!Array.isArray(doc.homerooms) || !Array.isArray(doc.coordinators)) return false;
   if (doc.twoPersonActivation !== undefined && typeof doc.twoPersonActivation !== "boolean") return false;   // BGR37: never read as «off»
   if (doc.twoPersonImport !== undefined && typeof doc.twoPersonImport !== "boolean") return false;           // BGR41: never read as «off»
+  if (doc.coordinatorBuild !== undefined && typeof doc.coordinatorBuild !== "boolean") return false;         // BGR44: never guessed
   const classes = doc.homerooms.map(h => h && h.classId), accounts = doc.coordinators.map(c => c && c.accountId);
   if (!classes.every(isSafeId) || new Set(classes).size !== classes.length) return false;
   if (!accounts.every(isCoordinatorAccountId) || new Set(accounts).size !== accounts.length) return false;
@@ -104,6 +108,8 @@ const subjectTeachersOf = cohort => (Array.isArray(cohort.subjectTeachers) ? coh
 const twoPersonActivation = cohort => cohort.twoPersonActivation === true;
 /** BGR41: whether applying an import batch needs a second coordinator (off unless the owner turned it on). */
 const twoPersonImport = cohort => cohort.twoPersonImport === true;
+/** BGR44: whether the layer's coordinators may build it (off unless the owner turned it on). */
+const coordinatorBuild = cohort => cohort.coordinatorBuild === true;
 const subjectTeacherOf = (cohort, accountId) => (isCoordinatorAccountId(accountId) && subjectTeachersOf(cohort).find(c => c.accountId === accountId)) || null;
 
 function mutateCohort(container, id, mutate) {
@@ -115,5 +121,5 @@ function mutateCohort(container, id, mutate) {
 
 module.exports = {
   COHORT_STATUSES, BAGRUT_PREFIX, COHORT_PREFIX, HOMEROOM_PREFIX, COHORT_ID_RE, MAX_HOMEROOMS, MAX_COORDINATORS, MAX_PRINCIPALS, MAX_SUBJECT_TEACHERS, MAX_TEACHER_SUBJECTS, validSubjectIds, isCohortId, isCoordinatorAccountId, cohortDocName,
-  homeroomPointerName, newCohortId, normalizeCohortLabel, validGraduationYear, validCohort, readCohort, listCohorts, isHomeroomOf, isCoordinatorOf, isPrincipalOf, principalsOf, subjectTeachersOf, subjectTeacherOf, twoPersonActivation, twoPersonImport, mutateCohort
+  homeroomPointerName, newCohortId, normalizeCohortLabel, validGraduationYear, validCohort, readCohort, listCohorts, isHomeroomOf, isCoordinatorOf, isPrincipalOf, principalsOf, subjectTeachersOf, subjectTeacherOf, twoPersonActivation, twoPersonImport, coordinatorBuild, mutateCohort
 };

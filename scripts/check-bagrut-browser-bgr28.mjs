@@ -16,7 +16,9 @@
 //   4. a student's card is a history entry: the browser's Back closes it and stays in the module (BGR26);
 //   5. a link to a student outside her class is the server's refusal: an alert, nothing of that student on the page; the same
 //      session asking the API directly is refused too (the UI is never the protection);
-//   6. CARMEL in a NEW session: the layer opens only after the second-factor code typed in the page; then the layer dashboard.
+//   6. CARMEL in a NEW session: the layer opens only after the second-factor code typed in the page; then the layer dashboard;
+//   7. BGR44: «بناء الطبقة» is there only once the owner opened the layer for it; the coordinator creates a teacher and his class; at 1440
+//      and 390 px, light and dark, no overflow and no serious or critical axe violation.
 // Tools are measuring instruments, not project dependencies: PLAYWRIGHT_CORE_DIR and AXE_CORE_DIR each name a directory whose
 // node_modules holds playwright-core / axe-core; CHROMIUM_PATH the browser. Output: HARNESS_OUT/<LABEL>/record.json (+ screenshots).
 // Exit 1 when any check fails, 2 when a tool or the build is missing.
@@ -274,6 +276,41 @@ await attempt("6", async () => {
   await page.screenshot({ path: path.join(out, "6-layer.png"), fullPage: true });
   await ctx.close();
 });
+
+// ── 7: the coordinator builds the layer (BGR44) ─────────────────────────────────────────────────────────────────────────────
+console.log("7 CARMEL builds the layer once the owner opened it");
+await attempt("7 off", async () => {
+  const { ctx, page } = await open(token[CARMEL], { hash: "#/bagrut/" + cohortId + "/layer/dashboard" });
+  await tab(page, "لوحة الطبقة").waitFor({ timeout: 20000 });
+  check("7 off", !(await tab(page, "بناء الطبقة").isVisible().catch(() => false)), "no «بناء الطبقة» before the owner's switch");
+  await ctx.close();
+});
+must("coordinator-build", await asOwner("coordinator-build", { cohortId, on: true }));
+for (const [width, theme] of [[1440, "light"], [390, "dark"], [390, "light"]]) {
+  const where = "7 at " + width + " " + theme, first = width === 1440;
+  await attempt(where, async () => {
+    const { ctx, page } = await open(token[CARMEL], { width, height: width < 600 ? 844 : 900, hash: "#/bagrut/" + cohortId + "/layer/dashboard" });
+    await page.evaluate(t => document.documentElement.setAttribute("data-theme", t), theme);
+    await tab(page, "بناء الطبقة").click({ timeout: 20000 });
+    await page.getByRole("form", { name: "صف جديد" }).waitFor({ timeout: 15000 });
+    if (first) {
+      await page.getByLabel("اسم المعلم").fill("معلّم تجريبي جديد");
+      await page.getByLabel("اسم المستخدم (بالإنجليزية)").fill("bgr44.new");
+      await page.getByRole("form", { name: "معلم جديد" }).getByRole("button").click();
+      await page.getByRole("group", { name: "رابط الدعوة" }).waitFor({ timeout: 15000 });
+      await page.getByLabel("اسم الصف").fill("يب 03 تجريبي");
+      await page.getByRole("form", { name: "صف جديد" }).getByRole("button").click();
+      await page.getByRole("region", { name: "إدارة يب 03 تجريبي" }).waitFor({ timeout: 15000 });
+      check("7 created", mem.getJson("platform/bagrut/cohorts/" + cohortId + ".json").homerooms.length === 3, "a new teacher and his class are in the layer");
+    } else await page.getByRole("button", { name: "إدارة الصف يب 01 تجريبي" }).click();
+    await page.getByRole("form", { name: "إضافة طالب" }).waitFor({ timeout: 15000 });
+    const o = await overflow(page);
+    check(where + " overflow", o <= 0, o > 0 ? "horizontal overflow " + o + " px" : "no horizontal overflow");
+    await axe(page, where);
+    await page.screenshot({ path: path.join(out, "7-build-" + width + "-" + theme + ".png"), fullPage: true });
+    await ctx.close();
+  });
+}
 
 await browser.close();
 server.close();

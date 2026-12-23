@@ -15,7 +15,8 @@ const { createPendingGradingReader } = require("./pending-grading");
 //   - the account itself (name, identity number, password, login state, archive, delete) is managed by the OWNER and the HOME teacher
 //     only. The teacher of a shared class sees the student in that class and may REMOVE the student from it — nothing else;
 //   - each teacher sees the results of THEIR class only (the rule of D16);
-//   - an existing student is added to another teacher's class by the OWNER only (never by a teacher who knows an identity number).
+//   - an existing student is added to another teacher's class by the OWNER, or — BGR44, owner decision 2026-12-23 — by the
+//     coordinator of a «بجروتي+» layer the owner opened for it, into that layer's homerooms (never by any other teacher).
 //
 // Grading safety (AGENTS.md §10): leaving a shared class takes the student's work there out of that class's gradebook, so it is refused
 // while that work still awaits the teacher (an open attempt, a result to review) — checked before the write and AGAIN after it (an

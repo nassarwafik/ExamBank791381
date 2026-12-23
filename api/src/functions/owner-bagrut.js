@@ -8,7 +8,7 @@ const { isSafeId } = require("../lib/roster-input");
 const { isSchoolId, readSchool } = require("../lib/schools");
 const {
   MAX_HOMEROOMS, MAX_COORDINATORS, MAX_PRINCIPALS, MAX_SUBJECT_TEACHERS, validSubjectIds, isCohortId, isCoordinatorAccountId, cohortDocName, homeroomPointerName, newCohortId, normalizeCohortLabel,
-  validGraduationYear, readCohort, listCohorts, mutateCohort, principalsOf, subjectTeachersOf, twoPersonActivation, twoPersonImport
+  validGraduationYear, readCohort, listCohorts, mutateCohort, principalsOf, subjectTeachersOf, twoPersonActivation, twoPersonImport, coordinatorBuild
 } = require("../lib/bagrut/cohorts");
 const { readTeacherMfa, isEnrolled, issueEnrolment } = require("../lib/identity/teacher-mfa");
 const { readScopeRoster, ownerCohortClasses } = require("../lib/bagrut/scope");
@@ -56,6 +56,9 @@ const { buildCohortExport } = require("../lib/bagrut/export");
 //                                                         possible. Repeated → { changed: false }, nothing recorded
 //   POST two-person-import  { cohortId, on }              BGR41 — applying an IMPORT batch needs a SECOND coordinator's approval
 //                                                         (bagrut-import.js approve), with the same conditions as two-person above
+//   POST coordinator-build  { cohortId, on }              BGR44 — the layer's coordinators may build it (functions/bagrut-build.js): new
+//                                                         homeroom classes, their teachers and students, its subject teachers. Off by
+//                                                         default; turning it off is always possible
 //   POST retention          { keepYears: 1..15 | null, expectedRev }   BGR38 — how long an ARCHIVED layer is kept before the owner's card
 //                                                         shows it «due for deletion». NOTHING is deleted automatically: the owner
 //                                                         deletes a due layer himself with delete-cohort below. null (the default):
@@ -123,7 +126,7 @@ async function handler(request, deps = {}, obs = null) {
         // BGR36: the subjects of the layer's active rules (ids and names only), for choosing a subject teacher's subjects.
         const rules = await activeRules(container, cohort.cohortId, deps);
         const subjects = rules ? rules.compiled.rules.subjects.map(x => ({ subjectId: x.subjectId, label: String((x.labels && (x.labels.ar || x.labels.he)) || x.subjectId) })) : [];
-        out.push({ cohortId: cohort.cohortId, label: cohort.label, graduationYear: cohort.graduationYear, schoolId: cohort.schoolId || null, status: cohort.status, archivedAt: cohort.archivedAt || null, twoPersonActivation: twoPersonActivation(cohort), twoPersonImport: twoPersonImport(cohort),
+        out.push({ cohortId: cohort.cohortId, label: cohort.label, graduationYear: cohort.graduationYear, schoolId: cohort.schoolId || null, status: cohort.status, archivedAt: cohort.archivedAt || null, twoPersonActivation: twoPersonActivation(cohort), twoPersonImport: twoPersonImport(cohort), coordinatorBuild: coordinatorBuild(cohort),
           retentionDueAt: kept ? retention.dueAt(cohort, kept.keepYears) : null, retentionDue: kept ? retention.isDue(cohort, kept.keepYears, nowMs) : false, homerooms, coordinators, principals, subjectTeachers, subjects });
       }
       return reply(200, { ok: true, cohorts: out, unfinished: await listUnfinishedDeletions(container), retention: kept });
@@ -266,6 +269,16 @@ async function handler(request, deps = {}, obs = null) {
       return await recordOwnerChange(container, event(action + (on ? "-on" : "-off"), { details: { coordinators: cohort.coordinators.length } }), async () => {
         await mutateCohort(container, cohortId, c => ({ ...c, [field]: on, updatedAt: iso }));
         return reply(200, { ok: true, cohortId, [field]: on, changed: true });
+      }, { write });
+    }
+    if (action === "coordinator-build") {
+      if (body.on !== true && body.on !== false) return bad("BAGRUT_BUILD_INVALID", "اختر تشغيل بناء الطبقة للمركّز أو إيقافه.");
+      const on = body.on;
+      if (coordinatorBuild(cohort) === on) return reply(200, { ok: true, cohortId, coordinatorBuild: on, changed: false });   // repeated: nothing to record
+      if (cohort.status !== "active" && on) return reply(409, { ok: false, code: "BAGRUT_COHORT_ARCHIVED", error: "هذه الطبقة مؤرشفة: أعِدها إلى النشاط أولًا." });
+      return await recordOwnerChange(container, event("coordinator-build-" + (on ? "on" : "off")), async () => {
+        await mutateCohort(container, cohortId, c => ({ ...c, coordinatorBuild: on, updatedAt: iso }));
+        return reply(200, { ok: true, cohortId, coordinatorBuild: on, changed: true });
       }, { write });
     }
     // BGR30: an archived layer takes no new homeroom and no new coordinator (removing one stays possible).
