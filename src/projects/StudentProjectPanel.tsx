@@ -25,7 +25,7 @@ import ToolDockBoundary from "../studentTools/ToolDockBoundary";
 import { projectLook } from "./projectLook";
 import ProjectIcon from "./projectIcons";
 import { studentIdFromToken } from "../student/exam/answerJournal";
-import { projectDiagramDraftKey } from "../student/deviceData";
+import { PROJECT_DIAGRAMS_BUTTON, projectDiagramDraftKey } from "../student/deviceData";
 import "./student-project-cards.css";
 
 // DG1 (docs/enterprise-diagram-editor-design.md) — «محرّر المخططات» on the project page: the student draws the project book's diagrams
@@ -210,7 +210,7 @@ function OneProject({ project, contribution, onBack, token, onChanged, readOnly 
         {attach && <DiagramAttachPanel key={attach.seq} token={token} projectCode={project.projectCode} picture={attach.picture} title={attach.title}
           preferQuestionId={drawFor?.questionId} onClose={() => setAttach(null)} onAttached={onChanged} />}
         <ToolDockBoundary>
-          <Suspense fallback={<p className="eb-muted" role="status">جارٍ تحميل محرّر المخططات…</p>}><DiagramEditorTool key={draftKey ?? "no-draft"} draftKey={draftKey} labDraftKey={NETWORK_LAB_DRAFT_KEY}
+          <Suspense fallback={<p className="eb-muted" role="status">جارٍ تحميل محرّر المخططات…</p>}><DiagramEditorTool key={draftKey ?? "no-draft"} draftKey={draftKey} keepOnClose labDraftKey={NETWORK_LAB_DRAFT_KEY}
             startTemplate={drawFor ? { id: drawFor.templateId, seq: drawFor.seq } : null}
             onAttachPicture={project.examForm && !readOnly ? (picture, title) => setAttach(a => ({ picture, title, seq: (a?.seq ?? 0) + 1 })) : undefined} /></Suspense>
         </ToolDockBoundary>
@@ -246,7 +246,7 @@ function OneProject({ project, contribution, onBack, token, onChanged, readOnly 
       {project.examForm && <StudentExamFormCard summary={project.examForm} readOnly={readOnly} onOpen={() => setFormOpen(true)} />}
       <div className="eb-sp-diagrams-card">
         <p><strong>مخططات المشروع</strong>: ارسم مخططات كتابك (UML و ERD و DSD و DFD وطوبولوجيا الشبكة ومخطط التدفّق) واحفظها صورًا تدرجها فيه.</p>
-        <button type="button" className="eb-button is-small" onClick={() => setDiagramsOpen(true)} data-testid="open-diagram-editor">افتح محرّر المخططات</button>
+        <button type="button" className="eb-button is-small" onClick={() => setDiagramsOpen(true)} data-testid="open-diagram-editor">{PROJECT_DIAGRAMS_BUTTON}</button>
       </div>
       {/* UX-S4 — one control per track: several tracks are buttons that carry their own progress; one track is one bar. */}
       {project.tracks.length > 1 ? (

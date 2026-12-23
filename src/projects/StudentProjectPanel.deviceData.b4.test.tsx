@@ -3,10 +3,11 @@
 // project page and the student's own sign-out. Only APIs that existed before B4 are used, so the file also runs against the baseline
 // (fail-first). Synthetic ids only.
 import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
-import { render, cleanup, screen, fireEvent, act, waitFor } from "@testing-library/react";
+import { render, cleanup, screen, fireEvent, act, waitFor, type RenderResult } from "@testing-library/react";
 import StudentProjectPanel from "./StudentProjectPanel";
 import StudentShell from "../shell/StudentShell";
 import DiagramEditorTool from "../studentTools/DiagramEditorTool";
+import { clearCopiesAtSignOut, SIGN_OUT_DIAGRAM_TEXT, SIGN_OUT_UNSENT_AND_DIAGRAM_TEXT } from "../student/exam/sharedDevice";
 
 const tokenFor = (sub: string) => btoa(JSON.stringify({ ver: 2, role: "student", sub, sv: 1 })).replace(/=+$/, "") + ".sig";
 const TOKEN_A = tokenFor("student-a"), TOKEN_B = tokenFor("student-b");
@@ -141,5 +142,90 @@ describe("B4 — the student's own sign-out and their project diagram drafts", (
     expect(onLogout).toHaveBeenCalledTimes(1);
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(Object.keys(localStorage).filter(k => /diagram/i.test(k))).toEqual([]);
+  });
+});
+
+// Review Fix 1 of B4 — R5: the question names the buttons the student sees; R1: the editor writes its draft 0.4 s after a change, so
+// a drawing made just before the sign-out (or before the editor closes) was dropped without a question.
+const projectDiagramKeys = () => Object.keys(localStorage).filter(k => k.startsWith("eb.projectDiagram.draft."));
+const drawnIn = (k: string) => /"nodes":\[\{/.test(localStorage.getItem(k) || "");
+/** The shell around the project page, as the portal renders it; the sign-out unmounts the page (the portal's onLogout). */
+async function pageWithShell(token: string) {
+  globalThis.fetch = vi.fn(async () => ({ ok: true, status: 200, json: async () => ({ ok: true, enrolled: true, className: "الصف", projects: [project("899373")] }) })) as unknown as typeof fetch;
+  sessionStorage.setItem("examBankBuilderToken", token);
+  const view: { r?: RenderResult } = {};
+  const onLogout = vi.fn(() => view.r?.unmount());
+  view.r = render(<StudentShell studentName="طالب تجريبي" sessionToken={token} onLogout={onLogout}><StudentProjectPanel token={token} contributions={[]} /></StudentShell>);
+  fireEvent.click(await screen.findByTestId("open-diagram-editor"));
+  await screen.findByTestId("diagram-editor", {}, { timeout: 4000 });
+  await tick(600);                                                            // the editor's own first write is done
+  return onLogout;
+}
+
+describe("B4 Review Fix 1 — the sign-out's words and a drawing made a moment before", () => {
+  it("R5: the question names the project page's button and the editor's «المزيد» → save-to-file button, as the student sees them", async () => {
+    globalThis.fetch = vi.fn(async () => ({ ok: true, status: 200, json: async () => ({ ok: true, enrolled: true, className: "الصف", projects: [project("899373")] }) })) as unknown as typeof fetch;
+    render(<StudentProjectPanel token={TOKEN_A} contributions={[]} />);
+    const open = (await screen.findByTestId("open-diagram-editor")).textContent!.trim();
+    fireEvent.click(screen.getByTestId("open-diagram-editor"));
+    await screen.findByTestId("diagram-editor", {}, { timeout: 4000 });
+    const save = screen.getByTestId("diagram-save-file");
+    const more = save.closest("details")!.querySelector("summary")!.textContent!.trim();
+    for (const text of [SIGN_OUT_DIAGRAM_TEXT, SIGN_OUT_UNSENT_AND_DIAGRAM_TEXT]) {
+      expect(text).toContain("«" + open + "»");
+      expect(text).toContain("«" + more + "»");
+      expect(text).toContain("«" + save.textContent!.trim() + "»");
+    }
+    expect(SIGN_OUT_DIAGRAM_TEXT).not.toContain("«مخططات المشروع»");             // the editor's heading, not a button
+  });
+
+  it("R1: a first component drawn just before the sign-out is asked about; «البقاء» keeps it; «الخروج وحذفها» leaves nothing, then or later", async () => {
+    const onLogout = await pageWithShell(TOKEN_A);
+    fireEvent.click(screen.getByTestId("diagram-add-actor"));                   // within the editor's 0.4 s: not yet written
+    fireEvent.click(logoutButton());
+    expect(await screen.findByText(/مسودة مخطط مشروع لك/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "البقاء" }));
+    await waitFor(() => expect(screen.queryByText(/مسودة مخطط مشروع لك/)).toBeNull());
+    expect(onLogout).not.toHaveBeenCalled();
+    expect(projectDiagramKeys().filter(drawnIn)).toHaveLength(1);              // written, and kept
+    fireEvent.click(screen.getByTestId("diagram-add-actor"));                   // another one, again within 0.4 s
+    fireEvent.click(logoutButton());
+    fireEvent.click(await screen.findByRole("button", { name: "الخروج وحذفها" }));
+    await waitFor(() => expect(onLogout).toHaveBeenCalledTimes(1));
+    expect(projectDiagramKeys()).toEqual([]);
+    await tick(1000);                                                           // nothing of A's lands after the clean-up
+    expect(projectDiagramKeys()).toEqual([]);
+  });
+
+  it("R1: a change still unwritten when the sign-out cleans up is dropped — never written after it, even as the page closes", async () => {
+    await openEditor(TOKEN_A);
+    await tick(600);
+    fireEvent.click(screen.getByTestId("diagram-add-actor"));
+    clearCopiesAtSignOut(TOKEN_A);
+    cleanup();                                                                  // the portal closes the page
+    await tick(1000);
+    expect(projectDiagramKeys()).toEqual([]);
+  });
+
+  it("R1: closing the editor within 0.4 s of a change keeps the change", async () => {
+    await openEditor(TOKEN_A);
+    await tick(600);
+    fireEvent.click(screen.getByTestId("diagram-add-actor"));
+    fireEvent.click(screen.getByRole("button", { name: /العودة إلى المشروع/ }));
+    await waitFor(() => expect(screen.queryByTestId("diagram-editor")).toBeNull());
+    fireEvent.click(await screen.findByTestId("open-diagram-editor"));
+    await screen.findByTestId("diagram-editor", {}, { timeout: 4000 });
+    await tick();
+    expect(nodes()).toBe(1);
+  });
+
+  it("PIN: a book's tool bar draft (CE5) is unchanged — a change closed within 0.4 s is not written, as before B4", async () => {
+    const r = render(<DiagramEditorTool draftKey={BOOK_DRAFT} />);
+    await tick(600);
+    const before = localStorage.getItem(BOOK_DRAFT);
+    fireEvent.click(screen.getByTestId("diagram-add-actor"));
+    r.unmount();
+    await tick(600);
+    expect(localStorage.getItem(BOOK_DRAFT)).toBe(before);
   });
 });

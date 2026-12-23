@@ -23,8 +23,9 @@ const digest = (text: string): string => {
 // Every id is written with its length, so two different pairs of ids can never give the same text to digest.
 const part = (id: string) => id.length + ":" + id;
 
-/** The opaque owner of ONE learner's device data ("" without an id: nothing is kept then). Never the id itself. */
-export const deviceDataOwner = (learnerId: string): string => (learnerId ? digest("tadris-device-data-owner|v1|" + part(learnerId)) : "");
+/** The opaque owner of ONE learner's device data ("" without an id, or a blank one: nothing is kept then). Never the id itself. */
+export const deviceDataOwner = (learnerId: string): string =>
+  (String(learnerId || "").trim() ? digest("tadris-device-data-owner|v1|" + part(learnerId)) : "");
 const itemName = (owner: string, kind: string, ids: string[]) => digest("tadris-device-data|v1|" + kind + "|" + part(owner) + "|" + ids.map(part).join("|"));
 
 export const PROJECT_DIAGRAM_DRAFT_PREFIX = "eb.projectDiagram.draft.v1:";
@@ -38,6 +39,8 @@ export const READER_POSITION_PREFIX = "examBankReaderPosition:v2:";
 export const LEGACY_SOLVED_MARK_PREFIX = "eb.learning.solved.v1.";
 export const LEGACY_VISITED_PREFIX = "eb.learning.visited.v1:";
 export const LEGACY_READER_POSITION_PREFIX = "examBankReaderPosition:v1:";
+/** The project page's button that opens the project's diagram editor; the sign-out's question names it (sharedDevice.ts). */
+export const PROJECT_DIAGRAMS_BUTTON = "افتح محرّر المخططات";
 /** The diagram draft of the books' tool bar (per device, CE5 §6-2). Before B4 the project page used it too; B4 never reads it there. */
 export const BOOK_DIAGRAM_DRAFT_KEY = "eb.diagramEditor.draft.v1";
 

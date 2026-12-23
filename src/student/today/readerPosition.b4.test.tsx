@@ -76,4 +76,15 @@ describe("B4 — the reader position on a shared device", () => {
     expect(loadReaderPosition("student-a")).toBeNull();
     expect(Object.keys(localStorage).filter(k => k.startsWith("examBankReaderPosition"))).toHaveLength(1);
   });
+
+  it("R4: no student id (empty or blank): nothing read, written or removed — not even under the empty name", () => {
+    localStorage.setItem("", JSON.stringify({ ...where("791381-m01-l01-p01"), at: AT }));
+    const before = JSON.stringify(Object.entries(localStorage));
+    for (const id of ["", "  "]) {
+      saveReaderPosition(id, where("791381-m02-l00-p01"), AT);
+      expect(loadReaderPosition(id)).toBeNull();
+      clearReaderPosition(id);
+    }
+    expect(JSON.stringify(Object.entries(localStorage))).toBe(before);
+  });
 });

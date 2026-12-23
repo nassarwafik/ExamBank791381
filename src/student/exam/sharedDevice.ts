@@ -7,7 +7,8 @@
 // entries written before B4 out of the names that held a student id.
 import { studentIdFromToken, unsentJournalCount, clearJournalsAtSignOut } from "./answerJournal";
 import { pruneDeviceCopies } from "./strictExitMarker";
-import { clearStudentDeviceData, tidyLegacyDeviceData, unsavedProjectDiagramCount } from "../deviceData";
+import { clearStudentDeviceData, PROJECT_DIAGRAM_DRAFT_PREFIX, PROJECT_DIAGRAMS_BUTTON, tidyLegacyDeviceData, unsavedProjectDiagramCount } from "../deviceData";
+import { dropPendingDrafts, flushPendingDrafts } from "../../studentTools/pendingDrafts";
 
 // The student of the signed-in session: the portal's token, else this tab's stored session (the same token).
 const sessionStudentId = (token = ""): string => {
@@ -31,19 +32,28 @@ export function unsavedDraftsOfSession(token = ""): number { return unsavedProje
  */
 export function clearCopiesAtSignOut(token = ""): void {
   const studentId = sessionStudentId(token);
+  // B4 — an open project editor's change not yet written is dropped, never written after this clean-up (pendingDrafts.ts)
+  dropPendingDrafts(PROJECT_DIAGRAM_DRAFT_PREFIX);
   clearJournalsAtSignOut(studentId); pruneDeviceCopies();
   // B4 — the student's other data on the device leaves with them (own data only; another learner's is never touched).
   tidyLegacyDeviceData(); clearStudentDeviceData(studentId);
 }
 
 export const SIGN_OUT_UNSENT_TEXT = "على هذا الجهاز إجابات لك لم تصل إلى الخادم بعد. افتح الواجب واتصل بالإنترنت ليُرسلها. إذا خرجت الآن فستُحذف من هذا الجهاز.";
+// B4 — how to keep the drawing, by the buttons' own labels: the project page's (deviceData.ts) and the editor's «المزيد» menu
+// (DiagramEditorTool.tsx; a test ties each label to the button the student sees).
+export const DIAGRAM_MORE_MENU = "المزيد", DIAGRAM_SAVE_FILE_BUTTON = "احفظ المخطط في ملف";
+const KEEP_DIAGRAM = `اضغط «${PROJECT_DIAGRAMS_BUTTON}» في صفحة المشروع، ثم «${DIAGRAM_MORE_MENU}» ثم «${DIAGRAM_SAVE_FILE_BUTTON}»`;
 /** B4 — a project diagram draft holds a drawing (it exists on this device only). */
-export const SIGN_OUT_DIAGRAM_TEXT = "على هذا الجهاز مسودة مخطط مشروع لك. إن أردت الاحتفاظ بها فافتح «مخططات المشروع» واختر «احفظ المخطط في ملف». إذا خرجت الآن فستُحذف من هذا الجهاز.";
+export const SIGN_OUT_DIAGRAM_TEXT = `على هذا الجهاز مسودة مخطط مشروع لك. إن أردت الاحتفاظ بها ف${KEEP_DIAGRAM}. إذا خرجت الآن فستُحذف من هذا الجهاز.`;
 /** B4 — both at once. */
-export const SIGN_OUT_UNSENT_AND_DIAGRAM_TEXT = "على هذا الجهاز إجابات لك لم تصل إلى الخادم بعد، ومسودة مخطط مشروع لك. افتح الواجب واتصل بالإنترنت ليُرسل الإجابات، واحفظ المخطط في ملف إن أردت الاحتفاظ به. إذا خرجت الآن فستُحذف كلها من هذا الجهاز.";
+export const SIGN_OUT_UNSENT_AND_DIAGRAM_TEXT = "على هذا الجهاز إجابات لك لم تصل إلى الخادم بعد، ومسودة مخطط مشروع لك. افتح الواجب واتصل بالإنترنت ليُرسل الإجابات."
+  + ` وإن أردت الاحتفاظ بالمخطط ف${KEEP_DIAGRAM}. إذا خرجت الآن فستُحذف كلها من هذا الجهاز.`;
 
-/** The sign-out's question for the signed-in student ("" = nothing unsent of theirs: they sign out at once, as before). */
+/** The sign-out's question for the signed-in student ("" = nothing unsent of theirs: they sign out at once, as before). B4 — an open
+ *  project editor first writes the change it has not written yet (0.4 s after a change), so a drawing made a moment ago is asked about. */
 export function signOutQuestionOfSession(token = ""): string {
+  flushPendingDrafts(PROJECT_DIAGRAM_DRAFT_PREFIX);
   const answers = unsentCopiesOfSession(token) > 0, drafts = unsavedDraftsOfSession(token) > 0;
   return answers && drafts ? SIGN_OUT_UNSENT_AND_DIAGRAM_TEXT : answers ? SIGN_OUT_UNSENT_TEXT : drafts ? SIGN_OUT_DIAGRAM_TEXT : "";
 }

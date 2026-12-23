@@ -33,6 +33,8 @@ describe("the opaque names", () => {
     expect(OA).not.toBe(OB);
     expect(deviceDataOwner(A)).toBe(OA);
     expect(deviceDataOwner("")).toBe("");
+    for (const blank of [" ", "\t", "  \n"]) expect(deviceDataOwner(blank)).toBe("");   // R4: a blank id is no id
+    expect(projectDiagramDraftKey(" ", "p1")).toBe("");
     expect(OA).not.toBe(copyOwner(A));
   });
   it("each name is bound to its owner and to what it belongs to, with no shift between two ids; nothing without both", () => {
@@ -88,6 +90,19 @@ describe("the sign-out: the student's own data only", () => {
     expect(Object.keys(localStorage)).toHaveLength(3);
     clearStudentDeviceData(A);
     expect(Object.keys(localStorage)).toEqual(["eb.learning.visited.v1:student:" + B + ":c1"]);
+  });
+  it("R2: never another student's entries under a name from before B4 — not B's position, not an id that A's id begins", () => {
+    const A0 = A + "0";                                                        // "student-a0": A's id is the start of it
+    for (const id of [A, B, A0]) {
+      localStorage.setItem("examBankReaderPosition:v1:" + id, JSON.stringify({ courseId: "c1", pageId: "p-" + id, at: AT }));
+      localStorage.setItem("eb.learning.visited.v1:student:" + id + ":c1", JSON.stringify(["p-" + id]));
+    }
+    clearStudentDeviceData(A);
+    expect(Object.keys(localStorage).sort()).toEqual([
+      "eb.learning.visited.v1:student:" + B + ":c1", "eb.learning.visited.v1:student:" + A0 + ":c1",
+      "examBankReaderPosition:v1:" + B, "examBankReaderPosition:v1:" + A0].sort());
+    expect(loadReaderPosition(B)?.pageId).toBe("p-" + B);
+    expect(loadReaderPosition(A0)?.pageId).toBe("p-" + A0);
   });
   it("unsavedProjectDiagramCount: A's drafts that hold a drawing only (an empty or unreadable one, B's, the book's: not counted)", () => {
     seed();
@@ -180,6 +195,11 @@ describe("the housekeeping of the entries written before B4", () => {
     tidyLegacyDeviceData();
     expect(real.getItem("examBankReaderPosition:v1:" + A)).toBe(pos);
     expect(real.getItem("eb.learning.visited.v1:student:" + A + ":c1")).toBe(seen);
+    // R3: an entry already under the new name is not the moved one — the earlier entry stays until its own value reads back
+    real.setItem(visitedKey(OA, "c1"), JSON.stringify(["p-new"]));
+    tidyLegacyDeviceData();
+    expect(real.getItem("eb.learning.visited.v1:student:" + A + ":c1")).toBe(seen);
+    expect(real.getItem(visitedKey(OA, "c1"))).toBe(JSON.stringify(["p-new"]));
     expect(loadReaderPosition(A)?.pageId).toBe("pa");                         // still read for its own student
     vi.unstubAllGlobals();
   });
