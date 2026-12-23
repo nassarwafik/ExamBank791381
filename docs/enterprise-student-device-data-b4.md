@@ -330,6 +330,14 @@ restore, a timeout never a kill; unmutated: 375 tests passed; afterwards the six
 first component and signs out at once (within 0.4 s) → the question is asked and names «افتح محرّر المخططات»; after «الخروج وحذفها» and
 1.2 s, no project draft of A's is on the device and B's is there.
 
+**The owner's decisions of 2026-12-23 (added to Review Fix 1).** The «✓ حُلَّ» line of the sign-out dialog (§4) is new behaviour
+asked by the owner, so its tests are not fail-first: the question with and without marks for every case (marks alone ask nothing; B's
+marks are not A's), and through the shell and the project page the line is in the dialog when A has marks and absent when A has none.
+Mutants (on `5cb66436`, same harness; unmutated 377 tests passed; files restored by SHA-256, `git status` clean): **4 of 4 KILLED** —
+M1 the line never said, M2 marks alone make a dialog, M3 every learner's marks counted, M4 the line said without marks. Chromium (rebuilt
+from `5cb66436`): **3/3** on phone, tablet and desktop — A, who has a mark, sees the line inside the dialog (message `direction: rtl`,
+inside the viewport); in the rapid step A has no mark and the line is absent.
+
 ## 7. Owner questions and decisions
 
 The owner answered B4-Q1, B4-Q2 and B4-Q3, and R8 of the independent review, on **2026-12-23** (through the question window, relayed by
