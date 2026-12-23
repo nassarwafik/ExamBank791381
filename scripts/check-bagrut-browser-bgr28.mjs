@@ -18,7 +18,9 @@
 //      session asking the API directly is refused too (the UI is never the protection);
 //   6. CARMEL in a NEW session: the layer opens only after the second-factor code typed in the page; then the layer dashboard;
 //   7. BGR44: «بناء الطبقة» is there only once the owner opened the layer for it; the coordinator creates a teacher and his class; at 1440
-//      and 390 px, light and dark, no overflow and no serious or critical axe violation.
+//      and 390 px, light and dark, no overflow and no serious or critical axe violation;
+//   8. BGR48: a column of the real clipboard fills the grade table, Ctrl+Z / Ctrl+Y take it out and back, and the arrows reach a cell
+//      that is in view (never under the fixed head or names).
 // Tools are measuring instruments, not project dependencies: PLAYWRIGHT_CORE_DIR and AXE_CORE_DIR each name a directory whose
 // node_modules holds playwright-core / axe-core; CHROMIUM_PATH the browser. Output: HARNESS_OUT/<LABEL>/record.json (+ screenshots).
 // Exit 1 when any check fails, 2 when a tool or the build is missing.
@@ -313,6 +315,40 @@ for (const [width, theme] of [[1440, "light"], [390, "dark"], [390, "light"]]) {
     check(where + " overflow", o <= 0, o > 0 ? "horizontal overflow " + o + " px" : "no horizontal overflow");
     await axe(page, where);
     await page.screenshot({ path: path.join(out, "7-build-" + width + "-" + theme + ".png"), fullPage: true });
+    await ctx.close();
+  });
+}
+
+// ── 8: the grade table used like a sheet (BGR48) ───────────────────────────────────────────────────────────────────────────────────
+console.log("8 ALIA pastes a block of the clipboard, undoes it, moves with the arrows");
+for (const [width, theme] of [[1440, "light"], [390, "dark"]]) {
+  const where = "8 at " + width + " " + theme;
+  await attempt(where, async () => {
+    const { ctx, page } = await open(token[ALIA], { width, height: width < 600 ? 844 : 700, hash: "#/bagrut/" + cohortId + "/class/cA/table" });
+    await ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin });
+    await page.evaluate(t => document.documentElement.setAttribute("data-theme", t), theme);
+    await page.waitForTimeout(500);   // the colours of the theme settle
+    const cell = (s, n) => page.locator('input[data-cell="' + s + "|history.ext" + n + '|exam"]').first();
+    await cell("s101", 2).waitFor({ timeout: 20000 });
+    await page.evaluate(() => navigator.clipboard.writeText("71\r\n61\r\n"));
+    await cell("s101", 2).focus();
+    await page.keyboard.press("Control+V");
+    const values = async () => [await cell("s101", 2).inputValue(), await cell("s102", 2).inputValue()].join();
+    check(where + " paste", (await values()) === "71,61" && await page.getByRole("region", { name: "نتيجة اللصق" }).isVisible(), "a copied column fills two students: " + (await values()));
+    const o = await overflow(page);
+    check(where + " overflow", o <= 0, o > 0 ? "horizontal overflow " + o + " px" : "no horizontal overflow");
+    await axe(page, where);
+    await page.screenshot({ path: path.join(out, "8-paste-" + width + "-" + theme + ".png"), fullPage: true });
+    await page.keyboard.press("Control+Z");
+    check(where + " undo", (await values()) === ",", "Ctrl+Z takes the paste out");
+    await page.keyboard.press("Control+Y");
+    check(where + " redo", (await values()) === "71,61", "Ctrl+Y brings it back");
+    await cell("s101", 2).focus(); await page.keyboard.press("ArrowDown"); await page.keyboard.press("ArrowRight");
+    const at = await page.evaluate(() => {
+      const el = document.activeElement, r = el.getBoundingClientRect(), top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+      return { cell: el.dataset.cell, seen: top === el };
+    });
+    check(where + " arrows", at.cell === "s102|history.ext1|exam" && at.seen, "down, then right: " + at.cell + (at.seen ? ", in view" : ", COVERED"));
     await ctx.close();
   });
 }
