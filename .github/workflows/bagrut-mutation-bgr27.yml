@@ -11,6 +11,7 @@ on:
       - "api/src/functions/bagrut-*.js"
       - "api/src/functions/student-bagrut.js"
       - "api/src/functions/owner-bagrut.js"
+      - "api/src/functions/manage-students.js"
       - "api/src/lib/shared-finalization/bagrut/**"
       - "api/tests/bagrut-*.test.js"
       - "api/tests/student-bagrut-*.test.js"
@@ -34,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        campaign: [bgr21, bgr22, bgr23, bgr24, bgr25, bgr26, bgr29, bgr30, bgr31, bgr33, bgr34, bgr35, bgr36, bgr37, bgr38, bgr39, bgr40, bgr41, bgr42, bgr43, bgr44]
+        campaign: [bgr21, bgr22, bgr23, bgr24, bgr25, bgr26, bgr29, bgr30, bgr31, bgr33, bgr34, bgr35, bgr36, bgr37, bgr38, bgr39, bgr40, bgr41, bgr42, bgr43, bgr44, bgr45]
     name: Bagrut mutation campaign — ${{ matrix.campaign }}
     steps:
       - uses: actions/checkout@v7

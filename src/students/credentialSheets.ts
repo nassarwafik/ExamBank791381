@@ -6,11 +6,11 @@ import { buildCredentialsDownload, type CredentialBatch } from "../credentialBat
 import { csvCell } from "../reports/csv";
 import { arabicCount, STUDENTS } from "../learning/arabicCount";
 
-export function buildCredentialsCsv(batch: CredentialBatch): string {
-  const { className, students } = buildCredentialsDownload(batch);
+/** One batch, or several (BGR45: a whole layer, one batch per class): every row names its class. */
+export function buildCredentialsCsv(batches: CredentialBatch | CredentialBatch[]): string {
   const rows: unknown[][] = [
     ["الاسم", "اسم العائلة", "الصف", "رقم الهوية / الدخول", "كلمة المرور"],
-    ...students.map(s => [s.firstName, s.familyName, className, s.identityNumber, s.password])
+    ...(Array.isArray(batches) ? batches : [batches]).map(buildCredentialsDownload).flatMap(({ className, students }) => students.map(s => [s.firstName, s.familyName, className, s.identityNumber, s.password]))
   ];
   return "﻿" + rows.map(row => row.map(csvCell).join(",")).join("\r\n");
 }

@@ -52,12 +52,13 @@ const historyOf = doc => (Array.isArray(doc && doc.sharedHistory) ? doc.sharedHi
  * nothing written) or an error row. The account is not touched otherwise: no password, no session revocation, no rename.
  * → { enrolled: [student documents], already: [userIds], errors: [{ userId, code, error }], rosterSynced }
  */
-async function enrollStudents(container, classroom, userIds, { actor = "", nowMs = Date.now(), obs = null } = {}, deps = {}) {
+async function enrollStudents(container, classroom, userIds, { actor = "", nowMs = Date.now(), obs = null, proceed = null } = {}, deps = {}) {
   const mut = deps.mutateJsonWithRetry || storage.mutateJsonWithRetry;
   const classId = String(classroom.classId), at = new Date(nowMs).toISOString();
   const enrolled = [], already = [], errors = [];
   for (const userId of userIds) {
     try {
+      if (proceed && !(await proceed())) throw new EnrollmentRefusal(409, "STOPPED", "توقفت الإضافة قبل هذا الطالب.");   // BGR45
       if (!isSafeId(userId)) throw NOT_FOUND();
       let written = null;
       try {

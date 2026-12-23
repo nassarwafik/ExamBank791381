@@ -16,6 +16,7 @@ import BagrutSubjectSheet from "./BagrutSubjectSheet";
 import BagrutSummary from "./BagrutSummary";
 import type { Drafts } from "./bagrutView";
 import { clearBagrutRoute, readBagrutRoute, writeBagrutRoute, type BagrutRoute } from "./bagrutRoute";
+import { ONCE_SHOWN_LEAVE } from "./onceShown";
 import { lazyWithRetry } from "../lazyWithRetry";
 import "../ui/ui.css";
 import "../ui/kit.css";
@@ -52,7 +53,7 @@ const routeDoor = (r: BagrutRoute | null) => (r && !("module" in r) ? r.cohortId
 const routeTab = (r: BagrutRoute | null) => (r && !("module" in r) && r.tab ? r.tab : "");
 const routeStudent = (r: BagrutRoute | null) => (r && !("module" in r) && r.studentId ? r.studentId : "");
 
-export default function BagrutPage({ token }: { token: string }) {
+export default function BagrutPage({ token, onSecretsPending }: { token: string; onSecretsPending?: (pending: boolean) => void }) {
   // BGR26 (§40): where the URL says to open — read once. It names a door, a tab and a card; the server's answers decide each.
   const [initialRoute] = useState(() => readBagrutRoute());
   const [entries, setEntries] = useState<BagrutEntry[] | null>(null);
@@ -125,6 +126,10 @@ export default function BagrutPage({ token }: { token: string }) {
   }, [rules]);
   /** Reads the scope again; resolves when that reading arrived (or failed). A reading replaced by a newer one resolves with the newer. */
   const reload = useCallback(() => new Promise<void>(resolve => { waiting.current.push(resolve); setDataNonce(n => n + 1); }), []);
+  // BGR44/BGR45: passwords, a link or a code of «بناء الطبقة» are shown once — leaving them, or the request that will show them, asks first.
+  const secretsShown = useRef(false);
+  const noteSecrets = useCallback((shown: boolean) => { secretsShown.current = shown; onSecretsPending?.(shown); }, [onSecretsPending]);
+  const place = useRef<Parameters<typeof writeBagrutRoute>[0] | null>(null);
   const shownCard = useRef(cardStudent);
   const pushedCard = useRef(false);   // the card's entry is ours: closing it is the browser's Back, so no duplicate entry is left
   const openStudent = useCallback((studentId: string) => setCardStudent(studentId), []);
@@ -141,18 +146,23 @@ export default function BagrutPage({ token }: { token: string }) {
     const opened = cardStudent !== "" && cardStudent !== shownCard.current;
     shownCard.current = cardStudent;
     pushedCard.current = opened || (pushedCard.current && cardStudent !== "");
-    writeBagrutRoute({ cohortId: door.cohortId, scope: door.scope, classId: door.classId, tab: tab || undefined, studentId: cardStudent || undefined }, opened ? "push" : "replace");
+    place.current = { cohortId: door.cohortId, scope: door.scope, classId: door.classId, tab: tab || undefined, studentId: cardStudent || undefined };
+    writeBagrutRoute(place.current, opened ? "push" : "replace");
   }, [door, tab, cardStudent]);
   useEffect(() => {
-    const back = () => { const r = readBagrutRoute(); if (!r) return; shownCard.current = routeStudent(r); pushedCard.current = false; setTab(routeTab(r)); setCardStudent(routeStudent(r)); };
+    const back = () => {
+      const r = readBagrutRoute();
+      if (!r) return;
+      const go = () => { shownCard.current = routeStudent(r); pushedCard.current = false; setTab(routeTab(r)); setCardStudent(routeStudent(r)); };
+      if (!secretsShown.current) { go(); return; }
+      if (place.current) writeBagrutRoute(place.current, "push");   // BGR45: the browser already moved — the URL comes back to what is on screen
+      void confirm(ONCE_SHOWN_LEAVE).then(ok => { if (ok) go(); });
+    };
     window.addEventListener("popstate", back);
     return () => { window.removeEventListener("popstate", back); clearBagrutRoute(); };
-  }, []);
+  }, [confirm]);
 
-  // BGR44: passwords, a link or a code of «بناء الطبقة» are shown once — leaving them asks first.
-  const secretsShown = useRef(false);
-  const noteSecrets = useCallback((shown: boolean) => { secretsShown.current = shown; }, []);
-  const leaveSecrets = () => confirm({ title: "بيانات تظهر مرة واحدة", message: "في «بناء الطبقة» كلمات مرور أو رابط أو رمز لن يظهر مرة أخرى. احفظه قبل الانتقال.", confirmLabel: "حفظتها، انتقل", cancelLabel: "البقاء" });
+  const leaveSecrets = () => confirm(ONCE_SHOWN_LEAVE);
   async function selectTab(t: string) {
     if (secretsShown.current && (t === selected || !(await leaveSecrets()))) return;   // nothing shown: the tab changes at once
     setTab(t);
@@ -202,6 +212,12 @@ export default function BagrutPage({ token }: { token: string }) {
   if (!roster || !rules) return <div className="eb-bg-page">{picker}<p className="eb-muted" role="status">جارٍ التحميل...</p>{confirmDialog}</div>;
 
   const layer = door.scope === "layer";
+  // BGR45: the classes whose students take no subject yet («ما ينقص الطبقة»).
+  const withoutSubjects = roster.homerooms.filter(h => h.students.length > 0 && h.students.every(s => s.record.plan.subjects.length === 0)).map(h => h.classId);
+  // … and the students counted in two of its classes (an account that joined one, whose own class came in later).
+  const classesOf = new Map<string, { name: string; classes: string[] }>();
+  for (const h of roster.homerooms) for (const s of h.students) { const seen = classesOf.get(s.userId) || { name: s.displayName, classes: [] }; seen.classes.push(h.name); classesOf.set(s.userId, seen); }
+  const twice = [...classesOf.values()].filter(x => x.classes.length > 1);
   const table = <BagrutClassTable token={token} scopeRef={scopeRef} compiled={compiled} homerooms={roster.homerooms} drafts={drafts} onDrafts={setDrafts} onSaved={reload} onOpenStudent={openStudent} />;
   const dashboard = <BagrutDashboard compiled={compiled} homerooms={roster.homerooms} onOpenStudent={openStudent} />;
   const changes = <BagrutChanges token={token} scopeRef={scopeRef} compiled={compiled} homerooms={roster.homerooms} canRevert={layer} onChanged={reload} onOpenStudent={openStudent} />;
@@ -210,7 +226,7 @@ export default function BagrutPage({ token }: { token: string }) {
   const tabs: TabItem[] = layer
     ? [{ id: "dashboard", label: "لوحة الطبقة", content: dashboard }, { id: "table", label: "الصفوف والعلامات", content: table }, { id: "reports", label: "التقارير", content: reports }, { id: "changes", label: "آخر التغييرات", content: changes },
        { id: "rules", label: "القواعد والمواعيد", content: rulesTab }, { id: "import", label: "الاستيراد من Excel", content: <BagrutImport token={token} cohortId={door.cohortId} compiled={compiled} onChanged={reload} /> },
-       ...(door.build ? [{ id: "build", label: "بناء الطبقة", content: <Suspense fallback={<p className="eb-muted" role="status">جارٍ التحميل...</p>}><BagrutBuild key={door.cohortId} token={token} cohortId={door.cohortId} onChanged={() => { setTab("build"); void reload(); }} onOpenTab={t => void selectTab(t)} onSecrets={noteSecrets} /></Suspense> }] : [])]
+       ...(door.build ? [{ id: "build", label: "بناء الطبقة", content: <Suspense fallback={<p className="eb-muted" role="status">جارٍ التحميل...</p>}><BagrutBuild key={door.cohortId} token={token} cohortId={door.cohortId} withoutSubjects={withoutSubjects} twice={twice} onChanged={here => { if (here) setTab("build"); void reload(); }} onOpenTab={t => void selectTab(t)} onSecrets={noteSecrets} /></Suspense> }] : [])]
     : [{ id: "table", label: "جدول الصف", content: table }, { id: "dashboard", label: "متابعة الصف", content: dashboard }, { id: "reports", label: "تقارير الصف", content: reports }, { id: "changes", label: "آخر التغييرات", content: changes }, { id: "rules", label: "القواعد والمواعيد", content: rulesTab }];
   const selected = tabs.some(t => t.id === tab) ? tab : door.build && roster.homerooms.length === 0 ? "build" : tabs[0].id;   // BGR44: an empty layer opens on its building
 
@@ -221,7 +237,7 @@ export default function BagrutPage({ token }: { token: string }) {
       {fresh && fresh.scopeKey === seenKey(scopeRef) && fresh.students.length > 0 && !cardStudent && (
         <p className="eb-bg-fresh">
           منذ زيارتك السابقة على هذا الجهاز تغيّر سجل {fresh.students.length === 1 ? "طالب واحد" : <><bdi>{fresh.students.length}</bdi> طلاب</>}.{" "}
-          <button type="button" className="eb-bg-link" onClick={() => { setFresh(null); setTab("changes"); }}>عرض آخر التغييرات</button>{" "}
+          <button type="button" className="eb-bg-link" onClick={() => void selectTab("changes")}>عرض آخر التغييرات</button>{" "}
           <button type="button" className="eb-bg-link" onClick={() => setFresh(null)}>إخفاء</button>
         </p>
       )}

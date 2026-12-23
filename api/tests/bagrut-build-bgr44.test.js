@@ -123,6 +123,8 @@ describe("BGR44 teachers and classes", () => {
     expect(p.mem.getJson(homeroomPointerName(classId)).cohortId).toBe(cohortId);
     expect(cohort().homerooms.filter(h => h.classId === classId)).toEqual([expect.objectContaining({ addedBy: CARMEL })]);
     expect([(await newClass()).status, cohort().homerooms.length]).toEqual([200, 3]);
+    // interrupted before it joined the layer: the class still says it is being built (BGR45)
+    p.mem.setJson("platform/classes/" + classId + ".json", { ...p.mem.getJson("platform/classes/" + classId + ".json"), bagrutBuild: { cohortId } });
     p.mem.setJson(cohortDocName(cohortId), { ...cohort(), homerooms: cohort().homerooms.filter(h => h.classId !== classId) });   // stopped before the last step
     expect([(await newClass()).jsonBody.classId, cohort().homerooms.length]).toEqual([classId, 3]);
     const view = (await get()).jsonBody;
