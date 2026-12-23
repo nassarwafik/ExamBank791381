@@ -258,12 +258,16 @@ export function subjectCell(c: CompiledRules, grades: StudentGrades, subjectId: 
 
 // ── The layer dashboard ───────────────────────────────────────────────────────────────────────────────────────────────────────────
 export type DashboardRow = { student: BagrutStudent; className: string; status: CertificateStatus | null; highestRequired: number | null };
+/** One row per student: one who is in two of the classes counts once, with both names. */
 export function dashboardRows(homerooms: readonly BagrutHomeroom[]): DashboardRow[] {
-  return homerooms.flatMap(room => room.students.map(student => {
+  const rows = homerooms.flatMap(room => room.students.map(student => {
     const subjects = student.results ? Object.values(student.results.subjects) : [];
     const needed = subjects.map(s => (s.required.kind === "required" ? s.required.grade : null)).filter((g): g is number => g !== null);
     return { student, className: room.name, status: student.results ? student.results.certificate.status : null, highestRequired: needed.length ? Math.max(...needed) : null };
   }));
+  const seen = new Map<string, DashboardRow>();
+  for (const row of rows) { const first = seen.get(row.student.userId); seen.set(row.student.userId, first ? { ...first, className: first.className + "، " + row.className } : row); }
+  return [...seen.values()];
 }
 export const STATUS_ORDER: CertificateStatus[] = ["eligible", "missing", "at_risk", "impossible", "needs_decision"];
 export function statusCounts(rows: readonly DashboardRow[]): Record<CertificateStatus, number> {

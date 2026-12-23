@@ -19,7 +19,7 @@ export type DueFollowUp = { studentId: string; displayName: string; intervention
 export function dueFollowUps(homerooms: BagrutHomeroom[], today: string): DueFollowUp[] {
   const out: DueFollowUp[] = [];
   for (const room of homerooms) for (const s of room.students) for (const iv of interventionsOf(s.record)) {
-    if (iv.status === "open" && iv.followUp && iv.followUp <= today) out.push({ studentId: s.userId, displayName: s.displayName, intervention: iv });
+    if (iv.status === "open" && iv.followUp && iv.followUp <= today && !out.some(d => d.studentId === s.userId && d.intervention.interventionId === iv.interventionId)) out.push({ studentId: s.userId, displayName: s.displayName, intervention: iv });
   }
   return out.sort((a, b) => (a.intervention.followUp || "").localeCompare(b.intervention.followUp || "") || a.displayName.localeCompare(b.displayName));
 }

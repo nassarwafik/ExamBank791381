@@ -24,7 +24,7 @@ function StudentTile({ row, compiled, detailed, onOpen }: { row: DashboardRow; c
         {row.status && <StatusBadge tone={CERTIFICATE_TONE[row.status]}>{CERTIFICATE_LABEL[row.status]}</StatusBadge>}
         {detailed && row.highestRequired !== null && <span className="eb-bg-tile-line">أعلى علامة مطلوبة: {row.highestRequired}</span>}
         {detailed && results && results.estimateDisagrees && <span className="eb-bg-cell-note">التقدير اليدوي يخالف المحسوب</span>}
-        {detailed && compiled && reasons[0] && <span className="eb-bg-people-reason">{reasonText(compiled, reasons[0])}{reasons.length > 1 ? " (+" + (reasons.length - 1) + ")" : ""}</span>}
+        {detailed && compiled && reasons[0] && <span className="eb-bg-people-reason">{reasonText(compiled, reasons[0], row.student.record.plan.trackId)}{reasons.length > 1 ? " (+" + (reasons.length - 1) + ")" : ""}</span>}
       </span>
     </li>
   );
@@ -77,15 +77,18 @@ export default function BagrutDashboard({ compiled, homerooms, onOpenStudent, fi
     return () => { window.clearInterval(timer); document.removeEventListener("visibilitychange", read); };
   }, []);
   const everyone = useMemo(() => dashboardRows(homerooms), [homerooms]);
-  const room = homerooms.find(h => h.classId === wanted.classId) || null;
+  const room = homerooms.find(h => h.classId === wanted.classId && h.students.length > 0) || null;
   const rows = useMemo(() => (room ? dashboardRows([room]) : everyone), [room, everyone]);
   const counts = useMemo(() => statusCounts(rows), [rows]);
   const unknown = rows.length - STATUS_ORDER.reduce((n, s) => n + counts[s], 0);
   const holds = useMemo(() => (compiled ? holdsOf(compiled, rows) : []), [compiled, rows]);
   // A choice nobody answers to any more (the last of them was put right) is dropped, never an empty page.
   const picked = useMemo(() => pickedRows(rows, holds, wanted.pick), [rows, holds, wanted.pick]);
-  const filter: DashboardFilter = { classId: room ? room.classId : null, pick: picked.length ? wanted.pick : null };
-  const sections = useMemo(() => statusSections(picked.length ? picked : rows), [picked, rows]);
+  // … and so is a class that is gone or empty, with what was pressed in it: the choice never widens by itself.
+  const filter: DashboardFilter = wanted.classId && !room ? NO_FILTER : { classId: room ? room.classId : null, pick: picked.length ? wanted.pick : null };
+  const dropped = wanted.classId !== filter.classId || !samePick(wanted.pick, filter.pick);
+  useEffect(() => { if (dropped) setFilter({ classId: filter.classId, pick: filter.pick }); });
+  const sections = useMemo(() => statusSections(filter.pick ? picked : rows), [filter.pick, picked, rows]);
   // BGR34 (§48): the interventions whose follow-up day has come (the school's day), from the records already read.
   const due = useMemo(() => dueFollowUps(homerooms, today), [homerooms, today]);
   const found = search.trim() ? everyone.filter(r => matchesSearch(r.student.displayName, search)) : null;
@@ -93,9 +96,12 @@ export default function BagrutDashboard({ compiled, homerooms, onOpenStudent, fi
   const columns = compiled ? STATUS_ORDER : [];   // no active rules: no status, and never a row of zeros
   const show = (next: DashboardFilter) => {
     setSearch(""); setFilter(next);
-    if (next.pick || next.classId) window.requestAnimationFrame(() => list.current?.scrollIntoView?.({ block: "start" }));
+    // The students are below what was pressed: the page and the keyboard go there.
+    if (next.pick || next.classId) window.requestAnimationFrame(() => { list.current?.scrollIntoView?.({ block: "start" }); list.current?.focus({ preventScroll: true }); });
   };
-  const pick = (p: DashboardFilter["pick"]) => show({ ...filter, pick: samePick(filter.pick, p) ? null : p });
+  const back = (next: DashboardFilter) => { setSearch(""); setFilter(next); allButton.current?.focus(); };
+  const cell = (classId: string, p: DashboardFilter["pick"]) => (filter.classId === classId && samePick(filter.pick, p) ? back(NO_FILTER) : show({ classId, pick: p }));
+  const pick = (p: DashboardFilter["pick"]) => (samePick(filter.pick, p) ? back({ ...filter, pick: null }) : show({ ...filter, pick: p }));
   const pickName = !filter.pick ? "كل الطلاب"
     : "status" in filter.pick ? (filter.pick.status === "unknown" ? "لم تُحسب حالته" : CERTIFICATE_LABEL[filter.pick.status])
     : (holds.find(h => h.key === (filter.pick as { hold: string }).hold)?.label || "") + (filter.pick.only ? " (لا يعيقهم غيره)" : "");
@@ -110,12 +116,12 @@ export default function BagrutDashboard({ compiled, homerooms, onOpenStudent, fi
     <div className="eb-bg-dashboard">
       {!compiled && <p className="eb-bg-warning" role="status">لم تُفعَّل قواعد لهذه الطبقة بعد، فلا تُحسب حالة الشهادة.</p>}
       <ul className="eb-bg-counts" aria-label="الطلاب بحسب حالة الشهادة">
-        <li><button type="button" ref={allButton} aria-pressed={!filter.pick} onClick={() => setFilter({ ...filter, pick: null })}><strong>{rows.length}</strong><span>كل الطلاب</span></button></li>
+        <li><button type="button" ref={allButton} aria-pressed={!filter.pick} onClick={() => back({ ...filter, pick: null })}><strong>{rows.length}</strong><span>كل الطلاب</span></button></li>
         {compiled && STATUS_ORDER.map(status => card(status, counts[status], CERTIFICATE_LABEL[status], "is-" + CERTIFICATE_TONE[status]))}
         {compiled && unknown > 0 && card("unknown", unknown, "لم تُحسب حالته", "")}
       </ul>
 
-      {room && <p className="eb-bg-only">الأعداد لصف <bdi>{room.name}</bdi> وحده. <button type="button" className="eb-bg-link" onClick={() => { setFilter({ ...filter, classId: null }); allButton.current?.focus(); }}>كل الصفوف</button></p>}
+      {room && <p className="eb-bg-only">الأعداد لصف <bdi>{room.name}</bdi> وحده. <button type="button" className="eb-bg-link" onClick={() => back({ ...filter, classId: null })}>كل الصفوف</button></p>}
 
       {homerooms.length > 1 && (
         <div className="eb-bg-scroll" role="region" aria-label="الحالة بحسب الصف" tabIndex={0}>
@@ -127,9 +133,9 @@ export default function BagrutDashboard({ compiled, homerooms, onOpenStudent, fi
                 const c = statusCounts(dashboardRows([h])), here = filter.classId === h.classId, n = h.students.length;
                 return (
                   <tr key={h.classId} className={here ? "is-picked" : undefined}>
-                    <th scope="row" className="eb-bg-sticky">{n ? <button type="button" className="eb-bg-link" aria-pressed={here && !filter.pick} onClick={() => show({ classId: h.classId, pick: null })}><bdi>{h.name}</bdi></button> : <bdi>{h.name}</bdi>}</th>
+                    <th scope="row" className="eb-bg-sticky">{n ? <button type="button" className="eb-bg-link" aria-pressed={here && !filter.pick} onClick={() => cell(h.classId, null)}><bdi>{h.name}</bdi></button> : <bdi>{h.name}</bdi>}</th>
                     <td>{n}</td>
-                    {columns.map(s => <td key={s}>{c[s] ? <button type="button" className="eb-bg-link" aria-label={h.name + "، " + CERTIFICATE_LABEL[s] + ": " + c[s] + " (" + shareText(c[s], n) + ")"} aria-pressed={here && samePick(filter.pick, { status: s })} onClick={() => show({ classId: h.classId, pick: { status: s } })}>{c[s]} <span className="eb-muted">({shareText(c[s], n)})</span></button> : 0}</td>)}
+                    {columns.map(s => <td key={s}>{c[s] ? <button type="button" className="eb-bg-link" aria-label={h.name + "، " + CERTIFICATE_LABEL[s] + ": " + c[s] + " (" + shareText(c[s], n) + ")"} aria-pressed={here && samePick(filter.pick, { status: s })} onClick={() => cell(h.classId, { status: s })}>{c[s]} <span className="eb-muted">({shareText(c[s], n)})</span></button> : 0}</td>)}
                   </tr>
                 );
               })}
@@ -173,9 +179,9 @@ export default function BagrutDashboard({ compiled, homerooms, onOpenStudent, fi
           </ul>
         </section>
       )}
-      <div ref={list} className="eb-bg-shown">
-        <p role="status" className="eb-bg-only">{compiled && !found && filter.pick && <>المعروض: <strong><bdi>{pickName}</bdi></strong>{room && <> في <bdi>{room.name}</bdi></>} ({picked.length} من {rows.length})</>}</p>
-        {compiled && !found && filter.pick && <button type="button" className="eb-button is-small" onClick={() => { setFilter({ ...filter, pick: null }); allButton.current?.focus(); }}>عرض كل الطلاب</button>}
+      <div ref={list} tabIndex={-1} className="eb-bg-shown">
+        <p role="status" className="eb-bg-only">{compiled && !found && (filter.pick || room) && <>المعروض: <strong><bdi>{pickName}</bdi></strong>{room && <> في <bdi>{room.name}</bdi></>} ({picked.length} من {rows.length})</>}</p>
+        {compiled && !found && filter.pick && <button type="button" className="eb-button is-small" onClick={() => back({ ...filter, pick: null })}>{room ? "عرض كل طلاب الصف" : "عرض كل الطلاب"}</button>}
       </div>
       {compiled && !found && sections.map(({ status, rows: list }) => {
         const id = "eb-bg-status-" + (status || "unknown");
