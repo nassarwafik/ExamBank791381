@@ -99,7 +99,8 @@ describe("B/C/D. TeacherPlatform is NOT loaded before the platform view", () => 
   // 4-core host, against its 5 s limit (docs/development/validation-matrix.md §4). StudentPortal is loaded once here, as in §11
   // and §12; it still renders through `React.lazy`, and its own lazy frame is pinned by AppShell.lazyStudentPortal.8e.
   // TeacherPlatform is NEVER preloaded: whether it is evaluated is what these tests check. If loading StudentPortal ever
-  // evaluated it, B would now fail first (and C still fails).
+  // evaluated it: without waiting for it (an unawaited import), B now fails first by assertion and C still fails; with a static
+  // import, this hook waits on the gate until its 10 s limit, B/C/D are skipped, and E's `gate.evaluated` assertion catches it.
   beforeAll(async () => { await import("./StudentPortal"); });
   it("B fresh unauthenticated boot: the login page renders, the TeacherPlatform module is never evaluated, no platform request fires", async () => {
     installFetch("teacher");

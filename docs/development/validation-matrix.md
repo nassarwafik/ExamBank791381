@@ -152,7 +152,8 @@ took 1.1–1.3 s (transform cache warm) to 3 s (cold), and the Dashboard's fallb
 full suite has usually loaded those modules already (494 ms for the test on `main` `596f3a7d`). Proof: a scratch copy that delays
 only TeacherPlatform's module by 0, 0.4, 1.2 or 2 s fails 12 of 12 runs with the unchanged test and passes 12 of 12 with the fix.
 Fix: the file loads TeacherPlatform and the welcome page once in `beforeAll`; the Dashboard chunk stays gated, and the click now
-reaches its fallback in 22–24 ms. No assertion, wait or timeout changed; the application code is unchanged. Sweep: the 50 test
+reaches its fallback in one of two modes: about 22–30 ms, or about 301–305 ms when React's Suspense reveal throttle applies
+(independent review: 9 runs, five of 27–30 ms and four of 301–305 ms), a margin of about 0.7 s to the 1 s wait. No assertion, wait or timeout changed; the application code is unchanged. Sweep: the 50 test
 files that import `App` or `TeacherPlatform`, with TeacherPlatform delayed 1.5 s, all pass; at 3 s, only `src/AppShell.test.tsx`
 «every sidebar destination…» fails, by its 5 s test limit.
 
@@ -168,11 +169,17 @@ measurement conditions (file alone, transform cache cleared before each run, hos
 
 The preloads run in `beforeAll` under the default 10 s hook timeout: 3.35–3.62 s cold on the same host. The first file preloads
 TeacherHome, TeacherPlatform, TeacherDashboard, ReportsCenter, ImportQuestionsPanel and LearningMaterialsPage; the second only
-StudentPortal — never TeacherPlatform, whose evaluation is what those tests check (if StudentPortal ever evaluated it, «B» now
-fails first and «C» still fails). Product mutants still caught: «التقارير» opening the import page (title assertion); the project
-catalog read for a student (C's no-teacher-request assertion); StudentPortal evaluating TeacherPlatform (B and C). No assertion,
-wait or timeout changed; the lazy Dashboard and StudentPortal frames keep their own tests (`AppShell.lazyDashboard.8e`,
+StudentPortal — never TeacherPlatform, whose evaluation is what those tests check. If StudentPortal ever evaluated it without
+waiting for it (an unawaited import), «B» now fails first by assertion and «C» still fails; with a static import, the preload
+waits on the file's gated mock until the 10 s hook limit, «B», «C» and «D» are skipped, and «E»'s `gate.evaluated` assertion
+catches it. Product mutants still caught: «التقارير» opening the import page (title assertion); the project catalog read for a
+student (C's no-teacher-request assertion); StudentPortal evaluating TeacherPlatform, unawaited (B and C) or statically (E). No
+assertion, wait or timeout changed; the lazy Dashboard and StudentPortal frames keep their own tests (`AppShell.lazyDashboard.8e`,
 `AppShell.lazyStudentPortal.8e`).
+
+Not fixed here (pre-existing, found by the independent review; a separate follow-up): in `src/AppShell.test.tsx` and
+`src/AppShell.lazyTeacherPlatform.8e.test.tsx`, `configure({ asyncUtilTimeout: 5000 })` equals the 5 s test limit, so a query that
+never matches ends as `Test timed out in 5000ms` rather than as an assertion error.
 
 ### 4.1 Known capture flake — `studio-home`, the «الموديل» select (visual gate)
 
