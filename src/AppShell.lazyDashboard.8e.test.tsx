@@ -3,7 +3,7 @@
 // Phase 8E-2 — while the lazy Dashboard chunk is still loading, the TEACHER SHELL stays mounted: sidebar, title and
 // logout are on screen and only the Dashboard body shows its local status fallback. The Dashboard module is gated
 // behind a deferred mock factory so the suspended frame is observed deterministically, then released.
-import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
+import { describe, it, expect, afterEach, beforeAll, beforeEach, vi } from "vitest";
 import { render, cleanup, screen, fireEvent, waitFor, within, act } from "@testing-library/react";
 import App from "./App";
 
@@ -14,6 +14,14 @@ vi.mock("./TeacherDashboard", async () => {
   return { default: () => <section className="analytics-dashboard" data-testid="dashboard-stub">لوحة المتابعة جاهزة</section> };
 });
 
+// TeacherPlatform is itself a lazy chunk (8E-4), and the test runner loads its module graph on first use. Loaded inside the test,
+// that cost (1.1–3 s with this file run alone) fell inside `findByText`'s default 1 s wait for the Dashboard's fallback, so the
+// test failed whenever the host was slower than that (docs/development/validation-matrix.md §4). It is loaded once here, as in
+// §11 and §12, with the welcome page the sign-in lands on (it would load beside it); both lazy boundaries still load through
+// `React.lazy`. The Dashboard chunk stays gated (never preloaded).
+beforeAll(async () => {
+  await Promise.all([import("./teacher/TeacherHome"), import("./TeacherPlatform")]);
+});
 const res = (status: number, body: unknown) => Promise.resolve({ status, ok: status >= 200 && status < 300, json: async () => body } as Response);
 beforeEach(() => {
   try { sessionStorage.clear(); } catch { /* ignore */ }

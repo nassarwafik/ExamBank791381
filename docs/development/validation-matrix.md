@@ -141,6 +141,22 @@ the new loader: only the first course read; the modules returned in another orde
 module skipped (the last of the list) — SURVIVED, equivalent for today's content (that module holds no «ابنِ الشبكة» exercise,
 and the old loop could not see it either).
 
+`src/AppShell.lazyDashboard.8e.test.tsx` (8E-2) failed every local run from 2026-12-23 on `main` `596f3a7d` (and on `53eaf94f`,
+where the file, `App.tsx` and `TeacherPlatform.tsx` are the same): «Unable to find an element with the text: جارٍ تحميل لوحة
+المتابعة...». The truncated DOM dump showed the top bar's «الرئيسية» button, which read like the welcome page; an instrumented copy
+showed the title «لوحة المتابعة» and the PLATFORM's fallback «جارٍ تحميل منصة المعلم...» on screen. It is not a clock, time-zone
+or date dependency: the same failure at 12:00 and 12:40 UTC and on another day, under `TZ=UTC` and `TZ=Asia/Jerusalem` (Date pinned
+with fake timers). Root cause — the TEST, the mechanism of §11 and §12: since 8E-4, TeacherPlatform is a lazy chunk, and the test
+runner loads its module graph on first use, inside the test's `findByText` (default 1 s wait). With the file run alone that load
+took 1.1–1.3 s (transform cache warm) to 3 s (cold), and the Dashboard's fallback came 1.1–1.75 s after the click. On CI the
+full suite has usually loaded those modules already (494 ms for the test on `main` `596f3a7d`). Proof: a scratch copy that delays
+only TeacherPlatform's module by 0, 0.4, 1.2 or 2 s fails 12 of 12 runs with the unchanged test and passes 12 of 12 with the fix.
+Fix: the file loads TeacherPlatform and the welcome page once in `beforeAll`; the Dashboard chunk stays gated, and the click now
+reaches its fallback in 22–24 ms. No assertion, wait or timeout changed; the application code is unchanged. Sweep: the 50 test
+files that import `App` or `TeacherPlatform`, with TeacherPlatform delayed 1.5 s, all pass; at 3 s, only `src/AppShell.test.tsx`
+«every sidebar destination…» fails, by its 5 s test limit (it took 2.6 s alone with the transform cache warm and 4.95 s cold on
+this 4-core host, 1.6 s on CI) — the same mechanism under a different limit, not changed here.
+
 ### 4.1 Known capture flake — `studio-home`, the «الموديل» select (visual gate)
 
 The visual gate (`ux-visual-regression-r19b.yml`, `scripts/ux-visual-gate.mjs`) occasionally reports an **undeclared**
