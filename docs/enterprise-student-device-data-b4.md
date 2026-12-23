@@ -20,8 +20,8 @@ rows of B3 §1.1 are unchanged. The rest:
 | Reader position | `examBankReaderPosition:v1:<userId>` | the student only, but the id was in the name and stayed after sign-out | opaque name; cleared at sign-out (§3) |
 | Reader "visited" marks | `eb.learning.visited.v1:student:<userId>:<courseId>` | the student only (21E L2-B), the id in the name, kept after sign-out | opaque owner in the name; cleared at sign-out (§3). **Added to the scope**: B3 §1.2 lists it under O7 |
 | Course-book tool drafts (C#, SQL, XML, web, regex, runtime, diagram, network lab, trace tables) | `eb.csharpEditor.draft.v1:<courseId>`, `eb.sqlEditor.draft.v1`, …, `eb.diagramEditor.draft.v1`, `eb.networkLab.draft.v1`, `labTraceTables` | per device | **unchanged** — owner decision CE5 §6-2 (book practice only, on the device, never in an exam) |
-| Book network-build exercise drafts | `eb.networkBuild.v1.<blockId>` (`NetworkBuildActivity`) | per device | **unchanged** — not in B3's inventory; a book exercise draft of the same kind as CE5's. Listed for the owner (§7, B4-Q5) |
-| The project editor's «من مختبر الشبكات» | reads the books' network-lab draft `eb.networkLab.draft.v1` (DG7) | per device (CE5) | unchanged: it is the book's draft, which the book's tool bar already shows to anyone on the device |
+| Book network-build exercise drafts | `eb.networkBuild.v1.<blockId>` (`NetworkBuildActivity`) | per device | **unchanged** — B3's inventory (§1.2) lists it ("network build") among the course-book tool drafts; per device, as CE5's. Listed for the owner (§7, B4-Q5) |
+| The project editor's «من مختبر الشبكات» | reads the books' network-lab draft `eb.networkLab.draft.v1` (DG7) | per device (CE5) | unchanged: it is the book's draft, which the book's tool bar already shows to anyone on the device. **Known, pre-existing** (§8): from a project it can bring the previous student's network into this student's drawing |
 | Offline lab page programs | `eb.csharpEditor.draft.v1:offline-lab` | per device; the page has no sign-in | unchanged (CE5, §24 of the C# lab record) |
 | Preferences (theme, motion, reading settings, docked index, editor and studio settings, push card, install card) | device | no personal data | unchanged |
 | Session, live challenge, timer notices, reload markers | per tab | gone with the tab | unchanged |
@@ -53,7 +53,8 @@ rows of B3 §1.1 are unchanged. The rest:
   student's Reader (`StudentReader`) gives it as the visited scope and as `CodeRunAccess.learner` to «حلّ وافحص». The teacher preview
   (`LearningMaterialsPage`) gives the teacher's own owner (`"teacher:" + account id`; a student id never holds `:`), so a teacher keeps
   their own marks as before. An unreadable session gives no owner: **nothing is stored** (the editor keeps no draft; a mark is shown for
-  the visit only). It fails closed.
+  the visit only). It fails closed. An empty or blank id gives no owner either (Review Fix 1), and without an owner or scope nothing
+  is read, written or removed — not even under the empty name `""`, which a name made of no owner would be (tests in §6.6).
 - The project page remounts the editor when the draft name changes (another project or student), so one draft is never written under
   another's name.
 
@@ -100,26 +101,39 @@ where the student stopped.
 
 1. When the student has unsent answers (B3) **or a project diagram draft that holds a drawing**, the sign-out **asks first**, in B3's
    dialog with B3's buttons («الخروج وحذفها» / «البقاء»):
-   - a drawing only: «على هذا الجهاز مسودة مخطط مشروع لك. إن أردت الاحتفاظ بها فافتح «مخططات المشروع» واختر «احفظ المخطط في ملف». إذا
-     خرجت الآن فستُحذف من هذا الجهاز.»;
-   - both: one message naming both.
+   - a drawing only: «على هذا الجهاز مسودة مخطط مشروع لك. إن أردت الاحتفاظ بها فاضغط «افتح محرّر المخططات» في صفحة المشروع، ثم «المزيد»
+     ثم «احفظ المخطط في ملف». إذا خرجت الآن فستُحذف من هذا الجهاز.»;
+   - both: one message naming both, with the same way to keep the drawing.
+   - The words name the buttons the student sees (Review Fix 1, R5): the texts are built from the labels (`PROJECT_DIAGRAMS_BUTTON`, used
+     by the project page; the editor's «المزيد» and «احفظ المخطط في ملف»), and a test reads the labels from the rendered page and editor.
    - «البقاء» keeps everything and the student stays signed in. With nothing unsent, there is no question (unchanged).
 2. On «الخروج وحذفها», or with nothing unsent, the student's **own** project diagram drafts, «✓ حُلَّ» marks, visited marks and reader
    position leave the device, including any of theirs still under a name from before B4. **Another learner's data is never touched.**
    The books' drafts (CE5) are not touched.
 3. The marks, the position and an empty draft are not "unsent work": they are removed without a question.
+3a. **A drawing made a moment before** (Review Fix 1, R1). The editor writes its draft 0.4 s after a change. For a project's editor
+   (`keepOnClose`; a book's editor, CE5, is unchanged): before the sign-out asks, the open editor writes the change it has not written yet
+   (`src/studentTools/pendingDrafts.ts`), so the question sees it; closing the editor writes it too; and the sign-out's clean-up first
+   **drops** any change still unwritten, so no write of the student who signed out can land after the clean-up.
 4. A 401 (session expired) is not a sign-out: nothing is removed (as B3).
 
 **Retention.** Apart from the sign-out, these entries have no time limit (as before B4). A drawing is the student's only copy until
 they save it to a file. On a lab computer where students close the tab without signing out, the entries stay, bound and never shown
 to another student. Removing them sooner belongs to the school lab mode, the later phase approved as B3's O4. Owner question B4-Q3.
 
+**On the student's own device too.** The explicit sign-out removes these entries on any device, a personal one included (O7 asked
+for it at the sign-out, and the app cannot tell a personal device from a shared one). The reader position and the visited marks come
+back from the server at the next sign-in (L.3). The «✓ حُلَّ» marks exist only in that browser (decision D3), so after a sign-out they
+are **gone for good**; a question solved again is marked again. A project drawing not saved to a file is removed after the question.
+
 ## 5. Files
 
 | File | Change |
 |---|---|
 | `src/student/deviceData.ts` | new: the owner and the names; the unsaved-drawing count; the sign-out's own-data removal; the housekeeping of entries from before B4 |
-| `src/projects/StudentProjectPanel.tsx` | the project's editor uses the student and project draft; no draft without a readable session; remount per draft |
+| `src/projects/StudentProjectPanel.tsx` | the project's editor uses the student and project draft; no draft without a readable session; remount per draft; `keepOnClose`; the button's label from `PROJECT_DIAGRAMS_BUTTON` |
+| `src/studentTools/pendingDrafts.ts` | new, no import (Review Fix 1): the project drafts an open editor has not written yet — written before the sign-out asks, dropped by its clean-up |
+| `src/studentTools/DiagramEditorTool.tsx` | `keepOnClose` (project only): the unwritten change is written when the editor closes and held in `pendingDrafts.ts`; without it (a book) nothing changes |
 | `src/learning/reader/SolvePanel.tsx`, `CSharpCodePanel.tsx`, `src/learning/run/runClient.ts` | the mark under `CodeRunAccess.learner`; none stored without it |
 | `src/student/StudentReader.tsx` | the visited scope and the learner are the student's opaque owner |
 | `src/learning/LearningMaterialsPage.tsx` | the teacher preview's learner is the teacher's own owner |
@@ -263,20 +277,76 @@ The names on the device after B's visit, as the run recorded them (owners and di
 `eb.learning.solved.v2:<owner/digest>:<owner/digest>`, `eb.learning.visited.v2:<owner/digest>:899371` (×2, one per student),
 `eb.projectDiagram.draft.v1:<owner/digest>:<owner/digest>` (×2), `examBankReaderPosition:v2:<owner/digest>` (×2).
 
+### 6.6 Review Fix 1 (independent review of `65ae55b5`: CLEAN, recommended items R1–R8)
+
+**Fail-first on `65ae55b5`** (the new and changed test files copied unchanged into a detached worktree of that head): **4 fail**:
+
+| Test | Failure on `65ae55b5` |
+|---|---|
+| R5: the question names the project page's button and the editor's «المزيد» → save-to-file button | `expected 'على هذا الجهاز مسودة مخطط مشروع لك. إ…' to contain '«افتح محرّر المخططات»'` |
+| R1: a first component drawn just before the sign-out is asked about; «البقاء» keeps it; nothing after «الخروج وحذفها» | `Unable to find an element with the text: /مسودة مخطط مشروع لك/` (no question: the drawing was not stored) |
+| R1: closing the editor within 0.4 s of a change keeps the change | `expected +0 to be 1` |
+| one owner per learner … nothing without an id (now with blank ids) | `expected '9db76520…' to be ''` (a blank id got an owner) |
+
+The others pass there — **pins** of code that was already right, written to kill the review's surviving mutants: R2 (another student's
+pre-B4 position and an id that A's id begins stay), R3 (an entry already under the new name is not the moved value), R4 (visited marks
+and reader position without a scope or id: nothing read, written or removed, not even under `""`), R1 (an unwritten change is dropped
+by the clean-up, never written after it) and the book editor's pin (CE5 unchanged). On the head all pass.
+
+**The 21E security test, and what was wrong with it** (`LearningReader.l2b.21e.test.tsx`, "without a scope nothing is read or written").
+It spied on `Storage.prototype.getItem` / `setItem`. In this test environment (happy-dom) such a spy records the `localStorage` calls
+only in the first test of a file that spies; after `vi.restoreAllMocks()` a new spy records nothing (probe: three tests, calls recorded
+1, 0, 0). This test is not the first spy of its file, so it recorded nothing and passed whatever the Reader did: the review's mutant
+RV15 survived the file and was killed only when the test ran alone. And it kept the names starting with "eb.learning.visited", which
+cannot see the empty name `""` that a name made of no owner is since B4. It now checks the storage itself: marks seeded under `""` and
+under another scope are neither shown nor changed.
+
+**Mutations** (`B4-mut/mutants-rf1.cjs`, on `3f77f163`; the same harness: one exact replacement, 13 test paths, `--bail=1`, SHA-256
+restore, a timeout never a kill; unmutated: 375 tests passed; afterwards the six files' SHA-256 and the `src` index hash identical,
+`git status` clean): **14 mutants — 13 KILLED, 1 SURVIVED (equivalent), 0 TIMEOUT**.
+
+| Id | Planted defect | Outcome | Killed by |
+|---|---|---|---|
+| RV2 | the sign-out removes every student's pre-B4 position | KILLED | R2: never another student's entries under a name from before B4 |
+| RV3 | the sign-out's pre-B4 visited prefix loses its trailing `:` | KILLED | R2 (the id "student-a0" begins with A's) |
+| RV4 | the move's read-back weakened to "an entry is there" | KILLED | full storage … (R3: the new name already holds another value) |
+| RV15 | visited marks ignore a missing scope | KILLED | visitedPages.b4: scope undefined: nothing read or shown, nothing written |
+| RV16 | `saveReaderPosition` without its id guard | KILLED | R4: no student id: nothing read, written or removed |
+| F1 | the sign-out asks before the open editor's change is written | KILLED | R1: a first component drawn just before the sign-out … |
+| F2 | the clean-up does not drop an unwritten change | KILLED | R1: a change still unwritten when the sign-out cleans up is dropped |
+| F3 | closing the editor does not write its unwritten change | KILLED | R1: closing the editor within 0.4 s keeps the change |
+| F4 | a book's draft is written on close too (CE5 changed) | KILLED | PIN: a book's tool bar draft (CE5) is unchanged |
+| F5 | the project page does not pass `keepOnClose` | KILLED | R1: a first component drawn just before the sign-out … |
+| F6 | dropping writes the change instead | SURVIVED — **equivalent** | the drop runs first in the same clean-up, before `clearStudentDeviceData`: such a write is removed before the sign-out ends, and nothing stays pending for the close |
+| F7 | a dropped change is still written by the close | KILLED | R1: a change still unwritten when the sign-out cleans up is dropped |
+| F8 | a blank id still gets an owner | KILLED | one owner per learner … (blank ids) |
+| F9 | the question names the editor's heading again (R5) | KILLED | R5: the question names the buttons the student sees |
+
+**Chromium** (`B4-ev/matrix-b4.cjs`, rebuilt from `3f77f163`): **3/3 passed** on phone, tablet and desktop, with a new step: A draws a
+first component and signs out at once (within 0.4 s) → the question is asked and names «افتح محرّر المخططات»; after «الخروج وحذفها» and
+1.2 s, no project draft of A's is on the device and B's is there.
+
 ## 7. Owner questions (safe defaults implemented)
 
 | # | Question | Implemented (safe default) | Alternative |
 |---|---|---|---|
 | B4-Q1 | The project diagram draft written before B4 into the books' device-wide draft | not moved into any student; left as the books' draft (CE5), reachable from a book's «محرّر المخططات» | an explicit «افتح المسودة السابقة على هذا الجهاز» in the project's editor — it would show whoever clicks a drawing that may be another student's |
 | B4-Q2 | «✓ حُلَّ» marks before B4 (no owner) | removed by the housekeeping | left in place, never read (they keep showing which questions were solved on the device to someone with the developer tools) |
-| B4-Q3 | Retention of the project drafts, marks, position | until the student's own sign-out (no time limit, as before) | a time limit, or the lab mode of B3's O4 (the later phase) |
+| B4-Q3 | Retention of the project drafts, marks, position | until the student's own sign-out (no time limit, as before). Also on a personal device: there the sign-out removes the «✓ حُلَّ» marks for good (§4) | a time limit, or the lab mode of B3's O4 (the later phase) |
 | B4-Q4 | The visited marks were not named in O7's short list | included (B3 §1.2 lists them under O7; the same rule as the reader position) | left as 21E (the id in the name, kept after sign-out) |
-| B4-Q5 | Book network-build exercise drafts `eb.networkBuild.v1.<blockId>` (not in B3's inventory) | unchanged, per device, like the CE5 book drafts | bind them like the project draft |
+| B4-Q5 | Book network-build exercise drafts `eb.networkBuild.v1.<blockId>` (B3 §1.2 lists them among the book drafts) | unchanged, per device, like the CE5 book drafts | bind them like the project draft |
 
 ## 8. Known limits
 
 - **Not encryption** (§2), as B3. Encryption with a server-held key is B3's O5.
-- **A drawing changed in the last 0.4 s before the sign-out**: the editor writes its draft 0.4 s after a change. If the student draws
-  and signs out within that time, the drawing is not yet stored, the sign-out does not ask, and the draft can be written after the
-  clean-up. It stays under the student's own opaque name (never shown to another learner) until their next sign-out.
+- **A drawing made less than 0.4 s before the sign-out — corrected in Review Fix 1.** The editor writes its draft 0.4 s after a change.
+  Until Review Fix 1, a first drawing made within that time before the sign-out was **dropped and never stored**: the sign-out saw no
+  draft and did not ask, and the editor's close cancelled the pending write (the independent review reproduced it in Chromium). The
+  earlier wording here ("can be written after the clean-up and stays until the next sign-out") was wrong. Since Review Fix 1 the change
+  is written before the question (so it is asked about), the close writes it, and the clean-up drops anything still unwritten (§4, 3a).
+  The book's editor (CE5) keeps its earlier behaviour: a change closed within 0.4 s is not kept there.
+- **Known, pre-existing (CE5 / DG7): «من مختبر الشبكات» in the project's editor** reads the books' device-wide network-lab draft
+  `eb.networkLab.draft.v1`. On a shared computer a student can draw the previous student's network-lab topology into their own project
+  drawing and attach it to the project's exam form. B4 does not change it (the network lab is a book tool, CE5). Proposed as a later
+  phase, with B4-Q5 and the school lab mode (B3's O4).
 - **A book's diagram editor and network lab** keep their per-device drafts (CE5), which anyone at the book sees.
