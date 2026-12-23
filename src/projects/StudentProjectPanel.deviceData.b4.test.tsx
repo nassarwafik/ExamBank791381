@@ -85,6 +85,23 @@ describe("B4 — the project diagram draft belongs to its student and project", 
     expect(Object.keys(localStorage).filter(k => /diagram/i.test(k))).toEqual([]);
   });
 
+  it("the session changes while A's editor is open (same tab): B never gets A's editor or drawing", async () => {
+    await openEditor(TOKEN_A);
+    await drawAndLeave();
+    globalThis.fetch = vi.fn(async () => ({ ok: true, status: 200, json: async () => ({ ok: true, enrolled: true, className: "الصف", projects: [project("899373")] }) })) as unknown as typeof fetch;
+    const r = render(<StudentProjectPanel token={TOKEN_A} contributions={[]} />);
+    fireEvent.click(await screen.findByTestId("open-diagram-editor"));
+    await screen.findByTestId("diagram-editor", {}, { timeout: 4000 });
+    await tick();
+    expect(nodes()).toBe(1);
+    r.rerender(<StudentProjectPanel token={TOKEN_B} contributions={[]} />);
+    await waitFor(() => expect(screen.queryByTestId("diagram-editor")).toBeNull());   // the project view closes for the new session
+    fireEvent.click(await screen.findByTestId("open-diagram-editor"));
+    await screen.findByTestId("diagram-editor", {}, { timeout: 4000 });
+    await tick(600);
+    expect(nodes()).toBe(0);
+  });
+
   it("PIN: nothing written names the student or the project", async () => {
     await openEditor(TOKEN_A);
     await drawAndLeave();

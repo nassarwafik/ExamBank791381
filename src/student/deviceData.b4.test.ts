@@ -87,6 +87,8 @@ describe("the sign-out: the student's own data only", () => {
     seed();
     localStorage.setItem(projectDiagramDraftKey(A, "p3"), "{not json");
     localStorage.setItem(projectDiagramDraftKey(A, "p4"), drawing(3));
+    // a draft whose sheets are all empty (another version may keep an empty sheet): no drawing
+    localStorage.setItem(projectDiagramDraftKey(A, "p5"), JSON.stringify({ format: "tadris.diagram.draft", version: 1, current: "erd", docs: { erd: { nodes: [], edges: [] } } }));
     expect(unsavedProjectDiagramCount(A)).toBe(2);
     expect(unsavedProjectDiagramCount(B)).toBe(1);
     expect(unsavedProjectDiagramCount("student-c")).toBe(0);
@@ -149,7 +151,7 @@ describe("the housekeeping of the entries written before B4", () => {
   });
   it("visited marks named by a student id move to the owner's name and join the marks already there; another scope stays", () => {
     recordVisited(OA, "c1", "p-new");
-    localStorage.setItem("eb.learning.visited.v1:student:" + A + ":c1", JSON.stringify(["p-old", "p-new"]));
+    localStorage.setItem("eb.learning.visited.v1:student:" + A + ":c1", JSON.stringify(["p-old"]));
     localStorage.setItem("eb.learning.visited.v1:student:" + B + ":c:2", JSON.stringify(["q"]));
     localStorage.setItem("eb.learning.visited.v1:teacher:x:c1", JSON.stringify(["t"]));
     tidyLegacyDeviceData();

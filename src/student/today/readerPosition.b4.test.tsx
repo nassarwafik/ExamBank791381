@@ -4,7 +4,7 @@
 // student's own sign-out removes it. Only APIs that existed before B4 are used (fail-first on the baseline). Synthetic ids only.
 import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
 import { render, cleanup, screen, fireEvent } from "@testing-library/react";
-import { loadReaderPosition, saveReaderPosition } from "./readerPosition";
+import { clearReaderPosition, loadReaderPosition, saveReaderPosition } from "./readerPosition";
 import StudentShell from "../../shell/StudentShell";
 
 const tokenFor = (sub: string) => btoa(JSON.stringify({ ver: 2, role: "student", sub, sv: 1 })).replace(/=+$/, "") + ".sig";
@@ -40,6 +40,17 @@ describe("B4 — the reader position on a shared device", () => {
     saveReaderPosition("student-a", where("791381-m01-l01-p02"), AT);
     expect(stored()).not.toMatch(/student-a/);
     expect(loadReaderPosition("student-a")?.pageId).toBe("791381-m01-l01-p02");
+  });
+
+  it("clearReaderPosition forgets the student's marker under either name; another student's stays", () => {
+    localStorage.setItem("examBankReaderPosition:v1:student-a", JSON.stringify({ ...where("791381-m01-l01-p01"), at: AT }));
+    saveReaderPosition("student-b", where("791381-m02-l00-p01"), AT);
+    clearReaderPosition("student-a");
+    expect(loadReaderPosition("student-a")).toBeNull();
+    saveReaderPosition("student-a", where("791381-m01-l00-p01"), AT);
+    clearReaderPosition("student-a");
+    expect(loadReaderPosition("student-a")).toBeNull();
+    expect(loadReaderPosition("student-b")?.pageId).toBe("791381-m02-l00-p01");
   });
 
   it("a student's pages opening move every marker from before B4 out of its id's name, nothing lost", () => {
