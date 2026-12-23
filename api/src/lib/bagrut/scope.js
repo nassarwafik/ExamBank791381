@@ -1,7 +1,7 @@
 const storage = require("../platform-storage");
 const { isSafeId } = require("../roster-input");
 const { isStudentInClass, studentClassIds } = require("../class-membership");
-const { readCohort, listCohorts, isHomeroomOf, isCoordinatorOf, isPrincipalOf, subjectTeacherOf, isCoordinatorAccountId, isCohortId, homeroomPointerName } = require("./cohorts");
+const { readCohort, listCohorts, isHomeroomOf, isCoordinatorOf, isPrincipalOf, subjectTeacherOf, coordinatorBuild, isCoordinatorAccountId, isCohortId, homeroomPointerName } = require("./cohorts");
 const { readTeacherMfa, hasStepUp, STEP_UP_WINDOW_MS } = require("../identity/teacher-mfa");
 
 // BGR2 — «بجروتي+»: THE scope decision of the module (docs/enterprise-bagrut-bgr-plan.md §4.1). Every teacher route of the module
@@ -206,7 +206,7 @@ async function listAccountScopes(user, { container, nowMs, deps = {} }) {
   let at = 0;
   for (const cohort of cohorts) {
     const entry = { cohortId: cohort.cohortId, label: cohort.label, graduationYear: cohort.graduationYear, ...(cohort.status !== "active" ? { archived: true } : {}), layer: null, homerooms: [] };
-    if (isCoordinatorOf(cohort, account)) entry.layer = { steppedUp: hasStepUp(mfa, user.sid, nowMs) };
+    if (isCoordinatorOf(cohort, account)) entry.layer = { steppedUp: hasStepUp(mfa, user.sid, nowMs), ...(coordinatorBuild(cohort) && cohort.status === "active" ? { build: true } : {}) };   // BGR44: the tab is offered
     if (isPrincipalOf(cohort, account)) entry.principal = { steppedUp: hasStepUp(mfa, user.sid, nowMs) };   // BGR35: counts only
     const teaching = subjectTeacherOf(cohort, account);   // BGR36: his subjects' grades only
     if (teaching) entry.subjects = { subjectIds: [...teaching.subjectIds], steppedUp: hasStepUp(mfa, user.sid, nowMs) };
