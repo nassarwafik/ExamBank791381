@@ -1,11 +1,16 @@
-import { useCallback, useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { errorText } from "../userFacingErrors";
 import { TeacherHttpError } from "../teacherFetch";
 import { useConfirm } from "../ui/useConfirm";
 import { IMPORT_TEMPLATE_CSV, parseBulkStudents, readImportFileText } from "../bulkStudentsParse";
-import { openCredentialBatch, type CredentialLite } from "../credentialBatch";
+import { openCredentialBatch, type CredentialBatch, type CredentialLite } from "../credentialBatch";
 import { buildCredentialCardsHtml, buildCredentialsCsv, printHtmlDocument } from "../students/credentialSheets";
-import { SecondFactorCancelled, bagrutBuildApi, type BuildClass, type BuildPreviewRow, type BuildStudent, type BuildStudentRow, type BuildView } from "./bagrutApi";
+import { SecondFactorCancelled, bagrutBuildApi, type BuildClass, type BuildInvitation, type BuildPreviewRow, type BuildStudent, type BuildStudentRow, type BuildView } from "./bagrutApi";
+import BagrutBuildMissing, { type MissingPlace } from "./BagrutBuildMissing";
+import BagrutBuildStudent from "./BagrutBuildStudent";
+import BagrutLayerImport from "./BagrutLayerImport";
+import PreviewRefusals from "./BagrutPreviewRefusals";
+import { download } from "./buildText";
 import { useSecondFactorRetry } from "./useSecondFactorRetry";
 
 /**
@@ -13,19 +18,15 @@ import { useSecondFactorRetry } from "./useSecondFactorRetry";
  * teachers and students, and the subject teachers. Offered only where the owner turned it on for the layer; the server decides every
  * request again and asks a second factor of the last ten minutes for each change. One-time things (a teacher's invitation link, a
  * second-factor code, the students' first passwords) stay on screen until the coordinator closes them.
+ * BGR45 (§59): what the layer lacks, a new link for a teacher who has not started, a request for an existing class, an empty class
+ * taken back, a student moved or renamed, and one file for the whole layer.
  */
-type Props = { token: string; cohortId: string; onChanged: () => void; onOpenTab: (tab: string) => void; onSecrets: (shown: boolean) => void };
-type Run = <T>(call: () => Promise<T>, onOk: (data: T) => void, fallback: string) => Promise<void>;
+type Props = { token: string; cohortId: string; withoutSubjects: readonly string[]; onChanged: (here: boolean) => void; onOpenTab: (tab: string) => void; onSecrets: (shown: boolean) => void };
+/** `once`: the answer holds something shown once — leaving before it arrives asks first. */
+export type Run = <T>(call: () => Promise<T>, onOk: (data: T) => void, fallback: string, once?: boolean) => Promise<void>;
 
 const newKey = () => "bgr44-" + crypto.randomUUID();
-function download(text: string, name: string) {
-  const url = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" })), a = document.createElement("a");
-  a.href = url; a.download = name; a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 0);
-}
-const rowName = (r: BuildStudentRow) => [r.firstName, r.familyName].filter(Boolean).join(" ") || "—";
-
-export default function BagrutBuild({ token, cohortId, onChanged, onOpenTab, onSecrets }: Props) {
+export default function BagrutBuild({ token, cohortId, withoutSubjects, onChanged, onOpenTab, onSecrets }: Props) {
   const [view, setView] = useState<BuildView | null>(null);
   const [nonce, setNonce] = useState(0);
   const [busy, setBusy] = useState(false);
@@ -33,13 +34,17 @@ export default function BagrutBuild({ token, cohortId, onChanged, onOpenTab, onS
   const [notice, setNotice] = useState("");
   const [link, setLink] = useState<{ name: string; username: string; url: string } | null>(null);
   const [code, setCode] = useState<{ name: string; code: string } | null>(null);
-  const [passwords, setPasswords] = useState<{ classId: string; className: string; list: CredentialLite[] } | null>(null);
+  const [batches, setBatches] = useState<CredentialBatch[]>([]);   // one per class
+  const [awaited, setAwaited] = useState(false);
+  const [wanted, setWanted] = useState({ accountId: "", className: "" });
   const [openClass, setOpenClass] = useState("");
   const [teacher, setTeacher] = useState({ displayName: "", username: "" });
   const [room, setRoom] = useState({ accountId: "", name: "", grade: "", schoolYear: "" });
   const [subjectTeacher, setSubjectTeacher] = useState("");
   const [chosen, setChosen] = useState<string[]>([]);
-  const classKey = useRef(newKey());   // the same class form sent again is the same class: a new key only after it was built
+  const classKey = useRef({ form: "", key: "" });   // the same class form sent again is the same class; a changed one is another class
+  const alive = useRef(true);
+  useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
   const sending = useRef(false);
   const { run, prompt } = useSecondFactorRetry(token);
   const { confirm, confirmDialog } = useConfirm();
@@ -51,42 +56,66 @@ export default function BagrutBuild({ token, cohortId, onChanged, onOpenTab, onS
   }, [token, cohortId, nonce]);
 
   // Shown once and kept nowhere: leaving the tab, the scope or the page asks first while any is on screen.
-  const secrets = link !== null || code !== null || passwords !== null;
-  useEffect(() => {
-    onSecrets(secrets);
-    if (!secrets) return;
+  const secrets = link !== null || code !== null || batches.length > 0, guarded = secrets || awaited;
+  useLayoutEffect(() => {   // in the commit that shows it: a click right after must already ask
+    onSecrets(guarded);
+    if (!guarded) return;
     const warn = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = ""; };
     window.addEventListener("beforeunload", warn);
     return () => { window.removeEventListener("beforeunload", warn); onSecrets(false); };
-  }, [secrets, onSecrets]);
+  }, [guarded, onSecrets]);
   // The form that was sent may be far below: a refusal, or the first thing shown once, is brought into view.
   const top = useRef<HTMLDivElement>(null);
   useEffect(() => { if (error || secrets) top.current?.scrollIntoView?.({ block: "start" }); }, [error, secrets]);
 
-  const act: Run = useCallback(async (call, onOk, fallback) => {
+  const act: Run = useCallback(async (call, onOk, fallback, once = false) => {
     if (sending.current) return;
     sending.current = true;
-    setBusy(true); setError(""); setNotice("");
+    setBusy(true); setAwaited(once); setError(""); setNotice("");
     try { onOk(await run(call)); } catch (e) { if (!(e instanceof SecondFactorCancelled)) setError(errorText(e, fallback)); }
-    finally { sending.current = false; setBusy(false); }
+    finally { sending.current = false; setBusy(false); setAwaited(false); }
   }, [run]);
-  const changed = () => { setNonce(n => n + 1); onChanged(); };
+  const changed = () => { setNonce(n => n + 1); onChanged(alive.current); };
+  const addPasswords = (room: BuildClass, list: CredentialLite[]) => setBatches(all => (all.some(b => b.classId === room.classId)
+    ? all.map(b => (b.classId === room.classId ? { ...b, credentials: [...b.credentials, ...list] } : b)) : [...all, openCredentialBatch(room.classId, room.name, list)]));
+  const showLink = (d: BuildInvitation) => setLink({ name: d.teacher.displayName, username: d.teacher.username, url: location.origin + location.pathname + d.invitation.invitationPath });
+  function go(place: MissingPlace) {
+    if ("tab" in place) { onOpenTab(place.tab); return; }
+    if ("classId" in place) setOpenClass(place.classId);
+    document.getElementById("eb-bg-build-" + ("section" in place ? place.section : "classes"))?.scrollIntoView?.({ block: "start" });
+  }
 
   function createTeacher(e: FormEvent) {
     e.preventDefault();
     if (link) { setError("سلّم رابط الدعوة الظاهر وأخفِه أولًا، ثم أنشئ المعلم التالي."); return; }
     void act(() => bagrutBuildApi.createTeacher(token, cohortId, teacher), d => {
-      setLink({ name: d.teacher.displayName, username: d.teacher.username, url: location.origin + location.pathname + d.invitation.invitationPath });
+      showLink(d);
       setTeacher({ displayName: "", username: "" });
       setRoom(r => ({ ...r, accountId: d.teacher.accountId }));
       setNotice("أُنشئ حساب " + d.teacher.displayName + ". سلّمه رابط الدعوة، ثم أنشئ صفه."); setNonce(n => n + 1);
-    }, "تعذّر إنشاء حساب المعلم.");
+    }, "تعذّر إنشاء حساب المعلم.", true);
+  }
+  async function reinvite(accountId: string, name: string) {
+    if (link) { setError("سلّم رابط الدعوة الظاهر وأخفِه أولًا، ثم أصدر الرابط التالي."); return; }
+    if (!(await confirm({ title: "رابط دعوة جديد", message: "يصدر رابط جديد لـ" + name + "، ويتوقف رابطه السابق.", confirmLabel: "إصدار الرابط" }))) return;
+    void act(() => bagrutBuildApi.reinviteTeacher(token, cohortId, accountId), d => { showLink(d); setNonce(n => n + 1); }, "تعذّر إصدار رابط جديد.", true);
+  }
+  function requestClass(e: FormEvent) {
+    e.preventDefault();
+    void act(() => bagrutBuildApi.requestClass(token, cohortId, wanted.accountId, wanted.className), () => { setWanted({ accountId: "", className: "" }); setNotice("أُرسل الطلب إلى المالك. ينضمّ الصف عندما يوافق."); setNonce(n => n + 1); }, "تعذّر إرسال الطلب.");
   }
   function createClass(e: FormEvent) {
     e.preventDefault();
-    void act(() => bagrutBuildApi.createClass(token, cohortId, { ...room, requestKey: classKey.current }), d => {
-      classKey.current = newKey();
-      setNotice("أُنشئ الصف «" + room.name.trim() + "» في الطبقة. أضف طلابه.");
+    const form = JSON.stringify(room);
+    if (classKey.current.form !== form) classKey.current = { form, key: newKey() };
+    void act(async () => {
+      try { return await bagrutBuildApi.createClass(token, cohortId, { ...room, requestKey: classKey.current.key }); } catch (err) {
+        if (err instanceof TeacherHttpError && err.status === 409) classKey.current = { form: "", key: "" };   // that request is over: the next one is a new class
+        throw err;
+      }
+    }, d => {
+      classKey.current = { form: "", key: "" };
+      setNotice("أُنشئ الصف «" + d.name + "» في الطبقة. أضف طلابه.");
       setRoom(r => ({ ...r, accountId: "", name: "" })); setOpenClass(d.classId); changed();
     }, "تعذّر إنشاء الصف.");
   }
@@ -97,7 +126,7 @@ export default function BagrutBuild({ token, cohortId, onChanged, onOpenTab, onS
     void act(() => bagrutBuildApi.setSubjectTeacher(token, cohortId, subjectTeacher, chosen), d => {
       if (d.enrolmentCode) setCode({ name, code: d.enrolmentCode });
       setNotice("حُفظ معلّم المادة " + name + "."); setSubjectTeacher(""); setChosen([]); setNonce(n => n + 1);
-    }, "تعذّر حفظ معلّم المادة.");
+    }, "تعذّر حفظ معلّم المادة.", true);
   }
   async function removeSubjectTeacher(accountId: string, name: string) {
     if (!(await confirm({ title: "إزالة معلّم المادة", message: "لن يرى " + name + " علامات مواده في هذه الطبقة بعدها. العلامات المسجَّلة تبقى.", confirmLabel: "إزالة" }))) return;
@@ -109,7 +138,7 @@ export default function BagrutBuild({ token, cohortId, onChanged, onOpenTab, onS
   }
 
   const teacherOptions = view?.teachers.map(t => <option key={t.accountId} value={t.accountId}>{t.displayName}</option>);
-  const batch = passwords && openCredentialBatch(passwords.classId, passwords.className, passwords.list);
+  const invited = view?.teachers.filter(t => t.reinvite) || [];
   return (
     <div className="eb-bg-build" ref={top}>
       {notice && <p className="eb-bg-done" role="status">{notice}</p>}
@@ -131,20 +160,25 @@ export default function BagrutBuild({ token, cohortId, onChanged, onOpenTab, onS
           <div className="eb-bg-actions"><button type="button" className="eb-button is-small" onClick={() => setCode(null)}>سلّمتُ الرمز، أخفِه</button></div>
         </div>
       )}
-      {passwords && batch && (
+      {batches.length > 0 && (
         <div className="eb-bg-warning" role="group" aria-label="كلمات المرور المؤقتة">
-          <p><strong>كلمات مرور طلاب «<bdi>{passwords.className}</bdi>» تظهر الآن فقط.</strong> نزّل الملف أو اطبع البطاقات قبل الإخفاء، وسلّمها للمربّي.</p>
-          <ul>{passwords.list.map(c => <li key={c.userId || c.code}><bdi>{c.displayName}</bdi> · <span dir="ltr">{c.code}</span> · <span dir="ltr">{c.password}</span></li>)}</ul>
+          <p><strong>كلمات مرور الطلاب تظهر الآن فقط.</strong> نزّل الملف أو اطبع البطاقات قبل الإخفاء، وسلّمها للمربّي.</p>
+          {batches.map(b => (
+            <div key={b.classId}>
+              <p>الصف «<bdi>{b.className}</bdi>»: <button type="button" className="eb-button is-small" aria-label={"طباعة بطاقات الدخول للصف " + b.className} onClick={() => printHtmlDocument(buildCredentialCardsHtml(b))}>طباعة بطاقات الدخول</button></p>
+              <ul>{b.credentials.map(c => <li key={c.userId || c.code}><bdi>{c.displayName}</bdi> · <span dir="ltr">{c.code}</span> · <span dir="ltr">{c.password}</span></li>)}</ul>
+            </div>
+          ))}
           <div className="eb-bg-actions">
-            <button type="button" className="eb-button is-small" onClick={() => download(buildCredentialsCsv(batch), "student-credentials.csv")}>تنزيل الملف</button>
-            <button type="button" className="eb-button is-small" onClick={() => printHtmlDocument(buildCredentialCardsHtml(batch))}>طباعة بطاقات الدخول</button>
-            <button type="button" className="eb-button is-small" onClick={() => setPasswords(null)}>إخفاء</button>
+            <button type="button" className="eb-button is-small" onClick={() => download(buildCredentialsCsv(batches), "student-credentials.csv")}>تنزيل الملف</button>
+            <button type="button" className="eb-button is-small" onClick={() => setBatches([])}>إخفاء</button>
           </div>
         </div>
       )}
 
       {!view ? !error && <p className="eb-muted" role="status">جارٍ التحميل...</p> : (
         <>
+          <BagrutBuildMissing view={view} withoutSubjects={withoutSubjects} onGo={go} />
           <section className="eb-bg-section" aria-labelledby="eb-bg-build-subjects">
             <h3 id="eb-bg-build-subjects">1. المواضيع التعليمية</h3>
             <p className="eb-bg-hint">{view.subjects.length
@@ -164,6 +198,11 @@ export default function BagrutBuild({ token, cohortId, onChanged, onOpenTab, onS
               <label className="eb-bg-field"><span>اسم المستخدم (بالإنجليزية)</span><input required dir="ltr" autoComplete="off" maxLength={64} value={teacher.username} onChange={e => setTeacher(t => ({ ...t, username: e.target.value }))} /></label>
               <button type="submit" className="eb-button" disabled={busy}>إنشاء الحساب</button>
             </form>
+            {invited.length > 0 && (
+              <ul className="eb-bg-build-list" aria-label="معلمون لم يفعّلوا حساباتهم">
+                {invited.map(t => <li key={t.accountId} className="eb-bg-build-row"><span><bdi>{t.displayName}</bdi> · لم يفعّل حسابه بعد</span><button type="button" className="eb-button is-small" disabled={busy} aria-label={"رابط دعوة جديد لـ" + t.displayName} onClick={() => void reinvite(t.accountId, t.displayName)}>رابط دعوة جديد</button></li>)}
+              </ul>
+            )}
           </section>
 
           <section className="eb-bg-section" aria-labelledby="eb-bg-build-classes">
@@ -183,12 +222,25 @@ export default function BagrutBuild({ token, cohortId, onChanged, onOpenTab, onS
                     <span><strong><bdi>{c.name}</bdi></strong>{c.teacherName && <> · المربّي: <bdi>{c.teacherName}</bdi></>} · الطلاب: {c.students}{c.archived && " · مؤرشف"}</span>
                     <button type="button" className="eb-button is-small" aria-expanded={openClass === c.classId} aria-label={"إدارة الصف " + c.name} onClick={() => setOpenClass(openClass === c.classId ? "" : c.classId)}>{openClass === c.classId ? "إغلاق" : "إدارة الصف"}</button>
                   </div>
-                  {openClass === c.classId && <ClassPanel token={token} cohortId={cohortId} room={c} busy={busy} act={act} onNotice={setNotice} onChanged={changed}
-                    onPasswords={list => setPasswords(p => ({ classId: c.classId, className: c.name, list: [...(p && p.classId === c.classId ? p.list : []), ...list] }))} passwordsElsewhere={passwords !== null && passwords.classId !== c.classId} />}
+                  {openClass === c.classId && <ClassPanel token={token} cohortId={cohortId} room={c} busy={busy} act={act} onNotice={setNotice} onChanged={changed} classes={view.homerooms} onPasswords={list => addPasswords(c, list)} />}
                 </li>
               ))}
             </ul>
+            <h4 className="eb-bg-subhead">طلب ضمّ صف قائم</h4>
+            <p className="eb-bg-hint">للصف الموجود عند معلمه قبل الطبقة. يصل الطلب إلى المالك، ولا ينضمّ الصف ولا يظهر طلابه إلا بعد موافقته.</p>
+            <form className="eb-bg-build-form" onSubmit={requestClass} aria-label="طلب ضمّ صف قائم">
+              <label className="eb-bg-field"><span>معلم الصف</span><select required value={wanted.accountId} onChange={e => setWanted(w => ({ ...w, accountId: e.target.value }))}><option value="">اختر المعلم</option>{teacherOptions}</select></label>
+              <label className="eb-bg-field"><span>اسم الصف عند معلمه</span><input required maxLength={80} value={wanted.className} onChange={e => setWanted(w => ({ ...w, className: e.target.value }))} /></label>
+              <button type="submit" className="eb-button" disabled={busy}>إرسال الطلب</button>
+            </form>
+            {view.classRequests.length > 0 && (
+              <ul className="eb-bg-build-list" aria-label="طلبات ضمّ الصفوف">
+                {view.classRequests.map(r => <li key={r.requestId} className="eb-bg-build-row"><span><strong><bdi>{r.className}</bdi></strong> · <bdi>{r.teacherName}</bdi> · {r.declined ? "رفضه المالك" : "ينتظر موافقة المالك"}</span><button type="button" className="eb-button is-small" disabled={busy} aria-label={(r.declined ? "إخفاء طلب " : "إلغاء طلب ") + r.className} onClick={() => void act(() => bagrutBuildApi.cancelClassRequest(token, cohortId, r.requestId), () => setNonce(n => n + 1), "تعذّر إلغاء الطلب.")}>{r.declined ? "إخفاء" : "إلغاء الطلب"}</button></li>)}
+              </ul>
+            )}
           </section>
+
+          {view.homerooms.some(c => !c.archived) && <BagrutLayerImport token={token} cohortId={cohortId} rooms={view.homerooms} busy={busy} act={act} onPasswords={addPasswords} onDone={text => { changed(); setNotice(text); }} />}
 
           <section className="eb-bg-section" aria-labelledby="eb-bg-build-subject-teachers">
             <h3 id="eb-bg-build-subject-teachers">4. معلّمو المواد</h3>
@@ -221,8 +273,9 @@ export default function BagrutBuild({ token, cohortId, onChanged, onOpenTab, onS
 }
 
 /** One class of the layer: its labels, its students, one new student, and a list (previewed by the server before anything is created). */
-function ClassPanel({ token, cohortId, room, busy, act, onNotice, onChanged, onPasswords, passwordsElsewhere }: {
-  token: string; cohortId: string; room: BuildClass; busy: boolean; act: Run; onNotice: (text: string) => void; onChanged: () => void; onPasswords: (list: CredentialLite[]) => void; passwordsElsewhere: boolean;
+function ClassPanel({ token, cohortId, room, classes, busy, act, onNotice, onChanged, onPasswords }: {
+  classes: BuildClass[];
+  token: string; cohortId: string; room: BuildClass; busy: boolean; act: Run; onNotice: (text: string) => void; onChanged: () => void; onPasswords: (list: CredentialLite[]) => void;
 }) {
   const classId = room.classId;
   const [students, setStudents] = useState<BuildStudent[] | null>(null);
@@ -256,7 +309,7 @@ function ClassPanel({ token, cohortId, room, busy, act, onNotice, onChanged, onP
       if (!d) return;
       setOne({ firstName: "", familyName: "", identityNumber: "" });
       onPasswords([{ ...d.student, password: d.temporaryPassword }]); done("أُضيف الطالب " + d.student.displayName + ".");
-    }, "تعذّرت إضافة الطالب.");
+    }, "تعذّرت إضافة الطالب.", true);
     if (taken) await look([one]);
   }
   async function pickFile(e: ChangeEvent<HTMLInputElement>) {
@@ -274,18 +327,17 @@ function ClassPanel({ token, cohortId, room, busy, act, onNotice, onChanged, onP
     left("valid"); setProblems(d.errors.map(x => x.displayName + ": " + x.error));
     if (d.credentials.length) onPasswords(d.credentials);
     done("استُورد " + d.imported + " طالبًا" + (d.failed ? "، وتعذّر " + d.failed + "." : "."));
-  }, "تعذّر استيراد الطلاب.");
+  }, "تعذّر استيراد الطلاب.", true);
   const enroll = () => act(() => bagrutBuildApi.enrollStudents(token, cohortId, classId, existing.map(r => r.identityNumber)), d => {
     left("existing"); setProblems(d.errors.map(x => x.identityNumber + ": " + x.error)); setOne({ firstName: "", familyName: "", identityNumber: "" });
     done("أُضيف " + d.enrolled + " طالبًا بحساباتهم نفسها. يدخل كل طالب بكلمة مروره الحالية.");
   }, "تعذّرت إضافة الطلاب.");
-  async function unenroll(s: BuildStudent) {
-    if (!(await confirm({ title: "إزالة الطالب من الصف", message: "يخرج " + s.displayName + " من هذا الصف. حسابه وصفه الأصلي ونتائجه هناك لا تتغيّر.", confirmLabel: "إزالة" }))) return;
-    await act(() => bagrutBuildApi.unenrollStudent(token, cohortId, classId, s.userId), () => done("أُزيل " + s.displayName + " من الصف."), "تعذّرت إزالة الطالب.");
+  async function cancelClass() {
+    if (!(await confirm({ title: "إلغاء الصف", message: "يُؤرشف الصف «" + room.name + "» ويخرج من الطبقة. لا يُحذف شيء نهائيًا، ويستعيده معلمه من صفوفه المؤرشفة.", confirmLabel: "إلغاء الصف" }))) return;
+    await act(() => bagrutBuildApi.cancelClass(token, cohortId, classId), () => { onNotice("أُلغي الصف «" + room.name + "»."); onChanged(); }, "تعذّر إلغاء الصف.");
   }
 
   if (room.archived) return <p className="eb-bg-hint">الصف مؤرشف، فلا يُعدَّل من هنا.</p>;
-  const blocked = busy || passwordsElsewhere;
   return (
     <div className="eb-bg-build-class" role="region" aria-label={"إدارة " + room.name}>
       <form className="eb-bg-build-form" aria-label="بيانات الصف" onSubmit={e => { e.preventDefault(); void act(() => bagrutBuildApi.updateClass(token, cohortId, classId, labels), () => done("حُفظت بيانات الصف."), "تعذّر حفظ بيانات الصف."); }}>
@@ -295,29 +347,27 @@ function ClassPanel({ token, cohortId, room, busy, act, onNotice, onChanged, onP
         <button type="submit" className="eb-button" disabled={busy}>حفظ بيانات الصف</button>
       </form>
 
-      {passwordsElsewhere && <p className="eb-bg-warning" role="status">في أعلى الصفحة كلمات مرور صف آخر. احفظها ثم أخفِها لتضيف طلابًا هنا.</p>}
       <h4 className="eb-bg-subhead">إضافة طالب</h4>
       <form className="eb-bg-build-form" aria-label="إضافة طالب" onSubmit={e => void addOne(e)}>
         <label className="eb-bg-field"><span>الاسم الشخصي</span><input required maxLength={80} value={one.firstName} onChange={e => setOne(v => ({ ...v, firstName: e.target.value }))} /></label>
         <label className="eb-bg-field"><span>اسم العائلة</span><input required maxLength={80} value={one.familyName} onChange={e => setOne(v => ({ ...v, familyName: e.target.value }))} /></label>
         <label className="eb-bg-field"><span>رقم الهوية</span><input required dir="ltr" inputMode="numeric" maxLength={9} value={one.identityNumber} onChange={e => setOne(v => ({ ...v, identityNumber: e.target.value }))} /></label>
-        <button type="submit" className="eb-button is-primary" disabled={blocked}>إضافة الطالب</button>
+        <button type="submit" className="eb-button is-primary" disabled={busy}>إضافة الطالب</button>
       </form>
 
       <h4 className="eb-bg-subhead">إضافة قائمة طلاب من ملف</h4>
       <p className="eb-bg-hint">الأعمدة: الاسم، اسم العائلة، رقم الهوية. تظهر معاينة أولًا، ولا يُنشأ أي طالب قبل موافقتك.</p>
       <div className="eb-bg-actions">
-        <input type="file" accept=".csv,.json,text/csv,application/json" aria-label="ملف الطلاب" disabled={blocked} onChange={e => void pickFile(e)} />
+        <input type="file" accept=".csv,.json,text/csv,application/json" aria-label="ملف الطلاب" disabled={busy} onChange={e => void pickFile(e)} />
         <button type="button" className="eb-button is-small" onClick={() => download(IMPORT_TEMPLATE_CSV, "students-import-template.csv")}>تنزيل نموذج</button>
       </div>
       {problems.length > 0 && <div className="eb-bg-error" role="alert"><ul>{problems.map((t, i) => <li key={i}>{t}</li>)}</ul></div>}
       {preview && (
         <div role="group" aria-label="معاينة القائمة">
           <p role="status">جديد: {valid.length} · له حساب سابق: {existing.length} · لا يُضاف: {other.length}</p>
-          {existing.length > 0 && <ul aria-label="لهم حساب سابق">{existing.map((r, i) => <li key={i}><bdi>{rowName(r)}</bdi> · <span dir="ltr">{r.identityNumber}</span>: {r.message}</li>)}</ul>}
-          {other.length > 0 && <ul aria-label="لا يُضافون">{other.map((r, i) => <li key={i}><bdi>{rowName(r)}</bdi> · <span dir="ltr">{r.identityNumber}</span>: {r.error}</li>)}</ul>}
+          <PreviewRefusals existing={existing} refused={other} />
           <div className="eb-bg-actions">
-            {valid.length > 0 && <button type="button" className="eb-button is-primary" disabled={blocked} onClick={() => void importNew()}>إنشاء {valid.length} طالبًا جديدًا</button>}
+            {valid.length > 0 && <button type="button" className="eb-button is-primary" disabled={busy} onClick={() => void importNew()}>إنشاء {valid.length} طالبًا جديدًا</button>}
             {existing.length > 0 && <button type="button" className="eb-button is-primary" disabled={busy} onClick={() => void enroll()}>إضافة {existing.length} بحساباتهم نفسها</button>}
             <button type="button" className="eb-button" onClick={() => setPreview(null)}>إلغاء</button>
           </div>
@@ -328,15 +378,11 @@ function ClassPanel({ token, cohortId, room, busy, act, onNotice, onChanged, onP
       {failed && <p className="eb-bg-error" role="alert">{failed}</p>}
       {students === null ? !failed && <p className="eb-muted" role="status">جارٍ التحميل...</p> : students.length === 0 ? <p className="eb-muted">لا طلاب في الصف بعد.</p> : (
         <ul className="eb-bg-build-list" aria-label="طلاب الصف">
-          {students.map(s => (
-            <li key={s.userId} className="eb-bg-build-row">
-              <span><bdi>{s.displayName}</bdi>{s.shared && " · أُضيف بحسابه السابق"}</span>
-              {s.shared && <button type="button" className="eb-button is-small" disabled={busy} aria-label={"إزالة " + s.displayName + " من الصف"} onClick={() => void unenroll(s)}>إزالة من الصف</button>}
-            </li>
-          ))}
+          {students.map(s => <BagrutBuildStudent key={s.userId} token={token} cohortId={cohortId} room={room} classes={classes} student={s} busy={busy} act={act} confirm={confirm} onDone={done} />)}
         </ul>
       )}
-      <p className="eb-bg-hint">تعديل بيانات طالب أو كلمة مروره يتم من صفحة مربّيه أو من المالك.</p>
+      <p className="eb-bg-hint">رقم الهوية وكلمة المرور يغيّرهما المربّي أو المالك.</p>
+      {room.mine && students !== null && students.length === 0 && <div className="eb-bg-actions"><button type="button" className="eb-button is-small" disabled={busy} onClick={() => void cancelClass()}>إلغاء هذا الصف</button></div>}
       {confirmDialog}
     </div>
   );

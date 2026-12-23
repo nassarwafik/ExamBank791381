@@ -3,12 +3,13 @@ const { withObservability } = require("../lib/observability");
 const { recordOwnerAuditEventStrict, recordOwnerChange } = require("../lib/audit-log");
 const { requireOwnerSession, stepUpDenial, NO_STORE } = require("../lib/identity/owner-session");
 const { readTeacherAccount } = require("../lib/identity/teacher-accounts");
-const { downloadJsonOrNull, uploadJsonConditional, isConcurrencyConflict, deleteBlob } = require("../lib/platform-storage");
+const { downloadJsonOrNull, listJson, uploadJsonConditional, isConcurrencyConflict, deleteBlob } = require("../lib/platform-storage");
 const { isSafeId } = require("../lib/roster-input");
+const { normalizeClassStatus } = require("../lib/class-lifecycle");
 const { isSchoolId, readSchool } = require("../lib/schools");
 const {
   MAX_HOMEROOMS, MAX_COORDINATORS, MAX_PRINCIPALS, MAX_SUBJECT_TEACHERS, validSubjectIds, isCohortId, isCoordinatorAccountId, cohortDocName, homeroomPointerName, newCohortId, normalizeCohortLabel,
-  validGraduationYear, readCohort, listCohorts, mutateCohort, principalsOf, subjectTeachersOf, twoPersonActivation, twoPersonImport, coordinatorBuild
+  validGraduationYear, readCohort, listCohorts, mutateCohort, principalsOf, subjectTeachersOf, twoPersonActivation, twoPersonImport, coordinatorBuild, classRequestsOf
 } = require("../lib/bagrut/cohorts");
 const { readTeacherMfa, isEnrolled, issueEnrolment } = require("../lib/identity/teacher-mfa");
 const { readScopeRoster, ownerCohortClasses } = require("../lib/bagrut/scope");
@@ -59,6 +60,9 @@ const { buildCohortExport } = require("../lib/bagrut/export");
 //   POST coordinator-build  { cohortId, on }              BGR44 — the layer's coordinators may build it (functions/bagrut-build.js): new
 //                                                         homeroom classes, their teachers and students, its subject teachers. Off by
 //                                                         default; turning it off is always possible
+//   POST add-homeroom's requestId · POST decline-class-request { cohortId, requestId }   BGR45 — the owner answers a coordinator's request to
+//                                                         bring an existing class in: approving IS add-homeroom (a class of the teacher
+//                                                         the request names); declining keeps the request, marked, for the coordinator
 //   POST retention          { keepYears: 1..15 | null, expectedRev }   BGR38 — how long an ARCHIVED layer is kept before the owner's card
 //                                                         shows it «due for deletion». NOTHING is deleted automatically: the owner
 //                                                         deletes a due layer himself with delete-cohort below. null (the default):
@@ -101,8 +105,12 @@ async function handler(request, deps = {}, obs = null) {
   try {
     if (method === "GET" && !action) {
       const kept = await retention.readRetention(container, deps);   // BGR38: null when not understood → no layer is due
-      const out = [];
-      for (const cohort of await listCohorts(container)) {
+      const out = [], cohorts = await listCohorts(container);
+      // BGR45: a waiting request names a teacher and a class; the owner chooses among that teacher's active classes outside any layer.
+      const waiting = cohort => (cohort.status === "active" ? classRequestsOf(cohort).filter(r => !r.declinedAt) : []);
+      const allClasses = cohorts.some(c => waiting(c).length) ? await (deps.listJson || listJson)(container, CLASS_PREFIX) : [];
+      const inLayers = new Set(cohorts.flatMap(c => c.homerooms.map(h => h.classId)));
+      for (const cohort of cohorts) {
         const homerooms = [];
         for (const h of cohort.homerooms) {
           const classroom = await downloadJsonOrNull(container, CLASS_PREFIX + h.classId + ".json");
@@ -127,6 +135,8 @@ async function handler(request, deps = {}, obs = null) {
         const rules = await activeRules(container, cohort.cohortId, deps);
         const subjects = rules ? rules.compiled.rules.subjects.map(x => ({ subjectId: x.subjectId, label: String((x.labels && (x.labels.ar || x.labels.he)) || x.subjectId) })) : [];
         out.push({ cohortId: cohort.cohortId, label: cohort.label, graduationYear: cohort.graduationYear, schoolId: cohort.schoolId || null, status: cohort.status, archivedAt: cohort.archivedAt || null, twoPersonActivation: twoPersonActivation(cohort), twoPersonImport: twoPersonImport(cohort), coordinatorBuild: coordinatorBuild(cohort),
+          classRequests: waiting(cohort).map(r => ({ requestId: r.requestId, accountId: r.accountId, className: r.className, requestedAt: r.requestedAt || null,
+            classes: allClasses.filter(k => k && k.ownerId === r.accountId && isSafeId(String(k.classId || "")) && normalizeClassStatus(k) !== "archived" && !inLayers.has(k.classId)).map(k => ({ classId: k.classId, name: String(k.name || "") })) })),
           retentionDueAt: kept ? retention.dueAt(cohort, kept.keepYears) : null, retentionDue: kept ? retention.isDue(cohort, kept.keepYears, nowMs) : false, homerooms, coordinators, principals, subjectTeachers, subjects });
       }
       return reply(200, { ok: true, cohorts: out, unfinished: await listUnfinishedDeletions(container), retention: kept });
@@ -271,6 +281,15 @@ async function handler(request, deps = {}, obs = null) {
         return reply(200, { ok: true, cohortId, [field]: on, changed: true });
       }, { write });
     }
+    if (action === "decline-class-request") {
+      const requestId = String(body.requestId || "");
+      const open = r => r.requestId === requestId && !r.declinedAt;
+      if (!classRequestsOf(cohort).some(open)) return reply(409, { ok: false, code: "BAGRUT_REQUEST_STALE", error: "تغيّر الطلب أو أُلغي. حدّث الصفحة." });
+      return await recordOwnerChange(container, event("class-request-declined", { details: { requestId } }), async () => {
+        await mutateCohort(container, cohortId, c => ({ ...c, classRequests: classRequestsOf(c).map(r => (open(r) ? { ...r, declinedAt: iso } : r)), updatedAt: iso }));
+        return reply(200, { ok: true, cohortId });
+      }, { write });
+    }
     if (action === "coordinator-build") {
       if (body.on !== true && body.on !== false) return bad("BAGRUT_BUILD_INVALID", "اختر تشغيل بناء الطبقة للمركّز أو إيقافه.");
       const on = body.on;
@@ -293,7 +312,12 @@ async function handler(request, deps = {}, obs = null) {
         if (!classroom || String(classroom.classId || "") !== classId) return reply(404, { ok: false, code: "CLASS_NOT_FOUND", error: "الصف غير موجود." });
         if (!isCoordinatorAccountId(classroom.ownerId)) return reply(409, { ok: false, code: "BAGRUT_CLASS_HAS_NO_TEACHER", error: "الصف التربوي يجب أن يكون لمعلّم له حساب في لوحة المالك." });
         if (!cohort.homerooms.some(h => h.classId === classId) && cohort.homerooms.length >= MAX_HOMEROOMS) return reply(409, { ok: false, code: "BAGRUT_TOO_MANY_HOMEROOMS", error: "بلغت الطبقة الحد الأقصى من الصفوف." });
-        return await recordOwnerChange(container, event("homeroom-added", { details: { classId, className: String(classroom.name || ""), teacherId: classroom.ownerId } }), async () => {
+        // BGR45: approving a request — it must still be waiting, and for a class of the teacher it names.
+        const requestId = body.requestId === undefined ? "" : String(body.requestId);
+        const answers = c => classRequestsOf(c).some(r => r.requestId === requestId && !r.declinedAt && r.accountId === classroom.ownerId);
+        const stale = () => reply(409, { ok: false, code: "BAGRUT_REQUEST_STALE", error: "تغيّر الطلب أو أُلغي. حدّث الصفحة." });
+        if (requestId && !answers(cohort)) return stale();
+        return await recordOwnerChange(container, event("homeroom-added", { details: { classId, className: String(classroom.name || ""), teacherId: classroom.ownerId, ...(requestId ? { requestId } : {}) } }), async () => {
           // The pointer first (create-only): it is what makes a class the homeroom of ONE cohort, whatever races.
           try { await uploadJsonConditional(container, pointerName, { schemaVersion: 1, classId, cohortId }, null); } catch (e) {
             if (!isConcurrencyConflict(e)) throw e;
@@ -303,7 +327,8 @@ async function handler(request, deps = {}, obs = null) {
           let added = false;
           await mutateCohort(container, cohortId, c => {
             added = !c.homerooms.some(h => h.classId === classId);
-            return added ? { ...c, homerooms: [...c.homerooms, { classId, addedAt: iso, addedBy: actor }], updatedAt: iso } : c;
+            const next = requestId ? { ...c, classRequests: classRequestsOf(c).filter(r => r.requestId !== requestId) } : c;
+            return added ? { ...next, homerooms: [...c.homerooms, { classId, addedAt: iso, addedBy: actor }], updatedAt: iso } : next;
           });
           return { ...reply(200, { ok: true, cohortId, classId }), ...(added ? {} : { notApplied: "already-a-homeroom" }) };
         }, { write });

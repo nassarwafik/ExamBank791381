@@ -72,7 +72,7 @@ describe("BGR44 the coordinator builds the layer", () => {
     type(one, "الاسم الشخصي", "طالب"); type(one, "اسم العائلة", "جديد"); type(one, "رقم الهوية", "000000501");
     fireEvent.submit(one);
     expect((await screen.findByRole("group", { name: "كلمات المرور المؤقتة" })).textContent).toContain("000000501");
-    await waitFor(() => expect(within(screen.getByRole("list", { name: "طلاب الصف" })).getAllByRole("listitem").map(li => li.textContent)).toEqual(["طالب جديد"]));
+    await waitFor(() => expect(within(screen.getByRole("list", { name: "طلاب الصف" })).getAllByRole("listitem").map(li => li.querySelector("bdi")?.textContent)).toEqual(["طالب جديد"]));
     expect(posts()).toEqual([["create-teacher", 201], ["create-class", 201], ["add-student", 201]]);
 
     // passwords and a link are on screen: leaving asks first
