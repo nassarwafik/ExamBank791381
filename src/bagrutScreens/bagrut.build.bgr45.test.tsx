@@ -5,6 +5,8 @@ import { createRequire } from "node:module";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { act, render, cleanup, screen, fireEvent, within, waitFor } from "@testing-library/react";
 import BagrutPage from "./BagrutPage";
+import BagrutBuildMissing from "./BagrutBuildMissing";
+import type { BuildView } from "./bagrutApi";
 import OwnerBagrut from "../owner/OwnerBagrut";
 import { buildCredentialsCsv } from "../students/credentialSheets";
 import { openCredentialBatch } from "../credentialBatch";
@@ -219,6 +221,19 @@ describe("BGR45 review of BGR45: the screens", () => {
     fireEvent.click(again);
     expect(await screen.findByText("استُورد 2 طالبًا إلى صفوف الطبقة.")).toBeTruthy();
     expect(document.body.textContent).toContain("«صف مجهول»: لا صف بهذا الاسم في الطبقة");
+  });
+});
+
+describe("BGR45 a student counted twice", () => {
+  it("in an archived class: the owner is the one who takes the class out", () => {
+    const room = (classId: string, archived: boolean) => ({ classId, name: "صف " + classId, grade: "", schoolYear: "", archived, teacherId: "", teacherName: "", teacherPending: false, students: 1, mine: false });
+    const view = (archived: boolean) => ({ ok: true, homerooms: [room("1", false), room("2", archived)], teachers: [], subjectTeachers: [], classRequests: [], subjects: [] }) as unknown as BuildView;
+    const twice = [{ name: "طالب", classes: [{ classId: "1", name: "صف 1" }, { classId: "2", name: "صف 2" }] }];
+    const { rerender, container } = render(<BagrutBuildMissing view={view(false)} withoutSubjects={[]} twice={twice} onGo={() => {}} />);
+    expect(container.textContent).toContain("أزله من الصف الذي أُضيف إليه بحسابه");
+    rerender(<BagrutBuildMissing view={view(true)} withoutSubjects={[]} twice={twice} onGo={() => {}} />);
+    expect(container.textContent).toContain("يخرجه المالك من الطبقة");
+    expect(container.textContent).not.toContain("أزله من الصف");
   });
 });
 
