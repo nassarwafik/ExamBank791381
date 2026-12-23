@@ -1,0 +1,72 @@
+import { describe, it, expect } from "vitest";
+import { createRequire } from "node:module";
+
+// Phase S1 — newly published advisories against the API's shipped dependencies:
+//   domutils <= 4.0.2 (reached through sanitize-html -> htmlparser2): deeply nested documents overflow the call stack in
+//     textContent(), findOne(), existsOne() and getElementById(), and make find()/compareDocumentPosition() quadratic
+//     (GHSA-f3vc-4w2g-4762, GHSA-5pwf-qwq7-cwxj, GHSA-qx47-vpjg-465w, GHSA-pvqx-4ghw-x6gp, GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr);
+//   fast-xml-parser <= 5.12.0 (reached through @azure/storage-blob -> @azure/core-xml parseXML, which validates every
+//     response first): quadratic validation of an attribute section with a long whitespace run and a stray "="
+//     (GHSA-7cfw-w2rf-f3jc; GHSA-474x-hrwr-fgx4 needs stopNodes, which storage-blob does not set).
+// Every copy below is resolved exactly as the shipped API code resolves it (from the importing package's own location).
+const apiRequire = createRequire(new URL("../src/lib/html-extract.js", import.meta.url));
+const sanitizeRequire = createRequire(apiRequire.resolve("sanitize-html"));
+const htmlparser2 = sanitizeRequire("htmlparser2");
+const blobRequire = createRequire(apiRequire.resolve("@azure/storage-blob"));
+const { parseXML } = blobRequire("@azure/core-xml");
+const { extractPages } = apiRequire("./html-extract.js");
+
+const DEPTH = 20000;
+const deeplyNested = (inner) => "<div>".repeat(DEPTH) + inner + "</div>".repeat(DEPTH);
+
+describe("S1 — the HTML parser's DOM helpers survive a deeply nested document (fail-first: RangeError on domutils 4.0.2)", () => {
+  const doc = htmlparser2.parseDocument(deeplyNested('<p id="deep">نص عميق</p>'));
+  const isDeepParagraph = (node) => node.type === "tag" && node.name === "p";
+
+  it("textContent() and getText() return the deepest text instead of overflowing the call stack", () => {
+    expect(htmlparser2.DomUtils.textContent(doc)).toBe("نص عميق");
+    expect(htmlparser2.DomUtils.getText(doc.children)).toBe("نص عميق");
+  });
+
+  it("findOne(), existsOne() and getElementById() reach the deepest element instead of overflowing the call stack", () => {
+    expect(htmlparser2.DomUtils.findOne(isDeepParagraph, doc.children)?.attribs.id).toBe("deep");
+    expect(htmlparser2.DomUtils.existsOne(isDeepParagraph, doc.children)).toBe(true);
+    expect(htmlparser2.DomUtils.getElementById("deep", doc.children)?.name).toBe("p");
+  });
+});
+
+describe("S1 — the import sanitizer path on a deeply nested teacher upload (PIN: sanitize-html streams and never calls domutils)", () => {
+  it("extractPages() sanitizes a deeply nested HTML file and keeps its text, dropping disallowed markup", async () => {
+    const html = deeplyNested('<p>سؤال 1: ما هو 2+2؟</p><script>alert(1)</script><img src="https://example.invalid/x.png">');
+    const result = await extractPages(Buffer.from(html, "utf8"));
+    expect(result.pages).toHaveLength(1);
+    expect(result.pages[0].text).toContain("سؤال 1: ما هو 2+2؟");
+    expect(result.pages[0].text).not.toContain("alert");
+    expect(result.pages[0].text).not.toContain("example.invalid");
+    expect(result.warnings).toEqual([]);
+  });
+});
+
+describe("S1 — the Blob Storage XML parser keeps its behaviour (PIN of the parse results storage-blob relies on)", () => {
+  it("parses a List Blobs response shape with entities and Arabic text exactly as before", async () => {
+    const xml = '<?xml version="1.0" encoding="utf-8"?>'
+      + '<EnumerationResults ServiceEndpoint="https://account.blob.core.windows.net/" ContainerName="exams">'
+      + "<Prefix>imports/</Prefix><Blobs>"
+      + "<Blob><Name>imports/imp-1/manifest.json</Name><Properties><Content-Length>42</Content-Length></Properties></Blob>"
+      + "<Blob><Name>imports/imp-2/اختبار &amp; &lt;1&gt;.json</Name><Properties><Content-Length>0</Content-Length></Properties></Blob>"
+      + "</Blobs><NextMarker /></EnumerationResults>";
+    const parsed = await parseXML(xml);
+    expect(parsed.$).toEqual({ ServiceEndpoint: "https://account.blob.core.windows.net/", ContainerName: "exams" });
+    expect(parsed.Prefix).toBe("imports/");
+    expect(parsed.Blobs.Blob.map((blob) => blob.Name)).toEqual([
+      "imports/imp-1/manifest.json",
+      "imports/imp-2/اختبار & <1>.json"
+    ]);
+    expect(parsed.Blobs.Blob[0].Properties["Content-Length"]).toBe("42");
+    expect(parsed.NextMarker).toBe("");
+  });
+
+  it("still rejects an attribute section with a long whitespace run and a stray '=' (the GHSA-7cfw-w2rf-f3jc shape)", async () => {
+    await expect(parseXML(`<a${" ".repeat(20000)}=x></a>`)).rejects.toMatchObject({ err: { code: "InvalidAttr" } });
+  });
+});
