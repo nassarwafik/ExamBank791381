@@ -74,6 +74,13 @@ beforeEach(() => {
 });
 afterEach(() => { cleanup(); vi.restoreAllMocks(); setNavigatorOnline(true); });
 
+// B2 — the automatic retries of a failed save wait about 2 s, 5 s, 10 s and 20 s (±20 %); a faked clock (advancing on its own) skips
+// over them until the retries are exhausted.
+const useClock = () => vi.useFakeTimers({ shouldAdvanceTime: true, toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "performance"] });
+async function skipToSaveError(r: ReturnType<typeof mount>) {
+  for (let i = 0; i < 20 && !saveState(r).includes("تعذر حفظ التغييرات"); i++) await vi.advanceTimersByTimeAsync(5000);
+  await waitFor(() => expect(saveState(r)).toContain("تعذر حفظ التغييرات"));
+}
 // UX-7b-2: the final submit lives on the review screen (last question → "مراجعة الإجابات" → "تسليم الامتحان"); the shared ConfirmDialog stays the gate.
 async function pressSubmit() { fireEvent.click(await screen.findByRole("button", { name: "مراجعة الإجابات" })); fireEvent.click(await screen.findByRole("button", { name: "تسليم الامتحان" })); }
 describe("R10/R11 — save indicator + offline UX", () => {
@@ -162,11 +169,14 @@ describe("R10/R11 — save indicator + offline UX", () => {
 
   it("K: HTTP 500 → retrying then error with the R9 tracking code; not classified as offline", async () => {
     saveHandler = () => jsonH(500, { ok: false, error: "تعذر الحفظ التلقائي." }, "save-500-id");
-    const r = mount();
-    await typeAnswer(r, "إجابة");
-    await waitFor(() => expect(saveState(r)).toContain("تعذر حفظ التغييرات"), { timeout: 15000 });
-    expect(r.container.querySelector(".iex-error")?.textContent || "").toContain("رمز التتبع: save-500-id");
-    expect(saveState(r)).not.toContain("غير متصل");           // a 500 is not "offline"
+    useClock();
+    try {
+      const r = mount();
+      await typeAnswer(r, "إجابة");
+      await skipToSaveError(r);
+      expect(r.container.querySelector(".iex-error")?.textContent || "").toContain("رمز التتبع: save-500-id");
+      expect(saveState(r)).not.toContain("غير متصل");           // a 500 is not "offline"
+    } finally { vi.useRealTimers(); }
   }, 20000);
 
   it("N: submit saves the latest snapshot FIRST, then submits (saveDraft before submit)", async () => {
@@ -202,14 +212,17 @@ describe("R10/R11 — save indicator + offline UX", () => {
   });
 
   it("Q: manual retry (error state) resyncs then re-saves the latest snapshot without a new revision", async () => {
-    saveHandler = (n) => n <= 4 ? json(500, { ok: false, error: "خطأ" }) : json(200, { ok: true, savedAt: "2026-01-01T10:33:00.000Z" });
-    const r = mount();
-    await typeAnswer(r, "answer");
-    await waitFor(() => expect(saveState(r)).toContain("تعذر حفظ التغييرات"), { timeout: 15000 });
-    const btn = r.container.querySelector(".iex-retry-save") as HTMLButtonElement;
-    expect(btn).toBeTruthy();
-    fireEvent.click(btn);
-    await waitFor(() => expect(saveState(r)).toContain("تم الحفظ"), { timeout: 3000 });
+    saveHandler = (n) => n <= 5 ? json(500, { ok: false, error: "خطأ" }) : json(200, { ok: true, savedAt: "2026-01-01T10:33:00.000Z" });   // B2: five tries before the error
+    useClock();
+    try {
+      const r = mount();
+      await typeAnswer(r, "answer");
+      await skipToSaveError(r);
+      const btn = r.container.querySelector(".iex-retry-save") as HTMLButtonElement;
+      expect(btn).toBeTruthy();
+      fireEvent.click(btn);
+      await waitFor(() => expect(saveState(r)).toContain("تم الحفظ"), { timeout: 3000 });
+    } finally { vi.useRealTimers(); }
   }, 20000);
 
   it("R/S: beforeunload warns while dirty and does not warn after a confirmed save", async () => {

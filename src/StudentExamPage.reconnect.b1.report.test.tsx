@@ -109,6 +109,12 @@ const next = () => fireEvent.click(screen.getByRole("button", { name: "التا�
 const reads_ = () => log.filter(e => e === "get").length;
 // The faked clock advances on its own; the back-offs are skipped over explicitly.
 const useClock = () => vi.useFakeTimers({ shouldAdvanceTime: true, toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "performance"] });
+// B2 — a failed save is retried automatically after about 2 s, 5 s, 10 s and 20 s (±20 %): five tries in all. Skip over them until
+// the given number of failed tries is logged.
+async function skipSaveRetries(fails: number) {
+  for (let i = 0; i < 20 && log.filter(e => e === "saveDraft-fail").length < fails; i++) await vi.advanceTimersByTimeAsync(5000);
+  await waitFor(() => expect(log.filter(e => e === "saveDraft-fail").length).toBe(fails));
+}
 
 beforeEach(() => {
   window.scrollTo = (() => {}) as unknown as typeof window.scrollTo;
@@ -122,7 +128,7 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); setNavigatorOnline(true); });
 
 // Attempt 1: the student answers q1 (saved), then reaches qn, whose card cannot be displayed. The report's own save fails on every
-// try (the network drops each request; four tries), so the server never confirmed the report: the page counts it as unsaved.
+// try (the network drops each request; five tries since B2), so the server never confirmed the report: the page counts it as unsaved.
 async function answeredWithUnconfirmedReport(mode: Mode) {
   server = stateFor(mode);
   render(<StudentExamPage token="t" assignment={assignmentFor(mode) as never} studentName="أحمد" className="الحادي عشر" onBack={vi.fn()} onLogout={vi.fn()} />);
@@ -130,13 +136,12 @@ async function answeredWithUnconfirmedReport(mode: Mode) {
   fireEvent.click(screen.getByLabelText("القدس"));
   await vi.advanceTimersByTimeAsync(900);
   await waitFor(() => expect(log).toContain("saveDraft"));
-  writes.push("fail", "fail", "fail", "fail");
+  writes.push("fail", "fail", "fail", "fail", "fail");
   next();
   await screen.findByTestId("question-recovery");
   await vi.advanceTimersByTimeAsync(1300);                               // the report's sync fires…
   await waitFor(() => expect(log.filter(e => e === "saveDraft-fail").length).toBe(1));
-  await vi.advanceTimersByTimeAsync(7100);                               // …and its retries (1 s, 2 s, 4 s) fail too
-  await waitFor(() => expect(log.filter(e => e === "saveDraft-fail").length).toBe(4));
+  await skipSaveRetries(5);                                              // …and its retries (B2: 2 s, 5 s, 10 s, 20 s) fail too
   expect(saves.length).toBe(1);
   expect(saves[0].renderFailures).toBeUndefined();                      // the server holds the answer, not the report
 }
@@ -249,12 +254,11 @@ describe("B1 review fix 2 — no write while a submit or a time-up finalize runs
     fireEvent.click(screen.getByLabelText("القدس"));
     await vi.advanceTimersByTimeAsync(900);
     await waitFor(() => expect(log).toContain("saveDraft"));
-    writes.push("fail", "fail", "fail", "fail");
+    writes.push("fail", "fail", "fail", "fail", "fail");
     next();
     await screen.findByTestId("question-recovery");
     await vi.advanceTimersByTimeAsync(1300);
-    await vi.advanceTimersByTimeAsync(7100);
-    await waitFor(() => expect(log.filter(e => e === "saveDraft-fail").length).toBe(4));
+    await skipSaveRetries(5);
     await toReview();
     submitGate = deferred();
     finalizeGate = deferred();

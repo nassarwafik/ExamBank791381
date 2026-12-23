@@ -428,7 +428,7 @@ describe("UX-7b-1 — source guards", () => {
     expect(s).not.toMatch(/fetch\(|navigator\.onLine|Date\.now|localStorage/);
     expect(p).toContain("deriveSaveState({localRevision:revision.current,savedRevision:savedRevision.current,saving,retrying,errorExhausted:saveError,online})");
     expect(p).toContain("},800);");
-    expect(p).toContain("[1000,2000,4000][attempt]");
+    expect(p).toContain("next=saveRetryDelay(saveFailures.current,Math.random(),remaining)");   // B2: the retry policy (saveRetry.ts)
     expect(p).toContain("saveQueue.current=saveQueue.current.catch(()=>{}).then(()=>saveDraftSnapshot(");
     expect(p).toContain("expectedAttemptNumber:attemptCtx.attemptNumber,expectedStartedAt:attemptCtx.startedAt");
     expect(p).toContain("shouldWarnBeforeUnload(revision.current,savedRevision.current)");

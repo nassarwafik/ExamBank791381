@@ -430,7 +430,7 @@ describe("B1 review fix — the reconnect check is retried automatically", () =>
     await waitFor(() => expect(log.slice(1)).toEqual(["get"]));
     expect(saveLabel(r)).not.toContain("تم الحفظ");
     await vi.advanceTimersByTimeAsync(1100);                            // check retried → ok → write fails → the write's own retry
-    await vi.advanceTimersByTimeAsync(1100);
+    await vi.advanceTimersByTimeAsync(2500);                            // (B2: about 2 s after the failure, jittered ×0.8–1.2)
     await waitFor(() => expect(saveLabel(r)).toContain("تم الحفظ"));
     expect(log.slice(1)).toEqual(["get", "get", "save-fail", "save:" + JSON.stringify({ q1: { kind: "text", value: "متذبذب" } })]);
     expect((server.draftAnswers as Record<string, { value: string }>).q1.value).toBe("متذبذب");
