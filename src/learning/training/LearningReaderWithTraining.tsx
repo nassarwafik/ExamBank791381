@@ -25,7 +25,7 @@ type View = { kind: "reader"; pageId?: string; presentation?: boolean } | { kind
  *
  * `client === null` → no session → the Reader renders with no training host (generic cards, zero requests).
  */
-export default function LearningReaderWithTraining({ courseId, bookTools, bookColumns, api, onExit, exitLabel, client, actor, onTrainingSubmitted, study = null, codeRun = null, onStudyPointsEarned, initialPageId, initialModuleId, onPageChange: onPageChangeProp, embedded = false, visitedScope, searchScope, onSearchOpen, searchProviderFactory, annotations = null, formAttachToken }: {
+export default function LearningReaderWithTraining({ courseId, bookTools, bookColumns, api, onExit, exitLabel, client, actor, onTrainingSubmitted, study = null, codeRun = null, onStudyPointsEarned, initialPageId, initialModuleId, onPageChange: onPageChangeProp, embedded = false, visitedScope, searchScope, onSearchOpen, searchProviderFactory, annotations = null, formAttachToken, networkLabDraftKey }: {
   courseId: string;
   /** DG21 — the STUDENT's session for the book's diagram editor «أرفق بالاستمارة» (passed to the reader's tool bar). */
   formAttachToken?: string;
@@ -73,6 +73,9 @@ export default function LearningReaderWithTraining({ courseId, bookTools, bookCo
   annotations?: AnnotationsClient | null;
   /** L3-7 — the search provider, forwarded to the Reader. */
   searchProviderFactory?: SearchProviderFactory;
+  /** B5 — the student's own name for the book's network-lab draft, forwarded for STUDENT sessions only: a student session without one
+   *  keeps and reads none (never the device-wide draft); a teacher preview keeps the device-wide one, whatever a host passes. */
+  networkLabDraftKey?: string;
 }) {
   const [view, setView] = useState<View>({ kind: "reader", pageId: initialPageId });
   const [list, setList] = useState<ListState>({ kind: "loading" });
@@ -229,6 +232,7 @@ export default function LearningReaderWithTraining({ courseId, bookTools, bookCo
       onSearchOpen={onSearchOpen}
       searchProviderFactory={searchProviderFactory}
       annotations={actor === "student" ? annotations : null}
+      networkLabDraftKey={actor === "student" ? networkLabDraftKey ?? "" : undefined}
     />
   );
 }

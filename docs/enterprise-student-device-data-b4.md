@@ -21,7 +21,7 @@ rows of B3 §1.1 are unchanged. The rest:
 | Reader "visited" marks | `eb.learning.visited.v1:student:<userId>:<courseId>` | the student only (21E L2-B), the id in the name, kept after sign-out | opaque owner in the name; cleared at sign-out (§3). **Added to the scope**: B3 §1.2 lists it under O7 |
 | Course-book tool drafts (C#, SQL, XML, web, regex, runtime, diagram, network lab, trace tables) | `eb.csharpEditor.draft.v1:<courseId>`, `eb.sqlEditor.draft.v1`, …, `eb.diagramEditor.draft.v1`, `eb.networkLab.draft.v1`, `labTraceTables` | per device | **unchanged** — owner decision CE5 §6-2 (book practice only, on the device, never in an exam) |
 | Book network-build exercise drafts | `eb.networkBuild.v1.<blockId>` (`NetworkBuildActivity`) | per device | **unchanged** — B3's inventory (§1.2) lists it ("network build") among the course-book tool drafts; per device, as CE5's. Listed for the owner (§7, B4-Q5) |
-| The project editor's «من مختبر الشبكات» | reads the books' network-lab draft `eb.networkLab.draft.v1` (DG7) | per device (CE5) | unchanged in B4: it is the book's draft, which the book's tool bar already shows to anyone on the device. **Known, pre-existing** (§8): from a project it can bring the previous student's network into this student's drawing — binding it to the student is an **approved next phase** |
+| The project editor's «من مختبر الشبكات» | reads the books' network-lab draft `eb.networkLab.draft.v1` (DG7) | per device (CE5) | unchanged in B4: it is the book's draft, which the book's tool bar already shows to anyone on the device. **Known, pre-existing** (§8): from a project it can bring the previous student's network into this student's drawing — binding it to the student is an **approved next phase**. **Superseded in part by B5** (`docs/enterprise-student-network-lab-draft-b5.md`): a student's book lab and «من مختبر الشبكات» use the student's own draft |
 | Offline lab page programs | `eb.csharpEditor.draft.v1:offline-lab` | per device; the page has no sign-in | unchanged (CE5, §24 of the C# lab record) |
 | Preferences (theme, motion, reading settings, docked index, editor and studio settings, push card, install card) | device | no personal data | unchanged |
 | Session, live challenge, timer notices, reload markers | per tab | gone with the tab | unchanged |
@@ -365,4 +365,7 @@ the coordinator). The defaults of B4-Q1 and B4-Q2 are kept as **owner decisions*
   `eb.networkLab.draft.v1`. On a shared computer a student can draw the previous student's network-lab topology into their own project
   drawing and attach it to the project's exam form. B4 does not change it (the network lab is a book tool, CE5). **Approved next
   phase** (owner decision of 2026-12-23): a small phase binds the network-lab draft to the student. No code for it in B4.
+  **Superseded in part — see B5** (`docs/enterprise-student-network-lab-draft-b5.md`): a student's book lab keeps its draft under the
+  student's opaque owner, the project editor's «من مختبر الشبكات» reads only that one, and the student's own sign-out removes it (after
+  asking when it holds a network). The device-wide draft stays the teacher's book draft and is never read for a student (B5-Q1).
 - **A book's diagram editor and network lab** keep their per-device drafts (CE5), which anyone at the book sees.
