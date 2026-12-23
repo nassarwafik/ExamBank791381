@@ -12,6 +12,7 @@ on:
       - "api/src/functions/student-bagrut.js"
       - "api/src/functions/owner-bagrut.js"
       - "api/src/functions/manage-students.js"
+      - "api/src/lib/teacher-transfer.js"
       - "api/src/lib/shared-finalization/bagrut/**"
       - "api/tests/bagrut-*.test.js"
       - "api/tests/student-bagrut-*.test.js"

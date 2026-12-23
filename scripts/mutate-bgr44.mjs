@@ -25,7 +25,7 @@ export const MUTANTS = [
   one(9, "the request chooses the new teacher's access", ROUTE, "presetId: TEACHER_PRESET.id, presetVersion: TEACHER_PRESET.version,", "presetId: body.presetId || TEACHER_PRESET.id, presetVersion: body.presetVersion || TEACHER_PRESET.version,"),
   one(10, "a class is created for a suspended teacher", ROUTE, " && a.status !== \"suspended\"", ""),
   one(11, "the preview tells the student's teacher, class and id", ROUTE, "preview = rows.map(coordinatorRow);", "preview = rows;"),
-  one(12, "naming an existing account is not recorded", ROUTE, "(Object.values(counts).some(Boolean) ? recordOwnerChange(", "(Object.values(counts).some(n => n < 0) ? recordOwnerChange("),
+  one(12, "a look-up is not recorded", ROUTE, "      if (!Object.values(counts).some(Boolean)) return answer();\n", "      return answer();\n"),
   one(13, "adding a student names who holds the number", ROUTE, "identityNumber: body.identityNumber }, { visible: async () => false,", "identityNumber: body.identityNumber }, { visible: null,"),
   one(14, "an import names who holds the number", ROUTE, "{ importId: body.importId, visible: async () => false,", "{ importId: body.importId, visible: null,"),
   one(15, "a class in another layer is taken", ROUTE, "(await dl(homeroomPointerName(classId)))?.cohortId !== cohortId)", "false)"),

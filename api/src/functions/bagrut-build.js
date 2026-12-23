@@ -16,6 +16,7 @@ const { isStudentClassMember, isStudentInClass, isStudentSharedIn, studentClassI
 const { enrollStudents, unenrollStudent, EnrollmentRefusal } = require("../lib/shared-enrollment");
 const { buildNewClassroomDocument, classIdForRequestKey, normalizeClassFields, updateClassLabels, changeClassLifecycle, CLASS_PREFIX } = require("./manage-classrooms");
 const { addStudentToClass, importStudentsToClass, updateStudentProfile, studentErrorReply, normalizeBulkStudents, buildImportPreview, MAX_IMPORT_ROWS } = require("./manage-students");
+const { addToRosterIndex, removeFromRosterIndex } = require("../lib/class-roster-index");
 const { previewStudentTransfer, transferStudent, TransferRefusal, ownerOfStudent } = require("../lib/teacher-transfer");
 const { applyClassLifecycleAction } = require("../lib/class-lifecycle");
 
@@ -215,12 +216,18 @@ async function handler(request, deps = {}, obs = null) {
     if (action === "reinvite-teacher") {
       const accountId = param("accountId");
       const account = isCoordinatorAccountId(accountId) ? await readTeacherAccount(container, accountId) : null;
-      const leads = c => c.coordinators.some(x => x.accountId === accountId) || principalsOf(c).some(x => x.accountId === accountId);
-      if (!canReinvite(account) || (await listCohorts(container)).some(leads)) return reply(409, { ok: false, code: "REINVITE_REFUSED", error: "لا يصدر رابط جديد من هنا إلا لمعلم أُنشئ من هذه الطبقة ولم يضع كلمة مروره ولم يغيّر المالك حسابه بعدها. غير ذلك يتم من المالك." });
+      // … and what the account opens is this layer's alone: no part in another layer, no lead of any, no class from outside this one.
+      const has = list => list.some(x => x.accountId === accountId);
+      const cancelledHere = c => c.bagrutCancelled?.cohortId === cohortId && normalizeClassStatus(c) === "archived" && !(c.studentIds || []).length;   // taken back from here, empty
+      const opensMore = async () => (await listCohorts(container)).some(c => has(c.coordinators) || has(principalsOf(c)) || (c.cohortId !== cohortId && has(subjectTeachersOf(c))))
+        || (await storage.listJson(container, CLASS_PREFIX)).some(c => c && c.ownerId === accountId && !scope.classIds.includes(c.classId) && !cancelledHere(c));
+      if (!canReinvite(account) || await opensMore()) return reply(409, { ok: false, code: "REINVITE_REFUSED", error: "لا يصدر رابط جديد من هنا إلا لمعلم أُنشئ من هذه الطبقة ولم يضع كلمة مروره ولم يغيّر المالك حسابه بعدها. غير ذلك يتم من المالك." });
       const inv = newInvitation("invite", nowMs);
       return await change(event("teacher-reinvited", { targetType: "teacher-account", targetId: accountId, targetLabel: account.username }), async () => {
+        const changed = () => new BuildRefusal(reply(409, { ok: false, code: "REINVITE_REFUSED", error: "تغيّر حساب المعلم للتو. حدّث الصفحة." }));
+        if (await opensMore()) throw changed();
         await mutateTeacherAccount(container, accountId, a => {
-          if (!canReinvite(a)) throw new BuildRefusal(reply(409, { ok: false, code: "REINVITE_REFUSED", error: "تغيّر حساب المعلم للتو. حدّث الصفحة." }));
+          if (!canReinvite(a)) throw changed();
           return { ...a, invitation: issuedHere(inv), updatedAt: iso };
         });
         await writeInvitationPointer(container, inv.token, accountId);
@@ -288,7 +295,7 @@ async function handler(request, deps = {}, obs = null) {
           // Refused: what THIS request created a moment ago, and nobody changed since, goes with it — «not applied» is then true.
           if (e instanceof BuildRefusal && created) {
             // … unless a repeat of the same request finished it meanwhile: the class changed since, or the layer lists it.
-            const now = await readCohort(container, cohortId);
+            const now = await readCohort(container, cohortId).catch(() => null);   // unknown: nothing is deleted
             const gone = typeof created === "string" && now && !now.homerooms.some(h => h.classId === classId)
               && await storage.deleteBlobConditional(container, CLASS_PREFIX + classId + ".json", created).then(r => !r || r.succeeded !== false, () => false);
             if (gone && pointed) await storage.deleteBlob(container, homeroomPointerName(classId));
@@ -347,17 +354,19 @@ async function handler(request, deps = {}, obs = null) {
       if (await occupied()) return notEmpty();
       return await change(event("class-cancelled", target), async () => {
         const archivedNow = normalizeClassStatus(classroom) !== "archived";
-        const restore = () => storage.mutateJsonWithRetry(container, CLASS_PREFIX + classId + ".json", c => (c && c.archivedBy === actor ? applyClassLifecycleAction(c, "unarchive", { actor, now: iso }) : c));
-        if (archivedNow) {
-          const r = await changeClassLifecycle(container, classId, "archive", { mut: storage.mutateJsonWithRetry, ls: storage.listJson, record: () => {}, actor });
-          if (r.status !== 200) return withHeaders(r);
-        }
-        // A student added between the look and the archive is seen now: the class goes back as it was.
-        if (await occupied()) {
-          await restore();
-          return notEmpty();
-        }
+        const restore = () => storage.mutateJsonWithRetry(container, CLASS_PREFIX + classId + ".json", c => { if (!c || c.archivedBy !== actor) return c; const { bagrutCancelled: _cancelled, ...rest } = applyClassLifecycleAction(c, "unarchive", { actor, now: iso }); return rest; });
         try {
+          if (archivedNow) {
+            const r = await changeClassLifecycle(container, classId, "archive", { mut: storage.mutateJsonWithRetry, ls: storage.listJson, record: () => {}, actor });
+            if (r.status !== 200) return withHeaders(r);
+          }
+          // A student added between the look and the archive is seen now: the class goes back as it was.
+          if (await occupied()) {
+            await restore();
+            return notEmpty();
+          }
+          // An unfinished creation's mark would let its old request bring the class back; and the class is known as this layer's own mistake.
+          await storage.mutateJsonWithRetry(container, CLASS_PREFIX + classId + ".json", c => { const { bagrutBuild: _built, ...rest } = c; return { ...rest, bagrutCancelled: { cohortId } }; });
           await mutateAsBuilder(container, cohortId, actor, c => ({ ...c, homerooms: c.homerooms.filter(h => h.classId !== classId), updatedAt: iso }));
         } catch (e) {
           if (archivedNow) await restore().catch(x => obs?.logError?.("bagrut.build.restore", x));   // it stays in the layer, so it stays open; if this fails too, repeating the cancel finishes it
@@ -394,17 +403,26 @@ async function handler(request, deps = {}, obs = null) {
       }
       return await atWrite(event("student-moved", { targetType: "student", targetId: student.userId, targetLabel: student.userId }, { fromClassId: classId, toClassId: to.classId }), async guarded => {
         if (to.ownerId === classroom.ownerId) {   // the same teacher: his own move
-          const r = await updateStudentProfile(guarded, student.userId, student, {}, { newClassId: to.classId, actor, rec: (_c, ev) => record(ev), obs, moveOnly: true });
-          return r.status === 200 ? reply(200, { ok: true }) : withHeaders(r);
+          try {
+            const r = await updateStudentProfile(guarded, student.userId, student, {}, { newClassId: to.classId, actor, rec: (_c, ev) => record(ev), obs, moveOnly: true });
+            return r.status === 200 ? reply(200, { ok: true }) : withHeaders(r);
+          } catch (e) {
+            // His pending work was looked for BEFORE the write, so if he is in the class now only what follows it failed: finish that.
+            const now = e instanceof BuildRefusal ? null : await dl(USER_PREFIX + student.userId + ".json").catch(() => null);
+            if (!now || !isStudentClassMember(now, to.classId)) throw e;
+            obs?.logError?.("bagrut.build.moveFinished", e);
+            await removeFromRosterIndex(container, classId, [student.userId], { obs, operation: "update-move" }).catch(() => {});
+            await addToRosterIndex(container, to.classId, [student.userId], { obs, operation: "update-move" }).catch(() => {});
+            await record({ action: "student.move", targetType: "student", targetId: student.userId, targetLabel: student.userId, details: { fromClassId: classId, toClassId: to.classId } });
+            return reply(200, { ok: true });
+          }
         }
         try {
           await transferStudent(guarded, { userId: student.userId, fromClassId: classId, toClassId: to.classId, from: classroom.ownerId, to: to.ownerId, actor, nowMs }, { obs });
         } catch (e) {
           if (e instanceof TransferRefusal) return reply(e.status, { ok: false, code: e.code, error: e.message });
-          // He moved and only the transfer's own record failed: the answer says what is true (the owner audit already holds the move).
-          const now = await dl(USER_PREFIX + student.userId + ".json").catch(() => null);
-          const last = now && Array.isArray(now.transferHistory) ? now.transferHistory[now.transferHistory.length - 1] : null;
-          if (!last || String(now.classId) !== to.classId || last.by !== actor || last.at !== iso) throw e;
+          // He moved, every check passed and only the transfer's own record failed: the answer says so (the owner audit holds the move).
+          if (!e || e.onlyLedgerFailed !== true) throw e;
           obs?.logError?.("bagrut.build.transferRecord", e);
         }
         await record({ action: "student.transfer", targetType: "student", targetId: student.userId, targetLabel: student.userId, details: { fromClassId: classId, toClassId: to.classId } });
@@ -427,7 +445,11 @@ async function handler(request, deps = {}, obs = null) {
     }
 
     // Whether a number has an account is told only with its record: a look-up that found one is written to the owner audit first.
-    const lookedUp = (counts, answer) => (Object.values(counts).some(Boolean) ? recordOwnerChange(container, event("students-looked-up", target, counts), async () => answer(), { write }) : answer());
+    const lookedUp = async (counts, answer) => {
+      if (!Object.values(counts).some(Boolean)) return answer();
+      const noted = await recordOwnerChange(container, event("students-looked-up", target, counts), async () => reply(200, { ok: true }), { write });   // the look itself happened, whatever its answer is
+      return noted.status === 200 ? answer() : noted;
+    };
     /** The preview rows, each existing account marked: already in this class, or in another class of the layer. */
     const previewRows = async items => {
       const rows = await buildImportPreview(container, items, null, { enrollInto: classId });
