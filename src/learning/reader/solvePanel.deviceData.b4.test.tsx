@@ -64,7 +64,7 @@ describe("B4 — «✓ حُلَّ» belongs to its learner", () => {
     const region = await open();
     await solve(region);
     expect(marked(region)).toBe(true);
-    expect(Object.keys(localStorage).filter(k => k.includes("solved"))).toEqual([]);
+    expect(Object.keys(localStorage)).toEqual([]);                          // nothing at all, not even under an empty name
     cleanup();
     expect(marked(await open())).toBe(false);
   });

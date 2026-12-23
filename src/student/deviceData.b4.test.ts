@@ -36,7 +36,7 @@ describe("the opaque names", () => {
   });
   it("each name is bound to its owner and to what it belongs to, with no shift between two ids; nothing without both", () => {
     const names = [projectDiagramDraftKey(A, "p1"), projectDiagramDraftKey(A, "p2"), projectDiagramDraftKey(B, "p1"),
-      solvedMarkKey(OA, "c1", "q1"), solvedMarkKey(OA, "c1", "q2"), solvedMarkKey(OB, "c1", "q1"), solvedMarkKey(OA, "c1q", "1"), solvedMarkKey(OA, "c", "1q1"),
+      solvedMarkKey(OA, "c1", "q1"), solvedMarkKey(OA, "c1", "q2"), solvedMarkKey(OB, "c1", "q1"), solvedMarkKey(OA, "c1q", "1"), solvedMarkKey(OA, "c", "1q1"), solvedMarkKey(OA, "c|1", "q"), solvedMarkKey(OA, "c", "1|q"),
       visitedKey(OA, "c1"), visitedKey(OA, "c2"), visitedKey(OB, "c1"), readerPositionKey(OA), readerPositionKey(OB)];
     expect(new Set(names).size).toBe(names.length);
     expect(projectDiagramDraftKey(A, "p1")).toBe("eb.projectDiagram.draft.v1:" + OA + ":" + projectDiagramDraftKey(A, "p1").split(":")[2]);
