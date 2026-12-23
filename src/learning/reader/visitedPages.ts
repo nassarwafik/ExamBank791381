@@ -1,7 +1,7 @@
 // Phase 21E L2-B — device-local "visited" marks for the Reader's table of contents (students only).
 //
 // A small per-device convenience, never an authority: reading progress on the server is L4's job. The marks are keyed
-// by an opaque SCOPE the host supplies — the student portal passes the authenticated student's server-issued userId —
+// by an opaque SCOPE the host supplies — the student portal passes the authenticated student's opaque owner (B4, below) —
 // and by the course, so one student's marks are never shown to another student on a shared device. No scope (teacher
 // preview, a reader with no identity) → nothing is read or written and no marks are shown.
 //
@@ -11,12 +11,16 @@
 //
 // Browser storage can be unavailable (private mode, blocked site data) or hold malformed data: every access is guarded,
 // and a failure simply means "no marks".
+//
+// B4 (docs/enterprise-student-device-data-b4.md) — the student portal's scope is now the student's OPAQUE owner (deviceData.ts),
+// and the name is that owner plus a digest of the course: no student id and no course in the name. The marks written before B4
+// (the id in the name) are moved by the housekeeping when a student's pages open; the student's own sign-out removes them.
+import { visitedKey } from "../../student/deviceData";
 
-const PREFIX = "eb.learning.visited.v1:";
 const MAX_IDS = 2000;
 const MAX_ID_LENGTH = 160;
 
-const keyFor = (scope: string, courseId: string) => PREFIX + scope + ":" + courseId;
+const keyFor = (scope: string, courseId: string) => visitedKey(scope, courseId);
 const usable = (scope: string | undefined, courseId: string): scope is string => !!String(scope || "").trim() && !!courseId;
 
 function storage(): Storage | null {

@@ -15,6 +15,7 @@ import { render, screen, fireEvent, cleanup, waitFor, within } from "@testing-li
 import LearningPageRenderer, { type ReaderPageHeader } from "./LearningPageRenderer";
 import type { ContentPage } from "../content/types";
 import type { CodeRunAccess } from "../run/runClient";
+import { solvedMarkKey } from "../../student/deviceData";
 
 type Ans = { source?: string; values?: Record<string, string> };
 vi.mock("../../questionTypes/student/CodingResponse", () => ({
@@ -53,7 +54,9 @@ function server(list: Reply, replies: Reply[] = []) {
   }));
   return calls;
 }
-const access = (): CodeRunAccess => ({ headers: { "x-student-token": "T" } });
+// B4 (docs/enterprise-student-device-data-b4.md): the student's Reader gives the learner's opaque owner; the mark is kept under it.
+const LEARNER = "0123456789abcdef0123456789abcdef", MARK = solvedMarkKey(LEARNER, "899371", "c02-p-q3");
+const access = (): CodeRunAccess => ({ headers: { "x-student-token": "T" }, learner: LEARNER });
 const show = (blockId?: string) => render(<LearningPageRenderer header={header} body={{ kind: "ready", page: page(blockId) }} codeRun={access()} />);
 const open = async () => { show(); fireEvent.click(await screen.findByRole("button", { name: "حلّ وافحص" })); return screen.findByRole("region", { name: "حلّ وافحص: السؤال 3" }); };
 const passed = { json: { ok: true, check: { outcome: "passed", passed: 4, total: 4, cases: [
@@ -100,7 +103,7 @@ describe("«حلّ وافحص» — the check", () => {
     expect(within(region).getAllByText(/حالة مخفية \d: ✓ نجحت/)).toHaveLength(3);
     expect(within(region).getByText("المثال: ✓ نجح")).toBeTruthy();
     expect(within(region).getByText(/✓ حُلَّ$/)).toBeTruthy();
-    expect(localStorage.getItem("eb.learning.solved.v1.899371.c02-p-q3")).toBe("1");
+    expect(localStorage.getItem(MARK)).toBe("1");
   });
   it("a failure shows the public example's expected and actual output, and each hidden input as failed with its reason only", async () => {
     server(listed(), [failed]);
@@ -111,7 +114,7 @@ describe("«حلّ وافحص» — the check", () => {
     expect(within(region).getByRole("region", { name: "الناتج المتوقع" }).textContent).toBe("5\n");
     expect(within(region).getByRole("region", { name: "ناتج برنامجك" }).textContent).toBe("6\n");
     expect(within(region).getByText("حالة مخفية 2: ✗ فشلت — تجاوز الوقت")).toBeTruthy();
-    expect(localStorage.getItem("eb.learning.solved.v1.899371.c02-p-q3")).toBeNull();
+    expect(localStorage.getItem(MARK)).toBeNull();
   });
   it("a compile error shows the compiler's message; a rate limit says when to try again", async () => {
     server(listed(), [{ json: { ok: true, check: { outcome: "compile-error", message: "Program.cs(3,1): error CS1002", passed: 0, total: 4, cases: [] } } },

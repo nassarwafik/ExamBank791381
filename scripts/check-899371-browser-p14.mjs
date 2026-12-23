@@ -152,7 +152,10 @@ async function runCheck(region) {
   verdict = await runCheck(region);
   check(verdict.includes("✓ حُلَّ!") && verdict.includes("(" + total + " من " + total + ")"), V2.id + ": the reference passes every case («" + verdict.split("\n")[0] + "»)");
   check(await region.locator(".learning-solve-done").count() === 1, V2.id + ": the mark «✓ حُلَّ» is shown");
-  check(await page.evaluate(k => localStorage.getItem(k), "eb.learning.solved.v1." + CID + "." + V2.id) === "1", V2.id + ": the mark is kept in this browser only");
+  // B4 (docs/enterprise-student-device-data-b4.md): the mark is kept under the learner's opaque owner — no course or question id in its name.
+  const marks = await page.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith("eb.learning.solved.")).map(k => [k, localStorage.getItem(k)]));
+  check(marks.length === 1 && marks[0][0].startsWith("eb.learning.solved.v2:") && marks[0][1] === "1" && !marks[0][0].includes(CID) && !marks[0][0].includes(V2.id),
+    V2.id + ": the mark is kept in this browser only, under an opaque name");
   const sent = traffic.filter(t => t.path.endsWith("/check")).map(t => JSON.parse(t.sent));
   check(sent.length === 2 && sent[1].source === V2.reference && Object.keys(sent[1]).sort().join() === "questionId,source", V2.id + ": the check sends { questionId, source } only");
   await shot(page, "p14-teacher-v2-passed-1440");

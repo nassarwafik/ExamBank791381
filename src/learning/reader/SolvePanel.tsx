@@ -3,6 +3,7 @@ import { CodingExecutionContext, type CodingExecutionService } from "../../codin
 import type { CodeExecutionResult } from "../../codingContract";
 import { CodeRunError } from "../run/runClient";
 import type { CheckResult, SolveAnswer, SolveView } from "../run/solveClient";
+import { solvedMarkKey } from "../../student/deviceData";
 import "./codeRun.css";
 
 // 899371 enrichment P14 (docs/enterprise-899371-enrichment-plan.md §3.3, §11) — «حلّ وافحص» under a writing question of the book. Its
@@ -13,13 +14,17 @@ import "./codeRun.css";
 //   • «افحص حلي» asks the server to run the program on the public example and every hidden input: the public example is shown in full,
 //     each hidden input as passed / failed only. A question that cannot be checked automatically says so and keeps «تشغيل»;
 //   • «الحل المقترح» opens the reference and its idea only when the server says the teacher released the module (decision D1);
-//   • «✓ حُلَّ» is a mark for the learner only, in this browser (decision D3: no points, nothing stored on the server).
+//   • «✓ حُلَّ» is a mark for the learner only, in this browser (decision D3: no points, nothing stored on the server). B4
+//     (docs/enterprise-student-device-data-b4.md): it is kept under the learner's OPAQUE owner (`learner`, deviceData.ts), so a shared
+//     device never shows one learner's marks to another; without a learner it is shown for this visit only and never stored.
 
 const CodingResponse = lazy(() => import("../../questionTypes/student/CodingResponse"));
 const CodingTemplateResponse = lazy(() => import("../../questionTypes/student/CodingTemplateResponse"));
 type Answer = { kind: "code"; language: string; languageVersion: number; source: string } | { kind: "codeTemplate"; language: string; languageVersion: number; values: Record<string, string> };
 type Props = {
   id: string; courseId: string; view: SolveView; available: boolean;
+  /** B4 — the learner's opaque owner on this device (CodeRunAccess.learner); absent → the mark is never stored. */
+  learner?: string;
   run: (answer: SolveAnswer, stdin: string) => Promise<{ result: CodeExecutionResult }>;
   check: (answer: SolveAnswer) => Promise<{ check: CheckResult }>;
   solution: () => Promise<{ solution: { reference: string; explanation: string } }>;
@@ -27,18 +32,17 @@ type Props = {
 const WHY: Record<string, string> = { "wrong-output": "ناتج مختلف", "runtime-error": "خطأ أثناء التشغيل", timeout: "تجاوز الوقت", "output-limit": "الناتج أطول من الحد" };
 /** `…` in an explanation is code: left to right in its own isolate. */
 const withCode = (text: string): ReactNode[] => text.split(/(`[^`]+`)/).filter(Boolean).map((p, i) => (p.startsWith("`") && p.endsWith("`") && p.length > 2 ? <bdi key={i} dir="ltr"><code>{p.slice(1, -1)}</code></bdi> : p));
-const solvedKey = (courseId: string, qid: string) => "eb.learning.solved.v1." + courseId + "." + qid;
-const readSolved = (key: string) => { try { return localStorage.getItem(key) === "1"; } catch { return false; } };
-const writeSolved = (key: string) => { try { localStorage.setItem(key, "1"); } catch { /* the mark is a convenience only */ } };
+const readSolved = (key: string) => { if (!key) return false; try { return localStorage.getItem(key) === "1"; } catch { return false; } };
+const writeSolved = (key: string) => { if (!key) return; try { localStorage.setItem(key, "1"); } catch { /* the mark is a convenience only */ } };
 
-export default function SolvePanel({ id, courseId, view, available, run, check, solution }: Props) {
+export default function SolvePanel({ id, courseId, view, available, learner = "", run, check, solution }: Props) {
   const [answer, setAnswer] = useState<Answer | undefined>(undefined);
   const [epoch, setEpoch] = useState(0);   // remounts the editor when the reference is copied into it
   const [checking, setChecking] = useState(false);
   const [result, setResult] = useState<CheckResult | null>(null);
   const [checkError, setCheckError] = useState("");
   const [card, setCard] = useState<{ state: "closed" } | { state: "loading" } | { state: "error"; message: string } | { state: "open"; reference: string; explanation: string }>({ state: "closed" });
-  const key = solvedKey(courseId, view.questionId);
+  const key = solvedMarkKey(learner, courseId, view.questionId);
   const [solved, setSolved] = useState(() => readSolved(key));
   const runRef = useRef(run);   // the service stays one object; it reads the latest transport when it runs
   useEffect(() => { runRef.current = run; }, [run]);

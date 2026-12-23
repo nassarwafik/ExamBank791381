@@ -16,8 +16,11 @@ import LearningReader from "./LearningReader";
 import LearningReaderWithTraining from "../training/LearningReaderWithTraining";
 import { makeImmediateApi, makeDeferredApi, readerBodies } from "./readerFixtures";
 import { createRestrictedReaderContentApi } from "./restrictedContentApi";
+import { visitedKey } from "../../student/deviceData";
 
-const KEY = (scope: string, course = "791381") => "eb.learning.visited.v1:" + scope + ":" + course;
+// B4 (docs/enterprise-student-device-data-b4.md): the stored name is the scope plus a digest of the course (deviceData.ts visitedKey);
+// the student portal's scope is the student's opaque owner. The scopes below are plain test strings: the Reader treats any scope alike.
+const KEY = (scope: string, course = "791381") => visitedKey(scope, course);
 afterEach(() => { cleanup(); vi.restoreAllMocks(); try { localStorage.clear(); } catch { /* ignore */ } });
 
 function mount(props: Partial<Parameters<typeof LearningReader>[0]> = {}) {

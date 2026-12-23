@@ -2,7 +2,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { createHash } from "node:crypto";
 import { sha256Hex, copyBinding, copyOwner, mayStillBeNeeded, END_GRACE_MS, NO_END_BACKSTOP_MS } from "./deviceBinding";
-import { writeJournal, readJournal, clearJournal, pruneJournals, unsentJournalCount, clearJournalsAtSignOut } from "./answerJournal";
+import { writeJournal, readJournal, clearJournal, pruneJournals, unsentJournalCount, clearJournalsAtSignOut, JOURNAL_TTL_MS } from "./answerJournal";
 import { rememberStrictExit, pendingStrictExit, clearStrictExit, pruneStrictExitMarkers } from "./strictExitMarker";
 import { clearCopiesAtSignOut, unsentCopiesOfSession } from "./sharedDevice";
 
@@ -415,5 +415,35 @@ describe("Review Fix 1 — the marker's survivors of the review campaign", () =>
     expect(localStorage.length).toBe(0);
     expect(pendingStrictExit("a1", "s1")).toBeNull();
     expect(pendingStrictExit("a1", "s2")).toBeNull();
+  });
+});
+
+// B4 carries the non-blocking follow-ups of the independent re-review of B3 (RR1): its surviving mutants G6 and G10 get direct tests.
+describe("B3 follow-ups (re-review RR1, carried by B4)", () => {
+  it("G6: readJournal itself keeps the v1 copy's 3-day lifetime (no housekeeping first): read just before, refused and removed just after", () => {
+    const now = Date.now();
+    localStorage.setItem(V1, v1Copy(now - JOURNAL_TTL_MS + 60000));            // 2 d 23 h 59 min ago
+    expect(readJournal("s1", "a1")?.answers).toEqual({ q1: { kind: "text", value: "ج" } });
+    localStorage.clear();
+    localStorage.setItem(V1, v1Copy(now - JOURNAL_TTL_MS - 1));                // 3 days + 1 ms ago
+    expect(readJournal("s1", "a1")).toBeNull();
+    expect(localStorage.length).toBe(0);
+  });
+  it("G10: a copy whose attempt is null (the legacy draft model) and with no known end is removed at 30 days, even beside a pending strict exit", () => {
+    const legacy = (at: number) => JSON.stringify({ v: 2, binding: copyBinding("s1", "a1"), owner: copyOwner("s1"), attempt: null, generation: 0, base: {},
+      answers: { q1: { kind: "text", value: "ج" } }, at });
+    const KEY = "examBankAnswerJournal:v2:" + copyBinding("s1", "a1");
+    rememberStrictExit("a1", ID, "s1");                                        // a live marker of the same binding and owner
+    localStorage.setItem(KEY, legacy(Date.now() - 30 * DAY + 3600000));       // 29 d 23 h: kept
+    pruneJournals();
+    expect(readJournal("s1", "a1")?.attempt).toBeNull();
+    expect(unsentJournalCount("s1")).toBe(1);
+    localStorage.setItem(KEY, legacy(Date.now() - 30 * DAY));                  // 30 d: the backstop applies, no exemption
+    expect(unsentJournalCount("s1")).toBe(0);
+    pruneJournals();
+    expect(localStorage.getItem(KEY)).toBeNull();
+    localStorage.setItem(KEY, legacy(Date.now() - 30 * DAY));
+    expect(readJournal("s1", "a1")).toBeNull();
+    expect(localStorage.getItem(KEY)).toBeNull();
   });
 });

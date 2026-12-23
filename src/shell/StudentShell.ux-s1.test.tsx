@@ -9,7 +9,8 @@ import { resolve } from "node:path";
 // only ≤ 720px and the wide group only above it). Logout is the SAME action from both places; the install dialog outlives the menu.
 const order: string[] = [];
 // B3: the sign-out's device-copy step now lives in sharedDevice.ts (own copies + those no longer needed; it asks first when unsent).
-vi.mock("../student/exam/sharedDevice", () => ({ clearCopiesAtSignOut: () => { order.push("clearJournals"); }, unsentCopiesOfSession: () => 0, pruneSharedDeviceCopies: () => {}, SIGN_OUT_UNSENT_TEXT: "" }));
+// B4: the question is now one function (answers and/or a project diagram draft; "" = none).
+vi.mock("../student/exam/sharedDevice", () => ({ clearCopiesAtSignOut: () => { order.push("clearJournals"); }, signOutQuestionOfSession: () => "", pruneSharedDeviceCopies: () => {} }));
 import StudentShell from "./StudentShell";
 
 afterEach(() => { cleanup(); order.length = 0; });

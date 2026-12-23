@@ -9,6 +9,10 @@ import { render, cleanup, screen, act, waitFor } from "@testing-library/react";
 import StudentReader, { READ_DWELL_MS, RESUME_WAIT_MS } from "./StudentReader";
 import type { ProgressClient, ReadingProgress } from "../learning/progress/progressClient";
 import { visitedSnapshot } from "../learning/reader/visitedPages";
+import { deviceDataOwner } from "./deviceData";
+
+// B4 (docs/enterprise-student-device-data-b4.md): the student's Reader scopes the device marks by the student's opaque owner.
+const U1 = deviceDataOwner("u1");
 
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); try { localStorage.clear(); } catch { /* ignore */ } });
 const SLOW = { timeout: 8000 }, T = 25000;
@@ -32,14 +36,14 @@ describe("L.3 — resume where the student left off (any device)", () => {
     mount(c);
     await screen.findByRole("heading", { level: 2, name: "استخدامات الشبكة" }, SLOW);          // m01-l01-p02
     expect(c.get).toHaveBeenCalledWith("791381");
-    expect([...visitedSnapshot("student:u1", "791381")]).toEqual(expect.arrayContaining(["791381-m01-l00-p01", "791381-m01-l01-p01"]));
+    expect([...visitedSnapshot(U1, "791381")]).toEqual(expect.arrayContaining(["791381-m01-l00-p01", "791381-m01-l01-p01"]));
   }, T);
 
   it("a chosen page or unit wins over the server (the marks are still merged)", async () => {
     const { c } = client(async () => progress({ lastPageId: P_M01_L01_P02, visited: ["791381-m01-l01-p01"] }));
     mount(c, { initialModuleId: M02 });
     await waitFor(() => expect(crumb().startsWith("الأعداد والموازين ›")).toBe(true), SLOW);
-    await waitFor(() => expect(visitedSnapshot("student:u1", "791381").has("791381-m01-l01-p01")).toBe(true));
+    await waitFor(() => expect(visitedSnapshot(U1, "791381").has("791381-m01-l01-p01")).toBe(true));
   }, T);
 
   it("a progress read that never answers opens the book at its beginning after RESUME_WAIT_MS; a failed one at once", async () => {

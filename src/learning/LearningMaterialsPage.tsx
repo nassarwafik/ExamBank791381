@@ -23,6 +23,8 @@ import LibrarySearch from "./search/LibrarySearch";
 import { clearLearningRoute, parseLearningRoute, writeLearningRoute, type LearningRoute } from "./learningRoute";
 import "./search/learning-library-search.css";
 import { useCan } from "../shell/teacherAccessContext";
+import { studentIdFromToken } from "../student/exam/answerJournal";
+import { deviceDataOwner } from "../student/deviceData";
 import { LAB_IMAGE_CAPABILITY, LabImageContext, teacherLabImageReader } from "../studentTools/labImageContext";
 
 // The interactive reader (hosted by the shared Reader-plus-training wrapper) is code-split so it and the content
@@ -67,8 +69,14 @@ export default function LearningMaterialsPage({ token }: { token?: string } = {}
   // Phase L.3 — the teacher preview reads the book exactly as a student does: in-page exercises are judged by the SAME
   // server study authority (a teacher's answers are judged and never stored), so the page shows the student's study line.
   const study = useMemo(() => (token ? createStudyClient(teacherTrainingHeaders(token)) : null), [token]);
-  // 899371 P8 — «جرّب الكود» in the teacher preview (a run is never stored).
-  const codeRun = useMemo<CodeRunAccess | null>(() => (token ? { headers: teacherTrainingHeaders(token) } : null), [token]);
+  // 899371 P8 — «جرّب الكود» in the teacher preview (a run is never stored). B4 — the teacher's own «✓ حُلَّ» marks on this device are
+  // kept under the teacher's opaque owner (deviceData.ts; "teacher:" + the account id, which no student id can equal: a student id
+  // never holds ":"); an unreadable token keeps none.
+  const codeRun = useMemo<CodeRunAccess | null>(() => {
+    if (!token) return null;
+    const sub = studentIdFromToken(token);
+    return { headers: teacherTrainingHeaders(token), ...(sub ? { learner: deviceDataOwner("teacher:" + sub) } : {}) };
+  }, [token]);
   // Phase L.4 — the book page's «قراءة صفوفي» panel (teacher only; it issues no request until the teacher opens it).
   const classReading = useMemo(() => (token ? createClassReadingClient(teacherTrainingHeaders(token)) : null), [token]);
   // Phase L.6a — the Reader's module bodies come from the API with the teacher's session (any module of the book).
