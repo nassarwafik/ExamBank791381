@@ -72,7 +72,7 @@ type ManifestState =
 export default function LearningReader({
   courseId, onExit, api = registryContentApi, exitLabel = "العودة إلى نظرة الكتاب", training, examItems, study, codeRun, initialPageId, initialModuleId, onPageChange,
   initialPresentation, onPresentationChange, embedded = false, visitedScope, searchScope, onSearchOpen, searchProviderFactory, annotations = null, bookTools, bookColumns,
-  visualRun = false, formAttachToken,
+  visualRun = false, formAttachToken, networkLabDraftKey,
 }: {
   courseId: string;
   /** Phase T11 — the tools the class's teacher chose for this book (student sessions); absent ⇒ the book's built-in set. */
@@ -96,6 +96,8 @@ export default function LearningReader({
   visualRun?: boolean;
   /** DG21 — the STUDENT's session for the book's diagram editor «أرفق بالاستمارة» (the student reader only). */
   formAttachToken?: string;
+  /** B5 — the STUDENT's own name for the book's network-lab draft ("" = none kept or read); absent (the teacher) = the device-wide one. */
+  networkLabDraftKey?: string;
   /** The page to open first (validated against the manifest; unknown → first page). Lets a host that swaps the
    *  Reader out (e.g. for a training) remount it on the SAME page. Read once, at manifest load. */
   initialPageId?: string;
@@ -790,7 +792,7 @@ export default function LearningReader({
       )}
       {/* Phase T7 — the book's student tools. Owner request: they stay available in presentation mode (full screen) too, and the dock
           stays MOUNTED across entering / leaving it (inside the overlay, so inside its focus trap), so an open tool keeps its state. */}
-      <ToolDockBoundary><Suspense fallback={null}><CourseToolDock courseId={courseId} bookTools={bookTools} runHeaders={codeRun?.headers} visualRun={visualRun} formAttachToken={formAttachToken} bookColumns={bookColumns} /></Suspense></ToolDockBoundary>
+      <ToolDockBoundary><Suspense fallback={null}><CourseToolDock courseId={courseId} bookTools={bookTools} runHeaders={codeRun?.headers} visualRun={visualRun} formAttachToken={formAttachToken} bookColumns={bookColumns} networkLabDraftKey={networkLabDraftKey} /></Suspense></ToolDockBoundary>
     </div>
   );
 }
