@@ -154,8 +154,25 @@ only TeacherPlatform's module by 0, 0.4, 1.2 or 2 s fails 12 of 12 runs with the
 Fix: the file loads TeacherPlatform and the welcome page once in `beforeAll`; the Dashboard chunk stays gated, and the click now
 reaches its fallback in 22–24 ms. No assertion, wait or timeout changed; the application code is unchanged. Sweep: the 50 test
 files that import `App` or `TeacherPlatform`, with TeacherPlatform delayed 1.5 s, all pass; at 3 s, only `src/AppShell.test.tsx`
-«every sidebar destination…» fails, by its 5 s test limit (it took 2.6 s alone with the transform cache warm and 4.95 s cold on
-this 4-core host, 1.6 s on CI) — the same mechanism under a different limit, not changed here.
+«every sidebar destination…» fails, by its 5 s test limit.
+
+Two siblings had the same mechanism under their 5 s test limit (their async waits are already 5 s, `asyncUtilTimeout`):
+`src/AppShell.test.tsx` «every sidebar destination…» (six lazy pages; TeacherPlatform alone 4 s cold on the loaded host) and
+`src/AppShell.lazyTeacherPlatform.8e.test.tsx` «C student login…» (the StudentPortal chunk, about 2 s cold). Same fix, same
+measurement conditions (file alone, transform cache cleared before each run, host load 6–7):
+
+| Test | Unchanged file (3 cold runs) | Fixed file (3 cold runs) | Forced delay of the chunk: 0 / 1.5 / 3 / 4 s, unchanged → fixed (2 runs each) |
+|---|---|---|---|
+| «every sidebar destination» (TeacherPlatform delayed) | **3/3 fail** `Test timed out in 5000ms` (5012–5017 ms) | pass, 1804–1864 ms | unchanged fails at 3 s and 4 s; fixed passes all (1721–1776 ms) |
+| «C student login» (StudentPortal delayed) | pass, 4039–4401 ms | pass, 257–312 ms | unchanged fails at 4 s; fixed passes all (158–213 ms) |
+
+The preloads run in `beforeAll` under the default 10 s hook timeout: 3.35–3.62 s cold on the same host. The first file preloads
+TeacherHome, TeacherPlatform, TeacherDashboard, ReportsCenter, ImportQuestionsPanel and LearningMaterialsPage; the second only
+StudentPortal — never TeacherPlatform, whose evaluation is what those tests check (if StudentPortal ever evaluated it, «B» now
+fails first and «C» still fails). Product mutants still caught: «التقارير» opening the import page (title assertion); the project
+catalog read for a student (C's no-teacher-request assertion); StudentPortal evaluating TeacherPlatform (B and C). No assertion,
+wait or timeout changed; the lazy Dashboard and StudentPortal frames keep their own tests (`AppShell.lazyDashboard.8e`,
+`AppShell.lazyStudentPortal.8e`).
 
 ### 4.1 Known capture flake — `studio-home`, the «الموديل» select (visual gate)
 

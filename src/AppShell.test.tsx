@@ -3,7 +3,7 @@
 // UX-2 — App-level integration of the new shell: routing, login/session and logout are UNCHANGED, every sidebar
 // destination still renders its surface, the project breadcrumb returns to the hub, the student session never
 // sees the teacher shell or teacher endpoints, and the shell adds NO API requests.
-import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { describe, it, expect, beforeAll, beforeEach, afterEach, vi } from "vitest";
 import { render, cleanup, screen, waitFor, fireEvent, within, act } from "@testing-library/react";
 import { configure } from "@testing-library/react";
 // Phase 8E-5 — StudentPortal is a lazy chunk: the FIRST student render in a test file also performs its dynamic import,
@@ -62,6 +62,13 @@ beforeEach(() => { try { sessionStorage.clear(); } catch { /* ignore */ } window
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
 describe("UX-2 App + TeacherAppShell integration", () => {
+  // «every sidebar destination» opens six lazy pages, and the test runner loads each module graph on first use, inside the test.
+  // With a cold transform cache that load (TeacherPlatform alone: 4 s on a loaded 4-core host) pushed the test past its 5 s
+  // limit (docs/development/validation-matrix.md §4). They are loaded once here, as in §11 and §12. Every boundary still loads
+  // through `React.lazy`; the lazy Dashboard frame itself is pinned by AppShell.lazyDashboard.8e.
+  beforeAll(async () => {
+    await Promise.all([import("./teacher/TeacherHome"), import("./TeacherPlatform"), import("./TeacherDashboard"), import("./reports/ReportsCenter"), import("./ImportQuestionsPanel"), import("./learning/LearningMaterialsPage")]);
+  });
   it("teacher login lands in the shell on the welcome page («الرئيسية», owner request) with the existing login form intact", async () => {
     installFetch("teacher");
     render(<App />);
