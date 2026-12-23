@@ -80,6 +80,8 @@ describe("BGR48 a block pasted from Excel", () => {
   it("in a subject's own entry, a student who does not learn it takes a pasted grade only when the whole class is shown", async () => {
     render(<BagrutPage token={p.token[ALIA]} />);
     fireEvent.change(await screen.findByLabelText("العرض"), { target: { value: "cs5" } });
+    paste(cell(S101, CSE), "\n70\n");                                                         // the class has a student who is not shown
+    expect(screen.getByRole("region", { name: "نتيجة اللصق" }).textContent).toContain("لا يعرض من لا يتعلّم الموضوع");
     paste(cell(S101, CSE), S102 + "\t70\n" + S101 + "\t80\n");
     expect(screen.getByRole("region", { name: "نتيجة اللصق" }).textContent).toContain(S102 + ": لا يتعلّم هذا الموضوع");
     expect(cell(S101, CSE).value).toBe("80");
@@ -138,6 +140,13 @@ describe("BGR48 undo and redo", () => {
     expect(cell(S101, H1).value).toBe("80");
     fireEvent.keyDown(input, { key: "y", code: "KeyY", ctrlKey: true });
     expect(cell(S102, H2).value).toBe("60");
+  });
+  it("a value typed, cleared and typed again in a cell is its own step, never joined to the cell before", async () => {
+    await openSheet();
+    fireEvent.focus(cell(S101, H1)); type(cell(S101, H1), "80");
+    fireEvent.focus(cell(S101, H2)); type(cell(S101, H2), "7"); type(cell(S101, H2), ""); type(cell(S101, H2), "9");
+    fireEvent.click(button("تراجع"));
+    expect([cell(S101, H1).value, cell(S101, H2).value]).toEqual(["80", ""]);
   });
   it("coming back to a cell and typing again is a step of its own; the steps stay when a save fails whole", async () => {
     await openSheet();
@@ -224,6 +233,8 @@ describe("BGR48 the order, and «الناقص فقط»", () => {
     paste(input, "غائب\n");
     expect(td.textContent).toBe("يُمحى المجين 85");
     expect(screen.getByRole("region", { name: "نتيجة اللصق" }).textContent).toContain("تمحو المجين المحفوظ");
+    fireEvent.click(screen.getByLabelText("إظهار خانات المجين"));
+    expect(td.textContent).toBe("يُمحى المجين 85");
   });
   it("the finals' view keeps an order, and has nothing of the entry", async () => {
     await openSheet();

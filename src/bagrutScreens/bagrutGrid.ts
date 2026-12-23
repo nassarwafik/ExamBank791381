@@ -55,6 +55,8 @@ export type PasteTarget = {
   heads: readonly string[];
   /** Whether a filter hides students who are otherwise in the table: rows then cannot be followed one under another. */
   filtered: boolean;
+  /** Whether students of the class who do not learn the subject are not on the screen: a copied column of the whole class has a gap for each. */
+  partial: boolean;
 };
 export type PasteResult = {
   /** The table's drafts with the pasted cells, or null: nothing was pasted (`problems` says why). */
@@ -69,8 +71,8 @@ export type PasteResult = {
   unchanged: number;
   /** Stored or typed magens that a pasted status word will erase. */
   magens: string[];
-  /** What the teacher checks at a glance: the first student and the last, and what went under each questionnaire for the first. */
-  first: string; last: string; sample: { name: string; value: string }[];
+  /** What the teacher checks at a glance: the first student and the last, and the first value under each questionnaire. */
+  first: string; last: string; sample: { name: string; student: string; value: string }[];
 };
 
 export function applyPaste(c: CompiledRules, text: string, at: PasteTarget, drafts: Drafts): PasteResult {
@@ -101,8 +103,8 @@ export function applyPaste(c: CompiledRules, text: string, at: PasteTarget, draf
     const times = new Map<string, number>();
     for (const r of block) if (r[0]) times.set(foldName(r[0]), (times.get(foldName(r[0])) || 0) + 1);
     for (const [i, r] of block.entries()) {
-      // A row that is no student's and holds words is the headings: each must be the column it stands over.
-      if (!at.students.some(s => foldName(s.displayName) === foldName(r[0])) && values[i].some(x => x && parseCell(x).kind === "invalid")) {
+      // A row above the students that is none of theirs and holds words is the headings: each must be the column it stands over.
+      if (!rowOf.some(Boolean) && !at.students.some(s => foldName(s.displayName) === foldName(r[0])) && values[i].some(x => x && parseCell(x).kind === "invalid")) {
         for (const [j, x] of values[i].entries()) {
           const col = columns[at.column + j], q = col.kind === "questionnaire" ? c.questionnaire.get(col.key) : null;
           const known = q ? [name(col), at.heads[at.column + j], q.key, ...q.codes] : [];
@@ -124,6 +126,7 @@ export function applyPaste(c: CompiledRules, text: string, at: PasteTarget, draf
     }
   } else {
     if (at.filtered && block.length > 1) { out.problems.push("الجدول لا يعرض كل الطلاب («الناقص فقط»)، فلا يُعرف لمن كل سطر. أطفئه، أو انسخ عمود الأسماء مع العلامات"); return out; }
+    if (at.partial && block.some(r => !r.some(Boolean))) { out.problems.push("في المنسوخ أسطر فارغة، والجدول لا يعرض من لا يتعلّم الموضوع، فقد لا يقابل كل سطر طالبه. اختر «كل طلاب الصف»، أو انسخ عمود الأسماء مع العلامات"); return out; }
     const start = at.rows.findIndex(s => s.userId === at.studentId);
     for (const [i, r] of block.entries()) {
       const s = start < 0 ? undefined : at.rows[start + i];
@@ -152,7 +155,7 @@ export function applyPaste(c: CompiledRules, text: string, at: PasteTarget, draf
       const key = draftKey(s.userId, col.key, at.field), shown = at.field === "exam" ? cell.shown : cell.magenShown;
       const now = cell.attempt, counted = now !== null && (now.status === "graded" || now.status === "appeal");
       if (!touched.includes(s)) touched.push(s);
-      if (touched.length === 1) out.sample.push({ name: name(col), value });
+      if (!out.sample.some(x => x.name === name(col))) out.sample.push({ name: name(col), student: s.displayName, value });
       // the same MEANING as what is stored («80» over an appeal's 80, two words of one status) is nothing to save
       const same = read.kind === "grade" ? (at.field === "exam" ? counted && now.exam === read.value : now !== null && now.magen === read.value) : read.kind === "status" && (now ? now.status : "not_taken") === read.status;
       if (same) { delete next[key]; out.unchanged++; continue; }
@@ -166,7 +169,7 @@ export function applyPaste(c: CompiledRules, text: string, at: PasteTarget, draf
   // What the table itself would refuse to save (a magen beside «absent») is not pasted.
   for (const x of put) {
     const { invalid } = studentDraft(c, x.s.userId, x.s.record, next, [x.q]);
-    if (invalid.length) out.problems.push(x.where + ": مجين بجانب كلمة حالة غير مقبول");
+    if (invalid.length) out.problems.push(x.where + (studentDraft(c, x.s.userId, x.s.record, drafts, [x.q]).invalid.length ? ": في هذه الاستمارة خانة غير صالحة؛ صحّحها أولًا" : ": مجين بجانب كلمة حالة غير مقبول"));
   }
   if (out.problems.length) return { ...out, cells: 0, replaced: 0, unchanged: 0, magens: [], sample: [] };
   if (!out.cells && !out.unchanged) return { ...out, problems: ["لا علامة لطالب من هذا الصف في المنسوخ"] };

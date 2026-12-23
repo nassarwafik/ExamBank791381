@@ -12,7 +12,7 @@ const student = (userId: string, displayName: string, subjects = ["history"], gr
   ({ userId, displayName, record: { rev: 0, plan: { trackId: null, subjects, schoolItemsDone: [] }, grades }, results: status ? { certificate: { status, reasons: [] }, subjects: {} } : null }) as unknown as BagrutStudent;
 const A = student("a", "أحمد تجريبي"), B = student("b", "بدر تجريبي", ["cs5"]), D = student("d", "دينا تجريبي");
 const CLASS = [A, B, D];
-const at = (over: Partial<PasteTarget> = {}): PasteTarget => ({ subjectId: "history", rows: CLASS, studentId: "a", column: 0, field: "exam", students: CLASS, open: s => s.record.plan.subjects.includes("history"), heads: ["خارجي 1", "خارجي 2", "بديل"], filtered: false, ...over });
+const at = (over: Partial<PasteTarget> = {}): PasteTarget => ({ subjectId: "history", rows: CLASS, studentId: "a", column: 0, field: "exam", students: CLASS, open: s => s.record.plan.subjects.includes("history"), heads: ["خارجي 1", "خارجي 2", "بديل"], filtered: false, partial: false, ...over });
 const k = (id: string, q: string, f = "exam") => id + "|" + q + "|" + f;
 
 describe("BGR48 the clipboard", () => {
@@ -94,6 +94,17 @@ describe("BGR48 a paste by position", () => {
     expect(applyPaste(C, "80\n", at({ filtered: true }), {}).cells).toBe(1);
     expect(applyPaste(C, "أحمد تجريبي\t80\nدينا تجريبي\t70", at({ filtered: true }), {}).cells).toBe(2);
   });
+  it("while students who do not learn the subject are not shown, a column with gaps is not followed; one without is", () => {
+    const omar = student("o", "عمر تجريبي"), shown = { rows: [A, D, omar], students: [...CLASS, omar], partial: true };
+    expect(applyPaste(C, "80\n\n70\n\n", at(shown), {})).toMatchObject({ drafts: null, problems: [expect.stringContaining("أسطر فارغة")] });
+    expect(applyPaste(C, "80\n70\n60\n", at(shown), {}).cells).toBe(3);
+    expect(applyPaste(C, "أحمد تجريبي\t80\n\t\nعمر تجريبي\t70", at(shown), {}).drafts).toEqual({ [k("a", "history.ext1")]: "80", [k("o", "history.ext1")]: "70" });
+  });
+  it("the report names every column filled, whoever its first value is; an invalid magen typed before is named for what it is", () => {
+    expect(applyPaste(C, "80\t\n\t\n60\t70", at(), {}).sample.map(x => [x.student, x.value])).toEqual([[A.displayName, "80"], [D.displayName, "70"]]);
+    const t = at({ subjectId: "cs5", rows: [B], students: [B], studentId: "b", column: 2, open: () => true });
+    expect(applyPaste(C, "80\n", t, { [k("b", "cs.ext5", "magen")]: "abc" }).problems.join()).toContain("صحّحها أولًا");
+  });
   it("a final of a lower level is computed, never pasted over", () => {
     const X = compileRuleSet({ ...SEED_RULE_SET, subjects: [...SEED_RULE_SET.subjects, { subjectId: "csb", labels: { he: "בנוי" }, units: 5, components: [{ fromSubject: "cs", weightPermille: 600 }, { questionnaire: "cs.ext5", weightPermille: 400 }] }] });
     const t = at({ subjectId: "csb", open: () => true });
@@ -121,6 +132,8 @@ describe("BGR48 a paste by the students' names", () => {
     expect(go("الاسم\tبديل\tخارجي 2").problems).toHaveLength(2);
     expect(go("الاسم\tخارجي 2\t").problems.join()).toContain("فارغ");
     expect(go("الاسم\tالمجموع\tبديل").drafts).toBeNull();
+    // a line under the students (an average) is no heading: it is left out
+    expect(applyPaste(C, "أحمد تجريبي\t90\nالمعدل\t85.5", at(), {})).toMatchObject({ cells: 1, skipped: [expect.stringContaining("المعدل")] });
   });
   it("a name of two students, or a name written twice, gets nothing", () => {
     const twin = student("a2", "أحمد تجريبي");

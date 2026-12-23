@@ -17,7 +17,8 @@ export default function BagrutPasteReport({ result, onHide }: { result: PasteRes
             {result.replaced > 0 && <strong> خانات تحلّ محلّ محفوظ: {result.replaced}.</strong>}
             {result.cells > 0 && result.unchanged > 0 && " خانات تطابق المحفوظ: " + result.unchanged + "."}
           </p>
-          <p>{result.byName ? "بحسب أسماء الطلاب" : "بحسب ترتيب الجدول"}: من <bdi>{result.first}</bdi> إلى <bdi>{result.last}</bdi>. للطالب <bdi>{result.first}</bdi>: {result.sample.map((x, i) => <span key={i}>{i > 0 && "، "}<bdi>{x.name}</bdi> = <bdi>{x.value}</bdi></span>)}.</p>
+          <p>{result.byName ? "بحسب أسماء الطلاب" : "بحسب ترتيب الجدول"}: من <bdi>{result.first}</bdi> إلى <bdi>{result.last}</bdi>.</p>
+          <p>أول قيمة تحت كل عمود: {result.sample.map((x, i) => <span key={i}>{i > 0 && "، "}<bdi>{x.name}</bdi> = <bdi>{x.value}</bdi> (<bdi>{x.student}</bdi>)</span>)}.</p>
           {result.magens.length > 0 && <><p className="eb-bg-warning">كلمة الحالة تمحو المجين المحفوظ عند الحفظ:</p><List items={result.magens} /></>}
         </div>
       )}

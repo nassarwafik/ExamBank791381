@@ -64,6 +64,11 @@ export const MUTANTS = [
   one(50, "undo crosses to another class", TABLE, "setClassId(e.target.value); setSteps(NO_STEPS);", "setClassId(e.target.value);"),
   one(51, "undo while a save runs", TABLE, "    if (busy || !to ||", "    if (!to ||"),
   one(52, "typing back to what it was is a step", GRID, "if (joined && before && !changedKeys(before, next).length) return", "if (false) return"),
+  one(54, "a class column with gaps is followed over students who are not shown", GRID, "    if (at.partial && ", "    if (false && "),
+  one(55, "the table does not say that students are not shown", TABLE, "partial: rows.length < students.length", "partial: false"),
+  one(56, "a cleared cell joins the cell before", TABLE, "after.past.length < steps.past.length ? null : key", "key"),
+  one(57, "a line under the students is read as headings", GRID, "if (!rowOf.some(Boolean) && !at.students", "if (!at.students"),
+  one(58, "a column the first student has nothing in is not named", GRID, "      if (!out.sample.some(x => x.name === name(col))) out", "      if (touched.length === 1) out"),
   one(53, "the cell shows a magen its status word will erase", TABLE, "{erased && !typedMagen ?", "{false ?")
 ];
 

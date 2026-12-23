@@ -107,8 +107,9 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
   function type(key: string, text: string) {
     const next = { ...drafts };
     if (text === "") delete next[key]; else next[key] = text;
-    setSteps(stepTo(steps, drafts, next, typing.current === key && steps.at === drafts));
-    typing.current = key;
+    const after = stepTo(steps, drafts, next, typing.current === key && steps.at === drafts);
+    setSteps(after);
+    typing.current = after.past.length < steps.past.length ? null : key;   // typed back to what it was: the step is gone, the next letter begins another
     onDrafts(next); hold([key]);
     setNotice("");
   }
@@ -151,7 +152,7 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
     if (!compiled || busy || !isBlock(text)) return;
     e.preventDefault();
     const group = sheetColumns(compiled, subjectId);
-    const result = applyPaste(compiled, text, { subjectId, heads: group.map(col => shortHead(compiled, col, group, subjectId)), filtered: visible.length < rows.length, rows: visible, studentId, column, field, students, open: s => (entry && everyone) || entryTakes(compiled, s.record, subjectId) }, drafts);
+    const result = applyPaste(compiled, text, { subjectId, heads: group.map(col => shortHead(compiled, col, group, subjectId)), filtered: visible.length < rows.length, partial: rows.length < students.length, rows: visible, studentId, column, field, students, open: s => (entry && everyone) || entryTakes(compiled, s.record, subjectId) }, drafts);
     setError(""); setNotice(""); setFromJson(null); setPasted(result);
     if (result.drafts) replaceDrafts(result.drafts);
   }
@@ -287,6 +288,7 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
           // hidden, never dropped: a stored or typed magen stays in the grade and says so
           <span className="eb-bg-cell-note">{erased && !typedMagen ? "يُمحى المجين " : "مجين "}{typedMagen ? drafts[magenKey] : cell.magenShown}</span>
         ) : null}
+        {erased && !typedMagen && cell.magenShown && (magen || invalid.has(magenKey)) && <span className="eb-bg-cell-note">يُمحى المجين {cell.magenShown}</span>}
         {(invalid.has(examKey) || invalid.has(magenKey)) && <span className="eb-bg-cell-note is-error">غير صالح</span>}
       </td>
     );
