@@ -28,7 +28,7 @@ Found by searching every `localStorage`, `sessionStorage`, `indexedDB`, `caches`
 ### 1.2 Other student data on the device (reported, not changed by B3)
 
 **B4** (`docs/enterprise-student-device-data-b4.md`, owner decision O7) bound the project diagram draft, the «✓ حُلَّ» marks, the reader
-position and the visited marks to their student under opaque names and clears them at the student's own sign-out; the course-book tool
+position and the visited marks to their student (an opaque owner in each name, never the id) and clears them at the student's own sign-out; the course-book tool
 drafts stay per device (CE5). The table below is the state B3 found.
 
 | Data | Where | Note |

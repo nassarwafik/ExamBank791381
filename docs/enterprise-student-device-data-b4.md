@@ -18,7 +18,7 @@ rows of B3 §1.1 are unchanged. The rest:
 | Project diagram draft | `eb.diagramEditor.draft.v1` — the **books'** device-wide draft, also used by `StudentProjectPanel` | **the next student opened the previous student's project diagrams** (confirmed, fail-first §6.1) | per **student and project**, opaque name (§2); cleared at the student's sign-out, after asking (§4) |
 | «✓ حُلَّ» marks (`SolvePanel`) | `eb.learning.solved.v1.<courseId>.<questionId>`, one per question for **every** learner of the device | the next student saw the previous student's marks (confirmed) | per **learner**, opaque name (§2); cleared at sign-out |
 | Reader position | `examBankReaderPosition:v1:<userId>` | the student only, but the id was in the name and stayed after sign-out | opaque name; cleared at sign-out (§3) |
-| Reader "visited" marks | `eb.learning.visited.v1:student:<userId>:<courseId>` | the student only (21E L2-B), the id in the name, kept after sign-out | opaque name; cleared at sign-out (§3). **Added to the scope**: B3 §1.2 lists it under O7 |
+| Reader "visited" marks | `eb.learning.visited.v1:student:<userId>:<courseId>` | the student only (21E L2-B), the id in the name, kept after sign-out | opaque owner in the name; cleared at sign-out (§3). **Added to the scope**: B3 §1.2 lists it under O7 |
 | Course-book tool drafts (C#, SQL, XML, web, regex, runtime, diagram, network lab, trace tables) | `eb.csharpEditor.draft.v1:<courseId>`, `eb.sqlEditor.draft.v1`, …, `eb.diagramEditor.draft.v1`, `eb.networkLab.draft.v1`, `labTraceTables` | per device | **unchanged** — owner decision CE5 §6-2 (book practice only, on the device, never in an exam) |
 | Book network-build exercise drafts | `eb.networkBuild.v1.<blockId>` (`NetworkBuildActivity`) | per device | **unchanged** — not in B3's inventory; a book exercise draft of the same kind as CE5's. Listed for the owner (§7, B4-Q5) |
 | The project editor's «من مختبر الشبكات» | reads the books' network-lab draft `eb.networkLab.draft.v1` (DG7) | per device (CE5) | unchanged: it is the book's draft, which the book's tool bar already shows to anyone on the device |
@@ -37,10 +37,18 @@ rows of B3 §1.1 are unchanged. The rest:
 - **Names** (each id is digested with its length, so two pairs of ids never give the same text):
   - project diagram draft: `eb.projectDiagram.draft.v1:<owner>:<digest(owner, "project-diagram", projectCode)>`;
   - «✓ حُلَّ» mark: `eb.learning.solved.v2:<owner>:<digest(owner, "solved", courseId, questionId)>`;
-  - visited marks: `eb.learning.visited.v2:<owner>:<digest(owner, "visited", courseId)>`;
+  - visited marks: `eb.learning.visited.v2:<owner>:<courseId>` — the course in clear, see below;
   - reader position: `examBankReaderPosition:v2:<owner>`.
-- No name holds a student id, a project code, a course or a question. The owner stays in the name so that the student's sign-out finds
+- No name holds a student id, a project code or a question. The owner stays in the name so that the student's sign-out finds
   their own entries without any id in the storage.
+- **The visited marks' name holds its course in clear**, for two reasons. (1) Their value lists the course's page ids in clear
+  (`899371-m02-l03-p01`, …), so a digest of the course in the name hid nothing. (2) The Reader writes that name at its first load, and
+  its first-load graph has a 43 KB gzip budget: with the digest code (SHA-256 with B3's `deviceBinding.ts`, 3.3 KB gzip) it measured
+  45.6 KB and the build's bundle guard failed. So `src/student/deviceDataNames.ts` (no import) writes that one name for the Reader, and
+  `deviceData.ts` writes the same name for the sign-out and the housekeeping (a module shared by both was merged into the digest chunk
+  by the bundler); a test pins the two equal (mutants N1, N2). The build measures the Reader's first load at 42.3 KB, as the baseline.
+  The «✓ حُلَّ» mark is written by the lazy «حلّ وافحص» chunk, and keeps its full digest (its value is "1": the name is the only place
+  the question would show).
 - **Where the owner comes from**: the project page reads it from its session token (`studentIdFromToken`, as the exam page); the
   student's Reader (`StudentReader`) gives it as the visited scope and as `CodeRunAccess.learner` to «حلّ وافحص». The teacher preview
   (`LearningMaterialsPage`) gives the teacher's own owner (`"teacher:" + account id`; a student id never holds `:`), so a teacher keeps
@@ -115,6 +123,7 @@ to another student. Removing them sooner belongs to the school lab mode, the lat
 | `src/learning/reader/SolvePanel.tsx`, `CSharpCodePanel.tsx`, `src/learning/run/runClient.ts` | the mark under `CodeRunAccess.learner`; none stored without it |
 | `src/student/StudentReader.tsx` | the visited scope and the learner are the student's opaque owner |
 | `src/learning/LearningMaterialsPage.tsx` | the teacher preview's learner is the teacher's own owner |
+| `src/student/deviceDataNames.ts` | new, no import: the visited marks' name for the Reader's first load (§2) |
 | `src/student/today/readerPosition.ts`, `src/learning/reader/visitedPages.ts` | the opaque names; the position from before B4 read for its student |
 | `src/student/exam/sharedDevice.ts`, `src/shell/StudentShell.tsx` | the sign-out's question (`signOutQuestionOfSession`) and own-data removal; the housekeeping at sign-in |
 | `scripts/check-899371-browser-p14.mjs` | the manual browser check looks for the mark under its opaque name |
@@ -154,7 +163,7 @@ scope and no learner", and "clearReaderPosition forgets the student's marker und
 ### 6.2 Other tests
 
 - `src/student/deviceData.b4.test.ts` (new API, so not fail-first): the names (distinct, no shift, nothing without an id, not B3's
-  owner), the sign-out's own-data scope, the unsaved count, the shell's question (none / answers / drawing / both, the tab's session),
+  owner; the Reader's visited name equal to the sign-out's), the sign-out's own-data scope, the unsaved count, the shell's question (none / answers / drawing / both, the tab's session),
   the housekeeping (solved marks removed; position moved, newer kept, unreadable removed; visited joined, another scope left; full or
   dropping storage keeps the earlier entry; blocked storage never throws).
 - `src/learning/LearningMaterialsPage.deviceData.b4.test.tsx`: the teacher preview's owner (one per teacher, stable, never a
@@ -173,16 +182,20 @@ scope and no learner", and "clearReaderPosition forgets the student's marker und
 
 ### 6.4 Mutation campaign
 
-The B3 harness (`run.cjs`): one exact text replacement per mutant, the focused suite (`--bail=1`), the file restored byte-for-byte and
-checked by SHA-256 after every run, a timeout never counted as a kill. Unmutated first: 41 files, 362 tests passed. `git status` of the
-source unchanged afterwards.
+The B3 harness (`run.cjs`): one exact text replacement per mutant, the focused suite (12 paths, `--bail=1`), the file restored
+byte-for-byte and checked by SHA-256 after every run (and at exit or interruption), a timeout never counted as a kill. `git status`
+clean and the source tree's index hash unchanged after each campaign.
 
-**44 mutants: 40 killed on the first run, 4 survived, 0 TIMEOUT.** Three survivors were missing tests, added and
-re-run: killed. The fourth (J2) is **equivalent**: the project page remounts the editor when its draft name changes, but the name
-cannot change while the editor is mounted (the project view is keyed per project and closes when the session changes; the new test
-"the session changes while A's editor is open" shows it). The remount stays as a guard. Final: **43 killed, 1 equivalent**.
+- **Round 1** (on `9bc4e39e`, 44 mutants; unmutated: 41 files, 362 tests passed): 40 killed, 4 survived, 0 TIMEOUT. Three survivors
+  were missing tests, added in `5d55ff2e` (D8: a draft whose sheets are all empty; D22: the move joins the two sets of marks; P4:
+  `clearReaderPosition` forgets the marker under either name) and then killed.
+- **Final** (on `653a904d`, the code proposed; 46 mutants — D24 rewritten for the new visited name, N1 and N2 added for
+  `deviceDataNames.ts`): **45 killed, 1 survived, 0 TIMEOUT**; the longest run took 20 s (limit 420 s).
+- The survivor **J2 is equivalent**: the project page remounts the editor when its draft name changes, but the name cannot change
+  while the editor is mounted (the project view is per project and closes when the session changes; the test "the session changes
+  while A's editor is open" shows it). The remount stays as a second guard.
 
-| Id | File | Planted defect | Outcome | Killed by |
+| Id | File | Planted defect | Final outcome | Killed by (first failing test) |
 |---|---|---|---|---|
 | D1 | deviceData | the owner ignores the learner's id (one owner for every learner) | KILLED | A draws in a project's editor; B on the same device opens the same project's editor: empty; … |
 | D2 | deviceData | the owner is the raw id | KILLED | PIN: nothing written names the student or the project |
@@ -191,7 +204,7 @@ cannot change while the editor is mounted (the project view is keyed per project
 | D5 | deviceData | the solved mark ignores its learner (device-wide, as before B4) | KILLED | A's mark is never shown to B on the same device; A sees it again |
 | D6 | deviceData | a solved mark is kept without a learner | KILLED | without a learner (no identity) the mark is shown for this visit only and never stored |
 | D7 | deviceData | ids digested without their length (a shift between two ids) | KILLED | each name is bound to its owner and to what it belongs to, with no shift between two ids; no… |
-| D8 | deviceData | an empty draft counts as a drawing | SURVIVED → **KILLED** | unsavedProjectDiagramCount: A's drafts that hold a drawing only (an empty or unreadable one,… |
+| D8 | deviceData | an empty draft counts as a drawing | KILLED (survived round 1; test added) | unsavedProjectDiagramCount: A's drafts that hold a drawing only (an empty or unreadable one,… |
 | D9 | deviceData | the unsaved count looks at every learner's drafts | KILLED | unsavedProjectDiagramCount: A's drafts that hold a drawing only (an empty or unreadable one,… |
 | D10 | deviceData | the sign-out removes every learner's data | KILLED | clearStudentDeviceData removes A's drafts, marks, visited marks and position — B's and the b… |
 | D11 | deviceData | the sign-out keeps the student's project drafts | KILLED | clearStudentDeviceData removes A's drafts, marks, visited marks and position — B's and the b… |
@@ -205,14 +218,16 @@ cannot change while the editor is mounted (the project view is keyed per project
 | D19 | deviceData | a pre-B4 position overwrites the newer one | KILLED | a position written since B4 is the newer one: the earlier one is dropped, not moved over it |
 | D20 | deviceData | an unreadable pre-B4 position is kept | KILLED | a reader position named by a student id moves to its owner's name; an unreadable one or one … |
 | D21 | deviceData | pre-B4 positions move to one shared owner | KILLED | clearCopiesAtSignOut (the shell's sign-out) removes the student's other data and moves the o… |
-| D22 | deviceData | pre-B4 visited marks replace the marks already there | SURVIVED → **KILLED** | visited marks named by a student id move to the owner's name and join the marks already ther… |
+| D22 | deviceData | pre-B4 visited marks replace the marks already there | KILLED (survived round 1; test added) | visited marks named by a student id move to the owner's name and join the marks already ther… |
 | D23 | deviceData | a non-student visited scope is moved too | KILLED | visited marks named by a student id move to the owner's name and join the marks already ther… |
-| D24 | deviceData | the visited name ignores its owner | KILLED | each name is bound to its owner and to what it belongs to, with no shift between two ids; no… |
+| D24 | deviceData | the visited name ignores its owner (the sign-out's and housekeeping's name) | KILLED | each name is bound to its owner and to what it belongs to, with no shift between two ids; no… |
+| N1 | deviceDataNames | the Reader's visited name ignores its owner | KILLED | each name is bound to its owner and to what it belongs to, with no shift between two ids; no… |
+| N2 | deviceDataNames | the Reader's visited name differs from the sign-out's (they drift apart) | KILLED | each name is bound to its owner and to what it belongs to, with no shift between two ids; no… |
 | D25 | deviceData | the unsaved count looks at an unreadable draft as a drawing | KILLED | unsavedProjectDiagramCount: A's drafts that hold a drawing only (an empty or unreadable one,… |
 | P1 | readerPosition | the position's name is the raw id | KILLED | clearStudentDeviceData removes A's drafts, marks, visited marks and position — B's and the b… |
 | P2 | readerPosition | the pre-B4 position is not read for its student | KILLED | full storage: nothing written before B4 is lost (it stays under its name until a move reads … |
 | P3 | readerPosition | a save leaves the pre-B4 position | KILLED | a marker from before B4 is still read for its own student only; the next save leaves no id o… |
-| P4 | readerPosition | clearReaderPosition leaves the pre-B4 position | SURVIVED → **KILLED** | clearReaderPosition forgets the student's marker under either name; another student's stays |
+| P4 | readerPosition | clearReaderPosition leaves the pre-B4 position | KILLED (survived round 1; test added) | clearReaderPosition forgets the student's marker under either name; another student's stays |
 | V1 | visitedPages | the visited name ignores the scope | KILLED | marks read pages for this student and course, persists them, and never shows them to another… |
 | S1 | SolvePanel | a mark is written under an empty name | KILLED | without a learner (no identity) the mark is shown for this visit only and never stored |
 | S2 | SolvePanel | the panel ignores its learner | KILLED | A's mark is never shown to B on the same device; A sees it again |
@@ -222,7 +237,7 @@ cannot change while the editor is mounted (the project view is keyed per project
 | T1 | LearningMaterialsPage | one owner for every teacher | KILLED | one owner per teacher, stable, never the id, never a student's owner; an unreadable session … |
 | T2 | LearningMaterialsPage | the teacher's owner is the student-shaped owner of the id | KILLED | one owner per teacher, stable, never the id, never a student's owner; an unreadable session … |
 | J1 | StudentProjectPanel | the project page uses the books' device-wide draft (the defect) | KILLED | A draws in a project's editor; B on the same device opens the same project's editor: empty; … |
-| J2 | StudentProjectPanel | the editor is not remounted for another draft | SURVIVED → **equivalent** | — (see below) |
+| J2 | StudentProjectPanel | the editor is not remounted for another draft | SURVIVED — **equivalent** | — (see above) |
 | H1 | sharedDevice | the sign-out never asks for a drawing | KILLED | A with a drawing: the sign-out asks first; «البقاء» keeps it; «الخروج وحذفها» removes A's dr… |
 | H2 | sharedDevice | both: only the answers' question | KILLED | the shell's question: none; answers; a drawing; both — for the signed-in student only |
 | H3 | sharedDevice | the sign-out skips the student's other data | KILLED | clearCopiesAtSignOut (the shell's sign-out) removes the student's other data and moves the o… |
@@ -239,10 +254,14 @@ error.
 | Step | What is checked |
 |---|---|
 | A | draws a component in the project's editor, passes «افحص حلي» (✓ حُلَّ), closes the tab without signing out |
-| B, same device | the project's editor is **empty**; no ✓ حُلَّ; no name on the device holds either student id, the project code, the course or the question; no value holds a student id; B draws two components |
+| B, same device | the project's editor is **empty**; no ✓ حُلَّ; no name on the device holds either student id, the project code or the question, and the course only in a visited marks' name (§2); no value holds a student id; B draws two components |
 | A again | A's own drawing and mark are back; the sign-out **asks first** («مسودة مخطط مشروع لك», RTL, on screen, a bottom sheet on the phone); «البقاء» keeps everything and A stays signed in; «الخروج وحذفها» signs out and removes A's 4 entries |
 | A after the sign-out | empty editor, no mark |
 | B again | B's two-component drawing is intact |
+
+The names on the device after B's visit, as the run recorded them (owners and digests shown as `<owner/digest>`):
+`eb.learning.solved.v2:<owner/digest>:<owner/digest>`, `eb.learning.visited.v2:<owner/digest>:899371` (×2, one per student),
+`eb.projectDiagram.draft.v1:<owner/digest>:<owner/digest>` (×2), `examBankReaderPosition:v2:<owner/digest>` (×2).
 
 ## 7. Owner questions (safe defaults implemented)
 
