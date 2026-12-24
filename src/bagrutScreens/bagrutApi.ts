@@ -190,7 +190,7 @@ export const bagrutApi = {
   taskExams: (token: string, ref: BagrutScopeRef) => teacherFetchJson<{ ok: true; today: string; days: number; exams: TaskExam[] }>(token, "/api/bagrut-tasks" + query(ref, { view: "exams" }), {}, "تعذّر تحميل مواعيد الامتحانات."),
   // BGR57 — the review requests of the scope, and the staff's answer to one (it changes no grade).
   reviews: (token: string, ref: BagrutScopeRef) => teacherFetchJson<BagrutReviewList>(token, "/api/bagrut-reviews" + query(ref), {}, "تعذّر تحميل طلبات المراجعة."),
-  answerReview: (token: string, ref: BagrutScopeRef, body: { studentId: string; reviewId: string; answer: ReviewAnswer }) =>
+  answerReview: (token: string, ref: BagrutScopeRef, body: { studentId: string; reviewId: string; answer: ReviewAnswer; seen: ReviewMark[] }) =>
     teacherFetchJson<{ ok: true }>(token, "/api/bagrut-reviews/answer", post({ cohortId: ref.cohortId, scope: ref.scope, classId: ref.classId || "", ...body }), "تعذّر إرسال الردّ."),
   deleteGrade: (token: string, cohortId: string, body: { studentId: string; expectedRev: number; questionnaire: string; attemptId: string }) =>
     teacherFetchJson<{ ok: true; studentId: string; rev: number }>(token, "/api/bagrut-records/delete-grade", post({ cohortId, ...body }), "تعذّر حذف العلامة."),

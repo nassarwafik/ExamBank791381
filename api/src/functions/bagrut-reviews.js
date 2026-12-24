@@ -11,7 +11,7 @@ const { ReviewError, readReviewsOf, answerReview, staffReviews } = require("../l
 // BGR57 — «بجروتي+»: the students' grade review requests, for the staff (docs/enterprise-bagrut-bgr-plan.md §65).
 //
 //   GET  /api/bagrut-reviews?cohortId=&scope=&classId=    → { open, answered, days } — the open requests, and those answered lately
-//   POST /api/bagrut-reviews/answer   { cohortId, scope, classId, studentId, reviewId, answer } → { ok }
+//   POST /api/bagrut-reviews/answer   { cohortId, scope, classId, studentId, reviewId, answer, seen } → { ok }
 //
 // The class's own teacher or the layer's coordinator (after his second factor); whoever answers first closes the request. A subject teacher
 // and a principal get the 404 of a stranger. An answer changes NO grade: a grade is corrected through bagrut-records.js, recorded as always,
@@ -23,6 +23,7 @@ const MESSAGES = {
   BAGRUT_NOT_FOUND: "غير موجود.",
   BAGRUT_REVIEW_ANSWERED: "رُدّ على هذا الطلب قبلك. حُدّثت القائمة.",
   BAGRUT_REVIEW_UNCHANGED: "لم تتغيّر العلامة منذ الطلب. صحّحها في بطاقة الطالب أولًا، ثم اختر «صُحّحت العلامة».",
+  BAGRUT_REVIEW_MOVED: "تغيّرت علامة هذه الاستمارة منذ فُتحت القائمة. حُدّثت: راجعها ثم أعد الردّ.",
   BAGRUT_STALE: "تغيّرت طلبات الطالب الآن. أعد المحاولة."
 };
 
@@ -55,7 +56,7 @@ async function handler(request, deps = {}, obs = null) {
     if (!scope.ok) return scope.response;
     if (!(await readScopeStudent(container, scope, studentId, deps))) return refuse(404, "BAGRUT_NOT_FOUND", MESSAGES.BAGRUT_NOT_FOUND);
     const { record } = await readRecord(container, cohortId, studentId);
-    await answerReview(container, { cohortId, studentId, reviewId: String(body.reviewId || ""), answer: body.answer, record, actor: scope.account, actorName: String(auth.user.displayName || ""), nowMs, deps });
+    await answerReview(container, { cohortId, studentId, reviewId: String(body.reviewId || ""), answer: body.answer, seen: body.seen, record, actor: scope.account, actorName: String(auth.user.displayName || ""), nowMs, deps });
     return reply(200, { ok: true });
   } catch (e) {
     if (e instanceof ReviewError && MESSAGES[e.code]) return refuse(e.status, e.code, MESSAGES[e.code]);

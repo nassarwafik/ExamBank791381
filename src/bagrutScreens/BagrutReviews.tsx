@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { REVIEW_ANSWER, REVIEW_REASON, reviewDay } from "../student/bagrutReviewWords";
+import { REVIEW_ANSWER, REVIEW_REASON, reviewDay } from "../student/studentBagrutReviewWords";
 import { nameOf } from "../student/studentBagrutView";
 import { TeacherHttpError } from "../teacherFetch";
 import { errorText } from "../userFacingErrors";
@@ -34,7 +34,7 @@ export default function BagrutReviews({ token, scopeRef, archived, run, onOpenSt
     if (busy) return;
     setBusy(true); setError(""); setNotice("");
     try {
-      await run(() => bagrutApi.answerReview(token, scopeRef, { studentId: r.studentId, reviewId: r.reviewId, answer }));
+      await run(() => bagrutApi.answerReview(token, scopeRef, { studentId: r.studentId, reviewId: r.reviewId, answer, seen: r.now }));
       setNotice("أُرسل الردّ إلى " + r.displayName + ": " + REVIEW_ANSWER[answer] + ".");
       onAnswered?.();
       await again();

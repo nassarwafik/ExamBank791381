@@ -7,12 +7,12 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-li
 import BagrutPage from "./BagrutPage";
 import { alertsText, alertsTotal } from "./bagrutEntry";
 import StudentBagrutPage from "../student/StudentBagrut";
-import { reviewDay } from "../student/bagrutReviewWords";
+import { reviewDay } from "../student/studentBagrutReviewWords";
 import { useStudentBagrut } from "../student/useStudentBagrut";
-import { fx, request, routeFetch, storedRecord, studentToken, type Call, type Json, type Platform } from "./testing/bagrutServer";
+import { fx, request, routeFetch, storedRecord, studentToken, totpAt, type Call, type Json, type Platform } from "./testing/bagrutServer";
 
 const { ALIA, CARMEL, NAMES } = fx;
-let p: Platform, cohortId: string, calls: Call[];
+let p: Platform, cohortId: string, calls: Call[], secret: Uint8Array;
 type Stored = { reviews: { reviewId: string; questionnaire: string; status: string; answer?: string; expected: number | null }[] } | null;
 const stored = (id: string) => p.mem.getJson("platform/bagrut/data/" + cohortId + "/reviews/" + id + ".json") as Stored;
 const grades = (id: string) => (storedRecord(p, cohortId, id) as { rev: number; grades: Record<string, { attemptId: string }[]> } | null);
@@ -26,7 +26,7 @@ const posts = (path: string) => calls.filter(c => c.path === path && c.method ==
 
 beforeEach(async () => {
   p = fx.platform();
-  ({ cohortId } = await fx.cohortWithCoordinator(p));
+  ({ cohortId, secret } = await fx.cohortWithCoordinator(p));
   await fx.activateSeedRules(p, cohortId);
   await save("s101", [{ kind: "plan.set", trackId: "ict", subjects: ["ict"], schoolItemsDone: [] }, mark("ict.ext", 60)]);
   calls = routeFetch(() => p);
@@ -42,9 +42,15 @@ const options = (el: HTMLElement) => within(el).getAllByRole("option").map(o => 
 
 describe("BGR57 — the student", () => {
   it("«اطلب مراجعة» beside a grade opens the form on it, with the reasons that fit; the request is sent and waits", async () => {
+    const scrolled = vi.spyOn(HTMLElement.prototype, "scrollIntoView").mockImplementation(() => undefined);
     const form = await beside("ict.ext");
     const paper = within(form).getByLabelText("الاستمارة") as HTMLSelectElement, reason = within(form).getByLabelText("السبب");
     expect([paper.value, options(reason)]).toEqual(["ict.ext", ["", "exam", "magen", "missing"]]);   // a graded paper has no status to dispute
+    fireEvent.change(paper, { target: { value: "ict.alt" } });
+    expect(options(reason)).toEqual(["", "missing"]);   // … and one without a grade or a magen, neither of them
+    fireEvent.change(paper, { target: { value: "ict.ext" } });
+    expect(document.activeElement).toBe(paper);
+    expect(scrolled).toHaveBeenCalled();
     fireEvent.submit(form);
     expect(screen.getByRole("alert").textContent).toBe("اختر سبب الطلب.");
     fireEvent.change(reason, { target: { value: "exam" } });
@@ -61,7 +67,7 @@ describe("BGR57 — the student", () => {
     expect(document.querySelector("#eb-sbg-reviews summary")!.textContent).toContain("بانتظار الردّ: 1.");
     // the same questionnaire again is said before it is sent
     fireEvent.change(paper, { target: { value: "ict.ext" } });
-    fireEvent.change(within(form).getByLabelText("السبب"), { target: { value: "magen" } });
+    fireEvent.change(within(form).getByLabelText("السبب"), { target: { value: "missing" } });
     fireEvent.submit(form);
     expect(screen.getByRole("alert").textContent).toContain("لك طلب مفتوح لهذه الاستمارة");
     expect(posts("/api/student-bagrut-review")).toHaveLength(1);
@@ -70,14 +76,28 @@ describe("BGR57 — the student", () => {
   it("the answer is read on the card without a name; a refusal is the server's own words, and keeps what was chosen", async () => {
     await ask({ questionnaire: "ict.ext", reason: "exam", expected: null });
     const id = stored("s101")!.reviews[0].reviewId;
-    expect((await request(p, p.token[ALIA], "/api/bagrut-reviews/answer", { cohortId, scope: "homeroom", classId: "cA", studentId: "s101", reviewId: id, answer: "confirmed" })).status).toBe(200);
+    expect((await request(p, p.token[ALIA], "/api/bagrut-reviews/answer", { cohortId, scope: "homeroom", classId: "cA", studentId: "s101", reviewId: id, answer: "confirmed", seen: [{ status: "graded", exam: 60, magen: null }] })).status).toBe(200);
     const form = await beside("ict.ext"), box = document.querySelector("#eb-sbg-reviews")!;
     expect(box.querySelector("summary")!.textContent).toContain("آخر ردّ: العلامة صحيحة كما هي.");
     expect(box.textContent).not.toContain(NAMES[ALIA]);
     fireEvent.change(within(form).getByLabelText("السبب"), { target: { value: "exam" } });
     fireEvent.submit(form);
-    expect((await screen.findByRole("alert")).textContent).toContain("قبل أقل من 14 يومًا");
+    expect((await screen.findByRole("alert")).textContent).toMatch(/قبل أقل من 14 يومًا.*من جديد في \d\d\/\d\d\/\d{4}\.$/);
     expect((within(form).getByLabelText("السبب") as HTMLSelectElement).value).toBe("exam");
+  });
+
+  it("a request whose reply was lost: the list is read again and shows it; a typed grade does not move to another paper", async () => {
+    const form = await beside("ict.ext"), real = globalThis.fetch;
+    globalThis.fetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => { const r = await real(input, init); if (init?.method === "POST") throw new TypeError("lost"); return r; }) as unknown as typeof fetch;
+    fireEvent.change(within(form).getByLabelText("السبب"), { target: { value: "exam" } });
+    fireEvent.submit(form);
+    expect((await screen.findByRole("alert")).textContent).toContain("راجع «طلباتي»");
+    expect((await screen.findByRole("list", { name: "طلباتي" })).textContent).toContain("بانتظار الردّ");
+    expect((within(form).getByLabelText("السبب") as HTMLSelectElement).value).toBe("exam");
+    const typed = within(form).getByLabelText(/العلامة التي تظنّها/) as HTMLInputElement;
+    fireEvent.change(typed, { target: { value: "88" } });
+    fireEvent.change(within(form).getByLabelText("الاستمارة"), { target: { value: "ict.alt" } });
+    expect(typed.value).toBe("");
   });
 
   it("requests that cannot be read are said so — never «none» — and can be asked for again; an archived layer offers no form", async () => {
@@ -96,7 +116,9 @@ describe("BGR57 — the student", () => {
     const name = "platform/bagrut/cohorts/" + cohortId + ".json";
     p.mem.setJson(name, { ...p.mem.getJson(name), status: "archived", archivedAt: "2026-12-02T00:00:00Z" });
     render(<Card />);
-    fireEvent.click((await screen.findAllByRole("button", { name: /^اطلب مراجعة العلامة: / }))[0]);
+    await screen.findByRole("heading", { level: 1, name: "بطاقتي في البجروت" });
+    await waitFor(() => expect(screen.queryAllByRole("button", { name: /^اطلب مراجعة العلامة: / })).toEqual([]));
+    fireEvent.click(within(screen.getByRole("navigation", { name: "أقسام البطاقة" })).getByText("مراجعة علامة"));
     expect(await screen.findByText("طبقتك مؤرشفة: لا تُرسل فيها طلبات جديدة.")).toBeTruthy();
     expect(screen.queryByRole("form", { name: "طلب مراجعة علامة" })).toBeNull();
   });
@@ -126,12 +148,30 @@ describe("BGR57 — the staff", () => {
     expect(screen.getByRole("list", { name: "طلبات رُدّ عليها", hidden: true }).textContent).toContain(NAMES[ALIA]);
   });
 
+  it("the second factor ran out while the page was open: the code is asked for and the same answer is sent", async () => {
+    await ask({ questionnaire: "ict.ext", reason: "exam", expected: null });
+    await open(CARMEL, "/layer/tasks");
+    const li = await row(), real = globalThis.fetch;
+    let once = true;
+    globalThis.fetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      if (once && String(input).endsWith("/bagrut-reviews/answer")) { once = false; return { ok: false, status: 403, json: async () => ({ ok: false, code: "BAGRUT_STEP_UP_REQUIRED" }) } as Response; }
+      return real(input, init);
+    }) as unknown as typeof fetch;
+    fireEvent.click(within(li).getByRole("button", { name: "راجع المربّي" }));
+    const dialog = await screen.findByRole("dialog");
+    p.clock.t += 60e3;
+    fireEvent.change(within(dialog).getByRole("textbox"), { target: { value: totpAt(secret, p.clock.t) } });
+    fireEvent.submit(within(dialog).getByRole("textbox").closest("form")!);
+    await screen.findByText(/^أُرسل الردّ إلى طالب تجريبي 101/);
+    expect(stored("s101")!.reviews[0].answer).toBe("seeTeacher");
+  });
+
   it("a request the other one answered meanwhile: said, and the list is read again", async () => {
     await ask({ questionnaire: "ict.ext", reason: "exam", expected: null });
     await open(CARMEL, "/layer/tasks");
     const li = await row();
     const id = stored("s101")!.reviews[0].reviewId;
-    await request(p, p.token[ALIA], "/api/bagrut-reviews/answer", { cohortId, scope: "homeroom", classId: "cA", studentId: "s101", reviewId: id, answer: "seeTeacher" });
+    await request(p, p.token[ALIA], "/api/bagrut-reviews/answer", { cohortId, scope: "homeroom", classId: "cA", studentId: "s101", reviewId: id, answer: "seeTeacher", seen: [{ status: "graded", exam: 60, magen: null }] });
     fireEvent.click(within(li).getByRole("button", { name: "العلامة صحيحة كما هي" }));
     expect((await screen.findByText(/رُدّ على هذا الطلب قبلك/)).getAttribute("role")).toBe("alert");
     await screen.findByText(/^لا طلب مفتوح/);

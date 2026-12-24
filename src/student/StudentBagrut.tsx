@@ -65,7 +65,7 @@ function Attempts({ item }: { item: SbQuestionnaire }) {
   );
 }
 
-function ComponentRows({ components, onReview }: { components: SbComponent[]; onReview: (key: string) => void }) {
+function ComponentRows({ components, onReview }: { components: SbComponent[]; onReview: ((key: string) => void) | null }) {
   return (
     <>
       {components.map(c => (c.kind === "subject" ? (
@@ -85,7 +85,7 @@ function ComponentRows({ components, onReview }: { components: SbComponent[]; on
             <span className={"eb-sbg-mark" + (c.state === "counted" ? "" : " is-words")}>{componentText(c)}</span>
           </div>
           <Attempts item={c} />
-          <button type="button" className="eb-sbg-review-link" onClick={() => onReview(c.key)} aria-label={"اطلب مراجعة العلامة: " + nameOf(c.labels)}>اطلب مراجعة</button>
+          {onReview && <button type="button" className="eb-sbg-review-link" onClick={() => onReview(c.key)} aria-label={"اطلب مراجعة العلامة: " + nameOf(c.labels)}>اطلب مراجعة</button>}
         </li>
       )))}
     </>
@@ -161,7 +161,8 @@ export default function StudentBagrutPage({ card, stale, token, onBack, embedded
   const plan = bagrutPlan(card), counts = standingCounts(card);
   const today = useSchoolDay(), exams = examsAhead(card, today), next = exams[0];
   const papers = papersOf(card), timeline = Array.isArray(card.timeline) ? card.timeline : [];
-  const [picked, setPicked] = useState<{ key: string } | null>(null), review = (key: string) => setPicked({ key });   // BGR57
+  const [picked, setPicked] = useState<{ key: string } | null>(null), [asking, setAsking] = useState(true);   // BGR57
+  const review = asking ? (key: string) => setPicked({ key }) : null;
   const Title = embedded ? "h2" : "h1";
   const content = (
     <>
@@ -294,7 +295,7 @@ export default function StudentBagrutPage({ card, stale, token, onBack, embedded
 
       <StudentBagrutWhatIf key={token} card={card} token={token} />
 
-      <StudentBagrutReviews key={"r" + token} card={card} token={token} picked={picked} />
+      <StudentBagrutReviews key={"r" + token} card={card} token={token} picked={picked} onWritable={setAsking} />
 
       <section id="eb-sbg-subjects" className="eb-sbg-panel" aria-labelledby="eb-sbg-subjects-title">
         <h2 id="eb-sbg-subjects-title" className="eb-sbg-h2">موادي بالتفصيل</h2>

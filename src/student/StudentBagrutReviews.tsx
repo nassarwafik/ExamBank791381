@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import { REVIEW_ANSWER, REVIEW_REASON, reviewDay } from "./bagrutReviewWords";
+import { REVIEW_ANSWER, REVIEW_REASON, reviewDay } from "./studentBagrutReviewWords";
 import { componentText, gradeOf, nameOf, papersOf, type SbLabels, type SbQuestionnaire, type StudentBagrutCard } from "./studentBagrutView";
 
 /**
@@ -8,15 +8,15 @@ import { componentText, gradeOf, nameOf, papersOf, type SbLabels, type SbQuestio
  * server decides who the student is, what may be asked and when again; a request changes no grade.
  */
 type Review = { questionnaire: string; labels: SbLabels; codes: string[]; reason: string; expected: number | null; askedAt: string; status: string; answer: string | null; answeredAt: string | null };
-type Answer = { ok?: unknown; writable?: unknown; reviews?: unknown; error?: unknown };
-type Read = { card: StudentBagrutCard; reviews: Review[] | null; writable: boolean };
+type Answer = { ok?: unknown; writable?: unknown; magen?: unknown; againAt?: unknown; reviews?: unknown; error?: unknown };
+type Read = { card: StudentBagrutCard; reviews: Review[] | null; writable: boolean; magen: string[] };
 
 /** The reasons that fit what is on record (the server refuses the others too). */
-const reasonsFor = (paper: SbQuestionnaire): string[] => Object.keys(REVIEW_REASON).filter(r =>
-  r === "exam" ? paper.attempts.some(a => a.exam !== null) : r === "status" ? paper.attempts.some(a => a.status !== "graded") : true);
-const readOf = (card: StudentBagrutCard, j: Answer | null): Read => ({ card, reviews: j && j.ok === true && Array.isArray(j.reviews) ? (j.reviews as Review[]) : null, writable: Boolean(j && j.writable === true) });
+const reasonsFor = (paper: SbQuestionnaire, magen: string[]): string[] => Object.keys(REVIEW_REASON).filter(r =>
+  r === "exam" ? paper.attempts.some(a => a.exam !== null) : r === "status" ? paper.attempts.some(a => a.status !== "graded") : r === "magen" ? magen.includes(paper.key) || paper.attempts.some(a => a.magen !== null) : true);
+const readOf = (card: StudentBagrutCard, j: Answer | null): Read => ({ card, reviews: j && j.ok === true && Array.isArray(j.reviews) ? (j.reviews as Review[]) : null, writable: Boolean(j && j.writable === true), magen: j && Array.isArray(j.magen) ? (j.magen as string[]) : [] });
 
-export default function StudentBagrutReviews({ card, token, picked }: { card: StudentBagrutCard; token: string; picked: { key: string } | null }) {
+export default function StudentBagrutReviews({ card, token, picked, onWritable }: { card: StudentBagrutCard; token: string; picked: { key: string } | null; onWritable: (writable: boolean) => void }) {
   const papers = useMemo(() => [...papersOf(card).map(p => p.paper), ...card.others], [card]);
   const [open, setOpen] = useState(false);
   const [read, setRead] = useState<Read | null>(null);
@@ -32,9 +32,14 @@ export default function StudentBagrutReviews({ card, token, picked }: { card: St
   useEffect(() => {
     let live = true;
     fetch("/api/student-bagrut-review", { headers: { "x-student-token": token, Authorization: "Bearer " + token } })
-      .then(async r => (r.ok ? ((await r.json()) as Answer) : null)).catch(() => null).then(j => { if (live) setRead(readOf(card, j)); });
+      .then(async r => (r.ok ? ((await r.json()) as Answer) : null)).catch(() => null).then(j => {
+        if (!live) return;
+        // A failed re-read keeps the list this card already has.
+        setRead(prev => (!j && prev && prev.reviews && prev.card === card ? prev : readOf(card, j)));
+        if (j && j.ok === true) onWritable(j.writable === true);
+      });
     return () => { live = false; };
-  }, [card, token, retry]);
+  }, [card, token, retry, onWritable]);
 
   // «اطلب مراجعة» beside a grade opens the form on that questionnaire.
   const [taken, setTaken] = useState(picked);
@@ -59,8 +64,11 @@ export default function StudentBagrutReviews({ card, token, picked }: { card: St
       const r = await fetch("/api/student-bagrut-review", { method: "POST", headers: { "Content-Type": "application/json", "x-student-token": token, Authorization: "Bearer " + token }, body: JSON.stringify({ questionnaire, reason, expected: value }) });
       const j = (await r.json().catch(() => null)) as Answer | null;
       if (r.ok && j && j.ok === true) { setRead(readOf(card, j)); setSent("أُرسل طلبك إلى المدرسة. يظهر الردّ هنا."); setQuestionnaire(""); setReason(""); setExpected(""); }
-      else setProblem(r.status === 401 ? "انتهت جلستك. سجّل الدخول من جديد ثم أعد الإرسال." : j && typeof j.error === "string" ? j.error : "تعذّر إرسال الطلب. أعد المحاولة.");
-    } catch { setProblem("تعذّر إرسال الطلب. تحقّق من الاتصال ثم أعد المحاولة."); }
+      else {
+        setProblem(r.status === 401 ? "انتهت جلستك. سجّل الدخول من جديد ثم أعد الإرسال." : j && typeof j.error === "string" ? j.error + (typeof j.againAt === "string" ? " يمكنك الطلب من جديد في " + reviewDay(j.againAt) + "." : "") : "تعذّر إرسال الطلب. أعد المحاولة.");
+        setRetry(n => n + 1);
+      }
+    } catch { setProblem("تعذّر التأكد من إرسال الطلب. راجع «طلباتي» ثم أعد المحاولة إن لم يظهر فيها."); setRetry(n => n + 1); }   // it may have arrived: the list says
     finally { setBusy(false); }
   }
 
@@ -77,7 +85,7 @@ export default function StudentBagrutReviews({ card, token, picked }: { card: St
           {list && read.writable && (papers.length === 0 ? <p className="eb-sbg-muted">لا استمارات في بطاقتك الآن.</p> : (
             <form className="eb-sbg-whatif-form" onSubmit={e => void send(e)} noValidate aria-label="طلب مراجعة علامة">
               <label className="is-wide">الاستمارة
-                <select ref={first} value={questionnaire} onChange={e => { setQuestionnaire(e.target.value); setReason(""); setProblem(""); }}>
+                <select ref={first} value={questionnaire} onChange={e => { setQuestionnaire(e.target.value); setReason(""); setExpected(""); setProblem(""); }}>
                   <option value="">— اختر —</option>
                   {papers.map(p => <option key={p.key} value={p.key}>{nameOf(p.labels, "استمارة") + (p.codes.length ? " " + p.codes.join(" · ") : "") + " (" + componentText(p) + ")"}</option>)}
                 </select>
@@ -85,7 +93,7 @@ export default function StudentBagrutReviews({ card, token, picked }: { card: St
               <label className="is-wide">السبب
                 <select value={reason} disabled={!paper} onChange={e => { setReason(e.target.value); setProblem(""); }}>
                   <option value="">— اختر —</option>
-                  {paper && reasonsFor(paper).map(r => <option key={r} value={r}>{REVIEW_REASON[r]}</option>)}
+                  {paper && reasonsFor(paper, read.magen).map(r => <option key={r} value={r}>{REVIEW_REASON[r]}</option>)}
                 </select>
               </label>
               {reason !== "status" && <label>العلامة التي تظنّها صحيحة (اختياري)<input inputMode="numeric" dir="ltr" maxLength={3} value={expected} onChange={e => setExpected(e.target.value)} /></label>}

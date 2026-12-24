@@ -56,7 +56,7 @@ async function readReviewsOf(container, cohortId, studentIds) {
 /** A questionnaire's marks as they stand: status, exam and magen of each attempt that is not deleted; who entered one, or its session, is no mark. */
 const marksOf = (record, key) => (Array.isArray(record.grades[key]) ? record.grades[key] : []).filter(a => a && a.deleted !== true)
   .map(a => ({ status: String(a.status || ""), exam: a.exam ?? null, magen: a.magen ?? null }));
-const flat = marks => JSON.stringify(marks.map(m => [m.status, m.exam, m.magen].join("|")).sort());
+const flat = marks => JSON.stringify(marks.map(m => (m && typeof m === "object" ? [m.status, m.exam, m.magen].join("|") : "")).sort());
 const changed = (before, now) => flat(before) !== flat(now);
 
 /** The questionnaires on the student's own card. */
@@ -81,9 +81,9 @@ function readAsk(body) {
 async function write(container, doc, etag, next, event, { iso, deps }) {
   try { await (deps.recordAuditEventStrict || recordAuditEventStrict)(container, event); } catch { throw new ReviewError(503, "AUDIT_UNAVAILABLE"); }
   try { await storage.uploadJsonConditional(container, reviewsName(doc.cohortId, doc.studentId), { ...doc, rev: doc.rev + 1, updatedAt: iso, reviews: next }, etag); } catch (e) {
+    if (!storage.isConcurrencyConflict(e)) throw e;   // whether it was written is not known: nothing is claimed
     try { await (deps.recordAuditEvent || recordAuditEvent)(container, { ...event, action: event.action + ".not-applied" }); } catch { /* best effort */ }
-    if (storage.isConcurrencyConflict(e)) throw new ReviewError(409, "BAGRUT_STALE");
-    throw e;
+    throw new ReviewError(409, "BAGRUT_STALE");
   }
   return next;
 }
@@ -93,7 +93,8 @@ async function askReview(container, { cohortId, studentId, ask, student, nowMs, 
   const { doc, etag } = await readReviews(container, cohortId, studentId);
   if (!ownQuestionnaires(studentCardView(student)).has(ask.questionnaire)) throw new ReviewError(400, "BAGRUT_REVIEW_INVALID");
   const was = marksOf(student.record, ask.questionnaire);
-  if ((ask.reason === "exam" && !was.some(m => m.exam !== null)) || (ask.reason === "status" && !was.some(m => m.status !== "graded"))) throw new ReviewError(400, "BAGRUT_REVIEW_INVALID");
+  if ((ask.reason === "exam" && !was.some(m => m.exam !== null)) || (ask.reason === "status" && !was.some(m => m.status !== "graded"))
+    || (ask.reason === "magen" && !student.compiled.questionnaire.get(ask.questionnaire).magen && !was.some(m => m.magen !== null))) throw new ReviewError(400, "BAGRUT_REVIEW_INVALID");
   const same = doc.reviews.filter(r => r.questionnaire === ask.questionnaire);
   if (same.some(r => r.status === "open")) throw new ReviewError(409, "BAGRUT_REVIEW_OPEN");
   if (doc.reviews.filter(r => r.status === "open").length >= MAX_OPEN) throw new ReviewError(409, "BAGRUT_REVIEW_LIMIT");
@@ -104,8 +105,9 @@ async function askReview(container, { cohortId, studentId, ask, student, nowMs, 
   return write(container, doc, etag, [...doc.reviews, { reviewId, ...ask, askedAt: iso, was, status: "open" }], event, { iso, deps });
 }
 
-/** The staff's answer. The CALLER has checked that the student is in its scope. It changes no grade. */
-async function answerReview(container, { cohortId, studentId, reviewId, answer, record, actor, actorName, nowMs, deps = {} }) {
+/** The staff's answer. The CALLER has checked that the student is in its scope. It changes no grade. `seen`: the marks on the screen the
+ *  answer was given from — an answer about other marks than those on record now is refused, and the list is read again. */
+async function answerReview(container, { cohortId, studentId, reviewId, answer, seen, record, actor, actorName, nowMs, deps = {} }) {
   if (!ANSWERS.includes(answer)) throw new ReviewError(400, "BAGRUT_REVIEW_INVALID");
   const { doc, etag } = await readReviews(container, cohortId, studentId);
   const review = doc.reviews.find(r => r.reviewId === reviewId);
@@ -113,6 +115,7 @@ async function answerReview(container, { cohortId, studentId, reviewId, answer, 
   if (review.status !== "open") throw new ReviewError(409, "BAGRUT_REVIEW_ANSWERED");
   const then = marksOf(record, review.questionnaire);
   if (answer === "corrected" && !changed(review.was, then)) throw new ReviewError(409, "BAGRUT_REVIEW_UNCHANGED");
+  if (!Array.isArray(seen) || changed(seen, then)) throw new ReviewError(409, "BAGRUT_REVIEW_MOVED");
   const iso = new Date(nowMs).toISOString();
   const event = { actor, action: "bagrut.review.answered", targetType: "bagrut-student", targetId: studentId, details: { cohortId, reviewId, questionnaire: review.questionnaire, answer } };
   await write(container, doc, etag, doc.reviews.map(r => (r === review ? { ...r, status: "answered", answer, answeredAt: iso, answeredBy: actor, answeredByName: String(actorName || ""), then } : r)), event, { iso, deps });
@@ -125,6 +128,9 @@ const studentReviews = (reviews, compiled) => [...reviews].reverse().slice(0, MA
   questionnaire: r.questionnaire, ...labelsOf(compiled, r.questionnaire), reason: r.reason, expected: r.expected ?? null, askedAt: r.askedAt,
   status: r.status, answer: r.status === "answered" ? r.answer : null, answeredAt: r.status === "answered" ? r.answeredAt : null
 }));
+
+/** The questionnaires that have a magen in the rules: «المجين غير صحيح» is offered for these. */
+const magenKeys = compiled => compiled.rules.questionnaires.filter(q => q.magen).map(q => q.key);
 
 /** What the STAFF of a scope see: the open requests, the oldest first, and those answered in the last days, the newest first. */
 function staffReviews(homerooms, asked, compiled, nowMs) {
@@ -144,4 +150,4 @@ function staffReviews(homerooms, asked, compiled, nowMs) {
   return { open, answered, days: ANSWERED_DAYS };
 }
 
-module.exports = { REASONS, ANSWERS, MAX_OPEN, AGAIN_DAYS, ANSWERED_DAYS, ReviewError, reviewsPrefix, reviewsName, readReviews, readReviewsOf, readAsk, askReview, answerReview, studentReviews, staffReviews };
+module.exports = { REASONS, ANSWERS, MAX_OPEN, AGAIN_DAYS, ANSWERED_DAYS, ReviewError, reviewsPrefix, reviewsName, readReviews, readReviewsOf, readAsk, askReview, answerReview, studentReviews, magenKeys, staffReviews };

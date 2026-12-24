@@ -16,6 +16,7 @@ const { createStudentToken } = cjs("../src/lib/student-auth.js");
 const { recordName } = cjs("../src/lib/bagrut/records.js");
 const { reviewsName } = cjs("../src/lib/bagrut/reviews.js");
 const { cohortDocName } = cjs("../src/lib/bagrut/cohorts.js");
+const { buildCohortExport } = cjs("../src/lib/bagrut/export.js");
 const { eraseCohort } = cjs("../src/lib/bagrut/cohort-delete.js");
 
 const DAY = 86_400_000, LAYER = { scope: "layer" }, CLASS_A = { scope: "homeroom", classId: "cA" }, CLASS_B = { scope: "homeroom", classId: "cB" };
@@ -30,7 +31,9 @@ function studentReq({ token = "", method = "POST", body = {}, query = {}, header
 const ask = (id, questionnaire = "ict.ext", reason = "exam", expected = null, deps = p.deps, extra = {}) => student(studentReq({ token: tokenOf(id), body: { questionnaire, reason, expected, ...extra } }), deps);
 const mine = async id => (await student(studentReq({ token: tokenOf(id), method: "GET" }), p.deps)).jsonBody;
 const list = (who, scope = LAYER, deps = p.deps) => staff(req({ token: p.token[who], query: { cohortId, ...scope } }), deps);
-const answer = (who, scope, studentId, reviewId, value, deps = p.deps) => staff(req({ method: "POST", action: "answer", token: p.token[who], body: { cohortId, ...scope, studentId, reviewId, answer: value } }), deps);
+const marks = (id, key) => (record(id).grades[key] || []).map(a => ({ status: a.status, exam: a.exam, magen: a.magen }));
+const seenNow = (id, reviewId) => { const r = stored(id)?.reviews.find(x => x.reviewId === reviewId); return r ? marks(id, r.questionnaire) : []; };
+const answer = (who, scope, studentId, reviewId, value, deps = p.deps, seen = seenNow(studentId, reviewId)) => staff(req({ method: "POST", action: "answer", token: p.token[who], body: { cohortId, ...scope, studentId, reviewId, answer: value, seen } }), deps);
 const said = r => [r.status, r.jsonBody.code || "ok"];
 const enter = async (studentId, ops, who = studentId === "s201" ? BASIL : ALIA) => {
   const r = await records(req({ method: "POST", action: "save", token: p.token[who], body: { cohortId, ...(who === BASIL ? CLASS_B : CLASS_A), students: [{ studentId, expectedRev: record(studentId)?.rev ?? 0, ops }] } }), p.deps);
@@ -68,7 +71,7 @@ describe("BGR57 the student asks", () => {
     const before = snapshot(p.mem);
     const bad = [["ict.ext", "rude"], ["ict.ext", ""], ["ict.ext", "exam", 101], ["ict.ext", "exam", -1], ["ict.ext", "exam", "80"], ["ict.ext", "exam", 80.5], ["", "exam"], [{ a: 1 }, "exam"], ["x".repeat(65), "exam"],
       ["nothing", "missing"], ["arabic.grammar", "missing"],           // a paper of the rules that is not on this student's card
-      ["ict.alt", "exam"], ["ict.ext", "status"], ["history.ext1", "status", 70]];   // no exam grade · no status to dispute · a status is no number
+      ["ict.alt", "magen"], ["ict.alt", "exam"], ["ict.ext", "status"], ["history.ext1", "status", 70]];   // no exam grade · no status to dispute · a status is no number
     for (const b of bad) expect([b, said(await ask("s101", ...b))]).toEqual([b, [400, "BAGRUT_REVIEW_INVALID"]]);
     expect((await student(studentReq({ token: tokenOf("s101"), body: null }), p.deps)).status).toBe(400);
     expect(snapshot(p.mem)).toBe(before);
@@ -88,7 +91,7 @@ describe("BGR57 the student asks", () => {
 
   it("one open request a questionnaire; five in all", async () => {
     expect((await ask("s101")).status).toBe(200);
-    expect(said(await ask("s101", "ict.ext", "magen"))).toEqual([409, "BAGRUT_REVIEW_OPEN"]);
+    expect(said(await ask("s101", "ict.ext", "missing"))).toEqual([409, "BAGRUT_REVIEW_OPEN"]);
     for (const q of ["ict.alt", "history.ext1", "history.ext2", "history.alt"]) expect([q, said(await ask("s101", q, "missing"))]).toEqual([q, [200, "ok"]]);
     expect(said(await ask("s101", "math.35381"))).toEqual([409, "BAGRUT_REVIEW_LIMIT"]);
     expect(stored("s101").reviews).toHaveLength(5);
@@ -131,7 +134,7 @@ describe("BGR57 the staff answer", () => {
   it("the homeroom teacher sees her class's, the coordinator the layer's: what was asked, and the marks then and now", async () => {
     await ask("s101", "ict.ext", "exam", 80);
     p.clock.t += 60e3;
-    await ask("s201", "ict.ext", "magen");
+    await ask("s201", "ict.ext", "missing");
     const all = (await list(CARMEL)).jsonBody, a = (await list(ALIA, CLASS_A)).jsonBody, b = (await list(BASIL, CLASS_B)).jsonBody;
     expect([all, a, b].map(l => l.open.map(r => r.studentId))).toEqual([["s101", "s201"], ["s101"], ["s201"]]);   // the oldest first
     expect(a.open[0]).toMatchObject({ displayName: "طالب تجريبي 101", questionnaire: "ict.ext", reason: "exam", expected: 80, was: [{ status: "graded", exam: 60, magen: null }], now: [{ status: "graded", exam: 60, magen: null }], changed: false });
@@ -154,6 +157,7 @@ describe("BGR57 the staff answer", () => {
     expect(seen.reviews[0]).toMatchObject({ status: "answered", answer: "corrected", answeredAt: new Date(T0).toISOString() });
     expect([ALIA, NAMES[ALIA], "answeredBy", "reviewId", "was", "then", "cohortId", cohortId].filter(x => JSON.stringify(seen).includes(JSON.stringify(x).slice(1, -1)))).toEqual([]);
     expect(audit("bagrut.review.answered").map(e => [e.actor, e.details])).toEqual([[ALIA, { cohortId, reviewId: idOf("s101"), questionnaire: "ict.ext", answer: "corrected" }]]);
+    expect(seen.magen.includes("ict.ext") && !seen.magen.includes("ict.alt")).toBe(true);
     const { open, answered, days } = (await list(CARMEL)).jsonBody;
     expect([open, days, answered.map(r => [r.studentId, r.answer, r.answeredByName])]).toEqual([[], 30, [["s101", "corrected", NAMES[ALIA]]]]);
     at(T0 + 30 * DAY, ALIA);
@@ -167,6 +171,23 @@ describe("BGR57 the staff answer", () => {
     expect(said(await answer(CARMEL, LAYER, "s101", idOf("s101"), "seeTeacher"))).toEqual([200, "ok"]);
     expect(said(await answer(ALIA, CLASS_A, "s101", idOf("s101"), "confirmed"))).toEqual([409, "BAGRUT_REVIEW_ANSWERED"]);
     expect(stored("s101").reviews[0]).toMatchObject({ answer: "seeTeacher", answeredBy: CARMEL });
+  });
+
+  it("an answer is about the marks on the screen: other marks now, and it is refused", async () => {
+    await ask("s101");
+    const old = marks("s101", "ict.ext");
+    await enter("s101", [mark("ict.ext", 80, { attemptId: first("s101") })]);
+    for (const seen of [old, undefined, null, "x", [null], [{ status: "graded" }]]) for (const value of ["confirmed", "corrected"]) {
+      expect(said(await staff(req({ method: "POST", action: "answer", token: p.token[ALIA], body: { cohortId, ...CLASS_A, studentId: "s101", reviewId: idOf("s101"), answer: value, seen } }), p.deps))).toEqual([409, "BAGRUT_REVIEW_MOVED"]);
+    }
+    expect(said(await answer(ALIA, CLASS_A, "s101", idOf("s101"), "confirmed"))).toEqual([200, "ok"]);
+  });
+
+  it("the newest first: the student's requests, and what was answered", async () => {
+    for (const q of ["ict.ext", "ict.alt", "history.ext2"]) { await ask("s101", q, "missing"); p.clock.t += 60e3; }
+    expect((await mine("s101")).reviews.map(r => r.questionnaire)).toEqual(["history.ext2", "ict.alt", "ict.ext"]);
+    for (const i of [1, 0]) { await answer(ALIA, CLASS_A, "s101", idOf("s101", i), "confirmed"); p.clock.t += 60e3; }
+    expect((await list(ALIA, CLASS_A)).jsonBody.answered.map(r => r.questionnaire)).toEqual(["ict.ext", "ict.alt"]);
   });
 
   it("nobody else: another class's teacher, a stranger, a principal, a subject teacher, a coordinator without his factor", async () => {
@@ -199,6 +220,20 @@ describe("BGR57 recording, numbers, failures", () => {
     expect([stored("s101").rev, stored("s101").reviews[0].status, audit("bagrut.review.answered.not-applied").length]).toEqual([9, "open", 1]);
   });
 
+  it("two first requests at once: one is kept, the other is refused", async () => {
+    const other = { schemaVersion: 1, cohortId, studentId: "s101", rev: 1, reviews: [{ reviewId: "rv_00000000000000aa", questionnaire: "ict.alt", reason: "missing", expected: null, askedAt: "2026-12-02T09:00:00.000Z", was: [], status: "open" }] };
+    const race = { ...p.deps, recordAuditEventStrict: async () => { p.mem.setJson(reviewsName(cohortId, "s101"), other); } };
+    expect(said(await ask("s101", "ict.ext", "exam", null, race))).toEqual([409, "BAGRUT_STALE"]);
+    expect(stored("s101")).toEqual(other);
+  });
+
+  it("a write whose reply was lost is not said to have failed", async () => {
+    const client = p.mem.container.getBlockBlobClient.bind(p.mem.container), name = reviewsName(cohortId, "s101");
+    p.mem.container.getBlockBlobClient = n => { const c = client(n); if (n !== name) return c; return Object.assign(Object.create(c), { download: (...a) => c.download(...a), upload: async (...a) => { await c.upload(...a); throw new Error("connection lost"); } }); };
+    expect((await ask("s101")).status).toBe(503);
+    expect([stored("s101").reviews.length, audit("bagrut.review.asked").length, audit("bagrut.review.asked.not-applied").length]).toEqual([1, 1, 0]);
+  });
+
   it("an unreadable document is a 503 for everybody, never «no requests»", async () => {
     await ask("s101");
     const good = stored("s101");
@@ -214,12 +249,15 @@ describe("BGR57 recording, numbers, failures", () => {
     expect([await numbers(ALIA), await numbers(BASIL), await numbers(CARMEL)]).toEqual([[2, [2]], [1, [1]], [3, [3]]]);
     await answer(ALIA, CLASS_A, "s101", idOf("s101"), "confirmed");
     expect([await numbers(ALIA), await numbers(CARMEL)]).toEqual([[1, [1]], [2, [2]]]);
+    expect((await own(p, "add-coordinator", { cohortId, accountId: ALIA })).status).toBe(200);   // a coordinator with a class of her own: each request once
+    expect(await numbers(ALIA)).toEqual([2, [2, 1]]);
     const own2 = await own(p, "remove-homeroom", { cohortId, classId: "cA" });   // a class that left the layer: its students' requests are nobody's there
     expect([own2.status, await numbers(CARMEL)]).toEqual([200, [1, [1]]]);
   });
 
-  it("the layer's deletion takes the requests with it, and keeps their audit events", async () => {
+  it("the layer's deletion (and the owner's copy before it) takes the requests with it, and keeps their audit events", async () => {
     await ask("s101");
+    expect((await buildCohortExport(p.mem.container, p.mem.getJson(cohortDocName(cohortId)), { nowMs: T0 })).reviews).toEqual([stored("s101")]);
     p.mem.setJson(cohortDocName(cohortId), { ...p.mem.getJson(cohortDocName(cohortId)), status: "deleting", homerooms: [], coordinators: [] });
     expect((await eraseCohort(p.deps.container || p.mem.container, cohortId)).reviews).toBe(1);
     expect([stored("s101"), audit("bagrut.review.asked").length]).toEqual([null, 1]);

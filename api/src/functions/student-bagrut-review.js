@@ -1,6 +1,6 @@
 // BGR57 — «بجروتي+»: the student's grade review requests (docs/enterprise-bagrut-bgr-plan.md §65).
 //
-//   GET  /api/student-bagrut-review                                       → { ok, writable, reviews } — the student's own requests and answers
+//   GET  /api/student-bagrut-review                                       → { ok, writable, magen, reviews } — the student's own requests and answers
 //   POST /api/student-bagrut-review   { questionnaire, reason, expected } → the same, with the new request
 //
 // WHO is never in the request (requirement R8): as in student-bagrut.js the student is the verified subject of the hardened student session,
@@ -13,7 +13,7 @@ const { requireActiveStudentSession } = require("../lib/student-auth");
 const { resolveStudentBagrut } = require("../lib/bagrut/scope");
 const { readSettings, activeRules } = require("../lib/bagrut/rulesets");
 const { readRecord } = require("../lib/bagrut/records");
-const { ReviewError, readReviews, readAsk, askReview, studentReviews } = require("../lib/bagrut/reviews");
+const { ReviewError, readReviews, readAsk, askReview, studentReviews, magenKeys } = require("../lib/bagrut/reviews");
 const { schoolToday } = require("../lib/bagrut/clock");
 
 const NO_STORE = { "Cache-Control": "no-store", "Pragma": "no-cache" };
@@ -42,7 +42,7 @@ async function handler(request, deps = {}, obs = null) {
     const cohortId = place.cohort.cohortId, writable = place.cohort.status === "active";
     const rules = await activeRules(container, cohortId, deps);
     if (!rules) return noCard();
-    if (method === "GET") return reply(200, { ok: true, writable, reviews: studentReviews((await readReviews(container, cohortId, studentId)).doc.reviews, rules.compiled) });
+    if (method === "GET") return reply(200, { ok: true, writable, magen: magenKeys(rules.compiled), reviews: studentReviews((await readReviews(container, cohortId, studentId)).doc.reviews, rules.compiled) });
 
     if (!writable) return refuse(409, "BAGRUT_COHORT_ARCHIVED", "طبقتك مؤرشفة: لا تُرسل فيها طلبات.");
     const ask = readAsk(await request.json().catch(() => null));
@@ -51,7 +51,7 @@ async function handler(request, deps = {}, obs = null) {
     const { record } = await readRecord(container, cohortId, studentId);
     const nowMs = deps.now ? Number(deps.now()) : Date.now();
     const reviews = await askReview(container, { cohortId, studentId, ask, student: { compiled: rules.compiled, settings, record, today: schoolToday(nowMs) }, nowMs, deps });
-    return reply(200, { ok: true, writable, reviews: studentReviews(reviews, rules.compiled) });
+    return reply(200, { ok: true, writable, magen: magenKeys(rules.compiled), reviews: studentReviews(reviews, rules.compiled) });
   } catch (e) {
     if (e instanceof ReviewError && MESSAGES[e.code]) return refuse(e.status, e.code, MESSAGES[e.code], e.extra);
     obs?.logWarn?.("student.bagrut.review.unavailable", { reason: e && e.code ? String(e.code) : "error" });
