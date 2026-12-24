@@ -5,8 +5,8 @@
 import { readQuestionnaire, type CompiledRules, type StudentGrades } from "../bagrut/engine";
 import type { BagrutHomeroom, BagrutIntervention, BagrutSession, BagrutStudent } from "./bagrutApi";
 import { interventionsOf } from "./bagrutInterventions";
-import { questionnaireName, subjectName } from "./bagrutText";
-import { dashboardRows, liveAttempts, questionnairesOf, type DashboardRow } from "./bagrutView";
+import { questionnaireCode, questionnaireName, subjectName } from "./bagrutText";
+import { dashboardRows, levelFamilies, liveAttempts, questionnairesOf, type DashboardRow } from "./bagrutView";
 
 /** From this required grade on (the rule set's own «at risk» threshold replaces it). */
 export const HIGH_REQUIRED = 75;
@@ -25,7 +25,7 @@ export const WARNING_LABEL: Record<WarningRule, string> = {
 export function ruleText(c: CompiledRules, rule: WarningRule): string {
   switch (rule) {
     case "unreachable": return "مادة في خطته نهائيّها تحت علامة النجاح (" + c.rules.passMark + ")، أو لا يُبلَغ النجاح فيها ولو نال 100 في كل ما بقي.";
-    case "highRequired": return "سُجّلت له علامة في المادة، ويلزمه " + thresholdOf(c) + " أو أكثر في كل ما بقي منها كي ينجح.";
+    case "highRequired": return "سُجّلت له علامة أو مجين في المادة، ويلزمه " + thresholdOf(c) + " أو أكثر في كل ما بقي منها كي ينجح.";
     case "flagged": return "استمارة سُجّل فيها غائب أو محجوبة أو اشتباه، ولا علامة فيها.";
     case "lowMagen": return "المجين المسجَّل أقل من " + c.rules.passMark + "، وعلامة الامتحان لم تُسجَّل بعد.";
     case "magenDrop": return "علامة الامتحان أقل من المجين بـ" + MAGEN_DROP + " نقطة أو أكثر، والمادة لم تُنجَز بعد.";
@@ -48,13 +48,17 @@ export function nextExam(sessions: readonly BagrutSession[], questionnaires: rea
 }
 export const isUrgent = (exam: NextExam | null): boolean => exam !== null && exam.days <= URGENT_DAYS;
 
-/** The subjects of the plan that are still his concern: not passed, and not a level of a requirement another level already passed. */
+/** A questionnaire as a line names it: two exams of one subject may share a name, so its number stands beside it. */
+export const paperName = (c: CompiledRules, key: string): string => { const code = questionnaireCode(c, key); return "«" + questionnaireName(c, key) + "»" + (code ? " " + code : ""); };
+
+/** The subjects of the plan that are still his concern: not passed, and not another LEVEL (3 / 4 / 5 units) of a subject he passed. Two
+ *  majors are two subjects: passing one never silences the other. */
 function openSubjects(c: CompiledRules, student: BagrutStudent): string[] {
   const { plan } = student.record, results = student.results?.subjects || {};
-  const slots = (plan.trackId === null ? null : c.track.get(plan.trackId))?.slots || [];
+  const families = levelFamilies(c);
   const passed = (id: string) => results[id]?.standing === "passed";
   return [...new Set(plan.subjects)].filter(id => c.subject.has(id) && results[id] && !passed(id) && results[id].standing !== "invalid"
-    && !slots.some(slot => slot.anyOf.includes(id) && slot.anyOf.some(other => plan.subjects.includes(other) && passed(other))));
+    && !families.some(f => f.members.includes(id) && f.members.some(other => plan.subjects.includes(other) && passed(other))));
 }
 
 const FLAG_TEXT = { absent: "سُجّل غائبًا", blocked: "علامته محجوبة", suspected: "فيها اشتباه" } as const;
@@ -74,9 +78,9 @@ export function warningsOf(c: CompiledRules, student: BagrutStudent, sessions: r
     if (standing === "open" && required.kind === "required" && required.grade >= thresholdOf(c) && reads.some(r => r.read.state === "counted" || r.read.pendingMagen))
       add({ key: "highRequired:" + id, rule: "highRequired", subject, text: "يلزمه " + required.grade + " في كل ما بقي كي ينجح", exam, required: required.grade });
     for (const { key, read } of reads) {
-      const name = "«" + questionnaireName(c, key) + "»: ", own = nextExam(sessions, [key], today);
+      const name = paperName(c, key) + ": ", own = nextExam(sessions, [key], today);
       if (read.state === "missing" && read.missingReason && read.missingReason in FLAG_TEXT) add({ key: "flagged:" + key, rule: "flagged", subject, text: name + FLAG_TEXT[read.missingReason as keyof typeof FLAG_TEXT] + "، ولا علامة فيها", exam: own, required: 0 });
-      if (read.state === "missing" && read.pendingMagen && read.pendingMagen.magen < c.rules.passMark) add({ key: "lowMagen:" + key, rule: "lowMagen", subject, text: name + "المجين " + read.pendingMagen.magen + "، والامتحان لم يُسجَّل بعد", exam: own, required: 0 });
+      if (read.state === "missing" && read.pendingMagen && read.pendingMagen.magen < c.rules.passMark) add({ key: "lowMagen:" + key, rule: "lowMagen", subject, text: name + "المجين " + read.pendingMagen.magen + "، ولا علامة امتحان بعد", exam: own, required: 0 });
       const counted = read.state === "counted" ? liveAttempts(student.record, key).find(a => a.attemptId === read.attemptId) : null;
       if (counted && typeof counted.exam === "number" && typeof counted.magen === "number" && counted.magen - counted.exam >= MAGEN_DROP)
         add({ key: "magenDrop:" + key, rule: "magenDrop", subject, text: name + "الامتحان " + counted.exam + " والمجين " + counted.magen + " (أقل بـ" + (counted.magen - counted.exam) + ")", exam, required: 0 });
@@ -106,7 +110,8 @@ export function missingData(c: CompiledRules, rows: readonly DashboardRow[], ses
   const waits = new Map<string, DashboardRow[]>(), unjudged: DashboardRow[] = [];
   for (const row of rows) {
     const { record, results } = row.student, own = [...new Set(record.plan.subjects.filter(id => c.subject.has(id)).flatMap(id => questionnairesOf(c, id)))];
-    if (!results || !own.some(key => liveAttempts(record, key).some(a => a.status !== "not_taken" || typeof a.magen === "number"))) unjudged.push(row);
+    const recorded = (key: string) => { const read = readQuestionnaire(c, key, record.grades as StudentGrades); return read.state !== "missing" || read.missingReason !== "not_taken" || read.pendingMagen !== null; };
+    if (!results || !own.some(recorded)) unjudged.push(row);
     for (const key of new Set(openSubjects(c, row.student).flatMap(id => questionnairesOf(c, id)))) {
       const read = readQuestionnaire(c, key, record.grades as StudentGrades);
       if (read.state === "missing" && read.missingReason === "not_taken") waits.set(key, [...(waits.get(key) || []), row]);

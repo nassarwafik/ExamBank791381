@@ -25,7 +25,7 @@ export const MUTANTS = [
   one(11, "a failed final is not said", RULES, "if (standing === \"failed\") add(", "if (false) add("),
   one(12, "a pass out of reach is not said", RULES, "if (standing === \"unreachable\") add(", "if (false) add("),
   one(13, "a passed subject still warns", RULES, " && !passed(id) &&", " &&"),
-  one(14, "the level left open warns though another passed", RULES, "slot.anyOf.includes(id) && slot.anyOf.some(", "false && slot.anyOf.some("),
+  one(14, "the level left open warns though another passed", RULES, "f.members.includes(id) && f.members.some(", "false && f.members.some("),
   one(15, "a level passed outside his plan silences him", RULES, "plan.subjects.includes(other) && passed(other)", "(passed(other) || !plan.subjects.includes(other))"),
   one(16, "a record the engine cannot read warns", RULES, " && results[id].standing !== \"invalid\"", ""),
   one(17, "a shared questionnaire is said twice", RULES, "if (!out.some(x => x.key === w.key)) out.push(w);", "out.push(w);"),
@@ -39,8 +39,8 @@ export const MUTANTS = [
   one(25, "the lower grade needed comes first", RULES, "b.warnings[0].required - a.warnings[0].required", "a.warnings[0].required - b.warnings[0].required"),
   one(26, "the light rule comes first", RULES, "WARNING_RULES.indexOf(a.warnings[0].rule) - WARNING_RULES.indexOf(b.warnings[0].rule)", "WARNING_RULES.indexOf(b.warnings[0].rule) - WARNING_RULES.indexOf(a.warnings[0].rule)"),
   one(27, "a closed intervention counts as open", RULES, ".filter(iv => iv.status === \"open\")", ""),
-  one(28, "an absence is missing data", RULES, "a.status !== \"not_taken\" || typeof a.magen", "a.status === \"graded\" || typeof a.magen"),
-  one(29, "a magen is nothing recorded", RULES, " || typeof a.magen === \"number\"))) unjudged", "))) unjudged"),
+  one(28, "an absence is missing data", RULES, "read.state !== \"missing\" || read.missingReason !== \"not_taken\" ||", "read.state !== \"missing\" ||"),
+  one(29, "a magen is nothing recorded", RULES, " || read.pendingMagen !== null;", ";"),
   one(30, "a recorded absence is said to be a result not typed", RULES, " && read.missingReason === \"not_taken\") waits", ") waits"),
   one(31, "an exam of today is said to have passed", RULES, "daysBetween(today, d) < 0", "daysBetween(today, d) <= 0"),
   one(32, "the first of the days that passed, not the last", RULES, "daysBetween(today, d) < 0).pop()", "daysBetween(today, d) < 0).shift()"),
@@ -51,7 +51,11 @@ export const MUTANTS = [
   one(37, "a card opened and closed loses the choice", PAGE, "filter={warned} onFilter={setWarned}", "filter={NO_WARNING_FILTER} onFilter={setWarned}"),
   one(38, "another scope opens with the choice of the one before", PAGE, " setWarned(NO_WARNING_FILTER);", ""),
   one(39, "the tab has no address", ROUTE, "[\"dashboard\", \"warnings\",", "[\"dashboard\","),
-  one(40, "«no open intervention» is said of one who has it", UI, "item.open.length ? \"تدخّل مفتوح: \"", "!item.open.length ? \"تدخّل مفتوح: \"")
+  one(40, "«no open intervention» is said of one who has it", UI, "item.open.length ? \"تدخّل مفتوح: \"", "!item.open.length ? \"تدخّل مفتوح: \""),
+  one(41, "a second major is silenced like a level", RULES, "const families = levelFamilies(c);", "const families = [...levelFamilies(c), ...(c.track.get(plan.trackId || \"\")?.slots || []).map(s => ({ members: s.anyOf }))];"),
+  one(42, "two exams of one name have no number", RULES, "(code ? \" \" + code : \"\")", "\"\""),
+  one(43, "the keyboard is lost with «عرض كل الإنذارات»", UI, " allButton.current?.focus();", ""),
+  one(44, "«100 يومًا»", UI, "exam.days % 100 >= 11 ? \" يومًا\" : \" يوم\"", "\" يومًا\"")
 ];
 
 if (isMain(import.meta.url)) runCampaign({ name: "bgr49", title: "BGR49 the early warning", tests: TESTS, mutants: MUTANTS });

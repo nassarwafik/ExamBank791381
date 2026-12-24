@@ -19,7 +19,7 @@ const RULES = {
   ...SEED_RULE_SET, passMark: 55, defaultMagenRatioPermille: 300,
   questionnaires: ["m1", "m2", "e1", "e2", "h1"].map(key => ({ key, labels: { ar: "استمارة " + key, he: key }, codes: [], kind: "external", magen: {} })),
   subjects: [["math3", "m1", "m2"], ["math5", "m1", "e2"], ["english", "e1", "e2"], ["history", "h1"]].map(([subjectId, ...keys]) => ({
-    subjectId, labels: { ar: "مادة " + subjectId, he: subjectId }, units: 3, components: keys.map(questionnaire => ({ questionnaire, weightPermille: 1000 / keys.length }))
+    subjectId, labels: { ar: "مادة " + subjectId, he: subjectId }, units: 3, ...(subjectId.startsWith("math") ? { mainCode: "35" + subjectId[4] + "80" } : {}), components: keys.map(questionnaire => ({ questionnaire, weightPermille: 1000 / keys.length }))
   })),
   tracks: [{ trackId: "main", labels: { ar: "المسار", he: "m" }, slots: [{ slotId: "math", labels: { ar: "الرياضيات", he: "m" }, anyOf: ["math3", "math5"] }] }],
   eligibility: { minUnits: 0, minFiveUnitSubjects: 0, schoolItems: [], atRiskRequiredGrade: null as number | null }
@@ -68,7 +68,7 @@ describe("BGR49 the rules", () => {
   });
 
   it("a magen below the pass mark, while the exam is still ahead", () => {
-    expect(said(student("a", ["history"], { h1: magen(54) }))).toEqual([["lowMagen", "«استمارة h1»: المجين 54، والامتحان لم يُسجَّل بعد"]]);
+    expect(said(student("a", ["history"], { h1: magen(54) }))).toEqual([["lowMagen", "«استمارة h1»: المجين 54، ولا علامة امتحان بعد"]]);
     expect(said(student("a", ["history"], { h1: magen(55) }))).toEqual([]);
     expect(said(student("a", ["math3"], { m1: graded(70, 54) }))).toEqual([]);
   });
@@ -78,14 +78,23 @@ describe("BGR49 the rules", () => {
     expect(said(student("a", ["math3"], { m1: graded(61, 80) }))).toEqual([]);
     expect(said(student("a", ["math3"], { m1: [graded(60, 80), graded(75, 80)] }))).toEqual([]);
     expect(said(student("a", ["math3"], { m1: graded(60, 80), m2: graded(90) }))).toEqual([]);
+    expect(said(student("a", ["english"], { e1: graded(60, 80), e2: graded(90) }))).toEqual([]);
   });
 
-  it("another level of the same requirement already passed: the level left open is no concern", () => {
+  it("another level of a subject he passed is no concern; a second major is", () => {
     const low = { m1: graded(20), m2: graded(100) };
-    expect(said(student("a", ["math3", "math5"], low, { trackId: "main" }))).toEqual([]);
-    expect(said(student("a", ["math3", "math5"], low, { trackId: null }))).toEqual([["highRequired", "يلزمه 89 في كل ما بقي كي ينجح"]]);
-    expect(said(student("a", ["math5"], low, { trackId: "main" }))).toHaveLength(1);   // the passed level is not in his plan
+    expect(said(student("a", ["math3", "math5"], low))).toEqual([]);
+    expect(said(student("a", ["math5"], low))).toEqual([["highRequired", "يلزمه 89 في كل ما بقي كي ينجح"]]);   // the passed level is not in his plan
+    // «math» is one requirement of the track; history is made a second way to fill it, as physics and biology fill «the major».
+    const two = compileRuleSet({ ...RULES, tracks: [{ ...RULES.tracks[0], slots: [{ ...RULES.tracks[0].slots[0], anyOf: ["math3", "history"] }] }] } as never);
+    expect(said(student("a", ["math3", "history"], { ...low, h1: magen(40) }, { trackId: "main", c: two }), [], two)).toContainEqual(["lowMagen", expect.stringContaining("المجين 40")]);
     expect(said(student("a", ["math3"], { m1: graded(5), m2: graded(100) }))).toEqual([["unreachable", expect.stringContaining("النهائي 53")]]);
+  });
+
+  it("two exams of one name are told apart by their numbers", () => {
+    const seed = compileRuleSet(SEED_RULE_SET);
+    const texts = said(student("a", ["math5"], { "math.35581": magen(20), "math.35582": magen(20) }, { c: seed }), [], seed).filter(w => w[0] === "lowMagen").map(w => w[1]);
+    expect(texts).toHaveLength(2); expect(new Set(texts).size).toBe(2);
   });
 
   it("a questionnaire two subjects share is said once; a record the engine cannot read says nothing; no results, no warning", () => {
@@ -123,6 +132,15 @@ describe("BGR49 the exam ahead, the order and what is missing", () => {
   });
 });
 
+describe("BGR49 a damaged record", () => {
+  it.each([[{ m1: [null] }], [{ m1: {} }]])("%j takes nobody else off the page", grades => {
+    const damaged = student("bad", ["math3"]), row = { ...damaged, record: { ...damaged.record, grades } } as unknown as BagrutStudent;
+    const people = rows(row, student("none", ["math3"]), student("out", ["math3"], { m1: graded(5) }));
+    expect(missingData(C, people, sessions(["m1", "2026-04-30"]), TODAY).unjudged.map(r => r.student.userId)).toEqual(["none"]);
+    expect(warnedStudents(C, people, [], TODAY).map(w => w.student.userId)).toEqual(["out"]);
+  });
+});
+
 describe("BGR49 the screen", () => {
   const A = { classId: "cA", name: "يب 01", students: [student("a1", ["math3"], { m1: graded(5) }), student("a2", ["history"], { h1: magen(50) }, { interventions: [{ interventionId: "i", type: "tutoring", date: "2026-04-01", followUp: null, status: "open" }] }), student("a3", ["math3"])] } as BagrutHomeroom;
   const B = { classId: "cB", name: "يب 02", students: [student("b1", ["math3"], { m1: graded(20, 60) }, { interventions: [{ interventionId: "j", type: "meeting", date: "2026-04-01", followUp: null, status: "done" }] })] } as BagrutHomeroom;
@@ -149,6 +167,12 @@ describe("BGR49 the screen", () => {
     expect(document.querySelector(".eb-bg-warned")?.textContent).toContain("عاجل: الامتحان اليوم");
   });
 
+  it.each([["2026-05-04", "بعد 3 أيام"], ["2026-05-12", "بعد 11 يومًا"], ["2026-08-09", "بعد 100 يوم ("], ["2026-08-12", "بعد 103 أيام"], ["2026-08-20", "بعد 111 يومًا"]])("the days to %s in correct Arabic", (day, text) => {
+    today();
+    render(<BagrutWarnings compiled={C} homerooms={[A]} sessions={sessions(["h1", day])} filter={NO_WARNING_FILTER} onFilter={() => {}} onOpenStudent={() => {}} />);
+    expect(document.querySelector(".eb-bg-warned-list")?.textContent).toContain(text);
+  });
+
   it("each number is what its button shows, with the class and «no open intervention» already in it", () => {
     today();
     render(<Shown />);
@@ -161,6 +185,7 @@ describe("BGR49 the screen", () => {
     expect(chips()[4]).toBe("0مجين تحت النجاح");
     expect(document.body.textContent).toContain("لا طالب بهذا الاختيار الآن.");
     fireEvent.click(screen.getByRole("button", { name: "عرض كل الإنذارات" }));
+    expect(document.activeElement?.textContent).toBe("3كل الإنذارات");   // the button pressed is gone: the keyboard is not lost with it
     expect(people()).toHaveLength(3);
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "cB" } });
     expect(people()).toEqual(["طالب b1"]);

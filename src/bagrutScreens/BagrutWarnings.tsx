@@ -1,12 +1,12 @@
-import { useMemo } from "react";
+import { useMemo, useRef } from "react";
 import type { CompiledRules } from "../bagrut/engine";
 import type { BagrutHomeroom, BagrutSession } from "./bagrutApi";
-import { INTERVENTION_LABEL, questionnaireName } from "./bagrutText";
+import { INTERVENTION_LABEL } from "./bagrutText";
 import type { DashboardRow } from "./bagrutView";
-import { NO_WARNING_FILTER, URGENT_DAYS, WARNING_LABEL, WARNING_RULES, isUrgent, missingData, rowsOf, ruleText, shownWarned, warnedStudents, type NextExam, type WarnedStudent, type WarningFilter } from "./bagrutWarnings";
+import { NO_WARNING_FILTER, URGENT_DAYS, WARNING_LABEL, WARNING_RULES, isUrgent, missingData, paperName, rowsOf, ruleText, shownWarned, warnedStudents, type NextExam, type WarnedStudent, type WarningFilter } from "./bagrutWarnings";
 import { useSchoolDay } from "./useSchoolDay";
 
-const examText = (exam: NextExam): string => (exam.days === 0 ? "الامتحان اليوم" : exam.days === 1 ? "الامتحان غدًا" : exam.days === 2 ? "الامتحان بعد يومين" : "الامتحان بعد " + exam.days + (exam.days <= 10 ? " أيام" : " يومًا"));
+const examText = (exam: NextExam): string => (exam.days === 0 ? "الامتحان اليوم" : exam.days === 1 ? "الامتحان غدًا" : exam.days === 2 ? "الامتحان بعد يومين" : "الامتحان بعد " + exam.days + (exam.days % 100 >= 3 && exam.days % 100 <= 10 ? " أيام" : exam.days % 100 >= 11 ? " يومًا" : " يوم"));
 
 function Names({ rows, onOpen }: { rows: DashboardRow[]; onOpen: (studentId: string) => void }) {
   return <ul className="eb-bg-warn-names">{rows.map(r => <li key={r.student.userId}><button type="button" className="eb-bg-link" onClick={() => onOpen(r.student.userId)}><bdi>{r.student.displayName}</bdi></button></li>)}</ul>;
@@ -38,7 +38,7 @@ function WarnedCard({ item, onOpen }: { item: WarnedStudent; onOpen: (studentId:
 export default function BagrutWarnings({ compiled, homerooms, sessions, filter, onFilter, onOpenStudent }: {
   compiled: CompiledRules | null; homerooms: BagrutHomeroom[]; sessions: BagrutSession[]; filter: WarningFilter; onFilter: (filter: WarningFilter) => void; onOpenStudent: (studentId: string) => void;
 }) {
-  const today = useSchoolDay();
+  const today = useSchoolDay(), allButton = useRef<HTMLButtonElement>(null);
   const classId = homerooms.some(h => h.classId === filter.classId) ? filter.classId : "";
   const rows = useMemo(() => rowsOf(homerooms, classId), [homerooms, classId]);
   const warned = useMemo(() => (compiled ? warnedStudents(compiled, rows, sessions, today) : []), [compiled, rows, sessions, today]);
@@ -49,7 +49,7 @@ export default function BagrutWarnings({ compiled, homerooms, sessions, filter, 
   // Each number is what its button shows: the class and «بلا تدخّل مفتوح» are already in it.
   const within = shownWarned(warned, { ...filter, rule: "" }), list = shownWarned(warned, filter), urgent = list.filter(w => w.urgent).length;
   const rule = (id: WarningFilter["rule"], label: string, n: number) => (
-    <li key={id || "all"}><button type="button" disabled={!n && Boolean(id) && filter.rule !== id} aria-pressed={filter.rule === id} onClick={() => onFilter({ ...filter, rule: filter.rule === id ? "" : id })}><strong>{n}</strong><span>{label}</span></button></li>
+    <li key={id || "all"}><button type="button" ref={id ? undefined : allButton} disabled={!n && Boolean(id) && filter.rule !== id} aria-pressed={filter.rule === id} onClick={() => onFilter({ ...filter, rule: filter.rule === id ? "" : id })}><strong>{n}</strong><span>{label}</span></button></li>
   );
   return (
     <div className="eb-bg-dashboard">
@@ -57,7 +57,7 @@ export default function BagrutWarnings({ compiled, homerooms, sessions, filter, 
       <details className="eb-bg-fold">
         <summary>كيف يُحسب الإنذار؟</summary>
         <ul>{WARNING_RULES.map(id => <li key={id}><strong>{WARNING_LABEL[id]}</strong>: {ruleText(compiled, id)}</li>)}</ul>
-        <p>«عاجل» يعني أن الامتحان بعد {URGENT_DAYS} يومًا أو أقل، بحسب المواعيد في «القواعد والمواعيد». وما لم يُسجَّل لا يُحسب إنذارًا أبدًا، بل يظهر أسفل الصفحة تحت «بيانات ناقصة».</p>
+        <p>«عاجل» يعني أن الامتحان بعد {URGENT_DAYS} يومًا أو أقل، بحسب المواعيد في «القواعد والمواعيد». وما لم يُسجَّل لا يُحسب إنذارًا أبدًا. وأسفل الصفحة، تحت «بيانات ناقصة»: من لا شيء مسجَّل لهم، والامتحانات التي مرّ موعدها بلا علامة.</p>
       </details>
       <ul className="eb-bg-counts" aria-label="الطلاب بحسب سبب الإنذار">
         {rule("", "كل الإنذارات", within.length)}
@@ -73,7 +73,7 @@ export default function BagrutWarnings({ compiled, homerooms, sessions, filter, 
       </div>
       <p role="status" className="eb-bg-only">المعروض: {list.length} من {rows.length}{urgent > 0 && <> · <strong>عاجل: {urgent}</strong></>}</p>
       {list.length === 0
-        ? <p className="eb-muted">{within.length || warned.length ? "لا طالب بهذا الاختيار الآن." : "لا إنذار الآن بحسب ما هو مسجَّل."}{warned.length > 0 && <> <button type="button" className="eb-bg-link" onClick={() => onFilter({ ...NO_WARNING_FILTER, classId })}>عرض كل الإنذارات</button></>}</p>
+        ? <p className="eb-muted">{within.length || warned.length ? "لا طالب بهذا الاختيار الآن." : "لا إنذار الآن بحسب ما هو مسجَّل."}{warned.length > 0 && <> <button type="button" className="eb-bg-link" onClick={() => { onFilter({ ...NO_WARNING_FILTER, classId }); allButton.current?.focus(); }}>عرض كل الإنذارات</button></>}</p>
         : <ul className="eb-bg-warned-list" aria-label="الطلاب الذين عليهم إنذار">{list.map(w => <WarnedCard key={w.student.userId} item={w} onOpen={onOpenStudent} />)}</ul>}
 
       {(missing.unjudged.length > 0 || missing.past.length > 0) && (
@@ -88,7 +88,7 @@ export default function BagrutWarnings({ compiled, homerooms, sessions, filter, 
           )}
           {missing.past.map(p => (
             <details key={p.questionnaire} className="eb-bg-fold">
-              <summary>«<bdi>{questionnaireName(compiled, p.questionnaire)}</bdi>» مرّ موعده (<bdi dir="ltr">{p.date}</bdi>) وعلامته غير مسجَّلة: {p.students.length}</summary>
+              <summary><bdi>{paperName(compiled, p.questionnaire)}</bdi> مرّ موعده (<bdi dir="ltr">{p.date}</bdi>) وعلامته غير مسجَّلة: {p.students.length}</summary>
               {p.next && <p className="eb-muted">وله موعد لاحق: <bdi dir="ltr">{p.next.date}</bdi>.</p>}
               <Names rows={p.students} onOpen={onOpenStudent} />
             </details>
