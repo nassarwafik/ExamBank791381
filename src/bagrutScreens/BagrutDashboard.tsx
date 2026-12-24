@@ -4,9 +4,10 @@ import { IconUser } from "../icons";
 import type { CompiledRules } from "../bagrut/engine";
 import type { BagrutHomeroom } from "./bagrutApi";
 import { CERTIFICATE_LABEL, CERTIFICATE_TONE, INTERVENTION_LABEL, reasonText } from "./bagrutText";
-import { dueFollowUps, schoolDay } from "./bagrutInterventions";
+import { dueFollowUps } from "./bagrutInterventions";
 import { NO_FILTER, holdsOf, pickedRows, samePick, shareText, type DashboardFilter, type Hold } from "./bagrutDashboardView";
 import { STATUS_ORDER, dashboardRows, matchesSearch, statusCounts, statusSections, type DashboardRow } from "./bagrutView";
+import { useSchoolDay } from "./useSchoolDay";
 
 /**
  * One student as a CARD (owner request 2026-12-09): a round picture — a generic student icon — the name, the class and the status.
@@ -66,16 +67,9 @@ export default function BagrutDashboard({ compiled, homerooms, onOpenStudent, fi
 }) {
   const [own, setOwn] = useState(NO_FILTER);
   const wanted = kept ?? own, setFilter = onFilter ?? setOwn;
-  const [today, setToday] = useState(() => schoolDay(Date.now()));
+  const today = useSchoolDay();
   const allButton = useRef<HTMLButtonElement>(null), list = useRef<HTMLDivElement>(null);
   const [search, setSearch] = useState("");
-  // BGR47: a page left open past midnight (or a computer that slept) reads the new day's follow-ups.
-  useEffect(() => {
-    const read = () => setToday(schoolDay(Date.now()));
-    const timer = window.setInterval(read, 60_000);
-    document.addEventListener("visibilitychange", read);
-    return () => { window.clearInterval(timer); document.removeEventListener("visibilitychange", read); };
-  }, []);
   const everyone = useMemo(() => dashboardRows(homerooms), [homerooms]);
   const room = homerooms.find(h => h.classId === wanted.classId && h.students.length > 0) || null;
   const rows = useMemo(() => (room ? dashboardRows([room]) : everyone), [room, everyone]);
