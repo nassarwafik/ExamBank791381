@@ -286,7 +286,7 @@ function MissingAccess({ accountId, name, missing, enforced }: { accountId: stri
       <IconWarning size={16} aria-hidden="true" />
       <span>
         {missing === null ? "تعذّر التحقق من صلاحيات هذا الحساب." : <>تنقص الحساب صلاحيات لهذا الدور: {missing.map((m, i) => <span key={m.id}>{i > 0 && "، "}«<bdi>{m.label}</bdi>»</span>)}. {enforced ? "ما ينقص يُرفض عنده الآن." : "لا يُرفض شيء الآن، ويُرفض حين تفعّل «التطبيق»."}</>}{" "}
-        <a href={ownerTeacherHash(accountId)} aria-label={"صفحة المعلم " + name}>افتح صفحة المعلم</a> ثم تبويب «الصلاحيات».
+        <a href={ownerTeacherHash(accountId)} aria-label={"افتح صفحة المعلم " + name}>افتح صفحة المعلم</a> ثم تبويب «الصلاحيات».
       </span>
     </p>
   );

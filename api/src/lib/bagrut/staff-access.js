@@ -1,7 +1,6 @@
 const { TEACHER_CAPABILITIES, capability } = require("../access/capabilities");
 const { readAccessMode } = require("../access/access-mode");
 const { resolveTeacherAccess } = require("../access/resolver");
-const { AccessError } = require("../access/revisions");
 const { readTeacherAccount } = require("../identity/teacher-accounts");
 
 // BGR61 — «بجروتي+»: a role in a layer and the account's own access are two layers (design record §68). Naming a coordinator does not give
@@ -15,7 +14,7 @@ const ROLE_NEEDS = Object.freeze({
   coordinator: EVERY,
   homeroom: Object.freeze(["bagrut.grades.view", "bagrut.grades.edit", "bagrut.history.view", "bagrut.reports.view"]),
   subject: Object.freeze(["bagrut.grades.view", "bagrut.grades.edit"]),
-  principal: Object.freeze(["bagrut.grades.view"])
+  principal: Object.freeze(["bagrut.grades.view", "bagrut.reports.view"])   // his one page is a reading of the reports
 });
 
 const missingFrom = (capabilities, role) => ROLE_NEEDS[role].filter(c => !capabilities.includes(c)).map(id => ({ id, label: capability(id).label }));
@@ -23,22 +22,25 @@ const missingFrom = (capabilities, role) => ROLE_NEEDS[role].filter(c => !capabi
 /**
  * For the owner's list. → { mode: "legacy" | "observe" | "enforce" | null, told(accountId, role) }: `{ missingAccess: [{ id, label }] }`,
  * or {} when nothing is missing. In the legacy mode capabilities decide nothing, so nothing is told. `missingAccess: null` = the account's
- * access cannot be trusted: never «nothing is missing». An account that is not there has no access to speak of ({}). A storage error propagates, as for the rest of the list.
+ * access cannot be trusted or read (the mode's document too): never «nothing is missing», and never a reason to close the list. An account
+ * that is not there has no access to speak of ({}).
  */
 async function staffAccess(container, deps = {}) {
   let mode = null;
-  try { mode = (await readAccessMode(container, deps)).mode; } catch (e) { if (!(e instanceof AccessError)) throw e; }
+  try { mode = (await readAccessMode(container, deps)).mode; } catch { /* told as «cannot be checked», below */ }
   const held = new Map();   // an account is read once, whatever its roles
   const read = async accountId => {
-    const account = await readTeacherAccount(container, accountId);
-    if (!account) return undefined;
-    try { return (await resolveTeacherAccess({ am: "managed", sub: accountId, accessRevisionId: account.accessRevisionId || null }, { ...deps, container })).capabilities; }
-    catch (e) { if (e instanceof AccessError) return null; throw e; }
+    try {
+      const account = await readTeacherAccount(container, accountId);
+      if (!account) return undefined;
+      return (await resolveTeacherAccess({ am: "managed", sub: accountId, accessRevisionId: account.accessRevisionId || null }, { ...deps, container })).capabilities;
+    } catch { return null; }
   };
   return {
     mode,
     async told(accountId, role) {
       if (mode === "legacy" || !accountId) return {};
+      if (mode === null) return { missingAccess: null };
       if (!held.has(accountId)) held.set(accountId, await read(accountId));
       const capabilities = held.get(accountId);
       if (capabilities === undefined) return {};

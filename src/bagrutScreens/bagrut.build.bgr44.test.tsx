@@ -29,7 +29,7 @@ beforeEach(async () => {
 afterEach(() => { cleanup(); history.replaceState(null, "", "/"); vi.restoreAllMocks(); });
 
 describe("BGR44 who sees «بناء الطبقة»", () => {
-  it("only the coordinator of a layer the owner opened; the owner opens and closes it from the layer's card", async () => {
+  it("only a coordinator, and it builds only in a layer the owner opened; the owner opens and closes it from the layer's card", async () => {
     render(<BagrutPage token={p.token[CARMEL]} />);
     // BGR61: the tab is there, and says who opens the building; nothing of it can be reached
     fireEvent.click(await screen.findByRole("tab", { name: "بناء الطبقة" }));

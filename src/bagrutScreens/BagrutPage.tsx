@@ -245,7 +245,7 @@ export default function BagrutPage({ token, onSecretsPending, alerts = null, onT
   const reports = <BagrutReports token={token} scopeRef={scopeRef} scopeLabel={door.label} classes={roster.homerooms.map(h => ({ classId: h.classId, name: h.name }))} onOpenStudent={openStudent} archived={door.archived} />;
   const rulesTab = <BagrutRules token={token} scopeRef={scopeRef} view={rules} canManage={layer} onChanged={tasksSaved} />;
   // BGR61 (§68): the tab is there for every coordinator of an active layer; when he cannot build, it says why and who opens it.
-  const missing = door.missing || [], lacksBuild = missing.some(m => m.id === "bagrut.rules.manage"), noBuild = !door.build || lacksBuild;
+  const missing = door.missing || [], lacksBuild = missing.find(m => m.id === "bagrut.rules.manage")?.label || "", noBuild = !door.build || lacksBuild !== "";
   const tabs: TabItem[] = layer
     ? [{ id: "dashboard", label: "لوحة الطبقة", content: dashboard }, tasks, warnings, { id: "table", label: "الصفوف والعلامات", content: table }, { id: "reports", label: "التقارير", content: reports }, { id: "changes", label: "آخر التغييرات", content: changes },
        { id: "rules", label: "القواعد والمواعيد", content: rulesTab }, { id: "import", label: "الاستيراد من Excel", content: <BagrutImport token={token} cohortId={door.cohortId} compiled={compiled} onChanged={reload} /> },
