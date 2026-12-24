@@ -13,6 +13,7 @@ const { cohortDocName } = cjs("../src/lib/bagrut/cohorts.js");
 const SCHOOL_A = "sch_aaaaaaaaaaaaaaaa", SCHOOL_B = "sch_bbbbbbbbbbbbbbbb", SCHOOL_GONE = "sch_dddddddddddddddd";
 const schoolDoc = (schoolId, name) => ({ schemaVersion: 1, schoolId, name, profilePhoto: null, createdAt: "2026-12-01T00:00:00.000Z", createdBy: "owner:x", updatedAt: "2026-12-01T00:00:00.000Z" });
 let p, cohortId;
+const get = (action, query = {}) => build(req({ action, query: { cohortId, ...query }, token: p.token["t_00000000000000c1"] }), p.deps);
 const post = (action, body = {}) => build(req({ method: "POST", action, body: { cohortId, ...body }, token: p.token["t_00000000000000c1"] }), p.deps);
 const linkBasil = schoolId => p.mem.setJson(teacherAccountName(BASIL), { ...p.mem.getJson(teacherAccountName(BASIL)), ...(schoolId ? { schoolId } : {}) });
 const newClass = (key, extra = {}) => post("create-class", { accountId: BASIL, name: "يب 09 تجريبي", grade: "12", schoolYear: "2026", requestKey: key, ...extra });
@@ -64,5 +65,19 @@ describe("SK1 «بجروتي+» layer build: a new class carries its teacher's s
     expect(old.status, JSON.stringify(old.jsonBody)).toBe(201);
     expect(hasSchool(userDoc(old.jsonBody.student.userId))).toBe(false);
     expect(hasSchool(classDoc("cB"))).toBe(false);
+  });
+
+  it("RF1 PIN the coordinator's reads (the layer view and a class's student list) never expose a stamp", async () => {
+    linkBasil(SCHOOL_A);
+    const classId = (await newClass("sk1-bagrut-key-0006")).jsonBody.classId;
+    expect((await post("add-student", { classId, firstName: "طالب", familyName: "مختوم", identityNumber: "000000604" })).status).toBe(201);
+    const list = await get("students", { classId });
+    expect(list.status, JSON.stringify(list.jsonBody)).toBe(200);
+    expect(list.jsonBody.students.map(s => s.displayName)).toContain("طالب مختوم");
+    expect(JSON.stringify(list.jsonBody)).not.toMatch(/sch_|schoolId/);
+    const view = await get("");
+    expect(view.status).toBe(200);
+    expect(view.jsonBody.homerooms.map(h => h.classId)).toContain(classId);
+    expect(JSON.stringify(view.jsonBody)).not.toMatch(/sch_|schoolId/);
   });
 });

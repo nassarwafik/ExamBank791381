@@ -20,6 +20,8 @@ const { handler: ownerClasses } = await import("../src/functions/owner-classes.j
 const { handler: ownerSchools } = await import("../src/functions/owner-schools.js");
 const { handler: classrooms } = await import("../src/functions/manage-classrooms.js");
 const { handler: students } = await import("../src/functions/manage-students.js");
+const { handler: platformLogin } = await import("../src/functions/platform-login.js");
+const { handler: studentProfile } = await import("../src/functions/student-profile.js");
 const { createOwnerToken } = await import("../src/lib/identity/owner-session.js");
 const { BOOTSTRAP_MARKER, ownerAccountName, ownerSessionName } = await import("../src/lib/identity/owner-store.js");
 const { teacherAccountName } = await import("../src/lib/identity/teacher-accounts.js");
@@ -351,5 +353,84 @@ describe("SK1 lib/school-stamp.js: `{ schoolId }` or exactly `{}`", () => {
       await schoolStampOfClass(c, { classId: "x" }), await schoolStampOfClass(c, { classId: "x", schoolId: SCHOOL_GONE }), await schoolStampOfClass(c, { classId: "x", schoolId: "" }), await schoolStampOfClass(c, null)
     ];
     for (const e of empties) expect(Object.keys(e)).toEqual([]);
+  });
+});
+
+// RF1 (independent review F1) — every read-modify-write writer of a stamped class or student keeps the stamp. All PIN: the code keeps it
+// today (it changes the stored document in place or spreads it); these tests make a later rewrite that rebuilds the document fail.
+describe("SK1 RF1 PIN read-modify-write writers keep an existing stamp", () => {
+  let ctx, classA, classA2, studentA;
+  const PASSWORD = "sk1-student-pass-1";
+  const loginDeps = () => ({ ...ctx.deps, reserveLoginAttempt: async () => ({ allowed: true }), clearLoginThrottle: async () => {}, clientIdFromRequest: () => "10.0.0.9" });
+  beforeEach(async () => {
+    ctx = setup();
+    classA = (await createClass(ctx, SARA)).jsonBody.classroom.classId;
+    classA2 = (await createClass(ctx, SARA, { name: "العاشر ج" })).jsonBody.classroom.classId;
+    studentA = (await studentPost(ctx, SARA, newStudent(classA, { password: PASSWORD }))).jsonBody.student.userId;
+    expect([classDoc(ctx, classA).schoolId, classDoc(ctx, classA2).schoolId, userDoc(ctx, studentA).schoolId]).toEqual([SCHOOL_A, SCHOOL_A, SCHOOL_A]);
+  });
+
+  it("student sign-in (rewrites the student document every time) and the student's own profile writes keep it", async () => {
+    const identity = userDoc(ctx, studentA).identityNumber;
+    const r = await platformLogin({ method: "POST", headers: hdr({}), json: async () => ({ userCode: identity, password: PASSWORD }) }, loginDeps());
+    expect([r.status, r.jsonBody.role], JSON.stringify(r.jsonBody)).toEqual([200, "student"]);
+    const after = userDoc(ctx, studentA);
+    expect(after.lastLoginAt).toBeTruthy();
+    expect(after.schoolId).toBe(SCHOOL_A);
+    const again = await platformLogin({ method: "POST", headers: hdr({}), json: async () => ({ userCode: identity, password: PASSWORD }) }, loginDeps());
+    expect(again.status).toBe(200);
+    expect(userDoc(ctx, studentA).schoolId).toBe(SCHOOL_A);
+    const avatar = await studentProfile({ method: "POST", headers: hdr({ "x-student-token": r.jsonBody.token }), json: async () => ({ action: "setAvatar", avatarId: "a3" }) }, ctx.deps);
+    expect(avatar.status, JSON.stringify(avatar.jsonBody)).toBe(200);
+    expect(userDoc(ctx, studentA)).toMatchObject({ avatarId: "a3", schoolId: SCHOOL_A });
+  });
+
+  it("the teacher moving a student to another class (bulk move) keeps the student's stamp", async () => {
+    const r = await studentPost(ctx, SARA, { action: "bulkAction", operation: "move", userIds: [studentA], targetClassId: classA2 });
+    expect(r.status, JSON.stringify(r.jsonBody)).toBe(200);
+    expect(userDoc(ctx, studentA)).toMatchObject({ classId: classA2, schoolId: SCHOOL_A });
+  });
+
+  it("the teacher's profile edit (names, identity, password, and a move through the form) keeps the student's stamp", async () => {
+    const edit = await studentPost(ctx, SARA, { action: "update", userId: studentA, firstName: "اسم", familyName: "جديد", identityNumber: userDoc(ctx, studentA).identityNumber, password: "another-pass-2" });
+    expect(edit.status, JSON.stringify(edit.jsonBody)).toBe(200);
+    expect(userDoc(ctx, studentA)).toMatchObject({ firstName: "اسم", schoolId: SCHOOL_A });
+    const moved = await studentPost(ctx, SARA, { action: "update", userId: studentA, classId: classA2 });
+    expect(moved.status, JSON.stringify(moved.jsonBody)).toBe(200);
+    expect(userDoc(ctx, studentA)).toMatchObject({ classId: classA2, schoolId: SCHOOL_A });
+  });
+
+  it("the teacher's student status writes (disable / enable, archive / restore, password reset) keep the student's stamp", async () => {
+    for (const action of ["toggleActive", "toggleActive", "archive", "unarchive", "resetPassword"]) {
+      const r = await studentPost(ctx, SARA, { action, userId: studentA });
+      expect([action, r.status], JSON.stringify(r.jsonBody)).toEqual([action, 200]);
+      expect([action, userDoc(ctx, studentA).schoolId]).toEqual([action, SCHOOL_A]);
+    }
+  });
+
+  it("the owner's shared enrolment then removal keeps the student's stamp", async () => {
+    const classB = (await createClass(ctx, OMAR)).jsonBody.classroom.classId;
+    expect((await ownerPost(ctx, "enroll-students", { classId: classB, userIds: [studentA] })).status).toBe(200);
+    const r = await ownerPost(ctx, "unenroll-student", { classId: classB, userId: studentA });
+    expect(r.status, JSON.stringify(r.jsonBody)).toBe(200);
+    expect(userDoc(ctx, studentA)).toMatchObject({ sharedClasses: [], schoolId: SCHOOL_A });
+  });
+
+  it("class settings (class type, lab mode, projects, a course book added and removed) keep the class's stamp", async () => {
+    const steps = [
+      { action: "setClassType", classId: classA, classType: "tutoring" },
+      { action: "setClassType", classId: classA, classType: "regular" },
+      { action: "setLabMode", classId: classA, labMode: true },
+      { action: "setLabMode", classId: classA, labMode: false },
+      { action: "setPrograms", classId: classA, programCodes: ["899373"] },
+      { action: "setLearningCourseModules", classId: classA, courseId: "791381", moduleIds: ["791381-m01"] },
+      { action: "removeLearningCourse", classId: classA, courseId: "791381" }
+    ];
+    for (const body of steps) {
+      const r = await classrooms({ method: "POST", url: "https://x/api/classrooms", headers: hdr(ctx.teacher(SARA)), json: async () => body }, ctx.deps);
+      expect([body.action, r.status], JSON.stringify(r.jsonBody)).toEqual([body.action, 200]);
+      expect([body.action, classDoc(ctx, classA).schoolId]).toEqual([body.action, SCHOOL_A]);
+    }
+    expect(classDoc(ctx, classA).programCodes).toEqual(["899373"]);
   });
 });
