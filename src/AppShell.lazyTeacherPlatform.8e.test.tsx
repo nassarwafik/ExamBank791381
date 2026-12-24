@@ -5,7 +5,7 @@
 // behind a deferred mock factory: the factory records WHEN the module is evaluated, so the fresh login page, the student
 // path and the non-platform teacher destinations are proven never to load it, and the platform transition is observed in
 // its suspended frame (shell mounted, local status fallback only) before the module is released.
-import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { describe, it, expect, beforeAll, beforeEach, afterEach, vi } from "vitest";
 import { render, cleanup, screen, waitFor, fireEvent, within, act } from "@testing-library/react";
 import { configure } from "@testing-library/react";
 // Phase 8E-5 — StudentPortal is a lazy chunk: the FIRST student render in a test file also performs its dynamic import,
@@ -95,6 +95,13 @@ describe("A. source contract — App.tsx", () => {
 });
 
 describe("B/C/D. TeacherPlatform is NOT loaded before the platform view", () => {
+  // «C student login» paid for the lazy StudentPortal chunk inside the test: 4.0–4.4 s with a cold transform cache on a loaded
+  // 4-core host, against its 5 s limit (docs/development/validation-matrix.md §4). StudentPortal is loaded once here, as in §11
+  // and §12; it still renders through `React.lazy`, and its own lazy frame is pinned by AppShell.lazyStudentPortal.8e.
+  // TeacherPlatform is NEVER preloaded: whether it is evaluated is what these tests check. If loading StudentPortal ever
+  // evaluated it: without waiting for it (an unawaited import), B now fails first by assertion and C still fails; with a static
+  // import, this hook waits on the gate until its 10 s limit, B/C/D are skipped, and E's `gate.evaluated` assertion catches it.
+  beforeAll(async () => { await import("./StudentPortal"); });
   it("B fresh unauthenticated boot: the login page renders, the TeacherPlatform module is never evaluated, no platform request fires", async () => {
     installFetch("teacher");
     render(<App />);
