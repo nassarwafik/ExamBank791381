@@ -107,6 +107,8 @@ export function presentNotification(item: NotificationItem): NotificationPresent
     }
     case "learning_module_published":
       return { title: "مادة تعليمية جديدة", preview: item.moduleTitle + (item.courseTitle ? " — " + item.courseTitle : ""), icon: "material" };
+    case "bagrut_material":   // BGR58
+      return { title: "مادة من معلّمك لامتحان البجروت", preview: (item.courseTitle ? quoted(item.courseTitle) + " · " : "") + "تجدها في «بجروتي+»", icon: "material" };
     case "assignment_reviewed": {
       const graded = item.becameFinal || item.scoreChanged;
       // FEATURE-004 — a grade change with the updated grade on the event reads as the owner's sentence; a still-partial grade says so.

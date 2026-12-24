@@ -46,7 +46,7 @@ export const MUTANTS = [
   one(29, "the reading resolves no scope", STAFF, "if (!scope.ok) return scope.response;\n      const homerooms", "if (!scope.ok && scope.never) return scope.response;\n      const homerooms"),
   one(30, "the number counts what was answered", TASKS, 'a.reviews.filter(r => r.status === "open").map', "a.reviews.map"),
   one(31, "a class's number is the layer's", TASKS, "read.asked.filter(a => here.has(a.studentId))", "read.asked"),
-  one(32, "the layer's deletion leaves the requests", "api/src/lib/bagrut/cohort-delete.js", ', [reviews, "reviews"]]', "]"),
+  one(32, "the layer's deletion leaves the requests", "api/src/lib/bagrut/cohort-delete.js", ', [reviews, "reviews"]', ""),
   // the findings of the independent review of 4263c7cd (§65.6)
   one(33, "a request held by two of his scopes counts twice", TASKS, "reviews: reviews.size,", "reviews: out.reduce((n, s) => n + s.reviews, 0),"),
   one(34, "a first request made meanwhile is overwritten", LIB, "reviews: next }, etag); }", "reviews: next }, etag || (await storage.downloadJsonWithEtagOrNull(container, reviewsName(doc.cohortId, doc.studentId))).etag); }"),

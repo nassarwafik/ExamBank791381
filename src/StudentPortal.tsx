@@ -264,7 +264,7 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
   }
   /** Re-validate a learning-material notification against the CURRENT entitlement before opening the Reader.
    *  Phase 9A: with `pageId` (the Today Hub's continuation) the Reader opens on that page; otherwise as before. */
-  async function routeMaterial(courseId: string, moduleId: string, pageId?: string) {
+  async function routeMaterial(courseId: string, moduleId: string, pageId?: string, atModule = false) {
     try {
       const r = await fetch("/api/student-learning-materials", { headers });
       const j = await r.json().catch(() => ({})) as { ok?: boolean; materials?: StudentLearningCourse[] };
@@ -273,7 +273,7 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
       if (!course) { setNotice("لم تعد هذه المادة متاحة."); return; }
       setCourses(j.materials || []);
       setReaderInitialPageId(pageId || undefined);
-      setReaderInitialModuleId(undefined);
+      setReaderInitialModuleId(atModule ? moduleId : undefined);                       // BGR58: the unit the teacher chose
       setReaderCourse(course);
       window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
     } catch { setNotice("تعذر فتح المادة التعليمية حاليًا."); }
@@ -338,6 +338,7 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
     setNotifOpen(false);
     if (item.unread) void acknowledgeEvent(item.id);
     if (item.type === "learning_module_published") { void routeMaterial(item.courseId, item.moduleId); return; }
+    if (item.type === "bagrut_material") { goView("bagrut", "eb-sbg-exams"); return; }   // BGR58: beside the exam, in the card
     if (item.type === "teacher_reaction" || item.type === "teacher_note") { routeRecognition(item.postId); return; }
     if (isProjectNotification(item)) { routeProject(item.projectCode, projectNoticeTarget(item)); return; }   // Phase PN1
     if (item.type === "lesson_reminder" || item.type === "lesson_changed") { goView("tasks", null); return; }   // TU11: a change, too   // Tadris+ TU7 — «حصصي» lives in «الواجبات»
@@ -600,7 +601,7 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
             </div>
             {hasBagrut && bagrut.card && (
               <div {...viewProps("bagrut")}>
-                <StudentBagrutPage card={bagrut.card} stale={bagrut.stale} token={token} embedded />
+                <StudentBagrutPage card={bagrut.card} stale={bagrut.stale} token={token} onOpenMaterial={(courseId, moduleId) => { setNotice(""); void routeMaterial(courseId, moduleId, undefined, true); }} embedded />
               </div>
             )}
             <div {...viewProps("projects")}>

@@ -28,6 +28,7 @@
 //  12. BGR52: the coordinator gives a task to the homeroom teacher; the number is on HER button, and «أُنجز» with an outcome takes it off.
 //  14. BGR51: the simulator on a student's card: two scenarios side by side, another plan, the shortest route; nothing stored.
 //  15. BGR53: the principal's page names nobody and fits a phone; the coordinator's reports keep the week's snapshot once.
+//  17. BGR58: a learning material suggested, sent and opened (runs before 16, which leaves enforcement on).
 //  16. BGR61: with enforcement on, an account that lacks permissions: the coordinator's page and the owner's card both name them.
 // Tools are measuring instruments, not project dependencies: PLAYWRIGHT_CORE_DIR and AXE_CORE_DIR each name a directory whose
 // node_modules holds playwright-core / axe-core; CHROMIUM_PATH the browser. Output: HARNESS_OUT/<LABEL>/record.json (+ screenshots).
@@ -652,6 +653,57 @@ console.log("15 the principal's page: shares, reasons and exams without a name; 
     });
   }
   check("15 the week's snapshot", mem.names("platform/bagrut/data/" + cohortId + "/snapshots/").length === 1, "kept once, when the reports were opened");
+}
+
+console.log("17 a learning material: suggested on the student's card, sent by the homeroom teacher, opened by the student");
+{
+  const { createStudentToken } = lib("lib/student-auth.js");
+  await attempt("17 set-up", async () => {
+    const room = mem.getJson("platform/classes/cA.json");
+    mem.setJson("platform/classes/cA.json", { ...room, learningMaterials: [{ courseId: "791381", visibleModuleIds: ["791381-m01", "791381-m02"] }] });
+    must("plan", await asTeacher(ALIA, "POST", "/api/bagrut-records/save", { cohortId, scope: "homeroom", classId: "cA", students: [{ studentId: "s104", expectedRev: 0, ops: [{ kind: "plan.set", trackId: "ict", subjects: ["ict"], schoolItemsDone: [] }] }] }));
+  });
+  const u = mem.getJson("platform/users/s104.json"), studentTok = createStudentToken({ userId: "s104", authVersion: u.authVersion, code: u.code, displayName: u.displayName, classId: u.classId });
+  for (const [width, theme] of [[1440, "light"], [390, "light"], [390, "dark"]]) {
+    const where = "17 at " + width + " " + theme, size = { width, height: width < 600 ? 844 : 900 }, note = "ابدأ بهذا الفصل " + width + theme;
+    await attempt(where, async () => {
+      const room = JSON.stringify(mem.getJson("platform/classes/cA.json"));
+      const t = await open(token[ALIA], { ...size, hash: "#/bagrut/" + cohortId + "/class/cA/table/student/s104" });
+      await t.page.evaluate(x => document.documentElement.setAttribute("data-theme", x), theme);
+      await t.page.getByRole("heading", { name: "مواد مقترحة للطالب" }).click({ timeout: 20000 });
+      const fold = t.page.locator("details", { has: t.page.locator("#eb-bg-card-materials") });
+      await fold.getByRole("button", { name: /^أرسل للطالب: شبكات الاتصال/ }).click({ timeout: 10000 });
+      const form = fold.getByRole("form", { name: /^إرسال: شبكات الاتصال/ });
+      await form.getByRole("checkbox").nth(1).check();
+      await form.getByLabel("سطر للطالب (اختياري)").fill(note);
+      check(where + " closed", (await fold.innerText()).includes("غير منشورة لصف الطالب") && await form.getByRole("checkbox").nth(2).isDisabled(), "what is not open to the class is shown and cannot be chosen");
+      await t.page.waitForTimeout(500);   // the colours of the theme settle
+      const to = await overflow(t.page);
+      check(where + " staff overflow", to <= 0, to > 0 ? "horizontal overflow " + to + " px" : "no horizontal overflow");
+      await axe(t.page, where + " staff");
+      await fold.screenshot({ path: path.join(out, "17-staff-" + width + "-" + theme + ".png") });
+      await form.getByRole("button", { name: "أرسل الفصول المختارة (1)" }).click();
+      await fold.getByText(/^أُرسلت المادة: .*ووصله إشعار/).waitFor({ timeout: 10000 });
+      check(where + " class untouched", JSON.stringify(mem.getJson("platform/classes/cA.json")) === room, "nothing was opened for the class");
+      await t.ctx.close();
+
+      const s = await open(studentTok, { ...size, hash: "#/s/bagrut", role: "student" });
+      await s.page.evaluate(x => document.documentElement.setAttribute("data-theme", x), theme);
+      const link = s.page.getByRole("button", { name: /^افتح شبكات الاتصال: / });
+      await link.waitFor({ timeout: 20000 });
+      await s.page.waitForTimeout(500);
+      const box = await s.page.locator("#eb-sbg-exams").innerText();
+      check(where + " student", box.includes(note) && !box.includes("معلّمة تجريبية"), "the line stands beside the exam, without the teacher's name");
+      const so = await overflow(s.page);
+      check(where + " student overflow", so <= 0, so > 0 ? "horizontal overflow " + so + " px" : "no horizontal overflow");
+      await axe(s.page, where + " student");
+      await s.page.locator("#eb-sbg-exams").screenshot({ path: path.join(out, "17-student-" + width + "-" + theme + ".png") });
+      await link.click();
+      await s.page.getByRole("heading", { name: /الأعداد والموازين/ }).first().waitFor({ timeout: 20000 });
+      check(where + " opened", true, "the link opens the unit in the reader");
+      await s.ctx.close();
+    });
+  }
 }
 
 console.log("16 enforcement on, the coordinator's account on the homeroom preset: his page and the owner's card say what is missing");

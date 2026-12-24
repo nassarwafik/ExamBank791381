@@ -28,6 +28,8 @@ const ROUTES: Record<string, Handler> = {
   "bagrut-tasks": (nodeRequire("../../../api/src/functions/bagrut-tasks.js") as Route).handler,
   // BGR57 — the students' review requests, and (below) the student's own side of them.
   "bagrut-reviews": (nodeRequire("../../../api/src/functions/bagrut-reviews.js") as Route).handler,
+  // BGR58 — the learning materials for a student.
+  "bagrut-materials": (nodeRequire("../../../api/src/functions/bagrut-materials.js") as Route).handler,
   "bagrut-history": (nodeRequire("../../../api/src/functions/bagrut-history.js") as Route).handler,
   "bagrut-rules": (nodeRequire("../../../api/src/functions/bagrut-rules.js") as Route).handler,
   "bagrut-import": (nodeRequire("../../../api/src/functions/bagrut-import.js") as Route).handler,

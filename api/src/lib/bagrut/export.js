@@ -8,7 +8,7 @@ const { dataPrefix, settingsName } = require("./rulesets");
 // The copy holds what the deletion would ERASE and a person can read again later (cohort-delete.js erasableFolders):
 //   { schema: "tadris.bagrut.export/1", exportedAt, cohort: { cohortId, label, graduationYear, schoolId, status, archivedAt },
 //     settings, ruleSets: [<rule set document> …], snapshots: [<snapshot document> …],
-//     reviews: [<a student's review requests document, BGR57> …],
+//     reviews: [<a student's review requests document, BGR57> …], materials: [<the learning materials sent to a student, BGR58> …],
 //     students: [{ studentId, displayName, rev, plan, grades, estimate, updatedAt }], unreadable: [<"students/s101" …>] }
 // NEVER in it: an identity number, a sign-in code or a password (only the student's display name is read from the student document),
 // the staff note and the interventions log (never in an owner report either, BGR7 / BGR34), and the import batches (the raw rows of an
@@ -55,12 +55,12 @@ async function buildCohortExport(container, cohort, { nowMs }) {
     }
     return out;
   };
-  const ruleSets = await kept("rulesets"), snapshots = await kept("snapshots"), reviews = await kept("reviews");
+  const ruleSets = await kept("rulesets"), snapshots = await kept("snapshots"), reviews = await kept("reviews"), materials = await kept("materials");
   const settings = await storage.downloadJsonOrNull(container, settingsName(cohortId));
   return {
     schema: EXPORT_SCHEMA, exportedAt: new Date(nowMs).toISOString(),
     cohort: { cohortId, label: cohort.label, graduationYear: cohort.graduationYear, schoolId: cohort.schoolId || null, status: cohort.status, archivedAt: cohort.archivedAt || null },
-    settings: settings || null, ruleSets, snapshots, reviews, students, unreadable
+    settings: settings || null, ruleSets, snapshots, reviews, materials, students, unreadable
   };
 }
 

@@ -240,7 +240,7 @@ describe("BGR6 — R9: what never reaches a student", () => {
     expect([r.status, JSON.stringify(r.jsonBody).includes("LEAK")]).toEqual([200, false]);
     expect([...keysOf(r.jsonBody)].sort()).toEqual([
       "ar", "attempts", "card", "certificate", "className", "codes", "cohort", "components", "counted", "coveredWeightPermille", "date", "done", "earned", "exam", "exams",
-      "final", "fiveUnitSubjects", "flags", "grade", "gradeMilli", "grades", "graduationYear", "he", "item", "itemId", "key", "kind", "label", "labels", "magen", "min", "missingReason", "ok", "others",
+      "final", "fiveUnitSubjects", "flags", "grade", "gradeMilli", "grades", "graduationYear", "he", "item", "itemId", "key", "kind", "label", "labels", "magen", "materials", "min", "missingReason", "ok", "others",
       "passMark", "passed", "pendingMagen", "questionnaire", "reachable", "reasons", "remaining", "required", "schoolItems", "session", "slot", "standing", "state", "status",
       "subject", "subjectId", "subjects", "timeline", "track", "trackId", "units", "weightPermille"
     ]);

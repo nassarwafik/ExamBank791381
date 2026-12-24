@@ -13,6 +13,8 @@ export type MessageNotification = Common & { type: "direct" | "announcement"; se
 export type AssignmentEventType = "assignment_published" | "assignment_deadline_extended" | "assignment_reopened" | "assignment_retry_granted" | "attempt_time_extended" | "assignment_reminder" | "assignment_returned";
 export type AssignmentNotification = Common & { type: AssignmentEventType; assignmentId: string; assignmentTitle: string; dueAt?: string; attemptNumber?: number };
 export type LearningMaterialNotification = Common & { type: "learning_module_published"; courseId: string; courseTitle: string; moduleId: string; moduleTitle: string };
+/** BGR58 — the teacher sent a learning material for a Bagrut paper; it is opened from the «بجروتي+» card. */
+export type BagrutMaterialNotification = Common & { type: "bagrut_material"; courseId: string; courseTitle: string };
 export type ReviewNotification = Common & { type: "assignment_reviewed"; assignmentId: string; assignmentTitle: string; becameFinal: boolean; scoreChanged: boolean; feedbackChanged: boolean; finalized: boolean; percentage: number | null; automatic?: boolean; /** FEATURE-004 — the updated grade (own student only); null for a feedback-only review or an old event. */ score?: number | null; totalMarks?: number | null };
 export type ReactionId = "heart" | "clap" | "cheer" | "fire";
 export type RecognitionNotification =
@@ -30,7 +32,7 @@ export type ProjectReminderNotification = Common & { type: "project_reminder"; p
 export type ProjectSubmittedNotification = Common & { type: "project_form_submitted"; projectCode: string; projectTitle: string; grade: number | null; remaining: number };
 export type ProjectCompletedNotification = Common & { type: "project_completed"; projectCode: string; projectTitle: string; formMark: number | null; formOutOf: number | null; grade: number | null; remaining: number };
 export type ProjectNotification = ProjectReminderNotification | ProjectSubmittedNotification | ProjectCompletedNotification;
-export type NotificationItem = MessageNotification | AssignmentNotification | LearningMaterialNotification | ReviewNotification | RecognitionNotification | LessonReminderNotification | LessonChangedNotification | ProjectNotification;
+export type NotificationItem = MessageNotification | AssignmentNotification | LearningMaterialNotification | BagrutMaterialNotification | ReviewNotification | RecognitionNotification | LessonReminderNotification | LessonChangedNotification | ProjectNotification;
 export type EventNotification = Exclude<NotificationItem, MessageNotification>;
 
 /** Tadris+ P7-B1 — `services.messages: false`: the student's teacher offers no messaging (the portal hides the entry). Absent on an
@@ -75,6 +77,7 @@ export function notificationItemOf(v: unknown): NotificationItem | null {
     if (!str(o.courseId) || !str(o.moduleId)) return null;
     return { ...common, type, courseId: str(o.courseId), courseTitle: str(o.courseTitle), moduleId: str(o.moduleId), moduleTitle: str(o.moduleTitle) };
   }
+  if (type === "bagrut_material") return str(o.courseId) ? { ...common, type, courseId: str(o.courseId), courseTitle: str(o.courseTitle) } : null;
   if (type === "assignment_reviewed") {
     if (!str(o.assignmentId)) return null;
     return { ...common, type, assignmentId: str(o.assignmentId), assignmentTitle: str(o.assignmentTitle), becameFinal: o.becameFinal === true, scoreChanged: o.scoreChanged === true, feedbackChanged: o.feedbackChanged === true, finalized: o.finalized === true, percentage: typeof o.percentage === "number" ? o.percentage : null, score: typeof o.score === "number" ? o.score : null, totalMarks: typeof o.totalMarks === "number" ? o.totalMarks : null, ...(o.automatic === true ? { automatic: true } : {}) };

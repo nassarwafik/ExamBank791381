@@ -33,6 +33,7 @@ const { isLessonDocument, lessonBlobName, lessonChangeStillTrue } = require("./t
 const registry = require("./learning-materials-registry");
 const { isSupportedProject, getProjectMeta, getStorageNamespace } = require("./project-tracker/registry");   // Phase PN1
 const { classHasProject } = require("./project-tracker/class-programs");
+const { classCourseDecision } = require("./access/course-access");   // BGR58
 const { normalizeClassStatus } = require("./class-lifecycle");
 const { recentNotifications, studentStreams, loadStreamMarkers, unreadSummary } = require("./student-notifications");
 const { studentSharedStreams } = require("./shared-conversations");   // Tadris+ P11-B
@@ -167,6 +168,16 @@ async function projectEvent(container, ctx, stream, ev, unread, deps) {
     // hidden. A congratulation recorded before it carried its approval time keeps the earlier rule (shown while approved).
     if (ev.approvedAt && ev.approvedAt !== String(answers.approvedAt || "")) return null;
     return { ...base, ...project, formMark: ev.formMark, formOutOf: ev.formOutOf, grade: ev.grade, remaining: ev.remaining };
+  }
+  // BGR58 — a learning material for a Bagrut paper: shown while the student is still in the class it was sent through and the course (one of the
+  // units sent, when units were) is open to him now — the question the learning routes ask. One the teacher took back is no longer in the
+  // stream (withdrawEventSafely). Unreadable = not shown, never a guess. Nothing of the Bagrut module is read here (its R13).
+  if (ev.type === "bagrut_material") {
+    if (stream.scope !== "student" || !ctx.openClasses.some(c => c.classId === ev.classId)) return null;
+    const serving = ctx.openClasses.find(c => offersCourse(ev.courseId)(c.classroom));
+    if (!serving || (ev.moduleIds.length && !ev.moduleIds.some(id => classCanSeeLearningModule(serving.classroom, ev.courseId, id)))) return null;
+    if (!(await classCourseDecision(container, serving.classroom, ev.courseId, deps)).ok) return null;
+    return { ...base, courseId: ev.courseId, courseTitle: String(registry.findLearningCourse(ev.courseId).title || "") };
   }
   // Recognition events belong to the post's owner (their personal stream); they are not assignment events.
   if (ev.type === "teacher_reaction") return { ...base, postId: ev.postId, reaction: ev.reaction };

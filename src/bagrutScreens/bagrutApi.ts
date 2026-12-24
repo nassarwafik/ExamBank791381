@@ -31,6 +31,13 @@ export type ReviewMark = { status: GradeStatus; exam: number | null; magen: numb
 type ReviewRow = { studentId: string; displayName: string; className: string; reviewId: string; questionnaire: string; labels: SbLabels; codes: string[]; reason: ReviewReason; expected: number | null; askedAt: string };
 export type OpenReview = ReviewRow & { was: ReviewMark[]; now: ReviewMark[]; changed: boolean };
 export type AnsweredReview = ReviewRow & { answer: ReviewAnswer; answeredAt: string; answeredByName: string };
+/** BGR58 — learning materials for what the student misses: what fits each paper, with what of it is open to the student now, and what was sent. */
+export type MaterialModule = { moduleId: string; title: string; open: boolean };
+export type MaterialCourse = { courseId: string; title: string; state: "open" | "closed" | "notEntitled"; modules: MaterialModule[] };
+export type MaterialPaper = { questionnaire: string; labels: SbLabels; codes: string[]; why: "missing" | "low"; date: string | null; courses: MaterialCourse[] };
+export type SentMaterial = { sendId: string; questionnaire: string; labels: SbLabels; courseId: string; title: string; modules: { title: string; open: boolean }[]; note: string; sentAt: string; sentByName: string; hidden: "done" | "closed" | null };
+export type BagrutMaterialsAnswer = { ok: true; papers: MaterialPaper[]; sent: SentMaterial[]; writable: boolean; notified?: boolean };
+export type MaterialSend = { questionnaire: string; courseId: string; moduleIds: string[]; note: string };
 export type BagrutReviewList = { ok: true; open: OpenReview[]; answered: AnsweredReview[]; days: number };
 export type BagrutRecord = { rev: number; plan: BagrutPlan; grades: Record<string, BagrutAttempt[]>; estimate: ManualEstimate | null; staffNote: string; interventions?: BagrutIntervention[] };
 export type BagrutSubjectSummary = { standing: SubjectStanding; state: string; final: number | null; passed: boolean | null; missing: string[]; required: RequiredGrade };
@@ -193,6 +200,12 @@ export const bagrutApi = {
   // BGR52 — who may be given a task in the scope (and who is asking), and the exams ahead there.
   taskStaff: (token: string, ref: BagrutScopeRef) => teacherFetchJson<{ ok: true; me: string; staff: TaskStaff[] }>(token, "/api/bagrut-tasks" + query(ref, { view: "staff" }), {}, "تعذّر تحميل أسماء المسؤولين."),
   taskExams: (token: string, ref: BagrutScopeRef) => teacherFetchJson<{ ok: true; today: string; days: number; exams: TaskExam[] }>(token, "/api/bagrut-tasks" + query(ref, { view: "exams" }), {}, "تعذّر تحميل مواعيد الامتحانات."),
+  // BGR58 — the learning materials for a student; `send` never opens anything for the class.
+  materials: (token: string, ref: BagrutScopeRef, studentId: string) => teacherFetchJson<BagrutMaterialsAnswer>(token, "/api/bagrut-materials" + query(ref, { studentId }), {}, "تعذّر تحميل المواد المقترحة."),
+  sendMaterial: (token: string, ref: BagrutScopeRef, studentId: string, body: MaterialSend) =>
+    teacherFetchJson<BagrutMaterialsAnswer>(token, "/api/bagrut-materials/send", post({ cohortId: ref.cohortId, scope: ref.scope, classId: ref.classId || "", studentId, ...body }), "تعذّر إرسال المادة."),
+  withdrawMaterial: (token: string, ref: BagrutScopeRef, studentId: string, sendId: string) =>
+    teacherFetchJson<BagrutMaterialsAnswer>(token, "/api/bagrut-materials/withdraw", post({ cohortId: ref.cohortId, scope: ref.scope, classId: ref.classId || "", studentId, sendId }), "تعذّر سحب المادة."),
   // BGR57 — the review requests of the scope, and the staff's answer to one (it changes no grade).
   reviews: (token: string, ref: BagrutScopeRef) => teacherFetchJson<BagrutReviewList>(token, "/api/bagrut-reviews" + query(ref), {}, "تعذّر تحميل طلبات المراجعة."),
   answerReview: (token: string, ref: BagrutScopeRef, body: { studentId: string; reviewId: string; answer: ReviewAnswer; seen: ReviewMark[] }) =>

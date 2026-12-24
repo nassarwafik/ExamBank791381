@@ -5,6 +5,7 @@ import { IconCheck, IconChevronBack, IconGraduation, IconInfo, IconWarning } fro
 import { downloadFile } from "../studentTools/csharpDrafts";
 import { useSchoolDay } from "../bagrutScreens/useSchoolDay";
 import { inDays } from "../bagrutScreens/examDays";
+import StudentBagrutMaterials from "./StudentBagrutMaterials";   // BGR58
 import StudentBagrutReviews from "./StudentBagrutReviews";
 import StudentBagrutWhatIf from "./StudentBagrutWhatIf";
 import "./student-bagrut.css";
@@ -155,7 +156,7 @@ function Development({ timeline }: { timeline: SbSitting[] }) {
  * The page. Standalone (`onBack`) it is a full view with «العودة إلى لوحتي»; `embedded` it is the portal's «بجروتي+» view (the
  * portal's own view bar is the way back).
  */
-export default function StudentBagrutPage({ card, stale, token, onBack, embedded = false }: { card: StudentBagrutCard; stale: boolean; token: string; onBack?: () => void; embedded?: boolean }) {
+export default function StudentBagrutPage({ card, stale, token, onBack, onOpenMaterial, embedded = false }: { card: StudentBagrutCard; stale: boolean; token: string; onOpenMaterial?: (courseId: string, moduleId: string) => void; onBack?: () => void; embedded?: boolean }) {
   const words = certificateWords(card.certificate.status);
   const { units, fiveUnitSubjects } = card.certificate;
   const plan = bagrutPlan(card), counts = standingCounts(card);
@@ -163,6 +164,8 @@ export default function StudentBagrutPage({ card, stale, token, onBack, embedded
   const papers = papersOf(card), timeline = Array.isArray(card.timeline) ? card.timeline : [];
   const [picked, setPicked] = useState<{ key: string } | null>(null), [asking, setAsking] = useState(true);   // BGR57
   const review = asking ? (key: string) => setPicked({ key }) : null;
+  // BGR58: what the teacher sent stands under the paper's first exam ahead; the papers without a date ahead are listed after them.
+  const sent = card.materials || [], dated = new Set(exams.map(e => e.questionnaire));
   const Title = embedded ? "h2" : "h1";
   const content = (
     <>
@@ -194,7 +197,7 @@ export default function StudentBagrutPage({ card, stale, token, onBack, embedded
           <li className={next && next.days <= 7 ? "is-soon" : undefined}><span>امتحانك القادم</span><strong>{next ? inDays(next.days) : "لا موعد لما ينقصك"}</strong>{next && <span className="eb-sbg-muted"><bdi>{nameOf(next.labels)}</bdi></span>}</li>
         </ul>
         <nav className="eb-sbg-jumps" aria-label="أقسام البطاقة">
-          <Jump to="eb-sbg-plan">خطتي</Jump><Jump to="eb-sbg-exams">امتحاناتي</Jump>{timeline.length > 0 && <Jump to="eb-sbg-development">تطوّر علاماتي</Jump>}<Jump to="eb-sbg-whatif">ماذا لو؟</Jump><Jump to="eb-sbg-reviews">مراجعة علامة</Jump><Jump to="eb-sbg-subjects">موادي</Jump>
+          <Jump to="eb-sbg-plan">خطتي</Jump><Jump to="eb-sbg-exams">{sent.length > 0 ? "امتحاناتي ومواد معلّمي" : "امتحاناتي"}</Jump>{timeline.length > 0 && <Jump to="eb-sbg-development">تطوّر علاماتي</Jump>}<Jump to="eb-sbg-whatif">ماذا لو؟</Jump><Jump to="eb-sbg-reviews">مراجعة علامة</Jump><Jump to="eb-sbg-subjects">موادي</Jump>
         </nav>
       </section>
 
@@ -266,7 +269,7 @@ export default function StudentBagrutPage({ card, stale, token, onBack, embedded
         </section>
       )}
 
-      <section id="eb-sbg-exams" className="eb-sbg-panel" aria-labelledby="eb-sbg-exams-title">
+      <section id="eb-sbg-exams" tabIndex={-1} className="eb-sbg-panel" aria-labelledby="eb-sbg-exams-title">
         <h2 id="eb-sbg-exams-title" className="eb-sbg-h2">امتحاناتي القادمة</h2>
         {exams.length === 0
           ? <p className="eb-sbg-muted">لا موعد امتحان قادم مسجَّل لمكوّن ينقصك.</p>
@@ -279,10 +282,13 @@ export default function StudentBagrutPage({ card, stale, token, onBack, embedded
                   <ul className="eb-sbg-exam-asks">
                     {e.subjects.map(s => <li key={s.subjectId}><bdi>{nameOf(s.labels)}</bdi>: {examAskText(s.required)}{e.magen !== null && s.required.kind === "required" ? " في الامتحان (مجينك " + e.magen + ")" : ""}</li>)}
                   </ul>
+                  {exams.findIndex(x => x.questionnaire === e.questionnaire) === i && <StudentBagrutMaterials materials={sent.filter(m => m.questionnaire === e.questionnaire)} onOpen={onOpenMaterial} />}
                 </li>
               ))}
             </ul>
           )}
+        <StudentBagrutMaterials named materials={sent.filter(m => !dated.has(m.questionnaire))} onOpen={onOpenMaterial} />
+        {card.materials === null && <p className="eb-sbg-muted" role="status">تعذّر الآن تحميل ما أرسله معلّمك من مواد. افتح البطاقة من جديد بعد قليل.</p>}
         {exams.length > 0 && (
           <p className="eb-sbg-calendar">
             <button type="button" className="eb-button is-small" onClick={() => downloadFile(new Blob([calendarFile(exams, Date.now())], { type: "text/calendar;charset=utf-8" }), "bagrut-exams.ics")}>أضف المواعيد إلى تقويمي</button>
