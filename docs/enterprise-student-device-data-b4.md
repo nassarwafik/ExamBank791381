@@ -124,6 +124,8 @@ where the student stopped.
 **Retention.** Apart from the sign-out, these entries have no time limit (as before B4). A drawing is the student's only copy until
 they save it to a file. On a lab computer where students close the tab without signing out, the entries stay, bound and never shown
 to another student. Removing them sooner belongs to the school lab mode, the later phase approved as B3's O4. Owner question B4-Q3.
+**O4** (`docs/enterprise-school-lab-mode-o4.md`) built that lab mode for the **exam answer copies** only; these entries are unchanged
+in a class in lab mode too (owner question O4-Q2).
 
 **On the student's own device too.** The explicit sign-out removes these entries on any device, a personal one included (O7 asked
 for it at the sign-out, and the app cannot tell a personal device from a shared one). The reader position and the visited marks come
@@ -348,7 +350,7 @@ the coordinator). The defaults of B4-Q1 and B4-Q2 are kept as **owner decisions*
 |---|---|---|---|
 | B4-Q1 | The project diagram draft written before B4 into the books' device-wide draft | **owner decision (2026-12-23): the current default** — not moved into any student; left as the books' draft (CE5), reachable from a book's «محرّر المخططات» | an explicit «افتح المسودة السابقة على هذا الجهاز» in the project's editor — it would show whoever clicks a drawing that may be another student's |
 | B4-Q2 | «✓ حُلَّ» marks before B4 (no owner) | **owner decision (2026-12-23): the current default** — removed by the housekeeping | left in place, never read (they keep showing which questions were solved on the device to someone with the developer tools) |
-| B4-Q3 | Retention of the project drafts, marks, position | until the student's own sign-out (no time limit, as before). **Owner decision (2026-12-23):** the marks are removed at the student's own sign-out, their own device included; a dialog shown anyway says so in one line (§4) | a time limit, or the lab mode of B3's O4 (the later phase) |
+| B4-Q3 | Retention of the project drafts, marks, position | until the student's own sign-out (no time limit, as before). **Owner decision (2026-12-23):** the marks are removed at the student's own sign-out, their own device included; a dialog shown anyway says so in one line (§4) | a time limit, or the lab mode of B3's O4 (the later phase; **O4** covers the exam answer copies only — these unchanged, O4-Q2) |
 | B4-Q4 | The visited marks were not named in O7's short list | included (B3 §1.2 lists them under O7; the same rule as the reader position) | left as 21E (the id in the name, kept after sign-out) |
 | B4-Q5 | Book network-build exercise drafts `eb.networkBuild.v1.<blockId>` (B3 §1.2 lists them among the book drafts) | unchanged, per device, like the CE5 book drafts | bind them like the project draft |
 

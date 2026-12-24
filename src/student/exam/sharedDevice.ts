@@ -11,7 +11,12 @@
 // drafts; the sign-out asks first when the diagram draft holds a drawing or an exercise draft holds a network.
 // B7 (docs/enterprise-student-code-editor-drafts-b7.md) — and the student's code editors' drafts in the books (C# and «أمثلتي», SQL, XML,
 // HTML + CSS, Regex, runtime; the C# trace table's columns): the sign-out asks first, in one line naming the editors that hold some.
-import { studentIdFromToken, unsentJournalCount, clearJournalsAtSignOut } from "./answerJournal";
+// O4 (docs/enterprise-school-lab-mode-o4.md) — «وضع مختبر المدرسة»: when some of the student's unsent answers are kept in this tab only, the
+// question says so (they also leave when the tab closes). What the sign-out removes is unchanged.
+// O4 Review Fix 1 — when they are kept in this tab only, the question opens with that (not «على هذا الجهاز»); and when ANOTHER open tab
+// says it keeps unsent answers of this student (its presence marker, answerJournal.ts), the question says so too (L1): this tab cannot
+// send or remove them; they stay in that tab and leave when it closes.
+import { studentIdFromToken, unsentJournalCount, unsentOtherTabCount, unsentTabCopyCount, clearJournalsAtSignOut } from "./answerJournal";
 import { pruneDeviceCopies } from "./strictExitMarker";
 import {
   bookCSharpDraftPrefix, bookCSharpExtras, bookDiagramDraftKey, clearStudentDeviceData, PROJECT_DIAGRAM_DRAFT_PREFIX, PROJECT_DIAGRAMS_BUTTON, solvedMarkCount, tidyLegacyDeviceData, unsavedBookDiagram,
@@ -69,6 +74,15 @@ export function clearCopiesAtSignOut(token = ""): void {
   tidyLegacyDeviceData(); clearStudentDeviceData(studentId);
 }
 
+/** O4 — one more line when some of the unsent answers are kept in this tab only (the class's «وضع مختبر المدرسة»). */
+export const SIGN_OUT_LAB_LINE = "وفي وضع مختبر المدرسة تبقى إجاباتك هذه في هذا التبويب فقط، وتُحذف أيضًا إذا أغلقته.";
+/** O4 Review Fix 1 — the student's unsent answers are kept in this tab only (none on the device): the question opens with that. */
+export const SIGN_OUT_UNSENT_TAB_TEXT = "في هذا التبويب إجابات لك لم تصل إلى الخادم بعد (وضع مختبر المدرسة). افتح الواجب واتصل بالإنترنت ليُرسلها. إذا خرجت الآن فستُحذف، وتُحذف أيضًا إذا أغلقت هذا التبويب.";
+/** O4 Review Fix 1 (L1) — another open tab says it keeps unsent answers of this student; nothing else of theirs is unsent here. Its tab may
+ *  have been closed meanwhile, so «قد». */
+export const SIGN_OUT_UNSENT_OTHER_TAB_TEXT = "قد تكون في تبويب آخر مفتوح على هذا الجهاز إجابات لك لم تصل إلى الخادم بعد (وضع مختبر المدرسة). إن كان مفتوحًا فارجع إليه واتصل بالإنترنت ليُرسلها قبل أن تخرج؛ فهي في ذلك التبويب وحده وتُحذف بإغلاقه.";
+/** O4 Review Fix 1 (L1) — the same, as one more line of a question about unsent answers here. */
+export const SIGN_OUT_OTHER_TAB_LINE = "وقد تكون في تبويب آخر مفتوح على هذا الجهاز إجابات أخرى لك لم تصل إلى الخادم بعد؛ إن كان مفتوحًا فارجع إليه ليُرسلها، فهي في ذلك التبويب وحده وتُحذف بإغلاقه.";
 export const SIGN_OUT_UNSENT_TEXT = "على هذا الجهاز إجابات لك لم تصل إلى الخادم بعد. افتح الواجب واتصل بالإنترنت ليُرسلها. إذا خرجت الآن فستُحذف من هذا الجهاز.";
 // B4 — how to keep the drawing, by the buttons' own labels: the project page's (deviceData.ts) and the editor's «المزيد» menu
 // (DiagramEditorTool.tsx; a test ties each label to the button the student sees).
@@ -143,6 +157,12 @@ export function signOutCodeDraftsLine(editors: readonly BookCodeEditor[], extras
     + (editors.includes("csharp") ? `؛ إن أردت الاحتفاظ ببرنامج ${LTR("C#")} ف${KEEP_CSHARP} قبل الخروج.` : ".");
 }
 
+// O4 — the B3 question (answers on the device), with one line for those kept in this tab only and one for another open tab.
+const labAsked = (text: string, inTab: boolean, elsewhere: boolean) =>
+  text + (inTab ? " " + SIGN_OUT_LAB_LINE : "") + (elsewhere ? " " + SIGN_OUT_OTHER_TAB_LINE : "");
+// O4 Review Fix 1 — a project diagram draft is on the device: its own B4 sentence follows the answers kept in a tab.
+const withDiagram = (text: string, drafts: boolean) => (drafts ? text + " " + SIGN_OUT_DIAGRAM_TEXT : text);
+
 /** B4 — owner decision of 2026-12-23 (B4-Q3): the sign-out removes the student's «✓ حُلَّ» marks on this device, their own device
  *  included (the marks exist only there). When a question is asked anyway, it says so; it never makes a question of its own. */
 export const SIGN_OUT_MARKS_LINE = "وستُحذف أيضًا علامات «✓ حُلَّ» التي لك على هذا الجهاز.";
@@ -159,8 +179,13 @@ export function signOutQuestionOfSession(token = ""): string {
   // B7 — the student's own C# drafts too (only theirs; no student → nothing). The other code editors write at every change.
   const code = ownBookCSharpDrafts(token);
   if (code) flushPendingDrafts(code);
-  const answers = unsentCopiesOfSession(token) > 0, drafts = unsavedDraftsOfSession(token) > 0;
-  const asked = answers && drafts ? SIGN_OUT_UNSENT_AND_DIAGRAM_TEXT : answers ? SIGN_OUT_UNSENT_TEXT : drafts ? SIGN_OUT_DIAGRAM_TEXT : "";
+  const sid = sessionStudentId(token), here = unsentCopiesOfSession(token), drafts = unsavedDraftsOfSession(token) > 0;
+  // O4 — where the student's unsent answers are: on the device, in this tab only (lab mode), in another open tab (Review Fix 1, L1)
+  const inTab = here > 0 ? unsentTabCopyCount(sid) : 0, onDevice = here > inTab, elsewhere = unsentOtherTabCount(sid) > 0;
+  const asked = onDevice ? labAsked(drafts ? SIGN_OUT_UNSENT_AND_DIAGRAM_TEXT : SIGN_OUT_UNSENT_TEXT, inTab > 0, elsewhere)
+    : inTab > 0 ? withDiagram(elsewhere ? SIGN_OUT_UNSENT_TAB_TEXT + " " + SIGN_OUT_OTHER_TAB_LINE : SIGN_OUT_UNSENT_TAB_TEXT, drafts)
+    : elsewhere ? withDiagram(SIGN_OUT_UNSENT_OTHER_TAB_TEXT, drafts)
+    : drafts ? SIGN_OUT_DIAGRAM_TEXT : "";
   // B5, B6, B7 — the book's own work (a lab network, a book drawing, «ابنِ الشبكة» networks, the code editors' drafts), in this order:
   // the first asked about gets its own question when nothing before it is asked, every other one is one more line of the same question
   const editors = unsavedCodeEditorsOfSession(token), extras = csharpExtrasOfSession(token);

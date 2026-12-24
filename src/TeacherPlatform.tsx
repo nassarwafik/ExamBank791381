@@ -582,6 +582,23 @@ function TeacherPlatform(props:TeacherPlatformProps){
   finally{setActionBusy(false)}
  }
 
+ // Tadris+ O4 — «وضع مختبر المدرسة» (docs/enterprise-school-lab-mode-o4.md): for a class whose students share school computers. The
+ // dialog says what it does; the server decides (classes.class.manage, the teacher's own class) and records the change.
+ async function setClassLabMode(classroom:Classroom,labMode:boolean){
+  if(actionBusy)return;
+  const message=labMode
+   ?"تفعيل وضع مختبر المدرسة للصف "+classroom.name+"؟\n\nلأجهزة يستخدمها عدة طلاب: إجابات الامتحان التي لم تصل إلى الخادم بعد تُحفظ في تبويب المتصفح فقط، وتُحذف بإغلاقه، بدل بقائها على الجهاز. يُسأل الطالب قبل إغلاق تبويب فيه إجابات لم تُرسل، وقبل الخروج. لا يتغيّر شيء في الحفظ على الخادم ولا في التصحيح. ويسري ذلك على كل طالب حين يفتح الواجب في المرة التالية."
+   :"إيقاف وضع مختبر المدرسة للصف "+classroom.name+"؟\n\nتعود إجابات الامتحان التي لم تصل إلى الخادم بعد إلى الحفظ على الجهاز، فتبقى بعد إغلاق التبويب حتى تُرسل أو يخرج الطالب. ويسري ذلك على كل طالب حين يفتح الواجب في المرة التالية.";
+  if(!(await confirm({message,confirmLabel:labMode?"تفعيل":"إيقاف"})))return;
+  setActionBusy(true);setError("");setNotice("");
+  try{
+   await teacherApi("/api/classrooms",{method:"POST",body:JSON.stringify({action:"setLabMode",classId:classroom.classId,labMode})});
+   await loadClasses();
+   setNotice(labMode?"✓ فُعِّل وضع مختبر المدرسة للصف.":"✓ أُوقف وضع مختبر المدرسة للصف.");
+  }catch(e){setError(e instanceof Error?e.message:"تعذر تغيير وضع مختبر المدرسة.")}
+  finally{setActionBusy(false)}
+ }
+
  async function toggleClassArchive(classroom:Classroom){
   const archiving=normalizeClassStatus(classroom)==="active";
   const message=archiving
@@ -1064,7 +1081,7 @@ function TeacherPlatform(props:TeacherPlatformProps){
     projects={projects} projectTitle={projectTitle} isGraduationEligible={isGraduationEligible}
     onToggleProject={(classroom,code,enable)=>void toggleClassProject(classroom,code,enable)}
     onToggleArchive={classroom=>void toggleClassArchive(classroom)} onGraduate={classroom=>void graduateAndArchiveClass(classroom)}
-    onCreate={()=>{setError("");setDialog("createClass")}} onEdit={openEditClass} onSetType={(classroom,type)=>void setClassType(classroom,type)} onRefresh={()=>void reloadAuthoritative(selectedClassId)}
+    onCreate={()=>{setError("");setDialog("createClass")}} onEdit={openEditClass} onSetType={(classroom,type)=>void setClassType(classroom,type)} onSetLabMode={(classroom,on)=>void setClassLabMode(classroom,on)} onRefresh={()=>void reloadAuthoritative(selectedClassId)}
     loading={classesLoad.busy} loadError={classesLoad.status==="error"&&!classesLoad.busy?classesLoad.error:""} onRetry={()=>void loadClasses(false)}
     busy={actionBusy} fmtDate={fmtDay}/>
 
