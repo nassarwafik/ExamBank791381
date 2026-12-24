@@ -158,8 +158,11 @@ export default function OwnerSchoolIsolation({ token, onSignedOut }: { token: st
       {error && <div className="auth-error" role="alert"><IconWarning size={16} aria-hidden="true" />{error}</div>}
 
       {mode && rows.length > 0 && (
-        <div className="eb-owner-observed-table">
-          <DataTable caption="ما كان سيُرفض بين المدارس" columns={columns} rows={rows} rowKey={r => r.key} />
+        <div className="eb-owner-observed-table eb-owner-isolation-list">
+          {/* On a phone the table scrolls inside this region, reachable by keyboard (axe scrollable-region-focusable). */}
+          <div className="eb-owner-isolation-table" role="region" aria-label="جدول ما كان سيُرفض بين المدارس" tabIndex={0}>
+            <DataTable caption="ما كان سيُرفض بين المدارس" columns={columns} rows={rows} rowKey={r => r.key} />
+          </div>
           <p className="eb-owner-hint">للقراءة فقط. كل سطر عملية حدثت فعلًا ولم تُرفض. راجعها قبل أي تطبيق في مرحلة لاحقة.</p>
         </div>
       )}

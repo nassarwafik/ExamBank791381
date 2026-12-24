@@ -98,6 +98,10 @@ describe("SK2 «عزل المدارس»", () => {
     expect(region.textContent).toContain("كان سيُرفض: 3 مرة بين مدرستين مختلفتين.");
     expect(region.textContent).toContain("غير معروف: 1 مرة.");
     const table = screen.getByRole("table", { name: "ما كان سيُرفض بين المدارس" });
+    // on a phone the table scrolls inside a named region that the keyboard reaches (axe scrollable-region-focusable)
+    const scroller = screen.getByRole("region", { name: "جدول ما كان سيُرفض بين المدارس" });
+    expect(scroller.getAttribute("tabindex")).toBe("0");
+    expect(scroller.contains(table)).toBe(true);
     const rows = within(table).getAllByRole("row").slice(1);
     expect(rows).toHaveLength(2);
     expect(rows[0].textContent).toContain("تسجيل طالب في صف معلم آخر");
