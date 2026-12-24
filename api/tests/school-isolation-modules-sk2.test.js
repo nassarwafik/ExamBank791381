@@ -16,8 +16,6 @@ const { teacherAccountName } = cjs("../src/lib/identity/teacher-accounts.js");
 const { studentCodeHash } = cjs("../src/lib/student-auth.js");
 // The documented locations (literal, so the fail-first run on the baseline, which has no such module, fails on behaviour, not on import).
 const SCHOOL_ISOLATION_DOC = "platform/system/school-isolation.json", OBSERVATION_PREFIX = "platform/school-isolation/observations/";
-let iso = {};
-try { iso = cjs("../src/lib/school-isolation.js"); } catch { /* the baseline has no school-isolation module */ }
 
 const OBSERVE = { schemaVersion: 1, mode: "observe", updatedAt: "2026-12-24T00:00:00.000Z", updatedBy: "owner:own_0011223344556677" };
 
