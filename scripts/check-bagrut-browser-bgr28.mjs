@@ -22,7 +22,9 @@
 //   8. BGR48: a column of the real clipboard fills the grade table, Ctrl+Z / Ctrl+Y take it out and back, and the arrows reach a cell
 //      that is in view (never under the fixed head or names);
 //   9. BGR47: a reason of the dashboard shows as many students as it says, in view;
-//  10. BGR49: the early warning says a low magen, an absence and the exam ahead in words, and a rule shows as many students as it says.
+//  10. BGR49: the early warning says a low magen, an absence and the exam ahead in words, and a rule shows as many students as it says;
+//  11. BGR50: a STUDENT's own card: the days left, the calendar file downloaded, «ماذا لو؟» answered by the server with nothing written,
+//      and on a phone the summary as cards; no overflow and no serious or critical axe violation.
 // Tools are measuring instruments, not project dependencies: PLAYWRIGHT_CORE_DIR and AXE_CORE_DIR each name a directory whose
 // node_modules holds playwright-core / axe-core; CHROMIUM_PATH the browser. Output: HARNESS_OUT/<LABEL>/record.json (+ screenshots).
 // Exit 1 when any check fails, 2 when a tool or the build is missing.
@@ -136,12 +138,12 @@ const check = (where, ok, what) => { record.checks.push({ where, ok: !!ok, what 
 const attempt = async (where, fn) => { try { await fn(); } catch (e) { check(where, false, "threw: " + String(e && e.message).split("\n")[0]); } };
 
 /** A tab of the deployed app holding `t`'s teacher session, at a width, opened on `hash`. */
-async function open(t, { width = 1440, height = 900, hash = "#/bagrut" } = {}) {
+async function open(t, { width = 1440, height = 900, hash = "#/bagrut", role = "teacher" } = {}) {
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, serviceWorkers: "block", locale: "ar", isMobile: width < 600, hasTouch: width < 600 });
-  await ctx.addInitScript(tk => {
+  await ctx.addInitScript(([tk, who]) => {
     if (sessionStorage.getItem("examBankBuilderToken")) return;   // a reload keeps the tab's session, as a browser does
-    sessionStorage.setItem("examBankBuilderToken", tk); sessionStorage.setItem("examBankSessionRole", "teacher"); sessionStorage.setItem("examBankSessionDisplayName", "تجريبي");
-  }, t);
+    sessionStorage.setItem("examBankBuilderToken", tk); sessionStorage.setItem("examBankSessionRole", who); sessionStorage.setItem("examBankSessionDisplayName", "تجريبي");
+  }, [t, role]);
   const page = await ctx.newPage();
   page.on("pageerror", e => check("page error", false, e.message));
   await page.goto(origin + "/" + hash);
@@ -411,6 +413,61 @@ console.log("10 CARMEL opens the early warning: a low magen with its exam in fiv
       await page.locator(".eb-bg-fold summary").first().click();
       await axe(page, where);
       await page.screenshot({ path: path.join(out, "10-warnings-" + width + "-" + theme + ".png"), fullPage: true });
+      await ctx.close();
+    });
+  }
+}
+
+// ── 11: the student's own card (BGR50) ──────────────────────────────────────────────────────────────────────────────────────────────
+console.log("11 a student opens «بجروتي+»: the days left, the calendar file, «ماذا لو؟»");
+{
+  const { createStudentToken } = lib("lib/student-auth.js");
+  const roster = must("roster", await asTeacher(CARMEL, "GET", "/api/bagrut-records?cohortId=" + cohortId + "&scope=layer"));
+  const view = must("rules", await asTeacher(CARMEL, "GET", "/api/bagrut-rules?cohortId=" + cohortId + "&scope=layer"));
+  const s101 = roster.homerooms.flatMap(h => h.students).find(s => s.userId === "s101");
+  const day = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+  must("sittings", await asTeacher(CARMEL, "POST", "/api/bagrut-rules/sessions-save", { cohortId, expectedRev: view.settings.rev, sessions: [...view.settings.sessions,
+    { sessionId: "bgr50a", label: "موعد أول", exams: [{ questionnaire: "ict.ext", date: day(-300) }] }, { sessionId: "bgr50b", label: "موعد ثانٍ", exams: [{ questionnaire: "ict.ext", date: day(-100) }] },
+    { sessionId: "bgr50c", label: "موعد قادم", exams: [{ questionnaire: "ict.alt", date: day(5) }] }] }));
+  let rev = s101.record.rev;
+  for (const ops of [
+    [{ kind: "plan.set", trackId: null, subjects: ["ict", "history"], schoolItemsDone: [] }, { kind: "grade.set", questionnaire: "ict.ext", status: "graded", exam: 60, magen: null, sessionId: "bgr50a" }],
+    [{ kind: "grade.set", questionnaire: "ict.ext", status: "graded", exam: 74, magen: null, sessionId: "bgr50b" }]
+  ]) { const saved = must("student's grades", await asTeacher(CARMEL, "POST", "/api/bagrut-records/save", { cohortId, scope: "layer", students: [{ studentId: "s101", expectedRev: rev, ops }] })); check("11 set up", saved.results[0].ok === true, "the student's grades are entered"); rev = saved.results[0].rev ?? rev + 1; }
+  const u = mem.getJson("platform/users/s101.json"), studentTok = createStudentToken({ userId: "s101", authVersion: u.authVersion, code: u.code, displayName: u.displayName, classId: u.classId });
+  const recordPath = "platform/bagrut/data/" + cohortId + "/students/s101.json";
+  for (const [width, theme] of [[1440, "light"], [390, "light"], [390, "dark"]]) {
+    const where = "11 at " + width + " " + theme;
+    await attempt(where, async () => {
+      const { ctx, page } = await open(studentTok, { width, height: width < 600 ? 844 : 900, hash: "#/s/bagrut", role: "student" });
+      await page.evaluate(t => document.documentElement.setAttribute("data-theme", t), theme);
+      const glance = page.getByRole("region", { name: "نظرة سريعة" });
+      await glance.waitFor({ timeout: 20000 });
+      await page.waitForTimeout(500);   // the colours of the theme settle
+      check(where + " countdown", /بعد [456] أيام/.test(await glance.innerText()), "the coming exam is said in days");
+      check(where + " development", /60، ثم 74/.test(await page.getByRole("list", { name: "امتحانات أعدتها" }).innerText()), "the retake is shown in order");
+      const [file] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "أضف المواعيد إلى تقويمي" }).click()]);
+      const ics = fs.readFileSync(await file.path(), "utf8");
+      check(where + " calendar", file.suggestedFilename() === "bagrut-exams.ics" && ics.startsWith("BEGIN:VCALENDAR\r\n") && ics.includes("BEGIN:VEVENT"), file.suggestedFilename() + " holds the exam");
+      const before = JSON.stringify(mem.getJson(recordPath));
+      await page.getByRole("navigation", { name: "أقسام البطاقة" }).getByRole("link", { name: "ماذا لو؟" }).click();
+      const form = page.getByRole("form", { name: "افتراض علامة" });
+      await page.waitForTimeout(700);
+      const seen = await page.locator("#eb-sbg-whatif h2").evaluate(el => { const r = el.getBoundingClientRect(), top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return top === el; });
+      check(where + " jump", seen, seen ? "the section's title is in view" : "the section's title is COVERED");
+      await form.getByLabel("الاستمارة").selectOption("ict.alt");
+      await form.getByLabel("علامة الامتحان المفترضة").fill("90");
+      await form.getByRole("button", { name: "احسب" }).click();
+      const result = page.getByRole("status", { name: "نتيجة الافتراض" });
+      await result.getByText("نتيجة افتراضية غير رسمية").waitFor({ timeout: 10000 });
+      check(where + " what if", (await result.innerText()).includes("مع افتراضك 79") && JSON.stringify(mem.getJson(recordPath)) === before, "the server's answer, the record as it was");
+      check(where + " address", (await page.evaluate(() => location.hash)) === "#/s/bagrut", "a jump inside the card keeps the view's address");
+      const o = await overflow(page);
+      check(where + " overflow", o <= 0, o > 0 ? "horizontal overflow " + o + " px" : "no horizontal overflow");
+      const wrap = await page.locator(".eb-sbg-table-wrap").evaluate(el => el.scrollWidth - el.clientWidth);
+      check(where + " summary", wrap <= 0, wrap > 0 ? "the summary scrolls sideways " + wrap + " px" : "the summary fits its width");
+      await axe(page, where);
+      await page.screenshot({ path: path.join(out, "11-student-" + width + "-" + theme + ".png"), fullPage: true });
       await ctx.close();
     });
   }

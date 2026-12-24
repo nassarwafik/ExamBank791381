@@ -4,9 +4,10 @@ import type { BagrutHomeroom, BagrutSession } from "./bagrutApi";
 import { INTERVENTION_LABEL } from "./bagrutText";
 import type { DashboardRow } from "./bagrutView";
 import { NO_WARNING_FILTER, URGENT_DAYS, WARNING_LABEL, WARNING_RULES, isUrgent, missingData, paperName, rowsOf, ruleText, shownWarned, warnedStudents, type NextExam, type WarnedStudent, type WarningFilter } from "./bagrutWarnings";
+import { inDays } from "./examDays";
 import { useSchoolDay } from "./useSchoolDay";
 
-const examText = (exam: NextExam): string => (exam.days === 0 ? "الامتحان اليوم" : exam.days === 1 ? "الامتحان غدًا" : exam.days === 2 ? "الامتحان بعد يومين" : "الامتحان بعد " + exam.days + (exam.days % 100 >= 3 && exam.days % 100 <= 10 ? " أيام" : exam.days % 100 >= 11 ? " يومًا" : " يوم"));
+const examText = (exam: NextExam): string => "الامتحان " + inDays(exam.days);
 
 function Names({ rows, onOpen }: { rows: DashboardRow[]; onOpen: (studentId: string) => void }) {
   return <ul className="eb-bg-warn-names">{rows.map(r => <li key={r.student.userId}><button type="button" className="eb-bg-link" onClick={() => onOpen(r.student.userId)}><bdi>{r.student.displayName}</bdi></button></li>)}</ul>;

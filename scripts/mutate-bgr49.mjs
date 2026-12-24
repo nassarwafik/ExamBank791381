@@ -55,7 +55,7 @@ export const MUTANTS = [
   one(41, "a second major is silenced like a level", RULES, "const families = levelFamilies(c);", "const families = [...levelFamilies(c), ...(c.track.get(plan.trackId || \"\")?.slots || []).map(s => ({ members: s.anyOf }))];"),
   one(42, "two exams of one name have no number", RULES, "(code ? \" \" + code : \"\")", "\"\""),
   one(43, "the keyboard is lost with «عرض كل الإنذارات»", UI, " allButton.current?.focus();", ""),
-  one(44, "«100 يومًا»", UI, "exam.days % 100 >= 11 ? \" يومًا\" : \" يوم\"", "\" يومًا\"")
+  one(44, "«100 يومًا»", "src/bagrutScreens/examDays.ts", "days % 100 >= 11 ? \" يومًا\" : \" يوم\"", "\" يومًا\"")
 ];
 
 if (isMain(import.meta.url)) runCampaign({ name: "bgr49", title: "BGR49 the early warning", tests: TESTS, mutants: MUTANTS });

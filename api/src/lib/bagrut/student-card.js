@@ -28,12 +28,14 @@ function requiredView(required) {
   return { kind: required.kind === "invalid" ? "invalid" : "needsDecision" };
 }
 
+/** The attempts of a questionnaire that are on the card (not a deleted one), as recorded. */
+const liveAttempts = (grades, key) => (Array.isArray(grades[key]) ? grades[key] : []).filter(a => a && typeof a === "object" && a.deleted !== true);
+
 /** One questionnaire of the student: the engine's reading, and the student's own attempts — status, grades and session only. */
 function questionnaireView(c, key, read, weightPermille, grades, sessionLabel) {
   const rule = c.questionnaire.get(key);
   const attempts = [];
-  for (const a of Array.isArray(grades[key]) ? grades[key] : []) {
-    if (!a || typeof a !== "object" || a.deleted === true) continue;
+  for (const a of liveAttempts(grades, key)) {
     attempts.push({
       status: String(a.status || ""), exam: gradeOrNull(a.exam), magen: gradeOrNull(a.magen),
       session: sessionLabel(a.sessionId), counted: read.state === "counted" && read.attemptId === a.attemptId
@@ -88,6 +90,34 @@ function reasonView(c, reason) {
 }
 
 /**
+ * BGR50 — the student's exam grades by the day they were taken, oldest first (docs/enterprise-bagrut-bgr-plan.md §63). A grade's day is that of
+ * ITS OWN questionnaire in the session it was recorded in — never another paper's day, nor that of another session of the same name. A grade
+ * whose day the school did not record, or recorded twice, has no date here and comes last: its place in time is never guessed.
+ */
+function timelineView(sessions, subjects, others, grades) {
+  const papers = new Map();
+  const walk = part => { if (part.kind === "subject") part.components.forEach(walk); else if (!papers.has(part.key)) papers.set(part.key, part); };
+  for (const s of subjects) s.components.forEach(walk);
+  others.forEach(walk);
+  const dayOf = (sessionId, key) => {
+    const session = sessionId ? sessions.find(s => s.sessionId === sessionId) : null;
+    const days = new Set((session && Array.isArray(session.exams) ? session.exams : []).filter(e => e.questionnaire === key && typeof e.date === "string" && e.date).map(e => e.date));
+    return days.size === 1 ? days.values().next().value : null;
+  };
+  const groups = new Map();
+  for (const paper of papers.values()) {
+    const recorded = liveAttempts(grades, paper.key);   // the card's attempts, one for one: only these know their session
+    paper.attempts.forEach((a, i) => {
+      if (a.exam === null) return;
+      const sessionId = typeof recorded[i].sessionId === "string" ? recorded[i].sessionId : "", date = dayOf(sessionId, paper.key), id = JSON.stringify([a.session && sessionId, date]);
+      if (!groups.has(id)) groups.set(id, { session: a.session, date, grades: [] });
+      groups.get(id).grades.push({ key: paper.key, labels: paper.labels, codes: paper.codes, status: a.status, exam: a.exam, magen: a.magen, counted: a.counted });
+    });
+  }
+  return [...groups.values()].sort((a, b) => (a.date && b.date ? a.date.localeCompare(b.date) : a.date ? -1 : b.date ? 1 : 0));
+}
+
+/**
  * The student's card. `compiled` — the cohort's active rules; `settings` — its exam sessions; `record` — the student's own record;
  * `today` — the school's calendar day (YYYY-MM-DD, Asia/Jerusalem — lib/bagrut/clock.js, BGR23): an exam dated today or later is still ahead.
  */
@@ -138,7 +168,7 @@ function studentCardView({ compiled: c, settings, record, today }) {
     },
     subjects, others,
     schoolItems: c.rules.eligibility.schoolItems.map(item => ({ itemId: item.itemId, labels: labelsOf(item.labels), done: plan.schoolItemsDone.includes(item.itemId) })),
-    exams
+    exams, timeline: timelineView(sessions, subjects, others, grades)
   };
 }
 
