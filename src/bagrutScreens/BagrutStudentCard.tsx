@@ -6,7 +6,9 @@ import { GRADE_STATUSES, type CertificateReason, type CompiledRules, type GradeS
 import { SecondFactorCancelled, bagrutApi, type BagrutAttempt, type BagrutCard, type BagrutScopeRef, type BagrutSession, type RecordOp } from "./bagrutApi";
 import { useSecondFactorRetry } from "./useSecondFactorRetry";
 import BagrutWhatIf from "./BagrutWhatIf";   // BGR29 — «ماذا لو؟»
-import BagrutInterventions from "./BagrutInterventions";   // BGR34 — التدخّلات والمتابعة
+import { TASK_REFUSAL, responsibleName } from "./bagrutTasks";   // BGR52 — المهام
+import BagrutInterventions from "./BagrutInterventions";
+import { useTaskStaff } from "./useTaskStaff";   // BGR34 — التدخّلات والمتابعة
 import {
   CERTIFICATE_LABEL, CERTIFICATE_TONE, ESTIMATE_LABEL, GRADE_STATUS_LABEL, STANDING_LABEL, attemptText, changeKindText, changeSourceText, changeValueText,
   labelOf, questionnaireName, reasonText, requiredText, subjectName, whenText
@@ -30,7 +32,7 @@ import { liveAttempts, parseCell, sheetColumns, studentTakes, subjectCell, weigh
  *   • the school requirements a student «gets / does not get» (social involvement) are set where the subjects are, in one click;
  *   • the track and subjects, the staff's estimate and note, and the change history are folded until the teacher opens them.
  */
-type Props = { token: string; scopeRef: BagrutScopeRef; compiled: CompiledRules | null; studentId: string; sessions: BagrutSession[]; canDelete: boolean; onBack: () => void; onChanged: () => void };
+type Props = { token: string; scopeRef: BagrutScopeRef; compiled: CompiledRules | null; studentId: string; classIds?: readonly string[]; sessions: BagrutSession[]; canDelete: boolean; onBack: () => void; onChanged: () => void; onTasksChanged?: () => void };
 type Plan = { trackId: string | null; subjects: string[]; schoolItemsDone: string[] };
 type Draft = "plan" | "estimate" | "note";
 const DRAFT_OF: Partial<Record<RecordOp["kind"], Draft>> = { "plan.set": "plan", "estimate.set": "estimate", "note.set": "note" };
@@ -41,10 +43,10 @@ type Target = { id: string; open?: "plan" };
 const subjectAnchor = (subjectId: string) => "eb-bg-subj-" + subjectId;
 const itemAnchor = (itemId: string) => "eb-bg-item-" + itemId;
 const PLAN_TRACK = "eb-bg-plan-track", PLAN_SUBJECTS = "eb-bg-plan-subjects";
-const REFUSAL: Record<string, string> = { BAGRUT_STALE: "تغيّر سجل الطالب منذ فتح البطاقة. حُدّثت البطاقة: راجعها ثم أعد المحاولة.", BAGRUT_GRADE_INVALID: "العلامة أو حالتها غير صالحة.", BAGRUT_PLAN_INVALID: "المسار أو المواد غير صالحة.", BAGRUT_NOT_FOUND: "الطالب لم يعد في هذا النطاق.",
+const REFUSAL: Record<string, string> = { ...TASK_REFUSAL, BAGRUT_STALE: "تغيّر سجل الطالب منذ فتح البطاقة. حُدّثت البطاقة: راجعها ثم أعد المحاولة.", BAGRUT_GRADE_INVALID: "العلامة أو حالتها غير صالحة.", BAGRUT_PLAN_INVALID: "المسار أو المواد غير صالحة.", BAGRUT_NOT_FOUND: "الطالب لم يعد في هذا النطاق.",
   BAGRUT_INTERVENTION_INVALID: "نوع التدخّل أو تاريخه غير صالح.", BAGRUT_INTERVENTION_NOT_FOUND: "التدخّل غير موجود.", BAGRUT_TOO_MANY_INTERVENTIONS: "بلغ سجل الطالب الحدّ الأعلى من التدخّلات." };
 
-export default function BagrutStudentCard({ token, scopeRef, compiled, studentId, sessions, canDelete, onBack, onChanged }: Props) {
+export default function BagrutStudentCard({ token, scopeRef, compiled, studentId, classIds, sessions, canDelete, onBack, onChanged, onTasksChanged }: Props) {
   const [card, setCard] = useState<BagrutCard | null>(null);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -81,21 +83,27 @@ export default function BagrutStudentCard({ token, scopeRef, compiled, studentId
     return () => { live = false; };
   }, [token, scopeRef, studentId, nonce]);
 
-  const send = useCallback(async (ops: RecordOp[], done: string, keepDrafts = false) => {
-    if (!card || busy) return;
+  const send = useCallback(async (ops: RecordOp[], done: string, keepDrafts = false): Promise<boolean> => {
+    if (!card || busy) return false;
     setBusy(true); setError(""); setNotice("");
     try {
-      const r = (await bagrutApi.save(token, scopeRef, [{ studentId, expectedRev: rev ?? card.record.rev, ops }])).results[0];
+      const r = (await run(() => bagrutApi.save(token, scopeRef, [{ studentId, expectedRev: rev ?? card.record.rev, ops }]))).results[0];   // BGR52: the layer's factor may have run out
       if (r && r.ok) {
         if (typeof r.rev === "number") setRev(r.rev);
         if (!keepDrafts) for (const op of ops) { const draft = DRAFT_OF[op.kind]; if (draft) settled.current.add(draft); }
         setNotice(r.changed ? done : "لا تغيير: القيمة هي المحفوظة."); setForm(null); onChanged();
+        if (ops.some(op => op.kind.startsWith("intervention."))) onTasksChanged?.();   // BGR52: the number on the button
       }
       else setError(REFUSAL[(r && r.code) || ""] || "تعذّر الحفظ.");
       setNonce(n => n + 1);
-    } catch (e) { setError(errorText(e, "تعذّر الحفظ.")); }
+      return Boolean(r && r.ok);
+    } catch (e) { if (!(e instanceof SecondFactorCancelled)) setError(errorText(e, "تعذّر الحفظ.")); return false; }
     finally { setBusy(false); }
-  }, [card, rev, busy, token, scopeRef, studentId, onChanged]);
+  }, [card, rev, busy, token, scopeRef, studentId, onChanged, onTasksChanged, run]);
+  // BGR52: the names of the responsible people, once the tasks are opened or the history tells of one.
+  const [tasksOpen, setTasksOpen] = useState(false);
+  const staffRead = useTaskStaff(token, scopeRef, run, tasksOpen || Boolean(card?.history?.some(h => h.kind.startsWith("intervention."))));
+  const staffName = (id: string) => (staffRead.answer ? responsibleName(id, staffRead.answer.me, staffRead.answer.staff, scopeRef.scope) : "—");
 
   const taken = useMemo(() => (compiled && card ? compiled.rules.subjects.filter(s => studentTakes(compiled, card.record, s.subjectId)).map(s => s.subjectId) : []), [compiled, card]);
 
@@ -363,7 +371,7 @@ export default function BagrutStudentCard({ token, scopeRef, compiled, studentId
         </details>
       )}
 
-      {compiled && <BagrutInterventions record={record} busy={busy} onSend={(ops, done) => void send(ops, done)} />}
+      {compiled && <BagrutInterventions scope={scopeRef.scope} classIds={classIds ?? [card.student.classId]} staffRead={staffRead} open={tasksOpen} onOpen={setTasksOpen} record={record} busy={busy} onSend={send} />}
 
       <details className="eb-bg-section eb-bg-fold">
         <summary><h3 id="eb-bg-card-history">سجل تغييرات الطالب</h3><span className="eb-bg-fold-hint">{card.history.length === 0 ? "لا تغييرات بعد" : card.history.length + " تغييرات — اضغط للعرض"}</span></summary>
@@ -372,7 +380,7 @@ export default function BagrutStudentCard({ token, scopeRef, compiled, studentId
             {card.history.map(h => (
               <li key={h.key}>
                 <span className="eb-bg-history-when"><bdi dir="ltr">{whenText(h.at)}</bdi> · <bdi>{h.actorName || "—"}</bdi> · {changeSourceText(h.source)}</span>
-                <span>{changeKindText(h.kind)}{h.questionnaire && compiled ? " «" + questionnaireName(compiled, h.questionnaire) + "»" : ""}: {changeValueText(h, h.before)} ← {changeValueText(h, h.after)}</span>
+                <span>{changeKindText(h.kind)}{h.questionnaire && compiled ? " «" + questionnaireName(compiled, h.questionnaire) + "»" : ""}: {changeValueText(h, h.before, staffName)} ← {changeValueText(h, h.after, staffName)}</span>
               </li>
             ))}
           </ol>

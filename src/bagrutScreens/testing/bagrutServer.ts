@@ -24,6 +24,8 @@ const ROUTES: Record<string, Handler> = {
   "bagrut-scope": (nodeRequire("../../../api/src/functions/bagrut-scope.js") as Route).handler,
   "bagrut-mfa": (nodeRequire("../../../api/src/functions/bagrut-mfa.js") as Route).handler,
   "bagrut-records": (nodeRequire("../../../api/src/functions/bagrut-records.js") as Route).handler,
+  // BGR52 — the tasks' responsible people, the exams ahead and the caller's own numbers.
+  "bagrut-tasks": (nodeRequire("../../../api/src/functions/bagrut-tasks.js") as Route).handler,
   "bagrut-history": (nodeRequire("../../../api/src/functions/bagrut-history.js") as Route).handler,
   "bagrut-rules": (nodeRequire("../../../api/src/functions/bagrut-rules.js") as Route).handler,
   "bagrut-import": (nodeRequire("../../../api/src/functions/bagrut-import.js") as Route).handler,

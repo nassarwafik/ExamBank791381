@@ -25,6 +25,7 @@
 //  10. BGR49: the early warning says a low magen, an absence and the exam ahead in words, and a rule shows as many students as it says;
 //  11. BGR50: a STUDENT's own card: the days left, the calendar file downloaded, «ماذا لو؟» answered by the server with nothing written,
 //      and on a phone the summary as cards; no overflow and no serious or critical axe violation.
+//  12. BGR52: the coordinator gives a task to the homeroom teacher; the number is on HER button, and «أُنجز» with an outcome takes it off.
 // Tools are measuring instruments, not project dependencies: PLAYWRIGHT_CORE_DIR and AXE_CORE_DIR each name a directory whose
 // node_modules holds playwright-core / axe-core; CHROMIUM_PATH the browser. Output: HARNESS_OUT/<LABEL>/record.json (+ screenshots).
 // Exit 1 when any check fails, 2 when a tool or the build is missing.
@@ -468,6 +469,45 @@ console.log("11 a student opens «بجروتي+»: the days left, the calendar f
       check(where + " summary", wrap <= 0, wrap > 0 ? "the summary scrolls sideways " + wrap + " px" : "the summary fits its width");
       await axe(page, where);
       await page.screenshot({ path: path.join(out, "11-student-" + width + "-" + theme + ".png"), fullPage: true });
+      await ctx.close();
+    });
+  }
+}
+
+// ── 12: tasks and the number on the button (BGR52) ───────────────────────────────
+console.log("12 a task given to the homeroom teacher, and the number on her button");
+{
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusalem" }).format(new Date());
+  const views = [[1440, "light"], [390, "light"], [390, "dark"]];
+  let rev = must("card", await asTeacher(CARMEL, "GET", "/api/bagrut-records?cohortId=" + cohortId + "&scope=layer&studentId=s101")).record.rev;
+  for (const _ of views) {
+    const saved = must("task", await asTeacher(CARMEL, "POST", "/api/bagrut-records/save", { cohortId, scope: "layer", students: [{ studentId: "s101", expectedRev: rev, ops: [{ kind: "intervention.add", type: "meeting", date: today, followUp: today, assignee: ALIA, priority: "high" }] }] }));
+    if (!saved.results[0].ok) check("12 set up", false, JSON.stringify(saved.results[0]));
+    rev = saved.results[0].rev;
+  }
+  const due = async () => must("numbers", await asTeacher(ALIA, "GET", "/api/bagrut-tasks")).due;
+  for (const [width, theme] of views) {
+    const where = "12 at " + width + " " + theme;
+    await attempt(where, async () => {
+      const { ctx, page } = await open(token[ALIA], { width, height: width < 600 ? 844 : 900, hash: "#/bagrut/" + cohortId + "/class/cA/tasks" });
+      await page.evaluate(t => document.documentElement.setAttribute("data-theme", t), theme);
+      const before = await due(), list = page.getByRole("list", { name: "المهام المفتوحة" });
+      await list.getByRole("button", { name: new RegExp("^" + before + "\\s*مهامي$") }).waitFor({ timeout: 20000 });
+      await page.waitForTimeout(500);   // the colours of the theme settle
+      const badge = page.locator("button.eb-nav-link").filter({ hasText: "بجروتي+" }).locator(".eb-nav-badge").first(), shown = async () => ((await badge.count()) ? Number.parseInt(await badge.textContent(), 10) : 0);
+      const first = await shown();
+      if (width < 600) { const more = page.locator(".eb-bottom-badge"); check(where + " phone badge", (await more.isVisible()) && Number.parseInt(await more.textContent(), 10) === first, "the same number is in sight on «المزيد»"); }
+      check(where + " badge", first >= before && before > 0, "the button says " + first + " (tasks " + before + ")");
+      const o = await overflow(page);
+      check(where + " overflow", o <= 0, o > 0 ? "horizontal overflow " + o + " px" : "no horizontal overflow");
+      await axe(page, where);
+      await page.getByRole("button", { name: /^أُنجز: / }).first().click();
+      await axe(page, where + " outcome");
+      await page.screenshot({ path: path.join(out, "12-tasks-" + width + "-" + theme + ".png"), fullPage: true });
+      await page.getByRole("button", { name: "تحسّن" }).click();
+      await page.getByText("أُنجزت المهمة: تحسّن.").waitFor({ timeout: 10000 });
+      await page.waitForTimeout(800);
+      check(where + " done", (await due()) === before - 1 && (await shown()) === first - 1, "one task less on the server and on the button");
       await ctx.close();
     });
   }

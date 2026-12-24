@@ -132,15 +132,16 @@ function bagrutStudentCardView(student, classId) {
 }
 
 /**
- * ONE student of the scope → { student, classId } (the student's document and the scope class the student is in), or null when
+ * ONE student of the scope → { student, classId, classIds } (the student's document, the scope class the student is in, and — BGR52 —
+ * every class of the scope that holds the student: one may be shared into a second class of the layer), or null when
  * the student is not a member of any class of the scope — «not yours» and «does not exist» are the same answer.
  */
 async function readScopeStudent(container, scope, studentId, deps = {}) {
   if (!isSafeId(studentId)) return null;
   const student = await (deps.downloadJsonOrNull || storage.downloadJsonOrNull)(container, USER_PREFIX + studentId + ".json");
   if (!student || student.role !== "student" || String(student.userId || "") !== studentId) return null;
-  const classId = scope.classIds.find(id => isStudentInClass(student, id));
-  return classId ? { student, classId } : null;
+  const classIds = scope.classIds.filter(id => isStudentInClass(student, id));
+  return classIds.length ? { student, classId: classIds[0], classIds } : null;
 }
 
 /**
@@ -216,6 +217,25 @@ async function listAccountScopes(user, { container, nowMs, deps = {} }) {
   return { ok: true, account, cohorts: out, measure: { cohorts: cohorts.length, homerooms: checks.length } };
 }
 
+/**
+ * BGR52 (§64) — the scopes an account's own NUMBERS are counted in (functions/bagrut-tasks.js): the ACTIVE layers it coordinates — before
+ * the second factor, because the answer is counts only and names nobody — and the homeroom classes it owns. Never a principal's or a
+ * subject teacher's: neither can be given a task. → { ok, account, scopes: [{ via, cohort, classIds }] } or the refusal.
+ */
+async function listAlertScopes(user, ctx) {
+  const mine = await listAccountScopes(user, ctx);
+  if (!mine.ok) return mine;
+  const scopes = [];
+  for (const entry of mine.cohorts) {
+    if (entry.archived || (!entry.layer && !entry.homerooms.length)) continue;   // an archived layer is read only: nothing there can be done
+    const cohort = await readCohort(ctx.container, entry.cohortId, ctx.deps);
+    if (!cohort) continue;
+    if (entry.layer) scopes.push({ via: "layer", cohort, classIds: await currentHomerooms(ctx.container, cohort, ctx.deps) });
+    for (const h of entry.homerooms) scopes.push({ via: "homeroom", cohort, classIds: [h.classId] });
+  }
+  return { ok: true, account: mine.account, scopes };
+}
+
 /** BGR25 — the first screen's measure: how many cohorts and homerooms the platform has, how many entries the teacher got. Counts only. */
 function logScopeMeasure(obs, scopes) {
   try {
@@ -252,4 +272,4 @@ async function resolveStudentBagrut(student, { container, deps = {} }) {
   return null;
 }
 
-module.exports = { resolveBagrutScope, readScopeRoster, readScopeStudent, listAccountScopes, logScopeMeasure, resolveStudentBagrut, ownerCohortClasses, bagrutStudentView, bagrutStudentCardView, bagrutAccountOf, ownsClassroom, NO_STORE };
+module.exports = { resolveBagrutScope, readScopeRoster, readScopeStudent, listAccountScopes, listAlertScopes, logScopeMeasure, resolveStudentBagrut, ownerCohortClasses, bagrutStudentView, bagrutStudentCardView, bagrutAccountOf, ownsClassroom, NO_STORE };

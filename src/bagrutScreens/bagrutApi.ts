@@ -17,7 +17,13 @@ export type BagrutAttempt = Attempt & { source?: string; enteredAt?: string; ent
 export type BagrutPlan = { trackId: string | null; subjects: string[]; schoolItemsDone: string[] };
 /** BGR34 — what the staff did for a student: a fixed type, its day, an optional follow-up day. Never shown to the student. */
 export type InterventionType = "meeting" | "parents" | "tutoring" | "counselor" | "plan";
-export type BagrutIntervention = { interventionId: string; type: InterventionType; date: string; followUp: string | null; status: "open" | "done"; createdAt: string; createdBy: string; closedAt?: string; closedBy?: string };
+export type BagrutIntervention = { interventionId: string; type: InterventionType; date: string; followUp: string | null; status: "open" | "done"; createdAt: string; createdBy: string; closedAt?: string; closedBy?: string; assignee?: string; priority?: TaskPriority; outcome?: TaskOutcome | null };
+/** BGR52 — a task: who holds it (absent: who recorded it), how urgent, how it ended. Fixed lists, no free text. */
+export type TaskPriority = "normal" | "high";
+export type TaskOutcome = "improved" | "unchanged" | "more" | "notDone";
+/** Who may be responsible for a task: the layer's coordinators, and a class's own teacher for that class (names only). */
+export type TaskStaff = { accountId: string; displayName: string; coordinator: boolean; classIds: string[] };
+export type TaskExam = { date: string; session: string; questionnaire: string; labels: SbLabels; codes: string[]; waiting: number };
 export type BagrutRecord = { rev: number; plan: BagrutPlan; grades: Record<string, BagrutAttempt[]>; estimate: ManualEstimate | null; staffNote: string; interventions?: BagrutIntervention[] };
 export type BagrutSubjectSummary = { standing: SubjectStanding; state: string; final: number | null; passed: boolean | null; missing: string[]; required: RequiredGrade };
 export type BagrutResults = {
@@ -48,8 +54,9 @@ export type RecordOp = GradeOp
   | { kind: "estimate.set"; estimate: ManualEstimate | null }
   | { kind: "note.set"; staffNote: string }
   | { kind: "plan.set"; trackId: string | null; subjects: string[]; schoolItemsDone: string[] }
-  | { kind: "intervention.add"; type: InterventionType; date: string; followUp: string | null }
-  | { kind: "intervention.close"; interventionId: string };
+  | { kind: "intervention.add"; type: InterventionType; date: string; followUp: string | null; assignee?: string; priority?: TaskPriority }
+  | { kind: "intervention.update"; interventionId: string; assignee?: string; followUp?: string | null; priority?: TaskPriority }
+  | { kind: "intervention.close"; interventionId: string; outcome?: TaskOutcome };
 export type SaveItem = { studentId: string; expectedRev: number; ops: RecordOp[] };
 export type SaveResult = { studentId: string; ok: boolean; rev?: number | null; changed?: number; code?: string };
 
@@ -170,6 +177,9 @@ export const bagrutApi = {
   card: (token: string, ref: BagrutScopeRef, studentId: string) => teacherFetchJson<BagrutCard>(token, "/api/bagrut-records" + query(ref, { studentId }), {}, "تعذّر تحميل بطاقة الطالب."),
   save: (token: string, ref: BagrutScopeRef, students: SaveItem[]) =>
     teacherFetchJson<{ ok: true; results: SaveResult[] }>(token, "/api/bagrut-records/save", post({ cohortId: ref.cohortId, scope: ref.scope, classId: ref.classId || "", students }), "تعذّر حفظ العلامات."),
+  // BGR52 — who may be given a task in the scope (and who is asking), and the exams ahead there.
+  taskStaff: (token: string, ref: BagrutScopeRef) => teacherFetchJson<{ ok: true; me: string; staff: TaskStaff[] }>(token, "/api/bagrut-tasks" + query(ref, { view: "staff" }), {}, "تعذّر تحميل أسماء المسؤولين."),
+  taskExams: (token: string, ref: BagrutScopeRef) => teacherFetchJson<{ ok: true; today: string; days: number; exams: TaskExam[] }>(token, "/api/bagrut-tasks" + query(ref, { view: "exams" }), {}, "تعذّر تحميل مواعيد الامتحانات."),
   deleteGrade: (token: string, cohortId: string, body: { studentId: string; expectedRev: number; questionnaire: string; attemptId: string }) =>
     teacherFetchJson<{ ok: true; studentId: string; rev: number }>(token, "/api/bagrut-records/delete-grade", post({ cohortId, ...body }), "تعذّر حذف العلامة."),
   changes: (token: string, ref: BagrutScopeRef, at: { since?: string; after?: string } = {}) =>

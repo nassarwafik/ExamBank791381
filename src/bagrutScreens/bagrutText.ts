@@ -2,7 +2,7 @@
 // status is always written (never colour alone) and the same code reads the same on every screen. Subject and questionnaire names are
 // the rule set's own data (Hebrew, as the school writes them) and are shown as they are.
 import type { CertificateReason, CertificateStatus, CompiledRules, GradeStatus, Labels, ManualEstimate, RequiredGrade, RuleProblem, SubjectStanding } from "../bagrut/engine";
-import type { ActivationImpact, BagrutChange, ImportRowState } from "./bagrutApi";
+import type { ActivationImpact, BagrutChange, ImportRowState, TaskOutcome } from "./bagrutApi";
 
 export const labelOf = (labels: Labels | undefined, fallback = ""): string => (labels && (labels.ar || labels.he)) || fallback;
 export const subjectName = (c: CompiledRules, subjectId: string): string => labelOf(c.subject.get(subjectId)?.labels, subjectId);
@@ -82,12 +82,16 @@ export function requiredText(required: RequiredGrade): string {
 const CHANGE_KIND: Record<string, string> = {
   "grade.set": "علامة", "grade.delete": "حذف علامة", "grade.restore": "استعادة علامة", "grade.import": "علامة من المصنّف",
   "estimate.set": "التقدير اليدوي", "note.set": "ملاحظة الطاقم", "plan.set": "المسار والمواد",
-  "intervention.add": "تدخّل جديد", "intervention.close": "إنجاز تدخّل"
+  "intervention.add": "تدخّل جديد", "intervention.update": "تعديل مهمة", "intervention.close": "إنجاز تدخّل"
 };
 /** BGR34 — the fixed kinds of an intervention (no free text). */
 export const INTERVENTION_LABEL: Record<string, string> = {
   meeting: "لقاء مع الطالب", parents: "تواصل مع الأهل", tutoring: "دروس تقوية", counselor: "إحالة إلى المستشار/ة", plan: "خطة تعلّم"
 };
+/** BGR52 — how a task ended: a fixed list, as the server's (no free text). */
+export const OUTCOME_LABEL: Record<TaskOutcome, string> = { improved: "تحسّن", unchanged: "بلا تغيير", more: "يحتاج متابعة أخرى", notDone: "لم يتمّ" };
+/** A task's change is not put back from the log (the server refuses it): the task itself is changed again. */
+export const revertible = (kind: string): boolean => !kind.startsWith("intervention.");
 export const changeKindText = (kind: string): string => CHANGE_KIND[kind] || "تغيير";
 export function changeSourceText(source: string): string {
   if (source === "manual") return "إدخال يدوي";
@@ -108,15 +112,15 @@ export function attemptText(value: unknown): string {
   const exam = typeof value.exam === "number" ? String(value.exam) : "—";
   return typeof value.magen === "number" ? exam + " (مجين " + value.magen + ")" : exam;
 }
-/** One side (before / after) of a change, in words. Staff notes and plans are not spelled out in the feed. */
-export function changeValueText(change: Pick<BagrutChange, "kind">, value: unknown): string {
+/** One side (before / after) of a change, in words. Staff notes and plans are not spelled out in the feed. `staffName` — BGR52: names a task's responsible. */
+export function changeValueText(change: Pick<BagrutChange, "kind">, value: unknown, staffName?: (accountId: string) => string): string {
   if (change.kind.startsWith("grade.")) return attemptText(value);
   if (change.kind === "estimate.set") return value === null || value === undefined ? "بلا تقدير" : ESTIMATE_LABEL[value as ManualEstimate] || "—";
   if (change.kind === "note.set") return typeof value === "string" && value ? "«" + value + "»" : "بلا ملاحظة";
   if (change.kind.startsWith("intervention.")) {
-    const iv = value as { type?: unknown; date?: unknown; status?: unknown } | null;
+    const iv = value as { type?: unknown; date?: unknown; followUp?: unknown; priority?: unknown; status?: unknown; assignee?: unknown; createdBy?: unknown; outcome?: unknown } | null;
     if (!iv || typeof iv !== "object") return "لا شيء";
-    return (INTERVENTION_LABEL[String(iv.type)] || "—") + " " + String(iv.date || "") + (iv.status === "done" ? " (أُنجز)" : "");
+    return (INTERVENTION_LABEL[String(iv.type)] || "—") + " " + String(iv.date || "") + (iv.followUp ? "، موعدها " + String(iv.followUp) : "") + (iv.priority === "high" ? "، أولوية عالية" : "") + (staffName ? "، المسؤول: " + staffName(String(iv.assignee || iv.createdBy || "")) : "") + (iv.status === "done" ? " (أُنجز" + (OUTCOME_LABEL[iv.outcome as TaskOutcome] ? ": " + OUTCOME_LABEL[iv.outcome as TaskOutcome] : "") + ")" : "");
   }
   if (change.kind === "plan.set") {
     const plan = value as { subjects?: unknown } | null;

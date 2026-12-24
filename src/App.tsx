@@ -90,7 +90,7 @@ import "./ui/IconButton";
 import TeacherAppShell from "./shell/TeacherAppShellGate";
 import { preloadTeacherAppShell, subscribeTeacherAppShellPreload, teacherAppShellPreloadSettled, withinTeacherShellWait, TEACHER_SHELL_WAIT_MS } from "./shell/teacherAppShellPreload";
 import { parseTeacherAccess, type TeacherAccessView } from "./shell/teacherAccess";
-import { useBagrutEntry } from "./bagrutScreens/bagrutEntry";
+import { useBagrutAlerts, useBagrutEntry } from "./bagrutScreens/bagrutEntry";
 import { useVolunteerEntry } from "./volunteerScreens/volunteerEntry";
 import { TeacherAccessContext } from "./shell/teacherAccessContext";   // Tadris+ P8-B1
 import { parseTeacherTrial, type TeacherTrialView } from "./shell/TrialNotice";
@@ -855,6 +855,7 @@ function App() {
   const [messageUnreadNonce, setMessageUnreadNonce] = useState(0);
   // BGR5 — whether this teacher has a scope in «بجروتي+» (one quiet request per session; presentation only).
   const bagrutEntry = useBagrutEntry(token, sessionValidated && sessionRole === "teacher");
+  const { alerts: bagrutAlerts, refresh: refreshBagrutAlerts } = useBagrutAlerts(token, bagrutEntry);   // BGR52 — the number on «بجروتي+»
   const volunteerEntry = useVolunteerEntry(token, sessionValidated && sessionRole === "teacher");
   const teacherSessionReady = sessionValidated && !!token && sessionRole === "teacher";
   // 21E.1 slice 2 — once a teacher session is validated, warm the confirmation dialog on idle (no initial-bundle growth; a failed
@@ -5971,6 +5972,7 @@ function App() {
       trial={teacherTrial}
       school={schoolBadge}
       bagrut={bagrutEntry}
+      bagrutAlerts={bagrutAlerts}
       volunteer={volunteerEntry}
     >
       {confirmDialog}
@@ -6085,7 +6087,7 @@ function App() {
 
       {teacherView === "bagrut" && (
         <Suspense fallback={<p className="eb-muted" role="status">جارٍ التحميل...</p>}>
-          <BagrutPage token={token} onSecretsPending={reportCredentialsPending} />
+          <BagrutPage token={token} onSecretsPending={reportCredentialsPending} alerts={bagrutAlerts} onTasksChanged={refreshBagrutAlerts} />
         </Suspense>
       )}
 

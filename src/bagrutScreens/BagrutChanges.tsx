@@ -4,8 +4,10 @@ import { useConfirm } from "../ui/useConfirm";
 import { useAutoRefresh } from "../ui/useAutoRefresh";
 import type { CompiledRules } from "../bagrut/engine";
 import { SecondFactorCancelled, bagrutApi, type BagrutChange, type BagrutHomeroom, type BagrutScopeRef } from "./bagrutApi";
+import { responsibleName } from "./bagrutTasks";
 import { useSecondFactorRetry } from "./useSecondFactorRetry";
-import { changeKindText, changeSourceText, changeValueText, questionnaireName, whenText } from "./bagrutText";
+import { useTaskStaff } from "./useTaskStaff";
+import { changeKindText, changeSourceText, changeValueText, questionnaireName, revertible, whenText } from "./bagrutText";
 
 /**
  * BGR5 — «بجروتي+»: «آخر التغييرات» (design record §4.6, §19): the newest changes to the grades of the scope's students — who, when,
@@ -29,6 +31,10 @@ export default function BagrutChanges({ token, scopeRef, compiled, homerooms, ca
   const { run, prompt } = useSecondFactorRetry(token);
   const { confirm, confirmDialog } = useConfirm();
   const names = useMemo(() => new Map(homerooms.flatMap(h => h.students.map(s => [s.userId, s.displayName] as const))), [homerooms]);
+
+  // BGR52: a task's row says who is responsible, before and after; the names are asked for only when a task changed.
+  const { answer } = useTaskStaff(token, scopeRef, run, Boolean(changes?.some(c => c.kind.startsWith("intervention."))));
+  const staffName = (id: string) => (answer ? responsibleName(id, answer.me, answer.staff, scopeRef.scope) : "—");
 
   const [next, setNext] = useState<string | null>(null);
   const [older, setOlder] = useState(false);
@@ -101,10 +107,10 @@ export default function BagrutChanges({ token, scopeRef, compiled, homerooms, ca
                   <td><bdi>{c.actorName || "—"}</bdi></td>
                   <td><button type="button" className="eb-bg-student" onClick={() => onOpenStudent(c.studentId)}><bdi>{names.get(c.studentId) || "—"}</bdi></button></td>
                   <td>{changeKindText(c.kind)}{c.questionnaire && compiled ? <> «<bdi>{questionnaireName(compiled, c.questionnaire)}</bdi>»</> : null}</td>
-                  <td>{changeValueText(c, c.before)}</td>
-                  <td>{changeValueText(c, c.after)}</td>
+                  <td>{changeValueText(c, c.before, staffName)}</td>
+                  <td>{changeValueText(c, c.after, staffName)}</td>
                   <td>{changeSourceText(c.source)}{c.applied ? "" : " · لم يُطبَّق"}</td>
-                  {canRevert && <td>{c.applied && <button type="button" className="eb-button is-small" disabled={busy} onClick={() => void revert(c)} aria-label={"تراجع عن تغيير " + (names.get(c.studentId) || "") + " في " + whenText(c.at)}>تراجع</button>}</td>}
+                  {canRevert && <td>{c.applied && revertible(c.kind) && <button type="button" className="eb-button is-small" disabled={busy} onClick={() => void revert(c)} aria-label={"تراجع عن تغيير " + (names.get(c.studentId) || "") + " في " + whenText(c.at)}>تراجع</button>}</td>}
                 </tr>
               ))}
             </tbody>

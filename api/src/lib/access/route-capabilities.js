@@ -150,6 +150,8 @@ const ROUTE_CAPABILITIES = Object.freeze({
   // coordinator's: the capability says the tool is on for the account, the scope (with a recent second factor) says it is his.
   "bagrut-records.js": { GET: "bagrut.grades.view", save: "bagrut.grades.edit", "delete-grade": "bagrut.grades.delete", "*": "bagrut.grades.edit" },
   "bagrut-history.js": { GET: "bagrut.history.view", revert: "bagrut.history.revert", "*": "bagrut.history.revert" },
+  // BGR52 — the caller's own numbers, who may be given a task, and the exams ahead (read only; a task is an operation of the records).
+  "bagrut-tasks.js": { GET: "bagrut.grades.view", "*": "bagrut.grades.view" },
   // BGR4 — the Excel import: the report of a workbook, then applying it.
   "bagrut-import.js": { GET: "bagrut.import.use", preview: "bagrut.import.use", apply: "bagrut.import.use", approve: "bagrut.import.use", cancel: "bagrut.import.use", revert: "bagrut.import.use", "revert-approve": "bagrut.import.use", "revert-cancel": "bagrut.import.use", "*": "bagrut.import.use" },
   // BGR7 — the reports: reading one, and the layer coordinator's export with identity numbers (the scope and a fresh factor decide that).

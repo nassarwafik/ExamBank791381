@@ -19,7 +19,7 @@ export const MUTANTS = [
   one(3, "a follow-up before the day is accepted", LIB, "(!validDay(followUp) || followUp < date))) throw", "(!validDay(followUp)))) throw"),
   one(4, "whatever the request carries is kept (free text)", LIB, "createdAt: ctx.iso, createdBy: ctx.actor };\n    record.interventions = [...list, after];", "createdAt: ctx.iso, createdBy: ctx.actor, ...op };\n    record.interventions = [...list, after];"),
   one(5, "a record keeps any number", LIB, "if (list.length >= MAX_INTERVENTIONS) throw", "if (false) throw"),
-  one(6, "«done» removes the intervention", LIB, "record.interventions = list.map((x, i) => (i === index ? after : x));", "record.interventions = list.filter((x, i) => i !== index);"),
+  one(6, "«done» removes the intervention", LIB, "closedBy: ctx.actor, outcome };\n    record.interventions = list.map((x, i) => (i === index ? after : x));", "closedBy: ctx.actor, outcome };\n    record.interventions = list.filter((x, i) => i !== index);"),
   one(7, "«done» is recorded again", LIB, "    if (before.status === \"done\") return null;\n", ""),
   one(8, "a record whose interventions are not a list is read", LIB, " && (doc.interventions === undefined || Array.isArray(doc.interventions))", ""),
   one(9, "a report carries them", "api/src/lib/bagrut/report.js", "estimate: record.estimate ?? null, estimateDisagrees", "estimate: record.estimate ?? null, interventions: record.interventions, estimateDisagrees"),
