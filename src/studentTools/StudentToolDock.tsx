@@ -115,8 +115,9 @@ function BookDiagramTool({ book, labDiagram, formAttachToken, labDraftKey, draft
       )}
       <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل محرّر المخططات…</p>}>
         {/* B6 — a student's own draft (ownDraft) is kept like a project's (keepOnClose: written when the editor closes, at once before
-            the sign-out asks, dropped by its clean-up); the teacher's book (CE5) keeps its earlier behaviour. Remounted per name. */}
-        <DiagramEditorTool key={draftKey ?? ""} draftKey={book ? draftKey : undefined} keepOnClose={book && ownDraft} labDraftKey={book ? labDraftKey : undefined} incomingLab={labDiagram}
+            the sign-out asks, dropped by its clean-up); the teacher's book (CE5) keeps its earlier behaviour. The whole tool is remounted per
+            draft name (ToolBody's key). */}
+        <DiagramEditorTool draftKey={book ? draftKey : undefined} keepOnClose={book && ownDraft} labDraftKey={book ? labDraftKey : undefined} incomingLab={labDiagram}
           onAttachPicture={canAttach ? (picture, title) => setAttach(a => ({ picture, title, seq: (a?.seq ?? 0) + 1 })) : undefined} />
       </Suspense>
     </>

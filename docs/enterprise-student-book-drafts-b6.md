@@ -65,10 +65,10 @@ undefined), and an exam's activity host hands `""` (none) to any activity. Tests
 - **one prop**: `bookDraftOwner` travels StudentReader → LearningReaderWithTraining (student only; `?? ""`) → LearningReader →
   CourseToolDock / StudentToolDock and LearningPageRenderer → LearningActivityHost → the activity (`LearningActivityProps.bookDraftOwner`).
   B5's `networkLabDraftKey` is kept as it is.
-- **another student, same tab**: the editor and the exercise's lab are remounted per name (`key`), so the next student never inherits an
-  open editor's state. Since Review Fix 1 the whole book diagram tool (its open «أرفق بالاستمارة» panel and picture included) and the whole
-  exercise (its `afterQuestions` fold and its last check) are keyed by the draft name too. The real app does not reach this path (the
-  portal unmounts at every sign-out); it is defence in depth.
+- **another student, same tab**: the book diagram tool and the exercise are remounted per draft name (`key`), so the next student never
+  inherits their state: the open editor and lab, and since Review Fix 1 also an open «أرفق بالاستمارة» panel with its picture and an
+  exercise's `afterQuestions` fold and last check (the key moved from the editor and the lab up to the whole tool and the whole exercise,
+  §10). The real app does not reach this path (the portal unmounts at every sign-out); it is defence in depth.
 
 ## 3. Drafts from before B6
 
@@ -199,7 +199,10 @@ integrity); binding them the same way would be a further phase for the owner to 
 - **Screen state keyed by the draft name (RECOMMENDED-2).** `NetworkBuildActivity` renders its exercise with `key` = the draft name, and
   `StudentToolDock` renders `BookDiagramTool` with `key` = the diagram draft name. A same-tab owner change without a remount by the host
   therefore folds an `afterQuestions` exercise again and closes an open «أرفق بالاستمارة» panel with the previous student's picture.
-  Fail-first: the three new tests failed on `afd1c0ba` (`expected false to be true` ×2, `expected <section …> to be null`).
+  Fail-first: the three new tests failed on `afd1c0ba` (`expected false to be true` ×2, `expected <section …> to be null`). The keys
+  that B6 had put on the editor (`DiagramEditorTool`) and the exercise's lab (`NetworkLabTool`, back to `commands.reset` alone) were
+  removed: the outer keys remount them, so those mutants (M27, M30) had become equivalent; mutants RF1-K1..K3 on the outer keys are
+  killed.
 - **Digest pinned (review mutant R03).** A test pins the exact name of a synthetic exercise (computed apart from the code) and that two
   students' digests of one exercise differ; R03 (`itemName("", …)`) is killed.
 
