@@ -134,18 +134,19 @@ On the head: 15/15. New-behaviour suites (not fail-first: they use B6's APIs): `
 36 mutants, one at a time, each file restored byte-for-byte and SHA-256 verified; results in the handoff report and
 `B6-mut/results.json` (scratch evidence, not committed).
 
-### 6.3 Bundle (exact gzip bytes, level 9 as the guard; `npm run build` on the baseline and on the final head after Review Fix 2, guard passed on both)
+### 6.3 Bundle (exact gzip bytes, level 9 as the guard; `npm run build` on the baseline and on the final head after Review Fix 2, reconciled with main `8a793243`; guard passed on both)
 
 | Measure | `90e8f003` | final head | budget |
 |---|---|---|---|
-| Initial JS (5 files) | 122,010 | 122,049 (+39) | 128,000 |
+| Initial JS (5 files) | 122,010 | 122,032 (+22; main's own changes since the baseline included) | 128,000 |
 | Reader first load (8 files) | 43,361 | 43,430 (+69; 602 left) | 44,032 |
 | `NetworkBuildActivity` chunk | 3,329 | 3,420 | lazy |
 | `NetworkBuildActivity` static closure beyond the initial graph | 3,827 (2 files) | 6,387 (3 files: + `deviceData`, which a student's `StudentReader` already loads) | lazy |
-| `StudentToolDock` chunk | 34,348 | 34,477 | lazy |
-| `StudentPortal` chunk | 75,985 | 76,323 | lazy |
+| `StudentToolDock` chunk | 34,348 | 34,473 | lazy |
+| `StudentPortal` chunk | 75,985 | 76,318 | lazy |
 
-(The first handoff, `afd1c0ba`, measured 122,044 and 43,436; Review Fix 1 removed the editor's and the lab's own keys, §10.)
+(The first handoff, `afd1c0ba`, measured 122,044 and 43,436; Review Fix 1 removed the editor's and the lab's own keys, §10. Before the
+last reconciliation with main the initial graph was 122,049: the 17 B came from main's #994, not from B6.)
 
 No budget changed.
 
