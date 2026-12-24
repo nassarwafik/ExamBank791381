@@ -183,13 +183,13 @@ would be a silent loss. Taking «البقاء» away was rejected for that reaso
 
 ## 6. Bundle
 
-Measured with `scripts/check-bundle-budget.mjs`'s own closures, gzip level 9 (`O4-tools/measure.mjs`), main `84d3ea69` (the baseline after
-the reconciliation merge) vs the final head (Review Fix 1, `6425ff3d`):
+Measured with `scripts/check-bundle-budget.mjs`'s own closures, gzip level 9 (`O4-tools/measure.mjs`), on the final head — its code as of
+`428e151d` (Review Fix 1 reconciled with main `1cb9bacd`; later commits change documentation only) — against that main:
 
-| Graph | Main `84d3ea69` | Head | Budget |
+| Graph | Main `1cb9bacd` | Final head | Budget |
 |---|---|---|---|
-| Initial JS graph | 122,531 B | 122,536 B | 128,000 B (125 KB) |
-| Reader first load (beyond the initial graph) | 43,445 B | 43,440 B | 44,032 B (43 KB) — 592 B left |
+| Initial JS graph | 122,540 B | 122,525 B | 128,000 B (125 KB) |
+| Reader first load (beyond the initial graph) | 43,442 B | 43,438 B | 44,032 B (43 KB) — 594 B left |
 | `answerJournal` chunk (lazy, StudentPortal's graph) | 1,591 B | 2,583 B | — |
 
 No O4 code is in the initial graph or the Reader's first load: the journal is its own lazy chunk, the sign-out line is in the StudentPortal
