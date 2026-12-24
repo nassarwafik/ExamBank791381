@@ -156,6 +156,19 @@ kept in this browser only. When C# is listed, it adds how to keep a program: «�
 A test reads each of these labels from the rendered screen. «C#» is isolated left to right (U+2066…U+2069), so it is never drawn as «#C»;
 the Chromium run measures this.
 
+**«أمثلتي» and the trace columns are named too** (owner decision of 2026-12-24, B7-Q7). «الخروج وحذفها» removes them, so the question
+says so, in the same line and only when they hold something of the signed-in student's (`bookCSharpExtras`: a non-empty «أمثلتي» of any
+book; columns kept for at least one program). They are named in the C# editor's entry, by the labels on screen («أمثلتي» in the files
+panel, «جدول التتبّع» in the visual run's player; a test reads both from the screen):
+
+- with a program or «أمثلتي»: «محرر C#» (بما فيه «أمثلتي» وأعمدة «جدول التتبّع»), or only the one of the two that holds something;
+- columns with no program and no «أمثلتي»: they still never ask on their own. When a question is asked anyway, the C# editor gets its own
+  entry in its tool bar place, «محرر C#» (أعمدة «جدول التتبّع»), with no way to keep a program (there is none). If no other code editor holds
+  anything, that entry is one more line, before the «✓ حُلَّ» line.
+
+The way to keep a program («حفظ ملف ‎.cs») is unchanged: it keeps one program, and each program of «أمثلتي» can be opened and kept the same
+way.
+
 **Where it goes in the question.** It is the last line of `more`, after B5's lab network, B6's drawing and B6's exercises. The first
 item asked about gets its full text and every later one gets a line. B4's «✓ حُلَّ» line stays last. Without code drafts, the earlier
 questions are exactly as before (pin).
@@ -163,16 +176,20 @@ questions are exactly as before (pin).
 **Pending C# writes.** The student's own C# prefix (`eb.csharpEditor.draft.v2:<owner>:`) is flushed before the question and dropped at
 the clean-up. This applies to the signed-in student only, and never with an empty name, which would match every pending draft by prefix.
 
-## 7. Owner questions (safe defaults implemented)
+## 7. Owner questions and decisions
 
-| # | Question | Implemented (safe default) | Alternatives |
-|---|---|---|---|
-| B7-Q1 | Device-wide code drafts written before B7 | **Left in place.** Never read, moved or removed for a student; still the teacher's book drafts (§3) | Removed by the student housekeeping (could lose a teacher's work). Moved to the first student (the leak itself) |
-| B7-Q2 | The offline lab page `/lab.html` | **Unchanged.** Per device, no sign-in, never removed by a student's sign-out (§3) | Removed at any student's sign-out (the page is not the student's, and could be the teacher's). Bound to a student (the page has no session by decision §24) |
-| B7-Q3 | Does unsaved code make the sign-out ask first? | **Yes**, in one combined line, like a drawing (B4/B6) and the lab (B5). The C# program can be kept in a file; the other editors' text cannot | Removed without a question (less friction, but a silent loss) |
-| B7-Q4 | Trace-table columns: content or preference? | **Content.** Bound to the student and removed at sign-out, because they hold the learner's expressions and a fingerprint of the programs opened | Per device (a preference); a student would see the previous student's column names for the same program |
-| B7-Q5 | C# studio and completion «عرض», automata lab studio, motion | **Preferences.** Per device, unchanged | Bound per student (no learner content in them) |
-| B7-Q6 | The teacher's code drafts | **Unchanged** (device-wide, CE5/WL/RT1/V23); no student reads them since B7 | Bound to the teacher's own owner |
+The owner answered B7-Q1, B7-Q2 and B7-Q4 on **2026-12-24** in the question window, each with the recommended answer, and decided the
+sign-out's wording (B7-Q7) the same day. B7-Q3, B7-Q5 and B7-Q6 remain the proposed defaults below.
+
+| # | Question | Status | Decision / default | Alternatives |
+|---|---|---|---|---|
+| B7-Q1 | Device-wide code drafts written before B7 (C#, SQL, XML and the others) | **Owner decision 2026-12-24 (approved)** | **Left to the teacher.** Never read, moved or removed for a student; still the teacher's book drafts (§3) | Removed by the student housekeeping (could lose a teacher's work). Moved to the first student (the leak itself) |
+| B7-Q2 | The offline lab page `/lab.html` (no sign-in) | **Owner decision 2026-12-24 (approved)** | **Per device.** Unchanged, never removed by a student's sign-out (§3) | Removed at any student's sign-out (the page is not the student's, and could be the teacher's). Bound to a student (the page has no session by decision §24) |
+| B7-Q3 | Does unsaved code make the sign-out ask first? | Proposed default | **Yes**, in one combined line, like a drawing (B4/B6) and the lab (B5), consistent with the owner's B4–B6 decisions. The C# program can be kept in a file; the other editors' text cannot | Removed without a question (less friction, but a silent loss) |
+| B7-Q4 | Trace-table columns: content or preference? | **Owner decision 2026-12-24 (approved)** | **Student content.** Bound to the student and removed at sign-out, because they hold the learner's expressions and a fingerprint of the programs opened | Per device (a preference); a student would see the previous student's column names for the same program |
+| B7-Q5 | C# studio and completion «عرض», automata lab studio, motion | Proposed default | **Preferences.** Per device, unchanged | Bound per student (no learner content in them) |
+| B7-Q6 | The teacher's code drafts | Proposed default | **Unchanged** (device-wide, CE5/WL/RT1/V23); no student reads them since B7 | Bound to the teacher's own owner |
+| B7-Q7 | «الخروج وحذفها» also removes «أمثلتي» and the trace columns: does the question say so? | **Owner decision 2026-12-24** | **Yes, named explicitly** in the same line, only when they hold something of the student's (§6) | Not named (the question covered the program only) |
 
 ## 8. Evidence
 
@@ -211,14 +228,17 @@ afterwards.
 
 Exact gzip bytes at level 9, as the guard measures them.
 
-| Measure | `da0715a4` | head | budget |
-|---|---|---|---|
-| Initial JS | 122,039 | 122,034 | 128,000 |
-| Reader first load | 43,431 | 43,435 (+4; 597 left) | 44,032 |
-| `StudentToolDock` chunk | 34,474 | 34,664 | lazy |
-| `CSharpEditorTool` chunk | 22,561 | 22,708 | lazy |
-| `deviceData` chunk | 2,469 | 2,786 | lazy |
-| `StudentPortal` chunk | 76,314 | 76,700 | lazy |
+| Measure | `da0715a4` | `15b7af1f` (before review fix 1) | head (after review fix 1) | budget |
+|---|---|---|---|---|
+| Initial JS | 122,039 | 122,034 | 122,045 | 128,000 |
+| Reader first load | 43,431 | 43,435 | 43,444 (+13; 588 left) | 44,032 |
+| `StudentToolDock` chunk | 34,474 | 34,664 | 34,666 | lazy |
+| `CSharpEditorTool` chunk | 22,561 | 22,708 | 22,708 | lazy |
+| `deviceData` chunk | 2,469 | 2,786 | 2,889 | lazy |
+| `StudentPortal` chunk | 76,314 | 76,700 | 76,876 | lazy |
+
+The Reader's first load has little room left: 588 bytes. Review fix 1 added 9 bytes to it and 11 to the initial JS; the new words of the
+sign-out's question are in the lazy `StudentPortal` chunk (+176).
 
 No budget changed.
 
@@ -242,6 +262,31 @@ On the head, every viewport passed:
 
 On the baseline, every viewport failed at the first check: A sees the teacher's C# code.
 
+### 8.5 Review fix 1
+
+The independent review was CLEAN WITH RECOMMENDATIONS. Review fix 1 closes its two test gaps and applies the owner's wording decision
+(B7-Q7).
+
+- **Wording (B7-Q7).** `src/student/deviceData.b7rf1.test.ts` (4 tests). Run against the code of `15b7af1f`: 3 failed with the expected
+  text missing, for example `expected 'على هذا الجهاز ما كتبته في محرّرات ال…' to contain 'ما كتبته في محرّرات الكتاب: «محرر C#»…'`; the
+  fourth calls the new `bookCSharpExtras` (not fail-first). On the head: 4/4.
+- **Reset buttons (review LOW-1).** `src/studentTools/codeEditors.b7rf1.test.tsx`: in a student's book, «ابدأ من جديد» of «محرّر SQL»,
+  «محرّر XML», «محرّر HTML و CSS», «محرّر Regex» and «محرّر زمن التشغيل», and «مسح المسودّة» of «محرر C#», delete the student's own draft
+  only; the teacher's device-wide draft and another student's stay byte for byte (6 tests). The same file ties «أمثلتي» and «جدول التتبّع»
+  to the screen (2 tests). The six reset tests pass on `15b7af1f`: they are **pins**; the reviewer's mutant R06 is their proof.
+- **Book example columns (review LOW-2).** `src/studentTools/csharpEditor.b7rf1.test.tsx` (3 tests, pins): a student's book example starts
+  with the class teacher's columns when the device-wide store, or another student's, keeps columns for the program, and with the student's
+  own when the student's own store keeps them. The reviewer's mutant R21 is their proof.
+- **Mutation.** 38 mutants, one at a time, restored byte for byte and checked by SHA-256 after each run; `git status` clean afterwards; no
+  timeout. The reviewer's R06 and R21 are now **KILLED** (by the SQL reset test and the device-wide-store seeding test). 17 new mutants
+  (N01–N17: each reset aimed at the device-wide draft or at nothing, and the wording's conditions) and the author's 19 mutants of the
+  files touched (M18–M21, M24–M38; M32 re-anchored to the new line) were run. 37 were killed on the first run; N17 (the columns-only line
+  after the «✓ حُلَّ» line) survived, the wording test was strengthened, and N17 was killed on the re-run.
+- **Chromium** (360×740, 820×1180, 1280×800; the reviewer's harness, extended): PASS on every viewport, no page error. A's dialog names
+  «محرر C#» (بما فيه «أمثلتي» وأعمدة «جدول التتبّع»), lists the six editors in order, keeps the way to save a `.cs` file and the «✓ حُلَّ»
+  line last, and every «C#» is drawn «C» then «#» (measured: three of three). A student with only columns and a SQL text sees
+  «محرر C#» (أعمدة «جدول التتبّع»)، «محرّر SQL» with no way to save a file; «الخروج وحذفها» removes the columns.
+
 ## 9. Files
 
 | File | Change |
@@ -251,9 +296,9 @@ On the baseline, every viewport failed at the first check: A sees the teacher's 
 | `src/studentTools/CSharpEditorTool.tsx` | `keepOnClose` (pendingDrafts) and `traceStore` |
 | `src/studentTools/SqlEditorTool.tsx`, `XmlEditorTool.tsx`, `WebEditorTool.tsx`, `RegexEditorTool.tsx`, `RuntimeEditorTool.tsx` | `draftKey` (default: the device-wide name; `""` = none) |
 | `src/studentTools/useTraceSpecs.ts`, `LabTraceView.tsx` | the trace columns' store as a parameter; `""` keeps and reads nothing |
-| `src/student/deviceData.ts` | the student's names, `unsavedBookCodeEditors`, `bookCSharpDraftPrefix`; the sign-out removes the student's own |
-| `src/student/exam/sharedDevice.ts` | the question's line with the labels; the flush before it and the drop at the clean-up |
-| tests | `src/student/codeDrafts.b7.test.tsx`, `src/student/deviceData.b7.test.ts`, `src/studentTools/codeEditors.b7.test.tsx` |
+| `src/student/deviceData.ts` | the student's names, `unsavedBookCodeEditors`, `bookCSharpDraftPrefix`, `bookCSharpExtras` (review fix 1); the sign-out removes the student's own |
+| `src/student/exam/sharedDevice.ts` | the question's line with the labels, naming «أمثلتي» and the trace columns (review fix 1); the flush before it and the drop at the clean-up |
+| tests | `src/student/codeDrafts.b7.test.tsx`, `src/student/deviceData.b7.test.ts`, `src/studentTools/codeEditors.b7.test.tsx`; review fix 1: `src/student/deviceData.b7rf1.test.ts`, `src/studentTools/codeEditors.b7rf1.test.tsx`, `src/studentTools/csharpEditor.b7rf1.test.tsx` |
 | docs | this record; notes in the B6 record (§7, §9) and the B4 record (§1) |
 
 ## 10. Known limits
