@@ -5,6 +5,10 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { render, cleanup, screen, fireEvent, within } from "@testing-library/react";
 import BagrutPage from "./BagrutPage";
+import BagrutWhatIf from "./BagrutWhatIf";
+import type { BagrutRecord } from "./bagrutApi";
+import { compileRuleSet } from "../bagrut/engine";
+import { SEED_RULE_SET } from "../bagrut/seedRuleSet";
 import { fx, routeFetch, type Call, type Platform } from "./testing/bagrutServer";
 
 const printer = vi.hoisted(() => ({ ok: true, sheets: [] as { title: string }[] }));
@@ -129,6 +133,22 @@ describe("BGR29 what if — on the device only", () => {
     press(fold, /^جرّب هذه العلامات/);
     expect(within(fold).getByRole("alert").textContent).toContain("أكثر من الحدّ (12)");
     expect(within(fold).getByRole("list", { name: "الافتراضات" }).children).toHaveLength(12);
+  });
+
+  it("BGR51: the card read again while a scenario with another plan is open: what was recorded meanwhile counts in it", () => {
+    const compiled = compileRuleSet(SEED_RULE_SET);
+    const record = (schoolItemsDone: string[]) => ({ rev: 1, plan: { trackId: "main", subjects: ["math4"], schoolItemsDone }, grades: {}, estimate: null, staffNote: "" }) as BagrutRecord;
+    const view = render(<BagrutWhatIf compiled={compiled} record={record([])} studentName="x" />);
+    const fold = document.querySelector("details.eb-bg-whatif") as HTMLDetailsElement;
+    fold.open = true;
+    fireEvent(fold, new Event("toggle"));
+    fireEvent.change(within(within(fold).getByRole("group", { name: "خطة السيناريو" })).getByLabelText(/מתמטיקה/), { target: { value: "math5" } });
+    press(fold, "أقصر طريق إلى الشهادة");
+    const left = () => within(fold).getByRole("list", { name: "ما لا يحلّه امتحان" }).textContent;
+    expect(left()).toContain("تقييم مدرسي لم يُنجَز");
+    view.rerender(<BagrutWhatIf compiled={compiled} record={record(["socialInvolvement"])} studentName="x" />);
+    expect(left()).not.toContain("تقييم مدرسي لم يُنجَز");
+    expect((within(fold).getByLabelText(/מתמטיקה/) as HTMLSelectElement).value).toBe("math5");   // the scenario's plan is still its own
   });
 
   it("BGR51: the sheet is printed with the student's name; a browser that cannot print is said so", async () => {
