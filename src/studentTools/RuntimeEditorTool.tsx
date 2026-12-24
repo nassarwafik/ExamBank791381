@@ -48,8 +48,10 @@ function analyseText(text: string, choice: string | null | undefined, roleMap: R
 export type RuntimeIncoming = { source: string; seq: number };
 const BOOK_EXAMPLE = "مثال الكتاب من هذه الصفحة";
 
-export default function RuntimeEditorTool({ full = false, draft = false, incoming }: { full?: boolean; draft?: boolean; incoming?: RuntimeIncoming }) {
-  const kept = () => (draft ? readTextDraft(RUNTIME_DRAFT_KEY, RUNTIME_CODE_MAX) : null) ?? RUNTIME_FIRST;
+export default function RuntimeEditorTool({ full = false, draft = false, draftKey, incoming }: { full?: boolean; draft?: boolean; draftKey?: string; incoming?: RuntimeIncoming }) {
+  // B7 — the draft's name: the one the book's tool bar gives (a student's own; "" = none), else the device-wide one (CE5 / WL / RT1)
+  const key = draft ? (draftKey ?? RUNTIME_DRAFT_KEY) : "";
+  const kept = () => (key ? readTextDraft(key, RUNTIME_CODE_MAX) : null) ?? RUNTIME_FIRST;
   const [code, setCode] = useState<string>(() => incoming ? incoming.source : kept());
   // a book example that opens the tool can be undone: «تراجع» brings back what was there
   const [applied, setApplied] = useState<{ title: string; before: string } | null>(() => (incoming ? { title: BOOK_EXAMPLE, before: kept() } : null));
@@ -65,7 +67,7 @@ export default function RuntimeEditorTool({ full = false, draft = false, incomin
   const prepared = useMemo(() => prepare(code, entryChoice), [code, entryChoice]);
   const inputs = useMemo(() => (prepared.ok ? prepared.inputs.map(d => ({ ...d, role: roles[d.name] ?? d.role, shape: shapes[d.name] ?? d.shape })) : []), [prepared, roles, shapes]);
 
-  const save = (next: string) => { setCode(next); if (draft) writeTextDraft(RUNTIME_DRAFT_KEY, next, RUNTIME_CODE_MAX); };
+  const save = (next: string) => { setCode(next); if (key) writeTextDraft(key, next, RUNTIME_CODE_MAX); };
   const run = (text = code, choice = entryChoice, roleMap = roles, shapeMap = shapes) => {
     setRan(analyseText(text, choice, roleMap, shapeMap));
     setView("worst");
@@ -84,7 +86,7 @@ export default function RuntimeEditorTool({ full = false, draft = false, incomin
 
   return (
     <div className="stt-weblab stt-rt weblab" data-fullscreen={full ? "" : undefined}>
-      <p className="stt-hint">اكتب مقطعًا أو عملية بلغة <bdi dir="ltr">C#</bdi> (أو اختر قالبًا)، فيعدّ المحرّر العمليات الأساسية في كل سطر كما في فصل «تحليل نجاعة الألغوريثمات»، ويكتب دالّة زمن التشغيل T(n) ودرجة النجاعة.{draft ? " ما تكتبه يُحفظ على هذا الجهاز فقط." : ""}</p>
+      <p className="stt-hint">اكتب مقطعًا أو عملية بلغة <bdi dir="ltr">C#</bdi> (أو اختر قالبًا)، فيعدّ المحرّر العمليات الأساسية في كل سطر كما في فصل «تحليل نجاعة الألغوريثمات»، ويكتب دالّة زمن التشغيل T(n) ودرجة النجاعة.{key ? " ما تكتبه يُحفظ على هذا الجهاز فقط." : ""}</p>
       <TemplatePicker lists={[{ kind: "runtime", templates: RUNTIME_TEMPLATES }]} label="قوالب أمثلة"
         onPick={(_, t) => {
           setApplied({ title: t.title, before: code });
@@ -144,7 +146,7 @@ export default function RuntimeEditorTool({ full = false, draft = false, incomin
 
       <div className="stt-rt-actions">
         <button type="button" className="stt-btn is-primary" disabled={!prepared.ok} onClick={() => run()}>حلّل زمن التشغيل</button>
-        <button type="button" className="stt-btn" onClick={() => { if (draft) clearDraft(RUNTIME_DRAFT_KEY); setCode(RUNTIME_FIRST); setApplied(null); setEntryChoice(undefined); setRoles({}); setShapes({}); run(RUNTIME_FIRST, undefined, {}, {}); }}>ابدأ من جديد</button>
+        <button type="button" className="stt-btn" onClick={() => { if (key) clearDraft(key); setCode(RUNTIME_FIRST); setApplied(null); setEntryChoice(undefined); setRoles({}); setShapes({}); run(RUNTIME_FIRST, undefined, {}, {}); }}>ابدأ من جديد</button>
       </div>
 
       <div aria-live="polite" className="stt-rt-live">

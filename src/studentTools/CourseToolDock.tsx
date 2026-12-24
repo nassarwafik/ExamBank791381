@@ -4,7 +4,7 @@ import { bookCSharpRunner } from "./csharpToolRun";
 import { bookDeviceRunner, isDesktopViewport } from "./deviceCSharpLab";
 import { courseStudentTools } from "./courseTools";
 import { csharpVisualAllowedInBook, validateBookStudentTools } from "./studentToolsSpec";
-import { CSHARP_DRAFT_PREFIX } from "./csharpDrafts";
+import { bookCSharpDraftKey } from "./bookCodeDraftNames";
 import { bookColumnsKeeper } from "./bookTraceColumnsClient";
 import { readBookTraceColumns } from "./traceTableSpec";
 
@@ -26,7 +26,8 @@ import { readBookTraceColumns } from "./traceTableSpec";
  *  examples (the student endpoint delivers them; read strictly, anything malformed is none). In the TEACHER's reader (`visualRun`, set
  *  there only) the editor offers to keep them for a class instead — the server checks the teacher and decides. */
 /** B5 — `networkLabDraftKey`: the STUDENT reader's own name for the network lab's draft ("" = none); absent = the teacher's (StudentToolDock). */
-/** B6 — `bookDraftOwner`: the STUDENT reader's opaque owner for the book diagram editor's draft ("" = none); absent = the teacher's. */
+/** B6 — `bookDraftOwner`: the STUDENT reader's opaque owner for the book diagram editor's draft ("" = none); absent = the teacher's.
+ *  B7 — and for the code editors' drafts: the C# draft's name here, the others in StudentToolDock (bookCodeDraftNames.ts). */
 export default function CourseToolDock({ courseId, bookTools, runHeaders, visualRun = false, formAttachToken, bookColumns, networkLabDraftKey, bookDraftOwner }: { courseId: string; bookTools?: unknown; runHeaders?: Record<string, string>; visualRun?: boolean; formAttachToken?: string; bookColumns?: unknown; networkLabDraftKey?: string; bookDraftOwner?: string }) {
   const chosen = bookTools === undefined ? undefined : validateBookStudentTools(bookTools);
   const tools = chosen === undefined ? courseStudentTools(courseId) : chosen.ok && chosen.value.tools.length ? chosen.value : undefined;
@@ -34,7 +35,8 @@ export default function CourseToolDock({ courseId, bookTools, runHeaders, visual
   const runner = useMemo(() => (runHeaders ? (isDesktopViewport() ? bookDeviceRunner(courseId, runHeaders, { visual }) : bookCSharpRunner(runHeaders, courseId)) : undefined), [runHeaders, courseId, visual]);
   const keeper = useMemo(() => (visualRun && runHeaders ? bookColumnsKeeper(courseId, runHeaders) : undefined), [visualRun, runHeaders, courseId]);   // V27b
   const columns = useMemo(() => (bookColumns === undefined || visualRun ? undefined : readBookTraceColumns(bookColumns) ?? undefined), [bookColumns, visualRun]);   // V27c
-  // CE5: the C# editor's draft on this device, one per book
-  return tools ? <StudentToolDock studentTools={tools} csharpRunner={runner} labHandoff csharpDraftKey={CSHARP_DRAFT_PREFIX + courseId} formAttachToken={formAttachToken}
+  // CE5: the C# editor's draft on this device, one per book. B7: a student's own (by the opaque owner), none without a readable student,
+  // the device-wide name in a teacher's book
+  return tools ? <StudentToolDock studentTools={tools} csharpRunner={runner} labHandoff csharpDraftKey={bookCSharpDraftKey(courseId, bookDraftOwner)} formAttachToken={formAttachToken}
     csharpKeeper={keeper} csharpBookColumns={columns} networkLabDraftKey={networkLabDraftKey} bookDraftOwner={bookDraftOwner} /> : null;
 }

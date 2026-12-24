@@ -9,11 +9,13 @@
 // student's opaque owner) leaves with their own sign-out too; when it holds a network the sign-out asks first, as for a drawing.
 // B6 (docs/enterprise-student-book-drafts-b6.md) — so do the student's book diagram draft (the book's «محرّر المخططات») and «ابنِ الشبكة»
 // drafts; the sign-out asks first when the diagram draft holds a drawing or an exercise draft holds a network.
+// B7 (docs/enterprise-student-code-editor-drafts-b7.md) — and the student's code editors' drafts in the books (C# and «أمثلتي», SQL, XML,
+// HTML + CSS, Regex, runtime; the C# trace table's columns): the sign-out asks first, in one line naming the editors that hold some.
 import { studentIdFromToken, unsentJournalCount, clearJournalsAtSignOut } from "./answerJournal";
 import { pruneDeviceCopies } from "./strictExitMarker";
 import {
-  bookDiagramDraftKey, clearStudentDeviceData, PROJECT_DIAGRAM_DRAFT_PREFIX, PROJECT_DIAGRAMS_BUTTON, solvedMarkCount, tidyLegacyDeviceData, unsavedBookDiagram,
-  unsavedNetworkBuildCount, unsavedNetworkLab, unsavedProjectDiagramCount,
+  bookCSharpDraftPrefix, bookDiagramDraftKey, clearStudentDeviceData, PROJECT_DIAGRAM_DRAFT_PREFIX, PROJECT_DIAGRAMS_BUTTON, solvedMarkCount, tidyLegacyDeviceData, unsavedBookDiagram,
+  unsavedBookCodeEditors, unsavedNetworkBuildCount, unsavedNetworkLab, unsavedProjectDiagramCount, type BookCodeEditor,
 } from "../deviceData";
 import { dropPendingDrafts, flushPendingDrafts } from "../../studentTools/pendingDrafts";
 
@@ -40,6 +42,10 @@ export function unsavedBookDiagramOfSession(token = ""): boolean { return unsave
 export function unsavedNetworkBuildsOfSession(token = ""): boolean { return unsavedNetworkBuildCount(sessionStudentId(token)) > 0; }
 /** B6 — the signed-in student's own book diagram draft name ("" without a readable student: nothing to write or drop, ever). */
 const ownBookDiagramDraft = (token = ""): string => bookDiagramDraftKey(sessionStudentId(token));
+/** B7 — which of the book's code editors hold a draft of the signed-in student on this device (the sign-out asks first). */
+export function unsavedCodeEditorsOfSession(token = ""): BookCodeEditor[] { return unsavedBookCodeEditors(sessionStudentId(token)); }
+/** B7 — the start of the signed-in student's own C# draft names ("" without a readable student: nothing to write or drop, ever). */
+const ownBookCSharpDrafts = (token = ""): string => bookCSharpDraftPrefix(sessionStudentId(token));
 
 /**
  * At the student's own sign-out: their answer copies leave with them, with every copy no longer needed; another student's copy that
@@ -53,6 +59,9 @@ export function clearCopiesAtSignOut(token = ""): void {
   // B6 — the same for the student's own book diagram draft (only theirs; no student → nothing, never every pending draft)
   const book = ownBookDiagramDraft(token);
   if (book) dropPendingDrafts(book);
+  // B7 — and for the student's own C# drafts (only theirs; no student → nothing)
+  const code = ownBookCSharpDrafts(token);
+  if (code) dropPendingDrafts(code);
   clearJournalsAtSignOut(studentId); pruneDeviceCopies();
   // B4 — the student's other data on the device leaves with them (own data only; another learner's is never touched).
   tidyLegacyDeviceData(); clearStudentDeviceData(studentId);
@@ -95,27 +104,58 @@ export const SIGN_OUT_NETWORK_BUILD_TEXT = `على هذا الجهاز ما بن
 /** B6 — the same, as one more line of a question asked anyway. */
 export const SIGN_OUT_NETWORK_BUILD_LINE = `وسيُحذف أيضًا ما بنيته في تمارين «${NETWORK_BUILD_EXERCISES}» في الكتاب؛ وما سُجِّل من إنجازك في نقاط القوة يبقى.`;
 
+/** B7 — the book's code editors as the tool bar's menu names them (studentToolsCatalog.ts; a test ties each to the rendered label), in
+ *  the tool bar's order. In the question «C#» is isolated left to right (U+2066 … U+2069), so its «#» stays after the «C» in a right to
+ *  left line. */
+const LTR = (text: string) => "\u2066" + text + "\u2069";
+export const BOOK_CODE_EDITOR_TOOLS: Readonly<Record<BookCodeEditor, string>> = {
+  csharp: "محرر C#", sql: "محرّر SQL", xml: "محرّر XML", web: "محرّر HTML و CSS", regex: "محرّر Regex", runtime: "محرّر زمن التشغيل",
+};
+const toolName = (editor: BookCodeEditor) => "«" + BOOK_CODE_EDITOR_TOOLS[editor].replace("C#", LTR("C#")) + "»";
+/** B7 — how to keep a C# program, by the labels the student sees: the book's tool bar button, the editor's name in its menu, its
+ *  «الملفات والمسودّة» and its «حفظ ملف ‎.cs» (CSharpEditorTool.tsx; a test ties each to the rendered label). The other editors have no
+ *  file to save to: what is written there exists in this browser only. */
+export const CSHARP_FILES_PANEL = "الملفات والمسودّة", CSHARP_SAVE_FILE_BUTTON = "حفظ ملف \u200e.cs";
+const KEEP_CSHARP = `افتح «${BOOK_TOOLS_BUTTON}» في الكتاب، ثم ${toolName("csharp")}، ثم «${CSHARP_FILES_PANEL}» واضغط «${CSHARP_SAVE_FILE_BUTTON}»`;
+const editorList = (editors: readonly BookCodeEditor[]) => editors.map(toolName).join("، ");
+/** B7 — the student's code editors' drafts (on this device only), and nothing before them is asked about: one sentence naming the
+ *  editors that hold some, how to keep a C# program when C# is among them. */
+export function signOutCodeDraftsText(editors: readonly BookCodeEditor[]): string {
+  return `على هذا الجهاز ما كتبته في محرّرات الكتاب: ${editorList(editors)}، ولا يُحفظ إلا في هذا المتصفح.`
+    + (editors.includes("csharp") ? ` إن أردت الاحتفاظ ببرنامج ${LTR("C#")} ف${KEEP_CSHARP}.` : "") + " إذا خرجت الآن فسيُحذف من هذا الجهاز.";
+}
+/** B7 — the same, as one more line of a question asked anyway. */
+export function signOutCodeDraftsLine(editors: readonly BookCodeEditor[]): string {
+  return `وسيُحذف أيضًا ما كتبته في محرّرات الكتاب: ${editorList(editors)}`
+    + (editors.includes("csharp") ? `؛ إن أردت الاحتفاظ ببرنامج ${LTR("C#")} ف${KEEP_CSHARP} قبل الخروج.` : ".");
+}
+
 /** B4 — owner decision of 2026-12-23 (B4-Q3): the sign-out removes the student's «✓ حُلَّ» marks on this device, their own device
  *  included (the marks exist only there). When a question is asked anyway, it says so; it never makes a question of its own. */
 export const SIGN_OUT_MARKS_LINE = "وستُحذف أيضًا علامات «✓ حُلَّ» التي لك على هذا الجهاز.";
 
 /** The sign-out's question for the signed-in student ("" = nothing unsent of theirs: they sign out at once, as before). B4 — an open
  *  project editor first writes the change it has not written yet (0.4 s after a change), so a drawing made a moment ago is asked about;
- *  B6 — the student's own book diagram editor too. (The network lab, in the tool bar and in «ابنِ الشبكة», writes its draft at every
- *  change: nothing of it is pending.) */
+ *  B6 — the student's own book diagram editor too; B7 — and the student's own C# editor (0.4 s too). (The network lab, in the tool bar
+ *  and in «ابنِ الشبكة», and the other code editors write their drafts at every change: nothing of them is pending.) */
 export function signOutQuestionOfSession(token = ""): string {
   flushPendingDrafts(PROJECT_DIAGRAM_DRAFT_PREFIX);
   // B6 — the student's own book diagram draft too (only theirs; no student → nothing)
   const book = ownBookDiagramDraft(token);
   if (book) flushPendingDrafts(book);
+  // B7 — the student's own C# drafts too (only theirs; no student → nothing). The other code editors write at every change.
+  const code = ownBookCSharpDrafts(token);
+  if (code) flushPendingDrafts(code);
   const answers = unsentCopiesOfSession(token) > 0, drafts = unsavedDraftsOfSession(token) > 0;
   const asked = answers && drafts ? SIGN_OUT_UNSENT_AND_DIAGRAM_TEXT : answers ? SIGN_OUT_UNSENT_TEXT : drafts ? SIGN_OUT_DIAGRAM_TEXT : "";
-  // B5, B6 — the book's own work (a lab network, a book drawing, «ابنِ الشبكة» networks), in this order: the first asked about gets its
-  // own question when nothing before it is asked, every other one is one more line of the same question
+  // B5, B6, B7 — the book's own work (a lab network, a book drawing, «ابنِ الشبكة» networks, the code editors' drafts), in this order:
+  // the first asked about gets its own question when nothing before it is asked, every other one is one more line of the same question
+  const editors = unsavedCodeEditorsOfSession(token);
   const more: [boolean, string, string][] = [
     [unsavedNetworkOfSession(token), SIGN_OUT_NETWORK_TEXT, SIGN_OUT_NETWORK_LINE],
     [unsavedBookDiagramOfSession(token), SIGN_OUT_BOOK_DIAGRAM_TEXT, SIGN_OUT_BOOK_DIAGRAM_LINE],
     [unsavedNetworkBuildsOfSession(token), SIGN_OUT_NETWORK_BUILD_TEXT, SIGN_OUT_NETWORK_BUILD_LINE],
+    [editors.length > 0, signOutCodeDraftsText(editors), signOutCodeDraftsLine(editors)],
   ];
   let question = asked;
   for (const [unsaved, text, line] of more) if (unsaved) question = question ? question + " " + line : text;

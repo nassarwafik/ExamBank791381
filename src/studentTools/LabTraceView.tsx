@@ -77,7 +77,7 @@ type Extra = { dock?: HTMLElement | null; stale?: boolean; onRerun?: () => void;
 export default function LabTraceView({ trace, epoch, retrace, tableSpecs, ...extra }: { trace: DsTrace; epoch: number; retrace?: Retrace; tableSpecs?: TraceSpecs } & Extra) {
   // V22: what the user chose outlives a re-recording (a new epoch); V23: the editor around it may hold it (`tableSpecs`), shared with
   // the columns it proposes before the run
-  const own = useTraceSpecs(trace.lines);
+  const own = useTraceSpecs(trace.lines, tableSpecs ? "" : undefined);   // B7: the editor's own specs given → this page reads none
   const { specs, onSpec } = tableSpecs ?? own;
   return <Player key={epoch} first={trace} epoch={epoch} retrace={retrace} specs={specs} onSpec={onSpec} {...extra} />;
 }

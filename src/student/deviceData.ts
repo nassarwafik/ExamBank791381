@@ -10,7 +10,8 @@
 // removes all of it (StudentShell, sharedDevice.ts — after asking when a project diagram draft holds a drawing). The course-book tool
 // drafts stay per device (owner decision CE5 §6-2) and are not touched here — except, since B5, the network lab's draft in a student's
 // book, which the project editor's «من مختبر الشبكات» reads: it is the student's own (networkLabDraftKey), and, since B6, the book's
-// «محرّر المخططات» draft and the «ابنِ الشبكة» exercise drafts in a student's book (bookDiagramDraftKey, networkBuildDraftKeyOf).
+// «محرّر المخططات» draft and the «ابنِ الشبكة» exercise drafts in a student's book (bookDiagramDraftKey, networkBuildDraftKeyOf), and,
+// since B7, the code editors' drafts in a student's book (C#, SQL, XML, HTML + CSS, Regex, runtime; the C# trace table's columns).
 //
 // It is a binding and a privacy measure, not encryption (as B3): the values stay readable in the browser storage, and the server
 // decides nothing from them.
@@ -61,6 +62,20 @@ export const STUDENT_BOOK_DIAGRAM_DRAFT_PREFIX = "eb.diagramEditor.draft.v2:";
 export const NETWORK_BUILD_DRAFT_PREFIX = "eb.networkBuild.v2:";
 /** An exercise's device-wide draft (labConfig.ts `networkBuildDraftKey`): the teacher's book; before B6 also the students'. */
 export const LEGACY_NETWORK_BUILD_DRAFT_PREFIX = "eb.networkBuild.v1.";
+// B7 (docs/enterprise-student-code-editor-drafts-b7.md) — in a STUDENT's book the code editors keep their drafts under the student's
+// opaque owner: «محرر C#» one per book (the course id in clear, as the visited marks' name: a course of the catalog, nothing of the
+// student's) with its «أمثلتي» (the same name + ":examples"), the other editors one per student, as the book had one per device, and the
+// C# visual run's trace-table columns (a device preference name, devicePrefs.ts). The tool bar writes the same names from the owner it
+// is given (bookCodeDraftNames.ts, no import; a test pins each pair equal). The device-wide names stay the TEACHER's book (CE5, WL, RT1,
+// V23, unchanged) and, before B7, every learner's of the device: their owner cannot be known, so a student's pages never read, move or
+// remove them; the offline lab page's «eb.csharpEditor.draft.v1:offline-lab» (no sign-in there) is not a book's and is left too.
+export const STUDENT_CSHARP_DRAFT_PREFIX = "eb.csharpEditor.draft.v2:";
+export type BookCodeEditor = "csharp" | "sql" | "xml" | "web" | "regex" | "runtime";
+export const STUDENT_CODE_DRAFT_PREFIXES: Readonly<Record<Exclude<BookCodeEditor, "csharp">, string>> = {
+  sql: "eb.sqlEditor.draft.v2:", xml: "eb.xmlEditor.draft.v2:", web: "eb.webEditor.draft.v2:", regex: "eb.regexEditor.draft.v2:", runtime: "eb.runtimeEditor.draft.v2:",
+};
+/** The full storage name of a student's trace-table columns: devicePrefs.ts's prefix, then bookCodeDraftNames.ts's store and the owner. */
+export const STUDENT_TRACE_STORE_KEY_PREFIX = "examBankViewPref:labTraceTables.v2:";
 /** An opaque owner as deviceDataOwner writes it; anything else (an id, a blank) names no draft. */
 export const isDeviceDataOwner = (owner: unknown): owner is string => typeof owner === "string" && /^[0-9a-f]{32}$/.test(owner);
 
@@ -84,6 +99,12 @@ export function bookDiagramDraftKey(studentId: string): string {
  *  exercise is in the name. */
 export const networkBuildDraftKeyOf = (owner: string, blockId: string): string =>
   isDeviceDataOwner(owner) && blockId ? NETWORK_BUILD_DRAFT_PREFIX + owner + ":" + itemName(owner, "network-build", [blockId]) : "";
+/** B7 — the start of every C# draft name of ONE student (each book's draft and «أمثلتي»): "" without an id, or a blank one. Only this
+ *  student's own names start with it (the owner ends with ":"), never another's or a device-wide one. */
+export function bookCSharpDraftPrefix(studentId: string): string {
+  const owner = deviceDataOwner(studentId);
+  return owner ? STUDENT_CSHARP_DRAFT_PREFIX + owner + ":" : "";
+}
 /** The visited marks of ONE learner (opaque owner) in one course ("" without either); the course in clear (deviceDataNames.ts). */
 export const visitedKey = (owner: string, courseId: string): string => (owner && courseId ? VISITED_PREFIX + owner + ":" + courseId : "");
 /** The reader position of ONE learner (opaque owner). */
@@ -144,6 +165,33 @@ export function unsavedNetworkBuildCount(studentId: string): number {
   try { return keysWith(s, NETWORK_BUILD_DRAFT_PREFIX + owner + ":").filter(k => holdsNetwork(s.getItem(k))).length; } catch { return 0; }
 }
 
+const nonEmpty = (v: unknown): boolean => typeof v === "string" && v.length > 0;
+/** Whether a stored code draft holds something of the learner's (unreadable → nothing): a text, a page, a regex's work, a C# program
+ *  or a non-empty «أمثلتي». */
+function holdsCode(editor: BookCodeEditor, raw: string | null, examples = false): boolean {
+  try {
+    const d = JSON.parse(raw || "null") as unknown;
+    if (editor === "csharp") return examples ? Array.isArray(d) && d.length > 0 : isRecord(d) && d.v === 1 && nonEmpty(d.source);
+    if (editor === "web") return isRecord(d) && (nonEmpty(d.html) || nonEmpty(d.css));
+    if (editor === "regex") return isRecord(d) && (nonEmpty(d.pattern) || nonEmpty(d.accept) || nonEmpty(d.reject));
+    return nonEmpty(d);
+  } catch { return false; }
+}
+/** B7 — which of the book's code editors hold a draft of THIS student on the device (the sign-out asks first), in the tool bar's order:
+ *  C# (any book's draft or «أمثلتي»), SQL, XML, HTML + CSS, Regex, runtime. Another student's and the device-wide drafts never count. */
+export function unsavedBookCodeEditors(studentId: string): BookCodeEditor[] {
+  const owner = deviceDataOwner(studentId), s = store();
+  if (!owner || !s) return [];
+  try {
+    const out: BookCodeEditor[] = [];
+    if (keysWith(s, STUDENT_CSHARP_DRAFT_PREFIX + owner + ":").some(k => holdsCode("csharp", s.getItem(k), k.endsWith(":examples")))) out.push("csharp");
+    for (const [editor, prefix] of Object.entries(STUDENT_CODE_DRAFT_PREFIXES) as [Exclude<BookCodeEditor, "csharp">, string][]) {
+      if (holdsCode(editor, s.getItem(prefix + owner))) out.push(editor);
+    }
+    return out;
+  } catch { return []; }
+}
+
 /** How many «✓ حُلَّ» marks of this student are on the device (the sign-out's question says they go too; owner decision B4-Q3). */
 export function solvedMarkCount(studentId: string): number {
   const owner = deviceDataOwner(studentId), s = store();
@@ -153,21 +201,24 @@ export function solvedMarkCount(studentId: string): number {
 
 /**
  * At the student's own sign-out: their project diagram drafts, «✓ حُلَّ» marks, visited marks and reader position leave the device
- * with them (with any copy of them still under a name from before B4), (B5) their network-lab draft, and (B6) their book diagram draft
- * and «ابنِ الشبكة» drafts. Another learner's data is never touched, nor the device-wide drafts of the books (their owner cannot be
- * known; B5 §3, B6).
+ * with them (with any copy of them still under a name from before B4), (B5) their network-lab draft, (B6) their book diagram draft
+ * and «ابنِ الشبكة» drafts, and (B7) their code editors' drafts (every book's C# draft and «أمثلتي», SQL, XML, HTML + CSS, Regex, runtime)
+ * and C# trace-table columns. Another learner's data is never touched, nor the device-wide drafts of the books (their owner cannot be
+ * known; B5 §3, B6, B7).
  */
 export function clearStudentDeviceData(studentId: string): void {
   const owner = deviceDataOwner(studentId), s = store();
   if (!owner || !s) return;
   try {
-    const own = [PROJECT_DIAGRAM_DRAFT_PREFIX, SOLVED_MARK_PREFIX, VISITED_PREFIX, NETWORK_BUILD_DRAFT_PREFIX].flatMap(p => keysWith(s, p + owner + ":"))
+    const own = [PROJECT_DIAGRAM_DRAFT_PREFIX, SOLVED_MARK_PREFIX, VISITED_PREFIX, NETWORK_BUILD_DRAFT_PREFIX, STUDENT_CSHARP_DRAFT_PREFIX].flatMap(p => keysWith(s, p + owner + ":"))
       .concat(keysWith(s, LEGACY_VISITED_PREFIX + "student:" + studentId + ":"));
     for (const k of own) s.removeItem(k);
     s.removeItem(readerPositionKey(owner));
     s.removeItem(LEGACY_READER_POSITION_PREFIX + studentId);
     s.removeItem(NETWORK_LAB_DRAFT_PREFIX + owner);                            // B5 — the student's own network-lab draft
     s.removeItem(STUDENT_BOOK_DIAGRAM_DRAFT_PREFIX + owner);                   // B6 — the student's own book diagram draft
+    for (const prefix of Object.values(STUDENT_CODE_DRAFT_PREFIXES)) s.removeItem(prefix + owner);   // B7 — the code editors' own drafts
+    s.removeItem(STUDENT_TRACE_STORE_KEY_PREFIX + owner);                      // B7 — the student's own trace-table columns
   } catch { /* storage blocked: nothing more to do */ }
 }
 
@@ -190,7 +241,7 @@ const MAX_VISITED = 2000;   // visitedPages.ts keeps at most this many ids per c
  * were one per question for every learner of the device: they cannot be given back to their learner, so they are removed (a mark is
  * a convenience only, never a score — decision D3 of «حلّ وافحص»). The book's own diagram draft (CE5) is left as it is, and so are the
  * network lab's device-wide draft (B5: it may be a teacher's, or any learner's before B5; no student's page reads it) and the
- * «ابنِ الشبكة» device-wide drafts (B6: the same reasons).
+ * «ابنِ الشبكة» device-wide drafts (B6: the same reasons), the code editors' device-wide drafts and trace-table columns (B7: the same).
  */
 export function tidyLegacyDeviceData(): void {
   const s = store();

@@ -36,19 +36,21 @@ h1 {
 }`,
 };
 
-export default function WebEditorTool({ full = false, draft = false }: { full?: boolean; draft?: boolean }) {
+export default function WebEditorTool({ full = false, draft = false, draftKey }: { full?: boolean; draft?: boolean; draftKey?: string }) {
+  // B7 — the draft's name: the one the book's tool bar gives (a student's own; "" = none), else the device-wide one (CE5 / WL / RT1)
+  const key = draft ? (draftKey ?? WEB_DRAFT_KEY) : "";
   const [round, setRound] = useState(0);
-  const [start, setStart] = useState<{ files: WebFiles; file: "html" | "css" }>(() => ({ files: (draft ? readFilesDraft(WEB_DRAFT_KEY, WEB_MAX) : null) ?? FIRST, file: "html" }));
+  const [start, setStart] = useState<{ files: WebFiles; file: "html" | "css" }>(() => ({ files: (key ? readFilesDraft(key, WEB_MAX) : null) ?? FIRST, file: "html" }));
   const current = useRef(start.files);
   const [applied, setApplied] = useState<{ title: string; before: WebFiles } | null>(null);
   const config = useMemo<WebConfig>(() => ({ mode: "example", hints: [], goals: [], fragment: false, height: 300, ...start.files }), [start]);
   const box = useRef<HTMLDivElement>(null);
   const [reveal, setReveal] = useState(0);
   useEffect(() => { if (reveal) box.current?.querySelector(".weblab-preview")?.scrollIntoView?.({ block: "start" }); }, [reveal]);
-  const load = (files: WebFiles, file: "html" | "css") => { current.current = files; setStart({ files, file }); setRound(r => r + 1); if (draft) writeFilesDraft(WEB_DRAFT_KEY, files, WEB_MAX); };
+  const load = (files: WebFiles, file: "html" | "css") => { current.current = files; setStart({ files, file }); setRound(r => r + 1); if (key) writeFilesDraft(key, files, WEB_MAX); };
   return (
     <div className="stt-weblab" ref={box}>
-      <p className="stt-hint">اكتب صفحة HTML وتنسيقها في style.css وشاهدها فورًا. اختر صفحة جاهزة بلا تنسيق للتمرين، أو قالب تنسيق يُطبَّق على صفحتك مباشرة. المعاينة لا تشغّل JavaScript ولا ترسل نماذج.{draft ? " ما تكتبه يُحفظ على هذا الجهاز فقط." : ""}</p>
+      <p className="stt-hint">اكتب صفحة HTML وتنسيقها في style.css وشاهدها فورًا. اختر صفحة جاهزة بلا تنسيق للتمرين، أو قالب تنسيق يُطبَّق على صفحتك مباشرة. المعاينة لا تشغّل JavaScript ولا ترسل نماذج.{key ? " ما تكتبه يُحفظ على هذا الجهاز فقط." : ""}</p>
       <TemplatePicker
         lists={[
           { kind: "css", heading: "يُغيَّر style.css فقط، وتبقى صفحتك كما هي:", templates: CSS_THEMES },
@@ -62,8 +64,8 @@ export default function WebEditorTool({ full = false, draft = false }: { full?: 
         }}
         applied={applied?.title ?? null} onUndo={() => { if (applied) { load(applied.before, start.file); setApplied(null); } }} />
       <WebEditorPanel key={round} config={config} startFile={start.file} title="محرّر HTML و CSS" fullscreen={full} onEvent={() => {}}
-        onText={files => { current.current = files; if (draft) writeFilesDraft(WEB_DRAFT_KEY, files, WEB_MAX); }} />
-      <button type="button" className="stt-btn stt-weblab-reset" onClick={() => { if (draft) clearDraft(WEB_DRAFT_KEY); current.current = FIRST; setStart({ files: FIRST, file: "html" }); setApplied(null); setRound(r => r + 1); }}>ابدأ من جديد</button>
+        onText={files => { current.current = files; if (key) writeFilesDraft(key, files, WEB_MAX); }} />
+      <button type="button" className="stt-btn stt-weblab-reset" onClick={() => { if (key) clearDraft(key); current.current = FIRST; setStart({ files: FIRST, file: "html" }); setApplied(null); setRound(r => r + 1); }}>ابدأ من جديد</button>
     </div>
   );
 }
