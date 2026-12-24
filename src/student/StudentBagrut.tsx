@@ -1,10 +1,15 @@
+import type { ReactNode } from "react";
 import SectionHeader from "../ui/SectionHeader";
 import StatusBadge from "../ui/StatusBadge";
 import { IconCheck, IconChevronBack, IconGraduation, IconInfo, IconWarning } from "../icons";
+import { downloadFile } from "../studentTools/csharpDrafts";
+import { useSchoolDay } from "../bagrutScreens/useSchoolDay";
+import { inDays } from "../bagrutScreens/examDays";
+import StudentBagrutWhatIf from "./StudentBagrutWhatIf";
 import "./student-bagrut.css";
 import {
-  attemptText, bagrutPlan, certificateWords, componentText, coveredText, dateText, examAskText, nameOf, reasonText, standingCounts, standingWords,
-  subjectLine, weightText, type PlanStep, type PlanTone, type SbComponent, type SbCount, type SbQuestionnaire, type StudentBagrutCard
+  attemptText, bagrutPlan, calendarFile, certificateWords, changeText, componentText, coveredText, dateText, examAskText, examsAhead, nameOf, papersOf,
+  reasonText, retakesOf, standingCounts, standingWords, subjectLine, weightText, type PlanStep, type PlanTone, type SbComponent, type SbCount, type SbQuestionnaire, type SbSitting, type StudentBagrutCard
 } from "./studentBagrutView";
 
 /**
@@ -20,21 +25,22 @@ import {
  * BGR19 (owner decision 2026-12-09, design record §33) — the card is the highlighted portal view «بجروتي+» (after «التقدم»), and the
  * page reads as a report: the certificate at a glance, «خطتي للبجروت الكامل» (what is left, the most urgent first, in the server's
  * numbers), a summary of every subject, then the details. The plan is wording only (studentBagrutView.ts → bagrutPlan).
+ *
+ * BGR50 (owner decision 2026-12-23, design record §63) — a quick look at the top, the days left to each exam with a calendar file, the
+ * development of the grades, and the student's own «ماذا لو؟» (StudentBagrutWhatIf.tsx).
  */
-/** The first exam still ahead, or null. */
-const nextExam = (card: StudentBagrutCard) => (card.exams.length ? card.exams[0] : null);
-
 /** The entry in the student's «التقدم» view: the status in words and the way into the page. Nothing without a card. */
 export function StudentBagrutEntry({ card, onOpen }: { card: StudentBagrutCard | null; onOpen: () => void }) {
+  const today = useSchoolDay();
   if (!card) return null;
-  const words = certificateWords(card.certificate.status), next = nextExam(card);
+  const words = certificateWords(card.certificate.status), next = examsAhead(card, today)[0];
   return (
     <section className="eb-sp-panel eb-sbg-entry" aria-labelledby="eb-sbg-entry-title">
       <SectionHeader level={2} id="eb-sbg-entry-title" title="بطاقتي في البجروت" description="علاماتك في امتحانات البجروت، ما ينقصك للشهادة، ومواعيد امتحاناتك القادمة."
         actions={<button type="button" className="eb-button is-primary is-small" onClick={onOpen}>افتح بطاقتي</button>} />
       <p className="eb-sbg-entry-line">
         <span>حالة الشهادة:</span> <StatusBadge tone={words.tone}>{words.label}</StatusBadge>
-        {next && <span className="eb-sbg-entry-next">امتحانك القادم: <bdi>{dateText(next.date)}</bdi> — <bdi>{nameOf(next.labels)}</bdi></span>}
+        {next && <span className="eb-sbg-entry-next">امتحانك القادم: <bdi>{dateText(next.date)}</bdi> — <bdi>{nameOf(next.labels)}</bdi> ({inDays(next.days)})</span>}
       </p>
     </section>
   );
@@ -111,14 +117,48 @@ function Step({ step }: { step: PlanStep }) {
   );
 }
 
+/** A link inside the page: it scrolls, and never touches the address (the portal's address names the view). */
+function Jump({ to, children }: { to: string; children: ReactNode }) {
+  return <a href={"#" + to} onClick={e => { e.preventDefault(); const el = document.getElementById(to); if (el instanceof HTMLDetailsElement) el.open = true; el?.scrollIntoView?.({ block: "start" }); }}>{children}</a>;
+}
+
+/** «تطوّر علاماتي»: what was sat more than once, then every sitting, oldest first. Nothing without an exam grade. */
+function Development({ timeline }: { timeline: SbSitting[] }) {
+  const retakes = retakesOf(timeline);
+  return (
+    <section id="eb-sbg-development" className="eb-sbg-panel" aria-labelledby="eb-sbg-development-title">
+      <h2 id="eb-sbg-development-title" className="eb-sbg-h2">تطوّر علاماتي</h2>
+      {retakes.length > 0 && (
+        <ul className="eb-sbg-retakes" aria-label="امتحانات أعدتها">
+          {retakes.map(r => (
+            <li key={r.key}><bdi>{nameOf(r.labels)}</bdi>: <strong>{r.steps.map(s => s.exam).join("، ثم ")}</strong>
+              {r.change !== null && <span className={"eb-sbg-change" + (r.change > 0 ? " is-up" : "")}>{changeText(r.change)}</span>}</li>
+          ))}
+        </ul>
+      )}
+      <ol className="eb-sbg-timeline" aria-label="علاماتي بحسب المواعيد">
+        {timeline.map((t, i) => (
+          <li key={i}>
+            <p className="eb-sbg-timeline-when"><strong>{t.session || "بلا موعد مسجَّل"}</strong>{t.date && <span className="eb-sbg-muted"> · <bdi>{dateText(t.date)}</bdi></span>}</p>
+            <ul>{t.grades.map((g, j) => <li key={j}><bdi>{nameOf(g.labels)}</bdi>: <strong>{attemptText({ status: g.status, exam: g.exam, magen: g.magen, session: "", counted: g.counted })}</strong></li>)}</ul>
+          </li>
+        ))}
+      </ol>
+      {timeline.some(t => !t.date) && <p className="eb-sbg-muted">المواعيد التي لم تسجّل المدرسة تاريخها تأتي في الآخر.</p>}
+    </section>
+  );
+}
+
 /**
  * The page. Standalone (`onBack`) it is a full view with «العودة إلى لوحتي»; `embedded` it is the portal's «بجروتي+» view (the
  * portal's own view bar is the way back).
  */
-export default function StudentBagrutPage({ card, stale, onBack, embedded = false }: { card: StudentBagrutCard; stale: boolean; onBack?: () => void; embedded?: boolean }) {
+export default function StudentBagrutPage({ card, stale, token, onBack, embedded = false }: { card: StudentBagrutCard; stale: boolean; token: string; onBack?: () => void; embedded?: boolean }) {
   const words = certificateWords(card.certificate.status);
   const { units, fiveUnitSubjects } = card.certificate;
   const plan = bagrutPlan(card), counts = standingCounts(card);
+  const today = useSchoolDay(), exams = examsAhead(card, today), next = exams[0];
+  const papers = papersOf(card), timeline = Array.isArray(card.timeline) ? card.timeline : [];
   const Title = embedded ? "h2" : "h1";
   const content = (
     <>
@@ -141,6 +181,18 @@ export default function StudentBagrutPage({ card, stale, onBack, embedded = fals
         </div>
       </header>
       {stale && <p className="platform-notice" role="status">تعذّر تحديث البطاقة الآن. المعروض آخر ما قُرئ في هذه الجلسة.</p>}
+
+      <section className="eb-sbg-panel eb-sbg-glance" aria-labelledby="eb-sbg-glance-title">
+        <h2 id="eb-sbg-glance-title" className="eb-sbg-h2">نظرة سريعة</h2>
+        <ul className="eb-sbg-tiles">
+          <li><span>مواد نجحت فيها</span><strong>{counts.passed} من {card.subjects.length}</strong></li>
+          <li><span>استمارات لها علامة</span><strong>{papers.filter(p => p.paper.state === "counted").length} من {papers.length}</strong></li>
+          <li className={next && next.days <= 7 ? "is-soon" : undefined}><span>امتحانك القادم</span><strong>{next ? inDays(next.days) : "لا موعد مسجَّل"}</strong>{next && <span className="eb-sbg-muted"><bdi>{nameOf(next.labels)}</bdi></span>}</li>
+        </ul>
+        <nav className="eb-sbg-jumps" aria-label="أقسام البطاقة">
+          <Jump to="eb-sbg-plan">خطتي</Jump><Jump to="eb-sbg-exams">امتحاناتي</Jump>{timeline.length > 0 && <Jump to="eb-sbg-development">تطوّر علاماتي</Jump>}<Jump to="eb-sbg-whatif">ماذا لو؟</Jump><Jump to="eb-sbg-subjects">موادي</Jump>
+        </nav>
+      </section>
 
       <section className={"eb-sbg-panel eb-sbg-cert is-" + words.tone} aria-labelledby="eb-sbg-cert-title">
         <h2 id="eb-sbg-cert-title" className="eb-sbg-h2">حالة الشهادة</h2>
@@ -165,7 +217,7 @@ export default function StudentBagrutPage({ card, stale, onBack, embedded = fals
         )}
       </section>
 
-      <section className="eb-sbg-panel eb-sbg-plan" aria-labelledby="eb-sbg-plan-title">
+      <section id="eb-sbg-plan" className="eb-sbg-panel eb-sbg-plan" aria-labelledby="eb-sbg-plan-title">
         <h2 id="eb-sbg-plan-title" className="eb-sbg-h2">خطتي للبجروت الكامل</h2>
         <div className={"eb-sbg-verdict is-" + plan.tone}>
           <p className="eb-sbg-verdict-title">{plan.title}</p>
@@ -197,10 +249,10 @@ export default function StudentBagrutPage({ card, stale, onBack, embedded = fals
                   return (
                     <tr key={s.subjectId} className={"is-" + standing.tone}>
                       <th scope="row"><a href={"#eb-sbg-subject-" + s.subjectId} onClick={e => { e.preventDefault(); document.getElementById("eb-sbg-subject-" + s.subjectId)?.scrollIntoView?.({ block: "start" }); }}><bdi>{nameOf(s.labels)}</bdi></a></th>
-                      <td>{s.units !== null ? s.units : "—"}</td>
-                      <td className="is-cover"><span className="eb-sbg-cover-cell"><span className="eb-sbg-cover" aria-hidden="true"><span style={{ inlineSize: coveredText(s.coveredWeightPermille) }} /></span>{coveredText(s.coveredWeightPermille)}</span></td>
-                      <td className="eb-sbg-table-final">{s.final !== null ? s.final : "—"}</td>
-                      <td><StatusBadge tone={standing.tone}>{standing.label}</StatusBadge></td>
+                      <td data-label="الوحدات">{s.units !== null ? s.units : "—"}</td>
+                      <td className="is-cover" data-label="ما أُنجز من وزنها"><span className="eb-sbg-cover-cell"><span className="eb-sbg-cover" aria-hidden="true"><span style={{ inlineSize: coveredText(s.coveredWeightPermille) }} /></span>{coveredText(s.coveredWeightPermille)}</span></td>
+                      <td className="eb-sbg-table-final" data-label="العلامة النهائية">{s.final !== null ? s.final : "—"}</td>
+                      <td data-label="الموقف"><StatusBadge tone={standing.tone}>{standing.label}</StatusBadge></td>
                     </tr>
                   );
                 })}
@@ -210,15 +262,15 @@ export default function StudentBagrutPage({ card, stale, onBack, embedded = fals
         </section>
       )}
 
-      <section className="eb-sbg-panel" aria-labelledby="eb-sbg-exams-title">
+      <section id="eb-sbg-exams" className="eb-sbg-panel" aria-labelledby="eb-sbg-exams-title">
         <h2 id="eb-sbg-exams-title" className="eb-sbg-h2">امتحاناتي القادمة</h2>
-        {card.exams.length === 0
+        {exams.length === 0
           ? <p className="eb-sbg-muted">لا موعد امتحان قادم مسجَّل لمكوّن ينقصك.</p>
           : (
             <ul className="eb-sbg-exams">
-              {card.exams.map((e, i) => (
+              {exams.map((e, i) => (
                 <li key={i} className="eb-sbg-exam">
-                  <span className="eb-sbg-exam-date"><bdi>{dateText(e.date)}</bdi>{e.session && <span className="eb-sbg-muted"> · {e.session}</span>}</span>
+                  <span className="eb-sbg-exam-date"><bdi>{dateText(e.date)}</bdi>{e.session && <span className="eb-sbg-muted"> · {e.session}</span>}<span className={"eb-sbg-countdown" + (e.days <= 7 ? " is-soon" : "")}>{inDays(e.days)}</span></span>
                   <span className="eb-sbg-exam-name"><bdi>{nameOf(e.labels)}</bdi>{e.codes.length > 0 && <span className="eb-sbg-code"><bdi>{e.codes.join(" · ")}</bdi></span>}</span>
                   <ul className="eb-sbg-exam-asks">
                     {e.subjects.map(s => <li key={s.subjectId}><bdi>{nameOf(s.labels)}</bdi>: {examAskText(s.required)}{e.magen !== null && s.required.kind === "required" ? " في الامتحان (مجينك " + e.magen + ")" : ""}</li>)}
@@ -227,9 +279,19 @@ export default function StudentBagrutPage({ card, stale, onBack, embedded = fals
               ))}
             </ul>
           )}
+        {exams.length > 0 && (
+          <p className="eb-sbg-calendar">
+            <button type="button" className="eb-button is-small" onClick={() => downloadFile(new Blob([calendarFile(exams, Date.now())], { type: "text/calendar;charset=utf-8" }), "bagrut-exams.ics")}>أضف المواعيد إلى تقويمي</button>
+            <span className="eb-sbg-muted">ملف تفتحه بتطبيق التقويم في هاتفك أو حاسوبك. إن غيّرت المدرسة موعدًا فنزّله من جديد.</span>
+          </p>
+        )}
       </section>
 
-      <section className="eb-sbg-panel" aria-labelledby="eb-sbg-subjects-title">
+      {timeline.length > 0 && <Development timeline={timeline} />}
+
+      <StudentBagrutWhatIf key={token} card={card} token={token} />
+
+      <section id="eb-sbg-subjects" className="eb-sbg-panel" aria-labelledby="eb-sbg-subjects-title">
         <h2 id="eb-sbg-subjects-title" className="eb-sbg-h2">موادي بالتفصيل</h2>
         {card.subjects.length === 0 && <p className="eb-sbg-muted">لم تُحدَّد موادك بعد. راجع مربّي صفك.</p>}
         {card.subjects.map(s => {

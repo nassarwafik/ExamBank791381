@@ -240,16 +240,16 @@ describe("BGR6 — R9: what never reaches a student", () => {
     expect([r.status, JSON.stringify(r.jsonBody).includes("LEAK")]).toEqual([200, false]);
     expect([...keysOf(r.jsonBody)].sort()).toEqual([
       "ar", "attempts", "card", "certificate", "className", "codes", "cohort", "components", "counted", "coveredWeightPermille", "date", "done", "earned", "exam", "exams",
-      "final", "fiveUnitSubjects", "flags", "grade", "gradeMilli", "graduationYear", "he", "item", "itemId", "key", "kind", "label", "labels", "magen", "min", "missingReason", "ok", "others",
+      "final", "fiveUnitSubjects", "flags", "grade", "gradeMilli", "grades", "graduationYear", "he", "item", "itemId", "key", "kind", "label", "labels", "magen", "min", "missingReason", "ok", "others",
       "passMark", "passed", "pendingMagen", "questionnaire", "reachable", "reasons", "remaining", "required", "schoolItems", "session", "slot", "standing", "state", "status",
-      "subject", "subjectId", "subjects", "track", "trackId", "units", "weightPermille"
+      "subject", "subjectId", "subjects", "timeline", "track", "trackId", "units", "weightPermille"
     ]);
-    expect(Object.keys(r.jsonBody.card).sort()).toEqual(["certificate", "className", "cohort", "exams", "others", "passMark", "schoolItems", "subjects", "track"]);
+    expect(Object.keys(r.jsonBody.card).sort()).toEqual(["certificate", "className", "cohort", "exams", "others", "passMark", "schoolItems", "subjects", "timeline", "track"]);
     expect(Object.keys(r.jsonBody.card.certificate).sort()).toEqual(["fiveUnitSubjects", "reasons", "status", "units"]);
     expect(Object.keys(r.jsonBody.card.subjects[0].components[0].attempts[0]).sort()).toEqual(["counted", "exam", "magen", "session", "status"]);
     // The projection is written field by field: it never spreads a stored object.
     const projection = readFileSync(join(SRC, "lib/bagrut/student-card.js"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/[^\n]*$/gm, "");
-    expect(projection.match(/\.\.\.[A-Za-z_.]+/g).sort()).toEqual(["...certificate.subjects", "...read.flags"]);
+    expect(projection.match(/\.\.\.[A-Za-z_.]+/g).sort()).toEqual(["...certificate.subjects", "...groups", "...read.flags"]);
     expect(/estimate|staffNote|enteredBy|history|identityNumber|displayName/.test(projection)).toBe(false);
   });
 });

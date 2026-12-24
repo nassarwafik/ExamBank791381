@@ -19,3 +19,4 @@ __exportStar(require("./rules"), exports);
 __exportStar(require("./grades"), exports);
 __exportStar(require("./required"), exports);
 __exportStar(require("./certificate"), exports);
+__exportStar(require("./assumed"), exports);

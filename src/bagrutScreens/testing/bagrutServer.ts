@@ -31,8 +31,10 @@ const ROUTES: Record<string, Handler> = {
   // BGR7 — the reports of a layer and of a class, and the coordinator's export.
   "bagrut-reports": (nodeRequire("../../../api/src/functions/bagrut-reports.js") as Route).handler,
   "owner-bagrut": (nodeRequire("../../../api/src/functions/owner-bagrut.js") as Route).handler,
-  // BGR6 — the student's own card: the one route of the module a STUDENT session reaches.
-  "student-bagrut": (nodeRequire("../../../api/src/functions/student-bagrut.js") as Route).handler
+  // BGR6 — the student's own card: what a STUDENT session reaches of the module.
+  "student-bagrut": (nodeRequire("../../../api/src/functions/student-bagrut.js") as Route).handler,
+  // BGR50 — the student's «ماذا لو؟»: computes on the student's own record, writes nothing.
+  "student-bagrut-what-if": (nodeRequire("../../../api/src/functions/student-bagrut-what-if.js") as Route).handler
 };
 const { createStudentToken } = nodeRequire("../../../api/src/lib/student-auth.js") as { createStudentToken: (student: Json) => string };
 /** A student session's token, as the sign-in gives it (the fixture's students: s101, s102 in cA; s201 in cB). */

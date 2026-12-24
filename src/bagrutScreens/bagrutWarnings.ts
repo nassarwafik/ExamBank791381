@@ -7,6 +7,7 @@ import type { BagrutHomeroom, BagrutIntervention, BagrutSession, BagrutStudent }
 import { interventionsOf } from "./bagrutInterventions";
 import { questionnaireCode, questionnaireName, subjectName } from "./bagrutText";
 import { dashboardRows, levelFamilies, liveAttempts, questionnairesOf, type DashboardRow } from "./bagrutView";
+import { daysBetween } from "./examDays";
 
 /** From this required grade on (the rule set's own «at risk» threshold replaces it). */
 export const HIGH_REQUIRED = 75;
@@ -36,9 +37,7 @@ export type NextExam = { date: string; days: number };
 export type Warning = { key: string; rule: WarningRule; subject: string; text: string; exam: NextExam | null; required: number };
 export type WarnedStudent = { student: BagrutStudent; className: string; warnings: Warning[]; urgent: NextExam | null; open: BagrutIntervention[] };
 
-const DAY = 86_400_000;
 /** Whole calendar days between two «YYYY-MM-DD»; NaN when one is not a day. */
-const daysBetween = (from: string, to: string): number => (/^\d{4}-\d\d-\d\d$/.test(from) && /^\d{4}-\d\d-\d\d$/.test(to) ? Math.round((Date.parse(to + "T00:00:00Z") - Date.parse(from + "T00:00:00Z")) / DAY) : NaN);
 const datesOf = (sessions: readonly BagrutSession[], questionnaire: string): string[] =>
   sessions.flatMap(s => s.exams.filter(e => e.questionnaire === questionnaire).map(e => e.date)).sort();
 /** The nearest exam of these questionnaires, today included. */

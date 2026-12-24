@@ -600,7 +600,7 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
             </div>
             {hasBagrut && bagrut.card && (
               <div {...viewProps("bagrut")}>
-                <StudentBagrutPage card={bagrut.card} stale={bagrut.stale} embedded />
+                <StudentBagrutPage card={bagrut.card} stale={bagrut.stale} token={token} embedded />
               </div>
             )}
             <div {...viewProps("projects")}>

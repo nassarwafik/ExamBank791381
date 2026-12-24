@@ -7,7 +7,10 @@ on:
     types: [opened, synchronize, reopened]
     paths:
       - "src/bagrutScreens/**"
+      - "src/student/*Bagrut*"
+      - "src/student/student-bagrut.css"
       - "src/App.tsx"
+      - "api/src/functions/student-bagrut*.js"
       - "src/teacherFetch.ts"
       - "api/src/functions/bagrut-*.js"
       - "api/src/functions/owner-bagrut.js"

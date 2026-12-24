@@ -88,6 +88,28 @@ function reasonView(c, reason) {
 }
 
 /**
+ * BGR50 — the student's exam grades by the sitting they were taken in, oldest first (docs/enterprise-bagrut-bgr-plan.md §63). It holds only
+ * what the card's own attempts already say; its one addition is the ORDER, from the school's exam dates. A sitting whose dates the school
+ * did not record has no date here and comes last: its place in time is never guessed.
+ */
+function timelineView(sessions, subjects, others) {
+  const papers = new Map();
+  const walk = part => { if (part.kind === "subject") part.components.forEach(walk); else if (!papers.has(part.key)) papers.set(part.key, part); };
+  for (const s of subjects) s.components.forEach(walk);
+  others.forEach(walk);
+  const groups = new Map();
+  for (const paper of papers.values()) for (const a of paper.attempts) {
+    if (a.exam === null) continue;
+    if (!groups.has(a.session)) groups.set(a.session, []);
+    groups.get(a.session).push({ key: paper.key, labels: paper.labels, codes: paper.codes, status: a.status, exam: a.exam, magen: a.magen, counted: a.counted });
+  }
+  // Two sessions of one name are one sitting on the card (an attempt shows only the name): its first day is the earliest of theirs.
+  const dayOf = label => sessions.filter(s => label && String(s.label || "") === label).flatMap(s => (Array.isArray(s.exams) ? s.exams : []).map(e => e.date)).filter(d => typeof d === "string" && d).sort()[0] || null;
+  return [...groups].map(([session, grades]) => ({ session, date: dayOf(session), grades }))
+    .sort((a, b) => (a.date && b.date ? a.date.localeCompare(b.date) : a.date ? -1 : b.date ? 1 : 0));
+}
+
+/**
  * The student's card. `compiled` — the cohort's active rules; `settings` — its exam sessions; `record` — the student's own record;
  * `today` — the school's calendar day (YYYY-MM-DD, Asia/Jerusalem — lib/bagrut/clock.js, BGR23): an exam dated today or later is still ahead.
  */
@@ -138,7 +160,7 @@ function studentCardView({ compiled: c, settings, record, today }) {
     },
     subjects, others,
     schoolItems: c.rules.eligibility.schoolItems.map(item => ({ itemId: item.itemId, labels: labelsOf(item.labels), done: plan.schoolItemsDone.includes(item.itemId) })),
-    exams
+    exams, timeline: timelineView(sessions, subjects, others)
   };
 }
 
