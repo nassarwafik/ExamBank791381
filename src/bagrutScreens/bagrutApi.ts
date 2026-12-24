@@ -139,8 +139,13 @@ export type BagrutSummary = {
   totals: { students: number; byStatus: Record<string, number> | null; suppressed?: boolean };
   classes: { classId: string; name: string; students: number; byStatus: Record<string, number> | null; suppressed?: boolean }[];
   subjects: { subjectId: string; labels: SbLabels; units: number | null; taking: number; byStanding: Record<string, number> | null; suppressed?: boolean }[];
+  /** BGR53: the reasons that hold back `minGroup` students or more (`moreHolds`: there are others), and the exams ahead (`students` null: fewer). */
+  holds: { kind: string; labels: SbLabels | null; waiting: boolean; students: number }[]; moreHolds: boolean;
+  exams: { date: string; session: string; questionnaire: string; labels: SbLabels; codes: string[]; students: number | null }[];
 };
-export type BagrutSummaryAnswer = { ok: true; via: "principal"; ruleSetId: string | null; cohort: { cohortId: string; label: string; graduationYear: number }; summary: BagrutSummary | null };
+export type BagrutSummaryAnswer = { ok: true; via: "principal"; ruleSetId: string | null; cohort: { cohortId: string; label: string; graduationYear: number }; summary: BagrutSummary | null;
+  /** The layer's totals in the latest snapshot at least a week old. */
+  previous?: { day: string; totals: { students: number; byStatus: Record<string, number> } } | null };
 /** BGR36 — a subject teacher's sheet: every student of the layer, the grades of HIS subjects' questionnaires only. */
 export type BagrutSubjectStudent = { userId: string; displayName: string; classId: string; record: { rev: number; grades: Record<string, BagrutAttempt[]> } };
 export type BagrutSubjectSheet = {
@@ -149,7 +154,7 @@ export type BagrutSubjectSheet = {
   questionnaires: { key: string; labels: SbLabels; codes: string[] }[];
   homerooms: { classId: string; name: string; students: BagrutSubjectStudent[] }[];
 };
-export type BagrutReportAnswer = { ok: true; via: BagrutScopeKind | "owner"; ruleSetId: string | null; cohort: { cohortId: string; label: string; graduationYear: number }; report: BagrutReport | null };
+export type BagrutReportAnswer = { ok: true; via: BagrutScopeKind | "owner"; ruleSetId: string | null; cohort: { cohortId: string; label: string; graduationYear: number }; report: BagrutReport | null; snapshotDue?: boolean };
 
 const query = (ref: BagrutScopeRef, extra: Record<string, string> = {}) =>
   "?" + new URLSearchParams({ cohortId: ref.cohortId, scope: ref.scope, ...(ref.scope === "homeroom" && ref.classId ? { classId: ref.classId } : {}), ...extra }).toString();
@@ -235,6 +240,9 @@ export const bagrutApi = {
   /** BGR31 — the layer coordinator keeps today's counts (again today replaces them). */
   takeSnapshot: (token: string, cohortId: string) =>
     teacherFetchJson<{ ok: true; snapshot: { day: string; takenAt: string; totals: BagrutTrendDay["totals"] } }>(token, "/api/bagrut-reports/snapshot", post({ cohortId }), "تعذّر حفظ اللقطة."),
+  /** BGR53: this week's counts, kept only when none was in the last seven days (the server decides). */
+  keepWeek: (token: string, cohortId: string) =>
+    teacherFetchJson<{ ok: true; snapshot: { day: string } | null }>(token, "/api/bagrut-reports/snapshot", post({ cohortId, weekly: true }), "تعذّر حفظ اللقطة."),
   importHome: (token: string, cohortId: string) =>
     teacherFetchJson<{ ok: true; batches: ImportBatch[]; homerooms: { classId: string; name: string; students: number }[]; twoPersonImport?: boolean }>(token, "/api/bagrut-import?" + new URLSearchParams({ cohortId }).toString(), {}, "تعذّر تحميل الاستيراد."),
   importPreview: (token: string, cohortId: string, grid: WorkbookGrid, sheetClasses: Record<string, string>) =>

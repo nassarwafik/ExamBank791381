@@ -42,7 +42,7 @@ function HoldList({ title, holds, total, filter, onPick }: { title: string; hold
           const all = { hold: h.key, only: false }, only = { hold: h.key, only: true };
           return (
             <li key={h.key}>
-              <button type="button" className="eb-bg-link" aria-pressed={samePick(filter.pick, all)} onClick={() => onPick(all)}><bdi>{h.label}</bdi></button>
+              <button type="button" className="eb-bg-link" aria-pressed={samePick(filter.pick, all)} onClick={() => onPick(all)}><bdi dir="rtl">{h.label}</bdi></button>
               <span><strong>{h.students.length}</strong> من {total} ({shareText(h.students.length, total)})</span>
               {h.only.length > 0 && <button type="button" className="eb-bg-link" aria-pressed={samePick(filter.pick, only)} onClick={() => onPick(only)}>لا يعيقهم غيره: {h.only.length}<span className="eb-visually-hidden"> — {h.label}</span></button>}
             </li>

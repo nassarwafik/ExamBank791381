@@ -11,7 +11,7 @@ const { RecordError, readRosterRecords } = require("../lib/bagrut/records");
 const { scopeReport, summaryOf, logReportMeasure } = require("../lib/bagrut/report");
 const { suppressSummary, suppressTrendDays } = require("../lib/bagrut/small-counts");
 const { schoolToday } = require("../lib/bagrut/clock");
-const { snapshotOf, saveSnapshot, readTrend } = require("../lib/bagrut/snapshots");
+const { snapshotOf, saveSnapshot, readTrend, weekDue, weekBefore } = require("../lib/bagrut/snapshots");
 
 // BGR7 — «بجروتي+»: the reports of a layer or of one homeroom class (docs/enterprise-bagrut-bgr-plan.md §7, §8, §21).
 // Route: /api/bagrut-reports/{action?}
@@ -31,9 +31,13 @@ const { snapshotOf, saveSnapshot, readTrend } = require("../lib/bagrut/snapshots
 //   GET  ?cohortId=&scope=…&view=trend                           → BGR31 { days, unreadable } — the layer's KEPT snapshots, oldest day first:
 //                                                                  counts by status, for the layer and per class. A homeroom teacher
 //                                                                  reads her class only (and a total of her class only).
-//   POST snapshot { cohortId }                                  → BGR31 { snapshot } — the LAYER COORDINATOR keeps today's counts (the
+//                                                                  BGR53: what holds back how many, the exams ahead, and `previous`: the
+//                                                                  totals of the latest snapshot at least a week old, all suppressed
+//   (scope=layer, the whole of it, not archived: `snapshotDue` — no snapshot in the last seven days)
+//   POST snapshot { cohortId, weekly?: true }                   → BGR31 { snapshot } — the LAYER COORDINATOR keeps today's counts (the
 //                                                                  school's day; again the same day replaces it). Counts only: no student,
-//                                                                  no name, no grade. A write: an archived layer takes none (409).
+//                                                                  no name, no grade. A write: an archived layer takes none (409). `weekly` (BGR53):
+//                                                                  only when this week's is due, otherwise { snapshot: null }.
 //   POST export { cohortId }                                    → the layer's report WITH the students' identity numbers (owner decision 4:
 //                                                                  the coordinator's export carries them). The LAYER COORDINATOR only,
 //                                                                  with a second-factor check of the last 10 minutes; recorded in the
@@ -62,11 +66,12 @@ async function handler(request, deps = {}, obs = null) {
     const nowMs = deps.now ? Number(deps.now()) : Date.now();
     const today = schoolToday(nowMs);   // BGR23: the school's calendar day, never the UTC one
 
-    let cohortId, wanted, onlyClass = "", cards = false, trend = false;
+    let cohortId, wanted, onlyClass = "", cards = false, trend = false, weekly = false;
     if (exporting || snapshotting) {
       let body = {};
       try { const b = await request.json(); body = b && typeof b === "object" ? b : {}; } catch { body = {}; }
       cohortId = String(body.cohortId || "");
+      weekly = snapshotting && body.weekly === true;
       wanted = { cohortId, scope: "layer" };
     } else {
       const q = request.query && typeof request.query.get === "function" ? request.query : new URL(request.url).searchParams;
@@ -91,6 +96,9 @@ async function handler(request, deps = {}, obs = null) {
     if (onlyClass && !scope.classIds.includes(onlyClass)) return NOT_FOUND();
     const read = onlyClass ? { ...scope, classIds: [onlyClass] } : scope;
 
+    if (weekly && !(await weekDue(container, cohortId, today))) return reply(200, { ok: true, snapshot: null });
+    // The snapshots are an addition to a reading: when they cannot be read, the report is still answered, without them.
+    const optional = (read, without) => read.catch(e => { obs?.logError?.("bagrut.reports.snapshots.error", e, { action }); return without; });
     const cohort = { cohortId, label: scope.cohort.label, graduationYear: scope.cohort.graduationYear };
     const rules = await activeRules(container, cohortId, deps);
     if (!rules) return snapshotting ? reply(409, { ok: false, code: "BAGRUT_NO_RULESET", error: "لم تُفعَّل مجموعة قواعد لهذه الطبقة بعد." }) : reply(200, { ok: true, via: scope.via, ruleSetId: null, cohort, ...(principal ? { summary: null } : { report: null }) });
@@ -101,15 +109,21 @@ async function handler(request, deps = {}, obs = null) {
     }
     const settings = await readSettings(container, cohortId, deps);
     const homerooms = await readRosterRecords(container, cohortId, await readScopeRoster(container, read, deps, { identity: exporting }));
-    const report = scopeReport({ compiled: rules.compiled, settings, homerooms, today }, { identity: exporting, cards: cards && !exporting });
+    const report = scopeReport({ compiled: rules.compiled, settings, homerooms, today }, { identity: exporting, cards: cards && !exporting, holds: principal });
+    if (weekly && !report.totals.students) return reply(200, { ok: true, snapshot: null });   // an empty layer says nothing
     if (snapshotting) {
       const kept = snapshotOf(report, { cohortId, day: today, iso: new Date(nowMs).toISOString(), actor: scope.account, ruleSetId: rules.ruleSetId });
       await saveSnapshot(container, kept);
       return reply(200, { ok: true, snapshot: { day: kept.day, takenAt: kept.takenAt, totals: kept.totals } });
     }
     logReportMeasure(obs, { via: scope.via, exported: exporting, cards: cards && !exporting, classes: read.classIds.length, report });
-    if (principal) return reply(200, { ok: true, via: scope.via, ruleSetId: rules.ruleSetId, cohort, summary: suppressSummary(summaryOf(report)) });   // BGR39
-    return reply(200, { ok: true, via: scope.via, ruleSetId: rules.ruleSetId, cohort, report });
+    if (principal) {
+      const before = await optional(weekBefore(container, cohortId, today), null);
+      const [previous = null] = before ? suppressTrendDays([before]) : [];
+      return reply(200, { ok: true, via: scope.via, ruleSetId: rules.ruleSetId, cohort, previous: previous && previous.totals.byStatus ? { day: previous.day, totals: previous.totals } : null, summary: suppressSummary(summaryOf(report)) });   // BGR39
+    }
+    const snapshotDue = !exporting && !onlyClass && !cards && scope.via === "layer" && scope.cohort.status === "active" && report.totals.students > 0 && await optional(weekDue(container, cohortId, today), false);
+    return reply(200, { ok: true, via: scope.via, ruleSetId: rules.ruleSetId, cohort, report, ...(snapshotDue ? { snapshotDue } : {}) });
   } catch (e) {
     if (!(e instanceof RecordError) && !(e instanceof RulesError)) obs?.logError?.("bagrut.reports.error", e, { action });
     return { status: 503, headers: { ...NO_STORE, "Retry-After": "5" }, jsonBody: { ok: false, code: "BAGRUT_UNAVAILABLE", error: "تعذّر تحميل التقرير الآن. أعد المحاولة بعد قليل." } };

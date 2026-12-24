@@ -11,11 +11,13 @@ const { BAGRUT_PREFIX, isCohortId } = require("./cohorts");
 // COUNTS ONLY: no student id, no name, no grade, no identity number, no class name (the scope's names are read live). The day is the
 // SCHOOL's (lib/bagrut/clock.js); one snapshot per day — taking it again the same day replaces it with the state of that moment.
 // The layer coordinator takes it (an archived layer takes none: it is a write); the layer reads every class, a homeroom teacher her
-// class only. Erased with the layer (lib/bagrut/cohort-delete.js). A document that is not understood is left out of the trend and
+// class only. BGR53 (§67): when the coordinator opens the reports and the latest one is a week old, the page asks for the week's snapshot by
+// itself; the route asks `weekDue` again before it keeps it. Erased with the layer (lib/bagrut/cohort-delete.js). A document that is not understood is left out of the trend and
 // counted, never guessed.
 const STATUS_KEYS = ["eligible", "missing", "at_risk", "impossible", "needs_decision", "other"];
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 const MAX_SNAPSHOTS = 400;
+const WEEK = 7;   // days
 
 const snapshotsPrefix = cohortId => { if (!isCohortId(cohortId)) throw new Error("Invalid cohort id."); return BAGRUT_PREFIX + "data/" + cohortId + "/snapshots/"; };
 const snapshotName = (cohortId, day) => { if (!DAY_RE.test(String(day))) throw new Error("Invalid day."); return snapshotsPrefix(cohortId) + day + ".json"; };
@@ -67,4 +69,23 @@ async function readTrend(container, cohortId, classIds = null) {
   return { days, unreadable };
 }
 
-module.exports = { STATUS_KEYS, MAX_SNAPSHOTS, snapshotsPrefix, snapshotName, snapshotOf, validSnapshot, saveSnapshot, readTrend };
+const addDays = (day, n) => new Date(Date.parse(day + "T00:00:00Z") + n * 86400000).toISOString().slice(0, 10);
+/** The days kept, up to `today` (a later one is no snapshot of this school's). */
+async function snapshotDays(container, cohortId, today) {
+  const prefix = snapshotsPrefix(cohortId);
+  return (await storage.listBlobNames(container, prefix)).filter(n => n.startsWith(prefix) && n.endsWith(".json")).map(n => n.slice(prefix.length, -".json".length)).filter(d => DAY_RE.test(d) && d <= today).sort();
+}
+/** No snapshot in the last WEEK days: this week's is due. */
+async function weekDue(container, cohortId, today) {
+  const days = await snapshotDays(container, cohortId, today);
+  return !days.length || days[days.length - 1] <= addDays(today, -WEEK);
+}
+/** The latest readable snapshot at least a week old, to compare today with, or null. At most three are opened. */
+async function weekBefore(container, cohortId, today) {
+  const days = (await snapshotDays(container, cohortId, today)).filter(d => d <= addDays(today, -WEEK)).slice(-3).reverse();
+  const docs = await Promise.all(days.map(d => storage.downloadJsonOrNull(container, snapshotName(cohortId, d)).catch(() => null)));   // one that does not open gives way to the next
+  const i = docs.findIndex((doc, n) => validSnapshot(doc, cohortId, days[n]));
+  return i < 0 ? null : { day: days[i], takenAt: String(docs[i].takenAt || ""), totals: docs[i].totals, classes: [] };
+}
+
+module.exports = { WEEK, weekDue, weekBefore, STATUS_KEYS, MAX_SNAPSHOTS, snapshotsPrefix, snapshotName, snapshotOf, validSnapshot, saveSnapshot, readTrend };

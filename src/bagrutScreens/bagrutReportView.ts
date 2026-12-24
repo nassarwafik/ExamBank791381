@@ -6,8 +6,9 @@ import type { CertificateStatus, ManualEstimate } from "../bagrut/engine";
 import type { PrintReport, PrintSection } from "../reports/printReport";
 import type { ExportCell, ReportExport } from "../reports/reportExport";
 import { dateText, gradeText, nameOf, type SbReason, type SbRequired } from "../student/studentBagrutView";
-import type { BagrutReport, ReportGrade, ReportStudent } from "./bagrutApi";
-import { CERTIFICATE_LABEL, CERTIFICATE_TONE, CERTIFICATE_URGENCY, ESTIMATE_LABEL, STANDING_LABEL } from "./bagrutText";
+import type { BagrutReport, BagrutSummary, BagrutSummaryAnswer, ReportGrade, ReportStudent } from "./bagrutApi";
+import { shareText } from "./bagrutDashboardView";
+import { CERTIFICATE_LABEL, CERTIFICATE_TONE, CERTIFICATE_URGENCY, ESTIMATE_LABEL, STANDING_LABEL, holdText } from "./bagrutText";
 
 const has = (o: object, k: string) => Object.prototype.hasOwnProperty.call(o, k);
 export const REPORT_STATUSES: CertificateStatus[] = ["eligible", "missing", "at_risk", "impossible", "needs_decision"];
@@ -176,4 +177,80 @@ export function cardsPrint(report: BagrutReport, ctx: ReportContext, generatedAt
       rows: card.exams.map(e => [dateText(e.date), e.session, nameOf(e.labels, e.questionnaire), e.subjects.map(y => nameOf(y.labels, y.subjectId) + ": " + askText(y.required)).join(" · ")]) });
   }
   return { title: "بطاقات البجروت — " + ctx.scopeLabel, meta: metaOf(report, ctx), columns: [], rows: [], generatedAt, sections };
+}
+
+// ── BGR53 / BGR55 (design record §67) ────────────────────────────────────────────────────────────────────────────────────────────
+
+const eligibleOf = (by: Record<string, number> | null): number | null => (by ? by.eligible ?? 0 : null);
+/** The classes whose counts are shown, the highest share of «مستحق» first (as many: the school's order). An empty class has no share. */
+export function classShares(s: BagrutSummary): { classId: string; name: string; students: number; eligible: number }[] {
+  return s.classes.flatMap(c => { const eligible = eligibleOf(c.byStatus); return eligible === null || !c.students ? [] : [{ classId: c.classId, name: c.name, students: c.students, eligible }]; })
+    .sort((a, b) => b.eligible / b.students - a.eligible / a.students);
+}
+const points = (n: number) => (n === 1 ? "نقطة مئوية" : n === 2 ? "نقطتين مئويتين" : n <= 10 ? n + " نقاط مئوية" : n + " نقطة مئوية");
+/** The share of «مستحق» now beside that of the kept snapshot, in words; "" without one. The two groups may differ, so both sizes are said. */
+export function sinceText(s: BagrutSummary, previous: BagrutSummaryAnswer["previous"]): string {
+  const now = eligibleOf(s.totals.byStatus), then = previous ? eligibleOf(previous.totals.byStatus) : null;
+  if (!previous || now === null || then === null || !s.totals.students || !previous.totals.students) return "";
+  const change = now * previous.totals.students - then * s.totals.students;   // exact: 0% and «أقل من 1%» are not «no change»
+  const diff = Math.round((now / s.totals.students) * 100) - Math.round((then / previous.totals.students) * 100);
+  return "في " + dateText(previous.day) + " كان المستحقون " + then + " من " + previous.totals.students + " (" + shareText(then, previous.totals.students) + "): "
+    + (change === 0 ? "لم تتغيّر النسبة." : (change > 0 ? "ارتفعت النسبة " : "انخفضت النسبة ") + (diff === 0 ? "أقل من نقطة مئوية" : points(Math.abs(diff))) + ".");
+}
+export const fewText = (n: number | null, min: number): string | number => (n === null ? "أقل من " + min : n);
+
+const summaryNote = (min: number) => "أعداد فقط، بلا أسماء ولا علامات. «—»: مجموعة فيها أقل من " + min + " طلاب، أو أُخفيت معها كي لا تُستنتج من المجموع. لا يدخل في الامتحانات طلاب مادة يأخذها أقل من " + min + ".";
+/** Reasons that are not named: too few students, or a requirement that would tell of a subject taken by a few. */
+export const otherHolds = (s: BagrutSummary): string => (s.holds.length > 0 ? "وهناك أسباب أخرى" : "هناك أسباب") + " لا تُعرض، لأنها قد تدل على مجموعة فيها أقل من " + (s.minGroup ?? 5) + " طلاب.";
+/** The principal's sheet: the page he reads, on paper. Counts only, from the server's suppressed answer. */
+export function summaryPrint(answer: BagrutSummaryAnswer, s: BagrutSummary, generatedAt: string): PrintReport {
+  const min = s.minGroup ?? 5, n = s.totals.students, other = (s.totals.byStatus?.other ?? 0) > 0;
+  const cell = (by: Record<string, number> | null, k: string, total: number): ExportCell => (by ? (by[k] ?? 0) + (by[k] ? " (" + shareText(by[k], total) + ")" : "") : "—");
+  const statuses: string[] = [...REPORT_STATUSES, ...(other ? ["other"] : [])], since = sinceText(s, answer.previous);
+  const line = (name: string, students: number, by: Record<string, number> | null): ExportCell[] => [name, students, ...statuses.map(k => cell(by, k, students))];
+  const sections: PrintSection[] = [
+    { title: "الطلاب بحسب حالة الشهادة", columns: ["الصف", "الطلاب", ...statuses.map(statusLabel)], rows: [...s.classes.map(c => line(c.name, c.students, c.byStatus)), ...(s.classes.length > 1 ? [line("المجموع", n, s.totals.byStatus)] : [])] },
+    { title: "ما يؤخّر الاستحقاق (قد يؤخّر الطالب أكثر من سبب، فلا تُجمع الأعداد)", columns: ["السبب", "النوع", "الطلاب", "من الطبقة"],
+      rows: [...s.holds.map(h => [holdText(h), h.waiting ? "بانتظار الامتحانات" : "يحتاج قرارًا أو عملًا", h.students, shareText(h.students, n)]), ...(s.moreHolds ? [[otherHolds(s), "", "", ""]] : [])] },
+    { title: "الامتحانات القادمة", columns: ["التاريخ", "الموعد", "الاستمارة", "الرمز", "طلاب بلا علامة محتسبة"], rows: s.exams.map(e => [dateText(e.date), e.session, nameOf(e.labels, e.questionnaire), e.codes.join("، "), fewText(e.students, min)]) },
+    { title: "المواد", columns: ["المادة", "الوحدات", "الطلاب", ...REPORT_STANDINGS.map(standingLabel)], rows: s.subjects.map(x => [nameOf(x.labels, x.subjectId), x.units ?? "", x.taking, ...REPORT_STANDINGS.map(k => (x.byStanding ? x.byStanding[k] ?? 0 : "—"))]) }
+  ];
+  return { title: "بجروتي+: ورقة المدير — " + answer.cohort.label, subtitle: summaryNote(min),
+    meta: [["الطبقة", answer.cohort.label], ["تاريخ الحالة", dateText(s.today)], ["علامة النجاح", String(s.passMark)], ...(since ? [["مقارنة", since] as [string, string]] : [])],
+    columns: [], rows: [], generatedAt, sections: sections.filter(x => x.rows.length > 0) };
+}
+
+/** Room to write on paper (a cell of ordinary spaces would shrink to nothing). */
+const WRITE = "\u00a0".repeat(48);
+/**
+ * The class meeting: every student of ONE class, the most urgent first and the eligible last, with what each still lacks, the next exam
+ * and room to write what was decided. The staff's sheet: the manual estimate is on it, never an identity number.
+ */
+export function meetingPrint(report: BagrutReport, ctx: ReportContext, classId: string, generatedAt: string): PrintReport {
+  const mine = report.students.filter(s => s.classId === classId), className = classNameOf(report, classId);
+  const next = (id: string) => { const e = report.exams.find(x => x.students.some(y => y.studentId === id)); return e ? dateText(e.date) + ": " + nameOf(e.labels, e.questionnaire) : ""; };
+  const rows = [...followUpRows(report).filter(s => s.classId === classId), ...mine.filter(s => s.status === "eligible")].map((s, i) => {
+    const asked = highestAsked(s);
+    return [i + 1, s.displayName, statusLabel(s.status), estimateLabel(s.estimate) + (s.estimateDisagrees ? " — يخالف المحسوب" : ""), s.reasons.length ? s.reasons.map(reportReasonText).join(" · ") : s.status === "eligible" ? "لا ينقصه شيء" : "غير محدَّد", asked === null ? "" : asked, next(s.studentId), WRITE] as ExportCell[];
+  });
+  return { title: "جلسة الصف — " + className, subtitle: "ورقة للطاقم: فيها أسماء الطلاب ووضعهم، فلا تُوزَّع.", meta: [["الطبقة", ctx.cohortLabel], ["الصف", className], ["الطلاب", String(mine.length)], ["مستحقون", String(mine.filter(s => s.status === "eligible").length)], ["تاريخ الحالة", dateText(report.today)]],
+    columns: ["#", "الطالب", "حالة الشهادة", "التقدير اليدوي", "ما ينقصه", "أعلى علامة مطلوبة", "أقرب امتحان", "القرار ومن يتابعه"], rows, generatedAt };
+}
+
+const STANDING_FIRST = ["unreachable", "failed", "needsDecision", "invalid", "open", "passed"];
+/** One subject across the layer: who passed, who has not, what each is still asked and the next exam in it. */
+export function subjectPrint(report: BagrutReport, ctx: ReportContext, subjectId: string, generatedAt: string): PrintReport {
+  const subject = report.subjects.find(x => x.subjectId === subjectId), name = nameOf(subject?.labels, subjectId);
+  const order = (standing: string) => { const i = STANDING_FIRST.indexOf(standing); return i < 0 ? 0 : i; };   // a standing this screen does not know comes first
+  const taking = report.students.flatMap(s => { const own = s.subjects.find(x => x.subjectId === subjectId); return own ? [{ s, own }] : []; }).sort((a, b) => order(a.own.standing) - order(b.own.standing));
+  const next = (id: string) => { const e = report.exams.find(x => x.students.some(y => y.studentId === id && y.subjects.some(z => z.subjectId === subjectId))); return e ? dateText(e.date) + ": " + nameOf(e.labels, e.questionnaire) : ""; };
+  const classes = report.classes.map(c => ({ c, own: taking.filter(x => x.s.classId === c.classId) })).filter(x => x.own.length > 0);
+  const other = taking.some(x => !(REPORT_STANDINGS as readonly string[]).includes(x.own.standing));   // a standing this screen does not know still counts
+  const passed = taking.filter(x => x.own.standing === "passed").length;
+  return { title: "تقرير مادة — " + name, subtitle: "ورقة للطاقم: فيها أسماء الطلاب وعلاماتهم، فلا تُوزَّع.",
+    meta: [["الطبقة", ctx.cohortLabel], ["الوحدات", subject?.units == null ? "—" : String(subject.units)], ["نجحوا", passed + " من " + taking.length + (taking.length ? " (" + shareText(passed, taking.length) + ")" : "")], ["تاريخ الحالة", dateText(report.today)]],
+    columns: [], rows: [], generatedAt, sections: [
+      { title: "بحسب الصف", columns: ["الصف", "الطلاب", ...REPORT_STANDINGS.map(standingLabel), ...(other ? ["غير محدَّد"] : [])], rows: classes.map(({ c, own }) => [c.name, own.length, ...REPORT_STANDINGS.map(k => own.filter(x => x.own.standing === k).length), ...(other ? [own.filter(x => !(REPORT_STANDINGS as readonly string[]).includes(x.own.standing)).length] : [])]) },
+      { title: "الطلاب", columns: ["الطالب", "الصف", "الوضع", "العلامة النهائية", "المطلوب", "أقرب امتحان"], rows: taking.map(({ s, own }) => [s.displayName, classNameOf(report, s.classId), standingLabel(own.standing), typeof own.final === "number" ? own.final : "", askText(own.required), next(s.studentId)]) }
+    ] };
 }
