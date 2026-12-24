@@ -243,7 +243,7 @@ export default function BagrutStudentCard({ token, scopeRef, compiled, studentId
               <ul className="eb-bg-reasons is-actions">
                 {results.certificate.reasons.map((r, i) => {
                   const label = actionLabel(r);
-                  const text = reasonText(compiled, r);
+                  const text = reasonText(compiled, r, card.record.plan.trackId);
                   return (
                     <li key={i}>
                       <span>{text}</span>
