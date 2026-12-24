@@ -5,9 +5,9 @@ import { writeJournal, readJournal, clearJournal, pruneJournals, unsentJournalCo
 import { rememberStrictExit, pendingStrictExit } from "./strictExitMarker";
 import {
   signOutQuestionOfSession, SIGN_OUT_LAB_LINE, SIGN_OUT_UNSENT_TEXT, SIGN_OUT_UNSENT_TAB_TEXT, SIGN_OUT_UNSENT_OTHER_TAB_TEXT, SIGN_OUT_OTHER_TAB_LINE,
-  SIGN_OUT_MARKS_LINE, clearCopiesAtSignOut,
+  SIGN_OUT_MARKS_LINE, SIGN_OUT_DIAGRAM_TEXT, clearCopiesAtSignOut,
 } from "./sharedDevice";
-import { SOLVED_MARK_PREFIX, deviceDataOwner } from "../deviceData";
+import { SOLVED_MARK_PREFIX, deviceDataOwner, projectDiagramDraftKey } from "../deviceData";
 
 // O4 (docs/enterprise-school-lab-mode-o4.md) — «وضع مختبر المدرسة»: with the assignment's class in lab mode (`perTab`) the device copy of
 // unsent answers is kept in this tab only (sessionStorage), never dropped when the tab cannot keep it, read and cleaned in both places,
@@ -378,5 +378,84 @@ describe("O4 Review Fix 1 (L1) — another open tab of the same student keeps un
     clearJournalsAtSignOut("stu-a");
     expect(markers()).toEqual([]);
     expect(Object.keys(sessionStorage)).toEqual([]);
+  });
+});
+
+// O4 Review Fix 2 — PINS (the re-review's R-L1): behaviour of the presence marker and of the lab sign-out wording that was already right
+// on the head, now held in place by a test each (the re-review's mutants M01, M02, M04, M08, M09, M10, M12, M14 survived the suite).
+describe("O4 Review Fix 2 — pins of the marker and of the lab sign-out question", () => {
+  // the B4 test's drawing (deviceData.b4.test.ts): a project diagram draft that holds one node
+  const drawing = JSON.stringify({ format: "tadris.diagram.draft", version: 1, current: "useCase", docs: { useCase: { nodes: [{ id: "n0" }], edges: [] } } });
+
+  it("PIN (M10) — answers in this tab only + a project drawing on the device: the tab opening, then B4's drawing sentence", () => {
+    localStorage.setItem(projectDiagramDraftKey("stu-b", "p1"), drawing);
+    writeJournal(entry("stu-b", "asg1", "ب", true));
+    expect(signOutQuestionOfSession(tokenFor("stu-b"))).toBe(SIGN_OUT_UNSENT_TAB_TEXT + " " + SIGN_OUT_DIAGRAM_TEXT);
+  });
+
+  it("PIN (M09) — answers in another tab only + a project drawing on the device: the other-tab question, then B4's drawing sentence", () => {
+    writeJournal(entry("stu-b", "asg1", "ب في تبويب آخر", true));
+    localStorage.setItem(projectDiagramDraftKey("stu-b", "p1"), drawing);
+    expect(inOtherTab(() => signOutQuestionOfSession(tokenFor("stu-b")))).toBe(SIGN_OUT_UNSENT_OTHER_TAB_TEXT + " " + SIGN_OUT_DIAGRAM_TEXT);
+  });
+
+  it("PIN (M04) — a student's sign-out removes their own markers only: another student's live marker stays and still asks", () => {
+    writeJournal(entry("stu-a", "asg1", "أ", true));
+    writeJournal(entry("stu-c", "asg1", "ج", true));
+    expect(markers()).toHaveLength(2);
+    inOtherTab(() => clearJournalsAtSignOut("stu-a"));
+    expect(markers()).toHaveLength(1);
+    expect(markers()[0].startsWith("examBankLabTab:v1:" + copyOwner("stu-c") + ":")).toBe(true);
+    expect(inOtherTab(() => signOutQuestionOfSession(tokenFor("stu-c")))).toBe(SIGN_OUT_UNSENT_OTHER_TAB_TEXT);
+  });
+
+  it("PIN (M01) — a tab's marker of a student follows THAT student's copies only (another student's copy in the tab never keeps it)", () => {
+    writeJournal(entry("stu-a", "asg1", "أ", true));
+    writeJournal(entry("stu-b", "asg1", "ب", true));
+    clearJournal("stu-a", "asg1");                              // stu-a's answers sent; stu-b's copy is still in the tab
+    expect(markers().filter(k => k.startsWith("examBankLabTab:v1:" + copyOwner("stu-a") + ":"))).toEqual([]);
+    expect(inOtherTab(() => signOutQuestionOfSession(tokenFor("stu-a")))).toBe("");
+    expect(inOtherTab(() => unsentOtherTabCount("stu-b"))).toBe(1);
+  });
+
+  it("PIN (M14) — a device storage that refuses the marker never breaks the lab write: the copy is kept in the tab", () => {
+    const device = localStorage;
+    vi.stubGlobal("localStorage", { get length() { return device.length; }, key: (i: number) => device.key(i), getItem: (k: string) => device.getItem(k),
+      removeItem: (k: string) => device.removeItem(k), clear: () => device.clear(),
+      setItem: (k: string, v: string) => { if (k.startsWith("examBankLabTab:")) throw new DOMException("full", "QuotaExceededError"); device.setItem(k, v); } });
+    expect(() => writeJournal(entry("stu-a", "asg1", "في التبويب رغم امتلاء الجهاز", true))).not.toThrow();
+    expect(journalKeys(sessionStorage)).toEqual([KEY("stu-a", "asg1")]);
+    expect(valueOf("stu-a", "asg1")).toBe("في التبويب رغم امتلاء الجهاز");
+    expect(Object.keys(device).filter(k => k.startsWith("examBankLabTab:"))).toEqual([]);
+  });
+
+  it("PIN (M02) — a marker of another version is never counted, and the housekeeping removes it", () => {
+    const key = "examBankLabTab:v1:" + copyOwner("stu-a") + ":00000000000000cc";
+    localStorage.setItem(key, JSON.stringify({ v: 2, upTo: 0 }));
+    expect(unsentOtherTabCount("stu-a")).toBe(0);
+    expect(signOutQuestionOfSession(tokenFor("stu-a"))).toBe("");
+    pruneJournals();
+    expect(localStorage.getItem(key)).toBeNull();
+  });
+
+  it("PIN (M08) — a lab write the tab refuses falls back to the device, and this tab's marker leaves with the tab copy it replaced", () => {
+    writeJournal(entry("stu-a", "asg1", "في التبويب", true));
+    expect(markers()).toHaveLength(1);
+    stubTab("refuse");
+    writeJournal(entry("stu-a", "asg1", "على الجهاز بعد الرفض", true));
+    expect(journalKeys(localStorage)).toEqual([KEY("stu-a", "asg1")]);
+    expect(journalKeys(sessionStorage)).toEqual([]);
+    expect(valueOf("stu-a", "asg1")).toBe("على الجهاز بعد الرفض");
+    expect(markers()).toEqual([]);
+  });
+
+  it("PIN (M12) — the housekeeping brings this tab's own marker in step: a tab copy that turned unreadable leaves, and so does its marker", () => {
+    writeJournal(entry("stu-a", "asg1", "أ", true));
+    expect(markers()).toHaveLength(1);
+    sessionStorage.setItem(KEY("stu-a", "asg1"), "{broken");     // the tab's copy can no longer be read (nothing to send)
+    pruneJournals();
+    expect(sessionStorage.getItem(KEY("stu-a", "asg1"))).toBeNull();
+    expect(markers()).toEqual([]);
+    expect(inOtherTab(() => signOutQuestionOfSession(tokenFor("stu-a")))).toBe("");
   });
 });
