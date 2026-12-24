@@ -228,7 +228,7 @@ afterwards.
 
 Exact gzip bytes at level 9, as the guard measures them.
 
-| Measure | `da0715a4` | `15b7af1f` (before review fix 1) | head (after review fix 1) | budget |
+| Measure | `da0715a4` | `15b7af1f` (before review fix 1) | `c9b40a11` (review fix 1, before main `8fe464dc` was merged) | budget |
 |---|---|---|---|---|
 | Initial JS | 122,039 | 122,034 | 122,045 | 128,000 |
 | Reader first load | 43,431 | 43,435 | 43,444 (+13; 588 left) | 44,032 |
@@ -238,7 +238,7 @@ Exact gzip bytes at level 9, as the guard measures them.
 | `StudentPortal` chunk | 76,314 | 76,700 | 76,876 | lazy |
 
 The Reader's first load has little room left: 588 bytes. Review fix 1 added 9 bytes to it and 11 to the initial JS; the new words of the
-sign-out's question are in the lazy `StudentPortal` chunk (+176).
+sign-out's question are in the lazy `StudentPortal` chunk (+176). The figures of the merged head are in the pull request.
 
 No budget changed.
 
