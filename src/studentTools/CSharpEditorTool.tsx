@@ -16,6 +16,8 @@ import { watchOf, type BookTraceColumns } from "./traceTableSpec";
 import { exampleKey, type BookExample, type BookProgram } from "./csharpEditorHandoff";
 import type { ColumnsKeeper } from "./bookTraceColumnsClient";
 import { keptOnDevice } from "./useTraceSpecs";
+import { holdPendingDraft } from "./pendingDrafts";
+import { DEVICE_TRACE_STORE } from "./bookCodeDraftNames";
 import { DEFAULT_EDITOR_PREFERENCES, type EditorPreferences } from "../coding/workspace/editorPreferences";
 import { ONE_PROGRAM, TraceLinesContext, type TraceLines } from "../learning/activities/traceLines";
 import { readZip, writeZip } from "./csharpZip";
@@ -127,9 +129,16 @@ type Props = {
   keeper?: ColumnsKeeper;
   /** V27c — a student's book reader: the columns the class's teacher kept with the book's examples. */
   bookColumns?: BookTraceColumns;
+  /** B7 (docs/enterprise-student-code-editor-drafts-b7.md) — a STUDENT's own draft (the book's dock): a change not yet written (the
+   *  pause below) is held in pendingDrafts.ts, written at once before the sign-out asks, dropped by its clean-up — never written after
+   *  it, not even when the editor closes. Without it (the teacher's book, the offline lab page) the draft keeps its CE5 behaviour. */
+  keepOnClose?: boolean;
+  /** B7 — where the trace table's columns are kept (useTraceSpecs.ts): the device-wide name by default (the teacher's book, the offline
+   *  lab page); a student's own name from the book's dock; "" (an exam, no readable student) → kept nowhere, nothing read. */
+  traceStore?: string;
 };
 
-export default function CSharpEditorTool({ runner, full = false, draftKey, incoming, keeper, bookColumns }: Props) {
+export default function CSharpEditorTool({ runner, full = false, draftKey, incoming, keeper, bookColumns, keepOnClose = false, traceStore = DEVICE_TRACE_STORE }: Props) {
   // CE5 — the draft kept on this device (a book only), read once when the editor opens
   const [restored] = useState(() => (draftKey ? readDraft(draftKey) : null));
   // CE10 (§20): the program is its FILES (one, unless the studio added more); `source` is them joined — what every run is given
@@ -149,16 +158,26 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
   const [undo, setUndo] = useState<(CSharpProgram & { what: string }) | null>(null);   // CE10: with its files
   const fileInput = useRef<HTMLInputElement>(null);
   const latest = useRef<CSharpProgram>({ source, stdin });
+  const unwritten = useRef<(() => void) | null>(null);                    // B7: a student's own change not yet written
   useEffect(() => {                                                       // saved as it is typed (a short pause first)…
     const now: CSharpProgram = { source, stdin, ...(files.length > 1 ? { files: files.map(f => ({ name: f.name, source: f.source })) } : {}) };
     latest.current = now;
     if (!draftKey) return;
-    const t = setTimeout(() => writeDraft(draftKey, now, source === STARTER && !stdin && files.length === 1), 400);
-    return () => clearTimeout(t);
-  }, [draftKey, source, stdin, files]);
+    let release = () => {};
+    const write = () => { clearTimeout(t); release(); unwritten.current = null; writeDraft(draftKey, now, source === STARTER && !stdin && files.length === 1); };
+    const t = setTimeout(write, 400);
+    if (keepOnClose) {
+      // B7 — a student's own draft (as B4's project drafts): written when the editor closes (below) or at once before the sign-out asks;
+      // dropped by its clean-up
+      unwritten.current = write;
+      release = holdPendingDraft({ key: draftKey, write, drop: () => { clearTimeout(t); release(); unwritten.current = null; } });
+    }
+    return () => { clearTimeout(t); release(); };                          // a newer change replaces it (or the close writes it)
+  }, [draftKey, keepOnClose, source, stdin, files]);
   useEffect(() => () => {                                                 // …and once more when the editor closes (nothing typed is lost)
+    if (keepOnClose) { unwritten.current?.(); return; }                  // B7: only what is still pending — never after a drop
     if (draftKey) writeDraft(draftKey, latest.current, latest.current.source === STARTER && !latest.current.stdin && !latest.current.files);
-  }, [draftKey]);
+  }, [draftKey, keepOnClose]);
   const [state, dispatch] = useReducer(runReducer, RUN_IDLE);
   const runs = useRef(0);
   const [editorOpen, setEditorOpen] = useState(true);
@@ -166,7 +185,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
   // sees them in the program's lines (the join's map), and what it changes comes back to the files
   const [fileBreaks, setFileBreaks] = useState<Readonly<Record<number, ReadonlySet<number>>>>({});
   const [shownLine, setShownLine] = useState<number | null>(null);                 // CE3: the line the player shows
-  const tableSpecs = useTraceSpecs(useMemo(() => source.split("\n"), [source]));   // V23: the trace table's columns, before and after
+  const tableSpecs = useTraceSpecs(useMemo(() => source.split("\n"), [source]), traceStore);   // V23: the trace table's columns, before and after (B7: where)
   const [setupOpen, setSetupOpen] = useState(false);
   const [keepOpen, setKeepOpen] = useState(false);   // V27b
   /** CE8b (§18): every change of a file goes here — each breakpoint follows its line of code (breakpointLines.ts). */
@@ -328,7 +347,7 @@ export default function CSharpEditorTool({ runner, full = false, draftKey, incom
     setEditorOpen(true);
     // V27c — the columns the class's teacher kept with this example start the trace table, unless this device keeps the learner's own
     const teacher = incoming.example ? bookColumns?.[exampleKey(incoming.example)] : undefined;
-    if (teacher && !keptOnDevice(incoming.source.split("\n"))) tableSpecs.seed?.(teacher);
+    if (teacher && !keptOnDevice(incoming.source.split("\n"), traceStore)) tableSpecs.seed?.(teacher);
   }
   const teacherColumns = example?.place ? bookColumns?.[exampleKey(example.place)] : undefined;
   const openFile = async (file: File | undefined) => {

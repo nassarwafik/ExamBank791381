@@ -13,22 +13,24 @@ import { SQL_TEMPLATES } from "./webLabTemplates/sqlTemplates";
 // table). A press loads one and its result shows at once; «تراجع» brings back what was there.
 const FIRST = "SELECT *\nFROM Persons";
 
-export default function SqlEditorTool({ full = false, draft = false }: { full?: boolean; draft?: boolean }) {
+export default function SqlEditorTool({ full = false, draft = false, draftKey }: { full?: boolean; draft?: boolean; draftKey?: string }) {
+  // B7 — the draft's name: the one the book's tool bar gives (a student's own; "" = none), else the device-wide one (CE5 / WL / RT1)
+  const key = draft ? (draftKey ?? SQL_DRAFT_KEY) : "";
   // a new text (a template, «تراجع», «ابدأ من جديد») mounts a new panel with it
   const [round, setRound] = useState(0);
-  const [start, setStart] = useState<string>(() => (draft ? readTextDraft(SQL_DRAFT_KEY, SQL_MAX) : null) ?? FIRST);
+  const [start, setStart] = useState<string>(() => (key ? readTextDraft(key, SQL_MAX) : null) ?? FIRST);
   const current = useRef(start);
   const [applied, setApplied] = useState<{ title: string; before: string } | null>(null);
   const config = useMemo<SqlConfig>(() => ({ mode: "example", hints: [], goals: [], schema: true, starter: start }), [start]);
-  const load = (text: string) => { current.current = text; setStart(text); setRound(r => r + 1); if (draft) writeTextDraft(SQL_DRAFT_KEY, text, SQL_MAX); };
+  const load = (text: string) => { current.current = text; setStart(text); setRound(r => r + 1); if (key) writeTextDraft(key, text, SQL_MAX); };
   return (
     <div className="stt-weblab">
-      <p className="stt-hint">اكتب أمر SQL وشاهد نتيجته فورًا، أو اختر قالبًا جاهزًا. قاعدة البيانات تبدأ من جديد مع كل تغيير في النص، فلا شيء ينكسر.{draft ? " ما تكتبه يُحفظ على هذا الجهاز فقط." : ""}</p>
+      <p className="stt-hint">اكتب أمر SQL وشاهد نتيجته فورًا، أو اختر قالبًا جاهزًا. قاعدة البيانات تبدأ من جديد مع كل تغيير في النص، فلا شيء ينكسر.{key ? " ما تكتبه يُحفظ على هذا الجهاز فقط." : ""}</p>
       <TemplatePicker lists={[{ kind: "sql", templates: SQL_TEMPLATES }]} label="قوالب ChequeDB الجاهزة" onPick={(_, t) => { setApplied({ title: t.title, before: current.current }); load(t.text); }}
         applied={applied?.title ?? null} onUndo={() => { if (applied) { load(applied.before); setApplied(null); } }} />
       <SqlEditorPanel key={round} config={config} title="محرّر SQL" fullscreen={full} onEvent={() => {}}
-        onText={text => { current.current = text; if (draft) writeTextDraft(SQL_DRAFT_KEY, text, SQL_MAX); }} />
-      <button type="button" className="stt-btn stt-weblab-reset" onClick={() => { if (draft) clearDraft(SQL_DRAFT_KEY); current.current = FIRST; setStart(FIRST); setApplied(null); setRound(r => r + 1); }}>ابدأ من جديد</button>
+        onText={text => { current.current = text; if (key) writeTextDraft(key, text, SQL_MAX); }} />
+      <button type="button" className="stt-btn stt-weblab-reset" onClick={() => { if (key) clearDraft(key); current.current = FIRST; setStart(FIRST); setApplied(null); setRound(r => r + 1); }}>ابدأ من جديد</button>
     </div>
   );
 }

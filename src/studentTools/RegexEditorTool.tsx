@@ -31,13 +31,15 @@ const PIECES: readonly { code: string; label: string }[] = [
 const valuesOf = (text: string) => text.split("\n").filter(v => v !== "").slice(0, REGEX_TOOL_VALUES_MAX).map(v => v.slice(0, REGEX_VALUE_MAX));
 
 
-export default function RegexEditorTool({ full = false, draft = false }: { full?: boolean; draft?: boolean }) {
-  const [work, setWork] = useState<RegexDraft>(() => (draft ? readRegexDraft(REGEX_DRAFT_KEY, DRAFT_MAX) : null) ?? FIRST);
+export default function RegexEditorTool({ full = false, draft = false, draftKey }: { full?: boolean; draft?: boolean; draftKey?: string }) {
+  // B7 — the draft's name: the one the book's tool bar gives (a student's own; "" = none), else the device-wide one (CE5 / WL / RT1)
+  const key = draft ? (draftKey ?? REGEX_DRAFT_KEY) : "";
+  const [work, setWork] = useState<RegexDraft>(() => (key ? readRegexDraft(key, DRAFT_MAX) : null) ?? FIRST);
   const [applied, setApplied] = useState<{ title: string; before: RegexDraft } | null>(null);
   const [copied, setCopied] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const id = useId();
-  const save = (next: RegexDraft) => { setWork(next); if (draft) writeRegexDraft(REGEX_DRAFT_KEY, next, DRAFT_MAX); };
+  const save = (next: RegexDraft) => { setWork(next); if (key) writeRegexDraft(key, next, DRAFT_MAX); };
   const set = (patch: Partial<RegexDraft>) => save({ ...work, ...patch });
 
   const typed = useDeferredValue(work);
@@ -68,7 +70,7 @@ export default function RegexEditorTool({ full = false, draft = false }: { full?
 
   return (
     <div className="stt-weblab stt-regex weblab" data-fullscreen={full ? "" : undefined}>
-      <p className="stt-hint">اكتب تعبيرًا نمطيًا (Regex)، وضع قيمًا يجب أن يقبلها وقيمًا يجب أن يرفضها، فترى فورًا هل يعمل كما تريد. أو اختر قالب تحقّق جاهزًا.{draft ? " ما تكتبه يُحفظ على هذا الجهاز فقط." : ""}</p>
+      <p className="stt-hint">اكتب تعبيرًا نمطيًا (Regex)، وضع قيمًا يجب أن يقبلها وقيمًا يجب أن يرفضها، فترى فورًا هل يعمل كما تريد. أو اختر قالب تحقّق جاهزًا.{key ? " ما تكتبه يُحفظ على هذا الجهاز فقط." : ""}</p>
       <TemplatePicker lists={[{ kind: "regex", templates: REGEX_TEMPLATES }]} label="قوالب تحقّق جاهزة"
         onPick={(_, t) => {
           const tpl = REGEX_TEMPLATES.find(x => x.id === t.id)!;
@@ -128,7 +130,7 @@ export default function RegexEditorTool({ full = false, draft = false }: { full?
         <p className="stt-tpl-status" role="status">{copied === "csharp" ? "✓ نُسخ كود C#." : copied === "html" ? "✓ نُسخ كود HTML." : ""}</p>
       </details>
 
-      <button type="button" className="stt-btn stt-weblab-reset" onClick={() => { if (draft) clearDraft(REGEX_DRAFT_KEY); setWork(FIRST); setApplied(null); }}>ابدأ من جديد</button>
+      <button type="button" className="stt-btn stt-weblab-reset" onClick={() => { if (key) clearDraft(key); setWork(FIRST); setApplied(null); }}>ابدأ من جديد</button>
     </div>
   );
 }
