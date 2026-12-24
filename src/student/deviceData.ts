@@ -192,6 +192,22 @@ export function unsavedBookCodeEditors(studentId: string): BookCodeEditor[] {
   } catch { return []; }
 }
 
+/** B7 — owner decision of 2026-12-24: what else of THIS student's «محرر C#» the sign-out removes, so its question names it when it holds
+ *  something: a non-empty «أمثلتي» (any book) and trace-table columns kept for a program. Unreadable, B's, the device-wide ones: no. */
+export function bookCSharpExtras(studentId: string): { examples: boolean; traceColumns: boolean } {
+  const owner = deviceDataOwner(studentId), s = store();
+  if (!owner || !s) return { examples: false, traceColumns: false };
+  try {
+    const examples = keysWith(s, STUDENT_CSHARP_DRAFT_PREFIX + owner + ":").some(k => k.endsWith(":examples") && holdsCode("csharp", s.getItem(k), true));
+    let traceColumns = false;
+    try {
+      const d = JSON.parse(s.getItem(STUDENT_TRACE_STORE_KEY_PREFIX + owner) || "null") as unknown;
+      traceColumns = isRecord(d) && Array.isArray(d.programs) && d.programs.some(p => isRecord(p) && Array.isArray(p.specs) && p.specs.length > 0);
+    } catch { /* unreadable: nothing to name */ }
+    return { examples, traceColumns };
+  } catch { return { examples: false, traceColumns: false }; }
+}
+
 /** How many «✓ حُلَّ» marks of this student are on the device (the sign-out's question says they go too; owner decision B4-Q3). */
 export function solvedMarkCount(studentId: string): number {
   const owner = deviceDataOwner(studentId), s = store();

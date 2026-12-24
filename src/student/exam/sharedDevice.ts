@@ -14,7 +14,7 @@
 import { studentIdFromToken, unsentJournalCount, clearJournalsAtSignOut } from "./answerJournal";
 import { pruneDeviceCopies } from "./strictExitMarker";
 import {
-  bookCSharpDraftPrefix, bookDiagramDraftKey, clearStudentDeviceData, PROJECT_DIAGRAM_DRAFT_PREFIX, PROJECT_DIAGRAMS_BUTTON, solvedMarkCount, tidyLegacyDeviceData, unsavedBookDiagram,
+  bookCSharpDraftPrefix, bookCSharpExtras, bookDiagramDraftKey, clearStudentDeviceData, PROJECT_DIAGRAM_DRAFT_PREFIX, PROJECT_DIAGRAMS_BUTTON, solvedMarkCount, tidyLegacyDeviceData, unsavedBookDiagram,
   unsavedBookCodeEditors, unsavedNetworkBuildCount, unsavedNetworkLab, unsavedProjectDiagramCount, type BookCodeEditor,
 } from "../deviceData";
 import { dropPendingDrafts, flushPendingDrafts } from "../../studentTools/pendingDrafts";
@@ -44,6 +44,8 @@ export function unsavedNetworkBuildsOfSession(token = ""): boolean { return unsa
 const ownBookDiagramDraft = (token = ""): string => bookDiagramDraftKey(sessionStudentId(token));
 /** B7 — which of the book's code editors hold a draft of the signed-in student on this device (the sign-out asks first). */
 export function unsavedCodeEditorsOfSession(token = ""): BookCodeEditor[] { return unsavedBookCodeEditors(sessionStudentId(token)); }
+/** B7 — whether the signed-in student's «أمثلتي» and C# trace-table columns hold something (the question names them). */
+export function csharpExtrasOfSession(token = ""): CSharpExtras { return bookCSharpExtras(sessionStudentId(token)); }
 /** B7 — the start of the signed-in student's own C# draft names ("" without a readable student: nothing to write or drop, ever). */
 const ownBookCSharpDrafts = (token = ""): string => bookCSharpDraftPrefix(sessionStudentId(token));
 
@@ -117,16 +119,27 @@ const toolName = (editor: BookCodeEditor) => "«" + BOOK_CODE_EDITOR_TOOLS[edito
  *  file to save to: what is written there exists in this browser only. */
 export const CSHARP_FILES_PANEL = "الملفات والمسودّة", CSHARP_SAVE_FILE_BUTTON = "حفظ ملف \u200e.cs";
 const KEEP_CSHARP = `افتح «${BOOK_TOOLS_BUTTON}» في الكتاب، ثم ${toolName("csharp")}، ثم «${CSHARP_FILES_PANEL}» واضغط «${CSHARP_SAVE_FILE_BUTTON}»`;
-const editorList = (editors: readonly BookCodeEditor[]) => editors.map(toolName).join("، ");
+/** B7 — owner decision of 2026-12-24: «الخروج وحذفها» removes the C# editor's «أمثلتي» and the trace table's columns too, so the
+ *  question names them, by the labels the student sees (CSharpEditorTool.tsx «أمثلتي», LabTraceView.tsx «جدول التتبّع»; a test ties each
+ *  to the rendered label), and only when they hold something of the student's: in the C# editor's entry of the list, or — columns kept
+ *  with no program and no «أمثلتي» — as that editor's own entry in its tool bar place (the columns alone never ask: B7 §6). */
+export type CSharpExtras = { examples?: boolean; traceColumns?: boolean };
+export const CSHARP_EXAMPLES_LABEL = "أمثلتي", TRACE_TABLE_LABEL = "جدول التتبّع";
+function editorList(editors: readonly BookCodeEditor[], extras: CSharpExtras): string {
+  const columnsOnly = !editors.includes("csharp") && !!extras.traceColumns;
+  const parts = [editors.includes("csharp") && extras.examples ? `«${CSHARP_EXAMPLES_LABEL}»` : "", extras.traceColumns ? `أعمدة «${TRACE_TABLE_LABEL}»` : ""].filter(Boolean);
+  const csharp = toolName("csharp") + (parts.length ? ` (${columnsOnly ? "" : "بما فيه "}${parts.join(" و")})` : "");
+  return (columnsOnly ? ["csharp" as const, ...editors] : editors).map(e => (e === "csharp" ? csharp : toolName(e))).join("، ");
+}
 /** B7 — the student's code editors' drafts (on this device only), and nothing before them is asked about: one sentence naming the
  *  editors that hold some, how to keep a C# program when C# is among them. */
-export function signOutCodeDraftsText(editors: readonly BookCodeEditor[]): string {
-  return `على هذا الجهاز ما كتبته في محرّرات الكتاب: ${editorList(editors)}، ولا يُحفظ إلا في هذا المتصفح.`
+export function signOutCodeDraftsText(editors: readonly BookCodeEditor[], extras: CSharpExtras = {}): string {
+  return `على هذا الجهاز ما كتبته في محرّرات الكتاب: ${editorList(editors, extras)}، ولا يُحفظ إلا في هذا المتصفح.`
     + (editors.includes("csharp") ? ` إن أردت الاحتفاظ ببرنامج ${LTR("C#")} ف${KEEP_CSHARP}.` : "") + " إذا خرجت الآن فسيُحذف من هذا الجهاز.";
 }
 /** B7 — the same, as one more line of a question asked anyway. */
-export function signOutCodeDraftsLine(editors: readonly BookCodeEditor[]): string {
-  return `وسيُحذف أيضًا ما كتبته في محرّرات الكتاب: ${editorList(editors)}`
+export function signOutCodeDraftsLine(editors: readonly BookCodeEditor[], extras: CSharpExtras = {}): string {
+  return `وسيُحذف أيضًا ما كتبته في محرّرات الكتاب: ${editorList(editors, extras)}`
     + (editors.includes("csharp") ? `؛ إن أردت الاحتفاظ ببرنامج ${LTR("C#")} ف${KEEP_CSHARP} قبل الخروج.` : ".");
 }
 
@@ -150,14 +163,16 @@ export function signOutQuestionOfSession(token = ""): string {
   const asked = answers && drafts ? SIGN_OUT_UNSENT_AND_DIAGRAM_TEXT : answers ? SIGN_OUT_UNSENT_TEXT : drafts ? SIGN_OUT_DIAGRAM_TEXT : "";
   // B5, B6, B7 — the book's own work (a lab network, a book drawing, «ابنِ الشبكة» networks, the code editors' drafts), in this order:
   // the first asked about gets its own question when nothing before it is asked, every other one is one more line of the same question
-  const editors = unsavedCodeEditorsOfSession(token);
+  const editors = unsavedCodeEditorsOfSession(token), extras = csharpExtrasOfSession(token);
   const more: [boolean, string, string][] = [
     [unsavedNetworkOfSession(token), SIGN_OUT_NETWORK_TEXT, SIGN_OUT_NETWORK_LINE],
     [unsavedBookDiagramOfSession(token), SIGN_OUT_BOOK_DIAGRAM_TEXT, SIGN_OUT_BOOK_DIAGRAM_LINE],
     [unsavedNetworkBuildsOfSession(token), SIGN_OUT_NETWORK_BUILD_TEXT, SIGN_OUT_NETWORK_BUILD_LINE],
-    [editors.length > 0, signOutCodeDraftsText(editors), signOutCodeDraftsLine(editors)],
+    [editors.length > 0, signOutCodeDraftsText(editors, extras), signOutCodeDraftsLine(editors, extras)],
   ];
   let question = asked;
   for (const [unsaved, text, line] of more) if (unsaved) question = question ? question + " " + line : text;
+  // B7 — the trace-table columns alone never ask; in a question asked anyway they are named too (owner decision of 2026-12-24)
+  if (question && !editors.length && extras.traceColumns) question = question + " " + signOutCodeDraftsLine([], extras);
   return question && solvedMarkCount(sessionStudentId(token)) > 0 ? question + " " + SIGN_OUT_MARKS_LINE : question;
 }
