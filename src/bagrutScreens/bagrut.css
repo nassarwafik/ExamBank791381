@@ -263,6 +263,13 @@
 .eb-bg-interventions-form{ display:flex; flex-wrap:wrap; gap:var(--eb-space-2); align-items:flex-end; }
 .eb-bg-interventions-form label{ display:grid; gap:var(--eb-space-1); }
 
+/* BGR52 — tasks and the exams ahead */
+.eb-bg-task.is-calm{ border-inline-start-color:var(--eb-line-2, var(--eb-line)); }
+.eb-bg-task-actions, .eb-bg-task-outcome{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-2) var(--eb-space-3); }
+.eb-bg-task .eb-bg-interventions-form{ margin-block-start:var(--eb-space-2); }
+.eb-bg-exam-days{ list-style:none; margin:0; padding:0; }
+.eb-bg-exam-days li{ display:flex; flex-wrap:wrap; gap:var(--eb-space-1) var(--eb-space-3); padding:var(--eb-space-2) 0; border-block-end:1px solid var(--eb-line); overflow-wrap:anywhere; }
+
 /* BGR44 — «بناء الطبقة» */
 .eb-bg-build{ display:grid; grid-template-columns:minmax(0,1fr); gap:var(--eb-space-4); scroll-margin-top:80px; }
 .eb-bg-build > p{ margin:0; }

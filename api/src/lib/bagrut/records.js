@@ -12,7 +12,9 @@ const engine = require("../shared-finalization/bagrut/engine/index.js");
 //       grades: { <questionnaire key>: [attempt …] },      // every attempt is kept; the rule set's retake policy picks the one that counts
 //       estimate: null | "eligible" | "chance" | "slim",    // the homeroom teacher's manual estimate (never shown to the student)
 //       staffNote, changeKeys: [<change key> …], updatedAt,
-//       interventions?: [{ interventionId, type, date, followUp, status: "open" | "done", createdAt, createdBy, closedAt?, closedBy? }] }
+//       interventions?: [{ interventionId, type, date, followUp, status: "open" | "done", createdAt, createdBy, closedAt?, closedBy?,
+//                         assignee?, priority?, outcome? }] }     BGR52 (§64): a task — who is responsible (absent: who recorded it), "high" |
+//                         "normal", and how it ended (a fixed list; null: closed without saying)
 //       BGR34: what the staff DID for the student (§48) — a fixed type, its day and a follow-up day; NO free text. Absent = none.
 //       Never shown to the student, never in a report or an export; recorded in the change log like every other change.
 //   platform/bagrut/data/<cohortId>/changes/<inverted stamp>-<ch_16hex>.json     ONE IMMUTABLE DOCUMENT PER CHANGE (create-only)
@@ -41,6 +43,11 @@ const MAX_NOTE = 500, MAX_SESSION = 40, MAX_OPS = 80, MAX_SUBJECTS = 40;
 // BGR34 (§48): the fixed kinds of an intervention (owner default: no free text), and how many one student's record keeps.
 const INTERVENTION_TYPES = ["meeting", "parents", "tutoring", "counselor", "plan"];
 const MAX_INTERVENTIONS = 50;
+// BGR52 (§64): a task's priority and its outcome — fixed lists too (owner decision 2026-12-24: no free text about a student).
+const TASK_PRIORITIES = ["normal", "high"];
+const TASK_OUTCOMES = ["improved", "unchanged", "more", "notDone"];
+/** Who is responsible for a task: whoever it was given to; one recorded before BGR52 stays with whoever recorded it. */
+const responsibleOf = iv => String(iv.assignee || iv.createdBy || "");
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 const validDay = v => typeof v === "string" && DAY_RE.test(v) && new Date(v + "T00:00:00Z").toISOString().slice(0, 10) === v;
 
@@ -72,13 +79,28 @@ async function readRecord(container, cohortId, studentId) {
 const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 const gradeOrNull = v => (v === null || v === undefined || v === "" ? null : v);
 
+/** The task's responsible an op names: `current` when it names none (or the same); otherwise ctx.actor, or one the ROUTE allows (ctx.assignable). */
+function assigneeFor(op, ctx, current) {
+  const wanted = op.assignee === undefined || op.assignee === null || op.assignee === "" ? current : op.assignee;
+  if (wanted !== current && wanted !== ctx.actor && !(Array.isArray(ctx.assignable) && ctx.assignable.includes(wanted))) throw new RecordError(400, "BAGRUT_ASSIGNEE_INVALID");
+  return wanted;
+}
+function priorityFor(op, current) {
+  const wanted = op.priority === undefined || op.priority === null || op.priority === "" ? current : op.priority;
+  if (!TASK_PRIORITIES.includes(wanted)) throw new RecordError(400, "BAGRUT_INTERVENTION_INVALID");
+  return wanted;
+}
+
 /**
  * One operation applied to a record (a copy) → the change it makes, or null when it changes nothing.
  *   grade.set     { questionnaire, attemptId?, status, exam, magen, sessionId }   a new attempt, or an edit of one attempt
  *   grade.delete  { questionnaire, attemptId }                                    the attempt stays in the record, marked deleted
  *   estimate.set  { estimate }      note.set { staffNote }      plan.set { trackId, subjects, schoolItemsDone }
- *   intervention.add   { type, date, followUp }   BGR34: a fixed type, its day, an optional follow-up day (not before it)
- *   intervention.close { interventionId }         BGR34: marked done (kept; nothing is removed)
+ *   intervention.add   { type, date, followUp, assignee?, priority? }   BGR34: a fixed type, its day, an optional follow-up day (not before
+ *                      it); BGR52: given to ctx.actor, or to one of ctx.assignable — then with a follow-up day, or nobody is ever told
+ *   intervention.update { interventionId, assignee?, followUp?, priority? }   BGR52: what an OPEN task's coordinator changes (ctx.manageTasks),
+ *                      and anyone else only in a task of his own that he recorded himself
+ *   intervention.close { interventionId, outcome? }   BGR34: marked done (kept; nothing is removed); BGR52: with its outcome
  *   restore       (internal: a revert) puts back exactly what a change replaced
  *   grade.import  (internal: the Excel import, BGR4) { questionnaire, status, exam } — the WORKBOOK's value of a questionnaire is ONE
  *                 attempt with the fixed id "wb": importing the same value again changes nothing; manual attempts are never touched
@@ -162,11 +184,30 @@ function applyOp(record, op, compiled, ctx) {
     const type = String(op.type || ""), date = String(op.date || "");
     const followUp = op.followUp === null || op.followUp === undefined || op.followUp === "" ? null : String(op.followUp);
     if (!INTERVENTION_TYPES.includes(type) || !validDay(date) || (followUp !== null && (!validDay(followUp) || followUp < date))) throw new RecordError(400, "BAGRUT_INTERVENTION_INVALID");
+    const assignee = assigneeFor(op, ctx, ctx.actor), priority = priorityFor(op, "normal");
+    if (assignee !== ctx.actor && followUp === null) throw new RecordError(400, "BAGRUT_TASK_NEEDS_DAY");
     const list = Array.isArray(record.interventions) ? record.interventions : [];
     if (list.length >= MAX_INTERVENTIONS) throw new RecordError(409, "BAGRUT_TOO_MANY_INTERVENTIONS");
-    const after = { interventionId: "iv_" + crypto.randomBytes(6).toString("hex"), type, date, followUp, status: "open", createdAt: ctx.iso, createdBy: ctx.actor };
+    const after = { interventionId: "iv_" + crypto.randomBytes(6).toString("hex"), type, date, followUp, assignee, priority, status: "open", createdAt: ctx.iso, createdBy: ctx.actor };
     record.interventions = [...list, after];
     return { kind, questionnaire: "", attemptId: after.interventionId, before: null, after };
+  }
+  if (kind === "intervention.update") {
+    const id = String(op.interventionId || "");
+    const list = Array.isArray(record.interventions) ? record.interventions : [];
+    const index = list.findIndex(x => x && x.interventionId === id);
+    if (index < 0) throw new RecordError(404, "BAGRUT_INTERVENTION_NOT_FOUND");
+    const before = list[index];
+    if (ctx.manageTasks !== true && !(before.createdBy === ctx.actor && responsibleOf(before) === ctx.actor)) throw new RecordError(403, "BAGRUT_TASK_NOT_YOURS");
+    if (before.status !== "open") throw new RecordError(409, "BAGRUT_TASK_CLOSED");
+    const followUp = op.followUp === undefined ? before.followUp ?? null : op.followUp === null || op.followUp === "" ? null : String(op.followUp);
+    if (followUp !== null && (!validDay(followUp) || followUp < before.date)) throw new RecordError(400, "BAGRUT_INTERVENTION_INVALID");
+    const assignee = assigneeFor(op, ctx, responsibleOf(before));
+    if (assignee !== ctx.actor && followUp === null && (op.assignee !== undefined || op.followUp !== undefined)) throw new RecordError(400, "BAGRUT_TASK_NEEDS_DAY");
+    const after = { ...before, followUp, assignee, priority: priorityFor(op, before.priority || "normal") };
+    if (after.followUp === (before.followUp ?? null) && after.assignee === responsibleOf(before) && after.priority === (before.priority || "normal")) return null;
+    record.interventions = list.map((x, i) => (i === index ? after : x));
+    return { kind, questionnaire: "", attemptId: id, before, after };
   }
   if (kind === "intervention.close") {
     const id = String(op.interventionId || "");
@@ -175,7 +216,9 @@ function applyOp(record, op, compiled, ctx) {
     if (index < 0) throw new RecordError(404, "BAGRUT_INTERVENTION_NOT_FOUND");
     const before = list[index];
     if (before.status === "done") return null;
-    const after = { ...before, status: "done", closedAt: ctx.iso, closedBy: ctx.actor };
+    const outcome = op.outcome === undefined || op.outcome === null || op.outcome === "" ? null : op.outcome;   // a page opened before BGR52 sends none
+    if (outcome !== null && !TASK_OUTCOMES.includes(outcome)) throw new RecordError(400, "BAGRUT_INTERVENTION_INVALID");
+    const after = { ...before, status: "done", closedAt: ctx.iso, closedBy: ctx.actor, outcome };
     record.interventions = list.map((x, i) => (i === index ? after : x));
     return { kind, questionnaire: "", attemptId: id, before, after };
   }
@@ -199,7 +242,7 @@ async function saveStudent(container, ops, ctx) {
   const next = JSON.parse(JSON.stringify(record));
   const changes = [];
   for (const op of ops) {
-    const change = applyOp(next, op, compiled, { iso, actor, source: ctx.source || "manual" });
+    const change = applyOp(next, op, compiled, { iso, actor, source: ctx.source || "manual", assignable: ctx.assignable, manageTasks: ctx.manageTasks });
     if (change) changes.push(change);
   }
   if (!changes.length) return { ok: true, rev: record.rev, changed: 0, changeKeys: [] };
@@ -336,5 +379,5 @@ function studentResults(compiled, record) {
 
 module.exports = {
   RecordError, CHANGE_KEY_RE, ESTIMATES, WORKBOOK_ATTEMPT_ID, recordName, BAGRUT_CHANGES, changeName, voidName, emptyRecord, readRecord, saveStudent, readChange, revertChange,
-  readFeed, newestChangeKey, changeKeyMs, readStudentHistory, readRosterRecords, studentResults
+  readFeed, newestChangeKey, changeKeyMs, readStudentHistory, readRosterRecords, studentResults, responsibleOf
 };
