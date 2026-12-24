@@ -49,8 +49,11 @@ undefined), and an exam's activity host hands `""` (none) to any activity. Tests
 - **book diagram draft**: `eb.diagramEditor.draft.v2:<owner>` — one per student, as the book had one per device. `owner` is B4's
   `deviceDataOwner(id)` (32 hex of a SHA-256 of a domain-separated id); never the id, never B3's owner.
 - **«ابنِ الشبكة» draft**: `eb.networkBuild.v2:<owner>:<digest>` — the digest is B4's `itemName(owner, "network-build", [blockId])`.
-  **The block id is hashed** rather than kept: a name like `…:m29-l01-p01-build-lan` would tell anyone reading the device's storage
-  which exercises a student opened, which the digest does not (the same choice B4 made for project codes). The cost is nothing on the
+  **The block id is hashed** rather than kept, so it is not in the name **in clear** (the same choice B4 made for project codes). This is
+  **not a secret** (Review Fix 1): the digest is deterministic, its inputs are the owner, which is in clear in the same name, and the block
+  id, which every student of the class can read in the served book, and the scheme is in the public bundle. Someone who knows the scheme
+  can compute the digest of each of the book's exercises and so learn which ones were opened on this device; the digest only keeps that
+  from a casual reader of the storage. The binding to the student is what protects the drafts, not the digest. The cost is nothing on the
   first load: the digest code is B4's, it reaches the exercise through its own lazy chunk (`NetworkBuildActivity` → `deviceData`), and the
   Reader's first-load graph grew by 75 B gzip in all (§6.3).
 - **fail closed**: an owner that is not 32 lowercase hex (an id, a blank, `""`) names **no** draft: the editor and the exercise then keep
@@ -63,7 +66,9 @@ undefined), and an exam's activity host hands `""` (none) to any activity. Tests
   CourseToolDock / StudentToolDock and LearningPageRenderer → LearningActivityHost → the activity (`LearningActivityProps.bookDraftOwner`).
   B5's `networkLabDraftKey` is kept as it is.
 - **another student, same tab**: the editor and the exercise's lab are remounted per name (`key`), so the next student never inherits an
-  open editor's state.
+  open editor's state. Since Review Fix 1 the whole book diagram tool (its open «أرفق بالاستمارة» panel and picture included) and the whole
+  exercise (its `afterQuestions` fold and its last check) are keyed by the draft name too. The real app does not reach this path (the
+  portal unmounts at every sign-out); it is defence in depth.
 
 ## 3. Drafts from before B6
 
@@ -186,3 +191,15 @@ integrity); binding them the same way would be a further phase for the owner to 
 - **Retention** as B4/B5: until the student's own sign-out; a student who only closes the tab leaves their drafts, bound and never shown
   to another student.
 - **The other CE5 book drafts** stay per device (§7, finding).
+
+## 10. Review Fix 1 (independent review of `afd1c0ba`: CLEAN, three recommendations)
+
+- **Wording (RECOMMENDED-1).** §2 now states what the exercise digest hides and what it does not: the exercise id is not in the name in
+  clear, but it is no secret (computable from the book and the owner, which is in the same name).
+- **Screen state keyed by the draft name (RECOMMENDED-2).** `NetworkBuildActivity` renders its exercise with `key` = the draft name, and
+  `StudentToolDock` renders `BookDiagramTool` with `key` = the diagram draft name. A same-tab owner change without a remount by the host
+  therefore folds an `afterQuestions` exercise again and closes an open «أرفق بالاستمارة» panel with the previous student's picture.
+  Fail-first: the three new tests failed on `afd1c0ba` (`expected false to be true` ×2, `expected <section …> to be null`).
+- **Digest pinned (review mutant R03).** A test pins the exact name of a synthetic exercise (computed apart from the code) and that two
+  students' digests of one exercise differ; R03 (`itemName("", …)`) is killed.
+

@@ -259,3 +259,19 @@ describe("B6 — the sign-out asks first about a book drawing and «ابنِ ا�
     expect(Object.keys(localStorage).sort()).toEqual([BOOK_DIAGRAM_DRAFT_KEY, KEY_B].sort());
   });
 });
+
+describe("B6 Review Fix 1 — the book diagram tool's screen state follows the draft name, even without a remount by the host", () => {
+  it("an open «أرفق بالاستمارة» panel holding A's picture closes when the owner becomes B's", { timeout: 30000 }, async () => {
+    globalThis.fetch = vi.fn(async () => ({ ok: false, status: 503, json: async () => ({ ok: false }) } as Response)) as unknown as typeof fetch;
+    const r = render(<StudentToolDock studentTools={TOOLS} labHandoff formAttachToken="st" bookDraftOwner={OA} />);
+    await openEditor();
+    addActor();
+    vi.spyOn(await import("./diagramExport"), "diagramPng").mockResolvedValue(new Blob(["x"], { type: "image/png" }));
+    await click(screen.getByTestId("diagram-attach"));
+    await screen.findByTestId("book-diagram-attach", {}, SLOW);
+    r.rerender(<StudentToolDock studentTools={TOOLS} labHandoff formAttachToken="st" bookDraftOwner={OB} />);
+    await tick(50);
+    expect(screen.queryByTestId("book-diagram-attach")).toBeNull();
+    expect(nodes()).toBe(0);
+  });
+});

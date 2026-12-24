@@ -264,3 +264,16 @@ describe("B6 — a book drawing the editor has not written yet (0.4 s after a ch
     a.drop(); teacher.drop();
   });
 });
+
+describe("B6 Review Fix 1 — the exercise digest is pinned (review mutant R03)", () => {
+  it("PIN: the name of a known synthetic exercise is exactly B4's itemName scheme over the owner AND the exercise", () => {
+    expect(OA).toBe("40df248db81636858ae039c7fc917584");
+    // sha256("tadris-device-data|v1|network-build|" + len:owner + "|" + len:blockId), first 32 hex (computed apart from the code)
+    expect(networkBuildDraftKeyOf(OA, BLOCK)).toBe("eb.networkBuild.v2:40df248db81636858ae039c7fc917584:7a6bcb7e431b4897f76371acf5cbf785");
+  });
+  it("PIN: two exercises of one student, and one exercise of two students, never share a digest", () => {
+    const digestOf = (k: string) => k.slice(k.lastIndexOf(":") + 1);
+    expect(digestOf(BUILD_A)).not.toBe(digestOf(BUILD_A2));
+    expect(digestOf(BUILD_A)).not.toBe(digestOf(BUILD_B));                  // the owner is in the digest, not only in the prefix
+  });
+});

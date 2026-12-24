@@ -146,3 +146,24 @@ describe("B6 — an exam's activity host keeps and reads no activity draft", () 
     expect(Object.keys(localStorage).sort().map(k => k + "=" + localStorage.getItem(k)).join("\n")).toBe(before);
   });
 });
+
+describe("B6 Review Fix 1 — the exercise's screen state follows the draft name, even without a remount by the host", () => {
+  it("an `afterQuestions` exercise A opened (A's own draft) folds again when the owner becomes B's", async () => {
+    localStorage.setItem(KEY_A, network(2));
+    const r = render(<NetworkBuildActivity {...props(OA, {}, true)} />);
+    expect(folded()).toBe(false);
+    await screen.findByTestId("network-lab", {}, SLOW); await tick();
+    r.rerender(<NetworkBuildActivity {...props(OB, {}, true)} />);
+    await tick();
+    expect(folded()).toBe(true);
+    expect(screen.queryByTestId("network-lab")).toBeNull();
+  });
+  it("A opened it with «افتح التمرين» (no draft yet): B is asked to open it again", async () => {
+    const r = render(<NetworkBuildActivity {...props(OA, {}, true)} />);
+    await click(screen.getByRole("button", { name: "افتح التمرين" }));
+    expect(folded()).toBe(false);
+    r.rerender(<NetworkBuildActivity {...props(OB, {}, true)} />);
+    await tick();
+    expect(folded()).toBe(true);
+  });
+});

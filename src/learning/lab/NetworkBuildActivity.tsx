@@ -36,7 +36,13 @@ const ISSUE_TEXT: Readonly<Record<string, string>> = {
   ACTIONS_INVALID: "بعض إعدادات الأجهزة لا تنطبق على شبكتك الحالية (ربما حذفت جهازًا ثم أضفته). امسح إعدادات الأجهزة وأعد برمجتها.",
 };
 
-export default function NetworkBuildActivity({ block, commands, emit, check, bookDraftOwner }: LearningActivityProps) {
+/** B6 Review Fix 1 — the exercise's screen state (its fold, its last check) belongs to the learner whose draft it shows: another draft
+ *  name (another student, same tab) is a fresh exercise, whether or not the host remounts it. */
+export default function NetworkBuildActivity(props: LearningActivityProps) {
+  return <NetworkBuildExercise key={networkBuildDraftName(props.block.id, props.bookDraftOwner) ?? ""} {...props} />;
+}
+
+function NetworkBuildExercise({ block, commands, emit, check, bookDraftOwner }: LearningActivityProps) {
   const task = useMemo(() => readNetworkBuildView(block.config), [block.config]);
   const draftKey = networkBuildDraftName(block.id, bookDraftOwner);
   // after the shell's reset the builder starts FRESH: an empty network, and this exercise's draft is removed

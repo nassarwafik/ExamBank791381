@@ -145,7 +145,8 @@ function ToolBody({ tool, csharp, full = false, incoming, csIncoming, rtIncoming
       keeper={book ? csharp.keeper : undefined} bookColumns={book ? csharp.bookColumns : undefined} /></Suspense>;
     case "automataLab": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل مختبر الآلات…</p>}><AutomataLabTool config={tool} incoming={incoming ?? undefined} full={full} files={book} /></Suspense>;
     case "networkLab": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل مختبر الشبكات…</p>}><NetworkLabTool key={labDraftKey ?? ""} draftKey={book ? labDraftKey : undefined} onDiagram={toDiagram} /></Suspense>;
-    case "diagramEditor": return <BookDiagramTool book={book} labDiagram={labDiagram} formAttachToken={formAttachToken} labDraftKey={labDraftKey} draftKey={diagramDraftKey} ownDraft={ownDiagramDraft} />;
+    // B6 Review Fix 1 — keyed by the draft name: an open «أرفق بالاستمارة» panel (its picture) belongs to the student who drew it
+    case "diagramEditor": return <BookDiagramTool key={diagramDraftKey ?? ""} book={book} labDiagram={labDiagram} formAttachToken={formAttachToken} labDraftKey={labDraftKey} draftKey={diagramDraftKey} ownDraft={ownDiagramDraft} />;
     // WL — the three editors keep a draft on this device in a BOOK only (an exam page never keeps one)
     case "sqlEditor": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل محرّر SQL…</p>}><SqlEditorTool full={full} draft={book} /></Suspense>;
     case "xmlEditor": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل محرّر XML…</p>}><XmlEditorTool full={full} draft={book} /></Suspense>;
