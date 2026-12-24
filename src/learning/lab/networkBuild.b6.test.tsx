@@ -167,3 +167,24 @@ describe("B6 Review Fix 1 — the exercise's screen state follows the draft name
     expect(folded()).toBe(true);
   });
 });
+
+describe("B6 Review Fix 2 — a reset, then another student in the same tab (re-review survivor N7)", () => {
+  it("B starts from B's own draft (not emptied as a fresh reset), and A's draft is left as A last built it", async () => {
+    const at = (reset: number) => ({ commands: { reset, replay: 0 } });
+    localStorage.setItem(KEY_B, network(1));
+    const r = render(<NetworkBuildActivity {...props(OA, at(0))} />);
+    await screen.findByTestId("network-lab", {}, SLOW); await tick();
+    await addPc();
+    r.rerender(<NetworkBuildActivity {...props(OA, at(1))} />);              // A resets the exercise: A's lab is emptied
+    await tick(50);
+    expect(devices()).toBe(0);
+    await addPc();                                                             // A builds again: A's draft holds one device
+    const aDraft = localStorage.getItem(KEY_A);
+    expect(JSON.parse(aDraft!).config.devices).toHaveLength(1);
+    r.rerender(<NetworkBuildActivity {...props(OB, at(1))} />);              // the owner becomes B's; the host's reset count stays 1
+    await screen.findByTestId("network-lab", {}, SLOW); await tick(50);
+    expect(devices()).toBe(1);
+    expect(localStorage.getItem(KEY_B)).toBe(network(1));
+    expect(localStorage.getItem(KEY_A)).toBe(aDraft);
+  });
+});

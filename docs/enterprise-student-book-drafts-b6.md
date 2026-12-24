@@ -55,7 +55,7 @@ undefined), and an exam's activity host hands `""` (none) to any activity. Tests
   can compute the digest of each of the book's exercises and so learn which ones were opened on this device; the digest only keeps that
   from a casual reader of the storage. The binding to the student is what protects the drafts, not the digest. The cost is nothing on the
   first load: the digest code is B4's, it reaches the exercise through its own lazy chunk (`NetworkBuildActivity` → `deviceData`), and the
-  Reader's first-load graph grew by 75 B gzip in all (§6.3).
+  Reader's first-load graph grew by 69 B gzip in all (§6.3).
 - **fail closed**: an owner that is not 32 lowercase hex (an id, a blank, `""`) names **no** draft: the editor and the exercise then keep
   and read nothing. There is **no fall back** to the device-wide name for a student.
 - **decided at the source**: `src/studentTools/bookDiagramDraftName.ts` (`toolBarDiagramDraftKey(book, owner)`, no imports, so the tool
@@ -134,15 +134,18 @@ On the head: 15/15. New-behaviour suites (not fail-first: they use B6's APIs): `
 36 mutants, one at a time, each file restored byte-for-byte and SHA-256 verified; results in the handoff report and
 `B6-mut/results.json` (scratch evidence, not committed).
 
-### 6.3 Bundle (exact gzip bytes, `npm run build`, guard passed on both)
+### 6.3 Bundle (exact gzip bytes, level 9 as the guard; `npm run build` on the baseline and on the final head after Review Fix 2, guard passed on both)
 
-| Measure | `90e8f003` | head | budget |
+| Measure | `90e8f003` | final head | budget |
 |---|---|---|---|
-| Initial JS (5 files) | 122,010 | 122,044 (+34) | 128,000 |
-| Reader first load (8 files) | 43,361 | 43,436 (+75) | 44,032 |
-| `NetworkBuildActivity` chunk | 3,329 | 3,399 | lazy |
-| `NetworkBuildActivity` static closure beyond the initial graph | 3,827 (2 files) | 6,366 (3 files: + `deviceData`, which a student's `StudentReader` already loads) | lazy |
-| `StudentToolDock` chunk | 34,348 | 34,476 | lazy |
+| Initial JS (5 files) | 122,010 | 122,049 (+39) | 128,000 |
+| Reader first load (8 files) | 43,361 | 43,430 (+69; 602 left) | 44,032 |
+| `NetworkBuildActivity` chunk | 3,329 | 3,420 | lazy |
+| `NetworkBuildActivity` static closure beyond the initial graph | 3,827 (2 files) | 6,387 (3 files: + `deviceData`, which a student's `StudentReader` already loads) | lazy |
+| `StudentToolDock` chunk | 34,348 | 34,477 | lazy |
+| `StudentPortal` chunk | 75,985 | 76,323 | lazy |
+
+(The first handoff, `afd1c0ba`, measured 122,044 and 43,436; Review Fix 1 removed the editor's and the lab's own keys, §10.)
 
 No budget changed.
 
@@ -205,3 +208,10 @@ integrity); binding them the same way would be a further phase for the owner to 
   killed.
 - **Digest pinned (review mutant R03).** A test pins the exact name of a synthetic exercise (computed apart from the code) and that two
   students' digests of one exercise differ; R03 (`itemName("", …)`) is killed.
+
+## 11. Review Fix 2 (re-review of `0184acd8`: CLEAN, two optional items)
+
+- **Survivor N7** (`fresh={commands.reset !== 0}` in place of `!== firstReset`): a test now pins "A resets the exercise, then the owner
+  becomes B's in the same tab": B's own draft loads (it is not emptied as a fresh reset) and A's draft is left as A last built it. With
+  N7 planted on `0184acd8` it fails (`expected +0 to be 1`); N7 is killed; it passes on the head.
+- **§6.3** shows the final head's exact gzip bytes.
