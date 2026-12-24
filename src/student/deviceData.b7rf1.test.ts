@@ -83,6 +83,8 @@ describe("B7 RF1 — the sign-out's question names «أمثلتي» and the trac
     writeJournal({ studentId: A, assignmentId: "asg1", attempt: { attemptNumber: 1, startedAt: "2026-03-01T10:00:00.000Z" }, generation: 0, base: {}, answers: { q1: "x" } });
     sessionStorage.setItem("examBankBuilderToken", tokenFor(A));
     expect(plain(signOutQuestionOfSession(tokenFor(A)))).toBe(SIGN_OUT_UNSENT_TEXT + " وسيُحذف أيضًا ما كتبته في محرّرات الكتاب: " + COLUMNS_ONLY + ".");
+    localStorage.setItem(solvedMarkKey(OA, COURSE, "q1"), "1");                          // the «✓ حُلَّ» line stays last (mutation N17)
+    expect(plain(signOutQuestionOfSession(tokenFor(A)))).toBe(SIGN_OUT_UNSENT_TEXT + " وسيُحذف أيضًا ما كتبته في محرّرات الكتاب: " + COLUMNS_ONLY + ". " + SIGN_OUT_MARKS_LINE);
   });
   it("what is named is what «الخروج وحذفها» removes: after it, nothing of A's is named; B's stay", () => {
     seedOthers();
