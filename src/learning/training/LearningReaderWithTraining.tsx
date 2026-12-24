@@ -25,7 +25,7 @@ type View = { kind: "reader"; pageId?: string; presentation?: boolean } | { kind
  *
  * `client === null` → no session → the Reader renders with no training host (generic cards, zero requests).
  */
-export default function LearningReaderWithTraining({ courseId, bookTools, bookColumns, api, onExit, exitLabel, client, actor, onTrainingSubmitted, study = null, codeRun = null, onStudyPointsEarned, initialPageId, initialModuleId, onPageChange: onPageChangeProp, embedded = false, visitedScope, searchScope, onSearchOpen, searchProviderFactory, annotations = null, formAttachToken, networkLabDraftKey }: {
+export default function LearningReaderWithTraining({ courseId, bookTools, bookColumns, api, onExit, exitLabel, client, actor, onTrainingSubmitted, study = null, codeRun = null, onStudyPointsEarned, initialPageId, initialModuleId, onPageChange: onPageChangeProp, embedded = false, visitedScope, searchScope, onSearchOpen, searchProviderFactory, annotations = null, formAttachToken, networkLabDraftKey, bookDraftOwner }: {
   courseId: string;
   /** DG21 — the STUDENT's session for the book's diagram editor «أرفق بالاستمارة» (passed to the reader's tool bar). */
   formAttachToken?: string;
@@ -76,6 +76,9 @@ export default function LearningReaderWithTraining({ courseId, bookTools, bookCo
   /** B5 — the student's own name for the book's network-lab draft, forwarded for STUDENT sessions only: a student session without one
    *  keeps and reads none (never the device-wide draft); a teacher preview keeps the device-wide one, whatever a host passes. */
   networkLabDraftKey?: string;
+  /** B6 — the student's opaque owner for the book's drafts (the diagram editor, «ابنِ الشبكة»), forwarded for STUDENT sessions only on
+   *  the same rule: a student session without one keeps and reads none; a teacher preview keeps the device-wide ones. */
+  bookDraftOwner?: string;
 }) {
   const [view, setView] = useState<View>({ kind: "reader", pageId: initialPageId });
   const [list, setList] = useState<ListState>({ kind: "loading" });
@@ -233,6 +236,7 @@ export default function LearningReaderWithTraining({ courseId, bookTools, bookCo
       searchProviderFactory={searchProviderFactory}
       annotations={actor === "student" ? annotations : null}
       networkLabDraftKey={actor === "student" ? networkLabDraftKey ?? "" : undefined}
+      bookDraftOwner={actor === "student" ? bookDraftOwner ?? "" : undefined}
     />
   );
 }

@@ -23,6 +23,7 @@ import HexBinaryTableTool from "./HexBinaryTableTool";
 import { useFullscreenOverlay } from "../ui/useFullscreenOverlay";
 import { IconMaximize, IconMinimize } from "../icons";
 import { toolBarNetworkLabDraftKey } from "./networkLabDraftName";
+import { toolBarDiagramDraftKey } from "./bookDiagramDraftName";
 import "./studentTools.css";
 // Phase T4 — the plotter carries the graph engine: its own chunk, fetched the first time the student opens it.
 const GraphPlotterTool = lazy(() => import("./GraphPlotterTool"));
@@ -46,8 +47,7 @@ const RegexEditorTool = lazy(() => import("./RegexEditorTool"));
 const RuntimeEditorTool = lazy(() => import("./RuntimeEditorTool"));
 // DG21 — «أرفق بالاستمارة» from the book's diagram editor (a student's book only): its own chunk, fetched on the first attach.
 const BookDiagramAttach = lazy(() => import("../projects/examForm/BookDiagramAttach"));
-/** DG1 — the diagram editor keeps a draft (the last diagram of each kind) in a BOOK only. */
-const DIAGRAM_DRAFT_KEY = "eb.diagramEditor.draft.v1";
+// DG1 — the diagram editor keeps a draft (the last diagram of each kind) in a BOOK only. B6 — which name: bookDiagramDraftName.ts.
 // N1 — the network lab keeps a draft in the browser only in a BOOK (an exam page never keeps one). B5 — which name: networkLabDraftName.ts.
 
 // Phase T2 — the student's tool bar inside a running exam.
@@ -75,8 +75,11 @@ const DIAGRAM_DRAFT_KEY = "eb.diagramEditor.draft.v1";
 /** `networkLabDraftKey` (B5, docs/enterprise-student-network-lab-draft-b5.md): a STUDENT's book reader passes the student's own name for
  *  the network lab's draft (deviceData.ts), which the book's diagram editor «من مختبر الشبكات» reads too; "" (no readable student) →
  *  neither keeps nor reads one. Absent (the teacher's reader) → the device-wide name, as before. Used only with `labHandoff`. */
+/** `bookDraftOwner` (B6, docs/enterprise-student-book-drafts-b6.md): a STUDENT's book reader passes the student's opaque owner, under
+ *  which the book's «محرّر المخططات» keeps the student's own draft; "" (no readable student) → none kept or read. Absent (the teacher's
+ *  reader) → the device-wide draft, as before. Used only with `labHandoff`. */
 type Props = { studentTools: unknown; sectionId?: string; onToolOpen?: (id: StudentToolId) => void; csharpRunner?: CSharpToolRunner; labHandoff?: boolean; csharpDraftKey?: string; formAttachToken?: string;
-  csharpKeeper?: ColumnsKeeper; csharpBookColumns?: BookTraceColumns; networkLabDraftKey?: string };
+  csharpKeeper?: ColumnsKeeper; csharpBookColumns?: BookTraceColumns; networkLabDraftKey?: string; bookDraftOwner?: string };
 type Incoming = LabIncoming;
 /** V27a: a book example handed to the C# editor (a new number each time). */
 type CSharpIncoming = BookProgram & { seq: number };
@@ -99,7 +102,8 @@ class ToolBoundary extends Component<{ children: ReactNode }, { failed: boolean 
 /** DG7 — a network «مختبر الشبكات» hands to «محرّر المخططات» (a new number each time). */
 type LabToDiagram = { lab: NetLab; seq: number };
 /** DG21 — the book's diagram editor, and (for a student) its «أرفق بالاستمارة» panel above it. */
-function BookDiagramTool({ book, labDiagram, formAttachToken, labDraftKey }: { book: boolean; labDiagram?: LabToDiagram | null; formAttachToken?: string; labDraftKey?: string }) {
+function BookDiagramTool({ book, labDiagram, formAttachToken, labDraftKey, draftKey, ownDraft }: { book: boolean; labDiagram?: LabToDiagram | null; formAttachToken?: string; labDraftKey?: string;
+  draftKey?: string; ownDraft: boolean }) {
   const [attach, setAttach] = useState<{ picture: Blob; title: string; seq: number } | null>(null);
   const canAttach = book && !!formAttachToken;
   return (
@@ -110,16 +114,19 @@ function BookDiagramTool({ book, labDiagram, formAttachToken, labDraftKey }: { b
         </Suspense>
       )}
       <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل محرّر المخططات…</p>}>
-        <DiagramEditorTool draftKey={book ? DIAGRAM_DRAFT_KEY : undefined} labDraftKey={book ? labDraftKey : undefined} incomingLab={labDiagram}
+        {/* B6 — a student's own draft (ownDraft) is kept like a project's (keepOnClose: written when the editor closes, at once before
+            the sign-out asks, dropped by its clean-up); the teacher's book (CE5) keeps its earlier behaviour. The whole tool is remounted per
+            draft name (ToolBody's key). */}
+        <DiagramEditorTool draftKey={book ? draftKey : undefined} keepOnClose={book && ownDraft} labDraftKey={book ? labDraftKey : undefined} incomingLab={labDiagram}
           onAttachPicture={canAttach ? (picture, title) => setAttach(a => ({ picture, title, seq: (a?.seq ?? 0) + 1 })) : undefined} />
       </Suspense>
     </>
   );
 }
 
-function ToolBody({ tool, csharp, full = false, incoming, csIncoming, rtIncoming, book = false, toDiagram, labDiagram, formAttachToken, labDraftKey }: {
+function ToolBody({ tool, csharp, full = false, incoming, csIncoming, rtIncoming, book = false, toDiagram, labDiagram, formAttachToken, labDraftKey, diagramDraftKey, ownDiagramDraft = false }: {
   tool: StudentToolConfigV1; csharp: CSharpRun; full?: boolean; incoming?: Incoming | null; csIncoming?: CSharpIncoming | null; rtIncoming?: RuntimeIncoming | null; book?: boolean;
-  toDiagram?: (lab: NetLab) => void; labDiagram?: LabToDiagram | null; formAttachToken?: string; labDraftKey?: string;
+  toDiagram?: (lab: NetLab) => void; labDiagram?: LabToDiagram | null; formAttachToken?: string; labDraftKey?: string; diagramDraftKey?: string; ownDiagramDraft?: boolean;
 }) {
   switch (tool.id) {
     case "calculator": return <CalculatorTool config={tool} />;
@@ -139,7 +146,8 @@ function ToolBody({ tool, csharp, full = false, incoming, csIncoming, rtIncoming
       keeper={book ? csharp.keeper : undefined} bookColumns={book ? csharp.bookColumns : undefined} /></Suspense>;
     case "automataLab": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل مختبر الآلات…</p>}><AutomataLabTool config={tool} incoming={incoming ?? undefined} full={full} files={book} /></Suspense>;
     case "networkLab": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل مختبر الشبكات…</p>}><NetworkLabTool key={labDraftKey ?? ""} draftKey={book ? labDraftKey : undefined} onDiagram={toDiagram} /></Suspense>;
-    case "diagramEditor": return <BookDiagramTool book={book} labDiagram={labDiagram} formAttachToken={formAttachToken} labDraftKey={labDraftKey} />;
+    // B6 Review Fix 1 — keyed by the draft name: an open «أرفق بالاستمارة» panel (its picture) belongs to the student who drew it
+    case "diagramEditor": return <BookDiagramTool key={diagramDraftKey ?? ""} book={book} labDiagram={labDiagram} formAttachToken={formAttachToken} labDraftKey={labDraftKey} draftKey={diagramDraftKey} ownDraft={ownDiagramDraft} />;
     // WL — the three editors keep a draft on this device in a BOOK only (an exam page never keeps one)
     case "sqlEditor": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل محرّر SQL…</p>}><SqlEditorTool full={full} draft={book} /></Suspense>;
     case "xmlEditor": return <Suspense fallback={<p className="stt-hint" role="status">جارٍ تحميل محرّر XML…</p>}><XmlEditorTool full={full} draft={book} /></Suspense>;
@@ -154,7 +162,7 @@ function ToolBody({ tool, csharp, full = false, incoming, csIncoming, rtIncoming
 const toolTitle = (t: StudentToolConfigV1): string =>
   t.id === "calculator" ? (t.variant === "basic" ? "آلة حاسبة" : "آلة حاسبة علمية") : t.id === "formulaSheet" ? t.title : studentToolCatalogEntry(t.id).label;
 
-export default function StudentToolDock({ studentTools, sectionId, onToolOpen, csharpRunner, labHandoff = false, csharpDraftKey, formAttachToken, csharpKeeper, csharpBookColumns, networkLabDraftKey }: Props) {
+export default function StudentToolDock({ studentTools, sectionId, onToolOpen, csharpRunner, labHandoff = false, csharpDraftKey, formAttachToken, csharpKeeper, csharpBookColumns, networkLabDraftKey, bookDraftOwner }: Props) {
   const baseId = useId();
   const spec = useMemo(() => projectStudentToolsForStudent(studentTools), [studentTools]);
   // T14 — running from the C# editor: books only, by the same rule the server applies (it checks again on every run).
@@ -164,6 +172,10 @@ export default function StudentToolDock({ studentTools, sectionId, onToolOpen, c
   // B5 — the network lab's draft: in a book only (an exam holds no name at all); the student's own name, none without one (""),
   // the device-wide name in a teacher's book. The `book ?` guards below stay as a second line.
   const labDraftKey = toolBarNetworkLabDraftKey(labHandoff, networkLabDraftKey);
+  // B6 — the book diagram editor's draft, the same way: in a book only; the student's own (by the opaque owner), none without one,
+  // the device-wide draft in a teacher's book. A student's own draft is kept like a project's (ownDiagramDraft).
+  const diagramDraftKey = toolBarDiagramDraftKey(labHandoff, bookDraftOwner);
+  const ownDiagramDraft = !!diagramDraftKey && bookDraftOwner !== undefined;
   const all = useMemo(() => (spec ? spec.tools.filter(t => studentToolHasUi(t.id)) : []), [spec]);
   const enabled = useMemo(() => enabledToolsForSection(spec, sectionId).filter(t => studentToolHasUi(t.id)), [spec, sectionId]);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -312,7 +324,8 @@ export default function StudentToolDock({ studentTools, sectionId, onToolOpen, c
               </span>
             </header>
             <div className="stt-panel-body"><ToolBoundary><ToolBody tool={t} csharp={csharp} full={isFull} incoming={t.id === "automataLab" ? incoming : null} csIncoming={t.id === "csharpEditor" ? csIncoming : null} rtIncoming={t.id === "runtimeEditor" ? rtIncoming : null} book={labHandoff}
-              toDiagram={toDiagram} labDiagram={t.id === "diagramEditor" ? labDiagram : null} formAttachToken={formAttachToken} labDraftKey={labDraftKey} /></ToolBoundary></div>
+              toDiagram={toDiagram} labDiagram={t.id === "diagramEditor" ? labDiagram : null} formAttachToken={formAttachToken} labDraftKey={labDraftKey}
+              diagramDraftKey={diagramDraftKey} ownDiagramDraft={ownDiagramDraft} /></ToolBoundary></div>
           </section>
         );
       })}

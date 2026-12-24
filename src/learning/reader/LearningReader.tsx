@@ -72,7 +72,7 @@ type ManifestState =
 export default function LearningReader({
   courseId, onExit, api = registryContentApi, exitLabel = "العودة إلى نظرة الكتاب", training, examItems, study, codeRun, initialPageId, initialModuleId, onPageChange,
   initialPresentation, onPresentationChange, embedded = false, visitedScope, searchScope, onSearchOpen, searchProviderFactory, annotations = null, bookTools, bookColumns,
-  visualRun = false, formAttachToken, networkLabDraftKey,
+  visualRun = false, formAttachToken, networkLabDraftKey, bookDraftOwner,
 }: {
   courseId: string;
   /** Phase T11 — the tools the class's teacher chose for this book (student sessions); absent ⇒ the book's built-in set. */
@@ -98,6 +98,9 @@ export default function LearningReader({
   formAttachToken?: string;
   /** B5 — the STUDENT's own name for the book's network-lab draft ("" = none kept or read); absent (the teacher) = the device-wide one. */
   networkLabDraftKey?: string;
+  /** B6 — the STUDENT's opaque owner for the book's drafts (the diagram editor, «ابنِ الشبكة»): "" = none kept or read; absent (the
+   *  teacher) = the device-wide ones. */
+  bookDraftOwner?: string;
   /** The page to open first (validated against the manifest; unknown → first page). Lets a host that swaps the
    *  Reader out (e.g. for a training) remount it on the SAME page. Read once, at manifest load. */
   initialPageId?: string;
@@ -660,7 +663,7 @@ export default function LearningReader({
               </button>
             </div>
           )}
-          {header ? <LearningPageRenderer header={header} body={body} training={training} examItems={examItems} study={study} codeRun={codeRun} bookPages={bookPages} /> : <p className="learning-reader-status" role="status">لا توجد صفحات بعد.</p>}
+          {header ? <LearningPageRenderer header={header} body={body} training={training} examItems={examItems} study={study} codeRun={codeRun} bookPages={bookPages} bookDraftOwner={bookDraftOwner} /> : <p className="learning-reader-status" role="status">لا توجد صفحات بعد.</p>}
           {located && body.kind === "ready" && body.page.blocks.some(b => b.type === "unit-opener") && (
             <UnitContents module={located.module} currentLessonId={located.lesson.id} onSelectPage={selectPage} visited={visitedScope ? visited : undefined} />
           )}
@@ -792,7 +795,7 @@ export default function LearningReader({
       )}
       {/* Phase T7 — the book's student tools. Owner request: they stay available in presentation mode (full screen) too, and the dock
           stays MOUNTED across entering / leaving it (inside the overlay, so inside its focus trap), so an open tool keeps its state. */}
-      <ToolDockBoundary><Suspense fallback={null}><CourseToolDock courseId={courseId} bookTools={bookTools} runHeaders={codeRun?.headers} visualRun={visualRun} formAttachToken={formAttachToken} bookColumns={bookColumns} networkLabDraftKey={networkLabDraftKey} /></Suspense></ToolDockBoundary>
+      <ToolDockBoundary><Suspense fallback={null}><CourseToolDock courseId={courseId} bookTools={bookTools} runHeaders={codeRun?.headers} visualRun={visualRun} formAttachToken={formAttachToken} bookColumns={bookColumns} networkLabDraftKey={networkLabDraftKey} bookDraftOwner={bookDraftOwner} /></Suspense></ToolDockBoundary>
     </div>
   );
 }

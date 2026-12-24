@@ -11,5 +11,6 @@ import type { AssessmentActivityDescriptor } from "./assessmentTypes";
 // AssessmentActivityContext so exams without activities never fetch this chunk.
 export default function AssessmentActivityHost({ descriptor, registry }: { descriptor: AssessmentActivityDescriptor; registry: LearningActivityRegistry }) {
   const block = useMemo(() => toActivityBlock(descriptor), [descriptor]);
-  return <LearningActivityHost block={block} courseId="assessment" registry={registry} builtins={emptyActivityRegistry} />;
+  // B6 — an exam keeps no activity draft on the device, whatever activity a registry holds ("" = none, never the device-wide one).
+  return <LearningActivityHost block={block} courseId="assessment" registry={registry} builtins={emptyActivityRegistry} bookDraftOwner="" />;
 }
