@@ -18,6 +18,12 @@
 //   marker, Review Fix 1), so a cleanup never deletes answers whose attempt is known to still accept them;
 // - a sign-out removes the student's OWN copies (after the page asked, when some are unsent) and every copy no longer needed;
 //   another student's copy that may still be sent is kept for that student.
+//
+// O4 (docs/enterprise-school-lab-mode-o4.md) — «وضع مختبر المدرسة», a per-class teacher toggle: when the assignment's class has it on
+// (`perTab`), the copy is kept in this browser tab only (sessionStorage, gone with the tab) instead of on the device. It is read back
+// like any write; when the tab cannot keep it, it is kept on the device as before (an unsent answer is never dropped for privacy), and
+// once it is kept in one place the other place's copy of the same binding leaves. Reads, the housekeeping and the sign-out look in
+// both places. Without lab mode nothing written to the device changes.
 import { copyBinding, copyOwner, mayStillBeNeeded, NO_END_BACKSTOP_MS, STRICT_EXIT_DURABLE_PREFIX } from "./deviceBinding";
 
 export type JournalAttempt = { attemptNumber: number; startedAt: string; attemptEpoch?: number } | null;
@@ -31,7 +37,8 @@ export type AnswerJournal<A> = {
 };
 // `endsInMs`: the time left before the attempt's last known end, on the page's server-anchored clock (null / absent = none known);
 // the copy records that end on the device clock (housekeeping only).
-export type JournalEntry<A> = Omit<AnswerJournal<A>, "at" | "until"> & { studentId: string; assignmentId: string; endsInMs?: number | null };
+// O4: `perTab` (lab mode of the assignment's class) — keep the copy in this tab only; absent / false = on the device, as before.
+export type JournalEntry<A> = Omit<AnswerJournal<A>, "at" | "until"> & { studentId: string; assignmentId: string; endsInMs?: number | null; perTab?: boolean };
 
 const PREFIX = "examBankAnswerJournal:v2:";
 const LEGACY_PREFIX = "examBankAnswerJournal:v1:";      // D1's name: the ids in clear (read, then moved or pruned)
@@ -42,6 +49,24 @@ const keyOf = (binding: string) => PREFIX + binding;
 const legacyKeyOf = (studentId: string, assignmentId: string) => LEGACY_PREFIX + studentId + ":" + assignmentId;
 const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
 const store = (): Storage | null => { try { return typeof localStorage === "undefined" ? null : localStorage; } catch { return null; } };
+// O4 — this tab's storage (lab mode's copies).
+const tabStore = (): Storage | null => { try { return typeof sessionStorage === "undefined" ? null : sessionStorage; } catch { return null; } };
+/**
+ * O4 — while this tab keeps a copy that may still be sent (lab mode), closing or reloading the tab asks first (the browser's own
+ * question), on every screen of the tab: the exam page, the portal, the Reader, the sign-in page after an expired session. Registered
+ * once, only when this tab keeps such a copy; never without lab mode.
+ */
+let tabGuarded = false;
+function guardTab(): void {
+  if (tabGuarded || typeof window === "undefined") return;
+  tabGuarded = true;
+  window.addEventListener("beforeunload", event => {
+    const t = tabStore();
+    let unsent = false;
+    try { unsent = !!t && scan(store(), Date.now()).some(c => c.in === t && c.needed); } catch { unsent = false; }
+    if (unsent) { event.preventDefault(); event.returnValue = ""; }
+  });
+}
 const keysWith = (s: Storage, prefix: string): string[] => {
   const keys: string[] = [];
   for (let i = 0; i < s.length; i++) { const k = s.key(i); if (k && k.startsWith(prefix)) keys.push(k); }
@@ -66,7 +91,7 @@ const bodyOk = (j: Record<string, unknown>) => attemptOk(j.attempt) && typeof j.
 const pick = <A>(j: Record<string, unknown>, until: number): AnswerJournal<A> =>
   ({ attempt: j.attempt as JournalAttempt, generation: j.generation as number, base: j.base as Record<string, A>, answers: j.answers as Record<string, A>, at: j.at as number, until });
 /** A stored v2 record, when it is well formed, bound to `binding` / `owner` and still needed at `now`; else null. */
-function parseV2<A>(s: Storage, raw: string | null, binding: string, owner: string, now: number): AnswerJournal<A> | null {
+function parseV2<A>(s: Storage | null, raw: string | null, binding: string, owner: string, now: number): AnswerJournal<A> | null {
   if (!raw) return null;
   const j = JSON.parse(raw) as unknown;
   if (!isRecord(j) || j.v !== 2 || j.binding !== binding || j.owner !== owner || !bodyOk(j)) return null;
@@ -80,9 +105,9 @@ const untilOf = (j: Record<string, unknown>) => typeof j.until === "number" && N
  * it ends the attempt, so such a copy is exempt from the 30-day backstop and lives as long as the marker (its known end, when one is
  * recorded, still applies to both).
  */
-function exitPendingFor(s: Storage, j: Record<string, unknown>, now: number): boolean {
+function exitPendingFor(s: Storage | null, j: Record<string, unknown>, now: number): boolean {
   const a = j.attempt;
-  if (!isRecord(a) || typeof j.binding !== "string") return false;
+  if (!s || !isRecord(a) || typeof j.binding !== "string") return false;
   try {
     const m = JSON.parse(s.getItem(STRICT_EXIT_DURABLE_PREFIX + j.binding) || "null") as unknown;
     if (!isRecord(m) || m.binding !== j.binding || m.owner !== j.owner) return false;
@@ -90,7 +115,7 @@ function exitPendingFor(s: Storage, j: Record<string, unknown>, now: number): bo
     return mayStillBeNeeded(typeof m.at === "number" && Number.isFinite(m.at) ? m.at : now, untilOf(m), now, Infinity);
   } catch { return false; }
 }
-const backstopOf = (s: Storage, j: Record<string, unknown>, now: number) => exitPendingFor(s, j, now) ? Infinity : NO_END_BACKSTOP_MS;
+const backstopOf = (s: Storage | null, j: Record<string, unknown>, now: number) => exitPendingFor(s, j, now) ? Infinity : NO_END_BACKSTOP_MS;
 /** A copy written by the earlier version (v1): its own validation and its own 3-day lifetime, unchanged. */
 function parseV1<A>(raw: string | null, studentId: string, assignmentId: string, now: number): AnswerJournal<A> | null {
   if (!raw) return null;
@@ -106,25 +131,57 @@ const serialize = <A>(binding: string, owner: string, j: AnswerJournal<A>) =>
  * the same student and assignment (Review Fix 1, F1). A full or blocked storage, or one that silently drops the write, leaves the
  * earlier copy where it is: it is never removed before its answers are stored again or sent.
  */
-function storeCopy(s: Storage, binding: string, value: string, legacy: string): void {
+// O4: `into` = where the copy is kept (the device, or this tab in lab mode); the earlier version's copy is on the device; `other` = the
+// other place, whose copy of the same binding leaves too once this one reads back. Answers whether the copy is kept (read back).
+function storeCopy(into: Storage, binding: string, value: string, legacy: string, device: Storage | null, other: Storage | null): boolean {
   try {
-    s.setItem(keyOf(binding), value);
-    if (s.getItem(keyOf(binding)) === value) s.removeItem(legacy);
-  } catch { /* storage full / blocked → the earlier copy stays; the server autosave is the only other copy, as before */ }
+    into.setItem(keyOf(binding), value);
+    if (into.getItem(keyOf(binding)) !== value) return false;
+    device?.removeItem(legacy);
+    other?.removeItem(keyOf(binding));   // O4 — a copy written before the class's lab mode changed
+    return true;
+  } catch { return false; /* storage full / blocked → the earlier copy stays; the server autosave is the only other copy, as before */ }
 }
 
 export function writeJournal<A>(entry: JournalEntry<A>): void {
   const binding = copyBinding(entry.studentId, entry.assignmentId), s = store();
-  if (!binding || !s) return;
+  const tab = entry.perTab === true ? tabStore() : null;
+  if (!binding || (!s && !tab)) return;
   const now = Date.now();
   const until = typeof entry.endsInMs === "number" && Number.isFinite(entry.endsInMs) ? Math.max(1, now + entry.endsInMs) : 0;
-  storeCopy(s, binding, serialize(binding, copyOwner(entry.studentId), { attempt: entry.attempt, generation: entry.generation, base: entry.base, answers: entry.answers, at: now, until }),
-    legacyKeyOf(entry.studentId, entry.assignmentId));   // the copy then lives under its opaque name only
+  const value = serialize(binding, copyOwner(entry.studentId), { attempt: entry.attempt, generation: entry.generation, base: entry.base, answers: entry.answers, at: now, until });
+  const legacy = legacyKeyOf(entry.studentId, entry.assignmentId);
+  // O4 — lab mode: this tab only; the device's copy leaves once it reads back. A tab that cannot keep it → the device, as before.
+  if (tab && storeCopy(tab, binding, value, legacy, s, s)) { guardTab(); return; }
+  if (s) storeCopy(s, binding, value, legacy, s, tabStore());   // the copy then lives under its opaque name only
 }
 
 export function readJournal<A>(studentId: string, assignmentId: string): AnswerJournal<A> | null {
   const binding = copyBinding(studentId, assignmentId), s = store();
-  if (!binding || !s) return null;
+  if (!binding) return null;
+  // O4 — a copy kept in this tab (lab mode) is read too; of two copies of the same binding the later write is the one restored.
+  const inTab = readTabCopy<A>(binding, copyOwner(studentId), s);
+  if (!s) return inTab;
+  const onDevice = readDeviceCopy<A>(s, binding, studentId, assignmentId);
+  return inTab && (!onDevice || inTab.at >= onDevice.at) ? inTab : onDevice;
+}
+
+/** O4 — this tab's copy of the binding, when it is well formed, bound to the owner and still needed; a malformed one is removed. */
+function readTabCopy<A>(binding: string, owner: string, device: Storage | null): AnswerJournal<A> | null {
+  const t = tabStore();
+  if (!t) return null;
+  try {
+    const raw = t.getItem(keyOf(binding));
+    if (raw === null) return null;
+    let j: AnswerJournal<A> | null = null;
+    try { j = parseV2<A>(device, raw, binding, owner, Date.now()); } catch { j = null; }
+    if (!j) t.removeItem(keyOf(binding));
+    else guardTab();
+    return j;
+  } catch { return null; }
+}
+
+function readDeviceCopy<A>(s: Storage, binding: string, studentId: string, assignmentId: string): AnswerJournal<A> | null {
   const now = Date.now();
   try {
     const raw = s.getItem(keyOf(binding));
@@ -142,7 +199,7 @@ export function readJournal<A>(studentId: string, assignmentId: string): AnswerJ
     // Moved to its opaque name (same content, same age: its 3-day lifetime is kept as its end). Review Fix 1 (F1): the move is tried
     // on its own and the record read is returned whatever happens to it — a full storage no longer turns it into "no copy".
     const moved: AnswerJournal<A> = { ...j1, until: j1.at };
-    storeCopy(s, binding, serialize(binding, copyOwner(studentId), moved), legacy);
+    storeCopy(s, binding, serialize(binding, copyOwner(studentId), moved), legacy, s, null);
     return moved;
   } catch { return null; }
 }
@@ -155,31 +212,37 @@ export function readJournal<A>(studentId: string, assignmentId: string): AnswerJ
  */
 export function clearJournal(studentId: string, assignmentId: string, answersSent = true): void {
   const binding = copyBinding(studentId, assignmentId), s = store();
-  if (!binding || !s) return;
-  try { s.removeItem(keyOf(binding)); if (answersSent) s.removeItem(legacyKeyOf(studentId, assignmentId)); } catch { /* ignore */ }
+  if (!binding) return;
+  if (s) try { s.removeItem(keyOf(binding)); if (answersSent) s.removeItem(legacyKeyOf(studentId, assignmentId)); } catch { /* ignore */ }
+  try { tabStore()?.removeItem(keyOf(binding)); } catch { /* ignore */ }   // O4 — this tab's copy (lab mode) goes too
 }
 
-type Scan = { key: string; owner: string; needed: boolean; legacy: boolean };
-/** Every exam answer copy on this device: who owns it (opaque) and whether it may still be needed. Unreadable → not needed. */
-function scan(s: Storage, now: number): Scan[] {
+// O4: `in` = where the copy is kept (the device, or this tab in lab mode).
+type Scan = { key: string; owner: string; needed: boolean; legacy: boolean; in: Storage };
+/** Every exam answer copy on this device and in this tab: who owns it (opaque) and whether it may still be needed. Unreadable → not needed. */
+function scan(s: Storage | null, now: number): Scan[] {
   const out: Scan[] = [];
-  for (const key of keysWith(s, PREFIX)) {
+  // O4 — this tab's copies (lab mode) are judged like the device's (the strict-exit markers stay on the device)
+  const tab = tabStore();
+  for (const where of [s, tab]) if (where) for (const key of keysWith(where, PREFIX)) {
+    if (where === tab) guardTab();
     let owner = "", needed = false;
     try {
-      const j = JSON.parse(s.getItem(key) || "null") as unknown;
+      const j = JSON.parse(where.getItem(key) || "null") as unknown;
       if (isRecord(j) && j.v === 2 && typeof j.owner === "string" && typeof j.binding === "string" && key === keyOf(j.binding) && bodyOk(j)) {
         owner = j.owner;
         needed = mayStillBeNeeded(j.at as number, untilOf(j), now, backstopOf(s, j, now));
       }
     } catch { /* unreadable → not needed */ }
-    out.push({ key, owner, needed, legacy: false });
+    out.push({ key, owner, needed, legacy: false, in: where });
   }
+  if (!s) return out;
   for (const key of keysWith(s, LEGACY_PREFIX)) {
     const rest = key.slice(LEGACY_PREFIX.length), sid = rest.slice(0, rest.indexOf(":"));
     let needed = false;
     try { const at = Number((JSON.parse(s.getItem(key) || "null") as { at?: unknown } | null)?.at); needed = now - at < JOURNAL_TTL_MS; }
     catch { /* unreadable → not needed */ }
-    out.push({ key, owner: sid ? copyOwner(sid) : "", needed, legacy: true });
+    out.push({ key, owner: sid ? copyOwner(sid) : "", needed, legacy: true, in: s });
   }
   return out;
 }
@@ -190,18 +253,22 @@ function scan(s: Storage, now: number): Scan[] {
  * pages open after a sign-in.
  */
 export function pruneJournals(now = Date.now()): void {
-  const s = store();
-  if (!s) return;
-  try { for (const c of scan(s, now)) if (!c.needed) s.removeItem(c.key); } catch { /* ignore */ }
+  try { for (const c of scan(store(), now)) if (!c.needed) c.in.removeItem(c.key); } catch { /* ignore */ }
 }
 /** @deprecated D1's name; the same housekeeping (B3: by the attempt's end, not only by age). */
 export const pruneExpiredJournals = (): void => pruneJournals();
 
 /** How many copies of THIS student on the device still hold answers that may be sent (the sign-out asks before removing them). */
 export function unsentJournalCount(studentId: string, now = Date.now()): number {
-  const owner = copyOwner(studentId), s = store();
-  if (!owner || !s) return 0;
-  try { return scan(s, now).filter(c => c.owner === owner && c.needed).length; } catch { return 0; }
+  const owner = copyOwner(studentId);
+  if (!owner) return 0;
+  try { return scan(store(), now).filter(c => c.owner === owner && c.needed).length; } catch { return 0; }
+}
+/** O4 — how many of those are kept in this tab only (lab mode): they leave with the tab, so closing it asks first (StudentPortal). */
+export function unsentTabCopyCount(studentId: string, now = Date.now()): number {
+  const owner = copyOwner(studentId), t = tabStore();
+  if (!owner || !t) return 0;
+  try { return scan(store(), now).filter(c => c.in === t && c.owner === owner && c.needed).length; } catch { return 0; }
 }
 
 /**
@@ -210,7 +277,6 @@ export function unsentJournalCount(studentId: string, now = Date.now()): number 
  * the housekeeping (that session could not have written a copy: no id, no copy).
  */
 export function clearJournalsAtSignOut(studentId: string, now = Date.now()): void {
-  const owner = copyOwner(studentId), s = store();
-  if (!s) return;
-  try { for (const c of scan(s, now)) if (!c.needed || (owner && c.owner === owner)) s.removeItem(c.key); } catch { /* ignore */ }
+  const owner = copyOwner(studentId);
+  try { for (const c of scan(store(), now)) if (!c.needed || (owner && c.owner === owner)) c.in.removeItem(c.key); } catch { /* ignore */ }
 }

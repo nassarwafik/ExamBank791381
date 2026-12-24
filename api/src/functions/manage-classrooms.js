@@ -32,6 +32,7 @@ const { createPendingGradingReader, pendingForClassMembers, pendingClassMessage 
 const { loadDocs } = require("../lib/classes-students-read-cache");
 const { teacherCourseDecision, courseRefusal } = require("../lib/access/course-access");   // Tadris+ P5-A
 const { classTypeOf, parseClassType, applyClassType } = require("../lib/class-type");   // Tadris+ TU1
+const { labModeOf, parseLabMode, applyLabMode, labModeField } = require("../lib/class-lab-mode");   // Tadris+ O4
 
 /**
  * Validates + normalizes the teacher-typed class labels (NFC, invisible/bidi characters removed, whitespace
@@ -115,6 +116,7 @@ async function listClasses(container, dl, tenant = null) {
       programCode: String(document.programCode || ""),
       programCodes: getClassProgramCodes(document),
       classType: classTypeOf(document),   // Tadris+ TU1: "regular" | "tutoring"
+      ...labModeField(document),   // Tadris+ O4: `labMode: true` only when on (a class without it keeps the pre-O4 row)
       active: document.active !== false,
       status: normalizeClassStatus(document),
       archivedAt: document.archivedAt || "",
@@ -390,6 +392,35 @@ async function handler(request, deps = {}, obs = null) {
         return { status: 200, jsonBody: { ok: true, classType: classTypeOf(updated) } };
       } catch (mutateError) {
         if (mutateError instanceof NoChange) return { status: 200, jsonBody: { ok: true, classType: classTypeOf(mutateError.document), unchanged: true } };
+        if (mutateError instanceof StorageConflictError) return { status: 503, jsonBody: { ok: false, error: CONFLICT_MESSAGE } };
+        if (mutateError?.httpStatus) return { status: mutateError.httpStatus, jsonBody: { ok: false, error: mutateError.message } };
+        throw mutateError;
+      }
+    }
+
+    // Tadris+ O4 — setLabMode {classId, labMode}: «وضع مختبر المدرسة» on / off (docs/enterprise-school-lab-mode-o4.md). The same rules as
+    // setClassType: CAS-protected; touches ONLY labMode + updatedAt; an archived class is read-only (403); the current value writes and
+    // audits nothing; a missing or non-boolean value is refused (400), never defaulted. Off removes the field (the pre-O4 document).
+    if (action === "setlabmode") {
+      const classId = String(body?.classId || "").trim();
+      if (!classId) return { status: 400, jsonBody: { ok: false, error: "classId is required." } };
+      const wanted = parseLabMode(body?.labMode);
+      if (!wanted.ok) return { status: 400, jsonBody: { ok: false, code: "LAB_MODE_INVALID", error: wanted.error } };
+      let before = false;
+      try {
+        const updated = await mut(container, CLASS_PREFIX + classId + ".json", current => {
+          if (!current) { const notFound = new Error("الصف غير موجود."); notFound.httpStatus = 404; throw notFound; }
+          if (normalizeClassStatus(current) === "archived") { const blocked = new Error("الصف مؤرشف — لا يمكن تغيير إعداداته."); blocked.httpStatus = 403; throw blocked; }
+          before = labModeOf(current);
+          if (before === wanted.value) throw new NoChange(current);
+          applyLabMode(current, wanted.value);
+          current.updatedAt = new Date().toISOString();
+          return current;
+        });
+        await rec(container, { actor: auth.user?.sub, action: "class.setLabMode", targetType: "class", targetId: classId, targetLabel: String(updated.name || ""), details: { from: before, to: wanted.value } });
+        return { status: 200, jsonBody: { ok: true, classId, labMode: labModeOf(updated) } };
+      } catch (mutateError) {
+        if (mutateError instanceof NoChange) return { status: 200, jsonBody: { ok: true, classId, labMode: labModeOf(mutateError.document), unchanged: true } };
         if (mutateError instanceof StorageConflictError) return { status: 503, jsonBody: { ok: false, error: CONFLICT_MESSAGE } };
         if (mutateError?.httpStatus) return { status: mutateError.httpStatus, jsonBody: { ok: false, error: mutateError.message } };
         throw mutateError;

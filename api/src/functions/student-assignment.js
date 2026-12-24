@@ -70,6 +70,10 @@ function preStartAssignment(a,timed,attemptPolicy){
 function preStartCover(cover){return hydrateBankAssets({coverPage:cover}).coverPage||cover}
 function presentationForPreStart(raw){return raw===undefined||raw===null?undefined:projectPresentationForStudent(raw)}
 const {studentAssignmentAccess}=require("../lib/student-class-access");   // Tadris+ P11-A
+// Tadris+ O4 — «وضع مختبر المدرسة» of the assignment's OWN class reaches the exam page with the assignment (`labMode: true` only when on;
+// an assignment of a class without it is answered exactly as before). It decides only where the page keeps its device copy of unsent
+// answers (docs/enterprise-school-lab-mode-o4.md); no save, deadline or grade depends on it.
+const {labModeField}=require("../lib/class-lab-mode");
 // `deps` is an optional dependency-injection seam for unit tests (production passes nothing).
 async function handler(request,deps={},obs=null){
  const ras=deps.requireActiveStudentSession||requireActiveStudentSession,dl=deps.downloadJsonOrNull||downloadJsonOrNull;
@@ -90,9 +94,9 @@ async function handler(request,deps={},obs=null){
   // the student could read the questions in DevTools before pressing Start). Only after startAttempt
   // (activeAttempt exists — live or expired) is the full student-sanitized exam returned. Legacy untimed
   // (requiresStart false) keeps its historical behavior and receives the full exam immediately.
-  if(ts.requiresStart&&(!ts.activeAttempt||ts.activeAttempt.status==="paused")){return {status:200,jsonBody:{ok:true,assignment:preStartAssignment(a,ts.timed,ts.attemptPolicy)}}}
+  if(ts.requiresStart&&(!ts.activeAttempt||ts.activeAttempt.status==="paused")){return {status:200,jsonBody:{ok:true,assignment:{...preStartAssignment(a,ts.timed,ts.attemptPolicy),...labModeField(access.classroom)}}}}
   const effectiveDueAt=av.effectiveDueAt;
-  return {status:200,jsonBody:{ok:true,assignment:{assignmentId:a.assignmentId,title:a.title,instructions:a.instructions,openAt:a.openAt||"",dueAt:a.dueAt||"",effectiveDueAt,maxAttempts:Math.max(1,Number(a.maxAttempts||1)),durationMinutes:Number(a.durationMinutes||0),sourceExamTitle:a.sourceExamTitle||"",questionCount:Number(a.questionCount||0),totalMarks:Number(a.totalMarks||0),attemptPolicy:ts.attemptPolicy,...typeField(a),exam:studentExam(a.examSnapshot,deliveryGeneration(id,student.userId,s,ts),a)}}};
+  return {status:200,jsonBody:{ok:true,assignment:{assignmentId:a.assignmentId,title:a.title,instructions:a.instructions,openAt:a.openAt||"",dueAt:a.dueAt||"",effectiveDueAt,maxAttempts:Math.max(1,Number(a.maxAttempts||1)),durationMinutes:Number(a.durationMinutes||0),sourceExamTitle:a.sourceExamTitle||"",questionCount:Number(a.questionCount||0),totalMarks:Number(a.totalMarks||0),attemptPolicy:ts.attemptPolicy,...typeField(a),exam:studentExam(a.examSnapshot,deliveryGeneration(id,student.userId,s,ts),a),...labModeField(access.classroom)}}};
  }catch(e){obs?.logError("student.assignment.error",e);return {status:500,jsonBody:{ok:false,error:"تعذر فتح الواجب حاليًا."}}}
 }
 app.http("studentAssignment",{methods:["GET"],authLevel:"anonymous",route:"student-assignment/{assignmentId}",handler:withObservability("student-assignment",handler)});

@@ -20,6 +20,7 @@ const ROUTE_CAPABILITIES = Object.freeze({
     setprograms: "projects.tracker.manage", setprogram: "projects.tracker.manage", setlearningcoursemodules: "learning.module.release", setlearningcoursereleases: "learning.module.release", setlearningcoursetools: "learning.module.release", setlearningtracecolumns: "learning.module.release", removelearningcourse: "learning.course.assign",
     reconcileroster: "students.student.edit",
     setclasstype: "classes.class.manage",   // Tadris+ TU1: regular ↔ tutoring is managing the class (no new capability)
+    setlabmode: "classes.class.manage",   // Tadris+ O4: «وضع مختبر المدرسة» is a class setting (no new capability)
     "*": "classes.class.manage"
   },
   "manage-students.js": {

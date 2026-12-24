@@ -16,7 +16,8 @@ export type LearningCatalogModule = { moduleId: string; title: string; order: nu
 export type LearningCatalogCourse = { courseId: string; title: string; subject: string; modules: LearningCatalogModule[] };
 /** Tadris+ TU1 — «صف عادي» / «تعليم فردي». Omitted by an older API → regular. */
 export type ClassType = "regular" | "tutoring";
-export type Classroom = { classId: string; name: string; grade: string; schoolYear: string; classType?: ClassType; programCode?: string; programCodes?: string[]; active: boolean; status?: string; archivedAt?: string; archivedBy?: string; archiveReason?: string; graduationYear?: string; studentCount: number; createdAt: string; learningMaterials?: ClassLearningMaterial[] };
+// Tadris+ O4 — `labMode: true` only when the class's «وضع مختبر المدرسة» is on (the server omits it otherwise).
+export type Classroom = { classId: string; name: string; grade: string; schoolYear: string; classType?: ClassType; labMode?: boolean; programCode?: string; programCodes?: string[]; active: boolean; status?: string; archivedAt?: string; archivedBy?: string; archiveReason?: string; graduationYear?: string; studentCount: number; createdAt: string; learningMaterials?: ClassLearningMaterial[] };
 export type ProjectOption = { projectCode: string; title: string };
 /** Photo METADATA only (the bytes are served by /api/student-profile-photo on demand); null = no photo. */
 export type ProfilePhotoMeta = { version: number; updatedAt: string };

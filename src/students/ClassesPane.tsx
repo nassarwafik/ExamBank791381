@@ -35,6 +35,8 @@ export type ClassesPaneProps = {
   onEdit?: (classroom: Classroom) => void;
   /** Tadris+ TU1 — regular ↔ tutoring. Omitted → no item (older hosts). */
   onSetType?: (classroom: Classroom, classType: "regular" | "tutoring") => void;
+  /** Tadris+ O4 — «وضع مختبر المدرسة» on / off. Omitted → no item (older hosts). The server decides (classes.class.manage). */
+  onSetLabMode?: (classroom: Classroom, labMode: boolean) => void;
   onRefresh: () => void;
   loading: boolean;
   /** Phase S.0 — the classes read failed: an error with «إعادة المحاولة», never «no classes yet». */
@@ -134,6 +136,7 @@ export default function ClassesPane(p: ClassesPaneProps) {
                 <ClassMeta classroom={classroom} />
                 <span className="eb-class-chips">
                   {classroom.classType === "tutoring" && <span className="eb-chip is-tutoring">تعليم فردي</span>}
+                  {classroom.labMode === true && <span className="eb-chip">مختبر المدرسة</span>}
                   {codes.length ? codes.map(code => <span key={code} className="eb-chip">{p.projectTitle(code)}</span>) : <span className="eb-chip is-muted">بدون مشروع</span>}
                 </span>
                 {!active && (() => {
@@ -154,6 +157,12 @@ export default function ClassesPane(p: ClassesPaneProps) {
                 )}
                 {active && p.onEdit && can("classes.class.manage") && <button type="button" className="eb-menu-item" onClick={() => p.onEdit?.(classroom)} disabled={p.busy}><IconEdit size={16} />تعديل بيانات الصف</button>}
                 {active && p.onSetType && can("classes.class.manage") && <button type="button" className="eb-menu-item" onClick={() => p.onSetType?.(classroom, classroom.classType === "tutoring" ? "regular" : "tutoring")} disabled={p.busy}>{classroom.classType === "tutoring" ? "تحويل إلى صف عادي" : "تحويل إلى تعليم فردي"}</button>}
+                {active && p.onSetLabMode && can("classes.class.manage") && (   /* Tadris+ O4: presentation only — the server asks the same capability */
+                  <div className="eb-menu-group" role="group" aria-label="أجهزة مشتركة">
+                    <span className="eb-menu-label">أجهزة مشتركة</span>
+                    <label className={"eb-menu-check" + (classroom.labMode === true ? " is-on" : "")}><input type="checkbox" checked={classroom.labMode === true} disabled={p.busy} onChange={e => p.onSetLabMode?.(classroom, e.target.checked)} />وضع مختبر المدرسة</label>
+                  </div>
+                )}
                 {active && p.isGraduationEligible(classroom) && can("classes.class.manage") && <button type="button" className="eb-menu-item" onClick={() => p.onGraduate(classroom)} disabled={p.busy}><IconGraduation size={16} />تخريج وأرشفة الصف</button>}
                 {can("classes.class.manage") && <button type="button" className="eb-menu-item" onClick={() => p.onToggleArchive(classroom)} disabled={p.busy}>{active ? <><IconArchive size={16} />أرشفة الصف</> : <><IconRestore size={16} />استعادة الصف</>}</button>}
               </ActionMenu>

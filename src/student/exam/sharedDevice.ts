@@ -11,7 +11,9 @@
 // drafts; the sign-out asks first when the diagram draft holds a drawing or an exercise draft holds a network.
 // B7 (docs/enterprise-student-code-editor-drafts-b7.md) — and the student's code editors' drafts in the books (C# and «أمثلتي», SQL, XML,
 // HTML + CSS, Regex, runtime; the C# trace table's columns): the sign-out asks first, in one line naming the editors that hold some.
-import { studentIdFromToken, unsentJournalCount, clearJournalsAtSignOut } from "./answerJournal";
+// O4 (docs/enterprise-school-lab-mode-o4.md) — «وضع مختبر المدرسة»: when some of the student's unsent answers are kept in this tab only, the
+// question says so (they also leave when the tab closes). What the sign-out removes is unchanged.
+import { studentIdFromToken, unsentJournalCount, unsentTabCopyCount, clearJournalsAtSignOut } from "./answerJournal";
 import { pruneDeviceCopies } from "./strictExitMarker";
 import {
   bookCSharpDraftPrefix, bookCSharpExtras, bookDiagramDraftKey, clearStudentDeviceData, PROJECT_DIAGRAM_DRAFT_PREFIX, PROJECT_DIAGRAMS_BUTTON, solvedMarkCount, tidyLegacyDeviceData, unsavedBookDiagram,
@@ -69,6 +71,8 @@ export function clearCopiesAtSignOut(token = ""): void {
   tidyLegacyDeviceData(); clearStudentDeviceData(studentId);
 }
 
+/** O4 — one more line when some of the unsent answers are kept in this tab only (the class's «وضع مختبر المدرسة»). */
+export const SIGN_OUT_LAB_LINE = "وفي وضع مختبر المدرسة تبقى إجاباتك هذه في هذا التبويب فقط، وتُحذف أيضًا إذا أغلقته.";
 export const SIGN_OUT_UNSENT_TEXT = "على هذا الجهاز إجابات لك لم تصل إلى الخادم بعد. افتح الواجب واتصل بالإنترنت ليُرسلها. إذا خرجت الآن فستُحذف من هذا الجهاز.";
 // B4 — how to keep the drawing, by the buttons' own labels: the project page's (deviceData.ts) and the editor's «المزيد» menu
 // (DiagramEditorTool.tsx; a test ties each label to the button the student sees).
@@ -170,7 +174,8 @@ export function signOutQuestionOfSession(token = ""): string {
     [unsavedNetworkBuildsOfSession(token), SIGN_OUT_NETWORK_BUILD_TEXT, SIGN_OUT_NETWORK_BUILD_LINE],
     [editors.length > 0, signOutCodeDraftsText(editors, extras), signOutCodeDraftsLine(editors, extras)],
   ];
-  let question = asked;
+  // O4 — the unsent answers kept in this tab only (lab mode) leave with the tab too: the question says so
+  let question = answers && unsentTabCopyCount(sessionStudentId(token)) > 0 ? asked + " " + SIGN_OUT_LAB_LINE : asked;
   for (const [unsaved, text, line] of more) if (unsaved) question = question ? question + " " + line : text;
   // B7 — the trace-table columns alone never ask; in a question asked anyway they are named too (owner decision of 2026-12-24)
   if (question && !editors.length && extras.traceColumns) question = question + " " + signOutCodeDraftsLine([], extras);

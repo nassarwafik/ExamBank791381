@@ -69,7 +69,7 @@ import type {SaveStateKind} from "./studentSaveState";
 import {NETWORK_ERROR_TEXT,UNEXPECTED_RESPONSE_TEXT,safeJson,userFacingMessage} from "./userFacingErrors";
 
 type ExamBody={presentation?:unknown;title?:string;metadata?:{school?:string;subject?:string;grade?:string;className?:string;generalInstructions?:string};presentationTheme?:string;coverPage?:ExamCoverPage;questions?:Question[];sections?:ExamSection[];studentTools?:unknown};
-type Assignment={assignmentId:string;title:string;assignmentType?:string;instructions:string;openAt:string;dueAt:string;effectiveDueAt?:string;maxAttempts:number;questionCount:number;totalMarks:number;durationMinutes?:number;requiresStart?:boolean;timed?:boolean;attemptPolicy?:string;marksDistribution?:MarksDistribution;exam:ExamBody};
+type Assignment={assignmentId:string;title:string;assignmentType?:string;instructions:string;openAt:string;dueAt:string;effectiveDueAt?:string;maxAttempts:number;questionCount:number;totalMarks:number;durationMinutes?:number;requiresStart?:boolean;timed?:boolean;attemptPolicy?:string;marksDistribution?:MarksDistribution;exam:ExamBody;labMode?:boolean};
 type Answers=Record<string,Answer>;
 type Result={resultsVisible?:boolean;resultsVisibility?:string;resultsVisibleAt?:string;autoGradingPending?:boolean;autoGradingStatus?:string;technicalHolds?:number;attemptNumber:number;submittedAt:string;score:number;totalMarks:number;percentage:number;manualReviewMarks:number;finalized:boolean;gradingStatus?:GradingStatus;teacherFeedback?:string;timedOut?:boolean;startedAt?:string;endedAt?:string;endReason?:string;questionGrades?:Array<{questionId:string;score:number;maxMarks:number;correct:boolean;manualReview:boolean}>;questionBreakdown?:QuestionBreakdown;late?:unknown;rawScore?:number;latePenalty?:number};
 // Grading status is server-authoritative (result.gradingStatus). For an older cached result the SHARED
@@ -188,8 +188,10 @@ export default function StudentExamPage({token,assignment,studentName,className,
  const draftBaseField=()=>draftRevisionRef.current===null?{}:{expectedDraftRevision:draftRevisionRef.current};
  // D1 — the device copy of answers the server has not confirmed (see answerJournal): written on every edit, rebased after a
  // confirmed save that left newer edits, removed when nothing is unsent or when the page adopts the server draft.
- const journalKeyRef=useRef({studentId:studentIdFromToken(token),assignmentId:assignment.assignmentId});
- useEffect(()=>{journalKeyRef.current={studentId:studentIdFromToken(token),assignmentId:assignment.assignmentId}},[token,assignment.assignmentId]);
+ // O4 (docs/enterprise-school-lab-mode-o4.md) — «وضع مختبر المدرسة» of the assignment's class (only the server's exact `true`): the copy is
+ // kept in this tab only; anything else keeps it on the device, as before.
+ const journalKeyRef=useRef({studentId:studentIdFromToken(token),assignmentId:assignment.assignmentId,perTab:assignment.labMode===true});
+ useEffect(()=>{journalKeyRef.current={studentId:studentIdFromToken(token),assignmentId:assignment.assignmentId,perTab:assignment.labMode===true}},[token,assignment.assignmentId,assignment.labMode]);
  const [journalRestored,setJournalRestored]=useState(false);
  const dropJournal=()=>clearJournal(journalKeyRef.current.studentId,journalKeyRef.current.assignmentId);
  // A device copy may be restored only into the live writable attempt it was typed in (the recoverAndSave rule): modern = the same
