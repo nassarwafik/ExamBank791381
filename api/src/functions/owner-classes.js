@@ -5,6 +5,7 @@ const { recordOwnerAuditEvent, recordOwnerAuditEventStrict, recordOwnerChange, r
 const { requireOwnerSession, stepUpDenial, NO_STORE } = require("../lib/identity/owner-session");
 const { isTeacherAccountId } = require("../lib/identity/teacher-token");
 const { readTeacherAccount } = require("../lib/identity/teacher-accounts");
+const { schoolStampForAccount } = require("../lib/school-stamp");   // Tadris+ SK1 — the school key stamped at creation (H8-1)
 const { mutateJsonWithRetry, uploadJsonConditional, isConcurrencyConflict, downloadJsonOrNull } = require("../lib/platform-storage");
 const { loadDocs } = require("../lib/classes-students-read-cache");
 const { normalizeClassStatus } = require("../lib/class-lifecycle");
@@ -257,7 +258,9 @@ async function handler(request, deps = {}, obs = null) {
       if (body.requestKey !== undefined && body.requestKey !== null && !classIdForRequestKey(body.requestKey, accountId)) return bad("REQUEST_KEY_INVALID", "مفتاح الطلب غير صالح.");
       const keyedId = classIdForRequestKey(body.requestKey, accountId);
       const iso = new Date(nowMs).toISOString();
-      const classroom = buildNewClassroomDocument({ ...fields.value, programCode: "", classType: type.value }, iso, accountId, keyedId);
+      // SK1 — stamped with THAT teacher's school (their stored account, read above; never the request body), when it exists.
+      const schoolStamp = await schoolStampForAccount(container, teacher, deps, obs);
+      const classroom = buildNewClassroomDocument({ ...fields.value, programCode: "", classType: type.value }, iso, accountId, keyedId, schoolStamp);
       if (keyedId) {   // the same submission, repeated: answered before any record (nothing changes)
         const existing = await dl(container, CLASS_PREFIX + classroom.classId + ".json");
         if (existing && existing.ownerId === accountId) return reply(200, { ok: true, duplicate: true, classroom: ownerClassView(existing) });

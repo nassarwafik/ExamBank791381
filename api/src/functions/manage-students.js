@@ -24,6 +24,8 @@ const {
 const { recordAuditEvent } = require("../lib/audit-log");
 // Phase 21G.0 — teacher tenancy: a student belongs to their class's teacher (and keeps that owner when they leave a class).
 const { tenantOf, canAccessDocument, accessibleClassIds, classIdAllowed } = require("../lib/teacher-tenancy");
+const { isSchoolId } = require("../lib/schools");
+const { schoolStampOfClass } = require("../lib/school-stamp");   // Tadris+ SK1 — the school key stamped at creation (H8-1)
 const { purgeProfilePhotos } = require("../lib/profile-photo-store");
 // Messages M.4 — a deleted student's messaging data (conversation, read markers, rate bucket, notifications, push).
 const { requestStudentPurge, purgeAfterDelete, PURGE_STEP_BUDGET } = require("../lib/student-messaging-purge");
@@ -456,6 +458,8 @@ async function createStudentRecord(container, classroom, input, options = {}) {
     classId: classroom.classId,
     // Phase 21G.0 — the student inherits the owner of the class they are created in (none for a shared pre-tenancy class).
     ...(typeof classroom.ownerId === "string" && classroom.ownerId ? { ownerId: classroom.ownerId } : {}),
+    // Tadris+ SK1 — and the school stamped on that class, when that school exists (resolved once by the caller: lib/school-stamp.js).
+    ...(options.schoolStamp && isSchoolId(options.schoolStamp.schoolId) ? { schoolId: options.schoolStamp.schoolId } : {}),
     active: true,
     archived: false,
     // Server-authoritative student session version (Roadmap #8). Starts at 1 and is incremented on every
@@ -960,7 +964,8 @@ async function buildProfileStrength(container, student, classroom, history) {
 // duplicate rule (QA-4 / QA2-18), roster-index append and aggregate audit. `record(event)` receives the audit event without its
 // actor (each route adds its own); `visible` is the tenancy predicate for naming a duplicate (null = may name it).
 async function addStudentToClass(container, classroom, input, { visible = null, record, obs = null }) {
-  const result = await createStudentRecord(container, classroom, input, { forceGeneratedPassword: false, visible });
+  const schoolStamp = await schoolStampOfClass(container, classroom, {}, obs);   // SK1 — never blocks the creation
+  const result = await createStudentRecord(container, classroom, input, { forceGeneratedPassword: false, visible, schoolStamp });
   // Roadmap #25: the student now EXISTS (authoritative user + auth documents). A roster-index conflict must
   // not turn that into a 500 (which made the teacher retry and hit "duplicate identity"); it is reported
   // as rosterSynced:false and self-heals on the next roster read.
@@ -983,6 +988,8 @@ async function importStudentsToClass(container, classroom, students, { importId:
   let duplicates = 0;
   let recovered = 0;
   const importId = typeof rawImportId === "string" && IMPORT_ID_PATTERN.test(rawImportId) ? rawImportId : "";
+  // Tadris+ SK1 — the class's school stamp, resolved ONCE for the whole list (every row gets the same one; never blocks a row).
+  const schoolStamp = students.length ? await schoolStampOfClass(container, classroom, {}, obs) : null;
 
   // CREATE-only, per-row. Each row is revalidated server-side by createStudentRecord (name/identity/
   // existing-identity), and the conditional auth write is the final race guard — a row that loses a
@@ -994,7 +1001,7 @@ async function importStudentsToClass(container, classroom, students, { importId:
   // recovery with a new password. A failed recovery is reported as ITS failure through the same per-row catch below.
   const importRow = async item => {
     try {
-      const result = await createStudentRecord(container, classroom, item, { forceGeneratedPassword: true, visible, importId });
+      const result = await createStudentRecord(container, classroom, item, { forceGeneratedPassword: true, visible, importId, schoolStamp });
       return { student: result.student, password: result.temporaryPassword, recovered: false };
     } catch (error) {
       const again = importId && error && error.code === "duplicate" ? await recoverImportedStudent(container, classroom.classId, importId, item) : null;

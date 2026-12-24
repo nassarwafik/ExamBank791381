@@ -25,16 +25,20 @@ The bundled Exam Library (`api/src/data/exam-library/`) is part of the deploymen
 
 - **Tenant = the teacher account.** A class carries `ownerId`; everything bound to a class (students, assignments,
   submissions, messages, projects, reports) follows the class (`api/src/lib/teacher-tenancy.js:7-11`, `canAccessDocument`).
-- A student carries a copy of its home class's `ownerId` at creation (`api/src/functions/manage-students.js:456-458`). An
+- A student carries a copy of its home class's `ownerId` at creation (`api/src/functions/manage-students.js:458-460`). An
   assignment has **no** `ownerId`; its owner is its class's owner (`manage-assignments.js:85`, `:179`).
 - **A school is presentation only** (name and logo): «it grants nothing, it is never an authority»
-  (`api/src/lib/schools.js:9-18`). A teacher account carries `schoolId` (`api/src/lib/identity/teacher-accounts.js:220`);
-  classes, students, assignments and submissions carry **no** school key. `organizationId` is a reserved constant `"default"`
+  (`api/src/lib/schools.js:9-18`). A teacher account carries `schoolId` (`api/src/lib/identity/teacher-accounts.js:220`).
+  Since SK1 (H8-1, `docs/enterprise-school-key-stamp-sk1.md`) a class created from then on carries `schoolId` (its owning
+  teacher's school, stamped once at creation) and a student created from then on carries its class's `schoolId`
+  (`api/src/lib/school-stamp.js`). That stamp is a **record, not an authority**: nothing reads it to decide access, and classes
+  and students created before SK1, assignments and submissions carry **no** school key. `organizationId` is a reserved constant `"default"`
   (`api/src/functions/owner-teachers.js:186`).
 - Unowned (pre-tenancy) documents follow `LEGACY_DATA_OWNER` or stay shared, and are assigned only by the owner's ledgered
   decision (`api/src/lib/migrations/legacy-ownership.js`).
 
-Consequence: separating two schools' data today means separating their teachers. A school-level isolation key does not exist.
+Consequence: separating two schools' data today means separating their teachers. A school-level isolation key is stamped on new
+classes and students (SK1) but is not enforced anywhere yet (H8-3 observe and H8-5 enforce are later phases).
 
 ## 3. Logical ERD
 
@@ -52,6 +56,7 @@ they are first-class in the domain; their storage is the parent document. Option
 ```mermaid
 erDiagram
   SCHOOL |o--o{ TEACHER_ACCOUNT : "schoolId (display only, optional)"
+  SCHOOL |o--o{ CLASS : "schoolId (stamped at creation since SK1, optional, not an authority)"
   TEACHER_ACCOUNT ||--o| ACCESS_REVISION : "accessRevisionId (current, optional)"
   ACCESS_REVISION |o--o| ACCESS_REVISION : "parentRevisionId"
   TEACHER_ACCOUNT ||--o| TEACHER_PROFILE : "sub"
@@ -92,11 +97,12 @@ erDiagram
 | Relationship | Code |
 |---|---|
 | school → teacher account | `api/src/lib/schools.js:9-18`, `api/src/lib/identity/teacher-accounts.js:220` |
+| school → new class, class → new student (SK1 stamp) | `api/src/lib/school-stamp.js`, `api/src/functions/manage-classrooms.js` (`buildNewClassroomDocument`), `api/src/functions/manage-students.js` (`createStudentRecord`) |
 | teacher account → current access revision; revision → parent | `api/src/lib/access/revisions.js:11-17`, `api/src/lib/access/resolver.js:33` |
-| teacher → class (`ownerId`) | `api/src/functions/manage-classrooms.js:158-162`, `api/src/lib/teacher-tenancy.js:7-11` |
-| class → student (home), owner copied | `api/src/functions/manage-students.js:456-458` |
+| teacher → class (`ownerId`) | `api/src/functions/manage-classrooms.js:163-167`, `api/src/lib/teacher-tenancy.js:7-11` |
+| class → student (home), owner copied | `api/src/functions/manage-students.js:458-460` |
 | student ↔ shared class | `api/src/lib/shared-enrollment.js:8-12`, `:71`; `api/src/lib/class-membership.js` |
-| student → auth document | `api/src/functions/manage-students.js:474`, `:492-516` |
+| student → auth document | `api/src/functions/manage-students.js:478`, `:496-520` |
 | class → assignment | `api/src/functions/manage-assignments.js:179` |
 | assignment → saved exam / governed revision / library item | `manage-assignments.js:179` (`sourceExamId`, `examSnapshot`), `:131-132`, `:113` |
 | saved exam → governance | `api/src/lib/exam-governance.js:11-14`, `api/src/lib/exam-governance-model.js:33-39` |
@@ -161,7 +167,7 @@ harmless, repairable state:
 
 | Operation | Order | Interrupted state |
 |---|---|---|
-| Create student | auth create-only → user document; compensation deletes the auth (`manage-students.js:492-516`) | an orphan auth, reclaimed later |
+| Create student | auth create-only → user document; compensation deletes the auth (`manage-students.js:496-520`) | an orphan auth, reclaimed later |
 | Change access | revision create-only → account CAS (`access/revisions.js:11-14`) | an unreferenced revision |
 | Publish assignment | index pointer first → assignment document (`manage-assignments.js:183-187`) | a stale pointer, ignored by readers |
 | Create assignment as published (its class notification) | index pointer → outbox record create-only → assignment create-only → claim the record (CAS) → re-check → class event → record removed → push (`manage-assignments.js` create, `assignment-notification-outbox.js`) | a pending or claimed record: delivered once by the retry with the same key or the teacher's next list (the class's stream is searched first); a record without an assignment is removed after 10 min (`docs/data-integrity-assignment-notifications.md`) |

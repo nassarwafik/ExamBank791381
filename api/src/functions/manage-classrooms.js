@@ -12,6 +12,8 @@ const { normalizeClassStatus, applyClassLifecycleAction } = require("../lib/clas
 const { recordAuditEvent } = require("../lib/audit-log");
 // Phase 21G.0 — teacher tenancy: a teacher sees and changes only their own classes (shared pre-tenancy classes stay visible).
 const { tenantOf, canAccessDocument, ownerStamp } = require("../lib/teacher-tenancy");
+const { isSchoolId } = require("../lib/schools");
+const { schoolStampForTeacher } = require("../lib/school-stamp");   // Tadris+ SK1 — the school key stamped at creation (H8-1)
 const { isSupportedProject } = require("../lib/project-tracker/registry");
 const { getClassProgramCodes, normalizeProgramCodes, validateProgramCodes } = require("../lib/project-tracker/class-programs");
 // Class Learning Materials — an INDEPENDENT domain from projects (programCodes): which book/course a class uses
@@ -157,11 +159,13 @@ function classIdForRequestKey(requestKey, tenant) {
   return "cls-" + crypto.createHash("sha256").update(String(tenant || "") + "\u0000" + requestKey.trim()).digest("hex").slice(0, 32);
 }
 
-function buildNewClassroomDocument({ name, grade, schoolYear, programCode, classType }, now, tenant = null, classId = null) {
+// Tadris+ SK1 — `schoolStamp` is what lib/school-stamp.js resolved for the OWNING teacher (`{ schoolId }` or `{}`); an owned class only.
+function buildNewClassroomDocument({ name, grade, schoolYear, programCode, classType }, now, tenant = null, classId = null, schoolStamp = null) {
   const doc = {
     schemaVersion: 1,
     classId: classId || crypto.randomUUID(),
     ...ownerStamp(tenant),
+    ...(tenant && schoolStamp && isSchoolId(schoolStamp.schoolId) ? { schoolId: schoolStamp.schoolId } : {}),
     name, grade, schoolYear,
     active: true,
     studentIds: [],
@@ -332,7 +336,9 @@ async function handler(request, deps = {}, obs = null) {
       }
       const keyedId = classIdForRequestKey(body?.requestKey, tenant);
       const now = new Date().toISOString();
-      const classroom = buildNewClassroomDocument({ name, grade, schoolYear, programCode, classType: type.value }, now, tenant, keyedId);
+      // SK1 — the owning teacher's school, from their stored account (never the request); none for a session without one.
+      const schoolStamp = tenant ? await schoolStampForTeacher(container, auth.user, deps, obs) : null;
+      const classroom = buildNewClassroomDocument({ name, grade, schoolYear, programCode, classType: type.value }, now, tenant, keyedId, schoolStamp);
       const classId = classroom.classId;
       if (keyedId) {
         try { await (deps.uploadJsonConditional || uploadJsonConditional)(container, CLASS_PREFIX + classId + ".json", classroom, null); }
