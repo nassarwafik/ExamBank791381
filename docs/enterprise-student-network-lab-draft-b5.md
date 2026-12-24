@@ -287,7 +287,8 @@ restores the network from the draft» — the device-wide draft of the teacher's
   review's matrix covers the REAL `StudentReader` chain on all three viewports (§6.4, R5), and the test environment covers it too (§6.1).
 - **Pre-B5 networks** are not shown to their student again (§3, B5-Q1).
 - **Retention** as B4: until the student's own sign-out; a lab computer where students only close the tab keeps each student's network,
-  bound and never shown to another student, until the school lab mode (B3's O4).
+  bound and never shown to another student, until the school lab mode (B3's O4). O4 (`docs/enterprise-school-lab-mode-o4.md`) keeps
+  the network unchanged in a class in lab mode (it covers the exam answer copies only; owner question O4-Q2).
 - **F1 and F2** (§7) are outside this phase: phase B6, right after B5 (owner decision 2026-12-23) — resolved by B6
   (`docs/enterprise-student-book-drafts-b6.md`).
 

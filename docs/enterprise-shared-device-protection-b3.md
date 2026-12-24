@@ -78,6 +78,9 @@ that student's unsent answers for as long as the copy is kept (§3: until it is 
 device: the R11 exemption of §3). The app never shows them, and a sign-out by their owner removes them (§4). This is accepted under
 the owner's decisions O1–O4 of 2026-12-23: the copies that only `sessionStorage` would hold (gone with the tab) and the shorter
 grace belong to the school lab mode, a later phase (O4), and encryption with a server-held key is O5.
+**Resolved by O4** (`docs/enterprise-school-lab-mode-o4.md`): in a class whose teacher turned «وضع مختبر المدرسة» on, the copy is kept
+in the tab's `sessionStorage` (gone with the tab, which asks before closing while it holds unsent answers); without it, nothing here
+changes.
 
 **Earlier copies.** A D1 copy (`v1`, ids in its name) is still read for its own student only, then moved to the opaque name on
 its first read or write, and keeps its old 3-day lifetime (the housekeeping removes it after that); a B2 marker (`v1`) is honoured for its own student, and the
@@ -188,7 +191,7 @@ The owner answered O1–O4 and O7 on **2026-12-23**, choosing the recommended op
 |---|---|---|
 | O1 | the student's own copies + every copy no longer needed, asking first | implemented (§4) |
 | O2 + O3 | 3 days after the attempt's end, **plus a 30-day backstop**: a copy with no known end is removed 30 days after its last edit | implemented (§3); the backstop never shortens a copy whose end is known; markers excluded (§5); **a copy whose attempt has a pending strict exit (live marker) is exempt (Review Fix 1, R11)**: without it, 30 days on, the marker remained and the resumed exit was graded without the newest answers |
-| O4 | a school lab mode with a **per-class teacher toggle** | **a later, separate phase approved by the owner** — not in B3 |
+| O4 | a school lab mode with a **per-class teacher toggle** | **a later, separate phase approved by the owner** — not in B3; **resolved by O4** (`docs/enterprise-school-lab-mode-o4.md`, the exam answer copies; book data unchanged, O4-Q2) |
 | O7 | bind the other per-device student data (project diagram draft, solved marks, reader position) to the student | **a small later phase approved by the owner** — not in B3; done in **B4** (`docs/enterprise-student-device-data-b4.md`) |
 | O5, O6 | not decided | documented below, unchanged |
 
