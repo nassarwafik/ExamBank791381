@@ -462,8 +462,10 @@ export const ownerDashboardApi = {
 
 // BGR5 — «بجروتي+» in the Owner Console (/api/owner-bagrut, BGR2): the layers (cohorts), their homeroom classes and their coordinators.
 // The owner sets the module up; BGR7: the owner READS a layer's report on request (owner decision 3), never edits. An enrolment code is answered ONCE (null: the account is already enrolled).
-export type BagrutCohortHomeroom = { classId: string; name: string; teacherId: string; missing: boolean };
-export type BagrutCohortCoordinator = { accountId: string; username: string; displayName: string; enrolled: boolean };
+/** BGR61 — the capabilities a member's account lacks for his role in the layer (absent: nothing; null: his access cannot be read). */
+export type BagrutMissingAccess = { id: string; label: string }[] | null;
+export type BagrutCohortHomeroom = { classId: string; name: string; teacherId: string; missing: boolean; missingAccess?: BagrutMissingAccess };
+export type BagrutCohortCoordinator = { accountId: string; username: string; displayName: string; enrolled: boolean; missingAccess?: BagrutMissingAccess };
 /** BGR45 — a coordinator asks to bring an existing class in; `classes`: that teacher's active classes outside any layer. */
 export type BagrutClassRequest = { requestId: string; accountId: string; className: string; requestedAt: string | null; classes: { classId: string; name: string }[] };
 /** BGR38 — the owner's retention period for archived layers (null: no layer is ever due). */
@@ -476,7 +478,7 @@ export type OwnerBagrutExport = { schema: "tadris.bagrut.export/1"; exportedAt: 
 export type OwnerBagrutReport = { ok: true; cohort: { cohortId: string; label: string; graduationYear: number }; ruleSetId: string | null; report: BagrutReport | null };
 const bagrutPost = <T>(token: string, action: string, body: unknown) => call<T>("/api/owner-bagrut/" + action, { method: "POST", token, body });
 export const ownerBagrutApi = {
-  list: (token: string) => call<{ ok: true; cohorts: BagrutCohort[]; unfinished?: BagrutUnfinishedDeletion[]; retention?: BagrutRetention | null }>("/api/owner-bagrut", { token }),
+  list: (token: string) => call<{ ok: true; cohorts: BagrutCohort[]; unfinished?: BagrutUnfinishedDeletion[]; retention?: BagrutRetention | null; accessMode?: "legacy" | "observe" | "enforce" | null }>("/api/owner-bagrut", { token }),
   // BGR38 — how long an archived layer is kept before its card says «due for deletion» (null: never). Nothing is deleted automatically.
   setRetention: (token: string, keepYears: number | null, expectedRev: number) => bagrutPost<{ ok: true; retention: BagrutRetention; changed: boolean }>(token, "retention", { keepYears, expectedRev }),
   create: (token: string, body: { label: string; graduationYear: number; schoolId?: string }) => bagrutPost<{ ok: true; cohort: BagrutCohort }>(token, "create", body),

@@ -9,6 +9,7 @@ import BagrutClassTable from "./BagrutClassTable";
 import BagrutDashboard from "./BagrutDashboard";
 import { NO_FILTER, type DashboardFilter } from "./bagrutDashboardView";
 import BagrutImport from "./BagrutImport";
+import BagrutNoBuild from "./BagrutNoBuild";
 import BagrutReports from "./BagrutReports";
 import BagrutRules from "./BagrutRules";
 import { SecondFactorGate } from "./BagrutSecondFactor";
@@ -36,7 +37,7 @@ import "./bagrut.css";
  * decided again on the server, and a refusal is shown as it is.
  *
  *   the coordinator        لوحة الطبقة · المهام والمواعيد (BGR52) · الإنذار المبكر (BGR49) · الصفوف والعلامات · التقارير · آخر التغييرات · القواعد والمواعيد · الاستيراد من Excel
- *                          and «بناء الطبقة» where the owner opened it for the layer (BGR44, BagrutBuild.tsx, its own lazy chunk)
+ *                          and «بناء الطبقة» (BGR44, BagrutBuild.tsx, its own lazy chunk), or why he cannot build yet (BGR61)
  *   the homeroom teacher   جدول الصف · متابعة الصف · المهام والمواعيد · الإنذار المبكر · تقارير الصف · آخر التغييرات · القواعد والمواعيد (قراءة)
  *   the principal (BGR35)  ملخّص الطبقة — counts only, after his second factor; no student, no grade, no tab (BagrutSummary.tsx)
  *   a subject teacher (BGR36) علامات موادي — his subjects' grades of every student, after his second factor (BagrutSubjectSheet.tsx)
@@ -46,9 +47,9 @@ import "./bagrut.css";
  * show with the SAME engine (src/bagrut/engine) from the cohort's active rule set.
  */
 const BagrutBuild = lazy(lazyWithRetry(() => import("./BagrutBuild"), "bagrut-build"));
-type Door = BagrutScopeRef & { id: string; label: string; needsFactor: boolean; archived: boolean; build?: boolean };
+type Door = BagrutScopeRef & { id: string; label: string; needsFactor: boolean; archived: boolean; build?: boolean; missing?: { id: string; label: string }[] };
 const doorsOf = (entries: BagrutEntry[]): Door[] => entries.flatMap(e => [
-  ...(e.layer ? [{ id: e.cohortId + "|layer", cohortId: e.cohortId, scope: "layer" as const, label: e.label + " — الطبقة كلها" + (e.archived ? " (مؤرشفة)" : ""), needsFactor: !e.layer.steppedUp, archived: Boolean(e.archived), build: e.layer.build === true }] : []),
+  ...(e.layer ? [{ id: e.cohortId + "|layer", cohortId: e.cohortId, scope: "layer" as const, label: e.label + " — الطبقة كلها" + (e.archived ? " (مؤرشفة)" : ""), needsFactor: !e.layer.steppedUp, archived: Boolean(e.archived), missing: e.layer.missing, build: e.layer.build === true }] : []),
   ...(e.principal ? [{ id: e.cohortId + "|summary", cohortId: e.cohortId, scope: "principal" as const, label: e.label + " — ملخّص الطبقة (أعداد فقط)" + (e.archived ? " (مؤرشفة)" : ""), needsFactor: !e.principal.steppedUp, archived: Boolean(e.archived) }] : []),
   ...(e.subjects ? [{ id: e.cohortId + "|subject", cohortId: e.cohortId, scope: "subject" as const, label: e.label + " — علامات موادي" + (e.archived ? " (مؤرشفة)" : ""), needsFactor: !e.subjects.steppedUp, archived: Boolean(e.archived) }] : []),
   ...e.homerooms.map(h => ({ id: e.cohortId + "|" + h.classId, cohortId: e.cohortId, scope: "homeroom" as const, classId: h.classId, label: h.name + " — صفي التربوي (" + e.label + ")" + (e.archived ? " (مؤرشفة)" : ""), needsFactor: false, archived: Boolean(e.archived) }))
@@ -243,12 +244,14 @@ export default function BagrutPage({ token, onSecretsPending, alerts = null, onT
   const changes = <BagrutChanges token={token} scopeRef={scopeRef} compiled={compiled} homerooms={roster.homerooms} canRevert={layer} onChanged={reload} onOpenStudent={openStudent} />;
   const reports = <BagrutReports token={token} scopeRef={scopeRef} scopeLabel={door.label} classes={roster.homerooms.map(h => ({ classId: h.classId, name: h.name }))} onOpenStudent={openStudent} archived={door.archived} />;
   const rulesTab = <BagrutRules token={token} scopeRef={scopeRef} view={rules} canManage={layer} onChanged={tasksSaved} />;
+  // BGR61 (§68): the tab is there for every coordinator of an active layer; when he cannot build, it says why and who opens it.
+  const missing = door.missing || [], lacksBuild = missing.find(m => m.id === "bagrut.rules.manage")?.label || "", noBuild = !door.build || lacksBuild !== "";
   const tabs: TabItem[] = layer
     ? [{ id: "dashboard", label: "لوحة الطبقة", content: dashboard }, tasks, warnings, { id: "table", label: "الصفوف والعلامات", content: table }, { id: "reports", label: "التقارير", content: reports }, { id: "changes", label: "آخر التغييرات", content: changes },
        { id: "rules", label: "القواعد والمواعيد", content: rulesTab }, { id: "import", label: "الاستيراد من Excel", content: <BagrutImport token={token} cohortId={door.cohortId} compiled={compiled} onChanged={reload} /> },
-       ...(door.build ? [{ id: "build", label: "بناء الطبقة", content: <Suspense fallback={<p className="eb-muted" role="status">جارٍ التحميل...</p>}><BagrutBuild key={door.cohortId} token={token} cohortId={door.cohortId} withoutSubjects={withoutSubjects} twice={twice} onChanged={here => { if (here) setTab("build"); void reload(); }} onOpenTab={t => void selectTab(t)} onSecrets={noteSecrets} /></Suspense> }] : [])]
+       ...(door.archived ? [] : [{ id: "build", label: "بناء الطبقة", content: noBuild ? <BagrutNoBuild switchedOff={!door.build} missing={lacksBuild} /> : <Suspense fallback={<p className="eb-muted" role="status">جارٍ التحميل...</p>}><BagrutBuild key={door.cohortId} token={token} cohortId={door.cohortId} withoutSubjects={withoutSubjects} twice={twice} onChanged={here => { if (here) setTab("build"); void reload(); }} onOpenTab={t => void selectTab(t)} onSecrets={noteSecrets} /></Suspense> }])]
     : [{ id: "table", label: "جدول الصف", content: table }, { id: "dashboard", label: "متابعة الصف", content: dashboard }, tasks, warnings, { id: "reports", label: "تقارير الصف", content: reports }, { id: "changes", label: "آخر التغييرات", content: changes }, { id: "rules", label: "القواعد والمواعيد", content: rulesTab }];
-  const selected = tabs.some(t => t.id === tab) ? tab : door.build && roster.homerooms.length === 0 ? "build" : tabs[0].id;   // BGR44: an empty layer opens on its building
+  const selected = tabs.some(t => t.id === tab) ? tab : layer && !door.archived && roster.homerooms.length === 0 ? "build" : tabs[0].id;   // BGR44: an empty layer opens on its building
 
   return (
     <div className="eb-bg-page">
@@ -262,6 +265,7 @@ export default function BagrutPage({ token, onSecretsPending, alerts = null, onT
         </p>
       )}
       {alertLine && !cardStudent && selected !== "tasks" && <p className="eb-bg-fresh">{alertLine}. <button type="button" className="eb-bg-link" onClick={() => void selectTab("tasks")}>عرض المهام والمواعيد</button></p>}
+      {layer && missing.length > 0 && <p className="eb-bg-warning" role="status">تنقص حسابك صلاحيات: {missing.map((m, i) => <span key={m.id}>{i > 0 && "، "}«<bdi>{m.label}</bdi>»</span>)}. يضيفها مالك المنصة في صفحتك عنده، من تبويب «الصلاحيات»، ثم أعد تحميل الصفحة.</p>}
       {door.archived && <p className="eb-bg-warning" role="status">هذه الطبقة مؤرشفة: تُقرأ فقط، ولا يُحفظ فيها أي تغيير.</p>}
       {cardStudent
         ? <BagrutStudentCard key={cardStudent} token={token} scopeRef={scopeRef} compiled={compiled} studentId={cardStudent} classIds={cardClasses} sessions={rules.settings.sessions} canDelete={layer} onBack={closeCard} onChanged={reload} onTasksChanged={onTasksChanged} />

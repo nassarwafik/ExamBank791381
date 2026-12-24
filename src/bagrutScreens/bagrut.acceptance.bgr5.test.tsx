@@ -168,7 +168,7 @@ describe("BGR5 the coordinator's second factor", () => {
     fireEvent.click(screen.getByRole("button", { name: "تأكيد" }));
     expect(await screen.findByRole("tab", { name: "لوحة الطبقة" })).toBeTruthy();
     // BGR7 adds «التقارير» (the layer's report, its print, its Excel file and the export with the identity numbers). BGR49 adds «الإنذار المبكر» for both roles.
-    expect(screen.getAllByRole("tab").map(t => t.textContent)).toEqual(["لوحة الطبقة", "المهام والمواعيد", "الإنذار المبكر", "الصفوف والعلامات", "التقارير", "آخر التغييرات", "القواعد والمواعيد", "الاستيراد من Excel"]);
+    expect(screen.getAllByRole("tab").map(t => t.textContent)).toEqual(["لوحة الطبقة", "المهام والمواعيد", "الإنذار المبكر", "الصفوف والعلامات", "التقارير", "آخر التغييرات", "القواعد والمواعيد", "الاستيراد من Excel", "بناء الطبقة"]);
     expect(expired).toBe(0);
   });
 

@@ -2,6 +2,7 @@ const storage = require("../platform-storage");
 const { isSafeId } = require("../roster-input");
 const { isStudentInClass, studentClassIds } = require("../class-membership");
 const { readCohort, listCohorts, isHomeroomOf, isCoordinatorOf, isPrincipalOf, subjectTeacherOf, coordinatorBuild, isCoordinatorAccountId, isCohortId, homeroomPointerName } = require("./cohorts");
+const { ownMissing } = require("./staff-access");
 const { readTeacherMfa, hasStepUp, STEP_UP_WINDOW_MS } = require("../identity/teacher-mfa");
 
 // BGR2 — «بجروتي+»: THE scope decision of the module (docs/enterprise-bagrut-bgr-plan.md §4.1). Every teacher route of the module
@@ -203,11 +204,13 @@ async function listAccountScopes(user, { container, nowMs, deps = {} }) {
     return ownsClassroom(classroom, classId, account) && await isHomeroomOf(container, cohort, classId, deps) ? { classId, name: String(classroom.name || "") } : null;
   });
   const mfa = cohorts.some(cohort => isCoordinatorOf(cohort, account) || isPrincipalOf(cohort, account) || subjectTeacherOf(cohort, account)) ? await readTeacherMfa(container, account, deps) : null;
+  // BGR61: what the coordinator's own account lacks, while enforcement is on — so the screen can say it instead of a bare refusal.
+  const missing = cohorts.some(cohort => isCoordinatorOf(cohort, account)) ? await ownMissing(user, "coordinator", container, deps) : [];
   const out = [];
   let at = 0;
   for (const cohort of cohorts) {
     const entry = { cohortId: cohort.cohortId, label: cohort.label, graduationYear: cohort.graduationYear, ...(cohort.status !== "active" ? { archived: true } : {}), layer: null, homerooms: [] };
-    if (isCoordinatorOf(cohort, account)) entry.layer = { steppedUp: hasStepUp(mfa, user.sid, nowMs), ...(coordinatorBuild(cohort) && cohort.status === "active" ? { build: true } : {}) };   // BGR44: the tab is offered
+    if (isCoordinatorOf(cohort, account)) entry.layer = { steppedUp: hasStepUp(mfa, user.sid, nowMs), ...(coordinatorBuild(cohort) && cohort.status === "active" ? { build: true } : {}), ...(missing.length ? { missing } : {}) };   // BGR44: the tab is offered
     if (isPrincipalOf(cohort, account)) entry.principal = { steppedUp: hasStepUp(mfa, user.sid, nowMs) };   // BGR35: counts only
     const teaching = subjectTeacherOf(cohort, account);   // BGR36: his subjects' grades only
     if (teaching) entry.subjects = { subjectIds: [...teaching.subjectIds], steppedUp: hasStepUp(mfa, user.sid, nowMs) };

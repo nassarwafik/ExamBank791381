@@ -17,7 +17,7 @@
 //   5. a link to a student outside her class is the server's refusal: an alert, nothing of that student on the page; the same
 //      session asking the API directly is refused too (the UI is never the protection);
 //   6. CARMEL in a NEW session: the layer opens only after the second-factor code typed in the page; then the layer dashboard;
-//   7. BGR44: «بناء الطبقة» is there only once the owner opened the layer for it; the coordinator creates a teacher and his class; at 1440
+//   7. BGR44: «بناء الطبقة» builds only once the owner opened the layer for it (before that it says so, BGR61); the coordinator creates a teacher and his class; at 1440
 //      and 390 px, light and dark, no overflow and no serious or critical axe violation;
 //   8. BGR48: a column of the real clipboard fills the grade table, Ctrl+Z / Ctrl+Y take it out and back, and the arrows reach a cell
 //      that is in view (never under the fixed head or names);
@@ -28,6 +28,7 @@
 //  12. BGR52: the coordinator gives a task to the homeroom teacher; the number is on HER button, and «أُنجز» with an outcome takes it off.
 //  14. BGR51: the simulator on a student's card: two scenarios side by side, another plan, the shortest route; nothing stored.
 //  15. BGR53: the principal's page names nobody and fits a phone; the coordinator's reports keep the week's snapshot once.
+//  16. BGR61: with enforcement on, an account that lacks permissions: the coordinator's page and the owner's card both name them.
 // Tools are measuring instruments, not project dependencies: PLAYWRIGHT_CORE_DIR and AXE_CORE_DIR each name a directory whose
 // node_modules holds playwright-core / axe-core; CHROMIUM_PATH the browser. Output: HARNESS_OUT/<LABEL>/record.json (+ screenshots).
 // Exit 1 when any check fails, 2 when a tool or the build is missing.
@@ -141,9 +142,10 @@ const check = (where, ok, what) => { record.checks.push({ where, ok: !!ok, what 
 const attempt = async (where, fn) => { try { await fn(); } catch (e) { check(where, false, "threw: " + String(e && e.message).split("\n")[0]); } };
 
 /** A tab of the deployed app holding `t`'s teacher session, at a width, opened on `hash`. */
-async function open(t, { width = 1440, height = 900, hash = "#/bagrut", role = "teacher" } = {}) {
+async function open(t, { width = 1440, height = 900, hash = "#/bagrut", role = "teacher", owner = false } = {}) {
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, serviceWorkers: "block", locale: "ar", isMobile: width < 600, hasTouch: width < 600 });
-  await ctx.addInitScript(([tk, who]) => {
+  if (owner) await ctx.addInitScript(tk => sessionStorage.setItem("tadrisOwnerToken", tk), ownerToken);
+  else await ctx.addInitScript(([tk, who]) => {
     if (sessionStorage.getItem("examBankBuilderToken")) return;   // a reload keeps the tab's session, as a browser does
     sessionStorage.setItem("examBankBuilderToken", tk); sessionStorage.setItem("examBankSessionRole", who); sessionStorage.setItem("examBankSessionDisplayName", "تجريبي");
   }, [t, role]);
@@ -291,7 +293,8 @@ console.log("7 CARMEL builds the layer once the owner opened it");
 await attempt("7 off", async () => {
   const { ctx, page } = await open(token[CARMEL], { hash: "#/bagrut/" + cohortId + "/layer/dashboard" });
   await tab(page, "لوحة الطبقة").waitFor({ timeout: 20000 });
-  check("7 off", !(await tab(page, "بناء الطبقة").isVisible().catch(() => false)), "no «بناء الطبقة» before the owner's switch");
+  await tab(page, "بناء الطبقة").click();   // BGR61: the tab says who opens the building; nothing of it is there
+  check("7 off", await page.getByText("أن يشغّل البناء لهذه الطبقة", { exact: false }).isVisible() && !(await page.getByRole("form", { name: "معلم جديد" }).isVisible().catch(() => false)), "«بناء الطبقة» explains itself before the owner's switch");
   await ctx.close();
 });
 must("coordinator-build", await asOwner("coordinator-build", { cohortId, on: true }));
@@ -649,6 +652,34 @@ console.log("15 the principal's page: shares, reasons and exams without a name; 
     });
   }
   check("15 the week's snapshot", mem.names("platform/bagrut/data/" + cohortId + "/snapshots/").length === 1, "kept once, when the reports were opened");
+}
+
+console.log("16 enforcement on, the coordinator's account on the homeroom preset: his page and the owner's card say what is missing");
+await attempt("16 set-up", async () => {
+  const { buildRevision } = lib("lib/access/revisions.js"), { ACCESS_CONTROL_DOC } = lib("lib/access/access-mode.js");
+  const { revision } = buildRevision({ accountId: CARMEL, presetId: "bagrut-homeroom-teacher", presetVersion: 4, createdBy: "owner:" + OWNER });
+  mem.setJson("platform/access/revisions/" + revision.revisionId + ".json", revision);
+  mem.setJson(teacherAccountName(CARMEL), { ...mem.getJson(teacherAccountName(CARMEL)), accessRevisionId: revision.revisionId });
+  mem.setJson(ACCESS_CONTROL_DOC, { schemaVersion: 1, mode: "enforce" });
+});
+for (const [width, theme] of [[1440, "light"], [390, "light"], [390, "dark"]]) {
+  for (const who of ["coordinator", "owner"]) {
+    const where = "16 " + who + " at " + width + " " + theme;
+    await attempt(where, async () => {
+      const { ctx, page } = await open(who === "owner" ? "" : token[CARMEL], { width, height: width < 600 ? 844 : 900, hash: who === "owner" ? "#/owner/bagrut" : "#/bagrut/" + cohortId + "/layer/build", owner: who === "owner" });
+      await page.evaluate(t => document.documentElement.setAttribute("data-theme", t), theme);
+      const said = page.getByText(who === "owner" ? "تنقص الحساب صلاحيات" : "أن يضيف لحسابك صلاحية", { exact: false }).first();
+      await said.waitFor({ timeout: 20000 });
+      check(where + " named", (await mainText(page)).includes("«أوزان البجروت ومساراته ومواعيد امتحاناته»"), "the missing permission is named");
+      await page.waitForTimeout(500);   // the colours of the theme settle
+      const o = await overflow(page);
+      check(where + " overflow", o <= 0, o > 0 ? "horizontal overflow " + o + " px" : "no horizontal overflow");
+      await axe(page, where);
+      await said.scrollIntoViewIfNeeded();
+      await page.screenshot({ path: path.join(out, "16-" + who + "-" + width + "-" + theme + ".png") });
+      await ctx.close();
+    });
+  }
 }
 
 await browser.close();
