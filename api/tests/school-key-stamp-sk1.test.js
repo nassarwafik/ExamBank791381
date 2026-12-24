@@ -334,3 +334,22 @@ describe("SK1 a stamp is written once and never rewritten (owner decision H8-ق4
     expect(["platform/classes/legacy.json", "platform/users/sLegacy.json", "platform/classes/saraOld.json", "platform/users/sOld.json"].map(n => JSON.stringify(ctx.mem.getJson(n)))).toEqual(before);
   });
 });
+
+describe("SK1 lib/school-stamp.js: `{ schoolId }` or exactly `{}`", () => {
+  const { schoolStampForTeacher, schoolStampForAccount, schoolStampOfClass } = cjs("../src/lib/school-stamp.js");
+  it("names an existing school only; every other case is an empty object (no key, never null or \"\")", async () => {
+    const ctx = setup();
+    const c = ctx.mem.container;
+    const managed = (sub, schoolId) => ({ am: "managed", sub, schoolId });
+    expect(await schoolStampForTeacher(c, managed(SARA, SCHOOL_A))).toEqual({ schoolId: SCHOOL_A });
+    expect(await schoolStampForAccount(c, { accountId: OMAR, schoolId: SCHOOL_B })).toEqual({ schoolId: SCHOOL_B });
+    expect(await schoolStampOfClass(c, { classId: "x", schoolId: SCHOOL_A })).toEqual({ schoolId: SCHOOL_A });
+    const empties = [
+      await schoolStampForTeacher(c, managed(NOUR, null)), await schoolStampForTeacher(c, managed(RAMI, SCHOOL_GONE)), await schoolStampForTeacher(c, managed(LINA, SCHOOL_BAD)),
+      await schoolStampForTeacher(c, { am: "multi-user", sub: SARA, schoolId: SCHOOL_A }), await schoolStampForTeacher(c, null),
+      await schoolStampForAccount(c, { accountId: NOUR }), await schoolStampForAccount(c, { accountId: RAMI, schoolId: SCHOOL_GONE }), await schoolStampForAccount(c, null),
+      await schoolStampOfClass(c, { classId: "x" }), await schoolStampOfClass(c, { classId: "x", schoolId: SCHOOL_GONE }), await schoolStampOfClass(c, { classId: "x", schoolId: "" }), await schoolStampOfClass(c, null)
+    ];
+    for (const e of empties) expect(Object.keys(e)).toEqual([]);
+  });
+});
