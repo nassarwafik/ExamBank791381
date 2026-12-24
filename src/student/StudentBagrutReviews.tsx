@@ -1,0 +1,113 @@
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { REVIEW_ANSWER, REVIEW_REASON, reviewDay } from "./bagrutReviewWords";
+import { componentText, gradeOf, nameOf, papersOf, type SbLabels, type SbQuestionnaire, type StudentBagrutCard } from "./studentBagrutView";
+
+/**
+ * BGR57 — «طلبات مراجعة العلامات» (docs/enterprise-bagrut-bgr-plan.md §65; owner decisions 2026-12-24): the student asks the school to check
+ * one questionnaire of their card — a reason of a fixed list and, if they wish, the grade they think is right — and reads the answer. The
+ * server decides who the student is, what may be asked and when again; a request changes no grade.
+ */
+type Review = { questionnaire: string; labels: SbLabels; codes: string[]; reason: string; expected: number | null; askedAt: string; status: string; answer: string | null; answeredAt: string | null };
+type Answer = { ok?: unknown; writable?: unknown; reviews?: unknown; error?: unknown };
+type Read = { card: StudentBagrutCard; reviews: Review[] | null; writable: boolean };
+
+/** The reasons that fit what is on record (the server refuses the others too). */
+const reasonsFor = (paper: SbQuestionnaire): string[] => Object.keys(REVIEW_REASON).filter(r =>
+  r === "exam" ? paper.attempts.some(a => a.exam !== null) : r === "status" ? paper.attempts.some(a => a.status !== "graded") : true);
+const readOf = (card: StudentBagrutCard, j: Answer | null): Read => ({ card, reviews: j && j.ok === true && Array.isArray(j.reviews) ? (j.reviews as Review[]) : null, writable: Boolean(j && j.writable === true) });
+
+export default function StudentBagrutReviews({ card, token, picked }: { card: StudentBagrutCard; token: string; picked: { key: string } | null }) {
+  const papers = useMemo(() => [...papersOf(card).map(p => p.paper), ...card.others], [card]);
+  const [open, setOpen] = useState(false);
+  const [read, setRead] = useState<Read | null>(null);
+  const [retry, setRetry] = useState(0);
+  const [questionnaire, setQuestionnaire] = useState("");
+  const [reason, setReason] = useState("");
+  const [expected, setExpected] = useState("");
+  const [problem, setProblem] = useState("");
+  const [sent, setSent] = useState("");
+  const [busy, setBusy] = useState(false);
+  const box = useRef<HTMLDetailsElement>(null), first = useRef<HTMLSelectElement>(null);
+
+  useEffect(() => {
+    let live = true;
+    fetch("/api/student-bagrut-review", { headers: { "x-student-token": token, Authorization: "Bearer " + token } })
+      .then(async r => (r.ok ? ((await r.json()) as Answer) : null)).catch(() => null).then(j => { if (live) setRead(readOf(card, j)); });
+    return () => { live = false; };
+  }, [card, token, retry]);
+
+  // «اطلب مراجعة» beside a grade opens the form on that questionnaire.
+  const [taken, setTaken] = useState(picked);
+  if (picked !== taken) { setTaken(picked); if (picked) { setQuestionnaire(picked.key); setReason(""); setExpected(""); setProblem(""); setSent(""); setOpen(true); } }
+  useEffect(() => { if (picked) { box.current?.scrollIntoView?.({ block: "start" }); (first.current || box.current?.querySelector("summary"))?.focus({ preventScroll: true }); } }, [picked]);
+
+  const list = read ? read.reviews : null;
+  const waiting = (list || []).filter(r => r.status === "open"), last = (list || []).filter(r => r.answer).sort((a, b) => String(b.answeredAt).localeCompare(String(a.answeredAt)))[0];
+  const paper = papers.find(p => p.key === questionnaire), asked = waiting.some(r => r.questionnaire === questionnaire);
+
+  async function send(e: FormEvent) {
+    e.preventDefault();
+    if (busy) return;
+    const value = expected.trim() && reason !== "status" ? gradeOf(expected) : null;
+    setSent("");
+    if (!paper) { setProblem("اختر الاستمارة أولًا."); return; }
+    if (asked) { setProblem("لك طلب مفتوح لهذه الاستمارة. انتظر الردّ عليه."); return; }
+    if (!reason) { setProblem("اختر سبب الطلب."); return; }
+    if (expected.trim() && reason !== "status" && value === null) { setProblem("العلامة رقم من 0 إلى 100، أو اترك الخانة فارغة."); return; }
+    setBusy(true); setProblem("");
+    try {
+      const r = await fetch("/api/student-bagrut-review", { method: "POST", headers: { "Content-Type": "application/json", "x-student-token": token, Authorization: "Bearer " + token }, body: JSON.stringify({ questionnaire, reason, expected: value }) });
+      const j = (await r.json().catch(() => null)) as Answer | null;
+      if (r.ok && j && j.ok === true) { setRead(readOf(card, j)); setSent("أُرسل طلبك إلى المدرسة. يظهر الردّ هنا."); setQuestionnaire(""); setReason(""); setExpected(""); }
+      else setProblem(r.status === 401 ? "انتهت جلستك. سجّل الدخول من جديد ثم أعد الإرسال." : j && typeof j.error === "string" ? j.error : "تعذّر إرسال الطلب. أعد المحاولة.");
+    } catch { setProblem("تعذّر إرسال الطلب. تحقّق من الاتصال ثم أعد المحاولة."); }
+    finally { setBusy(false); }
+  }
+
+  return (
+    <details className="eb-sbg-panel eb-sbg-whatif" id="eb-sbg-reviews" ref={box} open={open} onToggle={e => setOpen(e.currentTarget.open)}>
+      <summary>
+        <h2 className="eb-sbg-h2">طلبات مراجعة العلامات</h2>
+        <span className="eb-sbg-muted">{waiting.length > 0 ? "بانتظار الردّ: " + waiting.length + "." : last ? "آخر ردّ: " + (REVIEW_ANSWER[last.answer || ""] || "—") + "." : "علامة تظنّها غير صحيحة؟ اطلب من المدرسة أن تراجعها."}</span>
+      </summary>
+      {!open ? null : !read ? <p className="eb-sbg-muted" role="status">جارٍ التحميل…</p> : (
+        <>
+          {!list && <p className="eb-sbg-whatif-problem" role="alert">تعذّر تحميل طلباتك. <button type="button" className="eb-button is-quiet is-small" onClick={() => { setRead(null); setRetry(n => n + 1); }}>أعد المحاولة</button></p>}
+          {list && !read.writable && <p className="eb-sbg-muted">طبقتك مؤرشفة: لا تُرسل فيها طلبات جديدة.</p>}
+          {list && read.writable && (papers.length === 0 ? <p className="eb-sbg-muted">لا استمارات في بطاقتك الآن.</p> : (
+            <form className="eb-sbg-whatif-form" onSubmit={e => void send(e)} noValidate aria-label="طلب مراجعة علامة">
+              <label className="is-wide">الاستمارة
+                <select ref={first} value={questionnaire} onChange={e => { setQuestionnaire(e.target.value); setReason(""); setProblem(""); }}>
+                  <option value="">— اختر —</option>
+                  {papers.map(p => <option key={p.key} value={p.key}>{nameOf(p.labels, "استمارة") + (p.codes.length ? " " + p.codes.join(" · ") : "") + " (" + componentText(p) + ")"}</option>)}
+                </select>
+              </label>
+              <label className="is-wide">السبب
+                <select value={reason} disabled={!paper} onChange={e => { setReason(e.target.value); setProblem(""); }}>
+                  <option value="">— اختر —</option>
+                  {paper && reasonsFor(paper).map(r => <option key={r} value={r}>{REVIEW_REASON[r]}</option>)}
+                </select>
+              </label>
+              {reason !== "status" && <label>العلامة التي تظنّها صحيحة (اختياري)<input inputMode="numeric" dir="ltr" maxLength={3} value={expected} onChange={e => setExpected(e.target.value)} /></label>}
+              <button type="submit" className="eb-button" disabled={busy}>أرسل الطلب</button>
+            </form>
+          ))}
+          {problem && <p className="eb-sbg-whatif-problem" role="alert">{problem}</p>}
+          <p role="status" className="eb-sbg-sent">{sent}</p>
+          <p className="eb-sbg-muted">يصل الطلب إلى مربّي صفك ومركّز الطبقة. الطلب لا يغيّر علامة؛ إن صُحّحت ظهرت في بطاقتك.</p>
+          {list && list.length > 0 && (
+            <ul className="eb-sbg-reviews" aria-label="طلباتي">
+              {list.map(r => (
+                <li key={r.questionnaire + r.askedAt}>
+                  <p><strong><bdi>{nameOf(r.labels, "استمارة")}</bdi></strong> — {REVIEW_REASON[r.reason] || "—"}{r.expected !== null && <> (أظنّها {r.expected})</>}</p>
+                  <p className="eb-sbg-muted">أُرسل في <bdi>{reviewDay(r.askedAt)}</bdi></p>
+                  <p>{r.answer ? <>الردّ في <bdi>{reviewDay(r.answeredAt || "")}</bdi>: <strong>{REVIEW_ANSWER[r.answer] || "—"}</strong></> : "بانتظار الردّ"}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </>
+      )}
+    </details>
+  );
+}

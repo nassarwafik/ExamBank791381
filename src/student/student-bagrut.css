@@ -170,6 +170,13 @@
 .eb-sbg-whatif-result ul{ margin:0; padding-inline-start:var(--eb-space-4); }
 .eb-sbg-whatif-mark{ color:var(--eb-info-tx); font-weight:var(--eb-fw-bold); }
 .eb-sbg-whatif-problem{ color:var(--eb-danger-tx); }
+/* BGR57 — a review request: the way to it beside a grade, and the student's requests */
+.eb-sbg-review-link{ min-block-size:24px; padding:0; border:0; background:none; color:var(--eb-text-secondary); font:inherit; font-size:var(--eb-fs-13); text-decoration:underline; cursor:pointer; }
+.eb-sbg-sent{ color:var(--eb-success-tx); }
+.eb-sbg-sent:empty{ display:none; }
+.eb-sbg-reviews{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:var(--eb-space-3); }
+.eb-sbg-reviews > li{ padding-block-start:var(--eb-space-2); border-block-start:1px solid var(--eb-line); overflow-wrap:anywhere; }
+.eb-sbg-reviews p{ margin:0; }
 
 @media (max-width: 560px){
   .eb-sbg-hero{ padding:var(--eb-space-4); }
@@ -191,7 +198,7 @@
   .eb-sbg-parts-head, .eb-sbg-part-row{ grid-template-columns:minmax(0, 1fr) 3.5em 5.5em; }
 }
 @media print{
-  .eb-sbg-bar, .eb-sbg-jumps, .eb-sbg-calendar, .eb-sbg-whatif{ display:none; }
+  .eb-sbg-bar, .eb-sbg-jumps, .eb-sbg-calendar, .eb-sbg-whatif, .eb-sbg-review-link{ display:none; }
   .eb-sbg-step, .eb-sbg-subject{ break-inside:avoid; }
   .eb-sbg-panel{ break-inside:avoid; }
 }

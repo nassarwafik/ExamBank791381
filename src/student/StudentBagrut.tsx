@@ -1,10 +1,11 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import SectionHeader from "../ui/SectionHeader";
 import StatusBadge from "../ui/StatusBadge";
 import { IconCheck, IconChevronBack, IconGraduation, IconInfo, IconWarning } from "../icons";
 import { downloadFile } from "../studentTools/csharpDrafts";
 import { useSchoolDay } from "../bagrutScreens/useSchoolDay";
 import { inDays } from "../bagrutScreens/examDays";
+import StudentBagrutReviews from "./StudentBagrutReviews";
 import StudentBagrutWhatIf from "./StudentBagrutWhatIf";
 import "./student-bagrut.css";
 import {
@@ -64,7 +65,7 @@ function Attempts({ item }: { item: SbQuestionnaire }) {
   );
 }
 
-function ComponentRows({ components }: { components: SbComponent[] }) {
+function ComponentRows({ components, onReview }: { components: SbComponent[]; onReview: (key: string) => void }) {
   return (
     <>
       {components.map(c => (c.kind === "subject" ? (
@@ -74,7 +75,7 @@ function ComponentRows({ components }: { components: SbComponent[] }) {
             <span className="eb-sbg-weight">{weightText(c.weightPermille)}</span>
             <span className={"eb-sbg-mark" + (c.state === "counted" ? "" : " is-words")}>{componentText(c)}</span>
           </div>
-          <ul className="eb-sbg-parts is-nested" aria-label={"مكوّنات " + nameOf(c.labels)}><ComponentRows components={c.components} /></ul>
+          <ul className="eb-sbg-parts is-nested" aria-label={"مكوّنات " + nameOf(c.labels)}><ComponentRows components={c.components} onReview={onReview} /></ul>
         </li>
       ) : (
         <li key={"q:" + c.key} className="eb-sbg-part">
@@ -84,6 +85,7 @@ function ComponentRows({ components }: { components: SbComponent[] }) {
             <span className={"eb-sbg-mark" + (c.state === "counted" ? "" : " is-words")}>{componentText(c)}</span>
           </div>
           <Attempts item={c} />
+          <button type="button" className="eb-sbg-review-link" onClick={() => onReview(c.key)} aria-label={"اطلب مراجعة العلامة: " + nameOf(c.labels)}>اطلب مراجعة</button>
         </li>
       )))}
     </>
@@ -159,6 +161,7 @@ export default function StudentBagrutPage({ card, stale, token, onBack, embedded
   const plan = bagrutPlan(card), counts = standingCounts(card);
   const today = useSchoolDay(), exams = examsAhead(card, today), next = exams[0];
   const papers = papersOf(card), timeline = Array.isArray(card.timeline) ? card.timeline : [];
+  const [picked, setPicked] = useState<{ key: string } | null>(null), review = (key: string) => setPicked({ key });   // BGR57
   const Title = embedded ? "h2" : "h1";
   const content = (
     <>
@@ -190,7 +193,7 @@ export default function StudentBagrutPage({ card, stale, token, onBack, embedded
           <li className={next && next.days <= 7 ? "is-soon" : undefined}><span>امتحانك القادم</span><strong>{next ? inDays(next.days) : "لا موعد لما ينقصك"}</strong>{next && <span className="eb-sbg-muted"><bdi>{nameOf(next.labels)}</bdi></span>}</li>
         </ul>
         <nav className="eb-sbg-jumps" aria-label="أقسام البطاقة">
-          <Jump to="eb-sbg-plan">خطتي</Jump><Jump to="eb-sbg-exams">امتحاناتي</Jump>{timeline.length > 0 && <Jump to="eb-sbg-development">تطوّر علاماتي</Jump>}<Jump to="eb-sbg-whatif">ماذا لو؟</Jump><Jump to="eb-sbg-subjects">موادي</Jump>
+          <Jump to="eb-sbg-plan">خطتي</Jump><Jump to="eb-sbg-exams">امتحاناتي</Jump>{timeline.length > 0 && <Jump to="eb-sbg-development">تطوّر علاماتي</Jump>}<Jump to="eb-sbg-whatif">ماذا لو؟</Jump><Jump to="eb-sbg-reviews">مراجعة علامة</Jump><Jump to="eb-sbg-subjects">موادي</Jump>
         </nav>
       </section>
 
@@ -291,6 +294,8 @@ export default function StudentBagrutPage({ card, stale, token, onBack, embedded
 
       <StudentBagrutWhatIf key={token} card={card} token={token} />
 
+      <StudentBagrutReviews key={"r" + token} card={card} token={token} picked={picked} />
+
       <section id="eb-sbg-subjects" className="eb-sbg-panel" aria-labelledby="eb-sbg-subjects-title">
         <h2 id="eb-sbg-subjects-title" className="eb-sbg-h2">موادي بالتفصيل</h2>
         {card.subjects.length === 0 && <p className="eb-sbg-muted">لم تُحدَّد موادك بعد. راجع مربّي صفك.</p>}
@@ -306,7 +311,7 @@ export default function StudentBagrutPage({ card, stale, token, onBack, embedded
               </div>
               <p className="eb-sbg-subject-line">{subjectLine(s, card.passMark)}</p>
               <div className="eb-sbg-parts-head" aria-hidden="true"><span>المكوّن</span><span>الوزن</span><span>علامتي</span></div>
-              <ul className="eb-sbg-parts" aria-label={"مكوّنات " + nameOf(s.labels)}><ComponentRows components={s.components} /></ul>
+              <ul className="eb-sbg-parts" aria-label={"مكوّنات " + nameOf(s.labels)}><ComponentRows components={s.components} onReview={review} /></ul>
             </article>
           );
         })}
@@ -316,7 +321,7 @@ export default function StudentBagrutPage({ card, stale, token, onBack, embedded
         <section className="eb-sbg-panel" aria-labelledby="eb-sbg-others-title">
           <h2 id="eb-sbg-others-title" className="eb-sbg-h2">علامات أخرى مسجَّلة</h2>
           <p className="eb-sbg-muted">علامات مسجَّلة لك في استمارات ليست ضمن مواد خطتك الآن.</p>
-          <ul className="eb-sbg-parts" aria-label="علامات أخرى مسجَّلة"><ComponentRows components={card.others} /></ul>
+          <ul className="eb-sbg-parts" aria-label="علامات أخرى مسجَّلة"><ComponentRows components={card.others} onReview={review} /></ul>
         </section>
       )}
 

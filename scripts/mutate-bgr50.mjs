@@ -53,7 +53,7 @@ export const MUTANTS = [
   one(34, "ten is said like eleven", DAYS, "days % 100 <= 10", "days % 100 < 10"),
   one(35, "a late answer stands under another assumption", VIEW, "if (!cancelled) setAnswer", "if (cancelled || !cancelled) setAnswer"),
   one(36, "a re-read card keeps the old «now»", VIEW, "&& answer.card === card ? answer", "? answer"),
-  one(37, "the screen sends what is not a grade", VIEW, "&& Number(t) <= 100", ""),
+  one(37, "the screen sends what is not a grade", "src/student/studentBagrutView.ts", "&& Number(t) <= 100", ""),
   one(38, "an assumption of the same paper is added, not replaced", VIEW, "assumed.filter(a => a.questionnaire !== questionnaire);", "assumed;"),
   one(39, "the answer is not marked unofficial", VIEW, "نتيجة افتراضية غير رسمية", "النتيجة"),
   one(40, "the form is there before the section is opened", VIEW, "{!open ? null : choices.length === 0", "{choices.length === 0"),

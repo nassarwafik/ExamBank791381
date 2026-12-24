@@ -324,3 +324,9 @@ export function calendarFile(exams: readonly SbExam[], nowMs: number): string {
   ]);
   return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Tadris+//Bagrut//AR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", ...events, "END:VCALENDAR"].map(icsFold).join("\r\n") + "\r\n";
 }
+
+/** «82», or Arabic-Indic digits, as a whole grade 0–100; null otherwise. */
+export function gradeOf(text: string): number | null {
+  const t = text.trim().replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x660)).replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 0x6f0));
+  return /^\d{1,3}$/.test(t) && Number(t) <= 100 ? Number(t) : null;
+}
