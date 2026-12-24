@@ -1,5 +1,6 @@
 const engine = require("../shared-finalization/bagrut/engine/index.js");
 const { studentCardView } = require("./student-card");
+const { MIN_GROUP, small } = require("./small-counts");
 
 // BGR7 — «بجروتي+»: the REPORT of a scope — a layer, or one homeroom class (docs/enterprise-bagrut-bgr-plan.md §8, §21).
 //
@@ -22,6 +23,8 @@ const STANDINGS = ["passed", "failed", "open", "unreachable", "needsDecision", "
 const zeros = keys => Object.fromEntries(keys.map(k => [k, 0]));
 const count = (bag, key) => { bag[Object.prototype.hasOwnProperty.call(bag, key) ? key : "other"] += 1; };
 
+const labelsOf = labels => (labels && typeof labels.ar === "string" && labels.ar ? { he: String(labels.he || ""), ar: labels.ar } : { he: String((labels && labels.he) || "") });
+
 /** The grade that counts in each questionnaire of a card (planned subjects first, then the other recorded ones). */
 function countedGrades(card) {
   const out = {};
@@ -42,11 +45,12 @@ function countedGrades(card) {
  * `options.cards` adds each student's own card (what the student sees: the printed card is that and nothing more);
  * `options.identity` puts each student's identity number on the row — the roster then carries it (readScopeRoster with `identity`);
  * the ROUTE decides whether that is allowed, and records it, before it asks for it.
+ * `options.holds` (BGR53, the principal's reading) counts how many students each reason holds back (src/bagrut/engine/holds.ts).
  */
 function scopeReport({ compiled: c, settings, homerooms, today }, options = {}) {
   const totals = { students: 0, byStatus: { ...zeros(STATUSES), other: 0 } };
   const classes = [], students = [];
-  const bySubject = new Map(), usedQuestionnaires = new Set(), examIndex = new Map();
+  const bySubject = new Map(), usedQuestionnaires = new Set(), examIndex = new Map(), holds = new Map();
 
   for (const room of homerooms) {
     const klass = { classId: room.classId, name: room.name, students: 0, byStatus: { ...zeros(STATUSES), other: 0 } };
@@ -74,6 +78,15 @@ function scopeReport({ compiled: c, settings, homerooms, today }, options = {}) 
         subjects: card.subjects.map(x => ({ subjectId: x.subjectId, standing: x.standing, final: x.final, required: x.required })),
         grades, schoolItemsOpen: card.schoolItems.filter(i => !i.done).map(i => i.itemId)
       };
+      if (options.holds) {
+        const certificate = engine.certificateStatus(c, record.plan, record.grades);
+        const standings = new Map(certificate.subjects.map(x => [x.subjectId, x.standing]));
+        for (const h of engine.holdReasons(c, { plan: record.plan, reasons: certificate.reasons, standings })) {
+          const key = engine.holdKey(h);
+          if (!holds.has(key)) holds.set(key, { kind: h.kind, labels: h.labels ? labelsOf(h.labels) : null, waiting: h.waiting, students: new Set() });
+          holds.get(key).students.add(s.userId);   // a student in two classes is held back once
+        }
+      }
       if (options.identity === true) row.identityNumber = String(s.identityNumber || "");
       if (options.cards) row.card = card;
       students.push(row);
@@ -83,29 +96,46 @@ function scopeReport({ compiled: c, settings, homerooms, today }, options = {}) 
     classes.push(klass);
   }
 
-  const labelsOf = labels => (labels && typeof labels.ar === "string" && labels.ar ? { he: String(labels.he || ""), ar: labels.ar } : { he: String((labels && labels.he) || "") });
   const exams = [...examIndex.values()].sort((a, b) => a.date.localeCompare(b.date) || a.questionnaire.localeCompare(b.questionnaire));
   return {
     passMark: c.rules.passMark, today, totals, classes, students,
     subjects: c.rules.subjects.filter(s => bySubject.has(s.subjectId)).map(s => ({ subjectId: s.subjectId, labels: labelsOf(s.labels), units: s.units ?? null, ...bySubject.get(s.subjectId) })),
     questionnaires: c.rules.questionnaires.filter(q => usedQuestionnaires.has(q.key)).map(q => ({ key: q.key, labels: labelsOf(q.labels), codes: q.codes.map(String) })),
     schoolItems: c.rules.eligibility.schoolItems.map(i => ({ itemId: i.itemId, labels: labelsOf(i.labels) })),
-    exams
+    exams, ...(options.holds ? { slots: c.rules.tracks.flatMap(t => t.slots.map(x => ({ name: x.labels.ar || x.labels.he, anyOf: x.anyOf }))), holds: Array.from(holds.values()).sort((a, b) => b.students.size - a.students.size) } : {})
   };
 }
 
 /**
  * BGR35 — the PRINCIPAL's reading of a layer (design record §49): COUNTS ONLY, built here and nowhere else, as a whitelist of the
- * report — the totals by status, each class's count by status, each subject's count by standing. Never a student: no id, no name, no
- * grade, no reason, no estimate, no exam list (its rows name students), no card and no identity number.
+ * report — the totals by status, each class's count by status, each subject's count by standing. BGR53 (§67): how many students each
+ * reason holds back, and each exam ahead with how many still lack a grade in it. Both are of distinct students. A requirement or an exam
+ * may join a small subject to large ones whose counts are shown, and the difference would tell of the small one: so an exam counts only
+ * its students of subjects taken by MIN_GROUP or more, and a requirement says how many take the small ones in it (`apart`, for the
+ * suppression; it never leaves the server). `people`: the distinct students of the totals and of a subject (a student in two classes is
+ * on two rows), for the suppression too. Never a student: no id, no name, no grade, no student's own reasons, no estimate, no card and no identity number.
  */
 function summaryOf(report) {
   const byStatus = bag => Object.fromEntries(Object.entries(bag || {}).map(([k, v]) => [k, Number(v) || 0]));
+  const takers = new Map(), slots = new Map();
+  for (const s of report.students) for (const x of s.subjects) takers.set(x.subjectId, (takers.get(x.subjectId) || new Set()).add(s.studentId));
+  const people = subjectId => (takers.get(subjectId) || new Set()).size;
+  const few = subjectId => small(people(subjectId), MIN_GROUP);
+  for (const t of (report.slots || [])) slots.set(t.name, (slots.get(t.name) || []).concat(t.anyOf));
+  const apart = h => {
+    if (h.kind !== "slotOpen" && h.kind !== "slotUnreachable") return 0;
+    return new Set((slots.get(h.labels.ar || h.labels.he) || []).filter(few).flatMap(id => Array.from(takers.get(id)))).size;
+  };
   return {
     passMark: report.passMark, today: report.today,
-    totals: { students: Number(report.totals.students) || 0, byStatus: byStatus(report.totals.byStatus) },
+    totals: { students: Number(report.totals.students) || 0, byStatus: byStatus(report.totals.byStatus), people: new Set(report.students.map(s => s.studentId)).size },
     classes: report.classes.map(c => ({ classId: c.classId, name: c.name, students: Number(c.students) || 0, byStatus: byStatus(c.byStatus) })),
-    subjects: report.subjects.map(x => ({ subjectId: x.subjectId, labels: x.labels, units: x.units, taking: Number(x.taking) || 0, byStanding: byStatus(x.byStanding) }))
+    subjects: report.subjects.map(x => ({ subjectId: x.subjectId, labels: x.labels, units: x.units, taking: Number(x.taking) || 0, byStanding: byStatus(x.byStanding), people: people(x.subjectId) })),
+    holds: (report.holds || []).map(h => ({ kind: h.kind, labels: h.labels, waiting: h.waiting === true, students: h.students.size, apart: apart(h) })),
+    exams: report.exams.map(e => ({
+      date: e.date, session: e.session, questionnaire: e.questionnaire, labels: e.labels, codes: e.codes,
+      students: new Set(e.students.filter(x => x.subjects.some(y => !few(y.subjectId))).map(x => x.studentId)).size
+    }))
   };
 }
 

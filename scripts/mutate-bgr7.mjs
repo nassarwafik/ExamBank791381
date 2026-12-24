@@ -56,8 +56,8 @@ export const MUTANTS = [
   // What a report carries.
   { id: "BGR7-M13", what: "every report carries the identity numbers", edits: [
     { file: ROUTE, find: "readScopeRoster(container, read, deps, { identity: exporting })", replace: "readScopeRoster(container, read, deps, { identity: true })" },
-    { file: ROUTE, find: "{ identity: exporting, cards: cards && !exporting }", replace: "{ identity: true, cards: cards && !exporting }" }] },
-  one(14, "the export carries the students' cards", ROUTE, "cards: cards && !exporting }", "cards: cards || exporting }"),
+    { file: ROUTE, find: "{ identity: exporting, cards: cards && !exporting, holds: principal }", replace: "{ identity: true, cards: cards && !exporting, holds: principal }" }] },
+  one(14, "the export carries the students' cards", ROUTE, "cards: cards && !exporting, holds: principal }", "cards: cards || exporting, holds: principal }"),
   one(15, "any value of `cards` adds the cards", ROUTE, '      cards = q.get("cards") === "1";', '      cards = Boolean(q.get("cards"));'),
   one(16, "a report row carries the staff note", REPORT, "        grades, schoolItemsOpen:", "        staffNote: record.staffNote, grades, schoolItemsOpen:"),
   one(17, "a report row spreads the stored record", REPORT, "        grades, schoolItemsOpen:", "        ...record, grades, schoolItemsOpen:"),

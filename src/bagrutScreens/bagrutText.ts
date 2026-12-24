@@ -178,3 +178,25 @@ export function impactText(i: ActivationImpact): string {
   if (i.exams.length) parts.push("مواعيد امتحانات لاستمارات ليست في المجموعة: " + i.exams.map(e => e.questionnaire + " " + e.date).join("، ") + ".");
   return parts.join(" ");
 }
+
+/** BGR47/BGR53 — one line of «ما يعيق الاستحقاق»: the same words on the coordinator's dashboard, the principal's page and his sheet. */
+export function holdText(h: { kind: string; labels: Partial<Labels> | null }): string {
+  const name = "«" + ((h.labels && (h.labels.ar || h.labels.he)) || "—") + "»";
+  switch (h.kind) {
+    case "trackNotChosen": return "لم يُحدَّد المسار";
+    case "trackUnknown": return "المسار غير موجود في قواعد الطبقة";
+    case "subjectUnknown": return "مادة في الخطة غير موجودة في قواعد الطبقة";
+    case "subjectNeedsDecision": return name + ": إعفاء يحتاج قرار المركّز";
+    case "subjectInvalid": return name + ": سجل غير مقروء";
+    case "unitsUnknown": return name + ": عدد وحداتها غير محدَّد في القواعد";
+    case "slotNotChosen": return name + ": لا مادة في الخطة لهذا المطلب";
+    case "slotOpen": return name + ": لم تكتمل";
+    case "slotUnreachable": return name + ": لا يُبلَغ النجاح بالعلامات المسجَّلة";
+    case "planUnits": return "الوحدات الممكن بلوغها أقل من المطلوب";
+    case "openUnits": return "وحدات من مواد لم تكتمل";
+    case "planFives": return "مواد 5 وحدات الممكن بلوغها أقل من المطلوب";
+    case "openFives": return "مادة 5 وحدات لم تكتمل";
+    case "schoolItemMissing": return "تقييم مدرسي لم يُنجَز: " + name;
+    default: return "أمر آخر يحتاج مراجعة";
+  }
+}
