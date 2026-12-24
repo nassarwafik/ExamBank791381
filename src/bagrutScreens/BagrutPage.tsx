@@ -7,6 +7,7 @@ import { bagrutApi, needsSecondFactor, notInModule, type BagrutEntry, type Bagru
 import BagrutChanges from "./BagrutChanges";
 import BagrutClassTable from "./BagrutClassTable";
 import BagrutDashboard from "./BagrutDashboard";
+import { NO_FILTER, type DashboardFilter } from "./bagrutDashboardView";
 import BagrutImport from "./BagrutImport";
 import BagrutReports from "./BagrutReports";
 import BagrutRules from "./BagrutRules";
@@ -68,6 +69,7 @@ export default function BagrutPage({ token, onSecretsPending }: { token: string;
   const [factorNeeded, setFactorNeeded] = useState(false);
   const [tab, setTab] = useState(() => routeTab(initialRoute));
   const [cardStudent, setCardStudent] = useState(() => routeStudent(initialRoute));
+  const [shown, setShown] = useState<DashboardFilter>(NO_FILTER);   // BGR47: what the dashboard shows, kept while a card is open
   const [drafts, setDrafts] = useState<Drafts>({});
   // BGR33 (§47): the students whose records moved since this device last showed the scope — counted once per visit of a scope.
   const [fresh, setFresh] = useState<{ scopeKey: string; students: string[] } | null>(null);
@@ -172,7 +174,7 @@ export default function BagrutPage({ token, onSecretsPending }: { token: string;
   async function chooseDoor(next: string) {
     if (next === doorId || (secretsShown.current && !(await leaveSecrets()))) return;
     if (Object.keys(drafts).length && !(await confirm({ title: "علامات غير محفوظة", message: "في الجدول علامات كتبتها ولم تحفظها. الانتقال يتجاهلها.", confirmLabel: "انتقال وتجاهلها", cancelLabel: "البقاء" }))) return;
-    setDrafts({}); setRoster(null); setRules(null); setCardStudent(""); setTab(""); setFactorNeeded(false); setDoorId(next);
+    setDrafts({}); setShown(NO_FILTER); setRoster(null); setRules(null); setCardStudent(""); setTab(""); setFactorNeeded(false); setDoorId(next);
   }
 
   if (unavailable || (entries && doors.length === 0)) {
@@ -220,7 +222,7 @@ export default function BagrutPage({ token, onSecretsPending }: { token: string;
   for (const h of roster.homerooms) for (const s of h.students) { const seen = classesOf.get(s.userId) || { name: s.displayName, classes: [] }; seen.classes.push({ classId: h.classId, name: h.name }); classesOf.set(s.userId, seen); }
   const twice = [...classesOf.values()].filter(x => x.classes.length > 1);
   const table = <BagrutClassTable token={token} scopeRef={scopeRef} compiled={compiled} homerooms={roster.homerooms} drafts={drafts} onDrafts={setDrafts} onSaved={reload} onOpenStudent={openStudent} />;
-  const dashboard = <BagrutDashboard compiled={compiled} homerooms={roster.homerooms} onOpenStudent={openStudent} />;
+  const dashboard = <BagrutDashboard compiled={compiled} homerooms={roster.homerooms} onOpenStudent={openStudent} filter={shown} onFilter={setShown} />;
   const changes = <BagrutChanges token={token} scopeRef={scopeRef} compiled={compiled} homerooms={roster.homerooms} canRevert={layer} onChanged={reload} onOpenStudent={openStudent} />;
   const reports = <BagrutReports token={token} scopeRef={scopeRef} scopeLabel={door.label} classes={roster.homerooms.map(h => ({ classId: h.classId, name: h.name }))} onOpenStudent={openStudent} archived={door.archived} />;
   const rulesTab = <BagrutRules token={token} scopeRef={scopeRef} view={rules} canManage={layer} onChanged={reload} />;
