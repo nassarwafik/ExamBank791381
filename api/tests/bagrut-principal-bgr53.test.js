@@ -48,11 +48,11 @@ beforeEach(async () => {
 
 describe("BGR53 what holds the certificate back, and the exams ahead", () => {
   it("each reason with how many it holds, the most first; a reason of fewer than five is never named", async () => {
-    for (const id of ["s101", "s102"]) await plan(id, ["history", "civics"], "ict");                  // two have a track
+    for (const id of ["s106", "s107"]) await plan(id, ["history", "civics"], "ict");                  // the last two have a track
     const { summary: s } = await summary();
     const at = kind => s.holds.findIndex(h => h.kind === kind);
     expect([s.holds[at("trackNotChosen")].students, s.holds[at("schoolItemMissing")].students]).toEqual([6, 8]);
-    expect(at("schoolItemMissing")).toBeLessThan(at("trackNotChosen"));                                // met after it, for every student
+    expect(at("schoolItemMissing")).toBeLessThan(at("trackNotChosen"));                                // met after it, in the first student
     expect(s.holds.map(h => h.students)).toEqual(s.holds.map(h => h.students).sort((a, b) => b - a));
     expect(s.holds.every(h => h.students >= 5 && Object.keys(h).sort().join() === "kind,labels,students,waiting")).toBe(true);
     const some = { passMark: 55, today, totals: { students: 9, byStatus: {} }, classes: [], subjects: [], holds: [{ kind: "a", students: 5 }, { kind: "b", students: 4 }], exams: [] };
@@ -104,12 +104,18 @@ describe("BGR53 what holds the certificate back, and the exams ahead", () => {
     const rooms = ["cA", "cB"].map(classId => ({ classId, name: classId, students: records.map((record, n) => ({ userId: "u" + n, displayName: "x", record })) }));
     const report = scopeReport({ compiled: rules, settings: { sessions: [] }, homerooms: rooms, today }, { holds: true });
     const mine = new Map();
-    records.forEach((r, n) => {
+    records.forEach(r => {
       const c = engine.certificateStatus(rules, r.plan, r.grades);
       for (const h of engine.holdReasons(rules, { plan: r.plan, reasons: c.reasons, standings: new Map(c.subjects.map(x => [x.subjectId, x.standing])) })) mine.set(engine.holdKey(h), (mine.get(engine.holdKey(h)) || 0) + 1);
     });
     expect(Object.fromEntries(report.holds.map(h => [engine.holdKey(h), h.students.size]))).toEqual(Object.fromEntries(mine));
     expect(Math.max(...mine.values())).toBe(7);
+    // Three students in both classes are six rows and still three people: nothing of theirs is shown.
+    const three = suppressSummary(summaryOf(scopeReport({ compiled: rules, settings: { sessions: [] }, homerooms: rooms.map(r => ({ ...r, students: r.students.slice(0, 3) })), today }, { holds: true })));
+    expect([three.totals, three.subjects.map(x => [x.taking, x.byStanding]), three.holds, three.moreHolds]).toEqual([{ students: 6, byStatus: null, suppressed: true }, three.subjects.map(x => [x.taking, null]), [], false]);
+    expect(three.subjects.map(x => x.taking)).toContain(6);
+    const all = suppressSummary(summaryOf(report));
+    expect([all.totals.students, all.totals.byStatus !== null, JSON.stringify(all).includes("people")]).toEqual([14, true, false]);
   });
 
   it("the coordinator's report is as it was: no reason counts in it", async () => {
@@ -132,7 +138,7 @@ describe("BGR53 the layer beside an earlier snapshot", () => {
 });
 
 describe("BGR53 the snapshots are an addition: a report never waits for them", () => {
-  const broken = at => ({ ...p.deps, getContainer: () => new Proxy(p.mem.container, { get: (t, k) => (k === "listBlobsFlat" ? (o => { if (String(o && o.prefix).includes("/snapshots/")) throw new Error("down"); return t.listBlobsFlat(o); }) : typeof t[k] === "function" ? t[k].bind(t) : t[k]) }) });
+  const broken = () => ({ ...p.deps, getContainer: () => new Proxy(p.mem.container, { get: (t, k) => (k === "listBlobsFlat" ? (o => { if (String(o && o.prefix).includes("/snapshots/")) throw new Error("down"); return t.listBlobsFlat(o); }) : typeof t[k] === "function" ? t[k].bind(t) : t[k]) }) });
   it("when they cannot be listed, both reports are answered without them, and the week's is refused, not guessed", async () => {
     const ask = (who, scope) => reports(req({ token: p.token[who], query: { cohortId, scope } }), broken());
     const mine = await ask(CARMEL, "layer"), his = await ask(DANA, "principal");

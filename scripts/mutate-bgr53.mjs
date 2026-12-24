@@ -70,7 +70,9 @@ export const MUTANTS = [
   one(52, "an empty layer keeps one by itself", ROUTE, "if (weekly && !report.totals.students)", "if (weekly && report.totals.students < 0)"),
   one(53, "a change under one point is «no change»", VIEW, "change === 0 ? \"لم", "diff === 0 ? \"لم"),
   one(54, "a standing the screen does not know is in no column", VIEW, "const other = taking.some(", "const other = false && taking.some("),
-  one(55, "a status the screen does not know lacks nothing", VIEW, "s.status === \"eligible\" ? \"لا ينقصه", "s.status ? \"لا ينقصه")
+  one(55, "a status the screen does not know lacks nothing", VIEW, "s.status === \"eligible\" ? \"لا ينقصه", "s.status ? \"لا ينقصه"),
+  one(56, "a subject's threshold is of rows, not students", SMALL, "small(people ?? x.taking, k)", "small(x.taking, k)"),
+  one(57, "the totals' threshold is of rows, not students", SMALL, "summary.totals.people ?? summary.totals.students", "summary.totals.students")
 ];
 
 if (isMain(import.meta.url)) runCampaign({ name: "bgr53", title: "BGR53 the principal and the reports", tests: TESTS, mutants: MUTANTS });

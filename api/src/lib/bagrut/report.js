@@ -112,13 +112,15 @@ function scopeReport({ compiled: c, settings, homerooms, today }, options = {}) 
  * reason holds back, and each exam ahead with how many still lack a grade in it. Both are of distinct students. A requirement or an exam
  * may join a small subject to large ones whose counts are shown, and the difference would tell of the small one: so an exam counts only
  * its students of subjects taken by MIN_GROUP or more, and a requirement says how many take the small ones in it (`apart`, for the
- * suppression; it never leaves the server). Never a student: no id, no name, no grade, no student's own reasons, no estimate, no card and no identity number.
+ * suppression; it never leaves the server). `people`: the distinct students of the totals and of a subject (a student in two classes is
+ * on two rows), for the suppression too. Never a student: no id, no name, no grade, no student's own reasons, no estimate, no card and no identity number.
  */
 function summaryOf(report) {
   const byStatus = bag => Object.fromEntries(Object.entries(bag || {}).map(([k, v]) => [k, Number(v) || 0]));
   const takers = new Map(), slots = new Map();
   for (const s of report.students) for (const x of s.subjects) takers.set(x.subjectId, (takers.get(x.subjectId) || new Set()).add(s.studentId));
-  const few = subjectId => small((takers.get(subjectId) || new Set()).size, MIN_GROUP);
+  const people = subjectId => (takers.get(subjectId) || new Set()).size;
+  const few = subjectId => small(people(subjectId), MIN_GROUP);
   for (const t of (report.slots || [])) slots.set(t.name, (slots.get(t.name) || []).concat(t.anyOf));
   const apart = h => {
     if (h.kind !== "slotOpen" && h.kind !== "slotUnreachable") return 0;
@@ -126,9 +128,9 @@ function summaryOf(report) {
   };
   return {
     passMark: report.passMark, today: report.today,
-    totals: { students: Number(report.totals.students) || 0, byStatus: byStatus(report.totals.byStatus) },
+    totals: { students: Number(report.totals.students) || 0, byStatus: byStatus(report.totals.byStatus), people: new Set(report.students.map(s => s.studentId)).size },
     classes: report.classes.map(c => ({ classId: c.classId, name: c.name, students: Number(c.students) || 0, byStatus: byStatus(c.byStatus) })),
-    subjects: report.subjects.map(x => ({ subjectId: x.subjectId, labels: x.labels, units: x.units, taking: Number(x.taking) || 0, byStanding: byStatus(x.byStanding) })),
+    subjects: report.subjects.map(x => ({ subjectId: x.subjectId, labels: x.labels, units: x.units, taking: Number(x.taking) || 0, byStanding: byStatus(x.byStanding), people: people(x.subjectId) })),
     holds: (report.holds || []).map(h => ({ kind: h.kind, labels: h.labels, waiting: h.waiting === true, students: h.students.size, apart: apart(h) })),
     exams: report.exams.map(e => ({
       date: e.date, session: e.session, questionnaire: e.questionnaire, labels: e.labels, codes: e.codes,
