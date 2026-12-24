@@ -15,7 +15,7 @@ for (const k of ["BUILDER_SESSION_SECRET", "OWNER_SESSION_SECRET", "BUILDER_USER
 const { handler: classrooms } = await import("../src/functions/manage-classrooms.js");
 const { handler: assignment } = await import("../src/functions/student-assignment.js");
 const { labModeOf, parseLabMode, applyLabMode, labModeField } = cjs("../src/lib/class-lab-mode.js");
-const { capabilityFor } = cjs("../src/lib/access/route-capabilities.js");
+const { capabilityFor, ROUTE_CAPABILITIES } = cjs("../src/lib/access/route-capabilities.js");
 const { newTeacherSessionId } = cjs("../src/lib/identity/teacher-token.js");
 const { teacherAccountName } = cjs("../src/lib/identity/teacher-accounts.js");
 const { resetOperatorGateCache } = cjs("../src/lib/identity/operator-gate.js");
@@ -28,8 +28,8 @@ const cls = (classId, ownerId, over = {}) => ({ schemaVersion: 1, classId, name:
 const audits = mem => mem.names("platform/audit/").map(n => mem.getJson(n)).filter(a => a.action === "class.setLabMode");
 const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 
-function teacherCtx(seed = {}) {
-  const mem = createMemoryContainer(seed);
+function teacherCtx(seed = {}, hooks = {}) {
+  const mem = createMemoryContainer(seed, hooks);
   const deps = (sub = "teacher-a") => ({ requireBuilderAuth: () => ({ ok: true, user: { sub, am: "multi-user" } }), container: mem.container });
   const post = (body, sub) => classrooms({ method: "POST", url: "https://x/api/classrooms", json: async () => body }, deps(sub));
   const list = async sub => (await classrooms({ method: "GET", url: "https://x/api/classrooms" }, deps(sub))).jsonBody.classes;
@@ -63,6 +63,8 @@ describe("O4 — the setting in the pure helpers", () => {
   });
   it("the route declares the class-management capability for the action (no new capability)", () => {
     expect(capabilityFor("manage-classrooms.js", "setlabmode")).toBe("classes.class.manage");
+    // Review Fix 1 (R15): declared by its own key, not only reached through the route's "*" fallback (AGENTS §10: every route declares)
+    expect(ROUTE_CAPABILITIES["manage-classrooms.js"].setlabmode).toBe("classes.class.manage");
   });
 });
 
@@ -118,6 +120,39 @@ describe("O4 — the teacher turns lab mode on and off (setLabMode)", () => {
       expect(r.jsonBody.code).toBe("LAB_MODE_INVALID");
     }
     expect(JSON.stringify(ctx.mem.getJson(CLASS("c2")))).toBe(stored);
+    expect(audits(ctx.mem)).toEqual([]);
+  });
+
+  // Review Fix 1 (R03) — a concurrent writer: the change is retried on the fresh document (nothing of the other write is lost); a storage
+  // that keeps conflicting is answered 503 (retry later), with nothing written and nothing audited — never a 500, never a half change.
+  it("a concurrent write of the class is kept: the change is retried on the fresh document", async () => {
+    let fired = false;
+    const ctx = teacherCtx(seed(), { beforeConditionalUpload: (name, api) => {
+      if (fired || name !== CLASS("c1")) return;
+      fired = true;
+      const doc = api.getJson(name); doc.studentIds = ["s-concurrent"]; api.setJson(name, doc);
+    } });
+    const r = await set(ctx, "c1", true);
+    expect(r.status).toBe(200);
+    expect(fired).toBe(true);
+    const doc = ctx.mem.getJson(CLASS("c1"));
+    expect([doc.labMode, doc.studentIds]).toEqual([true, ["s-concurrent"]]);
+    expect(audits(ctx.mem).map(a => a.details)).toEqual([{ from: false, to: true }]);
+  });
+
+  it("a storage that keeps conflicting is answered 503 (retry later); nothing is written, nothing audited", async () => {
+    let n = 0;
+    const ctx = teacherCtx(seed(), { beforeConditionalUpload: (name, api) => {
+      if (name !== CLASS("c1")) return;
+      n++;
+      const doc = api.getJson(name); doc.studentIds = ["s-" + n]; api.setJson(name, doc);
+    } });
+    const r = await set(ctx, "c1", true);
+    expect(r.status).toBe(503);
+    expect(r.jsonBody.ok).toBe(false);
+    expect(typeof r.jsonBody.error).toBe("string");
+    expect(n).toBeGreaterThan(1);
+    expect(has(ctx.mem.getJson(CLASS("c1")), "labMode")).toBe(false);
     expect(audits(ctx.mem)).toEqual([]);
   });
 

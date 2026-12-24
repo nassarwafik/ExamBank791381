@@ -3,7 +3,7 @@ import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
 import { render, cleanup, screen, fireEvent, waitFor } from "@testing-library/react";
 import StudentShell from "./StudentShell";
 import { writeJournal, readJournal } from "../student/exam/answerJournal";
-import { SIGN_OUT_LAB_LINE } from "../student/exam/sharedDevice";
+import { SIGN_OUT_LAB_LINE, SIGN_OUT_UNSENT_OTHER_TAB_TEXT } from "../student/exam/sharedDevice";
 
 // O4 (docs/enterprise-school-lab-mode-o4.md) — the student's own «تسجيل الخروج» when some of their unsent answers are kept in this tab only
 // («وضع مختبر المدرسة»): never a silent loss — the question is asked (with one more line: they leave with the tab too), «البقاء» keeps them
@@ -56,6 +56,26 @@ describe("O4 — the sign-out with unsent answers kept in this tab", () => {
     expect(onLogout).toHaveBeenCalledTimes(1);
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(value("student-a", "asg1")).toBe("أ");
+  });
+
+  // Review Fix 1 (L1) — B's unsent answers are kept in ANOTHER tab (its presence marker on the device): the sign-out here asks first;
+  // «البقاء» keeps B signed in; «الخروج وحذفها» signs B out here and removes B's markers (the other tab's copy is in that tab: unit test «tab A writes its marker again»).
+  it("B's unsent answers in another open tab: the sign-out here asks first; «الخروج وحذفها» removes B's marker, not that tab's copy", async () => {
+    copy("student-b", "asg1", "ب في تبويب آخر", true);
+    sessionStorage.clear();                                     // this tab is another one: it has its own (empty) storage
+    const markers = () => Object.keys(localStorage).filter(k => k.startsWith("examBankLabTab:"));
+    expect(markers()).toHaveLength(1);
+    const onLogout = signedInAs(TOKEN_B);
+    fireEvent.click(logoutButton());
+    const dialog = await screen.findByRole("dialog");
+    expect(dialog.textContent).toContain(SIGN_OUT_UNSENT_OTHER_TAB_TEXT);
+    fireEvent.click(screen.getByRole("button", { name: "البقاء" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(onLogout).not.toHaveBeenCalled();
+    fireEvent.click(logoutButton());
+    fireEvent.click(await screen.findByRole("button", { name: "الخروج وحذفها" }));
+    await waitFor(() => expect(onLogout).toHaveBeenCalledTimes(1));
+    expect(markers()).toEqual([]);
   });
 
   it("PIN — B's unsent answers on the device only: the question has no lab line", async () => {

@@ -138,6 +138,21 @@ describe("O4 — the exam page in lab mode", () => {
     }
   });
 
+  // Review Fix 1 (R28) — the page stays mounted while the assignment it was given changes its labMode (StudentPortal passes the payload it
+  // fetched again, the same assignment): the next copy follows the new setting.
+  it("the assignment's labMode changes while the page stays mounted: the next copy follows it", async () => {
+    setOnline(false);
+    const r = mount(S1, assignment);
+    await typeFirst(r, "على الجهاز أولًا");
+    await waitFor(() => expect(journalKeys(localStorage)).toHaveLength(1));
+    expect(journalKeys(sessionStorage)).toEqual([]);
+    r.rerender(<StudentExamPage token={S1} assignment={labAssignment as never} studentName="أحمد" className="ص" onBack={() => {}} onLogout={() => {}} />);
+    await typeFirst(r, "في التبويب الآن");
+    await waitFor(() => expect(journalKeys(sessionStorage)).toHaveLength(1));
+    expect(journalKeys(localStorage)).toEqual([]);
+    expect(answerValue(journalOf()!.answers.q1)).toBe("في التبويب الآن");
+  });
+
   it("lab mode turned on by the teacher while a device copy waits: it is restored, then kept in the tab and removed from the device", async () => {
     await typeOfflineAndClose("من قبل", S1, assignment);
     expect(journalKeys(localStorage)).toHaveLength(1);

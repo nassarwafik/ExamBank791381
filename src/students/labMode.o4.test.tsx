@@ -56,6 +56,7 @@ describe("O4 — the class menu's «وضع مختبر المدرسة»", () => {
     expect(c.textContent).toContain("تفعيل وضع مختبر المدرسة للصف العاشر 1");
     expect(c.textContent).toContain("تُحفظ في تبويب المتصفح فقط");
     expect(c.textContent).toContain("لا يتغيّر شيء في الحفظ على الخادم ولا في التصحيح");
+    expect(c.textContent).toContain("ويسري ذلك على كل طالب حين يفتح الواجب في المرة التالية");   // Review Fix 1 (I4)
     fireEvent.click(within(c).getByRole("button", { name: "تفعيل" }));
     await waitFor(() => expect(posts()).toContainEqual({ action: "setLabMode", classId: "r1", labMode: true }));
     await waitFor(() => expect(classGets()).toBeGreaterThan(before));
@@ -80,6 +81,16 @@ describe("O4 — the class menu's «وضع مختبر المدرسة»", () => {
     c = await confirmDialog();
     fireEvent.click(within(c).getByRole("button", { name: "إيقاف" }));
     await waitFor(() => expect(posts()).toContainEqual({ action: "setLabMode", classId: "l1", labMode: false }));
+  });
+
+  // Review Fix 1 (R29) — an archived class is read-only (the server answers 403): its menu offers no toggle (presentation only)
+  it("an archived class's menu offers no toggle; an active class's does", async () => {
+    await mount();
+    fireEvent.click(screen.getByRole("button", { name: /^الأرشيف/ }));
+    await screen.findAllByText("صف قديم", undefined, MOUNT);
+    const menu = await openMenu("صف قديم");
+    expect(within(menu).queryByRole("checkbox", { name: "وضع مختبر المدرسة" })).toBeNull();
+    expect(within(menu).queryByRole("group", { name: "أجهزة مشتركة" })).toBeNull();
   });
 
   it("the chip shows only on a class with the mode on", async () => {

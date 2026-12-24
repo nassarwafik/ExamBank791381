@@ -24,7 +24,12 @@
 // like any write; when the tab cannot keep it, it is kept on the device as before (an unsent answer is never dropped for privacy), and
 // once it is kept in one place the other place's copy of the same binding leaves. Reads, the housekeeping and the sign-out look in
 // both places. Without lab mode nothing written to the device changes.
-import { copyBinding, copyOwner, mayStillBeNeeded, NO_END_BACKSTOP_MS, STRICT_EXIT_DURABLE_PREFIX } from "./deviceBinding";
+// O4 Review Fix 1 (L1) — another tab of the same student cannot read this tab's copies, so while this tab keeps some that may still be
+// sent it leaves a PRESENCE MARKER on the device (`examBankLabTab:v1:<owner>:<tab>` → `{v:1, upTo}`: no answer, no id, no assignment;
+// `upTo` = until when the copies may still be needed, 0 = no known limit). The sign-out of that student in any other tab then asks first.
+// A marker left behind (its tab closed) can only add one question: it never deletes or blocks anything; the student's sign-out removes
+// all of their markers, and the housekeeping removes a marker past its `upTo`.
+import { copyBinding, copyOwner, END_GRACE_MS, mayStillBeNeeded, NO_END_BACKSTOP_MS, STRICT_EXIT_DURABLE_PREFIX } from "./deviceBinding";
 
 export type JournalAttempt = { attemptNumber: number; startedAt: string; attemptEpoch?: number } | null;
 export type AnswerJournal<A> = {
@@ -53,8 +58,9 @@ const store = (): Storage | null => { try { return typeof localStorage === "unde
 const tabStore = (): Storage | null => { try { return typeof sessionStorage === "undefined" ? null : sessionStorage; } catch { return null; } };
 /**
  * O4 — while this tab keeps a copy that may still be sent (lab mode), closing or reloading the tab asks first (the browser's own
- * question), on every screen of the tab: the exam page, the portal, the Reader, the sign-in page after an expired session. Registered
- * once, only when this tab keeps such a copy; never without lab mode.
+ * question), on every screen of the tab. Registered once per page lifetime, the first time the journal writes, reads or scans a copy in
+ * this tab (the exam page; the student's pages after a sign-in or a reload, through the housekeeping); never without lab mode. A page
+ * loaded straight onto a screen that does neither (the sign-in page) does not ask (design record §3.4).
  */
 let tabGuarded = false;
 function guardTab(): void {
@@ -66,6 +72,43 @@ function guardTab(): void {
     try { unsent = !!t && scan(store(), Date.now()).some(c => c.in === t && c.needed); } catch { unsent = false; }
     if (unsent) { event.preventDefault(); event.returnValue = ""; }
   });
+}
+// O4 Review Fix 1 (L1) — the presence markers (see the header) and this tab's own random name (sessionStorage, no meaning outside it).
+const MARK_PREFIX = "examBankLabTab:v1:";
+const TAB_ID_KEY = "examBankLabTabId:v1";
+const markKey = (owner: string, id: string) => MARK_PREFIX + owner + ":" + id;
+function randomTabId(): string {
+  const b = new Uint8Array(8);
+  try { crypto.getRandomValues(b); } catch { for (let i = 0; i < b.length; i++) b[i] = Math.floor(Math.random() * 256); }
+  return Array.from(b, x => x.toString(16).padStart(2, "0")).join("");
+}
+/** This tab's name ("" when it has none and `create` is false, or when it cannot be kept). */
+function tabIdOf(t: Storage, create: boolean): string {
+  const id = t.getItem(TAB_ID_KEY) || "";
+  if (/^[0-9a-f]{16}$/.test(id) || !create) return /^[0-9a-f]{16}$/.test(id) ? id : "";
+  const fresh = randomTabId();
+  t.setItem(TAB_ID_KEY, fresh);
+  return t.getItem(TAB_ID_KEY) === fresh ? fresh : "";
+}
+/** A marker that may still stand for copies to send at `now` (well formed, not past its `upTo`); anything else is not. */
+function markLive(raw: string | null, now: number): boolean {
+  try {
+    const m = JSON.parse(raw || "null") as unknown;
+    return isRecord(m) && m.v === 1 && typeof m.upTo === "number" && Number.isFinite(m.upTo) && m.upTo >= 0 && (m.upTo === 0 || now < m.upTo);
+  } catch { return false; }
+}
+/** Keeps this tab's marker of `owner` in step with the copies this tab keeps for them (written while some may be sent, else removed). */
+function markTab(owner: string, now: number): void {
+  const t = tabStore(), s = store();
+  if (!owner || !t || !s) return;
+  try {
+    const mine = scan(s, now).filter(c => c.in === t && c.owner === owner && c.needed);
+    const id = tabIdOf(t, mine.length > 0);
+    if (!id) return;
+    if (!mine.length) { s.removeItem(markKey(owner, id)); return; }
+    const upTo = mine.some(c => c.upTo === 0) ? 0 : Math.max(...mine.map(c => c.upTo));
+    s.setItem(markKey(owner, id), JSON.stringify({ v: 1, upTo }));
+  } catch { /* the marker cannot be kept: another tab's sign-out cannot know (as before this fix); nothing else changes */ }
 }
 const keysWith = (s: Storage, prefix: string): string[] => {
   const keys: string[] = [];
@@ -150,11 +193,14 @@ export function writeJournal<A>(entry: JournalEntry<A>): void {
   const now = Date.now();
   const until = typeof entry.endsInMs === "number" && Number.isFinite(entry.endsInMs) ? Math.max(1, now + entry.endsInMs) : 0;
   const value = serialize(binding, copyOwner(entry.studentId), { attempt: entry.attempt, generation: entry.generation, base: entry.base, answers: entry.answers, at: now, until });
-  const legacy = legacyKeyOf(entry.studentId, entry.assignmentId);
+  const legacy = legacyKeyOf(entry.studentId, entry.assignmentId), owner = copyOwner(entry.studentId);
   // O4 — lab mode: this tab only; the device's copy leaves once it reads back. A tab that cannot keep it → the device, as before.
-  if (tab && storeCopy(tab, binding, value, legacy, s, s)) { guardTab(); return; }
+  if (tab && storeCopy(tab, binding, value, legacy, s, s)) { guardTab(); markTab(owner, now); return; }
+  const hadTab = hasTabCopy(binding);
   if (s) storeCopy(s, binding, value, legacy, s, tabStore());   // the copy then lives under its opaque name only
+  if (tab || hadTab) markTab(owner, now);                       // O4 Review Fix 1 — this tab's copy left: its marker follows
 }
+const hasTabCopy = (binding: string): boolean => { try { return tabStore()?.getItem(keyOf(binding)) != null; } catch { return false; } };
 
 export function readJournal<A>(studentId: string, assignmentId: string): AnswerJournal<A> | null {
   const binding = copyBinding(studentId, assignmentId), s = store();
@@ -177,6 +223,7 @@ function readTabCopy<A>(binding: string, owner: string, device: Storage | null):
     try { j = parseV2<A>(device, raw, binding, owner, Date.now()); } catch { j = null; }
     if (!j) t.removeItem(keyOf(binding));
     else guardTab();
+    markTab(owner, Date.now());   // O4 Review Fix 1 — the marker follows (written again after another tab's sign-out removed it)
     return j;
   } catch { return null; }
 }
@@ -214,11 +261,15 @@ export function clearJournal(studentId: string, assignmentId: string, answersSen
   const binding = copyBinding(studentId, assignmentId), s = store();
   if (!binding) return;
   if (s) try { s.removeItem(keyOf(binding)); if (answersSent) s.removeItem(legacyKeyOf(studentId, assignmentId)); } catch { /* ignore */ }
-  try { tabStore()?.removeItem(keyOf(binding)); } catch { /* ignore */ }   // O4 — this tab's copy (lab mode) goes too
+  if (hasTabCopy(binding)) {   // O4 — this tab's copy (lab mode) goes too, and its marker follows (Review Fix 1)
+    try { tabStore()?.removeItem(keyOf(binding)); } catch { /* ignore */ }
+    markTab(copyOwner(studentId), Date.now());
+  }
 }
 
 // O4: `in` = where the copy is kept (the device, or this tab in lab mode).
-type Scan = { key: string; owner: string; needed: boolean; legacy: boolean; in: Storage };
+// Review Fix 1: `upTo` = until when it may still be needed (0 = no known limit), for this tab's presence marker.
+type Scan = { key: string; owner: string; needed: boolean; legacy: boolean; in: Storage; upTo: number };
 /** Every exam answer copy on this device and in this tab: who owns it (opaque) and whether it may still be needed. Unreadable → not needed. */
 function scan(s: Storage | null, now: number): Scan[] {
   const out: Scan[] = [];
@@ -226,15 +277,17 @@ function scan(s: Storage | null, now: number): Scan[] {
   const tab = tabStore();
   for (const where of [s, tab]) if (where) for (const key of keysWith(where, PREFIX)) {
     if (where === tab) guardTab();
-    let owner = "", needed = false;
+    let owner = "", needed = false, upTo = 0;
     try {
       const j = JSON.parse(where.getItem(key) || "null") as unknown;
       if (isRecord(j) && j.v === 2 && typeof j.owner === "string" && typeof j.binding === "string" && key === keyOf(j.binding) && bodyOk(j)) {
+        const until = untilOf(j), backstop = backstopOf(s, j, now), at = j.at as number;
         owner = j.owner;
-        needed = mayStillBeNeeded(j.at as number, untilOf(j), now, backstopOf(s, j, now));
+        needed = mayStillBeNeeded(at, until, now, backstop);
+        upTo = until > 0 ? Math.max(at, until) + END_GRACE_MS : backstop === Infinity ? 0 : at + backstop;
       }
     } catch { /* unreadable → not needed */ }
-    out.push({ key, owner, needed, legacy: false, in: where });
+    out.push({ key, owner, needed, legacy: false, in: where, upTo });
   }
   if (!s) return out;
   for (const key of keysWith(s, LEGACY_PREFIX)) {
@@ -242,7 +295,7 @@ function scan(s: Storage | null, now: number): Scan[] {
     let needed = false;
     try { const at = Number((JSON.parse(s.getItem(key) || "null") as { at?: unknown } | null)?.at); needed = now - at < JOURNAL_TTL_MS; }
     catch { /* unreadable → not needed */ }
-    out.push({ key, owner: sid ? copyOwner(sid) : "", needed, legacy: true, in: s });
+    out.push({ key, owner: sid ? copyOwner(sid) : "", needed, legacy: true, in: s, upTo: 0 });
   }
   return out;
 }
@@ -254,6 +307,24 @@ function scan(s: Storage | null, now: number): Scan[] {
  */
 export function pruneJournals(now = Date.now()): void {
   try { for (const c of scan(store(), now)) if (!c.needed) c.in.removeItem(c.key); } catch { /* ignore */ }
+  pruneMarkers(now);
+}
+/**
+ * O4 Review Fix 1 — the presence markers: one past its `upTo` or unreadable leaves (any tab's); this tab's own follow its copies. With
+ * `signedOut`, every marker of that student leaves too (their own sign-out: the question was asked first, when one was live).
+ */
+function pruneMarkers(now: number, signedOut = ""): void {
+  const s = store();
+  if (!s) return;
+  try {
+    const t = tabStore(), here = t ? tabIdOf(t, false) : "", mine = new Set<string>();
+    for (const key of keysWith(s, MARK_PREFIX)) {
+      const [owner = "", id = ""] = key.slice(MARK_PREFIX.length).split(":");
+      if (!markLive(s.getItem(key), now) || (signedOut && owner === signedOut)) s.removeItem(key);
+      else if (here && id === here) mine.add(owner);
+    }
+    for (const owner of mine) markTab(owner, now);
+  } catch { /* ignore */ }
 }
 /** @deprecated D1's name; the same housekeeping (B3: by the attempt's end, not only by age). */
 export const pruneExpiredJournals = (): void => pruneJournals();
@@ -263,6 +334,18 @@ export function unsentJournalCount(studentId: string, now = Date.now()): number 
   const owner = copyOwner(studentId);
   if (!owner) return 0;
   try { return scan(store(), now).filter(c => c.owner === owner && c.needed).length; } catch { return 0; }
+}
+/**
+ * O4 Review Fix 1 (L1) — how many OTHER tabs of this device say they keep unsent answers of THIS student (their presence markers, still
+ * live): this tab cannot read them, so the sign-out asks first. A marker whose tab was closed meanwhile counts too (one question more).
+ */
+export function unsentOtherTabCount(studentId: string, now = Date.now()): number {
+  const owner = copyOwner(studentId), s = store();
+  if (!owner || !s) return 0;
+  try {
+    const t = tabStore(), here = t ? tabIdOf(t, false) : "", prefix = MARK_PREFIX + owner + ":";
+    return keysWith(s, prefix).filter(k => k.slice(prefix.length) !== here && markLive(s.getItem(k), now)).length;
+  } catch { return 0; }
 }
 /** O4 — how many of those are kept in this tab only (lab mode): they leave with the tab, so closing it asks first (StudentPortal). */
 export function unsentTabCopyCount(studentId: string, now = Date.now()): number {
@@ -279,4 +362,5 @@ export function unsentTabCopyCount(studentId: string, now = Date.now()): number 
 export function clearJournalsAtSignOut(studentId: string, now = Date.now()): void {
   const owner = copyOwner(studentId);
   try { for (const c of scan(store(), now)) if (!c.needed || (owner && c.owner === owner)) c.in.removeItem(c.key); } catch { /* ignore */ }
+  pruneMarkers(now, owner);   // O4 Review Fix 1 — the student's presence markers (every tab's) leave with them
 }
