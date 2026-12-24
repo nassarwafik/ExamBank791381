@@ -14,6 +14,7 @@ const { isSafeId } = require("../lib/roster-input");
 const { normalizeClassStatus } = require("../lib/class-lifecycle");
 const { isStudentClassMember, isStudentInClass, isStudentSharedIn, studentClassIds } = require("../lib/class-membership");
 const { enrollStudents, unenrollStudent, EnrollmentRefusal } = require("../lib/shared-enrollment");
+const { schoolStampForAccount } = require("../lib/school-stamp");   // Tadris+ SK1 — the school key stamped at creation (H8-1)
 const { buildNewClassroomDocument, classIdForRequestKey, normalizeClassFields, updateClassLabels, changeClassLifecycle, CLASS_PREFIX } = require("./manage-classrooms");
 const { addStudentToClass, importStudentsToClass, updateStudentProfile, studentErrorReply, normalizeBulkStudents, buildImportPreview, MAX_IMPORT_ROWS } = require("./manage-students");
 const { addToRosterIndex, removeFromRosterIndex } = require("../lib/class-roster-index");
@@ -265,7 +266,8 @@ async function handler(request, deps = {}, obs = null) {
 
     if (action === "create-class") {
       const accountId = param("accountId");
-      if (!isCoordinatorAccountId(accountId) || !usable(await readTeacherAccount(container, accountId), nowMs)) return teacherNotFound();
+      const teacher = isCoordinatorAccountId(accountId) ? await readTeacherAccount(container, accountId) : null;
+      if (!usable(teacher, nowMs)) return teacherNotFound();
       const fields = normalizeClassFields(body);
       if (!fields.ok) return bad("CLASS_FIELDS_INVALID", fields.error);
       // The id is this layer's own (never the id a teacher's class form derives from the same key), and only a class this action is
@@ -274,10 +276,12 @@ async function handler(request, deps = {}, obs = null) {
       const classId = classIdForRequestKey(body.requestKey, "bagrut-build|" + cohortId + "|" + accountId);
       if (!classId) return bad("REQUEST_KEY_INVALID", "مفتاح الطلب غير صالح.");
       if (!cohort.homerooms.some(h => h.classId === classId) && cohort.homerooms.length >= MAX_HOMEROOMS) return reply(409, { ok: false, code: "BAGRUT_TOO_MANY_HOMEROOMS", error: "بلغت الطبقة الحد الأقصى من الصفوف." });
+      // SK1 — the class is stamped with ITS teacher's school (that teacher's stored account, never the request), when it exists.
+      const schoolStamp = await schoolStampForAccount(container, teacher, deps, obs);
       return await change(event("class-created", { targetType: "class", targetId: classId, targetLabel: fields.value.name }, { accountId }), async () => {
         const createOnly = async (name, doc) => { try { return (await storage.uploadJsonConditional(container, name, doc, null)) || true; } catch (e) { if (!storage.isConcurrencyConflict(e)) throw e; return false; } };
         // Each step is create-only or a set insertion, so the same request repeated finishes an interrupted one and doubles nothing.
-        const created = await createOnly(CLASS_PREFIX + classId + ".json", { ...buildNewClassroomDocument({ ...fields.value, programCode: "" }, iso, accountId, classId), bagrutBuild: { cohortId } });
+        const created = await createOnly(CLASS_PREFIX + classId + ".json", { ...buildNewClassroomDocument({ ...fields.value, programCode: "" }, iso, accountId, classId, schoolStamp), bagrutBuild: { cohortId } });
         const doc = created ? null : await dl(CLASS_PREFIX + classId + ".json");
         if (!created && (!doc || doc.ownerId !== accountId || (doc.bagrutBuild?.cohortId !== cohortId && !cohort.homerooms.some(h => h.classId === classId))))
           return reply(409, { ok: false, code: "CLASS_REQUEST_USED", error: "أُنشئ هذا الصف من قبل ثم خرج من الطبقة. حدّث الصفحة لتنشئ صفًا جديدًا." });
