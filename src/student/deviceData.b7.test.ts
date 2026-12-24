@@ -134,6 +134,10 @@ describe("B7 — what counts as unsaved code", () => {
     expect(unsavedBookCodeEditors(B)).toEqual(["csharp", "sql", "xml", "web", "regex", "runtime"]);
     for (const none of ["", " "]) expect(unsavedBookCodeEditors(none)).toEqual([]);
     expect(unsavedBookCodeEditors("student-c")).toEqual([]);
+    // no owner never reads a bare prefix as a name (mutation M31)
+    for (const e of TEXT_EDITORS) localStorage.setItem(STUDENT_CODE_DRAFT_PREFIXES[e], DRAFT[e]);
+    localStorage.setItem(STUDENT_CSHARP_DRAFT_PREFIX + ":" + COURSE, program());
+    for (const none of ["", " "]) expect(unsavedBookCodeEditors(none)).toEqual([]);
   });
 });
 

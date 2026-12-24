@@ -21,7 +21,7 @@ import type { DsTrace } from "../learning/activities/ds";
 import { useCSharpOpener } from "./csharpEditorHandoff";
 import { studentToolCatalogEntry } from "./studentToolsCatalog";
 import { deviceDataOwner } from "../student/deviceData";
-import { BOOK_CODE_EDITOR_TOOLS, BOOK_TOOLS_BUTTON, CSHARP_FILES_PANEL, CSHARP_SAVE_FILE_BUTTON, signOutCodeDraftsText } from "../student/exam/sharedDevice";
+import { BOOK_CODE_EDITOR_TOOLS, BOOK_TOOLS_BUTTON, CSHARP_FILES_PANEL, CSHARP_SAVE_FILE_BUTTON, clearCopiesAtSignOut, signOutCodeDraftsText } from "../student/exam/sharedDevice";
 
 /** The device preference names read (devicePrefs.ts, called through): where the trace table's columns are looked for. */
 const READ = vi.hoisted(() => [] as string[]);
@@ -143,6 +143,16 @@ describe("B7 — the book tool bar's code editors", () => {
     expect(JSON.parse(localStorage.getItem(CS_A)!).source).toBe("LAST-A");
     expect(localStorage.getItem(DEVICE_CS)).toBeNull();
   });
+  it("a student's C# change dropped by the sign-out's clean-up is never written later, even while the editor stays open", T, async () => {
+    sessionStorage.setItem("examBankBuilderToken", tokenFor(A));
+    render(bookBar(OA));
+    await openTool("csharp");
+    await type("csharp", "DROPPED-A", 0);                                            // within the pause
+    clearCopiesAtSignOut(tokenFor(A));
+    await tick(700);                                                                 // past the pause, still mounted
+    expect(localStorage.getItem(CS_A)).toBeNull();
+    expect(everything()).not.toContain("DROPPED-A");
+  });
   it("PIN: the teacher's C# draft keeps CE5's behaviour — a change closed within 0.4 s is written when the editor closes", T, async () => {
     const { unmount } = render(bookBar(undefined));
     await openTool("csharp");
@@ -217,6 +227,7 @@ describe("B7 — the C# trace table's columns", () => {
     const before = everything();
     render(<Probe store="" />);
     expect(Object.keys(specs!.specs)).toEqual([]);
+    expect(READ.filter(k => !k.startsWith("labTraceTables"))).toEqual([]);   // no other name looked at for "" (mutation M22)
     expect(keptOnDevice(LINES, "")).toBe(false);
     act(() => specs!.onSpec(LINES, "Main", SPEC));
     expect(everything()).toBe(before);
