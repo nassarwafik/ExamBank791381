@@ -3,10 +3,11 @@ import type { FormEvent } from "react";
 import { IconPlus, IconWarning } from "../icons";
 import {
   ownerBagrutApi, ownerClassesApi, ownerSchoolsApi, ownerTeachersApi,
-  type ApiResult, type BagrutClassRequest, type BagrutCohort, type BagrutRetention, type BagrutUnfinishedDeletion, type ManagedSchool, type ManagedTeacher, type OwnerClass
+  type ApiResult, type BagrutClassRequest, type BagrutCohort, type BagrutMissingAccess, type BagrutRetention, type BagrutUnfinishedDeletion, type ManagedSchool, type ManagedTeacher, type OwnerClass
 } from "./ownerApi";
 import StepUpPrompt from "./StepUpPrompt";
 import OwnerBagrutRetention from "./OwnerBagrutRetention";
+import { ownerTeacherHash } from "./ownerRoute";
 import { lazyWithRetry } from "../lazyWithRetry";
 
 // BGR7 — the layer's report is its own lazy chunk: the console downloads it only when the owner opens a report.
@@ -26,7 +27,8 @@ const OwnerBagrutReport = lazy(lazyWithRetry(() => import("./OwnerBagrutReport")
  *     staff note), saved as a JSON file for the owner to keep before he deletes it. A recent second-factor check; recorded in the audit;
  *   - every change needs a recent second-factor check (asked inline, then retried) and is recorded in the owner's audit log by the
  *     server BEFORE it happens. The server decides everything; a 401 signs the owner out.
- * The access a coordinator or a homeroom teacher needs (the «بجروتي+» presets) is assigned in «الصلاحيات», as for every teacher.
+ * The access a coordinator or a homeroom teacher needs (the «بجروتي+» presets) is assigned in «الصلاحيات», as for every teacher;
+ * BGR61 — what a member's account lacks for his role is said beside his name (MissingAccess).
  */
 
 /** An account the Owner Console issued: the only kind that can coordinate a layer or own a homeroom class (the server checks again). */
@@ -57,6 +59,7 @@ export default function OwnerBagrut({ token, onSignedOut }: { token: string; onS
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [enforced, setEnforced] = useState(false);
   const [stepUp, setStepUp] = useState<{ retry: () => Promise<void> } | null>(null);
   const [issued, setIssued] = useState<Issued | null>(null);
   const [pending, setPending] = useState<Pending | null>(null);
@@ -72,6 +75,7 @@ export default function OwnerBagrut({ token, onSignedOut }: { token: string; onS
       if ((!c.ok && c.status === 401) || (!t.ok && t.status === 401)) { onSignedOut(); return; }
       if (!c.ok) { setError(c.error); return; }
       setCohorts(c.data.cohorts);
+      setEnforced(c.data.accessMode === "enforce");
       setUnfinished(c.data.unfinished || []);
       setRetention(c.data.retention === undefined ? undefined : c.data.retention);
       if (t.ok) setTeachers(t.data.teachers.filter(x => CONSOLE_ACCOUNT.test(x.accountId)));
@@ -213,7 +217,7 @@ export default function OwnerBagrut({ token, onSignedOut }: { token: string; onS
       {cohorts && cohorts.length > 0 && (
         <ul className="eb-owner-teacher-list" aria-label="الطبقات">
           {cohorts.map(c => (
-            <CohortCard key={c.cohortId} cohort={c} token={token} teachers={teachers} busy={busy} school={schoolName(c.schoolId)} teacherName={teacherName} onSignedOut={onSignedOut}
+            <CohortCard enforced={enforced} key={c.cohortId} cohort={c} token={token} teachers={teachers} busy={busy} school={schoolName(c.schoolId)} teacherName={teacherName} onSignedOut={onSignedOut}
               onRename={name => send(() => ownerBagrutApi.rename(token, c.cohortId, name), () => { setNotice("حُفظ اسم الطبقة."); reload(); })}
               onApproveClass={(classId, requestId) => send(() => ownerBagrutApi.addHomeroom(token, c.cohortId, classId, requestId), () => { setNotice("ضُمّ الصف إلى الطبقة. يراه المركّز الآن مع طلابه."); reload(); })}
               onDeclineClass={requestId => send(() => ownerBagrutApi.declineClassRequest(token, c.cohortId, requestId), () => { setNotice("رُفض الطلب. يظهر الرفض للمركّز."); reload(); })}
@@ -274,8 +278,22 @@ function ClassRequest({ request, teacher, busy, onApprove, onDecline }: { reques
   );
 }
 
-function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSignedOut, onRename, onAddHomeroom, onApproveClass, onDeclineClass, onAddCoordinator, onAddPrincipal, onAddSubjectTeacher, onArchive, onTwoPerson, onTwoPersonImport, onBuild, onAsk, onExport, onDelete }: {
-  cohort: BagrutCohort; token: string; teachers: ManagedTeacher[]; busy: boolean; school: string; teacherName: (accountId: string) => string; onSignedOut: () => void;
+/** BGR61 (§68) — a role in the layer does not give the account its permissions: what is missing, said where the owner names the staff. */
+function MissingAccess({ accountId, name, missing, enforced }: { accountId: string; name: string; missing?: BagrutMissingAccess; enforced: boolean }) {
+  if (missing === undefined || (missing && missing.length === 0)) return null;
+  return (
+    <p className="eb-owner-bagrut-missing" role="note">
+      <IconWarning size={16} aria-hidden="true" />
+      <span>
+        {missing === null ? "تعذّر التحقق من صلاحيات هذا الحساب." : <>تنقص الحساب صلاحيات لهذا الدور: {missing.map((m, i) => <span key={m.id}>{i > 0 && "، "}«<bdi>{m.label}</bdi>»</span>)}. {enforced ? "ما ينقص يُرفض عنده الآن." : "لا يُرفض شيء الآن، ويُرفض حين تفعّل «التطبيق»."}</>}{" "}
+        <a href={ownerTeacherHash(accountId)} aria-label={"صفحة المعلم " + name}>افتح صفحة المعلم</a> ثم تبويب «الصلاحيات».
+      </span>
+    </p>
+  );
+}
+
+function CohortCard({ cohort, enforced, token, teachers, busy, school, teacherName, onSignedOut, onRename, onAddHomeroom, onApproveClass, onDeclineClass, onAddCoordinator, onAddPrincipal, onAddSubjectTeacher, onArchive, onTwoPerson, onTwoPersonImport, onBuild, onAsk, onExport, onDelete }: {
+  cohort: BagrutCohort; enforced: boolean; token: string; teachers: ManagedTeacher[]; busy: boolean; school: string; teacherName: (accountId: string) => string; onSignedOut: () => void;
   onRename: (name: string) => void; onAddHomeroom: (classId: string) => void; onApproveClass: (classId: string, requestId: string) => void; onDeclineClass: (requestId: string) => void; onAddCoordinator: (accountId: string, name: string) => void;
   onAddPrincipal: (accountId: string, name: string) => void; onAddSubjectTeacher: (accountId: string, subjectIds: string[], name: string) => void; onAsk: (p: Pending) => void;
   onArchive: (archived: boolean) => void; onTwoPerson: (on: boolean) => void; onTwoPersonImport: (on: boolean) => void; onBuild: (on: boolean) => void; onExport: () => void; onDelete: (confirmLabel: string) => void;
@@ -380,6 +398,7 @@ function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSign
               <span><bdi>{h.missing ? "صف لم يعد موجودًا" : h.name}</bdi>{!h.missing && teacherName(h.teacherId) && <small className="eb-owner-hint"> — المربّي: <bdi>{teacherName(h.teacherId)}</bdi></small>}</span>
               <button type="button" className="eb-owner-secondary eb-owner-danger" disabled={busy} onClick={() => onAsk({ kind: "homeroom", cohortId: cohort.cohortId, classId: h.classId, label: h.name || "الصف" })}
                 aria-label={"إزالة الصف " + (h.name || "") + " من " + who}>إزالة</button>
+              <MissingAccess enforced={enforced} accountId={h.teacherId} missing={h.missingAccess} name={teacherName(h.teacherId)} />
             </li>
           ))}
         </ul>
@@ -417,6 +436,7 @@ function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSign
                 <button type="button" className="eb-owner-secondary eb-owner-danger" disabled={busy} onClick={() => onAsk({ kind: "coordinator", cohortId: cohort.cohortId, accountId: c.accountId, label: c.displayName || c.username })}
                   aria-label={"إزالة المركّز " + (c.displayName || c.username) + " من " + who}>إزالة</button>
               </span>
+              <MissingAccess enforced={enforced} accountId={c.accountId} missing={c.missingAccess} name={c.displayName || c.username} />
             </li>
           ))}
         </ul>
@@ -478,6 +498,7 @@ function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSign
                 <button type="button" className="eb-owner-secondary eb-owner-danger" disabled={busy} onClick={() => onAsk({ kind: "principal", cohortId: cohort.cohortId, accountId: c.accountId, label: c.displayName || c.username })}
                   aria-label={"إزالة المدير " + (c.displayName || c.username) + " من " + who}>إزالة</button>
               </span>
+              <MissingAccess enforced={enforced} accountId={c.accountId} missing={c.missingAccess} name={c.displayName || c.username} />
             </li>
           ))}
         </ul>
@@ -504,6 +525,7 @@ function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSign
                 <button type="button" className="eb-owner-secondary eb-owner-danger" disabled={busy} onClick={() => onAsk({ kind: "subjectTeacher", cohortId: cohort.cohortId, accountId: c.accountId, label: c.displayName || c.username })}
                   aria-label={"إزالة معلّم المادة " + (c.displayName || c.username) + " من " + who}>إزالة</button>
               </span>
+              <MissingAccess enforced={enforced} accountId={c.accountId} missing={c.missingAccess} name={c.displayName || c.username} />
             </li>
           ))}
         </ul>

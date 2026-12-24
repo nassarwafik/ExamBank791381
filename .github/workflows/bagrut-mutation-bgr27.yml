@@ -39,7 +39,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        campaign: [bgr21, bgr22, bgr23, bgr24, bgr25, bgr26, bgr29, bgr30, bgr31, bgr33, bgr34, bgr35, bgr36, bgr37, bgr38, bgr39, bgr40, bgr41, bgr42, bgr43, bgr44, bgr45, bgr47, bgr48, bgr49, bgr50, bgr51, bgr52, bgr53, bgr57]
+        campaign: [bgr21, bgr22, bgr23, bgr24, bgr25, bgr26, bgr29, bgr30, bgr31, bgr33, bgr34, bgr35, bgr36, bgr37, bgr38, bgr39, bgr40, bgr41, bgr42, bgr43, bgr44, bgr45, bgr47, bgr48, bgr49, bgr50, bgr51, bgr52, bgr53, bgr57, bgr61]
     name: Bagrut mutation campaign — ${{ matrix.campaign }}
     steps:
       - uses: actions/checkout@v7

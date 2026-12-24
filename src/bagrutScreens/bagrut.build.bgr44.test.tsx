@@ -31,8 +31,11 @@ afterEach(() => { cleanup(); history.replaceState(null, "", "/"); vi.restoreAllM
 describe("BGR44 who sees «بناء الطبقة»", () => {
   it("only the coordinator of a layer the owner opened; the owner opens and closes it from the layer's card", async () => {
     render(<BagrutPage token={p.token[CARMEL]} />);
-    await screen.findByRole("tab", { name: "لوحة الطبقة" });
-    expect(screen.queryByRole("tab", { name: "بناء الطبقة" })).toBeNull();
+    // BGR61: the tab is there, and says who opens the building; nothing of it can be reached
+    fireEvent.click(await screen.findByRole("tab", { name: "بناء الطبقة" }));
+    expect(await screen.findByText(/^أن يشغّل البناء لهذه الطبقة/)).toBeTruthy();
+    expect(screen.queryByRole("form", { name: "معلم جديد" })).toBeNull();
+    expect(calls.some(c => c.path.startsWith("/api/bagrut-build"))).toBe(false);
     cleanup();
     render(<OwnerBagrut token={p.owner} onSignedOut={() => {}} />);
     fireEvent.click(await screen.findByRole("button", { name: /^تشغيل بناء المركّز/ }));

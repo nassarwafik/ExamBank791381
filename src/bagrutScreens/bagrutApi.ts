@@ -11,7 +11,7 @@ export type BagrutScopeKind = "layer" | "homeroom" | "principal" | "subject";
 /** What a request is asked for: a whole layer (its coordinator), one homeroom class (its teacher), or (BGR35) a layer's counts only
  *  (its principal — the server answers that one on the reports route only, and a 404 everywhere else). */
 export type BagrutScopeRef = { cohortId: string; scope: BagrutScopeKind; classId?: string };
-export type BagrutEntry = { cohortId: string; label: string; graduationYear: number; archived?: boolean; layer: { steppedUp: boolean; build?: boolean } | null; principal?: { steppedUp: boolean }; subjects?: { subjectIds: string[]; steppedUp: boolean }; homerooms: { classId: string; name: string }[] };
+export type BagrutEntry = { cohortId: string; label: string; graduationYear: number; archived?: boolean; layer: { steppedUp: boolean; build?: boolean; missing?: { id: string; label: string }[] } | null; principal?: { steppedUp: boolean }; subjects?: { subjectIds: string[]; steppedUp: boolean }; homerooms: { classId: string; name: string }[] };
 
 export type BagrutAttempt = Attempt & { source?: string; enteredAt?: string; enteredBy?: string };
 export type BagrutPlan = { trackId: string | null; subjects: string[]; schoolItemsDone: string[] };

@@ -13,6 +13,7 @@ const {
   validGraduationYear, readCohort, listCohorts, mutateCohort, principalsOf, subjectTeachersOf, twoPersonActivation, twoPersonImport, coordinatorBuild, classRequestsOf
 } = require("../lib/bagrut/cohorts");
 const { readTeacherMfa, isEnrolled, issueEnrolment } = require("../lib/identity/teacher-mfa");
+const { staffAccess } = require("../lib/bagrut/staff-access");
 const { readScopeRoster, ownerCohortClasses } = require("../lib/bagrut/scope");
 const { activeRules, readSettings } = require("../lib/bagrut/rulesets");
 const { readRosterRecords } = require("../lib/bagrut/records");
@@ -110,27 +111,28 @@ async function handler(request, deps = {}, obs = null) {
       // BGR45: a waiting request names a teacher and a class; the owner chooses among that teacher's active classes outside any layer.
       const waiting = cohort => (cohort.status === "active" ? classRequestsOf(cohort).filter(r => !r.declinedAt) : []);
       const allClasses = cohorts.some(c => waiting(c).length) ? await (deps.listJson || listJson)(container, CLASS_PREFIX) : [];
+      const access = await staffAccess(container, deps);   // BGR61: what each member's account lacks for his role (told, never granted)
       const inLayers = new Set(cohorts.flatMap(c => c.homerooms.map(h => h.classId)));
       for (const cohort of cohorts) {
         const homerooms = [];
         for (const h of cohort.homerooms) {
           const classroom = await downloadJsonOrNull(container, CLASS_PREFIX + h.classId + ".json");
-          homerooms.push({ classId: h.classId, name: String((classroom && classroom.name) || ""), teacherId: classroom && typeof classroom.ownerId === "string" ? classroom.ownerId : "", missing: !classroom });
+          homerooms.push({ classId: h.classId, name: String((classroom && classroom.name) || ""), teacherId: classroom && typeof classroom.ownerId === "string" ? classroom.ownerId : "", missing: !classroom, ...await access.told(classroom && typeof classroom.ownerId === "string" ? classroom.ownerId : "", "homeroom") });
         }
         const coordinators = [];
         for (const c of cohort.coordinators) {
           const account = await readTeacherAccount(container, c.accountId);
-          coordinators.push({ accountId: c.accountId, username: String((account && account.username) || ""), displayName: String((account && account.displayName) || ""), enrolled: isEnrolled(await readTeacherMfa(container, c.accountId)) });
+          coordinators.push({ accountId: c.accountId, username: String((account && account.username) || ""), displayName: String((account && account.displayName) || ""), enrolled: isEnrolled(await readTeacherMfa(container, c.accountId)), ...await access.told(c.accountId, "coordinator") });
         }
         const principals = [];
         for (const c of principalsOf(cohort)) {
           const account = await readTeacherAccount(container, c.accountId);
-          principals.push({ accountId: c.accountId, username: String((account && account.username) || ""), displayName: String((account && account.displayName) || ""), enrolled: isEnrolled(await readTeacherMfa(container, c.accountId)) });
+          principals.push({ accountId: c.accountId, username: String((account && account.username) || ""), displayName: String((account && account.displayName) || ""), enrolled: isEnrolled(await readTeacherMfa(container, c.accountId)), ...await access.told(c.accountId, "principal") });
         }
         const subjectTeachers = [];
         for (const c of subjectTeachersOf(cohort)) {
           const account = await readTeacherAccount(container, c.accountId);
-          subjectTeachers.push({ accountId: c.accountId, username: String((account && account.username) || ""), displayName: String((account && account.displayName) || ""), enrolled: isEnrolled(await readTeacherMfa(container, c.accountId)), subjectIds: [...c.subjectIds] });
+          subjectTeachers.push({ accountId: c.accountId, username: String((account && account.username) || ""), displayName: String((account && account.displayName) || ""), enrolled: isEnrolled(await readTeacherMfa(container, c.accountId)), subjectIds: [...c.subjectIds], ...await access.told(c.accountId, "subject") });
         }
         // BGR36: the subjects of the layer's active rules (ids and names only), for choosing a subject teacher's subjects.
         const rules = await activeRules(container, cohort.cohortId, deps);
@@ -140,7 +142,7 @@ async function handler(request, deps = {}, obs = null) {
             classes: allClasses.filter(k => k && k.ownerId === r.accountId && isSafeId(String(k.classId || "")) && normalizeClassStatus(k) !== "archived" && !inLayers.has(k.classId)).map(k => ({ classId: k.classId, name: String(k.name || "") })) })),
           retentionDueAt: kept ? retention.dueAt(cohort, kept.keepYears) : null, retentionDue: kept ? retention.isDue(cohort, kept.keepYears, nowMs) : false, homerooms, coordinators, principals, subjectTeachers, subjects });
       }
-      return reply(200, { ok: true, cohorts: out, unfinished: await listUnfinishedDeletions(container), retention: kept });
+      return reply(200, { ok: true, cohorts: out, unfinished: await listUnfinishedDeletions(container), retention: kept, accessMode: access.mode });
     }
     if (method === "GET" && action === "report") {
       // BGR7 — the owner READS a layer's report (owner decision 3). Read only; a recent second-factor check is asked as for a change,
