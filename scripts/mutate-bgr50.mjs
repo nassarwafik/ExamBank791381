@@ -28,7 +28,8 @@ export const MUTANTS = [
   one(10, "a paper of no subject of the student is assumed", LIB, "assumptions.filter(a => own.has(a.questionnaire));", "assumptions;"),
   one(11, "an exempt paper is assumed over", LIB, 'else if (part.state === "counted" || part.state === "missing") out.add(part.key);', "else out.add(part.key);"),
   one(12, "a paper whose magen is not on record is refused", LIB, "asked, true);", "asked);"),
-  one(13, "a paper that was refused is not named", LIB, ", ...refused] };", "] };"),
+  // M13 («what the engine refused is not named») was shown EQUIVALENT and left out: the student's own papers are readable, in the rule set and
+  // hold a whole grade 0–100, and `whole` accepts a missing magen, so the engine refuses none of them here. The line stays as a safeguard.
   one(14, "«after» is computed on the record as it is", LIB, "record: { grades, plan: record.plan }", "record: { grades: record.grades, plan: record.plan }"),
   one(15, "an assumption replaces the recorded attempts", SHARED, "const next = [...(before || []), attempt];", "const next = [attempt];"),
   one(16, "the recorded magen is dropped", SHARED, "kept ? kept.magen : null", "null"),

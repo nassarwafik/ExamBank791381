@@ -54,11 +54,12 @@ describe("BGR1 — the engine is pure", () => {
   walk(SRC);
   const code = file => readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
   it("its sources import nothing but each other", () => {
+    // BGR50 added assumed.ts: «what if», moved here from the teacher's screen; it reaches only grades and rules.
     // BGR4 added the workbook reading (import/workbook.ts): pure too, and it reaches only the engine.
-    expect(files.map(f => f.slice(SRC.length + 1)).sort()).toEqual(["engine/certificate.ts", "engine/grades.ts", "engine/index.ts", "engine/required.ts", "engine/rules.ts", "import/workbook.ts", "seedRuleSet.ts"]);
+    expect(files.map(f => f.slice(SRC.length + 1)).sort()).toEqual(["engine/assumed.ts", "engine/certificate.ts", "engine/grades.ts", "engine/index.ts", "engine/required.ts", "engine/rules.ts", "import/workbook.ts", "seedRuleSet.ts"]);
     for (const file of files) {
       const imports = [...code(file).matchAll(/(?:from|import)\s+["']([^"']+)["']/g)].map(m => m[1]);
-      expect({ file: file.slice(SRC.length + 1), outside: imports.filter(i => !/^\.\/(rules|grades|required|certificate|engine\/rules)$/.test(i) && !/^\.\.\/engine\/(rules|grades|certificate)$/.test(i)) }).toEqual({ file: file.slice(SRC.length + 1), outside: [] });
+      expect({ file: file.slice(SRC.length + 1), outside: imports.filter(i => !/^\.\/(rules|grades|required|certificate|assumed|engine\/rules)$/.test(i) && !/^\.\.\/engine\/(rules|grades|certificate)$/.test(i)) }).toEqual({ file: file.slice(SRC.length + 1), outside: [] });
     }
   });
   it("no clock, randomness, environment, network, storage or dynamic code", () => {
@@ -67,14 +68,14 @@ describe("BGR1 — the engine is pure", () => {
   });
   it("no floating-point shortcut in the arithmetic: the only divisions are the two exact ones of roundHalfUp", () => {
     const divisions = {};
-    for (const name of ["grades.ts", "required.ts", "certificate.ts"]) {
+    for (const name of ["grades.ts", "required.ts", "certificate.ts", "assumed.ts"]) {
       const text = code(join(SRC, "engine", name));
       expect({ name, hit: (text.match(/Math\.(round|floor|ceil|trunc)|toFixed|parseFloat|parseInt|Number\(/) || [null])[0] }).toEqual({ name, hit: null });
       divisions[name] = text.split("\n").filter(line => /\s\/\s/.test(line)).map(line => line.trim());
     }
     expect(divisions).toEqual({
       "grades.ts": ["const shifted = numerator + denominator / 2;", "return (shifted - (shifted % denominator)) / denominator;"],
-      "required.ts": [], "certificate.ts": []
+      "required.ts": [], "certificate.ts": [], "assumed.ts": []
     });
   });
 });

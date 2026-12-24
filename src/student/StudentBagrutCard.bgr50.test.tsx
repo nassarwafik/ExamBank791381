@@ -54,6 +54,7 @@ describe("BGR50 — the card at a glance", () => {
   it("the counts, the days left, the calendar file, and the development of the grades", async () => {
     render(<Card token={studentToken(p, "s101")} />);
     const glance = await screen.findByRole("region", { name: "نظرة سريعة" });
+    expect(document.querySelector("#eb-sbg-whatif form")).toBeNull();                          // «ماذا لو؟» is folded, its form not even there
     expect(within(glance).getAllByRole("listitem").map(li => Array.from(li.children).slice(0, 2).map(c => c.textContent))).toEqual([["مواد نجحت فيها", "0 من 1"], ["استمارات لها علامة", "1 من 2"], ["امتحانك القادم", "بعد 3 أيام"]]);
     expect(glance.querySelectorAll(".is-soon").length).toBe(1);
     const exams = screen.getByRole("region", { name: "امتحاناتي القادمة" });
@@ -179,7 +180,13 @@ describe("BGR50 — «ماذا لو؟»", () => {
     const result = await screen.findByRole("status", { name: "نتيجة الافتراض" });
     await within(result).findByText("نتيجة افتراضية غير رسمية");
     await save("s101", [grade("ict.alt", 80)]);
+    // Until the server answers for the re-read card, the old «now» is not on the screen.
+    const real = globalThis.fetch;
+    let release = () => {};
+    globalThis.fetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => { if (String(input).includes("what-if")) await new Promise<void>(r => { release = r; }); return real(input, init); }) as unknown as typeof fetch;
     fireEvent.click(screen.getByRole("button", { name: "أعد القراءة" }));
+    await waitFor(() => expect(result.textContent).toBe("جارٍ الحساب…"));
+    release();
     await waitFor(() => expect(result.textContent).toContain("الآن 76 · مع افتراضك 87"));   // 0.7×74+24 = 75.8 · 63+24
   });
 });

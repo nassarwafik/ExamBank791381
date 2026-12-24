@@ -4598,7 +4598,7 @@ BGR35 (`90291507`) وهذه المرحلة: BGR25-M6، BGR30-M2، BGR30-M9، BGR
 ### 63.3 الاختبارات
 
 - `student-bagrut-what-if-bgr50.test.js`: جواب الافتراض **يساوي** بطاقة الطالب بعد أن يُدخل الطاقم العلامات نفسها فعلًا، بسياستي الإعادة؛ و«العلامة المطلوبة» تُنجح وأقلّ منها بواحد لا؛ ولا تغيير في المخزن.
-- `studentBagrutCard.bgr50.test.ts` و`StudentBagrutCard.bgr50.test.tsx`، و`node scripts/mutate-bgr50.mjs`، والقسم 11 في `check-bagrut-browser-bgr28.mjs`.
+- `studentBagrutCard.bgr50.test.ts` و`StudentBagrutCard.bgr50.test.tsx`، و`node scripts/mutate-bgr50.mjs` (46؛ وطفرة M13 مكافئة فأُخرجت)، والقسم 11 في `check-bagrut-browser-bgr28.mjs`.
 
 ### 63.4 حدود
 
