@@ -205,4 +205,3 @@ integrity); binding them the same way would be a further phase for the owner to 
   killed.
 - **Digest pinned (review mutant R03).** A test pins the exact name of a synthetic exercise (computed apart from the code) and that two
   students' digests of one exercise differ; R03 (`itemName("", …)`) is killed.
-
