@@ -26,10 +26,10 @@ const num = (v: unknown): number => (typeof v === "number" && Number.isInteger(v
 const plural = (n: number, one: string, two: string, few: string, many: string): string => (n === 1 ? one : n === 2 ? two : n + " " + (n % 100 >= 3 && n % 100 <= 10 ? few : many));
 /** «3 مهام حان موعدها، وامتحان واحد خلال 7 أيام»; "" when there is nothing. */
 export function alertsText(a: { due: number; exams: number }, days: number): string {
-  return [a.due > 0 ? plural(a.due, "مهمة واحدة", "مهمتان", "مهام", "مهمة") + " حان موعدها" : "",
+  return [a.due > 0 ? plural(a.due, "مهمة واحدة", "مهمتان", "مهام", "مهمة") + (a.due === 2 ? " حان موعدهما" : " حان موعدها") : "",
     a.exams > 0 ? plural(a.exams, "امتحان واحد", "امتحانان", "امتحانات", "امتحانًا") + " خلال " + days + " أيام" : ""].filter(Boolean).join("، و");
 }
-/** The number is asked for again when the page is shown again after this long. */
+/** The number is asked for again after this long, while the page is looked at or when it is shown again. */
 export const ALERTS_STALE_MS = 30 * 60_000;
 
 export function useBagrutAlerts(token: string, enabled: boolean): { alerts: BagrutAlerts | null; refresh: () => void } {
@@ -45,7 +45,8 @@ export function useBagrutAlerts(token: string, enabled: boolean): { alerts: Bagr
       .catch(() => undefined);
     const again = () => { if (document.visibilityState === "visible" && Date.now() - asked > ALERTS_STALE_MS) setNonce(n => n + 1); };
     document.addEventListener("visibilitychange", again);
-    return () => { live = false; document.removeEventListener("visibilitychange", again); };
+    const timer = setInterval(again, 60_000);
+    return () => { live = false; clearInterval(timer); document.removeEventListener("visibilitychange", again); };
   }, [token, enabled, nonce]);
   const refresh = useCallback(() => setNonce(n => n + 1), []);
   return { alerts: enabled && token && answer && answer.token === token ? answer.alerts : null, refresh };

@@ -32,6 +32,11 @@ const sessions = async (list) => {
 };
 /** Moves the clock and signs `who` in again there (a session lasts hours, not days). */
 const at = (who, ms) => { p.clock.t = ms; p.token[who] = recordedManagedToken(p.mem, { accountId: who, sid: ("d" + who.slice(-2)).padEnd(32, "0"), authVersion: 1 }, { nowMs: ms }).token; };
+/** s101 (home class cA) is shared into cB too: one student, two homeroom teachers of the layer. */
+const shareIntoB = () => {
+  p.mem.setJson("platform/users/s101.json", { ...p.mem.getJson("platform/users/s101.json"), sharedClasses: [{ classId: "cB", addedAt: "2026-12-01T00:00:00Z", addedBy: BASIL }] });
+  p.mem.setJson("platform/classes/cB.json", { ...p.mem.getJson("platform/classes/cB.json"), studentIds: ["s201", "s101"] });
+};
 const plan = subjects => ({ kind: "plan.set", trackId: null, subjects, schoolItemsDone: [] });
 
 beforeEach(async () => {   // the platform's day is 2026-12-02
@@ -55,6 +60,14 @@ describe("BGR52 giving a task", () => {
     expect(snapshot(p.mem)).toBe(before);
   });
 
+  it("a student in two classes of the layer: either one's homeroom teacher may be given his task", async () => {
+    expect((await save(CARMEL, LAYER, "s101", [add({ assignee: BASIL })])).code).toBe("BAGRUT_ASSIGNEE_INVALID");
+    shareIntoB();
+    expect((await save(CARMEL, LAYER, "s101", [add({ assignee: BASIL })])).ok).toBe(true);
+    expect((await save(CARMEL, LAYER, "s101", [add({ assignee: ALIA })])).ok).toBe(true);
+    expect([await numbers(ALIA), await numbers(BASIL)]).toEqual([[200, 1, 0], [200, 1, 0]]);
+  });
+
   it("a homeroom teacher's tasks are her own: she gives none to anybody", async () => {
     expect((await save(ALIA, CLASS_A, "s101", [add()])).ok).toBe(true);
     expect(task("s101").assignee).toBe(ALIA);
@@ -70,6 +83,13 @@ describe("BGR52 giving a task", () => {
   it("an account that cannot sign in is neither offered nor accepted", async () => {
     p.mem.setJson(teacherAccountName(ALIA), { ...p.mem.getJson(teacherAccountName(ALIA)), status: "suspended" });
     expect((await save(CARMEL, LAYER, "s101", [add({ assignee: ALIA })])).code).toBe("BAGRUT_ASSIGNEE_INVALID");
+    expect((await get(CARMEL, { view: "staff", cohortId, ...LAYER })).jsonBody.staff.map(s => s.accountId)).not.toContain(ALIA);
+    p.mem.setJson(teacherAccountName(ALIA), { ...p.mem.getJson(teacherAccountName(ALIA)), status: "active", accountType: "trial", trial: { endsAtMs: p.clock.t - 1 } });   // a trial that ended
+    expect((await save(CARMEL, LAYER, "s101", [add({ assignee: ALIA })])).code).toBe("BAGRUT_ASSIGNEE_INVALID");
+  });
+
+  it("the owner a class document names holds its tasks only when the class is really that teacher's (the platform's own predicate)", async () => {
+    p.mem.setJson("platform/classes/cA.json", { ...p.mem.getJson("platform/classes/cA.json"), classId: "cX" });
     expect((await get(CARMEL, { view: "staff", cohortId, ...LAYER })).jsonBody.staff.map(s => s.accountId)).not.toContain(ALIA);
   });
 
@@ -208,6 +228,13 @@ describe("BGR52 the number on the button", () => {
     expect(await numbers(CARMEL)).toEqual([200, 0, 1]);   // today's exam is still ahead
     at(CARMEL, Date.UTC(2026, 11, 11, 9));
     expect(await numbers(CARMEL)).toEqual([200, 0, 0]);
+  });
+
+  it("a student in two classes of the layer waits for an exam once", async () => {
+    shareIntoB();
+    await save(CARMEL, LAYER, "s101", [plan(["ict"])]);
+    await sessions([{ sessionId: "w", label: "شتاء", exams: [{ questionnaire: "ict.ext", date: "2026-12-05" }] }]);
+    expect((await get(CARMEL, { view: "exams", cohortId, ...LAYER })).jsonBody.exams.map(e => e.waiting)).toEqual([1]);
   });
 
   it("a coordinator who also teaches a class of the layer: each task and exam once in the total, and in each of his scopes", async () => {

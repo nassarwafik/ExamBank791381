@@ -227,6 +227,8 @@ export default function BagrutPage({ token, onSecretsPending, alerts = null, onT
 
   const layer = door.scope === "layer";
   const saidHere = alertsOf(door), alertLine = saidHere ? alertsText(saidHere, alerts!.days) : "";
+  const cardClasses = roster.homerooms.filter(h => h.students.some(s => s.userId === cardStudent)).map(h => h.classId);
+  // BGR52: a task or an exam's day changed — the number on the button is asked for again.
   const tasksSaved = async () => { await reload(); onTasksChanged?.(); };
   // BGR45: the classes whose students take no subject yet («ما ينقص الطبقة»).
   const withoutSubjects = roster.homerooms.filter(h => h.students.length > 0 && h.students.every(s => s.record.plan.subjects.length === 0)).map(h => h.classId);
@@ -240,7 +242,7 @@ export default function BagrutPage({ token, onSecretsPending, alerts = null, onT
   const tasks: TabItem = { id: "tasks", label: "المهام والمواعيد", content: <BagrutTasks token={token} scopeRef={scopeRef} homerooms={roster.homerooms} archived={door.archived} filter={taskFilter} onFilter={setTaskFilter} onOpenStudent={openStudent} onSaved={tasksSaved} /> };
   const changes = <BagrutChanges token={token} scopeRef={scopeRef} compiled={compiled} homerooms={roster.homerooms} canRevert={layer} onChanged={reload} onOpenStudent={openStudent} />;
   const reports = <BagrutReports token={token} scopeRef={scopeRef} scopeLabel={door.label} classes={roster.homerooms.map(h => ({ classId: h.classId, name: h.name }))} onOpenStudent={openStudent} archived={door.archived} />;
-  const rulesTab = <BagrutRules token={token} scopeRef={scopeRef} view={rules} canManage={layer} onChanged={reload} />;
+  const rulesTab = <BagrutRules token={token} scopeRef={scopeRef} view={rules} canManage={layer} onChanged={tasksSaved} />;
   const tabs: TabItem[] = layer
     ? [{ id: "dashboard", label: "لوحة الطبقة", content: dashboard }, tasks, warnings, { id: "table", label: "الصفوف والعلامات", content: table }, { id: "reports", label: "التقارير", content: reports }, { id: "changes", label: "آخر التغييرات", content: changes },
        { id: "rules", label: "القواعد والمواعيد", content: rulesTab }, { id: "import", label: "الاستيراد من Excel", content: <BagrutImport token={token} cohortId={door.cohortId} compiled={compiled} onChanged={reload} /> },
@@ -262,7 +264,7 @@ export default function BagrutPage({ token, onSecretsPending, alerts = null, onT
       {alertLine && !cardStudent && selected !== "tasks" && <p className="eb-bg-fresh">{alertLine}. <button type="button" className="eb-bg-link" onClick={() => void selectTab("tasks")}>عرض المهام والمواعيد</button></p>}
       {door.archived && <p className="eb-bg-warning" role="status">هذه الطبقة مؤرشفة: تُقرأ فقط، ولا يُحفظ فيها أي تغيير.</p>}
       {cardStudent
-        ? <BagrutStudentCard key={cardStudent} token={token} scopeRef={scopeRef} compiled={compiled} studentId={cardStudent} sessions={rules.settings.sessions} canDelete={layer} onBack={closeCard} onChanged={reload} onTasksChanged={onTasksChanged} />
+        ? <BagrutStudentCard key={cardStudent} token={token} scopeRef={scopeRef} compiled={compiled} studentId={cardStudent} classIds={cardClasses} sessions={rules.settings.sessions} canDelete={layer} onBack={closeCard} onChanged={reload} onTasksChanged={onTasksChanged} />
         : <Tabs label="أقسام بجروتي+" tabs={tabs} selectedId={selected} onSelect={t => void selectTab(t)} />}
       {confirmDialog}
     </div>

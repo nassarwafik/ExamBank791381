@@ -5,7 +5,6 @@ import { interventionsOf, schoolDay } from "./bagrutInterventions";
 import { daysBetween, inDays } from "./examDays";
 
 export const TASK_OUTCOMES: readonly TaskOutcome[] = ["improved", "unchanged", "more", "notDone"];
-export const OUTCOME_LABEL: Record<TaskOutcome, string> = { improved: "تحسّن", unchanged: "بلا تغيير", more: "يحتاج متابعة أخرى", notDone: "لم يتمّ" };
 /** The outcomes of this many days are counted on the tab. */
 export const OUTCOME_DAYS = 30;
 export const TASK_REFUSAL: Record<string, string> = {
@@ -16,22 +15,22 @@ export const TASK_REFUSAL: Record<string, string> = {
 
 /** Who is responsible: whoever it was given to; one recorded before BGR52 stays with whoever recorded it (as on the server). */
 export const responsibleOf = (iv: BagrutIntervention): string => iv.assignee || iv.createdBy || "";
-/** Who may be given a task of a student in `classId`: the layer's coordinators and that class's own teacher. */
-export const staffOf = (staff: readonly TaskStaff[], classId: string): TaskStaff[] => staff.filter(s => s.coordinator || s.classIds.includes(classId));
-/** The name a responsible person is shown by: «أنت», the name, or that nobody holds the task now. */
-export const responsibleText = (iv: BagrutIntervention, me: string, staff: readonly TaskStaff[]): string => {
-  const id = responsibleOf(iv);
-  return id === me ? "أنت" : staff.find(s => s.accountId === id)?.displayName || "لم يعد مسؤولًا هنا";
-};
+/** Who may be given a task of a student of these classes (a student may be in two of the layer): the coordinators and each one's own teacher. */
+export const staffOf = (staff: readonly TaskStaff[], classIds: readonly string[]): TaskStaff[] => staff.filter(s => s.coordinator || classIds.some(id => s.classIds.includes(id)));
+/** A responsible person's name: «أنت», the name, or — not among those who may hold a task here — what that means in this scope: in the
+ * layer, that they left; in one class's view, somebody of another class of the student (that view reads only its own teacher's name). */
+export const responsibleName = (id: string, me: string, staff: readonly TaskStaff[], scope: BagrutScopeKind): string =>
+  (id !== "" && id === me ? "أنت" : staff.find(s => s.accountId === id)?.displayName || (scope === "layer" ? "لم يعد مسؤولًا هنا" : "مسؤول من خارج هذا الصف"));
 /** The layer's coordinator changes any open task; a homeroom teacher only her own that she recorded herself. */
 export const canEditTask = (iv: BagrutIntervention, scope: BagrutScopeKind, me: string): boolean => iv.status === "open" && (scope === "layer" || (me !== "" && iv.createdBy === me && responsibleOf(iv) === me));
 
-export type TaskRow = { studentId: string; displayName: string; classId: string; className: string; rev: number; task: BagrutIntervention };
+export type TaskRow = { studentId: string; displayName: string; classIds: string[]; className: string; rev: number; task: BagrutIntervention };
 /** Every task of the scope, a student who is in two of its classes once. */
 export function taskRows(homerooms: readonly BagrutHomeroom[]): TaskRow[] {
   const seen = new Set<string>();
+  const classesOf = (id: string) => homerooms.filter(h => h.students.some(s => s.userId === id));
   return homerooms.flatMap(room => room.students.flatMap(s => interventionsOf(s.record).filter(iv => { const id = s.userId + "|" + iv.interventionId; return seen.has(id) ? false : Boolean(seen.add(id)); })
-    .map(task => ({ studentId: s.userId, displayName: s.displayName, classId: room.classId, className: room.name, rev: s.record.rev, task }))));
+    .map(task => ({ studentId: s.userId, displayName: s.displayName, classIds: classesOf(s.userId).map(h => h.classId), className: classesOf(s.userId).map(h => h.name).join("، "), rev: s.record.rev, task }))));
 }
 
 export type TaskState = "late" | "today" | "ahead" | "undated";

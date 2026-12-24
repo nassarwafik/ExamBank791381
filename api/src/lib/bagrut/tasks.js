@@ -37,8 +37,8 @@ async function readTaskStaff(container, cohort, classIds, { nowMs, deps = {} }) 
   return list.flatMap((s, i) => (accounts[i] && accounts[i].status !== "suspended" && !trialEnded(accounts[i], nowMs) ? [{ accountId: s.accountId, displayName: String(accounts[i].displayName || ""), coordinator: s.coordinator, classIds: s.classIds }] : []))
     .sort((a, b) => a.displayName.localeCompare(b.displayName, "ar") || a.accountId.localeCompare(b.accountId));
 }
-/** The accounts a task of a student in `classId` may be given to. */
-const assignableIn = (staff, classId) => staff.filter(s => s.coordinator || s.classIds.includes(classId)).map(s => s.accountId);
+/** The accounts a task of a student of these classes may be given to. */
+const assignableIn = (staff, classIds) => staff.filter(s => s.coordinator || classIds.some(id => s.classIds.includes(id))).map(s => s.accountId);
 
 /**
  * The exams ahead in a scope — today's included, up to `until` — that at least one of its students still waits for, by the very reading

@@ -7,11 +7,11 @@ import { render, renderHook, cleanup, screen, fireEvent, within, waitFor, act } 
 import BagrutPage from "./BagrutPage";
 import TeacherAppShell from "../shell/TeacherAppShell";
 import { ALERTS_STALE_MS, useBagrutAlerts, type BagrutAlerts } from "./bagrutEntry";
-import { fx, request, routeFetch, storedRecord, type Call, type Json, type Platform } from "./testing/bagrutServer";
+import { fx, request, routeFetch, storedRecord, totpAt, type Call, type Json, type Platform } from "./testing/bagrutServer";
 
 const { ALIA, CARMEL, NAMES } = fx;
 const LAYER = { scope: "layer" }, CLASS_A = { scope: "homeroom", classId: "cA" };
-let p: Platform, cohortId: string, calls: Call[];
+let p: Platform, cohortId: string, calls: Call[], secret: Uint8Array;
 type Task = { interventionId: string; assignee: string; priority: string; status: string; followUp: string | null; outcome?: string };
 const stored = (id: string) => ((storedRecord(p, cohortId, id) as Json | null)?.interventions || []) as Task[];
 const revOf = (id: string) => Number((storedRecord(p, cohortId, id) as Json | null)?.rev || 0);
@@ -25,7 +25,7 @@ const count = async (name: string) => Number((await screen.findByRole("button", 
 
 beforeEach(async () => {
   p = fx.platform();
-  ({ cohortId } = await fx.cohortWithCoordinator(p));
+  ({ cohortId, secret } = await fx.cohortWithCoordinator(p));
   await fx.activateSeedRules(p, cohortId);
   Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "visible" });
   calls = routeFetch(() => p);
@@ -47,12 +47,12 @@ describe("BGR52 «المهام والمواعيد»", () => {
     const form = screen.getByRole("form", { name: "تعديل المهمة" }), who = within(form).getByLabelText("المسؤول") as HTMLSelectElement;
     expect([...who.options].map(o => o.textContent).sort()).toEqual(["أنت", NAMES[ALIA] + " (مربّي الصف)"].sort());   // never the other class's teacher
     fireEvent.change(who, { target: { value: ALIA } });
-    fireEvent.click(within(form).getByRole("button", { name: "حفظ" }));
+    fireEvent.click(within(form).getByRole("button", { name: "حفظ التعديل" }));
     expect(within(form).getByRole("alert").textContent).toContain("تحتاج موعدًا");
     expect(stored("s101")[0].assignee).toBe(CARMEL);
     fireEvent.change(within(form).getByLabelText("الموعد"), { target: { value: "2026-01-05" } });
     fireEvent.change(within(form).getByLabelText("الأولوية"), { target: { value: "high" } });
-    fireEvent.click(within(form).getByRole("button", { name: "حفظ" }));
+    fireEvent.click(within(form).getByRole("button", { name: "حفظ التعديل" }));
     const said = await screen.findByText("حُفظ تعديل المهمة.");
     expect(stored("s101")[0]).toMatchObject({ assignee: ALIA, followUp: "2026-01-05", priority: "high" });
     await waitFor(() => expect(changed).toHaveBeenCalledTimes(1));
@@ -116,7 +116,7 @@ describe("BGR52 «المهام والمواعيد»", () => {
     globalThis.fetch = ((input: RequestInfo | URL, init?: RequestInit) => (down && String(input).includes("view=staff") ? Promise.reject(new TypeError("down")) : real(input, init))) as typeof fetch;
     go("/layer/tasks");
     render(<BagrutPage token={p.token[CARMEL]} />);
-    const alert = (await screen.findByText(/تعذّر تحميل أسماء المسؤولين/));
+    const alert = (await screen.findByText(/أسماء المسؤولين غير محمّلة/));
     expect(await count("كل مهام الطبقة")).toBe(1);
     expect(screen.queryByText(/لا مهمة مفتوحة/)).toBeNull();
     down = false;
@@ -142,12 +142,12 @@ describe("BGR52 «المهام والمواعيد»", () => {
     const alerts: BagrutAlerts = { due: 2, exams: 1, days: 7, scopes: [{ cohortId, scope: "homeroom", classId: "cA", due: 2, exams: 1 }] };
     go("/class/cA/dashboard");
     render(<BagrutPage token={p.token[ALIA]} alerts={alerts} />);
-    const line = (await screen.findByText(/مهمتان حان موعدها، وامتحان واحد خلال 7 أيام/));
+    const line = (await screen.findByText(/مهمتان حان موعدهما، وامتحان واحد خلال 7 أيام/));
     fireEvent.click(within(line).getByRole("button", { name: "عرض المهام والمواعيد" }));
     const list = await screen.findByRole("list", { name: /^امتحانات / });
     expect(list.textContent).toContain(date);
     expect(list.textContent).toContain("ينتظره طالب واحد");
-    expect(screen.queryByText(/مهمتان حان موعدها/)).toBeNull();   // the tab itself does not repeat it
+    expect(screen.queryByText(/مهمتان حان موعدهما/)).toBeNull();   // the tab itself does not repeat it
   });
 
   it("on the card the coordinator gives a new task to the homeroom teacher", async () => {
@@ -165,6 +165,125 @@ describe("BGR52 «المهام والمواعيد»", () => {
     fireEvent.click(within(form).getByRole("button", { name: "سجّل التدخّل" }));
     expect(await screen.findByText("سُجّل التدخّل.")).toBeTruthy();
     expect(stored("s101")).toEqual([expect.objectContaining({ assignee: ALIA, followUp: "2999-01-01" })]);
+    await waitFor(() => expect((within(fold).getByLabelText("النوع") as HTMLSelectElement).value).toBe(""));   // saved: the form is empty again
+  });
+});
+
+const openCard = async (who: string, hash: string) => {
+  go(hash);
+  render(<BagrutPage token={p.token[who]} />);
+  const fold = (await screen.findByRole("heading", { name: "التدخّلات والمتابعة" })).closest("details") as HTMLDetailsElement;
+  fold.open = true; fireEvent(fold, new Event("toggle"));
+  return fold;
+};
+/** The staff request fails until the returned function is called. */
+const staffDown = () => {
+  const real = globalThis.fetch;
+  let down = true;
+  globalThis.fetch = ((input: RequestInfo | URL, init?: RequestInit) => (down && String(input).includes("view=staff") ? Promise.reject(new TypeError("down")) : real(input, init))) as typeof fetch;
+  return () => { down = false; };
+};
+
+describe("BGR52 review findings", () => {
+  it("a student in two classes: the second class's homeroom teacher holds his task — he did not «leave»", async () => {
+    p.mem.setJson("platform/users/s101.json", { ...p.mem.getJson("platform/users/s101.json"), sharedClasses: [{ classId: "cB", addedAt: "2026-01-01T00:00:00Z", addedBy: fx.BASIL }] });
+    p.mem.setJson("platform/classes/cB.json", { ...p.mem.getJson("platform/classes/cB.json"), studentIds: ["s201", "s101"] });
+    await save(fx.BASIL, { scope: "homeroom", classId: "cB" }, "s101", add());
+    go("/layer/tasks");
+    render(<BagrutPage token={p.token[CARMEL]} />);
+    await waitFor(async () => expect(await count("مهامي")).toBe(0));
+    expect(screen.queryByRole("button", { name: /بلا مسؤول الآن$/ })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /كل مهام الطبقة$/ }));
+    expect(screen.getByText(NAMES[fx.BASIL])).toBeTruthy();
+    cleanup();
+    go("/class/cA/tasks");
+    render(<BagrutPage token={p.token[ALIA]} />);
+    await waitFor(async () => expect(await count("مهامي")).toBe(0));
+    fireEvent.click(screen.getByRole("button", { name: /كل مهام الصف$/ }));
+    expect(screen.getByText("مسؤول من خارج هذا الصف")).toBeTruthy();
+  });
+
+  it("the change log says who holds the task before and after, and how it ended; it offers no «تراجع» the server refuses", async () => {
+    await save(CARMEL, LAYER, "s101", add());
+    const id = stored("s101")[0].interventionId;
+    await save(CARMEL, LAYER, "s101", { kind: "intervention.update", interventionId: id, assignee: ALIA });
+    await save(CARMEL, LAYER, "s101", { kind: "intervention.close", interventionId: id, outcome: "unchanged" });
+    await save(CARMEL, LAYER, "s101", { kind: "note.set", staffNote: "س" });
+    go("/layer/changes");
+    render(<BagrutPage token={p.token[CARMEL]} />);
+    const row = (await screen.findByText("تعديل مهمة")).closest("tr") as HTMLElement;
+    await waitFor(() => expect(row.children[4].textContent).toContain("المسؤول: أنت"));
+    expect(row.children[5].textContent).toContain("المسؤول: " + NAMES[ALIA]);
+    expect((screen.getByText("إنجاز تدخّل").closest("tr") as HTMLElement).children[5].textContent).toContain("(أُنجز: بلا تغيير)");
+    expect(screen.getAllByRole("button", { name: /^تراجع عن تغيير/ })).toHaveLength(1);   // the note's only
+  });
+
+  it("an edit saved after somebody else changed the task never puts the others' values back", async () => {
+    await save(CARMEL, LAYER, "s101", add());
+    go("/layer/tasks");
+    render(<BagrutPage token={p.token[CARMEL]} />);
+    fireEvent.click(await screen.findByRole("button", { name: /كل مهام الطبقة$/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /^تعديل: / }));
+    await save(CARMEL, LAYER, "s101", { kind: "intervention.update", interventionId: stored("s101")[0].interventionId, assignee: ALIA, followUp: "2026-01-20" });
+    fireEvent.change(screen.getByLabelText("الأولوية"), { target: { value: "high" } });
+    fireEvent.click(screen.getByRole("button", { name: "حفظ التعديل" }));
+    expect(await screen.findByText(/تغيّر سجل الطالب منذ فتح الصفحة/)).toBeTruthy();
+    await waitFor(() => expect((screen.getByLabelText("الموعد") as HTMLInputElement).value).toBe("2026-01-20"));
+    expect((screen.getByLabelText("الأولوية") as HTMLSelectElement).value).toBe("high");
+    fireEvent.click(screen.getByRole("button", { name: "حفظ التعديل" }));
+    await screen.findByText("حُفظ تعديل المهمة.");
+    expect(stored("s101")[0]).toMatchObject({ assignee: ALIA, followUp: "2026-01-20", priority: "high" });
+  });
+
+  it("when the coordinator's factor runs out on the tab, the code is asked for and the same save is done", async () => {
+    await save(CARMEL, LAYER, "s101", add());
+    go("/layer/tasks");
+    render(<BagrutPage token={p.token[CARMEL]} />);
+    fireEvent.click(await screen.findByRole("button", { name: /^أُنجز: / }));
+    p.clock.t += 5 * 3600e3;
+    fireEvent.click(screen.getByRole("button", { name: "تحسّن" }));
+    fireEvent.change(await screen.findByLabelText("الرمز من تطبيق المصادقة (6 أرقام)"), { target: { value: totpAt(secret, p.clock.t) } });
+    fireEvent.click(screen.getByRole("button", { name: "تأكيد" }));
+    expect(await screen.findByText("أُنجزت المهمة: تحسّن.")).toBeTruthy();
+    expect(stored("s101")[0].outcome).toBe("improved");
+  });
+
+  it("finishing one task keeps the open edit of another", async () => {
+    await save(ALIA, CLASS_A, "s101", add()); await save(ALIA, CLASS_A, "s102", add());
+    go("/class/cA/tasks");
+    render(<BagrutPage token={p.token[ALIA]} />);
+    fireEvent.click(await screen.findByRole("button", { name: /^تعديل: .*101$/ }));
+    fireEvent.change(screen.getByLabelText("الموعد"), { target: { value: "2026-03-03" } });
+    fireEvent.click(screen.getByRole("button", { name: /^أُنجز: .*102$/ }));
+    fireEvent.click(screen.getByRole("button", { name: "تحسّن" }));
+    await screen.findByText("أُنجزت المهمة: تحسّن.");
+    expect((screen.getByLabelText("الموعد") as HTMLInputElement).value).toBe("2026-03-03");
+  });
+
+  it("on the card: a refused task keeps what was typed; without the names the task is the coordinator's own, as it says; the button's number is asked for again", async () => {
+    let fold = await openCard(CARMEL, "/layer/dashboard/student/s101");
+    fireEvent.change(within(fold).getByLabelText("النوع"), { target: { value: "tutoring" } });
+    fireEvent.change(await within(fold).findByLabelText("المسؤول"), { target: { value: ALIA } });
+    fireEvent.change(within(fold).getByLabelText("موعد المتابعة (اختياري)"), { target: { value: "2999-01-01" } });
+    p.mem.setJson("platform/classes/cA.json", { ...p.mem.getJson("platform/classes/cA.json"), ownerId: fx.BASIL });
+    fireEvent.click(within(fold).getByRole("button", { name: "سجّل التدخّل" }));
+    expect(await screen.findByText("لا يمكن إسناد المهمة إلى هذا المسؤول.")).toBeTruthy();
+    expect([(screen.getByLabelText("النوع") as HTMLSelectElement).value, (screen.getByLabelText("موعد المتابعة (اختياري)") as HTMLInputElement).value]).toEqual(["tutoring", "2999-01-01"]);
+    cleanup();
+    p.mem.setJson("platform/classes/cA.json", { ...p.mem.getJson("platform/classes/cA.json"), ownerId: ALIA });
+
+    staffDown();
+    const changed = vi.fn();
+    go("/layer/dashboard/student/s101");
+    render(<BagrutPage token={p.token[CARMEL]} onTasksChanged={changed} />);
+    fold = (await screen.findByRole("heading", { name: "التدخّلات والمتابعة" })).closest("details") as HTMLDetailsElement;
+    (fold as HTMLDetailsElement).open = true; fireEvent(fold, new Event("toggle"));
+    expect(await within(fold).findByText(/فتُسجَّل المهمة عليك/)).toBeTruthy();
+    fireEvent.change(within(fold).getByLabelText("النوع"), { target: { value: "tutoring" } });
+    fireEvent.click(within(fold).getByRole("button", { name: "سجّل التدخّل" }));
+    await screen.findByText("سُجّل التدخّل.");
+    expect(stored("s101").map(t => t.assignee)).toEqual([CARMEL]);
+    expect(changed).toHaveBeenCalledTimes(1);
   });
 });
 
@@ -174,11 +293,11 @@ describe("BGR52 the number on «بجروتي+»", () => {
     shell({ due: 2, exams: 1, days: 7 });
     const button = screen.getAllByRole("button", { name: /بجروتي\+/ }).find(b => b.classList.contains("eb-nav-link"))!;
     expect(button.querySelector(".eb-nav-badge")!.firstChild!.textContent).toBe("3");
-    expect(button.textContent).toContain("مهمتان حان موعدها، وامتحان واحد خلال 7 أيام");
+    expect(button.textContent).toContain("مهمتان حان موعدهما، وامتحان واحد خلال 7 أيام");
     // On a phone the button is inside «المزيد»: the same number is on it.
     const more = document.querySelector(".eb-bottom-more")!;
     expect(more.querySelector(".eb-bottom-badge")!.firstChild!.textContent).toBe("3");
-    expect(more.textContent).toContain("بجروتي+: مهمتان حان موعدها");
+    expect(more.textContent).toContain("بجروتي+: مهمتان حان موعدهما");
     cleanup(); shell({ due: 0, exams: 0, days: 7 });
     expect(document.querySelector(".eb-nav-badge, .eb-bottom-badge")).toBeNull();
     cleanup(); shell({ due: 1, exams: 0, days: 7 }, false);   // an account outside the module
@@ -204,5 +323,25 @@ describe("BGR52 the number on «بجروتي+»", () => {
     expect(result.current.alerts).toMatchObject({ due: 1 });
     rerender({ on: false });
     expect(result.current.alerts).toBeNull();
+  });
+
+  it("another session never sees the number of the one before it, and a page left open asks again by itself", async () => {
+    await save(ALIA, CLASS_A, "s101", add());
+    const { result, rerender } = renderHook(({ token }) => useBagrutAlerts(token, true), { initialProps: { token: p.token[ALIA] } });
+    await waitFor(() => expect(result.current.alerts).toMatchObject({ due: 1 }));
+    globalThis.fetch = vi.fn(() => new Promise(() => undefined)) as unknown as typeof fetch;
+    rerender({ token: p.token[fx.BASIL] });
+    expect(result.current.alerts).toBeNull();
+    cleanup();
+    vi.useFakeTimers();
+    try {
+      const asked = vi.fn(() => new Promise(() => undefined));
+      globalThis.fetch = asked as unknown as typeof fetch;
+      renderHook(() => useBagrutAlerts(p.token[ALIA], true));
+      vi.advanceTimersByTime(ALERTS_STALE_MS - 1000);
+      expect(asked).toHaveBeenCalledTimes(1);
+      act(() => { vi.advanceTimersByTime(3 * 60_000); });
+      expect(asked).toHaveBeenCalledTimes(2);
+    } finally { vi.useRealTimers(); }
   });
 });

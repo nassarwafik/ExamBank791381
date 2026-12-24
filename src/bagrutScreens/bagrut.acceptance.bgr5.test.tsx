@@ -107,7 +107,7 @@ describe("BGR5 the homeroom teacher: her class only, none of the coordinator's t
     render(<BagrutPage token={p.token[ALIA]} />);
     expect(await screen.findByRole("tab", { name: "جدول الصف" })).toBeTruthy();
     // BGR7 adds «تقارير الصف» (her class's report, its print and its Excel file — no identity number, no layer export).
-    expect(screen.getAllByRole("tab").map(t => t.textContent)).toEqual(["جدول الصف", "متابعة الصف", "الإنذار المبكر", "تقارير الصف", "آخر التغييرات", "القواعد والمواعيد"]);
+    expect(screen.getAllByRole("tab").map(t => t.textContent)).toEqual(["جدول الصف", "متابعة الصف", "المهام والمواعيد", "الإنذار المبكر", "تقارير الصف", "آخر التغييرات", "القواعد والمواعيد"]);
     expect(screen.queryByRole("tab", { name: "الاستيراد من Excel" })).toBeNull();
     expect(screen.queryByRole("tab", { name: "لوحة الطبقة" })).toBeNull();
     expect(screen.getByText(S101)).toBeTruthy();
@@ -168,7 +168,7 @@ describe("BGR5 the coordinator's second factor", () => {
     fireEvent.click(screen.getByRole("button", { name: "تأكيد" }));
     expect(await screen.findByRole("tab", { name: "لوحة الطبقة" })).toBeTruthy();
     // BGR7 adds «التقارير» (the layer's report, its print, its Excel file and the export with the identity numbers). BGR49 adds «الإنذار المبكر» for both roles.
-    expect(screen.getAllByRole("tab").map(t => t.textContent)).toEqual(["لوحة الطبقة", "الإنذار المبكر", "الصفوف والعلامات", "التقارير", "آخر التغييرات", "القواعد والمواعيد", "الاستيراد من Excel"]);
+    expect(screen.getAllByRole("tab").map(t => t.textContent)).toEqual(["لوحة الطبقة", "المهام والمواعيد", "الإنذار المبكر", "الصفوف والعلامات", "التقارير", "آخر التغييرات", "القواعد والمواعيد", "الاستيراد من Excel"]);
     expect(expired).toBe(0);
   });
 

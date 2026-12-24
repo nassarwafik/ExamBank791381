@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import type { BagrutIntervention, RecordOp, TaskOutcome, TaskPriority, TaskStaff } from "./bagrutApi";
-import { OUTCOME_LABEL, TASK_OUTCOMES, responsibleOf } from "./bagrutTasks";
+import { TASK_OUTCOMES, responsibleOf } from "./bagrutTasks";
+import { OUTCOME_LABEL } from "./bagrutText";
 
 /** BGR52 — «أُنجز» asks how it ended (a fixed list, no free text), then closes the task. `name`: what the buttons are said to be about. */
 export function CloseTask({ name, busy, onClose }: { name: string; busy: boolean; onClose: (outcome: TaskOutcome) => void }) {
@@ -38,28 +39,32 @@ export function TaskFields({ staff, me, assignee, onAssignee, priority, onPriori
   );
 }
 
-/** BGR52 — changing an open task: its responsible (the coordinator only), its day, its priority. */
+type TaskEdit = { assignee?: string; followUp?: string; priority?: TaskPriority };
+/**
+ * BGR52 — changing an open task: its responsible (the coordinator only), its day, its priority. Only what was touched is sent, and what
+ * was not shows the task as it is now: when somebody else changed it meanwhile, saving one field never puts the others back.
+ */
 export function EditTask({ task, staff, me, busy, onSave, onCancel }: {
   task: BagrutIntervention; staff: readonly TaskStaff[] | null; me: string; busy: boolean; onSave: (op: RecordOp) => void; onCancel: () => void;
 }) {
-  const [assignee, setAssignee] = useState(responsibleOf(task));
-  const [priority, setPriority] = useState<TaskPriority>(task.priority || "normal");
-  const [followUp, setFollowUp] = useState(task.followUp || "");
+  const [edit, setEdit] = useState<TaskEdit>({});
   const [problem, setProblem] = useState("");
   const day = useRef<HTMLInputElement>(null), problemId = useId();
   useEffect(() => { day.current?.focus(); }, []);
+  const change = (next: TaskEdit) => { setEdit({ ...edit, ...next }); setProblem(""); };
+  const assignee = edit.assignee ?? responsibleOf(task), followUp = edit.followUp ?? (task.followUp || "");
   const save = (e: FormEvent) => {
     e.preventDefault();
     if (busy) return;
     if (followUp && followUp < task.date) { setProblem("الموعد لا يسبق تاريخ التدخّل."); return; }
-    if (assignee !== me && !followUp) { setProblem("المهمة المسندة إلى غيرك تحتاج موعدًا."); return; }
-    onSave({ kind: "intervention.update", interventionId: task.interventionId, followUp: followUp || null, priority, ...(staff ? { assignee } : {}) });
+    if (assignee !== me && !followUp && (edit.assignee !== undefined || edit.followUp !== undefined)) { setProblem("المهمة المسندة إلى غيرك تحتاج موعدًا."); return; }
+    onSave({ kind: "intervention.update", interventionId: task.interventionId, ...edit, ...(edit.followUp === undefined ? {} : { followUp: edit.followUp || null }) });
   };
   return (
     <form className="eb-bg-interventions-form" onSubmit={save} noValidate aria-label="تعديل المهمة">
-      <label>الموعد<input ref={day} type="date" dir="ltr" value={followUp} min={task.date} aria-describedby={problem ? problemId : undefined} onChange={e => { setFollowUp(e.target.value); setProblem(""); }} /></label>
-      <TaskFields staff={staff} me={me} assignee={assignee} onAssignee={id => { setAssignee(id); setProblem(""); }} priority={priority} onPriority={setPriority} />
-      <button type="submit" className="eb-button is-small" disabled={busy}>حفظ</button>
+      <label>الموعد<input ref={day} type="date" dir="ltr" value={followUp} min={task.date} aria-describedby={problem ? problemId : undefined} onChange={e => change({ followUp: e.target.value })} /></label>
+      <TaskFields staff={staff} me={me} assignee={assignee} onAssignee={id => change({ assignee: id })} priority={edit.priority ?? (task.priority || "normal")} onPriority={p => change({ priority: p })} />
+      <button type="submit" className="eb-button is-small" disabled={busy}>حفظ التعديل</button>
       <button type="button" className="eb-bg-link" onClick={onCancel}>إلغاء</button>
       {problem && <p id={problemId} className="eb-bg-error" role="alert">{problem}</p>}
     </form>

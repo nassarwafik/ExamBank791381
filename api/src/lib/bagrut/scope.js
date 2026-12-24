@@ -132,15 +132,16 @@ function bagrutStudentCardView(student, classId) {
 }
 
 /**
- * ONE student of the scope → { student, classId } (the student's document and the scope class the student is in), or null when
+ * ONE student of the scope → { student, classId, classIds } (the student's document, the scope class the student is in, and — BGR52 —
+ * every class of the scope that holds the student: one may be shared into a second class of the layer), or null when
  * the student is not a member of any class of the scope — «not yours» and «does not exist» are the same answer.
  */
 async function readScopeStudent(container, scope, studentId, deps = {}) {
   if (!isSafeId(studentId)) return null;
   const student = await (deps.downloadJsonOrNull || storage.downloadJsonOrNull)(container, USER_PREFIX + studentId + ".json");
   if (!student || student.role !== "student" || String(student.userId || "") !== studentId) return null;
-  const classId = scope.classIds.find(id => isStudentInClass(student, id));
-  return classId ? { student, classId } : null;
+  const classIds = scope.classIds.filter(id => isStudentInClass(student, id));
+  return classIds.length ? { student, classId: classIds[0], classIds } : null;
 }
 
 /**

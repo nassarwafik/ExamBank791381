@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { errorText } from "../userFacingErrors";
 import { nameOf } from "../student/studentBagrutView";
-import { bagrutApi, type BagrutHomeroom, type BagrutScopeRef, type RecordOp, type TaskExam } from "./bagrutApi";
-import { INTERVENTION_LABEL } from "./bagrutText";
-import { OUTCOME_DAYS, OUTCOME_LABEL, TASK_OUTCOMES, TASK_REFUSAL, TASK_STATE_LABEL, canEditTask, openByState, recentOutcomes, responsibleOf, responsibleText, staffOf, taskDayText, taskRows, taskState, type TaskRow } from "./bagrutTasks";
+import { SecondFactorCancelled, bagrutApi, type BagrutHomeroom, type BagrutScopeRef, type RecordOp, type TaskExam } from "./bagrutApi";
+import { INTERVENTION_LABEL, OUTCOME_LABEL } from "./bagrutText";
+import { OUTCOME_DAYS, TASK_OUTCOMES, TASK_REFUSAL, TASK_STATE_LABEL, canEditTask, openByState, recentOutcomes, responsibleName, responsibleOf, staffOf, taskDayText, taskRows, taskState, type TaskRow } from "./bagrutTasks";
 import { CloseTask, EditTask } from "./BagrutTaskParts";
 import { daysBetween, inDays } from "./examDays";
 import { useSchoolDay } from "./useSchoolDay";
+import { useSecondFactorRetry } from "./useSecondFactorRetry";
 import { useTaskStaff } from "./useTaskStaff";
 
 /** Whose tasks are shown; the page keeps the choice while a card is open. */
@@ -15,20 +16,20 @@ const monthText = (day: string): string => new Intl.DateTimeFormat("ar-u-nu-latn
 const waitingText = (n: number): string => (n === 1 ? "ينتظره طالب واحد" : n === 2 ? "ينتظره طالبان" : "ينتظره " + n + (n % 100 >= 3 && n % 100 <= 10 ? " طلاب" : " طالبًا"));
 
 /** The exams ahead in this scope, by month (the server's reading: only exams that a student here still waits for). */
-function ExamCalendar({ token, scopeRef, today }: { token: string; scopeRef: BagrutScopeRef; today: string }) {
+function ExamCalendar({ token, scopeRef, today, run }: { token: string; scopeRef: BagrutScopeRef; today: string; run: <T>(action: () => Promise<T>) => Promise<T> }) {
   const [read, setRead] = useState<{ exams: TaskExam[]; days: number } | null>(null);
   const [error, setError] = useState("");
-  const [nonce, setNonce] = useState(0);
   useEffect(() => {
     let live = true;
     bagrutApi.taskExams(token, scopeRef).then(r => { if (live) { setRead(r); setError(""); } }, e => { if (live) setError(errorText(e, "تعذّر تحميل مواعيد الامتحانات.")); });
     return () => { live = false; };
-  }, [token, scopeRef, nonce, today]);
+  }, [token, scopeRef, today]);
+  const retry = () => { run(() => bagrutApi.taskExams(token, scopeRef)).then(r => { setRead(r); setError(""); }, e => { if (!(e instanceof SecondFactorCancelled)) setError(errorText(e, "تعذّر تحميل مواعيد الامتحانات.")); }); };
   const ahead = (read ? read.exams : []).filter(e => e.date >= today), months = [...new Set(ahead.map(e => e.date.slice(0, 7)))];
   return (
     <section aria-labelledby="eb-bg-exam-calendar">
       <h3 id="eb-bg-exam-calendar">مواعيد الامتحانات القادمة</h3>
-      {error ? <p className="eb-bg-error" role="alert">{error} <button type="button" className="eb-bg-link" onClick={() => { setError(""); setNonce(n => n + 1); }}>إعادة المحاولة</button></p>
+      {error ? <p className="eb-bg-error" role="alert">{error} <button type="button" className="eb-bg-link" onClick={retry}>إعادة المحاولة</button></p>
         : !read ? <p className="eb-muted" role="status">جارٍ التحميل...</p>
         : ahead.length === 0 ? <p className="eb-muted">لا موعد قادم لامتحان ينتظره طلاب هذا النطاق. تُسجَّل المواعيد في «القواعد والمواعيد».</p>
         : months.map(m => (
@@ -61,7 +62,8 @@ export default function BagrutTasks({ token, scopeRef, homerooms, archived, filt
   token: string; scopeRef: BagrutScopeRef; homerooms: BagrutHomeroom[]; archived: boolean; filter: TaskFilter; onFilter: (f: TaskFilter) => void; onOpenStudent: (studentId: string) => void; onSaved: () => Promise<void>;
 }) {
   const today = useSchoolDay();
-  const { answer, failed, retry } = useTaskStaff(token, scopeRef);
+  const { run, prompt } = useSecondFactorRetry(token);
+  const { answer, error: staffError, retry } = useTaskStaff(token, scopeRef, run);
   const [editing, setEditing] = useState("");
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
@@ -70,7 +72,7 @@ export default function BagrutTasks({ token, scopeRef, homerooms, archived, filt
   const layer = scopeRef.scope === "layer", me = answer ? answer.me : "", staff = answer ? answer.staff : [];
   const rows = useMemo(() => taskRows(homerooms), [homerooms]);
   // A task whose responsible left the layer or the class is nobody's: it is listed apart, so it is given to somebody.
-  const nobody = (r: TaskRow) => answer !== null && !staffOf(staff, r.classId).some(s => s.accountId === responsibleOf(r.task)) && responsibleOf(r.task) !== me;
+  const nobody = (r: TaskRow) => layer && answer !== null && !staffOf(staff, r.classIds).some(s => s.accountId === responsibleOf(r.task)) && responsibleOf(r.task) !== me;
   const of = (f: TaskFilter) => (f === "mine" ? rows.filter(r => responsibleOf(r.task) === me) : f === "nobody" ? rows.filter(nobody) : rows);
   const open = (list: TaskRow[]) => list.filter(r => r.task.status === "open").length;
   const orphans = open(of("nobody"));
@@ -82,12 +84,12 @@ export default function BagrutTasks({ token, scopeRef, homerooms, archived, filt
     if (busy) return;
     setBusy(true); setError(""); setNotice("");
     try {
-      const r = (await bagrutApi.save(token, scopeRef, [{ studentId: row.studentId, expectedRev: row.rev, ops: [op] }])).results[0];
-      if (r && r.ok) { setNotice(r.changed ? done : "لا تغيير: القيمة هي المحفوظة."); setEditing(""); }
+      const r = (await run(() => bagrutApi.save(token, scopeRef, [{ studentId: row.studentId, expectedRev: row.rev, ops: [op] }]))).results[0];
+      if (r && r.ok) { setNotice(r.changed ? done : "لا تغيير: القيمة هي المحفوظة."); if (op.kind === "intervention.update") setEditing(""); }
       else setError(r && r.code === "BAGRUT_STALE" ? "تغيّر سجل الطالب منذ فتح الصفحة. حُدّثت القائمة: راجعها ثم أعد المحاولة." : TASK_REFUSAL[(r && r.code) || ""] || "تعذّر الحفظ.");
       await onSaved();
       if (r && r.ok) said.current?.focus();   // the row may be gone: the keyboard goes to what was done, not to the top of the page
-    } catch (e) { setError(errorText(e, "تعذّر الحفظ.")); }
+    } catch (e) { if (!(e instanceof SecondFactorCancelled)) setError(errorText(e, "تعذّر الحفظ.")); }
     finally { setBusy(false); }
   }
   const choice = (f: TaskFilter, label: string) => <li key={f}><button type="button" aria-pressed={shown === f} disabled={!answer && f !== "all"} onClick={() => onFilter(f)}><strong>{answer || f === "all" ? open(of(f)) : "—"}</strong><span>{label}</span></button></li>;
@@ -95,7 +97,7 @@ export default function BagrutTasks({ token, scopeRef, homerooms, archived, filt
   return (
     <div className="eb-bg-dashboard">
       <p className="eb-muted">المهمة تدخّل مسجَّل لطالب، وله مسؤول وموعد. تُضاف من بطاقة الطالب، ولا يراها الطالب.</p>
-      {failed && <p className="eb-bg-warning" role="alert">تعذّر تحميل أسماء المسؤولين، فتظهر كل المهام. <button type="button" className="eb-bg-link" onClick={retry}>إعادة المحاولة</button></p>}
+      {staffError && <p className="eb-bg-warning" role="alert">أسماء المسؤولين غير محمّلة، فتظهر كل المهام. {staffError} <button type="button" className="eb-bg-link" onClick={retry}>إعادة المحاولة</button></p>}
       <ul className="eb-bg-counts" aria-label="المهام المفتوحة">
         {choice("mine", "مهامي")}{choice("all", layer ? "كل مهام الطبقة" : "كل مهام الصف")}{orphans > 0 && choice("nobody", "بلا مسؤول الآن")}
       </ul>
@@ -115,9 +117,9 @@ export default function BagrutTasks({ token, scopeRef, homerooms, archived, filt
                     <span className="eb-muted"><bdi>{r.className}</bdi></span>
                     {r.task.priority === "high" && <strong>أولوية عالية</strong>}
                   </p>
-                  <p>{label} · {r.task.followUp && <><bdi dir="ltr">{r.task.followUp}</bdi> </>}<span className={late ? "eb-bg-urgent" : undefined}>{taskDayText(r.task, today)}</span>{answer && <> · المسؤول: <bdi>{responsibleText(r.task, me, staffOf(staff, r.classId))}</bdi></>}</p>
+                  <p>{label} · {r.task.followUp && <><bdi dir="ltr">{r.task.followUp}</bdi> </>}<span className={late ? "eb-bg-urgent" : undefined}>{taskDayText(r.task, today)}</span>{answer && <> · المسؤول: <bdi>{responsibleName(responsibleOf(r.task), me, staffOf(staff, r.classIds), scopeRef.scope)}</bdi></>}</p>
                   {!archived && (editing === key
-                    ? <EditTask task={r.task} staff={layer && answer ? staffOf(staff, r.classId) : null} me={me} busy={busy} onCancel={() => setEditing("")} onSave={op => void send(r, op, "حُفظ تعديل المهمة.")} />
+                    ? <EditTask task={r.task} staff={layer && answer ? staffOf(staff, r.classIds) : null} me={me} busy={busy} onCancel={() => setEditing("")} onSave={op => void send(r, op, "حُفظ تعديل المهمة.")} />
                     : <p className="eb-bg-task-actions">
                         <CloseTask name={label + " — " + r.displayName} busy={busy} onClose={outcome => void send(r, { kind: "intervention.close", interventionId: r.task.interventionId, outcome }, "أُنجزت المهمة: " + OUTCOME_LABEL[outcome] + ".")} />
                         {answer && canEditTask(r.task, scopeRef.scope, me) && <button type="button" className="eb-bg-link" disabled={busy} onClick={() => setEditing(key)} aria-label={"تعديل: " + label + " — " + r.displayName}>تعديل</button>}
@@ -129,7 +131,8 @@ export default function BagrutTasks({ token, scopeRef, homerooms, archived, filt
         </section>
       ))}
       {ended.total > 0 && <p>أُنجز في آخر {OUTCOME_DAYS} يومًا: <strong>{ended.total}</strong> — {[...TASK_OUTCOMES.filter(o => ended.by[o] > 0).map(o => OUTCOME_LABEL[o] + ": " + ended.by[o]), ...(ended.unsaid ? ["بلا نتيجة مسجَّلة: " + ended.unsaid] : [])].join("، ")}.</p>}
-      <ExamCalendar token={token} scopeRef={scopeRef} today={today} />
+      <ExamCalendar token={token} scopeRef={scopeRef} today={today} run={run} />
+      {prompt}
     </div>
   );
 }

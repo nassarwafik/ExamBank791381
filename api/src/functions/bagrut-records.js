@@ -127,10 +127,10 @@ async function handler(request, deps = {}, obs = null) {
     // BGR52 (§64): the layer's coordinator gives a task to whoever may hold one of THIS student; a homeroom teacher only to herself.
     const layer = scope.via === "layer";
     let staff = null;
-    const assignable = async (ops, classId) => {
+    const assignable = async (ops, classIds) => {
       if (!layer || !ops.some(op => op.kind.startsWith("intervention.") && op.assignee && op.assignee !== scope.account)) return [];
       staff = staff || await readTaskStaff(container, scope.cohort, scope.classIds, { nowMs, deps });
-      return assignableIn(staff, classId);
+      return assignableIn(staff, classIds);
     };
     for (const item of students) {
       const studentId = String((item && item.studentId) || "");
@@ -140,7 +140,7 @@ async function handler(request, deps = {}, obs = null) {
         if (keys && !subjectOpsAllowed(ops, keys)) throw new RecordError(403, "BAGRUT_NOT_YOUR_SUBJECT");
         const found = await readScopeStudent(container, scope, studentId, deps);
         if (!found) { results.push({ studentId, ok: false, code: "BAGRUT_NOT_FOUND" }); continue; }
-        const r = await saveStudent(container, ops, { ...ctx(studentId), expectedRev: item.expectedRev, manageTasks: layer, assignable: await assignable(ops, found.classId) });
+        const r = await saveStudent(container, ops, { ...ctx(studentId), expectedRev: item.expectedRev, manageTasks: layer, assignable: await assignable(ops, found.classIds) });
         results.push(r.ok ? { studentId, ok: true, rev: r.rev, changed: r.changed } : { studentId, ok: false, code: r.code, rev: r.rev });
       } catch (e) {
         if (!(e instanceof RecordError) || e.status >= 500) throw e;
