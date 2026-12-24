@@ -412,3 +412,45 @@ describe("SK2 PIN nothing changes for the operation, whatever the mode or a fail
     expect(ctx.mem.names(OBSERVATION_PREFIX)).toEqual([]);
   });
 });
+
+// RF1 (review finding F1): the owner list's read path. The write path never stores these documents (it writes only opaque ids and a
+// positive count), so these pin a defence on a corrupt or very long store — behaviour that was already correct, hence PIN, not fail-first.
+describe("SK2 PIN the owner's list read path: newest first, bounded, corrupt documents left out, ids sanitised", () => {
+  const T0 = Date.parse("2026-01-01T00:00:00.000Z");
+  const at = minutes => new Date(T0 + minutes * 60e3).toISOString();
+  const agg = (i, over = {}) => ({ schemaVersion: 1, operation: "shared-enrollment", outcome: "would-refuse", fromTeacher: SARA, toTeacher: OMAR, fromSchool: SCHOOL_A, toSchool: SCHOOL_B, count: 1, firstAt: at(i), lastAt: at(i), lastClassId: "c" + i, ...over });
+  /** 501 valid aggregates in a shuffled order, a valid one carrying a legacy owner name (the newest), and corrupt ones newer still. */
+  function plant(ctx) {
+    const order = Array.from({ length: 501 }, (_, i) => i).sort((a, b) => ((a * 7919) % 501) - ((b * 7919) % 501));
+    for (const i of order) ctx.mem.setJson(OBSERVATION_PREFIX + "v" + i + ".json", agg(i));
+    ctx.mem.setJson(OBSERVATION_PREFIX + "legacy.json", agg(900, { fromTeacher: "t.sara", toTeacher: "Omar Teacher", lastClassId: "cLegacy" }));
+    ctx.mem.setJson(OBSERVATION_PREFIX + "zero.json", agg(1000, { count: 0, lastClassId: "cZero" }));
+    ctx.mem.setJson(OBSERVATION_PREFIX + "negative.json", agg(1001, { count: -3, lastClassId: "cNegative" }));
+    ctx.mem.setJson(OBSERVATION_PREFIX + "nan.json", agg(1002, { count: "many", lastClassId: "cNaN" }));
+    ctx.mem.setJson(OBSERVATION_PREFIX + "schema.json", agg(1003, { schemaVersion: 2, lastClassId: "cSchema" }));
+    ctx.mem.setJson(OBSERVATION_PREFIX + "operation.json", agg(1004, { operation: "volunteer-add-class", lastClassId: "cOperation" }));
+  }
+  const check = rows => {
+    expect(rows.length).toBe(iso.MAX_LISTED);                                           // 502 valid documents, 500 listed
+    expect(iso.MAX_LISTED).toBe(500);
+    for (let i = 1; i < rows.length; i++) expect(rows[i - 1].lastAt >= rows[i].lastAt).toBe(true);   // newest first
+    expect(rows[0].lastClassId).toBe("cLegacy");                                         // the newest valid one
+    expect([rows[0].fromTeacher, rows[0].toTeacher]).toEqual(["unknown", "unknown"]);   // a stored legacy name is never returned
+    expect(rows[1].lastClassId).toBe("c500");
+    expect(rows.at(-1).lastClassId).toBe("c2");                                          // c0 and c1, the oldest, fall past the bound
+    expect(rows.filter(r => !(r.count > 0))).toEqual([]);
+    for (const corrupt of ["cZero", "cNegative", "cNaN", "cSchema", "cOperation", "c0", "c1"]) expect(rows.some(r => r.lastClassId === corrupt)).toBe(false);
+    expect(rows.every(r => r.fromTeacher === SARA || r.fromTeacher === "unknown")).toBe(true);
+  };
+  it("PIN the library: 500 rows, newest first, no zero / negative / malformed count, no non-opaque teacher id", async () => {
+    const ctx = setup(); plant(ctx);
+    check(await iso.listSchoolIsolationObservations(ctx.mem.container));
+  });
+  it("PIN the owner's GET answers the same rows (and joins no name to a sanitised id)", async () => {
+    const ctx = setup(); plant(ctx);
+    const r = await isolationGet(ctx);
+    expect(r.status).toBe(200);
+    check(r.jsonBody.observations);
+    expect([r.jsonBody.observations[0].fromTeacherName, r.jsonBody.observations[1].fromTeacherName]).toEqual(["", "معلم t.sara"]);
+  });
+});
