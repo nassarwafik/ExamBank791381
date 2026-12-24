@@ -168,7 +168,9 @@ Real Chromium, one browser context as one shared device (the teacher first, then
 `eb.csharpEditor.draft.v1:<courseId>`, `eb.sqlEditor.draft.v1`, `eb.xmlEditor.draft.v1`, `eb.webEditor.draft.v1`, the regex and runtime
 editors' drafts and the trace tables (`labTraceTables`). The next student on the device sees the previous student's code in those
 editors. No path from them to a project form or a graded answer was found, so the severity is **low to medium** (privacy and practice
-integrity); binding them the same way would be a further phase for the owner to decide.
+integrity); binding them the same way would be a further phase for the owner to decide. **Resolved by B7**
+(`docs/enterprise-student-code-editor-drafts-b7.md`, owner decision 2026-12-24): in a student's book each of these editors, «أمثلتي» and
+the trace-table columns use the student's own draft; the teacher's book and the offline lab page keep the device-wide ones.
 
 ## 8. Files
 
@@ -194,7 +196,7 @@ integrity); binding them the same way would be a further phase for the owner to 
 - **Pre-B6 drafts** are not shown to their student again (§3, B6-Q1).
 - **Retention** as B4/B5: until the student's own sign-out; a student who only closes the tab leaves their drafts, bound and never shown
   to another student.
-- **The other CE5 book drafts** stay per device (§7, finding).
+- **The other CE5 book drafts** stay per device (§7, finding). **Resolved by B7** (`docs/enterprise-student-code-editor-drafts-b7.md`).
 
 ## 10. Review Fix 1 (independent review of `afd1c0ba`: CLEAN, three recommendations)
 
