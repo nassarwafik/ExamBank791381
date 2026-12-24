@@ -71,9 +71,17 @@ describe("BGR29 what if — on the device only", () => {
     expect(within(fold).queryByRole("button", { name: "سيناريو جديد للمقارنة" })).toBeNull();     // nothing to compare yet
     assume(fold, "history.ext1", "85");
     press(fold, "سيناريو جديد للمقارنة");
+    expect(document.activeElement?.textContent).toBe("سيناريو ب");
+    expect(within(fold).getByRole("list", { name: "الافتراضات" }).textContent).toContain("85");
     assume(fold, "history.ext1", "60");                                                              // scenario ب starts as a copy of أ
     const plan = within(fold).getByRole("group", { name: "خطة السيناريو" });
+    const papers = () => [...(within(fold).getByLabelText("الاستمارة") as HTMLSelectElement).options].map(o => o.value);
+    expect(papers()).toContain("math.35183");                                                        // no subject is chosen for the student: every one
+    fireEvent.change(within(plan).getByLabelText(/מתמטיקה/), { target: { value: "math3" } });
     fireEvent.change(within(plan).getByLabelText(/מתמטיקה/), { target: { value: "math5" } });
+    expect(within(fold).queryByRole("rowheader", { name: /מתמטיקה 3/ })).toBeNull();               // one level of a subject
+    expect(papers()).toEqual(expect.arrayContaining(["math.35581"]));
+    expect(papers()).not.toContain("math.35183");
     expect(line(fold, /מתמטיקה 5/)[1]).toBe("ليست في الخطة");
     expect(line(fold, /מתמטיקה 5/)[2]).toBe("لم يكتمل");
     press(fold, "سيناريو أ");
@@ -81,7 +89,11 @@ describe("BGR29 what if — on the device only", () => {
     press(fold, "سيناريو جديد للمقارنة");
     expect(within(fold).getAllByRole("columnheader").map(x => x.textContent)).toEqual(["البند", "الآن", "سيناريو أ", "سيناريو ب", "سيناريو ج"]);
     expect(within(fold).queryByRole("button", { name: "سيناريو جديد للمقارنة" })).toBeNull();
-    press(fold, "حذف سيناريو ج"); press(fold, "حذف سيناريو ب");
+    press(fold, "حذف سيناريو ج");
+    expect(document.activeElement?.textContent).toBe("سيناريو ب");
+    expect(within(fold).getByRole("list", { name: "الافتراضات" }).textContent).toContain("60");
+    press(fold, "حذف سيناريو ب");
+    expect(document.activeElement?.tagName).toBe("SUMMARY");
     expect(within(fold).queryByRole("region", { name: "مقارنة السيناريوهات" })).toBeNull();
     expect(within(fold).getByRole("list", { name: "الافتراضات" }).textContent).toContain("85");
     expect([calls.length, fx.snapshot(p.mem)]).toEqual([sent, before]);
@@ -99,8 +111,24 @@ describe("BGR29 what if — on the device only", () => {
     press(route, /^جرّب هذه العلامات/);
     expect(within(fold).getByRole("list", { name: "الافتراضات" }).children).toHaveLength(3);
     expect(within(fold).getByRole("status", { name: "نتيجة الافتراض" }).textContent).toMatch(/היסטוריה: بلا علامة نهائية ← 55/);
+    expect(within(fold).getByRole("region", { name: "أقصر طريق إلى الشهادة" }).textContent).toContain("ما ينقصه الآن ليس امتحانًا");   // it follows the scenario
+    fireEvent.click(within(fold).getByRole("checkbox", { name: "אזרחות" }));
+    expect(within(fold).getByRole("region", { name: "أقصر طريق إلى الشهادة" }).textContent).toContain("وليس توصية");
+    fireEvent.click(within(fold).getByRole("checkbox", { name: "היסטוריה" }));
+    expect(within(fold).getByText(/فلا أثر لها/).textContent).toContain("היסטוריה");
     press(fold, "العودة إلى خطة الطالب");
     expect(within(fold).queryByRole("button", { name: "العودة إلى خطة الطالب" })).toBeNull();
+  });
+
+  it("BGR51: the route's grades past the bound of assumptions are not dropped in silence", async () => {
+    const fold = await openFold();
+    const keys = ["history.ext1", "history.ext2", "history.alt", "civics.ext1", "civics.ext2", "civics.ext", "civics.alt", "heritage.alt", "hebrew.alt", "arabic.alt", "english.b", "english.d"];
+    for (const key of keys) assume(fold, key, "60");
+    fireEvent.click(within(fold).getByRole("checkbox", { name: "ביולוגיה" }));
+    press(fold, "أقصر طريق إلى الشهادة");
+    press(fold, /^جرّب هذه العلامات/);
+    expect(within(fold).getByRole("alert").textContent).toContain("أكثر من الحدّ (12)");
+    expect(within(fold).getByRole("list", { name: "الافتراضات" }).children).toHaveLength(12);
   });
 
   it("BGR51: the sheet is printed with the student's name; a browser that cannot print is said so", async () => {

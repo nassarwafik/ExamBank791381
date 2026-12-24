@@ -64,6 +64,40 @@ describe("BGR51 the shortest route", () => {
     expect(short(shortestRoute(c, plan(extra), without(all(extra), "cs.ext", "cs.project"))).map(x => x[0])).toEqual(["cs.project"]);
   });
 
+  it("a 4-unit subject is not a 5-unit one", () => {
+    const c = with_({ eligibility: { ...SEED_RULE_SET.eligibility, minUnits: 21, minFiveUnitSubjects: 2 } }), own = [...FULL, "math4", "cs.project"];
+    expect(short(shortestRoute(c, plan(own), without(all(own), "math.35482", "cs.project"))).map(x => x[0])).toEqual(["cs.project"]);
+  });
+
+  it("three retakes in one subject are searched; past four, the papers that add most, and it is not called the shortest", () => {
+    const three = shortestRoute(C, plan(), { ...all(FULL), "history.ext1": [graded(0)], "history.ext2": [graded(0)], "history.alt": [graded(0)] });
+    expect([three.exams.length, three.shortest]).toEqual([2, true]);
+    const parts = (n: number) => with_({
+      questionnaires: [...SEED_RULE_SET.questionnaires, ...Array.from({ length: 10 }, (_, i) => ({ key: "big." + i, labels: { he: "x" }, codes: [], kind: "external" as const, magen: null }))],
+      subjects: SEED_RULE_SET.subjects.map(s => (s.subjectId === "history" ? { ...s, components: Array.from({ length: n }, (_, i) => ({ weightPermille: 1000 / n, questionnaire: "big." + i })) } : s))
+    });
+    const zero = Object.fromEntries(Array.from({ length: 10 }, (_, i) => ["big." + i, [graded(0)]]));
+    const five = shortestRoute(parts(5), plan(), { ...all(FULL), ...zero });
+    expect([five.exams.length, five.shortest]).toEqual([3, true]);
+    const ten = shortestRoute(parts(10), plan(), { ...all(FULL), ...zero });
+    expect([ten.kind, ten.exams.length, ten.exams[0].grade, ten.shortest]).toEqual(["exams", 6, 91, false]);   // 6 × 91 = 546 → 54.6 → 55
+  });
+
+  it("two subjects that could retake the same paper: the route holds, and is not called the shortest", () => {
+    const c = with_({ eligibility: { ...SEED_RULE_SET.eligibility, minUnits: 26 } }), own = [...FULL.filter(s => s !== "ict"), "cs5", "cs"];
+    const g = { ...all(own), "cs.ext": [graded(50)], "cs.alt": [graded(40)], "cs.ext5": [graded(40)] };
+    const r = shortestRoute(c, plan(own), g);
+    expect([r.kind, r.shortest]).toEqual(["exams", false]);
+    expect(certificateStatus(c, plan(own), sit(c, g, r)).status).toBe("eligible");
+  });
+
+  it("a requirement that waits for a decision asks for no exam of another subject", () => {
+    const own = [...FULL, "physics"];
+    const g = { ...without(all(own), "ict.ext"), "ict.ext": [{ attemptId: "x", status: "exempt" as const }], "physics.mechanics": [graded(0)], "physics.electricity": [graded(0)] };
+    const r = shortestRoute(with_({ eligibility: { ...SEED_RULE_SET.eligibility, minUnits: 18, minFiveUnitSubjects: 0 } }), plan(own), g);
+    expect([r.kind, r.exams, r.remaining.map(x => x.kind)]).toEqual(["stuck", [], ["subjectNeedsDecision"]]);
+  });
+
   it("an exam that completes two subjects is one exam", () => {
     const c = with_({ eligibility: { ...SEED_RULE_SET.eligibility, minUnits: 29 } });
     const two = [...FULL.filter(s => s !== "ict"), "cs5", "cs", "ict.project", "health.project"];  // 18 passed; cs.ext completes cs5 and cs: 26

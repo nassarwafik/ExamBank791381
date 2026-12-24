@@ -1,8 +1,8 @@
-import { useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import type { CompiledRules } from "../bagrut/engine";
 import { printReport } from "../reports/printReport";
 import type { BagrutRecord } from "./bagrutApi";
-import { EMPTY_SCENARIO, MAX_SCENARIOS, compareScenarios, isEmpty, paperName, planChangeTexts, routeExamText, routeOf, routeTitle, scenarioName, scenarioPlan, scenariosPrint, withRoute, type Plan, type Scenario } from "./bagrutScenarios";
+import { EMPTY_SCENARIO, MAX_SCENARIOS, ROUTE_NOTE, compareScenarios, isEmpty, paperName, planChangeTexts, routeExamText, routeOf, routeTitle, scenarioName, scenarioPlan, scenariosPrint, upToDate, withRoute, type Plan, type Scenario } from "./bagrutScenarios";
 import { CERTIFICATE_LABEL, labelOf, reasonText, subjectName } from "./bagrutText";
 import { levelFamilies, levelText, parseCell } from "./bagrutView";
 import { MAX_ASSUMPTIONS, whatIf, whatIfChoices, type Assumption } from "./bagrutWhatIf";
@@ -52,7 +52,8 @@ function PlanTrial({ compiled, own, scenario, onChange }: { compiled: CompiledRu
 const finalText = (v: number | null) => (v === null ? "بلا علامة نهائية" : String(v));
 
 export default function BagrutWhatIf({ compiled, record, studentName }: Props) {
-  const [scenarios, setScenarios] = useState<Scenario[]>([EMPTY_SCENARIO]);
+  const [kept, setScenarios] = useState<Scenario[]>([EMPTY_SCENARIO]);
+  const scenarios = useMemo(() => upToDate(compiled, record, kept), [compiled, record, kept]);   // the card may have been read again
   const [current, setCurrent] = useState(0);
   const [failed, setFailed] = useState("");   // of the buttons below the form
   const [routeOpen, setRouteOpen] = useState(false);
@@ -71,6 +72,13 @@ export default function BagrutWhatIf({ compiled, record, studentName }: Props) {
   const route = useMemo(() => (open && routeOpen ? routeOf(compiled, record, scenario) : null), [compiled, record, scenario, open, routeOpen]);
   const table = useMemo(() => (open && scenarios.length > 1 ? compareScenarios(compiled, record, scenarios) : null), [compiled, record, scenarios, open]);
   const outside = assumptions.filter(a => !choices.some(c => c.questionnaire === a.questionnaire));
+  // The button that was pressed may be gone after it («حذف», the third «جديد»): the focus goes to the scenario on the screen.
+  const bar = useRef<HTMLDivElement | null>(null), move = useRef(false), fold = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    if (!move.current) return;
+    move.current = false;
+    (bar.current?.querySelector<HTMLElement>("[aria-pressed=true]") ?? fold.current)?.focus();
+  }, [current, kept]);
   const pick = (i: number) => { setCurrent(i); setProblem(""); setFailed(""); };
 
   const add = (e: FormEvent) => {
@@ -84,8 +92,8 @@ export default function BagrutWhatIf({ compiled, record, studentName }: Props) {
     setExam(""); setMagen(""); setProblem("");
   };
   // A new scenario starts as a copy of the one on the screen: usually one thing differs.
-  const addScenario = () => { if (scenarios.length < MAX_SCENARIOS) { setScenarios([...scenarios, scenario]); pick(scenarios.length); } };
-  const dropScenario = () => { setScenarios(scenarios.filter((_, i) => i !== current)); pick(Math.max(0, current - 1)); };
+  const addScenario = () => { if (scenarios.length < MAX_SCENARIOS) { move.current = true; setScenarios([...scenarios, scenario]); pick(scenarios.length); } };
+  const dropScenario = () => { move.current = true; setScenarios(scenarios.filter((_, i) => i !== current)); pick(Math.max(0, current - 1)); };
   const tryRoute = () => {
     const next = route && withRoute(scenario, route);
     setFailed("");
@@ -95,9 +103,9 @@ export default function BagrutWhatIf({ compiled, record, studentName }: Props) {
 
   return (
     <details className="eb-bg-section eb-bg-fold eb-bg-whatif" open={open} onToggle={e => setOpen(e.currentTarget.open)}>
-      <summary><h3 id="eb-bg-card-whatif">ماذا لو؟</h3><span className="eb-bg-fold-hint">جرّب علامات وخططًا وقارن بينها، واعرف أقصر طريق إلى الشهادة. حساب افتراضي على هذا الجهاز: لا يُحفظ شيء ولا يُرسل.</span></summary>
+      <summary ref={fold}><h3 id="eb-bg-card-whatif">ماذا لو؟</h3><span className="eb-bg-fold-hint">جرّب علامات وخططًا وقارن بينها، واعرف أقصر طريق إلى الشهادة. حساب افتراضي على هذا الجهاز: لا يُحفظ شيء ولا يُرسل.</span></summary>
       {open && scenarios.length > 1 && (
-        <div className="eb-bg-scenarios" role="group" aria-label="السيناريوهات">
+        <div ref={bar} className="eb-bg-scenarios" role="group" aria-label="السيناريوهات">
           {scenarios.map((_, i) => <button key={i} type="button" className={"eb-button is-small" + (i === current ? " is-primary" : "")} aria-pressed={i === current} onClick={() => pick(i)}>{scenarioName(i)}</button>)}
           <button type="button" className="eb-bg-link" onClick={dropScenario}>حذف {scenarioName(current)}</button>
         </div>
@@ -121,13 +129,13 @@ export default function BagrutWhatIf({ compiled, record, studentName }: Props) {
           <ul className="eb-bg-whatif-list" aria-label="الافتراضات">
             {assumptions.map(a => (
               <li key={a.questionnaire}>
-                <span>{paperName(compiled, a.questionnaire)}: <bdi>{a.exam}</bdi>{a.magen !== undefined && a.magen !== null ? <> (מגן <bdi>{a.magen}</bdi>)</> : null}</span>
+                <span><bdi>{paperName(compiled, a.questionnaire)}</bdi>: <bdi>{a.exam}</bdi>{a.magen !== undefined && a.magen !== null ? <> (מגן <bdi>{a.magen}</bdi>)</> : null}</span>
                 <button type="button" className="eb-bg-link" onClick={() => setAssumptions(assumptions.filter(x => x.questionnaire !== a.questionnaire))} aria-label={"إزالة افتراض «" + paperName(compiled, a.questionnaire) + "»"}>إزالة</button>
               </li>
             ))}
           </ul>
           <button type="button" className="eb-button is-small" onClick={() => setAssumptions([])}>مسح الافتراضات</button>
-          {outside.length > 0 && <p className="eb-bg-warning">ليست في مواد هذا السيناريو، فلا أثر لها: {outside.map(a => paperName(compiled, a.questionnaire)).join("، ")}.</p>}
+          {outside.length > 0 && <p className="eb-bg-warning">ليست في مواد هذا السيناريو، فلا أثر لها: {outside.map((a, i) => <span key={a.questionnaire}>{i > 0 && "، "}<bdi>{paperName(compiled, a.questionnaire)}</bdi></span>)}.</p>}
         </>
       )}
       {open && <PlanTrial key={current} compiled={compiled} own={record.plan} scenario={scenario} onChange={plan => setScenario({ ...scenario, plan })} />}
@@ -135,9 +143,10 @@ export default function BagrutWhatIf({ compiled, record, studentName }: Props) {
         <div className="eb-bg-whatif-result" role="status" aria-live="polite" aria-label="نتيجة الافتراض">
           <p>حالة الشهادة الآن: <strong>{CERTIFICATE_LABEL[result.before.status]}</strong> ← مع الافتراضات: <strong>{CERTIFICATE_LABEL[result.after.status]}</strong></p>
           <p>الوحدات: <bdi>{result.before.units.earned}</bdi> ← <strong><bdi>{result.after.units.earned}</bdi></strong> من <bdi>{result.after.units.min}</bdi> · مواد 5 وحدات: <bdi>{result.before.fiveUnitSubjects.earned}</bdi> ← <strong><bdi>{result.after.fiveUnitSubjects.earned}</bdi></strong></p>
+          {scenario.plan && <p>الخطة: {planChangeTexts(compiled, record.plan, scenario).join(" · ")}</p>}
           {result.changed.length > 0
             ? <ul aria-label="المواد التي تتغيّر">{result.changed.map(s => <li key={s.subjectId}>{subjectName(compiled, s.subjectId)}: {finalText(s.before)} ← <strong>{finalText(s.after)}</strong></li>)}</ul>
-            : <p>لا تتغيّر علامة نهائية لأي مادة بهذه الافتراضات.</p>}
+            : <p>لا تتغيّر العلامة النهائية لأي مادة في الخطة بهذه الافتراضات.</p>}
           {result.refused.length > 0 && <p className="eb-bg-warning">لم يُحسب افتراض لا يمكن قراءته: {result.refused.map(k => paperName(compiled, k)).join("، ")}.</p>}
         </div>
       )}
@@ -149,7 +158,7 @@ export default function BagrutWhatIf({ compiled, record, studentName }: Props) {
         </div>
       )}
       {open && failed && <p className="eb-bg-error" role="alert">{failed}</p>}
-      {route && (
+      <div aria-live="polite">{route && (
         <section className="eb-bg-whatif-result" aria-label="أقصر طريق إلى الشهادة">
           <p><strong>{routeTitle(route)}</strong></p>
           {route.exams.length > 0 && (
@@ -161,12 +170,12 @@ export default function BagrutWhatIf({ compiled, record, studentName }: Props) {
           {route.remaining.length > 0 && <ul aria-label="ما لا يحلّه امتحان">{route.remaining.map((r, i) => <li key={i}>{reasonText(compiled, r, (scenario.plan ?? record.plan).trackId)}</li>)}</ul>}
           {route.exams.length > 0 && (
             <>
-              <p className="eb-bg-hint">حساب بقواعد الطبقة وليس توصية: لا يعرف أي استمارة تسمح المدرسة بإعادتها، ولا مواعيد الامتحانات.</p>
+              <p className="eb-bg-hint">{ROUTE_NOTE}</p>
               <button type="button" className="eb-button is-small" onClick={tryRoute}>جرّب هذه العلامات في {scenarios.length > 1 ? scenarioName(current) : "السيناريو"}</button>
             </>
           )}
         </section>
-      )}
+      )}</div>
       {table && (
         <div className="eb-bg-scroll" role="region" aria-label="مقارنة السيناريوهات" tabIndex={0}>
           <table className="eb-bg-table is-compare">
