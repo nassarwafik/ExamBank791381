@@ -28,13 +28,17 @@ The bundled Exam Library (`api/src/data/exam-library/`) is part of the deploymen
 - A student carries a copy of its home class's `ownerId` at creation (`api/src/functions/manage-students.js:456-458`). An
   assignment has **no** `ownerId`; its owner is its class's owner (`manage-assignments.js:85`, `:179`).
 - **A school is presentation only** (name and logo): «it grants nothing, it is never an authority»
-  (`api/src/lib/schools.js:9-18`). A teacher account carries `schoolId` (`api/src/lib/identity/teacher-accounts.js:220`);
-  classes, students, assignments and submissions carry **no** school key. `organizationId` is a reserved constant `"default"`
+  (`api/src/lib/schools.js:9-18`). A teacher account carries `schoolId` (`api/src/lib/identity/teacher-accounts.js:220`).
+  Since SK1 (H8-1, `docs/enterprise-school-key-stamp-sk1.md`) a class created from then on carries `schoolId` (its owning
+  teacher's school, stamped once at creation) and a student created from then on carries its class's `schoolId`
+  (`api/src/lib/school-stamp.js`). That stamp is a **record, not an authority**: nothing reads it to decide access, and classes
+  and students created before SK1, assignments and submissions carry **no** school key. `organizationId` is a reserved constant `"default"`
   (`api/src/functions/owner-teachers.js:186`).
 - Unowned (pre-tenancy) documents follow `LEGACY_DATA_OWNER` or stay shared, and are assigned only by the owner's ledgered
   decision (`api/src/lib/migrations/legacy-ownership.js`).
 
-Consequence: separating two schools' data today means separating their teachers. A school-level isolation key does not exist.
+Consequence: separating two schools' data today means separating their teachers. A school-level isolation key is stamped on new
+classes and students (SK1) but is not enforced anywhere yet (H8-3 observe and H8-5 enforce are later phases).
 
 ## 3. Logical ERD
 
@@ -52,6 +56,7 @@ they are first-class in the domain; their storage is the parent document. Option
 ```mermaid
 erDiagram
   SCHOOL |o--o{ TEACHER_ACCOUNT : "schoolId (display only, optional)"
+  SCHOOL |o--o{ CLASS : "schoolId (stamped at creation since SK1, optional, not an authority)"
   TEACHER_ACCOUNT ||--o| ACCESS_REVISION : "accessRevisionId (current, optional)"
   ACCESS_REVISION |o--o| ACCESS_REVISION : "parentRevisionId"
   TEACHER_ACCOUNT ||--o| TEACHER_PROFILE : "sub"
@@ -92,6 +97,7 @@ erDiagram
 | Relationship | Code |
 |---|---|
 | school → teacher account | `api/src/lib/schools.js:9-18`, `api/src/lib/identity/teacher-accounts.js:220` |
+| school → new class, class → new student (SK1 stamp) | `api/src/lib/school-stamp.js`, `api/src/functions/manage-classrooms.js` (`buildNewClassroomDocument`), `api/src/functions/manage-students.js` (`createStudentRecord`) |
 | teacher account → current access revision; revision → parent | `api/src/lib/access/revisions.js:11-17`, `api/src/lib/access/resolver.js:33` |
 | teacher → class (`ownerId`) | `api/src/functions/manage-classrooms.js:158-162`, `api/src/lib/teacher-tenancy.js:7-11` |
 | class → student (home), owner copied | `api/src/functions/manage-students.js:456-458` |

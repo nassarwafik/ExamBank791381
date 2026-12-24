@@ -24,6 +24,9 @@ const { photoMeta, photoRecord } = require("./profile-photo-store");
 //                                       ownerId, else LEGACY_DATA_OWNER); unowned (pre-tenancy) data belongs to the imported
 //                                       shared-password workspace (t_legacy), so its school is shown when that account exists.
 // A read problem never blocks anything: the identity is simply not shown (and logged by the caller).
+//
+// Tadris+ SK1 (H8-1) — a NEW class and a NEW student also record a school (`schoolId`, lib/school-stamp.js), stamped once at creation
+// from this file's readers. That record is still not an authority: no access decision reads it in SK1.
 
 const SCHOOL_PREFIX = "platform/schools/";
 const LOGO_PREFIX = "platform/school-logos/";
