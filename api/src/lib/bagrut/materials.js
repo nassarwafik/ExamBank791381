@@ -124,12 +124,12 @@ async function sendMaterial(container, { cohortId, studentId, ask, card, offers,
   const open = openOf(ask, offers);
   if (!open.length || (ask.moduleIds.length && open.length !== ask.moduleIds.length)) throw new MaterialError(409, "BAGRUT_MATERIAL_CLOSED");
   const before = doc.sent.find(s => s.questionnaire === ask.questionnaire && s.courseId === ask.courseId);
-  if (before && before.note === ask.note && before.moduleIds.join() === ask.moduleIds.join()) throw new MaterialError(409, "BAGRUT_MATERIAL_SENT");
+  if (before && before.note === ask.note && before.moduleIds.join() === ask.moduleIds.join()) return { doc, sendId: before.sendId, replaced: null, repeated: true };   // nothing is written
   const iso = new Date(nowMs).toISOString(), sendId = "bm_" + crypto.randomBytes(8).toString("hex");
   const event = { actor, action: "bagrut.material.sent", targetType: "bagrut-student", targetId: studentId,
     details: { cohortId, sendId, questionnaire: ask.questionnaire, courseId: ask.courseId, modules: ask.moduleIds.length, ...(before ? { replaces: before.sendId } : {}) } };
   const next = await write(container, doc, etag, [...doc.sent.filter(s => s !== before), { sendId, ...ask, sentAt: iso, sentBy: actor, sentByName: String(actorName || "") }], event, { iso, deps });
-  return { doc: next, sendId, replaced: before ? before.sendId : null };
+  return { doc: next, sendId, replaced: before ? before.sendId : null, repeated: false };
 }
 
 /** The teacher takes one back: it leaves the student's card at once (the route withdraws its notification). */
@@ -143,6 +143,14 @@ async function withdrawMaterial(container, { cohortId, studentId, sendId, actor,
 
 /** The courses the staff's view asks about: those of the papers still needed, and those already sent. */
 const coursesAsked = (card, doc) => [...neededPapers(card).flatMap(p => coursesOf(p.codes)), ...doc.sent.map(s => s.courseId)];
+
+/** Why the student does not see a sent item now, or null when he does. */
+function hiddenReason(sent, needed, offers) {
+  if (!needed.some(p => p.questionnaire === sent.questionnaire)) return "done";
+  if (openOf(sent, offers).length) return null;
+  const offer = offers.get(sent.courseId);
+  return !offer ? "archived" : offer.state === "notEntitled" ? "notEntitled" : "closed";
+}
 
 /** What the STAFF see: what fits each paper the student still needs — with what of it is open — and what was sent and whether he sees it. */
 function staffMaterials(card, doc, offers) {
@@ -158,9 +166,9 @@ function staffMaterials(card, doc, offers) {
     const paper = names.get(s.questionnaire), open = openOf(s, offers);
     return { sendId: s.sendId, questionnaire: s.questionnaire, labels: paper ? paper.labels : { he: s.questionnaire }, courseId: s.courseId, title: courseTitle(s.courseId),
       modules: s.moduleIds.map(id => ({ title: titleOf(s.courseId, id), open: open.includes(id) })), note: s.note, sentAt: s.sentAt, sentByName: String(s.sentByName || ""),
-      hidden: !needed.some(p => p.questionnaire === s.questionnaire) ? "done" : open.length ? null : "closed" };
+      hidden: hiddenReason(s, needed, offers) };
   });
-  return { papers, sent };
+  return { planned: card.subjects.length > 0, papers, sent };
 }
 
 /** What the STUDENT sees, field by field: only for a paper he still needs, only what is open to him now; never who sent it, nor an account. */

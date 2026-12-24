@@ -265,18 +265,20 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
   /** Re-validate a learning-material notification against the CURRENT entitlement before opening the Reader.
    *  Phase 9A: with `pageId` (the Today Hub's continuation) the Reader opens on that page; otherwise as before. */
   async function routeMaterial(courseId: string, moduleId: string, pageId?: string, atModule = false) {
+    // BGR58: asked for far down the page — the refusal is said at its top, so the student is taken there
+    const refuse = (text: string) => { setNotice(text); if (atModule) window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" }); };
     try {
       const r = await fetch("/api/student-learning-materials", { headers });
       const j = await r.json().catch(() => ({})) as { ok?: boolean; materials?: StudentLearningCourse[] };
-      if (!r.ok || !j.ok) { setNotice("تعذر فتح المادة التعليمية حاليًا."); return; }      // incl. 401 → never a logout here
+      if (!r.ok || !j.ok) { refuse("تعذر فتح المادة التعليمية حاليًا."); return; }      // incl. 401 → never a logout here
       const course = (j.materials || []).find(c => c.courseId === courseId && c.modules.some(m => m.moduleId === moduleId));
-      if (!course) { setNotice("لم تعد هذه المادة متاحة."); return; }
+      if (!course) { refuse("لم تعد هذه المادة متاحة."); return; }
       setCourses(j.materials || []);
       setReaderInitialPageId(pageId || undefined);
       setReaderInitialModuleId(atModule ? moduleId : undefined);                       // BGR58: the unit the teacher chose
       setReaderCourse(course);
       window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
-    } catch { setNotice("تعذر فتح المادة التعليمية حاليًا."); }
+    } catch { refuse("تعذر فتح المادة التعليمية حاليًا."); }
   }
   /** Phase 9A — the hero's ONE action hands the chosen continuation to the portal's EXISTING flows (nothing new). */
   function continueToday(item: TodayContinue) {

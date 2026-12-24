@@ -105,6 +105,40 @@ describe("BGR58 — the teacher", () => {
     expect(calls.filter(c => c.path.startsWith("/api/bagrut-materials") && c.method === "GET")).toHaveLength(2);
   });
 
+  it("a unit hidden after it was chosen can be unticked, and the rest is sent; the focus follows the form", async () => {
+    const fold = await unfold(), button = () => within(paper(fold)).getByRole("button", { name: /^أرسل للطالب/ });
+    fireEvent.click(button());
+    const form = within(fold).getByRole("form", { name: /^إرسال/ });
+    expect(document.activeElement).toBe(form);
+    fireEvent.click(within(form).getByRole("button", { name: "إلغاء" }));
+    expect(document.activeElement).toBe(button());
+    fireEvent.click(button());
+    const boxes = () => within(fold).getAllByRole("checkbox") as HTMLInputElement[];
+    fireEvent.click(boxes()[0]); fireEvent.click(boxes()[1]);
+    fireEvent.change(within(fold).getByLabelText("سطر للطالب (اختياري)"), { target: { value: "سطر كتبته" } });
+    publish([M2]);
+    fireEvent.submit(within(fold).getByRole("form", { name: /^إرسال/ }));
+    await within(fold).findByRole("alert");
+    await waitFor(() => expect(paper(fold).textContent).toContain("منشور لصفه: 1 من"));
+    expect([boxes()[0].disabled, boxes()[0].checked]).toEqual([false, true]);
+    fireEvent.click(boxes()[0]);
+    expect(boxes()[0].disabled).toBe(true);
+    fireEvent.submit(within(fold).getByRole("form", { name: /^إرسال/ }));
+    await within(fold).findByText(/^أُرسلت المادة/);
+    expect(stored()).toMatchObject([{ moduleIds: [M2], note: "سطر كتبته" }]);
+  });
+
+  it("a student without a plan: said as such, never as «nothing is missing»; a course the owner archived is said so", async () => {
+    await sendNow();
+    p.mem.setJson("platform/catalog/courses/791381.json", { schemaVersion: 1, courseId: NET, status: "archived" });
+    await within(await unfold()).findByText("لا تظهر للطالب الآن: أرشف مالك المنصة هذه المادة.");
+    cleanup();
+    await save([{ kind: "plan.set", trackId: null, subjects: [], schoolItemsDone: [] }]);
+    const fold = await openCard();
+    fold.open = true; fireEvent(fold, new Event("toggle"));
+    await within(fold).findByText("لا مواد في خطة الطالب بعد. حدّد خطته أولًا لتظهر المواد المقترحة.");
+  });
+
   it("the coordinator's second factor ran out: the code is asked for and the same material is sent; a saved grade has the list read again", async () => {
     history.replaceState(null, "", "/#/bagrut/" + cohortId + "/layer/table/student/s101");
     render(<BagrutPage token={p.token[CARMEL]} />);
@@ -190,9 +224,9 @@ describe("BGR58 — the student", () => {
     p.mem.setJson(name, { ...p.mem.getJson(name), sessions: [] });
     await sendNow();
     render(<Card onOpen={() => {}} />);
-    const list = await within(await exams()).findByRole("list", { name: "مواد من معلّمك لامتحانات بلا موعد" });
+    const list = await within(await exams()).findByRole("list", { name: "مواد من معلّمك لاستمارات أخرى" });
     expect(list.textContent).toMatch(/791381.*شبكات الاتصال/);
-    expect(within(list).getByRole("button", { name: "افتح شبكات الاتصال" })).toBeTruthy();
+    expect(within(list).getByRole("button", { name: "افتح المادة: شبكات الاتصال" })).toBeTruthy();
     cleanup();
     p.mem.setJson("platform/bagrut/data/" + cohortId + "/materials/s101.json", { broken: true });
     render(<Card />);
@@ -220,6 +254,13 @@ describe("BGR58 — the student", () => {
     fireEvent.click(await waitFor(() => { const b = document.querySelector<HTMLButtonElement>('[data-type="bagrut_material"]'); expect(b).toBeTruthy(); return b!; }));
     await waitFor(() => expect(document.activeElement?.id).toBe("eb-sbg-exams"));
     expect(window.location.hash).toBe("#/s/bagrut");
+    // closed after the card was loaded: refused, and the student is taken to where that is said
+    publish([]);
+    const scrolled = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+    fireEvent.click(await screen.findByRole("button", { name: "افتح شبكات الاتصال: الأعداد والموازين" }));
+    await screen.findByText("لم تعد هذه المادة متاحة.");
+    expect(scrolled).toHaveBeenCalled();
+    publish([M1, M2]);
     const before = reads.filter(x => x === "/api/student-learning-materials").length;
     fireEvent.click(await screen.findByRole("button", { name: "افتح شبكات الاتصال: الأعداد والموازين" }));
     expect((await screen.findByTestId("reader")).textContent).toBe(NET + " " + M2);

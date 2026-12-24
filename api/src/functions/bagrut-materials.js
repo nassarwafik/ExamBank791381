@@ -3,7 +3,7 @@ const { withObservability } = require("../lib/observability");
 const { requireTeacherSession } = require("../lib/teacher-session");
 const { requireCapability } = require("../lib/access/require-capability");
 const storage = require("../lib/platform-storage");
-const { resolveBagrutScope, readScopeStudent, NO_STORE } = require("../lib/bagrut/scope");
+const { resolveBagrutScope, readScopeStudent, resolveStudentBagrut, NO_STORE } = require("../lib/bagrut/scope");
 const { activeRules, readSettings } = require("../lib/bagrut/rulesets");
 const { readRecord } = require("../lib/bagrut/records");
 const { studentCardView } = require("../lib/bagrut/student-card");
@@ -14,7 +14,7 @@ const { MaterialError, readMaterials, courseOffers, coursesAsked, readAsk, sendM
 
 // BGR58 — «بجروتي+»: learning materials for what a student misses, for the staff (docs/enterprise-bagrut-bgr-plan.md §69).
 //
-//   GET  /api/bagrut-materials?cohortId=&scope=&classId=&studentId=   → { papers, sent, writable }
+//   GET  /api/bagrut-materials?cohortId=&scope=&classId=&studentId=   → { planned, papers, sent, writable }
 //   POST /api/bagrut-materials/send      { cohortId, scope, classId, studentId, questionnaire, courseId, moduleIds, note } → the same, and `notified`
 //   POST /api/bagrut-materials/withdraw  { cohortId, scope, classId, studentId, sendId } → the same
 //
@@ -29,6 +29,7 @@ const MESSAGES = {
   BAGRUT_MATERIAL_NOT_NEEDED: "لم تعد هذه الاستمارة ناقصة في بطاقة الطالب. حُدّثت القائمة.",
   BAGRUT_MATERIAL_CLOSED: "لم تُرسل: هذه المادة أو بعض فصولها غير منشورة لصف الطالب الآن.",
   BAGRUT_MATERIAL_SENT: "أُرسلت هذه المادة إلى الطالب من قبل كما هي.",
+  BAGRUT_MATERIAL_ELSEWHERE: "لم تُرسل: بطاقة هذا الطالب في «بجروتي+» تتبع طبقة أخرى، فلن تظهر له المادة من هنا.",
   BAGRUT_NOT_FOUND: "غير موجود.",
   BAGRUT_STALE: "تغيّرت مواد الطالب الآن. أعد المحاولة."
 };
@@ -56,7 +57,7 @@ async function handler(request, deps = {}, obs = null) {
 
     const writable = scope.cohort.status === "active";
     const rules = await activeRules(container, cohortId, deps);
-    if (!rules) return reading ? reply(200, { ok: true, papers: [], sent: [], writable: false }) : refuse(409, "BAGRUT_MATERIAL_NOT_NEEDED", MESSAGES.BAGRUT_MATERIAL_NOT_NEEDED);
+    if (!rules) return reading ? reply(200, { ok: true, planned: false, papers: [], sent: [], writable: false }) : refuse(409, "BAGRUT_MATERIAL_NOT_NEEDED", MESSAGES.BAGRUT_MATERIAL_NOT_NEEDED);
     const { record } = await readRecord(container, cohortId, studentId);
     const card = studentCardView({ compiled: rules.compiled, settings: await readSettings(container, cohortId, deps), record, today: schoolToday(nowMs) });
     const classes = await studentClasses(found.student, name => (deps.downloadJsonOrNull || storage.downloadJsonOrNull)(container, name));
@@ -67,12 +68,24 @@ async function handler(request, deps = {}, obs = null) {
     if (action === "send") {
       const ask = readAsk(body);
       if (!ask) return refuse(400, "BAGRUT_MATERIAL_INVALID", MESSAGES.BAGRUT_MATERIAL_INVALID);
+      // The student's own card is of ONE layer (his first homeroom): what another layer sends would never be seen.
+      const place = await resolveStudentBagrut(found.student, { container, deps });
+      if (!place || place.cohort.cohortId !== cohortId) return refuse(409, "BAGRUT_MATERIAL_ELSEWHERE", MESSAGES.BAGRUT_MATERIAL_ELSEWHERE);
+      const through = classes.open.find(c => c.classId === found.classId) || classes.open[0];
       const done = await sendMaterial(container, { cohortId, studentId, ask, card, offers, actor: scope.account, actorName: auth.user.displayName, nowMs, deps });
-      doc = done.doc;
       // The student's notification inside the platform. It is secondary: when it cannot be recorded the material is still in the card, and the teacher is told.
-      const event = await recordEventSafely(container, { scope: "student", studentId, type: "bagrut_material", dedupeKey: noticeKey(done.sendId), data: { classId: found.classId, courseId: ask.courseId, moduleIds: ask.moduleIds } }, deps, obs);
+      // The same again writes nothing, but brings a notification that was never recorded (the first answer was lost).
+      const event = await recordEventSafely(container, { scope: "student", studentId, type: "bagrut_material", dedupeKey: noticeKey(done.sendId), data: { classId: through ? through.classId : found.classId, courseId: ask.courseId, moduleIds: ask.moduleIds } }, deps, obs);
       if (done.replaced) await withdrawEventSafely(container, { studentId, dedupeKey: noticeKey(done.replaced) }, deps, obs);
       notified = Boolean(event && (event.recorded || event.duplicate));
+      // Taken back or replaced by another between the write and the event: whoever did it found no event to withdraw, so it is withdrawn here.
+      const now = await readMaterials(container, cohortId, studentId);
+      if (!now.doc.sent.some(s => s.sendId === done.sendId)) {
+        await withdrawEventSafely(container, { studentId, dedupeKey: noticeKey(done.sendId) }, deps, obs);
+        return refuse(409, "BAGRUT_STALE", MESSAGES.BAGRUT_STALE);
+      }
+      doc = now.doc;
+      if (done.repeated && event && event.duplicate) return refuse(409, "BAGRUT_MATERIAL_SENT", MESSAGES.BAGRUT_MATERIAL_SENT);
     }
     if (action === "withdraw") {
       const sendId = String(body.sendId || "");

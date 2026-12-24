@@ -22,7 +22,7 @@
 // stopping once the visible count is past 99 (typical: a handful) — hidden events never stop the scan early, the hard
 // safety bound is EVENT_SCAN_LIMIT classified docs per stream — + one assignment doc per DISTINCT assignment among the
 // classified candidates (cached per request). The preview (?view=notifications) scans newest first until CENTER_LIMIT
-// visible events per stream, same hard bound. No user/class/assignment scan.
+// visible events per stream, same hard bound. No user/class/assignment scan. BGR58: + the course-access reads of each classified bagrut_material.
 const { resultsReleased } = require("./results-release");
 const { downloadJsonOrNull } = require("./platform-storage");
 const { listStreamIds, combineCounts, UNREAD_DISPLAY_CAP } = require("./message-read-state");

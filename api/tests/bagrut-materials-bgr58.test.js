@@ -4,7 +4,8 @@
 // an in-memory container, synthetic data only.
 import { describe, it, expect, beforeEach } from "vitest";
 import { createRequire } from "node:module";
-import { ALIA, BASIL, CARMEL, DANA, NAMES, T0, platform, req, cohortWithCoordinator, activateSeedRules, snapshot } from "./fixtures/bagrut-platform.js";
+import { ALIA, BASIL, CARMEL, DANA, NAMES, T0, platform, req, cohortWithCoordinator, activateSeedRules, snapshot, own } from "./fixtures/bagrut-platform.js";
+import { recordedManagedToken } from "./fixtures/managed-session.js";
 
 const cjs = createRequire(import.meta.url);
 const { handler: records } = await import("../src/functions/bagrut-records.js");
@@ -15,6 +16,7 @@ const { createStudentToken } = cjs("../src/lib/student-auth.js");
 const { recordName } = cjs("../src/lib/bagrut/records.js");
 const { settingsName } = cjs("../src/lib/bagrut/rulesets.js");
 const { cohortDocName } = cjs("../src/lib/bagrut/cohorts.js");
+const { recordEvent, withdrawEventSafely } = cjs("../src/lib/notification-events.js");
 const { COURSES_BY_CODE, materialsName } = cjs("../src/lib/bagrut/materials.js");
 const { findLearningCourse } = cjs("../src/lib/learning-materials-registry.js");
 const { ACCESS_CONTROL_DOC } = cjs("../src/lib/access/access-mode.js");
@@ -159,16 +161,19 @@ describe("BGR58 sending", () => {
     expect(audit("bagrut.material.withdrawn").map(e => [e.actor, e.details])).toEqual([[CARMEL, { cohortId, sendId, questionnaire: "ict.ext", courseId: NET }]]);
   });
 
-  it("nobody else: another class's teacher, a stranger, a principal, a subject teacher, a student's token; an unknown action", async () => {
-    p.mem.setJson(cohortDocName(cohortId), { ...p.mem.getJson(cohortDocName(cohortId)), principals: [{ accountId: DANA, addedAt: "2026-12-01T00:00:00Z", addedBy: "owner" }] });
+  it("nobody else: another class's teacher, a stranger, a principal, a subject teacher, a coordinator without his factor, a student's token; an unknown action", async () => {
+    p.mem.setJson(cohortDocName(cohortId), { ...p.mem.getJson(cohortDocName(cohortId)), subjectTeachers: [{ accountId: DANA, subjectIds: ["ict"], addedAt: "2026-12-01T00:00:00.000Z", addedBy: CARMEL }], principals: [{ accountId: BASIL, addedAt: "2026-12-01T00:00:00Z", addedBy: "owner" }] });
     const before = snapshot(p.mem);
-    for (const [who, scope] of [[BASIL, CLASS_A], [BASIL, CLASS_B], [DANA, CLASS_A], [DANA, LAYER], [ALIA, LAYER], [DANA, { scope: "principal" }], [ALIA, { scope: "subject" }]]) {
+    for (const [who, scope] of [[BASIL, CLASS_A], [BASIL, CLASS_B], [DANA, CLASS_A], [DANA, LAYER], [ALIA, LAYER], [BASIL, { scope: "principal" }], [DANA, { scope: "subject" }], [ALIA, { scope: "subject" }]]) {
       expect([who, scope, (await list(who, scope)).status, (await send({}, who, scope)).status, (await post("withdraw", { sendId: "x" }, who, scope)).status]).toEqual([who, scope, 404, 404, 404]);
     }
     expect((await staff(req({ token: tokenOf("s101"), query: { cohortId, ...CLASS_A, studentId: "s101" } }), p.deps)).status).toBe(401);
     expect((await post("publish", {})).status).toBe(404);
     expect(snapshot(p.mem)).toBe(before);
     expect((await list(CARMEL, LAYER, "s201")).jsonBody.papers).toHaveLength(2);
+    p.clock.t += 9 * 3600e3; p.token[CARMEL] = recordedManagedToken(p.mem, { accountId: CARMEL, sid: "dc1".padEnd(32, "0"), authVersion: 1 }, { nowMs: p.clock.t }).token;
+    expect([await list(CARMEL, LAYER), await send({}, CARMEL, LAYER), await post("withdraw", { sendId: "x" }, CARMEL, LAYER)].map(said)).toEqual(Array(3).fill([403, "BAGRUT_STEP_UP_REQUIRED"]));
+    expect(stored("s101")).toBe(null);
   });
 
   it("an archived layer is read, and nothing is sent or taken back in it", async () => {
@@ -194,7 +199,7 @@ describe("BGR58 only what is open to the student now", () => {
     publish([{ courseId: NET, visibleModuleIds: [M1] }]);
     expect([(await mine()).length, (await notices()).length]).toEqual([1, 1]);
     p.mem.setJson("platform/catalog/courses/791381.json", { schemaVersion: 1, courseId: NET, status: "archived" });
-    expect([await mine(), await notices()]).toEqual([[], []]);
+    expect([await mine(), await notices(), (await list()).jsonBody.sent[0].hidden]).toEqual([[], [], "archived"]);
   });
 
   it("once the paper is passed the material leaves the card, and the teacher sees why", async () => {
@@ -226,7 +231,7 @@ describe("BGR58 only what is open to the student now", () => {
     p.mem.setJson(teacherAccountName(ALIA), { ...p.mem.getJson(teacherAccountName(ALIA)), accessRevisionId: revision.revisionId });
     p.mem.setJson(ACCESS_CONTROL_DOC, { schemaVersion: 1, mode: "enforce" });
     const r = await list();
-    expect([r.status, paperOf(r, "ict.ext")?.courses[0].state, r.jsonBody.sent[0].hidden]).toEqual([200, "notEntitled", "closed"]);
+    expect([r.status, paperOf(r, "ict.ext")?.courses[0].state, r.jsonBody.sent[0].hidden]).toEqual([200, "notEntitled", "notEntitled"]);
     expect(said(await send({ note: "x" }))).toEqual([409, "BAGRUT_MATERIAL_CLOSED"]);
     expect([await mine(), await notices()]).toEqual([[], []]);
   });
@@ -252,6 +257,46 @@ describe("BGR58 failures", () => {
     expect([stored("s101"), audit("bagrut.material.sent.not-applied").length]).toEqual([other, 1]);
     const lost = await send({}, ALIA, CLASS_A, { ...p.deps, recordNotificationEvent: async () => { throw new Error("down"); } });
     expect([lost.status, lost.jsonBody.notified, (await mine()).length, await notices()]).toEqual([200, false, 1, []]);
+  });
+
+  it("taken back or replaced while the notification was being recorded: it is refused as changed, and no notification stays without its material", async () => {
+    const meanwhile = act => ({ ...p.deps, recordNotificationEvent: async (container, event, deps) => { await act(); return recordEvent(container, event, deps); } });
+    const taken = await send({}, ALIA, CLASS_A, meanwhile(async () => expect((await post("withdraw", { sendId: stored("s101").sent[0].sendId }, CARMEL, LAYER)).status).toBe(200)));
+    expect([said(taken), await mine(), await notices()]).toEqual([[409, "BAGRUT_STALE"], [], []]);
+    const replaced = await send({}, ALIA, CLASS_A, meanwhile(async () => expect((await send({ note: "غيره" }, CARMEL, LAYER)).status).toBe(200)));
+    expect([said(replaced), (await mine()).map(m => m.note), (await notices()).length]).toEqual([[409, "BAGRUT_STALE"], ["غيره"], 1]);
+  });
+
+  it("the write happened and its answer was lost: the same again brings the missing notification, once", async () => {
+    await send({}, ALIA, CLASS_A, { ...p.deps, recordNotificationEvent: async () => { throw new Error("down"); } });
+    expect((await notices()).length).toBe(0);
+    const again = await send();
+    expect([again.status, again.jsonBody.notified, stored("s101").sent.length, (await notices()).length]).toEqual([200, true, 1, 1]);
+    expect(audit("bagrut.material.sent")).toHaveLength(1);
+    expect(said(await send())).toEqual([409, "BAGRUT_MATERIAL_SENT"]);
+    expect((await notices()).length).toBe(1);
+    expect(await withdrawEventSafely(p.mem.container, { studentId: "s101", dedupeKey: "none" }, p.deps)).toBe(false);
+  });
+
+  it("a student whose card belongs to another layer is sent nothing from this one", async () => {
+    const b = p.mem.getJson("platform/users/s201.json");
+    p.mem.setJson("platform/users/s201.json", { ...b, classId: "cX", sharedClasses: [{ classId: "cB", addedAt: "2026-12-01T00:00:00Z", addedBy: "owner" }] });
+    p.mem.setJson("platform/classes/cX.json", { ...classDoc("cB"), classId: "cX", studentIds: ["s201"] });
+    const second = (await own(p, "create", { label: "طبقة أخرى (تجريبية)", graduationYear: 2028 })).jsonBody.cohort.cohortId;
+    expect((await own(p, "add-homeroom", { cohortId: second, classId: "cX" })).status).toBe(200);
+    publish([{ courseId: NET, visibleModuleIds: [M1] }], "cB");
+    const before = snapshot(p.mem);
+    expect(said(await send({ studentId: "s201" }, BASIL, CLASS_B))).toEqual([409, "BAGRUT_MATERIAL_ELSEWHERE"]);
+    expect(snapshot(p.mem)).toBe(before);
+  });
+
+  it("the home class is archived and a shared one serves: the notification stands on the open class", async () => {
+    const u = p.mem.getJson("platform/users/s101.json");
+    p.mem.setJson("platform/users/s101.json", { ...u, sharedClasses: [{ classId: "cB", addedAt: "2026-12-01T00:00:00Z", addedBy: "owner" }] });
+    p.mem.setJson("platform/classes/cA.json", { ...classDoc(), status: "archived" });
+    publish([{ courseId: NET, visibleModuleIds: [M1] }], "cB");
+    const r = await send({}, CARMEL, LAYER);
+    expect([said(r), (await mine()).length, (await notices()).length]).toEqual([[200, "ok"], 1, 1]);
   });
 
   it("the course access cannot be read: refused as unavailable, and the student's list says so", async () => {

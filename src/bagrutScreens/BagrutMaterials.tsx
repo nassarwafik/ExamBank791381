@@ -15,6 +15,10 @@ const MAX_NOTE = 160;
 const CLOSED = "غير منشورة لصف الطالب. ينشرها معلّم الصف من صفحة الصف، «المواد التعليمية لهذا الصف»، ثم تُرسل من هنا.";
 const NOT_ENTITLED = "غير متاحة لمعلّم الصف. يتيحها مالك المنصة في صفحة المعلم، ثم تُنشر للصف.";
 
+const HIDDEN = {
+  done: "لم تعد هذه الاستمارة ناقصة.", closed: "لم تعد منشورة لصفه.", archived: "أرشف مالك المنصة هذه المادة.", notEntitled: "لم تعد متاحة لمعلّم الصف."
+};
+
 export default function BagrutMaterials({ token, scopeRef, studentId, run, rev }: {
   token: string; scopeRef: BagrutScopeRef; studentId: string; run: <T>(action: () => Promise<T>) => Promise<T>; rev: number;
 }) {
@@ -27,6 +31,15 @@ export default function BagrutMaterials({ token, scopeRef, studentId, run, rev }
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
   const said = useRef<HTMLParagraphElement>(null);
+
+  // The focus follows the form: into it when it opens, back to its button when it is cancelled (after sending it goes to what was said).
+  const form = useRef<HTMLFormElement>(null), cancelled = useRef<string | null>(null), root = useRef<HTMLDetailsElement>(null);
+  const pickKey = pick ? pick.questionnaire + "/" + pick.courseId : "";
+  useEffect(() => {
+    if (pickKey) form.current?.focus();
+    else if (cancelled.current) root.current?.querySelector<HTMLElement>('[data-pick="' + cancelled.current + '"]')?.focus();
+    cancelled.current = null;
+  }, [pickKey]);
 
   // Read once it is opened, and again after a grade was saved (`rev`): what the student misses may have changed.
   useEffect(() => {
@@ -64,22 +77,22 @@ export default function BagrutMaterials({ token, scopeRef, studentId, run, rev }
           <strong><bdi>{course.title}</bdi></strong>
           {course.state === "open" && <span className="eb-muted">منشور لصفه: {count} من {course.modules.length} فصلًا</span>}
           {course.state === "open" && answer?.writable && !here && (
-            <button type="button" className="eb-button is-small" disabled={busy} aria-label={"أرسل للطالب: " + about} onClick={() => { setProblem(""); setNotice(""); setPick({ questionnaire: paper.questionnaire, courseId: course.courseId, moduleIds: [], note: "" }); }}>أرسل للطالب…</button>
+            <button type="button" className="eb-button is-small" data-pick={paper.questionnaire + "/" + course.courseId} disabled={busy} aria-label={"أرسل للطالب: " + about} onClick={() => { setProblem(""); setNotice(""); setPick({ questionnaire: paper.questionnaire, courseId: course.courseId, moduleIds: [], note: "" }); }}>أرسل للطالب…</button>
           )}
         </p>
         {course.state !== "open" && <p className="eb-muted">{course.state === "closed" ? CLOSED : NOT_ENTITLED}</p>}
         {here && (
-          <form className="eb-bg-material-form" onSubmit={send} aria-label={"إرسال: " + about}>
+          <form ref={form} tabIndex={-1} className="eb-bg-material-form" onSubmit={send} aria-label={"إرسال: " + about}>
             <fieldset className="eb-bg-checks">
               <legend>الفصول (بلا اختيار: المادة كلها)</legend>
               {course.modules.map(m => (
-                <label key={m.moduleId}><input type="checkbox" disabled={!m.open} checked={here.moduleIds.includes(m.moduleId)} onChange={() => setPick({ ...here, moduleIds: here.moduleIds.includes(m.moduleId) ? here.moduleIds.filter(x => x !== m.moduleId) : [...here.moduleIds, m.moduleId] })} /> <bdi>{m.title}</bdi>{!m.open && " (غير منشور لصفه)"}</label>
+                <label key={m.moduleId}><input type="checkbox" disabled={!m.open && !here.moduleIds.includes(m.moduleId)} checked={here.moduleIds.includes(m.moduleId)} onChange={() => setPick({ ...here, moduleIds: here.moduleIds.includes(m.moduleId) ? here.moduleIds.filter(x => x !== m.moduleId) : [...here.moduleIds, m.moduleId] })} /> <bdi>{m.title}</bdi>{!m.open && " (غير منشور لصفه)"}</label>
               ))}
             </fieldset>
             <label className="eb-bg-field"><span>سطر للطالب (اختياري)</span><input type="text" maxLength={MAX_NOTE} value={here.note} onChange={e => setPick({ ...here, note: e.target.value })} /></label>
             <div className="eb-bg-actions">
               <button type="submit" className="eb-button is-primary" disabled={busy}>{here.moduleIds.length ? "أرسل الفصول المختارة (" + here.moduleIds.length + ")" : "أرسل المادة كلها"}</button>
-              <button type="button" className="eb-button" onClick={() => { setPick(null); setProblem(""); }}>إلغاء</button>
+              <button type="button" className="eb-button" onClick={() => { cancelled.current = pickKey; setPick(null); setProblem(""); }}>إلغاء</button>
             </div>
           </form>
         )}
@@ -89,7 +102,7 @@ export default function BagrutMaterials({ token, scopeRef, studentId, run, rev }
 
   const papers = (answer?.papers || []).filter(p => p.courses.length > 0);
   return (
-    <details className="eb-bg-section eb-bg-fold" open={open} onToggle={e => setOpen(e.currentTarget.open)}>
+    <details ref={root} className="eb-bg-section eb-bg-fold" open={open} onToggle={e => setOpen(e.currentTarget.open)}>
       <summary><h3 id="eb-bg-card-materials">مواد مقترحة للطالب</h3><span className="eb-bg-fold-hint">من مواد «Tadris+» لما ينقصه. لا يرى شيئًا حتى ترسله.</span></summary>
       {open && (
         <>
@@ -98,7 +111,7 @@ export default function BagrutMaterials({ token, scopeRef, studentId, run, rev }
           {error && <p className="eb-bg-error" role="alert">{error} <button type="button" className="eb-bg-link" onClick={() => { setError(""); setRetry(n => n + 1); }}>إعادة المحاولة</button></p>}
           {!answer && !error && <p className="eb-muted" role="status">جارٍ التحميل...</p>}
           {answer && !answer.writable && <p className="eb-muted">الطبقة مؤرشفة: للقراءة فقط.</p>}
-          {answer && papers.length === 0 && <p className="eb-muted">لا مادة في «Tadris+» لما ينقص الطالب الآن.</p>}
+          {answer && papers.length === 0 && <p className="eb-muted">{answer.planned ? "لا مادة في «Tadris+» لما ينقص الطالب الآن." : "لا مواد في خطة الطالب بعد. حدّد خطته أولًا لتظهر المواد المقترحة."}</p>}
           {papers.map(p => (
             <section key={p.questionnaire} className="eb-bg-material" aria-label={"مواد لـ " + nameOf(p.labels, p.questionnaire)}>
               <h4><bdi>{nameOf(p.labels, p.questionnaire)}</bdi> {p.codes.length > 0 && <bdi dir="ltr" className="eb-muted">{p.codes.join(" · ")}</bdi>}</h4>
@@ -118,7 +131,7 @@ export default function BagrutMaterials({ token, scopeRef, studentId, run, rev }
                     </p>
                     {s.modules.length > 0 && <p>الفصول: {s.modules.map((m, i) => <span key={i}>{i > 0 && "، "}<bdi>{m.title}</bdi>{!m.open && s.hidden === null && " (لم يعد منشورًا لصفه)"}</span>)}</p>}
                     {s.note && <p>«<bdi>{s.note}</bdi>»</p>}
-                    {s.hidden && <p className="eb-bg-warning">{s.hidden === "done" ? "لا تظهر للطالب الآن: لم تعد هذه الاستمارة ناقصة." : "لا تظهر للطالب الآن: لم تعد منشورة لصفه."}</p>}
+                    {s.hidden && <p className="eb-bg-warning">{"لا تظهر للطالب الآن: " + HIDDEN[s.hidden]}</p>}
                   </li>
                 ))}
               </ul>

@@ -259,17 +259,16 @@ async function recordEventSafely(container, event, deps = {}, obs = null) {
 const WITHDRAW_SCAN = 200;
 /**
  * BGR58 — what a PERSONAL event announced was taken back: the event recorded under `dedupeKey` is marked, and no longer shown or counted.
- * Looked for among the newest events of the student's stream. Secondary, like recording: never throws → true when it is marked.
+ * Looked for among the WITHDRAW_SCAN newest events of the student's stream. Secondary, like recording: never throws → true when it is marked.
  */
 async function withdrawEventSafely(container, { studentId, dedupeKey }, deps = {}, obs = null) {
   try {
     const prefix = studentEventPrefix(String(studentId || "")), key = dedupeHash(String(dedupeKey || ""));
     const names = (await listStreamIds(container, prefix, deps)).reverse().slice(0, WITHDRAW_SCAN).map(id => prefix + id + ".json");
     const docs = await (deps.downloadManyJson || downloadManyJson)(container, names, getReadConcurrency());
-    const at = docs.findIndex(d => d && d.dedupeKey === key);
-    if (at < 0) return false;
-    await (deps.mutateJsonWithRetry || mutateJsonWithRetry)(container, names[at], current => ({ ...current, withdrawn: true }));
-    return true;
+    const found = names.filter((_, i) => docs[i] && docs[i].dedupeKey === key);
+    for (const name of found) await (deps.mutateJsonWithRetry || mutateJsonWithRetry)(container, name, current => { if (!current) throw new Error("The event is gone."); return { ...current, withdrawn: true }; });
+    return found.length > 0;
   } catch (e) {
     try { obs?.logWarn?.("notification.event.withdraw-failed", { errorClass: e && e.name ? String(e.name) : "Error" }); } catch { /* logging is best-effort */ }
     return false;
