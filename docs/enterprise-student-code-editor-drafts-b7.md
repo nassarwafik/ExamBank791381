@@ -180,21 +180,22 @@ the clean-up. This applies to the signed-in student only, and never with an empt
 
 `src/student/codeDrafts.b7.test.tsx` uses only APIs that existed before B7: the real `StudentReader`, `StudentShell` and teacher
 `LearningReaderWithTraining`. It ran unchanged on a detached worktree of `da0715a4`: **11 failed, 2 passed (the 2 `PIN:` tests)**.
-On the head: 13/13. One later edit was a type cast only, so `tsc -b` accepts a loop variable; behaviour is unchanged.
+On the head: 13/13. The one later edit to it is a type cast (`as [Editor, string][]`) so `tsc -b` accepts a loop variable; behaviour is
+unchanged.
 
 | Test | Failing assertion on `da0715a4` |
 |---|---|
 | «محرر C#» / «محرّر زمن التشغيل» / SQL / XML / HTML و CSS / Regex: B opens it without A's code (6) | `expected 'A-SECRET-csharp' not to contain 'A-SECRET'` (and the same for each editor) |
 | C# «أمثلتي» never listed for B | `expected [ 'برنامج أ' ] to deeply equal []` |
 | A's «الخروج وحذفها» leaves none of A's code | `expected 'eb.csharpEditor.draft.v1:899371={"v":…' not to contain 'A-SECRET'` |
-| A C# change made a moment before the sign-out is never written after it | A's program found on the device after the sign-out |
+| A C# change made a moment before the sign-out is never written after it | `expected 'eb.csharpEditor.draft.v1:899371={"v":…' not to contain 'A-SECRET'` |
 | The teacher's device drafts are never opened for a student, and stay | `expected 'TEACHER-csharp' not to contain 'TEACHER'` |
-| No readable student keeps nothing | a device-wide draft written |
+| No readable student keeps nothing | `expected 'eb.csharpEditor.draft.v1:899371={"v":…' not to contain 'A-SECRET'` |
 
 New-behaviour suites (not fail-first, because they use B7's APIs):
 
 - `src/student/deviceData.b7.test.ts` (14);
-- `src/studentTools/codeEditors.b7.test.tsx` (18).
+- `src/studentTools/codeEditors.b7.test.tsx` (17).
 
 ### 8.2 Mutation
 
