@@ -3,6 +3,7 @@ const { isSafeId } = require("./roster-input");
 const { sharedClassIds, sharedClassEntries } = require("./class-membership");
 const { addToRosterIndex, removeFromRosterIndex } = require("./class-roster-index");
 const { createPendingGradingReader } = require("./pending-grading");
+const { observeSchoolCrossing } = require("./school-isolation");
 
 // Tadris+ P11-A — ONE student account in MORE THAN ONE class (owner decision: «الطالب يستطيع ان يتعلم عند اكثر من معلم»).
 //
@@ -90,7 +91,31 @@ async function enrollStudents(container, classroom, userIds, { actor = "", nowMs
   const rosterSynced = enrolled.length
     ? (await (deps.addToRosterIndex || addToRosterIndex)(container, classId, enrolled.map(s => String(s.userId)), { obs, operation: "enroll" })).synced
     : true;
+  // Tadris+ SK2 (H8-3, owner decision H8-ق2) — observe mode only: each student enrolled here is a cross-teacher crossing; its school
+  // decision (the student's stamped school against the class's) is recorded for the owner. Never refuses, never throws, changes no answer.
+  if (enrolled.length) await observeSchoolCrossing(container, "shared-enrollment", () => enrolmentCrossings(container, classroom, enrolled, deps), { obs, nowMs });
   return { enrolled, already, errors, rosterSynced };
+}
+
+/** The crossings of an enrolment: the student's home teacher and stamped school → the class's teacher and stamped school. */
+async function enrolmentCrossings(container, classroom, enrolled, deps = {}) {
+  const dl = deps.downloadJsonOrNull || storage.downloadJsonOrNull;
+  const homeOwner = new Map();
+  const out = [];
+  for (const s of enrolled) {
+    let fromTeacher = typeof s.ownerId === "string" && s.ownerId ? s.ownerId : "";
+    if (!fromTeacher && isSafeId(String(s.classId || ""))) {      // a student without its own stamp belongs to its home class's teacher
+      const home = String(s.classId);
+      if (!homeOwner.has(home)) {
+        let owner = "";
+        try { const c = await dl(container, "platform/classes/" + home + ".json"); owner = c && typeof c.ownerId === "string" ? c.ownerId : ""; } catch { owner = ""; }
+        homeOwner.set(home, owner);
+      }
+      fromTeacher = homeOwner.get(home);
+    }
+    out.push({ fromTeacher, toTeacher: classroom.ownerId, classId: String(classroom.classId), fromSchool: s.schoolId, toSchool: classroom.schoolId });
+  }
+  return out;
 }
 
 /**

@@ -9,6 +9,9 @@ const { publishProfilePhoto, removeProfilePhoto, photoResponse, photoRecord } = 
 const {
   isSchoolId, schoolDocName, logoPrefix, normalizeSchoolName, readSchool, listSchools, createSchool, mutateSchool, publicSchool
 } = require("../lib/schools");
+const {
+  MODES: ISOLATION_MODES, readSchoolIsolationMode, writeSchoolIsolationMode, listSchoolIsolationObservations, SchoolIsolationError
+} = require("../lib/school-isolation");   // Tadris+ SK2
 
 // Tadris+ P4-C — the owner manages school identities. Route: /api/owner-schools/{action?}   (owner session only)
 //
@@ -21,6 +24,10 @@ const {
 //                                                      re-encoded to WebP), fitted inside 512 × 512 (never cropped)
 //   POST remove-logo { schoolId }
 //   POST link        { accountId, schoolId | null }  → the teacher's school (null = none). The school must exist.
+//   GET isolation                → Tadris+ SK2 (H8-3): { mode: "off" | "observe", state, updatedAt, observations } — the school-isolation
+//                                  mode and what the observe mode recorded (owner-only opaque ids, joined here with display names)
+//   POST isolation-mode { mode: "off" | "observe" } → recorded strictly in the owner audit BEFORE it is written; nothing else is
+//                                  settable (there is no "enforce" in SK2: H8-5 is a later phase and the owner's switch)
 //
 // Every POST needs a recent second-factor check (step-up) and is written to the owner audit log. A school is presentation only:
 // it grants nothing and changes no data; what teachers and students see changes on their next sign-in / page load.
@@ -65,6 +72,18 @@ async function handler(request, deps = {}, obs = null) {
       if (r.status !== 200) return reply(404, { ok: false, code: "NO_SCHOOL_LOGO", error: "لا يوجد شعار." });
       return { ...r, headers: { ...r.headers, "X-Content-Type-Options": "nosniff", "Content-Security-Policy": "default-src 'none'; sandbox", "Cross-Origin-Resource-Policy": "same-origin" } };
     }
+    if (method === "GET" && action === "isolation") {   // Tadris+ SK2 — read only
+      const m = await readSchoolIsolationMode(container, {}, obs);
+      const [rows, schools, teachers] = await Promise.all([listSchoolIsolationObservations(container), listSchools(container), listTeacherAccounts(container)]);
+      const schoolName = new Map(schools.map(s => [s.schoolId, s.name]));
+      const teacherName = new Map(teachers.map(t => [t.accountId, String(t.displayName || t.username || "")]));
+      const observations = rows.map(r => ({
+        ...r,
+        fromTeacherName: teacherName.get(r.fromTeacher) || "", toTeacherName: teacherName.get(r.toTeacher) || "",
+        fromSchoolName: schoolName.get(r.fromSchool) || "", toSchoolName: schoolName.get(r.toSchool) || ""
+      }));
+      return reply(200, { ok: true, mode: m.mode, state: m.state, updatedAt: m.updatedAt, observations });
+    }
     if (method !== "POST") return reply(404, { ok: false, code: "NOT_FOUND", error: "غير موجود." });
     const denial = stepUpDenial(session, nowMs);
     if (denial) return denial;
@@ -79,6 +98,23 @@ async function handler(request, deps = {}, obs = null) {
         const school = await createSchool(guarded, { name, createdBy: actor, nowMs });
         if (!school) return reply(409, { ok: false, code: "SCHOOL_EXISTS", error: "تعذر إنشاء المدرسة. حاول مرة أخرى." });
         return reply(201, { ok: true, school: { ...publicSchool(school), teachers: 0 } });
+      }, { write });
+    }
+
+    // Tadris+ SK2 — the school-isolation mode: the owner's switch alone (owner session + recent step-up above), recorded before it
+    // happens (no record → 503 and nothing changes). "off" and "observe" only: neither refuses anything.
+    if (action === "isolation-mode") {
+      const wanted = String(body.mode || "");
+      if (!ISOLATION_MODES.includes(wanted)) return reply(409, { ok: false, code: "SCHOOL_ISOLATION_MODE_NOT_SETTABLE", error: "هذا الوضع غير متاح." });
+      const from = (await readSchoolIsolationMode(container, {}, obs)).mode;   // an unreadable document is replaced like an absent one
+      return await recordOwnerChange(container, { actor, action: "owner.school-isolation.mode", targetType: "platform", targetId: "school-isolation", details: { from, to: wanted } }, async () => {
+        try {
+          const r = await writeSchoolIsolationMode(container, wanted, actor, nowMs);
+          return reply(200, { ok: true, mode: r.mode, updatedAt: r.updatedAt });
+        } catch (e) {
+          if (e instanceof SchoolIsolationError) return reply(409, { ok: false, code: e.code, error: "هذا الوضع غير متاح." });
+          throw e;
+        }
       }, { write });
     }
 
