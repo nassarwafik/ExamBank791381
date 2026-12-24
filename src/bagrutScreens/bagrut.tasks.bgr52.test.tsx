@@ -285,6 +285,20 @@ describe("BGR52 review findings", () => {
     expect(stored("s101").map(t => t.assignee)).toEqual([CARMEL]);
     expect(changed).toHaveBeenCalledTimes(1);
   });
+
+  it("on the card: a responsible chosen before the names could not be read again is not sent behind the sentence «on you»", async () => {
+    const fold = await openCard(CARMEL, "/layer/dashboard/student/s101");
+    fireEvent.change(within(fold).getByLabelText("النوع"), { target: { value: "tutoring" } });
+    fireEvent.change(await within(fold).findByLabelText("المسؤول"), { target: { value: ALIA } });
+    fireEvent.change(within(fold).getByLabelText("موعد المتابعة (اختياري)"), { target: { value: "2999-01-01" } });
+    staffDown();
+    fold.open = false; fireEvent(fold, new Event("toggle"));
+    fold.open = true; fireEvent(fold, new Event("toggle"));
+    expect(await within(fold).findByText(/فتُسجَّل المهمة عليك/)).toBeTruthy();
+    fireEvent.click(within(fold).getByRole("button", { name: "سجّل التدخّل" }));
+    await screen.findByText("سُجّل التدخّل.");
+    expect(stored("s101").map(t => t.assignee)).toEqual([CARMEL]);
+  });
 });
 
 describe("BGR52 the number on «بجروتي+»", () => {

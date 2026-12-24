@@ -56,7 +56,7 @@ export const MUTANTS = [
   one(46, "an ended trial is offered", LIB, " && !trialEnded(accounts[i], nowMs)", ""),
   one(47, "a class that is not the teacher's counts", LIB, 'if (typeof owner !== "string" || !ownsClassroom(rooms[i], classId, owner)) return;', 'if (typeof owner !== "string") return;'),
   one(48, "a student in two classes waits twice", LIB, "    if (counted.has(s.userId)) continue;   // a student in two classes of the layer waits once\n", ""),
-  one(49, "an edit sends every field as it was opened", PARTS, "interventionId: task.interventionId, ...edit,", "interventionId: task.interventionId, assignee, priority: edit.priority ?? \"normal\", ...edit,"),
+  one(49, "an edit sends every field as it was opened", PARTS, "useState<TaskEdit>({})", "useState<TaskEdit>({ assignee: responsibleOf(task), followUp: task.followUp || \"\", priority: task.priority || \"normal\" })"),
   one(50, "the tab has no way through the second factor", TAB, "(await run(() => bagrutApi.save(token, scopeRef, [{ studentId: row.studentId, expectedRev: row.rev, ops: [op] }])))", "(await bagrutApi.save(token, scopeRef, [{ studentId: row.studentId, expectedRev: row.rev, ops: [op] }]))"),
   one(51, "finishing a task closes another's edit", TAB, 'if (op.kind === "intervention.update") setEditing("")', 'setEditing("")'),
   one(52, "a refused task clears the form", CARD, "return;   // refused: what was typed stays", "setType(\"\");   // refused: what was typed stays"),
