@@ -4,6 +4,8 @@
 // written as a number, and a missing component is never a zero. Subject and questionnaire names are the rule set's own (Hebrew, as
 // the school writes them) and are shown as they are.
 
+import { daysBetween } from "../bagrutScreens/examDays";
+
 export type SbLabels = { he: string; ar?: string };
 export type SbAttempt = { status: string; exam: number | null; magen: number | null; session: string; counted: boolean };
 export type SbQuestionnaire = {
@@ -20,10 +22,13 @@ export type SbSubject = {
 export type SbReason = { kind: string; subject?: SbLabels; slot?: SbLabels; item?: SbLabels; earned?: number; reachable?: number; min?: number };
 export type SbCount = { earned: number; reachable: number; min: number };
 export type SbExam = { date: string; session: string; questionnaire: string; labels: SbLabels; codes: string[]; magen: number | null; subjects: { subjectId: string; labels: SbLabels; required: SbRequired }[] };
+export type SbSitting = { session: string; date: string | null; grades: { key: string; labels: SbLabels; codes: string[]; status: string; exam: number; magen: number | null; counted: boolean }[] };
 export type StudentBagrutCard = {
   cohort: { label: string; graduationYear: number }; className: string; passMark: number; track: { trackId: string; labels: SbLabels } | null;
   certificate: { status: string; reasons: SbReason[]; units: SbCount; fiveUnitSubjects: SbCount };
   subjects: SbSubject[]; others: SbQuestionnaire[]; schoolItems: { itemId: string; labels: SbLabels; done: boolean }[]; exams: SbExam[];
+  /** BGR50 — the exam grades by the day they were taken, oldest first (those without a day last). Absent in an answer of an older server. */
+  timeline?: SbSitting[];
 };
 
 /** The answer of GET /api/student-bagrut → the card, `null` (the student has none), or `undefined` when the answer is not one. */
@@ -249,3 +254,73 @@ export function standingCounts(card: StudentBagrutCard): { passed: number; open:
 
 /** 700 → "70%": how much of a subject's weight already has a grade (the server's figure). */
 export const coveredText = (permille: number): string => weightText(Math.max(0, Math.min(1000, permille)));
+
+// ─── BGR50 — the card's quick look, the countdown, the development of the grades and the calendar file (design record §63) ─────────────
+// Still no arithmetic of grades: counts of what is on the card, calendar days, and the difference between two recorded exam grades.
+
+/** Every questionnaire of the student's subjects, each once, in the card's order, with the subject it is listed under. */
+export function papersOf(card: StudentBagrutCard): { subject: SbSubject; paper: SbQuestionnaire }[] {
+  const seen = new Set<string>(), out: { subject: SbSubject; paper: SbQuestionnaire }[] = [];
+  const walk = (subject: SbSubject, parts: SbComponent[]) => {
+    for (const p of parts) {
+      if (p.kind === "subject") walk(subject, p.components);
+      else if (!seen.has(p.key)) { seen.add(p.key); out.push({ subject, paper: p }); }
+    }
+  };
+  for (const s of card.subjects) walk(s, s.components);
+  return out;
+}
+
+/** The exams still ahead on `today` (the card may have been read yesterday), each with the days left. */
+export const examsAhead = (card: StudentBagrutCard, today: string): (SbExam & { days: number })[] =>
+  card.exams.map(e => ({ ...e, days: daysBetween(today, e.date) })).filter(e => e.days >= 0);
+
+export type Retake = { key: string; labels: SbLabels; codes: string[]; steps: { exam: number; session: string }[]; change: number | null };
+/** The questionnaires sat more than once: their exam grades in order, and the change from the first to the last — only when the school's
+ *  dates put every sitting in order; otherwise `change` is null and nothing is said about rising or falling. */
+export function retakesOf(timeline: readonly SbSitting[]): Retake[] {
+  const byKey = new Map<string, Retake & { days: (string | null)[] }>();
+  for (const sitting of timeline) for (const g of sitting.grades) {
+    const r = byKey.get(g.key) || { key: g.key, labels: g.labels, codes: g.codes, steps: [], change: null, days: [] };
+    r.steps.push({ exam: g.exam, session: sitting.session });
+    r.days.push(sitting.date);
+    byKey.set(g.key, r);
+  }
+  return [...byKey.values()].filter(r => r.steps.length > 1).map(({ days, ...r }) => ({
+    ...r, change: days.every((d, i) => d !== null && (i === 0 || (days[i - 1] as string) < d)) ? r.steps[r.steps.length - 1].exam - r.steps[0].exam : null
+  }));
+}
+export const changeText = (change: number | null): string => (change === null ? "" : change > 0 ? "ارتفعت " + change : change < 0 ? "انخفضت " + -change : "بلا تغيير");
+
+const icsText = (s: string): string => s.replace(/[^\P{Cc}\r\n\t]/gu, "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n|\r/g, "\\n");
+/** RFC 5545 §3.1: a line holds at most 75 octets; a longer one continues on the next, after a space. Never cut inside a character. */
+function icsFold(line: string): string {
+  const size = (s: string) => new TextEncoder().encode(s).length;
+  let out = "", used = 0;
+  for (const ch of line) {
+    const n = size(ch);
+    if (used + n > 75) { out += "\r\n "; used = 1; }
+    out += ch; used += n;
+  }
+  return out;
+}
+const icsDay = (iso: string, plus = 0): string => new Date(Date.parse(iso + "T00:00:00Z") + plus * 86_400_000).toISOString().slice(0, 10).replace(/-/g, "");
+/** The coming exams as an iCalendar file: whole days (the school records no hour), nothing of the student in it — no name, no grade.
+ *  An exam's identity is its paper and session, never its date, and each file is newer than the last: an exam the school moved is the same
+ *  event, moved. (Whether a calendar app replaces it is the app's own; the page says what to do when it does not.) */
+export function calendarFile(exams: readonly SbExam[], nowMs: number): string {
+  const stamp = new Date(nowMs).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const used = new Map<string, number>();
+  const uidOf = (e: SbExam): string => {
+    const base = e.questionnaire + "-" + encodeURIComponent(e.session.replace(/[\ud800-\udfff]/gu, "")), n = (used.get(base) || 0) + 1;
+    used.set(base, n);
+    return base + "-" + n + "@bagrut";
+  };
+  // A day that is not in the calendar (30 February) is left out, never moved to another day.
+  const events = exams.filter(e => daysBetween(e.date, e.date) === 0 && icsDay(e.date) === e.date.replace(/-/g, "")).flatMap(e => [
+    "BEGIN:VEVENT", "UID:" + uidOf(e), "DTSTAMP:" + stamp, "SEQUENCE:" + Math.floor(nowMs / 60_000), "DTSTART;VALUE=DATE:" + icsDay(e.date), "DTEND;VALUE=DATE:" + icsDay(e.date, 1),
+    "SUMMARY:" + icsText("امتحان بجروت: " + nameOf(e.labels) + (e.codes.length ? " (" + e.codes.join(" · ") + ")" : "")),
+    ...(e.session ? ["DESCRIPTION:" + icsText(e.session)] : []), "TRANSP:TRANSPARENT", "END:VEVENT"
+  ]);
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Tadris+//Bagrut//AR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", ...events, "END:VCALENDAR"].map(icsFold).join("\r\n") + "\r\n";
+}

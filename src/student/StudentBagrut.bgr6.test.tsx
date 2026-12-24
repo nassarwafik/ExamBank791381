@@ -48,6 +48,7 @@ const staffRequired = async (studentId: string, subjectId: string) => {
 };
 
 beforeEach(async () => {
+  vi.useFakeTimers({ toFake: ["Date"], now: fx.T0 });   // BGR50: the page counts the days left on its own clock, the fixture's day
   p = fx.platform();
   ({ cohortId } = await fx.cohortWithCoordinator(p));
   await fx.activateSeedRules(p, cohortId, withMagen);
@@ -63,7 +64,7 @@ beforeEach(async () => {
   await save(ALIA, "s102", [{ kind: "plan.set", trackId: "ict", subjects: ["ict"], schoolItemsDone: [] }, grade("ict.ext", 97)]);
   calls = routeFetch(() => p);
 });
-afterEach(() => { cleanup(); vi.restoreAllMocks(); });
+afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); });
 
 /** The portal's own wiring, alone: the read, the entry and the page. */
 function Card({ token }: { token: string }) {
@@ -71,7 +72,7 @@ function Card({ token }: { token: string }) {
   return (
     <div>
       <StudentBagrutEntry card={bagrut.card} onOpen={() => bagrut.reload()} />
-      {bagrut.card && <StudentBagrutPage card={bagrut.card} stale={bagrut.stale} onBack={() => undefined} />}
+      {bagrut.card && <StudentBagrutPage card={bagrut.card} stale={bagrut.stale} token={token} onBack={() => undefined} />}
     </div>
   );
 }
@@ -83,7 +84,7 @@ describe("BGR6 the student's own card", () => {
     render(<Card token={studentToken(p, "s101")} />);
     const entry = await screen.findByRole("region", { name: "بطاقتي في البجروت" });
     expect(within(entry).getByText("ما زال ينقصك").className).toContain("eb-badge");
-    expect(within(entry).getByText(/امتحانك القادم:/).textContent).toBe("امتحانك القادم: 20/01/2027 — " + HISTORY_1);
+    expect(within(entry).getByText(/امتحانك القادم:/).textContent).toBe("امتحانك القادم: 20/01/2027 — " + HISTORY_1 + " (بعد 49 يومًا)");
 
     expect(screen.getByRole("heading", { level: 1, name: "بطاقتي في البجروت" })).toBeTruthy();
     expect(document.querySelector(".eb-sbg-sub")?.textContent).toBe("طبقة خريجي 2027 (تجريبية) · يب 01 تجريبي · المسار: أنظمة الاتصالات");
@@ -111,8 +112,8 @@ describe("BGR6 the student's own card", () => {
     expect(subjectOf(HISTORY).querySelector(".eb-sbg-subject-line")?.textContent).toBe("يلزمك " + required.grade + " على الأقل في كل مكوّن متبقٍّ لتبلغ علامة النجاح (55).");
     const exams = screen.getByRole("region", { name: "امتحاناتي القادمة" });
     expect(Array.from(exams.querySelectorAll(".eb-sbg-exam")).map(li => Array.from(li.children).map(c => c.textContent))).toEqual([
-      ["20/01/2027 · شتاء 2027", HISTORY_1, HISTORY + ": يلزمك " + required.grade + " على الأقل في الامتحان (مجينك 70)"],
-      ["22/01/2027 · شتاء 2027", HISTORY_2, HISTORY + ": يلزمك " + required.grade + " على الأقل"]
+      ["20/01/2027 · شتاء 2027بعد 49 يومًا", HISTORY_1, HISTORY + ": يلزمك " + required.grade + " على الأقل في الامتحان (مجينك 70)"],
+      ["22/01/2027 · شتاء 2027بعد 51 يومًا", HISTORY_2, HISTORY + ": يلزمك " + required.grade + " على الأقل"]
     ]);
     // A grade no planned subject counts is still shown; the school's own items are listed.
     const others = screen.getByRole("region", { name: "علامات أخرى مسجَّلة" });

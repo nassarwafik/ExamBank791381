@@ -132,18 +132,66 @@
 .eb-sbg-subject.is-info{ border-inline-start-color:var(--eb-info); }
 .eb-sbg-subject.is-warn{ border-inline-start-color:var(--eb-warn); }
 
+/* ── BGR50 — the quick look, the countdown, the development of the grades and «ماذا لو؟» (design record §63). ── */
+.eb-sbg-tiles{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:var(--eb-space-2); }
+.eb-sbg-tiles li{ display:flex; flex-direction:column; gap:var(--eb-space-1); padding:var(--eb-space-3); border-radius:var(--eb-r); background:var(--eb-surface-2); font-size:var(--eb-fs-13); color:var(--eb-text-secondary); min-width:0; overflow-wrap:anywhere; }
+.eb-sbg-tiles strong{ font-size:var(--eb-fs-20); color:var(--eb-text-heading); font-variant-numeric:tabular-nums; }
+.eb-sbg-tiles .is-soon{ background:var(--eb-warn-bg); color:var(--eb-warn-tx); }
+.eb-sbg-tiles .is-soon *{ color:inherit; }
+.eb-sbg-jumps{ display:flex; flex-wrap:wrap; gap:var(--eb-space-2); }
+.eb-sbg-jumps a{ display:inline-flex; align-items:center; min-block-size:44px; padding-inline:var(--eb-space-3); border:1px solid var(--eb-line-2); border-radius:var(--eb-pill); color:var(--eb-text-heading); font-size:var(--eb-fs-14); font-weight:var(--eb-fw-semibold); text-decoration:none; }
+.eb-sbg-jumps a:hover{ background:var(--eb-surface-2); }
+.eb-sbg-panel[id]{ scroll-margin-block-start:96px; }   /* below the portal's fixed bar */
+.eb-sbg-retakes strong{ white-space:nowrap; }
+.eb-sbg-panel[tabindex="-1"]:focus{ outline:none; }   /* reached by a jump, not a control */
+.eb-sbg-countdown{ display:block; inline-size:fit-content; margin-block-start:var(--eb-space-1); padding-inline:var(--eb-space-2); border-radius:var(--eb-pill); background:var(--eb-info-bg); color:var(--eb-info-tx); font-size:var(--eb-fs-13); }
+.eb-sbg-countdown.is-soon{ background:var(--eb-warn-bg); color:var(--eb-warn-tx); }
+.eb-sbg-calendar{ margin:0; display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-2) var(--eb-space-3); }
+.eb-sbg-retakes{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:var(--eb-space-2); }
+.eb-sbg-retakes li{ padding:var(--eb-space-3); border-radius:var(--eb-r); background:var(--eb-surface-2); overflow-wrap:anywhere; }
+.eb-sbg-change{ margin-inline-start:var(--eb-space-2); padding-inline:var(--eb-space-2); border-radius:var(--eb-pill); background:var(--eb-surface); color:var(--eb-text-secondary); font-size:var(--eb-fs-13); }
+.eb-sbg-change.is-up{ background:var(--eb-success-bg); color:var(--eb-success-tx); }
+.eb-sbg-timeline{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:var(--eb-space-3); }
+.eb-sbg-timeline > li{ padding-inline-start:var(--eb-space-3); border-inline-start:3px solid var(--eb-line-2); min-width:0; }
+.eb-sbg-timeline-when{ margin:0; }
+.eb-sbg-timeline ul{ list-style:none; margin:0; padding:0; font-size:var(--eb-fs-14); }
+.eb-sbg-timeline ul li{ padding-block:var(--eb-space-1); overflow-wrap:anywhere; }
+.eb-sbg-whatif > summary{ cursor:pointer; min-block-size:44px; }
+.eb-sbg-whatif > summary > h2{ display:inline; margin-inline-end:var(--eb-space-2); }
+.eb-sbg-whatif > * + *{ margin-block-start:var(--eb-space-3); }
+.eb-sbg-whatif-form{ display:flex; flex-wrap:wrap; align-items:flex-end; gap:var(--eb-space-3); }
+.eb-sbg-whatif-form label{ display:flex; flex-direction:column; gap:var(--eb-space-1); min-width:0; font-size:var(--eb-fs-14); }
+.eb-sbg-whatif-form .is-wide{ flex:1 1 260px; }
+.eb-sbg-whatif-form select, .eb-sbg-whatif-form input{ inline-size:100%; min-inline-size:0; min-block-size:44px; box-sizing:border-box; padding-inline:var(--eb-space-3); border:1px solid var(--eb-line-2); border-radius:var(--eb-r-sm); background:var(--eb-surface); color:var(--eb-text); font:inherit; font-size:16px; }
+.eb-sbg-whatif-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:var(--eb-space-1); }
+.eb-sbg-whatif-list li{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--eb-space-2); overflow-wrap:anywhere; }
+.eb-sbg-whatif-result{ display:flex; flex-direction:column; gap:var(--eb-space-2); padding:var(--eb-space-3); border:1px dashed var(--eb-info); border-radius:var(--eb-r); }
+.eb-sbg-whatif-result p, .eb-sbg-whatif-problem{ margin:0; }
+.eb-sbg-whatif-result ul{ margin:0; padding-inline-start:var(--eb-space-4); }
+.eb-sbg-whatif-mark{ color:var(--eb-info-tx); font-weight:var(--eb-fw-bold); }
+.eb-sbg-whatif-problem{ color:var(--eb-danger-tx); }
+
 @media (max-width: 560px){
   .eb-sbg-hero{ padding:var(--eb-space-4); }
   .eb-sbg-hero-icon{ inline-size:44px; block-size:44px; }
-  .eb-sbg-table th, .eb-sbg-table td{ padding:var(--eb-space-2); }
-  .eb-sbg-table .is-cover{ display:none; }   /* the weight already graded stays in each subject's details below */
+  /* BGR50: on a phone each subject of the summary is a small card; every value says its column's name. */
+  .eb-sbg-table thead{ position:absolute; inline-size:1px; block-size:1px; overflow:hidden; clip-path:inset(50%); }
+  .eb-sbg-table, .eb-sbg-table tbody, .eb-sbg-table tr, .eb-sbg-table tbody th, .eb-sbg-table td{ display:block; }
+  .eb-sbg-table tbody tr{ padding:var(--eb-space-3); border:1px solid var(--eb-line); border-radius:var(--eb-r); }
+  .eb-sbg-table tbody tr + tr{ margin-block-start:var(--eb-space-2); }
+  .eb-sbg-table tbody th, .eb-sbg-table td{ padding:var(--eb-space-1) 0; border:0; }
+  .eb-sbg-table tbody th a{ display:block; padding-block:var(--eb-space-2); font-size:var(--eb-fs-16); }
+  .eb-sbg-table td{ display:flex; justify-content:space-between; align-items:center; gap:var(--eb-space-3); }
+  .eb-sbg-table td::before{ content:attr(data-label); color:var(--eb-text-secondary); font-size:var(--eb-fs-13); font-weight:normal; }
+  .eb-sbg-whatif-form, .eb-sbg-calendar{ flex-direction:column; align-items:stretch; }
+  .eb-sbg-whatif-form .is-wide{ flex:none; }
   .eb-sbg-surface{ padding:var(--eb-space-3); }
   .eb-sbg-panel{ padding:var(--eb-space-3); }
   .eb-sbg-exam{ grid-template-columns:minmax(0, 1fr); }
   .eb-sbg-parts-head, .eb-sbg-part-row{ grid-template-columns:minmax(0, 1fr) 3.5em 5.5em; }
 }
 @media print{
-  .eb-sbg-bar{ display:none; }
+  .eb-sbg-bar, .eb-sbg-jumps, .eb-sbg-calendar, .eb-sbg-whatif{ display:none; }
   .eb-sbg-step, .eb-sbg-subject{ break-inside:avoid; }
   .eb-sbg-panel{ break-inside:avoid; }
 }
