@@ -43,22 +43,30 @@ describe("BGR50 — the papers and the development of the grades", () => {
 describe("BGR50 — the calendar file", () => {
   const NOW = Date.UTC(2026, 11, 24, 7, 8, 9);
   const unfold = (s: string) => s.replace(/\r\n /g, "").split("\r\n");
-  it("one whole day per exam, ending the next day (over a month's end too), with a steady identity", () => {
+  it("one whole day per exam, ending the next day (over a month's end too)", () => {
     const lines = unfold(calendarFile([exam("2027-01-20"), exam("2027-01-31", { questionnaire: "h.2", codes: [], session: "" })], NOW));
     expect(lines).toEqual(["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Tadris+//Bagrut//AR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
-      "BEGIN:VEVENT", "UID:h.1-2027-01-20@bagrut", "DTSTAMP:20261224T070809Z", "DTSTART;VALUE=DATE:20270120", "DTEND;VALUE=DATE:20270121", "SUMMARY:امتحان بجروت: היסטוריה 1 (791381)", "DESCRIPTION:شتاء 2027", "TRANSP:TRANSPARENT", "END:VEVENT",
-      "BEGIN:VEVENT", "UID:h.2-2027-01-31@bagrut", "DTSTAMP:20261224T070809Z", "DTSTART;VALUE=DATE:20270131", "DTEND;VALUE=DATE:20270201", "SUMMARY:امتحان بجروت: היסטוריה 1", "TRANSP:TRANSPARENT", "END:VEVENT", "END:VCALENDAR", ""]);
+      "BEGIN:VEVENT", "UID:h.1-%D8%B4%D8%AA%D8%A7%D8%A1%202027-1@bagrut", "DTSTAMP:20261224T070809Z", "SEQUENCE:29968268", "DTSTART;VALUE=DATE:20270120", "DTEND;VALUE=DATE:20270121", "SUMMARY:امتحان بجروت: היסטוריה 1 (791381)", "DESCRIPTION:شتاء 2027", "TRANSP:TRANSPARENT", "END:VEVENT",
+      "BEGIN:VEVENT", "UID:h.2--1@bagrut", "DTSTAMP:20261224T070809Z", "SEQUENCE:29968268", "DTSTART;VALUE=DATE:20270131", "DTEND;VALUE=DATE:20270201", "SUMMARY:امتحان بجروت: היסטוריה 1", "TRANSP:TRANSPARENT", "END:VEVENT", "END:VCALENDAR", ""]);
+  });
+  // Fail-first on 11814085 (independent review, finding 2): the identity held the date, so a moved exam stood twice in the calendar.
+  it("an exam the school moved keeps its identity and is newer; two exams of one file never share one", () => {
+    const uids = (f: string) => unfold(f).filter(l => l.startsWith("UID:")), seq = (f: string) => Number(unfold(f).find(l => l.startsWith("SEQUENCE:"))?.slice(9));
+    const was = calendarFile([exam("2027-01-20")], NOW), now = calendarFile([exam("2027-01-27")], NOW + 86_400_000);
+    expect([uids(now), seq(now) > seq(was), seq(now) < 2 ** 31]).toEqual([uids(was), true, true]);
+    const both = uids(calendarFile([exam("2027-01-20"), exam("2027-01-20", { session: "خاص" }), exam("2027-01-20"), exam("2027-01-20", { questionnaire: "h.2" })], NOW));
+    expect(new Set(both).size).toBe(4);
   });
   it("a name cannot add a line or a field, and no line is longer than 75 octets", () => {
-    const file = calendarFile([exam("2027-01-20", { labels: { he: "אב, גד; ה\\ו\r\nATTACH:x " + "שלום ".repeat(30) }, session: "س\nEND:VEVENT" })], NOW);
+    const file = calendarFile([exam("2027-01-20", { labels: { he: "אב, גד; ה\\ו\r\nATTACH:x " + "שלום ".repeat(30) }, session: "س\u0007\nEND:VEVENT" })], NOW);
     expect(unfold(file).filter(l => l.startsWith("ATTACH")).length).toBe(0);
     expect(unfold(file).filter(l => l === "END:VEVENT").length).toBe(1);
     expect(unfold(file).find(l => l.startsWith("SUMMARY"))).toContain("אב\\, גד\\; ה\\\\ו\\nATTACH:x");
     const sizes = file.split("\r\n").map(l => new TextEncoder().encode(l).length);
-    expect([Math.max(...sizes) <= 75, Math.max(...sizes) > 70, file.includes("\ufffd")]).toEqual([true, true, false]);
+    expect([Math.max(...sizes) <= 75, Math.max(...sizes) > 70, file.includes("\ufffd"), file.includes("\u0007")]).toEqual([true, true, false, false]);
   });
   it("nothing of the student: no grade, no required grade; a day that is not a date is left out", () => {
-    const file = calendarFile([exam("2027-01-20", { magen: 73, subjects: [{ subjectId: "s", labels: { he: "s" }, required: { kind: "required", grade: 68 } }] }), exam("قريبًا")], NOW);
-    expect([file.includes("73"), file.includes("68"), file.match(/BEGIN:VEVENT/g)?.length]).toEqual([false, false, 1]);
+    const file = calendarFile([exam("2027-01-20", { magen: 73, subjects: [{ subjectId: "s", labels: { he: "s" }, required: { kind: "required", grade: 68 } }] }), exam("قريبًا"), exam("2027-02-30")], NOW);
+    expect(file).toBe(calendarFile([exam("2027-01-20")], NOW));   // the magen and the required grade change nothing in it
   });
 });

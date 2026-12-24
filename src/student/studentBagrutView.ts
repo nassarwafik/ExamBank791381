@@ -27,7 +27,7 @@ export type StudentBagrutCard = {
   cohort: { label: string; graduationYear: number }; className: string; passMark: number; track: { trackId: string; labels: SbLabels } | null;
   certificate: { status: string; reasons: SbReason[]; units: SbCount; fiveUnitSubjects: SbCount };
   subjects: SbSubject[]; others: SbQuestionnaire[]; schoolItems: { itemId: string; labels: SbLabels; done: boolean }[]; exams: SbExam[];
-  /** BGR50 — the exam grades by sitting, oldest first (undated sittings last). Absent in an answer of an older server. */
+  /** BGR50 — the exam grades by the day they were taken, oldest first (those without a day last). Absent in an answer of an older server. */
   timeline?: SbSitting[];
 };
 
@@ -292,7 +292,7 @@ export function retakesOf(timeline: readonly SbSitting[]): Retake[] {
 }
 export const changeText = (change: number | null): string => (change === null ? "" : change > 0 ? "ارتفعت " + change : change < 0 ? "انخفضت " + -change : "بلا تغيير");
 
-const icsText = (s: string): string => s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n|\r/g, "\\n");
+const icsText = (s: string): string => s.replace(/[^\P{Cc}\r\n\t]/gu, "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n|\r/g, "\\n");
 /** RFC 5545 §3.1: a line holds at most 75 octets; a longer one continues on the next, after a space. Never cut inside a character. */
 function icsFold(line: string): string {
   const size = (s: string) => new TextEncoder().encode(s).length;
@@ -305,11 +305,20 @@ function icsFold(line: string): string {
   return out;
 }
 const icsDay = (iso: string, plus = 0): string => new Date(Date.parse(iso + "T00:00:00Z") + plus * 86_400_000).toISOString().slice(0, 10).replace(/-/g, "");
-/** The coming exams as an iCalendar file: whole days (the school records no hour), nothing of the student in it — no name, no grade. */
+/** The coming exams as an iCalendar file: whole days (the school records no hour), nothing of the student in it — no name, no grade.
+ *  An exam's identity is its paper and session, never its date, and each file is newer than the last: an exam the school moved is the same
+ *  event, moved. (Whether a calendar app replaces it is the app's own; the page says what to do when it does not.) */
 export function calendarFile(exams: readonly SbExam[], nowMs: number): string {
   const stamp = new Date(nowMs).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-  const events = exams.filter(e => !Number.isNaN(daysBetween(e.date, e.date))).flatMap(e => [
-    "BEGIN:VEVENT", "UID:" + e.questionnaire + "-" + e.date + "@bagrut", "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + icsDay(e.date), "DTEND;VALUE=DATE:" + icsDay(e.date, 1),
+  const used = new Map<string, number>();
+  const uidOf = (e: SbExam): string => {
+    const base = e.questionnaire + "-" + encodeURIComponent(e.session.replace(/[\ud800-\udfff]/gu, "")), n = (used.get(base) || 0) + 1;
+    used.set(base, n);
+    return base + "-" + n + "@bagrut";
+  };
+  // A day that is not in the calendar (30 February) is left out, never moved to another day.
+  const events = exams.filter(e => daysBetween(e.date, e.date) === 0 && icsDay(e.date) === e.date.replace(/-/g, "")).flatMap(e => [
+    "BEGIN:VEVENT", "UID:" + uidOf(e), "DTSTAMP:" + stamp, "SEQUENCE:" + Math.floor(nowMs / 60_000), "DTSTART;VALUE=DATE:" + icsDay(e.date), "DTEND;VALUE=DATE:" + icsDay(e.date, 1),
     "SUMMARY:" + icsText("امتحان بجروت: " + nameOf(e.labels) + (e.codes.length ? " (" + e.codes.join(" · ") + ")" : "")),
     ...(e.session ? ["DESCRIPTION:" + icsText(e.session)] : []), "TRANSP:TRANSPARENT", "END:VEVENT"
   ]);

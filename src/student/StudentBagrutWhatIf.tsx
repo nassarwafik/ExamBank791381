@@ -35,18 +35,19 @@ export default function StudentBagrutWhatIf({ card, token }: { card: StudentBagr
   const [problem, setProblem] = useState("");
   const [retry, setRetry] = useState(0);
   // The answer belongs to the exact list it was asked for: anything else on the screen is «being computed».
-  const [answer, setAnswer] = useState<{ of: Assumed[]; card: StudentBagrutCard; result: Answer | null } | null>(null);
+  const [answer, setAnswer] = useState<{ of: Assumed[]; card: StudentBagrutCard; result: Answer | null; ended: string } | null>(null);
 
   useEffect(() => {
     if (!assumed.length) return;
     let cancelled = false;
     (async () => {
-      let result: Answer | null = null;
+      let result: Answer | null = null, ended = "";
       try {
         const r = await fetch("/api/student-bagrut-what-if", { method: "POST", headers: { "Content-Type": "application/json", "x-student-token": token, Authorization: "Bearer " + token }, body: JSON.stringify({ assume: assumed }) });
+        ended = r.status === 401 ? "انتهت جلستك. سجّل الدخول من جديد ثم جرّب." : r.status === 404 ? "لا بطاقة بجروت لك الآن. راجع مربّي صفك." : "";
         result = r.ok ? answerOf(await r.json()) : null;
       } catch { result = null; }
-      if (!cancelled) setAnswer({ of: assumed, card, result });
+      if (!cancelled) setAnswer({ of: assumed, card, result, ended });
     })();
     return () => { cancelled = true; };
   }, [assumed, card, token, retry]);
@@ -102,7 +103,7 @@ export default function StudentBagrutWhatIf({ card, token }: { card: StudentBagr
           </ul>
           {assumed.length > 1 && <button type="button" className="eb-button is-quiet is-small" onClick={() => setAssumed([])}>مسح الافتراضات</button>}
           <div className="eb-sbg-whatif-result" role="status" aria-label="نتيجة الافتراض">
-            {!shown ? <p>جارٍ الحساب…</p> : !result ? <p>تعذّر الحساب الآن. <button type="button" className="eb-button is-quiet is-small" onClick={() => { setAnswer(null); setRetry(n => n + 1); }}>أعد المحاولة</button></p> : (
+            {!shown ? <p>جارٍ الحساب…</p> : shown.ended ? <p>{shown.ended}</p> : !result ? <p>تعذّر الحساب الآن. <button type="button" className="eb-button is-quiet is-small" onClick={() => { setAnswer(null); setRetry(n => n + 1); }}>أعد المحاولة</button></p> : (
               <>
                 <p className="eb-sbg-whatif-mark">نتيجة افتراضية غير رسمية</p>
                 <p>حالة الشهادة الآن: <strong>{certificateWords(result.before.certificate.status).label}</strong> · مع افتراضك: <strong>{certificateWords(result.after.certificate.status).label}</strong></p>
@@ -114,7 +115,7 @@ export default function StudentBagrutWhatIf({ card, token }: { card: StudentBagr
                       return <li key={s.subjectId}><strong><bdi>{nameOf(s.labels)}</bdi></strong>: الآن {finalText(b ? b.final : null)} · مع افتراضك {finalText(s.final)} ({standingWords(s.standing).label}).{still && " " + still}</li>;
                     })}
                   </ul>
-                ) : <p>لا يتغيّر شيء في موادك بهذا الافتراض.</p>}
+                ) : <p>لا يتغيّر شيء في موادك بهذا الافتراض. في الإعادة، قواعد طبقتك هي التي تحدّد أي محاولة تُحتسب.</p>}
                 {result.refused.length > 0 && <p className="eb-sbg-whatif-problem">لم يُحسب افتراضك في: {result.refused.map(k => names.get(k) || "استمارة").join("، ")}.</p>}
               </>
             )}

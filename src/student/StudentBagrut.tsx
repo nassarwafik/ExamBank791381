@@ -117,9 +117,9 @@ function Step({ step }: { step: PlanStep }) {
   );
 }
 
-/** A link inside the page: it scrolls, and never touches the address (the portal's address names the view). */
+/** A link inside the page: it scrolls and moves the keyboard there, and never touches the address (the portal's address names the view). */
 function Jump({ to, children }: { to: string; children: ReactNode }) {
-  return <a href={"#" + to} onClick={e => { e.preventDefault(); const el = document.getElementById(to); if (el instanceof HTMLDetailsElement) el.open = true; el?.scrollIntoView?.({ block: "start" }); }}>{children}</a>;
+  return <a href={"#" + to} onClick={e => { e.preventDefault(); const el = document.getElementById(to); if (el instanceof HTMLDetailsElement) { el.open = true; el.querySelector("summary")?.focus({ preventScroll: true }); } else if (el) { el.tabIndex = -1; el.focus({ preventScroll: true }); } el?.scrollIntoView?.({ block: "start" }); }}>{children}</a>;
 }
 
 /** «تطوّر علاماتي»: what was sat more than once, then every sitting, oldest first. Nothing without an exam grade. */
@@ -144,7 +144,7 @@ function Development({ timeline }: { timeline: SbSitting[] }) {
           </li>
         ))}
       </ol>
-      {timeline.some(t => !t.date) && <p className="eb-sbg-muted">المواعيد التي لم تسجّل المدرسة تاريخها تأتي في الآخر.</p>}
+      {timeline.some(t => !t.date) && <p className="eb-sbg-muted">العلامات التي لم تسجّل المدرسة تاريخ امتحانها تأتي في الآخر.</p>}
     </section>
   );
 }
@@ -187,7 +187,7 @@ export default function StudentBagrutPage({ card, stale, token, onBack, embedded
         <ul className="eb-sbg-tiles">
           <li><span>مواد نجحت فيها</span><strong>{counts.passed} من {card.subjects.length}</strong></li>
           <li><span>استمارات لها علامة</span><strong>{papers.filter(p => p.paper.state === "counted").length} من {papers.length}</strong></li>
-          <li className={next && next.days <= 7 ? "is-soon" : undefined}><span>امتحانك القادم</span><strong>{next ? inDays(next.days) : "لا موعد مسجَّل"}</strong>{next && <span className="eb-sbg-muted"><bdi>{nameOf(next.labels)}</bdi></span>}</li>
+          <li className={next && next.days <= 7 ? "is-soon" : undefined}><span>امتحانك القادم</span><strong>{next ? inDays(next.days) : "لا موعد لما ينقصك"}</strong>{next && <span className="eb-sbg-muted"><bdi>{nameOf(next.labels)}</bdi></span>}</li>
         </ul>
         <nav className="eb-sbg-jumps" aria-label="أقسام البطاقة">
           <Jump to="eb-sbg-plan">خطتي</Jump><Jump to="eb-sbg-exams">امتحاناتي</Jump>{timeline.length > 0 && <Jump to="eb-sbg-development">تطوّر علاماتي</Jump>}<Jump to="eb-sbg-whatif">ماذا لو؟</Jump><Jump to="eb-sbg-subjects">موادي</Jump>
@@ -282,7 +282,7 @@ export default function StudentBagrutPage({ card, stale, token, onBack, embedded
         {exams.length > 0 && (
           <p className="eb-sbg-calendar">
             <button type="button" className="eb-button is-small" onClick={() => downloadFile(new Blob([calendarFile(exams, Date.now())], { type: "text/calendar;charset=utf-8" }), "bagrut-exams.ics")}>أضف المواعيد إلى تقويمي</button>
-            <span className="eb-sbg-muted">ملف تفتحه بتطبيق التقويم في هاتفك أو حاسوبك. إن غيّرت المدرسة موعدًا فنزّله من جديد.</span>
+            <span className="eb-sbg-muted">ملف تفتحه بتطبيق التقويم في هاتفك أو حاسوبك. إن غيّرت المدرسة موعدًا فنزّله من جديد، واحذف الموعد القديم إن بقي في تقويمك.</span>
           </p>
         )}
       </section>

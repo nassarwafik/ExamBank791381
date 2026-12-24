@@ -34,8 +34,8 @@ export const MUTANTS = [
   one(16, "the recorded magen is dropped", SHARED, "kept ? kept.magen : null", "null"),
   one(17, "the sittings are listed newest first", CARD, "a.date.localeCompare(b.date) : a.date", "b.date.localeCompare(a.date) : a.date"),
   one(18, "an undated sitting comes first", CARD, ": a.date ? -1 : b.date ? 1 : 0", ": a.date ? 1 : b.date ? -1 : 0"),
-  one(19, "a magen alone is listed as a sitting", CARD, "    if (a.exam === null) continue;\n", ""),
-  one(20, "a sitting's day is its last, not its first", CARD, '.sort()[0] || null;', '.sort().pop() || null;'),
+  one(19, "a magen alone is listed as a sitting", CARD, "      if (a.exam === null) return;\n", ""),
+  one(20, "a grade is dated by any paper of its session", CARD, "e.questionnaire === key && typeof e.date", "typeof e.date"),
   one(21, "the recorded grades outside the plan are left out of the sittings", CARD, "  others.forEach(walk);\n", ""),
   one(22, "an exam that passed is still ahead", PURE, ".filter(e => e.days >= 0);", ";"),
   one(23, "the exam of today is not ahead", PURE, "e.days >= 0", "e.days > 0"),
@@ -46,7 +46,7 @@ export const MUTANTS = [
   one(28, "a line of the calendar file is never folded", PURE, "if (used + n > 75)", "if (used + n > 75000)"),
   one(29, "the length counts characters, not octets", PURE, "new TextEncoder().encode(s).length", "s.length"),
   one(30, "an event ends on its own day", PURE, "icsDay(e.date, 1)", "icsDay(e.date)"),
-  one(31, "a day that is not a date breaks the file", PURE, "exams.filter(e => !Number.isNaN(daysBetween(e.date, e.date))).flatMap", "exams.flatMap"),
+  one(31, "a day that is not in the calendar is moved to another", PURE, " && icsDay(e.date) === e.date.replace(/-/g, \"\")", ""),
   one(32, "a paper two subjects count is counted twice", PURE, "else if (!seen.has(p.key))", "else if (p.key)"),
   one(33, "the days are off by one", DAYS, "/ DAY) : NaN", "/ DAY) + 1 : NaN"),
   one(34, "ten is said like eleven", DAYS, "days % 100 <= 10", "days % 100 < 10"),
@@ -56,8 +56,13 @@ export const MUTANTS = [
   one(38, "an assumption of the same paper is added, not replaced", VIEW, "assumed.filter(a => a.questionnaire !== questionnaire);", "assumed;"),
   one(39, "the answer is not marked unofficial", VIEW, "نتيجة افتراضية غير رسمية", "النتيجة"),
   one(40, "the form is there before the section is opened", VIEW, "{!open ? null : choices.length === 0", "{choices.length === 0"),
-  one(41, "the calendar holds every exam the card was read with, not those ahead", PAGE, "calendarFile(exams, Date.now())", "calendarFile([], Date.now())"),
-  one(42, "an exam within the week is not marked", PAGE, 'next && next.days <= 7 ? "is-soon"', 'next && next.days < 0 ? "is-soon"')
+  one(41, "the calendar holds every exam the card was read with, not those ahead", PAGE, "calendarFile(exams, Date.now())", "calendarFile(card.exams, Date.now())"),
+  one(42, "an exam within the week is not marked", PAGE, 'next && next.days <= 7 ? "is-soon"', 'next && next.days < 0 ? "is-soon"'),
+  one(43, "two sessions of one name are one sitting", CARD, "sessions.find(s => s.sessionId === sessionId)", "sessions.find(s => s.label === (sessions.find(x => x.sessionId === sessionId) || {}).label)"),
+  one(44, "one of two recorded days is chosen", CARD, "days.size === 1", "days.size >= 1"),
+  one(45, "a moved exam is another event", PURE, 'const base = e.questionnaire + "-"', 'const base = e.questionnaire + e.date + "-"'),
+  one(46, "two exams of one file share an identity", PURE, "used.set(base, n);", ""),
+  one(47, "an ended session offers to try again", VIEW, "shown.ended ? <p>", "shown.ended === \"-\" ? <p>")
 ];
 
 if (isMain(import.meta.url)) runCampaign({ name: "bgr50", title: "BGR50 the student's card", tests: TESTS, mutants: MUTANTS });

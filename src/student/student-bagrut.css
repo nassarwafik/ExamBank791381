@@ -143,6 +143,7 @@
 .eb-sbg-jumps a:hover{ background:var(--eb-surface-2); }
 .eb-sbg-panel[id]{ scroll-margin-block-start:96px; }   /* below the portal's fixed bar */
 .eb-sbg-retakes strong{ white-space:nowrap; }
+.eb-sbg-panel[tabindex="-1"]:focus{ outline:none; }   /* reached by a jump, not a control */
 .eb-sbg-countdown{ display:block; inline-size:fit-content; margin-block-start:var(--eb-space-1); padding-inline:var(--eb-space-2); border-radius:var(--eb-pill); background:var(--eb-info-bg); color:var(--eb-info-tx); font-size:var(--eb-fs-13); }
 .eb-sbg-countdown.is-soon{ background:var(--eb-warn-bg); color:var(--eb-warn-tx); }
 .eb-sbg-calendar{ margin:0; display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-2) var(--eb-space-3); }

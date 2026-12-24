@@ -71,6 +71,21 @@ describe("BGR50 — the card at a glance", () => {
     expect(Array.from(development.querySelectorAll(".eb-sbg-timeline-when")).map(e => e.textContent)).toEqual(["شتاء 2026 · 25/01/2026", "صيف 2026 · 20/06/2026"]);
   });
 
+  it("the calendar file holds the exams still ahead on the day it is made, not one that passed since the card was read", async () => {
+    const settings = (await request(p, p.token[CARMEL], "/api/bagrut-rules?cohortId=" + cohortId + "&scope=layer")).jsonBody.settings as Json;
+    await request(p, p.token[CARMEL], "/api/bagrut-rules/sessions-save", { cohortId, expectedRev: settings.rev, sessions: [...SESSIONS, { sessionId: "soon", label: "أقرب", exams: [{ questionnaire: "ict.alt", date: "2026-12-03" }] }] });
+    render(<Card token={studentToken(p, "s101")} />);
+    const exams = await screen.findByRole("region", { name: "امتحاناتي القادمة" });
+    expect(exams.querySelectorAll(".eb-sbg-exam").length).toBe(2);
+    vi.setSystemTime(new Date("2026-12-04T09:00:00Z"));
+    act(() => { document.dispatchEvent(new Event("visibilitychange")); });
+    let blob: Blob | null = null;
+    vi.stubGlobal("URL", Object.assign(URL, { createObjectURL: (b: Blob) => { blob = b; return "blob:x"; }, revokeObjectURL: () => undefined }));
+    vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => undefined);
+    fireEvent.click(within(exams).getByRole("button", { name: "أضف المواعيد إلى تقويمي" }));
+    expect((await (blob as unknown as Blob).text()).match(/DTSTART[^\r]*/g)).toEqual(["DTSTART;VALUE=DATE:20261205"]);
+  });
+
   it("a page left open past the exam's day no longer lists it", async () => {
     render(<Card token={studentToken(p, "s101")} />);
     await screen.findByRole("region", { name: "نظرة سريعة" });
@@ -133,6 +148,29 @@ describe("BGR50 — «ماذا لو؟»", () => {
     mode = "real";
     fireEvent.click(within(result).getByRole("button", { name: "أعد المحاولة" }));
     await waitFor(() => expect(result.textContent).toContain("مع افتراضك 55"));
+  });
+
+  it("a retake that changes nothing says why it may not", async () => {
+    const form = await openWhatIf();
+    assume(form, "ict.ext", "50");                                                               // the seed keeps the highest
+    expect((await screen.findByText(/لا يتغيّر شيء في موادك/)).textContent).toContain("قواعد طبقتك هي التي تحدّد أي محاولة تُحتسب");
+  });
+
+  it("an ended session or a card that is gone is said as it is, with nothing to try again", async () => {
+    const form = await openWhatIf();
+    for (const [status, words] of [[401, "انتهت جلستك"], [404, "لا بطاقة بجروت لك الآن"]] as const) {
+      globalThis.fetch = vi.fn(async () => ({ ok: false, status, json: async () => ({ ok: false }) }) as unknown as Response) as unknown as typeof fetch;
+      assume(form, "ict.alt", String(status % 100));
+      await waitFor(() => expect(screen.getByRole("status", { name: "نتيجة الافتراض" }).textContent).toContain(words));
+      expect(screen.queryByRole("button", { name: "أعد المحاولة" })).toBeNull();
+    }
+  });
+
+  it("a jump moves the keyboard to its section", async () => {
+    await openWhatIf();
+    expect(document.activeElement).toBe(document.querySelector("#eb-sbg-whatif > summary"));
+    fireEvent.click(within(screen.getByRole("navigation", { name: "أقسام البطاقة" })).getByText("امتحاناتي"));
+    expect(document.activeElement?.id).toBe("eb-sbg-exams");
   });
 
   it("a grade the staff enter meanwhile: the re-read card asks again, so «now» is never an old one", async () => {

@@ -145,8 +145,9 @@ describe("BGR50 — who, what, and what is refused", () => {
 
   it("a storage error is a 503, never an answer", async () => {
     await ready();
-    const token = tokenOf("s101");
-    const r = await whatIf(studentReq({ token, body: { assume: [{ questionnaire: "ict.alt", grade: 88 }] } }), { ...p.deps, now: () => { throw new Error("boom"); } });
+    const real = p.mem.container.getBlobClient.bind(p.mem.container), record = recordName(cohortId, "s101");
+    p.mem.container.getBlobClient = name => (name === record ? { download: async () => { throw Object.assign(new Error("storage"), { statusCode: 500 }); } } : real(name));
+    const r = await ask("s101", [{ questionnaire: "ict.alt", grade: 88 }]);
     expect([r.status, r.jsonBody.code]).toEqual([503, "BAGRUT_UNAVAILABLE"]);
   });
 });
@@ -158,10 +159,31 @@ describe("BGR50 — the sittings, oldest first", () => {
     const { timeline } = await cardOf("s101");
     expect(timeline.map(t => [t.session, t.date, t.grades.map(g => g.key + " " + g.exam + (g.counted ? "*" : ""))])).toEqual([
       ["شتاء 2026", "2026-01-25", ["ict.ext 60"]],
-      ["صيف 2026", "2026-06-10", ["history.alt 90*", "ict.ext 74*"]],
+      ["صيف 2026", "2026-06-10", ["history.alt 90*"]],                        // each grade under its OWN paper's day
+      ["صيف 2026", "2026-06-20", ["ict.ext 74*"]],
       ["موعد بلا تاريخ", null, ["ict.alt 81*"]],
       ["", null, ["math.35381 85*"]]                                        // «علامات أخرى» are the student's too
     ]);                                                                    // history.ext1 holds a magen alone: no exam grade, no line
+  });
+
+  // Fail-first on 11814085 (independent review, finding 1): a sitting was dated by any paper of any session of its name.
+  const sat = (sessions, attempts) => {
+    const c = cjs("../src/lib/shared-finalization/bagrut/engine/index.js").compileRuleSet(cjs("../src/lib/shared-finalization/bagrut/seedRuleSet.js").SEED_RULE_SET);
+    const card = studentCardView({ compiled: c, settings: { sessions }, today: "2027-06-01", record: { plan: { trackId: null, subjects: ["ict"], schoolItemsDone: [] }, grades: { "ict.ext": attempts.map(([exam, sessionId], i) => ({ attemptId: "a" + i, status: "graded", exam, sessionId })) } } });
+    return card.timeline.map(t => [t.session, t.date, t.grades.map(g => g.exam)]);
+  };
+  const ext = date => ({ questionnaire: "ict.ext", date });
+  it("two sessions of one name are two sittings: a fall is never put in the order of a rise", () => {
+    expect(sat([{ sessionId: "w26", label: "شتاء", exams: [ext("2026-01-20")] }, { sessionId: "s26", label: "صيف", exams: [ext("2026-06-20")] }, { sessionId: "w27", label: "شتاء", exams: [ext("2027-01-20")] }], [[60, "s26"], [50, "w27"]]))
+      .toEqual([["صيف", "2026-06-20", [60]], ["شتاء", "2027-01-20", [50]]]);
+  });
+  it("overlapping sessions: the day of the paper itself decides, never another paper's day", () => {
+    expect(sat([{ sessionId: "summer", label: "صيف", exams: [{ questionnaire: "ict.alt", date: "2026-05-01" }, ext("2026-07-20")] }, { sessionId: "special", label: "خاص", exams: [ext("2026-06-01")] }], [[60, "summer"], [80, "special"]]))
+      .toEqual([["خاص", "2026-06-01", [80]], ["صيف", "2026-07-20", [60]]]);
+  });
+  it("a session that holds the paper on two days, or not at all, gives it no day", () => {
+    expect(sat([{ sessionId: "two", label: "أ", exams: [ext("2026-06-01"), ext("2026-06-09")] }, { sessionId: "none", label: "ب", exams: [{ questionnaire: "ict.alt", date: "2026-01-01" }] }], [[60, "two"], [70, "none"]]))
+      .toEqual([["أ", null, [60]], ["ب", null, [70]]]);
   });
 
   it("a paper two subjects count is listed once", () => {

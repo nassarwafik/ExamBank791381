@@ -249,7 +249,7 @@ describe("BGR6 — R9: what never reaches a student", () => {
     expect(Object.keys(r.jsonBody.card.subjects[0].components[0].attempts[0]).sort()).toEqual(["counted", "exam", "magen", "session", "status"]);
     // The projection is written field by field: it never spreads a stored object.
     const projection = readFileSync(join(SRC, "lib/bagrut/student-card.js"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/[^\n]*$/gm, "");
-    expect(projection.match(/\.\.\.[A-Za-z_.]+/g).sort()).toEqual(["...certificate.subjects", "...groups", "...read.flags"]);
+    expect(projection.match(/\.\.\.[A-Za-z_.]+/g).sort()).toEqual(["...certificate.subjects", "...groups.values", "...read.flags"]);
     expect(/estimate|staffNote|enteredBy|history|identityNumber|displayName/.test(projection)).toBe(false);
   });
 });
