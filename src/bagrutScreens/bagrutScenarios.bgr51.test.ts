@@ -3,7 +3,7 @@ import { describe, it, expect } from "vitest";
 import { compileRuleSet } from "../bagrut/engine";
 import { SEED_RULE_SET } from "../bagrut/seedRuleSet";
 import type { BagrutAttempt, BagrutRecord } from "./bagrutApi";
-import { EMPTY_SCENARIO, compareScenarios, planChangeTexts, routeExamText, routeOf, routeTitle, scenarioPlan, scenariosPrint, withRoute, type Scenario } from "./bagrutScenarios";
+import { EMPTY_SCENARIO, compareScenarios, planChangeTexts, paperName, routeExamText, routeOf, routeTitle, scenarioPlan, scenariosPrint, withRoute, type Scenario } from "./bagrutScenarios";
 import { questionnairesOf } from "./bagrutView";
 import { MAX_ASSUMPTIONS } from "./bagrutWhatIf";
 
@@ -51,6 +51,12 @@ describe("BGR51 scenarios", () => {
     expect(withRoute(next, { ...route, exams: [{ ...route.exams[0], grade: 70 }] })!.assumptions.filter(a => a.questionnaire === "ict.ext").map(a => a.exam)).toEqual([70]);
     const full: Scenario = { assumptions: Array.from({ length: MAX_ASSUMPTIONS }, (_, i) => ({ questionnaire: "x" + i, exam: 60 })), plan: null };
     expect(withRoute(full, route)).toBeNull();
+  });
+
+  it("two questionnaires of one name are told apart by their numbers", () => {
+    expect(paperName(C, "math.35381")).toBe(paperName(C, "math.35382").replace("35382", "35381"));
+    expect(paperName(C, "math.35382")).toContain("35382");
+    expect(paperName(C, "history.ext1")).toBe("היסטוריה (הערכה חיצונית) 1");
   });
 
   it("the words of an exam: the first time, again, any grade, blocked; and the title says when a shorter route was not ruled out", () => {

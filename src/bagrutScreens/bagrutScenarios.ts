@@ -5,7 +5,7 @@ import { certificateStatus, type CertificateResult, type CompiledRules } from ".
 import type { PrintReport, PrintSection } from "../reports/printReport";
 import type { BagrutRecord } from "./bagrutApi";
 import { shortestRoute, type Route, type RouteExam } from "./bagrutShortestRoute";
-import { CERTIFICATE_LABEL, STANDING_LABEL, labelOf, questionnaireName, reasonText, subjectName } from "./bagrutText";
+import { CERTIFICATE_LABEL, STANDING_LABEL, labelOf, questionnaireCode, questionnaireName, reasonText, subjectName } from "./bagrutText";
 import { MAX_ASSUMPTIONS, assumedGrades, type Assumption } from "./bagrutWhatIf";
 import { milliText } from "./bagrutView";
 
@@ -38,6 +38,9 @@ export function planChangeTexts(c: CompiledRules, own: Plan, s: Scenario): strin
 }
 
 export const routeOf = (c: CompiledRules, record: BagrutRecord, s: Scenario): Route => shortestRoute(c, s.plan ?? record.plan, assumedGrades(c, record, s.assumptions).grades);
+
+/** A questionnaire with its number: two of one subject may carry the same name (35381, 35382). */
+export const paperName = (c: CompiledRules, key: string): string => [questionnaireName(c, key), questionnaireCode(c, key)].filter(Boolean).join(" ");
 
 /** One exam of a route, in words, after its name. */
 export function routeExamText(e: RouteExam): string {
@@ -89,9 +92,9 @@ export function scenariosPrint(c: CompiledRules, record: BagrutRecord, scenarios
     const plan = s.plan ?? record.plan, route = routeOf(c, record, s), refused = assumedGrades(c, record, s.assumptions).refused;
     const lines = [
       ...planChangeTexts(c, record.plan, s).map(x => ["الخطة", x]),
-      ...s.assumptions.map(a => ["علامة مفترضة", questionnaireName(c, a.questionnaire) + ": " + a.exam + (typeof a.magen === "number" ? " (المجين " + a.magen + ")" : "") + (refused.includes(a.questionnaire) ? " — لم تُحسب" : "")]),
+      ...s.assumptions.map(a => ["علامة مفترضة", paperName(c, a.questionnaire) + ": " + a.exam + (typeof a.magen === "number" ? " (المجين " + a.magen + ")" : "") + (refused.includes(a.questionnaire) ? " — لم تُحسب" : "")]),
       ["أقصر طريق", routeTitle(route)],
-      ...route.exams.map(e => ["امتحان", questionnaireName(c, e.questionnaire) + ": " + routeExamText(e)]),
+      ...route.exams.map(e => ["امتحان", paperName(c, e.questionnaire) + ": " + routeExamText(e)]),
       ...route.remaining.map(r => [route.exams.length ? "ويبقى" : "ينقصه", reasonText(c, r, plan.trackId)])
     ];
     sections.push({ title: scenarioName(i), columns: ["البند", "التفصيل"], rows: lines });

@@ -2,8 +2,8 @@ import { useMemo, useState, type FormEvent } from "react";
 import type { CompiledRules } from "../bagrut/engine";
 import { printReport } from "../reports/printReport";
 import type { BagrutRecord } from "./bagrutApi";
-import { EMPTY_SCENARIO, MAX_SCENARIOS, compareScenarios, isEmpty, planChangeTexts, routeExamText, routeOf, routeTitle, scenarioName, scenarioPlan, scenariosPrint, withRoute, type Plan, type Scenario } from "./bagrutScenarios";
-import { CERTIFICATE_LABEL, labelOf, questionnaireName, reasonText, subjectName } from "./bagrutText";
+import { EMPTY_SCENARIO, MAX_SCENARIOS, compareScenarios, isEmpty, paperName, planChangeTexts, routeExamText, routeOf, routeTitle, scenarioName, scenarioPlan, scenariosPrint, withRoute, type Plan, type Scenario } from "./bagrutScenarios";
+import { CERTIFICATE_LABEL, labelOf, reasonText, subjectName } from "./bagrutText";
 import { levelFamilies, levelText, parseCell } from "./bagrutView";
 import { MAX_ASSUMPTIONS, whatIf, whatIfChoices, type Assumption } from "./bagrutWhatIf";
 
@@ -107,7 +107,7 @@ export default function BagrutWhatIf({ compiled, record, studentName }: Props) {
           <label>الاستمارة
             <select value={questionnaire} onChange={e => { setQuestionnaire(e.target.value); setProblem(""); }}>
               <option value="">— اختر —</option>
-              {choices.map(c => <option key={c.questionnaire} value={c.questionnaire}>{subjectName(compiled, c.subjectId) + " — " + questionnaireName(compiled, c.questionnaire)}</option>)}
+              {choices.map(c => <option key={c.questionnaire} value={c.questionnaire}>{subjectName(compiled, c.subjectId) + " — " + paperName(compiled, c.questionnaire)}</option>)}
             </select>
           </label>
           <label>علامة افتراضية<input inputMode="numeric" dir="ltr" value={exam} onChange={e => setExam(e.target.value)} /></label>
@@ -121,13 +121,13 @@ export default function BagrutWhatIf({ compiled, record, studentName }: Props) {
           <ul className="eb-bg-whatif-list" aria-label="الافتراضات">
             {assumptions.map(a => (
               <li key={a.questionnaire}>
-                <span>{questionnaireName(compiled, a.questionnaire)}: <bdi>{a.exam}</bdi>{a.magen !== undefined && a.magen !== null ? <> (מגן <bdi>{a.magen}</bdi>)</> : null}</span>
-                <button type="button" className="eb-bg-link" onClick={() => setAssumptions(assumptions.filter(x => x.questionnaire !== a.questionnaire))} aria-label={"إزالة افتراض «" + questionnaireName(compiled, a.questionnaire) + "»"}>إزالة</button>
+                <span>{paperName(compiled, a.questionnaire)}: <bdi>{a.exam}</bdi>{a.magen !== undefined && a.magen !== null ? <> (מגן <bdi>{a.magen}</bdi>)</> : null}</span>
+                <button type="button" className="eb-bg-link" onClick={() => setAssumptions(assumptions.filter(x => x.questionnaire !== a.questionnaire))} aria-label={"إزالة افتراض «" + paperName(compiled, a.questionnaire) + "»"}>إزالة</button>
               </li>
             ))}
           </ul>
           <button type="button" className="eb-button is-small" onClick={() => setAssumptions([])}>مسح الافتراضات</button>
-          {outside.length > 0 && <p className="eb-bg-warning">ليست في مواد هذا السيناريو، فلا أثر لها: {outside.map(a => questionnaireName(compiled, a.questionnaire)).join("، ")}.</p>}
+          {outside.length > 0 && <p className="eb-bg-warning">ليست في مواد هذا السيناريو، فلا أثر لها: {outside.map(a => paperName(compiled, a.questionnaire)).join("، ")}.</p>}
         </>
       )}
       {open && <PlanTrial key={current} compiled={compiled} own={record.plan} scenario={scenario} onChange={plan => setScenario({ ...scenario, plan })} />}
@@ -138,7 +138,7 @@ export default function BagrutWhatIf({ compiled, record, studentName }: Props) {
           {result.changed.length > 0
             ? <ul aria-label="المواد التي تتغيّر">{result.changed.map(s => <li key={s.subjectId}>{subjectName(compiled, s.subjectId)}: {finalText(s.before)} ← <strong>{finalText(s.after)}</strong></li>)}</ul>
             : <p>لا تتغيّر علامة نهائية لأي مادة بهذه الافتراضات.</p>}
-          {result.refused.length > 0 && <p className="eb-bg-warning">لم يُحسب افتراض لا يمكن قراءته: {result.refused.map(k => questionnaireName(compiled, k)).join("، ")}.</p>}
+          {result.refused.length > 0 && <p className="eb-bg-warning">لم يُحسب افتراض لا يمكن قراءته: {result.refused.map(k => paperName(compiled, k)).join("، ")}.</p>}
         </div>
       )}
       {open && (
@@ -154,7 +154,7 @@ export default function BagrutWhatIf({ compiled, record, studentName }: Props) {
           <p><strong>{routeTitle(route)}</strong></p>
           {route.exams.length > 0 && (
             <>
-              <ul className="eb-bg-whatif-list" aria-label="امتحانات الطريق">{route.exams.map(e => <li key={e.questionnaire}><span><strong><bdi>{questionnaireName(compiled, e.questionnaire)}</bdi></strong>: {routeExamText(e)}.</span></li>)}</ul>
+              <ul className="eb-bg-whatif-list" aria-label="امتحانات الطريق">{route.exams.map(e => <li key={e.questionnaire}><span><strong><bdi>{paperName(compiled, e.questionnaire)}</bdi></strong>: {routeExamText(e)}.</span></li>)}</ul>
               {route.remaining.length > 0 && <p>ويبقى بعدها ما لا يحلّه امتحان:</p>}
             </>
           )}

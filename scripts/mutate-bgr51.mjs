@@ -52,7 +52,8 @@ export const MUTANTS = [
   one(36, "a print that failed says nothing", VIEW, '? "" : "تعذّرت الطباعة في هذا المتصفح."', '? "" : ""'),
   one(37, "the route is worked out before it is asked for", VIEW, "useState(false);\n  const scenario", "useState(true);\n  const scenario"),
   one(38, "two levels of one subject in a scenario", VIEW, "...plan.subjects.filter(id => !f.members.includes(id)), ", "...plan.subjects, "),
-  one(39, "the assumed result ignores the scenario's plan", PURE, "const after = certificateStatus(c, plan, grades);", "const after = certificateStatus(c, record.plan, grades);")
+  one(39, "the assumed result ignores the scenario's plan", PURE, "const after = certificateStatus(c, plan, grades);", "const after = certificateStatus(c, record.plan, grades);"),
+  one(40, "two questionnaires of one name cannot be told apart", SCEN, "[questionnaireName(c, key), questionnaireCode(c, key)]", "[questionnaireName(c, key)]")
 ];
 
 if (isMain(import.meta.url)) runCampaign({ name: "bgr51", title: "BGR51 simulator", tests: TESTS, mutants: MUTANTS });
