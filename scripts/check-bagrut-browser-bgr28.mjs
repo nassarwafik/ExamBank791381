@@ -20,7 +20,9 @@
 //   7. BGR44: «بناء الطبقة» is there only once the owner opened the layer for it; the coordinator creates a teacher and his class; at 1440
 //      and 390 px, light and dark, no overflow and no serious or critical axe violation;
 //   8. BGR48: a column of the real clipboard fills the grade table, Ctrl+Z / Ctrl+Y take it out and back, and the arrows reach a cell
-//      that is in view (never under the fixed head or names).
+//      that is in view (never under the fixed head or names);
+//   9. BGR47: a reason of the dashboard shows as many students as it says, in view;
+//  10. BGR49: the early warning says a low magen, an absence and the exam ahead in words, and a rule shows as many students as it says.
 // Tools are measuring instruments, not project dependencies: PLAYWRIGHT_CORE_DIR and AXE_CORE_DIR each name a directory whose
 // node_modules holds playwright-core / axe-core; CHROMIUM_PATH the browser. Output: HARNESS_OUT/<LABEL>/record.json (+ screenshots).
 // Exit 1 when any check fails, 2 when a tool or the build is missing.
@@ -375,6 +377,43 @@ for (const [width, theme] of [[1440, "light"], [390, "dark"]]) {
     await page.screenshot({ path: path.join(out, "9-dashboard-" + width + "-" + theme + ".png"), fullPage: true });
     await ctx.close();
   });
+}
+
+// ── 10: the early warning (BGR49) ───────────────────────────────────────────────────────────────────────────────────────────────────
+console.log("10 CARMEL opens the early warning: a low magen with its exam in five days, an absence, and the rest as missing data");
+{
+  const roster = must("roster", await asTeacher(CARMEL, "GET", "/api/bagrut-records?cohortId=" + cohortId + "&scope=layer"));
+  const view = must("rules", await asTeacher(CARMEL, "GET", "/api/bagrut-rules?cohortId=" + cohortId + "&scope=layer"));
+  const all = view.active.rules, bare = roster.homerooms.flatMap(h => h.students).filter(s => Object.keys(s.record.grades).length === 0).slice(0, 2);
+  const rule = q => all.questionnaires.find(x => x.key === q), own = all.subjects.find(s => s.components.some(c => c.questionnaire && rule(c.questionnaire).magen)), key = own.components.find(c => c.questionnaire && rule(c.questionnaire).magen).questionnaire;
+  must("warned grades", await asTeacher(CARMEL, "POST", "/api/bagrut-records/save", { cohortId, scope: "layer", students: bare.map((s, i) => ({ studentId: s.userId, expectedRev: s.record.rev, ops: [
+    { kind: "plan.set", trackId: null, subjects: [own.subjectId], schoolItemsDone: [] },
+    { kind: "grade.set", questionnaire: key, status: i ? "absent" : "not_taken", exam: null, magen: i ? null : 40, sessionId: null }] })) }));
+  const date = new Date(Date.now() + 5 * 864e5).toISOString().slice(0, 10);
+  must("exam day", await asTeacher(CARMEL, "POST", "/api/bagrut-rules/sessions-save", { cohortId, expectedRev: view.settings.rev, sessions: [...view.settings.sessions, { sessionId: "bgr49", label: "موعد تجريبي", exams: [{ questionnaire: key, date }] }] }));
+  for (const [width, theme] of [[1440, "light"], [390, "dark"]]) {
+    const where = "10 at " + width + " " + theme;
+    await attempt(where, async () => {
+      const { ctx, page } = await open(token[CARMEL], { width, height: width < 600 ? 844 : 900, hash: "#/bagrut/" + cohortId + "/layer/warnings" });
+      await page.evaluate(t => document.documentElement.setAttribute("data-theme", t), theme);
+      const list = page.getByRole("list", { name: "الطلاب الذين عليهم إنذار" });
+      await list.waitFor({ timeout: 20000 });
+      await page.waitForTimeout(500);   // the colours of the theme settle
+      check(where + " tab", (await selectedTab(page)) === "الإنذار المبكر", "opened by its address");
+      const o = await overflow(page);
+      check(where + " overflow", o <= 0, o > 0 ? "horizontal overflow " + o + " px" : "no horizontal overflow");
+      const text = await list.innerText();
+      check(where + " reasons", text.includes("المجين 40") && text.includes("سُجّل غائبًا") && /عاجل: الامتحان بعد [456] أيام/.test(text), "the magen, the absence and the exam ahead are said in words");
+      const chip = page.getByRole("list", { name: "الطلاب بحسب سبب الإنذار" }).getByRole("button", { name: /مجين تحت النجاح/ }), said = Number(await chip.locator("strong").innerText());
+      await chip.click();
+      const shown = await page.locator(".eb-bg-warned").count();
+      check(where + " rule", said > 0 && shown === said, "a rule of " + said + " shows " + shown + " students");
+      await page.locator(".eb-bg-fold summary").first().click();
+      await axe(page, where);
+      await page.screenshot({ path: path.join(out, "10-warnings-" + width + "-" + theme + ".png"), fullPage: true });
+      await ctx.close();
+    });
+  }
 }
 
 await browser.close();

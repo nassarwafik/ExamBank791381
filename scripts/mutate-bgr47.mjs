@@ -8,7 +8,7 @@
 import { isMain, runCampaign } from "./lib/bagrut-mutation-runner.mjs";
 
 const TESTS = ["src/bagrutScreens/bagrut.dashboard.bgr47.test.tsx"];
-const VIEW = "src/bagrutScreens/bagrutDashboardView.ts", UI = "src/bagrutScreens/BagrutDashboard.tsx", PAGE = "src/bagrutScreens/BagrutPage.tsx";
+const VIEW = "src/bagrutScreens/bagrutDashboardView.ts", UI = "src/bagrutScreens/BagrutDashboard.tsx", PAGE = "src/bagrutScreens/BagrutPage.tsx", DAY = "src/bagrutScreens/useSchoolDay.ts";
 const TEXT = "src/bagrutScreens/bagrutText.ts", ROWS = "src/bagrutScreens/bagrutView.ts", DUE = "src/bagrutScreens/bagrutInterventions.ts";
 const one = (id, what, file, find, replace) => ({ id: "BGR47-M" + id, what, edits: [{ file, find, replace }] });
 
@@ -24,8 +24,8 @@ export const MUTANTS = [
   one(9, "a student without a status is not in his card", VIEW, "(r.status ?? \"unknown\") === pick.status", "r.status === pick.status"),
   one(10, "an unreachable requirement is said to wait for exams", VIEW, "لا يُبلَغ النجاح بالعلامات المسجَّلة\")", "لا يُبلَغ النجاح بالعلامات المسجَّلة\", true)"),
   one(11, "a due follow-up is hidden while searching", UI, "{due.length > 0 && (", "{due.length > 0 && !found && ("),
-  one(12, "the day is the one the page was opened on", UI, "    const timer = window.setInterval(read, 60_000);", "    const timer = 0;"),
-  one(13, "a computer that wakes keeps yesterday", UI, "    document.addEventListener(\"visibilitychange\", read);\n", ""),
+  one(12, "the day is the one the page was opened on", DAY, "    const timer = window.setInterval(read, 60_000);", "    const timer = 0;"),
+  one(13, "a computer that wakes keeps yesterday", DAY, "    document.addEventListener(\"visibilitychange\", read);\n", ""),
   one(14, "a choice nobody answers to leaves its name on the page", UI, "pick: picked.length ? wanted.pick : null }", "pick: wanted.pick }"),
   one(15, "the search is held to the pressed class", UI, "everyone.filter(", "rows.filter("),
   one(16, "the class's cell shows the layer", UI, ": show({ classId, pick: p })", ": show({ classId: null, pick: p })"),
