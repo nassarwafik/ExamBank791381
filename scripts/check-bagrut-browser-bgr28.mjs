@@ -513,6 +513,60 @@ console.log("12 a task given to the homeroom teacher, and the number on her butt
   }
 }
 
+// ── 13: a student asks for a grade to be checked, the homeroom teacher answers (BGR57) ──────────
+console.log("13 a grade review request, from the student's card to the teacher's answer and back");
+{
+  const { createStudentToken } = lib("lib/student-auth.js");
+  const u = mem.getJson("platform/users/s101.json"), studentTok = createStudentToken({ userId: "s101", authVersion: u.authVersion, code: u.code, displayName: u.displayName, classId: u.classId });
+  const recordPath = "platform/bagrut/data/" + cohortId + "/students/s101.json";
+  const views = [[1440, "light", "ict.ext"], [390, "light", "ict.alt"], [390, "dark", "history.ext1"]];
+  for (const [width, theme, paper] of views) {
+    const where = "13 at " + width + " " + theme, size = { width, height: width < 600 ? 844 : 900 };
+    await attempt(where, async () => {
+      const before = JSON.stringify(mem.getJson(recordPath));
+      const s = await open(studentTok, { ...size, hash: "#/s/bagrut", role: "student" });
+      await s.page.evaluate(t => document.documentElement.setAttribute("data-theme", t), theme);
+      const beside = s.page.getByRole("button", { name: /^اطلب مراجعة العلامة: / }).first();
+      await beside.waitFor({ timeout: 20000 });
+      await s.page.waitForTimeout(500);   // the colours of the theme settle
+      await beside.click();
+      const form = s.page.getByRole("form", { name: "طلب مراجعة علامة" });
+      await form.waitFor({ timeout: 10000 });
+      await s.page.waitForTimeout(700);
+      const seen = await s.page.locator("#eb-sbg-reviews h2").evaluate(el => { const r = el.getBoundingClientRect(), top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return top === el; });
+      check(where + " jump", seen, seen ? "the section's title is in view" : "the section's title is COVERED");
+      await form.getByLabel("الاستمارة").selectOption(paper);
+      await form.getByLabel("السبب").selectOption("missing");
+      await form.getByLabel(/العلامة التي تظنّها/).fill("88");
+      await axe(s.page, where + " form");
+      await form.getByRole("button", { name: "أرسل الطلب" }).click();
+      await s.page.getByText("أُرسل طلبك إلى المدرسة.").waitFor({ timeout: 10000 });
+      check(where + " asked", JSON.stringify(mem.getJson(recordPath)) === before, "the request is sent, the grades' record as it was");
+      const so = await overflow(s.page);
+      check(where + " student overflow", so <= 0, so > 0 ? "horizontal overflow " + so + " px" : "no horizontal overflow");
+      await axe(s.page, where + " student");
+      await s.page.screenshot({ path: path.join(out, "13-student-" + width + "-" + theme + ".png"), fullPage: true });
+      await s.ctx.close();
+
+      const t = await open(token[ALIA], { ...size, hash: "#/bagrut/" + cohortId + "/class/cA/tasks" });
+      await t.page.evaluate(x => document.documentElement.setAttribute("data-theme", x), theme);
+      const list = t.page.getByRole("list", { name: "طلبات المراجعة المفتوحة" });
+      await list.waitFor({ timeout: 20000 });
+      await t.page.waitForTimeout(500);
+      check(where + " staff", (await list.innerText()).includes("يظنّها الطالب 88") && await list.getByRole("button", { name: "صُحّحت العلامة" }).isDisabled(), "the teacher reads the request; «corrected» waits for the correction");
+      const to = await overflow(t.page);
+      check(where + " staff overflow", to <= 0, to > 0 ? "horizontal overflow " + to + " px" : "no horizontal overflow");
+      await axe(t.page, where + " staff");
+      await t.page.screenshot({ path: path.join(out, "13-staff-" + width + "-" + theme + ".png"), fullPage: true });
+      await list.getByRole("button", { name: "العلامة صحيحة كما هي" }).click();
+      await t.page.getByText(/^لا طلب مفتوح/).waitFor({ timeout: 10000 });
+      await t.ctx.close();
+      const back = await call("GET", "/api/student-bagrut-review", undefined, { "x-student-token": studentTok, authorization: "Bearer " + studentTok });
+      check(where + " answer", back.json.reviews[0].answer === "confirmed" && !JSON.stringify(back.json).includes("معلّمة"), "the student reads the answer, without a name");
+    });
+  }
+}
+
 await browser.close();
 server.close();
 fs.writeFileSync(path.join(out, "record.json"), JSON.stringify({ ...record, api: apiLog }, null, 2));

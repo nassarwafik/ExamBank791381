@@ -84,7 +84,7 @@ describe("BGR9 — the owner deletes only an EMPTY layer, named again, with a re
     const keptBefore = KEPT.map(k => [k, JSON.stringify(p.mem.names(k).map(n => [n, p.mem.getJson(n)]))]);
     const namesBefore = new Set(p.mem.names(""));
     const r = await del({ confirmLabel: "  " + LABEL + " " });                                           // the name, as typed
-    expect([r.status, r.jsonBody.erased]).toEqual([200, { students: 2, ruleSets: 1, imports: 1, snapshots: 0, settings: 1, pointers: 1 }]);
+    expect([r.status, r.jsonBody.erased]).toEqual([200, { students: 2, ruleSets: 1, imports: 1, snapshots: 0, reviews: 0, settings: 1, pointers: 1 }]);
     const gone = [...namesBefore].filter(n => !p.mem.has(n)).sort();
     const allowed = n => n === cohortDocName(cohortId) || n === settingsName(cohortId) || n === homeroomPointerName("cZ")
       || ["students/", "rulesets/", "imports/"].some(f => n.startsWith(dataPrefix(cohortId) + f));

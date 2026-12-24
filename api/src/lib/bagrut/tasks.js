@@ -4,6 +4,7 @@ const { activeRules, readSettings } = require("./rulesets");
 const { readRosterRecords, responsibleOf } = require("./records");
 const { readScopeRoster, ownsClassroom } = require("./scope");
 const { studentCardView } = require("./student-card");
+const { readReviewsOf } = require("./reviews");
 
 // BGR52 — «بجروتي+»: tasks and alerts (docs/enterprise-bagrut-bgr-plan.md §64). A task is an intervention of a student's record
 // (lib/bagrut/records.js) with somebody responsible for it. This file says WHO may be responsible, which exams of a scope are ahead, and
@@ -65,13 +66,13 @@ function examsAhead({ compiled, settings, homerooms, today, until = null }) {
 
 /**
  * The numbers of an account's OWN scopes (lib/bagrut/scope.js listAlertScopes: the active layers it coordinates and its homeroom
- * classes): its due tasks, and the exams of the next days. NUMBERS ONLY — no student, no name, no grade, no exam's name: this is
+ * classes): its due tasks, the students' open review requests (BGR57, §65), and the exams of the next days. NUMBERS ONLY — no student, no name, no grade, no exam's name: this is
  * answered before the coordinator's second factor (owner decision 2026-12-24: «a number on the button, no names»).
- * → { due, exams, scopes: [{ cohortId, scope, classId?, due, exams }] }; the totals count a task or an exam once, however many of the
+ * → { due, reviews, exams, scopes: [{ cohortId, scope, classId?, due, reviews, exams }] }; the totals count a task, a request or an exam once, however many of the
  * account's scopes hold it.
  */
 async function accountAlerts(container, account, scopes, { today, deps = {} }) {
-  const due = new Set(), exams = new Set(), out = [];
+  const due = new Set(), reviews = new Set(), exams = new Set(), out = [];
   const layers = new Map();   // a layer is read once, also when a class of it is asked for beside it
   for (const scope of [...scopes].sort((a, b) => (a.via === "layer" ? 0 : 1) - (b.via === "layer" ? 0 : 1))) {
     const { cohortId } = scope.cohort;
@@ -79,7 +80,8 @@ async function accountAlerts(container, account, scopes, { today, deps = {} }) {
     if (!read || !scope.classIds.every(id => read.classIds.includes(id))) {
       const homerooms = await readRosterRecords(container, cohortId, await readScopeRoster(container, scope, deps));
       const rules = await activeRules(container, cohortId, deps);
-      read = { classIds: scope.classIds, homerooms, compiled: rules ? rules.compiled : null, settings: await readSettings(container, cohortId, deps) };
+      read = { classIds: scope.classIds, homerooms, compiled: rules ? rules.compiled : null, settings: await readSettings(container, cohortId, deps),
+        asked: await readReviewsOf(container, cohortId, homerooms.flatMap(h => h.students.map(s => s.userId))) };
       if (scope.via === "layer") layers.set(cohortId, read);
     }
     const homerooms = read.homerooms.filter(h => scope.classIds.includes(h.classId)), mine = new Set();
@@ -87,11 +89,14 @@ async function accountAlerts(container, account, scopes, { today, deps = {} }) {
       if (isDue(iv, today) && responsibleOf(iv) === account) mine.add(cohortId + "|" + s.userId + "|" + iv.interventionId);
     }
     const near = examsAhead({ compiled: read.compiled, settings: read.settings, homerooms, today, until: addDays(today, EXAM_ALERT_DAYS) }).map(e => cohortId + "|" + e.date + "|" + e.questionnaire);
+    const here = new Set(homerooms.flatMap(h => h.students.map(s => s.userId)));
+    const waiting = read.asked.filter(a => here.has(a.studentId)).flatMap(a => a.reviews.filter(r => r.status === "open").map(r => cohortId + "|" + a.studentId + "|" + r.reviewId));
     for (const id of mine) due.add(id);
+    for (const id of waiting) reviews.add(id);
     for (const id of near) exams.add(id);
-    out.push({ cohortId, scope: scope.via, ...(scope.via === "homeroom" ? { classId: scope.classIds[0] } : {}), due: mine.size, exams: near.length });
+    out.push({ cohortId, scope: scope.via, ...(scope.via === "homeroom" ? { classId: scope.classIds[0] } : {}), due: mine.size, reviews: waiting.length, exams: near.length });
   }
-  return { due: due.size, exams: exams.size, scopes: out };
+  return { due: due.size, reviews: reviews.size, exams: exams.size, scopes: out };
 }
 
 module.exports = { EXAM_ALERT_DAYS, isDue, readTaskStaff, assignableIn, examsAhead, accountAlerts };

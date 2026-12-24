@@ -12,8 +12,9 @@ const { EXAM_ALERT_DAYS, readTaskStaff, examsAhead, accountAlerts } = require(".
 // BGR52 — «بجروتي+»: tasks and alerts (docs/enterprise-bagrut-bgr-plan.md §64). Read only: a task itself is an operation of the records
 // route (bagrut-records.js), recorded like every other change.
 //
-//   GET /api/bagrut-tasks                                            → { due, exams, days, scopes } — the caller's own numbers: the due
-//                                                                      tasks he is responsible for and the exams of the next days
+//   GET /api/bagrut-tasks                                            → { due, reviews, exams, days, scopes } — the caller's own numbers: the
+//                                                                      due tasks he is responsible for, the students' open review requests
+//                                                                      (BGR57) and the exams of the next days
 //   GET /api/bagrut-tasks?view=staff&cohortId=&scope=&classId=       → { me, staff } — who may be responsible for a task there
 //   GET /api/bagrut-tasks?view=exams&cohortId=&scope=&classId=       → { today, days, exams } — the exams ahead, with how many wait for each
 //
@@ -38,7 +39,7 @@ async function handler(request, deps = {}, obs = null) {
       const mine = await listAlertScopes(auth.user, { container, nowMs, deps });
       if (!mine.ok) return mine.response;
       const alerts = await accountAlerts(container, mine.account, mine.scopes, { today, deps });
-      try { obs?.logInfo?.("bagrut.alerts.measured", { scopes: mine.scopes.length, due: alerts.due, exams: alerts.exams, durationMs: typeof obs.durationMs === "function" ? obs.durationMs() : null }); } catch { /* a log line never changes an answer */ }
+      try { obs?.logInfo?.("bagrut.alerts.measured", { scopes: mine.scopes.length, due: alerts.due, reviews: alerts.reviews, exams: alerts.exams, durationMs: typeof obs.durationMs === "function" ? obs.durationMs() : null }); } catch { /* a log line never changes an answer */ }
       return reply(200, { ok: true, days: EXAM_ALERT_DAYS, ...alerts });
     }
     if (view !== "staff" && view !== "exams") return reply(404, { ok: false, code: "NOT_FOUND", error: "غير موجود." });

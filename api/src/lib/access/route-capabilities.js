@@ -153,6 +153,8 @@ const ROUTE_CAPABILITIES = Object.freeze({
   "bagrut-history.js": { GET: "bagrut.history.view", revert: "bagrut.history.revert", "*": "bagrut.history.revert" },
   // BGR52 — the caller's own numbers, who may be given a task, and the exams ahead (read only; a task is an operation of the records).
   "bagrut-tasks.js": { GET: "bagrut.grades.view", "*": "bagrut.grades.view" },
+  // BGR57 — the students' review requests: whoever may correct a grade answers one.
+  "bagrut-reviews.js": { GET: "bagrut.grades.view", answer: "bagrut.grades.edit", "*": "bagrut.grades.edit" },
   // BGR4 — the Excel import: the report of a workbook, then applying it.
   "bagrut-import.js": { GET: "bagrut.import.use", preview: "bagrut.import.use", apply: "bagrut.import.use", approve: "bagrut.import.use", cancel: "bagrut.import.use", revert: "bagrut.import.use", "revert-approve": "bagrut.import.use", "revert-cancel": "bagrut.import.use", "*": "bagrut.import.use" },
   // BGR7 — the reports: reading one, and the layer coordinator's export with identity numbers (the scope and a fresh factor decide that).
