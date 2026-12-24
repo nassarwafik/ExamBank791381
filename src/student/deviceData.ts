@@ -9,7 +9,8 @@
 // person using the device neither reads whose data it is nor ever sees it in the app; the student's own explicit sign-out
 // removes all of it (StudentShell, sharedDevice.ts — after asking when a project diagram draft holds a drawing). The course-book tool
 // drafts stay per device (owner decision CE5 §6-2) and are not touched here — except, since B5, the network lab's draft in a student's
-// book, which the project editor's «من مختبر الشبكات» reads: it is the student's own (networkLabDraftKey).
+// book, which the project editor's «من مختبر الشبكات» reads: it is the student's own (networkLabDraftKey), and, since B6, the book's
+// «محرّر المخططات» draft and the «ابنِ الشبكة» exercise drafts in a student's book (bookDiagramDraftKey, networkBuildDraftKeyOf).
 //
 // It is a binding and a privacy measure, not encryption (as B3): the values stay readable in the browser storage, and the server
 // decides nothing from them.
@@ -50,6 +51,18 @@ export const BOOK_DIAGRAM_DRAFT_KEY = "eb.diagramEditor.draft.v1";
 export const NETWORK_LAB_DRAFT_PREFIX = "eb.networkLab.draft.v2:";
 /** The network lab's device-wide draft (CE5): the teacher's book tool bar; before B5 also the students'. Never read for a student. */
 export const BOOK_NETWORK_LAB_DRAFT_KEY = "eb.networkLab.draft.v1";
+// B6 (docs/enterprise-student-book-drafts-b6.md) — in a STUDENT's book, «محرّر المخططات» keeps its draft under the student's opaque owner
+// (one per student, as the book had one per device), and each «ابنِ الشبكة» exercise its network under the owner and a digest of the
+// exercise. The device-wide names (BOOK_DIAGRAM_DRAFT_KEY above, LEGACY_NETWORK_BUILD_DRAFT_PREFIX below) stay the TEACHER's book (CE5,
+// unchanged) and, before B6, every learner's of the device: their owner cannot be known, so a student's pages never read, move or
+// remove them. The tool bar writes the same diagram name from the owner it is given (bookDiagramDraftName.ts, no import; a test pins
+// the two equal).
+export const STUDENT_BOOK_DIAGRAM_DRAFT_PREFIX = "eb.diagramEditor.draft.v2:";
+export const NETWORK_BUILD_DRAFT_PREFIX = "eb.networkBuild.v2:";
+/** An exercise's device-wide draft (labConfig.ts `networkBuildDraftKey`): the teacher's book; before B6 also the students'. */
+export const LEGACY_NETWORK_BUILD_DRAFT_PREFIX = "eb.networkBuild.v1.";
+/** An opaque owner as deviceDataOwner writes it; anything else (an id, a blank) names no draft. */
+export const isDeviceDataOwner = (owner: unknown): owner is string => typeof owner === "string" && /^[0-9a-f]{32}$/.test(owner);
 
 /** The draft of ONE student's diagrams for ONE project ("" without either: the editor then keeps no draft). */
 export function projectDiagramDraftKey(studentId: string, projectCode: string): string {
@@ -61,6 +74,16 @@ export function networkLabDraftKey(studentId: string): string {
   const owner = deviceDataOwner(studentId);
   return owner ? NETWORK_LAB_DRAFT_PREFIX + owner : "";
 }
+/** B6 — the book diagram editor's draft of ONE student ("" without an id, or a blank one: the editor then keeps and reads none). */
+export function bookDiagramDraftKey(studentId: string): string {
+  const owner = deviceDataOwner(studentId);
+  return owner ? STUDENT_BOOK_DIAGRAM_DRAFT_PREFIX + owner : "";
+}
+/** B6 — the draft of ONE «ابنِ الشبكة» exercise (its block id) of ONE learner (the opaque owner the Reader hands to the exercise); ""
+ *  without either, or for anything that is not an opaque owner: the exercise then keeps and reads none. Neither the id nor the
+ *  exercise is in the name. */
+export const networkBuildDraftKeyOf = (owner: string, blockId: string): string =>
+  isDeviceDataOwner(owner) && blockId ? NETWORK_BUILD_DRAFT_PREFIX + owner + ":" + itemName(owner, "network-build", [blockId]) : "";
 /** The visited marks of ONE learner (opaque owner) in one course ("" without either); the course in clear (deviceDataNames.ts). */
 export const visitedKey = (owner: string, courseId: string): string => (owner && courseId ? VISITED_PREFIX + owner + ":" + courseId : "");
 /** The reader position of ONE learner (opaque owner). */
@@ -92,14 +115,33 @@ export function unsavedProjectDiagramCount(studentId: string): number {
   try { return keysWith(s, PROJECT_DIAGRAM_DRAFT_PREFIX + owner + ":").filter(k => holdsDrawing(s.getItem(k))).length; } catch { return 0; }
 }
 
+/** Whether a stored lab network (the network lab's file shape) holds a device. Unreadable → no. */
+function holdsNetwork(raw: string | null): boolean {
+  try {
+    const d = JSON.parse(raw || "null") as unknown;
+    return isRecord(d) && isRecord(d.config) && Array.isArray(d.config.devices) && d.config.devices.length > 0;
+  } catch { return false; }
+}
+
 /** B5 — whether this student's network-lab draft on the device holds a network (a device; «احفظ في ملف» needs one). Unreadable → no. */
 export function unsavedNetworkLab(studentId: string): boolean {
   const key = networkLabDraftKey(studentId), s = store();
   if (!key || !s) return false;
-  try {
-    const d = JSON.parse(s.getItem(key) || "null") as unknown;
-    return isRecord(d) && isRecord(d.config) && Array.isArray(d.config.devices) && d.config.devices.length > 0;
-  } catch { return false; }
+  try { return holdsNetwork(s.getItem(key)); } catch { return false; }
+}
+
+/** B6 — whether this student's book diagram draft on the device holds a drawing (the sign-out asks first). Unreadable → no. */
+export function unsavedBookDiagram(studentId: string): boolean {
+  const key = bookDiagramDraftKey(studentId), s = store();
+  if (!key || !s) return false;
+  try { return holdsDrawing(s.getItem(key)); } catch { return false; }
+}
+
+/** B6 — how many of this student's «ابنِ الشبكة» drafts on the device hold a network (a device). Unreadable → none. */
+export function unsavedNetworkBuildCount(studentId: string): number {
+  const owner = deviceDataOwner(studentId), s = store();
+  if (!owner || !s) return 0;
+  try { return keysWith(s, NETWORK_BUILD_DRAFT_PREFIX + owner + ":").filter(k => holdsNetwork(s.getItem(k))).length; } catch { return 0; }
 }
 
 /** How many «✓ حُلَّ» marks of this student are on the device (the sign-out's question says they go too; owner decision B4-Q3). */
@@ -111,19 +153,21 @@ export function solvedMarkCount(studentId: string): number {
 
 /**
  * At the student's own sign-out: their project diagram drafts, «✓ حُلَّ» marks, visited marks and reader position leave the device
- * with them (with any copy of them still under a name from before B4), and (B5) their network-lab draft. Another learner's data is
- * never touched, nor the device-wide network-lab draft (its owner cannot be known; B5 §3).
+ * with them (with any copy of them still under a name from before B4), (B5) their network-lab draft, and (B6) their book diagram draft
+ * and «ابنِ الشبكة» drafts. Another learner's data is never touched, nor the device-wide drafts of the books (their owner cannot be
+ * known; B5 §3, B6).
  */
 export function clearStudentDeviceData(studentId: string): void {
   const owner = deviceDataOwner(studentId), s = store();
   if (!owner || !s) return;
   try {
-    const own = [PROJECT_DIAGRAM_DRAFT_PREFIX, SOLVED_MARK_PREFIX, VISITED_PREFIX].flatMap(p => keysWith(s, p + owner + ":"))
+    const own = [PROJECT_DIAGRAM_DRAFT_PREFIX, SOLVED_MARK_PREFIX, VISITED_PREFIX, NETWORK_BUILD_DRAFT_PREFIX].flatMap(p => keysWith(s, p + owner + ":"))
       .concat(keysWith(s, LEGACY_VISITED_PREFIX + "student:" + studentId + ":"));
     for (const k of own) s.removeItem(k);
     s.removeItem(readerPositionKey(owner));
     s.removeItem(LEGACY_READER_POSITION_PREFIX + studentId);
     s.removeItem(NETWORK_LAB_DRAFT_PREFIX + owner);                            // B5 — the student's own network-lab draft
+    s.removeItem(STUDENT_BOOK_DIAGRAM_DRAFT_PREFIX + owner);                   // B6 — the student's own book diagram draft
   } catch { /* storage blocked: nothing more to do */ }
 }
 
@@ -144,8 +188,9 @@ const MAX_VISITED = 2000;   // visitedPages.ts keeps at most this many ids per c
  * their names. A reader position or visited marks named by a student id move to that student's opaque name (nothing lost: an entry
  * moves only once its new copy reads back, and visited marks already there are joined, not replaced). The «✓ حُلَّ» marks before B4
  * were one per question for every learner of the device: they cannot be given back to their learner, so they are removed (a mark is
- * a convenience only, never a score — decision D3 of «حلّ وافحص»). The book's own diagram draft (CE5) is left as it is, and so is the
- * network lab's device-wide draft (B5: it may be a teacher's, or any learner's before B5; no student's page reads it).
+ * a convenience only, never a score — decision D3 of «حلّ وافحص»). The book's own diagram draft (CE5) is left as it is, and so are the
+ * network lab's device-wide draft (B5: it may be a teacher's, or any learner's before B5; no student's page reads it) and the
+ * «ابنِ الشبكة» device-wide drafts (B6: the same reasons).
  */
 export function tidyLegacyDeviceData(): void {
   const s = store();
