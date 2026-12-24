@@ -12,6 +12,9 @@ const { handler: reports } = await import("../src/functions/bagrut-reports.js");
 const { totpAt, base32Decode } = await import("../src/lib/identity/totp.js");
 const { suppressSummary } = cjs("../src/lib/bagrut/small-counts.js");
 const { snapshotName, weekDue, weekBefore } = cjs("../src/lib/bagrut/snapshots.js");
+const { scopeReport, summaryOf } = cjs("../src/lib/bagrut/report.js");
+const engine = cjs("../src/lib/shared-finalization/bagrut/engine/index.js");
+const { SEED_RULE_SET } = cjs("../src/lib/shared-finalization/bagrut/seedRuleSet.js");
 const { schoolToday } = cjs("../src/lib/bagrut/clock.js");
 
 let p, cohortId, today;
@@ -24,7 +27,7 @@ const keep = (d, students, eligible) => p.mem.setJson(snapshotName(cohortId, d),
   totals: { students, byStatus: { eligible, missing: students - eligible, at_risk: 0, impossible: 0, needs_decision: 0, other: 0 } }, classes: []
 });
 const kept = () => p.mem.names("platform/bagrut/data/" + cohortId + "/snapshots/");
-const plan = async (studentId, subjects) => expect((await post(records, ALIA, "save", { scope: "homeroom", classId: "cA", students: [{ studentId, expectedRev: 0, ops: [{ kind: "plan.set", trackId: null, subjects, schoolItemsDone: [] }] }] })).status).toBe(200);
+const plan = async (studentId, subjects, trackId = null) => expect((await post(records, ALIA, "save", { scope: "homeroom", classId: "cA", students: [{ studentId, expectedRev: 0, ops: [{ kind: "plan.set", trackId, subjects, schoolItemsDone: [] }] }] })).status).toBe(200);
 
 beforeEach(async () => {
   p = platform();
@@ -45,9 +48,11 @@ beforeEach(async () => {
 
 describe("BGR53 what holds the certificate back, and the exams ahead", () => {
   it("each reason with how many it holds, the most first; a reason of fewer than five is never named", async () => {
-    await plan("s101", ["history", "civics"]);
+    for (const id of ["s101", "s102"]) await plan(id, ["history", "civics"], "ict");                  // two have a track
     const { summary: s } = await summary();
-    expect(s.holds.map(h => [h.kind, h.students])).toEqual(expect.arrayContaining([["trackNotChosen", 8], ["schoolItemMissing", 8]]));
+    const at = kind => s.holds.findIndex(h => h.kind === kind);
+    expect([s.holds[at("trackNotChosen")].students, s.holds[at("schoolItemMissing")].students]).toEqual([6, 8]);
+    expect(at("schoolItemMissing")).toBeLessThan(at("trackNotChosen"));                                // met after it, for every student
     expect(s.holds.map(h => h.students)).toEqual(s.holds.map(h => h.students).sort((a, b) => b - a));
     expect(s.holds.every(h => h.students >= 5 && Object.keys(h).sort().join() === "kind,labels,students,waiting")).toBe(true);
     const some = { passMark: 55, today, totals: { students: 9, byStatus: {} }, classes: [], subjects: [], holds: [{ kind: "a", students: 5 }, { kind: "b", students: 4 }], exams: [] };
@@ -68,6 +73,45 @@ describe("BGR53 what holds the certificate back, and the exams ahead", () => {
     for (const leak of ["s101", "طالب تجريبي", "studentId", "magen"]) expect(text).not.toContain(leak);
   });
 
+  it("a small layer: no reason, and not even whether there is one", () => {
+    const layer = holds => suppressSummary({ passMark: 55, today, totals: { students: 2, byStatus: {} }, classes: [], subjects: [], holds, exams: [{ students: 2 }] });
+    expect(layer([])).toEqual(layer([{ kind: "trackNotChosen", labels: null, waiting: false, students: 2, apart: 0 }]));
+  });
+
+  // The counts of a requirement and of an exam join subjects: less the large one's, shown, they would tell of the small one's.
+  const joined = (small, held) => {
+    const student = (n, subjectId) => ({ studentId: "x" + n, subjects: [{ subjectId }] });
+    const students = [...Array(10).keys()].map(n => student(n, "math3")).concat([...Array(small).keys()].map(n => student(20 + n, "math5")));
+    const labels = { he: "מתמטיקה", ar: "الرياضيات" };
+    return suppressSummary(summaryOf({
+      passMark: 55, today, totals: { students: students.length, byStatus: {} }, classes: [], students, subjects: [{ subjectId: "math3", labels, units: 3, taking: 10, byStanding: {} }, { subjectId: "math5", labels, units: 5, taking: small, byStanding: {} }],
+      slots: [{ name: "الرياضيات", anyOf: ["math3"] }, { name: "الرياضيات", anyOf: ["math5"] }, { name: "أخرى", anyOf: ["math5"] }],
+      holds: ["slotUnreachable", "slotOpen", "slotNotChosen"].map(kind => ({ kind, labels, waiting: kind === "slotOpen", students: new Set(students.slice(0, held).map(s => s.studentId)) })),
+      exams: [{ date: today, session: "", questionnaire: "shared", labels, codes: [], students: students.slice(4).concat(students[4]).map(s => ({ studentId: s.studentId, subjects: s.subjects })) }]
+    }));
+  };
+  it("a requirement or an exam that joins a subject of a few to a large one never tells of the few", () => {
+    const three = joined(3, 8);
+    expect([three.holds.map(h => [h.kind, h.students]), three.moreHolds, three.exams.map(e => e.students)]).toEqual([[["slotNotChosen", 8]], true, [6]]);
+    const five = joined(5, 8);
+    expect([five.holds.map(h => h.kind), five.moreHolds, five.exams.map(e => e.students)]).toEqual([["slotUnreachable", "slotOpen", "slotNotChosen"], false, [11]]);
+    expect(five.holds[1]).toEqual({ kind: "slotOpen", labels: { he: "מתמטיקה", ar: "الرياضيات" }, waiting: true, students: 8 });
+  });
+
+  it("the server counts what the coordinator's dashboard counts: the same reasons, each student once", async () => {
+    const rules = engine.compileRuleSet(SEED_RULE_SET);
+    const records = [...Array(7).keys()].map(n => ({ plan: { trackId: n % 3 ? "main" : null, subjects: n % 2 ? ["history", "civics"] : ["history"], schoolItemsDone: [] }, grades: {}, estimate: null }));
+    const rooms = ["cA", "cB"].map(classId => ({ classId, name: classId, students: records.map((record, n) => ({ userId: "u" + n, displayName: "x", record })) }));
+    const report = scopeReport({ compiled: rules, settings: { sessions: [] }, homerooms: rooms, today }, { holds: true });
+    const mine = new Map();
+    records.forEach((r, n) => {
+      const c = engine.certificateStatus(rules, r.plan, r.grades);
+      for (const h of engine.holdReasons(rules, { plan: r.plan, reasons: c.reasons, standings: new Map(c.subjects.map(x => [x.subjectId, x.standing])) })) mine.set(engine.holdKey(h), (mine.get(engine.holdKey(h)) || 0) + 1);
+    });
+    expect(Object.fromEntries(report.holds.map(h => [engine.holdKey(h), h.students.size]))).toEqual(Object.fromEntries(mine));
+    expect(Math.max(...mine.values())).toBe(7);
+  });
+
   it("the coordinator's report is as it was: no reason counts in it", async () => {
     expect((await get(CARMEL, { scope: "layer" })).jsonBody.report.holds).toBeUndefined();
   });
@@ -84,6 +128,31 @@ describe("BGR53 the layer beside an earlier snapshot", () => {
     expect((await summary()).previous.day).toBe(day(-30));
     keep(day(-7), 4, 1);
     expect((await summary()).previous).toBeNull();
+  });
+});
+
+describe("BGR53 the snapshots are an addition: a report never waits for them", () => {
+  const broken = at => ({ ...p.deps, getContainer: () => new Proxy(p.mem.container, { get: (t, k) => (k === "listBlobsFlat" ? (o => { if (String(o && o.prefix).includes("/snapshots/")) throw new Error("down"); return t.listBlobsFlat(o); }) : typeof t[k] === "function" ? t[k].bind(t) : t[k]) }) });
+  it("when they cannot be listed, both reports are answered without them, and the week's is refused, not guessed", async () => {
+    const ask = (who, scope) => reports(req({ token: p.token[who], query: { cohortId, scope } }), broken());
+    const mine = await ask(CARMEL, "layer"), his = await ask(DANA, "principal");
+    expect([mine.status, mine.jsonBody.snapshotDue, Boolean(mine.jsonBody.report)]).toEqual([200, undefined, true]);
+    expect([his.status, his.jsonBody.previous, Boolean(his.jsonBody.summary)]).toEqual([200, null, true]);
+    expect((await reports(req({ method: "POST", action: "snapshot", body: { cohortId, weekly: true }, token: p.token[CARMEL] }), broken())).status).toBe(503);
+    expect(kept()).toEqual([]);
+  });
+
+  it("a day that has not come is no snapshot", async () => {
+    keep("9999-99-99", 8, 1);
+    expect(await weekDue(p.mem.container, cohortId, today)).toBe(true);
+  });
+
+  it("an empty layer keeps none by itself", async () => {
+    for (const c of ["cA", "cB"]) await own(p, "remove-homeroom", { cohortId, classId: c });
+    const r = await get(CARMEL, { scope: "layer" });
+    expect([r.status, r.jsonBody.report.totals.students, r.jsonBody.snapshotDue]).toEqual([200, 0, undefined]);
+    expect((await post(reports, CARMEL, "snapshot", { weekly: true })).jsonBody).toEqual({ ok: true, snapshot: null });
+    expect(kept()).toEqual([]);
   });
 });
 

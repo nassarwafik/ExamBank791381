@@ -8,8 +8,10 @@
 //   - the layer's totals by status are shown only for MIN_GROUP students or more;
 //   - a subject taken by fewer than MIN_GROUP students shows how many take it, not their standing (subjects are not summed anywhere);
 //   - BGR53: a reason that holds back fewer than MIN_GROUP students is not listed at all (its very name says something about them): only
-//     that there are more. An exam is listed when a subject somebody still lacks it for is taken by MIN_GROUP students or more,
-//     and how many lack it is null («fewer than 5») below the threshold;
+//     that there are more. Nor is a requirement whose small subjects, together, 1 to MIN_GROUP−1 students take: less the standings
+//     shown of its other subjects, its count would tell theirs. A small layer has neither reasons nor «there are more»;
+//   - BGR53: an exam counts the students of subjects taken by MIN_GROUP or more only (lib/bagrut/report.js summaryOf), is not listed without
+//     one, and how many lack it is null («fewer than 5») below the threshold;
 //   - the trend: each day's totals the same way, and no per-class rows at all (the screen never showed them).
 // The threshold is a constant of the code (the owner's decision to change). Everyone else's reading is unchanged.
 
@@ -35,14 +37,15 @@ function suppressSummary(summary, k = MIN_GROUP) {
   if (!summary) return summary;
   const hidden = hiddenGroups(summary.classes, k);
   const totalsHidden = small(summary.totals.students, k);
+  const named = h => !totalsHidden && h.students >= k && !small(h.apart || 0, k);
   return {
     ...summary,
     minGroup: k,
     totals: { students: summary.totals.students, byStatus: totalsHidden ? null : summary.totals.byStatus, ...(totalsHidden ? { suppressed: true } : {}) },
     classes: summary.classes.map((c, i) => (hidden.has(i) ? { classId: c.classId, name: c.name, students: c.students, byStatus: null, suppressed: true } : c)),
     subjects: summary.subjects.map(x => (small(x.taking, k) ? { ...x, byStanding: null, suppressed: true } : x)),
-    ...(summary.holds ? { holds: summary.holds.filter(h => h.students >= k), moreHolds: summary.holds.some(h => h.students < k) } : {}),
-    ...(summary.exams ? { exams: summary.exams.filter(e => e.taking >= k).map(({ taking: _taking, ...e }) => ({ ...e, students: e.students >= k ? e.students : null })) } : {})
+    ...(summary.holds ? { holds: summary.holds.filter(named).map(({ apart: _apart, ...h }) => h), moreHolds: !totalsHidden && !summary.holds.every(named) } : {}),
+    ...(summary.exams ? { exams: summary.exams.filter(e => !totalsHidden && e.students > 0).map(e => ({ ...e, students: e.students >= k ? e.students : null })) } : {})
   };
 }
 
@@ -54,4 +57,4 @@ function suppressTrendDays(days, k = MIN_GROUP) {
   });
 }
 
-module.exports = { MIN_GROUP, hiddenGroups, suppressSummary, suppressTrendDays };
+module.exports = { MIN_GROUP, small, hiddenGroups, suppressSummary, suppressTrendDays };

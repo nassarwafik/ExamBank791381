@@ -192,13 +192,16 @@ const points = (n: number) => (n === 1 ? "نقطة مئوية" : n === 2 ? "نق
 export function sinceText(s: BagrutSummary, previous: BagrutSummaryAnswer["previous"]): string {
   const now = eligibleOf(s.totals.byStatus), then = previous ? eligibleOf(previous.totals.byStatus) : null;
   if (!previous || now === null || then === null || !s.totals.students || !previous.totals.students) return "";
+  const change = now * previous.totals.students - then * s.totals.students;   // exact: 0% and «أقل من 1%» are not «no change»
   const diff = Math.round((now / s.totals.students) * 100) - Math.round((then / previous.totals.students) * 100);
   return "في " + dateText(previous.day) + " كان المستحقون " + then + " من " + previous.totals.students + " (" + shareText(then, previous.totals.students) + "): "
-    + (diff > 0 ? "ارتفعت النسبة " + points(diff) + "." : diff < 0 ? "انخفضت النسبة " + points(-diff) + "." : "لم تتغيّر النسبة.");
+    + (change === 0 ? "لم تتغيّر النسبة." : (change > 0 ? "ارتفعت النسبة " : "انخفضت النسبة ") + (diff === 0 ? "أقل من نقطة مئوية" : points(Math.abs(diff))) + ".");
 }
 export const fewText = (n: number | null, min: number): string | number => (n === null ? "أقل من " + min : n);
 
-const SUMMARY_NOTE = "أعداد فقط، بلا أسماء ولا علامات. «—» أو «أقل من 5»: مجموعة صغيرة أُخفي عددها حمايةً للخصوصية.";
+const summaryNote = (min: number) => "أعداد فقط، بلا أسماء ولا علامات. «—»: مجموعة فيها أقل من " + min + " طلاب، أو أُخفيت معها كي لا تُستنتج من المجموع. لا يدخل في الامتحانات طلاب مادة يأخذها أقل من " + min + ".";
+/** Reasons that are not named: too few students, or a requirement that would tell of a subject taken by a few. */
+export const otherHolds = (s: BagrutSummary): string => (s.holds.length > 0 ? "وهناك أسباب أخرى" : "هناك أسباب") + " لا تُعرض، لأنها قد تدل على مجموعة فيها أقل من " + (s.minGroup ?? 5) + " طلاب.";
 /** The principal's sheet: the page he reads, on paper. Counts only, from the server's suppressed answer. */
 export function summaryPrint(answer: BagrutSummaryAnswer, s: BagrutSummary, generatedAt: string): PrintReport {
   const min = s.minGroup ?? 5, n = s.totals.students, other = (s.totals.byStatus?.other ?? 0) > 0;
@@ -208,11 +211,11 @@ export function summaryPrint(answer: BagrutSummaryAnswer, s: BagrutSummary, gene
   const sections: PrintSection[] = [
     { title: "الطلاب بحسب حالة الشهادة", columns: ["الصف", "الطلاب", ...statuses.map(statusLabel)], rows: [...s.classes.map(c => line(c.name, c.students, c.byStatus)), ...(s.classes.length > 1 ? [line("المجموع", n, s.totals.byStatus)] : [])] },
     { title: "ما يؤخّر الاستحقاق (قد يؤخّر الطالب أكثر من سبب، فلا تُجمع الأعداد)", columns: ["السبب", "النوع", "الطلاب", "من الطبقة"],
-      rows: [...s.holds.map(h => [holdText(h), h.waiting ? "بانتظار الامتحانات" : "يحتاج قرارًا أو عملًا", h.students, shareText(h.students, n)]), ...(s.moreHolds ? [["أسباب أخرى", "", "أقل من " + min + " في كل سبب", ""]] : [])] },
-    { title: "الامتحانات القادمة", columns: ["التاريخ", "الموعد", "الاستمارة", "الرمز", "طلاب لم يُمتحنوا بعد"], rows: s.exams.map(e => [dateText(e.date), e.session, nameOf(e.labels, e.questionnaire), e.codes.join("، "), fewText(e.students, min)]) },
+      rows: [...s.holds.map(h => [holdText(h), h.waiting ? "بانتظار الامتحانات" : "يحتاج قرارًا أو عملًا", h.students, shareText(h.students, n)]), ...(s.moreHolds ? [[otherHolds(s), "", "", ""]] : [])] },
+    { title: "الامتحانات القادمة", columns: ["التاريخ", "الموعد", "الاستمارة", "الرمز", "طلاب بلا علامة محتسبة"], rows: s.exams.map(e => [dateText(e.date), e.session, nameOf(e.labels, e.questionnaire), e.codes.join("، "), fewText(e.students, min)]) },
     { title: "المواد", columns: ["المادة", "الوحدات", "الطلاب", ...REPORT_STANDINGS.map(standingLabel)], rows: s.subjects.map(x => [nameOf(x.labels, x.subjectId), x.units ?? "", x.taking, ...REPORT_STANDINGS.map(k => (x.byStanding ? x.byStanding[k] ?? 0 : "—"))]) }
   ];
-  return { title: "بجروتي+: ورقة المدير — " + answer.cohort.label, subtitle: SUMMARY_NOTE,
+  return { title: "بجروتي+: ورقة المدير — " + answer.cohort.label, subtitle: summaryNote(min),
     meta: [["الطبقة", answer.cohort.label], ["تاريخ الحالة", dateText(s.today)], ["علامة النجاح", String(s.passMark)], ...(since ? [["مقارنة", since] as [string, string]] : [])],
     columns: [], rows: [], generatedAt, sections: sections.filter(x => x.rows.length > 0) };
 }
@@ -228,7 +231,7 @@ export function meetingPrint(report: BagrutReport, ctx: ReportContext, classId: 
   const next = (id: string) => { const e = report.exams.find(x => x.students.some(y => y.studentId === id)); return e ? dateText(e.date) + ": " + nameOf(e.labels, e.questionnaire) : ""; };
   const rows = [...followUpRows(report).filter(s => s.classId === classId), ...mine.filter(s => s.status === "eligible")].map((s, i) => {
     const asked = highestAsked(s);
-    return [i + 1, s.displayName, statusLabel(s.status), estimateLabel(s.estimate) + (s.estimateDisagrees ? " — يخالف المحسوب" : ""), s.reasons.length ? s.reasons.map(reportReasonText).join(" · ") : "لا ينقصه شيء", asked === null ? "" : asked, next(s.studentId), WRITE] as ExportCell[];
+    return [i + 1, s.displayName, statusLabel(s.status), estimateLabel(s.estimate) + (s.estimateDisagrees ? " — يخالف المحسوب" : ""), s.reasons.length ? s.reasons.map(reportReasonText).join(" · ") : s.status === "eligible" ? "لا ينقصه شيء" : "غير محدَّد", asked === null ? "" : asked, next(s.studentId), WRITE] as ExportCell[];
   });
   return { title: "جلسة الصف — " + className, subtitle: "ورقة للطاقم: فيها أسماء الطلاب ووضعهم، فلا تُوزَّع.", meta: [["الطبقة", ctx.cohortLabel], ["الصف", className], ["الطلاب", String(mine.length)], ["مستحقون", String(mine.filter(s => s.status === "eligible").length)], ["تاريخ الحالة", dateText(report.today)]],
     columns: ["#", "الطالب", "حالة الشهادة", "التقدير اليدوي", "ما ينقصه", "أعلى علامة مطلوبة", "أقرب امتحان", "القرار ومن يتابعه"], rows, generatedAt };
@@ -242,11 +245,12 @@ export function subjectPrint(report: BagrutReport, ctx: ReportContext, subjectId
   const taking = report.students.flatMap(s => { const own = s.subjects.find(x => x.subjectId === subjectId); return own ? [{ s, own }] : []; }).sort((a, b) => order(a.own.standing) - order(b.own.standing));
   const next = (id: string) => { const e = report.exams.find(x => x.students.some(y => y.studentId === id && y.subjects.some(z => z.subjectId === subjectId))); return e ? dateText(e.date) + ": " + nameOf(e.labels, e.questionnaire) : ""; };
   const classes = report.classes.map(c => ({ c, own: taking.filter(x => x.s.classId === c.classId) })).filter(x => x.own.length > 0);
+  const other = taking.some(x => !(REPORT_STANDINGS as readonly string[]).includes(x.own.standing));   // a standing this screen does not know still counts
   const passed = taking.filter(x => x.own.standing === "passed").length;
   return { title: "تقرير مادة — " + name, subtitle: "ورقة للطاقم: فيها أسماء الطلاب وعلاماتهم، فلا تُوزَّع.",
     meta: [["الطبقة", ctx.cohortLabel], ["الوحدات", subject?.units == null ? "—" : String(subject.units)], ["نجحوا", passed + " من " + taking.length + (taking.length ? " (" + shareText(passed, taking.length) + ")" : "")], ["تاريخ الحالة", dateText(report.today)]],
     columns: [], rows: [], generatedAt, sections: [
-      { title: "بحسب الصف", columns: ["الصف", "الطلاب", ...REPORT_STANDINGS.map(standingLabel)], rows: classes.map(({ c, own }) => [c.name, own.length, ...REPORT_STANDINGS.map(k => own.filter(x => x.own.standing === k).length)]) },
+      { title: "بحسب الصف", columns: ["الصف", "الطلاب", ...REPORT_STANDINGS.map(standingLabel), ...(other ? ["غير محدَّد"] : [])], rows: classes.map(({ c, own }) => [c.name, own.length, ...REPORT_STANDINGS.map(k => own.filter(x => x.own.standing === k).length), ...(other ? [own.filter(x => !(REPORT_STANDINGS as readonly string[]).includes(x.own.standing)).length] : [])]) },
       { title: "الطلاب", columns: ["الطالب", "الصف", "الوضع", "العلامة النهائية", "المطلوب", "أقرب امتحان"], rows: taking.map(({ s, own }) => [s.displayName, classNameOf(report, s.classId), standingLabel(own.standing), typeof own.final === "number" ? own.final : "", askText(own.required), next(s.studentId)]) }
     ] };
 }

@@ -15,15 +15,15 @@ const VIEW = "src/bagrutScreens/bagrutReportView.ts", PAGE = "src/bagrutScreens/
 const one = (id, what, file, find, replace) => ({ id: "BGR53-M" + id, what, edits: [{ file, find, replace }] });
 
 export const MUTANTS = [
-  one(1, "a reason of four students is named", SMALL, "summary.holds.filter(h => h.students >= k)", "summary.holds.filter(h => h.students >= k - 1)"),
-  one(2, "that there are other reasons is not said", SMALL, "moreHolds: summary.holds.some(h => h.students < k)", "moreHolds: false"),
-  one(3, "an exam of a subject of a few students is listed", SMALL, "summary.exams.filter(e => e.taking >= k)", "summary.exams"),
+  one(1, "a reason of four students is named", SMALL, "h.students >= k && !small(h.apart", "h.students >= k - 1 && !small(h.apart"),
+  one(2, "that there are other reasons is not said", SMALL, "moreHolds: !totalsHidden && !summary.holds.every(named)", "moreHolds: false"),
+  one(3, "an exam nobody of a shown subject lacks is listed", SMALL, "!totalsHidden && e.students > 0", "!totalsHidden"),
   one(4, "how many of a few lack an exam", SMALL, "students: e.students >= k ? e.students : null", "students: e.students"),
-  one(5, "the size behind the suppression is sent", SMALL, ".map(({ taking: _taking, ...e }) => ({ ...e,", ".map(e => ({ ...e,"),
-  one(6, "the reasons in the order they were met", REPORT, ".sort((a, b) => b.students - a.students)", ""),
-  one(7, "a reason counts one student", REPORT, "holds.get(key).students += 1;", "holds.get(key).students = 1;"),
+  one(5, "the size behind the suppression is sent", SMALL, "summary.holds.filter(named).map(({ apart: _apart, ...h }) => h)", "summary.holds.filter(named)"),
+  one(6, "the reasons in the order they were met", REPORT, ".sort((a, b) => b.students.size - a.students.size)", ""),
+  one(7, "a student in two classes is held back twice", REPORT, "holds.get(key).students.add(s.userId);", "holds.get(key).students.add(room.classId + s.userId);"),
   one(8, "the coordinator's report carries the counts too", ROUTE, "holds: principal });", "holds: true });"),
-  one(9, "yesterday's snapshot is the comparison", SNAP, "(await snapshotDays(container, cohortId)).filter(d => d <= addDays(today, -WEEK))", "(await snapshotDays(container, cohortId)).filter(d => d < today)"),
+  one(9, "yesterday's snapshot is the comparison", SNAP, "(await snapshotDays(container, cohortId, today)).filter(d => d <= addDays(today, -WEEK))", "(await snapshotDays(container, cohortId, today)).filter(d => d < today)"),
   one(10, "the oldest snapshot is the comparison", SNAP, ".slice(-3).reverse();", ".slice(-3);"),
   one(11, "an unreadable snapshot is compared with", SNAP, "docs.findIndex((doc, n) => validSnapshot(doc, cohortId, days[n]))", "docs.length - 1 < 0 ? -1 : 0"),
   one(12, "a small layer's earlier totals are shown", ROUTE, "before ? suppressTrendDays([before]) : []", "before ? [before] : []"),
@@ -36,7 +36,7 @@ export const MUTANTS = [
   one(19, "a homeroom teacher is offered one", ROUTE, "scope.via === \"layer\" && scope.cohort", "scope.cohort"),
   one(20, "the lowest class first", VIEW, "b.eligible / b.students - a.eligible / a.students", "a.eligible / a.students - b.eligible / b.students"),
   one(21, "an empty class has a share", VIEW, "eligible === null || !c.students ? []", "eligible === null ? []"),
-  one(22, "a fall is said to be a rise", VIEW, "(diff > 0 ? \"ارتفعت", "(diff !== 0 ? \"ارتفعت"),
+  one(22, "a fall is said to be a rise", VIEW, "(change > 0 ? \"ارتفعت", "(change !== 0 ? \"ارتفعت"),
   one(23, "a hidden count is printed as 0", VIEW, "shareText(by[k], total) + \")\" : \"\") : \"—\");", "shareText(by[k], total) + \")\" : \"\") : 0);"),
   one(24, "a hidden subject is printed as 0", VIEW, "(x.byStanding ? x.byStanding[k] ?? 0 : \"—\")", "(x.byStanding ? x.byStanding[k] ?? 0 : 0)"),
   one(25, "the sheet leaves out that there are other reasons", VIEW, "...(s.moreHolds ? ", "...(s.moreHolds && !min ? "),
@@ -54,7 +54,23 @@ export const MUTANTS = [
   one(37, "the week's snapshot is not asked for", TAB, "bagrutApi.keepWeek(token, due).then(", "Promise.resolve({ snapshot: null as { day: string } | null }).then("),
   one(38, "a snapshot kept by itself is not said", TAB, "{weekKept && ", "{weekKept === \"-\" && "),
   one(39, "the homeroom teacher has the subject report", TAB, "{layer && report.subjects.length > 0 && (", "{report.subjects.length > 0 && ("),
-  one(40, "a meeting without a class chosen", TAB, "disabled={Boolean(busy) || !cardsClass} onClick={() => void act(\"meeting\"", "disabled={Boolean(busy)} onClick={() => void act(\"meeting\"")
+  one(40, "a meeting without a class chosen", TAB, "disabled={Boolean(busy) || !cardsClass} onClick={() => void act(\"meeting\"", "disabled={Boolean(busy)} onClick={() => void act(\"meeting\""),
+  // the independent review's findings
+  one(41, "a requirement tells of the subject of a few in it", SMALL, " && !small(h.apart || 0, k);", ";"),
+  one(42, "a small layer says whether there is a reason", SMALL, "moreHolds: !totalsHidden && ", "moreHolds: "),
+  one(43, "an exam counts the students of a subject of a few", REPORT, "e.students.filter(x => x.subjects.some(y => !few(y.subjectId)))", "e.students"),
+  one(44, "a student in two classes lacks an exam twice", REPORT, "students: new Set(e.students.filter(x => x.subjects.some(y => !few(y.subjectId))).map(x => x.studentId)).size", "students: e.students.filter(x => x.subjects.some(y => !few(y.subjectId))).length"),
+  one(45, "only the first of the requirements of one name is looked at", REPORT, "slots.set(t.name, (slots.get(t.name) || []).concat(t.anyOf));", "slots.set(t.name, slots.get(t.name) || t.anyOf);"),
+  one(46, "only the open requirement is looked at", REPORT, "h.kind !== \"slotOpen\" && h.kind !== \"slotUnreachable\"", "h.kind !== \"slotOpen\""),
+  one(47, "what waits for the exams is not sent", REPORT, "waiting: h.waiting === true, students: h.students.size", "waiting: false, students: h.students.size"),
+  one(48, "a listing that fails takes the coordinator's report down", ROUTE, "await optional(weekDue(container, cohortId, today), false)", "await weekDue(container, cohortId, today)"),
+  one(49, "… and the principal's page", ROUTE, "await optional(weekBefore(container, cohortId, today), null)", "await weekBefore(container, cohortId, today)"),
+  one(50, "a day that has not come stops the week's snapshot", SNAP, "DAY_RE.test(d) && d <= today", "DAY_RE.test(d)"),
+  one(51, "an empty layer is offered a snapshot", ROUTE, " && report.totals.students > 0 && ", " && "),
+  one(52, "an empty layer keeps one by itself", ROUTE, "if (weekly && !report.totals.students)", "if (weekly && report.totals.students < 0)"),
+  one(53, "a change under one point is «no change»", VIEW, "change === 0 ? \"لم", "diff === 0 ? \"لم"),
+  one(54, "a standing the screen does not know is in no column", VIEW, "const other = taking.some(", "const other = false && taking.some("),
+  one(55, "a status the screen does not know lacks nothing", VIEW, "s.status === \"eligible\" ? \"لا ينقصه", "s.status ? \"لا ينقصه")
 ];
 
 if (isMain(import.meta.url)) runCampaign({ name: "bgr53", title: "BGR53 the principal and the reports", tests: TESTS, mutants: MUTANTS });

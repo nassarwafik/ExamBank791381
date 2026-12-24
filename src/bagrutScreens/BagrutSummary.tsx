@@ -6,7 +6,7 @@ import BagrutTrend from "./BagrutTrend";
 import { printReport } from "../reports/printReport";
 import { shareText } from "./bagrutDashboardView";
 import { holdText } from "./bagrutText";
-import { REPORT_STATUSES, classShares, fewText, sinceText, standingLabel, statusLabel, statusTone, summaryPrint } from "./bagrutReportView";
+import { REPORT_STATUSES, classShares, fewText, otherHolds, sinceText, standingLabel, statusLabel, statusTone, summaryPrint } from "./bagrutReportView";
 
 const STANDINGS = ["passed", "failed", "open", "unreachable", "needsDecision", "invalid"] as const;
 const now = () => new Date().toLocaleString("ar", { numberingSystem: "latn", dateStyle: "medium", timeStyle: "short" } as Intl.DateTimeFormatOptions);
@@ -98,11 +98,11 @@ export default function BagrutSummary({ token, cohortId, archived, onFactorNeede
                 return list.length > 0 && (
                   <div key={String(title)}>
                     <h4>{title}</h4>
-                    <ul className="eb-bg-holds">{list.map(h => <li key={holdText(h)}><bdi>{holdText(h)}</bdi><span><strong>{h.students}</strong> من {s.totals.students} ({shareText(h.students, s.totals.students)})</span></li>)}</ul>
+                    <ul className="eb-bg-holds">{list.map(h => <li key={holdText(h)}><bdi dir="rtl">{holdText(h)}</bdi><span><strong>{h.students}</strong> من {s.totals.students} ({shareText(h.students, s.totals.students)})</span></li>)}</ul>
                   </div>
                 );
               })}
-              {s.moreHolds && <p className="eb-muted">{s.holds.length > 0 ? "وأسباب أخرى" : "أسباب"} عند أقل من {min} طلاب في كل سبب، لا تُعرض حمايةً لخصوصيتهم.</p>}
+              {s.moreHolds && <p className="eb-muted">{otherHolds(s)}</p>}
             </section>
           )}
           {s.exams.length > 0 && (
@@ -110,13 +110,13 @@ export default function BagrutSummary({ token, cohortId, archived, onFactorNeede
               <h3 id="eb-bg-summary-exams">الامتحانات القادمة</h3>
               <div className="eb-bg-scroll" role="region" aria-label="مواعيد الامتحانات القادمة" tabIndex={0}>
                 <table className="eb-bg-table">
-                  <thead><tr><th scope="col">التاريخ</th><th scope="col">الاستمارة</th><th scope="col">الموعد</th><th scope="col">طلاب لم يُمتحنوا بعد</th></tr></thead>
+                  <thead><tr><th scope="col">التاريخ</th><th scope="col">الاستمارة</th><th scope="col">الموعد</th><th scope="col">طلاب بلا علامة محتسبة</th></tr></thead>
                   <tbody>{s.exams.map(e => (
                     <tr key={e.date + "|" + e.questionnaire}><td>{dateText(e.date)}</td><td><bdi>{nameOf(e.labels, e.questionnaire)}</bdi>{e.codes.length > 0 && <span className="eb-muted"> (<bdi>{e.codes.join("، ")}</bdi>)</span>}</td><td><bdi>{e.session}</bdi></td><td>{fewText(e.students, min)}</td></tr>
                   ))}</tbody>
                 </table>
               </div>
-              <p className="eb-muted">لا تُعرض امتحانات مادة يأخذها أقل من {min} طلاب.</p>
+              <p className="eb-muted">لا يدخل هنا طلاب مادة يأخذها أقل من {min}، ولا امتحان لا يخصّ غيرهم.</p>
             </section>
           )}
           {s.subjects.length > 0 && (

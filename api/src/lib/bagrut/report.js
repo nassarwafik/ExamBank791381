@@ -1,5 +1,6 @@
 const engine = require("../shared-finalization/bagrut/engine/index.js");
 const { studentCardView } = require("./student-card");
+const { MIN_GROUP, small } = require("./small-counts");
 
 // BGR7 — «بجروتي+»: the REPORT of a scope — a layer, or one homeroom class (docs/enterprise-bagrut-bgr-plan.md §8, §21).
 //
@@ -82,8 +83,8 @@ function scopeReport({ compiled: c, settings, homerooms, today }, options = {}) 
         const standings = new Map(certificate.subjects.map(x => [x.subjectId, x.standing]));
         for (const h of engine.holdReasons(c, { plan: record.plan, reasons: certificate.reasons, standings })) {
           const key = engine.holdKey(h);
-          if (!holds.has(key)) holds.set(key, { kind: h.kind, labels: h.labels ? labelsOf(h.labels) : null, waiting: h.waiting, students: 0 });
-          holds.get(key).students += 1;
+          if (!holds.has(key)) holds.set(key, { kind: h.kind, labels: h.labels ? labelsOf(h.labels) : null, waiting: h.waiting, students: new Set() });
+          holds.get(key).students.add(s.userId);   // a student in two classes is held back once
         }
       }
       if (options.identity === true) row.identityNumber = String(s.identityNumber || "");
@@ -101,28 +102,37 @@ function scopeReport({ compiled: c, settings, homerooms, today }, options = {}) 
     subjects: c.rules.subjects.filter(s => bySubject.has(s.subjectId)).map(s => ({ subjectId: s.subjectId, labels: labelsOf(s.labels), units: s.units ?? null, ...bySubject.get(s.subjectId) })),
     questionnaires: c.rules.questionnaires.filter(q => usedQuestionnaires.has(q.key)).map(q => ({ key: q.key, labels: labelsOf(q.labels), codes: q.codes.map(String) })),
     schoolItems: c.rules.eligibility.schoolItems.map(i => ({ itemId: i.itemId, labels: labelsOf(i.labels) })),
-    exams, ...(options.holds ? { holds: Array.from(holds.values()).sort((a, b) => b.students - a.students) } : {})
+    exams, ...(options.holds ? { slots: c.rules.tracks.flatMap(t => t.slots.map(x => ({ name: x.labels.ar || x.labels.he, anyOf: x.anyOf }))), holds: Array.from(holds.values()).sort((a, b) => b.students.size - a.students.size) } : {})
   };
 }
 
 /**
  * BGR35 — the PRINCIPAL's reading of a layer (design record §49): COUNTS ONLY, built here and nowhere else, as a whitelist of the
  * report — the totals by status, each class's count by status, each subject's count by standing. BGR53 (§67): how many students each
- * reason holds back, and each exam ahead with how many still lack a grade in it (`taking`: the students of the largest subject it is lacked for, for the
- * suppression). Never a student: no id, no name, no grade, no student's own reasons, no estimate, no card and no identity number.
+ * reason holds back, and each exam ahead with how many still lack a grade in it. Both are of distinct students. A requirement or an exam
+ * may join a small subject to large ones whose counts are shown, and the difference would tell of the small one: so an exam counts only
+ * its students of subjects taken by MIN_GROUP or more, and a requirement says how many take the small ones in it (`apart`, for the
+ * suppression; it never leaves the server). Never a student: no id, no name, no grade, no student's own reasons, no estimate, no card and no identity number.
  */
 function summaryOf(report) {
   const byStatus = bag => Object.fromEntries(Object.entries(bag || {}).map(([k, v]) => [k, Number(v) || 0]));
-  const taking = new Map(report.subjects.map(x => [x.subjectId, Number(x.taking) || 0]));
+  const takers = new Map(), slots = new Map();
+  for (const s of report.students) for (const x of s.subjects) takers.set(x.subjectId, (takers.get(x.subjectId) || new Set()).add(s.studentId));
+  const few = subjectId => small((takers.get(subjectId) || new Set()).size, MIN_GROUP);
+  for (const t of (report.slots || [])) slots.set(t.name, (slots.get(t.name) || []).concat(t.anyOf));
+  const apart = h => {
+    if (h.kind !== "slotOpen" && h.kind !== "slotUnreachable") return 0;
+    return new Set((slots.get(h.labels.ar || h.labels.he) || []).filter(few).flatMap(id => Array.from(takers.get(id)))).size;
+  };
   return {
     passMark: report.passMark, today: report.today,
     totals: { students: Number(report.totals.students) || 0, byStatus: byStatus(report.totals.byStatus) },
     classes: report.classes.map(c => ({ classId: c.classId, name: c.name, students: Number(c.students) || 0, byStatus: byStatus(c.byStatus) })),
     subjects: report.subjects.map(x => ({ subjectId: x.subjectId, labels: x.labels, units: x.units, taking: Number(x.taking) || 0, byStanding: byStatus(x.byStanding) })),
-    holds: (report.holds || []).map(h => ({ kind: h.kind, labels: h.labels, waiting: h.waiting === true, students: Number(h.students) || 0 })),
+    holds: (report.holds || []).map(h => ({ kind: h.kind, labels: h.labels, waiting: h.waiting === true, students: h.students.size, apart: apart(h) })),
     exams: report.exams.map(e => ({
-      date: e.date, session: e.session, questionnaire: e.questionnaire, labels: e.labels, codes: e.codes, students: e.students.length,
-      taking: e.students.flatMap(x => x.subjects.map(y => taking.get(y.subjectId) || 0)).reduce((a, b) => (b > a ? b : a), 0)
+      date: e.date, session: e.session, questionnaire: e.questionnaire, labels: e.labels, codes: e.codes,
+      students: new Set(e.students.filter(x => x.subjects.some(y => !few(y.subjectId))).map(x => x.studentId)).size
     }))
   };
 }

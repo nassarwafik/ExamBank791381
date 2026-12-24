@@ -97,6 +97,8 @@ async function handler(request, deps = {}, obs = null) {
     const read = onlyClass ? { ...scope, classIds: [onlyClass] } : scope;
 
     if (weekly && !(await weekDue(container, cohortId, today))) return reply(200, { ok: true, snapshot: null });
+    // The snapshots are an addition to a reading: when they cannot be read, the report is still answered, without them.
+    const optional = (read, without) => read.catch(e => { obs?.logError?.("bagrut.reports.snapshots.error", e, { action }); return without; });
     const cohort = { cohortId, label: scope.cohort.label, graduationYear: scope.cohort.graduationYear };
     const rules = await activeRules(container, cohortId, deps);
     if (!rules) return snapshotting ? reply(409, { ok: false, code: "BAGRUT_NO_RULESET", error: "لم تُفعَّل مجموعة قواعد لهذه الطبقة بعد." }) : reply(200, { ok: true, via: scope.via, ruleSetId: null, cohort, ...(principal ? { summary: null } : { report: null }) });
@@ -116,11 +118,11 @@ async function handler(request, deps = {}, obs = null) {
     }
     logReportMeasure(obs, { via: scope.via, exported: exporting, cards: cards && !exporting, classes: read.classIds.length, report });
     if (principal) {
-      const before = await weekBefore(container, cohortId, today);
+      const before = await optional(weekBefore(container, cohortId, today), null);
       const [previous = null] = before ? suppressTrendDays([before]) : [];
       return reply(200, { ok: true, via: scope.via, ruleSetId: rules.ruleSetId, cohort, previous: previous && previous.totals.byStatus ? { day: previous.day, totals: previous.totals } : null, summary: suppressSummary(summaryOf(report)) });   // BGR39
     }
-    const snapshotDue = !exporting && !onlyClass && !cards && scope.via === "layer" && scope.cohort.status === "active" && report.totals.students > 0 && await weekDue(container, cohortId, today);
+    const snapshotDue = !exporting && !onlyClass && !cards && scope.via === "layer" && scope.cohort.status === "active" && report.totals.students > 0 && await optional(weekDue(container, cohortId, today), false);
     return reply(200, { ok: true, via: scope.via, ruleSetId: rules.ruleSetId, cohort, report, ...(snapshotDue ? { snapshotDue } : {}) });
   } catch (e) {
     if (!(e instanceof RecordError) && !(e instanceof RulesError)) obs?.logError?.("bagrut.reports.error", e, { action });

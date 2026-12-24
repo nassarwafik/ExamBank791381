@@ -70,19 +70,20 @@ async function readTrend(container, cohortId, classIds = null) {
 }
 
 const addDays = (day, n) => new Date(Date.parse(day + "T00:00:00Z") + n * 86400000).toISOString().slice(0, 10);
-async function snapshotDays(container, cohortId) {
+/** The days kept, up to `today` (a later one is no snapshot of this school's). */
+async function snapshotDays(container, cohortId, today) {
   const prefix = snapshotsPrefix(cohortId);
-  return (await storage.listBlobNames(container, prefix)).filter(n => n.startsWith(prefix) && n.endsWith(".json")).map(n => n.slice(prefix.length, -".json".length)).filter(d => DAY_RE.test(d)).sort();
+  return (await storage.listBlobNames(container, prefix)).filter(n => n.startsWith(prefix) && n.endsWith(".json")).map(n => n.slice(prefix.length, -".json".length)).filter(d => DAY_RE.test(d) && d <= today).sort();
 }
 /** No snapshot in the last WEEK days: this week's is due. */
 async function weekDue(container, cohortId, today) {
-  const days = await snapshotDays(container, cohortId);
+  const days = await snapshotDays(container, cohortId, today);
   return !days.length || days[days.length - 1] <= addDays(today, -WEEK);
 }
 /** The latest readable snapshot at least a week old, to compare today with, or null. At most three are opened. */
 async function weekBefore(container, cohortId, today) {
-  const days = (await snapshotDays(container, cohortId)).filter(d => d <= addDays(today, -WEEK)).slice(-3).reverse();
-  const docs = await storage.downloadManyJson(container, days.map(d => snapshotName(cohortId, d)));
+  const days = (await snapshotDays(container, cohortId, today)).filter(d => d <= addDays(today, -WEEK)).slice(-3).reverse();
+  const docs = await Promise.all(days.map(d => storage.downloadJsonOrNull(container, snapshotName(cohortId, d)).catch(() => null)));   // one that does not open gives way to the next
   const i = docs.findIndex((doc, n) => validSnapshot(doc, cohortId, days[n]));
   return i < 0 ? null : { day: days[i], takenAt: String(docs[i].takenAt || ""), totals: docs[i].totals, classes: [] };
 }

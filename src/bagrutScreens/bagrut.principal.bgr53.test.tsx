@@ -53,6 +53,10 @@ describe("BGR53 the words of the principal's page", () => {
     expect(sinceText(S, was(40, 16))).toMatch(/كان المستحقون 16 من 40 \(40%\): ارتفعت النسبة 7 نقاط مئوية\./);
     expect(sinceText(S, was(40, 30))).toContain("انخفضت النسبة 28 نقطة مئوية.");
     expect(sinceText(S, was(43, 20))).toContain("لم تتغيّر النسبة.");
+    const big = (eligible: number) => ({ ...S, totals: { students: 300, byStatus: by(eligible, 300 - eligible) } });
+    expect(sinceText(big(1), was(300, 0))).toContain("ارتفعت النسبة أقل من نقطة مئوية.");
+    expect(sinceText(big(299), was(300, 300))).toContain("انخفضت النسبة أقل من نقطة مئوية.");
+    expect([sinceText(big(3), was(300, 0)), sinceText(big(6), was(300, 0))].map(x => x.split(": ")[1])).toEqual(["ارتفعت النسبة نقطة مئوية.", "ارتفعت النسبة نقطتين مئويتين."]);
     expect([sinceText(S, null), sinceText(S, was(0, 0)), sinceText({ ...S, totals: { students: 3, byStatus: null } }, was(40, 16))]).toEqual(["", "", ""]);
   });
 
@@ -61,7 +65,7 @@ describe("BGR53 the words of the principal's page", () => {
     expect(p.subtitle).toContain("بلا أسماء ولا علامات");
     expect(p.meta.map(m => m[0])).toEqual(["الطبقة", "تاريخ الحالة", "علامة النجاح", "مقارنة"]);
     expect(status.rows.map(r => r.slice(0, 3))).toEqual([["يب 01", 20, "5 (25%)"], ["يب 02", 20, "15 (75%)"], ["يب 03", 3, "—"], ["المجموع", 43, "20 (47%)"]]);
-    expect(holds.rows).toEqual([["«מגמה»: لم تكتمل", "بانتظار الامتحانات", 12, "28%"], ["لم يُحدَّد المسار", "يحتاج قرارًا أو عملًا", 6, "14%"], ["أسباب أخرى", "", "أقل من 5 في كل سبب", ""]]);
+    expect(holds.rows).toEqual([["«מגמה»: لم تكتمل", "بانتظار الامتحانات", 12, "28%"], ["لم يُحدَّد المسار", "يحتاج قرارًا أو عملًا", 6, "14%"], ["وهناك أسباب أخرى لا تُعرض، لأنها قد تدل على مجموعة فيها أقل من 5 طلاب.", "", "", ""]]);
     expect(exams.rows.map(r => r.at(-1))).toEqual([9, "أقل من 5"]);
     expect(subjects.rows[0].slice(2)).toEqual([3, "—", "—", "—", "—", "—", "—"]);
   });
@@ -77,6 +81,7 @@ describe("BGR55 the staff's sheets", () => {
     expect(String(p.rows[0][7])).toMatch(/^\u00a0{40,}$/);
     expect(p.columns).toHaveLength(p.rows[0].length);
     expect(p.meta).toContainEqual(["مستحقون", "1"]);
+    expect(meetingPrint({ ...R, students: [{ ...student(5, "a", "جديد", "open", null), reasons: [] }] }, CTX, "a", "").rows[0][4]).toBe("غير محدَّد");
   });
 
   it("the subject report: every class that has the subject; who has not passed first; its own next exam, not another subject's", () => {
@@ -85,7 +90,9 @@ describe("BGR55 the staff's sheets", () => {
     expect(classes.rows.map(r => r.slice(0, 5))).toEqual([["يب 01", 3, 1, 1, 1], ["يب 02", 1, 0, 0, 1]]);
     expect(students.rows.map(r => [r[0], r[3]])).toEqual([["طالب تجريبي 3", 40], ["طالب تجريبي 2", ""], ["طالب تجريبي 4", ""], ["طالب تجريبي 1", 80]]);
     expect(students.rows[1].slice(4)).toEqual(["يلزمه 71 في كل مكوّن متبقٍّ", expect.stringContaining("היסטוריה 1")]);
-    expect(subjectPrint({ ...R, students: [student(1, "a", "missing", "جديد", null), ...R.students] }, CTX, "history", "").sections![1].rows[0][0]).toBe("طالب تجريبي 1");
+    const unknown = subjectPrint({ ...R, students: [student(1, "a", "missing", "جديد", null), ...R.students] }, CTX, "history", "").sections!;
+    expect(unknown[1].rows[0][0]).toBe("طالب تجريبي 1");
+    expect([unknown[0].columns.at(-1), unknown[0].rows.map(r => r.at(-1)), classes.columns]).toEqual(["غير محدَّد", [1, 0], expect.not.arrayContaining(["غير محدَّد"])]);
   });
 });
 
@@ -98,7 +105,7 @@ describe("BGR53 the page", () => {
     expect([...shares.querySelectorAll<HTMLElement>(".eb-bg-share-track > span")].map(x => x.style.inlineSize)).toEqual(["75%", "25%"]);
     const holds = screen.getByRole("heading", { name: "ما يؤخّر الاستحقاق" }).closest("section") as HTMLElement;
     expect(within(holds).getAllByRole("listitem").map(x => x.textContent)).toEqual(["لم يُحدَّد المسار6 من 43 (14%)", "«מגמה»: لم تكتمل12 من 43 (28%)"]);
-    expect(holds.textContent).toContain("وأسباب أخرى عند أقل من 5 طلاب");
+    expect(holds.textContent).toContain("وهناك أسباب أخرى لا تُعرض");
     expect(within(screen.getByRole("region", { name: "مواعيد الامتحانات القادمة" })).getAllByRole("row").map(r => r.querySelector("td:last-child")?.textContent)).toEqual([undefined, "9", "أقل من 5"]);
     expect(screen.getByText(/ارتفعت النسبة/)).toBeTruthy();
     printer.ok = false;
