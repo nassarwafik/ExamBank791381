@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { certificateWords, componentText, nameOf, papersOf, requiredText, standingWords, type SbCount, type SbLabels, type SbReason, type SbRequired, type StudentBagrutCard } from "./studentBagrutView";
+import { certificateWords, componentText, gradeOf, nameOf, papersOf, requiredText, standingWords, type SbCount, type SbLabels, type SbReason, type SbRequired, type StudentBagrutCard } from "./studentBagrutView";
 
 /**
  * BGR50 — the student's «ماذا لو؟» (docs/enterprise-bagrut-bgr-plan.md §63; owner decision 2026-12-23): grades the student assumes for
@@ -16,11 +16,6 @@ const isStanding = (s: unknown): s is Standing => Boolean(s && typeof s === "obj
 function answerOf(body: unknown): Answer | null {
   const a = body as Partial<Answer> & { ok?: unknown } | null;
   return a && a.ok === true && isStanding(a.before) && isStanding(a.after) && Array.isArray(a.refused) ? (a as Answer) : null;
-}
-/** «82», or Arabic-Indic digits, as a whole grade 0–100; null otherwise. */
-function gradeOf(text: string): number | null {
-  const t = text.trim().replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x660)).replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 0x6f0));
-  return /^\d{1,3}$/.test(t) && Number(t) <= 100 ? Number(t) : null;
 }
 const finalText = (v: number | null) => (v === null ? "بلا علامة نهائية" : String(v));
 

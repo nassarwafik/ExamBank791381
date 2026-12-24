@@ -355,7 +355,7 @@ function CohortCard({ cohort, token, teachers, busy, school, teacherName, onSign
       {!empty && !deleting && <p className="eb-owner-hint">لحذف الطبقة أزل أولًا صفوفها التربوية ومركّزيها ومديريها ومعلّمي موادها. نزّل نسخة من بيانات الطبقة قبل حذفها إن أردت الاحتفاظ بها.</p>}
       {deleting && empty && (
         <form className="eb-owner-confirm" aria-label={"تأكيد حذف " + who} onSubmit={e => { e.preventDefault(); if (!busy && typed.trim() === cohort.label) { onDelete(typed.trim()); setDeleting(false); } }}>
-          <p>حذف {who} نهائيًّا: تُحذف علامات طلابها في «بجروتي+» وقواعدها وإعداداتها وملفات الاستيراد، ولا يمكن التراجع. يبقى سجلّ تغييرات العلامات وسجلّ التدقيق. الطلاب والصفوف والمعلّمون لا يتأثرون. نزّل نسخة من بيانات الطبقة قبل حذفها إن أردت الاحتفاظ بها («تنزيل نسخة»).</p>
+          <p>حذف {who} نهائيًّا: تُحذف علامات طلابها في «بجروتي+» وطلبات مراجعتها وقواعدها وإعداداتها وملفات الاستيراد، ولا يمكن التراجع. يبقى سجلّ تغييرات العلامات وسجلّ التدقيق. الطلاب والصفوف والمعلّمون لا يتأثرون. نزّل نسخة من بيانات الطبقة قبل حذفها إن أردت الاحتفاظ بها («تنزيل نسخة»).</p>
           <label className="auth-field"><span>اكتب اسم الطبقة للتأكيد</span>
             <div className="auth-input"><input type="text" value={typed} onChange={e => setTyped(e.target.value)} maxLength={80} autoComplete="off" /></div>
           </label>

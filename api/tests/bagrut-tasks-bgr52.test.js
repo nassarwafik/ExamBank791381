@@ -244,7 +244,7 @@ describe("BGR52 the number on the button", () => {
     await sessions([{ sessionId: "w", label: "شتاء", exams: [{ questionnaire: "ict.ext", date: "2026-12-05" }] }]);
     const { due, exams, scopes } = (await get(CARMEL)).jsonBody;
     expect([due, exams]).toEqual([2, 1]);
-    expect(scopes).toEqual([{ cohortId, scope: "layer", due: 2, exams: 1 }, { cohortId, scope: "homeroom", classId: "cA", due: 1, exams: 1 }]);
+    expect(scopes).toEqual([{ cohortId, scope: "layer", due: 2, reviews: 0, exams: 1 }, { cohortId, scope: "homeroom", classId: "cA", due: 1, reviews: 0, exams: 1 }]);
   });
 
   it("numbers only, also before the coordinator's second factor: no name, no student, no exam, no grade", async () => {
@@ -253,7 +253,7 @@ describe("BGR52 the number on the button", () => {
     p.signIn(CARMEL);   // a new session: no second factor passed in it
     expect((await get(CARMEL, { view: "staff", cohortId, ...LAYER })).status).toBe(403);
     const r = await get(CARMEL);
-    expect(r.jsonBody).toEqual({ ok: true, days: 7, due: 1, exams: 1, scopes: [{ cohortId, scope: "layer", due: 1, exams: 1 }] });
+    expect(r.jsonBody).toEqual({ ok: true, days: 7, due: 1, reviews: 0, exams: 1, scopes: [{ cohortId, scope: "layer", due: 1, reviews: 0, exams: 1 }] });
     expect(r.headers["Cache-Control"]).toBe("no-store");
   });
 

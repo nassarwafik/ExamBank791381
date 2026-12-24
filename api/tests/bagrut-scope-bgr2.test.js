@@ -389,9 +389,9 @@ describe("BGR2 — R13: the module is reachable only from its own routes, and te
   const walk = dir => { for (const e of readdirSync(dir, { withFileTypes: true })) { if (e.isDirectory()) walk(join(dir, e.name)); else if (e.name.endsWith(".js")) files.push(join(dir, e.name)); } };
   walk(SRC);
   const rel = f => relative(SRC, f).split("\\").join("/");
-  // BGR6 — the module's routes are its teacher routes (bagrut-*), the owner's (owner-bagrut) and the student's own card (student-bagrut, with its «what if», BGR50,
+  // BGR6 — the module's routes are its teacher routes (bagrut-*), the owner's (owner-bagrut) and the student's own card (student-bagrut, with its «what if», BGR50, and review requests, BGR57,
   // design record §7, §63): what a student session reaches, held to R8 and R9 by student-bagrut-bgr6 and student-bagrut-what-if-bgr50.
-  const MODULE = f => /^lib\/bagrut\//.test(f) || /^functions\/(bagrut-[a-z-]+|owner-bagrut|student-bagrut|student-bagrut-what-if)\.js$/.test(f) || f === "lib/identity/teacher-mfa.js" || /^lib\/shared-finalization\/bagrut\//.test(f);
+  const MODULE = f => /^lib\/bagrut\//.test(f) || /^functions\/(bagrut-[a-z-]+|owner-bagrut|student-bagrut|student-bagrut-what-if|student-bagrut-review)\.js$/.test(f) || f === "lib/identity/teacher-mfa.js" || /^lib\/shared-finalization\/bagrut\//.test(f);
   it("no file outside the module requires lib/bagrut, the coordinator's factor, or names the module's storage prefixes", () => {
     const offenders = [];
     for (const f of files) {

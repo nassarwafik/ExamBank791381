@@ -25,7 +25,7 @@ export const MUTANTS = [
   one(7, "a snapshot whose day is not its name is shown", LIB, "doc.cohortId === cohortId && doc.day === day &&", "doc.cohortId === cohortId &&"),
   one(8, "counts that are not counts are shown", LIB, "DAY_RE.test(doc.day) && validCounts(doc.totals)", "DAY_RE.test(doc.day)"),
   one(9, "the trend is newest first", LIB, ".sort().slice(-MAX_SNAPSHOTS);", ".sort().reverse().slice(-MAX_SNAPSHOTS);"),
-  one(10, "deleting the layer keeps its snapshots", "api/src/lib/bagrut/cohort-delete.js", "[snapshots, \"snapshots\"]]) {", "]) {"),
+  one(10, "deleting the layer keeps its snapshots", "api/src/lib/bagrut/cohort-delete.js", "[snapshots, \"snapshots\"], ", ""),
   one(11, "the screen offers «احفظ لقطة اليوم» on an archived layer", "src/bagrutScreens/BagrutTrend.tsx", "{layer && !archived && <button", "{layer && <button"),
   one(12, "the folded section asks the server before it is opened", "src/bagrutScreens/BagrutTrend.tsx", "    if (!open) return;\n    let live = true;", "    let live = true;")
 ];

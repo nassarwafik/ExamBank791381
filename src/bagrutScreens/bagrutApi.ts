@@ -24,6 +24,14 @@ export type TaskOutcome = "improved" | "unchanged" | "more" | "notDone";
 /** Who may be responsible for a task: the layer's coordinators, and a class's own teacher for that class (names only). */
 export type TaskStaff = { accountId: string; displayName: string; coordinator: boolean; classIds: string[] };
 export type TaskExam = { date: string; session: string; questionnaire: string; labels: SbLabels; codes: string[]; waiting: number };
+// BGR57 — a student's request to check a questionnaire's grade, as the staff see it. `was` / `now`: its marks when asked and as they stand.
+export type ReviewReason = "exam" | "magen" | "missing" | "status";
+export type ReviewAnswer = "corrected" | "confirmed" | "seeTeacher";
+export type ReviewMark = { status: GradeStatus; exam: number | null; magen: number | null };
+type ReviewRow = { studentId: string; displayName: string; className: string; reviewId: string; questionnaire: string; labels: SbLabels; codes: string[]; reason: ReviewReason; expected: number | null; askedAt: string };
+export type OpenReview = ReviewRow & { was: ReviewMark[]; now: ReviewMark[]; changed: boolean };
+export type AnsweredReview = ReviewRow & { answer: ReviewAnswer; answeredAt: string; answeredByName: string };
+export type BagrutReviewList = { ok: true; open: OpenReview[]; answered: AnsweredReview[]; days: number };
 export type BagrutRecord = { rev: number; plan: BagrutPlan; grades: Record<string, BagrutAttempt[]>; estimate: ManualEstimate | null; staffNote: string; interventions?: BagrutIntervention[] };
 export type BagrutSubjectSummary = { standing: SubjectStanding; state: string; final: number | null; passed: boolean | null; missing: string[]; required: RequiredGrade };
 export type BagrutResults = {
@@ -180,6 +188,10 @@ export const bagrutApi = {
   // BGR52 — who may be given a task in the scope (and who is asking), and the exams ahead there.
   taskStaff: (token: string, ref: BagrutScopeRef) => teacherFetchJson<{ ok: true; me: string; staff: TaskStaff[] }>(token, "/api/bagrut-tasks" + query(ref, { view: "staff" }), {}, "تعذّر تحميل أسماء المسؤولين."),
   taskExams: (token: string, ref: BagrutScopeRef) => teacherFetchJson<{ ok: true; today: string; days: number; exams: TaskExam[] }>(token, "/api/bagrut-tasks" + query(ref, { view: "exams" }), {}, "تعذّر تحميل مواعيد الامتحانات."),
+  // BGR57 — the review requests of the scope, and the staff's answer to one (it changes no grade).
+  reviews: (token: string, ref: BagrutScopeRef) => teacherFetchJson<BagrutReviewList>(token, "/api/bagrut-reviews" + query(ref), {}, "تعذّر تحميل طلبات المراجعة."),
+  answerReview: (token: string, ref: BagrutScopeRef, body: { studentId: string; reviewId: string; answer: ReviewAnswer; seen: ReviewMark[] }) =>
+    teacherFetchJson<{ ok: true }>(token, "/api/bagrut-reviews/answer", post({ cohortId: ref.cohortId, scope: ref.scope, classId: ref.classId || "", ...body }), "تعذّر إرسال الردّ."),
   deleteGrade: (token: string, cohortId: string, body: { studentId: string; expectedRev: number; questionnaire: string; attemptId: string }) =>
     teacherFetchJson<{ ok: true; studentId: string; rev: number }>(token, "/api/bagrut-records/delete-grade", post({ cohortId, ...body }), "تعذّر حذف العلامة."),
   changes: (token: string, ref: BagrutScopeRef, at: { since?: string; after?: string } = {}) =>

@@ -4,6 +4,7 @@ import { nameOf } from "../student/studentBagrutView";
 import { SecondFactorCancelled, bagrutApi, type BagrutHomeroom, type BagrutScopeRef, type RecordOp, type TaskExam } from "./bagrutApi";
 import { INTERVENTION_LABEL, OUTCOME_LABEL } from "./bagrutText";
 import { OUTCOME_DAYS, TASK_OUTCOMES, TASK_REFUSAL, TASK_STATE_LABEL, canEditTask, openByState, recentOutcomes, responsibleName, responsibleOf, staffOf, taskDayText, taskRows, taskState, type TaskRow } from "./bagrutTasks";
+import BagrutReviews from "./BagrutReviews";
 import { CloseTask, EditTask } from "./BagrutTaskParts";
 import { daysBetween, inDays } from "./examDays";
 import { useSchoolDay } from "./useSchoolDay";
@@ -54,12 +55,12 @@ function ExamCalendar({ token, scopeRef, today, run }: { token: string; scopeRef
 }
 
 /**
- * BGR52 — «بجروتي+»: «المهام والمواعيد» (design record §64): the open tasks of the scope — the teacher's own first — by what is late,
+ * BGR52 — «بجروتي+»: «المهام والمواعيد» (design record §64): the students' review requests (BGR57, §65), the open tasks of the scope — the teacher's own first — by what is late,
  * today, ahead or undated; how the tasks of the last month ended; and the exams ahead. A task is an intervention of the student's record:
  * «أُنجز» asks how it ended, and the coordinator gives a task to somebody else or moves it. The server decides and records each change.
  */
-export default function BagrutTasks({ token, scopeRef, homerooms, archived, filter, onFilter, onOpenStudent, onSaved }: {
-  token: string; scopeRef: BagrutScopeRef; homerooms: BagrutHomeroom[]; archived: boolean; filter: TaskFilter; onFilter: (f: TaskFilter) => void; onOpenStudent: (studentId: string) => void; onSaved: () => Promise<void>;
+export default function BagrutTasks({ token, scopeRef, homerooms, archived, filter, onFilter, onOpenStudent, onSaved, onAnswered }: {
+  token: string; scopeRef: BagrutScopeRef; homerooms: BagrutHomeroom[]; archived: boolean; filter: TaskFilter; onFilter: (f: TaskFilter) => void; onOpenStudent: (studentId: string) => void; onSaved: () => Promise<void>; onAnswered?: () => void;
 }) {
   const today = useSchoolDay();
   const { run, prompt } = useSecondFactorRetry(token);
@@ -96,6 +97,7 @@ export default function BagrutTasks({ token, scopeRef, homerooms, archived, filt
 
   return (
     <div className="eb-bg-dashboard">
+      <BagrutReviews token={token} scopeRef={scopeRef} archived={archived} run={run} onOpenStudent={onOpenStudent} onAnswered={onAnswered} />
       <p className="eb-muted">المهمة تدخّل مسجَّل لطالب، وله مسؤول وموعد. تُضاف من بطاقة الطالب، ولا يراها الطالب.</p>
       {staffError && <p className="eb-bg-warning" role="alert">أسماء المسؤولين غير محمّلة، فتظهر كل المهام. {staffError} <button type="button" className="eb-bg-link" onClick={retry}>إعادة المحاولة</button></p>}
       <ul className="eb-bg-counts" aria-label="المهام المفتوحة">

@@ -35,7 +35,7 @@ export const MUTANTS = [
   one(18, "a finished task is counted", LIB, 'iv.status === "open" && typeof iv.followUp', "typeof iv.followUp"),
   one(19, "an exam of the eighth day is counted", LIB, "until: addDays(today, EXAM_ALERT_DAYS)", "until: addDays(today, EXAM_ALERT_DAYS + 1)"),
   one(20, "today's exam is over", LIB, "e.date >= today && (until", "e.date > today && (until"),
-  one(21, "a task held by two of his scopes counts twice", LIB, "return { due: due.size, exams: exams.size, scopes: out };", "return { due: out.reduce((n, s) => n + s.due, 0), exams: exams.size, scopes: out };"),
+  one(21, "a task held by two of his scopes counts twice", LIB, "return { due: due.size, reviews: reviews.size, exams: exams.size, scopes: out };", "return { due: out.reduce((n, s) => n + s.due, 0), reviews: reviews.size, exams: exams.size, scopes: out };"),
   one(22, "an archived layer alerts", SCOPE, "if (entry.archived || (!entry.layer", "if ((!entry.layer"),
   one(23, "a view resolves no scope", ROUTE, "if (!scope.ok) return scope.response;", "if (!scope.ok && scope.never) return scope.response;"),
   one(24, "a failed read is «no tasks»", ROUTE, "return { status: 503,", "return { status: 200,"),
@@ -70,7 +70,7 @@ export const MUTANTS = [
   one(40, "the button's number is not asked for again after a change", "src/bagrutScreens/BagrutPage.tsx", "await reload(); onTasksChanged?.();", "await reload();"),
   one(41, "a failure clears the number", ENTRY, "if (live && j && Array.isArray(j.scopes)) setAnswer(", "if (live && !j) setAnswer(null); else if (live && j && Array.isArray(j.scopes)) setAnswer("),
   one(42, "the numbers are asked for by an account outside the module", ENTRY, "if (!enabled || !token) return;\n    let live = true;\n    const asked", "if (!token) return;\n    let live = true;\n    const asked"),
-  one(43, "the shell shows a zero", "src/shell/TeacherAppShell.tsx", "bagrutAlerts.due + bagrutAlerts.exams > 0", "bagrutAlerts.due + bagrutAlerts.exams >= 0"),
+  one(43, "the shell shows a zero", "src/shell/TeacherAppShell.tsx", "alertsTotal(bagrutAlerts) > 0", "alertsTotal(bagrutAlerts) >= 0"),
   one(44, "on a phone the number is nowhere at sight", "src/shell/TeacherAppShell.tsx", "{bagrutNumber && <span className=\"eb-bottom-badge\"", "{bagrutNumber && drawerOpen && <span className=\"eb-bottom-badge\"")
 ];
 

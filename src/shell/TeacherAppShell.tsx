@@ -14,7 +14,7 @@ import {
 } from "./teacherNav";
 import TeacherIdentity from "../teacher/TeacherIdentity";
 import { navAllowed, firstAllowed, type TeacherAccessView } from "./teacherAccess";
-import { alertsText } from "../bagrutScreens/bagrutEntry";   // BGR52
+import { alertsText, alertsTotal } from "../bagrutScreens/bagrutEntry";   // BGR52
 import QuickNavSearch from "./QuickNavSearch";
 import TrialNotice, { type TeacherTrialView } from "./TrialNotice";
 import ThemeSwitch from "../ui/ThemeSwitch";
@@ -73,8 +73,8 @@ type Props = {
   school?: SchoolBadgeView | null;
   /** BGR5 — the account has a layer or a homeroom class in «بجروتي+» (the server's answer). Absent / false: the destination is not offered. */
   bagrut?: boolean;
-  /** BGR52 — the teacher's own due Bagrut tasks and near exams (numbers only; the server's answer). */
-  bagrutAlerts?: { due: number; exams: number; days: number } | null;
+  /** BGR52 — the teacher's own due Bagrut tasks, open review requests (BGR57) and near exams (numbers only; the server's answer). */
+  bagrutAlerts?: { due: number; reviews?: number; exams: number; days: number } | null;
   /** TV9 — the account is an officer, a homeroom teacher or a project supervisor in «تطوعي+» (the server's answer). Absent / false: not offered. */
   volunteer?: boolean;
   children: ReactNode;
@@ -142,7 +142,7 @@ export default function TeacherAppShell({ nav, projectReadyTotal, projectSelfRep
   function navigate(id: TeacherNavId) { onNavigate(id); setDrawerOpen(false); }
 
   // BGR52 — the number of the «بجروتي+» button; on a phone that button is inside «المزيد», so «المزيد» carries it too.
-  const bagrutNumber = bagrut && bagrutAlerts && bagrutAlerts.due + bagrutAlerts.exams > 0 ? bagrutAlerts : null;
+  const bagrutNumber = bagrut && bagrutAlerts && alertsTotal(bagrutAlerts) > 0 ? bagrutAlerts : null;
   function navButton(id: TeacherNavId, variant: "" | "group-head" | "child" = "") {
     if (!navAllowed(id, access)) return null;                               // P3-C: a tool not enabled for this teacher is not offered
     const Icon = ICONS[id];
@@ -169,7 +169,7 @@ export default function TeacherAppShell({ nav, projectReadyTotal, projectSelfRep
         )}
         {alerts && (
           <span className="eb-nav-badge">
-            {alerts.due + alerts.exams}
+            {alertsTotal(alerts)}
             <VisuallyHidden>{" — " + alertsText(alerts, alerts.days)}</VisuallyHidden>
           </span>
         )}
@@ -330,7 +330,7 @@ export default function TeacherAppShell({ nav, projectReadyTotal, projectSelfRep
           })}
           <button ref={moreButtonRef} type="button" className="eb-bottom-link eb-bottom-more" aria-expanded={drawerOpen} aria-controls="eb-sidebar" onClick={() => openDrawer("more")}>
             <IconMenu size={22} /><span className="eb-bottom-label">المزيد</span>
-            {bagrutNumber && <span className="eb-bottom-badge">{bagrutNumber.due + bagrutNumber.exams}<VisuallyHidden>{" — " + NAV_LABELS[BAGRUT_NAV] + ": " + alertsText(bagrutNumber, bagrutNumber.days)}</VisuallyHidden></span>}
+            {bagrutNumber && <span className="eb-bottom-badge">{alertsTotal(bagrutNumber)}<VisuallyHidden>{" — " + NAV_LABELS[BAGRUT_NAV] + ": " + alertsText(bagrutNumber, bagrutNumber.days)}</VisuallyHidden></span>}
           </button>
         </nav>
       )}
