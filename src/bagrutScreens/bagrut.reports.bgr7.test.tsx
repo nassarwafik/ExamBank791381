@@ -147,7 +147,7 @@ describe("BGR7 the coordinator's «التقارير» and the export with the id
     await openTab("التقارير");
     const print = await screen.findByRole("button", { name: "طباعة بطاقات الطلاب" });
     expect((print as HTMLButtonElement).disabled).toBe(true);
-    fireEvent.change(screen.getByLabelText("بطاقات صف"), { target: { value: "cB" } });
+    fireEvent.change(screen.getByLabelText("الصف"), { target: { value: "cB" } });
     fireEvent.click(print);
     await waitFor(() => expect(printed).toHaveLength(1));
     const titles = (printed[0].sections || []).map(s => s.title).join("|");

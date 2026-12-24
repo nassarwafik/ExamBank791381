@@ -7,6 +7,9 @@
 //     from the smallest up until the hidden set is empty, or holds two classes or more AND MIN_GROUP students or more together;
 //   - the layer's totals by status are shown only for MIN_GROUP students or more;
 //   - a subject taken by fewer than MIN_GROUP students shows how many take it, not their standing (subjects are not summed anywhere);
+//   - BGR53: a reason that holds back fewer than MIN_GROUP students is not listed at all (its very name says something about them): only
+//     that there are more. An exam is listed when a subject somebody still lacks it for is taken by MIN_GROUP students or more,
+//     and how many lack it is null («fewer than 5») below the threshold;
 //   - the trend: each day's totals the same way, and no per-class rows at all (the screen never showed them).
 // The threshold is a constant of the code (the owner's decision to change). Everyone else's reading is unchanged.
 
@@ -37,7 +40,9 @@ function suppressSummary(summary, k = MIN_GROUP) {
     minGroup: k,
     totals: { students: summary.totals.students, byStatus: totalsHidden ? null : summary.totals.byStatus, ...(totalsHidden ? { suppressed: true } : {}) },
     classes: summary.classes.map((c, i) => (hidden.has(i) ? { classId: c.classId, name: c.name, students: c.students, byStatus: null, suppressed: true } : c)),
-    subjects: summary.subjects.map(x => (small(x.taking, k) ? { ...x, byStanding: null, suppressed: true } : x))
+    subjects: summary.subjects.map(x => (small(x.taking, k) ? { ...x, byStanding: null, suppressed: true } : x)),
+    ...(summary.holds ? { holds: summary.holds.filter(h => h.students >= k), moreHolds: summary.holds.some(h => h.students < k) } : {}),
+    ...(summary.exams ? { exams: summary.exams.filter(e => e.taking >= k).map(({ taking: _taking, ...e }) => ({ ...e, students: e.students >= k ? e.students : null })) } : {})
   };
 }
 

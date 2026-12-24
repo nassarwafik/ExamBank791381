@@ -92,8 +92,9 @@ describe("BGR35 what the principal reads", () => {
     expect([r.status, r.jsonBody.via]).toEqual([200, "principal"]);
     expect(r.jsonBody.report).toBeUndefined();
     const s = r.jsonBody.summary;
-    expect(Object.keys(s).sort()).toEqual(["classes", "minGroup", "passMark", "subjects", "today", "totals"]);
+    expect(Object.keys(s).sort()).toEqual(["classes", "exams", "holds", "minGroup", "moreHolds", "passMark", "subjects", "today", "totals"]);
     expect(s.totals.students).toBe(3);
+    expect([s.holds, s.moreHolds, s.exams, r.jsonBody.previous]).toEqual([[], true, [], null]);   // BGR53: of three students, no reason is named
     // BGR39: this layer has 3 students in classes of 2 and 1 — every breakdown is hidden (small-count suppression, design record §53)
     expect(s.totals.byStatus).toBeNull();
     expect(s.classes.map(c => [c.classId, c.students, c.byStatus, Object.keys(c).sort()])).toEqual([["cA", 2, null, ["byStatus", "classId", "name", "students", "suppressed"]], ["cB", 1, null, ["byStatus", "classId", "name", "students", "suppressed"]]]);

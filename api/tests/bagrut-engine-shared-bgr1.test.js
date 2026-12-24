@@ -55,11 +55,12 @@ describe("BGR1 — the engine is pure", () => {
   const code = file => readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
   it("its sources import nothing but each other", () => {
     // BGR50 added assumed.ts: «what if», moved here from the teacher's screen; it reaches only grades and rules.
+    // BGR53 added holds.ts: what holds a certificate back, moved here from the coordinator's dashboard; types only, from certificate and rules.
     // BGR4 added the workbook reading (import/workbook.ts): pure too, and it reaches only the engine.
-    expect(files.map(f => f.slice(SRC.length + 1)).sort()).toEqual(["engine/assumed.ts", "engine/certificate.ts", "engine/grades.ts", "engine/index.ts", "engine/required.ts", "engine/rules.ts", "import/workbook.ts", "seedRuleSet.ts"]);
+    expect(files.map(f => f.slice(SRC.length + 1)).sort()).toEqual(["engine/assumed.ts", "engine/certificate.ts", "engine/grades.ts", "engine/holds.ts", "engine/index.ts", "engine/required.ts", "engine/rules.ts", "import/workbook.ts", "seedRuleSet.ts"]);
     for (const file of files) {
       const imports = [...code(file).matchAll(/(?:from|import)\s+["']([^"']+)["']/g)].map(m => m[1]);
-      expect({ file: file.slice(SRC.length + 1), outside: imports.filter(i => !/^\.\/(rules|grades|required|certificate|assumed|engine\/rules)$/.test(i) && !/^\.\.\/engine\/(rules|grades|certificate)$/.test(i)) }).toEqual({ file: file.slice(SRC.length + 1), outside: [] });
+      expect({ file: file.slice(SRC.length + 1), outside: imports.filter(i => !/^\.\/(rules|grades|required|certificate|assumed|holds|engine\/rules)$/.test(i) && !/^\.\.\/engine\/(rules|grades|certificate)$/.test(i)) }).toEqual({ file: file.slice(SRC.length + 1), outside: [] });
     }
   });
   it("no clock, randomness, environment, network, storage or dynamic code", () => {

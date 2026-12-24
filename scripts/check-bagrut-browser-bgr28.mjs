@@ -27,6 +27,7 @@
 //      and on a phone the summary as cards; no overflow and no serious or critical axe violation.
 //  12. BGR52: the coordinator gives a task to the homeroom teacher; the number is on HER button, and «أُنجز» with an outcome takes it off.
 //  14. BGR51: the simulator on a student's card: two scenarios side by side, another plan, the shortest route; nothing stored.
+//  15. BGR53: the principal's page names nobody and fits a phone; the coordinator's reports keep the week's snapshot once.
 // Tools are measuring instruments, not project dependencies: PLAYWRIGHT_CORE_DIR and AXE_CORE_DIR each name a directory whose
 // node_modules holds playwright-core / axe-core; CHROMIUM_PATH the browser. Output: HARNESS_OUT/<LABEL>/record.json (+ screenshots).
 // Exit 1 when any check fails, 2 when a tool or the build is missing.
@@ -601,6 +602,53 @@ for (const [width, theme] of [[1440, "light"], [390, "light"], [390, "dark"]]) {
     check(where + " nothing stored", JSON.stringify(mem.getJson(recordPath)) === before, "the student's record is as it was");
     await ctx.close();
   });
+}
+
+console.log("15 the principal's page: shares, reasons and exams without a name; the coordinator's sheets");
+{
+  const DANA = "t_00000000000b28d1";
+  await attempt("15 set-up", async () => {
+    mem.setJson(teacherAccountName(DANA), { schemaVersion: 1, accountId: DANA, role: "teacher", username: "bgr28.d1", displayName: "مدير تجريبي", status: "active", credential: { algo: "scrypt" }, authVersion: 1 });
+    token[DANA] = signIn(DANA);
+    for (const [classId, ownerId, first, count] of [["cA", ALIA, 103, 6], ["cB", BASIL, 202, 7]]) {
+      const name = "platform/classes/" + classId + ".json", room = mem.getJson(name);
+      for (let i = 0; i < count; i++) { const id = "s" + (first + i); student(id, classId, ownerId, "طالب تجريبي " + (first + i)); room.studentIds.push(id); }
+      mem.setJson(name, room);
+    }
+    const added = must("principal", await asOwner("add-principal", { cohortId, accountId: DANA }));
+    const own = base32Decode(must("enrol-start", await asTeacher(DANA, "POST", "/api/bagrut-mfa/enrol-start", { enrolmentCode: added.enrolmentCode })).secret);
+    must("enrol-confirm", await asTeacher(DANA, "POST", "/api/bagrut-mfa/enrol-confirm", { code: totpAt(own, Date.now()) }));
+  });
+  for (const [width, theme] of [[1440, "light"], [390, "light"], [390, "dark"]]) {
+    const where = "15 principal at " + width + " " + theme;
+    await attempt(where, async () => {
+      const { ctx, page } = await open(token[DANA], { width, height: width < 600 ? 844 : 900, hash: "#/bagrut/" + cohortId + "/summary" });
+      await page.evaluate(t => document.documentElement.setAttribute("data-theme", t), theme);
+      await page.getByRole("heading", { name: "ما يؤخّر الاستحقاق" }).waitFor({ timeout: 20000 });
+      check(where + " shares", await page.locator(".eb-bg-shares li").count() === 2, "each class has its share");
+      const text = await page.locator(".eb-bg-summary").innerText();
+      check(where + " no name", !text.includes("طالب تجريبي"), "no student is named");
+      await page.waitForTimeout(500);   // the colours of the theme settle
+      const o = await overflow(page);
+      check(where + " overflow", o <= 0, o > 0 ? "horizontal overflow " + o + " px" : "no horizontal overflow");
+      await axe(page, where);
+      await page.locator(".eb-bg-summary").screenshot({ path: path.join(out, "15-principal-" + width + "-" + theme + ".png") });
+      await ctx.close();
+    });
+  }
+  for (const width of [1440, 390]) {
+    const where = "15 the coordinator's reports at " + width;
+    await attempt(where, async () => {
+      const { ctx, page } = await open(token[CARMEL], { width, height: width < 600 ? 844 : 900, hash: "#/bagrut/" + cohortId + "/layer/reports" });
+      await page.getByRole("button", { name: "طباعة ورقة جلسة الصف" }).waitFor({ timeout: 20000 });
+      const o = await overflow(page);
+      check(where + " overflow", o <= 0, o > 0 ? "horizontal overflow " + o + " px" : "no horizontal overflow");
+      await axe(page, where);
+      await page.screenshot({ path: path.join(out, "15-reports-" + width + ".png") });
+      await ctx.close();
+    });
+  }
+  check("15 the week's snapshot", mem.names("platform/bagrut/data/" + cohortId + "/snapshots/").length === 1, "kept once, when the reports were opened");
 }
 
 await browser.close();

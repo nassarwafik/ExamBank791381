@@ -3,9 +3,13 @@ import { errorText } from "../userFacingErrors";
 import { dateText, nameOf } from "../student/studentBagrutView";
 import { bagrutApi, needsSecondFactor, type BagrutScopeRef, type BagrutSummaryAnswer } from "./bagrutApi";
 import BagrutTrend from "./BagrutTrend";
-import { REPORT_STATUSES, standingLabel, statusLabel, statusTone } from "./bagrutReportView";
+import { printReport } from "../reports/printReport";
+import { shareText } from "./bagrutDashboardView";
+import { holdText } from "./bagrutText";
+import { REPORT_STATUSES, classShares, fewText, sinceText, standingLabel, statusLabel, statusTone, summaryPrint } from "./bagrutReportView";
 
 const STANDINGS = ["passed", "failed", "open", "unreachable", "needsDecision", "invalid"] as const;
+const now = () => new Date().toLocaleString("ar", { numberingSystem: "latn", dateStyle: "medium", timeStyle: "short" } as Intl.DateTimeFormatOptions);
 const runDirect = <T,>(call: () => Promise<T>) => call();
 
 /**
@@ -13,12 +17,15 @@ const runDirect = <T,>(call: () => Promise<T>) => call();
  * summaryOf): how many students stand in each certificate status, per class, and each subject by standing; and the layer over time.
  * No student, no name, no grade, nothing to change, no export. Every number is the server's; a refusal is shown as it is.
  * BGR39: a group the server hid (fewer than 5 students, or hidden with one so the totals do not give it back) shows «—».
+ * BGR53 (§67): the shares and the classes beside each other, what holds the certificate back, the exams ahead, today beside the latest
+ * snapshot at least a week old, and the same page on paper.
  */
 export default function BagrutSummary({ token, cohortId, archived, onFactorNeeded }: {
   token: string; cohortId: string; archived: boolean; onFactorNeeded: () => void;
 }) {
   const [answer, setAnswer] = useState<BagrutSummaryAnswer | null>(null);
   const [error, setError] = useState("");
+  const [printFailed, setPrintFailed] = useState(false);
   const [nonce, setNonce] = useState(0);
   const [scopeRef] = useState<BagrutScopeRef>(() => ({ cohortId, scope: "principal" }));
 
@@ -36,6 +43,7 @@ export default function BagrutSummary({ token, cohortId, archived, onFactorNeede
   const s = answer.summary;
   const other = Boolean(s && s.totals.byStatus && (s.totals.byStatus.other ?? 0) > 0);
   const hiddenAny = Boolean(s && (s.totals.byStatus === null || s.classes.some(c => c.byStatus === null) || s.subjects.some(x => x.byStanding === null)));
+  const shares = s ? classShares(s) : [], since = s ? sinceText(s, answer.previous) : "", min = s?.minGroup ?? 5;
   const count = (bag: Record<string, number> | null, key: string) => (bag ? bag[key] ?? 0 : "—");
 
   return (
@@ -48,9 +56,26 @@ export default function BagrutSummary({ token, cohortId, archived, onFactorNeede
           <p className="eb-muted">الحالة كما في {dateText(s.today)} بحسب القواعد الفعّالة للطبقة (علامة النجاح {s.passMark}).</p>
           <ul className="eb-bg-counts" aria-label="الطلاب بحسب حالة الشهادة">
             <li><strong>{s.totals.students}</strong><span>كل الطلاب</span></li>
-            {s.totals.byStatus && REPORT_STATUSES.map(k => <li key={k} className={"is-" + statusTone(k)}><strong>{count(s.totals.byStatus, k)}</strong><span>{statusLabel(k)}</span></li>)}
+            {s.totals.byStatus && REPORT_STATUSES.map(k => <li key={k} className={"is-" + statusTone(k)}><strong>{count(s.totals.byStatus, k)}</strong><span>{statusLabel(k)}</span><span className="eb-muted">{shareText(s.totals.byStatus?.[k] ?? 0, s.totals.students)}</span></li>)}
             {other && <li><strong>{count(s.totals.byStatus, "other")}</strong><span>{statusLabel("other")}</span></li>}
           </ul>
+          {since && <p>{since}</p>}
+          <div className="eb-bg-actions"><button type="button" className="eb-button" onClick={() => setPrintFailed(!printReport(summaryPrint(answer, s, now())))}>طباعة ورقة المدير</button></div>
+          {printFailed && <p className="eb-bg-error" role="alert">تعذّرت الطباعة في هذا المتصفح.</p>}
+          {shares.length > 1 && (
+            <section aria-labelledby="eb-bg-summary-shares">
+              <h3 id="eb-bg-summary-shares">نسبة المستحقين في كل صف</h3>
+              <ul className="eb-bg-shares">
+                {shares.map(c => (
+                  <li key={c.classId}>
+                    <bdi>{c.name}</bdi>
+                    <span className="eb-bg-share-track" aria-hidden="true"><span style={{ inlineSize: (c.eligible / c.students) * 100 + "%" }} /></span>
+                    <span><strong>{shareText(c.eligible, c.students)}</strong> ({c.eligible} من {c.students})</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           {s.classes.length > 0 && (
             <div className="eb-bg-scroll" role="region" aria-label="الحالة بحسب الصف" tabIndex={0}>
               <table className="eb-bg-table">
@@ -63,6 +88,36 @@ export default function BagrutSummary({ token, cohortId, archived, onFactorNeede
                 </tbody>
               </table>
             </div>
+          )}
+          {(s.holds.length > 0 || s.moreHolds) && (
+            <section aria-labelledby="eb-bg-summary-holds">
+              <h3 id="eb-bg-summary-holds">ما يؤخّر الاستحقاق</h3>
+              <p className="eb-muted">قد يؤخّر الطالب أكثر من سبب، فلا تُجمع الأعداد.</p>
+              {[["يحتاج قرارًا أو عملًا", false], ["بانتظار إكمال الامتحانات", true]].map(([title, waiting]) => {
+                const list = s.holds.filter(h => h.waiting === waiting);
+                return list.length > 0 && (
+                  <div key={String(title)}>
+                    <h4>{title}</h4>
+                    <ul className="eb-bg-holds">{list.map(h => <li key={holdText(h)}><bdi>{holdText(h)}</bdi><span><strong>{h.students}</strong> من {s.totals.students} ({shareText(h.students, s.totals.students)})</span></li>)}</ul>
+                  </div>
+                );
+              })}
+              {s.moreHolds && <p className="eb-muted">{s.holds.length > 0 ? "وأسباب أخرى" : "أسباب"} عند أقل من {min} طلاب في كل سبب، لا تُعرض حمايةً لخصوصيتهم.</p>}
+            </section>
+          )}
+          {s.exams.length > 0 && (
+            <section aria-labelledby="eb-bg-summary-exams">
+              <h3 id="eb-bg-summary-exams">الامتحانات القادمة</h3>
+              <div className="eb-bg-scroll" role="region" aria-label="مواعيد الامتحانات القادمة" tabIndex={0}>
+                <table className="eb-bg-table">
+                  <thead><tr><th scope="col">التاريخ</th><th scope="col">الاستمارة</th><th scope="col">الموعد</th><th scope="col">طلاب لم يُمتحنوا بعد</th></tr></thead>
+                  <tbody>{s.exams.map(e => (
+                    <tr key={e.date + "|" + e.questionnaire}><td>{dateText(e.date)}</td><td><bdi>{nameOf(e.labels, e.questionnaire)}</bdi>{e.codes.length > 0 && <span className="eb-muted"> (<bdi>{e.codes.join("، ")}</bdi>)</span>}</td><td><bdi>{e.session}</bdi></td><td>{fewText(e.students, min)}</td></tr>
+                  ))}</tbody>
+                </table>
+              </div>
+              <p className="eb-muted">لا تُعرض امتحانات مادة يأخذها أقل من {min} طلاب.</p>
+            </section>
           )}
           {s.subjects.length > 0 && (
             <section aria-labelledby="eb-bg-summary-subjects">

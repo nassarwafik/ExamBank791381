@@ -36,13 +36,13 @@ describe("BGR31 the layer over time", () => {
     render(<BagrutPage token={p.token[CARMEL]} />);
     fireEvent.click(await screen.findByRole("tab", { name: "التقارير" }));
     const section = await trendSection();
-    expect(await within(section).findByText("لا لقطات بعد.")).toBeTruthy();
+    expect(within(await within(section).findByRole("region", { name: "الاتجاه" })).getAllByRole("row")).toHaveLength(2);   // BGR53: the week's, kept when the tab opened
     fireEvent.click(within(section).getByRole("button", { name: "احفظ لقطة اليوم" }));
     expect(await within(section).findByText(/حُفظت لقطة/)).toBeTruthy();
     const table = await within(section).findByRole("region", { name: "الاتجاه" });
     expect(within(table).getAllByRole("row")).toHaveLength(2);                              // the header and today
     expect(stored()).toHaveLength(1);
-    expect(calls.filter(c => c.method === "POST").map(c => [c.path, c.status])).toEqual([["/api/bagrut-reports/snapshot", 200]]);
+    expect(calls.filter(c => c.method === "POST").map(c => [c.path, c.status])).toEqual([["/api/bagrut-reports/snapshot", 200], ["/api/bagrut-reports/snapshot", 200]]);
   });
 
   it("the homeroom teacher keeps none and reads her class's numbers only", async () => {
