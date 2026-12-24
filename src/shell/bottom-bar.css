@@ -34,6 +34,8 @@
   }
   .eb-bottom-link.is-active { color: var(--eb-primary); font-weight: 700; }
   .eb-bottom-link:focus-visible { outline: 2px solid var(--eb-primary); outline-offset: -4px; }
+  .eb-bottom-more { position: relative; }
+  .eb-bottom-badge { position: absolute; inset-block-start: 4px; inset-inline-start: calc(50% + 6px); min-width: 18px; padding: 0 4px; border-radius: var(--eb-pill); background: var(--eb-warn); color: var(--eb-navy); font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
   .eb-bottom-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   /* The page keeps its last lines above the bar. */
   .eb-shell-main { padding-block-end: calc(56px + env(safe-area-inset-bottom, 0px)); }

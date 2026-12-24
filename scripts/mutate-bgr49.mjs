@@ -50,7 +50,7 @@ export const MUTANTS = [
   one(36, "the class is not applied", UI, "useMemo(() => rowsOf(homerooms, classId)", "useMemo(() => rowsOf(homerooms, \"\")"),
   one(37, "a card opened and closed loses the choice", PAGE, "filter={warned} onFilter={setWarned}", "filter={NO_WARNING_FILTER} onFilter={setWarned}"),
   one(38, "another scope opens with the choice of the one before", PAGE, " setWarned(NO_WARNING_FILTER);", ""),
-  one(39, "the tab has no address", ROUTE, "[\"dashboard\", \"warnings\",", "[\"dashboard\","),
+  one(39, "the tab has no address", ROUTE, "\"tasks\", \"warnings\", \"table\",", "\"tasks\", \"table\","),
   one(40, "«no open intervention» is said of one who has it", UI, "item.open.length ? \"تدخّل مفتوح: \"", "!item.open.length ? \"تدخّل مفتوح: \""),
   one(41, "a second major is silenced like a level", RULES, "const families = levelFamilies(c);", "const families = [...levelFamilies(c), ...(c.track.get(plan.trackId || \"\")?.slots || []).map(s => ({ members: s.anyOf }))];"),
   one(42, "two exams of one name have no number", RULES, "(code ? \" \" + code : \"\")", "\"\""),

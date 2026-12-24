@@ -15,6 +15,8 @@ import { SecondFactorGate } from "./BagrutSecondFactor";
 import BagrutStudentCard from "./BagrutStudentCard";
 import BagrutSubjectSheet from "./BagrutSubjectSheet";
 import BagrutSummary from "./BagrutSummary";
+import BagrutTasks, { type TaskFilter } from "./BagrutTasks";
+import { alertsText, type BagrutAlerts } from "./bagrutEntry";
 import BagrutWarnings from "./BagrutWarnings";
 import { NO_WARNING_FILTER, type WarningFilter } from "./bagrutWarnings";
 import type { StudentTwice } from "./BagrutBuildMissing";
@@ -33,9 +35,9 @@ import "./bagrut.css";
  * after the second factor — and each homeroom class for the teacher who owns it. Nothing here grants anything: every request is
  * decided again on the server, and a refusal is shown as it is.
  *
- *   the coordinator        لوحة الطبقة · الإنذار المبكر (BGR49) · الصفوف والعلامات · التقارير · آخر التغييرات · القواعد والمواعيد · الاستيراد من Excel
+ *   the coordinator        لوحة الطبقة · المهام والمواعيد (BGR52) · الإنذار المبكر (BGR49) · الصفوف والعلامات · التقارير · آخر التغييرات · القواعد والمواعيد · الاستيراد من Excel
  *                          and «بناء الطبقة» where the owner opened it for the layer (BGR44, BagrutBuild.tsx, its own lazy chunk)
- *   the homeroom teacher   جدول الصف · متابعة الصف · الإنذار المبكر · تقارير الصف · آخر التغييرات · القواعد والمواعيد (قراءة)
+ *   the homeroom teacher   جدول الصف · متابعة الصف · المهام والمواعيد · الإنذار المبكر · تقارير الصف · آخر التغييرات · القواعد والمواعيد (قراءة)
  *   the principal (BGR35)  ملخّص الطبقة — counts only, after his second factor; no student, no grade, no tab (BagrutSummary.tsx)
  *   a subject teacher (BGR36) علامات موادي — his subjects' grades of every student, after his second factor (BagrutSubjectSheet.tsx)
  * (BGR7: «التقارير» — the report, its print and its Excel file, the students' own cards for print; BagrutReports.tsx.)
@@ -57,7 +59,9 @@ const routeDoor = (r: BagrutRoute | null) => (r && !("module" in r) ? r.cohortId
 const routeTab = (r: BagrutRoute | null) => (r && !("module" in r) && r.tab ? r.tab : "");
 const routeStudent = (r: BagrutRoute | null) => (r && !("module" in r) && r.studentId ? r.studentId : "");
 
-export default function BagrutPage({ token, onSecretsPending }: { token: string; onSecretsPending?: (pending: boolean) => void }) {
+export default function BagrutPage({ token, onSecretsPending, alerts = null, onTasksChanged }: {
+  token: string; onSecretsPending?: (pending: boolean) => void; alerts?: BagrutAlerts | null; onTasksChanged?: () => void;
+}) {
   // BGR26 (§40): where the URL says to open — read once. It names a door, a tab and a card; the server's answers decide each.
   const [initialRoute] = useState(() => readBagrutRoute());
   const [entries, setEntries] = useState<BagrutEntry[] | null>(null);
@@ -73,6 +77,7 @@ export default function BagrutPage({ token, onSecretsPending }: { token: string;
   const [cardStudent, setCardStudent] = useState(() => routeStudent(initialRoute));
   const [shown, setShown] = useState<DashboardFilter>(NO_FILTER);   // BGR47: what the dashboard shows, kept while a card is open
   const [warned, setWarned] = useState<WarningFilter>(NO_WARNING_FILTER);   // BGR49: … and what the early warning shows
+  const [taskFilter, setTaskFilter] = useState<TaskFilter>("mine");   // BGR52: … and whose tasks are listed
   const [drafts, setDrafts] = useState<Drafts>({});
   // BGR33 (§47): the students whose records moved since this device last showed the scope — counted once per visit of a scope.
   const [fresh, setFresh] = useState<{ scopeKey: string; students: string[] } | null>(null);
@@ -177,7 +182,7 @@ export default function BagrutPage({ token, onSecretsPending }: { token: string;
   async function chooseDoor(next: string) {
     if (next === doorId || (secretsShown.current && !(await leaveSecrets()))) return;
     if (Object.keys(drafts).length && !(await confirm({ title: "علامات غير محفوظة", message: "في الجدول علامات كتبتها ولم تحفظها. الانتقال يتجاهلها.", confirmLabel: "انتقال وتجاهلها", cancelLabel: "البقاء" }))) return;
-    setDrafts({}); setShown(NO_FILTER); setWarned(NO_WARNING_FILTER); setRoster(null); setRules(null); setCardStudent(""); setTab(""); setFactorNeeded(false); setDoorId(next);
+    setDrafts({}); setShown(NO_FILTER); setWarned(NO_WARNING_FILTER); setTaskFilter("mine"); setRoster(null); setRules(null); setCardStudent(""); setTab(""); setFactorNeeded(false); setDoorId(next);
   }
 
   if (unavailable || (entries && doors.length === 0)) {
@@ -186,9 +191,12 @@ export default function BagrutPage({ token, onSecretsPending }: { token: string;
   if (error && !roster) return <div className="eb-bg-state" role="alert"><p>{error}</p><button type="button" className="eb-button" onClick={() => { setError(""); setEntriesNonce(n => n + 1); void reload(); }}>إعادة المحاولة</button></div>;
   if (!entries || !door) return <p className="eb-muted" role="status">جارٍ التحميل...</p>;
 
+  // BGR52: the numbers of the «بجروتي+» button, said where they belong — beside the scope in the list, and on its tab.
+  const alertsOf = (d: Door) => (alerts?.scopes || []).find(s => s.cohortId === d.cohortId && s.scope === d.scope && (s.classId || "") === (d.classId || "")) || null;
+  const doorText = (d: Door) => { const a = alertsOf(d), said = a ? alertsText(a, alerts!.days) : ""; return d.label + (said ? " — " + said : ""); };
   const picker = doors.length > 1 ? (
     <label className="eb-bg-field is-inline eb-bg-door"><span>النطاق</span>
-      <select value={door.id} onChange={e => void chooseDoor(e.target.value)}>{doors.map(d => <option key={d.id} value={d.id}>{d.label}</option>)}</select>
+      <select value={door.id} onChange={e => void chooseDoor(e.target.value)}>{doors.map(d => <option key={d.id} value={d.id}>{doorText(d)}</option>)}</select>
     </label>
   ) : <p className="eb-bg-door"><strong><bdi>{door.label}</bdi></strong></p>;
 
@@ -218,6 +226,8 @@ export default function BagrutPage({ token, onSecretsPending }: { token: string;
   if (!roster || !rules) return <div className="eb-bg-page">{picker}<p className="eb-muted" role="status">جارٍ التحميل...</p>{confirmDialog}</div>;
 
   const layer = door.scope === "layer";
+  const saidHere = alertsOf(door), alertLine = saidHere ? alertsText(saidHere, alerts!.days) : "";
+  const tasksSaved = async () => { await reload(); onTasksChanged?.(); };
   // BGR45: the classes whose students take no subject yet («ما ينقص الطبقة»).
   const withoutSubjects = roster.homerooms.filter(h => h.students.length > 0 && h.students.every(s => s.record.plan.subjects.length === 0)).map(h => h.classId);
   // … and the students counted in two of its classes (an account that joined one, whose own class came in later).
@@ -227,14 +237,15 @@ export default function BagrutPage({ token, onSecretsPending }: { token: string;
   const table = <BagrutClassTable token={token} scopeRef={scopeRef} compiled={compiled} homerooms={roster.homerooms} drafts={drafts} onDrafts={setDrafts} onSaved={reload} onOpenStudent={openStudent} />;
   const dashboard = <BagrutDashboard compiled={compiled} homerooms={roster.homerooms} onOpenStudent={openStudent} filter={shown} onFilter={setShown} />;
   const warnings: TabItem = { id: "warnings", label: "الإنذار المبكر", content: <BagrutWarnings compiled={compiled} homerooms={roster.homerooms} sessions={rules.settings.sessions} filter={warned} onFilter={setWarned} onOpenStudent={openStudent} /> };
+  const tasks: TabItem = { id: "tasks", label: "المهام والمواعيد", content: <BagrutTasks token={token} scopeRef={scopeRef} homerooms={roster.homerooms} archived={door.archived} filter={taskFilter} onFilter={setTaskFilter} onOpenStudent={openStudent} onSaved={tasksSaved} /> };
   const changes = <BagrutChanges token={token} scopeRef={scopeRef} compiled={compiled} homerooms={roster.homerooms} canRevert={layer} onChanged={reload} onOpenStudent={openStudent} />;
   const reports = <BagrutReports token={token} scopeRef={scopeRef} scopeLabel={door.label} classes={roster.homerooms.map(h => ({ classId: h.classId, name: h.name }))} onOpenStudent={openStudent} archived={door.archived} />;
   const rulesTab = <BagrutRules token={token} scopeRef={scopeRef} view={rules} canManage={layer} onChanged={reload} />;
   const tabs: TabItem[] = layer
-    ? [{ id: "dashboard", label: "لوحة الطبقة", content: dashboard }, warnings, { id: "table", label: "الصفوف والعلامات", content: table }, { id: "reports", label: "التقارير", content: reports }, { id: "changes", label: "آخر التغييرات", content: changes },
+    ? [{ id: "dashboard", label: "لوحة الطبقة", content: dashboard }, tasks, warnings, { id: "table", label: "الصفوف والعلامات", content: table }, { id: "reports", label: "التقارير", content: reports }, { id: "changes", label: "آخر التغييرات", content: changes },
        { id: "rules", label: "القواعد والمواعيد", content: rulesTab }, { id: "import", label: "الاستيراد من Excel", content: <BagrutImport token={token} cohortId={door.cohortId} compiled={compiled} onChanged={reload} /> },
        ...(door.build ? [{ id: "build", label: "بناء الطبقة", content: <Suspense fallback={<p className="eb-muted" role="status">جارٍ التحميل...</p>}><BagrutBuild key={door.cohortId} token={token} cohortId={door.cohortId} withoutSubjects={withoutSubjects} twice={twice} onChanged={here => { if (here) setTab("build"); void reload(); }} onOpenTab={t => void selectTab(t)} onSecrets={noteSecrets} /></Suspense> }] : [])]
-    : [{ id: "table", label: "جدول الصف", content: table }, { id: "dashboard", label: "متابعة الصف", content: dashboard }, warnings, { id: "reports", label: "تقارير الصف", content: reports }, { id: "changes", label: "آخر التغييرات", content: changes }, { id: "rules", label: "القواعد والمواعيد", content: rulesTab }];
+    : [{ id: "table", label: "جدول الصف", content: table }, { id: "dashboard", label: "متابعة الصف", content: dashboard }, tasks, warnings, { id: "reports", label: "تقارير الصف", content: reports }, { id: "changes", label: "آخر التغييرات", content: changes }, { id: "rules", label: "القواعد والمواعيد", content: rulesTab }];
   const selected = tabs.some(t => t.id === tab) ? tab : door.build && roster.homerooms.length === 0 ? "build" : tabs[0].id;   // BGR44: an empty layer opens on its building
 
   return (
@@ -248,9 +259,10 @@ export default function BagrutPage({ token, onSecretsPending }: { token: string;
           <button type="button" className="eb-bg-link" onClick={() => setFresh(null)}>إخفاء</button>
         </p>
       )}
+      {alertLine && !cardStudent && selected !== "tasks" && <p className="eb-bg-fresh">{alertLine}. <button type="button" className="eb-bg-link" onClick={() => void selectTab("tasks")}>عرض المهام والمواعيد</button></p>}
       {door.archived && <p className="eb-bg-warning" role="status">هذه الطبقة مؤرشفة: تُقرأ فقط، ولا يُحفظ فيها أي تغيير.</p>}
       {cardStudent
-        ? <BagrutStudentCard key={cardStudent} token={token} scopeRef={scopeRef} compiled={compiled} studentId={cardStudent} sessions={rules.settings.sessions} canDelete={layer} onBack={closeCard} onChanged={reload} />
+        ? <BagrutStudentCard key={cardStudent} token={token} scopeRef={scopeRef} compiled={compiled} studentId={cardStudent} sessions={rules.settings.sessions} canDelete={layer} onBack={closeCard} onChanged={reload} onTasksChanged={onTasksChanged} />
         : <Tabs label="أقسام بجروتي+" tabs={tabs} selectedId={selected} onSelect={t => void selectTab(t)} />}
       {confirmDialog}
     </div>

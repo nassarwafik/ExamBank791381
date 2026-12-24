@@ -48,6 +48,9 @@ describe("BGR34 interventions", () => {
     const list = await within(fold).findByRole("list", { name: "التدخّلات" });
     expect(list.textContent).toContain("تواصل مع الأهل");
     fireEvent.click(within(list).getByRole("button", { name: "أُنجز: تواصل مع الأهل 2026-12-01" }));
+    // BGR52 (§64): «أُنجز» asks how it ended — nothing is saved until the teacher says.
+    expect(interventions("s101").map(i => i.status)).toEqual(["open"]);
+    fireEvent.click(within(list).getByRole("button", { name: "تحسّن" }));
     expect(await screen.findByText("عُلّم التدخّل منجَزًا.")).toBeTruthy();
     expect(interventions("s101").map(i => i.status)).toEqual(["done"]);
   });

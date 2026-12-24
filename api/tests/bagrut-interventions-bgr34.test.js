@@ -55,7 +55,7 @@ describe("BGR34 recording an intervention", () => {
     expect(snapshot(p.mem)).toBe(before);
     await save(ALIA, HOMEROOM, "s101", 0, [add({ note: "نص حرّ-CANARY", followUp: null, details: { x: 1 } })]);
     expect(JSON.stringify(stored("s101"))).not.toContain("CANARY");
-    expect(Object.keys(stored("s101").interventions[0]).sort()).toEqual(["createdAt", "createdBy", "date", "followUp", "interventionId", "status", "type"]);
+    expect(Object.keys(stored("s101").interventions[0]).sort()).toEqual(["assignee", "createdAt", "createdBy", "date", "followUp", "interventionId", "priority", "status", "type"]);   // BGR52: who holds it, how urgent
   });
 
   it("a record keeps at most 50; closing one that does not exist is refused", async () => {

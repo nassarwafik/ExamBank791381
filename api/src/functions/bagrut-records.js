@@ -7,6 +7,7 @@ const { resolveBagrutScope, readScopeRoster, readScopeStudent, bagrutStudentCard
 const { SENSITIVE_WINDOW_MS } = require("../lib/identity/teacher-mfa");
 const { activeRules, RulesError } = require("../lib/bagrut/rulesets");
 const { RecordError, readRecord, saveStudent, readStudentHistory, readRosterRecords, studentResults } = require("../lib/bagrut/records");
+const { readTaskStaff, assignableIn } = require("../lib/bagrut/tasks");
 const { subjectQuestionnaires, subjectRecord, subjectOpsAllowed, subjectCatalog } = require("../lib/bagrut/subject-scope");
 
 // BGR3 — «بجروتي+»: the students' Bagrut records (docs/enterprise-bagrut-bgr-plan.md §7, §17). Route: /api/bagrut-records/{action?}
@@ -15,7 +16,8 @@ const { subjectQuestionnaires, subjectRecord, subjectOpsAllowed, subjectCatalog 
 //                                                                         plan, estimate, staff note) and the engine's results
 //   GET  …&studentId=                                                   → one student's CARD: the same, the identity number, the history
 //   POST save         { cohortId, scope, classId?, students: [{ studentId, expectedRev, ops: [ … ] }] }
-//                      ops: grade.set · estimate.set · note.set · plan.set · intervention.add · intervention.close (BGR34) — a homeroom
+//                      ops: grade.set · estimate.set · note.set · plan.set · intervention.add · intervention.close (BGR34) · intervention.update
+//                      (BGR52: a task is given by the layer's coordinator; a homeroom teacher keeps her own) — a homeroom
 //                      teacher for her class, a coordinator for the layer
 //   GET  ?cohortId=&scope=subject                                       BGR36 — a SUBJECT TEACHER of the layer (owner-assigned, second
 //                                                                         factor): every student of the layer with the grades of HIS subjects'
@@ -42,12 +44,16 @@ const MESSAGES = {
   BAGRUT_OPERATION_UNKNOWN: "عملية غير معروفة.",
   BAGRUT_INTERVENTION_INVALID: "نوع التدخّل أو تاريخه غير صالح.",
   BAGRUT_INTERVENTION_NOT_FOUND: "التدخّل غير موجود.",
+  BAGRUT_ASSIGNEE_INVALID: "لا يمكن إسناد المهمة إلى هذا المسؤول.",
+  BAGRUT_TASK_NEEDS_DAY: "المهمة المسندة إلى غيرك تحتاج موعدًا.",
+  BAGRUT_TASK_NOT_YOURS: "يعدّل هذه المهمة مركّز الطبقة.",
+  BAGRUT_TASK_CLOSED: "أُنجزت هذه المهمة ولا تُعدَّل.",
   BAGRUT_TOO_MANY_INTERVENTIONS: "بلغ سجل الطالب الحدّ الأعلى من التدخّلات.",
   BAGRUT_OPERATIONS_INVALID: "قائمة العمليات غير صالحة.",
   BAGRUT_NOT_YOUR_SUBJECT: "هذه العلامة ليست من مواد تدريسك في هذه الطبقة.",
   AUDIT_UNAVAILABLE: "تعذّر تسجيل العملية، فلم تُنفَّذ. أعد المحاولة."
 };
-const SAVE_OPS = new Set(["grade.set", "estimate.set", "note.set", "plan.set", "intervention.add", "intervention.close"]);
+const SAVE_OPS = new Set(["grade.set", "estimate.set", "note.set", "plan.set", "intervention.add", "intervention.update", "intervention.close"]);
 const MAX_STUDENTS = 60;
 const visibleRecord = record => ({ rev: record.rev, plan: record.plan, grades: Object.fromEntries(Object.entries(record.grades).map(([k, list]) => [k, list.filter(a => a.deleted !== true)])), estimate: record.estimate ?? null, staffNote: String(record.staffNote || ""), interventions: Array.isArray(record.interventions) ? record.interventions : [] });
 
@@ -118,14 +124,23 @@ async function handler(request, deps = {}, obs = null) {
     // Each student is one atomic save; a refused student does not stop the others, and is answered by name.
     const results = [];
     const keys = scope.via === "subject" ? subjectQuestionnaires(rules.compiled, scope.subjectIds) : null;   // BGR36
+    // BGR52 (§64): the layer's coordinator gives a task to whoever may hold one of THIS student; a homeroom teacher only to herself.
+    const layer = scope.via === "layer";
+    let staff = null;
+    const assignable = async (ops, classId) => {
+      if (!layer || !ops.some(op => op.kind.startsWith("intervention.") && op.assignee && op.assignee !== scope.account)) return [];
+      staff = staff || await readTaskStaff(container, scope.cohort, scope.classIds, { nowMs, deps });
+      return assignableIn(staff, classId);
+    };
     for (const item of students) {
       const studentId = String((item && item.studentId) || "");
       const ops = item && Array.isArray(item.ops) ? item.ops : [];
       try {
         if (!ops.every(op => op && SAVE_OPS.has(op.kind))) throw new RecordError(400, "BAGRUT_OPERATION_UNKNOWN");
         if (keys && !subjectOpsAllowed(ops, keys)) throw new RecordError(403, "BAGRUT_NOT_YOUR_SUBJECT");
-        if (!(await readScopeStudent(container, scope, studentId, deps))) { results.push({ studentId, ok: false, code: "BAGRUT_NOT_FOUND" }); continue; }
-        const r = await saveStudent(container, ops, { ...ctx(studentId), expectedRev: item.expectedRev });
+        const found = await readScopeStudent(container, scope, studentId, deps);
+        if (!found) { results.push({ studentId, ok: false, code: "BAGRUT_NOT_FOUND" }); continue; }
+        const r = await saveStudent(container, ops, { ...ctx(studentId), expectedRev: item.expectedRev, manageTasks: layer, assignable: await assignable(ops, found.classId) });
         results.push(r.ok ? { studentId, ok: true, rev: r.rev, changed: r.changed } : { studentId, ok: false, code: r.code, rev: r.rev });
       } catch (e) {
         if (!(e instanceof RecordError) || e.status >= 500) throw e;
