@@ -265,7 +265,7 @@ export default function BagrutStudentCard({ token, scopeRef, compiled, studentId
           {results.estimateDisagrees && <p className="eb-bg-warning">تقدير المربّي اليدوي لا يتفق مع الحالة المحسوبة. راجِع أحدهما.</p>}
         </section>
       )}
-      {compiled && results && <BagrutWhatIf compiled={compiled} record={record} />}
+      {compiled && results && <BagrutWhatIf compiled={compiled} record={record} studentName={card.student.displayName} />}
 
       {compiled && (
         <section className="eb-bg-section" aria-labelledby="eb-bg-card-subjects">

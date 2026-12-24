@@ -26,6 +26,7 @@
 //  11. BGR50: a STUDENT's own card: the days left, the calendar file downloaded, «ماذا لو؟» answered by the server with nothing written,
 //      and on a phone the summary as cards; no overflow and no serious or critical axe violation.
 //  12. BGR52: the coordinator gives a task to the homeroom teacher; the number is on HER button, and «أُنجز» with an outcome takes it off.
+//  14. BGR51: the simulator on a student's card: two scenarios side by side, another plan, the shortest route; nothing stored.
 // Tools are measuring instruments, not project dependencies: PLAYWRIGHT_CORE_DIR and AXE_CORE_DIR each name a directory whose
 // node_modules holds playwright-core / axe-core; CHROMIUM_PATH the browser. Output: HARNESS_OUT/<LABEL>/record.json (+ screenshots).
 // Exit 1 when any check fails, 2 when a tool or the build is missing.
@@ -565,6 +566,41 @@ console.log("13 a grade review request, from the student's card to the teacher's
       check(where + " answer", back.json.reviews[0].answer === "confirmed" && !JSON.stringify(back.json).includes("معلّمة"), "the student reads the answer, without a name");
     });
   }
+}
+
+console.log("14 the simulator on a student's card: two scenarios, another plan, the shortest route");
+for (const [width, theme] of [[1440, "light"], [390, "light"], [390, "dark"]]) {
+  const where = "14 at " + width + " " + theme;
+  await attempt(where, async () => {
+    const recordPath = "platform/bagrut/data/" + cohortId + "/students/s101.json", before = JSON.stringify(mem.getJson(recordPath));
+    const { ctx, page } = await open(token[ALIA], { width, height: width < 600 ? 844 : 900, hash: "#/bagrut/" + cohortId + "/class/cA/table/student/s101" });
+    await page.evaluate(t => document.documentElement.setAttribute("data-theme", t), theme);
+    const fold = page.locator("details.eb-bg-whatif");
+    await fold.locator(":scope > summary").click({ timeout: 20000 });
+    const form = fold.getByRole("form", { name: "افتراض علامة" });
+    await form.getByLabel("الاستمارة").selectOption("history.ext2");
+    await form.getByLabel("علامة افتراضية", { exact: true }).fill("75");
+    await form.getByRole("button", { name: "أضف الافتراض" }).click();
+    await fold.getByRole("button", { name: "سيناريو جديد للمقارنة" }).click();
+    await fold.locator("details.eb-bg-trial > summary").click();
+    const plan = fold.getByRole("group", { name: "خطة السيناريو" });
+    const level = plan.getByLabel(/מתמטיקה/), track = plan.getByLabel("المسار");
+    await track.selectOption({ index: 1 });
+    await level.selectOption("math3");
+    await fold.getByRole("button", { name: "أقصر طريق إلى الشهادة" }).click();
+    const route = fold.getByRole("region", { name: "أقصر طريق إلى الشهادة" });
+    await route.waitFor({ timeout: 10000 });
+    check(where + " route", (await route.innerText()).includes("على الأقل"), "the route names its exams and the lowest grade in each");
+    const table = fold.getByRole("region", { name: "مقارنة السيناريوهات" });
+    check(where + " compare", (await table.locator("thead").innerText()).includes("سيناريو ب"), "the two scenarios stand beside what is on record");
+    await page.waitForTimeout(500);   // the colours of the theme settle
+    const o = await overflow(page);
+    check(where + " overflow", o <= 0, o > 0 ? "horizontal overflow " + o + " px" : "no horizontal overflow");
+    await axe(page, where);
+    await fold.screenshot({ path: path.join(out, "14-simulator-" + width + "-" + theme + ".png") });
+    check(where + " nothing stored", JSON.stringify(mem.getJson(recordPath)) === before, "the student's record is as it was");
+    await ctx.close();
+  });
 }
 
 await browser.close();

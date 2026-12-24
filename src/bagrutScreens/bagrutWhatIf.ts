@@ -30,11 +30,11 @@ export const assumedGrades = (c: CompiledRules, record: BagrutRecord, assumption
 
 export type WhatIfResult = { before: CertificateResult; after: CertificateResult; refused: string[]; changed: { subjectId: string; before: number | null; after: number | null }[] };
 
-/** What the engine says now and with the assumptions; the subjects whose final or standing differs. */
-export function whatIf(c: CompiledRules, record: BagrutRecord, assumptions: readonly Assumption[]): WhatIfResult {
+/** What the engine says now and with the assumptions (BGR51: and with another plan); the subjects whose final or standing differs. */
+export function whatIf(c: CompiledRules, record: BagrutRecord, assumptions: readonly Assumption[], plan: BagrutRecord["plan"] = record.plan): WhatIfResult {
   const before = certificateStatus(c, record.plan, record.grades);
   const { grades, refused } = assumedGrades(c, record, assumptions);
-  const after = certificateStatus(c, record.plan, grades);
+  const after = certificateStatus(c, plan, grades);
   const was = new Map(before.subjects.map(s => [s.subjectId, s]));
   const changed = after.subjects
     .filter(s => { const b = was.get(s.subjectId); return !b || b.result.final !== s.result.final || b.standing !== s.standing; })

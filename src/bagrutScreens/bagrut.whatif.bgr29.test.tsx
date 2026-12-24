@@ -7,6 +7,8 @@ import { render, cleanup, screen, fireEvent, within } from "@testing-library/rea
 import BagrutPage from "./BagrutPage";
 import { fx, routeFetch, type Call, type Platform } from "./testing/bagrutServer";
 
+const printer = vi.hoisted(() => ({ ok: true, sheets: [] as { title: string }[] }));
+vi.mock("../reports/printReport", () => ({ printReport: (sheet: { title: string }) => { printer.sheets.push(sheet); return printer.ok; } }));
 const { ALIA } = fx;
 let p: Platform, cohortId: string;
 let calls: Call[] = [];
@@ -45,5 +47,72 @@ describe("BGR29 what if — on the device only", () => {
     expect(within(fold).queryByRole("status", { name: "نتيجة الافتراض" })).toBeNull();
     expect(calls.length).toBe(sent);                                                        // no request at all
     expect(fx.snapshot(p.mem)).toBe(before);                                                // not one byte stored
+  });
+  // BGR51 (§66)
+  async function openFold() {
+    history.replaceState(null, "", "/#/bagrut/" + cohortId + "/class/cA/table/student/s101");
+    render(<BagrutPage token={p.token[ALIA]} />);
+    const fold = (await screen.findByRole("heading", { name: "ماذا لو؟" })).closest("details") as HTMLDetailsElement;
+    fold.open = true;
+    fireEvent(fold, new Event("toggle"));
+    return fold;
+  }
+  const assume = (fold: HTMLElement, key: string, grade: string) => {
+    const form = within(fold).getByRole("form", { name: "افتراض علامة" });
+    fireEvent.change(within(form).getByLabelText("الاستمارة"), { target: { value: key } });
+    fireEvent.change(within(form).getByLabelText("علامة افتراضية"), { target: { value: grade } });
+    fireEvent.click(within(form).getByRole("button", { name: "أضف الافتراض" }));
+  };
+  const press = (fold: HTMLElement, name: string | RegExp) => fireEvent.click(within(fold).getByRole("button", { name }));
+  const line = (fold: HTMLElement, head: string | RegExp) => [...(within(fold).getByRole("rowheader", { name: head }).closest("tr") as HTMLElement).querySelectorAll("td")].map(td => td.textContent);
+
+  it("BGR51: up to three scenarios, each its own grades and plan, compared side by side; removed one by one; nothing sent or stored", async () => {
+    const fold = await openFold(), before = fx.snapshot(p.mem), sent = calls.length;
+    expect(within(fold).queryByRole("button", { name: "سيناريو جديد للمقارنة" })).toBeNull();     // nothing to compare yet
+    assume(fold, "history.ext1", "85");
+    press(fold, "سيناريو جديد للمقارنة");
+    assume(fold, "history.ext1", "60");                                                              // scenario ب starts as a copy of أ
+    const plan = within(fold).getByRole("group", { name: "خطة السيناريو" });
+    fireEvent.change(within(plan).getByLabelText(/מתמטיקה/), { target: { value: "math5" } });
+    expect(line(fold, /מתמטיקה 5/)[1]).toBe("ليست في الخطة");
+    expect(line(fold, /מתמטיקה 5/)[2]).toBe("لم يكتمل");
+    press(fold, "سيناريو أ");
+    expect(within(fold).getByRole("list", { name: "الافتراضات" }).textContent).toContain("85");
+    press(fold, "سيناريو جديد للمقارنة");
+    expect(within(fold).getAllByRole("columnheader").map(x => x.textContent)).toEqual(["البند", "الآن", "سيناريو أ", "سيناريو ب", "سيناريو ج"]);
+    expect(within(fold).queryByRole("button", { name: "سيناريو جديد للمقارنة" })).toBeNull();
+    press(fold, "حذف سيناريو ج"); press(fold, "حذف سيناريو ب");
+    expect(within(fold).queryByRole("region", { name: "مقارنة السيناريوهات" })).toBeNull();
+    expect(within(fold).getByRole("list", { name: "الافتراضات" }).textContent).toContain("85");
+    expect([calls.length, fx.snapshot(p.mem)]).toEqual([sent, before]);
+  });
+
+  it("BGR51: the shortest route is asked for, says what no exam solves, and its grades can be tried", async () => {
+    const fold = await openFold();
+    fireEvent.change(within(within(fold).getByRole("group", { name: "خطة السيناريو" })).getByLabelText("المسار"), { target: { value: "ict" } });
+    fireEvent.click(within(fold).getByRole("checkbox", { name: "היסטוריה" }));
+    expect(within(fold).queryByRole("region", { name: "أقصر طريق إلى الشهادة" })).toBeNull();
+    press(fold, "أقصر طريق إلى الشهادة");
+    const route = within(fold).getByRole("region", { name: "أقصر طريق إلى الشهادة" });
+    expect(within(route).getByRole("list", { name: "امتحانات الطريق" }).textContent).toContain("55 على الأقل");
+    expect(within(route).getByRole("list", { name: "ما لا يحلّه امتحان" }).textContent).toContain("لا مادة في خطة الطالب لهذا المطلب");
+    press(route, /^جرّب هذه العلامات/);
+    expect(within(fold).getByRole("list", { name: "الافتراضات" }).children).toHaveLength(3);
+    expect(within(fold).getByRole("status", { name: "نتيجة الافتراض" }).textContent).toMatch(/היסטוריה: بلا علامة نهائية ← 55/);
+    press(fold, "العودة إلى خطة الطالب");
+    expect(within(fold).queryByRole("button", { name: "العودة إلى خطة الطالب" })).toBeNull();
+  });
+
+  it("BGR51: the sheet is printed with the student's name; a browser that cannot print is said so", async () => {
+    const fold = await openFold();
+    expect(within(fold).queryByRole("button", { name: "طباعة ورقة للجلسة" })).toBeNull();
+    assume(fold, "history.ext1", "85");
+    printer.ok = false;
+    press(fold, "طباعة ورقة للجلسة");
+    expect(within(fold).getByRole("alert").textContent).toContain("تعذّرت الطباعة");
+    printer.ok = true;
+    press(fold, "طباعة ورقة للجلسة");
+    expect(within(fold).queryByRole("alert")).toBeNull();
+    expect(printer.sheets.at(-1)?.title).toBe("محاكاة البجروت — طالب تجريبي 101");
   });
 });
