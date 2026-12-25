@@ -1,0 +1,273 @@
+{
+ "schemaVersion": 1,
+ "about": "AI1 HELD-OUT reference questions: written after the retrieval method was frozen (docs/enterprise-assistant-retrieval-ai1.md §6), from pages picked by a second fixed stride (a page already in the development set, or with no explanatory text, is replaced by the next page). Evaluated once; never used to choose a parameter. 'judgedEvidence': accepted after the same pooled judgement of a miss's top-3 as the development set.",
+ "items": [
+  {
+   "id": "ho-01",
+   "courseId": "791283",
+   "kind": "heldout",
+   "lang": "ar",
+   "pageId": "791283-m01-l03-p03",
+   "q": "لماذا يسمّى المعالج العقل المدبّر للحاسوب؟",
+   "evidence": [
+    "العقل المدبّر للحاسوب، لأنها مسؤولة عن معالجة البيانات"
+   ]
+  },
+  {
+   "id": "ho-02",
+   "courseId": "791283",
+   "kind": "heldout",
+   "lang": "ar",
+   "pageId": "791283-m03-l01-p02",
+   "q": "أين نضع الكابلات في المختبر حتى لا نتعثّر بها؟",
+   "evidence": [
+    "نضعها داخل قنوات أو نثبّتها بمشابك"
+   ]
+  },
+  {
+   "id": "ho-03",
+   "courseId": "791381",
+   "kind": "heldout",
+   "lang": "mixed",
+   "pageId": "791381-m02-l01-p09",
+   "q": "كيف أحوّل عددًا من Hex إلى الثنائي؟",
+   "evidence": [
+    "كل رمز Hex يتحوّل إلى 4 بتات"
+   ]
+  },
+  {
+   "id": "ho-04",
+   "courseId": "791381",
+   "kind": "heldout",
+   "lang": "ar",
+   "pageId": "791381-m08-l03-p02",
+   "q": "كيف أختار عنوانًا مناسبًا لجهاز ثانٍ في نفس الشبكة؟",
+   "evidence": [
+    "غيّر فقط جزء الجهاز حسب القناع"
+   ]
+  },
+  {
+   "id": "ho-05",
+   "courseId": "791381",
+   "kind": "heldout",
+   "lang": "mixed",
+   "pageId": "791381-m17-l02-p02",
+   "q": "ما فائدة VPN عند استعمال شبكة Wi-Fi عامة؟",
+   "evidence": [
+    "يشفّر البيانات أثناء انتقالها"
+   ]
+  },
+  {
+   "id": "ho-06",
+   "courseId": "791381",
+   "kind": "heldout",
+   "lang": "mixed",
+   "pageId": "791381-m28-l01-p01",
+   "q": "كم bit طول عنوان MAC؟",
+   "evidence": [
+    "عنوان فيزيائي ثابت 48 bit"
+   ]
+  },
+  {
+   "id": "ho-07",
+   "courseId": "899271",
+   "kind": "heldout",
+   "lang": "ar",
+   "pageId": "899271-m02-l03-p01",
+   "q": "ما هي اللغة المنتظمة؟",
+   "evidence": [
+    "لغة يوجد أوتومات منتهٍ حتمي كامل يقبلها"
+   ],
+   "judgedEvidence": [
+    "اللغة المنتظمة هي لغة يمكن وصفها بأوتومات منتهٍ حتمي كامل"
+   ]
+  },
+  {
+   "id": "ho-08",
+   "courseId": "899271",
+   "kind": "heldout",
+   "lang": "mixed",
+   "pageId": "899271-m07-l03-p02",
+   "q": "كيف أصمم أوتومات للكلمات التي لا تحتوي ab؟",
+   "evidence": [
+    "كل الكلمات التي لا تحوي التسلسل ab"
+   ]
+  },
+  {
+   "id": "ho-09",
+   "courseId": "899371",
+   "kind": "heldout",
+   "lang": "en",
+   "pageId": "899371-m02-l01-p02",
+   "q": "What does the % operator do in C#?",
+   "evidence": [
+    "% | باقي القسمة"
+   ]
+  },
+  {
+   "id": "ho-10",
+   "courseId": "899371",
+   "kind": "heldout",
+   "lang": "ar",
+   "pageId": "899371-m05-l01-p04",
+   "q": "كيف أطبع مثلث نجوم مقلوبًا بحلقتين متداخلتين؟",
+   "evidence": [
+    "الحلقة الخارجية للأسطر"
+   ]
+  },
+  {
+   "id": "ho-11",
+   "courseId": "899371",
+   "kind": "heldout",
+   "lang": "mixed",
+   "pageId": "899371-m08-l04-p02",
+   "q": "ماذا يطبع \"apple\".CompareTo(\"banana\") < 0؟",
+   "evidence": [
+    "CompareTo(\"banana\")"
+   ]
+  },
+  {
+   "id": "ho-12",
+   "courseId": "9899271",
+   "kind": "heldout",
+   "lang": "mixed",
+   "pageId": "9899271-m03-l02-p01",
+   "q": "ما هي صفات الفئة DigitCount في السؤال الأول؟",
+   "evidence": [
+    "private int digit;"
+   ]
+  },
+  {
+   "id": "ho-13",
+   "courseId": "791381s",
+   "kind": "heldout",
+   "lang": "mixed",
+   "pageId": "791381s-m03-l01-p02",
+   "q": "لماذا ظهر IPv6؟",
+   "evidence": [
+    "عناوين IPv4 لم تعد تكفي للجميع"
+   ]
+  },
+  {
+   "id": "ho-14",
+   "courseId": "791381s",
+   "kind": "heldout",
+   "lang": "mixed",
+   "pageId": "791381s-m17-l02-p01",
+   "q": "ما الأمر الذي يجعل VLAN 99 هي Native في وصلة Trunk؟",
+   "evidence": [
+    "switchport trunk native vlan 99"
+   ]
+  },
+  {
+   "id": "ho-15",
+   "courseId": "791381s",
+   "kind": "heldout",
+   "lang": "mixed",
+   "pageId": "791381s-m30-l01-p02",
+   "q": "أين نضع Standard ACL ولماذا؟",
+   "evidence": [
+    "Standard قريبة من الوجهة (لأنها تفحص المصدر فقط)"
+   ]
+  },
+  {
+   "id": "ho-16",
+   "courseId": "791381b",
+   "kind": "heldout",
+   "lang": "mixed",
+   "pageId": "791381b-m03-l02-p15",
+   "q": "سؤال البجروت عن أقوال العنوان 194.20.3.0/24",
+   "evidence": [
+    "194.20.3.0/24"
+   ]
+  },
+  {
+   "id": "ho-17",
+   "courseId": "899271d",
+   "kind": "heldout",
+   "lang": "ar",
+   "pageId": "899271d-m01-l03-p01",
+   "q": "ما هو المبنى التراجعي؟",
+   "evidence": [
+    "كل جزء منه يشبه الكل"
+   ]
+  },
+  {
+   "id": "ho-18",
+   "courseId": "899271d",
+   "kind": "heldout",
+   "lang": "mixed",
+   "pageId": "899271d-m03-l07-p02",
+   "q": "ماذا تفعل العملية Change في أسئلة تتبّع السلسلة؟",
+   "evidence": [
+    "public static void Change(Node<int> Head)"
+   ]
+  },
+  {
+   "id": "ho-19",
+   "courseId": "899271d",
+   "kind": "heldout",
+   "lang": "mixed",
+   "pageId": "899271d-m06-l04-p02",
+   "q": "كيف أكتب عملية تطبع قيم الشجرة بطريقة InOrder؟",
+   "evidence": [
+    "public static void InOrder(BinNode<int> bt)"
+   ]
+  },
+  {
+   "id": "ho-20",
+   "courseId": "883589w",
+   "kind": "heldout",
+   "lang": "en",
+   "pageId": "883589w-m03-l01-p02",
+   "q": "How do I give a column an alias with AS in SQL?",
+   "evidence": [
+    "بالكلمة AS نعطي العمود اسمًا مستعارًا"
+   ]
+  },
+  {
+   "id": "ho-21",
+   "courseId": "883589w",
+   "kind": "heldout",
+   "lang": "mixed",
+   "pageId": "883589w-m11-l03-p02",
+   "q": "كيف أكتب الرمز & داخل نص XML؟",
+   "evidence": [
+    "&amp; | إجباري في النص"
+   ]
+  },
+  {
+   "id": "ho-22",
+   "courseId": "883589w",
+   "kind": "heldout",
+   "lang": "mixed",
+   "pageId": "883589w-m19-l01-p01",
+   "q": "ما الفرق بين color و background-color؟",
+   "evidence": [
+    "background-color: لون الخلفية"
+   ]
+  },
+  {
+   "id": "ho-23",
+   "courseId": "899371b",
+   "kind": "heldout",
+   "lang": "mixed",
+   "pageId": "899371b-m03-l03-p01",
+   "q": "سؤال الفئة Results التي تمثّل أزمنة السباحة",
+   "evidence": [
+    "أزمنة سباحة 50 مترًا"
+   ]
+  },
+  {
+   "id": "ho-24",
+   "courseId": "899271b",
+   "kind": "heldout",
+   "lang": "mixed",
+   "pageId": "899271b-m02-l04-p01",
+   "q": "كيف أبني آلة تورنغ تطبّق العملية Compare؟",
+   "evidence": [
+    "ابنوا آلة تيورينج تُطبّق العمليّة"
+   ]
+  }
+ ]
+}
