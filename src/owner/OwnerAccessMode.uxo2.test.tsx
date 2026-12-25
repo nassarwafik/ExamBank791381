@@ -81,5 +81,18 @@ describe("UX-O2 «وضع الصلاحيات» — stages, checklist, table", () 
     render(<OwnerAccessMode token="t" onSignedOut={vi.fn()} />);
     expect((await screen.findByRole("region", { name: "جاهزية التطبيق" })).textContent).toContain("لم يُسجَّل أي منع محتمل حتى الآن.");
     expect(screen.queryByRole("table")).toBeNull();
+    expect(screen.queryByRole("region", { name: "جدول ما كان سيُمنع" })).toBeNull();
+  });
+
+  // U9 — on a phone the table scrolls inside its own region (the layout itself is proven in real Chromium:
+  // scripts/check-owner-dashboard-e2e.mjs §4); here: the region is named, reachable by keyboard and holds the table.
+  it("the table sits in the named region «جدول ما كان سيُمنع», reachable by keyboard", async () => {
+    serve("observe", true, [T({ wouldDeny: [{ capability: "reports.dashboard.view", count: 3, lastAt: "2026-11-05T18:40:00Z" }] })]);
+    render(<OwnerAccessMode token="t" onSignedOut={vi.fn()} />);
+    const scroller = await screen.findByRole("region", { name: "جدول ما كان سيُمنع" });
+    expect(scroller.getAttribute("tabindex")).toBe("0");
+    expect(scroller.classList.contains("eb-owner-access-table")).toBe(true);
+    expect(within(scroller).getByRole("table", { name: "ما كان سيُمنع" })).toBeTruthy();
+    expect(scroller.closest(".eb-owner-observed-table")).not.toBeNull();
   });
 });

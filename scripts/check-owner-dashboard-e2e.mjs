@@ -9,7 +9,10 @@
 // figures equal the server's answer; the five charts are drawn (canvas) and named (role="img" with a summary); the progress section;
 // a student's detail and back; the class filter; Escape back to the list; every view recorded in the owner audit log; axe-core
 // (WCAG 2.1 A/AA: no serious / critical violation); no horizontal overflow at 390 px; no page error. Timings of the large teacher:
-// the server's answers and the page until its charts are drawn. Output: HARNESS_OUT/<LABEL>/record.json (+ screenshots).
+// the server's answers and the page until its charts are drawn. U9 — «وضع الصلاحيات» (#/owner/access) in observe mode with a
+// recorded refusal of a teacher with a long name: no horizontal page overflow at 360 / 390 / 820 / 1440 px, its «ما كان سيُمنع»
+// table in a named region that the keyboard reaches and scrolls on a phone (and that does not scroll where it fits), right to left,
+// axe on the panel. Output: HARNESS_OUT/<LABEL>/record.json (+ screenshots).
 // PLAYWRIGHT_CORE_DIR / AXE_CORE_DIR name directories whose node_modules hold playwright-core / axe-core; CHROMIUM_PATH the browser.
 // Exit 1 when any check fails, 2 when a tool or the build is missing.
 import fs from "node:fs";
@@ -44,12 +47,14 @@ const { teacherAccountName } = lib("lib/identity/teacher-accounts.js");
 const { createOwnerToken } = lib("lib/identity/owner-session.js");
 const { BOOTSTRAP_MARKER, ownerAccountName, ownerSessionName } = lib("lib/identity/owner-store.js");
 const { OWNER_AUDIT_PREFIX } = lib("lib/audit-log.js");
+const { ACCESS_CONTROL_DOC } = lib("lib/access/access-mode.js");
+const { observationName } = lib("lib/access/observations.js");
 const { loadPageIndex, progressDocName } = lib("lib/learning-progress.js");
 const { getStorageNamespace, getProjectDefinition } = lib("lib/project-tracker/registry.js");
 const { buildClassSnapshot } = lib("lib/project-tracker/service.js");
 const mem = api.mem;
 
-const OWNER = "own_00000000000d0a00", SARA = "t_00000000000d0a01", BIG = "t_00000000000d0a02";
+const OWNER = "own_00000000000d0a00", SARA = "t_00000000000d0a01", BIG = "t_00000000000d0a02", LONG = "t_00000000000d0a03";
 const COURSE = "791381", PROJECT = "899373", INDEX = loadPageIndex(COURSE), MODULES = Object.keys(INDEX.modules).slice(0, 3);
 const ns = getStorageNamespace(PROJECT), DEF = getProjectDefinition(PROJECT), STAGES = DEF.stages.map(s => s.stageId);
 const DAY = 86400e3, NOW = Date.now(), iso = ms => new Date(ms).toISOString();
@@ -135,12 +140,12 @@ const dashboardDrawn = page => page.waitForFunction(() => {
   const charts = document.querySelectorAll(".eb-owner-dash-charts canvas");
   return charts.length >= 4 && [...charts].every(c => c.width > 0 && c.height > 0);
 }, null, { timeout: 30000 });
-async function axe(page, where) {
+async function axe(page, where, scope = null) {
   await page.evaluate(axeSource + "\n;0");   // evaluated, not an inline <script>: the production CSP stays in force
-  const result = await page.evaluate(async () => {
-    const r = await window.axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] }, resultTypes: ["violations"] });
+  const result = await page.evaluate(async sel => {
+    const r = await window.axe.run(sel ? document.querySelector(sel) : document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] }, resultTypes: ["violations"] });
     return r.violations.map(v => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, targets: v.nodes.slice(0, 3).map(n => n.target.join(" ")) }));
-  });
+  }, scope);
   const blocking = result.filter(v => v.impact === "serious" || v.impact === "critical");
   check(where, blocking.length === 0, blocking.length ? "axe: " + blocking.map(v => v.id + " ×" + v.nodes + " (" + v.targets.join(", ") + ")").join("; ") : "axe: no serious / critical violation" + (result.length ? " (" + result.map(v => v.id + ":" + v.impact).join(", ") + ")" : ""));
 }
@@ -230,6 +235,48 @@ console.log("A large teacher (12 classes × 30 students × 12 assignments): timi
   check("large: page", drawnMs < 15000 && fullMs < 20000, "charts drawn after " + drawnMs + " ms, progress after " + fullMs + " ms (bounds 15000 / 20000)");
   await page.screenshot({ path: path.join(out, "3-large.png") });
   await ctx.close();
+}
+
+// ── 4. U9 — «وضع الصلاحيات» on a phone, a tablet and a desktop ─────────────────────────────────────────────────────────────
+console.log("«وضع الصلاحيات» (observe, a recorded refusal of a teacher with a long name) at 360 / 390 / 820 / 1440 px");
+{
+  // seeded only now: the sections above run in the default mode, as before
+  const LONG_NAME = "المعلمة الأولى التجريبية ذات الاسم الطويل جدا للاختبار";
+  teacher(LONG, "t.long", LONG_NAME);
+  mem.setJson(ACCESS_CONTROL_DOC, { schemaVersion: 1, mode: "observe", updatedAt: iso(NOW), updatedBy: "owner:" + OWNER });
+  mem.setJson(observationName(LONG), { schemaVersion: 1, accountId: LONG, capabilities: { "classes.class.manage|students.student.create|students.student.import": { count: 7, firstAt: iso(NOW - DAY), lastAt: iso(NOW) } }, updatedAt: iso(NOW) });
+  for (const [name, width, height] of [["phone 360", 360, 780], ["phone 390", 390, 844], ["tablet 820", 820, 1180], ["desktop 1440", 1440, 1000]]) {
+    const phone = width < 600;
+    const { ctx, page } = await open("#/owner/access", { width, height });
+    const table = page.getByRole("table", { name: "ما كان سيُمنع" });
+    await table.waitFor({ timeout: 30000 });
+    const rows = (await table.locator("tbody tr").allInnerTexts()).map(r => r.replace(/\s+/g, " "));
+    check(name + ": table", rows.length === 1 && rows[0].includes(LONG_NAME) && rows[0].includes("7 مرة"), "one row of the recorded refusal, the whole name and its count");
+    const overflow = await page.evaluate(() => { const p = document.querySelector(".eb-owner-access-mode"); return Math.max(document.documentElement.scrollWidth - document.documentElement.clientWidth, p ? p.scrollWidth - p.clientWidth : 0); });
+    check(name + ": overflow", overflow <= 0, "no horizontal overflow of the page or the panel (" + overflow + " px)");
+    check(name + ": rtl", (await page.evaluate(() => getComputedStyle(document.querySelector(".eb-owner-access-mode")).direction)) === "rtl", "the panel reads right to left");
+    const region = page.getByRole("region", { name: "جدول ما كان سيُمنع" });
+    const shape = (await region.count()) === 1 && await region.evaluate(r => ({ tab: r.getAttribute("tabindex"), holds: !!r.querySelector("table"), scrolls: r.scrollWidth > r.clientWidth, width: r.getBoundingClientRect().width, table: r.querySelector("table").getBoundingClientRect().width }));
+    check(name + ": region", shape && shape.tab === "0" && shape.holds, "the table is inside the named region «جدول ما كان سيُمنع», reachable by keyboard (tabindex 0)");
+    if (phone) {
+      // the table keeps its width (readable) and scrolls inside the region; the keyboard scrolls it once the region has focus
+      let before = 0, after = 0;
+      if (shape) {
+        await region.focus();
+        before = await region.evaluate(r => r.scrollLeft);
+        for (let i = 0; i < 6; i++) await page.keyboard.press("ArrowLeft");
+        // keyboard scrolling may be animated: wait until the region has moved (or give up after 5 s and report it unmoved)
+        await page.waitForFunction(([sel, start]) => document.querySelector(sel).scrollLeft !== start, [".eb-owner-access-table", before], { timeout: 5000 }).catch(() => {});
+        after = await region.evaluate(r => r.scrollLeft);
+      }
+      check(name + ": scroll", shape && shape.scrolls && shape.table > shape.width && after !== before, "the table (" + (shape && Math.round(shape.table)) + " px) scrolls inside the region (" + (shape && Math.round(shape.width)) + " px); the arrow keys move it (" + before + " → " + after + ")");
+    } else {
+      check(name + ": fits", shape && !shape.scrolls, "the table fits the panel: nothing to scroll");
+    }
+    await axe(page, name + ": accessibility (panel)", ".eb-owner-access-mode");
+    await page.locator(".eb-owner-access-mode").screenshot({ path: path.join(out, "4-access-" + width + ".png") });
+    await ctx.close();
+  }
 }
 
 await browser.close();
