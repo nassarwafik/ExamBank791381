@@ -9,10 +9,10 @@ const FIRST = 10;
  * `children` is the list itself; `of` names it, and the page remembers by it that the list was opened, while a card is open.
  */
 export default function BagrutFirstTen({ count, of, children }: { count: number; of: string; children: ReactNode }) {
-  const opened = useContext(OpenLists), [all, setAll] = useState(() => opened.has(of)), box = useRef<HTMLDivElement>(null);
+  const opened = useContext(OpenLists), [all, setAll] = useState(() => opened?.has(of) ?? false), box = useRef<HTMLDivElement>(null);
   const long = count > FIRST && !all;
   const show = () => {
-    opened.add(of); setAll(true);
+    opened?.add(of); setAll(true);
     // the button goes away: the focus moves to the first student it uncovered (a name that opens nothing, on the owner's page, takes it itself)
     requestAnimationFrame(() => {
       const next = box.current?.querySelector<HTMLElement>(":scope > ul > li:nth-child(" + (FIRST + 1) + ")"), name = next?.querySelector("button");

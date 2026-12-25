@@ -124,6 +124,13 @@ describe("BGR56 the first ten", () => {
     rerender(page(true)); rerender(page(false));
     expect(container.querySelector(".eb-bg-first")!.classList.contains("is-short")).toBe(false);
   });
+  it("a page that keeps nothing (the owner's) starts each report with its first ten", () => {
+    const first = render(list(12));
+    fireEvent.click(screen.getByRole("button", { name: /^عرض الكل/ }));
+    first.unmount();
+    const { container } = render(list(12));
+    expect(container.querySelector(".is-short")).toBeTruthy();
+  });
   it("ten or fewer: whole, no button", () => {
     const { container } = render(list(10));
     expect(container.querySelector(".is-short")).toBeNull();
