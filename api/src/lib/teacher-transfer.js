@@ -7,6 +7,7 @@ const { addToRosterIndex, removeFromRosterIndex } = require("./class-roster-inde
 const { directPrefix } = require("./message-store");
 const { listStreamIds, messageIdMs, keyDomain, normalizeMarker, advanceMarker, teacherDirectStateName } = require("./message-read-state");
 const { sharedClassIds, sharedClassEntries } = require("./class-membership");
+const { observeSchoolCrossing, schoolIdOfTeacher } = require("./school-isolation");
 
 // Tadris+ P5-B3a — moving a WHOLE class to another teacher (owner only; blueprint §11.6, owner decisions §19.21: «كل تاريخ الصف»).
 //
@@ -67,9 +68,10 @@ async function transferClass(container, { classId, from, to, actor, reason = "",
   if (!from || !to || from === to) throw new TransferRefusal(400, "SAME_TEACHER", "اختر معلمًا آخر غير المعلم الحالي.");
 
   // 1. the class: A → B, against the owner the preview showed (a class moved meanwhile is refused, never moved twice)
-  let resumed = false;
+  let resumed = false, classSchool;
   await mut(container, CLASS_PREFIX + classId + ".json", current => {
     if (!current || String(current.classId || classId) !== classId) throw new TransferRefusal(404, "CLASS_NOT_FOUND", "الصف غير موجود.");
+    classSchool = current.schoolId;                                                   // Tadris+ SK2: the class's stamp, as written
     const history = Array.isArray(current.ownerHistory) ? current.ownerHistory : [];
     if (current.ownerId === to) {
       const last = history[history.length - 1];
@@ -100,6 +102,10 @@ async function transferClass(container, { classId, from, to, actor, reason = "",
       deps.obs?.logError?.("transfer.student.error", e, { classId });
     }
   }
+
+  // Tadris+ SK2 (H8-3, owner decision H8-ق2) — observe mode only: the class's stamped school against the new teacher's school is
+  // recorded for the owner. Never refuses, never throws, changes nothing above or below. A resumed run is recorded again (at least once).
+  await observeSchoolCrossing(container, "class-transfer", async () => [{ fromTeacher: from, toTeacher: to, classId, fromSchool: classSchool, toSchool: await schoolIdOfTeacher(container, to) }], { obs: deps.obs, nowMs, extra: { resumed } });
 
   // 3. the ledger
   const transferId = "tr-" + nowMs.toString(36) + "-" + crypto.randomBytes(6).toString("hex");
@@ -177,7 +183,7 @@ async function transferStudent(container, { userId, fromClassId, toClassId, from
     if (String(cur.classId || "") !== fromClassId) throw new TransferRefusal(409, "TRANSFER_STALE", "نُقل الطالب أو تغيّر صفه منذ المعاينة. أعد فتح النقل.");
     const owner = typeof cur.ownerId === "string" && cur.ownerId ? cur.ownerId : null;
     if (owner && owner !== from) throw new TransferRefusal(409, "TRANSFER_STALE", "تغيّر معلم الطالب منذ المعاينة. أعد فتح النقل.");
-    previous = { ownerId: owner, directSince: cur.directSince, profileRevision: Number(cur.profileRevision || 0), sharedClasses: cur.sharedClasses };
+    previous = { ownerId: owner, directSince: cur.directSince, profileRevision: Number(cur.profileRevision || 0), sharedClasses: cur.sharedClasses, schoolId: cur.schoolId };
     const history = Array.isArray(cur.transferHistory) ? cur.transferHistory : [];
     // Tadris+ P11-A — a class the student already SHARES becomes the home class: its shared entry goes (no double membership)
     const shared = sharedClassIds(cur).includes(toClassId) ? { sharedClasses: sharedClassEntries(cur).filter(e => e.classId !== toClassId) } : {};
@@ -202,6 +208,14 @@ async function transferStudent(container, { userId, fromClassId, toClassId, from
     await withdraw();
     throw new TransferRefusal(409, "PENDING_GRADING", pendingGradingMessage ? pendingGradingMessage("move", after) : "لدى الطالب عمل بانتظار التصحيح.");
   }
+
+  // Tadris+ SK2 (H8-3) — observe mode only: the student's stamped school against the new class's stamped school is recorded for the
+  // owner. Never refuses, never throws, changes nothing below.
+  await observeSchoolCrossing(container, "student-transfer", async () => {
+    let target = null;   // a class that cannot be read leaves its side "unknown"
+    try { target = await (deps.downloadJsonOrNull || storage.downloadJsonOrNull)(container, CLASS_PREFIX + toClassId + ".json"); } catch { target = null; }
+    return [{ fromTeacher: from, toTeacher: to, classId: toClassId, fromSchool: previous.schoolId, toSchool: target && target.schoolId }];
+  }, { obs: deps.obs, nowMs });
 
   const roster = { removed: true, added: true };
   try { await (deps.removeFromRosterIndex || removeFromRosterIndex)(container, fromClassId, [userId], { obs: deps.obs, operation: "transfer" }); } catch { roster.removed = false; }

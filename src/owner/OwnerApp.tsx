@@ -32,6 +32,8 @@ import InstallSignInEntry from "../pwa/InstallSignInEntry";   // PWA-INSTALL-ALL
 import AccountTypeSwitch from "../signin/AccountTypeSwitch";   // Tadris+ SIGN-IN-1
 // Owner teacher dashboard — «لوحة البيانات» (full screen) is its own lazy chunk: the console never downloads it until it is opened.
 const OwnerTeacherDashboard = lazy(lazyWithRetry(() => import("./OwnerTeacherDashboard"), "owner-teacher-dashboard"));
+// Tadris+ SK2 (H8-3) — «عزل المدارس» (the school-isolation mode and what observe recorded) is its own lazy chunk under «المدارس».
+const OwnerSchoolIsolation = lazy(lazyWithRetry(() => import("./OwnerSchoolIsolation"), "owner-school-isolation"));
 
 /**
  * Tadris+ P1-A2 — the platform owner's area (lazy chunk, `#/owner`). Owner decisions D3–D5.
@@ -247,6 +249,7 @@ function OwnerConsole({ token, view, section, teacherId, onSection, onTeacher, o
         {section === "teachers" && teacherId && <OwnerTeacherDetails key={teacherId} token={token} accountId={teacherId} onSignedOut={onSignedOut} onBack={() => onSection("teachers")} />}
         {section === "access" && <OwnerAccessMode token={token} onSignedOut={onSignedOut} />}
         {section === "schools" && <OwnerSchools token={token} onSignedOut={onSignedOut} />}
+        {section === "schools" && <Suspense fallback={null}><OwnerSchoolIsolation token={token} onSignedOut={onSignedOut} /></Suspense>}
         {section === "courses" && <OwnerCourses token={token} onSignedOut={onSignedOut} />}
         {section === "exams" && <OwnerLibrary token={token} onSignedOut={onSignedOut} />}
         {section === "legacy" && <OwnerLegacyClasses token={token} onSignedOut={onSignedOut} />}

@@ -204,6 +204,19 @@ export const ownerSchoolsApi = {
   removeLogo: (token: string, schoolId: string) => call<{ ok: true; school: Omit<ManagedSchool, "teachers"> }>("/api/owner-schools/remove-logo", { method: "POST", token, body: { schoolId } }),
   link: (token: string, accountId: string, schoolId: string | null) => call<{ ok: true; accountId: string; schoolId: string | null }>("/api/owner-schools/link", { method: "POST", token, body: { accountId, schoolId } })
 };
+// Tadris+ SK2 (H8-3) — school isolation in observe mode: the owner's switch («إيقاف» / «مراقبة») and what observe recorded. Nothing is
+// ever refused by this mode; enforce is a later phase (H8-5) and the owner's switch.
+export type SchoolIsolationMode = "off" | "observe";
+export type SchoolIsolationState = "absent" | "ok" | "invalid" | "unavailable";
+export type SchoolIsolationObservation = {
+  operation: "shared-enrollment" | "class-transfer" | "student-transfer"; outcome: "would-refuse" | "unknown";
+  fromTeacher: string; toTeacher: string; fromSchool: string; toSchool: string; count: number; firstAt: string; lastAt: string; lastClassId: string;
+  fromTeacherName: string; toTeacherName: string; fromSchoolName: string; toSchoolName: string;
+};
+export const ownerSchoolIsolationApi = {
+  get: (token: string) => call<{ ok: true; mode: SchoolIsolationMode; state: SchoolIsolationState; updatedAt: string; observations: SchoolIsolationObservation[] }>("/api/owner-schools/isolation", { token }),
+  setMode: (token: string, mode: SchoolIsolationMode) => call<{ ok: true; mode: SchoolIsolationMode; updatedAt: string }>("/api/owner-schools/isolation-mode", { method: "POST", token, body: { mode } })
+};
 export const ownerSchoolLogoUrl = (schoolId: string) => "/api/owner-schools/logo?schoolId=" + encodeURIComponent(schoolId);
 
 // Tadris+ P4-D — owner decision D19: the owner's own teacher account (/api/owner-handoff). Linking and opening need a step-up.
