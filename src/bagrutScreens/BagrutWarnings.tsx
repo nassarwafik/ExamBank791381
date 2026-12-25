@@ -1,4 +1,5 @@
 import { useMemo, useRef } from "react";
+import { dateText } from "../student/studentBagrutView";
 import type { CompiledRules } from "../bagrut/engine";
 import type { BagrutHomeroom, BagrutSession } from "./bagrutApi";
 import { INTERVENTION_LABEL } from "./bagrutText";
@@ -23,7 +24,7 @@ function WarnedCard({ item, onOpen }: { item: WarnedStudent; onOpen: (studentId:
       </p>
       <ul className="eb-bg-warn-reasons">
         {item.warnings.map(w => (
-          <li key={w.key}><strong><bdi>{w.subject}</bdi></strong> — {w.text}{w.exam && <span className={isUrgent(w.exam) ? "eb-bg-urgent" : "eb-muted"}> · {examText(w.exam)} (<bdi dir="ltr">{w.exam.date}</bdi>)</span>}</li>
+          <li key={w.key}><strong><bdi>{w.subject}</bdi></strong> — {w.text}{w.exam && <span className={isUrgent(w.exam) ? "eb-bg-urgent" : "eb-muted"}> · {examText(w.exam)} (<bdi dir="ltr">{dateText(w.exam.date)}</bdi>)</span>}</li>
         ))}
       </ul>
       <p className="eb-muted">{item.open.length ? "تدخّل مفتوح: " + [...new Set(item.open.map(iv => INTERVENTION_LABEL[iv.type] || "—"))].join("، ") : "لا تدخّل مفتوح"}</p>
@@ -89,8 +90,8 @@ export default function BagrutWarnings({ compiled, homerooms, sessions, filter, 
           )}
           {missing.past.map(p => (
             <details key={p.questionnaire} className="eb-bg-fold">
-              <summary><bdi>{paperName(compiled, p.questionnaire)}</bdi> مرّ موعده (<bdi dir="ltr">{p.date}</bdi>) وعلامته غير مسجَّلة: {p.students.length}</summary>
-              {p.next && <p className="eb-muted">وله موعد لاحق: <bdi dir="ltr">{p.next.date}</bdi>.</p>}
+              <summary><bdi>{paperName(compiled, p.questionnaire)}</bdi> مرّ موعده (<bdi dir="ltr">{dateText(p.date)}</bdi>) وعلامته غير مسجَّلة: {p.students.length}</summary>
+              {p.next && <p className="eb-muted">وله موعد لاحق: <bdi dir="ltr">{dateText(p.next.date)}</bdi>.</p>}
               <Names rows={p.students} onOpen={onOpenStudent} />
             </details>
           ))}

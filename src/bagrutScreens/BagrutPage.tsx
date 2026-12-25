@@ -10,6 +10,7 @@ import BagrutDashboard from "./BagrutDashboard";
 import { NO_FILTER, type DashboardFilter } from "./bagrutDashboardView";
 import BagrutImport from "./BagrutImport";
 import BagrutNoBuild from "./BagrutNoBuild";
+import { OpenLists } from "./openLists";
 import BagrutReports from "./BagrutReports";
 import BagrutRules from "./BagrutRules";
 import { SecondFactorGate } from "./BagrutSecondFactor";
@@ -77,6 +78,7 @@ export default function BagrutPage({ token, onSecretsPending, alerts = null, onT
   const [tab, setTab] = useState(() => routeTab(initialRoute));
   const [cardStudent, setCardStudent] = useState(() => routeStudent(initialRoute));
   const [shown, setShown] = useState<DashboardFilter>(NO_FILTER);   // BGR47: what the dashboard shows, kept while a card is open
+  const openLists = useMemo(() => ({ doorId, names: new Set<string>() }).names, [doorId]);   // BGR56: … and the long lists that were opened, in this scope
   const [warned, setWarned] = useState<WarningFilter>(NO_WARNING_FILTER);   // BGR49: … and what the early warning shows
   const [taskFilter, setTaskFilter] = useState<TaskFilter>("mine");   // BGR52: … and whose tasks are listed
   const [drafts, setDrafts] = useState<Drafts>({});
@@ -195,11 +197,12 @@ export default function BagrutPage({ token, onSecretsPending, alerts = null, onT
   // BGR52: the numbers of the «بجروتي+» button, said where they belong — beside the scope in the list, and on its tab.
   const alertsOf = (d: Door) => (alerts?.scopes || []).find(s => s.cohortId === d.cohortId && s.scope === d.scope && (s.classId || "") === (d.classId || "")) || null;
   const doorText = (d: Door) => { const a = alertsOf(d), said = a ? alertsText(a, alerts!.days) : ""; return d.label + (said ? " — " + said : ""); };
+  // The scope is the page's own heading: the sections under it are third-level headings.
   const picker = doors.length > 1 ? (
-    <label className="eb-bg-field is-inline eb-bg-door"><span>النطاق</span>
+    <><h2 className="eb-visually-hidden"><bdi>{door.label}</bdi></h2><label className="eb-bg-field is-inline eb-bg-door"><span>النطاق</span>
       <select value={door.id} onChange={e => void chooseDoor(e.target.value)}>{doors.map(d => <option key={d.id} value={d.id}>{doorText(d)}</option>)}</select>
-    </label>
-  ) : <p className="eb-bg-door"><strong><bdi>{door.label}</bdi></strong></p>;
+    </label></>
+  ) : <h2 className="eb-bg-door"><bdi>{door.label}</bdi></h2>;
 
   if (gated) {
     return <div className="eb-bg-page">{picker}<SecondFactorGate token={token} onPassed={() => { setFactorNeeded(false); setEntriesNonce(n => n + 1); void reload(); }} />{confirmDialog}</div>;
@@ -267,9 +270,11 @@ export default function BagrutPage({ token, onSecretsPending, alerts = null, onT
       {alertLine && !cardStudent && selected !== "tasks" && <p className="eb-bg-fresh">{alertLine}. <button type="button" className="eb-bg-link" onClick={() => void selectTab("tasks")}>عرض المهام والمواعيد</button></p>}
       {layer && missing.length > 0 && <p className="eb-bg-warning" role="status">تنقص حسابك صلاحيات: {missing.map((m, i) => <span key={m.id}>{i > 0 && "، "}«<bdi>{m.label}</bdi>»</span>)}. يضيفها مالك المنصة في صفحتك عنده، من تبويب «الصلاحيات»، ثم أعد تحميل الصفحة.</p>}
       {door.archived && <p className="eb-bg-warning" role="status">هذه الطبقة مؤرشفة: تُقرأ فقط، ولا يُحفظ فيها أي تغيير.</p>}
+      <OpenLists.Provider value={openLists}>
       {cardStudent
         ? <BagrutStudentCard key={cardStudent} token={token} scopeRef={scopeRef} compiled={compiled} studentId={cardStudent} classIds={cardClasses} sessions={rules.settings.sessions} canDelete={layer} onBack={closeCard} onChanged={reload} onTasksChanged={onTasksChanged} />
         : <Tabs label="أقسام بجروتي+" tabs={tabs} selectedId={selected} onSelect={t => void selectTab(t)} />}
+      </OpenLists.Provider>
       {confirmDialog}
     </div>
   );

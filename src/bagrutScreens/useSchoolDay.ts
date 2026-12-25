@@ -9,6 +9,7 @@ export function useSchoolDay(): string {
     const read = () => setToday(schoolDay(Date.now()));
     const timer = window.setInterval(read, 60_000);
     document.addEventListener("visibilitychange", read);
+    read();   // BGR56: a day that turned between the first drawing and now is not missed
     return () => { window.clearInterval(timer); document.removeEventListener("visibilitychange", read); };
   }, []);
   return today;

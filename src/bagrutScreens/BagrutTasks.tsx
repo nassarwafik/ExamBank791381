@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { errorText } from "../userFacingErrors";
-import { nameOf } from "../student/studentBagrutView";
+import { dateText, nameOf } from "../student/studentBagrutView";
 import { SecondFactorCancelled, bagrutApi, type BagrutHomeroom, type BagrutScopeRef, type RecordOp, type TaskExam } from "./bagrutApi";
 import { INTERVENTION_LABEL, OUTCOME_LABEL } from "./bagrutText";
 import { OUTCOME_DAYS, TASK_OUTCOMES, TASK_REFUSAL, TASK_STATE_LABEL, canEditTask, openByState, recentOutcomes, responsibleName, responsibleOf, staffOf, taskDayText, taskRows, taskState, type TaskRow } from "./bagrutTasks";
@@ -41,7 +41,7 @@ function ExamCalendar({ token, scopeRef, today, run }: { token: string; scopeRef
                 const days = daysBetween(today, e.date);
                 return (
                   <li key={e.date + e.questionnaire}>
-                    <bdi dir="ltr">{e.date}</bdi> <strong className={days <= read.days ? "eb-bg-urgent" : undefined}>{inDays(days)}</strong>
+                    <bdi dir="ltr">{dateText(e.date)}</bdi> <strong className={days <= read.days ? "eb-bg-urgent" : undefined}>{inDays(days)}</strong>
                     <span><bdi>{nameOf(e.labels, e.questionnaire)}</bdi>{e.codes.length > 0 && <> <bdi dir="ltr">{e.codes.join(" · ")}</bdi></>}{e.session && <> — <bdi>{e.session}</bdi></>}</span>
                     <span className="eb-muted">{waitingText(e.waiting)}</span>
                   </li>
@@ -119,7 +119,7 @@ export default function BagrutTasks({ token, scopeRef, homerooms, archived, filt
                     <span className="eb-muted"><bdi>{r.className}</bdi></span>
                     {r.task.priority === "high" && <strong>أولوية عالية</strong>}
                   </p>
-                  <p>{label} · {r.task.followUp && <><bdi dir="ltr">{r.task.followUp}</bdi> </>}<span className={late ? "eb-bg-urgent" : undefined}>{taskDayText(r.task, today)}</span>{answer && <> · المسؤول: <bdi>{responsibleName(responsibleOf(r.task), me, staffOf(staff, r.classIds), scopeRef.scope)}</bdi></>}</p>
+                  <p>{label} · {r.task.followUp && <><bdi dir="ltr">{dateText(r.task.followUp)}</bdi> </>}<span className={late ? "eb-bg-urgent" : undefined}>{taskDayText(r.task, today)}</span>{answer && <> · المسؤول: <bdi>{responsibleName(responsibleOf(r.task), me, staffOf(staff, r.classIds), scopeRef.scope)}</bdi></>}</p>
                   {!archived && (editing === key
                     ? <EditTask task={r.task} staff={layer && answer ? staffOf(staff, r.classIds) : null} me={me} busy={busy} onCancel={() => setEditing("")} onSave={op => void send(r, op, "حُفظ تعديل المهمة.")} />
                     : <p className="eb-bg-task-actions">

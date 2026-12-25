@@ -145,7 +145,7 @@ describe("BGR52 «المهام والمواعيد»", () => {
     const line = (await screen.findByText(/مهمتان حان موعدهما، وامتحان واحد خلال 7 أيام/));
     fireEvent.click(within(line).getByRole("button", { name: "عرض المهام والمواعيد" }));
     const list = await screen.findByRole("list", { name: /^امتحانات / });
-    expect(list.textContent).toContain(date);
+    expect(list.textContent).toContain(date.split("-").reverse().join("/"));   // BGR56: day first, like the reports
     expect(list.textContent).toContain("ينتظره طالب واحد");
     expect(screen.queryByText(/مهمتان حان موعدهما/)).toBeNull();   // the tab itself does not repeat it
   });

@@ -123,7 +123,7 @@
 .eb-sbg-table th, .eb-sbg-table td{ padding:var(--eb-space-2) var(--eb-space-3); text-align:start; border-block-end:1px solid var(--eb-line); vertical-align:middle; }
 .eb-sbg-table thead th{ color:var(--eb-muted); font-size:var(--eb-fs-12); font-weight:var(--eb-fw-semibold); background:var(--eb-surface-2); }
 .eb-sbg-table tbody tr:last-child > *{ border-block-end:0; }
-.eb-sbg-table tbody th a{ color:var(--eb-text-heading); font-weight:var(--eb-fw-semibold); text-decoration:none; }
+.eb-sbg-table tbody th a{ display:inline-block; min-block-size:24px; color:var(--eb-text-heading); font-weight:var(--eb-fw-semibold); text-decoration:none; }
 .eb-sbg-table tbody th a:hover{ text-decoration:underline; }
 .eb-sbg-table-final{ font-size:var(--eb-fs-18); font-weight:var(--eb-fw-bold); font-variant-numeric:tabular-nums; }
 .eb-sbg-table td{ font-variant-numeric:tabular-nums; }
@@ -185,6 +185,7 @@
 .eb-sbg-reviews > li{ padding-block-start:var(--eb-space-2); border-block-start:1px solid var(--eb-line); overflow-wrap:anywhere; }
 .eb-sbg-reviews p{ margin:0; }
 
+@media (pointer: coarse){ .eb-sbg-review-link{ min-block-size:44px; } }
 @media (max-width: 560px){
   .eb-sbg-hero{ padding:var(--eb-space-4); }
   .eb-sbg-hero-icon{ inline-size:44px; block-size:44px; }

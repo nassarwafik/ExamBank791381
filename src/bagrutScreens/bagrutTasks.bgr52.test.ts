@@ -51,7 +51,7 @@ describe("BGR52 in words", () => {
     expect([say(0, 0), say(1, 0), say(2, 1), say(3, 2), say(11, 3), say(0, 12), say(102, 0), say(103, 0)]).toEqual(["", "مهمة واحدة حان موعدها", "مهمتان حان موعدهما، وامتحان واحد خلال 7 أيام", "3 مهام حان موعدها، وامتحانان خلال 7 أيام", "11 مهمة حان موعدها، و3 امتحانات خلال 7 أيام", "12 امتحانًا خلال 7 أيام", "102 مهمة حان موعدها", "103 مهام حان موعدها"]);
   });
   it("a change of a task in the change log", () => {
-    expect(changeValueText({ kind: "intervention.update" }, task({ priority: "high" }))).toBe("لقاء مع الطالب 2026-12-01، موعدها 2026-12-24، أولوية عالية");
-    expect(changeValueText({ kind: "intervention.close" }, task({ assignee: "x", status: "done", outcome: "more" }), id => "<" + id + ">")).toBe("لقاء مع الطالب 2026-12-01، موعدها 2026-12-24، المسؤول: <x> (أُنجز: يحتاج متابعة أخرى)");
+    expect(changeValueText({ kind: "intervention.update" }, task({ priority: "high" }))).toBe("لقاء مع الطالب 01/12/2026، موعدها 24/12/2026، أولوية عالية");
+    expect(changeValueText({ kind: "intervention.close" }, task({ assignee: "x", status: "done", outcome: "more" }), id => "<" + id + ">")).toBe("لقاء مع الطالب 01/12/2026، موعدها 24/12/2026، المسؤول: <x> (أُنجز: يحتاج متابعة أخرى)");
   });
 });
