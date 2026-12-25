@@ -79,6 +79,8 @@ const REGISTRY = {
     "bagrut-tasks.js": /const mine = await listAlertScopes\(auth\.user,[^\n]*\n\s*if \(!mine\.ok\) return mine\.response;[\s\S]*await resolveBagrutScope\(auth\.user,[^\n]*\n\s*if \(!scope\.ok\) return scope\.response;[\s\S]*readScopeRoster\(container, scope,/,
     // BGR57 — the review requests: the scope before a request or a student is read; an answer only for a student of the scope.
     "bagrut-reviews.js": /await resolveBagrutScope\(auth\.user,[^\n]*\n\s*if \(!scope\.ok\) return scope\.response;\s*const homerooms = await readScopeRoster\(container, scope,[\s\S]*await resolveBagrutScope\(auth\.user,[^\n]*write: true \}\);\s*if \(!scope\.ok\) return scope\.response;\s*if \(!\(await readScopeStudent\(container, scope, studentId,/,
+    // BGR58 — the learning materials: one scope for the reading and both writes (a write asks for an active layer), then a student of it, before anything is read.
+    "bagrut-materials.js": /await resolveBagrutScope\(auth\.user,[^\n]*write: !reading \}\);\s*if \(!scope\.ok\) return scope\.response;\s*const found = await readScopeStudent\(container, scope, studentId, deps\);\s*if \(!found\) return refuse\(404,/,
     // BGR4 — the import resolves the LAYER scope before it reads the workbook or a student.
     "bagrut-import.js": /scope: "layer" \}, \{ container, nowMs, deps[\s\S]*if \(!scope\.ok\) return scope\.response;/,
     // BGR7 — the reports: the scope before a student is read; the export is the layer's, with a fresh second factor.

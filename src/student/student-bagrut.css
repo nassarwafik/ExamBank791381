@@ -27,6 +27,13 @@
 .eb-sbg-exam-name{ overflow-wrap:anywhere; min-width:0; }
 .eb-sbg-exam-asks{ grid-column:1 / -1; list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:var(--eb-space-1); color:var(--eb-text-secondary); font-size:var(--eb-fs-14); }
 .eb-sbg-exam-asks li{ overflow-wrap:anywhere; }
+/* BGR58 — what the teacher sent for this exam */
+.eb-sbg-materials{ grid-column:1 / -1; list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:var(--eb-space-2); }
+.eb-sbg-materials > li{ padding:var(--eb-space-2) var(--eb-space-3); border-inline-start:3px solid var(--eb-info); background:var(--eb-surface-2); overflow-wrap:anywhere; }
+.eb-sbg-materials p{ margin:0; }
+.eb-sbg-material-links{ display:flex; flex-wrap:wrap; gap:var(--eb-space-2); padding-block-start:var(--eb-space-1); }
+.eb-sbg-material-links button{ min-block-size:44px; white-space:normal; text-align:start; }
+.eb-sbg-exams + .eb-sbg-materials, .eb-sbg-muted + .eb-sbg-materials{ margin-block-start:var(--eb-space-3); }
 .eb-sbg-code{ margin-inline-start:var(--eb-space-2); color:var(--eb-muted); font-size:var(--eb-fs-12); font-variant-numeric:tabular-nums; }
 
 .eb-sbg-subject{ display:flex; flex-direction:column; gap:var(--eb-space-2); padding-block-start:var(--eb-space-3); border-block-start:1px solid var(--eb-line); min-width:0; }

@@ -264,19 +264,21 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
   }
   /** Re-validate a learning-material notification against the CURRENT entitlement before opening the Reader.
    *  Phase 9A: with `pageId` (the Today Hub's continuation) the Reader opens on that page; otherwise as before. */
-  async function routeMaterial(courseId: string, moduleId: string, pageId?: string) {
+  async function routeMaterial(courseId: string, moduleId: string, pageId?: string, atModule = false) {
+    // BGR58: asked for far down the page — the refusal is said at its top, so the student is taken there
+    const refuse = (text: string) => { setNotice(text); if (atModule) window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" }); };
     try {
       const r = await fetch("/api/student-learning-materials", { headers });
       const j = await r.json().catch(() => ({})) as { ok?: boolean; materials?: StudentLearningCourse[] };
-      if (!r.ok || !j.ok) { setNotice("تعذر فتح المادة التعليمية حاليًا."); return; }      // incl. 401 → never a logout here
+      if (!r.ok || !j.ok) { refuse("تعذر فتح المادة التعليمية حاليًا."); return; }      // incl. 401 → never a logout here
       const course = (j.materials || []).find(c => c.courseId === courseId && c.modules.some(m => m.moduleId === moduleId));
-      if (!course) { setNotice("لم تعد هذه المادة متاحة."); return; }
+      if (!course) { refuse("لم تعد هذه المادة متاحة."); return; }
       setCourses(j.materials || []);
       setReaderInitialPageId(pageId || undefined);
-      setReaderInitialModuleId(undefined);
+      setReaderInitialModuleId(atModule ? moduleId : undefined);                       // BGR58: the unit the teacher chose
       setReaderCourse(course);
       window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
-    } catch { setNotice("تعذر فتح المادة التعليمية حاليًا."); }
+    } catch { refuse("تعذر فتح المادة التعليمية حاليًا."); }
   }
   /** Phase 9A — the hero's ONE action hands the chosen continuation to the portal's EXISTING flows (nothing new). */
   function continueToday(item: TodayContinue) {
@@ -338,6 +340,7 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
     setNotifOpen(false);
     if (item.unread) void acknowledgeEvent(item.id);
     if (item.type === "learning_module_published") { void routeMaterial(item.courseId, item.moduleId); return; }
+    if (item.type === "bagrut_material") { goView("bagrut", "eb-sbg-exams"); return; }   // BGR58: beside the exam, in the card
     if (item.type === "teacher_reaction" || item.type === "teacher_note") { routeRecognition(item.postId); return; }
     if (isProjectNotification(item)) { routeProject(item.projectCode, projectNoticeTarget(item)); return; }   // Phase PN1
     if (item.type === "lesson_reminder" || item.type === "lesson_changed") { goView("tasks", null); return; }   // TU11: a change, too   // Tadris+ TU7 — «حصصي» lives in «الواجبات»
@@ -600,7 +603,7 @@ export default function StudentPortal({ token, displayName, onLogout }: Props) {
             </div>
             {hasBagrut && bagrut.card && (
               <div {...viewProps("bagrut")}>
-                <StudentBagrutPage card={bagrut.card} stale={bagrut.stale} token={token} embedded />
+                <StudentBagrutPage card={bagrut.card} stale={bagrut.stale} token={token} onOpenMaterial={(courseId, moduleId) => { setNotice(""); void routeMaterial(courseId, moduleId, undefined, true); }} embedded />
               </div>
             )}
             <div {...viewProps("projects")}>
