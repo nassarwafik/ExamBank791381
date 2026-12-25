@@ -8,6 +8,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import BagrutPage from "./BagrutPage";
 import BagrutFirstTen from "./BagrutFirstTen";
+import BagrutReportView from "./BagrutReportView";
+import { OpenLists } from "./openLists";
+import type { BagrutReport } from "./bagrutApi";
 import { whenText } from "./bagrutText";
 import { base32Decode, enterGrade, fx, request, routeFetch, totpAt, type Json, type Platform } from "./testing/bagrutServer";
 
@@ -77,6 +80,15 @@ describe("BGR56 a table as cards", () => {
     expect(namedCells(document)).toBeGreaterThan(3);
   });
 
+  it("the rule editor: every field of a paper is named; an empty cell is left out", async () => {
+    open(CARMEL, "/layer/rules");
+    fireEvent.click(await screen.findByRole("button", { name: /^مسودة جديدة من «/ }));
+    const table = within(await screen.findByRole("group", { name: "تعديل مسودة القواعد" })).getByRole("region", { name: "توزيع «היסטוריה»" });
+    expect(namedCells(table)).toBeGreaterThan(6);
+    for (const cell of table.querySelectorAll<HTMLElement>("td.is-blank")) expect(["", "—"]).toContain(clean(cell.textContent));
+    for (const field of table.querySelectorAll<HTMLElement>("td input, td select")) expect(field.closest("td")!.dataset.label).toBeTruthy();
+  });
+
   it("the scope is the page's heading, once, above the sections' own", async () => {
     open(ALIA, "/class/cA/dashboard");
     const heading = await screen.findByRole("heading", { level: 2 });
@@ -97,6 +109,20 @@ describe("BGR56 the first ten", () => {
     expect(box.classList.contains("is-short")).toBe(false);
     expect(screen.queryByRole("button", { name: /^عرض الكل/ })).toBeNull();
     await waitFor(() => expect(document.activeElement?.textContent).toBe("طالب 11"));
+  });
+  it("the owner's report: its names open nothing, so the student uncovered takes the focus himself", async () => {
+    const byStatus = { eligible: 0, missing: 12, at_risk: 0, impossible: 0, needs_decision: 0, other: 0 };
+    const students = Array.from({ length: 12 }, (_, i) => ({ studentId: "s" + i, displayName: "طالب تجريبي " + (i + 1), classId: "a", status: "missing", reasons: [], subjects: [], estimate: null, estimateDisagrees: false }));
+    const { container } = render(<BagrutReportView report={{ passMark: 55, today: "2026-12-24", totals: { students: 12, byStatus }, classes: [{ classId: "a", name: "يب 01", students: 12, byStatus }], students, subjects: [], exams: [], questionnaires: [], schoolItems: [] } as unknown as BagrutReport} />);
+    fireEvent.click(screen.getByRole("button", { name: "عرض الكل (12): يحتاج متابعة" }));
+    await waitFor(() => expect(document.activeElement).toBe(container.querySelector(".eb-bg-first > ul > li:nth-child(11)")));
+  });
+  it("a list that was opened stays open when the page comes back from a student's card", () => {
+    const names = new Set<string>(), page = (card: boolean) => <OpenLists.Provider value={names}>{card ? <p>بطاقة</p> : list(12)}</OpenLists.Provider>;
+    const { container, rerender } = render(page(false));
+    fireEvent.click(screen.getByRole("button", { name: /^عرض الكل/ }));
+    rerender(page(true)); rerender(page(false));
+    expect(container.querySelector(".eb-bg-first")!.classList.contains("is-short")).toBe(false);
   });
   it("ten or fewer: whole, no button", () => {
     const { container } = render(list(10));

@@ -10,6 +10,7 @@ import BagrutDashboard from "./BagrutDashboard";
 import { NO_FILTER, type DashboardFilter } from "./bagrutDashboardView";
 import BagrutImport from "./BagrutImport";
 import BagrutNoBuild from "./BagrutNoBuild";
+import { OpenLists } from "./openLists";
 import BagrutReports from "./BagrutReports";
 import BagrutRules from "./BagrutRules";
 import { SecondFactorGate } from "./BagrutSecondFactor";
@@ -77,6 +78,7 @@ export default function BagrutPage({ token, onSecretsPending, alerts = null, onT
   const [tab, setTab] = useState(() => routeTab(initialRoute));
   const [cardStudent, setCardStudent] = useState(() => routeStudent(initialRoute));
   const [shown, setShown] = useState<DashboardFilter>(NO_FILTER);   // BGR47: what the dashboard shows, kept while a card is open
+  const openLists = useMemo(() => ({ doorId, names: new Set<string>() }).names, [doorId]);   // BGR56: … and the long lists that were opened, in this scope
   const [warned, setWarned] = useState<WarningFilter>(NO_WARNING_FILTER);   // BGR49: … and what the early warning shows
   const [taskFilter, setTaskFilter] = useState<TaskFilter>("mine");   // BGR52: … and whose tasks are listed
   const [drafts, setDrafts] = useState<Drafts>({});
@@ -268,9 +270,11 @@ export default function BagrutPage({ token, onSecretsPending, alerts = null, onT
       {alertLine && !cardStudent && selected !== "tasks" && <p className="eb-bg-fresh">{alertLine}. <button type="button" className="eb-bg-link" onClick={() => void selectTab("tasks")}>عرض المهام والمواعيد</button></p>}
       {layer && missing.length > 0 && <p className="eb-bg-warning" role="status">تنقص حسابك صلاحيات: {missing.map((m, i) => <span key={m.id}>{i > 0 && "، "}«<bdi>{m.label}</bdi>»</span>)}. يضيفها مالك المنصة في صفحتك عنده، من تبويب «الصلاحيات»، ثم أعد تحميل الصفحة.</p>}
       {door.archived && <p className="eb-bg-warning" role="status">هذه الطبقة مؤرشفة: تُقرأ فقط، ولا يُحفظ فيها أي تغيير.</p>}
+      <OpenLists.Provider value={openLists}>
       {cardStudent
         ? <BagrutStudentCard key={cardStudent} token={token} scopeRef={scopeRef} compiled={compiled} studentId={cardStudent} classIds={cardClasses} sessions={rules.settings.sessions} canDelete={layer} onBack={closeCard} onChanged={reload} onTasksChanged={onTasksChanged} />
         : <Tabs label="أقسام بجروتي+" tabs={tabs} selectedId={selected} onSelect={t => void selectTab(t)} />}
+      </OpenLists.Provider>
       {confirmDialog}
     </div>
   );

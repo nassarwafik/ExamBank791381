@@ -735,6 +735,8 @@ console.log("18 a phone: the tables are cards, nothing leaves the screen; the de
           if (isPhone && t.parentElement.scrollWidth > t.parentElement.clientWidth + 1) bad.push("scrolls sideways: " + t.parentElement.getAttribute("aria-label"));
           if (isPhone) for (const c of t.querySelectorAll("td[data-label]")) if (shown(c) && !getComputedStyle(c, "::before").content.includes(c.dataset.label.replaceAll('"', '\\"'))) { bad.push("a cell without its name: " + c.dataset.label); break; }
         }
+        // a finger's height for every field and for «عرض الكل»
+        if (isPhone) for (const e of document.querySelectorAll('.eb-bg-page :is(input:not([type="checkbox"], [type="radio"], [type="file"]), select, .eb-bg-more)')) if (shown(e) && !e.closest(".eb-visually-hidden") && e.getBoundingClientRect().height < 43.5) { bad.push("a low field: " + (e.getAttribute("aria-label") || e.closest("label")?.textContent || e.tagName).slice(0, 30)); break; }
         // the first ten of a long list, by the page's own style sheet
         const list = document.createElement("div"); list.className = "eb-bg-first is-short"; list.innerHTML = "<ul>" + "<li>x</li>".repeat(12) + "</ul><button class='eb-button eb-bg-more'>x</button>";
         document.querySelector(".eb-bg-page").append(list);
@@ -743,6 +745,13 @@ console.log("18 a phone: the tables are cards, nothing leaves the screen; the de
         return { bad, tables: tables.length };
       }, phone);
       check(where + (phone ? " cards" : " tables"), seen.bad.length === 0 && (seen.tables > 0 || name === "card"), seen.bad.slice(0, 4).join("; ") || seen.tables + (phone ? " as cards" : " as tables"));
+      if (name === "dashboard") {
+        const names = page.locator(".eb-bg-first").filter({ has: page.locator("li:nth-child(11)") }).first(), visible = () => names.evaluate(e => [...e.querySelectorAll(":scope > ul > li")].filter(li => li.getClientRects().length > 0).length);
+        const total = await names.locator(":scope > ul > li").count(), first = await visible();
+        if (phone) await names.getByRole("button", { name: /^عرض الكل/ }).click();
+        const after = await visible();
+        check(where + " a long list", total > 10 && first === (phone ? 10 : total) && after === total, first + " then " + after + " of " + total);
+      }
       if (width !== 320) await axe(page, where);
       if (phone) await page.screenshot({ path: path.join(out, "18-" + name.replace(" ", "-") + "-" + width + "-" + theme + ".png") });
       await ctx.close();

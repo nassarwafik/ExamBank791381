@@ -322,7 +322,8 @@ h2.eb-bg-door{ margin:0; font-size:var(--eb-fs-16); font-weight:var(--eb-fw-bold
 .eb-bg-more{ display:none; }
 @media (max-width: 640px){
   .eb-bg-first.is-short > ul > li:nth-child(n+11){ display:none; }
-  .eb-bg-more{ display:inline-flex; align-self:stretch; justify-content:center; }
+  .eb-bg-more{ display:inline-flex; align-self:stretch; justify-content:center; min-height:44px; }
+  .eb-bg-hover-hint{ display:none; }
 }
 /* BGR56 — on a phone a table is a list of cards: one per row, its cells one under another, each after its column's name. The desktop
    and the tablet keep the table. */
@@ -351,6 +352,6 @@ h2.eb-bg-door{ margin:0; font-size:var(--eb-fs-16); font-weight:var(--eb-fw-bold
   .eb-bg-table.is-cards.is-sheet > tbody > tr > td:is(.is-edit, .is-final){ min-width:0; padding:var(--eb-space-1) var(--eb-space-3); border-inline-end:0; }
 }
 @media (pointer: coarse){
-  .eb-bg-page :where(input:not([type="checkbox"], [type="radio"], [type="file"]), select){ min-height:44px; }
+  .eb-bg-page :where(input:not([type="checkbox"], [type="radio"], [type="file"]), select), .eb-bg-field :is(input:not([type="checkbox"], [type="radio"]), select){ min-height:44px; }
   .eb-bg-page :where(details) > summary{ min-height:44px; align-content:center; }
 }
