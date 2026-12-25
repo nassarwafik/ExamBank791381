@@ -98,6 +98,8 @@ const PROTECTED: [string, string, string, string][] = [
   // BGR7 — «بجروتي+»: the owner's reading of a layer's report loads only when «تقرير الطبقة» is opened.
   ["./owner/OwnerBagrut.tsx", "OwnerBagrutReport", "./OwnerBagrutReport", "owner-bagrut-report"],
   ["./owner/OwnerApp.tsx", "OwnerTeacherDashboard", "./OwnerTeacherDashboard", "owner-teacher-dashboard"],   // the owner's «لوحة البيانات» of one teacher (full screen)
+  // Tadris+ SK2 (H8-3) — «عزل المدارس» under «المدارس»: the school-isolation mode and what observe recorded.
+  ["./owner/OwnerApp.tsx", "OwnerSchoolIsolation", "./OwnerSchoolIsolation", "owner-school-isolation"],
   // Tadris+ P6-F — the exams teachers send (lazy in «بنك الامتحانات»), and the exam preview inside it.
   ["./owner/OwnerLibrary.tsx", "OwnerLibrarySubmissions", "./OwnerLibrarySubmissions", "owner-library-submissions"],
   ["./owner/OwnerLibrarySubmissions.tsx", "ExamPreview", "../ExamPreview", "owner-submission-preview"],

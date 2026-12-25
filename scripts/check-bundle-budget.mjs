@@ -71,7 +71,8 @@ const PLATFORM_SIGNATURES = ["eb-students-workspace", "eb-students-layout", "ج�
 const PORTAL_SIGNATURES = ["eb-sp-tasks", "eb-sp-notice", "student-assignment-list", "تصفية المهام"];
 // Tadris+ P1-A2 — the platform owner's screens (setup / sign-in / home) and the QR encoder: class names and the encoder's error text
 // used nowhere else. ANY one in an initial file fails; every one must exist in some chunk (no stale list).
-const OWNER_SIGNATURES = ["eb-owner-recovery-list", "eb-owner-stepup", "eb-owner-qr-ink", "Text is too long for a QR code."];
+// Tadris+ SK2 — «عزل المدارس» (its own lazy chunk inside the owner area): its class name joins the list.
+const OWNER_SIGNATURES = ["eb-owner-recovery-list", "eb-owner-stepup", "eb-owner-qr-ink", "Text is too long for a QR code.", "eb-owner-school-isolation"];
 // Tadris+ P2-A2b — the teacher invitation / reset page: its endpoint path and copy, used nowhere else. ANY one in an initial file
 // fails; every one must exist in some chunk.
 const INVITE_SIGNATURES = ["/api/teacher-invitation/", "رابط الدعوة غير مكتمل"];
@@ -453,6 +454,9 @@ function main() {
   if (!ownerChunks.length) failures.push("no OwnerApp-*.js lazy chunk was emitted (is the owner area imported statically in main.tsx?)");
   for (const f of ownerChunks) if (initial.includes(f)) failures.push(`${f} is part of the initial graph`);
   for (const sig of OWNER_SIGNATURES) if (!all.some(f => read(f).includes(sig))) failures.push(`the owner signature "${sig}" was not found in any chunk — the signature list is stale`);
+  // Tadris+ SK2 — «عزل المدارس» lives in its OWN lazy chunk (OwnerSchoolIsolation-*.js), never in the owner area's chunk itself.
+  const isolationHolders = all.filter(f => read(f).includes("eb-owner-school-isolation"));
+  for (const f of isolationHolders) if (!/^OwnerSchoolIsolation-[^.]+\.js$/.test(f)) failures.push(`${f} carries the owner's «عزل المدارس» panel — it must stay in its own lazy chunk`);
   const inviteChunks = all.filter(f => /^InviteApp-[^.]+\.js$/.test(f));
   if (!inviteChunks.length) failures.push("no InviteApp-*.js lazy chunk was emitted (is the invitation page imported statically in main.tsx?)");
   for (const f of inviteChunks) if (initial.includes(f)) failures.push(`${f} is part of the initial graph`);

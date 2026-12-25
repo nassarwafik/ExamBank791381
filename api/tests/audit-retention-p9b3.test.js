@@ -18,7 +18,9 @@ const DELETES = /\b(deleteBlob|deleteBlobConditional|deleteIfExists)\s*\(|\.dele
 // an audit LOCATION (the prefixes or their paths); importing the writer to record events is not one
 // Tadris+ O4 — the per-teacher pointers under platform/audit-index/ are audit records too (docs/enterprise-teacher-activity-log-o4.md).
 // BGR3 — the «بجروتي+» change documents are audit records too (docs/enterprise-bagrut-bgr-plan.md §4.6): BAGRUT_CHANGES names their prefix.
-const AUDIT = /AUDIT_PREFIX|AUDIT_INDEX_PREFIX|platform\/audit\/|platform\/audit-index\/|platform\/owner-audit\/|BAGRUT_CHANGES|bagrut\/data/;
+// Tadris+ SK2 — what the school-isolation observe mode recorded (platform/school-isolation/, docs/enterprise-school-isolation-observe-sk2.md)
+// is an audit record too: no deleter may name the location or load its library.
+const AUDIT = /AUDIT_PREFIX|AUDIT_INDEX_PREFIX|platform\/audit\/|platform\/audit-index\/|platform\/owner-audit\/|BAGRUT_CHANGES|bagrut\/data|platform\/school-isolation\/|require\("[./]*(lib\/)?school-isolation"\)/;
 // the platform's code and its operational scripts; certification tooling is not the platform (the `check-*` browser gates delete
 // their own output folder and read in-memory test audits, the `mutate-*` campaigns name the prefixes inside planted defects)
 const TOOLING = /[\\/]scripts[\\/](check-[^\\/]+|mutate-[^\\/]+)$/;
@@ -31,6 +33,13 @@ describe("P9-B3 D17 — audit records are never deleted by the platform", () => 
     expect(text).toMatch(/const AUDIT_PREFIX = "platform\/audit\/"/);
     expect(text).toMatch(/const OWNER_AUDIT_PREFIX = "platform\/owner-audit\/"/);
     expect(text).toMatch(/const AUDIT_INDEX_PREFIX = "platform\/audit-index\/"/);   // Tadris+ O4
+  });
+  it("SK2: the school-isolation recorder has no delete, and its records live under their own audit location", () => {
+    const text = readFileSync(join(ROOT, "api/src/lib/school-isolation.js"), "utf8");
+    expect(text).not.toMatch(DELETES);
+    expect(text).toMatch(/const OBSERVATION_PREFIX = "platform\/school-isolation\/observations\/"/);
+    expect(AUDIT.test('require("../lib/school-isolation")')).toBe(true);
+    expect(readFileSync(join(ROOT, "docs/operations-audit-retention.md"), "utf8")).toContain("platform/school-isolation/");
   });
   it("no source file that deletes from storage refers to an audit location", () => {
     const deleters = sources.filter(f => DELETES.test(readFileSync(f, "utf8")));
