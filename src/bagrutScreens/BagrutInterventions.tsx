@@ -1,3 +1,4 @@
+import { dateText } from "../student/studentBagrutView";
 import { useState, type FormEvent } from "react";
 import type { BagrutIntervention, BagrutScopeKind, InterventionType, RecordOp, TaskPriority } from "./bagrutApi";
 import { INTERVENTION_TYPES, interventionsOf, schoolDay } from "./bagrutInterventions";
@@ -51,12 +52,12 @@ export default function BagrutInterventions({ scope, classIds, record, busy, onS
             <ul className="eb-bg-interventions-list" aria-label="التدخّلات">
               {[...list].reverse().map(iv => (
                 <li key={iv.interventionId}>
-                  <span><strong>{INTERVENTION_LABEL[iv.type] || "—"}</strong> · <bdi dir="ltr">{iv.date}</bdi>
-                    {iv.followUp && <> · متابعة <bdi dir="ltr">{iv.followUp}</bdi></>}
+                  <span><strong>{INTERVENTION_LABEL[iv.type] || "—"}</strong> · <bdi dir="ltr">{dateText(iv.date)}</bdi>
+                    {iv.followUp && <> · متابعة <bdi dir="ltr">{dateText(iv.followUp)}</bdi></>}
                     {iv.status === "open" && iv.priority === "high" && <> · <strong>أولوية عالية</strong></>}
                     {iv.status === "open" && answer && <> · المسؤول: <bdi>{responsibleName(responsibleOf(iv), me, staff, scope)}</bdi></>}
                     {iv.status === "done" ? <> · <span className="eb-muted">أُنجز{iv.outcome ? ": " + (OUTCOME_LABEL[iv.outcome] || "—") : ""}</span></> : null}</span>
-                  {iv.status === "open" && <CloseTask name={(INTERVENTION_LABEL[iv.type] || "") + " " + iv.date} busy={busy} onClose={outcome => void onSend([{ kind: "intervention.close", interventionId: iv.interventionId, outcome }], "عُلّم التدخّل منجَزًا.")} />}
+                  {iv.status === "open" && <CloseTask name={(INTERVENTION_LABEL[iv.type] || "") + " " + dateText(iv.date)} busy={busy} onClose={outcome => void onSend([{ kind: "intervention.close", interventionId: iv.interventionId, outcome }], "عُلّم التدخّل منجَزًا.")} />}
                 </li>
               ))}
             </ul>

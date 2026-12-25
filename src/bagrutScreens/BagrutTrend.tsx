@@ -1,3 +1,4 @@
+import { dateText } from "../student/studentBagrutView";
 import { useEffect, useState } from "react";
 import { errorText } from "../userFacingErrors";
 import { SecondFactorCancelled, bagrutApi, type BagrutScopeRef, type BagrutTrend as Trend } from "./bagrutApi";
@@ -34,7 +35,7 @@ export default function BagrutTrend({ token, scopeRef, archived, run }: {
     setBusy(true); setError(""); setNote("");
     try {
       const r = await run(() => bagrutApi.takeSnapshot(token, scopeRef.cohortId));
-      setNote("حُفظت لقطة " + r.snapshot.day + ". لقطة أخرى اليوم تحلّ محلّها.");
+      setNote("حُفظت لقطة " + dateText(r.snapshot.day) + ". لقطة أخرى اليوم تحلّ محلّها.");
       setNonce(n => n + 1);
     } catch (e) { if (!(e instanceof SecondFactorCancelled)) setError(errorText(e, "تعذّر حفظ اللقطة.")); }
     finally { setBusy(false); }
@@ -53,7 +54,7 @@ export default function BagrutTrend({ token, scopeRef, archived, run }: {
       {trend && trend.unreadable > 0 && <p className="eb-bg-warning">لم تُعرض {trend.unreadable} لقطة لا يمكن قراءتها.</p>}
       {days.length > 0 && (
         <div className="eb-bg-scroll" role="region" aria-label="الاتجاه" tabIndex={0}>
-          <table className="eb-bg-table">
+          <table className="eb-bg-table is-cards is-flow">
             <caption className="eb-visually-hidden">عدد الطلاب في كل حالة في كل يوم حُفظت فيه لقطة</caption>
             <thead><tr><th scope="col" className="eb-bg-sticky">اليوم</th><th scope="col">الطلاب</th>{REPORT_STATUSES.map(s => <th key={s} scope="col">{statusLabel(s)}</th>)}<th scope="col">تغيّر «{statusLabel("eligible")}»</th></tr></thead>
             <tbody>
@@ -62,10 +63,10 @@ export default function BagrutTrend({ token, scopeRef, archived, run }: {
                 const delta = now === null || before === null ? null : now.eligible - before.eligible;
                 return (
                   <tr key={d.day}>
-                    <th scope="row" className="eb-bg-sticky"><bdi dir="ltr">{d.day}</bdi></th>
-                    <td>{d.totals.students}</td>
-                    {REPORT_STATUSES.map(s => <td key={s}>{now === null ? "—" : now[s as keyof typeof now] ?? 0}</td>)}
-                    <td><bdi dir="ltr">{delta === null ? "—" : delta > 0 ? "+" + delta : String(delta)}</bdi></td>
+                    <th scope="row" className="eb-bg-sticky"><bdi dir="ltr">{dateText(d.day)}</bdi></th>
+                    <td data-label="الطلاب">{d.totals.students}</td>
+                    {REPORT_STATUSES.map(s => <td key={s} data-label={statusLabel(s)}>{now === null ? "—" : now[s as keyof typeof now] ?? 0}</td>)}
+                    <td data-label={"تغيّر «" + statusLabel("eligible") + "»"}><bdi dir="ltr">{delta === null ? "—" : delta > 0 ? "+" + delta : String(delta)}</bdi></td>
                   </tr>
                 );
               })}

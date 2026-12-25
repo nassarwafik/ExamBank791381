@@ -217,16 +217,16 @@ export default function BagrutImport({ token, cohortId, compiled, onChanged }: {
           )}
           {attention.length > 0 && (
             <div className="eb-bg-scroll" role="region" aria-label="أسطر تحتاج قرارك" tabIndex={0}>
-              <table className="eb-bg-table is-changes">
+              <table className="eb-bg-table is-cards is-changes">
                 <caption className="eb-visually-hidden">أسطر لا تُستورد تلقائيًّا أو فيها تعارض</caption>
                 <thead><tr><th scope="col">السطر</th><th scope="col">الاسم في الملف</th><th scope="col">الحالة</th><th scope="col">قرارك</th></tr></thead>
                 <tbody>
                   {attention.map(r => (
                     <tr key={r.key}>
-                      <td><bdi dir="ltr">{r.sheet}!{r.row}</bdi></td>
-                      <td><bdi>{names.get(r.key) || "—"}</bdi></td>
-                      <td>{IMPORT_STATE_LABEL[r.state]}</td>
-                      <td>
+                      <td data-label="السطر"><bdi dir="ltr">{r.sheet}!{r.row}</bdi></td>
+                      <td data-label="الاسم في الملف"><bdi>{names.get(r.key) || "—"}</bdi></td>
+                      <td data-label="الحالة">{IMPORT_STATE_LABEL[r.state]}</td>
+                      <td data-label="قرارك">
                         {r.state === "otherClass" && <label className="eb-bg-check"><input type="checkbox" checked={acceptRows.includes(r.key)} onChange={() => toggle(acceptRows, setAcceptRows, r.key)} /> استورد هذا السطر مع أنه في صف آخر</label>}
                         {(r.state === "ready" || r.state === "otherClass") && r.conflicts.map(q => (
                           <label key={q} className="eb-bg-check"><input type="checkbox" checked={acceptCells.includes(r.key + ":" + q)} onChange={() => toggle(acceptCells, setAcceptCells, r.key + ":" + q)} /> قيمة المصنّف تخالف إدخالًا يدويًّا في «<bdi>{q === "estimate" ? "التقدير اليدوي" : questionnaireName(compiled, q)}</bdi>»: أضِفها</label>

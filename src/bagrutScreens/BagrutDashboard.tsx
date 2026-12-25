@@ -1,3 +1,5 @@
+import BagrutFirstTen from "./BagrutFirstTen";
+import { dateText } from "../student/studentBagrutView";
 import { useEffect, useMemo, useRef, useState } from "react";
 import StatusBadge from "../ui/StatusBadge";
 import { IconUser } from "../icons";
@@ -119,7 +121,7 @@ export default function BagrutDashboard({ compiled, homerooms, onOpenStudent, fi
 
       {homerooms.length > 1 && (
         <div className="eb-bg-scroll" role="region" aria-label="الحالة بحسب الصف" tabIndex={0}>
-          <table className="eb-bg-table">
+          <table className="eb-bg-table is-cards is-flow">
             <caption className="eb-visually-hidden">عدد الطلاب في كل حالة لكل صف تربوي</caption>
             <thead><tr><th scope="col" className="eb-bg-sticky">الصف</th><th scope="col">الطلاب</th>{columns.map(s => <th key={s} scope="col">{CERTIFICATE_LABEL[s]}</th>)}</tr></thead>
             <tbody>
@@ -128,8 +130,8 @@ export default function BagrutDashboard({ compiled, homerooms, onOpenStudent, fi
                 return (
                   <tr key={h.classId} className={here ? "is-picked" : undefined}>
                     <th scope="row" className="eb-bg-sticky">{n && compiled ? <button type="button" className="eb-bg-link" aria-pressed={here && !filter.pick} onClick={() => cell(h.classId, null)}><bdi>{h.name}</bdi></button> : <bdi>{h.name}</bdi>}</th>
-                    <td>{n}</td>
-                    {columns.map(s => <td key={s}>{c[s] ? <button type="button" className="eb-bg-link" aria-label={h.name + "، " + CERTIFICATE_LABEL[s] + ": " + c[s] + " (" + shareText(c[s], n) + ")"} aria-pressed={here && samePick(filter.pick, { status: s })} onClick={() => cell(h.classId, { status: s })}>{c[s]} <span className="eb-muted">({shareText(c[s], n)})</span></button> : 0}</td>)}
+                    <td data-label="الطلاب">{n}</td>
+                    {columns.map(s => <td key={s} data-label={CERTIFICATE_LABEL[s]}>{c[s] ? <button type="button" className="eb-bg-link" aria-label={h.name + "، " + CERTIFICATE_LABEL[s] + ": " + c[s] + " (" + shareText(c[s], n) + ")"} aria-pressed={here && samePick(filter.pick, { status: s })} onClick={() => cell(h.classId, { status: s })}>{c[s]} <span className="eb-muted">({shareText(c[s], n)})</span></button> : 0}</td>)}
                   </tr>
                 );
               })}
@@ -167,7 +169,7 @@ export default function BagrutDashboard({ compiled, homerooms, onOpenStudent, fi
             {due.map(d => (
               <li key={d.intervention.interventionId}>
                 <button type="button" className="eb-bg-link" onClick={() => onOpenStudent(d.studentId)}><bdi>{d.displayName}</bdi></button>
-                {" — "}{INTERVENTION_LABEL[d.intervention.type] || "—"} · موعد المتابعة <bdi dir="ltr">{d.intervention.followUp}</bdi>
+                {" — "}{INTERVENTION_LABEL[d.intervention.type] || "—"} · موعد المتابعة <bdi dir="ltr">{dateText(d.intervention.followUp || "")}</bdi>
               </li>
             ))}
           </ul>
@@ -182,9 +184,11 @@ export default function BagrutDashboard({ compiled, homerooms, onOpenStudent, fi
         return (
           <section key={id} aria-labelledby={id} className={"eb-bg-status-section" + (status ? " is-" + CERTIFICATE_TONE[status] : "")}>
             <h3 id={id}>{status ? CERTIFICATE_LABEL[status] : "لم تُحسب حالته"} ({list.length})</h3>
-            <ul className="eb-bg-tiles">
-              {list.map(r => <StudentTile key={r.student.userId} row={r} compiled={compiled} detailed onOpen={onOpenStudent} />)}
-            </ul>
+            <BagrutFirstTen count={list.length} of={status ? CERTIFICATE_LABEL[status] : "لم تُحسب حالته"}>
+              <ul className="eb-bg-tiles">
+                {list.map(r => <StudentTile key={r.student.userId} row={r} compiled={compiled} detailed onOpen={onOpenStudent} />)}
+              </ul>
+            </BagrutFirstTen>
           </section>
         );
       })}

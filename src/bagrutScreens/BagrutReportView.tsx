@@ -1,4 +1,5 @@
 import StatusBadge from "../ui/StatusBadge";
+import BagrutFirstTen from "./BagrutFirstTen";
 import { dateText, nameOf } from "../student/studentBagrutView";
 import type { BagrutReport } from "./bagrutApi";
 import { REPORT_STATUSES, askText, classNameOf, estimateLabel, followUpRows, highestAsked, reportReasonText, standingLabel, statusLabel, statusTone } from "./bagrutReportView";
@@ -29,12 +30,12 @@ export default function BagrutReportView({ report, onOpenStudent }: { report: Ba
 
       {report.classes.length > 1 && (
         <div className="eb-bg-scroll" role="region" aria-label="الحالة بحسب الصف" tabIndex={0}>
-          <table className="eb-bg-table">
+          <table className="eb-bg-table is-cards is-flow">
             <caption className="eb-visually-hidden">عدد الطلاب في كل حالة لكل صف تربوي</caption>
             <thead><tr><th scope="col" className="eb-bg-sticky">الصف</th><th scope="col">الطلاب</th>{REPORT_STATUSES.map(s => <th key={s} scope="col">{statusLabel(s)}</th>)}{other && <th scope="col">{statusLabel("other")}</th>}</tr></thead>
             <tbody>
               {report.classes.map(c => (
-                <tr key={c.classId}><th scope="row" className="eb-bg-sticky"><bdi>{c.name}</bdi></th><td>{c.students}</td>{REPORT_STATUSES.map(s => <td key={s}>{c.byStatus[s] ?? 0}</td>)}{other && <td>{c.byStatus.other ?? 0}</td>}</tr>
+                <tr key={c.classId}><th scope="row" className="eb-bg-sticky"><bdi>{c.name}</bdi></th><td data-label="الطلاب">{c.students}</td>{REPORT_STATUSES.map(s => <td key={s} data-label={statusLabel(s)}>{c.byStatus[s] ?? 0}</td>)}{other && <td data-label={statusLabel("other")}>{c.byStatus.other ?? 0}</td>}</tr>
               ))}
             </tbody>
           </table>
@@ -44,6 +45,7 @@ export default function BagrutReportView({ report, onOpenStudent }: { report: Ba
       <section aria-labelledby="eb-bg-report-followup">
         <h3 id="eb-bg-report-followup">يحتاج متابعة ({urgent.length})</h3>
         {urgent.length === 0 ? <p className="eb-muted">لا أحد: كل الطلاب مستحقون بحسب القواعد.</p> : (
+          <BagrutFirstTen count={urgent.length} of="يحتاج متابعة">
           <ul className="eb-bg-people">
             {urgent.map(s => {
               const asked = highestAsked(s);
@@ -60,6 +62,7 @@ export default function BagrutReportView({ report, onOpenStudent }: { report: Ba
               );
             })}
           </ul>
+          </BagrutFirstTen>
         )}
       </section>
 
@@ -67,14 +70,14 @@ export default function BagrutReportView({ report, onOpenStudent }: { report: Ba
         <h3 id="eb-bg-report-exams">الامتحانات القادمة ({report.exams.length})</h3>
         {report.exams.length === 0 ? <p className="eb-muted">لا امتحان قادم في المواعيد المسجَّلة ينتظر أحدًا من الطلاب.</p> : (
           <div className="eb-bg-scroll" role="region" aria-label="الامتحانات القادمة" tabIndex={0}>
-            <table className="eb-bg-table">
+            <table className="eb-bg-table is-cards is-flow">
               <thead><tr><th scope="col">التاريخ</th><th scope="col">الموعد</th><th scope="col">الاستمارة</th><th scope="col">الطلاب الذين لم يُمتحنوا بعد</th></tr></thead>
               <tbody>
                 {report.exams.map(e => (
                   <tr key={e.date + "|" + e.questionnaire}>
-                    <td>{dateText(e.date)}</td><td><bdi>{e.session}</bdi></td>
-                    <td><bdi>{nameOf(e.labels, e.questionnaire)}</bdi>{e.codes.length > 0 && <span className="eb-muted"> ({e.codes.join("، ")})</span>}</td>
-                    <td>
+                    <td data-label="التاريخ">{dateText(e.date)}</td><td data-label="الموعد"><bdi>{e.session}</bdi></td>
+                    <td data-label="الاستمارة"><bdi>{nameOf(e.labels, e.questionnaire)}</bdi>{e.codes.length > 0 && <span className="eb-muted"> ({e.codes.join("، ")})</span>}</td>
+                    <td data-label="الطلاب الذين لم يُمتحنوا بعد">
                       <ul className="eb-bg-exam-students">
                         {e.students.map(x => {
                           const s = byId.get(x.studentId);
@@ -94,13 +97,13 @@ export default function BagrutReportView({ report, onOpenStudent }: { report: Ba
         <section aria-labelledby="eb-bg-report-subjects">
           <h3 id="eb-bg-report-subjects">المواد</h3>
           <div className="eb-bg-scroll" role="region" aria-label="المواد بحسب الوضع" tabIndex={0}>
-            <table className="eb-bg-table">
+            <table className="eb-bg-table is-cards is-flow">
               <thead><tr><th scope="col" className="eb-bg-sticky">المادة</th><th scope="col">الوحدات</th><th scope="col">الطلاب</th>
                 {(["passed", "failed", "open", "unreachable", "needsDecision", "invalid"] as const).map(k => <th key={k} scope="col">{standingLabel(k)}</th>)}</tr></thead>
               <tbody>
                 {report.subjects.map(s => (
-                  <tr key={s.subjectId}><th scope="row" className="eb-bg-sticky"><bdi>{nameOf(s.labels, s.subjectId)}</bdi></th><td>{s.units ?? "—"}</td><td>{s.taking}</td>
-                    {(["passed", "failed", "open", "unreachable", "needsDecision", "invalid"] as const).map(k => <td key={k}>{s.byStanding[k] ?? 0}</td>)}</tr>
+                  <tr key={s.subjectId}><th scope="row" className="eb-bg-sticky"><bdi>{nameOf(s.labels, s.subjectId)}</bdi></th><td data-label="الوحدات">{s.units ?? "—"}</td><td data-label="الطلاب">{s.taking}</td>
+                    {(["passed", "failed", "open", "unreachable", "needsDecision", "invalid"] as const).map(k => <td key={k} data-label={standingLabel(k)}>{s.byStanding[k] ?? 0}</td>)}</tr>
                 ))}
               </tbody>
             </table>

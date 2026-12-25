@@ -105,7 +105,7 @@ export default function BagrutSubjectRules({ rules, change }: Props) {
             <details key={s.subjectId} className="eb-bg-subject-rule">
               <summary><bdi>{name}</bdi> · {s.units === null ? "الوحدات غير محدَّدة" : s.units + " وحدات"}{s.mainCode ? <> · <bdi dir="ltr">{s.mainCode}</bdi></> : null} · <span className={sum === PERMILLE ? "" : "eb-bg-cell is-fail"}>{weightText(sum)}</span></summary>
               <div className="eb-bg-scroll" role="region" aria-label={"توزيع «" + name + "»"} tabIndex={0}>
-                <table className="eb-bg-table is-rules">
+                <table className="eb-bg-table is-cards is-entry is-rules">
                   <thead><tr><th scope="col">اسم الموضوع</th><th scope="col">النموذج الرئيسي</th><th scope="col">رقم النموذج الفرعي</th><th scope="col">مجين</th><th scope="col">بجروت</th><th scope="col">نسبته من الموضوع</th><th scope="col">عدد الوحدات الكلي</th><th scope="col"><span className="eb-visually-hidden">إجراء</span></th></tr></thead>
                   <tbody>
                     {rows.map(({ component, key }) => {
@@ -114,10 +114,10 @@ export default function BagrutSubjectRules({ rules, change }: Props) {
                         const partName = "نهائي «" + source + "»";
                         return (
                           <tr key={key}>
-                            <th scope="row"><bdi>{partName}</bdi></th><td>—</td><td>—</td><td>—</td><td>—</td>
-                            <td><input type="text" className="eb-bg-input" inputMode="decimal" dir="ltr" maxLength={5} aria-label={"نسبة «" + partName + "» من «" + name + "»"} defaultValue={percentOf(component.weightPermille)}
+                            <th scope="row"><bdi>{partName}</bdi></th><td className="is-blank">—</td><td className="is-blank">—</td><td className="is-blank">—</td><td className="is-blank">—</td>
+                            <td data-label="نسبته من الموضوع"><input type="text" className="eb-bg-input" inputMode="decimal" dir="ltr" maxLength={5} aria-label={"نسبة «" + partName + "» من «" + name + "»"} defaultValue={percentOf(component.weightPermille)}
                               onChange={e => { const v = permilleOrEmpty(e.target.value); if (v !== undefined) setSourceShare(s, component.fromSubject, v); }} /></td>
-                            <td>—</td><td />
+                            <td className="is-blank">—</td><td className="is-blank" />
                           </tr>
                         );
                       }
@@ -130,15 +130,15 @@ export default function BagrutSubjectRules({ rules, change }: Props) {
                         <tr key={key}>
                           <th scope="row"><SyncedInput type="text" className="eb-bg-input is-name" maxLength={120} aria-label={"اسم النموذج في «" + name + "»"} value={q.labels.he} same={sameName}
                             onText={he => { if (he.trim()) setQuestionnaire(q.key, x => ({ ...x, labels: { ...x.labels, he } })); }} /></th>
-                          <td>—</td>
-                          <td><SyncedInput type="text" className="eb-bg-input" inputMode="numeric" dir="ltr" maxLength={8} aria-label={"رقم النموذج الفرعي «" + qName + "»"} value={q.codes[0] || ""} same={sameCode}
+                          <td className="is-blank">—</td>
+                          <td data-label="رقم النموذج الفرعي"><SyncedInput type="text" className="eb-bg-input" inputMode="numeric" dir="ltr" maxLength={8} aria-label={"رقم النموذج الفرعي «" + qName + "»"} value={q.codes[0] || ""} same={sameCode}
                             onText={text => { const v = text.trim(); if (!v) setQuestionnaire(q.key, x => ({ ...x, codes: x.codes.slice(1) })); else if (CODE_RE.test(v)) setQuestionnaire(q.key, x => ({ ...x, codes: [v, ...x.codes.slice(1).filter(c => c !== v)] })); }} /></td>
-                          <td><SyncedInput type="text" className="eb-bg-input" inputMode="decimal" dir="ltr" maxLength={5} placeholder="لا يوجد" aria-label={"مجين «" + qName + "»"} value={magen === null ? "" : percentOf(magen)} same={sameMagen}
+                          <td data-label="مجين"><SyncedInput type="text" className="eb-bg-input" inputMode="decimal" dir="ltr" maxLength={5} placeholder="لا يوجد" aria-label={"مجين «" + qName + "»"} value={magen === null ? "" : percentOf(magen)} same={sameMagen}
                             onText={text => { const v = permilleOrEmpty(text); if (v === undefined) return; setQuestionnaire(q.key, x => ({ ...x, magen: v === null || v === 0 ? null : { ...(x.magen || {}), ratioPermille: v } })); }} /></td>
-                          <td>{magen === null ? "100%" : percentOf(PERMILLE - magen) + "%"}</td>
-                          <td><input type="text" className="eb-bg-input" inputMode="decimal" dir="ltr" maxLength={5} placeholder="لا يُحتسب" aria-label={"نسبة «" + qName + "» من «" + name + "»"} defaultValue={component ? percentOf(component.weightPermille) : ""}
+                          <td data-label="بجروت">{magen === null ? "100%" : percentOf(PERMILLE - magen) + "%"}</td>
+                          <td data-label="نسبته من الموضوع"><input type="text" className="eb-bg-input" inputMode="decimal" dir="ltr" maxLength={5} placeholder="لا يُحتسب" aria-label={"نسبة «" + qName + "» من «" + name + "»"} defaultValue={component ? percentOf(component.weightPermille) : ""}
                             onChange={e => { const v = permilleOrEmpty(e.target.value); if (v !== undefined) setShare(s, q.key, v); }} /></td>
-                          <td>—</td>
+                          <td className="is-blank">—</td>
                           <td><button type="button" className="eb-bg-link is-danger" onClick={() => removeRow(s, q.key)} aria-label={"إزالة «" + qName + "» من «" + name + "»"}>إزالة</button></td>
                         </tr>
                       );
@@ -146,13 +146,13 @@ export default function BagrutSubjectRules({ rules, change }: Props) {
                     <tr className="is-subject">
                       <th scope="row"><input type="text" className="eb-bg-input is-name" maxLength={120} aria-label={"اسم الموضوع «" + name + "»"} defaultValue={s.labels.he}
                         onChange={e => { const he = e.target.value; if (he.trim()) setSubject(s.subjectId, x => ({ ...x, labels: { ...x.labels, he } })); }} /></th>
-                      <td><input type="text" className="eb-bg-input" inputMode="numeric" dir="ltr" maxLength={8} aria-label={"النموذج الرئيسي «" + name + "»"} defaultValue={s.mainCode || ""}
+                      <td data-label="النموذج الرئيسي"><input type="text" className="eb-bg-input" inputMode="numeric" dir="ltr" maxLength={8} aria-label={"النموذج الرئيسي «" + name + "»"} defaultValue={s.mainCode || ""}
                         onChange={e => { const v = e.target.value.trim(); if (!v) setSubject(s.subjectId, x => withMainCode(x, null)); else if (CODE_RE.test(v)) setSubject(s.subjectId, x => withMainCode(x, v)); }} /></td>
-                      <td>—</td><td>—</td><td>—</td>
-                      <td className={sum === PERMILLE ? "" : "eb-bg-cell is-fail"}>{weightText(sum)}</td>
-                      <td><input type="text" className="eb-bg-input" inputMode="numeric" dir="ltr" maxLength={2} aria-label={"وحدات «" + name + "»"} defaultValue={s.units === null ? "" : String(s.units)}
+                      <td className="is-blank">—</td><td className="is-blank">—</td><td className="is-blank">—</td>
+                      <td data-label="مجموع النسب" className={sum === PERMILLE ? "" : "eb-bg-cell is-fail"}>{weightText(sum)}</td>
+                      <td data-label="عدد الوحدات الكلي"><input type="text" className="eb-bg-input" inputMode="numeric" dir="ltr" maxLength={2} aria-label={"وحدات «" + name + "»"} defaultValue={s.units === null ? "" : String(s.units)}
                         onChange={e => { const t = e.target.value.trim(); if (!t) setSubject(s.subjectId, x => ({ ...x, units: null })); else if (/^\d{1,2}$/.test(t)) setSubject(s.subjectId, x => ({ ...x, units: Number(t) })); }} /></td>
-                      <td />
+                      <td className="is-blank" />
                     </tr>
                   </tbody>
                 </table>

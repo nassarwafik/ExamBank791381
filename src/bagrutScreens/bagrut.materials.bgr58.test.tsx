@@ -121,11 +121,24 @@ describe("BGR58 — the teacher", () => {
     await within(fold).findByRole("alert");
     await waitFor(() => expect(paper(fold).textContent).toContain("منشور لصفه: 1 من"));
     expect([boxes()[0].disabled, boxes()[0].checked]).toEqual([false, true]);
+    boxes()[0].focus();
     fireEvent.click(boxes()[0]);
     expect(boxes()[0].disabled).toBe(true);
+    expect(document.activeElement).toBe(within(fold).getByRole("form", { name: /^إرسال/ }));   // BGR56: the focus never stays on a box that went out
     fireEvent.submit(within(fold).getByRole("form", { name: /^إرسال/ }));
     await within(fold).findByText(/^أُرسلت المادة/);
     expect(stored()).toMatchObject([{ moduleIds: [M2], note: "سطر كتبته" }]);
+  });
+
+  it("BGR56: cancelled after the course closed meanwhile (its button is gone), the focus goes to the fold's own title", async () => {
+    const fold = await unfold();
+    fireEvent.click(within(paper(fold)).getByRole("button", { name: /^أرسل للطالب/ }));
+    publish([]);
+    fireEvent.submit(within(fold).getByRole("form", { name: /^إرسال/ }));
+    await within(fold).findByRole("alert");
+    await waitFor(() => expect(paper(fold).textContent).toContain("غير منشورة لصف الطالب"));
+    fireEvent.click(within(fold).getByRole("button", { name: "إلغاء" }));
+    expect(document.activeElement).toBe(fold.querySelector("summary"));
   });
 
   it("a student without a plan: said as such, never as «nothing is missing»; a course the owner archived is said so", async () => {

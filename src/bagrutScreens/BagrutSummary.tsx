@@ -78,12 +78,12 @@ export default function BagrutSummary({ token, cohortId, archived, onFactorNeede
           )}
           {s.classes.length > 0 && (
             <div className="eb-bg-scroll" role="region" aria-label="الحالة بحسب الصف" tabIndex={0}>
-              <table className="eb-bg-table">
+              <table className="eb-bg-table is-cards is-flow">
                 <caption className="eb-visually-hidden">عدد الطلاب في كل حالة لكل صف تربوي</caption>
                 <thead><tr><th scope="col" className="eb-bg-sticky">الصف</th><th scope="col">الطلاب</th>{REPORT_STATUSES.map(k => <th key={k} scope="col">{statusLabel(k)}</th>)}{other && <th scope="col">{statusLabel("other")}</th>}</tr></thead>
                 <tbody>
                   {s.classes.map(c => (
-                    <tr key={c.classId}><th scope="row" className="eb-bg-sticky"><bdi>{c.name}</bdi></th><td>{c.students}</td>{REPORT_STATUSES.map(k => <td key={k}>{count(c.byStatus, k)}</td>)}{other && <td>{count(c.byStatus, "other")}</td>}</tr>
+                    <tr key={c.classId}><th scope="row" className="eb-bg-sticky"><bdi>{c.name}</bdi></th><td data-label="الطلاب">{c.students}</td>{REPORT_STATUSES.map(k => <td key={k} data-label={statusLabel(k)}>{count(c.byStatus, k)}</td>)}{other && <td data-label={statusLabel("other")}>{count(c.byStatus, "other")}</td>}</tr>
                   ))}
                 </tbody>
               </table>
@@ -109,10 +109,10 @@ export default function BagrutSummary({ token, cohortId, archived, onFactorNeede
             <section aria-labelledby="eb-bg-summary-exams">
               <h3 id="eb-bg-summary-exams">الامتحانات القادمة</h3>
               <div className="eb-bg-scroll" role="region" aria-label="مواعيد الامتحانات القادمة" tabIndex={0}>
-                <table className="eb-bg-table">
+                <table className="eb-bg-table is-cards is-flow">
                   <thead><tr><th scope="col">التاريخ</th><th scope="col">الاستمارة</th><th scope="col">الموعد</th><th scope="col">طلاب بلا علامة محتسبة</th></tr></thead>
                   <tbody>{s.exams.map(e => (
-                    <tr key={e.date + "|" + e.questionnaire}><td>{dateText(e.date)}</td><td><bdi>{nameOf(e.labels, e.questionnaire)}</bdi>{e.codes.length > 0 && <span className="eb-muted"> (<bdi>{e.codes.join("، ")}</bdi>)</span>}</td><td><bdi>{e.session}</bdi></td><td>{fewText(e.students, min)}</td></tr>
+                    <tr key={e.date + "|" + e.questionnaire}><td data-label="التاريخ">{dateText(e.date)}</td><td data-label="الاستمارة"><bdi>{nameOf(e.labels, e.questionnaire)}</bdi>{e.codes.length > 0 && <span className="eb-muted"> (<bdi>{e.codes.join("، ")}</bdi>)</span>}</td><td data-label="الموعد"><bdi>{e.session}</bdi></td><td data-label="طلاب بلا علامة محتسبة">{fewText(e.students, min)}</td></tr>
                   ))}</tbody>
                 </table>
               </div>
@@ -123,11 +123,11 @@ export default function BagrutSummary({ token, cohortId, archived, onFactorNeede
             <section aria-labelledby="eb-bg-summary-subjects">
               <h3 id="eb-bg-summary-subjects">المواد</h3>
               <div className="eb-bg-scroll" role="region" aria-label="المواد بحسب الوضع" tabIndex={0}>
-                <table className="eb-bg-table">
+                <table className="eb-bg-table is-cards is-flow">
                   <thead><tr><th scope="col" className="eb-bg-sticky">المادة</th><th scope="col">الوحدات</th><th scope="col">الطلاب</th>{STANDINGS.map(k => <th key={k} scope="col">{standingLabel(k)}</th>)}</tr></thead>
                   <tbody>
                     {s.subjects.map(x => (
-                      <tr key={x.subjectId}><th scope="row" className="eb-bg-sticky"><bdi>{nameOf(x.labels, x.subjectId)}</bdi></th><td>{x.units ?? "—"}</td><td>{x.taking}</td>{STANDINGS.map(k => <td key={k}>{count(x.byStanding, k)}</td>)}</tr>
+                      <tr key={x.subjectId}><th scope="row" className="eb-bg-sticky"><bdi>{nameOf(x.labels, x.subjectId)}</bdi></th><td data-label="الوحدات">{x.units ?? "—"}</td><td data-label="الطلاب">{x.taking}</td>{STANDINGS.map(k => <td key={k} data-label={standingLabel(k)}>{count(x.byStanding, k)}</td>)}</tr>
                     ))}
                   </tbody>
                 </table>

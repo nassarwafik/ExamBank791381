@@ -195,11 +195,12 @@ export default function BagrutPage({ token, onSecretsPending, alerts = null, onT
   // BGR52: the numbers of the «بجروتي+» button, said where they belong — beside the scope in the list, and on its tab.
   const alertsOf = (d: Door) => (alerts?.scopes || []).find(s => s.cohortId === d.cohortId && s.scope === d.scope && (s.classId || "") === (d.classId || "")) || null;
   const doorText = (d: Door) => { const a = alertsOf(d), said = a ? alertsText(a, alerts!.days) : ""; return d.label + (said ? " — " + said : ""); };
+  // The scope is the page's own heading: the sections under it are third-level headings.
   const picker = doors.length > 1 ? (
-    <label className="eb-bg-field is-inline eb-bg-door"><span>النطاق</span>
+    <><h2 className="eb-visually-hidden"><bdi>{door.label}</bdi></h2><label className="eb-bg-field is-inline eb-bg-door"><span>النطاق</span>
       <select value={door.id} onChange={e => void chooseDoor(e.target.value)}>{doors.map(d => <option key={d.id} value={d.id}>{doorText(d)}</option>)}</select>
-    </label>
-  ) : <p className="eb-bg-door"><strong><bdi>{door.label}</bdi></strong></p>;
+    </label></>
+  ) : <h2 className="eb-bg-door"><bdi>{door.label}</bdi></h2>;
 
   if (gated) {
     return <div className="eb-bg-page">{picker}<SecondFactorGate token={token} onPassed={() => { setFactorNeeded(false); setEntriesNonce(n => n + 1); void reload(); }} />{confirmDialog}</div>;

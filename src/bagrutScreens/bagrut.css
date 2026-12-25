@@ -1,7 +1,13 @@
 /* BGR5 — «بجروتي+»: the coordinator's and the homeroom teacher's screens. Tokens only. Every state is written in words; colour only
    repeats it. Tables scroll sideways inside their own region (the page never overflows) and keep the student column in view. */
-.eb-bg-page{ display:flex; flex-direction:column; gap:var(--eb-space-3); min-width:0; }
-.eb-bg-door{ margin:0; }
+.eb-bg-page{ display:flex; flex-direction:column; gap:var(--eb-space-3); min-width:0; padding:0 var(--eb-space-5) var(--eb-space-5); }
+h2.eb-bg-door{ margin:0; font-size:var(--eb-fs-16); font-weight:var(--eb-fw-bold); }
+/* BGR56 — every field of the module, also one outside `.eb-bg-field`, is the kit's and never wider than its place. */
+.eb-bg-page :where(input:not([type="checkbox"], [type="radio"], [type="file"]), select, textarea){
+  box-sizing:border-box; min-height:40px; max-inline-size:100%; padding-block:var(--eb-space-1); padding-inline:var(--eb-space-2);
+  border:1px solid var(--eb-border-strong); border-radius:var(--eb-r-sm); background-color:var(--eb-surface); color:var(--eb-text); font:inherit;
+}
+.eb-bg-page :where(input, select, textarea):focus-visible{ outline:var(--eb-focus-ring); outline-offset:var(--eb-focus-offset); }
 .eb-bg-state{ display:flex; flex-direction:column; align-items:flex-start; gap:var(--eb-space-3); padding:var(--eb-space-4); border:1px solid var(--eb-line); border-radius:var(--eb-r); background:var(--eb-surface); }
 .eb-bg-state h2, .eb-bg-state p{ margin:0; }
 .eb-bg-section{ display:flex; flex-direction:column; gap:var(--eb-space-3); min-width:0; padding:var(--eb-space-4); border:1px solid var(--eb-line); border-radius:var(--eb-r); background:var(--eb-surface); }
@@ -34,12 +40,13 @@
 
 /* Tables */
 .eb-bg-table-wrap, .eb-bg-dashboard, .eb-bg-changes, .eb-bg-rules, .eb-bg-import, .eb-bg-editor{ display:flex; flex-direction:column; gap:var(--eb-space-3); min-width:0; }
-.eb-bg-scroll{ max-width:100%; overflow-x:auto; border:1px solid var(--eb-line); border-radius:var(--eb-r); }
+.eb-bg-scroll{ position:relative; max-width:100%; overflow-x:auto; border:1px solid var(--eb-line); border-radius:var(--eb-r); }
 .eb-bg-table{ border-collapse:separate; border-spacing:0; min-width:100%; font-variant-numeric:tabular-nums; }
 .eb-bg-table th, .eb-bg-table td{ padding:var(--eb-space-2) var(--eb-space-3); border-block-end:1px solid var(--eb-line); border-inline-start:1px solid var(--eb-line); text-align:center; white-space:nowrap; background:var(--eb-surface); }
 .eb-bg-table thead th{ background:var(--eb-surface-2); font-weight:var(--eb-fw-bold); }
 .eb-bg-table.is-changes td, .eb-bg-table.is-rules td{ white-space:normal; text-align:start; }
 .eb-bg-table tr.is-void td{ color:var(--eb-muted); }
+.eb-bg-when{ white-space:nowrap; }
 .eb-bg-sticky{ position:sticky; inset-inline-start:0; z-index:1; text-align:start; }
 .eb-bg-weight{ display:block; font-size:var(--eb-fs-12); font-weight:var(--eb-fw-medium); color:var(--eb-muted); }
 .eb-bg-student{ border:0; background:none; padding:var(--eb-space-1) 0; color:inherit; font:inherit; font-weight:var(--eb-fw-medium); text-decoration:underline; cursor:pointer; text-align:start; min-height:32px; }
@@ -249,7 +256,7 @@
 .eb-bg-head{ cursor:help; }
 /* BGR29 — «ماذا لو؟» */
 .eb-bg-whatif-form{ display:flex; flex-wrap:wrap; align-items:flex-end; gap:var(--eb-space-2) var(--eb-space-3); margin-block:var(--eb-space-2); }
-.eb-bg-whatif-form label{ display:flex; flex-direction:column; gap:var(--eb-space-1); }
+.eb-bg-whatif-form label{ display:flex; flex-direction:column; gap:var(--eb-space-1); max-inline-size:100%; }
 .eb-bg-whatif-form input{ inline-size:6rem; }
 .eb-bg-whatif-form select{ max-inline-size:100%; }
 .eb-bg-whatif-list{ display:flex; flex-direction:column; gap:var(--eb-space-1); padding-inline-start:var(--eb-space-4); }
@@ -309,3 +316,41 @@
 .eb-bg-shares li{ display:contents; }
 .eb-bg-share-track{ block-size:12px; border-radius:4px; background:var(--eb-line); overflow:hidden; }
 .eb-bg-share-track > span{ display:block; block-size:100%; border-start-end-radius:4px; border-end-end-radius:4px; background:var(--eb-success); }
+
+/* BGR56 — a long list of students on a phone: the first ten, then the button that shows the rest (BagrutFirstTen). */
+.eb-bg-first{ display:flex; flex-direction:column; gap:var(--eb-space-3); min-width:0; }
+.eb-bg-more{ display:none; }
+@media (max-width: 640px){
+  .eb-bg-first.is-short > ul > li:nth-child(n+11){ display:none; }
+  .eb-bg-more{ display:inline-flex; align-self:stretch; justify-content:center; }
+}
+/* BGR56 — on a phone a table is a list of cards: one per row, its cells one under another, each after its column's name. The desktop
+   and the tablet keep the table. */
+@media (max-width: 767px){ .eb-bg-page{ padding-inline:var(--eb-space-4); } }
+@media (max-width: 640px){
+  .eb-bg-checks.is-columns label{ min-inline-size:0; }
+  .eb-bg-check-item{ flex:1 1 100%; flex-wrap:nowrap; justify-content:space-between; min-inline-size:0; }
+  .eb-bg-scroll:has(> .is-cards){ border:0; border-radius:0; overflow:visible; max-block-size:none; }
+  .eb-bg-table.is-cards, .eb-bg-table.is-cards > tbody{ display:block; }
+  .eb-bg-table.is-cards > thead{ display:none; }
+  .eb-bg-table.is-cards > tbody > tr{ display:flex; flex-direction:column; margin-block-end:var(--eb-space-3); border:1px solid var(--eb-line); border-radius:var(--eb-r); background:var(--eb-surface); overflow:clip; }
+  .eb-bg-table.is-cards > tbody > tr > :is(th, td){ display:block; position:static; min-width:0; max-inline-size:none; padding:var(--eb-space-1) var(--eb-space-3); border:0; text-align:start; white-space:normal; overflow-wrap:anywhere; }
+  .eb-bg-table.is-cards > tbody > tr > :is(th, td.is-head){ order:-1; flex:1 1 100%; padding-block:var(--eb-space-1); border-block-end:1px solid var(--eb-line); background:var(--eb-surface-2); font-weight:var(--eb-fw-bold); }
+  .eb-bg-table.is-cards > tbody > tr > td:last-child{ padding-block-end:var(--eb-space-2); }
+  .eb-bg-table.is-cards > tbody > tr > td[data-label]::before{ content:attr(data-label) ": "; color:var(--eb-muted); font-weight:var(--eb-fw-medium); }
+  .eb-bg-table.is-cards > tbody > tr > :is(.is-none, .is-blank){ display:none; }
+  /* counts and changes: short facts, beside each other as they fit */
+  .eb-bg-table.is-flow > tbody > tr{ flex-flow:row wrap; align-items:baseline; }
+  .eb-bg-table.is-flow > tbody > tr > td{ padding-inline-end:var(--eb-space-1); }
+  /* a card the grades are typed in: the name of the paper, then its cell */
+  .eb-bg-table.is-entry > tbody > tr > td{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-1) var(--eb-space-3); }
+  .eb-bg-table.is-entry > tbody > tr > td[data-label]::before{ content:attr(data-label); flex:1 1 8em; }
+  .eb-bg-table.is-entry > tbody > tr > td .eb-bg-cell-note{ flex:1 1 100%; }
+  .eb-bg-table.is-entry .eb-bg-input.is-magen{ display:inline-block; margin:0; }
+  .eb-bg-table.is-entry > tbody > tr > td.is-final{ border-block-end:1px solid var(--eb-line); }
+  .eb-bg-table.is-cards.is-sheet > tbody > tr > td:is(.is-edit, .is-final){ min-width:0; padding:var(--eb-space-1) var(--eb-space-3); border-inline-end:0; }
+}
+@media (pointer: coarse){
+  .eb-bg-page :where(input:not([type="checkbox"], [type="radio"], [type="file"]), select){ min-height:44px; }
+  .eb-bg-page :where(details) > summary{ min-height:44px; align-content:center; }
+}
