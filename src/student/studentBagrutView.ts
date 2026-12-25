@@ -23,12 +23,16 @@ export type SbReason = { kind: string; subject?: SbLabels; slot?: SbLabels; item
 export type SbCount = { earned: number; reachable: number; min: number };
 export type SbExam = { date: string; session: string; questionnaire: string; labels: SbLabels; codes: string[]; magen: number | null; subjects: { subjectId: string; labels: SbLabels; required: SbRequired }[] };
 export type SbSitting = { session: string; date: string | null; grades: { key: string; labels: SbLabels; codes: string[]; status: string; exam: number; magen: number | null; counted: boolean }[] };
+/** BGR58 — a learning material the teacher sent for a paper the student still needs, with what of it is open to the student now. */
+export type SbMaterial = { questionnaire: string; labels: SbLabels; codes: string[]; courseId: string; title: string; whole: boolean; modules: { moduleId: string; title: string }[]; note: string; sentAt: string };
 export type StudentBagrutCard = {
   cohort: { label: string; graduationYear: number }; className: string; passMark: number; track: { trackId: string; labels: SbLabels } | null;
   certificate: { status: string; reasons: SbReason[]; units: SbCount; fiveUnitSubjects: SbCount };
   subjects: SbSubject[]; others: SbQuestionnaire[]; schoolItems: { itemId: string; labels: SbLabels; done: boolean }[]; exams: SbExam[];
   /** BGR50 — the exam grades by the day they were taken, oldest first (those without a day last). Absent in an answer of an older server. */
   timeline?: SbSitting[];
+  /** BGR58 — null: they could not be read now. Absent in an answer of an older server. */
+  materials?: SbMaterial[] | null;
 };
 
 /** The answer of GET /api/student-bagrut → the card, `null` (the student has none), or `undefined` when the answer is not one. */
@@ -40,7 +44,9 @@ export function cardOfAnswer(answer: unknown): StudentBagrutCard | null | undefi
   const c = card as Partial<StudentBagrutCard>;
   const shaped = c.certificate && typeof c.certificate === "object" && typeof c.certificate.status === "string" && Array.isArray(c.certificate.reasons)
     && Array.isArray(c.subjects) && Array.isArray(c.others) && Array.isArray(c.schoolItems) && Array.isArray(c.exams) && c.cohort && typeof c.cohort === "object";
-  return shaped ? (card as StudentBagrutCard) : undefined;
+  if (!shaped) return undefined;
+  const materials = (answer as { materials?: unknown }).materials;   // BGR58: beside the card in the answer
+  return Array.isArray(materials) || materials === null ? { ...(card as StudentBagrutCard), materials: materials as SbMaterial[] | null } : (card as StudentBagrutCard);
 }
 
 export const nameOf = (labels: SbLabels | undefined, fallback = ""): string => (labels && (labels.ar || labels.he)) || fallback;

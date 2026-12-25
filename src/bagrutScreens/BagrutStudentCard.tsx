@@ -8,6 +8,7 @@ import { useSecondFactorRetry } from "./useSecondFactorRetry";
 import BagrutWhatIf from "./BagrutWhatIf";   // BGR29 — «ماذا لو؟»
 import { TASK_REFUSAL, responsibleName } from "./bagrutTasks";   // BGR52 — المهام
 import BagrutInterventions from "./BagrutInterventions";
+import BagrutMaterials from "./BagrutMaterials";   // BGR58 — مواد مقترحة للطالب
 import { useTaskStaff } from "./useTaskStaff";   // BGR34 — التدخّلات والمتابعة
 import {
   CERTIFICATE_LABEL, CERTIFICATE_TONE, ESTIMATE_LABEL, GRADE_STATUS_LABEL, STANDING_LABEL, attemptText, changeKindText, changeSourceText, changeValueText,
@@ -372,6 +373,8 @@ export default function BagrutStudentCard({ token, scopeRef, compiled, studentId
       )}
 
       {compiled && <BagrutInterventions scope={scopeRef.scope} classIds={classIds ?? [card.student.classId]} staffRead={staffRead} open={tasksOpen} onOpen={setTasksOpen} record={record} busy={busy} onSend={send} />}
+
+      {compiled && <BagrutMaterials token={token} scopeRef={scopeRef} studentId={studentId} run={run} rev={record.rev} />}
 
       <details className="eb-bg-section eb-bg-fold">
         <summary><h3 id="eb-bg-card-history">سجل تغييرات الطالب</h3><span className="eb-bg-fold-hint">{card.history.length === 0 ? "لا تغييرات بعد" : card.history.length + " تغييرات — اضغط للعرض"}</span></summary>

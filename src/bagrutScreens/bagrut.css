@@ -264,6 +264,14 @@
 .eb-bg-table.is-compare th:first-child{ position:sticky; inset-inline-start:0; z-index:1; max-inline-size:9em; background:var(--eb-surface-2); }
 /* BGR33 — «جديد منذ زيارتك»: a quiet line above the tabs, not an alert */
 .eb-bg-fresh{ margin:0; padding:var(--eb-space-2) var(--eb-space-3); border-inline-start:3px solid var(--eb-info-tx); background:var(--eb-info-bg); }
+/* BGR58 — the learning materials for a student */
+.eb-bg-material{ padding-block:var(--eb-space-2); border-block-start:1px solid var(--eb-line); }
+.eb-bg-material h4, .eb-bg-material p{ margin:0; overflow-wrap:anywhere; }
+.eb-bg-material-list{ list-style:none; margin:var(--eb-space-2) 0 0; padding:0; display:grid; gap:var(--eb-space-3); }
+.eb-bg-material-head{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-1) var(--eb-space-3); }
+.eb-bg-material-form{ display:grid; gap:var(--eb-space-2); margin-block:var(--eb-space-2); min-inline-size:0; }
+.eb-bg-material-form fieldset{ max-block-size:18rem; overflow-y:auto; min-inline-size:0; }
+
 /* BGR34 — interventions on the card */
 .eb-bg-interventions-list{ list-style:none; margin:0 0 var(--eb-space-3); padding:0; display:grid; gap:var(--eb-space-1); }
 .eb-bg-interventions-list li{ display:flex; flex-wrap:wrap; gap:var(--eb-space-2); align-items:center; justify-content:space-between; }

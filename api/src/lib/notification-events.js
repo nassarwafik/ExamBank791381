@@ -5,7 +5,8 @@
 // authority. This store holds only events that have no other stream: an assignment was published, a deadline was
 // extended, a module was published, a teacher reviewed / reacted / wrote a note.
 //
-// STORAGE — immutable, append-only, one blob per event, TWO narrow scopes (never a fan-out of one class event into N
+// STORAGE — append-only, one blob per event, immutable but for one mark (`withdrawn: true`, BGR58: what it announced was taken back; the
+// blob and its position stay, it is only shown no more), TWO narrow scopes (never a fan-out of one class event into N
 // student blobs):
 //   platform/notifications/class/<classId>/<eventId>.json      one event for a whole class (read by its current members)
 //   platform/notifications/student/<studentId>/<eventId>.json  one event for ONE student only
@@ -49,7 +50,8 @@ const EVENT_TYPES = Object.freeze([
   // Phase PN1 — the student's project notices (lib/project-tracker/project-notices.js), personal
   "project_reminder",      // «تذكير بمشروعك»: progress, what is left per track, the exam form (weekly, or the teacher's «ذكّر»)
   "project_form_submitted",// «سلّمت استمارتك»: the form handed in, the project's mark released
-  "project_completed"      // «مبارك! أنهيت مشروعك»: the teacher approved the form — the form's mark and the project's mark
+  "project_completed",     // «مبارك! أنهيت مشروعك»: the teacher approved the form — the form's mark and the project's mark
+  "bagrut_material"        // BGR58 — «مادة لامتحانك»: the teacher sent a learning material for a Bagrut paper (personal, inside the platform only)
 ]);
 // Which scope each type may be stored in (a class-wide deadline extension is class scope; a per-student one is personal).
 const TYPE_SCOPES = Object.freeze({
@@ -68,7 +70,8 @@ const TYPE_SCOPES = Object.freeze({
   lesson_changed: ["student"],
   project_reminder: ["student"],
   project_form_submitted: ["student"],
-  project_completed: ["student"]
+  project_completed: ["student"],
+  bagrut_material: ["student"]
 });
 const REACTION_IDS = Object.freeze(["heart", "clap", "cheer", "fire"]);
 const DEDUPE_WINDOW = 20;
@@ -163,6 +166,11 @@ function eventFields(type, src) {
     case "project_form_submitted":
     case "project_completed":
       return projectFields(type, s);
+    case "bagrut_material": {
+      // BGR58 — identifiers only (never the teacher's line): the title, and whether it is still open to the student, are read at projection.
+      const classId = String(s.classId || ""), courseId = String(s.courseId || ""), moduleIds = (Array.isArray(s.moduleIds) ? s.moduleIds : []).map(String);
+      return isSafeId(classId) && isSafeId(courseId) && moduleIds.length <= 100 && moduleIds.every(isSafeId) ? { classId, courseId, moduleIds } : null;
+    }
     default:
       return null;
   }
@@ -195,7 +203,7 @@ function normalizeStoredEvent(doc, scope, eventId) {
   if (!doc || typeof doc !== "object") return null;
   const type = String(doc.type || "");
   if (!EVENT_TYPES.includes(type) || doc.scope !== scope || !TYPE_SCOPES[type].includes(scope)) return null;
-  if (String(doc.eventId || "") !== eventId) return null;
+  if (String(doc.eventId || "") !== eventId || doc.withdrawn === true) return null;   // BGR58: taken back (withdrawEventSafely)
   const fields = eventFields(type, doc);
   if (!fields) return null;
   return { eventId, type, scope, createdAt: cleanIso(doc.createdAt), ...fields };
@@ -245,6 +253,25 @@ async function recordEventSafely(container, event, deps = {}, obs = null) {
   } catch (e) {
     try { obs?.logWarn?.("notification.event.failed", { type: String(event && event.type || ""), scope: String(event && event.scope || ""), errorClass: e && e.name ? String(e.name) : "Error" }); } catch { /* logging is best-effort */ }
     return { recorded: false, failed: true };
+  }
+}
+
+const WITHDRAW_SCAN = 200;
+/**
+ * BGR58 — what a PERSONAL event announced was taken back: the event recorded under `dedupeKey` is marked, and no longer shown or counted.
+ * Looked for among the WITHDRAW_SCAN newest events of the student's stream. Secondary, like recording: never throws → true when it is marked.
+ */
+async function withdrawEventSafely(container, { studentId, dedupeKey }, deps = {}, obs = null) {
+  try {
+    const prefix = studentEventPrefix(String(studentId || "")), key = dedupeHash(String(dedupeKey || ""));
+    const names = (await listStreamIds(container, prefix, deps)).reverse().slice(0, WITHDRAW_SCAN).map(id => prefix + id + ".json");
+    const docs = await (deps.downloadManyJson || downloadManyJson)(container, names, getReadConcurrency());
+    const found = names.filter((_, i) => docs[i] && docs[i].dedupeKey === key);
+    for (const name of found) await (deps.mutateJsonWithRetry || mutateJsonWithRetry)(container, name, current => { if (!current) throw new Error("The event is gone."); return { ...current, withdrawn: true }; });
+    return found.length > 0;
+  } catch (e) {
+    try { obs?.logWarn?.("notification.event.withdraw-failed", { errorClass: e && e.name ? String(e.name) : "Error" }); } catch { /* logging is best-effort */ }
+    return false;
   }
 }
 
@@ -312,6 +339,6 @@ async function loadEventDocs(container, prefix, ids, deps = {}) {
 module.exports = {
   EVENT_PREFIX, EVENT_TYPES, TYPE_SCOPES, REACTION_IDS, DEDUPE_WINDOW, NOTE_PREVIEW_LENGTH, MAX_READ_SET,
   classEventPrefix, studentEventPrefix, eventReadStateName, eventFields, normalizeStoredEvent, dedupeHash,
-  recordEvent, recordEventSafely,
+  recordEvent, recordEventSafely, withdrawEventSafely,
   normalizeEventReadState, isPositionRead, acknowledgePosition, loadEventReadState, markEventPositionRead, eventPosition, loadEventDocs
 };
