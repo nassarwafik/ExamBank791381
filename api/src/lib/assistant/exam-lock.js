@@ -20,6 +20,13 @@
 //                         submitted or not (owner decision D3, 2026-12-26): open from openAt (or from publication, without one) until
 //                         the hard close. An exam-type assignment WITHOUT a window end (no due date) never locks the class: it locks
 //                         only a student with a live attempt on it, through rule 1 (owner decision D2, 2026-12-26);
+//      N4 (owner decision, 2026-12-26): the class's window ends at the LAST personal extension among the class's students, not at the
+//                         class's own hard close. A student whose own window closed (submitted or not) stays locked while any classmate's
+//                         extension (dueAtOverride, plus the late window) on that exam is still open: those students may be mid-exam. The
+//                         extensions live on each student's submission document only, so for an exam-type assignment with a class due
+//                         date whose class window has closed for this student, every submission under platform/submissions/<id>/ is read
+//                         with the caller's listJson (server-side only; only dueAtOverride is used; nothing of it leaves this module). An
+//                         unreadable or malformed one locks (DOCUMENT_CORRUPT, WINDOW_INVALID). An exam without a class due date keeps D2;
 //   3. OPEN_PROJECT_EXAM_FORM  an open class of the student runs a project whose exam form («استمارة امتحان المشروع») the teacher has
 //                         opened for that class (owner decision D1, 2026-12-26). A student writes a draft or submits only while the class
 //                         form is "open" (project-tracker/exam-form-service.js writeStudentForm), so an open form covers every
@@ -245,6 +252,38 @@ function assignmentVerdict(assignment, submission, nowMs) {
   return null;
 }
 
+/**
+ * N4 — whether this assignment's class window must be checked against the classmates' personal extensions: an EXAM-TYPE assignment
+ * with a CLASS due date (D2: an undated exam never locks the class), whose window has opened, and whose window has closed for this
+ * student (otherwise assignmentVerdict already locks). Called only for an assignment whose own verdict is null, so it is validated.
+ */
+function extensionCandidate(assignment, submission, nowMs) {
+  if (!isExamType(assignment)) return false;
+  const classWindow = getAssignmentAvailability(assignment, null, nowMs);
+  if (!classWindow.closeMs) return false;
+  if (classWindow.openMs && nowMs < classWindow.openMs - CLOCK_MARGIN_MS) return false;
+  const own = getAssignmentAvailability(assignment, submission || null, nowMs);
+  return !!own.closeMs && nowMs > own.closeMs + CLOCK_MARGIN_MS;
+}
+
+/**
+ * N4 — the verdict of the classmates' extensions on one candidate exam: OPEN_EXAM_WINDOW while the latest personal close (each
+ * student's dueAtOverride, extension-only, plus the late window) has not passed beyond the guard band; a lock reason for anything
+ * the module cannot read with certainty; null otherwise. `submissions` is every submission document stored for the assignment.
+ */
+function extensionVerdict(assignment, submissions, nowMs) {
+  if (!Array.isArray(submissions)) return "PARTIAL_READ";
+  let open = false;
+  for (const s of submissions) {
+    if (!isDoc(s)) return "DOCUMENT_CORRUPT";
+    if (badInstant(s.dueAtOverride)) return "WINDOW_INVALID";
+    if (absent(s.dueAtOverride)) continue;
+    const close = getAssignmentAvailability(assignment, s, nowMs).closeMs;
+    if (close && nowMs <= close + CLOCK_MARGIN_MS) open = true;
+  }
+  return open ? "OPEN_EXAM_WINDOW" : null;
+}
+
 /** The reason that the decision reports when several assignments lock: definite first, then the unknown states in their order. */
 function strongest(reasons) {
   for (const r of LOCK_REASONS) if (reasons.has(r)) return r;
@@ -256,7 +295,10 @@ function strongest(reasons) {
  *
  *   input  { container, student, nowMs }   student: the document requireActiveStudentSession loaded (never a body value);
  *                                          nowMs: the server's time (Date.now() when omitted)
- *   deps   { downloadJsonOrNull, listJson, mapConcurrent, getReadConcurrency }   the platform-storage READ functions (required)
+ *   deps   { downloadJsonOrNull, listJson, mapConcurrent, getReadConcurrency }   the platform-storage READ functions (required);
+ *                                                                               listJson also lists an exam's submissions (N4): a
+ *                                                                               caller may pass an ETag-verified reader with the same
+ *                                                                               (container, prefix) → documents contract
  *          { timeoutMs }                                                          optional deadline (default DEFAULT_TIMEOUT_MS)
  *          { loadPublishedAssignmentsForClasses }                                 test seam only
  *
@@ -284,7 +326,7 @@ async function decideAssistantExamLock(input, deps) {
       const formNames = formsToRead(openList);
       const forms = await mc(formNames, limit, name => dl(container, name));
       if (!Array.isArray(forms) || forms.length !== formNames.length) fail("PARTIAL_READ");
-      if (!open.length) return { open, selected: [], submissions: [], forms };
+      if (!open.length) return { open, selected: [], own: [], candidates: [], extensions: [], forms };
       // The repository's per-class published-assignment reader (index or legacy scan; every document re-validated), read-only.
       const idx = await load(container, open, { downloadJsonOrNull: dl, listJson: ls, mapConcurrent: mc, getReadConcurrency: rc, mutateJsonWithRetry: refuseWrite }, null);
       const byClass = idx && idx.byClass instanceof Map ? idx.byClass : null;
@@ -303,13 +345,21 @@ async function decideAssistantExamLock(input, deps) {
       }
       const submissions = await mc(selected, limit, a => dl(container, SUBMISSION_PREFIX + a.assignmentId + "/" + student.userId + ".json"));
       if (!Array.isArray(submissions) || submissions.length !== selected.length) fail("PARTIAL_READ");
-      return { open, selected, submissions, forms };
+      const own = selected.map((a, i) => assignmentVerdict(a, submissions[i], nowMs));
+      // N4 — the classmates' extensions, for each exam whose class window closed for this student. Skipped when an own window or a
+      // live attempt already locks: the extensions can then only add OPEN_EXAM_WINDOW or a lower-ranked reason, never change the answer.
+      const settled = own.includes("LIVE_ATTEMPT") || own.includes("OPEN_EXAM_WINDOW");
+      const candidates = settled ? [] : selected.filter((a, i) => own[i] === null && extensionCandidate(a, submissions[i], nowMs));
+      const extensions = await mc(candidates, limit, a => ls(container, SUBMISSION_PREFIX + a.assignmentId + "/"));
+      if (!Array.isArray(extensions) || extensions.length !== candidates.length) fail("PARTIAL_READ");
+      return { open, selected, own, candidates, extensions, forms };
     })();
 
     const state = await withDeadline(reads, timeoutMs);
     if (state === TIMEOUT) return lockedFor("STORAGE_TIMEOUT");
     const reasons = new Set();
-    state.selected.forEach((a, i) => { const r = assignmentVerdict(a, state.submissions[i], nowMs); if (r) reasons.add(r); });
+    for (const r of state.own || []) if (r) reasons.add(r);
+    (state.candidates || []).forEach((a, i) => { const r = extensionVerdict(a, state.extensions[i], nowMs); if (r) reasons.add(r); });
     for (const form of state.forms) { const r = formVerdict(form); if (r) reasons.add(r); }
     const reason = strongest(reasons);
     return reason ? lockedFor(reason) : UNLOCKED;
@@ -321,5 +371,5 @@ async function decideAssistantExamLock(input, deps) {
 module.exports = {
   LOCK_CODE, LOCK_REASONS, DEFINITE_REASONS, UNKNOWN_STATE_REASONS, UNLOCKED_REASON, CLOCK_MARGIN_MS, DEFAULT_TIMEOUT_MS,
   MIN_TRUSTED_NOW_MS, MAX_TRUSTED_NOW_MS, EXAM_TYPE_LABELS,
-  decideAssistantExamLock, assignmentVerdict, isExamType, formVerdict
+  decideAssistantExamLock, assignmentVerdict, isExamType, formVerdict, extensionCandidate, extensionVerdict
 };
