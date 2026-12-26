@@ -1,3 +1,4 @@
+import PromptVisibilityAssist from "./PromptVisibilityAssist";
 
 import { lazy, Suspense, useState } from "react";
 import type { BuilderQuestion, BuilderQuestionType } from "./examTypes";
@@ -99,6 +100,9 @@ export default function QuestionComposer({ question: q, onChange, disabled, fram
           onChange={e => onChange({ text: e.target.value })}
           disabled={disabled}
         />
+      )}
+      {q.presentationType !== "compound" && q.presentationType !== "parametricNumeric" && (
+        <PromptVisibilityAssist text={q.text ?? ""} disabled={disabled} apply={text => onChange({ text })} />
       )}
       {q.presentationType === "parametricNumeric" && <p className="sb-hint rc-host-note">المحتوى المنسق غير متاح لأسئلة القوالب العددية: نص القالب هو المرجع الوحيد للسؤال.</p>}
       {richAllowed && (
