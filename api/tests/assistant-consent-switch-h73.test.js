@@ -17,7 +17,7 @@ import { instrumentReadCost } from "./helpers/read-cost.js";
 const cjs = createRequire(import.meta.url);
 process.env.BANK_SETUP_KEY = "h73a-consent-switch-root-secret";
 process.env.BUILDER_PASSWORD = "the shared teacher password";
-for (const k of ["BUILDER_SESSION_SECRET", "OWNER_SESSION_SECRET", "BUILDER_USERS", "BUILDER_USER_CODE", "BUILDER_SESSION_VERSION", "LEGACY_DATA_OWNER", "OPENAI_API_KEY"]) delete process.env[k];
+for (const k of ["BUILDER_SESSION_SECRET", "OWNER_SESSION_SECRET", "BUILDER_USERS", "BUILDER_USER_CODE", "BUILDER_SESSION_VERSION", "LEGACY_DATA_OWNER"]) delete process.env[k];
 
 const { handler: classrooms } = await import("../src/functions/manage-classrooms.js");
 const { handler: ownerSchools } = await import("../src/functions/owner-schools.js");

@@ -64,11 +64,15 @@ function runtimeGraph(entry) {
 }
 
 const SCHOOLS_CLOSURE = ["blob-names.js", "builder-auth.js", "builder-users.js", "identity/owner-store.js", "identity/qr-login.js", "identity/teacher-accounts.js", "identity/teacher-token.js", "platform-storage.js", "profile-image.js", "profile-photo-store.js", "schools.js", "teacher-tenancy.js"];
+// the storage client, the hash module and the image library (profile photos, through the schools registry) — nothing else
+const SCHOOLS_EXTERNALS = ["@azure/storage-blob", "crypto", "sharp"];
+const CLASS_ACCESS_EXTERNALS = SCHOOLS_EXTERNALS;
 const MODULES = {
-  "class-setting.js": { direct: [], closure: ["assistant/class-setting.js"] },
-  "school-consent.js": { direct: ["../platform-storage", "../schools"], closure: ["assistant/school-consent.js", ...SCHOOLS_CLOSURE].sort() },
+  "class-setting.js": { direct: [], closure: ["assistant/class-setting.js"], externals: [] },
+  "school-consent.js": { direct: ["../platform-storage", "../schools"], closure: ["assistant/school-consent.js", ...SCHOOLS_CLOSURE].sort(), externals: SCHOOLS_EXTERNALS },
   "class-access.js": {
     direct: ["../access/access-mode", "../access/resolver", "../class-lifecycle", "../identity/teacher-accounts", "../identity/teacher-token", "../platform-storage", "../teacher-tenancy", "./class-setting", "./school-consent"],
+    externals: CLASS_ACCESS_EXTERNALS,
     closure: ["access/access-mode.js", "access/capabilities.js", "access/presets.js", "access/resolver.js", "access/revisions.js", "appearance-registry.js", "assistant/class-access.js", "assistant/class-setting.js", "assistant/school-consent.js", "class-lifecycle.js", "dashboard-widgets.js", "game-catalog.js", "identity/owner-presence.js", "learning-materials-registry.js", "teacher-session.js", ...SCHOOLS_CLOSURE].sort()
   }
 };
@@ -86,7 +90,7 @@ describe("H7-3a assistant guard — what each new module loads (static and runti
       expect(files).toEqual(expected.closure);
       expect(runtimeGraph(entry).files).toEqual(expected.closure);
       for (const f of files) expect(f).not.toMatch(FORBIDDEN);
-      for (const x of externals) expect(x).not.toMatch(/openai|anthropic|@azure\/openai|axios|node-fetch|undici/);
+      expect(externals).toEqual(expected.externals);   // an exact allow-list: a new package (a network client, a provider's library) must be reviewed here
     });
   }
 });
