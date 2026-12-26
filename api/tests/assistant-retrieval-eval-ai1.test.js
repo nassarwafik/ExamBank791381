@@ -7,8 +7,8 @@ import { foldText } from "../src/lib/assistant/retrieval-text.js";
 // AI1 (H7-1) — the exit criterion of docs/enterprise-h7-ai-educational-assistant.md §7: reference questions whose correct passage is
 // retrieved in the first three results for at least 90% of them. Method and the full tables: docs/enterprise-assistant-retrieval-ai1.md §6.
 //   • DEVELOPMENT set (68 questions): written from pages picked by a fixed stride, used while the method was developed;
-//   • HELD-OUT set (57 questions, at least 50): batch 1 (24) written after the AI1 method was frozen, batch 2 (33) after the RF1 method
-//     was frozen, each from its own stride and evaluated once — never used to tune the method.
+//   • HELD-OUT set (90 questions, at least 50): batch 1 (24) written after the AI1 method was frozen, batch 2 (33) after the RF1 method
+//     was frozen, batch 3 (33) after the RF3 method was frozen, each from its own stride and evaluated once — never used to tune the method.
 // A question is answered when a returned passage contains one of its evidence strings (folded). STRICT = the evidence as first written;
 // JUDGED = plus the passages accepted by a pooled judgement of a miss's top three (`judgedEvidence`, listed in the design record).
 // `qtype`: "answer" (the book explains what is asked) or "locate" (find an exercise / exam question; its evidence is the statement).
@@ -46,13 +46,14 @@ describe("AI1 reference questions — the sets themselves", () => {
     const all = DEV.concat(HELD);
     expect(DEV.length).toBe(68);
     expect(HELD.length).toBeGreaterThanOrEqual(50);
-    expect(HELD.length).toBe(57);
+    expect(HELD.length).toBe(90);
     expect(new Set(all.map(i => i.id)).size).toBe(all.length);
     for (const it of all) expect(["answer", "locate"], it.id).toContain(it.qtype);
-    for (const it of HELD) expect([1, 2], it.id).toContain(it.batch);
+    for (const it of HELD) expect([1, 2, 3], it.id).toContain(it.batch);
     expect(all.filter(i => i.lang === "en").length).toBeGreaterThanOrEqual(5);
     expect(new Set(all.map(i => i.courseId))).toEqual(new Set(courseIds()));
-    expect(new Set(HELD.filter(i => i.batch === 2).map(i => i.courseId))).toEqual(new Set(courseIds()));
+    for (const batch of [2, 3]) expect(new Set(HELD.filter(i => i.batch === batch).map(i => i.courseId))).toEqual(new Set(courseIds()));
+    expect(HELD.filter(i => i.batch === 3).length).toBe(33);
   });
 
   it("every evidence string (strict and judged) is really in the index: on its question's page, or in the passage that was judged", () => {
@@ -83,6 +84,7 @@ describe("AI1 retrieval quality — top-3 recall of the reference questions (rat
     report("held-out, judged", evaluate(HELD, { judged: true }));
     report("held-out batch 1, strict", evaluate(HELD.filter(i => i.batch === 1), { judged: false }));
     report("held-out batch 2, strict", evaluate(HELD.filter(i => i.batch === 2), { judged: false }));
+    report("held-out batch 3, strict", evaluate(HELD.filter(i => i.batch === 3), { judged: false }));
     expect(HELD.length).toBeGreaterThanOrEqual(50);
     expect(ratio(r)).toBeGreaterThanOrEqual(H7_TOP3);
   });

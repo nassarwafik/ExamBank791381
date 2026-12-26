@@ -5,7 +5,7 @@ import path from "node:path";
 import {
   INDEX_FORMAT, DATA_DIR, MAX_PASSAGE_CHARS, DEFAULT_K, MAX_K, MAX_QUERY_CHARS,
   blockText, pagePassages, buildIndex, courseIndex, courseIds, readCourseModules, searchPassages, scopeKeys, indexStats,
-  SOLUTION_LABELS, isSolutionLabel, solutionBlocks, pageSolutionBlocks, solutionCut, cachedCourseCount,
+  SOLUTION_LABELS, WORKED_EXAMPLE_LABELS, EXERCISE_BLOCKS, STATEMENT_BOOST, isSolutionLabel, solutionBlocks, pageSolutionBlocks, solutionCut, cachedCourseCount,
 } from "../src/lib/assistant/retrieval-index.js";
 import { foldText, tokenize, looseTerms, wawCompanions } from "../src/lib/assistant/retrieval-text.js";
 import { normalizeSearchText as sharedFold } from "../src/lib/shared-finalization/learning/content/searchNormalize.js";
@@ -375,7 +375,7 @@ describe("AI1 RF1 — solution content is never indexed (owner decision 2026-12-
   it("labels are whole words at the start of a heading or a title («الحلقة» and «حلول مقترحة للتمرين» are not labels)", () => {
     for (const label of ["الحل", "الحلّ:", "  الحل المقترح: برنامج كامل", "فكرة الحل", "تتبّع الحل", "حل السؤال 3", "حلّ سؤال 2", "حل المهمة"]) expect(isSolutionLabel(label), label).toBe(true);
     for (const other of ["الحلقة", "الحلقات المتداخلة", "مثال للحل", "نحل معًا", "ما الحل؟ نفكر معًا", "", null, 7]) expect(isSolutionLabel(other), String(other)).toBe(false);
-    expect(SOLUTION_LABELS).toEqual(["الحل", "الحلول", "جرب الحل", "حل سؤال", "حل السؤال", "حل المهمه", "تتبع الحل", "فكره الحل", "خطه الحل", "الاجابه علي", "ما يفحص في الحل"]);
+    expect(SOLUTION_LABELS).toEqual(["الحل", "الحلول", "جرب الحل", "حل سؤال", "حل السؤال", "حل البند", "حل المهمه", "تتبع الحل", "فكره الحل", "خطه الحل", "الاجابه علي", "ما يفحص في الحل"]);
     expect(blockText(statement)).not.toContain("SECRET");
     expect(blockText({ ...statement, mode: "solved" })).toContain("SECRETRESULT");
   });
@@ -559,18 +559,19 @@ describe("AI1 RF2 — solved questions, «✅ الحل:», given material and th
     expect(solutionCut(null)).toBe(-1);
   });
 
-  it("solved questions: «تمرين …», «بجروت …», «الأسئلة والحلول» and every solved example of a «بجروت» page keep only their statement", () => {
+  it("solved questions: «تمرين …», «بجروت …», «الأسئلة والحلول», «المهمة 4» and every solved example of a «بجروت» page keep only their statement", () => {
     const solved = (id, title) => ({ id, type: "example", mode: "solved", title, prompt: "QUESTION" + id, steps: [{ text: "SECRETSTEP" + id }], result: "SECRETRESULT" + id });
     const EXERCISES = page("Y-m1-p4", "تمارين", [
       solved("A", "تمرين ج"), text("fA", "SECRETFOLLOWA"), heading("h1", "شرح"), text("tA", "KEPTTEACHING"),
       solved("B", "الأسئلة والحلول"), solved("C", "بجروت 2018"), text("fC", "SECRETFOLLOWC"),
       heading("h2", "أمثلة"), solved("D", "مثال محلول: الجمع"), solved("E", "المهمة 4"),
     ]);
-    const EXAM = page("Y-m1-p5", "بجروت صيف 2010: أوتومات", [text("q", "QUESTIONEXAM"), solved("F", "الأسئلة"),
+    const EXAM = page("Y-m1-p5", "بجروت صيف 2010: أوتومات", [text("q", "QUESTIONEXAM"), solved("F", "مثال: الأسئلة"),
       { id: "r", type: "guided", guidedType: "reveal", title: "البند (4)", steps: ["SECRETREVEAL"] }]);
     const all = indexed(EXERCISES) + "\n" + indexed(EXAM);
-    for (const kept of ["QUESTIONA", "QUESTIONB", "QUESTIONC", "QUESTIONF", "QUESTIONEXAM", "KEPTTEACHING", "SECRETSTEPD", "SECRETSTEPE"]) expect(all, kept).toContain(kept);
-    for (const gone of ["SECRETSTEPA", "SECRETRESULTA", "SECRETFOLLOWA", "SECRETSTEPB", "SECRETSTEPC", "SECRETFOLLOWC", "SECRETSTEPF", "SECRETREVEAL"]) expect(all, gone).not.toContain(gone);
+    for (const kept of ["QUESTIONA", "QUESTIONB", "QUESTIONC", "QUESTIONE", "QUESTIONF", "QUESTIONEXAM", "KEPTTEACHING", "SECRETSTEPD"]) expect(all, kept).toContain(kept);
+    // «المهمة 4» is a solved task like «تمرين ج» (owner decision 2026-12-26, RF3): its statement stays, its steps do not
+    for (const gone of ["SECRETSTEPA", "SECRETRESULTA", "SECRETFOLLOWA", "SECRETSTEPB", "SECRETSTEPC", "SECRETFOLLOWC", "SECRETSTEPE", "SECRETSTEPF", "SECRETREVEAL"]) expect(all, gone).not.toContain(gone);
     expect(pageSolutionBlocks(EXAM).get(1)).toBe("solvedQuestion");
     expect(pageSolutionBlocks(page("p", "تمارين", EXAM.blocks)).has(1)).toBe(false);
   });
@@ -671,5 +672,135 @@ describe("AI1 RF2 — solved questions, «✅ الحل:», given material and th
     // «و» + word still meets the word; «واجهة» still meets «الواجهة»
     expect(pages("وشبكة")).toEqual(["V-m1-p9"]);
     expect(pages("واجهة")).toEqual(["V-m1-p10"]);
+    // LOW-F: the companion weighs HALF. On «الشبكة المحلية» the bare question «شبكة» scores its strict term «شبك» and its loose
+    // term «~شبك» (one BM25 part each: 1 + 0.5); the question «وشبكة» meets the page only through its companion «~شبك» (0.5).
+    // The same idf and tf on both sides, so the ratio is exactly 0.5 / 1.5 = 1/3; a full-weight companion would give 2/3.
+    const score = q => searchPassages(q, scope, { k: 10, ...sv }).find(r => r.pageId === "V-m1-p9").score;
+    expect(score("وشبكة") / score("شبكة")).toBeCloseTo(1 / 3, 4);
+  });
+});
+
+describe("AI1 RF3 — solved tasks (owner decision 2026-12-26) and answer reveals", () => {
+  const sim = (id, title) => ({ id, type: "simulation", title, description: "DESC" + id });
+  const heading = (id, t) => ({ id, type: "heading", text: t });
+  const code = (id, c) => ({ id, type: "code", code: c });
+  const solved = (id, title, prompt = "") => ({ id, type: "example", mode: "solved", title, prompt, steps: [{ text: "SECRETSTEP" + id }], result: "SECRETRESULT" + id });
+  const reveal = id => ({ id, type: "guided", guidedType: "reveal", title: "REVEAL" + id, steps: [{ text: "REVEALSTEP" + id }] });
+  const indexed = pg => buildIndex([mod("Z", "Z-m1", [pg])]).passages.map(p => p.text).join("\n");
+
+  it("a task's statement counts STATEMENT_BOOST times in its passage's body; nothing else does, and a long statement boosts its own pieces", () => {
+    expect(STATEMENT_BOOST).toBe(2);
+    const practice = (id, prompt) => ({ id, type: "example", mode: "practice", title: "مهمة", prompt });
+    const PG = page("Z-m1-p1", "صفحة", [
+      text("i", "INTROTEXT"), solved("W", "مثال: WORKEDQ"), code("c", "GIVENCODE"), practice("s", "QSTATE"), solved("E", "المهمة 3", "QSOLVED"),
+    ]);
+    const out = pagePassages(PG);
+    expect(out).toHaveLength(1);
+    expect(out[0].text).toContain("INTROTEXT");
+    expect(out[0].text).toContain("WORKEDQ");
+    expect(out[0].text).toContain("SECRETSTEPW");
+    expect(out[0].text).not.toContain("SECRETSTEPE");
+    for (const t of ["QSTATE", "QSOLVED"]) expect(out[0].statement).toContain(t);
+    for (const t of ["INTROTEXT", "WORKEDQ", "GIVENCODE", "SECRETSTEP"]) expect(out[0].statement).not.toContain(t);
+    // a statement longer than MAX_PASSAGE_CHARS: each piece is its own passage and boosts itself; the next block is no statement.
+    const long = Array.from({ length: 90 }, (_, i) => "بند رقم " + i + " من نص المهمة.").join(" ");
+    const pieces = pagePassages(page("Z-m1-p2", "صفحة", [text("a", "قبل"), practice("L", long), text("b", "بعد")]));
+    expect(pieces.length).toBeGreaterThanOrEqual(4);
+    expect(pieces[0].statement).toBe("");
+    for (const p of pieces.slice(1, -1)) expect(p.statement).toBe(p.text);
+    expect(pieces[pieces.length - 1].statement).toBe("");
+    // in the index: a statement term's body frequency is doubled, a plain term's is not, and the body length counts the boost.
+    const ix = buildIndex([mod("Z", "Z-m1", [page("Z-m1-p3", "صفحة", [text("t", "كلمة عادية"), practice("s", "رمز")])])]);
+    const tf = term => ix.postings.get(tokenize(term)[0])[0][1];
+    expect(tf("رمز")).toBe(STATEMENT_BOOST);
+    expect(tf("عادية")).toBe(1);
+    const plain = buildIndex([mod("Z", "Z-m1", [page("Z-m1-p3", "صفحة", [text("t", "كلمة عادية"), text("s", "مهمة رمز")])])]);
+    const statementTerms = tokenize("مهمة رمز").length + looseTerms(tokenize("مهمة رمز")).length;
+    expect(statementTerms).toBe(4);
+    expect(ix.passages[0].bodyLength).toBe(plain.passages[0].bodyLength + statementTerms * (STATEMENT_BOOST - 1));
+    // ranking: the same words as a task's statement rank above them as a plain paragraph of the same module.
+    const words = "ابن أوتومات يقبل الكلمات التي تبدأ بحرف معين وطولها زوجي";
+    const two = buildIndex([mod("Z", "Z-m1", [
+      page("Z-m1-p4", "درس", [text("t", "مهمة " + words)]), page("Z-m1-p5", "درس", [practice("s", words)]),
+    ])]);
+    const r = searchPassages("أوتومات طولها زوجي", [{ courseId: "Z", moduleIds: ["Z-m1"] }], { k: 2, courseIndex: () => two });
+    expect(r.map(p => p.pageId)).toEqual(["Z-m1-p5", "Z-m1-p4"]);
+    expect(r[0].score).toBeGreaterThan(r[1].score);
+    expect(Object.keys(r[0])).not.toContain("statement");
+  });
+
+  it("a solved example is a worked example only when its title names it one («مثال …»); a solved task keeps only its statement", () => {
+    expect(WORKED_EXAMPLE_LABELS).toEqual(["مثال"]);
+    const TASKS = page("Z-m1-p1", "مهام", [
+      solved("A", "المهمة 3", "QUESTIONA"), sim("sA", "المهمة 3: الآلة"), heading("h1", "تابع"),
+      solved("B", "مهمة متقدمة", "QUESTIONB"), heading("h2", "تدريب"),
+      solved("C", "تدريب من كتاب «النماذج الحسابية»", "QUESTIONC"), sim("sC", "آلة (ab)ⁿ"), heading("h3", "بناء"),
+      solved("D", "ابنِ آلة تورنغ لتمييز اللغة: L = {aⁿbⁿ}"), sim("sD", "آلة aⁿbⁿ"), heading("h4", "بنود"),
+      solved("E", "ب. ابنِ أوتومات مكدّس حتميًا يقبل اللغة"), text("tE", "SECRETIDEAE"),
+      { id: "nE", type: "example", mode: "practice", title: "ج.", prompt: "QUESTIONNEXT" }, heading("h5", "قراءة"),
+      solved("F", "هل الكلمة 011 في اللغة؟"), heading("h6", "أمثلة"),
+      solved("G", "مثال", "KEPTPROMPTG"), sim("sG", "آلة المثال"), solved("H", "مثال (2)"), solved("I", "مثال محلول: ما فئة العنوان؟"),
+      solved("J", "مثال 2: أجب"), heading("h7", "حلول"), solved("K", "حل البند 1", "SECRETPROMPTK"), text("tK", "SECRETAFTERK"),
+    ]);
+    const all = indexed(TASKS);
+    for (const kept of ["QUESTIONA", "QUESTIONB", "QUESTIONC", "ابنِ آلة تورنغ لتمييز اللغة", "ب. ابنِ أوتومات مكدّس", "QUESTIONNEXT", "هل الكلمة 011 في اللغة؟",
+      "KEPTPROMPTG", "SECRETSTEPG", "SECRETRESULTG", "DESCsG", "SECRETSTEPH", "SECRETSTEPI", "SECRETSTEPJ"]) expect(all, kept).toContain(kept);
+    for (const gone of ["SECRETSTEPA", "SECRETRESULTA", "DESCsA", "SECRETSTEPB", "SECRETSTEPC", "DESCsC", "SECRETSTEPD", "DESCsD", "SECRETSTEPE", "SECRETIDEAE",
+      "SECRETSTEPF", "SECRETRESULTF", "حل البند 1", "SECRETPROMPTK", "SECRETSTEPK", "SECRETAFTERK"]) expect(all, gone).not.toContain(gone);
+    const reasons = pageSolutionBlocks(TASKS);
+    for (const i of [0, 3, 5, 8, 11, 15]) expect(reasons.get(i), String(i)).toBe("solvedQuestion");
+    expect(reasons.get(23)).toBe("solutionLabel");
+    // whole words: «مثالان آخران» is not «مثال»; «مثال» with a colon or a number is
+    for (const [title, worked] of [["مثال", true], ["مثال (2)", true], ["مثال محلول: الجمع", true], ["مثالان آخران", false], ["المثال", false], ["تمرين ج", false]])
+      expect(isSolutionLabel(title, WORKED_EXAMPLE_LABELS), title).toBe(worked);
+  });
+
+  it("LOW-D: a reveal window right after an exercise block is its answer; a reveal after the lesson's text, code or worked example stays", () => {
+    expect([...EXERCISE_BLOCKS]).toEqual(["practice", "practice-table", "exam-item"]);
+    const REVEALS = page("Z-m1-p2", "قوالب", [
+      reveal("first"), text("t0", "KEPTTEXT"), reveal("afterText"), code("c0", "KEPTCODE();"), reveal("afterCode"),
+      { id: "p1", type: "practice", question: { kind: "shortInput", prompt: "?" } }, reveal("afterPractice"),
+      { id: "p2", type: "practice-table", caption: "حدّد درجة النجاعة", rows: [] }, reveal("afterTable"),
+      { id: "p3", type: "exam-item", question: {} }, reveal("afterExamItem"),
+      { id: "s1", type: "example", mode: "practice", title: "سؤال 8 من الكتاب", prompt: "QUESTIONEIGHT" }, reveal("afterStatement"),
+      heading("h1", "أمثلة"), solved("W", "مثال محلول: الطريقة"), reveal("afterWorked"),
+      { id: "p4", type: "practice", question: { kind: "shortInput", prompt: "?" } }, text("t1", "KEPTBETWEEN"), reveal("notDirectly"),
+    ]);
+    const all = indexed(REVEALS);
+    for (const kept of ["REVEALSTEPfirst", "REVEALSTEPafterText", "REVEALSTEPafterCode", "QUESTIONEIGHT", "REVEALSTEPafterWorked", "KEPTBETWEEN", "REVEALSTEPnotDirectly"]) expect(all, kept).toContain(kept);
+    for (const gone of ["REVEALSTEPafterPractice", "REVEALSTEPafterTable", "REVEALSTEPafterExamItem", "REVEALSTEPafterStatement"]) expect(all, gone).not.toContain(gone);
+    const reasons = pageSolutionBlocks(REVEALS);
+    for (const i of [6, 8, 10, 12]) expect(reasons.get(i), String(i)).toBe("answerReveal");
+    // an answer reveal does not open a section: the heading and the worked example after it stay
+    expect(reasons.has(13)).toBe(false);
+    expect(reasons.has(14)).toBe(false);
+  });
+
+  // INDEPENDENT of the exclusion code: the deployed pages the owner's decision and LOW-D name; named solution steps that must be
+  // ABSENT from the course's indexed passages and named task statements of the same pages that must be PRESENT.
+  const passagesOf = (courseId, pageId) => courseIndex(courseId).passages.filter(p => p.pageId === pageId).map(p => p.text).join("\n");
+  const PIN = [
+    ["899271", "899271-m11-l02-p01", ["أقصر كلمة: abb.", "أمثلة لكلمات أخرى في اللغة", "حالتا القبول: q2 و q8."],
+      ["ابنِ أوتومات منتهيًا غير حتمي يقبل لغة كل الكلمات فوق {a,b,c} التي تبدأ بالتسلسل ab، وتحوي التسلسل abb، وتنتهي بـ ab أو بـ bb."]],
+    ["899271", "899271-m03-l02-p01", ["1. هل ε في اللغة؟ الجواب: لا.", "حالة القبول: q2.", "رسم الآلة التفاعلي"],
+      ["المهمة 1", "ابنِ أوتومات منتهيًا حتميًا يقبل لغة كل الكلمات فوق {a,b,c} التي تحوي التسلسل aa. واكتب اللغة بالكتابة الرسمية."]],
+    ["899271", "899271-m03-l06-p02", ["نبني البداية ab", "حالات القبول: الحالتان الفرديتان."], ["مهمة متقدمة", "ولا يوجد فيها التسلسل aa."]],
+    ["899271", "899271-m09-l01-p02", ["1. لـ aa الأول ندفع S.", "أوتومات مبني على هذه الفكرة"],
+      ["ب. ابنِ أوتومات مكدّس حتميًا يقبل اللغة", "ابنِ أوتومات مكدّس غير حتمي يقبل اللغة التالية"]],
+    ["899271", "899271-m10-l02-p01", ["q0 -a/a,R→ q1 -b/b,R→ q2", "آلة (ab)ⁿ، n > 0"],
+      ["ابنِ آلة تورنغ تقبل اللغة التالية فوق {a,b}: L = {(ab)ⁿ | n > 0}.", "q0: الرمز الأول يجب أن يكون a: a/a,R إلى q1."]],
+    ["899271", "899271-m10-l02-p02", ["فكرة البناء: كل a نستبدله بـ A.", "الخطوة 1: نستبدل a بـ A."], ["ابنِ آلة تورنغ لتمييز اللغة: L = {aⁿbⁿ | n ≥ 0}"]],
+    ["899271d", "899271d-m02-l06-p01", ["المقطع الأول: العدّاد يزيد 2 في كل دورة", "تحقّق من إجاباتك: لماذا؟"], ["// القالب 1: عدد ثابت من الخطوات"]],
+    ["899271d", "899271d-m05-l04-p02", ["الدور ليس فارغًا، وطوله", "الراصّة فارغة والدور فارغ معًا"],
+      ["سؤال 8 من الكتاب", "تتبّع عمل المقطع التالي وحدّد المخرج"]],
+  ];
+  it("PIN (independent): the solution steps of six solved tasks of 899271 and two answer reveals are absent; their statements are present", () => {
+    for (const [courseId, pageId, absent, present] of PIN) {
+      const t = passagesOf(courseId, pageId);
+      expect(t.length, pageId).toBeGreaterThan(0);
+      for (const a of absent) expect(t.includes(a), pageId + " must not hold " + a).toBe(false);
+      for (const p of present) expect(t.includes(p), pageId + " must hold " + p).toBe(true);
+    }
+    expect(PIN.filter(([c]) => c === "899271").length).toBeGreaterThanOrEqual(4);
   });
 });

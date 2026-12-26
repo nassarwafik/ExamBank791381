@@ -36,7 +36,7 @@ const MAX_QUERY_CHARS = 500;
 const MAX_QUERY_TERMS = 32;
 /**
  * BM25F (Robertson, Zaragoza): two fields per passage, each with its own weight and length normalisation —
- *   body  = the passage text;
+ *   body  = the passage text, with the text of a STATEMENT block counted STATEMENT_BOOST times (RF3, below);
  *   title = the page's title and keywords (the same for every passage of a page).
  *   score(passage) = Σ over query terms t of  w(t) · idf(t) · tf~ / (K1 + tf~),
  *   tf~ = Σ over fields f of weight_f · tf_f / (1 − b_f + b_f · length_f / average length_f),
@@ -45,6 +45,15 @@ const MAX_QUERY_TERMS = 32;
  */
 const BM25_K1 = 1.2;
 const FIELDS = { body: { weight: 1, b: 0.75 }, title: { weight: 2, b: 0.5 } };
+/**
+ * RF3 — the statement of a task counts STATEMENT_BOOST times in its passage's body (a field boost, as a heading would get in BM25F):
+ * an exercise statement («مثال للحل», isExerciseStatement) and the kept statement of a solved question (reason "solvedQuestion").
+ * Their solution steps are not indexed, so the statement is all that names the task; it is short, and counting it once lets a long
+ * neighbouring passage that merely shares a word outrank it. The rule is structural (the block's type and mode), the same for every
+ * course and question, and is applied when the passage is built, so a module's terms and statistics never depend on another module.
+ * Chosen on the development questions only (docs/enterprise-assistant-retrieval-ai1.md, RF3).
+ */
+const STATEMENT_BOOST = 2;
 /** A loose term (retrieval-text.js looseTerms) counts at this fraction of a strict one. */
 const LOOSE_WEIGHT = 0.5;
 
@@ -56,7 +65,7 @@ const SKIPPED_BLOCKS = new Set(["practice", "practice-table", "exam-item", "libr
  * student opens a solution in the reader. Solutions are recognised by the books' own structure, never by words in the body text:
  *   • a SOLUTION WINDOW: a guided block whose guidedType is "ds-solution" (the «الحل» window of an assignment page);
  *   • a block LABELLED as the solution: a heading's text, or another block's title, that begins with one of SOLUTION_LABELS
- *     («الحل المقترح», «تتبّع الحل: …», «فكرة الحل», «حل سؤال 2 — …», «الحلول», «الإجابة على …», the «ما يُفحص في الحل»
+ *     («الحل المقترح», «تتبّع الحل: …», «فكرة الحل», «حل سؤال 2 — …», «حل البند 1», «الحلول», «الإجابة على …», the «ما يُفحص في الحل»
  *     checklist of a solved writing question) or ends with «: الحل» («بجروت 2010: الحل»);
  *   • a TEXT block that is the label itself («✅ الحل:»), or that carries the check-marked label «✅ الحل:» after its question
  *     text: the text before the mark stays, the rest does not (solutionCut);
@@ -64,15 +73,19 @@ const SKIPPED_BLOCKS = new Set(["practice", "practice-table", "exam-item", "libr
  *     (solutionBlocks);
  *   • a whole page titled as the solution of a numbered question (SOLUTION_PAGE_LABELS).
  * An «مثال للحل» block (example, mode "practice") is an exercise STATEMENT by its type (src/learning/content/types.ts): it is
- * indexed — its title, prompt and parts (steps), never a result or an explanation. So is a SOLVED QUESTION: a solved example
- * titled as an exam question or an exercise with its answers (SOLVED_QUESTION_LABELS: «بجروت 2018», «تمرين ج», «الأسئلة
- * والحلول»), or any solved example on an exam page (EXAM_PAGE_LABELS: «بجروت صيف 2010: …»). Its title and prompt are the question
- * and are indexed; its steps, its result and what follows it up to the next heading or exercise are the published solution. A
- * solved example titled otherwise («مثال …», «المهمة 4») is a worked example of the lesson and stays. Explanations, headings,
- * worked examples outside a solution section and every exercise statement stay.
+ * indexed — its title, prompt and parts (steps), never a result or an explanation. So is a SOLVED QUESTION. A solved example
+ * (example, mode "solved") is a WORKED EXAMPLE of the lesson only when its title names it one (WORKED_EXAMPLE_LABELS: «مثال»,
+ * «مثال محلول: …», «مثال 2: أجب») and it is not on an exam page (EXAM_PAGE_LABELS: «بجروت صيف 2010: …»). Any other solved example
+ * is a solved question or task: «بجروت 2018», «تمرين ج», «الأسئلة والحلول», «المهمة 4», «تدريب …», «ابنِ …», «ب. ابنِ …»
+ * (owner decisions 2026-12-26). Its title and prompt are the question and are indexed; its steps, its result and what follows it
+ * up to the next heading or exercise are the published solution.
+ * A REVEAL window (guided, "reveal") right after an exercise block (a practice question, a practice table, an exam item or an
+ * «مثال للحل» statement) reveals that exercise's answer («تحقّق من إجاباتك: لماذا؟»): it is solution content too (answerReveal).
+ * A reveal elsewhere («نحلّ معًا» after the lesson's text or code) is a worked example and stays.
+ * Explanations, headings, worked examples outside a solution section and every exercise statement stay.
  */
 const SOLUTION_WINDOWS = new Set(["ds-solution"]);
-const SOLUTION_LABELS = ["الحل", "الحلول", "جرب الحل", "حل سؤال", "حل السؤال", "حل المهمه", "تتبع الحل", "فكره الحل", "خطه الحل", "الاجابه علي", "ما يفحص في الحل"];
+const SOLUTION_LABELS = ["الحل", "الحلول", "جرب الحل", "حل سؤال", "حل السؤال", "حل البند", "حل المهمه", "تتبع الحل", "فكره الحل", "خطه الحل", "الاجابه علي", "ما يفحص في الحل"];
 /** Labels after which the blocks back to the exercise statement are its ANSWER (answerBeforeLabel): the trace of a solution and
  *  the checklist of a solved writing question come after the answer code. Not «الحل» itself: on a solved TRACING page «الحل»
  *  follows the question's own given code, which stays. */
@@ -83,10 +96,12 @@ const SELF_CONTAINED_LABELS = ["الحلول", "الاجابه علي"];
 /** Blocks that can be the GIVEN material of an exercise (its code, table, figure, or a note on the question such as «في الكتاب:»),
  *  shown right after the statement. */
 const GIVEN_TYPES = new Set(["code", "table", "diagram", "interactive-diagram", "visual", "callout"]);
-/** A solved example titled with one of these is a solved question (see SOLUTION_LABELS); so is any solved example on a page
- *  titled with one of EXAM_PAGE_LABELS. */
-const SOLVED_QUESTION_LABELS = ["بجروت", "تمرين", "الاسئله والحلول", "الاسئله والاجابات"];
+/** A solved example is a worked example only when its title begins with one of these, and it is not on a page titled with one
+ *  of EXAM_PAGE_LABELS; every other solved example is a solved question (whole words: «مثالان» is not «مثال»). */
+const WORKED_EXAMPLE_LABELS = ["مثال"];
 const EXAM_PAGE_LABELS = ["بجروت"];
+/** Blocks that are an exercise the learner answers: a reveal window right after one is its answer. */
+const EXERCISE_BLOCKS = new Set(["practice", "practice-table", "exam-item"]);
 /** The indexed text of a solved question: its statement only. */
 const solvedQuestionText = b => lines(b.title, b.prompt);
 /** A PAGE whose title labels it as the solution of a numbered question («حلّ السؤال 7 ب: الأوتومات») is solution content whole.
@@ -116,6 +131,8 @@ function solutionCut(text) {
 const opensSolution = b => (b.type === "guided" && SOLUTION_WINDOWS.has(b.guidedType))
   || isSolutionLabel(b.type === "heading" ? b.text : b.title) || endsWithSolutionLabel(b.type === "heading" ? b.text : b.title);
 const isExerciseStatement = b => b.type === "example" && b.mode === "practice";
+const isExercise = b => !!b && typeof b === "object" && (EXERCISE_BLOCKS.has(b.type) || isExerciseStatement(b));
+const isAnswerReveal = (blocks, i) => blocks[i].type === "guided" && blocks[i].guidedType === "reveal" && i > 0 && isExercise(blocks[i - 1]);
 
 const clean = s => s.replace(/[ \t\u00A0]+/g, " ").replace(/ *\n */g, "\n").replace(/\n{3,}/g, "\n\n").trim();
 /** The plain text of a span array, a string, or an object with `text` (the books' rich-text shapes). Markdown markers are dropped. */
@@ -174,11 +191,11 @@ function splitLong(text, max) {
  * code, table or figure right after the statement stays. Not before «الحل» itself nor a solution WINDOW: on a solved tracing page
  * «الحل» follows the question's given code, and a window holds its whole solution. `examPage`: the page is an exam page
  * (EXAM_PAGE_LABELS), whose every solved example is a solved question. Reasons: solutionWindow, solutionLabel, inSolutionSection,
- * answerBeforeLabel; inlineSolution and solvedQuestion mark a block that keeps its question part (pagePassages).
+ * answerBeforeLabel, answerReveal; inlineSolution and solvedQuestion mark a block that keeps its question part (pagePassages).
  */
 function solutionBlocks(blocks, examPage = false) {
   const out = new Map();
-  const isSolvedQuestion = b => b.type === "example" && b.mode === "solved" && (examPage || isSolutionLabel(b.title, SOLVED_QUESTION_LABELS));
+  const isSolvedQuestion = b => b.type === "example" && b.mode === "solved" && (examPage || !isSolutionLabel(b.title, WORKED_EXAMPLE_LABELS));
   let inSolution = false, statementAt = -1;
   // The answer between an exercise statement and the trace / checklist that follows it: from the first block that is not given
   // material (the explanation of the answer), or from the last code block (the answer code), whichever comes first. Code, a table
@@ -202,6 +219,8 @@ function solutionBlocks(blocks, examPage = false) {
       return;
     }
     if (b.type === "heading") { inSolution = false; statementAt = -1; return; }
+    // A reveal window right after an exercise is that exercise's answer.
+    if (isAnswerReveal(blocks, i)) { out.set(i, "answerReveal"); return; }
     // A new exercise statement ends the solution before it (the next exercise begins).
     if (isExerciseStatement(b)) { inSolution = false; statementAt = i; return; }
     // A solved question: its statement stays (pagePassages), its solution and what follows it do not.
@@ -229,7 +248,11 @@ function pageSolutionBlocks(page) {
 function pagePassages(page, tally) {
   const out = [];
   let buf = [], first = null;
-  const flush = () => { if (buf.length) out.push({ blockId: first, text: buf.join("\n") }); buf = []; first = null; };
+  // A passage carries its text and, apart, the text of its statement blocks (STATEMENT_BOOST); `statement` is never returned to a caller.
+  const flush = () => {
+    if (buf.length) out.push({ blockId: first, text: buf.map(([t]) => t).join("\n"), statement: buf.filter(([, st]) => st).map(([t]) => t).join("\n") });
+    buf = []; first = null;
+  };
   const blocks = Array.isArray(page.blocks) ? page.blocks : [];
   const solution = pageSolutionBlocks(page);
   for (const [i, b] of blocks.entries()) {
@@ -239,15 +262,16 @@ function pagePassages(page, tally) {
     const text = reason === "inlineSolution" ? clean(blockText(b).slice(0, solutionCut(blockText(b))))
       : reason === "solvedQuestion" ? solvedQuestionText(b) : reason ? "" : blockText(b);
     if (!text || typeof b.id !== "string") continue;
+    const statement = isExerciseStatement(b) || reason === "solvedQuestion";
     if (text.length > MAX_PASSAGE_CHARS) {
       flush();
-      splitLong(text, MAX_PASSAGE_CHARS).forEach((piece, i) => out.push({ blockId: i ? b.id + "~" + (i + 1) : b.id, text: piece }));
+      splitLong(text, MAX_PASSAGE_CHARS).forEach((piece, i) => out.push({ blockId: i ? b.id + "~" + (i + 1) : b.id, text: piece, statement: statement ? piece : "" }));
       continue;
     }
-    const size = buf.reduce((n, t) => n + t.length + 1, 0);
+    const size = buf.reduce((n, [t]) => n + t.length + 1, 0);
     if (buf.length && size + text.length > TARGET_PASSAGE_CHARS) flush();
     if (!buf.length) first = b.id;
-    buf.push(text);
+    buf.push([text, statement]);
   }
   flush();
   return out;
@@ -306,6 +330,7 @@ function buildIndex(moduleBodies) {
           for (let n = 2; ids.has(id); n++) id = courseId + "/" + page.id + "/" + p.blockId + "#" + n;
           ids.add(id);
           const bodyTf = counts(terms(p.text));
+          for (const [t, c] of counts(terms(p.statement))) bodyTf.set(t, bodyTf.get(t) + (STATEMENT_BOOST - 1) * c);
           const index = passages.length;
           passages.push({
             id, courseId, moduleId, lessonId: lesson.id, pageId: page.id, blockId: p.blockId,
@@ -432,7 +457,7 @@ function indexStats(index) {
 }
 
 module.exports = {
-  INDEX_FORMAT, DATA_DIR, TARGET_PASSAGE_CHARS, SOLUTION_LABELS, SOLUTION_PAGE_LABELS, ANSWER_FOLLOWS_LABELS, SELF_CONTAINED_LABELS, SOLVED_QUESTION_LABELS, EXAM_PAGE_LABELS, isSolutionLabel, solutionCut, MAX_PASSAGE_CHARS, DEFAULT_K, MAX_K, MAX_QUERY_CHARS, MAX_QUERY_TERMS,
+  INDEX_FORMAT, DATA_DIR, TARGET_PASSAGE_CHARS, SOLUTION_LABELS, SOLUTION_PAGE_LABELS, ANSWER_FOLLOWS_LABELS, SELF_CONTAINED_LABELS, WORKED_EXAMPLE_LABELS, EXAM_PAGE_LABELS, EXERCISE_BLOCKS, STATEMENT_BOOST, isSolutionLabel, solutionCut, MAX_PASSAGE_CHARS, DEFAULT_K, MAX_K, MAX_QUERY_CHARS, MAX_QUERY_TERMS,
   blockText, pagePassages, solutionBlocks, pageSolutionBlocks, readModules, readCourseModules, courseIds, buildIndex, courseIndex, cachedCourseCount, searchPassages, scopeKeys,
   indexStats,
 };
