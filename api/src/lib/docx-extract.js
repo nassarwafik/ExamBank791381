@@ -1,7 +1,6 @@
 const mammoth = require("mammoth");
-const sanitizeHtml = require("sanitize-html");
 const { htmlDocumentToMarkdownText } = require("./table-markdown");
-const { SANITIZE_HTML_OPTIONS } = require("./html-sanitize-config");
+const { sanitizeImported } = require("./html-sanitize-config");
 const { makeImageToken, inlineImageTokensIntoHtml } = require("./image-linking");
 
 // DOCX has no page concept. The whole document is treated as one logical page ("page 1") here;
@@ -32,13 +31,13 @@ async function extractPages(buffer) {
     .filter(message => message.type === "warning" || message.type === "error")
     .map(message => message.message);
 
-  const sanitized = sanitizeHtml(result.value, SANITIZE_HTML_OPTIONS);
-  const withInlineTokens = inlineImageTokensIntoHtml(sanitized);
+  const sanitized = sanitizeImported(result.value);
+  const withInlineTokens = inlineImageTokensIntoHtml(sanitized.html);
   const text = htmlDocumentToMarkdownText(withInlineTokens);
 
   return {
     pages: [{ pageNumber: 1, text, kind: "text", images }],
-    warnings
+    warnings: [...warnings, ...sanitized.warnings]
   };
 }
 

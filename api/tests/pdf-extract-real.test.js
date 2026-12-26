@@ -40,7 +40,7 @@ describe("PDF import through the real pdf-parse", () => {
     expect(pages.map(p => [p.pageNumber, p.kind])).toEqual([[1, "text"], [2, "scanned"]]);
     expect(pages[0].text).toBe(line);
     expect(pages[1].text).toBe("");
-    expect(warnings).toEqual(["1 page(s) had no extractable text and were marked for manual review."]);
+    expect(warnings).toEqual(["عدد الصفحات التي لا نصّ يُقرأ فيها: 1 (صور ممسوحة على الأرجح). راجعها يدويًا."]);
   });
   it("a small PDF (under Node's 4 KB buffer-pool threshold) imports in plain Node, the production runtime", () => {
     // pdf-parse v1's bundled pdf.js copies its input with `new value.constructor(value)`: for a Node Buffer under 4 KB that copy comes from

@@ -24,6 +24,7 @@ const googleFormExtract = require("../lib/google-form-extract");
 
 const RAW_CONTAINER = "raw";
 const MAX_QUESTIONS_PER_JOB = 300;
+const TOO_MANY_QUESTIONS = `في الملف أكثر من ${MAX_QUESTIONS_PER_JOB} سؤال، والمعروض أول ${MAX_QUESTIONS_PER_JOB} فقط. قسّم الملف لاستيراد الباقي.`;
 
 // Azure Static Web Apps' managed-Functions proxy has its OWN gateway timeout, confirmed in
 // production to be much shorter than the generic ~230s Azure Functions Consumption-plan ceiling
@@ -146,7 +147,7 @@ async function detectQuestionsInChunk(chunk, { provider, topicCodes, aiTimeoutMs
     return {
       pageNumbers: chunk.pageNumbers,
       questions: [],
-      warning: `Pages ${chunk.pageNumbers.join(",")} had no extractable text (likely a scanned PDF page) - skipped, no OCR/Vision attempted. Mark for manual review.`
+      warning: `لم يُقرأ نص في الصفحات ${chunk.pageNumbers.join("، ")} (صور ممسوحة على الأرجح)، فلم تُستخرج منها أسئلة. راجعها يدويًا.`
     };
   }
 
@@ -307,7 +308,7 @@ async function importAnalyzeInner(request, _ctx, obs) {
       const allMerged = mergeChunkResults(importJobId, state.results);
       const merged = allMerged.slice(0, MAX_QUESTIONS_PER_JOB);
       if (allMerged.length > MAX_QUESTIONS_PER_JOB) {
-        warnings.push(`More than ${MAX_QUESTIONS_PER_JOB} questions were detected; only the first ${MAX_QUESTIONS_PER_JOB} are shown.`);
+        warnings.push(TOO_MANY_QUESTIONS);
       }
 
       // Deterministic image-to-question linking (see image-linking.js): an image is attached to a
@@ -365,4 +366,4 @@ app.http("importAnalyze", { methods: ["POST"], authLevel: "anonymous", route: "i
 // Exported only for unit testing the Buffer<->base64 state-persistence boundary, the
 // already-done-job-never-recalls-AI guarantee, and the OpenAI-by-default provider resolution
 // (app.http's own route registration above is unaffected).
-module.exports = { serializeStateForStorage, deserializeStateFromStorage, runRemainingChunks, resolveImportProvider, extractorForKind, handler: importAnalyzeHandler, inner: importAnalyzeInner };
+module.exports = { detectQuestionsInChunk, TOO_MANY_QUESTIONS, serializeStateForStorage, deserializeStateFromStorage, runRemainingChunks, resolveImportProvider, extractorForKind, handler: importAnalyzeHandler, inner: importAnalyzeInner };
