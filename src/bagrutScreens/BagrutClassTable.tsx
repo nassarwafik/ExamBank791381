@@ -95,7 +95,9 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
   // Every student of the SCOPE with something typed: the one save bar sends them all, whichever class or subject is on screen.
   const pending = useMemo(() => {
     if (!compiled) return [];
-    return homerooms.flatMap(h => h.students).map(s => ({ student: s, draft: studentDraft(compiled, s.userId, s.record, drafts, allQuestionnaires) })).filter(x => x.draft.ops.length || x.draft.invalid.length);
+    // A student in two of the classes is one student: sent once, counted once.
+    const each = new Map(homerooms.flatMap(h => h.students).map(s => [s.userId, s]));
+    return [...each.values()].map(s => ({ student: s, draft: studentDraft(compiled, s.userId, s.record, drafts, allQuestionnaires) })).filter(x => x.draft.ops.length || x.draft.invalid.length);
   }, [compiled, homerooms, drafts, allQuestionnaires]);
   const invalid = useMemo(() => new Set(pending.flatMap(p => p.draft.invalid)), [pending]);
   const changed = pending.filter(p => p.draft.ops.length);
