@@ -3,7 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import {
-  INDEX_FORMAT, DATA_DIR, MAX_PASSAGE_CHARS, DEFAULT_K, MAX_K, MAX_QUERY_CHARS,
+  INDEX_FORMAT, DATA_DIR, MAX_PASSAGE_CHARS, TARGET_PASSAGE_CHARS, EXPLAINED_BLOCKS, NOTE_BLOCKS, DEFAULT_K, MAX_K, MAX_QUERY_CHARS,
   blockText, pagePassages, buildIndex, courseIndex, courseIds, readCourseModules, searchPassages, scopeKeys, indexStats,
   SOLUTION_LABELS, WORKED_EXAMPLE_LABELS, EXERCISE_BLOCKS, STATEMENT_BOOST, isSolutionLabel, solutionBlocks, pageSolutionBlocks, solutionCut, cachedCourseCount,
 } from "../src/lib/assistant/retrieval-index.js";
@@ -802,5 +802,82 @@ describe("AI1 RF3 — solved tasks (owner decision 2026-12-26) and answer reveal
       for (const p of present) expect(t.includes(p), pageId + " must hold " + p).toBe(true);
     }
     expect(PIN.filter(([c]) => c === "899271").length).toBeGreaterThanOrEqual(4);
+  });
+});
+
+describe("CF1 — notes stay with the code, table or figure they explain (passage boundaries)", () => {
+  // A content edit of 24 characters moved a boundary between a table and the notes under it, and a note lost the words it explains.
+  // The rule is structural (block types), chosen on the development questions only (design record §10).
+  const code = (id, n) => ({ id, type: "code", code: "x".repeat(n) });
+  const note = (id, n) => text(id, "ن".repeat(n));
+  const callout = (id, n) => ({ id, type: "callout", spans: [{ text: "ك".repeat(n) }] });
+  const explained = {
+    code: id => code(id, 500),
+    table: id => ({ id, type: "table", headers: ["الأمر", "ماذا يفعل"], rows: Array.from({ length: 12 }, (_, i) => ["show run " + i, "يعرض الإعداد الجاري " + i]) }),
+    diagram: id => ({ id, type: "diagram", alt: "ش".repeat(300), caption: "رسم" }),
+    visual: id => ({ id, type: "visual", title: "صورة", alt: "ص".repeat(300), caption: "شرح" }),
+  };
+  const sizes = blocks => pagePassages(page("P", "t", blocks)).map(p => p.text.length);
+
+  it("the rule names exactly code, table, diagram and visual as explained material, and text and callout as notes", () => {
+    expect([...EXPLAINED_BLOCKS].sort()).toEqual(["code", "diagram", "table", "visual"]);
+    expect([...NOTE_BLOCKS].sort()).toEqual(["callout", "text"]);
+    expect(TARGET_PASSAGE_CHARS).toBe(800);
+    expect(MAX_PASSAGE_CHARS).toBe(1000);
+  });
+
+  it("a text or callout right after code, a table, a diagram or a visual joins its passage past the target, within MAX", () => {
+    for (const [kind, make] of Object.entries(explained)) {
+      for (const [noteKind, mk] of Object.entries({ text: note, callout })) {
+        const a = make("a");
+        const out = pagePassages(page("P", "t", [a, mk("n", 850 - (blockText(a).length + 1))]));
+        expect(out.map(p => p.blockId), kind + "/" + noteKind).toEqual(["a"]);
+        expect(out[0].text.length, kind + "/" + noteKind).toBe(850);
+      }
+    }
+  });
+
+  it("a RUN of notes stays: code, callout, callout past the target is one passage (the second note is not split off)", () => {
+    expect(sizes([code("c", 400), callout("k1", 200), callout("k2", 250)])).toEqual([852]);
+    expect(sizes([code("c", 185), { id: "t", type: "table", headers: ["a"], rows: [["ب".repeat(318)]] }, callout("k1", 89), callout("k2", 210), { id: "s", type: "simulation", title: "م".repeat(250) }]))
+      .toEqual([807, 250]);
+  });
+
+  it("hard cap: the passage never passes MAX; the note that would pass it starts a new passage and ends the run", () => {
+    expect(sizes([code("c", 599), note("n", 400)])).toEqual([1000]);
+    expect(sizes([code("c", 600), note("n", 400)])).toEqual([600, 400]);
+    expect(sizes([code("c", 500), note("n1", 300), note("n2", 200)])).toEqual([801, 200]);
+    expect(sizes([code("c", 500), note("n1", 300), note("n2", 200), note("n3", 700)])).toEqual([801, 200, 700]);
+  });
+
+  it("only notes, only after explained material: any other block ends the run, and text after text or a simulator splits as before", () => {
+    expect(sizes([code("c", 500), note("n1", 250), { id: "h", type: "heading", text: "ع".repeat(10) }, note("n2", 100)])).toEqual([762, 100]);
+    expect(sizes([code("c", 500), { id: "h", type: "heading", text: "ع".repeat(400) }])).toEqual([500, 400]);
+    expect(sizes([code("c", 500), { id: "l", type: "list", items: [{ text: "ع".repeat(400) }] }])).toEqual([500, 400]);
+    expect(sizes([note("t", 500), code("c", 400)])).toEqual([500, 400]);
+    expect(sizes([note("t", 500), note("n", 400)])).toEqual([500, 400]);
+    expect(sizes([callout("k", 500), note("n", 400)])).toEqual([500, 400]);
+    expect(sizes([{ id: "s", type: "interactive-diagram", title: "محاكاة", description: "و".repeat(493) }, note("n", 400)])).toEqual([500, 400]);
+    // within the target nothing changes
+    expect(sizes([code("c", 300), note("n", 300)])).toEqual([601]);
+  });
+
+  it("after a block cut at MAX its pieces stand alone and the note after it starts its own passage", () => {
+    const long = Array.from({ length: 120 }, (_, i) => "سطر " + i + " من الكود;").join("\n");
+    const out = pagePassages(page("P", "t", [{ id: "big", type: "code", code: long }, note("n", 300)]));
+    expect(out[out.length - 1].blockId).toBe("n");
+    expect(out[out.length - 1].text.length).toBe(300);
+    for (const p of out) expect(p.text.length).toBeLessThanOrEqual(MAX_PASSAGE_CHARS);
+  });
+
+  it("never across pages: the notes opening the next page are never packed with the previous page's code", () => {
+    const ix = buildIndex([mod("Z", "Z-m1", [page("Z-p1", "أ", [note("a", 100), code("c", 500)]), page("Z-p2", "ب", [note("n", 300), note("m", 200)])])]);
+    expect(ix.passages.map(p => [p.pageId, p.text.length])).toEqual([["Z-p1", 601], ["Z-p2", 501]]);
+  });
+
+  it("an excluded solution block never joins a run, and the passages hold no solution text", () => {
+    const out = pagePassages(page("P", "t", [code("c", 500), { id: "s", type: "guided", guidedType: "ds-solution", title: "الحل", steps: ["خطوة الحل السرية"] }, note("n", 400)]));
+    expect(out.map(p => p.text).join("\n").includes("خطوة الحل السرية")).toBe(false);
+    for (const p of out) expect(p.text.length).toBeLessThanOrEqual(MAX_PASSAGE_CHARS);
   });
 });

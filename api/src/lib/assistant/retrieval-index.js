@@ -28,6 +28,15 @@ const isId = v => typeof v === "string" && ID.test(v);
 /** Passage bounds (characters of the returned text). A block longer than MAX is cut at a sentence, else a word, boundary. */
 const TARGET_PASSAGE_CHARS = 800;
 const MAX_PASSAGE_CHARS = 1000;
+/**
+ * CF1 — notes stay with what they explain: a RUN of consecutive text or callout blocks (NOTE_BLOCKS) that directly follows a code,
+ * table, diagram or visual block (EXPLAINED_BLOCKS) in the same passage stays in that passage even past TARGET, as long as the passage
+ * stays within MAX. Hard cap: a note that would pass MAX starts a new passage and ends the run. Without it, a few characters added to
+ * a code box or a table move a boundary and a note loses the words it explains. Structural (block types only), the same for every
+ * page; chosen on the development questions only (docs/enterprise-assistant-retrieval-ai1.md §10).
+ */
+const EXPLAINED_BLOCKS = new Set(["code", "table", "diagram", "visual"]);
+const NOTE_BLOCKS = new Set(["text", "callout"]);
 /** Results: k defaults to 3 and is clamped to 1..MAX_K. */
 const DEFAULT_K = 3;
 const MAX_K = 10;
@@ -240,18 +249,19 @@ function pageSolutionBlocks(page) {
 }
 
 /**
- * The passages of one page: its blocks in reading order, grouped into passages of about TARGET characters (never more than MAX). A
+ * The passages of one page: its blocks in reading order, grouped into passages of about TARGET characters (never more than MAX; a run
+ * of notes right after a code, table, diagram or visual block stays in its passage, EXPLAINED_BLOCKS). A
  * passage's id is "<courseId>/<pageId>/<first block id>" (a cut block's later pieces add "~2", "~3"…), stable while the book is.
  * Solution blocks (solutionBlocks, or the whole page when its title labels it a solution page) are never indexed; `tally`, when
  * given, counts them by reason.
  */
 function pagePassages(page, tally) {
   const out = [];
-  let buf = [], first = null;
+  let buf = [], first = null, explained = false;
   // A passage carries its text and, apart, the text of its statement blocks (STATEMENT_BOOST); `statement` is never returned to a caller.
   const flush = () => {
     if (buf.length) out.push({ blockId: first, text: buf.map(([t]) => t).join("\n"), statement: buf.filter(([, st]) => st).map(([t]) => t).join("\n") });
-    buf = []; first = null;
+    buf = []; first = null; explained = false;
   };
   const blocks = Array.isArray(page.blocks) ? page.blocks : [];
   const solution = pageSolutionBlocks(page);
@@ -269,9 +279,12 @@ function pagePassages(page, tally) {
       continue;
     }
     const size = buf.reduce((n, [t]) => n + t.length + 1, 0);
-    if (buf.length && size + text.length > TARGET_PASSAGE_CHARS) flush();
+    // `explained`: the passage ends with explained material or with a run of notes right after it.
+    const note = explained && NOTE_BLOCKS.has(b.type) && size + text.length <= MAX_PASSAGE_CHARS;
+    if (buf.length && size + text.length > TARGET_PASSAGE_CHARS && !note) flush();
     if (!buf.length) first = b.id;
     buf.push([text, statement]);
+    explained = EXPLAINED_BLOCKS.has(b.type) || (explained && NOTE_BLOCKS.has(b.type));
   }
   flush();
   return out;
@@ -457,7 +470,7 @@ function indexStats(index) {
 }
 
 module.exports = {
-  INDEX_FORMAT, DATA_DIR, TARGET_PASSAGE_CHARS, SOLUTION_LABELS, SOLUTION_PAGE_LABELS, ANSWER_FOLLOWS_LABELS, SELF_CONTAINED_LABELS, WORKED_EXAMPLE_LABELS, EXAM_PAGE_LABELS, EXERCISE_BLOCKS, STATEMENT_BOOST, isSolutionLabel, solutionCut, MAX_PASSAGE_CHARS, DEFAULT_K, MAX_K, MAX_QUERY_CHARS, MAX_QUERY_TERMS,
+  INDEX_FORMAT, DATA_DIR, TARGET_PASSAGE_CHARS, EXPLAINED_BLOCKS, NOTE_BLOCKS, SOLUTION_LABELS, SOLUTION_PAGE_LABELS, ANSWER_FOLLOWS_LABELS, SELF_CONTAINED_LABELS, WORKED_EXAMPLE_LABELS, EXAM_PAGE_LABELS, EXERCISE_BLOCKS, STATEMENT_BOOST, isSolutionLabel, solutionCut, MAX_PASSAGE_CHARS, DEFAULT_K, MAX_K, MAX_QUERY_CHARS, MAX_QUERY_TERMS,
   blockText, pagePassages, solutionBlocks, pageSolutionBlocks, readModules, readCourseModules, courseIds, buildIndex, courseIndex, cachedCourseCount, searchPassages, scopeKeys,
   indexStats,
 };

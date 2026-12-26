@@ -7,8 +7,10 @@ import { foldText } from "../src/lib/assistant/retrieval-text.js";
 // AI1 (H7-1) — the exit criterion of docs/enterprise-h7-ai-educational-assistant.md §7: reference questions whose correct passage is
 // retrieved in the first three results for at least 90% of them. Method and the full tables: docs/enterprise-assistant-retrieval-ai1.md §6.
 //   • DEVELOPMENT set (68 questions): written from pages picked by a fixed stride, used while the method was developed;
-//   • HELD-OUT set (90 questions, at least 50): batch 1 (24) written after the AI1 method was frozen, batch 2 (33) after the RF1 method
-//     was frozen, batch 3 (33) after the RF3 method was frozen, each from its own stride and evaluated once — never used to tune the method.
+//   • HELD-OUT set (156 questions, at least 50): batch 1 (24) written after the AI1 method was frozen, batch 2 (33) after the RF1 method
+//     was frozen, batch 3 (33) after the RF3 method was frozen, batch 4 (33) after CF1 round 1 froze its method and batch 5 (33) after
+//     CF1 round 2 froze its method (both on the CF1 content), each from its own stride — never used to tune the method. The sets as they
+//     stood before CF1 (all 158, held-out 90) are printed apart, so a later batch can never hide a drop on them.
 // A question is answered when a returned passage contains one of its evidence strings (folded). STRICT = the evidence as first written;
 // JUDGED = plus the passages accepted by a pooled judgement of a miss's top three (`judgedEvidence`, listed in the design record).
 // `qtype`: "answer" (the book explains what is asked) or "locate" (find an exercise / exam question; its evidence is the statement).
@@ -46,14 +48,14 @@ describe("AI1 reference questions — the sets themselves", () => {
     const all = DEV.concat(HELD);
     expect(DEV.length).toBe(68);
     expect(HELD.length).toBeGreaterThanOrEqual(50);
-    expect(HELD.length).toBe(90);
+    expect(HELD.length).toBe(156);
     expect(new Set(all.map(i => i.id)).size).toBe(all.length);
     for (const it of all) expect(["answer", "locate"], it.id).toContain(it.qtype);
-    for (const it of HELD) expect([1, 2, 3], it.id).toContain(it.batch);
+    for (const it of HELD) expect([1, 2, 3, 4, 5], it.id).toContain(it.batch);
     expect(all.filter(i => i.lang === "en").length).toBeGreaterThanOrEqual(5);
     expect(new Set(all.map(i => i.courseId))).toEqual(new Set(courseIds()));
-    for (const batch of [2, 3]) expect(new Set(HELD.filter(i => i.batch === batch).map(i => i.courseId))).toEqual(new Set(courseIds()));
-    expect(HELD.filter(i => i.batch === 3).length).toBe(33);
+    for (const batch of [2, 3, 4, 5]) expect(new Set(HELD.filter(i => i.batch === batch).map(i => i.courseId))).toEqual(new Set(courseIds()));
+    for (const batch of [3, 4, 5]) expect(HELD.filter(i => i.batch === batch).length).toBe(33);
   });
 
   it("every evidence string (strict and judged) is really in the index: on its question's page, or in the passage that was judged", () => {
@@ -85,14 +87,27 @@ describe("AI1 retrieval quality — top-3 recall of the reference questions (rat
     report("held-out batch 1, strict", evaluate(HELD.filter(i => i.batch === 1), { judged: false }));
     report("held-out batch 2, strict", evaluate(HELD.filter(i => i.batch === 2), { judged: false }));
     report("held-out batch 3, strict", evaluate(HELD.filter(i => i.batch === 3), { judged: false }));
+    report("held-out batch 4, strict", evaluate(HELD.filter(i => i.batch === 4), { judged: false }));
+    report("held-out batch 5, strict", evaluate(HELD.filter(i => i.batch === 5), { judged: false }));
     expect(HELD.length).toBeGreaterThanOrEqual(50);
     expect(ratio(r)).toBeGreaterThanOrEqual(H7_TOP3);
+  });
+
+  it("no dilution: the sets as they stood before CF1 keep the same floors (all 158 ≥ 0.90, held-out 90 ≥ 0.90)", () => {
+    const before = HELD.filter(i => i.batch <= 3);
+    expect(DEV.length + before.length).toBe(158);
+    expect(ratio(evaluate(DEV.concat(before), { judged: false }))).toBeGreaterThanOrEqual(H7_TOP3);
+    expect(ratio(evaluate(before, { judged: false }))).toBeGreaterThanOrEqual(H7_TOP3);
   });
 
   it("reported, not gated: the development set, and every set without the 'locate' questions", () => {
     // Honest reporting: the development set alone and the answer-type slices sit just below or just above 0.90; they are printed so
     // a reviewer sees them, and the gate stays on the two criteria above.
     report("development, strict", evaluate(DEV, { judged: false }));
+    // the sets as they stood before CF1: all 158 and held-out 90; and the original 125 (development + batches 1–2)
+    report("all before CF1 (158), strict", evaluate(DEV.concat(HELD.filter(i => i.batch <= 3)), { judged: false }));
+    report("held-out before CF1 (batches 1–3), strict", evaluate(HELD.filter(i => i.batch <= 3), { judged: false }));
+    report("original 125, strict", evaluate(DEV.concat(HELD.filter(i => i.batch <= 2)), { judged: false }));
     report("development, judged", evaluate(DEV, { judged: true }));
     report("all, strict, answer-type only", evaluate(answerOnly(ALL), { judged: false }));
     report("held-out, strict, answer-type only", evaluate(answerOnly(HELD), { judged: false }));
