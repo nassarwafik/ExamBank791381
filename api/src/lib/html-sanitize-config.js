@@ -40,4 +40,4 @@ function sanitizeImported(html) {
   return { html: clean, warnings: deepest >= DEPTH_LIMIT ? [TOO_DEEP_WARNING] : [] };
 }
 
-module.exports = { SANITIZE_HTML_OPTIONS, TOO_DEEP_WARNING, sanitizeImported };
+module.exports = { TOO_DEEP_WARNING, sanitizeImported };

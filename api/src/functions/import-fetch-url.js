@@ -42,8 +42,10 @@ async function uploadJson(container, blobName, value) {
 // Pure and exported for testing. Derives a human-readable "file name" for the import-file list
 // from the fetched HTML's <title>, falling back to the URL itself when no title is present.
 function deriveFileName(html, url) {
-  const match = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html);
-  const title = match ? match[1].replace(/\s+/g, " ").trim() : "";
+  // One pass each: a single pattern for the whole element takes quadratic time on a page of unclosed titles.
+  const start = html.search(/<title/i), open = start < 0 ? -1 : html.indexOf(">", start);
+  const rest = open < 0 ? "" : html.slice(open + 1), end = rest.search(/<\/title>/i);
+  const title = end < 0 ? "" : rest.slice(0, end).replace(/\s+/g, " ").trim();
   return title || url;
 }
 

@@ -57,6 +57,12 @@ describe("S1 — the import sanitizer path on a deeply nested teacher upload (sa
     expect(result.warnings).toEqual([TOO_DEEP_WARNING]);
   });
 
+  it("the limit is where the notice says it is: 999 levels are read in silence, and at 1001 the teacher is told", async () => {
+    const at = async depth => extractPages(Buffer.from(deeplyNested("نص", depth), "utf8"));
+    expect([(await at(999)).pages[0].text, (await at(999)).warnings]).toEqual(["نص", []]);
+    expect([(await at(1001)).pages[0].text, (await at(1001)).warnings]).toEqual(["", [TOO_DEEP_WARNING]]);
+  });
+
   it("many elements side by side are not depth: nothing is dropped and nothing is said", async () => {
     const result = await extractPages(Buffer.from("<p>س<br>ص</p>".repeat(3000) + "<p>الأخير</p>", "utf8"));
     expect(result.pages[0].text).toContain("الأخير");

@@ -16,6 +16,7 @@ export type ImportedFile = {
   status: FileStatus;
   progressLabel: string;
   error?: string;
+  warnings?: string[];   // what the server could not read from the file, in the teacher's words
   // Only set for a URL-sourced import (submitUrl) - lets retryAnalysis re-fetch the URL when the
   // failure happened before a real, server-assigned importJobId ever existed (see retryAnalysis).
   sourceUrl?: string;
@@ -357,7 +358,7 @@ export default function ImportQuestionsPanel({
   }
 
   async function analyzeFile(importJobId: string, fileName: string) {
-    updateFile(importJobId, { status: "analyzing", progressLabel: "جارٍ تحليل الأسئلة..." });
+    updateFile(importJobId, { status: "analyzing", warnings: [], progressLabel: "جارٍ تحليل الأسئلة..." });
 
     // The backend's per-question objects don't carry importJobId/sourceFileName/section (only the
     // whole response does, or section is derived client-side from topic) - stamp them here.
@@ -378,6 +379,10 @@ export default function ImportQuestionsPanel({
         updateFile(importJobId, { status: "failed", error: err instanceof Error ? err.message : "تعذر تحليل الملف." });
         return;
       }
+
+      // The server's list also holds technical messages, in English (the Word converter's, a failed part's): those are not for the teacher.
+      const told = [...new Set((result.warnings || []).filter(warning => /^\s*[\u0600-\u06FF]/.test(warning)))];
+      updateFile(importJobId, { warnings: told });
 
       const stamped = result.questions.map(question => {
         const { section, sectionConfidence } = resolveSection(question.topic);
@@ -841,6 +846,11 @@ export default function ImportQuestionsPanel({
                   <button type="button" onClick={() => retryAnalysis(file)}>
                     متابعة التحليل
                   </button>
+                )}
+                {file.warnings && file.warnings.length > 0 && (
+                  <div className="import-file-warnings" role="status">
+                    {file.warnings.map(warning => <p key={warning}>⚠ {warning}</p>)}
+                  </div>
                 )}
               </li>
             ))}
