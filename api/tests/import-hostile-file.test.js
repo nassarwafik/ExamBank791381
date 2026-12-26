@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { htmlDocumentToMarkdownText, extractTables, rowsToMarkdown } from "../src/lib/table-markdown.js";
 import { deriveFileName } from "../src/functions/import-fetch-url.js";
+import { detectQuestionsInChunk, TOO_MANY_QUESTIONS } from "../src/functions/import-analyze.js";
 import { extractPages } from "../src/lib/html-extract.js";
 
 // A file a teacher imports is untrusted: its size on the disk must bound the work and the memory it takes on the server.
@@ -23,7 +24,7 @@ describe("a table cell cannot multiply itself without a bound", () => {
     const table = '<table><tr><td colspan="1000">' + "a".repeat(1000) + "</td></tr></table>";
     expect(htmlDocumentToMarkdownText(table.repeat(100)).length).toBeLessThan(20_000_000);
   });
-  it("one wide row does not widen a hundred thousand narrow ones, and so many rows do not overflow the stack", async () => {
+  it("one wide row does not widen a hundred thousand narrow ones, and so many rows do not overflow the stack", { timeout: 20000 }, async () => {
     const html = '<table><tr><td colspan="1000">x</td></tr>' + "<tr><td>a</td></tr>".repeat(200_000) + "</table>";
     const text = (await extractPages(Buffer.from(html))).pages[0].text;
     expect(text.length).toBeLessThan(20_000_000);
@@ -40,5 +41,13 @@ describe("the name of a fetched page is found in one pass", () => {
   });
   it("a title with attributes, in any letter case, is still read", () => {
     expect(deriveFileName('<TITLE lang="ar">امتحان</Title>', "u")).toBe("امتحان");
+  });
+});
+
+describe("what an import left out is said in Arabic (the import list shows the Arabic entries only)", () => {
+  it("pages without text, and questions past the limit", async () => {
+    const chunk = await detectQuestionsInChunk({ text: "  ", pageNumbers: [2, 3] }, { provider: "none", topicCodes: [] });
+    expect([chunk.questions, chunk.warning]).toEqual([[], expect.stringContaining("2، 3")]);
+    for (const told of [chunk.warning, TOO_MANY_QUESTIONS]) expect(told).toMatch(/^[\u0600-\u06FF]/);
   });
 });

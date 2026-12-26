@@ -358,7 +358,7 @@ export default function ImportQuestionsPanel({
   }
 
   async function analyzeFile(importJobId: string, fileName: string) {
-    updateFile(importJobId, { status: "analyzing", warnings: [], progressLabel: "جارٍ تحليل الأسئلة..." });
+    updateFile(importJobId, { status: "analyzing", progressLabel: "جارٍ تحليل الأسئلة..." });
 
     // The backend's per-question objects don't carry importJobId/sourceFileName/section (only the
     // whole response does, or section is derived client-side from topic) - stamp them here.
@@ -380,7 +380,8 @@ export default function ImportQuestionsPanel({
         return;
       }
 
-      // The server's list also holds technical messages, in English (the Word converter's, a failed part's): those are not for the teacher.
+      // What the teacher should know is written in Arabic; the list's English entries are technical (the Word converter's, a failed part's
+      // own error, which the file's state already says).
       const told = [...new Set((result.warnings || []).filter(warning => /^\s*[\u0600-\u06FF]/.test(warning)))];
       updateFile(importJobId, { warnings: told });
 

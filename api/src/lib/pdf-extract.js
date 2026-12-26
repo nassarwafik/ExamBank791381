@@ -52,7 +52,7 @@ async function extractPages(buffer) {
 
   const scannedCount = pages.filter(page => page.kind === "scanned").length;
   if (scannedCount > 0) {
-    warnings.push(`${scannedCount} page(s) had no extractable text and were marked for manual review.`);
+    warnings.push(`عدد الصفحات التي لا نصّ يُقرأ فيها: ${scannedCount} (صور ممسوحة على الأرجح). راجعها يدويًا.`);
   }
 
   return { pages, warnings };

@@ -37,6 +37,16 @@ it("a file whose analysis then failed says it too", async () => {
   expect(screen.getByText(TOLD, { exact: false })).toBeTruthy();
 });
 
+it("a retry that does not reach the server keeps what was said", async () => {
+  answer = { ...base, status: "partial", lastChunkError: "x", warnings: [TOLD] };
+  await importOne();
+  const retry = await screen.findByRole("button", { name: "إعادة التحليل" });
+  vi.stubGlobal("fetch", vi.fn(async () => { throw new Error("offline"); }));
+  fireEvent.click(retry);
+  await screen.findByText(/offline|تعذر|الاتصال/);
+  expect(screen.getByText(TOLD, { exact: false })).toBeTruthy();
+});
+
 it("a file with nothing to say shows no note", async () => {
   answer = { ...base, status: "done", warnings: [] };
   await importOne();
