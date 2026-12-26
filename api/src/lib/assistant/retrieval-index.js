@@ -15,7 +15,7 @@
 // dist/), together with any byte copy of a module body.
 const fs = require("node:fs");
 const path = require("node:path");
-const { tokenize, looseTerms } = require("./retrieval-text");
+const { tokenize, looseTerms, foldText } = require("./retrieval-text");
 
 /** The indexed terms of a text: its strict terms and their loose companions (retrieval-text.js). */
 const terms = text => { const t = tokenize(text); return t.concat(looseTerms(t)); };
@@ -51,6 +51,33 @@ const LOOSE_WEIGHT = 0.5;
 /** Blocks that are exercises or launchers, never explanation: a book exercise's question is not a source to answer from. */
 const SKIPPED_BLOCKS = new Set(["practice", "practice-table", "exam-item", "library-training"]);
 
+/**
+ * Owner decision (2026-12-26): SOLUTION content is never indexed — the assistant explains and points to the place in the book; the
+ * student opens a solution in the reader. Solutions are recognised by the books' own structure, never by words in the body text:
+ *   • a SOLUTION WINDOW: a guided block whose guidedType is "ds-solution" (the «الحل» window of an assignment page);
+ *   • a block LABELLED as the solution: a heading's text, or another block's title, that begins with one of SOLUTION_LABELS
+ *     («الحل المقترح», «تتبّع الحل: …», «فكرة الحل», «حل سؤال 2 — …»);
+ *   • the rest of a solution section, and the answer an exercise statement shows before its labelled solution (solutionBlocks);
+ *   • a whole page titled as the solution of a numbered question (SOLUTION_PAGE_LABELS).
+ * An «مثال للحل» block (example, mode "practice") is an exercise STATEMENT by its type (src/learning/content/types.ts): it is
+ * indexed — its title, prompt and parts (steps), never a result or an explanation. Explanations, headings, worked examples outside
+ * a solution section and every exercise statement stay.
+ */
+const SOLUTION_WINDOWS = new Set(["ds-solution"]);
+const SOLUTION_LABELS = ["الحل", "حل سؤال", "حل السؤال", "حل المهمه", "تتبع الحل", "فكره الحل"];
+/** A PAGE whose title labels it as the solution of a numbered question («حلّ السؤال 7 ب: الأوتومات») is solution content whole.
+ *  Only the question form: a teaching page titled «الحل: البارامتر» (the remedy, not an answer) is not a solution page. */
+const SOLUTION_PAGE_LABELS = ["حل سؤال", "حل السؤال"];
+const labelWords = text => (typeof text === "string" ? foldText(text).replace(/[^\p{L}\p{N}\s]+/gu, " ").replace(/\s+/g, " ").trim() : "");
+/** True when a heading's text or a block's title begins with a solution label (whole words: «الحلقة» is not «الحل»). */
+function isSolutionLabel(text, labels = SOLUTION_LABELS) {
+  const t = labelWords(text);
+  return labels.some(label => t === label || t.startsWith(label + " "));
+}
+/** True when a block opens a solution section (it is itself solution content). */
+const opensSolution = b => (b.type === "guided" && SOLUTION_WINDOWS.has(b.guidedType)) || isSolutionLabel(b.type === "heading" ? b.text : b.title);
+const isExerciseStatement = b => b.type === "example" && b.mode === "practice";
+
 const clean = s => s.replace(/[ \t\u00A0]+/g, " ").replace(/ *\n */g, "\n").replace(/\n{3,}/g, "\n\n").trim();
 /** The plain text of a span array, a string, or an object with `text` (the books' rich-text shapes). Markdown markers are dropped. */
 function plain(x) {
@@ -71,7 +98,10 @@ function blockText(b) {
     case "list": return lines(b.title, ...(Array.isArray(b.items) ? b.items.map(i => [plain(i?.term), plain(i?.text)].filter(Boolean).join(": ")) : []));
     case "table": return lines(b.caption, Array.isArray(b.headers) ? b.headers.map(plain).join(" | ") : "",
       ...(Array.isArray(b.rows) ? b.rows.map(r => (Array.isArray(r) ? r.map(plain).join(" | ") : plain(r))) : []));
-    case "example": case "guided": return lines(b.title, b.prompt, ...(Array.isArray(b.steps) ? b.steps.map(plain) : []), b.result, b.explanation);
+    // An «مثال للحل» (mode "practice") is a statement: its parts, never a result or an explanation.
+    case "example": if (b.mode === "practice") return lines(b.title, b.prompt, ...(Array.isArray(b.steps) ? b.steps.map(plain) : []));
+      return lines(b.title, b.prompt, ...(Array.isArray(b.steps) ? b.steps.map(plain) : []), b.result, b.explanation);
+    case "guided": return lines(b.title, b.prompt, ...(Array.isArray(b.steps) ? b.steps.map(plain) : []), b.result, b.explanation);
     case "code": return typeof b.code === "string" ? b.code.replace(/[ \t]+$/gm, "").trim() : "";
     case "unit-opener": return lines([b.unitLabel, b.title].filter(Boolean).join(": "), b.subtitle, b.goal);
     case "visual": return lines(b.title, b.alt, b.caption);
@@ -97,14 +127,47 @@ function splitLong(text, max) {
 }
 
 /**
+ * The solution blocks of a page (owner decision 2026-12-26, see SOLUTION_LABELS): a Map block index → reason. A solution window or
+ * a solution-labelled block opens a solution section that runs to the next heading that is not itself a solution label. An
+ * exercise statement («مثال للحل») followed, before the next heading, by a solution-LABELLED block: the blocks between the two are
+ * the exercise's published answer (a solved-question page shows the answer code before its labelled trace or checklist) and are
+ * solution blocks too. Not before a solution WINDOW: a window holds its whole solution, and what precedes it on an assignment page
+ * is the statement (its given code). With no solution after it, nothing after a statement is excluded (a teaching page goes on).
+ */
+function solutionBlocks(blocks) {
+  const out = new Map();
+  let inSolution = false, statementAt = -1;
+  blocks.forEach((b, i) => {
+    if (!b || typeof b !== "object") return;
+    if (opensSolution(b)) {
+      const window = b.type === "guided" && SOLUTION_WINDOWS.has(b.guidedType);
+      out.set(i, window ? "solutionWindow" : "solutionLabel");
+      // A window holds its whole solution (what precedes it on an assignment page is the statement); a label may follow its answer.
+      if (!window && statementAt >= 0) for (let j = statementAt + 1; j < i; j++) if (!out.has(j)) out.set(j, "answerBeforeLabel");
+      inSolution = true; statementAt = -1;
+      return;
+    }
+    if (b.type === "heading") { inSolution = false; statementAt = -1; return; }
+    if (inSolution) { out.set(i, "inSolutionSection"); return; }
+    if (isExerciseStatement(b)) statementAt = i;
+  });
+  return out;
+}
+
+/**
  * The passages of one page: its blocks in reading order, grouped into passages of about TARGET characters (never more than MAX). A
  * passage's id is "<courseId>/<pageId>/<first block id>" (a cut block's later pieces add "~2", "~3"…), stable while the book is.
+ * Solution blocks (solutionBlocks, or the whole page when its title labels it a solution page) are never indexed; `tally`, when
+ * given, counts them by reason.
  */
-function pagePassages(page) {
+function pagePassages(page, tally) {
   const out = [];
   let buf = [], first = null;
   const flush = () => { if (buf.length) out.push({ blockId: first, text: buf.join("\n") }); buf = []; first = null; };
-  for (const b of Array.isArray(page.blocks) ? page.blocks : []) {
+  const blocks = Array.isArray(page.blocks) ? page.blocks : [];
+  const solution = isSolutionLabel(page.title, SOLUTION_PAGE_LABELS) ? new Map(blocks.map((_, i) => [i, "solutionPage"])) : solutionBlocks(blocks);
+  for (const [i, b] of blocks.entries()) {
+    if (solution.has(i)) { if (tally && blockText(b)) tally[solution.get(i)] = (tally[solution.get(i)] || 0) + 1; continue; }
     const text = blockText(b);
     if (!text || typeof b.id !== "string") continue;
     if (text.length > MAX_PASSAGE_CHARS) {
@@ -197,18 +260,25 @@ function buildIndex(moduleBodies) {
 }
 
 const CACHE = new Map();
+let KNOWN_COURSES = null;
 /**
  * The index of ONE deployed course, built from its module bodies at the first question that scopes it and kept for the life of the
- * process (null for a course the data lacks). A cold process therefore reads only the courses its questions reach.
+ * process (null for a course the data lacks). A cold process therefore reads only the courses its questions reach. The cache is
+ * BOUNDED by the deployed courses: an id that is not one of them (listed once, at the first question) is answered null without a
+ * file-system probe and is never stored, so unknown ids cannot grow it.
  */
 function courseIndex(courseId) {
   if (!isId(courseId)) return null;
+  if (!KNOWN_COURSES) KNOWN_COURSES = new Set(courseIds());
+  if (!KNOWN_COURSES.has(courseId)) return null;
   if (!CACHE.has(courseId)) {
     const bodies = readCourseModules(DATA_DIR, courseId);
     CACHE.set(courseId, bodies.length ? buildIndex(bodies) : null);
   }
   return CACHE.get(courseId);
 }
+/** How many course indexes this process holds (for the cache-bound test). */
+const cachedCourseCount = () => CACHE.size;
 
 /**
  * The scope as a Set of "courseId/moduleId", or null when it is malformed (then nothing is searched: fail closed). The caller passes
@@ -291,6 +361,7 @@ function indexStats(index) {
 }
 
 module.exports = {
-  INDEX_FORMAT, DATA_DIR, TARGET_PASSAGE_CHARS, MAX_PASSAGE_CHARS, DEFAULT_K, MAX_K, MAX_QUERY_CHARS, MAX_QUERY_TERMS,
-  blockText, pagePassages, readModules, readCourseModules, courseIds, buildIndex, courseIndex, searchPassages, scopeKeys, indexStats,
+  INDEX_FORMAT, DATA_DIR, TARGET_PASSAGE_CHARS, SOLUTION_LABELS, SOLUTION_PAGE_LABELS, isSolutionLabel, MAX_PASSAGE_CHARS, DEFAULT_K, MAX_K, MAX_QUERY_CHARS, MAX_QUERY_TERMS,
+  blockText, pagePassages, solutionBlocks, readModules, readCourseModules, courseIds, buildIndex, courseIndex, cachedCourseCount, searchPassages, scopeKeys,
+  indexStats,
 };

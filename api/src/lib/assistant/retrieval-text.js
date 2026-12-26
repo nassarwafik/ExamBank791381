@@ -10,11 +10,14 @@
 //      «f0/1», «Console.WriteLine» survive); a token is cut where Arabic meets Latin or digits («بـVLAN» → «ب» «vlan»); a compound token
 //      («console.writeline», «/24», «192.168.1.1») also yields its distinct parts once, so «WriteLine» or «24» alone still find it;
 //   4. stop words (Arabic and English function words; Cisco / SQL keywords such as «no», «show», «and», «or», «in» are NOT stop words);
-//   5. Arabic light stemming: the light stemmer of Larkey et al. (the «Light10» rules) — ONE prefix of «ال وال بال كال فال لل و» (a one-letter
-//      prefix only on a word of 4+ letters; at least 2 letters stay), then the suffixes «ها ان ات ون ين يه ه ي» in that order (each only if
-//      2+ letters stay), with two additions: the alef of an accusative tanween («عددًا») and an attached two-letter pronoun («هما هم هن
-//      كما كم») are removed before those suffixes. This is how «الشبكة», «شبكات», «للشبكة» and «والشبكه» meet. A Latin word of 4+ letters loses a plural «s»
-//      (not «ss»): «routers» → «router». Digits, code and command tokens are kept as they are.
+//   5. Arabic light stemming: the light stemmer of Larkey et al. (the «Light10» rules) — ONE prefix of «ال وال بال كال فال لل» (at least 2
+//      letters stay), then the suffixes «ها ان ات ون ين يه ه ي» in that order (each only if 2+ letters stay; «ان ين ون يه» only if 3+
+//      stay, so «مكان» and «بيان» keep theirs), with two additions: the alef of an accusative tanween («عددًا») and an attached two-letter
+//      pronoun («هما هم هن كما كم») are removed before those suffixes. The conjunction «و» (RF1): a leading «و» is as often the word's
+//      own letter («وحدة», «وسيط», «واجهة») as «and» («وشبكة»), so the main term keeps it, and a word of 5+ letters also gives the stem
+//      without it — «واجهة» meets «الواجهة», «وشبكة» meets «شبكة», and «وحدة» no longer meets «حد». This is how «الشبكة», «شبكات»,
+//      «للشبكة» and «والشبكه» meet. A Latin word of 4+ letters loses a plural «s» (not «ss»): «routers» → «router». Digits, code and
+//      command tokens are kept as they are.
 const { normalizeSearchText } = require("../shared-finalization/learning/content/searchNormalize");
 
 const DIGITS = /[\u0660-\u0669\u06F0-\u06F9\u066B\u066C]/g;
@@ -42,37 +45,51 @@ const STOP_WORDS = new Set([
   "كم", "هذا", "هذه", "ذلك", "تلك", "هذان", "هاتان", "هولاء", "التي", "الذي", "الذين", "اللذان", "ان", "او", "ثم", "لا", "لم", "لن", "قد",
   "كل", "بين", "مع", "عند", "حتي", "اذا", "كان", "كانت", "يكون", "تكون", "و", "ب", "ل", "ك", "ف", "ال", "اي", "ايه", "به", "بها",
   "له", "لها", "فيه", "فيها", "منه", "منها", "عليه", "عليها", "الا", "اما", "لكن", "بل", "يا", "مثلا", "ايضا",
+  // an article written apart from its word with a tatweel («والـ VLAN», «بالـ IP»): the tatweel is stripped, the prefix stays alone.
+  "وال", "بال", "كال", "فال", "لل",
   // English function words only (never a Cisco / SQL / C# keyword).
   "the", "a", "an", "of", "is", "are", "what", "how", "which", "why", "does",
 ]);
 
 const PREFIXES = ["ال", "وال", "بال", "كال", "فال", "لل", "و"];
+/** The conjunction «و» is removed only from a word of this many letters or more («وشبكة» → «شبك»; «وحدة», «وقت» keep it). */
+const WAW_MIN_LENGTH = 5;
 /** Attached pronouns of two letters, removed first when 3+ letters stay («مجموعهما» → «مجموع», «منازلهم» → «منازل»). */
 const PRONOUNS = ["هما", "كما", "هم", "هن", "كم"];
 const SUFFIXES = ["ها", "ان", "ات", "ون", "ين", "يه", "ه", "ي"];
+/** Suffixes removed only when 3+ letters stay: «مكان», «بيان», «زمن» keep their «ان» / «ين» («مكان» would become «مك»). «ات» and «ها»
+ *  keep the 2-letter rule, so «لغات» still meets «لغة». */
+const LONG_STEM_SUFFIXES = new Set(["ان", "ين", "ون", "يه"]);
 
-/** Step 5 — the Arabic light stem of one folded Arabic token. */
-function stemArabic(word) {
+/**
+ * Step 5 — the Arabic light stem of one folded Arabic token. The one-letter prefix «و» is removed only when `stripWaw` is set: a
+ * leading «و» is as often the word's own first letter («وحدة», «وسيط», «واجهة») as the conjunction «and» («وشبكة»), so termsOf
+ * keeps it in the main term and adds the stripped stem only for a word long enough to be «و» + a word of 4+ letters.
+ */
+function stemArabic(word, stripWaw = false) {
   let w = word;
   for (const p of PREFIXES) {
-    if (p.length === 1 && w.length < 4) continue;
+    if (p === "و" && !stripWaw) continue;
+    if (p.length === 1 && w.length < WAW_MIN_LENGTH) continue;
     if (w.length > p.length + 1 && w.startsWith(p)) { w = w.slice(p.length); break; }
   }
   // the alef of an accusative tanween («عددًا» → «عددا» once folded) on a word of 4+ letters: «عددا» meets «عدد».
   if (w.length >= 4 && w.endsWith("ا")) w = w.slice(0, -1);
   for (const s of PRONOUNS) if (w.length >= s.length + 3 && w.endsWith(s)) { w = w.slice(0, w.length - s.length); break; }
-  for (const s of SUFFIXES) if (w.length >= s.length + 2 && w.endsWith(s)) w = w.slice(0, w.length - s.length);
+  for (const s of SUFFIXES) if (w.length >= s.length + (LONG_STEM_SUFFIXES.has(s) ? 3 : 2) && w.endsWith(s)) w = w.slice(0, w.length - s.length);
   return w;
 }
 const stemLatin = word => (/^[a-z]{4,}s$/.test(word) && !word.endsWith("ss") ? word.slice(0, -1) : word);
 
-function termOf(piece) {
-  if (!piece || STOP_WORDS.has(piece)) return null;
+/** The terms of one token: none (a stop word), one, or for a word that may begin with the conjunction «و» its two readings. */
+function termsOf(piece) {
+  if (!piece || STOP_WORDS.has(piece)) return [];
   if (ARABIC.test(piece)) {
-    const stem = stemArabic(piece);
-    return stem && !STOP_WORDS.has(stem) ? stem : null;
+    const out = [];
+    for (const stem of [stemArabic(piece), stemArabic(piece, true)]) if (stem && !STOP_WORDS.has(stem) && !out.includes(stem)) out.push(stem);
+    return out;
   }
-  return HAS_WORD.test(piece) ? stemLatin(piece) : null;
+  return HAS_WORD.test(piece) ? [stemLatin(piece)] : [];
 }
 
 /** The search terms of a text, in order (a term may repeat). The same function reads the books and the questions. */
@@ -85,13 +102,12 @@ function tokenize(text) {
       // trailing sentence dots / dashes and leading dots belong to the sentence, not the token («IPv4.» → «ipv4»); a leading «/» stays («/24»).
       const token = run.replace(/[.\-_/]+$/, "").replace(/^[.\-_]+/, "");
       if (!token) continue;
-      const whole = termOf(token);
-      if (whole) out.push(whole);
+      const whole = termsOf(token);
+      out.push(...whole);
       if (COMPOUND_SPLIT.test(token)) {
-        const seen = new Set([whole]);
+        const seen = new Set(whole);
         for (const part of token.split(COMPOUND_SPLIT)) {
-          const t = part && part !== token ? termOf(part) : null;
-          if (t && !seen.has(t)) { seen.add(t); out.push(t); }
+          for (const t of part && part !== token ? termsOf(part) : []) if (!seen.has(t)) { seen.add(t); out.push(t); }
         }
       }
     }

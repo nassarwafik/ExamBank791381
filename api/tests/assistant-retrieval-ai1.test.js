@@ -5,6 +5,7 @@ import path from "node:path";
 import {
   INDEX_FORMAT, DATA_DIR, MAX_PASSAGE_CHARS, DEFAULT_K, MAX_K, MAX_QUERY_CHARS,
   blockText, pagePassages, buildIndex, courseIndex, courseIds, readCourseModules, searchPassages, scopeKeys, indexStats,
+  SOLUTION_LABELS, isSolutionLabel, solutionBlocks, cachedCourseCount,
 } from "../src/lib/assistant/retrieval-index.js";
 import { foldText, tokenize, looseTerms } from "../src/lib/assistant/retrieval-text.js";
 import { normalizeSearchText as sharedFold } from "../src/lib/shared-finalization/learning/content/searchNormalize.js";
@@ -276,6 +277,15 @@ describe("AI1 isolation — API-only, no provider, no route, no client path", ()
       mk("clean/index.html", "<!doctype html>");
       mk("dump/assets/index-abc.js", 'const i={format:"' + INDEX_FORMAT + '",passages:[]};');
       mk("copy/data/m.json", fs.readFileSync(body));
+      // RF1 (review MEDIUM-1): the marker in ANY public file, a body copy under ANY name, and a copy of ANY body (the last module of
+      // the last course, not only the first ones the walk meets).
+      const lastCourse = courseIds().at(-1);
+      const lastBody = path.join(DATA_DIR, lastCourse, readCourseModules(DATA_DIR, lastCourse).at(-1).moduleId + ".json");
+      mk("dumpjson/data/index.json", JSON.stringify({ format: INDEX_FORMAT, passages: [] }));
+      mk("dumphtml/page.html", "<!doctype html><script>window.i='" + INDEX_FORMAT + "'</script>");
+      mk("renamed/m.txt", fs.readFileSync(body));
+      mk("noext/LICENSE", fs.readFileSync(body));
+      mk("lastbody/data/m.json", fs.readFileSync(lastBody));
       const learningContentDir = DATA_DIR;
       expect(checkAssistantIndexNotPublic({ learningContentDir, publicDirs: [path.join(tmp, "clean")] })).toEqual([]);
       const dump = checkAssistantIndexNotPublic({ learningContentDir, publicDirs: [path.join(tmp, "dump")] });
@@ -284,6 +294,19 @@ describe("AI1 isolation — API-only, no provider, no route, no client path", ()
       const copy = checkAssistantIndexNotPublic({ learningContentDir, publicDirs: [path.join(tmp, "copy")] });
       expect(copy).toHaveLength(1);
       expect(copy[0]).toMatch(/is the learning module body 791283[\\/]791283-m01\.json/);
+      for (const dir of ["dumpjson", "dumphtml"]) {
+        const found = checkAssistantIndexNotPublic({ learningContentDir, publicDirs: [path.join(tmp, dir)] });
+        expect(found, dir).toHaveLength(1);
+        expect(found[0], dir).toMatch(/carries the assistant retrieval index marker/);
+      }
+      for (const dir of ["renamed", "noext"]) {
+        const found = checkAssistantIndexNotPublic({ learningContentDir, publicDirs: [path.join(tmp, dir)] });
+        expect(found, dir).toHaveLength(1);
+        expect(found[0], dir).toMatch(/is the learning module body 791283[\\/]791283-m01\.json/);
+      }
+      const last = checkAssistantIndexNotPublic({ learningContentDir, publicDirs: [path.join(tmp, "lastbody")] });
+      expect(last).toHaveLength(1);
+      expect(last[0]).toContain("is the learning module body " + path.join(lastCourse, path.basename(lastBody)));
       expect(checkAssistantIndexNotPublic({ learningContentDir: path.join(tmp, "clean"), publicDirs: [] })[0]).toMatch(/no learning module bodies/);
       expect(checkAssistantIndexNotPublic({ learningContentDir, publicDirs: [path.join(ROOT, "public")] })).toEqual([]);
       // `npm run build` runs the script's main block: it must apply this check to the same public and built folders.
@@ -293,5 +316,184 @@ describe("AI1 isolation — API-only, no provider, no route, no client path", ()
       expect(main).toContain('.concat(checkAssistantIndexNotPublic({ learningContentDir: path.join(root, "api", "src", "data", "learning-content"), publicDirs }));');
       expect(JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8")).scripts.build).toContain("npm run check:protected-assets");
     } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+  });
+});
+
+// RF1 — OWNER DECISION (2026-12-26): solution content is excluded from the assistant's index. «مثال للحل» answers, «الحل» windows and
+// the published solutions of assignment / exam questions are not searched; explanations, worked examples that are not solutions and
+// exercise statements are. The student still opens the solution in the reader; the assistant explains and points to the place.
+describe("AI1 RF1 — solution content is never indexed (owner decision 2026-12-26)", () => {
+  const code = (id, c) => ({ id, type: "code", code: c });
+  const heading = (id, t) => ({ id, type: "heading", text: t });
+  const callout = (id, title, t) => ({ id, type: "callout", title, spans: [{ text: t }] });
+  const statement = { id: "s1", type: "example", mode: "practice", title: "مثال للحل", prompt: "اكتب برنامجًا يطبع مجموع عددين",
+    steps: ["أ. استقبل عددين"], result: "SECRETRESULT", explanation: "SECRETEXPLANATION" };
+  const SOLVED = page("X-m1-p1", "حلقات وجمل", [
+    heading("h0", "الحلقة في سي شارب"), text("t0", "الحلقة تكرر الجمل."),
+    statement, code("c1", "Console.WriteLine(SECRETANSWERCODE);"), callout("k1", "تتبّع الحل", "SECRETTRACE"),
+    heading("h1", "خلاصة"), text("t1", "خلاصة الدرس تبقى في الفهرس."),
+    heading("h2", "الحل المقترح: برنامج كامل"), code("c2", "SECRETPROGRAM();"), callout("k2", "فكرة الحل", "SECRETIDEA"),
+    heading("h3", "تمرين للبيت"), text("t3", "تمرين البيت يبقى في الفهرس."),
+    { id: "e3", type: "example", mode: "solved", title: "مثال محلول: الجمع", prompt: "مثال محلول يبقى", result: "نتيجة المثال المحلول تبقى" },
+    { id: "e2", type: "example", mode: "solved", title: "الحل", prompt: "SECRETSOLVED" }, text("t7", "SECRETAFTERLABEL"),
+  ]);
+  const ASSIGNMENT = page("X-m1-p2", "وظيفة: مجموع المنازل", [
+    statement, code("g1", "int GIVENCODE = 0;"),
+    { id: "w1", type: "guided", guidedType: "ds-solution", title: "عرض الحل", steps: ["SECRETWINDOW"], result: "SECRETWINDOWRESULT" },
+    text("t4", "SECRETAFTERWINDOW"),
+  ]);
+  const SOLUTION_PAGE = page("X-m1-p3", "حلّ السؤال 9: آلة الحل", [text("t5", "SECRETSOLUTIONPAGE")]);
+  const TEACHING_PAGE = page("X-m1-p4", "الحل: البارامتر", [text("t6", "البارامتر يحل مشكلة التكرار ويبقى في الفهرس.")]);
+  const WALKTHROUGH = page("X-m1-p5", "نحلّ معًا", [{ id: "r1", type: "guided", guidedType: "reveal", title: "نحلّ معًا: الجمع", steps: ["خطوة الشرح تبقى"] }]);
+  const X = buildIndex([mod("X", "X-m1", [SOLVED, ASSIGNMENT, SOLUTION_PAGE, TEACHING_PAGE, WALKTHROUGH])]);
+  const all = X.passages.map(p => p.text).join("\n");
+
+  it("a synthetic book: every kind of solution block is left out, the statement and the teaching stay", () => {
+    for (const secret of ["SECRETRESULT", "SECRETEXPLANATION", "SECRETANSWERCODE", "SECRETTRACE", "SECRETPROGRAM", "SECRETIDEA", "SECRETSOLVED",
+      "SECRETWINDOW", "SECRETWINDOWRESULT", "SECRETAFTERWINDOW", "SECRETSOLUTIONPAGE", "SECRETAFTERLABEL"]) expect(all, secret).not.toContain(secret);
+    for (const kept of ["الحلقة تكرر الجمل", "اكتب برنامجًا يطبع مجموع عددين", "أ. استقبل عددين", "خلاصة الدرس تبقى", "تمرين البيت يبقى",
+      "مثال محلول يبقى", "نتيجة المثال المحلول تبقى", "GIVENCODE", "البارامتر يحل مشكلة التكرار", "خطوة الشرح تبقى"]) expect(all, kept).toContain(kept);
+    expect(X.passages.some(p => p.pageId === "X-m1-p3")).toBe(false);
+    expect(X.passages.some(p => p.pageId === "X-m1-p4")).toBe(true);
+  });
+
+  it("solutionBlocks names the reason of each excluded block; pagePassages counts them", () => {
+    const sorted = m => [...m].sort((x, y) => x[0] - y[0]);
+    expect(sorted(solutionBlocks(SOLVED.blocks))).toEqual([
+      [3, "answerBeforeLabel"], [4, "solutionLabel"], [7, "solutionLabel"], [8, "inSolutionSection"], [9, "solutionLabel"],
+      [13, "solutionLabel"], [14, "inSolutionSection"],
+    ]);
+    expect([...solutionBlocks(ASSIGNMENT.blocks)]).toEqual([[2, "solutionWindow"], [3, "inSolutionSection"]]);
+    const tally = {};
+    pagePassages(SOLUTION_PAGE, tally);
+    pagePassages(SOLVED, tally);
+    expect(tally).toEqual({ solutionPage: 1, answerBeforeLabel: 1, solutionLabel: 4, inSolutionSection: 2 });
+    // a statement with no solution after it excludes nothing: the teaching page goes on.
+    expect(solutionBlocks([statement, code("c", "x"), text("t", "y")]).size).toBe(0);
+  });
+
+  it("labels are whole words at the start of a heading or a title («الحلقة» and «حلول مقترحة للتمرين» are not labels)", () => {
+    for (const label of ["الحل", "الحلّ:", "  الحل المقترح: برنامج كامل", "فكرة الحل", "تتبّع الحل", "حل السؤال 3", "حلّ سؤال 2", "حل المهمة"]) expect(isSolutionLabel(label), label).toBe(true);
+    for (const other of ["الحلقة", "الحلقات المتداخلة", "مثال للحل", "نحل معًا", "ما الحل؟ نفكر معًا", "", null, 7]) expect(isSolutionLabel(other), String(other)).toBe(false);
+    expect(SOLUTION_LABELS).toEqual(["الحل", "حل سؤال", "حل السؤال", "حل المهمه", "تتبع الحل", "فكره الحل"]);
+    expect(blockText(statement)).not.toContain("SECRET");
+    expect(blockText({ ...statement, mode: "solved" })).toContain("SECRETRESULT");
+  });
+
+  it("PIN on the deployed books: no indexed passage holds the text of a solution block (and every kind of exclusion occurs)", () => {
+    const tally = {};
+    let pages = 0, checked = 0;
+    for (const c of courseIds()) {
+      for (const { module } of readCourseModules(DATA_DIR, c)) {
+        for (const lesson of module.lessons) for (const pg of lesson.pages || []) {
+          pages += 1;
+          const blocks = Array.isArray(pg.blocks) ? pg.blocks : [];
+          const indexed = pagePassages(pg, tally).map(p => p.text).join("\n");
+          const wholePage = isSolutionLabel(pg.title, ["حل سؤال", "حل السؤال"]);
+          const solution = wholePage ? new Map(blocks.map((_, i) => [i, "solutionPage"])) : solutionBlocks(blocks);
+          const keptText = blocks.filter((_, i) => !solution.has(i)).map(blockText).join("\n");
+          blocks.forEach((b, i) => {
+            // Checked independently of solutionBlocks too: a «الحل» window, or a heading / title that opens with a solution label.
+            const structural = (b?.type === "guided" && b.guidedType === "ds-solution") || isSolutionLabel(b?.type === "heading" ? b.text : b?.title);
+            if (structural) expect(solution.has(i), c + " " + pg.id + " block " + i).toBe(true);
+            if (!solution.has(i)) return;
+            const t = blockText(b);
+            // a solution text that is not ALSO written in a kept block of the page (a given line repeated in the answer) must be absent.
+            if (t.length >= 40 && !keptText.includes(t)) { checked += 1; expect(indexed.includes(t), c + " " + pg.id + " block " + i).toBe(false); }
+          });
+        }
+      }
+    }
+    console.log(`[AI1 RF1 solutions] ${pages} pages · excluded blocks by reason ${JSON.stringify(tally)} · ${checked} solution texts checked absent`);
+    for (const reason of ["solutionWindow", "solutionLabel", "inSolutionSection", "answerBeforeLabel", "solutionPage"]) expect(tally[reason] || 0, reason).toBeGreaterThan(0);
+    expect(checked).toBeGreaterThan(300);
+  });
+});
+
+describe("AI1 RF1 — stemmer collisions, tie-breaking and bounds", () => {
+  const terms = t => tokenize(t);
+  it("a leading «و» is kept in the main term: «وحدة» no longer meets «حد», «وقت» stays whole; «واجهة» meets «الواجهة»", () => {
+    expect(terms("وحدة")).toEqual(["وحد"]);
+    expect(terms("الوحدة")).toEqual(["وحد"]);
+    expect(terms("حد")).toEqual(["حد"]);
+    expect(terms("وقت")).toEqual(["وقت"]);
+    expect(terms("وعدد")).toEqual(["وعدد"]);
+    expect(terms("وسيط")).toEqual(terms("الوسيط"));
+    expect(terms("واجهة")).toContain(terms("الواجهة")[0]);
+    expect(terms("والشبكة")).toEqual(["شبك"]);
+    expect(terms("وشبكة")).toContain("شبك");
+    const W = buildIndex([mod("W", "W-m1", [page("W-m1-p1", "المنافذ", [text("b1", "الواجهة الفرعية تنقل الحزم.")]), page("W-m1-p2", "حدود", [text("b1", "حد أعلى للقيمة.")])])]);
+    const sw = { courseIndex: c => (c === "W" ? W : null) };
+    const scope = [{ courseId: "W", moduleIds: ["W-m1"] }];
+    expect(searchPassages("واجهة", scope, { k: 3, ...sw }).map(r => r.pageId)).toEqual(["W-m1-p1"]);
+    expect(searchPassages("وحدة", scope, { k: 3, ...sw })).toEqual([]);
+  });
+
+  it("«ان ين ون يه» need three letters left: «مكان» and «بيان» keep theirs; «لغات» still meets «لغة»", () => {
+    expect(terms("مكان")).toEqual(["مكان"]);
+    expect(terms("بيان")).toEqual(["بيان"]);
+    expect(terms("المكان")).toEqual(["مكان"]);
+    expect(terms("لغات")).toEqual(terms("لغة"));
+    expect(terms("مبرمجين")).toEqual(terms("مبرمج"));
+  });
+
+  it("an article written apart with a tatweel («والـ VLAN», «بالـ IP») is a stop word; «the» is one too", () => {
+    expect(terms("والـ VLAN")).toEqual(["vlan"]);
+    expect(terms("بالـ IP")).toEqual(["ip"]);
+    expect(terms("the router")).toEqual(["router"]);
+  });
+
+  it("a Latin plural «s» goes only from a word of 4+ letters: bus, ips, bits stay; routers → router; class stays", () => {
+    expect(terms("bus ips bits routers class")).toEqual(["bus", "ips", "bits", "router", "class"]);
+  });
+
+  it("foldText drops the Markdown markers * and ` (evidence and passages compare as text)", () => {
+    expect(foldText("**OSPF** و `show ip route`")).not.toMatch(/[*`]/);
+    expect(foldText("a`b*c")).toBe(foldText("a b c"));
+  });
+
+  it("an id with a dot is refused (no path step out of the data folder)", () => {
+    expect(scopeKeys([{ courseId: "a.b", moduleIds: ["m"] }])).toBeNull();
+    expect(scopeKeys([{ courseId: "a", moduleIds: ["m.x"] }])).toBeNull();
+    expect(scopeKeys([{ courseId: "..", moduleIds: ["m"] }])).toBeNull();
+    expect(courseIndex("..")).toBeNull();
+  });
+
+  it("ties: equal scores are ordered by course id, then by reading order", () => {
+    const same = (c, pid) => page(pid, "التوجيه", [text("b1", "الراوتر يوجّه الحزم.")]);
+    const T = {
+      D: buildIndex([mod("D", "D-m1", [same("D", "D-m1-p1")])]),
+      C: buildIndex([mod("C", "C-m1", [same("C", "C-m1-p1"), same("C", "C-m1-p2"), same("C", "C-m1-p3")])]),
+    };
+    const st = { courseIndex: c => T[c] || null };
+    const res = searchPassages("الراوتر", [{ courseId: "D", moduleIds: ["D-m1"] }, { courseId: "C", moduleIds: ["C-m1"] }], { k: 4, ...st });
+    expect(new Set(res.map(r => r.score)).size).toBe(1);
+    expect(res.map(r => r.pageId)).toEqual(["C-m1-p1", "C-m1-p2", "C-m1-p3", "D-m1-p1"]);
+  });
+
+  it("a block with no break is hard-cut into pieces of exactly MAX_PASSAGE_CHARS (never MAX + 1)", () => {
+    const long = "x".repeat(2 * MAX_PASSAGE_CHARS + 500);
+    expect(pagePassages(page("p", "t", [text("b1", long)])).map(p => p.text.length)).toEqual([MAX_PASSAGE_CHARS, MAX_PASSAGE_CHARS, 500]);
+  });
+
+  it("only the first 32 distinct terms of a question are searched", () => {
+    const Q = buildIndex([mod("Q", "Q-m1", [page("Q-m1-p1", "عنوان", [text("b1", "zzlast")])])]);
+    const sq = { courseIndex: c => (c === "Q" ? Q : null) };
+    const scope = [{ courseId: "Q", moduleIds: ["Q-m1"] }];
+    const filler = Array.from({ length: 32 }, (_, i) => "filler" + i).join(" ");
+    expect(searchPassages("zzlast", scope, sq)).toHaveLength(1);
+    expect(searchPassages(filler + " zzlast", scope, sq)).toEqual([]);
+    expect(searchPassages(Array.from({ length: 31 }, (_, i) => "filler" + i).join(" ") + " zzlast", scope, sq)).toHaveLength(1);
+  });
+
+  it("the in-memory cache holds only courses the data has: unknown ids never grow it", () => {
+    courseIndex(courseIds()[0]);
+    const before = cachedCourseCount();
+    for (let i = 0; i < 200; i += 1) {
+      expect(courseIndex("unknown-course-" + i)).toBeNull();
+      expect(searchPassages("الراوتر", [{ courseId: "nope-" + i, moduleIds: ["m"] }])).toEqual([]);
+    }
+    expect(cachedCourseCount()).toBe(before);
+    expect(cachedCourseCount()).toBeLessThanOrEqual(courseIds().length);
   });
 });
