@@ -1,4 +1,8 @@
 import type { SearchEntry } from "./search";
+// The normalization lives in a leaf module (shared with the API's assistant retrieval index, AI1); re-exported here unchanged.
+import { normalizeSearchText } from "./searchNormalize";
+
+export { normalizeSearchText };
 
 /** A result contains public manifest metadata only, never page bodies or answer keys. */
 export interface SearchResult {
@@ -20,22 +24,6 @@ export interface SearchScope {
 
 export interface SearchProvider {
   query(text: string, scope: SearchScope): SearchResult[];
-}
-
-/** Normalize Arabic spelling for search, without modifying original titles. */
-export function normalizeSearchText(text: string): string {
-  return text.normalize("NFKC")
-    // Invisible format characters (ZWNJ / ZWJ, bidi marks, Arabic letter mark) and sentence punctuation attached to a word.
-    // Technical characters (. / - + _ #) are kept: index and query share this normalization, so "IPv4" or "/24" still match.
-    .replace(/\p{Cf}/gu, "")
-    .replace(/[\u061F\u060C\u061B?!,;:"'\u00AB\u00BB()[\]{}\u2026]/g, " ")
-    .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, "")
-    .replace(/\u0640/g, "")
-    .replace(/[أإآٱ]/g, "ا")
-    .replace(/ى/g, "ي")
-    .replace(/ة/g, "ه")
-    .toLowerCase()
-    .replace(/\s+/g, " ").trim();
 }
 
 /** Lightweight, deterministic title/keyword index; never imports content bodies. */

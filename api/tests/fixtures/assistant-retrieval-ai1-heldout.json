@@ -1,0 +1,1185 @@
+{
+ "schemaVersion": 1,
+ "about": "AI1 HELD-OUT reference questions: written after the retrieval method was frozen (docs/enterprise-assistant-retrieval-ai1.md §6), from pages picked by a second fixed stride (a page already in the development set, or with no explanatory text, is replaced by the next page). Evaluated once; never used to choose a parameter. 'judgedEvidence': accepted after the same pooled judgement of a miss's top-3 as the development set. RF1 (2026-12-26): batch 2 (ho2-01 … ho2-33) was written after the RF1 method was frozen (solution exclusion, the «و» and suffix rules), from a third stride (3/8, 5/8, 7/8 of each course's pages; a page already used by the development set, batch 1 or the independent review's questions, or with under 200 indexed characters, is replaced by the next page), before any ranking was looked at, and evaluated once. 'qtype' as in the development set. RF3 (2026-12-26): batch 3 (ho3-01 … ho3-33) was written after the RF3 method was frozen (solved tasks and answer reveals excluded by the owner's decision; the statement field boost chosen on the development questions only), from a fourth stride (1/6, 1/2, 5/6 of each course's pages in reading order; a page already used by the development set, batches 1–2 or the independent review's questions, or with under 200 indexed characters, is replaced by the next page), from the pages' indexed text only, each question typed before any ranking was looked at, and evaluated once together with the earlier sets.",
+ "items": [
+  {
+   "id": "ho-01",
+   "courseId": "791283",
+   "kind": "heldout",
+   "lang": "ar",
+   "pageId": "791283-m01-l03-p03",
+   "q": "لماذا يسمّى المعالج العقل المدبّر للحاسوب؟",
+   "evidence": [
+    "العقل المدبّر للحاسوب، لأنها مسؤولة عن معالجة البيانات"
+   ],
+   "batch": 1,
+   "qtype": "answer"
+  },
+  {
+   "id": "ho-02",
+   "courseId": "791283",
+   "kind": "heldout",
+   "lang": "ar",
+   "pageId": "791283-m03-l01-p02",
+   "q": "أين نضع الكابلات في المختبر حتى لا نتعثّر بها؟",
+   "evidence": [
+    "نضعها داخل قنوات أو نثبّتها بمشابك"
+   ],
+   "batch": 1,
+   "qtype": "answer"
+  },
+  {
+   "id": "ho-03",
+   "courseId": "791381",
+   "kind": "heldout",
+   "lang": "mixed",
+   "pageId": "791381-m02-l01-p09",
+   "q": "كيف أحوّل عددًا من Hex إلى الثنائي؟",
+   "evidence": [
+    "كل رمز Hex يتحوّل إلى 4 بتات"
+   ],
+   "batch": 1,
+   "qtype": "answer"
+  },
+  {
+   "id": "ho-04",
+   "courseId": "791381",
+   "kind": "heldout",
+   "lang": "ar",
+   "pageId": "791381-m08-l03-p02",
+   "q": "كيف أختار عنوانًا مناسبًا لجهاز ثانٍ في نفس الشبكة؟",
+   "evidence": [
+    "غيّر فقط جزء الجهاز حسب القناع"
+   ],
+   "batch": 1,
+   "qtype": "answer"
+  },
+  {
+   "id": "ho-05",
+   "courseId": "791381",
+   "kind": "heldout",
+   "lang": "mixed",
+   "pageId": "791381-m17-l02-p02",
+   "q": "ما فائدة VPN عند استعمال شبكة Wi-Fi عامة؟",
+   "evidence": [
+    "يشفّر البيانات أثناء انتقالها"
+   ],
+   "batch": 1,
+   "qtype": "answer"
+  },
+  {
+   "id": "ho-06",
+   "courseId": "791381",
+   "kind": "heldout",
+   "lang": "mixed",
+   "pageId": "791381-m28-l01-p01",
+   "q": "كم bit طول عنوان MAC؟",
+   "evidence": [
+    "عنوان فيزيائي ثابت 48 bit"
+   ],
+   "batch": 1,
+   "qtype": "answer"
+  },
+  {
+   "id": "ho-07",
+   "courseId": "899271",
+   "kind": "heldout",
+   "lang": "ar",
+   "pageId": "899271-m02-l03-p01",
+   "q": "ما هي اللغة المنتظمة؟",
+   "evidence": [
+    "لغة يوجد أوتومات منتهٍ حتمي كامل يقبلها"
+   ],
+   "judgedEvidence": [
+    "اللغة المنتظمة هي لغة يمكن وصفها بأوتومات منتهٍ حتمي كامل"
+   ],
+   "batch": 1,
+   "qtype": "answer"
+  },
+  {
+   "id": "ho-08",
+   "courseId": "899271",
+   "kind": "heldout",
+   "lang": "mixed",
+   "pageId": "899271-m07-l03-p02",
+   "q": "كيف أصمم أوتومات للكلمات التي لا تحتوي ab؟",
+   "evidence": [
+    "كل الكلمات التي لا تحوي التسلسل ab"
+   ],
+   "batch": 1,
+   "qtype": "answer"
+  },
+  {
+   "id": "ho-09",
+   "courseId": "899371",
+   "kind": "heldout",
+   "lang": "en",
+   "pageId": "899371-m02-l01-p02",
+   "q": "What does the % operator do in C#?",
+   "evidence": [
+    "% | باقي القسمة"
+   ],
+   "batch": 1,
+   "qtype": "answer"
+  },
+  {
+   "id": "ho-10",
+   "courseId": "899371",
+   "kind": "heldout",
+   "lang": "ar",
+   "pageId": "899371-m05-l01-p04",
+   "q": "كيف أطبع مثلث نجوم مقلوبًا بحلقتين متداخلتين؟",
+   "evidence": [
+    "الحلقة الخارجية للأسطر"
+   ],
+   "batch": 1,
+   "qtype": "answer"
+  },
+  {
+   "id": "ho-11",
+   "courseId": "899371",
+   "kind": "heldout",
+   "lang": "mixed",
+   "pageId": "899371-m08-l04-p02",
+   "q": "ماذا يطبع \"apple\".CompareTo(\"banana\") < 0؟",
+   "evidence": [
+    "CompareTo(\"banana\")"
+   ],
+   "batch": 1,
+   "qtype": "locate"
+  },
+  {
+   "id": "ho-12",
+   "courseId": "9899271",
+   "kind": "heldout",
+   "lang": "mixed",
+   "pageId": "9899271-m03-l02-p01",
+   "q": "ما هي صفات الفئة DigitCount في السؤال الأول؟",
+   "evidence": [
+    "private int digit;"
+   ],
+   "batch": 1,
+   "qtype": "locate"
+  },
+  {
+   "id": "ho-13",
+   "courseId": "791381s",
+   "kind": "heldout",
+   "lang": "mixed",
+   "pageId": "791381s-m03-l01-p02",
+   "q": "لماذا ظهر IPv6؟",
+   "evidence": [
+    "عناوين IPv4 لم تعد تكفي للجميع"
+   ],
+   "batch": 1,
+   "qtype": "answer"
+  },
+  {
+   "id": "ho-14",
+   "courseId": "791381s",
+   "kind": "heldout",
+   "lang": "mixed",
+   "pageId": "791381s-m17-l02-p01",
+   "q": "ما الأمر الذي يجعل VLAN 99 هي Native في وصلة Trunk؟",
+   "evidence": [
+    "switchport trunk native vlan 99"
+   ],
+   "batch": 1,
+   "qtype": "answer"
+  },
+  {
+   "id": "ho-15",
+   "courseId": "791381s",
+   "kind": "heldout",
+   "lang": "mixed",
+   "pageId": "791381s-m30-l01-p02",
+   "q": "أين نضع Standard ACL ولماذا؟",
+   "evidence": [
+    "Standard قريبة من الوجهة (لأنها تفحص المصدر فقط)"
+   ],
+   "batch": 1,
+   "qtype": "answer"
+  },
+  {
+   "id": "ho-16",
+   "courseId": "791381b",
+   "kind": "heldout",
+   "lang": "mixed",
+   "pageId": "791381b-m03-l02-p15",
+   "q": "سؤال البجروت عن أقوال العنوان 194.20.3.0/24",
+   "evidence": [
+    "194.20.3.0/24"
+   ],
+   "batch": 1,
+   "qtype": "locate"
+  },
+  {
+   "id": "ho-17",
+   "courseId": "899271d",
+   "kind": "heldout",
+   "lang": "ar",
+   "pageId": "899271d-m01-l03-p01",
+   "q": "ما هو المبنى التراجعي؟",
+   "evidence": [
+    "كل جزء منه يشبه الكل"
+   ],
+   "batch": 1,
+   "qtype": "answer"
+  },
+  {
+   "id": "ho-18",
+   "courseId": "899271d",
+   "kind": "heldout",
+   "lang": "mixed",
+   "pageId": "899271d-m03-l07-p02",
+   "q": "ماذا تفعل العملية Change في أسئلة تتبّع السلسلة؟",
+   "evidence": [
+    "public static void Change(Node<int> Head)"
+   ],
+   "batch": 1,
+   "qtype": "locate"
+  },
+  {
+   "id": "ho-19",
+   "courseId": "899271d",
+   "kind": "heldout",
+   "lang": "mixed",
+   "pageId": "899271d-m06-l04-p02",
+   "q": "كيف أكتب عملية تطبع قيم الشجرة بطريقة InOrder؟",
+   "evidence": [
+    "public static void InOrder(BinNode<int> bt)"
+   ],
+   "batch": 1,
+   "qtype": "answer"
+  },
+  {
+   "id": "ho-20",
+   "courseId": "883589w",
+   "kind": "heldout",
+   "lang": "en",
+   "pageId": "883589w-m03-l01-p02",
+   "q": "How do I give a column an alias with AS in SQL?",
+   "evidence": [
+    "بالكلمة AS نعطي العمود اسمًا مستعارًا"
+   ],
+   "batch": 1,
+   "qtype": "answer"
+  },
+  {
+   "id": "ho-21",
+   "courseId": "883589w",
+   "kind": "heldout",
+   "lang": "mixed",
+   "pageId": "883589w-m11-l03-p02",
+   "q": "كيف أكتب الرمز & داخل نص XML؟",
+   "evidence": [
+    "&amp; | إجباري في النص"
+   ],
+   "batch": 1,
+   "qtype": "answer"
+  },
+  {
+   "id": "ho-22",
+   "courseId": "883589w",
+   "kind": "heldout",
+   "lang": "mixed",
+   "pageId": "883589w-m19-l01-p01",
+   "q": "ما الفرق بين color و background-color؟",
+   "evidence": [
+    "background-color: لون الخلفية"
+   ],
+   "batch": 1,
+   "qtype": "answer"
+  },
+  {
+   "id": "ho-23",
+   "courseId": "899371b",
+   "kind": "heldout",
+   "lang": "mixed",
+   "pageId": "899371b-m03-l03-p01",
+   "q": "سؤال الفئة Results التي تمثّل أزمنة السباحة",
+   "evidence": [
+    "أزمنة سباحة 50 مترًا"
+   ],
+   "batch": 1,
+   "qtype": "locate"
+  },
+  {
+   "id": "ho-24",
+   "courseId": "899271b",
+   "kind": "heldout",
+   "lang": "mixed",
+   "pageId": "899271b-m02-l04-p01",
+   "q": "كيف أبني آلة تورنغ تطبّق العملية Compare؟",
+   "evidence": [
+    "ابنوا آلة تيورينج تُطبّق العمليّة"
+   ],
+   "batch": 1,
+   "qtype": "locate"
+  },
+  {
+   "id": "ho2-01",
+   "courseId": "791283",
+   "lang": "ar",
+   "qtype": "answer",
+   "pageId": "791283-m02-l02-p01",
+   "q": "ما هي اللوحة البنت في الحاسوب؟",
+   "evidence": [
+    "تسمّى البطاقة أيضًا اللوحة البنت"
+   ],
+   "kind": "heldout",
+   "batch": 2
+  },
+  {
+   "id": "ho2-02",
+   "courseId": "791283",
+   "lang": "ar",
+   "qtype": "answer",
+   "pageId": "791283-m03-l02-p01",
+   "q": "هل ألبس سوار التفريغ عندما أصلح مزوّد الطاقة؟",
+   "evidence": [
+    "لا تلبس سوار التفريغ الكهروستاتيكي عندما تصلح الشاشة أو مزوّد الطاقة"
+   ],
+   "kind": "heldout",
+   "batch": 2
+  },
+  {
+   "id": "ho2-03",
+   "courseId": "791283",
+   "lang": "ar",
+   "qtype": "answer",
+   "pageId": "791283-m04-l03-p02",
+   "q": "لماذا تكون الصيانة أسهل في نموذج العميل والخادم؟",
+   "evidence": [
+    "الخدمات والبيانات موجودة في الخوادم، في مكان مركزي"
+   ],
+   "kind": "heldout",
+   "batch": 2
+  },
+  {
+   "id": "ho2-04",
+   "courseId": "791381",
+   "lang": "ar",
+   "qtype": "answer",
+   "pageId": "791381-m11-l01-p02",
+   "q": "لماذا سرعة الألياف البصرية عالية جدًا؟",
+   "evidence": [
+    "الألياف البصرية تستعمل الضوء لنقل البيانات"
+   ],
+   "kind": "heldout",
+   "batch": 2
+  },
+  {
+   "id": "ho2-05",
+   "courseId": "791381",
+   "lang": "mixed",
+   "qtype": "answer",
+   "pageId": "791381-m20-l02-p04",
+   "q": "هل نقطة الوصول Access Point هي الإنترنت نفسه؟",
+   "evidence": [
+    "Access Point ليس الإنترنت نفسه"
+   ],
+   "kind": "heldout",
+   "batch": 2
+  },
+  {
+   "id": "ho2-06",
+   "courseId": "791381",
+   "lang": "mixed",
+   "qtype": "answer",
+   "pageId": "791381-m28-l04-p04",
+   "q": "في الواجهة الفرعية على الراوتر، أي أمر يحدّد رقم الـ VLAN فعلًا؟",
+   "evidence": [
+    "الوسم الحقيقي فيحدّده encapsulation dot1Q 10"
+   ],
+   "kind": "heldout",
+   "batch": 2
+  },
+  {
+   "id": "ho2-07",
+   "courseId": "791381b",
+   "lang": "mixed",
+   "qtype": "locate",
+   "pageId": "791381b-m04-l04-p02",
+   "q": "أين أتدرّب في المختبر على تعريف OSPF في المنطقة 0 من الامتحان؟",
+   "evidence": [
+    "تعريف OSPF في المنطقة 0"
+   ],
+   "kind": "heldout",
+   "batch": 2
+  },
+  {
+   "id": "ho2-08",
+   "courseId": "791381b",
+   "lang": "ar",
+   "qtype": "answer",
+   "pageId": "791381b-m07-l01-p01",
+   "q": "ما مبنى امتحان صيف 2021 للعاجزين في أنظمة الحوسبة؟ كم فصلًا وكم ساعة؟",
+   "evidence": [
+    "بجروت صيف 2021 (عاجزون)"
+   ],
+   "kind": "heldout",
+   "batch": 2
+  },
+  {
+   "id": "ho2-09",
+   "courseId": "791381b",
+   "lang": "mixed",
+   "qtype": "locate",
+   "pageId": "791381b-m09-l03-p18",
+   "q": "السؤال عن إعدادات الراوتر اللاسلكي حيث Network Mode هو Mixed",
+   "evidence": [
+    "الحقل Network Mode قيمته Mixed"
+   ],
+   "kind": "heldout",
+   "batch": 2
+  },
+  {
+   "id": "ho2-10",
+   "courseId": "791381s",
+   "lang": "en",
+   "qtype": "answer",
+   "pageId": "791381s-m17-l01-p01",
+   "q": "What is a Tag on a frame in a Trunk?",
+   "evidence": [
+    "علامة داخل الحزمة تخبر السويتش"
+   ],
+   "kind": "heldout",
+   "batch": 2,
+   "judgedEvidence": [
+    "الحزمة تحمل رقم VLAN"
+   ]
+  },
+  {
+   "id": "ho2-11",
+   "courseId": "791381s",
+   "lang": "ar",
+   "qtype": "answer",
+   "pageId": "791381s-m25-l01-p03",
+   "q": "أي أمر يعرض جدول عناوين MAC في السويتش؟",
+   "evidence": [
+    "show mac-address-table"
+   ],
+   "kind": "heldout",
+   "batch": 2
+  },
+  {
+   "id": "ho2-12",
+   "courseId": "791381s",
+   "lang": "mixed",
+   "qtype": "answer",
+   "pageId": "791381s-m35-l01-p02",
+   "q": "كم المسافة الإدارية لبروتوكول OSPF؟",
+   "evidence": [
+    "AD | 0 | 1 | 90 | 110 | 120"
+   ],
+   "kind": "heldout",
+   "batch": 2
+  },
+  {
+   "id": "ho2-13",
+   "courseId": "883589w",
+   "lang": "mixed",
+   "qtype": "answer",
+   "pageId": "883589w-m11-l01-p01",
+   "q": "متى تكون وثيقة XML سليمة؟",
+   "evidence": [
+    "وثيقة XML مكتوبة بحسب كل قواعد الكتابة"
+   ],
+   "kind": "heldout",
+   "batch": 2
+  },
+  {
+   "id": "ho2-14",
+   "courseId": "883589w",
+   "lang": "ar",
+   "qtype": "answer",
+   "pageId": "883589w-m16-l03-p01",
+   "q": "كيف أجعل حقلًا في النموذج إلزاميًا لا يبقى فارغًا؟",
+   "evidence": [
+    "الحقل مطلوب: لا يبقى فارغًا"
+   ],
+   "kind": "heldout",
+   "batch": 2
+  },
+  {
+   "id": "ho2-15",
+   "courseId": "883589w",
+   "lang": "ar",
+   "qtype": "answer",
+   "pageId": "883589w-m22-l01-p02",
+   "q": "كيف أمنع الصورة من أن تصبح أعرض من الصندوق على شاشة الهاتف؟",
+   "evidence": [
+    "img { max-width: 100%; height: auto; }"
+   ],
+   "kind": "heldout",
+   "batch": 2
+  },
+  {
+   "id": "ho2-16",
+   "courseId": "899271",
+   "lang": "ar",
+   "qtype": "answer",
+   "pageId": "899271-m04-l02-p04",
+   "q": "كيف نسمّي حالات أوتومات التقاطع الناتج من ثلاثة أوتومات؟",
+   "evidence": [
+    "كل حالة اسمها ثلاثية"
+   ],
+   "kind": "heldout",
+   "batch": 2
+  },
+  {
+   "id": "ho2-17",
+   "courseId": "899271",
+   "lang": "ar",
+   "qtype": "answer",
+   "pageId": "899271-m07-l04-p01",
+   "q": "عندما نبني أوتومات العكس، ماذا تصبح حالة البداية الأصلية؟",
+   "evidence": [
+    "حالة البداية الأصلية q0 تصبح حالة القبول الوحيدة"
+   ],
+   "kind": "heldout",
+   "batch": 2
+  },
+  {
+   "id": "ho2-18",
+   "courseId": "899271",
+   "lang": "ar",
+   "qtype": "answer",
+   "pageId": "899271-m10-l03-p03",
+   "q": "كيف تعرف آلة تورنغ أن طول الكلمة زوجي؟",
+   "evidence": [
+    "حالتان تتبادلان مع كل رمز"
+   ],
+   "kind": "heldout",
+   "batch": 2
+  },
+  {
+   "id": "ho2-19",
+   "courseId": "899271b",
+   "lang": "mixed",
+   "qtype": "locate",
+   "pageId": "899271b-m04-l03-p01",
+   "q": "سؤال البجروت عن لغة a و b و c فيها إذا كان n زوجيًا يجب أن يكون m = n",
+   "evidence": [
+    "إذا كان n زوجيًّا: m = n"
+   ],
+   "kind": "heldout",
+   "batch": 2
+  },
+  {
+   "id": "ho2-20",
+   "courseId": "899271b",
+   "lang": "ar",
+   "qtype": "answer",
+   "pageId": "899271b-m07-l02-p02",
+   "q": "لماذا لا يكفي أن يقول فحص الخادم إن آلة الراصّة تتّفق في سؤال اللغة L1؟",
+   "evidence": [
+    "الخادم يفحص آلتك على كل الكلمات حتى الطول 6 فقط"
+   ],
+   "kind": "heldout",
+   "batch": 2
+  },
+  {
+   "id": "ho2-21",
+   "courseId": "899271b",
+   "lang": "mixed",
+   "qtype": "locate",
+   "pageId": "899271b-m09-l04-p01",
+   "q": "أين سؤال تتبّع آلة تيورينج على شريط فيه 11#1؟",
+   "evidence": [
+    "تتبّعوا الآلة بالنسبة للشريط"
+   ],
+   "kind": "heldout",
+   "batch": 2
+  },
+  {
+   "id": "ho2-22",
+   "courseId": "899271d",
+   "lang": "mixed",
+   "qtype": "answer",
+   "pageId": "899271d-m03-l05-p01",
+   "q": "لماذا نحتاج إلى الفئة العامة Node<T> بدل Node؟",
+   "evidence": [
+    "الحرف T بارامتر نكتب مكانه النمط الذي نريد تخزينه"
+   ],
+   "kind": "heldout",
+   "batch": 2
+  },
+  {
+   "id": "ho2-23",
+   "courseId": "899271d",
+   "lang": "ar",
+   "qtype": "answer",
+   "pageId": "899271d-m05-l05-p01",
+   "q": "في دور السوبرماركت، من يذهب إلى الصندوق السريع إذا كان لزبونين نفس عدد المشتريات؟",
+   "evidence": [
+    "لكن ليلى وصلت قبل هدى، فهي التي تذهب"
+   ],
+   "kind": "heldout",
+   "batch": 2
+  },
+  {
+   "id": "ho2-24",
+   "courseId": "899271d",
+   "lang": "ar",
+   "qtype": "answer",
+   "pageId": "899271d-m07-l06-p01",
+   "q": "كيف أحذف من شجرة بحث ثنائية خلية لها ابنان؟",
+   "evidence": [
+    "إيجاد أصغر قيمة في الشجرة الفرعية اليمنى وتخزينها في الخلية التي نريد حذفها"
+   ],
+   "kind": "heldout",
+   "batch": 2,
+   "judgedEvidence": [
+    "حذف خلية لها ابنان: Delete(50) بأكبر قيمة في اليسار"
+   ]
+  },
+  {
+   "id": "ho2-25",
+   "courseId": "899371",
+   "lang": "ar",
+   "qtype": "locate",
+   "pageId": "899371-m04-l03-p05",
+   "q": "التمرين الذي يطبع Equal إذا تساوى رقم العشرات ورقم الآحاد",
+   "evidence": [
+    "Console.WriteLine(\"Not Equal\")"
+   ],
+   "kind": "heldout",
+   "batch": 2
+  },
+  {
+   "id": "ho2-26",
+   "courseId": "899371",
+   "lang": "ar",
+   "qtype": "locate",
+   "pageId": "899371-m07-l03-p02",
+   "q": "أين السؤال الذي أكتب فيه عملية تفحص هل عمر المستمع بين 15 و18؟",
+   "evidence": [
+    "public static bool IsTeenListener(int age)"
+   ],
+   "kind": "heldout",
+   "batch": 2
+  },
+  {
+   "id": "ho2-27",
+   "courseId": "899371",
+   "lang": "ar",
+   "qtype": "locate",
+   "pageId": "899371-m10-l02-p02",
+   "q": "تمرين التتبّع على مصفوفة ثنائية الأبعاد من الرموز X و O",
+   "evidence": [
+    "char[,] game"
+   ],
+   "kind": "heldout",
+   "batch": 2
+  },
+  {
+   "id": "ho2-28",
+   "courseId": "899371b",
+   "lang": "ar",
+   "qtype": "locate",
+   "pageId": "899371b-m04-l03-p02",
+   "q": "سؤال البجروت الذي فيه عملية تعدّ الدورات المشتركة بين طالبين",
+   "evidence": [
+    "عدد الدورات المشترَكة بين الطالب الحاليّ والطالب الآخر"
+   ],
+   "kind": "heldout",
+   "batch": 2
+  },
+  {
+   "id": "ho2-29",
+   "courseId": "899371b",
+   "lang": "ar",
+   "qtype": "locate",
+   "pageId": "899371b-m07-l02-p01",
+   "q": "سؤال التتبّع لعملية تطرح 7 من العدد ما دام أكبر من 7",
+   "evidence": [
+    "num = num - 7"
+   ],
+   "kind": "heldout",
+   "batch": 2
+  },
+  {
+   "id": "ho2-30",
+   "courseId": "899371b",
+   "lang": "ar",
+   "qtype": "locate",
+   "pageId": "899371b-m09-l03-p02",
+   "q": "في سؤال تقارير الطقس اليومية، متى يُعدّ الطقس متطرّفًا؟",
+   "evidence": [
+    "درجة الحرارة أصغر من 3 درجات أو تساويها"
+   ],
+   "kind": "heldout",
+   "batch": 2
+  },
+  {
+   "id": "ho2-31",
+   "courseId": "9899271",
+   "lang": "ar",
+   "qtype": "locate",
+   "pageId": "9899271-m04-l02-p01",
+   "q": "ما معنى «زوج قريب» في سؤال الدور؟",
+   "evidence": [
+    "الفرق بين قيمتيهما (بالقيمة المطلقة) أصغر من d أو مساويًا له"
+   ],
+   "kind": "heldout",
+   "batch": 2
+  },
+  {
+   "id": "ho2-32",
+   "courseId": "9899271",
+   "lang": "ar",
+   "qtype": "answer",
+   "pageId": "9899271-m07-l01-p01",
+   "q": "في الامتحان التجريبي 4، أي فئات يمكن استعمال عملياتها بدون تطبيقها؟",
+   "evidence": [
+    "دَوْر وراصّة وشجرة ثنائيّة وحلقة، بدون تطبيقها"
+   ],
+   "kind": "heldout",
+   "batch": 2
+  },
+  {
+   "id": "ho2-33",
+   "courseId": "9899271",
+   "lang": "ar",
+   "qtype": "locate",
+   "pageId": "9899271-m09-l02-p02",
+   "q": "السؤال الذي يحذف من سلسلة الطرود كل الطرود بوزن معيّن بعد أول k ناقص 1 منها",
+   "evidence": [
+    "public int RemoveFrom(int w, int k)"
+   ],
+   "kind": "heldout",
+   "batch": 2
+  },
+  {
+   "id": "ho3-01",
+   "courseId": "791283",
+   "lang": "mixed",
+   "qtype": "answer",
+   "pageId": "791283-m01-l03-p04",
+   "q": "ماذا يحدث لمحتوى ذاكرة RAM عندما ينقطع التيار الكهربائي؟",
+   "evidence": [
+    "تُمحى عند إطفاء الحاسوب أو انقطاع الكهرباء"
+   ],
+   "kind": "heldout",
+   "batch": 3
+  },
+  {
+   "id": "ho3-02",
+   "courseId": "791283",
+   "lang": "mixed",
+   "qtype": "answer",
+   "pageId": "791283-m02-l03-p02",
+   "q": "من يضع عنوان MAC لبطاقة الشبكة ومتى؟",
+   "evidence": [
+    "تضعه الشركة لكل بطاقة شبكة عند الإنتاج"
+   ],
+   "kind": "heldout",
+   "batch": 3
+  },
+  {
+   "id": "ho3-03",
+   "courseId": "791283",
+   "lang": "ar",
+   "qtype": "answer",
+   "pageId": "791283-m04-l01-p02",
+   "q": "هل تغيير إضاءة الشاشة من مهام نظام التشغيل الأساسية؟",
+   "evidence": [
+    "ضبط إضاءة الشاشة أو التباين فيها ليس من وظائف نظام التشغيل الأساسية"
+   ],
+   "kind": "heldout",
+   "batch": 3
+  },
+  {
+   "id": "ho3-04",
+   "courseId": "791381",
+   "lang": "mixed",
+   "qtype": "answer",
+   "pageId": "791381-m04-l02-p05",
+   "q": "ما عنوان البوابة الذي نعطيه للواجهة الفرعية الخاصة بـ VLAN 40 في مثال الكتاب؟",
+   "evidence": [
+    "192.168.40.254"
+   ],
+   "kind": "heldout",
+   "batch": 3
+  },
+  {
+   "id": "ho3-05",
+   "courseId": "791381",
+   "lang": "mixed",
+   "qtype": "answer",
+   "pageId": "791381-m15-l02-p03",
+   "q": "أي أمر يعرض جدول عناوين IP مع عناوين MAC التي يعرفها الحاسوب؟",
+   "evidence": [
+    "يعرض جدولًا فيه عناوين IP وعناوين MAC التي عرفها الجهاز مؤخرًا"
+   ],
+   "kind": "heldout",
+   "batch": 3
+  },
+  {
+   "id": "ho3-06",
+   "courseId": "791381",
+   "lang": "mixed",
+   "qtype": "answer",
+   "pageId": "791381-m28-l02-p01",
+   "q": "ما الجملة التي تساعدني على حفظ ترتيب طبقات OSI من الأعلى إلى الأسفل؟",
+   "evidence": [
+    "All People Seem To Need Data Processing"
+   ],
+   "kind": "heldout",
+   "batch": 3
+  },
+  {
+   "id": "ho3-07",
+   "courseId": "791381b",
+   "lang": "mixed",
+   "qtype": "locate",
+   "pageId": "791381b-m02-l03-p02",
+   "q": "أين سؤال البجروت الذي فيه أقوال صحيحة أو غير صحيحة عن عمل الـ trunk في السويتش؟",
+   "evidence": [
+    "أمامكم أقوال تتطرّق إلى عمل ووظيفة الـ trunk في المفتاح"
+   ],
+   "kind": "heldout",
+   "batch": 3
+  },
+  {
+   "id": "ho3-08",
+   "courseId": "791381b",
+   "lang": "mixed",
+   "qtype": "locate",
+   "pageId": "791381b-m05-l04-p08",
+   "q": "أين السؤال عن قائمة وصول كُتبت لتمنع Telnet بين شبكتين لكنها لا تعمل؟",
+   "evidence": [
+    "تبيّن له أنّ رزم Telnet تنتقل وأنّ المنع لا يعمل بالمرّة"
+   ],
+   "kind": "heldout",
+   "batch": 3
+  },
+  {
+   "id": "ho3-09",
+   "courseId": "791381b",
+   "lang": "ar",
+   "qtype": "locate",
+   "pageId": "791381b-m09-l03-p07",
+   "q": "أين السؤال عن رسالة واتساب تدّعي أنها من التأمين الوطني وفيها رابط مشبوه؟",
+   "evidence": [
+    "حصل عمّال شركة على رسالة الـ WhatsApp التالية"
+   ],
+   "kind": "heldout",
+   "batch": 3
+  },
+  {
+   "id": "ho3-10",
+   "courseId": "791381s",
+   "lang": "mixed",
+   "qtype": "answer",
+   "pageId": "791381s-m06-l01-p01",
+   "q": "ما الفرق بين التوصيل P2P والتوصيل Mesh؟",
+   "evidence": [
+    "Mesh · عقدة لعقدة: كل جهاز يتصل بكل جهاز آخر في الشبكة"
+   ],
+   "kind": "heldout",
+   "batch": 3
+  },
+  {
+   "id": "ho3-11",
+   "courseId": "791381s",
+   "lang": "mixed",
+   "qtype": "answer",
+   "pageId": "791381s-m21-l01-p01",
+   "q": "كم بت طول عنوان IPv6 مقارنة بعنوان IPv4؟",
+   "evidence": [
+    "IPv4 = 32 بت · IPv6 = 128 بت"
+   ],
+   "kind": "heldout",
+   "batch": 3
+  },
+  {
+   "id": "ho3-12",
+   "courseId": "791381s",
+   "lang": "mixed",
+   "qtype": "answer",
+   "pageId": "791381s-m34-l01-p01",
+   "q": "ما مجال أرقام الـ VLAN وما هي الـ VLAN الافتراضية؟",
+   "evidence": [
+    "النطاق من 1 إلى 4094، وVLAN 1 هي الافتراضية"
+   ],
+   "kind": "heldout",
+   "batch": 3
+  },
+  {
+   "id": "ho3-13",
+   "courseId": "883589w",
+   "lang": "mixed",
+   "qtype": "answer",
+   "pageId": "883589w-m05-l02-p01",
+   "q": "لماذا يظهر خطأ إذا وضعت في SELECT عمودًا ليس في GROUP BY؟",
+   "evidence": [
+    "كل عمود في SELECT يجب أن يكون إمّا في GROUP BY، وإمّا داخل دالّة تجميع"
+   ],
+   "kind": "heldout",
+   "batch": 3
+  },
+  {
+   "id": "ho3-14",
+   "courseId": "883589w",
+   "lang": "mixed",
+   "qtype": "answer",
+   "pageId": "883589w-m13-l03-p01",
+   "q": "كم عنوان h1 يجوز أن يكون في صفحة HTML واحدة؟",
+   "evidence": [
+    "هو عنوان الصفحة الرئيسي"
+   ],
+   "kind": "heldout",
+   "batch": 3
+  },
+  {
+   "id": "ho3-15",
+   "courseId": "883589w",
+   "lang": "mixed",
+   "qtype": "answer",
+   "pageId": "883589w-m21-l01-p02",
+   "q": "كيف أجعل عناصر flex تظهر تحت بعضها في عمود بدل صف؟",
+   "evidence": [
+    "العناصر في عمود، تحت بعضها"
+   ],
+   "kind": "heldout",
+   "batch": 3
+  },
+  {
+   "id": "ho3-16",
+   "courseId": "899271",
+   "lang": "ar",
+   "qtype": "answer",
+   "pageId": "899271-m02-l05-p02",
+   "q": "لماذا يجب أن تكون حالة البداية حالة قبول في أوتومات الكلمات ذات الطول الزوجي؟",
+   "evidence": [
+    "كي تُقبل ε يجب أن تكون q0 حالة قبول"
+   ],
+   "kind": "heldout",
+   "batch": 3
+  },
+  {
+   "id": "ho3-17",
+   "courseId": "899271",
+   "lang": "ar",
+   "qtype": "answer",
+   "pageId": "899271-m06-l01-p01",
+   "q": "لماذا تكون كل لغة منتهية لغة منتظمة؟",
+   "evidence": [
+    "لكل كلمة من الكلمات (وعددها منتهٍ) نبني مسارًا خاصًا بها"
+   ],
+   "kind": "heldout",
+   "batch": 3
+  },
+  {
+   "id": "ho3-18",
+   "courseId": "899271",
+   "lang": "mixed",
+   "qtype": "answer",
+   "pageId": "899271-m10-l02-p01",
+   "q": "كيف تفحص آلة تورنغ أن الكلمة تبدأ بـ a وتنتهي بـ b؟",
+   "evidence": [
+    "الرمز الأول يجب أن يكون a: a/a,R إلى q1"
+   ],
+   "kind": "heldout",
+   "batch": 3
+  },
+  {
+   "id": "ho3-19",
+   "courseId": "899271b",
+   "lang": "mixed",
+   "qtype": "locate",
+   "pageId": "899271b-m02-l02-p03",
+   "q": "أين السؤال الذي يطلب أوتوماتًا غير كامل للغة 0^k 1^n حيث لـ n و k نفس الزوجية؟",
+   "evidence": [
+    "يجب بناء أوتومات نهائيّ محدود ليس كاملًا يتلقّى اللغة"
+   ],
+   "kind": "heldout",
+   "batch": 3
+  },
+  {
+   "id": "ho3-20",
+   "courseId": "899271b",
+   "lang": "ar",
+   "qtype": "locate",
+   "pageId": "899271b-m05-l04-p01",
+   "q": "أين سؤال آلة تورنغ التي تقسم عددًا أوناريًا على 3 أو تعيد الباقي؟",
+   "evidence": [
+    "تُعيد الآلة العدد الأصليّ مقسومًا على 3"
+   ],
+   "kind": "heldout",
+   "batch": 3
+  },
+  {
+   "id": "ho3-21",
+   "courseId": "899271b",
+   "lang": "mixed",
+   "qtype": "locate",
+   "pageId": "899271b-m09-l02-p01",
+   "q": "أين السؤال عن ثلاث لغات من الشكل b^m a^n c^m وعلينا أن نقرر هل هي نظامية بتعليل كلامي؟",
+   "evidence": [
+    "يكفي تعليل كلاميّ، لا حاجة لبناء أوتومات"
+   ],
+   "kind": "heldout",
+   "batch": 3
+  },
+  {
+   "id": "ho3-22",
+   "courseId": "899271d",
+   "lang": "ar",
+   "qtype": "answer",
+   "pageId": "899271d-m02-l01-p01",
+   "q": "لماذا لا نقيس نجاعة الألغوريثم بالساعة؟",
+   "evidence": [
+    "سرعة التنفيذ تختلف من جهاز إلى آخر بحسب مكوّناته المادية"
+   ],
+   "kind": "heldout",
+   "batch": 3
+  },
+  {
+   "id": "ho3-23",
+   "courseId": "899271d",
+   "lang": "ar",
+   "qtype": "locate",
+   "pageId": "899271d-m04-l04-p01",
+   "q": "أين التمرين الذي يطلب فحص أن الأقواس في تعبير حسابي متّزنة؟",
+   "evidence": [
+    "تعيد true إذا كانت الأقواس مُتّزنة"
+   ],
+   "kind": "heldout",
+   "batch": 3
+  },
+  {
+   "id": "ho3-24",
+   "courseId": "899271d",
+   "lang": "ar",
+   "qtype": "answer",
+   "pageId": "899271d-m07-l02-p01",
+   "q": "عند إضافة قيمة تساوي قيمة خلية في شجرة البحث، هل تذهب يمينًا أم يسارًا؟",
+   "evidence": [
+    "والقيمة المساوية لقيمة خلية تذهب إلى اليمين"
+   ],
+   "kind": "heldout",
+   "batch": 3
+  },
+  {
+   "id": "ho3-25",
+   "courseId": "899371",
+   "lang": "mixed",
+   "qtype": "locate",
+   "pageId": "899371-m02-l03-p06",
+   "q": "أين سؤال تتبّع تعبير منطقي فيه && و || و ! لحساب قيمة result؟",
+   "evidence": [
+    "تتبع البرنامج التالي واحسب القيمة المنطقية النهائية الناتجة عن تنفيذ التعبير"
+   ],
+   "kind": "heldout",
+   "batch": 3
+  },
+  {
+   "id": "ho3-26",
+   "courseId": "899371",
+   "lang": "mixed",
+   "qtype": "answer",
+   "pageId": "899371-m06-l01-p05",
+   "q": "لماذا يطبع برنامج أصغر عدد 0 عندما نبدأ المتغير min بصفر، وكيف أصلحه؟",
+   "evidence": [
+    "الإصلاح: نجعل القيمة الابتدائية أول عدد أُدخل"
+   ],
+   "kind": "heldout",
+   "batch": 3
+  },
+  {
+   "id": "ho3-27",
+   "courseId": "899371",
+   "lang": "mixed",
+   "qtype": "locate",
+   "pageId": "899371-m09-l04-p01",
+   "q": "أين تمارين تتبّع المصفوفات مثل a[2] + a.Length في نهاية الوحدة؟",
+   "evidence": [
+    "Console.WriteLine(a[2] + a.Length);"
+   ],
+   "kind": "heldout",
+   "batch": 3
+  },
+  {
+   "id": "ho3-28",
+   "courseId": "899371b",
+   "lang": "mixed",
+   "qtype": "locate",
+   "pageId": "899371b-m02-l03-p01",
+   "q": "أين سؤال الفئة Transport لتوصيل الطلاب من البيت إلى المدرسة؟",
+   "evidence": [
+    "يُوفّر المجلس للأولاد الذين يسكنون في هذه البلدات خدمات توصيل"
+   ],
+   "kind": "heldout",
+   "batch": 3
+  },
+  {
+   "id": "ho3-29",
+   "courseId": "899371b",
+   "lang": "ar",
+   "qtype": "answer",
+   "pageId": "899371b-m06-l01-p01",
+   "q": "كم سؤالًا أجيب في الفصل الثاني من الامتحان وكم درجة لكل سؤال؟",
+   "evidence": [
+    "لكل سؤال 30 درجة، المجموع 60"
+   ],
+   "kind": "heldout",
+   "batch": 3
+  },
+  {
+   "id": "ho3-30",
+   "courseId": "899371b",
+   "lang": "ar",
+   "qtype": "locate",
+   "pageId": "899371b-m09-l02-p02",
+   "q": "أين السؤال الذي يطلب عملية تعدّ كم عددًا مُدخلًا أكبر من العدد الذي قبله؟",
+   "evidence": [
+    "بدءًا من العدد الثاني، أكبر من العدد الذي استُقبل قبله مباشرةً"
+   ],
+   "kind": "heldout",
+   "batch": 3
+  },
+  {
+   "id": "ho3-31",
+   "courseId": "9899271",
+   "lang": "ar",
+   "qtype": "locate",
+   "pageId": "9899271-m02-l02-p01",
+   "q": "أين سؤال اتحاد قائمتين بحيث يظهر كل عدد مرة واحدة؟",
+   "evidence": [
+    "تُعيد قائمة جديدة تحوي جميع الأعداد التي تظهر في إحدى القائمتين على الأقلّ"
+   ],
+   "kind": "heldout",
+   "batch": 3
+  },
+  {
+   "id": "ho3-32",
+   "courseId": "9899271",
+   "lang": "mixed",
+   "qtype": "answer",
+   "pageId": "9899271-m05-l02-p03",
+   "q": "ما قيمتا الابنين اللذين تضيفهما SplitPower لورقة قيمتها 100؟",
+   "evidence": [
+    "لـ 100: أكبر قوّة لـ 2 أصغر من 100 هي 64"
+   ],
+   "kind": "heldout",
+   "batch": 3
+  },
+  {
+   "id": "ho3-33",
+   "courseId": "9899271",
+   "lang": "ar",
+   "qtype": "locate",
+   "pageId": "9899271-m09-l02-p01",
+   "q": "أين السؤال عن دور طابعة يطبع الأعمال ذات الصفحات الأقل أولًا؟",
+   "evidence": [
+    "العمل الذي فيه صفحات أقلّ يُطبع أبكر"
+   ],
+   "kind": "heldout",
+   "batch": 3
+  }
+ ]
+}
