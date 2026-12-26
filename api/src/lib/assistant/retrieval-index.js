@@ -15,7 +15,7 @@
 // dist/), together with any byte copy of a module body.
 const fs = require("node:fs");
 const path = require("node:path");
-const { tokenize, looseTerms, foldText } = require("./retrieval-text");
+const { tokenize, looseTerms, wawCompanions, foldText } = require("./retrieval-text");
 
 /** The indexed terms of a text: its strict terms and their loose companions (retrieval-text.js). */
 const terms = text => { const t = tokenize(text); return t.concat(looseTerms(t)); };
@@ -56,15 +56,39 @@ const SKIPPED_BLOCKS = new Set(["practice", "practice-table", "exam-item", "libr
  * student opens a solution in the reader. Solutions are recognised by the books' own structure, never by words in the body text:
  *   • a SOLUTION WINDOW: a guided block whose guidedType is "ds-solution" (the «الحل» window of an assignment page);
  *   • a block LABELLED as the solution: a heading's text, or another block's title, that begins with one of SOLUTION_LABELS
- *     («الحل المقترح», «تتبّع الحل: …», «فكرة الحل», «حل سؤال 2 — …»);
- *   • the rest of a solution section, and the answer an exercise statement shows before its labelled solution (solutionBlocks);
+ *     («الحل المقترح», «تتبّع الحل: …», «فكرة الحل», «حل سؤال 2 — …», «الحلول», «الإجابة على …», the «ما يُفحص في الحل»
+ *     checklist of a solved writing question) or ends with «: الحل» («بجروت 2010: الحل»);
+ *   • a TEXT block that is the label itself («✅ الحل:»), or that carries the check-marked label «✅ الحل:» after its question
+ *     text: the text before the mark stays, the rest does not (solutionCut);
+ *   • the rest of a solution section, and the answer an exercise statement shows before its labelled trace or checklist
+ *     (solutionBlocks);
  *   • a whole page titled as the solution of a numbered question (SOLUTION_PAGE_LABELS).
  * An «مثال للحل» block (example, mode "practice") is an exercise STATEMENT by its type (src/learning/content/types.ts): it is
- * indexed — its title, prompt and parts (steps), never a result or an explanation. Explanations, headings, worked examples outside
- * a solution section and every exercise statement stay.
+ * indexed — its title, prompt and parts (steps), never a result or an explanation. So is a SOLVED QUESTION: a solved example
+ * titled as an exam question or an exercise with its answers (SOLVED_QUESTION_LABELS: «بجروت 2018», «تمرين ج», «الأسئلة
+ * والحلول»), or any solved example on an exam page (EXAM_PAGE_LABELS: «بجروت صيف 2010: …»). Its title and prompt are the question
+ * and are indexed; its steps, its result and what follows it up to the next heading or exercise are the published solution. A
+ * solved example titled otherwise («مثال …», «المهمة 4») is a worked example of the lesson and stays. Explanations, headings,
+ * worked examples outside a solution section and every exercise statement stay.
  */
 const SOLUTION_WINDOWS = new Set(["ds-solution"]);
-const SOLUTION_LABELS = ["الحل", "حل سؤال", "حل السؤال", "حل المهمه", "تتبع الحل", "فكره الحل"];
+const SOLUTION_LABELS = ["الحل", "الحلول", "جرب الحل", "حل سؤال", "حل السؤال", "حل المهمه", "تتبع الحل", "فكره الحل", "خطه الحل", "الاجابه علي", "ما يفحص في الحل"];
+/** Labels after which the blocks back to the exercise statement are its ANSWER (answerBeforeLabel): the trace of a solution and
+ *  the checklist of a solved writing question come after the answer code. Not «الحل» itself: on a solved TRACING page «الحل»
+ *  follows the question's own given code, which stays. */
+const ANSWER_FOLLOWS_LABELS = ["تتبع الحل", "ما يفحص في الحل"];
+/** Labels of a block that is a complete answer list by itself («الحلول: 1) … 5) …», «الإجابة على الأمثلة الأربعة: …»): the block
+ *  is excluded, and the teaching after it is not a solution section. */
+const SELF_CONTAINED_LABELS = ["الحلول", "الاجابه علي"];
+/** Blocks that can be the GIVEN material of an exercise (its code, table, figure, or a note on the question such as «في الكتاب:»),
+ *  shown right after the statement. */
+const GIVEN_TYPES = new Set(["code", "table", "diagram", "interactive-diagram", "visual", "callout"]);
+/** A solved example titled with one of these is a solved question (see SOLUTION_LABELS); so is any solved example on a page
+ *  titled with one of EXAM_PAGE_LABELS. */
+const SOLVED_QUESTION_LABELS = ["بجروت", "تمرين", "الاسئله والحلول", "الاسئله والاجابات"];
+const EXAM_PAGE_LABELS = ["بجروت"];
+/** The indexed text of a solved question: its statement only. */
+const solvedQuestionText = b => lines(b.title, b.prompt);
 /** A PAGE whose title labels it as the solution of a numbered question («حلّ السؤال 7 ب: الأوتومات») is solution content whole.
  *  Only the question form: a teaching page titled «الحل: البارامتر» (the remedy, not an answer) is not a solution page. */
 const SOLUTION_PAGE_LABELS = ["حل سؤال", "حل السؤال"];
@@ -74,8 +98,23 @@ function isSolutionLabel(text, labels = SOLUTION_LABELS) {
   const t = labelWords(text);
   return labels.some(label => t === label || t.startsWith(label + " "));
 }
+/** True when a title ENDS with the label after a colon («بجروت 2010: الحل»; not «… تفتح نافذة الحل», which has no colon). */
+const endsWithSolutionLabel = text => typeof text === "string" && /[:：]\s*الحل\s*$/.test(text.replace(/[\u064B-\u0652\u0640]/g, "").trim());
+const CHECK_MARK = "\u2705";
+/**
+ * Where a text block's solution begins: 0 when the block IS a label line («✅ الحل:», «الحل:») or starts with the check-marked
+ * label, the index of the check mark when «✅ الحل:» follows question text inside the block, −1 when the block has none. A label in
+ * mid-sentence without the check mark («… جذر واحد. الحل: الجذر هو الجدول») is teaching prose and is not cut.
+ */
+function solutionCut(text) {
+  if (typeof text !== "string" || !text) return -1;
+  if (SOLUTION_LABELS.includes(labelWords(text))) return 0;
+  for (let i = text.indexOf(CHECK_MARK); i >= 0; i = text.indexOf(CHECK_MARK, i + 1)) if (isSolutionLabel(text.slice(i))) return i;
+  return -1;
+}
 /** True when a block opens a solution section (it is itself solution content). */
-const opensSolution = b => (b.type === "guided" && SOLUTION_WINDOWS.has(b.guidedType)) || isSolutionLabel(b.type === "heading" ? b.text : b.title);
+const opensSolution = b => (b.type === "guided" && SOLUTION_WINDOWS.has(b.guidedType))
+  || isSolutionLabel(b.type === "heading" ? b.text : b.title) || endsWithSolutionLabel(b.type === "heading" ? b.text : b.title);
 const isExerciseStatement = b => b.type === "example" && b.mode === "practice";
 
 const clean = s => s.replace(/[ \t\u00A0]+/g, " ").replace(/ *\n */g, "\n").replace(/\n{3,}/g, "\n\n").trim();
@@ -127,31 +166,58 @@ function splitLong(text, max) {
 }
 
 /**
- * The solution blocks of a page (owner decision 2026-12-26, see SOLUTION_LABELS): a Map block index → reason. A solution window or
- * a solution-labelled block opens a solution section that runs to the next heading that is not itself a solution label. An
- * exercise statement («مثال للحل») followed, before the next heading, by a solution-LABELLED block: the blocks between the two are
- * the exercise's published answer (a solved-question page shows the answer code before its labelled trace or checklist) and are
- * solution blocks too. Not before a solution WINDOW: a window holds its whole solution, and what precedes it on an assignment page
- * is the statement (its given code). With no solution after it, nothing after a statement is excluded (a teaching page goes on).
+ * The solution blocks of a page (owner decision 2026-12-26, see SOLUTION_LABELS): a Map block index → reason. A solution window, a
+ * solution-labelled block or a label line («✅ الحل:») opens a solution section that runs to the next heading or exercise statement
+ * (a self-contained answer list, «الحلول: …», closes at once). An exercise statement («مثال للحل») followed by a trace of its
+ * solution or by the «ما يُفحص في الحل» checklist: the blocks between the two from the answer on are the exercise's published
+ * answer (a solved writing question shows its answer code before them; ANSWER_FOLLOWS_LABELS, markAnswer); the question's given
+ * code, table or figure right after the statement stays. Not before «الحل» itself nor a solution WINDOW: on a solved tracing page
+ * «الحل» follows the question's given code, and a window holds its whole solution. `examPage`: the page is an exam page
+ * (EXAM_PAGE_LABELS), whose every solved example is a solved question. Reasons: solutionWindow, solutionLabel, inSolutionSection,
+ * answerBeforeLabel; inlineSolution and solvedQuestion mark a block that keeps its question part (pagePassages).
  */
-function solutionBlocks(blocks) {
+function solutionBlocks(blocks, examPage = false) {
   const out = new Map();
+  const isSolvedQuestion = b => b.type === "example" && b.mode === "solved" && (examPage || isSolutionLabel(b.title, SOLVED_QUESTION_LABELS));
   let inSolution = false, statementAt = -1;
+  // The answer between an exercise statement and the trace / checklist that follows it: from the first block that is not given
+  // material (the explanation of the answer), or from the last code block (the answer code), whichever comes first. Code, a table
+  // or a figure shown right after the statement and before either is the question's given material and stays.
+  const markAnswer = (from, to) => {
+    let start = -1;
+    for (let j = from; j < to; j++) if (blocks[j] && !GIVEN_TYPES.has(blocks[j].type)) { start = j; break; }
+    for (let j = to - 1; j >= from; j--) if (blocks[j]?.type === "code") { if (start < 0 || j < start) start = j; break; }
+    if (start >= 0) for (let j = start; j < to; j++) if (!out.has(j)) out.set(j, "answerBeforeLabel");
+  };
   blocks.forEach((b, i) => {
     if (!b || typeof b !== "object") return;
-    if (opensSolution(b)) {
+    const cut = b.type === "text" ? solutionCut(blockText(b)) : -1;
+    if (opensSolution(b) || cut === 0) {
       const window = b.type === "guided" && SOLUTION_WINDOWS.has(b.guidedType);
       out.set(i, window ? "solutionWindow" : "solutionLabel");
-      // A window holds its whole solution (what precedes it on an assignment page is the statement); a label may follow its answer.
-      if (!window && statementAt >= 0) for (let j = statementAt + 1; j < i; j++) if (!out.has(j)) out.set(j, "answerBeforeLabel");
-      inSolution = true; statementAt = -1;
+      // A window holds its whole solution (what precedes it on an assignment page is the statement); a trace or a checklist
+      // follows its answer.
+      if (!window && statementAt >= 0 && isSolutionLabel(b.type === "heading" ? b.text : b.title, ANSWER_FOLLOWS_LABELS)) markAnswer(statementAt + 1, i);
+      inSolution = !isSolutionLabel(b.title, SELF_CONTAINED_LABELS); statementAt = -1;
       return;
     }
     if (b.type === "heading") { inSolution = false; statementAt = -1; return; }
+    // A new exercise statement ends the solution before it (the next exercise begins).
+    if (isExerciseStatement(b)) { inSolution = false; statementAt = i; return; }
+    // A solved question: its statement stays (pagePassages), its solution and what follows it do not.
+    if (isSolvedQuestion(b)) { out.set(i, "solvedQuestion"); inSolution = true; statementAt = -1; return; }
     if (inSolution) { out.set(i, "inSolutionSection"); return; }
-    if (isExerciseStatement(b)) statementAt = i;
+    // «✅ الحل:» after the question text inside one text block: the block keeps its question (pagePassages cuts it).
+    if (cut > 0) { out.set(i, "inlineSolution"); inSolution = true; statementAt = -1; }
   });
   return out;
+}
+
+/** The solution blocks of a whole page: every block of a solution page (SOLUTION_PAGE_LABELS), else solutionBlocks. */
+function pageSolutionBlocks(page) {
+  const blocks = Array.isArray(page?.blocks) ? page.blocks : [];
+  return isSolutionLabel(page?.title, SOLUTION_PAGE_LABELS) ? new Map(blocks.map((_, i) => [i, "solutionPage"]))
+    : solutionBlocks(blocks, isSolutionLabel(page?.title, EXAM_PAGE_LABELS));
 }
 
 /**
@@ -165,10 +231,13 @@ function pagePassages(page, tally) {
   let buf = [], first = null;
   const flush = () => { if (buf.length) out.push({ blockId: first, text: buf.join("\n") }); buf = []; first = null; };
   const blocks = Array.isArray(page.blocks) ? page.blocks : [];
-  const solution = isSolutionLabel(page.title, SOLUTION_PAGE_LABELS) ? new Map(blocks.map((_, i) => [i, "solutionPage"])) : solutionBlocks(blocks);
+  const solution = pageSolutionBlocks(page);
   for (const [i, b] of blocks.entries()) {
-    if (solution.has(i)) { if (tally && blockText(b)) tally[solution.get(i)] = (tally[solution.get(i)] || 0) + 1; continue; }
-    const text = blockText(b);
+    const reason = solution.get(i);
+    if (reason && tally && blockText(b)) tally[reason] = (tally[reason] || 0) + 1;
+    // A block that keeps its question and loses its solution: the text before «✅ الحل:», a solved question's statement.
+    const text = reason === "inlineSolution" ? clean(blockText(b).slice(0, solutionCut(blockText(b))))
+      : reason === "solvedQuestion" ? solvedQuestionText(b) : reason ? "" : blockText(b);
     if (!text || typeof b.id !== "string") continue;
     if (text.length > MAX_PASSAGE_CHARS) {
       flush();
@@ -306,9 +375,11 @@ function searchPassages(query, scope, options = {}) {
   const keys = scopeKeys(scope);
   if (!keys || !keys.size || typeof query !== "string") return [];
   const k = Math.min(MAX_K, Math.max(1, Number.isInteger(options.k) ? options.k : DEFAULT_K));
-  const strict = [...new Set(tokenize(query.slice(0, MAX_QUERY_CHARS)))].slice(0, MAX_QUERY_TERMS);
+  const text = query.slice(0, MAX_QUERY_CHARS);
+  const strict = [...new Set(tokenize(text))].slice(0, MAX_QUERY_TERMS);
   if (!strict.length) return [];
-  const queryTerms = strict.concat([...new Set(looseTerms(strict))]);
+  // The loose terms: each strict term's, and the «و» companion of a question word whose term is among the strict ones.
+  const queryTerms = strict.concat([...new Set(looseTerms(strict).concat(wawCompanions(text).filter(([t]) => strict.includes(t)).map(([, c]) => c)))]);
   const indexOf = typeof options.courseIndex === "function" ? options.courseIndex : courseIndex;
   // The scoped courses' indexes and the collection statistics of the scoped modules only.
   const indexes = [];
@@ -361,7 +432,7 @@ function indexStats(index) {
 }
 
 module.exports = {
-  INDEX_FORMAT, DATA_DIR, TARGET_PASSAGE_CHARS, SOLUTION_LABELS, SOLUTION_PAGE_LABELS, isSolutionLabel, MAX_PASSAGE_CHARS, DEFAULT_K, MAX_K, MAX_QUERY_CHARS, MAX_QUERY_TERMS,
-  blockText, pagePassages, solutionBlocks, readModules, readCourseModules, courseIds, buildIndex, courseIndex, cachedCourseCount, searchPassages, scopeKeys,
+  INDEX_FORMAT, DATA_DIR, TARGET_PASSAGE_CHARS, SOLUTION_LABELS, SOLUTION_PAGE_LABELS, ANSWER_FOLLOWS_LABELS, SELF_CONTAINED_LABELS, SOLVED_QUESTION_LABELS, EXAM_PAGE_LABELS, isSolutionLabel, solutionCut, MAX_PASSAGE_CHARS, DEFAULT_K, MAX_K, MAX_QUERY_CHARS, MAX_QUERY_TERMS,
+  blockText, pagePassages, solutionBlocks, pageSolutionBlocks, readModules, readCourseModules, courseIds, buildIndex, courseIndex, cachedCourseCount, searchPassages, scopeKeys,
   indexStats,
 };

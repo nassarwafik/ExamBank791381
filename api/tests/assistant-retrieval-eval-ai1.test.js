@@ -100,8 +100,8 @@ describe("AI1 retrieval quality — top-3 recall of the reference questions (rat
 });
 
 describe("AI1 index size budget", () => {
-  // Measured on this head over all 11 courses, without solution content (RF1): 2,581 passages, 2,021,721 bytes of passage text,
-  // 5,710,714 bytes serialised (JSON of passages + postings). The budget leaves ~15% for book growth, not room for a design change
+  // Measured over all 11 courses, without solution content (RF2): 2,561 passages, 1,999,391 bytes of passage text, 5,592,847 bytes
+  // serialised (JSON of passages + postings); RF1 measured 2,581 / 2,021,721 / 5,710,714. The budget leaves ~15% for book growth, not room for a design change
   // (whole pages unbounded, solutions, practice blocks or configs indexed, a second copy of the text). RF1 tightened it from
   // 3,450 / 2,750,000 / 7,450,000 when the solutions left the index.
   const BUDGET = Object.freeze({ passages: 2_970, textBytes: 2_325_000, serialisedBytes: 6_570_000 });

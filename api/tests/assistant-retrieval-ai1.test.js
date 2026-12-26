@@ -5,9 +5,9 @@ import path from "node:path";
 import {
   INDEX_FORMAT, DATA_DIR, MAX_PASSAGE_CHARS, DEFAULT_K, MAX_K, MAX_QUERY_CHARS,
   blockText, pagePassages, buildIndex, courseIndex, courseIds, readCourseModules, searchPassages, scopeKeys, indexStats,
-  SOLUTION_LABELS, isSolutionLabel, solutionBlocks, cachedCourseCount,
+  SOLUTION_LABELS, isSolutionLabel, solutionBlocks, pageSolutionBlocks, solutionCut, cachedCourseCount,
 } from "../src/lib/assistant/retrieval-index.js";
-import { foldText, tokenize, looseTerms } from "../src/lib/assistant/retrieval-text.js";
+import { foldText, tokenize, looseTerms, wawCompanions } from "../src/lib/assistant/retrieval-text.js";
 import { normalizeSearchText as sharedFold } from "../src/lib/shared-finalization/learning/content/searchNormalize.js";
 import { normalizeSearchText as readerFold } from "../../src/learning/content/searchProvider";
 import { ASSISTANT_INDEX_MARKER, checkAssistantIndexNotPublic } from "../../scripts/check-protected-assets.mjs";
@@ -375,7 +375,7 @@ describe("AI1 RF1 — solution content is never indexed (owner decision 2026-12-
   it("labels are whole words at the start of a heading or a title («الحلقة» and «حلول مقترحة للتمرين» are not labels)", () => {
     for (const label of ["الحل", "الحلّ:", "  الحل المقترح: برنامج كامل", "فكرة الحل", "تتبّع الحل", "حل السؤال 3", "حلّ سؤال 2", "حل المهمة"]) expect(isSolutionLabel(label), label).toBe(true);
     for (const other of ["الحلقة", "الحلقات المتداخلة", "مثال للحل", "نحل معًا", "ما الحل؟ نفكر معًا", "", null, 7]) expect(isSolutionLabel(other), String(other)).toBe(false);
-    expect(SOLUTION_LABELS).toEqual(["الحل", "حل سؤال", "حل السؤال", "حل المهمه", "تتبع الحل", "فكره الحل"]);
+    expect(SOLUTION_LABELS).toEqual(["الحل", "الحلول", "جرب الحل", "حل سؤال", "حل السؤال", "حل المهمه", "تتبع الحل", "فكره الحل", "خطه الحل", "الاجابه علي", "ما يفحص في الحل"]);
     expect(blockText(statement)).not.toContain("SECRET");
     expect(blockText({ ...statement, mode: "solved" })).toContain("SECRETRESULT");
   });
@@ -389,8 +389,7 @@ describe("AI1 RF1 — solution content is never indexed (owner decision 2026-12-
           pages += 1;
           const blocks = Array.isArray(pg.blocks) ? pg.blocks : [];
           const indexed = pagePassages(pg, tally).map(p => p.text).join("\n");
-          const wholePage = isSolutionLabel(pg.title, ["حل سؤال", "حل السؤال"]);
-          const solution = wholePage ? new Map(blocks.map((_, i) => [i, "solutionPage"])) : solutionBlocks(blocks);
+          const solution = pageSolutionBlocks(pg);
           const keptText = blocks.filter((_, i) => !solution.has(i)).map(blockText).join("\n");
           blocks.forEach((b, i) => {
             // Checked independently of solutionBlocks too: a «الحل» window, or a heading / title that opens with a solution label.
@@ -405,14 +404,14 @@ describe("AI1 RF1 — solution content is never indexed (owner decision 2026-12-
       }
     }
     console.log(`[AI1 RF1 solutions] ${pages} pages · excluded blocks by reason ${JSON.stringify(tally)} · ${checked} solution texts checked absent`);
-    for (const reason of ["solutionWindow", "solutionLabel", "inSolutionSection", "answerBeforeLabel", "solutionPage"]) expect(tally[reason] || 0, reason).toBeGreaterThan(0);
+    for (const reason of ["solutionWindow", "solutionLabel", "inSolutionSection", "answerBeforeLabel", "solutionPage", "solvedQuestion"]) expect(tally[reason] || 0, reason).toBeGreaterThan(0);
     expect(checked).toBeGreaterThan(300);
   });
 });
 
 describe("AI1 RF1 — stemmer collisions, tie-breaking and bounds", () => {
   const terms = t => tokenize(t);
-  it("a leading «و» is kept in the main term: «وحدة» no longer meets «حد», «وقت» stays whole; «واجهة» meets «الواجهة»", () => {
+  it("a leading «و» is kept in the term: «وحدة» no longer meets «حد», «وقت» stays whole; «واجهة» meets «الواجهة»", () => {
     expect(terms("وحدة")).toEqual(["وحد"]);
     expect(terms("الوحدة")).toEqual(["وحد"]);
     expect(terms("حد")).toEqual(["حد"]);
@@ -421,7 +420,8 @@ describe("AI1 RF1 — stemmer collisions, tie-breaking and bounds", () => {
     expect(terms("وسيط")).toEqual(terms("الوسيط"));
     expect(terms("واجهة")).toContain(terms("الواجهة")[0]);
     expect(terms("والشبكة")).toEqual(["شبك"]);
-    expect(terms("وشبكة")).toContain("شبك");
+    // RF2: a book word is never read without its «و»; only a question's loose companion is (see the RF2 tests below).
+    expect(terms("وشبكة")).toEqual(["وشبك"]);
     const W = buildIndex([mod("W", "W-m1", [page("W-m1-p1", "المنافذ", [text("b1", "الواجهة الفرعية تنقل الحزم.")]), page("W-m1-p2", "حدود", [text("b1", "حد أعلى للقيمة.")])])]);
     const sw = { courseIndex: c => (c === "W" ? W : null) };
     const scope = [{ courseId: "W", moduleIds: ["W-m1"] }];
@@ -495,5 +495,178 @@ describe("AI1 RF1 — stemmer collisions, tie-breaking and bounds", () => {
     }
     expect(cachedCourseCount()).toBe(before);
     expect(cachedCourseCount()).toBeLessThanOrEqual(courseIds().length);
+  });
+});
+
+// RF2 — the re-review's findings: solved-question pages and «✅ الحل:» were still indexed (MEDIUM); the answer back-fill removed a
+// question's given code (LOW-A); the «و» reading collided at full weight (LOW-B).
+describe("AI1 RF2 — solved questions, «✅ الحل:», given material and the «و» reading", () => {
+  const code = (id, c) => ({ id, type: "code", code: c });
+  const heading = (id, t) => ({ id, type: "heading", text: t });
+  const list = (id, title, items) => ({ id, type: "list", title, items: items.map(t => ({ text: t })) });
+  const sim = (id, title) => ({ id, type: "simulation", title });
+  const ask = (id, prompt) => ({ id, type: "example", mode: "practice", title: "المطلوب", prompt });
+  const indexed = pg => buildIndex([mod("Y", "Y-m1", [pg])]).passages.map(p => p.text).join("\n");
+
+  it("a solved WRITING page: the answer code, the «ما يُفحص في الحل» checklist and what follows go; the statement and its given code stay", () => {
+    const WRITING = page("Y-m1-p1", "أسئلة كتابة محلولة", [
+      heading("h1", "سؤال 1"), ask("s1", "QUESTIONONE اكتب العملية"), code("a1", "SECRETANSWERONE();"),
+      list("k1", "ما يُفحص في الحل", ["SECRETCHECKONE"]), text("w1", "SECRETWHYONE"), sim("t1", "تتبّع SECRETSIMONE"),
+      heading("h2", "سؤال 2"), ask("s2", "QUESTIONTWO أكمل الفراغات"), code("g2", "GIVENBLANKS = _____;"), text("x2", "SECRETTEXTTWO الحل — العملية بعد الإكمال"),
+      code("a2", "SECRETANSWERTWO();"), list("k2", "ما يُفحص في الحل", ["SECRETCHECKTWO"]),
+      heading("h3", "سؤال 3"), ask("s3", "QUESTIONTHREE معطاة الفئة"), code("g3", "class GIVENCLASS {}"),
+      { id: "n3g", type: "callout", title: "في الكتاب", spans: [{ text: "GIVENNOTETHREE" }] }, code("a3", "SECRETANSWERTHREE();"),
+      list("k3", "ما يُفحص في الحل", ["SECRETCHECKTHREE"]), text("e3", "SECRETAFTERTHREE"),
+      text("n3", "خطأ شائع: SECRETMISTAKE"),
+    ]);
+    const all = indexed(WRITING);
+    for (const kept of ["QUESTIONONE", "QUESTIONTWO", "GIVENBLANKS", "QUESTIONTHREE", "GIVENCLASS", "GIVENNOTETHREE"]) expect(all, kept).toContain(kept);
+    for (const gone of ["SECRETANSWERONE", "SECRETCHECKONE", "SECRETWHYONE", "SECRETSIMONE", "SECRETTEXTTWO", "SECRETANSWERTWO", "SECRETCHECKTWO",
+      "SECRETANSWERTHREE", "SECRETCHECKTHREE", "SECRETAFTERTHREE", "SECRETMISTAKE", "ما يُفحص في الحل"]) expect(all, gone).not.toContain(gone);
+    expect(solutionBlocks(WRITING.blocks).get(2)).toBe("answerBeforeLabel");
+    expect(solutionBlocks(WRITING.blocks).get(3)).toBe("solutionLabel");
+  });
+
+  it("LOW-A: on a solved TRACING page «الحل» does not remove the question's given code, table or figure; the answer and its trace go", () => {
+    const TRACING = page("Y-m1-p2", "أسئلة تتبّع محلولة", [
+      heading("h1", "سؤال 1"), { id: "s1", type: "example", mode: "practice", title: "سؤال 3 من الكتاب", prompt: "QUESTIONTRACE تتبّع" },
+      code("g1", "GIVENTRACECODE();"), { id: "g2", type: "table", rows: [["GIVENTABLE"]] },
+      { id: "g3", type: "interactive-diagram", title: "GIVENFIGURE" }, { id: "n1", type: "callout", title: "في الكتاب", spans: [{ text: "GIVENNOTE" }] },
+      { id: "a1", type: "example", mode: "solved", title: "الحل", prompt: "SECRETTRACEANSWER" }, code("a2", "SECRETOUTPUT"), sim("t1", "تتبّع الحل: SECRETSTEPS"),
+    ]);
+    const all = indexed(TRACING);
+    for (const kept of ["QUESTIONTRACE", "GIVENTRACECODE", "GIVENNOTE"]) expect(all, kept).toContain(kept);
+    for (const gone of ["SECRETTRACEANSWER", "SECRETOUTPUT", "SECRETSTEPS"]) expect(all, gone).not.toContain(gone);
+    const reasons = solutionBlocks(TRACING.blocks);
+    for (const given of [2, 3, 4, 5]) expect(reasons.has(given), "given block " + given).toBe(false);
+  });
+
+  it("«✅ الحل:» as its own line opens the solution; after question text in one block, the text before the mark stays", () => {
+    const LINE = page("Y-m1-p3", "تمارين محلولة", [
+      heading("h1", "🟦 السؤال الأول"), text("q1", "❓ QUESTIONLINE اكتب برنامجًا"), text("l1", "✅ الحل:"), code("c1", "SECRETLINECODE"),
+      heading("h2", "🟦 السؤال الثاني"), text("q2", "❓ QUESTIONINLINE اكتب برنامجًا. ✅ الحل: SECRETINLINE"), code("c2", "SECRETINLINECODE"),
+      heading("h3", "شرح"), text("t3", "ما الحل؟ الحل: KEPTPROSE بلا علامة"),
+    ]);
+    const all = indexed(LINE);
+    for (const kept of ["QUESTIONLINE", "QUESTIONINLINE", "KEPTPROSE"]) expect(all, kept).toContain(kept);
+    for (const gone of ["✅ الحل", "SECRETLINECODE", "SECRETINLINE", "SECRETINLINECODE"]) expect(all, gone).not.toContain(gone);
+    expect(solutionCut("✅ الحل:")).toBe(0);
+    expect(solutionCut("الحل:")).toBe(0);
+    expect(solutionCut("سؤال. ✅ الحل: x")).toBe("سؤال. ".length);
+    expect(solutionCut("✅ الناتج true")).toBe(-1);
+    expect(solutionCut("✅ شروط الحل:")).toBe(-1);
+    expect(solutionCut("المشكلة: بطء. الحل: سويتش Server")).toBe(-1);
+    expect(solutionCut(null)).toBe(-1);
+  });
+
+  it("solved questions: «تمرين …», «بجروت …», «الأسئلة والحلول» and every solved example of a «بجروت» page keep only their statement", () => {
+    const solved = (id, title) => ({ id, type: "example", mode: "solved", title, prompt: "QUESTION" + id, steps: [{ text: "SECRETSTEP" + id }], result: "SECRETRESULT" + id });
+    const EXERCISES = page("Y-m1-p4", "تمارين", [
+      solved("A", "تمرين ج"), text("fA", "SECRETFOLLOWA"), heading("h1", "شرح"), text("tA", "KEPTTEACHING"),
+      solved("B", "الأسئلة والحلول"), solved("C", "بجروت 2018"), text("fC", "SECRETFOLLOWC"),
+      heading("h2", "أمثلة"), solved("D", "مثال محلول: الجمع"), solved("E", "المهمة 4"),
+    ]);
+    const EXAM = page("Y-m1-p5", "بجروت صيف 2010: أوتومات", [text("q", "QUESTIONEXAM"), solved("F", "الأسئلة"),
+      { id: "r", type: "guided", guidedType: "reveal", title: "البند (4)", steps: ["SECRETREVEAL"] }]);
+    const all = indexed(EXERCISES) + "\n" + indexed(EXAM);
+    for (const kept of ["QUESTIONA", "QUESTIONB", "QUESTIONC", "QUESTIONF", "QUESTIONEXAM", "KEPTTEACHING", "SECRETSTEPD", "SECRETSTEPE"]) expect(all, kept).toContain(kept);
+    for (const gone of ["SECRETSTEPA", "SECRETRESULTA", "SECRETFOLLOWA", "SECRETSTEPB", "SECRETSTEPC", "SECRETFOLLOWC", "SECRETSTEPF", "SECRETREVEAL"]) expect(all, gone).not.toContain(gone);
+    expect(pageSolutionBlocks(EXAM).get(1)).toBe("solvedQuestion");
+    expect(pageSolutionBlocks(page("p", "تمارين", EXAM.blocks)).has(1)).toBe(false);
+  });
+
+  it("new labels are whole words and narrow: «الحلول», «الإجابة على …», «… : الحل», «جرّب الحل», «خطة الحل», the checklist", () => {
+    const LABELS = page("Y-m1-p6", "لغات", [
+      ask("s", "QUESTIONLABELS"), { id: "x1", type: "example", mode: "solved", title: "الحلول", steps: [{ text: "SECRETLIST" }] }, text("t1", "KEPTAFTERLIST"),
+      { id: "x2", type: "callout", title: "الإجابة على الأمثلة الأربعة", spans: [{ text: "SECRETANSWERS" }] }, text("t2", "KEPTAFTERANSWERS"),
+      sim("x3", "بجروت 2010: الحل"), sim("x4", "جرّب الحل"), list("x5", "خطة الحل: مروران", ["SECRETPLAN"]), code("x6", "SECRETPLANCODE"),
+      ask("s2", "QUESTIONAFTER اكتب"),
+      heading("h", "ملاحظات"), { id: "k1", type: "callout", title: "طريقة الحل", spans: [{ text: "KEPTMETHOD" }] },
+      list("k2", "افحص حلّك قبل أن تفتح نافذة الحل", ["KEPTSELFCHECK"]), list("k3", "ثلاث ملاحظات على الحل", ["KEPTNOTES"]),
+      { id: "k4", type: "callout", title: "انتبه: ما اعتمدناه في الحل", spans: [{ text: "KEPTASSUMPTION" }] },
+      { id: "k5", type: "callout", title: "أحد الحلول", spans: [{ text: "KEPTONEWAY" }] },
+    ]);
+    const all = indexed(LABELS);
+    for (const kept of ["QUESTIONLABELS", "QUESTIONAFTER", "KEPTAFTERLIST", "KEPTAFTERANSWERS", "KEPTMETHOD", "KEPTSELFCHECK", "KEPTNOTES", "KEPTASSUMPTION", "KEPTONEWAY"]) expect(all, kept).toContain(kept);
+    for (const gone of ["SECRETLIST", "SECRETANSWERS", "بجروت 2010", "جرّب الحل", "SECRETPLAN", "SECRETPLANCODE"]) expect(all, gone).not.toContain(gone);
+    for (const other of ["الحلولية", "حلول مقترحة للتمرين", "الإجابة", "افحص حلّك قبل أن تفتح نافذة الحل", "طريقة الحل", "جرّب الحلقة"]) expect(isSolutionLabel(other), other).toBe(false);
+  });
+
+  // INDEPENDENT of the exclusion code: named pages of the deployed books, named solution snippets that must be ABSENT from the
+  // course's indexed passages and named question texts of the same pages that must be PRESENT. Read from the reviewer's findings.
+  const passagesOf = (courseId, pageId) => courseIndex(courseId).passages.filter(p => p.pageId === pageId).map(p => p.text).join("\n");
+  const PIN = [
+    ["899271d", "899271d-m04-l05-p03", ["public static int SumOdd(Stack<int> st)", "public static Stack<Student> Passed(Stack<Student> st)", "ما يُفحص في الحل"],
+      ["وتعيد مجموع الأعداد الفردية الموجودة فيها", "public class Student"]],
+    ["899271d", "899271d-m05-l06-p03", ["public static int GetMax(Queue<int> Q)", "Stack<int> s = new Stack<int>();", "ما يُفحص في الحل"],
+      ["تعيد العملية العدد الأكبر داخل الدور", "رأس العملية المطلوبة: ⁦public static bool IsSymmetric(Queue<int> q)⁩"]],
+    ["899371", "899371-m06-l01-p04", ["✅ الحل", "Count of positive numbers", "int max = int.MinValue;"],
+      ["اكتب برنامجًا يستقبل أعدادًا صحيحة من المستخدم، ويعدّ كم عدد الأعداد الموجبة"]],
+    ["899271", "899271-m04-l01-p03", ["غير صحيح: ab ∈ L1"], ["تابع المثال 2: لكل ادعاء حدّد هل هو صحيح، وعلّل."]],
+    ["899271", "899271-m06-l02-p01", ["L1 منتظمة (لا مقارنة"], ["الأوتومات الحتمي لا يتذكّر إلا بحالاته"]],
+    ["899271", "899271-m03-l06-p01", ["نختار القيم الصغرى للمعاملات", "بجروت 2010: الحل"], ["أمامك اللغة L فوق الأبجدية {0,$}"]],
+    ["899271", "899271-m05-l04-p01", ["الكلمة 001001 في اللغة"], ["ما أقصر طول لكلمة يقبلها الأوتومات"]],
+    ["899271d", "899271d-m01-l06-p01", ["تفحص هل الرقم ⁦x⁩ يظهر بين منازل العدد", "* * * * *"],
+      ["public static bool What1(int x, int num)", "400 | 200 | 100 | 25", "public static void DrawTopHalf(int Num, int Row)"]],
+    ["899271d", "899271d-m03-l07-p01", ["المتغيّر ⁦f⁩ يحفظ قيمة الخلية الأولى"], ["public static bool What(Node<int> Head)", "القائمة المعطاة في السؤال 2"]],
+    ["899271d", "899271d-m01-l06-p03", ["public static int F1(int Low, int High)", "الحلقة تمرّ على كل i من Low إلى High"],
+      ["public static int F1_Iterative(int Low, int High)"]],
+  ];
+  it("PIN (independent): named solutions of ten deployed pages are absent, and their questions and given code are present", () => {
+    for (const [courseId, pageId, absent, present] of PIN) {
+      const t = passagesOf(courseId, pageId);
+      expect(t.length, pageId).toBeGreaterThan(0);
+      for (const a of absent) expect(t.includes(a), pageId + " must not hold " + a).toBe(false);
+      for (const p of present) expect(t.includes(p), pageId + " must hold " + p).toBe(true);
+    }
+    expect(PIN.length).toBeGreaterThanOrEqual(6);
+  });
+
+  it("PIN (independent): no passage of any course starts a line with «ما يُفحص في الحل» or holds «✅ الحل»; every solved-question page loses text", () => {
+    let solvedPages = 0;
+    for (const c of courseIds()) {
+      for (const p of courseIndex(c).passages) {
+        expect(p.text.includes("✅ الحل"), p.id).toBe(false);
+        expect(p.text.split("\n").some(line => line.startsWith("ما يُفحص في الحل")), p.id).toBe(false);
+      }
+      for (const { module } of readCourseModules(DATA_DIR, c)) for (const lesson of module.lessons) for (const pg of lesson.pages || []) {
+        if (!/^(أسئلة .*محلولة|تمارين محلولة)$/.test(pg.title)) continue;
+        solvedPages += 1;
+        const full = (pg.blocks || []).map(blockText).filter(Boolean).join("\n").length;
+        const kept = pagePassages(pg).map(p => p.text).join("\n").length;
+        expect(kept, pg.id).toBeLessThan(full * 0.8);
+      }
+    }
+    expect(solvedPages).toBe(15);
+  });
+
+  it("LOW-B: a book word is never read without its «و»; a question's loose companion needs 3+ letters and weighs half", () => {
+    expect(wawCompanions("وحدات")).toEqual([]);
+    expect(wawCompanions("وشبكة")).toEqual([["وشبك", "~شبك"]]);
+    expect(wawCompanions("وقت")).toEqual([]);
+    expect(wawCompanions("الواجهة")).toEqual([]);
+    const B = buildIndex([mod("V", "V-m1", [
+      page("V-m1-p1", "عام", [text("b1", "وحدات القياس")]), page("V-m1-p2", "عام", [text("b1", "حد أعلى")]),
+      page("V-m1-p3", "عام", [text("b1", "قيمة واحدة فقط")]), page("V-m1-p4", "عام", [text("b1", "أحد الطلاب")]),
+      page("V-m1-p5", "عام", [text("b1", "وزارة التعليم")]), page("V-m1-p6", "عام", [text("b1", "زار المتحف")]),
+      page("V-m1-p7", "عام", [text("b1", "وسيلة نقل")]), page("V-m1-p8", "عام", [text("b1", "سيل جارف")]),
+      page("V-m1-p9", "عام", [text("b1", "الشبكة المحلية")]), page("V-m1-p10", "عام", [text("b1", "الواجهة الفرعية")]),
+    ])]);
+    const sv = { courseIndex: c => (c === "V" ? B : null) };
+    const scope = [{ courseId: "V", moduleIds: ["V-m1"] }];
+    const pages = q => searchPassages(q, scope, { k: 10, ...sv }).map(r => r.pageId);
+    // a question's bare word never meets a book's «و» word
+    expect(pages("حد")).toEqual(["V-m1-p2"]);
+    expect(pages("أحد")).toEqual(["V-m1-p4"]);
+    expect(pages("زار")).toEqual(["V-m1-p6"]);
+    expect(pages("سيل")).toEqual(["V-m1-p8"]);
+    // a question's «و» word: its own reading first; a 2-letter stem gives nothing
+    expect(pages("وحدات")).toEqual(["V-m1-p1"]);
+    expect(pages("واحدة")[0]).toBe("V-m1-p3");
+    expect(pages("وزارة")[0]).toBe("V-m1-p5");
+    expect(pages("وسيلة")[0]).toBe("V-m1-p7");
+    // «و» + word still meets the word; «واجهة» still meets «الواجهة»
+    expect(pages("وشبكة")).toEqual(["V-m1-p9"]);
+    expect(pages("واجهة")).toEqual(["V-m1-p10"]);
   });
 });

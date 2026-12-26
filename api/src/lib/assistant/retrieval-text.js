@@ -13,10 +13,12 @@
 //   5. Arabic light stemming: the light stemmer of Larkey et al. (the «Light10» rules) — ONE prefix of «ال وال بال كال فال لل» (at least 2
 //      letters stay), then the suffixes «ها ان ات ون ين يه ه ي» in that order (each only if 2+ letters stay; «ان ين ون يه» only if 3+
 //      stay, so «مكان» and «بيان» keep theirs), with two additions: the alef of an accusative tanween («عددًا») and an attached two-letter
-//      pronoun («هما هم هن كما كم») are removed before those suffixes. The conjunction «و» (RF1): a leading «و» is as often the word's
-//      own letter («وحدة», «وسيط», «واجهة») as «and» («وشبكة»), so the main term keeps it, and a word of 5+ letters also gives the stem
-//      without it — «واجهة» meets «الواجهة», «وشبكة» meets «شبكة», and «وحدة» no longer meets «حد». This is how «الشبكة», «شبكات»,
-//      «للشبكة» and «والشبكه» meet. A Latin word of 4+ letters loses a plural «s» (not «ss»): «routers» → «router». Digits, code and
+//      pronoun («هما هم هن كما كم») are removed before those suffixes. The conjunction «و» (RF1, RF2): a leading «و» is as often the
+//      word's own letter («وحدة», «وسيط», «واجهة», «وزارة») as «and» («وشبكة»), so the term keeps it — «واجهة» meets «الواجهة» — and
+//      a book word never gives a stem without it. Only a QUESTION word of 5+ letters also gives its stem without «و», as a LOOSE
+//      term (step 6, half weight) and only when 3+ letters stay (wawCompanions): «وشبكة» in a question meets «شبكة», while «حد»,
+//      «احد», «زار», «سيل» never meet a book's «وحدات», «واحدة», «وزارة», «وسيلة». This is how «الشبكة», «شبكات», «للشبكة» and
+//      «والشبكه» meet. A Latin word of 4+ letters loses a plural «s» (not «ss»): «routers» → «router». Digits, code and
 //      command tokens are kept as they are.
 const { normalizeSearchText } = require("../shared-finalization/learning/content/searchNormalize");
 
@@ -54,6 +56,8 @@ const STOP_WORDS = new Set([
 const PREFIXES = ["ال", "وال", "بال", "كال", "فال", "لل", "و"];
 /** The conjunction «و» is removed only from a word of this many letters or more («وشبكة» → «شبك»; «وحدة», «وقت» keep it). */
 const WAW_MIN_LENGTH = 5;
+/** …and only when the stem without it keeps this many letters («وحدات» → «حد» is not a reading). */
+const WAW_MIN_STEM = 3;
 /** Attached pronouns of two letters, removed first when 3+ letters stay («مجموعهما» → «مجموع», «منازلهم» → «منازل»). */
 const PRONOUNS = ["هما", "كما", "هم", "هن", "كم"];
 const SUFFIXES = ["ها", "ان", "ات", "ون", "ين", "يه", "ه", "ي"];
@@ -63,8 +67,8 @@ const LONG_STEM_SUFFIXES = new Set(["ان", "ين", "ون", "يه"]);
 
 /**
  * Step 5 — the Arabic light stem of one folded Arabic token. The one-letter prefix «و» is removed only when `stripWaw` is set: a
- * leading «و» is as often the word's own first letter («وحدة», «وسيط», «واجهة») as the conjunction «and» («وشبكة»), so termsOf
- * keeps it in the main term and adds the stripped stem only for a word long enough to be «و» + a word of 4+ letters.
+ * leading «و» is as often the word's own first letter («وحدة», «وسيط», «واجهة») as the conjunction «and» («وشبكة»), so the term
+ * keeps it, and only a question's loose companion (wawCompanions) is read without it.
  */
 function stemArabic(word, stripWaw = false) {
   let w = word;
@@ -81,19 +85,15 @@ function stemArabic(word, stripWaw = false) {
 }
 const stemLatin = word => (/^[a-z]{4,}s$/.test(word) && !word.endsWith("ss") ? word.slice(0, -1) : word);
 
-/** The terms of one token: none (a stop word), one, or for a word that may begin with the conjunction «و» its two readings. */
-function termsOf(piece) {
-  if (!piece || STOP_WORDS.has(piece)) return [];
-  if (ARABIC.test(piece)) {
-    const out = [];
-    for (const stem of [stemArabic(piece), stemArabic(piece, true)]) if (stem && !STOP_WORDS.has(stem) && !out.includes(stem)) out.push(stem);
-    return out;
-  }
-  return HAS_WORD.test(piece) ? [stemLatin(piece)] : [];
+/** The term of one token: none (a stop word) or one. */
+function termOf(piece) {
+  if (!piece || STOP_WORDS.has(piece)) return "";
+  if (ARABIC.test(piece)) { const stem = stemArabic(piece); return stem && !STOP_WORDS.has(stem) ? stem : ""; }
+  return HAS_WORD.test(piece) ? stemLatin(piece) : "";
 }
 
-/** The search terms of a text, in order (a term may repeat). The same function reads the books and the questions. */
-function tokenize(text) {
+/** The pieces of a text that become terms, in order: each token, then the distinct parts of a compound token (step 3). */
+function pieces(text) {
   const folded = foldText(text).replace(/[^\p{L}\p{N}\p{M}.#+_/\s-]+/gu, " ");
   const out = [];
   for (const raw of folded.split(/\s+/)) {
@@ -102,15 +102,38 @@ function tokenize(text) {
       // trailing sentence dots / dashes and leading dots belong to the sentence, not the token («IPv4.» → «ipv4»); a leading «/» stays («/24»).
       const token = run.replace(/[.\-_/]+$/, "").replace(/^[.\-_]+/, "");
       if (!token) continue;
-      const whole = termsOf(token);
-      out.push(...whole);
-      if (COMPOUND_SPLIT.test(token)) {
-        const seen = new Set(whole);
-        for (const part of token.split(COMPOUND_SPLIT)) {
-          for (const t of part && part !== token ? termsOf(part) : []) if (!seen.has(t)) { seen.add(t); out.push(t); }
-        }
-      }
+      out.push([token, true]);
+      if (COMPOUND_SPLIT.test(token)) for (const part of token.split(COMPOUND_SPLIT)) if (part && part !== token) out.push([part, false]);
     }
+  }
+  return out;
+}
+
+/** The search terms of a text, in order (a term may repeat). The same function reads the books and the questions. */
+function tokenize(text) {
+  const out = [];
+  let seen = null;
+  for (const [piece, whole] of pieces(text)) {
+    const t = termOf(piece);
+    if (whole) { seen = new Set(t ? [t] : []); if (t) out.push(t); continue; }
+    if (t && !seen.has(t)) { seen.add(t); out.push(t); }
+  }
+  return out;
+}
+
+/**
+ * The QUESTION's «و» companions (step 5): for each question word of WAW_MIN_LENGTH+ letters that begins with «و», its stem without
+ * the «و» when WAW_MIN_STEM+ letters stay, as the loose term of that stem (step 6) — pairs [term, loose companion]. Books never get
+ * one, so a question's «حد» or «احد» never meets a book's «وحدات» or «واحدة»; a question's «وشبكة» meets a book's «شبكة» at the
+ * loose weight.
+ */
+function wawCompanions(text) {
+  const out = [];
+  for (const [piece] of pieces(text)) {
+    if (!ARABIC.test(piece) || piece[0] !== "و" || piece.length < WAW_MIN_LENGTH) continue;
+    const term = termOf(piece), stem = stemArabic(piece, true);
+    if (!term || stem === term || stem.length < WAW_MIN_STEM || STOP_WORDS.has(stem)) continue;
+    out.push([term, looseTerms([stem])[0]]);
   }
   return out;
 }
@@ -129,4 +152,4 @@ function looseTerms(terms) {
   return out;
 }
 
-module.exports = { foldText, tokenize, looseTerms, stemArabic, STOP_WORDS };
+module.exports = { foldText, tokenize, looseTerms, wawCompanions, stemArabic, STOP_WORDS };
