@@ -270,15 +270,15 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
   /** One component of one student: the cells typed into (exam, and magen where the rule has one), or what stands there. */
   const componentCell = (c: CompiledRules, s: (typeof students)[number], col: EntryColumn, subjectId: string, column: number) => {
     const dataCol = subjectId + ":" + columnKey(col);
-    if (col.kind === "subject") { const source = subjectCell(c, s.record.grades as StudentGrades, col.subjectId); return <td key={columnKey(col)} className={"eb-bg-cell is-" + source.tone}>{source.text}</td>; }
+    if (col.kind === "subject") { const source = subjectCell(c, s.record.grades as StudentGrades, col.subjectId); return <td key={columnKey(col)} data-label={"نهائي " + subjectName(c, col.subjectId)} className={"eb-bg-cell is-" + source.tone}>{source.text}</td>; }
     const cell = entryCell(c, s.record, col.key);
     const name = questionnaireName(c, col.key);
-    if (!cell.editable) return <td key={columnKey(col)} className="eb-bg-cell"><span>{cell.shown}</span><button type="button" className="eb-bg-link" onClick={() => onOpenStudent(s.userId)}>{cell.attempts} محاولات: افتح البطاقة</button></td>;
+    if (!cell.editable) return <td key={columnKey(col)} data-label={name} className="eb-bg-cell"><span>{cell.shown}</span><button type="button" className="eb-bg-link" onClick={() => onOpenStudent(s.userId)}>{cell.attempts} محاولات: افتح البطاقة</button></td>;
     const examKey = draftKey(s.userId, col.key), magenKey = draftKey(s.userId, col.key, "magen");
     const erased = parseCell(drafts[examKey] || "").kind === "status";   // a status word stands with no magen beside it
     const typed = Object.prototype.hasOwnProperty.call(drafts, examKey), typedMagen = Object.prototype.hasOwnProperty.call(drafts, magenKey);
     return (
-      <td key={columnKey(col)} className={"eb-bg-cell is-edit" + (typed || typedMagen ? " is-dirty" : "") + (invalid.has(examKey) || invalid.has(magenKey) ? " is-invalid" : "")}>
+      <td key={columnKey(col)} data-label={name} className={"eb-bg-cell is-edit" + (typed || typedMagen ? " is-dirty" : "") + (invalid.has(examKey) || invalid.has(magenKey) ? " is-invalid" : "")}>
         <input type="text" className="eb-bg-input" dir="auto" inputMode="text" autoComplete="off" aria-label={"علامة " + s.displayName + " في «" + name + "»"} aria-invalid={invalid.has(examKey) || undefined}
           data-col={dataCol + ":e"} data-cell={examKey} onFocus={() => { typing.current = null; }} onPaste={e => onPaste(e, s.userId, subjectId, column, "exam")} value={typed ? drafts[examKey] : cell.shown} disabled={busy} onChange={e => type(examKey, e.target.value === cell.shown ? "" : e.target.value)} onKeyDown={onKey} />
         {col.hasMagen && (magen || invalid.has(magenKey)) ? (
@@ -298,7 +298,7 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
     const draft = studentDraft(c, s.userId, s.record, drafts, allQuestionnaires);
     const saved = subjectCell(c, s.record.grades as StudentGrades, subjectId);
     const after = draft.ops.length ? subjectCell(c, draft.grades, subjectId) : null;
-    return { saved, after, td: <td key={"f:" + subjectId} className={"eb-bg-cell is-final is-" + saved.tone}>{saved.text}{after && after.text !== saved.text ? <span className="eb-bg-cell-note">بعد الحفظ: {after.text}</span> : null}</td> };
+    return { saved, after, td: <td key={"f:" + subjectId} data-label={"النهائي: " + subjectName(c, subjectId)} className={"eb-bg-cell is-final is-" + saved.tone}>{saved.text}{after && after.text !== saved.text ? <span className="eb-bg-cell-note">بعد الحفظ: {after.text}</span> : null}</td> };
   };
   const studentHead = (s: (typeof students)[number]) => (
     <th scope="row" className="eb-bg-sticky">
@@ -407,7 +407,7 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
           </div>
         )}
         <div className="eb-bg-scroll is-sheet" role="region" aria-label={"إدخال علامات كل المواد: " + room.name} tabIndex={0}>
-          <table className="eb-bg-table is-entry is-sheet">
+          <table className="eb-bg-table is-cards is-entry is-sheet">
             <caption className="eb-visually-hidden">علامات كل المواد لطلاب {room.name}: مكوّنات كل مادة ونهائيها</caption>
             <thead>
               <tr>
@@ -445,7 +445,7 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
         </>
       ) : !entry || !compiled ? (
         <div className="eb-bg-scroll" role="region" aria-label={"نظرة عامة: " + room.name} tabIndex={0}>
-          <table className="eb-bg-table">
+          <table className="eb-bg-table is-cards">
             <caption className="eb-visually-hidden">نهائيات المواد وحالة الشهادة لطلاب {room.name}</caption>
             <thead><tr>
               <th scope="col" className="eb-bg-sticky">الطالب</th>
@@ -456,11 +456,11 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
               {visible.map(s => (
                 <tr key={s.userId}>
                   <th scope="row" className="eb-bg-sticky"><button type="button" className="eb-bg-student" onClick={() => onOpenStudent(s.userId)}><bdi>{s.displayName}</bdi></button></th>
-                  <td>{s.results ? <StatusBadge tone={CERTIFICATE_TONE[s.results.certificate.status]}>{CERTIFICATE_LABEL[s.results.certificate.status]}</StatusBadge> : "—"}</td>
+                  <td data-label="الشهادة">{s.results ? <StatusBadge tone={CERTIFICATE_TONE[s.results.certificate.status]}>{CERTIFICATE_LABEL[s.results.certificate.status]}</StatusBadge> : "—"}</td>
                   {compiled && subjects.map(id => {
                     if (!studentTakes(compiled, s.record, id)) return <td key={id} className="eb-bg-cell is-none" />;
                     const cell = subjectCell(compiled, s.record.grades as StudentGrades, id);
-                    return <td key={id} className={"eb-bg-cell is-" + cell.tone} title={requiredText(cell.required)}>{cell.text}{cell.tone === "fail" && cell.result.final !== null ? <span className="eb-bg-cell-note">راسب</span> : null}</td>;
+                    return <td key={id} data-label={subjectName(compiled, id)} className={"eb-bg-cell is-" + cell.tone} title={requiredText(cell.required)}>{cell.text}{cell.tone === "fail" && cell.result.final !== null ? <span className="eb-bg-cell-note">راسب</span> : null}</td>;
                   })}
                 </tr>
               ))}
@@ -469,7 +469,7 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
         </div>
       ) : (
         <div className="eb-bg-scroll" role="region" aria-label={"إدخال علامات " + subjectName(compiled, view) + ": " + room.name} tabIndex={0}>
-          <table className="eb-bg-table is-entry">
+          <table className="eb-bg-table is-cards is-entry">
             <caption className="eb-visually-hidden">علامات {subjectName(compiled, view)} لطلاب {room.name}</caption>
             <thead><tr>
               <th scope="col" className="eb-bg-sticky">الطالب</th>
@@ -484,8 +484,8 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
                   <tr key={s.userId}>
                     {studentHead(s)}
                     {columns.map((col, i) => componentCell(compiled, s, col, view, i))}
-                    <td className={"eb-bg-cell is-final is-" + saved.tone}>{saved.text}{after && after.text !== saved.text ? <span className="eb-bg-cell-note">بعد الحفظ: {after.text}</span> : null}</td>
-                    <td className="eb-bg-cell is-required">{requiredText((after || saved).required)}</td>
+                    <td data-label="النهائي" className={"eb-bg-cell is-final is-" + saved.tone}>{saved.text}{after && after.text !== saved.text ? <span className="eb-bg-cell-note">بعد الحفظ: {after.text}</span> : null}</td>
+                    <td data-label="المطلوب" className="eb-bg-cell is-required">{requiredText((after || saved).required)}</td>
                   </tr>
                 );
               })}
@@ -493,7 +493,7 @@ export default function BagrutClassTable({ token, scopeRef, compiled, homerooms,
           </table>
         </div>
       )}
-      {(entry || onSheet) && <p className="eb-bg-hint">اكتب العلامة (0–100) أو كلمة الحالة: <bdi>חסם</bdi> / محجوب، <bdi>חשד</bdi> / اشتباه، غائب، معفى. مفتاح Enter ينتقل إلى الطالب التالي (Shift+Enter إلى السابق)، ومفتاح Tab إلى الخانة التالية للطالب نفسه، والأسهم بين الخانات. للصق من إكسل: انسخ خانات موضوع واحد (ويجوز معها عمود الأسماء أولًا) والصقها في أول خانة. Ctrl+Z يتراجع عمّا لم يُحفظ. مرّر المؤشر على رأس العمود لترى اسم الاستمارة ورقمها ووزنها. الخانة الفارغة لا تُحسب صفرًا، والمحفوظ يُرسَل بزر «حفظ العلامات» مرة واحدة لكل الصف.</p>}
+      {(entry || onSheet) && <p className="eb-bg-hint">اكتب العلامة (0–100) أو كلمة الحالة: <bdi>חסם</bdi> / محجوب، <bdi>חשד</bdi> / اشتباه، غائب، معفى. مفتاح Enter ينتقل إلى الطالب التالي (Shift+Enter إلى السابق)، ومفتاح Tab إلى الخانة التالية للطالب نفسه، والأسهم بين الخانات. للصق من إكسل: انسخ خانات موضوع واحد (ويجوز معها عمود الأسماء أولًا) والصقها في أول خانة. Ctrl+Z يتراجع عمّا لم يُحفظ.<span className="eb-bg-hover-hint"> مرّر المؤشر على رأس العمود لترى اسم الاستمارة ورقمها ووزنها.</span> الخانة الفارغة لا تُحسب صفرًا، والمحفوظ يُرسَل بزر «حفظ العلامات» مرة واحدة لكل الصف.</p>}
     </div>
   );
 }

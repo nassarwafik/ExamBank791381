@@ -1,3 +1,4 @@
+import { dateText } from "../student/studentBagrutView";
 import { Suspense, lazy, useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { IconPlus, IconWarning } from "../icons";
@@ -39,7 +40,7 @@ type Issued = { name: string; code: string };
 type Pending = { kind: "homeroom"; cohortId: string; classId: string; label: string } | { kind: "coordinator"; cohortId: string; accountId: string; label: string } | { kind: "principal"; cohortId: string; accountId: string; label: string } | { kind: "subjectTeacher"; cohortId: string; accountId: string; label: string } | { kind: "reset"; accountId: string; label: string };
 
 /** BGR38 — a calendar day of an ISO moment (the date the owner reads on a card). */
-const dayText = (iso: string) => iso.slice(0, 10);
+const dayText = (iso: string) => dateText(iso.slice(0, 10));
 /** BGR40 — saves a JSON document as a file on the owner's device. */
 function saveJson(doc: unknown, name: string) {
   const blob = new Blob([JSON.stringify(doc, null, 2) + "\n"], { type: "application/json;charset=utf-8" });

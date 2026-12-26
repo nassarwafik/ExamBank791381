@@ -29,6 +29,8 @@
 //  14. BGR51: the simulator on a student's card: two scenarios side by side, another plan, the shortest route; nothing stored.
 //  15. BGR53: the principal's page names nobody and fits a phone; the coordinator's reports keep the week's snapshot once.
 //  17. BGR58: a learning material suggested, sent and opened (runs before 16, which leaves enforcement on).
+//  18. BGR56: the module on a phone: every table is cards within the screen, no field wider than its place, a long list shows ten; the
+//      desktop keeps its tables (runs before 16 too).
 //  16. BGR61: with enforcement on, an account that lacks permissions: the coordinator's page and the owner's card both name them.
 // Tools are measuring instruments, not project dependencies: PLAYWRIGHT_CORE_DIR and AXE_CORE_DIR each name a directory whose
 // node_modules holds playwright-core / axe-core; CHROMIUM_PATH the browser. Output: HARNESS_OUT/<LABEL>/record.json (+ screenshots).
@@ -159,7 +161,9 @@ async function open(t, { width = 1440, height = 900, hash = "#/bagrut", role = "
 const tab = (page, name) => page.getByRole("tab", { name, exact: true });
 const selectedTab = page => page.evaluate(() => ([...document.querySelectorAll('[role="tab"]')].find(t => t.getAttribute("aria-selected") === "true")?.textContent || "").trim());
 const mainText = page => page.evaluate(() => document.querySelector("main")?.innerText || document.body.innerText);
-const overflow = page => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+// Against the width that was ASKED for: a phone's page that is too wide widens its own `innerWidth` with it (BGR56), and the comparison
+// with that never failed.
+const overflow = page => page.evaluate(width => document.documentElement.scrollWidth - width, page.viewportSize().width);
 const ask = (page, t, method, url, body) => page.evaluate(async ([tk, m, u, b]) => {
   const r = await fetch(u, { method: m, headers: { "content-type": "application/json", authorization: "Bearer " + tk, "x-builder-token": tk }, body: b ? JSON.stringify(b) : undefined });
   let json = null; try { json = await r.json(); } catch { /* not JSON */ }
@@ -702,6 +706,55 @@ console.log("17 a learning material: suggested on the student's card, sent by th
       await s.page.getByRole("heading", { name: /الأعداد والموازين/ }).first().waitFor({ timeout: 20000 });
       check(where + " opened", true, "the link opens the unit in the reader");
       await s.ctx.close();
+    });
+  }
+}
+
+console.log("18 a phone: the tables are cards, nothing leaves the screen; the desktop keeps its tables");
+{
+  const layer = "#/bagrut/" + cohortId + "/layer/", room = "#/bagrut/" + cohortId + "/class/cA/", toFinals = page => page.getByRole("button", { name: "عرض النهائيات فقط" }).click();
+  const VIEWS = [["dashboard", CARMEL, layer + "dashboard"], ["reports", CARMEL, layer + "reports"], ["changes", CARMEL, layer + "changes"], ["rules", CARMEL, layer + "rules"], ["sheet", ALIA, room + "table"],
+    ["finals", ALIA, room + "table", toFinals], ["one subject", ALIA, room + "table", page => page.getByLabel("العرض").selectOption("ict")], ["card", ALIA, room + "table/student/s101"]];
+  for (const [width, theme] of [[1440, "light"], [390, "light"], [390, "dark"], [320, "light"]]) for (const [name, who, hash, then] of VIEWS) {
+    const where = "18 " + name + " at " + width + " " + theme, phone = width < 600;
+    await attempt(where, async () => {
+      const { ctx, page } = await open(token[who], { width, height: phone ? 844 : 900, hash });
+      await page.evaluate(t => document.documentElement.setAttribute("data-theme", t), theme);
+      await page.locator(name === "card" ? "#eb-bg-card-status" : name === "rules" ? "#eb-bg-sessions" : ".eb-bg-table").first().waitFor({ timeout: 20000 });
+      if (then) await then(page);
+      await page.evaluate(() => document.querySelectorAll("main details:not([open])").forEach(d => { d.open = true; }));
+      await page.waitForTimeout(700);   // what a fold reads when it opens, and the colours of the theme
+      const o = await overflow(page);
+      check(where + " overflow", o <= 0, o > 0 ? "horizontal overflow " + o + " px" : "no horizontal overflow");
+      const seen = await page.evaluate(isPhone => {
+        const shown = e => e.getClientRects().length > 0, bad = [];
+        for (const e of document.querySelectorAll(".eb-bg-page :is(select, input, textarea, button)")) { const r = e.getBoundingClientRect(); if (shown(e) && !e.closest(".eb-visually-hidden, .eb-bg-scroll") && (r.left < -1 || r.right > document.documentElement.clientWidth + 1)) bad.push("outside: " + (e.getAttribute("aria-label") || e.textContent).slice(0, 30)); }
+        const tables = [...document.querySelectorAll(".eb-bg-table.is-cards")].filter(shown);
+        for (const t of tables) {
+          if (shown(t.tHead) === isPhone) bad.push(isPhone ? "a head on a phone" : "no head on the desktop");
+          if (isPhone && t.parentElement.scrollWidth > t.parentElement.clientWidth + 1) bad.push("scrolls sideways: " + t.parentElement.getAttribute("aria-label"));
+          if (isPhone) for (const c of t.querySelectorAll("td[data-label]")) if (shown(c) && !getComputedStyle(c, "::before").content.includes(c.dataset.label.replaceAll('"', '\\"'))) { bad.push("a cell without its name: " + c.dataset.label); break; }
+        }
+        // a finger's height for every field and for «عرض الكل»
+        if (isPhone) for (const e of document.querySelectorAll('.eb-bg-page :is(input:not([type="checkbox"], [type="radio"], [type="file"]), select, .eb-bg-more)')) if (shown(e) && !e.closest(".eb-visually-hidden") && e.getBoundingClientRect().height < 43.5) { bad.push("a low field: " + (e.getAttribute("aria-label") || e.closest("label")?.textContent || e.tagName).slice(0, 30)); break; }
+        // the first ten of a long list, by the page's own style sheet
+        const list = document.createElement("div"); list.className = "eb-bg-first is-short"; list.innerHTML = "<ul>" + "<li>x</li>".repeat(12) + "</ul><button class='eb-button eb-bg-more'>x</button>";
+        document.querySelector(".eb-bg-page").append(list);
+        const names = [...list.querySelectorAll("li")].filter(shown).length, more = shown(list.querySelector("button")); list.remove();
+        if (names !== (isPhone ? 10 : 12) || more !== isPhone) bad.push("first ten: " + names + " " + more);
+        return { bad, tables: tables.length };
+      }, phone);
+      check(where + (phone ? " cards" : " tables"), seen.bad.length === 0 && (seen.tables > 0 || name === "card"), seen.bad.slice(0, 4).join("; ") || seen.tables + (phone ? " as cards" : " as tables"));
+      if (name === "dashboard") {
+        const names = page.locator(".eb-bg-first").filter({ has: page.locator("li:nth-child(11)") }).first(), visible = () => names.evaluate(e => [...e.querySelectorAll(":scope > ul > li")].filter(li => li.getClientRects().length > 0).length);
+        const total = await names.locator(":scope > ul > li").count(), first = await visible();
+        if (phone) await names.getByRole("button", { name: /^عرض الكل/ }).click();
+        const after = await visible();
+        check(where + " a long list", total > 10 && first === (phone ? 10 : total) && after === total, first + " then " + after + " of " + total);
+      }
+      if (width !== 320) await axe(page, where);
+      if (phone) await page.screenshot({ path: path.join(out, "18-" + name.replace(" ", "-") + "-" + width + "-" + theme + ".png") });
+      await ctx.close();
     });
   }
 }

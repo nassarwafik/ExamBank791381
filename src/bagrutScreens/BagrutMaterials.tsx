@@ -37,7 +37,7 @@ export default function BagrutMaterials({ token, scopeRef, studentId, run, rev }
   const pickKey = pick ? pick.questionnaire + "/" + pick.courseId : "";
   useEffect(() => {
     if (pickKey) form.current?.focus();
-    else if (cancelled.current) root.current?.querySelector<HTMLElement>('[data-pick="' + cancelled.current + '"]')?.focus();
+    else if (cancelled.current) (root.current?.querySelector<HTMLElement>('[data-pick="' + cancelled.current + '"]') || root.current?.querySelector<HTMLElement>("summary"))?.focus();   // BGR56: its button is gone when the course closed meanwhile
     cancelled.current = null;
   }, [pickKey]);
 
@@ -86,7 +86,7 @@ export default function BagrutMaterials({ token, scopeRef, studentId, run, rev }
             <fieldset className="eb-bg-checks">
               <legend>الفصول (بلا اختيار: المادة كلها)</legend>
               {course.modules.map(m => (
-                <label key={m.moduleId}><input type="checkbox" disabled={!m.open && !here.moduleIds.includes(m.moduleId)} checked={here.moduleIds.includes(m.moduleId)} onChange={() => setPick({ ...here, moduleIds: here.moduleIds.includes(m.moduleId) ? here.moduleIds.filter(x => x !== m.moduleId) : [...here.moduleIds, m.moduleId] })} /> <bdi>{m.title}</bdi>{!m.open && " (غير منشور لصفه)"}</label>
+                <label key={m.moduleId}><input type="checkbox" disabled={!m.open && !here.moduleIds.includes(m.moduleId)} checked={here.moduleIds.includes(m.moduleId)} onChange={() => { if (!m.open) form.current?.focus(); setPick({ ...here, moduleIds: here.moduleIds.includes(m.moduleId) ? here.moduleIds.filter(x => x !== m.moduleId) : [...here.moduleIds, m.moduleId] }); }} /> <bdi>{m.title}</bdi>{!m.open && " (غير منشور لصفه)"}</label>
               ))}
             </fieldset>
             <label className="eb-bg-field"><span>سطر للطالب (اختياري)</span><input type="text" maxLength={MAX_NOTE} value={here.note} onChange={e => setPick({ ...here, note: e.target.value })} /></label>

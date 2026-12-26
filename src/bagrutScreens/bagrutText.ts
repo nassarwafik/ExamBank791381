@@ -1,6 +1,7 @@
 // BGR5 — «بجروتي+»: the wording of the screens. The engine and the routes answer with codes; every word a teacher reads is here, so a
 // status is always written (never colour alone) and the same code reads the same on every screen. Subject and questionnaire names are
 // the rule set's own data (Hebrew, as the school writes them) and are shown as they are.
+import { dateText } from "../student/studentBagrutView";
 import type { CertificateReason, CertificateStatus, CompiledRules, GradeStatus, Labels, ManualEstimate, RequiredGrade, RuleProblem, SubjectStanding } from "../bagrut/engine";
 import type { ActivationImpact, BagrutChange, ImportRowState, TaskOutcome } from "./bagrutApi";
 
@@ -120,7 +121,7 @@ export function changeValueText(change: Pick<BagrutChange, "kind">, value: unkno
   if (change.kind.startsWith("intervention.")) {
     const iv = value as { type?: unknown; date?: unknown; followUp?: unknown; priority?: unknown; status?: unknown; assignee?: unknown; createdBy?: unknown; outcome?: unknown } | null;
     if (!iv || typeof iv !== "object") return "لا شيء";
-    return (INTERVENTION_LABEL[String(iv.type)] || "—") + " " + String(iv.date || "") + (iv.followUp ? "، موعدها " + String(iv.followUp) : "") + (iv.priority === "high" ? "، أولوية عالية" : "") + (staffName ? "، المسؤول: " + staffName(String(iv.assignee || iv.createdBy || "")) : "") + (iv.status === "done" ? " (أُنجز" + (OUTCOME_LABEL[iv.outcome as TaskOutcome] ? ": " + OUTCOME_LABEL[iv.outcome as TaskOutcome] : "") + ")" : "");
+    return (INTERVENTION_LABEL[String(iv.type)] || "—") + " " + dateText(String(iv.date || "")) + (iv.followUp ? "، موعدها " + dateText(String(iv.followUp)) : "") + (iv.priority === "high" ? "، أولوية عالية" : "") + (staffName ? "، المسؤول: " + staffName(String(iv.assignee || iv.createdBy || "")) : "") + (iv.status === "done" ? " (أُنجز" + (OUTCOME_LABEL[iv.outcome as TaskOutcome] ? ": " + OUTCOME_LABEL[iv.outcome as TaskOutcome] : "") + ")" : "");
   }
   if (change.kind === "plan.set") {
     const plan = value as { subjects?: unknown } | null;
@@ -163,7 +164,7 @@ export function whenText(iso: string): string {
   const d = new Date(iso);
   if (!iso || Number.isNaN(d.getTime())) return "";
   const pad = (n: number) => String(n).padStart(2, "0");
-  return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+  return pad(d.getDate()) + "/" + pad(d.getMonth() + 1) + "/" + d.getFullYear() + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
 }
 
 /** BGR24 — the activation's effect on the layer, in words, for the confirmation (counts only; nothing here decides anything). */
@@ -175,7 +176,7 @@ export function impactText(i: ActivationImpact): string {
   if (i.orphanGrades.length) parts.push("علامات في استمارات ليست في المجموعة تبقى مسجَّلة ولا تُحسب: " + i.orphanGrades.map(o => o.questionnaire + " (" + o.students + ")").join("، ") + ".");
   if (i.unknownPlans.subjects.length) parts.push("مواضيع في خطط الطلاب ليست في المجموعة: " + i.unknownPlans.subjects.map(s => s.subjectId + " (" + s.students + ")").join("، ") + ".");
   if (i.unknownPlans.tracks.length) parts.push("مسارات في خطط الطلاب ليست في المجموعة: " + i.unknownPlans.tracks.map(t => t.trackId + " (" + t.students + ")").join("، ") + ".");
-  if (i.exams.length) parts.push("مواعيد امتحانات لاستمارات ليست في المجموعة: " + i.exams.map(e => e.questionnaire + " " + e.date).join("، ") + ".");
+  if (i.exams.length) parts.push("مواعيد امتحانات لاستمارات ليست في المجموعة: " + i.exams.map(e => e.questionnaire + " " + dateText(e.date)).join("، ") + ".");
   return parts.join(" ");
 }
 

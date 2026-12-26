@@ -1,3 +1,4 @@
+import { dateText } from "../student/studentBagrutView";
 import { useState } from "react";
 import { errorText } from "../userFacingErrors";
 import { TeacherHttpError } from "../teacherFetch";
@@ -120,14 +121,14 @@ export default function BagrutRules({ token, scopeRef, view, canManage, onChange
             <p><strong><bdi>{active.label}</bdi></strong> · علامة النجاح {active.rules.passMark} · {active.rules.retakePolicy === "highest" ? "تُحتسب أعلى محاولة" : "تُحتسب آخر محاولة"} · الحد الأدنى {active.rules.eligibility.minUnits} وحدة · نُشرت <bdi dir="ltr">{whenText(active.publishedAt)}</bdi></p>
             <details><summary>المواد ومكوّناتها ({active.rules.subjects.length})</summary>
               <div className="eb-bg-scroll" role="region" aria-label="مواد القواعد المفعَّلة" tabIndex={0}>
-                <table className="eb-bg-table is-rules">
+                <table className="eb-bg-table is-cards is-rules">
                   <thead><tr><th scope="col" className="eb-bg-sticky">المادة</th><th scope="col">الوحدات</th><th scope="col">المكوّنات والأوزان</th></tr></thead>
                   <tbody>
                     {active.rules.subjects.map(s => (
                       <tr key={s.subjectId}>
                         <th scope="row" className="eb-bg-sticky"><bdi>{labelOf(s.labels, s.subjectId)}</bdi></th>
-                        <td>{s.units === null ? "غير محدَّدة" : s.units}</td>
-                        <td>{s.components.map((part, i) => {
+                        <td data-label="الوحدات">{s.units === null ? "غير محدَّدة" : s.units}</td>
+                        <td data-label="المكوّنات والأوزان">{s.components.map((part, i) => {
                           const name = "questionnaire" in part ? labelOf(active.rules.questionnaires.find(q => q.key === part.questionnaire)?.labels, part.questionnaire) : "نهائي " + labelOf(active.rules.subjects.find(x => x.subjectId === part.fromSubject)?.labels, part.fromSubject);
                           return <span key={i} className="eb-bg-part"><bdi>{name}</bdi> {weightText(part.weightPermille)}</span>;
                         })}</td>
@@ -227,7 +228,7 @@ function Sessions({ token, cohortId, view, canManage, onSaved }: { token: string
                     <input type="date" aria-label={"تاريخ الامتحان " + (j + 1) + " في " + s.label} value={exam.date} onChange={e => patch(i, { exams: s.exams.map((x, k) => (k === j ? { ...x, date: e.target.value } : x)) })} />
                     <button type="button" className="eb-bg-link is-danger" onClick={() => patch(i, { exams: s.exams.filter((_, k) => k !== j) })}>حذف</button>
                   </>
-                ) : <span><bdi>{labelOf(questionnaires.find(q => q.key === exam.questionnaire)?.labels, exam.questionnaire)}</bdi> · <bdi dir="ltr">{exam.date}</bdi></span>}
+                ) : <span><bdi>{labelOf(questionnaires.find(q => q.key === exam.questionnaire)?.labels, exam.questionnaire)}</bdi> · <bdi dir="ltr">{dateText(exam.date)}</bdi></span>}
               </li>
             ))}
           </ul>

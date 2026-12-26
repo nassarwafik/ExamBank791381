@@ -97,19 +97,19 @@ export default function BagrutChanges({ token, scopeRef, compiled, homerooms, ca
       {changes && changes.length === 0 && <p className="eb-muted">لا تغييرات بعد.</p>}
       {changes && changes.length > 0 && (
         <div className="eb-bg-scroll" role="region" aria-label="آخر التغييرات" tabIndex={0}>
-          <table className="eb-bg-table is-changes">
+          <table className="eb-bg-table is-cards is-flow is-changes">
             <caption className="eb-visually-hidden">آخر التغييرات على علامات الطلاب</caption>
             <thead><tr><th scope="col">الوقت</th><th scope="col">من</th><th scope="col">الطالب</th><th scope="col">ماذا</th><th scope="col">قبل</th><th scope="col">بعد</th><th scope="col">المصدر</th>{canRevert && <th scope="col">إجراء</th>}</tr></thead>
             <tbody>
               {changes.map(c => (
                 <tr key={c.key} className={c.applied ? "" : "is-void"}>
-                  <td><bdi dir="ltr">{whenText(c.at)}</bdi></td>
-                  <td><bdi>{c.actorName || "—"}</bdi></td>
-                  <td><button type="button" className="eb-bg-student" onClick={() => onOpenStudent(c.studentId)}><bdi>{names.get(c.studentId) || "—"}</bdi></button></td>
-                  <td>{changeKindText(c.kind)}{c.questionnaire && compiled ? <> «<bdi>{questionnaireName(compiled, c.questionnaire)}</bdi>»</> : null}</td>
-                  <td>{changeValueText(c, c.before, staffName)}</td>
-                  <td>{changeValueText(c, c.after, staffName)}</td>
-                  <td>{changeSourceText(c.source)}{c.applied ? "" : " · لم يُطبَّق"}</td>
+                  <td data-label="الوقت"><bdi dir="ltr" className="eb-bg-when">{whenText(c.at)}</bdi></td>
+                  <td data-label="من"><bdi>{c.actorName || "—"}</bdi></td>
+                  <td className="is-head"><button type="button" className="eb-bg-student" onClick={() => onOpenStudent(c.studentId)}><bdi>{names.get(c.studentId) || "—"}</bdi></button></td>
+                  <td data-label="ماذا">{changeKindText(c.kind)}{c.questionnaire && compiled ? <> «<bdi>{questionnaireName(compiled, c.questionnaire)}</bdi>»</> : null}</td>
+                  <td data-label="قبل">{changeValueText(c, c.before, staffName)}</td>
+                  <td data-label="بعد">{changeValueText(c, c.after, staffName)}</td>
+                  <td data-label="المصدر">{changeSourceText(c.source)}{c.applied ? "" : " · لم يُطبَّق"}</td>
                   {canRevert && <td>{c.applied && revertible(c.kind) && <button type="button" className="eb-button is-small" disabled={busy} onClick={() => void revert(c)} aria-label={"تراجع عن تغيير " + (names.get(c.studentId) || "") + " في " + whenText(c.at)}>تراجع</button>}</td>}
                 </tr>
               ))}
