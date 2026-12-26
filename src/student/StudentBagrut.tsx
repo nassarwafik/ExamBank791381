@@ -4,6 +4,7 @@ import StatusBadge from "../ui/StatusBadge";
 import { IconCheck, IconChevronBack, IconGraduation, IconInfo, IconWarning } from "../icons";
 import { downloadFile } from "../studentTools/csharpDrafts";
 import { useSchoolDay } from "../bagrutScreens/useSchoolDay";
+import { schoolDay } from "../bagrutScreens/bagrutInterventions";
 import { inDays } from "../bagrutScreens/examDays";
 import StudentBagrutMaterials from "./StudentBagrutMaterials";   // BGR58
 import StudentBagrutReviews from "./StudentBagrutReviews";
@@ -291,7 +292,7 @@ export default function StudentBagrutPage({ card, stale, token, onBack, onOpenMa
         {card.materials === null && <p className="eb-sbg-muted" role="status">تعذّر الآن تحميل ما أرسله معلّمك من مواد. افتح البطاقة من جديد بعد قليل.</p>}
         {exams.length > 0 && (
           <p className="eb-sbg-calendar">
-            <button type="button" className="eb-button is-small" onClick={() => downloadFile(new Blob([calendarFile(exams, Date.now())], { type: "text/calendar;charset=utf-8" }), "bagrut-exams.ics")}>أضف المواعيد إلى تقويمي</button>
+            <button type="button" className="eb-button is-small" onClick={() => downloadFile(new Blob([calendarFile(examsAhead(card, schoolDay(Date.now())), Date.now())], { type: "text/calendar;charset=utf-8" }), "bagrut-exams.ics")}>أضف المواعيد إلى تقويمي</button>
             <span className="eb-sbg-muted">ملف تفتحه بتطبيق التقويم في هاتفك أو حاسوبك. إن غيّرت المدرسة موعدًا فنزّله من جديد، واحذف الموعد القديم إن بقي في تقويمك.</span>
           </p>
         )}

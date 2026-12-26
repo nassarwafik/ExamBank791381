@@ -347,6 +347,13 @@ async function readFeed(container, cohortId, { limit = 100, inScope, after = nul
   return { changes: out.map(d => ({ ...d, applied: applied.get(d.studentId).has(d.key) })), next };
 }
 
+/**
+ * BGR60 — an attempt as a LIST of students shows it: the grade and how it was sat for. Who entered it, when and from where stays with the
+ * student's own card and the change log: a table of a layer never shows them, and they were a third of what it sent.
+ */
+const listedAttempt = a => ({ attemptId: a.attemptId, status: a.status, exam: a.exam ?? null, magen: a.magen ?? null, sessionId: a.sessionId ?? null });
+const listedGrades = grades => Object.fromEntries(Object.entries(grades).map(([key, list]) => [key, list.map(listedAttempt)]));
+
 /** One student's applied changes, newest first: the record's own list is the authority. */
 async function readStudentHistory(container, record, { limit = 100 } = {}) {
   const keys = [...record.changeKeys].sort().slice(0, limit);
@@ -379,5 +386,5 @@ function studentResults(compiled, record) {
 
 module.exports = {
   RecordError, CHANGE_KEY_RE, ESTIMATES, WORKBOOK_ATTEMPT_ID, recordName, BAGRUT_CHANGES, changeName, voidName, emptyRecord, readRecord, saveStudent, readChange, revertChange,
-  readFeed, newestChangeKey, changeKeyMs, readStudentHistory, readRosterRecords, studentResults, responsibleOf
+  readFeed, newestChangeKey, changeKeyMs, readStudentHistory, readRosterRecords, listedGrades, studentResults, responsibleOf
 };
