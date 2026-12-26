@@ -23,11 +23,23 @@ function escapePipe(text) {
   return text.replace(/\|/g, "\\|");
 }
 
+// What a document may ADD to itself: the copies of a cell with a colspan, and the empty cells that even out the rows. Without a bound
+// a file of a hundred bytes (colspan="30000000") fills the server's memory. Past it a cell is written once and a row stays short:
+// no text is lost. No real exam comes near it.
+const MAX_COLSPAN = 1000;            // the HTML standard's own limit
+const MAX_ADDED_CHARS = 5_000_000;
+const newBudget = () => ({ left: MAX_ADDED_CHARS });
+function spend(budget, chars) {
+  if (chars > budget.left) return false;
+  budget.left -= chars;
+  return true;
+}
+
 // Minimal, table-only HTML tokenizer — deliberately not a general-purpose HTML parser (the mini
 // DOM parser embedded in import-html-exam.js is untested/unexported and tightly coupled to
 // trusted, hand-authored exam pages; writing a small dedicated table tokenizer here is lower risk
 // than reaching into that file).
-function extractTables(html) {
+function extractTables(html, budget = newBudget()) {
   const tables = [];
   const tableRegex = /<table\b[^>]*>([\s\S]*?)<\/table>/gi;
   let tableMatch;
@@ -45,8 +57,9 @@ function extractTables(html) {
       while ((cellMatch = cellRegex.exec(rowMatch[1])) !== null) {
         const text = stripTags(cellMatch[2]);
         const colspanMatch = /colspan\s*=\s*["']?(\d+)/i.exec(cellMatch[1]);
-        const colspan = colspanMatch ? Math.max(1, parseInt(colspanMatch[1], 10)) : 1;
-        for (let i = 0; i < colspan; i += 1) {
+        const colspan = colspanMatch ? Math.min(MAX_COLSPAN, Math.max(1, parseInt(colspanMatch[1], 10))) : 1;
+        const copies = spend(budget, (colspan - 1) * (text.length + 3)) ? colspan : 1;
+        for (let i = 0; i < copies; i += 1) {
           cells.push(text);
         }
       }
@@ -65,13 +78,14 @@ function extractTables(html) {
 }
 
 // rows: string[][] (first row = headers). Returns the markdown-pipe block (no leading prose).
-function rowsToMarkdown(rows) {
+function rowsToMarkdown(rows, budget = newBudget()) {
   if (!Array.isArray(rows) || rows.length < 1) {
     return "";
   }
 
-  const columnCount = Math.max(...rows.map(row => row.length));
+  const columnCount = rows.reduce((most, row) => Math.max(most, row.length), 0);
   const pad = row => {
+    if (!spend(budget, (columnCount - row.length) * 3)) return row;
     const padded = row.slice(0, columnCount);
     while (padded.length < columnCount) {
       padded.push("");
@@ -133,7 +147,8 @@ function htmlFragmentToQuestionText(html) {
 // assumes exactly one question/one table and is used only for single-question contexts elsewhere.
 function htmlDocumentToMarkdownText(html) {
   const source = String(html || "");
-  const tables = extractTables(source);
+  const budget = newBudget();
+  const tables = extractTables(source, budget);
 
   if (tables.length === 0) {
     return stripTags(source);
@@ -147,7 +162,7 @@ function htmlDocumentToMarkdownText(html) {
     if (before) {
       segments.push(before);
     }
-    segments.push(rowsToMarkdown(table.rows));
+    segments.push(rowsToMarkdown(table.rows, budget));
     cursor = table.index + table.raw.length;
   }
 

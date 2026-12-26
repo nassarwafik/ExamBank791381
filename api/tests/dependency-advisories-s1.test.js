@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { createRequire } from "node:module";
 
 // Phase S1 — newly published advisories against the API's shipped dependencies:
@@ -15,9 +15,10 @@ const htmlparser2 = sanitizeRequire("htmlparser2");
 const blobRequire = createRequire(apiRequire.resolve("@azure/storage-blob"));
 const { parseXML } = blobRequire("@azure/core-xml");
 const { extractPages } = apiRequire("./html-extract.js");
+const { TOO_DEEP_WARNING } = apiRequire("./html-sanitize-config.js");
 
 const DEPTH = 20000;
-const deeplyNested = (inner) => "<div>".repeat(DEPTH) + inner + "</div>".repeat(DEPTH);
+const deeplyNested = (inner, depth = DEPTH) => "<div>".repeat(depth) + inner + "</div>".repeat(depth);
 
 describe("S1 — the HTML parser's DOM helpers survive a deeply nested document (fail-first: RangeError on domutils 4.0.2)", () => {
   const doc = htmlparser2.parseDocument(deeplyNested('<p id="deep">نص عميق</p>'));
@@ -35,15 +36,53 @@ describe("S1 — the HTML parser's DOM helpers survive a deeply nested document 
   });
 });
 
-describe("S1 — the import sanitizer path on a deeply nested teacher upload (PIN: sanitize-html streams and never calls domutils)", () => {
+describe("S1 — the import sanitizer path on a deeply nested teacher upload (sanitize-html 2.19.0 reads at most 1000 open elements)", () => {
+  const QUESTION = '<p>سؤال 1: ما هو 2+2؟</p><script>alert(1)</script><img src="https://example.invalid/x.png">';
+
   it("extractPages() sanitizes a deeply nested HTML file and keeps its text, dropping disallowed markup", async () => {
-    const html = deeplyNested('<p>سؤال 1: ما هو 2+2؟</p><script>alert(1)</script><img src="https://example.invalid/x.png">');
+    const html = deeplyNested(QUESTION, 990);
     const result = await extractPages(Buffer.from(html, "utf8"));
     expect(result.pages).toHaveLength(1);
     expect(result.pages[0].text).toContain("سؤال 1: ما هو 2+2؟");
     expect(result.pages[0].text).not.toContain("alert");
     expect(result.pages[0].text).not.toContain("example.invalid");
     expect(result.warnings).toEqual([]);
+  });
+
+  it("past the limit the rest is not read, what came before is kept, and the teacher is told", async () => {
+    const result = await extractPages(Buffer.from("<p>سؤال أول</p>" + deeplyNested(QUESTION), "utf8"));
+    expect(result.pages[0].text).toContain("سؤال أول");
+    expect(result.pages[0].text).not.toContain("سؤال 1");
+    expect(result.pages[0].text).not.toContain("alert");
+    expect(result.warnings).toEqual([TOO_DEEP_WARNING]);
+  });
+
+  it("the limit is where the notice says it is: 999 levels are read in silence, and at 1001 the teacher is told", async () => {
+    const at = async depth => extractPages(Buffer.from(deeplyNested("نص", depth), "utf8"));
+    expect([(await at(999)).pages[0].text, (await at(999)).warnings]).toEqual(["نص", []]);
+    expect([(await at(1001)).pages[0].text, (await at(1001)).warnings]).toEqual(["", [TOO_DEEP_WARNING]]);
+  });
+
+  it("many elements side by side are not depth: nothing is dropped and nothing is said", async () => {
+    const result = await extractPages(Buffer.from("<p>س<br>ص</p>".repeat(3000) + "<p>الأخير</p>", "utf8"));
+    expect(result.pages[0].text).toContain("الأخير");
+    expect(result.warnings).toEqual([]);
+  });
+
+  it("a Word file is told the same way, after the converter's own messages", async () => {
+    const mammoth = apiRequire("mammoth");
+    const convert = vi.spyOn(mammoth, "convertToHtml").mockResolvedValue({ value: "<p>سؤال أول</p>" + deeplyNested(QUESTION), messages: [{ type: "warning", message: "m" }] });
+    const result = await apiRequire("./docx-extract.js").extractPages(Buffer.from(""));
+    convert.mockRestore();
+    expect(result.pages[0].text).toContain("سؤال أول");
+    expect(result.warnings).toEqual(["m", TOO_DEEP_WARNING]);
+  });
+
+  it("a small file built to occupy the server is answered at once (fail-first on 2.18.2: over 20 seconds each)", { timeout: 15000 }, async () => {
+    const started = Date.now();
+    await extractPages(Buffer.from("<div>".repeat(240000) + "x", "utf8"));                        // GHSA-c66r-83j7-mw2j
+    await extractPages(Buffer.from(`<img src="data:${"<!--a-->".repeat(120000)}x">`, "utf8"));   // GHSA-w6cg-jj4j-v96r
+    expect(Date.now() - started).toBeLessThan(10000);
   });
 });
 
