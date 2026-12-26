@@ -123,7 +123,7 @@ describe("Batch 6 — m03 completed IN PLACE: identity, historical-id immutabili
     // no real terminal and no invented command OUTPUT: every code block is command lines only, one command per line, each with the book's prompt
     for (const b of allBlocks) if (b.type === "code") {
       expect(b.language, b.id).toBe("cli");
-      for (const line of b.code.split("\n")) expect(line, b.id).toMatch(/^Switch(>|#|\(config\)#|\(config-vlan\)#) \S/);
+      for (const line of b.code.split("\n")) expect(line, b.id).toMatch(/^Switch(>|#|\(config\)#|\(config-vlan\)#|\(config-if\)#|\(config-if-range\)#) \S/);
       expect(b.code, b.id).not.toMatch(/%|\bshow\b|Building configuration|\[OK\]|Enter configuration commands|copy running/);
     }
     // no commands the book does not print in PDF 121–138
@@ -209,12 +209,12 @@ describe("Batch 6 — key source facts as printed (CLI boxes, definitions, table
     expect(code(M03 + "-l03-p01", "m03-l03-p01-cli")).toBe("Switch(config)# vlan 10\nSwitch(config-vlan)# name MNG\nSwitch(config)# vlan 20\nSwitch(config-vlan)# name GAZ");
     expect(table(M03 + "-l03-p01", "m03-l03-p01-cmds")[2].map(r => r[1])).toEqual(["يُنشئ VLAN رقم 10", "يعطيها اسمًا واضحًا", "نكرّر الأمر لكل VLAN نحتاجها", "اسم VLAN المحاسبة"]);
     expect(spans(M03 + "-l03-p01", "m03-l03-p01-remember")).toBe("الاسم لا يغيّر عمل الشبكة، لكنه يسهّل الإدارة والمتابعة.");
-    expect(code(M03 + "-l03-p02", "m03-l03-p02-cli")).toBe("Switch(config)# interface range f0/1-10\nSwitch(config)# switchport mode access\nSwitch(config)# switchport access vlan 10");
+    expect(code(M03 + "-l03-p02", "m03-l03-p02-cli")).toBe("Switch(config)# interface range f0/1-10\nSwitch(config-if-range)# switchport mode access\nSwitch(config-if-range)# switchport access vlan 10");
     expect(table(M03 + "-l03-p02", "m03-l03-p02-cmds")[2].map(r => r[1])).toEqual(["يحدّد مجموعة منافذ", "المنفذ لجهاز عادي", "يربط المنافذ بـ VLAN 10"]);
     expect(spans(M03 + "-l03-p02", "m03-l03-p02-result")).toBe("الجهاز المتصل بالمنفذ يصبح داخل VLAN المحدّدة تلقائيًا.");
     expect(items(M03 + "-l03-p03", "m03-l03-p03-facts")!.map(i => i[1])).toEqual(["منفذ Access ينتمي إلى VLAN واحدة فقط.", "يُستخدم مع الحواسيب والطابعات والأجهزة النهائية.", "الجهاز لا يحتاج أن يعرف رقم VLAN.", "السويتش هو الذي يحدّد VLAN حسب إعداد المنفذ."]);
     expect(spans(M03 + "-l03-p03", "m03-l03-p03-remember")).toBe("Access Port = جهاز واحد في VLAN واحدة، بلا أي Tag.");
-    expect(code(M03 + "-l03-p04", "m03-l03-p04-cli")).toBe("Switch(config)# interface vlan 10\nSwitch(config)# ip address 192.168.10.254 255.255.255.0\nSwitch(config)# no shutdown");
+    expect(code(M03 + "-l03-p04", "m03-l03-p04-cli")).toBe("Switch(config)# interface vlan 10\nSwitch(config-if)# ip address 192.168.10.254 255.255.255.0\nSwitch(config-if)# no shutdown");
     expect(table(M03 + "-l03-p04", "m03-l03-p04-cmds")[2].map(r => r[1])).toEqual(["واجهة افتراضية داخل السويتش", "عنوان IP لإدارة VLAN", "يشغّل الواجهة"]);
     expect(spans(M03 + "-l03-p04", "m03-l03-p04-when")).toBe("SVI مفيدة خاصة في السويتشات التي تدعم الطبقة الثالثة (Layer 3).");
     expect(spans(M03 + "-l03-p05", "m03-l03-p05-def")).toBe("لكل VLAN يمكن أن يكون Gateway خاص بها.");
@@ -228,13 +228,13 @@ describe("Batch 6 — key source facts as printed (CLI boxes, definitions, table
       ["Untagged VLAN", "حزمة بدون Tag، تظهر غالبًا في منافذ Access للأجهزة العادية.", "PC / Printer"],
     ]);
     expect(spans(M03 + "-l04-p01", "m03-l04-p01-tag")).toBe("علامة داخل الحزمة تخبر السويتش لأي VLAN تنتمي هذه الحزمة.");
-    expect(code(M03 + "-l04-p02", "m03-l04-p02-cli")).toBe("Switch(config)# interface f0/24\nSwitch(config)# switchport mode trunk\nSwitch(config)# switchport trunk native vlan 99");
+    expect(code(M03 + "-l04-p02", "m03-l04-p02-cli")).toBe("Switch(config)# interface f0/24\nSwitch(config-if)# switchport mode trunk\nSwitch(config-if)# switchport trunk native vlan 99");
     expect(table(M03 + "-l04-p02", "m03-l04-p02-cmds")[2].map(r => r[1])).toEqual(["نحدّد منفذ Trunk", "نجعله Trunk", "نجعل VLAN 99 هي Native"]);
     expect(spans(M03 + "-l04-p02", "m03-l04-p02-why")).toBe("لأسباب أمنية يُفضّل عدم ترك Native VLAN على VLAN 1؛ وهي لا تحمل Tag على رابط Trunk.");
-    expect(code(M03 + "-l04-p03", "m03-l04-p03-cli")).toBe("Switch(config)# interface f0/24\nSwitch(config)# switchport mode trunk\nSwitch(config)# switchport trunk allowed vlan 10,20");
+    expect(code(M03 + "-l04-p03", "m03-l04-p03-cli")).toBe("Switch(config)# interface f0/24\nSwitch(config-if)# switchport mode trunk\nSwitch(config-if)# switchport trunk allowed vlan 10,20");
     expect(table(M03 + "-l04-p03", "m03-l04-p03-cmds")[2].map(r => r[1])).toEqual(["منفذ الوصلة", "Trunk يسمح بمرور عدة VLAN", "يسمح فقط لـ VLAN 10 و 20"]);
     expect(spans(M03 + "-l04-p03", "m03-l04-p03-benefit")).toBe("الحزم تحمل Tag برقم VLAN، فيعرف السويتش مصدر كل حزمة.");
-    expect(code(M03 + "-l04-p04", "m03-l04-p04-cli")).toBe("Switch(config)# interface f0/1\nSwitch(config)# switchport mode access\nSwitch(config)# switchport access vlan 10");
+    expect(code(M03 + "-l04-p04", "m03-l04-p04-cli")).toBe("Switch(config)# interface f0/1\nSwitch(config-if)# switchport mode access\nSwitch(config-if)# switchport access vlan 10");
     expect(table(M03 + "-l04-p04", "m03-l04-p04-cmds")[2].map(r => r[1])).toEqual(["منفذ لجهاز نهائي مثل حاسوب", "المنفذ ينتمي إلى VLAN واحدة", "الجهاز يرسل ويستقبل بدون Tag"]);
     expect(spans(M03 + "-l04-p04", "m03-l04-p04-remember")).toBe("Access Port = جهاز عادي، و Trunk Port = بين أجهزة الشبكة.");
   });

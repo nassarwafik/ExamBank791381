@@ -190,15 +190,15 @@ describe("Batch 10 — validation, identities, mapping PDF 200–229, m06 comple
 
 describe("Batch 10 — source fidelity (the twelve CLI boxes, the show output, the Extended-ACL example, cards and facts)", () => {
   const CODE: Record<string, string> = {
-    [M25 + "-l01-p01"]: "Device(config)# enable\nDevice(config)# configure terminal\nDevice(config)# hostname R1\nDevice(config)# interface g0/0",
-    [M25 + "-l01-p02"]: "Device(config)# interface range f0/1-10\nDevice(config)# vlan 10\nDevice(config)# switchport access vlan 10\nDevice(config)# switchport mode trunk",
+    [M25 + "-l01-p01"]: "Device> enable\nDevice# configure terminal\nDevice(config)# hostname R1\nR1(config)# interface g0/0",
+    [M25 + "-l01-p02"]: "Device(config)# interface range f0/1-10\nDevice(config)# vlan 10\nDevice(config-if)# switchport access vlan 10\nDevice(config-if)# switchport mode trunk",
     [M25 + "-l01-p03"]: "Device(config)# vtp mode server / client\nDevice(config)# enable secret cisco\nDevice(config)# line vty 0 4 / line console 0",
-    [M25 + "-l01-p04"]: "Device(config)# interface g0/0.10\nDevice(config)# encapsulation dot1Q 10\nDevice(config)# ip address 192.168.10.254 255.255.255.0",
-    [M25 + "-l01-p05"]: "Device(config)# switchport mode access\nDevice(config)# switchport port-security maximum 2\nDevice(config)# switchport port-security violation shutdown",
-    [M27 + "-l02-p03"]: "Device(config)# router ospf 1\nDevice(config)# network 192.168.1.0 0.0.0.255 area 0\nDevice(config)# network 10.0.0.0 0.0.0.3 area 0",
-    [M27 + "-l02-p04"]: "Device(config)# router ospf 1\nDevice(config)# network 192.168.2.0 0.0.0.255 area 0\nDevice(config)# network 10.0.0.0 0.0.0.3 area 0",
-    [M27 + "-l03-p03"]: "Device(config)# router eigrp 100\nDevice(config)# network 192.168.1.0\nDevice(config)# network 10.0.0.0",
-    [M27 + "-l03-p04"]: "Device(config)# router eigrp 100\nDevice(config)# network 192.168.2.0\nDevice(config)# network 10.0.0.0",
+    [M25 + "-l01-p04"]: "Device(config)# interface g0/0.10\nDevice(config-subif)# encapsulation dot1Q 10\nDevice(config-subif)# ip address 192.168.10.254 255.255.255.0",
+    [M25 + "-l01-p05"]: "Device(config-if)# switchport mode access\nDevice(config-if)# switchport port-security maximum 2\nDevice(config-if)# switchport port-security violation shutdown",
+    [M27 + "-l02-p03"]: "Device(config)# router ospf 1\nDevice(config-router)# network 192.168.1.0 0.0.0.255 area 0\nDevice(config-router)# network 10.0.0.0 0.0.0.3 area 0",
+    [M27 + "-l02-p04"]: "Device(config)# router ospf 1\nDevice(config-router)# network 192.168.2.0 0.0.0.255 area 0\nDevice(config-router)# network 10.0.0.0 0.0.0.3 area 0",
+    [M27 + "-l03-p03"]: "Device(config)# router eigrp 100\nDevice(config-router)# network 192.168.1.0\nDevice(config-router)# network 10.0.0.0",
+    [M27 + "-l03-p04"]: "Device(config)# router eigrp 100\nDevice(config-router)# network 192.168.2.0\nDevice(config-router)# network 10.0.0.0",
     [M06 + "-l01-p03"]: "Router(config)# access-list 10 permit 192.168.1.0 0.0.0.255\nRouter(config)# interface g0/0\nRouter(config-if)# ip access-group 10 out",
     [M06 + "-l01-p04"]: "Device(config)# access-list 10 permit 192.168.1.0 0.0.0.255\nDevice(config)# access-list 20 deny 192.168.2.0 0.0.0.255\nDevice(config)# access-list 20 permit any",
     [M06 + "-l01-p05"]: "Device(config)# access-list 30 permit host 192.168.1.10\nDevice(config)# access-list 40 permit 192.168.1.0 0.0.0.255\nDevice(config-if)# ip access-group 40 in",
@@ -210,7 +210,7 @@ describe("Batch 10 — source fidelity (the twelve CLI boxes, the show output, t
       expect([c.type, c.origin, c.type === "code" && c.language, c.type === "code" && c.code], id).toEqual(["code", "book", "cli", code]);
       const t = p.blocks[1];
       expect(t.type === "table" && [t.origin, t.columnDirs, t.rows.map(r => r[0])], id).toEqual(["book", ["ltr", "rtl"], code.split("\n")]);
-      for (const line of code.split("\n")) expect(line).toMatch(/^(Device|Router)\(config(-if)?\)# \S/);
+      for (const line of code.split("\n")) expect(line).toMatch(/^(Device|Router|R1)(>|#|\(config(-if|-subif|-router)?\)#) \S/);
     }
     const out = blockBy(pageBy(M27 + "-l03-p05"), "m27-l03-p05-out");
     expect(out.type === "code" && [out.origin, out.language, out.code]).toEqual(["book", "cli", "C    192.168.1.0/24 is directly connected, G0/0\nR    192.168.2.0/24 [120/1] via 192.168.1.1\nO    10.0.0.0/24 [110/2] via 192.168.1.1"]);
@@ -513,7 +513,7 @@ describe("Batch 10 — pedagogy, provenance, direction", () => {
       if (b.type === "text" || b.type === "callout") walk(b.spans);
       if (b.type === "list") for (const i of b.items) walk(i.text);
     }
-    for (const tok of ["WAN", "LAN", "Frames", "Packet Switching", "Metro Ethernet", "Ethernet", "Bandwidth", "Bandwidth + Delay", "Cisco", "Metric", "AD", "RIP = 120", "OSPF = 110", "EIGRP = 90", "Static = 1", "Connected = 0", "OSPF = Open Shortest Path First", "Open Standard", "Shortest Path First", "R1", "R2", "10.0.0.0/30", "area", "wildcard", "0.0.0.3", "R1(config-router)#", "EIGRP = Enhanced Interior Gateway Routing Protocol", "Convergence", "AS", "Autonomous System", "network 10.0.0.0", "C", "R", "O", "D", "[120/1]", "via 192.168.1.1", "ACL", "IP", "Standard ACL", "Extended", "in", "out", "0.0.0.255", "deny any", "ip access-group", "host 192.168.1.10", "wildcard 0.0.0.0", "(config-if)#", "g0/0", "TCP / UDP / ICMP", "permit", "tcp", "any", "eq 80", "HTTP", "access-list 100 permit tcp any any eq 80", "enable", "Router>", "configure terminal", "Router#", "hostname", "interface", "(config)#", "ip address", "192.168.1.1 255.255.255.0", "VLAN", "Trunk", "vlan 10", "switchport access vlan 10", "switchport mode trunk", "f0/1-10", "VLAN 10", "f0/24", "server", "client", "vty", "console", "password", "login", "enable secret", "enable password", "g0/0.10", "encapsulation dot1Q 10", "Default Gateway", "switchport port-security", "Port Security", "show", "#", "show ip route", "show vlan brief", "show port-security", "show ip dhcp pool"]) expect(ltr.has(tok), tok).toBe(true);
+    for (const tok of ["WAN", "LAN", "Frames", "Packet Switching", "Metro Ethernet", "Ethernet", "Bandwidth", "Bandwidth + Delay", "Cisco", "Metric", "AD", "RIP = 120", "OSPF = 110", "EIGRP = 90", "Static = 1", "Connected = 0", "OSPF = Open Shortest Path First", "Open Standard", "Shortest Path First", "R1", "R2", "10.0.0.0/30", "area", "wildcard", "0.0.0.3", "R1(config-router)#", "EIGRP = Enhanced Interior Gateway Routing Protocol", "Convergence", "AS", "Autonomous System", "network 10.0.0.0", "C", "R", "O", "D", "[120/1]", "via 192.168.1.1", "ACL", "IP", "Standard ACL", "Extended", "in", "out", "0.0.0.255", "deny any", "ip access-group", "host 192.168.1.10", "wildcard 0.0.0.0", "(config-if)#", "g0/0", "TCP / UDP / ICMP", "permit", "tcp", "any", "eq 80", "HTTP", "access-list 100 permit tcp any any eq 80", "enable", "Device>", "configure terminal", "Device#", "hostname", "interface", "(config)#", "ip address", "192.168.1.1 255.255.255.0", "VLAN", "Trunk", "vlan 10", "switchport access vlan 10", "switchport mode trunk", "f0/1-10", "VLAN 10", "f0/24", "server", "client", "vty", "console", "password", "login", "enable secret", "enable password", "g0/0.10", "encapsulation dot1Q 10", "Default Gateway", "switchport port-security", "Port Security", "show", "#", "show ip route", "show vlan brief", "show port-security", "show ip dhcp pool"]) expect(ltr.has(tok), tok).toBe(true);
     expect(JSON.stringify(BATCH)).not.toMatch(/→|←|➜|⟶|⇒/);
     for (const b of allBlocks) if (b.type === "table" || b.type === "practice-table") expect(b.columnDirs, b.id).toBeDefined();
   });
