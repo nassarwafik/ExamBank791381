@@ -263,7 +263,11 @@ describe("AI1 isolation — API-only, no provider, no route, no client path", ()
   it("no route and no web-app file reaches the retrieval index (AI1 adds no route and no student-facing change)", () => {
     const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => (e.isDirectory() ? (e.name === "node_modules" ? [] : walk(path.join(d, e.name))) : [path.join(d, e.name)]));
     const reach = /lib\/assistant\/|assistant\/retrieval-|retrieval-index|retrieval-text|ASSISTANT_RETRIEVAL_INDEX/;
-    for (const f of walk(path.join(ROOT, "api/src/functions"))) expect(code(fs.readFileSync(f, "utf8")), f).not.toMatch(reach);
+    // H7-3a: two routes import an assistant module that is NOT retrieval — the class switch and the school's consent
+    // (lib/assistant/class-setting, lib/assistant/school-consent; their exact closures, without retrieval, are pinned in
+    // assistant-guard-h73.test.js). Every other mention of an assistant module in a route still fails here.
+    const NOT_RETRIEVAL = /\.\.\/lib\/assistant\/(class-setting|school-consent)\b/g;
+    for (const f of walk(path.join(ROOT, "api/src/functions"))) expect(code(fs.readFileSync(f, "utf8")).replace(NOT_RETRIEVAL, ""), f).not.toMatch(reach);
     for (const f of walk(path.join(ROOT, "src")).filter(f => /\.(ts|tsx|js|mjs|cjs)$/.test(f))) expect(code(fs.readFileSync(f, "utf8")), f).not.toMatch(reach);
     for (const f of walk(path.join(ROOT, "public"))) expect(fs.readFileSync(f).includes(Buffer.from(INDEX_FORMAT)), f).toBe(false);
   });

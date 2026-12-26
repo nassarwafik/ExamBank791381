@@ -233,4 +233,3 @@ describe("N4 — which exams are candidates (extensionCandidate, unit)", () => {
     expect(extensionCandidate(backwards, mine, NOW + 2 * HOUR)).toBe(true);
   });
 });
-
