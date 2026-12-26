@@ -57,7 +57,7 @@ export const MUTANTS = [
   one(38, "an assumption of the same paper is added, not replaced", VIEW, "assumed.filter(a => a.questionnaire !== questionnaire);", "assumed;"),
   one(39, "the answer is not marked unofficial", VIEW, "نتيجة افتراضية غير رسمية", "النتيجة"),
   one(40, "the form is there before the section is opened", VIEW, "{!open ? null : choices.length === 0", "{choices.length === 0"),
-  one(41, "the calendar holds every exam the card was read with, not those ahead", PAGE, "calendarFile(exams, Date.now())", "calendarFile(card.exams, Date.now())"),
+  one(41, "the calendar holds every exam the card was read with, not those ahead", PAGE, "calendarFile(examsAhead(card, schoolDay(Date.now())), Date.now())", "calendarFile(card.exams, Date.now())"),
   one(42, "an exam within the week is not marked", PAGE, 'next && next.days <= 7 ? "is-soon"', 'next && next.days < 0 ? "is-soon"'),
   one(43, "two sessions of one name are one sitting", CARD, "sessions.find(s => s.sessionId === sessionId)", "sessions.find(s => s.label === (sessions.find(x => x.sessionId === sessionId) || {}).label)"),
   one(44, "one of two recorded days is chosen", CARD, "days.size === 1", "days.size >= 1"),

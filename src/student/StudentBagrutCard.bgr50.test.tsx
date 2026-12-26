@@ -87,6 +87,17 @@ describe("BGR50 — the card at a glance", () => {
     expect((await (blob as unknown as Blob).text()).match(/DTSTART[^\r]*/g)).toEqual(["DTSTART;VALUE=DATE:20261205"]);
   });
 
+  it("BGR60: the calendar file asks the day when it is pressed, not when the page was last drawn", async () => {
+    render(<Card token={studentToken(p, "s101")} />);
+    const exams = await screen.findByRole("region", { name: "امتحاناتي القادمة" });
+    vi.setSystemTime(new Date("2026-12-06T09:00:00Z"));   // the day after the only exam ahead, and nothing told the page
+    let blob: Blob | null = null;
+    vi.stubGlobal("URL", Object.assign(URL, { createObjectURL: (b: Blob) => { blob = b; return "blob:x"; }, revokeObjectURL: () => undefined }));
+    vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => undefined);
+    fireEvent.click(within(exams).getByRole("button", { name: "أضف المواعيد إلى تقويمي" }));
+    expect(await (blob as unknown as Blob).text()).not.toContain("DTSTART");
+  });
+
   it("a page left open past the exam's day no longer lists it", async () => {
     render(<Card token={studentToken(p, "s101")} />);
     await screen.findByRole("region", { name: "نظرة سريعة" });
