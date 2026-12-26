@@ -3,15 +3,15 @@
 import { useState } from "react";
 import { afterEach, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import ImportQuestionsPanel from "./ImportQuestionsPanel";
-import { createEmptyImportSession, type ImportSession } from "./importSession";
+import ImportQuestionsPanel, { type ImportSessionState } from "./ImportQuestionsPanel";
+import { createEmptyImportSession } from "./importSession";
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 const TOLD = "الملف متداخل البنية أكثر من المسموح";
 let answer: Record<string, unknown>;
 
 function Panel() {
-  const [session, setSession] = useState<ImportSession>(() => createEmptyImportSession());
+  const [session, setSession] = useState<ImportSessionState>(() => createEmptyImportSession());
   return <ImportQuestionsPanel token="t" topicsCatalog={[]} hasOpenDraft={false} currentExamQuestionCount={0} session={session} onSessionChange={setSession} onBuildNewExam={() => undefined} onAppendToExam={() => undefined} />;
 }
 async function importOne() {
