@@ -1,6 +1,5 @@
-const sanitizeHtml = require("sanitize-html");
 const { htmlDocumentToMarkdownText } = require("./table-markdown");
-const { SANITIZE_HTML_OPTIONS } = require("./html-sanitize-config");
+const { sanitizeImported } = require("./html-sanitize-config");
 const { makeImageToken } = require("./image-linking");
 const { extractEmbeddedQuestionBank, renderQuestionBankAsText } = require("./embedded-quiz-extract");
 
@@ -45,13 +44,13 @@ async function extractPages(buffer) {
     };
   }
 
-  const sanitized = sanitizeHtml(html, SANITIZE_HTML_OPTIONS);
+  const { html: sanitized, warnings } = sanitizeImported(html);
   const { html: withoutImages, images } = extractDataImages(sanitized);
   const text = htmlDocumentToMarkdownText(withoutImages);
 
   return {
     pages: [{ pageNumber: 1, text, kind: "text", images }],
-    warnings: []
+    warnings
   };
 }
 
