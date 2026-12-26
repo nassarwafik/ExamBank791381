@@ -106,6 +106,10 @@ describe("N4 — a classmate's personal extension keeps the class window open", 
     const { result, rc } = await decide({ assignments: [exam("e1", { dueAt: "" })], submissions: [submitted("e1", "stu-1"), extension("e1", "stu-2", iso(NOW + HOUR))] });
     expect(result).toEqual(UNLOCKED);
     expect(rc.listsUnder(SP)).toBe(0);
+    // also when this student had a personal window of their own on the undated exam, now over
+    const own = await decide({ assignments: [exam("e1", { dueAt: "" })], submissions: [submitted("e1", "stu-1", { dueAtOverride: iso(NOW - HOUR) }), extension("e1", "stu-2", iso(NOW + HOUR))] });
+    expect(own.result).toEqual(UNLOCKED);
+    expect(own.rc.listsUnder(SP)).toBe(0);
   });
 
   it("an exam that has not opened yet, or whose class window is still open, reads no classmate document", async () => {
@@ -164,7 +168,7 @@ describe("N4 — unknown or corrupted extension data locks", () => {
   });
 
   it("an extension that is present but unparsable: WINDOW_INVALID", async () => {
-    for (const bad of ["not a date", "2026-13-45T99:00:00Z", 12345678901234567890, { at: "x" }]) {
+    for (const bad of ["not a date", "2026-13-45T99:00:00Z", 1e20, { at: "x" }]) {
       const { result } = await decide({ assignments: [exam()], submissions: [submitted("e1", "stu-1"), extension("e1", "stu-2", bad)] });
       expect(result, JSON.stringify(bad)).toEqual(lockedBy("WINDOW_INVALID"));
     }

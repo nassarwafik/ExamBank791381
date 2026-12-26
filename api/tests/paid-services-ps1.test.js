@@ -40,9 +40,15 @@ const { createOwnerToken } = require("../src/lib/identity/owner-session.js");
 const { BOOTSTRAP_MARKER, ownerAccountName, ownerSessionName } = require("../src/lib/identity/owner-store.js");
 const { OWNER_AUDIT_PREFIX } = require("../src/lib/audit-log.js");
 
-const THE_PAID = ["examBank.import.use", "examBuilder.ai.use", "learning.automatonImage.use", "reports.ai.use"];
+// The paid services whose TEACHER route calls the provider itself.
+const PROVIDER_PAID = ["examBank.import.use", "examBuilder.ai.use", "learning.automatonImage.use", "reports.ai.use"];
+// H7-3a — a CLASS SWITCH: a paid service the teacher switches on for a class through the named route and key; the provider is reached
+// by the class's students (the student assistant route, H7-3b), never by this teacher route. Exact — a new one is named here.
+const CLASS_SWITCH_PAID = Object.freeze({ "learning.assistant.use": { file: "manage-classrooms.js", key: "setassistant" } });
+const THE_PAID = [...PROVIDER_PAID, ...Object.keys(CLASS_SWITCH_PAID)].sort();
 // AUTO-I1 — a paid service added after the teaching presets were published: in none of them, the owner grants it to a teacher by name.
-const GRANTED_BY_NAME = ["learning.automatonImage.use"];
+// H7-3a — the student assistant's class switch likewise.
+const GRANTED_BY_NAME = ["learning.automatonImage.use", "learning.assistant.use"];
 
 // ── The source: which route modules reach a paid provider ────────────────────────────────────────────────────────────────────────
 // A PROVIDER module is one that holds a provider's key or loads its SDK. A route module reaches it through its own require chain.
@@ -85,7 +91,7 @@ const teacherPaidRoutes = () => paidRouteFiles.filter(f => !OWNER_TOOLS[f]);
 const paidKeys = file => Object.entries(ROUTE_CAPABILITIES[file] || {}).flatMap(([key, v]) => (Array.isArray(v) ? v : [v]).filter(isPaid).map(capability => ({ key, capability })));
 
 describe("PS1 the registry names the paid services", () => {
-  it("exactly four capabilities are paid today, each a teacher capability a route enforces, each with what is paid for", () => {
+  it("exactly five capabilities are paid today (four provider routes, one class switch), each a teacher capability a route enforces, each with what is paid for", () => {
     expect([...PAID_CAPABILITIES].sort()).toEqual(THE_PAID);
     expect(Object.keys(PAID).sort()).toEqual(THE_PAID);
     for (const id of THE_PAID) {
@@ -145,9 +151,18 @@ describe("PS1 static guard — no paid provider outside the owner's switch", () 
       expect(read(join(FUNCTIONS_DIR, file)), file).not.toMatch(/requireStudent\w*\(|requireActiveStudentSession\(/);
     }
   });
-  it("the converse: every paid capability is asked by a route that reaches a paid provider", () => {
+  it("the converse: every paid capability is asked by a route that reaches a paid provider, or is a named class switch", () => {
     const asked = new Set(teacherPaidRoutes().flatMap(f => paidKeys(f).map(k => k.capability)));
-    expect([...asked].sort()).toEqual(THE_PAID);
+    expect([...asked].sort()).toEqual(PROVIDER_PAID);
+  });
+  it("H7-3a — a class switch is declared by exactly its named route and key, asked at that route's dispatch point; that route reaches no provider", () => {
+    for (const [capability, { file, key }] of Object.entries(CLASS_SWITCH_PAID)) {
+      const declaring = Object.entries(ROUTE_CAPABILITIES).flatMap(([f, map]) => Object.entries(map).filter(([, v]) => (Array.isArray(v) ? v : [v]).includes(capability)).map(([k]) => f + " " + k));
+      expect(declaring, capability).toEqual([file + " " + key]);
+      expect(providersReached(join(FUNCTIONS_DIR, file)), file).toEqual([]);
+      expect(read(join(FUNCTIONS_DIR, file)), file).toMatch(/requireCapability\(auth, "manage-classrooms\.js", action, deps, obs\)/);
+      expect(read(join(FUNCTIONS_DIR, file)), file).toMatch(new RegExp("action === \"" + key + "\""));
+    }
   });
 });
 
@@ -232,7 +247,7 @@ describe("PS1 behaviour — enforce: the owner's switch decides, service by serv
   it("every teacher route that reaches a provider is registered and called here", () => {
     expect([...new Set(registrations.map(r => r.file))].sort()).toEqual(teacherPaidRoutes());
   });
-  for (const capability of THE_PAID) {
+  for (const capability of PROVIDER_PAID) {
     it("without «" + capability + "»: each of its routes answers 403 CAPABILITY_DENIED with storage untouched, and no route of another paid service is refused", async () => {
       const calls = await callAll("enforce", WITHOUT[capability]);
       const own = calls.filter(c => c.capability === capability);

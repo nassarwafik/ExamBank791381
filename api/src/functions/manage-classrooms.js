@@ -9,7 +9,7 @@ const { mutateJsonWithRetry, StorageConflictError, uploadJsonConditional, isConc
 // the normal class list stays O(classes) and reads the cheap studentIds count).
 const { canonicalMemberIds, reconcileRosterIndex } = require("../lib/class-roster-index");
 const { normalizeClassStatus, applyClassLifecycleAction } = require("../lib/class-lifecycle");
-const { recordAuditEvent } = require("../lib/audit-log");
+const { recordAuditEvent, recordAuditEventStrict } = require("../lib/audit-log");
 // Phase 21G.0 — teacher tenancy: a teacher sees and changes only their own classes (shared pre-tenancy classes stay visible).
 const { tenantOf, canAccessDocument, ownerStamp } = require("../lib/teacher-tenancy");
 const { isSchoolId } = require("../lib/schools");
@@ -35,6 +35,8 @@ const { loadDocs } = require("../lib/classes-students-read-cache");
 const { teacherCourseDecision, courseRefusal } = require("../lib/access/course-access");   // Tadris+ P5-A
 const { classTypeOf, parseClassType, applyClassType } = require("../lib/class-type");   // Tadris+ TU1
 const { labModeOf, parseLabMode, applyLabMode, labModeField } = require("../lib/class-lab-mode");   // Tadris+ O4
+const { assistantEnabledOf, parseAssistantEnabled, applyAssistantEnabled, assistantEnabledField } = require("../lib/assistant/class-setting");   // H7-3a
+const { classConsentGap } = require("../lib/assistant/school-consent");   // H7-3a — the school's consent (owner decision H7-ق5)
 
 /**
  * Validates + normalizes the teacher-typed class labels (NFC, invisible/bidi characters removed, whitespace
@@ -119,6 +121,7 @@ async function listClasses(container, dl, tenant = null) {
       programCodes: getClassProgramCodes(document),
       classType: classTypeOf(document),   // Tadris+ TU1: "regular" | "tutoring"
       ...labModeField(document),   // Tadris+ O4: `labMode: true` only when on (a class without it keeps the pre-O4 row)
+      ...assistantEnabledField(document),   // H7-3a: `assistantEnabled: true` only when on (every other row keeps its shape)
       active: document.active !== false,
       status: normalizeClassStatus(document),
       archivedAt: document.archivedAt || "",
@@ -427,6 +430,50 @@ async function handler(request, deps = {}, obs = null) {
         return { status: 200, jsonBody: { ok: true, classId, labMode: labModeOf(updated) } };
       } catch (mutateError) {
         if (mutateError instanceof NoChange) return { status: 200, jsonBody: { ok: true, classId, labMode: labModeOf(mutateError.document), unchanged: true } };
+        if (mutateError instanceof StorageConflictError) return { status: 503, jsonBody: { ok: false, error: CONFLICT_MESSAGE } };
+        if (mutateError?.httpStatus) return { status: mutateError.httpStatus, jsonBody: { ok: false, error: mutateError.message } };
+        throw mutateError;
+      }
+    }
+
+    // H7-3a — setAssistant {classId, enabled}: the student assistant for this class on / off (owner decision H7-ق1; capability
+    // learning.assistant.use, a paid service the owner grants by name, asked above at the dispatch point; the class is the teacher's
+    // own — tenancy above). ON needs the school's consent recorded by the owner for the school stamped on the class (H7-ق5): without it
+    // 409 ASSISTANT_CONSENT_MISSING, and a consent that cannot be read is 503 — nothing is written. OFF never needs a consent. Every
+    // change is recorded in the audit log BEFORE it is written (strict: no record → 503, nothing changes). The same storage rules as
+    // setLabMode: CAS on the class document, ONLY assistantEnabled + updatedAt are touched, an archived class is read-only (403), the
+    // current value writes and records nothing, and a missing or non-boolean value is refused (400). The switch alone opens nothing for a
+    // student: the consent, the capability and the exam lock are checked again on every request (lib/assistant/class-access.js).
+    if (action === "setassistant") {
+      const classId = String(body?.classId || "").trim();
+      if (!classId) return { status: 400, jsonBody: { ok: false, error: "classId is required." } };
+      const wanted = parseAssistantEnabled(body?.enabled);
+      if (!wanted.ok) return { status: 400, jsonBody: { ok: false, code: "ASSISTANT_SWITCH_INVALID", error: wanted.error } };
+      const current = await dl(container, CLASS_PREFIX + classId + ".json");
+      if (!current || typeof current !== "object" || Array.isArray(current)) return { status: 404, jsonBody: { ok: false, error: "الصف غير موجود." } };
+      if (normalizeClassStatus(current) === "archived") return { status: 403, jsonBody: { ok: false, error: "الصف مؤرشف — لا يمكن تغيير إعداداته." } };
+      const before = assistantEnabledOf(current);
+      if (before === wanted.value) return { status: 200, jsonBody: { ok: true, classId, assistantEnabled: before, unchanged: true } };
+      if (wanted.value) {
+        let gap;
+        try { gap = await classConsentGap(container, current, { downloadJsonOrNull: dl }); }
+        catch { obs?.logWarn?.("assistant.consent.unavailable", { action }); return { status: 503, jsonBody: { ok: false, code: "ASSISTANT_UNAVAILABLE", error: "تعذّر التحقق من موافقة المدرسة حاليًا. حاول مرة أخرى." } }; }
+        if (gap) return { status: 409, jsonBody: { ok: false, code: "ASSISTANT_CONSENT_MISSING", reason: gap, error: "لا يمكن تفعيل المساعد التعليمي لهذا الصف قبل أن تسجّل إدارة المنصة موافقة المدرسة (مع إبلاغ الأهل)." } };
+      }
+      try { await (deps.recordAuditEventStrict || recordAuditEventStrict)(container, { actor: auth.user?.sub, action: "class.setAssistant", targetType: "class", targetId: classId, targetLabel: String(current.name || ""), details: { from: before, to: wanted.value } }); }
+      catch { obs?.logWarn?.("assistant.switch.audit_unavailable", { action }); return { status: 503, jsonBody: { ok: false, code: "AUDIT_UNAVAILABLE", error: "تعذّر تسجيل التغيير في السجل، فلم يُحفظ. حاول مرة أخرى." } }; }
+      try {
+        const updated = await mut(container, CLASS_PREFIX + classId + ".json", doc => {
+          if (!doc) { const notFound = new Error("الصف غير موجود."); notFound.httpStatus = 404; throw notFound; }
+          if (normalizeClassStatus(doc) === "archived") { const blocked = new Error("الصف مؤرشف — لا يمكن تغيير إعداداته."); blocked.httpStatus = 403; throw blocked; }
+          if (assistantEnabledOf(doc) === wanted.value) throw new NoChange(doc);
+          applyAssistantEnabled(doc, wanted.value);
+          doc.updatedAt = new Date().toISOString();
+          return doc;
+        });
+        return { status: 200, jsonBody: { ok: true, classId, assistantEnabled: assistantEnabledOf(updated) } };
+      } catch (mutateError) {
+        if (mutateError instanceof NoChange) return { status: 200, jsonBody: { ok: true, classId, assistantEnabled: assistantEnabledOf(mutateError.document), unchanged: true } };
         if (mutateError instanceof StorageConflictError) return { status: 503, jsonBody: { ok: false, error: CONFLICT_MESSAGE } };
         if (mutateError?.httpStatus) return { status: mutateError.httpStatus, jsonBody: { ok: false, error: mutateError.message } };
         throw mutateError;
