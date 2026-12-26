@@ -2,11 +2,11 @@ const { app } = require("@azure/functions");
 const { withObservability } = require("../lib/observability");
 const { requireTeacherSession } = require("../lib/teacher-session");
 const { requireCapability } = require("../lib/access/require-capability");
-const { getContainer } = require("../lib/platform-storage");
+const { getContainer, mapConcurrent } = require("../lib/platform-storage");
 const { resolveBagrutScope, readScopeRoster, readScopeStudent, bagrutStudentCardView, NO_STORE } = require("../lib/bagrut/scope");
 const { SENSITIVE_WINDOW_MS } = require("../lib/identity/teacher-mfa");
 const { activeRules, RulesError } = require("../lib/bagrut/rulesets");
-const { RecordError, readRecord, saveStudent, readStudentHistory, readRosterRecords, studentResults } = require("../lib/bagrut/records");
+const { RecordError, readRecord, saveStudent, readStudentHistory, readRosterRecords, listedGrades, studentResults } = require("../lib/bagrut/records");
 const { readTaskStaff, assignableIn } = require("../lib/bagrut/tasks");
 const { subjectQuestionnaires, subjectRecord, subjectOpsAllowed, subjectCatalog } = require("../lib/bagrut/subject-scope");
 
@@ -55,6 +55,7 @@ const MESSAGES = {
 };
 const SAVE_OPS = new Set(["grade.set", "estimate.set", "note.set", "plan.set", "intervention.add", "intervention.update", "intervention.close"]);
 const MAX_STUDENTS = 60;
+const SAVES_AT_ONCE = 4;   // BGR60: a class saved a few students at a time; each student is still one atomic, recorded save
 const visibleRecord = record => ({ rev: record.rev, plan: record.plan, grades: Object.fromEntries(Object.entries(record.grades).map(([k, list]) => [k, list.filter(a => a.deleted !== true)])), estimate: record.estimate ?? null, staffNote: String(record.staffNote || ""), interventions: Array.isArray(record.interventions) ? record.interventions : [] });
 
 async function handler(request, deps = {}, obs = null) {
@@ -94,7 +95,8 @@ async function handler(request, deps = {}, obs = null) {
       for (const room of homerooms) {
         for (const s of room.students) {
           const record = s.record;
-          s.record = visibleRecord(record);
+          const seen = visibleRecord(record);
+          s.record = { ...seen, grades: listedGrades(seen.grades) };
           s.results = studentResults(compiled, record);
         }
       }
@@ -122,31 +124,33 @@ async function handler(request, deps = {}, obs = null) {
     const students = Array.isArray(body.students) ? body.students : null;
     if (!students || !students.length || students.length > MAX_STUDENTS) return reply(400, { ok: false, code: "BAGRUT_OPERATIONS_INVALID", error: MESSAGES.BAGRUT_OPERATIONS_INVALID });
     // Each student is one atomic save; a refused student does not stop the others, and is answered by name.
-    const results = [];
     const keys = scope.via === "subject" ? subjectQuestionnaires(rules.compiled, scope.subjectIds) : null;   // BGR36
     // BGR52 (§64): the layer's coordinator gives a task to whoever may hold one of THIS student; a homeroom teacher only to herself.
     const layer = scope.via === "layer";
     let staff = null;
     const assignable = async (ops, classIds) => {
       if (!layer || !ops.some(op => op.kind.startsWith("intervention.") && op.assignee && op.assignee !== scope.account)) return [];
-      staff = staff || await readTaskStaff(container, scope.cohort, scope.classIds, { nowMs, deps });
-      return assignableIn(staff, classIds);
+      staff = staff || readTaskStaff(container, scope.cohort, scope.classIds, { nowMs, deps });
+      return assignableIn(await staff, classIds);
     };
-    for (const item of students) {
+    // Two saves of ONE student wait for each other, in their order: the second is judged against what the first left.
+    const turns = new Map();
+    const inTurn = (studentId, run) => { const next = (turns.get(studentId) || Promise.resolve()).then(run); turns.set(studentId, next.catch(() => {})); return next; };
+    const results = await mapConcurrent(students, SAVES_AT_ONCE, item => inTurn(String((item && item.studentId) || ""), async () => {
       const studentId = String((item && item.studentId) || "");
       const ops = item && Array.isArray(item.ops) ? item.ops : [];
       try {
         if (!ops.every(op => op && SAVE_OPS.has(op.kind))) throw new RecordError(400, "BAGRUT_OPERATION_UNKNOWN");
         if (keys && !subjectOpsAllowed(ops, keys)) throw new RecordError(403, "BAGRUT_NOT_YOUR_SUBJECT");
         const found = await readScopeStudent(container, scope, studentId, deps);
-        if (!found) { results.push({ studentId, ok: false, code: "BAGRUT_NOT_FOUND" }); continue; }
+        if (!found) return { studentId, ok: false, code: "BAGRUT_NOT_FOUND" };
         const r = await saveStudent(container, ops, { ...ctx(studentId), expectedRev: item.expectedRev, manageTasks: layer, assignable: await assignable(ops, found.classIds) });
-        results.push(r.ok ? { studentId, ok: true, rev: r.rev, changed: r.changed } : { studentId, ok: false, code: r.code, rev: r.rev });
+        return r.ok ? { studentId, ok: true, rev: r.rev, changed: r.changed } : { studentId, ok: false, code: r.code, rev: r.rev };
       } catch (e) {
         if (!(e instanceof RecordError) || e.status >= 500) throw e;
-        results.push({ studentId, ok: false, code: e.code });
+        return { studentId, ok: false, code: e.code };
       }
-    }
+    }));
     return reply(200, { ok: true, results });
   } catch (e) {
     if (e instanceof RecordError || e instanceof RulesError) return failure(e);

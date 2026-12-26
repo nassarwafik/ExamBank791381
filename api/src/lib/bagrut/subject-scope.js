@@ -6,6 +6,7 @@
 //   · what he reads of a student's record: the revision and the grades of those questionnaires — never the plan, the estimate, the staff
 //     note, the interventions, another subject's grade or the engine's results (a certificate status is the whole record's);
 //   · what he writes: `grade.set` of those questionnaires only. Anything else in a student's ops refuses the whole student.
+const { listedGrades } = require("./records");
 
 /** The questionnaire keys of `subjectIds` in the compiled rules (cycle-safe). → Set. */
 function subjectQuestionnaires(compiled, subjectIds) {
@@ -31,7 +32,7 @@ function subjectRecord(record, keys) {
     const list = Array.isArray(record.grades && record.grades[key]) ? record.grades[key].filter(a => a && a.deleted !== true) : [];
     if (list.length) grades[key] = list;
   }
-  return { rev: record.rev, grades };
+  return { rev: record.rev, grades: listedGrades(grades) };   // BGR60: whoever entered a grade, and when, is not his to read
 }
 
 /** Whether every op is a grade of one of his questionnaires. */

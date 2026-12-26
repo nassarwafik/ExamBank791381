@@ -174,7 +174,7 @@ traces
 
 | القاعدة | الاستعلام (الجزء `where`) | متى |
 |---|---|---|
-| «بجروتي+» لا يجيب | `\| where tostring(e.event) == "http.request.failed" and (tostring(e.route) startswith "bagrut-" or tostring(e.route) in ("owner-bagrut", "student-bagrut", "student-bagrut-what-if"))` | أكثر من 3 في 15 دقيقة |
+| «بجروتي+» لا يجيب | `\| where tostring(e.event) == "http.request.failed" and (tostring(e.route) startswith "bagrut-" or tostring(e.route) in ("owner-bagrut", "student-bagrut", "student-bagrut-review", "student-bagrut-what-if"))` | أكثر من 3 في 15 دقيقة |
 | تقرير طبقة بطيء | `\| where tostring(e.event) == "bagrut.report.measured" and todouble(e.durationMs) > 45000` | أكثر من 0 في ساعة |
 
 **تصديرات أرقام الهوية:** كل تصدير حدث `bagrut.report.exported` في سجل التدقيق باسم المركّز ووقته. تُقرأ من «سجل النشاط»

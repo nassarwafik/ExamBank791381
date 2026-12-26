@@ -20,7 +20,7 @@ export const MUTANTS = [
   one(3, "no second factor for him", SCOPE, "    if (!hasStepUp(mfa, user.sid, nowMs, window)) return stepUpRequired();\n    return writable(cohort, { ok: true, via: \"subject\"", "    return writable(cohort, { ok: true, via: \"subject\""),
   one(4, "an archived layer takes his grade", SCOPE, "subjectIds: [...entry.subjectIds] }, write);", "subjectIds: [...entry.subjectIds] }, false);"),
   one(5, "a subject made of another one gives only its own questionnaires", LIB, "      else if (typeof part.fromSubject === \"string\") walk(part.fromSubject);\n", ""),
-  one(6, "he reads every grade of the record", LIB, "  return { rev: record.rev, grades };", "  return { rev: record.rev, grades: record.grades };"),
+  one(6, "he reads every grade of the record", LIB, "  return { rev: record.rev, grades: listedGrades(grades) };", "  return { rev: record.rev, grades: record.grades };"),
   one(7, "he reads the deleted attempts", LIB, ".filter(a => a && a.deleted !== true)", ".filter(a => a)"),
   one(8, "the route sends him the whole record", ROUTE, "        for (const room of homerooms) for (const s of room.students) s.record = subjectRecord(s.record, keys);\n", ""),
   one(9, "he opens a student's card", ROUTE, "        if (studentId) return reply(404, { ok: false, code: \"BAGRUT_NOT_FOUND\", error: \"غير موجود.\" });\n        const keys", "        const keys"),
