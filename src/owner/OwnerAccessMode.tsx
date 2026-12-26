@@ -173,7 +173,11 @@ export default function OwnerAccessMode({ token, onSignedOut }: { token: string;
 
       {mode && observed.length > 0 && (
         <div className="eb-owner-observed-table">
-          <DataTable caption="ما كان سيُمنع" columns={deniedColumns} rows={deniedRows} rowKey={r => r.key} />
+          {/* U9 — on a phone the table scrolls inside this region, reachable by keyboard (axe scrollable-region-focusable), as SK2's
+              «عزل المدارس» list; tablet and desktop are unchanged. */}
+          <div className="eb-owner-access-table" role="region" aria-label="جدول ما كان سيُمنع" tabIndex={0}>
+            <DataTable caption="ما كان سيُمنع" columns={deniedColumns} rows={deniedRows} rowKey={r => r.key} />
+          </div>
           <p className="eb-owner-hint">راجعها قبل التفعيل: كل سطر أداة سيُمنع منها المعلم حين يبدأ التطبيق.</p>
         </div>
       )}
