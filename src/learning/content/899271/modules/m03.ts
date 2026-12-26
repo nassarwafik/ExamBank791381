@@ -1531,7 +1531,7 @@ const m03: ContentModule = {
               "type": "simulation",
               "simulationType": "automaton-trace",
               "version": 1,
-              "title": "حل المهمة 8: تبدأ بـ ab وتنتهي بـ a",
+              "title": "المهمة 8: تبدأ بـ ab وتنتهي بـ a",
               "capabilities": {
                 "fullscreen": true,
                 "reset": true,
