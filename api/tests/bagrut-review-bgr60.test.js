@@ -109,7 +109,7 @@ describe("BGR60 a save that fails in the middle of a class", () => {
     expect([r.status, r.jsonBody.code, p.mem.getJson(recordName(cohortId, "s101"))]).toEqual([503, "AUDIT_UNAVAILABLE", null]);
   });
 
-  it("no other student is begun after it: at most the three already on their way are saved", async () => {
+  it("no other student is begun once the failure is known: the few already on their way are saved", async () => {
     const ids = grow(20);
     const r = await save(ALIA, HOME, ids.map(studentId => ({ studentId, expectedRev: 0, ops: [grade("ict.ext", 60)] })), refusedOnce(ids[0]));
     expect([r.status, ids.filter(id => p.mem.getJson(recordName(cohortId, id))).length <= 3]).toEqual([503, true]);

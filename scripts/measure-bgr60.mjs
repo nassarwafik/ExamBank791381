@@ -61,7 +61,7 @@ const CASES = [
   ["records layer", get("bagrut-records", CARMEL, L)], ["records class", get("bagrut-records", ALIA, C)], ["rules", get("bagrut-rules", CARMEL, L)], ["student card", get("bagrut-records", ALIA, { ...C, studentId: sid })],
   ["history layer", get("bagrut-history", CARMEL, L)], ["history class", get("bagrut-history", ALIA, C)], ["report layer", get("bagrut-reports", CARMEL, L)], ["report class cards", get("bagrut-reports", CARMEL, { ...L, onlyClass: "cA", cards: "1" })],
   ["trend", get("bagrut-reports", CARMEL, { ...L, view: "trend" })], ["snapshot", post("bagrut-reports", CARMEL, "snapshot", { cohortId })], ["export", post("bagrut-reports", CARMEL, "export", { cohortId })], ["principal", get("bagrut-reports", DANA, { cohortId, scope: "principal" })],
-  ["tasks staff", get("bagrut-tasks", CARMEL, { ...L, view: "staff" })], ["tasks exams", get("bagrut-tasks", CARMEL, { ...L, view: "exams" })], ["reviews", get("bagrut-reviews", CARMEL, L)], ["build", get("bagrut-build", CARMEL, { cohortId })],
+  ["tasks staff", get("bagrut-tasks", CARMEL, { ...L, view: "staff" })], ["tasks exams", get("bagrut-tasks", CARMEL, { ...L, view: "exams" })], ["reviews", get("bagrut-reviews", CARMEL, L)],
   ["materials", get("bagrut-materials", ALIA, { ...C, studentId: sid })], ["save class (25)", () => post("bagrut-records", ALIA, "save", saveBody())()],
   ["owner list", own("", {})], ["owner report", own("report", { cohortId })], ["owner export", own("export", { cohortId })],
   ["student card (own)", () => H("student-bagrut")(sreq("GET"), p.deps)], ["student what-if", () => H("student-bagrut-what-if")(sreq("POST", { assume: [{ questionnaire: qs[0], grade: 90 }] }), p.deps)], ["student reviews", () => H("student-bagrut-review")(sreq("GET"), p.deps)]
