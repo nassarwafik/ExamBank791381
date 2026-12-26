@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { LOCK_CODE, UNLOCKED_REASON, CLOCK_MARGIN_MS, decideAssistantExamLock } from "../src/lib/assistant/exam-lock.js";
+import { LOCK_CODE, UNLOCKED_REASON, CLOCK_MARGIN_MS, decideAssistantExamLock, extensionCandidate } from "../src/lib/assistant/exam-lock.js";
 import { downloadJsonOrNull, listJson, mapConcurrent, getReadConcurrency } from "../src/lib/platform-storage.js";
 import { createMemoryContainer } from "./fixtures/memory-container.js";
 import { instrumentReadCost } from "./helpers/read-cost.js";
@@ -194,6 +194,9 @@ describe("N4 — unknown or corrupted extension data locks", () => {
     expect((await decide(spec, { deps: { listJson: notAList } })).result).toEqual(lockedBy("PARTIAL_READ"));
     const short = async (items, limit, fn) => { const out = await mapConcurrent(items, limit, fn); return items.length && String(items[0] && items[0].assignmentId) === "e1" && out.length === 1 && Array.isArray(out[0]) ? [] : out; };
     expect((await decide(spec, { deps: { mapConcurrent: short } })).result).toEqual(lockedBy("PARTIAL_READ"));
+    // a listing answer LONGER than the candidates is as untrustworthy as a short one (never «the first one is enough»)
+    const long = async (items, limit, fn) => { const out = await mapConcurrent(items, limit, fn); return items.length && out.length === 1 && Array.isArray(out[0]) ? [...out, []] : out; };
+    expect((await decide(spec, { deps: { mapConcurrent: long } })).result).toEqual(lockedBy("PARTIAL_READ"));
   });
 
   it("a listing that never answers: STORAGE_TIMEOUT within the deadline", async () => {
@@ -211,3 +214,23 @@ describe("N4 — unknown or corrupted extension data locks", () => {
     }
   });
 });
+
+describe("N4 — which exams are candidates (extensionCandidate, unit)", () => {
+  const mine = submitted("e1", "stu-1");
+  it("only a dated exam-type assignment whose window opened and closed for this student", () => {
+    expect(extensionCandidate(exam(), mine, NOW)).toBe(true);
+    expect(extensionCandidate(exam("e1", { assignmentType: "homework" }), mine, NOW)).toBe(false);      // not exam-type
+    expect(extensionCandidate(exam("e1", { dueAt: "" }), mine, NOW)).toBe(false);                       // D2: no class due date
+  });
+  it("never while this student's own window is still open (own extension, or the class window itself)", () => {
+    expect(extensionCandidate(exam("e1", { dueAt: iso(NOW + HOUR) }), mine, NOW)).toBe(false);
+    expect(extensionCandidate(exam(), { ...mine, dueAtOverride: iso(NOW + HOUR) }, NOW)).toBe(false);
+    expect(extensionCandidate(exam(), mine, NOW - HOUR + CLOCK_MARGIN_MS)).toBe(false);                 // inside the guard band
+  });
+  it("never before the class window opens — even for a malformed exam whose opening is after its due date", () => {
+    const backwards = exam("e1", { openAt: iso(NOW + HOUR), dueAt: iso(NOW - HOUR) });
+    expect(extensionCandidate(backwards, mine, NOW)).toBe(false);
+    expect(extensionCandidate(backwards, mine, NOW + 2 * HOUR)).toBe(true);
+  });
+});
+
