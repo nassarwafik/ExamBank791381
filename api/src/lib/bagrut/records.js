@@ -349,7 +349,7 @@ async function readFeed(container, cohortId, { limit = 100, inScope, after = nul
 
 /**
  * BGR60 — an attempt as a LIST of students shows it: the grade and how it was sat for. Who entered it, when and from where stays with the
- * student's own card and the change log: a table of a layer never shows them, and they were more than half of what it sent.
+ * student's own card and the change log: a table of a layer never shows them, and they were a third of what it sent.
  */
 const listedAttempt = a => ({ attemptId: a.attemptId, status: a.status, exam: a.exam ?? null, magen: a.magen ?? null, sessionId: a.sessionId ?? null });
 const listedGrades = grades => Object.fromEntries(Object.entries(grades).map(([key, list]) => [key, list.map(listedAttempt)]));

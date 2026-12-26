@@ -5,7 +5,9 @@
 //   · a class is saved a few students at a time: every answer in its place, each student still one atomic, recorded save;
 //   · a layer of 300 students is read once per document, a bounded number at a time, and its answer stays small.
 import { beforeEach, describe, expect, it } from "vitest";
+import fs from "node:fs";
 import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
 import { ALIA, CARMEL, DANA, activateSeedRules, cohortWithCoordinator, mfa, own, platform, req } from "./fixtures/bagrut-platform.js";
 
 const cjs = createRequire(import.meta.url);
@@ -95,6 +97,61 @@ describe("BGR60 a class is saved a few students at a time", () => {
     const recorded = new Set(p.mem.names(AUDIT_PREFIX).map(x => p.mem.getJson(x)).filter(e => e.action === "bagrut.record.changed").map(e => e.targetId));
     const changed = ids.filter(id => p.mem.getJson(recordName(cohortId, id)));
     expect([changed.length, changed.every(id => recorded.has(id))]).toEqual([5, true]);
+  });
+});
+
+describe("BGR60 a save that fails in the middle of a class", () => {
+  /** The audit log refuses the event of `studentId` once, and records every other. */
+  const refusedOnce = studentId => { let done = false; const { recordAuditEventStrict } = cjs("../src/lib/audit-log.js"); return { ...p.deps, recordAuditEventStrict: async (container, event) => { if (!done && event.targetId === studentId) { done = true; throw new Error("audit down"); } return recordAuditEventStrict(container, event); } }; };
+
+  it("a later save of the SAME student does not run", async () => {
+    const r = await save(ALIA, HOME, [{ studentId: "s101", expectedRev: 0, ops: [grade("ict.ext", 60)] }, { studentId: "s101", expectedRev: 0, ops: [grade("ict.alt", 80)] }], refusedOnce("s101"));
+    expect([r.status, r.jsonBody.code, p.mem.getJson(recordName(cohortId, "s101"))]).toEqual([503, "AUDIT_UNAVAILABLE", null]);
+  });
+
+  it("no other student is begun after it: at most the three already on their way are saved", async () => {
+    const ids = grow(20);
+    const r = await save(ALIA, HOME, ids.map(studentId => ({ studentId, expectedRev: 0, ops: [grade("ict.ext", 60)] })), refusedOnce(ids[0]));
+    expect([r.status, ids.filter(id => p.mem.getJson(recordName(cohortId, id))).length <= 3]).toEqual([503, true]);
+  });
+});
+
+describe("BGR60 every route of the module", () => {
+  const DIR = fileURLToPath(new URL("../src/functions/", import.meta.url));
+  const FILES = fs.readdirSync(DIR).filter(f => f.includes("bagrut")).sort();
+  const run = (file, who) => cjs("../src/functions/" + file).handler(who, p.deps);
+
+  it("the operational log: an error event with the action at most, counts, or a code — never a value, a name or an id", () => {
+    const ALLOWED = [/^"[a-zA-Z.-]+"$/, /^"[a-zA-Z.-]+", [ex](, \{ action \})?$/, /^"[a-zA-Z.-]+", \{ reason: e && e\.code \? String\(e\.code\) : "error" \}$/,
+      /^"bagrut\.alerts\.measured", \{ scopes: mine\.scopes\.length, due: alerts\.due, reviews: alerts\.reviews, exams: alerts\.exams, durationMs: typeof obs\.durationMs === "function" \? obs\.durationMs\(\) : null \}$/];
+    expect(FILES.length).toBe(15);
+    let seen = 0;
+    for (const file of FILES) {
+      const text = fs.readFileSync(DIR + file, "utf8");
+      expect([file, /console\./.test(text)]).toEqual([file, false]);
+      for (const [line, inner] of [...text.matchAll(/obs\?\.log[A-Za-z]+\?\.\((.*?)\)(?=[;) ]*(?:;|\)| return| \}))/g)].map(m => [m[0], m[1]])) {
+        seen += 1;
+        expect([file, line, ALLOWED.some(re => re.test(inner))]).toEqual([file, line, true]);
+      }
+      expect([file, (text.match(/obs\?\.log/g) || []).length > 0]).toEqual([file, true]);
+    }
+    expect(seen).toBe(FILES.reduce((n, f) => n + (fs.readFileSync(DIR + f, "utf8").match(/obs\?\.log/g) || []).length, 0));
+  });
+
+  it("a student's token opens none of the staff's; a principal is a stranger to all but the counts", async () => {
+    const { createStudentToken } = cjs("../src/lib/student-auth.js"), u = p.mem.getJson("platform/users/s101.json");
+    const student = createStudentToken({ userId: "s101", authVersion: u.authVersion, code: u.code, displayName: u.displayName, classId: "cA" });
+    const staff = FILES.filter(f => !f.startsWith("student-"));
+    expect(staff.length).toBe(12);
+    for (const file of staff) for (const method of ["GET", "POST"]) expect([file, method, (await run(file, req({ method, token: student, query: { cohortId, ...LAYER }, body: { cohortId, ...LAYER } }))).status]).toEqual([file, method, 401]);
+
+    const { enrolmentCode } = (await own(p, "add-principal", { cohortId, accountId: DANA })).jsonBody;
+    const start = await mfa(p, DANA, "enrol-start", { enrolmentCode });
+    await mfa(p, DANA, "enrol-confirm", { code: totpAt(base32Decode(start.jsonBody.secret), p.clock.t) });
+    const PRINCIPAL = { cohortId, scope: "principal" };
+    expect((await run("bagrut-reports.js", req({ token: p.token[DANA], query: PRINCIPAL }))).status).toBe(200);
+    for (const [file, query] of [["bagrut-tasks.js", { view: "exams" }], ["bagrut-tasks.js", { view: "staff" }], ["bagrut-reviews.js", {}], ["bagrut-materials.js", { studentId: "s101" }], ["bagrut-records.js", {}], ["bagrut-history.js", {}], ["bagrut-rules.js", {}], ["bagrut-import.js", {}], ["bagrut-build.js", {}]])
+      for (const scope of ["principal", "layer"]) expect([file, query.view, scope, (await run(file, req({ token: p.token[DANA], query: { ...PRINCIPAL, scope, ...query } }))).status]).toEqual([file, query.view, scope, 404]);
   });
 });
 

@@ -133,9 +133,9 @@ async function handler(request, deps = {}, obs = null) {
       staff = staff || readTaskStaff(container, scope.cohort, scope.classIds, { nowMs, deps });
       return assignableIn(await staff, classIds);
     };
-    // Two saves of ONE student wait for each other, in their order: the second is judged against what the first left.
+    // Two saves of ONE student wait for each other, in their order: the second is judged against what the first left, and does not run when the first failed.
     const turns = new Map();
-    const inTurn = (studentId, run) => { const next = (turns.get(studentId) || Promise.resolve()).then(run); turns.set(studentId, next.catch(() => {})); return next; };
+    const inTurn = (studentId, run) => { const next = (turns.get(studentId) || Promise.resolve()).then(run); turns.set(studentId, next); return next; };
     const results = await mapConcurrent(students, SAVES_AT_ONCE, item => inTurn(String((item && item.studentId) || ""), async () => {
       const studentId = String((item && item.studentId) || "");
       const ops = item && Array.isArray(item.ops) ? item.ops : [];
