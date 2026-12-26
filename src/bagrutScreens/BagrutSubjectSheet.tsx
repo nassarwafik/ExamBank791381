@@ -75,20 +75,20 @@ export default function BagrutSubjectSheet({ token, cohortId, archived, onFactor
       {note && <p className="eb-muted" role="status">{note}</p>}
       {sheet.questionnaires.length > 0 && (
         <div className="eb-bg-scroll" role="region" aria-label="علامات موادي" tabIndex={0}>
-          <table className="eb-bg-table">
+          <table className="eb-bg-table is-cards is-entry">
             <caption className="eb-visually-hidden">علامات استمارات موادك لكل طالب في الطبقة</caption>
             <thead><tr><th scope="col" className="eb-bg-sticky">الطالب</th><th scope="col">الصف</th>{sheet.questionnaires.map(q => <th key={q.key} scope="col"><bdi>{nameOf(q.labels, q.key)}</bdi></th>)}</tr></thead>
             <tbody>
               {sheet.homerooms.flatMap(room => room.students.map(s => (
                 <tr key={s.userId}>
                   <th scope="row" className="eb-bg-sticky"><bdi>{s.displayName}</bdi></th>
-                  <td><bdi>{room.name}</bdi></td>
+                  <td data-label="الصف"><bdi>{room.name}</bdi></td>
                   {sheet.questionnaires.map(q => {
                     const kept = latest(s.record.grades[q.key]);
                     const id = cellId(s.userId, q.key);
                     const label = "علامة " + s.displayName + " في " + nameOf(q.labels, q.key);
                     return (
-                      <td key={q.key}>
+                      <td key={q.key} data-label={nameOf(q.labels, q.key)} className="eb-bg-cell is-edit">
                         {archived
                           ? <span>{kept && typeof kept.exam === "number" ? kept.exam : "—"}</span>
                           : <input type="text" className="eb-bg-input" dir="auto" inputMode="numeric" autoComplete="off" aria-label={label} placeholder={kept && typeof kept.exam === "number" ? String(kept.exam) : ""} value={drafts[id] ?? ""}
