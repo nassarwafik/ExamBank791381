@@ -8,15 +8,23 @@
 // writes. It does not import platform-storage: the caller passes the READ functions (downloadJsonOrNull, listJson, mapConcurrent,
 // getReadConcurrency — the very seams the student dashboard takes), and the class index reader below gets a write function that
 // always refuses, so its best-effort index reconcile can never write either (a cold index is then served by its legacy scan).
-// It never reads the access mode: the lock applies in legacy, observe and enforce alike.
+// It never reads the access mode: the lock applies in legacy, observe and enforce alike. For the project exam form it uses only the
+// project registry's pure helpers (which projects a class runs, which ship a form, where a class form is stored) and reads each
+// class form with the caller's reader — never exam-form-service.js, which writes.
 //
 // The decision (first match wins in this order of precedence, but every class and every assignment is read before deciding):
 //   1. LIVE_ATTEMPT       a published assignment of an open class of the student has an active attempt of this student (started,
 //                         draft, paused, or past its duration but not yet finalized) and the assignment's hard close (the student's
 //                         effective due date, with a per-student extension and a late window) has not passed — ANY assignment type;
-//   2. OPEN_EXAM_WINDOW   an EXAM-TYPE published assignment of an open class has its window open now for this student, started or not:
-//                         open from openAt (or always, without one) until the hard close (or for ever, without a due date);
-//   3. an UNKNOWN STATE   (see UNKNOWN_STATE_REASONS) — any doubt locks;
+//   2. OPEN_EXAM_WINDOW   an EXAM-TYPE published assignment of an open class has its window open now for this student, started or not,
+//                         submitted or not (owner decision D3, 2026-12-26): open from openAt (or from publication, without one) until
+//                         the hard close. An exam-type assignment WITHOUT a window end (no due date) never locks the class: it locks
+//                         only a student with a live attempt on it, through rule 1 (owner decision D2, 2026-12-26);
+//   3. OPEN_PROJECT_EXAM_FORM  an open class of the student runs a project whose exam form («استمارة امتحان المشروع») the teacher has
+//                         opened for that class (owner decision D1, 2026-12-26). A student writes a draft or submits only while the class
+//                         form is "open" (project-tracker/exam-form-service.js writeStudentForm), so an open form covers every
+//                         resumable draft; like an exam window it locks the class whether this student submitted or not;
+//   4. an UNKNOWN STATE   (see UNKNOWN_STATE_REASONS) — any doubt locks;
 //   otherwise             unlocked (NO_EXAM_ACTIVITY).
 // Both window ends carry a guard band of CLOCK_MARGIN_MS (the student tokens' clock-skew tolerance): the lock starts that much
 // before openAt and ends that much after the hard close, so a server clock that differs slightly from the one that stamped the
@@ -40,10 +48,12 @@ const { getAssignmentAvailability, activeAttemptOf, isTimedAssignment, attemptPo
 const { normalizeLatePolicy } = require("../late-policy");
 const { normalizeClassStatus } = require("../class-lifecycle");
 const { examActivityContext } = require("../shared-finalization/assessmentActivityPolicy");
+const { getSupportedClassProgramCodes } = require("../project-tracker/class-programs");
+const { getExamFormTemplate, getStorageNamespace } = require("../project-tracker/registry");
 
 const LOCK_CODE = "ASSISTANT_EXAM_LOCK";
 /** Definite locks: the state was read in full and shows exam activity. */
-const DEFINITE_REASONS = Object.freeze(["LIVE_ATTEMPT", "OPEN_EXAM_WINDOW"]);
+const DEFINITE_REASONS = Object.freeze(["LIVE_ATTEMPT", "OPEN_EXAM_WINDOW", "OPEN_PROJECT_EXAM_FORM"]);
 /** Unknown-state locks (fail closed), in the order of precedence among themselves. */
 const UNKNOWN_STATE_REASONS = Object.freeze([
   "CLOCK_UNTRUSTED",            // the server time is not a plausible instant, or a server-stamped time in storage is ahead of it
@@ -53,6 +63,7 @@ const UNKNOWN_STATE_REASONS = Object.freeze([
   "STORAGE_ERROR",              // a read failed (including an unparsable document), a reader is missing, or the evaluation threw
   "PARTIAL_READ",               // the class index reader or the submission reads did not answer for every class / assignment
   "CLASS_UNREADABLE",           // a class document that exists but is not a document
+  "PROJECT_FORM_UNKNOWN",       // a project exam form of the class that exists but is not a document, or is neither open nor closed
   "DOCUMENT_CORRUPT",           // an assignment with an unsafe id, a submission that is not a document, a malformed active attempt
   "ASSIGNMENT_TYPE_UNKNOWN",    // a stored type label or activity context outside the known values
   "ASSIGNMENT_VERSION_UNKNOWN", // a schema or attempt-model version this module does not know
@@ -79,6 +90,8 @@ const MAX_ATTEMPT_MODEL_VERSION = 3;
 /** The teacher's labels that name an exam: «اختبار» and «اختبار قصير». */
 const EXAM_TYPE_LABELS = Object.freeze(["exam", "quiz"]);
 const ACTIVITY_CONTEXTS = Object.freeze(["training", "exam"]);
+/** The two states a stored class form has (exam-form-service.js openClassForm / closeClassForm). */
+const PROJECT_FORM_STATES = Object.freeze(["open", "closed"]);
 
 const SAFE_ID = /^[A-Za-z0-9_-]{1,128}$/;
 const isSafeId = v => typeof v === "string" && SAFE_ID.test(v);
@@ -108,18 +121,29 @@ function trustedNow(nowMs) {
 }
 
 /**
+ * The home class id as the student routes read it (lib/student-class-access.js: String(student.classId || "")): a falsy value is no
+ * home class; a string, or a number (a document written by hand or by an old import), is String(value). Anything else — a boolean,
+ * an object — and any id that is not a safe id is MEMBERSHIP_UNKNOWN: the lock never accepts more than the routes can reach.
+ */
+function homeClassId(raw) {
+  if (!raw) return "";
+  if (typeof raw !== "string" && typeof raw !== "number") fail("MEMBERSHIP_UNKNOWN");
+  const id = String(raw);
+  if (!isSafeId(id)) fail("MEMBERSHIP_UNKNOWN");
+  return id;
+}
+
+/**
  * The classes of the student, strictly: the home class (student.classId) and the shared ones (student.sharedClasses, P11-A). A list
  * the module cannot read in full is MEMBERSHIP_UNKNOWN — never silently narrowed (lib/class-membership.js sharedClassEntries skips a
  * malformed entry; here it locks). A repeated entry, or the home class listed again, is harmless and counted once.
  */
 function studentClasses(student) {
   if (!isDoc(student) || student.role !== "student" || !isSafeId(student.userId)) fail("IDENTITY_UNKNOWN");
-  const home = student.classId;
-  if (!absent(home) && !isSafeId(home)) fail("MEMBERSHIP_UNKNOWN");
+  const homeId = homeClassId(student.classId);
   const shared = student.sharedClasses;
   if (shared !== undefined && shared !== null && !Array.isArray(shared)) fail("MEMBERSHIP_UNKNOWN");
   const ids = [];
-  const homeId = absent(home) ? "" : home;
   if (homeId) ids.push(homeId);
   for (const entry of Array.isArray(shared) ? shared : []) {
     if (!isDoc(entry) || !isSafeId(entry.classId)) fail("MEMBERSHIP_UNKNOWN");
@@ -134,15 +158,37 @@ function studentClasses(student) {
  * class unless archived (a missing home document still serves its assignments), a shared class only while its document exists and is
  * not archived. A class document that exists but is not a document is CLASS_UNREADABLE.
  */
-function openClassIds(classes, docs) {
+function openClasses(classes, docs) {
   const open = [];
   classes.ids.forEach((id, i) => {
     const doc = docs[i];
-    if (doc === null || doc === undefined) { if (id === classes.homeId) open.push(id); return; }
+    if (doc === null || doc === undefined) { if (id === classes.homeId) open.push({ classId: id, doc: null }); return; }
     if (!isDoc(doc)) fail("CLASS_UNREADABLE");
-    if (normalizeClassStatus(doc) !== "archived") open.push(id);
+    if (normalizeClassStatus(doc) !== "archived") open.push({ classId: id, doc });
   });
   return open;
+}
+
+/**
+ * The project exam forms to read: for every open class with a document, each project it runs (the repository's one rule,
+ * getSupportedClassProgramCodes: programCodes, else the legacy programCode) that ships a form. A class without a document runs no
+ * project (the student project routes serve none from it). Every such class counts, not only the first that serves a code: a
+ * superset of what the student can open.
+ */
+function formsToRead(open) {
+  const out = [];
+  for (const { classId, doc } of open) {
+    if (!doc) continue;
+    for (const code of getSupportedClassProgramCodes(doc)) if (getExamFormTemplate(code)) out.push(getStorageNamespace(code).examFormClassName(classId));
+  }
+  return out;
+}
+
+/** The verdict of one stored class form: a lock reason or null (closed, or never opened). */
+function formVerdict(form) {
+  if (form === null || form === undefined) return null;
+  if (!isDoc(form) || !PROJECT_FORM_STATES.includes(form.state)) return "PROJECT_FORM_UNKNOWN";
+  return form.state === "open" ? "OPEN_PROJECT_EXAM_FORM" : null;
 }
 
 /** A server-stamped instant (never a teacher's input) later than now by more than the margin: the clocks disagree. */
@@ -194,7 +240,8 @@ function assignmentVerdict(assignment, submission, nowMs) {
   const closed = !!av.closeMs && nowMs > av.closeMs + CLOCK_MARGIN_MS;
   if (active && !closed) return "LIVE_ATTEMPT";
   const opened = !av.openMs || nowMs >= av.openMs - CLOCK_MARGIN_MS;
-  if (exam && opened && !closed) return "OPEN_EXAM_WINDOW";
+  // D2: without a window end (no due date for this student) the window never locks the class; a live attempt did above.
+  if (exam && av.closeMs && opened && !closed) return "OPEN_EXAM_WINDOW";
   return null;
 }
 
@@ -232,8 +279,12 @@ async function decideAssistantExamLock(input, deps) {
       const limit = rc();
       const classDocs = await mc(classes.ids, limit, id => dl(container, CLASS_PREFIX + id + ".json"));
       if (!Array.isArray(classDocs) || classDocs.length !== classes.ids.length) fail("PARTIAL_READ");
-      const open = openClassIds(classes, classDocs);
-      if (!open.length) return { open, selected: [], submissions: [] };
+      const openList = openClasses(classes, classDocs);
+      const open = openList.map(c => c.classId);
+      const formNames = formsToRead(openList);
+      const forms = await mc(formNames, limit, name => dl(container, name));
+      if (!Array.isArray(forms) || forms.length !== formNames.length) fail("PARTIAL_READ");
+      if (!open.length) return { open, selected: [], submissions: [], forms };
       // The repository's per-class published-assignment reader (index or legacy scan; every document re-validated), read-only.
       const idx = await load(container, open, { downloadJsonOrNull: dl, listJson: ls, mapConcurrent: mc, getReadConcurrency: rc, mutateJsonWithRetry: refuseWrite }, null);
       const byClass = idx && idx.byClass instanceof Map ? idx.byClass : null;
@@ -252,13 +303,14 @@ async function decideAssistantExamLock(input, deps) {
       }
       const submissions = await mc(selected, limit, a => dl(container, SUBMISSION_PREFIX + a.assignmentId + "/" + student.userId + ".json"));
       if (!Array.isArray(submissions) || submissions.length !== selected.length) fail("PARTIAL_READ");
-      return { open, selected, submissions };
+      return { open, selected, submissions, forms };
     })();
 
     const state = await withDeadline(reads, timeoutMs);
     if (state === TIMEOUT) return lockedFor("STORAGE_TIMEOUT");
     const reasons = new Set();
     state.selected.forEach((a, i) => { const r = assignmentVerdict(a, state.submissions[i], nowMs); if (r) reasons.add(r); });
+    for (const form of state.forms) { const r = formVerdict(form); if (r) reasons.add(r); }
     const reason = strongest(reasons);
     return reason ? lockedFor(reason) : UNLOCKED;
   } catch (e) {
@@ -269,5 +321,5 @@ async function decideAssistantExamLock(input, deps) {
 module.exports = {
   LOCK_CODE, LOCK_REASONS, DEFINITE_REASONS, UNKNOWN_STATE_REASONS, UNLOCKED_REASON, CLOCK_MARGIN_MS, DEFAULT_TIMEOUT_MS,
   MIN_TRUSTED_NOW_MS, MAX_TRUSTED_NOW_MS, EXAM_TYPE_LABELS,
-  decideAssistantExamLock, assignmentVerdict, isExamType
+  decideAssistantExamLock, assignmentVerdict, isExamType, formVerdict
 };

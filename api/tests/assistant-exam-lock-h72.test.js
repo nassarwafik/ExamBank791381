@@ -10,6 +10,8 @@ import { CONTROL_NAME, indexName, loadPublishedAssignmentsForClasses } from "../
 import { CLOCK_SKEW_SECONDS } from "../src/lib/student-auth.js";
 import { ASSIGNMENT_TYPES } from "../src/lib/assignment-type.js";
 import { createMemoryContainer } from "./fixtures/memory-container.js";
+import { spawnSync } from "node:child_process";
+import ts from "typescript";
 import { instrumentReadCost } from "./helpers/read-cost.js";
 
 // H7-2 (docs/enterprise-assistant-exam-lock-h72.md) — the student assistant's exam lock, on the REAL in-memory blob container and the
@@ -64,10 +66,10 @@ const lockedBy = reason => ({ locked: true, code: LOCK_CODE, reason });
 const UNLOCKED = { locked: false, code: null, reason: UNLOCKED_REASON };
 
 describe("H7-2 exam lock — vocabulary and result shape", () => {
-  it("a stable, enumerated vocabulary: two definite reasons, eleven unknown-state reasons, one unlocked reason, all distinct", () => {
+  it("a stable, enumerated vocabulary: three definite reasons, twelve unknown-state reasons, one unlocked reason, all distinct", () => {
     expect(LOCK_CODE).toBe("ASSISTANT_EXAM_LOCK");
-    expect(DEFINITE_REASONS).toEqual(["LIVE_ATTEMPT", "OPEN_EXAM_WINDOW"]);
-    expect(UNKNOWN_STATE_REASONS).toEqual(["CLOCK_UNTRUSTED", "IDENTITY_UNKNOWN", "MEMBERSHIP_UNKNOWN", "STORAGE_TIMEOUT", "STORAGE_ERROR", "PARTIAL_READ", "CLASS_UNREADABLE", "DOCUMENT_CORRUPT", "ASSIGNMENT_TYPE_UNKNOWN", "ASSIGNMENT_VERSION_UNKNOWN", "WINDOW_INVALID"]);
+    expect(DEFINITE_REASONS).toEqual(["LIVE_ATTEMPT", "OPEN_EXAM_WINDOW", "OPEN_PROJECT_EXAM_FORM"]);
+    expect(UNKNOWN_STATE_REASONS).toEqual(["CLOCK_UNTRUSTED", "IDENTITY_UNKNOWN", "MEMBERSHIP_UNKNOWN", "STORAGE_TIMEOUT", "STORAGE_ERROR", "PARTIAL_READ", "CLASS_UNREADABLE", "PROJECT_FORM_UNKNOWN", "DOCUMENT_CORRUPT", "ASSIGNMENT_TYPE_UNKNOWN", "ASSIGNMENT_VERSION_UNKNOWN", "WINDOW_INVALID"]);
     expect(LOCK_REASONS).toEqual([...DEFINITE_REASONS, ...UNKNOWN_STATE_REASONS]);
     expect(new Set([...LOCK_REASONS, UNLOCKED_REASON]).size).toBe(LOCK_REASONS.length + 1);
     for (const list of [LOCK_REASONS, DEFINITE_REASONS, UNKNOWN_STATE_REASONS, EXAM_TYPE_LABELS]) expect(Object.isFrozen(list)).toBe(true);
@@ -224,10 +226,23 @@ describe("H7-2 exam lock — open exam window (before the student starts)", () =
     expect((await decide({ assignments: [late], submissions: [sub("e1", { dueAtOverride: iso(NOW + HOUR) })] }, { now: NOW + 2 * HOUR })).result).toEqual(lockedBy("OPEN_EXAM_WINDOW"));
   });
 
-  it("an exam without openAt is open from publication; without a due date it stays open", async () => {
+  it("an exam without openAt is open from publication until its due date", async () => {
     expect((await decide({ assignments: [examAsg("e1", "c-home", { openAt: "" })] })).result).toEqual(lockedBy("OPEN_EXAM_WINDOW"));
-    expect((await decide({ assignments: [examAsg("e1", "c-home", { dueAt: "" })] }, { now: NOW + 300 * DAY })).result).toEqual(lockedBy("OPEN_EXAM_WINDOW"));
-    expect((await decide({ assignments: [examAsg("e1", "c-home", { openAt: "", dueAt: "" })] })).result).toEqual(lockedBy("OPEN_EXAM_WINDOW"));
+  });
+
+  it("D2 (owner, 2026-12-26): an exam-type assignment with NO due date never locks the class; it locks only a student with a live attempt", async () => {
+    for (const over of [{ dueAt: "" }, { openAt: "", dueAt: "" }, { dueAt: undefined }, { dueAt: "", durationMinutes: 45, assignmentType: undefined }]) {
+      expect((await decide({ assignments: [examAsg("e1", "c-home", over)] })).result, JSON.stringify(over)).toEqual(UNLOCKED);
+      expect((await decide({ assignments: [examAsg("e1", "c-home", over)] }, { now: NOW + 300 * DAY })).result).toEqual(UNLOCKED);
+      expect((await decide({ assignments: [examAsg("e1", "c-home", over)], submissions: [sub("e1", { activeAttempt: active() })] })).result, JSON.stringify(over)).toEqual(lockedBy("LIVE_ATTEMPT"));
+      expect((await decide({ assignments: [examAsg("e1", "c-home", over)], submissions: [sub("e1", { activeAttempt: active({ status: "paused" }) })] })).result).toEqual(lockedBy("LIVE_ATTEMPT"));
+    }
+    // a submitted student (no active attempt) is not locked by a due-date-less exam
+    expect((await decide({ assignments: [examAsg("e1", "c-home", { dueAt: "" })], submissions: [sub("e1", { attempts: [{ attemptNumber: 1, endReason: "submitted" }] })] })).result).toEqual(UNLOCKED);
+    // the student's own extension gives THIS student a window end: their window locks them until it
+    expect((await decide({ assignments: [examAsg("e1", "c-home", { dueAt: "" })], submissions: [sub("e1", { dueAtOverride: iso(NOW + HOUR) })] })).result).toEqual(lockedBy("OPEN_EXAM_WINDOW"));
+    // an exam WITH a due date keeps the class-wide lock (unchanged)
+    expect((await decide({ assignments: [examAsg("e1", "c-home")] })).result).toEqual(lockedBy("OPEN_EXAM_WINDOW"));
   });
 
   it("timezones: instants are compared in epoch ms, so an offset date is the same instant as its UTC form (as the repository does)", async () => {
@@ -238,6 +253,13 @@ describe("H7-2 exam lock — open exam window (before the student starts)", () =
     expect(await at("2026-12-26T10:01:00.000Z")).toEqual(lockedBy("OPEN_EXAM_WINDOW"));
     // a due date at 11:59+02:00 (09:59Z) closed before NOW − margin
     expect((await decide({ assignments: [examAsg("e1", "c-home", { dueAt: "2026-12-26T11:57:59+02:00" })] })).result).toEqual(UNLOCKED);
+  });
+
+  it("D3 (owner, 2026-12-26): a student who submitted a week-long timed exam stays locked while its window is open", async () => {
+    const a = asg("e7", "c-home", { durationMinutes: 40, openAt: iso(NOW - 2 * DAY), dueAt: iso(NOW + 5 * DAY) });
+    const done = sub("e7", { attempts: [{ attemptNumber: 1, endReason: "submitted", submittedAt: iso(NOW - DAY) }] });
+    expect((await decide({ assignments: [a], submissions: [done] })).result).toEqual(lockedBy("OPEN_EXAM_WINDOW"));
+    expect((await decide({ assignments: [a], submissions: [done] }, { now: NOW + 5 * DAY + CLOCK_MARGIN_MS + 1 })).result).toEqual(UNLOCKED);
   });
 
   it("an exam the student already submitted still locks while its window is open (classmates may still be taking it)", async () => {
@@ -322,7 +344,7 @@ describe("H7-2 exam lock — fail closed on every unknown state", () => {
 
   it("MEMBERSHIP_UNKNOWN: a malformed home class id or shared-class list, or no class at all (never silently narrowed)", async () => {
     const bad = [
-      student({ classId: 42 }), student({ classId: "../c" }), student({ sharedClasses: "c-shared" }), student({ sharedClasses: { classId: "c" } }),
+      student({ classId: true }), student({ classId: {} }), student({ classId: 1.5 }), student({ classId: "../c" }), student({ sharedClasses: "c-shared" }), student({ sharedClasses: { classId: "c" } }),
       student({ sharedClasses: [null] }), student({ sharedClasses: [{ classId: 5 }] }), student({ sharedClasses: [{ classId: "a b" }] }), student({ sharedClasses: ["c-shared"] }),
       student({ classId: "", sharedClasses: [] }), student({ classId: undefined, sharedClasses: undefined })
     ];
@@ -423,6 +445,124 @@ describe("H7-2 exam lock — fail closed on every unknown state", () => {
   });
 });
 
+// RF1 — D1 (owner, 2026-12-26): the project exam form («استمارة امتحان المشروع») is part of the lock.
+const FORM = (code, classId) => "platform/project-exam-forms/" + code + "/classes/" + classId + ".json";
+const classForm = (code, classId, over = {}) => ({ schemaVersion: 1, projectCode: code, classId, state: "open", formVersion: 2, template: { projectCode: code, sections: [] }, hiddenQuestionIds: [], openedAt: iso(NOW - DAY), openedBy: "t", updatedAt: iso(NOW - DAY), ...over });
+const formSeed = (...docs) => Object.fromEntries(docs.map(d => [FORM(d.projectCode, d.classId), d]));
+
+describe("H7-2 RF1 — D1: the project exam form locks the assistant", () => {
+  it("an OPEN form of a project a class of the student runs locks, in the home or a shared class, modern or legacy program field", async () => {
+    const homeRuns = { classes: [cls("c-home", { programCodes: ["794589"] }), cls("c-shared")], extra: formSeed(classForm("794589", "c-home")) };
+    expect((await decide(homeRuns)).result).toEqual(lockedBy("OPEN_PROJECT_EXAM_FORM"));
+    const sharedLegacy = { classes: [cls("c-home"), cls("c-shared", { programCode: "899373" })], extra: formSeed(classForm("899373", "c-shared")) };
+    expect((await decide(sharedLegacy)).result).toEqual(lockedBy("OPEN_PROJECT_EXAM_FORM"));
+    const third = { classes: [cls("c-home"), cls("c-shared", { programCodes: ["794589", "883589"] })], extra: formSeed(classForm("883589", "c-shared")) };
+    expect((await decide(third)).result).toEqual(lockedBy("OPEN_PROJECT_EXAM_FORM"));
+  });
+
+  it("a student who submitted, or holds a resumable draft, stays locked while the form is open (a draft resumes only on an open form)", async () => {
+    const base = { classes: [cls("c-home", { programCodes: ["794589"] }), cls("c-shared")], extra: formSeed(classForm("794589", "c-home")) };
+    for (const status of ["draft", "submitted", "returned", "approved"]) {
+      const answers = { "platform/project-exam-forms/794589/answers/c-home/stu-1.json": { schemaVersion: 1, projectCode: "794589", classId: "c-home", studentId: "stu-1", status, answers: {}, revision: 3 } };
+      expect((await decide({ ...base, extra: { ...base.extra, ...answers } })).result, status).toEqual(lockedBy("OPEN_PROJECT_EXAM_FORM"));
+    }
+  });
+
+  it("no lock: a closed form, a form never opened, a form of a project the class no longer runs, an archived or gone class, a class without projects", async () => {
+    const run = (classes, ...forms) => decide({ classes, extra: formSeed(...forms) });
+    expect((await run([cls("c-home", { programCodes: ["794589"] }), cls("c-shared")], classForm("794589", "c-home", { state: "closed" }))).result).toEqual(UNLOCKED);
+    expect((await run([cls("c-home", { programCodes: ["794589"] }), cls("c-shared")])).result).toEqual(UNLOCKED);
+    expect((await run([cls("c-home", { programCodes: ["899373"] }), cls("c-shared")], classForm("794589", "c-home"))).result).toEqual(UNLOCKED);
+    expect((await run([cls("c-home", { programCodes: [] , programCode: "794589" }), cls("c-shared")], classForm("794589", "c-home"))).result).toEqual(UNLOCKED);   // programCodes wins, even []
+    expect((await run([cls("c-home"), cls("c-shared", { programCodes: ["794589"], status: "archived" })], classForm("794589", "c-shared"))).result).toEqual(UNLOCKED);
+    expect((await run([cls("c-home")], classForm("794589", "c-shared"))).result).toEqual(UNLOCKED);
+    const { result, rc } = await run([cls("c-home"), cls("c-shared")]);
+    expect(result).toEqual(UNLOCKED);
+    expect(rc.downloadsOf("platform/project-exam-forms/")).toBe(0);   // no form read for a class without a project that ships a form
+  });
+
+  it("PROJECT_FORM_UNKNOWN: a class form that exists but is not a document, or whose state is neither open nor closed", async () => {
+    const classes = [cls("c-home", { programCodes: ["794589"] }), cls("c-shared")];
+    for (const doc of [[1], "open", 7]) {
+      expect((await decide({ classes }, { raw: { [FORM("794589", "c-home")]: JSON.stringify(doc) } })).result, JSON.stringify(doc)).toEqual(lockedBy("PROJECT_FORM_UNKNOWN"));
+    }
+    for (const state of ["paused", "OPEN", undefined, null, 1]) {
+      expect((await decide({ classes, extra: formSeed(classForm("794589", "c-home", { state })) })).result, String(state)).toEqual(lockedBy("PROJECT_FORM_UNKNOWN"));
+    }
+    // an unknown state locks even when an earlier form of another project of the class is closed
+    const two = [cls("c-home", { programCodes: ["794589", "883589"] }), cls("c-shared")];
+    expect((await decide({ classes: two, extra: formSeed(classForm("794589", "c-home", { state: "closed" }), classForm("883589", "c-home", { state: "?" })) })).result).toEqual(lockedBy("PROJECT_FORM_UNKNOWN"));
+  });
+
+  it("an unparsable or unreadable class form is a storage error (locked)", async () => {
+    const classes = [cls("c-home", { programCodes: ["794589"] }), cls("c-shared")];
+    expect((await decide({ classes }, { raw: { [FORM("794589", "c-home")]: "{ open" } })).result).toEqual(lockedBy("STORAGE_ERROR"));
+    const failForms = { downloadJsonOrNull: (c, n) => (n.startsWith("platform/project-exam-forms/") ? Promise.reject(new Error("down")) : downloadJsonOrNull(c, n)) };
+    expect((await decide({ classes }, { deps: failForms })).result).toEqual(lockedBy("STORAGE_ERROR"));
+  });
+
+  it("precedence among definite reasons: live attempt, then exam window, then project form", async () => {
+    const classes = [cls("c-home", { programCodes: ["794589"] }), cls("c-shared")], extra = formSeed(classForm("794589", "c-home"));
+    expect((await decide({ classes, extra, assignments: [examAsg("e1", "c-shared")] })).result).toEqual(lockedBy("OPEN_EXAM_WINDOW"));
+    expect((await decide({ classes, extra, assignments: [asg("h1", "c-shared")], submissions: [sub("h1", { activeAttempt: active() })] })).result).toEqual(lockedBy("LIVE_ATTEMPT"));
+    expect((await decide({ classes, extra, assignments: [asg("h1", "c-shared", { assignmentType: "bogus" })] })).result).toEqual(lockedBy("OPEN_PROJECT_EXAM_FORM"));
+  });
+});
+
+describe("H7-2 RF1 — O5: the home class id is read as the student routes read it", () => {
+  it("a home class id stored as a number is the class String(id), as lib/student-class-access.js reads it", async () => {
+    const { result, rc } = await decide({ classes: [cls("123"), cls("c-shared")], assignments: [examAsg("e1", "123")] }, { stu: student({ classId: 123 }) });
+    expect(result).toEqual(lockedBy("OPEN_EXAM_WINDOW"));
+    expect(rc.downloadsExact(CP + "123.json")).toBe(1);
+    expect((await decide({ classes: [cls("123"), cls("c-shared")] }, { stu: student({ classId: 123 }) })).result).toEqual(UNLOCKED);
+  });
+  it("a falsy home id (0, NaN, \"\", null) is no home class, as the route's `|| \"\"` makes it; anything else non-string locks", async () => {
+    for (const classId of [0, Number.NaN, "", null]) expect((await decide({ assignments: [examAsg("e1", "c-shared")] }, { stu: student({ classId }) })).result, String(classId)).toEqual(lockedBy("OPEN_EXAM_WINDOW"));
+    for (const classId of [true, {}, [], 1.5, "a/b"]) expect((await decide({}, { stu: student({ classId }) })).result, String(classId)).toEqual(lockedBy("MEMBERSHIP_UNKNOWN"));
+  });
+});
+
+describe("H7-2 RF1 — L3 / I1 / O3: the reads are complete, re-filtered, and the blast radius is pinned", () => {
+  it("L3: only the submission reads come back short (the class reads succeed) → PARTIAL_READ", async () => {
+    const isAssignmentList = items => Array.isArray(items) && items.length > 0 && items[0] && typeof items[0] === "object" && "assignmentId" in items[0] && "examSnapshot" in items[0];
+    let shortened = 0;
+    const shortSubs = (items, limit, fn) => mapConcurrent(items, limit, fn).then(out => { if (!isAssignmentList(items)) return out; shortened += 1; return out.slice(0, -1); });
+    const { result } = await decide({ assignments: [asg("h1", "c-home"), asg("h2", "c-shared")], submissions: [sub("h2", { activeAttempt: active() })] }, { deps: { mapConcurrent: shortSubs } });
+    expect(shortened).toBe(1);
+    expect(result).toEqual(lockedBy("PARTIAL_READ"));
+  });
+
+  it("L3: only the project-form reads come back short → PARTIAL_READ", async () => {
+    const isFormList = items => Array.isArray(items) && items.length > 0 && typeof items[0] === "string" && items[0].startsWith("platform/project-exam-forms/");
+    const shortForms = (items, limit, fn) => mapConcurrent(items, limit, fn).then(out => (isFormList(items) ? out.slice(0, -1) : out));
+    const classes = [cls("c-home", { programCodes: ["794589"] }), cls("c-shared", { programCodes: ["883589"] })];
+    const extra = formSeed(classForm("794589", "c-home", { state: "closed" }), classForm("883589", "c-shared"));
+    expect((await decide({ classes, extra })).result).toEqual(lockedBy("OPEN_PROJECT_EXAM_FORM"));
+    expect((await decide({ classes, extra }, { deps: { mapConcurrent: shortForms } })).result).toEqual(lockedBy("PARTIAL_READ"));
+  });
+
+  it("I1: a substitute class reader that answers with ANOTHER class's assignment does not make it this class's exam (re-filter by class id)", async () => {
+    const foreign = async (c, ids) => ({ byClass: new Map(ids.map(id => [id, id === "c-home" ? [examAsg("x1", "c-other")] : []])) });
+    expect((await decide({}, { deps: { loadPublishedAssignmentsForClasses: foreign } })).result).toEqual(UNLOCKED);
+    const own = async (c, ids) => ({ byClass: new Map(ids.map(id => [id, id === "c-home" ? [examAsg("x1", "c-home")] : []])) });
+    expect((await decide({}, { deps: { loadPublishedAssignmentsForClasses: own } })).result).toEqual(lockedBy("OPEN_EXAM_WINDOW"));
+  });
+
+  it("O3 (pin of a documented limit): in the transitional mode one unparsable assignment of ANY class locks every student; under a trusted index it is never read", async () => {
+    const raw = { [AP + "zz-other.json"]: "{ broken" };
+    expect((await decide({ classes: [cls("c-home"), cls("c-shared"), cls("c-other")] }, { raw })).result).toEqual(lockedBy("STORAGE_ERROR"));
+    const control = { [CONTROL_NAME]: { schemaVersion: 1, state: "authoritative", epoch: "E1", updatedAt: iso(NOW - DAY) } };
+    const idx = id => ({ schemaVersion: 1, classId: id, ready: true, epoch: "E1", publishedAssignmentIds: [], updatedAt: iso(NOW - DAY) });
+    const trusted = { ...control, [indexName("c-home")]: idx("c-home"), [indexName("c-shared")]: idx("c-shared") };
+    const { result, rc } = await decide({ classes: [cls("c-home"), cls("c-shared"), cls("c-other")], extra: trusted }, { raw });
+    expect(result).toEqual(UNLOCKED);
+    expect(rc.downloadsExact(AP + "zz-other.json")).toBe(0);
+    // the student's OWN class keeps failing closed under the index too
+    const ownCorrupt = { ...trusted, [indexName("c-home")]: { ...idx("c-home"), publishedAssignmentIds: ["mine"] } };
+    expect((await decide({ classes: [cls("c-home"), cls("c-shared")], extra: ownCorrupt }, { raw: { [AP + "mine.json"]: "{ broken" } })).result).toEqual(lockedBy("STORAGE_ERROR"));
+  });
+});
+
 describe("H7-2 exam lock — the result never carries data", () => {
   it("no title, question, answer, id or other student's data in any result; one frozen object per reason", async () => {
     const other = sub("e1", { studentId: "stu-2", activeAttempt: active() });
@@ -448,9 +588,31 @@ describe("H7-2 exam lock — the result never carries data", () => {
 });
 
 describe("H7-2 exam lock — import guard (threat model row 2: no grading, no submission writing, no storage writing)", () => {
+  // RF1 (L1) — the guard reads the module's imports two ways, so neither a spelling of the call nor a load-time trick slips past:
+  //   1. STATICALLY, from the TypeScript parser's syntax tree of every file the module reaches: require(...) with any quoting
+  //      (double, single, template), any spacing, module.require(...), import ... from, export ... from, and import(); an argument
+  //      that is not a literal is itself a finding;
+  //   2. AT RUNTIME, in a fresh node process: every module the entry file actually asks for, and every file loaded under api/src.
   const LIB = path.join(ROOT, "api/src/lib");
-  const code = text => text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "").replace(/\/\/[^\n"]*$/gm, "");
-  const requiresOf = file => [...code(fs.readFileSync(file, "utf8")).matchAll(/require\("([^"]+)"\)/g)].map(m => m[1]);
+  const ENTRY = path.join(LIB, "assistant/exam-lock.js");
+  const rel = f => path.relative(LIB, f).split(path.sep).join("/");
+  function importsOf(file) {
+    const sf = ts.createSourceFile(file, fs.readFileSync(file, "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
+    const out = [];
+    const literal = n => (n && (ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n)) ? n.text : "<non-literal>");
+    const visit = node => {
+      if (ts.isCallExpression(node)) {
+        const callee = node.expression;
+        const isRequire = (ts.isIdentifier(callee) && callee.text === "require") || (ts.isPropertyAccessExpression(callee) && callee.name.text === "require");
+        if (isRequire || callee.kind === ts.SyntaxKind.ImportKeyword) out.push(literal(node.arguments[0]));
+      }
+      if ((ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && node.moduleSpecifier) out.push(literal(node.moduleSpecifier));
+      if (ts.isIdentifier(node) && node.text === "createRequire") out.push("<createRequire>");
+      ts.forEachChild(node, visit);
+    };
+    visit(sf);
+    return out;
+  }
   const resolve = (from, spec) => { const base = path.resolve(path.dirname(from), spec); return fs.existsSync(base + ".js") ? base + ".js" : base; };
   function closure(entry) {
     const files = new Set(), externals = new Set(), queue = [entry];
@@ -458,38 +620,66 @@ describe("H7-2 exam lock — import guard (threat model row 2: no grading, no su
       const f = queue.shift();
       if (files.has(f)) continue;
       files.add(f);
-      for (const spec of requiresOf(f)) { if (spec.startsWith(".")) queue.push(resolve(f, spec)); else externals.add(spec); }
+      for (const spec of importsOf(f)) { if (spec.startsWith(".")) queue.push(resolve(f, spec)); else externals.add(spec); }
     }
-    return { files: [...files].map(f => path.relative(LIB, f).split(path.sep).join("/")).sort(), externals: [...externals].sort() };
+    return { files: [...files].map(rel).sort(), externals: [...externals].sort() };
   }
-  const ENTRY = path.join(LIB, "assistant/exam-lock.js");
+  function runtimeGraph() {
+    const script = [
+      "const M = require('module'); const path = require('path'); const entry = " + JSON.stringify(ENTRY) + "; const direct = [];",
+      "const load = M._load; M._load = function (request, parent) { if (parent && parent.filename === entry) direct.push(request); return load.apply(this, arguments); };",
+      "require(entry);",
+      "const lib = " + JSON.stringify(LIB + path.sep) + ";",
+      "const files = Object.keys(require.cache).filter(f => f.startsWith(lib)).map(f => path.relative(" + JSON.stringify(LIB) + ", f).split(path.sep).join('/')).sort();",
+      "process.stdout.write(JSON.stringify({ direct: direct.slice().sort(), files }));"
+    ].join("\n");
+    const r = spawnSync(process.execPath, ["-e", script], { cwd: ROOT, encoding: "utf8" });
+    expect(r.status, r.stderr).toBe(0);
+    return JSON.parse(r.stdout);
+  }
+  const DIRECT = [
+    "../assignment-availability", "../assignment-lifecycle", "../assignment-type", "../class-assignment-index", "../class-lifecycle", "../late-policy",
+    "../project-tracker/class-programs", "../project-tracker/registry", "../shared-finalization/assessmentActivityPolicy"
+  ];
+  const CLOSURE = [
+    "assignment-availability.js", "assignment-lifecycle.js", "assignment-type.js", "assistant/exam-lock.js", "blob-names.js", "class-assignment-index.js",
+    "class-lifecycle.js", "late-policy.js", "platform-storage.js", "project-794589-template.js", "project-tracker/class-programs.js", "project-tracker/exam-form.js",
+    "project-tracker/registry.js", "shared-finalization/assessmentActivityPolicy.js"
+  ];
 
-  it("the module's own imports are exactly the pure helpers and the class index reader (never platform-storage, access, grading)", () => {
-    expect(requiresOf(ENTRY).sort()).toEqual([
-      "../assignment-availability", "../assignment-lifecycle", "../assignment-type", "../class-assignment-index", "../class-lifecycle", "../late-policy",
-      "../shared-finalization/assessmentActivityPolicy"
-    ]);
+  it("the parser sees every import form (pinned on synthetic sources, so the guard itself cannot regress)", () => {
+    const tmp = fs.mkdtempSync(path.join(ROOT, "api/tests/.h72-guard-"));
+    try {
+      const f = path.join(tmp, "probe.js");
+      fs.writeFileSync(f, "const a = require('single');\nconst b = require(`tpl`);\nconst c = require (\"spaced\");\nconst d = module.require(\"mod\");\nimport e from \"esm\";\nexport { x } from \"reexp\";\nconst g = () => import(\"dyn\");\nconst h = require(name);\nconst { createRequire } = q;\n");
+      expect(importsOf(f)).toEqual(["single", "tpl", "spaced", "mod", "esm", "reexp", "dyn", "<non-literal>", "<createRequire>"]);
+    } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
   });
 
-  it("everything it can reach, transitively, is this exact set — no grading, submission, audit, access or provider module", () => {
+  it("the module's own imports are exactly the pure helpers, the project registry and the class index reader — statically and at runtime", () => {
+    expect(importsOf(ENTRY).slice().sort()).toEqual(DIRECT);
+    expect(runtimeGraph().direct).toEqual(DIRECT);
+  });
+
+  it("everything it can reach, transitively, is this exact set — statically and at runtime; no grading, submission, audit, access or provider module", () => {
     const { files, externals } = closure(ENTRY);
-    expect(files).toEqual([
-      "assignment-availability.js", "assignment-lifecycle.js", "assignment-type.js", "assistant/exam-lock.js", "blob-names.js", "class-assignment-index.js",
-      "class-lifecycle.js", "late-policy.js", "platform-storage.js", "shared-finalization/assessmentActivityPolicy.js"
-    ]);
-    expect(externals).toEqual(["@azure/storage-blob", "node:crypto"]);
-    for (const f of files) expect(f).not.toMatch(/grading|submission|attempt-grade|draft-answers|audit|access\/|coding\/|import-ai|ai-|provider|notification/);
+    expect(files).toEqual(CLOSURE);
+    expect(externals).toEqual(["@azure/storage-blob", "fs", "node:crypto", "path"]);
+    expect(runtimeGraph().files).toEqual(CLOSURE);
+    for (const f of files) expect(f).not.toMatch(/grading|submission|attempt-grade|draft-answers|audit|access\/|coding\/|import-ai|ai-|provider|notification|exam-form-service|exam-form-answers/);
   });
 
   it("the module never names a write: the class index reader gets only the refusing write function, and the source calls no writer", () => {
+    const code = text => text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "").replace(/\/\/[^\n"]*$/gm, "");
     const src = code(fs.readFileSync(ENTRY, "utf8"));
-    expect(src).not.toMatch(/uploadJson|uploadBinary|uploadJsonConditional|deleteBlob|ensurePublishedAssignmentIndexed|removePublishedAssignmentFromIndex|bootstrapClassIndex|activateAssignmentIndex|deactivateAssignmentIndex|recordAuditEvent|getContainer/);
+    expect(src).not.toMatch(/uploadJson|uploadBinary|uploadJsonConditional|deleteBlob|ensurePublishedAssignmentIndexed|removePublishedAssignmentFromIndex|bootstrapClassIndex|activateAssignmentIndex|deactivateAssignmentIndex|recordAuditEvent|getContainer|openClassForm|closeClassForm|saveStudentDraft|submitStudentForm/);
     expect(src.match(/mutateJsonWithRetry/g)).toEqual(["mutateJsonWithRetry"]);
     expect(src).toMatch(/mutateJsonWithRetry: refuseWrite/);
     expect(src).toMatch(/const \{ loadPublishedAssignmentsForClasses \} = require\("\.\.\/class-assignment-index"\)/);
   });
 
   it("H7-2 adds no route and nothing in the web app: no function or client file reaches the exam lock", () => {
+    const code = text => text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
     const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => (e.isDirectory() ? (e.name === "node_modules" ? [] : walk(path.join(d, e.name))) : [path.join(d, e.name)]));
     for (const f of walk(path.join(ROOT, "api/src/functions"))) expect(code(fs.readFileSync(f, "utf8")), f).not.toMatch(/exam-lock|decideAssistantExamLock/);
     for (const f of walk(path.join(ROOT, "src")).filter(f => /\.(ts|tsx|js|mjs|cjs)$/.test(f))) expect(code(fs.readFileSync(f, "utf8")), f).not.toMatch(/exam-lock|decideAssistantExamLock/);
