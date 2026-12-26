@@ -644,6 +644,9 @@ describe("AI1 RF2 — solved questions, «✅ الحل:», given material and th
     expect(wawCompanions("وحدات")).toEqual([]);
     expect(wawCompanions("وشبكة")).toEqual([["وشبك", "~شبك"]]);
     expect(wawCompanions("وقت")).toEqual([]);
+    // a 4-letter question word keeps its «و»: in «وسيط» and «وزير» it is the word's own letter, not a conjunction
+    expect(wawCompanions("وسيط")).toEqual([]);
+    expect(wawCompanions("وزير")).toEqual([]);
     expect(wawCompanions("الواجهة")).toEqual([]);
     const B = buildIndex([mod("V", "V-m1", [
       page("V-m1-p1", "عام", [text("b1", "وحدات القياس")]), page("V-m1-p2", "عام", [text("b1", "حد أعلى")]),
