@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { IconCheck, IconClose } from "../../icons";
 import { hintLadder, isStructuredKind, type PracticeQuestion } from "../content/types";
 import StructuredPracticeInput, { type PartVerdict } from "./StructuredPracticeInput";
+import ChoiceText from "./ChoiceText";
 import { localEvaluator, revealNextHint, INITIAL_FEEDBACK_STATE, type LearningFeedbackState, type LearningResponse } from "../practice/evaluator";
 import { practiceQuestionKey } from "../study/eligibility";
 import type { StudyAttemptResponse, StudyHost, StudyReveal } from "../study/types";
@@ -164,7 +165,7 @@ export default function PracticeBlockView({ question, activityId, pageId, study,
                 onClick={locked ? undefined : () => answer({ kind: "multipleChoice", optionId: o.id })}
               >
                 <span className="learning-reader-practice-radio" aria-hidden="true">{picked ? "●" : "○"}</span>
-                <span className="learning-reader-practice-optiontext">{o.text}</span>
+                <span className="learning-reader-practice-optiontext"><ChoiceText text={o.text} /></span>
                 {locked && <RevealTag picked={picked} isAnswer={isAnswer} />}
               </button>
             );
@@ -235,7 +236,7 @@ export default function PracticeBlockView({ question, activityId, pageId, study,
             {status === "right"
               ? <><IconCheck size={14} aria-hidden="true" />✓ صحيح</>
               : reveal
-                ? <><IconClose size={14} aria-hidden="true" /><span>✕ إجابة خاطئة{revealText(question, revealed) ? <> — الإجابة الصحيحة: <strong>{question.kind === "shortInput" ? <bdi>{revealText(question, revealed)}</bdi> : revealText(question, revealed)}</strong></> : isStructuredKind(question.kind) ? " — التصحيح ظاهر بجانب كل جزء" : null}</span></>
+                ? <><IconClose size={14} aria-hidden="true" /><span>✕ إجابة خاطئة{revealText(question, revealed) ? <> — الإجابة الصحيحة: <strong>{question.kind === "shortInput" ? <bdi>{revealText(question, revealed)}</bdi> : <RevealChoices question={question} revealed={revealed} />}</strong></> : isStructuredKind(question.kind) ? " — التصحيح ظاهر بجانب كل جزء" : null}</span></>
                 : <><IconClose size={14} aria-hidden="true" />✕ غير صحيح — حاول مرة أخرى</>}
           </p>
           {message && <p className="learning-reader-practice-message">{message}</p>}
@@ -328,6 +329,13 @@ function revealText(question: PracticeQuestion, revealed: StudyReveal | null): s
   return question.options.filter(o => revealed.optionIds.includes(o.id)).map(o => o.text).join(" · ");
 }
 
+/** The right answer of a revealed choice question, each option in its own direction isolate (CF1, ChoiceText); "صح" / "خطأ" as words. */
+function RevealChoices({ question, revealed }: { question: PracticeQuestion; revealed: StudyReveal | null }) {
+  if (question.kind !== "multipleChoice" || revealed?.kind !== "multipleChoice") return <>{revealText(question, revealed)}</>;
+  const picked = question.options.filter(o => revealed.optionIds.includes(o.id));
+  return <>{picked.map((o, i) => <span key={o.id}>{i > 0 ? " · " : null}<ChoiceText text={o.text} /></span>)}</>;
+}
+
 /** The kinds that have a complete interactive answering surface in this view. */
 function hasInteractiveSurface(question: PracticeQuestion): boolean {
   return question.kind === "multipleChoice" || question.kind === "trueFalse" || question.kind === "shortInput" || isStructuredKind(question.kind);
@@ -353,7 +361,7 @@ function StaticPractice({ question, offline = false }: { question: PracticeQuest
       <p className="learning-reader-practice-prompt">{question.prompt}</p>
       {question.kind === "multipleChoice" && (
         <ul className="learning-reader-practice-options">
-          {question.options.map(o => <li key={o.id} className="learning-reader-practice-option">{o.text}</li>)}
+          {question.options.map(o => <li key={o.id} className="learning-reader-practice-option"><ChoiceText text={o.text} /></li>)}
         </ul>
       )}
       {question.kind === "trueFalse" && (
@@ -373,7 +381,7 @@ function StaticPractice({ question, offline = false }: { question: PracticeQuest
       )}
       {(question.kind === "matching" || question.kind === "ordering" || question.kind === "classify") && (
         <ul className="learning-reader-practice-options">
-          {(question.kind === "matching" ? question.left : question.items).map(it => <li key={it.id} className="learning-reader-practice-option">{it.text}</li>)}
+          {(question.kind === "matching" ? question.left : question.items).map(it => <li key={it.id} className="learning-reader-practice-option"><ChoiceText text={it.text} /></li>)}
         </ul>
       )}
       <p className="learning-reader-practice-hint">{offline ? "التحقق من هذه الإجابة يتم على المنصة، وهو غير متاح هنا." : "سيتوفر التحقق من الإجابة في مرحلة لاحقة."}</p>

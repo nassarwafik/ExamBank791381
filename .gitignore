@@ -146,3 +146,5 @@ artifacts/bagrut-mutations/
 
 # Review fix 5 (#963, RF5-963-2) — real-Chromium line-direction check output (scripts/check-question-text-bidi-browser-rf5.mjs), produced per run
 .harness-question-text-bidi-rf5/
+# CF1 — the reader choice-direction browser check (local runs)
+.harness-practice-choice-bidi-cf1/
