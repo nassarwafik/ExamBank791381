@@ -193,8 +193,11 @@ describe("BGR50 — «ماذا لو؟»", () => {
     await save("s101", [grade("ict.alt", 80)]);
     // Until the server answers for the re-read card, the old «now» is not on the screen.
     const real = globalThis.fetch;
+    // The hold exists before the request does: «جارٍ الحساب…» is drawn a moment before the request starts, so a release that waits for it
+    // could come first and be lost (the gate failed once on it).
     let release = () => {};
-    globalThis.fetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => { if (String(input).includes("what-if")) await new Promise<void>(r => { release = r; }); return real(input, init); }) as unknown as typeof fetch;
+    const held = new Promise<void>(r => { release = r; });
+    globalThis.fetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => { if (String(input).includes("what-if")) await held; return real(input, init); }) as unknown as typeof fetch;
     fireEvent.click(screen.getByRole("button", { name: "أعد القراءة" }));
     await waitFor(() => expect(result.textContent).toBe("جارٍ الحساب…"));
     release();
