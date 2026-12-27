@@ -250,7 +250,40 @@ node scripts/restore-verify.mjs --original <مجلد-الأصل> --restored <م�
 
 الطفرات (`node scripts/mutate-dr1.mjs`): 30 طفرة على الأداة والجرد والماسح وسطر الأوامر، واحدة في كل مرة، تُقتل فقط إذا فشل اختبار بسببها (من تقرير الاختبارات الآلي، لا من نص المخرج). كل ملف يُعاد بايتًا ببايت ويُتحقق ببصمته بعد كل طفرة.
 
-MUTATION_TABLE
+| المعرّف | العيب المزروع | النتيجة | قتلها الاختبار |
+|---|---|---|---|
+| DR1-M1 | مسار مصدر حقيقة (التسليمات) يُترك بصمت | قُتلت | `restore-verify.dr1.test.mjs`: «every document compared, nothing found, exit 0, Arabic summary says no loss» |
+| DR1-M2 | تُقارن الأسماء وحدها (كل مستندين موجودين «متطابقان») | قُتلت | `restore-verify.dr1.test.mjs`: «a changed mark → markChanged (score and percentage paths, never their values)» |
+| DR1-M3 | ترتيب المراجعات يُهمل (المراجعة الأقل ليست «أقدم») | قُتلت | `restore-verify.dr1.test.mjs`: «an answer brought back at an older draft revision → olderVersion (draftRevision)» |
+| DR1-M4 | المستند المفقود يُعدّ مساويًا | قُتلت | `restore-verify.dr1.test.mjs`: «a deleted submission → missing» |
+| DR1-M5 | رمز الخروج 0 مع الفقد | قُتلت | `restore-verify.dr1.test.mjs`: «a deleted submission → missing» |
+| DR1-M6 | الأداة تكتب في مجلد المستعادة | قُتلت | `restore-verify.dr1.test.mjs`: «the Arabic summary names each finding and the report counts them by type» |
+| DR1-M7 | التقرير يقول «لا فقد» وفيه بنود | قُتلت | `restore-verify.dr1.test.mjs`: «a changed mark → markChanged (score and percentage paths, never their values)» |
+| DR1-M8 | المستند غير المصنف يُقبل بصمت | قُتلت | `restore-verify.dr1.test.mjs`: «a document restored under the wrong prefix → misplaced (from → to), not a silent extra» |
+| DR1-M9 | فقد سجل التدقيق يُسمّى مفقودًا عاديًا | قُتلت | `restore-verify.dr1.test.mjs`: «a missing audit record → auditGap; an altered one → auditAltered» |
+| DR1-M10 | المستند المستعاد باسم آخر لا يُعرف | قُتلت | `restore-verify.dr1.test.mjs`: «a document restored under the wrong prefix → misplaced (from → to), not a silent extra» |
+| DR1-M11 | المستند المبتور يُعدّ مطابقًا | قُتلت | `restore-verify.dr1.test.mjs`: «a truncated JSON document → corrupt» |
+| DR1-M12 | تغيّر العلامة داخل التسليم لا يُرصد | قُتلت | `restore-verify.dr1.test.mjs`: «a changed mark → markChanged (score and percentage paths, never their values)» |
+| DR1-M13 | نقص المحاولات (من قبل التسليم) ليس «أقدم» | قُتلت | `restore-verify.dr1.test.mjs`: «a submission brought back from before the student submitted → olderVersion (attempts.length)» |
+| DR1-M14 | مراجعة هدف البرمجة لا تُقارن | قُتلت | `restore-verify.dr1.test.mjs`: «an official coding target brought back at an older revision → olderVersion; a newer one is a difference, not older» |
+| DR1-M15 | لقطة الإنتاج تُقبل بلا إقرار المالك | قُتلت | `restore-verify.dr1.test.mjs`: «a snapshot without a manifest, or declaring another environment, is refused; production needs the owner's acknowledgement» |
+| DR1-M16 | لقطة ببيئة غير مصرّح بها تُقبل | قُتلت | `restore-verify.dr1.test.mjs`: «a snapshot without a manifest, or declaring another environment, is refused; production needs the owner's acknowledgement» |
+| DR1-M17 | عنوان تخزين أو سلسلة اتصال يُقبل مدخلًا | قُتلت | `restore-verify.dr1.test.mjs`: «a storage URL or a connection string as an input is refused (the verifier has no network code)» |
+| DR1-M18 | حساب تخزين حقيقي في بيئة العملية يُقبل | قُتلت | `restore-verify.dr1.test.mjs`: «a process configured with a real storage account is refused; the development emulator setting is not» |
+| DR1-M19 | مصدر الحقيقة يمكن تركه | قُتلت | `restore-verify.dr1.test.mjs`: «ignoring a source-of-truth or unknown prefix is refused» |
+| DR1-M20 | فرق دفتر العلامات لا يُسمّى كذلك | قُتلت | `restore-verify.dr1.test.mjs`: «a gradebook difference → gradebookDiff; a changed image → binaryDiff; a changed class → contentDiff» |
+| DR1-M21 | المستند المعياري يحفظ ترتيب المفاتيح (إعادة التنسيق تصير «فرقًا») | قُتلت | `restore-verify.dr1.test.mjs`: «a re-serialized document (other key order and indentation) → informational formattingOnly, exit 0» |
+| DR1-M22 | المجلد نفسه مدخلين يُقبل | قُتلت | `restore-verify.dr1.test.mjs`: «the same directory twice, nested inputs, a missing input are refused» |
+| DR1-M23 | المستند الزائد المصنف لا يُذكر | قُتلت | `restore-verify.dr1.test.mjs`: «an extra unknown document → unclassified; an extra classified one → extra; a stray container folder → unclassified» |
+| DR1-M24 | مجلد غريب في جذر اللقطة يُهمل | قُتلت | `restore-verify.dr1.test.mjs`: «an extra unknown document → unclassified; an extra classified one → extra; a stray container folder → unclassified» |
+| DR1-M25 | التصنيف يختار المدخل الأعم (تغييرات «بجروتي+» لا تبقى تدقيقًا) | قُتلت | `storage-inventory.dr1.test.mjs`: «classify picks the most specific entry (a wildcard segment is one id)» |
+| DR1-M26 | الماسح لا يحلّ «ثابت + نص» | قُتلت | `storage-inventory.dr1.test.mjs`: «the scanner reports what is new: a constant, a resolved concatenation, a template name, a new top-level folder» |
+| DR1-M27 | الحارس يعدّ كل مجلد مصنفًا | قُتلت | `storage-inventory.dr1.test.mjs`: «the scanner reports what is new: a constant, a resolved concatenation, a template name, a new top-level folder» |
+| DR1-M28 | سطر الأوامر يكتب التقرير داخل مدخل | قُتلت | `restore-verify.dr1.test.mjs`: «the CLI writes its report only to a NEW file outside both inputs» |
+| DR1-M29 | سطر الأوامر يخرج بـ 0 أيًّا كان التقرير | قُتلت | `restore-verify.dr1.test.mjs`: «both inputs are byte-for-byte, mtime and listing unchanged after a run with findings, through the library and the CLI» |
+| DR1-M30 | وقت رجع إلى الوراء (`draftSavedAt` و`updatedAt`) ليس «أقدم» | قُتلت | `restore-verify.dr1.test.mjs`: «an answer brought back at an older draft revision → olderVersion (draftRevision)» |
+
+**30 من 30 قُتلت**، والخط الأساسي أخضر قبل الحملة، وكل ملف أُعيد ببصمته، و`git status` بلا تغيير بعدها. لا مهلة ولا خطأ.
 
 ## 6. الحدود
 
