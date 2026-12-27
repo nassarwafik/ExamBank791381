@@ -169,14 +169,23 @@ existing subscription is detected as stale and the notifications card offers a o
 
 ### AI providers (optional)
 
-Used only by AI-assisted teacher features: exam generation and interpretation, question actions, imports, quality
-fixes and analytics advice. When a provider key is missing, only the feature that needs it returns an error.
+Used by AI-assisted teacher features (exam generation and interpretation, question actions, imports, quality
+fixes and analytics advice) and by the student assistant (`docs/enterprise-assistant-route-h73.md` §13, through the
+quality-fix client). When a provider key is missing, only the feature that needs it returns an error.
 
 | Variable | Purpose |
 |---|---|
 | `OPENAI_API_KEY`, `OPENAI_MODEL` | OpenAI client; the model has a code default |
 | `ZAI_API_KEY`, `ZAI_BASE_URL`, `ZAI_MODEL` | Z.ai (OpenAI-compatible) client; URL and model have code defaults |
 | `QWEN_API_KEY`, `QWEN_BASE_URL`, `QWEN_MODEL`, `QWEN_PLUS_MODEL` | Qwen (OpenAI-compatible) client; URL and models have code defaults |
+
+The student assistant's cost cap (owner decision H7-ق4). Without both prices the assistant answers 503 and never calls the
+provider: the cost could not be computed.
+
+| Variable | Purpose |
+|---|---|
+| `ASSISTANT_PRICE_INPUT_USD_PER_MTOK`, `ASSISTANT_PRICE_OUTPUT_USD_PER_MTOK` | required: the current provider's price in US dollars per million input / output tokens |
+| `ASSISTANT_MONTHLY_CAP_USD` | the platform-wide monthly cap in US dollars (default 20); reached, the assistant closes until the next month |
 
 ### Diagnostics
 

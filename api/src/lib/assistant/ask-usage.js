@@ -1,0 +1,61 @@
+"use strict";
+// H7-3b (docs/enterprise-assistant-route-h73.md §13; owner decision H7-ق3) — the student assistant keeps COUNTS ONLY: no question, no
+// answer, no passage text, no student and no class. One document per UTC month:
+//
+//   platform/assistant/usage/<YYYY-MM>.json
+//   { schemaVersion: 1, month, outcomes: { <OUTCOME>: n }, sources: { "<course>/<module>/<lesson>/<page>/<block>": n }, sourcesOther: n }
+//
+// `outcomes` counts each request's result by a fixed code (OUTCOMES: an answer, «لم أجد هذا في كتابك», or the refusal code); `sources`
+// counts the book places an answer cited (ids of the book only, never a title or a text), bounded at MAX_SOURCE_KEYS distinct places —
+// a cited place past the bound is counted in `sourcesOther`. Written with the platform's compare-and-set helper (mutateJsonWithRetry),
+// so parallel requests never under-count. The route calls it best-effort: a failure here never changes the student's answer.
+const storage = require("../platform-storage");
+
+const USAGE_PREFIX = "platform/assistant/usage/";
+const OUTCOMES = Object.freeze([
+  "ANSWERED", "ASSISTANT_NO_SOURCE", "ASSISTANT_EXAM_LOCK", "ASSISTANT_DISABLED", "ASSISTANT_CONSENT_MISSING", "ASSISTANT_BOOK_UNAVAILABLE",
+  "ASSISTANT_LIMIT", "ASSISTANT_MONTHLY_CAP", "ASSISTANT_UNAVAILABLE", "ASSISTANT_PROVIDER_ERROR"
+]);
+const MAX_SOURCE_KEYS = 2000;
+const SAFE_ID = /^[A-Za-z0-9_-]{1,128}$/;
+const isDoc = v => !!v && typeof v === "object" && !Array.isArray(v);
+const usageDocName = month => USAGE_PREFIX + month + ".json";
+const isCount = v => Number.isSafeInteger(v) && v >= 0;
+
+/** The book place of a cited passage as a counter key, or null when any part is not a safe id. */
+function sourceKey(place) {
+  if (!isDoc(place)) return null;
+  const parts = [place.courseId, place.moduleId, place.lessonId, place.pageId, place.blockId];
+  return parts.every(p => typeof p === "string" && SAFE_ID.test(p)) ? parts.join("/") : null;
+}
+
+/** The stored counters, kept only where each value is a count (anything else starts again from zero: counters, not records). */
+function countersOf(current, month) {
+  const out = { schemaVersion: 1, month, outcomes: {}, sources: {}, sourcesOther: 0 };
+  if (!isDoc(current) || current.month !== month) return out;
+  if (isDoc(current.outcomes)) for (const k of OUTCOMES) if (isCount(current.outcomes[k])) out.outcomes[k] = current.outcomes[k];
+  if (isDoc(current.sources)) for (const [k, v] of Object.entries(current.sources)) if (isCount(v) && Object.keys(out.sources).length < MAX_SOURCE_KEYS) out.sources[k] = v;
+  if (isCount(current.sourcesOther)) out.sourcesOther = current.sourcesOther;
+  return out;
+}
+
+/**
+ * Counts one request: its outcome (one of OUTCOMES) and, for an answer, the places it cited. Rejects on a storage failure.
+ * input { month: "YYYY-MM", outcome, sources?: [{ courseId, moduleId, lessonId, pageId, blockId }] }
+ */
+async function recordAskOutcome(container, { month, outcome, sources = [] }, deps = {}) {
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(String(month)) || !OUTCOMES.includes(outcome)) throw new Error("assistant usage: invalid record");
+  const keys = [...new Set((Array.isArray(sources) ? sources : []).map(sourceKey).filter(Boolean))];
+  const mut = deps.mutateJsonWithRetry || storage.mutateJsonWithRetry;
+  await mut(container, usageDocName(month), current => {
+    const c = countersOf(current, month);
+    c.outcomes[outcome] = (c.outcomes[outcome] || 0) + 1;
+    for (const k of keys) {
+      if (Object.prototype.hasOwnProperty.call(c.sources, k) || Object.keys(c.sources).length < MAX_SOURCE_KEYS) c.sources[k] = (c.sources[k] || 0) + 1;
+      else c.sourcesOther += 1;
+    }
+    return c;
+  });
+}
+
+module.exports = { USAGE_PREFIX, OUTCOMES, MAX_SOURCE_KEYS, usageDocName, sourceKey, recordAskOutcome };

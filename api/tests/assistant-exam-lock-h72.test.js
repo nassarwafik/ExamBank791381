@@ -66,7 +66,7 @@ const lockedBy = reason => ({ locked: true, code: LOCK_CODE, reason });
 const UNLOCKED = { locked: false, code: null, reason: UNLOCKED_REASON };
 
 describe("H7-2 exam lock — vocabulary and result shape", () => {
-  it("a stable, enumerated vocabulary: three definite reasons, twelve unknown-state reasons, one unlocked reason, all distinct", () => {
+  it("a stable, enumerated vocabulary: three definite reasons, thirteen unknown-state reasons (H7-3b L1: EXTENSION_SCAN_LIMIT), one unlocked reason, all distinct", () => {
     expect(LOCK_CODE).toBe("ASSISTANT_EXAM_LOCK");
     expect(DEFINITE_REASONS).toEqual(["LIVE_ATTEMPT", "OPEN_EXAM_WINDOW", "OPEN_PROJECT_EXAM_FORM"]);
     expect(UNKNOWN_STATE_REASONS).toEqual(["CLOCK_UNTRUSTED", "IDENTITY_UNKNOWN", "MEMBERSHIP_UNKNOWN", "STORAGE_TIMEOUT", "STORAGE_ERROR", "PARTIAL_READ", "EXTENSION_SCAN_LIMIT", "CLASS_UNREADABLE", "PROJECT_FORM_UNKNOWN", "DOCUMENT_CORRUPT", "ASSIGNMENT_TYPE_UNKNOWN", "ASSIGNMENT_VERSION_UNKNOWN", "WINDOW_INVALID"]);
@@ -678,10 +678,14 @@ describe("H7-2 exam lock — import guard (threat model row 2: no grading, no su
     expect(src).toMatch(/const \{ loadPublishedAssignmentsForClasses \} = require\("\.\.\/class-assignment-index"\)/);
   });
 
-  it("H7-2 adds no route and nothing in the web app: no function or client file reaches the exam lock", () => {
+  it("nothing in the web app reaches the exam lock, and exactly ONE route does: the student assistant (H7-3b), which calls it once", () => {
     const code = text => text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
     const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => (e.isDirectory() ? (e.name === "node_modules" ? [] : walk(path.join(d, e.name))) : [path.join(d, e.name)]));
-    for (const f of walk(path.join(ROOT, "api/src/functions"))) expect(code(fs.readFileSync(f, "utf8")), f).not.toMatch(/exam-lock|decideAssistantExamLock/);
+    const routes = walk(path.join(ROOT, "api/src/functions")).filter(f => /exam-lock|decideAssistantExamLock/.test(code(fs.readFileSync(f, "utf8")))).map(f => path.basename(f));
+    expect(routes).toEqual(["student-assistant.js"]);
+    const route = code(fs.readFileSync(path.join(ROOT, "api/src/functions/student-assistant.js"), "utf8"));
+    expect(route.match(/await decideAssistantExamLock\(\{ container, student, nowMs: now\(\) \}, readers\)/g)).toHaveLength(1);   // N5: the session's own student document
+    expect(route).toMatch(/const student = sess\.student;/);
     for (const f of walk(path.join(ROOT, "src")).filter(f => /\.(ts|tsx|js|mjs|cjs)$/.test(f))) expect(code(fs.readFileSync(f, "utf8")), f).not.toMatch(/exam-lock|decideAssistantExamLock/);
   });
 });

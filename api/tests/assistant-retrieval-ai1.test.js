@@ -278,13 +278,20 @@ describe("AI1 isolation — API-only, no provider, no route, no client path", ()
     ]) expect(routeReach(evasion), evasion).toMatch(REACH);
   });
 
-  it("no route and no web-app file reaches the retrieval index (AI1 adds no route and no student-facing change)", () => {
+  it("no route but the student assistant's, and no web-app file, reaches the retrieval index", () => {
     const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => (e.isDirectory() ? (e.name === "node_modules" ? [] : walk(path.join(d, e.name))) : [path.join(d, e.name)]));
     const reach = REACH;
     // H7-3a: two routes import an assistant module that is NOT retrieval — the class switch and the school's consent
     // (lib/assistant/class-setting, lib/assistant/school-consent; their exact closures, without retrieval, are pinned in
     // assistant-guard-h73.test.js). Every other mention of an assistant module in a route still fails here.
-    for (const f of walk(path.join(ROOT, "api/src/functions"))) expect(routeReach(code(fs.readFileSync(f, "utf8"))), f).not.toMatch(REACH);
+    // H7-3b: the ONE route that searches the books is the student assistant (student-assistant.js), named here exactly; it searches
+    // only the scope the class's entitlement gives (assistant-ask-route-h73b.test.js) and its imports are pinned in assistant-guard-h73.
+    const reaching = [];
+    for (const f of walk(path.join(ROOT, "api/src/functions"))) if (REACH.test(routeReach(code(fs.readFileSync(f, "utf8"))))) reaching.push(path.basename(f));
+    expect(reaching).toEqual(["student-assistant.js"]);
+    const student = code(fs.readFileSync(path.join(ROOT, "api/src/functions/student-assistant.js"), "utf8"));
+    expect(student.match(/retrieval-index|retrieval-text|ASSISTANT_RETRIEVAL_INDEX/g)).toEqual(["retrieval-index"]);
+    expect(student).toMatch(/searchPassages\(question, \[\{ courseId, moduleIds \}\], /);
     for (const f of walk(path.join(ROOT, "src")).filter(f => /\.(ts|tsx|js|mjs|cjs)$/.test(f))) expect(code(fs.readFileSync(f, "utf8")), f).not.toMatch(reach);
     for (const f of walk(path.join(ROOT, "public"))) expect(fs.readFileSync(f).includes(Buffer.from(INDEX_FORMAT)), f).toBe(false);
   });
