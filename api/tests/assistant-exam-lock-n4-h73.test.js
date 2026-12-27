@@ -309,3 +309,34 @@ describe("L1 (H7-3b) — the N4 scan is bounded: above MAX_EXTENSION_CANDIDATES 
     expect(rc.listsUnder(SP)).toBe(0);
   });
 });
+
+describe("L1 (RF1 L3) — the bound counts closed exams across ALL the student's classes together", () => {
+  const SHARED = { ...STUDENT, sharedClasses: [{ classId: "c-shared" }] };
+  const examsOf = (classId, n) => {
+    const assignments = [], submissions = [];
+    for (let i = 0; i < n; i++) {
+      const id = classId + "-x" + i;
+      assignments.push(exam(id, { classId, dueAt: iso(NOW - HOUR - i * MIN) }));
+      submissions.push(submitted(id, "stu-1"), submitted(id, "mate-0"));
+    }
+    return { assignments, submissions };
+  };
+  const two = (a, b) => {
+    const x = examsOf("c-home", a), y = examsOf("c-shared", b);
+    return { classes: [cls("c-home"), cls("c-shared")], assignments: [...x.assignments, ...y.assignments], submissions: [...x.submissions, ...y.submissions] };
+  };
+  it("two classes with 9 closed exams each (18 > 16): locked with EXTENSION_SCAN_LIMIT — no class alone is above the bound", async () => {
+    const { result, rc } = await decide(two(9, 9), { stu: SHARED });
+    expect(result).toEqual(lockedBy("EXTENSION_SCAN_LIMIT"));
+    expect(rc.listsUnder(SP)).toBe(0);
+  });
+  it("8 and 8 (16 together): scanned, every one of the 16, and open", async () => {
+    const { result, rc } = await decide(two(8, 8), { stu: SHARED });
+    expect(result).toEqual(UNLOCKED);
+    expect(rc.listsUnder(SP)).toBe(16);
+  });
+  it("the control: the same 9 closed exams of the shared class alone are below the bound", async () => {
+    const { result } = await decide(two(0, 9), { stu: SHARED });
+    expect(result).toEqual(UNLOCKED);
+  });
+});

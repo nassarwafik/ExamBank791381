@@ -69,7 +69,8 @@ const UNKNOWN_STATE_REASONS = Object.freeze([
   "STORAGE_TIMEOUT",            // the reads did not finish within the deadline
   "STORAGE_ERROR",              // a read failed (including an unparsable document), a reader is missing, or the evaluation threw
   "PARTIAL_READ",               // the class index reader or the submission reads did not answer for every class / assignment
-  "EXTENSION_SCAN_LIMIT",       // N4 would have to read the submissions of more than MAX_EXTENSION_CANDIDATES closed exams (L1)
+  "EXTENSION_SCAN_LIMIT",       // N4 would have to read the submissions of more than MAX_EXTENSION_CANDIDATES closed exams, counted
+                                //   across ALL the student's open classes together, over the whole school year (L1, RF1 L3)
   "CLASS_UNREADABLE",           // a class document that exists but is not a document
   "PROJECT_FORM_UNKNOWN",       // a project exam form of the class that exists but is not a document, or is neither open nor closed
   "DOCUMENT_CORRUPT",           // an assignment with an unsafe id, a submission that is not a document, a malformed active attempt
@@ -93,6 +94,9 @@ const MAX_TRUSTED_NOW_MS = Date.UTC(2100, 0, 1);
 const DEFAULT_TIMEOUT_MS = 5000;
 /**
  * L1 (H7-3b, docs/enterprise-assistant-route-h73.md §13) — the most closed exams whose classmates' extensions one decision reads (N4).
+ * The count is over ALL the student's open classes together (home and shared), and it grows over the school year: every dated
+ * exam-type assignment whose window has closed is a candidate, quizzes included, in any of the student's classes (RF1 L3). A student
+ * in two classes with 9 closed exams each is above the bound.
  * Each costs one listing and one download per stored submission. Measured with a simulated 30 ms per storage operation and a class of 35:
  * 16 candidates take about 0.6 s with the platform's read concurrency, and at most about 2.2 s if the storage served only 8 operations at
  * a time, inside the 5 s deadline with room for the other reads. Above the bound the decision locks (EXTENSION_SCAN_LIMIT) WITHOUT

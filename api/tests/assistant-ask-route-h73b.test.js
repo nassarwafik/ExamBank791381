@@ -25,7 +25,7 @@ const { buildIndex } = cjs("../src/lib/assistant/retrieval-index.js");
 const limitsLib = cjs("../src/lib/assistant/ask-limits.js");
 const { bucketName, costDocName, readCostSettings, reservationMicroUsd, reserveMonthlyCost, settleMonthlyCost, evaluateBucket, ASK_POLICIES, MAX_OUTPUT_TOKENS, DEFAULT_MONTHLY_CAP_USD } = limitsLib;
 const { usageDocName, recordAskOutcome, OUTCOMES, MAX_SOURCE_KEYS } = cjs("../src/lib/assistant/ask-usage.js");
-const { INSTRUCTIONS, NO_SOURCE_ANSWER, buildProviderRequest, checkAnswer } = cjs("../src/lib/assistant/ask-prompt.js");
+const { INSTRUCTIONS, NO_SOURCE_ANSWER, ANSWER_SCHEMA, SCHEMA_NAME, buildProviderRequest, checkAnswer } = cjs("../src/lib/assistant/ask-prompt.js");
 const { callAssistantProvider } = cjs("../src/lib/assistant/provider-call.js");
 const { consentDocName } = cjs("../src/lib/assistant/school-consent.js");
 const { schoolDocName } = cjs("../src/lib/schools.js");
@@ -85,10 +85,10 @@ const tokenFor = (student = studentDoc()) => createStudentToken({ userId: studen
 const request = (body, token = tokenFor()) => ({ method: "POST", url: "https://x/api/student-assistant/ask", params: {}, headers: { get: k => (String(k).toLowerCase() === "x-student-token" ? token : null) }, json: async () => body });
 
 let searched;
-async function ask(mem, body = { courseId: COURSE, question: "ما وظيفة الراوتر في الشبكة؟" }, { provider = substitute(), env = ENV, deps = {}, token } = {}) {
+async function ask(mem, body = { courseId: COURSE, question: "ما وظيفة الراوتر في الشبكة؟" }, { provider = substitute(), env = ENV, deps = {}, token, obs = null } = {}) {
   searched = [];
   const courseIndex = c => { searched.push(c); return c === COURSE ? BOOK : null; };
-  const r = await handler(request(body, token), { container: mem.container, getContainer: () => mem.container, now: () => NOW, env, courseIndex, callAssistantProvider: provider.fn, randomId: () => "req-fixed-0001", ...deps });
+  const r = await handler(request(body, token), { container: mem.container, getContainer: () => mem.container, now: () => NOW, env, courseIndex, callAssistantProvider: provider.fn, randomId: () => "req-fixed-0001", ...deps }, obs);
   return { r, provider };
 }
 const snapshot = mem => new Map([...mem.store.entries()].map(([n, e]) => [n, e.content.toString("utf8")]));
@@ -343,14 +343,14 @@ describe("H7-3b — the monthly cost cap (owner decision H7-ق4: a setting, defa
     expect(readCostSettings(ENV)).toEqual({ ok: true, capMicroUsd: 20e6, inputMicroUsdPerToken: 1, outputMicroUsdPerToken: 4 });
     expect(readCostSettings({ ...ENV, ASSISTANT_MONTHLY_CAP_USD: "5.5" }).capMicroUsd).toBe(5.5e6);
     expect(readCostSettings({ ...ENV, ASSISTANT_MONTHLY_CAP_USD: "0" }).capMicroUsd).toBe(0);
-    for (const bad of [{}, { ASSISTANT_PRICE_INPUT_USD_PER_MTOK: "1" }, { ...ENV, ASSISTANT_PRICE_INPUT_USD_PER_MTOK: "abc" }, { ...ENV, ASSISTANT_PRICE_OUTPUT_USD_PER_MTOK: "-1" },
+    for (const bad of [{}, { ASSISTANT_PRICE_INPUT_USD_PER_MTOK: "1" }, { ...ENV, ASSISTANT_PRICE_INPUT_USD_PER_MTOK: "0" }, { ...ENV, ASSISTANT_PRICE_OUTPUT_USD_PER_MTOK: "0.0" }, { ...ENV, ASSISTANT_PRICE_INPUT_USD_PER_MTOK: "abc" }, { ...ENV, ASSISTANT_PRICE_OUTPUT_USD_PER_MTOK: "-1" },
       { ...ENV, ASSISTANT_MONTHLY_CAP_USD: "twenty" }, { ...ENV, ASSISTANT_MONTHLY_CAP_USD: "-3" }, { ...ENV, ASSISTANT_MONTHLY_CAP_USD: " " }]) {
       expect(readCostSettings(bad), JSON.stringify(bad)).toEqual({ ok: false });
     }
   });
 
   it("cost settings missing or unusable → 503 before the provider, nothing reserved", async () => {
-    for (const env of [{}, { ...ENV, ASSISTANT_MONTHLY_CAP_USD: "abc" }]) {
+    for (const env of [{}, { ...ENV, ASSISTANT_MONTHLY_CAP_USD: "abc" }, { ...ENV, ASSISTANT_PRICE_INPUT_USD_PER_MTOK: "0" }]) {   // RF1 I1: a zero price is unusable
       const mem = platform();
       const { r, provider } = await ask(mem, undefined, { env });
       refusal(r, 503, "ASSISTANT_UNAVAILABLE");
@@ -401,7 +401,9 @@ describe("H7-3b — the monthly cost cap (owner decision H7-ق4: a setting, defa
     const mem = platform();
     const { provider } = await ask(mem, undefined, { provider: substitute(() => ({ result: { found: true, answer: "جواب", sources: ["S1"] }, usage: null })) });
     const [sent] = provider.calls;
-    const bound = reservationMicroUsd(readCostSettings(ENV), [sent.instructions, sent.input]);
+    // RF1 I2: the bound covers everything the provider reads as input, the output schema and its name included
+    const bound = reservationMicroUsd(readCostSettings(ENV), [sent.instructions, sent.input, JSON.stringify(sent.schema), sent.schemaName]);
+    expect([sent.schema, sent.schemaName]).toEqual([ANSWER_SCHEMA, SCHEMA_NAME]);
     expect(mem.getJson(costDocName("2026-12")).chargedMicroUsd).toBe(bound);
     const failed = platform();
     const { r } = await ask(failed, undefined, { provider: substitute(() => { throw new Error("provider down"); }) });
@@ -555,11 +557,80 @@ describe("H7-3b — the counters and the provider call", () => {
     expect(evaluateBucket("student", st, NOW + 10 * HOUR).next.tokens).toBe(19);
   });
 
+  it("RF1 I3 — the ledger itself refuses a negative or non-finite reported cost: the reservation stays charged, the ledger is never lowered", async () => {
+    for (const bad of [-1, -5000, NaN, Infinity, -Infinity, "300", null]) {
+      const mem = createMemoryContainer({ [costDocName("2026-12")]: { schemaVersion: 1, month: "2026-12", chargedMicroUsd: 5000, requests: 2 } });
+      await settleMonthlyCost(mem.container, "2026-12", 3000, bad);
+      expect(mem.getJson(costDocName("2026-12")).chargedMicroUsd, String(bad)).toBe(5000);
+    }
+    // through the route: a substitute that reports negative usage does not lower the ledger below the reservation
+    const mem = platform();
+    const { provider } = await ask(mem, undefined, { provider: substitute(() => ({ result: { found: true, answer: "جواب", sources: ["S1"] }, usage: { inputTokens: -100000, outputTokens: -5 } })) });
+    const [sent] = provider.calls;
+    expect(mem.getJson(costDocName("2026-12")).chargedMicroUsd).toBe(reservationMicroUsd(readCostSettings(ENV), [sent.instructions, sent.input, JSON.stringify(sent.schema), sent.schemaName]));
+  });
+
   it("settleMonthlyCost refunds or charges the difference only", async () => {
     const mem = createMemoryContainer({ [costDocName("2026-12")]: { schemaVersion: 1, month: "2026-12", chargedMicroUsd: 5000, requests: 2 } });
     await settleMonthlyCost(mem.container, "2026-12", 3000, 1000);
     expect(mem.getJson(costDocName("2026-12")).chargedMicroUsd).toBe(3000);
     await settleMonthlyCost(mem.container, "2026-12", 100, 600);
     expect(mem.getJson(costDocName("2026-12")).chargedMicroUsd).toBe(3500);
+  });
+});
+
+// ── 6. RF1 L1: no text in the telemetry ───────────────────────────────────────────────────────────────────────────────────────────
+describe("H7-3b RF1 L1 — what the route logs holds codes only: never the question, the passages, the answer or the class", () => {
+  const QUESTION = "ما وظيفة الراوتر الفريدةزمرد في الشبكة؟";
+  const ANSWER = "الجواب الخاصياقوت: الراوتر يوجّه الحزم.";
+  const capture = () => {
+    const lines = [];
+    const rec = level => (event, fields, extra) => { lines.push(JSON.stringify({ level, event, fields, extra: extra === undefined ? null : String(extra) })); };
+    return { lines, obs: { logInfo: rec("info"), logWarn: rec("warn"), logError: rec("error"), logDebug: rec("debug"), requestId: "obs-1" } };
+  };
+  const answering = () => substitute(() => ({ result: { found: true, answer: ANSWER, sources: ["S1"] }, usage: { inputTokens: 900, outputTokens: 120 } }));
+  const clean = (lines, label) => {
+    expect(lines.length, label + ": something was logged").toBeGreaterThan(0);
+    const all = lines.join("\n");
+    for (const t of ["الفريدةزمرد", "الخاصياقوت", "يوجّه", "الحزم بين", CLASS_NAME, CLASS_ID, STUDENT_NAME, STUDENT_ID, SCHOOL_NAME]) expect(all, label + " logged " + t).not.toContain(t);
+  };
+  it("an answer", async () => {
+    const { lines, obs } = capture();
+    const { r } = await ask(platform(), { courseId: COURSE, question: QUESTION }, { provider: answering(), obs });
+    expect(r.jsonBody.answer).toBe(ANSWER);
+    clean(lines, "answer");
+    expect(lines.some(l => l.includes("assistant.answered"))).toBe(true);
+  });
+  it("refusals (switch off, exam lock, limit)", async () => {
+    for (const [label, mem] of [
+      ["switch off", platform({ cls: classDoc({ assistantEnabled: false }) })],
+      ["exam lock", platform({ extra: { "platform/assignments/ex1.json": exam() } })],
+      ["limit", platform({ extra: { [bucketName("student", STUDENT_ID)]: { schemaVersion: 1, tokens: 0, updatedAt: NOW } } })]
+    ]) {
+      const { lines, obs } = capture();
+      const { r } = await ask(mem, { courseId: COURSE, question: QUESTION }, { provider: answering(), obs });
+      expect(r.status, label).toBeGreaterThanOrEqual(400);
+      clean(lines, label);
+      expect(lines.some(l => l.includes("assistant.refused")), label).toBe(true);
+    }
+  });
+  it("a provider error", async () => {
+    const { lines, obs } = capture();
+    const { r } = await ask(platform(), { courseId: COURSE, question: QUESTION }, { provider: substitute(() => { throw new Error("provider down: " + QUESTION); }), obs });
+    expect(r.status).toBe(503);
+    clean(lines, "provider error");
+  });
+  it("a settlement failure and a counter failure", async () => {
+    const { lines, obs } = capture();
+    let ledgerWrites = 0;
+    const mut = (c, name, fn) => {
+      if (name.startsWith("platform/assistant/cost/") && ++ledgerWrites > 1) return Promise.reject(new Error("settle down"));
+      if (name.startsWith("platform/assistant/usage/")) return Promise.reject(new Error("counters down"));
+      return storage.mutateJsonWithRetry(c, name, fn);
+    };
+    const { r } = await ask(platform(), { courseId: COURSE, question: QUESTION }, { provider: answering(), obs, deps: { mutateJsonWithRetry: mut } });
+    expect([r.status, r.jsonBody.answer]).toEqual([200, ANSWER]);
+    clean(lines, "settle failure");
+    expect(lines.some(l => l.includes("assistant.cost.unsettled"))).toBe(true);
   });
 });

@@ -184,7 +184,7 @@ provider: the cost could not be computed.
 
 | Variable | Purpose |
 |---|---|
-| `ASSISTANT_PRICE_INPUT_USD_PER_MTOK`, `ASSISTANT_PRICE_OUTPUT_USD_PER_MTOK` | required: the current provider's price in US dollars per million input / output tokens |
+| `ASSISTANT_PRICE_INPUT_USD_PER_MTOK`, `ASSISTANT_PRICE_OUTPUT_USD_PER_MTOK` | required, each above zero: the current provider's price in US dollars per million input / output tokens. **Do not set them in production before H7-3b-2 is merged**: without them every request is refused (503), which is the assistant's off switch until then |
 | `ASSISTANT_MONTHLY_CAP_USD` | the platform-wide monthly cap in US dollars (default 20); reached, the assistant closes until the next month |
 
 ### Diagnostics

@@ -166,7 +166,8 @@ async function handler(request, deps = {}, obs = null) {
   // 10. the monthly cap: the bound of this request reserved before the provider
   const settings = readCostSettings(env);
   if (!settings.ok) return refuseCounted("ASSISTANT_UNAVAILABLE", unavailable());
-  const reserved = reservationMicroUsd(settings, [req.instructions, req.input]);
+  // everything the provider reads as input: the instructions, the data message, and the output schema and its name (RF1 I2)
+  const reserved = reservationMicroUsd(settings, [req.instructions, req.input, JSON.stringify(ANSWER_SCHEMA), SCHEMA_NAME]);
   let reservation;
   try { reservation = await reserveMonthlyCost(container, settings, reserved, writers); } catch { return refuseCounted("ASSISTANT_UNAVAILABLE", unavailable()); }
   if (!reservation.allowed) {

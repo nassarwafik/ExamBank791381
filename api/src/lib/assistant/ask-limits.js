@@ -15,8 +15,8 @@
 // The settings (owner decision H7-ق4: a small monthly cap, a setting with a default of 20 USD; "if the cost cannot be computed or
 // stored, fail closed"):
 //   ASSISTANT_MONTHLY_CAP_USD             the cap in US dollars (default 20; anything else that is not a number ≥ 0 → unusable)
-//   ASSISTANT_PRICE_INPUT_USD_PER_MTOK    the provider's price per million input tokens (REQUIRED: no default price is assumed)
-//   ASSISTANT_PRICE_OUTPUT_USD_PER_MTOK   the provider's price per million output tokens (REQUIRED)
+//   ASSISTANT_PRICE_INPUT_USD_PER_MTOK    the provider's price per million input tokens (REQUIRED, > 0: no default price is assumed)
+//   ASSISTANT_PRICE_OUTPUT_USD_PER_MTOK   the provider's price per million output tokens (REQUIRED, > 0)
 // Unusable settings → the route answers 503 and never calls the provider.
 //
 // Nothing here stores text: the buckets hold a token count and a time, the ledger holds integers (micro-dollars and a request count).
@@ -77,16 +77,20 @@ async function reserveAskLimits(container, { studentId, classId }, deps = {}) {
   return { allowed: true };
 }
 
-const priceOf = raw => {
+const amountOf = (raw, min) => {
   if (typeof raw !== "string" || !raw.trim()) return null;
   const v = Number(raw.trim());
-  return Number.isFinite(v) && v >= 0 && v < 1e4 ? v : null;
+  return Number.isFinite(v) && v >= min && v < 1e4 ? v : null;
 };
+/** A price must be MORE than zero (RF1 I1: a zero price would make every reservation free and the cap would limit nothing). */
+const priceOf = raw => { const v = amountOf(raw, 0); return v !== null && v > 0 ? v : null; };
+/** A cap may be zero (the assistant then stays closed). */
+const capOf = raw => amountOf(raw, 0);
 
 /** The cost settings from the environment: { ok: true, capMicroUsd, inputMicroUsdPerToken, outputMicroUsdPerToken } or { ok: false }. */
 function readCostSettings(env = process.env) {
   const rawCap = env.ASSISTANT_MONTHLY_CAP_USD;
-  const cap = rawCap === undefined || rawCap === "" ? DEFAULT_MONTHLY_CAP_USD : priceOf(rawCap);
+  const cap = rawCap === undefined || rawCap === "" ? DEFAULT_MONTHLY_CAP_USD : capOf(rawCap);
   const input = priceOf(env.ASSISTANT_PRICE_INPUT_USD_PER_MTOK);
   const output = priceOf(env.ASSISTANT_PRICE_OUTPUT_USD_PER_MTOK);
   if (cap === null || input === null || output === null) return { ok: false };
@@ -141,7 +145,10 @@ async function reserveMonthlyCost(container, settings, microUsd, deps = {}) {
  */
 async function settleMonthlyCost(container, month, reservedMicroUsd, actualMicroUsd, deps = {}) {
   if (!MONTH.test(String(month))) throw new Error("assistant cost: invalid month");
-  const delta = Math.max(0, actualMicroUsd) - reservedMicroUsd;
+  // RF1 I3 — the ledger trusts no caller's usage: a reported cost that is negative or not a finite number keeps the reservation
+  // charged in full (never a refund that would lower the ledger below what was reserved).
+  if (typeof actualMicroUsd !== "number" || !Number.isFinite(actualMicroUsd) || actualMicroUsd < 0) return;
+  const delta = Math.ceil(actualMicroUsd) - reservedMicroUsd;
   if (!Number.isSafeInteger(delta)) throw new Error("assistant cost: invalid settlement");
   if (delta === 0) return;
   const mut = deps.mutateJsonWithRetry || storage.mutateJsonWithRetry;
