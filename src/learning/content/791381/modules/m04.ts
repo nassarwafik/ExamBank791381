@@ -192,7 +192,7 @@ const m04: ContentModule = {
           blocks: [
             {
               id: "m04-l01-p01-cli", type: "code", origin: "book", language: "cli",
-              code: "Switch(config)# interface range f0/23-24\nSwitch(config)# switchport mode trunk",
+              code: "Switch(config)# interface range f0/23-24\nSwitch(config-if-range)# switchport mode trunk",
             },
             {
               id: "m04-l01-p01-cmds", type: "table", origin: "book",
@@ -201,7 +201,7 @@ const m04: ContentModule = {
               columnDirs: ["ltr", "rtl"],
               rows: [
                 ["Switch(config)# interface range f0/23-24", "يحدّد عدة منافذ معًا"],
-                ["Switch(config)# switchport mode trunk", "يحوّلها إلى Trunk"],
+                ["Switch(config-if-range)# switchport mode trunk", "يحوّلها إلى Trunk"],
               ],
             },
             {
@@ -513,7 +513,7 @@ const m04: ContentModule = {
           blocks: [
             {
               id: "m04-l02-p03-cli", type: "code", origin: "book", language: "cli",
-              code: "Switch(config)# interface g0/1\nSwitch(config)# switchport mode trunk\nSwitch(config)# switchport trunk allowed vlan 10,20,30",
+              code: "Switch(config)# interface g0/1\nSwitch(config-if)# switchport mode trunk\nSwitch(config-if)# switchport trunk allowed vlan 10,20,30",
             },
             {
               id: "m04-l02-p03-cmds", type: "table", origin: "book",
@@ -522,8 +522,8 @@ const m04: ContentModule = {
               columnDirs: ["ltr", "rtl"],
               rows: [
                 ["Switch(config)# interface g0/1", "نحدّد منفذ GigabitEthernet0/1"],
-                ["Switch(config)# switchport mode trunk", "نجعله Trunk"],
-                ["Switch(config)# switchport trunk allowed vlan 10,20,30", "نسمح بمرور VLAN 10 و 20 و 30"],
+                ["Switch(config-if)# switchport mode trunk", "نجعله Trunk"],
+                ["Switch(config-if)# switchport trunk allowed vlan 10,20,30", "نسمح بمرور VLAN 10 و 20 و 30"],
               ],
             },
             {
